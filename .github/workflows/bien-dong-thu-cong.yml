@@ -24,13 +24,16 @@ jobs:
         with:
           python-version: '3.12'
       - name: Ghi căn mới / đã bán hôm nay
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 tools/bien_dong.py du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json \
             du-an/Vinhomes-Hai-Van-Bay/quy-hang.json du-an/Vinhomes-Hai-Van-Bay/quy-hang-vinh-may.json \
             du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json du-an/Vinhomes-King-Park/quy-hang.json
           git config user.name "ngohieu-bot"
           git config user.email "ngohieu-bot@users.noreply.github.com"
-          git add du-an/*/bien-dong*.json tools/bien-dong-trang-thai
+          git add du-an/*/bien-dong*.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null)
           git diff --cached --quiet && { echo "Không đổi"; exit 0; }
           git commit -m "Biến động quỹ hàng: cập nhật căn mới / đã bán $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true

@@ -21,6 +21,9 @@ jobs:
       - name: Đọc bảng hàng đại lý và cập nhật sa bàn
         run: python3 tools/auto_sync_pho_hien.py
       - name: Đẩy lên web nếu quỹ hàng thay đổi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           git config user.name "ngohieu-bot"
           git config user.email "ngohieu-bot@users.noreply.github.com"
@@ -34,7 +37,7 @@ jobs:
           PY
           git diff --quiet -- du-an/Happy-Home-Pho-Hien/quy-hang.json && { echo "Chỉ đổi giờ, bỏ qua"; exit 0; }
           python3 tools/bien_dong.py du-an/Happy-Home-Pho-Hien/quy-hang.json   # căn mới / đã bán hôm nay
-          git add du-an/Happy-Home-Pho-Hien/quy-hang.json du-an/Happy-Home-Pho-Hien/bien-dong.json tools/bien-dong-trang-thai
+          git add du-an/Happy-Home-Pho-Hien/quy-hang.json du-an/Happy-Home-Pho-Hien/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null)
           git commit -m "Quỹ hàng Phố Hiến: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
           git push

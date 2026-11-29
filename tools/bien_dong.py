@@ -15,12 +15,46 @@ Trạng thái đầu ngày / lần chạy trước lưu ở tools/bien-dong-tran
   đã bán    = đang "bán" nhưng đầu ngày chưa "bán"
 Tùy chọn (dùng khi dựng lại lịch sử từ git):  --now "2026-11-29 20:25"  --quy-rev <commit>
 """
-import argparse, datetime as dt, json, os, re, subprocess, sys
+import argparse, datetime as dt, html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE_DIR = os.path.join(ROOT, 'tools', 'bien-dong-trang-thai')
 VN = dt.timezone(dt.timedelta(hours=7))
 GIU_NGAY = 7
+# Tên + link sa bàn để báo Telegram (file quỹ hàng -> [(mẫu mã căn, tên, link)])
+DU_AN = {
+    'du-an/Happy-Home-Pho-Hien/quy-hang.json': [(None, 'Phố Hiến Heritage', 'https://ngohieu.com/du-an/Happy-Home-Pho-Hien/')],
+    'du-an/Ocean-City/quy-hang.json': [(r'^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)', 'Ocean Park 3', 'https://ngohieu.com/du-an/vinhomes-ocean-park-3/'),
+                                       (None, 'Ocean Park 2', 'https://ngohieu.com/du-an/vinhomes-ocean-park-2/')],
+    'du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json': [(None, 'Hạ Long Xanh', 'https://ngohieu.com/du-an/Vinhomes-Global-Gate-Ha-Long/')],
+    'du-an/Vinhomes-Hai-Van-Bay/quy-hang.json': [(None, 'Hải Vân Bay', 'https://ngohieu.com/du-an/Vinhomes-Hai-Van-Bay/')],
+    'du-an/Vinhomes-Hai-Van-Bay/quy-hang-vinh-may.json': [(None, 'Hải Vân Bay · Vịnh Mây', 'https://ngohieu.com/du-an/Vinhomes-Hai-Van-Bay/')],
+    'du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json': [(None, 'Hải Vân Bay · Bạch Vân', 'https://ngohieu.com/du-an/Vinhomes-Hai-Van-Bay/')],
+    'du-an/Vinhomes-King-Park/quy-hang.json': [(None, 'King Park', 'https://ngohieu.com/du-an/Vinhomes-King-Park/')],
+}
+
+
+def ty(v):
+    t = v / 1e9
+    return (f'{t:.2f}' if t >= 10 else f'{t:.3f}').rstrip('0').rstrip('.').replace('.', ',') + ' tỷ'
+
+
+def bao_telegram(rel, vua_moi, gio):
+    """Báo Telegram các căn vừa lên quỹ (chỉ chạy khi có TELEGRAM_BOT_TOKEN, tức trên GitHub Actions)."""
+    if not vua_moi or not os.environ.get('TELEGRAM_BOT_TOKEN'): return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import telegram
+    nhom = {}
+    for m, v in vua_moi.items():
+        for pat, ten, link in DU_AN.get(rel, [(None, rel, 'https://ngohieu.com/du-an/')]):
+            if pat is None or re.match(pat, m): nhom.setdefault((ten, link), []).append((m, v)); break
+    for (ten, link), ds in nhom.items():
+        dong = [f'🆕 <b>{ten}</b>: {len(ds)} căn mới lên quỹ ({gio})']
+        for m, v in sorted(ds):
+            chi = [html.escape(v['loai']) if v.get('loai') else None, (f"{v['dt']:g}".replace('.', ',') + ' m²') if v.get('dt') else None, ty(v['gia']) if v.get('gia') else None]
+            dong.append('• <b>' + m + '</b>' + ''.join(' · ' + x for x in chi if x))
+        dong.append(f'👉 <a href="{link}">Xem trên sa bàn</a>')
+        telegram.send('\n'.join(dong))
 
 
 def num(v):
@@ -94,6 +128,7 @@ def run(path, now, quy_rev=None):
     os.makedirs(STATE_DIR, exist_ok=True)
     json.dump(st, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(bd, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if not quy_rev: bao_telegram(rel, {m: v for m, v in moi.items() if m not in old_moi}, gio)
     print(f'{rel}: {ngay} · mới {len(moi)} · đã bán {len(da_ban)}' + (' (có thay đổi)' if changed else ''))
 
 

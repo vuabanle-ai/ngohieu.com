@@ -1,0 +1,27 @@
+name: Thử kết nối Telegram
+# Chạy tay (Actions → Thử kết nối Telegram → Run workflow) sau khi đã thêm secret TELEGRAM_BOT_TOKEN
+# và bấm Start với bot: gửi 1 tin nhắn thử và lưu người nhận.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gửi tin nhắn thử
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 tools/telegram.py
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          [ -f tools/telegram-chat.json ] || exit 0
+          git add tools/telegram-chat.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Telegram: lưu người nhận thông báo"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push
