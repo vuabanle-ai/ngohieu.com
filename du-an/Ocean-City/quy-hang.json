@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "18:00 29/11/2026",
+"updated": "06:21 30/11/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -12163,12 +12163,11 @@
 "dt": "150.0",
 "dtxd": "355.9",
 "tcbg": "Thô",
-"huong": "TN",
 "bg": {
 "tts": 20128000000,
 "vay": 21632000000
 },
-"quy": "Độc quyền Tân Hương Phát, Tân Thời Đại",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Đất Việt",
@@ -12196,7 +12195,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, SSM, VHS, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, SSM, Tân Hương Phát, VHS, VSL bôi đỏ"
 },
 "KĐ-107": {
 "src": [
@@ -14030,47 +14029,6 @@
 },
 "quy": "Độc quyền Hoàng Sơn",
 "why": "quỹ độc quyền chưa bôi nhưng MICC bôi đỏ"
-},
-"SH8-81": {
-"src": [
-"SSM",
-"Tân Hương Phát",
-"VHS",
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "160.0",
-"dtxd": "345.4",
-"tcbg": "Thô",
-"huong": "ĐN",
-"bg": {
-"tts": 24008000000,
-"vay": 26847000000
-},
-"quy": "Độc quyền Tân Hương Phát",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 28798971175,
-"tcbg": "Thô"
-},
-{
-"src": "SSM",
-"gia": 28798971175,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 28798971175,
-"tcbg": "Thô"
-},
-{
-"src": "Tân Hương Phát",
-"gia": 28798971175,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Thời Đại, VHS, VSL bôi đỏ"
 },
 "VTĐ-11": {
 "src": [
@@ -17927,6 +17885,10 @@
 "SH8-57": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"SH8-81": {
+"since": "30/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VHS, VSL"
 },
 "SH9-03": {
 "since": "26/11/2026",
