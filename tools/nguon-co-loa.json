@@ -1,0 +1,22 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Vin Cổ Loa (Vinhomes Global Gate) = các link bảng hàng đại lý ở tab 'Cổ Loa và TMDV' của sheet CHECK ĐL HUONG (anh Hiếu chỉ định ngày 30/11/2026). tabs: {tên tab: tên nguồn}, tên nguồn kết thúc ':dq' = quỹ độc quyền. BHG, NOVA chưa mở quyền xem (bỏ qua khi lỗi); link MMG không còn.",
+ "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
+ "nguon": [
+  {"ten": "Mayhomes", "id": "13FHIi5jkLX-jhBl6nO8Gtj9orU7zqmgN5c0weqoMXBU", "tabs": {"QUỸ ĐỘC QUYỀN TMDV": "Mayhomes:dq", "Hàng lâu dài": "Mayhomes"}},
+  {"ten": "Tân Thời Đại", "id": "1KUwToX7VtC8RP4Tvqjsa424tL2aE7D7A", "tabs": {"TMDV CL": "Tân Thời Đại", "Lâu dài": "Tân Thời Đại"}},
+  {"ten": "HD Homes", "id": "1oMtkwoWsxJLuIEVU2rscIwj6pD7OVSoY", "tabs": {"TMDV": "HD Homes", "Quỹ chung": "HD Homes"}},
+  {"ten": "HP Land", "id": "1-9l5jKyNy4BDC_o7vFj3tpsWxXJjz23hMLgHIaThE60", "tabs": {"BẢNG HÀNG VHGG": "HP Land", "QUỸ CHUNG": "HP Land", "HOMEPLUS": "HP Land"}},
+  {"ten": "MICC", "id": "13E7nHr9AAO0d1P5qHeSDIN08kmaa7KNuqbEdnKb0th4", "tabs": {"Quỹ lâu dài chung": "MICC", "CHÉO LÂU DÀI": "MICC", "QUỸ TMDV ĐQ": "MICC:dq", "QUỸ TMDV CHUNG": "MICC"}},
+  {"ten": "Newstarland", "id": "1XkY5tIuWyvE4f6w_kzup3ktEmLU8ozASj6x45uMEI6I", "tabs": {"LÂU DÀI ĐQ": "Newstarland:dq", "TMDV ĐQ": "Newstarland:dq", "Quỹ 11.11": "Newstarland"}},
+  {"ten": "VHS", "id": "1EMZgzajvO16RFEa-AxuANt5YP0PctdXQ"},
+  {"ten": "Tân Hương Phát", "id": "1xM3P_uOehx72XIglPEJh70tWrc0svVyc", "tabs": {"QĐQ": "Tân Hương Phát:dq", "Bảng hàng VHGG lâu dài": "Tân Hương Phát", "QCN": "Tân Hương Phát"}},
+  {"ten": "BHG", "id": "1_JE4bt3BJVrgBMGP8fWf1WIzT6A8fufr"},
+  {"ten": "Hoàng Gia", "id": "1Zc027elB8LYfzQxrSCiCgBoqKwpSL86CxCMzxaaqnF4", "tabs": {"VHGG-VIN": "Hoàng Gia", "Hàng lâu dài": "Hoàng Gia"}},
+  {"ten": "QL", "id": "1nW3ZyNnlS-xIeq4jWNtukjooQ8-tAdqtJdfBuRkuakU", "tabs": {"BH độc quyền TMDV": "QL:dq", "QUỸ LOCK CHUNG": "QL"}},
+  {"ten": "Đất Việt", "id": "14tryAp6n2DHfbJGM7vao0psyuWreDxc8oLhCASAMUVw", "tabs": {"Độc quyền": "Đất Việt:dq", "Hàng lâu dài": "Đất Việt"}},
+  {"ten": "VSL", "id": "1S0ADL4qfqH1LLDUcq6AoRlv7uPIC5JT75FrdEruOSdA", "tabs": {"QUỸ VHGG (2)": "VSL"}},
+  {"ten": "Tân Long", "id": "1IFHaFXzkjgHw2HC3jzWVIY3X0Ekr4Qx2", "tabs": {"Độc quyền": "Tân Long:dq", "TMDV": "Tân Long"}},
+  {"ten": "NOVA", "id": "1VeuHOvygGu9Bx_LdIzg2JxWHW3X_jEwL"},
+  {"ten": "Mai Việt", "id": "1EquTlRZAn4-1aJm6WJa8tCAy6OuPcvx1bu1ycKk8rWw", "tabs": {"Quỹ chung": "Mai Việt", "ĐQ MV": "Mai Việt:dq"}}
+ ]
+}
