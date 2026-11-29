@@ -40,3 +40,13 @@ export const PROJECTS = [
 ];
 export const TYPE={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
 export const TAG={hot:'HOT',moi:'Mới','sap-mo-ban':'Sắp mở bán'};
+
+// Biến động quỹ hàng trong ngày (căn mới / đã bán) của các sa bàn có quỹ hàng — file do tools/bien_dong.py ghi.
+export const BIEN_DONG = {
+ 'pho-hien':{src:['/du-an/Happy-Home-Pho-Hien/bien-dong.json']},
+ 'ocp2':{src:['/du-an/Ocean-City/bien-dong.json'],ma:'^(CX|SB|CL|KĐ|BX|ĐLNT|NT|SH|HA|ĐD|ĐĐD|ĐLSH)'},
+ 'ocp3':{src:['/du-an/Ocean-City/bien-dong.json'],ma:'^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)'},
+ 'hai-van-bay':{src:['/du-an/Vinhomes-Hai-Van-Bay/bien-dong.json','/du-an/Vinhomes-Hai-Van-Bay/bien-dong-vinh-may.json','/du-an/Vinhomes-Hai-Van-Bay/bien-dong-bach-van.json']},
+ 'ha-long-xanh':{src:['/du-an/Vinhomes-Global-Gate-Ha-Long/bien-dong.json']},
+ 'king-park':{src:['/du-an/Vinhomes-King-Park/bien-dong.json']},
+};

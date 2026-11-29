@@ -41,7 +41,8 @@ jobs:
               subprocess.run(['git','checkout','--',F])
           PY
           git diff --quiet -- $F && { echo "Chỉ đổi giờ, bỏ qua"; exit 0; }
-          git add $F
+          python3 tools/bien_dong.py du-an/Ocean-City/quy-hang.json   # căn mới / đã bán hôm nay
+          git add $F du-an/Ocean-City/bien-dong.json tools/bien-dong-trang-thai
           git commit -m "Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
           git push

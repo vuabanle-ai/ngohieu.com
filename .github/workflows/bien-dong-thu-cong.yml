@@ -1,0 +1,37 @@
+name: Biến động quỹ hàng (sa bàn cập nhật tay)
+# Khi quỹ hàng của các sa bàn cập nhật tay (Hạ Long Xanh, Hải Vân Bay, King Park) được đẩy lên,
+# ghi lại căn mới / đã bán hôm nay. Phố Hiến và Ocean City đã tự ghi trong workflow đồng bộ của chúng.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang*.json'
+      - 'du-an/Vinhomes-Hai-Van-Bay/quy-hang*.json'
+      - 'du-an/Vinhomes-King-Park/quy-hang*.json'
+  workflow_dispatch:
+concurrency:
+  group: bien-dong-thu-cong
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  ghi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ghi căn mới / đã bán hôm nay
+        run: |
+          python3 tools/bien_dong.py du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json \
+            du-an/Vinhomes-Hai-Van-Bay/quy-hang.json du-an/Vinhomes-Hai-Van-Bay/quy-hang-vinh-may.json \
+            du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json du-an/Vinhomes-King-Park/quy-hang.json
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add du-an/*/bien-dong*.json tools/bien-dong-trang-thai
+          git diff --cached --quiet && { echo "Không đổi"; exit 0; }
+          git commit -m "Biến động quỹ hàng: cập nhật căn mới / đã bán $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push

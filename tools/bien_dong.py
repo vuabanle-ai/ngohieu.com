@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Theo dõi biến động quỹ hàng trong ngày cho sa bàn: căn MỚI lên quỹ và căn ĐÃ BÁN hôm nay.
+
+Mỗi lần quỹ hàng (quy-hang*.json) thay đổi, chạy:
+    python3 tools/bien_dong.py du-an/Happy-Home-Pho-Hien/quy-hang.json [file khác ...]
+→ so trạng thái hiện tại với ĐẦU NGÀY (giờ Việt Nam) và ghi ra bien-dong*.json cạnh file quỹ hàng:
+    {"ngay": "30/11/2026", "cap_nhat": "08:15",
+     "moi":    {"HK-23": {"gio": "08:15", "gia": 7518092167, "loai": "LK", "dt": 70}},
+     "da_ban": {"TC3-13": {"gio": "09:40", ...}},
+     "lich_su": [{"ngay": "29/11/2026", "moi": {...}, "da_ban": {...}}, ...]}   # 7 ngày gần nhất
+Trạng thái đầu ngày / lần chạy trước lưu ở tools/bien-dong-trang-thai/ (không phải tải về trình duyệt).
+
+Định nghĩa:  còn = available ∪ check (còn hàng + check admin);  bán = sold.
+  căn mới   = đang "còn" nhưng đầu ngày chưa "còn"  (mới lên bảng hàng, hoặc mở bán lại)
+  đã bán    = đang "bán" nhưng đầu ngày chưa "bán"
+Tùy chọn (dùng khi dựng lại lịch sử từ git):  --now "2026-11-29 20:25"  --quy-rev <commit>
+"""
+import argparse, datetime as dt, json, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE_DIR = os.path.join(ROOT, 'tools', 'bien-dong-trang-thai')
+VN = dt.timezone(dt.timedelta(hours=7))
+GIU_NGAY = 7
+
+
+def num(v):
+    if isinstance(v, (int, float)): return v
+    try: return float(str(v).replace(',', '.'))
+    except Exception: return None
+
+
+def info(q, ma):
+    """Thông tin gọn của 1 căn (giá, loại, diện tích) để hiện trong danh sách."""
+    o = None
+    for k in ('available', 'check', 'sold'):
+        v = (q.get(k) or {}).get(ma)
+        if isinstance(v, dict) and any(x in v for x in ('gia', 'loai', 'dt', 'offers')): o = v; break
+    p = (q.get('price') or {}).get(ma) or {}
+    r = {}
+    gia = (o or {}).get('gia') or p.get('tot')
+    if not gia and o and o.get('offers'):
+        g = [x.get('gia') for x in o['offers'] if isinstance(x.get('gia'), (int, float)) and x['gia'] > 0]
+        gia = min(g) if g else None
+    if isinstance(gia, (int, float)) and gia > 1e8: r['gia'] = int(gia)
+    loai = (o or {}).get('loai')
+    if loai and loai != '#N/A': r['loai'] = loai
+    d = num((o or {}).get('dt') or p.get('dt'))
+    if d and d > 0: r['dt'] = d
+    return r
+
+
+def sets(q):
+    con = set(q.get('available') or {}) | set(q.get('check') or {})
+    ban = set(q.get('sold') or {})
+    return con - ban, ban
+
+
+def run(path, now, quy_rev=None):
+    rel = os.path.relpath(os.path.abspath(path), ROOT)
+    if quy_rev:
+        q = json.loads(subprocess.check_output(['git', '-C', ROOT, 'show', f'{quy_rev}:{rel}']))
+    else:
+        q = json.load(open(path, encoding='utf-8'))
+    out = os.path.join(os.path.dirname(path), os.path.basename(path).replace('quy-hang', 'bien-dong'))
+    sp = os.path.join(STATE_DIR, re.sub(r'[^\w.-]+', '_', rel))
+    st = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else None
+    bd = json.load(open(out, encoding='utf-8')) if os.path.exists(out) else {}
+    ngay, gio = now.strftime('%d/%m/%Y'), now.strftime('%H:%M')
+    con, ban = sets(q)
+
+    if st is None:                      # lần đầu: lấy hiện trạng làm mốc đầu ngày (chưa có biến động)
+        st = {'ngay': ngay, 'dau_ngay': {'con': sorted(con), 'ban': sorted(ban)}}
+        bd = {'ngay': ngay, 'moi': {}, 'da_ban': {}, 'lich_su': []}
+    elif st['ngay'] != ngay:            # sang ngày mới: cuối hôm trước = đầu hôm nay
+        if bd.get('ngay') and (bd.get('moi') or bd.get('da_ban')):
+            bd.setdefault('lich_su', []).insert(0, {'ngay': bd['ngay'], 'moi': bd.get('moi', {}), 'da_ban': bd.get('da_ban', {})})
+        bd['lich_su'] = [h for h in bd.get('lich_su', []) if h['ngay'] != ngay][:GIU_NGAY]
+        st = {'ngay': ngay, 'dau_ngay': st.get('cuoi') or st['dau_ngay'], 'info': st.get('info', {})}
+        bd.update({'ngay': ngay, 'moi': {}, 'da_ban': {}, 'cap_nhat': gio})
+
+    c0, b0 = set(st['dau_ngay']['con']), set(st['dau_ngay']['ban'])
+    old_moi, old_ban = bd.get('moi', {}), bd.get('da_ban', {})
+    moi = {m: {**info(q, m), 'gio': old_moi.get(m, {}).get('gio', gio)} for m in sorted(con - c0)}
+    prev = st.get('info', {})
+    da_ban = {m: {**prev.get(m, {}), **old_ban.get(m, {}), **info(q, m), 'gio': old_ban.get(m, {}).get('gio', gio)} for m in sorted(ban - b0)}
+    changed = (moi, da_ban) != (old_moi, old_ban)
+    bd.update({'ngay': ngay, 'moi': moi, 'da_ban': da_ban})
+    if changed or 'cap_nhat' not in bd: bd['cap_nhat'] = gio
+    bd.setdefault('lich_su', [])
+    bd = {k: bd[k] for k in ('ngay', 'cap_nhat', 'moi', 'da_ban', 'lich_su')}
+    st['cuoi'] = {'con': sorted(con), 'ban': sorted(ban)}
+    st['info'] = {**{m: v for m, v in st.get('info', {}).items() if m in con or m in da_ban}, **{m: info(q, m) for m in con}}   # nhớ giá lúc còn hàng
+
+    os.makedirs(STATE_DIR, exist_ok=True)
+    json.dump(st, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(bd, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(f'{rel}: {ngay} · mới {len(moi)} · đã bán {len(da_ban)}' + (' (có thay đổi)' if changed else ''))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('files', nargs='+')
+    ap.add_argument('--now', help='giờ Việt Nam "YYYY-MM-DD HH:MM" (mặc định: bây giờ)')
+    ap.add_argument('--quy-rev', help='đọc quỹ hàng ở commit này thay vì file hiện tại')
+    a = ap.parse_args()
+    now = dt.datetime.strptime(a.now, '%Y-%m-%d %H:%M').replace(tzinfo=VN) if a.now else dt.datetime.now(VN)
+    for f in a.files:
+        if os.path.exists(f) or a.quy_rev: run(f, now, a.quy_rev)
+        else: print('không thấy', f, file=sys.stderr)

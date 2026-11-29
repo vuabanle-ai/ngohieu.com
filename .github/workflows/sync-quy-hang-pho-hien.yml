@@ -33,7 +33,8 @@ jobs:
               subprocess.run(['git','checkout','--','du-an/Happy-Home-Pho-Hien/quy-hang.json'])
           PY
           git diff --quiet -- du-an/Happy-Home-Pho-Hien/quy-hang.json && { echo "Chỉ đổi giờ, bỏ qua"; exit 0; }
-          git add du-an/Happy-Home-Pho-Hien/quy-hang.json
+          python3 tools/bien_dong.py du-an/Happy-Home-Pho-Hien/quy-hang.json   # căn mới / đã bán hôm nay
+          git add du-an/Happy-Home-Pho-Hien/quy-hang.json du-an/Happy-Home-Pho-Hien/bien-dong.json tools/bien-dong-trang-thai
           git commit -m "Quỹ hàng Phố Hiến: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
           git push
