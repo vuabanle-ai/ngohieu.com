@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:39 29/11/2026",
+"updated": "18:00 29/11/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -12152,21 +12152,18 @@
 },
 "KĐ-105": {
 "src": [
-"5S",
-"Home Plus",
 "Queen Land",
 "SSM",
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
 "dtxd": "355.9",
 "tcbg": "Thô",
-"huong": "Tây Nam",
+"huong": "TN",
 "bg": {
 "tts": 20128000000,
 "vay": 21632000000
@@ -12189,15 +12186,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 24143897077
-},
-{
 "src": "VHS",
 "gia": 24143897077,
 "tcbg": "Thô"
@@ -12208,7 +12196,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes, MICC, Newstarland, Novasky, SSM, VHS bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, SSM, VHS, VSL bôi đỏ"
 },
 "KĐ-107": {
 "src": [
@@ -14613,6 +14601,7 @@
 "gia": 15959639478,
 "bg": {
 "tttd": 14356841840,
+"tts": 14129000000,
 "vay": 14861850620
 },
 "quy": "Độc quyền SSM",
