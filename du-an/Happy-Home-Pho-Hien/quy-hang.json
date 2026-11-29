@@ -1,5 +1,5 @@
 {
- "updated": "11:15 29/11/2026",
+ "updated": "20:25 29/11/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -124,43 +124,26 @@
    "RM"
   ],
   "HK-73": [
-   "DML",
    "DMLQC",
    "DVQC",
    "EC",
-   "FSQC",
    "HDHQC",
    "MD",
    "MDQC",
-   "MH",
    "MICCQC",
    "MVQC",
-   "NSL",
-   "NSLQC",
    "RM",
    "RMQC",
-   "SSM",
-   "VHS",
    "VIC"
   ],
   "HK-75": [
-   "DML",
    "DMLQC",
-   "DVQC",
    "EC",
-   "FSQC",
    "HDHQC",
-   "MD",
    "MDQC",
-   "MH",
    "MICCQC",
    "MVQC",
-   "NSL",
-   "NSLQC",
-   "RM",
    "RMQC",
-   "SSM",
-   "VHS",
    "VIC"
   ],
   "HK-77": [
@@ -179,26 +162,16 @@
   "TC1-14": [
    "MICC"
   ],
-  "TC1-15": [
-   "SSM"
-  ],
   "TC1-17": [
-   "FSQC",
    "MDQC",
    "MV"
   ],
   "TC1-22": [
    "DMLQC",
-   "DVQC",
    "EC",
    "MDQC",
    "MVQC",
-   "NSL",
-   "NSLQC",
    "VIC"
-  ],
-  "TC1-25": [
-   "SSM"
   ],
   "TC1-26": [
    "HDH"
@@ -208,9 +181,7 @@
    "DV",
    "MD",
    "MDQC",
-   "MVQC",
-   "NSL",
-   "NSLQC"
+   "MVQC"
   ],
   "TC1-28": [
    "DML"
@@ -239,9 +210,6 @@
   ],
   "TC1-39": [
    "BH"
-  ],
-  "TC1-44": [
-   "FSQC"
   ],
   "TC1-47": [
    "MICC"
@@ -277,17 +245,12 @@
    "DMLQC",
    "EC",
    "HDHQC",
-   "MD",
    "MDQC",
-   "MH",
    "MICCQC",
    "MVQC",
-   "NSL",
-   "NSLQC",
    "RM",
    "RMQC",
    "SSM",
-   "VHS",
    "VIC"
   ],
   "TC1-70": [
@@ -372,12 +335,6 @@
   "TC2-34": [
    "DV"
   ],
-  "TC2-38": [
-   "SSM"
-  ],
-  "TC2-40": [
-   "MD"
-  ],
   "TC2-42": [
    "FS",
    "FSQC"
@@ -396,8 +353,7 @@
   ],
   "TC3-13": [
    "MV",
-   "RMQC",
-   "SSM"
+   "RMQC"
   ],
   "TC3-23": [
    "FS",
@@ -431,9 +387,6 @@
   "TC3-61": [
    "MICC",
    "SSM"
-  ],
-  "TC3-63": [
-   "MD"
   ],
   "TC3-65": [
    "DML"
@@ -506,6 +459,10 @@
    "since": "25/11/2026",
    "why": "bôi đỏ"
   },
+  "TC1-15": {
+   "since": "29/11/2026",
+   "why": "không còn trên bảng hàng"
+  },
   "TC1-19": {
    "since": "25/11/2026",
    "why": "bôi đỏ"
@@ -513,6 +470,10 @@
   "TC1-24": {
    "since": "25/11/2026",
    "why": "bôi đỏ"
+  },
+  "TC1-25": {
+   "since": "29/11/2026",
+   "why": "không còn trên bảng hàng"
   },
   "TC1-34": {
    "since": "24/11/2026",
@@ -524,6 +485,10 @@
   },
   "TC1-42": {
    "since": "25/11/2026",
+   "why": "bôi đỏ"
+  },
+  "TC1-44": {
+   "since": "29/11/2026",
    "why": "bôi đỏ"
   },
   "TC1-56": {
@@ -550,6 +515,14 @@
    "since": "28/11/2026",
    "why": "bôi đỏ"
   },
+  "TC2-38": {
+   "since": "29/11/2026",
+   "why": "bôi đỏ"
+  },
+  "TC2-40": {
+   "since": "29/11/2026",
+   "why": "bôi đỏ"
+  },
   "TC2-46": {
    "since": "24/11/2026",
    "why": "bôi đỏ"
@@ -568,6 +541,10 @@
   },
   "TC3-49": {
    "since": "27/11/2026",
+   "why": "bôi đỏ"
+  },
+  "TC3-63": {
+   "since": "29/11/2026",
    "why": "bôi đỏ"
   },
   "TC3-67": {
@@ -617,6 +594,35 @@
     "MD"
    ]
   },
+  "HK-73": {
+   "dq": [
+    "MD",
+    "RM",
+    "VIC"
+   ],
+   "boi_do": [
+    "DML",
+    "FSQC",
+    "NSL",
+    "NSLQC",
+    "VHS"
+   ]
+  },
+  "HK-75": {
+   "dq": [
+    "VIC"
+   ],
+   "boi_do": [
+    "DML",
+    "DVQC",
+    "FSQC",
+    "MD",
+    "NSL",
+    "NSLQC",
+    "RM",
+    "VHS"
+   ]
+  },
   "HK-77": {
    "dq": [
     "MICC"
@@ -630,19 +636,22 @@
     "MV"
    ],
    "boi_do": [
+    "FSQC",
     "MD",
     "VHS"
    ]
   },
   "TC1-22": {
    "dq": [
-    "NSL",
     "VIC"
    ],
    "boi_do": [
     "DML",
+    "DVQC",
     "FSQC",
     "MD",
+    "NSL",
+    "NSLQC",
     "RM",
     "VHS"
    ]
@@ -650,12 +659,13 @@
   "TC1-27": {
    "dq": [
     "DV",
-    "MD",
-    "NSL"
+    "MD"
    ],
    "boi_do": [
     "DML",
     "FSQC",
+    "NSL",
+    "NSLQC",
     "VHS",
     "VIC"
    ]
@@ -682,14 +692,25 @@
   "TC1-68": {
    "dq": [
     "DML",
-    "MD",
-    "NSL",
     "RM",
     "SSM",
     "VIC"
    ],
    "boi_do": [
-    "FSQC"
+    "DVQC",
+    "FSQC",
+    "MD",
+    "NSL",
+    "NSLQC",
+    "VHS"
+   ]
+  },
+  "TC1-70": {
+   "dq": [
+    "DV"
+   ],
+   "boi_do": [
+    "DV"
    ]
   },
   "TC2-30": {
@@ -726,12 +747,12 @@
   },
   "TC3-13": {
    "dq": [
-    "MV",
-    "SSM"
+    "MV"
    ],
    "boi_do": [
     "HDHQC",
     "MD",
+    "SSM",
     "VHS"
    ]
   },
