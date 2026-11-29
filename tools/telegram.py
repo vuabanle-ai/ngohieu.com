@@ -21,8 +21,11 @@ def _api(token, method, **params):
 def chat_id(token):
     if os.environ.get('TELEGRAM_CHAT_ID'): return os.environ['TELEGRAM_CHAT_ID']
     if os.path.exists(CHAT_FILE): return json.load(open(CHAT_FILE))['chat_id']
-    for u in _api(token, 'getUpdates').get('result', []):
-        c = (u.get('message') or {}).get('chat') or {}
+    ups = _api(token, 'getUpdates').get('result', [])
+    try: print('Bot:', '@' + _api(token, 'getMe')['result'].get('username', '?'), '· số tin chờ:', len(ups), file=sys.stderr)
+    except Exception as e: print('getMe lỗi:', e, file=sys.stderr)
+    for u in ups:
+        c = (u.get('message') or u.get('my_chat_member') or {}).get('chat') or {}
         if c.get('type') == 'private':
             json.dump({'chat_id': c['id'], 'ten': ' '.join(filter(None, [c.get('first_name'), c.get('last_name')]))},
                       open(CHAT_FILE, 'w'), ensure_ascii=False)
