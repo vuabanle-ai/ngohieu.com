@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "04:36 29/11/2026",
+"updated": "09:39 29/11/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1085,21 +1085,6 @@
 "vay": 15725000000
 },
 "quy": "Độc quyền Tân Hương Phát"
-},
-"KĐ5-76": {
-"src": [
-"VHS"
-],
-"loai": "Shophouse",
-"dt": "84",
-"dtxd": "323.9",
-"tcbg": "Bàn giao hoàn thiện",
-"gia": 18925567236,
-"bg": {
-"tttd": 15747667836,
-"tts": 14565768140,
-"vay": 16618333946
-}
 },
 "KĐ6-103": {
 "src": [
@@ -16997,6 +16982,10 @@
 "KĐ5-67": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+},
+"KĐ5-76": {
+"since": "29/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VHS"
 },
 "KĐ6-03": {
 "since": "26/11/2026",
