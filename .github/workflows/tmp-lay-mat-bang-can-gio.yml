@@ -1,0 +1,45 @@
+name: TMP lay mat bang Can Gio
+on:
+  push:
+    branches: [tmp-can-gio]
+    paths: ['.github/workflows/tmp-lay-mat-bang-can-gio.yml']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: tmp-can-gio}
+      - run: pip install pillow
+      - name: Tai
+        run: |
+          mkdir -p raw out
+          for p in "A_full:1_wxDcgzOS_-CYP8wgR9wcxYunwZGROVd" "A_100x70:1Ygu5Mzhg3nBBbuF7_9y5NEyjdC0Jfi72" "A_tmb1:1AmdbRFuVLSZUEHTLPt5N4Sq8wP_XrCe5" "A_cu:1gG3eGr_RXe9IVIVH9FJFLoROnfdgZtjr"; do
+            n=${p%%:*}; id=${p#*:}
+            curl -sL -o raw/$n.jpg "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            ls -la raw/$n.jpg; file raw/$n.jpg
+          done
+      - name: Thu nho
+        run: |
+          python3 - <<'PY'
+          from PIL import Image; Image.MAX_IMAGE_PIXELS=None
+          import glob,os,json
+          info={}
+          for f in glob.glob('raw/*.jpg'):
+            n=os.path.basename(f)[:-4]
+            try: im=Image.open(f)
+            except Exception as e: info[n]=str(e); continue
+            info[n]=im.size
+            im=im.convert('RGB')
+            s=min(1,12000/max(im.size)); im2=im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)
+            im2.save(f'out/{n}_12k.jpg',quality=82)
+            s=1800/max(im.size); im.resize((int(im.width*s),int(im.height*s))).save(f'out/{n}_s.jpg',quality=85)
+          json.dump(info,open('out/info.json','w'))
+          print(info)
+          PY
+          ls -la out
+      - run: |
+          git config user.name ngohieu-bot; git config user.email ngohieu-bot@users.noreply.github.com
+          mkdir -p tmp-cg && mv out/* tmp-cg/ && git add tmp-cg && git commit -m "tmp: mat bang Can Gio" && git push
