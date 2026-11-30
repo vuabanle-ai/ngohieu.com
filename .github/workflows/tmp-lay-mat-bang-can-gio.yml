@@ -16,7 +16,7 @@ jobs:
       - name: Tai
         run: |
           mkdir -p raw out
-          for p in "A_full:1_wxDcgzOS_-CYP8wgR9wcxYunwZGROVd" "A_100x70:1Ygu5Mzhg3nBBbuF7_9y5NEyjdC0Jfi72" "A_tmb1:1AmdbRFuVLSZUEHTLPt5N4Sq8wP_XrCe5" "A_cu:1gG3eGr_RXe9IVIVH9FJFLoROnfdgZtjr"; do
+          for p in "A_100x70:1Ygu5Mzhg3nBBbuF7_9y5NEyjdC0Jfi72"; do
             n=${p%%:*}; id=${p#*:}
             curl -sL -o raw/$n.jpg "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
             ls -la raw/$n.jpg; file raw/$n.jpg
@@ -33,7 +33,7 @@ jobs:
             except Exception as e: info[n]=str(e); continue
             info[n]=im.size
             im=im.convert('RGB')
-            s=min(1,12000/max(im.size)); im2=im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)
+            im.crop((0,0,im.width//2+400,im.height)).save(f'out/{n}_L.jpg',quality=93); im.crop((im.width//2-400,0,im.width,im.height)).save(f'out/{n}_R.jpg',quality=93); continue; s=min(1,12000/max(im.size)); im2=im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)
             im2.save(f'out/{n}_12k.jpg',quality=82)
             s=1800/max(im.size); im.resize((int(im.width*s),int(im.height*s))).save(f'out/{n}_s.jpg',quality=85)
           json.dump(info,open('out/info.json','w'))
