@@ -236,6 +236,7 @@ def main():
     out = {'ver': VER, 'updated': now.strftime('%H:%M %d/%m/%Y'), 'nguon': 'Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG',
            'doc_duoc': sorted(ok), 'available': dict(sorted(avail.items())), 'check': dict(sorted(check.items())), 'sold': dict(sorted(sold.items()))}
     changed = {k: prev.get(k) for k in ('available', 'check', 'sold')} != {k: out[k] for k in ('available', 'check', 'sold')}
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(('THAY ĐỔI' if changed else 'KHÔNG ĐỔI'), f'còn {len(avail)} · check {len(check)} · đã bán {len(sold)} · đọc được {len(ok)}/{len(CFG["nguon"])} nguồn')
 
