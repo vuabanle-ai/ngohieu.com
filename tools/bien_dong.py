@@ -32,6 +32,7 @@ DU_AN = {
     'du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json': [(None, 'Hải Vân Bay · Bạch Vân', 'https://ngohieu.com/du-an/Vinhomes-Hai-Van-Bay/')],
     'du-an/Vinhomes-King-Park/quy-hang.json': [(None, 'King Park', 'https://ngohieu.com/du-an/Vinhomes-King-Park/')],
     'du-an/Vinhomes-Global-Gate-Co-Loa/quy-hang.json': [(None, 'Vin Cổ Loa', 'https://ngohieu.com/du-an/Vinhomes-Global-Gate-Co-Loa/')],
+    'du-an/Vinhomes-Green-Paradise-Can-Gio/quy-hang.json': [(None, 'Green Paradise Cần Giờ', 'https://ngohieu.com/du-an/Vinhomes-Green-Paradise-Can-Gio/')],
 }
 
 

@@ -1,0 +1,155 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Vinhomes Green Paradise Cần Giờ = các link bảng hàng đại lý ở tab 'CẦN GIỜ' của sheet CHECK ĐL HUONG (anh Hiếu chỉ định 30/11/2026). Không có 'tabs' = đọc mọi tab đang hiện có mã căn; tab tên có ĐQ/độc quyền = quỹ độc quyền. Nguồn lỗi (riêng tư) thì bỏ qua.",
+ "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
+ "check_tab": "CẦN GIỜ",
+ "nguon": [
+  {
+   "ten": "SSM",
+   "id": "1-_kdVqk-A-Ru267KkzQJQdgLuHB_LzYomljMvR66D2w"
+  },
+  {
+   "ten": "SVH",
+   "id": "1wDN_gtwOrOdpRnLvRDrko3P91STVpOEb-axRRObDDe4"
+  },
+  {
+   "ten": "VHS",
+   "id": "1vKopAAb2S_felAl4VGyk7aevmUrtZsh_H4FlwQJPkiM"
+  },
+  {
+   "ten": "QLG",
+   "id": "1n0xa80QBIlBVdqWD2ibjJ9rhSDUPfMt_rarg7GMy_rA"
+  },
+  {
+   "ten": "LM BH - HG",
+   "id": "1rvsswbWUfwxLvLhxntaN-BC25hMLxMKLvC4i7PEUHCw"
+  },
+  {
+   "ten": "Elite Capital",
+   "id": "1xzhykxaCIrt3Q-XXl5ZeybyuepsA1kjdBBmz6n-EwF0"
+  },
+  {
+   "ten": "MDLand",
+   "id": "19xhdVPkVTHuuilz8c8cgCUkJV5lpDovHdCjxOxjhozE"
+  },
+  {
+   "ten": "Novasky",
+   "id": "1s6zVuw2fT7-fZ92M6DhYs0CRnEi1C2dbDADGB11m4II"
+  },
+  {
+   "ten": "VSR",
+   "id": "1ogucOY4Go0xy52Y_RBAcEvuEH2uOOWPOAdAzQCj6ZLg"
+  },
+  {
+   "ten": "Minh Minh",
+   "id": "10uKQL42gohOOBVA23EyU53BaJmJgBDwQjJWKscWEMJs"
+  },
+  {
+   "ten": "MICC",
+   "id": "1LRP6w6OnRN9gQWcgZDvChgm4gmFAjwm6MEL4mP5lLeI"
+  },
+  {
+   "ten": "Phúc Lộc",
+   "id": "1oouCiVCSeNg9aGyq8RK_KVNO_SNSbvmY9P6QV__VZkQ"
+  },
+  {
+   "ten": "Tân Thời Đại",
+   "id": "1TU9lPTCc2AHi0bXqPOubBssaWJsanPbJPvMLjtTRNeM"
+  },
+  {
+   "ten": "Đất Việt",
+   "id": "1MVpJ6_dLa0gnPZflZDcAB4psgwgVfu4roghg6DKo8AI"
+  },
+  {
+   "ten": "QHomes",
+   "id": "1RnUln8hrV6QALvmcucGmHcLjD6Zl7BEIWzPjqB59XxE"
+  },
+  {
+   "ten": "AKA",
+   "id": "1c3MK7DEWw8jqLDeXong2_x_IkDxH0nYfJPfFNlecg14"
+  },
+  {
+   "ten": "QCBest",
+   "id": "1NdfgEzr8Y-vI2JnmCWFkcViWLm-bzL37nmubNi6XGco"
+  },
+  {
+   "ten": "FS",
+   "id": "1rV4COLALdI9Utjv5_wrgJUDqgI3p5a2c"
+  },
+  {
+   "ten": "Việt Á Land",
+   "id": "1_LySy0hqtoRDdGnGW4fZzt30mkxWsGbP1STo_0hVKl4"
+  },
+  {
+   "ten": "Việt Á Land 2",
+   "id": "1pnVpHttGSAk1HMla1vrQilYdOJRHLZf6ytqjLAxtWDg"
+  },
+  {
+   "ten": "CEN HN",
+   "id": "1HizrzPrAV0Ob39494xniXPz9FzAh7_4m_dRYEklg2yc"
+  },
+  {
+   "ten": "Joy Homes",
+   "id": "12wpLnQylo9mQYKa3NAPKA3wEOcJil0gh3BuRa3o9qRA"
+  },
+  {
+   "ten": "Thiên Phúc",
+   "id": "1ZzySG2cPtSBuDyIabDicXqdN-HI6kMqMRB39FlQhHro"
+  },
+  {
+   "ten": "Kingland",
+   "id": "1q5RX5CYGO6ND5uGyzLJTT5pB3T7wxBwYdYnPOAEmzvI"
+  },
+  {
+   "ten": "STH",
+   "id": "1iriOa34H99Im5P5b7y4A1q3_n8_05fKF"
+  },
+  {
+   "ten": "Mayhomes",
+   "id": "1AuN7y8h2Ts4ipRmQKZ2cmsPnqrga_cOHbSTt7lJkQHc"
+  },
+  {
+   "ten": "CBest",
+   "id": "1zCyMFlEh5yba9U1bjLbyTXxBIa4ewRgV3HLEv5DRAoo"
+  },
+  {
+   "ten": "MGLand",
+   "id": "18Q5J9gIOQ71nq481M8MzrGa3NGmMeNlk"
+  },
+  {
+   "ten": "THP",
+   "id": "1DjOymL95bAgZxaBmM339WRhV6bUpEETXeF4IvnoXUms"
+  },
+  {
+   "ten": "VSL",
+   "id": "1AmLA6V3GAeW9-TeJf3gkExaMQLvcG2O5Ri1ckPJMOK4"
+  },
+  {
+   "ten": "NPĐ",
+   "id": "1KfjolIrpSlZ9m0jPwPVtRpmpPxslY2bqniAvEx2oUTk"
+  },
+  {
+   "ten": "Newgen",
+   "id": "1lBgtsbk0dGmNCbLlAg5KpkYSsiLynxOAidlKho9NslE"
+  },
+  {
+   "ten": "HD Homes",
+   "id": "1OLy1_fOYRc0KvQ5lXK3dGGEx8MtZAHhw"
+  },
+  {
+   "ten": "Newstarland",
+   "id": "1s3sw0GLewiACYtkhsiYMFsAPy_ln2YlRuCPvMGpyvCE"
+  },
+  {
+   "ten": "BHS",
+   "id": "1GIXAaBXypqTVmrjoNiBcvm_FjAJHc-dr"
+  },
+  {
+   "ten": "VNX",
+   "id": "1cDiukYdJeOOVNbs53hl-P2r2Tn0cGLI-OnF-eR3ugrI"
+  },
+  {
+   "ten": "VHS (2)",
+   "id": "134mWLnlTgdsGXjJ8JIbUHB00AaXLjPFQ9sS0qBzwuHY"
+  }
+ ]
+}
