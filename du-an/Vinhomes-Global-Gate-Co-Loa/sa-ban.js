@@ -119,14 +119,18 @@ function inset(pts, d) {
   return out;
 }
 
-let mode = 'mo-ban', sel = -1, hov = -1;
+let mode = 'mo-ban', sel = -1, hov = -1, loai = 'all';
+const TMC = new THREE.Color(0x7b3fe4), LDC = new THREE.Color(0xff8a00), MUTE = new THREE.Color(0xffffff);
 // 2D giữ màu gốc bản đồ: chỉ phủ mờ căn đã bán / căn đang chọn, căn còn hàng & check hàng có viền
 function fillOf(L) {
   if (L.i === sel) return [SEL, .55];
   if (L.i === hov) return [SEL, .25];
+  if (loai !== 'all' && (loai === 'tm') !== (L.t === 'S')) return [MUTE, .78];   // lọc Lâu dài / TMDV: làm mờ loại còn lại
   if (L.av) return [AV, .88];      // còn hàng: bôi xanh
   if (L.ck) return [CK, .9];     // check admin: bôi vàng
   if (L.sd) return [SD, .85];      // đã bán: bôi xám
+  if (loai === 'tm') return [TMC, .32];
+  if (loai === 'ld') return [LDC, .22];
   return [SD, 0];                 // còn lại: giữ nguyên màu chủ đầu tư
 }
 function paint(L) {
@@ -220,6 +224,7 @@ function placeBadges() {
       else if (kept.some(([kx, ky]) => Math.abs(kx - x) < bw && Math.abs(ky - y) < bhh)) vis = false;
       else kept.push([x, y]);
     }
+    if (b.sp.userData.hideF) vis = false;
     b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
     b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
@@ -284,15 +289,16 @@ const VIEWS = {
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
-  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-TH">Tinh Hoa</button><button data-v="z-TV">Thịnh Vượng</button><button data-v="z-CT">Cát Tường</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
+  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-TH">Tinh Hoa</button><button data-v="z-TV">Thịnh Vượng</button><button data-v="z-CT">Cát Tường</button><i class="zs"></i><button data-f="all" class="on">Tất cả</button><button data-f="ld">Lâu dài</button><button data-f="tm">TMDV</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
   document.querySelector('.brand span').textContent = 'Cổ Loa · Đông Anh · Sa bàn 2D'; document.title = 'Sa bàn Vinhomes Global Gate Cổ Loa';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = '3 phân khu';
   $('q').placeholder = 'Tìm mã căn, VD: TN6-212, TV1.SP-12' }
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.f) { loai = b.dataset.f; document.querySelectorAll('#chips button[data-f]').forEach(x => x.classList.toggle('on', x === b)); badges.forEach(o => { const ok = loai === 'all' || (loai === 'tm') === (o.L.t === 'S'); o.sp.userData.hideF = !ok }); paintAll(); window.__track && window.__track('loc_loai', { loai }); return }
   if (b.dataset.v === 'soon') { $('qm').textContent = 'Phân khu ' + b.textContent.replace('sắp có', '').trim() + ' đang được dựng, anh chị quay lại sau nhé.'; openSide(); return }
-  document.querySelectorAll('#chips button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#chips button[data-v]').forEach(x => x.classList.toggle('on', x === b));
   window.__track && window.__track('xem_khu', { view: b.dataset.v });
   VIEWS[b.dataset.v]?.();
 });
