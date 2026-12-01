@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "20:04 01/12/2026",
+"updated": "20:46 01/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -688,9 +688,14 @@
 "SVH"
 ],
 "loai": "LK",
-"dtxd": "13.179.841.553",
+"dtxd": "279,4",
 "tcbg": "Thô có thang",
-"huong": "279,4"
+"huong": "279,4",
+"gia": 14523424244,
+"bg": {
+"tts": 13293103935,
+"vay": 14873734396
+}
 },
 "SX11-06": {
 "src": [
@@ -5518,10 +5523,15 @@
 "SVH",
 "Tân Thời Đại"
 ],
-"loai": "LK",
-"dtxd": "29.576.052.616",
-"tcbg": "14/09/2026",
-"huong": "346,4"
+"loai": "LK- cam kết thuê",
+"dtxd": "346,4",
+"tcbg": "Hoàn thiện Tầng 1",
+"huong": "346,4",
+"gia": 32578146025,
+"bg": {
+"tts": 30061809184,
+"vay": 32495646025
+}
 },
 "TL-123": {
 "src": [
@@ -14676,9 +14686,14 @@
 ],
 "loai": "LK",
 "dt": "80.2",
-"dtxd": "13.218.913.478",
-"tcbg": "Thô Có Thang",
-"huong": "254,9"
+"dtxd": "254.9",
+"tcbg": "Thô có thang",
+"huong": "Đông Bắc",
+"gia": 14566766049,
+"bg": {
+"tts": 13333023527,
+"vay": 14918358053
+}
 },
 "VT-242": {
 "src": [
