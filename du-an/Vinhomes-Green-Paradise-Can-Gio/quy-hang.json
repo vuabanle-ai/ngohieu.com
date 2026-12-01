@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "00:35 02/12/2026",
+"updated": "00:41 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -16,6 +16,7 @@
 "Newgen",
 "Newstarland",
 "Novasky",
+"Phúc Lộc",
 "QCBest",
 "QHomes",
 "QLG",
@@ -10327,6 +10328,7 @@
 },
 "VN48-520": {
 "src": [
+"Phúc Lộc",
 "QHomes",
 "Việt Á Land"
 ],
@@ -11889,6 +11891,7 @@
 },
 "VN66-23": {
 "src": [
+"Phúc Lộc",
 "Việt Á Land"
 ],
 "loai": "SL",
