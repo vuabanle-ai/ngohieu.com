@@ -192,9 +192,9 @@ const badges = [];
   const stickG = new THREE.CylinderGeometry(.35, .35, 1, 6);
   for (const L of lots) {
     const q = AVL[L.code] || CHK[L.code], gia = q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
-    if (!gia || SOLD[L.code]) continue;
+    if (!q || SOLD[L.code]) continue;   // căn tô màu: có giá thì hiện giá, chưa có giá thì hiện mã căn
     const chk = !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
-    const t = (gia / 1e9).toFixed(2).replace('.', ',') + ' tỷ';
+    const t = gia ? (gia / 1e9).toFixed(2).replace('.', ',') + ' tỷ' : L.code;
     g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 22;
     g.beginPath(); g.roundRect(14, 14, 484, 172, 86); g.fill(); g.stroke();
     let px = 118; g.font = `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
@@ -204,7 +204,7 @@ const badges = [];
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
     sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
-    badges.push({ sp, st, L, gia, chk });
+    badges.push({ sp, st, L, gia: gia || Infinity, chk });
   }
   badges.sort((a, b) => (b.chk - a.chk) || (a.gia - b.gia));
 }
