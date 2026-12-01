@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "21:41 01/12/2026",
+"updated": "21:46 01/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -3618,6 +3618,11 @@
 "tcbg": "Thô có thang",
 "huong": "ĐB",
 "gia": 16510186660,
+"bg": {
+"tttd": 16345637813,
+"tts": 15121058762,
+"vay": 16919981099
+},
 "offers": [
 {
 "src": "Mayhomes",
