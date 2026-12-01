@@ -596,13 +596,60 @@ $('srch').onsubmit = e => {
 };
 
 drawMap();
-Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([q, mb]) => {
- Q = q; MB = mb; const tong = Object.keys(q.available || {}).length;
- $('upd').innerHTML = `Còn <b>${tong}</b> căn · cập nhật ${esc(q.updated)}`;
+// ----- Đọc bảng hàng trực tiếp mỗi lần mở trang (cùng cách đọc với tools/auto_sync_parkland.py) -----
+const SHEET = '1-S0b8jdNj-v4xPEPEk8bh8sZi3sUxdV5Mto10_1obVM';
+const GIDS = { P1: 445445934, P2: 814004708, P3: 263378945, P5: 1069629230, P6: 1978268119, P8: 1231632361, M1: 399488666, M3: 1389856121 };
+const htmlv = gid => fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/htmlview/sheet?headers=false&gid=${gid}&t=${Date.now()}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.text() });
+function bang(t) {
+ const doc = new DOMParser().parseFromString(t, 'text/html'), nen = {};
+ const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n');
+ for (const [, k, v] of css.matchAll(/\.ritz \.waffle \.(s\d+)\{([^}]*)\}/g)) { const m = v.match(/background-color:([^;]+)/); nen[k] = m ? m[1].trim().toLowerCase() : '' }
+ const tb = doc.querySelector('tbody'); if (!tb) throw 'no table';
+ return [...tb.querySelectorAll('tr')].map(tr => { const cells = [];
+  for (const td of tr.querySelectorAll('td')) { const bg = nen[(td.className || '').split(' ')[0]] || '', cs = +(td.getAttribute('colspan') || 1);
+   cells.push([td.textContent.trim(), bg]); for (let k = 1; k < cs; k++) cells.push(['', bg]) }
+  return cells });
+}
+const loaiS = s => { s = s.toUpperCase().replace(/\s+/g, '').replace(/BR/g, 'PN'); return s.startsWith('ST') ? 'Studio' : s };
+const huongS = s => s.toUpperCase().replace(/_/g, '-').replace(/DN/g, 'ĐN').replace(/DB/g, 'ĐB');
+const soS = s => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? null : v };
+function docToa(t) {
+ const rows = bang(t), tim = n => rows.find(r => r.length && r[0][0].toUpperCase().startsWith(n));
+ const hdr = tim('TẦNG/CĂN'); if (!hdr) throw 'no header';
+ const idx = []; for (let i = 1; i < hdr.length; i++) if (hdr[i][0] && !hdr[i][0].toUpperCase().includes('TẦNG')) idx.push(i);
+ const dong = n => { const r = tim(n); return idx.map(i => r && i < r.length ? r[i][0] : '') };
+ const vr = tim('VIEW'); let last = ''; const view = idx.map(i => { if (vr && i < vr.length && vr[i][0]) last = vr[i][0]; return last });
+ const [a, b, h, l] = [dong('DT TIM'), dong('DT TT'), dong('HƯỚNG'), dong('LOẠI')];
+ const cot = idx.map((i, n) => ({ c: hdr[i][0], tim: soS(a[n]), tt: soS(b[n]), h: huongS(h[n]), l: loaiS(l[n]), v: view[n] }));
+ const tang = [], o = [];
+ for (const r of rows) {
+  const f = r.length ? r[0][0] : ''; if (!/^\d{1,2}[A-Z]?$/.test(f)) continue;
+  tang.push(f); o.push(idx.map(i => { const [v, bg] = i < r.length ? r[i] : ['', '']; const dq = v.includes('*') || bg === '#00ff00'; const nn = v.replace(/\D/g, ''); let g = nn ? +nn : 0; if (g && g < 100) g = 0; return g && dq ? -g : g }));
+ }
+ return { cot, tang, o };
+}
+async function liveQ() {
+ const ks = Object.keys(GIDS), ts = await Promise.all(ks.map(k => htmlv(GIDS[k])));
+ const toa = {}; ks.forEach((k, n) => toa[k] = docToa(ts[n]));
+ const available = {};
+ for (const [k, d] of Object.entries(toa)) d.tang.forEach((f, i) => d.o[i].forEach((g, j) => { if (g) available[`${k}.${f}${d.cot[j].c}`] = { loai: d.cot[j].l, dt: d.cot[j].tt, gia: Math.abs(g) * 1e6, ...(g < 0 ? { dq: 1 } : {}) } }));
+ const now = new Date();
+ return { live: 1, updated: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + now.toLocaleDateString('vi-VN'), toa, available };
+}
+function apply(q) {
+ Q = q; const tong = Object.keys(q.available || {}).length;
+ $('upd').innerHTML = `Còn <b>${tong}</b> căn · ${q.live ? '<span style="color:#25b768">●</span> trực tiếp' : 'cập nhật'} ${esc(q.updated)}`;
  const tc = Object.values(q.toa).reduce((a, d) => a + d.tang.length * d.cot.length, 0);
  $('sCan').textContent = `≈ ${tc.toLocaleString('vi-VN')} căn`; $('sCon').textContent = `${tong.toLocaleString('vi-VN')} căn`;
+}
+let first = true;
+Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([q, mb]) => {
+ MB = mb; apply(q); first = false;
  const k0 = new URLSearchParams(location.search).get('toa'); show(TOA[k0] ? k0 : cur);
-}).catch(() => { $('gw').innerHTML = '<div class="load">Chưa tải được bảng hàng, vui lòng thử lại sau ít phút.</div>' });
+}).catch(() => { $('gw').innerHTML = '<div class="load">Đang tải bảng hàng…</div>' }).finally(() => {
+ const lay = () => liveQ().then(q => { apply(q); show(cur) }).catch(e => console.warn('Bảng hàng trực tiếp chưa đọc được, dùng bản lưu', e));
+ lay(); setInterval(() => { if (!document.hidden) lay() }, 5 * 60 * 1000);
+});
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 </body>
