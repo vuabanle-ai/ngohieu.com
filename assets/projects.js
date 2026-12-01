@@ -26,7 +26,7 @@ export const PROJECTS = [
  {id:'sunshine-legend',name:'Sunshine Legend City',dev:'Sunshine Group',area:'Hà Nội',type:'cao',tags:[]},
  {id:'alluvia',name:'Alumi & Alluvia Xuân Cầu',dev:'',area:'Xuân Cầu, Văn Giang, Hưng Yên',type:'ca-hai',tags:[]},
  {id:'harbor-skyline',name:'The Harbor Skyline Vũ Yên',dev:'MIK Group',area:'Vũ Yên, Hải Phòng',type:'cao',tags:[]},
- {id:'imperia-ocean-city',name:'The Parkland – Imperia Ocean City',dev:'MIK Group',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-The-Parkland/anh-the-parkland.jpg',saban:'/du-an/Imperia-The-Parkland/',note:'8 tòa P1, P2, P3, P5, P6, P8, M1, M3 · bảng tầng từng căn, giá, hướng, view · layout tầng điển hình · quỹ căn tự cập nhật'},
+ {id:'imperia-ocean-city',name:'The Parkland – Imperia Ocean City',dev:'MIK Group',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/The-Parkland/anh-the-parkland.jpg',saban:'/du-an/The-Parkland/',note:'8 tòa P1, P2, P3, P5, P6, P8, M1, M3 · bảng tầng từng căn, giá, hướng, view · layout tầng điển hình · quỹ căn tự cập nhật'},
  {id:'the-cityon',name:'The CityOn - Imperia Ocean City',dev:'MIK Group',area:'Vinhomes Ocean Park 3, Văn Giang, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-The-Cityon/anh-the-cityon.jpg',saban:'/du-an/Imperia-The-Cityon/',note:'Tòa A2 – 601 căn Studio đến Penthouse · bảng tầng từng căn, giá, hướng, view · quỹ độc quyền · quỹ căn tự cập nhật'},
  {id:'cosmopolitan',name:'The Cosmopolitan',dev:'MIK Group',area:'',type:'cao',tags:[]},
  {id:'magnolia',name:'The Magnolia',dev:'MIK Group',area:'Phố Nối, Hưng Yên',type:'cao',tags:[]},
@@ -50,6 +50,6 @@ export const BIEN_DONG = {
  'hai-van-bay':{src:['/du-an/Vinhomes-Hai-Van-Bay/bien-dong.json','/du-an/Vinhomes-Hai-Van-Bay/bien-dong-vinh-may.json','/du-an/Vinhomes-Hai-Van-Bay/bien-dong-bach-van.json']},
  'ha-long-xanh':{src:['/du-an/Vinhomes-Global-Gate-Ha-Long/bien-dong.json']},
  'king-park':{src:['/du-an/Vinhomes-King-Park/bien-dong.json']},
- 'imperia-ocean-city':{src:['/du-an/Imperia-The-Parkland/bien-dong.json']},
+ 'imperia-ocean-city':{src:['/du-an/The-Parkland/bien-dong.json']},
  'the-cityon':{src:['/du-an/Imperia-The-Cityon/bien-dong.json']},
 };

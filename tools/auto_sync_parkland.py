@@ -6,7 +6,7 @@ Nguồn: sheet "JH - BẢNG HÀNG THE PARKLAND" (công khai), mỗi tòa một t
   mỗi dòng tầng (02 … 35, 12A, 15A): ô có giá (triệu, gồm VAT chưa KPBT) = còn hàng, ô trống = đã bán / khóa.
   Giá ghi dạng *4217* hoặc ô tô xanh lá = quỹ độc quyền.
 Đọc qua trang htmlview của Google Sheets (giữ nguyên chữ "12A" và màu ô), không cần thư viện ngoài.
-Ghi du-an/Imperia-The-Parkland/quy-hang.json:
+Ghi du-an/The-Parkland/quy-hang.json:
   toa: {P1: {cot:[{c,tim,tt,h,l,v}], tang:[...], o:[[giá triệu | 0 hết | -giá nếu độc quyền]]}}
   available: {mã: {loai, dt, gia(đ), dq?}}, sold: {mã: {}}  (để tools/bien_dong.py báo căn mới / đã bán)
 Dùng:  python3 tools/auto_sync_parkland.py [thư_mục_html_thử]
@@ -14,7 +14,7 @@ Dùng:  python3 tools/auto_sync_parkland.py [thư_mục_html_thử]
 import html as H, json, os, re, sys, datetime, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'du-an', 'Imperia-The-Parkland', 'quy-hang.json')
+OUT = os.path.join(ROOT, 'du-an', 'The-Parkland', 'quy-hang.json')
 SHEET = '1-S0b8jdNj-v4xPEPEk8bh8sZi3sUxdV5Mto10_1obVM'
 TABS = {'P1': 445445934, 'P2': 814004708, 'P3': 263378945, 'P5': 1069629230,
         'P6': 1978268119, 'P8': 1231632361, 'M1': 399488666, 'M3': 1389856121}

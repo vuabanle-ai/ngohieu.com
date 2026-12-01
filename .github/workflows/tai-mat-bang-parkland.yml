@@ -22,7 +22,7 @@ jobs:
         run: |
           git config user.name "ngohieu-bot"
           git config user.email "ngohieu-bot@users.noreply.github.com"
-          git add du-an/Imperia-The-Parkland/mb
+          git add du-an/The-Parkland/mb
           git diff --cached --quiet && { echo "Không đổi"; exit 0; }
           git commit -m "Mặt bằng The ParkLand: tổng thể, mặt bằng tầng, layout căn"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
