@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "20:46 01/12/2026",
+"updated": "20:51 01/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -4648,10 +4648,11 @@
 "SVH",
 "Tân Thời Đại"
 ],
-"loai": "LK",
-"dtxd": "22.318.540.624",
-"tcbg": "14/09/2026",
-"huong": "325,3"
+"loai": "LK- cam kết thuê",
+"dtxd": "325,3",
+"tcbg": "Hoàn thiện Tầng 1",
+"huong": "Bắc",
+"gia": 24589979612
 },
 "TL-1051": {
 "src": [
