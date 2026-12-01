@@ -130,6 +130,8 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 .c3r{position:absolute;right:8px;bottom:8px;left:8px;display:flex;align-items:center;gap:8px;z-index:2;background:rgba(255,255,255,.92);color:#24262a;border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:700}
 .c3r input{flex:1;accent-color:var(--gr)}
 .h3{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.85);color:#555;border-radius:10px;padding:4px 8px;font-size:11.5px}
+.pl{position:relative;line-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.pl img{width:100%;display:block;border:0;border-radius:0;cursor:default}.pl svg{position:absolute;inset:0;width:100%;height:100%}.pl polygon[data-ma]:not([data-ma=""]){cursor:pointer}.pl polygon[data-ma]:not([data-ma=""]):hover{fill:rgba(227,27,35,.4)!important}
+.g td.t{cursor:pointer}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -173,7 +175,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
   <div id="g3" aria-label="Sa bàn 3D tòa A2"><div class="c3" id="c3"><button data-m="all" class="on">Tất cả căn</button><button data-m="con">Chỉ căn còn hàng</button><button data-m="dq" style="color:#b3121c">★ Độc quyền</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem giá</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="1" max="1" value="1" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
   <div class="gw" id="gw" hidden><div class="load">Đang tải bảng hàng…</div></div>
   <div class="lg"><span><i style="background:var(--het)"></i>Đã bán / chưa mở bán</span><span><i style="background:var(--dq)"></i>Quỹ độc quyền</span><span><i style="background:#9aa0a6"></i>Lõi thang · khối đế shop</span><span>Số trong ô: giá tỷ đồng (gồm VAT, chưa KPBT)</span></div>
-  <div class="sec">Layout tầng điển hình tòa A2 (tầng 2 – 31)</div>
+  <div class="sec" id="mbT" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Mặt bằng tầng <select id="fsel" aria-label="Chọn tầng" style="font:inherit;font-weight:800;border:2px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;background:var(--pan);color:inherit"></select><small id="fcnt" style="color:var(--mut);font-weight:600;font-size:13px"></small></div>
   <div class="lay" id="lay"></div>
  </section>
 </main>
@@ -248,7 +250,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
    <div id="cPt"></div>
    <div class="gift" id="cGift"></div>
   </div>
-  <div class="sec" style="padding:0 18px">Vị trí căn trên mặt bằng tầng</div>
+  <div class="sec" style="padding:0 18px">Layout căn hộ</div>
   <div class="lay" id="cLay"></div>
   <div class="cact"><a id="cZalo" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo hỏi căn này</a><button id="cClose" type="button">Đóng</button></div>
  </div>
@@ -271,6 +273,42 @@ const tyFull = trieu => (trieu / 1000).toFixed(3).replace(/0+$/, '').replace(/\.
 const dongTy = d => tyFull(Math.round(d / 1e6));
 const m2 = v => v == null ? '' : String(v).replace('.', ',') + ' m²';
 const LAY = 'layout-tang-a2.jpg';
+let MB = null;                                   // mat-bang.json: mặt bằng từng tầng + layout căn
+const planOf = f => MB && MB.plans[MB.floors[f]];
+// đa giác các căn của 1 tầng (gồm tầng trên của căn duplex lấy từ mặt bằng tầng dưới)
+function shapesFor(f) {
+ const k = MB && MB.floors[f]; if (!k) return null; const out = {};
+ for (const u of MB.plans[k].units) if (u.s) out[u.c] = poly(u.s);
+ for (const p of Object.values(MB.plans)) if (p.upper && p.upper.plan === k) for (const u of p.upper.units) if (!out[u.c] && u.s) out[u.c] = poly(u.s);
+ return out;
+}
+function unitOf(f, cn) {
+ const k = MB && MB.floors[f]; if (!k) return null;
+ const u = MB.plans[k].units.find(x => x.c === cn); if (u) return { ...u, plan: k };
+ for (const p of Object.values(MB.plans)) if (p.upper && p.upper.plan === k) { const v = p.upper.units.find(x => x.c === cn); if (v) return { c: cn, s: v.s, img: v.up, lo: v.lo, up: v.up, t: 'duplex', plan: k, tren: 1 } }
+ return null;
+}
+// mặt bằng tầng có tô màu từng căn (SVG phủ lên ảnh)
+function planSvg(f, hl) {
+ const p = planOf(f); if (!p) return '';
+ const d = Q.toa.A2, i = d.tang.indexOf(f), sh = shapesFor(f) || {};
+ const ps = Object.entries(sh).map(([cn, pts]) => {
+  const j = d.cot.findIndex(c => c.c === cn), g = i >= 0 && j >= 0 ? d.o[i][j] : null, ma = `A2.${f}${cn}`;
+  const fill = g == null ? 'transparent' : !g ? 'rgba(120,120,120,.45)' : g < 0 ? 'rgba(179,18,28,.6)' : 'rgba(37,183,104,.28)';
+  const st = ma === hl ? 'stroke:#e31b23;stroke-width:.6' : g < 0 ? 'stroke:#ffd34d;stroke-width:.35' : 'stroke:rgba(0,0,0,.25);stroke-width:.15';
+  return `<polygon points="${pts.map(q => q.join(',')).join(' ')}" style="fill:${ma === hl ? 'rgba(227,27,35,.45)' : fill};${st}" data-ma="${g ? ma : ''}"><title>${ma}${g ? ' · ' + tyFull(Math.abs(g)) : ' · đã bán'}</title></polygon>`;
+ }).join('');
+ return `<div class="pl"><img src="${p.img}" alt="Mặt bằng tầng ${f} tòa A2" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${ps}</svg></div>`;
+}
+function drawPlan(f) {
+ const sel = $('fsel'); if (!sel || !MB || !Q) return;
+ const fl = Q.toa.A2.tang.filter(x => MB.floors[x]);
+ if (!sel.options.length) sel.innerHTML = fl.slice().reverse().map(x => `<option value="${x}">Tầng ${x}</option>`).join('');
+ f = f || sel.value || fl[fl.length - 1]; sel.value = f;
+ const d = Q.toa.A2, i = d.tang.indexOf(f); let n = 0; if (i >= 0) d.o[i].forEach(g => { if (g) n++ });
+ $('fcnt').textContent = `còn ${n} căn`;
+ $('lay').innerHTML = planSvg(f) + `<p class="note">Xanh: còn hàng · đỏ: quỹ độc quyền · xám: đã bán. Bấm vào căn còn hàng để xem giá và layout 3D của căn. <a href="${planOf(f).img}" target="_blank" rel="noopener">Mở ảnh mặt bằng gốc</a></p>`;
+}
 
 let Q = null, cur = 'A2', loc = 'all', hit = null;
 
@@ -280,6 +318,12 @@ function info(k, i, j) {
  return { ...c, l: x.l || c.l, tt: x.tt ?? c.tt, base: !d.k[i] };
 }
 
+function unitHtml(f, cn) {
+ const u = unitOf(f, cn); if (!u) return layHtml(cn, true);
+ const im = u.lo && u.up ? `<p class="note"><b>Tầng dưới</b></p><img src="${u.lo}" alt="Layout tầng dưới căn duplex ${cn}" loading="lazy" data-z="${u.lo}"><p class="note"><b>Tầng trên</b></p><img src="${u.up}" alt="Layout tầng trên căn duplex ${cn}" loading="lazy" data-z="${u.up}">`
+  : u.img ? `<img src="${u.img}" alt="Layout 3D căn ${cn}" loading="lazy" data-z="${u.img}">` : '';
+ return im + `<div class="sec" style="font-size:14px">Vị trí căn trên mặt bằng tầng ${esc(f)}</div>` + planSvg(f, `A2.${f}${cn}`) + '<p class="note">Bấm ảnh layout để phóng to.</p>';
+}
 function layHtml(can, base = true) {
  return `<img src="${LAY}" alt="Layout tầng điển hình tòa A2" loading="lazy" data-z="${LAY}">
  <p class="note">${can ? (base ? `Căn số <b>${esc(can)}</b> trên mặt bằng (ô CH-${esc(can)}). ` : `Căn <b>${esc(can)}</b> thuộc tầng cao (Duplex / Penthouse / căn góc lớn) – mặt bằng riêng, nhắn Zalo để nhận layout. `) : ''}Bấm ảnh để phóng to.</p>`;
@@ -355,7 +399,7 @@ function show(k) {
  cur = k; const d = Q.toa[k], s = stats(k);
  $('kCon').textContent = s.n + ' căn'; $('kDq').textContent = s.dq + ' căn'; $('kTu').textContent = s.min ? tyFull(s.min) : '–';
  $('kTang').textContent = d.tang.length;
- $('lay').innerHTML = layHtml();
+ if (MB) drawPlan(); else $('lay').innerHTML = layHtml();
  drawMap(); drawDq(); drawChips(); drawGrid();
 }
 
@@ -381,7 +425,8 @@ function open(ma) {
   ${e.tcbg ? `<tr><td>Tiêu chuẩn bàn giao</td><td>${e.tcbg === 'HTCB' ? 'Hoàn thiện cơ bản' : esc(e.tcbg)}</td></tr>` : ''}</table>` : '';
  $('cGift').innerHTML = g ? (e && e.note ? `🎁 <b>${esc(e.note)}</b> · ` : '') + `Early Bird <b>100 triệu</b> (theo thông báo CĐT), miễn phí dịch vụ <b>24 tháng</b>, vay ngân hàng hỗ trợ lãi suất <b>0%</b> đến khi nhận nhà.` : '';
  $('cGift').hidden = !g;
- $('cLay').innerHTML = layHtml(cn, c.base);
+ $('cLay').innerHTML = MB ? unitHtml(f, cn) : layHtml(cn, c.base);
+ const uu = unitOf(f, cn); if (uu && uu.lo) { const dt = $('cRows'); dt.innerHTML += '<dt>Kiểu căn</dt><dd>Duplex 2 tầng (thông tầng ' + f + ' – ' + (vat(f) + 1) + ')</dd>' }
  $('card').classList.add('show'); document.body.style.overflow = 'hidden';
  track('xem_can', { code: ma });
 }
@@ -391,6 +436,8 @@ document.addEventListener('click', e => {
  const z = e.target.closest('img[data-z]'); if (z) { $('zoomImg').src = z.dataset.z; $('zoom').classList.add('show'); return }
  const hs = e.target.closest('button.hs'); if (hs && Q) { show(hs.dataset.k); track('xem_toa', { toa: hs.dataset.k }); if (innerWidth <= 1000) $('tTitle').scrollIntoView({ behavior: 'smooth' }); return }
  const ch = e.target.closest('#chips button'); if (ch) { loc = ch.dataset.f; drawChips(); drawGrid(); return }
+ const pg = e.target.closest('.pl polygon'); if (pg && pg.dataset.ma) { open(pg.dataset.ma); return }
+ const rl = e.target.closest('.g tbody td.t'); if (rl && MB && MB.floors[rl.textContent.trim()]) { drawPlan(rl.textContent.trim()); $('mbT').scrollIntoView({ behavior: 'smooth', block: 'start' }); return }
  const dq = e.target.closest('#dql button'); if (dq) { open(dq.dataset.ma); return }
  const cell = e.target.closest('.g td button'); if (cell && !cell.classList.contains('het')) { open(cell.dataset.ma); return }
 });
@@ -440,9 +487,6 @@ async function init3d() {
  const pos = ([x0, x1, z0, z1]) => [((x0 + x1) / 2 - CX) * S, ((z0 + z1) / 2 - CZ) * S, (x1 - x0) * S, (z1 - z0) * S];
  const geo = new THREE.BoxGeometry(1, 1, 1), edg = new THREE.EdgesGeometry(geo);
  const lineMat = new THREE.LineBasicMaterial({ color: 0x3a3f45, transparent: true, opacity: .35 });
- // khối đế shop 2 tầng
- const pod = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xb9b4aa }));
- pod.scale.set(62, PODIUM * FH, 26); pod.position.set((323 - CX) * S, PODIUM * FH / 2, (260 - CZ) * S); scene.add(pod);
  const units = [], cores = [];
  T3 = { THREE, r, scene, cam, ctl, units, cores, geo, edg, lineMat, box, pos };
  const ro = new ResizeObserver(() => { r.setSize(W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix() }); ro.observe(box);
@@ -469,27 +513,45 @@ function label(THREE, txt, w = 64, h = 32, bg = 'rgba(17,85,68,.92)') {
  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(w / 11, h / 11, 1); return s;
 }
 
+// đường viền SVG (M/L/H/V/Z, toạ độ % ảnh mặt bằng) -> [[x,y],...]
+function poly(d) {
+ const pts = []; let x = 0, y = 0;
+ for (const [, c, n] of d.matchAll(/([MLHVZ])([^MLHVZ]*)/gi)) {
+  const v = n.trim().split(/[\s,]+/).filter(Boolean).map(Number), C = c.toUpperCase();
+  if (C === 'M' || C === 'L') for (let k = 0; k + 1 < v.length; k += 2) { x = v[k]; y = v[k + 1]; pts.push([x, y]) }
+  else if (C === 'H') v.forEach(n => { x = n; pts.push([x, y]) });
+  else if (C === 'V') v.forEach(n => { y = n; pts.push([x, y]) });
+ }
+ return pts;
+}
+const SX = 0.78, SZ = 0.78 * 1346 / 2400, OX = 50, OY = 44;
+const vat = f => f === '12A' ? 13 : f === '15A' ? 14 : parseInt(f, 10);
+const yTang = f => 9.9 + (vat(f) - 3) * FH;
 async function build3d() {
- const t = await init3d(), { THREE, scene, units, cores, geo, edg, lineMat, pos } = t, d = Q.toa.A2;
+ const t = await init3d(), { THREE, scene, units, cores, geo, edg, lineMat } = t, d = Q.toa.A2;
  units.splice(0).forEach(u => scene.remove(u)); cores.splice(0).forEach(u => scene.remove(u));
- const nT = d.tang.length;
+ const nT = d.tang.length, top = yTang(d.tang[nT - 1]) + FH;
  d.tang.forEach((f, i) => {
-  const y = (PODIUM + i) * FH + FH / 2;
+  const y = yTang(f), sh = shapesFor(f); if (!sh) return;
   d.o[i].forEach((g, j) => {
-   if (g == null) return; const c = info('A2', i, j), pl = PLAN[c.c]; if (!pl) return;
-   const [x, z, w, dd] = pos(pl);
-   const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ transparent: true }));
-   m.scale.set(w - .35, FH * .86, dd - .35); m.position.set(x, y, z);
+   if (g == null) return; const c = info('A2', i, j), pts = sh[c.c]; if (!pts) return;
+   const s2 = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2((x - OX) * SX, -(z - OY) * SZ)));
+   const gg = new THREE.ExtrudeGeometry(s2, { depth: FH * .9, bevelEnabled: false }); gg.rotateX(-Math.PI / 2);
+   const m = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ transparent: true }));
+   m.position.y = y;
    m.userData = { ma: `A2.${f}${c.c}`, l: c.l, tt: c.tt, g, cls: lcls(c.l), fi: i };
-   const e = new THREE.LineSegments(edg, lineMat); m.add(e);
+   m.add(new THREE.LineSegments(new THREE.EdgesGeometry(gg, 30), lineMat));
    scene.add(m); units.push(m);
   });
-  if (i % 5 === 0 || i === nT - 1) { const s = label(THREE, f); s.position.set(-34.5, y, 0); s.userData.fi = i; scene.add(s); cores.push(s) }
+  if (i % 5 === 0 || i === nT - 1) { const s = label(THREE, f); s.position.set(-40, y + FH / 2, 0); s.userData.fi = i; scene.add(s); cores.push(s) }
  });
- for (const pl of CORE) { const [x, z, w, dd] = pos(pl); const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0x9aa0a6 }));
-  m.scale.set(w, nT * FH + 4, dd); m.position.set(x, PODIUM * FH + (nT * FH + 4) / 2, z); m.userData.core = 1; scene.add(m); cores.push(m) }
- const top = label(THREE, 'A2', 64, 34, 'rgba(227,27,35,.95)'); top.position.set(0, (PODIUM + nT) * FH + 10, 0); top.userData.top = 1; scene.add(top); cores.push(top);
- t.ctl.target.set(0, (PODIUM + nT) * FH * .42, 0);
+ // lõi thang + khối đế
+ const core = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0x9aa0a6 }));
+ core.scale.set(9, 1, 11); core.position.set((48 - OX) * SX, 0, (51 - OY) * SZ); core.userData.core = 1; scene.add(core); cores.push(core);
+ const pod = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xb9b4aa }));
+ pod.scale.set(88 * SX, 9.9, 58 * SZ); pod.position.set((49.4 - OX) * SX, 4.95, (43.8 - OY) * SZ); scene.add(pod); cores.push(pod);
+ const tg = label(THREE, 'A2', 64, 34, 'rgba(227,27,35,.95)'); tg.position.set(0, top + 10, 0); tg.userData.top = 1; scene.add(tg); cores.push(tg);
+ t.ctl.target.set(0, top * .42, 0);
  $('cut').max = nT; $('cut').value = nT; $('cutv').textContent = d.tang[nT - 1];
  paint3d();
 }
@@ -510,8 +572,9 @@ function paint3d() {
  }
  for (const c of T3.cores) {
   if (c.userData.fi != null) c.visible = c.userData.fi < cut;
-  if (c.userData.core) { const h = cut * FH + 2; c.scale.y = h; c.position.y = PODIUM * FH + h / 2 }
-  if (c.userData.top) c.position.y = (PODIUM + cut) * FH + 10;
+  const ytop = yTang(Q.toa.A2.tang[cut - 1]) + FH;
+  if (c.userData.core) { const h = ytop - 9.9 + 1.5; c.scale.y = h; c.position.y = 9.9 + h / 2 }
+  if (c.userData.top) c.position.y = ytop + 10;
  }
 }
 
@@ -528,10 +591,12 @@ document.addEventListener('click', e => {
 $('cut').oninput = () => { $('cutv').textContent = Q.toa.A2.tang[$('cut').value - 1]; paint3d() };
 
 drawMap();
-fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).then(q => {
+Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mat-bang.json').then(r => r.json()).catch(() => null)]).then(([q, mb]) => {
+ MB = mb;
  Q = q; const tong = Object.keys(q.available || {}).length;
  $('upd').innerHTML = `Còn <b>${tong}</b> căn · cập nhật ${esc(q.updated)}`;
  show(cur); setVw('3d');
+ $('fsel').onchange = () => drawPlan($('fsel').value);
 }).catch(() => { $('gw').innerHTML = '<div class="load">Chưa tải được bảng hàng, vui lòng thử lại sau ít phút.</div>' });
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
