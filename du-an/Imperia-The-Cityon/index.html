@@ -591,13 +591,91 @@ document.addEventListener('click', e => {
 $('cut').oninput = () => { $('cutv').textContent = Q.toa.A2.tang[$('cut').value - 1]; paint3d() };
 
 drawMap();
+// ----- Đọc bảng hàng trực tiếp từ Google Sheets mỗi lần mở trang (cùng cách đọc với tools/auto_sync_cityon.py) -----
+const SHEET = '1eGSX9KpkPCe7wEnvNWvzqhSftJnI9sxVXEAnuNcjQjM', GID = { A2: 445445934 }, GID_DQ = 0;
+const htmlv = gid => fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/htmlview/sheet?headers=false&gid=${gid}&t=${Date.now()}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.text() });
+function bang(t) {
+ const doc = new DOMParser().parseFromString(t, 'text/html'), nen = {};
+ const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n');
+ for (const [, k, v] of css.matchAll(/\.ritz \.waffle \.(s\d+)\{([^}]*)\}/g)) { const m = v.match(/background-color:([^;]+)/); nen[k] = m ? m[1].trim().toLowerCase() : '' }
+ const tb = doc.querySelector('tbody'); if (!tb) throw 'no table';
+ return [...tb.querySelectorAll('tr')].map(tr => { const cells = [];
+  for (const td of tr.querySelectorAll('td')) { const bg = nen[(td.className || '').split(' ')[0]] || '', cs = +(td.getAttribute('colspan') || 1);
+   cells.push([td.textContent.trim(), bg]); for (let k = 1; k < cs; k++) cells.push(['', bg]) }
+  return cells });
+}
+const loaiS = s => { s = s.toUpperCase().replace(/\s+/g, '').replace(/BR/g, 'PN'); return s.startsWith('ST') ? 'Studio' : s === '3PNL' ? '3PN' : s };
+const soS = s => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? null : v };
+const nhanS = r => r && r[0] ? r[0][0].toUpperCase().replace(/\s+/g, '') : '';
+const xanh = bg => { const m = (bg || '').match(/#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/); if (!m) return false; const [r, g, b] = m.slice(1).map(x => parseInt(x, 16)); return g > 180 && r < 120 && b < 120 };
+function docToa(t) {
+ const rows = bang(t), cot = [], cmap = {}, tang = [], o = [], kk = [], khoi = []; let blk = null;
+ for (const r of rows) {
+  const n = nhanS(r), v0 = r[0] ? r[0][0] : '';
+  if (n.startsWith('TẦNG/CĂN')) { blk = { idx: [], l: {}, tt: {}, h: {}, v: {} }; for (let i = 1; i < r.length; i++) if (r[i][0] && !r[i][0].toUpperCase().includes('TẦNG')) blk.idx.push([i, r[i][0]]); khoi.push(blk); continue }
+  if (!blk) continue;
+  const each = f => blk.idx.forEach(([i, c]) => { if (i < r.length) f(c, r[i][0]) });
+  if (n.startsWith('LOẠI')) each((c, v) => blk.l[c] = loaiS(v));
+  else if (n.startsWith('DTTT') || n.startsWith('DTTHÔNG')) each((c, v) => blk.tt[c] = soS(v));
+  else if (n.startsWith('HƯỚNG')) each((c, v) => blk.h[c] = v);
+  else if (n.startsWith('VIEW')) { let last = ''; const mx = Math.max(...blk.idx.map(x => x[0]));
+   for (let i = 1; i <= mx; i++) { if (i < r.length && r[i][0] && r[i][0].toUpperCase() !== 'VIEW') last = r[i][0]; blk.idx.forEach(([j, c]) => { if (j === i) blk.v[c] = last }) } }
+  else if (/^\d{1,2}[A-Z]?$/.test(v0)) {
+   if (!cot.length) blk.idx.forEach(([, c]) => { cmap[c] = cot.length; cot.push({ c, tt: blk.tt[c] ?? null, h: blk.h[c] || '', l: blk.l[c] || '', v: blk.v[c] || '' }) });
+   blk.idx.forEach(([, c]) => { if (!(c in cmap)) { cmap[c] = cot.length; cot.push({ c, tt: blk.tt[c] ?? null, h: '', l: blk.l[c] || '', v: '' }); o.forEach(h => h.push(null)) } });
+   const hang = Array(cot.length).fill(null);
+   blk.idx.forEach(([i, c]) => { const [v, bg] = i < r.length ? r[i] : ['', '']; const dq = v.includes('*') || xanh(bg); const nn = v.replace(/\D/g, ''); let g = nn ? +nn : 0; if (g && g < 100) g = 0; hang[cmap[c]] = g && dq ? -g : g });
+   tang.push(v0); o.push(hang); kk.push(khoi.indexOf(blk));
+  }
+ }
+ if (!cot.length) throw 'no header';
+ const kh = khoi.map(b => { const x = {}; b.idx.forEach(([, c]) => { const base = c in cmap ? cot[cmap[c]] : {}; const l = b.l[c] || '', tt = b.tt[c] ?? null; if (l !== base.l || tt !== base.tt) x[c] = { l, tt } }); return { c: b.idx.map(y => y[1]), x } });
+ return { cot, tang, o, k: kk, khoi: kh };
+}
+const tienS = s => { const n = (s || '').replace(/\D/g, ''); return n ? +n : 0 };
+function docDq(t) {
+ const rows = bang(t), out = {}; let hdr = null;
+ for (const r of rows) {
+  const txt = r.map(c => c[0].replace(/\s+/g, ' ').trim().toUpperCase());
+  if (txt.includes('MÃ CĂN')) { hdr = txt; continue } if (!hdr) continue;
+  const col = p => { const i = hdr.findIndex(x => x.startsWith(p)); return i < 0 ? null : i }, v = i => i != null && i < r.length ? r[i][0] : '';
+  const ma = v(col('MÃ CĂN')).toUpperCase().replace(/\s+/g, ''); if (!/^A\d\.\d{2}A?\d{2}A?$/.test(ma)) continue;
+  const gia = tienS(v(col('GIÁ GỒM VAT VÀ'))) || tienS(v(col('GIÁ GỒM VAT'))); if (!gia) continue;
+  const qt = tienS(v(col('GIÁ GỒM VAT VÀ CHƯA KPBT ĐÃ TRỪ'))), e = { gia, l: loaiS(v(col('LOẠI CĂN'))), tt: soS(v(col('DT'))) };
+  if (qt && qt !== gia) e.gia_qt = qt;
+  for (const [k, p] of [['tts', 'GIÁ TTS'], ['tttd', 'GIÁ TTTĐ'], ['vay', 'GIÁ VAY']]) { const x = tienS(v(col(p))); if (x) e[k] = x }
+  for (const [k, p] of [['tcbg', 'TCBG'], ['note', 'NOTE']]) { const x = v(col(p)).trim(); if (x) e[k] = x }
+  out[ma] = e;
+ }
+ return out;
+}
+async function liveQ() {
+ const [a2, dqt] = await Promise.all([htmlv(GID.A2), htmlv(GID_DQ).catch(() => null)]);
+ const toa = { A2: docToa(a2) }, dq = dqt ? docDq(dqt) : {};
+ for (const [ma, e] of Object.entries(dq)) {
+  const m = ma.match(/^(A\d)\.(\d{2}A?)(\d{2}A?)$/), d = toa[m[1]]; if (!d) continue;
+  const i = d.tang.indexOf(m[2]), j = d.cot.findIndex(x => x.c === m[3]); if (i < 0 || j < 0 || d.o[i][j] == null) continue;
+  d.o[i][j] = -Math.round(e.gia / 1e6);
+ }
+ const available = {};
+ for (const [k, d] of Object.entries(toa)) d.tang.forEach((f, i) => d.o[i].forEach((g, j) => { if (g) available[`${k}.${f}${d.cot[j].c}`] = 1 }));
+ const now = new Date();
+ return { live: 1, updated: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + now.toLocaleDateString('vi-VN'), toa, dq, available };
+}
+function apply(q) {
+ Q = q; const tong = Object.keys(q.available || {}).length;
+ $('upd').innerHTML = `Còn <b>${tong}</b> căn · ${q.live ? '<span style="color:#25b768">●</span> trực tiếp' : 'cập nhật'} ${esc(q.updated)}`;
+ show(cur); if (vw === '3d') setVw('3d');
+}
+
 Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mat-bang.json').then(r => r.json()).catch(() => null)]).then(([q, mb]) => {
  MB = mb;
- Q = q; const tong = Object.keys(q.available || {}).length;
- $('upd').innerHTML = `Còn <b>${tong}</b> căn · cập nhật ${esc(q.updated)}`;
- show(cur); setVw('3d');
+ apply(q); setVw('3d');
  $('fsel').onchange = () => drawPlan($('fsel').value);
-}).catch(() => { $('gw').innerHTML = '<div class="load">Chưa tải được bảng hàng, vui lòng thử lại sau ít phút.</div>' });
+}).catch(() => { $('gw').innerHTML = '<div class="load">Đang tải bảng hàng…</div>' }).finally(() => {
+ const lay = () => liveQ().then(apply).catch(e => console.warn('Bảng hàng trực tiếp chưa đọc được, dùng bản lưu', e));
+ lay(); setInterval(() => { if (!document.hidden) lay() }, 5 * 60 * 1000);
+});
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 </body>
