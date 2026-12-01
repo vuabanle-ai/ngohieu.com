@@ -152,6 +152,8 @@ function lotAxis(poly) {
   return { ux, uz, len: hi - lo, wid: wh - wl };
 }
 // giá thanh toán theo tiến độ (TTTĐ): lấy cột TTTĐ của đại lý nếu có, không thì giá niêm yết gồm VAT & KPBT
+// giấu tên đại lý: bỏ phần tên nguồn sau dấu ':' trong lý do
+const anTen = w => String(w || '').split(':')[0].trim();
 const tttd = q => q ? (q.bg?.tttd || q.gia) : null;
 const F = px => `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
 function atlas(list, CW, CH, linesOf) {
@@ -342,7 +344,7 @@ function select(L, fly) {
   $('card').classList.toggle('chk', !!ck);
   $('card').classList.toggle('open', !!AVL[L.code]); $('card').classList.toggle('sold', !!sd);
   $('cTitle').textContent = L.code;
-  $('cText').textContent = AVL[L.code] ? 'Còn trên bảng hàng của ' + q.src.map(s => SRC[s] || s).join(', ') + '.' : sd ? 'Đã bán: ' + (sd.why || '') + '.' : ck ? 'Cần check lại với admin: ' + (ck.why || '') + '.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
+  $('cText').textContent = AVL[L.code] ? 'Còn hàng trên bảng hàng đại lý.' : sd ? 'Đã bán: ' + anTen(sd.why) + '.' : ck ? 'Cần check lại với admin: ' + anTen(ck.why) + '.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
   const rows = [['Phân khu', ZNAME[L.zone]], ['Dãy', L.pre], ['Loại hình', q?.loai ? q.loai + ' · ' + TYPE[L.t].name : TYPE[L.t].name]];
   if (q?.dt) rows.push(['DT đất', q.dt + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .8)]);
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
@@ -359,7 +361,7 @@ function select(L, fly) {
       ['Đơn giá / m² đất', bg.don_gia], ['Tổng tiền xây', bg.tong_xay], ['Tổng tiền đất', bg.tong_dat],
       ['Thanh toán sớm', bg.tts], ['Giá vay', bg.vay]];
     for (const [a, v, c] of P) if (v) html += `<dt>${a}</dt><dd${c ? ' class="big"' : ''}>${d(v)}</dd>`;
-    if (q.offers?.length > 1) html += `<dt class="h">Giá theo đại lý</dt><dd class="h"></dd>` + q.offers.map(o => `<dt>${SRC[o.src] || o.src}</dt><dd>${ty(o.gia)}${o.tcbg ? ' · ' + o.tcbg : ''}</dd>`).join('');
+    if (q.offers?.length > 1) html += `<dt class="h">Giá theo từng nguồn</dt><dd class="h"></dd>` + q.offers.map((o, i) => `<dt>Nguồn ${i + 1}</dt><dd>${ty(o.gia)}${o.tcbg ? ' · ' + o.tcbg : ''}</dd>`).join('');
   }
   $('cRows').innerHTML = html;
   extras(L, q);
