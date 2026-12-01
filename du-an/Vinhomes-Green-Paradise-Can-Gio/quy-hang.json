@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "21:25 01/12/2026",
+"updated": "21:41 01/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -853,6 +853,11 @@
 "tcbg": "Thô có thang"
 },
 {
+"src": "Mayhomes",
+"gia": 13606012279,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Newgen",
 "gia": 13606012279,
 "tcbg": "Thô có thang"
@@ -1369,7 +1374,6 @@
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"huong": "ĐB",
 "gia": 14400000000,
 "quy": "Độc quyền Tân Thời Đại"
 },
@@ -1404,7 +1408,6 @@
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"huong": "TN",
 "gia": 14300000000,
 "quy": "Độc quyền Tân Thời Đại"
 },
@@ -1465,7 +1468,6 @@
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"huong": "TN",
 "gia": 14200000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
@@ -1713,6 +1715,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 13713000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 13988685987,
 "tcbg": "Thô có thang"
 },
 {
@@ -2058,6 +2065,11 @@
 "tcbg": "Thô Có Thang"
 },
 {
+"src": "Mayhomes",
+"gia": 14503766599,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Newgen",
 "gia": 14503766599,
 "tcbg": "Thô có thang"
@@ -2116,7 +2128,6 @@
 "dt": "75.0",
 "dtxd": "244.4",
 "tcbg": "Thô có thang",
-"huong": "TN",
 "gia": 14300000000,
 "quy": "Độc quyền Tân Thời Đại"
 },
@@ -2367,7 +2378,6 @@
 "dt": "75.0",
 "dtxd": "250.7",
 "tcbg": "Thô có thang",
-"huong": "TN",
 "gia": 15600000000,
 "quy": "Độc quyền Tân Thời Đại"
 },
@@ -2945,6 +2955,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 13529000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 13802114126,
 "tcbg": "Thô có thang"
 },
 {
@@ -3605,6 +3620,11 @@
 "gia": 16510186660,
 "offers": [
 {
+"src": "Mayhomes",
+"gia": 16510186660,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Newgen",
 "gia": 16510186660,
 "tcbg": "Thô có thang"
@@ -3675,6 +3695,11 @@
 "tcbg": "Thô có thang"
 },
 {
+"src": "Mayhomes",
+"gia": 14020640385,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Newgen",
 "gia": 14020640385,
 "tcbg": "Thô có thang"
@@ -3718,6 +3743,11 @@
 "src": "Tân Thời Đại",
 "gia": 14046000000,
 "tcbg": "Thô Có Thang"
+},
+{
+"src": "Mayhomes",
+"gia": 14326445442,
+"tcbg": "Thô có thang"
 },
 {
 "src": "Newgen",
@@ -3887,7 +3917,6 @@
 "dt": "75.0",
 "dtxd": "250.7",
 "tcbg": "Thô có thang",
-"huong": "ĐB",
 "gia": 16100000000,
 "quy": "Độc quyền Tân Thời Đại"
 },
@@ -3904,7 +3933,6 @@
 "dt": "75.0",
 "dtxd": "250.7",
 "tcbg": "Thô có thang",
-"huong": "ĐB",
 "gia": 16100000000,
 "quy": "Độc quyền Tân Thời Đại"
 },
@@ -14099,6 +14127,11 @@
 "tcbg": "Thô không thang"
 },
 {
+"src": "Mayhomes",
+"gia": 19805505497,
+"tcbg": "Thô không thang"
+},
+{
 "src": "Newstarland",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
@@ -14805,6 +14838,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 17414000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 17462284034,
 "tcbg": "Thô có thang"
 },
 {
@@ -15528,6 +15566,11 @@
 "tcbg": "Thô không thang"
 },
 {
+"src": "Mayhomes",
+"gia": 19805505497,
+"tcbg": "Thô không thang"
+},
+{
 "src": "Newgen",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
@@ -15561,6 +15604,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 19440000000,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Mayhomes",
+"gia": 19790210299,
 "tcbg": "Thô không thang"
 },
 {
@@ -21803,6 +21851,11 @@
 "tcbg": "Thô có thang"
 },
 {
+"src": "Mayhomes",
+"gia": 13988685987,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Newgen",
 "gia": 13988685987,
 "tcbg": "Thô có thang"
@@ -22213,6 +22266,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 13387000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 13659911669,
 "tcbg": "Thô có thang"
 },
 {
