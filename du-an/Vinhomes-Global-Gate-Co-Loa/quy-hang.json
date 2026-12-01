@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "22:59 30/11/2026",
+"updated": "20:04 01/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -167,22 +167,6 @@
 "vay": 20982554389
 },
 "quy": "Độc quyền QL"
-},
-"CT1B.SP-14": {
-"src": [
-"HP Land"
-],
-"loai": "TMDV",
-"dt": "82.5",
-"dtxd": "351.4",
-"tcbg": "HT tầng 1",
-"huong": "Tây Bắc",
-"gia": 15802104394,
-"bg": {
-"tttd": 15802104394,
-"tts": 14620881876,
-"vay": 17062075079
-}
 },
 "CT1C.SP-14": {
 "src": [
@@ -2193,6 +2177,13 @@
 "AD9-54": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+},
+"CT1B.SP-14": {
+"loai": "TMDV",
+"dt": "82.5",
+"gia": 15802104394,
+"since": "01/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "HG-07": {
 "since": "30/11/2026",
