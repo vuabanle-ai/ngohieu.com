@@ -27,7 +27,7 @@ export const PROJECTS = [
  {id:'alluvia',name:'Alumi & Alluvia Xuân Cầu',dev:'',area:'Xuân Cầu, Văn Giang, Hưng Yên',type:'ca-hai',tags:[]},
  {id:'harbor-skyline',name:'The Harbor Skyline Vũ Yên',dev:'MIK Group',area:'Vũ Yên, Hải Phòng',type:'cao',tags:[]},
  {id:'imperia-ocean-city',name:'Imperia Ocean City – The ParkLand',dev:'MIK Group',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-The-Parkland/anh-the-parkland.jpg',saban:'/du-an/Imperia-The-Parkland/',note:'8 tòa P1, P2, P3, P5, P6, P8, M1, M3 · bảng tầng từng căn, giá, hướng, view · layout tầng điển hình · quỹ căn tự cập nhật'},
- {id:'the-cityon',name:'Imperia Ocean City – The Cityon',dev:'MIK Group',area:'Vinhomes Ocean Park 3, Văn Giang, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-The-Cityon/anh-the-cityon.jpg',saban:'/du-an/Imperia-The-Cityon/',note:'Tòa A2 – 601 căn Studio đến Penthouse · bảng tầng từng căn, giá, hướng, view · quỹ độc quyền Joy Homes · quỹ căn tự cập nhật'},
+ {id:'the-cityon',name:'Imperia Ocean City – The Cityon',dev:'MIK Group',area:'Vinhomes Ocean Park 3, Văn Giang, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-The-Cityon/anh-the-cityon.jpg',saban:'/du-an/Imperia-The-Cityon/',note:'Tòa A2 – 601 căn Studio đến Penthouse · bảng tầng từng căn, giá, hướng, view · quỹ độc quyền · quỹ căn tự cập nhật'},
  {id:'cosmopolitan',name:'The Cosmopolitan',dev:'MIK Group',area:'',type:'cao',tags:[]},
  {id:'magnolia',name:'The Magnolia',dev:'MIK Group',area:'Phố Nối, Hưng Yên',type:'cao',tags:[]},
  {id:'imperia-sky-park',name:'Imperia Sky Park',dev:'MIK Group',area:'',type:'cao',tags:[]},
