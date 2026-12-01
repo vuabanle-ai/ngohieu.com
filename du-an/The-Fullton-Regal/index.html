@@ -172,6 +172,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .side.closed{display:none!important}
 .sideX{position:sticky;top:-6px;float:right;margin:-8px -8px 0 6px;width:36px;height:36px;border-radius:50%;border:0;background:light-dark(#eceef0,#2c2f33);color:var(--ink);font-size:22px;line-height:1;z-index:2;display:grid;place-items:center}
 .sideX:hover{background:var(--mr);color:#fff}
+#csm{position:fixed;inset:0;z-index:35;background:rgba(18,18,22,.55);display:grid;place-items:center;padding:14px}#csm[hidden]{display:none}
+#csm .bx{width:min(860px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:20px 20px 16px;position:relative}
+#csm h2{margin:0;padding-right:44px;font-size:22px;font-weight:800;color:var(--mr)}#csm .sb{margin:2px 0 14px;color:var(--mut);font-size:13.5px}
+#csm .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+#csm .pp{border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;display:flex;flex-direction:column}
+#csm .pp h3{margin:0;font-size:15px;font-weight:800}#csm .ud{margin:6px 0 2px;font-size:20px;font-weight:800;color:#c8102e;line-height:1.1}#csm .ud small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+#csm .nh{display:inline-block;margin:4px 0 0;background:light-dark(#fdecee,#3a2a2c);color:var(--mr);border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:700}
+#csm table{width:100%;border-collapse:collapse;margin-top:8px}#csm td{border-top:1px solid var(--line);padding:4px 0;vertical-align:top}#csm td:last-child{text-align:right;font-weight:700;padding-left:8px}
+#csm .th{margin-top:12px}#csm .th td:last-child{white-space:nowrap}
+#csm .fl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#csm .fl a{border-radius:12px;min-height:44px;padding:0 16px;display:grid;place-items:center;background:var(--mr);color:#fff;font-weight:700;text-decoration:none;font-size:14px}#csm .fl a.g{background:#5d636b}
+#csm .nt{font-size:12px;color:var(--mut);margin:12px 0 0}
+#csm .x{position:sticky;float:right;top:0;margin:-6px -6px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:light-dark(#eceef0,#2c2f33);color:var(--ink);font-size:22px}
+.tools button#bCsbh{background:var(--mr);color:#fff}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -189,6 +202,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button data-v="toan-canh" class="on">Toàn cảnh</button>
  </nav>
  <div class="tools">
+  <button id="bCsbh" class="two">Chính sách<br>Bán hàng</button>
   <button id="bInfo">Thông tin</button>
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
@@ -246,6 +260,31 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
 
 
+
+<div id="csm" hidden role="dialog" aria-modal="true" aria-labelledby="csmT"><div class="bx">
+ <button class="x" id="csmX" aria-label="Đóng">×</button>
+ <h2 id="csmT">Chính sách bán hàng The Fullton Regal</h2><p class="sb" id="csmD"></p>
+ <div class="g4" id="csmP"></div>
+ <table class="th" id="csmO"></table>
+ <div class="fl" id="csmF"></div>
+ <p class="nt" id="csmN"></p>
+</div></div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id), e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let ok=false;
+ async function load(){ if(ok) return; const d=await (await fetch('csbh/csbh.json',{cache:'no-cache'})).json(); ok=true;
+  $('csmD').textContent='Áp dụng từ '+d.ngay+' đến khi có chính sách mới thay thế · 4 phương thức thanh toán';
+  $('csmP').innerHTML=(d.pt||[]).map(p=>`<div class="pp"><h3>${e(p.ten)}</h3><div class="ud">${e(p.uu_dai)}<small>ưu đãi · bàn giao dự kiến ${e(p.ban_giao)}</small></div>${p.nhan?`<span class="nh">${e(p.nhan)}</span>`:''}<table>${p.dot.map(([a,b])=>`<tr><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('')}</table></div>`).join('');
+  $('csmO').innerHTML=(d.them||[]).map(([a,b])=>`<tr><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('');
+  $('csmF').innerHTML=(d.file||[]).map((f,i)=>`<a ${i?'class="g"':''} href="${e(f.url)}" target="_blank" rel="noopener">${e(f.ten)} ›</a>`).join('');
+  $('csmN').textContent=d.ghi_chu||''; }
+ $('bCsbh').onclick=async()=>{ try{await load()}catch(_){ } $('csm').hidden=false; window.__track&&window.__track('xem_csbh',{}) };
+ $('csmX').onclick=()=>$('csm').hidden=true;
+ $('csm').onclick=ev=>{ if(ev.target.id==='csm') $('csm').hidden=true };
+ addEventListener('keydown',ev=>{ if(ev.key==='Escape') $('csm').hidden=true });
+})();
+</script>
 <script type="module" src="sa-ban.js?v=1"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/csbh.js?v=1" data-json="csbh/csbh.json"></script>
