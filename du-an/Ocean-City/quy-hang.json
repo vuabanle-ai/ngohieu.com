@@ -1,13 +1,12 @@
 {
 "ver": 7,
-"updated": "22:40 01/12/2026",
+"updated": "00:35 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
 "ATD",
 "Bighomes",
 "Home Plus",
-"Hoàng Sơn",
 "MD Land",
 "MICC",
 "Mayhomes",
@@ -5276,6 +5275,15 @@
 },
 "quy": "Độc quyền Hoàng Sơn"
 },
+"SH22-49": {
+"src": [
+"QTC"
+],
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1"
+},
 "SH22-69": {
 "src": [
 "Hoàng Sơn"
@@ -9349,48 +9357,24 @@
 },
 "ĐD1-05": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "231.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14429697474,
-"bg": {
-"tts": 10437304800,
-"vay": 11494596539
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD1-07": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "238.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14554300103,
-"bg": {
-"tts": 10527619411,
-"vay": 11596413084
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD1-17": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "231.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14429697474,
-"bg": {
-"tts": 10437304800,
-"vay": 11494596539
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD1-19": {
 "src": [
@@ -9443,48 +9427,24 @@
 },
 "ĐD1-41": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "238.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14600194690,
-"bg": {
-"tts": 10560884774,
-"vay": 11633914927
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD1-43": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "231.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14429697474,
-"bg": {
-"tts": 10437304800,
-"vay": 11494596539
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD1-45": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "231.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14568930100,
-"bg": {
-"tts": 10538223541,
-"vay": 11608367693
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD1-47": {
 "src": [
@@ -9526,18 +9486,10 @@
 },
 "ĐD3-05": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "231.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14314936244,
-"bg": {
-"tts": 10354123441,
-"vay": 11400821695
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD3-07": {
 "src": [
@@ -9555,18 +9507,10 @@
 },
 "ĐD3-11": {
 "src": [
-"Hoàng Sơn",
 "Newstarland"
 ],
 "loai": "Liền kề",
-"dtxd": "231.3",
-"tcbg": "Hoàn Thiện 5T",
-"gia": 14314936244,
-"bg": {
-"tts": 10354123441,
-"vay": 11400821695
-},
-"quy": "Độc quyền Hoàng Sơn"
+"tcbg": "Hoàn thiện"
 },
 "ĐD3-124": {
 "src": [
@@ -13940,21 +13884,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"SH22-21": {
-"src": [
-"Hoàng Sơn"
-],
-"loai": "Liền kề",
-"dtxd": "192.0",
-"tcbg": "Thô loại 1",
-"gia": 11609515503,
-"bg": {
-"tts": 9383690379,
-"vay": 10263806759
-},
-"quy": "Độc quyền Hoàng Sơn",
-"why": "quỹ độc quyền chưa bôi nhưng MICC bôi đỏ"
-},
 "VTĐ-11": {
 "src": [
 "MD Land",
@@ -17450,6 +17379,10 @@
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
 },
+"SH22-21": {
+"since": "02/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+},
 "SH22-22": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
@@ -17469,10 +17402,6 @@
 "SH22-41": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
-},
-"SH22-49": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
 },
 "SH22-59": {
 "since": "26/11/2026",
