@@ -204,7 +204,7 @@ const badges = [];
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
     sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
-    badges.push({ sp, st, L, gia: gia || Infinity, chk });
+    badges.push({ sp, st, L, gia: gia || 1e15, chk });
   }
   badges.sort((a, b) => (b.chk - a.chk) || (a.gia - b.gia));
 }
