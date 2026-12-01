@@ -1,0 +1,25 @@
+name: Cập nhật quỹ hàng tất cả dự án
+# Được cron-job.org gọi 5 phút/lần (POST .../actions/workflows/cap-nhat-tat-ca.yml/dispatches, ref main).
+# Chạy một lượt rồi dừng: gọi các workflow cập nhật quỹ hàng (mỗi cái tự đọc bảng hàng, ghi web, báo Telegram căn mới / đã bán).
+on:
+  workflow_dispatch:
+concurrency:
+  group: cap-nhat-tat-ca
+  cancel-in-progress: true
+permissions:
+  actions: write
+  contents: read
+jobs:
+  goi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Gọi cập nhật từng dự án
+        run: |
+          for w in sync-quy-hang-ocean-city.yml sync-quy-hang-co-loa.yml sync-quy-hang-can-gio.yml sync-quy-hang-pho-hien.yml sync-quy-hang-parkland.yml sync-quy-hang-cityon.yml; do
+            busy=$(gh run list -w "$w" -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 0)
+            if [ "${busy:-0}" = "0" ]; then gh workflow run "$w" --ref main && echo "▶ $w"; else echo "⏳ $w đang chạy, bỏ lượt này"; fi
+          done
