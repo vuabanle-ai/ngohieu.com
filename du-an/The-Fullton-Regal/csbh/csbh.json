@@ -1,0 +1,18 @@
+{
+ "ngay": "24/10/2026",
+ "tom_tat": [
+  ["Thanh toán tiến độ: cọc 300 tr · 5% ký HĐMB · 10% 03/2027, 06/2027, 09/2027 · 60% + KPBT khi bàn giao 12/2027 · 5% sổ hồng", "Ưu đãi 600 tr + 18%"],
+  ["Thanh toán linh hoạt: 5% ký HĐMB · 10% 04/2027 · 10% 12/2027 · 70% + KPBT khi bàn giao 12/2028 · 5% sổ hồng (chỉ 25% trong 2 năm đầu)", "Ưu đãi 600 tr + 13%"],
+  ["Thanh toán đặc biệt: 5% ký HĐMB · 5% 04/2027 · 10% 12/2027 · 5% 06/2028 · 5% 12/2028 · 70% + KPBT khi bàn giao 12/2029 · 5% sổ hồng (chỉ 25% trong 3 năm đầu)", "Ưu đãi 600 tr + 11%"],
+  ["Thanh toán hỗ trợ lãi suất: 5% ký HĐMB · 10% 03/2027 · 10% 06/2027 và 10% 09/2027 ngân hàng giải ngân · 50% (ngân hàng) + 10% + KPBT khi bàn giao 12/2027 · 5% sổ hồng", "Ưu đãi 600 tr + 3%"],
+  ["Hỗ trợ lãi suất (phương án HTLS): chủ đầu tư hỗ trợ lãi trong 24 tháng, không muộn hơn 30/06/2029", "24 tháng"],
+  ["Đặt cọc", "300 tr/căn"],
+  ["Ưu đãi thành viên CapitaLand (khách đã mua): Silver · Gold · Platinum · Diamond", "1 · 1,5 · 2 · 3%"]
+ ],
+ "file": [
+  {"ten": "Chính sách bán hàng The Fullton Regal", "mo_ta": "Bốn phương thức thanh toán: tiến độ, linh hoạt, đặc biệt, hỗ trợ lãi suất. Áp dụng từ 24/10/2026 đến khi có chính sách mới thay thế.", "url": "csbh/csbh-fullton-regal-24-10-2026.jpg"},
+  {"ten": "Lịch thanh toán (Payment Scheme)", "mo_ta": "Bảng tiến độ thanh toán từng đợt của 4 phương thức, song ngữ Việt – Anh.", "url": "csbh/payment-schemes-fullton-regal.pdf"},
+  {"ten": "Ưu đãi hạng thành viên", "mo_ta": "Khách đã sở hữu BĐS CapitaLand được chiết khấu khi mua mới theo giá trị tích lũy: dưới 10 tỷ 1%, 10–50 tỷ 1,5%, 50–100 tỷ 2%, từ 100 tỷ 3%.", "url": "csbh/uu-dai-thanh-vien.jpg"}
+ ],
+ "ghi_chu": "Tóm tắt từ CSBH của chủ đầu tư CapitaLand áp dụng từ 24/10/2026. Giá trên sa bàn đã tính theo từng phương thức trong bảng hàng đại lý; điều kiện chi tiết theo file gốc, chính sách có thể thay đổi."
+}
