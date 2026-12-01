@@ -1,0 +1,27 @@
+{
+ "ngay": "19/11/2026",
+ "tom_tat": [
+  ["Thanh toán sớm 100% trong 30 ngày (không vay)", "CK 7,5%"],
+  ["Thanh toán sớm từng đợt (không vay)", "CK 11%/năm"],
+  ["Ưu đãi VinClub Vàng · Bạch kim · Kim cương", "0,3 · 0,4 · 0,5%"],
+  ["Đặt cọc", "300 tr/căn"],
+  ["Cam kết thuê (quỹ xây luôn): Vịnh Ngọc 60 tháng · Vịnh Tiên 36 tháng", "6%/năm"],
+  ["Voucher Đặc quyền sở hữu nhà Vinhomes (quỹ Vịnh Tiên)", "đến 31/12/2026"]
+ ],
+ "ls": {
+  "tieu_de": "Hỗ trợ lãi suất (vay tối đa 70%; quỹ thô giãn xây Vịnh Ngọc có thêm lựa chọn vay 80%)",
+  "cot": ["18 th", "24 th", "30 th", "36 th", "48 th", "60 th"],
+  "dong": [
+   ["PA1: KH trả LS cố định/năm", "3%", "4,5%", "6%", "7,5%", "8,5%", "9%"],
+   ["PA2: LS 0%, trả thêm (vay 70%)", "3,5%", "8%", "13,5%", "19,5%", "–", "–"],
+   ["PA2: LS 0%, trả thêm (vay 80%, giãn xây)", "5,5%", "10,5%", "17,5%", "25%", "–", "–"]
+  ]
+ },
+ "file": [
+  {"ten": "Quỹ thô giãn xây – Vịnh Ngọc", "mo_ta": "Nhận chuyển nhượng HĐMB. Cọc 300 tr · 15% ký HĐCN (T+15) · 15% T+30, T+75, T+135, T+195 · 25% T+270 (giá trị QSD đất & TM). Giá trị xây dựng trả từ C+540 ngày, 25% + KPBT khi bàn giao.", "url": "csbh/1-tho-gian-xay-vinh-ngoc.pdf"},
+  {"ten": "Quỹ xây luôn – Vịnh Ngọc & Vịnh Tiên", "mo_ta": "Nhận chuyển nhượng HĐMB. Cọc 300 tr · 15% ký HĐCN (T+15) · 15% T+30, T+75, T+135, T+195 · 25% khi bàn giao. Có cam kết thuê 6%/năm (Vịnh Ngọc 60 tháng, Vịnh Tiên 36 tháng).", "url": "csbh/2-xay-luon-vinh-ngoc-vinh-tien.pdf"},
+  {"ten": "Quỹ xây luôn – Vịnh Tiên (ký HĐMB với CĐT)", "mo_ta": "Mua/thuê trực tiếp chủ đầu tư. Cọc 300 tr · 10% + 5% ký quỹ khi ký HĐMB (T+15) · các đợt tiếp theo theo tiến độ. Có Voucher Đặc quyền sở hữu nhà Vinhomes đến 31/12/2026.", "url": "csbh/3-xay-luon-vinh-tien-hdmb.pdf"},
+  {"ten": "Quỹ xây luôn – Vịnh Tiên (Khách hàng thân thiết)", "mo_ta": "Ưu đãi Khách hàng thân thiết 0,3 · 0,4 · 0,5% chiết khấu 100% vào giá. Có phương án thanh toán sớm trong 30 ngày: 15% T+15, 85% ký HĐCN T+30.", "url": "csbh/4-xay-luon-vinh-tien-khach-than-thiet.pdf"}
+ ],
+ "ghi_chu": "Tóm tắt từ CSBH của chủ đầu tư áp dụng từ 19/11/2026. Điều kiện chi tiết theo file gốc; chính sách có thể thay đổi."
+}
