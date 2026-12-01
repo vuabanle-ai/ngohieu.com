@@ -19,7 +19,7 @@
 .bdg .moi h5 b{background:#1a9f4b}.bdg .ban h5 b{background:#6b6f76}
 .bdg ul{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto}.bdg li{padding:5px 6px;border-radius:8px;cursor:pointer;line-height:1.25}
 .bdg li:hover{background:#fff}.bdg li .m{font-weight:800;font-size:13.5px}.bdg .moi li .m{color:#137a39}.bdg .ban li .m{color:#555;text-decoration:line-through;text-decoration-color:#d71920}
-.bdg li small{display:block;color:#777;font-size:11.5px}.bdg li small em{font-style:normal;color:#d71920;font-weight:700}
+.bdg li small{display:block;color:#777;font-size:11.5px}.bdg li small .g{display:block;color:#888}.bdg li small em{font-style:normal;color:#d71920;font-weight:700}
 .bdg .em{color:#999;font-size:12.5px;padding:4px 2px}.bdg .nt{color:#888;font-size:11.5px;margin:6px 0 0}`;
   document.head.appendChild(css);
 
@@ -40,7 +40,7 @@
     Q.value = ma; Q.dispatchEvent(new Event('input', { bubbles: true }));
     const f = Q.form; if (f && f.requestSubmit) try { f.requestSubmit() } catch (_) {}
   }
-  const item = (m, v) => `<li data-ma="${esc(m)}" title="Bấm để tới căn ${esc(m)}"><span class="m">${esc(m)}</span><small>${[esc(v.loai || ''), v.dt ? esc(String(v.dt).replace('.', ',')) + ' m²' : '', v.gia ? '<em>' + ty(v.gia) + '</em>' : '', esc(v.gio || '')].filter(Boolean).join(' · ')}</small></li>`;
+  const item = (m, v) => `<li data-ma="${esc(m)}" title="Bấm để tới căn ${esc(m)}"><span class="m">${esc(m)}</span><small>${[esc(v.loai || ''), v.dt ? esc(String(v.dt).replace('.', ',')) + ' m²' : '', v.gia ? '<em>' + ty(v.gia) + '</em>' : '', ].filter(Boolean).join(' · ')}${v.gio ? `<span class="g">Giờ cập nhật ${esc(v.gio)}</span>` : ''}</small></li>`;
   const list = o => Object.entries(o).sort((a, b) => (b[1].gio || '').localeCompare(a[1].gio || '') || a[0].localeCompare(b[0], 'vi', { numeric: true }));
 
   function render() {
@@ -52,7 +52,7 @@
     box.innerHTML = `<div class="dz">${ds.map(x => `<button type="button" data-d="${x}" class="${x === chon ? 'on' : ''}">${ten(x)}${n(x) ? `<i>${n(x)}</i>` : ''}</button>`).join('')}</div>
 <div class="cols"><div class="col moi"><h5>🆕 Căn mới <b>${moi.length}</b></h5>${moi.length ? `<ul>${moi.map(([m, v]) => item(m, v)).join('')}</ul>` : `<div class="em">Chưa có căn mới</div>`}</div>
 <div class="col ban"><h5>✅ Đã bán <b>${ban.length}</b></h5>${ban.length ? `<ul>${ban.map(([m, v]) => item(m, v)).join('')}</ul>` : `<div class="em">Chưa có căn bán</div>`}</div></div>
-<p class="nt">So với đầu ngày ${chon === hn ? 'hôm nay' : chon}, theo bảng hàng đại lý${chon === hn && capNhat ? ' · cập nhật ' + esc(capNhat) : ''}. Bấm mã để tới căn.</p>`;
+<p class="nt">So với đầu ngày ${chon === hn ? 'hôm nay' : chon}, theo bảng hàng đại lý${chon === hn && capNhat ? ' · giờ cập nhật ' + esc(capNhat) : ''}. Bấm mã để tới căn.</p>`;
   }
   box.addEventListener('click', e => {
     const b = e.target.closest('.dz button'); if (b) { chon = b.dataset.d; render(); return }
