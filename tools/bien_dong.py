@@ -35,6 +35,7 @@ DU_AN = {
     'du-an/Vinhomes-Green-Paradise-Can-Gio/quy-hang.json': [(None, 'Green Paradise Cần Giờ', 'https://ngohieu.com/du-an/Vinhomes-Green-Paradise-Can-Gio/')],
     'du-an/The-Parkland/quy-hang.json': [(None, 'The Parkland – Imperia Ocean City', 'https://ngohieu.com/du-an/The-Parkland/')],
     'du-an/Imperia-The-Cityon/quy-hang.json': [(None, 'The CityOn - Imperia Ocean City', 'https://ngohieu.com/du-an/Imperia-The-Cityon/')],
+    'du-an/The-Fullton-Regal/quy-hang.json': [(None, 'The Fullton Regal', 'https://ngohieu.com/du-an/The-Fullton-Regal/')],
 }
 
 

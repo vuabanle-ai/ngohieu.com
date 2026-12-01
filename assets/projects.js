@@ -22,7 +22,7 @@ export const PROJECTS = [
  {id:'lumiere-orient-pearl',name:'Lumière Orient Pearl',dev:'Masterise Homes',area:'',type:'cao',tags:[]},
  {id:'lumiere-ocean-crest',name:'Lumière Ocean Crest',dev:'Masterise Homes',area:'',type:'cao',tags:[]},
  {id:'senique',name:'The Senique',dev:'CapitaLand',area:'Hà Nội',type:'cao',tags:[]},
- {id:'fullton',name:'The Fullton',dev:'CapitaLand',area:'Hà Nội',type:'cao',tags:[]},
+ {id:'fullton',name:'The Fullton Regal',dev:'CapitaLand',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/The-Fullton-Regal/anh-fullton.jpg',saban:'/du-an/The-Fullton-Regal/',note:'348 căn Regal West & Regal East có mã từng căn: nhà phố, song lập, đơn lập, biệt thự công viên · CSBH · quỹ căn đại lý tự cập nhật'},
  {id:'sunshine-legend',name:'Sunshine Legend City',dev:'Sunshine Group',area:'Hà Nội',type:'cao',tags:[]},
  {id:'alluvia',name:'Alumi & Alluvia Xuân Cầu',dev:'',area:'Xuân Cầu, Văn Giang, Hưng Yên',type:'ca-hai',tags:[]},
  {id:'harbor-skyline',name:'The Harbor Skyline Vũ Yên',dev:'MIK Group',area:'Vũ Yên, Hải Phòng',type:'cao',tags:[]},
@@ -52,4 +52,5 @@ export const BIEN_DONG = {
  'king-park':{src:['/du-an/Vinhomes-King-Park/bien-dong.json']},
  'imperia-ocean-city':{src:['/du-an/The-Parkland/bien-dong.json']},
  'the-cityon':{src:['/du-an/Imperia-The-Cityon/bien-dong.json']},
+ 'fullton':{src:['/du-an/The-Fullton-Regal/bien-dong.json']},
 };

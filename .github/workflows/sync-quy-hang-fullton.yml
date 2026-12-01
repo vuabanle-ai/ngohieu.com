@@ -1,0 +1,57 @@
+name: Cập nhật quỹ hàng The Fullton Regal
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'In chi tiết cách đọc từng tab'
+        default: ''
+  push:
+    branches: [main]
+    paths: ['tools/nguon-fullton.json', 'tools/auto_sync_fullton.py']
+concurrency:
+  group: sync-quy-hang-fullton
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Đọc bảng hàng các đại lý (CHECK ĐL HUONG, tab Funton) và cập nhật sa bàn
+        run: python3 tools/auto_sync_fullton.py
+        env:
+          DEBUG_SYNC: ${{ inputs.debug }}
+      - name: Đẩy lên web nếu quỹ hàng thay đổi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          F=du-an/The-Fullton-Regal/quy-hang.json
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add -N $F 2>/dev/null || true
+          if git ls-files --error-unmatch $F >/dev/null 2>&1 && git diff --quiet -- $F; then echo "Không đổi"; exit 0; fi
+          if git cat-file -e HEAD:$F 2>/dev/null; then
+          python3 - <<'PY'
+          import json,subprocess
+          F='du-an/The-Fullton-Regal/quy-hang.json'
+          old=json.loads(subprocess.check_output(['git','show','HEAD:'+F]))
+          new=json.load(open(F))
+          if {k:old.get(k) for k in ('available','sold','check')}=={k:new.get(k) for k in ('available','sold','check')}:
+              subprocess.run(['git','checkout','--',F])
+          PY
+          git diff --quiet -- $F && { echo "Chỉ đổi giờ, bỏ qua"; exit 0; }
+          fi
+          python3 tools/bien_dong.py $F || true
+          git add $F du-an/The-Fullton-Regal/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null) 2>/dev/null || git add $F
+          git commit -m "Quỹ hàng The Fullton Regal: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push
