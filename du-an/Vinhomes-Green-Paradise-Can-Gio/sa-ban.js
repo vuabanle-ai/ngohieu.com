@@ -192,9 +192,9 @@ const badges = [];
   const stickG = new THREE.CylinderGeometry(.35, .35, 1, 6);
   for (const L of lots) {
     const q = AVL[L.code] || CHK[L.code], gia = q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
-    if (!q || SOLD[L.code]) continue;   // căn tô màu: có giá thì hiện giá, chưa có giá thì hiện mã căn
+    if (!gia || SOLD[L.code]) continue;   // biển chỉ dành cho giá; căn chưa có giá in mã căn lên lô (bên dưới)
     const chk = !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
-    const t = gia ? (gia / 1e9).toFixed(2).replace('.', ',') + ' tỷ' : L.code;
+    const t = (gia / 1e9).toFixed(2).replace('.', ',') + ' tỷ';
     g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 22;
     g.beginPath(); g.roundRect(14, 14, 484, 172, 86); g.fill(); g.stroke();
     let px = 118; g.font = `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
@@ -204,9 +204,37 @@ const badges = [];
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
     sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
-    badges.push({ sp, st, L, gia: gia || 1e15, chk });
+    badges.push({ sp, st, L, gia, chk });
   }
   badges.sort((a, b) => (b.chk - a.chk) || (a.gia - b.gia));
+}
+// ---------- mã căn in trên lô (căn tô màu chưa có giá): chữ nhỏ nằm theo chiều lô, như mặt bằng chủ đầu tư ----------
+{ const need = lots.filter(L => (AVL[L.code] || CHK[L.code]) && !SOLD[L.code] && !(AVL[L.code] ? tttd(AVL[L.code]) : (CHK[L.code].bg?.tttd || CHK[L.code].gia)));
+  const CW = 256, CH = 48, COLS = 8, ROWS = 42, PER = COLS * ROWS;
+  for (let k = 0; k < need.length; k += PER) {
+    const part = need.slice(k, k + PER), cn = document.createElement('canvas'); cn.width = CW * COLS; cn.height = CH * ROWS;
+    const g = cn.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const pos = [], uv = [], idx = [];
+    part.forEach((L, j) => {
+      const c = j % COLS, r = Math.floor(j / COLS), x0 = c * CW, y0 = r * CH;
+      let px = 34; g.font = `700 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
+      while (g.measureText(L.code).width > CW - 16 && px > 14) { px -= 2; g.font = `700 ${px}px "Be Vietnam Pro",Arial,sans-serif` }
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 7; g.strokeText(L.code, x0 + CW / 2, y0 + CH / 2 + 1);
+      g.fillStyle = '#1f1f1f'; g.fillText(L.code, x0 + CW / 2, y0 + CH / 2 + 1);
+      const tw = Math.min(g.measureText(L.code).width + 12, CW) / CW;   // phần ô thật sự có chữ
+      const { ux, uz, len, wid } = L.ax;
+      let w = Math.min(len * .86, wid * 4.2), h = w * CH / (CW * tw); if (h > wid * .55) { h = wid * .55; w = h * CW * tw / CH }
+      const vx = -uz, vz = ux, b = pos.length / 3;
+      for (const [s1, s2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pos.push(L.cx + ux * w / 2 * s1 + vx * h / 2 * s2, L.h + .08, L.cz + uz * w / 2 * s1 + vz * h / 2 * s2);
+      const u0 = (x0 + CW * (1 - tw) / 2) / cn.width, u1 = (x0 + CW * (1 + tw) / 2) / cn.width, v1 = 1 - y0 / cn.height, v0 = 1 - (y0 + CH) / cn.height;
+      uv.push(u0, v1, u1, v1, u1, v0, u0, v0);
+      idx.push(b, b + 2, b + 1, b, b + 3, b + 2);
+    });
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+    const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    m.renderOrder = 3; scene.add(m);
+  }
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
