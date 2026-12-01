@@ -24,7 +24,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .top a.zl{background:var(--gr);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:0 16px;min-height:42px;display:grid;place-items:center;white-space:nowrap}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;padding:14px;max-width:1700px;margin:0 auto;align-items:start}
 .box{background:var(--pan);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.07);padding:14px}
-.map{position:sticky;top:78px}
+.map{position:sticky;top:128px}
 .mapin{position:relative;border-radius:12px;overflow:hidden;line-height:0}
 .mapin img{width:100%;height:auto;display:block}
 .hs{position:absolute;border:0;background:rgba(227,27,35,0);border-radius:6px;outline:2px solid transparent;transition:.15s;padding:0}
@@ -99,6 +99,30 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
  .hs span{font-size:11px;padding:3px 5px}.hs span small{display:none}
  .gw{max-height:68vh}
 }
+.vnav{position:sticky;top:62px;z-index:19;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 14px;background:var(--bg)}
+.vnav a{flex:none;border:2px solid var(--line);background:var(--pan);border-radius:999px;min-height:42px;padding:0 16px;display:grid;place-items:center;font-weight:800;font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}
+.vnav a.on{background:var(--mr);border-color:var(--mr);color:#fff}
+.view[hidden]{display:none!important}
+.vin{max-width:1500px;margin:0 auto;padding:14px 14px 90px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vin.cols{align-items:start}
+.cols ul,.box ul{margin:0;padding-left:18px;font-size:14.5px}.box li{margin:3px 0}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center;margin-bottom:14px}.hero img{width:100%;border-radius:12px;display:block;cursor:zoom-in;aspect-ratio:16/10;object-fit:cover}
+.hero h2{margin:0 0 6px;font-size:26px;line-height:1.2;color:var(--mr)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.stats div{background:var(--pan);border-radius:14px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.05);border-left:4px solid var(--gr)}
+.stats small{display:block;color:var(--mut);font-size:12.5px}.stats b{font-size:16.5px;line-height:1.3}
+.pa{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.pa>b{color:var(--gr);font-size:15px}.pa p{margin:6px 0 0;font-size:14px}
+:root .pa>b{color:light-dark(#115544,#7fd3a8)}
+.cs.tl td:last-child{color:#c8102e}
+.fr{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}.fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gsec{font-weight:800;font-size:17px;color:var(--mr);margin:6px 0 8px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:18px}
+.gg figure{margin:0;background:var(--pan);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.gg img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;background:var(--het)}
+.gg figcaption{font-size:13px;padding:6px 10px;color:var(--mut)}
+#zoom .nv{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:28px;padding:0}#zPrev{left:8px}#zNext{right:8px}
+#zoom.one .nv{display:none}
+@media(max-width:1000px){.vnav{top:58px;padding:6px 10px}.cols,.hero{grid-template-columns:1fr}.vin{padding:10px 10px 90px}.fr{aspect-ratio:3/4}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:14.5px}}
 </style>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=1" defer></script>
@@ -109,8 +133,15 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
+<nav class="vnav" id="vnav" aria-label="Mục">
+ <a href="#sa-ban" data-v="sa-ban" class="on">Sa bàn quỹ căn</a>
+ <a href="#thong-tin" data-v="thong-tin">Thông tin dự án</a>
+ <a href="#csbh" data-v="csbh">Chính sách bán hàng</a>
+ <a href="#3d" data-v="3d">Sa bàn 3D</a>
+ <a href="#hinh-anh" data-v="hinh-anh">Hình ảnh dự án</a>
+</nav>
 
-<main class="wrap">
+<main class="wrap view" id="v-sa-ban">
  <section class="box map" aria-label="Mặt bằng tổng thể The ParkLand">
   <div class="mapin" id="mapin">
    <img src="mat-bang-the-parkland.jpg" width="2000" height="1769" alt="Mặt bằng tổng thể The ParkLand: tòa P1, P2, P3, P5, P6, P8, M1, M3">
@@ -138,45 +169,126 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
  </section>
 </main>
 
-<section class="info">
- <div class="box">
-  <div class="sec" style="margin-top:0">Thông tin dự án</div>
-  <ul>
-   <li>Dự án: <b>Imperia Ocean City</b> – chủ đầu tư MIK Group, ~30 tòa căn hộ, ~35.000 căn</li>
-   <li>Phân khu ra mắt: <b>The ParkLand</b> – 33,68 ha, giai đoạn 1 gồm 9 tòa</li>
-   <li>Mật độ xây dựng 24,8% · cây xanh cảnh quan 9,6 ha</li>
-   <li>Loại hình: Studio, 1PN+, 2PN, 2PN+, 3PN · diện tích 28 – 84 m²</li>
-   <li>Vị trí: Ocean Park 2, Văn Giang, Hưng Yên – cửa ngõ, hưởng trọn tiện ích Ocean City</li>
-   <li>Tiện ích: Vinschool, Vinmec, Vincom, K-Town, Royal Wave Park, The Venice, vịnh biển Paradise Bay, công viên The Crown, biển nước mặn Tropical Lagoon 2,8 ha</li>
-  </ul>
-  <div class="lk">
-   <a href="https://vr360.theparkland.vistax.vn/tong-quan" target="_blank" rel="noopener">Tham quan 360°</a>
-   <a href="https://kuula.co/share/hBZry?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1" target="_blank" rel="noopener">Nhà mẫu 360°</a>
-   <a href="https://drive.google.com/file/d/1V1TZrkrLgiLSGMGOa-DJ06GNO0weTxOB/view" target="_blank" rel="noopener">Căn hộ bóc mái điển hình</a>
-   <a href="https://drive.google.com/file/d/1AqSzrh0ADHF-MwNHGFe3pjuAaoMQTf22/view" target="_blank" rel="noopener">Mặt bằng & tiện ích</a>
-   <a href="https://maps.app.goo.gl/PcCmoKGe66MXoc3AA" target="_blank" rel="noopener">Bản đồ</a>
+<section class="view" id="v-thong-tin" hidden>
+ <div class="vin">
+  <div class="box hero"><img src="https://lh3.googleusercontent.com/d/1P1FV_k4tF_UPxEvvtz5DX2gzb3qbGjM1=w1800" alt="Phối cảnh The ParkLand giai đoạn 1" loading="lazy" data-z="https://lh3.googleusercontent.com/d/1P1FV_k4tF_UPxEvvtz5DX2gzb3qbGjM1=w2600">
+   <div><h2>The ParkLand – Imperia Ocean City</h2><p class="sub">Phân khu cao tầng đầu tiên của Imperia Ocean City, nằm ở cửa ngõ Ocean Park 2 (Văn Giang, Hưng Yên). Chủ đầu tư MIK Group.</p></div></div>
+  <div class="stats">
+   <div><small>Chủ đầu tư</small><b>MIK Group</b></div>
+   <div><small>Vị trí</small><b>Ocean Park 2, Văn Giang, Hưng Yên</b></div>
+   <div><small>Diện tích The ParkLand</small><b>33,68 ha</b></div>
+   <div><small>Số tòa giai đoạn 1</small><b>9 tòa</b></div>
+   <div><small>Tòa đang mở bán</small><b>P1 · P2 · P3 · P5 · P6 · P8 · M1 · M3</b></div>
+   <div><small>Chiều cao</small><b>35 tầng</b></div>
+   <div><small>Tổng số căn 8 tòa</small><b id="sCan">≈ 5.000 căn</b></div>
+   <div><small>Còn hàng hiện tại</small><b id="sCon">–</b></div>
+   <div><small>Mật độ xây dựng</small><b>24,8%</b></div>
+   <div><small>Cây xanh cảnh quan</small><b>9,6 ha</b></div>
+   <div><small>Loại căn hộ</small><b>Studio · 1PN+ · 2PN · 2PN+ · 3PN</b></div>
+   <div><small>Diện tích căn</small><b>28 – 84 m²</b></div>
+   <div><small>Bàn giao dự kiến</small><b>Quý 1/2029</b></div>
+   <div><small>Quy mô Imperia Ocean City</small><b>~30 tòa · ~35.000 căn</b></div>
+  </div>
+  <div class="cols">
+   <div class="box">
+    <div class="sec" style="margin-top:0">Các phân khu và tòa</div>
+    <table class="cs">
+     <tr><td>Spring Garden</td><td>P1 · P2 · P3 · P5</td></tr>
+     <tr><td>Forest Garden</td><td>P6 · P8</td></tr>
+     <tr><td>Prime Garden</td><td>M1 · M3</td></tr>
+    </table>
+    <div class="sec">Tiện ích nội khu The ParkLand</div>
+    <ul>
+     <li>Bể bơi ngoài trời và bể bơi trong từng cụm tòa</li>
+     <li>Sân thể thao ngoài trời, sân tennis, khu tập gym ngoài trời</li>
+     <li>Công viên trung tâm, vườn cảnh quan 9,6 ha cây xanh</li>
+     <li>Quảng trường, sân chơi trẻ em, đường dạo bộ nội khu</li>
+     <li>Sảnh đón và hành lang căn hộ thiết kế theo chuẩn khách sạn</li>
+     <li>Shophouse khối đế phục vụ cư dân</li>
+    </ul>
+   </div>
+   <div class="box">
+    <div class="sec" style="margin-top:0">Hưởng trọn tiện ích Ocean City</div>
+    <ul>
+     <li>Hệ thống trường Vinschool, bệnh viện Vinmec, TTTM Vincom</li>
+     <li>Khu phố Hàn Quốc K-Town, công viên Royal Wave Park</li>
+     <li>The Venice, vịnh biển 4 mùa Paradise Bay</li>
+     <li>Công viên trung tâm The Crown</li>
+     <li>Biển nước mặn Tropical Lagoon 2,8 ha</li>
+    </ul>
+    <div class="sec">Vì sao nên chọn The ParkLand</div>
+    <ul>
+     <li>Giá tốt nhất khu Ocean City, chính sách tài chính linh hoạt</li>
+     <li>Dòng tiền giãn, vay 70% hỗ trợ lãi suất 0% đến khi nhận nhà</li>
+     <li>Vị trí cửa ngõ, thừa hưởng toàn bộ hệ sinh thái Ocean Park 2</li>
+     <li>Thương hiệu MIK Group uy tín hàng đầu</li>
+    </ul>
+    <div class="lk">
+     <a href="https://maps.app.goo.gl/PcCmoKGe66MXoc3AA" target="_blank" rel="noopener">Xem bản đồ vị trí</a>
+     <a href="https://drive.google.com/file/d/1AqSzrh0ADHF-MwNHGFe3pjuAaoMQTf22/view" target="_blank" rel="noopener">Mặt bằng & tiện ích (PDF)</a>
+     <a href="https://drive.google.com/file/d/1V1TZrkrLgiLSGMGOa-DJ06GNO0weTxOB/view" target="_blank" rel="noopener">Căn hộ bóc mái điển hình (PDF)</a>
+    </div>
+   </div>
   </div>
  </div>
- <div class="box">
-  <div class="sec" style="margin-top:0">Chính sách bán hàng</div>
-  <table class="cs">
-   <tr><td>Quà tặng Studio</td><td>59 triệu</td></tr>
-   <tr><td>Quà tặng 1PN+</td><td>69 triệu</td></tr>
-   <tr><td>Quà tặng 2PN</td><td>109 triệu</td></tr>
-   <tr><td>Quà tặng 2PN+</td><td>129 triệu</td></tr>
-   <tr><td>Quà tặng 3PN</td><td>199 triệu</td></tr>
-   <tr><td>Không nhận bảo lãnh ngân hàng</td><td>tặng 0,5% giá trị</td></tr>
-  </table>
-  <p class="note">Quà tặng tính trên giá trị căn hộ chưa VAT và KPBT; không áp dụng khi chọn tiến độ vay ngân hàng hỗ trợ lãi suất – nhận bảo đảm lãi suất.</p>
-  <div class="sec">Quà tặng đặc quyền</div>
-  <table class="cs">
-   <tr><td>Tiến độ thanh toán tiêu chuẩn</td><td>CK 2%</td></tr>
-   <tr><td>Thanh toán sớm (TTS 95%)</td><td>CK 2%</td></tr>
-   <tr><td>Vay ngân hàng, nhận HTLS từ CĐT</td><td>CK 1%</td></tr>
-  </table>
-  <p class="note">Áp dụng cho khách đang sở hữu sản phẩm do MIK HOME quản lý/phân phối; khách ưu tiên của VPBank, MBBank, Vietinbank, BIDV; khách có hộ khẩu/thường trú tại các phường ven sông Hồng thuộc khu vực giải tỏa (Tứ Liên, Nhật Tân, Phú Thượng, Yên Phụ, Ngọc Thụy, Bồ Đề, Long Biên, Chương Dương, Phúc Tân…). Chính sách có thể thay đổi, liên hệ để có bảng tính mới nhất.</p>
+</section>
+
+<section class="view" id="v-csbh" hidden>
+ <div class="vin cols">
+  <div class="box">
+   <div class="sec" style="margin-top:0">Phương án thanh toán</div>
+   <div class="pa"><b>1. Tiến độ thanh toán tiêu chuẩn · chiết khấu 2%</b>
+    <table class="cs tl"><tr><td>Ký HĐMB (10/2026)</td><td>30%</td></tr><tr><td>8 đợt mỗi quý, từ 01/2027 đến 10/2028</td><td>5%/đợt</td></tr><tr><td>Bàn giao dự kiến (Quý 1/2029)</td><td>25%</td></tr><tr><td>Nhận Giấy chứng nhận</td><td>5%</td></tr></table></div>
+   <div class="pa"><b>2. Thanh toán sớm · chiết khấu 12%</b>
+    <table class="cs tl"><tr><td>Ký HĐMB (10/2026)</td><td>30%</td></tr><tr><td>Tháng 11/2026</td><td>65%</td></tr><tr><td>Nhận Giấy chứng nhận</td><td>5%</td></tr></table></div>
+   <div class="pa"><b>3. Vay ngân hàng – hỗ trợ lãi suất</b>
+    <p>Ngân hàng cho vay tới <b>70% giá trị căn hộ</b> (gồm VAT, chưa KPBT), chủ đầu tư hỗ trợ <b>lãi suất 0% đến khi nhận nhà</b> (dự kiến Quý 1/2029). Khách thanh toán phần vốn tự có theo tiến độ ký HĐMB 10/2026 và 11/2026, 5% khi nhận Giấy chứng nhận.</p></div>
+   <p class="note">Tiến độ và chiết khấu theo CSBH của chủ đầu tư cho các tòa P1, P2, P3, P5; các tòa P6, P8, M1, M3 có thể khác. Nhắn Zalo để nhận bảng tính chi tiết cho căn anh/chị quan tâm.</p>
+  </div>
+  <div class="box">
+   <div class="sec" style="margin-top:0">Quà tặng booking</div>
+   <table class="cs">
+    <tr><td>Căn hộ Studio</td><td>59.000.000 đ</td></tr>
+    <tr><td>Căn hộ 1PN+</td><td>69.000.000 đ</td></tr>
+    <tr><td>Căn hộ 2PN</td><td>109.000.000 đ</td></tr>
+    <tr><td>Căn hộ 2PN+</td><td>129.000.000 đ</td></tr>
+    <tr><td>Căn hộ 3PN</td><td>199.000.000 đ</td></tr>
+    <tr><td>Không nhận bảo lãnh ngân hàng</td><td>0,5% giá trị căn</td></tr>
+   </table>
+   <p class="note">Tính trên giá trị căn hộ chưa VAT và KPBT; không áp dụng khi chọn tiến độ vay ngân hàng hỗ trợ lãi suất – nhận bảo đảm lãi suất.</p>
+   <div class="sec">Quà tặng đặc quyền</div>
+   <table class="cs">
+    <tr><td>Tiến độ thanh toán tiêu chuẩn</td><td>CK 2%</td></tr>
+    <tr><td>Thanh toán sớm (TTS 95%)</td><td>CK 2%</td></tr>
+    <tr><td>Vay ngân hàng, nhận HTLS từ CĐT</td><td>CK 1%</td></tr>
+   </table>
+   <p class="note">Áp dụng cho: khách đang sở hữu sản phẩm do MIK HOME quản lý/phân phối; khách ưu tiên của VPBank, MBBank, Vietinbank, BIDV; khách có hộ khẩu/thường trú tại các phường ven sông Hồng thuộc khu vực giải tỏa (Tứ Liên, Nhật Tân, Phú Thượng, Yên Phụ, Ngọc Thụy, Bồ Đề, Long Biên, Chương Dương, Phúc Tân…). Không áp dụng khi chọn vay ngân hàng hỗ trợ lãi suất – nhận bảo đảm lãi suất.</p>
+   <div class="lk"><a href="https://drive.google.com/file/d/10DeUYCmrYx5sLvN-wvPIcvtD1ye3iE_Y/view" target="_blank" rel="noopener">CSBH cho người nước ngoài (PDF)</a><a href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhận bảng tính giá qua Zalo</a></div>
+   <p class="note">Chính sách có thể thay đổi theo từng đợt mở bán của chủ đầu tư.</p>
+  </div>
  </div>
 </section>
+
+<section class="view" id="v-3d" hidden>
+ <div class="vin">
+  <div class="box">
+   <div class="sec" style="margin-top:0">Sa bàn 3D The ParkLand</div>
+   <p class="sub">Xoay, phóng to toàn khu và từng tòa. Trên điện thoại nên bấm "Mở toàn màn hình".</p>
+   <div class="fr"><iframe data-src="https://vr360.theparkland.vistax.vn/tong-quan" title="Sa bàn 3D The ParkLand" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe></div>
+   <div class="lk"><a href="https://vr360.theparkland.vistax.vn/tong-quan" target="_blank" rel="noopener">Mở sa bàn 3D toàn màn hình</a></div>
+  </div>
+  <div class="box" style="margin-top:14px">
+   <div class="sec" style="margin-top:0">Tham quan nhà mẫu 360°</div>
+   <div class="fr"><iframe data-src="https://kuula.co/share/hBZry?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1" title="Nhà mẫu 360° The ParkLand" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe></div>
+   <div class="lk"><a href="https://kuula.co/share/hBZry?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1" target="_blank" rel="noopener">Mở nhà mẫu 360° toàn màn hình</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-hinh-anh" hidden>
+ <div class="vin" id="gal"></div>
+</section>
+
 
 <div id="card" role="dialog" aria-modal="true" aria-labelledby="cTitle">
  <div class="cbox">
@@ -193,7 +305,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
   <div class="cact"><a id="cZalo" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo hỏi căn này</a><button id="cClose" type="button">Đóng</button></div>
  </div>
 </div>
-<div id="zoom"><button id="zoomX" type="button">Đóng</button><img id="zoomImg" alt="Mặt bằng tầng phóng to"></div>
+<div id="zoom" class="one"><button id="zoomX" type="button">Đóng</button><button class="nv" id="zPrev" aria-label="Ảnh trước">‹</button><button class="nv" id="zNext" aria-label="Ảnh sau">›</button><img id="zoomImg" alt="Ảnh phóng to"></div>
 
 <script type="module">
 const $ = id => document.getElementById(id);
@@ -304,7 +416,8 @@ function open(ma) {
 const closeCard = () => { $('card').classList.remove('show'); document.body.style.overflow = '' };
 
 document.addEventListener('click', e => {
- const z = e.target.closest('img[data-z]'); if (z) { $('zoomImg').src = z.dataset.z; $('zoom').classList.add('show'); return }
+ const z = e.target.closest('img[data-z]'); if (z) { zoomOpen(z); return }
+ const nv = e.target.closest('#vnav a'); if (nv) { e.preventDefault(); history.replaceState(null, '', '#' + nv.dataset.v); view(nv.dataset.v); return }
  const hs = e.target.closest('.hs,#tabs button'); if (hs && Q) { show(hs.dataset.k); track('xem_toa', { toa: hs.dataset.k }); if (hs.classList.contains('hs') && innerWidth <= 1000) $('tabs').scrollIntoView({ behavior: 'smooth' }); return }
  const ch = e.target.closest('#chips button'); if (ch) { loc = ch.dataset.f; drawChips(); drawGrid(); return }
  const cell = e.target.closest('.g td button'); if (cell && !cell.classList.contains('het')) { open(cell.dataset.ma); return }
@@ -312,6 +425,35 @@ document.addEventListener('click', e => {
 $('cardX').onclick = $('cClose').onclick = closeCard;
 $('card').onclick = e => { if (e.target === $('card')) closeCard() };
 $('zoomX').onclick = () => $('zoom').classList.remove('show');
+// ----- các mục: sa bàn / thông tin / CSBH / 3D / hình ảnh -----
+const GAL = [
+ ['Phối cảnh tổng thể', [['1eIwQ-0ikHF6USunO1-tokxI3aGz6Y9Wr', 'Phối cảnh 3D giai đoạn 1 – 9 tòa'], ['1P1FV_k4tF_UPxEvvtz5DX2gzb3qbGjM1', 'The ParkLand giai đoạn 1'], ['1OSBt_oXp4MyrbrB9mj8mNW9ta84EE9kr', 'Toàn cảnh giai đoạn 1'], ['1XdEAMuavPGZKuOLK51gCkdM3Wu951iDw', 'The ParkLand về đêm'], ['17s8-BWgJEg2pYW1X520wRqgp53NoBdK7', 'Shophouse khối đế']]],
+ ['Tiện ích nội khu', [['14FmeKg2q9NhQHzKo3v8ssnFzOQDcIiIf', 'Prime Garden – tổng thể'], ['1f0CJ3z7RMLZU10GHm-pw9Ot4z7gn4fa1', 'Prime Garden – nhìn từ trên cao'], ['12Fo4LMWtw2vFkaoVbDKhiE8gKb7T-lKq', 'Góc nhìn công viên trung tâm'], ['1nBIdTmUB4lDrNvGEAhMercho30SixqqE', 'Bể bơi ngoài trời'], ['13Kqlrsd4eyC_VQusJoFjKIwyCMzTlSzW', 'Bể bơi'], ['1PfPgZuYS1g4l91bdP1ZiEUh4JNeASfrK', 'Khu thể thao ngoài trời'], ['1aG-PhUvKbiQhAlDfUjSQgkkMDQs2P1hd', 'Tiện ích nội khu'], ['1jqkWYsfYDNWAXE4T2j5KsE31vOs0YGnL', 'Góc nhìn từ tiện ích Spring Garden']]],
+ ['Nội thất căn hộ mẫu 3PN', [['1odA5hc3Y4gJxT6mdZfnRbKR_GjaRpW_Y', 'Phòng khách'], ['1WeX8XbBx4GUiCyKVj__iXDGeCICAcPjl', 'Phòng bếp'], ['1NhOsCXOMAXMZWlNRv6Xzhv3tNrn1WWXZ', 'Phòng ngủ'], ['17Sz4Gsez-_AUvKRaQaavRSQZmIynIXYM', 'Phòng làm việc']]],
+];
+let galDone = false, zList = [], zI = 0;
+function view(v) {
+ if (!document.getElementById('v-' + v)) v = 'sa-ban';
+ document.querySelectorAll('.view').forEach(x => x.hidden = x.id !== 'v-' + v);
+ document.querySelectorAll('#vnav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+ const on = document.querySelector('#vnav a.on'); on && on.scrollIntoView({ inline: 'center', block: 'nearest' });
+ if (v === '3d') document.querySelectorAll('#v-3d iframe[data-src]').forEach(f => { if (!f.src) f.src = f.dataset.src });
+ if (v === 'hinh-anh' && !galDone) {
+  galDone = true;
+  $('gal').innerHTML = GAL.map(([t, a]) => `<div class="gsec">${t}</div><div class="gg">` + a.map(([id, c]) => `<figure><img src="${img(id, 900)}" data-z="${img(id, 2400)}" data-g="1" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('') + '</div>').join('');
+ }
+ scrollTo(0, 0); track('xem_muc', { muc: v });
+}
+function zoomOpen(el) {
+ zList = el.dataset.g ? [...document.querySelectorAll('#gal img[data-z]')] : [el];
+ zI = zList.indexOf(el); $('zoom').classList.toggle('one', zList.length < 2); zShow();
+ $('zoom').classList.add('show');
+}
+const zShow = () => { $('zoomImg').src = zList[zI].dataset.z; $('zoomImg').alt = zList[zI].alt };
+$('zPrev').onclick = () => { zI = (zI - 1 + zList.length) % zList.length; zShow() };
+$('zNext').onclick = () => { zI = (zI + 1) % zList.length; zShow() };
+addEventListener('hashchange', () => view(location.hash.slice(1)));
+view(location.hash.slice(1) || 'sa-ban');
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeCard(); $('zoom').classList.remove('show') } });
 
 $('srch').onsubmit = e => {
@@ -330,6 +472,8 @@ drawMap();
 fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).then(q => {
  Q = q; const tong = Object.keys(q.available || {}).length;
  $('upd').innerHTML = `Còn <b>${tong}</b> căn · cập nhật ${esc(q.updated)}`;
+ const tc = Object.values(q.toa).reduce((a, d) => a + d.tang.length * d.cot.length, 0);
+ $('sCan').textContent = `≈ ${tc.toLocaleString('vi-VN')} căn`; $('sCon').textContent = `${tong.toLocaleString('vi-VN')} căn`;
  const k0 = new URLSearchParams(location.search).get('toa'); show(TOA[k0] ? k0 : cur);
 }).catch(() => { $('gw').innerHTML = '<div class="load">Chưa tải được bảng hàng, vui lòng thử lại sau ít phút.</div>' });
 </script>
