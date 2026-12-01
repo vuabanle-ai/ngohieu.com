@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "22:59 30/11/2026",
+"updated": "13:43 01/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -7222,31 +7222,17 @@
 },
 "VX2-24": {
 "src": [
-"MICC",
 "Đất Việt"
 ],
 "loai": "Song lập",
 "dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
-"huong": "ĐN",
 "gia": 23962996815,
 "bg": {
 "tts": 21197000000,
 "vay": 21555000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23962996815,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 23962996815,
-"tcbg": "Thô"
 }
-]
 },
 "VX2-32": {
 "src": [
@@ -8784,30 +8770,17 @@
 },
 "VX5-02": {
 "src": [
-"Home Plus",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
 "dt": "180.0",
 "dtxd": "401.0",
 "tcbg": "Thô",
-"huong": "Đông Nam",
 "gia": 29416789150,
 "bg": {
 "tts": 26038000000,
 "vay": 27393000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 29416789150,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 29416789150
 }
-]
 },
 "VX5-08": {
 "src": [
@@ -11685,30 +11658,17 @@
 },
 "ĐLSH-189": {
 "src": [
-"Home Plus",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "100",
 "dtxd": "396,7",
 "tcbg": "Thô",
-"huong": "Tây Nam- Đông Bắc",
 "gia": 24285677665,
 "bg": {
 "tts": 21564000000,
 "vay": 22641000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 24285677665,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 24285677665
 }
-]
 },
 "ĐLSH-19": {
 "src": [
@@ -11779,6 +11739,7 @@
 "ĐLSH-51": {
 "src": [
 "SSM",
+"VHS",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -11799,6 +11760,11 @@
 "src": "SSM",
 "gia": 26013208481,
 "tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 26013208481,
+"tcbg": "Shophouse"
 }
 ]
 },
@@ -15748,10 +15714,10 @@
 {
 "src": "VHS",
 "gia": 26013208481,
-"tcbg": "Bàn giao thô"
+"tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, VSL, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, VHS, VSL, Đất Việt bôi đỏ"
 },
 "ĐLSH-43": {
 "src": [
@@ -15790,10 +15756,10 @@
 {
 "src": "VHS",
 "gia": 26013208481,
-"tcbg": "Bàn giao thô"
+"tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, VSL, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, VHS, VSL, Đất Việt bôi đỏ"
 },
 "ĐLSH-47": {
 "src": [
