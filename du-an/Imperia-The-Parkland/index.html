@@ -155,7 +155,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 </head>
 <body>
 <header class="top">
- <div class="brand"><b>THE PARKLAND</b><span>Imperia Ocean City · Ocean Park 2 · Sa bàn cao tầng</span></div>
+ <div class="brand"><b>THE PARKLAND – IMPERIA OCEAN CITY</b><span>Ocean Park 2 · MIK Group · Sa bàn cao tầng</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
@@ -458,7 +458,7 @@ function drawGrid() {
 function show(k) {
  cur = k; const d = Q.toa[k], s = stats(k), t = TOA[k];
  $('tTitle').textContent = `Tòa ${k} · The ParkLand`;
- $('tSub').textContent = `Phân khu ${t.pk}${t.ct ? ' · ' + t.ct : ''} · Imperia Ocean City`;
+ $('tSub').textContent = `The ParkLand – Imperia Ocean City · phân khu ${t.pk}${t.ct ? ' · ' + t.ct : ''}`;
  $('kCon').textContent = s.n + ' căn'; $('kTu').textContent = s.min ? tyFull(s.min) : '–';
  $('kTang').textContent = d.tang.length; $('kCan').textContent = d.cot.length;
  if (!curF || cur !== show.k) curF = bestF(k); show.k = k;
