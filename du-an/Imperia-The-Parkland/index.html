@@ -144,6 +144,11 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 #cLay .pl{display:none}
 .ucan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:start}.ucan img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in}
 @media(max-width:1000px){.ml{font-size:10.5px;padding:3px 5px}.ml small{display:none}.plan .pl{font-size:8.5px;padding:1px 2px}.ucan{grid-template-columns:1fr}}
+#ptg{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.ptgtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}.ptgtabs button{border:1px solid var(--line);background:none;border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:13px}.ptgtabs button.on{background:var(--gr);border-color:var(--gr);color:#fff}
+table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt td{border-top:1px solid var(--line);padding:4px 2px;vertical-align:top}.pt td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt tr.ck td:last-child{color:#14853f}.pt tr.tot td{font-weight:800;font-size:15px;color:#c8102e}.pt tr.h td{font-weight:800;color:light-dark(#115544,#7fd3a8);border-top:2px solid var(--line);padding-top:8px}
+.ptgdl{width:100%;border:0;border-radius:12px;min-height:46px;background:var(--gr);color:#fff;font-weight:800;margin-top:4px}
 </style>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=1" defer></script>
@@ -320,6 +325,10 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
    <div class="price" id="cPrice"></div>
    <dl id="cRows"></dl>
    <div class="gift" id="cGift"></div>
+   <section id="ptg"><div class="sec" style="margin:0">Phiếu tính giá tạm tính</div>
+    <div class="ptgtabs" id="ptgTabs"><button data-pa="1" class="on">Thanh toán chuẩn</button><button data-pa="2">Thanh toán sớm</button><button data-pa="3">Vay HTLS 0%</button></div>
+    <div id="ptgBody"></div>
+    <button class="ptgdl" id="ptgDl" type="button">⬇ Tải phiếu tính giá (ảnh)</button></section>
   </div>
   <div class="sec" style="padding:0 18px">Vị trí căn trên mặt bằng tầng</div>
   <div class="lay" id="cLay"></div>
@@ -456,6 +465,59 @@ function show(k) {
  drawTabs(); drawMap(); drawChips(); drawGrid(); drawPlan();
 }
 
+// ----- Phiếu tính giá tạm tính (theo mẫu PTG The ParkLand: CK BLNH 0,5% · quà booking · CK ký trước 28/12 · CK PTTT) -----
+const R = Math.round, vnd = v => R(v).toLocaleString('vi-VN');
+const QUA = { 'Studio': 59e6, '1PN+': 69e6, '2PN': 109e6, '2PN+': 129e6, '3PN': 199e6 };
+function ptg(giaTrieu, loai, pa) {
+ const G = giaTrieu * 1e6, B = R(G / 1.1), blnh = R(B * .005), book = QUA[loai] || 0, k28 = 30e6;
+ const ck = [['Giá bán chưa VAT', B], ['Thuế VAT 10%', G - B], ['Giá bán gồm VAT, chưa KPBT', G, 'h']];
+ if (pa === 3) {
+  const kp = R(B * .02), tot = G + kp;
+  return { ten: 'PA3 – Vay ngân hàng, hỗ trợ lãi suất 0% đến khi nhận nhà', rows: [...ck, ['KPBT (2%)', kp], ['Tổng giá gồm VAT, KPBT', tot, 'tot']],
+   td: [['Ký HĐMB (vốn tự có)', '25%', R(G * .25)], ['Ngân hàng giải ngân (HTLS 0% đến khi nhận nhà)', '70%', R(G * .7)], ['Bàn giao căn hộ – Quý I/2029', 'KPBT', kp], ['Nhận Giấy chứng nhận', '5%', R(G * .05)]],
+   note: 'Vay tối đa 70% giá trị căn, chủ đầu tư hỗ trợ lãi suất 0% đến khi nhận nhà. Quà tặng booking không áp dụng cho phương án vay; chiết khấu cụ thể của phương án vay theo CSBH khi chốt căn.' };
+ }
+ const base = B - blnh - book - k28, pct = pa === 2 ? .12 : .02, cpa = R(base * pct), net = base - cpa;
+ const vat = pa === 2 ? R(base * .1) : R(net * .1), gv = net + vat, kp = pa === 2 ? R(base * .02) : R(net * .02), tot = gv + kp;
+ const rows = [...ck, ['Chiết khấu không nhận bảo lãnh NH (0,5%)', -blnh, 'ck'], [`Quà tặng booking căn ${loai}`, -book, 'ck'], ['CK đóng đủ tiền và ký trước 28/12', -k28, 'ck'],
+  [pa === 2 ? 'CK thanh toán sớm (12%)' : 'CK thanh toán tiến độ (2%)', -cpa, 'ck'], ['Giá sau ưu đãi chưa VAT', net, 'h'], ['Thuế VAT', vat], ['Giá sau ưu đãi gồm VAT', gv], ['KPBT (2%)', kp], ['Tổng giá sau ưu đãi gồm VAT, KPBT', tot, 'tot']];
+ const td = pa === 2
+  ? [['Ký HĐMB – tháng 10/2026 (trừ tiền đã đóng thỏa thuận)', '30%', R(gv * .3)], ['Đợt 2 – tháng 11/2026', '65%', R(gv * .65)], ['Bàn giao căn hộ – Quý I/2029', 'KPBT', kp], ['Nhận Giấy chứng nhận', '5%', R(gv * .05)]]
+  : [['Ký HĐMB – tháng 10/2026 (trừ tiền đã đóng thỏa thuận)', '30%', R(gv * .3)], ...['01/2027', '04/2027', '07/2027', '10/2027', '01/2028', '04/2028', '07/2028', '10/2028'].map(t => [`Đợt ${t}`, '5%', R(gv * .05)]), ['Bàn giao căn hộ – Quý I/2029', '25% + KPBT', R(gv * .25) + kp], ['Nhận Giấy chứng nhận', '5%', R(gv * .05)]];
+ return { ten: pa === 2 ? 'PA2 – Thanh toán sớm (CK 12%)' : 'PA1 – Thanh toán chuẩn theo tiến độ (CK 2%)', rows, td,
+  note: 'Thỏa thuận đặt cọc: 100 triệu khi ký, 300 triệu sau 5 ngày, phần còn lại trừ vào đợt ký HĐMB. Khách thuộc diện quà tặng đặc quyền được CK thêm 1 – 2%.' };
+}
+let ptgPA = 1, ptgCur = null;
+function drawPtg() {
+ if (!ptgCur) return; const { ma, g, l } = ptgCur, r = ptg(g, l, ptgPA);
+ document.querySelectorAll('#ptgTabs button').forEach(b => b.classList.toggle('on', +b.dataset.pa === ptgPA));
+ $('ptgBody').innerHTML = `<p class="note" style="margin:0 0 6px"><b>${esc(r.ten)}</b></p><table class="pt">${r.rows.map(([a, v, c]) => `<tr class="${c || ''}"><td>${esc(a)}</td><td>${v < 0 ? '−' + vnd(-v) : vnd(v)}</td></tr>`).join('')}</table>
+  <table class="pt"><tr class="h"><td>Tiến độ thanh toán</td><td>Số tiền</td></tr>${r.td.map(([a, p, v]) => `<tr><td>${esc(a)} · <b>${esc(p)}</b></td><td>${vnd(v)}</td></tr>`).join('')}</table><p class="note">${esc(r.note)} Phiếu tạm tính, số liệu chính xác theo HĐMB và CSBH của chủ đầu tư tại thời điểm ký.</p>`;
+}
+function ptgPng() {
+ const { ma, g, l, k, f, c } = ptgCur, r = ptg(g, l, ptgPA), W = 1080, P = 48, lh = 40;
+ const H = 205 + (4 + r.rows.length + r.td.length) * lh + 20 + 70 + 90;
+ const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+ x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#115544'; x.fillRect(0, 0, W, 150);
+ x.fillStyle = '#fff'; x.font = '800 40px "Be Vietnam Pro",sans-serif'; x.fillText('PHIẾU TÍNH GIÁ TẠM TÍNH', P, 66);
+ x.font = '500 24px "Be Vietnam Pro",sans-serif'; x.fillText('The ParkLand – Imperia Ocean City · Ocean Park 2', P, 110);
+ let y = 205; const line = (a, b, o = {}) => { x.font = `${o.b ? 800 : 500} ${o.s || 24}px "Be Vietnam Pro",sans-serif`; x.fillStyle = o.c || '#24262a'; x.textAlign = 'left'; x.fillText(a, P, y); if (b !== undefined) { x.textAlign = 'right'; x.fillStyle = o.vc || o.c || '#24262a'; x.fillText(b, W - P, y) } x.textAlign = 'left'; x.strokeStyle = '#e4e1dc'; x.beginPath(); x.moveTo(P, y + 14); x.lineTo(W - P, y + 14); x.stroke(); y += lh };
+ line(`Căn ${ma}`, `${l} · ${String(c.tt).replace('.', ',')} m² thông thủy`, { b: 1, s: 30, c: '#e31b23', vc: '#24262a' });
+ line(`Tòa ${k} · tầng ${f} · hướng ban công ${c.h}`, c.v || '');
+ y += 10; line(r.ten, undefined, { b: 1, c: '#115544' });
+ for (const [a, v, cl] of r.rows) line(a, v < 0 ? '−' + vnd(-v) : vnd(v), cl === 'tot' ? { b: 1, s: 28, c: '#c8102e' } : cl === 'ck' ? { vc: '#14853f' } : cl === 'h' ? { b: 1 } : {});
+ y += 10; line('Tiến độ thanh toán', 'Số tiền (VNĐ)', { b: 1, c: '#115544' });
+ for (const [a, p, v] of r.td) line(`${a} · ${p}`, vnd(v), { s: 22 });
+ y += 6; x.font = '500 19px "Be Vietnam Pro",sans-serif'; x.fillStyle = '#6b7077';
+ x.fillText('Phiếu tạm tính, số liệu chính xác theo HĐMB và CSBH của chủ đầu tư tại thời điểm ký.', P, y); y += 30;
+ x.fillText(`Lập ngày ${new Date().toLocaleDateString('vi-VN')} · ngohieu.com/du-an/Imperia-The-Parkland`, P, y);
+ x.fillStyle = '#e31b23'; x.fillRect(0, H - 70, W, 70); x.fillStyle = '#fff'; x.font = '800 26px "Be Vietnam Pro",sans-serif';
+ x.fillText('Ngô Hiếu – Có "hiếu" với nhà · Zalo 0914.669.669', P, H - 26);
+ return cv;
+}
+$('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ptgPA = +b.dataset.pa; drawPtg(); track('xem_ptg', { code: ptgCur && ptgCur.ma, pa: ptgPA }) };
+$('ptgDl').onclick = () => { if (!ptgCur) return; ptgPng().toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `PTG-${ptgCur.ma}-PA${ptgPA}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500) }, 'image/png'); track('tai_ptg', { code: ptgCur.ma, pa: ptgPA }) };
+
 function open(ma) {
  const m = ma.match(/^([PM]\d)\.(\d{1,2}[A-Z]?)(\d{2}A?)$/); if (!m) return;
  const [, k, f, cn] = m, d = Q.toa[k]; const j = d.cot.findIndex(c => c.c === cn), i = d.tang.indexOf(f);
@@ -470,6 +532,7 @@ function open(ma) {
  const q = (LOAI[c.l] || [])[1];
  $('cGift').innerHTML = q ? `🎁 Quà tặng <b>${q} triệu</b> cho căn ${c.l}; không nhận bảo lãnh ngân hàng tặng thêm <b>0,5%</b> giá trị căn. Khách thuộc diện quà tặng đặc quyền được CK thêm 1 – 2%.` : '';
  const pk = MB && planOf(k, f), cat = pk && MB.catalog[`${pk}-${cn}`];
+ $('ptg').hidden = !g; ptgCur = g ? { ma, g: gia, l: c.l, k, f, c } : null; drawPtg();
  $('cLay').innerHTML = pk ? `<div class="ucan">${cat && cat.img ? `<img src="${cat.img}" alt="Layout căn ${ma}" data-z="${cat.img}">` : ''}<div>${planHtml(k, f, cn)}<p class="note">Căn ${esc(ma)} tô đỏ trên mặt bằng tầng ${esc(f)}. Bấm ảnh layout để phóng to.</p></div></div>` : layHtml(k, cn);
  $('cZalo').href = 'https://zalo.me/0914669669';
  $('card').classList.add('show'); document.body.style.overflow = 'hidden';
