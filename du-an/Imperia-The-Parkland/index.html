@@ -123,6 +123,27 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 #zoom .nv{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:28px;padding:0}#zPrev{left:8px}#zNext{right:8px}
 #zoom.one .nv{display:none}
 @media(max-width:1000px){.vnav{top:58px;padding:6px 10px}.cols,.hero{grid-template-columns:1fr}.vin{padding:10px 10px 90px}.fr{aspect-ratio:3/4}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:14.5px}}
+.mpsvg{display:block;width:100%;height:auto}
+.mpsvg .bd{fill:rgba(227,27,35,.0);stroke:#fff;stroke-width:4;stroke-dasharray:14 8;cursor:pointer;transition:fill .15s}
+.mpsvg .bd:hover{fill:rgba(227,27,35,.22)}.mpsvg .bd.on{fill:rgba(17,85,68,.35);stroke:#ffe14d;stroke-width:7;stroke-dasharray:none}
+.mpsvg .bd.off{cursor:default;stroke:rgba(255,255,255,.6)}.mpsvg .bd.off:hover{fill:none}
+.ml{position:absolute;transform:translate(-50%,-100%);background:var(--mr);color:#fff;border:0;border-radius:8px;padding:4px 8px;font:800 13px/1.1 "Be Vietnam Pro",sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer;line-height:1.1}
+.ml small{font-weight:600;font-size:11px;margin-left:4px}.ml.on{background:var(--gr)}.ml.off{background:#6b6f75;cursor:default}
+.fbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.fbar select{font:16px inherit;font-family:inherit;border:2px solid var(--line);border-radius:10px;min-height:42px;padding:0 10px;background:var(--pan);color:inherit;font-weight:700}
+.fbar button{border:1px solid var(--line);background:none;border-radius:10px;min-height:42px;min-width:42px;font-weight:800}
+.fbar .sp{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.plan{position:relative;line-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.plan img{width:100%;display:block}.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.plan path{fill:transparent;stroke:transparent;vector-effect:non-scaling-stroke;stroke-width:2;cursor:pointer}
+.plan path.het{fill:rgba(70,72,76,.62);cursor:default}
+.plan path:not(.het):hover{fill:rgba(227,27,35,.18);stroke:var(--mr)}
+.plan path.dq{stroke:#b3121c;stroke-width:2.5}
+.plan path.hi{fill:rgba(227,27,35,.28);stroke:var(--mr);stroke-width:4}
+.plan .pl{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);color:#c8102e;border-radius:6px;padding:2px 4px;font:800 11px/1.1 "Be Vietnam Pro",sans-serif;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.plan .pl.ax{color:#fff;background:rgba(40,40,44,.75);font-weight:600}
+#cLay .pl{display:none}
+.ucan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:start}.ucan img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in}
+@media(max-width:1000px){.ml{font-size:10.5px;padding:3px 5px}.ml small{display:none}.plan .pl{font-size:8.5px;padding:1px 2px}.ucan{grid-template-columns:1fr}}
 </style>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=1" defer></script>
@@ -329,7 +350,38 @@ const tyFull = trieu => (trieu / 1000).toFixed(3).replace(/0+$/, '').replace(/\.
 const img = (id, w = 2000) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
 const drv = id => `https://drive.google.com/file/d/${id}/view`;
 
-let Q = null, cur = 'P5', loc = 'all', hit = null;
+let Q = null, cur = 'P5', loc = 'all', hit = null, MB = null, curF = null;
+const VB = [1350, 0, 1750, 1330];                     // khung nhìn mặt bằng tổng thể (toạ độ ảnh 3600px)
+const TYPE = { studio: 'Studio', '1br1': '1PN+', '2br': '2PN', '2br1': '2PN+', '3br': '3PN' };
+const fIdx = f => f === '12A' ? 13 : f === '15A' ? 14 : parseInt(f, 10);
+const planOf = (k, f) => { const t = MB && MB.towers[k]; if (!t) return null; const n = fIdx(f); const g = t.groups.find(([a, b]) => n >= a && n <= b); return g ? g[2] : null };
+const bbox = s => { const n = s.match(/-?[\d.]+/g).map(Number); const xs = n.filter((_, i) => !(i % 2)), ys = n.filter((_, i) => i % 2); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+
+function planHtml(k, f, hiA) {
+ const pk = planOf(k, f); if (!pk) return '';
+ const p = MB.plans[pk], d = Q.toa[k], i = d.tang.indexOf(f);
+ let paths = '', labs = '';
+ for (const u of p.units) {
+  if (u.up) continue;
+  const j = d.cot.findIndex(c => c.c === u.a), g = i >= 0 && j >= 0 ? d.o[i][j] : 0;
+  const ma = `${k}.${f}${u.a}`, l = j >= 0 ? d.cot[j].l : (TYPE[u.t] || '');
+  paths += `<path d="${u.s}" class="${g ? '' : 'het'}${g < 0 ? ' dq' : ''}${u.a === hiA ? ' hi' : ''}" data-ma="${ma}"><title>${ma} · ${l}${g ? ' · ' + tyFull(Math.abs(g)) : ' · đã bán'}</title></path>`;
+  const [x0, y0, x1, y1] = bbox(u.s);
+  labs += g ? `<span class="pl" style="left:${(x0 + x1) / 2}%;top:${(y0 + y1) / 2}%">${ty(Math.abs(g))}</span>` : `<span class="pl ax" style="left:${(x0 + x1) / 2}%;top:${(y0 + y1) / 2}%">${esc(u.a)}</span>`;
+ }
+ return `<div class="plan"><img src="${p.image}" alt="Mặt bằng tầng ${esc(f)} tòa ${k}" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${paths}</svg>${labs}</div>`;
+}
+
+function drawPlan() {
+ const d = Q.toa[cur];
+ if (!MB || !planOf(cur, curF)) { $('layT').textContent = `Layout tầng điển hình tòa ${cur}`; $('lay').innerHTML = layHtml(cur); return }
+ const n = d.tang.indexOf(curF), con = d.o[n].filter(Boolean).length;
+ $('layT').textContent = `Mặt bằng tầng ${curF} · tòa ${cur}`;
+ $('lay').innerHTML = `<div class="fbar"><button type="button" data-fs="1" aria-label="Tầng trên">▲</button><select id="fSel" aria-label="Chọn tầng">${d.tang.slice().reverse().map(f => `<option${f === curF ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select><button type="button" data-fs="-1" aria-label="Tầng dưới">▼</button><span class="sp">Tầng ${esc(curF)}: còn <b>${con}</b>/${d.cot.length} căn · bấm vào căn để xem chi tiết</span></div>` +
+  planHtml(cur, curF) + `<p class="note">Ô xám: đã bán / chưa mở bán · số đỏ: giá tỷ (gồm VAT, chưa KPBT) · <a href="${drv(TOA[cur].lay)}" target="_blank" rel="noopener">Layout gốc của chủ đầu tư</a></p>`;
+ $('fSel').onchange = e => { curF = e.target.value; drawPlan() };
+}
+const bestF = k => { const d = Q.toa[k]; let b = d.tang[d.tang.length - 1], m = -1; d.tang.forEach((f, i) => { const n = d.o[i].filter(Boolean).length; if (n >= m) { m = n; b = f } }); return b };
 
 function layHtml(k, can) {
  const t = TOA[k];
@@ -345,6 +397,16 @@ function stats(k) {
 
 function drawMap() {
  const m = $('mapin');
+ if (MB) {
+  const [vx, vy, vw, vh] = VB; let poly = '', lab = '';
+  for (const z of MB.mp.zones) for (const b of z.b) {
+   const on = !!TOA[b.k], st = on && Q ? stats(b.k) : null, [x0, y0, x1] = bbox(b.s);
+   poly += `<polygon points="${b.s}" class="bd${b.k === cur ? ' on' : ''}${on ? '' : ' off'}" data-k="${on ? b.k : ''}"><title>Tòa ${b.k}${on ? '' : ' · chưa mở bán'}</title></polygon>`;
+   lab += `<button class="ml${b.k === cur ? ' on' : ''}${on ? '' : ' off'}" ${on ? `data-k="${b.k}"` : 'disabled'} style="left:${((x0 + x1) / 2 - vx) / vw * 100}%;top:${(y0 - vy) / vh * 100 - .6}%">${b.k}${st ? `<small>còn ${st.n}</small>` : on ? '' : '<small>chưa mở</small>'}</button>`;
+  }
+  m.innerHTML = `<svg class="mpsvg" viewBox="${VB.join(' ')}" role="img" aria-label="Mặt bằng tổng thể The ParkLand"><image href="${MB.mp.image}" width="${MB.mp.w}" height="${MB.mp.h}"/>${poly}</svg>${lab}`;
+  return;
+ }
  m.querySelectorAll('.hs').forEach(e => e.remove());
  for (const [k, t] of Object.entries(TOA)) {
   const [x, y, w, h] = t.box, s = Q ? stats(k) : null;
@@ -390,9 +452,8 @@ function show(k) {
  $('tSub').textContent = `Phân khu ${t.pk}${t.ct ? ' · ' + t.ct : ''} · Imperia Ocean City`;
  $('kCon').textContent = s.n + ' căn'; $('kTu').textContent = s.min ? tyFull(s.min) : '–';
  $('kTang').textContent = d.tang.length; $('kCan').textContent = d.cot.length;
- $('layT').textContent = `Layout tầng điển hình tòa ${k}`;
- $('lay').innerHTML = layHtml(k);
- drawTabs(); drawMap(); drawChips(); drawGrid();
+ if (!curF || cur !== show.k) curF = bestF(k); show.k = k;
+ drawTabs(); drawMap(); drawChips(); drawGrid(); drawPlan();
 }
 
 function open(ma) {
@@ -408,7 +469,8 @@ function open(ma) {
  $('cRows').innerHTML = rows.filter(r => r[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
  const q = (LOAI[c.l] || [])[1];
  $('cGift').innerHTML = q ? `🎁 Quà tặng <b>${q} triệu</b> cho căn ${c.l}; không nhận bảo lãnh ngân hàng tặng thêm <b>0,5%</b> giá trị căn. Khách thuộc diện quà tặng đặc quyền được CK thêm 1 – 2%.` : '';
- $('cLay').innerHTML = layHtml(k, cn);
+ const pk = MB && planOf(k, f), cat = pk && MB.catalog[`${pk}-${cn}`];
+ $('cLay').innerHTML = pk ? `<div class="ucan">${cat && cat.img ? `<img src="${cat.img}" alt="Layout căn ${ma}" data-z="${cat.img}">` : ''}<div>${planHtml(k, f, cn)}<p class="note">Căn ${esc(ma)} tô đỏ trên mặt bằng tầng ${esc(f)}. Bấm ảnh layout để phóng to.</p></div></div>` : layHtml(k, cn);
  $('cZalo').href = 'https://zalo.me/0914669669';
  $('card').classList.add('show'); document.body.style.overflow = 'hidden';
  track('xem_can', { code: ma });
@@ -418,9 +480,11 @@ const closeCard = () => { $('card').classList.remove('show'); document.body.styl
 document.addEventListener('click', e => {
  const z = e.target.closest('img[data-z]'); if (z) { zoomOpen(z); return }
  const nv = e.target.closest('#vnav a'); if (nv) { e.preventDefault(); history.replaceState(null, '', '#' + nv.dataset.v); view(nv.dataset.v); return }
- const hs = e.target.closest('.hs,#tabs button'); if (hs && Q) { show(hs.dataset.k); track('xem_toa', { toa: hs.dataset.k }); if (hs.classList.contains('hs') && innerWidth <= 1000) $('tabs').scrollIntoView({ behavior: 'smooth' }); return }
+ const fs = e.target.closest('[data-fs]'); if (fs) { const t = Q.toa[cur].tang, i = t.indexOf(curF) + +fs.dataset.fs; if (i >= 0 && i < t.length) { curF = t[i]; drawPlan() } return }
+ const pu = e.target.closest('.plan path[data-ma]'); if (pu) { if (!pu.classList.contains('het')) { closeCard(); open(pu.dataset.ma) } return }
+ const hs = e.target.closest('.hs,.ml[data-k],.mpsvg .bd[data-k],#tabs button'); if (hs && Q && hs.dataset.k) { show(hs.dataset.k); track('xem_toa', { toa: hs.dataset.k }); if (!hs.closest('#tabs') && innerWidth <= 1000) $('tabs').scrollIntoView({ behavior: 'smooth' }); return }
  const ch = e.target.closest('#chips button'); if (ch) { loc = ch.dataset.f; drawChips(); drawGrid(); return }
- const cell = e.target.closest('.g td button'); if (cell && !cell.classList.contains('het')) { open(cell.dataset.ma); return }
+ const cell = e.target.closest('.g td button'); if (cell && !cell.classList.contains('het')) { const f = cell.dataset.ma.match(/^[PM]\d\.(\d{1,2}[A-Z]?)\d{2}A?$/); if (f && f[1] !== curF) { curF = f[1]; drawPlan() } open(cell.dataset.ma); return }
 });
 $('cardX').onclick = $('cClose').onclick = closeCard;
 $('card').onclick = e => { if (e.target === $('card')) closeCard() };
@@ -463,14 +527,14 @@ $('srch').onsubmit = e => {
  const d = Q.toa[k]; if (!d) { $('qm').textContent = 'Không có tòa này.'; return }
  const ma = d.tang.flatMap(f => d.cot.map(c => f + c.c)).find(x => x === s) ;
  if (!ma) { $('qm').textContent = `Không thấy căn ${k}.${s}. Gõ dạng P5.2201 (tòa.tầng+căn).`; return }
- hit = `${k}.${ma}`; show(k); $('qm').textContent = '';
+ hit = `${k}.${ma}`; show(k); { const f = ma.match(/^(\d{1,2}[A-Z]?)\d{2}A?$/); if (f) { curF = f[1]; drawPlan() } } $('qm').textContent = '';
  const b = document.querySelector(`.g button[data-ma="${hit}"]`); b && b.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
  open(hit);
 };
 
 drawMap();
-fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).then(q => {
- Q = q; const tong = Object.keys(q.available || {}).length;
+Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([q, mb]) => {
+ Q = q; MB = mb; const tong = Object.keys(q.available || {}).length;
  $('upd').innerHTML = `Còn <b>${tong}</b> căn · cập nhật ${esc(q.updated)}`;
  const tc = Object.values(q.toa).reduce((a, d) => a + d.tang.length * d.cot.length, 0);
  $('sCan').textContent = `≈ ${tc.toLocaleString('vi-VN')} căn`; $('sCon').textContent = `${tong.toLocaleString('vi-VN')} căn`;
