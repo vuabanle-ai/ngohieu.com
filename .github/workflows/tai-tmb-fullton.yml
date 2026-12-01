@@ -1,0 +1,23 @@
+name: Tải TMB The Fullton (tạm)
+on:
+  push:
+    branches: [claude/fullton-tai]
+    paths: ['.github/workflows/tai-tmb-fullton.yml']
+permissions:
+  contents: write
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải
+        run: |
+          mkdir -p tmp-fullton && cd tmp-fullton
+          dl(){ curl -sSL -o "$2" "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t"; file "$2"; ls -la "$2"; }
+          dl 1BRhue8_Z0OpUdVyLSo_Pjap5OujlB4A8 tmb-regal-1810.jpg
+          dl 1YXiDmV1fjBDOP3dReA78lgUQNUPn5ySz tmb-gd1-gd2.jpg
+          curl -sSL -o bang-hang.xlsx "https://docs.google.com/spreadsheets/d/1d3uYMMMIUylxjKtHrMogB4q1bVAEABT5lK6z_1RI260/export?format=xlsx"; file bang-hang.xlsx
+      - name: Đẩy
+        run: |
+          git config user.name "ngohieu-bot"; git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add tmp-fullton; git commit -m "tạm: tải TMB Fullton"; git push
