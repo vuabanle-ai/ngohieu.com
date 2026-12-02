@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:31 02/12/2026",
+"updated": "08:35 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -29,6 +29,7 @@
 "VNX",
 "VSL",
 "Việt Á Land",
+"Việt Á Land 2",
 "Đất Việt"
 ],
 "available": {
@@ -5725,9 +5726,14 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land 2"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "361.0",
+"tcbg": "Hoàn thiện tầng 1",
+"gia": 22409749121
 },
 "TL-1238": {
 "src": [
@@ -20562,12 +20568,14 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
+"Việt Á Land 2",
 "Đất Việt"
 ],
-"loai": "SL",
+"loai": "BTSL",
 "dt": "239.3",
 "dtxd": "389.8",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 28809987365
 },
 "VT48-30": {
 "src": [
