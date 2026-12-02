@@ -152,7 +152,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
   <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: M.14-08 hoặc P.32-02" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
   <p class="msg" id="qm"></p>
   <div class="vsw" role="tablist"><button type="button" data-vw="3d" class="on">Sa bàn 3D phối cảnh</button><button type="button" data-vw="grid">Bảng tầng</button></div>
-  <div id="g3" aria-label="Sa bàn 3D Maison Privée"><div class="c3" id="c3"><button data-m="all" class="on">Cả 2 tòa</button><button data-m="M">Tòa M</button><button data-m="P">Tòa P</button><button data-m="con">Chỉ căn còn hàng</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem chi tiết</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="2" max="35" value="35" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
+  <div id="g3" aria-label="Sa bàn 3D Maison Privée"><div class="c3" id="c3"><button data-m="all" class="on">Cả 2 tòa</button><button data-m="M">Tòa M</button><button data-m="P">Tòa P</button><button data-m="con">Chỉ căn còn hàng</button></div><div class="h3">Đặt trên ảnh vệ tinh khu đô thị Ciputra · kéo để xoay, cuộn / chụm để phóng to · bấm căn xem chi tiết</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="2" max="35" value="35" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
   <div class="gw" id="gw" hidden><div class="load">Đang tải bảng tầng…</div></div>
   <div class="lg" id="lgSt"></div>
   <div class="sec" id="mbT" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Mặt bằng tầng <select id="fsel" aria-label="Chọn tầng" style="font-weight:800;border:2px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;background:var(--pan)"></select></div>
@@ -432,15 +432,28 @@ async function init3d() {
  const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
  const box = $('g3'), W = () => box.clientWidth, H = () => box.clientHeight;
  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
- const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, W() / H(), 1, 3000);
- cam.position.set(170, 135, 240);
- const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 520; ctl.target.set(0, 52, 0);
+ const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, W() / H(), 1, 6000);
+ cam.position.set(230, 170, 330);
+ const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 1300; ctl.target.set(0, 52, 0);
  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.5));
  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-80, 180, 120); scene.add(sun);
  // mặt đất: tổng mặt bằng cảnh quan của CĐT
  const tex = new THREE.TextureLoader().load('nen-3d.webp'); tex.colorSpace = THREE.SRGBColorSpace;
  const g = new THREE.Mesh(new THREE.PlaneGeometry(GW * SC, GH * SC), new THREE.MeshLambertMaterial({ map: tex })); g.rotation.x = -Math.PI / 2; scene.add(g);
- const out = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.MeshLambertMaterial({ color: 0xa9c79a })); out.rotation.x = -Math.PI / 2; out.position.y = -.05; scene.add(out);
+ // bối cảnh thật khu đô thị Ciputra: ảnh vệ tinh 1,4 km × 1,4 km quanh lô CT07-CT1 (tâm dự án ở giữa)
+ const SAT = 1400, sat = new THREE.MeshLambertMaterial({ color: 0xa9c79a });
+ const out = new THREE.Mesh(new THREE.PlaneGeometry(SAT, SAT), sat); out.rotation.x = -Math.PI / 2; out.position.y = -.08; scene.add(out);
+ const ld = new THREE.TextureLoader(); ld.setCrossOrigin('anonymous');
+ ld.load('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11777058.1,2400542.6,11778558.1,2402042.6&bboxSR=3857&imageSR=3857&size=2048,2048&format=jpg&f=image',
+  tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; sat.map = tx; sat.color.setHex(0xffffff); sat.needsUpdate = true }, undefined, () => {});
+ const fog = new THREE.Mesh(new THREE.RingGeometry(SAT * .7071, 3000, 64), new THREE.MeshLambertMaterial({ color: 0x9db58f })); fog.rotation.x = -Math.PI / 2; fog.position.y = -.1; scene.add(fog);
+ scene.fog = new THREE.Fog(0xcfe0ee, 700, 1900);
+ // nhãn định hướng xung quanh
+ for (const [t, x, z] of [['Vành đai 2.5', -60, -260], ['Vành đai 2.5', -45, 250], ['↘ Hồ Tây', 420, 420], ['Khu biệt thự Ciputra', -330, 230], ['Ciputra (khu mới)', 120, -560]]) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 96; const g2 = c.getContext('2d'); g2.font = '800 54px "Be Vietnam Pro",sans-serif';
+  const w = Math.min(500, g2.measureText(t).width + 40); g2.fillStyle = 'rgba(20,22,26,.78)'; g2.beginPath(); g2.roundRect((512 - w) / 2, 4, w, 88, 24); g2.fill(); g2.fillStyle = '#fff'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(t, 256, 50);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); sp.scale.set(64, 12, 1); sp.position.set(x, 14, z); scene.add(sp);
+ }
  const lineMat = new THREE.LineBasicMaterial({ color: 0x2f3338, transparent: true, opacity: .35 }), units = [], extra = [];
  T3 = { THREE, r, scene, cam, ctl, units, extra, lineMat, box };
  new ResizeObserver(() => { r.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix() }).observe(box);
