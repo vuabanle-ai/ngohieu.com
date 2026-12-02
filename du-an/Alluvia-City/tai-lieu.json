@@ -1,6 +1,11 @@
 {
  "phoi_canh": [
   {
+   "ten": "Thông tin phân khu căn hộ Alumi",
+   "anh": "pc/thong-tin-alumi.jpg",
+   "tai": "pc/thong-tin-alumi.jpg"
+  },
+  {
    "ten": "Quy hoạch tổng thể Alluvia City",
    "anh": "pc/tong-the-nho.jpg",
    "tai": "pc/tong-the.jpg"
@@ -86,6 +91,12 @@
    "tai": "mau-nha/DL-2.jpg"
   }
  ],
- "csbh": [],
- "csbh_note": "Chính sách bán hàng Alluvia Onsen đang cập nhật; chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+ "csbh": [
+  {
+   "ten": "CSBH căn hộ Alumi (từ 20/11/2026)",
+   "anh": "pc/csbh-alumi.jpg",
+   "tai": "pc/csbh-alumi.jpg"
+  }
+ ],
+ "csbh_note": "Chính sách áp dụng cho tòa Alumi 1/2/3/4; có thể thay đổi theo thông báo của chủ đầu tư."
 }

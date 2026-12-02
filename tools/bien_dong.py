@@ -39,6 +39,7 @@ DU_AN = {
     'du-an/The-Fullton-Regal/quy-hang.json': [(None, 'The Fullton Regal', 'https://ngohieu.com/du-an/The-Fullton-Regal/')],
     'du-an/Elegant-Park-Thach-Ban/quy-hang.json': [(None, 'Elegant Park – MIK Thạch Bàn', 'https://ngohieu.com/du-an/Elegant-Park-Thach-Ban/')],
     'du-an/The-Windsor-Collection/quy-hang.json': [(None, 'The Windsor Collection', 'https://ngohieu.com/du-an/The-Windsor-Collection/')],
+    'du-an/Alluvia-City/quy-hang-alumi.json': [(None, 'Căn hộ Alumi – Alluvia City', 'https://ngohieu.com/du-an/Alluvia-City/')],
 }
 
 
@@ -53,6 +54,7 @@ DL_MAC_DINH = {
     'du-an/The-Parkland/quy-hang.json': 'Joy Homes',
     'du-an/Elegant-Park-Thach-Ban/quy-hang.json': 'Bảng hàng F1',
     'du-an/The-Windsor-Collection/quy-hang.json': 'Bảng hàng F1',
+    'du-an/Alluvia-City/quy-hang-alumi.json': 'Zen Homes',
 }
 MAX_DONG = 40   # tối đa số căn liệt kê trong 1 tin
 

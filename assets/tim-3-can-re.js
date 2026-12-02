@@ -76,7 +76,7 @@
 
   // ---------- hiểu câu hỏi ----------
   const SO = { mot: 1, hai: 2, ba: 3, bon: 4 };
-  const laMaCan = s => (/^\s*[A-Za-zĐđ]{0,6}\d{0,3}\s*[-.]?\s*\d{1,4}[A-Za-z]?\s*$/.test(s) || /^\s*[A-Za-z]\d\s*-?\s*[A-Za-z]{2}\d{1,2}\s*[.-]\s*\d{1,2}\s*$/.test(s)) && /\d/.test(s);   // gồm mã dạng A1-BT03.12 (Alluvia)
+  const laMaCan = s => (/^\s*[A-Za-zĐđ]{0,6}\d{0,3}\s*[-.]?\s*\d{1,4}[A-Za-z]?\s*$/.test(s) || /^\s*[A-Za-z]\d\s*-?\s*[A-Za-z]{2}\d{1,2}\s*[.-]\s*\d{1,2}\s*$/.test(s) || /^\s*[A-Za-z]\d\s*-\s*\d{1,2}[AB]?\s*[.-]\s*\d{2}A?\s*$/.test(s)) && /\d/.test(s);   // gồm mã dạng A1-BT03.12 (Alluvia)
   function hieu(raw) {
     const x = ' ' + bo(raw).replace(/m²/g, 'm2').replace(/,/g, '.').replace(/\s+/g, ' ') + ' ', c = { txt: [], loais: null };
     let m;

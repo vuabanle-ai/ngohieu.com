@@ -26,9 +26,10 @@ const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
-const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=9`).then(r => r.json()),
-  fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+const [data, quy, ALM] = await Promise.all([
+  fetch(`lots-${KHU}.json?v=10`).then(r => r.json()),
+  fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch('quy-hang-alumi.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
@@ -258,6 +259,52 @@ scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
 scene.add(edges);
 $('nLots').textContent = VN(lots.length) + ' căn';
+// ---------- phân khu cao tầng Alumi: 7 tòa 39 tầng (4 tòa Premium hình chữ thập A1–A4, 3 tòa Elite chữ T) ----------
+const ALM_AV = ALM.available || {}, ALM_SD = ALM.sold || {};
+const towers = [];
+{ const cn = document.createElement('canvas'); cn.width = 256; cn.height = 1024; const g = cn.getContext('2d');
+  g.fillStyle = '#7f9cb2'; g.fillRect(0, 0, 256, 1024);   // kính xanh xám
+  for (let y = 0; y < 1024; y += 26) { g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(0, y + 2, 256, 9); g.fillStyle = '#e9e6df'; g.fillRect(0, y + 22, 256, 4) }   // sàn + phản chiếu
+  for (let x = 0; x < 256; x += 32) { g.fillStyle = '#d9d4c8'; g.fillRect(x, 0, 5, 1024) }   // đố đứng
+  g.fillStyle = '#9b6a45'; for (const x of [60, 188]) g.fillRect(x, 0, 8, 1024);   // lam đồng
+  const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
+  const FL = 39, FH = 3.3, HT = 6 + FL * FH;
+  const rot = -(data.meta.towerRot || 0) * Math.PI / 180;
+  const boxes = sh => sh === 'cross' ? [[0, 0, 70, 21.5], [0, 0, 21.5, 70]] : [[0, 10, 90, 18], [0, -12, 20, 40]];
+  for (const T of data.meta.towers || []) {
+    const grp = new THREE.Group(); grp.position.set(X(T.x), 0, Z(T.z)); grp.rotation.y = rot;
+    const n = T.toa ? Object.keys(ALM_AV).filter(c => c.startsWith(T.toa + '-')).length : 0;
+    for (const [bx, bz, w, d] of boxes(T.shape)) {
+      const t2 = tex.clone(); t2.needsUpdate = true; t2.repeat.set(Math.max(1, Math.round(w / 8)), FL / 39);
+      const mat = [new THREE.MeshLambertMaterial({ map: t2 }), new THREE.MeshLambertMaterial({ map: t2 }), new THREE.MeshLambertMaterial({ color: 0xd8d4cc }), new THREE.MeshLambertMaterial({ color: 0xd8d4cc }), new THREE.MeshLambertMaterial({ map: t2 }), new THREE.MeshLambertMaterial({ map: t2 })];
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, HT, d), mat); body.position.set(bx, HT / 2, bz); grp.add(body);
+      const pod = new THREE.Mesh(new THREE.BoxGeometry(w + 6, 7, d + 6), new THREE.MeshLambertMaterial({ color: 0xe6e1d6 })); pod.position.set(bx, 3.5, bz); grp.add(pod);
+      body.userData.tower = towers.length; pod.userData.tower = towers.length;
+    }
+    const crown = new THREE.Mesh(new THREE.BoxGeometry(14, 6, 14), new THREE.MeshLambertMaterial({ color: n ? 0x25b768 : 0xbfb8aa })); crown.position.set(0, HT + 3, 0); crown.userData.tower = towers.length; grp.add(crown);
+    scene.add(grp); towers.push({ ...T, grp, n, h: HT });
+    setTimeout(() => addLabel('day tw', T.name + (n ? ` · ${n} căn` : ''), X(T.x), HT + 14, Z(T.z), 0, 4000), 0);
+  }
+}
+function selectTower(T) {
+  select(null); const L = T.toa ? Object.entries(ALM_AV).filter(([c]) => c.startsWith(T.toa + '-')).sort((a, b) => a[1].gia - b[1].gia) : [];
+  window.__track && window.__track('xem_toa', { toa: T.name });
+  $('cTag').textContent = 'Căn hộ cao tầng · Alumi'; $('cTitle').textContent = T.name + (T.toa ? ` (tòa ${T.toa})` : '');
+  $('card').classList.remove('sold', 'chk'); $('card').classList.toggle('open', L.length > 0);
+  $('cText').textContent = T.toa ? (L.length ? `${L.length} căn đang còn trên bảng hàng${ALM.updated ? ', cập nhật ' + ALM.updated : ''}. Giá full niêm yết gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH.` : 'Chưa thấy căn còn trên bảng hàng đang theo dõi.') : 'Tòa Alumi Elite chưa mở bán.';
+  let html = [['Phân khu', 'Alumi · Alluvia City (8,2ha, 7 tòa)'], ['Số tầng', '39 tầng'], ['Loại căn', 'Studio, 1PN+1, 2PN, 3PN, duplex, penthouse'], ['Bàn giao', 'Full nội thất liền tường cao cấp · dự kiến Q4/2027'], ['Pháp lý', 'Sở hữu lâu dài']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  if (L.length) html += `<dt class="h">Căn còn hàng</dt><dd class="h">giá full, tỷ</dd>` + L.map(([c, q]) => `<dt>${c}</dt><dd>${q.loai}${q.dt ? ' · ' + q.dt + ' m²' : ''}${q.huong ? ' · ' + q.huong : ''} · <b>${ty(q.gia)}</b></dd>`).join('');
+  $('cRows').innerHTML = html; $('mn').hidden = true; $('ptg').hidden = true; $('cc').hidden = true;
+  $('card').classList.add('show'); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle());
+}
+// danh sách căn hộ Alumi còn hàng trong bảng thông tin
+{ const all = Object.entries(ALM_AV).sort((a, b) => a[1].gia - b[1].gia);
+  const sec = document.createElement('div'); sec.className = 'sec'; sec.textContent = `Căn hộ Alumi còn hàng · ${all.length} căn`;
+  const ul = document.createElement('ul'); ul.className = 'quy';
+  ul.innerHTML = all.map(([c, q]) => `<li><button data-t="${q.toa}"><b>${c}</b><span>${q.loai} · ${q.dt || '?'} m²</span><em>${ty(q.gia)}</em></button></li>`).join('');
+  ul.onclick = e => { const b = e.target.closest('button'); if (b) { const T = towers.find(t => t.toa === b.dataset.t); T && selectTower(T) } };
+  const anchorEl = $('quy').previousElementSibling.previousElementSibling; $('side').insertBefore(sec, anchorEl); $('side').insertBefore(ul, anchorEl); }
+
 
 let mode = (Object.keys(AVL).length + Object.keys(SOLD).length) ? 'mo-ban' : 'loai', sel = -1, hov = -1;
 function roofCol(L) {
@@ -567,6 +614,7 @@ function select(L, fly) {
     if (q.offers?.length > 1) html += `<dt class="h">Giá theo đại lý</dt><dd class="h"></dd>` + q.offers.map(o => `<dt>${SRC[o.src] || o.src}</dt><dd>${ty(o.gia)}${o.tcbg ? ' · ' + o.tcbg : ''}</dd>`).join('');
   }
   $('cRows').innerHTML = html;
+  $('cc').hidden = false;
   mauNha(L);
   extras(L, q);
   $('card').classList.add('show');
@@ -650,15 +698,17 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mp, camera);
   const bh = ray.intersectObjects(badges.filter(b => b.sp.visible).map(b => b.sp))[0]; if (bh) return lots[bh.object.userData.lot];
-  const hit = ray.intersectObject(mesh)[0];
+  const th = ray.intersectObjects(towers.map(t => t.grp), true)[0], hit = ray.intersectObject(mesh)[0];
+  if (th && (!hit || th.distance < hit.distance)) return { tower: towers[th.object.userData.tower] };
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; stopRot() });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) select(pick(e), false); down = null });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower) selectTower(p.tower); else select(p, false) } down = null });
 const tip = $('tip');
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  const L = pick(e); const old = lots[hov]; hov = L ? L.i : -1;
+  let L = pick(e); if (L && L.tower) { const T = L.tower; tip.innerHTML = `<b>${T.name}</b><span class="s">39 tầng${T.n ? ' · ' + T.n + ' căn còn hàng' : T.toa ? '' : ' · chưa mở bán'}</span>`; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; canvas.style.cursor = 'pointer'; return }
+  const old = lots[hov]; hov = L ? L.i : -1;
   if (old !== L) { if (old) paint(old); if (L) paint(L); colors.needsUpdate = true }
   if (!L) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return }
   canvas.style.cursor = 'pointer'; const q = AVL[L.code] || SOLD[L.code] || CHK[L.code];
@@ -672,6 +722,7 @@ const norm = s => { s = s.toUpperCase().replace(/\s+/g, '').replace(/^(A\d)-?([A
 $('srch').onsubmit = e => {
   e.preventDefault(); const q = norm($('q').value); if (!q) return;
   const L = byCode.get(q) || lots.find(l => l.code.replace(/[-.]/g, '') === q.replace(/[-.]/g, ''));
+  if (!L) { const m = q.match(/^(A\d)-?(\d{1,2}[AB]?)[.-]?(\d{2}A?)$/); const T = m && towers.find(t => t.toa === m[1]); if (T) { $('qm').textContent = ALM_AV[`${m[1]}-${m[2].padStart(2, '0')}.${m[3]}`] ? '' : 'Căn này chưa thấy trên bảng hàng Alumi.'; selectTower(T); return } }
   $('qm').textContent = L ? '' : `Chưa tìm thấy căn ${q} trên sa bàn.`;
   if (L) { select(L, true); window.__track && window.__track('tim_can', { code: L.code }) }
 };
