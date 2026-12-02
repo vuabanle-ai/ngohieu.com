@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:35 02/12/2026",
+"updated": "11:45 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -42,9 +42,10 @@
 ],
 "loai": "LK",
 "dt": "106.8",
-"dtxd": "328.4",
+"dtxd": "106.8",
 "tcbg": "Thô",
-"gia": 18367000000,
+"huong": "16.998",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -114,9 +115,10 @@
 ],
 "loai": "LK",
 "dt": "112.5",
-"dtxd": "243.7",
+"dtxd": "112.5",
 "tcbg": "Thô",
-"gia": 15249000000,
+"huong": "14.13",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -192,9 +194,10 @@
 ],
 "loai": "LK",
 "dt": "114.9",
-"dtxd": "299.6",
+"dtxd": "114.9",
 "tcbg": "Thô",
-"gia": 18605000000,
+"huong": "17.21",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -399,9 +402,10 @@
 ],
 "loai": "LK",
 "dt": "114.1",
-"dtxd": "353.1",
+"dtxd": "114.1",
 "tcbg": "Thô",
-"gia": 17873055408,
+"huong": "17.32",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Việt Á Land",
@@ -6002,9 +6006,10 @@
 ],
 "loai": "LK",
 "dt": "100.0",
-"dtxd": "295.6",
+"dtxd": "100.0",
 "tcbg": "Giãn xây",
-"gia": 19346000000,
+"huong": "17.853",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -6045,9 +6050,10 @@
 ],
 "loai": "LK",
 "dt": "100.0",
-"dtxd": "295.6",
+"dtxd": "100.0",
 "tcbg": "Giãn xây",
-"gia": 18522862913,
+"huong": "17.853",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Việt Á Land",
@@ -6097,9 +6103,10 @@
 ],
 "loai": "LK",
 "dt": "100.0",
-"dtxd": "295.6",
+"dtxd": "100.0",
 "tcbg": "Giãn xây",
-"gia": 18522862913,
+"huong": "17.853",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Việt Á Land",
@@ -8955,13 +8962,15 @@
 "Mayhomes",
 "Newgen",
 "Newstarland",
-"QLG"
+"QLG",
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "171.0",
-"dtxd": "254.5",
+"dtxd": "171.0",
 "tcbg": "Thô",
-"gia": 22767810941,
+"huong": "20.072",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "QLG",
@@ -9231,9 +9240,10 @@
 ],
 "loai": "LK",
 "dt": "100.1",
-"dtxd": "298.3",
+"dtxd": "100.1",
 "tcbg": "Giãn xây",
-"gia": 15467000000,
+"huong": "14.299",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -9267,13 +9277,15 @@
 "Mayhomes",
 "Newgen",
 "Newstarland",
-"QLG"
+"QLG",
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "100.1",
-"dtxd": "295.6",
+"dtxd": "100.1",
 "tcbg": "Giãn xây",
-"gia": 15825275835,
+"huong": "14.379",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "QLG",
@@ -12280,9 +12292,10 @@
 ],
 "loai": "ĐL",
 "dt": "295.6",
-"dtxd": "394.5",
+"dtxd": "295.6",
 "tcbg": "Giãn xây",
-"gia": 40228000000,
+"huong": "37.165",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -12447,11 +12460,12 @@
 "Tân Thời Đại",
 "Việt Á Land"
 ],
-"loai": "SL vịnh",
+"loai": "SL",
 "dt": "234.0",
-"dtxd": "399.2",
+"dtxd": "234.0",
 "tcbg": "Giãn xây",
-"gia": 28190563079,
+"huong": "27.253",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Việt Á Land",
@@ -12542,9 +12556,10 @@
 ],
 "loai": "SL",
 "dt": "250.6",
-"dtxd": "391.7",
+"dtxd": "250.6",
 "tcbg": "Giãn xây",
-"gia": 28168000000,
+"huong": "26.094",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -13011,9 +13026,10 @@
 ],
 "loai": "ĐL",
 "dt": "395.7",
-"dtxd": "518.0",
+"dtxd": "395.7",
 "tcbg": "Giãn xây",
-"gia": 54601000000,
+"huong": "50.377",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
@@ -13893,9 +13909,10 @@
 ],
 "loai": "ĐL",
 "dt": "346.2",
-"dtxd": "438.6",
+"dtxd": "346.2",
 "tcbg": "Giãn xây",
-"gia": 39116000000,
+"huong": "36.181",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
