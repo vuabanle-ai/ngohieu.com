@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "00:40 02/12/2026",
+"updated": "08:15 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -62,6 +62,33 @@
 "dtxd": "466.1",
 "tcbg": "Thô",
 "gia": 24387982466
+},
+"AD6-12": {
+"src": [
+"SSM",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "140.0",
+"dtxd": "378.4",
+"tcbg": "Thô",
+"gia": 20118058630,
+"bg": {
+"tts": 17808000000,
+"vay": 18732000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 20118058630,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
+"gia": 20118058630,
+"tcbg": "Thô"
+}
+]
 },
 "AD6-14": {
 "src": [
@@ -15890,10 +15917,6 @@
 "AD5-20": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: TPL"
-},
-"AD6-12": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: SSM"
 },
 "AD6-22": {
 "since": "26/11/2026",
