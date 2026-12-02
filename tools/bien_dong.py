@@ -8,6 +8,7 @@ Mỗi lần quỹ hàng (quy-hang*.json) thay đổi, chạy:
      "moi":    {"HK-23": {"gio": "08:15", "gia": 7518092167, "loai": "LK", "dt": 70}},
      "da_ban": {"TC3-13": {"gio": "09:40", ...}},
      "lich_su": [{"ngay": "29/11/2026", "moi": {...}, "da_ban": {...}}, ...]}   # 7 ngày gần nhất
+Báo Telegram (bot Ngô Hiếu quỹ hàng) mỗi căn mới / vừa bán, kèm tên đại lý.
 Trạng thái đầu ngày / lần chạy trước lưu ở tools/bien-dong-trang-thai/ (không phải tải về trình duyệt).
 
 Định nghĩa:  còn = available ∪ check (còn hàng + check admin);  bán = sold.
@@ -44,20 +45,84 @@ def ty(v):
     return (f'{t:.2f}' if t >= 10 else f'{t:.3f}').rstrip('0').rstrip('.').replace('.', ',') + ' tỷ'
 
 
-def bao_telegram(rel, vua_moi, gio):
-    """Báo Telegram các căn vừa lên quỹ (chỉ chạy khi có TELEGRAM_BOT_TOKEN, tức trên GitHub Actions)."""
-    if not vua_moi or not os.environ.get('TELEGRAM_BOT_TOKEN'): return
+# Dự án chỉ có 1 nguồn bảng hàng (không ghi đại lý theo từng căn)
+DL_MAC_DINH = {
+    'du-an/Imperia-The-Cityon/quy-hang.json': 'Joy Homes',
+    'du-an/The-Parkland/quy-hang.json': 'Joy Homes',
+}
+MAX_DONG = 40   # tối đa số căn liệt kê trong 1 tin
+
+
+def _ds(x):
+    if isinstance(x, str): x = [x]
+    return [str(t).strip() for t in (x or []) if str(t).strip() and str(t).strip() not in ('#N/A', 'Salepro?')]
+
+
+def _them(out, xs):
+    for t in _ds(xs):
+        if t not in out: out.append(t)
+
+
+def dai_ly(q, ma, rel):
+    """Các đại lý đang có căn (còn hàng / check)."""
+    out = []
+    for k in ('available', 'check'):
+        v = (q.get(k) or {}).get(ma)
+        if isinstance(v, list): _them(out, v)
+        elif isinstance(v, dict):
+            _them(out, v.get('src'))
+            _them(out, [o.get('src') for o in v.get('offers') or [] if isinstance(o, dict)])
+            if isinstance(v.get('dq'), (list, str)): _them(out, v['dq'])
+            if v.get('quy') and not out: _them(out, v['quy'])
+            if v.get('dq') and not isinstance(v.get('dq'), (list, str)): _them(out, (DL_MAC_DINH.get(rel) or 'Quỹ') + ' (độc quyền)')
+    if isinstance((q.get('dq') or {}).get(ma), dict): _them(out, (DL_MAC_DINH.get(rel) or 'Quỹ') + ' (độc quyền)')
+    if not out and rel in DL_MAC_DINH: out.append(DL_MAC_DINH[rel])
+    return out
+
+
+def dai_ly_ban(q, ma, rel):
+    """Đại lý báo đã bán (bôi đỏ / ghi đã bán), lấy từ ghi chú 'why' hoặc 'src' của căn bán."""
+    v = (q.get('sold') or {}).get(ma)
+    out = []
+    if isinstance(v, dict):
+        why = str(v.get('why') or '')
+        if ':' in why:
+            _them(out, [t for t in re.split(r'[,;/]| và ', why.split(':', 1)[1]) if t.strip()])
+        _them(out, v.get('src'))
+        _them(out, v.get('boi_do'))
+    elif isinstance(v, list): _them(out, v)
+    if not out and rel in DL_MAC_DINH: out.append(DL_MAC_DINH[rel])
+    return out
+
+
+def _dong(m, v, dl, nhan):
+    chi = [html.escape(v['loai']) if v.get('loai') else None, (f"{v['dt']:g}".replace('.', ',') + ' m²') if v.get('dt') else None, ty(v['gia']) if v.get('gia') else None]
+    s = '• <b>' + html.escape(m) + '</b>' + ''.join(' · ' + x for x in chi if x)
+    if dl: s += f'\n   🏢 {nhan}: <b>' + html.escape(', '.join(dl)) + '</b>'
+    return s
+
+
+def bao_telegram(rel, vua_moi, vua_ban, gio, dl_moi, dl_ban):
+    """Báo Telegram căn vừa lên quỹ và căn vừa bán, kèm đại lý (chỉ chạy khi có TELEGRAM_BOT_TOKEN, tức trên GitHub Actions)."""
+    if not (vua_moi or vua_ban) or not os.environ.get('TELEGRAM_BOT_TOKEN'): return
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import telegram
     nhom = {}
-    for m, v in vua_moi.items():
-        for pat, ten, link in DU_AN.get(rel, [(None, rel, 'https://ngohieu.com/du-an/')]):
-            if pat is None or re.match(pat, m): nhom.setdefault((ten, link), []).append((m, v)); break
-    for (ten, link), ds in nhom.items():
-        dong = [f'🆕 <b>{ten}</b>: {len(ds)} căn mới lên quỹ ({gio})']
-        for m, v in sorted(ds):
-            chi = [html.escape(v['loai']) if v.get('loai') else None, (f"{v['dt']:g}".replace('.', ',') + ' m²') if v.get('dt') else None, ty(v['gia']) if v.get('gia') else None]
-            dong.append('• <b>' + m + '</b>' + ''.join(' · ' + x for x in chi if x))
+    for loai, ds in (('moi', vua_moi), ('ban', vua_ban)):
+        for m, v in ds.items():
+            for pat, ten, link in DU_AN.get(rel, [(None, rel, 'https://ngohieu.com/du-an/')]):
+                if pat is None or re.match(pat, m): nhom.setdefault((ten, link), {'moi': [], 'ban': []})[loai].append((m, v)); break
+    for (ten, link), g in nhom.items():
+        dong = []
+        if g['moi']:
+            dong.append(f'🆕 <b>{ten}</b>: {len(g["moi"])} căn mới lên quỹ ({gio})')
+            dong += [_dong(m, v, dl_moi.get(m), 'Đại lý có căn') for m, v in sorted(g['moi'])[:MAX_DONG]]
+            if len(g['moi']) > MAX_DONG: dong.append(f'… và {len(g["moi"]) - MAX_DONG} căn khác')
+        if g['ban']:
+            if dong: dong.append('')
+            dong.append(f'🔴 <b>{ten}</b>: {len(g["ban"])} căn vừa bán ({gio})')
+            dong += [_dong(m, v, *(dl_ban.get(m) or ([], ''))) for m, v in sorted(g['ban'])[:MAX_DONG]]
+            if len(g['ban']) > MAX_DONG: dong.append(f'… và {len(g["ban"]) - MAX_DONG} căn khác')
         dong.append(f'👉 <a href="{link}">Xem trên sa bàn</a>')
         telegram.send('\n'.join(dong))
 
@@ -129,11 +194,22 @@ def run(path, now, quy_rev=None):
     bd = {k: bd[k] for k in ('ngay', 'cap_nhat', 'moi', 'da_ban', 'lich_su')}
     st['cuoi'] = {'con': sorted(con), 'ban': sorted(ban)}
     st['info'] = {**{m: v for m, v in st.get('info', {}).items() if m in con or m in da_ban}, **{m: info(q, m) for m in con}}   # nhớ giá lúc còn hàng
+    prev_dl = st.get('dl', {})
+    st['dl'] = {**{m: v for m, v in prev_dl.items() if m in con or m in da_ban}, **{m: d for m in con if (d := dai_ly(q, m, rel))}}   # nhớ đại lý lúc còn hàng (chỉ để báo Telegram, không lên web)
 
     os.makedirs(STATE_DIR, exist_ok=True)
     json.dump(st, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(bd, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    if not quy_rev: bao_telegram(rel, {m: v for m, v in moi.items() if m not in old_moi}, gio)
+    if not quy_rev:
+        vua_moi = {m: v for m, v in moi.items() if m not in old_moi}
+        vua_ban = {m: v for m, v in da_ban.items() if m not in old_ban}
+        dl_moi = {m: st['dl'].get(m, []) for m in vua_moi}
+        # căn bán: đại lý báo bán; nếu bảng hàng không ghi thì lấy đại lý từng có căn đó
+        dl_ban = {}
+        for m in vua_ban:
+            d = dai_ly_ban(q, m, rel)
+            dl_ban[m] = (d, 'Đại lý báo bán') if d else (prev_dl.get(m, []), 'Đại lý từng có căn')
+        bao_telegram(rel, vua_moi, vua_ban, gio, dl_moi, dl_ban)
     print(f'{rel}: {ngay} · mới {len(moi)} · đã bán {len(da_ban)}' + (' (có thay đổi)' if changed else ''))
 
 
