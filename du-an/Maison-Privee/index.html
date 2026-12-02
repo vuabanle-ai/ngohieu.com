@@ -482,28 +482,40 @@ async function build3d() {
  if (units.length) { paint3d(); return }
  // ----- vật liệu mặt tiền theo phối cảnh CĐT: kính xanh than, đố kính đứng mảnh, viền sàn trắng mỗi tầng -----
  const cv = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t };
- const FAC = cv(256, 256, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#2b3d4f'); gr.addColorStop(.45, '#3f5a72'); gr.addColorStop(.55, '#526f88'); gr.addColorStop(1, '#22323f');
-  g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(0, 40, w, 70);                       // phản chiếu bầu trời
-  g.fillStyle = '#c9d1d8'; for (const x of [0, 64, 128, 192]) g.fillRect(x, 0, x % 128 ? 3 : 6, h);  // đố kính
-  g.fillStyle = '#9fb4c4'; g.fillRect(0, 150, w, 3);                                      // lan can kính lô gia
-  g.fillStyle = '#f4f2ee'; g.fillRect(0, h - 30, w, 30); g.fillStyle = '#d9d6cf'; g.fillRect(0, h - 30, w, 3);  // viền sàn trắng
- });
+ // Mặt tiền theo phối cảnh CĐT (MS-01, MS-03): khung ốp màu đồng sẫm, lô gia lõm có lan can kính,
+ // cửa sổ đứng, viền sàn sáng đèn LED ở mỗi tầng (làm bằng khối riêng bên dưới)
+ const FACS = [0, 0, 0, 2].map(v => cv(256, 256, (g, w, h) => {
+  g.fillStyle = '#6b5442'; g.fillRect(0, 0, w, h);                                   // tấm ốp màu nâu đồng (phối cảnh MS-02, MS-04)
+  for (let y = 0; y < h; y += 6) { g.fillStyle = `rgba(0,0,0,${.04 + (y % 12 ? .02 : 0)})`; g.fillRect(0, y, w, 2) }  // vân ốp ngang
+  const lit = (x, y, ww, hh, on) => { const gr = g.createLinearGradient(0, y, 0, y + hh); gr.addColorStop(0, on ? '#e9cfa2' : '#46535d'); gr.addColorStop(1, on ? '#a9804f' : '#262e35'); g.fillStyle = gr; g.fillRect(x, y, ww, hh) };
+  // lô gia rộng (bên trái) + cửa sổ đứng (bên phải)
+  g.fillStyle = '#2a2420'; g.fillRect(14, 22, 150, 196); g.fillStyle = '#d6c4a8'; g.fillRect(10, 18, 158, 4); g.fillRect(10, 18, 4, 200); g.fillRect(164, 18, 4, 200);
+  lit(22, 30, 134, 150, v === 1 && false); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(22, 30, 134, 8);
+  g.fillStyle = 'rgba(190,210,220,.55)'; g.fillRect(14, 168, 150, 50); g.fillStyle = '#d8d2c6'; g.fillRect(14, 166, 150, 3);  // lan can kính
+  g.fillStyle = '#54463a'; for (const x of [62, 110]) g.fillRect(x, 30, 3, 150);
+  g.fillStyle = '#2a2420'; g.fillRect(186, 40, 52, 170); g.fillStyle = '#d6c4a8'; g.fillRect(183, 37, 58, 3); lit(192, 46, 40, 158, v === 2); g.fillStyle = '#3a322c'; g.fillRect(210, 46, 3, 158);
+  g.fillStyle = '#5a4637'; g.fillRect(0, h - 26, w, 26);                             // mép sàn (đèn LED là khối riêng)
+ }));
  const POD = cv(256, 256, (g, w, h) => {
   g.fillStyle = '#e9e1d3'; g.fillRect(0, 0, w, h);
   for (const y of [40, 150]) { g.fillStyle = '#3a3226'; g.fillRect(0, y, w, 70); g.fillStyle = 'rgba(255,196,120,.85)'; g.fillRect(0, y + 64, w, 6); for (let x = 8; x < w; x += 32) { g.fillStyle = 'rgba(255,214,160,.55)'; g.fillRect(x, y + 8, 18, 52) } }
  });
- const SLAB = new THREE.MeshLambertMaterial({ color: 0xf1efea }), GREEN = new THREE.MeshLambertMaterial({ color: 0x5f8f4a }), WHITE = new THREE.MeshLambertMaterial({ color: 0xf6f5f2 }), POOL = new THREE.MeshLambertMaterial({ color: 0x3fa7c9 });
- const sideMat = (wm, floors) => { const t = FAC.clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(wm / 3)), floors); return new THREE.MeshLambertMaterial({ map: t, transparent: true }) };
+ const SLAB = new THREE.MeshLambertMaterial({ color: 0x5e4a3b }), LED = new THREE.MeshLambertMaterial({ color: 0xe8d9bf, emissive: 0x3d3122 }), CANOPY = new THREE.MeshLambertMaterial({ color: 0x4a3c31 }), GREEN = new THREE.MeshLambertMaterial({ color: 0x5f8f4a }), WHITE = new THREE.MeshLambertMaterial({ color: 0xf6f5f2 }), POOL = new THREE.MeshLambertMaterial({ color: 0x3fa7c9 });
+ const sideMat = (wm, floors) => { const t = FACS[Math.floor(Math.random() * 4)].clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(wm / 3)), floors); return new THREE.MeshLambertMaterial({ map: t, transparent: true }) };
  for (const u of U) {
   const [x0, z0, x1, z1] = rectOf(u), f = +u.f, dp = /^DP/.test(u.l), fl = dp ? 2 : 1, h = fl * FH, wx = (x1 - x0) * SC, wz = (z1 - z0) * SC;
   const geo = new THREE.BoxGeometry(wx * .995, h, wz * .995);
   const mx = sideMat(wz, fl), mz = sideMat(wx, fl), top = SLAB.clone(); top.transparent = true;
   const m = new THREE.Mesh(geo, [mx, mx, top, top, mz, mz]);
   m.position.set(X((x0 + x1) / 2), Y(f) + h / 2, Z((z0 + z1) / 2)); m.userData = { u, f, top: f + fl - 1, mats: [mx, mz, top] };
+  // viền sàn nhô ra, sáng đèn LED – mỗi tầng một dải (căn duplex có 2 dải)
+  for (let q = 0; q < fl; q++) { const e = new THREE.Mesh(new THREE.BoxGeometry(wx + .7, .26, wz + .7), LED); e.position.y = -h / 2 + q * FH + .16; m.add(e) }
   scene.add(m); units.push(m);
  }
+ // cầu kính trên cao nối 2 tòa (Crest 35 – cầu ánh sao)
+ { const x0 = 583, x1 = 617, z0 = 470, z1 = 657, br = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * SC, FH * 1.2, (z1 - z0) * SC), new THREE.MeshLambertMaterial({ color: 0x5c6f7d, emissive: 0x2a2018 }));
+  br.position.set(X((x0 + x1) / 2), Y(34) + FH * .6, Z((z0 + z1) / 2)); const lb = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * SC + .6, .35, (z1 - z0) * SC + .6), LED); lb.position.y = -FH * .6; br.add(lb);
+  br.userData = { k: 'M', f: 34, deco: 1 }; scene.add(br); extra.push(br) }
  // vườn trên cao (tầng 3 Vitality Hub, 13 The Gathering, 20 Terrace Gardens, P tầng 2 & 35) ở các ô không có căn
  const tree = (x, y, z, r) => { const t = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), GREEN); t.position.set(x, y + r * .9, z); return t };
  for (const k of ['M', 'P']) {
@@ -521,9 +533,10 @@ async function build3d() {
   // mái xanh + khối kỹ thuật trên tầng cao nhất
   const top = Math.max(...fls), g = new THREE.Group();
   for (const u of U.filter(u => u.toa === k && +u.f === top)) { const [x0, z0, x1, z1] = rectOf(u), cx = X((x0 + x1) / 2), cz = Z((z0 + z1) / 2), wx = (x1 - x0) * SC, wz = (z1 - z0) * SC, y = Y(top + 1);
-   const pa = new THREE.Mesh(new THREE.BoxGeometry(wx, 1.2, wz), WHITE); pa.position.set(cx, y + .6, cz); g.add(pa);
-   const gr = new THREE.Mesh(new THREE.BoxGeometry(wx * .92, .2, wz * .92), GREEN); gr.position.set(cx, y + 1.25, cz); g.add(gr) }
-  const c = CORE[k], mech = new THREE.Mesh(new THREE.BoxGeometry((c[2] - c[0]) * SC * 1.4, 5, (c[3] - c[1]) * SC * 1.2), WHITE); mech.position.set(X((c[0] + c[2]) / 2), Y(top + 1) + 2.5, Z((c[1] + c[3]) / 2)); g.add(mech);
+   const pa = new THREE.Mesh(new THREE.BoxGeometry(wx, 2.4, wz), CANOPY); pa.position.set(cx, y + 1.2, cz); g.add(pa);
+   const cn = new THREE.Mesh(new THREE.BoxGeometry(wx + 2.2, .7, wz + 2.2), CANOPY); cn.position.set(cx, y + 2.6, cz); g.add(cn);
+   const ld = new THREE.Mesh(new THREE.BoxGeometry(wx + 2.3, .2, wz + 2.3), LED); ld.position.set(cx, y + 2.2, cz); g.add(ld) }
+  const c = CORE[k], mech = new THREE.Mesh(new THREE.BoxGeometry((c[2] - c[0]) * SC * 1.4, 5, (c[3] - c[1]) * SC * 1.2), CANOPY); mech.position.set(X((c[0] + c[2]) / 2), Y(top + 1) + 2.5, Z((c[1] + c[3]) / 2)); g.add(mech);
   g.userData = { k, f: top + 1, deco: 1 }; scene.add(g); extra.push(g);
  }
  const glass = new THREE.MeshLambertMaterial({ color: 0x2c3a47 });
@@ -545,12 +558,12 @@ function paint3d() {
   const { u, f, top } = o.userData, s = st(u.ma), n = nhom(u.l);
   o.visible = f <= cut && (mode3 === 'all' || mode3 === 'con' || mode3 === u.toa);
   // mặt tiền giữ nguyên kính theo thiết kế; căn còn hàng phủ xanh, check admin phủ vàng, căn chọn phủ đỏ
-  let col = s === 'con' ? 0x52e08c : s === 'chk' ? 0xffd34d : 0xffffff, em = s === 'con' ? 0x0d5c2c : s === 'chk' ? 0x5a4300 : 0, op = 1;
+  let col = s === 'con' ? 0x8dffb8 : s === 'chk' ? 0xffe27a : 0xffffff, em = s === 'con' ? 0x15a04a : s === 'chk' ? 0x9a7400 : 0, op = 1;
   if (!s && loc !== 'all') col = 0xffffff;
   if (mode3 === 'con' && s !== 'con' && s !== 'chk') op = .07;
   if (loc !== 'all' && loc !== n) op = Math.min(op, .12);
-  if (hit === u.ma) { col = 0xff6b6b; em = 0x6b0000 }
-  for (const mt of o.userData.mats) { mt.opacity = op; mt.depthWrite = op > .5; if (mt.map) { mt.color.setHex(col); mt.emissive.setHex(em) } }
+  if (hit === u.ma) { col = 0xff8a8a; em = 0xa00000 }
+  for (const mt of o.userData.mats) { mt.opacity = op; mt.depthWrite = op > .5; o.children.forEach(c => c.visible = op > .5); if (mt.map) { mt.color.setHex(col); mt.emissive.setHex(em) } }
  }
  for (const e of T3.extra) {
   const show = mode3 === 'all' || mode3 === 'con' || mode3 === e.userData.k; e.visible = show && (!e.userData.deco || e.userData.f <= cut + (e.userData.f > 35 ? 1 : 0));
