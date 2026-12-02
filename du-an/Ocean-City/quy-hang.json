@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:21 02/12/2026",
+"updated": "14:25 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -9441,6 +9441,7 @@
 "ĐLBM-163": {
 "src": [
 "SSM",
+"VHS",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -9464,12 +9465,18 @@
 "src": "SSM",
 "gia": 22987172447,
 "tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 22987172447,
+"tcbg": "Thô"
 }
 ]
 },
 "ĐLBM-167": {
 "src": [
 "SSM",
+"VHS",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -9491,6 +9498,11 @@
 },
 {
 "src": "SSM",
+"gia": 22970866780,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
 "gia": 22970866780,
 "tcbg": "Thô"
 }
