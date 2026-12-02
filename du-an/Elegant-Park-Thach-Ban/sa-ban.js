@@ -120,7 +120,7 @@ const sideTex = (() => {               // tường hông/sau: sơn kem, ô cửa
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t })();
 // ảnh phối cảnh đã có ánh sáng sẵn: dùng vật liệu không tính đèn, chỉ tối nhẹ mặt khuất nắng
 const MATS = [new THREE.MeshBasicMaterial({ map: ldTex('tex-nhapho.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-shophouse.jpg?v=1'), vertexColors: true }),
-  new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc-np.jpg?v=2'), vertexColors: true })];
+  new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-mai.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc-np.jpg?v=2'), vertexColors: true })];
 // kiến trúc theo dãy (đúng phối cảnh CĐT), mỗi dãy 1 kiểu:
 //  - dãy shophouse mặt đường Thạch Bàn + đường 22m (LK1-01 → LK1-18): mặt tiền shophouse cột trụ, lam đen; căn góc = khối góc ENCHANTÉ
 //  - dãy nhà phố ban công (LK1-19 → LK1-28, LK2, LK3): mặt tiền ban công cây xanh; căn góc = khối góc cửa kính khung lớn (phối cảnh streetview)
@@ -170,16 +170,24 @@ const bldRoof = [];                     // [lot, start, count] màu mái theo t�
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .3) continue;
       const par = Math.abs(((b[0] - a[0]) * fdx + (b[1] - a[1]) * fdz) / (l * fl));
       let m;
-      if (goc) m = gt;   // căn góc: mặt tiền, góc vát, hông = khối góc cùng kiểu dãy; mặt sau sơn kem
+      if (goc) m = gt;   // căn góc: mặt tiền, góc vát, hông = khối góc cùng kiểu dãy
       else m = e.front ? own : par > .7 ? 2 : l < 3 ? 2 : own;
-      if (goc && !e.front && !e.cham && par > .7 && l >= 4) m = 2;
+      if (goc && !e.front && !e.cham && par > .7 && l >= 4) m = own;
+      if (!goc && !e.front && par > .7) m = own;   // mặt sau ra đường/bãi xe: cùng kiến trúc mặt tiền của dãy như phối cảnh tổng thể
+      if (!goc && !e.front && par <= .7 && l >= 3) m = own;
       const rep = m === 2 ? Math.max(1, Math.round(l / 4)) : m >= 4 ? Math.max(1, Math.round(l / 6.5)) : Math.max(1, Math.round(l / BAY));
       quad(m, a, b, 0, HB, rep, li);
     }
     // mái bằng: màu theo tình trạng
     const sh = new THREE.ShapeGeometry(new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, z))));
     const ps = sh.attributes.position, ix = sh.index.array, base = nv, st = bld.col.length / 3;
-    for (let i = 0; i < ps.count; i++) { bld.pos.push(ps.getX(i), HB + .05, ps.getY(i)); bld.uv.push(0, 0); bld.nor.push(0, 1, 0); bld.col.push(1, 1, 1); nv++ }
+    // UV mái: u theo bề ngang mặt tiền (mỗi căn 1 ô), v từ mặt tiền vào sâu
+    let cx0 = 0, cz0 = 0; P.forEach(p => { cx0 += p[0]; cz0 += p[1] }); cx0 /= P.length; cz0 /= P.length;
+    const ux = fdx / fl, uz = fdz / fl; let nx = -uz, nz = ux; if ((cx0 - F.a[0]) * nx + (cz0 - F.a[1]) * nz < 0) { nx = -nx; nz = -nz }   // n: hướng vào trong căn
+    let dep = 1; P.forEach(p => { dep = Math.max(dep, (p[0] - F.a[0]) * nx + (p[1] - F.a[1]) * nz) });
+    const nU = Math.max(1, Math.round(fl / BAY));
+    for (let i = 0; i < ps.count; i++) { const px = ps.getX(i), pz = ps.getY(i); bld.pos.push(px, HB + .05, pz);
+      bld.uv.push(((px - F.a[0]) * ux + (pz - F.a[1]) * uz) / fl * nU, 1 - ((px - F.a[0]) * nx + (pz - F.a[1]) * nz) / dep); bld.nor.push(0, 1, 0); bld.col.push(1, 1, 1); nv++ }
     for (let i = 0; i < ix.length; i += 3) { tri.idx[3].push(base + ix[i], base + ix[i + 2], base + ix[i + 1]); bld.groups[3].push(li) }
     bldRoof.push([li, st, ps.count]); sh.dispose();
   });
@@ -196,7 +204,7 @@ const ROOF0 = new THREE.Color(0xf4f1ea), RC = new THREE.Color();
 function paintRoof(L) {
   const r = bldRoof[L.i]; if (!r) return; const c = houses.geometry.attributes.color;
   const cc = L.i === sel ? SEL : L.av ? AV : L.ck ? CK : L.sd ? SD : ROOF0;
-  RC.copy(cc).lerp(ROOF0, L.i === sel ? 0 : .4);      // mái trắng như phối cảnh, phủ màu tình trạng
+  RC.copy(cc).lerp(new THREE.Color(1, 1, 1), L.i === sel ? .15 : cc === ROOF0 ? 1 : .45);      // mái trắng như phối cảnh, phủ màu tình trạng
   for (let k = r[1]; k < r[1] + r[2]; k++) c.setXYZ(k, RC.r, RC.g, RC.b); c.needsUpdate = true;
 }
 // cây xanh theo vị trí cây trên mặt bằng
