@@ -18,7 +18,6 @@ export const PROJECTS = [
  {id:'masteri-sky-quarter',name:'Masteri Sky Quarter',dev:'Masterise Homes',area:'Vinhomes Wonder City, Đan Phượng',type:'cao',tags:['moi']},
  {id:'masteri-era',name:'Masteri Era Landmark',dev:'Masterise Homes',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'cao',tags:[]},
  {id:'masteri-ocp2',name:'Masteri Ocean Park 2',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
- {id:'cao-xa-la',name:'Masterise Cao Xà Lá',dev:'Masterise Homes',area:'Thanh Xuân, Hà Nội',type:'cao',tags:['sap-mo-ban']},
  {id:'lumiere-prime-hills',name:'Lumière Prime Hills',dev:'Masterise Homes',area:'Cổ Loa, Đông Anh, Hà Nội',type:'cao',tags:[]},
  {id:'lumiere-orient-pearl',name:'Lumière Orient Pearl',dev:'Masterise Homes',area:'',type:'cao',tags:[]},
  {id:'lumiere-ocean-crest',name:'Lumière Ocean Crest',dev:'Masterise Homes',area:'',type:'cao',tags:[]},
