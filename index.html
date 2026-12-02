@@ -42,7 +42,7 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
 .top-feat{padding-top:16px}.more-feat{display:flex;justify-content:flex-end;margin-top:12px}@media(max-width:520px){.more-feat{justify-content:center}.more-feat .btn{width:100%;justify-content:center}}.top-feat .head{margin-bottom:16px}
 .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.frow+.frow{margin-top:26px}.fh{display:flex;align-items:center;gap:8px;font-size:clamp(18px,1.8vw,22px);margin:0 0 12px}.fh .dot{width:10px;height:10px;border-radius:50%;background:#9aa0a6}.fh .dot.sap{background:#e0a100}.fh .dot.ban{background:#1f9d55}.fh .dot.cn{background:#2f6fd6}
+.frow+.frow{margin-top:26px}.fh{font-size:clamp(18px,1.8vw,22px);font-weight:800;color:var(--red);margin:0 0 12px}
 @media(max-width:520px){.fgrid{gap:10px}.fgrid .pcard .bd{padding:10px 12px}.fgrid .pcard h3{font-size:15px}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}}
 @media(max-width:520px){.feat{grid-template-columns:1fr}.shot .unit{display:none}}
@@ -66,10 +66,10 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
 
 <section class="sec top-feat"><div class="wrap">
  <div class="head"><div><p class="eyebrow">Dự án</p><h2>Dự án nổi bật</h2></div><a class="btn line" href="/du-an/">Xem tất cả dự án ›</a></div>
- <div class="frow" id="rowSap"><h3 class="fh"><span class="dot sap"></span>Dự án sắp mở bán</h3><div class="grid fgrid" id="featSap"></div></div>
- <div class="frow" id="rowBan"><h3 class="fh"><span class="dot ban"></span>Dự án đang bán</h3><div class="grid fgrid" id="featBan"></div></div>
- <div class="frow" id="rowCN"><h3 class="fh"><span class="dot cn"></span>Dự án hàng chuyển nhượng</h3><div class="grid fgrid" id="featCN"></div></div>
- <div class="frow" id="rowKhac" hidden><h3 class="fh"><span class="dot"></span>Dự án khác</h3><div class="grid fgrid" id="featKhac"></div></div>
+ <div class="frow" id="rowSap"><h3 class="fh">Dự án sắp mở bán</h3><div class="grid fgrid" id="featSap"></div></div>
+ <div class="frow" id="rowBan"><h3 class="fh">Dự án đang bán</h3><div class="grid fgrid" id="featBan"></div></div>
+ <div class="frow" id="rowCN"><h3 class="fh">Dự án hàng chuyển nhượng</h3><div class="grid fgrid" id="featCN"></div></div>
+ <div class="frow" id="rowKhac" hidden><h3 class="fh">Dự án khác</h3><div class="grid fgrid" id="featKhac"></div></div>
  <div class="more-feat"><button type="button" class="btn line" id="moreFeat">Xem thêm dự án ›</button></div>
 </div></section>
 
