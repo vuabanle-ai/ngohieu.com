@@ -1,5 +1,5 @@
 {
- "updated": "08:51 02/12/2026",
+ "updated": "09:01 02/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -283,7 +283,6 @@
   "TC2-48": [
    "DMLQC",
    "MV",
-   "MVQC",
    "NSLQC",
    "VHS"
   ],
@@ -616,7 +615,6 @@
     "DVQC",
     "EC",
     "MD",
-    "MVQC",
     "NSL",
     "VIC"
    ]
@@ -631,7 +629,6 @@
     "DVQC",
     "EC",
     "MD",
-    "MVQC",
     "NSL",
     "VHS",
     "VIC"
@@ -736,7 +733,6 @@
     "DVQC",
     "EC",
     "MD",
-    "MVQC",
     "NSL",
     "VHS",
     "VIC"
@@ -827,7 +823,6 @@
     "DVQC",
     "EC",
     "MD",
-    "MVQC",
     "NSL",
     "VHS",
     "VIC"
