@@ -1,5 +1,5 @@
 {
- "updated": "11:21 02/12/2026",
+ "updated": "11:41 02/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -150,7 +150,6 @@
   "TC1-64": [
    "DML",
    "DMLQC",
-   "MD",
    "MH",
    "MVQC",
    "NSLQC",
@@ -205,17 +204,6 @@
   ],
   "TC1-82": [
    "THP"
-  ],
-  "TC1-84": [
-   "DMLQC",
-   "HDHQC",
-   "MD",
-   "MDQC",
-   "MH",
-   "MICCQC",
-   "MVQC",
-   "NSLQC",
-   "RMQC"
   ],
   "TC1-86": [
    "DV"
@@ -477,6 +465,10 @@
    "since": "02/12/2026",
    "why": "không còn trên bảng hàng"
   },
+  "TC1-84": {
+   "since": "02/12/2026",
+   "why": "bôi đỏ"
+  },
   "TC2-24": {
    "since": "27/11/2026",
    "why": "bôi đỏ"
@@ -702,12 +694,12 @@
   "TC1-64": {
    "dq": [
     "DML",
-    "MD",
     "SSM"
    ],
    "boi_do": [
     "DVQC",
     "EC",
+    "MD",
     "NSL",
     "VIC"
    ]
@@ -738,19 +730,6 @@
    ],
    "boi_do": [
     "DV"
-   ]
-  },
-  "TC1-84": {
-   "dq": [
-    "MD"
-   ],
-   "boi_do": [
-    "DML",
-    "DVQC",
-    "EC",
-    "NSL",
-    "VHS",
-    "VIC"
    ]
   },
   "TC2-32": {
