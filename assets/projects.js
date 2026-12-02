@@ -27,6 +27,7 @@ export const PROJECTS = [
  {id:'alluvia',name:'Alumi & Alluvia Xuân Cầu',dev:'',area:'Xuân Cầu, Văn Giang, Hưng Yên',type:'ca-hai',tags:[]},
  {id:'harbor-skyline',name:'The Harbor Skyline Vũ Yên',dev:'MIK Group',area:'Vũ Yên, Hải Phòng',type:'cao',tags:[]},
  {id:'imperia-ocean-city',name:'The Parkland – Imperia Ocean City',dev:'MIK Group',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/The-Parkland/anh-the-parkland.jpg',saban:'/du-an/The-Parkland/',note:'8 tòa P1, P2, P3, P5, P6, P8, M1, M3 · bảng tầng từng căn, giá, hướng, view · layout tầng điển hình · quỹ căn tự cập nhật'},
+ {id:'gamuda-central-park',name:'Gamuda Central Park – Gamuda City',dev:'Gamuda Land',area:'Gamuda City, P. Yên Sở, Hà Nội',type:'cao',tags:['hot','sap-mo-ban'],img:'/du-an/Gamuda-Central-Park/anh-gamuda-central-park.jpg',saban:'/du-an/Gamuda-Central-Park/',note:'Tháp Brighton – 928 căn Studio đến 3PN, 3 cánh B1·B2·B3 · sa bàn 3D, bảng tầng từng căn · giá từ 92 tr/m² · CSBH 5 phương án'},
  {id:'the-cityon',name:'The CityOn - Imperia Ocean City',dev:'MIK Group',area:'Vinhomes Ocean Park 3, Văn Giang, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-The-Cityon/anh-the-cityon.jpg',saban:'/du-an/Imperia-The-Cityon/',note:'Tòa A2 – 601 căn Studio đến Penthouse · bảng tầng từng căn, giá, hướng, view · quỹ độc quyền · quỹ căn tự cập nhật'},
  {id:'cosmopolitan',name:'The Cosmopolitan',dev:'MIK Group',area:'',type:'cao',tags:[]},
  {id:'magnolia',name:'The Magnolia',dev:'MIK Group',area:'Phố Nối, Hưng Yên',type:'cao',tags:[]},
