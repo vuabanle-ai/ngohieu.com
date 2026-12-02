@@ -1,6 +1,16 @@
 {
  "phoi_canh": [
   {
+   "ten": "Phối cảnh 7 tòa căn hộ Alumi",
+   "anh": "pc/alumi-toan-canh.jpg",
+   "tai": "pc/alumi-toan-canh.jpg"
+  },
+  {
+   "ten": "Tổng mặt bằng kiến trúc cảnh quan Alumi",
+   "anh": "pc/alumi-mat-bang.jpg",
+   "tai": "pc/alumi-mat-bang.jpg"
+  },
+  {
    "ten": "Thông tin phân khu căn hộ Alumi",
    "anh": "pc/thong-tin-alumi.jpg",
    "tai": "pc/thong-tin-alumi.jpg"

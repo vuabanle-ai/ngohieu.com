@@ -27,7 +27,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy, ALM] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=10`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=11`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch('quy-hang-alumi.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
@@ -262,26 +262,23 @@ $('nLots').textContent = VN(lots.length) + ' căn';
 // ---------- phân khu cao tầng Alumi: 7 tòa 39 tầng (4 tòa Premium hình chữ thập A1–A4, 3 tòa Elite chữ T) ----------
 const ALM_AV = ALM.available || {}, ALM_SD = ALM.sold || {};
 const towers = [];
-{ const cn = document.createElement('canvas'); cn.width = 256; cn.height = 1024; const g = cn.getContext('2d');
-  g.fillStyle = '#7f9cb2'; g.fillRect(0, 0, 256, 1024);   // kính xanh xám
-  for (let y = 0; y < 1024; y += 26) { g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(0, y + 2, 256, 9); g.fillStyle = '#e9e6df'; g.fillRect(0, y + 22, 256, 4) }   // sàn + phản chiếu
-  for (let x = 0; x < 256; x += 32) { g.fillStyle = '#d9d4c8'; g.fillRect(x, 0, 5, 1024) }   // đố đứng
-  g.fillStyle = '#9b6a45'; for (const x of [60, 188]) g.fillRect(x, 0, 8, 1024);   // lam đồng
-  const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
+{ // mặt kính cắt từ phối cảnh CĐT (kính xanh, khung đứng xám đá), lặp theo tầng
+  const tex = new THREE.TextureLoader().load('mat-tien-alumi.jpg?v=1'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
   const FL = 39, FH = 3.3, HT = 6 + FL * FH;
   const rot = -(data.meta.towerRot || 0) * Math.PI / 180;
-  const boxes = sh => sh === 'cross' ? [[0, 0, 70, 21.5], [0, 0, 21.5, 70]] : [[0, 10, 90, 18], [0, -12, 20, 40]];
+  const boxes = () => [[0, 0, 66, 21], [0, 0, 21, 66]];   // mặt bằng tòa hình chữ thập (tổng mặt bằng Alumi)
   for (const T of data.meta.towers || []) {
     const grp = new THREE.Group(); grp.position.set(X(T.x), 0, Z(T.z)); grp.rotation.y = rot;
     const n = T.toa ? Object.keys(ALM_AV).filter(c => c.startsWith(T.toa + '-')).length : 0;
     for (const [bx, bz, w, d] of boxes(T.shape)) {
-      const t2 = tex.clone(); t2.needsUpdate = true; t2.repeat.set(Math.max(1, Math.round(w / 8)), FL / 39);
-      const mat = [new THREE.MeshLambertMaterial({ map: t2 }), new THREE.MeshLambertMaterial({ map: t2 }), new THREE.MeshLambertMaterial({ color: 0xd8d4cc }), new THREE.MeshLambertMaterial({ color: 0xd8d4cc }), new THREE.MeshLambertMaterial({ map: t2 }), new THREE.MeshLambertMaterial({ map: t2 })];
+      const t2 = tex.clone(); t2.repeat.set(Math.max(1, w / 30), 1.55);
+      const gm = () => new THREE.MeshLambertMaterial({ map: t2, emissiveMap: t2, emissive: 0xffffff, emissiveIntensity: .35 });
+      const mat = [gm(), gm(), new THREE.MeshLambertMaterial({ color: 0xcfcac0 }), new THREE.MeshLambertMaterial({ color: 0xcfcac0 }), gm(), gm()];
       const body = new THREE.Mesh(new THREE.BoxGeometry(w, HT, d), mat); body.position.set(bx, HT / 2, bz); grp.add(body);
       const pod = new THREE.Mesh(new THREE.BoxGeometry(w + 6, 7, d + 6), new THREE.MeshLambertMaterial({ color: 0xe6e1d6 })); pod.position.set(bx, 3.5, bz); grp.add(pod);
       body.userData.tower = towers.length; pod.userData.tower = towers.length;
     }
-    const crown = new THREE.Mesh(new THREE.BoxGeometry(14, 6, 14), new THREE.MeshLambertMaterial({ color: n ? 0x25b768 : 0xbfb8aa })); crown.position.set(0, HT + 3, 0); crown.userData.tower = towers.length; grp.add(crown);
+    const crown = new THREE.Mesh(new THREE.BoxGeometry(18, 7, 18), new THREE.MeshLambertMaterial({ color: n ? 0x25b768 : 0xb58a55 })); crown.position.set(0, HT + 3.5, 0);   // khung đỉnh màu đồng như phối cảnh crown.userData.tower = towers.length; grp.add(crown);
     scene.add(grp); towers.push({ ...T, grp, n, h: HT });
     setTimeout(() => addLabel('day tw', T.name + (n ? ` · ${n} căn` : ''), X(T.x), HT + 14, Z(T.z), 0, 4000), 0);
   }
@@ -291,10 +288,10 @@ function selectTower(T) {
   window.__track && window.__track('xem_toa', { toa: T.name });
   $('cTag').textContent = 'Căn hộ cao tầng · Alumi'; $('cTitle').textContent = T.name + (T.toa ? ` (tòa ${T.toa})` : '');
   $('card').classList.remove('sold', 'chk'); $('card').classList.toggle('open', L.length > 0);
-  $('cText').textContent = T.toa ? (L.length ? `${L.length} căn đang còn trên bảng hàng${ALM.updated ? ', cập nhật ' + ALM.updated : ''}. Giá full niêm yết gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH.` : 'Chưa thấy căn còn trên bảng hàng đang theo dõi.') : 'Tòa Alumi Elite chưa mở bán.';
-  let html = [['Phân khu', 'Alumi · Alluvia City (8,2ha, 7 tòa)'], ['Số tầng', '39 tầng'], ['Loại căn', 'Studio, 1PN+1, 2PN, 3PN, duplex, penthouse'], ['Bàn giao', 'Full nội thất liền tường cao cấp · dự kiến Q4/2027'], ['Pháp lý', 'Sở hữu lâu dài']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('cText').textContent = T.toa ? (L.length ? `${L.length} căn đang còn trên bảng hàng${ALM.updated ? ', cập nhật ' + ALM.updated : ''}. Giá full niêm yết gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH.` : 'Chưa thấy căn còn trên bảng hàng đang theo dõi.') : 'Tòa này chưa có trên bảng hàng đang theo dõi.';
+  let html = [['Phân khu', 'Alumi · Alluvia City (8,2ha, 7 tòa, 4.853 căn)'], ['Số tầng', '39 tầng'], ['Loại căn', 'Studio, 1PN+1, 2PN, 3PN, duplex, penthouse'], ['Bàn giao', 'Full nội thất liền tường cao cấp · dự kiến Q4/2027'], ['Pháp lý', 'Sở hữu lâu dài']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   if (L.length) html += `<dt class="h">Căn còn hàng</dt><dd class="h">giá full, tỷ</dd>` + L.map(([c, q]) => `<dt>${c}</dt><dd>${q.loai}${q.dt ? ' · ' + q.dt + ' m²' : ''}${q.huong ? ' · ' + q.huong : ''} · <b>${ty(q.gia)}</b></dd>`).join('');
-  $('cRows').innerHTML = html; $('mn').hidden = true; $('ptg').hidden = true; $('cc').hidden = true;
+  $('cRows').innerHTML = html; $('mn').hidden = false; $('mnT').textContent = 'Phối cảnh căn hộ Alumi'; $('mnImg').src = 'pc/alumi-toan-canh.jpg'; $('mnA').href = 'pc/alumi-toan-canh.jpg'; $('mnMd').src = 'pc/alumi-mat-bang.jpg'; $('mnB').href = 'pc/alumi-mat-bang.jpg'; $('mnMd').hidden = false; $('mnB').hidden = false; $('mnNote').textContent = 'Ảnh phối cảnh và tổng mặt bằng của CĐT'; $('ptg').hidden = true; $('cc').hidden = true;
   $('card').classList.add('show'); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle());
 }
 // danh sách căn hộ Alumi còn hàng trong bảng thông tin
@@ -707,7 +704,7 @@ canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - d
 const tip = $('tip');
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  let L = pick(e); if (L && L.tower) { const T = L.tower; tip.innerHTML = `<b>${T.name}</b><span class="s">39 tầng${T.n ? ' · ' + T.n + ' căn còn hàng' : T.toa ? '' : ' · chưa mở bán'}</span>`; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; canvas.style.cursor = 'pointer'; return }
+  let L = pick(e); if (L && L.tower) { const T = L.tower; tip.innerHTML = `<b>${T.name}</b><span class="s">39 tầng${T.n ? ' · ' + T.n + ' căn còn hàng' : T.toa ? '' : ' · chưa có bảng hàng'}</span>`; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; canvas.style.cursor = 'pointer'; return }
   const old = lots[hov]; hov = L ? L.i : -1;
   if (old !== L) { if (old) paint(old); if (L) paint(L); colors.needsUpdate = true }
   if (!L) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return }
