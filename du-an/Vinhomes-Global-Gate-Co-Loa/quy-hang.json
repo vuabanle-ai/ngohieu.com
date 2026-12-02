@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "12:05 02/12/2026",
+"updated": "14:51 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -622,6 +622,16 @@
 "vay": 16157524294
 }
 },
+"TV1.SP-09": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"dt": "95.0",
+"dtxd": "386.5",
+"tcbg": "Thô hoàn thiện cơ bản tầng 1",
+"gia": 15775017682
+},
 "TV1.SP-11": {
 "src": [
 "HP Land"
@@ -667,6 +677,15 @@
 }
 ]
 },
+"TV1.SP-13": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"tcbg": "Thô hoàn thiện cơ bản tầng 1",
+"huong": "Tây Bắc",
+"gia": 15554251154
+},
 "TV1.SP-14": {
 "src": [
 "HP Land"
@@ -680,6 +699,15 @@
 "bg": {
 "tttd": 15940592698
 }
+},
+"TV1.SP-15": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"tcbg": "Thô hoàn thiện cơ bản tầng 1",
+"huong": "Tây Bắc",
+"gia": 15610088119
 },
 "TV1.SP-19": {
 "src": [
@@ -705,6 +733,15 @@
 "tcbg": "HT tầng 1",
 "gia": 21308583296,
 "quy": "Độc quyền Mai Việt"
+},
+"TV3B.SP-05": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"tcbg": "HT tầng 1",
+"huong": "Đông Nam",
+"gia": 15966370190
 },
 "TV3B.SP-06": {
 "src": [
@@ -1446,12 +1483,27 @@
 },
 "TV3A.SP-12": {
 "src": [
+"HP Land",
 "Mai Việt"
 ],
+"loai": "TMDV",
 "dtxd": "302.7",
 "tcbg": "HT tầng 1",
+"huong": "Tây Bắc",
 "gia": 24027588831,
 "quy": "Độc quyền Mai Việt",
+"offers": [
+{
+"src": "HP Land",
+"gia": 15574026377,
+"tcbg": "HT tầng 1"
+},
+{
+"src": "Mai Việt",
+"gia": 24027588831,
+"tcbg": "HT tầng 1"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "TV3A.SP-14": {
@@ -1526,12 +1578,27 @@
 },
 "TV3C.SP-09": {
 "src": [
+"HP Land",
 "Mai Việt"
 ],
+"loai": "TMDV",
 "dtxd": "302.8",
 "tcbg": "HT tầng 1",
+"huong": "Đông Nam",
 "gia": 24656913242,
 "quy": "Độc quyền Mai Việt",
+"offers": [
+{
+"src": "HP Land",
+"gia": 15968554683,
+"tcbg": "HT tầng 1"
+},
+{
+"src": "Mai Việt",
+"gia": 24656913242,
+"tcbg": "HT tầng 1"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "TV3D.SP-04": {
