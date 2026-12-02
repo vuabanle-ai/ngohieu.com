@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:15 02/12/2026",
+"updated": "09:10 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -12131,7 +12131,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Tân Thời Đại bôi đỏ"
 },
 "KĐ-107": {
 "src": [
@@ -12228,7 +12228,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng MD Land, Tân Thời Đại bôi đỏ"
 },
 "KĐ-109": {
 "src": [
@@ -12325,7 +12325,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
 },
 "KĐ-111": {
 "src": [
@@ -12422,7 +12422,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
 },
 "KĐ-99": {
 "src": [
@@ -12519,7 +12519,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
 },
 "KĐ5-118": {
 "src": [
@@ -15714,7 +15714,6 @@
 "src": [
 "SSM",
 "Tân Hương Phát",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -15729,11 +15728,6 @@
 "quy": "Độc quyền Tân Hương Phát",
 "offers": [
 {
-"src": "Tân Thời Đại",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
 "src": "SSM",
 "gia": 26013208481,
 "tcbg": "Thô"
@@ -15744,13 +15738,12 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, VHS, VSL, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt bôi đỏ"
 },
 "ĐLSH-43": {
 "src": [
 "SSM",
 "Tân Hương Phát",
-"Tân Thời Đại",
 "VHS",
 "Đất Việt"
 ],
@@ -15771,11 +15764,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Tân Thời Đại",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
 "src": "SSM",
 "gia": 26013208481,
 "tcbg": "Thô"
@@ -15786,7 +15774,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, VHS, VSL, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt bôi đỏ"
 },
 "ĐLSH-47": {
 "src": [
