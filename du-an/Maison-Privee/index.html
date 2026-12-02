@@ -235,8 +235,9 @@ const COLS = {
 
 let U = [], BY = {}, Q = { available: {}, check: {}, sold: {} }, cur = 'M', loc = 'all', hit = null, curMap = 'dh', curU = null, pt = 1;
 
-const st = ma => { const coQuy = Object.keys(Q.available || {}).length + Object.keys(Q.check || {}).length > 0;
- if (!coQuy) return null; if ((Q.check || {})[ma]) return 'chk'; if ((Q.available || {})[ma]) return 'con'; return 'ban' };
+// Q.tam = quỹ tạm (chỉ biết một số căn): căn không có trong quỹ để trống trạng thái, không coi là đã bán
+const coQuy = () => !Q.tam && Object.keys(Q.available || {}).length + Object.keys(Q.check || {}).length > 0;
+const st = ma => { if ((Q.check || {})[ma]) return 'chk'; if ((Q.available || {})[ma]) return 'con'; return coQuy() ? 'ban' : null };
 const giaQ = ma => { const o = (Q.available || {})[ma] || (Q.check || {})[ma]; return o && o.gia ? +o.gia : 0 };
 
 function drawMapTabs() {
@@ -254,7 +255,7 @@ function drawMapTabs() {
 
 function drawTabs() {
  $('tabs').innerHTML = ['M', 'P'].map(k => { const n = U.filter(u => u.toa === k); const con = n.filter(u => st(u.ma) === 'con' || st(u.ma) === 'chk').length;
-  return `<button type="button" data-t="${k}" class="${k === cur ? 'on' : ''}">Tòa ${k}<small>${n.length} căn${st(n[0].ma) ? ` · còn ${con}` : ''}</small></button>` }).join('');
+  return `<button type="button" data-t="${k}" class="${k === cur ? 'on' : ''}">Tòa ${k}<small>${n.length} căn${con ? ` · ${con} căn có giá` : ''}</small></button>` }).join('');
 }
 
 function floors(t) { return [...new Set(U.filter(u => u.toa === t).map(u => u.f))].sort() }
@@ -301,13 +302,13 @@ function drawPlan(f) {
 
 function show(t) {
  cur = t; const us = U.filter(u => u.toa === t), nf = us.map(u => u.nfa);
- const coQuy = st(us[0].ma) != null, con = us.filter(u => ['con', 'chk'].includes(st(u.ma))).length;
+ const coQuy = window.__cq = Object.keys(Q.available || {}).length + Object.keys(Q.check || {}).length > 0, con = us.filter(u => ['con', 'chk'].includes(st(u.ma))).length;
  $('tTitle').textContent = `Tòa ${t} · Maison Privée`;
  $('tSub').textContent = t === 'M' ? 'Tầng 03–35 · 2PN+, 3PN+, 4PN và Penthouse PH3' : 'Tầng 02–35 · 3PN+, 4PN+, Duplex DP1/DP2 và Penthouse PH1/PH2';
- $('kTong').textContent = us.length + ' căn'; $('kCon').textContent = coQuy ? con + ' căn' : 'chờ bảng hàng';
+ $('kTong').textContent = us.length + ' căn'; $('kCon').textContent = coQuy ? con + ' căn' + (Q.tam ? ' có giá' : '') : 'chờ bảng hàng';
  $('kDt').textContent = `${Math.min(...nf).toFixed(0)}–${Math.max(...nf).toFixed(0)} m²`; $('kTang').textContent = floors(t).length + ' tầng';
- $('qWarn').hidden = coQuy;
- $('lgSt').innerHTML = coQuy ? '<span><i style="box-shadow:inset 0 0 0 3px var(--con)"></i>Còn hàng</span><span><i style="box-shadow:inset 0 0 0 3px var(--chk)"></i>Check admin</span><span><i style="background:var(--het)"></i>Đã bán</span><span>Số dưới mã căn: giá niêm yết</span>'
+ $('qWarn').hidden = coQuy && !Q.tam; if (Q.tam) $('qWarn').textContent = 'Quỹ căn tạm: mới có giá niêm yết của ' + Object.keys(Q.check).length + ' căn (viền vàng – check admin) lấy từ phiếu tính giá của CĐT. Các căn khác chưa có trạng thái; bấm căn để xem thông số và tự nhập giá tính 4 phương án.';
+ $('lgSt').innerHTML = coQuy ? '<span><i style="box-shadow:inset 0 0 0 3px var(--con)"></i>Còn hàng</span><span><i style="box-shadow:inset 0 0 0 3px var(--chk)"></i>Check admin</span><span><i style="background:var(--het)"></i>Đã bán</span><span>Số dưới mã căn: giá niêm yết</span>' + (Q.tam ? '<span>Quỹ tạm từ phiếu tính giá CĐT – các căn khác chưa có trạng thái</span>' : '')
   : '<span>Mỗi ô: số căn · loại căn, dòng dưới là DT thông thủy. Bấm số tầng để xem mặt bằng tầng.</span>';
  drawTabs(); drawMapTabs(); drawChips(); drawGrid(); drawPlan($('fsel').value);
 }
@@ -403,8 +404,8 @@ $('srch').onsubmit = e => {
 drawPt();
 Promise.all([fetch('can-ho.json').then(r => r.json()), fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}))]).then(([c, q]) => {
  U = c.can; U.forEach(u => BY[u.ma] = u); Q = { available: {}, check: {}, sold: {}, ...q };
- const n = Object.keys(Q.available).length;
- $('upd').innerHTML = n ? `Còn <b>${n}</b> căn · cập nhật ${esc(Q.updated)}` : '490 căn theo danh sách CĐT · chờ bảng hàng đại lý';
+ const n = Object.keys(Q.available).length + Object.keys(Q.check).length;
+ $('upd').innerHTML = n ? `${Q.tam ? 'Quỹ tạm' : 'Còn'} <b>${n}</b> căn có giá · cập nhật ${esc(Q.updated)}` : '490 căn theo danh sách CĐT · chờ bảng hàng đại lý';
  show('M');
 }).catch(() => { $('gw').innerHTML = '<div class="load">Chưa tải được dữ liệu, thử tải lại trang.</div>' });
 </script>
