@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:45 02/12/2026",
+"updated": "11:50 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -42,9 +42,10 @@
 ],
 "loai": "LK",
 "dt": "106.8",
-"dtxd": "106.8",
+"dtxd": "328.4",
 "tcbg": "Thô",
 "huong": "16.998",
+"gia": 18711000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -115,9 +116,10 @@
 ],
 "loai": "LK",
 "dt": "112.5",
-"dtxd": "112.5",
+"dtxd": "243.7",
 "tcbg": "Thô",
 "huong": "14.13",
+"gia": 15543000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -194,9 +196,10 @@
 ],
 "loai": "LK",
 "dt": "114.9",
-"dtxd": "114.9",
+"dtxd": "299.6",
 "tcbg": "Thô",
 "huong": "17.21",
+"gia": 18942000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -402,9 +405,10 @@
 ],
 "loai": "LK",
 "dt": "114.1",
-"dtxd": "114.1",
+"dtxd": "353.1",
 "tcbg": "Thô",
 "huong": "17.32",
+"gia": 19065000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -6006,9 +6010,10 @@
 ],
 "loai": "LK",
 "dt": "100.0",
-"dtxd": "100.0",
+"dtxd": "295.6",
 "tcbg": "Giãn xây",
 "huong": "17.853",
+"gia": 19662000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -6050,9 +6055,10 @@
 ],
 "loai": "LK",
 "dt": "100.0",
-"dtxd": "100.0",
+"dtxd": "295.6",
 "tcbg": "Giãn xây",
 "huong": "17.853",
+"gia": 19662000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -6103,9 +6109,10 @@
 ],
 "loai": "LK",
 "dt": "100.0",
-"dtxd": "100.0",
+"dtxd": "295.6",
 "tcbg": "Giãn xây",
 "huong": "17.853",
+"gia": 19662000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -8967,11 +8974,17 @@
 ],
 "loai": "SL",
 "dt": "171.0",
-"dtxd": "171.0",
+"dtxd": "254.5",
 "tcbg": "Thô",
 "huong": "20.072",
+"gia": 22767000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 22767000000,
+"tcbg": "Thô"
+},
 {
 "src": "QLG",
 "gia": 22767810941,
@@ -9240,9 +9253,10 @@
 ],
 "loai": "LK",
 "dt": "100.1",
-"dtxd": "100.1",
+"dtxd": "298.3",
 "tcbg": "Giãn xây",
 "huong": "14.299",
+"gia": 15736000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -9282,11 +9296,17 @@
 ],
 "loai": "LK",
 "dt": "100.1",
-"dtxd": "100.1",
+"dtxd": "295.6",
 "tcbg": "Giãn xây",
 "huong": "14.379",
+"gia": 15825000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 15825000000,
+"tcbg": "Giãn xây"
+},
 {
 "src": "QLG",
 "gia": 15825275835,
@@ -12292,9 +12312,10 @@
 ],
 "loai": "ĐL",
 "dt": "295.6",
-"dtxd": "295.6",
+"dtxd": "394.5",
 "tcbg": "Giãn xây",
 "huong": "37.165",
+"gia": 40891000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -12462,9 +12483,10 @@
 ],
 "loai": "SL",
 "dt": "234.0",
-"dtxd": "234.0",
+"dtxd": "399.2",
 "tcbg": "Giãn xây",
 "huong": "27.253",
+"gia": 29972000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -12556,14 +12578,15 @@
 ],
 "loai": "SL",
 "dt": "250.6",
-"dtxd": "250.6",
+"dtxd": "391.7",
 "tcbg": "Giãn xây",
 "huong": "26.094",
+"gia": 26686000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Tân Thời Đại",
-"gia": 28168000000,
+"gia": 26686000000,
 "tcbg": "Giãn xây"
 },
 {
@@ -13026,9 +13049,10 @@
 ],
 "loai": "ĐL",
 "dt": "395.7",
-"dtxd": "395.7",
+"dtxd": "518.0",
 "tcbg": "Giãn xây",
 "huong": "50.377",
+"gia": 55431000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
@@ -13909,9 +13933,10 @@
 ],
 "loai": "ĐL",
 "dt": "346.2",
-"dtxd": "346.2",
+"dtxd": "438.6",
 "tcbg": "Giãn xây",
 "huong": "36.181",
+"gia": 39765000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
