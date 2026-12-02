@@ -15,6 +15,7 @@ T={
 '/du-an/Vinhomes-Global-Gate-Co-Loa/':('Vinhomes Global Gate Cổ Loa – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cổ Loa','Vin Cổ Loa Đông Anh'),
 '/du-an/Vinhomes-Green-Paradise-Can-Gio/':('Vinhomes Green Paradise Cần Giờ – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cần Giờ','Green Paradise'),
 '/du-an/Vinhomes-King-Park/':('Vinhomes King Park Bắc Ninh – Mặt bằng, sa bàn 3D, quỹ căn','Vinhomes King Park','Vinhomes Kinh Bắc'),
+'/du-an/Alluvia-City/':('Alluvia City Văn Giang – Sa bàn 3D phân khu Onsen, mã từng căn','Alluvia City','Alluvia Onsen'),
 '/du-an/Vinhomes-Hai-Van-Bay/':('Vinhomes Hải Vân Bay Đà Nẵng – Bảng giá, quỹ căn, sa bàn 3D','Vinhomes Hải Vân Bay','Hải Vân Bay'),
 '/du-an/Vinhomes-Global-Gate-Ha-Long/':('Vinhomes Global Gate Hạ Long (Hạ Long Xanh) – Bảng giá, quỹ căn','Hạ Long Xanh','Vinhomes Hạ Long'),
 '/du-an/The-Fullton-Regal/':('The Fullton Regal Ocean Park 3 – Bảng giá, quỹ căn, mặt bằng','The Fullton Regal','CapitaLand Ocean Park 3'),
