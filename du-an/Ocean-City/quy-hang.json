@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:45 02/12/2026",
+"updated": "00:01 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -985,6 +985,7 @@
 "dt": "84",
 "dtxd": "323.9",
 "tcbg": "Bàn giao hoàn thiện",
+"huong": "Tây Nam",
 "gia": 19044946970,
 "bg": {
 "tttd": 15847138226,
@@ -9620,6 +9621,7 @@
 "dt": "110",
 "dtxd": "401.3",
 "tcbg": "Thô",
+"huong": "Đông Bắc",
 "gia": 22970866780,
 "bg": {
 "tttd": 20668591750,
