@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:16 02/12/2026",
+"updated": "13:21 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -75,14 +75,36 @@
 }
 ]
 },
+"AS14-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "125.9",
+"dtxd": "412.4",
+"tcbg": "Thô"
+},
 "AS19-01": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Thô",
 "dt": "AS19-01",
-"tcbg": "162.7",
+"dtxd": "475.6",
+"tcbg": "Thô",
+"gia": 2334368354,
+"offers": [
+{
+"src": "THP",
 "gia": 2334368354
+},
+{
+"src": "Việt Á Land",
+"gia": 26701497626,
+"tcbg": "Thô"
+}
+]
 },
 "AS21-10": {
 "src": [
@@ -139,6 +161,16 @@
 "bg": {
 "tts": 36800000000
 }
+},
+"AS25-06": {
+"src": [
+"Việt Á Land"
+],
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "253.9",
+"tcbg": "Thô",
+"gia": 13170250452
 },
 "AS25-07": {
 "src": [
@@ -213,14 +245,48 @@
 "dt": "LK",
 "tcbg": "62.5"
 },
-"AS27-18": {
+"AS26-17": {
 "src": [
-"THP"
+"Việt Á Land"
 ],
 "loai": "LK",
-"dt": "AS27",
+"dt": "142.2",
+"dtxd": "445.3",
 "tcbg": "Thô",
-"gia": 21555938512
+"gia": 22977881625
+},
+"AS27-18": {
+"src": [
+"THP",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "127.3",
+"dtxd": "404.7",
+"tcbg": "Thô",
+"gia": 20601480214,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 20601480214,
+"tcbg": "Thô"
+},
+{
+"src": "THP",
+"gia": 21555938512,
+"tcbg": "Thô"
+}
+]
+},
+"AS28-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK Góc",
+"dt": "104.1",
+"dtxd": "338.4",
+"tcbg": "Thô",
+"gia": 18607081603
 },
 "AS28-07": {
 "src": [
@@ -233,12 +299,26 @@
 },
 "AS28-17": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
+"dtxd": "256.5",
 "tcbg": "Thô",
-"gia": 14134566031
+"gia": 11949000000,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 11949000000,
+"tcbg": "Thô"
+},
+{
+"src": "THP",
+"gia": 14134566031,
+"tcbg": "Thô"
+}
+]
 },
 "AS28-19": {
 "src": [
@@ -283,12 +363,26 @@
 },
 "AS30-04": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
+"dtxd": "249.6",
 "tcbg": "Thô",
-"gia": 14840461241
+"gia": 12546334634,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 12546334634,
+"tcbg": "Thô"
+},
+{
+"src": "THP",
+"gia": 14840461241,
+"tcbg": "Thô"
+}
+]
 },
 "AS30-20": {
 "src": [
@@ -306,7 +400,8 @@
 "Newstarland",
 "QLG",
 "THP",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "114.1",
@@ -316,6 +411,11 @@
 "gia": 19065000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Việt Á Land",
+"gia": 17873055408,
+"tcbg": "Thô"
+},
 {
 "src": "Tân Thời Đại",
 "gia": 18724000000,
@@ -345,21 +445,48 @@
 },
 "AS31-10": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "106.8",
+"dtxd": "352.5",
 "tcbg": "Thô",
-"gia": 16992492104
+"gia": 16824377922,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 16824377922,
+"tcbg": "Thô"
+},
+{
+"src": "THP",
+"gia": 16992492104,
+"tcbg": "Thô"
+}
+]
 },
 "AS31-14": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Thô",
 "dt": "AS31-14",
-"tcbg": "161.4",
+"dtxd": "444.6",
+"tcbg": "Thô",
+"gia": 2283214176,
+"offers": [
+{
+"src": "THP",
 "gia": 2283214176
+},
+{
+"src": "Việt Á Land",
+"gia": 26132259128,
+"tcbg": "Thô"
+}
+]
 },
 "AS32-19": {
 "src": [
@@ -384,14 +511,48 @@
 "dt": "LK",
 "tcbg": "70.0"
 },
-"AS37-11": {
+"AS35-17": {
 "src": [
-"THP"
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "153.8",
+"dtxd": "443.9",
+"tcbg": "Thô",
+"gia": 24209347153
+},
+"AS37-05": {
+"src": [
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
+"dtxd": "261.7",
 "tcbg": "Thô",
-"gia": 15472104398
+"gia": 13080610140
+},
+"AS37-11": {
+"src": [
+"THP",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "261.7",
+"tcbg": "Thô",
+"gia": 13080610140,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 13080610140,
+"tcbg": "Thô"
+},
+{
+"src": "THP",
+"gia": 15472104398,
+"tcbg": "Thô"
+}
+]
 },
 "AS4-105": {
 "src": [
@@ -402,6 +563,26 @@
 "tcbg": "Thô",
 "gia": 24935215838
 },
+"AS4-15": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "206.3",
+"dtxd": "410.9",
+"tcbg": "Thô",
+"gia": 35612676510
+},
+"AS4-153": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "252.0",
+"dtxd": "406.8",
+"tcbg": "Thô",
+"gia": 44694490763
+},
 "AS4-173": {
 "src": [
 "THP"
@@ -411,13 +592,46 @@
 "tcbg": "Thô",
 "gia": 31077879207
 },
+"AS4-187": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK clarke",
+"dt": "125.2",
+"dtxd": "413.6",
+"tcbg": "Thô",
+"gia": 24024819270
+},
+"AS4-33": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL Mini",
+"dt": "208.7",
+"dtxd": "394.6",
+"tcbg": "Thô",
+"gia": 35791381459
+},
+"AS4-35": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK clarke",
+"dt": "208.8",
+"dtxd": "410.9",
+"tcbg": "Thô",
+"gia": 36067570767
+},
 "AS4-65": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "Clarke",
-"dt": "LK",
-"tcbg": "187.9"
+"loai": "LK - XẺ KHE",
+"dt": "187.9",
+"dtxd": "382.1",
+"tcbg": "Thô",
+"gia": 31067584765
 },
 "AS4-87": {
 "src": [
@@ -426,6 +640,16 @@
 "loai": "Clarke",
 "dt": "LK",
 "tcbg": "125.0"
+},
+"AS5-20": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "180.2",
+"dtxd": "468.8",
+"tcbg": "Thô",
+"gia": 32503200343
 },
 "AS5-70": {
 "src": [
@@ -444,6 +668,25 @@
 "dt": "AS5",
 "tcbg": "Thô",
 "gia": 32649591955
+},
+"AS7-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK Góc",
+"dt": "128.7",
+"dtxd": "393.4",
+"tcbg": "Thô",
+"gia": 23528265784
+},
+"AS7-51": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "139.3",
+"dtxd": "418.5",
+"tcbg": "Thô"
 },
 "SX10-01": {
 "src": [
@@ -545,6 +788,16 @@
 "QCBest",
 "SVH"
 ]
+},
+"SX14-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "242.1",
+"tcbg": "Thô",
+"gia": 15248756370
 },
 "SX2-02": {
 "src": [
@@ -834,6 +1087,16 @@
 "QCBest",
 "SVH"
 ]
+},
+"SX22-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "262.1",
+"tcbg": "Thô",
+"gia": 17863036713
 },
 "SX23-58": {
 "src": [
@@ -4383,33 +4646,53 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "Lk",
+"dt": "100.0",
+"dtxd": "328.9",
+"tcbg": "Thô",
+"gia": 21493647832
 },
 "TL-1025": {
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK - GÓC",
+"dt": "149.4",
+"dtxd": "405.4",
+"tcbg": "Thô",
+"gia": 32816091984
 },
 "TL-1027": {
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK góc",
+"dt": "174.2",
+"dtxd": "471.6",
+"tcbg": "Thô",
+"gia": 38874436511
 },
 "TL-1029": {
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK áp góc",
+"dt": "100.0",
+"dtxd": "325.1",
+"tcbg": "Thô",
+"gia": 21457372143
 },
 "TL-1031": {
 "src": [
@@ -5273,6 +5556,15 @@
 },
 "quy": "Độc quyền MICC"
 },
+"TL-121": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
 "TL-1210": {
 "src": [
 "HD Homes",
@@ -5363,6 +5655,15 @@
 "vay": 32495646025
 }
 },
+"TL-123": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
 "TL-1230": {
 "src": [
 "HD Homes",
@@ -5375,9 +5676,14 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "Liền kề shop",
+"dt": "100.0",
+"dtxd": "361.0",
+"tcbg": "14/09/2026",
+"gia": 21448902660
 },
 "TL-1234": {
 "src": [
@@ -5412,22 +5718,39 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "Liền kề shop",
+"dt": "100.0",
+"dtxd": "361.0",
+"tcbg": "14/09/2026",
+"gia": 21448902660
 },
 "TL-1242": {
 "src": [
 "HD Homes",
 "SVH",
 "Tân Thời Đại",
-"VNX"
+"VNX",
+"Việt Á Land"
 ],
-"loai": "LK",
+"loai": "Liền kề shop",
 "dt": "100.0",
 "dtxd": "361.0",
-"tcbg": "Hoàn thiện Tầng 1",
-"gia": 25194787776
+"tcbg": "14/09/2026",
+"gia": 21448902660,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 21448902660
+},
+{
+"src": "VNX",
+"gia": 25194787776,
+"tcbg": "Hoàn thiện Tầng 1"
+}
+]
 },
 "TL-1244": {
 "src": [
@@ -5585,6 +5908,56 @@
 "vay": 43575707437
 }
 },
+"TL-131": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK Áp góc",
+"dt": "100.2",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 18884649595
+},
+"TL-133": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 18538547527
+},
+"TL-135": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 18538547527
+},
+"TL-137": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 18538547527
+},
+"TL-139": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 18522862913
+},
 "TL-141": {
 "src": [
 "Mayhomes",
@@ -5635,7 +6008,8 @@
 "Newstarland",
 "QLG",
 "THP",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5645,6 +6019,11 @@
 "gia": 19662000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Việt Á Land",
+"gia": 18522862913,
+"tcbg": "Giãn xây"
+},
 {
 "src": "Tân Thời Đại",
 "gia": 19346000000,
@@ -5683,7 +6062,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5693,6 +6073,11 @@
 "gia": 19662000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Việt Á Land",
+"gia": 18522862913,
+"tcbg": "Giãn xây"
+},
 {
 "src": "Tân Thời Đại",
 "gia": 19346000000,
@@ -5720,6 +6105,85 @@
 }
 ]
 },
+"TL-149": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.2",
+"dtxd": "304.4",
+"tcbg": "Giãn xây",
+"gia": 24432000000
+},
+"TL-151": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "304.4",
+"tcbg": "Giãn xây",
+"gia": 18623046792
+},
+"TL-153": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "304.4",
+"tcbg": "Giãn xây",
+"gia": 18607362388
+},
+"TL-155": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "311.4",
+"tcbg": "Giãn xây",
+"gia": 18674577707
+},
+"TL-157": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "311.4",
+"tcbg": "Giãn xây",
+"gia": 18674577707
+},
+"TL-163": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "304.4",
+"tcbg": "Giãn xây",
+"gia": 18623046792
+},
+"TL-167": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.2",
+"dtxd": "301.3",
+"tcbg": "Giãn xây"
+},
+"TL-169": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "310.2",
+"tcbg": "Giãn xây",
+"gia": 18678739651
+},
 "TL-179": {
 "src": [
 "THP"
@@ -5728,6 +6192,96 @@
 "dt": "TL",
 "tcbg": "Giãn xây",
 "gia": 16664416417
+},
+"TL-187": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 18569106348
+},
+"TL-189": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 18569106348
+},
+"TL-193": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 18553641723
+},
+"TL-195": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 18553641723
+},
+"TL-197": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 18553641723
+},
+"TL-199": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 18553641727
+},
+"TL-207": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "308.2",
+"tcbg": "Giãn xây",
+"gia": 18439476621
+},
+"TL-209": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "308.2",
+"tcbg": "Giãn xây",
+"gia": 18439476621
+},
+"TL-223": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "295.8",
+"tcbg": "Giãn xây",
+"gia": 24159000000
 },
 "TL-227": {
 "src": [
@@ -5738,22 +6292,206 @@
 "tcbg": "Giãn xây",
 "gia": 15826236666
 },
+"TL-229": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây",
+"gia": 17490884783
+},
 "TL-233": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "TL",
+"dtxd": "296.0",
 "tcbg": "Giãn xây",
-"gia": 15925736571
+"gia": 15925736571,
+"offers": [
+{
+"src": "THP",
+"gia": 15925736571,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 17537429484,
+"tcbg": "Giãn xây"
+}
+]
+},
+"TL-243": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 17977107041
+},
+"TL-245": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "284.0",
+"tcbg": "Giãn xây",
+"gia": 23556000000
+},
+"TL-247": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "284.4",
+"tcbg": "Giãn xây",
+"gia": 23560000000
+},
+"TL-249": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "293.9",
+"tcbg": "Giãn xây",
+"gia": 17956942421
+},
+"TL-253": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.3",
+"tcbg": "Giãn xây",
+"gia": 18018396554
+},
+"TL-255": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "293.9",
+"tcbg": "Giãn xây",
+"gia": 17956942454
+},
+"TL-261": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.3",
+"tcbg": "Giãn xây"
+},
+"TL-263": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.3",
+"tcbg": "Giãn xây"
+},
+"TL-277": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây",
+"gia": 18080810730
+},
+"TL-285": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK Góc",
+"dt": "160.0",
+"dtxd": "368.0",
+"tcbg": "Giãn xây",
+"gia": 30275371281
+},
+"TL-287": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK Góc",
+"dt": "139.9",
+"dtxd": "309.8",
+"tcbg": "Giãn xây",
+"gia": 26358169254
+},
+"TL-295": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.2",
+"tcbg": "Giãn xây"
+},
+"TL-301": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.2",
+"tcbg": "Giãn xây"
+},
+"TL-309": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "304.3",
+"tcbg": "Giãn xây",
+"gia": 18056805235
+},
+"TL-311": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "304.3",
+"tcbg": "Giãn xây",
+"gia": 18056805221
 },
 "TL-317": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "TL-317",
+"dtxd": "292.7",
+"tcbg": "Giãn xây",
+"gia": 2063346341,
+"offers": [
+{
+"src": "THP",
 "gia": 2063346341
+},
+{
+"src": "Việt Á Land",
+"gia": 23639096595,
+"tcbg": "Giãn xây"
+}
+]
 },
 "TL-321": {
 "src": [
@@ -5762,19 +6500,101 @@
 "dt": "LK",
 "tcbg": "100.0"
 },
+"TL-327": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "304.3",
+"tcbg": "Giãn xây"
+},
+"TL-331": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.2",
+"tcbg": "Giãn xây",
+"gia": 18586237479
+},
+"TL-333": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "292.7",
+"tcbg": "Giãn xây"
+},
+"TL-335": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK - Xẻ Khe",
+"dt": "150.0",
+"dtxd": "289.9",
+"tcbg": "Giãn xây",
+"gia": 24429114176
+},
+"TL-337": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.0",
+"tcbg": "Giãn xây",
+"gia": 18584317074
+},
 "TL-339": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
 "dtxd": "308.5",
 "tcbg": "Giãn xây",
-"huong": "TB",
-"bg": {
-"tts": 17557000000,
-"vay": 19009000000
-}
+"huong": "TB"
+},
+"TL-343": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.3",
+"tcbg": "Giãn xây"
+},
+"TL-347": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.5",
+"tcbg": "Giãn xây"
+},
+"TL-349": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.0",
+"tcbg": "Giãn xây"
+},
+"TL-355": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.0",
+"tcbg": "Giãn xây",
+"gia": 18565112652
 },
 "TL-377": {
 "src": [
@@ -5785,6 +6605,75 @@
 "tcbg": "Giãn xây",
 "gia": 20556898176
 },
+"TL-379": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.0",
+"tcbg": "Giãn xây",
+"gia": 19142310171
+},
+"TL-387": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây"
+},
+"TL-389": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây",
+"gia": 19148071480
+},
+"TL-391": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 18542138933
+},
+"TL-395": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 18542138933
+},
+"TL-397": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây",
+"gia": 18605513444
+},
+"TL-401": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 18542138933
+},
 "TL-403": {
 "src": [
 "THP"
@@ -5794,6 +6683,178 @@
 "tcbg": "Giãn xây",
 "gia": 22842817617
 },
+"TL-407": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 18632399531
+},
+"TL-411": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 18632399531
+},
+"TL-413": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 18632399531
+},
+"TL-415": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 18632399531
+},
+"TL-417": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 18632399531
+},
+"TL-421": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây"
+},
+"TL-423": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 18306864524
+},
+"TL-425": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "293.0",
+"tcbg": "Giãn xây",
+"gia": 24018738574
+},
+"TL-435": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "307.7",
+"tcbg": "Giãn xây",
+"gia": 18654484547
+},
+"TL-437": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "307.7",
+"tcbg": "Giãn xây",
+"gia": 18654484547
+},
+"TL-441": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "307.7",
+"tcbg": "Giãn xây"
+},
+"TL-451": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây",
+"gia": 18564223876
+},
+"TL-453": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.2",
+"tcbg": "Giãn xây"
+},
+"TL-455": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
+"TL-457": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
+"TL-459": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.2",
+"tcbg": "Giãn xây"
+},
+"TL-461": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
+"TL-463": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
 "TL-471": {
 "src": [
 "THP"
@@ -5802,6 +6863,45 @@
 "dt": "150.0",
 "tcbg": "Giãn xây",
 "gia": 25115396436
+},
+"TL-473": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "292.0",
+"tcbg": "Giãn xây",
+"gia": 18503730109
+},
+"TL-475": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.7",
+"tcbg": "Giãn xây",
+"gia": 18500849325
+},
+"TL-481": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "290.9",
+"tcbg": "Giãn xây",
+"gia": 18493000000
+},
+"TL-483": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "292.0",
+"tcbg": "Giãn xây"
 },
 "TL-485": {
 "src": [
@@ -5819,22 +6919,165 @@
 "tcbg": "Giãn xây",
 "gia": 16306704526
 },
+"TL-491": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "280.6",
+"tcbg": "Giãn xây",
+"gia": 23578312900
+},
+"TL-495": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.6",
+"tcbg": "Giãn xây",
+"gia": 18499889186
+},
+"TL-497": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.6",
+"tcbg": "Giãn xây",
+"gia": 18499889186
+},
+"TL-499": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.6",
+"tcbg": "Giãn xây",
+"gia": 18499889186
+},
+"TL-501": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "293.8",
+"tcbg": "Giãn xây",
+"gia": 18521013970
+},
+"TL-503": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.6",
+"tcbg": "Giãn xây",
+"gia": 18499889186
+},
+"TL-517": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 18542138933
+},
+"TL-519": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây",
+"gia": 18605513444
+},
 "TL-521": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "TL",
+"dtxd": "302.6",
 "tcbg": "Giãn xây",
 "gia": 18083582243
 },
+"TL-531": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây"
+},
+"TL-537": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "284.0",
+"tcbg": "Giãn xây",
+"gia": 24416846118
+},
+"TL-539": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 18542138933
+},
+"TL-545": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 18542138933
+},
+"TL-553": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "303.0",
+"tcbg": "Giãn xây",
+"gia": 18605513444
+},
 "TL-555": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "TL-555",
-"dt": "Vịnh Ngọc",
-"tcbg": "LK"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây"
+},
+"TL-557": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "284.0",
+"tcbg": "Giãn xây",
+"gia": 23610653526
 },
 "TL-563": {
 "src": [
@@ -5844,6 +7087,16 @@
 "dt": "Giãn xây",
 "tcbg": "308.5",
 "gia": 17794073159
+},
+"TL-565": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.5",
+"tcbg": "Giãn xây",
+"gia": 18119608095
 },
 "TL-779": {
 "src": [
@@ -6706,11 +7959,14 @@
 "HD Homes",
 "SVH",
 "THP",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
+"dt": "75.0",
 "dtxd": "251.4",
-"tcbg": "14/09/2026"
+"tcbg": "Thô",
+"gia": 17677266884
 },
 "TL-965": {
 "src": [
@@ -6948,6 +8204,16 @@
 "tcbg": "Giãn xây",
 "gia": 13383773591
 },
+"TĐ29-53": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "219.6",
+"tcbg": "Giãn xây",
+"gia": 13064309567
+},
 "TĐ29-59": {
 "src": [
 "THP"
@@ -6957,12 +8223,46 @@
 "tcbg": "Giãn xây",
 "gia": 15261255163
 },
+"TĐ29-81": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "113.9",
+"dtxd": "216.8",
+"tcbg": "Giãn xây",
+"gia": 16500571954
+},
 "TĐ29-83": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "LK",
-"tcbg": "75.0"
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "225.9",
+"tcbg": "Giãn xây",
+"gia": 13331850268
+},
+"TĐ29-89": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "225.9",
+"tcbg": "Giãn xây",
+"gia": 13331850268
+},
+"TĐ29-91": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "225.9",
+"tcbg": "Giãn xây",
+"gia": 13331850268
 },
 "TĐ29-95": {
 "src": [
@@ -6972,6 +8272,16 @@
 "dt": "75.0",
 "tcbg": "Giãn xây",
 "gia": 15769131075
+},
+"TĐ29-97": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "225.9",
+"tcbg": "Giãn xây",
+"gia": 13331850268
 },
 "TĐ3-01": {
 "src": [
@@ -7018,6 +8328,16 @@
 "loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
+"TĐX10-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "289.5",
+"tcbg": "Thô",
+"gia": 19057637398
+},
 "TĐX10-02": {
 "src": [
 "THP"
@@ -7048,13 +8368,66 @@
 "dt": "LK",
 "tcbg": "100.0"
 },
+"TĐX10-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "323.0",
+"tcbg": "Thô"
+},
+"TĐX10-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "312.6",
+"tcbg": "Thô",
+"gia": 18146000000
+},
+"TĐX10-24": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "331.3",
+"tcbg": "Thô",
+"gia": 14918512169
+},
 "TĐX10-27": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Thô",
 "dt": "TĐX10-27",
+"dtxd": "440.4",
+"tcbg": "Thô",
+"gia": 2528609562,
+"offers": [
+{
+"src": "THP",
 "gia": 2528609562
+},
+{
+"src": "Việt Á Land",
+"gia": 29066118375,
+"tcbg": "Thô"
+}
+]
+},
+"TĐX10-28": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "199.4",
+"dtxd": "469.8",
+"tcbg": "Thô",
+"gia": 29449385733
 },
 "TĐX11-01": {
 "src": [
@@ -7072,6 +8445,26 @@
 ],
 "loai": "Thô",
 "dt": "TĐX11-02"
+},
+"TĐX11-05": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "351.7",
+"tcbg": "Thô",
+"gia": 15343318775
+},
+"TĐX11-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "351.7",
+"tcbg": "Thô",
+"gia": 15234623542
 },
 "TĐX11-16": {
 "src": [
@@ -7092,6 +8485,45 @@
 "tcbg": "Thô",
 "gia": 27210000000
 },
+"TĐX12-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "112.9",
+"dtxd": "371.7",
+"tcbg": "Thô",
+"gia": 16054056755
+},
+"TĐX12-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "109.6",
+"dtxd": "371.7",
+"tcbg": "Thô"
+},
+"TĐX12-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "335.7",
+"tcbg": "Thô",
+"gia": 18690000000
+},
+"TĐX12-15": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "106.4",
+"dtxd": "371.7",
+"tcbg": "Thô",
+"gia": 15104888627
+},
 "TĐX12-20": {
 "src": [
 "THP"
@@ -7108,12 +8540,25 @@
 },
 "TĐX12-34": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Thô",
 "dt": "TĐX12-34",
-"tcbg": "174.5",
+"dtxd": "416.3",
+"tcbg": "Thô",
+"gia": 2248386711,
+"offers": [
+{
+"src": "THP",
 "gia": 2248386711
+},
+{
+"src": "Việt Á Land",
+"gia": 25821210708,
+"tcbg": "Thô"
+}
+]
 },
 "TĐX12-35": {
 "src": [
@@ -7121,6 +8566,16 @@
 ],
 "loai": "Thô",
 "dt": "TĐX12-35"
+},
+"TĐX13-06": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "351.7",
+"tcbg": "Thô",
+"gia": 15723751901
 },
 "TĐX13-11": {
 "src": [
@@ -7131,38 +8586,98 @@
 "tcbg": "Thô",
 "gia": 15500000000
 },
-"TĐX13-14": {
+"TĐX13-12": {
 "src": [
-"THP"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
+"dtxd": "351.7",
 "tcbg": "Thô",
-"gia": 16249918627
+"gia": 15180276008
+},
+"TĐX13-14": {
+"src": [
+"THP",
+"Việt Á Land"
+],
+"loai": "Liền kề",
+"dt": "100.0",
+"dtxd": "351.7",
+"tcbg": "Thô",
+"gia": 15180276008,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 15180276008,
+"tcbg": "Thô"
+},
+{
+"src": "THP",
+"gia": 16249918627,
+"tcbg": "Thô"
+}
+]
 },
 "TĐX13-18": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "150.0",
+"dtxd": "335.7",
 "tcbg": "Thô",
 "gia": 19682897008
 },
+"TĐX14-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "356.5",
+"tcbg": "Thô"
+},
+"TĐX14-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL Mini",
+"dt": "150.0",
+"dtxd": "335.9",
+"tcbg": "Thô",
+"gia": 18368529038
+},
 "TĐX14-26": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "TĐX14-26",
-"dt": "Vịnh Ngọc",
-"tcbg": "LK"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "338.2",
+"tcbg": "Thô",
+"gia": 14767600827
+},
+"TĐX14-34": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "201.8",
+"dtxd": "519.3",
+"tcbg": "Thô",
+"gia": 30439594877
 },
 "TĐX15-01": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "TĐX15",
+"dtxd": "282.5",
 "tcbg": "Thô",
 "gia": 114428413061
 },
@@ -7186,10 +8701,12 @@
 },
 "TĐX17-02": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "TĐX17",
+"dtxd": "391.9",
 "tcbg": "Thô",
 "gia": 156509718386
 },
@@ -7236,6 +8753,16 @@
 "tcbg": "Giãn xây",
 "gia": 14536526502
 },
+"TĐX21-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "162.7",
+"dtxd": "339.0",
+"tcbg": "Thô",
+"gia": 22064414078
+},
 "TĐX22-08": {
 "src": [
 "THP"
@@ -7245,10 +8772,13 @@
 },
 "TĐX26-01": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "ĐL",
-"tcbg": "307.0"
+"loai": "ĐL",
+"dt": "307.0",
+"dtxd": "421.0",
+"tcbg": "Thô"
 },
 "TĐX26-03": {
 "src": [
@@ -7256,6 +8786,74 @@
 ],
 "dt": "ĐL",
 "tcbg": "285.0"
+},
+"TĐX26-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "255.5",
+"tcbg": "Thô"
+},
+"TĐX26-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "255.5",
+"tcbg": "Thô"
+},
+"TĐX26-21": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "260.6",
+"tcbg": "Thô",
+"gia": 20531436265
+},
+"TĐX26-27": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "260.6",
+"tcbg": "Thô",
+"gia": 20531436265
+},
+"TĐX26-29": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "254.5",
+"tcbg": "Thô",
+"gia": 20472112671
+},
+"TĐX26-31": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL view trường",
+"dt": "171.0",
+"dtxd": "254.5",
+"tcbg": "Thô",
+"gia": 20472112671
+},
+"TĐX26-33": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "254.5",
+"tcbg": "Thô",
+"gia": 20979388439
 },
 "TĐX26-35": {
 "src": [
@@ -7300,12 +8898,51 @@
 }
 ]
 },
+"TĐX26-41": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "253.1",
+"tcbg": "Thô",
+"gia": 23721758787
+},
+"TĐX26-43": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "253.1",
+"tcbg": "Thô",
+"gia": 23721758787
+},
 "TĐX26-47": {
 "src": [
 "THP"
 ],
 "dt": "SL",
 "tcbg": "171.0"
+},
+"TĐX26-51": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "171.0",
+"dtxd": "253.1",
+"tcbg": "Thô",
+"gia": 23721758787
+},
+"TĐX4-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK Góc",
+"dt": "117.3",
+"dtxd": "390.4",
+"tcbg": "Thô"
 },
 "TĐX4-17": {
 "src": [
@@ -7323,10 +8960,14 @@
 },
 "TĐX4-43": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "LK",
-"tcbg": "128.6"
+"loai": "LK",
+"dt": "128.6",
+"dtxd": "419.8",
+"tcbg": "Thô",
+"gia": 21838642814
 },
 "TĐX7-37": {
 "src": [
@@ -7344,6 +8985,26 @@
 "tcbg": "Giãn xây",
 "gia": 14449540523
 },
+"VN48-101": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "475.7",
+"tcbg": "Giãn xây",
+"gia": 41800613464
+},
+"VN48-105": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "475.7",
+"tcbg": "Giãn xây",
+"gia": 32692967630
+},
 "VN48-107": {
 "src": [
 "THP"
@@ -7354,10 +9015,14 @@
 },
 "VN48-110": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "Giãn xây",
-"dt": "VN48-110"
+"loai": "LK",
+"dt": "171.9",
+"dtxd": "301.3",
+"tcbg": "Giãn xây",
+"gia": 20738638136
 },
 "VN48-112": {
 "src": [
@@ -7375,14 +9040,38 @@
 "tcbg": "Giãn xây",
 "gia": 14184159403
 },
+"VN48-115": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "450.9",
+"tcbg": "Giãn xây",
+"gia": 44331575313
+},
 "VN48-121": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "VN48",
+"dtxd": "450.9",
 "tcbg": "Giãn xây",
-"gia": 30699134262
+"gia": 30699134262,
+"offers": [
+{
+"src": "THP",
+"gia": 30699134262,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 33756467975,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN48-122": {
 "src": [
@@ -7395,12 +9084,36 @@
 },
 "VN48-123": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "VN48",
+"dtxd": "464.4",
 "tcbg": "Giãn xây",
-"gia": 30824828495
+"gia": 30824828495,
+"offers": [
+{
+"src": "THP",
+"gia": 30824828495,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 33895274173,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN48-125": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "286.1",
+"dtxd": "419.4",
+"tcbg": "Giãn xây",
+"gia": 40031782761
 },
 "VN48-126": {
 "src": [
@@ -7408,7 +9121,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.1",
@@ -7488,6 +9202,56 @@
 }
 ]
 },
+"VN48-134": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.3",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 15351000000
+},
+"VN48-146": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 15533055874
+},
+"VN48-156": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "304.4",
+"tcbg": "Giãn xây",
+"gia": 15630249930
+},
+"VN48-16": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK view CV",
+"dt": "100.0",
+"dtxd": "296.8",
+"tcbg": "Giãn xây",
+"gia": 15874336765
+},
+"VN48-17": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "318.0",
+"dtxd": "395.8",
+"tcbg": "Giãn xây",
+"gia": 36318199457
+},
 "VN48-18": {
 "src": [
 "THP"
@@ -7496,6 +9260,115 @@
 "dt": "100.0",
 "tcbg": "Giãn xây",
 "gia": 16992704995
+},
+"VN48-180": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "310.2",
+"tcbg": "Giãn xây"
+},
+"VN48-186": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "310.2",
+"tcbg": "Giãn xây",
+"gia": 15135796234
+},
+"VN48-19": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "338.0",
+"dtxd": "470.3",
+"tcbg": "Giãn xây",
+"gia": 34360364253
+},
+"VN48-190": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.4",
+"dtxd": "306.9",
+"tcbg": "Giãn xây",
+"gia": 19212000000
+},
+"VN48-196": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 15246000000
+},
+"VN48-20": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "158.3",
+"dtxd": "284.8",
+"tcbg": "Giãn xây",
+"gia": 21236094290
+},
+"VN48-200": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 15234076539
+},
+"VN48-206": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "321.7",
+"tcbg": "Giãn xây",
+"gia": 15234076488
+},
+"VN48-210": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.3",
+"dtxd": "295.8",
+"tcbg": "Giãn xây",
+"gia": 19095000000
+},
+"VN48-212": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "308.2",
+"tcbg": "Giãn xây",
+"gia": 15116591874
+},
+"VN48-216": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.2",
+"tcbg": "Giãn xây",
+"gia": 15104446784
 },
 "VN48-220": {
 "src": [
@@ -7508,10 +9381,72 @@
 },
 "VN48-226": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "Giãn xây",
-"dt": "VN48-226"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.2",
+"tcbg": "Giãn xây",
+"gia": 15104446784
+},
+"VN48-236": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây",
+"gia": 15050674472
+},
+"VN48-238": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 14987299978
+},
+"VN48-24": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "313.8",
+"tcbg": "Giãn xây"
+},
+"VN48-242": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 14987299998
+},
+"VN48-244": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.6",
+"tcbg": "Giãn xây",
+"gia": 15050674472
+},
+"VN48-248": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây"
 },
 "VN48-252": {
 "src": [
@@ -7522,6 +9457,16 @@
 "tcbg": "284.4",
 "gia": 19117564300
 },
+"VN48-254": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "293.9",
+"tcbg": "Giãn xây",
+"gia": 14967000000
+},
 "VN48-258": {
 "src": [
 "THP"
@@ -7531,14 +9476,125 @@
 "tcbg": "300.3",
 "gia": 14478992643
 },
+"VN48-266": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.3",
+"tcbg": "Giãn xây",
+"gia": 15028589444
+},
+"VN48-268": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.3",
+"tcbg": "Giãn xây",
+"gia": 15028589444
+},
 "VN48-270": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "VN48",
+"dtxd": "293.9",
 "tcbg": "Giãn xây",
 "gia": 14557882090
+},
+"VN48-276": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây",
+"gia": 15091000000
+},
+"VN48-278": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây",
+"gia": 15091003707
+},
+"VN48-28": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "320.4",
+"tcbg": "Giãn xây",
+"gia": 16100948637
+},
+"VN48-280": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây",
+"gia": 15091003707
+},
+"VN48-288": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây",
+"gia": 15310842452
+},
+"VN48-29": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "293.2",
+"dtxd": "464.4",
+"tcbg": "Giãn xây",
+"gia": 29841181080
+},
+"VN48-290": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây"
+},
+"VN48-294": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK góc",
+"dt": "172.0",
+"dtxd": "432.3",
+"tcbg": "Giãn xây",
+"gia": 27520025193
+},
+"VN48-300": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.3",
+"tcbg": "Giãn xây",
+"gia": 15215326477
 },
 "VN48-320": {
 "src": [
@@ -7546,6 +9602,15 @@
 ],
 "dt": "LK",
 "tcbg": "100.0"
+},
+"VN48-328": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.2",
+"tcbg": "Giãn xây"
 },
 "VN48-330": {
 "src": [
@@ -7556,14 +9621,197 @@
 "tcbg": "304.3",
 "gia": 14517401329
 },
-"VN48-356": {
+"VN48-334": {
 "src": [
-"THP"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
+"dtxd": "302.2",
+"tcbg": "Giãn xây"
+},
+"VN48-336": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "304.3",
 "tcbg": "Giãn xây",
-"gia": 16171848898
+"gia": 15066998234
+},
+"VN48-338": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "304.3",
+"tcbg": "Giãn xây",
+"gia": 15066998234
+},
+"VN48-340": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.2",
+"tcbg": "Giãn xây",
+"gia": 15046833549
+},
+"VN48-350": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.5",
+"tcbg": "Giãn xây",
+"gia": 15107327525
+},
+"VN48-352": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.3",
+"tcbg": "Giãn xây",
+"gia": 15047793814
+},
+"VN48-356": {
+"src": [
+"THP",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.5",
+"tcbg": "Giãn xây",
+"gia": 15107327525,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 15107327525,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 16171848898,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN48-358": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.0",
+"tcbg": "Giãn xây",
+"gia": 15044913160
+},
+"VN48-364": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.0",
+"tcbg": "Giãn xây",
+"gia": 15025708819
+},
+"VN48-368": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.5",
+"tcbg": "Giãn xây",
+"gia": 15088123131
+},
+"VN48-376": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "300.0",
+"tcbg": "Giãn xây",
+"gia": 15245547550
+},
+"VN48-38": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "179.1",
+"dtxd": "303.7",
+"tcbg": "Giãn xây",
+"gia": 23850256435
+},
+"VN48-384": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.5",
+"tcbg": "Giãn xây",
+"gia": 16036184752
+},
+"VN48-39": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "266.9",
+"dtxd": "396.3",
+"tcbg": "Giãn xây",
+"gia": 32561192806
+},
+"VN48-390": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.5",
+"tcbg": "Giãn xây",
+"gia": 15168091625
+},
+"VN48-392": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.0",
+"tcbg": "Giãn xây",
+"gia": 15322700640
+},
+"VN48-41": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "230.0",
+"dtxd": "396.3",
+"tcbg": "Giãn xây",
+"gia": 30572266800
+},
+"VN48-414": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 15590622328
 },
 "VN48-416": {
 "src": [
@@ -7574,30 +9822,140 @@
 "tcbg": "Giãn xây",
 "gia": 18207690485
 },
+"VN48-420": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 15680883039
+},
+"VN48-422": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây"
+},
+"VN48-424": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây"
+},
+"VN48-426": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 15680883039
+},
+"VN48-428": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 15680883039
+},
+"VN48-43": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "227.6",
+"dtxd": "396.3",
+"tcbg": "Giãn xây",
+"gia": 30292847960
+},
 "VN48-430": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "100.0",
-"dt": "Giãn xây",
-"tcbg": "305.4",
-"gia": 15355348002
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 15355000000,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 15355000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 15355348002,
+"tcbg": "305.4"
+}
+]
 },
 "VN48-432": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "100.0",
-"dt": "Giãn xây",
-"tcbg": "305.4",
-"gia": 15138324826
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 15138000000,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 15138000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 15138324826,
+"tcbg": "305.4"
+}
+]
 },
 "VN48-434": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "Giãn xây",
-"dt": "VN48-434"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 15355000000
+},
+"VN48-436": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "305.4",
+"tcbg": "Giãn xây",
+"gia": 15681000000
+},
+"VN48-44": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "322.5",
+"tcbg": "Giãn xây",
+"gia": 16121113200
 },
 "VN48-446": {
 "src": [
@@ -7615,41 +9973,128 @@
 },
 "quy": "Độc quyền VSL"
 },
-"VN48-462": {
+"VN48-45": {
 "src": [
-"THP"
+"Việt Á Land"
 ],
-"loai": "150.0",
-"dt": "Giãn xây",
-"tcbg": "287.9",
-"gia": 20068256358
+"loai": "SL",
+"dt": "230.2",
+"dtxd": "399.2",
+"tcbg": "Giãn xây"
 },
-"VN48-468": {
+"VN48-46": {
 "src": [
-"THP"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
+"dtxd": "322.5",
+"tcbg": "Giãn xây",
+"gia": 16121113200
+},
+"VN48-462": {
+"src": [
+"THP",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "287.9",
+"tcbg": "Giãn xây",
+"gia": 20068256358,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 20068256358,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 20068256358,
+"tcbg": "287.9"
+}
+]
+},
+"VN48-464": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
+"VN48-466": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.2",
+"tcbg": "Giãn xây"
+},
+"VN48-468": {
+"src": [
+"THP",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
 "tcbg": "Giãn xây",
 "gia": 16712708319
 },
+"VN48-47": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "239.0",
+"dtxd": "399.2",
+"tcbg": "Giãn xây"
+},
+"VN48-470": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "298.3",
+"tcbg": "Giãn xây"
+},
 "VN48-472": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "VN48",
+"dtxd": "296.2",
 "tcbg": "Giãn xây",
 "gia": 13870529959
 },
 "VN48-484": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "150.0",
 "dt": "Giãn xây",
+"dtxd": "280.6",
 "tcbg": "280.6",
-"gia": 19998818780
+"gia": 19998818780,
+"offers": [
+{
+"src": "THP",
+"gia": 19998818780,
+"tcbg": "280.6"
+},
+{
+"src": "Việt Á Land",
+"gia": 19999000000,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN48-490": {
 "src": [
@@ -7659,6 +10104,36 @@
 "dt": "VN48",
 "tcbg": "Giãn xây",
 "gia": 15122049365
+},
+"VN48-494": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "290.9",
+"tcbg": "Giãn xây",
+"gia": 15541651023
+},
+"VN48-500": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.7",
+"tcbg": "Giãn xây",
+"gia": 15549332822
+},
+"VN48-504": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "280.6",
+"tcbg": "Giãn xây",
+"gia": 19999000000
 },
 "VN48-510": {
 "src": [
@@ -7670,11 +10145,14 @@
 },
 "VN48-512": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "VN48-512",
-"dt": "Vịnh Ngọc",
-"tcbg": "LK"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.6",
+"tcbg": "Giãn xây",
+"gia": 15548372671
 },
 "VN48-514": {
 "src": [
@@ -7683,14 +10161,48 @@
 "dt": "LK",
 "tcbg": "100.0"
 },
+"VN48-520": {
+"src": [
+"Việt Á Land"
+],
+"loai": "Liền kề",
+"dt": "100.0",
+"dtxd": "291.6",
+"tcbg": "Giãn xây",
+"gia": 15548372671
+},
 "VN48-526": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "VN48",
+"dtxd": "279.9",
 "tcbg": "Giãn xây",
-"gia": 18717561172
+"gia": 18717561172,
+"offers": [
+{
+"src": "THP",
+"gia": 18717561172,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 19992000000,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN48-53": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "253.1",
+"dtxd": "373.8",
+"tcbg": "Giãn xây",
+"gia": 28059341385
 },
 "VN48-544": {
 "src": [
@@ -7702,20 +10214,47 @@
 },
 "VN48-546": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "VN48-546",
-"dt": "Vịnh Ngọc",
-"tcbg": "LK"
+"loai": "LK view biển",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 15590622328
+},
+"VN48-548": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "284.0",
+"tcbg": "Giãn xây",
+"gia": 20354000000
 },
 "VN48-550": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "VN48",
+"dtxd": "284.0",
 "tcbg": "Giãn xây",
-"gia": 18499587688
+"gia": 18499587688,
+"offers": [
+{
+"src": "THP",
+"gia": 18499587688,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 20353636522,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN48-556": {
 "src": [
@@ -7728,10 +10267,13 @@
 },
 "VN48-558": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "Giãn xây",
-"dt": "VN48-558"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây"
 },
 "VN48-560": {
 "src": [
@@ -7742,19 +10284,114 @@
 },
 "VN48-562": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "VN48-562",
-"dt": "Vịnh Ngọc",
-"tcbg": "LK"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "296.0",
+"tcbg": "Giãn xây",
+"gia": 15807645623
+},
+"VN48-57": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "234.4",
+"dtxd": "399.2",
+"tcbg": "Giãn xây",
+"gia": 24724023430
+},
+"VN48-570": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "284.0",
+"tcbg": "Giãn xây",
+"gia": 20514875142
+},
+"VN48-572": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "289.9",
+"tcbg": "Giãn xây"
+},
+"VN48-576": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "308.5",
+"tcbg": "Giãn xây",
+"gia": 16036184752
 },
 "VN48-578": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "VN48-578",
-"dt": "Vịnh Ngọc",
-"tcbg": "LK"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "302.0",
+"tcbg": "Giãn xây",
+"gia": 16082282083
+},
+"VN48-58": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "150.2",
+"dtxd": "303.1",
+"tcbg": "Giãn xây",
+"gia": 20462158067
+},
+"VN48-584": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "142.0",
+"dtxd": "447.5",
+"tcbg": "Giãn xây",
+"gia": 25546568997
+},
+"VN48-59": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "310.9",
+"dtxd": "484.7",
+"tcbg": "Giãn xây",
+"gia": 37861385761
+},
+"VN48-61": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "295.9",
+"dtxd": "532.4",
+"tcbg": "Giãn xây",
+"gia": 38682425673
+},
+"VN48-63": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "297.0",
+"dtxd": "532.4",
+"tcbg": "Giãn xây",
+"gia": 37106206909
 },
 "VN48-64": {
 "src": [
@@ -7774,23 +10411,79 @@
 "tcbg": "Giãn xây",
 "gia": 22971540729
 },
-"VN48-68": {
+"VN48-66": {
 "src": [
-"THP"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
+"dtxd": "316.3",
 "tcbg": "Giãn xây",
-"gia": 16550989433
+"gia": 15402063284
+},
+"VN48-68": {
+"src": [
+"THP",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "322.5",
+"tcbg": "Giãn xây",
+"gia": 15461597033,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 15461597033,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 16550989433,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN48-70": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "322.5",
+"tcbg": "Giãn xây"
+},
+"VN48-71": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "254.1",
+"dtxd": "400.0",
+"tcbg": "Giãn xây"
 },
 "VN48-73": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "VN48",
+"dtxd": "390.8",
 "tcbg": "Giãn xây",
-"gia": 24836517437
+"gia": 24836517437,
+"offers": [
+{
+"src": "THP",
+"gia": 24836517437,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 27038861680,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN48-74": {
 "src": [
@@ -7798,6 +10491,26 @@
 ],
 "loai": "Giãn xây",
 "dt": "VN48-74"
+},
+"VN48-75": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "235.7",
+"dtxd": "390.8",
+"tcbg": "Giãn xây",
+"gia": 27784253342
+},
+"VN48-79": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "484.7",
+"tcbg": "Giãn xây",
+"gia": 41347499415
 },
 "VN48-82": {
 "src": [
@@ -7808,6 +10521,16 @@
 "tcbg": "Giãn xây",
 "gia": 14397939084
 },
+"VN48-83": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "484.7",
+"tcbg": "Giãn xây",
+"gia": 39499564801
+},
 "VN48-85": {
 "src": [
 "THP"
@@ -7816,12 +10539,26 @@
 "dt": "VN48-85",
 "gia": 2465890047
 },
+"VN48-87": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "243.0",
+"dtxd": "399.2",
+"tcbg": "Giãn xây",
+"gia": 28609546097
+},
 "VN48-91": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "ĐL",
-"tcbg": "428.5"
+"loai": "ĐL",
+"dt": "428.5",
+"dtxd": "571.0",
+"tcbg": "Giãn xây",
+"gia": 55194644878
 },
 "VN48-92": {
 "src": [
@@ -7830,12 +10567,65 @@
 "loai": "Giãn xây",
 "dt": "VN48-92"
 },
+"VN48-93": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "480.8",
+"tcbg": "Giãn xây",
+"gia": 32741478979
+},
+"VN48-97": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "480.8",
+"tcbg": "Giãn xây",
+"gia": 43818161135
+},
+"VN48-99": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.5",
+"dtxd": "480.8",
+"tcbg": "Giãn xây",
+"gia": 43818161135
+},
+"VN54-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "456.0",
+"dtxd": "653.8",
+"tcbg": "Giãn xây",
+"gia": 63439807284
+},
+"VN54-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.3",
+"dtxd": "448.8",
+"tcbg": "Giãn xây",
+"gia": 38175638711
+},
 "VN54-03": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "SL",
-"tcbg": "270.0"
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "448.8",
+"tcbg": "Giãn xây"
 },
 "VN54-04": {
 "src": [
@@ -7853,6 +10643,15 @@
 "tcbg": "Giãn xây",
 "gia": 3088921245
 },
+"VN54-18": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL Vịnh",
+"dt": "474.1",
+"dtxd": "616.8",
+"tcbg": "Giãn xây"
+},
 "VN55-01": {
 "src": [
 "THP"
@@ -7860,6 +10659,45 @@
 "loai": "Giãn xây",
 "dt": "VN55-01",
 "gia": 2961096943
+},
+"VN55-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "274.2",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 33978529369
+},
+"VN55-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 33579501667
+},
+"VN55-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "273.6",
+"dtxd": "429.8",
+"tcbg": "Giãn xây",
+"gia": 33780762918
+},
+"VN55-08": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "273.6",
+"dtxd": "429.8",
+"tcbg": "Giãn xây"
 },
 "VN55-15": {
 "src": [
@@ -7869,6 +10707,104 @@
 "dt": "VN55-15",
 "gia": 4405259066
 },
+"VN55-23": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "234.0",
+"dtxd": "379.0",
+"tcbg": "Giãn xây",
+"gia": 29430863830
+},
+"VN56-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "448.0",
+"tcbg": "Giãn xây",
+"gia": 32917458176
+},
+"VN56-08": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "460.1",
+"tcbg": "Giãn xây"
+},
+"VN56-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "279.7",
+"dtxd": "464.3",
+"tcbg": "Giãn xây",
+"gia": 34514534970
+},
+"VN56-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "273.2",
+"dtxd": "464.3",
+"tcbg": "Giãn xây"
+},
+"VN57-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.5",
+"dtxd": "432.0",
+"tcbg": "Giãn xây",
+"gia": 32819000000
+},
+"VN57-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 33089421887
+},
+"VN57-08": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "273.0",
+"dtxd": "444.4",
+"tcbg": "Giãn xây",
+"gia": 33604268705
+},
+"VN57-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "444.4",
+"tcbg": "Giãn xây",
+"gia": 33281443077
+},
+"VN57-10": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "255.2",
+"dtxd": "404.5",
+"tcbg": "Giãn xây",
+"gia": 31075370135
+},
 "VN57-28": {
 "src": [
 "THP"
@@ -7876,6 +10812,54 @@
 "loai": "Giãn xây",
 "dt": "VN57-28",
 "gia": 2920799046
+},
+"VN58-04": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "269.0",
+"dtxd": "469.8",
+"tcbg": "Giãn xây",
+"gia": 32590085890
+},
+"VN58-10": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "269.0",
+"dtxd": "469.8",
+"tcbg": "Giãn xây",
+"gia": 32922263706
+},
+"VN58-12": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL vịnh",
+"dt": "269.0",
+"dtxd": "469.8",
+"tcbg": "Giãn xây",
+"gia": 32922263706
+},
+"VN58-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "244.3",
+"dtxd": "320.3",
+"tcbg": "Giãn xây"
+},
+"VN58-22": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "368.1",
+"dtxd": "443.6",
+"tcbg": "Giãn xây"
 },
 "VN59-09": {
 "src": [
@@ -7900,6 +10884,72 @@
 "tcbg": "Giãn xây",
 "gia": 28981803262
 },
+"VN59-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "105.0",
+"dtxd": "365.6",
+"tcbg": "Giãn xây"
+},
+"VN59-113": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "278.8",
+"dtxd": "419.1",
+"tcbg": "Giãn xây",
+"gia": 35413493564
+},
+"VN59-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "105.0",
+"dtxd": "365.6",
+"tcbg": "Giãn xây"
+},
+"VN59-146": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "272.2",
+"dtxd": "474.8",
+"tcbg": "Giãn xây"
+},
+"VN59-148": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.2",
+"dtxd": "474.8",
+"tcbg": "Giãn xây"
+},
+"VN59-15": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "157.5",
+"dtxd": "351.2",
+"tcbg": "Giãn xây",
+"gia": 22376000000
+},
+"VN59-150": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "272.5",
+"dtxd": "443.3",
+"tcbg": "Giãn xây",
+"gia": 34140649288
+},
 "VN59-157": {
 "src": [
 "THP"
@@ -7909,6 +10959,16 @@
 "tcbg": "648.7",
 "gia": 5449080000
 },
+"VN59-16": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "157.5",
+"dtxd": "351.2",
+"tcbg": "Giãn xây",
+"gia": 22064024683
+},
 "VN59-169": {
 "src": [
 "THP"
@@ -7917,6 +10977,16 @@
 "dt": "SL",
 "tcbg": "439.6",
 "gia": 3692640000
+},
+"VN59-178": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "271.5",
+"dtxd": "474.8",
+"tcbg": "Giãn xây",
+"gia": 34562760975
 },
 "VN59-183": {
 "src": [
@@ -7936,6 +11006,16 @@
 "tcbg": "459.2",
 "gia": 3857280000
 },
+"VN59-204": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "291.0",
+"dtxd": "491.6",
+"tcbg": "Giãn xây",
+"gia": 41001993182
+},
 "VN59-206": {
 "src": [
 "THP"
@@ -7945,6 +11025,16 @@
 "tcbg": "Giãn xây",
 "gia": 44573500503
 },
+"VN59-208": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "291.0",
+"dtxd": "491.6",
+"tcbg": "Giãn xây",
+"gia": 41504676624
+},
 "VN59-214": {
 "src": [
 "THP"
@@ -7953,6 +11043,35 @@
 "dt": "VN59",
 "tcbg": "Giãn xây",
 "gia": 42435744933
+},
+"VN59-216": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "291.0",
+"dtxd": "461.2",
+"tcbg": "Giãn xây"
+},
+"VN59-218": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "291.0",
+"dtxd": "461.2",
+"tcbg": "Giãn xây",
+"gia": 39453378934
+},
+"VN59-220": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "460.7",
+"dtxd": "719.1",
+"tcbg": "Giãn xây",
+"gia": 68920511755
 },
 "VN59-226": {
 "src": [
@@ -7969,6 +11088,26 @@
 "dt": "SL",
 "tcbg": "282.4"
 },
+"VN59-27": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "105.0",
+"dtxd": "368.8",
+"tcbg": "Giãn xây",
+"gia": 16990110651
+},
+"VN59-29": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "157.6",
+"dtxd": "342.0",
+"tcbg": "Giãn xây",
+"gia": 22301000000
+},
 "VN59-31": {
 "src": [
 "THP"
@@ -7976,6 +11115,54 @@
 "loai": "Giãn xây",
 "dt": "VN59-31",
 "gia": 5669250782
+},
+"VN59-35": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.3",
+"dtxd": "501.3",
+"tcbg": "Giãn xây",
+"gia": 33063140150
+},
+"VN59-36": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "590.5",
+"dtxd": "780.6",
+"tcbg": "Giãn xây",
+"gia": 75460719711
+},
+"VN59-39": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.2",
+"dtxd": "501.3",
+"tcbg": "Giãn xây"
+},
+"VN59-40": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "286.3",
+"dtxd": "479.3",
+"tcbg": "Giãn xây"
+},
+"VN59-42": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "278.0",
+"dtxd": "479.5",
+"tcbg": "Giãn xây",
+"gia": 52809313304
 },
 "VN59-57": {
 "src": [
@@ -8009,6 +11196,16 @@
 "dt": "VN59-64",
 "gia": 2714201179
 },
+"VN59-69": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTSL",
+"dt": "278.8",
+"dtxd": "400.3",
+"tcbg": "Giãn xây",
+"gia": 32038032637
+},
 "VN59-74": {
 "src": [
 "THP"
@@ -8018,12 +11215,26 @@
 },
 "VN59-79": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "VN59",
+"dtxd": "400.3",
 "tcbg": "Giãn xây",
-"gia": 29423375892
+"gia": 29423375892,
+"offers": [
+{
+"src": "THP",
+"gia": 29423375892,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 32027906864,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN59-82": {
 "src": [
@@ -8034,14 +11245,115 @@
 "tcbg": "464.3",
 "gia": 3900120000
 },
+"VN59-87": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "278.7",
+"dtxd": "424.7",
+"tcbg": "Giãn xây",
+"gia": 36337800660
+},
+"VN59-90": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.1",
+"dtxd": "464.3",
+"tcbg": "Giãn xây",
+"gia": 33152000000
+},
+"VN59-92": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.9",
+"dtxd": "474.8",
+"tcbg": "Giãn xây",
+"gia": 33337000000
+},
+"VN60-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "284.7",
+"dtxd": "501.3",
+"tcbg": "Giãn xây",
+"gia": 31891000000
+},
+"VN60-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "279.8",
+"dtxd": "501.3",
+"tcbg": "Giãn xây"
+},
+"VN60-05": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "274.8",
+"dtxd": "353.9",
+"tcbg": "Giãn xây"
+},
 "VN60-09": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
+],
+"loai": "Đơn lập",
+"dt": "364.2",
+"dtxd": "447.9",
+"tcbg": "Giãn xây",
+"gia": 41844732056,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 41844732056,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 45056016932,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN60-11": {
+"src": [
+"Việt Á Land"
 ],
 "loai": "ĐL",
-"dt": "364.2",
+"dt": "450.6",
+"dtxd": "519.3",
+"tcbg": "Giãn xây"
+},
+"VN60-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "355.0",
+"dtxd": "489.4",
 "tcbg": "Giãn xây",
-"gia": 45056016932
+"gia": 41881975576
+},
+"VN61-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "297.0",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 32764992697
 },
 "VN61-03": {
 "src": [
@@ -8054,12 +11366,26 @@
 },
 "VN61-06": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "ĐL",
 "dt": "VN61",
+"dtxd": "642.9",
 "tcbg": "Giãn xây",
-"gia": 77255279210
+"gia": 77255279210,
+"offers": [
+{
+"src": "THP",
+"gia": 77255279210,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Việt Á Land",
+"gia": 84954903963,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN61-07": {
 "src": [
@@ -8079,14 +11405,136 @@
 "tcbg": "Giãn xây",
 "gia": 80782384462
 },
+"VN61-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "445.2",
+"dtxd": "559.8",
+"tcbg": "Giãn xây",
+"gia": 48577494805
+},
 "VN61-10": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "ĐL",
 "dt": "362.9",
+"dtxd": "584.6",
 "tcbg": "Giãn xây",
-"gia": 43962917549
+"gia": 40829241788,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 40829241788,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 43962917549,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN62-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "361.2",
+"dtxd": "510.4",
+"tcbg": "Giãn xây",
+"gia": 40263765364
+},
+"VN62-06": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "473.0",
+"dtxd": "677.9",
+"tcbg": "Giãn xây",
+"gia": 78584126362
+},
+"VN62-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "295.1",
+"dtxd": "507.1",
+"tcbg": "Giãn xây",
+"gia": 32563204448
+},
+"VN62-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "313.5",
+"dtxd": "518.3",
+"tcbg": "Giãn xây",
+"gia": 34796436472
+},
+"VN62-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "313.5",
+"dtxd": "518.3",
+"tcbg": "Giãn xây",
+"gia": 33799044814
+},
+"VN62-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "416.4",
+"dtxd": "575.4",
+"tcbg": "Giãn xây",
+"gia": 50379814065
+},
+"VN63-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "453.8",
+"tcbg": "Giãn xây",
+"gia": 29808000000
+},
+"VN63-17": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "269.2",
+"dtxd": "453.8",
+"tcbg": "Giãn xây"
+},
+"VN63-18": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "267.3",
+"dtxd": "453.8",
+"tcbg": "Giãn xây",
+"gia": 29492000000
+},
+"VN64-16": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "433.9",
+"tcbg": "Giãn xây"
 },
 "VN64-20": {
 "src": [
@@ -8102,6 +11550,95 @@
 "vay": 30025000000
 }
 },
+"VN65-18": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "453.8",
+"tcbg": "Giãn xây",
+"gia": 29807762912
+},
+"VN65-20": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "460.1",
+"tcbg": "Giãn xây",
+"gia": 29839000000
+},
+"VN66-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "297.0",
+"dtxd": "480.3",
+"tcbg": "Giãn xây",
+"gia": 33371294720
+},
+"VN66-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "297.0",
+"dtxd": "480.3",
+"tcbg": "Giãn xây",
+"gia": 32863066461
+},
+"VN66-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "324.7",
+"dtxd": "480.3",
+"tcbg": "Giãn xây",
+"gia": 36613234382
+},
+"VN66-15": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "324.7",
+"dtxd": "482.3",
+"tcbg": "Giãn xây"
+},
+"VN66-19": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "324.7",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 38383601091
+},
+"VN66-23": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "324.7",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 38383601091
+},
+"VN66-33": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "297.2",
+"dtxd": "474.8",
+"tcbg": "Giãn xây",
+"gia": 36993147856
+},
 "VN66-45": {
 "src": [
 "THP"
@@ -8110,6 +11647,66 @@
 "dt": "VN66",
 "tcbg": "Giãn xây",
 "gia": 38411687324
+},
+"VN66-47": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "298.5",
+"dtxd": "474.8",
+"tcbg": "Giãn xây",
+"gia": 33975242197
+},
+"VN66-49": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "297.4",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 32914976366
+},
+"VN66-65": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "343.7",
+"dtxd": "484.3",
+"tcbg": "Giãn xây",
+"gia": 36467895589
+},
+"VN66-79": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "424.7",
+"dtxd": "557.0",
+"tcbg": "Giãn xây",
+"gia": 44668175416
+},
+"VN66-81": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "362.6",
+"dtxd": "557.0",
+"tcbg": "Giãn xây",
+"gia": 39531944880
+},
+"VN67-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "400.8",
+"dtxd": "577.7",
+"tcbg": "Giãn xây",
+"gia": 50357651059
 },
 "VN67-02": {
 "src": [
@@ -8120,21 +11717,97 @@
 "tcbg": "Giãn xây",
 "gia": 22622628516
 },
+"VN67-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "233.0",
+"dtxd": "394.0",
+"tcbg": "Giãn xây",
+"gia": 24912837686
+},
+"VN67-20": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "453.0",
+"tcbg": "Giãn xây",
+"gia": 33115819496
+},
 "VN67-23": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "VN67-23",
-"tcbg": "270.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 2896200904,
+"offers": [
+{
+"src": "THP",
 "gia": 2896200904
+},
+{
+"src": "Việt Á Land",
+"gia": 32632861223,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN67-26": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "SL",
-"tcbg": "270.0"
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "444.4",
+"tcbg": "Giãn xây",
+"gia": 30739000000
+},
+"VN67-27": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "444.4",
+"tcbg": "Giãn xây"
+},
+"VN67-28": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "444.4",
+"tcbg": "Giãn xây",
+"gia": 30833302576
+},
+"VN67-29": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "444.4",
+"tcbg": "Giãn xây",
+"gia": 30873414266
+},
+"VN67-30": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "444.4",
+"tcbg": "Giãn xây",
+"gia": 30873000000
 },
 "VN67-31": {
 "src": [
@@ -8144,6 +11817,15 @@
 "dt": "VN67-31",
 "gia": 2703120729
 },
+"VN67-34": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "330.2",
+"dtxd": "550.1",
+"tcbg": "Giãn xây"
+},
 "VN67-38": {
 "src": [
 "THP"
@@ -8151,6 +11833,26 @@
 "loai": "Giãn xây",
 "dt": "VN67-38",
 "gia": 4314577502
+},
+"VN67-44": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "452.9",
+"dtxd": "637.3",
+"tcbg": "Giãn xây",
+"gia": 53198290734
+},
+"VN67-55": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL áp góc",
+"dt": "189.0",
+"dtxd": "315.2",
+"tcbg": "Giãn xây",
+"gia": 21165452421
 },
 "VN68-02": {
 "src": [
@@ -8163,6 +11865,26 @@
 "src": [
 "Đất Việt"
 ]
+},
+"VN68-25": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "453.8",
+"tcbg": "Giãn xây",
+"gia": 32579916509
+},
+"VN68-28": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "453.8",
+"tcbg": "Giãn xây",
+"gia": 32580000000
 },
 "VN69-03": {
 "src": [
@@ -8179,6 +11901,24 @@
 "loai": "Giãn xây",
 "dt": "VN69-04",
 "gia": 2415270249
+},
+"VN69-10": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "301.8",
+"dtxd": "497.9",
+"tcbg": "Giãn xây"
+},
+"VN69-117": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "296.6",
+"dtxd": "429.8",
+"tcbg": "Giãn xây"
 },
 "VN69-119": {
 "src": [
@@ -8219,6 +11959,85 @@
 "loai": "Giãn xây",
 "dt": "VN69-32",
 "gia": 3091247057
+},
+"VN69-33": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "307.8",
+"dtxd": "503.3",
+"tcbg": "Giãn xây",
+"gia": 42165020825
+},
+"VN69-34": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "307.8",
+"dtxd": "503.3",
+"tcbg": "Giãn xây",
+"gia": 42165020825
+},
+"VN69-40": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "307.8",
+"dtxd": "503.3",
+"tcbg": "Giãn xây"
+},
+"VN69-41": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL vinh",
+"dt": "307.8",
+"dtxd": "501.3",
+"tcbg": "Giãn xây",
+"gia": 42145924665
+},
+"VN69-43": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "307.8",
+"dtxd": "501.3",
+"tcbg": "Giãn xây",
+"gia": 35935190239
+},
+"VN69-44": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "307.8",
+"dtxd": "501.3",
+"tcbg": "Giãn xây",
+"gia": 35671835343
+},
+"VN69-45": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "307.8",
+"dtxd": "501.3",
+"tcbg": "Giãn xây",
+"gia": 35671835343
+},
+"VN69-46": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "294.9",
+"dtxd": "501.3",
+"tcbg": "Giãn xây",
+"gia": 34628978227
 },
 "VN69-71": {
 "src": [
@@ -8286,6 +12105,16 @@
 "tcbg": "Giãn xây",
 "gia": 32881974196
 },
+"VN70-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "450.4",
+"dtxd": "603.4",
+"tcbg": "Giãn xây",
+"gia": 58397729996
+},
 "VN70-10": {
 "src": [
 "THP"
@@ -8295,22 +12124,88 @@
 "tcbg": "Giãn xây",
 "gia": 46733855112
 },
+"VN70-22": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "308.5",
+"dtxd": "522.6",
+"tcbg": "Giãn xây",
+"gia": 37000536337
+},
 "VN70-29": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "VN70-29",
-"tcbg": "399.2",
+"dtxd": "399.2",
+"tcbg": "Giãn xây",
+"gia": 2798068204,
+"offers": [
+{
+"src": "THP",
 "gia": 2798068204
+},
+{
+"src": "Việt Á Land",
+"gia": 32400864483,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN70-33": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "VN70-33",
+"dtxd": "399.2",
+"tcbg": "Giãn xây",
+"gia": 2777575770,
+"offers": [
+{
+"src": "THP",
 "gia": 2777575770
+},
+{
+"src": "Việt Á Land",
+"gia": 32174471877,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN71-05": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "453.8",
+"tcbg": "Giãn xây"
+},
+"VN71-06": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL vịnh",
+"dt": "270.0",
+"dtxd": "453.8",
+"tcbg": "Giãn xây",
+"gia": 30731814181
+},
+"VN71-23": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "234.0",
+"dtxd": "399.0",
+"tcbg": "Giãn xây",
+"gia": 28492323059
 },
 "VN71-24": {
 "src": [
@@ -8325,7 +12220,8 @@
 "Mayhomes",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "234.0",
@@ -8335,6 +12231,11 @@
 "gia": 29972000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Việt Á Land",
+"gia": 28190563079,
+"tcbg": "Giãn xây"
+},
 {
 "src": "Tân Thời Đại",
 "gia": 29439000000,
@@ -8370,6 +12271,24 @@
 "dt": "SL",
 "tcbg": "482.3",
 "gia": 4051320000
+},
+"VN72-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.8",
+"dtxd": "482.3",
+"tcbg": "Giãn xây"
+},
+"VN72-05": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "438.2",
+"tcbg": "Giãn xây"
 },
 "VN73-01": {
 "src": [
@@ -8446,12 +12365,36 @@
 "dt": "495.2",
 "tcbg": "Giãn xây"
 },
+"VN75-01": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "463.8",
+"dtxd": "747.2",
+"tcbg": "Giãn xây",
+"gia": 60594316178
+},
+"VN75-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "300.0",
+"dtxd": "489.8",
+"tcbg": "Giãn xây",
+"gia": 34074256053
+},
 "VN75-03": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "SL",
-"tcbg": "270.0"
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "432.0",
+"tcbg": "Giãn xây",
+"gia": 32447766825
 },
 "VN75-04": {
 "src": [
@@ -8460,12 +12403,151 @@
 "dt": "SL",
 "tcbg": "270.0"
 },
+"VN75-05": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "432.0",
+"tcbg": "Giãn xây",
+"gia": 32447766812
+},
+"VN75-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 32901820618
+},
+"VN75-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 32668617387
+},
+"VN75-12": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 32668617387
+},
 "VN75-13": {
 "src": [
 "THP"
 ],
 "dt": "ĐL",
 "tcbg": "698.5"
+},
+"VN75-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "685.6",
+"dtxd": "929.6",
+"tcbg": "Giãn xây",
+"gia": 100650619347
+},
+"VN75-15": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "758.7",
+"dtxd": "998.0",
+"tcbg": "Giãn xây",
+"gia": 108145128187
+},
+"VN75-19": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "712.8",
+"dtxd": "924.7",
+"tcbg": "Giãn xây",
+"gia": 88515398301
+},
+"VN75-25": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "309.8",
+"dtxd": "501.6",
+"tcbg": "Giãn xây",
+"gia": 42623118212
+},
+"VN75-27": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "309.8",
+"dtxd": "501.6",
+"tcbg": "Giãn xây",
+"gia": 36752494017
+},
+"VN75-33": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "309.8",
+"dtxd": "516.8",
+"tcbg": "Giãn xây",
+"gia": 36898447456
+},
+"VN75-34": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "455.7",
+"dtxd": "689.4",
+"tcbg": "Giãn xây",
+"gia": 60129715537
+},
+"VN76-08": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "410.9",
+"tcbg": "Giãn xây"
+},
+"VN76-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "419.1",
+"tcbg": "Giãn xây",
+"gia": 32250000000
+},
+"VN76-22": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "281.1",
+"dtxd": "419.1",
+"tcbg": "Giãn xây",
+"gia": 32930768899
 },
 "VN76-26": {
 "src": [
@@ -8486,11 +12568,43 @@
 },
 "VN76-30": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "VN76-30",
+"dtxd": "424.7",
+"tcbg": "Giãn xây",
+"gia": 3039036390,
+"offers": [
+{
+"src": "THP",
 "gia": 3039036390
+},
+{
+"src": "Việt Á Land",
+"gia": 35162836726,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN76-32": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "282.6",
+"dtxd": "424.7",
+"tcbg": "Giãn xây"
+},
+"VN76-34": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "282.6",
+"dtxd": "434.6",
+"tcbg": "Giãn xây"
 },
 "VN77-01": {
 "src": [
@@ -8517,6 +12631,44 @@
 "tcbg": "455.0",
 "gia": 3822000000
 },
+"VN77-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "280.2",
+"dtxd": "444.4",
+"tcbg": "Giãn xây"
+},
+"VN77-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "248.8",
+"dtxd": "383.5",
+"tcbg": "Giãn xây"
+},
+"VN77-18": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "461.2",
+"dtxd": "559.7",
+"tcbg": "Giãn xây",
+"gia": 52519250094
+},
+"VN77-35": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "241.6",
+"dtxd": "323.8",
+"tcbg": "Giãn xây",
+"gia": 26180000000
+},
 "VN77-59": {
 "src": [
 "THP"
@@ -8541,6 +12693,75 @@
 "loai": "Giãn xây",
 "dt": "VN78-12",
 "gia": 2002084908
+},
+"VN78-23": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "471.4",
+"dtxd": "612.1",
+"tcbg": "Giãn xây",
+"gia": 53250759913
+},
+"VN78-34": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "284.1",
+"dtxd": "461.2",
+"tcbg": "Giãn xây"
+},
+"VN78-39": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "284.1",
+"dtxd": "453.0",
+"tcbg": "Giãn xây",
+"gia": 31618000000
+},
+"VN78-40": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "284.1",
+"dtxd": "453.0",
+"tcbg": "Giãn xây",
+"gia": 31861000000
+},
+"VN79-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "464.3",
+"dtxd": "645.9",
+"tcbg": "Giãn xây",
+"gia": 59248666452
+},
+"VN79-06": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "397.7",
+"dtxd": "552.5",
+"tcbg": "Giãn xây",
+"gia": 46303000000
+},
+"VN79-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "341.0",
+"dtxd": "552.5",
+"tcbg": "Giãn xây",
+"gia": 41635637274
 },
 "VN79-16": {
 "src": [
@@ -8592,23 +12813,138 @@
 }
 ]
 },
+"VN80-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "265.6",
+"dtxd": "401.3",
+"tcbg": "Giãn xây"
+},
 "VN80-07": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "269.9",
 "dt": "SL",
+"dtxd": "401.3",
 "tcbg": "401.3",
-"gia": 3370920000
+"gia": 3370920000,
+"offers": [
+{
+"src": "THP",
+"gia": 3370920000,
+"tcbg": "401.3"
+},
+{
+"src": "Việt Á Land",
+"gia": 33308000000,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN80-11": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "267.6",
+"dtxd": "390.8",
+"tcbg": "Giãn xây"
+},
+"VN80-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "266.4",
+"dtxd": "390.8",
+"tcbg": "Giãn xây",
+"gia": 30008000000
+},
+"VN80-15": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "265.3",
+"dtxd": "396.3",
+"tcbg": "Giãn xây",
+"gia": 30633000000
+},
+"VN81-22": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "309.4",
+"dtxd": "495.8",
+"tcbg": "Giãn xây",
+"gia": 34192000000
+},
+"VN81-29": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "273.2",
+"dtxd": "448.8",
+"tcbg": "Giãn xây",
+"gia": 29594819615
 },
 "VN81-31": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "288.4",
+"dtxd": "480.3",
 "tcbg": "Giãn xây",
-"gia": 31616792117
+"gia": 31034000000,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 31034000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 31616792117,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN81-32": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "283.3",
+"dtxd": "480.3",
+"tcbg": "Giãn xây",
+"gia": 30775000000
+},
+"VN81-34": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "365.3",
+"dtxd": "480.3",
+"tcbg": "Giãn xây",
+"gia": 43026694161
+},
+"VN81-53": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "381.1",
+"dtxd": "478.3",
+"tcbg": "Giãn xây"
 },
 "VN81-54": {
 "src": [
@@ -8620,10 +12956,151 @@
 },
 "VN82-10": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "SL",
-"tcbg": "272.0"
+"loai": "SL",
+"dt": "272.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 36402207281
+},
+"VN82-12": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "273.1",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 36531753439
+},
+"VN82-16": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "636.7",
+"dtxd": "820.7",
+"tcbg": "Giãn xây"
+},
+"VN82-18": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "557.8",
+"dtxd": "795.2",
+"tcbg": "Giãn xây",
+"gia": 78145107214
+},
+"VN83-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "281.3",
+"dtxd": "453.0",
+"tcbg": "Giãn xây",
+"gia": 30626000000
+},
+"VN83-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "281.3",
+"dtxd": "453.0",
+"tcbg": "Giãn xây",
+"gia": 30867000000
+},
+"VN83-10": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "281.3",
+"dtxd": "453.0",
+"tcbg": "Giãn xây",
+"gia": 30626000000
+},
+"VN84-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "286.6",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 30327000000
+},
+"VN84-14": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "286.6",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 31156000000
+},
+"VN84-15": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "286.6",
+"dtxd": "482.3",
+"tcbg": "Giãn xây"
+},
+"VN84-21": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "442.8",
+"dtxd": "560.3",
+"tcbg": "Giãn xây",
+"gia": 55376719226
+},
+"VN85-16": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "644.5",
+"dtxd": "829.5",
+"tcbg": "Giãn xây",
+"gia": 73982454277
+},
+"VN86-05": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "185.0",
+"dtxd": "303.0",
+"tcbg": "Giãn xây",
+"gia": 20655301125
+},
+"VN86-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "183.4",
+"dtxd": "303.0",
+"tcbg": "Giãn xây"
+},
+"VN86-18": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL vịnh",
+"dt": "270.4",
+"dtxd": "404.5",
+"tcbg": "Giãn xây",
+"gia": 31921491809
 },
 "VN86-24": {
 "src": [
@@ -8632,6 +13109,55 @@
 "loai": "Giãn xây",
 "dt": "VN86-24",
 "gia": 2810899110
+},
+"VN86-26": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "404.5",
+"tcbg": "Giãn xây"
+},
+"VN86-31": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "294.2",
+"dtxd": "491.6",
+"tcbg": "Giãn xây",
+"gia": 36572963321
+},
+"VN86-37": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "294.2",
+"dtxd": "461.2",
+"tcbg": "Giãn xây",
+"gia": 36281056599
+},
+"VN86-39": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "294.2",
+"dtxd": "461.2",
+"tcbg": "Giãn xây",
+"gia": 36281056599
+},
+"VN86-45": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "357.9",
+"dtxd": "586.0",
+"tcbg": "Giãn xây",
+"gia": 41284858054
 },
 "VN86-49": {
 "src": [
@@ -8676,10 +13202,50 @@
 "dt": "VN87-19",
 "gia": 3749232299
 },
+"VN89-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "448.0",
+"tcbg": "Giãn xây",
+"gia": 30823000000
+},
 "VN89-04": {
 "src": [
 "Đất Việt"
 ]
+},
+"VN89-06": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "448.0",
+"tcbg": "Giãn xây",
+"gia": 31138670072
+},
+"VN89-13": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "460.7",
+"dtxd": "613.5",
+"tcbg": "Giãn xây",
+"gia": 61938604735
+},
+"VN89-16": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "389.8",
+"dtxd": "478.3",
+"tcbg": "Giãn xây",
+"gia": 44178779871
 },
 "VN89-28": {
 "src": [
@@ -8840,21 +13406,76 @@
 },
 "VN91-68": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "VN91-68",
+"dtxd": "419.3",
 "tcbg": "Giãn xây",
+"gia": 2768870220,
+"offers": [
+{
+"src": "THP",
 "gia": 2768870220
+},
+{
+"src": "Việt Á Land",
+"gia": 32140754659,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN91-69": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "VN91-69",
+"dtxd": "390.8",
 "tcbg": "Giãn xây",
+"gia": 2722979613,
+"offers": [
+{
+"src": "THP",
 "gia": 2722979613
+},
+{
+"src": "Việt Á Land",
+"gia": 31633772721,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN91-70": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL vịnh CV",
+"dt": "275.7",
+"dtxd": "390.8",
+"tcbg": "Giãn xây",
+"gia": 34316478543
+},
+"VN91-72": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "275.7",
+"dtxd": "390.8",
+"tcbg": "Giãn xây",
+"gia": 34316478543
+},
+"VN91-75": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "390.8",
+"tcbg": "Giãn xây"
 },
 "VN91-89": {
 "src": [
@@ -8870,6 +13491,76 @@
 "Đất Việt"
 ]
 },
+"VN92-05": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.1",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 31706000000
+},
+"VN92-06": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.4",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 31967460052
+},
+"VN92-08": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.1",
+"dtxd": "482.3",
+"tcbg": "Giãn xây",
+"gia": 30200800251
+},
+"VN92-17": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "349.8",
+"dtxd": "557.0",
+"tcbg": "Giãn xây",
+"gia": 42513531191
+},
+"VN92-20": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "349.8",
+"dtxd": "557.0",
+"tcbg": "Giãn xây",
+"gia": 40717791744
+},
+"VN92-23": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "273.9",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 31125000000
+},
+"VN92-24": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "272.0",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 30939000000
+},
 "VN92-25": {
 "src": [
 "THP"
@@ -8880,11 +13571,35 @@
 },
 "VN92-26": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "Giãn xây",
 "dt": "VN92-26",
+"dtxd": "455.0",
+"tcbg": "Giãn xây",
+"gia": 2646942462,
+"offers": [
+{
+"src": "THP",
 "gia": 2646942462
+},
+{
+"src": "Việt Á Land",
+"gia": 30762795393,
+"tcbg": "Giãn xây"
+}
+]
+},
+"VN92-27": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "270.0",
+"dtxd": "389.9",
+"tcbg": "Giãn xây",
+"gia": 30123997492
 },
 "VN92-28": {
 "src": [
@@ -8896,26 +13611,48 @@
 },
 "VN92-43": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "188.5",
+"dtxd": "313.5",
 "tcbg": "Giãn xây",
-"gia": 21149487095
+"gia": 20939939174,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 20939939174,
+"tcbg": "Giãn xây"
+},
+{
+"src": "THP",
+"gia": 21149487095,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN92-44": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "SL",
-"tcbg": "189.1"
+"loai": "SL",
+"dt": "189.1",
+"dtxd": "313.5",
+"tcbg": "Giãn xây",
+"gia": 20997099711
 },
 "VN92-46": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"dt": "ĐL",
-"tcbg": "293.3"
+"loai": "SL",
+"dt": "293.3",
+"dtxd": "290.8",
+"tcbg": "Giãn xây",
+"gia": 32664635421
 },
 "VN93-03": {
 "src": [
@@ -15458,7 +20195,8 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16510,12 +21248,118 @@
 "QCBest",
 "SVH"
 ]
+},
+"VT58-41": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "336.3",
+"dtxd": "483.5",
+"gia": 45757139240
+},
+"VT61-22": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "418.3",
+"dtxd": "594.2",
+"tcbg": "Thô",
+"gia": 100159252964
+},
+"VT61-28": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "418.3",
+"dtxd": "MIK",
+"tcbg": "Thô"
+},
+"VT61-29": {
+"src": [
+"Việt Á Land"
+],
+"loai": "ĐL",
+"dt": "418.3",
+"dtxd": "MIK",
+"tcbg": "Thô"
+},
+"VT62-26": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "189.0",
+"dtxd": "304.0",
+"tcbg": "Thô",
+"gia": 26223647437
+},
+"VT62-30": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "189.0",
+"dtxd": "304.0",
+"tcbg": "Thô",
+"gia": 25833400992
+},
+"VT62-62": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "189.2",
+"dtxd": "304.1",
+"tcbg": "Thô",
+"gia": 27091000000
+},
+"VT64-03": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "234.1",
+"dtxd": "381.8",
+"gia": 30926966960
+},
+"VT64-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "234.0",
+"dtxd": "385.0",
+"gia": 30465070160
+},
+"VT64-09": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "234.2",
+"dtxd": "385.0",
+"tcbg": "Thô",
+"gia": 30729000000
+},
+"VT64-10": {
+"src": [
+"Việt Á Land"
+],
+"loai": "SL",
+"dt": "234.2",
+"dtxd": "385.0",
+"tcbg": "Thô",
+"gia": 30488000000
 }
 },
 "check": {
 "AS24-118": {
 "src": [
-"Newgen"
+"Newgen",
+"Việt Á Land"
 ],
 "loai": "ĐL",
 "dt": "333.9",
@@ -17310,13 +22154,26 @@
 },
 "TL-127": {
 "src": [
-"Newgen"
+"Newgen",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "140.1",
 "dtxd": "287.9",
 "tcbg": "Giãn xây",
+"gia": 27098627609,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 27098627609,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 28287541002,
+"tcbg": "Giãn xây"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "TL-1274": {
@@ -17339,24 +22196,50 @@
 },
 "TL-283": {
 "src": [
-"Newgen"
+"Newgen",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
 "dtxd": "306.8",
 "tcbg": "Giãn xây",
+"gia": 18410568878,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 18410568878,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 19039647438,
+"tcbg": "Giãn xây"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "TL-289": {
 "src": [
-"Newgen"
+"Newgen",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
 "dtxd": "306.2",
 "tcbg": "Giãn xây",
+"gia": 18404807556,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 18404807556,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 19037235664,
+"tcbg": "Giãn xây"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "TL-909": {
@@ -17430,24 +22313,50 @@
 },
 "TĐX26-15": {
 "src": [
-"Newgen"
+"Newgen",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "171.0",
 "dtxd": "255.5",
 "tcbg": "Thô",
+"gia": 20481837993,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 20481837993,
+"tcbg": "Thô"
+},
+{
+"src": "Newgen",
 "gia": 21207429165,
+"tcbg": "Thô"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "VN48-130": {
 "src": [
-"Newgen"
+"Newgen",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "148.6",
 "dtxd": "318.0",
 "tcbg": "Giãn xây",
+"gia": 22843713834,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 22843713834,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 23617423807,
+"tcbg": "Giãn xây"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "VN59-292": {
@@ -17485,13 +22394,26 @@
 },
 "VN85-09": {
 "src": [
-"Newgen"
+"Newgen",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "301.9",
 "dtxd": "495.8",
 "tcbg": "Giãn xây",
+"gia": 34511000000,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 34511000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 35680785386,
+"tcbg": "Giãn xây"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "VN91-37": {
@@ -18249,12 +23171,6 @@
 "tcbg": "Thô",
 "gia": 28094267062
 },
-"AS14-13": {
-"loai": "LK",
-"dt": "125.9",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "AS20-02": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -18277,33 +23193,12 @@
 "tcbg": "Thô",
 "gia": 25928127061
 },
-"AS25-06": {
-"loai": "Liền kề",
-"dt": "75.0",
-"gia": 13170250452,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "AS26-09": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
 "loai": "AS26-09",
 "dt": "Vịnh Ngọc",
 "tcbg": "LK"
-},
-"AS26-17": {
-"loai": "LK",
-"dt": "142.2",
-"gia": 22977881625,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS28-01": {
-"loai": "LK Góc",
-"dt": "104.1",
-"gia": 18607081603,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "AS30-10": {
 "since": "30/11/2026",
@@ -18327,41 +23222,6 @@
 "dt": "Vịnh Ngọc",
 "tcbg": "LK"
 },
-"AS35-17": {
-"loai": "LK",
-"dt": "153.8",
-"gia": 24209347153,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS37-05": {
-"loai": "LK",
-"dt": "75.0",
-"gia": 13080610140,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS4-15": {
-"loai": "LK",
-"dt": "206.3",
-"gia": 35612676510,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS4-153": {
-"loai": "LK",
-"dt": "252.0",
-"gia": 44694490763,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS4-187": {
-"loai": "LK clarke",
-"dt": "125.2",
-"gia": 24024819270,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "AS4-189": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -18369,20 +23229,6 @@
 "dt": "AS4",
 "tcbg": "Thô",
 "gia": 35246043169
-},
-"AS4-33": {
-"loai": "SL Mini",
-"dt": "208.7",
-"gia": 35791381459,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS4-35": {
-"loai": "LK clarke",
-"dt": "208.8",
-"gia": 36067570767,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "AS4-59": {
 "since": "30/11/2026",
@@ -18392,33 +23238,6 @@
 "tcbg": "Thô",
 "gia": 24695680978
 },
-"AS5-20": {
-"loai": "LK",
-"dt": "180.2",
-"gia": 32503200343,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS7-02": {
-"loai": "LK Góc",
-"dt": "128.7",
-"gia": 23528265784,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"AS7-51": {
-"loai": "LK",
-"dt": "139.3",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"SX14-11": {
-"loai": "LK",
-"dt": "75.0",
-"gia": 15248756370,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "SX2-12": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
@@ -18426,13 +23245,6 @@
 "dtxd": "262.4",
 "tcbg": "Thô có thang",
 "gia": 80000000000
-},
-"SX22-03": {
-"loai": "LK",
-"dt": "80.0",
-"gia": 17863036713,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "SX23-64": {
 "since": "30/11/2026",
@@ -18488,440 +23300,6 @@
 "dt": "Vịnh Ngọc",
 "tcbg": "LK"
 },
-"TL-121": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-123": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-131": {
-"loai": "LK Áp góc",
-"dt": "100.2",
-"gia": 18884649595,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-133": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18538547527,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-135": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18538547527,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-137": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18538547527,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-139": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18522862913,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-149": {
-"loai": "LK",
-"dt": "150.2",
-"gia": 24432000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-151": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18623046792,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-153": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18607362388,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-155": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18674577707,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-157": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18674577707,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-163": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18623046792,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-167": {
-"loai": "LK",
-"dt": "150.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-169": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18678739651,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-187": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18569106348,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-189": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18569106348,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-193": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18553641723,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-195": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18553641723,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-197": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18553641723,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-199": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18553641727,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-207": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18439476621,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-209": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 18439476621,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-223": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 24159000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-229": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 17490884783,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-243": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 17977107041,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-245": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 23556000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-247": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 23560000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-249": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 17956942421,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-253": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18018396554,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-255": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 17956942454,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-261": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-263": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-277": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18080810730,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-285": {
-"loai": "LK Góc",
-"dt": "160.0",
-"gia": 30275371281,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-287": {
-"loai": "LK Góc",
-"dt": "139.9",
-"gia": 26358169254,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-295": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-301": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-309": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18056805235,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-311": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18056805221,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-327": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-331": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18586237479,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-333": {
-"loai": "LK",
-"dt": "150.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-335": {
-"loai": "LK - Xẻ Khe",
-"dt": "150.0",
-"gia": 24429114176,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-337": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18584317074,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-343": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-347": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-349": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-355": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18565112652,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-379": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 19142310171,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-387": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-389": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 19148071480,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-391": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18542138933,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-395": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18542138933,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-397": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18605513444,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-401": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18542138933,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-407": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18632399531,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-411": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18632399531,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-413": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18632399531,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-415": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18632399531,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-417": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18632399531,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-421": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-423": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18306864524,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-425": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 24018738574,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "TL-429": {
 "loai": "LK",
 "since": "02/12/2026",
@@ -18929,200 +23307,6 @@
 },
 "TL-431": {
 "loai": "LK",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-435": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18654484547,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-437": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18654484547,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-441": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-451": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18564223876,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-453": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-455": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-457": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-459": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-461": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-463": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-473": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18503730109,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-475": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18500849325,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-481": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18493000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-483": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-491": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 23578312900,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-495": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18499889186,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-497": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18499889186,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-499": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18499889186,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-501": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18521013970,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-503": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18499889186,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-517": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18542138933,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-519": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18605513444,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-531": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-537": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 24416846118,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-539": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18542138933,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-545": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18542138933,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-553": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18605513444,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-557": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 23610653526,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TL-565": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 18119608095,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
@@ -19163,130 +23347,6 @@
 "tcbg": "Thô không thang",
 "gia": 21858965866
 },
-"TĐ29-53": {
-"loai": "LK",
-"dt": "75.0",
-"gia": 13064309567,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐ29-81": {
-"loai": "LK",
-"dt": "113.9",
-"gia": 16500571954,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐ29-89": {
-"loai": "LK",
-"dt": "75.0",
-"gia": 13331850268,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐ29-91": {
-"loai": "LK",
-"dt": "75.0",
-"gia": 13331850268,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐ29-97": {
-"loai": "LK",
-"dt": "75.0",
-"gia": 13331850268,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX10-01": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 19057637398,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX10-11": {
-"loai": "LK",
-"dt": "150.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX10-13": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 18146000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX10-24": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 14918512169,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX10-28": {
-"loai": "LK",
-"dt": "199.4",
-"gia": 29449385733,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX11-05": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15343318775,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX11-07": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15234623542,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX12-07": {
-"loai": "LK",
-"dt": "112.9",
-"gia": 16054056755,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX12-11": {
-"loai": "LK",
-"dt": "109.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX12-14": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 18690000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX12-15": {
-"loai": "LK",
-"dt": "106.4",
-"gia": 15104888627,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX13-06": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15723751901,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX13-12": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15180276008,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "TĐX13-35": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -19294,26 +23354,6 @@
 "dt": "TĐX13",
 "tcbg": "Thô",
 "gia": 19115375596
-},
-"TĐX14-07": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX14-13": {
-"loai": "SL Mini",
-"dt": "150.0",
-"gia": 18368529038,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX14-34": {
-"loai": "LK",
-"dt": "201.8",
-"gia": 30439594877,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "TĐX15-14": {
 "since": "30/11/2026",
@@ -19351,13 +23391,6 @@
 "tcbg": "Giãn xây",
 "gia": 14514525369
 },
-"TĐX21-01": {
-"loai": "LK",
-"dt": "162.7",
-"gia": 22064414078,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "TĐX21-09": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -19365,80 +23398,6 @@
 "dt": "89.7",
 "tcbg": "Thô",
 "gia": 14605509745
-},
-"TĐX26-09": {
-"loai": "SL",
-"dt": "171.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-11": {
-"loai": "SL",
-"dt": "171.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-21": {
-"loai": "SL",
-"dt": "171.0",
-"gia": 20531436265,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-27": {
-"loai": "SL",
-"dt": "171.0",
-"gia": 20531436265,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-29": {
-"loai": "SL",
-"dt": "171.0",
-"gia": 20472112671,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-31": {
-"loai": "SL view trường",
-"dt": "171.0",
-"gia": 20472112671,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-33": {
-"loai": "SL",
-"dt": "171.0",
-"gia": 20979388439,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-41": {
-"loai": "SL",
-"dt": "171.0",
-"gia": 23721758787,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-43": {
-"loai": "SL",
-"dt": "171.0",
-"gia": 23721758787,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX26-51": {
-"loai": "SL",
-"dt": "171.0",
-"gia": 23721758787,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"TĐX4-01": {
-"loai": "LK Góc",
-"dt": "117.3",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "TĐX4-13": {
 "since": "30/11/2026",
@@ -19448,145 +23407,6 @@
 "tcbg": "Thô",
 "gia": 14620622723
 },
-"VN48-101": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 41800613464,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-105": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 32692967630,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-115": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 44331575313,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-125": {
-"loai": "SL",
-"dt": "286.1",
-"gia": 40031782761,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-134": {
-"loai": "LK",
-"dt": "100.3",
-"gia": 15351000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-146": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15533055874,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-156": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 15630249930,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-16": {
-"loai": "LK view CV",
-"dt": "100.0",
-"gia": 15874336765,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-17": {
-"loai": "ĐL",
-"dt": "318.0",
-"gia": 36318199457,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-180": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-186": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 15135796234,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-19": {
-"loai": "ĐL",
-"dt": "338.0",
-"gia": 34360364253,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-190": {
-"loai": "LK",
-"dt": "150.4",
-"gia": 19212000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-196": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 15246000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-20": {
-"loai": "LK",
-"dt": "158.3",
-"gia": 21236094290,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-200": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15234076539,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-206": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15234076488,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-210": {
-"loai": "LK",
-"dt": "150.3",
-"gia": 19095000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-212": {
-"loai": "LK",
-"dt": "100.1",
-"gia": 15116591874,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-216": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15104446784,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN48-222": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -19595,422 +23415,8 @@
 "tcbg": "Giãn xây",
 "gia": 13424878176
 },
-"VN48-236": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15050674472,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-238": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 14987299978,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-24": {
-"loai": "LK",
-"dt": "100.1",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-242": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 14987299998,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-244": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15050674472,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-248": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-254": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 14967000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-266": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15028589444,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-268": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15028589444,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-276": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15091000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-278": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15091003707,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-28": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 16100948637,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-280": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15091003707,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-288": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15310842452,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-29": {
-"loai": "SL",
-"dt": "293.2",
-"gia": 29841181080,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-290": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-294": {
-"loai": "LK góc",
-"dt": "172.0",
-"gia": 27520025193,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-300": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15215326477,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-328": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-334": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-336": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15066998234,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-338": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15066998234,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-340": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15046833549,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-350": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15107327525,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-352": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15047793814,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-358": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15044913160,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-364": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15025708819,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-368": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15088123131,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-376": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15245547550,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-38": {
-"loai": "LK",
-"dt": "179.1",
-"gia": 23850256435,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-384": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 16036184752,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-39": {
-"loai": "SL",
-"dt": "266.9",
-"gia": 32561192806,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-390": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15168091625,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-392": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15322700640,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-41": {
-"loai": "SL",
-"dt": "230.0",
-"gia": 30572266800,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-414": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15590622328,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN48-418": {
 "loai": "LK",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-420": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15680883039,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-422": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-424": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-426": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15680883039,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-428": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15680883039,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-43": {
-"loai": "SL",
-"dt": "227.6",
-"gia": 30292847960,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-436": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15681000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-44": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 16121113200,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-45": {
-"loai": "SL",
-"dt": "230.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-46": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 16121113200,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-464": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-466": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-47": {
-"loai": "SL",
-"dt": "239.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-470": {
-"loai": "LK",
-"dt": "100.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-494": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15541651023,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-500": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15549332822,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-504": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 19999000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-520": {
-"loai": "Liền kề",
-"dt": "100.0",
-"gia": 15548372671,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-53": {
-"loai": "SL",
-"dt": "253.1",
-"gia": 28059341385,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-548": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 20354000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-57": {
-"loai": "SL",
-"dt": "234.4",
-"gia": 24724023430,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-570": {
-"loai": "LK",
-"dt": "150.0",
-"gia": 20514875142,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-572": {
-"loai": "LK",
-"dt": "150.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-576": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 16036184752,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-58": {
-"loai": "LK",
-"dt": "150.2",
-"gia": 20462158067,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
@@ -20021,20 +23427,6 @@
 "dt": "Vịnh Ngọc",
 "tcbg": "LK"
 },
-"VN48-584": {
-"loai": "LK",
-"dt": "142.0",
-"gia": 25546568997,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-59": {
-"loai": "SL",
-"dt": "310.9",
-"gia": 37861385761,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN48-60": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -20043,48 +23435,8 @@
 "tcbg": "Giãn xây",
 "gia": 17190010141
 },
-"VN48-61": {
-"loai": "SL",
-"dt": "295.9",
-"gia": 38682425673,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-63": {
-"loai": "SL",
-"dt": "297.0",
-"gia": 37106206909,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-66": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15402063284,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN48-67": {
 "loai": "SL",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-70": {
-"loai": "LK",
-"dt": "100.1",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-71": {
-"loai": "SL",
-"dt": "254.1",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-75": {
-"loai": "SL",
-"dt": "235.7",
-"gia": 27784253342,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
@@ -20096,106 +23448,10 @@
 "tcbg": "Giãn xây",
 "gia": 34996367378
 },
-"VN48-79": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 41347499415,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-83": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 39499564801,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN48-86": {
 "loai": "Liền kề",
 "dt": "100.0",
 "gia": 15132700560,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-87": {
-"loai": "SL",
-"dt": "243.0",
-"gia": 28609546097,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-93": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 32741478979,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-97": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 43818161135,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-99": {
-"loai": "SL",
-"dt": "283.5",
-"gia": 43818161135,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN54-01": {
-"loai": "ĐL",
-"dt": "456.0",
-"gia": 63439807284,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN54-02": {
-"loai": "SL",
-"dt": "270.3",
-"gia": 38175638711,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN54-18": {
-"loai": "ĐL Vịnh",
-"dt": "474.1",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN55-02": {
-"loai": "SL",
-"dt": "274.2",
-"gia": 33978529369,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN55-03": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 33579501667,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN55-07": {
-"loai": "SL",
-"dt": "273.6",
-"gia": 33780762918,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN55-08": {
-"loai": "SL",
-"dt": "273.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN55-23": {
-"loai": "SL",
-"dt": "234.0",
-"gia": 29430863830,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
@@ -20207,211 +23463,10 @@
 "tcbg": "Giãn xây",
 "gia": 26934393204
 },
-"VN56-02": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32917458176,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN56-08": {
-"loai": "SL",
-"dt": "270.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN56-09": {
-"loai": "SL",
-"dt": "279.7",
-"gia": 34514534970,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN56-13": {
-"loai": "SL",
-"dt": "273.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN57-01": {
-"loai": "SL",
-"dt": "270.5",
-"gia": 32819000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN57-03": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 33089421887,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN57-08": {
-"loai": "SL",
-"dt": "273.0",
-"gia": 33604268705,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN57-09": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 33281443077,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN57-10": {
-"loai": "SL",
-"dt": "255.2",
-"gia": 31075370135,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN58-04": {
-"loai": "SL",
-"dt": "269.0",
-"gia": 32590085890,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN58-10": {
-"loai": "SL",
-"dt": "269.0",
-"gia": 32922263706,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN58-12": {
-"loai": "SL vịnh",
-"dt": "269.0",
-"gia": 32922263706,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN58-14": {
-"loai": "SL",
-"dt": "244.3",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN58-22": {
-"loai": "ĐL",
-"dt": "368.1",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-11": {
-"loai": "LK",
-"dt": "105.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-113": {
-"loai": "SL",
-"dt": "278.8",
-"gia": 35413493564,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-13": {
-"loai": "LK",
-"dt": "105.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-146": {
-"loai": "SL",
-"dt": "272.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-148": {
-"loai": "SL",
-"dt": "270.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-15": {
-"loai": "LK",
-"dt": "157.5",
-"gia": 22376000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-150": {
-"loai": "SL",
-"dt": "272.5",
-"gia": 34140649288,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-16": {
-"loai": "LK",
-"dt": "157.5",
-"gia": 22064024683,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-178": {
-"loai": "SL",
-"dt": "271.5",
-"gia": 34562760975,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-204": {
-"loai": "SL",
-"dt": "291.0",
-"gia": 41001993182,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-208": {
-"loai": "SL",
-"dt": "291.0",
-"gia": 41504676624,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-216": {
-"loai": "SL",
-"dt": "291.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-218": {
-"loai": "SL",
-"dt": "291.0",
-"gia": 39453378934,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-220": {
-"loai": "SL",
-"dt": "460.7",
-"gia": 68920511755,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN59-25": {
 "loai": "Liền kề",
 "dt": "105.0",
 "gia": 17241812332,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-27": {
-"loai": "LK",
-"dt": "105.0",
-"gia": 16990110651,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-29": {
-"loai": "LK",
-"dt": "157.6",
-"gia": 22301000000,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
@@ -20423,20 +23478,6 @@
 "tcbg": "Thô",
 "gia": 48017649995
 },
-"VN59-35": {
-"loai": "SL",
-"dt": "270.3",
-"gia": 33063140150,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-36": {
-"loai": "ĐL",
-"dt": "590.5",
-"gia": 75460719711,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN59-38": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -20444,32 +23485,6 @@
 "dt": "VN59",
 "tcbg": "Giãn xây",
 "gia": 39308641796
-},
-"VN59-39": {
-"loai": "SL",
-"dt": "270.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-40": {
-"loai": "SL",
-"dt": "286.3",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-42": {
-"loai": "SL",
-"dt": "278.0",
-"gia": 52809313304,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-69": {
-"loai": "BTSL",
-"dt": "278.8",
-"gia": 32038032637,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VN59-83": {
 "since": "30/11/2026",
@@ -20479,298 +23494,12 @@
 "tcbg": "Giãn xây",
 "gia": 30637205077
 },
-"VN59-87": {
-"loai": "SL",
-"dt": "278.7",
-"gia": 36337800660,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-90": {
-"loai": "SL",
-"dt": "270.1",
-"gia": 33152000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN59-92": {
-"loai": "SL",
-"dt": "270.9",
-"gia": 33337000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN60-01": {
-"loai": "SL",
-"dt": "284.7",
-"gia": 31891000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN60-03": {
-"loai": "SL",
-"dt": "279.8",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN60-05": {
-"loai": "SL",
-"dt": "274.8",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN60-11": {
-"loai": "ĐL",
-"dt": "450.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN60-13": {
-"loai": "ĐL",
-"dt": "355.0",
-"gia": 41881975576,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN61-02": {
-"loai": "SL",
-"dt": "297.0",
-"gia": 32764992697,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN61-09": {
-"loai": "ĐL",
-"dt": "445.2",
-"gia": 48577494805,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN62-03": {
-"loai": "ĐL",
-"dt": "361.2",
-"gia": 40263765364,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN62-06": {
-"loai": "ĐL",
-"dt": "473.0",
-"gia": 78584126362,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN62-09": {
-"loai": "SL",
-"dt": "295.1",
-"gia": 32563204448,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN62-11": {
-"loai": "SL",
-"dt": "313.5",
-"gia": 34796436472,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN62-13": {
-"loai": "SL",
-"dt": "313.5",
-"gia": 33799044814,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN62-14": {
-"loai": "SL",
-"dt": "416.4",
-"gia": 50379814065,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN63-14": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 29808000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN63-17": {
-"loai": "SL",
-"dt": "269.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN63-18": {
-"loai": "SL",
-"dt": "267.3",
-"gia": 29492000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN64-16": {
-"loai": "SL",
-"dt": "270.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN65-11": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
 "loai": "VN65-11",
 "dt": "Vịnh Ngọc",
 "tcbg": "ĐL"
-},
-"VN65-18": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 29807762912,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN65-20": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 29839000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-01": {
-"loai": "SL",
-"dt": "297.0",
-"gia": 33371294720,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-03": {
-"loai": "SL",
-"dt": "297.0",
-"gia": 32863066461,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-11": {
-"loai": "SL",
-"dt": "324.7",
-"gia": 36613234382,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-15": {
-"loai": "SL",
-"dt": "324.7",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-19": {
-"loai": "SL",
-"dt": "324.7",
-"gia": 38383601091,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-23": {
-"loai": "SL",
-"dt": "324.7",
-"gia": 38383601091,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-33": {
-"loai": "SL",
-"dt": "297.2",
-"gia": 36993147856,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-47": {
-"loai": "SL",
-"dt": "298.5",
-"gia": 33975242197,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-49": {
-"loai": "SL",
-"dt": "297.4",
-"gia": 32914976366,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-65": {
-"loai": "SL",
-"dt": "343.7",
-"gia": 36467895589,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-79": {
-"loai": "SL",
-"dt": "424.7",
-"gia": 44668175416,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN66-81": {
-"loai": "SL",
-"dt": "362.6",
-"gia": 39531944880,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-01": {
-"loai": "ĐL",
-"dt": "400.8",
-"gia": 50357651059,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-03": {
-"loai": "SL",
-"dt": "233.0",
-"gia": 24912837686,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-20": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 33115819496,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-27": {
-"loai": "SL",
-"dt": "270.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-28": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 30833302576,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-29": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 30873414266,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-30": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 30873000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-34": {
-"loai": "SL",
-"dt": "330.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VN67-35": {
 "since": "30/11/2026",
@@ -20780,20 +23509,6 @@
 "tcbg": "Giãn xây",
 "gia": 34400974008
 },
-"VN67-44": {
-"loai": "ĐL",
-"dt": "452.9",
-"gia": 53198290734,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN67-55": {
-"loai": "SL áp góc",
-"dt": "189.0",
-"gia": 21165452421,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN68-13": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -20801,46 +23516,6 @@
 "dt": "VN68",
 "tcbg": "Giãn xây",
 "gia": 38298630260
-},
-"VN68-25": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32579916509,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN68-28": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32580000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-10": {
-"loai": "SL",
-"dt": "301.8",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-117": {
-"loai": "SL",
-"dt": "296.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-33": {
-"loai": "SL",
-"dt": "307.8",
-"gia": 42165020825,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-34": {
-"loai": "SL",
-"dt": "307.8",
-"gia": 42165020825,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VN69-37": {
 "since": "30/11/2026",
@@ -20850,74 +23525,6 @@
 "tcbg": "Giãn xây",
 "gia": 33177554167
 },
-"VN69-40": {
-"loai": "SL",
-"dt": "307.8",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-41": {
-"loai": "SL vinh",
-"dt": "307.8",
-"gia": 42145924665,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-43": {
-"loai": "SL",
-"dt": "307.8",
-"gia": 35935190239,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-44": {
-"loai": "SL",
-"dt": "307.8",
-"gia": 35671835343,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-45": {
-"loai": "SL",
-"dt": "307.8",
-"gia": 35671835343,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN69-46": {
-"loai": "SL",
-"dt": "294.9",
-"gia": 34628978227,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN70-01": {
-"loai": "SL",
-"dt": "450.4",
-"gia": 58397729996,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN70-22": {
-"loai": "SL",
-"dt": "308.5",
-"gia": 37000536337,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN71-05": {
-"loai": "SL",
-"dt": "270.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN71-06": {
-"loai": "SL vịnh",
-"dt": "270.0",
-"gia": 30731814181,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN71-11": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -20926,168 +23533,14 @@
 "tcbg": "525.1",
 "gia": 4410840000
 },
-"VN71-23": {
-"loai": "SL",
-"dt": "234.0",
-"gia": 28492323059,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN72-02": {
-"loai": "SL",
-"dt": "270.8",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN72-04": {
 "loai": "SL",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN72-05": {
-"loai": "SL",
-"dt": "270.0",
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VN74-01": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Newgen"
-},
-"VN75-01": {
-"loai": "SL",
-"dt": "463.8",
-"gia": 60594316178,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-02": {
-"loai": "SL",
-"dt": "300.0",
-"gia": 34074256053,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-05": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32447766812,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-09": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32901820618,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-11": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32668617387,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-12": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32668617387,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-14": {
-"loai": "ĐL",
-"dt": "685.6",
-"gia": 100650619347,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-15": {
-"loai": "ĐL",
-"dt": "758.7",
-"gia": 108145128187,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-19": {
-"loai": "ĐL",
-"dt": "712.8",
-"gia": 88515398301,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-25": {
-"loai": "SL",
-"dt": "309.8",
-"gia": 42623118212,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-27": {
-"loai": "SL",
-"dt": "309.8",
-"gia": 36752494017,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-33": {
-"loai": "SL",
-"dt": "309.8",
-"gia": 36898447456,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN75-34": {
-"loai": "SL",
-"dt": "455.7",
-"gia": 60129715537,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN76-08": {
-"loai": "SL",
-"dt": "270.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN76-14": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 32250000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN76-22": {
-"loai": "SL",
-"dt": "281.1",
-"gia": 32930768899,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN76-32": {
-"loai": "SL",
-"dt": "282.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN76-34": {
-"loai": "SL",
-"dt": "282.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN77-07": {
-"loai": "SL",
-"dt": "280.2",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN77-13": {
-"loai": "SL",
-"dt": "248.8",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VN77-14": {
 "since": "30/11/2026",
@@ -21096,285 +23549,6 @@
 "dt": "SL",
 "tcbg": "339.5",
 "gia": 2851800000
-},
-"VN77-18": {
-"loai": "ĐL",
-"dt": "461.2",
-"gia": 52519250094,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN77-35": {
-"loai": "SL",
-"dt": "241.6",
-"gia": 26180000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN78-23": {
-"loai": "ĐL",
-"dt": "471.4",
-"gia": 53250759913,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN78-34": {
-"loai": "SL",
-"dt": "284.1",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN78-39": {
-"loai": "SL",
-"dt": "284.1",
-"gia": 31618000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN78-40": {
-"loai": "SL",
-"dt": "284.1",
-"gia": 31861000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN79-02": {
-"loai": "ĐL",
-"dt": "464.3",
-"gia": 59248666452,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN79-06": {
-"loai": "SL",
-"dt": "397.7",
-"gia": 46303000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN79-14": {
-"loai": "SL",
-"dt": "341.0",
-"gia": 41635637274,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN80-03": {
-"loai": "SL",
-"dt": "265.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN80-11": {
-"loai": "SL",
-"dt": "267.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN80-13": {
-"loai": "SL",
-"dt": "266.4",
-"gia": 30008000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN80-15": {
-"loai": "SL",
-"dt": "265.3",
-"gia": 30633000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN81-22": {
-"loai": "SL",
-"dt": "309.4",
-"gia": 34192000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN81-29": {
-"loai": "SL",
-"dt": "273.2",
-"gia": 29594819615,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN81-32": {
-"loai": "SL",
-"dt": "283.3",
-"gia": 30775000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN81-34": {
-"loai": "SL",
-"dt": "365.3",
-"gia": 43026694161,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN81-53": {
-"loai": "ĐL",
-"dt": "381.1",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN82-12": {
-"loai": "SL",
-"dt": "273.1",
-"gia": 36531753439,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN82-16": {
-"loai": "ĐL",
-"dt": "636.7",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN82-18": {
-"loai": "ĐL",
-"dt": "557.8",
-"gia": 78145107214,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN83-07": {
-"loai": "SL",
-"dt": "281.3",
-"gia": 30626000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN83-09": {
-"loai": "SL",
-"dt": "281.3",
-"gia": 30867000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN83-10": {
-"loai": "SL",
-"dt": "281.3",
-"gia": 30626000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN84-13": {
-"loai": "SL",
-"dt": "286.6",
-"gia": 30327000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN84-14": {
-"loai": "SL",
-"dt": "286.6",
-"gia": 31156000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN84-15": {
-"loai": "SL",
-"dt": "286.6",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN84-21": {
-"loai": "ĐL",
-"dt": "442.8",
-"gia": 55376719226,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN85-16": {
-"loai": "ĐL",
-"dt": "644.5",
-"gia": 73982454277,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-05": {
-"loai": "SL",
-"dt": "185.0",
-"gia": 20655301125,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-07": {
-"loai": "SL",
-"dt": "183.4",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-18": {
-"loai": "SL vịnh",
-"dt": "270.4",
-"gia": 31921491809,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-26": {
-"loai": "SL",
-"dt": "270.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-31": {
-"loai": "SL",
-"dt": "294.2",
-"gia": 36572963321,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-37": {
-"loai": "SL",
-"dt": "294.2",
-"gia": 36281056599,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-39": {
-"loai": "SL",
-"dt": "294.2",
-"gia": 36281056599,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN86-45": {
-"loai": "SL",
-"dt": "357.9",
-"gia": 41284858054,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN89-03": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 30823000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN89-06": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 31138670072,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN89-13": {
-"loai": "SL",
-"dt": "460.7",
-"gia": 61938604735,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN89-16": {
-"loai": "SL",
-"dt": "389.8",
-"gia": 44178779871,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VN90-20": {
 "since": "30/11/2026",
@@ -21424,82 +23598,6 @@
 "tcbg": "Giãn xây",
 "gia": 62938900522
 },
-"VN91-70": {
-"loai": "SL vịnh CV",
-"dt": "275.7",
-"gia": 34316478543,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN91-72": {
-"loai": "SL",
-"dt": "275.7",
-"gia": 34316478543,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN91-75": {
-"loai": "SL",
-"dt": "270.0",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-05": {
-"loai": "SL",
-"dt": "270.1",
-"gia": 31706000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-06": {
-"loai": "SL",
-"dt": "270.4",
-"gia": 31967460052,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-08": {
-"loai": "SL",
-"dt": "270.1",
-"gia": 30200800251,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-17": {
-"loai": "SL",
-"dt": "349.8",
-"gia": 42513531191,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-20": {
-"loai": "SL",
-"dt": "349.8",
-"gia": 40717791744,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-23": {
-"loai": "SL",
-"dt": "273.9",
-"gia": 31125000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-24": {
-"loai": "SL",
-"dt": "272.0",
-"gia": 30939000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN92-27": {
-"loai": "SL",
-"dt": "270.0",
-"gia": 30123997492,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VN92-51": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -21539,84 +23637,9 @@
 "tcbg": "Thô có thang",
 "gia": 355500000000
 },
-"VT58-41": {
-"loai": "SL",
-"dt": "336.3",
-"gia": 45757139240,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT61-22": {
-"loai": "ĐL",
-"dt": "418.3",
-"gia": 100159252964,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT61-28": {
-"loai": "ĐL",
-"dt": "418.3",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT61-29": {
-"loai": "ĐL",
-"dt": "418.3",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT62-26": {
-"loai": "SL",
-"dt": "189.0",
-"gia": 26223647437,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT62-30": {
-"loai": "SL",
-"dt": "189.0",
-"gia": 25833400992,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT62-62": {
-"loai": "SL",
-"dt": "189.2",
-"gia": 27091000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VT62-66": {
 "loai": "BTĐL",
 "dt": "381.8",
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT64-03": {
-"loai": "SL",
-"dt": "234.1",
-"gia": 30926966960,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT64-07": {
-"loai": "SL",
-"dt": "234.0",
-"gia": 30465070160,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT64-09": {
-"loai": "SL",
-"dt": "234.2",
-"gia": 30729000000,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VT64-10": {
-"loai": "SL",
-"dt": "234.2",
-"gia": 30488000000,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
