@@ -8,9 +8,10 @@ Thêm người nhận theo số điện thoại (Telegram không cho bot nhắn 
   1. Thêm số vào secret TELEGRAM_SDT_DUOC_PHEP trên GitHub (các số cách nhau dấu phẩy) — KHÔNG ghi số vào kho code (kho công khai)
   2. Người đó mở bot, bấm Start → bot hỏi số → bấm "Gửi số điện thoại"
   3. Lượt `python3 tools/telegram.py dang-ky` kế tiếp (chạy 5–10 phút/lần) thấy số khớp → thêm chat_id vào nguoi_nhan.
+Người đã đăng ký nhắn mã căn (vd SH22-49, /gia HK-23) → lượt dang-ky kế tiếp trả lời giá, tình trạng, đại lý (tools/tra_cuu.py).
 Dùng thử:  TELEGRAM_BOT_TOKEN=... python3 tools/telegram.py "nội dung"
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DS_FILE = os.path.join(ROOT, 'tools', 'telegram-nguoi-nhan.json')
@@ -93,6 +94,13 @@ def dang_ky():
             else:
                 print('Có 1 số không nằm trong danh sách cho phép')
                 _api(token, 'sendMessage', chat_id=cid, text='Số điện thoại này chưa được cấp quyền nhận báo cáo quỹ hàng. Vui lòng liên hệ anh Ngô Hiếu.', reply_markup={'remove_keyboard': True})
+        elif cid in da_co and m.get('text'):
+            if time.time() - m.get('date', 0) > 2 * 3600: continue          # tin quá cũ (bot chạy lại sau thời gian dài) thì bỏ
+            import tra_cuu
+            mas = list(dict.fromkeys(tra_cuu.tim_ma(m['text'])))[:5]
+            tl = [tra_cuu.tra(x) for x in mas] or ['Anh/chị nhắn mã căn để tra giá, ví dụ: <b>SH22-49</b> hoặc <b>/gia HK-23</b> (tối đa 5 mã mỗi tin).']
+            for t in tl: _api(token, 'sendMessage', chat_id=cid, text=t, parse_mode='HTML', disable_web_page_preview='true', reply_to_message_id=m.get('message_id'))
+            print('Đã trả lời tra cứu', len(mas), 'mã')
         elif cid not in da_co and (m.get('text') or '').startswith('/start'):
             _api(token, 'sendMessage', chat_id=cid, text='Chào anh/chị! Để nhận báo cáo quỹ hàng ngohieu.com, vui lòng bấm nút "📱 Gửi số điện thoại" bên dưới.',
                  reply_markup={'keyboard': [[{'text': '📱 Gửi số điện thoại', 'request_contact': True}]], 'resize_keyboard': True, 'one_time_keyboard': True})

@@ -167,6 +167,7 @@ def main():
     local = sys.argv[1] if len(sys.argv) > 1 else None
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))); today = now.strftime('%d/%m/%Y')
     ok, listed, marked, dq_ok, chk_txt, info = set(), {}, {}, set(), set(), {}
+    ban_info = {}                                     # thông số + giá căn bị bôi đỏ (để tra cứu giá căn đã bán)
     for n in CFG['nguon']:
         ten = n['ten']
         if local:
@@ -182,7 +183,7 @@ def main():
         for name, rows in tabs:
             dq = name.endswith(':dq')
             for code, m, ck, q in rows:
-                if m: marked.setdefault(code, set()).add(ten); continue
+                if m: marked.setdefault(code, set()).add(ten); ban_info.setdefault(code, q); continue
                 if cu: continue
                 listed.setdefault(code, set()).add(ten)
                 if dq: dq_ok.add(code)
@@ -235,6 +236,10 @@ def main():
         if srcs and not srcs <= ok:                  # nguồn cũ lỗi -> chưa kết luận
             avail[c] = q; continue
         sold.setdefault(c, {**{k: q[k] for k in ('loai', 'dt', 'gia') if k in q}, 'since': today, 'why': 'không còn trên bảng hàng đại lý'})
+    for c, q in ban_info.items():                    # ghi kèm giá/thông số cho căn đã bán nếu còn thiếu
+        if c in sold:
+            for k in ('loai', 'dt', 'dtxd', 'tcbg', 'gia'):
+                if q.get(k) and not sold[c].get(k): sold[c][k] = q[k]
     for c in list(sold):
         if sold[c].get('why') == 'báo thủ công': avail.pop(c, None); check.pop(c, None); continue
         if c in avail or c in check: del sold[c]
