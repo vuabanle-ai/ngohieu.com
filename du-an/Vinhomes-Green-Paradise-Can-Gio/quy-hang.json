@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:51 02/12/2026",
+"updated": "14:11 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -8613,6 +8613,7 @@
 "src": [
 "FS",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -8637,6 +8638,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 29972242827,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 29972242827,
 "tcbg": "Giãn xây"
 },
