@@ -32,7 +32,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=4`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=5`).then(r => r.json()),
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -86,6 +86,52 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: .02 }));
   m.position.y = gi * .02; m.renderOrder = -10 + gi; scene.add(m);
+}
+
+// ---------- ảnh nét cao: tải từng ô 1024px khi phóng to (chỉ vùng đang xem) ----------
+const TILES = [];
+for (const [gi, g] of data.meta.grounds.entries()) {
+  const T = g.tiles; if (!T) continue;
+  const c = g.corners.map(([x, z]) => [x - W / 2, z - H / 2]);
+  const P = (u, v) => [0, 1].map(k => c[0][k] * (1 - u) * (1 - v) + c[1][k] * u * (1 - v) + c[2][k] * u * v + c[3][k] * (1 - u) * v);
+  const bm = g.img === 'nen-ocp3' ? (small ? 2048 : 4096) : (small ? 1536 : 3072);
+  const basePpm = bm / Math.max(T.w, T.h) * T.w / Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]);
+  for (let r = 0; r < T.ny; r++) for (let q = 0; q < T.nx; q++) {
+    if (T.b[r * T.nx + q] !== '1') continue;
+    const u0 = q * T.ts / T.w, v0 = r * T.ts / T.h, u1 = Math.min(1, (q + 1) * T.ts / T.w), v1 = Math.min(1, (r + 1) * T.ts / T.h);
+    const cs = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)];
+    const xs = cs.map(p => p[0]), zs = cs.map(p => p[1]);
+    TILES.push({ url: `tiles/${g.img}/${r}_${q}.webp`, cs, gi, basePpm, bb: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)], m: null, st: 0, used: 0 });
+  }
+}
+let tLoading = 0, tLast = 0, tUse = 0;
+const tLoader = new THREE.TextureLoader();
+function loadTile(t) {
+  t.st = 1; tLoading++;
+  tLoader.load(t.url + '?v=1', tex => {
+    tLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
+    t.m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    t.m.position.y = t.gi * .02 + .01; t.m.renderOrder = -5 + t.gi * .01; scene.add(t.m); t.st = 2;
+  }, undefined, () => { tLoading--; t.st = 3 });
+}
+function updateTiles(now) {
+  if (!TILES.length || now - tLast < 200) return; tLast = now;
+  const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360), hw = hh * camera.aspect;
+  const spm = canvas.clientHeight * renderer.getPixelRatio() / (2 * hh);
+  const tx = controls.target.x, tz = controls.target.z, mx = hw * 1.15, mz = hh * 1.15;
+  const want = [];
+  for (const t of TILES) {
+    const inView = FLAT && spm > t.basePpm * 1.1 && t.bb[2] > tx - mx && t.bb[0] < tx + mx && t.bb[3] > tz - mz && t.bb[1] < tz + mz;
+    if (t.m) t.m.visible = inView;
+    if (inView) { t.used = ++tUse; if (!t.st) want.push(t) }
+  }
+  want.sort((a, b) => Math.hypot((a.bb[0] + a.bb[2]) / 2 - tx, (a.bb[1] + a.bb[3]) / 2 - tz) - Math.hypot((b.bb[0] + b.bb[2]) / 2 - tx, (b.bb[1] + b.bb[3]) / 2 - tz));
+  for (const t of want) { if (tLoading >= 6) break; loadTile(t) }
+  const live = TILES.filter(t => t.st === 2), MAX = small ? 60 : 140;
+  if (live.length > MAX) live.sort((a, b) => a.used - b.used).slice(0, live.length - MAX).forEach(t => { if (t.m.visible) return; scene.remove(t.m); t.m.geometry.dispose(); t.m.material.map.dispose(); t.m.material.dispose(); t.m = null; t.st = 0 });
 }
 // ---------- lots ----------
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -480,7 +526,7 @@ renderer.setAnimationLoop(t => {
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
   controls.update();
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); }
-  placeBadges(); renderer.render(scene, camera); placeLabels();
+  updateTiles(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
