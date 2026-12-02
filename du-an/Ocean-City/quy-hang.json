@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:31 02/12/2026",
+"updated": "14:40 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -978,10 +978,15 @@
 "VHS"
 ],
 "loai": "Shophouse",
-"dt": "84.0",
+"dt": "84",
 "dtxd": "323.9",
-"tcbg": "Hoàn thiện",
-"gia": 19044946970
+"tcbg": "Bàn giao hoàn thiện",
+"gia": 19044946970,
+"bg": {
+"tttd": 15847138226,
+"tts": 14657834002,
+"vay": 16723259005
+}
 },
 "KĐ6-103": {
 "src": [
@@ -1976,10 +1981,15 @@
 "VHS"
 ],
 "loai": "Shophouse",
-"dt": "84.0",
+"dt": "84",
 "dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 18774482411
+"tcbg": "Bàn giao hoàn thiện",
+"gia": 18774482411,
+"bg": {
+"tttd": 15622218408,
+"tts": 14449852830,
+"vay": 16485861050
+}
 },
 "KĐ8-51": {
 "src": [
@@ -2848,21 +2858,31 @@
 "src": [
 "VHS"
 ],
-"loai": "Biệt thự song lập",
+"loai": "Biệt thự Song lập",
 "dt": "168.8",
 "dtxd": "377.1",
-"tcbg": "Thô",
-"gia": 38496153378
+"tcbg": "Bàn giao thô",
+"gia": 38496153378,
+"bg": {
+"tttd": 38304528863,
+"tts": 35444532982,
+"vay": 39639193608
+}
 },
 "NT2-109": {
 "src": [
 "VHS"
 ],
-"loai": "Biệt thự song lập",
+"loai": "Biệt thự Song lập",
 "dt": "168.8",
 "dtxd": "377.1",
-"tcbg": "Thô",
-"gia": 38496153378
+"tcbg": "Bàn giao thô",
+"gia": 38496153378,
+"bg": {
+"tttd": 38304528863,
+"tts": 35444532982,
+"vay": 39639193608
+}
 },
 "NT2-110": {
 "src": [
@@ -5874,11 +5894,16 @@
 "src": [
 "VHS"
 ],
-"loai": "Biệt thự shop",
-"dt": "153.0",
+"loai": "Biệt thự Shop",
+"dt": "153",
 "dtxd": "324.2",
-"tcbg": "Thô",
-"gia": 25675298448
+"tcbg": "Bàn giao thô",
+"gia": 25675298448,
+"bg": {
+"tttd": 25734686505,
+"tts": 23798342788,
+"vay": 26638313573
+}
 },
 "VTĐ5-33": {
 "src": [
@@ -5888,7 +5913,7 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.0",
-"tcbg": "Thô",
+"tcbg": "Bàn giao thô",
 "huong": "Tây Bắc",
 "gia": 25892724780,
 "bg": {
@@ -5904,7 +5929,7 @@
 {
 "src": "VHS",
 "gia": 25892724780,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -9532,7 +9557,7 @@
 {
 "src": "VHS",
 "gia": 22987172447,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -9567,7 +9592,7 @@
 {
 "src": "VHS",
 "gia": 22970866780,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô"
 }
 ]
 },
