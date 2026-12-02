@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "12:01 02/12/2026",
+"updated": "12:05 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -1921,13 +1921,7 @@
 "loai": "Thô có thang",
 "dt": "75.0",
 "dtxd": "242.4",
-"tcbg": "LK",
-"gia": 12976039048,
-"bg": {
-"tttd": 12911000000,
-"tts": 11944000000,
-"vay": 13362000000
-}
+"tcbg": "LK"
 },
 "SX3-16": {
 "src": [
@@ -2068,13 +2062,7 @@
 "loai": "Thô có thang",
 "dt": "75.0",
 "dtxd": "240.7",
-"tcbg": "LK",
-"gia": 13945786466,
-"bg": {
-"tttd": 13876000000,
-"tts": 12837000000,
-"vay": 14360000000
-}
+"tcbg": "LK"
 },
 "SX3-35": {
 "src": [
@@ -3574,13 +3562,7 @@
 "loai": "Thô có thang",
 "dt": "75.0",
 "dtxd": "250.7",
-"tcbg": "LK",
-"gia": 12970271573,
-"bg": {
-"tttd": 12905000000,
-"tts": 11939000000,
-"vay": 13356000000
-}
+"tcbg": "LK"
 },
 "SX5-25": {
 "src": [
@@ -5476,13 +5458,7 @@
 "loai": "Hoàn thiện Tầng 1",
 "dt": "100.0",
 "dtxd": "353.3",
-"tcbg": "LK",
-"gia": 24593896036,
-"bg": {
-"tttd": 20576000000,
-"tts": 19036000000,
-"vay": 25453000000
-}
+"tcbg": "14/09/2026"
 },
 "TL-1192": {
 "src": [
@@ -5753,18 +5729,17 @@
 },
 "TL-1242": {
 "src": [
-"AKA",
 "HD Homes",
 "SVH",
 "Tân Thời Đại",
 "VNX",
 "Việt Á Land"
 ],
-"loai": "LK",
+"loai": "Liền kề shop",
 "dt": "100.0",
 "dtxd": "361.0",
-"tcbg": "Thô",
-"quy": "Độc quyền AKA",
+"tcbg": "14/09/2026",
+"gia": 21448902660,
 "offers": [
 {
 "src": "Việt Á Land",
@@ -5935,30 +5910,13 @@
 },
 "TL-131": {
 "src": [
-"QHomes",
 "Việt Á Land"
 ],
-"loai": "Liền kề",
+"loai": "LK Áp góc",
 "dt": "100.2",
 "dtxd": "295.6",
 "tcbg": "Giãn xây",
-"gia": 18884649595,
-"bg": {
-"tts": 17670131288,
-"vay": 19451424805
-},
-"offers": [
-{
-"src": "QHomes",
-"gia": 18884649595,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Việt Á Land",
-"gia": 18884649595,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 18884649595
 },
 "TL-133": {
 "src": [
@@ -6515,7 +6473,6 @@
 },
 "TL-317": {
 "src": [
-"QHomes",
 "THP",
 "Việt Á Land"
 ],
@@ -6528,11 +6485,6 @@
 {
 "src": "THP",
 "gia": 2063346341
-},
-{
-"src": "QHomes",
-"gia": 23639096595,
-"tcbg": "Giãn xây"
 },
 {
 "src": "Việt Á Land",
@@ -6809,28 +6761,6 @@
 "dtxd": "293.0",
 "tcbg": "Giãn xây",
 "gia": 24018738574
-},
-"TL-429": {
-"src": [
-"Phúc Lộc"
-],
-"loai": "LK",
-"dtxd": "307.7",
-"tcbg": "Giãn xây",
-"bg": {
-"tts": 17392000000
-}
-},
-"TL-431": {
-"src": [
-"Phúc Lộc"
-],
-"loai": "LK",
-"dtxd": "307.7",
-"tcbg": "Giãn xây",
-"bg": {
-"tts": 17392000000
-}
 },
 "TL-435": {
 "src": [
@@ -7226,17 +7156,11 @@
 },
 "TL-813": {
 "src": [
-"QHomes",
 "THP"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dtxd": "314.5",
-"tcbg": "Thô",
-"gia": 17966554514,
-"bg": {
-"tts": 16700919741,
-"vay": 19306070146
-}
+"tcbg": "Thô"
 },
 "TL-815": {
 "src": [
@@ -7824,16 +7748,10 @@
 "SVH",
 "Tân Thời Đại"
 ],
-"loai": "Thô không thang",
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "233.0",
-"tcbg": "LK",
-"gia": 14920137820,
-"bg": {
-"tttd": 14920000000,
-"tts": 13803000000,
-"vay": 15441000000
-}
+"tcbg": "Thô (không thang)"
 },
 "TL-917": {
 "src": [
@@ -8338,30 +8256,13 @@
 },
 "TĐ29-91": {
 "src": [
-"QHomes",
 "Việt Á Land"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "225.9",
 "tcbg": "Giãn xây",
-"gia": 13331850268,
-"bg": {
-"tts": 12485836578,
-"vay": 13726656656
-},
-"offers": [
-{
-"src": "QHomes",
-"gia": 13331850268,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Việt Á Land",
-"gia": 13331850268,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 13331850268
 },
 "TĐ29-95": {
 "src": [
@@ -8697,7 +8598,6 @@
 },
 "TĐX13-14": {
 "src": [
-"QHomes",
 "THP",
 "Việt Á Land"
 ],
@@ -8706,16 +8606,7 @@
 "dtxd": "351.7",
 "tcbg": "Thô",
 "gia": 15180276008,
-"bg": {
-"tts": 14042434399,
-"vay": 15711268759
-},
 "offers": [
-{
-"src": "QHomes",
-"gia": 15180276008,
-"tcbg": "Thô"
-},
 {
 "src": "Việt Á Land",
 "gia": 15180276008,
@@ -9184,30 +9075,12 @@
 },
 "VN48-122": {
 "src": [
-"CEN HN",
 "THP"
 ],
-"loai": "Liền kề",
-"dt": "100.0",
-"dtxd": "296.2",
+"loai": "LK",
+"dt": "VN48",
 "tcbg": "Giãn xây",
-"gia": 14760790327,
-"bg": {
-"tts": 13624531834
-},
-"quy": "Độc quyền CEN HN",
-"offers": [
-{
-"src": "THP",
-"gia": 14153222135,
-"tcbg": "Giãn xây"
-},
-{
-"src": "CEN HN",
-"gia": 14760790327,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 14153222135
 },
 "VN48-123": {
 "src": [
@@ -9759,30 +9632,13 @@
 },
 "VN48-336": {
 "src": [
-"QHomes",
 "Việt Á Land"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "100.0",
 "dtxd": "304.3",
 "tcbg": "Giãn xây",
-"gia": 15066998234,
-"bg": {
-"tts": 14143475132,
-"vay": 15497975681
-},
-"offers": [
-{
-"src": "QHomes",
-"gia": 15066998234,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Việt Á Land",
-"gia": 15066998234,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 15066998234
 },
 "VN48-338": {
 "src": [
@@ -9965,17 +9821,6 @@
 "dt": "VN48",
 "tcbg": "Giãn xây",
 "gia": 18207690485
-},
-"VN48-418": {
-"src": [
-"Phúc Lộc"
-],
-"loai": "LK",
-"dtxd": "293.0",
-"tcbg": "Giãn xây",
-"bg": {
-"tts": 18712000000
-}
 },
 "VN48-420": {
 "src": [
@@ -10318,31 +10163,13 @@
 },
 "VN48-520": {
 "src": [
-"Phúc Lộc",
-"QHomes",
 "Việt Á Land"
 ],
 "loai": "Liền kề",
 "dt": "100.0",
 "dtxd": "291.6",
 "tcbg": "Giãn xây",
-"gia": 15548372671,
-"bg": {
-"tts": 14580309091,
-"vay": 16000135674
-},
-"offers": [
-{
-"src": "QHomes",
-"gia": 15548372671,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Việt Á Land",
-"gia": 15548372671,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 15548372671
 },
 "VN48-526": {
 "src": [
@@ -10594,17 +10421,6 @@
 "tcbg": "Giãn xây",
 "gia": 15402063284
 },
-"VN48-67": {
-"src": [
-"Phúc Lộc"
-],
-"loai": "SL",
-"dtxd": "401.3",
-"tcbg": "Giãn xây",
-"bg": {
-"tts": 23841000000
-}
-},
 "VN48-68": {
 "src": [
 "THP",
@@ -10698,30 +10514,12 @@
 },
 "VN48-82": {
 "src": [
-"CEN HN",
 "THP"
 ],
-"loai": "Liền kề",
-"dt": "100.0",
-"dtxd": "322.5",
+"loai": "LK",
+"dt": "VN48",
 "tcbg": "Giãn xây",
-"gia": 15021686643,
-"bg": {
-"tts": 13883839141
-},
-"quy": "Độc quyền CEN HN",
-"offers": [
-{
-"src": "THP",
-"gia": 14397939084,
-"tcbg": "Giãn xây"
-},
-{
-"src": "CEN HN",
-"gia": 15021686643,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 14397939084
 },
 "VN48-83": {
 "src": [
@@ -10740,20 +10538,6 @@
 "loai": "Giãn xây",
 "dt": "VN48-85",
 "gia": 2465890047
-},
-"VN48-86": {
-"src": [
-"CEN HN"
-],
-"loai": "Liền kề",
-"dt": "100.0",
-"dtxd": "322.5",
-"tcbg": "Giãn xây",
-"gia": 15132700560,
-"bg": {
-"tts": 13984401068
-},
-"quy": "Độc quyền CEN HN"
 },
 "VN48-87": {
 "src": [
@@ -11297,20 +11081,6 @@
 "dt": "VN59-226",
 "gia": 5375422261
 },
-"VN59-25": {
-"src": [
-"CEN HN"
-],
-"loai": "Liền kề",
-"dt": "105.0",
-"dtxd": "368.8",
-"tcbg": "Giãn xây",
-"gia": 17241812332,
-"bg": {
-"tts": 15935186560
-},
-"quy": "Độc quyền CEN HN"
-},
 "VN59-260": {
 "src": [
 "THP"
@@ -11535,7 +11305,6 @@
 },
 "VN60-09": {
 "src": [
-"QHomes",
 "THP",
 "Việt Á Land"
 ],
@@ -11544,16 +11313,7 @@
 "dtxd": "447.9",
 "tcbg": "Giãn xây",
 "gia": 41844732056,
-"bg": {
-"tts": 39007550153,
-"vay": 43168750278
-},
 "offers": [
-{
-"src": "QHomes",
-"gia": 41844732056,
-"tcbg": "Giãn xây"
-},
 {
 "src": "Việt Á Land",
 "gia": 41844732056,
@@ -11812,30 +11572,13 @@
 },
 "VN66-01": {
 "src": [
-"CEN HN",
 "Việt Á Land"
 ],
-"loai": "Song lập",
+"loai": "SL",
 "dt": "297.0",
 "dtxd": "480.3",
 "tcbg": "Giãn xây",
-"gia": 33811948139,
-"bg": {
-"tts": 31032580564
-},
-"quy": "Độc quyền CEN HN",
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 33371294720,
-"tcbg": "Giãn xây"
-},
-{
-"src": "CEN HN",
-"gia": 33811948139,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 33371294720
 },
 "VN66-03": {
 "src": [
@@ -11878,7 +11621,6 @@
 },
 "VN66-23": {
 "src": [
-"Phúc Lộc",
 "Việt Á Land"
 ],
 "loai": "SL",
@@ -12538,17 +12280,6 @@
 "dt": "270.8",
 "dtxd": "482.3",
 "tcbg": "Giãn xây"
-},
-"VN72-04": {
-"src": [
-"Phúc Lộc"
-],
-"loai": "SL",
-"dtxd": "460.1",
-"tcbg": "Giãn xây",
-"bg": {
-"tts": 27173000000
-}
 },
 "VN72-05": {
 "src": [
@@ -14860,13 +14591,7 @@
 "loai": "Thô có thang",
 "dt": "100.0",
 "dtxd": "335.0",
-"tcbg": "LK",
-"gia": 16905380286,
-"bg": {
-"tttd": 16820000000,
-"tts": 15561000000,
-"vay": 17408000000
-}
+"tcbg": "LK"
 },
 "VT-218": {
 "src": [
@@ -17152,13 +16877,7 @@
 "loai": "Thô có thang",
 "dt": "348.2",
 "dtxd": "509.1",
-"tcbg": "ĐL",
-"gia": 41823771653,
-"bg": {
-"tttd": 41614000000,
-"tts": 38494000000,
-"vay": 43070000000
-}
+"tcbg": "ĐL"
 },
 "VT41-03": {
 "src": [
@@ -17264,13 +16983,7 @@
 "loai": "Thô có thang",
 "dt": "225.0",
 "dtxd": "376.1",
-"tcbg": "SL",
-"gia": 26531374956,
-"bg": {
-"tttd": 26398000000,
-"tts": 24419000000,
-"vay": 27322000000
-}
+"tcbg": "SL"
 },
 "VT41-106": {
 "src": [
@@ -21603,16 +21316,6 @@
 "tcbg": "Thô",
 "gia": 27091000000
 },
-"VT62-66": {
-"src": [
-"AKA"
-],
-"loai": "BTĐL",
-"dt": "381.8",
-"dtxd": "525.6",
-"tcbg": "Thô",
-"quy": "Độc quyền AKA"
-},
 "VT64-03": {
 "src": [
 "Việt Á Land"
@@ -21650,16 +21353,6 @@
 "dtxd": "385.0",
 "tcbg": "Thô",
 "gia": 30488000000
-},
-"VT64-26": {
-"src": [
-"AKA"
-],
-"loai": "BTSL",
-"dt": "271.0",
-"dtxd": "450.2",
-"tcbg": "Thô",
-"quy": "Độc quyền AKA"
 }
 },
 "check": {
@@ -21851,29 +21544,16 @@
 "QCBest",
 "SVH"
 ],
-"loai": "Thô có thang",
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "249.2",
-"tcbg": "LK",
+"tcbg": "Thô có thang",
 "huong": "Tây Nam",
 "gia": 13046842227,
 "bg": {
-"tttd": 12981000000,
-"tts": 12009000000,
-"vay": 13435000000
+"tts": 12537707221,
+"vay": 13435290807
 },
-"offers": [
-{
-"src": "QCBest",
-"gia": 13046842227,
-"tcbg": "LK"
-},
-{
-"src": "Newstarland",
-"gia": 13046842227,
-"tcbg": "Thô có thang"
-}
-],
 "why": "bảng hàng ghi Check admin"
 },
 "SX28-07": {
@@ -23620,6 +23300,16 @@
 "dt": "Vịnh Ngọc",
 "tcbg": "LK"
 },
+"TL-429": {
+"loai": "LK",
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TL-431": {
+"loai": "LK",
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "TL-783": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -23725,6 +23415,11 @@
 "tcbg": "Giãn xây",
 "gia": 13424878176
 },
+"VN48-418": {
+"loai": "LK",
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VN48-582": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -23740,6 +23435,11 @@
 "tcbg": "Giãn xây",
 "gia": 17190010141
 },
+"VN48-67": {
+"loai": "SL",
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VN48-77": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -23748,6 +23448,13 @@
 "tcbg": "Giãn xây",
 "gia": 34996367378
 },
+"VN48-86": {
+"loai": "Liền kề",
+"dt": "100.0",
+"gia": 15132700560,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VN55-32": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
@@ -23755,6 +23462,13 @@
 "dt": "VN55",
 "tcbg": "Giãn xây",
 "gia": 26934393204
+},
+"VN59-25": {
+"loai": "Liền kề",
+"dt": "105.0",
+"gia": 17241812332,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VN59-290": {
 "since": "30/11/2026",
@@ -23818,6 +23532,11 @@
 "dt": "ĐL",
 "tcbg": "525.1",
 "gia": 4410840000
+},
+"VN72-04": {
+"loai": "SL",
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VN74-01": {
 "since": "30/11/2026",
@@ -23917,6 +23636,18 @@
 "dtxd": "493.2",
 "tcbg": "Thô có thang",
 "gia": 355500000000
+},
+"VT62-66": {
+"loai": "BTĐL",
+"dt": "381.8",
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT64-26": {
+"loai": "BTSL",
+"dt": "271.0",
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 }
 }
 }
