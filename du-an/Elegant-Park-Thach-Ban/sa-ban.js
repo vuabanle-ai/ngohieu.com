@@ -119,7 +119,7 @@ const sideTex = (() => {               // tường hông/sau: sơn kem, ô cửa
   g.fillStyle = '#d9d0c1'; g.fillRect(0, 470, 256, 42);
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t })();
 // ảnh phối cảnh đã có ánh sáng sẵn: dùng vật liệu không tính đèn, chỉ tối nhẹ mặt khuất nắng
-const MATS = [new THREE.MeshBasicMaterial({ map: ldTex('tex-nhapho.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-shophouse.jpg?v=1'), vertexColors: true }),
+const MATS = [new THREE.MeshBasicMaterial({ map: ldTex('tex-nhapho.jpg?v=2'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-shophouse.jpg?v=1'), vertexColors: true }),
   new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-mai.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc-np.jpg?v=2'), vertexColors: true })];
 // kiến trúc theo dãy (đúng phối cảnh CĐT), mỗi dãy 1 kiểu:
 //  - dãy shophouse mặt đường Thạch Bàn + đường 22m (LK1-01 → LK1-18): mặt tiền shophouse cột trụ, lam đen; căn góc = khối góc ENCHANTÉ
