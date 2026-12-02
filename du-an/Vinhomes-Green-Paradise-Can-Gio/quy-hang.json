@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:50 02/12/2026",
+"updated": "12:01 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -23485,111 +23485,209 @@
 "sold": {
 "AS14-02": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "109.8",
+"tcbg": "Thô",
+"gia": 28094267062
 },
 "AS20-02": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"dt": "LK",
+"tcbg": "127.4"
 },
 "AS22-17": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "AS22",
+"tcbg": "Thô",
+"gia": 20873934467
 },
 "AS23-14": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "AS23",
+"tcbg": "Thô",
+"gia": 25928127061
 },
 "AS26-09": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "AS26-09",
+"dt": "Vịnh Ngọc",
+"tcbg": "LK"
 },
 "AS30-10": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "75.0",
+"tcbg": "Thô",
+"gia": 14675301834
 },
 "AS30-16": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "AS30-16",
+"dt": "Vịnh Ngọc",
+"tcbg": "LK"
 },
 "AS30-18": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "AS30-18",
+"dt": "Vịnh Ngọc",
+"tcbg": "LK"
 },
 "AS4-189": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "AS4",
+"tcbg": "Thô",
+"gia": 35246043169
 },
 "AS4-59": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "125.0",
+"tcbg": "Thô",
+"gia": 24695680978
 },
 "SX2-12": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "262.4",
+"tcbg": "Thô có thang",
+"gia": 80000000000
 },
 "SX23-64": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dtxd": "314.5",
+"tcbg": "Thô"
 },
 "SX29-12": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 75000000000
 },
 "SX29-31": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "250.4",
+"tcbg": "Thô có thang",
+"gia": 75000000000
 },
 "SX30-02": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "290.5",
+"tcbg": "Thô có thang",
+"gia": 18468630542
 },
 "SX30-24": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "245.1",
+"tcbg": "Thô có thang",
+"gia": 17698123964
 },
 "SX31-02": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "438.4",
+"tcbg": "Thô có thang",
+"gia": 28111043702
 },
 "TL-119": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "TL-119",
+"dt": "Vịnh Ngọc",
+"tcbg": "LK"
 },
 "TL-783": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dtxd": "309.9",
+"tcbg": "Thô"
 },
 "TL-789": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dtxd": "309.9",
+"tcbg": "Thô"
 },
 "TL-825": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dtxd": "319.9",
+"tcbg": "Thô"
 },
 "TL-839": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "234.4",
+"tcbg": "Thô không thang",
+"gia": 15216626801
 },
 "TL-927": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "257.1",
+"tcbg": "Thô không thang",
+"gia": 21858965866
 },
 "TĐX13-35": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "TĐX13",
+"tcbg": "Thô",
+"gia": 19115375596
 },
 "TĐX15-14": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "TĐX15",
+"tcbg": "Thô",
+"gia": 17155929193
 },
 "TĐX15-21": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "TĐX15",
+"tcbg": "Thô",
+"gia": 18524075034
 },
 "TĐX16-01": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "TĐX16",
+"tcbg": "Thô",
+"gia": 112181701546
 },
 "TĐX18-08": {
 "since": "30/11/2026",
@@ -23597,67 +23695,129 @@
 },
 "TĐX2-29": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "TĐX2",
+"tcbg": "Giãn xây",
+"gia": 14514525369
 },
 "TĐX21-09": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "89.7",
+"tcbg": "Thô",
+"gia": 14605509745
 },
 "TĐX4-13": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "TĐX4",
+"tcbg": "Thô",
+"gia": 14620622723
 },
 "VN48-222": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "VN48",
+"tcbg": "Giãn xây",
+"gia": 13424878176
 },
 "VN48-582": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "VN48-582",
+"dt": "Vịnh Ngọc",
+"tcbg": "LK"
 },
 "VN48-60": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "LK",
+"dt": "100.0",
+"tcbg": "Giãn xây",
+"gia": 17190010141
 },
 "VN48-77": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN48",
+"tcbg": "Giãn xây",
+"gia": 34996367378
 },
 "VN55-32": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN55",
+"tcbg": "Giãn xây",
+"gia": 26934393204
 },
 "VN59-290": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN59",
+"tcbg": "Thô",
+"gia": 48017649995
 },
 "VN59-38": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN59",
+"tcbg": "Giãn xây",
+"gia": 39308641796
 },
 "VN59-83": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN59",
+"tcbg": "Giãn xây",
+"gia": 30637205077
 },
 "VN65-11": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "VN65-11",
+"dt": "Vịnh Ngọc",
+"tcbg": "ĐL"
 },
 "VN67-35": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN67",
+"tcbg": "Giãn xây",
+"gia": 34400974008
 },
 "VN68-13": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "ĐL",
+"dt": "VN68",
+"tcbg": "Giãn xây",
+"gia": 38298630260
 },
 "VN69-37": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN69",
+"tcbg": "Giãn xây",
+"gia": 33177554167
 },
 "VN71-11": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "356.3",
+"dt": "ĐL",
+"tcbg": "525.1",
+"gia": 4410840000
 },
 "VN74-01": {
 "since": "30/11/2026",
@@ -23665,51 +23825,98 @@
 },
 "VN77-14": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "209.3",
+"dt": "SL",
+"tcbg": "339.5",
+"gia": 2851800000
 },
 "VN90-20": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN90",
+"tcbg": "Giãn xây",
+"gia": 47083787459
 },
 "VN90-34": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN90",
+"tcbg": "Giãn xây",
+"gia": 35176882399
 },
 "VN91-23": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN91",
+"tcbg": "Giãn xây",
+"gia": 27172799386
 },
 "VN91-26": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN91",
+"tcbg": "Giãn xây",
+"gia": 27412793166
 },
 "VN91-30": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN91",
+"tcbg": "Giãn xây",
+"gia": 27870250699
 },
 "VN91-46": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "SL",
+"dt": "VN91",
+"tcbg": "Giãn xây",
+"gia": 62938900522
 },
 "VN92-51": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: THP"
+"why": "đại lý bôi đỏ / ghi đã bán: THP",
+"loai": "ĐL",
+"dt": "VN92",
+"tcbg": "Giãn xây",
+"gia": 35628608494
 },
 "VT-236": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "LK",
+"dtxd": "253.3",
+"tcbg": "Thô có thang",
+"gia": 14443200357
 },
 "VT41-112": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "SL",
+"dtxd": "368.6",
+"tcbg": "Thô có thang",
+"gia": 26453238914
 },
 "VT47A-12": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "VT47A-12",
+"dtxd": "189.5",
+"tcbg": "SL"
 },
 "VT57-09": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "ĐL",
+"dtxd": "493.2",
+"tcbg": "Thô có thang",
+"gia": 355500000000
 }
 }
 }
