@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:10 02/12/2026",
+"updated": "10:05 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2839,7 +2839,7 @@
 {
 "src": "VHS",
 "gia": 33030890149,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -11916,6 +11916,7 @@
 "Home Plus",
 "Newstarland",
 "SSM",
+"VHS",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -11949,6 +11950,11 @@
 {
 "src": "Home Plus",
 "gia": 19930418031
+},
+{
+"src": "VHS",
+"gia": 19930418031,
+"tcbg": "Bàn giao thô - có thang"
 }
 ]
 },
@@ -15843,7 +15849,7 @@
 {
 "src": "VHS",
 "gia": 20110081021,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô - có thang"
 }
 ],
 "why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
