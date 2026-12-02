@@ -32,7 +32,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=6`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=7`).then(r => r.json()),
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -79,7 +79,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=6`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=7`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -108,7 +108,7 @@ let tLoading = 0, tLast = 0, tUse = 0;
 const tLoader = new THREE.TextureLoader();
 function loadTile(t) {
   t.st = 1; tLoading++;
-  tLoader.load(t.url + '?v=3', tex => {
+  tLoader.load(t.url + '?v=4', tex => {
     tLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));
@@ -171,8 +171,8 @@ let carT = 0;
 function updateCars(now) {
   if (!carMesh) return; const dt = Math.min(.1, carT ? (now - carT) / 1000 : 0); carT = now;
   const d = camera.position.distanceTo(controls.target), spm = canvas.clientHeight / (2 * d * Math.tan(camera.fov * Math.PI / 360));
-  carMesh.visible = spm > .9; if (!carMesh.visible) return;
-  const sc = Math.max(1, Math.min(2.2, 3.2 / spm)); _s.set(sc, 1, sc);
+  carMesh.visible = spm > .3; if (!carMesh.visible) return;
+  const sc = Math.max(1, Math.min(3.5, 4 / spm)); _s.set(sc, 1, sc);
   CARS.forEach((c, i) => {
     const R = RD[c.k]; c.t += c.d * c.v * dt;
     if (c.t < 0 || c.t > R.len) { c.t = Math.max(0, Math.min(R.len, c.t)); nextRoad(c) }
