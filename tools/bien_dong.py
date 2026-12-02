@@ -37,6 +37,7 @@ DU_AN = {
     'du-an/The-Parkland/quy-hang.json': [(None, 'The Parkland – Imperia Ocean City', 'https://ngohieu.com/du-an/The-Parkland/')],
     'du-an/Imperia-The-Cityon/quy-hang.json': [(None, 'The CityOn - Imperia Ocean City', 'https://ngohieu.com/du-an/Imperia-The-Cityon/')],
     'du-an/The-Fullton-Regal/quy-hang.json': [(None, 'The Fullton Regal', 'https://ngohieu.com/du-an/The-Fullton-Regal/')],
+    'du-an/Elegant-Park-Thach-Ban/quy-hang.json': [(None, 'Elegant Park – MIK Thạch Bàn', 'https://ngohieu.com/du-an/Elegant-Park-Thach-Ban/')],
 }
 
 
@@ -49,6 +50,7 @@ def ty(v):
 DL_MAC_DINH = {
     'du-an/Imperia-The-Cityon/quy-hang.json': 'Joy Homes',
     'du-an/The-Parkland/quy-hang.json': 'Joy Homes',
+    'du-an/Elegant-Park-Thach-Ban/quy-hang.json': 'Bảng hàng F1',
 }
 MAX_DONG = 40   # tối đa số căn liệt kê trong 1 tin
 
