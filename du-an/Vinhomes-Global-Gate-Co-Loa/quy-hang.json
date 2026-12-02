@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "20:04 01/12/2026",
+"updated": "12:01 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -2024,55 +2024,106 @@
 "sold": {
 "AD-12": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "407.8",
+"tcbg": "Thô",
+"gia": 30840828926
 },
 "AD1-06": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "250.7",
+"tcbg": "Thô",
+"gia": 18939254359
 },
 "AD1-08": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "250.7",
+"tcbg": "Thô",
+"gia": 18812468203
 },
 "AD1-15": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "XẺ KHE",
+"dtxd": "352.2",
+"tcbg": "Thô"
 },
 "AD1-16": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 19367779192
 },
 "AD1-22": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 17970961587
 },
 "AD1-23": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "320.2",
+"tcbg": "VOS",
+"gia": 24202300671
 },
 "AD1-24": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 17957854041
 },
 "AD1-25": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "320.2",
+"tcbg": "VOS",
+"gia": 24075112706
 },
 "AD1-42": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "84.0",
+"dtxd": "334.9",
+"gia": 24256212501
 },
 "AD1-58": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 18259330903
 },
 "AD1-60": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 18285546270
 },
 "AD1-62": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "77.0",
+"dtxd": "306.8",
+"gia": 25130127578
 },
 "AD1-65": {
 "since": "30/11/2026",
@@ -2080,103 +2131,201 @@
 },
 "AD1-70": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "255.3",
+"gia": 20638948322
 },
 "AD10-05": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19947185018
 },
 "AD10-07": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "245.3",
+"tcbg": "Thô",
+"gia": 18193566537
 },
 "AD10-09": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "249.6",
+"gia": 19860268387
 },
 "AD10-10": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "249.6",
+"gia": 19860268387
 },
 "AD11-09": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19905273048
 },
 "AD2-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 20698615124
 },
 "AD2-29": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "320.2",
+"gia": 21832218851
 },
 "AD2-58": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 18193792346
 },
 "AD3-28": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 17480630415
 },
 "AD4-43": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "320.2",
+"tcbg": "VOS"
 },
 "AD4-50": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"tcbg": "Thô",
+"gia": 19356165170
 },
 "AD4-54": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"tcbg": "Thô"
 },
 "AD5-20": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 23858699505
 },
 "AD7-07": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "300.3",
+"tcbg": "Thô",
+"gia": 22285710755
 },
 "AD7-13": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "300.3",
+"tcbg": "Thô",
+"gia": 20465299250
 },
 "AD8-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 24330973586
 },
 "AD8-06": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "300.3",
+"tcbg": "Thô",
+"gia": 22185969233
 },
 "AD8-11": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 21323241200
 },
 "AD8-19": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "75.0",
+"tcbg": "Thô",
+"gia": 22497820494
 },
 "AD8-21": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 22962916169
 },
 "AD9-10": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "249.6",
+"gia": 19999244657
 },
 "AD9-11": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 21492664009
 },
 "AD9-48": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "249.6",
+"tcbg": "Thô",
+"gia": 23175664000
 },
 "AD9-54": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 25979186728
 },
 "CT1B.SP-14": {
 "loai": "TMDV",
@@ -2187,167 +2336,339 @@
 },
 "HG-07": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "320.6",
+"tcbg": "Thô",
+"gia": 25185604697
 },
 "HG1-02": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
+"loai": "Liền kề",
+"dtxd": "305.6",
+"tcbg": "Thô",
+"gia": 36912394703
 },
 "HG1-03": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
+"loai": "Liền kề",
+"dtxd": "305.4",
+"tcbg": "Thô",
+"gia": 36909630814
 },
 "HG1-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
+"loai": "Liền kề",
+"dtxd": "305.4",
+"tcbg": "Thô",
+"gia": 36704406404
 },
 "HG1-12": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.9",
+"tcbg": "Thô",
+"gia": 32712285892
 },
 "HG1-15": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "113.5",
+"dtxd": "437.5",
+"tcbg": "Thô",
+"gia": 52255150665
 },
 "HG1-35": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "250.4",
+"gia": 20178139990
 },
 "HG4-40": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "67.5",
+"dtxd": "268.1",
+"gia": 22241136412
 },
 "HG4-44": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt, Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt, Tân Long",
+"loai": "Liền kề",
+"dt": "67.5",
+"dtxd": "268.4",
+"tcbg": "Thô",
+"gia": 22574194348
 },
 "HG7-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Đơn Lập",
+"dtxd": "408.9",
+"tcbg": "Thô",
+"gia": 157722106345
 },
 "NN2-49": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17410411341
 },
 "NN2-63": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"tcbg": "HT=>Thô",
+"gia": 22401909994
 },
 "NN2-84": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "87.5",
+"dtxd": "316.4",
+"gia": 26700830369
 },
 "NN3-61": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 18086309037
 },
 "NN3-62": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17852740532
 },
 "NN3-78": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17852611421
 },
 "NN3-80": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17990080576
 },
 "NN3-83": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 18883630078
 },
 "NN4-49": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17032382878
 },
 "NN4-64": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17583306707
 },
 "NN4-67": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 18883630078
 },
 "NN4-75": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"tcbg": "HT=>Thô",
+"gia": 22401909994
 },
 "NN5-12": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 18491393501
 },
 "NN5-18": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 18463626192
 },
 "NN5-49": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 16916725146
 },
 "NN5-57": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17466798644
 },
 "NN5-62": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 17549288415
 },
 "NN5-71": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19021099233
 },
 "NN5-79": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "245.3",
+"tcbg": "HT-> thô",
+"gia": 20701412366
 },
 "NN5-80": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 22108494543
 },
 "NS2-47": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "67.5",
+"dtxd": "268.2",
+"gia": 22695545745
 },
 "NS2-48": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "250.7",
+"tcbg": "HT=>Thô",
+"gia": 23870175680
 },
 "NS2-49": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề Góc",
+"dtxd": "469.1",
+"tcbg": "Thô",
+"gia": 49821994205
 },
 "NS3-35": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt",
+"loai": "Liền kề",
+"dt": "67.5",
+"dtxd": "268.2",
+"tcbg": "Thô",
+"gia": 21041407971
 },
 "NS3-49": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề Góc",
+"dtxd": "469.1",
+"tcbg": "Thô",
+"gia": 49821994205
 },
 "NS4-13": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "67.5",
+"dtxd": "268.1",
+"gia": 21110200303
 },
 "NS4-36": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "251.0",
+"gia": 19538330805
 },
 "NS4-41": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "67.5",
+"gia": 21119704431
 },
 "NS4-43": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "67.5",
+"dtxd": "267.2",
+"tcbg": "Thô",
+"gia": 21274491389
 },
 "NS8-05": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "281.0",
+"gia": 25877869696
 },
 "NS8-11": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "251.8",
+"tcbg": "Thô",
+"gia": 30047732986
 },
 "NS8-25": {
 "since": "30/11/2026",
@@ -2355,359 +2676,714 @@
 },
 "NS9-01": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia, Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia, Đất Việt",
+"loai": "Liền kề Góc",
+"dtxd": "600.1",
+"tcbg": "Thô",
+"gia": 85161625166
 },
 "TN-34": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.6",
+"gia": 23290016335
 },
 "TN-35": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.6",
+"gia": 23142393647
 },
 "TN-36": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "305.8",
+"tcbg": "Thô có thang+bể phốt VOS",
+"gia": 31355268119
 },
 "TN-39": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
+"loai": "Liền kề",
+"dtxd": "305.6",
+"tcbg": "Thô có thang+ bể phốt VOS",
+"gia": 29687152659
 },
 "TN-61": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.6",
+"gia": 27519953475
 },
 "TN-69": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.6",
+"gia": 22608437539
 },
 "TN1-85": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "85.0",
+"dtxd": "343.4",
+"gia": 30202504290
 },
 "TN2-205": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "323.3",
+"tcbg": "Thô",
+"gia": 26585113947
 },
 "TN2-260": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "387.8",
+"gia": 30921909540
 },
 "TN2-269": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "364.0",
+"gia": 29117407658
 },
 "TN3-120": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"tcbg": "Thô",
+"gia": 19496205077
 },
 "TN3-230": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"tcbg": "Thô",
+"gia": 19803609004
 },
 "TN3-84": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Song Lập",
+"gia": 55565712762
 },
 "TN3-93": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "319.0",
+"gia": 24255120095
 },
 "TN4-146": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"gia": 18230544332
 },
 "TN4-94": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "249.1",
+"gia": 19147345628
 },
 "TN4-97": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "323.1",
+"gia": 24305640162
 },
 "TN5-106": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"gia": 20341566086
 },
 "TN5-108": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.4",
+"gia": 20491571396
 },
 "TN5-110": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.4",
+"gia": 20798975453
 },
 "TN5-174": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "252.7",
+"tcbg": "VOS",
+"gia": 21528161736
 },
 "TN6-107": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "305.6",
+"tcbg": "HT-> thô",
+"gia": 26593072757
 },
 "TN6-127": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "301.5",
+"gia": 27035120007
 },
 "TN6-136": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"tcbg": "Thô có thang+ bể phốt",
+"gia": 22934711546
 },
 "TN6-138": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.4",
+"tcbg": "Thô có thang+ bể phốt",
+"gia": 22840901784
 },
 "TN6-178": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "255.3",
+"tcbg": "Thô",
+"gia": 19957311110
 },
 "TN6-181": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "301.5",
+"tcbg": "Thô có thang+ bể phốt",
+"gia": 26822014423
 },
 "TN6-201": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "305.6",
+"tcbg": "Thô",
+"gia": 21507937016
 },
 "TN6-227": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "301.5",
+"gia": 27482191257
 },
 "TN6-242": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "249.1",
+"gia": 23424078194
 },
 "TN6-254": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "252.7",
+"tcbg": "HT-> thô",
+"gia": 21284974490
 },
 "TN6-274": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "252.7",
+"tcbg": "HT-> thô",
+"gia": 21284974490
 },
 "TN6-60": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.6",
+"gia": 24601408263
 },
 "TN6-72": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.4",
+"gia": 20875826467
 },
 "TN6-73": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.8",
+"gia": 24695361978
 },
 "TN6-80": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"gia": 19957311110
 },
 "TN6-82": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"gia": 19880460057
 },
 "TP1-21": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "85.0",
+"dtxd": "339.1",
+"gia": 35621930835
 },
 "TP1.1-02": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
+"loai": "HT>> thô",
+"dt": "108.0"
 },
 "TP1.1-20": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "107.8",
+"dtxd": "386.8",
+"gia": 41739079778
 },
 "TP1.1-24": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "107.7",
+"dtxd": "386.6",
+"gia": 44949708962
 },
 "TP2.SP-19": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"dtxd": "490.6",
+"tcbg": "HT tầng 1",
+"gia": 50344525595
 },
 "TP4-01": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "290.0",
+"dtxd": "775.8"
 },
 "TP4-31": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "101.9",
+"dtxd": "390.2",
+"gia": 42431857320
 },
 "TP4-33": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia, Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia, Đất Việt",
+"loai": "Liền kề",
+"dtxd": "391.0",
+"tcbg": "Thô",
+"gia": 47381645506
 },
 "TP4.1-03": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "325.7",
+"tcbg": "Thô",
+"gia": 31336890627
 },
 "TP4.1-112": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "325.6",
+"tcbg": "Thô",
+"gia": 24977712786
 },
 "TP4.1-124": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "325.7",
+"tcbg": "HT>> thô",
+"gia": 26989947466
 },
 "TP4.1-136": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Áp góc",
+"dtxd": "325.7",
+"tcbg": "VOS",
+"gia": 27996283796
 },
 "TP4.1-52": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "325.6",
+"gia": 28203393461
 },
 "TP4.4-54": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "323.0",
+"gia": 29540867177
 },
 "TP4.4-64": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "323.0",
+"tcbg": "Thô",
+"gia": 27880548558
 },
 "TP4.5-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "250.7",
+"tcbg": "Thồ vos",
+"gia": 26795379755
 },
 "TP4.5-12": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
+"loai": "HT>> thô",
+"dt": "63.0"
 },
 "TP4.5-14": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
+"loai": "HT>> thô",
+"dt": "63.0"
 },
 "TP4.5-15": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"tcbg": "Về ở sớm",
+"gia": 23131627196
 },
 "TP4.5-17": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 23082123816
 },
 "TP4.5-24": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "250.7",
+"gia": 23967275805
 },
 "TP4.5-28": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
+"loai": "Liền kề",
+"dtxd": "250.7",
+"tcbg": "HT-> thô",
+"gia": 22083429369
 },
 "TĐ1-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.8",
+"gia": 21012502639
 },
 "TĐ3-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.8",
+"gia": 20883537283
 },
 "TĐ4-19": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "325.6",
+"tcbg": "HT=>Thô",
+"gia": 28131039876
 },
 "TĐ4-25": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "325.6",
+"tcbg": "Thô",
+"gia": 23724806202
 },
 "TĐ4-29": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "324.6",
+"tcbg": "HT=>Thô",
+"gia": 28137552502
 },
 "TĐ4-30": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "324.6",
+"tcbg": "Thô",
+"gia": 23028915687
 },
 "TĐ4-34": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "324.6",
+"tcbg": "Thô",
+"gia": 23274376247
 },
 "TĐ4-43": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "115.5",
+"dtxd": "441.3",
+"gia": 37851869953
 },
 "TĐ7-01": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Đơn lập",
+"dt": "344.5",
+"dtxd": "666.2"
 },
 "TĐ7-03": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "102.0",
+"gia": 41000000000
 },
 "TĐ7-05": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "85.0",
+"gia": 32300000000
 },
 "TĐ7-07": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Long"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
+"loai": "Liền kề",
+"dt": "85.0",
+"gia": 30000000000
 },
 "TĐ7-66": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "85.0",
+"dtxd": "345.7",
+"gia": 32339244179
 },
 "TĐ8-01": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Đơn lập",
+"dt": "344.5",
+"dtxd": "666.2"
 },
 "TĐ8-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "85.0",
+"dtxd": "345.6",
+"gia": 30704600766
 },
 "VĐ10-13": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19340731562
 },
 "VĐ10-21": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19518185175
 },
 "VĐ10-27": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19717822934
 },
 "VĐ2-43": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 22661971762
 },
 "VĐ3-28": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 20525535285
 },
 "VĐ3-54": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 23262156485
 },
 "VĐ4-38": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 22557146941
 },
 "VĐ4-40": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 22667984289
 },
 "VĐ4-42": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "300.3",
+"gia": 22633829780
 },
 "VĐ6-29": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "112.5",
+"dtxd": "416.7",
+"gia": 33688310195
 },
 "VĐ6-52": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19325943488
 },
 "VĐ6-54": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 19473821771
 },
 "VĐ7-03": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "249.6",
+"gia": 22595373620
 },
 "VĐ7-04": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"gia": 22321614231
 }
 }
 }
