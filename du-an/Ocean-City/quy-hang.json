@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:51 02/12/2026",
+"updated": "12:01 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -15882,1271 +15882,2660 @@
 "sold": {
 "AD10-14": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21913747799
 },
 "AD11-14": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập  (Tặng sale VF3)",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21763692967
 },
 "AD11-18": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "120.0",
+"dtxd": "2845.0"
 },
 "AD11-36": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "182.56",
+"dtxd": "325.4",
+"tcbg": "Thô"
 },
 "AD16-01": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "Liền kề",
+"dt": "127.6",
+"dtxd": "397.3",
+"tcbg": "Thô",
+"gia": 20193735451
 },
 "AD16-05": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, TPL",
+"loai": "Villa",
+"dt": "91.0",
+"dtxd": "243.2",
+"tcbg": "Thô",
+"gia": 15628086131
 },
 "AD16-22": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "91.0",
+"dtxd": "243.2",
+"tcbg": "Thô",
+"gia": 15747911612
 },
 "AD19-42": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "64.0",
+"dtxd": "250.0",
+"tcbg": "Thô",
+"gia": 11069437352
 },
 "AD2-49": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 17163682956
 },
 "AD20-40": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "64.0",
+"dtxd": "250.0",
+"tcbg": "Thô",
+"gia": 11198537858
 },
 "AD20-42": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "64.0",
+"dtxd": "250.0",
+"tcbg": "Thô",
+"gia": 11198537858
 },
 "AD4-04": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "78.0",
+"dtxd": "294.9",
+"tcbg": "Thô",
+"gia": 14650633812
 },
 "AD5-04": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "85.0",
+"dtxd": "336.8",
+"tcbg": "Thô",
+"gia": 14527866425
 },
 "AD5-20": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "85.0",
+"dtxd": "336.8",
+"tcbg": "Thô",
+"gia": 14739460903
 },
 "AD6-22": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "383.9",
+"tcbg": "Thô",
+"gia": 20473918337
 },
 "AD6-26": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 20413455234
 },
 "AD6-32": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 20413455234
 },
 "AD6-44": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Shophouse",
+"dt": "140.0",
+"tcbg": "Thô"
 },
 "AD6-60": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 20365109423
 },
 "AD6-74": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 19741980641
 },
 "AD7-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21613638679
 },
 "AD7-19": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "120.0",
+"dtxd": "2845.0"
 },
 "AD7-22": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "120.0",
+"dtxd": "284.5"
 },
 "AD8-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập (Tặng sale VF3)",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21763692967
 },
 "AD8-34": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "120.0",
+"dtxd": "284.5"
 },
 "BX-08": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 26473897978
 },
 "BX-114": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 26175774456
 },
 "BX-17": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "364.0",
+"tcbg": "Thô có thang",
+"gia": 24065601087
 },
 "BX-194": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse",
+"dtxd": "479.7",
+"gia": 30925766332
 },
 "BX-210": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 29393435420
 },
 "BX-51": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "90.0",
+"tcbg": "Thô có thang",
+"gia": 19697999338
 },
 "BX-53": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "364.0",
+"tcbg": "Thô có thang",
+"gia": 23601176501
 },
 "BX-60": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "120.0",
+"tcbg": "Thô có thang",
+"gia": 26404332351
 },
 "CL10-124": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "263.1",
+"tcbg": "Thô có thang",
+"gia": 10322784068
 },
 "CL10-130": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "263.1",
+"tcbg": "Thô có thang",
+"gia": 10772857688
 },
 "CL10-181": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "257.0",
+"tcbg": "Thô có thang",
+"gia": 9271839899
 },
 "CL10-191": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "257.0",
+"tcbg": "Thô có thang",
+"gia": 9254629383
 },
 "CL10-200": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "91.0",
+"dtxd": "256.0",
+"tcbg": "Thô có thang",
+"gia": 13382088900
 },
 "CL10-26": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Thô có thang",
+"gia": 10941205050
 },
 "CL11-04": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK cạnh góc",
+"dt": "64.0",
+"tcbg": "Thô có thang",
+"gia": 11502488105
 },
 "CL11-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "264.3",
+"tcbg": "Thô có thang",
+"gia": 11360324392
 },
 "CL11-24": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Thô có thang",
+"gia": 10941205050
 },
 "CL11-72": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Thô có thang",
+"gia": 10958295199
 },
 "CL12-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "257.0",
+"tcbg": "Thô có thang",
+"gia": 10848561055
 },
 "CL12-12": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "98.0",
+"dtxd": "282.8",
+"tcbg": "Thô có thang",
+"gia": 15533369245
 },
 "CL12-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "72.0",
+"tcbg": "Thô có thang",
+"gia": 11138763522
 },
 "CL12-94": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "257.0",
+"tcbg": "Thô có thang",
+"gia": 9784568155
 },
 "CL13-05": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 12826960947
 },
 "CL13-109": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "286.1",
+"tcbg": "Thô có thang",
+"gia": 12191817015
 },
 "CL14-144": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "257.0",
+"tcbg": "Thô có thang",
+"gia": 10094878476
 },
 "CL14-64": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"gia": 10235120604
 },
 "CL15-13": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "112.5",
+"dtxd": "411.0",
+"tcbg": "Thô có thang",
+"gia": 21551360888
 },
 "CL15-14": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "112.5",
+"dtxd": "427.9",
+"tcbg": "Thô có thang",
+"gia": 21690606039
 },
 "CL5-74": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "329.6",
+"tcbg": "Thô có thang",
+"gia": 16989013564
 },
 "CL6-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "257.0",
+"tcbg": "Thô có thang",
+"gia": 10529759146
 },
 "CL6-12": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "98.0",
+"dtxd": "282.8",
+"tcbg": "Thô có thang",
+"gia": 14546963584
 },
 "CL6-136": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "264.3",
+"tcbg": "Thô có thang",
+"gia": 9718449159
 },
 "CL6-14": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "98.0",
+"dtxd": "282.8",
+"tcbg": "Thô có thang",
+"gia": 14209020983
 },
 "CL6-20": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô có thang",
+"gia": 9904209797
 },
 "CL6-22": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "256.9",
+"tcbg": "Thô có thang",
+"gia": 9685042719
 },
 "CL6-40": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô có thang",
+"gia": 10337547183
 },
 "CL6-50": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "259.3",
+"tcbg": "Thô có thang",
+"gia": 10195188971
 },
 "CL7-11": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "98.0",
+"dtxd": "282.8",
+"tcbg": "Thô có thang",
+"gia": 14064459552
 },
 "CL7-53": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "GÓC",
+"dt": "104.0",
+"tcbg": "Thô có thang",
+"gia": 16445457580
 },
 "CL8-116": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "91.0",
+"tcbg": "Thô có thang",
+"gia": 13448432584
 },
 "CL8-50": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "259.3",
+"tcbg": "Thô có thang",
+"gia": 11459765054
 },
 "CL8-70": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "91.0",
+"tcbg": "Thô có thang",
+"gia": 12970681817
 },
 "CL8-90": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "58.5",
+"tcbg": "Thô không thang",
+"gia": 8279733969
 },
 "CL9-10": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "58.5",
+"tcbg": "Hoàn thiện",
+"gia": 13620882982
 },
 "CX10-01": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - Góc",
+"dt": "75.9",
+"tcbg": "Thô không thang",
+"gia": 12870951799
 },
 "CX10-112": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "87.5",
+"tcbg": "Thô không thang",
+"gia": 13168032894
 },
 "CX10-118": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.7",
+"tcbg": "Thô không thang",
+"gia": 9952319672
 },
 "CX10-119": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.5",
+"tcbg": "Thô loại 3",
+"gia": 9938958098
 },
 "CX10-54": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "52.0",
+"tcbg": "Thô không thang",
+"gia": 7781799472
 },
 "CX11-01": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK-GÓC",
+"dt": "108.9",
+"tcbg": "Thô có thang",
+"gia": 18540744899
 },
 "CX11-102": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.7",
+"tcbg": "Thô loại 3",
+"gia": 11407301023
 },
 "CX11-104": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "62.5",
+"tcbg": "Thô loại 3",
+"gia": 11240131455
 },
 "CX11-125": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "91.0",
+"tcbg": "Thô",
+"gia": 13116966029
 },
 "CX11-128": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "87.5",
+"tcbg": "Thô loại 3",
+"gia": 13109870348
 },
 "CX11-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "65.0",
+"tcbg": "Thô có thang",
+"gia": 10503024852
 },
 "CX11-130": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "87.5",
+"tcbg": "Thô loại 3",
+"gia": 13109870348
 },
 "CX11-137": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "65.0",
+"tcbg": "Thô không thang",
+"gia": 10824511488
 },
 "CX11-139": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "65.0",
+"tcbg": "Thô không thang",
+"gia": 11054381974
 },
 "CX11-143": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "91.0",
+"tcbg": "Thô không thang",
+"gia": 14373619872
 },
 "CX11-146": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "87.5",
+"tcbg": "Thô loại 3",
+"gia": 13621331709
 },
 "CX11-150": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "253.0",
+"tcbg": "Thô loại 3",
+"gia": 11784265364
 },
 "CX11-160": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "253.0",
+"tcbg": "Thô loại 3",
+"gia": 12241561932
 },
 "CX11-162": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "253.0",
+"tcbg": "Thô loại 3",
+"gia": 12399307795
 },
 "CX11-33": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "252.0",
+"tcbg": "Thô không thang",
+"gia": 9685627862
 },
 "CX11-36": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "52.0",
+"tcbg": "Thô không thang",
+"gia": 7893406064
 },
 "CX11-54": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "52.0",
+"tcbg": "Thô không thang",
+"gia": 7893406061
 },
 "CX11-79": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - Góc",
+"dt": "118.1",
+"tcbg": "Thô không thang",
+"gia": 19758214148
 },
 "CX12-03": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"tcbg": "Thô không thang",
+"gia": 14260078007
 },
 "CX12-142": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "75.0",
+"tcbg": "Thô không thang",
+"gia": 13034455237
 },
 "CX13-04": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"tcbg": "Thô không thang",
+"gia": 12150184749
 },
 "CX13-20": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"tcbg": "Thô không thang",
+"gia": 10569695919
 },
 "CX14-03": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô không thang",
+"gia": 12160887134
 },
 "CX14-05": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô không thang",
+"gia": 11902954699
 },
 "CX14-62": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Biệt thự tứ lập",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 17593975969
 },
 "CX15-01": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK-GÓC",
+"dt": "103.85",
+"tcbg": "Thô không thang"
 },
 "CX15-04": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô không thang",
+"gia": 13614539857
 },
 "CX15-10": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô không thang",
+"gia": 12938727808
 },
 "CX15-109": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "112.0",
+"gia": 15567304510
 },
 "CX15-11": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "252.7",
+"tcbg": "Thô không thang",
+"gia": 10143437525
 },
 "CX15-13": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "254.8",
+"tcbg": "Hiện trạng",
+"gia": 10008873400
 },
 "CX15-153": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "319.1",
+"tcbg": "Thô không thang",
+"gia": 12986396711
 },
 "CX15-155": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô không thang",
+"gia": 12085562805
 },
 "CX15-161": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "319.8",
+"tcbg": "Thô không thang",
+"gia": 13882072502
 },
 "CX15-55": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Thô không thang",
+"gia": 9727525745
 },
 "CX15-59": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Thô không thang",
+"gia": 9778402853
 },
 "CX15-66": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô không thang",
+"gia": 12804514025
 },
 "CX15-73": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Thô không thang",
+"gia": 9800009270
 },
 "CX15-74": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "319.8",
+"tcbg": "Thô không thang",
+"gia": 13175743621
 },
 "CX15-76": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "319.1",
+"tcbg": "Thô không thang",
+"gia": 13372239594
 },
 "CX15-78": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - Góc",
+"dt": "110.4",
+"tcbg": "Thô không thang",
+"gia": 18941664272
 },
 "CX15-99": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK-GÓC",
+"dt": "147.2",
+"tcbg": "Thô không thang",
+"gia": 23866834471
 },
 "CX16-102": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "247.4",
+"tcbg": "Thô có thang",
+"gia": 10981762200
 },
 "CX16-107": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô không thang"
 },
 "CX16-151": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "91.0",
+"tcbg": "Thô",
+"gia": 12628764679
 },
 "CX16-159": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô không thang",
+"gia": 9158141360
 },
 "CX16-17": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "56.0",
+"tcbg": "Thô không thang",
+"gia": 8139477851
 },
 "CX16-80": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "56.0",
+"tcbg": "Thô không thang",
+"gia": 8526330573
 },
 "CX16-85": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"tcbg": "Thô không thang",
+"gia": 8046812715
 },
 "CX17-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "252.7",
+"tcbg": "Thô không thang",
+"gia": 11693332763
 },
 "CX17-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "254.8",
+"tcbg": "Thô không thang",
+"gia": 11266974371
 },
 "CX17-08": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "254.8",
+"tcbg": "Thô không thang",
+"gia": 11111871586
 },
 "CX17-10": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Thô không thang",
+"gia": 11611114063
 },
 "CX17-105": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "247.4",
+"tcbg": "Thô có thang",
+"gia": 9757488179
 },
 "CX17-154": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô có thang",
+"gia": 13850710278
 },
 "CX17-17": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "98.0",
+"tcbg": "Thô không thang",
+"gia": 14530763888
 },
 "CX17-18": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "252.7",
+"tcbg": "Thô không thang",
+"gia": 10674129481
 },
 "CX17-20": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "96.0",
+"tcbg": "Thô không thang",
+"gia": 14231112516
 },
 "CX17-51": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "247.1",
+"tcbg": "Thô không thang",
+"gia": 9218456811
 },
 "CX17-64": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "254.8",
+"tcbg": "Thô không thang",
+"gia": 10326540407
 },
 "CX17-65": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "98.0",
+"tcbg": "Thô không thang",
+"gia": 14530763888
 },
 "CX17-87": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "247.4",
+"tcbg": "Thô có thang",
+"gia": 10665002593
 },
 "CX17-91": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "247.6",
+"tcbg": "Thô có thang",
+"gia": 10435814133
 },
 "CX17-95": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô có thang",
+"gia": 10217005339
 },
 "CX17-97": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "91.0",
+"tcbg": "Thô có thang",
+"gia": 13090707770
 },
 "CX17-99": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "91.0",
+"tcbg": "Thô",
+"gia": 13086818418
 },
 "CX18-110": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "112.0",
+"dtxd": "320.2",
+"tcbg": "Hiện trạng",
+"gia": 18140582503
 },
 "CX18-141": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "75.0",
+"tcbg": "Thô có thang",
+"gia": 13264653605
 },
 "CX18-83": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "296.4",
+"tcbg": "Thô có thang",
+"gia": 12278247975
 },
 "CX2-123": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô không thang",
+"gia": 9234406306
 },
 "CX2-125": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô không thang",
+"gia": 9236557232
 },
 "CX2-171": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "91.0",
+"tcbg": "Thô có thang",
+"gia": 15034418549
 },
 "CX2-49": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "184.6",
+"tcbg": "Thô không thang",
+"gia": 10907195086
 },
 "CX3-146": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "98.0",
+"tcbg": "Thô không thang",
+"gia": 15266176245
 },
 "CX3-160": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "273.4",
+"tcbg": "Hiện trạng",
+"gia": 12667122283
 },
 "CX3-24": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "254.8",
+"tcbg": "Thô có thang",
+"gia": 10925103858
 },
 "CX3-66": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "64.0",
+"tcbg": "Hiện trạng",
+"gia": 10995307061
 },
 "CX3-79": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - Góc",
+"dt": "117.8",
+"tcbg": "Thô không thang",
+"gia": 19868699828
 },
 "CX4-35": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Biệt thự tứ lập",
+"dt": "119.0",
+"tcbg": "Thô không thang",
+"gia": 17046465402
 },
 "CX6-05": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "75.0",
+"tcbg": "Thô không thang",
+"gia": 13842698506
 },
 "CX6-06": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "162.0",
+"tcbg": "Thô không thang",
+"gia": 32436858732
 },
 "CX6-08": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "162.0",
+"gia": 33042027978
 },
 "CX6-16": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "162.0",
+"tcbg": "Thô không thang",
+"gia": 32946563795
 },
 "CX7-06": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "65.0",
+"tcbg": "Thô không thang",
+"gia": 11608062720
 },
 "CX7-102": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "251.7",
+"tcbg": "Thô không thang",
+"gia": 10530484566
 },
 "CX7-119": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.5",
+"tcbg": "Thô loại 3",
+"gia": 10080771899
 },
 "CX7-121": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.7",
+"tcbg": "Thô loại 3",
+"gia": 10082427486
 },
 "CX7-127": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "87.5",
+"dtxd": "247.7",
+"tcbg": "Thô loại 3",
+"gia": 12483050760
 },
 "CX7-132": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "252.0",
+"tcbg": "Thô không thang",
+"gia": 11039249615
 },
 "CX7-134": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "251.7",
+"tcbg": "Thô không thang",
+"gia": 11035990982
 },
 "CX7-149": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "253.0",
+"tcbg": "Thô loại 3",
+"gia": 10548044318
 },
 "CX7-153": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.7",
+"tcbg": "Thô loại 3",
+"gia": 10544479613
 },
 "CX7-157": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.7",
+"tcbg": "Thô loại 3",
+"gia": 10939171538
 },
 "CX7-159": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "62.5",
+"tcbg": "Thô loại 3",
+"gia": 11845740197
 },
 "CX7-161": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "62.5",
+"tcbg": "Thô loại 3",
+"gia": 11995535481
 },
 "CX7-99": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - Góc",
+"dt": "113.3",
+"tcbg": "Thô không thang",
+"gia": 18800274610
 },
 "CX8-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Thô có thang",
+"gia": 7918512073
 },
 "CX8-100": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK Góc",
+"dt": "113.25",
+"tcbg": "Thô không thang",
+"gia": 19492905833
 },
 "CX8-122": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "62.5",
+"tcbg": "Thô loại 3",
+"gia": 10455638343
 },
 "CX8-142": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "62.5",
+"tcbg": "Thô loại 3",
+"gia": 10458538895
 },
 "CX8-49": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "184.6",
+"tcbg": "Thô không thang",
+"gia": 10421591943
 },
 "CX8-78": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "78.0",
+"dtxd": "202.0",
+"tcbg": "Thô không thang",
+"gia": 11557726920
 },
 "CX9-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "48.0",
+"tcbg": "Thô có thang",
+"gia": 7718546659
 },
 "CX9-157": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "252.7",
+"tcbg": "Thô không thang",
+"gia": 10302900939
 },
 "CX9-162": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "62.5",
+"tcbg": "Thô không thang",
+"gia": 11883647548
 },
 "CX9-19": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "184.3",
+"tcbg": "Thô có thang",
+"gia": 11027368319
 },
 "HA1-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "56.0",
+"tcbg": "Thô không thang",
+"gia": 8260912090
 },
 "HA1-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "56.0",
+"tcbg": "Thô không thang",
+"gia": 8010871094
 },
 "HA1-90": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "123.5",
+"dtxd": "330.3",
+"tcbg": "Thô có thang",
+"gia": 18629121402
 },
 "HA2-22": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "184.6",
+"tcbg": "Thô không thang",
+"gia": 11861341411
 },
 "HA2-95": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Hiện trạng",
+"gia": 8397453921
 },
 "HA3-104": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "78.0",
+"dtxd": "281.7",
+"tcbg": "Thô có thang",
+"gia": 12992733264
 },
 "HA4-14": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "75.0",
+"tcbg": "Thô không thang",
+"gia": 12661701650
 },
 "HA6-15": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "105.0",
+"dtxd": "296.4",
+"tcbg": "Thô không thang",
+"gia": 16482724296
 },
 "HA6-36": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Biệt thự song lập",
+"dt": "197.5",
+"dtxd": "380.9",
+"tcbg": "Thô có thang",
+"gia": 37217706455
 },
 "HA6-37": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "105.0",
+"dtxd": "296.1",
+"tcbg": "Thô không thang",
+"gia": 15375657556
 },
 "HA6-38": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Biệt thự song lập",
+"dt": "150.0",
+"dtxd": "314.9",
+"tcbg": "Thô có thang",
+"gia": 26138071918
 },
 "HA6-75": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "295.8",
+"tcbg": "Thô không thang",
+"gia": 12237085132
 },
 "HA6-85": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "75.0",
+"tcbg": "Thô có thang",
+"gia": 12161520617
 },
 "HA7-41": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "252.7",
+"tcbg": "Thô không thang",
+"gia": 9384102264
 },
 "HA7-43": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "254.8",
+"tcbg": "Thô không thang",
+"gia": 9406374129
 },
 "HA7-83": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "254.8",
+"tcbg": "Thô không thang",
+"gia": 9743154886
 },
 "HA8-141": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "252.0",
+"tcbg": "Thô loại 1",
+"gia": 11495511473
 },
 "HA8-148": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "105.0",
+"dtxd": "296.4",
+"tcbg": "Thô có thang",
+"gia": 15907919375
 },
 "HA8-157": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "65.0",
+"tcbg": "Thô loại 1",
+"gia": 12199998397
 },
 "HA8-161": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "252.0",
+"tcbg": "Thô loại 1",
+"gia": 12561174164
 },
 "HA8-47": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "72.0",
+"tcbg": "Thô không thang",
+"gia": 10488311849
 },
 "HA9-135": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "251.3",
+"tcbg": "Thô loại 2",
+"gia": 10868942227
 },
 "HA9-162": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "296.4",
+"tcbg": "Thô có thang",
+"gia": 13864104204
 },
 "HA9-48": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "96.0",
+"tcbg": "Thô không thang",
+"gia": 14381933366
 },
 "KĐ-103": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "BTSL - Shop",
+"dt": "150.0",
+"tcbg": "Thô không thang"
 },
 "KĐ-105": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt",
+"loai": "Biệt thự song lập - Shop",
+"dtxd": "355.9",
+"tcbg": "Thô",
+"gia": 24143897077
 },
 "KĐ-113": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"dtxd": "355.9",
+"tcbg": "Thô không thang",
+"gia": 23668314641
 },
 "KĐ-115": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"dtxd": "355.9",
+"tcbg": "Thô không thang",
+"gia": 23668314641
 },
 "KĐ-176": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "312.4",
+"tcbg": "Thô không thang",
+"gia": 24014455171
 },
 "KĐ-192": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "105.0",
+"dtxd": "312.4",
+"tcbg": "Thô có thang",
+"gia": 22291157975
 },
 "KĐ-270": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL",
+"loai": "Shophouse",
+"dt": "75.0",
+"dtxd": "311.6",
+"tcbg": "Thô có thang",
+"gia": 15930708915
 },
 "KĐ-35": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL - Shop",
+"dt": "150",
+"dtxd": "355.9",
+"tcbg": "Thô không thang",
+"gia": 23721700202
 },
 "KĐ-59": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "ĐL - GÓC",
+"dt": "240.0",
+"tcbg": "Thô không thang",
+"gia": 53229007139
 },
 "KĐ-79": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Đơn lập",
+"dtxd": "477.4",
+"tcbg": "Thô có thang",
+"gia": 54311748873
 },
 "KĐ-95": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL Góc",
+"dt": "150.0",
+"tcbg": "Thô",
+"gia": 38925000000
 },
 "KĐ1-03": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL-Góc",
+"dt": "209,5",
+"tcbg": "Thô",
+"gia": 44500000000
 },
 "KĐ2-15": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - GÓC",
+"dt": "148.0",
+"tcbg": "Thô có thang",
+"gia": 33632630112
 },
 "KĐ5-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "84.0",
+"tcbg": "HT tầng 2-3-4",
+"gia": 21928897494
 },
 "KĐ5-136": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Shophouse - Xẻ khe",
+"dt": "108.0",
+"tcbg": "Hoàn thiện",
+"gia": 21898873383
 },
 "KĐ5-152": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland, TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland, TPL",
+"loai": "Shophouse",
+"dt": "108.0",
+"dtxd": "317.5",
+"tcbg": "Thô loại 2",
+"gia": 20651962764
 },
 "KĐ5-20": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "84.0",
+"tcbg": "HT tầng 2-3-4",
+"gia": 24026146856
 },
 "KĐ5-21": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "84.0",
+"tcbg": "HT tầng 2-3-4",
+"gia": 21243562415
 },
 "KĐ5-24": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "84.0",
+"tcbg": "HT tầng 2-3-4",
+"gia": 22175131401
 },
 "KĐ5-62": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Shophouse",
+"dt": "84.0",
+"tcbg": "Hoàn thiện",
+"gia": 18293037646
 },
 "KĐ5-67": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse",
+"dtxd": "316.6",
+"gia": 18897906765
 },
 "KĐ5-76": {
 "since": "29/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: VHS"
+"why": "đại lý bôi đỏ / ghi đã bán: VHS",
+"loai": "Shophouse",
+"dt": "84",
+"dtxd": "323.9",
+"tcbg": "Bàn giao hoàn thiện",
+"gia": 18925567236
 },
 "KĐ6-03": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "150.0",
+"tcbg": "Thô",
+"gia": 35895000000
 },
 "KĐ6-24": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL - Shop",
+"dt": "170",
+"dtxd": "399.7",
+"tcbg": "Thô có thang",
+"gia": 31248378611
 },
 "KĐ6-86": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL - Shop",
+"dt": "153",
+"dtxd": "351.1",
+"tcbg": "Thô có thang",
+"gia": 28751747469
 },
 "KĐ7-10": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "150.0",
+"tcbg": "Thô không thang",
+"gia": 29183359798
 },
 "KĐ7-117": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BTSL -Shop",
+"dt": "153.0",
+"dtxd": "351.1",
+"tcbg": "Thô có thang",
+"gia": 29274205924
 },
 "KĐ7-119": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BTSL -Shop",
+"dt": "153.0",
+"dtxd": "351.1",
+"tcbg": "Thô có thang",
+"gia": 29554039887
 },
 "KĐ7-15": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "170.0",
+"tcbg": "Thô có thang",
+"gia": 42165167671
 },
 "KĐ8-104": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "84.0",
+"tcbg": "Thô có thang",
+"gia": 20936596693
 },
 "KĐ8-106": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "323.9",
+"tcbg": "Hoàn Thiện",
+"gia": 21181610658
 },
 "KĐ8-155": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"gia": 18148477464
 },
 "KĐ8-157": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"gia": 18369048295
 },
 "KĐ8-95": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL",
+"loai": "Shophouse",
+"dt": "108.0",
+"dtxd": "317.5",
+"tcbg": "Thô có thang",
+"gia": 17099907438
 },
 "KĐ8-97": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL",
+"loai": "Shophouse",
+"dt": "108.0",
+"dtxd": "317.5",
+"tcbg": "Thô có thang",
+"gia": 17099907438
 },
 "KĐ8-98": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL",
+"loai": "Shophouse",
+"dt": "108.0",
+"dtxd": "317.5",
+"tcbg": "Thô có thang",
+"gia": 16974807728
 },
 "NT1-110": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô không thang"
 },
 "NT1-157": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "160",
+"dtxd": "377.1",
+"tcbg": "Thô có thang",
+"gia": 37813612837
 },
 "NT1-51": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BTSL",
+"dt": "141.0",
+"dtxd": "322.6",
+"tcbg": "Thô",
+"gia": 33079449653
 },
 "NT1-93": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô không thang"
 },
 "NT2-16": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "168.8",
+"tcbg": "Thô không thang"
 },
 "NT2-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BTSL",
+"dt": "141.7",
+"dtxd": "322.6",
+"tcbg": "Thô",
+"gia": 32324204812
 },
 "NT2-42": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Song lập",
+"dtxd": "319.3"
 },
 "NT2-73": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Song lập",
+"dtxd": "338.4",
+"tcbg": "Thô có thang",
+"gia": 32516536370
 },
 "NT2-81": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Song lập ghép cặp",
+"dtxd": "319.3"
 },
 "NT3-12": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "168.8",
+"tcbg": "Tự xây",
+"gia": 46381000000
 },
 "NT3-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "168.8",
+"tcbg": "Tự xây",
+"gia": 45688000000
 },
 "NT3-16": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "160.0",
+"tcbg": "Tự xây",
+"gia": 42483000000
 },
 "NT3-17": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "161.3",
+"tcbg": "Tự xây",
+"gia": 42835000000
 },
 "NT3-30": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "140.0",
+"tcbg": "Tự xây",
+"gia": 38799000000
 },
 "NT3-73": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "168.8",
+"tcbg": "Thô không thang",
+"gia": 45207280432
 },
 "NT3-78": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "160.0",
+"dtxd": "377.1",
+"tcbg": "Thô không thang"
 },
 "PB-102": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "383.9",
+"tcbg": "Thô",
+"gia": 23900495210
 },
 "PB10-21": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Liền kề",
+"dt": "294.00",
+"dtxd": "22658885052.0",
+"tcbg": "Hoàn thiện",
+"gia": 163000000000
 },
 "PB11-26": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề xẻ khe",
+"dt": "119.0",
+"dtxd": "336.2",
+"tcbg": "Hoàn thiện",
+"gia": 22182026899
 },
 "PB12-12": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "119.0",
+"dtxd": "336.2",
+"tcbg": "Hoàn thiện",
+"gia": 24575963187
 },
 "PB19-16": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "Shophouse",
+"dt": "122.5",
+"dtxd": "347.7",
+"tcbg": "Thô",
+"gia": 24089000000
 },
 "SB-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "109.2",
+"tcbg": "Thô có thang",
+"gia": 24218940347
 },
 "SB-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH xẻ khe",
+"dt": "145.6",
+"tcbg": "Thô có thang",
+"gia": 31033992206
 },
 "SB-227": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "109.2",
+"tcbg": "Thô có thang",
+"gia": 23358979487
 },
 "SB-231": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "109.2",
+"dtxd": "409.5",
+"tcbg": "Thô có thang",
+"gia": 23349076124
 },
 "SB-233": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "109.2",
+"tcbg": "Thô",
+"gia": 23411508958
 },
 "SB-235": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "109.2",
+"dtxd": "409.5",
+"tcbg": "Thô có thang",
+"gia": 23358979487
 },
 "SB-245": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "109.2",
+"tcbg": "Thô có thang",
+"gia": 23358979487
 },
 "SB-247": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "109.2",
+"tcbg": "Thô có thang",
+"gia": 24275064521
 },
 "SB-269": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "91.0",
+"tcbg": "Thô có thang",
+"gia": 21049148003
 },
 "SB-275": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "91.0",
+"dtxd": "358.3",
+"tcbg": "Thô có thang",
+"gia": 20132210514
 },
 "SB-293": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Newstarland"
+"why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
+"loai": "Shophouse",
+"dt": "127.4",
+"dtxd": "361.6",
+"tcbg": "Thô có thang",
+"gia": 20715621150
 },
 "SB-303": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "91.0",
+"tcbg": "Thô có thang",
+"gia": 23468902869
 },
 "SB-35": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "109.2",
+"gia": 24518489496
 },
 "SB10-108": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "233.1",
+"tcbg": "Thô có thang",
+"gia": 12700983083
 },
 "SB10-165": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "91.0",
+"dtxd": "241.1",
+"tcbg": "Thô có thang",
+"gia": 14263289680
 },
 "SB10-177": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "58.5",
+"dtxd": "240.4",
+"tcbg": "Thô có thang",
+"gia": 10329291550
 },
 "SB10-181": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "84.5",
+"dtxd": "241.1",
+"tcbg": "Thô có thang",
+"gia": 13429480501
 },
 "SB10-184": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "58.5",
+"tcbg": "Thô có thang",
+"gia": 9627974487
 },
 "SB10-197": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "58.5",
+"tcbg": "Thô có thang",
+"gia": 10133899391
 },
 "SB11-04": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "67.5",
+"tcbg": "Thô có thang",
+"gia": 12162084121
 },
 "SB11-06": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "67.5",
+"tcbg": "Thô có thang",
+"gia": 11931533275
 },
 "SB11-11": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "63.0",
+"tcbg": "Thô không thang",
+"gia": 10717500266
 },
 "SB12-87": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "67.5",
+"tcbg": "Thô có thang",
+"gia": 11417664769
 },
 "SB13-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "67.5",
+"tcbg": "Thô có thang",
+"gia": 11200748452
 },
 "SB14-63": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "67.5",
+"tcbg": "Thô không thang",
+"gia": 10669678312
 },
 "SB15-45": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "97.5",
+"tcbg": "HT 5 tầng",
+"gia": 19056106472
 },
 "SB6-316": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "91.0",
+"dtxd": "241.1",
+"tcbg": "Thô có thang",
+"gia": 14161958872
 },
 "SB7-37": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "84.5",
+"dtxd": "241.1",
+"tcbg": "Thô không thang",
+"gia": 12844412621
 },
 "SB8-219": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "58.5",
+"tcbg": "Thô có thang",
+"gia": 9741233192
 },
 "SB8-234": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "58.5",
+"tcbg": "Thô có thang",
+"gia": 9677661996
 },
 "SB9-223": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "84.5",
+"dtxd": "241.1",
+"tcbg": "Thô không thang",
+"gia": 12954096299
 },
 "SB9-376": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "58.5",
+"tcbg": "Thô có thang",
+"gia": 9676571325
 },
 "SB9-378": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "58.5",
+"tcbg": "Thô có thang",
+"gia": 9777476392
 },
 "SH10-02": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK Góc",
+"dt": "132.0",
+"tcbg": "Thô có thang",
+"gia": 30028624097
 },
 "SH10-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14889117007
 },
 "SH10-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14142670238
 },
 "SH10-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "96.0",
+"tcbg": "Thô có thang",
+"gia": 17451566808
 },
 "SH10-39": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "144.0",
+"tcbg": "Thô có thang",
+"gia": 26200942321
 },
 "SH10-49": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "342.2",
+"tcbg": "Thô có thang",
+"gia": 18556980099
 },
 "SH10-60": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 13721345745
 },
 "SH10-62": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14236237468
 },
 "SH11-02": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Liền kề",
+"dtxd": "486.5",
+"gia": 24526529476
 },
 "SH11-03": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "342.2",
+"tcbg": "Thô có thang",
+"gia": 19876476856
 },
 "SH11-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14999475304
 },
 "SH11-06": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 14244097778
 },
 "SH11-13": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "342.2",
+"tcbg": "Thô có thang",
+"gia": 17581692897
 },
 "SH11-19": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "342.2",
+"tcbg": "Thô có thang",
+"gia": 17776070077
 },
 "SH11-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "128.0",
+"tcbg": "Thô có thang",
+"gia": 22652562047
 },
 "SH11-52": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 13300704294
 },
 "SH11-56": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "285.1",
+"tcbg": "Thô có thang",
+"gia": 13615948898
 },
 "SH12-03": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "342.2",
+"tcbg": "Thô có thang",
+"gia": 20177969628
 },
 "SH12-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 15219311927
 },
 "SH12-05": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "342.2",
+"tcbg": "Thô có thang",
+"gia": 19394123284
 },
 "SH12-15": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "96.0",
+"tcbg": "Thô có thang",
+"gia": 18036167045
 },
 "SH12-24": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "275.8"
 },
 "SH13-02": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "ĐL góc",
+"dt": "320.0",
+"tcbg": "Thô có thang",
+"gia": 71120924502
 },
 "SH13-31": {
 "loai": "Biệt thự đơn lập - Shop",
@@ -17157,1219 +18546,2539 @@
 },
 "SH13-34": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "ĐL-VIP",
+"dt": "296.0",
+"tcbg": "Thô có thang",
+"gia": 62082845692
 },
 "SH14-03": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.3",
+"tcbg": "Thô có thang",
+"gia": 15822778772
 },
 "SH14-115": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 15626264859
 },
 "SH14-117": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 16847133535
 },
 "SH14-120": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Hiện trạng",
+"gia": 16870879782
 },
 "SH14-19": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "285.1",
+"tcbg": "Thô có thang",
+"gia": 14410288118
 },
 "SH14-21": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "275.8"
 },
 "SH14-51": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 14295121536
 },
 "SH14-58": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 13942713682
 },
 "SH14-64": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - GÓC",
+"dt": "118.0",
+"tcbg": "Thô có thang",
+"gia": 25732312930
 },
 "SH15-14": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "257.8",
+"tcbg": "Thô có thang",
+"gia": 12357891969
 },
 "SH15-30": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "91.0",
+"tcbg": "Thô có thang",
+"gia": 16556023999
 },
 "SH15-54": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "65.0",
+"tcbg": "Thô có thang",
+"gia": 12351502888
 },
 "SH16-116": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "65.0",
+"tcbg": "Hiện trạng",
+"gia": 14501443128
 },
 "SH16-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "275.8"
 },
 "SH16-25": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "285.1"
 },
 "SH16-35": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "275.8"
 },
 "SH16-45": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "285.1",
+"tcbg": "Thô có thang",
+"gia": 14079180207
 },
 "SH16-49": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "98.0",
+"dtxd": "285.7",
+"tcbg": "Thô có thang",
+"gia": 18270228594
 },
 "SH16-51": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "275.8"
 },
 "SH16-53": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14105728486
 },
 "SH16-55": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "285.0",
+"tcbg": "Thô có thang",
+"gia": 14459139993
 },
 "SH16-63": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - GÓC",
+"dt": "118.0",
+"tcbg": "Thô có thang",
+"gia": 26702652029
 },
 "SH16-73": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 14473157474
 },
 "SH17-53": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "98.0",
+"dtxd": "285.8",
+"tcbg": "Thô có thang",
+"gia": 18722306550
 },
 "SH18-01": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "GÓC",
+"dt": "104.0",
+"tcbg": "Thô có thang",
+"gia": 26296893645
 },
 "SH19-14": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "80.0",
+"dtxd": "324.1",
+"tcbg": "Thô có thang",
+"gia": 17030992938
 },
 "SH19-48": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "112.0",
+"tcbg": "Thô có thang",
+"gia": 22882111193
 },
 "SH2-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "98.0",
+"tcbg": "Thô có thang",
+"gia": 20378659807
 },
 "SH2-43": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "98.0",
+"tcbg": "Thô có thang",
+"gia": 20058647081
 },
 "SH20-02": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "76.0",
+"dtxd": "267.0",
+"tcbg": "Thô có thang",
+"gia": 17452676375
 },
 "SH20-03": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 15838611793
 },
 "SH20-08": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1",
+"gia": 11362018850
 },
 "SH20-10": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "192.0",
+"tcbg": "Thô loại 1",
+"gia": 11330207459
 },
 "SH20-11": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "285.0"
 },
 "SH20-112": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "48.0",
+"dtxd": "192.0"
 },
 "SH20-128": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Hoàn thiện 5T",
+"gia": 12912242223
 },
 "SH20-136": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "48.0",
+"dtxd": "192.0"
 },
 "SH20-18": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Hoàn thiện",
+"gia": 13588727435
 },
 "SH20-19": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "285.0"
 },
 "SH20-21": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "275.8"
 },
 "SH20-22": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "192.0",
+"tcbg": "Thô loại 1",
+"gia": 11341192356
 },
 "SH20-23": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô",
+"gia": 14295881840
 },
 "SH20-25": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô",
+"gia": 14410109619
 },
 "SH20-35": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14105728486
 },
 "SH20-39": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"gia": 14221216030
 },
 "SH20-41": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14106182885
 },
 "SH20-49": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "98.0",
+"dtxd": "285.7",
+"tcbg": "Thô có thang",
+"gia": 18470079686
 },
 "SH20-52": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "48.0",
+"dtxd": "192.0"
 },
 "SH20-53": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "70.0",
+"dtxd": "275.8"
 },
 "SH20-58": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Hoàn thiện 5T",
+"gia": 13006978496
 },
 "SH20-62": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "192.7",
+"tcbg": "Thô loại 1",
+"gia": 14872407503
 },
 "SH20-68": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1",
+"gia": 11914281972
 },
 "SH20-70": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "192.0",
+"tcbg": "Thô loại 1",
+"gia": 11930424036
 },
 "SH20-74": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "192.0",
+"tcbg": "Thô loại 1",
+"gia": 11330207459
 },
 "SH20-76": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Thô loại 1",
+"gia": 11246120549
 },
 "SH21-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.3",
+"tcbg": "Thô có thang",
+"gia": 11607967630
 },
 "SH21-08": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 11314160428
 },
 "SH21-10": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11218832940
 },
 "SH21-12": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "84.0",
+"tcbg": "Thô có thang",
+"gia": 14966288259
 },
 "SH21-128": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 10712981736
 },
 "SH21-18": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 11744177739
 },
 "SH21-19": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11605174398
 },
 "SH21-21": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11605174398
 },
 "SH21-27": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11605174398
 },
 "SH21-29": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11605174398
 },
 "SH21-39": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "56.0",
+"dtxd": "220.4"
 },
 "SH21-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "56.0",
+"dtxd": "220.4"
 },
 "SH21-42": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 10653866895
 },
 "SH21-48": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 10798337830
 },
 "SH21-51": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "56.0",
+"dtxd": "228.5"
 },
 "SH21-63": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11605174398
 },
 "SH21-65": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 11503955191
 },
 "SH21-67": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 11503955191
 },
 "SH21-71": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.8",
+"tcbg": "Thô có thang",
+"gia": 11608238978
 },
 "SH21-73": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11767122557
 },
 "SH21-75": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "220.4",
+"tcbg": "Thô có thang",
+"gia": 11747389958
 },
 "SH21-91": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.5",
+"tcbg": "Thô có thang",
+"gia": 11591060893
 },
 "SH21-93": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "228.8",
+"tcbg": "Thô có thang",
+"gia": 11941185910
 },
 "SH22-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "249.0",
+"tcbg": "Thô có thang",
+"gia": 12924994074
 },
 "SH22-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "249.0",
+"tcbg": "Thô có thang",
+"gia": 12733987370
 },
 "SH22-07": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Thô loại 1",
+"gia": 11901413865
 },
 "SH22-08": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "258.7",
+"tcbg": "Thô có thang",
+"gia": 12762157172
 },
 "SH22-11": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "192.7",
+"tcbg": "Thô loại 1",
+"gia": 15411160168
 },
 "SH22-22": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "63.0",
+"dtxd": "258.9"
 },
 "SH22-27": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "192.0",
+"tcbg": "Thô loại 1",
+"gia": 11610511504
 },
 "SH22-35": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "72.0",
+"tcbg": "Thô loại 1",
+"gia": 15634717294
 },
 "SH22-39": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1",
+"gia": 11364637104
 },
 "SH22-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1",
+"gia": 11364637104
 },
 "SH22-49": {
 "since": "02/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1"
 },
 "SH22-59": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "192.2",
+"tcbg": "Thô loại 1",
+"gia": 15390407516
 },
 "SH22-62": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô có thang",
+"gia": 12500598288
 },
 "SH22-65": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1",
+"gia": 11496527857
 },
 "SH22-66": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô có thang",
+"gia": 12646662775
 },
 "SH22-67": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Thô loại 1",
+"gia": 11668036809
 },
 "SH22-71": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Thô loại 1",
+"gia": 11786381958
 },
 "SH22-77": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "48.0",
+"tcbg": "Thô loại 1",
+"gia": 11980588534
 },
 "SH22-78": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "63.0",
+"tcbg": "Thô có thang",
+"gia": 12590060973
 },
 "SH22-87": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "HT 5 tầng (Đã có KH thuê)"
 },
 "SH22-89": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Hoàn thiện",
+"gia": 14071801761
 },
 "SH22-91": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "48.0",
+"dtxd": "192.0",
+"tcbg": "HT 5 tầng (Đã có KH thuê)"
 },
 "SH22-93": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "48.0",
+"dtxd": "192.3",
+"tcbg": "Hoàn thiện"
 },
 "SH24-24": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô không thang",
+"gia": 27266965194
 },
 "SH3-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "331.6",
+"tcbg": "Thô có thang",
+"gia": 16318421737
 },
 "SH3-21": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "322.2",
+"tcbg": "Thô có thang",
+"gia": 16093699551
 },
 "SH4-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "102.0",
+"dtxd": "377.7",
+"tcbg": "Thô có thang",
+"gia": 25939555080
 },
 "SH4-10": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Shophouse",
+"dt": "136.0",
+"dtxd": "357.6",
+"tcbg": "Thô có thang",
+"gia": 29323925171
 },
 "SH4-30": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "102.0",
+"dtxd": "377.7",
+"tcbg": "Thô có thang",
+"gia": 23692134093
 },
 "SH4-34": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "102.0",
+"dtxd": "377.7",
+"tcbg": "Thô có thang",
+"gia": 23674815271
 },
 "SH4-59": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "108.0",
+"tcbg": "Thô có thang",
+"gia": 28450438412
 },
 "SH4-79": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "144.0",
+"dtxd": "382.3",
+"tcbg": "Thô có thang",
+"gia": 31795565101
 },
 "SH5-39": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "257.8",
+"tcbg": "Thô có thang",
+"gia": 12618671299
 },
 "SH5-40": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "65.0",
+"dtxd": "257.8",
+"tcbg": "Thô có thang",
+"gia": 12802450634
 },
 "SH5-41": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "91.0",
+"dtxd": "263.2",
+"tcbg": "Thô có thang",
+"gia": 16676716717
 },
 "SH6-01": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK Góc",
+"dt": "132.0",
+"tcbg": "Thô có thang",
+"gia": 26515400345
 },
 "SH6-10": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "84.0",
+"dtxd": "244.8",
+"tcbg": "Thô loại 1",
+"gia": 16624347176
 },
 "SH6-116": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "60.0",
+"tcbg": "Hoàn thiện 5T",
+"gia": 16642000000
 },
 "SH6-18": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "60.0",
+"tcbg": "Thô loại 1",
+"gia": 13063706516
 },
 "SH6-24": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "60.0",
+"tcbg": "Thô loại 1",
+"gia": 12899791413
 },
 "SH6-38": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "250.0",
+"tcbg": "Thô loại 1"
 },
 "SH6-52": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "60.0",
+"tcbg": "Thô loại 1",
+"gia": 12481037553
 },
 "SH6-54": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "240.1",
+"tcbg": "Thô loại 1",
+"gia": 12605162267
 },
 "SH6-55": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 15491832902
 },
 "SH6-57": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 14474440692
 },
 "SH6-65": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "131.5",
+"dtxd": "486.5",
+"tcbg": "Thô có thang",
+"gia": 29380077147
 },
 "SH6-67": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14783635328
 },
 "SH6-93": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "285.1",
+"tcbg": "Thô có thang",
+"gia": 13938913967
 },
 "SH7-02": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "Shophouse",
+"dt": "104.0",
+"dtxd": "380.3",
+"tcbg": "Thô có thang",
+"gia": 20878000000
 },
 "SH7-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "96.0",
+"dtxd": "391.6",
+"tcbg": "Thô có thang",
+"gia": 21869497931
 },
 "SH7-13": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "90.0",
+"dtxd": "362.4"
 },
 "SH7-20": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "96.0",
+"dtxd": "391.6"
 },
 "SH7-25": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "135.0",
+"tcbg": "Thô có thang",
+"gia": 30235111208
 },
 "SH7-30": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "96.0",
+"dtxd": "391.6",
+"tcbg": "Thô có thang",
+"gia": 20861082119
 },
 "SH7-32": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "96.0",
+"dtxd": "391.6",
+"tcbg": "Thô có thang",
+"gia": 20861082119
 },
 "SH7-36": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "96.0",
+"dtxd": "391.6",
+"tcbg": "Thô có thang",
+"gia": 20861082119
 },
 "SH7-40": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Shophouse - Xẻ khe",
+"dt": "144.0",
+"tcbg": "Thô có thang",
+"gia": 20779340744
 },
 "SH7-42": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "128.0",
+"tcbg": "Thô có thang",
+"gia": 26068220419
 },
 "SH7-46": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "96.0",
+"dtxd": "391.6",
+"tcbg": "Thô có thang",
+"gia": 21324029365
 },
 "SH7-50": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "96.0",
+"dtxd": "391.6",
+"tcbg": "Thô có thang",
+"gia": 21481588836
 },
 "SH7-52": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "96.0",
+"dtxd": "391.6",
+"tcbg": "Thô có thang",
+"gia": 21822866909
 },
 "SH8-01": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "281.5",
+"tcbg": "Thô có thang",
+"gia": 21743767153
 },
 "SH8-11": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "84.0",
+"dtxd": "284.3",
+"tcbg": "Thô có thang",
+"gia": 15759795936
 },
 "SH8-14": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 13350595812
 },
 "SH8-44": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 14342285311
 },
 "SH8-55": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "ĐL - GÓC",
+"dt": "216.0",
+"tcbg": "Thô",
+"gia": 51217000000
 },
 "SH8-57": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "Biệt thự song lập",
+"dt": "160.0",
+"dtxd": "345.4",
+"tcbg": "Thô không thang",
+"gia": 26286000000
 },
 "SH8-81": {
 "since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VHS, VSL"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VHS, VSL",
+"loai": "Biệt thự song lập",
+"dt": "160.0",
+"dtxd": "345.4",
+"tcbg": "Thô",
+"gia": 28798971175
 },
 "SH9-03": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, QTC",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "342.2",
+"tcbg": "Thô có thang",
+"gia": 19876476856
 },
 "SH9-04": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "275.8",
+"tcbg": "Thô có thang",
+"gia": 14999475304
 },
 "SH9-06": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 14244313152
 },
 "SH9-18": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "285.1",
+"tcbg": "Thô có thang",
+"gia": 13519146834
 },
 "SH9-38": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "285.1",
+"tcbg": "Thô có thang",
+"gia": 13399395103
 },
 "VTĐ2-137": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "78.0",
+"dtxd": "198.3",
+"tcbg": "Hoàn thiện",
+"gia": 15673502565
 },
 "VTĐ2-190": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "54.0",
+"dtxd": "201.3",
+"tcbg": "Hoàn thiện",
+"gia": 13410970035
 },
 "VTĐ3-108": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn"
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "54.0",
+"dtxd": "200.9",
+"tcbg": "Hoàn thiện",
+"gia": 13490494353
 },
 "VTĐ3-162": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "54.0",
+"dtxd": "199.5",
+"tcbg": "Hoàn thiện",
+"gia": 13196755795
 },
 "VTĐ3-164": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: TPL"
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "54.0",
+"dtxd": "199.5",
+"tcbg": "Hoàn thiện",
+"gia": 13196755795
 },
 "VX1-17": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"gia": 22091534346
 },
 "VX1-57": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "126.0",
+"dtxd": "249.4",
+"gia": 19163364099
 },
 "VX1-59": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "126.0",
+"dtxd": "249.4",
+"gia": 19163364099
 },
 "VX2-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "359.0",
+"gia": 15424179334
 },
 "VX2-107": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Liền kề",
+"dt": "90.0",
+"tcbg": "Thô",
+"gia": 14960921739
 },
 "VX2-113": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Liền kề",
+"dt": "90.0",
+"tcbg": "Thô",
+"gia": 15098622946
 },
 "VX2-115": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "359.0",
+"gia": 15365517719
 },
 "VX2-117": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "359.0",
+"gia": 15481313849
 },
 "VX2-29": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "344.3",
+"tcbg": "Giá tốt",
+"gia": 14694243847
 },
 "VX2-30": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song Lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 20633319989
 },
 "VX2-33": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Có BC, có mái",
+"gia": 14845342488
 },
 "VX2-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Có BC, có mái",
+"gia": 15134899679
 },
 "VX2-43": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Có BC, có mái",
+"gia": 15134899679
 },
 "VX2-45": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "345.3",
+"tcbg": "Có ban công,  Gần căn góc",
+"gia": 15109956136
 },
 "VX2-46": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "295.0",
+"gia": 21274031099
 },
 "VX2-47": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Queen Land"
+"why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Thô",
+"gia": 15366511429
 },
 "VX2-49": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Thô",
+"gia": 15424649397
 },
 "VX2-65": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Liền kề",
+"dtxd": "345.3"
 },
 "VX2-66": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "295.0",
+"gia": 20632930300
 },
 "VX2-68": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "295.0",
+"gia": 20632930300
 },
 "VX2-71": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "359.0",
+"gia": 14960921739
 },
 "VX2-81": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Liền kề",
+"dt": "90.0",
+"tcbg": "Thô",
+"gia": 14704593068
 },
 "VX2-83": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Liền kề",
+"dt": "90.0",
+"tcbg": "Thô",
+"gia": 14845342488
 },
 "VX2-84": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 22411755839
 },
 "VX2-87": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề- xẻ khe",
+"dt": "126.0",
+"dtxd": "339.1",
+"tcbg": "Thô",
+"gia": 17787143765
 },
 "VX2-88": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24797528538
 },
 "VX2-90": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"gia": 21277928000
 },
 "VX2-95": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Liền kề",
+"dt": "90.0",
+"tcbg": "Thô",
+"gia": 14704593068
 },
 "VX3-101": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Queen Land"
+"why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "344.3",
+"tcbg": "Thô",
+"gia": 14694000290
 },
 "VX3-102": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24334551789
 },
 "VX3-109": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus, MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus, MD Land",
+"loai": "LK",
+"dt": "126",
+"dtxd": "340.4",
+"tcbg": "Thô",
+"gia": 17800256776
 },
 "VX3-113": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Queen Land"
+"why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "344.3",
+"tcbg": "Thô",
+"gia": 14578420923
 },
 "VX3-115": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Liền kề",
+"dt": "90",
+"dtxd": "358.9",
+"tcbg": "Thô",
+"gia": 14729519564
 },
 "VX3-145": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Liền kề",
+"dt": "90",
+"dtxd": "344.3",
+"tcbg": "Thô",
+"gia": 14694000290
 },
 "VX3-151": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Queen Land"
+"why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "344.3",
+"tcbg": "Thô",
+"gia": 15214377674
 },
 "VX3-153": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề áp góc",
+"dt": "126.0",
+"dtxd": "340.4",
+"tcbg": "Thô",
+"gia": 18690892876
 },
 "VX3-19": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Biệt thự song lập",
+"dt": "126.0",
+"dtxd": "249.0",
+"gia": 16922184898
 },
 "VX3-36": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "295.0",
+"gia": 20473235785
 },
 "VX3-49": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề xẻ khe",
+"dt": "126.0",
+"dtxd": "339.0",
+"tcbg": "Thô",
+"gia": 17949295859
 },
 "VX3-91": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "344.0",
+"gia": 15214377674
 },
 "VX3-99": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "345.3",
+"tcbg": "Thô",
+"gia": 15970870894
 },
 "VX4-101": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Liền kề",
+"dt": "90",
+"dtxd": "358.9",
+"tcbg": "Thô",
+"gia": 14960921739
 },
 "VX4-108": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23684133792
 },
 "VX4-109": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "359.0",
+"gia": 14960921739
 },
 "VX4-110": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23684133792
 },
 "VX4-112": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23684133792
 },
 "VX4-114": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23684133792
 },
 "VX4-117": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Liền kề",
+"dtxd": "358.9"
 },
 "VX4-132": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24520224060
 },
 "VX4-147": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Liền kề",
+"dt": "90",
+"dtxd": "358.9",
+"tcbg": "Thô",
+"gia": 14845098931
 },
 "VX4-151": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Liền kề",
+"dt": "90",
+"dtxd": "344.3",
+"tcbg": "Thô",
+"gia": 14694000290
 },
 "VX4-155": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Xẻ Khe",
+"dt": "126.0",
+"tcbg": "Thô",
+"gia": 17800256776
 },
 "VX4-157": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "344.0",
+"gia": 14578177367
 },
 "VX4-167": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Liền kề",
+"dt": "90",
+"dtxd": "344.3",
+"tcbg": "Thô",
+"gia": 14578177367
 },
 "VX4-41": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "126",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"gia": 15661862597
 },
 "VX4-43": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "126",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"gia": 15942010120
 },
 "VX4-44": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Cặp SL giá rẻ",
+"gia": 20313541269
 },
 "VX4-45": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "126",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"gia": 16642378518
 },
 "VX4-46": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "144.0",
+"dtxd": "294.5",
+"gia": 20553667576
 },
 "VX4-47": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Song Lập",
+"dt": "126.0",
+"tcbg": "Thô",
+"gia": 16642378518
 },
 "VX4-49": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Song Lập",
+"dt": "126.0",
+"tcbg": "Thô"
 },
 "VX4-62": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"gia": 20633319989
 },
 "VX4-64": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 20633319989
 },
 "VX4-83": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
+"loai": "Liền kề",
+"dt": "90.0",
+"tcbg": "Thô",
+"gia": 15482317301
 },
 "VX4-98": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Biệt thự song lập",
+"dtxd": "294.5",
+"gia": 23962996815
 },
 "VX4-99": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "359.0",
+"gia": 14960921739
 },
 "VX5-04": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Home Plus"
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"gia": 19995711000
 },
 "VX5-104": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24894078421
 },
 "VX5-106": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24708304830
 },
 "VX5-14": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MD Land",
+"loai": "BTSL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 20155795204
 },
 "VX5-20": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Queen Land"
+"why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23408777979
 },
 "VX5-48": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Queen Land"
+"why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 20716089923
 },
 "VX5-96": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 21276369240
 },
 "ĐD1-01": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Đơn Lập",
+"dt": "259.74",
+"tcbg": "Thô không thang",
+"gia": 38025837710
 },
 "ĐD1-06": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "263.4",
+"tcbg": "Thô có thang",
+"gia": 12887765695
 },
 "ĐD1-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "56.0",
+"tcbg": "Hoàn thiện",
+"gia": 14892101800
 },
 "ĐD1-100": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "263.4",
+"tcbg": "Thô không thang",
+"gia": 12814459297
 },
 "ĐD1-101": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "292.4",
+"tcbg": "Thô có thang",
+"gia": 13480849140
 },
 "ĐD1-136": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "263.4",
+"tcbg": "Thô không thang",
+"gia": 12795066841
 },
 "ĐD1-14": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "271.3",
+"tcbg": "Thô có thang",
+"gia": 12787787260
 },
 "ĐD1-18": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "263.4",
+"tcbg": "Thô có thang",
+"gia": 12844818337
 },
 "ĐD1-195": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Biệt thự tứ lập",
+"dt": "120.0",
+"dtxd": "325.8",
+"tcbg": "Thô có thang",
+"gia": 20274391288
 },
 "ĐD1-207": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 20891481520
 },
 "ĐD1-22": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "263.4",
+"tcbg": "Thô có thang",
+"gia": 12844818337
 },
 "ĐD1-28": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "263.4",
+"tcbg": "Thô có thang",
+"gia": 12844818337
 },
 "ĐD1-34": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "263.4",
+"tcbg": "Thô không thang",
+"gia": 12645127890
 },
 "ĐD1-49": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "238.3",
+"tcbg": "Hoàn thiện",
+"gia": 14346693916
 },
 "ĐD1-77": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "56.0",
+"tcbg": "Hoàn thiện",
+"gia": 15623981648
 },
 "ĐD2-122": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô có thang",
+"gia": 16085582946
 },
 "ĐD2-21": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "279.6",
+"tcbg": "Thô có thang",
+"gia": 16284007882
 },
 "ĐD2-22": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "278.3",
+"tcbg": "Thô có thang",
+"gia": 12394385070
 },
 "ĐD2-30": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "64.0",
+"dtxd": "2713.0"
 },
 "ĐD2-81": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "98.0",
+"tcbg": "Thô có thang",
+"gia": 15715569405
 },
 "ĐD3-02": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Đơn Lập",
+"dt": "240.4",
+"tcbg": "Thô không thang",
+"gia": 37658404342
 },
 "ĐD3-06": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Đơn Lập",
+"dt": "240.4",
+"tcbg": "Thô không thang",
+"gia": 37838271144
 },
 "ĐD3-17": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "56.0",
+"dtxd": "2313.0"
 },
 "ĐD3-27": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "238.3",
+"tcbg": "Thô loại 3",
+"gia": 9974674717
 },
 "ĐD3-53": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "238.4",
+"tcbg": "Hoàn thiện",
+"gia": 14616266406
 },
 "ĐD3-55": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "231.3",
+"tcbg": "Hoàn thiện",
+"gia": 14354702438
 },
 "ĐD3-65": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "56.0",
+"dtxd": "231.3",
+"tcbg": "Hoàn thiện",
+"gia": 16210184483
 },
 "ĐD4-63": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 22884025159
 },
 "ĐD4-68": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 23718000000
 },
 "ĐD4-72": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 21350179342
 },
 "ĐD4-78": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 20715168107
 },
 "ĐD5-53": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "56.0",
+"dtxd": "2313.0"
 },
 "ĐD6-109": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô có thang",
+"gia": 12249614409
 },
 "ĐD6-32": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "271.3",
+"tcbg": "Thô không thang",
+"gia": 12674336954
 },
 "ĐD6-38": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "271.3",
+"tcbg": "Thô không thang",
+"gia": 12678876318
 },
 "ĐD6-46": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "271.3",
+"tcbg": "Thô không thang",
+"gia": 12854212951
 },
 "ĐD6-52": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "64.0",
+"dtxd": "271.3",
+"tcbg": "Thô không thang",
+"gia": 12720319575
 },
 "ĐD6-54": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 21328742694
 },
 "ĐD6-55": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"tcbg": "Thô không thang",
+"gia": 11991932019
 },
 "ĐD7-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Tứ Lập",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 18982868025
 },
 "ĐD7-10": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "56.0",
+"tcbg": "Thô không thang",
+"gia": 9592278003
 },
 "ĐD7-108": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "342.1",
+"tcbg": "Thô không thang",
+"gia": 14027948167
 },
 "ĐD7-55": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 18731006706
 },
 "ĐD7-61": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "TL",
+"dt": "120.0",
+"tcbg": "Thô không thang",
+"gia": 18724835802
 },
 "ĐD8-33": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "180.0",
+"tcbg": "Thô không thang",
+"gia": 39415479730
 },
 "ĐD8-35": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "180.0",
+"tcbg": "Thô không thang",
+"gia": 39415479730
 },
 "ĐD9-21": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "386.8",
+"tcbg": "Thô không thang",
+"gia": 21034376956
 },
 "ĐLBM-102": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse trục chính",
+"dtxd": "462.6",
+"gia": 25378872681
 },
 "ĐLBM-104": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse trục chính",
+"dtxd": "462.6",
+"gia": 25378872681
 },
 "ĐLBM-111": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"gia": 27078382676
 },
 "ĐLBM-114": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "463.9",
+"tcbg": "Thô",
+"gia": 30800078011
 },
 "ĐLBM-121": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"gia": 26784613250
 },
 "ĐLBM-190": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S"
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "463.7",
+"tcbg": "Thô",
+"gia": 29045340212
 },
 "ĐLBM-73": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"gia": 23702199250
 },
 "ĐLSH-09": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "120.0",
+"tcbg": "Thô",
+"gia": 35718000000
 },
 "ĐLSH-11": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SH",
+"dt": "120.0",
+"tcbg": "Thô",
+"gia": 35628000000
 },
 "ĐLSH-111": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse trục chính đối diện Quảng trườ",
+"dtxd": "448.5",
+"gia": 28954237694
 },
 "ĐLSH-123": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse Vip",
+"dtxd": "448.5",
+"gia": 28954237694
 },
 "ĐLSH-159": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Shophouse",
+"dt": "100",
+"dtxd": "419.3",
+"tcbg": "Thô",
+"gia": 22517259234
 },
 "ĐLSH-187": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land"
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Shophouse",
+"dt": "100",
+"dtxd": "397.5",
+"tcbg": "Thô có thang",
+"gia": 23543697136
 },
 "ĐLSH-34": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "150.0",
+"tcbg": "Thô",
+"gia": 40473000000
 },
 "ĐLSH-45": {
 "since": "28/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes, Newstarland, Novasky, SSM, Tân Hương Phát, VHS, VSL"
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes, Newstarland, Novasky, SSM, Tân Hương Phát, VHS, VSL",
+"loai": "Shophouse",
+"dtxd": "448.5",
+"tcbg": "Thô",
+"gia": 26013208481
 },
 "ĐLSH-48": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "150.0",
+"tcbg": "Thô",
+"gia": 40473000000
 },
 "ĐLSH-86": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "150.0",
+"tcbg": "Thô không thang",
+"gia": 37748495806
 },
 "ĐLSH-88": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "SL",
+"dt": "150.0",
+"tcbg": "Thô không thang",
+"gia": 37741377470
 },
 "ĐĐD-116": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK - GÓC",
+"dt": "88.0",
+"tcbg": "Thô",
+"gia": 23981000000
 },
 "ĐĐD-165": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK xẻ khe",
+"dt": "112.0",
+"tcbg": "Thô có thang",
+"gia": 19732567847
 },
 "ĐĐD-203": {
 "since": "27/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Shophouse",
+"dt": "80.0",
+"dtxd": "351.9",
+"tcbg": "Thô có thang",
+"gia": 17317064422
 },
 "ĐĐD-234": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại"
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"dt": "105.0",
+"dtxd": "299.1",
+"tcbg": "Thô có thang"
 },
 "ĐĐD-44": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô",
+"gia": 25573000000
 },
 "ĐĐD-46": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô",
+"gia": 23073000000
 },
 "ĐĐD-80": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô",
+"gia": 22208000000
 },
 "ĐĐD-82": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô",
+"gia": 22065000000
 },
 "ĐĐD-84": {
 "since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MICC"
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "80.0",
+"tcbg": "Thô",
+"gia": 22065000000
 }
 }
 }
