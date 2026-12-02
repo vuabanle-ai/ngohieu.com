@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:46 02/12/2026",
+"updated": "16:51 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -4102,7 +4102,11 @@
 "loai": "Liền kề",
 "dt": "80.0",
 "dtxd": "270.7",
-"gia": 17338744789
+"tcbg": "Bàn giao thô - không thang",
+"gia": 17338744789,
+"bg": {
+"tttd": 17256244789
+}
 },
 "SX8-21": {
 "src": [
@@ -11604,7 +11608,13 @@
 "loai": "Biệt thự Song lập",
 "dt": "245.6",
 "dtxd": "406.8",
-"gia": 29714033030
+"tcbg": "Bàn giao thô - không thang",
+"gia": 29714033030,
+"bg": {
+"tttd": 29549033030,
+"tts": 27333460584,
+"vay": 30588741838
+}
 },
 "VT39-14": {
 "src": [
@@ -12915,7 +12925,13 @@
 "loai": "Biệt thự Song lập",
 "dt": "225.0",
 "dtxd": "376.1",
-"gia": 27065757478
+"tcbg": "Bàn giao thô - không thang",
+"gia": 27065757478,
+"bg": {
+"tttd": 26900757478,
+"tts": 24883687585,
+"vay": 27847831761
+}
 },
 "VT41-111": {
 "src": [
