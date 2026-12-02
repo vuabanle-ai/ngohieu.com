@@ -202,7 +202,9 @@ def run(path, now, quy_rev=None):
     os.makedirs(STATE_DIR, exist_ok=True)
     json.dump(st, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(bd, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    if not quy_rev:
+    im = os.path.exists(sp + '.im')                     # cờ im lặng 1 lần (đổi nguồn hàng loạt, không phải căn mới/bán thật)
+    if im: os.remove(sp + '.im'); print('Bỏ báo Telegram lượt này (đổi nguồn đại lý)')
+    if not quy_rev and not im:
         # so với LẦN ĐỌC TRƯỚC (không phải đầu ngày): căn vừa lên quỹ / vừa bán, kể cả căn lên rồi bán lại trong ngày
         vua_moi = {m: moi.get(m) or {**info(q, m), 'gio': gio} for m in sorted(con - con_truoc)}
         vua_ban = {m: da_ban.get(m) or {**prev.get(m, {}), **info(q, m), 'gio': gio} for m in sorted((ban - ban_truoc) & con_truoc)}

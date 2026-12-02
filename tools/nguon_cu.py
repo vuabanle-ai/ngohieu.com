@@ -2,14 +2,14 @@
 
 * ngay_sua(data): ngày sửa cuối của file xlsx (docProps/core.xml). File Google Sheets xuất ra thường không có
   hoặc mang giờ xuất -> không bị coi là cũ.
-* qua_cu(data): file không sửa quá CU_NGAY ngày -> chỉ lấy căn bôi đỏ (đã bán), KHÔNG lấy căn "còn hàng"
-  (tránh báo nhầm căn mới từ bảng hàng bỏ hoang, ví dụ QTC OCP2 sửa lần cuối 9/2025).
+* qua_cu(data): file không sửa quá CU_NGAY ngày (3 tháng) -> đại lý không còn làm F1, BỎ HẲN bảng hàng đó
+  (không lấy căn còn hàng, không lấy căn bôi đỏ), ví dụ QTC OCP2 sửa lần cuối 9/2025.
 * giu_da_ban(prev_sold, ok, marked): căn đang "đã bán" do đại lý X bôi đỏ, lượt này X không tải được
   -> coi như X vẫn bôi đỏ (không lật lại thành còn hàng chỉ vì nguồn khác còn liệt kê).
 """
 import datetime as dt, io, re, zipfile
 
-CU_NGAY = 60
+CU_NGAY = 90   # anh Hiếu: đại lý không cập nhật bảng hàng 3 tháng = không còn làm F1 -> bỏ hẳn
 
 
 def ngay_sua(data):

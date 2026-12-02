@@ -169,13 +169,15 @@ def main():
     ban_info = {}                                     # thông số + giá căn bị bôi đỏ (để tra cứu giá căn đã bán)
     for n in CFG['nguon']:
         ten = n['ten']
+        if n.get('bo'): ok.add(ten); continue          # đại lý không còn F1 (bảng hàng >3 tháng không cập nhật): bỏ hẳn
         if local:
             p = os.path.join(local, n['id'] + '.xlsx')
             data = open(p, 'rb').read() if os.path.exists(p) else None
         else: data = fetch(n['id'])
         if not data: print('BỎ QUA', ten, '(không tải được)', file=sys.stderr); continue
         cu = nguon_cu.qua_cu(data)
-        if cu: print('BẢNG HÀNG CŨ', ten, nguon_cu.ngay_sua(data), '-> chỉ lấy căn đã bán', file=sys.stderr)
+        if cu:                                        # >3 tháng không cập nhật: không còn là F1, bỏ hẳn
+            print('BỎ ĐẠI LÝ', ten, '- bảng hàng không cập nhật từ', nguon_cu.ngay_sua(data), file=sys.stderr); ok.add(ten); continue
         try: tabs = read_source(n, data)
         except Exception as e: print('BỎ QUA', ten, e, file=sys.stderr); continue
         ok.add(ten)
@@ -183,7 +185,6 @@ def main():
             dq = name.endswith(':dq')
             for code, m, ck, q in rows:
                 if m: marked.setdefault(code, set()).add(ten); ban_info.setdefault(code, q); continue
-                if cu: continue
                 listed.setdefault(code, set()).add(ten)
                 if dq: dq_ok.add(code)
                 if ck: chk_txt.add(code)
