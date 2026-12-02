@@ -1,6 +1,36 @@
 {
  "phoi_canh": [
   {
+   "ten": "Quy hoạch tổng thể Alluvia City",
+   "anh": "pc/tong-the-nho.jpg",
+   "tai": "pc/tong-the.jpg"
+  },
+  {
+   "ten": "Toàn cảnh bên sông Hồng",
+   "anh": "pc/song-hong-nho.jpg",
+   "tai": "pc/song-hong.jpg"
+  },
+  {
+   "ten": "4 phân khu Alluvia City",
+   "anh": "pc/4-phan-khu-nho.jpg",
+   "tai": "pc/4-phan-khu.jpg"
+  },
+  {
+   "ten": "Phân khu Alluvia Sunshine Marina",
+   "anh": "pc/sunshine-marina-nho.jpg",
+   "tai": "pc/sunshine-marina.jpg"
+  },
+  {
+   "ten": "Phân khu Alluvia Royal",
+   "anh": "pc/royal-nho.jpg",
+   "tai": "pc/royal.jpg"
+  },
+  {
+   "ten": "Phân khu Alluvia Yacht",
+   "anh": "pc/yacht-nho.jpg",
+   "tai": "pc/yacht.jpg"
+  },
+  {
    "ten": "Onsen Villas ven hồ",
    "anh": "mau-nha/OV.jpg",
    "tai": "mau-nha/OV.jpg"

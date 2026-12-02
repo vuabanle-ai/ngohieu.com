@@ -27,7 +27,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=8`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=9`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -80,6 +80,26 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: .02 }));
   m.position.y = gi * .02; m.renderOrder = -10 + gi; scene.add(m);
+}
+// ---------- ảnh vệ tinh quanh dự án (Esri World Imagery, tải trực tiếp, đặt theo toạ độ bản đồ quy hoạch) ----------
+if (data.meta.geo) {
+  const G = data.meta.geo, a = G.s2l, det = a[0] * a[4] - a[1] * a[3];
+  const L2S = [a[4] / det, -a[1] / det, (a[1] * a[5] - a[4] * a[2]) / det, -a[3] / det, a[0] / det, (a[3] * a[2] - a[0] * a[5]) / det];
+  const toScene = (lat, lon) => { const Xl = (lon - G.lon0) * G.kx, Yl = -(lat - G.lat0) * G.ky; return [L2S[0] * Xl + L2S[1] * Yl + L2S[2] - W / 2, L2S[3] * Xl + L2S[4] * Yl + L2S[5] - H / 2] };
+  const cl = [a[0] * W / 2 + a[1] * H / 2 + a[2], a[3] * W / 2 + a[4] * H / 2 + a[5]], lat = G.lat0 - cl[1] / G.ky, lon = G.lon0 + cl[0] / G.kx;
+  const z = 16, n = 2 ** z, tx = Math.floor((lon + 180) / 360 * n), ty = Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * n);
+  const tlon = x => x / n * 360 - 180, tlat = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI;
+  const R = small ? 3 : 4, loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+  const satMat = [];
+  for (let y = ty - R; y <= ty + R; y++) for (let x = tx - R; x <= tx + R; x++) {
+    const c = [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]].map(([u, v]) => toScene(tlat(v), tlon(u)));
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([px, pz]) => [px, -1.2, pz]), 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
+    const t = loader.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const mat = new THREE.MeshBasicMaterial({ map: t, color: 0xf2f2f2 }); satMat.push(mat);
+    const m = new THREE.Mesh(geo, mat); m.renderOrder = -20; scene.add(m) }
+  const at = document.createElement('div'); at.textContent = 'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics';
+  at.style.cssText = 'position:fixed;right:8px;bottom:4px;font:500 10px/1.2 "Be Vietnam Pro",Arial,sans-serif;color:#fff;text-shadow:0 0 3px #000;z-index:5;pointer-events:none;opacity:.85'; document.body.appendChild(at);
 }
 // ---------- lots: nhà theo kiến trúc tân cổ điển (theo phối cảnh CĐT) ----------
 // mặt đứng vẽ bằng canvas: mỗi cột atlas = 1 bước cột (bay); thân nhà + mái mansard xám đá có cửa sổ áp mái
@@ -454,7 +474,7 @@ for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n,
   el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
-for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · sắp mở bán', X(x), 40, Z(z), 300, 30000);
+for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', 'Phân khu ' + t, X(x), 40, Z(z), 300, 30000);
 
 const v = new THREE.Vector3();
 function placeLabels() {
@@ -492,7 +512,8 @@ const zoneView = z => boxView(lots.filter(l => (Array.isArray(z) ? z : [z]).incl
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const ZORD = ['TK1', 'TK2', 'TK4', 'TK5'];
 const VIEWS = {
-  'toan-canh': () => { if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360); flyTo(0, 0, Math.max(H * 1.02, W * 1.02 / camera.aspect) / (2 * t) / KF()) } else flyTo(0, 0, Math.hypot(W, H) * .75, .85) },
+  'toan-canh': () => { const c = data.meta.grounds[0].corners, gx = (c[0][0] + c[2][0]) / 2 - W / 2, gz = (c[0][1] + c[2][1]) / 2 - H / 2, gw = (c[2][0] - c[0][0]) * .95, gh = (c[2][1] - c[0][1]) * .95; if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360); flyTo(gx, gz, Math.max(gh * 1.02, gw * 1.02 / camera.aspect) / (2 * t) / KF()) } else flyTo(gx, gz, Math.hypot(gw, gh) * .75, .85) },
+  'onsen': () => { if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360); flyTo(0, 0, Math.max(H * 1.02, W * 1.02 / camera.aspect) / (2 * t) / KF()) } else flyTo(0, 0, Math.hypot(W, H) * .75, .85) },
   'mo-ban': () => zoneView(ZORD)
 };
 for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
@@ -500,9 +521,9 @@ for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const RZ = data.meta.rzones || [];
   RZ.forEach(([n, x, z], i) => { VIEWS['r-' + i] = () => flyTo(X(x), Z(z), 900, .85) });
-  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="mo-ban">Đang mở bán</button>`
+  $('chips').innerHTML = `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>`
     + ZORD.map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
-    + RZ.map(([n], i) => `<button class="soon" data-v="r-${i}" title="Chưa mở bán">${n}<small>sắp mở</small></button>`).join('')
+    + RZ.map(([n], i) => `<button class="soon" data-v="r-${i}" title="Phân khu ${n}">${n.split(" · ")[0]}<small>chưa mở bán</small></button>`).join('')
     + `<select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option>${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
 }
@@ -693,7 +714,7 @@ function size() { const w = canvas.clientWidth, h = canvas.clientHeight; rendere
 addEventListener('resize', size); size();
 camera.position.set(200, 1400, 1300); controls.target.set(0, 0, 0);
 document.querySelectorAll('#lgModes button').forEach(x => x.classList.toggle('on', x.dataset.m === mode));
-paintAll(); VIEWS['toan-canh']();
+paintAll(); VIEWS['onsen']();
 let loaded = false;
 function hideLoad() { if (loaded) return; loaded = true; const l = $('load'); l.style.opacity = 0; setTimeout(() => l.remove(), 700) }
 setTimeout(hideLoad, 6000);
