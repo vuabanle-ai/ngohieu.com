@@ -1,0 +1,31 @@
+name: Telegram đăng ký người nhận
+# Gọi từ "Cập nhật quỹ hàng tất cả dự án" (5 phút/lần) hoặc chạy tay.
+# Ai bấm Start với bot → bot hỏi số điện thoại; số nằm trong secret TELEGRAM_SDT_DUOC_PHEP → thêm vào người nhận.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+concurrency:
+  group: telegram-dang-ky
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  dang-ky:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đọc tin gửi tới bot và đăng ký người nhận
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_SDT_DUOC_PHEP: ${{ secrets.TELEGRAM_SDT_DUOC_PHEP }}
+        run: |
+          python3 tools/telegram.py dang-ky
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add tools/telegram-nguoi-nhan.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Telegram: cập nhật người nhận báo cáo quỹ hàng"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push

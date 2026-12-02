@@ -1,0 +1,10 @@
+{
+ "_ghi_chu": "Người nhận báo cáo quỹ hàng qua bot Telegram (chỉ chat_id). Số điện thoại được phép nằm trong secret TELEGRAM_SDT_DUOC_PHEP, không ghi ở đây.",
+ "nguoi_nhan": [
+  {
+   "chat_id": 555773632,
+   "ten": "H"
+  }
+ ],
+ "offset": 0
+}
