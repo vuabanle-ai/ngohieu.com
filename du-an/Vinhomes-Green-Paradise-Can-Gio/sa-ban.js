@@ -93,11 +93,12 @@ function lodTiles(now) {
     if (HD.live.has(t.f)) continue;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(W * t.uw, H * t.vh), new THREE.MeshLambertMaterial({ transparent: true, opacity: 0 }));
     m.rotation.x = -Math.PI / 2; m.position.set(-W / 2 + W * (t.u0 + t.uw / 2), .02, -H / 2 + H * (t.v0 + t.vh / 2)); m.renderOrder = -1;
-    HD.live.set(t.f, m);
+    m.userData.t = t; HD.live.set(t.f, m);
     new THREE.TextureLoader().load('nen/' + t.f, tex => {
       if (HD.live.get(t.f) !== m) { tex.dispose(); return }
       tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       m.material.map = tex; m.material.opacity = 1; m.material.transparent = false; m.material.needsUpdate = true; scene.add(m);
+      if (curL) { clearTimeout(HD.re); HD.re = setTimeout(() => extras(curL, curQ), 500) }   // ảnh chỉ căn dùng ô nét vừa tải
     });
   }
 }
@@ -434,6 +435,13 @@ function chiCan(L, size = 900) {
     if (a1 <= a0) continue;
     const b0 = Math.max(0, sym), b1 = Math.min(H, sym + shm);
     try { g.drawImage(im, (a0 - u0 * W) * k, b0 * k, (a1 - a0) * k, (b1 - b0) * k, (a0 - sxm) * s, (b0 - sym) * s, (a1 - a0) * s, (b1 - b0) * s) } catch (_) {}
+  }
+  for (const m of HD.live.values()) {   // đè ô nền nét đã tải (nếu có)
+    const im = m.material.map?.image, t = m.userData.t; if (!im || !im.width) continue;
+    const x0 = t.u0 * W, x1 = (t.u0 + t.uw) * W, y0 = t.v0 * H, y1 = (t.v0 + t.vh) * H;
+    const a0 = Math.max(sxm, x0), a1 = Math.min(sxm + swm, x1), b0 = Math.max(sym, y0), b1 = Math.min(sym + shm, y1);
+    if (a1 <= a0 || b1 <= b0) continue; const kx = im.width / (x1 - x0), ky = im.height / (y1 - y0);
+    try { g.drawImage(im, (a0 - x0) * kx, (b0 - y0) * ky, (a1 - a0) * kx, (b1 - b0) * ky, (a0 - sxm) * s, (b0 - sym) * s, (a1 - a0) * s, (b1 - b0) * s) } catch (_) {}
   }
   const P = ([x, z]) => [(x - sxm) * s, (z - sym) * s];
   // làm mờ nhẹ phần còn lại
