@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:05 02/12/2026",
+"updated": "11:11 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -1184,8 +1184,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 17400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX28-13": {
 "src": [
@@ -1298,8 +1305,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "ĐL",
+"dt": "312.6",
+"dtxd": "406.0",
+"tcbg": "Thô Có Thang",
+"gia": 103900000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX28A-04": {
 "src": [
@@ -1388,8 +1402,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14700000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-06": {
 "src": [
@@ -1397,8 +1418,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14700000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-07": {
 "src": [
@@ -1406,8 +1434,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-08": {
 "src": [
@@ -1424,8 +1459,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-10": {
 "src": [
@@ -1470,13 +1512,27 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH"
+"SVH",
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"gia": 14200000000
+"gia": 14500000000,
+"quy": "Độc quyền Tân Thời Đại",
+"offers": [
+{
+"src": "Newgen",
+"gia": 14200000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 14500000000,
+"tcbg": "Thô có thang"
+}
+]
 },
 "SX29-16": {
 "src": [
@@ -2114,8 +2170,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "244.4",
+"tcbg": "Thô có thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-06": {
 "src": [
@@ -2192,8 +2255,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "244.4",
+"tcbg": "Thô có thang",
+"gia": 14300000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-15": {
 "src": [
@@ -2336,8 +2406,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang",
+"gia": 15900000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-32": {
 "src": [
@@ -3786,8 +3863,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "136.8",
+"dtxd": "468.2",
+"tcbg": "Thô có thang",
+"gia": 29800000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-04": {
 "src": [
@@ -3876,8 +3960,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô Có Thang",
+"gia": 16400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-24": {
 "src": [
@@ -3885,8 +3976,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô Có Thang",
+"gia": 16400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-26": {
 "src": [
@@ -5861,7 +5959,17 @@
 "SVH",
 "Tân Thời Đại"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "353.3",
+"tcbg": "Hoàn thiện Tầng 1 CKTT",
+"gia": 25536000000,
+"bg": {
+"tttd": 24904000000,
+"tts": 24065000000,
+"vay": 26893000000
+},
+"quy": "Độc quyền Tân Thời Đại"
 },
 "TL-1278": {
 "src": [
@@ -18058,8 +18166,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "SL",
+"dt": "228.9",
+"dtxd": "385.0",
+"tcbg": "Thô Có Thang",
+"gia": 27641000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "VT41-45": {
 "src": [
