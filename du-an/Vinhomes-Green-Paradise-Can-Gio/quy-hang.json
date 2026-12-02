@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:35 02/12/2026",
+"updated": "14:40 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -29,8 +29,7 @@
 "VNX",
 "VSL",
 "Việt Á Land",
-"Việt Á Land 2",
-"Đất Việt"
+"Việt Á Land 2"
 ],
 "available": {
 "AS10-35": {
@@ -471,20 +470,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "80.0",
-"dtxd": "279.4",
-"tcbg": "Thô có thang",
-"gia": 14628166383,
-"bg": {
-"tttd": 14473068692,
-"tts": 13389548153,
-"vay": 14981584673
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "SX10-07": {
 "src": [
@@ -507,8 +494,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "SX10-11": {
@@ -1534,6 +1520,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -1566,6 +1553,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13988685987,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13988685987,
 "tcbg": "Thô có thang"
 },
@@ -1634,8 +1626,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ],
 "loai": "LK",
 "dtxd": "241.5",
@@ -4002,8 +3993,7 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "80.0",
@@ -4160,8 +4150,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "SX8-35": {
@@ -4331,20 +4320,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "80.0",
-"dtxd": "279.4",
-"tcbg": "Thô có thang",
-"gia": 14313940050,
-"bg": {
-"tttd": 14160405546,
-"tts": 13100215575,
-"vay": 14658033928
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "SX9-16": {
 "src": [
@@ -4450,20 +4427,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "80.0",
-"dtxd": "270.1",
-"tcbg": "Thô có thang",
-"gia": 14215269527,
-"bg": {
-"tttd": 14062226365,
-"tts": 13009369667,
-"vay": 14556432553
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "SX9-38": {
 "src": [
@@ -5495,20 +5460,9 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "353.3",
-"tcbg": "Hoàn thiện Tầng 1",
-"gia": 25094659314,
-"bg": {
-"tttd": 24887303755,
-"tts": 23023834537,
-"vay": 25759795787
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "14/09/2026"
 },
 "TL-1196": {
 "src": [
@@ -5538,20 +5492,9 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "360.9",
-"tcbg": "Hoàn thiện Tầng 1",
-"gia": 25183819196,
-"bg": {
-"tttd": 24976019479,
-"tts": 23105921203,
-"vay": 25851605071
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "14/09/2026"
 },
 "TL-1204": {
 "src": [
@@ -5745,8 +5688,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "tcbg": "14/09/2026"
 },
@@ -6373,8 +6315,7 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6463,8 +6404,7 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6487,32 +6427,13 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "244.7",
 "tcbg": "Thô không thang",
-"gia": 15330233774,
-"bg": {
-"tttd": 15247733774,
-"tts": 14106882264,
-"vay": 15783018645
-},
-"quy": "Độc quyền Đất Việt",
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 15039245314,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Đất Việt",
-"gia": 15330233774,
-"tcbg": "Thô không thang"
-}
-]
+"gia": 15039245314
 },
 "TL-861": {
 "src": [
@@ -6522,20 +6443,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "244.7",
-"tcbg": "Thô không thang",
-"gia": 15330233774,
-"bg": {
-"tttd": 15247733774,
-"tts": 14106882264,
-"vay": 15783018645
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "Thô (không thang)"
 },
 "TL-863": {
 "src": [
@@ -6713,20 +6626,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
-"tcbg": "Thô không thang",
-"gia": 15297101003,
-"bg": {
-"tttd": 15214601003,
-"tts": 14076224033,
-"vay": 15748731088
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "Thô (không thang)"
 },
 "TL-887": {
 "src": [
@@ -6751,20 +6656,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
-"tcbg": "Thô không thang",
-"gia": 15297101003,
-"bg": {
-"tttd": 15214601003,
-"tts": 14076224033,
-"vay": 15748731088
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "Thô (không thang)"
 },
 "TL-891": {
 "src": [
@@ -8470,8 +8367,7 @@
 },
 "VN59-79": {
 "src": [
-"THP",
-"Đất Việt"
+"THP"
 ],
 "loai": "SL",
 "dt": "VN59",
@@ -8589,8 +8485,7 @@
 },
 "VN67-26": {
 "src": [
-"THP",
-"Đất Việt"
+"THP"
 ],
 "dt": "SL",
 "tcbg": "270.0"
@@ -9603,6 +9498,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -9635,6 +9531,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 19805505497,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Newgen",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
 },
@@ -9705,20 +9606,9 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
-"loai": "LK",
-"dt": "100.2",
-"dtxd": "338.2",
-"tcbg": "Thô không thang",
-"gia": 19531329775,
-"bg": {
-"tttd": 19351775130,
-"tts": 17897047055,
-"vay": 20030633794
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "14/09/2026"
 },
 "VT-114": {
 "src": [
@@ -9727,8 +9617,7 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "tcbg": "14/09/2026"
 },
@@ -9750,8 +9639,7 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "tcbg": "14/09/2026"
 },
@@ -9853,8 +9741,7 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11524,20 +11411,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "SL",
-"dt": "245.6",
-"dtxd": "406.8",
-"tcbg": "Thô có thang",
-"gia": 30619746214,
-"bg": {
-"tttd": 30302535651,
-"tts": 28018418000,
-"vay": 31368428347
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "VT39-10": {
 "src": [
@@ -12739,20 +12614,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "SL",
-"dt": "225.3",
-"dtxd": "368.6",
-"tcbg": "Thô có thang",
-"gia": 29301670802,
-"bg": {
-"tttd": 28991075826,
-"tts": 26805695801,
-"vay": 30010890962
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "VT41-05": {
 "src": [
@@ -12778,8 +12641,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "VT41-08": {
@@ -12923,8 +12785,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "VT41-116": {
@@ -13327,8 +13188,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "VT41-183": {
@@ -13980,8 +13840,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "VT41-88": {
@@ -14044,20 +13903,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "SL",
-"dt": "234.4",
-"dtxd": "383.3",
-"tcbg": "Thô có thang",
-"gia": 28530939919,
-"bg": {
-"tttd": 28224153095,
-"tts": 26095609749,
-"vay": 29217444448
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "VT41-95": {
 "src": [
@@ -14093,8 +13940,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ],
 "loai": "LK",
 "dt": "133,4",
@@ -14378,8 +14224,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "VT45-29": {
@@ -15662,8 +15507,7 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "291.9",
@@ -15700,8 +15544,7 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "291.9",
@@ -15731,8 +15574,7 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "292.0",
@@ -15891,8 +15733,7 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "295.4",
@@ -15908,8 +15749,7 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "339.6",
@@ -16117,20 +15957,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "270.1",
-"dtxd": "450",
-"tcbg": "Thô không thang",
-"gia": 35556428200,
-"bg": {
-"tttd": 35391428200,
-"tts": 32738874919,
-"vay": 36635061398
-},
-"quy": "Độc quyền Đất Việt"
+"dtxd": "450.0",
+"tcbg": "Thô (không thang)"
 },
 "VT48-15": {
 "src": [
@@ -16207,8 +16039,7 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"Việt Á Land 2",
-"Đất Việt"
+"Việt Á Land 2"
 ],
 "loai": "BTSL",
 "dt": "239.3",
@@ -16285,8 +16116,7 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -16302,20 +16132,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "239.4",
 "dtxd": "383.3",
-"tcbg": "Thô không thang",
-"gia": 32037145751,
-"bg": {
-"tttd": 31872145751,
-"tts": 29483533660,
-"vay": 32992606394
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "Thô (không thang)"
 },
 "VT48-36": {
 "src": [
@@ -16444,8 +16266,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ]
 },
 "VT52-32": {
@@ -16874,20 +16695,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "SL",
-"dt": "269.3",
-"dtxd": "450",
-"tcbg": "Thô có thang",
-"gia": 30807266606,
-"bg": {
-"tttd": 30489075316,
-"tts": 28190320314,
-"vay": 31561798776
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "VT56-28": {
 "src": [
@@ -16895,20 +16704,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "SL",
-"dt": "269.8",
-"dtxd": "450",
-"tcbg": "Thô có thang",
-"gia": 30880422096,
-"bg": {
-"tttd": 30561858615,
-"tts": 28257548659,
-"vay": 31637174385
-},
-"quy": "Độc quyền Đất Việt"
+"SVH"
+]
 },
 "VT56-29": {
 "src": [
@@ -17980,8 +17777,7 @@
 "Mayhomes",
 "Newstarland",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ],
 "loai": "LK",
 "dtxd": "270,7",
@@ -18579,8 +18375,7 @@
 "Mayhomes",
 "Newstarland",
 "QCBest",
-"SVH",
-"Đất Việt"
+"SVH"
 ],
 "loai": "SL",
 "dtxd": "376.1",
@@ -18846,8 +18641,7 @@
 "Newstarland",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "291.9",
@@ -18870,33 +18664,18 @@
 "Newstarland",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Đất Việt"
+"Tân Thời Đại"
 ],
 "loai": "SL",
 "dt": "292.2",
 "dtxd": "450.2",
 "tcbg": "Thô không thang",
-"huong": "28/08/2026",
-"gia": 38894365327,
-"bg": {
-"tttd": 38729365327,
-"tts": 35826806537,
-"vay": 40089667762
-},
-"quy": "Độc quyền Đất Việt",
-"offers": [
-{
-"src": "Newstarland",
+"huong": "Đông",
 "gia": 38216588895,
-"tcbg": "Thô không thang"
+"bg": {
+"tts": 36730627514,
+"vay": 39553169156
 },
-{
-"src": "Đất Việt",
-"gia": 38894365327,
-"tcbg": "Thô không thang"
-}
-],
 "why": "bảng hàng ghi Check admin"
 },
 "VT48-09": {
