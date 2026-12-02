@@ -183,6 +183,8 @@ def run(path, now, quy_rev=None):
         bd.update({'ngay': ngay, 'moi': {}, 'da_ban': {}, 'cap_nhat': gio})
 
     c0, b0 = set(st['dau_ngay']['con']), set(st['dau_ngay']['ban'])
+    lan_truoc = st.get('cuoi') or st['dau_ngay']      # trạng thái lần đọc trước (để báo Telegram)
+    con_truoc, ban_truoc = set(lan_truoc['con']), set(lan_truoc['ban'])
     old_moi, old_ban = bd.get('moi', {}), bd.get('da_ban', {})
     moi = {m: {**info(q, m), 'gio': old_moi.get(m, {}).get('gio', gio)} for m in sorted(con - c0)}
     prev = st.get('info', {})
@@ -201,8 +203,9 @@ def run(path, now, quy_rev=None):
     json.dump(st, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(bd, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if not quy_rev:
-        vua_moi = {m: v for m, v in moi.items() if m not in old_moi}
-        vua_ban = {m: v for m, v in da_ban.items() if m not in old_ban}
+        # so với LẦN ĐỌC TRƯỚC (không phải đầu ngày): căn vừa lên quỹ / vừa bán, kể cả căn lên rồi bán lại trong ngày
+        vua_moi = {m: moi.get(m) or {**info(q, m), 'gio': gio} for m in sorted(con - con_truoc)}
+        vua_ban = {m: da_ban.get(m) or {**prev.get(m, {}), **info(q, m), 'gio': gio} for m in sorted((ban - ban_truoc) & con_truoc)}
         dl_moi = {m: st['dl'].get(m, []) for m in vua_moi}
         # căn bán: đại lý báo bán; nếu bảng hàng không ghi thì lấy đại lý từng có căn đó
         dl_ban = {}

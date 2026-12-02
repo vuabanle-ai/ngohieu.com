@@ -21,6 +21,7 @@ Dùng:  python3 tools/auto_sync_co_loa.py [thư_mục_xlsx_thử]   (in THAY Đ�
 """
 import io, json, os, re, sys, datetime, urllib.request
 import openpyxl
+import nguon_cu   # bảng hàng cũ + giữ trạng thái đã bán
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'The-Fullton-Regal', 'quy-hang.json')
@@ -172,6 +173,8 @@ def main():
             data = open(p, 'rb').read() if os.path.exists(p) else None
         else: data = fetch(n['id'])
         if not data: print('BỎ QUA', ten, '(không tải được)', file=sys.stderr); continue
+        cu = nguon_cu.qua_cu(data)
+        if cu: print('BẢNG HÀNG CŨ', ten, nguon_cu.ngay_sua(data), '-> chỉ lấy căn đã bán', file=sys.stderr)
         try: tabs = read_source(n, data)
         except Exception as e: print('BỎ QUA', ten, e, file=sys.stderr); continue
         ok.add(ten)
@@ -179,6 +182,7 @@ def main():
             dq = name.endswith(':dq')
             for code, m, ck, q in rows:
                 if m: marked.setdefault(code, set()).add(ten); continue
+                if cu: continue
                 listed.setdefault(code, set()).add(ten)
                 if dq: dq_ok.add(code)
                 if ck: chk_txt.add(code)
@@ -186,6 +190,7 @@ def main():
     try: prev = json.load(open(OUT, encoding='utf-8'))
     except Exception: prev = {}
     if prev.get('ver') != VER: prev = {}            # đổi nguồn / đổi cách đọc: làm lại từ đầu
+    nguon_cu.giu_da_ban(prev.get('sold'), ok, marked)
 
     def merge(code, srcs):
         rows = info.get(code, [])
