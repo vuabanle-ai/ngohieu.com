@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:40 02/12/2026",
+"updated": "10:45 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -14090,8 +14090,14 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
+"gia": 19805000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 19805000000,
+"tcbg": "Thô không thang"
+},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -14804,8 +14810,14 @@
 "dtxd": "337.6",
 "tcbg": "Thô có thang",
 "huong": "ĐB_TN",
+"gia": 17462000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 17462000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 17462284034,
@@ -15529,8 +15541,14 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
+"gia": 19805000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 19805000000,
+"tcbg": "Thô không thang"
+},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -15570,8 +15588,14 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
+"gia": 19790000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 19790000000,
+"tcbg": "Thô không thang"
+},
 {
 "src": "QLG",
 "gia": 19790210299,
