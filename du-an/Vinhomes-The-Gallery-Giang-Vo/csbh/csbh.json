@@ -1,0 +1,25 @@
+{
+"ngay": "20/11/2026",
+"nguon": "CSBH Vinhomes The Gallery (Giảng Võ) – TMDV, bản HĐMB V07 và HĐCN V04, tháng 11/2026",
+"tom_tat": [
+ ["Áp dụng", "Gian TMDV các lô TM01 – TM08"],
+ ["Giá gốc", "TT theo tiến độ thường, chưa VAT & KPBT"],
+ ["TT sớm trong 15 ngày từ ký HĐMB (không vay)", "CK 7,5%"],
+ ["TT sớm từng đợt (không vay, sớm ≥ 7 ngày)", "CK 11%/năm"],
+ ["VinClub Vàng / Bạch kim / Kim cương", "1% / 1,3% / 1,7%"],
+ ["Cọc ký TTĐC", "1 tỷ/căn"],
+ ["Tiến độ HĐMB", "10% + 5% TTĐC · 15% · 20% · 25% · 25% · 5%"],
+ ["Lãi CĐT trả cho 5% TTĐC đảm bảo", "9,5%/năm"],
+ ["Vay ngân hàng", "Tối đa 70% giá bán (gồm VAT)"]
+],
+"ls": {
+ "tieu_de": "Hỗ trợ lãi suất – PA1: KH trả lãi cố định / PA2: lãi 0%, trả thêm so với giá gốc",
+ "cot": ["18T", "24T", "30T", "36T", "48T", "60T"],
+ "dong": [
+  ["PA1 lãi cố định", "3%", "4,5%", "6%", "7,5%", "8,5%", "9%"],
+  ["PA2 trả thêm", "3,5%", "8%", "13,5%", "19,5%", "–", "–"]
+ ]
+},
+"file": [],
+"ghi_chu": "Bản HĐCN (nhận chuyển nhượng HĐMB từ nhà đầu tư thứ cấp): CK 7,5% khi TT đủ 100% trong 30 ngày từ ký TTĐC; tiến độ 1 tỷ · 15% · 15% · 20% · 25% · 25%. Tóm tắt để tham khảo, chi tiết và điều kiện theo CSBH gốc của chủ đầu tư."
+}
