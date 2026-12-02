@@ -71,7 +71,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 // nền: mặt bằng từng nguồn (OCP3 tổng, OCP2 từng phân khu) đặt đúng vị trí trên bản đồ chung
 const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xeaf0ec }));
-land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
+land.rotation.x = -Math.PI / 2; land.position.y = -2; land.scale.set(4, 4, 1); scene.add(land);   // nền dưới cùng, ảnh vệ tinh phủ lên trên
 for (const [gi, g] of data.meta.grounds.entries()) {
   const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=3`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
