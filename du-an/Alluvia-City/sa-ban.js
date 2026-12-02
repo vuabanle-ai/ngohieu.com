@@ -73,7 +73,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xeaf0ec }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=2`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=3`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -86,10 +86,10 @@ if (data.meta.geo) {
   const G = data.meta.geo, a = G.s2l, det = a[0] * a[4] - a[1] * a[3];
   const L2S = [a[4] / det, -a[1] / det, (a[1] * a[5] - a[4] * a[2]) / det, -a[3] / det, a[0] / det, (a[3] * a[2] - a[0] * a[5]) / det];
   const toScene = (lat, lon) => { const Xl = (lon - G.lon0) * G.kx, Yl = -(lat - G.lat0) * G.ky; return [L2S[0] * Xl + L2S[1] * Yl + L2S[2] - W / 2, L2S[3] * Xl + L2S[4] * Yl + L2S[5] - H / 2] };
-  const cl = [a[0] * W / 2 + a[1] * H / 2 + a[2], a[3] * W / 2 + a[4] * H / 2 + a[5]], lat = G.lat0 - cl[1] / G.ky, lon = G.lon0 + cl[0] / G.kx;
+  const gc = data.meta.grounds[0].corners, cx0 = (gc[0][0] + gc[2][0]) / 2, cz0 = (gc[0][1] + gc[2][1]) / 2, cl = [a[0] * cx0 + a[1] * cz0 + a[2], a[3] * cx0 + a[4] * cz0 + a[5]], lat = G.lat0 - cl[1] / G.ky, lon = G.lon0 + cl[0] / G.kx;
   const z = 16, n = 2 ** z, tx = Math.floor((lon + 180) / 360 * n), ty = Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * n);
   const tlon = x => x / n * 360 - 180, tlat = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI;
-  const R = small ? 3 : 4, loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+  const R = small ? 4 : 5, loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
   const satMat = [];
   for (let y = ty - R; y <= ty + R; y++) for (let x = tx - R; x <= tx + R; x++) {
     const c = [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]].map(([u, v]) => toScene(tlat(v), tlon(u)));
