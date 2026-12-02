@@ -22,7 +22,7 @@
 .tl-z{position:fixed;inset:0;z-index:60;background:rgba(12,12,15,.95);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px}
 .tl-z.on{display:flex}.tl-z img{max-width:100%;max-height:calc(100dvh - 90px);object-fit:contain}
 .tl-z div{display:flex;gap:8px}`;
-  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const st = document.createElement('style'); st.textContent = css + '\n#side .tlSide .tl-wrap{padding:0;max-width:none}#side .tlSide .tl-box{box-shadow:none;padding:6px 0;background:none}#side .tlSide .tl-g{grid-template-columns:1fr 1fr}'; document.head.appendChild(st);
   const card = (x, doc) => /\.pdf$/i.test(x.tai || '') && !x.anh ? `<div class="tl-it doc" style="aspect-ratio:auto;background:light-dark(#f6f4f0,#26282b);padding:14px;display:flex;flex-direction:column;gap:10px"><b style="font-size:14px">📄 ${esc(x.ten)}</b><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="tl-btn ln" href="${esc(x.tai)}" target="_blank" rel="noopener">Xem</a><a class="tl-btn" href="${esc(x.tai)}" download>Tải về PDF</a></div></div>` : `<div class="tl-it${doc ? ' doc' : ''}"><img src="${esc(x.anh)}" data-big="${esc(x.tai || x.anh)}" alt="${esc(x.ten)}" loading="lazy"><div class="tl-cap"><span>${esc(x.ten)}</span><a href="${esc(x.tai || x.anh)}" download>Tải về</a></div></div>`;
   const zip = (list, ten) => `<button type="button" class="tl-btn" data-all="${esc(JSON.stringify(list.map(x => x.tai || x.anh)))}">⬇ Tải tất cả ${esc(ten)}</button>`;
   fetch(src, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
@@ -32,6 +32,9 @@
     if (pc.length) h += `<section class="tl-box" aria-label="Ảnh phối cảnh dự án"><div class="tl-hd"><h2>Ảnh phối cảnh dự án</h2>${zip(pc, pc.length + ' ảnh')}${d.drive ? `<a class="tl-btn ln" href="${esc(d.drive)}" target="_blank" rel="noopener">Thư mục gốc</a>` : ''}</div><div class="tl-g">${pc.map(x => card(x)).join('')}</div><p class="tl-note">Hình phối cảnh mang tính minh họa theo tài liệu chủ đầu tư. Bấm ảnh để xem lớn, bấm "Tải về" để lưu ảnh chất lượng cao.</p></section>`;
     h += `<section class="tl-box" aria-label="Chính sách bán hàng"><div class="tl-hd"><h2>Chính sách bán hàng</h2>${cs.length ? zip(cs, 'CSBH') : ''}</div>${cs.length ? `<div class="tl-g">${cs.map(x => card(x, 1)).join('')}</div>` : '<p class="tl-note">Chính sách bán hàng đang được cập nhật – nhắn Zalo để nhận bản mới nhất.</p>'}${d.csbh_note ? `<p class="tl-note">${esc(d.csbh_note)}</p>` : ''}</section>`;
     let box = document.getElementById('taiLieu');
+    // trang sa bàn toàn màn hình (canvas cố định): đặt vào bảng thông tin bên trái, không thì nằm đè lên sa bàn
+    const side = !box && document.getElementById('side');
+    if (side) { box = document.createElement('section'); box.id = 'taiLieu'; box.className = 'tlSide'; side.appendChild(box) }
     if (!box) { box = document.createElement('section'); box.id = 'taiLieu'; const last = [...document.querySelectorAll('body > section, body > main')].pop(); (last ? last.parentNode.insertBefore(box, last.nextSibling) : document.body.appendChild(box)) }
     box.className = 'tl-wrap'; box.innerHTML = h;
     const z = document.createElement('div'); z.className = 'tl-z'; z.innerHTML = '<img alt=""><div><a class="tl-btn" download>Tải ảnh này</a><button type="button" class="tl-btn ln" style="background:#fff">Đóng</button></div>'; document.body.appendChild(z);
