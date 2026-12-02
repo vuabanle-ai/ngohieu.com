@@ -75,6 +75,32 @@ for (const [f, u0, uw] of parts) {
   const g = new THREE.Mesh(new THREE.PlaneGeometry(W * uw, H), new THREE.MeshLambertMaterial({ map: t }));
   g.rotation.x = -Math.PI / 2; g.position.x = -W / 2 + W * (u0 + uw / 2); scene.add(g);
 }
+// ---------- nền nét: ô ảnh độ phân giải cao, chỉ tải ô trong khung nhìn khi phóng to ----------
+const HD = { tiles: [], live: new Map(), max: small ? 10 : 18, ppm: small ? 2 : 4, need: small ? .55 : 1.3, t: 0 };
+fetch('nen/tiles.json?v=1').then(r => r.json()).then(j => { HD.tiles = (small ? j.sd : j.hd).map(([f, u0, uw, v0, vh]) => ({ f, u0, uw, v0, vh,
+  box: new THREE.Box3(new THREE.Vector3(-W / 2 + W * u0, -1, -H / 2 + H * v0), new THREE.Vector3(-W / 2 + W * (u0 + uw), 1, -H / 2 + H * (v0 + vh))) })) }).catch(() => {});
+const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4();
+function lodTiles(now) {
+  if (!HD.tiles.length || now - HD.t < 250) return; HD.t = now;
+  const d = camera.position.distanceTo(controls.target);
+  const pxm = renderer.domElement.height / (2 * d * Math.tan(camera.fov * Math.PI / 360));   // điểm ảnh màn hình / mét
+  _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
+  const want = pxm > HD.need ? HD.tiles.filter(t => _fr.intersectsBox(t.box)) : [];
+  want.sort((a, b) => a.box.distanceToPoint(controls.target) - b.box.distanceToPoint(controls.target));
+  const keep = new Set(want.slice(0, HD.max).map(t => t.f));
+  for (const [f, m] of HD.live) if (!keep.has(f)) { scene.remove(m); m.material.map?.dispose(); m.material.dispose(); m.geometry.dispose(); HD.live.delete(f) }
+  for (const t of want.slice(0, HD.max)) {
+    if (HD.live.has(t.f)) continue;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(W * t.uw, H * t.vh), new THREE.MeshLambertMaterial({ transparent: true, opacity: 0 }));
+    m.rotation.x = -Math.PI / 2; m.position.set(-W / 2 + W * (t.u0 + t.uw / 2), .02, -H / 2 + H * (t.v0 + t.vh / 2)); m.renderOrder = -1;
+    HD.live.set(t.f, m);
+    new THREE.TextureLoader().load('nen/' + t.f, tex => {
+      if (HD.live.get(t.f) !== m) { tex.dispose(); return }
+      tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      m.material.map = tex; m.material.opacity = 1; m.material.transparent = false; m.material.needsUpdate = true; scene.add(m);
+    });
+  }
+}
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
 sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
 
@@ -504,7 +530,7 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); placeBadges(); renderer.render(scene, camera); placeLabels();
+  controls.update(); lodTiles(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
