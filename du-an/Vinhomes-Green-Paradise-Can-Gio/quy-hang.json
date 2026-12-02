@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:05 02/12/2026",
+"updated": "09:10 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -1152,8 +1152,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 17400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX28-13": {
 "src": [
@@ -1266,8 +1273,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "ĐL",
+"dt": "312.6",
+"dtxd": "406.0",
+"tcbg": "Thô Có Thang",
+"gia": 103900000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX28A-04": {
 "src": [
@@ -1356,8 +1370,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14700000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-06": {
 "src": [
@@ -1365,8 +1386,19 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14700000000,
+"bg": {
+"tttd": 19141000000,
+"tts": 18575000000
+},
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-07": {
 "src": [
@@ -1374,8 +1406,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-08": {
 "src": [
@@ -1392,8 +1431,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-10": {
 "src": [
@@ -1438,13 +1484,27 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH"
+"SVH",
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"gia": 14200000000
+"gia": 14500000000,
+"quy": "Độc quyền Tân Thời Đại",
+"offers": [
+{
+"src": "Newgen",
+"gia": 14200000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 14500000000,
+"tcbg": "Thô có thang"
+}
+]
 },
 "SX29-16": {
 "src": [
@@ -2066,8 +2126,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "244.4",
+"tcbg": "Thô có thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-06": {
 "src": [
@@ -2144,8 +2211,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "244.4",
+"tcbg": "Thô có thang",
+"gia": 14300000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-15": {
 "src": [
@@ -2288,8 +2362,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang",
+"gia": 15900000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-32": {
 "src": [
@@ -3706,8 +3787,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "136.8",
+"dtxd": "468.2",
+"tcbg": "Thô có thang",
+"gia": 29800000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-04": {
 "src": [
@@ -3796,8 +3884,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô Có Thang",
+"gia": 16400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-24": {
 "src": [
@@ -3805,8 +3900,20 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô Có Thang",
+"gia": 16400000000,
+"bg": {
+"tttd": 13905000000,
+"tts": 13611000000,
+"vay": 15015000000
+},
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-26": {
 "src": [
@@ -17897,8 +18004,10 @@
 "Tân Thời Đại"
 ],
 "loai": "SL",
+"dt": "228.9",
+"dtxd": "385.0",
 "tcbg": "Thô Có Thang",
-"gia": 27503000000,
+"gia": 27641000000,
 "bg": {
 "tttd": 27503000000,
 "tts": 26558000000,
@@ -20032,7 +20141,12 @@
 "dt": "291.9",
 "dtxd": "450.2",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 38845830206
+"gia": 38845830206,
+"bg": {
+"tttd": 38680830206,
+"tts": 35781905717,
+"vay": 40039436634
+}
 },
 "VT47A-38": {
 "src": [
