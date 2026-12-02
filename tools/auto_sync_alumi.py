@@ -15,7 +15,15 @@ OUT = os.path.join(ROOT, 'du-an', 'Alluvia-City', 'quy-hang-alumi.json')
 SHEET = '1TRAcztwjYGAzQ03-WgAXAwVIUzd0-sMjdHUYQZleBV8'
 TABS = ['Tòa A1', 'Tòa A2', 'Tòa A3', 'Tòa A4']
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
-LOAI = {'STU': 'Studio', '1PN+': '1PN+1', '2PN': '2PN', '3PN': '3PN'}
+TYPE = re.compile(r'^(STU|STUDIO|[123](?:PN|BR|N)\+?)$', re.I)
+
+
+def loai(t):
+    t = t.upper().replace('STUDIO', 'STU')
+    if t == 'STU':
+        return 'Studio'
+    n = t[0]
+    return f'{n}PN+1' if t.endswith('+') else f'{n}PN'
 
 
 def fetch(tab):
@@ -25,51 +33,63 @@ def fetch(tab):
 
 
 def gia(cell):
-    s = (cell or '').strip().rstrip('.').strip()
+    s = (cell or '').strip().lstrip('*').rstrip('.').strip()
     m = re.fullmatch(r'(\d{1,2})[.,](\d{1,3})', s)
     if not m:
         return None
     return round(float(m.group(1) + '.' + m.group(2).ljust(3, '0')) * 1e9)
 
 
+CAN = re.compile(r'^(\d{1,2}A?)(?:\s+(\S+))?$')
+TANG = re.compile(r'^\d{1,2}[AB]?$')
+
+
 def parse(tab, rows):
+    """Lưới tầng × căn, có thể nhiều khối (mỗi khối một dòng tiêu đề số căn, rồi dòng loại / DT / hướng / view)."""
     toa = tab.split()[-1]
-    head = rows[0]
-    cols = {}
-    for j, h in enumerate(head[1:-1], 1):
-        m = re.search(r'(\d{2}A?)\s+(STU|1PN\+|2PN|3PN)\s*$', h.replace('\n', ' ').strip())
-        if m:
-            cols[j] = (m.group(1), LOAI[m.group(2)])
-    meta = {}
-    for r in rows[1:6]:
-        k = (r[0] or '').strip().upper()
-        if k.startswith('DT'):
-            meta['dt'] = r
-        elif k.startswith('HƯỚNG'):
-            meta['huong'] = r
-        elif k.startswith('VIEW'):
-            meta['view'] = r
-    out = {}
+    cols, meta, out = {}, {}, {}
     for r in rows:
-        t = (r[0] or '').strip()
-        if not re.fullmatch(r'\d{1,2}[AB]?', t):
+        cells = [c.replace('\n', ' ').strip() for c in r]
+        inner = cells[1:-1] if len(cells) > 2 else cells
+        # dòng tiêu đề số căn: >= 5 ô dạng "01", "12A" hoặc "01 3PN"
+        hm = {}
+        for j, c in enumerate(cells):
+            m = re.search(r'(?:^|\s)(\d{1,2}A?)(?:\s+(STU|STUDIO|[123](?:PN|BR|N)\+?))?$', c, re.I)
+            if m and 0 < j < len(cells) - 1 and (m.group(2) or re.fullmatch(r'\d{1,2}A?', c)):
+                hm[j] = m
+        if len(hm) >= 5 and not any(gia(c) for c in inner):
+            cols = {j: [m.group(1).zfill(2), loai(m.group(2)) if m.group(2) else None] for j, m in hm.items()}
+            meta = {}
+            continue
+        if not cols:
+            continue
+        vals = [cells[j] for j in cols if j < len(cells)]
+        if sum(1 for v in vals if TYPE.match(v)) >= 3:
+            for j in cols:
+                if j < len(cells) and TYPE.match(cells[j]):
+                    cols[j][1] = loai(cells[j])
+            continue
+        key = (cells[0] or cells[-1] or '').upper()
+        if key.startswith('DT') or sum(1 for v in vals if re.fullmatch(r'\d{2,3}([.,]\d+)?', v)) >= 3 and not any(gia(v) for v in vals):
+            meta['dt'] = cells; continue
+        if key.startswith('HƯỚNG') or sum(1 for v in vals if re.fullmatch(r'(Đông|Tây|Nam|Bắc)(-(Đông|Tây|Nam|Bắc))?', v)) >= 3:
+            meta['huong'] = cells; continue
+        if key.startswith('VIEW'):
+            meta['view'] = cells; continue
+        t = cells[0] if TANG.fullmatch(cells[0] or '') else cells[-1] if TANG.fullmatch(cells[-1] or '') else ''
+        if not t:
             continue
         tang = t.zfill(2) if t.isdigit() else t.zfill(3)
-        for j, (can, loai) in cols.items():
-            if j >= len(r):
-                continue
-            g = gia(r[j])
+        for j, (can, lo) in cols.items():
+            g = gia(cells[j]) if j < len(cells) else None
             if not g:
                 continue
-            code = f'{toa}-{tang}.{can}'
-            o = {'toa': toa, 'tang': tang, 'loai': loai, 'gia': g, 'src': ['Zen Homes']}
-            if 'dt' in meta and j < len(meta['dt']) and meta['dt'][j].strip():
-                o['dt'] = meta['dt'][j].strip().replace('.', ',')
-            if 'huong' in meta and j < len(meta['huong']) and meta['huong'][j].strip():
-                o['huong'] = meta['huong'][j].strip()
-            if 'view' in meta and j < len(meta['view']) and meta['view'][j].strip():
-                o['view'] = meta['view'][j].strip()
-            out[code] = o
+            o = {'toa': toa, 'tang': tang, 'loai': lo or '', 'gia': g, 'src': ['Zen Homes']}
+            for k in ('dt', 'huong', 'view'):
+                v = meta.get(k, [])
+                if j < len(v) and v[j]:
+                    o[k] = v[j].replace('.', ',') if k == 'dt' else v[j]
+            out[f'{toa}-{tang}.{can}'] = o
     return out
 
 
