@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:45 02/12/2026",
+"updated": "15:50 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -630,6 +630,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -662,6 +663,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13606012279,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13606012279,
 "tcbg": "Thô có thang"
 },
@@ -1528,6 +1534,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -1560,6 +1567,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13988685987,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13988685987,
 "tcbg": "Thô có thang"
 },
@@ -1899,6 +1911,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -1931,6 +1944,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 14503766599,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 14503766599,
 "tcbg": "Thô có thang"
 },
@@ -2788,6 +2806,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -2820,6 +2839,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13802114126,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13802114126,
 "tcbg": "Thô có thang"
 },
@@ -3515,6 +3539,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -3547,6 +3572,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 16510186660,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 16510186660,
 "tcbg": "Thô có thang"
 },
@@ -3596,6 +3626,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -3632,6 +3663,11 @@
 "tcbg": "Thô có thang"
 },
 {
+"src": "Newgen",
+"gia": 14020640385,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Newstarland",
 "gia": 14020640385,
 "tcbg": "Thô có thang"
@@ -3652,6 +3688,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -3684,6 +3721,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 14326445442,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 14326445442,
 "tcbg": "Thô có thang"
 },
@@ -5900,6 +5942,7 @@
 "TL-141": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -5928,6 +5971,11 @@
 "tcbg": "Giãn xây"
 },
 {
+"src": "Newgen",
+"gia": 19662643969,
+"tcbg": "Giãn xây"
+},
+{
 "src": "Newstarland",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
@@ -5937,6 +5985,7 @@
 "TL-143": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "THP",
@@ -5966,6 +6015,11 @@
 "tcbg": "Giãn xây"
 },
 {
+"src": "Newgen",
+"gia": 19662643969,
+"tcbg": "Giãn xây"
+},
+{
 "src": "Newstarland",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
@@ -5980,6 +6034,7 @@
 "TL-145": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -6004,6 +6059,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 19662643969,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -7779,6 +7839,7 @@
 "VN48-126": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -7807,6 +7868,11 @@
 "tcbg": "Giãn xây"
 },
 {
+"src": "Newgen",
+"gia": 15736709742,
+"tcbg": "Giãn xây"
+},
+{
 "src": "Newstarland",
 "gia": 15736709742,
 "tcbg": "Giãn xây"
@@ -7816,6 +7882,7 @@
 "VN48-128": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -7840,6 +7907,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 15825275835,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 15825275835,
 "tcbg": "Giãn xây"
 },
@@ -8621,6 +8693,7 @@
 "VN69-89": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -8645,6 +8718,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 40891560629,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 40891560629,
 "tcbg": "Giãn xây"
 },
@@ -8710,6 +8788,7 @@
 "src": [
 "FS",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -8734,6 +8813,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 29972242827,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 29972242827,
 "tcbg": "Giãn xây"
 },
@@ -8770,6 +8854,7 @@
 "VN73-12": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -8794,6 +8879,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 28686397703,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 28686397703,
 "tcbg": "Giãn xây"
 },
@@ -8960,6 +9050,7 @@
 "VN79-20": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -8984,6 +9075,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 55431211718,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 55431211718,
 "tcbg": "Giãn xây"
 },
@@ -9327,6 +9423,7 @@
 "VN93-03": {
 "src": [
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QLG",
 "Tân Thời Đại"
@@ -9351,6 +9448,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 39765791002,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newgen",
 "gia": 39765791002,
 "tcbg": "Giãn xây"
 },
@@ -9507,6 +9609,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -9539,6 +9642,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 19805505497,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Newgen",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
 },
@@ -10246,6 +10354,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -10278,6 +10387,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 17462284034,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 17462284034,
 "tcbg": "Thô có thang"
 },
@@ -10982,6 +11096,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -11018,6 +11133,11 @@
 "tcbg": "Thô không thang"
 },
 {
+"src": "Newgen",
+"gia": 19805505497,
+"tcbg": "Thô không thang"
+},
+{
 "src": "Newstarland",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
@@ -11029,6 +11149,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -11061,6 +11182,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 19790210299,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Newgen",
 "gia": 19790210299,
 "tcbg": "Thô không thang"
 },
@@ -17272,6 +17398,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -17304,6 +17431,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13988685987,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13988685987,
 "tcbg": "Thô có thang"
 },
@@ -17694,6 +17826,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "Newstarland",
 "QCBest",
 "QLG",
@@ -17726,6 +17859,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13659911669,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13659911669,
 "tcbg": "Thô có thang"
 },
