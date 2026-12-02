@@ -155,14 +155,14 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
    <div><small>Giá từ</small><strong>92 tr/m²</strong></div>
    <div><small>Tầng căn hộ</small><strong>7 – 40</strong></div>
   </div>
-  <div class="hl" id="hl"><b>Đang nhận đặt chỗ.</b> Chưa có bảng hàng chính thức – bảng tầng hiện loại căn theo mặt bằng điển hình. Giá từng căn sẽ hiện ngay khi có bảng hàng. Ưu đãi đặt chỗ sớm: <b>chiết khấu 1%</b> vào GBCH + <b>miễn phí 2 năm</b> phí quản lý.</div>
+  <div class="hl" id="hl"><b>Dự án sắp mở bán.</b> Chưa có bảng hàng – bảng tầng hiện loại căn theo mặt bằng điển hình. Giá từng căn sẽ hiện ngay khi có bảng hàng. Ưu đãi đặt chỗ sớm: <b>chiết khấu 1%</b> vào GBCH + <b>miễn phí 2 năm</b> phí quản lý.</div>
   <div class="chips" id="chips"></div>
   <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: B1.1204" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
   <p class="msg" id="qm"></p>
   <div class="vsw" role="tablist"><button type="button" data-vw="3d" class="on">Sa bàn 3D</button><button type="button" data-vw="grid">Bảng tầng</button></div>
   <div id="g3" aria-label="Sa bàn 3D tháp Brighton"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
   <div class="gw" id="gw" hidden></div>
-  <div class="lg"><span><i style="background:#c08a1e"></i>Nhận đặt chỗ</span><span><i style="background:var(--het)"></i>Đã bán</span><span><i style="background:var(--dq)"></i>Quỹ độc quyền</span><span><i style="background:repeating-linear-gradient(45deg,#ccc 0 3px,#eee 3px 5px)"></i>Tầng lánh nạn 12A, 33</span></div>
+  <div class="lg"><span><i style="background:#c08a1e"></i>Sắp mở bán</span><span><i style="background:var(--het)"></i>Đã bán</span><span><i style="background:var(--dq)"></i>Quỹ độc quyền</span><span><i style="background:repeating-linear-gradient(45deg,#ccc 0 3px,#eee 3px 5px)"></i>Tầng lánh nạn 12A, 33</span></div>
  </section>
 </main>
 
@@ -328,7 +328,7 @@ const WCOLS = { B1: UNITS.filter(u => u[0] === 'B1'), B2: UNITS.filter(u => u[0]
 
 let Q = { can: {} }, TF = '', WF = '', V3 = null;
 const st = u => (Q.can[u.id] || {}).tt || 'sap';
-const STT = { sap: 'Nhận đặt chỗ', con: 'Còn hàng', ban: 'Đã bán', dq: 'Quỹ độc quyền', giu: 'Đang giữ chỗ' };
+const STT = { sap: 'Sắp mở bán', con: 'Còn hàng', ban: 'Đã bán', dq: 'Quỹ độc quyền', giu: 'Đang giữ chỗ' };
 const ty = s => (s / 1e9).toFixed(2).replace('.', ',');
 const shown = u => (!TF || u.t === TF) && (!WF || u.w === WF);
 
@@ -416,7 +416,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  $('upd').innerHTML = `${esc(j.trang_thai || '')}<br>Cập nhật ${esc(j.updated || '')}`;
  if (n) $('hl').hidden = true;
  window.SB_Q = Q; refresh();
-}).catch(() => { $('upd').textContent = 'Nhận đặt chỗ'; });
+}).catch(() => { $('upd').textContent = 'Sắp mở bán'; });
 
 // ===== Sa bàn 3D =====
 (async () => {
