@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // quy-hang.json: {updated, available:{mã:{src,tcbg,loai,dt,dtxd,gia,huong}}, sold:{}}
 const $ = id => document.getElementById(id);
 const KHU = 'alluvia';
-const ZNAME = { A1: 'Khu A1', A2: 'Khu A2' };
+const ZNAME = { TK1: 'Tiểu khu 1', TK2: 'Tiểu khu 2', TK4: 'Tiểu khu 4 · Biệt thự đảo', TK5: 'Tiểu khu 5' };
 const duAn = () => 'Alluvia City · Alluvia Onsen';
 const small = matchMedia('(max-width:900px)').matches;
 const TYPE = {
@@ -17,7 +17,8 @@ const TYPE = {
   P: { name: 'Song lập tiêu chuẩn', short: 'SLTC', h: 18, roof: 0xcf9ff0 },
   T: { name: 'Đơn lập thương mại 4 tầng', short: 'ĐLTM', h: 18.5, roof: 0xb9e05c },
   K: { name: 'Đơn lập 4 tầng', short: 'ĐL4', h: 18.5, roof: 0x8fd6ae },
-  D: { name: 'Đơn lập 3 tầng', short: 'ĐL3', h: 15, roof: 0x72d4e8 }
+  D: { name: 'Đơn lập 3 tầng', short: 'ĐL3', h: 15, roof: 0x72d4e8 },
+  I: { name: 'Biệt thự đảo (đơn lập 3 tầng)', short: 'BTĐ', h: 16, roof: 0x2fb3a5 }
 };
 const WALL = new THREE.Color(0xfbf8f2), WHITE = new THREE.Color(0xffffff), AV = new THREE.Color(0x25b768), SD = new THREE.Color(0x8a8c90), CK = new THREE.Color(0xf5a623), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
 const SRC = {}; // tên khác hiển thị nguyên văn
@@ -26,7 +27,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=7`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=8`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -72,7 +73,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xeaf0ec }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=1`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=2`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -89,24 +90,29 @@ const ARCH = {   // số tầng, chiều cao thân (m), bước cột mặt ti�
   P: { fl: 4, hb: 15, bay: 7, man: 3.2 },
   T: { fl: 4, hb: 15.5, bay: 7.5, man: 3.4 },
   K: { fl: 4, hb: 15.5, bay: 7.5, man: 3.4 },
-  D: { fl: 3, hb: 12, bay: 7.5, man: 3.2 }
+  D: { fl: 3, hb: 12, bay: 7.5, man: 2.6 },
+  I: { fl: 3, hb: 12.5, bay: 7.5, man: 3.6 }
 };
 // cột mặt đứng / tường hồi / mái theo loại căn
-function arch(zone, t, code) {
-  if (t === 'S') return { f: 1, s: 3, r: 8, m: 'SH' };
+function arch(zone, t, code) {   // m = mẫu nhà theo tài liệu CĐT
+  const g = /\.(01)$/.test(code);
+  if (t === 'S') return { f: 1, s: 3, r: 4, m: 'SH' };
   if (t === 'Y') return { f: 0, s: 3, r: 4, m: 'LK' };
-  if (t === 'Q' || t === 'P') return { f: 2, s: 2, r: 4, m: 'SL' };
-  if (t === 'D') return { f: 9, s: 9, r: 4, m: 'DL3' };
-  return { f: 2, s: 2, r: 4, m: 'DL4' } }
+  if (t === 'Q') return { f: 2, s: 2, r: 4, m: 'SL4' };
+  if (t === 'P') return { f: 2, s: 2, r: 4, m: 'SL1' };
+  if (t === 'T') return { f: 2, s: 2, r: 4, m: 'DL4S' };
+  if (t === 'K') return { f: 2, s: 2, r: 4, m: 'DL4' };
+  if (t === 'I') return { f: 9, s: 9, r: 10, m: 'DAO' };
+  return { f: 11, s: 11, r: 4, m: 'DL3' } }
 const RI = ax => Math.min(2.8, ax.wid * .27, ax.len * .27);
 const ROW = t => t === 'S' || t === 'Y';   // nhà phố / shophouse: mái liền dãy, chỉ dốc ra mặt tiền & mặt hậu
 const RF = ax => Math.min(3.2, ax.len * .2);   // mái dốc 4 phía: lùi vào từ mép tường
 const MAN = 3.2, MIN = 1.1;   // mái mansard: cao 3,2 m, lùi vào 1,1 m
-const NCOL = 15, CW_ = 256, CH_ = 1024;   // atlas: 0 nhà phố LK, 1 shophouse, 2 biệt thự 4 tầng, 3 tường hồi đá, 4 mái ngói nâu, 5–7 trắng (mặt mái), 8 mái đá phiến xám, 9 biệt thự 3 tầng
-// Kiến trúc Alluvia Onsen theo phối cảnh CĐT: tân cổ điển Ý – Pháp, ốp đá travertine kem, cửa vòm khung đồng đen, ban công sắt, lan can con tiện, mái dốc 4 phía vươn rộng có con sơn
+const NCOL = 15, CW_ = 256, CH_ = 1024;   // atlas: 0 nhà phố LK, 1 shophouse, 2 biệt thự 4 tầng, 3 tường hồi, 4 mái dốc xám, 5–7 trắng (mặt mái), 8 mái xám đậm, 9 biệt thự đảo 3 tầng (đá travertine), 10 mái ngói nâu, 11 đơn lập 3 tầng trắng
+// Kiến trúc Alluvia Onsen theo tài liệu CĐT: tân cổ điển trắng ngà, khung cửa xanh đen, bồn cây ban công, mái dốc thấp xám (TK1, 2, 5); biệt thự đảo TK4 ốp đá travertine, cửa vòm, mái ngói nâu có con sơn
 const facade = (() => {
   const cn = document.createElement('canvas'); cn.width = CW_ * NCOL; cn.height = CH_ * 3; const g = cn.getContext('2d');
-  const STONE = '#e4d9c6', STONE_D = '#d6c8b0', JOINT = 'rgba(150,128,96,.22)', TRIM = '#efe7d8', FR = '#2c2824', GL = '#5b6b78';
+  let STONE = '#f1ece4', STONE_D = '#e7e0d4', JOINT = 'rgba(150,135,110,.12)', TRIM = '#fbf8f3', FR = '#2c3833', GL = '#5b6b78';
   const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h) };
   const stone = (x0, y0, w, h, base = STONE) => { box(x0, y0, w, h, base);   // mạch đá travertine
     for (let y = y0 + 26; y < y0 + h; y += 26) { box(x0, y, w, 2, JOINT); const off = ((y / 26) | 0) % 2 ? 0 : 38; for (let x = x0 + off; x < x0 + w; x += 76) box(x, y - 24, 2, 24, JOINT) } };
@@ -123,7 +129,7 @@ const facade = (() => {
     g.strokeStyle = '#22201e'; g.lineWidth = 3; for (let k = x + 14; k < x + w - 10; k += 36) { g.beginPath(); g.arc(k + 9, y + hh / 2, 9, 0, Math.PI * 2); g.stroke() } };
   const balus = (x, y, w, hh = 46) => { box(x - 8, y, w + 16, 10, TRIM); for (let k = x + 4; k < x + w; k += 15) { box(k, y + 10, 9, hh - 18, '#ebe2d2'); box(k - 2, y + 18, 13, 8, '#ebe2d2') } box(x - 10, y + hh - 8, w + 20, 12, TRIM) };
   const cornice = (x0, y, t = 16) => { box(x0, y, CW_, t, TRIM); box(x0, y + t, CW_, 4, 'rgba(120,100,70,.35)') };
-  const corbels = (x0, y) => { box(x0, y, CW_, 30, '#3b2a22'); for (let k = x0 + 10; k < x0 + CW_; k += 34) box(k, y + 30, 14, 22, '#e9dfcd'); box(x0, y + 52, CW_, 8, TRIM) };   // diềm mái gỗ tối + con sơn đá
+  let EAVE = '#4f555c'; const corbels = (x0, y) => { box(x0, y, CW_, 30, EAVE); for (let k = x0 + 10; k < x0 + CW_; k += 34) box(k, y + 30, 14, 22, '#e9dfcd'); box(x0, y + 52, CW_, 8, TRIM) };   // diềm mái gỗ tối + con sơn đá
   // 0 · nhà phố liền kề tiêu chuẩn: 5 tầng, tầng 1 cửa vòm cao, tầng 2–4 cửa sổ chữ nhật + ban công sắt, tầng 5 cửa vòm
   { const x0 = 0, fl = 5, top = 60, fh = (CH_ - top) / fl; stone(x0, 0, CW_, CH_); corbels(x0, 0);
     for (let k = 0; k < fl; k++) { const y = top + k * fh;
@@ -148,14 +154,18 @@ const facade = (() => {
       else { rectWin(x0 + 52, y + fh * .2, 60, fh * .6); rectWin(x0 + 144, y + fh * .2, 60, fh * .6); balus(x0 + 34, y + fh * .66, 188) }
       if (k < fl - 1) cornice(x0, y + fh - 12, 12) }
     box(x0, 0, 14, CH_, '#ebe2d2'); box(x0 + CW_ - 14, 0, 14, CH_, '#ebe2d2') };   // gờ góc đá
-  villa(2, 4); villa(9, 3);
+  villa(2, 4); villa(11, 3);
+  STONE = '#e4d9c6'; STONE_D = '#d6c8b0'; JOINT = 'rgba(150,128,96,.22)'; TRIM = '#efe7d8'; FR = '#2c2824'; EAVE = '#3b2a22'; villa(9, 3);   // biệt thự đảo: đá travertine, diềm gỗ tối
+  STONE = '#f1ece4'; STONE_D = '#e7e0d4'; JOINT = 'rgba(150,135,110,.12)'; TRIM = '#fbf8f3'; FR = '#2c3833'; EAVE = '#4f555c';
   // 3 · tường hồi: đá travertine, cửa sổ hẹp có khung đá
   { const x0 = 3 * CW_; stone(x0, 0, CW_, CH_); corbels(x0, 0); for (let k = 0; k < 4; k++) { const y = 60 + k * 241; rectWin(x0 + 104, y + 60, 48, 130); cornice(x0, y + 229, 8) } }
   // 4 · mái ngói đất nung nâu (biệt thự, nhà phố) ; 8 · mái đá phiến xám (shophouse trục 36m)
   const roof = (c, base, line) => { const x0 = c * CW_; box(x0, 0, CW_, CH_, base); for (let y = 0; y < CH_; y += 22) { box(x0, y, CW_, 4, line); const off = ((y / 22) | 0) % 2 ? 0 : 16; for (let x = x0 + off; x < x0 + CW_; x += 32) box(x, y, 3, 22, line) } };
-  roof(4, '#7a4e3a', 'rgba(40,20,10,.28)'); roof(8, '#4a5058', 'rgba(15,18,22,.32)');
+  roof(4, '#5d636a', 'rgba(20,22,26,.25)'); roof(8, '#474d55', 'rgba(15,18,22,.32)'); roof(10, '#7a4e3a', 'rgba(40,20,10,.28)');
   box(5 * CW_, 0, CW_ * 3, CH_, '#ffffff');
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
+  // mặt tiền thật cắt từ ảnh phối cảnh CĐT theo từng mẫu nhà — hàng 2 của atlas
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=2';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -163,7 +173,9 @@ const lots = []; let vtx = 0;
 const byCode = new Map();
 const P_ = [], N_ = [], U_ = [], C_ = [];
 const SLOT = {"LKA": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "SHC": [10, 11, 12, 13, 14, 15], "LKE": [16, 17, 18, 19, 20, 21, 22, 23, 24], "SL1": [25, 26], "SHB": [27, 28, 29, 30, 31, 32], "LKB": [33, 34, 35, 36], "SHD": [37, 38, 39]};   // mẫu → các ô ảnh mặt tiền từng căn, theo thứ tự trái → phải trên mặt đứng CĐT
-const IU = (sl, a, v) => { const r = Math.floor(sl / 30), c = sl % 30; return [(c * 128 + 2 + a * 124) / (CW_ * NCOL), (2 - r) / 3 - 1 / 3 + (.004 + v * .992) / 3, 1] };
+const PH = { Y: [0, 480], S: [480, 960], Q: [960, 1440], P: [1440, 1920], T: [1920, 2400], K: [2400, 2880], D: [2880, 3360], I: [3360, 3840] }; let PHC = PH.Y;   // ô ảnh mặt tiền trong hàng 2 atlas
+const IU = (sl, a, v) => [(PHC[0] + 2 + a * (PHC[1] - PHC[0] - 4)) / (CW_ * NCOL), 1 / 3 + (.004 + v * .992) / 3, 1];
+const IU_OLD = (sl, a, v) => { const r = Math.floor(sl / 30), c = sl % 30; return [(c * 128 + 2 + a * 124) / (CW_ * NCOL), (2 - r) / 3 - 1 / 3 + (.004 + v * .992) / 3, 1] };
 // thứ tự căn trong một dãy: cùng tiền tố + cùng chẵn/lẻ là một hàng nhà liền nhau
 const ROWN = new Map();
 function unitSlot(m, code) { const seq = SLOT[m]; if (!seq) return -1; const [p, ns] = code.split('-'), n = parseInt(ns) || 0, k = Math.floor((n - 1) / 2), last = ROWN.get(p + '|' + (n % 2)) || 0, N = seq.length;
@@ -190,20 +202,20 @@ for (const [code, t, poly, zone, dt] of data.lots) {
   // co nhẹ để tách từng căn
   let base = poly.map(([x, z]) => [cx + (X(x) - cx) * .94, cz + (Z(z) - cz) * .94]);
   if (THREE.ShapeUtils.area(base.map(p => new THREE.Vector2(p[0], p[1]))) < 0) base = base.reverse();
-  const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = -1, ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
+  const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = PH[t] ? 1 : -1, ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
     top = inset(base, base.map((p, i) => ROW(t) ? (isFront(p, base[(i + 1) % base.length]) ? RF(ax) : 0) : RI(ax))), h = hb + (A.man || MAN), vb = hb / h;
-  const n = base.length;
+  const n = base.length; PHC = PH[t] || PH.Y;
   // tường thân: chia theo bước cột; cạnh ngang lô (mặt tiền/mặt hậu) dùng mặt đứng, cạnh dọc dùng tường hồi
   for (let i = 0; i < n; i++) { const p = base[i], q = base[(i + 1) % n]; const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, col = front ? AR.f : AR.s, img = front && sl >= 0, nb = img ? 1 : Math.max(1, Math.round(len / ((front || col !== 3) ? A.bay : 4)));
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, x0 = p[0] + dx * a0, z0 = p[1] + dz * a0, x1 = p[0] + dx * a1, z1 = p[1] + dz * a1;
-      quad([x0, 0, z0], [x1, 0, z1], [x1, hb, z1], [x0, hb, z0], [nx, 0, nz], img ? [IU(sl, 0, 0), IU(sl, 1, 0), IU(sl, 1, vb), IU(sl, 0, vb)] : [[U(col, 0), 0], [U(col, 1), 0], [U(col, 1), 1], [U(col, 0), 1]]) } }
+      quad([x0, 0, z0], [x1, 0, z1], [x1, hb, z1], [x0, hb, z0], [nx, 0, nz], img ? [IU(sl, 0, 0), IU(sl, 1, 0), IU(sl, 1, 1), IU(sl, 0, 1)] : [[U(col, 0), 0], [U(col, 1), 0], [U(col, 1), 1], [U(col, 0), 1]]) } }
   // mái mansard: mặt nghiêng từ mép thân lên đỉnh lùi vào
   for (let i = 0; i < n; i++) { const p = base[i], q = base[(i + 1) % n], r = top[(i + 1) % n], s2 = top[i];
     const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = ROW(t) ? (front ? RF(ax) / (A.man || MAN) : 0) : RI(ax) / (A.man || MAN), nl = Math.hypot(nx, ny, nz), img = front && sl >= 0, nb = img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1;
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = ROW(t) ? (front ? RF(ax) / (A.man || MAN) : 0) : RI(ax) / (A.man || MAN), nl = Math.hypot(nx, ny, nz), img = false, nb = img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, L = (P, Q, a) => [P[0] + (Q[0] - P[0]) * a, P[1] + (Q[1] - P[1]) * a];
       const b0 = L(p, q, a0), b1 = L(p, q, a1), t1 = L(s2, r, a1), t0 = L(s2, r, a0), c = ROW(t) && !front ? AR.s : AR.r;
       quad([b0[0], hb, b0[1]], [b1[0], hb, b1[1]], [t1[0], h, t1[1]], [t0[0], h, t0[1]], [nx / nl, ny / nl, nz / nl], img ? [IU(sl, 0, vb), IU(sl, 1, vb), IU(sl, 1, 1), IU(sl, 0, 1)] : [[U(c, 0), 0], [U(c, 1), 0], [U(c, 1), 1], [U(c, 0), 1]]) } }
@@ -478,7 +490,7 @@ function boxView(L, k, minD) {
 }
 const zoneView = z => boxView(lots.filter(l => (Array.isArray(z) ? z : [z]).includes(l.zone)), 1.05, 0);
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
-const ZORD = ['A1', 'A2'];
+const ZORD = ['TK1', 'TK2', 'TK4', 'TK5'];
 const VIEWS = {
   'toan-canh': () => { if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360); flyTo(0, 0, Math.max(H * 1.02, W * 1.02 / camera.aspect) / (2 * t) / KF()) } else flyTo(0, 0, Math.hypot(W, H) * .75, .85) },
   'mo-ban': () => zoneView(ZORD)
@@ -515,7 +527,7 @@ function select(L, fly) {
   $('cText').textContent = AVL[L.code] ? 'Còn trên bảng hàng của ' + q.src.map(s => SRC[s] || s).join(', ') + '.' : sd ? 'Đã bán: ' + (sd.why || '') + '.' : ck ? 'Cần check lại với admin: ' + (ck.why || '') + '.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
   const tn = TYPE[L.t].name, lo = q?.loai && q.loai.toLowerCase() !== tn.toLowerCase() ? q.loai + ' · ' + tn : tn;
   const rows = [['Dự án', duAn(L.zone)], ['Phân khu', ZNAME[L.zone] || L.zone], ['Dãy', L.pre], ['Loại hình', lo]];
-  { const A = ARCH[L.t] || ARCH.Y; rows.push(['Kiến trúc', `Tân cổ điển · ốp đá travertine · ${A.fl} tầng + mái dốc ${L.t === 'S' ? 'đá phiến' : 'ngói'} <small style="color:var(--mut);font-weight:400">(theo phối cảnh CĐT)</small>`]) }
+  { const A = ARCH[L.t] || ARCH.Y, m = arch(L.zone, L.t, L.code).m; rows.push(['Kiến trúc', `Tân cổ điển · mẫu ${m === 'DAO' ? 'biệt thự đảo' : m === 'DL3' ? 'DL4 (3 tầng)' : m === 'SH' ? 'SH-A / SHG-A' : m === 'LK' ? 'LK / LKG' : m} · ${A.fl} tầng <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area)]);
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
@@ -542,12 +554,15 @@ function select(L, fly) {
 $('cardX').onclick = () => select(null);
 
 // ---------- ảnh kiến trúc mặt tiền theo mẫu nhà CĐT ----------
-const MAU = {   // m → [ảnh phối cảnh, ảnh thứ 2, ghi chú]
-  'SH': ['SH', 'SH-2', 'Liền kề thương mại (shophouse) · 5 tầng · DT đất 120 – 260 m² · tổng DT sàn 408 – 434 m²'],
-  'LK': ['LK', 'LK-2', 'Liền kề tiêu chuẩn · nhà phố 5 tầng, đá travertine, mái ngói dốc'],
-  'SL': ['SL', 'SL-2', 'Biệt thự song lập · mẫu 8×20m và 10×20m'],
-  'DL4': ['DL', 'DL-2', 'Biệt thự đơn lập 4 tầng'],
-  'DL3': ['OV', 'OV-2', 'Biệt thự đơn lập 3 tầng · dòng Onsen Villas']
+const MAU = {   // m → [ảnh phối cảnh, ảnh thứ 2, ghi chú] — ảnh từ tài liệu dự án của CĐT
+  'SH': ['SH-A', 'SHG-A', 'Liền kề thương mại mẫu SH-A · căn góc mẫu SHG-A · 5 tầng'],
+  'LK': ['LK-A', 'LKG', 'Nhà ở liền kề mẫu LK · căn góc mẫu LKG · 5 tầng'],
+  'SL4': ['SL4', 'PCKT1', 'Song lập thương mại mẫu SL4'],
+  'SL1': ['SL1', 'PCKT1', 'Biệt thự song lập mẫu SL1'],
+  'DL4S': ['DL4S', 'PCKT2', 'Đơn lập thương mại mẫu DL4S*'],
+  'DL4': ['DL4', 'PCKT2', 'Biệt thự đơn lập mẫu DL4'],
+  'DL3': ['DL4', 'PCKT2', 'Đơn lập 3 tầng · cùng ngôn ngữ kiến trúc mẫu DL4'],
+  'DAO': ['OV', 'OV-2', 'Biệt thự đảo tiểu khu 4 (Onsen Villas) · 99 căn ven hồ']
 };
 function mauNha(L) {
   const m = arch(L.zone, L.t, L.code).m, M = MAU[m], el = $('mn');

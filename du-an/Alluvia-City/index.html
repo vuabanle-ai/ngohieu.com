@@ -201,7 +201,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </div>
  <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: A1-BT03.12, A2-BT20.01" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form><p class="srch-msg" id="qm"></p>
  <div class="sec">Quỹ căn còn hàng · <span id="quyN"></span> căn</div>
- <p class="note" style="margin:0 0 6px">Chưa có bảng hàng đại lý, sa bàn đang tô theo loại căn. Khi có bảng hàng, căn còn hàng hiện màu xanh kèm giá thanh toán theo tiến độ. Cập nhật <span id="quyD"></span>. Bấm để tới căn.</p>
+ <p class="note" style="margin:0 0 6px">Dự án đang mở bán. Chưa nối bảng hàng đại lý nên sa bàn đang tô theo loại căn. Khi có bảng hàng, căn còn hàng hiện màu xanh kèm giá thanh toán theo tiến độ. Cập nhật <span id="quyD"></span>. Bấm để tới căn.</p>
  <ul class="quy" id="quy"></ul>
  <div class="sec">Check hàng · <span id="ckN"></span> căn</div>
  <ul class="quy" id="chk"></ul>
@@ -210,13 +210,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <p class="nopos" id="nopos" hidden></p>
  <div class="sec">Phân khu Alluvia Onsen</div>
  <ul class="lk">
+  <li><b>203</b>Tiểu khu 1 (7,3ha): liền kề, shophouse, song lập · <b>200</b> Tiểu khu 2 (8ha) · <b>99</b> biệt thự đảo Tiểu khu 4 (9,6ha) · <b>217</b> Tiểu khu 5 (12,11ha)</li>
   <li><b>50ha</b>Phân khu đầu tiên của Alluvia City (giai đoạn 1 trong 3: Onsen 50ha · Island 56ha · 92,3ha)</li>
   <li><b>719</b>Căn thấp tầng: liền kề thương mại, liền kề tiêu chuẩn, song lập, đơn lập 3 – 4 tầng</li>
   <li><b>17%</b>Mật độ xây dựng · 20% diện tích cây xanh mặt nước</li>
   <li><b>04</b>Hồ cảnh quan gần 40.000 m² · 1.200 m đường dạo bộ</li>
   <li><b>–</b>Bể ngâm & khu tắm khoáng nóng Onsen, clubhouse, trường học liên cấp, Alluvia Onsen Center</li>
  </ul>
- <p class="note">Ranh từng lô, mã căn, diện tích và loại hình đọc từ bản vẽ đánh dấu vị trí các lô phân khu Onsen 50ha của chủ đầu tư. Kiến trúc mặt ngoài (đá travertine kem, cửa vòm, ban công sắt, mái ngói dốc) dựng theo phối cảnh CĐT. Thông số bản vẽ là tương đối, thông số chính thức theo hợp đồng mua bán.</p>
+ <p class="note">Ranh từng lô, mã căn, diện tích và loại hình đọc từ bản vẽ đánh dấu vị trí các lô phân khu Onsen 50ha của chủ đầu tư. Mặt tiền từng loại căn ốp theo phối cảnh các mẫu nhà trong tài liệu dự án của CĐT (SH-A, SHG-A, LK, LKG, SL1, SL4, DL4, DL4S*), biệt thự đảo Tiểu khu 4 theo phối cảnh Onsen Villas. Thông số bản vẽ là tương đối, thông số chính thức theo hợp đồng mua bán.</p>
 </aside>
 
 <div class="card" id="card" role="dialog" aria-live="polite">
@@ -240,7 +241,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 
 <div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=1"></script>
+<script type="module" src="sa-ban.js?v=3"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=5" data-quy="quy-hang.json" data-ten="Alluvia City"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
