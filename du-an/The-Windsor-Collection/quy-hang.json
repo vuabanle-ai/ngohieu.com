@@ -1,0 +1,229 @@
+{
+"ver": 1,
+"updated": "22:37 02/12/2026",
+"nguon": "Bảng hàng F1 dự án The Windsor Collection",
+"available": {
+"M.LK2-01": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "144.9",
+"dtxd": "513.3",
+"mat_tien": "9m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn góc",
+"duong": "Bình Minh 1",
+"huong": "Tây - Nam (lệch Tây)",
+"view": "Club Windsor House + Công viên",
+"gia": 105777000000,
+"bg": {
+"p30": 95199300000,
+"p7": 99430380000,
+"p13": 102603690000,
+"don_gia": 730000000
+}
+},
+"M.LK2-02": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "143.9",
+"dtxd": "517.5",
+"mat_tien": "9m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Bình Minh 1",
+"huong": "Tây - Nam (lệch Tây)",
+"view": "Club Windsor House",
+"gia": 93535000000,
+"bg": {
+"p30": 84181500000,
+"p7": 87922900000,
+"p13": 90728950000,
+"don_gia": 650000000
+}
+},
+"M.LK3-01": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "168.5",
+"dtxd": "580.6",
+"mat_tien": "19,3m (9.2 +10.1 m)",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn góc",
+"duong": "Bình Minh 1",
+"huong": "Tây - Bắc (lệch Bắc)",
+"view": "Quảng Trường The Raffle",
+"gia": 129745000000,
+"bg": {
+"p30": 116770500000,
+"p7": 121960300000,
+"p13": 125852650000,
+"don_gia": 770000000
+}
+},
+"M.LK3-06": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "144.0",
+"dtxd": "534.1",
+"mat_tien": "9m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Bình Minh 1",
+"huong": "Tây - Bắc (lệch Bắc)",
+"view": "TTTM The Raffle",
+"gia": 93600000000,
+"bg": {
+"p30": 84240000000,
+"p7": 87984000000,
+"p13": 90792000000,
+"don_gia": 650000000
+}
+},
+"M.LK3-19": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "168.0",
+"dtxd": "580.7",
+"mat_tien": "10,5m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn góc",
+"duong": "Bình Minh 2",
+"huong": "Đông - Nam (lệch Nam)",
+"view": "Công Viên + Bãi đỗ xe",
+"gia": 122640000000,
+"bg": {
+"p30": 110376000000,
+"p7": 115281600000,
+"p13": 118960800000,
+"don_gia": 730000000
+}
+},
+"M.LK3-20": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "144.0",
+"dtxd": "534.1",
+"mat_tien": "9m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Bình Minh 2",
+"huong": "Đông - Nam (lệch Nam)",
+"view": "Đối diện Everbloom Series",
+"gia": 87840000000,
+"bg": {
+"p30": 79056000000,
+"p7": 82569600000,
+"p13": 85204800000,
+"don_gia": 610000000
+}
+},
+"M.LK3-22": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "144.0",
+"dtxd": "534.1",
+"mat_tien": "9m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Bình Minh 2",
+"huong": "Đông - Nam (lệch Nam)",
+"view": "Đối diện Everbloom Series",
+"gia": 87120000000,
+"bg": {
+"p30": 78408000000,
+"p7": 81892800000,
+"p13": 84506400000,
+"don_gia": 605000000
+}
+},
+"M.LK3-30": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "144.0",
+"dtxd": "534.1",
+"mat_tien": "9m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Bình Minh 2",
+"huong": "Đông - Nam (lệch Nam)",
+"view": "Đối diện Everbloom Series",
+"gia": 87120000000,
+"bg": {
+"p30": 78408000000,
+"p7": 81892800000,
+"p13": 84506400000,
+"don_gia": 605000000
+}
+},
+"V.BT3-02": {
+"loai": "The Elton Series",
+"khu": "BT89 - The Hyde",
+"dt": "200.0",
+"dtxd": "600.6",
+"mat_tien": "10m",
+"so_tang": "3 tầng nổi + tầng tum + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Rạng Đông 1",
+"huong": "Bắc",
+"view": "Đối diện Everbloom Series",
+"gia": 144000000000,
+"bg": {
+"p30": 129600000000,
+"p7": 135360000000,
+"p13": 139680000000,
+"don_gia": 720000000
+}
+}
+},
+"check": {},
+"sold": {
+"M.LK3-03": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "144.0",
+"dtxd": "534.1",
+"mat_tien": "9m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Bình Minh 1",
+"huong": "Tây - Bắc (lệch Bắc)",
+"view": "TTTM The Raffle",
+"gia": 93600000000,
+"why": "bảng hàng đánh dấu đã bán"
+},
+"M.LK3-08": {
+"loai": "The Elton Series",
+"khu": "CT07 - The Royal",
+"dt": "168.0",
+"dtxd": "580.7",
+"mat_tien": "10.5m",
+"so_tang": "4 tầng nổi + tầng lửng + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Bình Minh 1",
+"huong": "Tây - Bắc (lệch Bắc)",
+"view": "TTTM The Raffle",
+"gia": 109200000000,
+"why": "bảng hàng đánh dấu đã bán"
+},
+"V.BT3-18": {
+"loai": "The Elton Series",
+"khu": "BT89 - The Hyde",
+"dt": "200.0",
+"dtxd": "600.6",
+"mat_tien": "10m",
+"so_tang": "3 tầng nổi + tầng tum + 1 tầng hầm",
+"dac_diem": "Căn tiêu chuẩn",
+"duong": "Rạng Đông 1",
+"huong": "Bắc",
+"view": "Đối diện Everbloom Series",
+"gia": 144000000000,
+"bg": {
+"p30": 126720000000,
+"p7": 132480000000,
+"p13": 136800000000,
+"don_gia": 720000000
+},
+"why": "bảng hàng đánh dấu đã bán"
+}
+}
+}

@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Gọi cập nhật từng dự án
         run: |
-          for w in telegram-dang-ky.yml sync-quy-hang-ocean-city.yml sync-quy-hang-co-loa.yml sync-quy-hang-can-gio.yml sync-quy-hang-pho-hien.yml sync-quy-hang-parkland.yml sync-quy-hang-cityon.yml sync-quy-hang-elegant-park.yml; do
+          for w in telegram-dang-ky.yml sync-quy-hang-ocean-city.yml sync-quy-hang-co-loa.yml sync-quy-hang-can-gio.yml sync-quy-hang-pho-hien.yml sync-quy-hang-parkland.yml sync-quy-hang-cityon.yml sync-quy-hang-elegant-park.yml sync-quy-hang-windsor.yml; do
             busy=$(gh run list -w "$w" -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 0)
             if [ "${busy:-0}" = "0" ]; then gh workflow run "$w" --ref main && echo "▶ $w"; else echo "⏳ $w đang chạy, bỏ lượt này"; fi
           done

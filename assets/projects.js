@@ -24,6 +24,7 @@ export const PROJECTS = [
  {id:'senique',name:'The Senique',dev:'CapitaLand',area:'Hà Nội',type:'cao',tags:[]},
  {id:'fullton',name:'The Fullton Regal',dev:'CapitaLand',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/The-Fullton-Regal/anh-fullton.jpg',saban:'/du-an/The-Fullton-Regal/',note:'348 căn Regal West & Regal East có mã từng căn: nhà phố, song lập, đơn lập, biệt thự công viên · CSBH · quỹ căn đại lý tự cập nhật'},
  {id:'elegant-park',name:'Elegant Park – MIK Thạch Bàn',dev:'MIK Group',area:'Thạch Bàn, Long Biên, Hà Nội',type:'thap',tags:['hot','moi'],img:'/du-an/Elegant-Park-Thach-Ban/anh-elegant-park.jpg',saban:'/du-an/Elegant-Park-Thach-Ban/',quy:'/du-an/Elegant-Park-Thach-Ban/quy-hang.json',note:'52 căn nhà phố & shophouse 5 tầng LK1, LK2, LK3 có mã từng căn · giá TTTĐ, TTS, vay · CSBH · quỹ căn tự cập nhật'},
+ {id:'windsor',name:'The Windsor Collection – Ciputra Hà Nội',dev:'M-Holdings · Legacy Holdings',area:'Ciputra, Tây Hồ – Bắc Từ Liêm, Hà Nội',type:'thap',tags:['hot','moi'],img:'/du-an/The-Windsor-Collection/anh-windsor.jpg',saban:'/du-an/The-Windsor-Collection/',quy:'/du-an/The-Windsor-Collection/quy-hang.json',note:'311 căn dinh thự, biệt thự, liền kề 3 phân khu The Regent Q2, The Royal CT07, The Hyde BT8-9 có mã từng căn · giá niêm yết & 3 phương án thanh toán · quỹ căn tự cập nhật'},
  {id:'sunshine-legend',name:'Sunshine Legend City',dev:'Sunshine Group',area:'Hà Nội',type:'cao',tags:[]},
  {id:'alluvia',name:'Alumi & Alluvia Xuân Cầu',dev:'',area:'Xuân Cầu, Văn Giang, Hưng Yên',type:'ca-hai',tags:[]},
  {id:'harbor-skyline',name:'The Harbor Skyline Vũ Yên',dev:'MIK Group',area:'Vũ Yên, Hải Phòng',type:'cao',tags:[]},
@@ -56,4 +57,5 @@ export const BIEN_DONG = {
  'the-cityon':{src:['/du-an/Imperia-The-Cityon/bien-dong.json']},
  'fullton':{src:['/du-an/The-Fullton-Regal/bien-dong.json']},
  'elegant-park':{src:['/du-an/Elegant-Park-Thach-Ban/bien-dong.json']},
+ 'windsor':{src:['/du-an/The-Windsor-Collection/bien-dong.json']},
 };
