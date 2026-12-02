@@ -1,0 +1,24 @@
+name: Tải tài liệu Windsor 2 (tạm)
+on:
+  push:
+    branches: [tai-windsor2]
+    paths: ['.github/workflows/tai-windsor2.yml']
+permissions:
+  contents: write
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          mkdir -p tmp2 && cd tmp2
+          get(){ curl -sL -o "$2" "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t"; echo "$2 $(stat -c%s "$2")"; }
+          get 1oyztJWg97CPzAAcGbD-BSvkZ_oFWeCot daotao.pdf
+          get 1apef1nP7EoHYvvQ1XkzQZE6OIwrbpnVy twc.pdf
+          for f in daotao twc; do mkdir -p $f; pdftoppm -r 40 -jpeg -jpegopt quality=75 $f.pdf $f/p; done
+          rm -f *.pdf; du -sh .
+      - run: |
+          git config user.name "ngohieu-bot"; git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add tmp2; git commit -qm "tmp2"; git push
