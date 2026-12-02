@@ -31,23 +31,35 @@ def tai(toa, thu_muc=None):
 
 
 def bang(t):
-    """HTML htmlview -> danh sách dòng, mỗi ô (chữ, màu nền); ô gộp được nhân ra theo colspan."""
+    """HTML htmlview -> danh sách dòng, mỗi ô (chữ, màu nền); ô gộp được nhân ra theo colspan / rowspan."""
     css = '\n'.join(re.findall(r'<style[^>]*>([\s\S]*?)</style>', t))
     nen = {}
     for k, v in re.findall(r'\.ritz \.waffle \.(s\d+)\{([^}]*)\}', css):
         m = re.search(r'background-color:([^;]+)', v)
         nen[k] = m.group(1).strip().lower() if m else ''
     i, j = t.find('<tbody>'), t.find('</tbody>')
-    rows = []
+    rows, treo = [], {}                         # treo: cột -> [số dòng còn bị ô gộp dọc chiếm, màu]
     for tr in t[i:j].split('<tr')[1:]:
-        cells = []
+        cells, col = [], 0
+        def lap():
+            nonlocal col
+            while col in treo:                  # ô gộp dọc (rowspan) từ dòng trên chiếm chỗ
+                cells.append(('', treo[col][1])); treo[col][0] -= 1
+                if treo[col][0] <= 0: del treo[col]
+                col += 1
         for attr, inner in re.findall(r'<td([^>]*)>([\s\S]*?)</td>', tr):
+            lap()
             cls = re.search(r'class="([^" ]+)', attr)
             cs = re.search(r'colspan="(\d+)"', attr)
+            rs = re.search(r'rowspan="(\d+)"', attr)
             txt = H.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
             bg = nen.get(cls.group(1), '') if cls else ''
-            cells.append((txt, bg))
-            cells += [('', bg)] * (int(cs.group(1)) - 1 if cs else 0)
+            n = int(cs.group(1)) if cs else 1
+            for k in range(n):
+                cells.append((txt if k == 0 else '', bg))
+                if rs and int(rs.group(1)) > 1: treo[col] = [int(rs.group(1)) - 1, bg]
+                col += 1
+        lap()
         rows.append(cells)
     return rows
 
