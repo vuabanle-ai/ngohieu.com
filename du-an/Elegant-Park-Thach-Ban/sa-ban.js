@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const PTG = { ZC: {} };   // MIK: bảng hàng đã có sẵn 4 phương án giá, không dựng phiếu tính giá
 {
-// ===== Sa bàn 2D Elegant Park – MIK Thạch Bàn (Long Biên) – 52 căn LK1, LK2, LK3 =====
+// ===== Sa bàn 3D Elegant Park – MIK Thạch Bàn (Long Biên) – 52 căn LK1, LK2, LK3 =====
 // lots-dao-ngoc.json: {meta:{w,h} (mét), lots:[[mã, loại Y|P|K, [[x,z]…] (mét, gốc góc trên-trái ảnh nền)]]}
 // quy-hang.json: {updated, available:{mã:{src,tcbg,loai,dt,dtxd,gia,huong}}, sold:{}}
 const $ = id => document.getElementById(id);
@@ -41,7 +41,8 @@ controls.enableDamping = true; controls.dampingFactor = .08;
 controls.maxPolarAngle = Math.PI * .46; controls.minDistance = 12; controls.maxDistance = 2500;
 controls.screenSpacePanning = false; controls.zoomToCursor = true;
 // chế độ xem: 'flat' = mặt bằng nhìn thẳng từ trên xuống (mặc định), '3d' = góc nghiêng xoay được
-let FLAT = true; const FP = .0005, FOV_FLAT = 18, FOV_3D = 42;
+let FLAT = false;   // mở trang ở góc 3D, nút "Mặt bằng" để về 2D
+ const FP = .0005, FOV_FLAT = 18, FOV_3D = 42;
 const KF = () => .82 * Math.tan(21 * Math.PI / 180) / Math.tan(FOV_FLAT * Math.PI / 360);
 function applyMode() {
   camera.fov = FLAT ? FOV_FLAT : FOV_3D; camera.updateProjectionMatrix();
@@ -79,7 +80,7 @@ sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
 const X = x => x - W / 2, Z = z => z - H / 2;
 const lots = []; const geos = []; let vtx = 0;
 const byCode = new Map();
-for (const [code, t, poly, zone] of data.lots) {
+for (const [code, t, poly, zone, front] of data.lots) {
   const pts = poly.map(([x, z]) => new THREE.Vector2(X(x), -Z(z)));
   // thu nhỏ nhẹ quanh tâm để tách các căn
   let cx = 0, cz = 0; pts.forEach(p => { cx += p.x; cz += p.y }); cx /= pts.length; cz /= pts.length;
@@ -93,7 +94,7 @@ for (const [code, t, poly, zone] of data.lots) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 4));
   geos.push(g);
   const area = Math.abs(THREE.ShapeUtils.area(pts));
-  const L = { zone: zone || 'EP', poly, ax: lotAxis(poly.map(([x, z]) => [X(x), Z(z)])), code, t, i: lots.length, start: vtx, n, cx, cz: -cz, h, area, pre: code.split('-')[0], av: !!AVL[code], sd: !!SOLD[code], ck: !!CHK[code] };
+  const L = { zone: zone || 'EP', poly, front, ax: lotAxis(poly.map(([x, z]) => [X(x), Z(z)])), code, t, i: lots.length, start: vtx, n, cx, cz: -cz, h, area, pre: code.split('-')[0], av: !!AVL[code], sd: !!SOLD[code], ck: !!CHK[code] };
   lots.push(L); byCode.set(code, L); vtx += n;
 }
 const merged = mergeGeometries(geos, false); geos.forEach(g => g.dispose());
@@ -104,6 +105,100 @@ mesh.renderOrder = 1; scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
 edges.visible = false;
 $('nLots').textContent = VN(lots.length) + ' căn';
+
+// ---------- nhà 3D: mặt tiền lấy từ phối cảnh chủ đầu tư (shophouse / nhà phố), 5 tầng + mái mansard ----------
+const HB = 20;                          // chiều cao nhà (m)
+const BAY = 5.6;                        // bề ngang 1 module mặt tiền (m)
+const ldTex = f => { const t = new THREE.TextureLoader().load(f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t };
+const sideTex = (() => {               // tường hông/sau: sơn kem, ô cửa nhỏ, dải mái mansard xám
+  const cn = document.createElement('canvas'); cn.width = 256; cn.height = 512; const g = cn.getContext('2d');
+  g.fillStyle = '#e8e0d2'; g.fillRect(0, 0, 256, 512);
+  g.fillStyle = '#3d4249'; g.fillRect(0, 0, 256, 58); g.fillStyle = '#f6f2ea'; g.fillRect(0, 58, 256, 10);
+  for (let f = 0; f < 4; f++) { const y = 92 + f * 96; g.fillStyle = '#f6f2ea'; g.fillRect(0, y + 70, 256, 6);
+    g.fillStyle = '#4a5461'; g.fillRect(104, y, 48, 58); g.fillStyle = '#7f95a7'; g.fillRect(108, y + 4, 40, 50) }
+  g.fillStyle = '#d9d0c1'; g.fillRect(0, 470, 256, 42);
+  const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t })();
+// ảnh phối cảnh đã có ánh sáng sẵn: dùng vật liệu không tính đèn, chỉ tối nhẹ mặt khuất nắng
+const MATS = [new THREE.MeshBasicMaterial({ map: ldTex('tex-nhapho.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-shophouse.jpg?v=1'), vertexColors: true }),
+  new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true })];
+// căn góc / đầu dãy: mặt tiền khối góc (phối cảnh shophouse góc ENCHANTÉ)
+const GOC = new Set(['LK1-01', 'LK1-08', 'LK1-18', 'LK1-19', 'LK1-28', 'LK2-01', 'LK2-03', 'LK2-15A', 'LK3-01', 'LK3-10']);
+const SUN = new THREE.Vector2(-.55, .83);
+const bld = { pos: [], uv: [], nor: [], col: [], groups: [[], [], [], [], []], triLot: [] };
+const bldRoof = [];                     // [lot, start, count] màu mái theo tình trạng
+{
+  // cạnh dùng chung giữa 2 căn: không dựng tường
+  const segs = lots.map(L => L.poly.map(([x, z]) => [X(x), Z(z)]));
+  const near = (px, pz, li) => segs.some((P, j) => j !== li && P.some((a, k) => { const b = P[(k + 1) % P.length], dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1;
+    const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / l2)); return Math.hypot(a[0] + dx * t - px, a[1] + dz * t - pz) < 1.3 }));
+  const tri = { idx: [[], [], [], [], []] }; let nv = 0;
+  const quad = (m, a, b, h0, h1, u1, li) => {        // tường đứng từ a->b
+    const base = nv; const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = dz / l, nz = -dx / l;
+    const sh = .8 + .2 * Math.abs(nx * SUN.x + nz * SUN.y);
+    for (const [p, h, u, v] of [[a, h0, 0, 0], [b, h0, u1, 0], [b, h1, u1, 1], [a, h1, 0, 1]]) { bld.pos.push(p[0], h, p[1]); bld.uv.push(u, v); bld.nor.push(nx, 0, nz); bld.col.push(sh, sh, sh); nv++ }
+    tri.idx[m].push(base, base + 1, base + 2, base, base + 2, base + 3); bld.groups[m].push(li, li);
+  };
+  lots.forEach((L, li) => {
+    const P = segs[li]; let A = 0; P.forEach((a, k) => { const b = P[(k + 1) % P.length]; A += a[0] * b[1] - b[0] * a[1] });
+    const n = P.length, fi = L.front ?? 0, F = [P[fi], P[(fi + 1) % n]], fdx = F[1][0] - F[0][0], fdz = F[1][1] - F[0][1], fl = Math.hypot(fdx, fdz);
+    for (let k = 0; k < n; k++) {
+      // đi theo chiều để pháp tuyến hướng ra ngoài
+      let a = P[k], b = P[(k + 1) % n]; if (A < 0) [a, b] = [b, a];
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .3) continue;
+      const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+      if (k !== fi && near(mx, mz, li)) continue;
+      const par = Math.abs(((b[0] - a[0]) * fdx + (b[1] - a[1]) * fdz) / (l * fl));
+      const own = L.t === 'S' ? 1 : 0, goc = GOC.has(L.code);
+      let m = k === fi ? own : par > .7 ? 2 : goc ? 4 : own;   // mặt tiền theo loại căn; hông căn góc = khối góc; mặt sau sơn kem
+      if (k !== fi && par <= .7 && l < 3) m = 2;
+      const rep = m === 2 ? Math.max(1, Math.round(l / 4)) : m === 4 ? Math.max(1, Math.round(l / 6.5)) : Math.max(1, Math.round(l / BAY));
+      quad(m, a, b, 0, HB, rep, li);
+    }
+    // mái bằng: màu theo tình trạng
+    const sh = new THREE.ShapeGeometry(new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, z))));
+    const ps = sh.attributes.position, ix = sh.index.array, base = nv, st = bld.col.length / 3;
+    for (let i = 0; i < ps.count; i++) { bld.pos.push(ps.getX(i), HB + .05, ps.getY(i)); bld.uv.push(0, 0); bld.nor.push(0, 1, 0); bld.col.push(1, 1, 1); nv++ }
+    for (let i = 0; i < ix.length; i += 3) { tri.idx[3].push(base + ix[i], base + ix[i + 2], base + ix[i + 1]); bld.groups[3].push(li) }
+    bldRoof.push([li, st, ps.count]); sh.dispose();
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(bld.pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(bld.uv, 2));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(bld.nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(bld.col, 3));
+  const all = []; let off = 0;
+  tri.idx.forEach((I, m) => { g.addGroup(off, I.length, m); all.push(...I); off += I.length; bld.triLot.push(...bld.groups[m]) });
+  g.setIndex(all);
+  MATS.forEach(m => { m.side = THREE.DoubleSide; if (m.map) m.map.wrapS = THREE.RepeatWrapping });
+  var houses = new THREE.Mesh(g, MATS); houses.renderOrder = 0; scene.add(houses);
+}
+const ROOF0 = new THREE.Color(0xf4f1ea), RC = new THREE.Color();
+function paintRoof(L) {
+  const r = bldRoof[L.i]; if (!r) return; const c = houses.geometry.attributes.color;
+  const cc = L.i === sel ? SEL : L.av ? AV : L.ck ? CK : L.sd ? SD : ROOF0;
+  RC.copy(cc).lerp(ROOF0, L.i === sel ? 0 : .4);      // mái trắng như phối cảnh, phủ màu tình trạng
+  for (let k = r[1]; k < r[1] + r[2]; k++) c.setXYZ(k, RC.r, RC.g, RC.b); c.needsUpdate = true;
+}
+// cây xanh theo vị trí cây trên mặt bằng
+const treeGrp = new THREE.Group(); scene.add(treeGrp);
+{ const T = data.meta.trees || [];
+  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x5f9a3c, flatShading: true }), T.length);
+  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.18, .26, 1, 6), new THREE.MeshLambertMaterial({ color: 0x6b4f35 }), T.length);
+  const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3(), col = new THREE.Color();
+  T.forEach(([x, z, r], i) => {
+    const h = 4 + r * 1.6;
+    p.set(X(x), h * .5, Z(z)); sc.set(1, h, 1); M4.compose(p, q, sc); trunk.setMatrixAt(i, M4);
+    p.set(X(x), h + r * .55, Z(z)); sc.set(r, r * 1.1, r); M4.compose(p, q, sc); crown.setMatrixAt(i, M4);
+    crown.setColorAt(i, col.setHSL(.27 + (i % 7) * .006, .45, .33 + (i % 5) * .025));
+  });
+  treeGrp.add(crown, trunk);
+}
+// góc nhìn thẳng vào mặt tiền căn
+function frontAz(L) {
+  const P = L.poly.map(([x, z]) => [X(x), Z(z)]), n = P.length, a = P[L.front], b = P[(L.front + 1) % n];
+  const mx = (a[0] + b[0]) / 2 - L.cx, mz = (a[1] + b[1]) / 2 - L.cz;   // hướng từ tâm căn ra mặt tiền
+  return Math.atan2(mx, mz);
+}
+function show3D() { houses.visible = treeGrp.visible = !FLAT; mesh.visible = FLAT }
+
 // viền căn còn hàng (xanh) / check hàng (cam): co đều từng cạnh vào trong
 function inset(pts, d) {
   const n = pts.length, A = THREE.ShapeUtils.area(pts) > 0 ? 1 : -1, L = [];
@@ -127,6 +222,7 @@ function fillOf(L) {
   return [SD, 0];                 // còn lại: giữ nguyên màu chủ đầu tư
 }
 function paint(L) {
+  paintRoof(L);
   const [c, a] = fillOf(L);
   for (let k = L.start; k < L.start + L.n; k++) colors.setXYZW(k, c.r, c.g, c.b, a);
 }
@@ -211,7 +307,7 @@ function placeBadges() {
   for (const b of badges) {
     let vis = show && !SOLD[b.L.code];
     if (vis) {
-      pv.set(b.L.cx, b.L.h + lift, b.L.cz).project(camera);
+      pv.set(b.L.cx, (FLAT ? b.L.h : HB) + lift, b.L.cz).project(camera);
       const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh;
       if (x < -bw || x > cw + bw || y < -bhh || y > chh + bhh) vis = false;
       else if (kept.some(([kx, ky]) => Math.abs(kx - x) < bw && Math.abs(ky - y) < bhh)) vis = false;
@@ -219,8 +315,8 @@ function placeBadges() {
     }
     b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
-    b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, b.L.h + lift / 2, b.L.cz);
+    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, (FLAT ? b.L.h : HB) + lift, b.L.cz);
+    b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, (FLAT ? b.L.h : HB) + lift / 2, b.L.cz);
   }
 }
 
@@ -276,7 +372,7 @@ const groupView = prefixes => boxView(lots.filter(l => prefixes.some(p => l.pre.
 const zoneView = z => boxView(lots.filter(l => l.zone === z), 1.05, 0);
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 70);
 const VIEWS = {
-  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-20, 40, 330, .8, 0)
+  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-82, 50, 185, .95, .25)
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
@@ -322,7 +418,7 @@ function select(L, fly) {
   $('cRows').innerHTML = html;
   extras(L, q);
   $('card').classList.add('show');
-  if (fly) flyTo(L.cx, L.cz, 70, .9, controls.getAzimuthalAngle());
+  if (fly) flyTo(L.cx, L.cz, FLAT ? 70 : 95, FLAT ? .9 : .78, FLAT ? 0 : L.ax && L.front != null ? frontAz(L) : controls.getAzimuthalAngle());
 }
 $('cardX').onclick = () => select(null);
 
@@ -391,6 +487,7 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mp, camera);
   const bh = ray.intersectObjects(badges.filter(b => b.sp.visible).map(b => b.sp))[0]; if (bh) return lots[bh.object.userData.lot];
+  if (!FLAT) { const hh = ray.intersectObject(houses)[0]; if (hh) return lots[bld.triLot[hh.faceIndex]] }
   const hit = ray.intersectObject(mesh)[0];
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
@@ -440,8 +537,8 @@ function legend() {
 // ---------- tools ----------
 let rot = false;
 function stopRot() { rot = false }
-$('bRot').style.display = 'none'; $('bRot').textContent = 'Xem 3D'; $('bRot').title = 'Chuyển giữa mặt bằng nhìn thẳng và góc nghiêng 3D';
-$('bRot').onclick = () => { FLAT = !FLAT; applyMode(); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
+$('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').title = 'Chuyển giữa mặt bằng nhìn thẳng và góc nghiêng 3D';
+$('bRot').onclick = () => { FLAT = !FLAT; applyMode(); show3D(); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
   const d = camera.position.distanceTo(controls.target); flyTo(controls.target.x, controls.target.z, FLAT ? d * 1.25 : d * .5, .85, .35) };
 const wide = () => matchMedia('(min-width:1181px)').matches;
 function openSide() { $('side').classList.remove('closed'); if (!wide()) $('side').classList.add('open') }
@@ -453,7 +550,7 @@ $('sideX').onclick = () => { $('side').classList.add('closed'); $('side').classL
 function size() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix() }
 addEventListener('resize', size); size();
 camera.position.set(20, 300, 280); controls.target.set(0, 0, 0);
-paintAll(); VIEWS['toan-canh']();
+show3D(); paintAll(); VIEWS['toan-canh']();
 let loaded = false;
 function hideLoad() { if (loaded) return; loaded = true; const l = $('load'); l.style.opacity = 0; setTimeout(() => l.remove(), 700) }
 setTimeout(hideLoad, 6000);
