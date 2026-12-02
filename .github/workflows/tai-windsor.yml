@@ -1,0 +1,37 @@
+name: Tải tài liệu Windsor (tạm)
+on:
+  push:
+    branches: [tai-windsor]
+    paths: ['.github/workflows/tai-windsor.yml']
+permissions:
+  contents: write
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Tải
+        run: |
+          mkdir -p tmp-windsor && cd tmp-windsor
+          get(){ curl -sL -o "$2" "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t"; echo "$2 $(stat -c%s "$2") $(file -b "$2" | cut -c1-40)"; }
+          get 13HMBm3T_Ubbk6uzPozFhHciOMXH6DvPu tmb.jpg
+          get 1BOTZQBAcH2ml0d_N-OlOtblI1DXgEDQO mb1.jpg
+          get 1QD7nT9SCkZRwrjCtDwzXkpiEl-R7RLAr mb2.jpg
+          get 1uC_5FgS6rXj65sARHSt-5rEOFvqrpuXL mb3.jpg
+          get 1XrCncEp_ltRPS2Yfz7t82QhzNLpE2N9B mb4.jpg
+          get 11AW5T3u9Pp5W4sm4bCfGmFDELjwWiZrn tongquan.jpg
+          get 19mBdsftgvfYRhSa6QowuGHcwD7Ij9qCp birdview-goc.jpg
+          get 1iXATn-k5dz-jjzbPTr8DfGjHvgDuJgzb ct07-goc.jpg
+          curl -sL -o bh.xlsx "https://docs.google.com/spreadsheets/d/1EWUc0Eb0oGhqWO6_UmIBo9DIeuC87sq4weyJwmejYRs/export?format=xlsx"; file bh.xlsx
+          python3 -c "
+          from PIL import Image
+          for s in ('birdview','ct07'):
+              try:
+                  im=Image.open(s+'-goc.jpg').convert('RGB'); im.thumbnail((2400,2400)); im.save(s+'.jpg',quality=82)
+              except Exception as e: print(s,e)
+          "
+          rm -f *-goc.jpg; ls -la
+      - run: |
+          git config user.name "ngohieu-bot"; git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add tmp-windsor; git commit -m "tmp windsor"; git push
