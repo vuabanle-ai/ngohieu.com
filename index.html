@@ -70,7 +70,6 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
  <div class="frow" id="rowBan"><h3 class="fh">Dự án đang bán</h3><div class="grid fgrid" id="featBan"></div></div>
  <div class="frow" id="rowCN"><h3 class="fh">Dự án hàng chuyển nhượng</h3><div class="grid fgrid" id="featCN"></div></div>
  <div class="frow" id="rowKhac" hidden><h3 class="fh">Dự án khác</h3><div class="grid fgrid" id="featKhac"></div></div>
- <div class="more-feat"><button type="button" class="btn line" id="moreFeat">Xem thêm dự án ›</button></div>
 </div></section>
 
 <section class="hero"><div class="wrap">
@@ -137,9 +136,7 @@ const card=p=>`<a class="pcard" href="${p.saban||'/du-an/#'+p.id}"><div class="p
   const ban=P.filter(p=>p.saban&&!sap.includes(p)&&!cn.includes(p));
   const khac=P.filter(p=>!sap.includes(p)&&!ban.includes(p)&&!cn.includes(p)).sort((x,y)=>y.tags.includes('hot')-x.tags.includes('hot'));
   ve('featSap',sap);ve('featBan',ban);ve('featCN',cn);
-  const mb=$f('moreFeat');let n=0;
-  const them=()=>{n+=8;ve('featKhac',khac.slice(0,n));if(n>=khac.length){mb.textContent='Xem tất cả dự án ›';mb.onclick=()=>location.href='/du-an/'}};
-  mb.onclick=them;if(!khac.length)them()};
+  ve('featKhac',khac)};
  chia()}
 document.getElementById('nP').textContent=PROJECTS.length+'+';
 {const $=id=>document.getElementById(id);const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
