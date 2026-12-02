@@ -1,0 +1,56 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh trục trung tâm",
+   "anh": "pc/01-nho.webp",
+   "tai": "pc/01.jpg"
+  },
+  {
+   "ten": "Nhà phố ven hồ",
+   "anh": "pc/02-nho.webp",
+   "tai": "pc/02.jpg"
+  },
+  {
+   "ten": "Công viên & clubhouse",
+   "anh": "pc/03-nho.webp",
+   "tai": "pc/03.jpg"
+  },
+  {
+   "ten": "Khu biệt thự & công viên",
+   "anh": "pc/04-nho.webp",
+   "tai": "pc/04.jpg"
+  },
+  {
+   "ten": "Phố shophouse & tháp căn hộ",
+   "anh": "pc/05-nho.webp",
+   "tai": "pc/05.jpg"
+  },
+  {
+   "ten": "Mặt bằng nhìn từ trên cao",
+   "anh": "pc/06-nho.webp",
+   "tai": "pc/06.jpg"
+  },
+  {
+   "ten": "Đại lộ ven kênh",
+   "anh": "pc/07-nho.webp",
+   "tai": "pc/07.jpg"
+  },
+  {
+   "ten": "Khu biệt thự ven sông",
+   "anh": "pc/08-nho.webp",
+   "tai": "pc/08.jpg"
+  },
+  {
+   "ten": "Phối cảnh dự án",
+   "anh": "anh-king-park.jpg",
+   "tai": "anh-king-park.jpg"
+  },
+  {
+   "ten": "Mặt tiền mẫu nhà",
+   "anh": "mat-tien.webp",
+   "tai": "mat-tien.webp"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

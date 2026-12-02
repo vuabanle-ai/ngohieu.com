@@ -1,0 +1,32 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Phối cảnh dự án",
+   "anh": "anh-the-cityon.jpg",
+   "tai": "anh-the-cityon.jpg"
+  },
+  {
+   "ten": "Layout tầng tòa A2",
+   "anh": "layout-tang-a2.jpg",
+   "tai": "layout-tang-a2.jpg"
+  },
+  {
+   "ten": "Tổng mặt bằng",
+   "anh": "mat-bang-the-cityon.jpg",
+   "tai": "mat-bang-the-cityon.jpg"
+  },
+  {
+   "ten": "Tổng mặt bằng tiện ích",
+   "anh": "tien-ich-the-cityon.jpg",
+   "tai": "tien-ich-the-cityon.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách bán hàng",
+   "anh": "csbh-the-cityon.jpg",
+   "tai": "csbh-the-cityon.jpg"
+  }
+ ],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

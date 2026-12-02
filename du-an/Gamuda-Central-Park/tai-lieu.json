@@ -1,0 +1,37 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Phối cảnh dự án",
+   "anh": "anh-gamuda-central-park.jpg",
+   "tai": "anh-gamuda-central-park.jpg"
+  },
+  {
+   "ten": "Tổng mặt bằng",
+   "anh": "mat-bang-tong-the.jpg",
+   "tai": "mat-bang-tong-the.jpg"
+  },
+  {
+   "ten": "Mặt bằng điển hình",
+   "anh": "mb-dien-hinh.jpg",
+   "tai": "mb-dien-hinh.jpg"
+  },
+  {
+   "ten": "Tiêu chuẩn bàn giao",
+   "anh": "tieu-chuan-ban-giao.jpg",
+   "tai": "tieu-chuan-ban-giao.jpg"
+  },
+  {
+   "ten": "Tổng quan dự án",
+   "anh": "tong-quan.jpg",
+   "tai": "tong-quan.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách bán hàng",
+   "anh": "csbh.jpg",
+   "tai": "csbh.jpg"
+  }
+ ],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

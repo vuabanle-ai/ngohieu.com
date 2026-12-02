@@ -1,0 +1,71 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Công viên & sân pickleball",
+   "anh": "pc/01-nho.webp",
+   "tai": "pc/01.jpg"
+  },
+  {
+   "ten": "Công viên & sân chơi trẻ em",
+   "anh": "pc/02-nho.webp",
+   "tai": "pc/02.jpg"
+  },
+  {
+   "ten": "Công viên & sân thể thao",
+   "anh": "img/cong-vien-san-the-thao.jpg",
+   "tai": "img/cong-vien-san-the-thao.jpg"
+  },
+  {
+   "ten": "Liên kết vùng",
+   "anh": "img/lien-ket-vung.jpg",
+   "tai": "img/lien-ket-vung.jpg"
+  },
+  {
+   "ten": "Tổng mặt bằng",
+   "anh": "img/mat-bang-thinh-vuong.jpg",
+   "tai": "img/mat-bang-thinh-vuong.jpg"
+  },
+  {
+   "ten": "Phố thương mại",
+   "anh": "img/pho-thuong-mai.jpg",
+   "tai": "img/pho-thuong-mai.jpg"
+  },
+  {
+   "ten": "Phối cảnh trên cao",
+   "anh": "img/phoi-canh-tren-cao.jpg",
+   "tai": "img/phoi-canh-tren-cao.jpg"
+  },
+  {
+   "ten": "Sân chơi trẻ em",
+   "anh": "img/san-choi-tre-em.jpg",
+   "tai": "img/san-choi-tre-em.jpg"
+  },
+  {
+   "ten": "Sân pickleball",
+   "anh": "img/san-pickleball.jpg",
+   "tai": "img/san-pickleball.jpg"
+  },
+  {
+   "ten": "Shophouse góc",
+   "anh": "img/shophouse-goc.jpg",
+   "tai": "img/shophouse-goc.jpg"
+  },
+  {
+   "ten": "Tổng quan dự án",
+   "anh": "img/tong-quan.jpg",
+   "tai": "img/tong-quan.jpg"
+  },
+  {
+   "ten": "View công viên",
+   "anh": "img/view-cong-vien.jpg",
+   "tai": "img/view-cong-vien.jpg"
+  },
+  {
+   "ten": "Vườn BBQ",
+   "anh": "img/vuon-bbq.jpg",
+   "tai": "img/vuon-bbq.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

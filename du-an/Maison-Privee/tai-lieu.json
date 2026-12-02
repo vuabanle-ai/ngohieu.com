@@ -1,0 +1,52 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Hai tòa tháp và cổng chính",
+   "anh": "pc/01-cong-va-2-toa-nho.webp",
+   "tai": "pc/01-cong-va-2-toa.jpg"
+  },
+  {
+   "ten": "Toàn cảnh trong khu đô thị Ciputra",
+   "anh": "pc/02-toan-canh-ciputra-nho.webp",
+   "tai": "pc/02-toan-canh-ciputra.jpg"
+  },
+  {
+   "ten": "Toàn cảnh về đêm",
+   "anh": "pc/03-toan-canh-dem-nho.webp",
+   "tai": "pc/03-toan-canh-dem.jpg"
+  },
+  {
+   "ten": "Mặt tiền nhìn từ đường",
+   "anh": "pc/04-mat-tien-duong-nho.webp",
+   "tai": "pc/04-mat-tien-duong.jpg"
+  },
+  {
+   "ten": "Bể bơi Ngọc Trai vô cực",
+   "anh": "pc/05-ho-boi-vo-cuc-nho.webp",
+   "tai": "pc/05-ho-boi-vo-cuc.jpg"
+  },
+  {
+   "ten": "Bể bơi vô cực tầng thượng",
+   "anh": "pc/06-ho-boi-tang-thuong-nho.webp",
+   "tai": "pc/06-ho-boi-tang-thuong.jpg"
+  },
+  {
+   "ten": "Cổng chào Maison Privée",
+   "anh": "pc/07-cong-chao-nho.webp",
+   "tai": "pc/07-cong-chao.jpg"
+  },
+  {
+   "ten": "Sảnh đón trả",
+   "anh": "pc/08-sanh-don-tra-nho.webp",
+   "tai": "pc/08-sanh-don-tra.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách bán hàng dự kiến",
+   "anh": "csbh.webp",
+   "tai": "csbh-tai-ve.jpg"
+  }
+ ],
+ "csbh_note": "Bảng tính giá và tiến độ 4 phương án thanh toán ở mục Chính sách bán hàng phía trên. Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

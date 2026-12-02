@@ -1,0 +1,26 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Phối cảnh dự án",
+   "anh": "anh-fullton.jpg",
+   "tai": "anh-fullton.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách bán hàng csbh fullton regal 24 10 2026",
+   "anh": "csbh/csbh-fullton-regal-24-10-2026.jpg",
+   "tai": "csbh/csbh-fullton-regal-24-10-2026.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng payment schemes fullton regal",
+   "tai": "csbh/payment-schemes-fullton-regal.pdf"
+  },
+  {
+   "ten": "Chính sách bán hàng uu dai thanh vien",
+   "anh": "csbh/uu-dai-thanh-vien.jpg",
+   "tai": "csbh/uu-dai-thanh-vien.jpg"
+  }
+ ],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

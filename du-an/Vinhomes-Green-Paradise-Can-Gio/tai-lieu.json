@@ -1,0 +1,28 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Phối cảnh dự án",
+   "anh": "anh-can-gio.jpg",
+   "tai": "anh-can-gio.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách bán hàng tho gian xay vinh ngoc",
+   "tai": "csbh/1-tho-gian-xay-vinh-ngoc.pdf"
+  },
+  {
+   "ten": "Chính sách bán hàng xay luon vinh ngoc vinh tien",
+   "tai": "csbh/2-xay-luon-vinh-ngoc-vinh-tien.pdf"
+  },
+  {
+   "ten": "Chính sách bán hàng xay luon vinh tien hdmb",
+   "tai": "csbh/3-xay-luon-vinh-tien-hdmb.pdf"
+  },
+  {
+   "ten": "Chính sách bán hàng xay luon vinh tien khach than thiet",
+   "tai": "csbh/4-xay-luon-vinh-tien-khach-than-thiet.pdf"
+  }
+ ],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

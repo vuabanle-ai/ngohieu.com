@@ -1,0 +1,72 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Phối cảnh tổng thể",
+   "anh": "pc/01-nho.webp",
+   "tai": "pc/01.jpg"
+  },
+  {
+   "ten": "Phối cảnh nhìn từ trên cao",
+   "anh": "pc/02-nho.webp",
+   "tai": "pc/02.jpg"
+  },
+  {
+   "ten": "Phố nội khu & vườn hoa",
+   "anh": "pc/03-nho.webp",
+   "tai": "pc/03.jpg"
+  },
+  {
+   "ten": "Shophouse căn góc",
+   "anh": "pc/04-nho.webp",
+   "tai": "pc/04.jpg"
+  },
+  {
+   "ten": "Dãy shophouse mặt đường",
+   "anh": "pc/05-nho.webp",
+   "tai": "pc/05.jpg"
+  },
+  {
+   "ten": "Phối cảnh dự án",
+   "anh": "anh-elegant-park.jpg",
+   "tai": "anh-elegant-park.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách bán hàng – trang 1",
+   "anh": "csbh/1.jpg",
+   "tai": "csbh/1.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng – trang 2",
+   "anh": "csbh/2.jpg",
+   "tai": "csbh/2.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng – trang 3",
+   "anh": "csbh/3.jpg",
+   "tai": "csbh/3.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng – trang 4",
+   "anh": "csbh/4.jpg",
+   "tai": "csbh/4.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng – trang 5",
+   "anh": "csbh/5.jpg",
+   "tai": "csbh/5.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng – trang 6",
+   "anh": "csbh/6.jpg",
+   "tai": "csbh/6.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng – trang 7",
+   "anh": "csbh/7.jpg",
+   "tai": "csbh/7.jpg"
+  }
+ ],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

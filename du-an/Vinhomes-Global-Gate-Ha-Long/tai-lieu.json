@@ -1,0 +1,32 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Phối cảnh dự án",
+   "anh": "anh-ha-long-xanh.jpg",
+   "tai": "anh-ha-long-xanh.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách bán hàng tho gian xay tdnd1",
+   "anh": "csbh/1-tho-gian-xay-tdnd1.jpg",
+   "tai": "csbh/1-tho-gian-xay-tdnd1.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng xay tho gian xay f1",
+   "anh": "csbh/2-xay-tho-gian-xay-f1.jpg",
+   "tai": "csbh/2-xay-tho-gian-xay-f1.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng xay luon",
+   "anh": "csbh/3-xay-luon.jpg",
+   "tai": "csbh/3-xay-luon.jpg"
+  },
+  {
+   "ten": "Chính sách bán hàng hoan thien",
+   "anh": "csbh/4-hoan-thien.jpg",
+   "tai": "csbh/4-hoan-thien.jpg"
+  }
+ ],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}
