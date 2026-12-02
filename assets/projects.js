@@ -1,14 +1,15 @@
 // Danh mục dự án hiển thị trên ngohieu.com. Sửa/thêm dự án tại đây.
-// type: 'thap' (thấp tầng) | 'cao' (cao tầng) | 'ca-hai'; tags: 'hot' | 'moi' | 'sap-mo-ban'; saban: đường dẫn sa bàn 3D nếu có
+// type: 'thap' (thấp tầng) | 'cao' (cao tầng) | 'ca-hai'; tags: 'hot' | 'moi' | 'sap-mo-ban' | 'chuyen-nhuong'; saban: đường dẫn sa bàn 3D nếu có
+// Trang chủ: dự án có tag 'sap-mo-ban' nằm ở hàng "Dự án sắp mở bán"; nếu có quy (file quỹ hàng) và quỹ đã có căn thì tự chuyển sang "Dự án đang bán"; tag 'chuyen-nhuong' nằm ở hàng "Dự án hàng chuyển nhượng"
 export const PROJECTS = [
  {id:'pho-hien',name:'Phố Hiến Heritage Collection',dev:'Vinhomes',area:'Phố Hiến, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/Happy-Home-Pho-Hien/img/phoi-canh-tren-cao.jpg',saban:'/du-an/Happy-Home-Pho-Hien/',note:'303 căn liền kề shophouse · sở hữu lâu dài'},
  {id:'ocp2',name:'Vinhomes Ocean Park 2 – The Empire',dev:'Vinhomes',area:'Văn Lâm, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/vinhomes-ocean-park-2/anh-ocean-park-2.jpg',saban:'/du-an/vinhomes-ocean-park-2/',note:'Sao Biển, Cọ Xanh, Chà Là có mã từng căn; Kinh Đô, San Hô, Hải Âu, Đảo Dừa, Ngọc Trai trên ảnh mặt bằng · thông số & quỹ căn đại lý tự cập nhật'},
  {id:'ocp3',name:'Vinhomes Ocean Park 3 – The Crown',dev:'Vinhomes',area:'Văn Giang, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/vinhomes-ocean-park-3/anh-ocean-park-3.jpg',saban:'/du-an/vinhomes-ocean-park-3/',note:'8.437 căn có mã từng căn: Hải Đăng, Thời Đại, Ánh Dương, Phố Biển, Vịnh Thiên Đường, Vịnh Tây, Vịnh Xanh, Đảo Ngọc · thông số & quỹ căn đại lý tự cập nhật'},
- {id:'vinhomes-riverside',name:'Vinhomes Riverside & The Harmony',dev:'Vinhomes',area:'Long Biên, Hà Nội',type:'thap',tags:['hot'],img:'/du-an/vinhomes-riverside/anh-riverside.jpg',saban:'/du-an/vinhomes-riverside/',note:'Sa bàn 2D 9 phân khu: Tulip, Nguyệt Quế, Hướng Dương, Phong Lan, Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan'},
+ {id:'vinhomes-riverside',name:'Vinhomes Riverside & The Harmony',dev:'Vinhomes',area:'Long Biên, Hà Nội',type:'thap',tags:['hot','chuyen-nhuong'],img:'/du-an/vinhomes-riverside/anh-riverside.jpg',saban:'/du-an/vinhomes-riverside/',note:'Sa bàn 2D 9 phân khu: Tulip, Nguyệt Quế, Hướng Dương, Phong Lan, Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan'},
  {id:'global-gate',name:'Vinhomes Global Gate – Vin Cổ Loa',dev:'Vinhomes',area:'Cổ Loa, Đông Anh, Hà Nội',type:'thap',tags:['hot','moi'],img:'/du-an/Vinhomes-Global-Gate-Co-Loa/anh-co-loa.jpg',saban:'/du-an/Vinhomes-Global-Gate-Co-Loa/',note:'Tinh Hoa, Thịnh Vượng, Cát Tường trên một sa bàn · mã từng căn · quỹ căn đại lý'},
  {id:'wonder-city',name:'Vinhomes Wonder City',dev:'Vinhomes',area:'Đan Phượng, Hà Nội',type:'thap',tags:[]},
  {id:'green-paradise',name:'Vinhomes Green Paradise Cần Giờ',dev:'Vinhomes',area:'Cần Giờ, TP. Hồ Chí Minh',type:'thap',tags:['hot','moi'],img:'/du-an/Vinhomes-Green-Paradise-Can-Gio/anh-can-gio.jpg',saban:'/du-an/Vinhomes-Green-Paradise-Can-Gio/',note:'Khu A Vịnh Tiên và Khu B Vịnh Ngọc trên một sa bàn · mã từng căn · quỹ căn đại lý tự cập nhật'},
- {id:'king-park',name:'Vinhomes King Park',dev:'Vinhomes · MIK Group',area:'Kinh Bắc, Bắc Ninh',type:'thap',tags:['hot','moi'],img:'/du-an/Vinhomes-King-Park/anh-king-park.jpg',saban:'/du-an/Vinhomes-King-Park/',note:'268,8ha, sân golf 90ha · 1.210 căn Thời Đại & Hưng Thịnh có mã từng căn trên sa bàn'},
+ {id:'king-park',name:'Vinhomes King Park',dev:'Vinhomes · MIK Group',area:'Kinh Bắc, Bắc Ninh',type:'thap',tags:['hot','sap-mo-ban'],quy:'/du-an/Vinhomes-King-Park/quy-hang.json',img:'/du-an/Vinhomes-King-Park/anh-king-park.jpg',saban:'/du-an/Vinhomes-King-Park/',note:'268,8ha, sân golf 90ha · 1.210 căn Thời Đại & Hưng Thịnh có mã từng căn trên sa bàn'},
  {id:'hai-van-bay',name:'Vinhomes Hải Vân Bay',dev:'Vinhomes',area:'Đà Nẵng',type:'thap',tags:['moi'],img:'/du-an/Vinhomes-Hai-Van-Bay/anh-dao-ngoc.jpg',saban:'/du-an/Vinhomes-Hai-Van-Bay/',note:'Đảo Ngọc (2.303 căn), Vịnh Mây (457 căn) và Bạch Vân (2.518 căn) có mã từng căn trên sa bàn'},
  {id:'ha-long-xanh',name:'Vinhomes Global Gate Hạ Long',dev:'Vinhomes',area:'Hạ Long Xanh, Quảng Ninh',type:'thap',tags:['moi'],img:'/du-an/Vinhomes-Global-Gate-Ha-Long/anh-ha-long-xanh.jpg',saban:'/du-an/Vinhomes-Global-Gate-Ha-Long/',note:'Vịnh Bình Minh 1 & Thiên Đường Nhiệt Đới 1 trên một sa bàn · quỹ căn đại lý'},
  {id:'lumiere-spring-bay',name:'Lumière Spring Bay',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
@@ -40,7 +41,7 @@ export const PROJECTS = [
  {id:'haus-coastal',name:'Haus Coastal Quảng Ngãi',dev:'',area:'Quảng Ngãi',type:'thap',tags:[]}
 ];
 export const TYPE={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
-export const TAG={hot:'HOT',moi:'Mới','sap-mo-ban':'Sắp mở bán'};
+export const TAG={hot:'HOT',moi:'Mới','sap-mo-ban':'Sắp mở bán','chuyen-nhuong':'Chuyển nhượng'};
 
 // Biến động quỹ hàng trong ngày (căn mới / đã bán) của các sa bàn có quỹ hàng — file do tools/bien_dong.py ghi.
 export const BIEN_DONG = {
