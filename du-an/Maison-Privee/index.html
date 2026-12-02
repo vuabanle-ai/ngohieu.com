@@ -111,12 +111,12 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 #g3 canvas{display:block;width:100%;height:100%}
 .tip{position:absolute;pointer-events:none;background:rgba(20,22,26,.9);color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-115%);display:none;z-index:2}
 .tip b{font-size:14px}
-.c3{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.c3{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}
 .c3 button{border:0;border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .c3 button.on{background:var(--mr);color:#fff}
 .c3r{position:absolute;right:8px;bottom:8px;left:8px;display:flex;align-items:center;gap:8px;z-index:2;background:rgba(255,255,255,.92);color:#24262a;border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:700}
 .c3r input{flex:1;accent-color:var(--mr)}
-.h3{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.85);color:#555;border-radius:10px;padding:4px 8px;font-size:11.5px;max-width:46%}
+.h3{position:absolute;right:8px;bottom:62px;z-index:2;background:rgba(255,255,255,.85);color:#555;border-radius:10px;padding:4px 8px;font-size:11.5px;max-width:46%}
 @media(max-width:1000px){#g3{height:68vh}.h3{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -152,7 +152,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
   <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: M.14-08 hoặc P.32-02" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
   <p class="msg" id="qm"></p>
   <div class="vsw" role="tablist"><button type="button" data-vw="3d" class="on">Sa bàn 3D phối cảnh</button><button type="button" data-vw="grid">Bảng tầng</button></div>
-  <div id="g3" aria-label="Sa bàn 3D Maison Privée"><div class="c3" id="c3"><button data-m="all" class="on">Cả 2 tòa</button><button data-m="M">Tòa M</button><button data-m="P">Tòa P</button><button data-m="con">Chỉ căn còn hàng</button></div><div class="h3">Đặt trên ảnh vệ tinh khu đô thị Ciputra · kéo để xoay, cuộn / chụm để phóng to · bấm căn xem chi tiết</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="2" max="35" value="35" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
+  <div id="g3" aria-label="Sa bàn 3D Maison Privée"><div class="c3" id="c3"><button data-m="all" class="on">Cả 2 tòa</button><button data-m="M">Tòa M</button><button data-m="P">Tòa P</button><button data-m="con">Chỉ căn còn hàng</button><button type="button" id="gocTI" style="background:#115544;color:#fff">Chân đế & tiện ích</button><button type="button" id="gocAll">Toàn cảnh</button></div><div class="h3">Đặt trên ảnh vệ tinh khu đô thị Ciputra · kéo để xoay, cuộn / chụm để phóng to · bấm căn xem chi tiết</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="2" max="35" value="35" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
   <div class="gw" id="gw" hidden><div class="load">Đang tải bảng tầng…</div></div>
   <div class="lg" id="lgSt"></div>
   <div class="sec" id="mbT" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Mặt bằng tầng <select id="fsel" aria-label="Chọn tầng" style="font-weight:800;border:2px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;background:var(--pan)"></select></div>
@@ -497,8 +497,12 @@ async function build3d() {
   g.fillStyle = '#5a4637'; g.fillRect(0, h - 26, w, 26);                             // mép sàn (đèn LED là khối riêng)
  }));
  const POD = cv(256, 256, (g, w, h) => {
-  g.fillStyle = '#e9e1d3'; g.fillRect(0, 0, w, h);
-  for (const y of [40, 150]) { g.fillStyle = '#3a3226'; g.fillRect(0, y, w, 70); g.fillStyle = 'rgba(255,196,120,.85)'; g.fillRect(0, y + 64, w, 6); for (let x = 8; x < w; x += 32) { g.fillStyle = 'rgba(255,214,160,.55)'; g.fillRect(x, y + 8, 18, 52) } }
+  g.fillStyle = '#3b332d'; g.fillRect(0, 0, w, h);                                            // ốp đá sẫm
+  const gr = g.createLinearGradient(0, 70, 0, 236); gr.addColorStop(0, '#f2d6a6'); gr.addColorStop(1, '#a8794b');
+  for (const x of [10, 138]) { g.fillStyle = gr; g.fillRect(x, 70, 108, 166); g.fillStyle = 'rgba(60,45,30,.55)'; g.fillRect(x + 52, 70, 3, 166); g.fillRect(x, 150, 108, 2) }  // kính shop sáng đèn
+  g.fillStyle = '#6d6259'; for (const x of [0, 124, 252]) g.fillRect(x, 60, 10, 196);            // cột đá
+  g.fillStyle = '#2a2420'; g.fillRect(0, 0, w, 60); g.fillStyle = '#f1e4c8'; g.fillRect(0, 52, w, 6);  // băng mái + đèn LED
+  g.fillStyle = '#d8c39a'; g.font = '700 26px "Be Vietnam Pro",sans-serif'; g.fillText('SHOP', 40, 38); g.fillText('SHOP', 168, 38);
  });
  const SLAB = new THREE.MeshLambertMaterial({ color: 0x5e4a3b }), LED = new THREE.MeshLambertMaterial({ color: 0xe8d9bf, emissive: 0x3d3122 }), CANOPY = new THREE.MeshLambertMaterial({ color: 0x4a3c31 }), GREEN = new THREE.MeshLambertMaterial({ color: 0x5f8f4a }), WHITE = new THREE.MeshLambertMaterial({ color: 0xf6f5f2 }), POOL = new THREE.MeshLambertMaterial({ color: 0x3fa7c9 });
  const sideMat = (wm, floors) => { const t = FACS[Math.floor(Math.random() * 4)].clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(wm / 3)), floors); return new THREE.MeshLambertMaterial({ map: t, transparent: true }) };
@@ -517,7 +521,9 @@ async function build3d() {
   br.position.set(X((x0 + x1) / 2), Y(34) + FH * .6, Z((z0 + z1) / 2)); const lb = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * SC + .6, .35, (z1 - z0) * SC + .6), LED); lb.position.y = -FH * .6; br.add(lb);
   br.userData = { k: 'M', f: 34, deco: 1 }; scene.add(br); extra.push(br) }
  // vườn trên cao (tầng 3 Vitality Hub, 13 The Gathering, 20 Terrace Gardens, P tầng 2 & 35) ở các ô không có căn
- const tree = (x, y, z, r) => { const t = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), GREEN); t.position.set(x, y + r * .9, z); return t };
+ const TRUNK = new THREE.MeshLambertMaterial({ color: 0x6b4a30 });
+ const tree = (x, y, z, r) => { const t = new THREE.Group(), tr = new THREE.Mesh(new THREE.CylinderGeometry(r * .12, r * .16, r * 1.4, 6), TRUNK); tr.position.y = r * .7; t.add(tr);
+  const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), GREEN); c.position.y = r * 1.9; c.scale.y = .85; t.add(c); t.position.set(x, y, z); return t };
  for (const k of ['M', 'P']) {
   const R = k === 'M' ? RM : RP, fls = floors(k).map(Number);
   for (const f of fls) for (const [pi, r] of Object.entries(R)) {
@@ -544,11 +550,54 @@ async function build3d() {
  for (const k of ['M', 'P']) {
   const R = k === 'M' ? RM : RP, top = Math.max(...U.filter(u => u.toa === k).map(u => +u.f)) + 1;
   let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (const r of [...Object.values(R), CORE[k]]) { x0 = Math.min(x0, r[0]); z0 = Math.min(z0, r[1]); x1 = Math.max(x1, r[2]); z1 = Math.max(z1, r[3]) }
-  const base = k === 'M' ? 3 : 2, pt = POD.clone(); pt.needsUpdate = true; pt.repeat.set(Math.round((x1 - x0) * SC / 8), 1); const pod = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * SC, Y(base) - .2, (z1 - z0) * SC), [new THREE.MeshLambertMaterial({ map: pt }), new THREE.MeshLambertMaterial({ map: pt }), GREEN, SLAB, new THREE.MeshLambertMaterial({ map: pt }), new THREE.MeshLambertMaterial({ map: pt })]);
+  const base = k === 'M' ? 3 : 2, pt = POD.clone(); pt.needsUpdate = true; pt.repeat.set(Math.round((x1 - x0) * SC / 9), 1); const pod = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * SC, Y(base) - .2, (z1 - z0) * SC), [new THREE.MeshLambertMaterial({ map: pt }), new THREE.MeshLambertMaterial({ map: pt }), GREEN, SLAB, new THREE.MeshLambertMaterial({ map: pt }), new THREE.MeshLambertMaterial({ map: pt })]);
   pod.position.set(X((x0 + x1) / 2), (Y(base) - .2) / 2, Z((z0 + z1) / 2)); scene.add(pod);
   const c = CORE[k], core = new THREE.Mesh(new THREE.BoxGeometry((c[2] - c[0]) * SC, 1, (c[3] - c[1]) * SC), glass);
   core.position.set(X((c[0] + c[2]) / 2), 0, Z((c[1] + c[3]) / 2)); core.userData = { core: 1, base, k }; scene.add(core); extra.push(core);
   const lb = label(THREE, 'Tòa ' + k, 'rgba(227,27,35,.95)'); lb.position.set(X((x0 + x1) / 2), Y(top) + 8, Z((z0 + z1) / 2)); lb.userData = { lb: 1, k, x0, x1, z0, z1 }; scene.add(lb); extra.push(lb);
+ }
+
+ // ===== Chân đế, cổng, tiện ích nội khu (theo tổng mặt bằng tiện ích CĐT) =====
+ {
+  const M = c => new THREE.MeshLambertMaterial({ color: c }), STONE = M(0x6d6259), DARK = M(0x2e2722), WOOD = M(0x8a6040);
+  const WATER = new THREE.MeshLambertMaterial({ color: 0x2aa7c9, emissive: 0x0a3a4a, transparent: true, opacity: .9 });
+  const box = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); scene.add(m); return m };
+  const P = (x0, z0, x1, z1, h, y, mat) => box((x1 - x0) * SC, h, (z1 - z0) * SC, mat, X((x0 + x1) / 2), y + h / 2, Z((z0 + z1) / 2));
+  // dải shop chân đế dọc mặt đường phía Nam và phía Tây tòa M
+  const sh = POD.clone(); sh.needsUpdate = true; sh.repeat.set(6, 1);
+  const shop = new THREE.MeshLambertMaterial({ map: sh });
+  const s1 = P(100, 916, 500, 985, 4.6, 0, [shop, shop, M(0x5f8f4a), STONE, shop, shop].map(x => x)); s1.material = [shop, shop, M(0x6a9a55), STONE, shop, shop];
+  P(96, 910, 504, 920, .35, 4.6, LED);
+  // hồ bơi bốn mùa trong sân trung tâm + bể sục
+  P(360, 425, 500, 640, .5, 0, M(0x3b3a38)); P(366, 431, 494, 634, .55, .05, WATER);
+  P(330, 380, 500, 402, .45, 0, M(0x3b3a38)); P(334, 383, 496, 399, .5, .05, WATER);
+  // chòi nghỉ / sảnh thư giãn (số 4 trên mặt bằng)
+  for (const [x, z] of [[360, 470], [338, 602]]) { const cx = X(x), cz = Z(z);
+   for (const [dx, dz] of [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]]) box(.25, 2.6, .25, WOOD, cx + dx, 1.3, cz + dz);
+   box(3.4, .3, 3.4, DARK, cx, 2.75, cz); box(3.5, .08, 3.5, LED, cx, 2.6, cz) }
+  // sảnh đón xe (drop-off, số 1) – mái đua đá sẫm, cột ốp đá, đèn LED viền như phối cảnh MS-01
+  { const x0 = 560, x1 = 715, z0 = 485, z1 = 610, cx = X((x0 + x1) / 2), cz = Z((z0 + z1) / 2), w = (x1 - x0) * SC, d = (z1 - z0) * SC;
+   for (const [fx, fz] of [[-.4, -.4], [.4, -.4], [-.4, .4], [.4, .4]]) box(.9, 5.6, .9, STONE, cx + fx * w, 2.8, cz + fz * d);
+   box(w, .9, d, DARK, cx, 6, cz); box(w + .3, .2, d + .3, LED, cx, 5.55, cz); box(w * .8, .15, d * .8, M(0xffe2b0), cx, 5.5, cz);
+   const t = tree(cx, 0, cz, 2.2); scene.add(t); box(4.5, .5, 4.5, STONE, cx, .25, cz) }
+  // cổng chính ra đường phía Đông: 2 trụ đá + biển tên dự án
+  { const x = 738, z0 = 520, z1 = 585, cz = Z((z0 + z1) / 2);
+   for (const z of [z0, z1]) box(1.4, 4.2, 1.4, STONE, X(x), 2.1, Z(z));
+   const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g2 = c.getContext('2d'); g2.fillStyle = '#2e2722'; g2.fillRect(0, 0, 512, 128);
+   g2.fillStyle = '#e8d2a6'; g2.font = 'italic 600 64px Georgia,serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('Maison Privée', 256, 68);
+   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const sign = new THREE.Mesh(new THREE.BoxGeometry(.4, 1.6, (z1 - z0) * SC * .7), [new THREE.MeshLambertMaterial({ map: tx, emissive: 0x2a2018 }), new THREE.MeshLambertMaterial({ map: tx }), DARK, DARK, DARK, DARK]);
+   sign.position.set(X(x) + .2, 3.4, cz); scene.add(sign) }
+  // cây xanh theo các mảng vườn trên mặt bằng
+  const zones = [[110, 260, 245, 700, 26], [255, 380, 330, 650, 10], [655, 625, 725, 730, 6], [80, 120, 110, 900, 10], [500, 420, 540, 640, 4], [700, 300, 740, 470, 5]];
+  let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  for (const [x0, z0, x1, z1, n] of zones) for (let i = 0; i < n; i++) scene.add(tree(X(x0 + rnd() * (x1 - x0)), 0, Z(z0 + rnd() * (z1 - z0)), 1 + rnd() * 1.1));
+  // sân chơi trẻ em (40–44) – khối màu
+  for (const [x, z, c] of [[150, 450, 0xf2b84b], [185, 470, 0xe36b5a], [160, 630, 0x5aa9e3], [205, 630, 0x8fd06b]]) box(1.6, .8, 1.6, M(c), X(x), .4, Z(z));
+  // nhãn tiện ích
+  for (const [t, x, z, y] of [['Sảnh đón xe', 640, 545, 10], ['Cổng chính', 750, 552, 7.5], ['Hồ bơi bốn mùa', 430, 520, 4], ['Vườn & sân chơi trẻ em', 175, 520, 5], ['Shop chân đế', 300, 950, 8]]) {
+   const c = document.createElement('canvas'); c.width = 512; c.height = 96; const g2 = c.getContext('2d'); g2.font = '800 50px "Be Vietnam Pro",sans-serif';
+   const w = Math.min(500, g2.measureText(t).width + 40); g2.fillStyle = 'rgba(17,85,68,.9)'; g2.beginPath(); g2.roundRect((512 - w) / 2, 4, w, 88, 24); g2.fill(); g2.fillStyle = '#fff'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(t, 256, 50);
+   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); sp.scale.set(17, 3.2, 1); sp.position.set(X(x), y, Z(z)); scene.add(sp) }
  }
  paint3d();
 }
@@ -583,6 +632,9 @@ document.addEventListener('click', e => {
  const m = e.target.closest('#c3 button'); if (m) { mode3 = m.dataset.m; document.querySelectorAll('#c3 button').forEach(x => x.classList.toggle('on', x === m)); if (m.dataset.m === 'M' || m.dataset.m === 'P') show(m.dataset.m); paint3d(); return }
  if (e.target.closest('#chips button') || e.target.closest('#tabs button') || e.target.closest('button.hs')) setTimeout(paint3d);
 });
+const goc = (cut, p, t) => { if (!T3) return; $('cut').value = cut; $('cutv').textContent = String(cut).padStart(2, '0'); T3.cam.position.set(...p); T3.ctl.target.set(...t); paint3d() };
+$('gocTI').onclick = e => { e.stopPropagation(); goc(3, [55, 38, 75], [0, 2, 6]); track('xem_tien_ich', {}) };
+$('gocAll').onclick = e => { e.stopPropagation(); goc(35, [185, 150, 265], [0, 52, 0]) };
 $('cut').oninput = () => { $('cutv').textContent = String($('cut').value).padStart(2, '0'); paint3d() };
 
 drawPt();
