@@ -433,7 +433,7 @@ async function init3d() {
  const box = $('g3'), W = () => box.clientWidth, H = () => box.clientHeight;
  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, W() / H(), 1, 6000);
- cam.position.set(230, 170, 330);
+ cam.position.set(185, 150, 265);
  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 1300; ctl.target.set(0, 52, 0);
  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.5));
  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-80, 180, 120); scene.add(sun);
@@ -459,7 +459,7 @@ async function init3d() {
  new ResizeObserver(() => { r.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix() }).observe(box);
  const ray = new THREE.Raycaster(), pv = new THREE.Vector2(); let down = null;
  const pick = e => { const b = r.domElement.getBoundingClientRect(); pv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(pv, cam);
-  const h = ray.intersectObjects(units.filter(u => u.visible && u.material.opacity > .5), false)[0]; return h && h.object };
+  const h = ray.intersectObjects(units.filter(u => u.visible && u.userData.mats[0].opacity > .5), false)[0]; return h && h.object };
  r.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
  r.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const o = pick(e), t = $('tip');
   if (!o) { t.style.display = 'none'; r.domElement.style.cursor = ''; return }
@@ -480,19 +480,58 @@ function label(THREE, txt, bg) {
 async function build3d() {
  const t = await init3d(), { THREE, scene, units, extra, lineMat } = t;
  if (units.length) { paint3d(); return }
- const glass = new THREE.MeshLambertMaterial({ color: 0x9aa7b4 });
+ // ----- vật liệu mặt tiền theo phối cảnh CĐT: kính xanh than, đố kính đứng mảnh, viền sàn trắng mỗi tầng -----
+ const cv = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t };
+ const FAC = cv(256, 256, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#2b3d4f'); gr.addColorStop(.45, '#3f5a72'); gr.addColorStop(.55, '#526f88'); gr.addColorStop(1, '#22323f');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(0, 40, w, 70);                       // phản chiếu bầu trời
+  g.fillStyle = '#c9d1d8'; for (const x of [0, 64, 128, 192]) g.fillRect(x, 0, x % 128 ? 3 : 6, h);  // đố kính
+  g.fillStyle = '#9fb4c4'; g.fillRect(0, 150, w, 3);                                      // lan can kính lô gia
+  g.fillStyle = '#f4f2ee'; g.fillRect(0, h - 30, w, 30); g.fillStyle = '#d9d6cf'; g.fillRect(0, h - 30, w, 3);  // viền sàn trắng
+ });
+ const POD = cv(256, 256, (g, w, h) => {
+  g.fillStyle = '#e9e1d3'; g.fillRect(0, 0, w, h);
+  for (const y of [40, 150]) { g.fillStyle = '#3a3226'; g.fillRect(0, y, w, 70); g.fillStyle = 'rgba(255,196,120,.85)'; g.fillRect(0, y + 64, w, 6); for (let x = 8; x < w; x += 32) { g.fillStyle = 'rgba(255,214,160,.55)'; g.fillRect(x, y + 8, 18, 52) } }
+ });
+ const SLAB = new THREE.MeshLambertMaterial({ color: 0xf1efea }), GREEN = new THREE.MeshLambertMaterial({ color: 0x5f8f4a }), WHITE = new THREE.MeshLambertMaterial({ color: 0xf6f5f2 }), POOL = new THREE.MeshLambertMaterial({ color: 0x3fa7c9 });
+ const sideMat = (wm, floors) => { const t = FAC.clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(wm / 3)), floors); return new THREE.MeshLambertMaterial({ map: t, transparent: true }) };
  for (const u of U) {
-  const [x0, z0, x1, z1] = rectOf(u), f = +u.f, dp = /^DP/.test(u.l), h = (dp ? 2 : 1) * FH * .92;
-  const geo = new THREE.BoxGeometry((x1 - x0) * SC * .97, h, (z1 - z0) * SC * .97);
-  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ transparent: true }));
-  m.position.set(X((x0 + x1) / 2), Y(f) + h / 2, Z((z0 + z1) / 2)); m.userData = { u, f, top: f + (dp ? 1 : 0) };
-  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), lineMat)); scene.add(m); units.push(m);
+  const [x0, z0, x1, z1] = rectOf(u), f = +u.f, dp = /^DP/.test(u.l), fl = dp ? 2 : 1, h = fl * FH, wx = (x1 - x0) * SC, wz = (z1 - z0) * SC;
+  const geo = new THREE.BoxGeometry(wx * .995, h, wz * .995);
+  const mx = sideMat(wz, fl), mz = sideMat(wx, fl), top = SLAB.clone(); top.transparent = true;
+  const m = new THREE.Mesh(geo, [mx, mx, top, top, mz, mz]);
+  m.position.set(X((x0 + x1) / 2), Y(f) + h / 2, Z((z0 + z1) / 2)); m.userData = { u, f, top: f + fl - 1, mats: [mx, mz, top] };
+  scene.add(m); units.push(m);
  }
+ // vườn trên cao (tầng 3 Vitality Hub, 13 The Gathering, 20 Terrace Gardens, P tầng 2 & 35) ở các ô không có căn
+ const tree = (x, y, z, r) => { const t = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), GREEN); t.position.set(x, y + r * .9, z); return t };
+ for (const k of ['M', 'P']) {
+  const R = k === 'M' ? RM : RP, fls = floors(k).map(Number);
+  for (const f of fls) for (const [pi, r] of Object.entries(R)) {
+   const occ = U.some(u => u.toa === k && (+u.f === f || (/^DP/.test(u.l) && +u.f + 1 === f)) && +pi >= u.p && +pi < u.p + u.w);
+   if (occ) continue;
+   const g = new THREE.Group(), cx = X((r[0] + r[2]) / 2), cz = Z((r[1] + r[3]) / 2), wx = (r[2] - r[0]) * SC, wz = (r[3] - r[1]) * SC, y = Y(f);
+   const sl = new THREE.Mesh(new THREE.BoxGeometry(wx, .45, wz), WHITE); sl.position.set(cx, y + .22, cz); g.add(sl);
+   if (k === 'P' && f === 35) { const pl = new THREE.Mesh(new THREE.BoxGeometry(wx * .8, .3, wz * .45), POOL); pl.position.set(cx, y + .55, cz); g.add(pl) }
+   else { const pb = new THREE.Mesh(new THREE.BoxGeometry(wx * .9, .9, wz * .9), GREEN); pb.position.set(cx, y + .9, cz); g.add(pb); g.add(tree(cx - wx * .25, y + 1.3, cz, 1.3), tree(cx + wx * .22, y + 1.3, cz + wz * .1, 1.1)) }
+   const gl = new THREE.Mesh(new THREE.BoxGeometry(wx, 1.1, wz), new THREE.MeshLambertMaterial({ color: 0xbfd6e6, transparent: true, opacity: .25, depthWrite: false })); gl.position.set(cx, y + 1, cz); g.add(gl);
+   g.userData = { k, f, deco: 1 }; scene.add(g); extra.push(g);
+  }
+  // mái xanh + khối kỹ thuật trên tầng cao nhất
+  const top = Math.max(...fls), g = new THREE.Group();
+  for (const u of U.filter(u => u.toa === k && +u.f === top)) { const [x0, z0, x1, z1] = rectOf(u), cx = X((x0 + x1) / 2), cz = Z((z0 + z1) / 2), wx = (x1 - x0) * SC, wz = (z1 - z0) * SC, y = Y(top + 1);
+   const pa = new THREE.Mesh(new THREE.BoxGeometry(wx, 1.2, wz), WHITE); pa.position.set(cx, y + .6, cz); g.add(pa);
+   const gr = new THREE.Mesh(new THREE.BoxGeometry(wx * .92, .2, wz * .92), GREEN); gr.position.set(cx, y + 1.25, cz); g.add(gr) }
+  const c = CORE[k], mech = new THREE.Mesh(new THREE.BoxGeometry((c[2] - c[0]) * SC * 1.4, 5, (c[3] - c[1]) * SC * 1.2), WHITE); mech.position.set(X((c[0] + c[2]) / 2), Y(top + 1) + 2.5, Z((c[1] + c[3]) / 2)); g.add(mech);
+  g.userData = { k, f: top + 1, deco: 1 }; scene.add(g); extra.push(g);
+ }
+ const glass = new THREE.MeshLambertMaterial({ color: 0x2c3a47 });
  // khối đế, lõi thang, mái và nhãn tòa
  for (const k of ['M', 'P']) {
   const R = k === 'M' ? RM : RP, top = Math.max(...U.filter(u => u.toa === k).map(u => +u.f)) + 1;
   let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (const r of [...Object.values(R), CORE[k]]) { x0 = Math.min(x0, r[0]); z0 = Math.min(z0, r[1]); x1 = Math.max(x1, r[2]); z1 = Math.max(z1, r[3]) }
-  const base = k === 'M' ? 3 : 2, pod = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * SC, Y(base) - .2, (z1 - z0) * SC), new THREE.MeshLambertMaterial({ color: 0xb9b4aa }));
+  const base = k === 'M' ? 3 : 2, pt = POD.clone(); pt.needsUpdate = true; pt.repeat.set(Math.round((x1 - x0) * SC / 8), 1); const pod = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * SC, Y(base) - .2, (z1 - z0) * SC), [new THREE.MeshLambertMaterial({ map: pt }), new THREE.MeshLambertMaterial({ map: pt }), GREEN, SLAB, new THREE.MeshLambertMaterial({ map: pt }), new THREE.MeshLambertMaterial({ map: pt })]);
   pod.position.set(X((x0 + x1) / 2), (Y(base) - .2) / 2, Z((z0 + z1) / 2)); scene.add(pod);
   const c = CORE[k], core = new THREE.Mesh(new THREE.BoxGeometry((c[2] - c[0]) * SC, 1, (c[3] - c[1]) * SC), glass);
   core.position.set(X((c[0] + c[2]) / 2), 0, Z((c[1] + c[3]) / 2)); core.userData = { core: 1, base, k }; scene.add(core); extra.push(core);
@@ -505,14 +544,17 @@ function paint3d() {
  for (const o of T3.units) {
   const { u, f, top } = o.userData, s = st(u.ma), n = nhom(u.l);
   o.visible = f <= cut && (mode3 === 'all' || mode3 === 'con' || mode3 === u.toa);
-  let col = s === 'con' ? 0x2fbf6d : s === 'chk' ? 0xf2c230 : s === 'ban' ? 0xd6d3ce : HEX[n], op = 1;
+  // mặt tiền giữ nguyên kính theo thiết kế; căn còn hàng phủ xanh, check admin phủ vàng, căn chọn phủ đỏ
+  let col = s === 'con' ? 0x52e08c : s === 'chk' ? 0xffd34d : 0xffffff, em = s === 'con' ? 0x0d5c2c : s === 'chk' ? 0x5a4300 : 0, op = 1;
+  if (!s && loc !== 'all') col = 0xffffff;
   if (mode3 === 'con' && s !== 'con' && s !== 'chk') op = .07;
   if (loc !== 'all' && loc !== n) op = Math.min(op, .12);
-  if (hit === u.ma) col = 0xe31b23;
-  o.material.color.setHex(col); o.material.opacity = op; o.material.depthWrite = op > .5; o.children[0].visible = op > .3;
+  if (hit === u.ma) { col = 0xff6b6b; em = 0x6b0000 }
+  for (const mt of o.userData.mats) { mt.opacity = op; mt.depthWrite = op > .5; if (mt.map) { mt.color.setHex(col); mt.emissive.setHex(em) } }
  }
  for (const e of T3.extra) {
-  const show = mode3 === 'all' || mode3 === 'con' || mode3 === e.userData.k; e.visible = show;
+  const show = mode3 === 'all' || mode3 === 'con' || mode3 === e.userData.k; e.visible = show && (!e.userData.deco || e.userData.f <= cut + (e.userData.f > 35 ? 1 : 0));
+  if (e.userData.deco) continue;
   const tp = Math.min(cut, Math.max(...U.filter(u => u.toa === e.userData.k).map(u => +u.f))) + 1;
   if (e.userData.core) { const h = Y(tp) - Y(e.userData.base) + 1; e.scale.y = h; e.position.y = Y(e.userData.base) + h / 2 }
   if (e.userData.lb) e.position.y = Y(tp) + 8;
