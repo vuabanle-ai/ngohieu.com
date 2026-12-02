@@ -173,6 +173,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .sideX{position:sticky;top:-6px;float:right;margin:-8px -8px 0 6px;width:36px;height:36px;border-radius:50%;border:0;background:light-dark(#eceef0,#2c2f33);color:var(--ink);font-size:22px;line-height:1;z-index:2;display:grid;place-items:center}
 .sideX:hover{background:var(--mr);color:#fff}
 .card dl{grid-template-columns:minmax(0,1fr) auto}.card dd{text-align:right}
+#side .tlSide .tl-wrap{padding:0;max-width:none}#side .tlSide .tl-box{box-shadow:none;padding:6px 0}#side .tlSide .tl-g{grid-template-columns:1fr 1fr}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -231,6 +232,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <div class="cq"><b>Chiết khấu &amp; ưu đãi</b><p>Khách mua lần đầu CK 1%, khách đã là cư dân MIK CK 2% · miễn phí dịch vụ 12 tháng.</p><button type="button" data-i="0">Xem CSBH gốc</button></div>
   <p class="note">Bảng hàng có thêm cột giá Vay 70% HTLS 18 tháng (mới hơn CSBH 03/11). Giá từng căn theo bảng hàng là chuẩn.</p>
  </div>
+ <section id="taiLieu" class="tlSide"></section>
  <div class="sec">Sản phẩm</div>
  <ul class="lk">
   <li><b>LK1</b>28 căn: nhà phố mặt vườn hoa + shophouse mặt đường 22m và đường Thạch Bàn</li>
@@ -268,7 +270,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  document.addEventListener('keydown',function(e){if(!$('csbhView').hidden){if(e.key==='Escape')$('csbhView').hidden=true;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)}});
 })();
 </script>
-<script type="module" src="sa-ban.js?v=4"></script>
+<script type="module" src="sa-ban.js?v=5"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Elegant Park"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
