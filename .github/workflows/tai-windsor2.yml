@@ -16,9 +16,9 @@ jobs:
           mkdir -p tmp2 && cd tmp2
           get(){ curl -sL -o "$2" "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t"; echo "$2 $(stat -c%s "$2")"; }
           get 1oyztJWg97CPzAAcGbD-BSvkZ_oFWeCot daotao.pdf
-          get 1apef1nP7EoHYvvQ1XkzQZE6OIwrbpnVy twc.pdf
-          for f in daotao twc; do mkdir -p $f; pdftoppm -r 40 -jpeg -jpegopt quality=75 $f.pdf $f/p; done
+          mkdir -p hi; for n in 20 24 26 30 35 37 38 39 48 49 53 54 55 57 58 59 66 67 68; do pdftoppm -r 110 -f $n -l $n -jpeg -jpegopt quality=80 daotao.pdf hi/d$n; done; rm -rf daotao twc
           rm -f *.pdf; du -sh .
       - run: |
           git config user.name "ngohieu-bot"; git config user.email "ngohieu-bot@users.noreply.github.com"
           git add tmp2; git commit -qm "tmp2"; git push
+# v3
