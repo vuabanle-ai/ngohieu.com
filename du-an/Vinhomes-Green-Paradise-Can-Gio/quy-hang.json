@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:41 02/12/2026",
+"updated": "13:46 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -38,7 +38,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "106.8",
@@ -90,7 +91,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -160,7 +162,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "114.9",
@@ -306,7 +309,8 @@
 "Newstarland",
 "QLG",
 "THP",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "114.1",
@@ -5875,7 +5879,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5919,7 +5924,8 @@
 "Newstarland",
 "QLG",
 "THP",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5967,7 +5973,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -7553,7 +7560,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "171.0",
@@ -7698,7 +7706,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.1",
@@ -7741,7 +7750,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.1",
@@ -8521,7 +8531,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "ĐL",
 "dt": "295.6",
@@ -8615,7 +8626,8 @@
 "Mayhomes",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "234.0",
@@ -8676,7 +8688,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "250.6",
@@ -8845,7 +8858,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "ĐL",
 "dt": "395.7",
@@ -9213,7 +9227,8 @@
 "Newgen",
 "Newstarland",
 "QLG",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "ĐL",
 "dt": "346.2",
@@ -15179,7 +15194,8 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "189.0",
@@ -15187,11 +15203,18 @@
 "tcbg": "Thô không thang",
 "huong": "TB",
 "gia": 25357409154,
-"bg": {
-"tttd": 25066560509,
-"tts": 23188269480,
-"vay": 25948842448
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 25357409154,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Mayhomes",
+"gia": 25357409154,
+"tcbg": "Thô không thang"
 }
+]
 },
 "VT47A-03": {
 "src": [
@@ -15224,7 +15247,8 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "189.0",
@@ -15232,11 +15256,18 @@
 "tcbg": "Thô không thang",
 "huong": "TB",
 "gia": 25725023739,
-"bg": {
-"tttd": 25432333523,
-"tts": 23526557056,
-"vay": 26327441999
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 25725023739,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Mayhomes",
+"gia": 25725023739,
+"tcbg": "Thô không thang"
 }
+]
 },
 "VT47A-05": {
 "src": [
@@ -15624,7 +15655,8 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "339.6",
@@ -15632,11 +15664,18 @@
 "tcbg": "Thô không thang",
 "huong": "B_T",
 "gia": 48098561247,
-"bg": {
-"tttd": 47694143000,
-"tts": 44120825674,
-"vay": 49367437211
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 48098561247,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Mayhomes",
+"gia": 48098561247,
+"tcbg": "Thô không thang"
 }
+]
 },
 "VT48-02": {
 "src": [
