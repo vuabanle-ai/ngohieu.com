@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:16 02/12/2026",
+"updated": "16:20 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1984,6 +1984,7 @@
 "dt": "84",
 "dtxd": "316.6",
 "tcbg": "Bàn giao hoàn thiện",
+"huong": "Đông Bắc",
 "gia": 18774482411,
 "bg": {
 "tttd": 15622218408,
@@ -2578,6 +2579,7 @@
 "dt": "140.0",
 "dtxd": "338.4",
 "tcbg": "Thô có thang",
+"huong": "Đông Bắc",
 "gia": 33030890149,
 "bg": {
 "tts": 29354000000,
@@ -2862,6 +2864,7 @@
 "dt": "168.8",
 "dtxd": "377.1",
 "tcbg": "Bàn giao thô",
+"huong": "Tây Nam",
 "gia": 38496153378,
 "bg": {
 "tttd": 38304528863,
@@ -2877,6 +2880,7 @@
 "dt": "168.8",
 "dtxd": "377.1",
 "tcbg": "Bàn giao thô",
+"huong": "Tây Nam",
 "gia": 38496153378,
 "bg": {
 "tttd": 38304528863,
@@ -5908,6 +5912,7 @@
 "dt": "153",
 "dtxd": "324.2",
 "tcbg": "Bàn giao thô",
+"huong": "Tây Bắc",
 "gia": 25675298448,
 "bg": {
 "tttd": 25734686505,
