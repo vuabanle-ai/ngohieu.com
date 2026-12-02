@@ -62,8 +62,8 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 .g td button.dim{opacity:.16}
 .g td button.hit{outline:3px solid var(--mr);outline-offset:1px;z-index:1}
 .g td button:hover{filter:brightness(.93)}
-.g td button.s-con{box-shadow:inset 0 0 0 3px var(--con)}
-.g td button.s-chk{box-shadow:inset 0 0 0 3px var(--chk)}
+.g td button.s-con{background:#4cc47f!important;color:#0d3b22;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.g td button.s-chk{background:var(--chk)!important;color:#4a3800;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .g td button.s-ban{background:var(--het)!important;color:light-dark(#8a8c90,#777)}
 .g td.no{background:repeating-linear-gradient(45deg,transparent 0 4px,light-dark(#ece9e4,#26282b) 4px 6px);border-radius:6px}
 .g td.up{background:light-dark(#f3e1cf,#3a2d22);border-radius:6px;text-align:center;font-size:10.5px;color:light-dark(#8a5a2b,#e0b48a);font-weight:700}
@@ -308,7 +308,7 @@ function show(t) {
  $('kTong').textContent = us.length + ' căn'; $('kCon').textContent = coQuy ? con + ' căn' + (Q.tam ? ' có giá' : '') : 'chờ bảng hàng';
  $('kDt').textContent = `${Math.min(...nf).toFixed(0)}–${Math.max(...nf).toFixed(0)} m²`; $('kTang').textContent = floors(t).length + ' tầng';
  $('qWarn').hidden = coQuy && !Q.tam; if (Q.tam) $('qWarn').textContent = 'Quỹ căn tạm: mới có giá niêm yết của ' + Object.keys(Q.check).length + ' căn (viền vàng – check admin) lấy từ phiếu tính giá của CĐT. Các căn khác chưa có trạng thái; bấm căn để xem thông số và tự nhập giá tính 4 phương án.';
- $('lgSt').innerHTML = coQuy ? '<span><i style="box-shadow:inset 0 0 0 3px var(--con)"></i>Còn hàng</span><span><i style="box-shadow:inset 0 0 0 3px var(--chk)"></i>Check admin</span><span><i style="background:var(--het)"></i>Đã bán</span><span>Số dưới mã căn: giá niêm yết</span>' + (Q.tam ? '<span>Quỹ tạm từ phiếu tính giá CĐT – các căn khác chưa có trạng thái</span>' : '')
+ $('lgSt').innerHTML = coQuy ? '<span><i style="background:#4cc47f"></i>Còn hàng</span><span><i style="background:var(--chk)"></i>Check admin</span><span><i style="background:var(--het)"></i>Đã bán</span><span>Số dưới mã căn: giá niêm yết</span>' + (Q.tam ? '<span>Quỹ tạm từ phiếu tính giá CĐT – các căn khác chưa có trạng thái</span>' : '')
   : '<span>Mỗi ô: số căn · loại căn, dòng dưới là DT thông thủy. Bấm số tầng để xem mặt bằng tầng.</span>';
  drawTabs(); drawMapTabs(); drawChips(); drawGrid(); drawPlan($('fsel').value);
 }
