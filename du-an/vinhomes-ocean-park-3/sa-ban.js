@@ -32,7 +32,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=5`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=6`).then(r => r.json()),
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -79,7 +79,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=5`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=6`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -108,7 +108,7 @@ let tLoading = 0, tLast = 0, tUse = 0;
 const tLoader = new THREE.TextureLoader();
 function loadTile(t) {
   t.st = 1; tLoading++;
-  tLoader.load(t.url + '?v=2', tex => {
+  tLoader.load(t.url + '?v=3', tex => {
     tLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));
@@ -132,6 +132,55 @@ function updateTiles(now) {
   for (const t of want) { if (tLoading >= 6) break; loadTile(t) }
   const live = TILES.filter(t => t.st === 2), MAX = small ? 60 : 140;
   if (live.length > MAX) live.sort((a, b) => a.used - b.used).slice(0, live.length - MAX).forEach(t => { if (t.m.visible) return; scene.remove(t.m); t.m.geometry.dispose(); t.m.material.map.dispose(); t.m.material.dispose(); t.m = null; t.st = 0 });
+}
+
+// ---------- xe chạy trên các tuyến đường ----------
+const CARS = [];
+const RD = (data.meta.roads || []).map(([x1, z1, x2, z2, w]) => { const ax = x1 - W / 2, az = z1 - H / 2, bx = x2 - W / 2, bz = z2 - H / 2, len = Math.hypot(bx - ax, bz - az); return { ax, az, ux: (bx - ax) / len, uz: (bz - az) / len, len, w } });
+let carMesh = null;
+if (RD.length) {
+  const cn = document.createElement('canvas'); cn.width = 128; cn.height = 64; const g = cn.getContext('2d');
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.roundRect(6, 8, 118, 52, 16); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect(4, 4, 118, 52, 16); g.fill();
+  g.fillStyle = '#1d2733'; g.beginPath(); g.roundRect(72, 10, 22, 40, 6); g.fill(); g.beginPath(); g.roundRect(18, 12, 14, 36, 5); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(36, 12, 32, 36);
+  g.fillStyle = '#fff6c0'; g.fillRect(116, 8, 6, 10); g.fillRect(116, 42, 6, 10); g.fillStyle = '#ff3b30'; g.fillRect(4, 8, 4, 10); g.fillRect(4, 42, 4, 10);
+  const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const geo = new THREE.PlaneGeometry(5.6, 2.6); geo.rotateX(-Math.PI / 2);
+  const total = RD.reduce((s, r) => s + r.len, 0), N = Math.min(small ? 220 : 420, Math.round(total / 70));
+  carMesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }), N);
+  carMesh.renderOrder = 3; carMesh.frustumCulled = false;
+  const PAL = [0xffffff, 0xffffff, 0xd9dde3, 0x2b2f36, 0x1f4fa8, 0xc8102e, 0x8a9099, 0x0f766e, 0xe0b020];
+  for (let i = 0; i < N; i++) {
+    let r = Math.random() * total, k = 0; while (r > RD[k].len && k < RD.length - 1) { r -= RD[k].len; k++ }
+    CARS.push({ k, t: r, d: Math.random() < .5 ? 1 : -1, v: 7 + Math.random() * 6 });
+    carMesh.setColorAt(i, new THREE.Color(PAL[i % PAL.length]));
+  }
+  scene.add(carMesh);
+}
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _ax = new THREE.Vector3(0, 1, 0), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
+function nextRoad(c) {
+  const R = RD[c.k], ex = R.ax + R.ux * c.t, ez = R.az + R.uz * c.t, opts = [];
+  RD.forEach((S, j) => { if (j === c.k) return; const tt = (ex - S.ax) * S.ux + (ez - S.az) * S.uz; if (tt < -6 || tt > S.len + 6) return;
+    const off = Math.abs(-(ex - S.ax) * S.uz + (ez - S.az) * S.ux); if (off < Math.max(9, S.w * .7)) opts.push([j, Math.max(0, Math.min(S.len, tt))]) });
+  if (!opts.length) { c.d = -c.d; return }
+  const [j, tt] = opts[(Math.random() * opts.length) | 0], S = RD[j];
+  c.k = j; c.t = tt; c.d = tt < 8 ? 1 : tt > S.len - 8 ? -1 : (Math.random() < .5 ? 1 : -1);
+}
+let carT = 0;
+function updateCars(now) {
+  if (!carMesh) return; const dt = Math.min(.1, carT ? (now - carT) / 1000 : 0); carT = now;
+  const d = camera.position.distanceTo(controls.target), spm = canvas.clientHeight / (2 * d * Math.tan(camera.fov * Math.PI / 360));
+  carMesh.visible = spm > .9; if (!carMesh.visible) return;
+  const sc = Math.max(1, Math.min(2.2, 3.2 / spm)); _s.set(sc, 1, sc);
+  CARS.forEach((c, i) => {
+    const R = RD[c.k]; c.t += c.d * c.v * dt;
+    if (c.t < 0 || c.t > R.len) { c.t = Math.max(0, Math.min(R.len, c.t)); nextRoad(c) }
+    const S = RD[c.k], lane = Math.min(4, S.w * .22) * c.d, ux = S.ux * c.d, uz = S.uz * c.d;
+    _p.set(S.ax + S.ux * c.t - uz * lane, .6, S.az + S.uz * c.t + ux * lane);
+    _q.setFromAxisAngle(_ax, Math.atan2(-uz, ux)); _m4.compose(_p, _q, _s); carMesh.setMatrixAt(i, _m4);
+  });
+  carMesh.instanceMatrix.needsUpdate = true;
 }
 // ---------- lots ----------
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -526,7 +575,7 @@ renderer.setAnimationLoop(t => {
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
   controls.update();
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); }
-  updateTiles(t); placeBadges(); renderer.render(scene, camera); placeLabels();
+  updateTiles(t); updateCars(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
