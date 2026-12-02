@@ -605,10 +605,12 @@ function bang(t) {
  const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n');
  for (const [, k, v] of css.matchAll(/\.ritz \.waffle \.(s\d+)\{([^}]*)\}/g)) { const m = v.match(/background-color:([^;]+)/); nen[k] = m ? m[1].trim().toLowerCase() : '' }
  const tb = doc.querySelector('tbody'); if (!tb) throw 'no table';
- return [...tb.querySelectorAll('tr')].map(tr => { const cells = [];
-  for (const td of tr.querySelectorAll('td')) { const bg = nen[(td.className || '').split(' ')[0]] || '', cs = +(td.getAttribute('colspan') || 1);
-   cells.push([td.textContent.trim(), bg]); for (let k = 1; k < cs; k++) cells.push(['', bg]) }
-  return cells });
+ const treo = {};                                 // ô gộp dọc (rowspan) từ dòng trên chiếm chỗ
+ return [...tb.querySelectorAll('tr')].map(tr => { const cells = []; let col = 0;
+  const lap = () => { while (treo[col]) { cells.push(['', treo[col][1]]); if (--treo[col][0] <= 0) delete treo[col]; col++ } };
+  for (const td of tr.querySelectorAll('td')) { lap(); const bg = nen[(td.className || '').split(' ')[0]] || '', cs = +(td.getAttribute('colspan') || 1), rs = +(td.getAttribute('rowspan') || 1);
+   for (let k = 0; k < cs; k++) { cells.push([k ? '' : td.textContent.trim(), bg]); if (rs > 1) treo[col] = [rs - 1, bg]; col++ } }
+  lap(); return cells });
 }
 const loaiS = s => { s = s.toUpperCase().replace(/\s+/g, '').replace(/BR/g, 'PN'); return s.startsWith('ST') ? 'Studio' : s };
 const huongS = s => s.toUpperCase().replace(/_/g, '-').replace(/DN/g, 'ĐN').replace(/DB/g, 'ĐB');
@@ -637,7 +639,7 @@ async function liveQ() {
  return { live: 1, updated: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + now.toLocaleDateString('vi-VN'), toa, available };
 }
 function apply(q) {
- Q = q; const tong = Object.keys(q.available || {}).length;
+ Q = q; window.SB_Q = q; const tong = Object.keys(q.available || {}).length;
  $('upd').innerHTML = `Còn <b>${tong}</b> căn · ${q.live ? '<span style="color:#25b768">●</span> trực tiếp' : 'cập nhật'} ${esc(q.updated)}`;
  const tc = Object.values(q.toa).reduce((a, d) => a + d.tang.length * d.cot.length, 0);
  $('sCan').textContent = `≈ ${tc.toLocaleString('vi-VN')} căn`; $('sCon').textContent = `${tong.toLocaleString('vi-VN')} căn`;
@@ -651,6 +653,7 @@ Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), 
  lay(); setInterval(() => { if (!document.hidden) lay() }, 5 * 60 * 1000);
 });
 </script>
+<script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="The ParkLand"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 </body>
 </html>
