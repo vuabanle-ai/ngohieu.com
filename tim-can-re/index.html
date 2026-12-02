@@ -184,7 +184,7 @@ dialog::backdrop{background:rgba(20,20,25,.55)}
 
 <script type="module">
 import { FIREBASE } from '/firebase-config.js?v=2';
-import { PROJECTS } from '/assets/projects.js';
+import { PROJECTS } from '/assets/projects.js?v=20261202b';
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bo=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
