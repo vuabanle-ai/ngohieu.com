@@ -80,6 +80,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .card img{aspect-ratio:21/9}.card .in{display:flex;flex-direction:column}
 .lb.road.tv{background:rgba(227,27,35,.88)}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb.ctr{pointer-events:auto;cursor:pointer;padding-left:28px!important;position:absolute}.lb.ctr::before{content:'';position:absolute;left:8px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.45);animation:ctrp 1.6s infinite}.lb.ctr::after{content:'Xem 3D ⟳';margin-left:8px;font-size:11px;font-weight:700;opacity:.9;background:rgba(255,255,255,.22);padding:1px 6px;border-radius:5px}.lb.ctr:hover{filter:brightness(1.12)}.lb.ctr.alm{background:#1f5f9e}@keyframes ctrp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
 .lb.zone{font-weight:800;font-size:15px;color:#fff;background:var(--mr);padding:3px 12px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .lb.zone.tv{background:#4a4f56}
@@ -242,7 +243,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 
 <div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=9"></script>
+<script type="module" src="sa-ban.js?v=10"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang.json" data-ten="Alluvia City"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>

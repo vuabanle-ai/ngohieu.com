@@ -516,9 +516,24 @@ const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138]
 const k2m = W / 2048;
 for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n, X(x), 26, Z(z), 0, 9000); el.dataset.t = t; el.title = t;
   el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
-for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
+// tâm từng phân khu nhỏ: bấm để chuyển 3D và xoay quanh tâm phân khu đó
+function orbitAt(x, z, dist) {
+  if (FLAT) { FLAT = false; applyMode(); $('bRot').textContent = 'Mặt bằng'; $('bRot').classList.add('on'); $('bRot').setAttribute('aria-pressed', true) }
+  flyTo(x, z, dist, .95, controls.getAzimuthalAngle() || .35); clearTimeout(window.__orb); window.__orb = setTimeout(() => { rot = true }, 1200);
+  window.__track && window.__track('xoay_3d', { x: Math.round(x), z: Math.round(z) });
+}
+function centerMark(name, x, z, dist, cls = '') {
+  const el = addLabel('zone ctr' + cls, name, x, 30, z, 0, 9000); el.title = 'Bấm để xem 3D xoay quanh ' + name;
+  el.onclick = e => { e.stopPropagation(); orbitAt(x, z, dist) };
+}
+for (const [i, [t, x, z]] of (data.meta.zones || []).entries()) {
+  const zl = lots.filter(l => l.zone === ['TK1', 'TK2', 'TK4', 'TK5'][i]); let d = 420;
+  if (zl.length) { const [x0, x1, z0, z1] = bbox(zl); d = Math.max(260, Math.hypot(x1 - x0, z1 - z0) * .95) }
+  centerMark(t, X(x), Z(z), d);
+}
+if (towers.length) { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); centerMark('Căn hộ Alumi', ax / towers.length, az / towers.length, 560, ' alm') }
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
-for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', 'Phân khu ' + t, X(x), 40, Z(z), 300, 30000);
+for (const [t, x, z] of data.meta.rzones || []) centerMark('Phân khu ' + t, X(x), Z(z), 1100, ' tv');
 
 const v = new THREE.Vector3();
 function placeLabels() {
