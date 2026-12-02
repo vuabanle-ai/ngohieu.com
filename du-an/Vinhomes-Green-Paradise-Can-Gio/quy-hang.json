@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:01 02/12/2026",
+"updated": "09:05 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -15870,7 +15870,12 @@
 "dt": "245.6",
 "dtxd": "406.8",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 29940461389
+"gia": 29940461389,
+"bg": {
+"tttd": 29775461389,
+"tts": 27542992439,
+"vay": 30823055233
+}
 },
 "VT39-12": {
 "src": [
@@ -21969,6 +21974,11 @@
 "tcbg": "Bàn giao thô - có thang",
 "huong": "Tây Nam",
 "gia": 13224397381,
+"bg": {
+"tttd": 13141897381,
+"tts": 12157921176,
+"vay": 13603973777
+},
 "offers": [
 {
 "src": "VHS",
