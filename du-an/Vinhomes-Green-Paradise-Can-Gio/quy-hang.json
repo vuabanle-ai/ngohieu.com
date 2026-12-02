@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:31 02/12/2026",
+"updated": "13:35 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -841,8 +841,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "251.0",
+"tcbg": "Thô có thang",
+"gia": 13065584245
 },
 "SX2-25": {
 "src": [
@@ -5426,9 +5432,14 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "361.1",
+"tcbg": "Hoàn thiện Tầng 1",
+"gia": 24693528029
 },
 "TL-1222": {
 "src": [
@@ -6221,12 +6232,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "244.7",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 15039245314
 },
 "TL-861": {
 "src": [
@@ -6356,12 +6369,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 15006668907
 },
 "TL-879": {
 "src": [
@@ -6522,12 +6537,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "237.7",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 14967984421
 },
 "TL-901": {
 "src": [
@@ -9083,17 +9100,27 @@
 "Mayhomes",
 "Newstarland",
 "QCBest",
-"SVH"
+"SVH",
+"Việt Á Land"
 ],
 "loai": "LK",
+"dt": "80.0",
 "dtxd": "262.4",
 "tcbg": "Thô có thang",
 "huong": "Tây Nam",
+"gia": 14625108561,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 14625108561,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newstarland",
 "gia": 14912178618,
-"bg": {
-"tts": 13651074344,
-"vay": 15274019467
+"tcbg": "Thô có thang"
 }
+]
 },
 "VT-04": {
 "src": [
@@ -14001,12 +14028,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "234.4",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 14087679589
 },
 "VT47-100": {
 "src": [
@@ -14879,12 +14908,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "227.7",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 14113551721
 },
 "VT47-90": {
 "src": [
@@ -18145,19 +18176,21 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"VHS"
+"VHS",
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.4",
 "tcbg": "Thô không thang",
-"huong": "Nam",
+"huong": "28/08/2026",
 "gia": 13970782668,
-"bg": {
-"tts": 13742876487,
-"vay": 14458686310
-},
 "offers": [
+{
+"src": "Việt Á Land",
+"gia": 13970782668,
+"tcbg": "Thô không thang"
+},
 {
 "src": "Newstarland",
 "gia": 13970782668,
