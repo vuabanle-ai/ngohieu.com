@@ -120,18 +120,21 @@ const sideTex = (() => {               // tường hông/sau: sơn kem, ô cửa
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t })();
 // ảnh phối cảnh đã có ánh sáng sẵn: dùng vật liệu không tính đèn, chỉ tối nhẹ mặt khuất nắng
 const MATS = [new THREE.MeshBasicMaterial({ map: ldTex('tex-nhapho.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-shophouse.jpg?v=1'), vertexColors: true }),
-  new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true })];
-// căn góc / đầu dãy: mặt tiền khối góc (phối cảnh shophouse góc ENCHANTÉ)
+  new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc-np.jpg?v=1'), vertexColors: true })];
+// kiến trúc theo dãy (đúng phối cảnh CĐT), mỗi dãy 1 kiểu:
+//  - dãy shophouse mặt đường Thạch Bàn + đường 22m (LK1-01 → LK1-18): mặt tiền shophouse cột trụ, lam đen; căn góc = khối góc ENCHANTÉ
+//  - dãy nhà phố ban công (LK1-19 → LK1-28, LK2, LK3): mặt tiền ban công cây xanh; căn góc = khối góc cửa kính khung lớn (phối cảnh streetview)
 const GOC = new Set(['LK1-01', 'LK1-08', 'LK1-18', 'LK1-19', 'LK1-28', 'LK2-01', 'LK2-03', 'LK2-15A', 'LK3-01', 'LK3-10']);
+const shopRow = c => { const m = c.match(/^LK1-(\d+)/); return !!m && +m[1] <= 18 };
 const SUN = new THREE.Vector2(-.55, .83);
-const bld = { pos: [], uv: [], nor: [], col: [], groups: [[], [], [], [], []], triLot: [] };
+const bld = { pos: [], uv: [], nor: [], col: [], groups: [[], [], [], [], [], []], triLot: [] };
 const bldRoof = [];                     // [lot, start, count] màu mái theo tình trạng
 {
   // cạnh dùng chung giữa 2 căn: không dựng tường
   const segs = lots.map(L => L.poly.map(([x, z]) => [X(x), Z(z)]));
   const near = (px, pz, li) => segs.some((P, j) => j !== li && P.some((a, k) => { const b = P[(k + 1) % P.length], dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1;
     const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / l2)); return Math.hypot(a[0] + dx * t - px, a[1] + dz * t - pz) < 1.3 }));
-  const tri = { idx: [[], [], [], [], []] }; let nv = 0;
+  const tri = { idx: [[], [], [], [], [], []] }; let nv = 0;
   const quad = (m, a, b, h0, h1, u1, li) => {        // tường đứng từ a->b
     const base = nv; const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = dz / l, nz = -dx / l;
     const sh = .8 + .2 * Math.abs(nx * SUN.x + nz * SUN.y);
@@ -139,7 +142,7 @@ const bldRoof = [];                     // [lot, start, count] màu mái theo t�
     tri.idx[m].push(base, base + 1, base + 2, base, base + 2, base + 3); bld.groups[m].push(li, li);
   };
   lots.forEach((L, li) => {
-    const P0 = segs[li], n0 = P0.length, fi = L.front ?? 0, goc = GOC.has(L.code), own = L.t === 'S' ? 1 : 0;
+    const P0 = segs[li], n0 = P0.length, fi = L.front ?? 0, goc = GOC.has(L.code), own = shopRow(L.code) ? 1 : 0, gt = own ? 4 : 5;
     let A = 0; P0.forEach((a, k) => { const b = P0[(k + 1) % n0]; A += a[0] * b[1] - b[0] * a[1] });
     // danh sách cạnh: mặt tiền / lộ ra ngoài / dùng chung với căn bên cạnh
     let E = P0.map((a, k) => { const b = P0[(k + 1) % n0]; return { a: [...a], b: [...b], front: k === fi, open: k === fi || !near((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, li), cham: false } });
@@ -167,10 +170,10 @@ const bldRoof = [];                     // [lot, start, count] màu mái theo t�
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .3) continue;
       const par = Math.abs(((b[0] - a[0]) * fdx + (b[1] - a[1]) * fdz) / (l * fl));
       let m;
-      if (goc) m = e.front || e.cham ? 4 : par > .7 ? 2 : l < 3 ? 4 : 4;   // căn góc: mặt tiền, góc vát, hông đều là khối góc; mặt sau sơn kem
+      if (goc) m = gt;   // căn góc: mặt tiền, góc vát, hông = khối góc cùng kiểu dãy; mặt sau sơn kem
       else m = e.front ? own : par > .7 ? 2 : l < 3 ? 2 : own;
       if (goc && !e.front && !e.cham && par > .7 && l >= 4) m = 2;
-      const rep = m === 2 ? Math.max(1, Math.round(l / 4)) : m === 4 ? Math.max(1, Math.round(l / 6.5)) : Math.max(1, Math.round(l / BAY));
+      const rep = m === 2 ? Math.max(1, Math.round(l / 4)) : m >= 4 ? Math.max(1, Math.round(l / 6.5)) : Math.max(1, Math.round(l / BAY));
       quad(m, a, b, 0, HB, rep, li);
     }
     // mái bằng: màu theo tình trạng
