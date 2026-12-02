@@ -147,7 +147,7 @@ if (RD.length) {
   g.fillStyle = '#fff6c0'; g.fillRect(116, 8, 6, 10); g.fillRect(116, 42, 6, 10); g.fillStyle = '#ff3b30'; g.fillRect(4, 8, 4, 10); g.fillRect(4, 42, 4, 10);
   const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const geo = new THREE.PlaneGeometry(5.6, 2.6); geo.rotateX(-Math.PI / 2);
-  const total = RD.reduce((s, r) => s + r.len, 0), N = Math.min(small ? 220 : 420, Math.round(total / 70));
+  const total = RD.reduce((s, r) => s + r.len, 0), N = Math.min(small ? 110 : 210, Math.round(total / 140));
   carMesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }), N);
   carMesh.renderOrder = 3; carMesh.frustumCulled = false;
   const PAL = [0xffffff, 0xffffff, 0xd9dde3, 0x2b2f36, 0x1f4fa8, 0xc8102e, 0x8a9099, 0x0f766e, 0xe0b020];
