@@ -53,7 +53,7 @@ R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMappin
 const S=new THREE.Scene();S.background=new THREE.Color('#d6e6ec');S.fog=new THREE.Fog('#d6e6ec',1700,3800);
 const cam=new THREE.PerspectiveCamera(38,1,3,30000);
 const TVC=W(100,140);   // tâm khu Thịnh Vượng
-const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.38;ctl.minDistance=18;ctl.maxDistance=9500;ctl.autoRotate=true;ctl.autoRotateSpeed=.35;
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.38;ctl.minDistance=18;ctl.maxDistance=9500;ctl.autoRotate=false;ctl.autoRotateSpeed=.35;
 ctl.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_ROTATE};ctl.zoomToCursor=false;
 S.add(new THREE.HemisphereLight('#f4f8ff','#6f8a4a',1.2));
 const sun=new THREE.DirectionalLight('#fff1da',2.4);sun.position.set(-600,900,500);sun.castShadow=true;
