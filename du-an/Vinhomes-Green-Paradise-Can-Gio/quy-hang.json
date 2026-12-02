@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:25 02/12/2026",
+"updated": "13:31 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -485,7 +485,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 14418682190
 },
 "SX10-09": {
 "src": [
@@ -545,7 +546,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 14418682190
 },
 "SX11-10": {
 "src": [
@@ -587,7 +589,8 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 13885870108
 },
 "SX2-06": {
 "src": [
@@ -1553,7 +1556,8 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 13885870108
 },
 "SX3-07": {
 "src": [
@@ -1603,7 +1607,8 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "246.0",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 13653662216
 },
 "SX3-10": {
 "src": [
@@ -1892,7 +1897,8 @@
 "loai": "LK",
 "dt": "134.6",
 "dtxd": "397.6",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 26769360516
 },
 "SX30-03": {
 "src": [
@@ -2299,7 +2305,8 @@
 "loai": "LK",
 "dt": "90.0",
 "dtxd": "308.9",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 16366303756
 },
 "SX31-12": {
 "src": [
@@ -2484,7 +2491,8 @@
 "loai": "LK",
 "dt": "90.0",
 "dtxd": "308.9",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 17577031691
 },
 "SX31-30": {
 "src": [
@@ -3202,7 +3210,8 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "255.4",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 13286767872
 },
 "SX5-11": {
 "src": [
@@ -3836,7 +3845,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 17431123166
 },
 "SX8-05": {
 "src": [
@@ -3959,7 +3969,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "270.7",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 17338744789
 },
 "SX8-29": {
 "src": [
@@ -4043,7 +4054,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "270.1",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 14821293880
 },
 "SX8-41": {
 "src": [
@@ -4102,7 +4114,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 14628166383
 },
 "SX9-08": {
 "src": [
@@ -4216,7 +4229,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "270.7",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 14012151172
 },
 "SX9-26": {
 "src": [
@@ -4302,7 +4316,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "270.1",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 15318261773
 },
 "SX9-46": {
 "src": [
@@ -9586,7 +9601,8 @@
 "loai": "LK",
 "dt": "100.0",
 "dtxd": "330.6",
-"tcbg": "14/09/2026"
+"tcbg": "Thô không thang",
+"gia": 17129987110
 },
 "VT-16": {
 "src": [
@@ -10116,7 +10132,8 @@
 "loai": "LK",
 "dt": "80.0",
 "dtxd": "253.3",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 14520465173
 },
 "VT-246": {
 "src": [
@@ -10600,7 +10617,8 @@
 "loai": "LK",
 "dt": "160.0",
 "dtxd": "327.8",
-"tcbg": "14/09/2026"
+"tcbg": "Thô không thang",
+"gia": 27433306201
 },
 "VT-92": {
 "src": [
@@ -12984,7 +13002,8 @@
 "loai": "SL",
 "dt": "225.0",
 "dtxd": "376.1",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 28310375440
 },
 "VT41-33": {
 "src": [
@@ -13131,7 +13150,8 @@
 "loai": "SL",
 "dt": "234.3",
 "dtxd": "385.0",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 28322578739
 },
 "VT41-50": {
 "src": [
@@ -13181,7 +13201,8 @@
 "loai": "SL",
 "dt": "234.3",
 "dtxd": "385.0",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 28322578739
 },
 "VT41-55": {
 "src": [
@@ -13456,7 +13477,8 @@
 "loai": "SL",
 "dt": "234.4",
 "dtxd": "381.8",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 27650637338
 },
 "VT41-85": {
 "src": [
@@ -15014,19 +15036,27 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "189.1",
 "dtxd": "312.1",
 "tcbg": "Thô không thang",
 "huong": "N",
+"gia": 25962444580,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 25962444580,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Mayhomes",
 "gia": 26486437672,
-"bg": {
-"tttd": 26189953594,
-"tts": 24227553735,
-"vay": 27111486320
+"tcbg": "Thô không thang"
 }
+]
 },
 "VT47A-14": {
 "src": [
@@ -15036,12 +15066,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "189.2",
 "dtxd": "312.1",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 26146886028
 },
 "VT47A-16": {
 "src": [
@@ -15245,12 +15277,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "270.0",
 "dtxd": "450.2",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 36293888677
 },
 "VT47A-40": {
 "src": [
@@ -15709,12 +15743,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "239.3",
 "dtxd": "383.3",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 32025493050
 },
 "VT48-35": {
 "src": [
@@ -16221,7 +16257,8 @@
 "loai": "SL",
 "dt": "270.0",
 "dtxd": "442.1",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 33091707692
 },
 "VT56-22": {
 "src": [
@@ -16277,7 +16314,8 @@
 "loai": "SL",
 "dt": "378.8",
 "dtxd": "607.5",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 46427782402
 },
 "VT56-27": {
 "src": [
@@ -16336,7 +16374,8 @@
 "loai": "SL",
 "dt": "270.1",
 "dtxd": "442.1",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 33102161872
 },
 "VT56-33": {
 "src": [
@@ -16519,7 +16558,8 @@
 "loai": "ĐL",
 "dt": "442.4",
 "dtxd": "597.7",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"gia": 49553669651
 },
 "VT57-14": {
 "src": [
@@ -18255,7 +18295,8 @@
 "Newstarland",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
 "loai": "SL",
 "dt": "270.1",
@@ -18267,6 +18308,18 @@
 "tts": 33719775167,
 "vay": 36310981538
 },
+"offers": [
+{
+"src": "Newstarland",
+"gia": 35083918198,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Việt Á Land",
+"gia": 35723843955,
+"tcbg": "Thô không thang"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "VT48-37": {
