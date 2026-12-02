@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "12:05 02/12/2026",
+"updated": "13:21 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -14724,72 +14724,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"ĐLSH-41": {
-"src": [
-"SSM",
-"Tân Hương Phát",
-"VHS"
-],
-"loai": "Shophouse",
-"dt": "120.0",
-"dtxd": "448.5",
-"tcbg": "Thô",
-"huong": "ĐB-TN",
-"bg": {
-"tts": 21687000000,
-"vay": 24252000000
-},
-"quy": "Độc quyền Tân Hương Phát",
-"offers": [
-{
-"src": "SSM",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 26013208481,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt bôi đỏ"
-},
-"ĐLSH-43": {
-"src": [
-"SSM",
-"Tân Hương Phát",
-"VHS",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "120.0",
-"dtxd": "448.5",
-"tcbg": "Thô",
-"huong": "ĐB-TN",
-"bg": {
-"tts": 21687000000,
-"vay": 24252000000
-},
-"quy": "Độc quyền Tân Hương Phát",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 26013208481,
-"tcbg": "Thô có thang"
-},
-{
-"src": "SSM",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 26013208481,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt bôi đỏ"
-},
 "ĐLSH-47": {
 "src": [
 "Bighomes",
@@ -20286,6 +20220,22 @@
 "dt": "150.0",
 "tcbg": "Thô",
 "gia": 40473000000
+},
+"ĐLSH-41": {
+"since": "02/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt",
+"loai": "Shophouse",
+"dtxd": "448.5",
+"tcbg": "Thô",
+"gia": 26013208481
+},
+"ĐLSH-43": {
+"since": "02/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt",
+"loai": "Shophouse",
+"dtxd": "448.5",
+"tcbg": "Thô",
+"gia": 26013208481
 },
 "ĐLSH-45": {
 "since": "28/11/2026",
