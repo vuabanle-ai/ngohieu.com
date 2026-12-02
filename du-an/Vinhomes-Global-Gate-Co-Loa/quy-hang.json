@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:51 02/12/2026",
+"updated": "14:55 02/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -630,7 +630,10 @@
 "dt": "95.0",
 "dtxd": "386.5",
 "tcbg": "Thô hoàn thiện cơ bản tầng 1",
-"gia": 15775017682
+"gia": 15775017682,
+"bg": {
+"tttd": 15775017682
+}
 },
 "TV1.SP-11": {
 "src": [
@@ -684,7 +687,10 @@
 "loai": "TMDV",
 "tcbg": "Thô hoàn thiện cơ bản tầng 1",
 "huong": "Tây Bắc",
-"gia": 15554251154
+"gia": 15554251154,
+"bg": {
+"tttd": 15554251154
+}
 },
 "TV1.SP-14": {
 "src": [
@@ -707,7 +713,10 @@
 "loai": "TMDV",
 "tcbg": "Thô hoàn thiện cơ bản tầng 1",
 "huong": "Tây Bắc",
-"gia": 15610088119
+"gia": 15610088119,
+"bg": {
+"tttd": 15610088119
+}
 },
 "TV1.SP-19": {
 "src": [
@@ -741,7 +750,10 @@
 "loai": "TMDV",
 "tcbg": "HT tầng 1",
 "huong": "Đông Nam",
-"gia": 15966370190
+"gia": 15966370190,
+"bg": {
+"tttd": 15966370190
+}
 },
 "TV3B.SP-06": {
 "src": [
