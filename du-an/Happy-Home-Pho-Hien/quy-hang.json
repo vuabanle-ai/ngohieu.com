@@ -1,5 +1,5 @@
 {
- "updated": "09:21 02/12/2026",
+ "updated": "09:26 02/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -603,7 +603,6 @@
     "VIC"
    ],
    "boi_do": [
-    "DVQC",
     "EC",
     "MD",
     "VHS",
@@ -616,7 +615,6 @@
     "MICC"
    ],
    "boi_do": [
-    "DVQC",
     "EC",
     "MD",
     "VHS",
@@ -718,7 +716,6 @@
     "MD"
    ],
    "boi_do": [
-    "DVQC",
     "EC",
     "MD",
     "VHS",
@@ -765,7 +762,6 @@
     "MV"
    ],
    "boi_do": [
-    "DVQC",
     "EC",
     "MD",
     "VHS",
@@ -805,7 +801,6 @@
     "RM"
    ],
    "boi_do": [
-    "DVQC",
     "EC",
     "MD",
     "VHS",
