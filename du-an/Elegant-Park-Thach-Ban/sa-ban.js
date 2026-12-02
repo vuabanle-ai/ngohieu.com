@@ -139,18 +139,37 @@ const bldRoof = [];                     // [lot, start, count] màu mái theo t�
     tri.idx[m].push(base, base + 1, base + 2, base, base + 2, base + 3); bld.groups[m].push(li, li);
   };
   lots.forEach((L, li) => {
-    const P = segs[li]; let A = 0; P.forEach((a, k) => { const b = P[(k + 1) % P.length]; A += a[0] * b[1] - b[0] * a[1] });
-    const n = P.length, fi = L.front ?? 0, F = [P[fi], P[(fi + 1) % n]], fdx = F[1][0] - F[0][0], fdz = F[1][1] - F[0][1], fl = Math.hypot(fdx, fdz);
-    for (let k = 0; k < n; k++) {
-      // đi theo chiều để pháp tuyến hướng ra ngoài
-      let a = P[k], b = P[(k + 1) % n]; if (A < 0) [a, b] = [b, a];
+    const P0 = segs[li], n0 = P0.length, fi = L.front ?? 0, goc = GOC.has(L.code), own = L.t === 'S' ? 1 : 0;
+    let A = 0; P0.forEach((a, k) => { const b = P0[(k + 1) % n0]; A += a[0] * b[1] - b[0] * a[1] });
+    // danh sách cạnh: mặt tiền / lộ ra ngoài / dùng chung với căn bên cạnh
+    let E = P0.map((a, k) => { const b = P0[(k + 1) % n0]; return { a: [...a], b: [...b], front: k === fi, open: k === fi || !near((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, li), cham: false } });
+    if (goc) {
+      // căn góc: vát góc giữa 2 mặt lộ ra đường như khối góc trong phối cảnh (chỉ góc vuông, góc đã vát thì giữ)
+      const out = [];
+      E.forEach((e, k) => {
+        const p = E[(k + n0 - 1) % n0], d1 = [p.b[0] - p.a[0], p.b[1] - p.a[1]], d2 = [e.b[0] - e.a[0], e.b[1] - e.a[1]];
+        const l1 = Math.hypot(...d1), l2 = Math.hypot(...d2), cs = (d1[0] * d2[0] + d1[1] * d2[1]) / (l1 * l2);
+        if (p.open && e.open && Math.abs(cs) < .35 && l1 > 5 && l2 > 5) {
+          const c = Math.min(2.6, l1 * .3, l2 * .3), v = e.a;
+          const q1 = [v[0] - d1[0] / l1 * c, v[1] - d1[1] / l1 * c], q2 = [v[0] + d2[0] / l2 * c, v[1] + d2[1] / l2 * c];
+          p.b = q1; e.a = q2; out.push({ a: q1, b: q2, front: false, open: true, cham: true });
+        }
+        out.push(e);
+      });
+      // cạnh đầu bị vát bởi cạnh cuối: đã cập nhật qua tham chiếu
+      E = out;
+    }
+    const P = []; E.forEach(e => P.push(e.a));
+    const F = E.find(e => e.front) || E[0], fdx = F.b[0] - F.a[0], fdz = F.b[1] - F.a[1], fl = Math.hypot(fdx, fdz);
+    for (const e of E) {
+      if (!e.open) continue;
+      let a = e.a, b = e.b; if (A < 0) [a, b] = [b, a];           // pháp tuyến hướng ra ngoài
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .3) continue;
-      const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
-      if (k !== fi && near(mx, mz, li)) continue;
       const par = Math.abs(((b[0] - a[0]) * fdx + (b[1] - a[1]) * fdz) / (l * fl));
-      const own = L.t === 'S' ? 1 : 0, goc = GOC.has(L.code);
-      let m = k === fi ? own : par > .7 ? 2 : goc ? 4 : own;   // mặt tiền theo loại căn; hông căn góc = khối góc; mặt sau sơn kem
-      if (k !== fi && par <= .7 && l < 3) m = 2;
+      let m;
+      if (goc) m = e.front || e.cham ? 4 : par > .7 ? 2 : l < 3 ? 4 : 4;   // căn góc: mặt tiền, góc vát, hông đều là khối góc; mặt sau sơn kem
+      else m = e.front ? own : par > .7 ? 2 : l < 3 ? 2 : own;
+      if (goc && !e.front && !e.cham && par > .7 && l >= 4) m = 2;
       const rep = m === 2 ? Math.max(1, Math.round(l / 4)) : m === 4 ? Math.max(1, Math.round(l / 6.5)) : Math.max(1, Math.round(l / BAY));
       quad(m, a, b, 0, HB, rep, li);
     }
