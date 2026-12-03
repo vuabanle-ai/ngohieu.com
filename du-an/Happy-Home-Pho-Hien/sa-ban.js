@@ -253,7 +253,7 @@ const lotSideFac=M('#ffffff',{map:shopFacade(3),roughness:.8});
 const lotRoof=M('#ebe5da');
 const body=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),[lotWall,lotWall,lotRoof,lotRoof,lotSideFac,lotSideFac],NL);
 body.castShadow=body.receiveShadow=true;
-const BASE=new THREE.Color('#ffffff'),GOC=new THREE.Color('#fff0dc'),HOV=new THREE.Color('#ff8c91'),SEL=new THREE.Color('#e31b23');
+const BASE=new THREE.Color('#ffffff'),GOC=new THREE.Color('#ffffff'),HOV=new THREE.Color('#ff8c91'),SEL=new THREE.Color('#e31b23');
 let MODE='mac-dinh';const CC={};Object.entries(CAT).forEach(([k,[,c]])=>CC[k]=new THREE.Color(c));
 const OPENC=new THREE.Color('#25b768'),SOLD=new THREE.Color('#d6d1c8'),SOLDC=new THREE.Color('#3a3a3d');
 const lotCol=i=>{const L=lots[i];if(!L)return BASE;if(MODE==='loai')return CC[L.cat];if(MODE==='mo-ban')return L.open?OPENC:L.sold?SOLDC:SOLD;return L.cat==='goc'?GOC:BASE};
@@ -284,11 +284,32 @@ lots.forEach((L,i)=>{const h=15.5;L.h=h;
  if(L.ew){dm.scale.set(L.l,h,L.w);dm.rotation.set(0,L.rot+Math.PI/2,0)}else{dm.scale.set(L.w,h,L.l);dm.rotation.set(0,0,0)}
  dm.position.set(L.x,h/2+.3,L.z);dm.updateMatrix();body.setMatrixAt(i,dm.matrix);body.setColorAt(i,lotCol(i))});
 S.add(body);pick.push(body);
+// mặt tiền căn góc theo phối cảnh CĐT: tường trắng, trụ trắng, tầng trệt ốp nâu + kính lớn, cửa khung tối, bồn hoa tím, phào xám tầng mái
+function cornerFacade(){const Wc=256,Hc=720,cn=document.createElement('canvas');cn.width=Wc;cn.height=Hc;const g=cn.getContext('2d');
+ const fl=[0,150,320,480,620],gH=Hc-fl[1]-Hc+Hc;   // y từ đỉnh: tầng 4 (lùi), 3, 2, trệt
+ g.fillStyle='#fbfaf7';g.fillRect(0,0,Wc,Hc);
+ // phào xám ngang chân tầng 4 + viền mái
+ g.fillStyle='#6e6a66';g.fillRect(0,0,Wc,10);g.fillRect(0,138,Wc,12);
+ // trụ trắng 2 bên
+ g.fillStyle='#ffffff';g.fillRect(0,0,22,Hc-150);g.fillRect(Wc-22,0,22,Hc-150);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(22,0,4,Hc-150);g.fillRect(Wc-26,0,4,Hc-150);
+ const win=(x,y,w,h)=>{g.fillStyle='#3d332c';g.fillRect(x-5,y-5,w+10,h+10);const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#8fa3ad');gr.addColorStop(1,'#4b5a63');g.fillStyle=gr;g.fillRect(x,y,w,h);
+  g.fillStyle='#3d332c';g.fillRect(x+w/2-2,y,4,h);g.fillRect(x,y+h*.38,w,3)};
+ const flowers=(x,y,w,c)=>{g.fillStyle='#4a4644';g.fillRect(x,y,w,14);for(let i=0;i<w/9;i++){g.fillStyle=c[i%c.length];g.beginPath();g.arc(x+5+i*9,y-2-Math.random()*8,7,0,7);g.fill()}
+  g.fillStyle='#4f8f36';for(let i=0;i<w/14;i++){g.beginPath();g.arc(x+8+i*14,y+2,5,0,7);g.fill()}};
+ // tầng 4 (lùi) – cửa + lan can sắt
+ win(70,30,116,96);g.fillStyle='#1f2326';g.fillRect(40,104,176,4);for(let x=44;x<214;x+=10)g.fillRect(x,108,3,26);g.fillRect(40,132,176,3);
+ // tầng 3 & 2 – cửa lớn + bồn hoa
+ [[170,['#8e3fa8','#b45cc9','#d45a9a']],[330,['#d9467a','#f07aa5','#b45cc9']]].forEach(([y,c])=>{g.fillStyle='#e6e0d6';g.fillRect(34,y,188,140);g.fillStyle='#ffffff';g.fillRect(34,y,188,8);win(66,y+12,124,112);flowers(40,y+128,176,c)});
+ // tầng trệt – ốp nâu, khung kính lớn
+ const gy=Hc-150;g.fillStyle='#5a4536';g.fillRect(0,gy,Wc,150);g.fillStyle='#6b5241';for(let y=gy;y<Hc;y+=18)g.fillRect(0,y,Wc,2);
+ g.fillStyle='#2a2522';g.fillRect(26,gy+18,204,124);const gg=g.createLinearGradient(0,gy+24,0,Hc);gg.addColorStop(0,'#f3d6a0');gg.addColorStop(1,'#c99a5e');g.fillStyle=gg;g.fillRect(32,gy+24,192,112);
+ g.fillStyle='#2a2522';for(const x of [94,160])g.fillRect(x,gy+24,5,112);g.fillRect(32,gy+64,192,4);
+ const t=new THREE.CanvasTexture(cn);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 // ---- căn góc vát ở các ngã giao (thay khối hộp bằng khối vát góc phía mặt đường)
-const cornerMesh={};const CW_BASE=new THREE.Color('#eadcc6');
+const cornerMesh={};const CW_BASE=new THREE.Color('#ffffff');
 {const roofM=M('#ebe5da');
  // ốp mặt tiền shophouse lên toàn bộ vòng tường căn góc (lặp mỗi ~5,5 m theo chu vi)
- const cornerFac=shopFacade(1).clone();cornerFac.wrapS=THREE.RepeatWrapping;cornerFac.wrapT=THREE.ClampToEdgeWrapping;cornerFac.repeat.set(1/5.5,-1/15.5);cornerFac.offset.set(0,1/15.5);cornerFac.needsUpdate=true;
+ const cornerFac=cornerFacade();cornerFac.wrapS=THREE.RepeatWrapping;cornerFac.wrapT=THREE.ClampToEdgeWrapping;cornerFac.repeat.set(1/5.5,-1/15.5);cornerFac.offset.set(0,1/15.5);cornerFac.needsUpdate=true;
  lots.forEach((L,i)=>{if(L.ew||!L.end)return;const w=L.w,l=L.l,h=L.h,f=L.fx,e=L.end,c=Math.min(6.5,w*.45,l*.6);
   // đa giác chân nhà (x ngang lô, y = -z dọc dãy), vát góc tại (f*w/2, e*l/2)
   const zs=x=>L.dEnd?diagZ(L.x+x)-8-L.z:l/2;
