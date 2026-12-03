@@ -319,7 +319,7 @@ const chkStick=new THREE.MeshBasicMaterial({color:'#f2b705'});
 {const stickM=new THREE.MeshBasicMaterial({color:'#d7261e'});
  const addBadge=(L,i)=>{const pp=PRICE[L.code];if(!pp)return;if(!pp.tdc&&pp.tot&&pp.dt){try{pp.tdc=ptgPlan(pp,'tdc').TOT/1e6;pp.tts=pp.tts||ptgPlan(pp,'tts').TOT/1e6;pp.v18=pp.v18||ptgPlan(pp,'v18').TOT/1e6}catch(e){}}
   const cn=document.createElement('canvas');cn.width=512;cn.height=200;const g=cn.getContext('2d');
-  const draw=(chk)=>{g.clearRect(0,0,512,200);const isT=!!pp.tdc;const t=((isT?pp.tdc*1e6:pp.tot)/1e9).toFixed(2).replace('.',',')+' tỷ';
+  const draw=(chk)=>{g.clearRect(0,0,512,200);const isT=!!pp.tdc;const t=((isT?pp.tdc*1e6:pp.tot)/1e9).toFixed(2).replace('.',',');
   g.fillStyle=chk?'#fff6cc':'#ffffff';g.strokeStyle=chk?'#f2b705':isT?'#d7261e':'#8a8580';g.lineWidth=22;g.beginPath();g.roundRect(14,14,484,172,86);g.fill();g.stroke();
   let px=118;g.font=`800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;while(g.measureText(t).width>420&&px>60){px-=4;g.font=`800 ${px}px "Be Vietnam Pro",Arial,sans-serif`}
   g.fillStyle=isT?'#c8102e':'#55504b';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,104)};

@@ -305,7 +305,7 @@ const badges = [];
     const q = AVL[L.code] || CHK[L.code], gia = q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
     if (!gia || SOLD[L.code]) continue;
     const chk = !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
-    const t = (gia / 1e9).toFixed(2).replace('.', ',') + ' tỷ';
+    const t = (gia / 1e9).toFixed(2).replace('.', ',');
     g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 22;
     g.beginPath(); g.roundRect(14, 14, 484, 172, 86); g.fill(); g.stroke();
     let px = 118; g.font = `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;

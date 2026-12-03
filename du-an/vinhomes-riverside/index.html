@@ -145,7 +145,7 @@ function loadUnits(){fetch('units.csv',{cache:'no-store'}).then(r=>r.text()).the
 function draw(){
   const ov=$('#ov');
   ov.innerHTML=units.filter(u=>u.slot>=0).map(u=>{const [k,cx,cy,w,h,a]=M.slots[u.slot];const fs=Math.max(14,Math.min(w,h)*0.32);
-    const cls=u.st+(sel===u.code?' sel':'');const pr=u.st!=='sold'&&money(u.price);
+    const cls=u.st+(sel===u.code?' sel':'');const pr=u.st!=='sold'&&money(u.price).replace(' tỷ','');
     return `<g class="u ${cls}" data-c="${esc(u.code)}" transform="translate(${cx} ${cy}) rotate(${a})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="4"/><text text-anchor="middle" dominant-baseline="central" font-size="${fs}">${esc(u.code)}</text></g>`+
      (pr?`<g class="price" transform="translate(${cx} ${cy-h/2-34})"><rect x="-70" y="-24" width="140" height="44" rx="10" fill="#fff" stroke="${ST[u.st].c}" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" font-size="26" fill="#1f2329">${esc(pr)}</text></g>`:'')}).join('');
   apply();

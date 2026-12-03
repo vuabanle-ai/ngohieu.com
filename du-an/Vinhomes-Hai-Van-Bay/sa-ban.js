@@ -169,7 +169,7 @@ function drawRoofs() {
   const ps = new Set(priced);
   atlas(lots.filter(L => !ps.has(L)), 128, 40, L => [[L.code, L.sd ? '#3d3f44' : '#1c1d21', .5, .6]]);
   // căn còn hàng: mã căn + ô đỏ giá TTTĐ
-  atlas(priced, 256, 84, L => [[L.code, '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]]);
+  atlas(priced, 256, 84, L => [[L.code, '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])).replace(' tỷ', ''), '#fff', .74, .4]]);
 }
 // ---------- labels ----------
 const lbBox = $('labels'); const labels = [];

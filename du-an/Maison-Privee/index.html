@@ -307,7 +307,7 @@ function drawGrid() {
    while (p < u.p) { h += cell(t, f, p); p++ }
    const s = st(u.ma), g = giaQ(u.ma), n = nhom(u.l);
    const dim = loc !== 'all' && loc !== n;
-   h += `<td colspan="${u.w}"><button class="${CLS[n]}${s ? ' s-' + s : ''}${dim ? ' dim' : ''}${hit === u.ma ? ' hit' : ''}" data-ma="${u.ma}" aria-label="${u.ma} ${tenLoai(u.l)} ${u.nfa} m2">${u.u} · ${esc(u.l.replace('BR', 'PN'))}<small>${g ? ty(g) : m2(u.nfa)}</small></button></td>`;
+   h += `<td colspan="${u.w}"><button class="${CLS[n]}${s ? ' s-' + s : ''}${dim ? ' dim' : ''}${hit === u.ma ? ' hit' : ''}" data-ma="${u.ma}" aria-label="${u.ma} ${tenLoai(u.l)} ${u.nfa} m2">${u.u} · ${esc(u.l.replace('BR', 'PN'))}<small>${g ? ty(g).replace(' tỷ', '') : m2(u.nfa)}</small></button></td>`;
    p += u.w;
   }
   while (p <= cols.length) { h += cell(t, f, p); p++ }
