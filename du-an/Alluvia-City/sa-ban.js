@@ -538,8 +538,8 @@ for (const [zk, rings] of Object.entries(data.meta.outline || {})) {
   for (const ring of rings) {
     const pts = ring.map(([x, z]) => ({ x: X(x), y: Z(z) }));
     const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p.x, -p.y))), fg = new THREE.ShapeGeometry(sh); fg.rotateX(-Math.PI / 2);
-    const fill = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: .13, depthWrite: false, fog: false })); fill.position.y = .5; fill.renderOrder = -4; grp.add(fill);
-    const glow = new THREE.Mesh(strip(pts, 16, .6), new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: .38, depthWrite: false, side: THREE.DoubleSide })); glow.renderOrder = -3; grp.add(glow);
+    const fill = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: .07, depthWrite: false, fog: false })); fill.position.y = .5; fill.renderOrder = -4; grp.add(fill);
+    const glow = new THREE.Mesh(strip(pts, 8, .6), new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide })); glow.renderOrder = -3; grp.add(glow);
     const line = new THREE.Mesh(strip(pts, 3.2, .7), new THREE.MeshBasicMaterial({ color: 0xff6a00, side: THREE.DoubleSide, depthWrite: false })); line.renderOrder = -2; grp.add(line);
   }
   scene.add(grp); OUT[zk] = grp;
