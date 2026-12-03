@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:55 03/12/2026",
+"updated": "17:25 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -9888,7 +9888,6 @@
 },
 "ĐLBM-227": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -9897,21 +9896,9 @@
 "tcbg": "Thô",
 "gia": 23503553997,
 "bg": {
-"tts": 19557000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23503553997,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 23503553997,
-"tcbg": "Thô"
+"tts": 20813000000,
+"vay": 21890000000
 }
-]
 },
 "ĐLBM-229": {
 "src": [
