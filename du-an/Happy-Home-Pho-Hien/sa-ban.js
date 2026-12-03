@@ -257,6 +257,13 @@ const BASE=new THREE.Color('#ffffff'),GOC=new THREE.Color('#fff0dc'),HOV=new THR
 let MODE='mac-dinh';const CC={};Object.entries(CAT).forEach(([k,[,c]])=>CC[k]=new THREE.Color(c));
 const OPENC=new THREE.Color('#25b768'),SOLD=new THREE.Color('#d6d1c8'),SOLDC=new THREE.Color('#3a3a3d');
 const lotCol=i=>{const L=lots[i];if(!L)return BASE;if(MODE==='loai')return CC[L.cat];if(MODE==='mo-ban')return L.open?OPENC:L.sold?SOLDC:SOLD;return L.cat==='goc'?GOC:BASE};
+// ---- 2 dãy quay lưng vào nhau: căn trước/sau ghép cặp theo mã (HK-n ↔ TC1-(n+1), TC1-lẻ ↔ TC2-chẵn, TC2-lẻ ↔ TC3-chẵn, TC3-lẻ ↔ ĐLTC-chẵn)
+//      -> mặt tiền trước/sau bằng nhau, xẻ khe hai bên thẳng hàng
+{const NX={HK:'TC1',TC1:'TC2',TC2:'TC3',TC3:'ĐLTC'},byC=new Map(lots.map(L=>[L.code,L]));
+ lots.forEach(A=>{if(A.ew)return;const m=A.code.match(/^(HK|TC[123])-(\d+)$/);if(!m||!(+m[2]%2))return;
+  const B=byC.get(NX[m[1]]+'-'+String(+m[2]+1).padStart(2,'0'));if(!B||B.ew||Math.abs(B.x-A.x)>20)return;
+  if(A.end||B.end){if(A.end&&B.end){const z=(A.z+B.z)/2;A.z=B.z=z}return}
+  const z=(A.z+B.z)/2,l=(A.l+B.l)/2;A.z=B.z=z;A.l=B.l=l;if(A.cat==='xekhe'||B.cat==='xekhe')A.cat=B.cat='xekhe'});}
 // ---- căn xẻ khe: nhà xây mặt tiền bằng căn bên cạnh, phần đất dư để vườn ở phía khe (giữa 2 căn xẻ khe)
 {const gM=M('#7fbf5a',{roughness:1}),fM=M('#ffffff',{roughness:.6}),lfM=M('#3f8f3a',{roughness:.9}),trM=M('#6b4a2e');
  const gardens=[];
@@ -280,6 +287,8 @@ S.add(body);pick.push(body);
 // ---- căn góc vát ở các ngã giao (thay khối hộp bằng khối vát góc phía mặt đường)
 const cornerMesh={};const CW_BASE=new THREE.Color('#eadcc6');
 {const roofM=M('#ebe5da');
+ // ốp mặt tiền shophouse lên toàn bộ vòng tường căn góc (lặp mỗi ~5,5 m theo chu vi)
+ const cornerFac=shopFacade(1).clone();cornerFac.wrapS=THREE.RepeatWrapping;cornerFac.wrapT=THREE.ClampToEdgeWrapping;cornerFac.repeat.set(1/5.5,-1/15.5);cornerFac.offset.set(0,1/15.5);cornerFac.needsUpdate=true;
  lots.forEach((L,i)=>{if(L.ew||!L.end)return;const w=L.w,l=L.l,h=L.h,f=L.fx,e=L.end,c=Math.min(6.5,w*.45,l*.6);
   // đa giác chân nhà (x ngang lô, y = -z dọc dãy), vát góc tại (f*w/2, e*l/2)
   const zs=x=>L.dEnd?diagZ(L.x+x)-8-L.z:l/2;
@@ -291,12 +300,7 @@ const cornerMesh={};const CW_BASE=new THREE.Color('#eadcc6');
   const poly=[...P.slice(0,k),...arc,...P.slice(k+1)];
   const sh=new THREE.Shape(poly.map(([x,z])=>new THREE.Vector2(x,-z)));
   const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);
-  const mat=M('#eadcc6',{roughness:.85});const m=new THREE.Mesh(g,[roofM,mat]);m.position.set(L.x,.3,L.z);m.castShadow=m.receiveShadow=true;m.userData.lot=i;S.add(m);pick.push(m);cornerMesh[i]=mat;
-  // dải kính tầng trệt & cửa sổ các tầng chạy quanh mặt vát
-  const gl=new THREE.MeshStandardMaterial({color:'#6f808c',roughness:.3,metalness:.2});
-  for(let fl=0;fl<4;fl++){const y=fl===0?1.2:4.5+(fl-1)*3.6+1.4,hh=fl===0?2.6:1.2;
-   const s2=new THREE.Shape(poly.map(([x,z])=>new THREE.Vector2(x*1.006,-z*1.006)));const gg=new THREE.ExtrudeGeometry(s2,{depth:hh,bevelEnabled:false});gg.rotateX(-Math.PI/2);
-   const gm=new THREE.Mesh(gg,[new THREE.MeshBasicMaterial({visible:false}),fl===0?M('#f2d7a8',{roughness:.4}):gl]);gm.position.set(L.x,.3+y,L.z);S.add(gm)}
+  const mat=M('#ffffff',{map:cornerFac,roughness:.8});const m=new THREE.Mesh(g,[roofM,mat]);m.position.set(L.x,.3,L.z);m.castShadow=m.receiveShadow=true;m.userData.lot=i;S.add(m);pick.push(m);cornerMesh[i]=mat;
   dm.position.set(0,-50,0);dm.scale.set(.001,.001,.001);dm.rotation.set(0,0,0);dm.updateMatrix();body.setMatrixAt(i,dm.matrix)});
  body.instanceMatrix.needsUpdate=true;}
 // ---- chi tiết khối: ban công, lan can, mái che tầng trệt, tum thang
