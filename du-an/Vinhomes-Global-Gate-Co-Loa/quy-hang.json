@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:16 03/12/2026",
+"updated": "16:21 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -438,6 +438,7 @@
 "dt": "155.6",
 "dtxd": "463.8",
 "tcbg": "HT tầng 1",
+"huong": "Nam",
 "gia": 28329059494,
 "bg": {
 "tttd": 28329059494,
@@ -453,7 +454,7 @@
 "dt": "155.8",
 "dtxd": "463.8",
 "tcbg": "HT tầng 1",
-"huong": "Tây Nam",
+"huong": "Nam",
 "gia": 28358374462,
 "bg": {
 "tttd": 28358374462,
