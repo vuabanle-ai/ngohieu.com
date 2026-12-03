@@ -183,8 +183,8 @@ function updateSat(now) {
   const live = [...SATT.values()].filter(T => T.st === 2);
   if (live.length > 260) live.sort((a, b) => a.used - b.used).slice(0, live.length - 260).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
 }
-$('bSat')?.addEventListener('click', () => { SAT_ON = !SAT_ON; $('bSat').setAttribute('aria-pressed', SAT_ON); $('bSat').classList.toggle('on', SAT_ON); satLast = 0; scene.background.set(SAT_ON ? 0x6f7a5e : 0xdfe7da); if (scene.fog) scene.fog.color.set(scene.background) });
-scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.background);
+$('bSat')?.addEventListener('click', () => { SAT_ON = !SAT_ON; $('bSat').setAttribute('aria-pressed', SAT_ON); $('bSat').classList.toggle('on', SAT_ON); satLast = 0; scene.background.set(SAT_ON ? 0x6f7a5e : 0xdfe7da); if (scene.fog) scene.fog.color.set(scene.background); land.visible = !SAT_ON });
+scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.background); land.visible = false;
 // ---------- xe chạy trên các tuyến đường ----------
 const CARS = [];
 const RD = (data.meta.roads || []).map(([x1, z1, x2, z2, w]) => { const ax = x1 - W / 2, az = z1 - H / 2, bx = x2 - W / 2, bz = z2 - H / 2, len = Math.hypot(bx - ax, bz - az); return { ax, az, ux: (bx - ax) / len, uz: (bz - az) / len, len, w } });
