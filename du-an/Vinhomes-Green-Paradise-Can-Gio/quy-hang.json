@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:36 03/12/2026",
+"updated": "09:41 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -641,6 +641,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -649,8 +650,14 @@
 "dtxd": "241.5",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13606012279,
+"gia": 13606000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 13606000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 13606012279,
@@ -937,8 +944,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 17400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX28-13": {
 "src": [
@@ -1051,8 +1065,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "ĐL",
+"dt": "312.6",
+"dtxd": "406.0",
+"tcbg": "Thô Có Thang",
+"gia": 103900000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX28A-04": {
 "src": [
@@ -1159,8 +1180,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14700000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-06": {
 "src": [
@@ -1168,8 +1196,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14700000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-07": {
 "src": [
@@ -1177,8 +1212,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô Có Thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-08": {
 "src": [
@@ -1195,8 +1237,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX29-10": {
 "src": [
@@ -1241,13 +1290,27 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH"
+"SVH",
+"Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"gia": 14200000000
+"gia": 14500000000,
+"quy": "Độc quyền Tân Thời Đại",
+"offers": [
+{
+"src": "Newgen",
+"gia": 14200000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 14500000000,
+"tcbg": "Thô có thang"
+}
+]
 },
 "SX29-16": {
 "src": [
@@ -1458,6 +1521,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -1466,8 +1530,14 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13988685987,
+"gia": 13988000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 13988000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 13988685987,
@@ -1886,6 +1956,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -1894,8 +1965,14 @@
 "dtxd": "242.1",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 14503766599,
+"gia": 14503000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 14503000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 14503766599,
@@ -1969,8 +2046,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "244.4",
+"tcbg": "Thô có thang",
+"gia": 14600000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-06": {
 "src": [
@@ -2047,8 +2131,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "244.4",
+"tcbg": "Thô có thang",
+"gia": 14300000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-14": {
 "src": [
@@ -2200,8 +2291,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang",
+"gia": 15900000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX30-32": {
 "src": [
@@ -2789,6 +2887,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -2797,8 +2896,14 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 13802114126,
+"gia": 13802000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 13802000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 13802114126,
@@ -3258,6 +3363,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -3266,8 +3372,14 @@
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13659911669,
+"gia": 13659000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 13659000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 13659911669,
@@ -3597,6 +3709,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -3605,8 +3718,14 @@
 "dtxd": "245.1",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 16510186660,
+"gia": 16510000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 16510000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 16510186660,
@@ -3677,6 +3796,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -3685,8 +3805,14 @@
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 14020640385,
+"gia": 14020000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 14020000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 14020640385,
@@ -3741,6 +3867,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -3749,8 +3876,14 @@
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 14326445442,
+"gia": 14326000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 14326000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 14326445442,
@@ -3839,8 +3972,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "136.8",
+"dtxd": "468.2",
+"tcbg": "Thô có thang",
+"gia": 29800000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-04": {
 "src": [
@@ -3929,8 +4069,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô Có Thang",
+"gia": 16400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-24": {
 "src": [
@@ -3938,8 +4085,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô Có Thang",
+"gia": 16400000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "SX6-26": {
 "src": [
@@ -5891,7 +6045,17 @@
 "SVH",
 "Tân Thời Đại"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "353.3",
+"tcbg": "Hoàn thiện Tầng 1 CKTT",
+"gia": 25536000000,
+"bg": {
+"tttd": 24904000000,
+"tts": 24065000000,
+"vay": 26893000000
+},
+"quy": "Độc quyền Tân Thời Đại"
 },
 "TL-1278": {
 "src": [
@@ -9631,8 +9795,14 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19805505497,
+"gia": 19805000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 19805000000,
+"tcbg": "Thô không thang"
+},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -10389,6 +10559,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -10397,8 +10568,14 @@
 "dtxd": "337.6",
 "tcbg": "Thô có thang",
 "huong": "ĐB_TN",
-"gia": 17462284034,
+"gia": 17462000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 17462000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 17462284034,
@@ -11127,8 +11304,14 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19805505497,
+"gia": 19805000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 19805000000,
+"tcbg": "Thô không thang"
+},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -11174,8 +11357,14 @@
 "dtxd": "333.4",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19790210299,
+"gia": 19790000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 19790000000,
+"tcbg": "Thô không thang"
+},
 {
 "src": "QLG",
 "gia": 19790210299,
@@ -13660,8 +13849,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "SL",
+"dt": "228.9",
+"dtxd": "385.0",
+"tcbg": "Thô Có Thang",
+"gia": 27641000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "VT41-45": {
 "src": [
@@ -17557,6 +17753,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -17565,8 +17762,14 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13988685987,
+"gia": 13988000000,
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 13988000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 13988685987,
