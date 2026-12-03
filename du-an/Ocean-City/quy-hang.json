@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:40 03/12/2026",
+"updated": "15:25 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -7919,6 +7919,20 @@
 "bg": {
 "tts": 20363116815,
 "vay": 20690224012
+}
+},
+"VX4-51": {
+"src": [
+"Home Plus"
+],
+"loai": "Liền kề",
+"dt": "126.0",
+"dtxd": "339.1",
+"huong": "Tây Bắc",
+"gia": 21881309894,
+"bg": {
+"tts": 18199000000,
+"vay": 20375000000
 }
 },
 "VX4-56": {
