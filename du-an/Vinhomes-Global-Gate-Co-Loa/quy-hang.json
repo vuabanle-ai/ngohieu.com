@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:11 02/12/2026",
+"updated": "15:41 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -8,7 +8,6 @@
 "Hoàng Gia",
 "MICC",
 "Mai Việt",
-"Mayhomes",
 "QL",
 "Tân Long",
 "VHS",
@@ -234,15 +233,11 @@
 },
 "HG-20": {
 "src": [
-"HD Homes",
-"Mayhomes"
+"HD Homes"
 ],
-"loai": "Liền kề",
-"dt": "131,5",
 "dtxd": "498,3",
 "tcbg": "Thô",
-"huong": "TB-ĐB",
-"gia": 41852016917
+"huong": "TB-ĐB"
 },
 "NN6.SP-03": {
 "src": [
@@ -368,15 +363,11 @@
 },
 "TN-32": {
 "src": [
-"HD Homes",
-"Mayhomes"
+"HD Homes"
 ],
-"loai": "Liền kề",
-"dt": "173,1",
 "dtxd": "614,1",
 "tcbg": "Thô",
-"huong": "TB-TN",
-"gia": 54361544932
+"huong": "TB-TN"
 },
 "TN1.SP-16": {
 "src": [
@@ -503,11 +494,8 @@
 },
 "TP4-01": {
 "src": [
-"HD Homes",
-"Mayhomes"
+"HD Homes"
 ],
-"loai": "Liền kề",
-"dt": "290.0",
 "dtxd": "775,8",
 "tcbg": "Thô",
 "huong": "ĐB-ĐN"
@@ -654,32 +642,19 @@
 },
 "TV1.SP-12": {
 "src": [
-"HP Land",
-"Mayhomes"
+"HP Land"
 ],
 "loai": "TMDV",
 "dt": "95.0",
-"dtxd": "75.0",
+"dtxd": "376.9",
 "tcbg": "Thô hoàn thiện cơ bản tầng 1",
-"huong": "DN",
+"huong": "Đông Nam",
 "gia": 16051621295,
 "bg": {
-"tts": 15788300528,
+"tttd": 16051621295,
+"tts": 14845578630,
 "vay": 16614441205
-},
-"quy": "Độc quyền Mayhomes",
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 16051621295,
-"tcbg": "Thô hoàn thiện cơ bản tầng 1"
-},
-{
-"src": "HP Land",
-"gia": 16051621295,
-"tcbg": "Thô hoàn thiện cơ bản tầng 1"
 }
-]
 },
 "TV1.SP-13": {
 "src": [
@@ -1574,26 +1549,12 @@
 },
 "TV3C.SP-04": {
 "src": [
-"Mai Việt",
-"Mayhomes"
+"Mai Việt"
 ],
-"dt": "90.0",
-"dtxd": "61.5",
+"dtxd": "302.7",
 "tcbg": "HT tầng 1",
-"gia": 15349829880,
-"quy": "Độc quyền Mai Việt, Mayhomes",
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 15349829880,
-"tcbg": "HT tầng 1"
-},
-{
-"src": "Mai Việt",
 "gia": 23668664064,
-"tcbg": "HT tầng 1"
-}
-],
+"quy": "Độc quyền Mai Việt",
 "why": "bảng hàng ghi Check admin"
 },
 "TV3C.SP-09": {
