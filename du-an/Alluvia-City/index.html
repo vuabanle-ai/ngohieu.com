@@ -159,6 +159,33 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .pt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.pt td{padding:4px 2px;border-bottom:1px solid var(--line);vertical-align:top}.pt td:last-child{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}.pt td:nth-child(2){color:var(--mut);font-size:12px}.pt tr.tt td{font-weight:800;color:#c8102e;font-size:14px}.ptn{font-size:11.5px;color:var(--mut);margin:6px 0 0}
 #cc{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#ccImg{display:block;width:100%;border-radius:10px;border:1px solid var(--line);cursor:pointer;margin-top:8px}#ccLinks a{font-size:13px;font-weight:700;color:var(--mr);margin-left:8px}
 .nopos{font-size:12px;color:var(--mut);margin:6px 0 0}
+
+/* thẻ kính mờ tâm từng khu (kiểu G-Hub) */
+.lb.zone.ctr{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);color:#26282b;padding:9px 16px 10px!important;border-radius:14px;border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 26px rgba(40,30,20,.22);display:flex;flex-direction:column;gap:1px;min-width:150px;margin-top:-46px;font-size:16px;line-height:1.25;text-align:left}
+.lb.zone.ctr::before{display:none}
+.lb.zone.ctr::after{content:'';position:absolute;left:50%;bottom:-22px;width:2px;height:20px;margin-left:-1px;background:linear-gradient(rgba(255,255,255,.9),#ff6a00);opacity:1;padding:0;border-radius:0;font-size:0}
+.lb.zone.ctr i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e8621a;display:flex;align-items:center;gap:6px}
+.lb.zone.ctr i::before{content:'';width:8px;height:8px;border-radius:50%;background:#ff6a00;box-shadow:0 0 0 0 rgba(255,106,0,.6);animation:ctro 1.6s infinite}
+.lb.zone.ctr.tv i{color:#6b7077}.lb.zone.ctr.tv i::before{background:#9aa0a6;animation:none}
+.lb.zone.ctr.alm i{color:#1f5f9e}.lb.zone.ctr.alm i::before{background:#1f5f9e}
+.lb.zone.ctr b{font-weight:800;font-size:16px;color:#1c1d21}
+.lb.zone.ctr span{font-size:12px;font-weight:500;color:#6b7077}.lb.zone.ctr u{text-decoration:none;color:#e8621a;font-weight:700}
+.lb.zone.ctr:hover{background:rgba(255,255,255,.9);transform-origin:center}
+@keyframes ctro{0%{box-shadow:0 0 0 0 rgba(255,106,0,.6)}100%{box-shadow:0 0 0 8px rgba(255,106,0,0)}}
+/* tiện ích đánh số */
+.lb.ti{display:flex;align-items:center;gap:6px;pointer-events:auto;cursor:default}
+.lb.ti b{width:26px;height:26px;border-radius:50%;background:#e8621a;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);flex:none}
+.lb.ti span{font-size:12px;font-weight:700;color:#26282b;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:2px 8px;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
+/* khu đang chọn */
+#fz{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:8;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(40,30,20,.2);display:flex;align-items:center;gap:14px;font:500 13px/1.3 "Be Vietnam Pro",Arial,sans-serif;color:#26282b}
+#fz[hidden]{display:none}#fz>i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e8621a;writing-mode:horizontal-tb}
+#fzT{display:flex;flex-direction:column}#fzT b{font-size:15px}#fzT span{color:#6b7077;font-size:12px}#fzT em{font-style:normal;color:#1d9a58;font-weight:700}
+#fzX{border:0;background:#fff3ea;color:#c4501a;font:700 12px "Be Vietnam Pro",Arial,sans-serif;padding:8px 12px;border-radius:10px;cursor:pointer}
+@media(max-width:700px){#fz{top:auto;bottom:150px}#fz>i{display:none}}
+/* nút liên hệ trên thẻ căn */
+.lh{display:flex;gap:8px;margin:10px 0 4px}.lh a{flex:1;text-align:center;padding:9px 6px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none}
+.lh a.g{background:#e31b23;color:#fff}.lh a.z{background:#0068ff;color:#fff}
+#mn{margin-top:8px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -227,14 +254,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <div class="in">
   <span class="tag" id="cTag"></span>
   <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <p id="cText"></p>
+  <div class="lh"><a class="g" href="tel:0914669669">📞 Gọi 0914.669.669</a><a class="z" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo hỏi căn</a></div>
   <section id="mn" hidden><div class="ptgh"><b id="mnT">Kiến trúc mặt tiền</b></div>
    <a id="mnA" target="_blank" rel="noopener"><img id="mnImg" alt="" loading="lazy"></a>
    <a id="mnB" target="_blank" rel="noopener"><img id="mnMd" class="md" alt="Mặt đứng mẫu nhà" loading="lazy"></a>
    <p id="mnNote" class="mnn"></p></section>
+  <dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
   <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
    <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
    <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
@@ -243,7 +272,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 
 <div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=10"></script>
+<script type="module" src="sa-ban.js?v=11"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang.json" data-ten="Alluvia City"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
