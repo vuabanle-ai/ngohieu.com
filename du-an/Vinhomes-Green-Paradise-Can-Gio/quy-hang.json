@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:41 03/12/2026",
+"updated": "11:31 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -829,7 +829,8 @@
 "loai": "Thô có thang",
 "dt": "75.0",
 "dtxd": "249.2",
-"tcbg": "LK"
+"tcbg": "LK",
+"gia": 13314402816
 },
 "SX2-23": {
 "src": [
@@ -1766,7 +1767,8 @@
 "loai": "Thô có thang",
 "dt": "75.0",
 "dtxd": "242.4",
-"tcbg": "LK"
+"tcbg": "LK",
+"gia": 13242398468
 },
 "SX3-16": {
 "src": [
@@ -1945,7 +1947,8 @@
 "loai": "Thô có thang",
 "dt": "75.0",
 "dtxd": "240.7",
-"tcbg": "LK"
+"tcbg": "LK",
+"gia": 14223616270
 },
 "SX3-35": {
 "src": [
@@ -3660,7 +3663,8 @@
 "loai": "Thô có thang",
 "dt": "75.0",
 "dtxd": "250.7",
-"tcbg": "LK"
+"tcbg": "LK",
+"gia": 13237000160
 },
 "SX5-25": {
 "src": [
@@ -5643,7 +5647,8 @@
 "loai": "Hoàn thiện Tầng 1",
 "dt": "100.0",
 "dtxd": "353.3",
-"tcbg": "14/09/2026"
+"tcbg": "LK",
+"gia": 25094659314
 },
 "TL-1192": {
 "src": [
@@ -7088,10 +7093,11 @@
 "SVH",
 "Tân Thời Đại"
 ],
-"loai": "LK",
+"loai": "Thô không thang",
 "dt": "75.0",
 "dtxd": "233.0",
-"tcbg": "Thô (không thang)"
+"tcbg": "LK",
+"gia": 15209092076
 },
 "TL-917": {
 "src": [
@@ -10623,7 +10629,8 @@
 "loai": "Thô có thang",
 "dt": "100.0",
 "dtxd": "335.0",
-"tcbg": "LK"
+"tcbg": "LK",
+"gia": 17223546002
 },
 "VT-218": {
 "src": [
@@ -12957,7 +12964,8 @@
 "loai": "Thô có thang",
 "dt": "348.2",
 "dtxd": "509.1",
-"tcbg": "ĐL"
+"tcbg": "ĐL",
+"gia": 42547957483
 },
 "VT41-03": {
 "src": [
@@ -13085,7 +13093,8 @@
 "loai": "Thô có thang",
 "dt": "225.0",
 "dtxd": "376.1",
-"tcbg": "SL"
+"tcbg": "SL",
+"gia": 27065757478
 },
 "VT41-106": {
 "src": [
