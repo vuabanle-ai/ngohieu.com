@@ -192,6 +192,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </nav>
  <div class="tools">
   <button id="bInfo">Thông tin</button>
+  <button id="bSat" class="on" aria-pressed="true">Vệ tinh</button>
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
@@ -243,10 +244,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 
 <div class="legend" id="legend"><div class="lgt">Trạng thái căn</div><div class="modes" id="lgModes" style="display:none"></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn để xem thông số & bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=13"></script>
+<script type="module" src="sa-ban.js?v=20"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="../Ocean-City/quy-hang.json" data-ma="^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)" data-ten="Ocean Park 3"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="../Ocean-City/bien-dong.json" data-ma="^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
+<div style="position:fixed;right:6px;bottom:4px;font:10px system-ui;color:#fff;text-shadow:0 0 2px #000;opacity:.8;pointer-events:none;z-index:5">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics</div>
 </body>
 </html>

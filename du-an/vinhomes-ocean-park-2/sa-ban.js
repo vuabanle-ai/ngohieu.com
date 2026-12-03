@@ -32,11 +32,11 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=10`).then(r => r.json()),
+  fetch(`/du-an/Ocean-City/lots-ocean-city.json?v=1`).then(r => r.json()),
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
-let TS = {}; fetch('thong-so.json?v=2').then(r => r.ok ? r.json() : null).then(j => { if (j) TS = j.d }).catch(() => {});
+let TS = {}; for (const u of ['/du-an/vinhomes-ocean-park-2/thong-so.json?v=3', '/du-an/vinhomes-ocean-park-3/thong-so.json?v=3']) fetch(u).then(r => r.ok ? r.json() : null).then(j => { if (j) Object.assign(TS, j.d) }).catch(() => {});
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
 
 // ---------- scene ----------
@@ -79,7 +79,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=9`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.dir || ''}${g.img}${small ? '-nho' : ''}.webp?v=10`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -101,14 +101,14 @@ for (const [gi, g] of data.meta.grounds.entries()) {
     const u0 = q * T.ts / T.w, v0 = r * T.ts / T.h, u1 = Math.min(1, (q + 1) * T.ts / T.w), v1 = Math.min(1, (r + 1) * T.ts / T.h);
     const cs = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)];
     const xs = cs.map(p => p[0]), zs = cs.map(p => p[1]);
-    TILES.push({ url: `tiles/${g.img}/${r}_${q}.webp`, cs, gi, basePpm, bb: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)], m: null, st: 0, used: 0 });
+    TILES.push({ url: `${g.dir || ''}tiles/${g.img}/${r}_${q}.webp`, cs, gi, basePpm, bb: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)], m: null, st: 0, used: 0 });
   }
 }
 let tLoading = 0, tLast = 0, tUse = 0;
 const tLoader = new THREE.TextureLoader();
 function loadTile(t) {
   t.st = 1; tLoading++;
-  tLoader.load(t.url + '?v=6', tex => {
+  tLoader.load(t.url + '?v=7', tex => {
     tLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));
@@ -136,10 +136,10 @@ function updateTiles(now) {
 
 
 // ---------- ảnh vệ tinh (Esri World Imagery) ghép dưới mặt bằng ----------
-const GEO = {"k0": [0.95785336, 0.02833655], "k1": [84.78521, 3.53284], "k": [0.23295047, -0.00912822], "t": [720.38251, 435.00738], "X0": 26026, "Y0": 14431};
-const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d] };
-const sat2w = (px, py) => { const q = cdiv([px - GEO.k1[0], py - GEO.k1[1]], GEO.k0), w = cdiv([q[0] - GEO.t[0], q[1] - GEO.t[1]], GEO.k); return [w[0] - W / 2, w[1] - H / 2] };
-const w2sat = (x, z) => { const a = cmul(GEO.k, [x + W / 2, z + H / 2]); return cmul(GEO.k0, [a[0] + GEO.t[0], a[1] + GEO.t[1]]).map((v, i) => v + GEO.k1[i]) };
+const GEO = {"A": [[0.224147382, 0], [0, 0.224147382]], "b": [699.4159, 510.7424], "X0": 26026, "Y0": 14428};
+const GI = (() => { const [[a, b], [c, d]] = GEO.A, det = a * d - b * c; return [[d / det, -b / det], [-c / det, a / det]] })();
+const sat2w = (px, py) => { const u = px - GEO.b[0], v = py - GEO.b[1]; return [GI[0][0] * u + GI[0][1] * v - W / 2, GI[1][0] * u + GI[1][1] * v - H / 2] };
+const w2sat = (x, z) => { x += W / 2; z += H / 2; return [GEO.A[0][0] * x + GEO.A[0][1] * z + GEO.b[0], GEO.A[1][0] * x + GEO.A[1][1] * z + GEO.b[1]] };
 let SAT_ON = true; const SATT = new Map(), satL = new THREE.TextureLoader(); satL.setCrossOrigin('anonymous'); let satLoading = 0, satLast = 0, satUse = 0;
 function satTile(z, x, y) {
   const key = z + '/' + x + '/' + y; let T = SATT.get(key); if (T) return T;
@@ -189,7 +189,7 @@ scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.backgro
 const CARS = [];
 const RD = (data.meta.roads || []).map(([x1, z1, x2, z2, w]) => { const ax = x1 - W / 2, az = z1 - H / 2, bx = x2 - W / 2, bz = z2 - H / 2, len = Math.hypot(bx - ax, bz - az); return { ax, az, ux: (bx - ax) / len, uz: (bz - az) / len, len, w } });
 let carMesh = null;
-if (RD.length) {
+if (false && RD.length) { // đã tắt xe chạy theo yêu cầu
   const cn = document.createElement('canvas'); cn.width = 128; cn.height = 64; const g = cn.getContext('2d');
   g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.roundRect(6, 8, 118, 52, 16); g.fill();
   g.fillStyle = '#fff'; g.beginPath(); g.roundRect(4, 4, 118, 52, 16); g.fill();
@@ -436,7 +436,7 @@ const zoneView = z => boxView(lots.filter(l => (Array.isArray(z) ? z : [z]).incl
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const ZORD2 = ['CX', 'HA', 'ĐD', 'SB', 'KĐ', 'SH', 'NT', 'CL'], ZORD3 = ['TĐ', 'VT', 'ĐN', 'BM', 'VTĐ', 'AD', 'VX', 'PB', 'HĐ'];
 const VIEWS = {
-  'toan-canh': () => boxView(lots, 1, 0),
+  'toan-canh': () => zoneView(ZORD2), 'ca-hai': () => boxView(lots, 1, 0),
   ocp2: () => zoneView(ZORD2), ocp3: () => zoneView(ZORD3)
 };
 for (const z of [...ZORD2, ...ZORD3]) VIEWS['z-' + z] = () => zoneView(z);
@@ -444,8 +444,8 @@ for (const z of [...ZORD2, ...ZORD3]) VIEWS['z-' + z] = () => zoneView(z);
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const have = new Set(lots.map(l => l.zone)), RZ = data.meta.rzones || [];
   RZ.forEach(([n, x, z, w, h], i) => { VIEWS['r-' + i] = () => { if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360); flyTo(X(x), Z(z), Math.max(h * 1.15, w * 1.15 / camera.aspect) / (2 * t) / KF()) } else flyTo(X(x), Z(z), Math.hypot(w, h) * 1.1, .85) } });
-  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><a class="chipLink" href="/du-an/vinhomes-ocean-park-3/">Sang Ocean Park 3 ›</a>`
-    + [...ZORD2, ...ZORD3].filter(z => have.has(z)).map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
+  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="ca-hai">Cả Ocean City</button><a class="chipLink" href="/du-an/vinhomes-ocean-park-3/">Sang Ocean Park 3 ›</a>`
+    + [...ZORD2].filter(z => have.has(z)).map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
     + RZ.map(([n], i) => `<button data-v="r-${i}" title="Ảnh mặt bằng, chưa bấm chọn từng căn">${n}<small>ảnh</small></button>`).join('')
     + `<select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option>${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
