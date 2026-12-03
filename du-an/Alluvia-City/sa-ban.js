@@ -74,7 +74,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xf4f0e8 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -2; land.scale.set(4, 4, 1); scene.add(land);   // nền dưới cùng, ảnh vệ tinh phủ lên trên
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=4`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=5`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -571,8 +571,8 @@ function groundText(txt, A, B, h, road) {
 const _cr = new THREE.Vector3();
 function orientRoadTags() { _cr.setFromMatrixColumn(camera.matrixWorld, 0);   // chữ trên đường luôn xuôi chiều đọc khi xoay sa bàn
   for (const t of roadTags) { const f = t.dx * _cr.x + t.dz * _cr.z < 0; if (f !== t.flip) { t.flip = f; t.m.rotation.y = t.ang + (f ? Math.PI : 0) } } }
-for (const [t, a, b, h] of [['Đường Bích Châu 24m', [300, 847], [544, 656], 14], ['Đường Bích Châu 24m', [800, 393], [1085, 268], 14], ['Đường Phù Sa 36m', [618, 662], [696, 896], 17],
-  ['Đường Vành đai 3.5', [130, 962], [560, 966], 22], ['Đường Vành đai 3.5', [880, 972], [1310, 978], 22], ['Đường Di Sản', [1121, 590], [1121, 365], 7]]) groundText(t, a, b, h, true);
+for (const [t, a, b, h] of [['Đường Bích Châu 24m', [318, 836], [492, 689], 9], ['Đường Bích Châu 24m', [830, 396], [1025, 268], 10], ['Đường Phù Sa 36m', [632, 700], [692, 858], 13],
+  ['Đường Vành đai 3.5', [130, 962], [560, 966], 22], ['Đường Vành đai 3.5', [880, 972], [1310, 978], 22]]) groundText(t, a, b, h, true);
 for (const [t, a, b, h] of [['Hồ Hoa Tiên', [512, 727], [635, 727], 15]]) groundText(t, a, b, h, false);
 
 // tiện ích đánh số theo mặt bằng CĐT
