@@ -199,6 +199,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </nav>
  <div class="tools">
   <button id="bInfo">Thông tin</button>
+  <button id="bSat" class="on" aria-pressed="true">Vệ tinh</button>
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
@@ -257,10 +258,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
 
 
-<script type="module" src="sa-ban.js?v=2"></script>
+<script type="module" src="sa-ban.js?v=3"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Vin Cổ Loa"></script>
 
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
+<div style="position:fixed;right:6px;bottom:4px;font:10px system-ui;color:#fff;text-shadow:0 0 2px #000;opacity:.8;pointer-events:none;z-index:5">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics</div>
 </body>
 </html>
