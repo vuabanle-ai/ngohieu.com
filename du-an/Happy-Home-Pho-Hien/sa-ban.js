@@ -318,11 +318,11 @@ const badges=[];
 const chkStick=new THREE.MeshBasicMaterial({color:'#f2b705'});
 {const stickM=new THREE.MeshBasicMaterial({color:'#d7261e'});
  const addBadge=(L,i)=>{const pp=PRICE[L.code];if(!pp)return;if(!pp.tdc&&pp.tot&&pp.dt){try{pp.tdc=ptgPlan(pp,'tdc').TOT/1e6;pp.tts=pp.tts||ptgPlan(pp,'tts').TOT/1e6;pp.v18=pp.v18||ptgPlan(pp,'v18').TOT/1e6}catch(e){}}
-  const isT0=!!pp.tdc,t0=((isT0?pp.tdc*1e6:pp.tot)/1e9).toFixed(2).replace('.',','),FT='800 120px "Be Vietnam Pro",Arial,sans-serif';
-  const cn=document.createElement('canvas'),g=cn.getContext('2d');g.font=FT;const CW=Math.ceil(g.measureText(t0).width)+40,CH=130;cn.width=CW;cn.height=CH;   // khung ôm sát số
+  const isT0=!!pp.tdc,t0=((isT0?pp.tdc*1e6:pp.tot)/1e9).toFixed(2).replace('.',','),FT='800 92px "Be Vietnam Pro",Arial,sans-serif';
+  const cn=document.createElement('canvas'),g=cn.getContext('2d');g.font=FT;const CW=Math.ceil(g.measureText(t0).width)+64,CH=130;cn.width=CW;cn.height=CH;   // khung ôm sát số
   const draw=(chk)=>{g.clearRect(0,0,CW,CH);const isT=!!pp.tdc;
   g.fillStyle=chk?'#fff6cc':'#ffffff';g.strokeStyle=chk?'#f2b705':isT?'#d7261e':'#8a8580';g.lineWidth=12;g.beginPath();g.roundRect(6,6,CW-12,CH-12,(CH-12)/2);g.fill();g.stroke();
-  g.font=FT;g.fillStyle=isT?'#c8102e':'#55504b';g.textAlign='center';g.textBaseline='middle';g.fillText(t0,CW/2,CH/2+5)};
+  g.font=FT;g.fillStyle=isT?'#c8102e':'#55504b';g.textAlign='center';g.textBaseline='middle';g.fillText(t0,CW/2,CH/2+4)};
   draw(false);const tex=new THREE.CanvasTexture(cn);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
   const BH=3.1;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false}));sp.scale.set(BH*CW/CH,BH,1);sp.position.set(L.x,L.h+7.3,L.z);sp.renderOrder=5;sp.userData.lot=i;S.add(sp);
   const st=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,5.4,6),pp.tdc?stickM:new THREE.MeshBasicMaterial({color:'#8a8580'}));st.position.set(L.x,L.h+3,L.z);S.add(st);sp.userData.st=st;sp.userData.setChk=c=>{draw(c);tex.needsUpdate=true;st.material=c?chkStick:(pp.tdc?stickM:st.material)};
