@@ -32,7 +32,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`/du-an/Ocean-City/lots-ocean-city.json?v=1`).then(r => r.json()),
+  fetch(`/du-an/Ocean-City/lots-ocean-city.json?v=2`).then(r => r.json()),
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -135,7 +135,7 @@ function updateTiles(now) {
 }
 
 // ---------- ảnh vệ tinh (Esri World Imagery) ghép dưới mặt bằng ----------
-const GEO = {"A": [[0.224147382, 0], [0, 0.224147382]], "b": [699.4159, 510.7424], "X0": 26026, "Y0": 14428};
+const GEO = {"A": [[0.224147382, 0], [0, 0.224147382]], "b": [699.4158, 510.7424], "X0": 26026, "Y0": 14428};
 const GI = (() => { const [[a, b], [c, d]] = GEO.A, det = a * d - b * c; return [[d / det, -b / det], [-c / det, a / det]] })();
 const sat2w = (px, py) => { const u = px - GEO.b[0], v = py - GEO.b[1]; return [GI[0][0] * u + GI[0][1] * v - W / 2, GI[1][0] * u + GI[1][1] * v - H / 2] };
 const w2sat = (x, z) => { x += W / 2; z += H / 2; return [GEO.A[0][0] * x + GEO.A[0][1] * z + GEO.b[0], GEO.A[1][0] * x + GEO.A[1][1] * z + GEO.b[1]] };
