@@ -134,6 +134,57 @@ function updateTiles(now) {
   if (live.length > MAX) live.sort((a, b) => a.used - b.used).slice(0, live.length - MAX).forEach(t => { if (t.m.visible) return; scene.remove(t.m); t.m.geometry.dispose(); t.m.material.map.dispose(); t.m.material.dispose(); t.m = null; t.st = 0 });
 }
 
+
+// ---------- ảnh vệ tinh (Esri World Imagery) ghép dưới mặt bằng ----------
+const GEO = {"k0": [0.95785336, 0.02833655], "k1": [84.78521, 3.53284], "k": [0.23295047, -0.00912822], "t": [720.38251, 435.00738], "X0": 26026, "Y0": 14431};
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d] };
+const sat2w = (px, py) => { const q = cdiv([px - GEO.k1[0], py - GEO.k1[1]], GEO.k0), w = cdiv([q[0] - GEO.t[0], q[1] - GEO.t[1]], GEO.k); return [w[0] - W / 2, w[1] - H / 2] };
+const w2sat = (x, z) => { const a = cmul(GEO.k, [x + W / 2, z + H / 2]); return cmul(GEO.k0, [a[0] + GEO.t[0], a[1] + GEO.t[1]]).map((v, i) => v + GEO.k1[i]) };
+let SAT_ON = true; const SATT = new Map(), satL = new THREE.TextureLoader(); satL.setCrossOrigin('anonymous'); let satLoading = 0, satLast = 0, satUse = 0;
+function satTile(z, x, y) {
+  const key = z + '/' + x + '/' + y; let T = SATT.get(key); if (T) return T;
+  const f = 2 ** (15 - z), P = (i, j) => sat2w((x + i) * 256 * f - GEO.X0 * 256, (y + j) * 256 * f - GEO.Y0 * 256);
+  T = { key, z, cs: [P(0, 0), P(1, 0), P(1, 1), P(0, 1)], m: null, st: 0, used: 0 }; SATT.set(key, T); return T;
+}
+function loadSat(T) {
+  T.st = 1; satLoading++;
+  const [z, x, y] = T.key.split('/');
+  satL.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, tex => {
+    satLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(T.cs.flatMap(([a, b]) => [a, 0, b]), 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
+    T.m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, depthWrite: false }));
+    T.m.position.y = -3 + T.z * .05; T.m.renderOrder = -20 + T.z * .1; T.m.visible = SAT_ON; scene.add(T.m); T.st = 2;
+  }, undefined, () => { satLoading--; T.st = 3 });
+}
+function tilesIn(z, x0, z0, x1, z1) {
+  const c = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([a, b]) => w2sat(a, b)), f = 256 * 2 ** (15 - z);
+  const xs = c.map(p => (p[0] + GEO.X0 * 256) / f), ys = c.map(p => (p[1] + GEO.Y0 * 256) / f), out = [];
+  for (let x = Math.floor(Math.min(...xs)); x <= Math.floor(Math.max(...xs)); x++) for (let y = Math.floor(Math.min(...ys)); y <= Math.floor(Math.max(...ys)); y++) out.push(satTile(z, x, y));
+  return out;
+}
+function updateSat(now) {
+  if (now - satLast < 250) return; satLast = now;
+  for (const T of SATT.values()) if (T.m) T.m.visible = false;
+  if (!SAT_ON) return;
+  const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360) * (FLAT ? 1 : 2.5), hw = hh * camera.aspect;
+  const spm = canvas.clientHeight * renderer.getPixelRatio() / (2 * hh), tx = controls.target.x, tz = controls.target.z;
+  const zt = Math.max(13, Math.min(18, Math.round(Math.log2(146000 * spm / 1.4))));
+  const want = [];
+  // nền thô luôn có (z13-14) + mức chi tiết theo độ phóng
+  for (const z of [...new Set([13, 14, Math.min(zt, 15), zt])]) {
+    const m = z < zt ? 2.2 : 1.25, L = tilesIn(z, tx - hw * m - 3000 * (z <= 14), tz - hh * m - 3000 * (z <= 14), tx + hw * m + 3000 * (z <= 14), tz + hh * m + 3000 * (z <= 14));
+    if (L.length > 90) continue;
+    for (const T of L) { T.used = ++satUse; if (T.m) T.m.visible = true; else if (!T.st) want.push(T) }
+  }
+  want.sort((a, b) => b.z - a.z);
+  for (const T of want) { if (satLoading >= 8) break; loadSat(T) }
+  const live = [...SATT.values()].filter(T => T.st === 2);
+  if (live.length > 260) live.sort((a, b) => a.used - b.used).slice(0, live.length - 260).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
+}
+$('bSat')?.addEventListener('click', () => { SAT_ON = !SAT_ON; $('bSat').setAttribute('aria-pressed', SAT_ON); $('bSat').classList.toggle('on', SAT_ON); satLast = 0; scene.background.set(SAT_ON ? 0x6f7a5e : 0xdfe7da); if (scene.fog) scene.fog.color.set(scene.background) });
+scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.background);
 // ---------- xe chạy trên các tuyến đường ----------
 const CARS = [];
 const RD = (data.meta.roads || []).map(([x1, z1, x2, z2, w]) => { const ax = x1 - W / 2, az = z1 - H / 2, bx = x2 - W / 2, bz = z2 - H / 2, len = Math.hypot(bx - ax, bz - az); return { ax, az, ux: (bx - ax) / len, uz: (bz - az) / len, len, w } });
@@ -575,7 +626,7 @@ renderer.setAnimationLoop(t => {
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
   controls.update();
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); }
-  updateTiles(t); updateCars(t); placeBadges(); renderer.render(scene, camera); placeLabels();
+  updateTiles(t); updateSat(t); updateCars(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
