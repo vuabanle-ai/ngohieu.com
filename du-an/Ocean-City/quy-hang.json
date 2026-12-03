@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:40 03/12/2026",
+"updated": "13:35 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -990,6 +990,22 @@
 "tts": 14657834002,
 "vay": 16723259005
 }
+},
+"KĐ5-83": {
+"src": [
+"SSM"
+],
+"loai": "SH",
+"dt": "84",
+"dtxd": "316.6",
+"tcbg": "Hoàn Thiện",
+"gia": 19320354179,
+"bg": {
+"tttd": 19223437130,
+"tts": 17776950100,
+"vay": 19898464400
+},
+"quy": "Độc quyền SSM"
 },
 "KĐ6-103": {
 "src": [
