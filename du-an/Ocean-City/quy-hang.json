@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:25 03/12/2026",
+"updated": "15:31 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -7931,6 +7931,7 @@
 "huong": "Tây Bắc",
 "gia": 21881309894,
 "bg": {
+"tttd": 19683000000,
 "tts": 18199000000,
 "vay": 20375000000
 }
