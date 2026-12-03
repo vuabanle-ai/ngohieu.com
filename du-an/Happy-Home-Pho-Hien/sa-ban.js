@@ -324,8 +324,8 @@ const chkStick=new THREE.MeshBasicMaterial({color:'#f2b705'});
   let px=118;g.font=`800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;while(g.measureText(t).width>420&&px>60){px-=4;g.font=`800 ${px}px "Be Vietnam Pro",Arial,sans-serif`}
   g.fillStyle=isT?'#c8102e':'#55504b';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,104)};
   draw(false);const tex=new THREE.CanvasTexture(cn);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false}));sp.scale.set(15,5.9,1);sp.position.set(L.x,L.h+10.5,L.z);sp.renderOrder=5;sp.userData.lot=i;S.add(sp);
-  const st=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,7.4,6),pp.tdc?stickM:new THREE.MeshBasicMaterial({color:'#8a8580'}));st.position.set(L.x,L.h+4,L.z);S.add(st);sp.userData.st=st;sp.userData.setChk=c=>{draw(c);tex.needsUpdate=true;st.material=c?chkStick:(pp.tdc?stickM:st.material)};
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false}));sp.scale.set(11.5,4.5,1);sp.position.set(L.x,L.h+7.9,L.z);sp.renderOrder=5;sp.userData.lot=i;S.add(sp);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,5.4,6),pp.tdc?stickM:new THREE.MeshBasicMaterial({color:'#8a8580'}));st.position.set(L.x,L.h+3,L.z);S.add(st);sp.userData.st=st;sp.userData.setChk=c=>{draw(c);tex.needsUpdate=true;st.material=c?chkStick:(pp.tdc?stickM:st.material)};
   badges.push(sp);pick.push(sp)};
  lots.forEach((L,i)=>addBadge(L,i));window.__addBadge=addBadge;}
 
