@@ -74,7 +74,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xf4f0e8 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -2; land.scale.set(4, 4, 1); scene.add(land);   // nền dưới cùng, ảnh vệ tinh phủ lên trên
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=3`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=4`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -555,23 +555,24 @@ function setFocus(z) {
 
 // chữ vẽ nằm trên mặt đất: tên đường (dải màu đường) và tên hồ — theo mặt bằng CĐT
 const PX = ([u, v]) => [X(-101.5 + u * .9), Z(.7 + v * .9)];   // toạ độ trên ảnh mặt bằng (rộng 1400px) → mét
-function groundText(txt, A, B, h, band) {
+const roadTags = [];
+function groundText(txt, A, B, h, road) {
   let [x1, z1] = PX(A), [x2, z2] = PX(B); if (x2 < x1 || (Math.abs(x2 - x1) < .01 && z2 > z1)) [x1, z1, x2, z2] = [x2, z2, x1, z1];
-  const L = Math.hypot(x2 - x1, z2 - z1), CHh = 128, CWw = Math.min(4096, Math.round(CHh * L / h));
-  const cn = document.createElement('canvas'); cn.width = CWw; cn.height = CHh; const g = cn.getContext('2d');
-  if (band) { const gr = g.createLinearGradient(0, 0, CWw, 0); gr.addColorStop(0, 'rgba(150,66,32,0)'); gr.addColorStop(.06, 'rgba(150,66,32,.95)'); gr.addColorStop(.94, 'rgba(150,66,32,.95)'); gr.addColorStop(1, 'rgba(150,66,32,0)');
-    g.fillStyle = gr; g.fillRect(0, 10, CWw, CHh - 20) }
-  let fs = band ? 70 : 92; g.font = `${band ? 800 : 'italic 700'} ${fs}px "Be Vietnam Pro",Arial,sans-serif`; if ('letterSpacing' in g) g.letterSpacing = band ? '10px' : '3px';
-  const tw = g.measureText(txt).width; if (tw > CWw * .9) { fs *= CWw * .9 / tw; g.font = `${band ? 800 : 'italic 700'} ${fs}px "Be Vietnam Pro",Arial,sans-serif` }
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  if (!band) { g.shadowColor = 'rgba(0,40,60,.65)'; g.shadowBlur = 14 } g.fillStyle = '#fff'; g.fillText(txt, CWw / 2, CHh / 2 + 4);
+  const fs = 72, cn = document.createElement('canvas'), g = cn.getContext('2d'), F = `${road ? 700 : 'italic 700'} ${fs}px "Be Vietnam Pro",Arial,sans-serif`;
+  g.font = F; if ('letterSpacing' in g) g.letterSpacing = road ? '4px' : '2px';
+  cn.width = Math.ceil(g.measureText(txt).width) + fs; cn.height = fs * 1.5; g.font = F; if ('letterSpacing' in g) g.letterSpacing = road ? '4px' : '2px';
+  g.shadowColor = road ? 'rgba(0,0,0,.55)' : 'rgba(0,40,60,.65)'; g.shadowBlur = road ? 6 : 14; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(txt, fs / 2, cn.height / 2 + 2);
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const geo = new THREE.PlaneGeometry(L, h); geo.rotateX(-Math.PI / 2);
-  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
-  m.rotation.y = Math.atan2(-(z2 - z1), x2 - x1); m.position.set((x1 + x2) / 2, .4, (z1 + z2) / 2); m.renderOrder = -6; scene.add(m);
+  const w = h * cn.width / cn.height, ang = Math.atan2(-(z2 - z1), x2 - x1);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, ang, 0); m.position.set((x1 + x2) / 2, .4, (z1 + z2) / 2); m.renderOrder = -6; scene.add(m);
+  const L = Math.hypot(x2 - x1, z2 - z1); roadTags.push({ m, ang, dx: (x2 - x1) / L, dz: (z2 - z1) / L, flip: false });
 }
-for (const [t, a, b, h] of [['ĐƯỜNG BÍCH CHÂU 24M', [303, 851], [547, 660], 20], ['ĐƯỜNG BÍCH CHÂU 24M', [800, 393], [1085, 268], 22], ['ĐƯỜNG PHÙ SA 36M', [622, 662], [700, 896], 16],
-  ['ĐƯỜNG VÀNH ĐAI 3.5', [130, 956], [560, 960], 22], ['ĐƯỜNG VÀNH ĐAI 3.5', [880, 970], [1310, 976], 22], ['ĐƯỜNG DI SẢN', [1121, 590], [1121, 365], 9]]) groundText(t, a, b, h, true);
+const _cr = new THREE.Vector3();
+function orientRoadTags() { _cr.setFromMatrixColumn(camera.matrixWorld, 0);   // chữ trên đường luôn xuôi chiều đọc khi xoay sa bàn
+  for (const t of roadTags) { const f = t.dx * _cr.x + t.dz * _cr.z < 0; if (f !== t.flip) { t.flip = f; t.m.rotation.y = t.ang + (f ? Math.PI : 0) } } }
+for (const [t, a, b, h] of [['Đường Bích Châu 24m', [300, 847], [544, 656], 14], ['Đường Bích Châu 24m', [800, 393], [1085, 268], 14], ['Đường Phù Sa 36m', [618, 662], [696, 896], 17],
+  ['Đường Vành đai 3.5', [130, 962], [560, 966], 22], ['Đường Vành đai 3.5', [880, 972], [1310, 978], 22], ['Đường Di Sản', [1121, 590], [1121, 365], 7]]) groundText(t, a, b, h, true);
 for (const [t, a, b, h] of [['Hồ Hoa Tiên', [512, 727], [635, 727], 15]]) groundText(t, a, b, h, false);
 
 // tiện ích đánh số theo mặt bằng CĐT
@@ -851,7 +852,7 @@ renderer.setAnimationLoop(t => {
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = edges.material.opacity > .01 }
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on;
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
-  placeBadges(); renderer.render(scene, camera); placeLabels();
+  placeBadges(); orientRoadTags(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
