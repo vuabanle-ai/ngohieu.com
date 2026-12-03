@@ -257,6 +257,21 @@ const BASE=new THREE.Color('#ffffff'),GOC=new THREE.Color('#fff0dc'),HOV=new THR
 let MODE='mac-dinh';const CC={};Object.entries(CAT).forEach(([k,[,c]])=>CC[k]=new THREE.Color(c));
 const OPENC=new THREE.Color('#25b768'),SOLD=new THREE.Color('#d6d1c8'),SOLDC=new THREE.Color('#3a3a3d');
 const lotCol=i=>{const L=lots[i];if(!L)return BASE;if(MODE==='loai')return CC[L.cat];if(MODE==='mo-ban')return L.open?OPENC:L.sold?SOLDC:SOLD;return L.cat==='goc'?GOC:BASE};
+// ---- căn xẻ khe: nhà xây mặt tiền bằng căn bên cạnh, phần đất dư để vườn ở phía khe (giữa 2 căn xẻ khe)
+{const gM=M('#7fbf5a',{roughness:1}),fM=M('#ffffff',{roughness:.6}),lfM=M('#3f8f3a',{roughness:.9}),trM=M('#6b4a2e');
+ const gardens=[];
+ lots.forEach(L=>{if(L.cat!=='xekhe'||L.ew||L.end)return;
+  const pr=lots.find(o=>o!==L&&o.cat==='xekhe'&&!o.ew&&Math.abs(o.x-L.x)<1&&Math.abs(o.z-L.z)<14);if(!pr)return;
+  const s=Math.sign(pr.z-L.z);
+  const nb=lots.filter(o=>o.cat!=='xekhe'&&!o.ew&&Math.abs(o.x-L.x)<1&&Math.sign(o.z-L.z)===-s).sort((a,b)=>Math.abs(a.z-L.z)-Math.abs(b.z-L.z))[0];
+  const std=nb?Math.min(nb.l,L.l*.75):L.l*.62,gap=L.l-std;if(gap<1)return;
+  gardens.push({x:L.x,z:L.z+s*(L.l/2-gap/2),w:L.w,l:gap,f:L.fx});
+  L.z-=s*gap/2;L.l=std});
+ gardens.forEach(g=>{const p=new THREE.Mesh(new THREE.BoxGeometry(g.w*.98,.25,g.l*.96),gM);p.position.set(g.x,.42,g.z);p.receiveShadow=true;S.add(p);
+  // hàng rào thấp phía mặt đường + 2 cây nhỏ trong vườn
+  const fc=new THREE.Mesh(new THREE.BoxGeometry(.18,1,g.l*.96),fM);fc.position.set(g.x+g.f*(g.w/2-.1),.9,g.z);S.add(fc);
+  [[-.15,.2],[.25,-.2]].forEach(([dx,dz])=>{const tx=g.x+dx*g.w,tz=g.z+dz*g.l;const t=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,2.2,6),trM);t.position.set(tx,1.5,tz);S.add(t);
+   const c=new THREE.Mesh(new THREE.IcosahedronGeometry(Math.min(1.3,g.l*.35),0),lfM);c.position.set(tx,3.1,tz);c.castShadow=true;S.add(c)})});}
 lots.forEach((L,i)=>{const h=15.5;L.h=h;
  // mặt tiền luôn là trục x của hộp: dãy dọc mặt tiền quay Đông/Tây, dãy chéo quay về đường
  if(L.ew){dm.scale.set(L.l,h,L.w);dm.rotation.set(0,L.rot+Math.PI/2,0)}else{dm.scale.set(L.w,h,L.l);dm.rotation.set(0,0,0)}
@@ -703,7 +718,7 @@ function loop(now){requestAnimationFrame(loop);{const dt=Math.min(.1,(now-(lastT
  {const d=cam.position.distanceTo(ctl.target);S.fog.near=Math.max(1700,d*.9);S.fog.far=Math.max(3800,d*2.6)}orientRoadTags();R.render(S,cam);placeLabels()}
 requestAnimationFrame(loop);
 const ld=document.getElementById('load');ld.style.opacity=0;setTimeout(()=>ld.remove(),700);
-window.__lots=NL;window.__go=(x,z,d,p,az)=>{setRot(false);flyTo(W(x,z),d,p,az)};window.__sel=c=>selectLot(byCode.get(c),true);window.__codes=()=>[...byCode.keys()];
+window.__lots=NL;window.__L=lots;window.__go=(x,z,d,p,az)=>{setRot(false);flyTo(W(x,z),d,p,az)};window.__sel=c=>selectLot(byCode.get(c),true);window.__codes=()=>[...byCode.keys()];
 
 // ---- quỹ hàng: căn đã bán (bôi đỏ trên bảng hàng, hoặc hôm trước có – hôm sau mất) → nóc nhà màu xám
 const roofBlack=new THREE.MeshBasicMaterial({color:'#6e7176'});const roofCheck=new THREE.MeshBasicMaterial({color:'#f5c518'});const roofOpen=new THREE.MeshBasicMaterial({color:'#5cbf5a'});const soldRoofs=[];
