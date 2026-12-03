@@ -576,7 +576,7 @@ function updateCars(dt){if(!carMesh)return;
 updateCars(0);
 // ================= CAMERA =================
 const VIEWS={
- 'toan-canh':[TVC,950,.88,-.25],'hanh-phuc':[P(320,640),900,.9,-.2],'thinh-vuong':[TVC,520,.85,-.15],
+ 'toan-canh':[TVC,630,.92,-1.5708],'hanh-phuc':[P(320,640),900,.9,-.2],'thinh-vuong':[TVC,560,.9,-1.5708],
  'the-link':[P(175,575),360,.85,-.4],'the-nest':[P(360,520),430,.85,-.1],'the-haven':[P(255,995),400,.85,-.35],'the-rise':[P(470,420),400,.85,.2],'giao-duc':[W(-150,1300),8200,.55,-.1]};
 let fly=null;
 function flyTo(t,dist,pol=.9,az=null){const a=az??Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z);
