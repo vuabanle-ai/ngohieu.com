@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:55 03/12/2026",
+"updated": "10:01 03/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -4267,102 +4267,6 @@
 {
 "src": "SSM",
 "gia": 25009432580,
-"tcbg": "Thô có thang"
-}
-]
-},
-"SB-41": {
-"src": [
-"5S",
-"Bighomes",
-"MD Land",
-"MICC",
-"Mayhomes",
-"Newstarland",
-"Novasky",
-"Phúc Lộc",
-"SSM",
-"Tân Hương Phát",
-"Tân Thời Đại",
-"VHS",
-"VSL",
-"Đất Việt"
-],
-"loai": "SH",
-"dt": "145.6",
-"dtxd": "427.2",
-"tcbg": "Thô có thang",
-"huong": "Tây-Nam Đông-Bắc",
-"gia": 23445683980,
-"bg": {
-"tttd": 21094469200,
-"tts": 19506998360,
-"vay": 21835288930
-},
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "MD Land",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Bighomes",
-"gia": 23445683980
-},
-{
-"src": "Phúc Lộc",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "SSM",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "5S",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newstarland",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "MICC",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VHS",
-"gia": 23445683980,
-"tcbg": "Bàn giao thô - có thang"
-},
-{
-"src": "Tân Hương Phát",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Novasky",
-"gia": 23446000000,
 "tcbg": "Thô có thang"
 }
 ]
@@ -13110,6 +13014,103 @@
 {
 "src": "Tân Hương Phát",
 "gia": 25007193634,
+"tcbg": "Thô có thang"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
+"SB-41": {
+"src": [
+"5S",
+"Bighomes",
+"MD Land",
+"MICC",
+"Mayhomes",
+"Newstarland",
+"Novasky",
+"Phúc Lộc",
+"SSM",
+"Tân Hương Phát",
+"Tân Thời Đại",
+"VHS",
+"VSL",
+"Đất Việt"
+],
+"loai": "SH",
+"dt": "145.6",
+"dtxd": "427.2",
+"tcbg": "Thô có thang",
+"huong": "Tây-Nam Đông-Bắc",
+"gia": 23445683980,
+"bg": {
+"tttd": 21094469200,
+"tts": 19506998360,
+"vay": 21835288930
+},
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "MD Land",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Đất Việt",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Bighomes",
+"gia": 23445683980
+},
+{
+"src": "Phúc Lộc",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "SSM",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "5S",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newstarland",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "MICC",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VHS",
+"gia": 23445683980,
+"tcbg": "Bàn giao thô - có thang"
+},
+{
+"src": "Tân Hương Phát",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Novasky",
+"gia": 23446000000,
 "tcbg": "Thô có thang"
 }
 ],
