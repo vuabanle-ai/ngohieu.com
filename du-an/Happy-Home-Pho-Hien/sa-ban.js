@@ -262,8 +262,12 @@ const lotCol=i=>{const L=lots[i];if(!L)return BASE;if(MODE==='loai')return CC[L.
 {const NX={HK:'TC1',TC1:'TC2',TC2:'TC3',TC3:'ĐLTC'},byC=new Map(lots.map(L=>[L.code,L]));
  lots.forEach(A=>{if(A.ew)return;const m=A.code.match(/^(HK|TC[123])-(\d+)$/);if(!m||!(+m[2]%2))return;
   const B=byC.get(NX[m[1]]+'-'+String(+m[2]+1).padStart(2,'0'));if(!B||B.ew||Math.abs(B.x-A.x)>20)return;
-  if(A.end||B.end){if(A.end&&B.end){const z=(A.z+B.z)/2;A.z=B.z=z}return}
+  if(A.end||B.end)return;A.paired=B.paired=true;
   const z=(A.z+B.z)/2,l=(A.l+B.l)/2;A.z=B.z=z;A.l=B.l=l;if(A.cat==='xekhe'||B.cat==='xekhe')A.cat=B.cat='xekhe'});}
+// ---- căn góc cuối dãy (HK-85, TP-52…TP-64): áp sát căn liền kề, không để khe hở
+{const cols={};lots.forEach(L=>{if(L.ew)return;(cols[Math.round(L.x*2)]=cols[Math.round(L.x*2)]||[]).push(L)});
+ Object.values(cols).forEach(c=>{c.sort((a,b)=>a.z-b.z);for(let k=1;k<c.length;k++){const p=c[k-1],q=c[k];if(p.paired&&q.paired)continue;
+  const gap=(q.z-q.l/2)-(p.z+p.l/2);if(Math.abs(gap)>0.05&&Math.abs(gap)<9){if(!q.end&&!q.paired){q.z-=gap}else if(q.end||!q.paired){const far=q.z+q.l/2,near=p.z+p.l/2;q.z=(far+near)/2;q.l=far-near}else{const far=p.z-p.l/2,near=q.z-q.l/2;p.z=(far+near)/2;p.l=near-far}}}});}
 // ---- căn xẻ khe: nhà xây mặt tiền bằng căn bên cạnh, phần đất dư để vườn ở phía khe (giữa 2 căn xẻ khe)
 {const gM=M('#7fbf5a',{roughness:1}),fM=M('#ffffff',{roughness:.6}),lfM=M('#3f8f3a',{roughness:.9}),trM=M('#6b4a2e');
  const gardens=[];
