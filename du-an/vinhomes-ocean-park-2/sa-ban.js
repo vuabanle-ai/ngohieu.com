@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // quy-hang.json: {updated, available:{mã:{src,tcbg,loai,dt,dtxd,gia,huong}}, sold:{}}
 const $ = id => document.getElementById(id);
 const KHU = 'ocean-park-2';
-const ZNAME = { 'HĐ': 'Hải Đăng', 'TĐ': 'Thời Đại', AD: 'Ánh Dương', PB: 'Phố Biển', 'VTĐ': 'Vịnh Thiên Đường', VT: 'Vịnh Tây', VX: 'Vịnh Xanh', 'ĐN': 'Đảo Ngọc', BM: 'Đại lộ Bốn Mùa', SB: 'Sao Biển', CX: 'Cọ Xanh', CL: 'Chà Là', 'KĐ': 'Kinh Đô', NT: 'Đại lộ Ngọc Trai' };
+const ZNAME = { 'HĐ': 'Hải Đăng', 'TĐ': 'Thời Đại', AD: 'Ánh Dương', PB: 'Phố Biển', 'VTĐ': 'Vịnh Thiên Đường', VT: 'Vịnh Tây', VX: 'Vịnh Xanh', 'ĐN': 'Đảo Ngọc', BM: 'Đại lộ Bốn Mùa', SB: 'Sao Biển', CX: 'Cọ Xanh', CL: 'Chà Là', 'KĐ': 'Kinh Đô', NT: 'Ngọc Trai', SH: 'San Hô', HA: 'Hải Âu', 'ĐD': 'Đảo Dừa' };
 const OCP3 = new Set(['HĐ', 'TĐ', 'AD', 'PB', 'VTĐ', 'VT', 'VX', 'ĐN', 'BM']);
 const duAn = z => OCP3.has(z) ? 'Ocean Park 3 – The Crown' : 'Ocean Park 2 – The Empire';
 // kiến trúc từng phân khu (theo CĐT & tài liệu bán hàng; Đại lộ Ngọc Trai, Đại lộ Bốn Mùa đi qua nhiều phân khu nên chưa ghi)
@@ -32,7 +32,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=8`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=9`).then(r => r.json()),
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -79,7 +79,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=7`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=8`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -108,7 +108,7 @@ let tLoading = 0, tLast = 0, tUse = 0;
 const tLoader = new THREE.TextureLoader();
 function loadTile(t) {
   t.st = 1; tLoading++;
-  tLoader.load(t.url + '?v=4', tex => {
+  tLoader.load(t.url + '?v=5', tex => {
     tLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));
@@ -383,10 +383,10 @@ function boxView(L, k, minD) {
 }
 const zoneView = z => boxView(lots.filter(l => (Array.isArray(z) ? z : [z]).includes(l.zone)), 1.05, 0);
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
-const ZORD2 = ['CX', 'SB', 'KĐ', 'CL'], ZORD3 = ['TĐ', 'VT', 'ĐN', 'BM', 'VTĐ', 'AD', 'VX', 'PB', 'HĐ'];
+const ZORD2 = ['CX', 'HA', 'ĐD', 'SB', 'KĐ', 'SH', 'NT', 'CL'], ZORD3 = ['TĐ', 'VT', 'ĐN', 'BM', 'VTĐ', 'AD', 'VX', 'PB', 'HĐ'];
 const VIEWS = {
   'toan-canh': () => boxView(lots, 1, 0),
-  ocp2: () => zoneView(ZORD2.concat(['NT'])), ocp3: () => zoneView(ZORD3)
+  ocp2: () => zoneView(ZORD2), ocp3: () => zoneView(ZORD3)
 };
 for (const z of [...ZORD2, ...ZORD3]) VIEWS['z-' + z] = () => zoneView(z);
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
@@ -394,7 +394,7 @@ for (const z of [...ZORD2, ...ZORD3]) VIEWS['z-' + z] = () => zoneView(z);
   const have = new Set(lots.map(l => l.zone)), RZ = data.meta.rzones || [];
   RZ.forEach(([n, x, z, w, h], i) => { VIEWS['r-' + i] = () => { if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360); flyTo(X(x), Z(z), Math.max(h * 1.15, w * 1.15 / camera.aspect) / (2 * t) / KF()) } else flyTo(X(x), Z(z), Math.hypot(w, h) * 1.1, .85) } });
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><a class="chipLink" href="/du-an/vinhomes-ocean-park-3/">Sang Ocean Park 3 ›</a>`
-    + [...ZORD2.filter(z => z !== 'KĐ'), ...ZORD3].filter(z => have.has(z)).map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
+    + [...ZORD2, ...ZORD3].filter(z => have.has(z)).map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
     + RZ.map(([n], i) => `<button data-v="r-${i}" title="Ảnh mặt bằng, chưa bấm chọn từng căn">${n}<small>ảnh</small></button>`).join('')
     + `<select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option>${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
