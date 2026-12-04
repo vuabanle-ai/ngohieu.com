@@ -76,7 +76,7 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.15));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 500); scene.add(sun);
 
 // nền: mặt bằng 3D tiện ích của CĐT (đã căn khớp từng căn với TMB v3), mờ dần ở mép để hoà vào ảnh vệ tinh xung quanh
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=2`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=2`, 0, 1]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=3`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=3`, 0, 1]];
 let nTex = 0; const TEXS = [];
 const MASK = new THREE.TextureLoader().load('mask-gallery.png?v=1');
 for (const [f, u0, uw] of parts) {
@@ -232,8 +232,10 @@ const roofTex = (() => {
     g.beginPath(); L.pw.forEach(([x, z], i) => { const [u, v] = P(x, z); i ? g.lineTo(u, v) : g.moveTo(u, v) }); g.closePath();
     g.fillStyle = '#efe9df'; g.fill(); g.strokeStyle = '#a99c88'; g.lineWidth = Math.max(1.5, k * .35); g.stroke();
     let cx = 0, cz = 0; L.pw.forEach(p => { cx += p[0]; cz += p[1] }); cx /= L.pw.length; cz /= L.pw.length;
-    const A = L.ax; let ang = Math.atan2(A.uz, A.ux); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
-    const len = A.len * k * .86, wid = A.wid * k * .9, [g1, b1, o1, w1] = L.info, [u, v] = P(cx, cz);
+    const A = L.ax, fd = L.info[4] || [A.ux, A.uz];
+    // chữ chạy dọc chiều sâu căn (như mã căn trên TMB); chuẩn hoá về cùng một chiều đọc cho mọi căn, không lật qua lại ở hướng ~90°
+    let ang = Math.atan2(fd[1], fd[0]); while (ang >= Math.PI * .56) ang -= Math.PI; while (ang < -Math.PI * .44) ang += Math.PI;
+    const dep = Math.abs(fd[0] * A.ux + fd[1] * A.uz) > .7, len = (dep ? A.len : A.wid) * k * .86, wid = (dep ? A.wid : A.len) * k * .9, [g1, b1, o1, w1] = L.info, [u, v] = P(cx, cz);
     const lines = [[L.code, 800, .34], [`XD ${n1(g1)} m²`, 600, .2], [`T1 ${n1(b1)} · BS ${n1(o1)} m²`, 600, .2], [w1 ? `${MAU[w1] || ''} ${w1}`.trim() : '', 600, .18]].filter(l => l[0]);
     g.save(); g.translate(u, v); g.rotate(ang); g.textAlign = 'center'; g.textBaseline = 'middle';
     const tot = lines.reduce((s, l) => s + l[2], 0) * 1.12; let y = -wid * tot / 2;
@@ -261,7 +263,7 @@ function glassTex(cols, rows, podium) {
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
     const lit = Math.random() < (podium ? .45 : .12);
     const grd = g.createLinearGradient(0, j * rh, 0, (j + 1) * rh);
-    if (lit) { grd.addColorStop(0, '#f6e2b8'); grd.addColorStop(1, '#dcc08c') } else { grd.addColorStop(0, '#d9e2ea'); grd.addColorStop(1, '#b8c6d2') }
+    if (lit) { grd.addColorStop(0, '#f6e2b8'); grd.addColorStop(1, '#dcc08c') } else { grd.addColorStop(0, '#e4eef5'); grd.addColorStop(1, '#a9c3d6') }
     g.fillStyle = grd; g.fillRect(i * cw + cw * .1, j * rh + rh * .1, cw * .8, rh * .8);
     g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(i * cw + cw * .49, j * rh + rh * .1, cw * .04, rh * .8);
   }
@@ -271,7 +273,8 @@ const towerGroup = new THREE.Group(); towerGroup.visible = false; scene.add(towe
 for (const T of TOWERS) {
   const add = (r, h, y0, podium) => {
     const w = r[2] - r[0], d = r[3] - r[1], fl = Math.round(h / FLR);
-    const mk = len => { const t = glassTex(8, 8, podium); t.repeat.set(Math.max(1, Math.round(len / 7)) / 8, fl / 8); return new THREE.MeshLambertMaterial({ map: t }) };
+    // tháp: kính trong mờ (nhìn xuyên thấy lờ mờ), đế giữ đặc
+    const mk = len => { const t = glassTex(8, 8, podium); t.repeat.set(Math.max(1, Math.round(len / 7)) / 8, fl / 8); return podium ? new THREE.MeshLambertMaterial({ map: t }) : new THREE.MeshPhongMaterial({ map: t, transparent: true, opacity: .58, shininess: 90, specular: 0xffffff, depthWrite: false }) };
     const top = new THREE.MeshLambertMaterial({ color: podium ? 0xb9b2a6 : 0xd4d6d6 });
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [mk(d), mk(d), top, top, mk(w), mk(w)]);
     m.position.set((r[0] + r[2]) / 2, y0 + h / 2, (r[1] + r[3]) / 2); towerGroup.add(m);
