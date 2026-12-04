@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:41 04/12/2026",
+"updated": "14:46 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -12737,6 +12737,11 @@
 "dt": "84.0",
 "dtxd": "316.6",
 "tcbg": "Hoàn thiện",
+"huong": "Tây Nam",
+"bg": {
+"tts": 14414000000,
+"vay": 15586000000
+},
 "quy": "Độc quyền Tân Thời Đại",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
