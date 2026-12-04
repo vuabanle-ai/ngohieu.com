@@ -195,7 +195,9 @@ for (const L of lots) {
   for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n], dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .3) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2, open = !shared(L.i, mx + nx * 1.2, mz + nz * 1.2);
-    const front = open && len > 4, nb = front ? Math.max(1, Math.round(len / BAY)) : 1, tile = front ? ti : 5 + ti;
+    // chỉ dán mặt tiền ở mặt quay ra phố (phía ô thông số trên TMB) và mặt hông căn góc; mặt sau (giáp hành lang kỹ thuật) là tường trơn
+    const fd = L.info[4] || [0, 0], dotF = nx * fd[0] + nz * fd[1];
+    const front = open && len > 4 && dotF > -0.35, nb = front ? Math.max(1, Math.round(len / BAY)) : 1, tile = front ? ti : 5 + ti;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, x0 = p[0] + dx * a0, z0 = p[1] + dz * a0, x1 = p[0] + dx * a1, z1 = p[1] + dz * a1;
       const u0 = UT(tile, 0), u1 = UT(tile, 1);
       const A = [x0, 0, z0], B = [x1, 0, z1], C = [x1, H3, z1], D = [x0, H3, z0];
