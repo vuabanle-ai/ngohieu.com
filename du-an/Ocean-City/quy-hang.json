@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:01 04/12/2026",
+"updated": "10:25 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -4162,7 +4162,7 @@
 {
 "src": "VHS",
 "gia": 79145540272,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô"
 },
 {
 "src": "Novasky",
@@ -4178,16 +4178,21 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập - Shop",
-"dt": "428.0",
+"dt": "428",
 "dtxd": "477.4",
-"tcbg": "Thô có thang",
+"tcbg": "Bàn giao thô - có thang",
 "huong": "ĐB-TB",
 "gia": 90389649840,
+"bg": {
+"tttd": 81338949030,
+"tts": 75228182871,
+"vay": 84190639905
+},
 "offers": [
 {
 "src": "VHS",
 "gia": 90389649840,
-"tcbg": "Thô có thang"
+"tcbg": "Bàn giao thô - có thang"
 },
 {
 "src": "Đất Việt",
