@@ -1,1 +1,1 @@
-khop.py hlx cg hvb
+pdf.py hlx-tdnd1.pdf hlx-vbm1.pdf hlx-chau-my-macan.pdf cg-khu-a.pdf cg-khu-b.pdf cg-vinh-ngoc.pdf cg-pkb-do-mau.pdf kp-mb-thoi-dai-hung-thinh.pdf hvb-tien-ich.pdf
