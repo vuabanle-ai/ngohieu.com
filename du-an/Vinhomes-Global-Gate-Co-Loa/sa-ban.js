@@ -99,7 +99,7 @@ function updateCT(now) {
   for (const T of CT.T.values()) if (T.m) T.m.visible = false;
   const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360) * (FLAT ? 1 : 2), hw = hh * camera.aspect;
   const spm = canvas.clientHeight * renderer.getPixelRatio() / (2 * hh), tx = controls.target.x + W / 2, tz = controls.target.z + H / 2;
-  const base = small ? 1.03 : 2.06, lvs = spm > 3.2 ? [4, 8] : spm > base * .8 ? [4] : [];
+  const base = small ? 1.03 : 2.06, lvs = spm > 2.4 ? [4, 8] : spm > base * .5 ? [4] : [];
   const want = [];
   for (const lv of lvs) {
     const Tm = 512 / lv, m = CT.idx[lv], r = FLAT ? 1.15 : 1;
