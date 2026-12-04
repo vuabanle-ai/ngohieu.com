@@ -591,6 +591,7 @@ const boats = [];
   }
 }
 const _bp = new THREE.Vector3(), _bt = new THREE.Vector3();
+window.__sb = { boats, camera, controls };   // để kiểm tra
 function updateBoats(t) {
   const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360), ppu = canvas.clientHeight / (2 * hh);
   const sc = Math.min(5, Math.max(1, 16 / (ppu * 27)));   // du thuyền dài ~27 m; xem xa chỉ phóng lên vừa đủ thấy (~16 px)
