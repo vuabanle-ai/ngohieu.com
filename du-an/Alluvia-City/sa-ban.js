@@ -575,6 +575,41 @@ for (const [t, a, b, h] of [['Đường Bích Châu 24m', [318, 836], [492, 689]
   ['Đường Vành đai 3.5', [130, 962], [560, 966], 22], ['Đường Vành đai 3.5', [880, 972], [1310, 978], 22]]) groundText(t, a, b, h, true);
 for (const [t, a, b, h] of [['Hồ Hoa Tiên', [512, 727], [635, 727], 15]]) groundText(t, a, b, h, false);
 
+// ---------- thiên nga bơi trên hồ Hoa Tiên: 8 trắng + 2 đen ----------
+const swans = [];
+{ const LAKE = [[583.7, 669.9], [575.4, 677.3], [568, 678.2], [563.3, 683.8], [543, 694], [538.3, 701.4], [533.7, 702.3], [532.8, 717.1], [522.6, 734.7], [511.4, 736.6], [497.6, 733.8], [483.7, 744], [495.7, 744], [503.1, 753.3], [503.1, 763.5], [540.2, 751.4], [568.9, 751.4], [582.8, 756.1], [590.2, 746.8], [599.5, 745.9], [597.6, 734.7], [591.1, 726.4], [583.7, 705.1]].map(PX);
+  const [ix, iz] = PX([565, 708]), IR = 14, [lcx, lcz] = PX([556, 728]);
+  const inLake = (x, z) => { if (Math.hypot(x - ix, z - iz) < IR) return false; let c = false;
+    for (let i = 0, j = LAKE.length - 1; i < LAKE.length; j = i++) { const [xi, zi] = LAKE[i], [xj, zj] = LAKE[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c } return c };
+  const mk = black => {
+    const g = new THREE.Group(), M = c => new THREE.MeshLambertMaterial({ color: c }), body = M(black ? 0x17181b : 0xfbfaf6), beakC = M(black ? 0xc81e2a : 0xf08a24), dark = M(0x111111);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), body); b.scale.set(2.1, .85, 1.05); b.position.y = .55; g.add(b);
+    for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), body); w.scale.set(1.6, .55, .55); w.position.set(-.35, 1.05, .55 * sd); w.rotation.set(-.25 * sd, 0, .22); g.add(w) }
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(.45, 1.1, 10), body); tail.rotation.z = Math.PI / 2 + .6; tail.position.set(-2.15, 1.05, 0); g.add(tail);
+    const neck = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(1.5, .8, 0), new THREE.Vector3(2.05, 1.7, 0), new THREE.Vector3(1.75, 2.8, 0), new THREE.Vector3(2.15, 3.35, 0)]), 16, .22, 8), body); g.add(neck);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.36, 12, 10), body); head.scale.set(1.35, 1, 1); head.position.set(2.35, 3.38, 0); g.add(head);
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(.13, .7, 8), beakC); beak.rotation.z = -Math.PI / 2 - .25; beak.position.set(2.95, 3.25, 0); g.add(beak);
+    if (!black) { const k = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), dark); k.position.set(2.62, 3.36, 0); g.add(k) }
+    const rip = new THREE.Mesh(new THREE.RingGeometry(2.4, 3.1, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .22, depthWrite: false }));
+    rip.rotation.x = -Math.PI / 2; rip.scale.set(1.25, .8, 1); rip.position.y = .05; g.add(rip);
+    g.scale.setScalar(1.15); return g };
+  for (let i = 0; i < 10; i++) {
+    let x, z, n = 0; do { x = lcx + (Math.random() - .5) * 110; z = lcz + (Math.random() - .5) * 90 } while (!inLake(x, z) && ++n < 500);
+    const m = mk(i >= 8); m.position.set(x, .3, z); scene.add(m);
+    swans.push({ m, x, z, h: Math.random() * 6.28, v: 1.6 + Math.random() * 1.2, w: 0, ph: Math.random() * 6.28 });
+  }
+  let last = performance.now();
+  window.__swim = () => { const now = performance.now(), dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now;
+    for (const S of swans) {
+      S.w += (Math.random() - .5) * 1.6 * dt; S.w *= .985; let turn = S.w;
+      const ax = S.x + Math.cos(S.h) * 9, az = S.z + Math.sin(S.h) * 9;
+      if (!inLake(ax, az)) { const want = Math.atan2(lcz - S.z, lcx - S.x); let d = want - S.h; d = Math.atan2(Math.sin(d), Math.cos(d)); turn += Math.sign(d) * 1.4 }
+      for (const O of swans) if (O !== S) { const dx = S.x - O.x, dz = S.z - O.z, dd = Math.hypot(dx, dz); if (dd < 7) { let d = Math.atan2(dz, dx) - S.h; d = Math.atan2(Math.sin(d), Math.cos(d)); turn += Math.sign(d) * .6 } }
+      S.h += turn * dt; const nx = S.x + Math.cos(S.h) * S.v * dt, nz = S.z + Math.sin(S.h) * S.v * dt;
+      if (inLake(nx, nz)) { S.x = nx; S.z = nz } else S.h += 2.2 * dt;
+      S.m.position.set(S.x, .3 + Math.sin(t * 1.6 + S.ph) * .07, S.z); S.m.rotation.set(Math.sin(t * 1.3 + S.ph) * .04, -S.h, 0);
+    } };
+}
 // tiện ích đánh số theo mặt bằng CĐT
 const TI = [[23, 'Alluvia Gallery', 'Nhà trưng bày sản phẩm, sảnh đón, cà phê, khu trẻ em', [325, 870]], [35, 'Alluvia Onsen Center', 'Quần thể tắm khoáng nóng: khu tắm nam/nữ/gia đình, vườn Zen, nhà trà', [566, 820]],
   [33, 'Clubhouse', 'Bể bơi, gym, sinh hoạt cộng đồng cư dân', [695, 276]], [34, 'Trường học liên cấp', 'Trường liên cấp nội khu', [158, 822]], [34, 'Trường học liên cấp', 'Trường liên cấp nội khu', [997, 843]],
@@ -852,7 +887,7 @@ renderer.setAnimationLoop(t => {
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = edges.material.opacity > .01 }
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on;
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
-  placeBadges(); orientRoadTags(); renderer.render(scene, camera); placeLabels();
+  placeBadges(); orientRoadTags(); window.__swim && window.__swim(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
