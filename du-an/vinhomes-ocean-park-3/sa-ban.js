@@ -32,7 +32,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`/du-an/Ocean-City/lots-ocean-city.json?v=2`).then(r => r.json()),
+  fetch(`/du-an/Ocean-City/lots-ocean-city.json?v=3`).then(r => r.json()),
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -85,7 +85,7 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: .02 }));
-  m.position.y = gi * .02; m.renderOrder = -10 + gi; scene.add(m);
+  m.position.y = gi * .02; m.renderOrder = -10 + gi * 2; scene.add(m);
 }
 
 // ---------- ảnh nét cao: tải từng ô 1024px khi phóng to (chỉ vùng đang xem) ----------
@@ -114,7 +114,7 @@ function loadTile(t) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
     t.m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
-    t.m.position.y = t.gi * .02 + .01; t.m.renderOrder = -5 + t.gi * .01; scene.add(t.m); t.st = 2;
+    t.m.position.y = t.gi * .02 + .01; t.m.renderOrder = -9 + t.gi * 2; scene.add(t.m); t.st = 2;
   }, undefined, () => { tLoading--; t.st = 3 });
 }
 function updateTiles(now) {
