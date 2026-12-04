@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "20:35 04/12/2026",
+"updated": "02:35 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -23,7 +23,6 @@
 "SVH",
 "THP",
 "Tân Thời Đại",
-"VHS",
 "VHS (2)",
 "VNX",
 "VSL",
@@ -466,19 +465,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "120.4",
-"dtxd": "409.2",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 23745677013,
-"bg": {
-"tttd": 23663177013,
-"tts": 21892068822,
-"vay": 24492581668
-}
+"SVH"
+]
 },
 "SX10-03": {
 "src": [
@@ -496,19 +484,8 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"VHS",
 "Đất Việt"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "279.4",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 14628166383,
-"bg": {
-"tttd": 14545666384,
-"tts": 13456701017,
-"vay": 15056737721
-}
+]
 },
 "SX10-07": {
 "src": [
@@ -665,19 +642,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "261.5",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 14349832792,
-"bg": {
-"tttd": 14267332792,
-"tts": 13199150853,
-"vay": 14768705197
-}
+"SVH"
+]
 },
 "SX2-07": {
 "src": [
@@ -1614,19 +1580,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "112.5",
-"dtxd": "243.7",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 16495324891,
-"bg": {
-"tttd": 16412824891,
-"tts": 15183202266,
-"vay": 16989536283
-}
+"SVH"
+]
 },
 "SX3-16": {
 "src": [
@@ -1688,19 +1643,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "240.7",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 13224397381,
-"bg": {
-"tttd": 13141897381,
-"tts": 12157921176,
-"vay": 13603973777
-}
+"SVH"
+]
 },
 "SX3-26": {
 "src": [
@@ -2145,19 +2089,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "90.0",
-"dtxd": "308.9",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 16481872608,
-"bg": {
-"tttd": 16399372608,
-"tts": 15171641935,
-"vay": 16975201088
-}
+"SVH"
+]
 },
 "SX31-10": {
 "src": [
@@ -3314,19 +3247,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 13330286128,
-"bg": {
-"tttd": 13247786128,
-"tts": 12255900624,
-"vay": 13713553530
-}
+"SVH"
+]
 },
 "SX5-26": {
 "src": [
@@ -3788,32 +3710,14 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"VHS",
 "Việt Á Land",
 "Đất Việt"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 17431123166,
-"bg": {
-"tttd": 17348623166,
-"tts": 16050389382,
-"vay": 17957353098
-},
-"offers": [
-{
-"src": "VHS",
-"gia": 17431123166,
-"tcbg": "Bàn giao thô - có thang"
-},
-{
-"src": "Việt Á Land",
-"gia": 17431123166,
-"tcbg": "Thô có thang"
-}
-]
+"tcbg": "Thô có thang",
+"gia": 17431123166
 },
 "SX8-05": {
 "src": [
@@ -3905,19 +3809,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "270.7",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 17338744789,
-"bg": {
-"tttd": 17256244789,
-"tts": 15964911164,
-"vay": 17861754647
-}
+"SVH"
+]
 },
 "SX8-19": {
 "src": [
@@ -4072,19 +3965,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "120.0",
-"dtxd": "264.8",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 23507253379,
-"bg": {
-"tttd": 23424753379,
-"tts": 21670524531,
-"vay": 24246281008
-}
+"SVH"
+]
 },
 "SX9-04": {
 "src": [
@@ -4102,31 +3984,13 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"VHS",
 "Việt Á Land"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 14628166383,
-"bg": {
-"tttd": 14545666384,
-"tts": 13456701017,
-"vay": 15056737721
-},
-"offers": [
-{
-"src": "VHS",
-"gia": 14628166383,
-"tcbg": "Bàn giao thô - có thang"
-},
-{
-"src": "Việt Á Land",
-"gia": 14628166383,
-"tcbg": "Thô có thang"
-}
-]
+"tcbg": "Thô có thang",
+"gia": 14628166383
 },
 "SX9-08": {
 "src": [
@@ -4197,19 +4061,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "120.0",
-"dtxd": "265.8",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 17729457950,
-"bg": {
-"tttd": 17646957950,
-"tts": 16324913142,
-"vay": 18266799693
-}
+"SVH"
+]
 },
 "SX9-20": {
 "src": [
@@ -4586,19 +4439,9 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
-"dt": "150.0",
-"dtxd": "321.5",
-"tcbg": "Hoàn thiện tầng 1",
-"gia": 32107479866,
-"bg": {
-"tttd": 27267336794,
-"tts": 25225514975,
-"vay": 28222644930
-}
+"tcbg": "14/09/2026"
 },
 "TL-1045": {
 "src": [
@@ -5348,19 +5191,9 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
-"dt": "150.0",
-"dtxd": "349.3",
-"tcbg": "Hoàn thiện tầng 1",
-"gia": 32612994621,
-"bg": {
-"tttd": 27697886121,
-"tts": 25623891640,
-"vay": 28668208166
-}
+"tcbg": "14/09/2026"
 },
 "TL-1202": {
 "src": [
@@ -6380,19 +6213,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "244.7",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 15330233774,
-"bg": {
-"tttd": 15247733774,
-"tts": 14106882264,
-"vay": 15783018645
-}
+"tcbg": "Thô (không thang)"
 },
 "TL-871": {
 "src": [
@@ -9501,19 +9327,9 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
-"dt": "100.1",
-"dtxd": "333.4",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 19806484327,
-"bg": {
-"tttd": 19723984326,
-"tts": 18247637106,
-"vay": 20415833863
-}
+"tcbg": "14/09/2026"
 },
 "VT-106": {
 "src": [
@@ -9533,19 +9349,9 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
-"dt": "150.7",
-"dtxd": "327.9",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 26039832637,
-"bg": {
-"tttd": 25957332637,
-"tts": 24013692611,
-"vay": 26867252149
-}
+"tcbg": "14/09/2026"
 },
 "VT-11": {
 "src": [
@@ -9609,19 +9415,9 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
-"dt": "100.0",
-"dtxd": "325.3",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 17075370713,
-"bg": {
-"tttd": 16992870713,
-"tts": 15720454818,
-"vay": 17589552297
-}
+"tcbg": "14/09/2026"
 },
 "VT-120": {
 "src": [
@@ -11283,19 +11079,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "304.4",
-"dtxd": "442.8",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 36976000419,
-"bg": {
-"tttd": 36811000419,
-"tts": 34051044875,
-"vay": 38104754672
-}
+"SVH"
+]
 },
 "VT39-02": {
 "src": [
@@ -11311,19 +11096,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "237.5",
-"dtxd": "387.2",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 27360757360,
-"bg": {
-"tttd": 27195757360,
-"tts": 25156143824,
-"vay": 28153352010
-}
+"SVH"
+]
 },
 "VT39-04": {
 "src": [
@@ -11356,19 +11130,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "245.6",
-"dtxd": "410.7",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 31340350708,
-"bg": {
-"tttd": 31175350708,
-"tts": 28838416421,
-"vay": 32271695042
-}
+"SVH"
+]
 },
 "VT39-08": {
 "src": [
@@ -11413,19 +11176,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "245.6",
-"dtxd": "406.8",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 29940461389,
-"bg": {
-"tttd": 29775461389,
-"tts": 27542992439,
-"vay": 30823055233
-}
+"SVH"
+]
 },
 "VT39-12": {
 "src": [
@@ -11441,19 +11193,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "245.6",
-"dtxd": "406.8",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 29714033030,
-"bg": {
-"tttd": 29549033030,
-"tts": 27333460584,
-"vay": 30588741838
-}
+"SVH"
+]
 },
 "VT39-14": {
 "src": [
@@ -11685,19 +11426,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "235.4",
-"dtxd": "396.5",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 27255240280,
-"bg": {
-"tttd": 27090240280,
-"tts": 25058581114,
-"vay": 28044122890
-}
+"SVH"
+]
 },
 "VT39-40": {
 "src": [
@@ -12645,19 +12375,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "225.0",
-"dtxd": "368.6",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 29268095609,
-"bg": {
-"tttd": 29103095609,
-"tts": 26921688925,
-"vay": 30126860395
-}
+"SVH"
+]
 },
 "VT41-09": {
 "src": [
@@ -12730,19 +12449,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "225.0",
-"dtxd": "376.1",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 27065757478,
-"bg": {
-"tttd": 26900757478,
-"tts": 24883687585,
-"vay": 27847831761
-}
+"SVH"
+]
 },
 "VT41-11": {
 "src": [
@@ -12759,19 +12467,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "225.0",
-"dtxd": "376.1",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 27065757478,
-"bg": {
-"tttd": 26900757478,
-"tts": 24883687585,
-"vay": 27847831761
-}
+"SVH"
+]
 },
 "VT41-111": {
 "src": [
@@ -14679,19 +14376,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "112.6",
 "dtxd": "245.4",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 17057514264,
-"bg": {
-"tttd": 16975014264,
-"tts": 15703734981,
-"vay": 17571165430
-}
+"tcbg": "Thô (không thang)"
 },
 "VT47-24": {
 "src": [
@@ -14890,19 +14580,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "128.5",
 "dtxd": "283.8",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 17373204186,
-"bg": {
-"tttd": 17290704186,
-"tts": 15995177176,
-"vay": 17898170958
-}
+"tcbg": "Thô (không thang)"
 },
 "VT47-42": {
 "src": [
@@ -14999,26 +14682,13 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"VHS",
 "Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.4",
 "tcbg": "Thô không thang",
-"gia": 13970782668,
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 13970782668,
-"tcbg": "Thô không thang"
-},
-{
-"src": "VHS",
-"gia": 14248886533,
-"tcbg": "Bàn giao thô - không thang"
-}
-]
+"gia": 13970782668
 },
 "VT47-58": {
 "src": [
@@ -15649,19 +15319,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Biệt thự Song lập",
+"loai": "SL",
 "dt": "291.9",
 "dtxd": "450.2",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 38845830206,
-"bg": {
-"tttd": 38680830206,
-"tts": 35781905717,
-"vay": 40039436634
-}
+"tcbg": "Thô (không thang)"
 },
 "VT47A-37": {
 "src": [
@@ -15734,19 +15397,12 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"VHS"
+"Tân Thời Đại"
 ],
-"loai": "Biệt thự Song lập",
+"loai": "SL",
 "dt": "270.0",
 "dtxd": "450.2",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 36293888677,
-"bg": {
-"tttd": 36128888677,
-"tts": 33421308766,
-"vay": 37398200968
-}
+"tcbg": "Thô (không thang)"
 },
 "VT47A-42": {
 "src": [
@@ -16029,19 +15685,12 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"VHS",
 "Đất Việt"
 ],
-"loai": "Biệt thự Song lập",
+"loai": "SL",
 "dt": "270.1",
 "dtxd": "450.0",
-"tcbg": "Bàn giao thô - không thang",
-"gia": 35556428200,
-"bg": {
-"tttd": 35391428200,
-"tts": 32738874919,
-"vay": 36635061398
-}
+"tcbg": "Thô (không thang)"
 },
 "VT48-15": {
 "src": [
@@ -16826,19 +16475,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "270.0",
-"dtxd": "450.0",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 33137869764,
-"bg": {
-"tttd": 32972869764,
-"tts": 30500861076,
-"vay": 34132248819
-}
+"SVH"
+]
 },
 "VT56-30": {
 "src": [
@@ -16888,19 +16526,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "282.4",
-"dtxd": "442.1",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 34388026013,
-"bg": {
-"tttd": 34223026013,
-"tts": 31657108600,
-"vay": 35426229139
-}
+"SVH"
+]
 },
 "VT56-35": {
 "src": [
@@ -16998,19 +16625,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "234.0",
-"dtxd": "385.0",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 27622809258,
-"bg": {
-"tttd": 27540309258,
-"tts": 25475190989,
-"vay": 28506918617
-}
+"SVH"
+]
 },
 "VT57-05": {
 "src": [
