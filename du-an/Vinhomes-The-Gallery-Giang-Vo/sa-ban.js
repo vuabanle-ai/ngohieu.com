@@ -251,7 +251,7 @@ const roofTex = (() => {
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
 })();
 const gR = new THREE.BufferGeometry(); gR.setAttribute('position', new THREE.Float32BufferAttribute(RF.P, 3)); gR.setAttribute('uv', new THREE.Float32BufferAttribute(RF.UV, 2)); gR.setAttribute('color', new THREE.Float32BufferAttribute(RF.C, 3)); gR.computeVertexNormals();
-const roofM = new THREE.Mesh(gR, new THREE.MeshBasicMaterial({ map: roofTex, vertexColors: true }));
+const roofM = new THREE.Mesh(gR, new THREE.MeshBasicMaterial({ map: roofTex, vertexColors: true, side: THREE.DoubleSide }));
 roofM.visible = false; scene.add(roofM);
 const lotOfR = new Int32Array(RF.P.length / 3); lots.forEach(L => lotOfR.fill(L.i, L.sR, L.sR + L.nR));
 const colR = gR.attributes.color;
