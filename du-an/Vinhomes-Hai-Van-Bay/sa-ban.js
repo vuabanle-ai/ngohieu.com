@@ -527,24 +527,60 @@ const BOAT_ROUTES = [
 ];
 const boats = [];
 {
-  const hullS = new THREE.Shape(); hullS.moveTo(-15, -3.6); hullS.lineTo(9, -3.6); hullS.quadraticCurveTo(15, -2.6, 17, 0); hullS.quadraticCurveTo(15, 2.6, 9, 3.6); hullS.lineTo(-15, 3.6); hullS.closePath();
-  const hullG = new THREE.ExtrudeGeometry(hullS, { depth: 2.2, bevelEnabled: false }); hullG.rotateX(-Math.PI / 2);
-  const deckS = new THREE.Shape(); deckS.moveTo(-14.3, -3); deckS.lineTo(8.6, -3); deckS.quadraticCurveTo(13.8, -2.1, 15.6, 0); deckS.quadraticCurveTo(13.8, 2.1, 8.6, 3); deckS.lineTo(-14.3, 3); deckS.closePath();
-  const deckG = new THREE.ShapeGeometry(deckS); deckG.rotateX(-Math.PI / 2);
-  const white = new THREE.MeshStandardMaterial({ color: 0xfbfbf8, roughness: .35 }), navy = new THREE.MeshStandardMaterial({ color: 0x14284b, roughness: .4 });
-  const teak = new THREE.MeshStandardMaterial({ color: 0xc8955a, roughness: .7 }), glass = new THREE.MeshStandardMaterial({ color: 0x1d2e3d, roughness: .15, metalness: .4 });
-  const wakeC = document.createElement('canvas'); wakeC.width = 64; wakeC.height = 256; { const g = wakeC.getContext('2d'), gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(22, 256); g.lineTo(42, 256); g.lineTo(64, 0); g.lineTo(0, 0); g.fill() }
-  const wakeT = new THREE.CanvasTexture(wakeC), wakeG = new THREE.PlaneGeometry(22, 60); wakeG.rotateX(-Math.PI / 2); wakeG.rotateY(Math.PI / 2); wakeG.translate(-14 - 30, 0, 0);
+  // ---- vỏ tàu: dựng từ các mặt cắt ngang (mũi thon nhọn, đáy chữ V, mạn cong lên ở mũi, vạch sơn xanh sát mặt nước) ----
+  const L0 = -13, L1 = 13, NS = 26, BEAM = 3.1;
+  const beam = x => x < 1 ? BEAM * (1 - .06 * ((1 - x) / 14) ** 2) : BEAM * Math.sqrt(Math.max(0, 1 - ((x - 1) / (L1 - 1 + .02)) ** 2.2));
+  const sheer = x => 2.0 + .9 * ((x - L0) / (L1 - L0)) ** 2.4;
+  const keel = x => -.9 + 2.1 * Math.max(0, (x - 4) / 9) ** 2;
+  const C_HULL = [1, 1, 1], C_STRIPE = [.05, .13, .27], C_BOT = [.55, .1, .1];
+  const pos = [], col = [], idx = [];
+  // mỗi mặt cắt: các điểm từ sống đáy lên mép mạn (một bên), z dương; bên kia đối xứng
+  const prof = x => { const b = beam(x), k = keel(x), s = sheer(x);
+    return [[0, k, C_BOT], [b * .55, k + .35 * (1 - Math.min(1, k + .9)), C_BOT], [b * .92, -.05, C_BOT], [b * .97, .05, C_STRIPE], [b, .55, C_STRIPE], [b, .62, C_HULL], [b * 1.0, s, C_HULL]] };
+  const NP = 7;
+  for (let i = 0; i <= NS; i++) {
+    const x = L0 + (L1 - L0) * i / NS, P = prof(x);
+    for (const sgn of [1, -1]) for (const [w, y, c] of P) { pos.push(x, y, sgn * w); col.push(...c) }
+  }
+  const at = (i, side, j) => i * NP * 2 + side * NP + j;
+  for (let i = 0; i < NS; i++) for (let side = 0; side < 2; side++) for (let j = 0; j < NP - 1; j++) {
+    const a = at(i, side, j), b = at(i + 1, side, j), c = at(i + 1, side, j + 1), d = at(i, side, j + 1);
+    if (side === 0) idx.push(a, d, b, b, d, c); else idx.push(a, b, d, b, c, d);
+  }
+  // đuôi phẳng (transom)
+  { const base = pos.length / 3, P = prof(L0); pos.push(L0, 1, 0); col.push(...C_HULL);
+    for (let j = 0; j < NP - 1; j++) { idx.push(base, at(0, 0, j + 1), at(0, 0, j)); idx.push(base, at(0, 1, j), at(0, 1, j + 1)) } }
+  const hullG = new THREE.BufferGeometry(); hullG.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hullG.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); hullG.setIndex(idx); hullG.computeVertexNormals();
+  // sàn: dải tam giác theo mép mạn
+  const dp = [], di = [];
+  for (let i = 0; i <= NS; i++) { const x = L0 + (L1 - L0) * i / NS, b = beam(x) * .985, s = sheer(x) - .05; dp.push(x, s, b, x, s, -b) }
+  for (let i = 0; i < NS; i++) { const a = i * 2; di.push(a, a + 2, a + 1, a + 1, a + 2, a + 3) }
+  const deckG = new THREE.BufferGeometry(); deckG.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3)); deckG.setIndex(di); deckG.computeVertexNormals();
+  // thân cabin: mặt cắt dọc có kính chắn gió nghiêng, đùn theo bề ngang
+  const side = (pts, w, x0 = 0) => { const s = new THREE.Shape(); pts.forEach(([x, y], k) => k ? s.lineTo(x + x0, y) : s.moveTo(x + x0, y)); const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: true, bevelThickness: .12, bevelSize: .12, bevelSegments: 2 }); g.translate(0, 0, -w / 2); return g };
+  const cabG = side([[-10, 2.1], [-10, 3.9], [.2, 3.9], [4.6, 2.5], [5.4, 2.1]], 4.9);
+  const glsG = side([[-9.6, 2.85], [3.0, 2.85], [1.4, 3.55], [-9.6, 3.55]], 4.95, .06);
+  const flyG = side([[-8.6, 3.9], [-8.6, 4.8], [-1.6, 4.8], [.4, 3.9]], 4.2);
+  const fglG = side([[-8.3, 4.15], [-.4, 4.15], [-1.4, 4.6], [-8.3, 4.6]], 4.25, .05);
+  const topG = side([[-7.8, 6.0], [-2.2, 6.0], [-1.6, 6.15], [-7.8, 6.15]], 4.6);
+  const arch = side([[-6.2, 4.8], [-5.6, 4.8], [-4.9, 6.0], [-5.5, 6.0]], 4.4);
+  const swim = new THREE.BoxGeometry(1.3, .14, 5.6); swim.translate(L0 - .6, .55, 0);
+  const pole = new THREE.CylinderGeometry(.05, .05, 1.2, 5); pole.translate(-3.2, 6.7, 0);
+  // lan can quanh mũi
+  const rail = []; for (let i = 13; i <= NS; i++) { const x = L0 + (L1 - L0) * i / NS; rail.push(new THREE.Vector3(x, sheer(x) + .55, beam(x) * .9)) }
+  for (let i = NS; i >= 13; i--) { const x = L0 + (L1 - L0) * i / NS; rail.push(new THREE.Vector3(x, sheer(x) + .55, -beam(x) * .9)) }
+  const railG = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rail), 40, .045, 4, false);
+  const hullM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .28, metalness: .05, side: THREE.DoubleSide });
+  const white = new THREE.MeshStandardMaterial({ color: 0xf7f7f4, roughness: .3 }), steel = new THREE.MeshStandardMaterial({ color: 0xc9ced4, roughness: .25, metalness: .8 });
+  const teak = new THREE.MeshStandardMaterial({ color: 0xb98450, roughness: .75 }), glass = new THREE.MeshStandardMaterial({ color: 0x15202b, roughness: .08, metalness: .6 });
+  const hullDark = hullM.clone(); hullDark.vertexColors = true; hullDark.color = new THREE.Color(0x2a3d5c);
+  const wakeC = document.createElement('canvas'); wakeC.width = 64; wakeC.height = 256; { const g = wakeC.getContext('2d'), gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(24, 256); g.lineTo(40, 256); g.lineTo(64, 0); g.lineTo(0, 0); g.fill() }
+  const wakeT = new THREE.CanvasTexture(wakeC), wakeG = new THREE.PlaneGeometry(16, 45); wakeG.rotateX(-Math.PI / 2); wakeG.rotateY(Math.PI / 2); wakeG.translate(L0 - 22.5, 0, 0);
   function makeBoat(k) {
-    const b = new THREE.Group();
-    const hull = new THREE.Mesh(hullG, k % 2 ? navy : white); b.add(hull);
-    const deck = new THREE.Mesh(deckG, teak); deck.position.y = 2.25; b.add(deck);
-    const c1 = new THREE.Mesh(new THREE.BoxGeometry(14, 2.4, 5.2), white); c1.position.set(-1.5, 3.4, 0); b.add(c1);
-    const w1 = new THREE.Mesh(new THREE.BoxGeometry(14.2, .9, 5.4), glass); w1.position.set(-1.5, 3.6, 0); b.add(w1);
-    const c2 = new THREE.Mesh(new THREE.BoxGeometry(8, 1.8, 4.4), white); c2.position.set(-3, 5.5, 0); b.add(c2);
-    const w2 = new THREE.Mesh(new THREE.BoxGeometry(8.2, .7, 4.6), glass); w2.position.set(-3, 5.6, 0); b.add(w2);
-    const wake = new THREE.Mesh(wakeG, new THREE.MeshBasicMaterial({ map: wakeT, transparent: true, depthWrite: false })); wake.position.y = .15; wake.renderOrder = 1; b.add(wake);
-    b.traverse(o => { if (o.isMesh && o !== wake) o.renderOrder = 4 });
+    const b = new THREE.Group(), add = (g, m) => { const o = new THREE.Mesh(g, m); o.renderOrder = 4; b.add(o); return o };
+    add(hullG, k % 3 === 1 ? hullDark : hullM); add(deckG, teak); add(swim, teak);
+    add(cabG, white); add(glsG, glass); add(flyG, white); add(fglG, glass); add(topG, white); add(arch, white); add(pole, steel); add(railG, steel);
+    const wake = new THREE.Mesh(wakeG, new THREE.MeshBasicMaterial({ map: wakeT, transparent: true, depthWrite: false })); wake.position.y = .12; wake.renderOrder = 1; b.add(wake);
     scene.add(b); return b;
   }
   let k = 0;
@@ -557,11 +593,11 @@ const boats = [];
 const _bp = new THREE.Vector3(), _bt = new THREE.Vector3();
 function updateBoats(t) {
   const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360), ppu = canvas.clientHeight / (2 * hh);
-  const sc = Math.min(10, Math.max(1, 34 / (ppu * 32)));   // thuyền dài ~32 m; khi xem xa phóng lên để vẫn thấy (~34 px)
+  const sc = Math.min(5, Math.max(1, 16 / (ppu * 27)));   // du thuyền dài ~27 m; xem xa chỉ phóng lên vừa đủ thấy (~16 px)
   for (const B of boats) {
     let u = (B.u0 + B.dir * B.v * t / 1000 / B.len) % 1; if (u < 0) u += 1;
     B.curve.getPointAt(u, _bp); B.curve.getTangentAt(u, _bt); if (B.dir < 0) _bt.negate();
-    B.m.position.set(_bp.x, .4 + Math.sin(t / 700 + B.ph) * .25, _bp.z);
+    B.m.position.set(_bp.x, .05 + Math.sin(t / 700 + B.ph) * .12, _bp.z);
     B.m.rotation.set(Math.sin(t / 900 + B.ph) * .03, Math.atan2(-_bt.z, _bt.x), Math.sin(t / 800 + B.ph) * .02, 'YXZ');
     B.m.scale.setScalar(sc);
   }
