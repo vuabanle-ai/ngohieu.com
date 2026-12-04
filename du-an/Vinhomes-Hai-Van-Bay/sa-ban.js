@@ -202,13 +202,41 @@ function atlas(list, CW, CH, linesOf) {
     m.renderOrder = 2; scene.add(m); roofMeshes.push(m);
   }
 }
-function drawRoofs() {
-  roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); roofMeshes.length = 0;
-  const priced = mode === 'mo-ban' ? lots.filter(L => L.av && tttd(AVL[L.code])) : [];
-  const ps = new Set(priced);
-  atlas(lots.filter(L => !ps.has(L) && (L.ck || L.sd)), 128, 40, L => [[L.code, '#1c1d21', .5, .6]]);
-  // căn còn hàng: mã căn + ô đỏ giá TTTĐ
-  atlas(priced, 256, 84, L => [[L.code, '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])).replace(' tỷ', ''), '#fff', .74, .4]]);
+function drawRoofs() {}   // mặt bằng CĐT đã có mã căn: không in chữ đè lên ô căn
+// ---------- giá bán: ô đỏ chữ trắng nổi trên đầu căn còn hàng (mũi nhọn chỉ xuống căn) ----------
+const badges = [];
+for (const L of lots) {
+  const q = AVL[L.code], gia = q && tttd(q); if (!gia) continue;
+  const cn = document.createElement('canvas'); cn.width = 360; cn.height = 150; const g = cn.getContext('2d');
+  const t = (gia / 1e9).toFixed(2).replace('.', ',') + ' tỷ';
+  g.fillStyle = '#d7261e'; g.strokeStyle = '#fff'; g.lineWidth = 8;
+  g.beginPath(); g.roundRect(8, 8, 344, 104, 24); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(156, 108); g.lineTo(204, 108); g.lineTo(180, 144); g.closePath(); g.fill();
+  let px = 70; g.font = F(px); while (g.measureText(t).width > 310 && px > 30) { px -= 2; g.font = F(px) }
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 180, 62);
+  const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
+  sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; sp.visible = false; scene.add(sp);
+  badges.push({ sp, L, gia });
+}
+badges.sort((a, b) => a.gia - b.gia);
+function placeBadges() {
+  const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360);
+  const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * hh);   // điểm ảnh / mét
+  const wpx = 74, hpx = wpx * 150 / 360, w = wpx / ppu, h = hpx / ppu;           // biển cố định ~74 px trên màn hình
+  const show = ppu > .35, kept = [], pv = new THREE.Vector3();
+  for (const b of badges) {
+    let vis = show;
+    if (vis) {
+      pv.set(b.L.cx, .6, b.L.cz).project(camera);
+      const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh - hpx / 2;
+      if (x < -wpx || x > cw + wpx || y < -hpx || y > chh + hpx) vis = false;
+      else if (kept.some(([kx, ky]) => Math.abs(kx - x) < wpx + 2 && Math.abs(ky - y) < hpx + 2)) vis = false;
+      else kept.push([x, y]);
+    }
+    b.sp.visible = vis; if (!vis) continue;
+    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, .6, b.L.cz);
+  }
 }
 // ---------- labels ----------
 const lbBox = $('labels'); const labels = [];
@@ -418,7 +446,8 @@ function chiCan(L, size = 900) {
 const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let down = null;
 function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-  ray.setFromCamera(mp, camera); const hit = ray.intersectObject(mesh)[0];
+  ray.setFromCamera(mp, camera); const bh = ray.intersectObjects(badges.filter(b => b.sp.visible).map(b => b.sp))[0]; if (bh) return lots[bh.object.userData.lot];
+  const hit = ray.intersectObject(mesh)[0];
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; stopRot() });
@@ -488,7 +517,7 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); updateNet(t);
+  controls.update(); updateNet(t); placeBadges();
   { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > .7; cdMeshes.forEach(m => { m.visible = on; if (on && m.userData.load) m.userData.load() }) } renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
