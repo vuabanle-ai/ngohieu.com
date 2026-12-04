@@ -103,7 +103,7 @@ function loadSat(T) {
   T.st = 1; satLoading++;
   const [z, x, y] = T.key.split('/');
   satL.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, tex => {
-    satLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    satLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.minFilter = THREE.LinearMipmapLinearFilter;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(T.cs.flatMap(([a, b]) => [a, 0, b]), 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
@@ -123,18 +123,18 @@ function updateSat(now) {
   if (!SAT_ON) return;
   const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360) * (FLAT ? 1 : 2.5), hw = hh * camera.aspect;
   const spm = canvas.clientHeight * renderer.getPixelRatio() / (2 * hh), tx = controls.target.x, tz = controls.target.z;
-  const zt = Math.max(13, Math.min(18, Math.round(Math.log2(146000 * spm / 0.49 / 1.4))));
+  const zt = Math.max(13, Math.min(19, Math.round(Math.log2(146000 * spm / 0.49)) + 1));   // nét: 1 px ảnh ≤ 1 px màn hình, tối đa zoom 19
   const want = [];
   // nền thô luôn có (z13-14) + mức chi tiết theo độ phóng
   for (const z of [...new Set([13, 14, Math.min(zt, 15), zt])]) {
     const m = z < zt ? 2.2 : 1.25, L = tilesIn(z, tx - hw * m - 3000 * (z <= 14), tz - hh * m - 3000 * (z <= 14), tx + hw * m + 3000 * (z <= 14), tz + hh * m + 3000 * (z <= 14));
-    if (L.length > 90) continue;
+    if (L.length > (z === zt ? 220 : 90)) continue;
     for (const T of L) { T.used = ++satUse; if (T.m) T.m.visible = true; else if (!T.st) want.push(T) }
   }
   want.sort((a, b) => b.z - a.z);
-  for (const T of want) { if (satLoading >= 8) break; loadSat(T) }
+  for (const T of want) { if (satLoading >= 12) break; loadSat(T) }
   const live = [...SATT.values()].filter(T => T.st === 2);
-  if (live.length > 260) live.sort((a, b) => a.used - b.used).slice(0, live.length - 260).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
+  if (live.length > 480) live.sort((a, b) => a.used - b.used).slice(0, live.length - 260).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
 }
 scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.background);
 
@@ -185,7 +185,7 @@ const ftex = (() => { const cn = document.createElement('canvas'); cn.width = 25
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const im = new Image(); im.onload = () => { g.drawImage(im, 0, 0); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=4';
   return t })();
-const B3 = { P: [], N: [], UV: [], C: [] };
+const B3 = { P: [], N: [], UV: [], C: [] }; const RF = { P: [], UV: [], C: [] };
 const UT = (tile, a) => (tile * 256 + 2 + a * 252) / (256 * NT);
 function q3(a, b, c, d, n, uv) { for (const [p, t] of [[a, uv[0]], [b, uv[1]], [c, uv[2]], [a, uv[0]], [c, uv[2]], [d, uv[3]]]) { B3.P.push(...p); B3.N.push(...n); B3.UV.push(...t); B3.C.push(1, 1, 1) } }
 const PW = lots.map(L => L.poly.map(([x, z]) => [X(x), Z(z)]));
@@ -210,17 +210,45 @@ for (const L of lots) {
       const ok = ((B[2] - A[2]) * H3) * nx + (-(B[0] - A[0]) * H3) * nz;   // pháp tuyến (B−A)×(D−A)
       if (ok < 0) q3(A, B, C, D, [nx, 0, nz], [[u0, 0], [u1, 0], [u1, 1], [u0, 1]]); else q3(B, A, D, C, [nx, 0, nz], [[u0, 0], [u1, 0], [u1, 1], [u0, 1]]) } }
   // mái bằng + tum
-  const v2 = pts.map(p => new THREE.Vector2(p[0], p[1])), tr = THREE.ShapeUtils.triangulateShape(v2, []), ur = [UT(18, .5), .5];
+  L.n3 = B3.P.length / 3 - L.s3;
+  // mái bằng: lớp riêng, in mã căn + thông số (texture canvas phủ toàn khu, UV theo toạ độ)
+  L.pw = pts; L.sR = RF.P.length / 3;
+  const v2 = pts.map(p => new THREE.Vector2(p[0], p[1])), tr = THREE.ShapeUtils.triangulateShape(v2, []);
   for (const [a, b, c] of tr) { const A = [pts[a][0], H3, pts[a][1]], B = [pts[b][0], H3, pts[b][1]], C = [pts[c][0], H3, pts[c][1]];
     const up = (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]);
-    for (const P of up > 0 ? [A, B, C] : [A, C, B]) { B3.P.push(...P); B3.N.push(0, 1, 0); B3.UV.push(...ur); B3.C.push(1, 1, 1) } }
-  L.n3 = B3.P.length / 3 - L.s3;
+    for (const P of up > 0 ? [A, B, C] : [A, C, B]) { RF.P.push(...P); RF.UV.push(.5 + P[0] / W, .5 - P[2] / H); RF.C.push(1, 1, 1) } }
+  L.nR = RF.P.length / 3 - L.sR;
 }
 const g3 = new THREE.BufferGeometry();
 g3.setAttribute('position', new THREE.Float32BufferAttribute(B3.P, 3)); g3.setAttribute('normal', new THREE.Float32BufferAttribute(B3.N, 3));
 g3.setAttribute('uv', new THREE.Float32BufferAttribute(B3.UV, 2)); g3.setAttribute('color', new THREE.Float32BufferAttribute(B3.C, 3));
 const bld = new THREE.Mesh(g3, new THREE.MeshLambertMaterial({ map: ftex, vertexColors: true }));
 bld.visible = false; scene.add(bld);
+const roofTex = (() => {
+  const CWp = small ? 3072 : 6144, CHp = Math.round(CWp * H / W), k = CWp / W, cn = document.createElement('canvas'); cn.width = CWp; cn.height = CHp;
+  const g = cn.getContext('2d'); g.lineJoin = 'round'; const P = (x, z) => [(x + W / 2) * k, (z + H / 2) * k];
+  const n1 = v => (+v).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+  for (const L of lots) {
+    g.beginPath(); L.pw.forEach(([x, z], i) => { const [u, v] = P(x, z); i ? g.lineTo(u, v) : g.moveTo(u, v) }); g.closePath();
+    g.fillStyle = '#efe9df'; g.fill(); g.strokeStyle = '#a99c88'; g.lineWidth = Math.max(1.5, k * .35); g.stroke();
+    let cx = 0, cz = 0; L.pw.forEach(p => { cx += p[0]; cz += p[1] }); cx /= L.pw.length; cz /= L.pw.length;
+    const A = L.ax; let ang = Math.atan2(A.uz, A.ux); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
+    const len = A.len * k * .86, wid = A.wid * k * .9, [g1, b1, o1, w1] = L.info, [u, v] = P(cx, cz);
+    const lines = [[L.code, 800, .34], [`XD ${n1(g1)} m²`, 600, .2], [`T1 ${n1(b1)} · BS ${n1(o1)} m²`, 600, .2], [w1 ? `${MAU[w1] || ''} ${w1}`.trim() : '', 600, .18]].filter(l => l[0]);
+    g.save(); g.translate(u, v); g.rotate(ang); g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tot = lines.reduce((s, l) => s + l[2], 0) * 1.12; let y = -wid * tot / 2;
+    for (const [t, fw, f] of lines) { let px = wid * f; g.font = `${fw} ${px}px "Be Vietnam Pro",Arial,sans-serif`;
+      while (g.measureText(t).width > len && px > 4) { px *= .92; g.font = `${fw} ${px}px "Be Vietnam Pro",Arial,sans-serif` }
+      const lh = wid * f * 1.12; y += lh / 2; g.fillStyle = fw === 800 ? '#7a1020' : '#3d362d'; g.fillText(t, 0, y); y += lh / 2 }
+    g.restore();
+  }
+  const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+})();
+const gR = new THREE.BufferGeometry(); gR.setAttribute('position', new THREE.Float32BufferAttribute(RF.P, 3)); gR.setAttribute('uv', new THREE.Float32BufferAttribute(RF.UV, 2)); gR.setAttribute('color', new THREE.Float32BufferAttribute(RF.C, 3)); gR.computeVertexNormals();
+const roofM = new THREE.Mesh(gR, new THREE.MeshBasicMaterial({ map: roofTex, vertexColors: true }));
+roofM.visible = false; scene.add(roofM);
+const lotOfR = new Int32Array(RF.P.length / 3); lots.forEach(L => lotOfR.fill(L.i, L.sR, L.sR + L.nR));
+const colR = gR.attributes.color;
 // ---------- 2 tòa tháp văn phòng & dịch vụ 40 và 39 tầng (khối đế 5 tầng) theo phối cảnh CĐT ----------
 // chân đế lấy từ mặt bằng 3D CĐT; 1 đơn vị ≈ 0,49 m: tầng ≈ 4 m ≈ 8,2 đv
 const TOWERS = [{ t: [255.3, -163.8, 312.2, -19.1], p: [238.4, -182.6, 358.1, -4.1], n: 40 }, { t: [252.3, 32.4, 309.8, 146.5], p: [236.8, 28.7, 356.8, 163.3], n: 39 }];
@@ -273,9 +301,30 @@ for (const b of Object.values(SCHOOL)) {
   towerGroup.add(new THREE.Mesh(gr, new THREE.MeshBasicMaterial({ map: TEXS[0][0], side: THREE.DoubleSide })));   // mái = sân vườn mái, mái cam Vinschool trên ảnh nền
 }
 
+
+// ---------- ô tô chạy trên các tuyến đường quanh dự án (chỉ chế độ 3D) ----------
+const ROADS = {"ngockhanh": [[-273.6, 206.6], [-0.4, 205.1], [247.9, 204.2], [434.1, 202.8]], "giangvo": [[433.6, 265.4], [436.8, 14.7], [440.7, -267.4]], "delathanh": [[-273.6, 206.6], [-329.3, 178.4], [-372.4, 134.6], [-406.1, 84.5], [-433.7, 34.3], [-464.4, -9.5]], "littlegum": [[-327.8, -19.1], [-280.9, -66.1], [-240.2, -110.0], [-208.8, -160.2], [-171.2, -204.2], [-121.4, -216.7], [64.8, -218.2], [232.4, -217.1], [375.2, -216.0]], "soho1": [[-79.2, -52.5], [63.6, -52.7], [212.5, -52.8]], "ginza2": [[-46.1, 82.2], [81.2, 82.1], [211.5, 82.0]], "soho2": [[213.7, -201.4], [212.2, -10.2], [210.7, 190.4]], "ginza1": [[-37.7, -47.6], [-38.6, 77.8], [-39.5, 193.8]]};
+const cars = [], carGroup = new THREE.Group(); carGroup.visible = false; scene.add(carGroup);
+{ const COL = [0xffffff, 0x1e2a38, 0xc8102e, 0x9aa3ab, 0x2f5fa8, 0xe8e2d4, 0x3a3a3a], body = new THREE.BoxGeometry(9, 3.4, 4), cab = new THREE.BoxGeometry(5, 2.4, 3.6);
+  const glass = new THREE.MeshLambertMaterial({ color: 0x2b3a46 });
+  for (const [name, P] of Object.entries(ROADS)) {
+    const seg = []; let tot = 0; for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seg.push(l); tot += l }
+    const n = Math.max(2, Math.round(tot / (name.length > 7 ? 70 : 110)));
+    for (let k = 0; k < n; k++) { const dir = k % 2 ? 1 : -1, m = new THREE.Group();
+      const b = new THREE.Mesh(body, new THREE.MeshLambertMaterial({ color: COL[(k * 3 + name.length) % COL.length] })); b.position.y = 2.2;
+      const c = new THREE.Mesh(cab, glass); c.position.set(-.5, 4.9, 0); m.add(b, c); carGroup.add(m);
+      cars.push({ m, P, seg, tot, s: Math.random() * tot, v: (14 + Math.random() * 10) * dir, off: dir * 3.2 }) } } }
+let carT = 0;
+function moveCars(t) {
+  const dt = Math.min(.05, (t - carT) / 1000); carT = t; if (!carGroup.visible) return;
+  for (const c of cars) { c.s = (c.s + c.v * dt + c.tot) % c.tot; let s = c.s, i = 0; while (i < c.seg.length - 1 && s > c.seg[i]) { s -= c.seg[i]; i++ }
+    const a = c.P[i], b = c.P[i + 1], f = Math.min(1, s / c.seg[i]), dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = -dz / l, nz = dx / l;
+    c.m.position.set(a[0] + dx * f + nx * c.off, 0, a[1] + dz * f + nz * c.off); c.m.rotation.y = Math.atan2(-dz, dx) + (c.v < 0 ? Math.PI : 0) }
+}
 const lotOf3 = new Int32Array(B3.P.length / 3); lots.forEach(L => lotOf3.fill(L.i, L.s3, L.s3 + L.n3));
 const col3 = g3.attributes.color, BASE3 = Float32Array.from(B3.C);
 function paint3(L) {
+  { const [c, a] = fillOf(L), k = a ? Math.min(.6, a) : 0; for (let j = L.sR; j < L.sR + L.nR; j++) colR.setXYZ(j, 1 - k + c.r * k, 1 - k + c.g * k, 1 - k + c.b * k); colR.needsUpdate = true }
   const [c, a] = fillOf(L), k = a ? Math.min(.75, a) : 0;
   for (let j = L.s3; j < L.s3 + L.n3; j++) { const r = BASE3[j * 3], g = BASE3[j * 3 + 1], b = BASE3[j * 3 + 2];
     col3.setXYZ(j, r * (1 - k) + c.r * k * 1.4, g * (1 - k) + c.g * k * 1.4, b * (1 - k) + c.b * k * 1.4) }
@@ -594,7 +643,7 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mp, camera);
   const bh = ray.intersectObjects(badges.filter(b => b.sp.visible).map(b => b.sp))[0]; if (bh) return lots[bh.object.userData.lot];
-  if (!FLAT) { const h3 = ray.intersectObject(bld)[0]; return h3 ? lots[lotOf3[h3.face.a]] : null }
+  if (!FLAT) { const h3 = ray.intersectObjects([bld, roofM])[0]; return h3 ? lots[(h3.object === roofM ? lotOfR : lotOf3)[h3.face.a]] : null }
   const hit = ray.intersectObject(mesh)[0];
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
@@ -649,7 +698,7 @@ function legend() {
 let rot = false;
 function stopRot() { rot = false }
 $('bRot').textContent = 'Xem 3D'; $('bRot').title = 'Chuyển giữa mặt bằng nhìn thẳng và góc nghiêng 3D';
-$('bRot').onclick = () => { FLAT = !FLAT; applyMode(); bld.visible = !FLAT; towerGroup.visible = !FLAT; mesh.visible = FLAT; window.__track && window.__track('xem_3d', { on: !FLAT }); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
+$('bRot').onclick = () => { FLAT = !FLAT; applyMode(); bld.visible = !FLAT; roofM.visible = !FLAT; towerGroup.visible = !FLAT; carGroup.visible = !FLAT; mesh.visible = FLAT; window.__track && window.__track('xem_3d', { on: !FLAT }); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
   if (FLAT) VIEWS['toan-canh'](); else flyTo(60, -20, 1150 / Math.min(1, camera.aspect * 1.1), 1.12, -2.3) };   // 3D: nhìn từ hồ Giảng Võ vào như phối cảnh CĐT
 const wide = () => matchMedia('(min-width:1181px)').matches;
 function openSide() { $('side').classList.remove('closed'); if (!wide()) $('side').classList.add('open') }
@@ -669,7 +718,7 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); updateSat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
+  controls.update(); moveCars(t); updateSat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
