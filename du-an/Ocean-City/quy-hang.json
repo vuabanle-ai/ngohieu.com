@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "05:05 04/12/2026",
+"updated": "08:51 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -951,12 +951,12 @@
 ],
 "loai": "Shophouse",
 "dt": "84.0",
-"dtxd": "316.6",
+"dtxd": "317.0",
 "tcbg": "Hoàn thiện",
 "gia": 18778527031,
 "bg": {
-"tttd": 15625000000,
-"tts": 14452000000
+"tts": 15379000000,
+"vay": 16172000000
 }
 },
 "KĐ5-73": {
@@ -1497,14 +1497,13 @@
 "src": [
 "Đất Việt"
 ],
-"loai": "Biệt thự song lập - Shop",
+"loai": "Biệt thự song lập- Shop",
 "dt": "153.0",
 "dtxd": "351.1",
 "tcbg": "Thô",
 "gia": 29360348434,
 "bg": {
-"tttd": 26450000000,
-"tts": 24471000000,
+"tts": 26070000000,
 "vay": 27372000000
 }
 },
@@ -1852,32 +1851,6 @@
 }
 ]
 },
-"KĐ8-131": {
-"src": [
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 19136666462,
-"bg": {
-"tttd": 15923000000,
-"tts": 14728000000
-}
-},
-"KĐ8-133": {
-"src": [
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 19136666462,
-"bg": {
-"tttd": 15923000000,
-"tts": 14728000000
-}
-},
 "KĐ8-139": {
 "src": [
 "5S"
@@ -1894,19 +1867,6 @@
 "vay": 15426000000
 },
 "quy": "Độc quyền 5S"
-},
-"KĐ8-140": {
-"src": [
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 18384996985,
-"bg": {
-"tttd": 15291000000,
-"tts": 14140000000
-}
 },
 "KĐ8-141": {
 "src": [
@@ -5499,20 +5459,6 @@
 }
 ]
 },
-"VTĐ-20": {
-"src": [
-"Đất Việt"
-],
-"loai": "Liền kề",
-"dtxd": "277.7",
-"tcbg": "Thô",
-"gia": 18227232599,
-"bg": {
-"tttd": 18135000000,
-"tts": 16773000000,
-"vay": 18771000000
-}
-},
 "VTĐ-21": {
 "src": [
 "Mayhomes",
@@ -5701,6 +5647,7 @@
 "Đất Việt"
 ],
 "loai": "Liền kề",
+"dt": "75.0",
 "dtxd": "277.7",
 "tcbg": "Thô",
 "gia": 18229899907,
@@ -7798,6 +7745,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
+"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23962996815,
@@ -9226,19 +9174,6 @@
 "tcbg": "Thô",
 "gia": 27078382676
 },
-"ĐLBM-112": {
-"src": [
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dtxd": "454.5",
-"tcbg": "Thô",
-"gia": 31304101372,
-"bg": {
-"tttd": 26043000000,
-"tts": 24086000000
-}
-},
 "ĐLBM-116": {
 "src": [
 "Đất Việt"
@@ -9747,6 +9682,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "120.0",
 "dtxd": "462.6",
 "tcbg": "Thô",
 "gia": 29613134708,
@@ -16994,6 +16930,24 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"KĐ8-131": {
+"loai": "Shophouse",
+"gia": 19136666462,
+"since": "04/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ8-133": {
+"loai": "Shophouse",
+"gia": 19136666462,
+"since": "04/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ8-140": {
+"loai": "Shophouse",
+"gia": 18384996985,
+"since": "04/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ8-155": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -19090,6 +19044,12 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"VTĐ-20": {
+"loai": "Liền kề",
+"gia": 18227232599,
+"since": "04/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VTĐ-22": {
 "loai": "Liền kề",
 "dt": "100.0",
@@ -20189,6 +20149,12 @@
 "dtxd": "401.3",
 "tcbg": "Thô",
 "gia": 27078382676
+},
+"ĐLBM-112": {
+"loai": "Shophouse",
+"gia": 31304101372,
+"since": "04/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-114": {
 "since": "26/11/2026",
