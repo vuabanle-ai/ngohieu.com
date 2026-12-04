@@ -183,6 +183,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
  <img src="anh/sa-ban-2.jpg" data-z="anh/sa-ban-2.jpg" alt="Khối đế và mặt hồ trước Gamuda Central Park trên sa bàn" loading="lazy">
  <img src="anh/sa-ban-3.jpg" data-z="anh/sa-ban-3.jpg" alt="Toàn cảnh các tòa tháp Gamuda Central Park lên đèn" loading="lazy">
  <img src="anh/sa-ban-4.jpg" data-z="anh/sa-ban-4.jpg" alt="Tháp Gamuda Central Park nhìn từ góc đường" loading="lazy">
+ <img src="anh/sa-ban-5.jpg" data-z="anh/sa-ban-5.jpg" alt="Sa bàn nhìn từ trên cao: 3 tòa chữ Y Arden, Brighton, Claremont xếp thẳng hàng" loading="lazy" style="grid-column:span 4;aspect-ratio:auto">
 </div>
  <div class="sec">Mô hình mặt cắt tháp Brighton <small>· 3 cánh B1, B2, B3 – ảnh mô hình tại nhà mẫu, mang tính minh họa</small></div><div class="gal">
  <img src="mat-cat/B1.jpg" data-z="mat-cat/B1.jpg" alt="Mô hình mặt cắt căn hộ cánh B1 tháp Brighton" loading="lazy">
@@ -447,14 +448,14 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  const THREE = await import('three');
  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
  const box = $('g3'), S = 1 / 16, H = 3.2, POD = 5 * 4.4;
- const cx = 585, cz = 810;
+ const cx = 705, cz = 810, DX = 1590;
  const W = ([x, z]) => [(x - cx) * S, (z - cz) * S];
  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace; box.appendChild(renderer.domElement);
  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x1d2633, 420, 900);
  const cam = new THREE.PerspectiveCamera(38, 1, 1, 3000);
- cam.position.set(40, 115, 390);
- const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(5, 50, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 30; ctl.maxDistance = 700;
+ cam.position.set(-150, 230, 430);
+ const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, 40, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 30; ctl.maxDistance = 700;
  scene.add(new THREE.HemisphereLight(0xc9d6ea, 0x3a3328, 1.15));
  const sun = new THREE.DirectionalLight(0xffe2bf, 1.25); sun.position.set(-160, 220, 260); scene.add(sun);
  const fill = new THREE.DirectionalLight(0x9fb4d8, 0.5); fill.position.set(200, 120, -200); scene.add(fill);
@@ -499,22 +500,26 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  // --- nền: mặt nước hồ, đường, khu đất, cây ---
  const flat = (w, d, c, x, z, y = 0, em = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ color: c, emissive: em ? c : 0, emissiveIntensity: em })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
  flat(1400, 1400, 0x2f3a2c, 0, 0, -0.2);
- flat(420, 46, 0x1f7fc0, 0, 108, 0.05, 0.35);
+ flat(420, 46, 0x1f7fc0, 0, -108, 0.05, 0.35); flat(420, 30, 0x3b3d42, 0, 92, 0.07);
  flat(420, 16, 0x3b3d42, 0, 75, 0.08); flat(420, 16, 0x3b3d42, 0, -76, 0.08); flat(16, 170, 0x3b3d42, -150, 0, 0.09); flat(16, 170, 0x3b3d42, 150, 0, 0.09);
- const OTHERW = [strip([-420, 60], [-750, 720], 360), strip([-750, 840], [-480, 1620], 330), strip([1680, 750], [2310, 750], 300), strip([2340, 510], [2730, 1350], 330)];
- const SITE = [[700, 410], [1000, 240], [2150, 240], [2150, 820], [2080, 860], [700, 860]].map(([x, z]) => [(x - 1230) * 3, (z - 280) * 3]);
+ // 3 tòa cùng thiết kế chữ Y (như Brighton), xếp thẳng hàng Arden – Brighton – Claremont theo sa bàn nhà mẫu
+ const WHULL = w => hull(UNITS.filter(u => u[0] === w).flatMap(u => u[3]));
+ const shift = (pts, dx) => pts.map(([x, z]) => [x + dx, z]);
+ const OTHERW = [-DX, DX].flatMap(dx => ['B1', 'B2', 'B3'].map(w => shift(WHULL(w), dx)));
+ const SITE = [[700, 410], [1000, 240], [2230, 240], [2230, 820], [2160, 860], [700, 860]].map(([x, z]) => [(x - 1230) * 3, (z - 280) * 3]);
  // khối đế TTTM + đỗ xe (tầng 1–5) phủ toàn khu, sàn tiện ích tầng 6 phía trên
  add(ext(SITE, POD, -0.01), podMat, 0);
  add(ext(SITE, 0.5, -0.03), mat(0x6b7a50), POD);
  flat(54, 13, 0x4fc3ea, (945 - cx) * S, (165 - cz) * S, POD + 0.6, 0.6);
- flat(10, 18, 0x3d8fbf, (1110 - cx) * S, (1660 - cz) * S, POD + 0.6, 0.2);
+ flat(44, 16, 0x4fc3ea, (1575 - cx) * S, (1330 - cz) * S, POD + 0.6, 0.6);
+ flat(30, 12, 0x4fc3ea, (-200 - cx) * S, (1380 - cz) * S, POD + 0.6, 0.5);
  const pip = (x, z, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, zi] = poly[i], [xj, zj] = poly[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
  // cây xanh (instanced)
  const trees = []; let ts = 7; const r = () => (ts = (ts * 9301 + 49297) % 233280) / 233280;
  for (let i = 0; i < 160; i++) trees.push([-150 + r() * 300, 60 + r() * 5, 0]);
  for (let i = 0; i < 70; i++) trees.push([-150 + r() * 300, -61 - r() * 4, 0]);
  let guard = 0; while (trees.length < 330 && guard++ < 3000) { const X = -120 + r() * 245, Z = -48 + r() * 100, px = X / S + cx, pz = Z / S + cz; if (!pip(px, pz, SITE) || TOWERS_HIT(px, pz)) continue; trees.push([X, Z, POD + 0.5]); }
- function TOWERS_HIT(px, pz) { return UNITS.some(u => pip(px, pz, hullPad(u[3]))) || OTHERW.some(w => pip(px, pz, w)) || (px > 640 && px < 900 && pz > 700 && pz < 1000); }
+ function TOWERS_HIT(px, pz) { return UNITS.some(u => pip(px, pz, hullPad(u[3]))) || OTHERW.some(w => pip(px, pz, w)) || [-DX, 0, DX].some(dx => px > 640 + dx && px < 900 + dx && pz > 700 && pz < 1000); }
  function hullPad(p) { return p; }
  const tg = new THREE.SphereGeometry(1.8, 8, 6), tm = new THREE.MeshLambertMaterial({ color: 0x3f7a3a });
  const im = new THREE.InstancedMesh(tg, tm, trees.length), M4 = new THREE.Matrix4();
@@ -536,11 +541,11 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  const yOf = l => POD + LEVELS.indexOf(l) * H;
  const TOP = POD + LEVELS.length * H;
  // Arden & Claremont: khối tháp chưa mở bán (mỗi tòa 2 cánh hình chữ V)
- const OTHER = { Arden: OTHERW.slice(0, 2), Claremont: OTHERW.slice(2) };
+ const OTHER = { Arden: OTHERW.slice(0, 3), Claremont: OTHERW.slice(3) };
  const towerMeshes = [];
  for (const [name, wings] of Object.entries(OTHER)) {
-  wings.forEach((w, i) => { const m = add(ext(w, TOP - POD), FAC8[i % 2], POD); m.userData = { tower: name }; towerMeshes.push(m); trim(w, POD, TOP - POD); });
-  const all = wings.flat(), [lx, lz] = W([all.reduce((a, p) => a + p[0], 0) / all.length, all.reduce((a, p) => a + p[1], 0) / all.length]);
+  wings.forEach((w, i) => { const m = add(ext(w, TOP - POD, -0.02), FAC8[i % 2], POD); m.userData = { tower: name }; towerMeshes.push(m); trim(w, POD, TOP - POD); });
+  const [lx, lz] = W([780 + (name === 'Arden' ? -DX : DX), 700]);
   label(name.toUpperCase(), lx, TOP + 12, lz);
  }
  // Brighton: 928 căn bấm được
@@ -548,6 +553,11 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  const wingHull = {}; const BTRIM = []; for (const w of ['B1', 'B2', 'B3']) { wingHull[w] = hull(UNITS.filter(u => u[0] === w).flatMap(u => u[3])); BTRIM.push(...trim(wingHull[w], POD, TOP - POD)); }
  for (const l of REFUGE) for (const w of ['B1', 'B2', 'B3']) { const m = add(ext(wingHull[w], H - 0.25, -0.02), refMat, yOf(l)); m.userData.lv = LEVELS.indexOf(l); }
  const core = add(ext([[700, 740], [860, 740], [860, 960], [700, 960]], TOP - POD + 6, -0.35), coreMat, POD);
+ for (const dx of [-DX, DX]) add(ext(shift([[700, 740], [860, 740], [860, 960], [700, 960]], dx), TOP - POD + 6, -0.35), coreMat, POD);
+ // biển GAMUDA LAND phát sáng trên nóc, như sa bàn nhà mẫu
+ const sign = (x, z) => { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.shadowColor = '#bfe0ff'; g.shadowBlur = 18; g.font = '800 64px "Be Vietnam Pro",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('GAMUDA LAND', 256, 50); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); sp.scale.set(24, 4.5, 1); const [X, Z] = W([x, z]); sp.position.set(X, TOP + 7, Z); scene.add(sp); return sp; };
+ const SIGNS = [];
+ for (const dx of [-DX, 0, DX]) { SIGNS.push(sign(1150 + dx, 260), sign(1180 + dx, 1380)); }
  // mặt cắt bỏ mái: ảnh mô hình mặt cắt từng cánh (đã nắn thẳng) đặt lên sàn tầng đang cắt
  const WR = {"B1": {"start": [976.0, 638.7], "d": [0.5121, -0.8589], "n": [0.8589, 0.5121], "L": 664.9, "Wd": 344.4}, "B2": {"start": [953.8, 841.0], "d": [0.5215, 0.8533], "n": [-0.8533, 0.5215], "L": 703.2, "Wd": 341.0}, "B3": {"start": [775.0, 748.5], "d": [-1.0, -0.0], "n": [0.0, -1.0], "L": 718.0, "Wd": 333.0}};
  const MC = new THREE.Group(); scene.add(MC); const tl = new THREE.TextureLoader();
@@ -581,7 +591,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   $('lg3').hidden = !loc;
   const cut = CUT < LEVELS.length - 1;
   BTRIM.forEach(o => o.visible = !cut); core.scale.y = cut ? (yOf(LEVELS[CUT]) + H - POD) / (TOP - POD + 6) : 1;
-  BLBL.visible = !cut; MC.visible = cut && SHOWMC; MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
+  BLBL.visible = !cut; SIGNS.slice(2, 4).forEach(o => o.visible = !cut); MC.visible = cut && SHOWMC; MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
   $('c3').querySelector('[data-mc]').classList.toggle('on', cut && SHOWMC);
  };
  $('cut').max = LEVELS.length - 1; $('cut').value = CUT;
