@@ -39,7 +39,7 @@ scene.fog = new THREE.Fog(0xcfe0e6, 6000, 11000);
 const camera = new THREE.PerspectiveCamera(42, 1, 2, 60000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = .08;
-controls.maxPolarAngle = Math.PI * .46; controls.minDistance = 40; controls.maxDistance = 24000;
+controls.maxPolarAngle = Math.PI * .46; controls.minDistance = 12; controls.maxDistance = 24000;
 controls.screenSpacePanning = false; controls.zoomToCursor = true;
 // chế độ xem: 'flat' = mặt bằng nhìn thẳng từ trên xuống (mặc định), '3d' = góc nghiêng xoay được
 let FLAT = true; const FP = .0005, FOV_FLAT = 18, FOV_3D = 42;
@@ -67,7 +67,47 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 const tex = new THREE.TextureLoader().load(small ? `nen-${KHU}-nho.jpg` : `nen-${KHU}.jpg`, () => { hideLoad(); if (curL) extras(curL, curQ) });
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex }));
-ground.rotation.x = -Math.PI / 2; scene.add(ground);
+ground.rotation.x = -Math.PI / 2; ground.renderOrder = -3; scene.add(ground);
+// ---------- mặt bằng nét (bản gốc chủ đầu tư 23450 px) – tải từng ô 1024 px theo độ phóng ----------
+const NET = { W: 23450, H: 18000, T: 1024, L: [[3, 4], [4, 2], [5, 1]] };   // [cấp, hệ số thu nhỏ so với bản gốc]
+const BASE_PPM = (small ? 4096 : 8192) / W;   // độ nét ảnh nền hiện có (px / mét)
+const NT = new Map(), ntL = new THREE.TextureLoader(); let ntLoading = 0, ntLast = 0, ntUse = 0;
+function ntTile(L, k, c, r) {
+  const key = L + '/' + c + '_' + r; let T = NT.get(key); if (T) return T;
+  const lw = Math.ceil(NET.W / k), lh = Math.ceil(NET.H / k), mpp = W / NET.W * k;
+  const x0 = c * NET.T, y0 = r * NET.T, tw = Math.min(NET.T, lw - x0), th = Math.min(NET.T, lh - y0);
+  T = { key, L, x: X((x0 + tw / 2) * mpp), z: Z((y0 + th / 2) * mpp), w: tw * mpp, h: th * mpp, m: null, st: 0, used: 0 }; NT.set(key, T); return T;
+}
+function ntLoad(T) {
+  T.st = 1; ntLoading++;
+  ntL.load(`net/${T.key}.jpg?v=1`, t => {
+    ntLoading--; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    T.m = new THREE.Mesh(new THREE.PlaneGeometry(T.w, T.h), new THREE.MeshBasicMaterial({ map: t, depthWrite: false }));
+    T.m.rotation.x = -Math.PI / 2; T.m.position.set(T.x, .02 * T.L, T.z); T.m.renderOrder = -2 + T.L * .1; T.m.visible = false; scene.add(T.m); T.st = 2;
+  }, undefined, () => { ntLoading--; T.st = 3 });
+}
+function updateNet(now) {
+  if (now - ntLast < 200) return; ntLast = now;
+  const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360), hw = hh * camera.aspect;
+  const spm = canvas.clientHeight * renderer.getPixelRatio() / (2 * hh);   // điểm ảnh màn hình / mét
+  for (const T of NT.values()) if (T.m) T.m.visible = false;
+  if (spm <= BASE_PPM * 1.15) return;
+  // cấp cần: cấp nhỏ nhất đủ nét; luôn giữ cấp thô hơn đã tải bên dưới để không bị trắng khi chờ
+  let need = NET.L.find(([, k]) => NET.W / k / W >= spm * .8) || NET.L[NET.L.length - 1];
+  const tx = controls.target.x + W / 2, tz = controls.target.z + H / 2, want = [];
+  for (const [L, k] of NET.L) {
+    if (k < need[1]) continue; if (NET.W / k / W <= BASE_PPM) continue;
+    const mpp = W / NET.W * k, span = NET.T * mpp, lw = Math.ceil(NET.W / k), lh = Math.ceil(NET.H / k);
+    const c0 = Math.max(0, Math.floor((tx - hw * 1.15) / span)), c1 = Math.min(Math.ceil(lw / NET.T) - 1, Math.floor((tx + hw * 1.15) / span));
+    const r0 = Math.max(0, Math.floor((tz - hh * 1.15) / span)), r1 = Math.min(Math.ceil(lh / NET.T) - 1, Math.floor((tz + hh * 1.15) / span));
+    if ((c1 - c0 + 1) * (r1 - r0 + 1) > 60) continue;
+    for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) { const T = ntTile(L, k, c, r); T.used = ++ntUse; if (T.m) T.m.visible = true; else if (!T.st) want.push(T) }
+  }
+  want.sort((a, b) => b.L - a.L).reverse();   // tải cấp thô trước cho nhanh có hình
+  for (const T of want) { if (ntLoading >= 6) break; ntLoad(T) }
+  const live = [...NT.values()].filter(T => T.st === 2);
+  if (live.length > 160) live.sort((a, b) => a.used - b.used).slice(0, live.length - 160).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
+}
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
 sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
 
@@ -406,7 +446,7 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); renderer.render(scene, camera); placeLabels();
+  controls.update(); updateNet(t); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
