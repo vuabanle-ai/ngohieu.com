@@ -272,7 +272,7 @@ function inset(pts, d) {
     const t = ((x2 - x1) * b2 - (y2 - y1) * a2) / den; out.push(new THREE.Vector2(x1 + a1 * t, y1 + b1 * t)) }
   return out;
 }
-for (const [key, col] of [['av', 0x16a34a], ['ck', 0xf59e0b]]) {
+for (const [key, col] of [['av', 0x16a34a], ['ck', 0xeab308]]) {
   const gs = [];
   for (const L of lots) {
     if (!(key === 'av' ? L.av : (L.ck && !L.av))) continue;
@@ -289,10 +289,13 @@ for (const [key, col] of [['av', 0x16a34a], ['ck', 0xf59e0b]]) {
 
 let mode = 'mo-ban', sel = -1, hov = -1;
 // 2D giữ màu gốc bản đồ: chỉ phủ mờ căn đã bán / căn đang chọn, căn còn hàng & check hàng có viền
+const FAV = new THREE.Color(0x22c55e), FCK = new THREE.Color(0xfacc15);
 function fillOf(L) {
   if (L.i === sel) return [SEL, .45];
   if (L.i === hov) return [SEL, .18];
-  if (L.sd && !L.av) return [SD, .55];
+  if (L.av) return [FAV, .5];
+  if (L.ck) return [FCK, .55];
+  if (L.sd) return [SD, .6];
   return [SD, 0];
 }
 function paint(L) {
@@ -599,8 +602,8 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 
 // ---------- legend ----------
 function legend() {
-  const items = [['#16a34a', 'Còn hàng (viền xanh)', lots.filter(l => l.av).length, 1], ['#f59e0b', 'Check hàng (viền cam)', lots.filter(l => l.ck && !l.av).length, 1],
-    ['rgba(138,140,144,.6)', 'Đã bán (phủ xám)', lots.filter(l => l.sd && !l.av).length], ['transparent', 'Chưa có trên bảng hàng (màu gốc)', lots.filter(l => !l.av && !l.sd && !l.ck).length]];
+  const items = [['rgba(34,197,94,.6)', 'Còn hàng (tô xanh)', lots.filter(l => l.av).length], ['rgba(250,204,21,.7)', 'Check hàng (tô vàng)', lots.filter(l => l.ck && !l.av).length],
+    ['rgba(138,140,144,.6)', 'Đã bán (xám mờ)', lots.filter(l => l.sd && !l.av).length], ['transparent', 'Chưa có trên bảng hàng (màu gốc)', lots.filter(l => !l.av && !l.sd && !l.ck).length]];
   $('lgItems').innerHTML = items.map(([c, t, n, ring]) => `<li><i style="${ring ? `background:transparent;box-shadow:inset 0 0 0 3px ${c}` : `background:${c};box-shadow:inset 0 0 0 1px #c9c4b8`}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
 // ---------- tools ----------
