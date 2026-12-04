@@ -108,7 +108,7 @@ let tLoading = 0, tLast = 0, tUse = 0;
 const tLoader = new THREE.TextureLoader();
 function loadTile(t) {
   t.st = 1; tLoading++;
-  tLoader.load(t.url + '?v=7', tex => {
+  tLoader.load(t.url + '?v=8', tex => {
     tLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));
