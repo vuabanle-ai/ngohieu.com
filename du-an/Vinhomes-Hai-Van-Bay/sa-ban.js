@@ -219,7 +219,44 @@ function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
 // nhãn dãy (tiền tố) tại tâm nhóm
 const groups = new Map();
 lots.forEach(L => { const g = groups.get(L.pre) || { x: 0, z: 0, n: 0 }; g.x += L.cx; g.z += L.cz; g.n++; groups.set(L.pre, g) });
-for (const [pre, g] of groups) if (g.n >= 3) addLabel('day', pre, g.x / g.n, 22, g.z / g.n, 0, 1500);
+// nhãn dãy + cao độ: vẽ trên mặt bằng, đặt cạnh ô căn (không đè mã căn) – cao-do.json
+const CD = await fetch('cao-do.json?v=1').then(r => r.json()).catch(() => ({ cd: [], day: [] }));
+const cdMeshes = [];
+function flatText(items, CW, CH, wm, hm, draw) {
+  const COLS = Math.floor(2048 / CW), ROWS = Math.floor(2048 / CH), PER = COLS * ROWS;
+  for (let p0 = 0; p0 < items.length; p0 += PER) {
+    const part = items.slice(p0, p0 + PER), rows = Math.ceil(part.length / COLS);
+    const cn = document.createElement('canvas'); cn.width = CW * COLS; cn.height = CH * rows; const g = cn.getContext('2d');
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const pos = [], uv = [], idx = [];
+    part.forEach((it, k) => {
+      const x0 = (k % COLS) * CW, y0 = ((k / COLS) | 0) * CH; draw(g, it, x0, y0);
+      const w = wm(it), h = hm, cx = X(it[1]), cz = Z(it[2]), base = pos.length / 3;
+      for (const [a, b] of [[-1, 1], [1, 1], [1, -1], [-1, -1]]) pos.push(cx + a * w / 2, .5, cz - b * h / 2);
+      const u0 = x0 / cn.width, u1 = (x0 + CW) / cn.width, v0 = 1 - (y0 + CH) / cn.height, v1 = 1 - y0 / cn.height;
+      uv.push(u0, v1, u1, v1, u1, v0, u0, v0); idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+    const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    m.renderOrder = 3; scene.add(m); cdMeshes.push(m);
+  }
+}
+// cao độ: chữ đỏ viền trắng như bản vẽ chủ đầu tư
+flatText(CD.cd, 192, 64, () => 7.5, 2.6, (g, [v], x0, y0) => {
+  const t = v.toFixed(2); g.font = F(46); g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeText(t, x0 + 96, y0 + 33); g.fillStyle = '#d0021b'; g.fillText(t, x0 + 96, y0 + 33);
+});
+// dãy: ô nền xanh đậm chữ trắng
+flatText(CD.day, 256, 80, it => 1.6 * it[0].length + 3.5, 3.2, (g, [n], x0, y0) => {
+  g.font = F(44); const w = Math.min(248, g.measureText(n).width + 30);
+  g.fillStyle = '#123a6b'; g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.roundRect(x0 + 128 - w / 2, y0 + 10, w, 60, 14); g.fill(); g.stroke();
+  g.fillStyle = '#fff'; g.fillText(n, x0 + 128, y0 + 42);
+});
+let cdOn = true;
+{ const b = document.createElement('button'); b.textContent = 'Ẩn cao độ & dãy'; b.style.cssText = 'margin-top:8px;border:1px solid #d0021b;color:#d0021b;background:#fff;border-radius:8px;padding:5px 10px;font:600 13px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer';
+  b.onclick = () => { cdOn = !cdOn; b.textContent = cdOn ? 'Ẩn cao độ & dãy' : 'Hiện cao độ & dãy' }; $('legend').appendChild(b) }
+function nearCD(L) { let b = null, bd = 45; for (const [v, x, y] of CD.cd) { const d = Math.hypot(X(x) - L.cx, Z(y) - L.cz); if (d < bd) { bd = d; b = v } } return b }
 const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138], ['Pearl Park', 642, 980], ['Emerald Boulevard', 1392, 937], ['Vinpearl Legend Lux Làng Vân', 1658, 875], ['Hệ thống trường học', 1755, 790], ['Sunlight Park', 1850, 600]];
 // toạ độ tiện ích theo ảnh nền 2048px -> mét
 const k2m = W / 2048;
@@ -301,6 +338,7 @@ function select(L, fly) {
   if (q?.mat_tien) rows.push(['Mặt tiền', q.mat_tien + ' m']);
   if (q?.tcbg) rows.push(['Tiêu chuẩn bàn giao', q.tcbg]);
   if (q?.huong) rows.push(['Hướng', q.huong]);
+  { const cd = nearCD(L); if (cd != null) rows.push(['Cao độ khu vực', cd.toFixed(2).replace('.', ',') + ' m (so mặt nước biển)']) }
   let html = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   const bg = q?.bg || {}, d = n => n ? VN(n) : '–';
   if (q?.gia || Object.keys(bg).length) {
@@ -446,7 +484,8 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); updateNet(t); renderer.render(scene, camera); placeLabels();
+  controls.update(); updateNet(t);
+  { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > 1.2; cdMeshes.forEach(m => m.visible = on) } renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
