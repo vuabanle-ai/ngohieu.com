@@ -533,8 +533,8 @@ const boats = [];
   const deckG = new THREE.ShapeGeometry(deckS); deckG.rotateX(-Math.PI / 2);
   const white = new THREE.MeshStandardMaterial({ color: 0xfbfbf8, roughness: .35 }), navy = new THREE.MeshStandardMaterial({ color: 0x14284b, roughness: .4 });
   const teak = new THREE.MeshStandardMaterial({ color: 0xc8955a, roughness: .7 }), glass = new THREE.MeshStandardMaterial({ color: 0x1d2e3d, roughness: .15, metalness: .4 });
-  const wakeC = document.createElement('canvas'); wakeC.width = 64; wakeC.height = 256; { const g = wakeC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(26, 0); g.lineTo(38, 0); g.lineTo(64, 256); g.lineTo(0, 256); g.fill() }
-  const wakeT = new THREE.CanvasTexture(wakeC), wakeG = new THREE.PlaneGeometry(26, 90); wakeG.rotateX(-Math.PI / 2); wakeG.rotateY(Math.PI / 2); wakeG.translate(-15 - 45, 0, 0);
+  const wakeC = document.createElement('canvas'); wakeC.width = 64; wakeC.height = 256; { const g = wakeC.getContext('2d'), gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(22, 256); g.lineTo(42, 256); g.lineTo(64, 0); g.lineTo(0, 0); g.fill() }
+  const wakeT = new THREE.CanvasTexture(wakeC), wakeG = new THREE.PlaneGeometry(22, 60); wakeG.rotateX(-Math.PI / 2); wakeG.rotateY(Math.PI / 2); wakeG.translate(-14 - 30, 0, 0);
   function makeBoat(k) {
     const b = new THREE.Group();
     const hull = new THREE.Mesh(hullG, k % 2 ? navy : white); b.add(hull);
@@ -557,7 +557,7 @@ const boats = [];
 const _bp = new THREE.Vector3(), _bt = new THREE.Vector3();
 function updateBoats(t) {
   const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360), ppu = canvas.clientHeight / (2 * hh);
-  const sc = Math.min(7, Math.max(1, 22 / (ppu * 32)));   // thuyền dài ~32 m; khi xem xa phóng lên để vẫn thấy (~22 px)
+  const sc = Math.min(10, Math.max(1, 34 / (ppu * 32)));   // thuyền dài ~32 m; khi xem xa phóng lên để vẫn thấy (~34 px)
   for (const B of boats) {
     let u = (B.u0 + B.dir * B.v * t / 1000 / B.len) % 1; if (u < 0) u += 1;
     B.curve.getPointAt(u, _bp); B.curve.getTangentAt(u, _bt); if (B.dir < 0) _bt.negate();
