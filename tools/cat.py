@@ -5,6 +5,7 @@ import os, json, sys, subprocess, math
 import numpy as np, cv2
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
+import sys; sys.path.insert(0, 'tools'); import nguon
 J = json.load(open('tools/jobs.json')); K = json.load(open('ra/khop.json'))
 SRC = {l.split('|')[1]: l.split('|')[0] for l in open('nguon.txt').read().split('\n') if l and not l.startswith('#')}
 subprocess.run(['git', 'fetch', '-q', '--depth=1', 'origin', 'main'], check=True)
@@ -43,7 +44,7 @@ for job in (sys.argv[1:] or list(J)):
         plan.append(tl); print(job, 'cấp', li, 'k=%.2f' % k, len(tl), 'ô', flush=True)
     acc = [{} for _ in levels]   # (c,r) -> (rgb, alpha)
     for ten, r in srcs:
-        arr = np.asarray(Image.open(get_src(ten)).convert('RGB'))[:, :, ::-1]
+        arr = nguon.mm(ten)[:, :, ::-1]
         A = np.array(r['A']); sh, sw = arr.shape[:2]
         for li, k in enumerate(levels):
             for (c, rr) in plan[li]:

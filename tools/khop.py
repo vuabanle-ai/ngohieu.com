@@ -4,6 +4,7 @@ import os, json, subprocess, sys
 import numpy as np, cv2
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
+import sys; sys.path.insert(0, 'tools'); import nguon
 J = json.load(open('tools/jobs.json')); os.makedirs('ra', exist_ok=True); os.makedirs('/tmp/g', exist_ok=True)
 SRC = {l.split('|')[1]: l.split('|')[0] for l in open('nguon.txt').read().split('\n') if l and not l.startswith('#')}
 subprocess.run(['git', 'fetch', '-q', '--depth=1', 'origin', 'main'], check=True)
@@ -38,10 +39,8 @@ for job in only:
     kb, db = sift.detectAndCompute(gb, None)
     out[job] = {'base_wh': [bw, bh], 'src': {}}
     for ten in J[job]['src']:
-        im = Image.open(get_src(ten)); sw, sh = im.size
-        f = min(1.0, 8000 / max(sw, sh))
-        im.draft('L', (int(sw * f), int(sh * f)))   # giải mã JPEG thu nhỏ, đỡ tốn bộ nhớ
-        small = np.asarray(im.convert('L').resize((round(sw * f), round(sh * f)), Image.LANCZOS)); del im
+        sw, sh = nguon.size(ten)
+        small, smw = nguon.small_gray(ten, min(8000, max(sw, sh))); f = smw / sw
         ks, ds = sift.detectAndCompute(small, None)
         m = cv2.FlannBasedMatcher({'algorithm': 1, 'trees': 5}, {'checks': 64}).knnMatch(db, ds, k=2)
         good = [p[0] for p in m if len(p) == 2 and p[0].distance < .75 * p[1].distance]
@@ -61,7 +60,7 @@ for job in only:
             cor = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]]) @ Ainv[:, :2].T + Ainv[:, 2]
             r['cover_base'] = cor.tolist()
             # ảnh kiểm tra: 3 ô 400x400 điểm nền, phóng 3x, so với bản gốc nắn về cùng khung
-            im = Image.open(get_src(ten)); arr = np.asarray(im.convert('RGB'))[:, :, ::-1]; del im
+            arr = nguon.mm(ten)[:, :, ::-1]
             pts = P[idx][np.linspace(0, idx.sum() - 1, 3).astype(int)]
             rows = []
             for (x, y) in pts:

@@ -8,12 +8,12 @@ permissions:
 jobs:
   tai:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with: { ref: ban-do-goc }
       - run: sudo fallocate -l 20G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2 && free -g
-      - run: pip install pillow pymupdf opencv-python-headless numpy
+      - run: pip install pillow pymupdf opencv-python-headless numpy pyvips pyvips-binary
       - run: python tools/$(cat tools/chay.txt 2>/dev/null || echo xem.py)
       - if: always()
         run: |
