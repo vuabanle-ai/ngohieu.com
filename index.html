@@ -119,7 +119,7 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
  <p class="copy">© 2026 ngohieu.com</p><!-- SEO --><style>.seo-ds{padding:28px 0 40px;border-top:1px solid var(--line,#e3e5e8)}.seo-ds h2{font-size:22px;margin:0 0 14px}.seo-ds .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.seo-ds article{border:1px solid var(--line,#e3e5e8);border-radius:14px;padding:14px}.seo-ds h3{font-size:16px;margin:0 0 6px}.seo-ds h3 a{color:inherit}.seo-ds p{margin:0 0 4px;font-size:14px;color:var(--mut,#6b7077)}.seo-lk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:10px}.seo-lk a{color:inherit;opacity:.8}</style><nav class="wrap seo-lk" aria-label="Dự án"><a href="/du-an/Happy-Home-Pho-Hien/">Bảng giá Happy Home Phố Hiến</a><a href="/du-an/vinhomes-ocean-park-2/">Bảng giá Vinhomes Ocean Park 2</a><a href="/du-an/vinhomes-ocean-park-3/">Bảng giá Vinhomes Ocean Park 3</a><a href="/du-an/vinhomes-riverside/">Bảng giá Vinhomes Riverside</a><a href="/du-an/Vinhomes-Global-Gate-Co-Loa/">Bảng giá Vinhomes Cổ Loa</a><a href="/du-an/Vinhomes-Green-Paradise-Can-Gio/">Bảng giá Vinhomes Cần Giờ</a><a href="/du-an/Vinhomes-King-Park/">Bảng giá Vinhomes King Park</a><a href="/du-an/Alluvia-City/">Bảng giá Alluvia City</a><a href="/du-an/Vinhomes-Hai-Van-Bay/">Bảng giá Vinhomes Hải Vân Bay</a><a href="/du-an/Vinhomes-Global-Gate-Ha-Long/">Bảng giá Hạ Long Xanh</a><a href="/du-an/The-Fullton-Regal/">Bảng giá The Fullton Regal</a><a href="/du-an/Elegant-Park-Thach-Ban/">Bảng giá Elegant Park Thạch Bàn</a><a href="/du-an/The-Windsor-Collection/">Bảng giá The Windsor Collection</a><a href="/du-an/The-Parkland/">Bảng giá The Parkland</a><a href="/du-an/Gamuda-Central-Park/">Bảng giá Gamuda Central Park</a><a href="/du-an/Maison-Privee/">Bảng giá Maison Privée</a><a href="/du-an/Imperia-The-Cityon/">Bảng giá The CityOn</a></nav><!-- /SEO --></div></footer>
 
 <script type="module">
-import { PROJECTS, TYPE, TAG } from '/assets/projects.js?v=20261202b';
+import { PROJECTS, TYPE, TAG } from '/assets/projects.js?v=20261205a';
 {
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ini=n=>n.split(/\s+/).filter(w=>/^[A-ZÀ-Ỹ]/.test(w)).slice(0,3).map(w=>w[0]).join('');
@@ -139,7 +139,7 @@ const card=p=>`<a class="pcard" href="${p.saban||'/du-an/#'+p.id}"><div class="p
  chia()}
 document.getElementById('nP').textContent=PROJECTS.length+'+';
 {const $=id=>document.getElementById(id);const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
- [...new Set(PROJECTS.map(p=>p.dev).filter(Boolean))].sort().forEach(d=>$('hdev').insertAdjacentHTML('beforeend',`<option>${esc(d)}</option>`));
+ const DEVORD=d=>{const i=['Vinhomes','MIK Group'].indexOf(d);return i<0?9:i};[...new Set(PROJECTS.map(p=>p.dev).filter(Boolean))].sort((a,b)=>DEVORD(a)-DEVORD(b)||a.localeCompare(b,'vi')).forEach(d=>$('hdev').insertAdjacentHTML('beforeend',`<option>${esc(d)}</option>`));
  const go=()=>{const u=new URLSearchParams();if($('hq').value.trim())u.set('q',$('hq').value.trim());if($('hdev').value)u.set('dev',$('hdev').value);location.href='/du-an/'+(u+''?'?'+u:'')};
  const show=()=>{const q=fold($('hq').value.trim()),dv=$('hdev').value;if(!q&&!dv){$('hres').hidden=true;return}
   const L=PROJECTS.filter(p=>(!q||fold(p.name+' '+p.area+' '+p.dev).includes(q))&&(!dv||p.dev===dv)).sort((a,b)=>!!b.saban-!!a.saban);
