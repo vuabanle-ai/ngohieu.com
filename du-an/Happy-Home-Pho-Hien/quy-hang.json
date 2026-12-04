@@ -1,5 +1,5 @@
 {
- "updated": "15:51 04/12/2026",
+ "updated": "15:56 04/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -43,11 +43,9 @@
   "HK-47": [
    "DVQC",
    "MD",
-   "MH",
    "MV",
    "MVQC",
    "NSLQC",
-   "RM",
    "THP"
   ],
   "HK-49": [
@@ -59,16 +57,6 @@
    "MICCQC",
    "RMQC",
    "VIC"
-  ],
-  "HK-57": [
-   "NSLQC",
-   "RM",
-   "THP"
-  ],
-  "HK-59": [
-   "NSLQC",
-   "RM",
-   "THP"
   ],
   "HK-61": [
    "MV"
@@ -518,6 +506,14 @@
    "since": "01/12/2026",
    "why": "không còn trên bảng hàng"
   },
+  "HK-57": {
+   "since": "04/12/2026",
+   "why": "bôi đỏ"
+  },
+  "HK-59": {
+   "since": "04/12/2026",
+   "why": "bôi đỏ"
+  },
   "TC1-04": {
    "since": "25/11/2026",
    "why": "bôi đỏ"
@@ -776,8 +772,7 @@
   "HK-47": {
    "dq": [
     "MD",
-    "MV",
-    "RM"
+    "MV"
    ],
    "boi_do": [
     "NSL",
@@ -791,30 +786,6 @@
    "boi_do": [
     "MD",
     "THP",
-    "VHS"
-   ]
-  },
-  "HK-57": {
-   "dq": [
-    "RM"
-   ],
-   "boi_do": [
-    "DVQC",
-    "MD",
-    "MVQC",
-    "NSL",
-    "VHS"
-   ]
-  },
-  "HK-59": {
-   "dq": [
-    "RM"
-   ],
-   "boi_do": [
-    "DVQC",
-    "MD",
-    "MVQC",
-    "NSL",
     "VHS"
    ]
   },
