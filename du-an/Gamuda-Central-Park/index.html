@@ -56,17 +56,25 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .flr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .flr select{font-weight:800;border:2px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;background:var(--pan)}
 /* 3D */
-.full3d{max-width:none;padding:14px 14px 0}.f3h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 4px 8px}.f3h h2{margin:0;font-size:20px;color:var(--mr);font-weight:800}.f3h span{font-size:13px;color:var(--mut)}
+.f3w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:stretch}
+.f3i{background:var(--pan);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:min(62vh,640px)}
+.f3i .tag{align-self:flex-start}.f3i h3{margin:0;font-size:20px;font-weight:800;color:var(--mr);line-height:1.2}.f3a{margin:0;font-size:13px;color:var(--mut)}
+.f3p{font-size:15px}.f3p b{font-size:22px;color:#c8102e}.f3p small{display:block;font-size:11.5px;color:var(--mut)}
+.f3i dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:13.5px}.f3i dt{color:var(--mut)}.f3i dd{margin:0;font-weight:600}
+.f3g{background:light-dark(#fff8ea,#2b2618);border:1px solid var(--gold);border-radius:12px;padding:8px 10px;font-size:13px}
+.f3n{display:flex;flex-wrap:wrap;gap:6px}.f3n a{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:inherit;text-decoration:none}
+.f3z{margin-top:auto;background:var(--mr);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;min-height:46px;display:grid;place-items:center}
+.full3d{max-width:none;padding:14px 14px 4px}.f3h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 4px 8px}.f3h h2{margin:0;font-size:20px;color:var(--mr);font-weight:800}.f3h span{font-size:13px;color:var(--mut)}
 .fs{position:absolute;right:8px;top:8px;z-index:3;border:0;border-radius:999px;min-height:36px;padding:0 14px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #g3:fullscreen{border-radius:0;height:100vh}
-#g3{position:relative;width:100%;height:calc(100vh - 120px);min-height:520px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.1);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#f3efe8 0%,#ddd6cb 70%,#cfc7ba 100%);touch-action:none}
+#g3{position:relative;width:100%;height:min(62vh,640px);min-height:440px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.1);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#f3efe8 0%,#ddd6cb 70%,#cfc7ba 100%);touch-action:none}
 .lg3[hidden]{display:none!important}.lg3{position:absolute;left:8px;bottom:58px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);color:#24262a;border-radius:10px;padding:4px 8px;font-size:11.5px;font-weight:600}.lg3 span{display:flex;gap:4px;align-items:center}.lg3 i{width:11px;height:11px;border-radius:3px}
 .c3 .sep{width:1px;background:rgba(255,255,255,.5);margin:4px 2px}
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.vd{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px}.vth{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#222}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vth i{position:absolute;inset:0;margin:auto;width:56px;height:40px;border-radius:12px;background:rgba(227,27,35,.92);color:#fff;font-style:normal;font-size:18px;display:grid;place-items:center}.vd b{font-size:14px;line-height:1.3}.vd small{color:var(--mut);font-size:12px}.vd.on .vth{outline:3px solid var(--mr)}
 .vplay{position:relative;aspect-ratio:16/9;width:min(100%,1100px);margin:0 auto 12px;border-radius:14px;overflow:hidden;background:#000}.vplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:1000px){.vgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vgrid{grid-template-columns:1fr}}
 .mdh{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}@media(max-width:1000px){
- .full3d{padding:8px 8px 0} #g3{height:80vh;min-height:440px} .f3h span{display:none} #g3 .c3{max-width:calc(100% - 64px)} #g3 .fs{font-size:0;padding:0;width:40px} #g3 .fs::before{content:"⛶";font-size:18px} #g3 .h3{display:none}.mdh{grid-template-columns:1fr}}
+ .full3d{padding:8px 8px 0} .f3w{grid-template-columns:1fr} .f3i{max-height:none} #g3{height:62vh;min-height:400px} .f3h span{display:none} #g3 .c3{max-width:calc(100% - 64px)} #g3 .fs{font-size:0;padding:0;width:40px} #g3 .fs::before{content:"⛶";font-size:18px} #g3 .h3{display:none}.mdh{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
 @media(max-width:1000px){.gal{grid-template-columns:1fr 1fr}}
 #g3 canvas{display:block;width:100%;height:100%}
@@ -155,7 +163,28 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 
 <section class="full3d" aria-label="Sa bàn 3D 3 tòa">
  <div class="f3h"><h2>Sa bàn 3D Gamuda Central Park</h2><span>3 tòa Arden · Brighton · Claremont – kéo xoay, phóng to, bấm vào căn Brighton để xem thông tin</span></div>
- <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mc="">Mặt cắt</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn · kéo thanh "Cắt đến tầng" để xem mặt cắt</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
+ <div class="f3w">
+ <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mc="">Mặt cắt</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button><div class="h3">Bấm vào sa bàn rồi cuộn để phóng to · kéo để xoay</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
+ <aside class="f3i" aria-label="Thông tin nhanh dự án">
+  <span class="tag" style="background:#c08a1e">Sắp mở bán</span>
+  <h3>Gamuda Central Park</h3>
+  <p class="f3a">Lô HH2, KĐT Gamuda City, P. Yên Sở, Hà Nội</p>
+  <div class="f3p">Giá từ <b>92 tr/m²</b><small>Sau CK, TT chuẩn, gồm VAT, chưa KPBT</small></div>
+  <dl>
+   <dt>Chủ đầu tư</dt><dd>Gamuda Land Việt Nam</dd>
+   <dt>Tổng thầu</dt><dd>Phục Hưng Holdings</dd>
+   <dt>Quy mô</dt><dd>3,65 ha · 3 tòa 40 tầng</dd>
+   <dt>Mật độ</dt><dd>23%</dd>
+   <dt>Đợt đầu</dt><dd>Tháp Brighton · 928 căn</dd>
+   <dt>Loại căn</dt><dd>Studio, 1PN – 3PN</dd>
+   <dt>Pháp lý</dt><dd>Sở hữu lâu dài</dd>
+   <dt>Bàn giao</dt><dd>Dự kiến Quý IV/2029</dd>
+  </dl>
+  <div class="f3g"><b>Ưu đãi đặt chỗ sớm:</b> CK 1% + miễn phí 2 năm phí quản lý · 5 phương án thanh toán</div>
+  <nav class="f3n"><a href="#mat-bang-dien-hinh">Mặt bằng</a><a href="#video-du-an">Video</a><a href="#csbh">Chính sách</a><a href="#pl">Chọn căn</a></nav>
+  <a class="f3z" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo nhận bảng giá</a>
+ </aside>
+ </div>
 </section>
 <section class="info" style="padding-bottom:0" id="video-du-an"><div class="box" style="grid-column:1/-1">
  <div class="sec" style="margin-top:0">Video dự án <small>· bấm để xem ngay trên trang</small></div>
@@ -250,7 +279,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 
  </div>
  <div class="box">
-  <div class="sec" style="margin-top:0">Chính sách bán hàng</div>
+  <div class="sec" style="margin-top:0" id="csbh">Chính sách bán hàng</div>
   <div class="hl">Giá bán <b>chỉ từ 92 triệu/m²</b> – đơn giá sau chiết khấu, áp dụng TT tiêu chuẩn, đã gồm VAT, chưa gồm KPBT.<br>Ưu đãi đặt chỗ sớm: <b>chiết khấu 1%</b> vào giá bán chưa VAT · <b>miễn phí 2 năm</b> phí quản lý vận hành.</div>
   <table class="pt">
    <tr><th colspan="2">1. Tiến độ thanh toán chuẩn</th></tr>
@@ -481,7 +510,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xd6cfc4, 600, 1200);
  const cam = new THREE.PerspectiveCamera(36, 1, 1, 3000);
  cam.position.set(25, 175, 370);
- const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, 48, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 25; ctl.maxDistance = 750;
+ const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, 48, 0); ctl.enableDamping = true; ctl.enableZoom = false; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 25; ctl.maxDistance = 750;
  scene.add(new THREE.HemisphereLight(0xfdf8f0, 0x5a5248, 1.05));
  const sun = new THREE.DirectionalLight(0xfff1dd, 1.55); sun.position.set(-150, 260, 210); sun.castShadow = true;
  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -240, right: 240, top: 210, bottom: -210, near: 10, far: 800 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.5; scene.add(sun);
@@ -777,7 +806,9 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   const r = box.getBoundingClientRect(); tp.style.left = (e.clientX - r.left) + 'px'; tp.style.top = (e.clientY - r.top) + 'px'; tp.style.display = 'block';
  });
  renderer.domElement.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; if (HOV) { HOV = null; paint(); } });
- let down = null; renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+ let down = null; renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; ctl.enableZoom = true; });
+ renderer.domElement.addEventListener('pointerleave', () => { ctl.enableZoom = !!document.fullscreenElement; });
+ document.addEventListener('fullscreenchange', () => { ctl.enableZoom = !!document.fullscreenElement; });
  renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (!o) return; o.userData.tower ? openTower(o.userData.tower) : openCard(o.userData.id); });
  const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 58 : 36; cam.updateProjectionMatrix(); };
  new ResizeObserver(resize).observe(box); resize();
