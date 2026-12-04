@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "03:51 04/12/2026",
+"updated": "09:05 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -8,6 +8,7 @@
 "Hoàng Gia",
 "MICC",
 "Mai Việt",
+"Mayhomes",
 "QL",
 "Tân Long",
 "VHS",
@@ -559,6 +560,36 @@
 "vay": 16385314870
 }
 },
+"TV3A.SP-12": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"dt": "90.0",
+"dtxd": "302.7",
+"tcbg": "HT tầng 1",
+"huong": "Đông Nam",
+"gia": 15574026377,
+"bg": {
+"tttd": 15574026377
+}
+},
+"TV3B.SP-04": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"dt": "90.0",
+"dtxd": "300.9",
+"tcbg": "HT tầng 1",
+"huong": "Tây Bắc",
+"gia": 15405879061,
+"bg": {
+"tttd": 15405879061,
+"tts": 14254449195,
+"vay": 15943212998
+}
+},
 "TV3B.SP-05": {
 "src": [
 "HP Land"
@@ -601,6 +632,22 @@
 "gia": 18208194301,
 "bg": {
 "tttd": 18208194301
+}
+},
+"TV3C.SP-09": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"dt": "90.0",
+"dtxd": "301.1",
+"tcbg": "HT tầng 1",
+"huong": "Đông Nam",
+"gia": 15968554683,
+"bg": {
+"tttd": 15968554683,
+"tts": 14775229608,
+"vay": 16525439718
 }
 },
 "TV3C.SP-10": {
@@ -710,68 +757,7 @@
 }
 }
 },
-"check": {
-"TV3A.SP-12": {
-"src": [
-"HP Land"
-],
-"loai": "TMDV",
-"dt": "90.0",
-"dtxd": "302.7",
-"tcbg": "HT tầng 1",
-"huong": "Đông Nam",
-"gia": 24027588831,
-"quy": "Độc quyền Mai Việt",
-"offers": [
-{
-"src": "HP Land",
-"gia": 15574026377,
-"tcbg": "HT tầng 1"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TV3B.SP-04": {
-"src": [
-"HP Land"
-],
-"loai": "TMDV",
-"dt": "90.0",
-"dtxd": "302.7",
-"tcbg": "HT tầng 1",
-"huong": "Tây Bắc",
-"gia": 23758395346,
-"quy": "Độc quyền Mai Việt",
-"offers": [
-{
-"src": "HP Land",
-"gia": 15405879061,
-"tcbg": "HT tầng 1"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TV3C.SP-09": {
-"src": [
-"HP Land"
-],
-"loai": "TMDV",
-"dt": "90.0",
-"dtxd": "302.8",
-"tcbg": "HT tầng 1",
-"huong": "Đông Nam",
-"gia": 24656913242,
-"quy": "Độc quyền Mai Việt",
-"offers": [
-{
-"src": "HP Land",
-"gia": 15968554683,
-"tcbg": "HT tầng 1"
-}
-],
-"why": "bảng hàng ghi Check admin"
-}
-},
+"check": {},
 "sold": {
 "AD-06": {
 "loai": "Liền kề",
@@ -894,24 +880,26 @@
 "gia": 18285546270
 },
 "AD1-62": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "77.0",
 "dtxd": "306.8",
-"gia": 25130127578
+"tcbg": "Thô",
+"gia": 25130127578,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "AD1-65": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt"
 },
 "AD1-70": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "63.0",
 "dtxd": "255.3",
-"gia": 20638948322
+"tcbg": "Thô",
+"gia": 20638948322,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "AD10-05": {
 "since": "30/11/2026",
@@ -963,20 +951,22 @@
 "why": "hàng lâu dài đã hết"
 },
 "AD2-04": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "63.0",
 "dtxd": "250.7",
-"gia": 20698615124
+"tcbg": "Thô",
+"gia": 20698615124,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "AD2-29": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "80.0",
 "dtxd": "320.2",
-"gia": 21832218851
+"tcbg": "Thô",
+"gia": 21832218851,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "AD2-53": {
 "loai": "Liền kề",
@@ -1265,13 +1255,13 @@
 "gia": 22241136412
 },
 "HG4-44": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt, Tân Long",
 "loai": "Liền kề",
 "dt": "67.5",
 "dtxd": "268.4",
 "tcbg": "Thô",
-"gia": 22574194348
+"gia": 22574194348,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "HG7-04": {
 "since": "30/11/2026",
@@ -2052,12 +2042,13 @@
 "gia": 20875826467
 },
 "TN6-73": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "305.8",
-"gia": 24695361978
+"tcbg": "Thô",
+"gia": 24695361978,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TN6-80": {
 "since": "30/11/2026",
@@ -2480,12 +2471,13 @@
 "gia": 23274376247
 },
 "TĐ4-43": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "115.5",
 "dtxd": "441.3",
-"gia": 37851869953
+"tcbg": "Thô",
+"gia": 37851869953,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TĐ7-01": {
 "since": "30/11/2026",
@@ -2587,12 +2579,13 @@
 "gia": 20525535285
 },
 "VĐ3-54": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "300.3",
-"gia": 23262156485
+"tcbg": "Thô",
+"gia": 23262156485,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "VĐ4-38": {
 "since": "30/11/2026",
@@ -2603,20 +2596,22 @@
 "gia": 22557146941
 },
 "VĐ4-40": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "300.3",
-"gia": 22667984289
+"tcbg": "Thô",
+"gia": 22667984289,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "VĐ4-42": {
-"since": "30/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "300.3",
-"gia": 22633829780
+"tcbg": "Thô",
+"gia": 22633829780,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "VĐ6-29": {
 "since": "30/11/2026",
