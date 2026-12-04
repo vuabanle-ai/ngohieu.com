@@ -248,23 +248,20 @@ flatText(CD.cd, 192, 64, () => 7.5, 2.6, (g, [v], x0, y0) => {
   const t = v.toFixed(2); g.font = F(46); g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeText(t, x0 + 96, y0 + 33); g.fillStyle = '#d0021b'; g.fillText(t, x0 + 96, y0 + 33);
 });
 // dãy: ô nền xanh đậm chữ trắng
-flatText(CD.day, 256, 80, it => 1.6 * it[0].length + 3.5, 3.2, (g, [n], x0, y0) => {
-  g.font = F(44); const w = Math.min(248, g.measureText(n).width + 30);
-  g.fillStyle = '#123a6b'; g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.roundRect(x0 + 128 - w / 2, y0 + 10, w, 60, 14); g.fill(); g.stroke();
-  g.fillStyle = '#fff'; g.fillText(n, x0 + 128, y0 + 42);
+flatText(CD.day, 512, 80, () => 3.2 * 512 / 80, 3.2, (g, it, x0, y0) => {
+  const n = it[0], c = it.length > 3 ? cdTxt([it[3], it[4]]) : '';
+  g.font = F(44); const wn = g.measureText(n).width + 30; g.font = F(40); const wc = c ? g.measureText(c).width + 24 : 0;
+  const W2 = Math.min(500, wn + wc), L0 = x0 + 256 - W2 / 2;
+  g.fillStyle = '#123a6b'; g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.roundRect(L0, y0 + 10, W2, 60, 14); g.fill(); g.stroke();
+  if (c) { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(L0 + wn, y0 + 16, wc - 6, 48, 10); g.fill(); g.fillStyle = '#d0021b'; g.fillText(c, L0 + wn + (wc - 6) / 2, y0 + 42) }
+  g.font = F(44); g.fillStyle = '#fff'; g.fillText(n, L0 + wn / 2, y0 + 42);
 });
 let cdOn = true;
 { const b = document.createElement('button'); b.textContent = 'Ẩn cao độ & dãy'; b.style.cssText = 'margin-top:8px;border:1px solid #d0021b;color:#d0021b;background:#fff;border-radius:8px;padding:5px 10px;font:600 13px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer';
   b.onclick = () => { cdOn = !cdOn; b.textContent = cdOn ? 'Ẩn cao độ & dãy' : 'Hiện cao độ & dãy' }; $('legend').appendChild(b) }
-// cao độ từng căn: nội suy từ các mốc cao độ CĐT gần nhất (trọng số nghịch đảo khoảng cách, tối đa 3 mốc trong 90 m)
-function caoDo(L) {
-  if (L.cd !== undefined) return L.cd;
-  const near = CD.cd.map(([v, x, y]) => [v, Math.hypot(X(x) - L.cx, Z(y) - L.cz)]).filter(a => a[1] < 90).sort((a, b) => a[1] - b[1]).slice(0, 3);
-  if (!near.length) return L.cd = null;
-  if (near[0][1] < 3) return L.cd = near[0][0];
-  let sw = 0, sv = 0; for (const [v, d] of near) { const w = 1 / (d * d); sw += w; sv += v * w }
-  return L.cd = sv / sw;
-}
+// cao độ theo dãy: khoảng cao độ các mốc CĐT dọc dãy (không áp từng căn)
+const DAYCD = new Map(CD.day.filter(d => d.length > 3).map(d => [d[0], [d[3], d[4]]]));
+const cdTxt = ([lo, hi]) => { const f = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return lo === hi ? f(lo) : f(lo) + '–' + f(hi) };
 const fmtCD = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m';
 const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138], ['Pearl Park', 642, 980], ['Emerald Boulevard', 1392, 937], ['Vinpearl Legend Lux Làng Vân', 1658, 875], ['Hệ thống trường học', 1755, 790], ['Sunlight Park', 1850, 600]];
 // toạ độ tiện ích theo ảnh nền 2048px -> mét
@@ -347,7 +344,7 @@ function select(L, fly) {
   if (q?.mat_tien) rows.push(['Mặt tiền', q.mat_tien + ' m']);
   if (q?.tcbg) rows.push(['Tiêu chuẩn bàn giao', q.tcbg]);
   if (q?.huong) rows.push(['Hướng', q.huong]);
-  { const cd = caoDo(L); if (cd != null) rows.push(['Cao độ nền (ước tính)', fmtCD(cd) + ' so mặt nước biển']) }
+  { const cd = DAYCD.get(L.pre); if (cd) rows.push(['Cao độ dãy ' + L.pre, cdTxt(cd) + ' m so mặt nước biển']) }
   let html = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   const bg = q?.bg || {}, d = n => n ? VN(n) : '–';
   if (q?.gia || Object.keys(bg).length) {
@@ -435,7 +432,7 @@ canvas.addEventListener('pointermove', e => {
   if (old !== L) { if (old) paint(old); if (L) paint(L); colors.needsUpdate = true }
   if (!L) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return }
   canvas.style.cursor = 'pointer'; const q = AVL[L.code] || SOLD[L.code] || CHK[L.code];
-  tip.innerHTML = `<b>${L.code}</b>${AVL[L.code] ? '<i>Còn hàng</i>' : SOLD[L.code] ? '<i class="sold">Đã bán</i>' : CHK[L.code] ? '<i class="chk">Check hàng</i>' : ''}<span class="s">${TYPE[L.t].name}${AVL[L.code] && tttd(q) ? ' · TTTĐ ' + ty(tttd(q)) : ''}${caoDo(L) != null ? ' · cao độ ≈ ' + fmtCD(caoDo(L)) : ''}</span>`;
+  tip.innerHTML = `<b>${L.code}</b>${AVL[L.code] ? '<i>Còn hàng</i>' : SOLD[L.code] ? '<i class="sold">Đã bán</i>' : CHK[L.code] ? '<i class="chk">Check hàng</i>' : ''}<span class="s">${TYPE[L.t].name}${AVL[L.code] && tttd(q) ? ' · TTTĐ ' + ty(tttd(q)) : ''}${DAYCD.get(L.pre) ? ' · cao độ dãy ' + cdTxt(DAYCD.get(L.pre)) + ' m' : ''}</span>`;
   tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
 canvas.addEventListener('pointerleave', () => tip.style.display = 'none');
