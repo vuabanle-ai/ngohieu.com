@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:55 04/12/2026",
+"updated": "11:01 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -219,6 +219,7 @@
 "loai": "Shophouse",
 "dt": "140.0",
 "dtxd": "378.0",
+"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 20047809617,
 "bg": {
@@ -292,6 +293,7 @@
 "loai": "Biệt thự đơn lập",
 "dt": "183.0",
 "dtxd": "325.0",
+"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 30776260110,
 "bg": {
@@ -1370,33 +1372,6 @@
 "vay": 21719000000
 }
 },
-"KĐ7-105": {
-"src": [
-"VHS",
-"Đất Việt"
-],
-"loai": "Biệt thự Song lập- Shop",
-"dt": "153.0",
-"dtxd": "351.1",
-"tcbg": "Bàn giao thô",
-"gia": 29360348434,
-"bg": {
-"tts": 26070418136,
-"vay": 27372464108
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 29360348434,
-"tcbg": "Bàn giao thô"
-},
-{
-"src": "VHS",
-"gia": 29360348434,
-"tcbg": "Thô"
-}
-]
-},
 "KĐ7-106": {
 "src": [
 "Tân Thời Đại",
@@ -1904,20 +1879,6 @@
 },
 "quy": "Độc quyền Tân Hương Phát"
 },
-"KĐ8-145": {
-"src": [
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 18504202787,
-"bg": {
-"tts": 15143000000,
-"vay": 15390000000
-}
-},
 "KĐ8-146": {
 "src": [
 "VSL",
@@ -2047,6 +2008,7 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
+"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39595679766,
 "bg": {
@@ -2062,6 +2024,7 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
+"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39018577717,
 "bg": {
@@ -2424,6 +2387,7 @@
 "loai": "Biệt thự song lập",
 "dt": "142.0",
 "dtxd": "319.0",
+"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 33388878752,
 "bg": {
@@ -2431,52 +2395,6 @@
 "tts": 30991000000,
 "vay": 34286000000
 }
-},
-"NT1-58": {
-"src": [
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "142.8",
-"dtxd": "322.6",
-"tcbg": "Thô",
-"gia": 32608730491
-},
-"NT1-62": {
-"src": [
-"5S",
-"VHS",
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 33030985136,
-"bg": {
-"tttd": 32866000000,
-"tts": 29935000000,
-"vay": 32866000000
-},
-"quy": "Độc quyền 5S",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 33030985136,
-"tcbg": "Thô"
-},
-{
-"src": "5S",
-"gia": 33030985136,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 33030985136,
-"tcbg": "Bàn giao thô"
-}
-]
 },
 "NT1-66": {
 "src": [
@@ -2759,30 +2677,6 @@
 "dtxd": "338.4",
 "tcbg": "Thô",
 "gia": 34307338422
-},
-"NT1-87": {
-"src": [
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "140.0",
-"dtxd": "338.0",
-"tcbg": "Thô không thang",
-"gia": 32674312557,
-"bg": {
-"tts": 31996597390,
-"vay": 33650915064
-}
-},
-"NT1-88": {
-"src": [
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Thô không thang",
-"gia": 33115457298
 },
 "NT1-99": {
 "src": [
@@ -3326,33 +3220,6 @@
 "src": "SSM",
 "gia": 32443806681,
 "tcbg": "Thô có thang"
-}
-]
-},
-"NT2-65": {
-"src": [
-"VHS",
-"Đất Việt"
-],
-"loai": "Biệt thự Song lập",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Bàn giao thô",
-"gia": 32171428367,
-"bg": {
-"tts": 28566785489,
-"vay": 29993384327
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 32171428367,
-"tcbg": "Bàn giao thô"
-},
-{
-"src": "VHS",
-"gia": 32171428367,
-"tcbg": "Thô"
 }
 ]
 },
@@ -3983,6 +3850,7 @@
 "loai": "Shophouse",
 "dt": "100.0",
 "dtxd": "378.2",
+"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 23959851882,
 "bg": {
@@ -5573,6 +5441,7 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5588,6 +5457,7 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5931,6 +5801,7 @@
 "loai": "Biệt thự Shop",
 "dt": "187.0",
 "dtxd": "325.0",
+"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 30398895635,
 "bg": {
@@ -5946,6 +5817,7 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.2",
+"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26205995547,
 "bg": {
@@ -5961,6 +5833,7 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.2",
+"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26205995547,
 "bg": {
@@ -5993,7 +5866,7 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.0",
-"tcbg": "Bàn giao thô",
+"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 25892724780,
 "bg": {
@@ -6020,6 +5893,7 @@
 "loai": "Biệt thự Shop",
 "dt": "162.0",
 "dtxd": "324.0",
+"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26574368763,
 "bg": {
@@ -9499,6 +9373,7 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
+"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 25299261898,
 "bg": {
@@ -9582,6 +9457,7 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.0",
+"tcbg": "THÔ-KPTM",
 "huong": "Đông Bắc",
 "gia": 26784613250,
 "bg": {
@@ -9596,6 +9472,7 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "403.0",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 23405995600,
 "bg": {
@@ -11154,16 +11031,6 @@
 "huong": "ĐB",
 "gia": 54500000000
 },
-"ĐLSH-47": {
-"src": [
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "180.0",
-"dtxd": "487.7",
-"tcbg": "Thô",
-"gia": 34046936225
-},
 "ĐLSH-51": {
 "src": [
 "SSM",
@@ -12141,6 +12008,40 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
+"KĐ7-105": {
+"src": [
+"Bighomes",
+"VHS",
+"Đất Việt"
+],
+"loai": "Biệt thự Song lập- Shop",
+"dt": "153.0",
+"dtxd": "351.1",
+"tcbg": "Bàn giao thô",
+"gia": 29360348434,
+"bg": {
+"tts": 26070418136,
+"vay": 27372464108
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 29360348434,
+"tcbg": "Bàn giao thô"
+},
+{
+"src": "Bighomes",
+"gia": 29360348434,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 29360348434,
+"tcbg": "Thô"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
 "KĐ7-69": {
 "src": [
 "5S",
@@ -12789,6 +12690,45 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"KĐ8-145": {
+"src": [
+"Bighomes",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"gia": 18504202787,
+"bg": {
+"tts": 15143000000,
+"vay": 15390000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 18504202787,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "Bighomes",
+"gia": 18504202787,
+"tcbg": "Hoàn thiện"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
+"KĐ8-156": {
+"src": [
+"Bighomes"
+],
+"loai": "LK",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"gia": 18420387710,
+"why": "bảng hàng ghi Check admin"
+},
 "NT1-54": {
 "src": [
 "Bighomes",
@@ -12824,6 +12764,159 @@
 "loai": "Biệt thự song lập",
 "dtxd": "322.6",
 "gia": 33500000000,
+"why": "bảng hàng ghi Check admin"
+},
+"NT1-58": {
+"src": [
+"Bighomes",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "142.8",
+"dtxd": "322.6",
+"tcbg": "Thô",
+"gia": 32608730491,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 32608730491,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 32608730491,
+"tcbg": "Thô"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
+"NT1-62": {
+"src": [
+"5S",
+"Bighomes",
+"VHS",
+"Đất Việt"
+],
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 33030985136,
+"bg": {
+"tttd": 32866000000,
+"tts": 29935000000,
+"vay": 32866000000
+},
+"quy": "Độc quyền 5S",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 33030985136,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 33030985136,
+"tcbg": "Thô"
+},
+{
+"src": "5S",
+"gia": 33030985136,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 33030985136,
+"tcbg": "Bàn giao thô"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
+"NT1-87": {
+"src": [
+"Bighomes",
+"Đất Việt"
+],
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"dtxd": "338.0",
+"tcbg": "Thô không thang",
+"gia": 32674312557,
+"bg": {
+"tts": 31996597390,
+"vay": 33650915064
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 32674312557,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Bighomes",
+"gia": 32674312557,
+"tcbg": "Thô không thang"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
+"NT1-88": {
+"src": [
+"Bighomes",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô không thang",
+"gia": 33115457298,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 33115457298,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Bighomes",
+"gia": 33115457298,
+"tcbg": "Thô không thang"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
+"NT2-65": {
+"src": [
+"Bighomes",
+"VHS",
+"Đất Việt"
+],
+"loai": "Biệt thự Song lập",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Bàn giao thô",
+"gia": 32171428367,
+"bg": {
+"tts": 28566785489,
+"vay": 29993384327
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 32171428367,
+"tcbg": "Bàn giao thô"
+},
+{
+"src": "Bighomes",
+"gia": 32171428367,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 32171428367,
+"tcbg": "Thô"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "NT2-80": {
@@ -13243,6 +13336,39 @@
 "tcbg": "Thô có thang"
 }
 ],
+"why": "bảng hàng ghi Check admin"
+},
+"SH24-34": {
+"src": [
+"Bighomes"
+],
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô không thang",
+"gia": 27592830543,
+"why": "bảng hàng ghi Check admin"
+},
+"SH24-42": {
+"src": [
+"Bighomes"
+],
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô không thang",
+"gia": 27390921549,
+"why": "bảng hàng ghi Check admin"
+},
+"SH9-02": {
+"src": [
+"Bighomes"
+],
+"loai": "LK góc",
+"dt": "132.0",
+"dtxd": "487.0",
+"tcbg": "Thô có thang",
+"gia": 24548353775,
 "why": "bảng hàng ghi Check admin"
 },
 "VTĐ-11": {
@@ -14498,6 +14624,17 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"ĐLSH-151": {
+"src": [
+"Bighomes"
+],
+"loai": "Shophouse",
+"dt": "140.0",
+"dtxd": "421.2",
+"tcbg": "Thô",
+"gia": 27512659067,
+"why": "bảng hàng ghi Check admin"
+},
 "ĐLSH-161": {
 "src": [
 "5S",
@@ -14598,6 +14735,17 @@
 "tcbg": "Thô"
 }
 ],
+"why": "bảng hàng ghi Check admin"
+},
+"ĐLSH-165": {
+"src": [
+"Bighomes"
+],
+"loai": "Thô",
+"dt": "140.0",
+"dtxd": "420.3",
+"tcbg": "Thô",
+"gia": 27817784493,
 "why": "bảng hàng ghi Check admin"
 },
 "ĐLSH-173": {
@@ -14703,6 +14851,30 @@
 {
 "src": "Tân Hương Phát",
 "gia": 22517259234,
+"tcbg": "Thô"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
+"ĐLSH-47": {
+"src": [
+"Bighomes",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "180.0",
+"dtxd": "487.7",
+"tcbg": "Thô",
+"gia": 34046936225,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 34046936225,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 34046936225,
 "tcbg": "Thô"
 }
 ],
@@ -16824,13 +16996,6 @@
 "tcbg": "Hoàn thiện",
 "gia": 18148477464
 },
-"KĐ8-156": {
-"loai": "Shophouse",
-"dt": "84.0",
-"gia": 20853462773,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "KĐ8-157": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -18453,13 +18618,6 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "gia": 30046584328,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"SH24-34": {
-"loai": "Shophouse",
-"dt": "120.0",
-"gia": 30022713277,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
