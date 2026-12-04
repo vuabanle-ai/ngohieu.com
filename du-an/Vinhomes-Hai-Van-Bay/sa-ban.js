@@ -577,8 +577,8 @@ const boats = [];
   // vệt sóng nhìn từ trên: bọt trắng giữa đuôi + 2 nhánh sóng chữ V loang dần
   const wakeC = document.createElement('canvas'); wakeC.width = 256; wakeC.height = 512;
   { const g = wakeC.getContext('2d'), cx = 128;
-    for (let i = 0; i < 900; i++) { const t = Math.random() ** 1.3, y = t * 512, sp = 10 + t * 34, x = cx + (Math.random() - .5) * 2 * sp, r = 1.5 + Math.random() * 3.5 * (1 - t * .5);
-      g.fillStyle = `rgba(255,255,255,${(.55 * (1 - t) ** 1.6).toFixed(3)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill() }
+    for (let i = 0; i < 3200; i++) { const t = Math.random() ** 1.4, y = t * 512, sp = 9 + t * 30, x = cx + (Math.random() + Math.random() - 1) * sp, r = .6 + Math.random() * 1.6 * (1 - t * .5);
+      g.fillStyle = `rgba(255,255,255,${(.5 * (1 - t) ** 1.5).toFixed(3)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill() }
     for (const sg of [-1, 1]) for (let k = 0; k < 3; k++) { g.strokeStyle = `rgba(255,255,255,${.28 - k * .07})`; g.lineWidth = 3 - k * .7; g.beginPath();
       for (let y = 0; y <= 512; y += 8) { const t = y / 512, x = cx + sg * (12 + t * 112 - k * 9 * t) + Math.sin(y / 9 + k) * 1.5; y ? g.lineTo(x, y) : g.moveTo(x, y) } g.stroke() }
     g.globalCompositeOperation = 'destination-in'; const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 512) }
@@ -587,7 +587,7 @@ const boats = [];
     const Lw = 85, Ww = 46; const q = [[L0 + 1, -Ww / 2], [L0 + 1, Ww / 2], [L0 + 1 - Lw, -Ww / 2], [L0 + 1 - Lw, Ww / 2]], uv = [[0, 1], [1, 1], [0, 0], [1, 0]];
     for (let i = 0; i < 4; i++) { P.setXYZ(i, q[i][0], 0, q[i][1]); U.setXY(i, uv[i][0], uv[i][1]) } P.needsUpdate = true; wakeG.computeVertexNormals() }
   // bóng tàu in trên mặt nước
-  const shC = document.createElement('canvas'); shC.width = 128; shC.height = 32; { const g = shC.getContext('2d'); g.filter = 'blur(5px)'; g.fillStyle = 'rgba(0,20,30,.45)'; g.beginPath(); g.ellipse(64, 16, 54, 9, 0, 0, 7); g.fill() }
+  const shC = document.createElement('canvas'); shC.width = 128; shC.height = 32; { const g = shC.getContext('2d'); g.filter = 'blur(5px)'; g.fillStyle = 'rgba(0,20,30,.45)'; g.beginPath(); g.ellipse(64, 16, 46, 6, 0, 0, 7); g.fill() }
   const shT = new THREE.CanvasTexture(shC), shG = new THREE.PlaneGeometry(34, 9); shG.rotateX(-Math.PI / 2); shG.translate(.5, .06, 1.4);
   const cream = new THREE.MeshStandardMaterial({ color: 0xeee6d4, roughness: .9 }), deckW = new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: .45 });
   const cockpit = new THREE.BoxGeometry(3.2, .06, BEAM * 1.84); cockpit.translate(L0 + 1.7, sheer(L0 + 1.7) + .01, 0);
@@ -611,7 +611,6 @@ const boats = [];
   }
 }
 const _bp = new THREE.Vector3(), _bt = new THREE.Vector3();
-window.__sb = { boats, camera, controls };   // để kiểm tra
 function updateBoats(t) {
   const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360), ppu = canvas.clientHeight / (2 * hh);
   const sc = Math.min(5, Math.max(1, 16 / (ppu * 27)));   // du thuyền dài ~27 m; xem xa chỉ phóng lên vừa đủ thấy (~16 px)
