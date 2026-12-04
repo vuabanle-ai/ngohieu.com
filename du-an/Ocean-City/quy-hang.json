@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:21 04/12/2026",
+"updated": "14:41 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -8015,7 +8015,6 @@
 "VX4-127": {
 "src": [
 "5S",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "Liền kề",
@@ -8029,7 +8028,7 @@
 "tts": 18167000000,
 "vay": 19648000000
 },
-"quy": "Độc quyền 5S, Tân Thời Đại",
+"quy": "Độc quyền 5S",
 "offers": [
 {
 "src": "Đất Việt",
@@ -12730,6 +12729,17 @@
 "gia": 18420387710,
 "why": "bảng hàng ghi Check admin"
 },
+"KĐ8-157": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"quy": "Độc quyền Tân Thời Đại",
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "NT1-54": {
 "src": [
 "Bighomes",
@@ -17031,15 +17041,6 @@
 "dtxd": "316.6",
 "tcbg": "Hoàn thiện",
 "gia": 18148477464
-},
-"KĐ8-157": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 18369048295
 },
 "KĐ8-95": {
 "since": "26/11/2026",
