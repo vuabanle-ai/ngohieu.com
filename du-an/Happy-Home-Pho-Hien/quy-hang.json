@@ -1,5 +1,5 @@
 {
- "updated": "06:42 05/12/2026",
+ "updated": "06:46 05/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -53,6 +53,7 @@
    "HDHQC",
    "MDQC",
    "MICCQC",
+   "RMQC",
    "VIC"
   ],
   "HK-61": [
@@ -76,12 +77,14 @@
    "HDHQC",
    "MDQC",
    "MICCQC",
+   "RMQC",
    "VIC"
   ],
   "HK-75": [
    "HDHQC",
    "MDQC",
    "MICCQC",
+   "RMQC",
    "VIC"
   ],
   "HK-77": [
@@ -107,7 +110,8 @@
   "TC1-26": [
    "MVQC",
    "NSL",
-   "NSLQC"
+   "NSLQC",
+   "RM"
   ],
   "TC1-27": [
    "DV",
@@ -131,7 +135,8 @@
    "VHS"
   ],
   "TC1-37": [
-   "MD"
+   "MD",
+   "RM"
   ],
   "TC1-39": [
    "DV",
@@ -157,6 +162,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS"
@@ -170,6 +176,7 @@
    "HDHQC",
    "MDQC",
    "MICCQC",
+   "RMQC",
    "VIC"
   ],
   "TC1-70": [
@@ -188,6 +195,8 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
+   "RMQC",
    "SSM",
    "THP",
    "VHS",
@@ -247,6 +256,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS"
@@ -260,6 +270,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS"
@@ -284,6 +295,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -294,6 +306,7 @@
    "MD",
    "MDQC",
    "MICCQC",
+   "RMQC",
    "VIC"
   ],
   "TC2-48": [
@@ -301,7 +314,8 @@
    "MV"
   ],
   "TC3-13": [
-   "MV"
+   "MV",
+   "RMQC"
   ],
   "TC3-23": [
    "FS"
@@ -335,6 +349,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS"
@@ -348,6 +363,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS"
@@ -374,6 +390,7 @@
    "HDHQC",
    "MDQC",
    "MICCQC",
+   "RMQC",
    "VIC"
   ],
   "TC3-69": [
@@ -395,6 +412,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -410,6 +428,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
+   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -820,7 +839,8 @@
   },
   "TC1-26": {
    "dq": [
-    "NSL"
+    "NSL",
+    "RM"
    ],
    "boi_do": [
     "DVQC",
