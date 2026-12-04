@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "19:16 04/12/2026",
+"updated": "19:35 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -12816,8 +12816,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"Tân Thời Đại"
+],
+"loai": "SL",
+"dt": "228.9",
+"dtxd": "385.0",
+"tcbg": "Thô Có Thang",
+"gia": 27641000000,
+"quy": "Độc quyền Tân Thời Đại"
 },
 "VT41-117": {
 "src": [
