@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:46 04/12/2026",
+"updated": "16:11 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -900,33 +900,6 @@
 "tttd": 15682000000,
 "tts": 14502000000
 }
-},
-"KĐ5-52": {
-"src": [
-"Home Plus",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "317.0",
-"tcbg": "Hoàn thiện",
-"huong": "Đông Bắc",
-"gia": 18981632724,
-"bg": {
-"tts": 15539000000,
-"vay": 16343000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 18981632724,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Home Plus",
-"gia": 18981632724
-}
-]
 },
 "KĐ5-60": {
 "src": [
@@ -12736,7 +12709,7 @@
 "loai": "Shophouse",
 "dt": "84.0",
 "dtxd": "316.6",
-"tcbg": "Hoàn thiện",
+"tcbg": "Hoàn thiện 2-3-4",
 "huong": "Tây Nam",
 "bg": {
 "tts": 14414000000,
@@ -16883,6 +16856,14 @@
 "gia": 21119208282,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"KĐ5-52": {
+"since": "04/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "317.0",
+"gia": 18981632724
 },
 "KĐ5-62": {
 "since": "26/11/2026",
