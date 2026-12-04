@@ -56,16 +56,20 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .flr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .flr select{font-weight:800;border:2px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;background:var(--pan)}
 /* 3D */
-#g3{position:relative;height:72vh;min-height:460px;border-radius:12px;overflow:hidden;background:linear-gradient(#cfe0ea,#eef1e8);touch-action:none}
+#g3{position:relative;height:72vh;min-height:460px;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#3b4a5e 0%,#1d2633 60%,#141a22 100%);touch-action:none}
+.lg3[hidden]{display:none!important}.lg3{position:absolute;left:8px;bottom:58px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);color:#24262a;border-radius:10px;padding:4px 8px;font-size:11.5px;font-weight:600}.lg3 span{display:flex;gap:4px;align-items:center}.lg3 i{width:11px;height:11px;border-radius:3px}
+.c3 .sep{width:1px;background:rgba(255,255,255,.5);margin:4px 2px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
+@media(max-width:1000px){.gal{grid-template-columns:1fr 1fr}}
 #g3 canvas{display:block;width:100%;height:100%}
 .tip{position:absolute;pointer-events:none;background:rgba(20,22,26,.9);color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-115%);display:none;z-index:2}
 .tip b{font-size:14px}
-.c3{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;max-width:70%}
+.c3{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;max-width:calc(100% - 16px)}
 .c3 button{border:0;border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .c3 button.on{background:var(--gr);color:#fff}
 .c3r{position:absolute;right:8px;bottom:8px;left:8px;display:flex;align-items:center;gap:8px;z-index:2;background:rgba(255,255,255,.92);color:#24262a;border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:700}
 .c3r input{flex:1;accent-color:var(--gr)}
-.h3{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.85);color:#555;border-radius:10px;padding:4px 8px;font-size:11.5px}
+.h3{position:absolute;right:8px;bottom:58px;z-index:2;background:rgba(255,255,255,.85);color:#555;border-radius:10px;padding:4px 8px;font-size:11.5px}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-weight:600}
 /* bảng tầng */
 .gw{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:12px;background:var(--pan)}
@@ -168,25 +172,32 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
   <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: B1.1204" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
   <p class="msg" id="qm"></p>
   <div class="vsw" role="tablist"><button type="button" data-vw="3d" class="on">Sa bàn 3D</button><button type="button" data-vw="grid">Bảng tầng</button></div>
-  <div id="g3" aria-label="Sa bàn 3D tháp Brighton"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
+  <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
   <div class="gw" id="gw" hidden></div>
   <div class="lg"><span><i style="background:#c08a1e"></i>Sắp mở bán</span><span><i style="background:var(--het)"></i>Đã bán</span><span><i style="background:var(--dq)"></i>Quỹ độc quyền</span><span><i style="background:repeating-linear-gradient(45deg,#ccc 0 3px,#eee 3px 5px)"></i>Tầng lánh nạn 12A, 33</span></div>
  </section>
 </main>
 
+<section class="info" style="padding-bottom:0"><div class="box" style="grid-column:1/-1"><div class="sec" style="margin-top:0">Ảnh sa bàn thực tế tại nhà mẫu <small>· bấm để phóng to</small></div><div class="gal">
+ <img src="anh/sa-ban-1.jpg" data-z="anh/sa-ban-1.jpg" alt="Sa bàn Gamuda Central Park với 3 tòa Arden, Brighton, Claremont" loading="lazy">
+ <img src="anh/sa-ban-2.jpg" data-z="anh/sa-ban-2.jpg" alt="Khối đế và mặt hồ trước Gamuda Central Park trên sa bàn" loading="lazy">
+ <img src="anh/sa-ban-3.jpg" data-z="anh/sa-ban-3.jpg" alt="Toàn cảnh các tòa tháp Gamuda Central Park lên đèn" loading="lazy">
+ <img src="anh/sa-ban-4.jpg" data-z="anh/sa-ban-4.jpg" alt="Tháp Gamuda Central Park nhìn từ góc đường" loading="lazy">
+</div></div></section>
 <section class="info">
  <div class="box">
   <div class="sec" style="margin-top:0">Tổng quan dự án</div>
   <div class="facts">
    <div><small>Quy mô</small><b>3,65 ha</b></div>
    <div><small>Mật độ khối tháp</small><b>23%</b></div>
-   <div><small>Tòa tháp</small><b>3 × 40 tầng</b></div>
+   <div><small>3 tòa × 40 tầng</small><b>Arden · Brighton · Claremont</b></div>
    <div><small>Pháp lý</small><b>Lâu dài</b></div>
   </div>
   <ul>
    <li>Tên dự án: <b>Gamuda Central Park – Gamuda City</b>, tổ hợp căn hộ cao cấp mới nhất phía Nam Thủ đô</li>
    <li>Vị trí: Lô HH2, KĐT Gamuda City (cạnh công viên Yên Sở), P. Yên Sở, Hà Nội</li>
    <li>Chủ đầu tư: <b>Gamuda Land Việt Nam</b> · Tổng thầu: <b>Phục Hưng Holdings</b></li>
+   <li>3 tòa tháp: <b>Arden, Brighton, Claremont</b> – đợt đầu mở bán tháp Brighton</li>
    <li>Cơ cấu tầng: tầng 1 TTTM · tầng 2–5 đỗ xe ô tô · tầng 6 tiện ích · tầng 7–40 căn hộ · tầng 12A và 33 lánh nạn · 1 tầng hầm</li>
    <li>Thang máy: 12 thang khách tốc độ cao + 1 thang hàng + 3 thang bộ</li>
    <li>Sản phẩm tháp Brighton: Studio <b>64</b> · 1PN <b>96</b> · 2PN <b>576</b> · 3PN <b>192</b> căn · 4PN, Sân vườn, Duplex, Penthouse</li>
@@ -426,61 +437,162 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  window.SB_Q = Q; refresh();
 }).catch(() => { $('upd').textContent = 'Sắp mở bán'; });
 
-// ===== Sa bàn 3D =====
+// ===== Sa bàn 3D: 3 tòa Arden · Brighton · Claremont (phối cảnh theo sa bàn nhà mẫu) =====
 (async () => {
  const THREE = await import('three');
  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
- const box = $('g3'), S = 1 / 16, H = 3.2, POD = 6 * 4.2;
- const cx = 760, cz = 780;
+ const box = $('g3'), S = 1 / 16, H = 3.2, POD = 5 * 4.4;
+ const cx = 585, cz = 810;
+ const W = ([x, z]) => [(x - cx) * S, (z - cz) * S];
  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
- renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); box.appendChild(renderer.domElement);
- const scene = new THREE.Scene();
- const cam = new THREE.PerspectiveCamera(40, 1, 1, 3000);
- cam.position.set(190, 120, 260);
- const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, 62, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 40; ctl.maxDistance = 600;
- scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a88, 1.1));
- const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(120, 260, 90); scene.add(sun);
- const ground = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.MeshLambertMaterial({ color: 0xcfdcc3 }));
- ground.rotation.x = -Math.PI / 2; scene.add(ground);
- const shp = (pts, grow = 0) => {
-  const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, mz = pts.reduce((a, p) => a + p[1], 0) / pts.length;
-  return new THREE.Shape(pts.map(([x, z]) => { const dx = x - mx, dz = z - mz, k = 1 + grow; return new THREE.Vector2((mx + dx * k - cx) * S, -(mz + dz * k - cz) * S); }));
+ renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace; box.appendChild(renderer.domElement);
+ const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x1d2633, 420, 900);
+ const cam = new THREE.PerspectiveCamera(38, 1, 1, 3000);
+ cam.position.set(40, 115, 390);
+ const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(5, 50, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 30; ctl.maxDistance = 700;
+ scene.add(new THREE.HemisphereLight(0xc9d6ea, 0x3a3328, 1.15));
+ const sun = new THREE.DirectionalLight(0xffe2bf, 1.25); sun.position.set(-160, 220, 260); scene.add(sun);
+ const fill = new THREE.DirectionalLight(0x9fb4d8, 0.5); fill.position.set(200, 120, -200); scene.add(fill);
+
+ // --- vân mặt đứng: tấm sáng, ô kính tối, cửa sổ sáng đèn vàng ấm ---
+ const facade = (seed, floors = 1, lit = 0.42) => {
+  let s = seed * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const cw = 512, ch = 128 * floors, c = document.createElement('canvas'), e = document.createElement('canvas');
+  c.width = e.width = cw; c.height = e.height = ch;
+  const g = c.getContext('2d'), k = e.getContext('2d');
+  g.fillStyle = '#d8d2c8'; g.fillRect(0, 0, cw, ch); k.fillStyle = '#000'; k.fillRect(0, 0, cw, ch);
+  for (let f = 0; f < floors; f++) {
+   const y0 = f * 128;
+   g.fillStyle = '#5b4a3e'; g.fillRect(0, y0 + 112, cw, 16);
+   for (let b = 0; b < 4; b++) {
+    const x0 = b * 128;
+    g.fillStyle = '#b9b2a7'; g.fillRect(x0, y0, 10, 112);
+    const on = rnd() < lit, warm = on ? (rnd() < 0.5 ? '#fff1cf' : '#ffe2a6') : null;
+    for (const [wx, ww] of [[18, 52], [76, 40]]) {
+     g.fillStyle = on ? warm : '#2c2f35'; g.fillRect(x0 + wx, y0 + 16, ww, 88);
+     if (on) { k.fillStyle = warm; k.fillRect(x0 + wx, y0 + 16, ww, 88); }
+     g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x0 + wx + ww / 2 - 1, y0 + 16, 2, 88);
+    }
+   }
+  }
+  const T = cv => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 14, 1 / (H * floors)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  return new THREE.MeshLambertMaterial({ map: T(c), emissiveMap: T(e), emissive: 0xffffff, emissiveIntensity: 0.7 });
  };
- const ext = (s, h) => { const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; };
- // khối đế + tầng lánh nạn: bao lồi mỗi cánh
+ const FAC = [1, 2, 3, 4, 5, 6].map(i => facade(i, 1, 0.3));
+ const FAC8 = [7, 8].map(i => facade(i, 8, 0.3));
+ const podMat = facade(11, 1, 0.5); podMat.map.repeat.set(1 / 12, 1 / 4.4); podMat.emissiveMap.repeat.set(1 / 12, 1 / 4.4);
+ const ext = (pts, h, grow = 0) => {
+  const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, mz = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  const sh = new THREE.Shape(pts.map(([x, z]) => { const [X, Z] = W([mx + (x - mx) * (1 + grow), mz + (z - mz) * (1 + grow)]); return new THREE.Vector2(X, -Z); }));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g;
+ };
  const hull = pts => { pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const p of pts) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of pts.slice().reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); };
- const wingHull = {}; for (const w of ['B1', 'B2', 'B3']) wingHull[w] = hull(UNITS.filter(u => u[0] === w).flatMap(u => u[3]));
- const podPts = hull([...UNITS.flatMap(u => u[3]), [640, 760], [860, 760], [760, 980]]);
- const pod = new THREE.Mesh(ext(shp(podPts, 0.12), POD), new THREE.MeshLambertMaterial({ color: 0x8b6a55 }));
- scene.add(pod);
- const roofPool = new THREE.Mesh(new THREE.BoxGeometry(30, 0.4, 9), new THREE.MeshLambertMaterial({ color: 0x46b6d8 })); roofPool.position.set(-6, POD + 0.2, -38); scene.add(roofPool);
- const coreMat = new THREE.MeshLambertMaterial({ color: 0x9aa0a6 }), refMat = new THREE.MeshLambertMaterial({ color: 0x6f7378 });
+ const strip = ([x1, z1], [x2, z2], w) => { const dx = x2 - x1, dz = z2 - z1, L = Math.hypot(dx, dz), nx = -dz / L * w / 2, nz = dx / L * w / 2; return [[x1 + nx, z1 + nz], [x2 + nx, z2 + nz], [x2 - nx, z2 - nz], [x1 - nx, z1 - nz]]; };
+ const mat = c => new THREE.MeshLambertMaterial({ color: c });
+ const add = (g, m, y = 0) => { const o = new THREE.Mesh(g, m); o.position.y = y; scene.add(o); return o; };
+
+ // --- nền: mặt nước hồ, đường, khu đất, cây ---
+ const flat = (w, d, c, x, z, y = 0, em = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ color: c, emissive: em ? c : 0, emissiveIntensity: em })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
+ flat(1400, 1400, 0x2f3a2c, 0, 0, -0.2);
+ flat(420, 46, 0x1f7fc0, 0, 108, 0.05, 0.35);
+ flat(420, 16, 0x3b3d42, 0, 75, 0.08); flat(420, 16, 0x3b3d42, 0, -76, 0.08); flat(16, 170, 0x3b3d42, -150, 0, 0.09); flat(16, 170, 0x3b3d42, 150, 0, 0.09);
+ const OTHERW = [strip([-420, 60], [-750, 720], 360), strip([-750, 840], [-480, 1620], 330), strip([1680, 750], [2310, 750], 300), strip([2340, 510], [2730, 1350], 330)];
+ const SITE = [[700, 410], [1000, 240], [2150, 240], [2150, 820], [2080, 860], [700, 860]].map(([x, z]) => [(x - 1230) * 3, (z - 280) * 3]);
+ // khối đế TTTM + đỗ xe (tầng 1–5) phủ toàn khu, sàn tiện ích tầng 6 phía trên
+ add(ext(SITE, POD, -0.01), podMat, 0);
+ add(ext(SITE, 0.5, -0.03), mat(0x6b7a50), POD);
+ flat(54, 13, 0x4fc3ea, (945 - cx) * S, (165 - cz) * S, POD + 0.6, 0.6);
+ flat(10, 18, 0x3d8fbf, (1110 - cx) * S, (1660 - cz) * S, POD + 0.6, 0.2);
+ const pip = (x, z, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, zi] = poly[i], [xj, zj] = poly[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
+ // cây xanh (instanced)
+ const trees = []; let ts = 7; const r = () => (ts = (ts * 9301 + 49297) % 233280) / 233280;
+ for (let i = 0; i < 160; i++) trees.push([-150 + r() * 300, 60 + r() * 5, 0]);
+ for (let i = 0; i < 70; i++) trees.push([-150 + r() * 300, -61 - r() * 4, 0]);
+ let guard = 0; while (trees.length < 330 && guard++ < 3000) { const X = -120 + r() * 245, Z = -48 + r() * 100, px = X / S + cx, pz = Z / S + cz; if (!pip(px, pz, SITE) || TOWERS_HIT(px, pz)) continue; trees.push([X, Z, POD + 0.5]); }
+ function TOWERS_HIT(px, pz) { return UNITS.some(u => pip(px, pz, hullPad(u[3]))) || OTHERW.some(w => pip(px, pz, w)) || (px > 640 && px < 900 && pz > 700 && pz < 1000); }
+ function hullPad(p) { return p; }
+ const tg = new THREE.SphereGeometry(1.8, 8, 6), tm = new THREE.MeshLambertMaterial({ color: 0x3f7a3a });
+ const im = new THREE.InstancedMesh(tg, tm, trees.length), M4 = new THREE.Matrix4();
+ trees.forEach(([x, z, y], i) => { const s = 0.7 + r() * 0.8; M4.makeScale(s, s * 1.2, s); M4.setPosition(x, y + 2.2 * s, z); im.setMatrixAt(i, M4); });
+ scene.add(im);
+
+ // --- viền vàng & lam nâu theo sa bàn nhà mẫu ---
+ const gold = new THREE.MeshBasicMaterial({ color: 0xffd58a }), fin = mat(0x4a3428);
+ const trim = (pts, y0, h) => {
+  for (const p of pts) { const [x, z] = W(p); const f = new THREE.Mesh(new THREE.BoxGeometry(1.1, h + 4, 1.1), fin); f.position.set(x, y0 + h / 2 + 2, z); scene.add(f); const g = new THREE.Mesh(new THREE.BoxGeometry(0.22, h, 0.22), gold); g.position.set(x * 1.0 + 0.6, y0 + h / 2, z + 0.6); scene.add(g); }
+  const top = new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(p => { const [x, z] = W(p); return new THREE.Vector3(x, y0 + h + 4, z); }));
+  scene.add(new THREE.Line(top, new THREE.LineBasicMaterial({ color: 0xffd58a })));
+  const crown = add(ext(pts, 4, 0.01), fin, y0 + h); return crown;
+ };
+ const LBL = [];
+ const label = (t, x, y, z) => { const c = document.createElement('canvas'); c.width = 512; c.height = 112; const g = c.getContext('2d'); g.fillStyle = 'rgba(31,74,60,.92)'; g.beginPath(); g.roundRect(4, 8, 504, 96, 48); g.fill(); g.fillStyle = '#ffe6b0'; g.font = '700 56px "Be Vietnam Pro",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, 58); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); sp.scale.set(40, 8.8, 1); sp.position.set(x, y, z); sp.renderOrder = 9; scene.add(sp); LBL.push(sp); return sp; };
+
  const yOf = l => POD + LEVELS.indexOf(l) * H;
- for (const l of REFUGE) for (const w of ['B1', 'B2', 'B3']) { const m = new THREE.Mesh(ext(shp(wingHull[w], -0.02), H - 0.25), refMat); m.position.y = yOf(l); m.userData.lv = LEVELS.indexOf(l); scene.add(m); }
- const core = new THREE.Mesh(ext(shp([[700, 740], [860, 740], [860, 960], [700, 960]], -0.35), LEVELS.length * H + 4), coreMat); core.position.y = POD; scene.add(core);
- const MAT = {}, matFor = (t, s) => { const k = t + s; if (!MAT[k]) { const col = s === 'ban' ? 0xc9c7c3 : s === 'dq' ? 0xb3121c : TYPES[t].col; MAT[k] = new THREE.MeshLambertMaterial({ color: col }); } return MAT[k]; };
- const dimMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, depthWrite: false });
- const hitMat = new THREE.MeshLambertMaterial({ color: 0xe31b23, emissive: 0x550000 });
- const geo = {}; for (const [w, c, , p] of UNITS) geo[w + c] = ext(shp(p, -0.04), H - 0.25);
+ const TOP = POD + LEVELS.length * H;
+ // Arden & Claremont: khối tháp chưa mở bán (mỗi tòa 2 cánh hình chữ V)
+ const OTHER = { Arden: OTHERW.slice(0, 2), Claremont: OTHERW.slice(2) };
+ const towerMeshes = [];
+ for (const [name, wings] of Object.entries(OTHER)) {
+  wings.forEach((w, i) => { const m = add(ext(w, TOP - POD), FAC8[i % 2], POD); m.userData = { tower: name }; towerMeshes.push(m); trim(w, POD, TOP - POD); });
+  const all = wings.flat(), [lx, lz] = W([all.reduce((a, p) => a + p[0], 0) / all.length, all.reduce((a, p) => a + p[1], 0) / all.length]);
+  label(name.toUpperCase(), lx, TOP + 12, lz);
+ }
+ // Brighton: 928 căn bấm được
+ const refMat = mat(0x6f6258), coreMat = mat(0x4a3428);
+ const wingHull = {}; for (const w of ['B1', 'B2', 'B3']) { wingHull[w] = hull(UNITS.filter(u => u[0] === w).flatMap(u => u[3])); trim(wingHull[w], POD, TOP - POD); }
+ for (const l of REFUGE) for (const w of ['B1', 'B2', 'B3']) { const m = add(ext(wingHull[w], H - 0.25, -0.02), refMat, yOf(l)); m.userData.lv = LEVELS.indexOf(l); }
+ add(ext([[700, 740], [860, 740], [860, 960], [700, 960]], TOP - POD + 6, -0.35), coreMat, POD);
+ { const [lx, lz] = W([780, 700]); label('BRIGHTON', lx, TOP + 12, lz); }
+ const TCOL = {}, matFor = (t, s) => { const k = t + s; if (!TCOL[k]) TCOL[k] = new THREE.MeshLambertMaterial({ color: s === 'ban' ? 0x8d8a86 : s === 'dq' ? 0xb3121c : TYPES[t].col }); return TCOL[k]; };
+ const banMat = new THREE.MeshLambertMaterial({ color: 0x5d5a57 }), dqMat = new THREE.MeshLambertMaterial({ color: 0xb3121c, emissive: 0x3a0000 });
+ const dimMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false });
+ const hitMat = new THREE.MeshLambertMaterial({ color: 0xe31b23, emissive: 0x7a0000 });
+ const geo = {}; for (const [w, c, , p] of UNITS) geo[w + c] = ext(p, H - 0.25, -0.03);
  const meshes = [];
- for (const u of ALL) { const m = new THREE.Mesh(geo[u.w + u.c], matFor(u.t, 'sap')); m.position.y = yOf(u.f); m.userData = { id: u.id, lv: LEVELS.indexOf(u.f) }; scene.add(m); meshes.push(m); }
- let CUT = LEVELS.length - 1, MARK = null, HOV = null;
- const paint = () => { for (const m of meshes) { const u = BYID[m.userData.id]; m.visible = m.userData.lv <= CUT; m.material = m.userData.id === MARK || m === HOV ? hitMat : shown(u) ? matFor(u.t, st(u)) : dimMat; } scene.children.forEach(o => { if (o.userData && o.userData.lv !== undefined && !o.userData.id) o.visible = o.userData.lv <= CUT; }); };
+ ALL.forEach((u, i) => { const m = new THREE.Mesh(geo[u.w + u.c], FAC[(i * 7 + u.c.charCodeAt(1)) % FAC.length]); m.position.y = yOf(u.f); m.userData = { id: u.id, lv: LEVELS.indexOf(u.f), fac: m.material }; scene.add(m); meshes.push(m); });
+ let CUT = LEVELS.length - 1, MARK = null, HOV = null, MODE = 'pc';
+ const paint = () => {
+  const loc = MODE === 'loai' || TF || WF;
+  for (const m of meshes) {
+   const u = BYID[m.userData.id], s = st(u); m.visible = m.userData.lv <= CUT;
+   m.material = m.userData.id === MARK || m === HOV ? hitMat : !shown(u) ? dimMat : loc ? matFor(u.t, s) : s === 'ban' ? banMat : s === 'dq' ? dqMat : m.userData.fac;
+  }
+  scene.children.forEach(o => { if (o.userData && o.userData.lv !== undefined && !o.userData.id) o.visible = o.userData.lv <= CUT; });
+  $('lg3').hidden = !loc;
+ };
  $('cut').max = LEVELS.length - 1; $('cut').value = CUT;
  $('cut').oninput = () => { CUT = +$('cut').value; $('cutv').textContent = LEVELS[CUT]; paint(); };
- $('c3').onclick = e => { const b = e.target.closest('button'); if (!b) return; WF = b.dataset.w; $('c3').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); refresh(); };
+ $('c3').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.m) { MODE = b.dataset.m; $('c3').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); return paint(); }
+  WF = b.dataset.w; $('c3').querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === b)); refresh(); };
+ $('lg3').innerHTML = Object.entries(TYPES).map(([k, v]) => `<span><i style="background:${v.col}"></i>${v.pn}</span>`).join('');
  const rc = new THREE.Raycaster(), mv = new THREE.Vector2();
- const pick = e => { const r = renderer.domElement.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); rc.setFromCamera(mv, cam); const h = rc.intersectObjects(meshes.filter(m => m.visible && shown(BYID[m.userData.id])))[0]; return h && h.object; };
- renderer.domElement.addEventListener('pointermove', e => { if (e.buttons) return; const o = pick(e); if (o !== HOV) { HOV = o; paint(); } const tp = $('tip'); if (o) { const u = BYID[o.userData.id]; const q = Q.can[u.id] || {}; tp.innerHTML = `<b>${u.id}</b> · ${TYPES[u.t].pn}<br>${STT[st(u)]}${q.gia ? ' · ' + ty(q.gia) + ' tỷ' : ''}`; const r = box.getBoundingClientRect(); tp.style.left = (e.clientX - r.left) + 'px'; tp.style.top = (e.clientY - r.top) + 'px'; tp.style.display = 'block'; } else tp.style.display = 'none'; });
+ const pick = e => { const r = renderer.domElement.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); rc.setFromCamera(mv, cam); const h = rc.intersectObjects([...meshes.filter(m => m.visible && shown(BYID[m.userData.id])), ...towerMeshes])[0]; return h && h.object; };
+ renderer.domElement.addEventListener('pointermove', e => {
+  if (e.buttons) return; const o = pick(e), u = o && o.userData.id ? o : null; if (u !== HOV) { HOV = u; paint(); }
+  const tp = $('tip'); if (!o) { tp.style.display = 'none'; return; }
+  if (o.userData.tower) tp.innerHTML = `<b>Tòa ${o.userData.tower}</b><br>Chưa mở bán – cập nhật sau`;
+  else { const x = BYID[o.userData.id], q = Q.can[x.id] || {}; tp.innerHTML = `<b>${x.id}</b> · ${TYPES[x.t].pn}<br>${STT[st(x)]}${q.gia ? ' · ' + ty(q.gia) + ' tỷ' : ''}`; }
+  const r = box.getBoundingClientRect(); tp.style.left = (e.clientX - r.left) + 'px'; tp.style.top = (e.clientY - r.top) + 'px'; tp.style.display = 'block';
+ });
  renderer.domElement.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; if (HOV) { HOV = null; paint(); } });
  let down = null; renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
- renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (o) openCard(o.userData.id); });
+ renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (!o) return; o.userData.tower ? openTower(o.userData.tower) : openCard(o.userData.id); });
  const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
  new ResizeObserver(resize).observe(box); resize();
  (function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
  V3 = { paint, resize, mark: id => { MARK = id; if (id) { const lv = LEVELS.indexOf(BYID[id].f); if (lv > CUT) { CUT = LEVELS.length - 1; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; } } paint(); } };
  $('l3').remove(); paint();
 })().catch(err => { $('l3').textContent = 'Thiết bị không hỗ trợ 3D – xem Bảng tầng.'; console.error(err); });
+function openTower(name) {
+ $('cTag').textContent = 'Chưa mở bán'; $('cTag').className = 'tag';
+ $('cTitle').textContent = `Tòa ${name}`;
+ $('cPrice').innerHTML = `Cập nhật sau<small>Đợt đầu Gamuda Central Park mở tháp Brighton (928 căn). Tòa ${name} sẽ cập nhật mặt bằng, chính sách khi chủ đầu tư công bố.</small>`;
+ $('cRows').innerHTML = [['Dự án', 'Gamuda Central Park'], ['Số tầng', '40 tầng nổi'], ['Trạng thái', 'Chưa mở bán']].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+ $('cGift').innerHTML = 'Để lại Zalo để được báo sớm khi tòa ' + name + ' có mặt bằng và bảng hàng.';
+ $('cPl').innerHTML = '<img src="anh/sa-ban-1.jpg" alt="Sa bàn nhà mẫu Gamuda Central Park với 3 tòa Arden, Brighton, Claremont" style="width:100%;display:block">';
+ $('card').classList.add('show');
+}
 </script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 </body>
