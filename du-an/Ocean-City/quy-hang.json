@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:11 04/12/2026",
+"updated": "17:16 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -5027,18 +5027,6 @@
 }
 ]
 },
-"SH24-29": {
-"src": [
-"Bighomes"
-],
-"loai": "Shophouse đối diện chung cư",
-"dtxd": "448.5",
-"gia": 27702893029,
-"bg": {
-"tts": 27214000000,
-"vay": 27564000000
-}
-},
 "SH24-30": {
 "src": [
 "MD Land",
@@ -5755,18 +5743,6 @@
 "vay": 52482000000
 },
 "quy": "Độc quyền 5S"
-},
-"VTĐ5-06": {
-"src": [
-"Bighomes"
-],
-"loai": "Song lập VIP mặt hồ",
-"dtxd": "324.2",
-"gia": 34958724124,
-"bg": {
-"tts": 34495000000,
-"vay": 34962000000
-}
 },
 "VTĐ5-26": {
 "src": [
@@ -18630,6 +18606,13 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"SH24-29": {
+"since": "04/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse đối diện chung cư",
+"dtxd": "448.5",
+"gia": 27702893029
+},
 "SH24-33": {
 "loai": "Shophouse",
 "dt": "120.0",
@@ -19142,6 +19125,13 @@
 "dtxd": "199.5",
 "tcbg": "Hoàn thiện",
 "gia": 13196755795
+},
+"VTĐ5-06": {
+"since": "04/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Song lập VIP mặt hồ",
+"dtxd": "324.2",
+"gia": 34958724124
 },
 "VX1-17": {
 "since": "26/11/2026",
