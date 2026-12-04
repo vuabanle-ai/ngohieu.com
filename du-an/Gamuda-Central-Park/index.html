@@ -192,6 +192,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
  <img src="anh/sa-ban-2.jpg" data-z="anh/sa-ban-2.jpg" alt="Khối đế và mặt hồ trước Gamuda Central Park trên sa bàn" loading="lazy">
  <img src="anh/sa-ban-3.jpg" data-z="anh/sa-ban-3.jpg" alt="Toàn cảnh các tòa tháp Gamuda Central Park lên đèn" loading="lazy">
  <img src="anh/sa-ban-4.jpg" data-z="anh/sa-ban-4.jpg" alt="Tháp Gamuda Central Park nhìn từ góc đường" loading="lazy">
+ <img src="anh/mai-3-toa.jpg" data-z="anh/mai-3-toa.jpg" alt="Mái 3 tòa trên sa bàn: sân thượng trắng giật cấp, viền đồng, biển GAMUDA LAND" loading="lazy">
  <img src="anh/sa-ban-5.jpg" data-z="anh/sa-ban-5.jpg" alt="Sa bàn nhìn từ trên cao: 3 tòa chữ Y Arden, Brighton, Claremont xếp thẳng hàng" loading="lazy" style="grid-column:span 4;aspect-ratio:auto">
 </div>
  <div class="sec">Mô hình mặt cắt tháp Brighton <small>· 3 cánh B1, B2, B3 – ảnh mô hình tại nhà mẫu, mang tính minh họa</small></div><div class="gal">
@@ -618,8 +619,11 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
 
  // --- chi tiết tháp: lam nâu đầu cánh, LED vàng, khung đồng trên mái, biển GAMUDA LAND, tên tòa ---
  const finTex = (() => { const [c, g] = cv(128, 8); g.fillStyle = '#4a2f22'; g.fillRect(0, 0, 128, 8); g.fillStyle = '#6a4434'; for (const x of [10, 30, 52, 74, 96, 116]) g.fillRect(x, 0, 6, 8); return tex(c, 1, 1); })();
- const finM = mat(0xffffff, { map: finTex }), roofM = mat(0xe8e1d5), rose = mat(0xc9967a), goldL = new THREE.LineBasicMaterial({ color: 0xffd27a });
+ const finM = mat(0xffffff, { map: finTex }), roofM = mat(0xf6f3ee, { emissive: 0xfff6e6, emissiveIntensity: .18 }), rose = mat(0xc9967a), goldL = new THREE.LineBasicMaterial({ color: 0xffd27a });
  const textMesh = (txt, w, h, opt) => { const [c, g] = cv(opt.cw || 1024, opt.ch || 160); if (opt.vertical) { g.translate(c.width / 2, c.height / 2); g.rotate(Math.PI / 2); g.translate(-c.height / 2, -c.width / 2); } g.font = opt.font; g.textAlign = 'center'; g.textBaseline = 'middle'; const tw = opt.vertical ? c.height : c.width, th = opt.vertical ? c.width : c.height; if (opt.stroke) { g.lineWidth = opt.lw || 10; g.strokeStyle = opt.stroke; g.shadowColor = opt.glow || 'transparent'; g.shadowBlur = 24; g.strokeText(txt, tw / 2, th / 2); g.shadowBlur = 0; } g.fillStyle = opt.color; g.fillText(txt, tw / 2, th / 2); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false })); scene.add(m); return m; };
+ let ROOFSP = null;
+ let rs2 = 17; const rnd2 = () => (rs2 = (rs2 * 9301 + 49297) % 233280) / 233280;
+ const bronzeR = mat(0x8a5a44), spots = [];
  const towerDeco = (name, dx, wingsPx) => {
   const objs = [], [ox, oz] = W([780 + dx, 850]), gold = [];
   const o = x => (objs.push(x), x);
@@ -639,6 +643,11 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
     for (const y of [yOf('12A'), yOf('12A') + H, yOf('33'), yOf('33') + H, TOP]) gold.push(V(a[0] + m[0] * .12, y, a[1] + m[1] * .12), V(b[0] + m[0] * .12, y, b[1] + m[1] * .12)); }
    // mái: sàn mái kem, khung đồng hồng đầu cánh
    o(sh(add(ext(px, 1.2, -0.004), [roofM, mat(0x6b5547)], TOP)));
+   // mái chi tiết theo ảnh sa bàn: sàn mái trắng giật cấp, viền đồng, đèn rọi trắng
+   o(sh(add(ext(px, 2.4, -0.18), [roofM, bronzeR], TOP + 1.2)));
+   o(sh(add(ext(px, 2.2, -0.42), [roofM, bronzeR], TOP + 3.6)));
+   for (let k = 0; k < 14; k++) { const t = rnd2(), u = rnd2(), a = P[(k * 3) % n0]; const x = wcx + (a[0] - wcx) * (.15 + .7 * t), z = wcz + (a[1] - wcz) * (.15 + .7 * u); spots.push([x, TOP + (k % 3 === 0 ? 5.9 : 3.7), z]); }
+   for (const [mx, mz] of [[.35, .3], [-.3, .25]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 1.6), mat(0x9a9590)); b.position.set(wcx + (P[0][0] - wcx) * mx, TOP + 6.6, wcz + (P[1][1] - wcz) * mz); sh(b); scene.add(o(b)); }
    const A2 = [A[0] - nn[0] * 8, A[1] - nn[1] * 8], B2 = [B[0] - nn[0] * 8, B[1] - nn[1] * 8];
    const c4 = [A, B, B2, A2].map(([x, z]) => [x + nn[0] * .3, z + nn[1] * .3]);
    c4.forEach(([x, z]) => o(bar(V(x, TOP, z), V(x, TOP + 6, z), .45, rose)));
@@ -646,6 +655,10 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
    if (wi !== 1) { const sg = textMesh('GAMUDA LAND', 22, 3.4, { font: '800 112px "Be Vietnam Pro",sans-serif', color: '#d32230', stroke: '#ffffff', lw: 14, glow: '#ffffff' }); sg.position.set((A[0] + B[0]) / 2 - nn[0] * 4, TOP + 8.5, (A[1] + B[1]) / 2 - nn[1] * 4); sg.rotation.y = rotY; o(sg); }
   });
   o(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gold), goldL)); scene.add(objs[objs.length - 1]);
+  // vương miện lõi: khối đồng ngũ giác + sân thượng trắng giật cấp
+  const cr = shift([[700, 760], [780, 700], [860, 760], [860, 960], [700, 960]], dx);
+  o(sh(add(ext(cr, 7, -0.25), [roofM, bronzeR], TOP + 2)));
+  o(sh(add(ext(cr, 2.5, -0.5), [roofM, bronzeR], TOP + 9)));
   return objs;
  };
  const LBL = [];
@@ -667,6 +680,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  for (const l of REFUGE) for (const w of ['B1', 'B2', 'B3']) { const m = sh(add(ext(wingHull[w], H - 0.25, -0.01), refMat, yOf(l))); m.userData.lv = LEVELS.indexOf(l); }
  const core = sh(add(ext(CORE, TOP - POD + 4, -0.35), coreMat, POD));
  const BTRIM = towerDeco('Brighton', 0, ['B1', 'B2', 'B3'].map(w => wingHull[w]));
+ { const sp = new THREE.InstancedMesh(new THREE.SphereGeometry(.28, 6, 4), new THREE.MeshBasicMaterial({ color: 0xfffbea }), spots.length), M = new THREE.Matrix4(); spots.forEach(([x, y, z], i) => { M.makeTranslation(x, y, z); sp.setMatrixAt(i, M); }); scene.add(sp); ROOFSP = sp; }
  // --- chân tòa & khối đế chi tiết: sảnh kính, mái kính lối vào, màn LED, biển tên, kiosk, đèn đường, chòi bảo vệ, người ---
  const glassM = new THREE.MeshLambertMaterial({ color: 0xcfe6ee, transparent: true, opacity: .35, depthWrite: false }), bronze = mat(0x3a2a20);
  const ZF = 58.2;
@@ -727,7 +741,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   $('lg3').hidden = !loc;
   const cut = CUT < LEVELS.length - 1;
   BTRIM.forEach(o => o.visible = !cut); core.scale.y = cut ? (yOf(LEVELS[CUT]) + H - POD) / (TOP - POD + 6) : 1;
-  BLBL.visible = !cut; renderer.shadowMap.needsUpdate = true; MC.visible = cut && SHOWMC; MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
+  BLBL.visible = !cut; if (ROOFSP) ROOFSP.visible = !cut; renderer.shadowMap.needsUpdate = true; MC.visible = cut && SHOWMC; MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
   $('c3').querySelector('[data-mc]').classList.toggle('on', cut && SHOWMC);
  };
  $('cut').max = LEVELS.length - 1; $('cut').value = CUT;
