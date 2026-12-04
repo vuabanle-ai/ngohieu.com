@@ -81,6 +81,42 @@ for (const [f, u0, uw] of parts) {
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
 sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
 
+// ---------- mặt bằng chi tiết: tải ô ảnh nét (4 và 8 px/m) theo vùng đang xem khi phóng to ----------
+const CT = { idx: null, T: new Map(), ld: new THREE.TextureLoader(), n: 0, last: 0, use: 0 };
+fetch('chi-tiet/index.json?v=1').then(r => r.json()).then(j => { CT.idx = {}; for (const lv in j) { const m = new Map(); j[lv].forEach(([i, k, a]) => m.set(i + '_' + k, a)); CT.idx[lv] = m } }).catch(() => {});
+function ctLoad(T) {
+  T.st = 1; CT.n++;
+  CT.ld.load(`chi-tiet/${T.lv}/${T.i}_${T.j}.${T.a ? 'webp' : 'jpg'}`, tex => {
+    CT.n--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const Tm = 512 / T.lv;
+    T.m = new THREE.Mesh(new THREE.PlaneGeometry(Tm, Tm), new THREE.MeshLambertMaterial({ map: tex, transparent: true, depthWrite: false }));
+    T.m.rotation.x = -Math.PI / 2; T.m.position.set(-W / 2 + (T.i + .5) * Tm, .02 * T.lv, -H / 2 + (T.j + .5) * Tm);
+    T.m.renderOrder = -1 + T.lv * .01; scene.add(T.m); T.st = 2;
+  }, undefined, () => { CT.n--; T.st = 3 });
+}
+function updateCT(now) {
+  if (!CT.idx || now - CT.last < 200) return; CT.last = now;
+  for (const T of CT.T.values()) if (T.m) T.m.visible = false;
+  const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360) * (FLAT ? 1 : 2), hw = hh * camera.aspect;
+  const spm = canvas.clientHeight * renderer.getPixelRatio() / (2 * hh), tx = controls.target.x + W / 2, tz = controls.target.z + H / 2;
+  const base = small ? 1.03 : 2.06, lvs = spm > 3.2 ? [4, 8] : spm > base * .8 ? [4] : [];
+  const want = [];
+  for (const lv of lvs) {
+    const Tm = 512 / lv, m = CT.idx[lv], r = FLAT ? 1.15 : 1;
+    const i0 = Math.floor((tx - hw * r) / Tm), i1 = Math.floor((tx + hw * r) / Tm), j0 = Math.floor((tz - hh * r) / Tm), j1 = Math.floor((tz + hh * r) / Tm);
+    if ((i1 - i0 + 1) * (j1 - j0 + 1) > 260) continue;
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      const key = lv + '/' + i + '_' + j; if (!m.has(i + '_' + j)) continue;
+      let T = CT.T.get(key); if (!T) { T = { lv, i, j, a: m.get(i + '_' + j), st: 0, m: null }; CT.T.set(key, T) }
+      T.use = ++CT.use; if (T.m) T.m.visible = true; else if (!T.st) want.push(T);
+    }
+  }
+  const cx = tx, cz = tz; want.sort((a, b) => b.lv - a.lv || Math.hypot((a.i + .5) * 512 / a.lv - cx, (a.j + .5) * 512 / a.lv - cz) - Math.hypot((b.i + .5) * 512 / b.lv - cx, (b.j + .5) * 512 / b.lv - cz));
+  for (const T of want) { if (CT.n >= 8) break; ctLoad(T) }
+  const live = [...CT.T.values()].filter(T => T.st === 2);
+  if (live.length > 400) live.sort((a, b) => a.use - b.use).slice(0, live.length - 400).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
+}
+
 // ---------- ảnh vệ tinh (Esri World Imagery) ghép dưới mặt bằng ----------
 const GEO = {"A": [[0.169670588, 0.14496093], [-0.14496093, 0.169670588]], "b": [132.871, 114.0515], "X0": 26017, "Y0": 14419};
 const GI = (() => { const [[a, b], [c, d]] = GEO.A, det = a * d - b * c; return [[d / det, -b / det], [-c / det, a / det]] })();
@@ -529,7 +565,7 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); updateSat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
+  controls.update(); updateSat(t); updateCT(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
