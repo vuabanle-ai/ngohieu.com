@@ -518,13 +518,61 @@ function size() { const w = canvas.clientWidth, h = canvas.clientHeight; rendere
 addEventListener('resize', size); size();
 camera.position.set(500, 2400, 2300); controls.target.set(0, 0, 0);
 paintAll(); VIEWS['toan-canh']();
+// ---------- du thuyền lượn trên biển (chỉ để trang trí, đi theo các vòng trên mặt nước, tránh bờ và ô chữ CĐT) ----------
+const BOAT_ROUTES = [
+  { pts: [[3980, 2160], [4500, 2060], [5200, 2120], [5750, 2330], [5350, 2520], [4600, 2470], [4050, 2380]], n: 2, v: 16 },   // vịnh Đảo Ngọc
+  { pts: [[5250, 2930], [5850, 3080], [6080, 3600], [5750, 4020], [5300, 3920], [5150, 3480]], n: 2, v: 14 },                // ngoài khơi Vịnh Mây
+  { pts: [[2050, 4250], [2900, 4400], [4000, 4430], [4850, 4280], [4550, 3990], [3850, 4200], [2900, 4250]], n: 2, v: 18 },   // biển phía nam
+  { pts: [[5650, 700], [6250, 1100], [6350, 1800], [5900, 2050], [5650, 1500]], n: 1, v: 12 },                               // phía đông Đảo Ngọc
+];
+const boats = [];
+{
+  const hullS = new THREE.Shape(); hullS.moveTo(-15, -3.6); hullS.lineTo(9, -3.6); hullS.quadraticCurveTo(15, -2.6, 17, 0); hullS.quadraticCurveTo(15, 2.6, 9, 3.6); hullS.lineTo(-15, 3.6); hullS.closePath();
+  const hullG = new THREE.ExtrudeGeometry(hullS, { depth: 2.2, bevelEnabled: false }); hullG.rotateX(-Math.PI / 2);
+  const deckS = new THREE.Shape(); deckS.moveTo(-14.3, -3); deckS.lineTo(8.6, -3); deckS.quadraticCurveTo(13.8, -2.1, 15.6, 0); deckS.quadraticCurveTo(13.8, 2.1, 8.6, 3); deckS.lineTo(-14.3, 3); deckS.closePath();
+  const deckG = new THREE.ShapeGeometry(deckS); deckG.rotateX(-Math.PI / 2);
+  const white = new THREE.MeshStandardMaterial({ color: 0xfbfbf8, roughness: .35 }), navy = new THREE.MeshStandardMaterial({ color: 0x14284b, roughness: .4 });
+  const teak = new THREE.MeshStandardMaterial({ color: 0xc8955a, roughness: .7 }), glass = new THREE.MeshStandardMaterial({ color: 0x1d2e3d, roughness: .15, metalness: .4 });
+  const wakeC = document.createElement('canvas'); wakeC.width = 64; wakeC.height = 256; { const g = wakeC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(26, 0); g.lineTo(38, 0); g.lineTo(64, 256); g.lineTo(0, 256); g.fill() }
+  const wakeT = new THREE.CanvasTexture(wakeC), wakeG = new THREE.PlaneGeometry(26, 90); wakeG.rotateX(-Math.PI / 2); wakeG.rotateY(Math.PI / 2); wakeG.translate(-15 - 45, 0, 0);
+  function makeBoat(k) {
+    const b = new THREE.Group();
+    const hull = new THREE.Mesh(hullG, k % 2 ? navy : white); b.add(hull);
+    const deck = new THREE.Mesh(deckG, teak); deck.position.y = 2.25; b.add(deck);
+    const c1 = new THREE.Mesh(new THREE.BoxGeometry(14, 2.4, 5.2), white); c1.position.set(-1.5, 3.4, 0); b.add(c1);
+    const w1 = new THREE.Mesh(new THREE.BoxGeometry(14.2, .9, 5.4), glass); w1.position.set(-1.5, 3.6, 0); b.add(w1);
+    const c2 = new THREE.Mesh(new THREE.BoxGeometry(8, 1.8, 4.4), white); c2.position.set(-3, 5.5, 0); b.add(c2);
+    const w2 = new THREE.Mesh(new THREE.BoxGeometry(8.2, .7, 4.6), glass); w2.position.set(-3, 5.6, 0); b.add(w2);
+    const wake = new THREE.Mesh(wakeG, new THREE.MeshBasicMaterial({ map: wakeT, transparent: true, depthWrite: false })); wake.position.y = .15; wake.renderOrder = 1; b.add(wake);
+    b.traverse(o => { if (o.isMesh && o !== wake) o.renderOrder = 4 });
+    scene.add(b); return b;
+  }
+  let k = 0;
+  for (const R of BOAT_ROUTES) {
+    const curve = new THREE.CatmullRomCurve3(R.pts.map(([x, z]) => new THREE.Vector3(X(x), 0, Z(z))), true, 'centripetal');
+    const len = curve.getLength();
+    for (let i = 0; i < R.n; i++) boats.push({ m: makeBoat(k++), curve, len, v: R.v * (.85 + .3 * Math.random()), u0: i / R.n + Math.random() * .1, dir: i % 2 ? -1 : 1, ph: Math.random() * 6 });
+  }
+}
+const _bp = new THREE.Vector3(), _bt = new THREE.Vector3();
+function updateBoats(t) {
+  const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360), ppu = canvas.clientHeight / (2 * hh);
+  const sc = Math.min(7, Math.max(1, 22 / (ppu * 32)));   // thuyền dài ~32 m; khi xem xa phóng lên để vẫn thấy (~22 px)
+  for (const B of boats) {
+    let u = (B.u0 + B.dir * B.v * t / 1000 / B.len) % 1; if (u < 0) u += 1;
+    B.curve.getPointAt(u, _bp); B.curve.getTangentAt(u, _bt); if (B.dir < 0) _bt.negate();
+    B.m.position.set(_bp.x, .4 + Math.sin(t / 700 + B.ph) * .25, _bp.z);
+    B.m.rotation.set(Math.sin(t / 900 + B.ph) * .03, Math.atan2(-_bt.z, _bt.x), Math.sin(t / 800 + B.ph) * .02, 'YXZ');
+    B.m.scale.setScalar(sc);
+  }
+}
 let loaded = false;
 function hideLoad() { if (loaded) return; loaded = true; const l = $('load'); l.style.opacity = 0; setTimeout(() => l.remove(), 700) }
 setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); updateNet(t); placeBadges();
+  controls.update(); updateNet(t); updateBoats(t); placeBadges();
   { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > .7; cdMeshes.forEach(m => { m.visible = on; if (on && m.userData.load) m.userData.load() }) } renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
