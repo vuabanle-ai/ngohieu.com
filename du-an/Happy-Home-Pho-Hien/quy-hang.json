@@ -1,5 +1,5 @@
 {
- "updated": "08:36 04/12/2026",
+ "updated": "08:41 04/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -320,7 +320,6 @@
   "TC3-34": [
    "DML",
    "EC",
-   "MVQC",
    "NSLQC"
   ],
   "TC3-35": [
@@ -357,7 +356,6 @@
   "TC3-40": [
    "DML",
    "EC",
-   "MVQC",
    "NSLQC"
   ],
   "TC3-42": [
@@ -365,7 +363,6 @@
    "DV",
    "DVQC",
    "EC",
-   "MVQC",
    "NSLQC"
   ],
   "TC3-47": [
@@ -891,7 +888,6 @@
    "boi_do": [
     "DVQC",
     "MD",
-    "MVQC",
     "THP",
     "VHS"
    ]
@@ -903,7 +899,6 @@
    "boi_do": [
     "DVQC",
     "MD",
-    "MVQC",
     "THP",
     "VHS"
    ]
@@ -915,7 +910,6 @@
    "boi_do": [
     "DVQC",
     "MD",
-    "MVQC",
     "THP"
    ]
   },
@@ -1045,7 +1039,6 @@
    "boi_do": [
     "DVQC",
     "MD",
-    "MVQC",
     "THP",
     "VHS"
    ]
