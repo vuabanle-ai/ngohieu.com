@@ -221,6 +221,58 @@ g3.setAttribute('position', new THREE.Float32BufferAttribute(B3.P, 3)); g3.setAt
 g3.setAttribute('uv', new THREE.Float32BufferAttribute(B3.UV, 2)); g3.setAttribute('color', new THREE.Float32BufferAttribute(B3.C, 3));
 const bld = new THREE.Mesh(g3, new THREE.MeshLambertMaterial({ map: ftex, vertexColors: true }));
 bld.visible = false; scene.add(bld);
+// ---------- 2 tòa tháp văn phòng & dịch vụ 40 và 39 tầng (khối đế 5 tầng) theo phối cảnh CĐT ----------
+// chân đế lấy từ mặt bằng 3D CĐT; 1 đơn vị ≈ 0,49 m: tầng ≈ 4 m ≈ 8,2 đv
+const TOWERS = [{ t: [255.3, -163.8, 312.2, -19.1], p: [238.4, -182.6, 358.1, -4.1], n: 40 }, { t: [252.3, 32.4, 309.8, 146.5], p: [236.8, 28.7, 356.8, 163.3], n: 39 }];
+const FLR = 8.2, POD = 5;
+function glassTex(cols, rows, podium) {
+  const cn = document.createElement('canvas'); cn.width = 512; cn.height = 512; const g = cn.getContext('2d');
+  g.fillStyle = podium ? '#e9e4da' : '#eef0f1'; g.fillRect(0, 0, 512, 512);
+  const cw = 512 / cols, rh = 512 / rows;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const lit = Math.random() < (podium ? .55 : .28);
+    const grd = g.createLinearGradient(0, j * rh, 0, (j + 1) * rh);
+    if (lit) { grd.addColorStop(0, '#f3d9a6'); grd.addColorStop(1, '#c9a874') } else { grd.addColorStop(0, '#9fb6c8'); grd.addColorStop(1, '#6f8aa0') }
+    g.fillStyle = grd; g.fillRect(i * cw + cw * .14, j * rh + rh * .16, cw * .72, rh * .7);
+  }
+  const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+const towerGroup = new THREE.Group(); towerGroup.visible = false; scene.add(towerGroup);
+for (const T of TOWERS) {
+  const add = (r, h, y0, podium) => {
+    const w = r[2] - r[0], d = r[3] - r[1], fl = Math.round(h / FLR);
+    const mk = len => { const t = glassTex(8, 8, podium); t.repeat.set(Math.max(1, Math.round(len / 7)) / 8, fl / 8); return new THREE.MeshLambertMaterial({ map: t }) };
+    const top = new THREE.MeshLambertMaterial({ color: podium ? 0xb9b2a6 : 0xd4d6d6 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [mk(d), mk(d), top, top, mk(w), mk(w)]);
+    m.position.set((r[0] + r[2]) / 2, y0 + h / 2, (r[1] + r[3]) / 2); towerGroup.add(m);
+  };
+  add(T.p, POD * FLR, 0, true);
+  add(T.t, (T.n - POD) * FLR, POD * FLR, false);
+}
+
+// ---------- trường liên cấp Vinschool: 2 cánh 4 tầng + khối giữa 3 tầng, chân đế theo mặt bằng 3D CĐT; mái lấy từ ảnh nền ----------
+const SCHOOL = {"truongT": {"p": [[-101.8, -181.0], [-44.1, -181.1], [-44.5, -122.8], [-27.8, -122.8], [-28.1, -83.9], [-102.6, -83.8]], "h": 36, "t": "truong"}, "truongP": {"p": [[62.7, -181.2], [92.5, -181.2], [92.2, -141.7], [135.3, -104.1], [154.0, -104.2], [153.8, -84.1], [61.9, -84.0]], "h": 36, "t": "truong"}, "truongG": {"p": [[-22.8, -124.7], [40.5, -124.7], [40.2, -85.2], [-23.1, -85.2]], "h": 28, "t": "truong2"}};
+function schoolTex(orange) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = orange ? '#d97a45' : '#f2efe9'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#4f6270'; for (let y = 22; y < 256; y += 64) for (let x = 14; x < 256; x += 64) g.fillRect(x, y, 38, 34);
+  g.fillStyle = orange ? '#f2efe9' : '#e07b3f'; for (let x = 58; x < 256; x += 64) g.fillRect(x, 0, 8, 256);
+  g.fillStyle = '#d9d3c9'; for (let y = 0; y < 256; y += 64) g.fillRect(0, y, 256, 5);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+for (const b of Object.values(SCHOOL)) {
+  const P = b.p, n = P.length, h = b.h, orange = b.t === 'truong2', tw = 20, th = orange ? 14 : 18, wp = [], wu = [];
+  let cx = 0, cz = 0; P.forEach(p => { cx += p[0]; cz += p[1] }); cx /= n; cz /= n;
+  for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n], len = Math.hypot(q[0] - p[0], q[1] - p[1]), u1 = len / tw, v1 = h / th;
+    const A = [p[0], 0, p[1]], Bq = [q[0], 0, q[1]], C = [q[0], h, q[1]], D = [p[0], h, p[1]];
+    for (const [v, uv] of [[A, [0, 0]], [Bq, [u1, 0]], [C, [u1, v1]], [A, [0, 0]], [C, [u1, v1]], [D, [0, v1]]]) { wp.push(...v); wu.push(...uv) } }
+  const gw = new THREE.BufferGeometry(); gw.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); gw.setAttribute('uv', new THREE.Float32BufferAttribute(wu, 2)); gw.computeVertexNormals();
+  towerGroup.add(new THREE.Mesh(gw, new THREE.MeshLambertMaterial({ map: schoolTex(orange), side: THREE.DoubleSide })));
+  const rp = [], ru = []; for (const t of THREE.ShapeUtils.triangulateShape(P.map(p => new THREE.Vector2(p[0], p[1])), [])) for (const i of t) { rp.push(P[i][0], h, P[i][1]); ru.push(.5 + P[i][0] / W, .5 - P[i][1] / H) }
+  const gr = new THREE.BufferGeometry(); gr.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3)); gr.setAttribute('uv', new THREE.Float32BufferAttribute(ru, 2));
+  towerGroup.add(new THREE.Mesh(gr, new THREE.MeshBasicMaterial({ map: TEXS[0][0], side: THREE.DoubleSide })));   // mái = sân vườn mái, mái cam Vinschool trên ảnh nền
+}
+
 const lotOf3 = new Int32Array(B3.P.length / 3); lots.forEach(L => lotOf3.fill(L.i, L.s3, L.s3 + L.n3));
 const col3 = g3.attributes.color, BASE3 = Float32Array.from(B3.C);
 function paint3(L) {
@@ -597,8 +649,8 @@ function legend() {
 let rot = false;
 function stopRot() { rot = false }
 $('bRot').textContent = 'Xem 3D'; $('bRot').title = 'Chuyển giữa mặt bằng nhìn thẳng và góc nghiêng 3D';
-$('bRot').onclick = () => { FLAT = !FLAT; applyMode(); bld.visible = !FLAT; mesh.visible = FLAT; window.__track && window.__track('xem_3d', { on: !FLAT }); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
-  if (FLAT) VIEWS['toan-canh'](); else flyTo(30, 20, 720 / Math.min(1, camera.aspect * 1.1), .85, .35) };
+$('bRot').onclick = () => { FLAT = !FLAT; applyMode(); bld.visible = !FLAT; towerGroup.visible = !FLAT; mesh.visible = FLAT; window.__track && window.__track('xem_3d', { on: !FLAT }); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
+  if (FLAT) VIEWS['toan-canh'](); else flyTo(60, -20, 1150 / Math.min(1, camera.aspect * 1.1), 1.12, -2.3) };   // 3D: nhìn từ hồ Giảng Võ vào như phối cảnh CĐT
 const wide = () => matchMedia('(min-width:1181px)').matches;
 function openSide() { $('side').classList.remove('closed'); if (!wide()) $('side').classList.add('open') }
 $('bInfo').onclick = () => { const s = $('side'); if (s.classList.contains('closed')) { s.classList.remove('closed'); if (!wide()) s.classList.add('open'); } else if (wide()) { s.classList.add('closed'); } else s.classList.toggle('open') };
