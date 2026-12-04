@@ -255,13 +255,15 @@ const TOWERS = [{ t: [255.3, -163.8, 312.2, -19.1], p: [238.4, -182.6, 358.1, -4
 const FLR = 8.2, POD = 5;
 function glassTex(cols, rows, podium) {
   const cn = document.createElement('canvas'); cn.width = 512; cn.height = 512; const g = cn.getContext('2d');
-  g.fillStyle = podium ? '#e9e4da' : '#eef0f1'; g.fillRect(0, 0, 512, 512);
+  // theo phối cảnh CĐT: khung trắng bạc, lưới đố dày, kính xám nhạt phản trời, rải rác ô đèn vàng ấm
+  g.fillStyle = podium ? '#ece7de' : '#f4f5f4'; g.fillRect(0, 0, 512, 512);
   const cw = 512 / cols, rh = 512 / rows;
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-    const lit = Math.random() < (podium ? .55 : .28);
+    const lit = Math.random() < (podium ? .45 : .12);
     const grd = g.createLinearGradient(0, j * rh, 0, (j + 1) * rh);
-    if (lit) { grd.addColorStop(0, '#f3d9a6'); grd.addColorStop(1, '#c9a874') } else { grd.addColorStop(0, '#9fb6c8'); grd.addColorStop(1, '#6f8aa0') }
-    g.fillStyle = grd; g.fillRect(i * cw + cw * .14, j * rh + rh * .16, cw * .72, rh * .7);
+    if (lit) { grd.addColorStop(0, '#f6e2b8'); grd.addColorStop(1, '#dcc08c') } else { grd.addColorStop(0, '#d9e2ea'); grd.addColorStop(1, '#b8c6d2') }
+    g.fillStyle = grd; g.fillRect(i * cw + cw * .1, j * rh + rh * .1, cw * .8, rh * .8);
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(i * cw + cw * .49, j * rh + rh * .1, cw * .04, rh * .8);
   }
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
 }
