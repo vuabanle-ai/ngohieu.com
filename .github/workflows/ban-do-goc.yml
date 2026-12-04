@@ -16,6 +16,6 @@ jobs:
       - run: python tools/$(cat tools/chay.txt 2>/dev/null || echo xem.py)
       - run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add -A xem ra 2>/dev/null; git add -A xem 2>/dev/null; git add -A ra 2>/dev/null
+          git add -A
           git commit -qm "Bản đồ gốc: kết quả tải [skip ci]" || true
           git push origin HEAD:ban-do-goc
