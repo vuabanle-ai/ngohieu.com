@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:55 04/12/2026",
+"updated": "13:25 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -462,18 +462,7 @@
 "QCBest",
 "SVH",
 "Đất Việt"
-],
-"loai": "LK",
-"dt": "80.0",
-"dtxd": "279.4",
-"tcbg": "Thô có thang",
-"gia": 14628166383,
-"bg": {
-"tttd": 14473068692,
-"tts": 13389548153,
-"vay": 14981584673
-},
-"quy": "Độc quyền Đất Việt"
+]
 },
 "SX10-07": {
 "src": [
@@ -4215,18 +4204,7 @@
 "QCBest",
 "SVH",
 "Đất Việt"
-],
-"loai": "LK",
-"dt": "80.0",
-"dtxd": "279.4",
-"tcbg": "Thô có thang",
-"gia": 14313940050,
-"bg": {
-"tttd": 14160405546,
-"tts": 13100215575,
-"vay": 14658033928
-},
-"quy": "Độc quyền Đất Việt"
+]
 },
 "SX9-16": {
 "src": [
@@ -4343,18 +4321,7 @@
 "QCBest",
 "SVH",
 "Đất Việt"
-],
-"loai": "LK",
-"dt": "80.0",
-"dtxd": "270.1",
-"tcbg": "Thô có thang",
-"gia": 14215269527,
-"bg": {
-"tttd": 14062226365,
-"tts": 13009369667,
-"vay": 14556432553
-},
-"quy": "Độc quyền Đất Việt"
+]
 },
 "SX9-38": {
 "src": [
@@ -6506,14 +6473,7 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
-"tcbg": "Thô không thang",
-"gia": 15297101003,
-"bg": {
-"tttd": 15214601003,
-"tts": 14076224033,
-"vay": 15748731088
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "Thô (không thang)"
 },
 "TL-887": {
 "src": [
@@ -6544,14 +6504,7 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
-"tcbg": "Thô không thang",
-"gia": 15297101003,
-"bg": {
-"tttd": 15214601003,
-"tts": 14076224033,
-"vay": 15748731088
-},
-"quy": "Độc quyền Đất Việt"
+"tcbg": "Thô (không thang)"
 },
 "TL-891": {
 "src": [
@@ -13767,18 +13720,7 @@
 "QCBest",
 "SVH",
 "Đất Việt"
-],
-"loai": "SL",
-"dt": "234.4",
-"dtxd": "383.3",
-"tcbg": "Thô có thang",
-"gia": 28530939919,
-"bg": {
-"tttd": 28224153095,
-"tts": 26095609749,
-"vay": 29217444448
-},
-"quy": "Độc quyền Đất Việt"
+]
 },
 "VT41-95": {
 "src": [
@@ -15845,15 +15787,8 @@
 ],
 "loai": "SL",
 "dt": "270.1",
-"dtxd": "450",
-"tcbg": "Thô không thang",
-"gia": 35556428200,
-"bg": {
-"tttd": 35391428200,
-"tts": 32738874919,
-"vay": 36635061398
-},
-"quy": "Độc quyền Đất Việt"
+"dtxd": "450.0",
+"tcbg": "Thô (không thang)"
 },
 "VT48-15": {
 "src": [
