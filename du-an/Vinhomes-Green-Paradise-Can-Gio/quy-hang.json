@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:21 04/12/2026",
+"updated": "17:31 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -520,7 +520,17 @@
 "QCBest",
 "SVH",
 "Đất Việt"
-]
+],
+"dt": "80,0",
+"dtxd": "279,4",
+"tcbg": "Thô có thang",
+"gia": 14523424244,
+"bg": {
+"tttd": 14440000000,
+"tts": 13359000000,
+"vay": 14948000000
+},
+"quy": "Độc quyền HD Homes"
 },
 "SX10-11": {
 "src": [
@@ -4265,7 +4275,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"Đất Việt"
 ]
 },
 "SX8-09": {
@@ -4688,7 +4699,17 @@
 "QCBest",
 "SVH",
 "Đất Việt"
-]
+],
+"dt": "80,0",
+"dtxd": "270.0",
+"tcbg": "Thô có thang",
+"gia": 14215269527,
+"bg": {
+"tttd": 14132000000,
+"tts": 13074000000,
+"vay": 14629000000
+},
+"quy": "Độc quyền HD Homes"
 },
 "SX9-38": {
 "src": [
@@ -6891,7 +6912,8 @@
 "QCBest",
 "SVH",
 "Tân Thời Đại",
-"VSL"
+"VSL",
+"Đất Việt"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16127,7 +16149,8 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Đất Việt"
 ],
 "loai": "SL",
 "dt": "290.1",
@@ -16311,7 +16334,8 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Đất Việt"
 ],
 "loai": "SL",
 "dt": "278.8",
@@ -16617,7 +16641,8 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Đất Việt"
 ],
 "loai": "SL",
 "dt": "270.3",
