@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as PTG from './ptg.js?v=1795593815';
 {
-// ===== Sa bàn 3D Vinhomes Hải Vân Bay – khu Đảo Ngọc =====
+// ===== Sa bàn 2D Vinhomes Hải Vân Bay – mặt bằng nguyên mẫu chủ đầu tư, chỉ tô căn còn / check / đã bán =====
 // lots-dao-ngoc.json: {meta:{w,h} (mét), lots:[[mã, loại Y|P|K, [[x,z]…] (mét, gốc góc trên-trái ảnh nền)]]}
 // quy-hang.json: {updated, available:{mã:{src,tcbg,loai,dt,dtxd,gia,huong}}, sold:{}}
 const $ = id => document.getElementById(id);
@@ -15,7 +15,7 @@ const TYPE = {
   P: { name: 'Biệt thự song lập', short: 'SL', h: 12.5, roof: 0x8f86d6 },
   K: { name: 'Biệt thự đơn lập', short: 'ĐL', h: 11.5, roof: 0xf07fb5 }
 };
-const WALL = new THREE.Color(0xfbf8f2), AV = new THREE.Color(0x25b768), SD = new THREE.Color(0x8a8c90), CK = new THREE.Color(0xf5a623), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
+const WALL = new THREE.Color(0xfbf8f2), AV = new THREE.Color(0x12b336), SD = new THREE.Color(0x7d8085), CK = new THREE.Color(0xffd000), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
 const SRC = { MV: 'Mai Việt Land', RBS: 'RBS', MH: 'Mayhomes', TP: 'Trường Phát (CEN)', RM: 'Roman', VHS: 'VHS' }; // tên khác hiển thị nguyên văn
 const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
@@ -66,7 +66,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 // ground: mặt bằng làm nền
 const tex = new THREE.TextureLoader().load(small ? `nen-${KHU}-nho.jpg` : `nen-${KHU}.jpg`, () => { hideLoad(); if (curL) extras(curL, curQ) });
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshLambertMaterial({ map: tex }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex }));
 ground.rotation.x = -Math.PI / 2; scene.add(ground);
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
 sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
@@ -79,14 +79,14 @@ for (const [code, t, poly, zone] of data.lots) {
   const pts = poly.map(([x, z]) => new THREE.Vector2(X(x), -Z(z)));
   // thu nhỏ nhẹ quanh tâm để tách các căn
   let cx = 0, cz = 0; pts.forEach(p => { cx += p.x; cz += p.y }); cx /= pts.length; cz /= pts.length;
-  const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(cx + (p.x - cx) * .9, cz + (p.y - cz) * .9)));
-  const h = TYPE[t].h * (code.startsWith('LP') || code.startsWith('ĐL') ? 1 : 1);
+  const sh = new THREE.Shape(pts);
+  const h = .3; // 2D: lớp phủ mỏng, giữ nguyên màu mặt bằng chủ đầu tư bên dưới
   const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 1 });
   g.rotateX(-Math.PI / 2);
   const n = g.attributes.position.count;
   // màu đỉnh: mái = các đỉnh trên cùng có pháp tuyến hướng lên
-  const col = new Float32Array(n * 3);
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const col = new Float32Array(n * 4);
+  g.setAttribute('color', new THREE.BufferAttribute(col, 4));
   geos.push(g);
   const area = Math.abs(THREE.ShapeUtils.area(pts));
   const L = { zone: zone || 'DN', poly, ax: lotAxis(poly.map(([x, z]) => [X(x), Z(z)])), code, t, i: lots.length, start: vtx, n, cx, cz: -cz, h, area, pre: code.split('-')[0], av: !!AVL[code], sd: !!SOLD[code], ck: !!CHK[code] };
@@ -95,26 +95,25 @@ for (const [code, t, poly, zone] of data.lots) {
 const merged = mergeGeometries(geos, false); geos.forEach(g => g.dispose());
 const lotOf = new Int32Array(vtx); lots.forEach(L => lotOf.fill(L.i, L.start, L.start + L.n));
 const normals = merged.attributes.normal, colors = merged.attributes.color;
-const mesh = new THREE.Mesh(merged, new THREE.MeshLambertMaterial({ vertexColors: true }));
-scene.add(mesh);
+const mesh = new THREE.Mesh(merged, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
+mesh.renderOrder = 1; scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
-scene.add(edges);
+edges.visible = false;
 $('nLots').textContent = VN(lots.length) + ' căn';
 
 let mode = 'mo-ban', sel = -1, hov = -1;
-function roofCol(L) {
-  if (L.i === sel) return SEL;
-  if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : DIM;
-  if (L.sd) return SD;
-  return new THREE.Color(TYPE[L.t].roof);
+// 2D giữ màu gốc chủ đầu tư: chỉ tô căn còn hàng / check hàng / đã bán và căn đang chọn
+function fillOf(L) {
+  if (L.i === sel) return [SEL, .6];
+  if (L.i === hov) return [SEL, .28];
+  if (L.av) return [AV, .88];      // còn hàng: xanh
+  if (L.ck) return [CK, .9];       // check hàng: vàng
+  if (L.sd) return [SD, .85];      // đã bán: xám
+  return [SD, 0];                  // còn lại: giữ nguyên màu chủ đầu tư
 }
 function paint(L) {
-  const r = roofCol(L), w = L.i === sel ? SEL : (mode === 'mo-ban' && !L.av ? DIM : WALL);
-  const hv = L.i === hov ? 1.12 : 1;
-  for (let k = L.start; k < L.start + L.n; k++) {
-    const c = normals.getY(k) > .5 ? r : w;
-    colors.setXYZ(k, Math.min(1, c.r * hv), Math.min(1, c.g * hv), Math.min(1, c.b * hv));
-  }
+  const [c, a] = fillOf(L);
+  for (let k = L.start; k < L.start + L.n; k++) colors.setXYZW(k, c.r, c.g, c.b, a);
 }
 function paintAll() { lots.forEach(paint); colors.needsUpdate = true; legend(); drawRoofs() }
 
@@ -167,7 +166,7 @@ function drawRoofs() {
   roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); roofMeshes.length = 0;
   const priced = mode === 'mo-ban' ? lots.filter(L => L.av && tttd(AVL[L.code])) : [];
   const ps = new Set(priced);
-  atlas(lots.filter(L => !ps.has(L)), 128, 40, L => [[L.code, L.sd ? '#3d3f44' : '#1c1d21', .5, .6]]);
+  atlas(lots.filter(L => !ps.has(L) && (L.ck || L.sd)), 128, 40, L => [[L.code, '#1c1d21', .5, .6]]);
   // căn còn hàng: mã căn + ô đỏ giá TTTĐ
   atlas(priced, 256, 84, L => [[L.code, '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])).replace(' tỷ', ''), '#fff', .74, .4]]);
 }
@@ -232,7 +231,7 @@ const VIEWS = {
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-DN">Đảo Ngọc</button><button data-v="z-VM">Vịnh Mây</button><button data-v="z-BV">Bạch Vân</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
-  document.querySelector('.brand span').textContent = 'Đảo Ngọc · Vịnh Mây · Bạch Vân · 3D'; document.title = 'Sa bàn 3D Vinhomes Hải Vân Bay';
+  document.querySelector('.brand span').textContent = 'Đảo Ngọc · Vịnh Mây · Bạch Vân · Mặt bằng'; document.title = 'Sa bàn Vinhomes Hải Vân Bay';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = 'Đảo Ngọc · Vịnh Mây'; kv[1].textContent = 'Ý · Mỹ'; kv[0].textContent = '3 khu';
   $('q').placeholder = 'Tìm mã căn, VD: LV4-16, BV9-21' }
 $('chips').addEventListener('click', e => {
@@ -380,7 +379,7 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 // ---------- legend ----------
 function legend() {
   const items = mode === 'mo-ban'
-    ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], [DIM.getStyle(), 'Chưa có trên bảng hàng', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
+    ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck && !l.av).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd && !l.av && !l.ck).length]]
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
@@ -390,7 +389,7 @@ $('lgModes').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 // ---------- tools ----------
 let rot = false;
 function stopRot() { rot = false }
-$('bRot').textContent = 'Xem 3D'; $('bRot').title = 'Chuyển giữa mặt bằng nhìn thẳng và góc nghiêng 3D';
+$('bRot').hidden = true; $('bRot').style.display = 'none'; if ($('lgModes')) $('lgModes').style.display = 'none';
 $('bRot').onclick = () => { FLAT = !FLAT; applyMode(); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
   const d = camera.position.distanceTo(controls.target); flyTo(controls.target.x, controls.target.z, FLAT ? d * 1.25 : d * .5, .85, .35) };
 function openSide() { $('side').classList.add('open') }
