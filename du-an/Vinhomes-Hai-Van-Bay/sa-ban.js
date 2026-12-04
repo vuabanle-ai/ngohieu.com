@@ -202,7 +202,14 @@ function atlas(list, CW, CH, linesOf) {
     m.renderOrder = 2; scene.add(m); roofMeshes.push(m);
   }
 }
-function drawRoofs() {}   // mặt bằng CĐT đã có mã căn: không in chữ đè lên ô căn
+// căn đã tô màu (còn / check / bán) che mất chữ CĐT bên dưới: in lại mã căn + diện tích đất (theo bảng hàng)
+function drawRoofs() {
+  roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); roofMeshes.length = 0;
+  const dtOf = L => { const q = AVL[L.code] || CHK[L.code] || SOLD[L.code]; return q?.dt ? String(q.dt).replace('.', ',') + ' m²' : '' };
+  const col = lots.filter(L => L.av || L.ck || L.sd);
+  atlas(col.filter(L => dtOf(L)), 192, 96, L => [[L.code, '#1c1d21', .3, .36], [dtOf(L), '#1c1d21', .72, .3]]);
+  atlas(col.filter(L => !dtOf(L)), 128, 40, L => [[L.code, '#1c1d21', .5, .6]]);
+}
 // ---------- giá bán: ô đỏ chữ trắng nổi trên đầu căn còn hàng (mũi nhọn chỉ xuống căn) ----------
 const badges = [];
 for (const L of lots) {
@@ -217,7 +224,7 @@ for (const L of lots) {
   const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
   sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; sp.visible = false; scene.add(sp);
-  badges.push({ sp, L, gia });
+  badges.push({ sp, L, gia, top: Math.min(...L.poly.map(([, z]) => Z(z))) });   // mép trên (phía bắc) của căn
 }
 badges.sort((a, b) => a.gia - b.gia);
 function placeBadges() {
@@ -228,14 +235,14 @@ function placeBadges() {
   for (const b of badges) {
     let vis = show;
     if (vis) {
-      pv.set(b.L.cx, .6, b.L.cz).project(camera);
+      pv.set(b.L.cx, .6, b.top).project(camera);
       const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh - hpx / 2;
       if (x < -wpx || x > cw + wpx || y < -hpx || y > chh + hpx) vis = false;
       else if (kept.some(([kx, ky]) => Math.abs(kx - x) < wpx + 2 && Math.abs(ky - y) < hpx + 2)) vis = false;
       else kept.push([x, y]);
     }
     b.sp.visible = vis; if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, .6, b.L.cz);
+    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, .6, b.top);
   }
 }
 // ---------- labels ----------
