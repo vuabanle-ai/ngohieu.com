@@ -1,0 +1,117 @@
+{
+ "hlx-tmb-ro-ma-can.jpg": {
+  "bytes": 119011124,
+  "size": [
+   41725,
+   35849
+  ]
+ },
+ "hlx-tdnd1-macan.jpg": {
+  "bytes": 36668495,
+  "size": [
+   15706,
+   10738
+  ]
+ },
+ "hlx-chau-my-macan.pdf": {
+  "bytes": 210904222,
+  "pages": [
+   [
+    1600,
+    1200
+   ]
+  ]
+ },
+ "hlx-tdnd1.pdf": {
+  "bytes": 11601140,
+  "pages": [
+   [
+    1600,
+    1200
+   ]
+  ]
+ },
+ "hlx-vbm1.pdf": {
+  "bytes": 10981501,
+  "pages": [
+   [
+    1600,
+    1200
+   ]
+  ]
+ },
+ "cg-khu-a-logo.jpg": {
+  "bytes": 269998158,
+  "size": [
+   42130,
+   29800
+  ]
+ },
+ "cg-khu-a.jpg": {
+  "bytes": 66051751,
+  "size": [
+   42130,
+   29800
+  ]
+ },
+ "cg-vinh-ngoc.jpg": {
+  "bytes": 49025475,
+  "size": [
+   20833,
+   14519
+  ]
+ },
+ "cg-phan-khu-b.jpg": {
+  "bytes": 163754592,
+  "size": [
+   24804,
+   16537
+  ]
+ },
+ "cg-khu-a.pdf": {
+  "bytes": 401298334,
+  "pages": [
+   [
+    3370,
+    2384
+   ]
+  ]
+ },
+ "cg-khu-b.pdf": {
+  "bytes": 304774620,
+  "pages": [
+   [
+    3370,
+    2384
+   ]
+  ]
+ },
+ "hvb-dao-ngoc.jpg": {
+  "bytes": 90254199,
+  "size": [
+   23681,
+   11517
+  ]
+ },
+ "hvb-vinh-may.jpg": {
+  "bytes": 85220671,
+  "size": [
+   24130,
+   12132
+  ]
+ },
+ "hvb-bach-van.jpg": {
+  "bytes": 106180889,
+  "size": [
+   15072,
+   19132
+  ]
+ },
+ "hvb-tinh-van.jpg": {
+  "bytes": 78448831,
+  "size": [
+   19187,
+   12392
+  ]
+ }
+}
