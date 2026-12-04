@@ -178,7 +178,7 @@ const hoTile = L => 5 + Math.floor((+L.code.slice(-2) - 1) / 2) % 4;
 // thân dãy mặt đường Đê La Thành – Ngọc Khánh (NK.GUM-06…19, ĐN9 trên TMB; hai đầu 01–05, 20–24 là góc Cổ điển Pháp ĐN3): mặt tiền theo phối cảnh CĐT, 2 nhịp xen nhau (ô 9–10)
 const isNK = L => /^NK\.GUM-(0[6-9]|1\d)$/.test(L.code);
 const nkTile = L => 9 + Math.floor((+L.code.slice(-2) - 1) / 2) % 2;
-const NT = 19, H3 = 42, BAY = 12;   // 1 đơn vị ≈ 0,5 m: cao ~21 m (5 tầng), mỗi ô mặt tiền ~6 m
+const NT = 19, H3 = 42, BAY = 12, BAYW = H3 * 256 / 640;   // BAYW: bề rộng khoang đúng tỷ lệ ảnh   // 1 đơn vị ≈ 0,5 m: cao ~21 m (5 tầng), mỗi ô mặt tiền ~6 m
 const ftex = (() => { const cn = document.createElement('canvas'); cn.width = 256 * NT; cn.height = 640; const g = cn.getContext('2d');
   g.fillStyle = '#ece7de'; g.fillRect(18 * 256, 0, 256, 640);   // mặt mái bằng
   KT_WALL.forEach((c, i) => { g.fillStyle = c; g.fillRect((11 + i) * 256, 0, 256, 640); g.fillStyle = 'rgba(255,255,255,.12)'; for (let y = 128; y < 640; y += 128) g.fillRect((11 + i) * 256, y, 256, 6) });
@@ -203,9 +203,10 @@ for (const L of lots) {
     const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2, open = !shared(L.i, mx + nx * 1.2, mz + nz * 1.2);
     // chỉ dán mặt tiền ở mặt quay ra phố (phía ô thông số trên TMB) và mặt hông căn góc; mặt sau (giáp hành lang kỹ thuật) là tường trơn
     const fd = L.info[4] || [0, 0], dotF = nx * fd[0] + nz * fd[1];
-    const front = open && len > 4 && dotF > -0.35, nb = front ? Math.max(1, Math.round(len / BAY)) : 1, tile = front ? ti : 11 + wi;
+    const front = open && len > 4 && dotF > -0.35, nb = front ? Math.max(1, Math.ceil(len / BAYW - .15)) : 1, rr = front ? Math.min(1, len / nb / BAYW) : 1, tile = front ? ti : 11 + wi;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, x0 = p[0] + dx * a0, z0 = p[1] + dz * a0, x1 = p[0] + dx * a1, z1 = p[1] + dz * a1;
-      const u0 = UT(tile, 0), u1 = UT(tile, 1);
+      // giữ đúng tỷ lệ ảnh mặt tiền (256×640): khoang hẹp thì cắt lấy phần giữa ảnh, không bóp/kéo méo
+      const u0 = UT(tile, .5 - rr / 2), u1 = UT(tile, .5 + rr / 2);
       const A = [x0, 0, z0], B = [x1, 0, z1], C = [x1, H3, z1], D = [x0, H3, z0];
       const ok = ((B[2] - A[2]) * H3) * nx + (-(B[0] - A[0]) * H3) * nz;   // pháp tuyến (B−A)×(D−A)
       if (ok < 0) q3(A, B, C, D, [nx, 0, nz], [[u0, 0], [u1, 0], [u1, 1], [u0, 1]]); else q3(B, A, D, C, [nx, 0, nz], [[u0, 0], [u1, 0], [u1, 1], [u0, 1]]) } }
