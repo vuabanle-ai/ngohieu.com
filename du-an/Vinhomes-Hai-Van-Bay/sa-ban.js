@@ -230,7 +230,7 @@ badges.sort((a, b) => a.gia - b.gia);
 function placeBadges() {
   const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360);
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * hh);   // điểm ảnh / mét
-  const wpx = 74, hpx = wpx * 150 / 360, w = wpx / ppu, h = hpx / ppu;           // biển cố định ~74 px trên màn hình
+  const wpx = 37, hpx = wpx * 150 / 360, w = wpx / ppu, h = hpx / ppu;           // biển cố định ~37 px trên màn hình
   const show = ppu > .35, kept = [], pv = new THREE.Vector3();
   for (const b of badges) {
     let vis = show;
