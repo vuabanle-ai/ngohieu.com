@@ -155,7 +155,7 @@ function paint(L) {
   const [c, a] = fillOf(L);
   for (let k = L.start; k < L.start + L.n; k++) colors.setXYZW(k, c.r, c.g, c.b, a);
 }
-function paintAll() { lots.forEach(paint); colors.needsUpdate = true; legend(); drawRoofs(); if (typeof crispReset === 'function') crispReset() }
+function paintAll() { lots.forEach(paint); colors.needsUpdate = true; legend(); drawRoofs() }
 
 
 // ---------- mã căn + giá in trên mái (atlas canvas) ----------
@@ -209,50 +209,6 @@ function drawRoofs() {
   const col = lots.filter(L => L.av || L.ck || L.sd);
   atlas(col.filter(L => dtOf(L)), 192, 96, L => [[L.code, '#1c1d21', .3, .36], [dtOf(L), '#1c1d21', .72, .3]]);
   atlas(col.filter(L => !dtOf(L)), 128, 40, L => [[L.code, '#1c1d21', .5, .6]]);
-}
-// ---------- chữ nét: bản đồ CĐT là ảnh JPG chữ chỉ ~10 px, phóng to bị nhoè → in lại mã căn bằng chữ vector sắc nét
-// (đúng mã của ô căn, cùng màu xanh đậm như CĐT, đặt nửa trên ô; nửa dưới vẫn là chữ diện tích gốc CĐT). Dựng theo ô lưới khi phóng vào.
-const CR = { S: 120, cells: new Map(), use: 0, last: 0 };
-lots.forEach(L => { const k = Math.floor((L.cx + W / 2) / CR.S) + ',' + Math.floor((L.cz + H / 2) / CR.S); let c = CR.cells.get(k); if (!c) CR.cells.set(k, c = { lots: [], m: [], used: 0 }); c.lots.push(L) });
-function crispBuild(c) {
-  const list = c.lots.filter(L => !(L.av || L.ck || L.sd)); if (!list.length) return;
-  const CW = 220, CH = 110, COLS = 9;
-  const cn = document.createElement('canvas'); cn.width = CW * COLS; cn.height = CH * Math.ceil(list.length / COLS); const g = cn.getContext('2d');
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  const pos = [], uv = [], idx = [];
-  list.forEach((L, k) => {
-    const x0 = (k % COLS) * CW, y0 = ((k / COLS) | 0) * CH;
-    let px = Math.round(CH * .34); g.font = F(px); while (g.measureText(L.code).width > CW - 16 && px > 10) { px--; g.font = F(px) }
-    g.lineWidth = Math.max(4, px * .28); g.strokeStyle = 'rgba(255,255,255,.92)'; g.strokeText(L.code, x0 + CW / 2, y0 + CH * .36);
-    g.fillStyle = '#1b2a8f'; g.fillText(L.code, x0 + CW / 2, y0 + CH * .36);
-    const A = L.ax, w = Math.min(A.len * .92, A.wid * .95 * CW / CH), h = w * CH / CW;
-    const vx = -A.uz, vz = A.ux, base = pos.length / 3;
-    for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pos.push(L.cx + A.ux * s * w / 2 + vx * t * h / 2, .35, L.cz + A.uz * s * w / 2 + vz * t * h / 2);
-    const u0 = x0 / cn.width, u1 = (x0 + CW) / cn.width, v0 = 1 - (y0 + CH) / cn.height, v1 = 1 - y0 / cn.height;
-    uv.push(u0, v1, u1, v1, u1, v0, u0, v0); idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
-  });
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
-  const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-  m.renderOrder = 1.5; scene.add(m); c.m.push(m);
-}
-function crispDrop(c) { c.m.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); c.m = []; c.built = false }
-function crispReset() { for (const c of CR.cells.values()) crispDrop(c) }
-function updateCrisp(now) {
-  if (now - CR.last < 150) return; CR.last = now;
-  const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360), hw = hh * camera.aspect;
-  const on = canvas.clientHeight / (2 * hh) > 2.2;   // chỉ khi phóng đủ gần để chữ CĐT bắt đầu nhoè
-  const tx = controls.target.x + W / 2, tz = controls.target.z + H / 2, r = Math.max(hw, hh) * 1.2;
-  let built = 0;
-  for (const [k, c] of CR.cells) {
-    const [i, j] = k.split(',').map(Number), cx = (i + .5) * CR.S, cz = (j + .5) * CR.S;
-    const vis = on && Math.abs(cx - tx) < r + CR.S && Math.abs(cz - tz) < r + CR.S;
-    if (vis) { c.used = ++CR.use; if (!c.built && built < 4) { crispBuild(c); c.built = true; built++ } }
-    c.m.forEach(m => m.visible = vis);
-  }
-  const live = [...CR.cells.values()].filter(c => c.built);
-  if (live.length > 30) live.sort((a, b) => a.used - b.used).slice(0, live.length - 30).forEach(crispDrop);
 }
 // ---------- giá bán: ô đỏ chữ trắng nổi trên đầu căn còn hàng (mũi nhọn chỉ xuống căn) ----------
 const badges = [];
@@ -568,7 +524,7 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); updateNet(t); updateCrisp(t); placeBadges();
+  controls.update(); updateNet(t); placeBadges();
   { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > .7; cdMeshes.forEach(m => { m.visible = on; if (on && m.userData.load) m.userData.load() }) } renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
