@@ -281,12 +281,12 @@ let cdOn = true;
 { const b = document.createElement('button'); b.textContent = 'Ẩn cao độ & dãy'; b.style.cssText = 'margin-top:8px;border:1px solid #d0021b;color:#d0021b;background:#fff;border-radius:8px;padding:5px 10px;font:600 13px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer';
   b.onclick = () => { cdOn = !cdOn; b.textContent = cdOn ? 'Ẩn cao độ & dãy' : 'Hiện cao độ & dãy' }; $('legend').appendChild(b) }
 // cao độ: lớp chữ đỏ cắt nguyên từ 4 bản vẽ cao độ Làng Vân của CĐT, đặt đúng vị trí (không đọc lại, không tính) – cao-do/*.png
-const CDL = { T: 1024, mpp: W / NET.W * 2, tiles: await fetch('cao-do/ds.json?v=1').then(r => r.json()).catch(() => []) }, cdTex = new THREE.TextureLoader();
+const CDL = { T: 1024, mpp: W / NET.W * 2, tiles: await fetch('cao-do/ds.json?v=2').then(r => r.json()).catch(() => []) }, cdTex = new THREE.TextureLoader();
 for (const key of CDL.tiles) {
   const [c, r] = key.split('_').map(Number), x0 = c * CDL.T, y0 = r * CDL.T, tw = Math.min(CDL.T, NET.W / 2 - x0), th = Math.min(CDL.T, NET.H / 2 - y0);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(tw * CDL.mpp, th * CDL.mpp), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, visible: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(X((x0 + tw / 2) * CDL.mpp), .45, Z((y0 + th / 2) * CDL.mpp)); m.renderOrder = 2.5; m.visible = false; scene.add(m); cdMeshes.push(m);
-  m.userData.load = () => { if (m.userData.st) return; m.userData.st = 1; cdTex.load(`cao-do/${key}.png?v=1`, t => {
+  m.userData.load = () => { if (m.userData.st) return; m.userData.st = 1; cdTex.load(`cao-do/${key}.png?v=2`, t => {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     m.material.map = t; m.material.visible = true; m.material.needsUpdate = true }) };
 }
