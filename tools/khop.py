@@ -20,7 +20,7 @@ def get_base(paths):
     return np.hstack(ims)
 only = sys.argv[1:] or list(J)
 out = json.load(open('ra/khop.json')) if os.path.exists('ra/khop.json') else {}
-sift = cv2.SIFT_create(nfeatures=40000)
+sift = cv2.SIFT_create(nfeatures=30000)
 for job in only:
     base = get_base(J[job]['base']); bh, bw = base.shape[:2]
     cv2.imwrite(f'/tmp/g/base-{job}.png', base)
@@ -29,7 +29,9 @@ for job in only:
     out[job] = {'base_wh': [bw, bh], 'src': {}}
     for ten in J[job]['src']:
         im = Image.open(get_src(ten)); sw, sh = im.size
-        f = min(1.0, 9000 / max(sw, sh)); small = np.asarray(im.convert('L').resize((round(sw * f), round(sh * f)), Image.LANCZOS))
+        f = min(1.0, 8000 / max(sw, sh))
+        im.draft('L', (int(sw * f), int(sh * f)))   # giải mã JPEG thu nhỏ, đỡ tốn bộ nhớ
+        small = np.asarray(im.convert('L').resize((round(sw * f), round(sh * f)), Image.LANCZOS)); del im
         ks, ds = sift.detectAndCompute(small, None)
         m = cv2.FlannBasedMatcher({'algorithm': 1, 'trees': 5}, {'checks': 64}).knnMatch(db, ds, k=2)
         good = [a for a, b in m if a.distance < .72 * b.distance]
@@ -48,7 +50,7 @@ for job in only:
             cor = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]]) @ Ainv[:, :2].T + Ainv[:, 2]
             r['cover_base'] = cor.tolist()
             # ảnh kiểm tra: 3 ô 400x400 điểm nền, phóng 3x, so với bản gốc nắn về cùng khung
-            arr = np.asarray(im.convert('RGB'))[:, :, ::-1]
+            im = Image.open(get_src(ten)); arr = np.asarray(im.convert('RGB'))[:, :, ::-1]; del im
             pts = P[idx][np.linspace(0, idx.sum() - 1, 3).astype(int)]
             rows = []
             for (x, y) in pts:
@@ -66,5 +68,6 @@ for job in only:
                 rows.append(np.hstack([bcrop, w, bl]))
             cv2.imwrite(f'ra/kt-{job}-{ten}.jpg', np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 80])
         out[job]['src'][ten] = r; print(job, ten, {k: v for k, v in r.items() if k not in ('A', 'cover_base')}, flush=True)
-        del im
+        arr = None
+        json.dump(out, open('ra/khop.json', 'w'), indent=1)
     json.dump(out, open('ra/khop.json', 'w'), indent=1)

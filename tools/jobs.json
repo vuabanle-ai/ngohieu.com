@@ -1,8 +1,36 @@
 {
- "hlx": {"base": ["du-an/Vinhomes-Global-Gate-Ha-Long/nen-ha-long-xanh-a.jpg", "du-an/Vinhomes-Global-Gate-Ha-Long/nen-ha-long-xanh-b.jpg"],
-         "src": ["hlx-tmb-ro-ma-can.jpg"]},
- "cg":  {"base": ["du-an/Vinhomes-Green-Paradise-Can-Gio/nen-can-gio-a.jpg", "du-an/Vinhomes-Green-Paradise-Can-Gio/nen-can-gio-b.jpg"],
-         "src": ["cg-khu-a.jpg", "cg-phan-khu-b.jpg", "cg-vinh-ngoc.jpg"]},
- "hvb": {"base": ["du-an/Vinhomes-Hai-Van-Bay/nen-hai-van-bay.jpg"],
-         "src": ["hvb-dao-ngoc.jpg", "hvb-vinh-may.jpg", "hvb-bach-van.jpg", "hvb-tinh-van.jpg"]}
+ "hlx": {
+  "base": [
+   "du-an/Vinhomes-Global-Gate-Ha-Long/nen-ha-long-xanh-a.jpg",
+   "du-an/Vinhomes-Global-Gate-Ha-Long/nen-ha-long-xanh-b.jpg"
+  ],
+  "src": [
+   "hlx-tmb-ro-ma-can.jpg"
+  ],
+  "lots": "du-an/Vinhomes-Global-Gate-Ha-Long/lots-ha-long-xanh.json"
+ },
+ "cg": {
+  "base": [
+   "du-an/Vinhomes-Green-Paradise-Can-Gio/nen-can-gio-a.jpg",
+   "du-an/Vinhomes-Green-Paradise-Can-Gio/nen-can-gio-b.jpg"
+  ],
+  "src": [
+   "cg-khu-a.jpg",
+   "cg-phan-khu-b.jpg",
+   "cg-vinh-ngoc.jpg"
+  ],
+  "lots": "du-an/Vinhomes-Green-Paradise-Can-Gio/lots-can-gio.json"
+ },
+ "hvb": {
+  "base": [
+   "du-an/Vinhomes-Hai-Van-Bay/nen-hai-van-bay.jpg"
+  ],
+  "src": [
+   "hvb-dao-ngoc.jpg",
+   "hvb-vinh-may.jpg",
+   "hvb-bach-van.jpg",
+   "hvb-tinh-van.jpg"
+  ],
+  "lots": "du-an/Vinhomes-Hai-Van-Bay/lots-hai-van-bay.json"
+ }
 }
