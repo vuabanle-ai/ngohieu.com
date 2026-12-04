@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:41 04/12/2026",
+"updated": "17:46 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -2194,7 +2194,24 @@
 "dt": "90.0",
 "dtxd": "308.9",
 "tcbg": "Thô có thang",
+"huong": "Newland-VPB",
+"gia": 16366303756,
+"bg": {
+"tts": 14989518664,
+"vay": 16786623408
+},
+"quy": "Độc quyền MICC",
+"offers": [
+{
+"src": "MICC",
 "gia": 16366303756
+},
+{
+"src": "Việt Á Land",
+"gia": 16366303756,
+"tcbg": "Thô có thang"
+}
+]
 },
 "SX31-12": {
 "src": [
@@ -2745,13 +2762,24 @@
 "dt": "75.0",
 "dtxd": "246.0",
 "tcbg": "Thô có thang",
+"huong": "Danh Thủ-TPB",
 "gia": 13467090278,
 "bg": {
-"tttd": 13318000000,
-"tts": 12321000000,
-"vay": 13786000000
+"tts": 12320704444,
+"vay": 13799748389
 },
-"quy": "Độc quyền VSL"
+"quy": "Độc quyền MICC, VSL",
+"offers": [
+{
+"src": "MICC",
+"gia": 13467090278
+},
+{
+"src": "VSL",
+"gia": 13467090278,
+"tcbg": "Thô có thang"
+}
+]
 },
 "SX4-11": {
 "src": [
@@ -13489,7 +13517,12 @@
 "dt": "234.3",
 "dtxd": "381.8",
 "tcbg": "Thô có thang",
-"gia": 28072664770
+"gia": 28072664770,
+"bg": {
+"tttd": 27768158124,
+"tts": 25686021434,
+"vay": 28745568038
+}
 },
 "VT41-57": {
 "src": [
@@ -16958,7 +16991,12 @@
 "dt": "484.9",
 "dtxd": "683.5",
 "tcbg": "Thô có thang",
-"gia": 53906701626
+"gia": 53906701626,
+"bg": {
+"tttd": 53472963368,
+"tts": 49462044867,
+"vay": 55350471460
+}
 },
 "VT57-39": {
 "src": [
