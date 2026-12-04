@@ -11,6 +11,16 @@ def get_src(ten):
     p = '/tmp/g/' + ten
     if not os.path.exists(p):
         subprocess.run(['curl', '-sSL', '--retry', '3', '-o', p, f'https://drive.usercontent.google.com/download?id={SRC[ten]}&export=download&confirm=t'], check=True)
+    if ten.endswith('.pdf'):   # PDF: dựng thành ảnh theo độ phân giải ảnh nhúng lớn nhất
+        q = p + '.png'
+        if not os.path.exists(q):
+            import fitz
+            doc = fitz.open(p); pg = doc[0]
+            big = max((doc.extract_image(x[0]) or {}).get('width', 0) for x in pg.get_images(full=True)) if pg.get_images() else 0
+            z = min(24, max(8, big / pg.rect.width * 1.05 if big else 16))
+            print('pdf', ten, 'ảnh nhúng lớn nhất', big, 'zoom', round(z, 2), flush=True)
+            pg.get_pixmap(matrix=fitz.Matrix(z, z), alpha=False).save(q)
+        return q
     return p
 def get_base(paths):
     ims = []
@@ -34,7 +44,7 @@ for job in only:
         small = np.asarray(im.convert('L').resize((round(sw * f), round(sh * f)), Image.LANCZOS)); del im
         ks, ds = sift.detectAndCompute(small, None)
         m = cv2.FlannBasedMatcher({'algorithm': 1, 'trees': 5}, {'checks': 64}).knnMatch(db, ds, k=2)
-        good = [a for a, b in m if a.distance < .72 * b.distance]
+        good = [p[0] for p in m if len(p) == 2 and p[0].distance < .75 * p[1].distance]
         P = np.float32([kb[g.queryIdx].pt for g in good]); Q = np.float32([ks[g.trainIdx].pt for g in good]) / f
         A, inl = cv2.estimateAffinePartial2D(P, Q, method=cv2.RANSAC, ransacReprojThreshold=6 / f, maxIters=20000, confidence=.999)
         ni = int(inl.sum()) if inl is not None else 0
@@ -43,6 +53,7 @@ for job in only:
             # tinh chỉnh affine đầy đủ trên các điểm khớp
             idx = inl.ravel() == 1
             A2, inl2 = cv2.estimateAffine2D(P[idx], Q[idx], method=cv2.RANSAC, ransacReprojThreshold=4 / f)
+            if A2 is None: A2 = A
             err = np.linalg.norm((P[idx] @ A2[:, :2].T + A2[:, 2]) - Q[idx], axis=1)
             r.update({'A': A2.tolist(), 'scale': float(np.sqrt(abs(np.linalg.det(A2[:, :2])))), 'err_med_srcpx': float(np.median(err)), 'err_p90': float(np.percentile(err, 90))})
             # vùng nền được bản gốc phủ

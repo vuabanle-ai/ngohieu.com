@@ -15,7 +15,8 @@ jobs:
       - run: sudo fallocate -l 20G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2 && free -g
       - run: pip install pillow pymupdf opencv-python-headless numpy
       - run: python tools/$(cat tools/chay.txt 2>/dev/null || echo xem.py)
-      - run: |
+      - if: always()
+        run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
           git add -A
           git commit -qm "Bản đồ gốc: kết quả tải [skip ci]" || true
