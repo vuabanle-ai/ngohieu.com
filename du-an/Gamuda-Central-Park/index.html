@@ -56,10 +56,14 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .flr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .flr select{font-weight:800;border:2px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;background:var(--pan)}
 /* 3D */
-#g3{position:relative;height:72vh;min-height:460px;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#f3efe8 0%,#ddd6cb 70%,#cfc7ba 100%);touch-action:none}
+.full3d{max-width:none;padding:14px 14px 0}.f3h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 4px 8px}.f3h h2{margin:0;font-size:20px;color:var(--mr);font-weight:800}.f3h span{font-size:13px;color:var(--mut)}
+.fs{position:absolute;right:8px;top:8px;z-index:3;border:0;border-radius:999px;min-height:36px;padding:0 14px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#g3:fullscreen{border-radius:0;height:100vh}
+#g3{position:relative;width:100%;height:calc(100vh - 120px);min-height:520px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.1);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#f3efe8 0%,#ddd6cb 70%,#cfc7ba 100%);touch-action:none}
 .lg3[hidden]{display:none!important}.lg3{position:absolute;left:8px;bottom:58px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);color:#24262a;border-radius:10px;padding:4px 8px;font-size:11.5px;font-weight:600}.lg3 span{display:flex;gap:4px;align-items:center}.lg3 i{width:11px;height:11px;border-radius:3px}
 .c3 .sep{width:1px;background:rgba(255,255,255,.5);margin:4px 2px}
-.mdh{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}@media(max-width:1000px){.mdh{grid-template-columns:1fr}}
+.mdh{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}@media(max-width:1000px){
+ .full3d{padding:8px 8px 0} #g3{height:80vh;min-height:440px} .f3h span{display:none} #g3 .c3{max-width:calc(100% - 64px)} #g3 .fs{font-size:0;padding:0;width:40px} #g3 .fs::before{content:"⛶";font-size:18px} #g3 .h3{display:none}.mdh{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
 @media(max-width:1000px){.gal{grid-template-columns:1fr 1fr}}
 #g3 canvas{display:block;width:100%;height:100%}
@@ -146,6 +150,10 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
 
+<section class="full3d" aria-label="Sa bàn 3D 3 tòa">
+ <div class="f3h"><h2>Sa bàn 3D Gamuda Central Park</h2><span>3 tòa Arden · Brighton · Claremont – kéo xoay, phóng to, bấm vào căn Brighton để xem thông tin</span></div>
+ <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mc="">Mặt cắt</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn · kéo thanh "Cắt đến tầng" để xem mặt cắt</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
+</section>
 <main class="wrap">
  <section class="box map" aria-label="Mặt bằng Gamuda Central Park">
   <div class="sec flr" style="margin-top:0">Mặt bằng tầng
@@ -172,9 +180,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
   <div class="chips" id="chips"></div>
   <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: B1.1204" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
   <p class="msg" id="qm"></p>
-  <div class="vsw" role="tablist"><button type="button" data-vw="3d" class="on">Sa bàn 3D</button><button type="button" data-vw="grid">Bảng tầng</button></div>
-  <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mc="">Mặt cắt</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn · kéo thanh "Cắt đến tầng" để xem mặt cắt</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
-  <div class="gw" id="gw" hidden></div>
+  <div class="gw" id="gw"></div>
   <div class="lg"><span><i style="background:#c08a1e"></i>Sắp mở bán</span><span><i style="background:var(--het)"></i>Đã bán</span><span><i style="background:var(--dq)"></i>Quỹ độc quyền</span><span><i style="background:repeating-linear-gradient(45deg,#ccc 0 3px,#eee 3px 5px)"></i>Tầng lánh nạn 12A, 33</span></div>
  </section>
 </main>
@@ -436,6 +442,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeCard(); $('zoo
 document.addEventListener('click', e => { const i = e.target.closest('img[data-z]'); if (!i) return; $('zoomImg').src = i.dataset.z; $('zoom').classList.add('show'); });
 $('zoomX').onclick = () => $('zoom').classList.remove('show');
 
+$('fs').onclick = () => { const g = $('g3'); document.fullscreenElement ? document.exitFullscreen() : (g.requestFullscreen || g.webkitRequestFullscreen).call(g); };
 // ===== cập nhật chung =====
 function refresh() {
  drawPlan(); drawGrid(); V3 && V3.paint();
@@ -464,7 +471,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  box.appendChild(renderer.domElement);
  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xd6cfc4, 600, 1200);
  const cam = new THREE.PerspectiveCamera(36, 1, 1, 3000);
- cam.position.set(30, 200, 430);
+ cam.position.set(25, 175, 370);
  const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, 48, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 25; ctl.maxDistance = 750;
  scene.add(new THREE.HemisphereLight(0xfdf8f0, 0x5a5248, 1.05));
  const sun = new THREE.DirectionalLight(0xfff1dd, 1.55); sun.position.set(-150, 260, 210); sun.castShadow = true;
@@ -763,7 +770,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  renderer.domElement.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; if (HOV) { HOV = null; paint(); } });
  let down = null; renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
  renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (!o) return; o.userData.tower ? openTower(o.userData.tower) : openCard(o.userData.id); });
- const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+ const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 58 : 36; cam.updateProjectionMatrix(); };
  new ResizeObserver(resize).observe(box); resize();
  (function loop() { if (FLY) { FLY.t = Math.min(1, FLY.t + 0.025); const k = FLY.t * FLY.t * (3 - 2 * FLY.t); cam.position.lerpVectors(FLY.p0, FLY.p1, k); ctl.target.lerpVectors(FLY.q0, FLY.q1, k); if (FLY.t >= 1) FLY = null; } ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
  V3 = { paint, resize, mark: id => { MARK = id; if (id) { const lv = LEVELS.indexOf(BYID[id].f); if (lv > CUT) { CUT = LEVELS.length - 1; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; } } paint(); } };
