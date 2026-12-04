@@ -172,7 +172,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
   <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: B1.1204" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
   <p class="msg" id="qm"></p>
   <div class="vsw" role="tablist"><button type="button" data-vw="3d" class="on">Sa bàn 3D</button><button type="button" data-vw="grid">Bảng tầng</button></div>
-  <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
+  <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mc="">Mặt cắt</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><div class="h3">Kéo xoay · cuộn/chụm phóng to · bấm căn · kéo thanh "Cắt đến tầng" để xem mặt cắt</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
   <div class="gw" id="gw" hidden></div>
   <div class="lg"><span><i style="background:#c08a1e"></i>Sắp mở bán</span><span><i style="background:var(--het)"></i>Đã bán</span><span><i style="background:var(--dq)"></i>Quỹ độc quyền</span><span><i style="background:repeating-linear-gradient(45deg,#ccc 0 3px,#eee 3px 5px)"></i>Tầng lánh nạn 12A, 33</span></div>
  </section>
@@ -183,6 +183,11 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
  <img src="anh/sa-ban-2.jpg" data-z="anh/sa-ban-2.jpg" alt="Khối đế và mặt hồ trước Gamuda Central Park trên sa bàn" loading="lazy">
  <img src="anh/sa-ban-3.jpg" data-z="anh/sa-ban-3.jpg" alt="Toàn cảnh các tòa tháp Gamuda Central Park lên đèn" loading="lazy">
  <img src="anh/sa-ban-4.jpg" data-z="anh/sa-ban-4.jpg" alt="Tháp Gamuda Central Park nhìn từ góc đường" loading="lazy">
+</div>
+ <div class="sec">Mô hình mặt cắt tháp Brighton <small>· 3 cánh B1, B2, B3 – ảnh mô hình tại nhà mẫu, mang tính minh họa</small></div><div class="gal">
+ <img src="mat-cat/B1.jpg" data-z="mat-cat/B1.jpg" alt="Mô hình mặt cắt căn hộ cánh B1 tháp Brighton" loading="lazy">
+ <img src="mat-cat/B2.jpg" data-z="mat-cat/B2.jpg" alt="Mô hình mặt cắt căn hộ cánh B2 tháp Brighton" loading="lazy">
+ <img src="mat-cat/B3.jpg" data-z="mat-cat/B3.jpg" alt="Mô hình mặt cắt căn hộ cánh B3 tháp Brighton" loading="lazy">
 </div></div></section>
 <section class="info">
  <div class="box">
@@ -519,10 +524,11 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  // --- viền vàng & lam nâu theo sa bàn nhà mẫu ---
  const gold = new THREE.MeshBasicMaterial({ color: 0xffd58a }), fin = mat(0x4a3428);
  const trim = (pts, y0, h) => {
-  for (const p of pts) { const [x, z] = W(p); const f = new THREE.Mesh(new THREE.BoxGeometry(1.1, h + 4, 1.1), fin); f.position.set(x, y0 + h / 2 + 2, z); scene.add(f); const g = new THREE.Mesh(new THREE.BoxGeometry(0.22, h, 0.22), gold); g.position.set(x * 1.0 + 0.6, y0 + h / 2, z + 0.6); scene.add(g); }
-  const top = new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(p => { const [x, z] = W(p); return new THREE.Vector3(x, y0 + h + 4, z); }));
-  scene.add(new THREE.Line(top, new THREE.LineBasicMaterial({ color: 0xffd58a })));
-  const crown = add(ext(pts, 4, 0.01), fin, y0 + h); return crown;
+  const objs = [];
+  for (const p of pts) { const [x, z] = W(p); const f = new THREE.Mesh(new THREE.BoxGeometry(1.1, h + 4, 1.1), fin); f.position.set(x, y0 + h / 2 + 2, z); scene.add(f); objs.push(f); const g = new THREE.Mesh(new THREE.BoxGeometry(0.22, h, 0.22), gold); g.position.set(x + 0.6, y0 + h / 2, z + 0.6); scene.add(g); objs.push(g); }
+  const top = new THREE.Line(new THREE.BufferGeometry().setFromPoints([...pts, pts[0]].map(p => { const [x, z] = W(p); return new THREE.Vector3(x, y0 + h + 4, z); })), new THREE.LineBasicMaterial({ color: 0xffd58a }));
+  scene.add(top); objs.push(top);
+  objs.push(add(ext(pts, 4, 0.01), fin, y0 + h)); return objs;
  };
  const LBL = [];
  const label = (t, x, y, z) => { const c = document.createElement('canvas'); c.width = 512; c.height = 112; const g = c.getContext('2d'); g.fillStyle = 'rgba(31,74,60,.92)'; g.beginPath(); g.roundRect(4, 8, 504, 96, 48); g.fill(); g.fillStyle = '#ffe6b0'; g.font = '700 56px "Be Vietnam Pro",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, 58); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); sp.scale.set(40, 8.8, 1); sp.position.set(x, y, z); sp.renderOrder = 9; scene.add(sp); LBL.push(sp); return sp; };
@@ -539,10 +545,24 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  }
  // Brighton: 928 căn bấm được
  const refMat = mat(0x6f6258), coreMat = mat(0x4a3428);
- const wingHull = {}; for (const w of ['B1', 'B2', 'B3']) { wingHull[w] = hull(UNITS.filter(u => u[0] === w).flatMap(u => u[3])); trim(wingHull[w], POD, TOP - POD); }
+ const wingHull = {}; const BTRIM = []; for (const w of ['B1', 'B2', 'B3']) { wingHull[w] = hull(UNITS.filter(u => u[0] === w).flatMap(u => u[3])); BTRIM.push(...trim(wingHull[w], POD, TOP - POD)); }
  for (const l of REFUGE) for (const w of ['B1', 'B2', 'B3']) { const m = add(ext(wingHull[w], H - 0.25, -0.02), refMat, yOf(l)); m.userData.lv = LEVELS.indexOf(l); }
- add(ext([[700, 740], [860, 740], [860, 960], [700, 960]], TOP - POD + 6, -0.35), coreMat, POD);
- { const [lx, lz] = W([780, 700]); label('BRIGHTON', lx, TOP + 12, lz); }
+ const core = add(ext([[700, 740], [860, 740], [860, 960], [700, 960]], TOP - POD + 6, -0.35), coreMat, POD);
+ // mặt cắt bỏ mái: ảnh mô hình mặt cắt từng cánh (đã nắn thẳng) đặt lên sàn tầng đang cắt
+ const WR = {"B1": {"start": [976.0, 638.7], "d": [0.5121, -0.8589], "n": [0.8589, 0.5121], "L": 664.9, "Wd": 344.4}, "B2": {"start": [953.8, 841.0], "d": [0.5215, 0.8533], "n": [-0.8533, 0.5215], "L": 703.2, "Wd": 341.0}, "B3": {"start": [775.0, 748.5], "d": [-1.0, -0.0], "n": [0.0, -1.0], "L": 718.0, "Wd": 333.0}};
+ const MC = new THREE.Group(); scene.add(MC); const tl = new THREE.TextureLoader();
+ for (const [w, r] of Object.entries(WR)) {
+  const P = (u, v) => { const x = r.start[0] + u * r.L * r.d[0] + (v - 0.5) * r.Wd * r.n[0], z = r.start[1] + u * r.L * r.d[1] + (v - 0.5) * r.Wd * r.n[1]; const [X, Z] = W([x, z]); return [X, 0, Z]; };
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([...P(0, 0), ...P(1, 0), ...P(1, 1), ...P(0, 1)], 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2));
+  g.setIndex([0, 2, 1, 0, 3, 2]); g.computeVertexNormals();
+  const t = tl.load('mat-cat/' + w + '.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  MC.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })));
+ }
+ let SHOWMC = true, FLY = null;
+ const fly = () => { const [bx, bz] = W([820, 820]), y = yOf(LEVELS[CUT]) + H; FLY = { t: 0, p0: cam.position.clone(), q0: ctl.target.clone(), p1: new THREE.Vector3(bx + 10, y + 95, bz + 75), q1: new THREE.Vector3(bx, y, bz) }; };
+ const BLBL = (() => { const [lx, lz] = W([780, 700]); return label('BRIGHTON', lx, TOP + 12, lz); })();
  const TCOL = {}, matFor = (t, s) => { const k = t + s; if (!TCOL[k]) TCOL[k] = new THREE.MeshLambertMaterial({ color: s === 'ban' ? 0x8d8a86 : s === 'dq' ? 0xb3121c : TYPES[t].col }); return TCOL[k]; };
  const banMat = new THREE.MeshLambertMaterial({ color: 0x5d5a57 }), dqMat = new THREE.MeshLambertMaterial({ color: 0xb3121c, emissive: 0x3a0000 });
  const dimMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false });
@@ -559,10 +579,15 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   }
   scene.children.forEach(o => { if (o.userData && o.userData.lv !== undefined && !o.userData.id) o.visible = o.userData.lv <= CUT; });
   $('lg3').hidden = !loc;
+  const cut = CUT < LEVELS.length - 1;
+  BTRIM.forEach(o => o.visible = !cut); core.scale.y = cut ? (yOf(LEVELS[CUT]) + H - POD) / (TOP - POD + 6) : 1;
+  BLBL.visible = !cut; MC.visible = cut && SHOWMC; MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
+  $('c3').querySelector('[data-mc]').classList.toggle('on', cut && SHOWMC);
  };
  $('cut').max = LEVELS.length - 1; $('cut').value = CUT;
  $('cut').oninput = () => { CUT = +$('cut').value; $('cutv').textContent = LEVELS[CUT]; paint(); };
  $('c3').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.mc !== undefined) { const cut = CUT < LEVELS.length - 1; if (!cut) { SHOWMC = true; CUT = LEVELS.indexOf('12'); fly(); } else if (SHOWMC) SHOWMC = false; else SHOWMC = true; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
   if (b.dataset.m) { MODE = b.dataset.m; $('c3').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); return paint(); }
   WF = b.dataset.w; $('c3').querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === b)); refresh(); };
  $('lg3').innerHTML = Object.entries(TYPES).map(([k, v]) => `<span><i style="background:${v.col}"></i>${v.pn}</span>`).join('');
@@ -580,7 +605,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (!o) return; o.userData.tower ? openTower(o.userData.tower) : openCard(o.userData.id); });
  const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
  new ResizeObserver(resize).observe(box); resize();
- (function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+ (function loop() { if (FLY) { FLY.t = Math.min(1, FLY.t + 0.025); const k = FLY.t * FLY.t * (3 - 2 * FLY.t); cam.position.lerpVectors(FLY.p0, FLY.p1, k); ctl.target.lerpVectors(FLY.q0, FLY.q1, k); if (FLY.t >= 1) FLY = null; } ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
  V3 = { paint, resize, mark: id => { MARK = id; if (id) { const lv = LEVELS.indexOf(BYID[id].f); if (lv > CUT) { CUT = LEVELS.length - 1; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; } } paint(); } };
  $('l3').remove(); paint();
 })().catch(err => { $('l3').textContent = 'Thiết bị không hỗ trợ 3D – xem Bảng tầng.'; console.error(err); });
