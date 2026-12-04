@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:25 04/12/2026",
+"updated": "10:50 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -50,6 +50,30 @@
 "src": "Phúc Lộc",
 "gia": 30330657467,
 "tcbg": "Thô"
+}
+]
+},
+"AD12-36": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "BTĐL",
+"dt": "182.56",
+"dtxd": "325.4",
+"tcbg": "Thô",
+"huong": "TN - TB",
+"gia": 30995331767,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 30995331767,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 30995331767,
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -1955,6 +1979,29 @@
 },
 "quy": "Độc quyền Tân Hương Phát"
 },
+"KĐ8-158": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.60",
+"tcbg": "Hoàn thiện",
+"gia": 18645790247,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 18645790247,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "VHS",
+"gia": 18645790247,
+"tcbg": "Bàn giao hoàn thiện"
+}
+]
+},
 "KĐ8-160": {
 "src": [
 "VHS"
@@ -2390,6 +2437,52 @@
 "vay": 34286000000
 }
 },
+"NT1-58": {
+"src": [
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "142.8",
+"dtxd": "322.6",
+"tcbg": "Thô",
+"gia": 32608730491
+},
+"NT1-62": {
+"src": [
+"5S",
+"VHS",
+"Đất Việt"
+],
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 33030985136,
+"bg": {
+"tttd": 32866000000,
+"tts": 29935000000,
+"vay": 32866000000
+},
+"quy": "Độc quyền 5S",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 33030985136,
+"tcbg": "Thô"
+},
+{
+"src": "5S",
+"gia": 33030985136,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 33030985136,
+"tcbg": "Bàn giao thô"
+}
+]
+},
 "NT1-66": {
 "src": [
 "MD Land",
@@ -2685,6 +2778,16 @@
 "tts": 31996597390,
 "vay": 33650915064
 }
+},
+"NT1-88": {
+"src": [
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô không thang",
+"gia": 33115457298
 },
 "NT1-99": {
 "src": [
@@ -3738,6 +3841,30 @@
 "vay": 40415000000
 }
 },
+"PB-122": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "155.0",
+"dtxd": "466.1",
+"tcbg": "Thô",
+"huong": "Tây Nam",
+"gia": 39455335916,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 39455335916,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 39455335916,
+"tcbg": "Bàn giao thô"
+}
+]
+},
 "PB-14": {
 "src": [
 "Mayhomes",
@@ -3869,6 +3996,30 @@
 "tts": 19939000000,
 "vay": 23439000000
 }
+},
+"PB-80": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "155.0",
+"dtxd": "466.1",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 39455335916,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 39455335916,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 39455335916,
+"tcbg": "Bàn giao thô"
+}
+]
 },
 "PB-82": {
 "src": [
@@ -4682,6 +4833,30 @@
 "src": "Đất Việt",
 "gia": 21624097678,
 "tcbg": "Thô"
+}
+]
+},
+"SH14-01": {
+"src": [
+"Novasky",
+"Đất Việt"
+],
+"loai": "Liền kề",
+"dt": "132.0",
+"dtxd": "486.5",
+"tcbg": "Thô có thang",
+"huong": "ĐN-TN",
+"gia": 26203960266,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 26203960266,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Novasky",
+"gia": 26204000000,
+"tcbg": "Thô có thang"
 }
 ]
 },
@@ -6090,6 +6265,30 @@
 }
 ]
 },
+"VX1-09": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 22823890762,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 22823890762,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 22823890762,
+"tcbg": "Bàn giao thô"
+}
+]
+},
 "VX1-11": {
 "src": [
 "MD Land",
@@ -6467,6 +6666,54 @@
 }
 ]
 },
+"VX1-65": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 22253977123,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 22253977123,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 22253977123,
+"tcbg": "Bàn giao thô"
+}
+]
+},
+"VX1-67": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 22253977123,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 22253977123,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 22253977123,
+"tcbg": "Bàn giao thô"
+}
+]
+},
 "VX1-81": {
 "src": [
 "Mayhomes"
@@ -6654,6 +6901,35 @@
 "tts": 21197000000,
 "vay": 21555000000
 }
+},
+"VX2-26": {
+"src": [
+"MD Land",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"huong": "ĐN",
+"gia": 23962996815,
+"bg": {
+"tts": 21195000000,
+"vay": 22308000000
+},
+"quy": "Độc quyền MD Land",
+"offers": [
+{
+"src": "MD Land",
+"gia": 23962996815,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 23962996815,
+"tcbg": "Thô"
+}
+]
 },
 "VX2-32": {
 "src": [
@@ -7049,6 +7325,21 @@
 }
 ]
 },
+"VX2-78": {
+"src": [
+"Đất Việt"
+],
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23962996815,
+"bg": {
+"tttd": 21555000000,
+"tts": 19926000000,
+"vay": 22416000000
+}
+},
 "VX3-100": {
 "src": [
 "Phúc Lộc",
@@ -7184,6 +7475,30 @@
 "src": "Đất Việt",
 "gia": 23777347927,
 "tcbg": "Thô"
+}
+]
+},
+"VX3-32": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"huong": "Đông Nam",
+"gia": 23777347927,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 23777347927,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 23777347927,
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -7440,6 +7755,30 @@
 "src": "Đất Việt",
 "gia": 56532207133,
 "tcbg": "Thô"
+}
+]
+},
+"VX3-68": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"huong": "Đông Nam",
+"gia": 24055821262,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 24055821262,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 24055821262,
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -7896,6 +8235,30 @@
 "tts": 18199000000,
 "vay": 20375000000
 }
+},
+"VX4-53": {
+"src": [
+"VHS",
+"Đất Việt"
+],
+"loai": "BTSL",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 19411228130,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 19411228130,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 19411228130,
+"tcbg": "Bàn giao thô"
+}
+]
 },
 "VX4-56": {
 "src": [
@@ -8792,6 +9155,26 @@
 "tcbg": "Thô"
 }
 ]
+},
+"VX8-13": {
+"src": [
+"Đất Việt"
+],
+"loai": "BTĐL",
+"dt": "240.0",
+"dtxd": "399.5",
+"tcbg": "Thô",
+"gia": 56166034120
+},
+"VX8-16": {
+"src": [
+"Đất Việt"
+],
+"loai": "BTĐL",
+"dt": "240.0",
+"dtxd": "399.5",
+"tcbg": "Thô",
+"gia": 56351267745
 },
 "ĐD-01": {
 "src": [
@@ -9819,6 +10202,16 @@
 }
 ]
 },
+"ĐLBM-220": {
+"src": [
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "454.5",
+"tcbg": "Thô",
+"gia": 28842547971
+},
 "ĐLBM-223": {
 "src": [
 "Tân Thời Đại",
@@ -10789,6 +11182,16 @@
 "huong": "ĐB",
 "gia": 54500000000
 },
+"ĐLSH-47": {
+"src": [
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "180.0",
+"dtxd": "487.7",
+"tcbg": "Thô",
+"gia": 34046936225
+},
 "ĐLSH-51": {
 "src": [
 "SSM",
@@ -11032,37 +11435,6 @@
 }
 },
 "check": {
-"AD12-36": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "BTĐL",
-"dt": "182.56",
-"dtxd": "325.4",
-"tcbg": "Thô",
-"huong": "TN - TB",
-"gia": 30995331767,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 30995331767,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 30995331767,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 30995331767,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
 "AD6-46": {
 "src": [
 "Newstarland",
@@ -12445,36 +12817,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"KĐ8-158": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "316.60",
-"tcbg": "Hoàn thiện",
-"gia": 18645790247,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 18645790247,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Bighomes",
-"gia": 18645790247,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "VHS",
-"gia": 18645790247,
-"tcbg": "Bàn giao hoàn thiện"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
 "NT1-54": {
 "src": [
 "Bighomes",
@@ -12510,97 +12852,6 @@
 "loai": "Biệt thự song lập",
 "dtxd": "322.6",
 "gia": 33500000000,
-"why": "bảng hàng ghi Check admin"
-},
-"NT1-58": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "142.8",
-"dtxd": "322.6",
-"tcbg": "Thô",
-"gia": 32608730491,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 32608730491,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 32608730491,
-"tcbg": "Thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"NT1-62": {
-"src": [
-"5S",
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 33030985136,
-"bg": {
-"tttd": 32866000000,
-"tts": 29935000000,
-"vay": 32866000000
-},
-"quy": "Độc quyền 5S",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 33030985136,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 33030985136,
-"tcbg": "Thô"
-},
-{
-"src": "5S",
-"gia": 33030985136,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 33030985136,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"NT1-88": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Thô không thang",
-"gia": 33115457298,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 33115457298,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Bighomes",
-"gia": 33115457298,
-"tcbg": "Thô không thang"
-}
-],
 "why": "bảng hàng ghi Check admin"
 },
 "NT2-80": {
@@ -12658,37 +12909,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"PB-122": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "155.0",
-"dtxd": "466.1",
-"tcbg": "Thô",
-"huong": "Tây Nam",
-"gia": 39455335916,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 39455335916,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 39455335916,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 39455335916,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
 "PB-42": {
 "src": [
 "Newstarland",
@@ -12715,37 +12935,6 @@
 }
 ],
 "why": "quỹ độc quyền chưa bôi nhưng Bighomes bôi đỏ"
-},
-"PB-80": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "155.0",
-"dtxd": "466.1",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 39455335916,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 39455335916,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 39455335916,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 39455335916,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
 },
 "SB-145": {
 "src": [
@@ -13084,37 +13273,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"SH14-01": {
-"src": [
-"Bighomes",
-"Novasky",
-"Đất Việt"
-],
-"loai": "Liền kề",
-"dt": "132.0",
-"dtxd": "486.5",
-"tcbg": "Thô có thang",
-"huong": "ĐN-TN",
-"gia": 26203960266,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 26203960266,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Bighomes",
-"gia": 26203960266,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Novasky",
-"gia": 26204000000,
-"tcbg": "Thô có thang"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
 "VTĐ-11": {
 "src": [
 "MD Land",
@@ -13187,135 +13345,6 @@
 "src": "Đất Việt",
 "gia": 18247506429,
 "tcbg": "Thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"VX1-09": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "126.0",
-"dtxd": "249.4",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 22823890762,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 22823890762,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 22823890762,
-"tcbg": "BTSL"
-},
-{
-"src": "VHS",
-"gia": 22823890762,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"VX1-65": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "126.0",
-"dtxd": "249.4",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 22253977123,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 22253977123,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 22253977123,
-"tcbg": "BTSL"
-},
-{
-"src": "VHS",
-"gia": 22253977123,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"VX1-67": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "126.0",
-"dtxd": "249.4",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 22253977123,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 22253977123,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 22253977123,
-"tcbg": "BTSL"
-},
-{
-"src": "VHS",
-"gia": 22253977123,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"VX2-26": {
-"src": [
-"Bighomes",
-"MD Land",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "144",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "ĐN",
-"gia": 23962996815,
-"bg": {
-"tts": 21195000000,
-"vay": 22308000000
-},
-"quy": "Độc quyền MD Land",
-"offers": [
-{
-"src": "MD Land",
-"gia": 23962996815,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 23962996815,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 23962996815,
-"tcbg": "BTSL"
 }
 ],
 "why": "bảng hàng ghi Check admin"
@@ -13517,35 +13546,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"VX2-78": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23962996815,
-"bg": {
-"tttd": 21555000000,
-"tts": 19926000000,
-"vay": 22416000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23962996815,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 23962996815,
-"tcbg": "BTSL"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
 "VX2-89": {
 "src": [
 "Tân Hương Phát",
@@ -13562,68 +13562,6 @@
 },
 "quy": "Độc quyền Tân Hương Phát",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
-"VX3-32": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 23777347927,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23777347927,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 23777347927,
-"tcbg": "BTSL"
-},
-{
-"src": "VHS",
-"gia": 23777347927,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"VX3-68": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 24055821262,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 24055821262,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 24055821262,
-"tcbg": "BTSL"
-},
-{
-"src": "VHS",
-"gia": 24055821262,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
 },
 "VX3-97": {
 "src": [
@@ -13692,37 +13630,6 @@
 "quy": "Độc quyền MD Land",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
-"VX4-53": {
-"src": [
-"Bighomes",
-"VHS",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "126.0",
-"dtxd": "249.4",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 19411228130,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 19411228130,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 19411228130,
-"tcbg": "BTSL"
-},
-{
-"src": "VHS",
-"gia": 19411228130,
-"tcbg": "Bàn giao thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
 "VX5-56": {
 "src": [
 "SSM",
@@ -13752,54 +13659,6 @@
 }
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
-"VX8-13": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "BTĐL",
-"dt": "240.0",
-"dtxd": "399.5",
-"tcbg": "Thô",
-"gia": 56166034120,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 56166034120,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 56166034120,
-"tcbg": "BTĐL"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"VX8-16": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "BTĐL",
-"dt": "240.0",
-"dtxd": "399.5",
-"tcbg": "Thô",
-"gia": 56351267745,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 56351267745,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 56351267745,
-"tcbg": "BTĐL"
-}
-],
-"why": "bảng hàng ghi Check admin"
 },
 "ĐLBM-101": {
 "src": [
@@ -13863,30 +13722,6 @@
 }
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
-"ĐLBM-220": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "120.0",
-"dtxd": "454.5",
-"tcbg": "Thô",
-"gia": 28842547971,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 28842547971,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 28842547971,
-"tcbg": "Thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
 },
 "ĐLSH-109": {
 "src": [
@@ -14825,30 +14660,6 @@
 {
 "src": "Tân Hương Phát",
 "gia": 22517259234,
-"tcbg": "Thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLSH-47": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "180.0",
-"dtxd": "487.7",
-"tcbg": "Thô",
-"gia": 34046936225,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 34046936225,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 34046936225,
 "tcbg": "Thô"
 }
 ],
