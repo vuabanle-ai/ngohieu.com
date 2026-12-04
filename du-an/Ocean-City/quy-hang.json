@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:16 04/12/2026",
+"updated": "11:40 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -13338,6 +13338,41 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"SH11-02": {
+"src": [
+"Newstarland",
+"Novasky",
+"Đất Việt"
+],
+"loai": "Thô có thang",
+"dt": "Liền kề",
+"dtxd": "132.0",
+"tcbg": "486.5",
+"huong": "TB-TN",
+"gia": 24526529476,
+"bg": {
+"tts": 20322000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Newstarland",
+"gia": 24526529476,
+"tcbg": "486.5"
+},
+{
+"src": "Novasky",
+"gia": 24527000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Đất Việt",
+"gia": 24530000000,
+"tcbg": "Thô có thang"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes bôi đỏ"
+},
 "SH24-34": {
 "src": [
 "Bighomes"
@@ -17605,13 +17640,6 @@
 "dtxd": "275.8",
 "tcbg": "Thô có thang",
 "gia": 14236237468
-},
-"SH11-02": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
-"loai": "Liền kề",
-"dtxd": "486.5",
-"gia": 24526529476
 },
 "SH11-03": {
 "since": "26/11/2026",
