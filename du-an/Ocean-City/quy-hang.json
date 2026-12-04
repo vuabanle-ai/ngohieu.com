@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:50 04/12/2026",
+"updated": "10:55 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -219,7 +219,6 @@
 "loai": "Shophouse",
 "dt": "140.0",
 "dtxd": "378.0",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 20047809617,
 "bg": {
@@ -293,7 +292,6 @@
 "loai": "Biệt thự đơn lập",
 "dt": "183.0",
 "dtxd": "325.0",
-"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 30776260110,
 "bg": {
@@ -2049,7 +2047,6 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
-"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39595679766,
 "bg": {
@@ -2065,7 +2062,6 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
-"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39018577717,
 "bg": {
@@ -2428,7 +2424,6 @@
 "loai": "Biệt thự song lập",
 "dt": "142.0",
 "dtxd": "319.0",
-"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 33388878752,
 "bg": {
@@ -3988,7 +3983,6 @@
 "loai": "Shophouse",
 "dt": "100.0",
 "dtxd": "378.2",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 23959851882,
 "bg": {
@@ -5579,7 +5573,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5595,7 +5588,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5939,7 +5931,6 @@
 "loai": "Biệt thự Shop",
 "dt": "187.0",
 "dtxd": "325.0",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 30398895635,
 "bg": {
@@ -5955,7 +5946,6 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.2",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26205995547,
 "bg": {
@@ -5971,7 +5961,6 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.2",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26205995547,
 "bg": {
@@ -6004,7 +5993,7 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.0",
-"tcbg": "THÔ",
+"tcbg": "Bàn giao thô",
 "huong": "Tây Bắc",
 "gia": 25892724780,
 "bg": {
@@ -6031,7 +6020,6 @@
 "loai": "Biệt thự Shop",
 "dt": "162.0",
 "dtxd": "324.0",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26574368763,
 "bg": {
@@ -8067,19 +8055,6 @@
 "vay": 22141205703
 }
 },
-"VX3-98": {
-"src": [
-"Đất Việt"
-],
-"loai": "BT SL",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23777347927,
-"bg": {
-"vay": 22141000000
-}
-},
 "VX4-100": {
 "src": [
 "Bighomes"
@@ -9524,7 +9499,6 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 25299261898,
 "bg": {
@@ -9608,7 +9582,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.0",
-"tcbg": "THÔ-KPTM",
 "huong": "Đông Bắc",
 "gia": 26784613250,
 "bg": {
@@ -9623,7 +9596,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "403.0",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 23405995600,
 "bg": {
@@ -13349,6 +13321,39 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"VTĐ-47": {
+"src": [
+"Bighomes"
+],
+"loai": "Thô",
+"dt": "75.0",
+"dtxd": "279.6",
+"tcbg": "Liền kề",
+"gia": 18156258256,
+"why": "bảng hàng ghi Check admin"
+},
+"VTĐ-57": {
+"src": [
+"Bighomes"
+],
+"loai": "Thô",
+"dt": "75.0",
+"dtxd": "277.8",
+"tcbg": "Liền kề",
+"gia": 18230877802,
+"why": "bảng hàng ghi Check admin"
+},
+"VTĐ8-31": {
+"src": [
+"Bighomes"
+],
+"loai": "Thô",
+"dt": "128.0",
+"dtxd": "379.4",
+"tcbg": "Shophouse",
+"gia": 30729557075,
+"why": "bảng hàng ghi Check admin"
+},
 "VX2-34": {
 "src": [
 "Newstarland",
@@ -13598,6 +13603,33 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL bôi đỏ"
 },
+"VX3-98": {
+"src": [
+"Bighomes",
+"Đất Việt"
+],
+"loai": "BT SL",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23777347927,
+"bg": {
+"vay": 22141000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 23777347927,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 23777347927,
+"tcbg": "BTSL"
+}
+],
+"why": "bảng hàng ghi Check admin"
+},
 "VX4-104": {
 "src": [
 "Tân Hương Phát"
@@ -13629,6 +13661,17 @@
 },
 "quy": "Độc quyền MD Land",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
+"VX5-10": {
+"src": [
+"Bighomes"
+],
+"loai": "Thô",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "BTSL",
+"gia": 23408777979,
+"why": "bảng hàng ghi Check admin"
 },
 "VX5-56": {
 "src": [
