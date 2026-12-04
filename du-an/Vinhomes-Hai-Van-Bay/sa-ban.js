@@ -256,7 +256,16 @@ flatText(CD.day, 256, 80, it => 1.6 * it[0].length + 3.5, 3.2, (g, [n], x0, y0) 
 let cdOn = true;
 { const b = document.createElement('button'); b.textContent = 'Ẩn cao độ & dãy'; b.style.cssText = 'margin-top:8px;border:1px solid #d0021b;color:#d0021b;background:#fff;border-radius:8px;padding:5px 10px;font:600 13px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer';
   b.onclick = () => { cdOn = !cdOn; b.textContent = cdOn ? 'Ẩn cao độ & dãy' : 'Hiện cao độ & dãy' }; $('legend').appendChild(b) }
-function nearCD(L) { let b = null, bd = 45; for (const [v, x, y] of CD.cd) { const d = Math.hypot(X(x) - L.cx, Z(y) - L.cz); if (d < bd) { bd = d; b = v } } return b }
+// cao độ từng căn: nội suy từ các mốc cao độ CĐT gần nhất (trọng số nghịch đảo khoảng cách, tối đa 3 mốc trong 90 m)
+function caoDo(L) {
+  if (L.cd !== undefined) return L.cd;
+  const near = CD.cd.map(([v, x, y]) => [v, Math.hypot(X(x) - L.cx, Z(y) - L.cz)]).filter(a => a[1] < 90).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  if (!near.length) return L.cd = null;
+  if (near[0][1] < 3) return L.cd = near[0][0];
+  let sw = 0, sv = 0; for (const [v, d] of near) { const w = 1 / (d * d); sw += w; sv += v * w }
+  return L.cd = sv / sw;
+}
+const fmtCD = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m';
 const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138], ['Pearl Park', 642, 980], ['Emerald Boulevard', 1392, 937], ['Vinpearl Legend Lux Làng Vân', 1658, 875], ['Hệ thống trường học', 1755, 790], ['Sunlight Park', 1850, 600]];
 // toạ độ tiện ích theo ảnh nền 2048px -> mét
 const k2m = W / 2048;
@@ -338,7 +347,7 @@ function select(L, fly) {
   if (q?.mat_tien) rows.push(['Mặt tiền', q.mat_tien + ' m']);
   if (q?.tcbg) rows.push(['Tiêu chuẩn bàn giao', q.tcbg]);
   if (q?.huong) rows.push(['Hướng', q.huong]);
-  { const cd = nearCD(L); if (cd != null) rows.push(['Cao độ khu vực', cd.toFixed(2).replace('.', ',') + ' m (so mặt nước biển)']) }
+  { const cd = caoDo(L); if (cd != null) rows.push(['Cao độ nền (ước tính)', fmtCD(cd) + ' so mặt nước biển']) }
   let html = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   const bg = q?.bg || {}, d = n => n ? VN(n) : '–';
   if (q?.gia || Object.keys(bg).length) {
@@ -426,7 +435,7 @@ canvas.addEventListener('pointermove', e => {
   if (old !== L) { if (old) paint(old); if (L) paint(L); colors.needsUpdate = true }
   if (!L) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return }
   canvas.style.cursor = 'pointer'; const q = AVL[L.code] || SOLD[L.code] || CHK[L.code];
-  tip.innerHTML = `<b>${L.code}</b>${AVL[L.code] ? '<i>Còn hàng</i>' : SOLD[L.code] ? '<i class="sold">Đã bán</i>' : CHK[L.code] ? '<i class="chk">Check hàng</i>' : ''}<span class="s">${TYPE[L.t].name}${AVL[L.code] && tttd(q) ? ' · TTTĐ ' + ty(tttd(q)) : ''}</span>`;
+  tip.innerHTML = `<b>${L.code}</b>${AVL[L.code] ? '<i>Còn hàng</i>' : SOLD[L.code] ? '<i class="sold">Đã bán</i>' : CHK[L.code] ? '<i class="chk">Check hàng</i>' : ''}<span class="s">${TYPE[L.t].name}${AVL[L.code] && tttd(q) ? ' · TTTĐ ' + ty(tttd(q)) : ''}${caoDo(L) != null ? ' · cao độ ≈ ' + fmtCD(caoDo(L)) : ''}</span>`;
   tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
 canvas.addEventListener('pointerleave', () => tip.style.display = 'none');
@@ -485,7 +494,7 @@ renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
   controls.update(); updateNet(t);
-  { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > 1.2; cdMeshes.forEach(m => m.visible = on) } renderer.render(scene, camera); placeLabels();
+  { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > .7; cdMeshes.forEach(m => m.visible = on) } renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
