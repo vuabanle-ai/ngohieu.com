@@ -1,5 +1,5 @@
 {
- "updated": "12:41 04/12/2026",
+ "updated": "12:51 04/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -43,8 +43,7 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
-   "VHS"
+   "THP"
   ],
   "HK-47": [
    "DVQC",
@@ -785,6 +784,17 @@
     "THP",
     "VHS",
     "VIC"
+   ]
+  },
+  "HK-45": {
+   "dq": [
+    "MD",
+    "NSL",
+    "RM",
+    "SSM"
+   ],
+   "boi_do": [
+    "VHS"
    ]
   },
   "HK-55": {
