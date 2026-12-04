@@ -577,10 +577,9 @@ for (const [t, a, b, h] of [['Hồ Hoa Tiên', [512, 727], [635, 727], 15]]) gro
 
 // ---------- thiên nga bơi trên hồ Hoa Tiên: 8 trắng + 2 đen ----------
 const swans = [];
-{ const LAKE = [[583.7, 669.9], [575.4, 677.3], [568, 678.2], [563.3, 683.8], [543, 694], [538.3, 701.4], [533.7, 702.3], [532.8, 717.1], [522.6, 734.7], [511.4, 736.6], [497.6, 733.8], [483.7, 744], [495.7, 744], [503.1, 753.3], [503.1, 763.5], [540.2, 751.4], [568.9, 751.4], [582.8, 756.1], [590.2, 746.8], [599.5, 745.9], [597.6, 734.7], [591.1, 726.4], [583.7, 705.1]].map(PX);
-  const [ix, iz] = PX([565, 708]), IR = 14, [lcx, lcz] = PX([556, 728]);
-  const inLake = (x, z) => { if (Math.hypot(x - ix, z - iz) < IR) return false; let c = false;
-    for (let i = 0, j = LAKE.length - 1; i < LAKE.length; j = i++) { const [xi, zi] = LAKE[i], [xj, zj] = LAKE[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c } return c };
+{ const LAKE = [[[585.4,651.6],[582.1,652.1],[578.4,656.7],[579.8,658.6],[578.4,665.5],[563.6,672.4],[556.7,679.9],[553.0,680.3],[536.3,689.6],[534.4,692.4],[529.8,693.3],[528.0,709.0],[521.9,716.9],[522.9,726.6],[520.1,729.4],[512.2,730.8],[507.6,728.5],[492.8,727.6],[487.2,734.5],[475.2,743.3],[468.2,753.5],[463.6,754.0],[462.2,758.6],[454.3,764.1],[453.9,766.5],[442.7,775.7],[421.0,798.9],[403.4,809.5],[403.4,812.8],[412.6,811.8],[415.0,814.2],[415.0,820.2],[417.3,824.3],[422.8,829.0],[426.1,835.5],[434.4,835.9],[438.6,841.0],[438.1,848.9],[432.6,852.6],[426.5,852.6],[422.4,865.6],[417.7,869.7],[421.4,873.4],[421.0,882.7],[417.3,885.9],[411.2,886.4],[414.5,895.2],[418.2,899.4],[423.8,899.8],[439.5,894.3],[436.7,888.3],[436.7,877.6],[433.5,875.3],[433.5,868.8],[438.1,864.6],[441.8,854.0],[443.2,820.6],[447.8,806.3],[459.9,792.9],[482.1,780.8],[485.8,775.7],[490.4,775.7],[523.3,761.4],[559.0,757.7],[578.4,759.5],[581.7,762.8],[590.0,764.6],[589.1,756.3],[593.7,751.6],[601.6,751.6],[605.8,755.3],[606.7,760.9],[608.1,760.9],[609.0,750.7],[612.7,747.9],[613.2,745.2],[605.8,737.7],[605.8,731.7],[603.0,729.4],[602.5,724.3],[597.0,719.2],[591.9,710.0],[590.5,691.0],[592.8,672.4]],[[493.2,749.3],[497.4,754.4],[497.4,761.4],[493.7,765.5],[482.1,769.2],[472.8,761.4],[473.8,754.0],[480.7,754.0],[484.0,749.3]],[[558.5,701.2],[567.3,700.7],[571.9,703.9],[572.4,713.7],[570.1,716.0],[560.8,716.9],[556.2,713.7],[555.3,704.9]]].map(r => r.map(PX));   // mặt nước xanh của hồ (kể cả nhánh dài phía Gallery), có lỗ là đảo
+  let bx0 = 1e9, bx1 = -1e9, bz0 = 1e9, bz1 = -1e9; for (const [x, z] of LAKE[0]) { bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); bz0 = Math.min(bz0, z); bz1 = Math.max(bz1, z) }
+  const inLake = (x, z) => { let c = false; for (const R of LAKE) for (let i = 0, j = R.length - 1; i < R.length; j = i++) { const [xi, zi] = R[i], [xj, zj] = R[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c } return c };
   const mk = black => {
     const g = new THREE.Group(), M = c => new THREE.MeshLambertMaterial({ color: c }), body = M(black ? 0x17181b : 0xfbfaf6), beakC = M(black ? 0xc81e2a : 0xf08a24), dark = M(0x111111);
     const b = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), body); b.scale.set(2.1, .85, 1.05); b.position.y = .55; g.add(b);
@@ -594,7 +593,7 @@ const swans = [];
     rip.rotation.x = -Math.PI / 2; rip.scale.set(1.25, .8, 1); rip.position.y = .05; g.add(rip);
     g.scale.setScalar(1.15); return g };
   for (let i = 0; i < 10; i++) {
-    let x, z, n = 0; do { x = lcx + (Math.random() - .5) * 110; z = lcz + (Math.random() - .5) * 90 } while (!inLake(x, z) && ++n < 500);
+    let x, z, n = 0; do { x = bx0 + Math.random() * (bx1 - bx0); z = bz0 + Math.random() * (bz1 - bz0) } while (!inLake(x, z) && ++n < 2000);
     const m = mk(i >= 8); m.position.set(x, .3, z); scene.add(m);
     swans.push({ m, x, z, h: Math.random() * 6.28, v: 1.6 + Math.random() * 1.2, w: 0, ph: Math.random() * 6.28 });
   }
@@ -602,8 +601,8 @@ const swans = [];
   window.__swim = () => { const now = performance.now(), dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now;
     for (const S of swans) {
       S.w += (Math.random() - .5) * 1.6 * dt; S.w *= .985; let turn = S.w;
-      const ax = S.x + Math.cos(S.h) * 9, az = S.z + Math.sin(S.h) * 9;
-      if (!inLake(ax, az)) { const want = Math.atan2(lcz - S.z, lcx - S.x); let d = want - S.h; d = Math.atan2(Math.sin(d), Math.cos(d)); turn += Math.sign(d) * 1.4 }
+      const ahead = a => inLake(S.x + Math.cos(S.h + a) * 7, S.z + Math.sin(S.h + a) * 7);
+      if (!ahead(0)) { S.side = S.side || (ahead(.6) ? 1 : ahead(-.6) ? -1 : (Math.random() < .5 ? 1 : -1)); turn += S.side * 1.6 } else S.side = 0;
       for (const O of swans) if (O !== S) { const dx = S.x - O.x, dz = S.z - O.z, dd = Math.hypot(dx, dz); if (dd < 7) { let d = Math.atan2(dz, dx) - S.h; d = Math.atan2(Math.sin(d), Math.cos(d)); turn += Math.sign(d) * .6 } }
       S.h += turn * dt; const nx = S.x + Math.cos(S.h) * S.v * dt, nz = S.z + Math.sin(S.h) * S.v * dt;
       if (inLake(nx, nz)) { S.x = nx; S.z = nz } else S.h += 2.2 * dt;
