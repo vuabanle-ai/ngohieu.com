@@ -76,7 +76,7 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.15));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 500); scene.add(sun);
 
 // nền: mặt bằng 3D tiện ích của CĐT (đã căn khớp từng căn với TMB v3), mờ dần ở mép để hoà vào ảnh vệ tinh xung quanh
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=3`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=3`, 0, 1]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=4`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=4`, 0, 1]];
 let nTex = 0; const TEXS = [];
 const MASK = new THREE.TextureLoader().load('mask-gallery.png?v=1');
 for (const [f, u0, uw] of parts) {
