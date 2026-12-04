@@ -1,5 +1,5 @@
 {
- "updated": "14:11 04/12/2026",
+ "updated": "14:51 04/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -65,26 +65,18 @@
    "VIC"
   ],
   "HK-57": [
-   "DVQC",
    "MD",
    "MH",
-   "MVQC",
-   "NSL",
    "NSLQC",
    "RM",
-   "SSM",
    "THP",
    "VHS"
   ],
   "HK-59": [
-   "DVQC",
    "MD",
    "MH",
-   "MVQC",
-   "NSL",
    "NSLQC",
    "RM",
-   "SSM",
    "THP",
    "VHS"
   ],
@@ -799,6 +791,28 @@
     "MD",
     "THP",
     "VHS"
+   ]
+  },
+  "HK-57": {
+   "dq": [
+    "MD",
+    "RM"
+   ],
+   "boi_do": [
+    "DVQC",
+    "MVQC",
+    "NSL"
+   ]
+  },
+  "HK-59": {
+   "dq": [
+    "MD",
+    "RM"
+   ],
+   "boi_do": [
+    "DVQC",
+    "MVQC",
+    "NSL"
    ]
   },
   "HK-73": {
