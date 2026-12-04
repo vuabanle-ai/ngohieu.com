@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "18:31 04/12/2026",
+"updated": "18:35 04/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -481,6 +481,7 @@
 "loai": "Liền kề",
 "dt": "120.4",
 "dtxd": "409.2",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 23745677013
 },
 "SX10-03": {
@@ -505,6 +506,7 @@
 "loai": "Liền kề",
 "dt": "80.0",
 "dtxd": "279.4",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 14628166383
 },
 "SX10-07": {
@@ -668,6 +670,7 @@
 "loai": "Liền kề",
 "dt": "80.0",
 "dtxd": "261.5",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 14349832792
 },
 "SX2-07": {
@@ -2449,6 +2452,7 @@
 "loai": "Liền kề",
 "dt": "90.0",
 "dtxd": "308.9",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 16481872608
 },
 "SX31-10": {
@@ -4260,12 +4264,13 @@
 "loai": "Liền kề",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Thô có thang",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 17431123166,
 "offers": [
 {
 "src": "VHS",
-"gia": 17431123166
+"gia": 17431123166,
+"tcbg": "Bàn giao thô - có thang"
 },
 {
 "src": "Việt Á Land",
@@ -4537,6 +4542,7 @@
 "loai": "Liền kề",
 "dt": "120.0",
 "dtxd": "264.8",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 23507253379
 },
 "SX9-02": {
@@ -4570,12 +4576,13 @@
 "loai": "Liền kề",
 "dt": "80.0",
 "dtxd": "279.4",
-"tcbg": "Thô có thang",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 14628166383,
 "offers": [
 {
 "src": "VHS",
-"gia": 14628166383
+"gia": 14628166383,
+"tcbg": "Bàn giao thô - có thang"
 },
 {
 "src": "Việt Á Land",
@@ -5056,7 +5063,7 @@
 "loai": "Liền kề",
 "dt": "150.0",
 "dtxd": "321.5",
-"tcbg": "14/09/2026",
+"tcbg": "Hoàn thiện tầng 1",
 "gia": 32107479866
 },
 "TL-1045": {
@@ -5841,7 +5848,7 @@
 "loai": "Liền kề",
 "dt": "150.0",
 "dtxd": "349.3",
-"tcbg": "14/09/2026",
+"tcbg": "Hoàn thiện tầng 1",
 "gia": 32612994621
 },
 "TL-1202": {
@@ -6901,7 +6908,7 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "244.7",
-"tcbg": "Thô (không thang)",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 15330233774
 },
 "TL-871": {
@@ -10065,7 +10072,7 @@
 "loai": "Liền kề",
 "dt": "100.1",
 "dtxd": "333.4",
-"tcbg": "14/09/2026",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 19806484327
 },
 "VT-106": {
@@ -10092,7 +10099,7 @@
 "loai": "Liền kề",
 "dt": "150.7",
 "dtxd": "327.9",
-"tcbg": "14/09/2026",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 26039832637
 },
 "VT-11": {
@@ -10185,7 +10192,7 @@
 "loai": "Liền kề",
 "dt": "100.0",
 "dtxd": "325.3",
-"tcbg": "14/09/2026",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 17075370713
 },
 "VT-120": {
@@ -15455,7 +15462,7 @@
 "loai": "Liền kề",
 "dt": "112.6",
 "dtxd": "245.4",
-"tcbg": "Thô (không thang)",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 17057514264
 },
 "VT47-24": {
@@ -15661,7 +15668,7 @@
 "loai": "Liền kề",
 "dt": "128.5",
 "dtxd": "283.8",
-"tcbg": "Thô (không thang)",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 17373204186
 },
 "VT47-42": {
@@ -16534,7 +16541,7 @@
 "loai": "Biệt thự Song lập",
 "dt": "270.0",
 "dtxd": "450.2",
-"tcbg": "Thô (không thang)",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 36293888677
 },
 "VT47A-41": {
@@ -16855,7 +16862,7 @@
 "loai": "Biệt thự Song lập",
 "dt": "270.1",
 "dtxd": "450.0",
-"tcbg": "Thô (không thang)",
+"tcbg": "Bàn giao thô - không thang",
 "gia": 35556428200
 },
 "VT48-15": {
@@ -17647,6 +17654,7 @@
 "loai": "Biệt thự Song lập",
 "dt": "270.0",
 "dtxd": "450.0",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 33137869764
 },
 "VT56-30": {
@@ -17703,6 +17711,7 @@
 "loai": "Biệt thự Song lập",
 "dt": "282.4",
 "dtxd": "442.1",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 34388026013
 },
 "VT56-35": {
@@ -17807,6 +17816,7 @@
 "loai": "Biệt thự Song lập",
 "dt": "234.0",
 "dtxd": "385.0",
+"tcbg": "Bàn giao thô - có thang",
 "gia": 27622809258
 },
 "VT57-05": {
