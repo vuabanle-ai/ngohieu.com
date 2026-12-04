@@ -107,20 +107,6 @@
 },
 "quy": "Độc quyền QL"
 },
-"AD.SP-29": {
-"src": [
-"Mayhomes"
-],
-"dt": "114.0",
-"dtxd": "66.0",
-"tcbg": "HT tầng 1",
-"gia": 23274638450,
-"bg": {
-"tts": 22854784281,
-"vay": 24087811273
-},
-"quy": "Độc quyền Mayhomes"
-},
 "CT1A.SP-10": {
 "src": [
 "HP Land"
@@ -136,21 +122,6 @@
 "tts": 19037935273,
 "vay": 21291428534
 }
-},
-"CT1A.SP-19": {
-"src": [
-"Mayhomes"
-],
-"dt": "135,4",
-"dtxd": "72.0",
-"tcbg": "HT tầng 1",
-"huong": "DN",
-"gia": 25866704521,
-"bg": {
-"tts": 25447830720,
-"vay": 26767558887
-},
-"quy": "Độc quyền Mayhomes"
 },
 "CT1B.SP-12": {
 "src": [
@@ -231,14 +202,6 @@
 "vay": 16587580428
 }
 },
-"HG-20": {
-"src": [
-"HD Homes"
-],
-"dtxd": "498,3",
-"tcbg": "Thô",
-"huong": "TB-ĐB"
-},
 "NN6.SP-03": {
 "src": [
 "HP Land"
@@ -254,34 +217,6 @@
 "tts": 17371918229,
 "vay": 19435296127
 }
-},
-"NN6.SP-18": {
-"src": [
-"Mayhomes"
-],
-"dt": "96.0",
-"dtxd": "66.0",
-"tcbg": "HT tầng 1",
-"gia": 19054672335,
-"bg": {
-"tts": 18710965084,
-"vay": 19720814665
-},
-"quy": "Độc quyền Mayhomes"
-},
-"NN6.SP-19": {
-"src": [
-"Mayhomes"
-],
-"dt": "96.0",
-"dtxd": "66.0",
-"tcbg": "HT tầng 1",
-"gia": 18716984808,
-"bg": {
-"tts": 18379370938,
-"vay": 19371361554
-},
-"quy": "Độc quyền Mayhomes"
 },
 "NN6.SP-20": {
 "src": [
@@ -361,14 +296,6 @@
 "vay": 23782521734
 }
 },
-"TN-32": {
-"src": [
-"HD Homes"
-],
-"dtxd": "614,1",
-"tcbg": "Thô",
-"huong": "TB-TN"
-},
 "TN1.SP-16": {
 "src": [
 "HP Land"
@@ -400,35 +327,6 @@
 "tts": 25146361775,
 "vay": 28124528616
 }
-},
-"TP1.1-12": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "107.9",
-"dtxd": "386.6",
-"gia": 40370879792,
-"bg": {
-"tttd": 39758000000,
-"tts": 35802000000,
-"vay": 39758000000
-},
-"quy": "Độc quyền Mai Việt"
-},
-"TP2.2.SP-02": {
-"src": [
-"Mayhomes"
-],
-"dt": "155.4",
-"dtxd": "90.0",
-"tcbg": "HT tầng 1",
-"gia": 28974515900,
-"bg": {
-"tts": 28451855592,
-"vay": 29987098650
-},
-"quy": "Độc quyền Mayhomes"
 },
 "TP2.2.SP-10": {
 "src": [
@@ -493,14 +391,6 @@
 },
 "quy": "Độc quyền QL"
 },
-"TP4-01": {
-"src": [
-"HD Homes"
-],
-"dtxd": "775,8",
-"tcbg": "Thô",
-"huong": "ĐB-ĐN"
-},
 "TP4.1.SP-08": {
 "src": [
 "HP Land"
@@ -533,24 +423,6 @@
 "vay": 20443021115
 }
 },
-"TP4.SP-04": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "371.0",
-"tcbg": "HT tầng 1",
-"gia": 28584361425,
-"quy": "Độc quyền Mai Việt"
-},
-"TP4.SP-06": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "371.0",
-"tcbg": "HT tầng 1",
-"gia": 28698727691,
-"quy": "Độc quyền Mai Việt"
-},
 "TP4.SP1-02": {
 "src": [
 "HP Land"
@@ -566,35 +438,6 @@
 "tts": 33186721486,
 "vay": 37130516826
 }
-},
-"TP4.SP1-18": {
-"src": [
-"Mayhomes"
-],
-"dt": "116.8",
-"dtxd": "66.0",
-"tcbg": "Thô hoàn thiện cơ bản tầng 1",
-"gia": 26451738644,
-"bg": {
-"tts": 26044222150,
-"vay": 27376218992
-},
-"quy": "Độc quyền Mayhomes"
-},
-"TV1.SP-05": {
-"src": [
-"Mayhomes"
-],
-"dt": "95.0",
-"dtxd": "75.0",
-"tcbg": "Thô hoàn thiện cơ bản tầng 1",
-"huong": "TB",
-"gia": 15830854767,
-"bg": {
-"tts": 15573801347,
-"vay": 16385982812
-},
-"quy": "Độc quyền Mayhomes"
 },
 "TV1.SP-07": {
 "src": [
@@ -716,15 +559,6 @@
 "vay": 16385314870
 }
 },
-"TV2B.SP-12": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "371.0",
-"tcbg": "HT tầng 1",
-"gia": 21308583296,
-"quy": "Độc quyền Mai Việt"
-},
 "TV3B.SP-05": {
 "src": [
 "HP Land"
@@ -783,34 +617,6 @@
 "tttd": 18077412966
 }
 },
-"TV3C.SP-14": {
-"src": [
-"Mayhomes"
-],
-"dt": "90.0",
-"dtxd": "61.5",
-"tcbg": "HT tầng 1",
-"gia": 15461928166,
-"bg": {
-"tts": 14773208008,
-"vay": 16523179209
-},
-"quy": "Độc quyền Mayhomes"
-},
-"TV3D.SP-03": {
-"src": [
-"Mayhomes"
-],
-"dt": "90.0",
-"dtxd": "61.5",
-"tcbg": "HT tầng 1",
-"gia": 15966370190,
-"bg": {
-"tts": 15727197446,
-"vay": 16523179209
-},
-"quy": "Độc quyền Mayhomes"
-},
 "TV3D.SP-07": {
 "src": [
 "HP Land"
@@ -824,20 +630,6 @@
 "bg": {
 "tttd": 18268350246
 }
-},
-"TV3D.SP-13": {
-"src": [
-"Mayhomes"
-],
-"dt": "90.0",
-"dtxd": "61.5",
-"tcbg": "HT tầng 1",
-"gia": 15798222798,
-"bg": {
-"tts": 15513958617,
-"vay": 16349189291
-},
-"quy": "Độc quyền Mayhomes"
 },
 "TĐ6.SP-16": {
 "src": [
@@ -919,568 +711,9 @@
 }
 },
 "check": {
-"AD-06": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "98.5",
-"dtxd": "385.0",
-"tcbg": "Thô",
-"gia": 33930702977,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 33930702977,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 33930702977
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"AD-31": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "117.8",
-"dtxd": "479.0",
-"gia": 44446047617,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"AD11-33": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "62.5",
-"dtxd": "245.3",
-"tcbg": "Thô",
-"gia": 22016070986,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 22016070986,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 22016070986
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"AD2-53": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "320.2",
-"tcbg": "Thô",
-"gia": 22486151418,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 22486151418,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 22486151418
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"AD3-13": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "320.2",
-"tcbg": "Thô",
-"gia": 23486961117,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 23486961117,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 23486961117
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"AD9-04": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "62.5",
-"dtxd": "245.3",
-"tcbg": "Thô",
-"gia": 20503089627,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 20503089627,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 20503089627
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"CT1A.SP-07": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "268.9",
-"tcbg": "HT tầng 1",
-"huong": "ĐÔNG NAM",
-"gia": 19267740193,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"CT1A.SP-16": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "351.4",
-"tcbg": "HT tầng 1",
-"huong": "TÂY BẮC",
-"gia": 24773998181,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"CT1B.SP-02": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "362.2",
-"tcbg": "HT tầng 1",
-"huong": "TÂY BẮC",
-"gia": 28698583394,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"CT1B.SP-04": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "351.4",
-"tcbg": "HT tầng 1",
-"huong": "TÂY BẮC",
-"gia": 23805547677,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"HG-12": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "320.6",
-"tcbg": "Thô",
-"gia": 25060131624,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 25060131624,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 25060131624
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"NS8-36": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"dtxd": "253.0",
-"gia": 26199799782,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"NS9-03": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "305.6",
-"gia": 36180488669,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TH1.SP1-20": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "490.7",
-"tcbg": "HT tầng 1",
-"gia": 36663671350,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN-129": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "306.0",
-"gia": 24503041364,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN-132": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "305.8",
-"tcbg": "Thô",
-"gia": 27151599534,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 27151599534,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 27151599534
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TN1.SP-26": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "490.7",
-"tcbg": "HT tầng 1",
-"gia": 41026514558,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN1.SP-28": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "490.6",
-"tcbg": "HT tầng 1",
-"gia": 41196098210,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN3-98": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"dtxd": "252.7",
-"tcbg": "Thô",
-"gia": 24574239526,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 24574239526,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 24574239526
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TN4-140": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"gia": 18453238160,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN4-142": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"gia": 18336159811,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN4-144": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"gia": 18261928761,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN4-154": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"gia": 18261928761,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN4-156": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"gia": 18379006884,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN4-158": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"gia": 18750162989,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN4-71": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "322.9",
-"tcbg": "Thô",
-"gia": 28231738428,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 28231738428,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 28231738428
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TN5-112": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"dtxd": "252.7",
-"tcbg": "Thô",
-"gia": 22280447003,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 22280447003,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 22280447003
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TN5-164": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63",
-"gia": 18750162989,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN5-70": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"dtxd": "252.7",
-"tcbg": "Thô",
-"gia": 24574239526,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 24574239526,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 24574239526
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TN6-160": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"dtxd": "252.7",
-"tcbg": "Thô",
-"gia": 21110076047,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 21110076047,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 21110076047
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TN6-198": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "77.0",
-"dtxd": "308.6",
-"gia": 23553340194,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN6-217": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "157.1",
-"gia": 54175684594,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TN6-228": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "63.0",
-"dtxd": "252.7",
-"tcbg": "Thô",
-"gia": 21417479971,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 21417479971,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 21417479971
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TN6-93": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"gia": 22205408202,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TP2.SP-23": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "490.7",
-"tcbg": "HT tầng 1",
-"gia": 49710908104,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TP2.SP-25": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "490.7",
-"tcbg": "HT tầng 1",
-"gia": 48012113477,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TQ.SP-06": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "400.0",
-"tcbg": "HT tầng 1",
-"gia": 51687552606,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TV3A.SP-02": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "302.7",
-"tcbg": "HT tầng 1",
-"gia": 24027588831,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
 "TV3A.SP-12": {
 "src": [
-"HP Land",
-"Mai Việt"
+"HP Land"
 ],
 "loai": "TMDV",
 "dt": "90.0",
@@ -1494,39 +727,13 @@
 "src": "HP Land",
 "gia": 15574026377,
 "tcbg": "HT tầng 1"
-},
-{
-"src": "Mai Việt",
-"gia": 24027588831,
-"tcbg": "HT tầng 1"
 }
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"TV3A.SP-14": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "302.7",
-"tcbg": "HT tầng 1",
-"gia": 24027588831,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TV3B.SP-02": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "302.7",
-"tcbg": "HT tầng 1",
-"gia": 23937857667,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
 "TV3B.SP-04": {
 "src": [
-"HP Land",
-"Mai Việt"
+"HP Land"
 ],
 "loai": "TMDV",
 "dt": "90.0",
@@ -1540,29 +747,13 @@
 "src": "HP Land",
 "gia": 15405879061,
 "tcbg": "HT tầng 1"
-},
-{
-"src": "Mai Việt",
-"gia": 23758395346,
-"tcbg": "HT tầng 1"
 }
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"TV3C.SP-04": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "302.7",
-"tcbg": "HT tầng 1",
-"gia": 23668664064,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
 "TV3C.SP-09": {
 "src": [
-"HP Land",
-"Mai Việt"
+"HP Land"
 ],
 "loai": "TMDV",
 "dt": "90.0",
@@ -1576,89 +767,21 @@
 "src": "HP Land",
 "gia": 15968554683,
 "tcbg": "HT tầng 1"
-},
-{
-"src": "Mai Việt",
-"gia": 24656913242,
-"tcbg": "HT tầng 1"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TV3D.SP-04": {
-"src": [
-"Mai Việt"
-],
-"dtxd": "362.7",
-"tcbg": "HT tầng 1",
-"gia": 26525699307,
-"bg": {
-"tttd": 21346000000,
-"tts": 18759000000,
-"vay": 21346000000
-},
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"TĐ4-13": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "80.0",
-"dtxd": "324.6",
-"tcbg": "Thô",
-"gia": 23266081942,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 23266081942,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 23266081942
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
-"TĐ8-05": {
-"src": [
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "85.0",
-"dtxd": "345.6",
-"gia": 27123753334,
-"quy": "Độc quyền Mai Việt",
-"why": "bảng hàng ghi Check admin"
-},
-"VĐ7-06": {
-"src": [
-"HD Homes",
-"Mai Việt"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "294.4",
-"tcbg": "Thô",
-"gia": 32490252842,
-"offers": [
-{
-"src": "HD Homes",
-"gia": 32490252842,
-"tcbg": "Thô"
-},
-{
-"src": "Mai Việt",
-"gia": 32490252842
 }
 ],
 "why": "bảng hàng ghi Check admin"
 }
 },
 "sold": {
+"AD-06": {
+"loai": "Liền kề",
+"dt": "98.5",
+"dtxd": "385.0",
+"tcbg": "Thô",
+"gia": 33930702977,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "AD-12": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
@@ -1666,6 +789,22 @@
 "dtxd": "407.8",
 "tcbg": "Thô",
 "gia": 30840828926
+},
+"AD-31": {
+"loai": "Liền kề",
+"dt": "117.8",
+"dtxd": "479.0",
+"gia": 44446047617,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"AD.SP-29": {
+"dt": "114.0",
+"dtxd": "66.0",
+"tcbg": "HT tầng 1",
+"gia": 23274638450,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
 },
 "AD1-06": {
 "since": "30/11/2026",
@@ -1814,6 +953,15 @@
 "dtxd": "245.3",
 "gia": 19905273048
 },
+"AD11-33": {
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"tcbg": "Thô",
+"gia": 22016070986,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "AD2-04": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
@@ -1830,6 +978,15 @@
 "dtxd": "320.2",
 "gia": 21832218851
 },
+"AD2-53": {
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "320.2",
+"tcbg": "Thô",
+"gia": 22486151418,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "AD2-58": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
@@ -1837,6 +994,15 @@
 "dt": "63.0",
 "dtxd": "250.7",
 "gia": 18193792346
+},
+"AD3-13": {
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "320.2",
+"tcbg": "Thô",
+"gia": 23486961117,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "AD3-28": {
 "since": "30/11/2026",
@@ -1932,6 +1098,15 @@
 "dtxd": "300.3",
 "gia": 22962916169
 },
+"AD9-04": {
+"loai": "Liền kề",
+"dt": "62.5",
+"dtxd": "245.3",
+"tcbg": "Thô",
+"gia": 20503089627,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "AD9-10": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
@@ -1964,6 +1139,42 @@
 "dtxd": "245.3",
 "gia": 25979186728
 },
+"CT1A.SP-07": {
+"dtxd": "268.9",
+"tcbg": "HT tầng 1",
+"gia": 19267740193,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"CT1A.SP-16": {
+"dtxd": "351.4",
+"tcbg": "HT tầng 1",
+"gia": 24773998181,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"CT1A.SP-19": {
+"dt": "135,4",
+"dtxd": "72.0",
+"tcbg": "HT tầng 1",
+"gia": 25866704521,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"CT1B.SP-02": {
+"dtxd": "362.2",
+"tcbg": "HT tầng 1",
+"gia": 28698583394,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"CT1B.SP-04": {
+"dtxd": "351.4",
+"tcbg": "HT tầng 1",
+"gia": 23805547677,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
 "CT1B.SP-14": {
 "loai": "TMDV",
 "dt": "82.5",
@@ -1979,6 +1190,21 @@
 "dtxd": "320.6",
 "tcbg": "Thô",
 "gia": 25185604697
+},
+"HG-12": {
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "320.6",
+"tcbg": "Thô",
+"gia": 25060131624,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"HG-20": {
+"dtxd": "498,3",
+"tcbg": "Thô",
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "HG1-02": {
 "since": "30/11/2026",
@@ -2217,6 +1443,22 @@
 "dtxd": "245.3",
 "gia": 22108494543
 },
+"NN6.SP-18": {
+"dt": "96.0",
+"dtxd": "66.0",
+"tcbg": "HT tầng 1",
+"gia": 19054672335,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"NN6.SP-19": {
+"dt": "96.0",
+"dtxd": "66.0",
+"tcbg": "HT tầng 1",
+"gia": 18716984808,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
 "NS2-47": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
@@ -2323,6 +1565,14 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"NS8-36": {
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "253.0",
+"gia": 26199799782,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "NS9-01": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia, Đất Việt",
@@ -2331,11 +1581,49 @@
 "tcbg": "Thô",
 "gia": 85161625166
 },
+"NS9-03": {
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.6",
+"gia": 36180488669,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "NS9-04": {
 "loai": "Liền kề",
 "gia": 35767540766,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"TH1.SP1-20": {
+"dtxd": "490.7",
+"tcbg": "HT tầng 1",
+"gia": 36663671350,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TN-129": {
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "306.0",
+"gia": 24503041364,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN-132": {
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "305.8",
+"tcbg": "Thô",
+"gia": 27151599534,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN-32": {
+"dtxd": "614,1",
+"tcbg": "Thô",
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TN-34": {
 "since": "30/11/2026",
@@ -2411,6 +1699,20 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"TN1.SP-26": {
+"dtxd": "490.7",
+"tcbg": "HT tầng 1",
+"gia": 41026514558,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TN1.SP-28": {
+"dtxd": "490.6",
+"tcbg": "HT tầng 1",
+"gia": 41196098210,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
 "TN2-205": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt",
@@ -2468,12 +1770,72 @@
 "dtxd": "319.0",
 "gia": 24255120095
 },
+"TN3-98": {
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"tcbg": "Thô",
+"gia": 24574239526,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN4-140": {
+"loai": "Liền kề",
+"dt": "63.0",
+"gia": 18453238160,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN4-142": {
+"loai": "Liền kề",
+"dt": "63.0",
+"gia": 18336159811,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN4-144": {
+"loai": "Liền kề",
+"dt": "63.0",
+"gia": 18261928761,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "TN4-146": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "loai": "Liền kề",
 "dt": "63.0",
 "gia": 18230544332
+},
+"TN4-154": {
+"loai": "Liền kề",
+"dt": "63.0",
+"gia": 18261928761,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN4-156": {
+"loai": "Liền kề",
+"dt": "63.0",
+"gia": 18379006884,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN4-158": {
+"loai": "Liền kề",
+"dt": "63.0",
+"gia": 18750162989,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN4-71": {
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "322.9",
+"tcbg": "Thô",
+"gia": 28231738428,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TN4-94": {
 "since": "30/11/2026",
@@ -2515,6 +1877,22 @@
 "dtxd": "252.4",
 "gia": 20798975453
 },
+"TN5-112": {
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"tcbg": "Thô",
+"gia": 22280447003,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
+"TN5-164": {
+"loai": "Liền kề",
+"dt": "63",
+"gia": 18750162989,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "TN5-174": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
@@ -2522,6 +1900,15 @@
 "dtxd": "252.7",
 "tcbg": "VOS",
 "gia": 21528161736
+},
+"TN5-70": {
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"tcbg": "Thô",
+"gia": 24574239526,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TN6-107": {
 "since": "30/11/2026",
@@ -2557,6 +1944,15 @@
 "tcbg": "Thô có thang+ bể phốt",
 "gia": 22840901784
 },
+"TN6-160": {
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"tcbg": "Thô",
+"gia": 21110076047,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "TN6-178": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Long",
@@ -2575,6 +1971,14 @@
 "tcbg": "Thô có thang+ bể phốt",
 "gia": 26822014423
 },
+"TN6-198": {
+"loai": "Liền kề",
+"dt": "77.0",
+"dtxd": "308.6",
+"gia": 23553340194,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "TN6-201": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Hoàng Gia",
@@ -2583,6 +1987,13 @@
 "tcbg": "Thô",
 "gia": 21507937016
 },
+"TN6-217": {
+"loai": "Liền kề",
+"dt": "157.1",
+"gia": 54175684594,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "TN6-227": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
@@ -2590,6 +2001,15 @@
 "dt": "75.0",
 "dtxd": "301.5",
 "gia": 27482191257
+},
+"TN6-228": {
+"loai": "Liền kề",
+"dt": "63.0",
+"dtxd": "252.7",
+"tcbg": "Thô",
+"gia": 21417479971,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TN6-242": {
 "since": "30/11/2026",
@@ -2655,6 +2075,13 @@
 "dtxd": "252.7",
 "gia": 19880460057
 },
+"TN6-93": {
+"loai": "Liền kề",
+"dt": "75.0",
+"gia": 22205408202,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
+},
 "TP1-21": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
@@ -2668,6 +2095,14 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
 "loai": "HT>> thô",
 "dt": "108.0"
+},
+"TP1.1-12": {
+"loai": "Liền kề",
+"dt": "107.9",
+"dtxd": "386.6",
+"gia": 40370879792,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TP1.1-20": {
 "since": "30/11/2026",
@@ -2685,12 +2120,40 @@
 "dtxd": "386.6",
 "gia": 44949708962
 },
+"TP2.2.SP-02": {
+"dt": "155.4",
+"dtxd": "90.0",
+"tcbg": "HT tầng 1",
+"gia": 28974515900,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
 "TP2.SP-19": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mai Việt",
 "dtxd": "490.6",
 "tcbg": "HT tầng 1",
 "gia": 50344525595
+},
+"TP2.SP-23": {
+"dtxd": "490.7",
+"tcbg": "HT tầng 1",
+"gia": 49710908104,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TP2.SP-25": {
+"dtxd": "490.7",
+"tcbg": "HT tầng 1",
+"gia": 48012113477,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TP4-01": {
+"dtxd": "775,8",
+"tcbg": "Thô",
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TP4-31": {
 "since": "30/11/2026",
@@ -2819,6 +2282,20 @@
 "tcbg": "HT-> thô",
 "gia": 22083429369
 },
+"TP4.SP-04": {
+"dtxd": "371.0",
+"tcbg": "HT tầng 1",
+"gia": 28584361425,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TP4.SP-06": {
+"dtxd": "371.0",
+"tcbg": "HT tầng 1",
+"gia": 28698727691,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
 "TP4.SP-12": {
 "dt": "100.0",
 "gia": 27029906273,
@@ -2831,17 +2308,106 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"TP4.SP1-18": {
+"dt": "116.8",
+"dtxd": "66.0",
+"tcbg": "Thô hoàn thiện cơ bản tầng 1",
+"gia": 26451738644,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
 "TQ.SP-02": {
 "dt": "196.0",
 "gia": 56792904656,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"TQ.SP-06": {
+"dtxd": "400.0",
+"tcbg": "HT tầng 1",
+"gia": 51687552606,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV1.SP-05": {
+"dt": "95.0",
+"dtxd": "75.0",
+"tcbg": "Thô hoàn thiện cơ bản tầng 1",
+"gia": 15830854767,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
 "TV2B.SP-08": {
 "dt": "85.0",
 "gia": 21474994531,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"TV2B.SP-12": {
+"dtxd": "371.0",
+"tcbg": "HT tầng 1",
+"gia": 21308583296,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3A.SP-02": {
+"dtxd": "302.7",
+"tcbg": "HT tầng 1",
+"gia": 24027588831,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3A.SP-14": {
+"dtxd": "302.7",
+"tcbg": "HT tầng 1",
+"gia": 24027588831,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3B.SP-02": {
+"dtxd": "302.7",
+"tcbg": "HT tầng 1",
+"gia": 23937857667,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3C.SP-04": {
+"dtxd": "302.7",
+"tcbg": "HT tầng 1",
+"gia": 23668664064,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3C.SP-14": {
+"dt": "90.0",
+"dtxd": "61.5",
+"tcbg": "HT tầng 1",
+"gia": 15461928166,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3D.SP-03": {
+"dt": "90.0",
+"dtxd": "61.5",
+"tcbg": "HT tầng 1",
+"gia": 15966370190,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3D.SP-04": {
+"dtxd": "362.7",
+"tcbg": "HT tầng 1",
+"gia": 26525699307,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"TV3D.SP-13": {
+"dt": "90.0",
+"dtxd": "61.5",
+"tcbg": "HT tầng 1",
+"gia": 15798222798,
+"since": "04/12/2026",
+"why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
 },
 "TĐ1-04": {
 "since": "30/11/2026",
@@ -2858,6 +2424,15 @@
 "dt": "63.0",
 "dtxd": "252.8",
 "gia": 20883537283
+},
+"TĐ4-13": {
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "324.6",
+"tcbg": "Thô",
+"gia": 23266081942,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "TĐ4-19": {
 "since": "30/11/2026",
@@ -2962,6 +2537,14 @@
 "dt": "85.0",
 "dtxd": "345.6",
 "gia": 30704600766
+},
+"TĐ8-05": {
+"loai": "Liền kề",
+"dt": "85.0",
+"dtxd": "345.6",
+"gia": 27123753334,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 },
 "VĐ10-13": {
 "since": "30/11/2026",
@@ -3074,6 +2657,15 @@
 "dt": "62.5",
 "dtxd": "245.3",
 "gia": 22321614231
+},
+"VĐ7-06": {
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "294.4",
+"tcbg": "Thô",
+"gia": 32490252842,
+"since": "04/12/2026",
+"why": "hàng lâu dài đã hết"
 }
 }
 }

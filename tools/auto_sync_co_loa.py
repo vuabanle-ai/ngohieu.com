@@ -234,8 +234,11 @@ def main():
     for c, q in (prev.get('available') or {}).items():
         if c in avail or c in check or c in marked: continue
         srcs = set(q.get('src', []))
-        if srcs and not srcs <= ok:                  # nguồn cũ lỗi -> chưa kết luận
-            avail[c] = q; continue
+        if srcs and not srcs <= ok:                  # nguồn lỗi tải -> giữ tối đa 2 ngày rồi bỏ
+            giu = q.get('giu', today)
+            try: lau = (now.date() - datetime.datetime.strptime(giu, '%d/%m/%Y').date()).days
+            except Exception: lau = 0
+            if lau <= 2: avail[c] = {**q, 'giu': giu}; continue
         sold.setdefault(c, {**{k: q[k] for k in ('loai', 'dt', 'gia') if k in q}, 'since': today, 'why': 'không còn trên bảng hàng đại lý'})
     for c, q in ban_info.items():                    # ghi kèm giá/thông số cho căn đã bán nếu còn thiếu
         if c in sold:
@@ -244,6 +247,12 @@ def main():
     for c in list(sold):
         if sold[c].get('why') == 'báo thủ công': avail.pop(c, None); check.pop(c, None); continue
         if c in avail or c in check: del sold[c]
+    # Hàng lâu dài (mã không có .SP) đã bán hết – anh Hiếu xác nhận 04/12/2026.
+    # Bảng hàng đại lý cũ còn để sót nên chỉ lấy quỹ TMDV; căn lâu dài coi là đã bán.
+    for d in (avail, check):
+        for c in [c for c in d if '.SP' not in c]:
+            q = d.pop(c)
+            sold[c] = {**{k: q[k] for k in ('loai', 'dt', 'dtxd', 'tcbg', 'gia') if k in q}, 'since': sold.get(c, {}).get('since', today), 'why': 'hàng lâu dài đã hết'}
     out = {'ver': VER, 'updated': now.strftime('%H:%M %d/%m/%Y'), 'nguon': 'Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG',
            'doc_duoc': sorted(ok), 'available': dict(sorted(avail.items())), 'check': dict(sorted(check.items())), 'sold': dict(sorted(sold.items()))}
     changed = {k: prev.get(k) for k in ('available', 'check', 'sold')} != {k: out[k] for k in ('available', 'check', 'sold')}

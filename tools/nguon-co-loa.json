@@ -8,7 +8,8 @@
    "tabs": {
     "QUỸ ĐỘC QUYỀN TMDV": "Mayhomes:dq",
     "Hàng lâu dài": "Mayhomes"
-   }
+   },
+   "bo": "file bảng hàng đã xoá/khóa, không mở được - kiểm tra 04/12/2026"
   },
   {
    "ten": "Tân Thời Đại",
@@ -124,7 +125,8 @@
    "tabs": {
     "Quỹ chung": "Mai Việt",
     "ĐQ MV": "Mai Việt:dq"
-   }
+   },
+   "bo": "không cập nhật bảng hàng từ 01/10/2026 (>2 tháng, toàn Check admin) - anh Hiếu yêu cầu bỏ nguồn cũ, kiểm tra 04/12/2026"
   }
  ]
 }
