@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:50 05/12/2026",
+"updated": "08:55 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -688,7 +688,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land"
 ],
@@ -697,14 +696,8 @@
 "dtxd": "241.5",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13606000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13606012279,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13606000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13606012279,
@@ -1393,7 +1386,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -1403,14 +1395,8 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13988000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13988685987,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13988000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13988685987,
@@ -1745,7 +1731,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -1755,14 +1740,8 @@
 "dtxd": "242.1",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 14503000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 14503766599,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 14503000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 14503766599,
@@ -2599,7 +2578,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -2609,14 +2587,8 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 13802000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13802114126,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13802000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13802114126,
@@ -3017,7 +2989,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -3027,14 +2998,8 @@
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13659000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13659911669,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13659000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13659911669,
@@ -3327,7 +3292,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -3337,14 +3301,8 @@
 "dtxd": "245.1",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 16510000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 16510186660,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 16510000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 16510186660,
@@ -3420,27 +3378,20 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
 ],
 "loai": "LK",
 "dt": "75.0",
-"dtxd": "250.4",
+"dtxd": "241.5",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 14020000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13606012279,
 "offers": [
 {
 "src": "Đất Việt",
 "gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 14020000000,
 "tcbg": "Thô có thang"
 },
 {
@@ -3497,7 +3448,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -3507,14 +3457,8 @@
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 14326000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 14326445442,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 14326000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 14326445442,
@@ -9399,14 +9343,8 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19805000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19805505497,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19805000000,
-"tcbg": "Thô không thang"
-},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -10162,7 +10100,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -10172,14 +10109,8 @@
 "dtxd": "337.6",
 "tcbg": "Thô có thang",
 "huong": "ĐB_TN",
-"gia": 17462000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 17462284034,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 17462000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 17462284034,
@@ -10891,14 +10822,8 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19805000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19805505497,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19805000000,
-"tcbg": "Thô không thang"
-},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -10950,14 +10875,8 @@
 "dtxd": "333.4",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19790000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19790210299,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19790000000,
-"tcbg": "Thô không thang"
-},
 {
 "src": "QLG",
 "gia": 19790210299,
@@ -17165,7 +17084,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -17175,14 +17093,8 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13988000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13988685987,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13988000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13988685987,
