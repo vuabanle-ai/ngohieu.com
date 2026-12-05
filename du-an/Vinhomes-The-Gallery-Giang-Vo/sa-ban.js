@@ -234,18 +234,54 @@ const roofTex = (() => {
     g.fillStyle = '#efe9df'; g.fill(); g.strokeStyle = '#a99c88'; g.lineWidth = Math.max(1.5, k * .35); g.stroke();
     let cx = 0, cz = 0; L.pw.forEach(p => { cx += p[0]; cz += p[1] }); cx /= L.pw.length; cz /= L.pw.length;
     const A = L.ax, fd = L.info[4] || [A.ux, A.uz];
-    // một chiều đọc chung: chữ chạy dọc chiều sâu căn, luôn đọc từ dưới lên (căn nằm ngang: trái → phải)
-    let ang = Math.atan2(fd[1], fd[0]); while (ang > Math.PI * .15) ang -= Math.PI; while (ang <= -Math.PI * .85) ang += Math.PI;
-    const dep = Math.abs(fd[0] * A.ux + fd[1] * A.uz) > .7, len = (dep ? A.len : A.wid) * k * .9, wid = (dep ? A.wid : A.len) * k * .86, [g1, b1, o1, w1] = L.info, [u, v] = P(cx, cz);
-    g.save(); g.translate(u, v); g.rotate(ang); g.textBaseline = 'middle';
-    const F = (fw, px) => `${fw} ${px}px "Be Vietnam Pro",Arial,sans-serif`, fit = (t, fw, px, maxw) => { g.font = F(fw, px); while (g.measureText(t).width > maxw && px > 3) { px *= .92; g.font = F(fw, px) } return px };
-    // trái: mã căn
-    const cw = len * .5; g.textAlign = 'left'; fit(L.code, 800, wid * .5, cw * .96); g.fillStyle = '#7a1020'; g.fillText(L.code, -len / 2, 0);
-    // phải: thông số 3 dòng
-    const info = [`XD ${n1(g1)} m²`, `T1 ${n1(b1)} · BS ${n1(o1)}`, w1 ? `${MAU[w1] || ''} ${w1}`.trim() : ''].filter(Boolean), lh = wid / (info.length + .4);
-    let px = lh * .78; for (const t of info) px = Math.min(px, fit(t, 600, px, len * .47));
-    g.font = F(600, px); g.fillStyle = '#3d362d';
-    info.forEach((t, n) => g.fillText(t, -len / 2 + cw + len * .02, (n - (info.length - 1) / 2) * lh));
+    // chữ chạy theo chiều sâu căn, một chiều đọc chung; thử phân giác 2 tường hông và từng tường hông (căn hình thang/khuyết), lấy hướng cho chữ to nhất
+    const nm = a => { while (a > Math.PI * .15) a -= Math.PI; while (a <= -Math.PI * .85) a += Math.PI; return a };
+    const AN = [nm(Math.atan2(fd[1], fd[0]))]; { const E = [], m = L.pw.length; for (let i = 0; i < m; i++) { const a = L.pw[i], b = L.pw[(i + 1) % m], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz);
+      if (l > 2 && Math.abs(dx * fd[0] + dz * fd[1]) / l > .8) { const sg = dx * fd[0] + dz * fd[1] > 0 ? 1 : -1; E.push([l, dx / l * sg, dz / l * sg]) } }
+      E.sort((p, q) => q[0] - p[0]); if (E.length) { const e = E.slice(0, 2); let vx = 0, vz = 0; for (const [, x, z] of e) { vx += x; vz += z } AN[0] = nm(Math.atan2(vz, vx)); for (const [, x, z] of e) AN.push(nm(Math.atan2(z, x))) } }
+    const [g1, b1, o1, w1] = L.info;
+    const F = (fw, px) => `${fw} ${px}px "Be Vietnam Pro",Arial,sans-serif`;
+    const info = [`XD ${n1(g1)} m²`, `T1 ${n1(b1)} · BS ${n1(o1)}`, w1 ? `${MAU[w1] || ''} ${w1}`.trim() : ''].filter(Boolean), n = info.length;
+    // bề rộng chữ ở cỡ 100px, các cỡ khác suy tỷ lệ
+    g.font = F(800, 100); const wC = g.measureText(L.code).width / 100; g.font = F(600, 100); const wI = Math.max(...info.map(t => g.measureText(t).width)) / 100;
+    // A: mã căn trái – thông số phải;  B: mã căn trên – thông số dưới (mái ngắn/khuyết)
+    const lay = (Rw, Rh) => { let r = { sc: -1 };
+      for (const f of [.3, .34, .38, .42, .46]) { const c = Math.min(Rh * .72, Rw * (f - .03) / wC), i = Math.min(Rh / (n + .15) * .97, Rw * (.99 - f) / wI), sc = Math.min(c, i * 1.45);
+        if (sc > r.sc) r = { A: 1, f, c, i, sc } }
+      const lh = Rh / (n + 1.45), bC = Math.min(lh * 1.3, Rw * .97 / wC), bI = Math.min(lh * .97, Rw * .97 / wI), sb = Math.min(bC, bI * 1.45);
+      return sb > r.sc ? { A: 0, c: bC, i: bI, sc: sb } : r };
+    const srch = ang => { const e1 = [Math.cos(ang), Math.sin(ang)], e2 = [-e1[1], e1[0]];
+    // khung chữ = hình chữ nhật lớn nhất nằm gọn trong mái thật (tránh phần khuyết/giếng trời), xét trong hệ trục chiều đọc
+    const Q = L.pw.map(([x, z]) => { const [u, v] = P(x, z); return [u * e1[0] + v * e1[1], u * e2[0] + v * e2[1]] });
+    let s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9; for (const [a, b] of Q) { s0 = Math.min(s0, a); s1 = Math.max(s1, a); t0 = Math.min(t0, b); t1 = Math.max(t1, b) }
+    const hc = Math.max(1, Math.min(s1 - s0, t1 - t0) / 40), nS = Math.ceil((s1 - s0) / hc), nT = Math.ceil((t1 - t0) / hc), mg = k * .2;
+    const inP = (x, y) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const [xi, yi] = Q[i], [xj, yj] = Q[j]; if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c } return c };
+    const dE = (x, y) => { let m = 1e9; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const [ax, ay] = Q[j], [bx, by] = Q[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)); m = Math.min(m, Math.hypot(x - ax - t * dx, y - ay - t * dy)) } return m };
+    // chọn trong mọi hình chữ nhật cực đại nằm gọn trong mái, khung nào cho chữ to nhất
+    const hgt = new Array(nS).fill(0), cand = []; let best = { sc: -1, s: 0, t: 0, w: 1, h: 1, L: null };
+    for (let j = 0; j < nT; j++) { const y = t0 + (j + .5) * hc;
+      for (let i = 0; i < nS; i++) { const x = s0 + (i + .5) * hc; hgt[i] = inP(x, y) && dE(x, y) > mg ? hgt[i] + 1 : 0 }
+      const st = []; for (let i = 0; i <= nS; i++) { const hh = i < nS ? hgt[i] : 0; let st0 = i;
+        while (st.length && st[st.length - 1][1] >= hh) { const [si, sh] = st.pop(); st0 = si; const w = (i - si) * hc, h = sh * hc;
+          if (w * h > 0) { const Ly = lay(w, h); cand.push({ sc: Ly.sc, s: s0 + si * hc, t: y + hc / 2 - h, w, h, L: Ly }) } }
+        st.push([st0, hh]) } }
+    // chữ to gần nhất có thể, ưu tiên đặt giữa mái cho các căn đều nhau
+    { let mx = 0; for (const c of cand) mx = Math.max(mx, c.sc); let qs = 0, qt = 0; Q.forEach(([a, b]) => { qs += a; qt += b }); qs /= Q.length; qt /= Q.length; let bd = 1e18;
+      for (const c of cand) if (c.sc >= mx * .9) { const d = Math.hypot(c.s + c.w / 2 - qs, c.t + c.h / 2 - qt) - c.sc * 2; if (d < bd) { bd = d; best = c } } }
+      return { best, e1, e2, ang } };
+    let R0 = null; AN.forEach((a, q) => { const r = srch(a); if (!R0 || r.best.sc > R0.best.sc * (q ? 1.04 : 1)) R0 = r });
+    const { best, e1, e2, ang } = R0;
+    const Rw = best.w, Rh = best.h, cs = best.s + Rw / 2, ct = best.t + Rh / 2, Ly = best.L || lay(Rw, Rh), aC = Ly.c, aI = Ly.i, bC = Ly.c, bI = Ly.i;
+    g.save(); g.translate(cs * e1[0] + ct * e2[0], cs * e1[1] + ct * e2[1]); g.rotate(ang); g.textBaseline = 'middle';
+    g.fillStyle = '#7a1020';
+    if (Ly.A) {
+      g.textAlign = 'left'; g.font = F(800, aC); g.fillText(L.code, -Rw / 2, 0);
+      const lh = Rh / (n + .15); g.font = F(600, aI); g.fillStyle = '#3d362d';
+      info.forEach((t, m) => g.fillText(t, -Rw / 2 + Rw * Ly.f, (m - (n - 1) / 2) * lh));
+    } else {
+      const lh = Rh / (n + 1.45); g.textAlign = 'center'; g.font = F(800, bC); g.fillText(L.code, 0, -Rh / 2 + lh * .72);
+      g.font = F(600, bI); g.fillStyle = '#3d362d'; info.forEach((t, m) => g.fillText(t, 0, -Rh / 2 + lh * (1.95 + m)));
+    }
     g.restore();
   }
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
