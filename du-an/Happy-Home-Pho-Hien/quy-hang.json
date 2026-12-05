@@ -1,5 +1,5 @@
 {
- "updated": "17:41 05/12/2026",
+ "updated": "18:31 05/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -390,6 +390,9 @@
   "TV-17": [
    "THP"
   ],
+  "TV-19": [
+   "NSL"
+  ],
   "TV-21": [
    "MH",
    "RM"
@@ -401,7 +404,6 @@
    "VHS"
   ],
   "TV-27": [
-   "NSL",
    "VHS"
   ],
   "TV-29": [
@@ -684,10 +686,6 @@
    "why": "không còn trên bảng hàng"
   },
   "TV-11": {
-   "since": "05/12/2026",
-   "why": "không còn trên bảng hàng"
-  },
-  "TV-19": {
    "since": "05/12/2026",
    "why": "không còn trên bảng hàng"
   },
