@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:45 05/12/2026",
+"updated": "17:50 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6212,6 +6212,7 @@
 },
 "VX1-21": {
 "src": [
+"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -6222,7 +6223,19 @@
 "bg": {
 "tts": 19555000000,
 "vay": 20572000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 22091534346,
+"tcbg": "Thô"
+},
+{
+"src": "Phúc Lộc",
+"gia": 22091534346,
+"tcbg": "Thô"
 }
+]
 },
 "VX1-22": {
 "src": [
@@ -6240,6 +6253,7 @@
 },
 "VX1-23": {
 "src": [
+"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -6250,7 +6264,19 @@
 "bg": {
 "tts": 19555000000,
 "vay": 20572000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 22091534346,
+"tcbg": "Thô"
+},
+{
+"src": "Phúc Lộc",
+"gia": 22091534346,
+"tcbg": "Thô"
 }
+]
 },
 "VX1-25": {
 "src": [
@@ -9915,6 +9941,7 @@
 "ĐLBM-203": {
 "src": [
 "Novasky",
+"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -9931,6 +9958,11 @@
 {
 "src": "Novasky",
 "gia": 23719000000,
+"tcbg": "Thô"
+},
+{
+"src": "Phúc Lộc",
+"gia": 23719198325,
 "tcbg": "Thô"
 },
 {
