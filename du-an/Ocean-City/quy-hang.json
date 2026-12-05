@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:21 05/12/2026",
+"updated": "16:35 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -4121,7 +4121,6 @@
 "SB-172": {
 "src": [
 "Home Plus",
-"Novasky",
 "VHS",
 "Đất Việt"
 ],
@@ -4129,7 +4128,7 @@
 "dt": "378.0",
 "dtxd": "477.0",
 "tcbg": "Thô",
-"huong": "ĐB-ĐN",
+"huong": "Đông Bắc",
 "gia": 79145540272,
 "bg": {
 "tts": 70083000000,
@@ -4149,17 +4148,11 @@
 "src": "VHS",
 "gia": 79145540272,
 "tcbg": "Bàn giao thô"
-},
-{
-"src": "Novasky",
-"gia": 79146000000,
-"tcbg": "Thô có thang"
 }
 ]
 },
 "SB-174": {
 "src": [
-"Novasky",
 "VHS",
 "Đất Việt"
 ],
@@ -4167,7 +4160,6 @@
 "dt": "428",
 "dtxd": "477.4",
 "tcbg": "Bàn giao thô - có thang",
-"huong": "ĐB-TB",
 "gia": 90389649840,
 "bg": {
 "tttd": 81338949030,
@@ -4182,11 +4174,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 90390000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Novasky",
 "gia": 90390000000,
 "tcbg": "Thô có thang"
 }
