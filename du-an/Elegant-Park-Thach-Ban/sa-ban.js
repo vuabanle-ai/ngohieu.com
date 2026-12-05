@@ -34,7 +34,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xcfe0e6);
-scene.fog = new THREE.Fog(0xcfe0e6, 6000, 11000);
+const SKY = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#6fa8dc'); gr.addColorStop(.55, '#b9d7ea'); gr.addColorStop(1, '#e8eef0'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t })();
+scene.fog = new THREE.Fog(0xe3ebee, 6000, 11000);
 const camera = new THREE.PerspectiveCamera(42, 1, 2, 60000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = .08;
@@ -46,7 +49,8 @@ let FLAT = false;   // mở trang ở góc 3D, nút "Mặt bằng" để về 2D
 const KF = () => .82 * Math.tan(21 * Math.PI / 180) / Math.tan(FOV_FLAT * Math.PI / 360);
 function applyMode() {
   camera.fov = FLAT ? FOV_FLAT : FOV_3D; camera.updateProjectionMatrix();
-  if (scene.fog) { scene.fog.near = FLAT ? 40000 : 6000; scene.fog.far = FLAT ? 60000 : 11000 }
+  if (scene.fog) { scene.fog.near = FLAT ? 40000 : 450; scene.fog.far = FLAT ? 60000 : 1600 }
+  scene.background = FLAT ? new THREE.Color(0xcfe0e6) : SKY;
   if (FLAT) {
     controls.enableRotate = false; controls.screenSpacePanning = true;
     controls.minPolarAngle = controls.maxPolarAngle = FP; controls.minAzimuthAngle = controls.maxAzimuthAngle = 0;
@@ -61,7 +65,10 @@ function applyMode() {
 }
 applyMode();
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.15));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 500); scene.add(sun);
+const sun = new THREE.DirectionalLight(0xfff4e0, 1.6); sun.position.set(-160, 230, 140); scene.add(sun);
+renderer.shadowMap.enabled = !small || devicePixelRatio < 3; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .4;
+Object.assign(sun.shadow.camera, { left: -190, right: 190, top: 150, bottom: -150, near: 10, far: 700 }); sun.shadow.camera.updateProjectionMatrix();
 
 // ground: mặt bằng làm nền
 // nền: bản đồ Khu 1 Vịnh Thiên Đường (2 nửa ảnh trên máy tính, 1 ảnh nhỏ trên điện thoại)
@@ -71,9 +78,9 @@ for (const [f, u0, uw] of parts) {
   const t = new THREE.TextureLoader().load(f, () => { if (++nTex === parts.length) { hideLoad(); if (curL) extras(curL, curQ) } });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); TEXS.push([t, u0, uw]);
   const g = new THREE.Mesh(new THREE.PlaneGeometry(W * uw, H), new THREE.MeshLambertMaterial({ map: t }));
-  g.rotation.x = -Math.PI / 2; g.position.x = -W / 2 + W * (u0 + uw / 2); scene.add(g);
+  g.rotation.x = -Math.PI / 2; g.position.x = -W / 2 + W * (u0 + uw / 2); g.receiveShadow = true; scene.add(g);
 }
-const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0xc3d3b8 }));
 sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
 
 // ---------- lots ----------
@@ -198,7 +205,7 @@ const bldRoof = [];                     // [lot, start, count] màu mái theo t�
   tri.idx.forEach((I, m) => { g.addGroup(off, I.length, m); all.push(...I); off += I.length; bld.triLot.push(...bld.groups[m]) });
   g.setIndex(all);
   MATS.forEach(m => { m.side = THREE.DoubleSide; if (m.map) m.map.wrapS = THREE.RepeatWrapping });
-  var houses = new THREE.Mesh(g, MATS); houses.renderOrder = 0; scene.add(houses);
+  var houses = new THREE.Mesh(g, MATS); houses.renderOrder = 0; houses.castShadow = true; scene.add(houses);
 }
 const ROOF0 = new THREE.Color(0xf4f1ea), RC = new THREE.Color();
 function paintRoof(L) {
@@ -210,16 +217,16 @@ function paintRoof(L) {
 // cây xanh theo vị trí cây trên mặt bằng
 const treeGrp = new THREE.Group(); scene.add(treeGrp);
 { const T = data.meta.trees || [];
-  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x5f9a3c, flatShading: true }), T.length);
+  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3), new THREE.MeshLambertMaterial({ color: 0xffffff }), T.length);
   const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.18, .26, 1, 6), new THREE.MeshLambertMaterial({ color: 0x6b4f35 }), T.length);
   const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3(), col = new THREE.Color();
   T.forEach(([x, z, r], i) => {
     const h = 4 + r * 1.6;
     p.set(X(x), h * .5, Z(z)); sc.set(1, h, 1); M4.compose(p, q, sc); trunk.setMatrixAt(i, M4);
     p.set(X(x), h + r * .55, Z(z)); sc.set(r, r * 1.1, r); M4.compose(p, q, sc); crown.setMatrixAt(i, M4);
-    crown.setColorAt(i, col.setHSL(.27 + (i % 7) * .006, .45, .33 + (i % 5) * .025));
+    crown.setColorAt(i, col.setHSL(.25 + (i % 7) * .008, .42, .30 + (i % 5) * .03));
   });
-  treeGrp.add(crown, trunk);
+  crown.castShadow = trunk.castShadow = true; treeGrp.add(crown, trunk);
 }
 // góc nhìn thẳng vào mặt tiền căn
 function frontAz(L) {
@@ -402,7 +409,7 @@ const groupView = prefixes => boxView(lots.filter(l => prefixes.some(p => l.pre.
 const zoneView = z => boxView(lots.filter(l => l.zone === z), 1.05, 0);
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 70);
 const VIEWS = {
-  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-82, 50, 185, .95, .25)
+  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-88, 42, 215, .98, -.62)
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
