@@ -1,5 +1,5 @@
 {
- "updated": "23:16 05/12/2026",
+ "updated": "23:31 05/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -186,11 +186,13 @@
   ],
   "TC2-07": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
   "TC2-09": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
@@ -199,6 +201,7 @@
   ],
   "TC2-11": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
@@ -207,6 +210,7 @@
   ],
   "TC2-13": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
@@ -215,16 +219,19 @@
   ],
   "TC2-15": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
   "TC2-17": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
   "TC2-19": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
@@ -290,16 +297,19 @@
   ],
   "TC3-04": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
   "TC3-10": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
   "TC3-12": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
@@ -309,16 +319,19 @@
   ],
   "TC3-14": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
   "TC3-16": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
   "TC3-18": [
    "DVQC",
+   "RM",
    "SSM",
    "VHS"
   ],
