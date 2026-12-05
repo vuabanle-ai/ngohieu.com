@@ -1003,7 +1003,7 @@ VT-80,Còn hàng,,,,,14/09/2026,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân T
 VT-82,Còn hàng,,,,,14/09/2026,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại",,
 VT-84,Còn hàng,,,,,14/09/2026,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại",,
 VT-86,Còn hàng,,,,,14/09/2026,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại",,
-VT-88,Còn hàng,,,,,14/09/2026,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại",,
+VT-88,Còn hàng,LK,,150.0,320.5,Thô không thang,,23790963134,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại, Việt Á Land, Việt Á Land 2",,
 VT-90,Còn hàng,LK,,160.0,327.8,Thô không thang,,27433306201,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại, Việt Á Land",,
 VT-92,Còn hàng,,,,,14/09/2026,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại",,
 VT-94,Còn hàng,,,,,14/09/2026,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Tân Thời Đại",,
@@ -1314,7 +1314,7 @@ VT41-84,Còn hàng,SL,,234.4,381.8,Thô có thang,,27650637338,"HD Homes, MICC, 
 VT41-85,Còn hàng,,,,,,,,"HD Homes, MICC, Mayhomes, QCBest, SVH",,
 VT41-86,Còn hàng,,,,,,,,"HD Homes, MICC, Mayhomes, QCBest, SVH",,
 VT41-87,Còn hàng,,,,,,,,"HD Homes, MICC, Mayhomes, QCBest, SVH, Đất Việt",,
-VT41-88,Còn hàng,,,,,,,,"HD Homes, MICC, Mayhomes, QCBest, SVH",,
+VT41-88,Còn hàng,BTSL,,234.4,383.3,Thô có thang,,26711287759,"HD Homes, MICC, Mayhomes, QCBest, SVH, Việt Á Land, Việt Á Land 2",,
 VT41-89,Còn hàng,,,,,,,,"HD Homes, MICC, Mayhomes, QCBest, SVH",,
 VT41-90,Còn hàng,,,,,,,,"HD Homes, MICC, Mayhomes, QCBest, SVH",,
 VT41-91,Còn hàng,,,,,,,,"HD Homes, MICC, Mayhomes, QCBest, SVH",,
@@ -1653,6 +1653,7 @@ SX29-31,Đã bán,LK,,,250.4,Thô có thang,,75000000000,,đại lý bôi đỏ 
 SX30-02,Đã bán,LK,,,290.5,Thô có thang,,18468630542,,đại lý bôi đỏ / ghi đã bán: Newstarland,30/11/2026
 SX30-24,Đã bán,LK,,,245.1,Thô có thang,,17698123964,,đại lý bôi đỏ / ghi đã bán: Newstarland,30/11/2026
 SX31-02,Đã bán,LK,,,438.4,Thô có thang,,28111043702,,đại lý bôi đỏ / ghi đã bán: Newstarland,30/11/2026
+TL-1189,Đã bán,LK,,100.0,,,,23175684007,,không còn trên bảng hàng đại lý,05/12/2026
 TL-119,Đã bán,TL-119,,Vịnh Ngọc,,LK,,,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 TL-121,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-123,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
