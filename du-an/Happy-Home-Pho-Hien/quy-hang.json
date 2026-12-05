@@ -1,5 +1,5 @@
 {
- "updated": "10:21 05/12/2026",
+ "updated": "10:26 05/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -422,6 +422,7 @@
    "NSLQC",
    "SSM",
    "THP",
+   "VHS",
    "VIC"
   ],
   "TV-17": [
@@ -443,7 +444,8 @@
    "NSL",
    "NSLQC",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TV-33": [
    "RM"
@@ -949,7 +951,8 @@
    ],
    "boi_do": [
     "MD",
-    "NSL"
+    "NSL",
+    "VHS"
    ]
   },
   "TC2-32": {
