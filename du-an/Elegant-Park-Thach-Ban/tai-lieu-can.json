@@ -1,5 +1,5 @@
 {
-"updated": "19:08 05/12/2026",
+"updated": "19:14 05/12/2026",
 "mau": {
 "LK1-01": "LK9",
 "LK1-02": "SH2",
@@ -85,7 +85,7 @@
 "tk/LK1A/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK1A/8.webp"
 ],
 [
@@ -127,7 +127,7 @@
 "tk/LK1A-1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK1A-1/8.webp"
 ],
 [
@@ -169,7 +169,7 @@
 "tk/LK1B1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK1B1/8.webp"
 ],
 [
@@ -211,7 +211,7 @@
 "tk/LK1A1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK1A1/8.webp"
 ],
 [
@@ -253,7 +253,7 @@
 "tk/LK1A1-1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng B-A, A-B",
 "tk/LK1A1-1/8.webp"
 ],
 [
@@ -295,7 +295,7 @@
 "tk/LK1B/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng B-A, A-B",
 "tk/LK1B/8.webp"
 ],
 [
@@ -337,7 +337,7 @@
 "tk/LK2-1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B,B-A",
 "tk/LK2-1/8.webp"
 ],
 [
@@ -379,11 +379,11 @@
 "tk/LK3/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC5-1",
 "tk/LK3/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-D",
 "tk/LK3/9.webp"
 ],
 [
@@ -425,15 +425,15 @@
 "tk/LK4A/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK4A/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-A",
 "tk/LK4A/9.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng B-B",
 "tk/LK4A/10.webp"
 ]
 ],
@@ -463,15 +463,15 @@
 "tk/LK4A-1/6.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK4A-1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-A",
 "tk/LK4A-1/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng B-B",
 "tk/LK4A-1/9.webp"
 ]
 ],
@@ -505,7 +505,7 @@
 "tk/LK4B/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK4B/8.webp"
 ],
 [
@@ -547,7 +547,7 @@
 "tk/LK4B-1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B, B-A",
 "tk/LK4B-1/8.webp"
 ],
 [
@@ -589,7 +589,7 @@
 "tk/LK4C/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng B-A,A-B",
 "tk/LK4C/8.webp"
 ],
 [
@@ -631,11 +631,11 @@
 "tk/LK5/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-D",
 "tk/LK5/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng D-A",
 "tk/LK5/9.webp"
 ],
 [
@@ -677,15 +677,15 @@
 "tk/LK6/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-D",
 "tk/LK6/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC1-4",
 "tk/LK6/9.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCD-A",
 "tk/LK6/10.webp"
 ],
 [
@@ -727,15 +727,15 @@
 "tk/LK7/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-C",
 "tk/LK7/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng 4-1",
 "tk/LK7/9.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng C-A",
 "tk/LK7/10.webp"
 ],
 [
@@ -777,7 +777,7 @@
 "tk/LK8A/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCB-A, A-B",
 "tk/LK8A/8.webp"
 ],
 [
@@ -795,20 +795,40 @@
 "tk/LK8A-1/1.webp"
 ],
 [
-"Mái",
+"Tầng 1",
 "tk/LK8A-1/2.webp"
 ],
 [
-"Mặt đứng",
+"Tầng 2",
 "tk/LK8A-1/3.webp"
 ],
 [
-"Mặt cắt A-A",
+"Tầng 3",
 "tk/LK8A-1/4.webp"
 ],
 [
-"Mặt cắt B-B",
+"Tầng 4",
 "tk/LK8A-1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK8A-1/6.webp"
+],
+[
+"Mái",
+"tk/LK8A-1/7.webp"
+],
+[
+"Mặt đứng TRỤCB-A, A-B",
+"tk/LK8A-1/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK8A-1/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK8A-1/10.webp"
 ]
 ],
 "LK8B": [
@@ -841,11 +861,11 @@
 "tk/LK8B/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCB-A,A-B",
 "tk/LK8B/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC4-1",
 "tk/LK8B/9.webp"
 ],
 [
@@ -887,11 +907,11 @@
 "tk/LK8B-1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-B,B-A",
 "tk/LK8B-1/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC1-4",
 "tk/LK8B-1/9.webp"
 ],
 [
@@ -933,19 +953,19 @@
 "tk/LK9/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-B",
 "tk/LK9/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC4-1",
 "tk/LK9/9.webp"
 ],
 [
-"Mặt cắt",
+"Mặt cắt 1-1",
 "tk/LK9/10.webp"
 ],
 [
-"Mặt cắt",
+"Mặt cắt 2-2",
 "tk/LK9/11.webp"
 ]
 ],
@@ -967,15 +987,15 @@
 "tk/SH1A/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-B,B-A",
 "tk/SH1A/5.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH1A/6.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH1A/7.webp"
 ]
 ],
@@ -997,15 +1017,15 @@
 "tk/SH1A-1/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCB-A, A-B",
 "tk/SH1A-1/5.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH1A-1/6.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH1A-1/7.webp"
 ]
 ],
@@ -1027,15 +1047,15 @@
 "tk/SH1B/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-B,B-A",
 "tk/SH1B/5.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH1B/6.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH1B/7.webp"
 ]
 ],
@@ -1057,15 +1077,15 @@
 "tk/SH1B-1/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-B,B-A",
 "tk/SH1B-1/5.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH1B-1/6.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH1B-1/7.webp"
 ]
 ],
@@ -1087,19 +1107,19 @@
 "tk/SH1C/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-B,B-A",
 "tk/SH1C/5.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC1-4",
 "tk/SH1C/6.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH1C/7.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH1C/8.webp"
 ]
 ],
@@ -1121,19 +1141,19 @@
 "tk/SH1C-1/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng B-A,A-B",
 "tk/SH1C-1/5.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC4-1",
 "tk/SH1C-1/6.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH1C-1/7.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH1C-1/8.webp"
 ]
 ],
@@ -1151,19 +1171,19 @@
 "tk/SH2/3.webp"
 ],
 [
-"Mái",
+"Tầng tum",
 "tk/SH2/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA'-B,B-A",
 "tk/SH2/5.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH2/6.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH2/7.webp"
 ]
 ],
@@ -1189,28 +1209,32 @@
 "tk/SH3/5.webp"
 ],
 [
-"Mái",
+"Tầng tum",
 "tk/SH3/6.webp"
 ],
 [
-"Mặt đứng",
+"Mái",
 "tk/SH3/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC4'-D",
 "tk/SH3/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC1-5",
 "tk/SH3/9.webp"
 ],
 [
-"Tầng 5",
+"Mặt đứng TRỤCD-A",
 "tk/SH3/10.webp"
 ],
 [
-"Tầng 6",
+"Mặt cắt 1-1",
 "tk/SH3/11.webp"
+],
+[
+"Mặt cắt 2-2",
+"tk/SH3/12.webp"
 ]
 ],
 "SH4": [
@@ -1227,19 +1251,19 @@
 "tk/SH4/3.webp"
 ],
 [
-"Tầng tum",
+"Mái",
 "tk/SH4/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCA-C,C-A",
 "tk/SH4/5.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH4/6.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH4/7.webp"
 ]
 ],
@@ -1257,23 +1281,23 @@
 "tk/SH5/3.webp"
 ],
 [
-"Tầng tum",
+"Mái",
 "tk/SH5/4.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤCD-A,A-D",
 "tk/SH5/5.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng TRỤC1-5",
 "tk/SH5/6.webp"
 ],
 [
-"Tầng 4",
+"Mặt cắt 1-1",
 "tk/SH5/7.webp"
 ],
 [
-"Tầng 5",
+"Mặt cắt 2-2",
 "tk/SH5/8.webp"
 ]
 ],
@@ -1307,7 +1331,7 @@
 "tk/LK2/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng A-B,B-A",
 "tk/LK2/8.webp"
 ],
 [
@@ -1349,11 +1373,11 @@
 "tk/LK1B-1/7.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng B-A, A-B",
 "tk/LK1B-1/8.webp"
 ],
 [
-"Mặt đứng",
+"Mặt đứng 1-4",
 "tk/LK1B-1/9.webp"
 ],
 [
@@ -1367,12 +1391,12 @@
 "cc": "can/LK2-10/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK2-10/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-10/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK2-10/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-10/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1381,12 +1405,12 @@
 "cc": "can/LK1-26/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-26/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-26/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-26/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-26/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1395,12 +1419,12 @@
 "cc": "can/LK2-05/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK2-05/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-05/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK2-05/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-05/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1409,12 +1433,12 @@
 "cc": "can/LK2-07/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK2-07/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-07/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK2-07/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-07/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1423,12 +1447,12 @@
 "cc": "can/LK1-27/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-27/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-27/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-27/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-27/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1437,12 +1461,12 @@
 "cc": "can/LK3-08/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK3-08/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-08/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK3-08/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-08/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1451,12 +1475,12 @@
 "cc": "can/LK1-09/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-09/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-09/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-09/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-09/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1465,12 +1489,12 @@
 "cc": "can/LK1-02/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-02/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-02/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-02/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-02/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1479,12 +1503,12 @@
 "cc": "can/LK3-09/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK3-09/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-09/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK3-09/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-09/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1503,12 +1527,12 @@
 "cc": "can/LK1-03/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-03/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-03/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-03/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-03/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1517,12 +1541,12 @@
 "cc": "can/LK2-12/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK2-12/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-12/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK2-12/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-12/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1531,12 +1555,12 @@
 "cc": "can/LK2-11/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK2-11/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-11/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK2-11/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-11/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1545,12 +1569,12 @@
 "cc": null,
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK3-03/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-03/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK3-03/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-03/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1559,12 +1583,12 @@
 "cc": "can/LK3-06/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK3-06/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-06/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK3-06/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-06/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1573,12 +1597,12 @@
 "cc": "can/LK3-10/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK3-10/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-10/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK3-10/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-10/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1587,12 +1611,12 @@
 "cc": "can/LK1-16/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-16/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-16/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-16/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-16/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1601,12 +1625,12 @@
 "cc": "can/LK2-05A/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá HTLS",
-"can/LK2-05A/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-05A/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TTS, TTTĐ",
-"can/LK2-05A/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-05A/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1615,12 +1639,12 @@
 "cc": null,
 "ptg": [
 [
-"Phiếu tính giá HTLS",
-"can/LK3-05A/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-05A/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TTS, TTTĐ",
-"can/LK3-05A/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-05A/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1629,12 +1653,12 @@
 "cc": "can/LK1-18/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-18/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-18/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-18/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-18/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1643,12 +1667,12 @@
 "cc": "can/LK3-01/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK3-01/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-01/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK3-01/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-01/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1657,12 +1681,12 @@
 "cc": "can/LK1-22/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-22/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-22/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-22/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-22/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1671,12 +1695,12 @@
 "cc": "can/LK1-25/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-25/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-25/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-25/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-25/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1685,12 +1709,12 @@
 "cc": "can/LK2-01/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK2-01/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-01/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK2-01/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-01/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1699,12 +1723,12 @@
 "cc": "can/LK1-20/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-20/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-20/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-20/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-20/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1713,12 +1737,12 @@
 "cc": "can/LK1-19/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-19/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-19/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-19/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-19/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1727,12 +1751,12 @@
 "cc": "can/LK1-21/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK1-21/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-21/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK1-21/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK1-21/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1741,12 +1765,12 @@
 "cc": "can/LK2-12A/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá HTLS",
-"can/LK2-12A/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-12A/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TTS, TTTĐ",
-"can/LK2-12A/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-12A/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1755,12 +1779,12 @@
 "cc": "can/LK3-02/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá TLS",
-"can/LK3-02/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-02/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TS, TTTĐ",
-"can/LK3-02/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK3-02/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1769,12 +1793,12 @@
 "cc": "can/LK2-15A/chi-can.jpg",
 "ptg": [
 [
-"Phiếu tính giá HTLS",
-"can/LK2-15A/ptg-1.jpg"
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-15A/ptg-2.jpg"
 ],
 [
-"Phiếu tính giá TTS, TTTĐ",
-"can/LK2-15A/ptg-2.jpg"
+"Phiếu tính giá Vay HTLS",
+"can/LK2-15A/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1815,5 +1839,6 @@
 "1vSNtAWpwTp7Ln2xyZuv6H_JuR5QtRdAb",
 "1wF-FdgK3FB2Zj696l3PqjgL5WsMISGwm",
 "1x0EKLTjP1RnL-mNzElA7Qg2ejyjvC8t2"
-]
+],
+"tk_ver": 2
 }
