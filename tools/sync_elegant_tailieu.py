@@ -106,7 +106,8 @@ def main():
 
     # ---- thiết kế mẫu nhà ----
     dtk = os.path.join(tmp, 'tk')
-    ok_tk = gdown.download_folder(id=CFG['tl_tk'], output=dtk, quiet=True, remaining_ok=True)
+    try: ok_tk = gdown.download_folder(id=CFG['tl_tk'], output=dtk, quiet=True, remaining_ok=True)
+    except Exception as e: print('Lỗi tải thiết kế:', e); ok_tk = os.path.isdir(dtk) and any(f.endswith('.pdf') for f in os.listdir(dtk))
     if ok_tk:
         for fn in sorted(os.listdir(dtk)):
             if not fn.lower().endswith('.pdf'): continue
@@ -126,7 +127,18 @@ def main():
 
     # ---- PTG + ảnh chỉ căn ----
     dcc = os.path.join(tmp, 'cc')
-    ok_cc = gdown.download_folder(id=CFG['tl_can'], output=dcc, quiet=True, remaining_ok=True)
+    # liệt kê trước rồi tải từng file: file nào không công khai / bị giới hạn thì bỏ qua, không làm hỏng cả lượt
+    ok_cc = False
+    try:
+        lst = gdown.download_folder(id=CFG['tl_can'], output=dcc, quiet=True, remaining_ok=True, skip_download=True) or []
+    except Exception as e:
+        print('Không liệt kê được thư mục PTG:', e); lst = []
+    for it in lst:
+        try:
+            os.makedirs(os.path.dirname(it.local_path), exist_ok=True)
+            if gdown.download(id=it.id, output=it.local_path, quiet=True): ok_cc = True
+        except Exception as e:
+            print('  bỏ qua', it.path, '-', str(e)[:80])
     if ok_cc:
         shutil.rmtree(os.path.join(DA, 'can'), ignore_errors=True)
         for base, dirs, files in os.walk(dcc):
