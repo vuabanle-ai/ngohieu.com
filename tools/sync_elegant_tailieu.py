@@ -103,6 +103,22 @@ def ten_mau(fn):
 
 
 def nhan_trang(txt, st):
+    # ưu tiên dòng tên bản vẽ (MẶT BẰNG… / MẶT ĐỨNG… / MẶT CẮT…), tránh nhầm với ghi chú "COTE TRÊN MẶT ĐỨNG…"
+    ls = [l.strip().upper() for l in txt.split('\n') if re.match(r'^\s*MẶT (BẰNG|ĐỨNG|CẮT)\b[^:]*$', l.strip().upper())]
+    if ls:
+        t0 = max(ls, key=len)
+        if 'ĐỊNH VỊ' in t0: return None
+        m = re.match(r'MẶT (ĐỨNG|CẮT)\s*(.*)', t0)
+        if m:
+            k = re.sub(r'\s+', '', m[2]).replace(';', ', ')
+            return f'Mặt {m[1].lower()} {k}'.strip()
+        if 'VỊ TRÍ' in t0: return 'Vị trí lô đất'
+        if 'TUM' in t0: return 'Tầng tum'
+        if 'MÁI' in t0: return 'Mái'
+        m = re.search(r'TẦNG\s*(\d)', t0)
+        if m or t0.endswith('TẦNG'):
+            st['tang'] = int(m[1]) if m else st.get('tang', 0) + 1
+            return f'Tầng {st["tang"]}'
     t = txt.upper()
     if 'HỒ SƠ THIẾT KẾ' in t or 'BẢN VẼ THI CÔNG' in t and 'MẶT' not in t: return None
     if 'ĐỊNH VỊ' in t: return None
@@ -135,7 +151,8 @@ def main():
     dtk = os.path.join(tmp, 'tk')
     lst = [(i, n) for i, n, d in ls_public(CFG['tl_tk']) if not d and n.lower().endswith('.pdf')]
     ids = sorted(i for i, n in lst); out['tk_ids'] = ids
-    if ids and ids == old.get('tk_ids') and old.get('tk'):
+    TK_VER = 2; out['tk_ver'] = TK_VER        # đổi số khi đổi cách cắt / đặt tên bản vẽ để dựng lại
+    if ids and ids == old.get('tk_ids') and old.get('tk') and old.get('tk_ver') == TK_VER:
         ok_tk = False; print('Thiết kế không đổi, giữ bản cũ')
     else:
         ok_tk = False
@@ -192,7 +209,7 @@ def main():
                 elif low.endswith('.pdf'):
                     ims = [im for _, _, im in pdf_imgs(p, 1.4)]
                 else: continue
-                lab = re.sub(CODE, '', name).strip(' -_.') or 'Phiếu tính giá'
+                lab = re.sub(r'LK\s*\d\s*[-.]\s*\d{1,2}[A-Z]?\b', '', name, flags=re.I).strip(' -_.') or 'Phiếu tính giá'
                 if re.search(r'chỉ\s*căn|chi\s*can', name, re.I):
                     f = f'can/{code}/chi-can.jpg'; save_jpg(bo_logo(ims[0]), os.path.join(DA, f), 1400, 84); rec['cc'] = f
                 elif not da_ban:
@@ -200,14 +217,17 @@ def main():
                         f = f'can/{code}/ptg-{len(rec["ptg"]) + 1}.jpg'
                         save_jpg(im, os.path.join(DA, f), 1800, 84)
                         lab2 = re.sub(r'^PTG\s*', '', lab, flags=re.I)
+                        if re.search(r'HTLS|VAY', lab2, re.I): lab2 = 'Vay HTLS'
+                        elif re.search(r'TTS|TTTĐ|TTTD', lab2, re.I): lab2 = 'TTTĐ, TTS'
                         rec['ptg'].append([('Phiếu tính giá ' + lab2).strip() + (f' ({k + 1})' if len(ims) > 1 else ''), f])
+            rec['ptg'].sort(key=lambda x: (0 if 'TTTĐ' in x[0] else 1, x[0]))
             if rec['cc'] or rec['ptg']:
                 rec['ban'] = da_ban; out['can'][code] = rec
         print('tài liệu căn:', len(out['can']), 'căn')
     else:
         out['can'] = old.get('can', {}); print('Không tải được thư mục PTG + ảnh chỉ căn, giữ bản cũ')
 
-    same = {k: old.get(k) for k in ('tk', 'can', 'mau')} == {k: out[k] for k in ('tk', 'can', 'mau')}
+    same = {k: old.get(k) for k in ('tk', 'can', 'mau', 'tk_ver')} == {k: out.get(k) for k in ('tk', 'can', 'mau', 'tk_ver')}
     if same and old.get('updated'): out['updated'] = old['updated']
     json.dump(out, open(os.path.join(DA, 'tai-lieu-can.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('KHÔNG ĐỔI' if same else 'THAY ĐỔI')
