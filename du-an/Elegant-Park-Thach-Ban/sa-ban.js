@@ -115,21 +115,23 @@ function tilesIn(z, x0, z0, x1, z1) {
   return out;
 }
 function updateSat(now) {
-  if (now - satLast < 250) return; satLast = now;
+  if (now - satLast < 150) return; satLast = now;
   for (const T of SATT.values()) if (T.m) T.m.visible = false;
   if (!SAT_ON) return;
   const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360) * (FLAT ? 1 : 2.5), hw = hh * camera.aspect;
   const spm = canvas.clientHeight * renderer.getPixelRatio() / (2 * hh), tx = controls.target.x, tz = controls.target.z;
-  const zt = Math.max(13, Math.min(19, Math.round(Math.log2(146000 * spm / 0.49)) + 1));   // nét: 1 px ảnh ≤ 1 px màn hình, tối đa zoom 19
+  // ảnh Esri khu này nét nhất ở z18 (z19 chỉ phóng to lại, mờ và nặng): z18 quanh tâm nhìn, z17/z16 vòng ngoài, z14 nền xa
+  const zt = Math.max(14, Math.min(18, Math.round(Math.log2(146000 * spm / 0.886)) + 1));
   const want = [];
-  // nền thô luôn có (z13-14) + mức chi tiết theo độ phóng
-  for (const z of [...new Set([13, 14, Math.min(zt, 15), zt])]) {
-    const m = z < zt ? 2.2 : 1.25, L = tilesIn(z, tx - hw * m - 3000 * (z <= 14), tz - hh * m - 3000 * (z <= 14), tx + hw * m + 3000 * (z <= 14), tz + hh * m + 3000 * (z <= 14));
-    if (L.length > (z === zt ? 220 : 90)) continue;
-    for (const T of L) { T.used = ++satUse; if (T.m) T.m.visible = true; else if (!T.st) want.push(T) }
+  const rings = [[14, 6, 60], [Math.min(zt, 16), 3.2, 120], [Math.min(zt, 17), 2, 120], [zt, 1.3, 200]];
+  for (const [z, m, cap] of rings) {
+    const L = tilesIn(z, tx - hw * m - 600 * (z <= 14), tz - hh * m - 600 * (z <= 14), tx + hw * m + 600 * (z <= 14), tz + hh * m + 600 * (z <= 14));
+    // quá nhiều ô thì lấy những ô gần tâm nhìn nhất
+    const pick = L.length > cap ? L.map(T => [T, Math.hypot(...T.cs.reduce((a, c) => [a[0] + c[0] / 4, a[1] + c[1] / 4], [0, 0]).map((v, k) => v - (k ? tz : tx)))]).sort((a, b) => a[1] - b[1]).slice(0, cap).map(a => a[0]) : L;
+    for (const T of pick) { T.used = ++satUse; if (T.m) T.m.visible = true; else if (!T.st) want.push(T) }
   }
-  want.sort((a, b) => b.z - a.z);
-  for (const T of want) { if (satLoading >= 12) break; loadSat(T) }
+  want.sort((a, b) => a.z - b.z);   // nền thô hiện ngay, rồi nét dần (ô gần tâm trước)
+  for (const T of want) { if (satLoading >= 24) break; loadSat(T) }
   const live = [...SATT.values()].filter(T => T.st === 2);
   if (live.length > 480) live.sort((a, b) => a.used - b.used).slice(0, live.length - 260).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
 }
