@@ -1,0 +1,31 @@
+name: Xuất bảng hàng tổng hợp (cho Google Sheet)
+# Gom quỹ hàng các sa bàn thành CSV trong du-an/bang-hang-tong-hop/.
+# Google Sheet "Bảng hàng tổng hợp các dự án – Ngô Hiếu" đọc các file này bằng IMPORTDATA.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: xuat-bang-tong-hop
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  xuat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/xuat_bang_tong_hop.py
+      - name: Đẩy lên web nếu thay đổi
+        run: |
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add du-an/bang-hang-tong-hop
+          git diff --cached --quiet && { echo "Không đổi"; exit 0; }
+          git commit -m "Bảng hàng tổng hợp: cập nhật $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push
