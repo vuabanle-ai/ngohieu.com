@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "05:11 06/12/2026",
+"updated": "05:16 06/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -18,6 +18,7 @@
 "Phúc Lộc",
 "QCBest",
 "QHomes",
+"QLG",
 "STH",
 "SVH",
 "THP",
@@ -35,6 +36,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -50,6 +52,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 18367000000,
+"tcbg": "Thô"
+},
+{
+"src": "QLG",
+"gia": 18711792561,
 "tcbg": "Thô"
 },
 {
@@ -87,6 +94,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -102,6 +110,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 15249000000,
+"tcbg": "Thô"
+},
+{
+"src": "QLG",
+"gia": 15543464873,
 "tcbg": "Thô"
 },
 {
@@ -157,6 +170,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -172,6 +186,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 18605000000,
+"tcbg": "Thô"
+},
+{
+"src": "QLG",
+"gia": 18942107006,
 "tcbg": "Thô"
 },
 {
@@ -302,6 +321,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "THP",
 "Tân Thời Đại",
 "VSL",
@@ -318,6 +338,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 18724000000,
+"tcbg": "Thô"
+},
+{
+"src": "QLG",
+"gia": 19065828610,
 "tcbg": "Thô"
 },
 {
@@ -670,6 +695,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -686,6 +712,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 13606000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 13606012279,
 "tcbg": "Thô có thang"
 },
 {
@@ -796,8 +827,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
+"QLG",
 "SVH"
-]
+],
+"loai": "LK",
+"dt": "75",
+"dtxd": "249,2",
+"tcbg": "Thô có thang",
+"gia": 13314402816,
+"quy": "Độc quyền QLG"
 },
 "SX2-18": {
 "src": [
@@ -817,8 +855,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
+"QLG",
 "SVH"
-]
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "248.8",
+"tcbg": "Thô có thang",
+"gia": 13310167267,
+"quy": "Độc quyền QLG"
 },
 "SX2-20": {
 "src": [
@@ -1542,6 +1587,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -1559,6 +1605,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 13988000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 13988685987,
 "tcbg": "Thô có thang"
 },
 {
@@ -1965,6 +2016,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -1982,6 +2034,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 14503000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 14503766599,
 "tcbg": "Thô có thang"
 },
 {
@@ -2935,6 +2992,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -2952,6 +3010,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 13802000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 13802114126,
 "tcbg": "Thô có thang"
 },
 {
@@ -3414,6 +3477,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -3431,6 +3495,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 13659000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 13659911669,
 "tcbg": "Thô có thang"
 },
 {
@@ -3493,8 +3562,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
+"QLG",
 "SVH"
-]
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 13473339808,
+"quy": "Độc quyền QLG"
 },
 "SX5-08": {
 "src": [
@@ -3747,6 +3823,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -3764,6 +3841,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 16510000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 16510186660,
 "tcbg": "Thô có thang"
 },
 {
@@ -3817,8 +3899,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
+"QLG",
 "SVH"
-]
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "250.4",
+"tcbg": "Thô có thang",
+"gia": 13327109465,
+"quy": "Độc quyền QLG"
 },
 "SX5-32": {
 "src": [
@@ -3827,6 +3916,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -3849,6 +3939,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 14020000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 14020640385,
 "tcbg": "Thô có thang"
 },
 {
@@ -3898,6 +3993,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -3915,6 +4011,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 14326000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 14326445442,
 "tcbg": "Thô có thang"
 },
 {
@@ -4587,8 +4688,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
+"QLG",
 "SVH"
-]
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "279.4",
+"tcbg": "Thô có thang",
+"gia": 14313940050,
+"quy": "Độc quyền QLG"
 },
 "SX9-14": {
 "src": [
@@ -5807,10 +5915,16 @@
 "TL-1204": {
 "src": [
 "HD Homes",
+"QLG",
 "SVH",
 "Tân Thời Đại"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "360.9",
+"tcbg": "Hoàn thiện Tầng 1",
+"gia": 25183819196,
+"quy": "Độc quyền QLG"
 },
 "TL-1206": {
 "src": [
@@ -6161,6 +6275,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -6176,6 +6291,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 19346000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 19662643969,
 "tcbg": "Giãn xây"
 },
 {
@@ -6204,6 +6324,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "THP",
 "Tân Thời Đại",
 "VSL",
@@ -6220,6 +6341,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 19346000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 19662643969,
 "tcbg": "Giãn xây"
 },
 {
@@ -6253,6 +6379,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -6268,6 +6395,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 19346000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 19662643969,
 "tcbg": "Giãn xây"
 },
 {
@@ -7950,6 +8082,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -7965,6 +8098,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 22767000000,
+"tcbg": "Thô"
+},
+{
+"src": "QLG",
+"gia": 22767810941,
 "tcbg": "Thô"
 },
 {
@@ -8104,6 +8242,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -8119,6 +8258,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 15467000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 15736709742,
 "tcbg": "Giãn xây"
 },
 {
@@ -8147,6 +8291,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -8162,6 +8307,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 15825000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 15825275835,
 "tcbg": "Giãn xây"
 },
 {
@@ -8958,6 +9108,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -8973,6 +9124,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 40228000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 40891560629,
 "tcbg": "Giãn xây"
 },
 {
@@ -9053,6 +9209,7 @@
 "FS",
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -9068,6 +9225,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 29439000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 29972242827,
 "tcbg": "Giãn xây"
 },
 {
@@ -9119,6 +9281,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -9134,6 +9297,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 26686000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 28686397703,
 "tcbg": "Giãn xây"
 },
 {
@@ -9315,6 +9483,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -9330,6 +9499,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 54601000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 55431211718,
 "tcbg": "Giãn xây"
 },
 {
@@ -9688,6 +9862,7 @@
 "src": [
 "Mayhomes",
 "Newgen",
+"QLG",
 "Tân Thời Đại",
 "VSL",
 "Đất Việt"
@@ -9703,6 +9878,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 39116000000,
+"tcbg": "Giãn xây"
+},
+{
+"src": "QLG",
+"gia": 39765791002,
 "tcbg": "Giãn xây"
 },
 {
@@ -9872,6 +10052,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -9889,6 +10070,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 19805000000,
+"tcbg": "Thô không thang"
+},
+{
+"src": "QLG",
+"gia": 19805505497,
 "tcbg": "Thô không thang"
 },
 {
@@ -10702,6 +10888,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -10719,6 +10906,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 17462000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 17462284034,
 "tcbg": "Thô có thang"
 },
 {
@@ -11462,6 +11654,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -11479,6 +11672,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 19805000000,
+"tcbg": "Thô không thang"
+},
+{
+"src": "QLG",
+"gia": 19805505497,
 "tcbg": "Thô không thang"
 },
 {
@@ -11515,6 +11713,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại",
 "VSL",
@@ -11532,6 +11731,11 @@
 {
 "src": "Tân Thời Đại",
 "gia": 19790000000,
+"tcbg": "Thô không thang"
+},
+{
+"src": "QLG",
+"gia": 19790210299,
 "tcbg": "Thô không thang"
 },
 {
@@ -15626,13 +15830,16 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
+"QLG",
 "SVH",
 "Tân Thời Đại"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.4",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 14248886533,
+"quy": "Độc quyền QLG"
 },
 "VT47-50": {
 "src": [
