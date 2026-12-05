@@ -1,5 +1,5 @@
 {
- "updated": "14:41 05/12/2026",
+ "updated": "15:06 05/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -41,7 +41,7 @@
    "MV"
   ],
   "HK-49": [
-   "FSQC"
+   "DML"
   ],
   "HK-55": [
    "HDHQC",
@@ -190,7 +190,6 @@
    "VIC"
   ],
   "TC1-78": [
-   "DML",
    "THP"
   ],
   "TC1-82": [
@@ -437,9 +436,6 @@
    "RM",
    "THP"
   ],
-  "TV-41": [
-   "DML"
-  ],
   "TV-45": [
    "SSM"
   ],
@@ -685,6 +681,10 @@
    "why": "không còn trên bảng hàng"
   },
   "TV-11": {
+   "since": "05/12/2026",
+   "why": "không còn trên bảng hàng"
+  },
+  "TV-41": {
    "since": "05/12/2026",
    "why": "không còn trên bảng hàng"
   },
@@ -1009,14 +1009,6 @@
     "MD",
     "THP",
     "VHS"
-   ]
-  },
-  "TC3-27": {
-   "dq": [
-    "VIC"
-   ],
-   "boi_do": [
-    "DML"
    ]
   },
   "TC3-35": {
