@@ -1,5 +1,5 @@
 {
- "updated": "12:31 05/12/2026",
+ "updated": "12:41 05/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -183,7 +183,6 @@
    "NSLQC",
    "RM",
    "RMQC",
-   "THP",
    "VHS",
    "VIC"
   ],
@@ -257,9 +256,7 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC"
   ],
@@ -404,11 +401,20 @@
    "VHS",
    "VIC"
   ],
+  "TV-11": [
+   "RM"
+  ],
   "TV-17": [
    "THP"
   ],
   "TV-19": [
    "DV"
+  ],
+  "TV-21": [
+   "RM"
+  ],
+  "TV-23": [
+   "RM"
   ],
   "TV-25": [
    "VHS"
@@ -682,10 +688,6 @@
    "since": "30/11/2026",
    "why": "không còn trên bảng hàng"
   },
-  "TV-23": {
-   "since": "05/12/2026",
-   "why": "không còn trên bảng hàng"
-  },
   "TV-43": {
    "since": "05/12/2026",
    "why": "bôi đỏ"
@@ -939,7 +941,8 @@
     "VIC"
    ],
    "boi_do": [
-    "MD"
+    "MD",
+    "THP"
    ]
   },
   "TC2-32": {
@@ -956,12 +959,12 @@
    "dq": [
     "DML",
     "NSL",
-    "RM",
     "SSM",
     "VIC"
    ],
    "boi_do": [
-    "MD"
+    "MD",
+    "THP"
    ]
   },
   "TC2-44": {
