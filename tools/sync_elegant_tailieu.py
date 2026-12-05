@@ -21,6 +21,33 @@ CODE = re.compile(r'LK\s*(\d)\s*[-.]\s*(\d{1,2})\s*([A-Z]?)(?![0-9])', re.I)
 VN_TZ = datetime.timezone(datetime.timedelta(hours=7))
 
 
+import urllib.request, html as _html
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) ngohieu-sync'}
+
+
+def _get(u, t=60):
+    for k in range(3):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+        except Exception as e: err = e; import time; time.sleep(2 + 3 * k)
+    print('  lỗi', u[:80], err); return None
+
+
+def ls_public(fid):
+    """liệt kê thư mục Drive công khai: [(id, tên, là_thư_mục)]"""
+    h = _get(f'https://drive.google.com/embeddedfolderview?id={fid}')
+    if not h: return []
+    h = h.decode('utf-8', 'ignore')
+    return [(m[1], _html.unescape(m[3]).strip(), '/folders/' in m[2]) for m in
+            re.finditer(r'<div class="flip-entry" id="entry-([\w-]+)"(.*?)<div class="flip-entry-title">(.*?)</div>', h, re.S)]
+
+
+def tai(fid, path):
+    b = _get(f'https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t', 120)
+    if not b or b[:200].lstrip().lower().startswith((b'<!doctype', b'<html')):
+        print('  bỏ qua', os.path.basename(path)); return False
+    os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'wb').write(b); return True
+
+
 def code_of(s):
     m = CODE.search(s.upper())
     return f'LK{m[1]}-{int(m[2]):02d}{m[3].upper()}' if m else None
@@ -106,8 +133,14 @@ def main():
 
     # ---- thiết kế mẫu nhà ----
     dtk = os.path.join(tmp, 'tk')
-    try: ok_tk = gdown.download_folder(id=CFG['tl_tk'], output=dtk, quiet=True, remaining_ok=True)
-    except Exception as e: print('Lỗi tải thiết kế:', e); ok_tk = os.path.isdir(dtk) and any(f.endswith('.pdf') for f in os.listdir(dtk))
+    lst = [(i, n) for i, n, d in ls_public(CFG['tl_tk']) if not d and n.lower().endswith('.pdf')]
+    ids = sorted(i for i, n in lst); out['tk_ids'] = ids
+    if ids and ids == old.get('tk_ids') and old.get('tk'):
+        ok_tk = False; print('Thiết kế không đổi, giữ bản cũ')
+    else:
+        ok_tk = False
+        for i, n in lst:
+            if tai(i, os.path.join(dtk, n)): ok_tk = True
     if ok_tk:
         for fn in sorted(os.listdir(dtk)):
             if not fn.lower().endswith('.pdf'): continue
@@ -123,22 +156,26 @@ def main():
             if pages and mau not in out['tk']: out['tk'][mau] = pages
             print('thiết kế', mau, len(pages), 'trang')
     else:
-        out['tk'] = old.get('tk', {}); print('Không tải được thư mục thiết kế, giữ bản cũ')
+        out['tk'] = old.get('tk', {})
+        if not out['tk_ids']: out['tk_ids'] = old.get('tk_ids', [])
 
     # ---- PTG + ảnh chỉ căn ----
     dcc = os.path.join(tmp, 'cc')
-    # liệt kê trước rồi tải từng file: file nào không công khai / bị giới hạn thì bỏ qua, không làm hỏng cả lượt
+    # liệt kê bằng trang nhúng thư mục công khai, tải thẳng từng file (nhanh, file lỗi thì bỏ qua)
     ok_cc = False
-    try:
-        lst = gdown.download_folder(id=CFG['tl_can'], output=dcc, quiet=True, remaining_ok=True, skip_download=True) or []
-    except Exception as e:
-        print('Không liệt kê được thư mục PTG:', e); lst = []
-    for it in lst:
-        try:
-            os.makedirs(os.path.dirname(it.local_path), exist_ok=True)
-            if gdown.download(id=it.id, output=it.local_path, quiet=True): ok_cc = True
-        except Exception as e:
-            print('  bỏ qua', it.path, '-', str(e)[:80])
+    for sid, sname, sdir in ls_public(CFG['tl_can']):
+        if not sdir: continue
+        sub = os.path.join(dcc, sname)
+        kids = ls_public(sid)
+        if 'ĐÃ BÁN' in sname.upper() or 'DA BAN' in sname.upper():      # thư mục "1. Đã bán": mỗi căn 1 thư mục con
+            for cid, cname, cdir in kids:
+                if cdir: kids2 = [(x, n, d, os.path.join(sub, cname)) for x, n, d in ls_public(cid)]
+                else: kids2 = [(cid, cname, cdir, sub)]
+                for fid, fn, fd, dd in kids2:
+                    if not fd and tai(fid, os.path.join(dd, fn)): ok_cc = True
+            continue
+        for fid, fn, fd in kids:
+            if not fd and tai(fid, os.path.join(sub, fn)): ok_cc = True
     if ok_cc:
         shutil.rmtree(os.path.join(DA, 'can'), ignore_errors=True)
         for base, dirs, files in os.walk(dcc):
