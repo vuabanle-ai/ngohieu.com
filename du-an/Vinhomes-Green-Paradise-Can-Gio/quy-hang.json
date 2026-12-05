@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:09 05/12/2026",
+"updated": "10:51 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -2649,8 +2649,19 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"VHS"
+],
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "308.9",
+"tcbg": "Bàn giao thô - có thang",
+"gia": 16366303756,
+"bg": {
+"tttd": 16283803756,
+"tts": 15064696919,
+"vay": 16855607780
+}
 },
 "SX31-24": {
 "src": [
@@ -6988,12 +6999,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"VHS"
 ],
-"loai": "LK",
+"loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "241.4",
-"tcbg": "Thô (không thang)"
+"tcbg": "Bàn giao thô - không thang",
+"gia": 15296065602
 },
 "TL-877": {
 "src": [
@@ -10399,9 +10412,14 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"VHS"
 ],
-"tcbg": "14/09/2026"
+"loai": "Liền kề",
+"dt": "100.0",
+"dtxd": "325.3",
+"tcbg": "Bàn giao thô - không thang",
+"gia": 16541441304
 },
 "VT-140": {
 "src": [
@@ -16628,12 +16646,14 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"VHS"
 ],
-"loai": "SL",
+"loai": "Biệt thự Song lập",
 "dt": "270.0",
 "dtxd": "448.6",
-"tcbg": "Thô (không thang)"
+"tcbg": "Bàn giao thô - không thang",
+"gia": 36207633287
 },
 "VT47A-43": {
 "src": [
@@ -17731,8 +17751,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"VHS"
+],
+"loai": "Biệt thự Song lập",
+"dt": "270.0",
+"dtxd": "442.1",
+"tcbg": "Bàn giao thô - có thang",
+"gia": 33091707692
 },
 "VT56-32": {
 "src": [
@@ -18065,8 +18091,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"VHS"
+],
+"loai": "Biệt thự Song lập",
+"dt": "233.8",
+"dtxd": "381.8",
+"tcbg": "Bàn giao thô - có thang",
+"gia": 27806227548
 },
 "VT57-43": {
 "src": [
@@ -18159,7 +18191,6 @@
 "QLG",
 "SVH",
 "Tân Thời Đại",
-"VSL",
 "Việt Á Land",
 "Đất Việt"
 ],
@@ -18197,17 +18228,12 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "VSL",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Newgen",
 "gia": 13988685987,
 "tcbg": "Thô có thang"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng VSL bôi đỏ"
 },
 "TL-127": {
 "src": [
