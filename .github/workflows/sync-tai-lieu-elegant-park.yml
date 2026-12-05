@@ -1,0 +1,35 @@
+name: Tài liệu từng căn Elegant Park (PTG, ảnh chỉ căn, thiết kế)
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/sync_elegant_tailieu.py', 'tools/elegant-mau.json', '.github/workflows/sync-tai-lieu-elegant-park.yml']
+concurrency:
+  group: sync-tai-lieu-elegant-park
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install gdown==5.2.0 pymupdf==1.24.10 pillow==10.4.0
+      - name: Tải PTG, ảnh chỉ căn, bản vẽ thiết kế từ Drive F1
+        run: python3 tools/sync_elegant_tailieu.py
+      - name: Đẩy lên web nếu tài liệu thay đổi
+        run: |
+          D=du-an/Elegant-Park-Thach-Ban
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add -A $D/can $D/tk $D/tai-lieu-can.json
+          if git diff --cached --quiet; then echo "Không đổi"; exit 0; fi
+          git commit -m "Elegant Park: cập nhật PTG, ảnh chỉ căn, thiết kế từng căn $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push
