@@ -83,7 +83,7 @@ for (const [f, u0, uw] of parts) {
   g.renderOrder = -1; g.rotation.x = -Math.PI / 2; g.position.x = -W / 2 + W * (u0 + uw / 2); g.receiveShadow = true; scene.add(g);
 }
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0xc3d3b8 }));
-sea.rotation.x = -Math.PI / 2; sea.position.y = -6; scene.add(sea);
+sea.rotation.x = -Math.PI / 2; sea.position.y = -6; sea.renderOrder = -30; scene.add(sea);   // nền dự phòng khi chưa tải được ảnh vệ tinh
 
 // ---------- ảnh vệ tinh (Esri World Imagery) xung quanh dự án: căn theo dãy liền kề Elegant Park Villa và đường Thạch Bàn ----------
 const GEO = {"A": [[0.129039959, -0.150992558], [0.150992559, 0.129039958]], "b": [81.774, 139.2503], "X0": 26024, "Y0": 14425};
