@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/sync_elegant_tailieu.py', 'tools/elegant-mau.json', '.github/workflows/sync-tai-lieu-elegant-park.yml']
+    paths: ['tools/sync_elegant_tailieu.py', 'tools/nguon-elegant-park.json', 'tools/elegant-mau.json', '.github/workflows/sync-tai-lieu-elegant-park.yml']
 concurrency:
   group: sync-tai-lieu-elegant-park
   cancel-in-progress: false
@@ -23,12 +23,20 @@ jobs:
       - run: pip install gdown==5.2.0 pymupdf==1.24.10 pillow==10.4.0
       - name: Tải PTG, ảnh chỉ căn, bản vẽ thiết kế từ Drive F1
         run: python3 tools/sync_elegant_tailieu.py
+      - name: Ảnh MB tiện ích (nền sa bàn 3D, tải 1 lần)
+        run: |
+          D=du-an/Elegant-Park-Thach-Ban
+          if [ ! -f $D/_src/mb-tien-ich.jpg ]; then
+            mkdir -p $D/_src
+            gdown --id 1F1ImoQCEMMaia20KZPrrWoS5CTBWAIw1 -O /tmp/mb.jpg -q || true
+            [ -s /tmp/mb.jpg ] && python3 -c "from PIL import Image; Image.MAX_IMAGE_PIXELS=None; im=Image.open('/tmp/mb.jpg').convert('RGB'); print(im.size); im.thumbnail((6000,6000)); im.save('$D/_src/mb-tien-ich.jpg',quality=88)" || true
+          fi
       - name: Đẩy lên web nếu tài liệu thay đổi
         run: |
           D=du-an/Elegant-Park-Thach-Ban
           git config user.name "ngohieu-bot"
           git config user.email "ngohieu-bot@users.noreply.github.com"
-          git add -A $D/can $D/tk $D/tai-lieu-can.json
+          git add -A $D/can $D/tk $D/tai-lieu-can.json $D/_src
           if git diff --cached --quiet; then echo "Không đổi"; exit 0; fi
           git commit -m "Elegant Park: cập nhật PTG, ảnh chỉ căn, thiết kế từng căn $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true

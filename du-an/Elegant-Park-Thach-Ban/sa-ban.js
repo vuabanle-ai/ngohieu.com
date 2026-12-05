@@ -447,6 +447,7 @@ function select(L, fly) {
   }
   $('cRows').innerHTML = html;
   extras(L, q);
+  taiLieuCan(L);
   $('card').classList.add('show');
   if (fly) flyTo(L.cx, L.cz, FLAT ? 70 : 95, FLAT ? .9 : .78, FLAT ? 0 : L.ax && L.front != null ? frontAz(L) : controls.getAzimuthalAngle());
 }
@@ -467,6 +468,24 @@ function extras(L, q) {
   const img = chiCan(L); $('ccImg').src = img.toDataURL('image/jpeg', .9);
   const links = (q?.anh || []).map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Ảnh căn ${q.anh.length > 1 ? i + 1 : ''} ›</a>`).join(' ');
   $('ccLinks').innerHTML = links;
+}
+// ---------- tài liệu căn từ chủ đầu tư / F1: phiếu tính giá, ảnh chỉ căn, bản vẽ thiết kế mẫu nhà ----------
+let TLC = null;
+fetch('tai-lieu-can.json?v=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : null).then(d => { TLC = d; if (curL) taiLieuCan(curL) }).catch(() => {});
+function taiLieuCan(L) {
+  const box = $('tlc'); if (!TLC) { box.hidden = true; return }
+  const c = TLC.can?.[L.code] || {}, mau = TLC.mau?.[L.code], tk = mau && TLC.tk?.[mau];
+  const G = [], sec = [];
+  const add = (title, note, list, cls) => {
+    if (!list.length) return; const i0 = G.length; list.forEach(x => G.push(x));
+    sec.push(`<div class="tlh">${title}${note ? `<small>${note}</small>` : ''}</div><div class="tlg ${cls || ''}">` +
+      list.map((x, k) => `<button type="button" data-g="${i0 + k}"><img loading="lazy" src="${x[1]}" alt="${x[0]}"><span>${x[0]}</span></button>`).join('') + '</div>');
+  };
+  if (!SOLD[L.code]) add('Phiếu tính giá ' + L.code, 'CSBH hiện hành', c.ptg || [], 'ptg');
+  if (c.cc) add('Ảnh chỉ căn ' + L.code, '', [['Ảnh chỉ căn ' + L.code, c.cc]], 'ptg');
+  if (tk) add('Thiết kế mẫu nhà ' + mau, tk.length + ' bản vẽ', tk);
+  box.hidden = !sec.length; box.innerHTML = sec.join('');
+  box.onclick = e => { const b = e.target.closest('button[data-g]'); if (b) window.openGal && window.openGal(G, +b.dataset.g, L.code + (mau ? ' · mẫu ' + mau : '')) };
 }
 $('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ptgKey = b.dataset.k; extras(curL, curQ); window.__track && window.__track('xem_ptg', { code: curL.code, plan: ptgKey }) };
 async function save(cn, name) {
