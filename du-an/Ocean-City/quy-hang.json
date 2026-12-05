@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:25 05/12/2026",
+"updated": "17:45 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -9703,6 +9703,7 @@
 },
 "ĐLBM-173": {
 "src": [
+"Phúc Lộc",
 "SSM",
 "Đất Việt"
 ],
@@ -9720,6 +9721,11 @@
 "offers": [
 {
 "src": "Đất Việt",
+"gia": 23023219643,
+"tcbg": "Thô"
+},
+{
+"src": "Phúc Lộc",
 "gia": 23023219643,
 "tcbg": "Thô"
 },
