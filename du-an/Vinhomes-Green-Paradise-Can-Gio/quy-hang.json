@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:51 05/12/2026",
+"updated": "17:55 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -5814,41 +5814,23 @@
 }
 ]
 },
-"TL-1189": {
-"src": [
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "353.4",
-"tcbg": "Hoàn thiện tầng 2",
-"gia": 23175684007
-},
 "TL-1190": {
 "src": [
 "HD Homes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
-"Việt Á Land"
+"Tân Thời Đại"
 ],
-"loai": "LK",
+"loai": "Hoàn thiện Tầng 1",
 "dt": "100.0",
-"dtxd": "353.5",
-"tcbg": "Hoàn thiện tầng 3",
-"gia": 23175684008,
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 23175684008,
-"tcbg": "Hoàn thiện tầng 3"
-},
-{
-"src": "QCBest",
+"dtxd": "353.3",
+"tcbg": "LK",
 "gia": 25094659314,
-"tcbg": "LK"
+"bg": {
+"tttd": 20925000000,
+"tts": 19359000000,
+"vay": 25889000000
 }
-]
 },
 "TL-1192": {
 "src": [
@@ -11605,9 +11587,27 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land",
+"Việt Á Land 2"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "150.0",
+"dtxd": "320.5",
+"tcbg": "Thô không thang",
+"gia": 23790963134,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 23790963134,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Việt Á Land 2",
+"gia": 23790963134,
+"tcbg": "Thô không thang"
+}
+]
 },
 "VT-90": {
 "src": [
@@ -14660,7 +14660,26 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"Việt Á Land",
+"Việt Á Land 2"
+],
+"loai": "BTSL",
+"dt": "234.4",
+"dtxd": "383.3",
+"tcbg": "Thô có thang",
+"gia": 26711287759,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 26711287759,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Việt Á Land 2",
+"gia": 26711287759,
+"tcbg": "Thô có thang"
+}
 ]
 },
 "VT41-89": {
@@ -18608,6 +18627,13 @@
 "dtxd": "438.4",
 "tcbg": "Thô có thang",
 "gia": 28111043702
+},
+"TL-1189": {
+"loai": "LK",
+"dt": "100.0",
+"gia": 23175684007,
+"since": "05/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "TL-119": {
 "since": "30/11/2026",
