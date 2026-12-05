@@ -1,0 +1,1819 @@
+{
+"updated": "19:08 05/12/2026",
+"mau": {
+"LK1-01": "LK9",
+"LK1-02": "SH2",
+"LK1-03": "SH1A-1",
+"LK1-05A": "SH1A",
+"LK1-05": "SH1A-1",
+"LK1-06": "SH1A",
+"LK1-07": "SH1A-1",
+"LK1-08": "SH3",
+"LK1-09": "SH4",
+"LK1-10": "SH1B-1",
+"LK1-11": "SH1B",
+"LK1-12": "SH1B-1",
+"LK1-12A": "SH1C",
+"LK1-24": "LK4B-1",
+"LK1-25": "LK4A-1",
+"LK1-26": "LK4A",
+"LK1-27": "LK4A-1",
+"LK1-28": "LK4C",
+"LK1-15A": "SH1C-1",
+"LK1-15": "SH1B-1",
+"LK1-16": "SH1B",
+"LK1-17": "SH1B-1",
+"LK1-18": "SH5",
+"LK1-19": "LK5",
+"LK1-20": "LK4A-1",
+"LK1-21": "LK4A",
+"LK1-22": "LK4A-1",
+"LK1-23": "LK4B",
+"LK2-01": "LK2-1",
+"LK2-02": "LK2",
+"LK2-03": "LK3",
+"LK2-05A": "LK1A1-1",
+"LK2-05": "LK1A1",
+"LK2-06": "LK1A1-1",
+"LK2-07": "LK1B1",
+"LK2-08": "LK1B",
+"LK2-09": "LK1A",
+"LK2-10": "LK1A-1",
+"LK2-11": "LK1A",
+"LK2-12": "LK1A-1",
+"LK2-12A": "LK1A",
+"LK2-15A": "LK1B-1",
+"LK3-01": "LK6",
+"LK3-02": "LK8A",
+"LK3-03": "LK8A-1",
+"LK3-05A": "LK8A",
+"LK3-05": "LK8A-1",
+"LK3-06": "LK8B",
+"LK3-07": "LK8B-1",
+"LK3-08": "LK8A",
+"LK3-09": "LK8A-1",
+"LK3-10": "LK7"
+},
+"tk": {
+"LK1A": [
+[
+"Vị trí lô đất",
+"tk/LK1A/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK1A/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK1A/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK1A/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK1A/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK1A/6.webp"
+],
+[
+"Mái",
+"tk/LK1A/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1A/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK1A/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK1A/10.webp"
+]
+],
+"LK1A-1": [
+[
+"Vị trí lô đất",
+"tk/LK1A-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK1A-1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK1A-1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK1A-1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK1A-1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK1A-1/6.webp"
+],
+[
+"Mái",
+"tk/LK1A-1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1A-1/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK1A-1/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK1A-1/10.webp"
+]
+],
+"LK1B1": [
+[
+"Vị trí lô đất",
+"tk/LK1B1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK1B1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK1B1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK1B1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK1B1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK1B1/6.webp"
+],
+[
+"Mái",
+"tk/LK1B1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1B1/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK1B1/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK1B1/10.webp"
+]
+],
+"LK1A1": [
+[
+"Vị trí lô đất",
+"tk/LK1A1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK1A1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK1A1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK1A1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK1A1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK1A1/6.webp"
+],
+[
+"Mái",
+"tk/LK1A1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1A1/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK1A1/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK1A1/10.webp"
+]
+],
+"LK1A1-1": [
+[
+"Vị trí lô đất",
+"tk/LK1A1-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK1A1-1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK1A1-1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK1A1-1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK1A1-1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK1A1-1/6.webp"
+],
+[
+"Mái",
+"tk/LK1A1-1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1A1-1/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK1A1-1/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK1A1-1/10.webp"
+]
+],
+"LK1B": [
+[
+"Vị trí lô đất",
+"tk/LK1B/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK1B/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK1B/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK1B/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK1B/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK1B/6.webp"
+],
+[
+"Mái",
+"tk/LK1B/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1B/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK1B/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK1B/10.webp"
+]
+],
+"LK2-1": [
+[
+"Vị trí lô đất",
+"tk/LK2-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK2-1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK2-1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK2-1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK2-1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK2-1/6.webp"
+],
+[
+"Mái",
+"tk/LK2-1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK2-1/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK2-1/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK2-1/10.webp"
+]
+],
+"LK3": [
+[
+"Vị trí lô đất",
+"tk/LK3/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK3/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK3/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK3/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK3/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK3/6.webp"
+],
+[
+"Mái",
+"tk/LK3/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK3/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK3/9.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK3/10.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK3/11.webp"
+]
+],
+"LK4A": [
+[
+"Vị trí lô đất",
+"tk/LK4A/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK4A/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK4A/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK4A/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK4A/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK4A/6.webp"
+],
+[
+"Mái",
+"tk/LK4A/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4A/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4A/9.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4A/10.webp"
+]
+],
+"LK4A-1": [
+[
+"Tầng 1",
+"tk/LK4A-1/1.webp"
+],
+[
+"Tầng 2",
+"tk/LK4A-1/2.webp"
+],
+[
+"Tầng 3",
+"tk/LK4A-1/3.webp"
+],
+[
+"Tầng 4",
+"tk/LK4A-1/4.webp"
+],
+[
+"Tầng tum",
+"tk/LK4A-1/5.webp"
+],
+[
+"Mái",
+"tk/LK4A-1/6.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4A-1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4A-1/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4A-1/9.webp"
+]
+],
+"LK4B": [
+[
+"Vị trí lô đất",
+"tk/LK4B/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK4B/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK4B/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK4B/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK4B/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK4B/6.webp"
+],
+[
+"Mái",
+"tk/LK4B/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4B/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK4B/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK4B/10.webp"
+]
+],
+"LK4B-1": [
+[
+"Vị trí lô đất",
+"tk/LK4B-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK4B-1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK4B-1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK4B-1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK4B-1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK4B-1/6.webp"
+],
+[
+"Mái",
+"tk/LK4B-1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4B-1/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK4B-1/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK4B-1/10.webp"
+]
+],
+"LK4C": [
+[
+"Vị trí lô đất",
+"tk/LK4C/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK4C/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK4C/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK4C/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK4C/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK4C/6.webp"
+],
+[
+"Mái",
+"tk/LK4C/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK4C/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK4C/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK4C/10.webp"
+]
+],
+"LK5": [
+[
+"Vị trí lô đất",
+"tk/LK5/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK5/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK5/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK5/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK5/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK5/6.webp"
+],
+[
+"Mái",
+"tk/LK5/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK5/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK5/9.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK5/10.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK5/11.webp"
+]
+],
+"LK6": [
+[
+"Vị trí lô đất",
+"tk/LK6/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK6/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK6/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK6/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK6/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK6/6.webp"
+],
+[
+"Mái",
+"tk/LK6/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK6/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK6/9.webp"
+],
+[
+"Mặt đứng",
+"tk/LK6/10.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK6/11.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK6/12.webp"
+]
+],
+"LK7": [
+[
+"Vị trí lô đất",
+"tk/LK7/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK7/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK7/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK7/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK7/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK7/6.webp"
+],
+[
+"Mái",
+"tk/LK7/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK7/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK7/9.webp"
+],
+[
+"Mặt đứng",
+"tk/LK7/10.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK7/11.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK7/12.webp"
+]
+],
+"LK8A": [
+[
+"Vị trí lô đất",
+"tk/LK8A/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK8A/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK8A/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK8A/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK8A/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK8A/6.webp"
+],
+[
+"Mái",
+"tk/LK8A/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK8A/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK8A/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK8A/10.webp"
+]
+],
+"LK8A-1": [
+[
+"Vị trí lô đất",
+"tk/LK8A-1/1.webp"
+],
+[
+"Mái",
+"tk/LK8A-1/2.webp"
+],
+[
+"Mặt đứng",
+"tk/LK8A-1/3.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK8A-1/4.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK8A-1/5.webp"
+]
+],
+"LK8B": [
+[
+"Vị trí lô đất",
+"tk/LK8B/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK8B/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK8B/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK8B/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK8B/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK8B/6.webp"
+],
+[
+"Mái",
+"tk/LK8B/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK8B/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK8B/9.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK8B/10.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK8B/11.webp"
+]
+],
+"LK8B-1": [
+[
+"Vị trí lô đất",
+"tk/LK8B-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK8B-1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK8B-1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK8B-1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK8B-1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK8B-1/6.webp"
+],
+[
+"Mái",
+"tk/LK8B-1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK8B-1/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK8B-1/9.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK8B-1/10.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK8B-1/11.webp"
+]
+],
+"LK9": [
+[
+"Vị trí lô đất",
+"tk/LK9/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK9/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK9/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK9/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK9/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK9/6.webp"
+],
+[
+"Mái",
+"tk/LK9/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK9/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK9/9.webp"
+],
+[
+"Mặt cắt",
+"tk/LK9/10.webp"
+],
+[
+"Mặt cắt",
+"tk/LK9/11.webp"
+]
+],
+"SH1A": [
+[
+"Vị trí lô đất",
+"tk/SH1A/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH1A/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH1A/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH1A/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1A/5.webp"
+],
+[
+"Tầng 4",
+"tk/SH1A/6.webp"
+],
+[
+"Tầng 5",
+"tk/SH1A/7.webp"
+]
+],
+"SH1A-1": [
+[
+"Vị trí lô đất",
+"tk/SH1A-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH1A-1/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH1A-1/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH1A-1/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1A-1/5.webp"
+],
+[
+"Tầng 4",
+"tk/SH1A-1/6.webp"
+],
+[
+"Tầng 5",
+"tk/SH1A-1/7.webp"
+]
+],
+"SH1B": [
+[
+"Vị trí lô đất",
+"tk/SH1B/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH1B/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH1B/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH1B/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1B/5.webp"
+],
+[
+"Tầng 4",
+"tk/SH1B/6.webp"
+],
+[
+"Tầng 5",
+"tk/SH1B/7.webp"
+]
+],
+"SH1B-1": [
+[
+"Vị trí lô đất",
+"tk/SH1B-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH1B-1/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH1B-1/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH1B-1/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1B-1/5.webp"
+],
+[
+"Tầng 4",
+"tk/SH1B-1/6.webp"
+],
+[
+"Tầng 5",
+"tk/SH1B-1/7.webp"
+]
+],
+"SH1C": [
+[
+"Vị trí lô đất",
+"tk/SH1C/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH1C/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH1C/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH1C/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1C/5.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1C/6.webp"
+],
+[
+"Tầng 4",
+"tk/SH1C/7.webp"
+],
+[
+"Tầng 5",
+"tk/SH1C/8.webp"
+]
+],
+"SH1C-1": [
+[
+"Vị trí lô đất",
+"tk/SH1C-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH1C-1/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH1C-1/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH1C-1/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1C-1/5.webp"
+],
+[
+"Mặt đứng",
+"tk/SH1C-1/6.webp"
+],
+[
+"Tầng 4",
+"tk/SH1C-1/7.webp"
+],
+[
+"Tầng 5",
+"tk/SH1C-1/8.webp"
+]
+],
+"SH2": [
+[
+"Vị trí lô đất",
+"tk/SH2/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH2/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH2/3.webp"
+],
+[
+"Mái",
+"tk/SH2/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH2/5.webp"
+],
+[
+"Tầng 4",
+"tk/SH2/6.webp"
+],
+[
+"Tầng 5",
+"tk/SH2/7.webp"
+]
+],
+"SH3": [
+[
+"Vị trí lô đất",
+"tk/SH3/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH3/2.webp"
+],
+[
+"Tầng 2",
+"tk/SH3/3.webp"
+],
+[
+"Tầng 3",
+"tk/SH3/4.webp"
+],
+[
+"Tầng 4",
+"tk/SH3/5.webp"
+],
+[
+"Mái",
+"tk/SH3/6.webp"
+],
+[
+"Mặt đứng",
+"tk/SH3/7.webp"
+],
+[
+"Mặt đứng",
+"tk/SH3/8.webp"
+],
+[
+"Mặt đứng",
+"tk/SH3/9.webp"
+],
+[
+"Tầng 5",
+"tk/SH3/10.webp"
+],
+[
+"Tầng 6",
+"tk/SH3/11.webp"
+]
+],
+"SH4": [
+[
+"Vị trí lô đất",
+"tk/SH4/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH4/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH4/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH4/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH4/5.webp"
+],
+[
+"Tầng 4",
+"tk/SH4/6.webp"
+],
+[
+"Tầng 5",
+"tk/SH4/7.webp"
+]
+],
+"SH5": [
+[
+"Vị trí lô đất",
+"tk/SH5/1.webp"
+],
+[
+"Tầng 1",
+"tk/SH5/2.webp"
+],
+[
+"Tầng 3",
+"tk/SH5/3.webp"
+],
+[
+"Tầng tum",
+"tk/SH5/4.webp"
+],
+[
+"Mặt đứng",
+"tk/SH5/5.webp"
+],
+[
+"Mặt đứng",
+"tk/SH5/6.webp"
+],
+[
+"Tầng 4",
+"tk/SH5/7.webp"
+],
+[
+"Tầng 5",
+"tk/SH5/8.webp"
+]
+],
+"LK2": [
+[
+"Vị trí lô đất",
+"tk/LK2/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK2/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK2/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK2/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK2/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK2/6.webp"
+],
+[
+"Mái",
+"tk/LK2/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK2/8.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK2/9.webp"
+],
+[
+"Mặt cắt B-B",
+"tk/LK2/10.webp"
+]
+],
+"LK1B-1": [
+[
+"Vị trí lô đất",
+"tk/LK1B-1/1.webp"
+],
+[
+"Tầng 1",
+"tk/LK1B-1/2.webp"
+],
+[
+"Tầng 2",
+"tk/LK1B-1/3.webp"
+],
+[
+"Tầng 3",
+"tk/LK1B-1/4.webp"
+],
+[
+"Tầng 4",
+"tk/LK1B-1/5.webp"
+],
+[
+"Tầng tum",
+"tk/LK1B-1/6.webp"
+],
+[
+"Mái",
+"tk/LK1B-1/7.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1B-1/8.webp"
+],
+[
+"Mặt đứng",
+"tk/LK1B-1/9.webp"
+],
+[
+"Mặt cắt A-A",
+"tk/LK1B-1/10.webp"
+]
+]
+},
+"can": {
+"LK2-10": {
+"cc": "can/LK2-10/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK2-10/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK2-10/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-26": {
+"cc": "can/LK1-26/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-26/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-26/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-05": {
+"cc": "can/LK2-05/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK2-05/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK2-05/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-07": {
+"cc": "can/LK2-07/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK2-07/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK2-07/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-27": {
+"cc": "can/LK1-27/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-27/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-27/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-08": {
+"cc": "can/LK3-08/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK3-08/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK3-08/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-09": {
+"cc": "can/LK1-09/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-09/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-09/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-02": {
+"cc": "can/LK1-02/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-02/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-02/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-09": {
+"cc": "can/LK3-09/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK3-09/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK3-09/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-12A": {
+"cc": "can/LK1-12A/chi-can.jpg",
+"ptg": [],
+"ban": true
+},
+"LK1-17": {
+"cc": "can/LK1-17/chi-can.jpg",
+"ptg": [],
+"ban": true
+},
+"LK1-03": {
+"cc": "can/LK1-03/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-03/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-03/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-12": {
+"cc": "can/LK2-12/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK2-12/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK2-12/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-11": {
+"cc": "can/LK2-11/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK2-11/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK2-11/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-03": {
+"cc": null,
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK3-03/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK3-03/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-06": {
+"cc": "can/LK3-06/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK3-06/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK3-06/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-10": {
+"cc": "can/LK3-10/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK3-10/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK3-10/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-16": {
+"cc": "can/LK1-16/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-16/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-16/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-05A": {
+"cc": "can/LK2-05A/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá HTLS",
+"can/LK2-05A/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TTS, TTTĐ",
+"can/LK2-05A/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-05A": {
+"cc": null,
+"ptg": [
+[
+"Phiếu tính giá HTLS",
+"can/LK3-05A/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TTS, TTTĐ",
+"can/LK3-05A/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-18": {
+"cc": "can/LK1-18/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-18/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-18/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-01": {
+"cc": "can/LK3-01/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK3-01/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK3-01/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-22": {
+"cc": "can/LK1-22/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-22/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-22/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-25": {
+"cc": "can/LK1-25/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-25/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-25/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-01": {
+"cc": "can/LK2-01/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK2-01/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK2-01/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-20": {
+"cc": "can/LK1-20/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-20/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-20/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-19": {
+"cc": "can/LK1-19/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-19/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-19/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK1-21": {
+"cc": "can/LK1-21/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK1-21/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK1-21/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-12A": {
+"cc": "can/LK2-12A/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá HTLS",
+"can/LK2-12A/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TTS, TTTĐ",
+"can/LK2-12A/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK3-02": {
+"cc": "can/LK3-02/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TLS",
+"can/LK3-02/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TS, TTTĐ",
+"can/LK3-02/ptg-2.jpg"
+]
+],
+"ban": false
+},
+"LK2-15A": {
+"cc": "can/LK2-15A/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá HTLS",
+"can/LK2-15A/ptg-1.jpg"
+],
+[
+"Phiếu tính giá TTS, TTTĐ",
+"can/LK2-15A/ptg-2.jpg"
+]
+],
+"ban": false
+}
+},
+"tk_ids": [
+"13DN8BIJnb7-cN5pLun8mviWu9SIeOrWt",
+"13n4a6I0VXqMJcchDmX_hTlRW38YsyP0T",
+"16vH3ZsE9H5FxAqNa_CTzwSdxk-JiyhYU",
+"17Yo-JUYcuJzN7Plshcgh8dKOwM_LTKWN",
+"18WDMwRNSX7IBVejpgI6iP1N4skDzyJlU",
+"18oleYLLtMCpFHNLibvBVbWLQ8bpXc14M",
+"19mb0JUSkOv6qnDFLSaovVw9zKz3dyVRf",
+"1BUYtYV3YtpOkrAI6aMDko3dlKcy7V0WR",
+"1Cns9B1f6jzqHfSpMhUpmfqmPAtgwwzR1",
+"1CxAe2DQpuoJ__aJejH8pzMZZWzc22A5G",
+"1DM0Y4YJ-n9gpBhAWMBPebUGEwXQjaZsz",
+"1IlAKGtulupDeqECc2gpFDONCxdGFkK-x",
+"1ORjmsCIm4HzqLI4lpUb8B-QVo1ZeC6df",
+"1Oof33K0Eox3w9K5M7zcOW7OsZx4PM12C",
+"1UkUqyvG7vOR5l379aNTUnAYuNwusfuY4",
+"1UwBu1EVT14_uwzGOkNbNkmsxCvqfCYxc",
+"1VDWHkG5cJbLc9-WK5QScSFrrmLXaGOkZ",
+"1Wj7H9tkZUBpEHClzX3Q8Q28kHs9Wwvhb",
+"1YnGqGxDD58h5X_FXh11sEZXVL5GG_OGn",
+"1Zh-vCsULekcB8S98NtBMIqAMMCwUpkmK",
+"1Zhf9-Lyh-heu2HSh4EDY0QZYmbMCrAo0",
+"1_IR33LXpf0cdShogt0if0gKwwvRTWSdz",
+"1anbKzmeMYFtDFdkWcw-xrE0lpa7tVEvI",
+"1e1nHEjfATo58MY9Lvea-SvU7GLKrNWdW",
+"1hyLCygJKwrOzGw1ALUm4_dd2G0ZFXBcu",
+"1i-MMrHxUk3MWaxCvHBFQCH6sqaMaBeep",
+"1j6GKfkejKkxFlZfAtYE4L7e5bvbNBCV4",
+"1kkFVVAEn1RvKTtcBwTNSyADka-IBLrMH",
+"1uB36_MtiZQgcLBThQwAr1DK6jAFCqO4s",
+"1vIC-xT6T1Ksjqe5BhDuOHGcipd95w2SS",
+"1vMcXbEp6fzAm_WJQp4foQ2vFNL4sOsvU",
+"1vSNtAWpwTp7Ln2xyZuv6H_JuR5QtRdAb",
+"1wF-FdgK3FB2Zj696l3PqjgL5WsMISGwm",
+"1x0EKLTjP1RnL-mNzElA7Qg2ejyjvC8t2"
+]
+}
