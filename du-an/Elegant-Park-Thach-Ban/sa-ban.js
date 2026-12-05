@@ -21,7 +21,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=8`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=9`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -72,7 +72,7 @@ Object.assign(sun.shadow.camera, { left: -190, right: 190, top: 150, bottom: -15
 
 // ground: mặt bằng làm nền
 // nền: bản đồ Khu 1 Vịnh Thiên Đường (2 nửa ảnh trên máy tính, 1 ảnh nhỏ trên điện thoại)
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=1`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=1`, 0, 1]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=2`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=2`, 0, 1]];
 let nTex = 0; const TEXS = [];
 for (const [f, u0, uw] of parts) {
   const t = new THREE.TextureLoader().load(f, () => { if (++nTex === parts.length) { hideLoad(); if (curL) extras(curL, curQ) } });
@@ -409,7 +409,7 @@ const groupView = prefixes => boxView(lots.filter(l => prefixes.some(p => l.pre.
 const zoneView = z => boxView(lots.filter(l => l.zone === z), 1.05, 0);
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 70);
 const VIEWS = {
-  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-88, 42, 215, .98, -.62)
+  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-45, 22, 190, .98, -.62)
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
@@ -480,6 +480,7 @@ function extras(L, q) {
 let TLC = null;
 fetch('tai-lieu-can.json?v=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : null).then(d => { TLC = d; if (curL) taiLieuCan(curL) }).catch(() => {});
 function taiLieuCan(L) {
+  if ($('cc')) $('cc').style.display = '';
   const box = $('tlc'); if (!TLC) { box.hidden = true; return }
   const c = TLC.can?.[L.code] || {}, mau = TLC.mau?.[L.code], tk = mau && TLC.tk?.[mau];
   const G = [], sec = [];
@@ -492,6 +493,7 @@ function taiLieuCan(L) {
   if (c.cc) add('Ảnh chỉ căn ' + L.code, '', [['Ảnh chỉ căn ' + L.code, c.cc]], 'ptg');
   if (tk) add('Thiết kế mẫu nhà ' + mau, tk.length + ' bản vẽ', tk);
   box.hidden = !sec.length; box.innerHTML = sec.join('');
+  if (c.cc && $('cc')) $('cc').style.display = 'none';   // ảnh chỉ căn đã có trong mục tài liệu
   box.onclick = e => { const b = e.target.closest('button[data-g]'); if (b) window.openGal && window.openGal(G, +b.dataset.g, L.code + (mau ? ' · mẫu ' + mau : '')) };
 }
 $('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ptgKey = b.dataset.k; extras(curL, curQ); window.__track && window.__track('xem_ptg', { code: curL.code, plan: ptgKey }) };
