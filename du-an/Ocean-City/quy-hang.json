@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "18:05 05/12/2026",
+"updated": "18:21 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3935,6 +3935,7 @@
 },
 "PB10-19": {
 "src": [
+"Bighomes",
 "Novasky",
 "Đất Việt"
 ],
@@ -3953,6 +3954,10 @@
 "src": "Đất Việt",
 "gia": 18980000000,
 "tcbg": "Hoàn thiện"
+},
+{
+"src": "Bighomes",
+"gia": 18982724163
 },
 {
 "src": "Novasky",
@@ -4062,13 +4067,15 @@
 },
 "PB12-44": {
 "src": [
+"Bighomes",
 "Novasky",
 "Đất Việt"
 ],
 "loai": "Liền kề",
 "dt": "135.7",
-"dtxd": "490.0",
-"huong": "ĐN-TN"
+"dtxd": "489.5",
+"huong": "ĐN-TN",
+"gia": 34681879387
 },
 "PB19-17": {
 "src": [
