@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:05 05/12/2026",
+"updated": "11:11 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -18205,61 +18205,6 @@
 "gia": 24022984752,
 "why": "bảng hàng ghi Check admin"
 },
-"SX2-03": {
-"src": [
-"FS",
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"QCBest",
-"QLG",
-"SVH",
-"Tân Thời Đại",
-"Việt Á Land",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "242.4",
-"tcbg": "Thô có thang",
-"huong": "TN",
-"gia": 13988000000,
-"quy": "Độc quyền Tân Thời Đại",
-"offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13988000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "QLG",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Việt Á Land",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng VSL bôi đỏ"
-},
 "TL-127": {
 "src": [
 "Newgen"
@@ -18574,6 +18519,15 @@
 "gia": 15248756370,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"SX2-03": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại, VSL",
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "242.4",
+"tcbg": "Thô có thang",
+"gia": 13988000000
 },
 "SX2-12": {
 "since": "30/11/2026",
