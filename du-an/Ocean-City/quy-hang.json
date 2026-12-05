@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:35 05/12/2026",
+"updated": "16:50 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1035,31 +1035,17 @@
 },
 "KĐ6-111": {
 "src": [
-"Novasky",
 "Đất Việt"
 ],
-"loai": "Biệt thự song lập - Shop",
+"loai": "Song lập",
 "dt": "150.0",
 "dtxd": "355.9",
-"tcbg": "Thô ko thang",
-"huong": "TN",
-"gia": 24558000000,
-"bg": {
-"tts": 21458000000,
-"vay": 24023000000
-},
-"offers": [
-{
-"src": "Novasky",
-"gia": 24558000000,
-"tcbg": "Thô ko thang"
-},
-{
-"src": "Đất Việt",
+"tcbg": "Thô không thang",
 "gia": 24558032542,
-"tcbg": "Thô không thang"
+"bg": {
+"tts": 21724000000,
+"vay": 22091000000
 }
-]
 },
 "KĐ6-113": {
 "src": [
@@ -3898,31 +3884,17 @@
 },
 "PB10-19": {
 "src": [
-"Novasky",
 "Đất Việt"
 ],
 "loai": "Liền kề",
 "dt": "104.0",
 "dtxd": "294.0",
 "tcbg": "Hoàn thiện",
-"huong": "TB",
 "gia": 18980000000,
 "bg": {
 "tts": 18590000000,
 "vay": 19550000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 18980000000,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Novasky",
-"gia": 18983000000,
-"tcbg": "Hoàn thiện"
 }
-]
 },
 "PB10-35": {
 "src": [
@@ -3941,7 +3913,6 @@
 "PB11-01": {
 "src": [
 "5S",
-"Novasky",
 "Đất Việt"
 ],
 "loai": "Liền kề - GÓC",
@@ -3959,30 +3930,17 @@
 },
 "PB11-02": {
 "src": [
-"Novasky",
 "Đất Việt"
 ],
 "loai": "Liền kề",
 "dt": "135.8",
 "dtxd": "489.5",
 "tcbg": "Hoàn thiện",
-"huong": "ĐN-ĐB",
 "gia": 30619621075,
 "bg": {
 "tts": 25064000000,
 "vay": 26361000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 30619621075,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Novasky",
-"gia": 30620000000
 }
-]
 },
 "PB11-14": {
 "src": [
@@ -7249,6 +7207,7 @@
 },
 "VX3-30": {
 "src": [
+"Home Plus",
 "Mayhomes",
 "Đất Việt"
 ],
@@ -7273,6 +7232,10 @@
 "src": "Đất Việt",
 "gia": 23777347927,
 "tcbg": "Thô"
+},
+{
+"src": "Home Plus",
+"gia": 23777347927
 }
 ]
 },
@@ -13297,14 +13260,12 @@
 "SH11-02": {
 "src": [
 "Newstarland",
-"Novasky",
 "Đất Việt"
 ],
 "loai": "Thô có thang",
 "dt": "Liền kề",
 "dtxd": "132.0",
 "tcbg": "486.5",
-"huong": "TB-TN",
 "gia": 24526529476,
 "bg": {
 "tts": 20322000000
@@ -13315,11 +13276,6 @@
 "src": "Newstarland",
 "gia": 24526529476,
 "tcbg": "486.5"
-},
-{
-"src": "Novasky",
-"gia": 24527000000,
-"tcbg": "Thô có thang"
 },
 {
 "src": "Đất Việt",
