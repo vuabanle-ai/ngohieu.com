@@ -1,5 +1,5 @@
 {
- "updated": "21:56 05/12/2026",
+ "updated": "23:01 05/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -161,7 +161,6 @@
    "DMLQC",
    "EC",
    "MDQC",
-   "MH",
    "MICCQC",
    "MVQC",
    "NSLQC",
@@ -237,7 +236,6 @@
    "DMLQC",
    "EC",
    "FS",
-   "MH",
    "MVQC",
    "NSLQC",
    "SSM",
