@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "18:01 05/12/2026",
+"updated": "18:05 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1049,17 +1049,32 @@
 },
 "KĐ6-111": {
 "src": [
+"Mayhomes",
 "Đất Việt"
 ],
-"loai": "Song lập",
+"loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
 "dtxd": "355.9",
 "tcbg": "Thô không thang",
+"huong": "Tây-Nam",
 "gia": 24558032542,
 "bg": {
-"tts": 21724000000,
-"vay": 22091000000
+"tttd": 21903000000,
+"tts": 20251000000,
+"vay": 22673000000
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 24558032542,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Đất Việt",
+"gia": 24558032542,
+"tcbg": "Thô không thang"
 }
+]
 },
 "KĐ6-113": {
 "src": [
@@ -1362,6 +1377,7 @@
 },
 "KĐ7-107": {
 "src": [
+"Mayhomes",
 "Novasky",
 "Đất Việt"
 ],
@@ -1369,7 +1385,7 @@
 "dt": "153.0",
 "dtxd": "351.0",
 "tcbg": "Thô",
-"huong": "TN",
+"huong": "Tây - Nam",
 "gia": 29360000000,
 "bg": {
 "tts": 27320000000,
@@ -1384,6 +1400,11 @@
 {
 "src": "Novasky",
 "gia": 29360000000,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 29360348434,
 "tcbg": "Thô"
 }
 ]
@@ -2251,6 +2272,22 @@
 "vay": 88807000000
 },
 "quy": "Độc quyền 5S"
+},
+"NT1-18": {
+"src": [
+"Mayhomes"
+],
+"loai": "Biệt thự song lập",
+"dt": "168.6",
+"dtxd": "377.1",
+"tcbg": "Thô xây trong 1 năm",
+"huong": "Đông - Bắc",
+"gia": 39981631882,
+"bg": {
+"tttd": 36290000000,
+"tts": 33812000000,
+"vay": 37446000000
+}
 },
 "NT1-28": {
 "src": [
