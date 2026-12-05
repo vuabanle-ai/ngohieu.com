@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:50 05/12/2026",
+"updated": "16:55 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3884,17 +3884,31 @@
 },
 "PB10-19": {
 "src": [
+"Novasky",
 "Đất Việt"
 ],
 "loai": "Liền kề",
 "dt": "104.0",
 "dtxd": "294.0",
 "tcbg": "Hoàn thiện",
+"huong": "TB",
 "gia": 18980000000,
 "bg": {
 "tts": 18590000000,
 "vay": 19550000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 18980000000,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "Novasky",
+"gia": 18983000000,
+"tcbg": "Hoàn thiện"
 }
+]
 },
 "PB10-35": {
 "src": [
