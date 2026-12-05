@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:31 05/12/2026",
+"updated": "08:50 05/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -997,15 +997,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 17400000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX28-13": {
 "src": [
@@ -1109,15 +1102,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "ĐL",
-"dt": "312.6",
-"dtxd": "406.0",
-"tcbg": "Thô Có Thang",
-"gia": 103900000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX28A-04": {
 "src": [
@@ -1224,15 +1210,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 14700000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX29-10": {
 "src": [
@@ -1898,15 +1877,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "244.4",
-"tcbg": "Thô có thang",
-"gia": 14300000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX30-14": {
 "src": [
@@ -3627,15 +3599,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "136.8",
-"dtxd": "468.2",
-"tcbg": "Thô có thang",
-"gia": 29800000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX6-08": {
 "src": [
@@ -5672,17 +5637,7 @@
 "SVH",
 "Tân Thời Đại"
 ],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "353.3",
-"tcbg": "Hoàn thiện Tầng 1 CKTT",
-"gia": 25536000000,
-"bg": {
-"tttd": 24904000000,
-"tts": 24065000000,
-"vay": 26893000000
-},
-"quy": "Độc quyền Tân Thời Đại"
+"tcbg": "14/09/2026"
 },
 "TL-1278": {
 "src": [
@@ -12800,15 +12755,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "SL",
-"dt": "228.0",
-"dtxd": "368.6",
-"tcbg": "Thô Có Thang",
-"gia": 27491000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "VT41-117": {
 "src": [
@@ -13435,15 +13383,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "SL",
-"dt": "228.9",
-"dtxd": "385.0",
-"tcbg": "Thô Có Thang",
-"gia": 27641000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "VT41-45": {
 "src": [
@@ -17275,87 +17216,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"SX29-06": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 14700000000,
-"quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
-"SX29-07": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 14600000000,
-"quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
-"SX29-09": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô có thang",
-"gia": 14600000000,
-"quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
-"SX29-15": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô có thang",
-"gia": 14500000000,
-"quy": "Độc quyền Tân Thời Đại",
-"offers": [
-{
-"src": "Newgen",
-"gia": 14200000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 14500000000,
-"tcbg": "Thô có thang"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
 "SX3-17": {
 "src": [
 "HD Homes",
@@ -17374,74 +17234,6 @@
 "vay": 16632000000
 },
 "quy": "Độc quyền HD Homes",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
-"SX30-05": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "244.4",
-"tcbg": "Thô có thang",
-"gia": 14600000000,
-"quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
-"SX30-31": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Thô có thang",
-"gia": 15900000000,
-"quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
-"SX6-22": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Thô Có Thang",
-"gia": 16400000000,
-"quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
-},
-"SX6-24": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Thô Có Thang",
-"gia": 16400000000,
-"quy": "Độc quyền Tân Thời Đại",
 "why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
 },
 "TL-127": {
@@ -17838,6 +17630,21 @@
 "tcbg": "Thô có thang",
 "gia": 17201446480
 },
+"SX29-06": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang"
+},
+"SX29-07": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 14287936614
+},
 "SX29-08": {
 "since": "04/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
@@ -17845,6 +17652,13 @@
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
 "gia": 14287936614
+},
+"SX29-09": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang"
 },
 "SX29-11": {
 "since": "04/12/2026",
@@ -17860,6 +17674,13 @@
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
 "gia": 75000000000
+},
+"SX29-15": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang"
 },
 "SX29-21": {
 "since": "04/12/2026",
@@ -17947,6 +17768,13 @@
 "tcbg": "Thô có thang",
 "gia": 14371048283
 },
+"SX30-05": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "244.4",
+"tcbg": "Thô có thang"
+},
 "SX30-10": {
 "since": "04/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
@@ -17984,6 +17812,13 @@
 "dtxd": "245.1",
 "tcbg": "Thô có thang",
 "gia": 17698123964
+},
+"SX30-31": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang"
 },
 "SX31-02": {
 "since": "30/11/2026",
@@ -18101,6 +17936,20 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
 "dt": "75.0",
 "dtxd": "255.4",
+"tcbg": "Thô có thang"
+},
+"SX6-22": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang"
+},
+"SX6-24": {
+"since": "05/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "250.7",
 "tcbg": "Thô có thang"
 },
 "SX9-02": {
