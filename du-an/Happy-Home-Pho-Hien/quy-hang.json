@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
  "updated": "23:26 06/12/2026",
+=======
+ "updated": "16:16 05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
  "available": {
   "HK-13": [
    "DV"
@@ -41,6 +45,10 @@
    "DML"
   ],
   "HK-55": [
+<<<<<<< HEAD
+=======
+   "HDHQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MDQC",
    "MICCQC",
    "RMQC",
@@ -58,15 +66,27 @@
    "VIC"
   ],
   "HK-69": [
+<<<<<<< HEAD
    "MD"
   ],
   "HK-73": [
+=======
+   "MD",
+   "RM"
+  ],
+  "HK-73": [
+   "HDHQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MDQC",
    "MICCQC",
    "RMQC",
    "VIC"
   ],
   "HK-75": [
+<<<<<<< HEAD
+=======
+   "HDHQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MDQC",
    "MICCQC",
    "RMQC",
@@ -116,26 +136,39 @@
    "MD",
    "RM"
   ],
+<<<<<<< HEAD
   "TC1-41": [
    "THP"
   ],
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC1-43": [
    "DML"
   ],
   "TC1-47": [
+<<<<<<< HEAD
+=======
+   "EC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MICC"
   ],
   "TC1-50": [
    "DML"
   ],
   "TC1-52": [
+<<<<<<< HEAD
    "RM",
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "VIC"
   ],
   "TC1-54": [
    "DML",
    "DVQC",
+<<<<<<< HEAD
    "EC",
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MD",
    "MH",
    "MVQC",
@@ -152,6 +185,10 @@
    "MD"
   ],
   "TC1-68": [
+<<<<<<< HEAD
+=======
+   "HDHQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MDQC",
    "MICCQC",
    "RMQC",
@@ -162,10 +199,22 @@
   ],
   "TC1-72": [
    "DMLQC",
+<<<<<<< HEAD
    "MDQC",
    "MICCQC",
    "MVQC",
    "NSLQC",
+=======
+   "EC",
+   "HDHQC",
+   "MDQC",
+   "MH",
+   "MICCQC",
+   "MVQC",
+   "NSL",
+   "NSLQC",
+   "RM",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "RMQC",
    "VHS",
    "VIC"
@@ -195,10 +244,13 @@
   "TC2-14": [
    "VIC"
   ],
+<<<<<<< HEAD
   "TC2-17": [
    "EC",
    "RM"
   ],
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC2-25": [
    "MD"
   ],
@@ -211,10 +263,24 @@
   ],
   "TC2-35": [
    "DML",
+<<<<<<< HEAD
    "EC",
    "MVQC",
    "NSL",
    "NSLQC"
+=======
+   "DVQC",
+   "EC",
+   "MD",
+   "MH",
+   "MVQC",
+   "NSL",
+   "NSLQC",
+   "RM",
+   "SSM",
+   "THP",
+   "VHS"
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   ],
   "TC2-37": [
    "DML",
@@ -233,14 +299,26 @@
   "TC2-42": [
    "DML",
    "DMLQC",
+<<<<<<< HEAD
    "FS",
    "MVQC",
+=======
+   "EC",
+   "FS",
+   "MH",
+   "MVQC",
+   "NSL",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "NSLQC",
    "SSM",
    "VHS",
    "VIC"
   ],
   "TC2-44": [
+<<<<<<< HEAD
+=======
+   "HDHQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MD",
    "MDQC",
    "MICCQC",
@@ -251,18 +329,24 @@
    "DMLQC",
    "MV"
   ],
+<<<<<<< HEAD
   "TC3-12": [
    "EC",
    "SSM"
   ],
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC3-13": [
    "MV",
    "RMQC"
   ],
+<<<<<<< HEAD
   "TC3-14": [
    "EC",
    "RM"
   ],
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC3-23": [
    "FS"
   ],
@@ -295,6 +379,7 @@
   ],
   "TC3-38": [
    "DML",
+<<<<<<< HEAD
    "EC",
    "MVQC",
    "NSL",
@@ -303,6 +388,23 @@
   ],
   "TC3-42": [
    "DV"
+=======
+   "DVQC",
+   "EC",
+   "MD",
+   "MH",
+   "MVQC",
+   "NSL",
+   "NSLQC",
+   "RM",
+   "SSM",
+   "THP",
+   "VHS"
+  ],
+  "TC3-42": [
+   "DV",
+   "EC"
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   ],
   "TC3-47": [
    "MICC"
@@ -314,6 +416,10 @@
    "MICC"
   ],
   "TC3-67": [
+<<<<<<< HEAD
+=======
+   "HDHQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MDQC",
    "MICCQC",
    "RMQC",
@@ -362,6 +468,7 @@
    "VIC"
   ],
   "TV-07": [
+<<<<<<< HEAD
    "MD",
    "RM"
   ],
@@ -383,17 +490,50 @@
   ],
   "TV-21": [
    "MH"
+=======
+   "MD"
+  ],
+  "TV-09": [
+   "DML",
+   "DVQC",
+   "MD",
+   "MH",
+   "NSL",
+   "NSLQC",
+   "RM",
+   "SSM",
+   "THP",
+   "VHS",
+   "VIC"
+  ],
+  "TV-17": [
+   "THP"
+  ],
+  "TV-21": [
+   "MH",
+   "RM"
+  ],
+  "TV-23": [
+   "RM"
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   ],
   "TV-25": [
    "VHS"
   ],
   "TV-27": [
+<<<<<<< HEAD
+=======
+   "NSL",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "VHS"
   ],
   "TV-29": [
    "DML",
    "DVQC",
+<<<<<<< HEAD
    "EC",
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "MD",
    "MH",
    "NSL",
@@ -522,6 +662,13 @@
    "since": "05/12/2026",
    "why": "bôi đỏ"
   },
+<<<<<<< HEAD
+=======
+  "TC1-41": {
+   "since": "05/12/2026",
+   "why": "không còn trên bảng hàng"
+  },
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC1-42": {
    "since": "25/11/2026",
    "why": "bôi đỏ"
@@ -562,6 +709,7 @@
    "since": "02/12/2026",
    "why": "bôi đỏ"
   },
+<<<<<<< HEAD
   "TC2-07": {
    "since": "06/12/2026",
    "why": "bôi đỏ"
@@ -586,6 +734,8 @@
    "since": "06/12/2026",
    "why": "bôi đỏ"
   },
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC2-24": {
    "since": "27/11/2026",
    "why": "bôi đỏ"
@@ -634,6 +784,7 @@
    "since": "24/11/2026",
    "why": "bôi đỏ"
   },
+<<<<<<< HEAD
   "TC3-04": {
    "since": "06/12/2026",
    "why": "bôi đỏ"
@@ -642,10 +793,13 @@
    "since": "06/12/2026",
    "why": "bôi đỏ"
   },
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC3-11": {
    "since": "25/11/2026",
    "why": "bôi đỏ"
   },
+<<<<<<< HEAD
   "TC3-16": {
    "since": "06/12/2026",
    "why": "bôi đỏ"
@@ -654,6 +808,8 @@
    "since": "06/12/2026",
    "why": "bôi đỏ"
   },
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC3-26": {
    "since": "05/12/2026",
    "why": "bôi đỏ"
@@ -710,8 +866,13 @@
    "since": "05/12/2026",
    "why": "không còn trên bảng hàng"
   },
+<<<<<<< HEAD
   "TV-23": {
    "since": "06/12/2026",
+=======
+  "TV-19": {
+   "since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    "why": "không còn trên bảng hàng"
   },
   "TV-41": {
@@ -847,6 +1008,17 @@
     "VHS"
    ]
   },
+<<<<<<< HEAD
+=======
+  "HK-77": {
+   "dq": [
+    "MICC"
+   ],
+   "boi_do": [
+    "HDHQC"
+   ]
+  },
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC1-17": {
    "dq": [
     "MV"
@@ -939,10 +1111,16 @@
   },
   "TC1-72": {
    "dq": [
+<<<<<<< HEAD
+=======
+    "NSL",
+    "RM",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
     "VIC"
    ],
    "boi_do": [
     "DML",
+<<<<<<< HEAD
     "MD",
     "THP"
    ]
@@ -958,6 +1136,11 @@
     "SSM",
     "THP",
     "VHS"
+=======
+    "DVQC",
+    "MD",
+    "THP"
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
    ]
   },
   "TC2-32": {
@@ -970,6 +1153,7 @@
     "VHS"
    ]
   },
+<<<<<<< HEAD
   "TC2-35": {
    "dq": [
     "DML",
@@ -985,10 +1169,20 @@
   "TC2-42": {
    "dq": [
     "DML",
+=======
+  "TC2-42": {
+   "dq": [
+    "DML",
+    "NSL",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
     "SSM",
     "VIC"
    ],
    "boi_do": [
+<<<<<<< HEAD
+=======
+    "DVQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
     "MD",
     "THP"
    ]
@@ -1014,6 +1208,7 @@
     "VIC"
    ]
   },
+<<<<<<< HEAD
   "TC3-12": {
    "dq": [
     "SSM"
@@ -1026,16 +1221,23 @@
     "VHS"
    ]
   },
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC3-13": {
    "dq": [
     "MV"
    ],
    "boi_do": [
+<<<<<<< HEAD
+=======
+    "HDHQC",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
     "MD",
     "THP",
     "VHS"
    ]
   },
+<<<<<<< HEAD
   "TC3-14": {
    "dq": [
     "RM"
@@ -1049,6 +1251,8 @@
     "VHS"
    ]
   },
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC3-25": {
    "dq": [
     "VIC"
@@ -1069,6 +1273,7 @@
     "VHS"
    ]
   },
+<<<<<<< HEAD
   "TC3-38": {
    "dq": [
     "DML",
@@ -1082,6 +1287,8 @@
     "VHS"
    ]
   },
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "TC3-42": {
    "dq": [
     "DV"
@@ -1119,6 +1326,7 @@
     "MD"
    ]
   },
+<<<<<<< HEAD
   "TV-09": {
    "dq": [
     "DML",
@@ -1132,6 +1340,8 @@
     "VHS"
    ]
   },
+=======
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   "ĐLTC-50": {
    "dq": [
     "VIC"

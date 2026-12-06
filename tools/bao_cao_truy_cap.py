@@ -5,7 +5,8 @@
 so với 7 ngày trước đó: người truy cập, lượt xem, người mới / quay lại, nguồn khách, dự án được xem nhiều, số căn được bấm.
 Chỉ gửi cho anh Hiếu (TELEGRAM_CHAT_ID, nếu trống thì người nhận đầu tiên trong tools/telegram-nguoi-nhan.json),
 không gửi cho những người nhận báo cáo quỹ hàng khác.
-Chạy thử không gửi:  python3 tools/bao_cao_truy_cap.py --in
+Báo cáo ngày (22h): python3 tools/bao_cao_truy_cap.py --ngay
+Chạy thử không gửi:  python3 tools/bao_cao_truy_cap.py [--ngay] --in
 """
 import datetime as dt, html, json, os, re, sys, urllib.error, urllib.request
 
@@ -102,6 +103,39 @@ def bao_cao():
     return '\n'.join(L)
 
 
+def bao_cao_ngay():
+    """Báo cáo trong ngày (gửi 22h): số liệu hôm nay so với hôm qua, kèm 7 ngày gần nhất."""
+    hom_nay = (dt.datetime.utcnow() + dt.timedelta(hours=7)).date()
+    ngays = [(hom_nay - dt.timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
+    D = {n: doc_ngay(n) for n in ngays}
+    a, b = D[ngays[-1]], D[ngays[-2]]
+    g = lambda d, k: d.get(k, 0)
+    thu = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
+    dd = lambda s: dt.date.fromisoformat(s).strftime('%d/%m')
+    def hq(k):
+        x, y = g(a, k), g(b, k)
+        return f' (hôm qua {so(y)})'
+    L = [f'<b>📊 Truy cập ngohieu.com hôm nay {thu[hom_nay.weekday()]} {hom_nay.strftime("%d/%m")}</b>', '(tính đến 22h)', '',
+         f'👥 Người truy cập: <b>{so(g(a, "visitors"))}</b>{hq("visitors")}',
+         f'👀 Lượt xem trang: <b>{so(g(a, "views"))}</b>{hq("views")}',
+         f'🆕 Người mới: {so(g(a, "newV"))} · 🔁 Quay lại: {so(g(a, "returning"))}',
+         f'🏠 Căn được bấm xem: <b>{so(g(a, "units"))}</b>{hq("units")}']
+    src = a.get('src') or {}
+    if src:
+        tong = sum(src.values()) or 1
+        L += ['', '<b>Khách đến từ</b>'] + [f'• {html.escape(NGUON.get(k, k))}: {so(v)} ({round(v * 100 / tong)}%)'
+                                           for k, v in sorted(src.items(), key=lambda x: -x[1])]
+    pages = a.get('pages') or {}
+    if pages:
+        ten = ten_trang()
+        L += ['', '<b>Trang / dự án được xem nhiều</b>'] + [
+            f'{i}. {html.escape(ten.get(k, k.replace("du-an_", "").replace("-", " ")))}: {so(v)} lượt'
+            for i, (k, v) in enumerate(sorted(pages.items(), key=lambda x: -x[1])[:5], 1)]
+    L += ['', '<b>7 ngày gần nhất</b> (người · lượt xem)']
+    L += [f'{thu[dt.date.fromisoformat(n).weekday()]} {dd(n)}: {so(g(D[n], "visitors"))} · {so(g(D[n], "views"))}' for n in ngays]
+    return '\n'.join(L)
+
+
 def gui(text):
     import telegram
     token = os.environ.get('TELEGRAM_BOT_TOKEN')
@@ -112,6 +146,6 @@ def gui(text):
 
 
 if __name__ == '__main__':
-    t = bao_cao()
+    t = bao_cao_ngay() if '--ngay' in sys.argv else bao_cao()
     print(t)
     if '--in' not in sys.argv and not gui(t): sys.exit(1)

@@ -1,8 +1,13 @@
 {
  "_ghi_chu": "Nguồn quỹ hàng sa bàn Elegant Park – MIK Thạch Bàn = bảng hàng F1 trong thư mục Drive dự án anh Hiếu gửi 02/12/2026 (tab QUỸ HÀNG + Thông số). Đổi id nếu F1 đổi file bảng hàng.",
  "ten": "Elegant Park – MIK Thạch Bàn",
+<<<<<<< HEAD
  "id": "1gt0TpRl3Z3wQ4KzqyAGsnOPQh09j-CThNsCSaVXwCl4",
  "tl_can": "1pVpMGinKW4CdV1EnyOOawsYKGzl2vWu2",
  "tl_tk": "1RiuJZsN7mQ0YNgPbnnE_Evv_dRPWY3TA",
  "_ghi_chu_tl": "tl_can = thư mục \"1. PTG + ẢNH CHỈ CĂN\", tl_tk = thư mục \"12. Thiết kế - File PDF/Thiết kế\" (Drive F1, link công khai) – tools/sync_elegant_tailieu.py"
 }
+=======
+ "id": "1gt0TpRl3Z3wQ4KzqyAGsnOPQh09j-CThNsCSaVXwCl4"
+}
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)

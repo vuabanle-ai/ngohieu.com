@@ -1,6 +1,10 @@
 {
 "ver": 7,
+<<<<<<< HEAD
 "updated": "00:01 07/12/2026",
+=======
+"updated": "00:01 05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -765,7 +769,11 @@
 "dtxd": "385.0",
 "tcbg": "Thô",
 "gia": 33930702977,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD-12": {
@@ -885,7 +893,11 @@
 "dtxd": "306.8",
 "tcbg": "Thô",
 "gia": 25130127578,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD1-65": {
@@ -898,7 +910,11 @@
 "dtxd": "255.3",
 "tcbg": "Thô",
 "gia": 20638948322,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD10-05": {
@@ -947,7 +963,11 @@
 "dtxd": "245.3",
 "tcbg": "Thô",
 "gia": 22016070986,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD2-04": {
@@ -956,7 +976,11 @@
 "dtxd": "250.7",
 "tcbg": "Thô",
 "gia": 20698615124,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD2-29": {
@@ -965,7 +989,11 @@
 "dtxd": "320.2",
 "tcbg": "Thô",
 "gia": 21832218851,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD2-53": {
@@ -974,7 +1002,11 @@
 "dtxd": "320.2",
 "tcbg": "Thô",
 "gia": 22486151418,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD2-58": {
@@ -991,7 +1023,11 @@
 "dtxd": "320.2",
 "tcbg": "Thô",
 "gia": 23486961117,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD3-28": {
@@ -1094,7 +1130,11 @@
 "dtxd": "245.3",
 "tcbg": "Thô",
 "gia": 20503089627,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "AD9-10": {
@@ -1187,13 +1227,21 @@
 "dtxd": "320.6",
 "tcbg": "Thô",
 "gia": 25060131624,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "HG-20": {
 "dtxd": "498,3",
 "tcbg": "Thô",
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "HG1-02": {
@@ -1260,7 +1308,11 @@
 "dtxd": "268.4",
 "tcbg": "Thô",
 "gia": 22574194348,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "HG7-04": {
@@ -1606,13 +1658,21 @@
 "dtxd": "305.8",
 "tcbg": "Thô",
 "gia": 27151599534,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN-32": {
 "dtxd": "614,1",
 "tcbg": "Thô",
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN-34": {
@@ -1766,7 +1826,11 @@
 "dtxd": "252.7",
 "tcbg": "Thô",
 "gia": 24574239526,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN4-140": {
@@ -1824,7 +1888,11 @@
 "dtxd": "322.9",
 "tcbg": "Thô",
 "gia": 28231738428,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN4-94": {
@@ -1873,7 +1941,11 @@
 "dtxd": "252.7",
 "tcbg": "Thô",
 "gia": 22280447003,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN5-164": {
@@ -1897,7 +1969,11 @@
 "dtxd": "252.7",
 "tcbg": "Thô",
 "gia": 24574239526,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN6-107": {
@@ -1940,7 +2016,11 @@
 "dtxd": "252.7",
 "tcbg": "Thô",
 "gia": 21110076047,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN6-178": {
@@ -1998,7 +2078,11 @@
 "dtxd": "252.7",
 "tcbg": "Thô",
 "gia": 21417479971,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN6-242": {
@@ -2047,7 +2131,11 @@
 "dtxd": "305.8",
 "tcbg": "Thô",
 "gia": 24695361978,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TN6-80": {
@@ -2143,7 +2231,11 @@
 "TP4-01": {
 "dtxd": "775,8",
 "tcbg": "Thô",
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TP4-31": {
@@ -2422,7 +2514,11 @@
 "dtxd": "324.6",
 "tcbg": "Thô",
 "gia": 23266081942,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TĐ4-19": {
@@ -2476,7 +2572,11 @@
 "dtxd": "441.3",
 "tcbg": "Thô",
 "gia": 37851869953,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "TĐ7-01": {
@@ -2584,7 +2684,11 @@
 "dtxd": "300.3",
 "tcbg": "Thô",
 "gia": 23262156485,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "VĐ4-38": {
@@ -2601,7 +2705,11 @@
 "dtxd": "300.3",
 "tcbg": "Thô",
 "gia": 22667984289,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "VĐ4-42": {
@@ -2610,7 +2718,11 @@
 "dtxd": "300.3",
 "tcbg": "Thô",
 "gia": 22633829780,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 },
 "VĐ6-29": {
@@ -2659,7 +2771,11 @@
 "dtxd": "294.4",
 "tcbg": "Thô",
 "gia": 32490252842,
+<<<<<<< HEAD
 "since": "07/12/2026",
+=======
+"since": "05/12/2026",
+>>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "why": "hàng lâu dài đã hết"
 }
 }

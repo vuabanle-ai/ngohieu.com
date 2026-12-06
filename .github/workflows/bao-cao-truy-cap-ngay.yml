@@ -1,0 +1,19 @@
+name: Báo cáo truy cập hằng ngày
+# 22h mỗi tối (giờ Việt Nam) gửi số liệu truy cập ngohieu.com trong ngày cho anh Hiếu qua Telegram.
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bao-cao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tổng hợp và gửi Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tools/bao_cao_truy_cap.py --ngay
