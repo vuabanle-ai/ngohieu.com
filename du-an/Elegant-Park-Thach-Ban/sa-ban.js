@@ -21,11 +21,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-<<<<<<< HEAD
   fetch(`lots-${KHU}.json?v=9`).then(r => r.json()),
-=======
-  fetch(`lots-${KHU}.json?v=8`).then(r => r.json()),
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -38,14 +34,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xcfe0e6);
-<<<<<<< HEAD
 const SKY = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
   gr.addColorStop(0, '#6fa8dc'); gr.addColorStop(.55, '#b9d7ea'); gr.addColorStop(1, '#e8eef0'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t })();
 scene.fog = new THREE.Fog(0xe3ebee, 6000, 11000);
-=======
-scene.fog = new THREE.Fog(0xcfe0e6, 6000, 11000);
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 const camera = new THREE.PerspectiveCamera(42, 1, 2, 60000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = .08;
@@ -57,12 +49,8 @@ let FLAT = false;   // mở trang ở góc 3D, nút "Mặt bằng" để về 2D
 const KF = () => .82 * Math.tan(21 * Math.PI / 180) / Math.tan(FOV_FLAT * Math.PI / 360);
 function applyMode() {
   camera.fov = FLAT ? FOV_FLAT : FOV_3D; camera.updateProjectionMatrix();
-<<<<<<< HEAD
   if (scene.fog) { scene.fog.near = FLAT ? 40000 : 900; scene.fog.far = FLAT ? 60000 : 4200 }
   scene.background = FLAT ? new THREE.Color(0xcfe0e6) : SKY;
-=======
-  if (scene.fog) { scene.fog.near = FLAT ? 40000 : 6000; scene.fog.far = FLAT ? 60000 : 11000 }
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   if (FLAT) {
     controls.enableRotate = false; controls.screenSpacePanning = true;
     controls.minPolarAngle = controls.maxPolarAngle = FP; controls.minAzimuthAngle = controls.maxAzimuthAngle = 0;
@@ -77,7 +65,6 @@ function applyMode() {
 }
 applyMode();
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.15));
-<<<<<<< HEAD
 const sun = new THREE.DirectionalLight(0xfff4e0, 1.6); sun.position.set(-160, 230, 140); scene.add(sun);
 renderer.shadowMap.enabled = !small || devicePixelRatio < 3; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .4;
@@ -149,22 +136,6 @@ function updateSat(now) {
   if (live.length > 480) live.sort((a, b) => a.used - b.used).slice(0, live.length - 260).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
 }
 
-=======
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 500); scene.add(sun);
-
-// ground: mặt bằng làm nền
-// nền: bản đồ Khu 1 Vịnh Thiên Đường (2 nửa ảnh trên máy tính, 1 ảnh nhỏ trên điện thoại)
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=1`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=1`, 0, 1]];
-let nTex = 0; const TEXS = [];
-for (const [f, u0, uw] of parts) {
-  const t = new THREE.TextureLoader().load(f, () => { if (++nTex === parts.length) { hideLoad(); if (curL) extras(curL, curQ) } });
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); TEXS.push([t, u0, uw]);
-  const g = new THREE.Mesh(new THREE.PlaneGeometry(W * uw, H), new THREE.MeshLambertMaterial({ map: t }));
-  g.rotation.x = -Math.PI / 2; g.position.x = -W / 2 + W * (u0 + uw / 2); scene.add(g);
-}
-const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
-sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 
 // ---------- lots ----------
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -288,11 +259,7 @@ const bldRoof = [];                     // [lot, start, count] màu mái theo t�
   tri.idx.forEach((I, m) => { g.addGroup(off, I.length, m); all.push(...I); off += I.length; bld.triLot.push(...bld.groups[m]) });
   g.setIndex(all);
   MATS.forEach(m => { m.side = THREE.DoubleSide; if (m.map) m.map.wrapS = THREE.RepeatWrapping });
-<<<<<<< HEAD
   var houses = new THREE.Mesh(g, MATS); houses.renderOrder = 0; houses.castShadow = true; scene.add(houses);
-=======
-  var houses = new THREE.Mesh(g, MATS); houses.renderOrder = 0; scene.add(houses);
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 }
 const ROOF0 = new THREE.Color(0xf4f1ea), RC = new THREE.Color();
 function paintRoof(L) {
@@ -304,26 +271,16 @@ function paintRoof(L) {
 // cây xanh theo vị trí cây trên mặt bằng
 const treeGrp = new THREE.Group(); scene.add(treeGrp);
 { const T = data.meta.trees || [];
-<<<<<<< HEAD
   const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3), new THREE.MeshLambertMaterial({ color: 0xffffff }), T.length);
-=======
-  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x5f9a3c, flatShading: true }), T.length);
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.18, .26, 1, 6), new THREE.MeshLambertMaterial({ color: 0x6b4f35 }), T.length);
   const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p = new THREE.Vector3(), col = new THREE.Color();
   T.forEach(([x, z, r], i) => {
     const h = 4 + r * 1.6;
     p.set(X(x), h * .5, Z(z)); sc.set(1, h, 1); M4.compose(p, q, sc); trunk.setMatrixAt(i, M4);
     p.set(X(x), h + r * .55, Z(z)); sc.set(r, r * 1.1, r); M4.compose(p, q, sc); crown.setMatrixAt(i, M4);
-<<<<<<< HEAD
     crown.setColorAt(i, col.setHSL(.25 + (i % 7) * .008, .42, .30 + (i % 5) * .03));
   });
   crown.castShadow = trunk.castShadow = true; treeGrp.add(crown, trunk);
-=======
-    crown.setColorAt(i, col.setHSL(.27 + (i % 7) * .006, .45, .33 + (i % 5) * .025));
-  });
-  treeGrp.add(crown, trunk);
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 }
 // góc nhìn thẳng vào mặt tiền căn
 function frontAz(L) {
@@ -506,11 +463,7 @@ const groupView = prefixes => boxView(lots.filter(l => prefixes.some(p => l.pre.
 const zoneView = z => boxView(lots.filter(l => l.zone === z), 1.05, 0);
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 70);
 const VIEWS = {
-<<<<<<< HEAD
   'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-45, 22, 190, .98, -.62)
-=======
-  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-82, 50, 185, .95, .25)
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
@@ -555,10 +508,7 @@ function select(L, fly) {
   }
   $('cRows').innerHTML = html;
   extras(L, q);
-<<<<<<< HEAD
   taiLieuCan(L);
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
   $('card').classList.add('show');
   if (fly) flyTo(L.cx, L.cz, FLAT ? 70 : 95, FLAT ? .9 : .78, FLAT ? 0 : L.ax && L.front != null ? frontAz(L) : controls.getAzimuthalAngle());
 }
@@ -580,7 +530,6 @@ function extras(L, q) {
   const links = (q?.anh || []).map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Ảnh căn ${q.anh.length > 1 ? i + 1 : ''} ›</a>`).join(' ');
   $('ccLinks').innerHTML = links;
 }
-<<<<<<< HEAD
 // ---------- tài liệu căn từ chủ đầu tư / F1: phiếu tính giá, ảnh chỉ căn, bản vẽ thiết kế mẫu nhà ----------
 let TLC = null;
 fetch('tai-lieu-can.json?v=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : null).then(d => { TLC = d; if (curL) taiLieuCan(curL) }).catch(() => {});
@@ -601,8 +550,6 @@ function taiLieuCan(L) {
   if (c.cc && $('cc')) $('cc').style.display = 'none';   // ảnh chỉ căn đã có trong mục tài liệu
   box.onclick = e => { const b = e.target.closest('button[data-g]'); if (b) window.openGal && window.openGal(G, +b.dataset.g, L.code + (mau ? ' · mẫu ' + mau : '')) };
 }
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 $('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ptgKey = b.dataset.k; extras(curL, curQ); window.__track && window.__track('xem_ptg', { code: curL.code, plan: ptgKey }) };
 async function save(cn, name) {
   const blob = await new Promise(r => cn.toBlob(r, 'image/png'));
@@ -722,11 +669,7 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-<<<<<<< HEAD
   controls.update(); updateSat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
-=======
-  controls.update(); placeBadges(); renderer.render(scene, camera); placeLabels();
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);

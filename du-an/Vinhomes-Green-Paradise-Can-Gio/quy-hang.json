@@ -1,10 +1,6 @@
 {
 "ver": 7,
-<<<<<<< HEAD
 "updated": "17:25 06/12/2026",
-=======
-"updated": "13:01 05/12/2026",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -11591,7 +11587,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-<<<<<<< HEAD
 "Tân Thời Đại",
 "Việt Á Land",
 "Việt Á Land 2"
@@ -11613,11 +11608,6 @@
 "tcbg": "Thô không thang"
 }
 ]
-=======
-"Tân Thời Đại"
-],
-"tcbg": "14/09/2026"
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "VT-90": {
 "src": [
@@ -14670,7 +14660,6 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-<<<<<<< HEAD
 "SVH",
 "Việt Á Land",
 "Việt Á Land 2"
@@ -14691,9 +14680,6 @@
 "gia": 26711287759,
 "tcbg": "Thô có thang"
 }
-=======
-"SVH"
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 ]
 },
 "VT41-89": {
@@ -18642,7 +18628,6 @@
 "tcbg": "Thô có thang",
 "gia": 28111043702
 },
-<<<<<<< HEAD
 "TL-1189": {
 "loai": "LK",
 "dt": "100.0",
@@ -18650,8 +18635,6 @@
 "since": "05/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "TL-119": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: THP",

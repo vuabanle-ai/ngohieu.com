@@ -1,10 +1,6 @@
 {
 "ver": 7,
-<<<<<<< HEAD
 "updated": "22:25 06/12/2026",
-=======
-"updated": "16:35 05/12/2026",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -176,10 +172,6 @@
 },
 "AD6-68": {
 "src": [
-<<<<<<< HEAD
-=======
-"Newstarland",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -188,27 +180,9 @@
 "tcbg": "Thô",
 "gia": 20047809617,
 "bg": {
-<<<<<<< HEAD
 "tts": 17746000000,
 "vay": 18667000000
 }
-=======
-"tts": 16671000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 20047809617,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 20047809617,
-"tcbg": "Thô"
-}
-]
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "AD6-70": {
 "src": [
@@ -956,25 +930,18 @@
 },
 "KĐ5-72": {
 "src": [
-<<<<<<< HEAD
 "Novasky",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "84.0",
 "dtxd": "317.0",
 "tcbg": "Hoàn thiện",
-<<<<<<< HEAD
 "huong": "ĐB",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "gia": 18778527031,
 "bg": {
 "tts": 15379000000,
 "vay": 16172000000
-<<<<<<< HEAD
 },
 "offers": [
 {
@@ -988,9 +955,6 @@
 "tcbg": "Hoàn thiện"
 }
 ]
-=======
-}
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "KĐ5-73": {
 "src": [
@@ -1072,17 +1036,12 @@
 },
 "KĐ6-111": {
 "src": [
-<<<<<<< HEAD
 "Mayhomes",
-=======
-"Novasky",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
 "dtxd": "355.9",
-<<<<<<< HEAD
 "tcbg": "Thô không thang",
 "huong": "Tây-Nam",
 "gia": 24558032542,
@@ -1096,20 +1055,6 @@
 "src": "Mayhomes",
 "gia": 24558032542,
 "tcbg": "Thô không thang"
-=======
-"tcbg": "Thô ko thang",
-"huong": "TN",
-"gia": 24558000000,
-"bg": {
-"tts": 21458000000,
-"vay": 24023000000
-},
-"offers": [
-{
-"src": "Novasky",
-"gia": 24558000000,
-"tcbg": "Thô ko thang"
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 {
 "src": "Đất Việt",
@@ -1419,10 +1364,7 @@
 },
 "KĐ7-107": {
 "src": [
-<<<<<<< HEAD
 "Mayhomes",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Novasky",
 "Đất Việt"
 ],
@@ -1430,11 +1372,7 @@
 "dt": "153.0",
 "dtxd": "351.0",
 "tcbg": "Thô",
-<<<<<<< HEAD
 "huong": "Tây - Nam",
-=======
-"huong": "TN",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "gia": 29360000000,
 "bg": {
 "tts": 27320000000,
@@ -1450,14 +1388,11 @@
 "src": "Novasky",
 "gia": 29360000000,
 "tcbg": "Thô"
-<<<<<<< HEAD
 },
 {
 "src": "Mayhomes",
 "gia": 29360348434,
 "tcbg": "Thô"
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 }
 ]
 },
@@ -2325,7 +2260,6 @@
 },
 "quy": "Độc quyền 5S"
 },
-<<<<<<< HEAD
 "NT1-18": {
 "src": [
 "Mayhomes"
@@ -2342,8 +2276,6 @@
 "vay": 37446000000
 }
 },
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "NT1-28": {
 "src": [
 "Tân Hương Phát"
@@ -3726,7 +3658,6 @@
 }
 ]
 },
-<<<<<<< HEAD
 "PB-114": {
 "src": [
 "Tân Hương Phát"
@@ -3741,8 +3672,6 @@
 },
 "quy": "Độc quyền Tân Hương Phát"
 },
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "PB-12": {
 "src": [
 "Home Plus",
@@ -4007,10 +3936,7 @@
 },
 "PB10-19": {
 "src": [
-<<<<<<< HEAD
 "Bighomes",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Novasky",
 "Đất Việt"
 ],
@@ -4031,13 +3957,10 @@
 "tcbg": "Hoàn thiện"
 },
 {
-<<<<<<< HEAD
 "src": "Bighomes",
 "gia": 18982724163
 },
 {
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "src": "Novasky",
 "gia": 18983000000,
 "tcbg": "Hoàn thiện"
@@ -4061,10 +3984,6 @@
 "PB11-01": {
 "src": [
 "5S",
-<<<<<<< HEAD
-=======
-"Novasky",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Liền kề - GÓC",
@@ -4082,40 +4001,17 @@
 },
 "PB11-02": {
 "src": [
-<<<<<<< HEAD
-=======
-"Novasky",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Liền kề",
 "dt": "135.8",
 "dtxd": "489.5",
 "tcbg": "Hoàn thiện",
-<<<<<<< HEAD
-=======
-"huong": "ĐN-ĐB",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "gia": 30619621075,
 "bg": {
 "tts": 25064000000,
 "vay": 26361000000
-<<<<<<< HEAD
 }
-=======
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 30619621075,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Novasky",
-"gia": 30620000000
-}
-]
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "PB11-14": {
 "src": [
@@ -4172,23 +4068,15 @@
 },
 "PB12-44": {
 "src": [
-<<<<<<< HEAD
 "Bighomes",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Novasky",
 "Đất Việt"
 ],
 "loai": "Liền kề",
 "dt": "135.7",
-<<<<<<< HEAD
 "dtxd": "489.5",
 "huong": "ĐN-TN",
 "gia": 34681879387
-=======
-"dtxd": "490.0",
-"huong": "ĐN-TN"
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "PB19-17": {
 "src": [
@@ -4907,25 +4795,18 @@
 },
 "SH20-01": {
 "src": [
-<<<<<<< HEAD
 "Novasky",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Liền kề",
 "dt": "132.0",
 "dtxd": "486.5",
 "tcbg": "Thô có thang",
-<<<<<<< HEAD
 "huong": "ĐN-TN",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "gia": 26221842597,
 "bg": {
 "tts": 23204000000,
 "vay": 24423000000
-<<<<<<< HEAD
 },
 "offers": [
 {
@@ -4939,9 +4820,6 @@
 "tcbg": "Thô có thang"
 }
 ]
-=======
-}
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "SH20-30": {
 "src": [
@@ -5388,7 +5266,6 @@
 "VT6-01": {
 "src": [
 "Mayhomes",
-<<<<<<< HEAD
 "Tân Hương Phát",
 "Đất Việt"
 ],
@@ -5402,21 +5279,6 @@
 "vay": 53501000000
 },
 "quy": "Độc quyền Tân Hương Phát",
-=======
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "278.8",
-"dtxd": "449.2",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 51946561135,
-"bg": {
-"tttd": 51686000000,
-"tts": 47796000000,
-"vay": 53501000000
-},
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "offers": [
 {
 "src": "Mayhomes",
@@ -6395,10 +6257,7 @@
 },
 "VX1-21": {
 "src": [
-<<<<<<< HEAD
 "Phúc Lộc",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -6409,7 +6268,6 @@
 "bg": {
 "tts": 19555000000,
 "vay": 20572000000
-<<<<<<< HEAD
 },
 "offers": [
 {
@@ -6423,9 +6281,6 @@
 "tcbg": "Thô"
 }
 ]
-=======
-}
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "VX1-22": {
 "src": [
@@ -6443,10 +6298,7 @@
 },
 "VX1-23": {
 "src": [
-<<<<<<< HEAD
 "Phúc Lộc",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -6457,7 +6309,6 @@
 "bg": {
 "tts": 19555000000,
 "vay": 20572000000
-<<<<<<< HEAD
 },
 "offers": [
 {
@@ -6471,9 +6322,6 @@
 "tcbg": "Thô"
 }
 ]
-=======
-}
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "VX1-25": {
 "src": [
@@ -7472,10 +7320,7 @@
 },
 "VX3-30": {
 "src": [
-<<<<<<< HEAD
 "Home Plus",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Mayhomes",
 "Đất Việt"
 ],
@@ -7500,13 +7345,10 @@
 "src": "Đất Việt",
 "gia": 23777347927,
 "tcbg": "Thô"
-<<<<<<< HEAD
 },
 {
 "src": "Home Plus",
 "gia": 23777347927
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 }
 ]
 },
@@ -8739,10 +8581,6 @@
 },
 "VX5-22": {
 "src": [
-<<<<<<< HEAD
-=======
-"Newstarland",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -8751,27 +8589,9 @@
 "tcbg": "Thô",
 "gia": 23408777979,
 "bg": {
-<<<<<<< HEAD
 "tts": 20719000000,
 "vay": 21797000000
 }
-=======
-"tts": 19469000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23408777979,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 23408777979,
-"tcbg": "Thô"
-}
-]
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "VX5-24": {
 "src": [
@@ -9599,17 +9419,13 @@
 },
 "ĐLBM-116": {
 "src": [
-<<<<<<< HEAD
 "Novasky",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
 "tcbg": "Thô",
-<<<<<<< HEAD
 "huong": "TN",
 "gia": 27610000000,
 "bg": {
@@ -9628,13 +9444,6 @@
 "tcbg": "Thô"
 }
 ]
-=======
-"gia": 27610353381,
-"bg": {
-"tts": 24433000000,
-"vay": 25176000000
-}
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 },
 "ĐLBM-120": {
 "src": [
@@ -9952,10 +9761,7 @@
 },
 "ĐLBM-173": {
 "src": [
-<<<<<<< HEAD
 "Phúc Lộc",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "SSM",
 "Đất Việt"
 ],
@@ -9977,14 +9783,11 @@
 "tcbg": "Thô"
 },
 {
-<<<<<<< HEAD
 "src": "Phúc Lộc",
 "gia": 23023219643,
 "tcbg": "Thô"
 },
 {
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "src": "SSM",
 "gia": 23023219643,
 "tcbg": "Thô"
@@ -10170,10 +9973,7 @@
 "ĐLBM-203": {
 "src": [
 "Novasky",
-<<<<<<< HEAD
 "Phúc Lộc",
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -10193,14 +9993,11 @@
 "tcbg": "Thô"
 },
 {
-<<<<<<< HEAD
 "src": "Phúc Lộc",
 "gia": 23719198325,
 "tcbg": "Thô"
 },
 {
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "src": "Đất Việt",
 "gia": 23720000000,
 "tcbg": "Thô"
@@ -10957,7 +10754,6 @@
 },
 "quy": "Độc quyền 5S"
 },
-<<<<<<< HEAD
 "ĐLSH-109": {
 "src": [
 "5S",
@@ -11054,8 +10850,6 @@
 }
 ]
 },
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "ĐLSH-117": {
 "src": [
 "MD Land",
@@ -12215,37 +12009,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-<<<<<<< HEAD
-=======
-"KĐ5-43": {
-"src": [
-"Newstarland",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 18742614547,
-"bg": {
-"tts": 14416000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 18742614547,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Newstarland",
-"gia": 18742614547,
-"tcbg": "Hoàn thiện"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "KĐ6-101": {
 "src": [
 "MD Land",
@@ -13691,20 +13454,12 @@
 "SH11-02": {
 "src": [
 "Newstarland",
-<<<<<<< HEAD
-=======
-"Novasky",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "Đất Việt"
 ],
 "loai": "Thô có thang",
 "dt": "Liền kề",
 "dtxd": "132.0",
 "tcbg": "486.5",
-<<<<<<< HEAD
-=======
-"huong": "TB-TN",
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "gia": 24526529476,
 "bg": {
 "tts": 20322000000
@@ -13717,14 +13472,6 @@
 "tcbg": "486.5"
 },
 {
-<<<<<<< HEAD
-=======
-"src": "Novasky",
-"gia": 24527000000,
-"tcbg": "Thô có thang"
-},
-{
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "src": "Đất Việt",
 "gia": 24530000000,
 "tcbg": "Thô có thang"
@@ -13874,37 +13621,6 @@
 "gia": 30729557075,
 "why": "bảng hàng ghi Check admin"
 },
-<<<<<<< HEAD
-=======
-"VX2-34": {
-"src": [
-"Newstarland",
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23962996815,
-"bg": {
-"tts": 19930000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 22411755839,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 23962996815,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
-},
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "VX2-37": {
 "src": [
 "MD Land",
@@ -14226,37 +13942,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
-<<<<<<< HEAD
-=======
-"ĐLBM-101": {
-"src": [
-"Newstarland",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "401.3",
-"tcbg": "Thô",
-"gia": 23703807499,
-"bg": {
-"tts": 19724000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23703807499,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 23703807499,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
-},
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "ĐLBM-209": {
 "src": [
 "Newstarland",
@@ -14292,111 +13977,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
-<<<<<<< HEAD
-=======
-"ĐLSH-109": {
-"src": [
-"5S",
-"Bighomes",
-"Home Plus",
-"MICC",
-"Mayhomes",
-"Newstarland",
-"Novasky",
-"Phúc Lộc",
-"Queen Land",
-"SSM",
-"Tân Hương Phát",
-"Tân Thời Đại",
-"VHS",
-"VSL",
-"Đất Việt"
-],
-"loai": "SH",
-"dt": "120",
-"dtxd": "448.5",
-"tcbg": "Thô",
-"huong": "Tây - Nam Đông - Bắc",
-"gia": 28954237694,
-"bg": {
-"tttd": 26085536200,
-"tts": 24138894170,
-"vay": 26993969150
-},
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
-"offers": [
-{
-"src": "Novasky",
-"gia": 28954000000,
-"tcbg": "Thô"
-},
-{
-"src": "Mayhomes",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Queen Land",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 28954237694
-},
-{
-"src": "Phúc Lộc",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "SSM",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "5S",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 28954237694
-},
-{
-"src": "MICC",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 28954237694,
-"tcbg": "Bàn giao thô"
-},
-{
-"src": "Tân Hương Phát",
-"gia": 28954237694,
-"tcbg": "Thô"
-}
-],
-"why": "bảng hàng ghi Check admin"
-},
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "ĐLSH-121": {
 "src": [
 "5S",
@@ -17229,7 +16809,6 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-<<<<<<< HEAD
 "KĐ5-43": {
 "since": "06/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -17239,8 +16818,6 @@
 "tcbg": "Hoàn thiện",
 "gia": 18742614547
 },
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "KĐ5-50": {
 "loai": "Shophouse",
 "dt": "84.0",
@@ -19640,7 +19217,6 @@
 "tcbg": "Có BC, có mái",
 "gia": 14845342488
 },
-<<<<<<< HEAD
 "VX2-34": {
 "since": "06/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -19650,8 +19226,6 @@
 "tcbg": "Thô",
 "gia": 23962996815
 },
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "VX2-41": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -20592,7 +20166,6 @@
 "tcbg": "Thô không thang",
 "gia": 21034376956
 },
-<<<<<<< HEAD
 "ĐLBM-101": {
 "since": "06/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -20602,8 +20175,6 @@
 "tcbg": "Thô",
 "gia": 23703807499
 },
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 "ĐLBM-102": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Bighomes",

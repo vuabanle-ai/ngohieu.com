@@ -234,7 +234,6 @@ const roofTex = (() => {
     g.fillStyle = '#efe9df'; g.fill(); g.strokeStyle = '#a99c88'; g.lineWidth = Math.max(1.5, k * .35); g.stroke();
     let cx = 0, cz = 0; L.pw.forEach(p => { cx += p[0]; cz += p[1] }); cx /= L.pw.length; cz /= L.pw.length;
     const A = L.ax, fd = L.info[4] || [A.ux, A.uz];
-<<<<<<< HEAD
     // chữ chạy theo chiều sâu căn, một chiều đọc chung; thử phân giác 2 tường hông và từng tường hông (căn hình thang/khuyết), lấy hướng cho chữ to nhất
     const nm = a => { while (a > Math.PI * .15) a -= Math.PI; while (a <= -Math.PI * .85) a += Math.PI; return a };
     const AN = [nm(Math.atan2(fd[1], fd[0]))]; { const E = [], m = L.pw.length; for (let i = 0; i < m; i++) { const a = L.pw[i], b = L.pw[(i + 1) % m], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz);
@@ -283,20 +282,6 @@ const roofTex = (() => {
       const lh = Rh / (n + 1.45); g.textAlign = 'center'; g.font = F(800, bC); g.fillText(L.code, 0, -Rh / 2 + lh * .72);
       g.font = F(600, bI); g.fillStyle = '#3d362d'; info.forEach((t, m) => g.fillText(t, 0, -Rh / 2 + lh * (1.95 + m)));
     }
-=======
-    // một chiều đọc chung: chữ chạy dọc chiều sâu căn, luôn đọc từ dưới lên (căn nằm ngang: trái → phải)
-    let ang = Math.atan2(fd[1], fd[0]); while (ang > Math.PI * .15) ang -= Math.PI; while (ang <= -Math.PI * .85) ang += Math.PI;
-    const dep = Math.abs(fd[0] * A.ux + fd[1] * A.uz) > .7, len = (dep ? A.len : A.wid) * k * .9, wid = (dep ? A.wid : A.len) * k * .86, [g1, b1, o1, w1] = L.info, [u, v] = P(cx, cz);
-    g.save(); g.translate(u, v); g.rotate(ang); g.textBaseline = 'middle';
-    const F = (fw, px) => `${fw} ${px}px "Be Vietnam Pro",Arial,sans-serif`, fit = (t, fw, px, maxw) => { g.font = F(fw, px); while (g.measureText(t).width > maxw && px > 3) { px *= .92; g.font = F(fw, px) } return px };
-    // trái: mã căn
-    const cw = len * .5; g.textAlign = 'left'; fit(L.code, 800, wid * .5, cw * .96); g.fillStyle = '#7a1020'; g.fillText(L.code, -len / 2, 0);
-    // phải: thông số 3 dòng
-    const info = [`XD ${n1(g1)} m²`, `T1 ${n1(b1)} · BS ${n1(o1)}`, w1 ? `${MAU[w1] || ''} ${w1}`.trim() : ''].filter(Boolean), lh = wid / (info.length + .4);
-    let px = lh * .78; for (const t of info) px = Math.min(px, fit(t, 600, px, len * .47));
-    g.font = F(600, px); g.fillStyle = '#3d362d';
-    info.forEach((t, n) => g.fillText(t, -len / 2 + cw + len * .02, (n - (info.length - 1) / 2) * lh));
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
     g.restore();
   }
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;

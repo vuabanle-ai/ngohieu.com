@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /quan-tri/
-<<<<<<< HEAD
 Disallow: /du-an/bang-hang-tong-hop/
-=======
->>>>>>> 9d7e61e (Quỹ hàng Ocean City: tự cập nhật từ bảng hàng đại lý 16:38 05/12/2026)
 
 Sitemap: https://ngohieu.com/sitemap.xml
