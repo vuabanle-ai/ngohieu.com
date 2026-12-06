@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "18:21 05/12/2026",
+"updated": "11:40 06/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -5265,19 +5265,15 @@
 "VT6-01": {
 "src": [
 "Mayhomes",
+"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "Biệt thự song lập",
+"loai": "GÓC",
 "dt": "278.8",
 "dtxd": "449.2",
 "tcbg": "Thô",
 "huong": "Tây Bắc",
-"gia": 51946561135,
-"bg": {
-"tttd": 51686000000,
-"tts": 47796000000,
-"vay": 53501000000
-},
+"quy": "Độc quyền Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
