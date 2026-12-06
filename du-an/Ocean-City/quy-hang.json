@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "12:56 06/12/2026",
+"updated": "18:21 06/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -172,7 +172,6 @@
 },
 "AD6-68": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -181,21 +180,9 @@
 "tcbg": "Thô",
 "gia": 20047809617,
 "bg": {
-"tts": 16671000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 20047809617,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 20047809617,
-"tcbg": "Thô"
+"tts": 17746000000,
+"vay": 18667000000
 }
-]
 },
 "AD6-70": {
 "src": [
@@ -8594,7 +8581,6 @@
 },
 "VX5-22": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -8603,21 +8589,9 @@
 "tcbg": "Thô",
 "gia": 23408777979,
 "bg": {
-"tts": 19469000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23408777979,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 23408777979,
-"tcbg": "Thô"
+"tts": 20719000000,
+"vay": 21797000000
 }
-]
 },
 "VX5-24": {
 "src": [
@@ -11939,34 +11913,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"KĐ5-43": {
-"src": [
-"Newstarland",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"gia": 18742614547,
-"bg": {
-"tts": 14416000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 18742614547,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Newstarland",
-"gia": 18742614547,
-"tcbg": "Hoàn thiện"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
 "KĐ6-101": {
 "src": [
 "MD Land",
@@ -13579,34 +13525,6 @@
 "gia": 30729557075,
 "why": "bảng hàng ghi Check admin"
 },
-"VX2-34": {
-"src": [
-"Newstarland",
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23962996815,
-"bg": {
-"tts": 19930000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 22411755839,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 23962996815,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
-},
 "VX2-37": {
 "src": [
 "MD Land",
@@ -13927,34 +13845,6 @@
 }
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
-"ĐLBM-101": {
-"src": [
-"Newstarland",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "401.3",
-"tcbg": "Thô",
-"gia": 23703807499,
-"bg": {
-"tts": 19724000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23703807499,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 23703807499,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
 },
 "ĐLBM-209": {
 "src": [
@@ -16925,6 +16815,15 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"KĐ5-43": {
+"since": "06/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"gia": 18742614547
+},
 "KĐ5-50": {
 "loai": "Shophouse",
 "dt": "84.0",
@@ -19324,6 +19223,15 @@
 "tcbg": "Có BC, có mái",
 "gia": 14845342488
 },
+"VX2-34": {
+"since": "06/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23962996815
+},
 "VX2-41": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -20263,6 +20171,15 @@
 "dtxd": "386.8",
 "tcbg": "Thô không thang",
 "gia": 21034376956
+},
+"ĐLBM-101": {
+"since": "06/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Shophouse",
+"dt": "110",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"gia": 23703807499
 },
 "ĐLBM-102": {
 "since": "26/11/2026",
