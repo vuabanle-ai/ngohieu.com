@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "12:01 06/12/2026",
+"updated": "12:56 06/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3679,6 +3679,10 @@
 "dt": "100.0",
 "tcbg": "Thô",
 "huong": "ĐB-TN",
+"bg": {
+"tts": 19880000000,
+"vay": 22230000000
+},
 "quy": "Độc quyền Tân Hương Phát"
 },
 "PB-12": {
@@ -5283,6 +5287,10 @@
 "dtxd": "449.2",
 "tcbg": "Thô",
 "huong": "ĐB-TB",
+"bg": {
+"tts": 47796000000,
+"vay": 53501000000
+},
 "quy": "Độc quyền Tân Hương Phát",
 "offers": [
 {
