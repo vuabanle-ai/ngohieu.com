@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:40 06/12/2026",
+"updated": "11:46 06/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3671,6 +3671,15 @@
 }
 ]
 },
+"PB-114": {
+"src": [
+"Tân Hương Phát"
+],
+"loai": "Shophouse",
+"dt": "100.0",
+"tcbg": "Thô",
+"quy": "Độc quyền Tân Hương Phát"
+},
 "PB-12": {
 "src": [
 "Home Plus",
@@ -5268,7 +5277,7 @@
 "Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "GÓC",
+"loai": "BTSL",
 "dt": "278.8",
 "dtxd": "449.2",
 "tcbg": "Thô",
