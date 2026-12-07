@@ -1,6 +1,6 @@
 {
 "ver": 1,
-"updated": "14:25 07/12/2026",
+"updated": "14:31 07/12/2026",
 "nguon": "Bảng hàng F1 dự án Elegant Park – MIK Thạch Bàn",
 "available": {
 "LK1-20": {
@@ -41,7 +41,15 @@
 "dtxd": "433.2",
 "huong": "Tây Bắc",
 "so_tang": 5,
-"dac_diem": "Nhà phố gần vườn hoa"
+"dac_diem": "Nhà phố gần vườn hoa",
+"gia": 37256115138,
+"bg": {
+"tttd": 35105000000,
+"tts": 31358000000,
+"vay": 36979000000,
+"vay_cd": 38103000000,
+"don_gia": 237560606
+}
 },
 "LK2-10": {
 "loai": "Nhà phố",
@@ -415,6 +423,14 @@
 "huong": "Tây Nam",
 "so_tang": 5,
 "dac_diem": "Nhà phố xẻ khe mặt vườn hoa",
+"gia": 32618000000,
+"bg": {
+"tttd": 30737000000,
+"tts": 27460000000,
+"vay": 32376000000,
+"vay_cd": 33359000000,
+"don_gia": 254259259
+},
 "why": "bảng hàng ghi Check admin"
 },
 "LK3-09": {
