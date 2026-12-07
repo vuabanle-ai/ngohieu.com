@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:45 07/12/2026",
+"updated": "08:55 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -774,6 +774,16 @@
 "vay": 15975000000
 },
 "quy": "Độc quyền Tân Hương Phát"
+},
+"KĐ5-158": {
+"src": [
+"Queen Land"
+],
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"gia": 19428125161
 },
 "KĐ5-31": {
 "src": [
@@ -3666,10 +3676,6 @@
 "dt": "100.0",
 "tcbg": "Thô",
 "huong": "ĐB-TN",
-"bg": {
-"tts": 19880000000,
-"vay": 22230000000
-},
 "quy": "Độc quyền Tân Hương Phát"
 },
 "PB-12": {
@@ -10616,102 +10622,6 @@
 },
 "quy": "Độc quyền 5S"
 },
-"ĐLSH-109": {
-"src": [
-"5S",
-"Bighomes",
-"MICC",
-"Mayhomes",
-"Newstarland",
-"Novasky",
-"Phúc Lộc",
-"Queen Land",
-"SSM",
-"Tân Hương Phát",
-"Tân Thời Đại",
-"VHS",
-"VSL",
-"Đất Việt"
-],
-"loai": "SH",
-"dt": "120",
-"dtxd": "448.5",
-"tcbg": "Thô",
-"huong": "Tây - Nam Đông - Bắc",
-"gia": 28954237694,
-"bg": {
-"tttd": 26085536200,
-"tts": 24138894170,
-"vay": 26993969150
-},
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
-"offers": [
-{
-"src": "Novasky",
-"gia": 28954000000,
-"tcbg": "Thô"
-},
-{
-"src": "Mayhomes",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Queen Land",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 28954237694
-},
-{
-"src": "Phúc Lộc",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "SSM",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "5S",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 28954237694,
-"tcbg": "Bàn giao thô"
-},
-{
-"src": "Tân Hương Phát",
-"gia": 28954237694,
-"tcbg": "Thô"
-}
-]
-},
 "ĐLSH-117": {
 "src": [
 "MD Land",
@@ -13840,17 +13750,15 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
-"ĐLSH-121": {
+"ĐLSH-109": {
 "src": [
 "5S",
 "Bighomes",
-"MD Land",
 "MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
 "Phúc Lộc",
-"Queen Land",
 "SSM",
 "Tân Hương Phát",
 "Tân Thời Đại",
@@ -13859,7 +13767,7 @@
 "Đất Việt"
 ],
 "loai": "SH",
-"dt": "120.0",
+"dt": "120",
 "dtxd": "448.5",
 "tcbg": "Thô",
 "huong": "Tây - Nam Đông - Bắc",
@@ -13882,17 +13790,7 @@
 "tcbg": "Thô"
 },
 {
-"src": "MD Land",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
 "src": "Đất Việt",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Queen Land",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -13941,7 +13839,104 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng Queen Land bôi đỏ"
+},
+"ĐLSH-121": {
+"src": [
+"5S",
+"Bighomes",
+"MD Land",
+"MICC",
+"Mayhomes",
+"Newstarland",
+"Novasky",
+"Phúc Lộc",
+"SSM",
+"Tân Hương Phát",
+"Tân Thời Đại",
+"VHS",
+"VSL",
+"Đất Việt"
+],
+"loai": "SH",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô",
+"huong": "Tây - Nam Đông - Bắc",
+"gia": 28954237694,
+"bg": {
+"tttd": 26085536200,
+"tts": 24138894170,
+"vay": 26993969150
+},
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
+"offers": [
+{
+"src": "Novasky",
+"gia": 28954000000,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "MD Land",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 28954237694
+},
+{
+"src": "Phúc Lộc",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "5S",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "MICC",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 28954237694,
+"tcbg": "Bàn giao thô"
+},
+{
+"src": "Tân Hương Phát",
+"gia": 28954237694,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Queen Land bôi đỏ"
 },
 "ĐLSH-135": {
 "src": [
