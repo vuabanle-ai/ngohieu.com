@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:11 07/12/2026",
+"updated": "14:25 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1086,7 +1086,7 @@
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
 "dtxd": "355.9",
-"tcbg": "Thô không thang",
+"tcbg": "c",
 "huong": "Tây Nam",
 "bg": {
 "tts": 20617000000,
@@ -13546,7 +13546,6 @@
 },
 "ĐLSH-109": {
 "src": [
-"5S",
 "Bighomes",
 "MICC",
 "Mayhomes",
@@ -13602,11 +13601,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
 "src": "Newstarland",
 "gia": 28954237694,
 "tcbg": "Thô"
@@ -13627,11 +13621,10 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Queen Land bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Queen Land bôi đỏ"
 },
 "ĐLSH-121": {
 "src": [
-"5S",
 "Bighomes",
 "MD Land",
 "MICC",
@@ -13693,11 +13686,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
 "src": "Newstarland",
 "gia": 28954237694,
 "tcbg": "Thô"
@@ -13718,7 +13706,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Queen Land bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Queen Land bôi đỏ"
 },
 "ĐLSH-135": {
 "src": [
