@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:25 07/12/2026",
+"updated": "11:25 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6765,6 +6765,7 @@
 },
 "VX2-32": {
 "src": [
+"Phúc Lộc",
 "VHS",
 "Đất Việt"
 ],
@@ -6783,6 +6784,11 @@
 "src": "Đất Việt",
 "gia": 23962996815,
 "tcbg": "Bàn giao thô"
+},
+{
+"src": "Phúc Lộc",
+"gia": 23962996815,
+"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -6950,7 +6956,6 @@
 },
 "VX2-60": {
 "src": [
-"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -6961,23 +6966,10 @@
 "bg": {
 "tts": 20963000000,
 "vay": 22054000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23684133792,
-"tcbg": "Thô"
-},
-{
-"src": "Phúc Lộc",
-"gia": 23684133792,
-"tcbg": "Thô"
 }
-]
 },
 "VX2-64": {
 "src": [
-"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -6987,19 +6979,7 @@
 "gia": 23684133792,
 "bg": {
 "tts": 19595000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23684133792,
-"tcbg": "Thô"
-},
-{
-"src": "Phúc Lộc",
-"gia": 23684133792,
-"tcbg": "Thô"
 }
-]
 },
 "VX2-70": {
 "src": [
@@ -7709,7 +7689,6 @@
 },
 "VX3-80": {
 "src": [
-"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Song lập",
@@ -7720,23 +7699,10 @@
 "bg": {
 "tts": 20802000000,
 "vay": 21881000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23498484902,
-"tcbg": "Thô"
-},
-{
-"src": "Phúc Lộc",
-"gia": 23498484902,
-"tcbg": "Thô"
 }
-]
 },
 "VX3-82": {
 "src": [
-"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Song lập",
@@ -7747,19 +7713,7 @@
 "bg": {
 "tts": 20802000000,
 "vay": 21881000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23498484902,
-"tcbg": "Thô"
-},
-{
-"src": "Phúc Lộc",
-"gia": 23498484902,
-"tcbg": "Thô"
 }
-]
 },
 "VX3-83": {
 "src": [
