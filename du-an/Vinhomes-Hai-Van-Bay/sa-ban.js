@@ -22,7 +22,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=4`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=5`).then(r => r.json()),
   Promise.all(['quy-hang.json', 'quy-hang-vinh-may.json', 'quy-hang-bach-van.json'].map(f => fetch(f + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})))).then(([a, b, c]) => ({ updated: a.updated, available: { ...a.available, ...b.available, ...c.available }, check: { ...a.check, ...b.check, ...c.check }, sold: { ...a.sold, ...b.sold, ...c.sold } }))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -161,14 +161,18 @@ function paintAll() { lots.forEach(paint); colors.needsUpdate = true; legend(); 
 // ---------- mã căn + giá in trên mái (atlas canvas) ----------
 const roofMeshes = [];
 function lotAxis(poly) {
-  let mx = 0, mz = 0; poly.forEach(([x, z]) => { mx += x; mz += z }); mx /= poly.length; mz /= poly.length;
-  let a = 0, b = 0, c = 0; poly.forEach(([x, z]) => { const dx = x - mx, dz = z - mz; a += dx * dx; b += dx * dz; c += dz * dz });
-  let th = .5 * Math.atan2(2 * b, a - c); let ux = Math.cos(th), uz = Math.sin(th);
+  // tâm theo diện tích + hướng theo cạnh dài nhất (căn góc có cạnh cong vẫn đúng hướng)
+  let A = 0, mx = 0, mz = 0; const n = poly.length;
+  for (let i = 0; i < n; i++) { const [x1, z1] = poly[i], [x2, z2] = poly[(i + 1) % n], c = x1 * z2 - x2 * z1; A += c; mx += (x1 + x2) * c; mz += (z1 + z2) * c }
+  if (Math.abs(A) > 1e-6) { mx /= 3 * A; mz /= 3 * A } else { mx = poly.reduce((s, p) => s + p[0], 0) / n; mz = poly.reduce((s, p) => s + p[1], 0) / n }
+  let best = 0, ux = 1, uz = 0;
+  for (let i = 0; i < n; i++) { const [x1, z1] = poly[i], [x2, z2] = poly[(i + 1) % n], l = Math.hypot(x2 - x1, z2 - z1); if (l > best) { best = l; ux = (x2 - x1) / l; uz = (z2 - z1) / l } }
   let lo = 1e9, hi = -1e9, wl = 1e9, wh = -1e9;
   poly.forEach(([x, z]) => { const p = (x - mx) * ux + (z - mz) * uz, q = -(x - mx) * uz + (z - mz) * ux; lo = Math.min(lo, p); hi = Math.max(hi, p); wl = Math.min(wl, q); wh = Math.max(wh, q) });
-  if (ux < 0) { ux = -ux; uz = -uz }
-  return { ux, uz, len: hi - lo, wid: wh - wl };
+  if (ux < 0 || (ux === 0 && uz < 0)) { ux = -ux; uz = -uz }
+  return { ux, uz, len: hi - lo, wid: wh - wl, cx: mx, cz: mz, poly };
 }
+function inPoly(P, x, z) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c } return c }
 // giá thanh toán theo tiến độ (TTTĐ): lấy cột TTTĐ của đại lý nếu có, không thì giá niêm yết gồm VAT & KPBT
 const tttd = q => q ? (q.bg?.tttd || q.gia) : null;
 const F = px => `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
@@ -189,8 +193,14 @@ function atlas(list, CW, CH, linesOf) {
         else { g.lineWidth = Math.max(3, px * .2); g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeText(t, x0 + CW / 2, y) }
         g.fillStyle = color; g.fillText(t, x0 + CW / 2, y);
       });
-      const A = L.ax, w = Math.min(A.len * .9, A.wid * .92 * CW / CH), h = w * CH / CW;
-      const vx = -A.uz, vz = A.ux, y = L.h + .1, cx = L.cx, cz = L.cz, base = pos.length / 3;
+      // chữ vừa trong ô căn: thu nhỏ tới khi khung chữ nằm trọn trong vạch đất (căn góc bo cong)
+      const A = L.ax, vx = -A.uz, vz = A.ux, cx = A.cx, cz = A.cz;
+      let w = Math.min(A.len * .86, A.wid * .88 * CW / CH), h = w * CH / CW;
+      for (let it = 0; it < 14; it++) {
+        const ok = [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].every(([s, t]) => inPoly(A.poly, cx + A.ux * s * w * .5 + vx * t * h * .4, cz + A.uz * s * w * .5 + vz * t * h * .4));
+        if (ok) break; w *= .9; h = w * CH / CW;
+      }
+      const y = L.h + .1, base = pos.length / 3;
       for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pos.push(cx + A.ux * s * w / 2 + vx * t * h / 2, y, cz + A.uz * s * w / 2 + vz * t * h / 2);
       const u0 = x0 / cn.width, u1 = (x0 + CW) / cn.width, v0 = 1 - (y0 + CH) / cn.height, v1 = 1 - y0 / cn.height;
       uv.push(u0, v1, u1, v1, u1, v0, u0, v0); idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
