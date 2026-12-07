@@ -638,10 +638,6 @@ setTimeout(hideLoad, 6000);
 renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  { // không cho phóng quá độ nét gốc của bản vẽ CĐT (≤ 2,2 lần) để chữ không bị nhoè
-    const maxSpm = NET.W / W * 2.2, hhMin = canvas.clientHeight * renderer.getPixelRatio() / (2 * maxSpm);
-    controls.minDistance = Math.max(12, hhMin / Math.tan(camera.fov * Math.PI / 360));
-  }
   controls.update(); updateNet(t); updateBoats(t); placeBadges();
   { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > .7; cdMeshes.forEach(m => { m.visible = on; if (on && m.userData.load) m.userData.load() }) } renderer.render(scene, camera); placeLabels();
 });
