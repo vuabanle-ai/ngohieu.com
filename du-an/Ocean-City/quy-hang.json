@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:41 07/12/2026",
+"updated": "14:45 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -205,7 +205,6 @@
 "loai": "Shophouse",
 "dt": "140.0",
 "dtxd": "378.0",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 20047809617,
 "bg": {
@@ -279,7 +278,6 @@
 "loai": "Biệt thự đơn lập",
 "dt": "183.0",
 "dtxd": "325.0",
-"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 30776260110,
 "bg": {
@@ -731,18 +729,6 @@
 "tcbg": "Hoàn thiện"
 }
 ]
-},
-"KĐ5-131": {
-"src": [
-"VSL"
-],
-"loai": "VBCN",
-"dt": "84.0",
-"dtxd": "316.6",
-"tcbg": "KPTM",
-"bg": {
-"tts": 15318000000
-}
 },
 "KĐ5-133": {
 "src": [
@@ -1813,6 +1799,15 @@
 "tcbg": "Hoàn thiện",
 "gia": 19636400070
 },
+"KĐ8-131": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "HT T2-3-4"
+},
 "KĐ8-140": {
 "src": [
 "VSL"
@@ -1820,9 +1815,9 @@
 "loai": "VBCN",
 "dt": "84.0",
 "dtxd": "316.6",
-"tcbg": "KPTM",
+"tcbg": "HT T2-3-4",
 "bg": {
-"tts": 14176000000
+"tts": 14140830195
 }
 },
 "KĐ8-141": {
@@ -1841,7 +1836,6 @@
 },
 "KĐ8-146": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -1969,7 +1963,6 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
-"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39595679766,
 "bg": {
@@ -1985,7 +1978,6 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
-"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39018577717,
 "bg": {
@@ -2364,7 +2356,6 @@
 "loai": "Biệt thự song lập",
 "dt": "142.0",
 "dtxd": "319.0",
-"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 33388878752,
 "bg": {
@@ -3811,7 +3802,6 @@
 "loai": "Shophouse",
 "dt": "100.0",
 "dtxd": "378.2",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 23959851882,
 "bg": {
@@ -5373,7 +5363,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5389,7 +5378,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5704,7 +5692,6 @@
 "loai": "Biệt thự Shop",
 "dt": "187.0",
 "dtxd": "325.0",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 30398895635,
 "bg": {
@@ -5720,7 +5707,6 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.2",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26205995547,
 "bg": {
@@ -5736,7 +5722,6 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.2",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26205995547,
 "bg": {
@@ -5769,7 +5754,7 @@
 "loai": "Biệt thự Shop",
 "dt": "153.0",
 "dtxd": "324.0",
-"tcbg": "THÔ",
+"tcbg": "Bàn giao thô",
 "huong": "Tây Bắc",
 "gia": 25892724780,
 "bg": {
@@ -5796,7 +5781,6 @@
 "loai": "Biệt thự Shop",
 "dt": "162.0",
 "dtxd": "324.0",
-"tcbg": "THÔ",
 "huong": "Tây Bắc",
 "gia": 26574368763,
 "bg": {
@@ -9092,7 +9076,6 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 25299261898,
 "bg": {
@@ -9190,7 +9173,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.0",
-"tcbg": "THÔ-KPTM",
 "huong": "Đông Bắc",
 "gia": 26784613250,
 "bg": {
@@ -9205,7 +9187,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "403.0",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 23405995600,
 "bg": {
@@ -16388,6 +16369,12 @@
 "tcbg": "HT tầng 2-3-4",
 "gia": 21928897494
 },
+"KĐ5-131": {
+"loai": "VBCN",
+"dt": "84.0",
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ5-136": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
@@ -16610,12 +16597,6 @@
 "dt": "84.0",
 "gia": 24625073424,
 "since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"KĐ8-131": {
-"loai": "Shophouse",
-"gia": 19136666462,
-"since": "04/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "KĐ8-133": {
