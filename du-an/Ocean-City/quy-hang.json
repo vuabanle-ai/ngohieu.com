@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:05 07/12/2026",
+"updated": "15:11 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6458,19 +6458,6 @@
 "vay": 24192000000
 }
 },
-"VX2-02": {
-"src": [
-"VSL"
-],
-"loai": "VBCN",
-"dt": "417.62",
-"dtxd": "477.6",
-"tcbg": "Thô",
-"bg": {
-"tts": 74220000000,
-"vay": 83425767083
-}
-},
 "VX2-119": {
 "src": [
 "Mayhomes",
@@ -7187,9 +7174,23 @@
 }
 ]
 },
+"VX3-35": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "261.79",
+"dtxd": "433.3",
+"tcbg": "Thô",
+"bg": {
+"tts": 74220000000,
+"vay": 83425767083
+}
+},
 "VX3-38": {
 "src": [
 "Mayhomes",
+"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -7753,6 +7754,7 @@
 },
 "VX4-124": {
 "src": [
+"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -8506,6 +8508,7 @@
 "VX5-54": {
 "src": [
 "Mayhomes",
+"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -18819,6 +18822,12 @@
 "dt": "126.0",
 "dtxd": "249.4",
 "gia": 19163364099
+},
+"VX2-02": {
+"loai": "VBCN",
+"dt": "417.62",
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX2-09": {
 "since": "26/11/2026",
