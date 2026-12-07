@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:31 07/12/2026",
+"updated": "15:41 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2009,18 +2009,6 @@
 "vay": 39321000000
 }
 },
-"NT1-104": {
-"src": [
-"Bighomes"
-],
-"loai": "Biệt thự song lập",
-"dtxd": "322.6",
-"gia": 33415517732,
-"bg": {
-"tts": 32808000000,
-"vay": 33248000000
-}
-},
 "NT1-108": {
 "src": [
 "SSM",
@@ -2314,32 +2302,6 @@
 "src": "SSM",
 "gia": 33030890149,
 "tcbg": "Thô có thang"
-}
-]
-},
-"NT1-50": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "BT Song lập",
-"dt": "140.0",
-"dtxd": "319.0",
-"tcbg": "Thô",
-"gia": 32919062660,
-"bg": {
-"tts": 32755000000,
-"vay": 35363000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 32919062660,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 32919062660
 }
 ]
 },
@@ -16618,6 +16580,13 @@
 "tcbg": "Thô có thang",
 "gia": 16974807728
 },
+"NT1-104": {
+"since": "07/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Biệt thự song lập",
+"dtxd": "322.6",
+"gia": 33415517732
+},
 "NT1-110": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
@@ -16639,6 +16608,13 @@
 "dtxd": "377.1",
 "tcbg": "Thô có thang",
 "gia": 37813612837
+},
+"NT1-50": {
+"since": "07/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Biệt thự song lập",
+"dtxd": "319.3",
+"gia": 32919062660
 },
 "NT1-51": {
 "since": "26/11/2026",
