@@ -10,7 +10,7 @@
     st.textContent = '#nutTrangChu{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e31b23;color:#fff;box-shadow:0 6px 20px rgba(227,27,35,.3);text-decoration:none;pointer-events:auto;z-index:50}#nutTrangChu:hover{background:#c8102e}#nutTrangChu:focus-visible{outline:3px solid #5d636b;outline-offset:2px}#nutTrangChu.noi{position:static;margin:12px 0 0 12px;display:grid}#nutTrangChu.trang{background:#fff;color:#e31b23;box-shadow:0 4px 14px rgba(0,0,0,.18)}#nutTrangChu.trang:hover{background:#fdecee}@media(max-width:600px){#nutTrangChu{width:38px;height:38px;border-radius:10px}#nutTrangChu svg{width:19px;height:19px}}';
     document.head.appendChild(st);
     // sa bàn: trước ô tên dự án; trang danh sách / tìm căn rẻ: đầu thanh menu; trang khác: nổi góc trên trái
-    var brand = document.querySelector('header.top > .brand');
+    var brand = document.querySelector('header.top > .brand') || document.querySelector('header#top > .logo');
     var wrap = document.querySelector('header.top > .wrap, header.hd > .wrap');
     if (brand) brand.parentNode.insertBefore(a, brand);
     else if (wrap) {
