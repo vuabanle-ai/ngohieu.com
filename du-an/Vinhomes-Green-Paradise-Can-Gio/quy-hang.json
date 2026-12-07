@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "02:11 07/12/2026",
+"updated": "14:16 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -699,7 +699,8 @@
 "SVH",
 "Tân Thời Đại",
 "VSL",
-"Việt Á Land"
+"Việt Á Land",
+"Đất Việt"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -716,6 +717,11 @@
 },
 {
 "src": "QLG",
+"gia": 13606012279,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Đất Việt",
 "gia": 13606012279,
 "tcbg": "Thô có thang"
 },
@@ -3932,17 +3938,17 @@
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
-"src": "Đất Việt",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Tân Thời Đại",
 "gia": 14020000000,
 "tcbg": "Thô có thang"
 },
 {
 "src": "QLG",
+"gia": 14020640385,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Đất Việt",
 "gia": 14020640385,
 "tcbg": "Thô có thang"
 },
