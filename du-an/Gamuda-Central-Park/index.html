@@ -170,7 +170,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 <section class="full3d" aria-label="Sa bàn 3D 3 tòa">
  <div class="f3h"><h2>Sa bàn 3D Gamuda Central Park</h2><span>3 tòa Arden · Brighton · Claremont – kéo xoay, phóng to, bấm vào căn Brighton để xem thông tin</span></div>
  <div class="f3w">
- <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mc="">Mặt cắt</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button><div class="h3">Bấm vào sa bàn rồi cuộn để phóng to · kéo để xoay</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
+ <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mb="">Mặt bằng điển hình</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button><div class="h3">Bấm vào sa bàn rồi cuộn để phóng to · kéo để xoay</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
  <aside class="f3i" aria-label="Thông tin nhanh dự án">
   <span class="tag" style="background:#c08a1e">Sắp mở bán</span>
   <h3>Gamuda Central Park</h3>
@@ -358,36 +358,40 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 // ===== Dữ liệu mặt bằng điển hình tháp Brighton (tọa độ trên ảnh mb-dien-hinh.jpg, khung 1470×1560) =====
 const UNITS = [
- ['B1','01','2BR-B',[[900,430],[1035,505],[985,615],[850,525]]],
- ['B1','02','2BR-B',[[980,310],[1100,375],[1045,490],[920,410]]],
- ['B1','03','2BR-B',[[1050,180],[1185,255],[1110,365],[1000,300]]],
- ['B1','04','3BR-A',[[1148,15],[1275,95],[1208,240],[1058,165]]],
- ['B1','05','3BR-B',[[1320,75],[1438,140],[1378,258],[1255,192]]],
- ['B1','06','STU',[[1232,232],[1355,298],[1338,345],[1185,290]]],
- ['B1','07','2BR-A',[[1170,340],[1295,440],[1245,510],[1100,440]]],
- ['B1','08','2BR-A',[[1100,452],[1225,518],[1170,612],[1045,545]]],
- ['B1','09','2BR-A',[[1045,565],[1165,640],[1120,720],[995,650]]],
- ['B2','01','2BR-A',[[980,825],[1082,770],[1130,880],[1025,935]]],
- ['B2','02','2BR-A',[[1050,935],[1150,875],[1200,975],[1105,1040]]],
- ['B2','03','2BR-A',[[1105,1040],[1250,1000],[1290,1065],[1230,1160],[1140,1140]]],
- ['B2','04','STU',[[1198,1207],[1332,1133],[1350,1178],[1218,1245]]],
- ['B2','05','3BR-B',[[1250,1260],[1335,1203],[1430,1345],[1320,1405]]],
- ['B2','06','3BR-A',[[1080,1360],[1200,1295],[1300,1445],[1175,1530]]],
- ['B2','07','2BR-A',[[1025,1260],[1120,1185],[1200,1295],[1065,1350]]],
- ['B2','08','2BR-A',[[960,1170],[1070,1080],[1150,1185],[1025,1235]]],
- ['B2','09','2BR-A',[[910,1070],[1005,995],[1060,1085],[965,1150]]],
- ['B2','10','1BR',[[860,940],[970,875],[1015,980],[905,1030]]],
- ['B3','01','1BR',[[675,765],[775,765],[775,888],[675,888]]],
- ['B3','02','2BR-A',[[548,765],[675,765],[675,915],[548,915]]],
- ['B3','03','2BR-A',[[422,765],[548,765],[548,915],[422,915]]],
- ['B3','04','2BR-A',[[297,765],[422,765],[422,915],[297,915]]],
- ['B3','05','3BR-B',[[72,760],[255,760],[255,898],[72,898]]],
- ['B3','06','3BR-A',[[57,582],[238,582],[238,730],[57,730]]],
- ['B3','07','2BR-B',[[238,585],[380,585],[380,730],[238,730]]],
- ['B3','08','2BR-B',[[380,582],[522,582],[522,730],[380,730]]],
- ['B3','09','2BR-B',[[522,582],[665,582],[665,730],[522,730]]],
- ['B3','10','1BR',[[688,605],[768,605],[768,730],[688,730]]],
+ ['B1','01','2BR-B',[[922,440],[1021,467],[1058,489],[989,611],[881,550],[875,520]]],
+ ['B1','02','2BR-B',[[1022,301],[1131,362],[1062,484],[1023,463],[951,392],[996,311]]],
+ ['B1','03','2BR-B',[[1068,187],[1168,214],[1204,235],[1135,357],[1027,296],[1023,265]]],
+ ['B1','04','3BR-A',[[1171,9],[1289,76],[1287,97],[1210,228],[1086,158]]],
+ ['B1','05','3BR-B',[[1353,72],[1446,126],[1458,140],[1376,282],[1265,215],[1328,100]]],
+ ['B1','06','STU',[[1259,223],[1381,296],[1353,347],[1216,301]]],
+ ['B1','07','2BR-A',[[1192,339],[1252,373],[1307,439],[1287,476],[1232,501],[1137,448],[1150,411]]],
+ ['B1','08','2BR-A',[[1133,453],[1227,506],[1233,570],[1213,604],[1125,589],[1068,557]]],
+ ['B1','09','2BR-A',[[1063,561],[1123,595],[1173,652],[1178,665],[1153,708],[1099,724],[1007,673]]],
+ ['B2','01','2BR-A',[[1153,789],[1177,830],[1173,845],[1123,901],[1063,935],[1007,824],[1100,772]]],
+ ['B2','02','2BR-A',[[1213,892],[1233,927],[1229,996],[1133,1044],[1068,940],[1126,907]]],
+ ['B2','03','2BR-A',[[1232,996],[1287,1021],[1307,1058],[1221,1168],[1203,1177],[1150,1086],[1137,1049]]],
+ ['B2','04','STU',[[1354,1152],[1382,1204],[1260,1276],[1229,1221]]],
+ ['B2','05','3BR-B',[[1378,1217],[1459,1359],[1447,1373],[1354,1426],[1339,1415],[1266,1284]]],
+ ['B2','06','3BR-A',[[1236,1313],[1312,1443],[1315,1465],[1196,1532],[1112,1382]]],
+ ['B2','07','2BR-A',[[1165,1202],[1230,1305],[1171,1338],[1085,1353],[1064,1318],[1070,1255]]],
+ ['B2','08','2BR-A',[[1106,1088],[1149,1162],[1161,1197],[1067,1250],[1010,1224],[991,1187],[1046,1122]]],
+ ['B2','09','2BR-A',[[1036,979],[1059,1006],[1101,1083],[1043,1116],[956,1130],[936,1096],[941,1032]]],
+ ['B2','10','1BR',[[989,886],[1030,959],[1031,975],[990,999],[920,1009],[887,944]]],
+ ['B3','01','1BR',[[789,776],[789,826],[765,890],[690,890],[693,768],[774,769]]],
+ ['B3','02','2BR-A',[[684,775],[683,890],[645,919],[592,919],[563,839],[562,768],[671,769]]],
+ ['B3','03','2BR-A',[[557,768],[556,838],[527,919],[483,919],[434,884],[434,775],[467,768]]],
+ ['B3','04','2BR-A',[[427,775],[428,884],[377,919],[336,919],[305,838],[302,768],[414,769]]],
+ ['B3','05','3BR-B',[[252,768],[252,900],[87,900],[81,889],[80,775],[99,767],[193,762]]],
+ ['B3','06','3BR-A',[[238,585],[238,729],[98,730],[62,723],[62,585]]],
+ ['B3','07','2BR-B',[[359,585],[384,683],[384,729],[242,729],[242,603],[265,585]]],
+ ['B3','08','2BR-B',[[530,603],[530,729],[389,729],[389,684],[415,585],[508,585]]],
+ ['B3','09','2BR-B',[[652,585],[677,671],[677,729],[536,729],[536,603],[558,585]]],
+ ['B3','10','1BR',[[781,607],[781,729],[682,722],[682,671],[707,607]]],
 ];
+const AREA = {"8":{"B1-04":[97.0,108.1],"B1-03":[71.8,78.9],"B1-05":[87.9,98.3],"B1-02":[71.8,78.9],"B1-06":[38.6,43.3],"B1-01":[71.6,78.9],"B1-07":[60.9,67.4],"B3-06":[97.4,108.1],"B3-07":[71.7,78.9],"B3-08":[71.8,78.9],"B3-09":[72.3,79.4],"B3-10":[42.4,46.9],"B1-08":[60.9,67.4],"B1-09":[61.7,68.6],"B2-01":[61.7,68.6],"B2-02":[60.9,67.4],"B3-05":[88.7,99.6],"B3-04":[61.5,68.1],"B3-03":[60.9,67.4],"B3-02":[61.5,68.3],"B3-01":[42.4,46.9],"B2-03":[63.3,70.1],"B2-10":[42.4,46.9],"B2-09":[61.1,67.4],"B2-04":[36.2,40.4],"B2-08":[60.9,67.4],"B2-05":[87.9,98.3],"B2-07":[60.9,67.4],"B2-06":[97.0,108.1]},"15":{"B1-04":[99.1,108.3],"B1-03":[72.5,79.4],"B1-05":[89.6,98.5],"B1-02":[72.5,79.4],"B1-06":[39.3,43.6],"B1-01":[72.3,79.4],"B1-07":[61.6,67.8],"B3-06":[99.2,108.3],"B3-07":[72.5,79.4],"B3-08":[72.5,79.4],"B3-09":[73.1,79.8],"B3-10":[42.9,47.3],"B1-08":[61.6,67.8],"B1-09":[62.5,69.0],"B2-01":[62.5,69.0],"B2-02":[61.6,67.8],"B3-05":[90.8,99.8],"B3-04":[62.2,68.6],"B3-03":[61.6,67.8],"B3-02":[62.3,68.7],"B3-01":[42.9,47.3],"B2-03":[64.1,70.5],"B2-10":[42.9,47.3],"B2-09":[61.9,67.8],"B2-04":[36.7,40.6],"B2-08":[61.6,67.8],"B2-05":[89.6,98.5],"B2-07":[61.6,67.8],"B2-06":[99.1,108.3]}};
+const planOf = f => { const n = parseInt(f); return (n >= 8 && n <= 12 && f !== '12A') ? '8' : '15'; };
+const PLANIMG = { '8': 'mb-dien-hinh.jpg', '15': 'mb-15-40.jpg' };
+const exact = f => { const n = parseInt(f); return f !== '12A' && ((n >= 8 && n <= 12) || (n >= 15 && n <= 31) || (n >= 35 && n <= 40)); };
 const TYPES = {
  'STU':  { ten: 'Studio', pn: 'Studio', col: '#dfe98f' },
  '1BR':  { ten: '1 phòng ngủ', pn: '1PN', col: '#a9dcb5' },
@@ -426,7 +430,7 @@ function planSVG(f, hit) {
   const fill = s === 'ban' || s === 'dq' ? '' : `style="fill:${TYPES[t].col}66"`;
   return `<polygon points="${p.map(q => q.join(',')).join(' ')}" data-ma="${u.id}" class="${s === 'ban' ? 'ban' : s === 'dq' ? 'dq' : ''}${dim ? ' dim' : ''}${hit === u.id ? ' on' : ''}" ${fill}><title>${u.id} · ${TYPES[t].pn} · ${STT[s]}</title></polygon>`;
  }).join('');
- return `<svg viewBox="0 0 1470 1560" role="img" aria-label="Mặt bằng tầng ${f}"><image href="mb-dien-hinh.jpg" width="1470" height="1560"/>${pg}</svg>`;
+ return `<svg viewBox="0 0 1470 1560" role="img" aria-label="Mặt bằng tầng ${f}"><image href="${PLANIMG[planOf(f)]}" width="1470" height="1560"/>${pg}</svg>`;
 }
 $('fsel').innerHTML = FLOORS.slice().reverse().map(f => `<option value="${f}">Tầng ${f}</option>`).join('');
 $('fsel').value = '12';
@@ -442,7 +446,7 @@ function drawGrid() {
   if (REFUGE.has(f)) return `<tr class="rf"><td class="t">${f}</td><td colspan="31">Tầng lánh nạn</td></tr>`;
   return `<tr><td class="t" data-f="${f}">${f}</td>${['B1', 'B2', 'B3'].map((w, i) => (i ? '<td class="gap"></td>' : '') + WCOLS[w].map(([, c, t]) => {
    const u = BYID[ma(w, f, c)], s = st(u), q = Q.can[u.id] || {};
-   return `<td><button data-ma="${u.id}" class="c-${t} ${s === 'ban' || s === 'dq' ? s : ''} ${shown(u) ? '' : 'dim'}" title="${u.id} · ${TYPES[t].pn} · ${STT[s]}">${q.gia ? ty(q.gia) : ''}</button></td>`;
+   return `<td><button data-ma="${u.id}" class="c-${t} ${s === 'ban' || s === 'dq' ? s : ''} ${shown(u) ? '' : 'dim'}" title="${u.id} · ${TYPES[t].pn} · ${STT[s]}">${q.gia ? ty(q.gia) : (AREA[planOf(f)][w + '-' + c] || [''])[0]}</button></td>`;
   }).join('')).join('')}</tr>`;
  }).join('');
  $('gw').innerHTML = `<table class="g">${head1}${head2}${rows}</table>`;
@@ -469,7 +473,7 @@ function openCard(id) {
  $('cTag').textContent = STT[s]; $('cTag').className = 'tag ' + s;
  $('cTitle').textContent = `Căn ${id}`;
  $('cPrice').innerHTML = q.gia ? `${ty(q.gia)} tỷ<small>Giá gồm VAT, chưa KPBT${q.dt ? ` · ~${Math.round(q.gia / q.dt / 1e6)} tr/m²` : ''}</small>` : `Giá từ 92 tr/m²<small>Đơn giá sau CK, TT tiêu chuẩn, gồm VAT, chưa KPBT · giá từng căn cập nhật khi có bảng hàng</small>`;
- $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], q.dt ? ['Diện tích', `${q.dt} m²`] : null, ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], (() => { const a = AREA[planOf(u.f)][u.w + '-' + u.c]; return a ? ['Diện tích', `${a[0].toLocaleString('vi-VN')} m² thông thủy · ${a[1].toLocaleString('vi-VN')} m² tim tường${exact(u.f) ? '' : ' (tham khảo tầng điển hình)'}`] : null; })(), ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
  $('cGift').innerHTML = '<b>Ưu đãi đặt chỗ sớm:</b> chiết khấu 1% vào giá bán chưa VAT + miễn phí 2 năm phí quản lý. 5 phương án thanh toán: chuẩn, thảnh thơi, nhanh, hỗ trợ lãi suất, đặc biệt (1%/tháng).';
  $('cPl').innerHTML = planSVG(u.f, id);
  $('cZalo').href = 'https://zalo.me/0914669669';
@@ -771,7 +775,10 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   const t = tl.load('mat-cat/' + w + '.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   MC.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })));
  }
- let SHOWMC = true, FLY = null;
+ let SHOWMC = true, FLY = null, SHOWMB = true;
+ const MBT = {}; for (const k of ['8', '15']) { const t = tl.load(k === '8' ? 'mb-8-3d.webp' : 'mb-15-3d.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; MBT[k] = t; }
+ const mbGeo = new THREE.BufferGeometry(); { const Q = [[0, 0], [1470, 0], [1470, 1560], [0, 1560]].map(p => { const [X, Z] = W(p); return [X, 0, Z]; }); mbGeo.setAttribute('position', new THREE.Float32BufferAttribute(Q.flat(), 3)); mbGeo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); mbGeo.setIndex([0, 2, 1, 0, 3, 2]); }
+ const MB = new THREE.Mesh(mbGeo, new THREE.MeshBasicMaterial({ map: MBT['8'], side: THREE.DoubleSide, transparent: true, alphaTest: .05, depthWrite: false })); MB.renderOrder = 5; scene.add(MB);
  const fly = () => { const [bx, bz] = W([820, 820]), y = yOf(LEVELS[CUT]) + H; FLY = { t: 0, p0: cam.position.clone(), q0: ctl.target.clone(), p1: new THREE.Vector3(bx + 10, y + 95, bz + 75), q1: new THREE.Vector3(bx, y, bz) }; };
  const BLBL = (() => { const [lx, lz] = W([780, 700]); return label('BRIGHTON', lx, TOP + 18, lz); })();
  const TCOL = {}, matFor = (t, s) => { const k = t + s; if (!TCOL[k]) TCOL[k] = new THREE.MeshLambertMaterial({ color: s === 'ban' ? 0x8d8a86 : s === 'dq' ? 0xb3121c : TYPES[t].col }); return TCOL[k]; };
@@ -792,13 +799,14 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   $('lg3').hidden = !loc;
   const cut = CUT < LEVELS.length - 1;
   BTRIM.forEach(o => o.visible = !cut); core.scale.y = cut ? (yOf(LEVELS[CUT]) + H - POD) / (TOP - POD + 6) : 1;
-  BLBL.visible = !cut; if (ROOFSP) ROOFSP.visible = !cut; renderer.shadowMap.needsUpdate = true; MC.visible = cut && SHOWMC; MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
-  $('c3').querySelector('[data-mc]').classList.toggle('on', cut && SHOWMC);
+  BLBL.visible = !cut; if (ROOFSP) ROOFSP.visible = !cut; renderer.shadowMap.needsUpdate = true; MC.visible = false; MB.visible = cut && SHOWMB; MB.material.map = MBT[planOf(LEVELS[CUT])]; MB.position.y = yOf(LEVELS[CUT]) + 0.1; meshes.forEach(m => { if (cut && SHOWMB && m.userData.lv === CUT) m.visible = false; }); $('c3').querySelector('[data-mb]').classList.toggle('on', cut && SHOWMB); MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
+  
  };
  $('cut').max = LEVELS.length - 1; $('cut').value = CUT;
  $('cut').oninput = () => { CUT = +$('cut').value; $('cutv').textContent = LEVELS[CUT]; paint(); };
  $('c3').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.mc !== undefined) { const cut = CUT < LEVELS.length - 1; if (!cut) { SHOWMC = true; CUT = LEVELS.indexOf('12'); fly(); } else if (SHOWMC) SHOWMC = false; else SHOWMC = true; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
+  if (b.dataset.mb !== undefined) { const cut = CUT < LEVELS.length - 1; if (cut && SHOWMB) { CUT = LEVELS.length - 1; } else { SHOWMB = true; if (!cut) CUT = LEVELS.indexOf('12'); fly(); } $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
+  if (b.dataset.mc !== undefined) { SHOWMB = false; const cut = CUT < LEVELS.length - 1; if (!cut) { SHOWMC = true; CUT = LEVELS.indexOf('12'); fly(); } else if (SHOWMC) SHOWMC = false; else SHOWMC = true; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
   if (b.dataset.m) { MODE = b.dataset.m; $('c3').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); return paint(); }
   WF = b.dataset.w; $('c3').querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === b)); refresh(); };
  $('lg3').innerHTML = Object.entries(TYPES).map(([k, v]) => `<span><i style="background:${v.col}"></i>${v.pn}</span>`).join('');
