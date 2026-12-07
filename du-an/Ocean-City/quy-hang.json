@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:25 07/12/2026",
+"updated": "14:41 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1812,6 +1812,18 @@
 "dtxd": "316.6",
 "tcbg": "Hoàn thiện",
 "gia": 19636400070
+},
+"KĐ8-140": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "KPTM",
+"bg": {
+"tts": 14176000000
+}
 },
 "KĐ8-141": {
 "src": [
@@ -16620,12 +16632,6 @@
 "dtxd": "316.6",
 "tcbg": "Hoàn Thiện",
 "gia": 18539767443
-},
-"KĐ8-140": {
-"loai": "Shophouse",
-"gia": 18384996985,
-"since": "04/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "KĐ8-155": {
 "since": "26/11/2026",
