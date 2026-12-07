@@ -74,6 +74,7 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .fs{position:absolute;right:8px;top:8px;z-index:3;border:0;border-radius:999px;min-height:36px;padding:0 14px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #g3:fullscreen{border-radius:0;height:100vh}
 #g3{position:relative;width:100%;height:min(62vh,640px);min-height:440px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.1);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#f3efe8 0%,#ddd6cb 70%,#cfc7ba 100%);touch-action:none}
+.lt3,.vw3{position:absolute;left:8px;z-index:2;display:flex;gap:5px;flex-wrap:wrap;align-items:center;max-width:calc(100% - 16px)}.lt3{bottom:58px}.vw3{top:52px}.lt3 span{background:rgba(31,74,60,.9);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}.lt3 button,.vw3 button{border:0;border-radius:999px;min-height:32px;padding:0 11px;font-weight:700;font-size:12px;background:rgba(255,255,255,.92);color:#24262a;display:flex;gap:5px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}.lt3 button i{width:11px;height:11px;border-radius:3px}.lt3 button.on,.vw3 button.on{background:#e31b23;color:#fff}.vw3[hidden]{display:none}
 .lg3[hidden]{display:none!important}.lg3{position:absolute;left:8px;bottom:58px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);color:#24262a;border-radius:10px;padding:4px 8px;font-size:11.5px;font-weight:600}.lg3 span{display:flex;gap:4px;align-items:center}.lg3 i{width:11px;height:11px;border-radius:3px}
 .c3 .sep{width:1px;background:rgba(255,255,255,.5);margin:4px 2px}
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.vd{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px}.vth{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#222}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vth i{position:absolute;inset:0;margin:auto;width:56px;height:40px;border-radius:12px;background:rgba(227,27,35,.92);color:#fff;font-style:normal;font-size:18px;display:grid;place-items:center}.vd b{font-size:14px;line-height:1.3}.vd small{color:var(--mut);font-size:12px}.vd.on .vth{outline:3px solid var(--mr)}
@@ -172,7 +173,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 <section class="full3d" aria-label="Sa bàn 3D 3 tòa">
  <div class="f3h"><h2>Sa bàn 3D Gamuda Central Park</h2><span>3 tòa Arden · Brighton · Claremont – kéo xoay, phóng to, bấm vào căn Brighton để xem thông tin</span></div>
  <div class="f3w">
- <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mb="">Mặt bằng điển hình</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button><div class="h3">Bấm vào sa bàn rồi cuộn để phóng to · kéo để xoay</div><div class="lg3" id="lg3" hidden></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
+ <div id="g3" aria-label="Sa bàn 3D Gamuda Central Park: 3 tòa Arden, Brighton, Claremont"><div class="load" id="l3">Đang dựng sa bàn 3D…</div><div class="c3" id="c3"><button data-m="pc" class="on">Phối cảnh</button><button data-m="loai">Loại căn</button><button data-mb="">Mặt bằng điển hình</button><button data-ly="">Xem theo Layout căn hộ</button><button data-v360="">View 360°</button><span class="sep"></span><button data-w="" class="on">Cả tháp</button><button data-w="B1">Cánh B1</button><button data-w="B2">Cánh B2</button><button data-w="B3">Cánh B3</button></div><button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button><div class="lg3" id="lg3" hidden></div><div class="lt3" id="lt3"><span>Xem theo loại căn:</span><button data-t="" class="on">Tất cả</button><button data-t="STU"><i style="background:#dfe98f"></i>Studio</button><button data-t="1BR"><i style="background:#a9dcb5"></i>1PN</button><button data-t="2BR-A"><i style="background:#a9c3ee"></i>2PN-A</button><button data-t="2BR-B"><i style="background:#c7b6f0"></i>2PN-B</button><button data-t="3BR-A"><i style="background:#f3dc8d"></i>3PN-A</button><button data-t="3BR-B"><i style="background:#f6b98c"></i>3PN-B</button></div><div class="vw3" id="vw3" hidden><button data-v="tong">Toàn cảnh</button><button data-v="ho">Hướng hồ</button><button data-v="duong">Mặt đường</button><button data-v="cao">Trên cao</button><button data-v="arden">Góc Arden</button><button data-v="claremont">Góc Claremont</button></div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="0" max="33" value="33" aria-label="Cắt tháp đến tầng"><span id="cutv">40</span></div></div>
  <aside class="f3i" aria-label="Thông tin nhanh dự án">
   <span class="tag" style="background:#c08a1e">Sắp mở bán</span>
   <h3>Gamuda Central Park</h3>
@@ -400,6 +401,8 @@ const AREA = {"8":{"B1-04":[97.0,108.1],"B1-03":[71.8,78.9],"B1-05":[87.9,98.3],
 const planOf = f => { const n = parseInt(f); return (n >= 8 && n <= 12 && f !== '12A') ? '8' : '15'; };
 const PLANIMG = { '8': 'mb-dien-hinh.jpg', '15': 'mb-15-40.jpg' };
 const exact = f => { const n = parseInt(f); return f !== '12A' && ((n >= 8 && n <= 12) || (n >= 15 && n <= 31) || (n >= 35 && n <= 40)); };
+const URECT = {"B101":[961.0,514.2,144.0,141.2,29.49],"B102":[1034.3,388.6,142.7,140.9,29.23],"B103":[1107.5,260.6,142.8,140.8,29.49],"B104":[1191.3,119.1,171.8,144.4,-60.3],"B105":[1361.2,175.1,170.4,132.6,-60.0],"B106":[1299.8,296.3,142.2,89.1,28.87],"B107":[1226.8,428.8,151.2,121.9,29.54],"B108":[1163.5,540.5,150.1,122.5,29.42],"B109":[1098.7,652.3,151.0,125.1,29.0],"B201":[1098.5,844.0,150.7,124.2,-29.21],"B202":[1164.8,958.7,149.8,128.3,-29.64],"B203":[1232.5,1078.6,151.3,144.8,-29.16],"B204":[1306.7,1213.4,142.8,63.1,-29.41],"B205":[1362.7,1323.4,169.7,132.0,60.3],"B206":[1217.1,1421.7,171.9,144.7,60.75],"B207":[1134.3,1288.8,151.2,121.7,-29.22],"B208":[1071.0,1177.9,151.5,121.9,-29.54],"B209":[1006.0,1066.2,151.3,123.1,-29.16],"B210":[960.8,958.6,120.4,99.0,-29.32],"B301":[740.2,829.7,123.0,97.4,-88.59],"B302":[622.4,843.9,150.7,122.1,-89.5],"B303":[495.5,843.5,151.0,123.0,-90.0],"B304":[365.2,843.3,151.7,124.9,89.47],"B305":[166.0,831.0,172.0,138.0,0.0],"B306":[150.0,657.5,176.0,145.0,0.0],"B307":[313.0,657.0,144.0,142.0,-90.0],"B308":[459.5,657.0,144.0,141.0,-90.0],"B309":[606.5,657.0,144.0,141.0,-90.0],"B310":[731.5,668.0,122.0,99.0,-90.0]};
+const LAYTOP = { 'STU': 'layout/STU-top.jpg', '1BR': 'layout/1BR-top.jpg', '2BR-A': 'layout/2BR-A-top.jpg', '2BR-B': 'layout/2BR-B-top.jpg', '3BR-A': 'https://drive.google.com/thumbnail?id=1hfcmrEs23fEbuuVlGBkivI7bdGt_5tDO&sz=w1200', '3BR-B': 'layout/3BR-B-top.jpg' };
 const LAYOUT = { 'STU': 'layout/STU.jpg', '1BR': 'layout/1BR.jpg', '2BR-A': 'layout/2BR-A.jpg', '2BR-B': 'layout/2BR-B.jpg', '3BR-A': 'https://drive.google.com/thumbnail?id=1hfcmrEs23fEbuuVlGBkivI7bdGt_5tDO&sz=w1800', '3BR-B': 'layout/3BR-B.jpg' };
 const TYPES = {
  'STU':  { ten: 'Studio', pn: 'Studio', col: '#dfe98f' },
@@ -430,7 +433,7 @@ const shown = u => (!TF || u.t === TF) && (!WF || u.w === WF);
 const cnt = t => UNITS.filter(u => u[2] === t).length * FLOORS.length;
 $('chips').innerHTML = `<button data-t="" class="on">Tất cả · 928</button>` + Object.entries(TYPES).map(([k, v]) => `<button data-t="${k}"><i style="background:${v.col}"></i>${v.pn} · ${cnt(k)}</button>`).join('');
 $('lgT').innerHTML = Object.entries(TYPES).map(([k, v]) => `<span><i style="background:${v.col}"></i>${v.pn}</span>`).join('');
-$('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; TF = b.dataset.t; $('chips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); refresh(); };
+$('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; TF = b.dataset.t; $('chips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('lt3') && $('lt3').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.t === TF)); refresh(); };
 
 // ===== mặt bằng tầng (SVG trên ảnh) =====
 function planSVG(f, hit) {
@@ -439,7 +442,7 @@ function planSVG(f, hit) {
   const fill = s === 'ban' || s === 'dq' ? '' : `style="fill:${TYPES[t].col}66"`;
   return `<polygon points="${p.map(q => q.join(',')).join(' ')}" data-ma="${u.id}" class="${s === 'ban' ? 'ban' : s === 'dq' ? 'dq' : ''}${dim ? ' dim' : ''}${hit === u.id ? ' on' : ''}" ${fill}><title>${u.id} · ${TYPES[t].pn} · ${STT[s]}</title></polygon>`;
  }).join('');
- return `<svg viewBox="0 0 1470 1560" role="img" aria-label="Mặt bằng tầng ${f}"><image href="${PLANIMG[planOf(f)]}" width="1470" height="1560"/>${pg}</svg>`;
+ return `<svg viewBox="-77 -101 1767 1896" role="img" aria-label="Mặt bằng tầng ${f}"><image href="${PLANIMG[planOf(f)]}" x="-77" y="-101" width="1767" height="1896"/>${pg}</svg>`;
 }
 $('fsel').innerHTML = FLOORS.slice().reverse().map(f => `<option value="${f}">Tầng ${f}</option>`).join('');
 $('fsel').value = '12';
@@ -785,15 +788,21 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   const t = tl.load('mat-cat/' + w + '.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   MC.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })));
  }
- let SHOWMC = true, FLY = null, SHOWMB = true;
+ let SHOWMC = true, FLY = null, SHOWMB = true, SHOWLY = false;
+ const LY = new THREE.Group(); scene.add(LY);
+ { const LT = {}; for (const [w, c, t] of UNITS) { if (!LT[t]) { const tx = LAYTOP[t].startsWith('http') ? (() => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 300; const g = cv.getContext('2d'); g.fillStyle = '#efe6d2'; g.fillRect(0, 0, 512, 300); g.strokeStyle = '#b08a62'; g.lineWidth = 10; g.strokeRect(5, 5, 502, 290); g.fillStyle = '#7a5a3c'; g.font = '800 64px sans-serif'; g.textAlign = 'center'; g.fillText('3PN-A', 256, 140); g.font = '30px sans-serif'; g.fillText('bấm để xem layout', 256, 200); return new THREE.CanvasTexture(cv); })() : tl.load(LAYTOP[t]); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; LT[t] = new THREE.MeshBasicMaterial({ map: tx, side: THREE.DoubleSide }); }
+   const [x, z, a, b, ang] = URECT[w + c], [X, Z] = W([x, z]);
+   const m = new THREE.Mesh(new THREE.PlaneGeometry(a * S * .97, b * S * .97), LT[t]); m.rotation.order = 'YXZ'; m.rotation.x = -Math.PI / 2; m.rotation.y = -ang * Math.PI / 180; m.position.set(X, 0, Z); m.userData.layId = w + c; LY.add(m); } }
  const MBT = {}; for (const k of ['8', '15']) { const t = tl.load(k === '8' ? 'mb-8-3d.webp' : 'mb-15-3d.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; MBT[k] = t; }
- const mbGeo = new THREE.BufferGeometry(); { const Q = [[0, 0], [1470, 0], [1470, 1560], [0, 1560]].map(p => { const [X, Z] = W(p); return [X, 0, Z]; }); mbGeo.setAttribute('position', new THREE.Float32BufferAttribute(Q.flat(), 3)); mbGeo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); mbGeo.setIndex([0, 2, 1, 0, 3, 2]); }
+ const mbGeo = new THREE.BufferGeometry(); { const Q = [[-77, -101], [1690, -101], [1690, 1795], [-77, 1795]].map(p => { const [X, Z] = W(p); return [X, 0, Z]; }); mbGeo.setAttribute('position', new THREE.Float32BufferAttribute(Q.flat(), 3)); mbGeo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); mbGeo.setIndex([0, 2, 1, 0, 3, 2]); }
  const MB = new THREE.Mesh(mbGeo, new THREE.MeshBasicMaterial({ map: MBT['8'], side: THREE.DoubleSide, transparent: true, alphaTest: .05, depthWrite: false })); MB.renderOrder = 5; scene.add(MB);
+ const flyTo = (p, q) => { FLY = { t: 0, p0: cam.position.clone(), q0: ctl.target.clone(), p1: new THREE.Vector3(...p), q1: new THREE.Vector3(...q) }; };
+ const VIEWS = { ho: [[0, 70, -330], [0, 55, 0]], duong: [[0, 60, 330], [0, 55, 0]], cao: [[0, 420, 40], [0, 0, 0]], arden: [[-330, 120, 160], [-40, 50, 0]], claremont: [[330, 120, 160], [40, 50, 0]], tong: [[25, 175, 370], [0, 48, 0]] };
  const fly = () => { const [bx, bz] = W([820, 820]), y = yOf(LEVELS[CUT]) + H; FLY = { t: 0, p0: cam.position.clone(), q0: ctl.target.clone(), p1: new THREE.Vector3(bx + 10, y + 95, bz + 75), q1: new THREE.Vector3(bx, y, bz) }; };
  const BLBL = (() => { const [lx, lz] = W([780, 700]); return label('BRIGHTON', lx, TOP + 18, lz); })();
- const TCOL = {}, matFor = (t, s) => { const k = t + s; if (!TCOL[k]) TCOL[k] = new THREE.MeshLambertMaterial({ color: s === 'ban' ? 0x8d8a86 : s === 'dq' ? 0xb3121c : TYPES[t].col }); return TCOL[k]; };
+ const TCOL = {}, matFor = (t, s) => { const k = t + s; if (!TCOL[k]) TCOL[k] = new THREE.MeshLambertMaterial({ color: s === 'ban' ? 0x8d8a86 : s === 'dq' ? 0xb3121c : TYPES[t].col, emissive: TYPES[t].col, emissiveIntensity: .5 }); return TCOL[k]; };
  const banMat = new THREE.MeshLambertMaterial({ color: 0x5d5a57 }), dqMat = new THREE.MeshLambertMaterial({ color: 0xb3121c, emissive: 0x3a0000 });
- const dimMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false });
+ const dimMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, depthWrite: false });
  const hitMat = new THREE.MeshLambertMaterial({ color: 0xe31b23, emissive: 0x7a0000 });
  const geo = {}; for (const [w, c, , p] of UNITS) geo[w + c] = ext(p, H - 0.12, -0.012);
  const meshes = [];
@@ -806,16 +815,20 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
    m.material = m.userData.id === MARK || m === HOV ? hitMat : !shown(u) ? dimMat : loc ? matFor(u.t, s) : s === 'ban' ? banMat : s === 'dq' ? dqMat : m.userData.fac;
   }
   scene.children.forEach(o => { if (o.userData && o.userData.lv !== undefined && !o.userData.id) o.visible = o.userData.lv <= CUT; });
-  $('lg3').hidden = !loc;
+  $('lg3').hidden = true;
   const cut = CUT < LEVELS.length - 1;
   BTRIM.forEach(o => o.visible = !cut); core.scale.y = cut ? (yOf(LEVELS[CUT]) + H - POD) / (TOP - POD + 6) : 1;
-  BLBL.visible = !cut; if (ROOFSP) ROOFSP.visible = !cut; renderer.shadowMap.needsUpdate = true; MC.visible = false; MB.visible = cut && SHOWMB; MB.material.map = MBT[planOf(LEVELS[CUT])]; MB.position.y = yOf(LEVELS[CUT]) + 0.1; meshes.forEach(m => { if (cut && SHOWMB && m.userData.lv === CUT) m.visible = false; }); $('c3').querySelector('[data-mb]').classList.toggle('on', cut && SHOWMB); MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
+  BLBL.visible = !cut; if (ROOFSP) ROOFSP.visible = !cut; renderer.shadowMap.needsUpdate = true; MC.visible = false; MB.visible = cut && SHOWMB && !SHOWLY; LY.visible = cut && SHOWLY; LY.position.y = yOf(LEVELS[CUT]) + 0.15; MB.material.map = MBT[planOf(LEVELS[CUT])]; MB.position.y = yOf(LEVELS[CUT]) + 0.1; meshes.forEach(m => { if (cut && (SHOWMB || SHOWLY) && m.userData.lv === CUT) m.visible = false; }); $('c3').querySelector('[data-mb]').classList.toggle('on', cut && SHOWMB && !SHOWLY); $('c3').querySelector('[data-ly]').classList.toggle('on', cut && SHOWLY); MC.position.y = yOf(LEVELS[CUT]) + H - 0.2;
   
  };
+ $('vw3').onclick = e => { const b = e.target.closest('button'); if (!b) return; ctl.autoRotate = false; $('c3').querySelector('[data-v360]').classList.remove('on'); $('vw3').dataset.keep = 1; flyTo(...VIEWS[b.dataset.v]); };
+ $('lt3').onclick = e => { const b = e.target.closest('button'); if (!b) return; TF = b.dataset.t; $('lt3').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('chips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.t === TF)); refresh(); };
  $('cut').max = LEVELS.length - 1; $('cut').value = CUT;
  $('cut').oninput = () => { CUT = +$('cut').value; $('cutv').textContent = LEVELS[CUT]; paint(); };
  $('c3').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.mb !== undefined) { const cut = CUT < LEVELS.length - 1; if (cut && SHOWMB) { CUT = LEVELS.length - 1; } else { SHOWMB = true; if (!cut) CUT = LEVELS.indexOf('12'); fly(); } $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
+  if (b.dataset.v360 !== undefined) { ctl.autoRotate = !ctl.autoRotate; ctl.autoRotateSpeed = 1.6; if (ctl.autoRotate) { CUT = LEVELS.length - 1; SHOWLY = false; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; flyTo(...VIEWS.tong); paint(); } b.classList.toggle('on', ctl.autoRotate); $('vw3').hidden = !ctl.autoRotate && !$('vw3').dataset.keep; return; }
+  if (b.dataset.ly !== undefined) { const cut = CUT < LEVELS.length - 1; if (cut && SHOWLY) { SHOWLY = false; CUT = LEVELS.length - 1; } else { SHOWLY = true; if (!cut) CUT = LEVELS.indexOf('12'); fly(); } $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
+  if (b.dataset.mb !== undefined) { SHOWLY = false; const cut = CUT < LEVELS.length - 1; if (cut && SHOWMB && !SHOWLY) { CUT = LEVELS.length - 1; } else { SHOWMB = true; if (!cut) CUT = LEVELS.indexOf('12'); fly(); } $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
   if (b.dataset.mc !== undefined) { SHOWMB = false; const cut = CUT < LEVELS.length - 1; if (!cut) { SHOWMC = true; CUT = LEVELS.indexOf('12'); fly(); } else if (SHOWMC) SHOWMC = false; else SHOWMC = true; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; return paint(); }
   if (b.dataset.m) { MODE = b.dataset.m; $('c3').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); return paint(); }
   WF = b.dataset.w; $('c3').querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === b)); refresh(); };
@@ -836,7 +849,8 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (!o) return; o.userData.tower ? openTower(o.userData.tower) : openCard(o.userData.id); });
  const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 58 : 36; cam.updateProjectionMatrix(); };
  new ResizeObserver(resize).observe(box); resize();
- (function loop() { if (FLY) { FLY.t = Math.min(1, FLY.t + 0.025); const k = FLY.t * FLY.t * (3 - 2 * FLY.t); cam.position.lerpVectors(FLY.p0, FLY.p1, k); ctl.target.lerpVectors(FLY.q0, FLY.q1, k); if (FLY.t >= 1) FLY = null; } ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+ (function loop() { if (FLY) { if (!FLY.s) { FLY.s = performance.now(); FLY.a = new THREE.Spherical().setFromVector3(FLY.p0.clone().sub(FLY.q0)); FLY.b = new THREE.Spherical().setFromVector3(FLY.p1.clone().sub(FLY.q1)); let d = FLY.b.theta - FLY.a.theta; if (d > Math.PI) FLY.b.theta -= 2 * Math.PI; if (d < -Math.PI) FLY.b.theta += 2 * Math.PI; }
+  const t = Math.min(1, (performance.now() - FLY.s) / 1400), k = t * t * (3 - 2 * t); const q = FLY.q0.clone().lerp(FLY.q1, k); const sp = new THREE.Spherical(FLY.a.radius + (FLY.b.radius - FLY.a.radius) * k, FLY.a.phi + (FLY.b.phi - FLY.a.phi) * k, FLY.a.theta + (FLY.b.theta - FLY.a.theta) * k); cam.position.copy(q).add(new THREE.Vector3().setFromSpherical(sp)); ctl.target.copy(q); if (t >= 1) FLY = null; } ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
  V3 = { paint, resize, mark: id => { MARK = id; if (id) { const lv = LEVELS.indexOf(BYID[id].f); if (lv > CUT) { CUT = LEVELS.length - 1; $('cut').value = CUT; $('cutv').textContent = LEVELS[CUT]; } } paint(); } };
  $('l3').remove(); paint(); renderer.shadowMap.needsUpdate = true;
 })().catch(err => { $('l3').textContent = 'Thiết bị không hỗ trợ 3D – xem Bảng tầng.'; console.error(err); });
