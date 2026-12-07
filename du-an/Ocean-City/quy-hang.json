@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:45 07/12/2026",
+"updated": "09:55 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -14559,7 +14559,6 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
-"Novasky",
 "Phúc Lộc",
 "SSM",
 "Tân Hương Phát",
@@ -14581,11 +14580,6 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Novasky",
-"gia": 28954000000,
-"tcbg": "Thô"
-},
 {
 "src": "Mayhomes",
 "gia": 28954237694,
@@ -14651,7 +14645,6 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
-"Novasky",
 "Phúc Lộc",
 "SSM",
 "Tân Hương Phát",
@@ -14673,11 +14666,6 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Novasky",
-"gia": 28954000000,
-"tcbg": "Thô"
-},
 {
 "src": "Mayhomes",
 "gia": 28954237694,
