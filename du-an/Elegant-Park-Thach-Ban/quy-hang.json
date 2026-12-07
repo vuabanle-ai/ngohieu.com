@@ -1,8 +1,40 @@
 {
 "ver": 1,
-"updated": "14:46 07/12/2026",
+"updated": "15:16 07/12/2026",
 "nguon": "Bảng hàng F1 dự án Elegant Park – MIK Thạch Bàn",
 "available": {
+"LK1-20": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "354.4",
+"huong": "Đông Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố áp góc, mặt trước vườn hoa",
+"gia": 31831893872,
+"bg": {
+"tttd": 29995500031,
+"tts": 26796151324,
+"vay": 31595174384,
+"vay_cd": 32554978996,
+"don_gia": 248112512
+}
+},
+"LK1-25": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "354.4",
+"huong": "Đông Bắc",
+"so_tang": 5,
+"dac_diem": "Gần vườn hoa",
+"gia": 31540002272,
+"bg": {
+"tttd": 29720195171,
+"tts": 26549743733,
+"vay": 31305420890,
+"vay_cd": 32256556321,
+"don_gia": 245830960
+}
+},
 "LK2-06": {
 "loai": "Nhà phố",
 "dt": "132.0",
@@ -18,9 +50,372 @@
 "vay_cd": 38103000000,
 "don_gia": 237560606
 }
+},
+"LK2-10": {
+"loai": "Nhà phố",
+"dt": "132.0",
+"dtxd": "462.0",
+"huong": "Tây Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố mặt trước vườn hoa",
+"gia": 36130683138,
+"bg": {
+"tttd": 34043889159,
+"tts": 30408295601,
+"vay": 35861685938,
+"vay_cd": 36952364005,
+"don_gia": 230365876
+}
+},
+"LK3-02": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "331.9",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Nhà phố áp góc, mặt trước vườn hoa",
+"gia": 31450328072,
+"bg": {
+"tttd": 29635616708,
+"tts": 26474043016,
+"vay": 31216403554,
+"vay_cd": 32164875662,
+"don_gia": 245130028
+}
+},
+"LK3-08": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "331.9",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Gần vườn hoa",
+"gia": 31158436472,
+"bg": {
+"tttd": 29360311848,
+"tts": 26227635424,
+"vay": 30926650060,
+"vay_cd": 31866452987,
+"don_gia": 242848476
+}
 }
 },
 "check": {
+"LK1-09": {
+"loai": "Shophouse",
+"dt": "179.4",
+"dtxd": "550.9",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Shophouse mặt đường 22m",
+"why": "bảng hàng ghi Check admin"
+},
+"LK1-16": {
+"loai": "Shophouse",
+"dt": "108.0",
+"dtxd": "362.3",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Shophouse mặt đường 22m",
+"gia": 35563267672,
+"bg": {
+"tttd": 33514838515,
+"tts": 29946083802,
+"vay": 35299215871,
+"vay_cd": 36369842285,
+"don_gia": 277278554
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK1-18": {
+"loai": "Shophouse",
+"dt": "174.6",
+"dtxd": "480.7",
+"huong": "TN-ĐN",
+"so_tang": 5,
+"dac_diem": "Căn góc mặt đường 22m",
+"gia": 59070000000,
+"bg": {
+"tttd": 55780767403,
+"tts": 49855251609,
+"vay": 58743525301,
+"vay_cd": 60521180039,
+"don_gia": 285539814
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK1-19": {
+"loai": "Nhà phố",
+"dt": "174.7",
+"dtxd": "456.6",
+"huong": "ĐB-ĐN",
+"so_tang": 5,
+"dac_diem": "Căn góc mặt vườn hoa, hướng mát",
+"gia": 53180000000,
+"bg": {
+"tttd": 50214425010,
+"tts": 44871974779,
+"vay": 52885650125,
+"vay_cd": 54488385194,
+"don_gia": 256851602
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK1-21": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "354.4",
+"huong": "Đông Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố mặt trước vườn hoa",
+"gia": 31830000000,
+"bg": {
+"tttd": 30054157068,
+"tts": 26854995855,
+"vay": 31653737674,
+"vay_cd": 32613486038,
+"don_gia": 248657369
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK1-22": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "354.4",
+"huong": "Đông Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố mặt trước vườn hoa",
+"gia": 31830000000,
+"bg": {
+"tttd": 30054157068,
+"tts": 26854995855,
+"vay": 31653737674,
+"vay_cd": 32613486038,
+"don_gia": 248657369
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK1-26": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "354.4",
+"huong": "Đông Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố gần vườn hoa",
+"gia": 31540000000,
+"bg": {
+"tttd": 29720526800,
+"tts": 26550075580,
+"vay": 31305752400,
+"vay_cd": 32256887770,
+"don_gia": 245834033
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK1-27": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "354.4",
+"huong": "Đông Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố gần vườn hoa",
+"gia": 31540000000,
+"bg": {
+"tttd": 29720526800,
+"tts": 26550075580,
+"vay": 31305752400,
+"vay_cd": 32256887770,
+"don_gia": 245834033
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-01": {
+"loai": "Nhà phố",
+"dt": "97.2",
+"dtxd": "313.0",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Nhà phố đường lớn 22m",
+"gia": 31909000000,
+"bg": {
+"tttd": 30071000000,
+"tts": 26869000000,
+"vay": 31673000000,
+"vay_cd": 32633000000,
+"don_gia": 276430041
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-05": {
+"loai": "Nhà phố",
+"dt": "132.0",
+"dtxd": "433.2",
+"huong": "Tây Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố gần vườn hoa",
+"gia": 37257000000,
+"bg": {
+"tttd": 35106955700,
+"tts": 31359856770,
+"vay": 36980505160,
+"vay_cd": 38104634840,
+"don_gia": 237574672
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-05A": {
+"loai": "Nhà phố",
+"dt": "132.0",
+"dtxd": "433.2",
+"huong": "Tây Bắc",
+"so_tang": 5,
+"dac_diem": "Gần đường lớn",
+"gia": 37260000000,
+"bg": {
+"tttd": 35179833941,
+"tts": 31432438014,
+"vay": 37053531905,
+"vay_cd": 38177750683,
+"don_gia": 238124530
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-07": {
+"loai": "Nhà phố",
+"dt": "132.0",
+"dtxd": "433.2",
+"huong": "Tây Bắc",
+"so_tang": 5,
+"dac_diem": "Xẻ khe",
+"gia": 38683140738,
+"bg": {
+"tttd": 36451303355,
+"tts": 32563016495,
+"vay": 38395446786,
+"vay_cd": 39561932844,
+"don_gia": 246689519
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-11": {
+"loai": "Nhà phố",
+"dt": "132.0",
+"dtxd": "462.0",
+"huong": "Tây Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố view vườn hoa",
+"gia": 37558000000,
+"bg": {
+"tttd": 35391046200,
+"tts": 31614148270,
+"vay": 37279495160,
+"vay_cd": 38412564540,
+"don_gia": 239501123
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-12": {
+"loai": "Nhà phố",
+"dt": "132.0",
+"dtxd": "462.0",
+"huong": "Tây Bắc",
+"so_tang": 5,
+"dac_diem": "Gần vườn hoa",
+"gia": 36800000000,
+"bg": {
+"tttd": 34745113032,
+"tts": 31043257105,
+"vay": 36596040996,
+"vay_cd": 37706597774,
+"don_gia": 235176190
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-12A": {
+"loai": "Nhà phố",
+"dt": "132.0",
+"dtxd": "462.0",
+"huong": "Tây Bắc",
+"so_tang": 5,
+"dac_diem": "Nhà phố áp góc",
+"gia": 36844000000,
+"bg": {
+"tttd": 34716529200,
+"tts": 31010317270,
+"vay": 36569635160,
+"vay_cd": 37681498740,
+"don_gia": 234926646
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK2-15A": {
+"loai": "Nhà phố",
+"dt": "193.9",
+"dtxd": "462.0",
+"huong": "TB-ĐB",
+"so_tang": 5,
+"dac_diem": "Nhà phố căn góc, đơn giá rẻ",
+"gia": 45768000000,
+"bg": {
+"tttd": 43118019770,
+"tts": 38500825760,
+"vay": 45426616770,
+"vay_cd": 46811774970,
+"don_gia": 198560215
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK3-01": {
+"loai": "Nhà phố",
+"dt": "190.2",
+"dtxd": "401.8",
+"huong": "ĐN - TN",
+"so_tang": 5,
+"dac_diem": "Nhà phố căn góc mặt vườn hoa",
+"gia": 52900000000,
+"bg": {
+"tttd": 49945988985,
+"tts": 44624371126,
+"vay": 52606797914,
+"vay_cd": 54203283272,
+"don_gia": 234618145
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK3-03": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "331.9",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Nhà phố mặt vườn hoa",
+"gia": 31451000000,
+"bg": {
+"tttd": 29636822300,
+"tts": 26475182080,
+"vay": 31217642400,
+"vay_cd": 32166134470,
+"don_gia": 245140575
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK3-05A": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "331.9",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Nhà phố mặt vườn hoa",
+"gia": 31451000000,
+"bg": {
+"tttd": 29636822300,
+"tts": 26475182080,
+"vay": 31217642400,
+"vay_cd": 32166134470,
+"don_gia": 245140575
+},
+"why": "bảng hàng ghi Check admin"
+},
 "LK3-06": {
 "loai": "Nhà phố",
 "dt": "108.0",
@@ -35,6 +430,40 @@
 "vay": 32376000000,
 "vay_cd": 33359000000,
 "don_gia": 254259259
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK3-09": {
+"loai": "Nhà phố",
+"dt": "108.0",
+"dtxd": "331.9",
+"huong": "Tây Nam",
+"so_tang": 5,
+"dac_diem": "Nhà phố áp góc",
+"gia": 31159000000,
+"bg": {
+"tttd": 29361196300,
+"tts": 26228464080,
+"vay": 30927562400,
+"vay_cd": 31867382070,
+"don_gia": 242856149
+},
+"why": "bảng hàng ghi Check admin"
+},
+"LK3-10": {
+"loai": "Nhà phố",
+"dt": "162.0",
+"dtxd": "383.9",
+"huong": "TN-TB",
+"so_tang": 5,
+"dac_diem": "Nhà phố căn góc",
+"gia": 43456000000,
+"bg": {
+"tttd": 40946103190,
+"tts": 36571972370,
+"vay": 43133168600,
+"vay_cd": 44445407850,
+"don_gia": 225752916
 },
 "why": "bảng hàng ghi Check admin"
 }
@@ -80,13 +509,6 @@
 "dtxd": "539.9",
 "why": "không còn trong quỹ bảng hàng"
 },
-"LK1-09": {
-"loai": "Shophouse",
-"huong": "Tây Nam",
-"dt": "179.4",
-"dtxd": "550.9",
-"why": "không còn trong quỹ bảng hàng"
-},
 "LK1-10": {
 "dt": "108.0",
 "dtxd": "362.3",
@@ -117,99 +539,9 @@
 "dtxd": "362.3",
 "why": "không còn trong quỹ bảng hàng"
 },
-"LK1-16": {
-"loai": "Shophouse",
-"huong": "Tây Nam",
-"gia": 35563267672,
-"bg": {
-"tttd": 33514838515,
-"tts": 29946083802,
-"vay": 35299215871,
-"vay_cd": 36369842285,
-"don_gia": 277278554
-},
-"dt": "108.0",
-"dtxd": "362.3",
-"why": "không còn trong quỹ bảng hàng"
-},
 "LK1-17": {
 "dt": "108.0",
 "dtxd": "362.3",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK1-18": {
-"loai": "Shophouse",
-"huong": "TN-ĐN",
-"gia": 59070000000,
-"bg": {
-"tttd": 55780767403,
-"tts": 49855251609,
-"vay": 58743525301,
-"vay_cd": 60521180039,
-"don_gia": 285539814
-},
-"dt": "174.6",
-"dtxd": "480.7",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK1-19": {
-"loai": "Nhà phố",
-"huong": "ĐB-ĐN",
-"gia": 53180000000,
-"bg": {
-"tttd": 50214425010,
-"tts": 44871974779,
-"vay": 52885650125,
-"vay_cd": 54488385194,
-"don_gia": 256851602
-},
-"dt": "174.7",
-"dtxd": "456.6",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK1-20": {
-"loai": "Nhà phố",
-"huong": "Đông Bắc",
-"gia": 31831893872,
-"bg": {
-"tttd": 29995500031,
-"tts": 26796151324,
-"vay": 31595174384,
-"vay_cd": 32554978996,
-"don_gia": 248112512
-},
-"dt": "108.0",
-"dtxd": "354.4",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK1-21": {
-"loai": "Nhà phố",
-"huong": "Đông Bắc",
-"gia": 31830000000,
-"bg": {
-"tttd": 30054157068,
-"tts": 26854995855,
-"vay": 31653737674,
-"vay_cd": 32613486038,
-"don_gia": 248657369
-},
-"dt": "108.0",
-"dtxd": "354.4",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK1-22": {
-"loai": "Nhà phố",
-"huong": "Đông Bắc",
-"gia": 31830000000,
-"bg": {
-"tttd": 30054157068,
-"tts": 26854995855,
-"vay": 31653737674,
-"vay_cd": 32613486038,
-"don_gia": 248657369
-},
-"dt": "108.0",
-"dtxd": "354.4",
 "why": "không còn trong quỹ bảng hàng"
 },
 "LK1-23": {
@@ -222,69 +554,9 @@
 "dtxd": "354.4",
 "why": "không còn trong quỹ bảng hàng"
 },
-"LK1-25": {
-"loai": "Nhà phố",
-"huong": "Đông Bắc",
-"gia": 31540002272,
-"bg": {
-"tttd": 29720195171,
-"tts": 26549743733,
-"vay": 31305420890,
-"vay_cd": 32256556321,
-"don_gia": 245830960
-},
-"dt": "108.0",
-"dtxd": "354.4",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK1-26": {
-"loai": "Nhà phố",
-"huong": "Đông Bắc",
-"gia": 31540000000,
-"bg": {
-"tttd": 29720526800,
-"tts": 26550075580,
-"vay": 31305752400,
-"vay_cd": 32256887770,
-"don_gia": 245834033
-},
-"dt": "108.0",
-"dtxd": "354.4",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK1-27": {
-"loai": "Nhà phố",
-"huong": "Đông Bắc",
-"gia": 31540000000,
-"bg": {
-"tttd": 29720526800,
-"tts": 26550075580,
-"vay": 31305752400,
-"vay_cd": 32256887770,
-"don_gia": 245834033
-},
-"dt": "108.0",
-"dtxd": "354.4",
-"why": "không còn trong quỹ bảng hàng"
-},
 "LK1-28": {
 "dt": "126.0",
 "dtxd": "413.7",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK2-01": {
-"loai": "Nhà phố",
-"huong": "Tây Nam",
-"gia": 31909000000,
-"bg": {
-"tttd": 30071000000,
-"tts": 26869000000,
-"vay": 31673000000,
-"vay_cd": 32633000000,
-"don_gia": 276430041
-},
-"dt": "97.2",
-"dtxd": "313.0",
 "why": "không còn trong quỹ bảng hàng"
 },
 "LK2-02": {
@@ -297,51 +569,6 @@
 "dtxd": "397.4",
 "why": "không còn trong quỹ bảng hàng"
 },
-"LK2-05": {
-"loai": "Nhà phố",
-"huong": "Tây Bắc",
-"gia": 37257000000,
-"bg": {
-"tttd": 35106955700,
-"tts": 31359856770,
-"vay": 36980505160,
-"vay_cd": 38104634840,
-"don_gia": 237574672
-},
-"dt": "132.0",
-"dtxd": "433.2",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK2-05A": {
-"loai": "Nhà phố",
-"huong": "Tây Bắc",
-"gia": 37260000000,
-"bg": {
-"tttd": 35179833941,
-"tts": 31432438014,
-"vay": 37053531905,
-"vay_cd": 38177750683,
-"don_gia": 238124530
-},
-"dt": "132.0",
-"dtxd": "433.2",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK2-07": {
-"loai": "Nhà phố",
-"huong": "Tây Bắc",
-"gia": 38683140738,
-"bg": {
-"tttd": 36451303355,
-"tts": 32563016495,
-"vay": 38395446786,
-"vay_cd": 39561932844,
-"don_gia": 246689519
-},
-"dt": "132.0",
-"dtxd": "433.2",
-"why": "không còn trong quỹ bảng hàng"
-},
 "LK2-08": {
 "dt": "132.0",
 "dtxd": "462.0",
@@ -352,142 +579,7 @@
 "dtxd": "462.0",
 "why": "không còn trong quỹ bảng hàng"
 },
-"LK2-10": {
-"loai": "Nhà phố",
-"huong": "Tây Bắc",
-"gia": 36130683138,
-"bg": {
-"tttd": 34043889159,
-"tts": 30408295601,
-"vay": 35861685938,
-"vay_cd": 36952364005,
-"don_gia": 230365876
-},
-"dt": "132.0",
-"dtxd": "462.0",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK2-11": {
-"loai": "Nhà phố",
-"huong": "Tây Bắc",
-"gia": 37558000000,
-"bg": {
-"tttd": 35391046200,
-"tts": 31614148270,
-"vay": 37279495160,
-"vay_cd": 38412564540,
-"don_gia": 239501123
-},
-"dt": "132.0",
-"dtxd": "462.0",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK2-12": {
-"loai": "Nhà phố",
-"huong": "Tây Bắc",
-"gia": 36800000000,
-"bg": {
-"tttd": 34745113032,
-"tts": 31043257105,
-"vay": 36596040996,
-"vay_cd": 37706597774,
-"don_gia": 235176190
-},
-"dt": "132.0",
-"dtxd": "462.0",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK2-12A": {
-"loai": "Nhà phố",
-"huong": "Tây Bắc",
-"gia": 36844000000,
-"bg": {
-"tttd": 34716529200,
-"tts": 31010317270,
-"vay": 36569635160,
-"vay_cd": 37681498740,
-"don_gia": 234926646
-},
-"dt": "132.0",
-"dtxd": "462.0",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK2-15A": {
-"loai": "Nhà phố",
-"huong": "TB-ĐB",
-"gia": 45768000000,
-"bg": {
-"tttd": 43118019770,
-"tts": 38500825760,
-"vay": 45426616770,
-"vay_cd": 46811774970,
-"don_gia": 198560215
-},
-"dt": "193.9",
-"dtxd": "462.0",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK3-01": {
-"loai": "Nhà phố",
-"huong": "ĐN - TN",
-"gia": 52900000000,
-"bg": {
-"tttd": 49945988985,
-"tts": 44624371126,
-"vay": 52606797914,
-"vay_cd": 54203283272,
-"don_gia": 234618145
-},
-"dt": "190.2",
-"dtxd": "401.8",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK3-02": {
-"loai": "Nhà phố",
-"huong": "Tây Nam",
-"gia": 31450328072,
-"bg": {
-"tttd": 29635616708,
-"tts": 26474043016,
-"vay": 31216403554,
-"vay_cd": 32164875662,
-"don_gia": 245130028
-},
-"dt": "108.0",
-"dtxd": "331.9",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK3-03": {
-"loai": "Nhà phố",
-"huong": "Tây Nam",
-"gia": 31451000000,
-"bg": {
-"tttd": 29636822300,
-"tts": 26475182080,
-"vay": 31217642400,
-"vay_cd": 32166134470,
-"don_gia": 245140575
-},
-"dt": "108.0",
-"dtxd": "331.9",
-"why": "không còn trong quỹ bảng hàng"
-},
 "LK3-05": {
-"dt": "108.0",
-"dtxd": "331.9",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK3-05A": {
-"loai": "Nhà phố",
-"huong": "Tây Nam",
-"gia": 31451000000,
-"bg": {
-"tttd": 29636822300,
-"tts": 26475182080,
-"vay": 31217642400,
-"vay_cd": 32166134470,
-"don_gia": 245140575
-},
 "dt": "108.0",
 "dtxd": "331.9",
 "why": "không còn trong quỹ bảng hàng"
@@ -495,51 +587,6 @@
 "LK3-07": {
 "dt": "108.0",
 "dtxd": "331.9",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK3-08": {
-"loai": "Nhà phố",
-"huong": "Tây Nam",
-"gia": 31158436472,
-"bg": {
-"tttd": 29360311848,
-"tts": 26227635424,
-"vay": 30926650060,
-"vay_cd": 31866452987,
-"don_gia": 242848476
-},
-"dt": "108.0",
-"dtxd": "331.9",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK3-09": {
-"loai": "Nhà phố",
-"huong": "Tây Nam",
-"gia": 31159000000,
-"bg": {
-"tttd": 29361196300,
-"tts": 26228464080,
-"vay": 30927562400,
-"vay_cd": 31867382070,
-"don_gia": 242856149
-},
-"dt": "108.0",
-"dtxd": "331.9",
-"why": "không còn trong quỹ bảng hàng"
-},
-"LK3-10": {
-"loai": "Nhà phố",
-"huong": "TN-TB",
-"gia": 43456000000,
-"bg": {
-"tttd": 40946103190,
-"tts": 36571972370,
-"vay": 43133168600,
-"vay_cd": 44445407850,
-"don_gia": 225752916
-},
-"dt": "162.0",
-"dtxd": "383.9",
 "why": "không còn trong quỹ bảng hàng"
 }
 }
