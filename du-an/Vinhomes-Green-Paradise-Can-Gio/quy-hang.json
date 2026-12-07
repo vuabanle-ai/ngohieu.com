@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:16 07/12/2026",
+"updated": "17:11 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -3475,65 +3475,6 @@
 "dtxd": "477.7",
 "tcbg": "Thô có thang",
 "gia": 26649347090
-},
-"SX5-03": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"QCBest",
-"QLG",
-"SVH",
-"Tân Thời Đại",
-"VSL",
-"Việt Á Land",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô có thang",
-"huong": "TN",
-"gia": 13659000000,
-"quy": "Độc quyền Tân Thời Đại",
-"offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13659000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "QLG",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Việt Á Land",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-}
-]
 },
 "SX5-04": {
 "src": [
@@ -18247,6 +18188,54 @@
 "tcbg": "Thô - CKT",
 "gia": 24022984752,
 "why": "bảng hàng ghi Check admin"
+},
+"SX5-03": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"QCBest",
+"QLG",
+"SVH",
+"Tân Thời Đại",
+"Việt Á Land",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"huong": "TN",
+"gia": 13659000000,
+"quy": "Độc quyền Tân Thời Đại",
+"offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 13659000000,
+"tcbg": "Thô có thang"
+},
+{
+"src": "QLG",
+"gia": 13659911669,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Đất Việt",
+"gia": 13659911669,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Việt Á Land",
+"gia": 13659911669,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 13659911669,
+"tcbg": "Thô có thang"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Newgen, VSL bôi đỏ"
 },
 "TL-127": {
 "src": [
