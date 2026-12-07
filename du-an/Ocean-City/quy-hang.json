@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:10 07/12/2026",
+"updated": "10:25 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -4652,32 +4652,17 @@
 },
 "SH1-01": {
 "src": [
-"Mayhomes",
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
 "dt": "400.0",
 "dtxd": "491.6",
-"tcbg": "Thô",
-"huong": "Tây - Bắc",
+"tcbg": "Thô có thang",
 "gia": 67604376247,
 "bg": {
-"tttd": 60907000000,
-"tts": 56362000000,
-"vay": 63028000000
-},
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 67604376247,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 67604376247,
-"tcbg": "Thô có thang"
+"tts": 60029000000,
+"vay": 63027000000
 }
-]
 },
 "SH12-53": {
 "src": [
