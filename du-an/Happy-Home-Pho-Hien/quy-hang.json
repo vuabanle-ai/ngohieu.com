@@ -1,5 +1,5 @@
 {
- "updated": "08:41 07/12/2026",
+ "updated": "08:46 07/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -165,7 +165,6 @@
    "DMLQC",
    "MDQC",
    "MICCQC",
-   "NSLQC",
    "RMQC",
    "VHS",
    "VIC"
@@ -214,9 +213,7 @@
   ],
   "TC2-35": [
    "DML",
-   "EC",
-   "NSL",
-   "NSLQC"
+   "EC"
   ],
   "TC2-37": [
    "DML",
@@ -236,7 +233,6 @@
    "DML",
    "DMLQC",
    "FS",
-   "NSLQC",
    "SSM",
    "VHS",
    "VIC"
@@ -296,8 +292,7 @@
   ],
   "TC3-38": [
    "DML",
-   "EC",
-   "NSLQC"
+   "EC"
   ],
   "TC3-42": [
    "DV"
@@ -366,8 +361,6 @@
   "TV-09": [
    "DML",
    "EC",
-   "NSL",
-   "NSLQC",
    "VIC"
   ],
   "TV-15": [
@@ -949,7 +942,6 @@
    "boi_do": [
     "DVQC",
     "MD",
-    "NSL",
     "SSM",
     "THP",
     "VHS"
@@ -967,8 +959,7 @@
   },
   "TC2-35": {
    "dq": [
-    "DML",
-    "NSL"
+    "DML"
    ],
    "boi_do": [
     "DVQC",
@@ -1017,7 +1008,6 @@
    "boi_do": [
     "DVQC",
     "MD",
-    "NSL",
     "THP",
     "VHS"
    ]
@@ -1039,7 +1029,6 @@
    "boi_do": [
     "DVQC",
     "MD",
-    "NSL",
     "SSM",
     "THP",
     "VHS"
@@ -1073,7 +1062,6 @@
     "DVQC",
     "MD",
     "MVQC",
-    "NSL",
     "THP",
     "VHS"
    ]
@@ -1118,7 +1106,6 @@
   "TV-09": {
    "dq": [
     "DML",
-    "NSL",
     "VIC"
    ],
    "boi_do": [
