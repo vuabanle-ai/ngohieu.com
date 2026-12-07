@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:16 07/12/2026",
+"updated": "15:25 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2711,6 +2711,7 @@
 },
 "NT2-101": {
 "src": [
+"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -7498,7 +7499,6 @@
 },
 "VX3-71": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
 "loai": "Liền kề xẻ khe",
@@ -7738,19 +7738,6 @@
 "vay": 22314000000
 },
 "quy": "Độc quyền Tân Hương Phát"
-},
-"VX4-113": {
-"src": [
-"VSL"
-],
-"loai": "VBCN",
-"dt": "126.0",
-"dtxd": "340.4",
-"tcbg": "Thô",
-"bg": {
-"tts": 17513000000,
-"vay": 19689518077
-}
 },
 "VX4-124": {
 "src": [
@@ -19227,6 +19214,12 @@
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23684133792
+},
+"VX4-113": {
+"loai": "VBCN",
+"dt": "126.0",
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX4-114": {
 "since": "26/11/2026",
