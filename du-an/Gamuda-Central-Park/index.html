@@ -79,7 +79,9 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.vd{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px}.vth{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#222}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vth i{position:absolute;inset:0;margin:auto;width:56px;height:40px;border-radius:12px;background:rgba(227,27,35,.92);color:#fff;font-style:normal;font-size:18px;display:grid;place-items:center}.vd b{font-size:14px;line-height:1.3}.vd small{color:var(--mut);font-size:12px}.vd.on .vth{outline:3px solid var(--mr)}
 .vplay{position:relative;aspect-ratio:16/9;width:min(100%,1100px);margin:0 auto 12px;border-radius:14px;overflow:hidden;background:#000}.vplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:1000px){.vgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vgrid{grid-template-columns:1fr}}
-.mdh{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}@media(max-width:1000px){
+.lays{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lay{margin:0;background:light-dark(#fafaf8,#232528);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.lay img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;background:#56605f}.lay figcaption{padding:8px 12px;display:flex;flex-direction:column;font-size:13px}.lay figcaption b{font-size:15px;color:var(--mr)}.lay figcaption span{color:var(--mut)}
+@media(max-width:1000px){.lays{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lays{grid-template-columns:1fr}}
+.mdh{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media(max-width:1000px){
  .full3d{padding:8px 8px 0} .f3w{grid-template-columns:1fr} .f3i{max-height:none} #g3{height:62vh;min-height:400px} .f3h span{display:none} #g3 .c3{max-width:calc(100% - 64px)} #g3 .fs{font-size:0;padding:0;width:40px} #g3 .fs::before{content:"⛶";font-size:18px} #g3 .h3{display:none}.mdh{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
 @media(max-width:1000px){.gal{grid-template-columns:1fr 1fr}}
@@ -187,7 +189,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
    <dt>Bàn giao</dt><dd>Dự kiến Quý IV/2029</dd>
   </dl>
   <div class="f3g"><b>Ưu đãi đặt chỗ sớm:</b> CK 1% + miễn phí 2 năm phí quản lý · 5 phương án thanh toán</div>
-  <nav class="f3n"><a href="#mat-bang-dien-hinh">Mặt bằng</a><a href="#video-du-an">Video</a><a href="#csbh">Chính sách</a><a href="#pl">Chọn căn</a></nav>
+  <nav class="f3n"><a href="#mat-bang-dien-hinh">Mặt bằng</a><a href="#layout-can-ho">Layout căn</a><a href="#video-du-an">Video</a><a href="#csbh">Chính sách</a><a href="#pl">Chọn căn</a></nav>
   <a class="f3z" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo nhận bảng giá</a>
  </aside>
  </div>
@@ -229,12 +231,16 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 </main>
 
 <section class="info" style="padding-bottom:0" id="mat-bang-dien-hinh"><div class="box" style="grid-column:1/-1">
- <div class="sec" style="margin-top:0">Mặt bằng tầng điển hình tháp Brighton (tầng 8–12) <small>· bấm ảnh để phóng to</small></div>
+ <div class="sec" style="margin-top:0">Mặt bằng tầng điển hình tháp Brighton (tầng 8–12 · tầng 15–31 &amp; 35–40) <small>· bấm ảnh để phóng to</small></div>
  <p class="note" style="margin:0 0 10px">29 căn/tầng chia 3 cánh: B1 (9 căn), B2 (10 căn), B3 (10 căn). Loại căn: Studio, 1PN, 2PN-A, 2PN-B, 3PN-A, 3PN-B. Mã căn = Cánh.TầngSốcăn, ví dụ B1.1204.</p>
- <div class="mdh"><div class="pimg"><img src="mb-dien-hinh-lon.jpg" data-z="mb-dien-hinh-lon.jpg" alt="Mặt bằng tầng điển hình tháp Brighton, 29 căn chia 3 cánh B1 B2 B3" loading="lazy"></div>
- <div class="pimg"><img src="mat-bang-tong-the.jpg" data-z="mat-bang-tong-the.jpg" alt="Mặt bằng tổng thể Gamuda Central Park và tiện ích" loading="lazy"></div></div>
+ <div class="mdh"><div class="pimg"><img src="mb-dien-hinh.jpg" data-z="mb-dien-hinh.jpg" alt="Mặt bằng tầng điển hình tháp Brighton, 29 căn chia 3 cánh B1 B2 B3" loading="lazy"></div>
+ <div class="pimg"><img src="mb-15-40.jpg" data-z="mb-15-40.jpg" alt="Mặt bằng tầng điển hình 15–31 và 35–40 tháp Brighton" loading="lazy"><p class="note">Tầng 15–31 &amp; 35–40</p></div></div>
  <div class="sec">Mô hình mặt cắt từng cánh</div><div class="gal" style="grid-template-columns:repeat(3,1fr)">
  <img src="mat-cat/B1.jpg" data-z="mat-cat/B1.jpg" alt="Mặt cắt cánh B1" loading="lazy"><img src="mat-cat/B2.jpg" data-z="mat-cat/B2.jpg" alt="Mặt cắt cánh B2" loading="lazy"><img src="mat-cat/B3.jpg" data-z="mat-cat/B3.jpg" alt="Mặt cắt cánh B3" loading="lazy"></div>
+</div></section>
+<section class="info" style="padding-bottom:0" id="layout-can-ho"><div class="box" style="grid-column:1/-1">
+ <div class="sec" style="margin-top:0">Layout căn hộ <small>· phối cảnh nội thất của chủ đầu tư, bấm để phóng to</small></div>
+ <div class="lays"><figure class="lay"><img src="layout/STU.jpg" data-z="layout/STU.jpg" alt="Layout căn Studio" loading="lazy"><figcaption><b>Studio</b><span>36–39 m² thông thủy · B1-06, B2-04</span></figcaption></figure><figure class="lay"><img src="layout/1BR.jpg" data-z="layout/1BR.jpg" alt="Layout căn 1 phòng ngủ" loading="lazy"><figcaption><b>1 phòng ngủ</b><span>42–43 m² thông thủy · B2-10, B3-01, B3-10</span></figcaption></figure><figure class="lay"><img src="layout/2BR-A.jpg" data-z="layout/2BR-A.jpg" alt="Layout căn 2 phòng ngủ – mẫu A" loading="lazy"><figcaption><b>2 phòng ngủ – mẫu A</b><span>61–64 m² thông thủy · 12 căn/tầng</span></figcaption></figure><figure class="lay"><img src="layout/2BR-B.jpg" data-z="layout/2BR-B.jpg" alt="Layout căn 2 phòng ngủ – mẫu B" loading="lazy"><figcaption><b>2 phòng ngủ – mẫu B</b><span>72–73 m² thông thủy · B1-01→03, B3-07→09</span></figcaption></figure><figure class="lay"><img src="https://drive.google.com/thumbnail?id=1hfcmrEs23fEbuuVlGBkivI7bdGt_5tDO&sz=w1800" data-z="https://drive.google.com/thumbnail?id=1hfcmrEs23fEbuuVlGBkivI7bdGt_5tDO&sz=w1800" alt="Layout căn 3 phòng ngủ – mẫu A" loading="lazy"><figcaption><b>3 phòng ngủ – mẫu A</b><span>97–99 m² thông thủy · B1-04, B2-06, B3-06</span></figcaption></figure><figure class="lay"><img src="layout/3BR-B.jpg" data-z="layout/3BR-B.jpg" alt="Layout căn 3 phòng ngủ – mẫu B" loading="lazy"><figcaption><b>3 phòng ngủ – mẫu B</b><span>88–91 m² thông thủy · B1-05, B2-05, B3-05</span></figcaption></figure></div>
 </div></section>
 <section class="info" style="padding-bottom:0"><div class="box" style="grid-column:1/-1"><div class="sec" style="margin-top:0">Ảnh sa bàn thực tế tại nhà mẫu <small>· bấm để phóng to</small></div><div class="gal">
  <img src="anh/sa-ban-1.jpg" data-z="anh/sa-ban-1.jpg" alt="Sa bàn Gamuda Central Park với 3 tòa Arden, Brighton, Claremont" loading="lazy">
@@ -345,7 +351,9 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
    <dl id="cRows"></dl>
    <div class="gift" id="cGift"></div>
   </div>
-  <div class="sec" style="padding:0 18px">Vị trí căn trên mặt bằng</div>
+  <div class="sec" style="padding:0 18px">Layout căn hộ <small>· phối cảnh nội thất tham khảo</small></div>
+ <div class="cpl"><img id="cLay" alt="Layout căn hộ" style="width:100%;border-radius:12px;display:block;cursor:zoom-in"></div>
+ <div class="sec" style="padding:0 18px">Vị trí căn trên mặt bằng</div>
   <div class="cpl"><div class="pl" id="cPl"></div></div>
   <div class="cact"><a id="cZalo" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo hỏi căn này</a><button id="cClose" type="button">Đóng</button></div>
  </div>
@@ -392,6 +400,7 @@ const AREA = {"8":{"B1-04":[97.0,108.1],"B1-03":[71.8,78.9],"B1-05":[87.9,98.3],
 const planOf = f => { const n = parseInt(f); return (n >= 8 && n <= 12 && f !== '12A') ? '8' : '15'; };
 const PLANIMG = { '8': 'mb-dien-hinh.jpg', '15': 'mb-15-40.jpg' };
 const exact = f => { const n = parseInt(f); return f !== '12A' && ((n >= 8 && n <= 12) || (n >= 15 && n <= 31) || (n >= 35 && n <= 40)); };
+const LAYOUT = { 'STU': 'layout/STU.jpg', '1BR': 'layout/1BR.jpg', '2BR-A': 'layout/2BR-A.jpg', '2BR-B': 'layout/2BR-B.jpg', '3BR-A': 'https://drive.google.com/thumbnail?id=1hfcmrEs23fEbuuVlGBkivI7bdGt_5tDO&sz=w1800', '3BR-B': 'layout/3BR-B.jpg' };
 const TYPES = {
  'STU':  { ten: 'Studio', pn: 'Studio', col: '#dfe98f' },
  '1BR':  { ten: '1 phòng ngủ', pn: '1PN', col: '#a9dcb5' },
@@ -476,6 +485,7 @@ function openCard(id) {
  $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], (() => { const a = AREA[planOf(u.f)][u.w + '-' + u.c]; return a ? ['Diện tích', `${a[0].toLocaleString('vi-VN')} m² thông thủy · ${a[1].toLocaleString('vi-VN')} m² tim tường${exact(u.f) ? '' : ' (tham khảo tầng điển hình)'}`] : null; })(), ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
  $('cGift').innerHTML = '<b>Ưu đãi đặt chỗ sớm:</b> chiết khấu 1% vào giá bán chưa VAT + miễn phí 2 năm phí quản lý. 5 phương án thanh toán: chuẩn, thảnh thơi, nhanh, hỗ trợ lãi suất, đặc biệt (1%/tháng).';
  $('cPl').innerHTML = planSVG(u.f, id);
+ $('cLay').src = LAYOUT[u.t]; $('cLay').dataset.z = LAYOUT[u.t];
  $('cZalo').href = 'https://zalo.me/0914669669';
  $('card').classList.add('show'); V3 && V3.mark(id);
 }
