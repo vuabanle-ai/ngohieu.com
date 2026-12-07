@@ -22,7 +22,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=5`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=6`).then(r => r.json()),
   Promise.all(['quy-hang.json', 'quy-hang-vinh-may.json', 'quy-hang-bach-van.json'].map(f => fetch(f + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})))).then(([a, b, c]) => ({ updated: a.updated, available: { ...a.available, ...b.available, ...c.available }, check: { ...a.check, ...b.check, ...c.check }, sold: { ...a.sold, ...b.sold, ...c.sold } }))
 ]);
 const W = data.meta.w, H = data.meta.h;
