@@ -1,5 +1,5 @@
 {
-"updated": "19:14 05/12/2026",
+"updated": "20:42 07/12/2026",
 "mau": {
 "LK1-01": "LK9",
 "LK1-02": "SH2",
@@ -1509,6 +1509,20 @@
 [
 "Phiếu tính giá Vay HTLS",
 "can/LK3-09/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK2-06": {
+"cc": null,
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-06/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-06/ptg-1.jpg"
 ]
 ],
 "ban": false
