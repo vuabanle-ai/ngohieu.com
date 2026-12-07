@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:25 07/12/2026",
+"updated": "09:31 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -11,6 +11,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "QTC",
@@ -485,6 +486,7 @@
 "KĐ-310": {
 "src": [
 "MICC",
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập - Shop",
@@ -494,12 +496,17 @@
 "huong": "ĐB-TB",
 "gia": 50182180547,
 "bg": {
-"tts": 44528000000,
-"vay": 46784000000
+"tts": 41834000000
 },
+"quy": "Độc quyền Newstarland",
 "offers": [
 {
 "src": "Đất Việt",
+"gia": 50182180547,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 50182180547,
 "tcbg": "Thô"
 },
@@ -739,6 +746,7 @@
 },
 "KĐ5-133": {
 "src": [
+"Newstarland",
 "Tân Hương Phát"
 ],
 "loai": "Shophouse",
@@ -1130,17 +1138,30 @@
 },
 "KĐ6-34": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "170.0",
-"dtxd": "400.0",
+"dtxd": "399.7",
 "tcbg": "Thô",
 "gia": 32398908220,
 "bg": {
-"tts": 28749000000,
-"vay": 30206000000
+"tts": 27011000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 32398908220,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 32398908220,
+"tcbg": "Thô"
 }
+]
 },
 "KĐ6-38": {
 "src": [
@@ -3334,17 +3355,30 @@
 },
 "NT2-72": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
-"loai": "Song lập",
+"loai": "Biệt thự song lập",
 "dt": "140.0",
 "dtxd": "338.4",
-"tcbg": "Thô có thang",
+"tcbg": "Thô",
 "gia": 32475157915,
 "bg": {
-"tts": 28816000000,
-"vay": 29257000000
+"tts": 27073000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 32475157915,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newstarland",
+"gia": 32475157915,
+"tcbg": "Thô"
 }
+]
 },
 "NT2-78": {
 "src": [
@@ -3578,17 +3612,19 @@
 },
 "NT3-58": {
 "src": [
+"Newstarland",
 "SSM",
 "Đất Việt"
 ],
-"loai": "BT ĐL",
+"loai": "Biệt thự đơn lập",
 "dt": "341.1",
 "dtxd": "463.6",
-"tcbg": "Thô",
+"tcbg": "Thô không thang",
 "gia": 82801814731,
 "bg": {
-"vay": 85274000000
+"tts": 76200000000
 },
+"quy": "Độc quyền Newstarland",
 "offers": [
 {
 "src": "Đất Việt",
@@ -3597,6 +3633,11 @@
 },
 {
 "src": "SSM",
+"gia": 82801814731,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Newstarland",
 "gia": 82801814731,
 "tcbg": "Thô không thang"
 }
@@ -4068,17 +4109,30 @@
 },
 "PB19-60": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "174.51",
-"dtxd": "619.0",
+"dt": "174.5",
+"dtxd": "618.7",
 "tcbg": "Thô",
 "gia": 47195215566,
 "bg": {
-"tts": 41873000000,
-"vay": 43997000000
+"tts": 39338000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 47195215566,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 47195215566,
+"tcbg": "Thô"
 }
+]
 },
 "SB-01": {
 "src": [
@@ -5854,17 +5908,30 @@
 },
 "VTĐ8-04": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "96.0",
-"dtxd": "383.0",
+"dtxd": "383.4",
 "tcbg": "Thô",
 "gia": 25287656070,
 "bg": {
-"tts": 22474000000,
-"vay": 23656000000
+"tts": 21022000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 25287656070,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 25287656070,
+"tcbg": "Thô"
 }
+]
 },
 "VTĐ8-08": {
 "src": [
@@ -9192,17 +9259,30 @@
 },
 "ĐLBM-107": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
-"dtxd": "403.0",
+"dtxd": "402.9",
 "tcbg": "Thô",
 "gia": 23877171749,
 "bg": {
-"tts": 21128000000,
-"vay": 22239000000
+"tts": 19869000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 23877171749,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 23877171749,
+"tcbg": "Thô"
 }
+]
 },
 "ĐLBM-109": {
 "src": [
@@ -9451,17 +9531,30 @@
 },
 "ĐLBM-161": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
-"dtxd": "402.8",
+"dtxd": "401.3",
 "tcbg": "Thô",
 "gia": 22970866780,
 "bg": {
-"tts": 20393348615,
-"vay": 21447888819
+"tts": 19114000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 22970866780,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 22970866780,
+"tcbg": "Thô"
 }
+]
 },
 "ĐLBM-162": {
 "src": [
@@ -10068,6 +10161,7 @@
 },
 "ĐLBM-44": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -10076,9 +10170,21 @@
 "tcbg": "Thô",
 "gia": 27602589610,
 "bg": {
-"tts": 24510000000,
-"vay": 25734000000
+"tts": 23013000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 27602589610,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 27602589610,
+"tcbg": "Thô"
 }
+]
 },
 "ĐLBM-49": {
 "src": [
@@ -10147,6 +10253,7 @@
 },
 "ĐLBM-63": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -10155,9 +10262,21 @@
 "tcbg": "Thô",
 "gia": 28813982790,
 "bg": {
-"tts": 25514000000,
-"vay": 26835000000
+"tts": 23974000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 28813982790,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 28813982790,
+"tcbg": "Thô"
 }
+]
 },
 "ĐLBM-68": {
 "src": [
@@ -10341,17 +10460,30 @@
 },
 "ĐLHĐ-207": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "167.38",
-"dtxd": "434.4",
+"dtxd": "534.4",
 "tcbg": "Thô",
 "gia": 28219053394,
 "bg": {
-"tts": 25354000000,
-"vay": 27766000000
+"tts": 23472000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 28219053394,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 28219053394,
+"tcbg": "Thô"
 }
+]
 },
 "ĐLHĐ-215": {
 "src": [
@@ -10457,6 +10589,7 @@
 },
 "ĐLSH-07": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -10465,9 +10598,21 @@
 "tcbg": "Thô",
 "gia": 31050314213,
 "bg": {
-"tts": 27553000000,
-"vay": 27975000000
+"tts": 25888000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 31050314213,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 31050314213,
+"tcbg": "Thô"
 }
+]
 },
 "ĐLSH-107": {
 "src": [
@@ -10970,6 +11115,7 @@
 "ĐĐD-48": {
 "src": [
 "Home Plus",
+"Newstarland",
 "SSM",
 "VHS",
 "Đất Việt"
@@ -10985,7 +11131,7 @@
 "tts": 16618026240,
 "vay": 18581983100
 },
-"quy": "Độc quyền SSM",
+"quy": "Độc quyền Newstarland, SSM",
 "offers": [
 {
 "src": "Đất Việt",
@@ -10994,6 +11140,11 @@
 },
 {
 "src": "SSM",
+"gia": 19930418031,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newstarland",
 "gia": 19930418031,
 "tcbg": "Thô có thang"
 },
@@ -11024,6 +11175,34 @@
 }
 },
 "check": {
+"AD6-46": {
+"src": [
+"Newstarland",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "140.0",
+"dtxd": "378.4",
+"tcbg": "Thô",
+"gia": 19696565063,
+"bg": {
+"tts": 16378000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 19696565063,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 19696565063,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
+},
 "KĐ-101": {
 "src": [
 "5S",
@@ -11031,6 +11210,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11052,7 +11232,7 @@
 "tts": 20922577300,
 "vay": 23397306830
 },
-"quy": "Độc quyền SSM, Tân Hương Phát, Tân Thời Đại",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại",
 "offers": [
 {
 "src": "Novasky",
@@ -11094,6 +11274,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 25096433644,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 25096433644
 },
@@ -11122,6 +11307,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11143,7 +11329,7 @@
 "tts": 20128454260,
 "vay": 22509258510
 },
-"quy": "Độc quyền SSM, Tân Hương Phát, Tân Thời Đại",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại",
 "offers": [
 {
 "src": "Mayhomes",
@@ -11176,6 +11362,11 @@
 },
 {
 "src": "5S",
+"gia": 24143897077,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -11213,6 +11404,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11234,7 +11426,7 @@
 "tts": 20128454260,
 "vay": 22509258510
 },
-"quy": "Độc quyền SSM, Tân Hương Phát, Tân Thời Đại",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại",
 "offers": [
 {
 "src": "Mayhomes",
@@ -11267,6 +11459,11 @@
 },
 {
 "src": "5S",
+"gia": 24143897077,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -11304,6 +11501,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11325,7 +11523,7 @@
 "tts": 20128454260,
 "vay": 22509258510
 },
-"quy": "Độc quyền SSM, Tân Hương Phát, Tân Thời Đại",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại",
 "offers": [
 {
 "src": "Mayhomes",
@@ -11358,6 +11556,11 @@
 },
 {
 "src": "5S",
+"gia": 24143897077,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -11395,6 +11598,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11416,7 +11620,7 @@
 "tts": 20922577300,
 "vay": 23397306830
 },
-"quy": "Độc quyền SSM, Tân Hương Phát, Tân Thời Đại",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại",
 "offers": [
 {
 "src": "Novasky",
@@ -11458,6 +11662,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 25096433644,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 25096433644
 },
@@ -11486,6 +11695,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11507,7 +11717,7 @@
 "tts": 19894268490,
 "vay": 22263724250
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -11550,6 +11760,11 @@
 },
 {
 "src": "5S",
+"gia": 21618050259,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "Newstarland",
 "gia": 21618050259,
 "tcbg": "Hoàn thiện"
 },
@@ -11708,6 +11923,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11729,7 +11945,7 @@
 "tts": 25368173590,
 "vay": 28368854330
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -11781,6 +11997,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 30429094466,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 30429094466
 },
@@ -11810,6 +12031,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11831,7 +12053,7 @@
 "tts": 27998402290,
 "vay": 31309688410
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -11883,6 +12105,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 33583187380,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 33583187380
 },
@@ -11912,6 +12139,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11933,7 +12161,7 @@
 "tts": 26782483320,
 "vay": 29950136830
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -11985,6 +12213,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 32125018957,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 32125018957
 },
@@ -12014,6 +12247,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -12035,7 +12269,7 @@
 "tts": 30575422370,
 "vay": 34193852900
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
@@ -12078,6 +12312,11 @@
 },
 {
 "src": "5S",
+"gia": 33207834715,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newstarland",
 "gia": 33207834715,
 "tcbg": "Thô có thang"
 },
@@ -12116,6 +12355,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -12137,7 +12377,7 @@
 "tts": 25368173590,
 "vay": 28368854330
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -12185,6 +12425,11 @@
 },
 {
 "src": "5S",
+"gia": 30429094466,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 30429094466,
 "tcbg": "Thô"
 },
@@ -12218,6 +12463,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -12239,7 +12485,7 @@
 "tts": 25368173590,
 "vay": 28368854330
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -12287,6 +12533,11 @@
 },
 {
 "src": "5S",
+"gia": 30429094466,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 30429094466,
 "tcbg": "Thô"
 },
@@ -12612,6 +12863,33 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"PB-42": {
+"src": [
+"Newstarland",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "155.0",
+"dtxd": "466.1",
+"tcbg": "Thô",
+"gia": 39466836694,
+"bg": {
+"tts": 32851000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 39466836694
+},
+{
+"src": "Newstarland",
+"gia": 39466836694,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes bôi đỏ"
+},
 "SB-145": {
 "src": [
 "SSM",
@@ -12655,6 +12933,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -12676,7 +12955,7 @@
 "tts": 20984013240,
 "vay": 23491792510
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -12723,6 +13002,11 @@
 "tcbg": "Thô có thang"
 },
 {
+"src": "Newstarland",
+"gia": 25226333461,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Home Plus",
 "gia": 25226333461
 },
@@ -12751,6 +13035,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -12772,7 +13057,7 @@
 "tts": 20799959920,
 "vay": 23286998370
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -12819,6 +13104,11 @@
 "tcbg": "Thô có thang"
 },
 {
+"src": "Newstarland",
+"gia": 25007193634,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Home Plus",
 "gia": 25007193634
 },
@@ -12848,6 +13138,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "SSM",
@@ -12868,7 +13159,7 @@
 "tts": 19506998360,
 "vay": 21835288930
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
@@ -12910,6 +13201,11 @@
 "tcbg": "Thô có thang"
 },
 {
+"src": "Newstarland",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
 "src": "Home Plus",
 "gia": 23445683980
 },
@@ -12935,6 +13231,34 @@
 }
 ],
 "why": "bảng hàng ghi Check admin"
+},
+"SH11-02": {
+"src": [
+"Newstarland",
+"Đất Việt"
+],
+"loai": "Thô có thang",
+"dt": "Liền kề",
+"dtxd": "132.0",
+"tcbg": "486.5",
+"gia": 24526529476,
+"bg": {
+"tts": 20322000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Newstarland",
+"gia": 24526529476,
+"tcbg": "486.5"
+},
+{
+"src": "Đất Việt",
+"gia": 24530000000,
+"tcbg": "Thô có thang"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes bôi đỏ"
 },
 "SH24-34": {
 "src": [
@@ -13147,6 +13471,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13168,7 +13493,7 @@
 "tts": 14954476710,
 "vay": 16741085940
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "MD Land",
@@ -13211,6 +13536,11 @@
 },
 {
 "src": "5S",
+"gia": 17976819453,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 17976819453,
 "tcbg": "Thô"
 },
@@ -13394,12 +13724,48 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
+"ĐLBM-209": {
+"src": [
+"Newstarland",
+"VHS",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"huong": "Đông Bắc",
+"gia": 23487246950,
+"bg": {
+"tts": 19544000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 23487246950,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Newstarland",
+"gia": 23487246950,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 23487246950,
+"tcbg": "Thô không thang"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "ĐLSH-109": {
 "src": [
 "5S",
 "Bighomes",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "SSM",
@@ -13420,7 +13786,7 @@
 "tts": 24138894170,
 "vay": 26993969150
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -13462,6 +13828,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
 "src": "MICC",
 "gia": 28954237694,
 "tcbg": "Thô"
@@ -13486,6 +13857,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "SSM",
@@ -13506,7 +13878,7 @@
 "tts": 24138894170,
 "vay": 26993969150
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -13553,6 +13925,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
 "src": "MICC",
 "gia": 28954237694,
 "tcbg": "Thô"
@@ -13578,6 +13955,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13599,7 +13977,7 @@
 "tts": 24138894170,
 "vay": 26993969150
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -13647,6 +14025,11 @@
 },
 {
 "src": "5S",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -13680,6 +14063,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13701,7 +14085,7 @@
 "tts": 24138894170,
 "vay": 26993969150
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -13753,6 +14137,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 28954237694
 },
@@ -13781,6 +14170,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13802,7 +14192,7 @@
 "tts": 18774807500,
 "vay": 20995575240
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -13849,6 +14239,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 22520334188,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 22520334188
 },
@@ -13877,6 +14272,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13898,7 +14294,7 @@
 "tts": 18850333560,
 "vay": 21080216180
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -13945,6 +14341,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 22611233335,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 22611233335
 },
@@ -13973,6 +14374,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13994,7 +14396,7 @@
 "tts": 18776522160,
 "vay": 20997492450
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -14041,6 +14443,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 22522390470,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 22522390470
 },
@@ -14080,6 +14487,7 @@
 "Home Plus",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -14101,7 +14509,7 @@
 "tts": 18850333560,
 "vay": 21080216180
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -14148,6 +14556,11 @@
 "tcbg": "Thô"
 },
 {
+"src": "Newstarland",
+"gia": 22611233335,
+"tcbg": "Thô"
+},
+{
 "src": "Home Plus",
 "gia": 22611233335
 },
@@ -14188,6 +14601,7 @@
 "MD Land",
 "MICC",
 "Mayhomes",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -14209,7 +14623,7 @@
 "tts": 18772244980,
 "vay": 20992708890
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -14257,6 +14671,11 @@
 },
 {
 "src": "5S",
+"gia": 22517259234,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 22517259234,
 "tcbg": "Thô"
 },
@@ -14309,6 +14728,7 @@
 "ĐĐD-68": {
 "src": [
 "Home Plus",
+"Newstarland",
 "SSM",
 "VHS",
 "Đất Việt"
@@ -14324,7 +14744,7 @@
 "tts": 16765803670,
 "vay": 18748665860
 },
-"quy": "Độc quyền SSM",
+"quy": "Độc quyền Newstarland, SSM",
 "offers": [
 {
 "src": "Đất Việt",
@@ -14333,6 +14753,11 @@
 },
 {
 "src": "SSM",
+"gia": 20110081021,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newstarland",
 "gia": 20110081021,
 "tcbg": "Thô có thang"
 },
@@ -14511,15 +14936,6 @@
 "loai": "Shophouse",
 "dt": "140.0",
 "tcbg": "Thô"
-},
-"AD6-46": {
-"since": "07/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
-"loai": "Shophouse",
-"dt": "140",
-"dtxd": "378.4",
-"tcbg": "Thô",
-"gia": 19696565063
 },
 "AD6-60": {
 "since": "26/11/2026",
@@ -16636,13 +17052,6 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"PB-42": {
-"since": "07/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
-"loai": "GÓC 3 MẶT HỒ, Cạnh GW và chung cư MIK",
-"dtxd": "466.1",
-"gia": 39466836694
-},
 "PB10-21": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: TPL",
@@ -17049,13 +17458,6 @@
 "dtxd": "275.8",
 "tcbg": "Thô có thang",
 "gia": 14236237468
-},
-"SH11-02": {
-"since": "07/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
-"loai": "Liền kề",
-"dtxd": "486.5",
-"gia": 24526529476
 },
 "SH11-03": {
 "since": "26/11/2026",
@@ -19773,15 +20175,6 @@
 "dtxd": "463.7",
 "tcbg": "Thô",
 "gia": 29045340212
-},
-"ĐLBM-209": {
-"since": "07/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "401.3",
-"tcbg": "Thô",
-"gia": 23025615923
 },
 "ĐLBM-241": {
 "loai": "Shophouse",
