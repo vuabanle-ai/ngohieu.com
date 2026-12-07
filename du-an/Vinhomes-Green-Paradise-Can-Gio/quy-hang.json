@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:11 07/12/2026",
+"updated": "17:25 07/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -18205,7 +18205,6 @@
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"huong": "TN",
 "gia": 13659000000,
 "quy": "Độc quyền Tân Thời Đại",
 "offers": [
@@ -18228,14 +18227,9 @@
 "src": "Việt Á Land",
 "gia": 13659911669,
 "tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Newgen, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Mayhomes, Newgen, VSL bôi đỏ"
 },
 "TL-127": {
 "src": [
