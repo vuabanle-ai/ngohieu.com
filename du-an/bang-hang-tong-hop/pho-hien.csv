@@ -6,7 +6,7 @@ HK-25,Còn hàng,,,,,,,,"MDQC, VIC",,
 HK-27,Còn hàng,,,,,,,,"MDQC, VIC",,
 HK-31,Còn hàng,,,70.1,232.7,,,7571209635,"DMLQC, VIC",,
 HK-33,Còn hàng,,,70.1,232.7,,,7617000000,"DMLQC, DV, MICC",,
-HK-35,Còn hàng,,,70.1,232.9,,,7664000000,MICC,,
+HK-35,Còn hàng,,,70.1,232.9,,,7664000000,"MICC, RM",,
 HK-45,Còn hàng,,,70.1,238.0,,,7623363221,SSM,,
 HK-47,Còn hàng,,,70.1,241.4,,,7611171705,MV,,
 HK-49,Còn hàng,,,,,,,,DML,,
@@ -14,7 +14,6 @@ HK-55,Còn hàng,,,,241.4,,,7611171705,"MDQC, MICCQC, RMQC, VIC",,
 HK-61,Còn hàng,,,70.1,238.0,,,7577714688,MV,,
 HK-63,Còn hàng,,,,,,,,THP,,
 HK-65,Còn hàng,,,,,,,,"SSM, THP, VIC",,
-HK-69,Còn hàng,,,112.3,257.3,,,9968849557,MD,,
 HK-73,Còn hàng,,,,239.4,,,7584022170,"MDQC, MICCQC, RMQC, VIC",,
 HK-75,Còn hàng,,,,218.4,,,7325093342,"MDQC, MICCQC, RMQC, VIC",,
 HK-77,Còn hàng,,,67.9,219.8,,,7234000000,MICC,,
@@ -83,7 +82,7 @@ TV-19,Còn hàng,,,,,,,,NSL,,
 TV-21,Còn hàng,,,,,,,,MH,,
 TV-25,Còn hàng,,,,,,,,VHS,,
 TV-27,Còn hàng,,,,,,,,VHS,,
-TV-29,Còn hàng,,,,,,,,"DML, DVQC, EC, MD, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS",,
+TV-29,Còn hàng,,,,,,,,"DML, MVQC, NSLQC, SSM",,
 TV-33,Còn hàng,,,,,,,,RM,,
 TV-35,Còn hàng,,,,,,,,"RM, THP",,
 TV-45,Còn hàng,,,,,,,,SSM,,
@@ -127,6 +126,7 @@ TC3-61,Check hàng,,,70.0,241.4,,,7056702526,MICC,Đại lý khác bôi đỏ: V
 TC3-67,Check hàng,,,,238.0,,,7068828831,VIC,"Đại lý khác bôi đỏ: MD, THP, VHS",
 TC3-69,Check hàng,,,70.0,241.4,,,7147869172,"SSM, VIC",Đại lý khác bôi đỏ: MD,
 TV-09,Check hàng,,,,,,,,"DML, VIC","Đại lý khác bôi đỏ: MD, MVQC, THP, VHS",
+TV-29,Check hàng,,,,,,,,"DML, SSM","Đại lý khác bôi đỏ: DVQC, EC, MD, NSL, THP, VHS",
 ĐLTC-50,Check hàng,,,75.0,258.0,,,8384000000,VIC,Đại lý khác bôi đỏ: DV,
 HK-07,Đã bán,,,,,,,,,bôi đỏ,24/11/2026
 HK-09,Đã bán,,,,,,,,,bôi đỏ,25/11/2026
@@ -136,6 +136,7 @@ HK-51,Đã bán,,,,,,,,,không còn trên bảng hàng,01/12/2026
 HK-57,Đã bán,,,,,,,,,bôi đỏ,04/12/2026
 HK-59,Đã bán,,,,,,,,,bôi đỏ,04/12/2026
 HK-67,Đã bán,,,,,,,,,không còn trên bảng hàng,05/12/2026
+HK-69,Đã bán,,,112.3,257.3,,,9968849557,,bôi đỏ,07/12/2026
 TC1-04,Đã bán,,,,232.9,,,7337726842,,bôi đỏ,25/11/2026
 TC1-06,Đã bán,,,70.0,232.7,,,7381342104,,bôi đỏ,25/11/2026
 TC1-09,Đã bán,,,,,,,,,không còn trên bảng hàng,24/11/2026
