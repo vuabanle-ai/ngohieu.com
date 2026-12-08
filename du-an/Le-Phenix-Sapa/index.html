@@ -91,6 +91,25 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
 @media(max-width:1000px){.sb{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.pts{grid-template-columns:1fr 1fr}.ti{columns:2}.two{grid-template-columns:1fr}.pk{grid-template-columns:1fr 1fr}.srch{margin-left:0}}
 @media(max-width:600px){.top .upd{display:none}.brand b{font-size:15px}.brand span{display:none}.top a.zl{padding:0 12px;font-size:14px}.gal{grid-template-columns:1fr}.ti{columns:1}.srch input{width:130px}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+.vw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.vw button{border:0;background:none;min-height:36px;padding:0 14px;font-weight:700;font-size:13px}
+.vw button.on{background:#c8102e;color:#fff}
+#map{aspect-ratio:auto;height:min(72vh,640px);min-height:420px;background:#2b3a2a;z-index:0}
+#map .leaflet-control-attribution{font-size:10px}
+.vt-pn{position:absolute;left:54px;top:10px;z-index:500;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:12.5px;display:flex;flex-direction:column;gap:6px;max-width:200px}
+.vt-pn label{display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}
+.vt-pn input[type=range]{width:100%}
+.vt-note{font-size:12px;color:#666;margin:6px 2px 0}
+.lot-lb{background:none;border:0;box-shadow:none;color:#fff;font:700 11px "Be Vietnam Pro",sans-serif;text-shadow:0 0 3px #000,0 0 2px #000;padding:0}
+.lot-lb:before,.bd-lb:before{display:none}
+.bd-lb{background:rgba(200,16,46,.92);color:#fff;border:0;font-weight:800;border-radius:8px}
+#map.nolb .lot-lb{display:none}
+.zn-lb{font-size:12px;padding:3px 8px;background:rgba(122,24,30,.88)}
+#map.zin .zn-lb{display:none}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <header class="top">
@@ -118,15 +137,18 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
 </section>
 
 <section class="box" id="sa-ban">
- <h2>Sa bàn phân khu La Porte <small>· bấm vào từng căn để xem mã, loại căn</small></h2>
+ <h2>Sa bàn phân khu La Porte <small>· trên ảnh vệ tinh · bấm vào từng căn để xem mã, loại căn</small></h2>
  <div class="tools">
+  <div class="vw" id="vw"><button type="button" class="on" data-v="sat">Ảnh vệ tinh</button><button type="button" data-v="mb">Mặt bằng</button></div>
   <div class="chips" id="lt"><button class="on" data-t="">Tất cả</button><button data-t="tv"><i style="background:var(--tv)"></i>TownVilla</button><button data-t="dl"><i style="background:var(--dl)"></i>Villa đơn lập</button><button data-t="sl"><i style="background:var(--sl)"></i>Villa song lập</button><button data-t="g"><i style="background:var(--g)"></i>Villa căn góc</button></div>
   <form class="srch" id="sf"><input id="sq" placeholder="Mã căn, VD LKA1-05" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
  </div>
  <div class="sb">
   <div>
-   <div class="vp" id="vp"><div class="stage" id="st"><img src="mat-bang-la-porte.jpg" alt="Mặt bằng phân khu La Porte – Le Phénix Sapa" draggable="false"><svg id="sv" viewBox="0 0 2500 1396" aria-label="Các căn phân khu La Porte"></svg></div>
+   <div class="vp" id="map" aria-label="Sa bàn Le Phénix Sapa trên ảnh vệ tinh"><div class="vt-pn" id="vtp"><label><input type="checkbox" id="oPk" checked> Phân khu dự án</label><label><input type="checkbox" id="oMb"> Mặt bằng La Porte</label><label><input type="checkbox" id="oLot" checked> Các căn La Porte</label><span>Độ đậm lớp phủ</span><input type="range" id="oOp" min="0" max="100" value="60" aria-label="Độ đậm lớp phủ"></div></div>
+   <div class="vp" id="vp" hidden><div class="stage" id="st"><img src="mat-bang-la-porte.jpg" alt="Mặt bằng phân khu La Porte – Le Phénix Sapa" draggable="false"><svg id="sv" viewBox="0 0 2500 1396" aria-label="Các căn phân khu La Porte"></svg></div>
     <div class="zb"><button type="button" id="zi" aria-label="Phóng to">+</button><button type="button" id="zo" aria-label="Thu nhỏ">−</button><button type="button" id="zr" aria-label="Về toàn cảnh" style="font-size:14px">⤢</button></div></div>
+   <p class="vt-note" id="vtn">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics. Ranh giới và vị trí căn đặt theo bản đồ vị trí &amp; mặt bằng CĐT, mang tính minh hoạ – sai lệch có thể vài chục mét.</p>
    <div class="lg"><span><i style="background:var(--tv)"></i>TownVilla</span><span><i style="background:var(--dl)"></i>Villa đơn lập</span><span><i style="background:var(--sl)"></i>Villa song lập</span><span><i style="background:var(--g)"></i>Villa căn góc</span><span>Kéo để di chuyển · cuộn/chụm để phóng to</span></div>
   </div>
   <aside class="side">
@@ -232,6 +254,59 @@ document.querySelectorAll('[data-z]').forEach(el=>el.onclick=()=>{$('zoom').quer
 $('zx').onclick=()=>$('zoom').classList.remove('show');$('zoom').onclick=e=>{if(e.target.id==='zoom')$('zoom').classList.remove('show')};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').classList.remove('show')});
 const h=location.hash.slice(1).toUpperCase();if(P[h])setTimeout(()=>pick(h,true),300);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// ===== Sa bàn trên ảnh vệ tinh =====
+(function(){
+const mapEl=$('map');let map=null,VT=null,LOT={},pk=null,mbo=null,lotG=null,selPoly=null;
+const COL={tv:'#e3e6a1',dl:'#3fae63',sl:'#5b6be0',g:'#e0574e'};
+const RotImg=L.Layer.extend({
+ initialize(url,c,op){this.u=url;this.c=[L.latLng(c.tl),L.latLng(c.tr),L.latLng(c.bl)];this.op=op},
+ onAdd(m){this.m=m;const i=this.i=L.DomUtil.create('img','leaflet-zoom-animated');i.src=this.u;i.alt='';
+  i.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none;opacity:'+this.op;
+  i.onload=()=>this.r();m.getPanes().overlayPane.appendChild(i);m.on('zoomend viewreset',this.r,this);m.on('zoomanim',this.za,this);this.r()},
+ onRemove(m){this.i.remove();m.off('zoomend viewreset',this.r,this);m.off('zoomanim',this.za,this)},
+ setOpacity(o){this.op=o;if(this.i)this.i.style.opacity=o},
+ tf(p){const i=this.i,W=i.naturalWidth||1,H=i.naturalHeight||1;i.style.transform=`matrix(${(p[1].x-p[0].x)/W},${(p[1].y-p[0].y)/W},${(p[2].x-p[0].x)/H},${(p[2].y-p[0].y)/H},${p[0].x},${p[0].y})`},
+ r(){this.i&&this.tf(this.c.map(l=>this.m.latLngToLayerPoint(l)))},
+ za(e){this.tf(this.c.map(l=>this.m._latLngToNewLayerPoint(l,e.zoom,e.center)))}
+});
+function lbls(){const z=map.getZoom();mapEl.classList.toggle('nolb',z<18);mapEl.classList.toggle('zin',z>=18)}
+function init(){
+ map=L.map(mapEl,{zoomControl:true,attributionControl:true,maxZoom:20,minZoom:13,zoomSnap:.25});
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:20,attribution:'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics'}).addTo(map);
+ L.DomEvent.disableClickPropagation($('vtp'));L.DomEvent.disableScrollPropagation($('vtp'));
+ fetch('ve-tinh.json').then(r=>r.json()).then(d=>{VT=d;const op=$('oOp').value/100;
+  pk=new RotImg('ve-tinh-phan-khu.webp',d.ti,op).addTo(map);
+  mbo=new RotImg('ve-tinh-la-porte.webp',d.mb,op);
+  const bd=L.polygon(d.bd,{color:'#ffd34d',weight:3,dashArray:'8 6',fill:false,interactive:false}).addTo(map);
+  {const bb=bd.getBounds();L.marker([bb.getNorth(),bb.getCenter().lng],{opacity:0,interactive:false}).addTo(map).bindTooltip('LE PHÉNIX SAPA · 29,39 ha',{permanent:true,direction:'top',className:'bd-lb'})}
+  (d.zn||[]).forEach(([n,a,b])=>L.marker([a,b],{opacity:0,interactive:false}).addTo(map).bindTooltip(n,{permanent:true,direction:'center',className:'bd-lb zn-lb'}));
+  lotG=L.layerGroup().addTo(map);
+  d.lots.forEach(([c,t,p])=>{const g=L.polygon(p,{color:'#fff',weight:1,fillColor:COL[t],fillOpacity:.75});
+   g.on('click',()=>pick(c));g.bindTooltip(c.split('-')[1],{permanent:true,direction:'center',className:'lot-lb'});g.addTo(lotG);LOT[c]=g});
+  map.fitBounds(bd.getBounds(),{padding:[20,20]});lbls();
+  if(cur)hl(cur,true);
+ });
+ map.on('zoomend',lbls);
+ $('oPk').onchange=e=>e.target.checked?pk.addTo(map):pk.remove();
+ $('oMb').onchange=e=>{if(e.target.checked){mbo.addTo(map);mbo.setOpacity(Math.max(.85,$('oOp').value/100))}else mbo.remove()};
+ $('oLot').onchange=e=>e.target.checked?lotG.addTo(map):lotG.remove();
+ $('oOp').oninput=e=>{const o=e.target.value/100;pk&&pk.setOpacity(o);mbo&&mbo.setOpacity(o)};
+}
+function hl(c,center){if(!map||!LOT[c])return;
+ if(selPoly)selPoly.setStyle({color:'#fff',weight:1});selPoly=LOT[c];selPoly.setStyle({color:'#ffd34d',weight:4});selPoly.bringToFront();
+ if(center)map.flyTo(selPoly.getBounds().getCenter(),19,{duration:.6})}
+function filtMap(t){Object.entries(LOT).forEach(([c,g])=>{const u=U.find(x=>x[0]===c);g.setStyle({fillOpacity:!t||u[1]===t?.75:.12})})}
+const _pick=pick;pick=function(c,center){_pick(c,center&&!mapEl.hidden);hl(c,center)};
+const _filt=filt;filt=function(t){_filt(t);filtMap(t)};
+function view(v){const sat=v==='sat';mapEl.hidden=!sat;$('vp').hidden=sat;$('vtn').hidden=!sat;
+ document.querySelectorAll('#vw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(sat){if(!map)init();else map.invalidateSize()}else ap()}
+$('vw').onclick=e=>{const b=e.target.closest('button');b&&view(b.dataset.v)};
+view('sat');
+})();
 </script>
 </body>
 </html>
