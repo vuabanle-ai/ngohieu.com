@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:16 08/12/2026",
+"updated": "11:21 08/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6848,10 +6848,22 @@
 "dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
+"huong": "Đông Nam",
 "gia": 23684133792,
 "bg": {
 "tts": 19595000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 23684133792,
+"tcbg": "Thô"
+},
+{
+"src": "Home Plus",
+"gia": 23684133792
 }
+]
 },
 "VX2-73": {
 "src": [
