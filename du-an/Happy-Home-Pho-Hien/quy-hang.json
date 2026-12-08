@@ -1,5 +1,5 @@
 {
- "updated": "11:11 08/12/2026",
+ "updated": "11:16 08/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -210,7 +210,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "SSM",
    "THP"
   ],
   "TC2-42": [
@@ -921,8 +920,7 @@
   "TC2-37": {
    "dq": [
     "DML",
-    "NSL",
-    "SSM"
+    "NSL"
    ],
    "boi_do": [
     "DVQC",
