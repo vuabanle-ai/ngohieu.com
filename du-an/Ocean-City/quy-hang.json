@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:01 08/12/2026",
+"updated": "15:55 08/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2073,6 +2073,19 @@
 }
 ]
 },
+"NT1-127": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "160.0",
+"dtxd": "377.1",
+"tcbg": "Thô không thang",
+"bg": {
+"tts": 35590000000,
+"vay": 39832178464
+}
+},
 "NT1-128": {
 "src": [
 "Queen Land",
@@ -2506,6 +2519,7 @@
 "NT1-72": {
 "src": [
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -2661,6 +2675,19 @@
 "vay": 98595000000
 },
 "quy": "Độc quyền 5S"
+},
+"NT2-03": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "160.0",
+"dtxd": "377.1",
+"tcbg": "Thô không thang",
+"bg": {
+"tts": 34253000000,
+"vay": 38333922591
+}
 },
 "NT2-100": {
 "src": [
@@ -2941,8 +2968,35 @@
 "tcbg": "Thô",
 "gia": 36663409042
 },
+"NT2-118": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "160.0",
+"dtxd": "377.1",
+"tcbg": "Thô",
+"bg": {
+"tts": 34617000000,
+"vay": 38713538866
+}
+},
+"NT2-119": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "160.0",
+"dtxd": "377.1",
+"tcbg": "Thô",
+"bg": {
+"tts": 35153000000,
+"vay": 39313502835
+}
+},
 "NT2-28": {
 "src": [
+"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
@@ -3315,6 +3369,19 @@
 "tcbg": "Thô"
 }
 ]
+},
+"NT2-83": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "140.1",
+"dtxd": "338.4",
+"tcbg": "Thô",
+"bg": {
+"tts": 30895000000,
+"vay": 34551013064
+}
 },
 "NT2-84": {
 "src": [
@@ -9660,6 +9727,19 @@
 "tcbg": "Thô"
 }
 ]
+},
+"ĐLBM-213": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "110.0",
+"dtxd": "402.9",
+"tcbg": "KPTM",
+"bg": {
+"tts": 19750000000,
+"vay": 23063206576
+}
 },
 "ĐLBM-215": {
 "src": [
@@ -16650,12 +16730,6 @@
 "dtxd": "338.4",
 "tcbg": "Thô không thang"
 },
-"NT1-127": {
-"loai": "VBCN",
-"dt": "160.0",
-"since": "07/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "NT1-157": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -16694,24 +16768,6 @@
 "dt": "140.0",
 "dtxd": "338.4",
 "tcbg": "Thô không thang"
-},
-"NT2-03": {
-"loai": "VBCN",
-"dt": "160.0",
-"since": "07/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"NT2-118": {
-"loai": "VBCN",
-"dt": "160.0",
-"since": "07/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"NT2-119": {
-"loai": "VBCN",
-"dt": "160.0",
-"since": "07/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "NT2-14": {
 "loai": "Biệt thự song lập",
@@ -16755,12 +16811,6 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
 "loai": "Song lập ghép cặp",
 "dtxd": "319.3"
-},
-"NT2-83": {
-"loai": "VBCN",
-"dt": "140.1",
-"since": "07/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "NT3-12": {
 "since": "26/11/2026",
@@ -20019,12 +20069,6 @@
 "dtxd": "463.7",
 "tcbg": "Thô",
 "gia": 29045340212
-},
-"ĐLBM-213": {
-"loai": "VBCN",
-"dt": "110.0",
-"since": "07/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-241": {
 "loai": "Shophouse",
