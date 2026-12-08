@@ -30,8 +30,15 @@ main{max-width:1500px;margin:0 auto;padding:14px;display:flex;flex-direction:col
 h1{margin:0;font-size:26px;line-height:1.2;font-weight:800;color:var(--mr)}
 h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:var(--mut);font-weight:600;font-size:13px}
 .sub{margin:2px 0 10px;color:var(--mut);font-size:14px}
-.hero{position:relative;border-radius:18px;overflow:hidden;line-height:0;min-height:220px}
-.hero img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover}
+.hero{position:relative;border-radius:18px;overflow:hidden;line-height:0;min-height:220px;height:clamp(260px,42vw,560px);background:#1d2a1d;touch-action:pan-y}
+.hero .hs{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s}.hero .hs.on{opacity:1}
+.hero .hs img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.hero .hs figcaption{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;line-height:1.3;padding:5px 10px;border-radius:999px}
+.hero .hn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:28px;line-height:1;color:#222;box-shadow:0 2px 8px rgba(0,0,0,.3)}.hero .hp{left:12px}.hero .hx{right:12px}
+.hero .hc{position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:1;padding:7px 10px;border-radius:999px}
+.ht{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin}
+.ht button{flex:0 0 auto;width:104px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;opacity:.7}
+.ht button.on{border-color:#c8102e;opacity:1}.ht img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .ov{position:absolute;inset:auto 0 0 0;padding:22px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;line-height:1.3}
 .hero .ov b{font-size:clamp(24px,4vw,40px);letter-spacing:1px;display:block}.hero .ov span{opacity:.92}
 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;margin:12px 0 0}
@@ -119,7 +126,8 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
 <main>
-<section class="hero"><img src="anh/phoi-canh-tong-the.jpg" alt="Phối cảnh tổng thể Le Phénix Sapa trên đèo Ô Quý Hồ" fetchpriority="high"><div class="ov"><b>LE PHÉNIX SAPA</b><span>Kiệt tác bất động sản di sản giữa đại ngàn Tây Bắc · Eco Holdings – nhà sáng lập Ecopark</span></div></section>
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Ảnh dự án Le Phénix Sapa"><figure class="hs on"><img src="anh/phoi-canh-tong-the.jpg" alt="Phối cảnh tổng thể trên đỉnh Ô Quý Hồ – Le Phénix Sapa" fetchpriority="high"><figcaption>Phối cảnh tổng thể trên đỉnh Ô Quý Hồ</figcaption></figure><figure class="hs"><img src="anh/arrival-pavilion.jpg" alt="Arrival Pavilion – show gallery & sự kiện – Le Phénix Sapa" loading="lazy"><figcaption>Arrival Pavilion – show gallery & sự kiện</figcaption></figure><figure class="hs"><img src="anh/convention-center.jpg" alt="Convention Center – Le Phénix Sapa" loading="lazy"><figcaption>Convention Center</figcaption></figure><figure class="hs"><img src="anh/cho-tinh.jpg" alt="Chợ Tình – trái tim văn hoá Tây Bắc – Le Phénix Sapa" loading="lazy"><figcaption>Chợ Tình – trái tim văn hoá Tây Bắc</figcaption></figure><figure class="hs"><img src="anh/villa-don-lap.jpg" alt="Villa đơn lập – Le Phénix Sapa" loading="lazy"><figcaption>Villa đơn lập</figcaption></figure><figure class="hs"><img src="anh/villa-song-lap.jpg" alt="Villa song lập – Le Phénix Sapa" loading="lazy"><figcaption>Villa song lập</figcaption></figure><figure class="hs"><img src="anh/dia-hinh.jpg" alt="TownVilla xếp lớp ôm sườn núi – Le Phénix Sapa" loading="lazy"><figcaption>TownVilla xếp lớp ôm sườn núi</figcaption></figure><figure class="hs"><img src="anh/hoa-bon-mua.jpg" alt="Bốn mùa hoa Tây Bắc – Le Phénix Sapa" loading="lazy"><figcaption>Bốn mùa hoa Tây Bắc</figcaption></figure><figure class="hs"><img src="anh/canh-quan.jpg" alt="Cảnh quan kì vĩ – Le Phénix Sapa" loading="lazy"><figcaption>Cảnh quan kì vĩ</figcaption></figure><figure class="hs"><img src="anh/dau-an-ban-dia.jpg" alt="Dấu ấn bản địa – Le Phénix Sapa" loading="lazy"><figcaption>Dấu ấn bản địa</figcaption></figure><figure class="hs"><img src="anh/phong-deluxe.jpg" alt="Phòng Deluxe phong cách Indochine – Le Phénix Sapa" loading="lazy"><figcaption>Phòng Deluxe phong cách Indochine</figcaption></figure><figure class="hs"><img src="anh/phong-suites.jpg" alt="Phòng Suites – Le Phénix Sapa" loading="lazy"><figcaption>Phòng Suites</figcaption></figure><figure class="hs"><img src="anh/phong-standard.jpg" alt="Phòng Standard – Le Phénix Sapa" loading="lazy"><figcaption>Phòng Standard</figcaption></figure><figure class="hs"><img src="anh/phong-an.jpg" alt="Phòng ăn & không gian tiếp đón – Le Phénix Sapa" loading="lazy"><figcaption>Phòng ăn & không gian tiếp đón</figcaption></figure><div class="ov"><b>LE PHÉNIX SAPA</b><span>Kiệt tác bất động sản di sản giữa đại ngàn Tây Bắc · Eco Holdings – nhà sáng lập Ecopark</span></div><button type="button" class="hn hp" id="hp" aria-label="Ảnh trước">‹</button><button type="button" class="hn hx" id="hx" aria-label="Ảnh sau">›</button><div class="hc" id="hc">1 / 14</div></section>
+<div class="ht" id="ht"><button type="button" data-i="0" aria-label="Phối cảnh tổng thể trên đỉnh Ô Quý Hồ" class="on"><img src="anh/phoi-canh-tong-the.jpg" alt="" loading="lazy"></button><button type="button" data-i="1" aria-label="Arrival Pavilion – show gallery & sự kiện"><img src="anh/arrival-pavilion.jpg" alt="" loading="lazy"></button><button type="button" data-i="2" aria-label="Convention Center"><img src="anh/convention-center.jpg" alt="" loading="lazy"></button><button type="button" data-i="3" aria-label="Chợ Tình – trái tim văn hoá Tây Bắc"><img src="anh/cho-tinh.jpg" alt="" loading="lazy"></button><button type="button" data-i="4" aria-label="Villa đơn lập"><img src="anh/villa-don-lap.jpg" alt="" loading="lazy"></button><button type="button" data-i="5" aria-label="Villa song lập"><img src="anh/villa-song-lap.jpg" alt="" loading="lazy"></button><button type="button" data-i="6" aria-label="TownVilla xếp lớp ôm sườn núi"><img src="anh/dia-hinh.jpg" alt="" loading="lazy"></button><button type="button" data-i="7" aria-label="Bốn mùa hoa Tây Bắc"><img src="anh/hoa-bon-mua.jpg" alt="" loading="lazy"></button><button type="button" data-i="8" aria-label="Cảnh quan kì vĩ"><img src="anh/canh-quan.jpg" alt="" loading="lazy"></button><button type="button" data-i="9" aria-label="Dấu ấn bản địa"><img src="anh/dau-an-ban-dia.jpg" alt="" loading="lazy"></button><button type="button" data-i="10" aria-label="Phòng Deluxe phong cách Indochine"><img src="anh/phong-deluxe.jpg" alt="" loading="lazy"></button><button type="button" data-i="11" aria-label="Phòng Suites"><img src="anh/phong-suites.jpg" alt="" loading="lazy"></button><button type="button" data-i="12" aria-label="Phòng Standard"><img src="anh/phong-standard.jpg" alt="" loading="lazy"></button><button type="button" data-i="13" aria-label="Phòng ăn & không gian tiếp đón"><img src="anh/phong-an.jpg" alt="" loading="lazy"></button></div>
 
 <section class="box">
  <h1>Le Phénix Sapa <span class="badge">Sắp mở bán</span></h1>
@@ -308,6 +316,16 @@ function view(v){const sat=v==='sat';mapEl.hidden=!sat;$('vp').hidden=sat;$('vtn
 $('vw').onclick=e=>{const b=e.target.closest('button');b&&view(b.dataset.v)};
 view('sat');
 })();
+</script>
+<script>
+(function(){const H=document.getElementById('hero'),F=[...H.querySelectorAll('.hs')],T=[...document.querySelectorAll('#ht button')];let i=0,tm;
+function go(n){F[i].classList.remove('on');T[i].classList.remove('on');i=(n+F.length)%F.length;F[i].classList.add('on');T[i].classList.add('on');document.getElementById('hc').textContent=(i+1)+' / '+F.length;T[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});play()}
+function play(){clearTimeout(tm);tm=setTimeout(()=>go(i+1),5000)}
+document.getElementById('hp').onclick=()=>go(i-1);document.getElementById('hx').onclick=()=>go(i+1);
+T.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+let x0=null;H.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});H.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
+F.forEach(f=>f.querySelector('img').onclick=()=>{const z=document.getElementById('zoom');if(!z)return;z.querySelector('img').src=f.querySelector('img').src;z.classList.add('show')});
+H.addEventListener('mouseenter',()=>clearTimeout(tm));H.addEventListener('mouseleave',play);play()})();
 </script>
 </body>
 </html>
