@@ -77,11 +77,13 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .lt3,.vw3{position:absolute;left:8px;z-index:2;display:flex;gap:5px;flex-wrap:wrap;align-items:center;max-width:calc(100% - 16px)}.lt3{bottom:58px}.vw3{top:52px}.lt3 span{background:rgba(31,74,60,.9);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}.lt3 button,.vw3 button{border:0;border-radius:999px;min-height:32px;padding:0 11px;font-weight:700;font-size:12px;background:rgba(255,255,255,.92);color:#24262a;display:flex;gap:5px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}.lt3 button i{width:11px;height:11px;border-radius:3px}.lt3 button.on,.vw3 button.on{background:#e31b23;color:#fff}.vw3[hidden]{display:none}.satc{position:absolute;right:10px;bottom:94px;z-index:2;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px}.satc[hidden]{display:none}
 .lg3[hidden]{display:none!important}.lg3{position:absolute;left:8px;bottom:58px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);color:#24262a;border-radius:10px;padding:4px 8px;font-size:11.5px;font-weight:600}.lg3 span{display:flex;gap:4px;align-items:center}.lg3 i{width:11px;height:11px;border-radius:3px}
 .c3 .sep{width:1px;background:rgba(255,255,255,.5);margin:4px 2px}
-.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.vd{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px}.vth{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#222}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vth i{position:absolute;inset:0;margin:auto;width:56px;height:40px;border-radius:12px;background:rgba(227,27,35,.92);color:#fff;font-style:normal;font-size:18px;display:grid;place-items:center}.vd b{font-size:14px;line-height:1.3}.vd small{color:var(--mut);font-size:12px}.vd.on .vth{outline:3px solid var(--mr)}
-.vplay{position:relative;aspect-ratio:16/9;width:min(100%,1100px);margin:0 auto 12px;border-radius:14px;overflow:hidden;background:#000}.vplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:770px;margin:0 auto}.vd{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px}.vth{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#222}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vth i{position:absolute;inset:0;margin:auto;width:56px;height:40px;border-radius:12px;background:rgba(227,27,35,.92);color:#fff;font-style:normal;font-size:18px;display:grid;place-items:center}.vd b{font-size:14px;line-height:1.3}.vd small{color:var(--mut);font-size:12px}.vd.on .vth{outline:3px solid var(--mr)}
+.vplay{position:relative;aspect-ratio:16/9;width:min(100%,770px);margin:0 auto 12px;border-radius:14px;overflow:hidden;background:#000}.vplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:1000px){.vgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vgrid{grid-template-columns:1fr}}
 .k360{position:relative;aspect-ratio:16/9;max-height:80vh;width:100%;border-radius:14px;overflow:hidden;background:#000}.k360 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}@media(max-width:700px){.k360{aspect-ratio:3/4}}
-.lays{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lay{margin:0;background:light-dark(#fafaf8,#232528);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.lay img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;background:#56605f}.lay figcaption{padding:8px 12px;display:flex;flex-direction:column;font-size:13px}.lay figcaption b{font-size:15px;color:var(--mr)}.lay figcaption span{color:var(--mut)}
+.l3b{position:absolute;right:10px;top:10px;border:0;border-radius:999px;min-height:34px;padding:0 12px;font-weight:800;font-size:12.5px;background:var(--mr);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#l3d{position:fixed;inset:0;z-index:45;background:rgba(14,16,20,.92);display:none}#l3d.show{display:block}#l3d canvas{display:block;width:100%;height:100%}#l3d .l3h{position:absolute;left:14px;top:12px;color:#fff;font-weight:800;font-size:18px}#l3d .l3h small{display:block;font-weight:500;font-size:12.5px;opacity:.8}#l3d .l3x{position:absolute;right:12px;top:12px;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--mr);color:#fff;font-weight:800}#l3d .l3t{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#l3d .l3t button{border:0;border-radius:999px;min-height:36px;padding:0 14px;font-weight:700;background:rgba(255,255,255,.92)}#l3d .l3t button.on{background:var(--mr);color:#fff}
+.lays{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lay{position:relative;margin:0;background:light-dark(#fafaf8,#232528);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.lay img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;background:#56605f}.lay figcaption{padding:8px 12px;display:flex;flex-direction:column;font-size:13px}.lay figcaption b{font-size:15px;color:var(--mr)}.lay figcaption span{color:var(--mut)}
 @media(max-width:1000px){.lays{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lays{grid-template-columns:1fr}}
 .mdh{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media(max-width:1000px){
  .full3d{padding:8px 8px 0} .f3w{grid-template-columns:1fr} .f3i{max-height:none} #g3{height:62vh;min-height:400px} .f3h span{display:none} #g3 .c3{max-width:calc(100% - 64px)} #g3 .fs{font-size:0;padding:0;width:40px} #g3 .fs::before{content:"⛶";font-size:18px} #g3 .h3{display:none}.mdh{grid-template-columns:1fr}}
@@ -246,7 +248,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 </div></section>
 <section class="info" style="padding-bottom:0" id="layout-can-ho"><div class="box" style="grid-column:1/-1">
  <div class="sec" style="margin-top:0">Layout căn hộ <small>· phối cảnh nội thất của chủ đầu tư, bấm để phóng to</small></div>
- <div class="lays"><figure class="lay"><img src="layout/STU.jpg" data-z="layout/STU.jpg" alt="Layout căn Studio" loading="lazy"><figcaption><b>Studio</b><span>36–39 m² thông thủy · B1-06, B2-04</span></figcaption></figure><figure class="lay"><img src="layout/1BR.jpg" data-z="layout/1BR.jpg" alt="Layout căn 1 phòng ngủ" loading="lazy"><figcaption><b>1 phòng ngủ</b><span>42–43 m² thông thủy · B2-10, B3-01, B3-10</span></figcaption></figure><figure class="lay"><img src="layout/2BR-A.jpg" data-z="layout/2BR-A.jpg" alt="Layout căn 2 phòng ngủ – mẫu A" loading="lazy"><figcaption><b>2 phòng ngủ – mẫu A</b><span>61–64 m² thông thủy · 12 căn/tầng</span></figcaption></figure><figure class="lay"><img src="layout/2BR-B.jpg" data-z="layout/2BR-B.jpg" alt="Layout căn 2 phòng ngủ – mẫu B" loading="lazy"><figcaption><b>2 phòng ngủ – mẫu B</b><span>72–73 m² thông thủy · B1-01→03, B3-07→09</span></figcaption></figure><figure class="lay"><img src="https://lh3.googleusercontent.com/d/1qhna-GssV4tbEF9xh1HBXoRogFxapBJf=w1800" data-z="https://lh3.googleusercontent.com/d/1qhna-GssV4tbEF9xh1HBXoRogFxapBJf=w1800" alt="Layout căn 3 phòng ngủ – mẫu A" loading="lazy"><figcaption><b>3 phòng ngủ – mẫu A</b><span>97–99 m² thông thủy · B1-04, B2-06, B3-06</span></figcaption></figure><figure class="lay"><img src="layout/3BR-B.jpg" data-z="layout/3BR-B.jpg" alt="Layout căn 3 phòng ngủ – mẫu B" loading="lazy"><figcaption><b>3 phòng ngủ – mẫu B</b><span>88–91 m² thông thủy · B1-05, B2-05, B3-05</span></figcaption></figure></div>
+ <div class="lays"><figure class="lay"><img src="layout/STU.jpg" data-z="layout/STU.jpg" alt="Layout căn Studio" loading="lazy"><button class="l3b" type="button" data-l3="STU">⟳ Xoay 3D</button><figcaption><b>Studio</b><span>36–39 m² thông thủy · B1-06, B2-04</span></figcaption></figure><figure class="lay"><img src="layout/1BR.jpg" data-z="layout/1BR.jpg" alt="Layout căn 1 phòng ngủ" loading="lazy"><button class="l3b" type="button" data-l3="1BR">⟳ Xoay 3D</button><figcaption><b>1 phòng ngủ</b><span>42–43 m² thông thủy · B2-10, B3-01, B3-10</span></figcaption></figure><figure class="lay"><img src="layout/2BR-A.jpg" data-z="layout/2BR-A.jpg" alt="Layout căn 2 phòng ngủ – mẫu A" loading="lazy"><button class="l3b" type="button" data-l3="2BR-A">⟳ Xoay 3D</button><figcaption><b>2 phòng ngủ – mẫu A</b><span>61–64 m² thông thủy · 12 căn/tầng</span></figcaption></figure><figure class="lay"><img src="layout/2BR-B.jpg" data-z="layout/2BR-B.jpg" alt="Layout căn 2 phòng ngủ – mẫu B" loading="lazy"><button class="l3b" type="button" data-l3="2BR-B">⟳ Xoay 3D</button><figcaption><b>2 phòng ngủ – mẫu B</b><span>72–73 m² thông thủy · B1-01→03, B3-07→09</span></figcaption></figure><figure class="lay"><img src="https://lh3.googleusercontent.com/d/1qhna-GssV4tbEF9xh1HBXoRogFxapBJf=w1800" data-z="https://lh3.googleusercontent.com/d/1qhna-GssV4tbEF9xh1HBXoRogFxapBJf=w1800" alt="Layout căn 3 phòng ngủ – mẫu A" loading="lazy"><button class="l3b" type="button" data-l3="3BR-A">⟳ Xoay 3D</button><figcaption><b>3 phòng ngủ – mẫu A</b><span>97–99 m² thông thủy · B1-04, B2-06, B3-06</span></figcaption></figure><figure class="lay"><img src="layout/3BR-B.jpg" data-z="layout/3BR-B.jpg" alt="Layout căn 3 phòng ngủ – mẫu B" loading="lazy"><button class="l3b" type="button" data-l3="3BR-B">⟳ Xoay 3D</button><figcaption><b>3 phòng ngủ – mẫu B</b><span>88–91 m² thông thủy · B1-05, B2-05, B3-05</span></figcaption></figure></div>
 </div></section>
 <section class="info" style="padding-bottom:0"><div class="box" style="grid-column:1/-1"><div class="sec" style="margin-top:0">Ảnh sa bàn thực tế tại nhà mẫu <small>· bấm để phóng to</small></div><div class="gal">
  <img src="anh/sa-ban-1.jpg" data-z="anh/sa-ban-1.jpg" alt="Sa bàn Gamuda Central Park với 3 tòa Arden, Brighton, Claremont" loading="lazy">
@@ -358,13 +360,14 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
    <dl id="cRows"></dl>
    <div class="gift" id="cGift"></div>
   </div>
-  <div class="sec" style="padding:0 18px">Layout căn hộ <small>· phối cảnh nội thất tham khảo</small></div>
+  <div class="sec" style="padding:0 18px">Layout căn hộ <button class="l3b" id="cL3" type="button" style="position:static;margin-left:8px">⟳ Xoay 3D</button> <small>· phối cảnh nội thất tham khảo</small></div>
  <div class="cpl"><img id="cLay" alt="Layout căn hộ" style="width:100%;border-radius:12px;display:block;cursor:zoom-in"></div>
  <div class="sec" style="padding:0 18px">Vị trí căn trên mặt bằng</div>
   <div class="cpl"><div class="pl" id="cPl"></div></div>
   <div class="cact"><a id="cZalo" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo hỏi căn này</a><button id="cClose" type="button">Đóng</button></div>
  </div>
 </div>
+<div id="l3d"><div class="l3h" id="l3n"></div><button class="l3x" id="l3x" type="button">Đóng</button><div class="l3t"><button data-a="0">Nhìn nghiêng</button><button data-a="1">Từ trên xuống</button><button data-a="2" class="on">Tự xoay</button></div></div>
 <div id="zoom"><button id="zoomX" type="button">Đóng</button><img id="zoomImg" alt="Ảnh phóng to"></div>
 
 <script type="module">
@@ -495,7 +498,7 @@ function openCard(id) {
  $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], (() => { const a = AREA[planOf(u.f)][u.w + '-' + u.c]; return a ? ['Diện tích', `${a[0].toLocaleString('vi-VN')} m² thông thủy · ${a[1].toLocaleString('vi-VN')} m² tim tường${exact(u.f) ? '' : ' (tham khảo tầng 8–12)'}`] : null; })(), ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
  $('cGift').innerHTML = '<b>Ưu đãi đặt chỗ sớm:</b> chiết khấu 1% vào giá bán chưa VAT + miễn phí 2 năm phí quản lý. 5 phương án thanh toán: chuẩn, thảnh thơi, nhanh, hỗ trợ lãi suất, đặc biệt (1%/tháng).';
  $('cPl').innerHTML = planSVG(u.f, id);
- $('cLay').src = LAYOUT[u.t]; $('cLay').dataset.z = LAYOUT[u.t];
+ $('cLay').src = LAYOUT[u.t]; $('cL3').dataset.l3 = u.t; $('cLay').dataset.z = LAYOUT[u.t];
  $('cZalo').href = 'https://zalo.me/0914669669';
  $('card').classList.add('show'); V3 && V3.mark(id);
 }
@@ -503,7 +506,7 @@ const closeCard = () => { $('card').classList.remove('show'); V3 && V3.mark(null
 $('cardX').onclick = $('cClose').onclick = closeCard;
 $('card').onclick = e => { if (e.target.id === 'card') closeCard(); };
 $('cPl').onclick = e => { const p = e.target.closest('polygon[data-ma]'); if (p) openCard(p.dataset.ma); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeCard(); $('zoom').classList.remove('show'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('l3d').classList.remove('show'); closeCard(); $('zoom').classList.remove('show'); } });
 
 // ===== phóng ảnh =====
 document.addEventListener('click', e => { const i = e.target.closest('img[data-z]'); if (!i) return; $('zoomImg').src = i.dataset.z; $('zoom').classList.add('show'); });
@@ -512,6 +515,38 @@ $('zoomX').onclick = () => $('zoom').classList.remove('show');
 $('fs').onclick = () => { const g = $('g3'); document.fullscreenElement ? document.exitFullscreen() : (g.requestFullscreen || g.webkitRequestFullscreen).call(g); };
 document.querySelectorAll('.vd').forEach(b => b.onclick = () => { $('vfr').src = b.dataset.gd ? 'https://drive.google.com/file/d/' + b.dataset.gd + '/preview' : 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0'; $('vplay').hidden = false; document.querySelectorAll('.vd').forEach(x => x.classList.toggle('on', x === b)); $('vplay').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 $('mbtabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('mbimg').src = $('mbimg').dataset.z = b.dataset.src; $('mbtabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+
+// ===== Xem layout căn hộ dạng 3D xoay được =====
+const L3NAME = { 'STU': 'Studio', '1BR': '1 phòng ngủ', '2BR-A': '2 phòng ngủ – mẫu A', '2BR-B': '2 phòng ngủ – mẫu B', '3BR-A': '3 phòng ngủ – mẫu A', '3BR-B': '3 phòng ngủ – mẫu B' };
+let L3 = null;
+async function openL3(t) {
+ $('l3d').classList.add('show'); $('l3n').innerHTML = `Layout ${L3NAME[t]}<small>Kéo để xoay · cuộn/chụm để phóng to</small>`;
+ const THREE = await import('three'); const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+ if (!L3) { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace; $('l3d').prepend(r.domElement);
+  const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2)); const dl = new THREE.DirectionalLight(0xffffff, 1); dl.position.set(3, 6, 4); sc.add(dl);
+  const cam = new THREE.PerspectiveCamera(40, 1, .1, 100); const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .48; ctl.minDistance = 2; ctl.maxDistance = 14; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
+  const g = new THREE.Group(); sc.add(g);
+  const rs = () => { const w = innerWidth, h = innerHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', rs); rs();
+  (function lp() { if ($('l3d').classList.contains('show')) { ctl.update(); r.render(sc, cam); } requestAnimationFrame(lp); })();
+  L3 = { THREE, g, cam, ctl };
+  document.querySelectorAll('#l3d .l3t button').forEach(b => b.onclick = () => { document.querySelectorAll('#l3d .l3t button').forEach(x => x.classList.toggle('on', x === b)); const a = +b.dataset.a; ctl.autoRotate = a === 2; if (a === 0) { cam.position.set(0, 4.2, 6.5); } if (a === 1) { cam.position.set(0, 8.5, .01); } ctl.target.set(0, 0, 0); });
+ }
+ const { g, cam, ctl } = L3; g.clear();
+ const im = new Image(); im.crossOrigin = 'anonymous';
+ im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data, bg = [d[0], d[1], d[2]]; let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y += 3) for (let k = 0; k < c.width; k += 3) { const i = (y * c.width + k) * 4; if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 40) { if (k < x0) x0 = k; if (k > x1) x1 = k; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  const cc = document.createElement('canvas'); cc.width = x1 - x0; cc.height = y1 - y0; const cx2 = cc.getContext('2d'); cx2.drawImage(c, x0, y0, cc.width, cc.height, 0, 0, cc.width, cc.height); const id = cx2.getImageData(0, 0, cc.width, cc.height), q = id.data; for (let i = 0; i < q.length; i += 4) if (Math.abs(q[i] - bg[0]) + Math.abs(q[i + 1] - bg[1]) + Math.abs(q[i + 2] - bg[2]) < 26) q[i + 3] = 0; cx2.putImageData(id, 0, 0);
+  const tx = new L3.THREE.CanvasTexture(cc); tx.colorSpace = L3.THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const W = 5, H = W * cc.height / cc.width, T = L3.THREE;
+  const top = new T.Mesh(new T.PlaneGeometry(W, H), new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .5 })); top.rotation.x = -Math.PI / 2; top.position.y = .001; g.add(top);
+  const base = new T.Mesh(new T.BoxGeometry(W * .9, .18, H * .9), new T.MeshLambertMaterial({ color: 0xe9e3d8 })); base.position.y = -.09; g.add(base);
+  const ped = new T.Mesh(new T.BoxGeometry(W * 1.04, .5, H * 1.04), new T.MeshLambertMaterial({ color: 0x5b3a25 })); ped.position.y = -.43; g.add(ped);
+  cam.position.set(0, 4.2, 6.5); ctl.target.set(0, 0, 0); };
+ im.src = LAYOUT[t];
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-l3]'); if (b) { e.stopPropagation(); openL3(b.dataset.l3); } }, true);
+$('l3x').onclick = () => $('l3d').classList.remove('show');
 // ===== cập nhật chung =====
 function refresh() {
  drawPlan(); drawGrid(); V3 && V3.paint();
