@@ -157,9 +157,15 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 .cact a,.cact button{flex:1;border:0;border-radius:12px;min-height:46px;display:grid;place-items:center;font-weight:800;text-decoration:none;font-size:14px}
 .cact a{background:var(--mr);color:#fff}.cact button{background:light-dark(#eceef0,#2c2f33)}
 .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;z-index:2}
-#zoom{position:fixed;inset:0;z-index:40;background:rgba(12,12,15,.94);display:none;overflow:auto}
-#zoom.show{display:block}#zoom img{display:block;width:min(1800px,180vw);max-width:none;margin:0 auto}
-#zoom button{position:fixed;top:12px;right:12px;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--mr);color:#fff;font-weight:800}
+#zoom{position:fixed;inset:0;z-index:40;background:rgba(12,12,15,.95);display:none;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+#zoom.show{display:block}html.zon,html.zon body{overflow:hidden}
+#zoom .zst{position:absolute;inset:0;display:grid;place-items:center}
+#zoom img{max-width:100%;max-height:100%;width:auto;height:auto;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform}
+#zoom .zx{position:absolute;top:12px;right:12px;border:0;border-radius:12px;min-height:46px;padding:0 18px;background:var(--mr);color:#fff;font-weight:800;z-index:2;touch-action:manipulation}
+#zoom .zz{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
+#zoom .zz button{width:52px;height:52px;border:0;border-radius:14px;background:rgba(255,255,255,.94);color:#222;font-size:26px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.35);touch-action:manipulation}
+#zoom .zz button.q{background:var(--mr);color:#fff}
+#zoom .zh{position:absolute;left:14px;bottom:12px;color:#fff;opacity:.75;font-size:12.5px;z-index:2}
 @media(max-width:1000px){
  .wrap{grid-template-columns:1fr;padding:10px;gap:10px}.map{position:static}
  .info{grid-template-columns:1fr;padding:0 10px 90px}
@@ -382,7 +388,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
  </div>
 </div>
 <div id="l3d"><div class="l3h" id="l3n"></div><button class="l3x" id="l3x" type="button" aria-label="Đóng, quay lại trang">✕ Đóng</button><div class="l3z"><button type="button" id="l3zi" aria-label="Phóng to">+</button><button type="button" id="l3zo" aria-label="Thu nhỏ">−</button><button type="button" id="l3zr" aria-label="Về mặc định">⟲</button><button type="button" id="l3q" class="q" aria-label="Thoát xem 3D">✕</button></div><div class="l3t"><button data-a="0">Nhìn nghiêng</button><button data-a="1">Từ trên xuống</button><button data-a="2" class="on">Tự xoay</button></div></div>
-<div id="zoom"><button id="zoomX" type="button">Đóng</button><img id="zoomImg" alt="Ảnh phóng to"></div>
+<div id="zoom" role="dialog" aria-label="Xem ảnh lớn"><div class="zst"><img id="zoomImg" alt="Ảnh phóng to" draggable="false"></div><button id="zoomX" class="zx" type="button">✕ Đóng</button><div class="zz"><button type="button" id="zzi" aria-label="Phóng to">+</button><button type="button" id="zzo" aria-label="Thu nhỏ">−</button><button type="button" id="zzr" aria-label="Về vừa màn hình">⟲</button><button type="button" id="zzq" class="q" aria-label="Thoát">✕</button></div><div class="zh">Kéo để di chuyển · chụm 2 ngón hoặc chạm đúp để phóng to</div></div>
 
 <script type="module">
 const $ = id => document.getElementById(id);
@@ -520,11 +526,31 @@ const closeCard = () => { $('card').classList.remove('show'); V3 && V3.mark(null
 $('cardX').onclick = $('cClose').onclick = closeCard;
 $('card').onclick = e => { if (e.target.id === 'card') closeCard(); };
 $('cPl').onclick = e => { const p = e.target.closest('polygon[data-ma]'); if (p) openCard(p.dataset.ma); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeL3(); closeCard(); $('zoom').classList.remove('show'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeL3(); closeCard(); ZV.close(); } });
 
 // ===== phóng ảnh =====
-document.addEventListener('click', e => { const i = e.target.closest('img[data-z]'); if (!i) return; $('zoomImg').src = i.dataset.z; $('zoom').classList.add('show'); });
-$('zoomX').onclick = () => $('zoom').classList.remove('show');
+// ===== xem ảnh lớn: phóng to/thu nhỏ/kéo, phím tắt =====
+const ZV = (() => { const z = $('zoom'), im = $('zoomImg'); let k = 1, x = 0, y = 0; const P = new Map(); let d0 = 0, last = null, tapT = 0;
+ const ap = () => { k = Math.min(8, Math.max(1, k)); if (k === 1) { x = y = 0; } else { const W = im.offsetWidth * k, H = im.offsetHeight * k, vw = z.clientWidth, vh = z.clientHeight, ox = im.offsetLeft, oy = im.offsetTop; x = W <= vw ? (vw - W) / 2 - ox : Math.min(-ox, Math.max(vw - W - ox, x)); y = H <= vh ? (vh - H) / 2 - oy : Math.min(-oy, Math.max(vh - H - oy, y)); } im.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
+ const at = (f, px, py) => { const r = im.getBoundingClientRect(), nk = Math.min(8, Math.max(1, k * f)), lx = px - r.left + x, ly = py - r.top + y; x = x + (px - r.left) - (px - r.left) * nk / k; y = y + (py - r.top) - (py - r.top) * nk / k; k = nk; ap(); };
+ const ctr = () => { const r = z.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+ const open = src => { k = 1; x = y = 0; im.style.transform = ''; im.src = src; z.classList.add('show'); document.documentElement.classList.add('zon'); };
+ const close = () => { z.classList.remove('show'); document.documentElement.classList.remove('zon'); };
+ z.addEventListener('wheel', e => { e.preventDefault(); at(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
+ z.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; P.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; if (P.size === 2) { const [a, b] = [...P.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  if (P.size === 1) { const t = Date.now(); if (t - tapT < 300) { k > 1.05 ? (k = 1, ap()) : at(2.5, e.clientX, e.clientY); tapT = 0; } else tapT = t; } });
+ z.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]);
+  if (P.size >= 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d0) at(d / d0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); d0 = d; return; }
+  if (k > 1) { x += e.clientX - last[0]; y += e.clientY - last[1]; ap(); } last = [e.clientX, e.clientY]; });
+ const up = e => { P.delete(e.pointerId); if (P.size < 2) d0 = 0; if (P.size === 1) last = [...P.values()][0]; };
+ z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
+ z.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+ $('zzi').onclick = () => at(1.5, ...ctr()); $('zzo').onclick = () => at(1 / 1.5, ...ctr()); $('zzr').onclick = () => { k = 1; ap(); }; $('zzq').onclick = close; $('zoomX').onclick = close;
+ z.addEventListener('click', e => { if (e.target === z || e.target.classList.contains('zst')) { if (k === 1) close(); } });
+ addEventListener('resize', () => z.classList.contains('show') && ap());
+ return { open, close }; })();
+['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => { if ($('zoom').classList.contains('show')) e.preventDefault(); }, { passive: false }));
+document.addEventListener('click', e => { const i = e.target.closest('img[data-z]'); if (!i || e.target.closest('#zoom')) return; ZV.open(i.dataset.z); });
 
 $('fs').onclick = () => { const g = $('g3'); document.fullscreenElement ? document.exitFullscreen() : (g.requestFullscreen || g.webkitRequestFullscreen).call(g); };
 document.querySelectorAll('.vd').forEach(b => b.onclick = () => { $('vfr').src = b.dataset.gd ? 'https://drive.google.com/file/d/' + b.dataset.gd + '/preview' : 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0'; $('vplay').hidden = false; document.querySelectorAll('.vd').forEach(x => x.classList.toggle('on', x === b)); $('vplay').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
