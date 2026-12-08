@@ -157,6 +157,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 .cact a,.cact button{flex:1;border:0;border-radius:12px;min-height:46px;display:grid;place-items:center;font-weight:800;text-decoration:none;font-size:14px}
 .cact a{background:var(--mr);color:#fff}.cact button{background:light-dark(#eceef0,#2c2f33)}
 .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;z-index:2}
+#g3 .zb3{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:6}#g3 .zb3 button{width:46px;height:46px;border:0;border-radius:13px;background:rgba(255,255,255,.95);color:#222;font-size:23px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.25);touch-action:manipulation}#g3 .zb3 .q{display:none;background:var(--mr);color:#fff}#g3:fullscreen .zb3 .q,#g3:-webkit-full-screen .zb3 .q,#g3.fsx .zb3 .q{display:block}
 #zoom{position:fixed;inset:0;z-index:40;background:rgba(12,12,15,.95);display:none;overflow:hidden;touch-action:none;overscroll-behavior:contain}
 #zoom.show{display:block}html.zon,html.zon body{overflow:hidden}
 #zoom .zst{position:absolute;inset:0;display:grid;place-items:center}
@@ -974,6 +975,12 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  let down = null; renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; ctl.enableZoom = true; });
  renderer.domElement.addEventListener('pointerleave', () => { ctl.enableZoom = !!document.fullscreenElement; });
  document.addEventListener('fullscreenchange', () => { ctl.enableZoom = !!document.fullscreenElement; });
+ { const zb = document.createElement('div'); zb.className = 'zb3'; zb.innerHTML = '<button type="button" data-z="i" aria-label="Phóng to">+</button><button type="button" data-z="o" aria-label="Thu nhỏ">−</button><button type="button" data-z="r" aria-label="Về góc nhìn ban đầu">⟲</button><button type="button" data-z="q" class="q" aria-label="Thoát toàn màn hình">✕</button>'; box.append(zb);
+   const dolly = k => { const o = ctl.target, v = cam.position.clone().sub(o), d = THREE.MathUtils.clamp(v.length() * k, ctl.minDistance, ctl.maxDistance); cam.position.copy(o).add(v.setLength(d)); ctl.update(); };
+   zb.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); ctl.autoRotate = false; const v = $('c3').querySelector('[data-v360]'); v && v.classList.remove('on');
+    if (b.dataset.z === 'i') dolly(.75); else if (b.dataset.z === 'o') dolly(1.33); else if (b.dataset.z === 'r') flyTo(...VIEWS.tong); else { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); box.classList.remove('fsx'); } };
+   ['gesturestart', 'gesturechange'].forEach(ev => box.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+   box.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false }); }
  renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (!o) return; o.userData.tower ? openTower(o.userData.tower) : openCard(o.userData.id); });
  const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 58 : 36; cam.updateProjectionMatrix(); };
  new ResizeObserver(resize).observe(box); resize();
