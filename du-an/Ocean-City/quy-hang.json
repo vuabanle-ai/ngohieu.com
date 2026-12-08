@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:31 08/12/2026",
+"updated": "14:31 08/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1074,7 +1074,7 @@
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
 "dtxd": "355.9",
-"tcbg": "c",
+"tcbg": "Thô không thang",
 "huong": "Tây Nam",
 "bg": {
 "tts": 20617000000,
@@ -1841,17 +1841,19 @@
 },
 "KĐ8-146": {
 "src": [
+"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "84.0",
 "dtxd": "316.6",
-"tcbg": "Hoàn thiện T2,3,4  ( KPTM)",
-"gia": 18420387710,
+"tcbg": "Hoàn thiện 2-3-4",
+"huong": "Tây Nam",
 "bg": {
-"tts": 15086000000,
-"vay": 15864000000
-}
+"tts": 14176000000,
+"vay": 15326000000
+},
+"quy": "Độc quyền Tân Thời Đại"
 },
 "KĐ8-148": {
 "src": [
@@ -1899,15 +1901,16 @@
 },
 "KĐ8-158": {
 "src": [
+"Tân Thời Đại",
 "VHS",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "84.0",
-"dtxd": "316.60",
-"tcbg": "Hoàn thiện",
-"huong": "Đông Bắc",
-"gia": 18645790247,
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện 2-3-4",
+"huong": "Tây Nam",
+"quy": "Độc quyền Tân Thời Đại",
 "offers": [
 {
 "src": "Đất Việt",
@@ -12296,6 +12299,18 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"KĐ8-139": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện 2-3-4",
+"huong": "Tây Nam",
+"quy": "Độc quyền Tân Thời Đại",
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "KĐ8-145": {
 "src": [
 "Bighomes",
@@ -16559,15 +16574,6 @@
 "gia": 19136666462,
 "since": "04/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"KĐ8-139": {
-"since": "07/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "316.6",
-"tcbg": "Hoàn Thiện",
-"gia": 18539767443
 },
 "KĐ8-155": {
 "since": "26/11/2026",
