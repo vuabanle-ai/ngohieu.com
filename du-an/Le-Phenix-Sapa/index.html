@@ -325,7 +325,7 @@ document.getElementById('hp').onclick=()=>go(i-1);document.getElementById('hx').
 T.forEach(b=>b.onclick=()=>go(+b.dataset.i));
 let x0=null;H.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});H.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
 F.forEach(f=>f.querySelector('img').onclick=()=>{const z=document.getElementById('zoom');if(!z)return;z.querySelector('img').src=f.querySelector('img').src;z.classList.add('show')});
-H.addEventListener('mouseenter',()=>clearTimeout(tm));H.addEventListener('mouseleave',play);play()})();
+play()})();
 </script>
 </body>
 </html>
