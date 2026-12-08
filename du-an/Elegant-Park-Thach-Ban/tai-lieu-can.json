@@ -1,5 +1,5 @@
 {
-"updated": "20:42 07/12/2026",
+"updated": "11:28 08/12/2026",
 "mau": {
 "LK1-01": "LK9",
 "LK1-02": "SH2",
@@ -1485,20 +1485,6 @@
 ],
 "ban": false
 },
-"LK1-02": {
-"cc": "can/LK1-02/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK1-02/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK1-02/ptg-1.jpg"
-]
-],
-"ban": false
-},
 "LK3-09": {
 "cc": "can/LK3-09/chi-can.jpg",
 "ptg": [
@@ -1514,7 +1500,7 @@
 "ban": false
 },
 "LK2-06": {
-"cc": null,
+"cc": "can/LK2-06/chi-can.jpg",
 "ptg": [
 [
 "Phiếu tính giá TTTĐ, TTS",
@@ -1536,20 +1522,6 @@
 "cc": "can/LK1-17/chi-can.jpg",
 "ptg": [],
 "ban": true
-},
-"LK1-03": {
-"cc": "can/LK1-03/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK1-03/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK1-03/ptg-1.jpg"
-]
-],
-"ban": false
 },
 "LK2-12": {
 "cc": "can/LK2-12/chi-can.jpg",
