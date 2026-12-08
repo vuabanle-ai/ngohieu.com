@@ -145,7 +145,7 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
  </div>
  <div class="sb">
   <div>
-   <div class="vp" id="map" aria-label="Sa bàn Le Phénix Sapa trên ảnh vệ tinh"><div class="vt-pn" id="vtp"><label><input type="checkbox" id="oPk" checked> Phân khu dự án</label><label><input type="checkbox" id="oMb"> Mặt bằng La Porte</label><label><input type="checkbox" id="oLot" checked> Các căn La Porte</label><span>Độ đậm lớp phủ</span><input type="range" id="oOp" min="0" max="100" value="60" aria-label="Độ đậm lớp phủ"></div></div>
+   <div class="vp" id="map" aria-label="Sa bàn Le Phénix Sapa trên ảnh vệ tinh"><div class="vt-pn" id="vtp"><label><input type="checkbox" id="oPk" checked> Phân khu dự án</label><label><input type="checkbox" id="oMb"> Mặt bằng La Porte</label><label><input type="checkbox" id="oLot" checked> Bấm chọn căn La Porte</label><span>Độ đậm lớp phủ</span><input type="range" id="oOp" min="0" max="100" value="90" aria-label="Độ đậm lớp phủ"></div></div>
    <div class="vp" id="vp" hidden><div class="stage" id="st"><img src="mat-bang-la-porte.jpg" alt="Mặt bằng phân khu La Porte – Le Phénix Sapa" draggable="false"><svg id="sv" viewBox="0 0 2500 1396" aria-label="Các căn phân khu La Porte"></svg></div>
     <div class="zb"><button type="button" id="zi" aria-label="Phóng to">+</button><button type="button" id="zo" aria-label="Thu nhỏ">−</button><button type="button" id="zr" aria-label="Về toàn cảnh" style="font-size:14px">⤢</button></div></div>
    <p class="vt-note" id="vtn">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics. Ranh giới và vị trí căn đặt theo bản đồ vị trí &amp; mặt bằng CĐT, mang tính minh hoạ – sai lệch có thể vài chục mét.</p>
@@ -284,8 +284,8 @@ function init(){
   {const bb=bd.getBounds();L.marker([bb.getNorth(),bb.getCenter().lng],{opacity:0,interactive:false}).addTo(map).bindTooltip('LE PHÉNIX SAPA · 29,39 ha',{permanent:true,direction:'top',className:'bd-lb'})}
   (d.zn||[]).forEach(([n,a,b])=>L.marker([a,b],{opacity:0,interactive:false}).addTo(map).bindTooltip(n,{permanent:true,direction:'center',className:'bd-lb zn-lb'}));
   lotG=L.layerGroup().addTo(map);
-  d.lots.forEach(([c,t,p])=>{const g=L.polygon(p,{color:'#fff',weight:1,fillColor:COL[t],fillOpacity:.75});
-   g.on('click',()=>pick(c));g.bindTooltip(c.split('-')[1],{permanent:true,direction:'center',className:'lot-lb'});g.addTo(lotG);LOT[c]=g});
+  d.lots.forEach(([c,t,p])=>{const g=L.polygon(p,{color:'#fff',weight:0,opacity:0,fillColor:'#fff',fillOpacity:0});
+   g.on('click',()=>pick(c));g.on('mouseover',()=>{if(g!==selPoly)g.setStyle({opacity:.95,weight:2})});g.on('mouseout',()=>{if(g!==selPoly)g.setStyle(base(t))});g.bindTooltip(c,{direction:'top'});g._c=c;g.addTo(lotG);LOT[c]=g});
   map.fitBounds(bd.getBounds(),{padding:[20,20]});lbls();
   if(cur)hl(cur,true);
  });
@@ -296,9 +296,10 @@ function init(){
  $('oOp').oninput=e=>{const o=e.target.value/100;pk&&pk.setOpacity(o);mbo&&mbo.setOpacity(o)};
 }
 function hl(c,center){if(!map||!LOT[c])return;
- if(selPoly)selPoly.setStyle({color:'#fff',weight:1});selPoly=LOT[c];selPoly.setStyle({color:'#ffd34d',weight:4});selPoly.bringToFront();
+ const old=selPoly;selPoly=LOT[c];if(old)old.setStyle(base(U.find(x=>x[0]===old._c)[1]));selPoly.setStyle({color:'#ffd34d',opacity:1,weight:3});selPoly.bringToFront();
  if(center)map.flyTo(selPoly.getBounds().getCenter(),19,{duration:.6})}
-function filtMap(t){Object.entries(LOT).forEach(([c,g])=>{const u=U.find(x=>x[0]===c);g.setStyle({fillOpacity:!t||u[1]===t?.75:.12})})}
+let FT='';const base=t=>FT&&t===FT?{color:COL[t],opacity:1,weight:2}:{color:'#fff',opacity:0,weight:0};
+function filtMap(t){FT=t;Object.entries(LOT).forEach(([c,g])=>{if(g!==selPoly)g.setStyle(base(U.find(x=>x[0]===c)[1]))})}
 const _pick=pick;pick=function(c,center){_pick(c,center&&!mapEl.hidden);hl(c,center)};
 const _filt=filt;filt=function(t){_filt(t);filtMap(t)};
 function view(v){const sat=v==='sat';mapEl.hidden=!sat;$('vp').hidden=sat;$('vtn').hidden=!sat;
