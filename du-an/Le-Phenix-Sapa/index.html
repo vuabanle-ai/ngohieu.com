@@ -319,7 +319,7 @@ view('sat');
 </script>
 <script>
 (function(){const H=document.getElementById('hero'),F=[...H.querySelectorAll('.hs')],T=[...document.querySelectorAll('#ht button')];let i=0,tm;
-function go(n){F[i].classList.remove('on');T[i].classList.remove('on');i=(n+F.length)%F.length;F[i].classList.add('on');T[i].classList.add('on');document.getElementById('hc').textContent=(i+1)+' / '+F.length;T[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});play()}
+function go(n){F[i].classList.remove('on');T[i].classList.remove('on');i=(n+F.length)%F.length;F[i].classList.add('on');T[i].classList.add('on');document.getElementById('hc').textContent=(i+1)+' / '+F.length;const S=T[i].parentElement,r=T[i].getBoundingClientRect(),q=S.getBoundingClientRect();if(r.left<q.left||r.right>q.right)S.scrollBy({left:r.left-q.left-(q.width-r.width)/2,behavior:'smooth'});play()}
 function play(){clearTimeout(tm);tm=setTimeout(()=>go(i+1),5000)}
 document.getElementById('hp').onclick=()=>go(i-1);document.getElementById('hx').onclick=()=>go(i+1);
 T.forEach(b=>b.onclick=()=>go(+b.dataset.i));
