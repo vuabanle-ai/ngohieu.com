@@ -72,7 +72,8 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .f3z{margin-top:auto;background:var(--mr);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;min-height:46px;display:grid;place-items:center}
 .full3d{max-width:none;padding:14px 14px 4px}.f3h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 4px 8px}.f3h h2{margin:0;font-size:20px;color:var(--mr);font-weight:800}.f3h span{font-size:13px;color:var(--mut)}
 .fs{position:absolute;right:8px;top:8px;z-index:3;border:0;border-radius:999px;min-height:36px;padding:0 14px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#g3:fullscreen{border-radius:0;height:100vh}
+#g3:fullscreen{border-radius:0;height:100vh}#g3 .fs.on{background:var(--mr);color:#fff}#g3.fsx{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;border-radius:0!important;z-index:70!important;margin:0!important}html.g3fs,html.g3fs body{overflow:hidden!important;overscroll-behavior:none}html.g3fs .top{visibility:hidden}#g3:-webkit-full-screen{border-radius:0;width:100%;height:100%}
+
 #g3{position:relative;width:100%;height:min(62vh,640px);min-height:440px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.1);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#f3efe8 0%,#ddd6cb 70%,#cfc7ba 100%);touch-action:none}
 .lt3,.vw3{position:absolute;left:8px;z-index:2;display:flex;gap:5px;flex-wrap:wrap;align-items:center;max-width:calc(100% - 16px)}.lt3{bottom:84px}.vw3{top:52px}.lt3 span{background:rgba(31,74,60,.9);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}.lt3 button,.vw3 button{border:0;border-radius:999px;min-height:32px;padding:0 11px;font-weight:700;font-size:12px;background:rgba(255,255,255,.92);color:#24262a;display:flex;gap:5px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}.lt3 button i{width:11px;height:11px;border-radius:3px}.lt3 button.on,.vw3 button.on{background:#e31b23;color:#fff}.vw3[hidden]{display:none}.satc{position:absolute;right:10px;bottom:94px;z-index:2;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px}.satc[hidden]{display:none}
 .lg3[hidden]{display:none!important}.lg3{position:absolute;left:8px;bottom:84px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);color:#24262a;border-radius:10px;padding:4px 8px;font-size:11.5px;font-weight:600}.lg3 span{display:flex;gap:4px;align-items:center}.lg3 i{width:11px;height:11px;border-radius:3px}
@@ -86,7 +87,7 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--mr)
 .lays{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lay{position:relative;margin:0;background:light-dark(#fafaf8,#232528);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.lay img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;background:#56605f}.lay figcaption{padding:8px 12px;display:flex;flex-direction:column;font-size:13px}.lay figcaption b{font-size:15px;color:var(--mr)}.lay figcaption span{color:var(--mut)}
 @media(max-width:1000px){.lays{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lays{grid-template-columns:1fr}}
 .mdh{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media(max-width:1000px){
- .full3d{padding:8px 8px 0} .f3w{grid-template-columns:1fr} .f3i{max-height:none} #g3{height:62vh;min-height:400px} .f3h span{display:none} #g3 .c3{max-width:calc(100% - 64px)} #g3 .fs{font-size:0;padding:0;width:40px} #g3 .fs::before{content:"⛶";font-size:18px} #g3 .h3{display:none}.mdh{grid-template-columns:1fr}}
+ .full3d{padding:8px 8px 0} .f3w{grid-template-columns:1fr} .f3i{max-height:none} #g3{height:62vh;min-height:400px} .f3h span{display:none} #g3 .c3{max-width:calc(100% - 64px)} #g3 .fs{font-size:0;padding:0;width:40px} #g3 .fs::before{content:"⛶";font-size:18px}#g3 .fs.on::before{content:"✕"} #g3 .h3{display:none}.mdh{grid-template-columns:1fr}}
 .sbg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(170px,17vw,250px);gap:10px;grid-auto-flow:dense}
 .sbg figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#1b1d20}
 .sbg .hero{grid-column:span 2;grid-row:span 2}
@@ -537,7 +538,15 @@ $('zoomX').onclick = close;
 ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => { if ($('zoom').classList.contains('show')) e.preventDefault(); }, { passive: false }));
 document.addEventListener('click', e => { const i = e.target.closest('img[data-z]'); if (!i || e.target.closest('#zoom')) return; ZV.open(i.dataset.z); });
 
-$('fs').onclick = () => { const g = $('g3'); document.fullscreenElement ? document.exitFullscreen() : (g.requestFullscreen || g.webkitRequestFullscreen).call(g); };
+// Toàn màn hình: dùng Fullscreen API nếu có, nếu không (iPhone, Zalo, Facebook) thì phủ kín màn hình bằng CSS; xoay máy thì sa bàn tự xoay theo
+window.G3FS = (() => { const g = $('g3'), d = document, isFs = () => !!(d.fullscreenElement || d.webkitFullscreenElement) || g.classList.contains('fsx');
+ const sync = () => { const on = isFs(); $('fs').classList.toggle('on', on); $('fs').setAttribute('aria-label', on ? 'Thoát toàn màn hình' : 'Toàn màn hình'); $('fs').textContent = on ? '✕ Thoát toàn màn hình' : '⛶ Toàn màn hình'; document.documentElement.classList.toggle('g3fs', g.classList.contains('fsx')); };
+ const enter = async () => { const req = g.requestFullscreen || g.webkitRequestFullscreen; if (req && (d.fullscreenEnabled || d.webkitFullscreenEnabled)) { try { await req.call(g); try { await screen.orientation.unlock?.(); } catch (e) {} sync(); return; } catch (e) {} } g.classList.add('fsx'); scrollTo(0, 0); sync(); dispatchEvent(new Event('resize')); };
+ const exit = () => { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); g.classList.remove('fsx'); sync(); setTimeout(() => g.scrollIntoView({ block: 'center' }), 50); dispatchEvent(new Event('resize')); };
+ d.addEventListener('fullscreenchange', sync); d.addEventListener('webkitfullscreenchange', sync);
+ addEventListener('keydown', e => { if (e.key === 'Escape' && g.classList.contains('fsx')) exit(); });
+ $('fs').onclick = () => isFs() ? exit() : enter();
+ return { enter, exit, isFs }; })();
 document.querySelectorAll('.vd').forEach(b => b.onclick = () => { $('vfr').src = b.dataset.gd ? 'https://drive.google.com/file/d/' + b.dataset.gd + '/preview' : 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0'; $('vplay').hidden = false; document.querySelectorAll('.vd').forEach(x => x.classList.toggle('on', x === b)); $('vplay').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 $('mbtabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('mbimg').src = $('mbimg').dataset.z = b.dataset.src; $('mbtabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
 
@@ -957,12 +966,12 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  });
  renderer.domElement.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; if (HOV) { HOV = null; paint(); } });
  let down = null; renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; ctl.enableZoom = true; });
- renderer.domElement.addEventListener('pointerleave', () => { ctl.enableZoom = !!document.fullscreenElement; });
- document.addEventListener('fullscreenchange', () => { ctl.enableZoom = !!document.fullscreenElement; });
+ renderer.domElement.addEventListener('pointerleave', () => fsZoom());
+ const fsZoom = () => { ctl.enableZoom = !!(document.fullscreenElement || document.webkitFullscreenElement) || box.classList.contains('fsx'); }; document.addEventListener('fullscreenchange', fsZoom); document.addEventListener('webkitfullscreenchange', fsZoom); new MutationObserver(fsZoom).observe(box, { attributes: true, attributeFilter: ['class'] });
  { const zb = document.createElement('div'); zb.className = 'zb3'; zb.innerHTML = '<button type="button" data-z="i" aria-label="Phóng to">+</button><button type="button" data-z="o" aria-label="Thu nhỏ">−</button><button type="button" data-z="r" aria-label="Về góc nhìn ban đầu">⟲</button><button type="button" data-z="q" class="q" aria-label="Thoát toàn màn hình">✕</button>'; box.append(zb);
    const dolly = k => { const o = ctl.target, v = cam.position.clone().sub(o), d = THREE.MathUtils.clamp(v.length() * k, ctl.minDistance, ctl.maxDistance); cam.position.copy(o).add(v.setLength(d)); ctl.update(); };
    zb.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); ctl.autoRotate = false; const v = $('c3').querySelector('[data-v360]'); v && v.classList.remove('on');
-    if (b.dataset.z === 'i') dolly(.75); else if (b.dataset.z === 'o') dolly(1.33); else if (b.dataset.z === 'r') flyTo(...VIEWS.tong); else { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); box.classList.remove('fsx'); } };
+    if (b.dataset.z === 'i') dolly(.75); else if (b.dataset.z === 'o') dolly(1.33); else if (b.dataset.z === 'r') flyTo(...VIEWS.tong); else window.G3FS.exit(); };
    ['gesturestart', 'gesturechange'].forEach(ev => box.addEventListener(ev, e => e.preventDefault(), { passive: false }));
    box.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false }); }
  renderer.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (!o) return; o.userData.tower ? openTower(o.userData.tower) : openCard(o.userData.id); });
