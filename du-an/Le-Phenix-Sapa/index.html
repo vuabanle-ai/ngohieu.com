@@ -320,8 +320,11 @@ view('sat');
 </script>
 <script>
 (function(){const H=document.getElementById('hero'),F=[...H.querySelectorAll('.hs')],T=[...document.querySelectorAll('#ht button')];let i=0,tm;
-function go(n){F[i].classList.remove('on');T[i].classList.remove('on');i=(n+F.length)%F.length;F[i].classList.add('on');T[i].classList.add('on');document.getElementById('hc').textContent=(i+1)+' / '+F.length;const S=T[i].parentElement,r=T[i].getBoundingClientRect(),q=S.getBoundingClientRect();if(r.left<q.left||r.right>q.right)S.scrollBy({left:r.left-q.left-(q.width-r.width)/2,behavior:'smooth'});play()}
-function play(){clearTimeout(tm);tm=setTimeout(()=>go(i+1),5000)}
+function go(n){F[i].classList.remove('on');T[i].classList.remove('on');i=(n+F.length)%F.length;F[i].classList.add('on');T[i].classList.add('on');document.getElementById('hc').textContent=(i+1)+' / '+F.length;if(vis&&!touching){const S=T[i].parentElement,r=T[i].getBoundingClientRect(),q=S.getBoundingClientRect();if(r.left<q.left||r.right>q.right)S.scrollLeft+=r.left-q.left-(q.width-r.width)/2}play()}
+let vis=true,touching=false;
+function play(){clearTimeout(tm);if(vis)tm=setTimeout(()=>go(i+1),5000)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?play():clearTimeout(tm)}).observe(H);
+addEventListener('touchstart',()=>touching=true,{passive:true});addEventListener('touchend',()=>setTimeout(()=>touching=false,800),{passive:true});
 document.getElementById('hp').onclick=()=>go(i-1);document.getElementById('hx').onclick=()=>go(i+1);
 T.forEach(b=>b.onclick=()=>go(+b.dataset.i));
 let x0=null;H.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});H.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
