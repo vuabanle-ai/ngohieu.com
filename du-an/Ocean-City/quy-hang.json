@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:46 09/12/2026",
+"updated": "17:11 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -5452,6 +5452,7 @@
 },
 "VTĐ-04": {
 "src": [
+"VSL",
 "Đất Việt"
 ],
 "loai": "Liền kề",
@@ -5481,6 +5482,7 @@
 "VTĐ-06": {
 "src": [
 "MICC",
+"VSL",
 "Đất Việt"
 ],
 "loai": "Liền kề",
@@ -5694,8 +5696,10 @@
 },
 "VTĐ-27": {
 "src": [
+"VSL",
 "Đất Việt"
 ],
+"loai": "VBCN",
 "dt": "75.0",
 "dtxd": "280.1",
 "tcbg": "Thô",
@@ -11745,6 +11749,7 @@
 "KĐ6-101": {
 "src": [
 "MD Land",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL - Shop",
