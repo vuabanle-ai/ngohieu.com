@@ -1,5 +1,5 @@
 {
- "updated": "11:11 09/12/2026",
+ "updated": "11:31 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -519,12 +519,8 @@
   "TV-21": [
    "DML",
    "DMLQC",
-   "DVQC",
    "EC",
-   "MD",
-   "MH",
    "MVQC",
-   "NSL",
    "NSLQC",
    "RM",
    "SSM"
@@ -1279,6 +1275,18 @@
     "DVQC",
     "MD",
     "MVQC",
+    "NSL"
+   ]
+  },
+  "TV-21": {
+   "dq": [
+    "DML",
+    "RM",
+    "SSM"
+   ],
+   "boi_do": [
+    "DVQC",
+    "MD",
     "NSL"
    ]
   },
