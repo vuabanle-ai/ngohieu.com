@@ -1633,6 +1633,7 @@ AS30-16,Đã bán,AS30-16,,Vịnh Ngọc,,LK,,,,đại lý bôi đỏ / ghi đã
 AS30-18,Đã bán,AS30-18,,Vịnh Ngọc,,LK,,,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 AS35-17,Đã bán,LK,,153.8,,,,24209347153,,không còn trên bảng hàng đại lý,02/12/2026
 AS37-05,Đã bán,LK,,75.0,,,,13080610140,,không còn trên bảng hàng đại lý,02/12/2026
+AS38-02,Đã bán,BTSL,,249.3,,,,34686363031,,không còn trên bảng hàng đại lý,09/12/2026
 AS4-15,Đã bán,LK,,206.3,,,,35612676510,,không còn trên bảng hàng đại lý,02/12/2026
 AS4-153,Đã bán,LK,,252.0,,,,44694490763,,không còn trên bảng hàng đại lý,02/12/2026
 AS4-187,Đã bán,LK clarke,,125.2,,,,24024819270,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1667,6 +1668,7 @@ TL-151,Đã bán,LK,,100.1,,,,18623046792,,không còn trên bảng hàng đại
 TL-153,Đã bán,LK,,100.0,,,,18607362388,,không còn trên bảng hàng đại lý,02/12/2026
 TL-155,Đã bán,LK,,100.0,,,,18674577707,,không còn trên bảng hàng đại lý,02/12/2026
 TL-157,Đã bán,LK,,100.0,,,,18674577707,,không còn trên bảng hàng đại lý,02/12/2026
+TL-161,Đã bán,LK,,100.0,,,,17295927774,,không còn trên bảng hàng đại lý,09/12/2026
 TL-163,Đã bán,LK,,100.1,,,,18623046792,,không còn trên bảng hàng đại lý,02/12/2026
 TL-167,Đã bán,LK,,150.2,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-169,Đã bán,LK,,100.1,,,,18678739651,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1693,17 +1695,18 @@ TL-285,Đã bán,LK Góc,,160.0,,,,30275371281,,không còn trên bảng hàng �
 TL-287,Đã bán,LK Góc,,139.9,,,,26358169254,,không còn trên bảng hàng đại lý,02/12/2026
 TL-295,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-301,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
-TL-309,Đã bán,LK,,100.0,,,,18056805235,,không còn trên bảng hàng đại lý,02/12/2026
+TL-309,Đã bán,LK,,100.0,,,,16787520818,,không còn trên bảng hàng đại lý,09/12/2026
 TL-311,Đã bán,LK,,100.0,,,,18056805221,,không còn trên bảng hàng đại lý,02/12/2026
 TL-331,Đã bán,LK,,100.0,,,,18586237479,,không còn trên bảng hàng đại lý,02/12/2026
 TL-333,Đã bán,LK,,150.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-335,Đã bán,LK - Xẻ Khe,,150.0,,,,24429114176,,không còn trên bảng hàng đại lý,02/12/2026
 TL-337,Đã bán,LK,,100.0,,,,18584317074,,không còn trên bảng hàng đại lý,02/12/2026
-TL-343,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
+TL-343,Đã bán,LK,,100.0,,,,17276879243,,không còn trên bảng hàng đại lý,09/12/2026
 TL-347,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-349,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-355,Đã bán,LK,,100.0,,,,18565112652,,không còn trên bảng hàng đại lý,02/12/2026
 TL-379,Đã bán,LK,,100.0,,,,19142310171,,không còn trên bảng hàng đại lý,02/12/2026
+TL-383,Đã bán,LK,,150.0,,,,23425613062,,không còn trên bảng hàng đại lý,09/12/2026
 TL-387,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-389,Đã bán,LK,,100.0,,,,19148071480,,không còn trên bảng hàng đại lý,02/12/2026
 TL-391,Đã bán,LK,,100.0,,,,18542138933,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1731,6 +1734,8 @@ TL-461,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/
 TL-463,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-473,Đã bán,LK,,100.0,,,,18503730109,,không còn trên bảng hàng đại lý,02/12/2026
 TL-475,Đã bán,LK,,100.0,,,,18500849325,,không còn trên bảng hàng đại lý,02/12/2026
+TL-477,Đã bán,LK,,100.0,,,,17024734887,,không còn trên bảng hàng đại lý,09/12/2026
+TL-479,Đã bán,LK,,100.0,,,,17027429163,,không còn trên bảng hàng đại lý,09/12/2026
 TL-481,Đã bán,LK,,100.0,,,,18493000000,,không còn trên bảng hàng đại lý,02/12/2026
 TL-483,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TL-491,Đã bán,LK,,150.0,,,,23578312900,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1759,7 +1764,7 @@ TĐ29-97,Đã bán,LK,,75.0,,,,13331850268,,không còn trên bảng hàng đạ
 TĐX10-01,Đã bán,LK,,150.0,,,,19057637398,,không còn trên bảng hàng đại lý,02/12/2026
 TĐX10-11,Đã bán,LK,,150.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TĐX10-13,Đã bán,LK,,150.0,,,,18146000000,,không còn trên bảng hàng đại lý,02/12/2026
-TĐX10-24,Đã bán,LK,,100.0,,,,14918512169,,không còn trên bảng hàng đại lý,02/12/2026
+TĐX10-24,Đã bán,LK,,100.0,,,,13767541664,,không còn trên bảng hàng đại lý,09/12/2026
 TĐX10-28,Đã bán,,,199.4,469.8,Thô,,30162189527,,đại lý bôi đỏ / ghi đã bán: Mayhomes,04/12/2026
 TĐX11-05,Đã bán,LK,,100.0,,,,15343318775,,không còn trên bảng hàng đại lý,02/12/2026
 TĐX11-07,Đã bán,LK,,100.0,,,,15234623542,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1780,6 +1785,7 @@ TĐX18-08,Đã bán,,,,,,,,,đại lý bôi đỏ / ghi đã bán: Newgen,30/11/
 TĐX2-29,Đã bán,LK,,TĐX2,,Giãn xây,,14514525369,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 TĐX21-01,Đã bán,LK,,162.7,,,,22064414078,,không còn trên bảng hàng đại lý,02/12/2026
 TĐX21-09,Đã bán,LK,,89.7,,Thô,,14605509745,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
+TĐX26-07,Đã bán,BTSL,,171.0,,,,19393242359,,không còn trên bảng hàng đại lý,09/12/2026
 TĐX26-09,Đã bán,SL,,171.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TĐX26-11,Đã bán,SL,,171.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 TĐX26-21,Đã bán,SL,,171.0,,,,20531436265,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1796,6 +1802,7 @@ VN48-101,Đã bán,SL,,283.5,,,,41800613464,,không còn trên bảng hàng đ�
 VN48-105,Đã bán,SL,,283.5,,,,32692967630,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-115,Đã bán,SL,,283.5,,,,44331575313,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-134,Đã bán,LK,,100.3,,,,15351000000,,không còn trên bảng hàng đại lý,02/12/2026
+VN48-142,Đã bán,LK,,100.1,,,,13820863759,,không còn trên bảng hàng đại lý,09/12/2026
 VN48-146,Đã bán,LK,,100.0,,,,15533055874,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-156,Đã bán,LK,,100.1,,,,15630249930,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-16,Đã bán,LK view CV,,100.0,,,,15874336765,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1805,10 +1812,11 @@ VN48-190,Đã bán,LK,,150.4,,,,19212000000,,không còn trên bảng hàng đ�
 VN48-196,Đã bán,LK,,100.1,,,,15246000000,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-20,Đã bán,LK,,158.3,,,,21236094290,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-200,Đã bán,LK,,100.0,,,,15234076539,,không còn trên bảng hàng đại lý,02/12/2026
-VN48-206,Đã bán,LK,,100.0,,,,15234076488,,không còn trên bảng hàng đại lý,02/12/2026
+VN48-206,Đã bán,LK,,100.0,,,,14184551930,,không còn trên bảng hàng đại lý,09/12/2026
 VN48-210,Đã bán,LK,,150.3,,,,19095000000,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-212,Đã bán,LK,,100.1,,,,15116591874,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-216,Đã bán,LK,,100.0,,,,15104446784,,không còn trên bảng hàng đại lý,02/12/2026
+VN48-22,Đã bán,LK,,150.1,,,,19028110056,,không còn trên bảng hàng đại lý,09/12/2026
 VN48-222,Đã bán,LK,,VN48,,Giãn xây,,13424878176,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 VN48-236,Đã bán,LK,,100.0,,,,15050674472,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-238,Đã bán,LK,,100.0,,,,14987299978,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1823,7 +1831,8 @@ VN48-276,Đã bán,LK,,100.0,,,,15091000000,,không còn trên bảng hàng đ�
 VN48-278,Đã bán,LK,,100.0,,,,15091003707,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-28,Đã bán,LK,,100.0,,,,16100948637,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-280,Đã bán,LK,,100.0,,,,15091003707,,không còn trên bảng hàng đại lý,02/12/2026
-VN48-288,Đã bán,LK,,100.0,,,,15310842452,,không còn trên bảng hàng đại lý,02/12/2026
+VN48-284,Đã bán,LK,,100.0,,,,13910295114,,không còn trên bảng hàng đại lý,09/12/2026
+VN48-288,Đã bán,LK,,100.0,,,,14111285146,,không còn trên bảng hàng đại lý,09/12/2026
 VN48-29,Đã bán,SL,,293.2,,,,29841181080,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-290,Đã bán,LK,,100.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 VN48-294,Đã bán,,,172.0,432.3,Giãn xây,,28169738726,,đại lý bôi đỏ / ghi đã bán: Mayhomes,04/12/2026
@@ -1904,11 +1913,14 @@ VN56-02,Đã bán,SL,,270.0,,,,32917458176,,không còn trên bảng hàng đạ
 VN56-08,Đã bán,SL,,270.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 VN56-09,Đã bán,SL,,279.7,,,,34514534970,,không còn trên bảng hàng đại lý,02/12/2026
 VN56-13,Đã bán,SL,,273.2,,,,,,không còn trên bảng hàng đại lý,02/12/2026
+VN56-33,Đã bán,BTSL,,241.8,,,,27426444049,,không còn trên bảng hàng đại lý,09/12/2026
 VN57-01,Đã bán,SL,,270.5,,,,32819000000,,không còn trên bảng hàng đại lý,02/12/2026
 VN57-03,Đã bán,SL,,270.0,,,,33089421887,,không còn trên bảng hàng đại lý,02/12/2026
 VN57-08,Đã bán,SL,,273.0,,,,33604268705,,không còn trên bảng hàng đại lý,02/12/2026
 VN57-09,Đã bán,SL,,270.0,,,,33281443077,,không còn trên bảng hàng đại lý,02/12/2026
 VN57-10,Đã bán,SL,,255.2,,,,31075370135,,không còn trên bảng hàng đại lý,02/12/2026
+VN57-26,Đã bán,BTSL,,234.0,,,,26625095498,,không còn trên bảng hàng đại lý,09/12/2026
+VN57-27,Đã bán,BTSL,,234.0,,,,26221921666,,không còn trên bảng hàng đại lý,09/12/2026
 VN58-04,Đã bán,SL,,269.0,,,,32590085890,,không còn trên bảng hàng đại lý,02/12/2026
 VN58-10,Đã bán,SL,,269.0,,,,32922263706,,không còn trên bảng hàng đại lý,02/12/2026
 VN58-12,Đã bán,SL vịnh,,269.0,,,,32922263706,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1923,11 +1935,13 @@ VN59-15,Đã bán,LK,,157.5,,,,22376000000,,không còn trên bảng hàng đạ
 VN59-150,Đã bán,SL,,272.5,,,,34140649288,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-16,Đã bán,LK,,157.5,,,,22064024683,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-178,Đã bán,SL,,271.5,,,,34562760975,,không còn trên bảng hàng đại lý,02/12/2026
+VN59-193,Đã bán,BTSL,,270.1,,,,29733484556,,không còn trên bảng hàng đại lý,09/12/2026
 VN59-204,Đã bán,SL,,291.0,,,,41001993182,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-208,Đã bán,SL,,291.0,,,,41504676624,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-216,Đã bán,SL,,291.0,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-218,Đã bán,SL,,291.0,,,,39453378934,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-220,Đã bán,SL,,460.7,,,,68920511755,,không còn trên bảng hàng đại lý,02/12/2026
+VN59-224,Đã bán,BTSL,,282.3,,,,33529989537,,không còn trên bảng hàng đại lý,09/12/2026
 VN59-25,Đã bán,Liền kề,,105.0,,,,17241812332,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-27,Đã bán,LK,,105.0,,,,16990110651,,không còn trên bảng hàng đại lý,02/12/2026
 VN59-29,Đã bán,LK,,157.6,,,,22301000000,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1985,7 +1999,7 @@ VN67-29,Đã bán,SL,,270.0,,,,30873414266,,không còn trên bảng hàng đạ
 VN67-30,Đã bán,SL,,270.0,,,,30873000000,,không còn trên bảng hàng đại lý,02/12/2026
 VN67-34,Đã bán,SL,,330.2,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 VN67-35,Đã bán,SL,,VN67,,Giãn xây,,34400974008,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
-VN67-44,Đã bán,ĐL,,452.9,,,,53198290734,,không còn trên bảng hàng đại lý,02/12/2026
+VN67-44,Đã bán,BTĐL,,452.9,,,,48997761360,,không còn trên bảng hàng đại lý,09/12/2026
 VN67-55,Đã bán,SL áp góc,,189.0,,,,21165452421,,không còn trên bảng hàng đại lý,02/12/2026
 VN68-13,Đã bán,ĐL,,VN68,,Giãn xây,,38298630260,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 VN68-25,Đã bán,SL,,270.0,,,,32579916509,,không còn trên bảng hàng đại lý,02/12/2026
@@ -2070,7 +2084,7 @@ VN86-39,Đã bán,SL,,294.2,,,,36281056599,,không còn trên bảng hàng đạ
 VN86-45,Đã bán,SL,,357.9,,,,41284858054,,không còn trên bảng hàng đại lý,02/12/2026
 VN89-03,Đã bán,SL,,270.0,,,,30823000000,,không còn trên bảng hàng đại lý,02/12/2026
 VN89-06,Đã bán,SL,,270.0,,,,31138670072,,không còn trên bảng hàng đại lý,02/12/2026
-VN89-13,Đã bán,SL,,460.7,,,,61938604735,,không còn trên bảng hàng đại lý,02/12/2026
+VN89-13,Đã bán,BTĐL,,460.7,,,,57574304336,,không còn trên bảng hàng đại lý,09/12/2026
 VN89-16,Đã bán,SL,,389.8,,,,44178779871,,không còn trên bảng hàng đại lý,02/12/2026
 VN90-20,Đã bán,SL,,VN90,,Giãn xây,,47083787459,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 VN90-34,Đã bán,SL,,VN90,,Giãn xây,,35176882399,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
@@ -2100,6 +2114,7 @@ VT61-22,Đã bán,ĐL,,418.3,,,,100159252964,,không còn trên bảng hàng đ�
 VT61-28,Đã bán,ĐL,,418.3,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 VT61-29,Đã bán,ĐL,,418.3,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 VT62-26,Đã bán,SL,,189.0,,,,26223647437,,không còn trên bảng hàng đại lý,02/12/2026
+VT62-28,Đã bán,BTSL,,189.0,,,,23651415494,,không còn trên bảng hàng đại lý,09/12/2026
 VT62-30,Đã bán,SL,,189.0,,,,25833400992,,không còn trên bảng hàng đại lý,02/12/2026
 VT62-62,Đã bán,SL,,189.2,,,,27091000000,,không còn trên bảng hàng đại lý,02/12/2026
 VT62-66,Đã bán,BTĐL,,381.8,,,,,,không còn trên bảng hàng đại lý,02/12/2026
