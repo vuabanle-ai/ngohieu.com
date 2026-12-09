@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-const MODE = document.documentElement.dataset.mode || '';   // 'alumi': trang riêng căn hộ Alumi (/du-an/Alumi-City/)
+const MODE = document.documentElement.dataset.mode || '';   // 'alumi': trang riêng căn hộ Alumi (/du-an/Alumi/)
 {
 // ===== Sa bàn 3D Alluvia City – phân khu Alluvia Onsen 50ha (Văn Giang, Hưng Yên): 719 căn thấp tầng theo bản vẽ đánh dấu lô của CĐT =====
 // lots-dao-ngoc.json: {meta:{w,h} (mét), lots:[[mã, loại Y|P|K, [[x,z]…] (mét, gốc góc trên-trái ảnh nền)]]}
