@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:16 09/12/2026",
+"updated": "17:21 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1682,6 +1682,18 @@
 "gia": 19136666462,
 "bg": {
 "tts": 14729000000
+}
+},
+"KĐ8-133": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "84.0",
+"dtxd": "316.6",
+"tcbg": "HT T2-3-4",
+"bg": {
+"tts": 14728616360
 }
 },
 "KĐ8-140": {
@@ -5233,6 +5245,15 @@
 "tcbg": "Thô không thang"
 }
 ]
+},
+"SH24-31": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô không thang"
 },
 "SH4-62": {
 "src": [
@@ -9534,6 +9555,15 @@
 "tcbg": "Thô"
 }
 ]
+},
+"ĐLBM-153": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô"
 },
 "ĐLBM-155": {
 "src": [
@@ -17072,12 +17102,6 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"KĐ8-133": {
-"loai": "Shophouse",
-"gia": 19136666462,
-"since": "04/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "KĐ8-155": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -20687,13 +20711,6 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "gia": 30419186586,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"ĐLBM-153": {
-"loai": "Shophouse",
-"dt": "110.0",
-"gia": 24776058150,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
