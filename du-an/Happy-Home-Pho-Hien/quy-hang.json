@@ -1,5 +1,5 @@
 {
- "updated": "08:31 09/12/2026",
+ "updated": "08:36 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -27,8 +27,7 @@
    "MICC"
   ],
   "HK-35": [
-   "MICC",
-   "RM"
+   "MICC"
   ],
   "HK-45": [
    "SSM"
@@ -40,12 +39,14 @@
    "DML",
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
   "HK-53": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -120,12 +121,14 @@
    "MD",
    "MV",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
   "TC1-37": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -141,12 +144,14 @@
    "MD",
    "MICC",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
   "TC1-49": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -156,6 +161,7 @@
   "TC1-52": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM",
    "VIC"
@@ -201,6 +207,7 @@
   "TC1-76": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM",
    "VIC"
@@ -208,6 +215,7 @@
   "TC1-78": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM",
    "THP"
@@ -219,6 +227,7 @@
   "TC1-82": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM",
    "THP"
@@ -300,6 +309,7 @@
   "TC3-53": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -357,18 +367,21 @@
   "TV-01": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
   "TV-05": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
   "TV-07": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -378,18 +391,21 @@
   "TV-13": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
   "TV-15": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
   "TV-17": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM",
    "THP"
@@ -397,6 +413,7 @@
   "TV-19": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -404,6 +421,7 @@
    "MD",
    "MH",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -423,6 +441,7 @@
   "TV-45": [
    "MD",
    "MVQC",
+   "NSL",
    "RM",
    "SSM"
   ],
@@ -938,6 +957,7 @@
   "TC1-49": {
    "dq": [
     "MD",
+    "NSL",
     "RM",
     "SSM"
    ],
