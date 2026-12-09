@@ -24,6 +24,7 @@ CFG = json.load(open(os.path.join(ROOT, 'tools', 'nguon-ocp1.json'), encoding='u
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
 VER = 1
 DEBUG = bool(os.environ.get('DEBUG_SYNC'))
+DBG = {}
 MLS = re.compile(r'^(Z34|U38A?)-(\d{1,2}[A-Z]?)-(\d{1,2}[A-Z]?)$')
 MWF = re.compile(r'^([A-Z]\d{2})\.(\d{4}[A-Z]?)$')
 PAV = re.compile(r'^(P[1-4])[-.](\d{2}[A-Z]?)[-.]?(\d{2}[A-Z]?)$')
@@ -143,6 +144,13 @@ def read_grid(ws, rows, start, toa):
         if re.fullmatch(r'\d{1,2}[A-Z]?', v): cols[i] = v.zfill(2) if v.isdigit() else (v if len(v) > 2 else '0' + v)
     meta = {i: {} for i in cols}
     out = []
+    if DEBUG:
+        leg = []
+        for r in rows[:start]:
+            for c in r:
+                if c.value not in (None, '') and fill_rgb(c): leg.append((str(c.value)[:18], '%.2f,%.2f,%.2f' % fill_rgb(c)))
+        print('    [lưới]', ws.title, toa, 'chú thích:', leg[:12], file=sys.stderr)
+        DBG.clear()
     for row in rows[start + 1:]:
         if not row: continue
         lab = str(row[0].value or '').strip()
@@ -171,7 +179,10 @@ def read_grid(ws, rows, start, toa):
             else: key, ma = f'{du_an}:{pre}-{tang}-{can}', f'{pre}-{tang}-{can}'
             q = {'du_an': du_an, 'toa': t, 'ma': ma, 'gia': g, **{a: b for a, b in meta[i].items() if b}}
             if hidden and not red(c): continue
+            if DEBUG:
+                f = fill_rgb(c); DBG[('%.2f,%.2f,%.2f' % f) if f else '-'] = DBG.get(('%.2f,%.2f,%.2f' % f) if f else '-', 0) + 1
             out.append((key, red(c), grey(c), q))
+    if DEBUG: print('    [lưới] màu ô có giá:', sorted(DBG.items(), key=lambda x: -x[1])[:8], file=sys.stderr)
     return out
 
 
@@ -220,6 +231,9 @@ def read_tab(ws):
             st = str(g('tt') or '').upper()
             marked = red(c) or bool(SOLD_TXT.search(st)) or bool(SOLD_TXT.search(txt))
             if ws.row_dimensions[c.row].hidden and not marked: break
+            if DEBUG:
+                f = fill_rgb(c); kk = ('màu ' + ('%.2f,%.2f,%.2f' % f if f else '-'), 'tt ' + st[:20])
+                DBG[kk] = DBG.get(kk, 0) + 1
             out.append((key, marked, bool(CHECK_TXT.search(txt)), q))
             break
     return out
@@ -236,11 +250,13 @@ def read_source(n, data):
         else:
             if ws.sheet_state != 'visible' or SKIP_TAB.search(t): continue
             name = n['ten'] + (':dq' if re.search(r'ĐQ|ĐỘC QUYỀN|DOC QUYEN|\bDQ\b', t, re.I) else '')
+        DBG.clear()
         try: rows = read_tab(ws)
         except Exception as e: print('  lỗi đọc tab', t, e, file=sys.stderr); continue
         if re.search(r'ĐÃ BÁN|DA BAN|SOLD', t, re.I): rows = [(c, True, k, q) for c, m, k, q in rows]
         if not rows or len(rows) > 3000: continue
         print(f'  {n["ten"]} | {t} -> {name}: {len(rows)} căn', file=sys.stderr)
+        if DEBUG and DBG: print('    [ds] màu mã căn / tình trạng:', sorted(DBG.items(), key=lambda x: -x[1])[:10], file=sys.stderr)
         res.append((name, rows))
     return res
 
