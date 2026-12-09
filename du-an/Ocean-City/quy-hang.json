@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:36 09/12/2026",
+"updated": "16:41 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -7163,7 +7163,10 @@
 "VX2-48": {
 "src": [
 "Home Plus"
-]
+],
+"loai": "SONG LẬP",
+"dt": "144.0",
+"huong": "ĐÔNG NAM"
 },
 "VX2-54": {
 "src": [
