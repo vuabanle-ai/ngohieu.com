@@ -28,7 +28,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy, ALM] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=12`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=14`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch('quy-hang-alumi.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
@@ -345,47 +345,8 @@ const towers = [];
       m.position.set(sx, H / 2, sz); scene.add(m);
       const k = new THREE.Mesh(new THREE.BoxGeometry(14, H + 4, 20), [lm(tx, .6, H / 100, .55), lm(tx, .6, H / 100, .55), ROOFC, ROOFC, lm(tx, .9, H / 100, .55), lm(tx, .9, H / 100, .55)]); k.position.set(sx, (H + 4) / 2, sz); scene.add(k) } }
   lbl('Chung cư Sunshine Marina', ...P(-60, 1012).slice(0, 1), 130, P(-60, 1012)[1]);
-  // ---------- phần dự án kéo ra bờ sông Hồng: dải công viên ven sông, đường ven sông, bến du thuyền thượng lưu ----------
-  { const BANK = [[-915, 1814], [-748, 1831], [-615, 1853], [-499, 1889], [-334, 1951], [-204, 2032], [-123, 2095], [-60, 2167], [1, 2276], [61, 2421]].map(([x, z]) => P(x, z));   // mép sông theo ảnh vệ tinh
-    const nrm = i => { const a = BANK[Math.max(0, i - 1)], b = BANK[Math.min(BANK.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); return [dz / L, -dx / L] };   // pháp tuyến hướng vào bờ
-    const off = d => BANK.map((p, i) => { const [nx, nz] = nrm(i); return [p[0] + nx * d, p[1] + nz * d] });
-    const poly = (pts, mat, y) => { const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))), g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, mat); m.position.y = y; m.renderOrder = -5; scene.add(m); return m };
-    // mặt sông xanh như mô hình, dải cỏ công viên ven sông
-    poly([...off(-2), ...off(-520).reverse()], new THREE.MeshBasicMaterial({ color: 0x2b8fd6, transparent: true, opacity: .62, depthWrite: false }), .25);
-    poly([...off(0), ...off(170).reverse()], new THREE.MeshLambertMaterial({ color: 0x86b85c, transparent: true, opacity: .9, depthWrite: false }), .2);
-    const rd = off(120).map(([x, z]) => ({ x, y: z }));
-    scene.add(new THREE.Mesh(strip(rd, 14, .45), new THREE.MeshLambertMaterial({ color: 0x55595f, side: THREE.DoubleSide })));
-    scene.add(new THREE.Mesh(strip(rd, .5, .5), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })));
-    const kerb = off(4).map(([x, z]) => ({ x, y: z })); scene.add(new THREE.Mesh(strip(kerb, 6, .55), new THREE.MeshLambertMaterial({ color: 0x8a8f96, side: THREE.DoubleSide })));   // kè đá
-    // cây ven đường
-    { const tg = new THREE.IcosahedronGeometry(1, 0), tm = new THREE.MeshLambertMaterial({ color: 0x4f8a3a, flatShading: true }), pts = [];
-      for (const d of [100, 140]) { const L = off(d); for (let i = 0; i < L.length - 1; i++) { const [a, b] = [L[i], L[i + 1]], n = Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / 16); for (let k = 0; k < n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]) } }
-      const im = new THREE.InstancedMesh(tg, tm, pts.length), dm = new THREE.Object3D();
-      pts.forEach(([x, z], i) => { const k = 3 + Math.random() * 1.5; dm.position.set(x, 3 + k * .6, z); dm.scale.set(k, k * 1.15, k); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix) }); scene.add(im) }
-    // bến du thuyền thượng lưu: nhà bến cong 3 tầng mái xanh + cầu cảng + du thuyền
-    const i0 = 4, A = BANK[i0], B = BANK[i0 + 1], dx = B[0] - A[0], dz = B[1] - A[1], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, [nx, nz] = nrm(i0);
-    const C = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], ang = Math.atan2(-uz, ux);
-    const g = new THREE.Group(); g.position.set(C[0] + nx * 40, 0, C[1] + nz * 40); g.rotation.y = ang; scene.add(g);
-    const BW = winTex('#f1f3f4', '#e9f6ff', '#c9d3db', 8, 20), GR = new THREE.MeshLambertMaterial({ color: 0x6fa64a });
-    for (const [x, w, h, dd, zz] of [[-55, 50, 13, 26, -3], [0, 60, 15, 30, 3], [55, 50, 13, 26, -3]]) {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, dd), [lm(BW, 1, 1, .5), lm(BW, 1, 1, .5), GR, GR, lm(BW, 3, 1, .5), lm(BW, 3, 1, .5)]); b.position.set(x, h / 2, zz); g.add(b) }
-    for (const [x, w, h] of [[-110, 22, 16], [108, 26, 12]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 22), [lm(BW, 1, 1, .5), lm(BW, 1, 1, .5), GR, GR, lm(BW, 1, 1, .5), lm(BW, 1, 1, .5)]); b.position.set(x, h / 2, 0); g.add(b) }
-    const plaza = new THREE.Mesh(new THREE.BoxGeometry(260, .6, 30), new THREE.MeshLambertMaterial({ color: 0xd8d2c4 })); plaza.position.set(0, .4, 30); g.add(plaza);
-    const WOOD = new THREE.MeshLambertMaterial({ color: 0x8a5a36 }), YW = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x333333 }), YG = new THREE.MeshLambertMaterial({ color: 0x9fb3c8 });
-    const yacht = (x, z, r, len) => { const y = new THREE.Group(); const h = new THREE.Mesh(new THREE.CylinderGeometry(.5, 1, len, 8, 1), YW); h.rotation.z = Math.PI / 2; h.scale.set(1, 1, .45); h.position.y = 1; y.add(h);
-      const nose = new THREE.Mesh(new THREE.ConeGeometry(1, len * .3, 8), YW); nose.rotation.z = -Math.PI / 2; nose.scale.set(1, 1, .45); nose.position.set(len * .65, 1, 0); y.add(nose);
-      const cab = new THREE.Mesh(new THREE.BoxGeometry(len * .45, 1.6, len * .16), YG); cab.position.set(-len * .05, 2.4, 0); y.add(cab);
-      const top = new THREE.Mesh(new THREE.BoxGeometry(len * .3, 1.2, len * .12), YW); top.position.set(-len * .1, 3.6, 0); y.add(top);
-      y.position.set(x, 0, z); y.rotation.y = r; g.add(y) };
-    for (let k = 0; k < 4; k++) { const px = -90 + k * 60, len = 110 + (k % 2) * 25;   // 4 cầu cảng chìa ra sông
-      const pier = new THREE.Mesh(new THREE.BoxGeometry(4, 1, len), WOOD); pier.position.set(px, .9, 45 + len / 2); g.add(pier);
-      for (let j = 1; j <= 4; j++) { const fz = 45 + j * len / 5; const fg = new THREE.Mesh(new THREE.BoxGeometry(28, .8, 2.2), WOOD); fg.position.set(px, .9, fz); g.add(fg);
-        yacht(px - 14, fz + 6, Math.PI / 2 * (Math.random() < .5 ? 1 : -1) * 0 + (Math.random() - .5) * .2, 16 + Math.random() * 6);
-        if (Math.random() < .75) yacht(px + 14, fz - 6, Math.PI + (Math.random() - .5) * .2, 14 + Math.random() * 6) } }
-    for (let k = 0; k < 6; k++) yacht(-160 + Math.random() * 320, 220 + Math.random() * 160, Math.random() * 6.28, 16 + Math.random() * 10);   // du thuyền chạy trên sông
-    const [lx, lz] = [g.position.x, g.position.z]; lbl('Bến du thuyền thượng lưu', lx, 40, lz);
-    window.__marina = [lx + (-nx) * 120, lz + (-nz) * 120];
-  }
+  // bến du thuyền thượng lưu: đã có trong ảnh nền phối cảnh toàn dự án (ra tới bờ sông Hồng)
+  window.__marina = P(-150, 2235); lbl('Bến du thuyền thượng lưu', ...P(-150, 2235).slice(0, 1), 30, P(-150, 2235)[1]);
 }
 // ---------- bảng hàng căn hộ Alumi: lưới tầng × căn + mặt bằng tầng từng tòa (HĐMB) ----------
 let MB = null, bhToa = null, bhSel = null;
