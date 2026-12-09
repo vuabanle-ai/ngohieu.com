@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:26 09/12/2026",
+"updated": "16:31 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6999,6 +6999,16 @@
 "tcbg": "Thô"
 }
 ]
+},
+"VX2-24": {
+"src": [
+"VHS"
+],
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23962996815
 },
 "VX2-26": {
 "src": [
@@ -19412,13 +19422,6 @@
 "dt": "144.0",
 "dtxd": "294.5",
 "gia": 23962996815
-},
-"VX2-24": {
-"loai": "Song lập",
-"dt": "144.0",
-"gia": 23962996815,
-"since": "09/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VX2-29": {
 "since": "26/11/2026",
