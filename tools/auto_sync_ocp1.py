@@ -22,17 +22,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'vinhomes-ocean-park', 'quy-hang.json')
 CFG = json.load(open(os.path.join(ROOT, 'tools', 'nguon-ocp1.json'), encoding='utf-8'))
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
-VER = 1
+VER = 2
 DEBUG = bool(os.environ.get('DEBUG_SYNC'))
 DBG = {}
 MLS = re.compile(r'^(Z34|U38A?)-(\d{1,2}[A-Z]?)-(\d{1,2}[A-Z]?)$')
 MWF = re.compile(r'^([A-Z]\d{2})\.(\d{4}[A-Z]?)$')
 PAV = re.compile(r'^(P[1-4])[-.](\d{2}[A-Z]?)[-.]?(\d{2}[A-Z]?)$')
 TOA_MWF = re.compile(r'^([MH][1-3])$')
+MWF_TOA = {'T30': 'M2', 'L26': 'M3', 'L27': 'H3', 'U38': 'H2'}   # mã mẫu tòa trong mã căn MWF (T30.0302 = M2)
 MLS_TOA = {'Z34': 'L1', 'U38': 'L2', 'U38A': 'L3'}
 SOLD_TXT = re.compile(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b|ĐÃ\s*LOCK')
+ST_SOLD = re.compile(r'^(ĐB|DB)$|ĐÃ|HĐMB|XNĐK|TTDC|VBTT|LOCK|KHÓA|KHOÁ|HẾT')
 CHECK_TXT = re.compile(r'CHECK\s*(ADMIN|AD\b)|ĐANG\s*LOCK|GIỮ\s*CHỖ')
-SKIP_TAB = re.compile(r'CSBH|CHÍNH SÁCH|PTG|TIẾN ĐỘ|TÍNH GIÁ|NHÁP|TIMKIE|SELECTOR|TMB|TK |STK|HƯỚNG DẪN|BIỂU MẪU', re.I)
+SKIP_TAB = re.compile(r'PARKLAND|CITYON|LUMI|SPRING|TRINITY|CSBH|CHÍNH SÁCH|PTG|TIẾN ĐỘ|TÍNH GIÁ|NHÁP|TIMKIE|SELECTOR|TMB|TK |STK|HƯỚNG DẪN|BIỂU MẪU', re.I)
 HDR = [('gia', r'^(?!.*(chưa vat|trước vat|đơn giá|vay|tts|tttđ)).*(giá\s*full|tổng giá|gồm vat|giá bán|giá niêm yết)'),
        ('tts', r'^(?!.*đơn giá).*(\btts\b|thanh toán sớm)'), ('vay', r'^(?!.*(ngân hàng|đơn giá)).*(\bvay\b|htls)'),
        ('tttd', r'^(?!.*(đơn giá|cọc)).*(tttđ|tiến độ|\bttc\b)'),
@@ -116,22 +118,46 @@ def key_of(code, toa=None):
     m = PAV.match(c)
     if m: return f'PAV:{m.group(1)}-{m.group(2)}-{m.group(3)}', 'PAV', m.group(1), f'{m.group(1)}-{m.group(2)}-{m.group(3)}'
     m = MWF.match(c)
-    if m: return 'MWF:' + c, 'MWF', toa, c
+    if m: return 'MWF:' + c, 'MWF', MWF_TOA.get(m.group(1)) or toa, c
     return None
 
 
 def tab_toa(ws):
-    """tòa của bảng tầng × căn: từ tên tab và 6 dòng đầu."""
-    txt = ws.title.upper() + ' ' + ' '.join(str(c.value) for row in ws.iter_rows(max_row=6) for c in row if c.value is not None).upper()
+    """tòa của bảng tầng × căn: ưu tiên tên tab (H2(U38) là Hawaii H2 của MWF), rồi 6 dòng đầu."""
+    ti = ws.title.strip().upper()
+    m = re.match(r'^(?:TÒA|TOÀ|BẢNG HÀNG)?\s*([MH][1-3])\b', ti)
+    if m: return 'MWF', m.group(1), m.group(1)
+    m = re.match(r'^(?:TÒA|TOÀ|BẢNG HÀNG)?\s*(P[1-4])\b', ti)
+    if m: return 'PAV', m.group(1), m.group(1)
+    txt = ti + ' ' + ' '.join(str(c.value) for row in ws.iter_rows(max_row=6) for c in row if c.value is not None).upper()
     if 'U38A' in txt: return 'MLS', 'L3', 'U38A'
-    if 'U38' in txt: return 'MLS', 'L2', 'U38'
+    if re.search(r'U38(?!\.)', txt) and not re.search(r'WATERFRONT|HAWAII', txt): return 'MLS', 'L2', 'U38'
     if 'Z34' in txt: return 'MLS', 'L1', 'Z34'
     m = re.search(r'\b(P[1-4])\b', txt)
-    if m: return 'PAV', m.group(1), m.group(1)
+    if m and 'PARKLAND' not in txt: return 'PAV', m.group(1), m.group(1)
     m = re.search(r'\b([MH][1-3])\b', txt)
-    if m and ('WATERFRONT' in txt or 'MWF' in txt or 'MIAMI' in txt or 'HAWAII' in txt or ws.title.strip().upper() == m.group(1)):
-        return 'MWF', m.group(1), m.group(1)
+    if m and re.search(r'WATERFRONT|MWF|MIAMI|HAWAII', txt): return 'MWF', m.group(1), m.group(1)
     return None
+
+
+LEG_SOLD = re.compile(r'ĐÃ\s*BÁN|LOCK|KHÓA|KHOÁ|CHỜ|ẨN|TẠM DỪNG')
+LEG_CHECK = re.compile(r'CHECK')
+LEG_AV = re.compile(r'QUỸ|ĐỘC QUYỀN|\bĐQ\b|CHÉO|CÒN|THỨ CẤP|SƠ CẤP|CHƯA BÁN')
+
+
+def legend(rows):
+    """chú thích màu phía trên bảng tầng × căn -> [(màu, 'av'|'ck'|'sold')]"""
+    out = []
+    for r in rows:
+        for c in r:
+            v = str(c.value or '').strip().upper(); f = fill_rgb(c)
+            if not v or not f or len(v) > 40: continue
+            k = 'sold' if LEG_SOLD.search(v) else 'ck' if LEG_CHECK.search(v) else 'av' if LEG_AV.search(v) else None
+            if k: out.append((f, k))
+    return out
+
+
+def near(a, b): return a and b and max(abs(x - y) for x, y in zip(a, b)) < .09
 
 
 def read_grid(ws, rows, start, toa):
@@ -144,12 +170,10 @@ def read_grid(ws, rows, start, toa):
         if re.fullmatch(r'\d{1,2}[A-Z]?', v): cols[i] = v.zfill(2) if v.isdigit() else (v if len(v) > 2 else '0' + v)
     meta = {i: {} for i in cols}
     out = []
+    leg = legend(rows[max(0, start - 8):start])
+    has_av = any(k == 'av' for _, k in leg)
     if DEBUG:
-        leg = []
-        for r in rows[:start]:
-            for c in r:
-                if c.value not in (None, '') and fill_rgb(c): leg.append((str(c.value)[:18], '%.2f,%.2f,%.2f' % fill_rgb(c)))
-        print('    [lưới]', ws.title, toa, 'chú thích:', leg[:12], file=sys.stderr)
+        print('    [lưới]', ws.title, toa, 'chú thích:', [('%.2f,%.2f,%.2f' % f, k) for f, k in leg], file=sys.stderr)
         DBG.clear()
     for row in rows[start + 1:]:
         if not row: continue
@@ -178,11 +202,16 @@ def read_grid(ws, rows, start, toa):
             if du_an == 'MWF': key, ma = f'MWF:{t}-{tang}-{can}', f'{t}-{tang}-{can}'
             else: key, ma = f'{du_an}:{pre}-{tang}-{can}', f'{pre}-{tang}-{can}'
             q = {'du_an': du_an, 'toa': t, 'ma': ma, 'gia': g, **{a: b for a, b in meta[i].items() if b}}
-            if hidden and not red(c): continue
+            f = fill_rgb(c); kind = next((k for col, k in leg if near(col, f)), None)
+            sold = red(c) or kind == 'sold'
+            if has_av and not sold and kind not in ('av', 'ck'): continue      # ô giá trắng ngoài quỹ (bảng giá CĐT, chờ ra hàng)
+            if hidden and not sold: continue
             if DEBUG:
                 f = fill_rgb(c); DBG[('%.2f,%.2f,%.2f' % f) if f else '-'] = DBG.get(('%.2f,%.2f,%.2f' % f) if f else '-', 0) + 1
-            out.append((key, red(c), grey(c), q))
+            out.append((key, sold, kind == 'ck' or grey(c), q))
     if DEBUG: print('    [lưới] màu ô có giá:', sorted(DBG.items(), key=lambda x: -x[1])[:8], file=sys.stderr)
+    if not has_av and sum(1 for o in out if not o[1]) > 150:
+        print('    bỏ bảng', ws.title, '- không có chú thích quỹ, toàn bộ ô có giá (bảng giá tổng)', file=sys.stderr); return []
     return out
 
 
@@ -229,7 +258,7 @@ def read_tab(ws):
                 x = g(f)
                 if x not in (None, '', '-'): q[f] = str(x).replace('\n', ' ').strip()[:40]
             st = str(g('tt') or '').upper()
-            marked = red(c) or bool(SOLD_TXT.search(st)) or bool(SOLD_TXT.search(txt))
+            marked = red(c) or bool(ST_SOLD.search(st.strip())) or bool(SOLD_TXT.search(txt))
             if ws.row_dimensions[c.row].hidden and not marked: break
             if DEBUG:
                 f = fill_rgb(c); kk = ('màu ' + ('%.2f,%.2f,%.2f' % f if f else '-'), 'tt ' + st[:20])
