@@ -1,5 +1,5 @@
 {
- "updated": "08:41 09/12/2026",
+ "updated": "08:46 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -41,6 +41,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -49,6 +50,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -125,6 +127,7 @@
    "MV",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -133,6 +136,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -150,6 +154,7 @@
    "MICC",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -158,6 +163,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -169,6 +175,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM",
    "VIC"
@@ -216,6 +223,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM",
    "VIC"
@@ -225,6 +233,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM",
    "THP"
@@ -238,6 +247,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM",
    "THP"
@@ -266,7 +276,6 @@
    "DML",
    "DMLQC",
    "EC",
-   "NSLQC",
    "THP"
   ],
   "TC2-42": [
@@ -307,8 +316,7 @@
   "TC3-36": [
    "DML",
    "DMLQC",
-   "EC",
-   "NSLQC"
+   "EC"
   ],
   "TC3-47": [
    "MICC"
@@ -321,6 +329,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -380,6 +389,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -388,6 +398,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -396,6 +407,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -407,6 +419,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -415,6 +428,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -423,6 +437,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM",
    "THP"
@@ -432,6 +447,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -440,6 +456,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
@@ -461,6 +478,7 @@
    "MH",
    "MVQC",
    "NSL",
+   "NSLQC",
    "RM",
    "SSM"
   ],
