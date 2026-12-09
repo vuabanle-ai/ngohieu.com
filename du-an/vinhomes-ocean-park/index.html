@@ -307,14 +307,14 @@ $('cX').onclick = close;
 stage.addEventListener('click', e => { if (!e.target.closest('.z,.pin') && moved <= 6) close() });
 addEventListener('keydown', e => { if (e.key === 'Escape') close() });
 
-const loaiN = l => { const t = String(l || '').toUpperCase().replace(/\s/g, ''); if (/STU/.test(t)) return 'Studio'; const m = t.match(/([1-4])(BR|PN|N)?(\+1?)?/); return m ? m[1] + 'PN' + (m[3] ? '+' : '') : (l || '—') };
+const loaiN = l => { const t = String(l || '').toUpperCase().replace(/\s/g, ''); if (/STU|^ST$|^S$/.test(t)) return 'Studio'; const m = t.match(/([1-4])(BR|PN|N)?(\+1?)?/); return m ? m[1] + 'PN' + (m[3] ? '+' : '') : (l || '—') };
 function render() {
   const z = curZ, b = $('cBody');
   let h = z.facts.length ? '<dl class="facts">' + z.facts.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('') + '</dl>' : '';
   if (z.type === 'cao') {
     const all = units.filter(u => u.du_an === z.du);
     const toas = TOAS[z.du].filter(t => all.some(u => u.toa === t));
-    const loais = [...new Set(all.map(u => loaiN(u.loai)))].sort();
+    const loais = [...new Set(all.map(u => loaiN(u.loai)))].filter(l => l !== '—').sort();
     h += `<div class="sec" style="margin-top:4px">Quỹ căn đang bán · ${all.length} căn</div>`;
     if (all.length) {
       if (toas.length > 1) h += '<div class="flt" data-k="toa"><button data-v="" class="' + (!curF.toa ? 'on' : '') + '">Tất cả tòa</button>' + toas.map(t => `<button data-v="${t}" class="${curF.toa === t ? 'on' : ''}">${t}</button>`).join('') + '</div>';
