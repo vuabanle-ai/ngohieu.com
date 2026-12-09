@@ -348,7 +348,7 @@ const VIEWS = {
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-A">Khu A · Vịnh Tiên</button><button data-v="z-B">Khu B · Vịnh Ngọc</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
-  document.querySelector('.brand span').textContent = 'Green Paradise · Cần Giờ · Sa bàn 2D'; document.title = 'Sa bàn Vinhomes Green Paradise Cần Giờ';
+  document.querySelector('.brand span').textContent = 'Green Paradise · Cần Giờ · Sa bàn 2D';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = 'Khu A · Khu B';
   $('q').placeholder = 'Tìm mã căn, VD: VN47-07, SX28A-12' }
 $('chips').addEventListener('click', e => {

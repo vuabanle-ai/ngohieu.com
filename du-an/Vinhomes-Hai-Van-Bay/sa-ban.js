@@ -358,7 +358,7 @@ const VIEWS = {
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-DN">Đảo Ngọc</button><button data-v="z-VM">Vịnh Mây</button><button data-v="z-BV">Bạch Vân</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
-  document.querySelector('.brand span').textContent = 'Đảo Ngọc · Vịnh Mây · Bạch Vân · Mặt bằng'; document.title = 'Sa bàn Vinhomes Hải Vân Bay';
+  document.querySelector('.brand span').textContent = 'Đảo Ngọc · Vịnh Mây · Bạch Vân · Mặt bằng';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = 'Đảo Ngọc · Vịnh Mây'; kv[1].textContent = 'Ý · Mỹ'; kv[0].textContent = '3 khu';
   $('q').placeholder = 'Tìm mã căn, VD: LV4-16, BV9-21' }
 $('chips').addEventListener('click', e => {

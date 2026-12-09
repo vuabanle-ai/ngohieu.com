@@ -321,7 +321,7 @@ const VIEWS = {
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-W">Regal West</button><button data-v="z-E">Regal East</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
-  document.querySelector('.brand span').textContent = 'CapitaLand · Ocean Park 3 · Sa bàn 2D'; document.title = 'Sa bàn The Fullton Regal – CapitaLand';
+  document.querySelector('.brand span').textContent = 'CapitaLand · Ocean Park 3 · Sa bàn 2D';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = 'West · East';
   $('q').placeholder = 'Tìm mã căn, VD: TV47-17, SH5-5' }
 $('chips').addEventListener('click', e => {

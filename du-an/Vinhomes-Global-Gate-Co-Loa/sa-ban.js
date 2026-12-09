@@ -382,7 +382,7 @@ const VIEWS = {
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-TH">Tinh Hoa</button><button data-v="z-TV">Thịnh Vượng</button><button data-v="z-CT">Cát Tường</button><i class="zs"></i><button data-f="all" class="on">Tất cả</button><button data-f="ld">Lâu dài</button><button data-f="tm">TMDV</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
-  document.querySelector('.brand span').textContent = 'Cổ Loa · Đông Anh · Sa bàn 2D'; document.title = 'Sa bàn Vinhomes Global Gate Cổ Loa';
+  document.querySelector('.brand span').textContent = 'Cổ Loa · Đông Anh · Sa bàn 2D';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = '3 phân khu';
   $('q').placeholder = 'Tìm mã căn, VD: TN6-212, TV1.SP-12' }
 $('chips').addEventListener('click', e => {

@@ -284,7 +284,7 @@ const VIEWS = {
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-TD">Thiên Đường Nhiệt Đới 1</button><button data-v="z-BM">Vịnh Bình Minh 1</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
-  document.querySelector('.brand span').textContent = 'Bình Minh 1 · Nhiệt Đới 1 · Sa bàn 2D'; document.title = 'Sa bàn Vinhomes Global Gate Hạ Long';
+  document.querySelector('.brand span').textContent = 'Bình Minh 1 · Nhiệt Đới 1 · Sa bàn 2D';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = '2 khu';
   $('q').placeholder = 'Tìm mã căn, VD: BM3-10, TĐ10-04' }
 $('chips').addEventListener('click', e => {
