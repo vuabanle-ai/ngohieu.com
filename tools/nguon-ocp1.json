@@ -1,0 +1,20 @@
+{
+ "_ghi_chu": "Nguồn quỹ căn hộ sa bàn Vinhomes Ocean Park 1 = các link bảng hàng đại lý ở tab 'MLS' (Masteri Lakeside) và 'MWF' (điểm danh quỹ cao tầng OCP: Masteri Waterfront, The Pavilion...) của sheet CHECK ĐL HUONG (anh Hiếu chỉ định 09/12/2026). Đại lý ghi 'hết hàng' thì không có link. id = mã file Google Drive/Sheets; url = link rút gọn (bom.so, s.net.vn) tự mở ra link Google. tabs (tuỳ chọn): {tên tab: tên nguồn}, ':dq' = quỹ độc quyền; không ghi tabs thì đọc mọi tab đang hiện.",
+ "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
+ "nguon": [
+  {"ten": "Homeplus", "id": "1JcPb_YG_84qXsxk0rR9OqpjY4bnlDmI_"},
+  {"ten": "Mayhomes", "id": "1lTw7aoAQtibVVgLqCylpFH_fKO1fvAetREPiQM9PtCs", "tabs": {"ĐQ MLS": "Mayhomes:dq", "Z1": "Mayhomes", "Z2": "Mayhomes", "L1": "Mayhomes", "L2": "Mayhomes", "L1 (Z34)": "Mayhomes", "L2 (U38)": "Mayhomes", "L3 (U38A)": "Mayhomes"}},
+  {"ten": "Mayhomes MWF", "url": "https://bom.so/zqZ0OA"},
+  {"ten": "Elite Capital", "id": "1Rm9pAWrdKQQsZzgxUFVh19CpTPU-JRLMLtyyUqd5u0E", "tabs": {"MLS thứ cấp": "Elite Capital:dq"}},
+  {"ten": "Phúc Lộc", "id": "19o5XCotAvgrnidY4m0MwWIvB87yRo8dud3vqw-O9pfA"},
+  {"ten": "EG", "url": "https://s.net.vn/EWjR"},
+  {"ten": "Ellie Home", "id": "161yLx3K3mA2oU03EwJlZ1acL8_jYjKXe"},
+  {"ten": "Ellie ATD", "id": "1dczVS1vLmdRHy6Mm5y6a9aF3Gki6xes5"},
+  {"ten": "MICC", "id": "1fRvSwYoapZBElV6zz-MYgjyYoM7DTtXg"},
+  {"ten": "MICC MWF", "id": "1WqgRcMhb2bGsFBJnVvyO9Blsln15-1k3"},
+  {"ten": "Bighomes", "id": "1W3eSF4sGT69yAGfVKWusFq63840nvkyKXcQeNGpD5bE", "tabs": {"MLS": "Bighomes:dq"}},
+  {"ten": "Newway VSR", "id": "1CWXLS9LjApN5tWbEIXVLSmiAdofDba0z"},
+  {"ten": "Đất Việt", "id": "1fU-U4_-jqXPd871c4yLPImjajnZ7Q3N_"},
+  {"ten": "VSL", "id": "1-HdTJbGbMbFj9H4NbDc-nUiFwIJwqxsl"}
+ ]
+}

@@ -9,6 +9,7 @@ for m in re.finditer(r"\{id:'([^']*)',name:'([^']*)',dev:'([^']*)',area:'([^']*)
 # Tiêu đề + cụm từ khoá chính cho từng trang (khách hay gõ: bảng giá, quỹ căn, mặt bằng, sa bàn)
 T={
 '/du-an/Happy-Home-Pho-Hien/':('Phố Hiến Heritage Collection (Happy Home) – Bảng giá, quỹ căn, sa bàn','Happy Home Phố Hiến','Vinhomes Phố Hiến'),
+'/du-an/vinhomes-ocean-park/':('Vinhomes Ocean Park 1 Gia Lâm – Sa bàn, quỹ căn Masteri Lakeside, Masteri Waterfront','Vinhomes Ocean Park 1','OCP1'),
 '/du-an/vinhomes-ocean-park-2/':('Vinhomes Ocean Park 2 The Empire – Bảng giá, quỹ căn, mặt bằng','Vinhomes Ocean Park 2','OCP2'),
 '/du-an/vinhomes-ocean-park-3/':('Vinhomes Ocean Park 3 The Crown – Bảng giá, quỹ căn, mặt bằng','Vinhomes Ocean Park 3','OCP3'),
 '/du-an/vinhomes-riverside/':('Biệt thự Vinhomes Riverside & The Harmony – Quỹ căn chuyển nhượng','Vinhomes Riverside','The Harmony'),
