@@ -26,6 +26,7 @@ def cells(p):
             for row in blk.get('rowData', []):
                 for v in row.get('values', []):
                     t = (v.get('formattedValue') or '').strip().upper().replace('DLTC', 'ĐLTC')
+                    t = re.sub(r'-0*(\d+)$', lambda m: '-%02d' % int(m.group(1)), t)   # TV-001 -> TV-01
                     if not CODE.match(t): continue
                     f = v.get('effectiveFormat', {}); bg = f.get('backgroundColor', {})
                     r, g, b = bg.get('red', 0), bg.get('green', 0), bg.get('blue', 0)
