@@ -1,5 +1,5 @@
 {
- "updated": "12:06 09/12/2026",
+ "updated": "12:21 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -251,7 +251,6 @@
   "TC1-76": [
    "DML",
    "DMLQC",
-   "DVQC",
    "EC",
    "MH",
    "MVQC",
@@ -472,9 +471,7 @@
   "TV-15": [
    "DML",
    "DMLQC",
-   "DVQC",
    "EC",
-   "MD",
    "MH",
    "MVQC",
    "NSL",
@@ -1134,6 +1131,7 @@
     "VIC"
    ],
    "boi_do": [
+    "DVQC",
     "MD"
    ]
   },
@@ -1244,6 +1242,18 @@
     "MD",
     "THP",
     "VHS"
+   ]
+  },
+  "TV-15": {
+   "dq": [
+    "DML",
+    "NSL",
+    "RM",
+    "SSM"
+   ],
+   "boi_do": [
+    "DVQC",
+    "MD"
    ]
   },
   "TV-45": {
