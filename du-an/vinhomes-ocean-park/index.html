@@ -242,10 +242,11 @@ Z.forEach(z => {
 
 // ---- pan / zoom ----
 const stage = $('stage'), world = $('world');
-let s = 1, tx = 0, ty0 = 0, minS = .2;
+let s = 1, tx = 0, ty0 = 0, minS = .2, hdOn = false;
 function apply() {
   world.style.transform = `translate(${tx}px,${ty0}px) scale(${s})`;
   world.style.setProperty('--k', Math.min(1.7, Math.max(.5, .6 / s)));
+  hd();
 }
 function clamp() {
   const vw = innerWidth, vh = innerHeight, w = W * s, h = H * s;
@@ -286,7 +287,10 @@ $('zOut').onclick = () => zoomAt(1 / 1.4, innerWidth / 2, innerHeight / 2);
 $('zFit').onclick = fit;
 addEventListener('resize', () => { clamp(); apply() });
 fit();
-const big = new Image(); big.onload = () => { $('nen').src = big.src }; big.src = 'nen-ocp1.webp';
+const big = new Image(); big.onload = () => { if (!hdOn) $('nen').src = big.src }; big.src = 'nen-ocp1.webp';
+// ảnh nét gấp đôi (AI phóng to) chỉ tải khi phóng to cần thêm chi tiết
+function hd() { if (hdOn || s * (devicePixelRatio || 1) < 1.05) return; hdOn = true;
+  const h = new Image(); h.onload = () => { $('nen').src = h.src }; h.src = 'nen-ocp1-hd.webp' }
 $('nen').decode?.().catch(() => {}).finally(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 500) });
 
 // ---- thẻ thông tin ----
