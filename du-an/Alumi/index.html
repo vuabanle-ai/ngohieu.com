@@ -202,7 +202,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 #bh header b{font-size:17px;display:block}#bh header small{color:#6b7077;font-size:12px}
 #bh .x{border:0;background:#f1f1f3;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
 #bh nav{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
-#bh nav button{border:1px solid #e3e3e8;background:#fff;border-radius:10px;padding:6px 10px;font:700 13px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer;white-space:nowrap;color:#26282b}
+#bh nav button{flex:none;border:1px solid #e3e3e8;background:#fff;border-radius:10px;padding:6px 10px;font:700 13px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer;white-space:nowrap;color:#26282b}
 #bh nav button em{font-style:normal;margin-left:6px;background:#e7f6ee;color:#1d9a58;border-radius:8px;padding:1px 6px;font-size:11px}
 #bh nav button.on{background:#1f5f9e;color:#fff;border-color:#1f5f9e}#bh nav button.on em{background:rgba(255,255,255,.2);color:#fff}
 #bh nav .soon{opacity:.55;cursor:default}#bh nav .soon em{background:#eee;color:#888}
@@ -231,7 +231,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 #bh td.av{background:#e7f6ee;color:#146c3e;font-weight:800;cursor:pointer;border-radius:6px}
 #bh td.av small{display:block;font-weight:600;font-size:9.5px;color:#4b8f69}
 #bh td.av:hover{background:#cdeedc}#bh td.on{background:#ff6a00;color:#fff}#bh td.on small{color:#fff}
-@media(max-width:700px){#bh{top:auto;right:0;left:0;bottom:0;width:100%;height:78vh;border-radius:18px 18px 0 0}}
+@media(max-width:700px){#bh{top:auto;right:0;left:0;bottom:0;width:100%;height:72vh;border-radius:18px 18px 0 0}#bh header{padding:12px 14px 6px}#bh header b{font-size:16px}#bh nav{gap:5px;padding:0 14px 8px}#bh nav button{padding:5px 8px;font-size:12px}#bh nav button em{margin-left:4px;padding:0 5px}#bhB{padding:0 14px 14px}}
 .bhbtn{width:100%;margin:2px 0 10px;border:0;border-radius:12px;background:#1f5f9e;color:#fff;font:700 14px "Be Vietnam Pro",Arial,sans-serif;padding:11px;cursor:pointer}
 html[data-mode=alumi] #legend{display:none}
 </style>
@@ -319,7 +319,7 @@ html[data-mode=alumi] #legend{display:none}
 
 <div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=19"></script>
+<script type="module" src="sa-ban.js?v=20"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang-alumi.json" data-ten="Alumi"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong-alumi.json"></script>

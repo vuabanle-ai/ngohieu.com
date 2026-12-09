@@ -723,12 +723,12 @@ const VIEWS = {
   'mo-ban': () => zoneView(ZORD)
 };
 for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
-VIEWS.alumi = () => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, 560); openBH() };
+VIEWS.alumi = (mo = true) => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, innerWidth < 700 ? 1000 : 560); if (mo) openBH() };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const RZ = data.meta.rzones || [];
   RZ.forEach(([n, x, z], i) => { VIEWS['r-' + i] = () => flyTo(X(x), Z(z), 900, .85) });
-  $('chips').innerHTML = (MODE === 'alumi' ? '<button data-v="alumi" class="on">Căn hộ Alumi · bảng hàng</button><button data-v="toan-canh">Toàn dự án Alluvia</button><button data-v="onsen">Phân khu Onsen</button>'
+  $('chips').innerHTML = (MODE === 'alumi' ? '<button data-v="alumi" class="on">📋 Bảng hàng Alumi</button><button data-v="toan-canh">Toàn dự án Alluvia</button><button data-v="onsen">Phân khu Onsen</button>'
       : `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>` + (towers.length ? '<button data-v="alumi">Căn hộ Alumi</button>' : ''))
     + ZORD.map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
     + RZ.map(([n], i) => `<button class="soon" data-v="r-${i}" title="Phân khu ${n}">${n.split(" · ")[0]}<small>chưa mở bán</small></button>`).join('')
@@ -927,7 +927,7 @@ function size() { const w = canvas.clientWidth, h = canvas.clientHeight; rendere
 addEventListener('resize', size); size();
 camera.position.set(200, 1400, 1300); controls.target.set(0, 0, 0);
 document.querySelectorAll('#lgModes button').forEach(x => x.classList.toggle('on', x.dataset.m === mode));
-paintAll(); if (MODE === 'alumi') { VIEWS.alumi(); document.querySelectorAll('#chips button').forEach(x => x.classList.toggle('on', x.dataset.v === 'alumi')) } else VIEWS['onsen']();
+paintAll(); if (MODE === 'alumi') { VIEWS.alumi(false); document.querySelectorAll('#chips button').forEach(x => x.classList.toggle('on', x.dataset.v === 'alumi')) } else VIEWS['onsen']();
 let loaded = false;
 function hideLoad() { if (loaded) return; loaded = true; const l = $('load'); l.style.opacity = 0; setTimeout(() => l.remove(), 700) }
 setTimeout(hideLoad, 6000);
