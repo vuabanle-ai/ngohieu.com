@@ -1,5 +1,5 @@
 {
- "updated": "11:36 09/12/2026",
+ "updated": "11:41 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -173,12 +173,9 @@
    "MD"
   ],
   "TC1-47": [
-   "DML",
-   "DMLQC",
    "EC",
    "MICC",
-   "NSLQC",
-   "SSM"
+   "NSLQC"
   ],
   "TC1-49": [
    "DML",
@@ -282,13 +279,6 @@
   "TC1-80": [
    "MD",
    "MV"
-  ],
-  "TC1-82": [
-   "DMLQC",
-   "EC",
-   "NSLQC",
-   "SSM",
-   "THP"
   ],
   "TC1-86": [
    "DV",
@@ -508,15 +498,7 @@
    "SSM",
    "THP"
   ],
-  "TV-19": [
-   "DML",
-   "DMLQC",
-   "EC",
-   "NSLQC",
-   "SSM"
-  ],
   "TV-21": [
-   "DMLQC",
    "EC",
    "MVQC",
    "NSLQC",
@@ -540,7 +522,6 @@
    "THP"
   ],
   "TV-45": [
-   "DML",
    "DMLQC",
    "DVQC",
    "EC",
@@ -691,6 +672,10 @@
   },
   "TC1-64": {
    "since": "03/12/2026",
+   "why": "bôi đỏ"
+  },
+  "TC1-82": {
+   "since": "09/12/2026",
    "why": "bôi đỏ"
   },
   "TC1-84": {
@@ -876,6 +861,10 @@
   "TV-11": {
    "since": "05/12/2026",
    "why": "không còn trên bảng hàng"
+  },
+  "TV-19": {
+   "since": "09/12/2026",
+   "why": "bôi đỏ"
   },
   "TV-23": {
    "since": "06/12/2026",
@@ -1071,11 +1060,11 @@
   },
   "TC1-47": {
    "dq": [
-    "DML",
-    "MICC",
-    "SSM"
+    "MICC"
    ],
    "boi_do": [
+    "DML",
+    "DMLQC",
     "DVQC",
     "MD",
     "MVQC",
@@ -1140,18 +1129,6 @@
    "boi_do": [
     "MD",
     "THP"
-   ]
-  },
-  "TC1-82": {
-   "dq": [
-    "SSM"
-   ],
-   "boi_do": [
-    "DML",
-    "DVQC",
-    "MD",
-    "MVQC",
-    "NSL"
    ]
   },
   "TC2-32": {
@@ -1263,27 +1240,27 @@
     "VHS"
    ]
   },
-  "TV-19": {
-   "dq": [
-    "DML",
-    "SSM"
-   ],
-   "boi_do": [
-    "DVQC",
-    "MD",
-    "MVQC",
-    "NSL"
-   ]
-  },
   "TV-21": {
    "dq": [
     "RM"
    ],
    "boi_do": [
     "DML",
+    "DMLQC",
     "DVQC",
     "MD",
     "NSL"
+   ]
+  },
+  "TV-45": {
+   "dq": [
+    "MD",
+    "NSL",
+    "RM",
+    "SSM"
+   ],
+   "boi_do": [
+    "DML"
    ]
   },
   "ĐLTC-50": {
