@@ -296,7 +296,7 @@ function selectTower(T) {
   $('cTag').textContent = 'Căn hộ cao tầng · Alumi'; $('cTitle').textContent = T.name + (T.toa ? ` (tòa ${T.toa})` : '');
   $('card').classList.remove('sold', 'chk'); $('card').classList.toggle('open', L.length > 0);
   $('cText').textContent = T.toa ? (L.length ? `${L.length} căn đang còn trên bảng hàng${ALM.updated ? ', cập nhật ' + ALM.updated : ''}. Giá full niêm yết gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH.` : 'Chưa thấy căn còn trên bảng hàng đang theo dõi.') : 'Tòa này chưa có trên bảng hàng đang theo dõi.';
-  let html = [['Phân khu', 'Alumi · Alluvia City (8,2ha, 7 tòa, 4.853 căn)'], ['Số tầng', '39 tầng'], ['Loại căn', 'Studio, 1PN+1, 2PN, 3PN, duplex, penthouse'], ['Bàn giao', 'Full nội thất liền tường cao cấp · dự kiến Q4/2027'], ['Pháp lý', 'Sở hữu lâu dài']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  let html = [['Phân khu', 'Alumi · Alluvia City (8,2ha, 7 tòa, 4.853 căn)'], ['Số tầng', '39 tầng'], ['Loại căn', 'Studio, 1PN+1, 2PN, 3PN, duplex, penthouse'], ['Bàn giao', 'Full nội thất liền tường cao cấp · dự kiến Q4/2027'], ['Pháp lý', 'Sở hữu lâu dài'], ['Kết nối', '5–10 phút tới Vành đai 2, SVĐ PVF, Vinhomes Ocean Park 1-2-3 · 15–20 phút tới Vành đai 1, Hồ Hoàn Kiếm · 35–40 phút tới sân bay Nội Bài'], ['Tiện ích', 'Trung tâm khoáng nóng tự nhiên, TTTM, bến du thuyền, trường liên cấp, công viên sinh thái'], ['Tham quan', '<a href="https://byvn.net/xKOA" target="_blank" rel="noopener">Xem dự án 360° ↗</a>']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   if (L.length) html += `<dt class="h">Căn còn hàng</dt><dd class="h">giá full, tỷ</dd>` + L.map(([c, q]) => `<dt>${c}</dt><dd>${q.loai}${q.dt ? ' · ' + q.dt + ' m²' : ''}${q.huong ? ' · ' + q.huong : ''} · <b>${ty(q.gia)}</b></dd>`).join('');
   $('cRows').innerHTML = html; $('mn').hidden = false; $('mnT').textContent = 'Phối cảnh căn hộ Alumi'; $('mnImg').src = 'pc/alumi-toan-canh.jpg'; $('mnA').href = 'pc/alumi-toan-canh.jpg'; $('mnMd').src = 'pc/alumi-mat-bang.jpg'; $('mnB').href = 'pc/alumi-mat-bang.jpg'; $('mnMd').hidden = false; $('mnB').hidden = false; $('mnNote').textContent = 'Ảnh phối cảnh và tổng mặt bằng của CĐT'; $('ptg').hidden = true; $('cc').hidden = true;
   $('card').classList.add('show'); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle());
@@ -673,11 +673,12 @@ const VIEWS = {
   'mo-ban': () => zoneView(ZORD)
 };
 for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
+VIEWS.alumi = () => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, 560) };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const RZ = data.meta.rzones || [];
   RZ.forEach(([n, x, z], i) => { VIEWS['r-' + i] = () => flyTo(X(x), Z(z), 900, .85) });
-  $('chips').innerHTML = `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>`
+  $('chips').innerHTML = `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>` + (towers.length ? '<button data-v="alumi">Căn hộ Alumi</button>' : '')
     + ZORD.map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
     + RZ.map(([n], i) => `<button class="soon" data-v="r-${i}" title="Phân khu ${n}">${n.split(" · ")[0]}<small>chưa mở bán</small></button>`).join('')
     + `<select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option>${p}</option>`).join('')}</select>`;
