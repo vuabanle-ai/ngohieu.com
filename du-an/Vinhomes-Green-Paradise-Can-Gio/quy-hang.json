@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "13:51 09/12/2026",
+"updated": "14:05 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -416,6 +416,17 @@
 "dt": "75.0",
 "tcbg": "Thô",
 "gia": 15472104398
+},
+"AS38-02": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTSL",
+"dt": "249.3",
+"dtxd": "392.9",
+"tcbg": "Thô",
+"gia": 34686363031,
+"quy": "Độc quyền Việt Á Land"
 },
 "AS4-105": {
 "src": [
@@ -5993,9 +6004,15 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại"
+"Tân Thời Đại",
+"Việt Á Land"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "304.0",
+"tcbg": "Thô",
+"gia": 19461384135,
+"quy": "Độc quyền Việt Á Land"
 },
 "TL-1232": {
 "src": [
@@ -6527,6 +6544,28 @@
 "dt": "150.0",
 "tcbg": "Giãn xây",
 "gia": 25115396436
+},
+"TL-477": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "291.7",
+"tcbg": "Giãn xây",
+"gia": 17024734887,
+"quy": "Độc quyền Việt Á Land"
+},
+"TL-479": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "292.0",
+"tcbg": "Giãn xây",
+"gia": 17027429163,
+"quy": "Độc quyền Việt Á Land"
 },
 "TL-485": {
 "src": [
@@ -7880,6 +7919,17 @@
 "dt": "LK",
 "tcbg": "100.0"
 },
+"TĐX10-24": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "331.3",
+"tcbg": "Thô",
+"gia": 13767541664,
+"quy": "Độc quyền Việt Á Land"
+},
 "TĐX10-27": {
 "src": [
 "THP"
@@ -8088,6 +8138,17 @@
 ],
 "dt": "ĐL",
 "tcbg": "285.0"
+},
+"TĐX26-07": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTSL",
+"dt": "171.0",
+"dtxd": "244.7",
+"tcbg": "Thô",
+"gia": 19393242359,
+"quy": "Độc quyền Việt Á Land"
 },
 "TĐX26-35": {
 "src": [
@@ -8361,6 +8422,17 @@
 }
 ]
 },
+"VN48-142": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "295.6",
+"tcbg": "Giãn xây",
+"gia": 13820863759,
+"quy": "Độc quyền Việt Á Land"
+},
 "VN48-18": {
 "src": [
 "THP"
@@ -8383,12 +8455,26 @@
 },
 "VN48-19": {
 "src": [
+"Việt Á Land",
 "Đất Việt"
 ],
-"loai": "LK",
-"dt": "80.1",
-"dtxd": "244.7",
+"loai": "BTĐL",
+"dt": "338.0",
+"dtxd": "470.3",
+"tcbg": "Giãn xây",
+"gia": 31681126082,
+"quy": "Độc quyền Việt Á Land",
+"offers": [
+{
+"src": "Đất Việt",
 "gia": 12995965396
+},
+{
+"src": "Việt Á Land",
+"gia": 31681126082,
+"tcbg": "Giãn xây"
+}
+]
 },
 "VN48-206": {
 "src": [
@@ -8452,6 +8538,28 @@
 "dt": "VN48",
 "tcbg": "Giãn xây",
 "gia": 14557882090
+},
+"VN48-284": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây",
+"gia": 13910295114,
+"quy": "Độc quyền Việt Á Land"
+},
+"VN48-288": {
+"src": [
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "100.0",
+"dtxd": "306.8",
+"tcbg": "Giãn xây",
+"gia": 14111285146,
+"quy": "Độc quyền Việt Á Land"
 },
 "VN48-320": {
 "src": [
@@ -8787,6 +8895,39 @@
 "dt": "VN55-15",
 "gia": 4405259066
 },
+"VN56-33": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTSL",
+"dt": "241.8",
+"dtxd": "387.8",
+"tcbg": "Giãn xây",
+"gia": 27426444049,
+"quy": "Độc quyền Việt Á Land"
+},
+"VN57-26": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTSL",
+"dt": "234.0",
+"dtxd": "379.2",
+"tcbg": "Giãn xây",
+"gia": 26625095498,
+"quy": "Độc quyền Việt Á Land"
+},
+"VN57-27": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTSL",
+"dt": "234.0",
+"dtxd": "339.3",
+"tcbg": "Giãn xây",
+"gia": 26221921666,
+"quy": "Độc quyền Việt Á Land"
+},
 "VN57-28": {
 "src": [
 "THP"
@@ -9043,17 +9184,16 @@
 },
 "VN64-20": {
 "src": [
-"THP"
+"THP",
+"Việt Á Land"
 ],
-"loai": "SL",
+"loai": "BTSL",
 "dt": "269.9",
 "dtxd": "433.9",
 "tcbg": "Giãn xây",
 "huong": "ĐB",
-"bg": {
-"tts": 27682000000,
-"vay": 30025000000
-}
+"gia": 27163489975,
+"quy": "Độc quyền Việt Á Land"
 },
 "VN66-45": {
 "src": [
@@ -9105,6 +9245,17 @@
 "loai": "Giãn xây",
 "dt": "VN67-38",
 "gia": 4314577502
+},
+"VN67-44": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTĐL",
+"dt": "452.9",
+"dtxd": "637.3",
+"tcbg": "Giãn xây",
+"gia": 48997761360,
+"quy": "Độc quyền Việt Á Land"
 },
 "VN68-02": {
 "src": [
@@ -18291,6 +18442,17 @@
 "QCBest",
 "SVH"
 ]
+},
+"VT62-28": {
+"src": [
+"Việt Á Land"
+],
+"loai": "BTSL",
+"dt": "189.0",
+"dtxd": "361.0",
+"tcbg": "Thô",
+"gia": 23651415494,
+"quy": "Độc quyền Việt Á Land"
 }
 },
 "check": {
@@ -19459,13 +19621,6 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"TĐX10-24": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 14918512169,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "TĐX10-28": {
 "since": "04/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
@@ -19897,13 +20052,6 @@
 "loai": "LK",
 "dt": "100.0",
 "gia": 15091003707,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VN48-288": {
-"loai": "LK",
-"dt": "100.0",
-"gia": 15310842452,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
@@ -21010,13 +21158,6 @@
 "dt": "VN67",
 "tcbg": "Giãn xây",
 "gia": 34400974008
-},
-"VN67-44": {
-"loai": "ĐL",
-"dt": "452.9",
-"gia": 53198290734,
-"since": "02/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VN67-55": {
 "loai": "SL áp góc",
