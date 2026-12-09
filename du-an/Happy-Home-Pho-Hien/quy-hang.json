@@ -1,5 +1,5 @@
 {
- "updated": "09:26 09/12/2026",
+ "updated": "09:36 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -415,9 +415,6 @@
    "THP",
    "VHS",
    "VIC"
-  ],
-  "TV-001": [
-   "RM"
   ],
   "TV-01": [
    "DML",
@@ -872,6 +869,10 @@
   },
   "TC3-65": {
    "since": "30/11/2026",
+   "why": "không còn trên bảng hàng"
+  },
+  "TV-001": {
+   "since": "09/12/2026",
    "why": "không còn trên bảng hàng"
   },
   "TV-11": {
