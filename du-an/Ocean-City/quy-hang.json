@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:21 09/12/2026",
+"updated": "17:41 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -42,7 +42,6 @@
 },
 "AD11-35": {
 "src": [
-"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Thô",
@@ -53,19 +52,7 @@
 "bg": {
 "tts": 31239000000,
 "vay": 27904000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 30330657467,
-"tcbg": "Biệt thự đơn lập"
-},
-{
-"src": "Phúc Lộc",
-"gia": 30330657467,
-"tcbg": "Thô"
 }
-]
 },
 "AD12-36": {
 "src": [
@@ -1383,7 +1370,6 @@
 },
 "KĐ7-115": {
 "src": [
-"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -1394,19 +1380,7 @@
 "bg": {
 "tts": 24477000000,
 "vay": 26451000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 29360348434,
-"tcbg": "Thô"
-},
-{
-"src": "Phúc Lộc",
-"gia": 29360348434,
-"tcbg": "Thô"
 }
-]
 },
 "KĐ7-63": {
 "src": [
@@ -9904,7 +9878,6 @@
 },
 "ĐLBM-187": {
 "src": [
-"Phúc Lộc",
 "Đất Việt"
 ],
 "loai": "Thô",
@@ -9915,19 +9888,7 @@
 "bg": {
 "tts": 21799000000,
 "vay": 19477000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 23405995600,
-"tcbg": "Shophouse"
-},
-{
-"src": "Phúc Lộc",
-"gia": 23405995600,
-"tcbg": "Thô"
 }
-]
 },
 "ĐLBM-191": {
 "src": [
