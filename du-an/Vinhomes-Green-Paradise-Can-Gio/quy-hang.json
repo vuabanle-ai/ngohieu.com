@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:16 09/12/2026",
+"updated": "14:21 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -8905,7 +8905,8 @@
 "src": [
 "Việt Á Land"
 ],
-"loai": "LK",
+"loai": "BTSL",
+"dt": "282.3",
 "tcbg": "Giãn xây",
 "gia": 33529989537
 },
