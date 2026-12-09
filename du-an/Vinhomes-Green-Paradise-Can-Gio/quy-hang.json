@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:41 09/12/2026",
+"updated": "16:01 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -6395,16 +6395,6 @@
 }
 ]
 },
-"TL-161": {
-"src": [
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "304.4",
-"tcbg": "Giãn xây",
-"gia": 17295927774
-},
 "TL-179": {
 "src": [
 "THP"
@@ -6431,16 +6421,6 @@
 "dt": "TL",
 "tcbg": "Giãn xây",
 "gia": 15925736571
-},
-"TL-309": {
-"src": [
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "304.3",
-"tcbg": "Giãn xây",
-"gia": 16787520818
 },
 "TL-317": {
 "src": [
@@ -6476,16 +6456,6 @@
 "vay": 19009000000
 }
 },
-"TL-343": {
-"src": [
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "302.3",
-"tcbg": "Giãn xây",
-"gia": 17276879243
-},
 "TL-377": {
 "src": [
 "THP"
@@ -6494,16 +6464,6 @@
 "dt": "100.0",
 "tcbg": "Giãn xây",
 "gia": 20556898176
-},
-"TL-383": {
-"src": [
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "150.0",
-"dtxd": "284.0",
-"tcbg": "Giãn xây",
-"gia": 23425613062
 },
 "TL-403": {
 "src": [
@@ -8206,26 +8166,12 @@
 },
 "VN48-114": {
 "src": [
-"THP",
-"Việt Á Land"
+"THP"
 ],
 "loai": "LK",
-"dt": "100.1",
-"dtxd": "298.3",
+"dt": "VN48",
 "tcbg": "Giãn xây",
-"gia": 13577157393,
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 13577157393,
-"tcbg": "Giãn xây"
-},
-{
-"src": "THP",
-"gia": 14184159403,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 14184159403
 },
 "VN48-121": {
 "src": [
@@ -8372,14 +8318,8 @@
 },
 "VN48-186": {
 "src": [
-"Việt Á Land",
 "Đất Việt"
-],
-"loai": "LK",
-"dt": "100.1",
-"dtxd": "310.2",
-"tcbg": "Giãn xây",
-"gia": 14091505043
+]
 },
 "VN48-19": {
 "src": [
@@ -8389,26 +8329,6 @@
 "dt": "80.1",
 "dtxd": "244.7",
 "gia": 12995965396
-},
-"VN48-206": {
-"src": [
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "321.7",
-"tcbg": "Giãn xây",
-"gia": 14184551930
-},
-"VN48-22": {
-"src": [
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "150.1",
-"dtxd": "303.7",
-"tcbg": "Giãn xây",
-"gia": 19028110056
 },
 "VN48-220": {
 "src": [
@@ -8797,26 +8717,12 @@
 },
 "VN59-09": {
 "src": [
-"THP",
-"Việt Á Land"
+"THP"
 ],
 "loai": "LK",
 "dt": "105.0",
-"dtxd": "365.6",
 "tcbg": "Giãn xây",
-"gia": 15788876944,
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 15788876944,
-"tcbg": "Giãn xây"
-},
-{
-"src": "THP",
-"gia": 17129123500,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 17129123500
 },
 "VN59-100": {
 "src": [
@@ -8873,16 +8779,6 @@
 "tcbg": "459.2",
 "gia": 3857280000
 },
-"VN59-193": {
-"src": [
-"Việt Á Land"
-],
-"loai": "BTSL",
-"dt": "270.1",
-"dtxd": "459.2",
-"tcbg": "Giãn xây",
-"gia": 29733484556
-},
 "VN59-206": {
 "src": [
 "THP"
@@ -8901,35 +8797,13 @@
 "tcbg": "Giãn xây",
 "gia": 42435744933
 },
-"VN59-224": {
-"src": [
-"Việt Á Land"
-],
-"loai": "BTSL",
-"dt": "282.3",
-"tcbg": "Giãn xây",
-"gia": 33529989537
-},
 "VN59-226": {
 "src": [
-"THP",
-"Việt Á Land"
+"THP"
 ],
 "loai": "Giãn xây",
 "dt": "VN59-226",
-"tcbg": "Giãn xây",
-"gia": 5375422261,
-"offers": [
-{
-"src": "THP",
 "gia": 5375422261
-},
-{
-"src": "Việt Á Land",
-"gia": 57931000000,
-"tcbg": "Giãn xây"
-}
-]
 },
 "VN59-260": {
 "src": [
@@ -9718,16 +9592,6 @@
 "src": [
 "Đất Việt"
 ]
-},
-"VN89-13": {
-"src": [
-"Việt Á Land"
-],
-"loai": "BTĐL",
-"dt": "460.7",
-"dtxd": "613.5",
-"tcbg": "Giãn xây",
-"gia": 57574304336
 },
 "VN89-28": {
 "src": [
@@ -18880,6 +18744,13 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"TL-161": {
+"loai": "LK",
+"dt": "100.0",
+"gia": 17295927774,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "TL-163": {
 "loai": "LK",
 "dt": "100.1",
@@ -19057,6 +18928,13 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"TL-309": {
+"loai": "LK",
+"dt": "100.0",
+"gia": 16787520818,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "TL-311": {
 "loai": "LK",
 "dt": "100.0",
@@ -19091,6 +18969,13 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"TL-343": {
+"loai": "LK",
+"dt": "100.0",
+"gia": 17276879243,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "TL-347": {
 "loai": "LK",
 "dt": "100.0",
@@ -19115,6 +19000,13 @@
 "dt": "100.0",
 "gia": 19142310171,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TL-383": {
+"loai": "LK",
+"dt": "150.0",
+"gia": 23425613062,
+"since": "09/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "TL-387": {
@@ -19839,6 +19731,13 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"VN48-206": {
+"loai": "LK",
+"dt": "100.0",
+"gia": 14184551930,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VN48-210": {
 "loai": "LK",
 "dt": "150.3",
@@ -19858,6 +19757,13 @@
 "dt": "100.0",
 "gia": 15104446784,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VN48-22": {
+"loai": "LK",
+"dt": "150.1",
+"gia": 19028110056,
+"since": "09/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VN48-222": {
@@ -20667,6 +20573,13 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"VN59-193": {
+"loai": "BTSL",
+"dt": "270.1",
+"gia": 29733484556,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VN59-204": {
 "loai": "SL",
 "dt": "291.0",
@@ -20699,6 +20612,13 @@
 "dt": "460.7",
 "gia": 68920511755,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VN59-224": {
+"loai": "BTSL",
+"dt": "282.3",
+"gia": 33529989537,
+"since": "09/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VN59-25": {
@@ -21677,6 +21597,13 @@
 "dt": "270.0",
 "gia": 31138670072,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VN89-13": {
+"loai": "BTĐL",
+"dt": "460.7",
+"gia": 57574304336,
+"since": "09/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VN89-16": {
