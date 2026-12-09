@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:41 09/12/2026",
+"updated": "16:46 09/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6404,11 +6404,6 @@
 "quy": "Độc quyền MD Land",
 "offers": [
 {
-"src": "VHS",
-"gia": 19405682057,
-"tcbg": "Thô"
-},
-{
 "src": "MD Land",
 "gia": 22091534346,
 "tcbg": "Thô"
@@ -6417,6 +6412,11 @@
 "src": "Đất Việt",
 "gia": 22091534346,
 "tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 22091534346,
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -6480,7 +6480,7 @@
 {
 "src": "VHS",
 "gia": 21847870179,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô"
 }
 ]
 },
@@ -7004,11 +7004,17 @@
 "src": [
 "VHS"
 ],
-"loai": "Biệt thự song lập",
+"loai": "Biệt thự Song lập",
 "dt": "144.0",
 "dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23962996815
+"tcbg": "Bàn giao thô",
+"huong": "Đông Nam",
+"gia": 23962996815,
+"bg": {
+"tttd": 21565069119,
+"tts": 19939738613,
+"vay": 22323556688
+}
 },
 "VX2-26": {
 "src": [
@@ -7164,9 +7170,16 @@
 "src": [
 "Home Plus"
 ],
-"loai": "SONG LẬP",
+"loai": "Biệt thự song lập",
 "dt": "144.0",
-"huong": "ĐÔNG NAM"
+"dtxd": "294.5",
+"huong": "Đông Nam",
+"gia": 24520224060,
+"bg": {
+"tttd": 22057000000,
+"tts": 20394000000,
+"vay": 22833000000
+}
 },
 "VX2-54": {
 "src": [
@@ -7490,6 +7503,21 @@
 "tcbg": "Thô"
 }
 ]
+},
+"VX3-28": {
+"src": [
+"Home Plus"
+],
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"huong": "Đông Nam",
+"gia": 24334551789,
+"bg": {
+"tttd": 21890000000,
+"tts": 20240000000,
+"vay": 22660000000
+}
 },
 "VX3-30": {
 "src": [
@@ -19710,13 +19738,6 @@
 "dt": "126.0",
 "dtxd": "249.0",
 "gia": 16922184898
-},
-"VX3-28": {
-"loai": "BT SL",
-"dt": "144.0",
-"gia": 24334551789,
-"since": "09/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VX3-36": {
 "since": "26/11/2026",
