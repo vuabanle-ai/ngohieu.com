@@ -270,28 +270,82 @@ $('nLots').textContent = VN(lots.length) + ' căn';
 // ---------- phân khu cao tầng Alumi: 7 tòa 39 tầng (4 tòa Premium hình chữ thập A1–A4, 3 tòa Elite chữ T) ----------
 const ALM_AV = ALM.available || {}, ALM_SD = ALM.sold || {};
 const towers = [];
-{ // mặt kính cắt từ phối cảnh CĐT (kính xanh, khung đứng xám đá), lặp theo tầng
-  const tex = new THREE.TextureLoader().load('mat-tien-alumi.jpg?v=1'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
+{ // dựng theo mô hình sa bàn tại nhà mẫu: thân kính sáng có dải đèn LED dọc, khung đứng xám đen ở đầu các cánh, băng đỏ tầng lánh nạn
   const FL = 39, FH = 3.3, HT = 6 + FL * FH;
   const rot = -(data.meta.towerRot || 0) * Math.PI / 180;
-  const boxes = () => [[0, 0, 66, 21], [0, 0, 21, 66]];   // mặt bằng tòa hình chữ thập (tổng mặt bằng Alumi)
+  const ftex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#d6dbe6'; g.fillRect(0, 0, 256, 512);
+    for (let y = 0; y < 512; y += 16) { g.fillStyle = 'rgba(70,80,100,.35)'; g.fillRect(0, y, 256, 2) }
+    for (let x = 0; x < 256; x += 16) { g.fillStyle = 'rgba(70,80,100,.22)'; g.fillRect(x, 0, 2, 512) }
+    for (const [x, col] of [[40, '#f3e6ff'], [104, '#ffffff'], [168, '#f6d9f2'], [216, '#e9f0ff']]) {   // dải đèn LED dọc
+      const gr = g.createLinearGradient(x - 7, 0, x + 7, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, col); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; for (let y = 0; y < 512; y += 16) if (Math.random() > .12) g.fillRect(x - 7, y + 3, 14, 10) }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t })();
+  const DARK = new THREE.MeshLambertMaterial({ color: 0x2b2e34 }), RED = new THREE.MeshLambertMaterial({ color: 0xb3262d, emissive: 0x3a0508 }), ROOF = new THREE.MeshLambertMaterial({ color: 0x4a4e56 });
+  const boxes = () => [[0, 0, 66, 21], [0, 0, 21, 66]];   // mặt bằng tòa hình chữ thập (mặt bằng tầng HĐMB)
   for (const T of data.meta.towers || []) {
     const grp = new THREE.Group(); grp.position.set(X(T.x), 0, Z(T.z)); grp.rotation.y = rot;
-    const n = T.toa ? Object.keys(ALM_AV).filter(c => c.startsWith(T.toa + '-')).length : 0;
+    const n = T.toa ? Object.keys(ALM_AV).filter(c => c.startsWith(T.toa + '-')).length : 0, ti = towers.length;
+    const tag = m => { m.userData.tower = ti; grp.add(m); return m };
     for (const [bx, bz, w, d] of boxes(T.shape)) {
-      const t2 = tex.clone(); t2.repeat.set(Math.max(1, w / 30), 1.55);
-      const gm = () => new THREE.MeshLambertMaterial({ map: t2, emissiveMap: t2, emissive: 0xffffff, emissiveIntensity: .35 });
-      const mat = [gm(), gm(), new THREE.MeshLambertMaterial({ color: 0xcfcac0 }), new THREE.MeshLambertMaterial({ color: 0xcfcac0 }), gm(), gm()];
-      const body = new THREE.Mesh(new THREE.BoxGeometry(w, HT, d), mat); body.position.set(bx, HT / 2, bz); grp.add(body);
-      const pod = new THREE.Mesh(new THREE.BoxGeometry(w + 6, 7, d + 6), new THREE.MeshLambertMaterial({ color: 0xe6e1d6 })); pod.position.set(bx, 3.5, bz); grp.add(pod);
-      body.userData.tower = towers.length; pod.userData.tower = towers.length;
+      const t2 = ftex.clone(); t2.needsUpdate = true; t2.repeat.set(Math.max(1, w / 16), FL / 32);
+      const gm = () => new THREE.MeshLambertMaterial({ map: t2, emissiveMap: t2, emissive: 0xffffff, emissiveIntensity: .42 });
+      const body = tag(new THREE.Mesh(new THREE.BoxGeometry(w, HT, d), [gm(), gm(), ROOF, ROOF, gm(), gm()])); body.position.set(bx, HT / 2, bz);
+      const pod = tag(new THREE.Mesh(new THREE.BoxGeometry(w + 6, 8, d + 6), new THREE.MeshLambertMaterial({ color: 0xe8e4dc }))); pod.position.set(bx, 4, bz);
+      const along = w > d;   // khung đen ở 2 đầu cánh, cao vượt mái như mô hình
+      for (const sg of [-1, 1]) {
+        for (const sc of [-1, 1]) { const fr = tag(new THREE.Mesh(new THREE.BoxGeometry(2.6, HT + 9, 2.6), DARK));   // cột khung đen ở góc đầu cánh
+          fr.position.set(bx + (along ? sg * w / 2 : sc * w / 2), (HT + 9) / 2, bz + (along ? sc * d / 2 : sg * d / 2)) }
+        const lin = tag(new THREE.Mesh(new THREE.BoxGeometry(along ? 2.6 : w + 2.6, 4, along ? d + 2.6 : 2.6), DARK)); lin.position.set(bx + (along ? sg * w / 2 : 0), HT + 7, bz + (along ? 0 : sg * d / 2));
+        for (const f of [13, 26]) { const rb = tag(new THREE.Mesh(new THREE.BoxGeometry(along ? 5 : w + 1.2, 2.4, along ? d + 1.2 : 5), RED));
+          rb.position.set(bx + (along ? sg * (w / 2 - 2) : 0), 6 + f * FH, bz + (along ? 0 : sg * (d / 2 - 2))) }
+      }
     }
-    const crown = new THREE.Mesh(new THREE.BoxGeometry(18, 7, 18), new THREE.MeshLambertMaterial({ color: n ? 0x25b768 : 0xb58a55 })); crown.position.set(0, HT + 3.5, 0);   // khung đỉnh màu đồng như phối cảnh crown.userData.tower = towers.length; grp.add(crown);
+    const top = tag(new THREE.Mesh(new THREE.BoxGeometry(16, 6, 16), DARK)); top.position.set(0, HT + 3, 0);
+    const crown = tag(new THREE.Mesh(new THREE.BoxGeometry(8, 2, 8), new THREE.MeshLambertMaterial({ color: n ? 0x25b768 : 0xb58a55, emissive: n ? 0x0b4d27 : 0x000000 }))); crown.position.set(0, HT + 7, 0);
     scene.add(grp); towers.push({ ...T, grp, n, h: HT });
     setTimeout(() => addLabel('day tw', T.name + (n ? ` · ${n} căn` : ''), X(T.x), HT + 14, Z(T.z), 0, 1700), 0);
   }
 }
 
+// ---------- công trình theo mô hình sa bàn tại nhà mẫu: 3 tòa TMDV cạnh Vành đai 3.5, khách sạn Onsen, các cụm chung cư Sunshine Marina ----------
+{ const winTex = (bg, lit, dark, rows = 64, cols = 16) => { const c = document.createElement('canvas'); c.width = 128; c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = bg; g.fillRect(0, 0, 128, 512); const cw = 128 / cols, rh = 512 / rows;
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { g.fillStyle = Math.random() < .62 ? lit : dark; g.fillRect(k * cw + 1.5, r * rh + 1.5, cw - 3, rh - 3) }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t };
+  const lm = (tex, rx, ry, k = .5) => { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return new THREE.MeshLambertMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: k }) };
+  const P = (x, z) => [X(x), Z(z)], ROOFC = new THREE.MeshLambertMaterial({ color: 0x55585f });
+  const lbl = (t, x, y, z) => setTimeout(() => addLabel('day tw lm', t, x, y, z, 0, 2600), 0);
+  // tòa thương mại dịch vụ cao cấp: mặt bằng tam giác bo, mái vát, kính vàng ấm
+  const TM = winTex('#8f8a76', '#ffe7a3', '#b9b195', 96, 12);
+  for (const [x, z, H, a] of [[430, 955, 168, .4], [640, 945, 150, -.3], [735, 958, 176, .9]]) {
+    const [sx, sz] = P(x, z), g = new THREE.Group(); g.position.set(sx, 0, sz); g.rotation.y = a;
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(20, 23, H, 3, 1), [lm(TM, 3, H / 40), ROOFC, ROOFC]); body.position.y = H / 2; g.add(body);
+    for (let i = 0; i < 3; i++) { const fin = new THREE.Mesh(new THREE.BoxGeometry(2.2, H + 6, 2.2), new THREE.MeshLambertMaterial({ color: 0x3a3c40 })); const an = i * Math.PI * 2 / 3; fin.position.set(Math.sin(an) * 21.5, (H + 6) / 2, Math.cos(an) * 21.5); g.add(fin) }
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(21, 21, 1.6, 3), new THREE.MeshLambertMaterial({ color: 0x3a3c40 })); cap.position.y = H + 4; cap.rotation.x = .18; g.add(cap);
+    const pod = new THREE.Mesh(new THREE.BoxGeometry(60, 12, 46), new THREE.MeshLambertMaterial({ color: 0xe9e4d8 })); pod.position.y = 6; g.add(pod);
+    scene.add(g);
+  }
+  lbl('Tòa thương mại dịch vụ cao cấp', ...P(640, 945).slice(0, 1), 190, P(640, 945)[1]);
+  // khách sạn Onsen: khối trắng ~15 tầng, mái Nhật 2 tầng ngói xám
+  { const [hx, hz] = [X(-101.5 + 585 * .9), Z(.7 + 872 * .9)], g = new THREE.Group(); g.position.set(hx, 0, hz); g.rotation.y = -.35;
+    const HW = winTex('#e9e6df', '#fff3cf', '#c8ccd2', 48, 16), H = 54;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(46, H, 18), [lm(HW, 1, 1, .35), lm(HW, 1, 1, .35), ROOFC, ROOFC, lm(HW, 3, 1, .35), lm(HW, 3, 1, .35)]); b.position.y = H / 2; g.add(b);
+    const RF = new THREE.MeshLambertMaterial({ color: 0x3d4047 });
+    for (const [y, sx, sz, h] of [[H, 58, 28, 7], [H + 9, 40, 20, 6], [H + 16.5, 22, 11, 7]]) { const r = new THREE.Mesh(new THREE.ConeGeometry(.7071, 1, 4, 1), RF); r.rotation.y = Math.PI / 4; r.scale.set(sx, h, sz); r.position.y = y + h / 2; g.add(r);
+      if (y > H) { const w = new THREE.Mesh(new THREE.BoxGeometry(sx * .62, 3.5, sz * .62), new THREE.MeshLambertMaterial({ color: 0xf3efe6, emissive: 0x3a2a10 })); w.position.y = y - 1.2; g.add(w) } }
+    const base = new THREE.Mesh(new THREE.BoxGeometry(70, 9, 34), new THREE.MeshLambertMaterial({ color: 0xeee9df })); base.position.y = 4.5; g.add(base);
+    scene.add(g); lbl('Khách sạn Onsen', hx, H + 34, hz) }
+  // các cụm chung cư Sunshine Marina (phân khu chưa mở bán), màu đèn theo mô hình: hồng đào, xanh lá, trắng
+  const CL = [['#f2d2bd', '#ffe1c8', '#d9b9a6', [[-110, 1030], [-60, 1012], [-10, 1030], [35, 1018]]], ['#cfe8c4', '#d9ffc2', '#a9cf9c', [[-150, 1118], [-122, 1092], [-90, 1130]]],
+    ['#eef0f2', '#ffffff', '#cfd4da', [[-285, 1320], [-245, 1345], [-210, 1315], [-385, 1410], [-335, 1432]]]];
+  for (const [bg, lit, dk, pts] of CL) { const tx = winTex(bg, lit, dk, 64, 14);
+    for (const [x, z] of pts) { const [sx, sz] = P(x, z), H = 96 + Math.round(Math.random() * 3) * 6;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(34, H, 15), [lm(tx, 1, H / 100, .55), lm(tx, 1, H / 100, .55), ROOFC, ROOFC, lm(tx, 2.2, H / 100, .55), lm(tx, 2.2, H / 100, .55)]);
+      m.position.set(sx, H / 2, sz); scene.add(m);
+      const k = new THREE.Mesh(new THREE.BoxGeometry(14, H + 4, 20), [lm(tx, .6, H / 100, .55), lm(tx, .6, H / 100, .55), ROOFC, ROOFC, lm(tx, .9, H / 100, .55), lm(tx, .9, H / 100, .55)]); k.position.set(sx, (H + 4) / 2, sz); scene.add(k) } }
+  lbl('Chung cư Sunshine Marina', ...P(-60, 1012).slice(0, 1), 130, P(-60, 1012)[1]);
+}
 // ---------- bảng hàng căn hộ Alumi: lưới tầng × căn + mặt bằng tầng từng tòa (HĐMB) ----------
 let MB = null, bhToa = null, bhSel = null;
 const tnum = t => { const m = /^(\d+)([A-Z]?)$/.exec(t) || [0, 0, '']; return +m[1] + (m[2] ? (m[2].charCodeAt(0) - 64) / 10 : 0) };
