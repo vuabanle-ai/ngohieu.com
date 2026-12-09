@@ -1,5 +1,5 @@
 {
- "updated": "15:56 09/12/2026",
+ "updated": "16:16 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -50,7 +50,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "HK-53": [
    "DML",
@@ -64,7 +65,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "HK-55": [
    "MDQC",
@@ -150,7 +152,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TC1-37": [
    "DML",
@@ -164,7 +167,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TC1-41": [
    "EC",
@@ -178,7 +182,8 @@
   "TC1-47": [
    "EC",
    "MICC",
-   "NSLQC"
+   "NSLQC",
+   "VHS"
   ],
   "TC1-49": [
    "DML",
@@ -192,7 +197,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TC1-50": [
    "DML",
@@ -211,6 +217,7 @@
    "RM",
    "SSM",
    "THP",
+   "VHS",
    "VIC"
   ],
   "TC1-54": [
@@ -272,7 +279,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TC1-80": [
    "MD",
@@ -413,7 +421,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TV-03": [
    "DVQC",
@@ -433,7 +442,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TV-07": [
    "DML",
@@ -447,7 +457,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TV-09": [
    "VIC"
@@ -464,7 +475,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TV-15": [
    "DMLQC",
@@ -484,7 +496,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TV-25": [
    "EC",
@@ -508,7 +521,8 @@
    "EC",
    "MH",
    "NSL",
-   "NSLQC"
+   "NSLQC",
+   "VHS"
   ],
   "ĐLTC-12": [
    "VIC"
@@ -1121,7 +1135,8 @@
    ],
    "boi_do": [
     "DML",
-    "MD"
+    "MD",
+    "VHS"
    ]
   },
   "TC2-32": {
@@ -1240,7 +1255,8 @@
    "boi_do": [
     "DML",
     "MD",
-    "NSL"
+    "NSL",
+    "VHS"
    ]
   },
   "TV-45": {
