@@ -1,5 +1,5 @@
 {
- "updated": "14:21 09/12/2026",
+ "updated": "14:26 09/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -258,7 +258,6 @@
    "DML",
    "DMLQC",
    "EC",
-   "MVQC",
    "NSL",
    "NSLQC",
    "VIC"
@@ -431,6 +430,7 @@
   "TV-03": [
    "DVQC",
    "MD",
+   "MVQC",
    "SSM"
   ],
   "TV-05": [
@@ -482,7 +482,6 @@
    "DML",
    "DMLQC",
    "EC",
-   "MVQC",
    "NSLQC",
    "SSM"
   ],
@@ -521,7 +520,6 @@
    "DMLQC",
    "EC",
    "MH",
-   "MVQC",
    "NSL",
    "NSLQC"
   ],
@@ -1062,7 +1060,6 @@
     "DML",
     "DMLQC",
     "MD",
-    "MVQC",
     "NSL"
    ]
   },
