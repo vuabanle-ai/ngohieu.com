@@ -278,7 +278,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     base = nb2 }
   if (CORNER.has(code)) tower = { k: CORNER.get(code) };
   const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = unitSlot(mk, code), ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
-    top = inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
+    top = CC ? base.map(p => [...p]) : inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
   const n = base.length;
   if (tower && (zone !== 'TD' || (!PRE.has(code) && parseInt(code.split('-')[1]) % 2))) {   // căn góc: Hưng Thịnh tháp mái chóp đá xám đen; Thời Đại xen kẽ mái chóp tối / mái bằng như phối cảnh CĐT
     const k = tower.k, pr = top.map(p => p[0] * k.dx + p[1] * k.dz), tp = clipHalf(top, k.dx, k.dz, Math.max(...pr) - ax.wid * .95, false);
@@ -295,7 +295,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const fl = dx * nz - dz * nx < 0 ? 1 : 0;   // ảnh mặt tiền luôn đọc trái → phải khi nhìn từ ngoài phố
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && sl >= 0, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1, ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front && !CC ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && sl >= 0, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1, ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, L = (P, Q, a) => [P[0] + (Q[0] - P[0]) * a, P[1] + (Q[1] - P[1]) * a];
       const b0 = L(p, q, a0), b1 = L(p, q, a1), t1 = L(s2, r, a1), t0 = L(s2, r, a0), c = front ? AR.r : AR.s;
       quad([b0[0], hb, b0[1]], [b1[0], hb, b1[1]], [t1[0], h, t1[1]], [t0[0], h, t0[1]], [nx / nl, ny / nl, nz / nl], CC ? [CUV(u0, vb), CUV(u1, vb), CUV(u1, 1), CUV(u0, 1)] : img ? [IU(sl, fl, vb), IU(sl, 1 - fl, vb), IU(sl, 1 - fl, 1), IU(sl, fl, 1)] : [[U(c, 0), 0], [U(c, 1), 0], [U(c, 1), 1], [U(c, 0), 1]]) } }
