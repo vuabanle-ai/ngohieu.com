@@ -241,7 +241,7 @@ const KHE = (() => { const rows = new Map(), out = new Map();
   for (const r of rows.values()) { if (r.length < 4) continue; r.sort((a, b) => a.n - b.n); const ws = r.map(u => u.w).sort((a, b) => a - b), med = ws[ws.length >> 1];
     const wide = u => u.w > med + 1.5 && u.w < med * 2.4;
     r.forEach((u, i) => { if (!wide(u)) return; for (const j of [i - 1, i + 1]) { const v = r[j]; if (!v || !wide(v)) continue; const dx = v.x - u.x, dz = v.z - u.z, dl = Math.hypot(dx, dz); if (dl > u.w + v.w) continue;
-      out.set(u.c, { gx: dx / dl, gz: dz / dl, hw: med + .8 }); break } }) }
+      out.set(u.c, { gx: dx / dl, gz: dz / dl, hw: med + .3 }); break } }) }
   // căn góc: căn đầu/cuối dãy → vát góc phía ngã tư như phối cảnh CĐT
   const ctr = k => { const r = rows.get(k); if (!r) return null; let x = 0, z = 0; r.forEach(u => { x += u.x; z += u.z }); return [x / r.length, z / r.length] };
   for (const [k, r] of rows) { const ok = r.filter(u => u.w >= 3); if (ok.length < 3) continue; const [pre, par] = k.split('|'), opp = ctr(pre + '|' + (1 - par));
