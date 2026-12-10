@@ -1,5 +1,5 @@
 {
- "updated": "17:21 09/12/2026",
+ "updated": "08:41 10/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -180,7 +180,6 @@
    "MD"
   ],
   "TC1-47": [
-   "EC",
    "MICC",
    "NSLQC",
    "VHS"
@@ -262,7 +261,6 @@
   ],
   "TC1-76": [
    "DMLQC",
-   "EC",
    "NSL",
    "NSLQC",
    "VIC"
@@ -427,6 +425,7 @@
   "TV-03": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MVQC",
    "SSM"
@@ -480,7 +479,6 @@
    "VHS"
   ],
   "TV-15": [
-   "EC",
    "NSLQC",
    "SSM"
   ],
