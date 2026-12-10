@@ -1,0 +1,14 @@
+{
+ "phoi_canh": [
+  {"ten": "Phối cảnh Sky Tower B", "anh": "anh-msq.jpg", "tai": "anh-msq.jpg"},
+  {"ten": "Tổng quan dự án", "anh": "tong-quan-msq.jpg", "tai": "tong-quan-msq.jpg"},
+  {"ten": "Mặt bằng tiện ích River Quarter", "anh": "tmb-river-quarter.jpg", "tai": "tmb-river-quarter.jpg"},
+  {"ten": "Mặt bằng tiện ích Park Quarter", "anh": "tmb-park-quarter.jpg", "tai": "tmb-park-quarter.jpg"},
+  {"ten": "Mặt bằng tiện ích Sky Tower B", "anh": "tien-ich-sky-tower-b.jpg", "tai": "tien-ich-sky-tower-b.jpg"},
+  {"ten": "Phối cảnh tòa Sky Tower B", "anh": "sky-tower-b.jpg", "tai": "sky-tower-b.jpg"}
+ ],
+ "csbh": [
+  {"ten": "Chính sách bán hàng căn hộ & shop TMDV", "anh": "csbh-msq.jpg", "tai": "csbh-msq.jpg"}
+ ],
+ "csbh_note": "Chính sách áp dụng theo thông báo của chủ đầu tư Masterise Homes, có thể thay đổi."
+}

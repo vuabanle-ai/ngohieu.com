@@ -26,6 +26,7 @@ T={
 '/du-an/The-Parkland/':('The Parkland Imperia Ocean City – Bảng giá, quỹ căn, bảng tầng','The Parkland','Imperia Ocean City'),
 '/du-an/Gamuda-Central-Park/':('Gamuda Central Park tháp Brighton – Bảng giá, quỹ căn, mặt bằng','Gamuda Central Park','Gamuda City Yên Sở'),
 '/du-an/Maison-Privee/':('Maison Privée Tây Hồ Tây – Bảng giá, quỹ căn, bảng tầng','Maison Privée','Maison Privee'),
+'/du-an/Masteri-Sky-Quarter/':('Masteri Sky Quarter Wonder City – Bảng giá, quỹ căn thấp tầng, Sky Tower','Masteri Sky Quarter','Masteri Wonder City Đan Phượng'),
 '/du-an/Imperia-The-Cityon/':('The CityOn Imperia Ocean Park 3 – Bảng giá, quỹ căn, bảng tầng','The CityOn','Imperia CityOn'),
 }
 OLD={'/du-an/Ocean-City/','/du-an/Ocean-Park-2/','/du-an/Ocean-Park-3/','/du-an/Imperia-The-Parkland/'}

@@ -18,7 +18,7 @@ export const PROJECTS = [
  {id:'lumiere-spring-bay',name:'Lumière Spring Bay',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
  {id:'masteri-lakeside',name:'Masteri Lakeside',dev:'Masterise Homes',area:'Vinhomes Ocean Park 1, Hà Nội',type:'cao',tags:[]},
  {id:'masteri-trinity',name:'Masteri Trinity Square',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
- {id:'masteri-sky-quarter',name:'Masteri Sky Quarter',dev:'Masterise Homes',area:'Vinhomes Wonder City, Đan Phượng',type:'cao',tags:['moi']},
+ {id:'masteri-sky-quarter',name:'Masteri Sky Quarter',dev:'Masterise Homes',area:'Vinhomes Wonder City, Đan Phượng, Hà Nội',type:'ca-hai',tags:['hot','moi'],quy:'/du-an/Masteri-Sky-Quarter/quy-hang.json',img:'/du-an/Masteri-Sky-Quarter/anh-msq.jpg',saban:'/du-an/Masteri-Sky-Quarter/',note:'Thấp tầng River Quarter (HH5) & Park Quarter (HH6): Triplex, Duplex, Simplex, Shop TMDV từng lô · mặt bằng tầng Sky Tower B, Sky Tower A · quỹ căn tổng hợp các đại lý'},
  {id:'masteri-era',name:'Masteri Era Landmark',dev:'Masterise Homes',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'cao',tags:[]},
  {id:'masteri-ocp2',name:'Masteri Ocean Park 2',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
  {id:'lumiere-prime-hills',name:'Lumière Prime Hills',dev:'Masterise Homes',area:'Cổ Loa, Đông Anh, Hà Nội',type:'cao',tags:[]},
