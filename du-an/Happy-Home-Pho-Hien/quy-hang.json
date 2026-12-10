@@ -1,5 +1,5 @@
 {
- "updated": "09:56 10/12/2026",
+ "updated": "11:36 10/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -51,7 +51,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "HK-53": [
    "DML",
@@ -66,7 +67,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "HK-55": [
    "MDQC",
@@ -153,7 +155,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TC1-37": [
    "DML",
@@ -168,7 +171,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TC1-41": [
    "EC",
@@ -196,7 +200,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TC1-50": [
    "DML",
@@ -231,7 +236,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TC1-66": [
    "EC",
@@ -275,7 +281,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TC1-80": [
    "MD",
@@ -418,7 +425,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TV-03": [
    "DML",
@@ -431,7 +439,8 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VIC"
   ],
   "TV-05": [
    "DML",
@@ -446,7 +455,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TV-07": [
    "DML",
@@ -461,9 +471,7 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
-  ],
-  "TV-09": [
+   "VHS",
    "VIC"
   ],
   "TV-13": [
@@ -479,7 +487,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TV-15": [
    "SSM"
@@ -497,7 +506,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VIC"
   ],
   "TV-25": [
    "EC",
@@ -845,6 +855,10 @@
    "since": "30/11/2026",
    "why": "không còn trên bảng hàng"
   },
+  "TV-09": {
+   "since": "10/12/2026",
+   "why": "bôi đỏ"
+  },
   "TV-11": {
    "since": "05/12/2026",
    "why": "không còn trên bảng hàng"
@@ -1069,7 +1083,8 @@
     "MD",
     "NSL",
     "RM",
-    "SSM"
+    "SSM",
+    "VIC"
    ],
    "boi_do": [
     "MV"
@@ -1230,16 +1245,6 @@
    ],
    "boi_do": [
     "MD"
-   ]
-  },
-  "TV-09": {
-   "dq": [
-    "VIC"
-   ],
-   "boi_do": [
-    "MD",
-    "THP",
-    "VHS"
    ]
   },
   "TV-15": {
