@@ -203,7 +203,7 @@ const facade = (() => {
     archWin(x0 + 78, 260, 100, 600, '#f6f2ea', '#4f6272') }
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   // ảnh mặt đứng thật của CĐT, cắt TỪNG CĂN theo đúng thứ tự trên bản vẽ (2 hàng dưới của atlas, ô rộng 128px)
-  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=5';
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=6';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -218,6 +218,8 @@ function unitSlot(m, code) { const seq = SLOT[m]; if (!seq) return -1; const [p,
   if (m === 'SHD' || m === 'LKB') return seq[(RUN.has(code) ? RUN.get(code) : k) % N];   // Thời Đại: mỗi lô giữa hai khe ốp đúng thứ tự 6 căn trong phối cảnh CĐT
   if (N <= 2) return seq[k % N];   // Thời Đại: lặp đúng nhịp khung trắng từng cặp căn như phối cảnh CĐT
   if (k === 0) return seq[0]; if (k === last) return seq[N - 1]; return seq[1 + (k - 1) % (N - 2)] }
+// mặt ngoài căn góc Thời Đại: ảnh phối cảnh CĐT (2 ô liền nhau 51–52 của atlas, rộng 256px)
+const CUV = (a, v) => [(21 * 128 + 2 + a * 252) / (CW_ * NCOL), IU(51, 0, v)[1], 1];
 const U = (c, a) => (c * CW_ + 3 + a * (CW_ - 6)) / (CW_ * NCOL);   // u trong một cột atlas (chừa mép chống loang)
 const faceDot = (a, b, c, n) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
   return (uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] };
@@ -269,7 +271,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     if (Math.max(...pr) - cut > .8) { const g0 = poly.map(([x, z]) => [X(x), Z(z)]), gd = clipHalf(g0, k.gx, k.gz, cut - .25, false), hs = clipHalf(base, k.gx, k.gz, cut, true);
       if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
       if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
-  let tower = null;
+  let tower = null; const CC = zone === 'TD' && CORNER.has(code);
   if (CORNER.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.ex + (p[1] - cz) * k.ez + .6 * ((p[0] - cx) * k.fx + (p[1] - cz) * k.fz));
     const order = sc.map((v, i) => i).sort((a, b) => sc[b] - sc[a]), cut = new Set(k.fx || k.fz ? [order[0]] : [order[0], order[1]]), nb2 = [];
     const eMin = Math.min(...base.map((p, i) => Math.hypot(base[(i + 1) % base.length][0] - p[0], base[(i + 1) % base.length][1] - p[1])).filter(v => v > 1.5)), c = Math.min(3.2, eMin * .38);
@@ -287,18 +289,18 @@ for (const [code, t, poly, zone, dt] of data.lots) {
   for (let i = 0; i < n; i++) { const p = base[i], q = base[(i + 1) % n]; const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const fl = dx * nz - dz * nx < 0 ? 1 : 0;   // ảnh mặt tiền luôn đọc trái → phải khi nhìn từ ngoài phố
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, col = front ? AR.f : AR.s, img = front && sl >= 0, nb = img ? 1 : Math.max(1, Math.round(len / (front ? A.bay : 4)));
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, col = front ? AR.f : AR.s, img = front && sl >= 0, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : Math.max(1, Math.round(len / (front ? A.bay : 4))), ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, x0 = p[0] + dx * a0, z0 = p[1] + dz * a0, x1 = p[0] + dx * a1, z1 = p[1] + dz * a1;
-      quad([x0, 0, z0], [x1, 0, z1], [x1, hb, z1], [x0, hb, z0], [nx, 0, nz], img ? [IU(sl, fl, 0), IU(sl, 1 - fl, 0), IU(sl, 1 - fl, vb), IU(sl, fl, vb)] : [[U(col, 0), 0], [U(col, 1), 0], [U(col, 1), 1], [U(col, 0), 1]]) } }
+      quad([x0, 0, z0], [x1, 0, z1], [x1, hb, z1], [x0, hb, z0], [nx, 0, nz], CC ? [CUV(u0, 0), CUV(u1, 0), CUV(u1, vb), CUV(u0, vb)] : img ? [IU(sl, fl, 0), IU(sl, 1 - fl, 0), IU(sl, 1 - fl, vb), IU(sl, fl, vb)] : [[U(col, 0), 0], [U(col, 1), 0], [U(col, 1), 1], [U(col, 0), 1]]) } }
   // mái mansard: mặt nghiêng từ mép thân lên đỉnh lùi vào
   for (let i = 0; i < n; i++) { const p = base[i], q = base[(i + 1) % n], r = top[(i + 1) % n], s2 = top[i];
     const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const fl = dx * nz - dz * nx < 0 ? 1 : 0;   // ảnh mặt tiền luôn đọc trái → phải khi nhìn từ ngoài phố
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && sl >= 0, nb = img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1;
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && sl >= 0, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1, ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, L = (P, Q, a) => [P[0] + (Q[0] - P[0]) * a, P[1] + (Q[1] - P[1]) * a];
       const b0 = L(p, q, a0), b1 = L(p, q, a1), t1 = L(s2, r, a1), t0 = L(s2, r, a0), c = front ? AR.r : AR.s;
-      quad([b0[0], hb, b0[1]], [b1[0], hb, b1[1]], [t1[0], h, t1[1]], [t0[0], h, t0[1]], [nx / nl, ny / nl, nz / nl], img ? [IU(sl, fl, vb), IU(sl, 1 - fl, vb), IU(sl, 1 - fl, 1), IU(sl, fl, 1)] : [[U(c, 0), 0], [U(c, 1), 0], [U(c, 1), 1], [U(c, 0), 1]]) } }
+      quad([b0[0], hb, b0[1]], [b1[0], hb, b1[1]], [t1[0], h, t1[1]], [t0[0], h, t0[1]], [nx / nl, ny / nl, nz / nl], CC ? [CUV(u0, vb), CUV(u1, vb), CUV(u1, 1), CUV(u0, 1)] : img ? [IU(sl, fl, vb), IU(sl, 1 - fl, vb), IU(sl, 1 - fl, 1), IU(sl, fl, 1)] : [[U(c, 0), 0], [U(c, 1), 0], [U(c, 1), 1], [U(c, 0), 1]]) } }
   // mặt mái trên cùng (tô màu loại căn / tình trạng)
   { const v2 = top.map(p => new THREE.Vector2(p[0], p[1])), tr = THREE.ShapeUtils.triangulateShape(v2, []);
     const uw = [U(6, .5), .5]; for (const [a, b, c] of tr) tri([[top[a][0], h, top[a][1]], uw], [[top[b][0], h, top[b][1]], uw], [[top[c][0], h, top[c][1]], uw], [0, 1, 0]) }
