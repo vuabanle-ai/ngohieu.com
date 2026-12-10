@@ -117,7 +117,14 @@ const facade = (() => {
     g.restore() };
   body(0, 4, .27); body(1, 4, .31); body(2, 3, .34);
   // tường hồi: trơn, có gờ tầng và ô cửa nhỏ
-  { const x0 = 3 * CW_; g.fillStyle = CREAM; g.fillRect(x0, 0, CW_, CH_); for (let k = 1; k < 4; k++) { g.fillStyle = LINE; g.fillRect(x0, k * CH_ / 4, CW_, 6) } g.fillStyle = '#fffdf8'; g.fillRect(x0, 0, CW_, 26) }
+  // tường hồi tân cổ điển (đầu dãy Hưng Thịnh, theo phối cảnh CĐT): tường kem, tầng 1 trát gờ ngang, mỗi tầng một cửa sổ cao có lan can sắt đen
+  { const x0 = 3 * CW_, gh = CH_ * .29, fh = (CH_ - gh) / 3; g.fillStyle = CREAM; g.fillRect(x0, 0, CW_, CH_);
+    g.fillStyle = '#e6dccb'; g.fillRect(x0, CH_ - gh, CW_, gh); for (let y = CH_ - gh + 22; y < CH_; y += 26) { g.fillStyle = '#d8ccb7'; g.fillRect(x0, y, CW_, 3) }
+    g.fillStyle = '#fffdf8'; g.fillRect(x0, 0, CW_, 22);
+    for (let k = 0; k < 3; k++) { const y = k * fh; g.fillStyle = LINE; g.fillRect(x0, y + fh - 8, CW_, 8);
+      g.fillStyle = FRAME; g.fillRect(x0 + 74, y + fh * .14, 108, fh * .7); g.fillStyle = GLASS; g.fillRect(x0 + 82, y + fh * .17, 92, fh * .64);
+      g.fillStyle = FRAME; g.fillRect(x0 + 126, y + fh * .17, 4, fh * .64); g.fillStyle = IRON; for (let xx = x0 + 70; xx < x0 + 186; xx += 9) g.fillRect(xx, y + fh * .58, 3, fh * .22); g.fillRect(x0 + 66, y + fh * .58, 124, 4) }
+    g.fillStyle = '#2c3137'; g.fillRect(x0 + 70, CH_ - gh * .82, 116, gh * .72) }
   // mái mansard: ngói đá xám + cửa sổ áp mái
   { const x0 = 4 * CW_; g.fillStyle = '#4d535b'; g.fillRect(x0, 0, CW_, CH_); g.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < CH_; k += 26) g.fillRect(x0, k, CW_, 3);
     g.fillStyle = '#f6f2ea'; g.fillRect(x0 + 78, 300, 100, 560); g.beginPath(); g.moveTo(x0 + 66, 310); g.lineTo(x0 + 128, 230); g.lineTo(x0 + 190, 310); g.fill(); g.fillStyle = GLASS; g.fillRect(x0 + 92, 330, 72, 500); g.fillStyle = '#f6f2ea'; g.fillRect(x0 + 126, 330, 4, 500) }
@@ -144,7 +151,12 @@ const facade = (() => {
 
   { const x0 = 10 * CW_; g.fillStyle = '#3f454c'; g.fillRect(x0, 0, CW_, CH_); g.fillStyle = 'rgba(255,255,255,.07)'; for (let k = 8; k < CW_; k += 22) g.fillRect(x0 + k, 0, 3, CH_);   // mái kim loại sóng đứng
     g.fillStyle = '#5d7080'; g.fillRect(x0 + 40, 260, CW_ - 80, 520); g.fillStyle = '#f7f7f4'; g.fillRect(x0 + 34, 254, CW_ - 68, 8); g.fillRect(x0 + 34, 778, CW_ - 68, 8) }   // ô kính lớn tầng tum
-  { const x0 = 11 * CW_; g.fillStyle = '#f2f2ef'; g.fillRect(x0, 0, CW_, CH_); for (let k = 1; k < 4; k++) { g.fillStyle = '#dcdfe2'; g.fillRect(x0, k * CH_ / 4, CW_, 5) } g.fillStyle = '#3a4047'; g.fillRect(x0, 0, CW_, 30) }
+  // tường hồi hiện đại (đầu dãy Thời Đại, theo phối cảnh CĐT): tường xám be, cửa kính dài, lam gỗ, tầng 1 đồng sẫm
+  { const x0 = 11 * CW_, gh = CH_ * .29, fh = (CH_ - gh) / 3; g.fillStyle = '#e9e5de'; g.fillRect(x0, 0, CW_, CH_);
+    g.fillStyle = '#7a6a58'; g.fillRect(x0, CH_ - gh, CW_, gh); g.fillStyle = '#3a3a36'; g.fillRect(x0 + 30, CH_ - gh * .85, CW_ - 60, gh * .8);
+    g.fillStyle = '#b08a5a'; for (let xx = x0 + 12; xx < x0 + 58; xx += 9) g.fillRect(xx, 30, 4, CH_ - gh - 40);
+    for (let k = 0; k < 3; k++) { const y = k * fh; g.fillStyle = '#d6d0c6'; g.fillRect(x0, y + fh - 6, CW_, 6); g.fillStyle = '#f7f6f2'; g.fillRect(x0 + 80, y + fh * .1, 150, fh * .78); g.fillStyle = '#56636e'; g.fillRect(x0 + 88, y + fh * .14, 134, fh * .7); g.fillStyle = '#f7f6f2'; g.fillRect(x0 + 153, y + fh * .14, 4, fh * .7) }
+    g.fillStyle = '#5a5046'; g.fillRect(x0, 0, CW_, 22) }
 
 
   // ======== mặt ngoài theo mẫu nhà CĐT (tài liệu đào tạo 09/11/2026) — vẽ đè lên các cột cũ ========
@@ -497,6 +509,7 @@ function placeLabels() {
 
 // ---------- camera moves ----------
 let anim = null;
+window.__sbView = (code, dist = 120, pol = 1.25, az = .35) => { const L = byCode.get(code); if (L) { if (FLAT) $('bRot').click(); setTimeout(() => flyTo(L.cx, L.cz, dist, pol, az), 50) } };
 function flyTo(tx, tz, dist, pol = .9, az = .35) {
   if (FLAT) { pol = FP; az = 0; dist *= KF() }
   const t0 = performance.now(), fromT = controls.target.clone(), fromP = camera.position.clone();
