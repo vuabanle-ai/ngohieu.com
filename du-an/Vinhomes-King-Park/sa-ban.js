@@ -733,6 +733,7 @@ renderer.setAnimationLoop(t => {
   controls.update();
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = edges.material.opacity > .01 }
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on;
+    { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = showCode) }
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
   placeBadges(); renderer.render(scene, camera); placeLabels();
 });
