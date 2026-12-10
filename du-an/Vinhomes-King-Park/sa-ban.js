@@ -191,14 +191,14 @@ const facade = (() => {
     archWin(x0 + 78, 260, 100, 600, '#f6f2ea', '#4f6272') }
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   // ảnh mặt đứng thật của CĐT, cắt TỪNG CĂN theo đúng thứ tự trên bản vẽ (2 hàng dưới của atlas, ô rộng 128px)
-  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=2';
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=3';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
 const lots = []; let vtx = 0;
 const byCode = new Map();
 const P_ = [], N_ = [], U_ = [], C_ = [];
-const SLOT = {"LKA": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "SHC": [10, 11, 12, 13, 14, 15], "LKE": [16, 17, 18, 19, 20, 21, 22, 23, 24], "SL1": [25, 26], "SHB": [27, 28, 29, 30, 31, 32], "LKB": [33, 34, 35, 36], "SHD": [37, 38, 39]};   // mẫu → các ô ảnh mặt tiền từng căn, theo thứ tự trái → phải trên mặt đứng CĐT
+const SLOT = {"LKA": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "SHC": [10, 11, 12, 13, 14, 15], "LKE": [16, 17, 18, 19, 20, 21, 22, 23, 24], "SL1": [25, 26], "SHB": [27, 28, 29, 30], "LKB": [31, 32, 33, 34], "SHD": [35, 36, 37, 38]};   // mẫu → các ô ảnh mặt tiền từng căn, theo thứ tự trái → phải trên mặt đứng CĐT
 const IU = (sl, a, v) => { const r = Math.floor(sl / 30), c = sl % 30; return [(c * 128 + 2 + a * 124) / (CW_ * NCOL), (2 - r) / 3 - 1 / 3 + (.004 + v * .992) / 3, 1] };
 // thứ tự căn trong một dãy: cùng tiền tố + cùng chẵn/lẻ là một hàng nhà liền nhau
 const ROWN = new Map(); for (const [c] of data.lots) { const [p, n] = c.split('-'), k = p + '|' + (parseInt(n) % 2); ROWN.set(k, Math.max(ROWN.get(k) || 0, Math.floor((parseInt(n) - 1) / 2))) }
@@ -265,7 +265,7 @@ $('nLots').textContent = VN(lots.length) + ' căn';
 
 let mode = (Object.keys(AVL).length + Object.keys(SOLD).length) ? 'mo-ban' : 'kt', sel = -1, hov = -1;
 // màu mái thật theo phối cảnh CĐT: Thời Đại mái bằng màu be, Hưng Thịnh mái mansard xám đá
-const ROOF_TD = new THREE.Color(0xd9c4a6), ROOF_HT = new THREE.Color(0x6c7178);
+const ROOF_TD = new THREE.Color(0xd8cdbb), ROOF_HT = new THREE.Color(0xc9bba6);
 function roofCol(L) {
   if (L.i === sel) return SEL;
   if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : DIM;
@@ -332,7 +332,7 @@ function drawRoofs() {
   roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); roofMeshes.length = 0;
   const priced = mode === 'mo-ban' ? lots.filter(L => L.av && tttd(AVL[L.code])) : [];
   const ps = new Set(priced);
-  atlas(lots.filter(L => !ps.has(L)), 128, 40, L => [[L.code, mode === 'kt' && L.zone !== 'TD' ? '#ffffff' : L.sd ? '#3d3f44' : '#1c1d21', .5, .6]]);
+  atlas(lots.filter(L => !ps.has(L)), 128, 40, L => [[L.code,  L.sd ? '#3d3f44' : '#1c1d21', .5, .6]]);
   // căn còn hàng: mã căn + ô đỏ giá TTTĐ
   atlas(priced, 256, 84, L => [[L.code, '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]]);
 }
@@ -582,8 +582,8 @@ $('cardX').onclick = () => select(null);
 
 // ---------- ảnh kiến trúc mặt tiền theo mẫu nhà CĐT ----------
 const MAU = {   // m → [ảnh phối cảnh, ảnh mặt đứng, ghi chú]
-  'LKB': ['LKB', null, 'Phân khu Thời Đại · mẫu LKB · mặt tiền 6m'],
-  'SHB/SHD': ['SHB', 'SHB-2', 'Phân khu Thời Đại · mẫu SHB (căn góc 2 mặt tiền: SHD) · mặt tiền 6m'],
+  'LKB': ['TD-lien-ke', 'TD-thoi-dai-4-8', 'Phân khu Thời Đại · mẫu LKB hiện đại · mặt tiền 6m'],
+  'SHB/SHD': ['TD-tinh-hoa', 'TD-thoi-dai-4-8', 'Phân khu Thời Đại · shophouse SHB (căn góc 2 mặt tiền: SHD) · mặt tiền 6m'],
   'LKA': ['LKA', 'LKA-md', 'Hưng Thịnh A · mẫu LKA · mặt tiền 5m · cao 17,5m'],
   'SHC': ['SHC', 'SHC-md', 'Hưng Thịnh A · mẫu SHC · mặt tiền 6m · cao 17,5m'],
   'LKE': ['LKE', 'LKE-md', 'Hưng Thịnh B · mẫu LKE · mặt tiền 5m · cao 17,5m'],
@@ -596,7 +596,7 @@ function mauNha(L) {
   if (!M) { el.hidden = true; return }
   el.hidden = false;
   const shd = m === 'SHB/SHD' && L.pre === 'TD';   // dãy góc phía nam Thời Đại: mẫu SHD 2 mặt tiền
-  const p = shd ? 'SHD' : M[0];
+  const p = M[0];
   $('mnT').textContent = 'Kiến trúc mặt tiền · mẫu ' + (shd ? 'SHD' : m);
   $('mnImg').src = 'mau-nha/' + p + '.jpg'; $('mnImg').alt = 'Phối cảnh mẫu nhà ' + p;
   $('mnA').href = 'mau-nha/' + p + '.jpg';
@@ -702,7 +702,7 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 function legend() {
   const items = mode === 'mo-ban'
     ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], [DIM.getStyle(), 'Chưa có trên bảng hàng', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
-    : mode === 'kt' ? [['#' + ROOF_TD.getHexString(), 'Thời Đại · hiện đại, mái bằng', lots.filter(l => l.zone === 'TD').length], ['#' + ROOF_HT.getHexString(), 'Hưng Thịnh · tân cổ điển, mái mansard', lots.filter(l => l.zone !== 'TD').length]]
+    : mode === 'kt' ? [['#' + ROOF_TD.getHexString(), 'Thời Đại · hiện đại, mái bằng', lots.filter(l => l.zone === 'TD').length], ['#' + ROOF_HT.getHexString(), 'Hưng Thịnh · tân cổ điển, mái mansard xám', lots.filter(l => l.zone !== 'TD').length]]
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
