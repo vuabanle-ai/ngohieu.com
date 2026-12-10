@@ -236,10 +236,12 @@ function inset(poly, D) {   // lùi từng cạnh đa giác lồi vào trong D[i
   return ok ? out : poly.map(([x, z]) => [cx + (x - cx) * .75, cz + (z - cz) * .75]);
 }
 // căn xẻ khe: hai căn rộng đứng cạnh nhau giữa dãy → mỗi căn chỉ xây phần thân chuẩn, phần dôi ra phía khe là sân vườn (theo mặt bằng & phối cảnh CĐT)
-const CORNER = new Map(), RUN = new Map();
+const CORNER = new Map(), RUN = new Map(), PRE = new Set();
 const KHE = (() => { const rows = new Map(), out = new Map();
   for (const [c, , p] of data.lots) { const [pre, ns] = c.split('-'), n = parseInt(ns); if (!(n > 0)) continue; const k = pre + '|' + n % 2;
     let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1] }); x /= p.length; z /= p.length; const a = lotAxis(p);
+    // lô căn góc đã vát sẵn trên mặt bằng CĐT (diện tích < 85% hình chữ nhật bao): không phải căn xẻ khe
+    const ar = Math.abs(THREE.ShapeUtils.area(p.map(q => new THREE.Vector2(q[0], q[1])))); if (ar < .85 * a.len * a.wid) { PRE.add(c); continue }
     if (!rows.has(k)) rows.set(k, []); rows.get(k).push({ c, n, x, z, ux: a.ux, uz: a.uz, w: Math.min(a.wid, a.len) }) }
   for (const r of rows.values()) { if (r.length < 4) continue; r.sort((a, b) => a.n - b.n); const ws = r.map(u => u.w).sort((a, b) => a - b), med = ws[ws.length >> 1];
     const wide = u => u.w > med + 1.5 && u.w < med * 2.4;
@@ -271,8 +273,8 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     if (Math.max(...pr) - cut > .8) { const g0 = poly.map(([x, z]) => [X(x), Z(z)]), gd = clipHalf(g0, k.gx, k.gz, cut - .25, false), hs = clipHalf(base, k.gx, k.gz, cut, true);
       if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
       if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
-  let tower = null; const CC = zone === 'TD' && CORNER.has(code);
-  if (CORNER.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.ex + (p[1] - cz) * k.ez + .6 * ((p[0] - cx) * k.fx + (p[1] - cz) * k.fz));
+  let tower = null; const CC = zone === 'TD' && (CORNER.has(code) || PRE.has(code));
+  if (CORNER.has(code) && !PRE.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.ex + (p[1] - cz) * k.ez + .6 * ((p[0] - cx) * k.fx + (p[1] - cz) * k.fz));
     const order = sc.map((v, i) => i).sort((a, b) => sc[b] - sc[a]), cut = new Set(k.fx || k.fz ? [order[0]] : [order[0], order[1]]), nb2 = [];
     const eMin = Math.min(...base.map((p, i) => Math.hypot(base[(i + 1) % base.length][0] - p[0], base[(i + 1) % base.length][1] - p[1])).filter(v => v > 1.5)), c = Math.min(3.2, eMin * .38);
     base.forEach((p, i) => { if (!cut.has(i)) { nb2.push(p); return } const a = base[(i + base.length - 1) % base.length], b = base[(i + 1) % base.length], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
