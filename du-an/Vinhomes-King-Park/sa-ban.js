@@ -263,10 +263,13 @@ const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new TH
 scene.add(edges);
 $('nLots').textContent = VN(lots.length) + ' căn';
 
-let mode = (Object.keys(AVL).length + Object.keys(SOLD).length) ? 'mo-ban' : 'loai', sel = -1, hov = -1;
+let mode = (Object.keys(AVL).length + Object.keys(SOLD).length) ? 'mo-ban' : 'kt', sel = -1, hov = -1;
+// màu mái thật theo phối cảnh CĐT: Thời Đại mái bằng màu be, Hưng Thịnh mái mansard xám đá
+const ROOF_TD = new THREE.Color(0xd9c4a6), ROOF_HT = new THREE.Color(0x6c7178);
 function roofCol(L) {
   if (L.i === sel) return SEL;
   if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : DIM;
+  if (mode === 'kt') return L.zone === 'TD' ? ROOF_TD : ROOF_HT;
   if (L.sd) return SD;
   return new THREE.Color(TYPE[L.t].roof);
 }
@@ -329,7 +332,7 @@ function drawRoofs() {
   roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); roofMeshes.length = 0;
   const priced = mode === 'mo-ban' ? lots.filter(L => L.av && tttd(AVL[L.code])) : [];
   const ps = new Set(priced);
-  atlas(lots.filter(L => !ps.has(L)), 128, 40, L => [[L.code, L.sd ? '#3d3f44' : '#1c1d21', .5, .6]]);
+  atlas(lots.filter(L => !ps.has(L)), 128, 40, L => [[L.code, mode === 'kt' && L.zone !== 'TD' ? '#ffffff' : L.sd ? '#3d3f44' : '#1c1d21', .5, .6]]);
   // căn còn hàng: mã căn + ô đỏ giá TTTĐ
   atlas(priced, 256, 84, L => [[L.code, '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]]);
 }
@@ -699,6 +702,7 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 function legend() {
   const items = mode === 'mo-ban'
     ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], [DIM.getStyle(), 'Chưa có trên bảng hàng', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
+    : mode === 'kt' ? [['#' + ROOF_TD.getHexString(), 'Thời Đại · hiện đại, mái bằng', lots.filter(l => l.zone === 'TD').length], ['#' + ROOF_HT.getHexString(), 'Hưng Thịnh · tân cổ điển, mái mansard', lots.filter(l => l.zone !== 'TD').length]]
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
