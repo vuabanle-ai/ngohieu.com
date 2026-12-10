@@ -233,6 +233,7 @@ function inset(poly, D) {   // lùi từng cạnh đa giác lồi vào trong D[i
   return ok ? out : poly.map(([x, z]) => [cx + (x - cx) * .75, cz + (z - cz) * .75]);
 }
 // căn xẻ khe: hai căn rộng đứng cạnh nhau giữa dãy → mỗi căn chỉ xây phần thân chuẩn, phần dôi ra phía khe là sân vườn (theo mặt bằng & phối cảnh CĐT)
+const CORNER = new Map();
 const KHE = (() => { const rows = new Map(), out = new Map();
   for (const [c, , p] of data.lots) { const [pre, ns] = c.split('-'), n = parseInt(ns); if (!(n > 0)) continue; const k = pre + '|' + n % 2;
     let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1] }); x /= p.length; z /= p.length; const a = lotAxis(p);
@@ -241,11 +242,17 @@ const KHE = (() => { const rows = new Map(), out = new Map();
     const wide = u => u.w > med + 1.5 && u.w < med * 2.4;
     r.forEach((u, i) => { if (!wide(u)) return; for (const j of [i - 1, i + 1]) { const v = r[j]; if (!v || !wide(v)) continue; const dx = v.x - u.x, dz = v.z - u.z, dl = Math.hypot(dx, dz); if (dl > u.w + v.w) continue;
       out.set(u.c, { gx: dx / dl, gz: dz / dl, hw: med + .8 }); break } }) }
+  // căn góc: căn đầu/cuối dãy → vát góc phía ngã tư như phối cảnh CĐT
+  const ctr = k => { const r = rows.get(k); if (!r) return null; let x = 0, z = 0; r.forEach(u => { x += u.x; z += u.z }); return [x / r.length, z / r.length] };
+  for (const [k, r] of rows) { const ok = r.filter(u => u.w >= 3); if (ok.length < 3) continue; const [pre, par] = k.split('|'), opp = ctr(pre + '|' + (1 - par));
+    for (const [u, v] of [[ok[0], ok[1]], [ok[ok.length - 1], ok[ok.length - 2]]]) { let ex = u.x - v.x, ez = u.z - v.z; const el = Math.hypot(ex, ez) || 1; ex /= el; ez /= el;
+      let fx = -ez, fz = ex; if (opp) { if ((u.x - opp[0]) * fx + (u.z - opp[1]) * fz < 0) { fx = -fx; fz = -fz } } else fx = fz = 0;
+      CORNER.set(u.c, { ex, ez, fx, fz }) } }
   return out })();
 function clipHalf(poly, gx, gz, c, keepLess) { const f = p => (p[0] * gx + p[1] * gz - c) * (keepLess ? 1 : -1), out = [];
   for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], fa = f(a), fb = f(b); if (fa <= 0) out.push(a); if ((fa < 0) !== (fb < 0) && fa !== fb) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) } }
   return out }
-const GARDENS = [];
+const GARDENS = [], TOWERS = [];
 for (const [code, t, poly, zone, dt] of data.lots) {
   const start = P_.length / 3;
   let cx = 0, cz = 0; poly.forEach(([x, z]) => { cx += X(x); cz += Z(z) }); cx /= poly.length; cz /= poly.length;
@@ -256,9 +263,20 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     if (Math.max(...pr) - cut > .8) { const g0 = poly.map(([x, z]) => [X(x), Z(z)]), gd = clipHalf(g0, k.gx, k.gz, cut - .25, false), hs = clipHalf(base, k.gx, k.gz, cut, true);
       if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
       if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
+  let tower = null;
+  if (CORNER.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.ex + (p[1] - cz) * k.ez + .6 * ((p[0] - cx) * k.fx + (p[1] - cz) * k.fz));
+    const order = sc.map((v, i) => i).sort((a, b) => sc[b] - sc[a]), cut = new Set(k.fx || k.fz ? [order[0]] : [order[0], order[1]]), nb2 = [];
+    const eMin = Math.min(...base.map((p, i) => Math.hypot(base[(i + 1) % base.length][0] - p[0], base[(i + 1) % base.length][1] - p[1])).filter(v => v > 1.5)), c = Math.min(3.2, eMin * .38);
+    base.forEach((p, i) => { if (!cut.has(i)) { nb2.push(p); return } const a = base[(i + base.length - 1) % base.length], b = base[(i + 1) % base.length], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+      nb2.push([p[0] + (a[0] - p[0]) * c / la, p[1] + (a[1] - p[1]) * c / la], [p[0] + (b[0] - p[0]) * c / lb, p[1] + (b[1] - p[1]) * c / lb]) });
+    base = nb2; tower = { k, ci: [...cut].map(i => base.length) } }
   const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = unitSlot(mk, code), ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
     top = inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
   const n = base.length;
+  if (tower && (zone !== 'TD' || parseInt(code.split('-')[1]) <= 2)) {   // Thời Đại: căn góc đầu dãy mái chóp tối, căn góc cuối dãy mái bằng vát góc (như phối cảnh CĐT)
+    const k = tower.k, fx = k.fx || k.fz ? k.fx : 0, fz = k.fx || k.fz ? k.fz : 0;   // Hưng Thịnh: tháp góc mái chóp đá xám đen
+    let tp = top; if (fx || fz) { const pr = top.map(p => p[0] * fx + p[1] * fz), w = ax.wid * .95; tp = clipHalf(top, fx, fz, Math.max(...pr) - w, false) }
+    if (tp.length >= 3) TOWERS.push({ p: tp, y: h, hh: Math.min(4.2, ax.wid * .5) }) }
   // tường thân: chia theo bước cột; cạnh ngang lô (mặt tiền/mặt hậu) dùng mặt đứng, cạnh dọc dùng tường hồi
   for (let i = 0; i < n; i++) { const p = base[i], q = base[(i + 1) % n]; const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
@@ -299,6 +317,13 @@ if (GARDENS.length) { const gp = [], hp = [], tl = [];
     trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.14, .18, 2.6, 5), new THREE.MeshLambertMaterial({ color: 0x7a5a3c }), tl.length);
   tl.forEach(([x, z], i) => { o.scale.set(1, 1, 1); o.rotation.set(0, i, 0); o.position.set(x, 1.3, z); o.updateMatrix(); trunk.setMatrixAt(i, o.matrix); o.position.set(x, 3.4, z); o.scale.set(1, 1.15, 1); o.updateMatrix(); crown.setMatrixAt(i, o.matrix) });
   scene.add(trunk, crown) }
+// mái chóp tháp góc (phối cảnh CĐT): chóp bát giác đá xám đen trên căn góc Hưng Thịnh
+if (TOWERS.length) { const tp = [];
+  for (const T of TOWERS) { let mx = 0, mz = 0; T.p.forEach(q => { mx += q[0]; mz += q[1] }); mx /= T.p.length; mz /= T.p.length;
+    const ap = [mx, T.y + T.hh, mz], eav = T.p.map(q => [q[0] + (q[0] - mx) * .08, T.y - .05, q[1] + (q[1] - mz) * .08]);
+    for (let i = 0; i < eav.length; i++) tp.push(...eav[i], ...eav[(i + 1) % eav.length], ...ap) }
+  const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(tp, 3)); tg.computeVertexNormals();
+  scene.add(new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ color: 0x3d434a, side: THREE.DoubleSide, flatShading: true }))) }
 const merged = new THREE.BufferGeometry();
 merged.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); merged.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3));
 merged.setAttribute('uv', new THREE.Float32BufferAttribute(U_, 2)); merged.setAttribute('color', new THREE.Float32BufferAttribute(C_, 3));
