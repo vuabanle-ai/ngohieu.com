@@ -232,12 +232,30 @@ function inset(poly, D) {   // lùi từng cạnh đa giác lồi vào trong D[i
   const ok = out.every(([x, z]) => Math.hypot(x - cx, z - cz) < 60) && Math.abs(THREE.ShapeUtils.area(out.map(p => new THREE.Vector2(...p)))) > 4;
   return ok ? out : poly.map(([x, z]) => [cx + (x - cx) * .75, cz + (z - cz) * .75]);
 }
+// căn xẻ khe: hai căn rộng đứng cạnh nhau giữa dãy → mỗi căn chỉ xây phần thân chuẩn, phần dôi ra phía khe là sân vườn (theo mặt bằng & phối cảnh CĐT)
+const KHE = (() => { const rows = new Map(), out = new Map();
+  for (const [c, , p] of data.lots) { const [pre, ns] = c.split('-'), n = parseInt(ns); if (!(n > 0)) continue; const k = pre + '|' + n % 2;
+    let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1] }); x /= p.length; z /= p.length; const a = lotAxis(p);
+    if (!rows.has(k)) rows.set(k, []); rows.get(k).push({ c, n, x, z, ux: a.ux, uz: a.uz, w: Math.min(a.wid, a.len) }) }
+  for (const r of rows.values()) { if (r.length < 4) continue; r.sort((a, b) => a.n - b.n); const ws = r.map(u => u.w).sort((a, b) => a - b), med = ws[ws.length >> 1];
+    const wide = u => u.w > med + 1.5 && u.w < med * 2.4;
+    r.forEach((u, i) => { if (!wide(u)) return; for (const j of [i - 1, i + 1]) { const v = r[j]; if (!v || !wide(v)) continue; const dx = v.x - u.x, dz = v.z - u.z, dl = Math.hypot(dx, dz); if (dl > u.w + v.w) continue;
+      out.set(u.c, { gx: dx / dl, gz: dz / dl, hw: med + .8 }); break } }) }
+  return out })();
+function clipHalf(poly, gx, gz, c, keepLess) { const f = p => (p[0] * gx + p[1] * gz - c) * (keepLess ? 1 : -1), out = [];
+  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], fa = f(a), fb = f(b); if (fa <= 0) out.push(a); if ((fa < 0) !== (fb < 0) && fa !== fb) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) } }
+  return out }
+const GARDENS = [];
 for (const [code, t, poly, zone, dt] of data.lots) {
   const start = P_.length / 3;
   let cx = 0, cz = 0; poly.forEach(([x, z]) => { cx += X(x); cz += Z(z) }); cx /= poly.length; cz /= poly.length;
   // co nhẹ để tách từng căn
   let base = poly.map(([x, z]) => [cx + (X(x) - cx) * .94, cz + (Z(z) - cz) * .94]);
   if (THREE.ShapeUtils.area(base.map(p => new THREE.Vector2(p[0], p[1]))) < 0) base = base.reverse();
+  if (KHE.has(code)) { const k = KHE.get(code), pr = base.map(p => p[0] * k.gx + p[1] * k.gz), cut = Math.min(...pr) + k.hw * .97;
+    if (Math.max(...pr) - cut > .8) { const g0 = poly.map(([x, z]) => [X(x), Z(z)]), gd = clipHalf(g0, k.gx, k.gz, cut - .25, false), hs = clipHalf(base, k.gx, k.gz, cut, true);
+      if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
+      if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
   const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = unitSlot(mk, code), ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
     top = inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
   const n = base.length;
@@ -264,6 +282,23 @@ for (const [code, t, poly, zone, dt] of data.lots) {
   const L = { zone: zone || '?', dt, poly, ax: lotAxis(top), code, t, i: lots.length, start, n: cnt, cx: tx, cz: tz, h, area, pre: code.split('-')[0], av: !!AVL[code], sd: !!SOLD[code], ck: !!CHK[code] };
   lots.push(L); byCode.set(code, L); vtx += cnt;
 }
+// sân vườn căn xẻ khe: thảm cỏ + hàng rào cây xanh thấp + cây bóng mát
+if (GARDENS.length) { const gp = [], hp = [], tl = [];
+  for (const G of GARDENS) { const p = G.p, tr = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q[0], q[1])), []);
+    for (const [a, b, c] of tr) for (const i of [a, b, c]) gp.push(p[i][0], .14, p[i][1]);
+    for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], onCut = Math.abs(a[0] * G.gx + a[1] * G.gz - G.cut) < .05 && Math.abs(b[0] * G.gx + b[1] * G.gz - G.cut) < .05, l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (onCut || l < .3) continue; hp.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, l, Math.atan2(b[1] - a[1], b[0] - a[0])]) }
+    let mx = 0, mz = 0; p.forEach(q => { mx += q[0]; mz += q[1] }); mx /= p.length; mz /= p.length;
+    const ux = -G.gz, uz = G.gx; let lo = 1e9, hi = -1e9; p.forEach(q => { const t = (q[0] - mx) * ux + (q[1] - mz) * uz; lo = Math.min(lo, t); hi = Math.max(hi, t) });
+    const nT = hi - lo > 11 ? 2 : 1; for (let k = 0; k < nT; k++) { const t = nT === 1 ? 0 : (k ? .25 : -.25) * (hi - lo); tl.push([mx + ux * t, mz + uz * t]) } }
+  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); gg.computeVertexNormals();
+  scene.add(new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ color: 0x74a94c, side: THREE.DoubleSide })));
+  const o = new THREE.Object3D(), hedge = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .9, .35), new THREE.MeshLambertMaterial({ color: 0x3f6f2f }), hp.length);
+  hp.forEach(([x, z, l, r], i) => { o.position.set(x, .45, z); o.rotation.set(0, -r, 0); o.scale.set(l, 1, 1); o.updateMatrix(); hedge.setMatrixAt(i, o.matrix) }); scene.add(hedge);
+  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.25, 0), new THREE.MeshLambertMaterial({ color: 0x4f8a3a, flatShading: true }), tl.length),
+    trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.14, .18, 2.6, 5), new THREE.MeshLambertMaterial({ color: 0x7a5a3c }), tl.length);
+  tl.forEach(([x, z], i) => { o.scale.set(1, 1, 1); o.rotation.set(0, i, 0); o.position.set(x, 1.3, z); o.updateMatrix(); trunk.setMatrixAt(i, o.matrix); o.position.set(x, 3.4, z); o.scale.set(1, 1.15, 1); o.updateMatrix(); crown.setMatrixAt(i, o.matrix) });
+  scene.add(trunk, crown) }
 const merged = new THREE.BufferGeometry();
 merged.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); merged.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3));
 merged.setAttribute('uv', new THREE.Float32BufferAttribute(U_, 2)); merged.setAttribute('color', new THREE.Float32BufferAttribute(C_, 3));
