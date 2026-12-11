@@ -9,7 +9,6 @@ CT1A.SP-10,Còn hàng,TMDV,,109.5,353.0,HT tầng 1,Tây Bắc,20574407951,HP La
 CT1B.SP-12,Còn hàng,,,109.5,353.0,HT tầng 1,,20275903898,QL,Độc quyền QL,
 CT1C.SP-14,Còn hàng,TMDV,,132.0,406.4,HT tầng 1,Tây Bắc,25691920916,HP Land,,
 CT1C.SP-16,Còn hàng,TMDV,,132.0,406.4,HT tầng 1,Tây Bắc,25691920916,HP Land,,
-CT3.SP-04,Còn hàng,TMDV,,92.5,344.5,HT tầng 1,Tây Nam,15916118011,HP Land,,
 CT3.SP-12,Còn hàng,TMDV,,92.5,344.5,HT tầng 1,Tây Nam,16027508701,HP Land,,
 NN6.SP-03,Còn hàng,TMDV,,96.0,331.8,HT tầng 1,Tây Bắc,18778766796,HP Land,,
 NN6.SP-20,Còn hàng,TMDV,,96.0,343.8,HT tầng 1,Đông Nam,19268795886,HP Land,,
@@ -25,6 +24,8 @@ TP2.2.SP-28,Còn hàng,TMDV,,155.9,463.8,HT tầng 1,Tây Nam,28373031946,HP Lan
 TP2.2.SP-30,Còn hàng,,,155.9,464.2,HT tầng 1,,28377870186,QL,Độc quyền QL,
 TP4.1.SP-08,Còn hàng,TMDV,,108.0,293.4,HT tầng 1,Tây Bắc,19821898923,HP Land,,
 TP4.1.SP-16,Còn hàng,TMDV,,108.0,293.4,HT tầng 1,Tây Bắc,19754639907,HP Land,,
+TP4.1.SP1-12,Còn hàng,TMDV,,127.1,490.8,HT tầng 1,Đông Nam,23691321893,HP Land,,
+TP4.1.SP1-24,Còn hàng,TMDV,,181.7,456.4,HT tầng 1,Tây Nam - Đông Nam,34884787527,HP Land,,
 TV1.SP-07,Còn hàng,TMDV,,95.0,376.9,Thô hoàn thiện cơ bản tầng 1,Tây Bắc,15610088119,HP Land,,
 TV1.SP-09,Còn hàng,TMDV,,95.0,386.5,Thô hoàn thiện cơ bản tầng 1,Tây Bắc,15775017682,HP Land,,
 TV1.SP-11,Còn hàng,TMDV,,95.0,386.5,Thô hoàn thiện cơ bản tầng 1,Tây Bắc,15719826050,HP Land,,
@@ -41,7 +42,6 @@ TV3B.SP-08,Còn hàng,TMDV,,105.0,302.7,HT tầng 1,Tây Bắc,18208194301,HP La
 TV3C.SP-09,Còn hàng,TMDV,,90.0,301.1,HT tầng 1,Đông Nam,15968554683,HP Land,,
 TV3C.SP-10,Còn hàng,TMDV,,105.0,302.7,HT tầng 1,Tây Bắc,18077412966,HP Land,,
 TV3D.SP-07,Còn hàng,TMDV,,105.0,302.7,HT tầng 1,Đông Nam,18268350246,HP Land,,
-TĐ6.SP-16,Còn hàng,TMDV,,105.0,386.5,Thô hoàn thiện cơ bản tầng 1,Tây Nam,16794610777,HP Land,,
 TĐ6.SP-22,Còn hàng,TMDV,,163.0,447.7,Thô hoàn thiện cơ bản tầng 1,Đông Nam,30598454741,HP Land,,
 VĐ12.SP-02,Còn hàng,TMDV,,105.6,436.7,Thô hoàn thiện cơ bản tầng 1,Đông Nam,18973755342,HP Land,,
 VĐ12.SP-03,Còn hàng,TMDV,,105.1,451.6,Thô hoàn thiện cơ bản tầng 1,Tây Bắc,17811397214,HP Land,,
@@ -98,6 +98,7 @@ CT1A.SP-19,Đã bán,,,135.4,72.0,HT tầng 1,,25866704521,,"nguồn bảng hàn
 CT1B.SP-02,Đã bán,,,,362.2,HT tầng 1,,28698583394,,"nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)",04/12/2026
 CT1B.SP-04,Đã bán,,,,351.4,HT tầng 1,,23805547677,,"nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)",04/12/2026
 CT1B.SP-14,Đã bán,TMDV,,82.5,,,,15802104394,,không còn trên bảng hàng đại lý,01/12/2026
+CT3.SP-04,Đã bán,TMDV,,92.5,,,,15916118011,,không còn trên bảng hàng đại lý,11/12/2026
 HG-07,Đã bán,Liền kề,,80.0,320.6,Thô,,25185604697,,"đại lý bôi đỏ / ghi đã bán: HD Homes, Mai Việt",30/11/2026
 HG-12,Đã bán,Liền kề,,80.0,320.6,Thô,,25060131624,,hàng lâu dài đã hết,11/12/2026
 HG-20,Đã bán,,,,498.3,Thô,,,,hàng lâu dài đã hết,11/12/2026
@@ -266,6 +267,7 @@ TĐ4-29,Đã bán,Liền kề,,80.0,324.6,HT=>Thô,,28137552502,,đại lý bôi
 TĐ4-30,Đã bán,Liền kề,,80.0,324.6,Thô,,23028915687,,đại lý bôi đỏ / ghi đã bán: Tân Long,30/11/2026
 TĐ4-34,Đã bán,Liền kề,,80.0,324.6,Thô,,23274376247,,đại lý bôi đỏ / ghi đã bán: Tân Long,30/11/2026
 TĐ4-43,Đã bán,Liền kề,,115.5,441.3,Thô,,37851869953,,hàng lâu dài đã hết,11/12/2026
+TĐ6.SP-16,Đã bán,TMDV,,105.0,,,,16794610777,,không còn trên bảng hàng đại lý,11/12/2026
 TĐ7-01,Đã bán,Đơn lập,,344.5,666.2,,,,,đại lý bôi đỏ / ghi đã bán: MICC,30/11/2026
 TĐ7-03,Đã bán,Liền kề,,102.0,,,,41000000000,,đại lý bôi đỏ / ghi đã bán: Tân Long,30/11/2026
 TĐ7-05,Đã bán,Liền kề,,85.0,,,,32300000000,,đại lý bôi đỏ / ghi đã bán: Tân Long,30/11/2026
