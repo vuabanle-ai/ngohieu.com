@@ -312,3 +312,12 @@ dialog.dn[data-che="dn"] .dk-only{display:none}
 #amthuc .am-t small{display:none}
 .goi-y button{font-size:12.5px;padding:3px 10px}
 @media(max-width:640px){.hang{margin:2px 0}.hang-t{font-size:11px}.hang-c button,.row-f button{font-size:12.5px!important;min-height:30px!important;padding:0 10px!important}}
+dialog.dd{width:min(560px,calc(100% - 16px));padding:12px;border-radius:20px}
+.dd-h{margin-bottom:8px}
+.dd-back{border:0;background:#1f4a32;color:#fff;font:700 14.5px "Be Vietnam Pro",sans-serif;border-radius:999px;padding:9px 16px;cursor:pointer}
+.dd-t{display:block;font:800 15px "Be Vietnam Pro",sans-serif;margin:4px 2px 8px;color:#1f2a22}
+.dd-map{height:min(58dvh,460px);border-radius:14px;overflow:hidden;background:#eef2ec}
+.dd-map iframe{width:100%;height:100%;border:0}
+.dd-b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dd-go{flex:1;text-align:center;background:#1a73e8;color:#fff;text-decoration:none;font:700 14.5px "Be Vietnam Pro",sans-serif;border-radius:999px;padding:11px 14px}
+.dd-back2{flex:none;border:1.5px solid #dfe7da;background:#fff;color:#1f2a22;font:600 14px "Be Vietnam Pro",sans-serif;border-radius:999px;padding:10px 14px;cursor:pointer}

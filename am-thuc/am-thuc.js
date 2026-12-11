@@ -583,4 +583,27 @@
   setTimeout(() => { veDn(); taiSao(); }, 400);
   if (location.hash && DS.find(y => y.id === location.hash.slice(1))) moChiTiet(location.hash.slice(1));
   $('#dCt').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
+  // Chỉ đường: mở hộp xem đường đi ngay trong trang, có nút quay lại trang ẩm thực (không bị đẩy sang Google Maps)
+  (function () {
+    const vi = lang === 'vi';
+    const d = document.createElement('dialog'); d.id = 'dDd'; d.className = 'dd';
+    d.innerHTML = '<div class="dd-h"><button type="button" class="dd-back">← ' + (vi ? 'Quay lại trang ẩm thực' : 'Back to food guide') + '</button></div>' +
+      '<b class="dd-t"></b><div class="dd-map"><iframe title="Đường đi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
+      '<div class="dd-b"><a class="dd-go" target="_blank" rel="noopener">🧭 ' + (vi ? 'Mở Google Maps để đi' : 'Open in Google Maps') + '</a>' +
+      '<button type="button" class="dd-back2">' + (vi ? 'Chọn quán khác' : 'Pick another place') + '</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.dd-back,.dd-back2')) { d.close(); d.querySelector('iframe').src = 'about:blank'; } });
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="https://www.google.com/maps/dir/"]');
+      if (!a || e.ctrlKey || e.metaKey) return;
+      e.preventDefault(); e.stopPropagation();
+      const u = new URL(a.href), dest = u.searchParams.get('destination') || '';
+      const q = DS.find(y => a.closest('[data-id]') && y.id === a.closest('[data-id]').dataset.id) || DS.find(y => y.id === st.sel);
+      d.querySelector('.dd-t').textContent = '📍 ' + (q ? q.n : (vi ? 'Đường đến quán' : 'Directions'));
+      d.querySelector('iframe').src = 'https://maps.google.com/maps?' + (ME ? 'saddr=' + ME[0] + ',' + ME[1] + '&daddr=' : 'q=') + encodeURIComponent(dest) + '&z=15&output=embed';
+      d.querySelector('.dd-go').href = a.href;
+      const ct = document.getElementById('dCt'); if (ct && ct.open) ct.close();
+      d.showModal();
+    }, true);
+  })();
 })();
