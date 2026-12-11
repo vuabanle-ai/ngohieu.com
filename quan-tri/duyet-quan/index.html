@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Duyệt quán đăng ký – ngohieu.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:#1f2a22;background:#f6f4ee}
+header{background:#1f4a32;color:#fff;padding:14px max(4vw,16px);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:19px}header small{opacity:.85}main{max-width:980px;margin:auto;padding:18px max(4vw,14px) 60px}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(30,30,35,.07);padding:16px 18px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 6px}.mut{color:#6b7077;font-size:13.5px}
+input,select,textarea{font:inherit;border:1.5px solid #dfe7da;border-radius:10px;padding:9px 11px;width:100%;background:#fff}
+label{display:block;font-weight:600;font-size:13.5px;margin:10px 0 4px}
+button{font:700 14.5px "Be Vietnam Pro",sans-serif;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#1f4a32;color:#fff}
+button.phu{background:#fff;color:#1f2a22;border:1.5px solid #dfe7da}button.do{background:#fff;color:#b42318;border:1.5px solid #f3c7c3}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.anh{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.anh img{height:150px;border-radius:10px;object-fit:cover;background:#eee}
+dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:8px 0}dt{color:#6b7077}dd{margin:0}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:#fff4d6;color:#8a5a00}
+.tag.ok{background:#dff3e4;color:#1f6b35}.tag.bo{background:#eee;color:#666}
+.loi{color:#b42318;font-size:13.5px;margin-top:8px}.uid{font-family:monospace;background:#f1f1ee;padding:2px 6px;border-radius:6px;user-select:all}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{background:#fff;color:#1f2a22;border:1.5px solid #dfe7da}.tabs button.on{background:#1f4a32;color:#fff}
+</style>
+<script src="/am-thuc/data.js?v=dq1"></script>
+</head><body>
+<header><b>Duyệt quán đăng ký</b><small id="ai">Chưa đăng nhập</small></header>
+<main>
+ <div class="card" id="boxDn">
+  <h2>Đăng nhập quản trị</h2>
+  <p class="mut">Dùng số điện thoại quản trị và mật khẩu của tài khoản ngohieu.com. Lần đầu chưa có tài khoản thì bấm "Tạo tài khoản".</p>
+  <form id="fDn"><label>Số điện thoại</label><input id="sdt" inputmode="tel" autocomplete="username" placeholder="0914 669 669">
+  <label>Mật khẩu</label><input id="mk" type="password" autocomplete="current-password" minlength="6">
+  <div class="row"><button type="submit">Đăng nhập</button><button type="button" class="phu" id="btnTao">Tạo tài khoản</button></div>
+  <div class="loi" id="loiDn"></div></form>
+ </div>
+ <div id="boxDs" hidden>
+  <div class="tabs"><button class="on" data-loc="cho">Chờ duyệt</button><button data-loc="duyet">Đã duyệt</button><button data-loc="bo">Đã bỏ</button><button class="phu" id="btnThoat" style="margin-left:auto">Đăng xuất</button></div>
+  <div id="ds"></div>
+ </div>
+</main>
+<script type="module">
+import { FIREBASE, ADMIN_PHONE } from '/firebase-config.js?v=2';
+const V='10.12.2';
+const [{initializeApp,getApps},A,F]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+const app=getApps().length?getApps()[0]:initializeApp(FIREBASE);const auth=A.getAuth(app);auth.languageCode='vi';const db=F.getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toE164=raw=>{let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('84'))d=d.slice(2);if(d.startsWith('0'))d=d.slice(1);return /^\d{9}$/.test(d)?'+84'+d:null};
+const mailOf=e=>e.slice(1)+'@u.ngohieu.com';
+const KHU={'ecopark':'Ecopark','vinhomes-ocean-park-1':'Ocean Park 1','vinhomes-ocean-park-2':'Ocean Park 2','vinhomes-ocean-park-3':'Ocean Park 3'};
+const nm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const LOI={'auth/invalid-credential':'Sai số điện thoại hoặc mật khẩu.','auth/email-already-in-use':'Số này đã có tài khoản, bấm Đăng nhập.','auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','permission-denied':'Tài khoản này chưa có quyền quản trị (cần cấp quyền trong quy tắc Firebase).'};
+let LOC='cho',DS=[];
+async function vao(tao){const e=toE164($('sdt').value),mk=$('mk').value;$('loiDn').textContent='';
+ if(!e){$('loiDn').textContent='Số điện thoại chưa đúng.';return}
+ if(e!==ADMIN_PHONE){$('loiDn').textContent='Trang này chỉ dành cho số quản trị.';return}
+ try{tao?await A.createUserWithEmailAndPassword(auth,mailOf(e),mk):await A.signInWithEmailAndPassword(auth,mailOf(e),mk)}catch(er){$('loiDn').textContent=LOI[er.code]||er.code||er.message}}
+$('fDn').addEventListener('submit',ev=>{ev.preventDefault();vao(false)});$('btnTao').onclick=()=>vao(true);
+$('btnThoat').onclick=()=>A.signOut(auth);
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;LOC=b.dataset.loc;document.querySelectorAll('.tabs [data-loc]').forEach(x=>x.classList.toggle('on',x===b));ve()});
+A.onAuthStateChanged(auth,async u=>{
+ $('boxDn').hidden=!!u;$('boxDs').hidden=!u;
+ $('ai').innerHTML=u?'Đã đăng nhập · mã tài khoản <span class="uid">'+esc(u.uid)+'</span>':'Chưa đăng nhập';
+ if(u)tai();
+});
+async function tai(){$('ds').innerHTML='<div class="card mut">Đang tải…</div>';
+ try{const s=await F.getDocs(F.collection(db,'quan_dk'));DS=[];s.forEach(d=>DS.push({id:d.id,...d.data()}));DS.sort((a,b)=>(b.t?.seconds||0)-(a.t?.seconds||0));ve()}
+ catch(er){$('ds').innerHTML='<div class="card loi">Không đọc được danh sách: '+esc(LOI[er.code]||er.code||er.message)+'</div>'}}
+function goiY(p){const ds=(window.AT_QUAN||{})[p.khu]||[];const a=nm(p.ten).split(/[^a-z0-9]+/).filter(w=>w.length>1&&!['nha','hang','quan','nhat','ecopark','vinhomes','ocean','park'].includes(w));
+ let best=null,bs=0;for(const x of ds){const b=nm(x.n);const sc=a.filter(w=>b.includes(w)).length;if(sc>bs){bs=sc;best=x}}return bs?best:null}
+function ve(){const L=DS.filter(p=>(p.tt||'cho')===LOC);
+ if(!L.length){$('ds').innerHTML='<div class="card mut">Không có phiếu nào.</div>';return}
+ $('ds').innerHTML=L.map(p=>{const ds=(window.AT_QUAN||{})[p.khu]||[];const g=goiY(p);
+  return `<div class="card" data-id="${p.id}"><h2>${esc(p.ten)} <span class="tag ${p.tt==='duyet'?'ok':p.tt==='bo'?'bo':''}">${p.tt==='duyet'?'Đã duyệt':p.tt==='bo'?'Đã bỏ':'Chờ duyệt'}</span></h2>
+  <div class="mut">${p.t?new Date(p.t.seconds*1000).toLocaleString('vi-VN'):''} · ${esc(KHU[p.khu]||p.khu)}</div>
+  <dl><dt>Địa chỉ</dt><dd>${esc(p.dc)}</dd><dt>Loại</dt><dd>${esc(p.loai)}</dd><dt>Giờ</dt><dd>${esc(p.gio)}</dd><dt>Điện thoại</dt><dd>${esc(p.sdt)}</dd>
+  <dt>Ship</dt><dd>${p.ship?'Có':'Không'}</dd><dt>Món</dt><dd>${esc(p.mon)||'–'}</dd><dt>Web/fanpage</dt><dd>${esc(p.web)||'–'}</dd><dt>Ghi chú</dt><dd>${esc(p.gc)||'–'}</dd>${p.q?`<dt>Gắn với quán</dt><dd>${esc(p.q)}</dd>`:''}</dl>
+  <div class="anh">${(p.anh||[]).map(a=>`<img src="${esc(a)}" alt="">`).join('')||'<span class="mut">Không có ảnh</span>'}</div>
+  ${p.tt==='duyet'?'':`<label>Đăng ảnh vào quán</label><select class="chon">${ds.map(x=>`<option value="${esc(x.id)}" ${g&&g.id===x.id?'selected':''}>${esc(x.n)} — ${esc(x.a||'')}</option>`).join('')}</select>
+  <p class="mut">Quán chưa có trong danh sách thì báo Claude thêm quán mới trước, rồi quay lại duyệt.</p>
+  <div class="row"><button class="duyet">Duyệt &amp; đăng ảnh</button>${p.tt==='bo'?'':'<button class="do bo">Bỏ phiếu này</button>'}</div><div class="loi"></div>`}</div>`}).join('')}
+async function nen(src){const im=new Image();im.src=src;await im.decode();const W=Math.min(720,im.naturalWidth);const c=document.createElement('canvas');c.width=W;c.height=Math.round(im.naturalHeight*W/im.naturalWidth);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.62);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.7);return u}
+$('ds').addEventListener('click',async e=>{const card=e.target.closest('[data-id]');if(!card)return;const p=DS.find(x=>x.id===card.dataset.id);const loi=card.querySelector('.loi');
+ if(e.target.closest('.bo')){if(!confirm('Bỏ phiếu đăng ký này?'))return;try{await F.updateDoc(F.doc(db,'quan_dk',p.id),{tt:'bo'});p.tt='bo';ve()}catch(er){loi.textContent=LOI[er.code]||er.code}return}
+ const b=e.target.closest('.duyet');if(!b)return;const q=card.querySelector('.chon').value;if(!q){loi.textContent='Chọn quán trước.';return}
+ b.disabled=true;b.textContent='Đang đăng…';
+ try{const anh=[];for(const a of (p.anh||[]))anh.push(await nen(a));
+  if(anh.length)await F.setDoc(F.doc(db,'quan_anh',q),{khu:p.khu,anh,nguon:p.id,t:F.serverTimestamp()});
+  await F.updateDoc(F.doc(db,'quan_dk',p.id),{tt:'duyet',q});p.tt='duyet';p.q=q;ve()}
+ catch(er){loi.textContent='Chưa đăng được: '+(LOI[er.code]||er.code||er.message);b.disabled=false;b.textContent='Duyệt & đăng ảnh'}});
+</script>
+</body></html>

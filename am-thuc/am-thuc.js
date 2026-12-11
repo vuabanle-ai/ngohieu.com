@@ -222,6 +222,14 @@
       tinhSao(); danhDauCuaToi(); if (PHIEU.length) ve();
     } catch (e) {}
   }
+  // Ảnh chủ quán gửi qua form, đã được duyệt ở /quan-tri/duyet-quan/ (kho quan_anh, ai cũng xem được)
+  async function taiAnhQuan() {
+    try { const { F, db } = await moFB(); const snap = await F.getDocs(F.query(F.collection(db, 'quan_anh'), F.where('khu', '==', KHU)));
+      let co = 0; snap.forEach(d => { const x = DS.find(y => y.id === d.id); const a = (d.data().anh || []).filter(u => typeof u === 'string' && u.startsWith('data:image/'));
+        if (x && a.length) { x.img = a.concat((x.img || []).filter(u => !a.includes(u))); co++; } });
+      if (co) ve();
+    } catch (e) {}
+  }
   async function cham(id, sao, box) {
     if (!USER) { moDn(() => cham(id, sao, box)); return; }
     box.querySelector('.cham-g').textContent = lang === 'vi' ? 'Đang gửi…' : 'Sending…';
@@ -581,7 +589,7 @@
 
   setTimeout(() => { if (!sessionStorage.getItem('at_bot')) { $('#bubble').classList.add('on'); try { sessionStorage.setItem('at_bot', 1); } catch (e) {} } }, 1500);
   chu();
-  setTimeout(() => { veDn(); taiSao(); }, 400);
+  setTimeout(() => { veDn(); taiSao(); taiAnhQuan(); }, 400);
   if (location.hash && DS.find(y => y.id === location.hash.slice(1))) moChiTiet(location.hash.slice(1));
   $('#dCt').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
   // Chỉ đường: mở hộp xem đường đi ngay trong trang, có nút quay lại trang ẩm thực (không bị đẩy sang Google Maps)
