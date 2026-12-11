@@ -12,12 +12,14 @@
  "ep-ga-len-mam": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "ep-heaven": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "ep-thuy-beo": {
   "ngay": "2026-12-11",
@@ -27,7 +29,8 @@
  "ep-van-an": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "ep-the-island": {
   "ngay": "2026-12-11",
@@ -67,7 +70,7 @@
  "ep-moonlight": {
   "ngay": "2026-12-11",
   "kq": "khong-tim-thay",
-  "ghi": "Google tra ve quan khac"
+  "ghi": "Google chi ra Moonlight Spa, khong phai quan an"
  },
  "ep-dak-ha": {
   "ngay": "2026-12-11",
@@ -106,13 +109,14 @@
  },
  "ep-hoang-beo": {
   "ngay": "2026-12-11",
-  "kq": "khong-tim-thay",
-  "ghi": "loi tai trang"
+  "kq": "ok",
+  "ghi": ""
  },
  "ep-hai-san-bong-lau": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "ep-an-nhien": {
   "ngay": "2026-12-11",
@@ -122,7 +126,8 @@
  "ep-bun-ca-linh-dam": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ"
+  "ghi": "thêm giờ",
+  "khach": "khong-co-du-lieu"
  },
  "ep-garden-bistro": {
   "ngay": "2026-12-11",
@@ -137,7 +142,8 @@
  "ep-moshi-moshi": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "ep-rotondo": {
   "ngay": "2026-12-11",
@@ -147,12 +153,14 @@
  "ep-them-di": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "ep-nuong-lau-eco": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "ep-tien-ich-365": {
   "ngay": "2026-12-11",
@@ -162,7 +170,8 @@
  "ep-kobe-steak": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "ep-nollowa": {
   "ngay": "2026-12-11",
@@ -207,7 +216,8 @@
  "ep-lotteria": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "ep-ngon-nuong": {
   "ngay": "2026-12-11",
@@ -216,8 +226,8 @@
  },
  "gm-1971-ca-phe": {
   "ngay": "2026-12-11",
-  "kq": "khong-tim-thay",
-  "ghi": "loi tai trang"
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
  },
  "gm-79-coffee": {
   "ngay": "2026-12-11",
@@ -252,7 +262,8 @@
  "gm-bami-bread-ecopark": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-better-forests-coffee": {
   "ngay": "2026-12-11",
@@ -262,7 +273,8 @@
  "gm-banh-cuon-thu-thuy": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-banh-cuon-cao-bang": {
   "ngay": "2026-12-11",
@@ -272,7 +284,8 @@
  "gm-banh-mi-dat-37": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-bun-bo-hue": {
   "ngay": "2026-12-11",
@@ -282,7 +295,8 @@
  "gm-bun-cha-nguyen-vu": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-bun-cha-vuong-long-hai": {
   "ngay": "2026-12-11",
@@ -336,8 +350,8 @@
  },
  "gm-bun-dau-lang-mo-ecopark": {
   "ngay": "2026-12-11",
-  "kq": "khong-tim-thay",
-  "ghi": "loi tai trang"
+  "kq": "ok",
+  "ghi": "thêm giờ"
  },
  "gm-ben-thuong-quan": {
   "ngay": "2026-12-11",
@@ -401,8 +415,8 @@
  },
  "gm-chu-gia-coffee-dimsum": {
   "ngay": "2026-12-11",
-  "kq": "khong-tim-thay",
-  "ghi": "loi tai trang"
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
  },
  "gm-chuon-chuon-bep": {
   "ngay": "2026-12-11",
@@ -551,8 +565,8 @@
  },
  "gm-hilltop-cafe": {
   "ngay": "2026-12-11",
-  "kq": "khong-tim-thay",
-  "ghi": "loi tai trang"
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
  },
  "gm-hoa-qua-lac-ecochill": {
   "ngay": "2026-12-11",
@@ -611,8 +625,9 @@
  },
  "gm-lake-side-coffee": {
   "ngay": "2026-12-11",
-  "kq": "khong-tim-thay",
-  "ghi": "loi tai trang"
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-lake-view-coffee": {
   "ngay": "2026-12-11",
@@ -666,8 +681,9 @@
  },
  "gm-mai-kenny-ecopark-bistro-cafe": {
   "ngay": "2026-12-11",
-  "kq": "khong-tim-thay",
-  "ghi": "loi tai trang"
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-maygam-coffee": {
   "ngay": "2026-12-11",
@@ -692,12 +708,14 @@
  "gm-met-quan-long": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-my-van-than-vit-tiem-bun-oc-a-kien": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-nem-nuong-nha-trang": {
   "ngay": "2026-12-11",
@@ -712,7 +730,8 @@
  "gm-nha-cafe-eco": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-nha-duyen-cafe": {
   "ngay": "2026-12-11",
@@ -767,12 +786,14 @@
  "gm-nouri-coffee-natural-drinks": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-nuong-lau-eco": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-onion-s-pizza": {
   "ngay": "2026-12-11",
@@ -782,7 +803,8 @@
  "gm-oho-coffee-camping-bbq-ecopark": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-olive-cafe": {
   "ngay": "2026-12-11",
@@ -807,7 +829,8 @@
  "gm-phayathai-do-an-thai-lan": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-phuc-long": {
   "ngay": "2026-12-11",
@@ -822,7 +845,8 @@
  "gm-pho-bo-bat-da-ecopark": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-pho-gan-chay-ecopark": {
   "ngay": "2026-12-11",
@@ -832,7 +856,8 @@
  "gm-pho-manh": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-pho-thin-13-lo-duc-co-so-kdt-ecopark": {
   "ngay": "2026-12-11",
@@ -842,7 +867,8 @@
  "gm-pho-ga-nguyet": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-pho-ga-phuong": {
   "ngay": "2026-12-11",
@@ -862,7 +888,8 @@
  "gm-quan-ba-thu": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-quan-nhau-vuon-dua": {
   "ngay": "2026-12-11",
@@ -872,17 +899,20 @@
  "gm-quan-an-hai-tien": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-quan-an-vat-umai": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-quay-trai-nghiem-ca-phe-son-la": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-ready2cook-com-ngon-tiep-suc-nang-luong": {
   "ngay": "2026-12-11",
@@ -917,7 +947,8 @@
  "gm-tammy-pham": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-tokyo-tantan-ramen-ecopark": {
   "ngay": "2026-12-11",
@@ -937,7 +968,8 @@
  "gm-the-whisky-library": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ"
+  "ghi": "thêm giờ",
+  "khach": "khong-co-du-lieu"
  },
  "gm-thu-phuong-coffee": {
   "ngay": "2026-12-11",
@@ -962,22 +994,26 @@
  "gm-the-gioi-banh-mi-sourdough": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-tinh-hoa-coffee-ecopark": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ"
+  "ghi": "thêm giờ",
+  "khach": "khong-co-du-lieu"
  },
  "gm-tiem-banh-mi-anam-h": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-tiem-nha-cam": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-tiem-nha-mau": {
   "ngay": "2026-12-11",
@@ -1012,7 +1048,8 @@
  "gm-tram-signature-ecopark": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-tao-pho-thuy-nguyen": {
   "ngay": "2026-12-11",
@@ -1042,7 +1079,8 @@
  "gm-an-vat-zinzin": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-dia-phuong-coffee": {
   "ngay": "2026-12-11",
@@ -1067,7 +1105,8 @@
  "gm-oc-loi-pham": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-quan-che-goc-tre": {
   "ngay": "2026-12-11",
@@ -1082,7 +1121,8 @@
  "gm-che-hue": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-che-ngon-it-ngot": {
   "ngay": "2026-12-11",
@@ -1092,7 +1132,8 @@
  "gm-che-ngoc-thach": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-chao-long-eco": {
   "ngay": "2026-12-11",
@@ -1127,7 +1168,8 @@
  "gm-houjicha-tea-ice-cream-co-so-eco-park": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "gm-om-chay-thuc-duong-ecopark": {
   "ngay": "2026-12-11",
@@ -1137,12 +1179,14 @@
  "gm-nhat-khoi-chay": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-vit-nuong-lu-tuan-linh": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
  },
  "gm-ecochef": {
   "ngay": "2026-12-11",
@@ -1172,7 +1216,8 @@
  "gm-mien-thang-luon": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "o1-bun-cha-khuyen": {
   "ngay": "2026-12-11",
@@ -1207,7 +1252,8 @@
  "o1-gia-khanh": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "o1-ollis": {
   "ngay": "2026-12-11",
@@ -1237,7 +1283,8 @@
  "ep-nagomi": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  },
  "ep-charming": {
   "ngay": "2026-12-11",
@@ -1247,6 +1294,7 @@
  "ep-my-tuong-vien": {
   "ngay": "2026-12-11",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
  }
 }
