@@ -226,7 +226,9 @@
   async function taiAnhQuan() {
     try { const { F, db } = await moFB(); const snap = await F.getDocs(F.query(F.collection(db, 'quan_anh'), F.where('khu', '==', KHU)));
       let co = 0; snap.forEach(d => { const x = DS.find(y => y.id === d.id); const a = (d.data().anh || []).filter(u => typeof u === 'string' && u.startsWith('data:image/'));
-        if (x && a.length) { x.img = a.concat((x.img || []).filter(u => !a.includes(u))); co++; } });
+        const mn = (d.data().menu || []).filter(u => typeof u === 'string' && u.startsWith('data:image/'));
+        if (x && a.length) { x.img = a.concat((x.img || []).filter(u => !a.includes(u))); co++; }
+        if (x && mn.length) { x.menuAnh = mn; x.menuNgay = d.data().ngay || ''; co++; } });
       if (co) ve();
     } catch (e) {}
   }
@@ -412,6 +414,7 @@
       '<div class="cham" data-q="' + x.id + '">' + khoiCham(x) + '</div>' +
       '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
+      (x.menuAnh ? '<div class="ct-menuanh">' + x.menuAnh.map(u => '<a href="' + u + '" target="_blank" rel="noopener"><img loading="lazy" alt="Menu" src="' + u + '"></a>').join('') + '</div><p class="ct-ngay">🗓 ' + (lang === 'vi' ? 'Menu do quán gửi ngày ' + esc(x.menuNgay) + ' · giá có thể đã thay đổi, vui lòng hỏi lại quán' : 'Menu sent by the venue on ' + esc(x.menuNgay) + ' · prices may have changed') + '</p>' : '') +
       '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu và ảnh miễn phí tại <a href="/am-thuc/dang-ky-quan/?khu=' + KHU + '">Đăng ký quán</a> hoặc Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.' : 'Full menu coming soon.') + '</p>' +
       '<h3>📷 ' + (lang === 'vi' ? 'Hình ảnh' : 'Photos') + '</h3>' +
       (ds.length > 1 ? '<div class="ct-gal">' + ds.map(u => '<img loading="lazy" alt="" data-anh="' + esc(u) + '" src="' + esc(u) + '">').join('') + '</div>' : '') +
