@@ -81,7 +81,7 @@ def main():
     for n in CFG['nguon']:
         ten = n['ten']; data = fetch(n['id'])
         if not data: print('BỎ QUA', ten, '(không tải được)', file=sys.stderr); continue
-        try: wb = openpyxl.load_workbook(io.BytesIO(data))
+        try: wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
         except Exception as e: print('BỎ QUA', ten, e, file=sys.stderr); continue
         tabs = n.get('tabs'); pick = {}
         for ws in wb.worksheets:
@@ -117,7 +117,7 @@ def main():
                        capture_output=True, text=True)
     sys.stderr.write(r.stderr); print(r.stdout.strip())
     if r.returncode == 0:
-        try: print('CHI TIẾT', CT.write_csv(ROOT, DETAILS, OUT), file=sys.stderr)
+        try: print('CHI TIẾT', CT.write_csv(ROOT, DETAILS, OUT), CT.write_unit_csv(ROOT, DETAILS, OUT), file=sys.stderr)
         except Exception as e: print('lỗi ghi chi tiết', e, file=sys.stderr)
     sys.exit(r.returncode)
 

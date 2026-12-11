@@ -178,3 +178,40 @@ def write_csv(root, details, quy_path):
                     'Giá chuẩn (đ)', 'Giá TT sớm (đ)', 'Giá vay (đ)', 'Giá khác', 'Phiếu tính giá'])
         w.writerows(rows)
     return path, len(rows), sum(1 for r in rows if r[13]), sum(1 for r in rows if r[9])
+
+
+def write_unit_csv(root, details, quy_path):
+    """Mỗi căn 1 dòng, không ghi tên đại lý: giá thấp nhất mỗi loại giữa các đại lý, 1 link phiếu tính giá."""
+    import statistics
+    q = json.load(open(quy_path, encoding='utf-8'))
+    status = {c: 'Còn hàng' for c in q.get('available', {})}
+    status.update({c: 'Check hàng' for c in q.get('check', {})})
+    old_price = q.get('price', {})
+    by = {}
+    for d in details:
+        if d['sold'] or d['code'] not in status: continue
+        by.setdefault(d['code'], []).append(d)
+    rows = []
+    for c, st in status.items():
+        ds = by.get(c, [])
+        info = lambda k: next((d[k] for d in ds if d.get(k)), '')
+        prices = [pick_prices(d['gia']) for d in ds]
+        def low(i):
+            v = [p[i] for p in prices if p[i]]
+            if not v: return ''
+            m = statistics.median(v)
+            v = [x for x in v if x >= .6 * m]                      # bỏ số nhập nhầm cột (quá thấp)
+            return min(v) if v else ''
+        std = low(0) or old_price.get(c, {}).get('tot', '')
+        ptg = next((d['ptg'] for d in ds if d['ptg'] and ('drive.google' in d['ptg'] or 'docs.google' in d['ptg'])), '') \
+              or info('ptg')
+        rows.append([c, st, info('loai'), info('tcbg'), info('dt') or old_price.get(c, {}).get('dt', ''),
+                     info('dtxd') or old_price.get(c, {}).get('x', ''), info('huong'), std, low(1), low(2), ptg])
+    rows.sort(key=lambda r: (re.sub(r'-\d+$', '', r[0]), int(re.search(r'\d+$', r[0]).group())))
+    path = os.path.join(root, 'du-an', 'bang-hang-tong-hop', 'pho-hien-con-hang.csv')
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['Mã căn', 'Tình trạng', 'Loại hình', 'TCBG', 'DT đất (m²)', 'DTXD (m²)', 'Hướng',
+                    'Giá gồm VAT + KPBT (đ)', 'Giá TT sớm (đ)', 'Giá vay (đ)', 'Phiếu tính giá'])
+        w.writerows(rows)
+    return path, len(rows), sum(1 for r in rows if r[10]), sum(1 for r in rows if r[7])

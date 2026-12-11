@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "ngohieu-bot"
           git config user.email "ngohieu-bot@users.noreply.github.com"
-          CT=du-an/bang-hang-tong-hop/pho-hien-chi-tiet.csv
+          CT="du-an/bang-hang-tong-hop/pho-hien-chi-tiet.csv du-an/bang-hang-tong-hop/pho-hien-con-hang.csv"
           chi_tiet() {   # giá / phiếu tính giá đổi mà tình trạng không đổi -> chỉ đẩy file chi tiết
             [ -n "$(git status --porcelain -- $CT)" ] || { echo "$1"; exit 0; }
             git add $CT; git commit -m "Phố Hiến: cập nhật giá và phiếu tính giá $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
