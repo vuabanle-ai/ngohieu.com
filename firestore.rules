@@ -47,5 +47,20 @@ service cloud.firestore {
         && request.resource.data.tt == 'cho'
         && request.resource.data.t == request.time;
     }
+
+    // Khách chấm sao quán ăn (ngohieu.com/am-thuc/): ai cũng xem được; chỉ tài khoản đã đăng nhập mới chấm,
+    // mỗi tài khoản 1 phiếu/quán (mã phiếu = mãQuán__uid), được đổi số sao, không xoá qua web.
+    match /danh_gia/{id} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && id == request.resource.data.q + '__' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['q','khu','sao','uid','t'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.q is string && request.resource.data.q.size() <= 60
+        && request.resource.data.khu in ['ecopark','vinhomes-ocean-park-1','vinhomes-ocean-park-2','vinhomes-ocean-park-3']
+        && request.resource.data.sao is int && request.resource.data.sao >= 1 && request.resource.data.sao <= 5
+        && request.resource.data.t == request.time;
+      allow delete: if false;
+    }
   }
 }

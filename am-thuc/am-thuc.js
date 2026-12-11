@@ -189,6 +189,92 @@
     if (/binh dan|re/.test(p)) return 1; if (/trung binh/.test(p)) return /cao/.test(p) ? 2.5 : 2; if (/cao/.test(p)) return 3; return 9;
   }
   const dongMuon = x => x.h ? Math.max(...x.h.map(g => g[1] < g[0] ? g[1] + 24 : g[1])) + 0.01 : 0;
+  // ===== Khách chấm sao: chỉ tài khoản đã đăng ký/đăng nhập ngohieu.com (SĐT + mật khẩu, dùng chung với sa bàn) =====
+  const SAO = {}, CUA_TOI = {}; let FB = null, USER = null;
+  const diemSao = x => { const r = SAO[x.id]; return r && r.n ? (r.s + 3.5 * 2) / (r.n + 2) + r.n / 1000 : 0; };
+  const tb = x => { const r = SAO[x.id]; return r && r.n ? (r.s / r.n).toFixed(1).replace('.', ',') : ''; };
+  const saoNho = x => SAO[x.id] && SAO[x.id].n ? '<div class="sao-n">⭐ <b>' + tb(x) + '</b> <small>(' + SAO[x.id].n + ' ' + (lang === 'vi' ? 'đánh giá' : 'ratings') + ')</small></div>' : '';
+  function khoiCham(x) {
+    const r = SAO[x.id], d = CUA_TOI[x.id];
+    return '<h3>⭐ ' + (lang === 'vi' ? 'Đánh giá của khách' : 'Guest ratings') + '</h3>' +
+      '<p class="cham-tb">' + (r && r.n ? '<b>' + tb(x) + '/5</b> · ' + r.n + ' ' + (lang === 'vi' ? 'lượt chấm' : 'ratings') : (lang === 'vi' ? 'Chưa có ai chấm — bạn là người đầu tiên!' : 'No ratings yet')) + '</p>' +
+      '<div class="cham-nut">' + [5, 4, 3, 2, 1].map(i => '<button type="button" data-sao="' + i + '" class="' + (d && i <= d ? 'on' : '') + '" aria-label="' + i + ' sao">★</button>').join('') + '</div>' +
+      '<small class="cham-g">' + (d ? (lang === 'vi' ? 'Bạn đã chấm ' + d + ' sao · bấm lại để đổi' : 'You rated ' + d + ' · tap to change')
+        : USER ? (lang === 'vi' ? 'Bấm số sao để chấm' : 'Tap to rate') : (lang === 'vi' ? 'Đăng nhập tài khoản ngohieu.com để chấm sao' : 'Log in to rate')) + '</small>';
+  }
+  async function moFB() {
+    if (FB) return FB;
+    const V = '10.12.2';
+    const [{ FIREBASE }, { initializeApp, getApps }, A, F] = await Promise.all([import('/firebase-config.js?v=2'), import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+    const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE);
+    const auth = A.getAuth(app); auth.languageCode = 'vi';
+    FB = { A, F, auth, db: F.getFirestore(app) };
+    A.onAuthStateChanged(auth, u => { USER = u && u.providerData.some(p => p.providerId === 'password') ? u : null; danhDauCuaToi(); veDn(); });
+    return FB;
+  }
+  let PHIEU = [];
+  function danhDauCuaToi() { Object.keys(CUA_TOI).forEach(k => delete CUA_TOI[k]); if (USER) PHIEU.forEach(v => { if (v.uid === USER.uid) CUA_TOI[v.q] = v.sao; }); const box = document.querySelector('#dCt .cham'); if (box) { const x = DS.find(y => y.id === box.dataset.q); if (x) box.innerHTML = khoiCham(x); } }
+  function tinhSao() { Object.keys(SAO).forEach(k => delete SAO[k]); PHIEU.forEach(v => { const r = SAO[v.q] || (SAO[v.q] = { s: 0, n: 0 }); r.s += v.sao; r.n++; }); }
+  async function taiSao() {
+    try { const { F, db } = await moFB(); const snap = await F.getDocs(F.query(F.collection(db, 'danh_gia'), F.where('khu', '==', KHU)));
+      PHIEU = []; snap.forEach(d => { const v = d.data(); if (v.q && v.sao >= 1 && v.sao <= 5) PHIEU.push(v); });
+      tinhSao(); danhDauCuaToi(); if (PHIEU.length) ve();
+    } catch (e) {}
+  }
+  async function cham(id, sao, box) {
+    if (!USER) { moDn(() => cham(id, sao, box)); return; }
+    box.querySelector('.cham-g').textContent = lang === 'vi' ? 'Đang gửi…' : 'Sending…';
+    try { const { F, db } = await moFB();
+      await F.setDoc(F.doc(db, 'danh_gia', id + '__' + USER.uid), { q: id, khu: KHU, sao, uid: USER.uid, t: F.serverTimestamp() });
+      PHIEU = PHIEU.filter(v => !(v.q === id && v.uid === USER.uid)); PHIEU.push({ q: id, khu: KHU, sao, uid: USER.uid }); tinhSao(); CUA_TOI[id] = sao;
+    } catch (e) { alert((lang === 'vi' ? 'Chưa gửi được đánh giá: ' : 'Could not save: ') + (e.code || e.message)); }
+    const x = DS.find(y => y.id === id); box.innerHTML = khoiCham(x); ve();
+  }
+  // Hộp đăng nhập / đăng ký (SĐT + mật khẩu, tài khoản dùng chung toàn ngohieu.com)
+  let SAU_DN = null;
+  const toE164 = raw => { let d = String(raw || '').replace(/\D/g, ''); if (d.startsWith('84')) d = d.slice(2); if (d.startsWith('0')) d = d.slice(1); return /^\d{9}$/.test(d) ? '+84' + d : null; };
+  const mailOf = e => e.slice(1) + '@u.ngohieu.com';
+  const LOI = c => ({ 'auth/email-already-in-use': 'Số này đã đăng ký rồi, anh/chị chọn Đăng nhập nhé.', 'auth/invalid-credential': 'Số điện thoại hoặc mật khẩu chưa đúng.', 'auth/wrong-password': 'Mật khẩu chưa đúng.', 'auth/user-not-found': 'Số này chưa đăng ký.', 'auth/too-many-requests': 'Thao tác quá nhiều lần, thử lại sau ít phút.', 'auth/weak-password': 'Mật khẩu cần ít nhất 6 ký tự.', 'auth/network-request-failed': 'Mạng chập chờn, thử lại nhé.' }[c] || 'Có lỗi, thử lại (' + String(c || '').replace('auth/', '') + ').');
+  function moDn(sau) {
+    SAU_DN = sau || null;
+    let d = $('#dDn');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'dDn'; d.className = 'dn';
+      d.innerHTML = '<button class="x" type="button" data-dongdn aria-label="Đóng">×</button><h2>Đăng nhập để chấm sao</h2><p class="dn-g">Dùng chung tài khoản ngohieu.com (số điện thoại + mật khẩu). Chưa có thì đăng ký ngay, 30 giây.</p>' +
+        '<div class="dn-tab"><button type="button" data-dntab="dn" class="on">Đăng nhập</button><button type="button" data-dntab="dk">Đăng ký</button></div>' +
+        '<form id="fDn"><label class="dk-only">Họ tên</label><input class="dk-only" id="dnTen" maxlength="60" placeholder="Nguyễn Văn A">' +
+        '<label>Số điện thoại</label><input id="dnSdt" type="tel" inputmode="tel" placeholder="09xx xxx xxx" required>' +
+        '<label>Mật khẩu</label><input id="dnMk" type="password" minlength="6" placeholder="Ít nhất 6 ký tự" required>' +
+        '<label class="dk-only chk"><input type="checkbox" id="dnDy"> Đồng ý <a href="/chinh-sach-bao-mat/" target="_blank">chính sách bảo mật</a></label>' +
+        '<p class="dn-loi" id="dnLoi"></p><button class="dn-gui" type="submit" id="dnGui">Đăng nhập</button></form>';
+      document.body.appendChild(d);
+      d.addEventListener('click', e => {
+        if (e.target.closest('[data-dongdn]')) { d.close(); return; }
+        const t = e.target.closest('[data-dntab]'); if (t) { d.dataset.che = t.dataset.dntab; d.querySelectorAll('[data-dntab]').forEach(b => b.classList.toggle('on', b === t)); $('#dnGui').textContent = t.dataset.dntab === 'dk' ? 'Đăng ký & chấm sao' : 'Đăng nhập'; $('#dnLoi').textContent = ''; }
+      });
+      d.dataset.che = 'dn';
+      $('#fDn').addEventListener('submit', async ev => {
+        ev.preventDefault(); const e164 = toE164($('#dnSdt').value), mk = $('#dnMk').value, dk = d.dataset.che === 'dk', loi = $('#dnLoi'), bt = $('#dnGui');
+        if (!e164) { loi.textContent = 'Số điện thoại gồm 10 số, ví dụ 0912 345 678.'; return; }
+        if (mk.length < 6) { loi.textContent = 'Mật khẩu cần ít nhất 6 ký tự.'; return; }
+        if (dk && !$('#dnDy').checked) { loi.textContent = 'Anh/chị tích đồng ý chính sách bảo mật nhé.'; return; }
+        bt.disabled = true; loi.textContent = '';
+        try { const { A, F, auth, db } = await moFB();
+          const c = dk ? await A.createUserWithEmailAndPassword(auth, mailOf(e164), mk) : await A.signInWithEmailAndPassword(auth, mailOf(e164), mk);
+          if (dk) { try { await F.setDoc(F.doc(db, 'users', c.user.uid), { name: $('#dnTen').value.trim(), phone: e164, createdAt: F.serverTimestamp(), from: 'am-thuc' }, { merge: true }); } catch (er) {} try { localStorage.setItem('nh_da_dang_ky', '1'); } catch (er) {} }
+          USER = c.user; danhDauCuaToi(); d.close(); veDn(); const f = SAU_DN; SAU_DN = null; if (f) f();
+        } catch (er) { loi.textContent = LOI(er.code); }
+        bt.disabled = false;
+      });
+    }
+    try { if (localStorage.getItem('nh_da_dang_ky') !== '1') d.querySelector('[data-dntab="dk"]').click(); } catch (e) {}
+    d.showModal();
+  }
+  function veDn() {
+    const nav = document.querySelector('.hd nav'); if (!nav) return;
+    let b = $('#btnDn'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'btnDn'; b.className = 'lang'; nav.insertBefore(b, $('#btnLang')); b.onclick = async () => { if (USER) { if (confirm(lang === 'vi' ? 'Đăng xuất tài khoản?' : 'Log out?')) { const { A, auth } = await moFB(); await A.signOut(auth); USER = null; danhDauCuaToi(); veDn(); } } else moDn(); }; }
+    b.textContent = USER ? '👤 ' + (USER.email ? '0' + USER.email.split('@')[0].slice(2) : 'Tài khoản') : (lang === 'vi' ? '👤 Đăng nhập' : '👤 Log in');
+  }
   let HIEU = [];
   function loc() {
     const t = nowH(), kq = st.q.trim() ? hieuCau(st.q) : null;
@@ -212,6 +298,7 @@
     else if (st.sx === 're') ds.sort((a, b) => mucGia(a) - mucGia(b));
     else if (st.sx === 'dat') ds.sort((a, b) => (mucGia(b) % 9) - (mucGia(a) % 9) || mucGia(a) - mucGia(b));
     else if (st.sx === 'muon') ds.sort((a, b) => dongMuon(b) - dongMuon(a));
+    else if (st.sx === 'sao') ds.sort((a, b) => diemSao(b) - diemSao(a));
     return ds;
   }
 
@@ -246,7 +333,7 @@
       '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span>' + trangThai(x) + '</div>' +
       (kc(x) != null ? '<span class="kc-b">📍 ' + (lang === 'vi' ? 'Cách bạn ' : '') + kcTxt(kc(x)) + (lang === 'vi' ? '' : ' away') + '</span>' : '') +
       (x.sh ? '<span class="ship-b">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '</span>' : '') +
-      '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách ' : '') + kcTxt(kc(x)) + '</b>' : '') + '</div>' +
+      '<div class="bd"><h3>' + esc(x.n) + '</h3>' + saoNho(x) + '<div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách ' : '') + kcTxt(kc(x)) + '</b>' : '') + '</div>' +
       (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
       '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.p ? '<span class="t">💰 ' + esc(x.p) + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(x.x) + '</span>' : '') + '</div>' +
       '<div class="bt">' + nut(x) + '</div></div></article>';
@@ -276,7 +363,7 @@
   function ve() {
     if (LM) { try { LM.remove(); } catch (e) {} LM = null; }
     const r = loc();
-    const SX = [['phuhop', lang === 'vi' ? 'Phù hợp nhất' : 'Best match'], ['gan', lang === 'vi' ? 'Gần bạn nhất' : 'Nearest'], ['re', lang === 'vi' ? 'Giá thấp → cao' : 'Price: low → high'], ['dat', lang === 'vi' ? 'Giá cao → thấp' : 'Price: high → low'], ['muon', lang === 'vi' ? 'Đóng cửa muộn nhất' : 'Open latest']];
+    const SX = [['phuhop', lang === 'vi' ? 'Phù hợp nhất' : 'Best match'], ['gan', lang === 'vi' ? 'Gần bạn nhất' : 'Nearest'], ['re', lang === 'vi' ? 'Giá thấp → cao' : 'Price: low → high'], ['dat', lang === 'vi' ? 'Giá cao → thấp' : 'Price: high → low'], ['muon', lang === 'vi' ? 'Đóng cửa muộn nhất' : 'Open latest'], ['sao', lang === 'vi' ? 'Đánh giá cao nhất ⭐' : 'Top rated ⭐']];
     $('#dem').innerHTML = '<label class="sx"><span>↕️ ' + (lang === 'vi' ? 'Sắp xếp theo' : 'Sort by') + '</span><select id="sx">' + SX.map(([k, t]) => '<option value="' + k + '"' + (st.sx === k ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label> <small class="so">' + esc(r.length + ' ' + T('quan')) + '</small>' + (HIEU.length ? ' <span class="hieu">✨ ' + (lang === 'vi' ? 'Hiểu là' : 'Understood') + ': ' + HIEU.map(h => '<b>' + esc(h) + '</b>').join(' ') + '</span>' : '');
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
     const o = $('#kq');
@@ -310,6 +397,7 @@
         (x.x ? '<li>💡 <span>' + esc(x.x) + '</span></li>' : '') +
       '</ul>' +
       '<div class="bt ct-nut">' + nut(x) + '</div>' +
+      '<div class="cham" data-q="' + x.id + '">' + khoiCham(x) + '</div>' +
       '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
       '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu và ảnh miễn phí tại <a href="/am-thuc/dang-ky-quan/?khu=' + KHU + '">Đăng ký quán</a> hoặc Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.' : 'Full menu coming soon.') + '</p>' +
@@ -461,6 +549,7 @@
   }
   try { navigator.permissions && navigator.permissions.query({ name: 'geolocation' }).then(r => { if (r.state === 'granted') layViTri(); }).catch(() => {}); } catch (e) {}
   ['#q', '#loai', '#amthuc', '#buoi'].forEach(sel => { const el = $(sel); if (el) el.addEventListener(sel === '#q' ? 'focus' : 'click', layViTri, { once: true }); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-sao]'); if (!b) return; const box = b.closest('.cham'); if (box) cham(box.dataset.q, +b.dataset.sao, box); });
   document.addEventListener('change', e => {
     if (e.target.id !== 'sx') return; st.sx = e.target.value;
     if (st.sx === 'gan' && !ME) { daHoi = false; if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; nutGan(); ve(); }, () => { alert(lang === 'vi' ? 'Cần cho phép vị trí để xếp quán gần bạn nhất.' : 'Please allow location.'); st.sx = 'phuhop'; ve(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 }); }
@@ -488,6 +577,7 @@
 
   setTimeout(() => { if (!sessionStorage.getItem('at_bot')) { $('#bubble').classList.add('on'); try { sessionStorage.setItem('at_bot', 1); } catch (e) {} } }, 1500);
   chu();
+  setTimeout(() => { veDn(); taiSao(); }, 400);
   if (location.hash && DS.find(y => y.id === location.hash.slice(1))) moChiTiet(location.hash.slice(1));
   $('#dCt').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
 })();

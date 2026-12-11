@@ -267,3 +267,23 @@ button.gan.dang{opacity:.7}
 .sx{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-weight:700;color:#1f4a32;font-size:14px}
 .sx select{border:0;background:#eef6f0;border-radius:999px;padding:7px 12px;font:700 14px "Be Vietnam Pro",sans-serif;color:#1f4a32;cursor:pointer}
 #dem .so{color:#6a776f;margin-left:6px}
+
+.sao-n{font-size:13.5px;color:#7a5a00;margin:2px 0 4px}.sao-n b{color:#c27b00}.sao-n small{color:#8a8f88}
+.cham{background:#fffaf0;border:1px solid #f1e2b8;border-radius:14px;padding:4px 14px 12px;margin:14px 0}
+.cham h3{margin:10px 0 4px}.cham-tb{margin:2px 0 8px}.cham-tb b{color:#c27b00;font-size:18px}
+.cham-nut{display:flex;gap:4px;flex-direction:row-reverse;justify-content:flex-end}
+.cham-nut button{border:0;background:none;font-size:34px;line-height:1;color:#d9d2c0;cursor:pointer;padding:0 2px}
+.cham-nut button:hover,.cham-nut button:hover~button,.cham-nut button.on{color:#f5a623}
+.cham-g{color:#8a8f88}.cham-da{color:#c27b00;font-weight:700}
+
+dialog.dn{border:0;border-radius:20px;padding:22px 20px;max-width:380px;width:calc(100% - 28px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.dn::backdrop{background:rgba(20,40,28,.45)}
+.dn h2{font:800 22px "Baloo 2",sans-serif;margin:0 0 4px;color:#1f4a32}.dn-g{font-size:13.5px;color:#66746c;margin:0 0 12px}
+.dn .x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:28px;cursor:pointer;color:#888}
+.dn-tab{display:flex;gap:6px;background:#eef6f0;border-radius:999px;padding:4px;margin-bottom:6px}
+.dn-tab button{flex:1;border:0;background:none;border-radius:999px;padding:8px;font:700 14px "Be Vietnam Pro",sans-serif;color:#1f4a32;cursor:pointer}.dn-tab button.on{background:#2b7a4b;color:#fff}
+.dn label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}.dn input:not([type=checkbox]){width:100%;border:1.5px solid #e3ddcf;border-radius:12px;padding:10px 12px;font:inherit}
+.dn label.chk{display:flex;gap:8px;align-items:center;font-weight:500}
+dialog.dn[data-che="dn"] .dk-only{display:none}
+.dn-loi{color:#b3261e;font-size:13.5px;min-height:18px;margin:8px 0 0}.dn-gui{width:100%;margin-top:8px;border:0;border-radius:999px;background:#2b7a4b;color:#fff;font:800 16px "Be Vietnam Pro",sans-serif;padding:12px;cursor:pointer}
+#btnDn{border:1.5px solid #fff;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 12px;font:700 13px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
