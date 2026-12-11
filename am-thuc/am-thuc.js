@@ -526,11 +526,11 @@
   }
 
   document.addEventListener('click', e => {
-    const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; veChip(); ve(); return; }
+    const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; if (st.c !== 'all') st.am = ''; veChip(); ve(); return; }
     const sp = e.target.closest('[data-ship]'); if (sp) { st.ship = !st.ship; veChip(); ve(); return; }
     if (e.target.closest('#btnGan')) { timQuanhDay(); return; }
     const b = e.target.closest('[data-b]'); if (b) { st.b = b.dataset.b; veChip(); ve(); return; }
-    const am = e.target.closest('[data-am]'); if (am) { st.am = am.dataset.am; veChip(); ve(); return; }
+    const am = e.target.closest('[data-am]'); if (am) { st.am = am.dataset.am; if (st.am) st.c = 'all'; veChip(); ve(); return; }
     const v = e.target.closest('.seg [data-v]'); if (v) { st.v = v.dataset.v; ve(); return; }
     if (e.target.closest('#btnLang')) { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('at_lang', lang); } catch (er) {} chu(); return; }
     if (e.target.closest('#face')) { const bb = $('#bubble'); if (bb.classList.contains('on') && !bb.querySelector('[data-xem]')) goiY(); else if (bb.classList.contains('on')) bb.classList.remove('on'); else goiY(); return; }
