@@ -212,3 +212,6 @@ body{background:#f7f4ec!important}
 .goi-y{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .goi-y button{font:inherit;font-size:13px;border:1.5px dashed #b9d3c1;background:#fffdf8;color:#1f4a32;border-radius:999px;padding:4px 12px;cursor:pointer}
 .goi-y button:hover{background:#eef6f0}
+/* Bộ lọc xuống hàng, không cần kéo ngang */
+.row-f,.khu-tabs .wrap{flex-wrap:wrap;overflow:visible}
+.row-f{row-gap:8px}
