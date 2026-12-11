@@ -104,3 +104,8 @@ dialog::backdrop{background:rgba(20,20,25,.55)}
 .dg .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:22px;cursor:pointer}
 .dg .khung{display:flex;justify-content:center;min-height:200px;background:var(--soft);border-radius:12px}
 .dg .bt{justify-content:center}
+
+.mapv .dir-ov{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:flex-start;padding-top:14px;text-decoration:none;cursor:pointer}
+.mapv .dir-ov span{background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;box-shadow:0 6px 18px rgba(227,27,35,.35)}
+.mapv .dir-ov:hover span{background:var(--red-d)}
+.mapv .cap{z-index:3}

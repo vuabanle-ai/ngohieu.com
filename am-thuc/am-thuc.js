@@ -10,11 +10,11 @@
     vi: { tim:'Tìm quán hoặc món: phở, lẩu, cà phê…', tatca:'Tất cả', moiluc:'Mọi lúc', sang:'Sáng', trua:'Trưa', chieu:'Chiều', toi:'Tối', dem:'Đêm', dangmo:'Đang mở',
       quan:'quán', ds:'Danh sách', bd:'Bản đồ', mo:'Đang mở', dong:'Đã đóng', nr:'Giờ chưa xác minh', chiduong:'Chỉ đường', anh:'Xem ảnh', goi:'Gọi', fb:'Fanpage',
       khong:'Chưa có quán phù hợp. Thử bỏ bớt bộ lọc nhé.', goiy:'Hôm nay ăn gì?', doi:'Đổi món khác', xem:'Xem quán', hoi:'Để Hiếu gợi ý một quán nhé!',
-      gia:'Giá', mon:'Món nổi bật', uoc:'giờ ước tính' },
+      gia:'Giá', mon:'Món nổi bật', uoc:'giờ ước tính', bamdi:'Bấm vào bản đồ để chỉ đường tới quán' },
     en: { tim:'Search a place or dish: pho, hotpot, coffee…', tatca:'All', moiluc:'Any time', sang:'Morning', trua:'Noon', chieu:'Afternoon', toi:'Evening', dem:'Night', dangmo:'Open now',
       quan:'places', ds:'List', bd:'Map', mo:'Open', dong:'Closed', nr:'Hours unverified', chiduong:'Directions', anh:'Photos', goi:'Call', fb:'Page',
       khong:'No matching places. Try removing a filter.', goiy:'What to eat today?', doi:'Another pick', xem:'View place', hoi:'Let Hiếu pick a place for you!',
-      gia:'Price', mon:'Known for', uoc:'estimated hours' }
+      gia:'Price', mon:'Known for', uoc:'estimated hours', bamdi:'Tap the map for directions' }
   };
   let lang = (() => { try { return localStorage.getItem('at_lang') || 'vi'; } catch (e) { return 'vi'; } })();
   const T = k => TX[lang][k];
@@ -30,6 +30,7 @@
   const gioTxt = x => x.h ? x.h.map(([a,b]) => (a === 0 && b === 24) ? '24/7' : fmt(a) + '–' + fmt(b)).join(', ') : '';
   const mapQ = x => encodeURIComponent(x.n + ', ' + x.a + ', ' + K.gm);
   const linkMap = x => 'https://www.google.com/maps/search/?api=1&query=' + mapQ(x);
+  const linkDir = x => 'https://www.google.com/maps/dir/?api=1&destination=' + mapQ(x);
   const embed = x => 'https://maps.google.com/maps?q=' + (x ? mapQ(x) : encodeURIComponent(K.gm)) + '&z=' + (x ? 17 : 15) + '&output=embed';
 
   function loc() {
@@ -49,7 +50,7 @@
     return moLuc(x, nowH()) ? '<span class="st mo">● ' + T('mo') + '</span>' : '<span class="st dong">' + T('dong') + '</span>';
   }
   function nut(x) {
-    let s = '<a class="pri" href="' + linkMap(x) + '" target="_blank" rel="noopener">📍 ' + T('chiduong') + '</a>';
+    let s = '<a class="pri" href="' + linkDir(x) + '" target="_blank" rel="noopener">📍 ' + T('chiduong') + '</a>';
     s += '<a href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + T('anh') + '</a>';
     if (x.t) s += '<a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">📞 ' + T('goi') + '</a>';
     if (x.w && /facebook\.com/.test(x.w)) s += '<button type="button" data-fb="' + x.id + '">👍 ' + T('fb') + '</button>';
@@ -98,6 +99,7 @@
     let x = r.find(y => y.id === st.sel) || null;
     o.innerHTML = '<div class="mapv"><div class="side">' + r.map(y => '<div class="mi' + (x && x.id === y.id ? ' sel' : '') + '" data-id="' + y.id + '"><span class="ic">' + L[y.c].ic + '</span><span><b>' + esc(y.n) + '</b><small>' + esc(y.a) + '</small></span></div>').join('') +
       '</div><div class="frame"><iframe title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + embed(x) + '"></iframe>' +
+      (x ? '<a class="dir-ov" href="' + linkDir(x) + '" target="_blank" rel="noopener" aria-label="' + T('chiduong') + ' ' + esc(x.n) + '"><span>🧭 ' + T('bamdi') + '</span></a>' : '') +
       (x ? '<div class="cap"><b>' + L[x.c].ic + ' ' + esc(x.n) + '</b><div class="bt">' + nut(x) + '</div></div>' : '') + '</div></div>';
   }
 
