@@ -1387,166 +1387,16 @@
 ]
 },
 "can": {
-"LK1-09": {
-"cc": "can/LK1-09/chi-can.jpg",
+"LK2-10": {
+"cc": "can/LK2-10/chi-can.jpg",
 "ptg": [
 [
 "Phiếu tính giá TTTĐ, TTS",
-"can/LK1-09/ptg-2.jpg"
+"can/LK2-10/ptg-2.jpg"
 ],
 [
 "Phiếu tính giá Vay HTLS",
-"can/LK1-09/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-05A": {
-"cc": "can/LK2-05A/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-05A/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-05A/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK3-09": {
-"cc": "can/LK3-09/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK3-09/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK3-09/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-11": {
-"cc": "can/LK2-11/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-11/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-11/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-15A": {
-"cc": "can/LK2-15A/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-15A/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-15A/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK1-12A": {
-"cc": "can/LK1-12A/chi-can.jpg",
-"ptg": [],
-"ban": true
-},
-"LK1-17": {
-"cc": "can/LK1-17/chi-can.jpg",
-"ptg": [],
-"ban": true
-},
-"LK1-18": {
-"cc": "can/LK1-18/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK1-18/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK1-18/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK1-22": {
-"cc": "can/LK1-22/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK1-22/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK1-22/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK3-10": {
-"cc": "can/LK3-10/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK3-10/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK3-10/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-12": {
-"cc": "can/LK2-12/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-12/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-12/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK1-27": {
-"cc": "can/LK1-27/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK1-27/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK1-27/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-01": {
-"cc": "can/LK2-01/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-01/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-01/ptg-1.jpg"
+"can/LK2-10/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1565,114 +1415,16 @@
 ],
 "ban": false
 },
-"LK3-08": {
-"cc": "can/LK3-08/chi-can.jpg",
+"LK2-05": {
+"cc": "can/LK2-05/chi-can.jpg",
 "ptg": [
 [
 "Phiếu tính giá TTTĐ, TTS",
-"can/LK3-08/ptg-2.jpg"
+"can/LK2-05/ptg-2.jpg"
 ],
 [
 "Phiếu tính giá Vay HTLS",
-"can/LK3-08/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-10": {
-"cc": "can/LK2-10/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-10/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-10/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK3-06": {
-"cc": "can/LK3-06/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK3-06/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK3-06/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-12A": {
-"cc": "can/LK2-12A/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-12A/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-12A/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK3-05A": {
-"cc": null,
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK3-05A/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK3-05A/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK1-19": {
-"cc": "can/LK1-19/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK1-19/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK1-19/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK1-25": {
-"cc": "can/LK1-25/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK1-25/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK1-25/ptg-1.jpg"
-]
-],
-"ban": false
-},
-"LK2-06": {
-"cc": "can/LK2-06/chi-can.jpg",
-"ptg": [
-[
-"Phiếu tính giá TTTĐ, TTS",
-"can/LK2-06/ptg-2.jpg"
-],
-[
-"Phiếu tính giá Vay HTLS",
-"can/LK2-06/ptg-1.jpg"
+"can/LK2-05/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1691,44 +1443,110 @@
 ],
 "ban": false
 },
-"LK2-05": {
-"cc": "can/LK2-05/chi-can.jpg",
+"LK1-27": {
+"cc": "can/LK1-27/chi-can.jpg",
 "ptg": [
 [
 "Phiếu tính giá TTTĐ, TTS",
-"can/LK2-05/ptg-2.jpg"
+"can/LK1-27/ptg-2.jpg"
 ],
 [
 "Phiếu tính giá Vay HTLS",
-"can/LK2-05/ptg-1.jpg"
+"can/LK1-27/ptg-1.jpg"
 ]
 ],
 "ban": false
 },
-"LK3-02": {
-"cc": "can/LK3-02/chi-can.jpg",
+"LK3-08": {
+"cc": "can/LK3-08/chi-can.jpg",
 "ptg": [
 [
 "Phiếu tính giá TTTĐ, TTS",
-"can/LK3-02/ptg-2.jpg"
+"can/LK3-08/ptg-2.jpg"
 ],
 [
 "Phiếu tính giá Vay HTLS",
-"can/LK3-02/ptg-1.jpg"
+"can/LK3-08/ptg-1.jpg"
 ]
 ],
 "ban": false
 },
-"LK1-21": {
-"cc": "can/LK1-21/chi-can.jpg",
+"LK1-09": {
+"cc": "can/LK1-09/chi-can.jpg",
 "ptg": [
 [
 "Phiếu tính giá TTTĐ, TTS",
-"can/LK1-21/ptg-2.jpg"
+"can/LK1-09/ptg-2.jpg"
 ],
 [
 "Phiếu tính giá Vay HTLS",
-"can/LK1-21/ptg-1.jpg"
+"can/LK1-09/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK3-09": {
+"cc": "can/LK3-09/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-09/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK3-09/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK2-06": {
+"cc": "can/LK2-06/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-06/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-06/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK1-12A": {
+"cc": "can/LK1-12A/chi-can.jpg",
+"ptg": [],
+"ban": true
+},
+"LK1-17": {
+"cc": "can/LK1-17/chi-can.jpg",
+"ptg": [],
+"ban": true
+},
+"LK2-12": {
+"cc": "can/LK2-12/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-12/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-12/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK2-11": {
+"cc": "can/LK2-11/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-11/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-11/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1747,16 +1565,30 @@
 ],
 "ban": false
 },
-"LK3-01": {
-"cc": "can/LK3-01/chi-can.jpg",
+"LK3-06": {
+"cc": "can/LK3-06/chi-can.jpg",
 "ptg": [
 [
 "Phiếu tính giá TTTĐ, TTS",
-"can/LK3-01/ptg-2.jpg"
+"can/LK3-06/ptg-2.jpg"
 ],
 [
 "Phiếu tính giá Vay HTLS",
-"can/LK3-01/ptg-1.jpg"
+"can/LK3-06/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK3-10": {
+"cc": "can/LK3-10/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-10/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK3-10/ptg-1.jpg"
 ]
 ],
 "ban": false
@@ -1775,6 +1607,104 @@
 ],
 "ban": false
 },
+"LK2-05A": {
+"cc": "can/LK2-05A/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-05A/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-05A/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK3-05A": {
+"cc": null,
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-05A/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK3-05A/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK1-18": {
+"cc": "can/LK1-18/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-18/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK1-18/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK3-01": {
+"cc": "can/LK3-01/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-01/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK3-01/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK1-22": {
+"cc": "can/LK1-22/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-22/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK1-22/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK1-25": {
+"cc": "can/LK1-25/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-25/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK1-25/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK2-01": {
+"cc": "can/LK2-01/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-01/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-01/ptg-1.jpg"
+]
+],
+"ban": false
+},
 "LK1-20": {
 "cc": "can/LK1-20/chi-can.jpg",
 "ptg": [
@@ -1785,6 +1715,76 @@
 [
 "Phiếu tính giá Vay HTLS",
 "can/LK1-20/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK1-19": {
+"cc": "can/LK1-19/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-19/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK1-19/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK1-21": {
+"cc": "can/LK1-21/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK1-21/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK1-21/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK2-12A": {
+"cc": "can/LK2-12A/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-12A/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-12A/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK3-02": {
+"cc": "can/LK3-02/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK3-02/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK3-02/ptg-1.jpg"
+]
+],
+"ban": false
+},
+"LK2-15A": {
+"cc": "can/LK2-15A/chi-can.jpg",
+"ptg": [
+[
+"Phiếu tính giá TTTĐ, TTS",
+"can/LK2-15A/ptg-2.jpg"
+],
+[
+"Phiếu tính giá Vay HTLS",
+"can/LK2-15A/ptg-1.jpg"
 ]
 ],
 "ban": false
