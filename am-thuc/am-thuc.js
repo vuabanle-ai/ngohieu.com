@@ -9,7 +9,7 @@
 
   const TX = {
     vi: { tim:'Viết nhu cầu…', tatca:'Tất cả', moiluc:'Mọi lúc', sang:'Sáng', trua:'Trưa', chieu:'Chiều', toi:'Tối', dem:'Đêm', dangmo:'Đang mở',
-      quan:'quán', ds:'Danh sách', bd:'Bản đồ', mo:'Đang mở', dong:'Đã đóng', nr:'Giờ chưa xác minh', chiduong:'Chỉ đường', anh:'Xem ảnh', goi:'Gọi', fb:'Fanpage',
+      quan:'quán', ds:'Danh sách', bd:'Bản đồ', mo:'Đang mở cửa', dong:'Đã đóng cửa', nr:'Giờ chưa xác minh', chiduong:'Chỉ đường', anh:'Xem ảnh', goi:'Gọi', fb:'Fanpage',
       khong:'Chưa có quán phù hợp. Thử bỏ bớt bộ lọc nhé.', goiy:'Hôm nay ăn gì?', doi:'Đổi món khác', xem:'Xem quán', hoi:'Để Hiếu gợi ý một quán nhé!',
       gia:'Giá', mon:'Món nổi bật', uoc:'giờ ước tính', bamdi:'Bấm vào bản đồ để chỉ đường tới quán' },
     en: { tim:'Tell us what you crave…', tatca:'All', moiluc:'Any time', sang:'Morning', trua:'Noon', chieu:'Afternoon', toi:'Evening', dem:'Night', dangmo:'Open now',
