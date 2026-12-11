@@ -1,7 +1,7 @@
 // Danh bạ ẩm thực ngohieu.com/am-thuc – trang từng khu
 (() => {
   const KHU = document.body.dataset.khu;
-  const K = AT_KHU[KHU], L = AT_LOAI, DS = (AT_QUAN[KHU] || []).slice();
+  const K = AT_KHU[KHU], L = AT_LOAI, DS = (AT_QUAN[KHU] || []).filter(x => !x.dong);
   DS.forEach(x => { if (!x.sh && /ship|giao hàng|giao tận/i.test((x.x || '') + ' ' + (x.m || ''))) x.sh = 1; });
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -314,6 +314,7 @@
   }
 
   function trangThai(x) {
+    if (x.tamnghi) return '<span class="st dong">' + (lang === 'vi' ? 'Tạm nghỉ' : 'Temporarily closed') + '</span>';
     if (!x.h) return '<span class="st nr">' + T('nr') + '</span>';
     return moLuc(x, nowH()) ? '<span class="st mo">● ' + T('mo') + '</span>' : '<span class="st dong">' + T('dong') + '</span>';
   }
@@ -415,6 +416,7 @@
       '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
       (x.menuAnh ? '<div class="ct-menuanh">' + x.menuAnh.map(u => '<a href="' + u + '" target="_blank" rel="noopener"><img loading="lazy" alt="Menu" src="' + u + '"></a>').join('') + '</div><p class="ct-ngay">🗓 ' + (lang === 'vi' ? 'Menu do quán gửi ngày ' + esc(x.menuNgay) + ' · giá có thể đã thay đổi, vui lòng hỏi lại quán' : 'Menu sent by the venue on ' + esc(x.menuNgay) + ' · prices may have changed') + '</p>' : '') +
+      '<p class="ct-bao"><a href="https://zalo.me/0914669669" target="_blank" rel="noopener" data-bao="' + x.id + '">⚠️ ' + (lang === 'vi' ? 'Báo quán sai: đã đóng cửa, chuyển chỗ, sai giờ hoặc sai giá' : 'Report wrong info') + '</a></p>' +
       '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu và ảnh miễn phí tại <a href="/am-thuc/dang-ky-quan/?khu=' + KHU + '">Đăng ký quán</a> hoặc Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.' : 'Full menu coming soon.') + '</p>' +
       '<h3>📷 ' + (lang === 'vi' ? 'Hình ảnh' : 'Photos') + '</h3>' +
       (ds.length > 1 ? '<div class="ct-gal">' + ds.map(u => '<img loading="lazy" alt="" data-anh="' + esc(u) + '" src="' + esc(u) + '">').join('') + '</div>' : '') +
@@ -537,6 +539,7 @@
   }
 
   document.addEventListener('click', e => {
+    const bao = e.target.closest('[data-bao]'); if (bao) { const y = DS.find(z => z.id === bao.dataset.bao); try { navigator.clipboard.writeText('Báo quán sai trên ngohieu.com: ' + (y ? y.n + ' – ' + y.a : '') + ' (' + location.href.split('#')[0] + '#' + bao.dataset.bao + '). Thông tin đúng là: '); } catch (er) {} }
     const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; if (st.c !== 'all') st.am = ''; veChip(); ve(); return; }
     const sp = e.target.closest('[data-ship]'); if (sp) { st.ship = !st.ship; veChip(); ve(); return; }
     if (e.target.closest('#btnGan')) { timQuanhDay(); return; }
@@ -580,7 +583,7 @@
   $('#sf').after(gy);
   gy.addEventListener('click', e => { const b = e.target.closest('[data-gy]'); if (!b) return; $('#q').value = b.dataset.gy; st.q = b.dataset.gy; ve(); });
   // Gắn tab khu, giới thiệu
-  $('#tabs').innerHTML = Object.keys(AT_KHU).map(k => '<a href="/am-thuc/' + k + '/" class="' + (k === KHU ? 'on' : '') + '">' + AT_KHU[k].ten + ' <span style="opacity:.6">' + (AT_QUAN[k] || []).length + '</span></a>').join('');
+  $('#tabs').innerHTML = Object.keys(AT_KHU).map(k => '<a href="/am-thuc/' + k + '/" class="' + (k === KHU ? 'on' : '') + '">' + AT_KHU[k].ten + ' <span style="opacity:.6">' + (AT_QUAN[k] || []).filter(x => !x.dong).length + '</span></a>').join('');
   $('#intro').textContent = K.mo;
   $('#sb').href = K.saban; $('#sb').textContent = '🏢 ' + K.sabanTen;
   $('#cn').textContent = AT_CAPNHAT;
