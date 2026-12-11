@@ -27,5 +27,25 @@ service cloud.firestore {
         && request.resource.data.ban == true;
       allow delete: if false;
     }
+
+    // Form "Đăng ký quán miễn phí" (ngohieu.com/am-thuc/dang-ky-quan/): khách chỉ được GỬI, không ai đọc/sửa/xoá qua web.
+    // Ngô Hiếu xem các bản gửi trong Firebase Console > Firestore > quan_dk.
+    match /quan_dk/{id} {
+      allow read, update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['ten','khu','loai','dc','mon','gio','sdt','web','ship','gc','anh','tt','t'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() >= 2 && request.resource.data.ten.size() <= 120
+        && request.resource.data.khu in ['ecopark','vinhomes-ocean-park-1','vinhomes-ocean-park-2','vinhomes-ocean-park-3']
+        && request.resource.data.loai is string && request.resource.data.loai.size() <= 20
+        && request.resource.data.dc is string && request.resource.data.dc.size() >= 3 && request.resource.data.dc.size() <= 300
+        && request.resource.data.mon is string && request.resource.data.mon.size() <= 2000
+        && request.resource.data.gio is string && request.resource.data.gio.size() <= 80
+        && request.resource.data.sdt is string && request.resource.data.sdt.size() >= 9 && request.resource.data.sdt.size() <= 20
+        && request.resource.data.web is string && request.resource.data.web.size() <= 300
+        && request.resource.data.ship is bool
+        && request.resource.data.gc is string && request.resource.data.gc.size() <= 1000
+        && request.resource.data.anh is list && request.resource.data.anh.size() <= 3
+        && request.resource.data.tt == 'cho'
+        && request.resource.data.t == request.time;
+    }
   }
 }

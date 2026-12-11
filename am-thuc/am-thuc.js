@@ -296,7 +296,7 @@
       '<div class="bt ct-nut">' + nut(x) + '</div>' +
       '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
-      '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu qua Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a> để được đăng miễn phí.' : 'Full menu coming soon.') + '</p>' +
+      '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu và ảnh miễn phí tại <a href="/am-thuc/dang-ky-quan/?khu=' + KHU + '">Đăng ký quán</a> hoặc Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.' : 'Full menu coming soon.') + '</p>' +
       '<h3>📷 ' + (lang === 'vi' ? 'Hình ảnh' : 'Photos') + '</h3>' +
       (ds.length > 1 ? '<div class="ct-gal">' + ds.map(u => '<img loading="lazy" alt="" data-anh="' + esc(u) + '" src="' + esc(u) + '">').join('') + '</div>' : '') +
       '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + (lang === 'vi' ? 'Xem ảnh thật khách chụp tại quán trên Google Maps' : 'See real customer photos on Google Maps') + ' →</a>' +
