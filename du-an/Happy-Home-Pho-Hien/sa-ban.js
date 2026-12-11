@@ -324,6 +324,7 @@ const cornerMesh={};const CW_BASE=new THREE.Color('#ffffff');
   const arc=[];for(let q=0;q<=10;q++){const t=q/10,u=1-t;arc.push([u*u*p1[0]+2*u*t*p[0]+t*t*p2[0],u*u*p1[1]+2*u*t*p[1]+t*t*p2[1]])}
   const poly=[...P.slice(0,k),...arc,...P.slice(k+1)];
   const sh=new THREE.Shape(poly.map(([x,z])=>new THREE.Vector2(x,-z)));
+  L.poly=poly;
   const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);
   const mat=M('#ffffff',{map:cornerFac,roughness:.8});const m=new THREE.Mesh(g,[roofM,mat]);m.position.set(L.x,.3,L.z);m.castShadow=m.receiveShadow=true;m.userData.lot=i;S.add(m);pick.push(m);cornerMesh[i]=mat;
   dm.position.set(0,-50,0);dm.scale.set(.001,.001,.001);dm.rotation.set(0,0,0);dm.updateMatrix();body.setMatrixAt(i,dm.matrix)});
@@ -760,6 +761,11 @@ function applyQuy(q){if(!q||!q.sold)return;
  const chk=q.check||{};
  lots.forEach((L,i)=>{const sd=q.sold[L.code];L.sold=!!sd;L.soldSince=sd?sd.since:'';L.check=!L.sold&&!!chk[L.code];if(L.sold)L.open=false;else if(avail.has(L.code)||L.check)L.open=true;
   if(!L.sold&&!L.open)return;const w=(L.ew?L.l:L.w)*.97,l=(L.ew?L.w:L.l)*.97;
+  if(L.poly){// căn góc: tô đúng theo khuôn đất (đa giác vát), lùi vào 0,3 m để không lem ra mép
+   const cx=L.poly.reduce((t,p)=>t+p[0],0)/L.poly.length,cz=L.poly.reduce((t,p)=>t+p[1],0)/L.poly.length;
+   const sh=new THREE.Shape(L.poly.map(([x,z])=>{const dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz)||1,k=Math.max(0,d-.3)/d;return new THREE.Vector2(cx+dx*k,-(cz+dz*k))}));
+   const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,L.sold?roofBlack:L.check?roofCheck:roofOpen);
+   m.position.set(L.x,L.h+.34,L.z);m.renderOrder=1;m.userData.lot=i;S.add(m);soldRoofs.push(m);return}
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,l),roofBlack);m.rotation.set(-Math.PI/2,0,L.ew?L.rot+Math.PI/2:0);m.rotation.order='YXZ';m.rotation.set(-Math.PI/2,L.ew?L.rot+Math.PI/2:0,0);
   m.material=L.sold?roofBlack:L.check?roofCheck:roofOpen;m.position.set(L.x,L.h+.34,L.z);m.renderOrder=1;m.userData.lot=i;S.add(m);soldRoofs.push(m)});
  badges.forEach(sp=>{const L=lots[sp.userData.lot];const hide=L&&L.sold;sp.visible=!hide;if(sp.userData.st)sp.userData.st.visible=!hide;sp.userData.setChk&&sp.userData.setChk(!!(L&&L.check))});
