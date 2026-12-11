@@ -360,7 +360,24 @@ window.AT_QUAN = {
     { id:'o1-le-path', n:'Le Path Coffee', c:'ca-phe', a:'Biệt thự 01-02 San Hô, Vinhomes Ocean Park', h:null, m:'Cà phê, chỗ ngồi làm việc', p:'Trung bình' },
     { id:'o1-shaballa', n:'Shaballa Coffee & Tea', c:'ca-phe', a:'Tòa S202, Vinhomes Ocean Park', h:[[7,23]], m:'Cà phê, trà', p:'Bình dân', t:'0967 145 888', w:'https://www.facebook.com/ShaballaCoffeeTea.VinHome' },
     { id:'o1-tocotoco', n:'Trà sữa Tocotoco R1.01', c:'tra-sua', a:'Tòa R1.01, Vinhomes Ocean Park', h:[[9,22.5]], m:'Trà sữa', p:'Bình dân' },
-    { id:'o1-hai-au-pho-di-bo', n:'Phố đi bộ Hải Âu', c:'khu', a:'Phân khu Hải Âu, Vinhomes Ocean Park', h:[[8,22]], m:'Dãy nhà hàng, cà phê bên hồ trung tâm 24,5 ha', p:'Đủ mức', x:'Tối cuối tuần đông vui' }
+    { id:'o1-hai-au-pho-di-bo', n:'Phố đi bộ Hải Âu', c:'khu', a:'Phân khu Hải Âu, Vinhomes Ocean Park', h:[[8,22]], m:'Dãy nhà hàng, cà phê bên hồ trung tâm 24,5 ha', p:'Đủ mức', x:'Tối cuối tuần đông vui' },
+    { id:'o1-nham-nhi', n:'Nhâm Nhi quán', c:'nhau', a:'Vinhomes Ocean Park', h:null, m:'Món nhậu', p:'' },
+    { id:'o1-banh-canh-ca-loc', n:'Bánh canh cá lóc niêu đất', c:'banh-canh', a:'Vinhomes Ocean Park', h:null, m:'Bánh canh cá lóc', p:'' },
+    { id:'o1-la-pizza', n:'La Pizza Steak Ocean Park 1', c:'pizza', a:'Vinhomes Ocean Park', h:null, m:'Pizza, bít tết', p:'' },
+    { id:'o1-lotteria', n:'Lotteria Vinhomes Ocean Park', c:'ga', a:'Vinhomes Ocean Park', h:null, m:'Gà rán, burger', p:'' },
+    { id:'o1-bonchon', n:'Bonchon – Ocean Park 1', c:'ga', a:'Vinhomes Ocean Park', h:null, m:'Gà rán Hàn Quốc', p:'' },
+    { id:'o1-bun-oc-co-beo', n:'Bún ốc Cô Béo – cơ sở 5', c:'bun', a:'Vinhomes Ocean Park', h:null, m:'Bún ốc', p:'' },
+    { id:'o1-family-ramen', n:'Family Ramen Vinhomes Ocean Park', c:'mi', a:'Vinhomes Ocean Park', h:null, m:'Mì ramen Nhật', p:'' },
+    { id:'o1-chukkumi', n:'Tung tung Chukkumi', c:'nha-hang', a:'Vinhomes Ocean Park', h:null, m:'Bạch tuộc xào cay Hàn Quốc', p:'' },
+    { id:'o1-com-ga-ba-ba', n:'Cơm Gà Bà Ba', c:'com', a:'Vinhomes Ocean Park', h:null, m:'Cơm gà', p:'' },
+    { id:'o1-nuong-bbq-123', n:'Nướng BBQ Ocean Park 1-2-3', c:'nuong', a:'Vinhomes Ocean Park', h:null, m:'Đồ nướng', p:'' },
+    { id:'o1-lanut', n:'LA’NUT restaurant', c:'nha-hang', a:'Vinhomes Ocean Park', h:null, m:'Nhà hàng', p:'' },
+    { id:'o1-retro-pizza', n:'Retro Pizza & Steak Ocean Park', c:'pizza', a:'Vinhomes Ocean Park', h:null, m:'Pizza, bít tết', p:'' },
+    { id:'o1-ngon-mien-tay', n:'Quán Ngon Miền Tây', c:'nha-hang', a:'Vinhomes Ocean Park', h:null, m:'Món miền Tây', p:'' },
+    { id:'o1-born-fire', n:'BORN FIRE Ocean Park 1 – Smoke', c:'nuong', a:'Vinhomes Ocean Park', h:null, m:'Đồ nướng, món hun khói', p:'' },
+    { id:'o1-la-rung', n:'Lá Rừng Restaurant', c:'nha-hang', a:'Vinhomes Ocean Park', h:null, m:'Món Việt', p:'' },
+    { id:'o1-ryu-sushi', n:'Ryu Sushi', c:'nha-hang', a:'Vinhomes Ocean Park', h:null, m:'Sushi, món Nhật', p:'' },
+    { id:'o1-pho-ga-thinh-vu', n:'Phở Gà Thịnh Vũ – Vinhomes', c:'pho', a:'Vinhomes Ocean Park', h:null, m:'Phở gà', p:'' }
   ],
   'vinhomes-ocean-park-2': [
     { id:"o2-pho-ly-quoc-su",n:"Phở Lý Quốc Sư",c:"pho",a:"Chà Là 15-42, Vinhomes Ocean Park 2",h:[[6,21]],m:"Phở bò kiểu Hà Nội, nước dùng thanh",p:"Từ 40.000đ",t:"091 193 19 21",menu:[["Phở bò","từ 40.000đ"]] },
@@ -380,7 +397,22 @@ window.AT_QUAN = {
     { id:'o2-lagoon', n:'Lagoon Food Paradise', c:'khu', a:'Biển hồ tạo sóng, Vinhomes Ocean Park 2', h:[[9,22]], m:'Cụm quán ăn, đồ uống cạnh biển hồ', p:'Đủ mức' },
     { id:'o2-thuy-ta', n:'Nhà hàng Thủy Tạ', c:'nha-hang', a:'Cạnh Royal Wave Park, Vinhomes Ocean Park 2', h:null, m:'Món Á – Âu, view biển tạo sóng', p:'Trung bình – cao' },
     { id:'o2-san-ho', n:'Nhà hàng San Hô', c:'hai-san', a:'Vinhomes Ocean Park 2', h:null, m:'Hải sản tươi sống', p:'Trung bình – cao' },
-    { id:'o2-hoa-ban', n:'Hoa Ban Tây Bắc', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Món Tây Bắc', p:'Trung bình' }
+    { id:'o2-hoa-ban', n:'Hoa Ban Tây Bắc', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Món Tây Bắc', p:'Trung bình' },
+    { id:'o2-ngoc-trai-quan', n:'Ngọc Trai Quán', c:'nha-hang', a:'Ngọc Trai, Vinhomes Ocean Park 2', h:null, m:'Món Việt', p:'' },
+    { id:'o2-suon-muoi', n:'Sườn Mười – Nhà hàng Sườn', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Sườn các món', p:'' },
+    { id:'o2-am-thuc-ocean', n:'Ẩm Thực Ocean', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Món Việt', p:'' },
+    { id:'o2-bun-cha-hang-manh', n:'Bún Chả Hàng Mành', c:'bun', a:'Vinhomes Ocean Park 2', h:null, m:'Bún chả Hà Nội', p:'' },
+    { id:'o2-ganga', n:'Ganga Restaurant Indian', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Món Ấn Độ: cà ri, bánh naan', p:'' },
+    { id:'o2-bep-nha-89', n:'Bếp Nhà 89', c:'com', a:'Vinhomes Ocean Park 2', h:null, m:'Cơm gia đình', p:'' },
+    { id:'o2-pho-van-cu', n:'Phở Cổ Gia Vân Cù – Tinh Hoa Nghề Phở', c:'pho', a:'Vinhomes Ocean Park 2', h:null, m:'Phở bò Vân Cù', p:'' },
+    { id:'o2-my-ga-tan', n:'Mỳ Gà Tần (Cọ Xanh 15)', c:'mi', a:'Cọ Xanh 15, Vinhomes Ocean Park 2', h:null, m:'Mỳ gà tần', p:'' },
+    { id:'o2-mai-xoi', n:'Mai Xôi', c:'xoi', a:'Vinhomes Ocean Park 2', h:null, m:'Xôi các loại', p:'' },
+    { id:'o2-com-tam-sg', n:'Cơm Tấm Sài Gòn – Nét Sài Gòn', c:'com', a:'Vinhomes Ocean Park 2', h:null, m:'Cơm tấm sườn bì chả', p:'' },
+    { id:'o2-pho-day', n:'Phở Đây – Phở bò & lẩu bò nhúng dấm', c:'pho', a:'Vinhomes Ocean Park 2', h:null, m:'Phở bò, bò nhúng dấm', p:'' },
+    { id:'o2-vit-99', n:'Vịt 99', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Vịt các món', p:'' },
+    { id:'o2-the-green', n:'The Green', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Nhà hàng', p:'' },
+    { id:'o2-hang-kim', n:'Lẩu nướng Hàn Quốc – Hằng Kim', c:'nuong', a:'Vinhomes Ocean Park 2', h:null, m:'Lẩu, nướng Hàn Quốc', p:'' },
+    { id:'o2-son-duong', n:'Nhà hàng Sơn Dương – Vua gà', c:'nha-hang', a:'Gần Vinhomes Ocean Park 2', h:null, m:'Gà các món', p:'' }
   ],
   'vinhomes-ocean-park-3': [
     { id:"o3-long-wang",ll:[20.956939,105.983058],n:"Lẩu hấp thủy nhiệt Long Wang",c:"lau",a:"Grand World, Vinhomes Ocean Park 3",h:[[10,22]],m:"Lẩu hấp kiểu Hồng Kông: cá, nghêu, ốc, nấm",p:"Trung bình – cao" },
@@ -418,7 +450,12 @@ window.AT_QUAN = {
     { id:'o3-ketot', n:'Ketot Café', c:'ca-phe', a:'Phố Tây, Grand World', h:null, m:'Cà phê', p:'Trung bình' },
     { id:'o3-shan-mocha', n:'Shan Mocha Tea & Coffee', c:'ca-phe', a:'Phố Tây, The Venice, Grand World', h:null, m:'Trà, cà phê', p:'Trung bình' },
     { id:'o3-xuong-cafe', n:'Xưởng Cafe Grand World', c:'ca-phe', a:'Phố Tây, The Venice, Grand World', h:null, m:'Cà phê', p:'Trung bình' },
-    { id:'o3-ananda', n:'Tiệm trái cây Hạnh Phúc Ananda', c:'trang-mieng', a:'Phố Tây, The Venice, Grand World', h:null, m:'Trái cây, nước ép', p:'Trung bình' }
+    { id:'o3-ananda', n:'Tiệm trái cây Hạnh Phúc Ananda', c:'trang-mieng', a:'Phố Tây, The Venice, Grand World', h:null, m:'Trái cây, nước ép', p:'Trung bình' },
+    { id:'o3-au-steak', n:'Au Steakhouse Grand World', c:'nha-hang', a:'Grand World, Vinhomes Ocean Park 3', h:null, m:'Bít tết, món Âu', p:'' },
+    { id:'o3-mangoos', n:'MANGOO’S Grand World – K-Town', c:'nha-hang', a:'K-Town, Grand World, Vinhomes Ocean Park 3', h:null, m:'Món Âu – Á, đồ uống', p:'' },
+    { id:'o3-ven-song', n:'Ven Sông Quán Grand World', c:'nha-hang', a:'Grand World, Vinhomes Ocean Park 3', h:null, m:'Món Việt, view sông', p:'' },
+    { id:'o3-moc-quan', n:'Mộc Quán Vin 3', c:'nhau', a:'Vinhomes Ocean Park 3', h:null, m:'Món nhậu, món Việt', p:'' },
+    { id:'o3-de-dong-giang', n:'Hệ Thống Dê Đông Giang', c:'nha-hang', a:'Vinhomes Ocean Park 3', h:null, m:'Dê các món', p:'' }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
