@@ -309,6 +309,7 @@ window.AT_QUAN = {
     { id:"gm-mien-thang-luon",ll:[20.9478,105.93829],n:"Miến Thang Lươn",c:"mien",a:"Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"" }
   ],
   'vinhomes-ocean-park-1': [
+    { id:"o1-pho-thin",ll:[20.9912582,105.9466035],n:"Phở Thìn 13 Lò Đúc – cơ sở Ocean Park",c:"pho",a:"Căn SH06-108, đường San Hô 6, Vinhomes Ocean Park 1",h:[[6,22]],m:"Phở bò tái lăn trứ danh 13 Lò Đúc, quẩy giòn, nước mía",p:"",t:"0339 682 692",x:"Biệt thự góc 3 tầng, có chỗ ngồi ngoài hiên và tầng trên",img:["/am-thuc/anh/o1-pho-thin-1.jpg","/am-thuc/anh/o1-pho-thin-0.jpg","/am-thuc/anh/o1-pho-thin-2.jpg"] },
     { id:"o1-bun-cha-khuyen",ll:[20.990012,105.940754],n:"Bún chả Khuyên",c:"bun",a:"S2.01 – 01S15, Vinhomes Ocean Park",h:[[6,22]],m:"Bún chả, nem",p:"Bình dân" },
     { id:"o1-com-bao-cap",n:"Cơm Bao Cấp 1993s",c:"com",a:"Shop 08 sảnh S2.16, Vinhomes Ocean Park",h:[[11,14.5],[18,21]],m:"Cơm kiểu bao cấp, món nhà",p:"Bình dân" },
     { id:"o1-pho-ga",n:"Phở gà – S2.09",c:"pho",a:"S2.09-01.20, Vinhomes Ocean Park",h:null,m:"Phở gà, miến gà",p:"Bình dân",t:"0949 001 994",w:"https://www.facebook.com/Pho.Ga.Phuong/" },
