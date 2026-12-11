@@ -337,3 +337,4 @@ dialog.dd{width:min(560px,calc(100% - 16px));padding:12px;border-radius:20px}
 @media(max-width:640px){.sr input{min-height:54px!important;font-size:16.5px!important;padding-left:50px!important}.sr::before{left:16px;font-size:19px}}
 
 #buoi button.ship{background:#e02424!important;border-color:#e02424!important;color:#fff!important;font-weight:800}#buoi button.ship em{color:#fff;opacity:.9;margin-left:5px;font-style:normal}#buoi button.ship.on{background:#9b1111!important;border-color:#9b1111!important;box-shadow:0 0 0 3px rgba(224,36,36,.3)}
+.ct-bao a{border-radius:12px!important;line-height:1.45;padding:8px 12px!important}

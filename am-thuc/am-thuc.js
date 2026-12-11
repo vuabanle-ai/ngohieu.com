@@ -420,7 +420,7 @@
       '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
       (x.menuAnh ? '<div class="ct-menuanh">' + x.menuAnh.map(u => '<a href="' + u + '" target="_blank" rel="noopener"><img loading="lazy" alt="Menu" src="' + u + '"></a>').join('') + '</div><p class="ct-ngay">🗓 ' + (lang === 'vi' ? 'Menu do quán gửi ngày ' + esc(x.menuNgay) + ' · giá có thể đã thay đổi, vui lòng hỏi lại quán' : 'Menu sent by the venue on ' + esc(x.menuNgay) + ' · prices may have changed') + '</p>' : '') +
-      '<p class="ct-bao"><a href="https://zalo.me/0914669669" target="_blank" rel="noopener" data-bao="' + x.id + '">⚠️ ' + (lang === 'vi' ? 'Báo quán sai: đã đóng cửa, chuyển chỗ, sai giờ hoặc sai giá' : 'Report wrong info') + '</a></p>' +
+      '<p class="ct-bao"><a href="https://zalo.me/0914669669" target="_blank" rel="noopener" data-bao="' + x.id + '">⚠️ ' + (lang === 'vi' ? 'Quý vị muốn thông báo thông tin về quán này như sai địa chỉ, đã đóng cửa, sai giá bán… hãy nhắn tin cho chúng tôi.' : 'Spotted wrong info about this place (address, closed, prices…)? Message us.') + '</a></p>' +
       '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu và ảnh miễn phí tại <a href="/am-thuc/dang-ky-quan/?khu=' + KHU + '">Đăng ký quán</a> hoặc Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.' : 'Full menu coming soon.') + '</p>' +
       '<h3>📷 ' + (lang === 'vi' ? 'Hình ảnh' : 'Photos') + '</h3>' +
       (ds.length > 1 ? '<div class="ct-gal">' + ds.map(u => '<img loading="lazy" alt="" data-anh="' + esc(u) + '" src="' + esc(u) + '">').join('') + '</div>' : '') +
@@ -543,7 +543,7 @@
   }
 
   document.addEventListener('click', e => {
-    const bao = e.target.closest('[data-bao]'); if (bao) { const y = DS.find(z => z.id === bao.dataset.bao); try { navigator.clipboard.writeText('Báo quán sai trên ngohieu.com: ' + (y ? y.n + ' – ' + y.a : '') + ' (' + location.href.split('#')[0] + '#' + bao.dataset.bao + '). Thông tin đúng là: '); } catch (er) {} }
+    const bao = e.target.closest('[data-bao]'); if (bao) { const y = DS.find(z => z.id === bao.dataset.bao); try { navigator.clipboard.writeText('Thông tin về quán trên ngohieu.com: ' + (y ? y.n + ' – ' + y.a : '') + ' (' + location.href.split('#')[0] + '#' + bao.dataset.bao + '). Thông tin đúng là: '); } catch (er) {} }
     const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; if (st.c !== 'all') st.am = ''; veChip(); ve(); return; }
     const sp = e.target.closest('[data-ship]'); if (sp) { st.ship = !st.ship; veChip(); ve(); return; }
     if (e.target.closest('#btnGan')) { timQuanhDay(); return; }
