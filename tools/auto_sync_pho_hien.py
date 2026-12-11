@@ -117,6 +117,8 @@ def main():
                        capture_output=True, text=True)
     sys.stderr.write(r.stderr); print(r.stdout.strip())
     if r.returncode == 0:
+        try: json.dump(DETAILS, open(os.path.join(ROOT, 'tools', '.chi-tiet-cache.json'), 'w'), ensure_ascii=False)
+        except Exception: pass
         try: print('CHI TIẾT', CT.write_csv(ROOT, DETAILS, OUT), CT.write_unit_csv(ROOT, DETAILS, OUT), file=sys.stderr)
         except Exception as e: print('lỗi ghi chi tiết', e, file=sys.stderr)
     sys.exit(r.returncode)

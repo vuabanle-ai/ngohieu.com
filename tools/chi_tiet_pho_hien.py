@@ -187,9 +187,18 @@ def write_unit_csv(root, details, quy_path):
     status = {c: 'Còn hàng' for c in q.get('available', {})}
     status.update({c: 'Check hàng' for c in q.get('check', {})})
     old_price = q.get('price', {})
+    try: bd = json.load(open(os.path.join(os.path.dirname(quy_path), 'bien-dong.json'), encoding='utf-8'))
+    except Exception: bd = {}
+    days = [bd] + (bd.get('lich_su') or [])[:1]                 # hôm nay + hôm qua
+    moi = {c for d in days for c in (d.get('moi') or {})}
+    vua_ban = {}
+    for d in reversed(days): vua_ban.update(d.get('da_ban') or {})
+    vua_ban = {c: v for c, v in vua_ban.items() if c in q.get('sold', {}) and c not in status}
+    for c in vua_ban: status[c] = 'Đã bán'
     by = {}
     for d in details:
-        if d['sold'] or d['code'] not in status: continue
+        if d['code'] not in status: continue
+        if d['sold'] and d['code'] not in vua_ban: continue
         by.setdefault(d['code'], []).append(d)
     rows = []
     for c, st in status.items():
@@ -207,16 +216,26 @@ def write_unit_csv(root, details, quy_path):
             m = statistics.median(v)
             v = [x for x in v if x >= .6 * m]                      # bỏ số nhập nhầm cột (quá thấp)
             return min(v) if v else ''
-        std = low(0) or old_price.get(c, {}).get('tot', '')
+        std = low(0) or old_price.get(c, {}).get('tot', '') or vua_ban.get(c, {}).get('gia', '')
         ptg = next((d['ptg'] for d in ds if d['ptg'] and ('drive.google' in d['ptg'] or 'docs.google' in d['ptg'])), '') \
               or info('ptg')
         rows.append([c, st, loai, tcbg, info('dt') or old_price.get(c, {}).get('dt', ''),
-                     info('dtxd') or old_price.get(c, {}).get('x', ''), info('huong'), std, low(1), low(2), ptg])
+                     info('dtxd') or old_price.get(c, {}).get('x', ''), info('huong'), std, low(1), low(2), ptg,
+                     'Vừa bán' if c in vua_ban else 'Mới' if c in moi else ''])
     rows.sort(key=lambda r: (re.sub(r'-\d+$', '', r[0]), int(re.search(r'\d+$', r[0]).group())))
     path = os.path.join(root, 'du-an', 'bang-hang-tong-hop', 'pho-hien-con-hang.csv')
     with open(path, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['Mã căn', 'Tình trạng', 'Loại hình', 'TCBG', 'DT đất (m²)', 'DTXD (m²)', 'Hướng',
-                    'Giá gồm VAT + KPBT (đ)', 'Giá TT sớm (đ)', 'Giá vay (đ)', 'Phiếu tính giá'])
+                    'Giá gồm VAT + KPBT (đ)', 'Giá TT sớm (đ)', 'Giá vay (đ)', 'Phiếu tính giá', 'Biến động'])
         w.writerows(rows)
     return path, len(rows), sum(1 for r in rows if r[10]), sum(1 for r in rows if r[7])
+
+
+if __name__ == '__main__':          # chạy lại sau tools/bien_dong.py để cờ Mới / Vừa bán khớp ngay lần cập nhật này
+    import sys
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cache = os.path.join(root, 'tools', '.chi-tiet-cache.json')
+    if os.path.exists(cache):
+        print(write_unit_csv(root, json.load(open(cache, encoding='utf-8')),
+                             os.path.join(root, 'du-an', 'Happy-Home-Pho-Hien', 'quy-hang.json')), file=sys.stderr)

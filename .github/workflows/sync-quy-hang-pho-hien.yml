@@ -43,6 +43,7 @@ jobs:
           PY
           git diff --quiet -- du-an/Happy-Home-Pho-Hien/quy-hang.json && chi_tiet "Chỉ đổi giờ, bỏ qua"
           python3 tools/bien_dong.py du-an/Happy-Home-Pho-Hien/quy-hang.json   # căn mới / đã bán hôm nay
+          python3 tools/chi_tiet_pho_hien.py   # cập nhật cờ Mới / Vừa bán cho bảng còn hàng
           git add $CT du-an/Happy-Home-Pho-Hien/quy-hang.json du-an/Happy-Home-Pho-Hien/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null)
           git commit -m "Quỹ hàng Phố Hiến: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
