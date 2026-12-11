@@ -27,7 +27,7 @@ main.wrap{padding-top:16px;padding-bottom:110px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
 .cd{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;flex-direction:column;border:2px solid transparent;cursor:pointer;transition:border-color .15s}
 .cd:hover{border-color:#f2b8bb}.cd.sel{border-color:var(--red)}
-.cd .ph{height:96px;display:flex;align-items:center;gap:12px;padding:0 16px;position:relative}
+.cd .ph{height:150px;overflow:hidden;display:flex;align-items:center;gap:12px;padding:0 16px;position:relative}
 .cd .ph .ic{font-size:40px;line-height:1}
 .cd .ph .lb{font-weight:800;font-size:13px;letter-spacing:.3px;text-transform:uppercase}
 .cd .ph .st{position:absolute;right:12px;top:12px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#fff}
@@ -92,3 +92,15 @@ main.wrap{padding-top:16px;padding-bottom:110px}
 }
 @media(min-width:900px){.bn{display:none}main.wrap{padding-bottom:60px}.bot{bottom:24px}}
 @media(prefers-reduced-motion:reduce){.bot .face{animation:none}.kc{transition:none}}
+
+.cd .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-bottom:4px solid #fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.cd .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.cd .ph .lb2{position:absolute;left:12px;bottom:10px;z-index:1;background:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.3px}
+.cd .ph .st{z-index:1}
+.cd .ph .mh{position:absolute;right:10px;bottom:10px;z-index:1;color:#fff;font-size:11px;opacity:.85}
+dialog{border:0;border-radius:22px;padding:0;width:min(400px,calc(100% - 20px));max-height:calc(100dvh - 30px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,20,25,.55)}
+.dg{padding:16px;position:relative}.dg h2{font-size:19px;margin:0 44px 10px 0}
+.dg .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:22px;cursor:pointer}
+.dg .khung{display:flex;justify-content:center;min-height:200px;background:var(--soft);border-radius:12px}
+.dg .bt{justify-content:center}

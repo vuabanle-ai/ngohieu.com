@@ -52,14 +52,28 @@
     let s = '<a class="pri" href="' + linkMap(x) + '" target="_blank" rel="noopener">📍 ' + T('chiduong') + '</a>';
     s += '<a href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + T('anh') + '</a>';
     if (x.t) s += '<a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">📞 ' + T('goi') + '</a>';
-    if (x.w) s += '<a href="' + esc(x.w) + '" target="_blank" rel="noopener nofollow">🌐 ' + T('fb') + '</a>';
+    if (x.w && /facebook\.com/.test(x.w)) s += '<button type="button" data-fb="' + x.id + '">👍 ' + T('fb') + '</button>';
+    else if (x.w) s += '<a href="' + esc(x.w) + '" target="_blank" rel="noopener nofollow">🌐 Web</a>';
     return s;
+  }
+  // Ảnh minh họa theo loại món (Unsplash), chọn cố định theo mã quán để các thẻ khác nhau
+  function anh(x) {
+    const ds = (window.AT_ANH || {})[x.c]; if (!ds || !ds.length) return '';
+    let h = 0; for (const ch of x.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return '<img loading="lazy" alt="" src="https://images.unsplash.com/photo-' + ds[h % ds.length] + '?w=640&h=320&fit=crop&auto=format&q=70"><span class="mh">' + (lang === 'vi' ? 'Ảnh minh họa' : 'Illustrative') + '</span>';
+  }
+  function moFb(x) {
+    const d = $('#dFb');
+    $('#fbTen').textContent = x.n;
+    $('#fbKhung').innerHTML = '<iframe title="Fanpage ' + esc(x.n) + '" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=timeline&width=340&height=520&small_header=true&adapt_container_width=true&hide_cover=false" width="340" height="520" style="border:0;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media"></iframe>';
+    $('#fbMo').href = x.w;
+    d.showModal();
   }
   function the(x) {
     const l = L[x.c];
     const gt = gioTxt(x);
     return '<article class="cd' + (st.sel === x.id ? ' sel' : '') + '" data-id="' + x.id + '">' +
-      '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '"><span class="ic">' + l.ic + '</span><span class="lb">' + l[lang] + '</span>' + trangThai(x) + '</div>' +
+      '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span>' + trangThai(x) + '</div>' +
       '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + '</div>' +
       (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
       '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.p ? '<span class="t">💰 ' + esc(x.p) + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(x.x) + '</span>' : '') + '</div>' +
@@ -123,7 +137,9 @@
     if (e.target.closest('#face')) { const bb = $('#bubble'); if (bb.classList.contains('on') && !bb.querySelector('[data-xem]')) goiY(); else if (bb.classList.contains('on')) bb.classList.remove('on'); else goiY(); return; }
     if (e.target.closest('#doi')) { goiY(); return; }
     const xm = e.target.closest('[data-xem]'); if (xm) { $('#bubble').classList.remove('on'); st.c = 'all'; st.b = 'all'; st.q = ''; $('#q').value = ''; veChip(); chonQuan(xm.dataset.xem); return; }
-    if (e.target.closest('a')) return;
+    const fb = e.target.closest('[data-fb]'); if (fb) { moFb(DS.find(y => y.id === fb.dataset.fb)); return; }
+    if (e.target.closest('[data-dong]')) { $('#dFb').close(); return; }
+    if (e.target.closest('a') || e.target.closest('dialog')) return;
     const it = e.target.closest('.mi, .cd'); if (it) chonQuan(it.dataset.id);
   });
   $('#q').addEventListener('input', e => { st.q = e.target.value; ve(); });

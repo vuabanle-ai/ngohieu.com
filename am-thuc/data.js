@@ -114,12 +114,15 @@ window.AT_QUAN = {
   ],
 
   'vinhomes-ocean-park-2': [
-    { id:'o2-pho-ly-quoc-su', n:'Phở Lý Quốc Sư', c:'pho', a:'Chà Là 15-42, Vinhomes Ocean Park 2', h:null, m:'Phở bò', p:'Bình dân' },
-    { id:'o2-pho-minh', n:'Phở Minh', c:'pho', a:'CL5-25 Chà Là, Vinhomes Ocean Park 2', h:null, m:'Phở bò', p:'Bình dân' },
+    { id:'o2-pho-ly-quoc-su', n:'Phở Lý Quốc Sư', c:'pho', a:'Chà Là 15-42, Vinhomes Ocean Park 2', h:[[6,21]], m:'Phở bò kiểu Hà Nội, nước dùng thanh', p:'Từ 40.000đ', t:'091 193 19 21' },
+    { id:'o2-pho-minh', n:'Phở Minh', c:'pho', a:'CL5-25 Chà Là, Vinhomes Ocean Park 2', h:[[6,22]], m:'Phở bò, lẩu, món ăn trưa – tối', p:'Từ 40.000đ', t:'08 4849 7979' },
     { id:'o2-ngan-gia-bao', n:'Ngan Gia Bảo', c:'nha-hang', a:'Sao Biển 7-289, Vinhomes Ocean Park 2', h:null, m:'Ngan các món, bún ngan', p:'Bình dân' },
     { id:'o2-manh-hoach', n:'Gà tươi Mạnh Hoạch – Mơ Quán', c:'nha-hang', a:'DDD-20, Vinhomes Ocean Park 2', h:null, m:'Gà tươi các món, lẩu gà', p:'Trung bình' },
-    { id:'o2-quan-ngon', n:'Quán Ngon', c:'com', a:'Chà Là 15-48, Vinhomes Ocean Park 2', h:null, m:'Cơm, món ăn hằng ngày', p:'Bình dân' },
-    { id:'o2-cha-la-quan', n:'Chà Là Quán', c:'nhau', a:'Đại lộ Ngọc Trai 11, Vinhomes Ocean Park 2', h:null, m:'Món nhậu, đồ nướng', p:'Trung bình' },
+    { id:'o2-quan-ngon', n:'Quán Ngon', c:'com', a:'Chà Là 15-48, Vinhomes Ocean Park 2', h:null, m:'Cơm, món ăn hằng ngày', p:'Bình dân', t:'088 66 00 806', x:'Quán rộng, thoáng' },
+    { id:'o2-cha-la-quan', n:'Chà Là Quán', c:'an-vat', a:'Đại lộ Ngọc Trai 11, Vinhomes Ocean Park 2', h:[[7.5,21.5]], m:'Món ăn nhanh, ăn vặt giá mềm', p:'10.000 – 40.000đ/phần', t:'0869 959 179' },
+    { id:'o2-trung-nguyen', n:'Trung Nguyên E-Coffee', c:'ca-phe', a:'SH7-57 phân khu Ngọc Trai, Vinhomes Ocean Park 2', h:null, m:'Cà phê Trung Nguyên', p:'Bình dân' },
+    { id:'o2-damis', n:'Damis Cafe', c:'ca-phe', a:'Căn 234 Sao Biển 6, Vinhomes Ocean Park 2', h:null, m:'Cà phê, đồ uống; phong cách phương Tây', p:'Trung bình' },
+    { id:'o2-lau-nuong-tuoi', n:'Lẩu Nướng Tươi BBQ', c:'lau-nuong', a:'K-Town, Vinhomes Ocean Park 2', h:null, m:'Lẩu, nướng', p:'Trung bình' },
     { id:'o2-kinh-do-anh-sang', n:'Quảng trường Kinh đô Ánh Sáng', c:'khu', a:'Vinhomes Ocean Park 2', h:[[8,22]], m:'Nhiều nhà hàng, cà phê quanh quảng trường', p:'Đủ mức' },
     { id:'o2-little-hk', n:'Phố Little Hong Kong', c:'khu', a:'Vinhomes Ocean Park 2', h:[[8,22]], m:'Dãy shophouse có nhà hàng, cà phê, siêu thị', p:'Đủ mức' },
     { id:'o2-ktown', n:'K-Town', c:'khu', a:'Vinhomes Ocean Park 2', h:[[9,22]], m:'Phố phong cách Hàn Quốc, quán ăn Hàn', p:'Đủ mức' }
@@ -154,5 +157,17 @@ window.AT_QUAN = {
     { id:'o3-nong', n:'Trà sữa Nọng', c:'ca-phe', a:'PT1.TV-05, Grand World', h:null, m:'Trà sữa', p:'Bình dân' },
     { id:'o3-grand-world', n:'Grand World – phố ẩm thực', c:'khu', a:'Grand World, Vinhomes Ocean Park 3', h:[[8,23]], m:'Hàng trăm quán dọc sông Venice và các dãy phố', p:'Đủ mức', x:'Tối cuối tuần rất đông, nên đặt bàn trước' }
   ]
+};
+// Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
+window.AT_ANH = {
+  'pho': ['1631709497146-a239ef373cf1','1766050586763-723571af4dde','1582878826629-29b7ad1cdc43','1503764654157-72d979d9af2f'],
+  'bun': ['1763703544688-2ac7839b0659','1742893368398-128bded9c656','1583316175701-0bc5f25a0a44'],
+  'com': ['1641440615059-42c8ed3af8c8','1597345637412-9fd611e758f3','1778804344548-cfa2556f1a0d'],
+  'an-vat': ['1715925717150-2a6d181d8846','1687902409602-8b7cf039a44a','1778057522012-0071acdce1dc'],
+  'ca-phe': ['1461023058943-07fcbe16d735','1767840272154-4eb32b348cdd','1471922597728-92f81bfe2445','1786271397508-8d2cb95a5628'],
+  'nha-hang': ['1763647818427-326fa8e6699f','1594020292985-216a72a2c7ce','1562565652-a0d8f0c59eb4','1641440615059-42c8ed3af8c8'],
+  'lau-nuong': ['1614104030967-5ca61a54247b','1784429611794-aecb6ebaef48','1597311280719-b6bb2ca37f62','1611345157614-26d3bdd10c93'],
+  'nhau': ['1667249731862-e0ea0dd4b291','1633764598906-a30db6bdf692','1761138785122-84d9af99b111'],
+  'khu': ['1763703396043-cc821fcc4bc2','1778057522012-0071acdce1dc','1611854064186-d8dccbccb031']
 };
 window.AT_CAPNHAT = '11/12/2026';
