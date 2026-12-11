@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:31 11/12/2026",
+"updated": "10:25 11/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -22,7 +22,6 @@
 "STH",
 "SVH",
 "THP",
-"Tân Thời Đại",
 "VHS",
 "VHS (2)",
 "VNX",
@@ -37,7 +36,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -45,15 +43,8 @@
 "dt": "106.8",
 "dtxd": "328.4",
 "tcbg": "Thô",
-"huong": "16.998",
-"gia": 18711000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 18711792561,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 18367000000,
-"tcbg": "Thô"
-},
 {
 "src": "QLG",
 "gia": 18711792561,
@@ -95,7 +86,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -103,15 +93,8 @@
 "dt": "112.5",
 "dtxd": "243.7",
 "tcbg": "Thô",
-"huong": "14.13",
-"gia": 15543000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 15543464873,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 15249000000,
-"tcbg": "Thô"
-},
 {
 "src": "QLG",
 "gia": 15543464873,
@@ -171,7 +154,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -179,15 +161,8 @@
 "dt": "114.9",
 "dtxd": "299.6",
 "tcbg": "Thô",
-"huong": "17.21",
-"gia": 18942000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 18942107006,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 18605000000,
-"tcbg": "Thô"
-},
 {
 "src": "QLG",
 "gia": 18942107006,
@@ -323,7 +298,6 @@
 "Newgen",
 "QLG",
 "THP",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -331,15 +305,8 @@
 "dt": "114.1",
 "dtxd": "353.1",
 "tcbg": "Thô",
-"huong": "17.32",
-"gia": 19065000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19065828610,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 18724000000,
-"tcbg": "Thô"
-},
 {
 "src": "QLG",
 "gia": 19065828610,
@@ -697,7 +664,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -707,14 +673,8 @@
 "dtxd": "241.5",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13606000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13606012279,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13606000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13606012279,
@@ -1031,15 +991,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 17400000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX28-13": {
 "src": [
@@ -1152,15 +1105,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "ĐL",
-"dt": "312.6",
-"dtxd": "406.0",
-"tcbg": "Thô Có Thang",
-"gia": 103900000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX28A-04": {
 "src": [
@@ -1267,15 +1213,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 14700000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX29-06": {
 "src": [
@@ -1283,15 +1222,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 14700000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX29-07": {
 "src": [
@@ -1299,15 +1231,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô Có Thang",
-"gia": 14600000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX29-08": {
 "src": [
@@ -1324,15 +1249,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô có thang",
-"gia": 14600000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX29-10": {
 "src": [
@@ -1377,27 +1295,13 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
-"gia": 14500000000,
-"quy": "Độc quyền Tân Thời Đại",
-"offers": [
-{
-"src": "Newgen",
-"gia": 14200000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 14500000000,
-"tcbg": "Thô có thang"
-}
-]
+"gia": 14200000000
 },
 "SX29-16": {
 "src": [
@@ -1595,7 +1499,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -1605,14 +1508,8 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 13988000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13988685987,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13988000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13988685987,
@@ -2024,7 +1921,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -2034,14 +1930,8 @@
 "dtxd": "242.1",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 14503000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 14503766599,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 14503000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 14503766599,
@@ -2120,15 +2010,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "244.4",
-"tcbg": "Thô có thang",
-"gia": 14600000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX30-06": {
 "src": [
@@ -2205,15 +2088,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "244.4",
-"tcbg": "Thô có thang",
-"gia": 14300000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX30-14": {
 "src": [
@@ -2365,15 +2241,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Thô có thang",
-"gia": 15900000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX30-32": {
 "src": [
@@ -3000,7 +2869,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -3010,14 +2878,8 @@
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 13802000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 13802114126,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13802000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 13802114126,
@@ -3772,7 +3634,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -3782,14 +3643,8 @@
 "dtxd": "245.1",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 16510000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 16510186660,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 16510000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 16510186660,
@@ -3865,7 +3720,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -3875,14 +3729,8 @@
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
 "huong": "ĐB",
-"gia": 14020000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 14020640385,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 14020000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 14020640385,
@@ -3942,7 +3790,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -3952,14 +3799,8 @@
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 14326000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 14326445442,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 14326000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 14326445442,
@@ -4053,15 +3894,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "136.8",
-"dtxd": "468.2",
-"tcbg": "Thô có thang",
-"gia": 29800000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX6-04": {
 "src": [
@@ -4150,15 +3984,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Thô Có Thang",
-"gia": 16400000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX6-24": {
 "src": [
@@ -4166,15 +3993,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Thô Có Thang",
-"gia": 16400000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "SX6-26": {
 "src": [
@@ -4851,64 +4671,56 @@
 "TL-1001": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1003": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1005": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1007": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1009": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1011": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1013": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1015": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -4916,8 +4728,7 @@
 "src": [
 "HD Homes",
 "Newgen",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK - CKTT",
 "dt": "100.0",
@@ -4928,8 +4739,7 @@
 "TL-1019": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -4938,7 +4748,6 @@
 "HD Homes",
 "Mayhomes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -4963,32 +4772,28 @@
 "TL-1023": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1025": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1027": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1029": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -4996,7 +4801,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -5010,7 +4814,6 @@
 "HD Homes",
 "Mayhomes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -5035,24 +4838,21 @@
 "TL-1035": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1037": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1039": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5060,7 +4860,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -5073,7 +4872,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -5090,160 +4888,140 @@
 "TL-1045": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1047": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1049": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1051": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1053": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1055": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1057": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1059": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1061": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1063": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1065": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1067": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1069": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1071": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1073": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1075": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1077": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1079": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1081": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1083": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5253,16 +5031,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1085": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5272,16 +5048,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1087": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5291,16 +5065,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1089": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5310,8 +5082,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "dt": "100.0",
 "dtxd": "318.3",
@@ -5326,8 +5097,7 @@
 "TL-1091": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5337,16 +5107,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1093": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5356,16 +5124,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1095": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5375,16 +5141,14 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1097": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5394,8 +5158,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "dt": "233.5",
 "dtxd": "644.5",
@@ -5419,264 +5182,231 @@
 "TL-1104": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1106": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1108": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1110": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1112": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1114": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1116": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1118": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1120": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1122": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1124": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1126": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1128": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1130": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1132": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1134": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1136": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1138": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1140": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1142": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1144": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1146": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1148": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1150": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1152": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1154": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1156": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1158": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1160": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1162": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1164": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1166": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1168": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5688,56 +5418,49 @@
 "TL-1170": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1172": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1174": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1176": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1178": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1180": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1186": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5745,7 +5468,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land",
 "Việt Á Land 2"
 ],
@@ -5771,8 +5493,7 @@
 "src": [
 "HD Homes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "Hoàn thiện Tầng 1",
 "dt": "100.0",
@@ -5788,8 +5509,7 @@
 "TL-1192": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5797,7 +5517,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -5815,16 +5534,14 @@
 "TL-1196": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1198": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5832,7 +5549,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -5850,7 +5566,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -5869,8 +5584,7 @@
 "src": [
 "HD Homes",
 "QLG",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5882,8 +5596,7 @@
 "TL-1206": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5891,8 +5604,7 @@
 "src": [
 "HD Homes",
 "MICC",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dtxd": "360.9",
@@ -5907,40 +5619,35 @@
 "TL-1210": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1212": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1214": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1216": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1218": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -5948,7 +5655,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -5960,56 +5666,49 @@
 "TL-1222": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1224": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1226": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1228": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1230": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1232": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1234": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -6017,7 +5716,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land",
 "Việt Á Land 2"
 ],
@@ -6042,8 +5740,7 @@
 "TL-1238": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -6051,7 +5748,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "tcbg": "14/09/2026"
@@ -6059,40 +5755,35 @@
 "TL-1242": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1244": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1246": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1248": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1250": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -6100,7 +5791,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -6112,115 +5802,92 @@
 "TL-1254": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1256": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1258": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1260": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1262": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1264": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1266": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1268": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1270": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1272": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1274": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-1276": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "LK",
-"dt": "100.0",
-"dtxd": "353.3",
-"tcbg": "Hoàn thiện Tầng 1 CKTT",
-"gia": 25536000000,
-"bg": {
-"tttd": 24904000000,
-"tts": 24065000000,
-"vay": 26893000000
-},
-"quy": "Độc quyền Tân Thời Đại"
+"tcbg": "14/09/2026"
 },
 "TL-1278": {
 "src": [
 "HD Homes",
 "Mayhomes",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK GÓC",
@@ -6247,7 +5914,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -6255,15 +5921,8 @@
 "dt": "100.0",
 "dtxd": "295.6",
 "tcbg": "Giãn xây",
-"huong": "17.853",
-"gia": 19662000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19662643969,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19346000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 19662643969,
@@ -6297,7 +5956,6 @@
 "Newgen",
 "QLG",
 "THP",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -6305,15 +5963,8 @@
 "dt": "100.0",
 "dtxd": "295.6",
 "tcbg": "Giãn xây",
-"huong": "17.853",
-"gia": 19662000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19662643969,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19346000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 19662643969,
@@ -6351,7 +6002,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -6359,15 +6009,8 @@
 "dt": "100.0",
 "dtxd": "295.6",
 "tcbg": "Giãn xây",
-"huong": "17.853",
-"gia": 19662000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19662643969,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19346000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 19662643969,
@@ -6627,8 +6270,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "105.0",
@@ -6642,8 +6284,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6663,8 +6304,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6678,8 +6318,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6700,7 +6339,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -6715,8 +6353,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6737,8 +6374,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "117.6",
@@ -6752,8 +6388,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -6767,8 +6402,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6783,7 +6417,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -6806,7 +6439,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land",
 "Đất Việt"
 ],
@@ -6842,7 +6474,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -6864,8 +6495,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6879,8 +6509,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -6895,7 +6524,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VSL"
 ],
 "loai": "LK",
@@ -6918,7 +6546,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -6939,8 +6566,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "117.8",
@@ -6954,8 +6580,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -6970,7 +6595,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -6992,7 +6616,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -7004,8 +6627,7 @@
 "TL-879": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -7016,8 +6638,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7033,7 +6654,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -7056,7 +6676,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -7071,8 +6690,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7087,7 +6705,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -7102,8 +6719,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "119.7",
@@ -7117,8 +6733,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -7132,8 +6747,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7147,8 +6761,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7163,7 +6776,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -7179,8 +6791,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7194,8 +6805,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7205,16 +6815,14 @@
 "TL-905": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-907": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -7225,8 +6833,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7240,8 +6847,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "116.5",
@@ -7255,8 +6861,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -7270,8 +6875,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "Thô không thang",
 "dt": "75.0",
@@ -7291,8 +6895,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7306,8 +6909,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7317,16 +6919,14 @@
 "TL-921": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-923": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -7337,8 +6937,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -7348,96 +6947,84 @@
 "TL-929": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-931": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-933": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-935": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-937": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-939": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-941": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-943": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-945": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-947": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-949": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-951": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -7445,8 +7032,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "245.4",
@@ -7456,8 +7042,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "245.4",
@@ -7467,8 +7052,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "219.0",
@@ -7477,8 +7061,7 @@
 "TL-959": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -7486,8 +7069,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -7497,8 +7079,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -7508,8 +7089,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "249.1",
@@ -7519,8 +7099,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "249.1",
@@ -7530,8 +7109,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -7541,8 +7119,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -7552,8 +7129,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "224.4",
@@ -7562,64 +7138,56 @@
 "TL-975": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-977": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-979": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-981": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-983": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-985": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-987": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TL-989": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -7627,7 +7195,6 @@
 "src": [
 "HD Homes",
 "SVH",
-"Tân Thời Đại",
 "VSL"
 ],
 "loai": "LK GÓC - CKTT",
@@ -7645,90 +7212,71 @@
 "TL-999": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "TĐ1-02": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-04": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-06": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-08": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-10": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-12": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-14": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-16": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ1-18": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ29-41": {
@@ -7768,46 +7316,36 @@
 "TĐ3-01": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ3-03": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ3-05": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ3-07": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐ3-09": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
-"loai": "QUỸ CĂN ĐẶC THÙ",
 "tcbg": "14/09/2026"
 },
 "TĐX10-02": {
@@ -8054,7 +7592,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -8062,15 +7599,8 @@
 "dt": "171.0",
 "dtxd": "254.5",
 "tcbg": "Thô",
-"huong": "20.072",
-"gia": 22767000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 22767810941,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 22767000000,
-"tcbg": "Thô"
-},
 {
 "src": "QLG",
 "gia": 22767810941,
@@ -8214,7 +7744,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -8222,15 +7751,8 @@
 "dt": "100.1",
 "dtxd": "298.3",
 "tcbg": "Giãn xây",
-"huong": "14.299",
-"gia": 15736000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 15736709742,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 15467000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 15736709742,
@@ -8263,7 +7785,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -8271,15 +7792,8 @@
 "dt": "100.1",
 "dtxd": "295.6",
 "tcbg": "Giãn xây",
-"huong": "14.379",
-"gia": 15825000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 15825275835,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 15825000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 15825275835,
@@ -9080,7 +8594,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -9088,15 +8601,8 @@
 "dt": "295.6",
 "dtxd": "394.5",
 "tcbg": "Giãn xây",
-"huong": "37.165",
-"gia": 40891000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 40891560629,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 40228000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 40891560629,
@@ -9181,7 +8687,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -9189,15 +8694,8 @@
 "dt": "234.0",
 "dtxd": "399.2",
 "tcbg": "Giãn xây",
-"huong": "27.253",
-"gia": 29972000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 29972242827,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 29439000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 29972242827,
@@ -9253,7 +8751,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -9261,15 +8758,8 @@
 "dt": "250.6",
 "dtxd": "391.7",
 "tcbg": "Giãn xây",
-"huong": "26.094",
-"gia": 26686000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 28686397703,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 26686000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 28686397703,
@@ -9455,7 +8945,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -9463,15 +8952,8 @@
 "dt": "395.7",
 "dtxd": "518.0",
 "tcbg": "Giãn xây",
-"huong": "50.377",
-"gia": 55431000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 55431211718,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 54601000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 55431211718,
@@ -9834,7 +9316,6 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"Tân Thời Đại",
 "VSL",
 "Đất Việt"
 ],
@@ -9842,15 +9323,8 @@
 "dt": "346.2",
 "dtxd": "438.6",
 "tcbg": "Giãn xây",
-"huong": "36.181",
-"gia": 39765000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 39765791002,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 39116000000,
-"tcbg": "Giãn xây"
-},
 {
 "src": "QLG",
 "gia": 39765791002,
@@ -9905,8 +9379,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -9931,8 +9404,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -9951,8 +9423,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -9971,8 +9442,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -9991,8 +9461,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "dt": "100,1",
 "dtxd": "325.0",
@@ -10011,8 +9480,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10025,7 +9493,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -10035,14 +9502,8 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19805000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19805505497,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19805000000,
-"tcbg": "Thô không thang"
-},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -10082,7 +9543,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -10102,8 +9562,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10114,7 +9573,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -10143,8 +9601,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10155,7 +9612,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -10177,7 +9633,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "tcbg": "14/09/2026"
@@ -10188,8 +9643,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10200,7 +9654,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "tcbg": "14/09/2026"
@@ -10212,7 +9665,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -10233,7 +9685,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -10261,8 +9712,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10272,8 +9722,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10283,8 +9732,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "dt": "133.6",
 "dtxd": "336.3",
@@ -10302,8 +9750,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10323,7 +9770,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "tcbg": "14/09/2026"
@@ -10334,8 +9780,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "Thô không thang",
 "dt": "100.0",
@@ -10354,8 +9799,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10365,8 +9809,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10376,8 +9819,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10388,7 +9830,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -10408,8 +9849,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10419,8 +9859,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10430,8 +9869,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10441,8 +9879,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10452,8 +9889,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10472,8 +9908,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10483,8 +9918,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10494,8 +9928,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10505,8 +9938,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10517,7 +9949,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -10532,8 +9963,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10543,8 +9973,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10554,8 +9983,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10565,8 +9993,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10576,8 +10003,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10587,8 +10013,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10607,8 +10032,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10618,8 +10042,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10629,8 +10052,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10640,8 +10062,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10651,8 +10072,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10662,8 +10082,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10673,8 +10092,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10684,8 +10102,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10695,8 +10112,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10706,8 +10122,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10717,8 +10132,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10728,8 +10142,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10739,8 +10152,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10750,8 +10162,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10761,8 +10172,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10772,8 +10182,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10783,8 +10192,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10794,8 +10202,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10805,8 +10212,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10816,8 +10222,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10827,8 +10232,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10838,8 +10242,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -10861,7 +10264,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -10871,14 +10273,8 @@
 "dtxd": "337.6",
 "tcbg": "Thô có thang",
 "huong": "ĐB_TN",
-"gia": 17462000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 17462284034,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 17462000000,
-"tcbg": "Thô có thang"
-},
 {
 "src": "QLG",
 "gia": 17462284034,
@@ -10954,8 +10350,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11067,8 +10462,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11180,8 +10574,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11218,8 +10611,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11229,8 +10621,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11240,8 +10631,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11251,8 +10641,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11262,8 +10651,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11273,8 +10661,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11284,8 +10671,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11295,8 +10681,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11306,8 +10691,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11317,8 +10701,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11328,8 +10711,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11339,8 +10721,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11350,8 +10731,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11361,8 +10741,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11372,8 +10751,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11383,8 +10761,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11394,8 +10771,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11405,8 +10781,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11416,8 +10791,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11427,8 +10801,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11438,8 +10811,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11449,8 +10821,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11460,8 +10831,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11471,8 +10841,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "dt": "100.0",
 "dtxd": "320,9",
@@ -11491,8 +10860,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11502,8 +10870,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11513,8 +10880,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11524,8 +10890,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11535,8 +10900,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11546,8 +10910,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11558,7 +10921,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land",
 "Việt Á Land 2"
 ],
@@ -11587,7 +10949,6 @@
 "Mayhomes",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -11602,8 +10963,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11613,8 +10973,7 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11627,7 +10986,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -11637,14 +10995,8 @@
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19805000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19805505497,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19805000000,
-"tcbg": "Thô không thang"
-},
 {
 "src": "QLG",
 "gia": 19805505497,
@@ -11686,7 +11038,6 @@
 "QCBest",
 "QLG",
 "SVH",
-"Tân Thời Đại",
 "VSL",
 "Việt Á Land",
 "Đất Việt"
@@ -11696,14 +11047,8 @@
 "dtxd": "333.4",
 "tcbg": "Thô không thang",
 "huong": "Đ_T",
-"gia": 19790000000,
-"quy": "Độc quyền Tân Thời Đại",
+"gia": 19790210299,
 "offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 19790000000,
-"tcbg": "Thô không thang"
-},
 {
 "src": "QLG",
 "gia": 19790210299,
@@ -11739,232 +11084,203 @@
 "VT38-01": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-03": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-05": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-07": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-09": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-11": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-13": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-15": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-17": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-19": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-21": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-23": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-25": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-27": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-29": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-31": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-33": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-35": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-37": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-39": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-41": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-43": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-45": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-47": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-49": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-51": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-53": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-55": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT38-57": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -11991,8 +11307,7 @@
 "VT39-02": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12019,8 +11334,7 @@
 "VT39-04": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12036,8 +11350,7 @@
 "VT39-06": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12064,8 +11377,7 @@
 "VT39-08": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12093,8 +11405,7 @@
 "VT39-10": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12121,8 +11432,7 @@
 "VT39-12": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12149,8 +11459,7 @@
 "VT39-14": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12166,8 +11475,7 @@
 "VT39-16": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12183,8 +11491,7 @@
 "VT39-18": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12200,8 +11507,7 @@
 "VT39-20": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12223,8 +11529,7 @@
 "VT39-22": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12246,8 +11551,7 @@
 "VT39-24": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12263,8 +11567,7 @@
 "VT39-26": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12280,8 +11583,7 @@
 "VT39-28": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12297,8 +11599,7 @@
 "VT39-30": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12314,8 +11615,7 @@
 "VT39-32": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12331,8 +11631,7 @@
 "VT39-34": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12348,8 +11647,7 @@
 "VT39-36": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12365,8 +11663,7 @@
 "VT39-38": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12393,8 +11690,7 @@
 "VT39-40": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -12410,88 +11706,77 @@
 "VT39-42": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-44": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-46": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-48": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-50": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-52": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-54": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-56": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-58": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-60": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT39-62": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -13544,15 +12829,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "SL",
-"dt": "228.0",
-"dtxd": "368.6",
-"tcbg": "Thô Có Thang",
-"gia": 27491000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "VT41-117": {
 "src": [
@@ -14206,15 +13484,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
-],
-"loai": "SL",
-"dt": "228.9",
-"dtxd": "385.0",
-"tcbg": "Thô Có Thang",
-"gia": 27641000000,
-"quy": "Độc quyền Tân Thời Đại"
+"SVH"
+]
 },
 "VT41-45": {
 "src": [
@@ -15110,8 +14381,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "133.9",
@@ -15125,8 +14395,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15140,8 +14409,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15155,8 +14423,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15177,7 +14444,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -15189,80 +14455,70 @@
 "VT47-100": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-102": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-104": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-106": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-108": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-110": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-112": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-114": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-116": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-118": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15273,8 +14529,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15284,48 +14539,42 @@
 "VT47-120": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-122": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-124": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-126": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-128": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-130": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15333,8 +14582,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "224.4",
@@ -15344,8 +14592,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -15355,8 +14602,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -15366,8 +14612,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "249.1",
@@ -15380,8 +14625,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15392,8 +14636,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "249.1",
@@ -15403,8 +14646,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -15414,8 +14656,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "251.4",
@@ -15425,8 +14666,7 @@
 "src": [
 "HD Homes",
 "SVH",
-"THP",
-"Tân Thời Đại"
+"THP"
 ],
 "loai": "LK",
 "dtxd": "224.4",
@@ -15435,48 +14675,42 @@
 "VT47-148": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-150": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-152": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-154": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-156": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-158": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15487,8 +14721,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15498,24 +14731,21 @@
 "VT47-160": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-162": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-164": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15526,8 +14756,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15537,8 +14766,7 @@
 "VT47-20": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15550,7 +14778,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -15572,7 +14799,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -15601,8 +14827,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15624,8 +14849,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15647,8 +14871,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15670,8 +14893,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15699,8 +14921,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15722,8 +14943,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15745,8 +14965,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15761,7 +14980,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -15782,8 +15000,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -15793,16 +15010,14 @@
 "VT47-44": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-46": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15814,8 +15029,7 @@
 "Newgen",
 "QCBest",
 "QLG",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15827,8 +15041,7 @@
 "VT47-50": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15839,8 +15052,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15856,8 +15068,7 @@
 "VT47-54": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15869,7 +15080,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS",
 "Việt Á Land"
 ],
@@ -15894,8 +15104,7 @@
 "VT47-58": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -15906,8 +15115,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "133.8",
@@ -15921,8 +15129,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -15936,8 +15143,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15951,8 +15157,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15972,8 +15177,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -15987,8 +15191,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16002,8 +15205,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16017,8 +15219,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16032,8 +15233,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16047,8 +15247,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16062,8 +15261,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "124.5",
@@ -16077,8 +15275,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -16092,8 +15289,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16107,8 +15303,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16123,7 +15318,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -16139,8 +15333,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16156,16 +15349,14 @@
 "VT47-92": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT47-94": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -16176,8 +15367,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -16187,8 +15377,7 @@
 "VT47-98": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -16200,7 +15389,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "SL",
@@ -16230,7 +15418,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VSL"
 ],
 "loai": "SL",
@@ -16253,7 +15440,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "SL",
@@ -16282,8 +15468,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "189.0",
@@ -16297,8 +15482,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "189.0",
@@ -16312,8 +15496,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "189.0",
@@ -16327,8 +15510,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "246.8",
@@ -16343,7 +15525,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "SL",
@@ -16360,7 +15541,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "SL",
@@ -16376,8 +15556,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "224.9",
@@ -16391,8 +15570,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "276.4",
@@ -16407,7 +15585,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16429,8 +15606,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "291.9",
@@ -16445,7 +15621,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16460,8 +15635,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "291.9",
@@ -16476,7 +15650,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16492,7 +15665,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16507,8 +15679,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "291.9",
@@ -16523,7 +15694,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16538,8 +15708,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "291.9",
@@ -16554,7 +15723,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Biệt thự Song lập",
@@ -16576,7 +15744,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16599,7 +15766,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16622,7 +15788,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "SL",
@@ -16639,7 +15804,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Biệt thự Song lập",
@@ -16660,8 +15824,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16676,7 +15839,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS"
 ],
 "loai": "Biệt thự Song lập",
@@ -16697,8 +15859,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16712,8 +15873,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16734,7 +15894,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16750,7 +15909,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land",
 "Đất Việt"
 ],
@@ -16780,8 +15938,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16795,8 +15952,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16810,8 +15966,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16825,8 +15980,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "301.2",
@@ -16840,8 +15994,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.1",
@@ -16855,8 +16008,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16870,8 +16022,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -16886,7 +16037,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land"
 ],
 "loai": "SL",
@@ -16902,8 +16052,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "321.3",
@@ -16917,8 +16066,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.6",
@@ -16933,7 +16081,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -16955,8 +16102,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.1",
@@ -16971,7 +16117,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "VHS",
 "Đất Việt"
 ],
@@ -16993,8 +16138,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -17008,8 +16152,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "270.0",
@@ -17023,8 +16166,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -17044,8 +16186,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -17060,7 +16201,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -17075,8 +16215,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -17090,8 +16229,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -17105,8 +16243,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -17120,8 +16257,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -17136,7 +16272,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Việt Á Land",
 "Đất Việt"
 ],
@@ -17154,7 +16289,6 @@
 "Newgen",
 "QCBest",
 "SVH",
-"Tân Thời Đại",
 "Đất Việt"
 ],
 "loai": "SL",
@@ -17176,8 +16310,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "239.3",
@@ -17191,8 +16324,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "237.1",
@@ -17206,8 +16338,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "234.0",
@@ -17221,8 +16352,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "234.1",
@@ -17236,8 +16366,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "234.1",
@@ -17251,8 +16380,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "loai": "SL",
 "dt": "282.4",
@@ -17331,288 +16459,252 @@
 "VT52A-01": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-03": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-05": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-07": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-09": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-11": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-13": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-15": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-17": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-19": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-21": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-23": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-25": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-27": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-29": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-31": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-33": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-35": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-37": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-39": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-41": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-43": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-45": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-47": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-49": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-51": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-53": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-55": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-57": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-59": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-61": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-63": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-65": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-67": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-69": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
 "VT52A-71": {
 "src": [
 "HD Homes",
-"SVH",
-"Tân Thời Đại"
+"SVH"
 ],
 "tcbg": "14/09/2026"
 },
@@ -18225,42 +17317,6 @@
 "gia": 24022984752,
 "why": "bảng hàng ghi Check admin"
 },
-"SX5-03": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Tân Thời Đại",
-"Việt Á Land",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô có thang",
-"gia": 13659000000,
-"quy": "Độc quyền Tân Thời Đại",
-"offers": [
-{
-"src": "Tân Thời Đại",
-"gia": 13659000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Việt Á Land",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes, Newgen, QLG, VSL bôi đỏ"
-},
 "TL-127": {
 "src": [
 "Newgen"
@@ -18653,6 +17709,15 @@
 "dtxd": "438.4",
 "tcbg": "Thô có thang",
 "gia": 28111043702
+},
+"SX5-03": {
+"since": "11/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes, Newgen, QLG, VSL",
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 13659911669
 },
 "TL-1189": {
 "loai": "LK",
