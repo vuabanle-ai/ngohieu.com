@@ -301,3 +301,14 @@ dialog.dn[data-che="dn"] .dk-only{display:none}
  .hang-c button.rong{display:none}
  #amthuc button{min-height:40px}
 }
+/* Bộ lọc gọn: nút nhỏ, ẩn mục chưa có quán */
+.hang-c button.rong{display:none!important}
+.hang{margin:4px 0}
+.hang-c{gap:6px}
+.hang-t{font-size:11.5px;flex-basis:104px;padding-top:7px}
+.hang-c button,.row-f button{font-size:13px!important;min-height:32px!important;padding:0 11px!important;border-width:1.5px!important}
+#amthuc button{min-height:32px!important;padding:0 11px!important;gap:5px}
+#amthuc .am-t b{font-size:13px}
+#amthuc .am-t small{display:none}
+.goi-y button{font-size:12.5px;padding:3px 10px}
+@media(max-width:640px){.hang{margin:2px 0}.hang-t{font-size:11px}.hang-c button,.row-f button{font-size:12.5px!important;min-height:30px!important;padding:0 10px!important}}
