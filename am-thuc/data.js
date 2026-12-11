@@ -73,6 +73,7 @@ window.AT_QUAN = {
     { id:"ep-ab-sushi",n:"AB Sushi",c:"nha-hang",a:"A13–A15 Phố Trúc, KĐT Ecopark",h:[[11,14.5],[17.5,21.5]],m:"Sushi, cơm cuộn, món Nhật",p:"Trung bình",t:"0915 926 266",w:"https://www.facebook.com/absushi.ecopark" },
     { id:"ep-ga-len-mam",n:"Gà Lên Mâm",c:"nha-hang",a:"Phố Trúc, KĐT Ecopark",h:null,m:"Gà ta các món, mẹt gà",p:"Trung bình",x:"Có chỗ đỗ ô tô" },
     { id:"ep-charming",ll:[20.972568,105.923135],n:"Charming Hanoi",c:"nha-hang",a:"Số 129–130 dãy D, Phố Trúc, KĐT Ecopark",h:[[7,22]],m:"Món Việt, món Hà Nội",p:"Trung bình",t:"0903 481 683",w:"https://www.facebook.com/Charminghanoiecopark" },
+    { id:"ep-heaven",n:"Heaven – Trà ngon biết nói",c:"ca-phe",a:"Khu Thảo Nguyên, KĐT Ecopark",m:"Cold brew, cà phê muối, matcha Sen Xanh, trà sữa Olong khoai mật, trà trái cây, trà kem cheese",p:"35–75k",x:"Không gian gỗ ấm, rộng, có bàn dài cho nhóm",img:["/am-thuc/anh/ep-heaven-1.jpg","/am-thuc/anh/ep-heaven-2.jpg","/am-thuc/anh/ep-heaven-3.jpg"] },
     { id:"ep-thuy-beo",n:"Thúy Béo – Cơm ngon",c:"com",a:"Phố Trúc, KĐT Ecopark",h:null,m:"Cơm gia đình, món xào, canh",p:"Bình dân",x:"Quán 2 tầng, rộng" },
     { id:"ep-van-an",n:"Vạn An – Ẩm thực dân tộc",c:"nha-hang",a:"35–36 Khu Thảo Nguyên, KĐT Ecopark",h:null,m:"Món vùng cao, món dân tộc",p:"Trung bình" },
     { id:"ep-the-island",n:"The Island – Biệt thự Đảo",c:"nha-hang",a:"Biệt thự Đảo, KĐT Ecopark",h:null,m:"Món Á – Âu, set ăn sáng, rượu vang",p:"Cao cấp",x:"Phù hợp tiếp khách, kỷ niệm",w:"https://www.facebook.com/theisland.byaccor" },
