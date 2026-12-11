@@ -1,0 +1,22 @@
+.ti-khu{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.ti-khu button{font:700 15px "Be Vietnam Pro",sans-serif;border:1.5px solid #cfe3d6;background:#fff;color:#1f4a32;border-radius:999px;padding:9px 16px;cursor:pointer}
+.ti-khu button.on{background:#1f4a32;color:#fff;border-color:#1f4a32}
+.ti-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.ti-o{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .15s}
+.ti-o:hover{transform:translateY(-2px)}
+.ti-o .ic{font-size:34px;line-height:1}
+.ti-o b{font:800 16.5px "Be Vietnam Pro",sans-serif}
+.ti-o small{font-size:13px;opacity:.8}
+.ti-o.am{background:linear-gradient(135deg,#e8590c,#f59f00);color:#fff}
+.ti-o.rong{opacity:.55}
+#loai .am-link{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#e8590c,#f59f00);color:#fff!important;font-weight:800;border-radius:999px;padding:0 14px;min-height:36px;text-decoration:none;white-space:nowrap}
+#loai .am-link em{font-style:normal;opacity:.85}
+#buoi .gan{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important;font-weight:800}
+.cd .ph .noimg{font-size:64px}
+.cd.sel{outline:3px solid #f59f00;outline-offset:2px}
+.trong{padding:30px;text-align:center;color:#666}
+.ti-mk{background:#fff;border:2px solid #1f4a32;border-radius:50%;display:flex!important;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bt button.chiase{border-color:#93c5fd;color:#1d4ed8;background:#eff6ff}
+#atToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#1f4a32;color:#fff;font:700 15px 'Be Vietnam Pro',sans-serif;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:99999;max-width:90vw;text-align:center}
+#atToast.on{opacity:1;transform:translate(-50%,0)}
+body:has(#loai .am-link) .cd .ph{height:110px;min-height:0}body:has(#loai .am-link) .cd .ph .noimg{font-size:52px}

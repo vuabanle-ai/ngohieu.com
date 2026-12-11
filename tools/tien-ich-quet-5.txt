@@ -1,0 +1,46 @@
+0|y-te|Quầy Thuốc Tâm Đức Ecopark|20.97300,105.92792|Hiệu thuốc|Rừng Cọ|0978606227|
+0|y-te|Nhà Thuốc Trần Ngọc|20.95403,105.93183|Nhà thuốc|Landmark Onsen Ecopark||
+0|y-te|Nhà thuốc Pharmacity Park River|20.96822,105.92236|Hiệu thuốc|PRV-250A Park River|018006821|
+0|y-te|Nhà thuốc Nhất Tâm|20.94923,105.93452|Hiệu thuốc|188A Marina||
+0|y-te|Nhà thuốc Pharmacity Thủy Nguyên|20.94832,105.93494|Hiệu thuốc|Khu biệt thự Thủy Nguyên|018006821|
+0|y-te|Nhà thuốc Pharmacity Sky Oasis|20.96347,105.92267|Hiệu thuốc|SH24, Sky Oasis S1|018006821|
+0|y-te|Tuấn Hưng Pharmacy|20.97314,105.92665|Hiệu thuốc|C2 Rừng Cọ||
+0|y-te|Nhà thuốc Hải Anh|20.95201,105.94209|Hiệu thuốc|12 Thảo Nguyên||
+0|y-te|Nhà thuốc Jeongjin Ecopark|20.95336,105.93288|Hiệu thuốc|B2.01S05A, R3 Onsen||
+0|y-te|Nhà thuốc Pharmacity Landmark|20.95532,105.93127|Hiệu thuốc|L201S11 Landmark|018006821|
+0|y-te|Nhà thuốc Pharmacity Haven Park|20.95870,105.91997|Hiệu thuốc|H101S12 Haven Park|018006821|
+0|y-te|Nhà thuốc Pharmacity Sol Forest|20.96097,105.92079|Hiệu thuốc|Nhà phố Sol Forest PT3B|018006821|
+0|y-te|Nhà thuốc Việt Bảo 5|20.94833,105.93469|Hiệu thuốc|002 Thủy Nguyên 01|0967839005|
+0|y-te|Nhà thuốc Đức Minh|20.94767,105.93576|Hiệu thuốc|Thủy Nguyên 01||
+0|y-te|Quầy thuốc Linh Hương|20.94859,105.93404|Hiệu thuốc|Toà A03 West Bay||
+0|y-te|Eco Clinic|20.97349,105.92560|Phòng khám|Rừng Cọ||
+0|y-te|Phòng Khám SPK Happy Women|20.96898,105.92268|Phòng khám sản phụ khoa|Số 007 Park River|0852930930|
+0|y-te|Phòng khám siêu âm Tâm An (Bs. Sơn) Ecopark|20.94832,105.93850|Phòng khám|56 Thủy Nguyên 01|0986800499|
+0|y-te|DR.ECO - Phòng tiêm vắc xin|20.94796,105.93609|Phòng tiêm vắc xin|113 Thủy Nguyên 01|0935258886|
+0|y-te|Phòng khám Tai Mũi Họng - Nhi Khoa Marina|20.95010,105.93915|Phòng khám|91 Marina|0357669386|
+0|y-te|Phòng khám Da Liễu Dr Thắm Nguyễn Eco|20.94767,105.93584|Phòng khám chuyên khoa|141 Thủy Nguyên 04|0961368115|
+0|y-te|Phòng khám Nhi DRG Clinic Ecopark|20.95080,105.93953|Phòng khám nhi khoa|19 Grand Marina|0928188089|
+0|y-te|Phòng khám Cơ xương khớp Bác sĩ Minh Hưng|20.95321,105.94228|Phòng khám|37 Thảo Nguyên|0389928393|
+0|y-te|Nha khoa DR Đào Tú|20.96078,105.92089|Phòng khám nha khoa|Số 20 Sol Forest|0972046304|
+0|y-te|Nha Khoa HKDENTOPIA|20.96770,105.92311|Phòng khám nha khoa|201 Park River Ecopark|0582822468|
+0|y-te|Bệnh viện Kusumi Ecopark|20.96348,105.93279|Bệnh viện|ST-01|01900989911|24
+0|y-te|Phòng khám Chuyên khoa Nhi Nhi-Care|20.94766,105.93583|Phòng khám nhi khoa|Thủy Nguyên 01|0373002158|
+0|y-te|Phòng khám Gia Minh - Trị liệu cột sống, cơ xương khớp|20.95930,105.92478|Trị liệu cơ xương khớp|Số 06 Biệt thự đảo, phố Sol Forest||
+0|y-te|Phòng khám Sản phụ khoa TL Med|20.96164,105.92031|Phòng khám sản phụ khoa|Phố Quảng Trường 05A|0387859119|
+0|y-te|Nha Khoa Anh Dũng Ecopark|20.95169,105.93384|Phòng khám nha khoa|R101S08A Hồ Thiên Nga|0962293115|
+0|y-te|Phòng Khám Sản Phụ Khoa VITADY|20.95591,105.94233|Phòng khám|MMS-009 Mimosa|0902298386|
+0|y-te|Bệnh viện chuyên khoa mắt Alina|20.95627,105.94219|Bệnh viện mắt|MMS-010 đến 012 Mimosa||
+0|y-te|Trị liệu Đông y Long Hải|20.95306,105.94245|Phòng khám đông y|35A Thảo Nguyên|0353181092|
+0|y-te|Phòng chẩn trị y học cổ truyền Ngân Hà cơ sở 2|20.95477,105.93140|Phòng khám đông y|Landmark||0368999365|
+0|y-te|Nha khoa 150 Thủy Nguyên Ecopark|20.94766,105.93605|Phòng khám nha khoa|149-150 Thủy Nguyên 01|0987882838|
+0|y-te|Phòng khám răng hàm mặt Asoka - Sky 2 Ecopark|20.95267,105.93869|Phòng khám nha khoa|Tầng 1 Sky 2|0971808383|
+0|y-te|Phòng khám Dr Dư Tuy|20.94828,105.93768|Phòng khám|48 Thủy Nguyên 01|0989745077|
+0|y-te|Phòng khám mắt Ecoeye|20.95025,105.93909|Phòng khám mắt|MRA 91 Marina||
+0|y-te|Chăm Sóc Răng Toàn Diện|20.97269,105.92825|Phòng khám nha khoa|RE1B Tháp E1 Rừng Cọ||
+0|y-te|YHCT Quốc Thiên|20.95183,105.94170|Phòng khám đông y|07 Thảo Nguyên|0917505686|
+0|y-te|NHA KHOA SUNNY|20.95036,105.93891|Phòng khám nha khoa|89 Marina|0862615479|
+0|y-te|Nha Khoa Minh Anh|20.94765,105.93578|Phòng khám nha khoa|140 Thủy Nguyên 01|0962881878|
+0|y-te|Nha Khoa Sky Oasis Dental|20.96529,105.92287|Phòng khám nha khoa|SH12 Sky Oasis||
+0|y-te|Charis Luxury - Nha Khoa Quốc Tế|20.95069,105.93459|Phòng khám nha khoa|MRA102 Marina|0945698383|
+0|y-te|NHA KHOA MỸ DUNG|20.95299,105.94282|Phòng khám nha khoa|Thảo Nguyên|0918210313|
+0|y-te|NHA KHOA THẨM MỸ SUNNY|20.95508,105.94262|Phòng khám nha khoa|221 Thảo Nguyên|0384757127|

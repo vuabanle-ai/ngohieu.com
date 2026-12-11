@@ -1,0 +1,194 @@
+1|lam-dep|LUNA NAIL and HAIR|20.99834,105.93968|Hiệu làm tóc|||
+1|lam-dep|SUSI Hair Salon|20.99481,105.94649|Hiệu làm tóc|P301S09||
+1|lam-dep|Hoàng Tùng Hair & Beauty Spa|20.99477,105.94653|Tiệm cắt tóc|Toà S2.08||
+1|lam-dep|The Lab Hair Salon|20.99413,105.94552|Tiệm cắt tóc|Malibu Walk||
+1|lam-dep|Salon tóc Ngọc Trai 8.209|20.99671,105.94881|Hiệu làm tóc|209 Ngọc Trai 8||
+1|lam-dep|ZYON Hair Salon|20.99300,105.94421|Hiệu làm tóc|||
+1|lam-dep|HUKA HAIR SALON|20.99195,105.94423|Hiệu làm tóc|||
+1|lam-dep|CHA HAIR SALON|20.99117,105.94367|Hiệu làm tóc|Toà S2.15||
+1|lam-dep|Thùy Phạm spa & Cắt tóc nam đẹp 1997|20.99335,105.94192|Tiệm cắt tóc|||
+1|lam-dep|Tiệm Tóc Nam 50k|20.99023,105.94294|Tiệm cắt tóc|S2.17||
+1|lam-dep|Hanna Skinlab & Hair Salon S103|20.99481,105.94649|Hiệu làm tóc|Toà S1.03||
+1|lam-dep|Quân Artist Salon-Spa|20.99641,105.95493|Hiệu làm tóc|Sao Biển 9A||
+1|lam-dep|Nối tóc Anh Hiếu S1.07|20.99552,105.94065|Hiệu làm tóc|Tòa S1.07||
+1|lam-dep|Ferre Đỗ BEAUTY & SPA tòa S210|20.99230,105.94265|Hiệu làm tóc|Tòa S2.10||
+1|lam-dep|MANHUB 3 - The Classic Barber|20.99590,105.94878|Tiệm cắt tóc|200 Ngọc Trai 6||
+1|lam-dep|Ocean Park Spa - Hoàng Đạt Hair Salon & Spa|20.99161,105.94388|Spa sức khỏe|01S5A - S2.12||
+1|lam-dep|Salon Quân Artist S2-09|20.99289,105.94208|Hiệu làm tóc|Tòa S2.09||
+1|lam-dep|RYO Hair Salon M2|20.99481,105.94649|Hiệu làm tóc|||
+1|lam-dep|Nhật Linh Spa - Vinhome Ocean Park|20.99419,105.94314|Spa mặt|S1.09, 01S15||
+1|lam-dep|Mina beauty spa|20.99347,105.94415|Spa|||
+1|lam-dep|Ran Spa - Premium Japanese Massage & Wellness (Ocean Park)|20.99175,105.94405|Massage Nhật|||
+1|lam-dep|Glow - Home Massage 24/7 Ocean Park|21.00129,105.94260|Spa mát xa|R1.02||24
+1|lam-dep|a.SENSE - P1 Vinhomes Ocean Park|21.00178,105.94572|Spa|Tòa P1 The Pavilion||
+1|lam-dep|Plumeria Spa by Royal - Ocean Park 1|20.99223,105.94532|Spa sức khỏe|SH16-52||
+1|lam-dep|Xing Spa|20.99269,105.94298|Spa|S2.10||
+1|lam-dep|Oceanus Spa 2|20.99799,105.95290|Spa|10 Sao Biển 1||
+1|lam-dep|a.SENSE H1 - Vinhomes Ocean Park|20.99505,105.94459|Spa|Tòa H1||
+1|lam-dep|Happy Spa S2.15|20.99143,105.94392|Spa|Shophouse 17 tòa S2.15||
+1|lam-dep|Oceanus Spa|21.00237,105.94870|Spa|SP06.21 & SP06.23 Biển Hồ 10A||
+1|lam-dep|Myan Spa - San Hô 11-12|20.99224,105.94692|Spa|SH11-12 San Hô 11||
+1|lam-dep|Ne'st Spa & Wellness|20.99486,105.94096|Spa sức khỏe|||
+1|lam-dep|Mộc Tâm An Spa - Ocean park|21.00068,105.94423|Spa|R1.05, S06||
+1|lam-dep|Xuan Silk Aesthetic Spa|20.99486,105.95534|Spa, nail|38 Sao Biển 11||
+1|lam-dep|a.SENSE - R1.02 Zenpark Ocean Park|21.00121,105.94268|Spa|Tòa R1.02 Zenpark||
+1|lam-dep|Thu Hiền Spa|20.99295,105.93788|Spa sức khỏe|79 Đại Dương||
+1|lam-dep|Home Spa - Toà S2.16 Ocean Park|20.99089,105.94289|Spa|Tòa S2.16||
+1|lam-dep|Giang Vũ Spa|20.99332,105.94038|Spa mát xa|S2.07||
+1|lam-dep|Hana Nail Ocean park|20.99362,105.94183|Tiệm chăm sóc móng|Toà S1.02|0828898897|
+1|lam-dep|July Nail Studio – Vinhomes Ocean Park|20.99355,105.94298|Tiệm chăm sóc móng|Tòa S1.01|0966587466|
+1|lam-dep|Chroma Nail Bar|20.99161,105.94388|Tiệm chăm sóc móng|Toà S2.12||
+1|lam-dep|Ari Nails Ocean Park|20.99472,105.94078|Tiệm chăm sóc móng|S1.05|0968961261|
+1|lam-dep|Nail Mi MakeUp Thanh Thư Ocean Park|21.00090,105.94310|Chuyên gia làm đẹp|R101, Tòa R1.01|0368646061|
+1|lam-dep|TracyNailRoom|20.99256,105.94237|Tiệm chăm sóc móng|S2.09||
+1|lam-dep|Nấm Nail - Chăm sóc móng S2.03 Ocean Park|20.99101,105.93982|Tiệm chăm sóc móng|S2.03|0382339685|
+1|lam-dep|Cariah nails|20.99119,105.94073|Tiệm chăm sóc móng|S2.02||
+1|lam-dep|Royal Nail|20.99352,105.94287|Tiệm chăm sóc móng|Tòa S1.03, 01S8|0966627303|
+1|lam-dep|Opal Beauty - Signature Nails|20.99006,105.94220|Tiệm chăm sóc móng|S2.19, Đại Dương 8||
+1|lam-dep|Gi Eyelash - Nail - Oceanpark|20.99618,105.94459|Chuyên gia làm đẹp|Tòa S1||
+1|lam-dep|Mai Anh Beauty S2.10 Vinhomes Ocean Park|20.99274,105.94304|Spa|S2.10|0962895585|
+1|lam-dep|Nails Hoàng My|20.99548,105.94008|Thẩm mỹ viện|S1.06||
+1|lam-dep|Vinhomes Nail Salon|20.99540,105.94400|Tiệm chăm sóc móng|Hải Đăng 2||
+1|lam-dep|Pema Nail & Beauty|20.99512,105.94774|Tiệm chăm sóc móng|Ngọc Trai 6||
+1|lam-dep|Linh’s Nail & Spa|20.98939,105.94241|Tiệm chăm sóc móng|Tầng 1, shop 12, Toà S2.18||
+1|lam-dep|Mai Anh Nails M2 Masteri Ocean Park|20.99333,105.94436|Tiệm nail|Masteri M2|0975629294|
+1|lam-dep|Kaylin - Nails & Beauty|20.99443,105.94253|Tiệm nail|Toà S1.03, căn 01S8A||
+1|lam-dep|Charm Beauty S2.12 Vinhome Ocean Park|20.99182,105.94383|Tiệm chăm sóc móng|S2.12||
+1|lam-dep|Anmii Nails|20.99399,105.95021|Tiệm chăm sóc móng|S2.08||
+1|lam-dep|TrangNail&Eyelash academy|20.99048,105.94840|Tiệm chăm sóc móng|Đường San Hô||
+1|lam-dep|SORA Beauty lounge|20.99103,105.94349|Spa|||
+1|lam-dep|OH MY MIE - Nail Hair & Spa|20.99409,105.94261|Thẩm mỹ viện|Toà S1.03, căn 01S08||
+1|lam-dep|Happy Spa P1|21.00192,105.94593|Spa|Tòa P1 Pavilion||
+1|lam-dep|Nail Mi Spa The Zenpark|21.00074,105.94310|Nail, mi, spa|The Zenpark||
+1|lam-dep|NN.Beauty|20.99517,105.94357|Tiệm chăm sóc móng|Tòa S1||
+1|lam-dep|Spa Thảo Ruby|21.00024,105.94346|Spa, nail|||
+1|lam-dep|12.Nail Studio|20.99450,105.94088|Tiệm chăm sóc móng|S1.05 Hải Đăng 2||
+1|lam-dep|Sam Sam Beauty Spa & Gội - Nails - Mi - Phun Xăm|20.99622,105.94414|Thẩm mỹ viện|S1.11||
+1|lam-dep|Ngọc Ánh Beauty Center - Vinhomes Ocean Park 1|20.99352,105.94137|Spa|S2.03, 01S09||
+1|lam-dep|Linh Nail Mi Hairstroke|20.99284,105.94278|Nail, mi|Đại Dương 1||
+1|lam-dep|Lisa Spa|21.00077,105.94243|Spa|HD09 SPBH38, Biển Hồ||
+1|lam-dep|Hương My - Nối mi - Làm móng - Phun Xăm|20.98948,105.94223|Nail, mi|S2.18, tầng 1 SH02||
+1|the-thao|Akademy Fitness Ocean Park|20.99252,105.94542|Phòng tập thể dục|94 San Hô 16||
+1|the-thao|Fitness Sao Biển 24|20.99925,105.95103|Phòng tập thể dục|26 Sao Biển 24||
+1|the-thao|Greenfit S208 01S19 OceanPark|20.99354,105.94128|Phòng tập thể dục|Căn 01S19 Tòa S2.08||
+1|the-thao|Screen Golf 3D Vinhomes Ocean Park|21.00213,105.94631|Golf 3D|Tòa P4 Pavilion||
+1|the-thao|Live Fit Private Fitness - Vinhomes Ocean Park 1|20.99805,105.95279|Phòng tập thể dục|SB01-SP.02-08, Sao Biển 1||
+1|the-thao|365 Fitness & Yoga - Vinhomes Ocean Park 1|21.00221,105.94410|Câu lạc bộ thể dục|Tầng 1 Parking Ruby||
+1|the-thao|Transform Kid Vinhomes Ocean Park 1|20.99719,105.94943|Thể dục trẻ em|NT08-235, Ngọc Trai 8||
+1|the-thao|Ocean Fitness & Yoga Centers|20.99948,105.94336|Trung tâm thể dục|Hải Đăng 03 - SP03-03||
+1|the-thao|Fitcare 479 S106|20.99481,105.94650|Phòng tập thể dục|S1.06||
+1|the-thao|Ocean Fitness Pavilion|21.00281,105.94525|Trung tâm thể dục|S15 P2 Pavilion||
+1|the-thao|Fuse Fitness Private & Pilates|20.99317,105.94605|Phòng tập thể dục|06 San Hô 16||
+1|the-thao|The Leader Fitness & Yoga|20.99888,105.95011|Phòng tập thể dục|SP.05-25 Biển Hồ 9A||
+1|the-thao|Balance Pilates VinOcean Park|20.99249,105.94358|Câu lạc bộ thể dục|Toà S2.11||
+1|the-thao|GREENFIT 95 S208 01S19|20.99351,105.94129|Phòng tập thể dục|S2.08, 01S19||
+1|the-thao|Phòng tập Fitclub 568 dành cho nữ|20.99160,105.93954|Phòng tập thể dục|||
+1|the-thao|PBS Pilates|20.99508,105.94384|Phòng tập Pilates|Toà S1.09||
+1|the-thao|HT Dance & Fitness (StepHi)|21.00283,105.94595|Phòng tập thể dục|Toà Pavilion 1, 01S10||
+1|the-thao|VinUniversity indoor Sport Complex|20.98955,105.94757|Nhà thi đấu|618 Đường San Hô||
+1|the-thao|KIRA STUDIO|20.98994,105.95189|Phòng tập thể dục|233 Hải Âu 2||
+1|the-thao|Phòng Tập Ocean Park Fit Now|20.99517,105.94357|Phòng tập thể dục|Tòa S1.12||
+1|the-thao|MARINA PILATES|20.99323,105.94210|Phòng tập Pilates|S2.08 shophouse 6||
+1|the-thao|FitCaree Ocean|21.00090,105.94228|Phòng tập thể dục|32 Biển Hồ||
+1|the-thao|KHỎE ĐẸP TỪ GỐC OCP|20.98974,105.94905|Phòng tập thể dục|18-18 San Hô 2A||
+1|the-thao|Fit Now Ocean Park 1|20.99060,105.94929|Câu lạc bộ thể dục|San Hô 2A||
+1|the-thao|Grow Fitness|20.99882,105.95171|Phòng tập thể dục|48 Sao Biển 24||
+1|the-thao|OceanFit|20.99363,105.94288|Phòng tập thể dục|Toà S1.01 - 01S11||
+1|the-thao|Bể Bơi Bốn Mùa|21.00212,105.94410|Bể bơi|||
+1|the-thao|Bể Bơi bốn mùa Khu S2 Vinhomes Ocean Park|20.99198,105.94111|Bể bơi|Đại Dương 1||
+1|the-thao|Bể bơi S106 Vinhomes Ocean Park|20.99451,105.93928|Bể bơi|Tòa S1.06, Hải Đăng 2||
+1|the-thao|Bể bơi ngoài trời phân khu S2|20.99224,105.94039|Bể bơi|Đại Dương 8||
+1|the-thao|Aqua-Tots Swim School Gia Lâm|20.98944,105.94111|Trường dạy bơi|PT-01|02471000005|
+1|the-thao|Sao Biển Outdoor Pool|20.99719,105.95597|Bể bơi|Sao Biển||
+1|ngan-hang|ATM Techcombank (CDM)|21.00033,105.94282|ATM|HD09-SP.BH 50|01800588822|24
+1|ngan-hang|ATM Techcombank Vincom Mega Mall|20.99397,105.96028|ATM|Thang cuốn L1 Vincom Mega Mall|01800588822|24
+1|ngan-hang|ATM SACOMBANK|21.00030,105.94313|ATM|HD09.BH-64 và 73 Biển Hồ||
+1|ngan-hang|ATM Techcombank Masteri|20.99320,105.94397|ATM|L26 tầng 1 Masteri Waterfront|01800588822|24
+1|thu-cung|MeoMeo Pet - Pet Shop & Spa Vin OceanPark|20.99420,105.94260|Pet shop & spa|S1.03||
+1|thu-cung|Pet's Paw - Spa pet|20.99329,105.94141|Dịch vụ chăm sóc thú nuôi|S2.08, 01S15|0984477646|
+1|thu-cung|Bệnh Viện Thú Y 2Vet Ocean Park|21.00328,105.94898|Bệnh viện thú y|SP10-08 Biển Hồ 10A|0869998126|24
+1|thu-cung|Phòng khám thú y GAIA Pet Clinic Ocean Park|21.00076,105.94420|Phòng khám thú y|01S5, R1.05|02422156156|
+1|thu-cung|Sâu's Mate Land Pet Service|20.99588,105.94764|Dịch vụ trông thú cưng|NT08-167 Ngọc Trai 8|0779064535|
+1|thu-cung|Kiko's Pethouse|20.99934,105.94991|Trông giữ thú cưng|SP09.19 Biển Hồ 9A|0708595955|
+1|thu-cung|Pet Like Park|20.99657,105.94851|Cửa hàng vật nuôi|195 Ngọc Trai 8||
+1|thu-cung|Phòng Khám Thú Y Tấn Parrot|20.99016,105.95533|Bác sĩ thú y|SP8A.03 Hải Âu 10||
+1|thu-cung|Su Pet Shop - Shop Thú Cưng Ocean Park|20.99658,105.94449|Cửa hàng đồ vật nuôi|Tòa S1.12, căn 01S15A|0768566626|
+1|thu-cung|Bệnh Viện Thú Y NicePet|20.99533,105.94677|Bệnh viện thú y|Ngọc Trai 8|0387563123|
+1|thu-cung|BooPet Family|20.99115,105.94071|Dịch vụ chăm sóc thú nuôi|S2.02, 01S08|0965076705|
+1|thu-cung|Trường Huấn Luyện Cún PDS - Hải Âu 16-33|20.99150,105.95938|Huấn luyện chó|Hải Âu 16-33||
+1|thu-cung|TimiPet - Trung tâm Thú Y, Spa Thú Cưng|20.99100,105.94023|Thú y & spa thú cưng|||
+1|sua-chua|Sửa Điện Nước Ocean Park - Điện Lạnh Điện Nước Đức Hải|20.99507,105.94384|Sửa điện nước, điều hòa|Tòa S1.09|0868188338|
+1|sua-chua|Sửa điều hòa điện lạnh Ocean Park|20.99481,105.94649|Dịch vụ sửa chữa điều hòa|||
+1|sua-chua|Ocean Store - Sửa điện thoại|20.99008,105.94221|Sửa chữa điện thoại|Tòa S2.19|0981983565|
+1|sua-chua|Sửa điều hoà Gia Lâm|20.99332,105.94171|Cửa hàng sửa chữa đồ điện|Toà S2.08||
+1|sua-chua|Công Ty Cổ Phần Điện Máy Hoàng Long|20.99040,105.95339|Điện máy|Hải Âu SP3A-01|0348727868|
+1|vat-tu|Cửa hàng Điện Nước Thành Đạt|21.00267,105.94980|Điện nước|SP10-40 Biển Hồ 10A|0912652059|
+1|vat-tu|VHOME - Gạch ốp lát, Thiết bị vệ sinh, Kim khí Điện nước|20.99503,105.94759|Gạch, thiết bị vệ sinh|6-170 Ngọc Trai|0867965001|
+1|vat-tu|Showroom Bhome - Gạch Ốp Lát và Thiết Bị Vệ Sinh|20.98839,105.95136|Gạch, thiết bị vệ sinh|Hải Âu 3|0978139186|
+1|vat-tu|Thiết bị vệ sinh cao cấp Lệ Huyền Ceramic|21.00295,105.94943|Thiết bị vệ sinh|Biển Hồ 10A|0913322078|
+1|vat-tu|Kim khí điện nước Hiến Vân|21.00031,105.94018|Kim khí điện nước||0345839568|
+1|vat-tu|Kim Khí - Điện Nước Minh Khang|21.00231,105.94948|Kim khí điện nước|Biển Hồ 10A||
+1|vat-tu|KIM KHÍ TUẤN HẰNG|21.00289,105.94950|Kim khí, vật liệu|Đại Tây Dương|0979336033|
+1|vlxd|Keo dán gạch Weber - Gia Lâm|20.99511,105.93976|Vật liệu xây dựng|S1.06|0368116370|
+2|vlxd|Vật liệu xây dựng, Gạch men Ocean Park 2 - Hưng Gia|20.95298,105.97706|Cửa hàng vật liệu xây dựng|Phố Đông|0985645681|
+1|vlxd|TOTO Showroom - Đại lý MVC/Xây Tổ Ấm|20.98840,105.95144|Thiết bị vệ sinh|Hải Âu 2|0936365851|
+1|vlxd|Starlux Global|20.99218,105.95995|Vật liệu xây dựng|17 Hải Âu 2|0397009835|
+1|vlxd|Fastherm Việt Nam|20.99818,105.95468|Vật liệu xây dựng|Sao Biển|0936603838|
+1|vlxd|Stone Việt Lào - Văn phòng Hà Nội|20.99200,105.95260|Đá ốp lát|105 Hải Âu 1||
+1|vlxd|Minh Anh Ceramics|20.99242,105.95823|Cửa hàng gạch ốp lát|58 Hải Âu 2||
+1|vlxd|Ceramic Đại Dương|21.00299,105.94936|Cửa hàng gạch ốp lát|BH 10-24|0947100385|
+2|vlxd|Showroom gạch Ba Kỳ Vinhomes Ocean Park 2|20.94630,105.97435|Cửa hàng gạch ốp lát|192 Sao Biển 9||
+1|vlxd|Nhà máy Inox Vạn Xuân|20.98606,105.95392|Inox|Hải Âu|0867608288|
+1|vlxd|Dầu lau gỗ Biohouse|20.99927,105.95385|Vật liệu hoàn thiện|363 Sao Biển 23|0909686596|
+1|xay-dung|Công ty CP thiết kế xây dựng OceanHome|20.99707,105.94789|Công ty xây dựng|Khu biệt thự Ngọc Trai|0972808838|
+1|xay-dung|Xây dựng Đường Sơn Việt Nam|20.99800,105.95189|Công ty xây dựng|170 Sao Biển 1||
+1|xay-dung|Orient homes - Thiết kế, thi công, vật tư|21.00223,105.94555|Thiết kế – thi công||0965525295|
+1|xay-dung|Hải Đăng FD|20.98998,105.95364|Thiết kế công trình|SP03-27 Hải Âu 9|0983459009|
+1|xay-dung|Thiết kế thi công xây dựng nội thất FULLHOUSE|21.00312,105.94892|Công ty xây dựng|Biển Hồ 10A||
+1|xay-dung|Kiến Trúc Nội Thất ID Hoàng Gia - Hải Âu 11|20.98972,105.95648|Nhà thiết kế nội thất|HA11-SP.11-110|0988858817|
+1|xay-dung|Thiết kế & Nội thất Vạn Đạt|21.00330,105.94912|Xây dựng nhà ở|Biển Hồ 10A||
+1|xay-dung|Showroom Hồng Hà|20.99139,105.94907|Xây dựng nhà ở|3 Đường San Hô|0936360836|
+1|xay-dung|Sơn Sửa Nhà Trọn Gói - Đông Phong Construction|20.99332,105.96027|Sửa nhà trọn gói|Tầng 1 Vincom Mega Mall|0981391989|
+1|xay-dung|Mani Design Thiết Kế Thi Công Nội, Ngoại Thất|21.00202,105.94646|Nhà thiết kế nội thất|Biển Hồ 2|0968033395|
+1|xay-dung|Bo Group Arc & Interior|21.00053,105.94426|Thi công nội thất|R1.05-0205 The Zen|0963690228|
+1|xay-dung|Kiến trúc nội thất XD Huy Trần|20.99239,105.95808|Xây dựng nhà ở|64 Hải Âu 2|0833333183|
+1|xay-dung|Thiết kế và Thi công Thủ Đô|20.99872,105.95459|Thiết kế – thi công|151 Sao Biển 23||
+1|xay-dung|Box Luxury Design - Thiết Kế Thi Công Nội Thất Cao Cấp|20.99272,105.95474|Thiết kế nội thất|HA01 – 71 Hải Âu|0942119100|
+1|xay-dung|Magis Stone - Luxury Quartz Stone|20.99902,105.95456|Đá thạch anh nội thất|477 Sao Biển 23|0946708008|
+1|xay-dung|ART-Architects - Hanoi studio|21.00319,105.94594|Kiến trúc sư|||
+1|xay-dung|Công ty TNHH DTDHome|20.99030,105.95531|Công ty xây dựng|HA10 SP8A-10 Hải Âu 8A|0912996399|
+1|xay-dung|Nội Thất Kỳ Diệu - Vinhomes Oceanpark|20.99345,105.94202|Nội thất|Hải Đăng||
+1|giat|GS247 - Trạm tự giặt sấy|20.99104,105.94617|Hiệu giặt tự động|Gần VinUni||
+2|giat|Giặt là O2|20.94958,105.97450|Dịch vụ giặt ủi|25 Kinh Đô|0338716096|
+3|xe|Trung tâm chăm sóc và độ xe 2M Car - Ocean Park 3|20.95901,105.97271|Chăm sóc, độ xe|Bốn Mùa, 168 ĐL San Hô|0367567688|
+3|xe|Trung tâm chăm sóc và độ xe Auto Ocean City|20.95689,105.97330|Bãi rửa xe ô tô|Bốn Mùa, 105 ĐL San Hô|0971301369|
+1|xe|2 Người 1 Xe|20.98863,105.95187|Bãi rửa xe ô tô|HA09 SP3A, 83 Hải Âu 3A|0854886691|
+1|xe|House of cars & bikes - Rửa xe tự phục vụ|20.99026,105.95982|Rửa xe tự phục vụ|HA11-SP12-01|0559256789|24
+2|xe|Gara ô tô Vinhomes Ocean Park 2|20.95233,105.97990|Gara ô tô|21 San Hô 1|0966959335|
+1|xe|Rửa xe sạch sẽ, làm mới nội thất|20.99000,105.95779|Bãi rửa xe ô tô|Hải Âu 11||
+3|xe|Phim cách nhiệt Vinhome Ocean Park 123|20.95892,105.97320|Dán phim cách nhiệt ô tô|160 Vịnh Thiên Đường 3||
+2|xe|Gara ô tô WECAR AUTO|20.95163,105.97803|Bãi rửa xe ô tô|SH1.KT-02 Ktown|0367567688|
+2|xe|TH Auto|20.94342,105.97180|Bãi rửa xe ô tô|154 Biển Xanh||
+1|xe|Rửa xe siêu sạch|21.00043,105.94007|Bãi rửa xe ô tô||0386192225|
+2|xe|Hiếu Nghĩa Auto|20.94487,105.98007|Bãi rửa xe ô tô|141 ĐL San Hô||
+1|xe|BIGWIN CAR CARE WASH|20.99050,105.95967|Bãi rửa xe ô tô|Hải Âu 11|0963643668|
+1|xe|Bãi rửa xe ô tô Hải Đăng 9|21.00123,105.94145|Bãi rửa xe ô tô|Hải Đăng 9|0334111355|
+1|xe|Cứu hộ Ôtô xe máy 24h|20.99791,105.94784|Cứu hộ xe||0867043308|24
+1|xe|Tiệm Sửa Xe Tay Ga - Tay Số|21.00057,105.93975|Sửa xe máy|Hải Âu 1||
+2|xe|Garage - Chăm sóc xe ô tô Tâm Việt|20.95075,105.97916|Xưởng sửa chữa ô tô|16-18 San Hô 4||
+1|xe|Cứu Hộ Xe Máy, Sửa Xe Máy Lưu Động - Nhật Hùng Motor|20.99180,105.95294|Cửa hàng sửa chữa xe máy|224 Hải Âu 2|0353790906|24
+3|xe|Cứu hộ xe máy 24/7 Honda68|20.95915,105.97148|Cửa hàng sửa chữa xe máy|60 Vịnh Tây 12|0859855262|
+3|xe|Acquy247|20.96078,105.96605|Ắc quy ô tô|Vịnh Tây 2|0936332339|
+2|sieu-thi|Siêu Thị Bếp Vũ Sơn - Vinhomes Ocean Park 2|20.93953,105.97148|Đồ nhà bếp|208 Đại Dương|0981731982|
+2|sieu-thi|KOHNAN JAPAN OCEAN CITY|20.95206,105.97510|Siêu thị đồ gia dụng Nhật|Tầng trệt TTTM Vincom Mega Mall Ocean City|0911105418|
+3|sieu-thi|Siêu thị tiện lợi Vin 3 - Chi Mart 24h|20.95678,105.97460|Cửa hàng tạp hóa|57 Vịnh Thiên Đường 2|0326938811|24
+3|sieu-thi|Siêu thị tiện lợi VT Mart + 24h|20.95695,105.97339|Siêu thị|Bốn Mùa, 105 ĐL San Hô|0985903759|24
+1|sieu-thi|Siêu Thị Mart24h - Vinhomes Ocean Park|20.99260,105.94242|Cửa hàng tạp hóa|Phòng 0216, Toà S2.09|0967400794|
+1|sieu-thi|Siêu thị tiện ích 24h mart|20.99214,105.93985|Cửa hàng tạp hóa|Sảnh S2.05||
+2|sieu-thi|VT Mart + Cửa Hàng Tiện lợi|20.95131,105.98061|Cửa hàng tiện lợi|San Hô 28|0985903759|24
+1|sieu-thi|Vị Trung Mart - Siêu Thị Đồ Nội Địa Trung Quốc|20.99202,105.93924|Siêu thị Trung Quốc|Toà S2, căn 01S03|0398199637|
+3|sieu-thi|Kor Mart Grand World - KTown|20.95310,105.97854|Cửa hàng tổng hợp|PĐ KT-58|0327081168|24
+2|sieu-thi|Cửa hàng tiện ích FRESH MART|20.94595,105.98299|Cửa hàng tạp hóa|SH19-116|0913647468|
+2|sieu-thi|Chợ Trung Tâm Vin2|20.94989,105.98102|Chợ, siêu thị|SP9-25 và 26 đối diện cổng Biển Hồ, San Hô 8|0333936268|
+2|sieu-thi|Siêu thị kẹo ngọt đồ uống Ktown|20.95298,105.97753|Ki ốt|PDKT19 quảng trường Ktown||
+2|sieu-thi|Siêu Thị Tiện Lợi VT Mart|20.94957,105.97336|Siêu thị|Sao Biển 2|0911429688|24

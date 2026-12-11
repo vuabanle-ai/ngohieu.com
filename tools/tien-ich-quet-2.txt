@@ -1,0 +1,195 @@
+0|showroom|ART CONFIG|20.96777,105.92294|Cửa hàng nội thất|Park River Ecopark||
+0|showroom|Rèm Xinh Eco|20.97021,105.93364|Cửa hàng nội thất|253 Park River Ecopark|0909600090|
+0|showroom|Nội thất Việt Hòa|20.95318,105.93863|Cửa hàng đồ gia dụng||0983271104|
+0|showroom|NỘI THẤT T89|20.96884,105.92267|Nội thất|Park River Ecopark|0836823456|
+0|showroom|CoffeeNộiThất|20.95269,105.94292|Cửa hàng nội thất|63 Thảo Nguyên||
+0|showroom|Công ty TNHH thiết kế - hoàn thiện nội thất Meo Meo|20.94867,105.93828|Thiết kế nội thất|17 Marina|0868711295|
+0|showroom|Kiến trúc và Nội thất B&D Group - VP Ecopark|20.94835,105.93611|Văn phòng kiến trúc sư nội thất|25 Thủy Nguyên 01|0983525012|
+0|showroom|Sồi Green Furniture|20.95272,105.94290|Cửa hàng nội thất|63-65A Thảo Nguyên||
+0|showroom|Nội thất HKT Home|20.97021,105.93364|Nhà thiết kế nội thất|199 Park River Ecopark|0866830010|
+0|showroom|Nội thất Eurohomes|20.95440,105.93244|Nhà thiết kế nội thất|Tòa B3, 01S08 Onsen|0387288623|
+0|showroom|Chăn ga gối đệm Nhật Bản Nekio|20.96961,105.92269|Cửa hàng nội thất|Số 243 Park River Ecopark||
+0|showroom|Molist Luxury Living|20.95303,105.94247|Phụ kiện nội thất|29 Thảo Nguyên|0936876020|
+0|showroom|Kent International|20.97317,105.92355|Nhà thiết kế nội thất|B42 Phố Trúc|0865225300|
+0|showroom|Nội thất Tân Trường Giang|20.96206,105.93180|Cửa hàng nội thất nhà bếp|916 H1 Haven Park||
+0|showroom|Thị Decor|20.95306,105.94325|Cửa hàng nội thất|177 Thảo Nguyên|0356288856|
+0|lam-dep|Hiếu Tokyo - Hair Salon|20.96299,105.92092|Tiệm cắt tóc|S101 - SH12 Sky Oasis||
+0|lam-dep|MAYA LUXURY ECOPARK|20.96276,105.92150|Thẩm mỹ viện|Sky Oasis 2, số 11 phố Vịnh Đảo||
+0|lam-dep|LUMI HAIR|20.97345,105.91969|Tiệm cắt tóc|Phố Trúc||
+0|lam-dep|2AM Hair Salon - Onsen|20.95402,105.93206|Tiệm cắt tóc|B3 01S02 Onsen||
+0|lam-dep|ECO TST HAIR BEAUTY|20.96282,105.92027|Tiệm cắt tóc|SH18, S1 Sky Oasis||
+0|lam-dep|2AM HAIR SALON|20.96315,105.92048|Hiệu làm tóc|S1 Sky Oasis||
+0|lam-dep|Dĩnh Cồ Art Hair|20.97416,105.92232|Hiệu làm tóc|A-02 Phố Trúc||
+0|lam-dep|Iman Hair for man|20.96433,105.92309|Tiệm cắt tóc|Toà S2, Tầng 1 SH05A||
+0|lam-dep|ECo Hair Salon|20.94874,105.93827|Tiệm cắt tóc|17 Marina||
+0|lam-dep|Helios Hair Beauty Salon|20.95224,105.93833|Tiệm cắt tóc|Shophouse 401-402 Toà Lake 2||
+0|lam-dep|KH Hair Studio|20.95837,105.91986|Hiệu làm tóc|H1 Haven Park||
+0|lam-dep|Linh Hair & Beauty Cơ Sở 2|20.94830,105.93867|Hiệu làm tóc|58A Thủy Nguyên 01||
+0|lam-dep|NHAT MINH HAIR SALON|20.94864,105.93392|Hiệu làm tóc|C05 Tower C, Westbay||
+0|lam-dep|RUBY Hair Salon|20.95954,105.92068|Tiệm cắt tóc|||
+0|lam-dep|Tiến Hair Solforest|20.96084,105.92029|Hiệu làm tóc|Sol Forest, căn S01-01S02||
+0|lam-dep|Eco Barber shop|20.94793,105.93605|Tiệm cắt tóc|115A Thủy Nguyên 01||
+0|lam-dep|Salon tóc Hưng Huy|20.96429,105.92275|Hiệu làm tóc|Sky Oasis||
+0|lam-dep|Phoenix Nail Studio - Brows & Lashes|20.95429,105.93216|Tiệm chăm sóc móng|S20, Landmark 1 Onsen||
+0|lam-dep|TEE TEE HAIR SALON|20.95208,105.93371|Hiệu làm tóc|R1 Onsen Swanlake||
+0|lam-dep|Quang Hair-Nail-Mi-Massa|20.95460,105.94048|Tiệm cắt tóc|Park 1, Aquabay||
+0|lam-dep|Salon Tóc Đế Vương|20.94866,105.93873|Tiệm cắt tóc|Marina||
+0|lam-dep|Hải Đăng Hair Salon|20.95504,105.94102|Hiệu làm tóc|Toà Park 2||
+0|lam-dep|Hair Charm Salon|20.95338,105.93256|Hiệu làm tóc|Swanlake R3||
+0|lam-dep|Eco Lashes|20.94845,105.93399|Tiệm làm mi|Westbay C||
+0|lam-dep|ALIz Gội đầu dưỡng sinh Trung Hoa & Spa|20.96076,105.92089|Gội đầu dưỡng sinh|Nhà phố 19 Sol Forest SO1||
+0|lam-dep|Salon Tóc Vân Anh|20.94785,105.93406|Hiệu làm tóc|Phía sau tòa D Westbay||
+0|lam-dep|Kim - Hair - Salon|20.97249,105.92856|Chuyên gia làm đẹp|E2 Rừng Cọ||
+0|lam-dep|kui barber shop|20.94553,105.93528|Tiệm cắt tóc|||
+2|lam-dep|AMI HAIR SALON|20.95286,105.97661|Tiệm cắt tóc|PDKT 07, Vinhomes Ocean Park 2||
+2|lam-dep|AM : MEIKO BEAUTY SALON|20.95197,105.97913|Hiệu làm tóc|17 San Hô 1||
+0|lam-dep|SALON TÓC THỨC NGUYỄN|20.94655,105.93913|Hiệu làm tóc|||
+0|lam-dep|Asuka Spa Massage Phố Cúc Ecopark|20.97101,105.93469|Spa mát xa|21 Đường Rừng Thông||
+0|lam-dep|Healing spa ecopark|20.96206,105.93180|Spa|SH01-R3, tòa R3 Swanlake||
+0|lam-dep|Bloom Spa ecopark|20.94795,105.93505|Spa|Dãy B 128 Thủy Nguyên||
+0|lam-dep|a.SENSE - L1 Landmark Ecopark|20.95472,105.93194|Spa|Tòa L1 The Landmark Onsen||
+0|lam-dep|a.SENSE Solforest Ecopark|20.96090,105.92082|Spa|PT3B.16 Nhà phố Vịnh Đảo Sol Forest||
+0|lam-dep|Ecopark Home Massage|20.94843,105.93391|Spa sức khỏe|Chung cư West Bay||
+0|lam-dep|Mori Onsen and Spa|20.95519,105.93170|Onsen & spa|Landmark Onsen||
+0|lam-dep|Cỏ Ba Lá - Wellness massage|20.97310,105.92305|Spa sức khỏe|C-92 Phố Trúc||
+0|lam-dep|Sorella Beauty Spa - Ecopark|20.95537,105.94248|Spa|Tầng 2, 05A Mimosa||
+0|lam-dep|ASUKA SPA|20.96433,105.92309|Spa|Sky Oasis 3||
+0|lam-dep|Du An Dưỡng Sinh Ecopark|20.94767,105.93631|Spa|147 Thủy Nguyên 01||
+0|lam-dep|SEN ECO - Trị liệu cổ truyền Việt Nam|20.95169,105.94318|Spa|Clubhouse Thảo Nguyên||
+0|lam-dep|HAN SPA|20.95256,105.93790|Spa|Aqua Bay Lake 1||
+0|lam-dep|Eco Glow Spa|20.95350,105.94259|Spa|45A Thảo Nguyên||
+0|lam-dep|Massage Trị Liệu TÂM NHÀN Ecopark|20.96460,105.92353|Massage trị liệu|Shophouse 08A Sky Oasis, phố Vịnh Đảo||
+0|lam-dep|Menard Shop & Spa Ecopark|20.94700,105.93709|Spa|SH15 Thuỷ Trúc||
+0|lam-dep|Mộc An Spa Dưỡng Sinh Trị Liệu Ecopark|20.96396,105.92286|Spa sức khỏe|Sky Oasis S3 01S20||
+0|lam-dep|Spa Ngọc Thảo|20.95374,105.93280|Thẩm mỹ viện|02-S08 R3 Onsen||
+0|lam-dep|D Beauty & Spa Ecopark|20.94800,105.93491|Spa sức khỏe|131 Thủy Nguyên 01||
+0|lam-dep|KIAN SPA|20.94800,105.93885|Spa mát xa|72 Thủy Nguyên 01||
+0|lam-dep|Trung Tâm Chăm Sóc Mẹ và Bé - Happy Care Center|20.96908,105.92267|Spa sức khỏe|Park River Ecopark||
+0|lam-dep|Nàng Tấm - Tiệm chăm sóc dưỡng sinh|20.94777,105.93529|Spa sức khỏe|Chung cư Thuỷ Tiên, số 06 chân đế||
+0|lam-dep|Cici Spa (Beauty and Wellness)|20.95185,105.94201|Thẩm mỹ viện|15A Thảo Nguyên||
+0|lam-dep|Mộc Tâm trị liệu dưỡng sinh|20.95566,105.93114|Spa sức khỏe|L2 S08A Landmark 2||
+0|lam-dep|Khoẻ & Đẹp Beauty Spa|20.95607,105.92271|Chuyên gia làm đẹp|SF3.02S23 Sky Forest||
+0|lam-dep|Dưỡng Tâm MV Beauty Ecopark|20.96276,105.91988|Spa sức khỏe|Sky Oasis||
+0|lam-dep|Yuki Spa|20.95266,105.93931|Thẩm mỹ viện|Toà Sky 3 Aquabay||
+0|lam-dep|Gội đầu dưỡng sinh Trung Hoa - Ecopark|20.95565,105.93108|Spa sức khỏe|Hồ Thiên Nga||
+0|lam-dep|MinT Foundation|20.94800,105.93657|Spa sức khỏe|105 Thủy Nguyên 01||
+0|lam-dep|Her S Spa Mimosa|20.94809,105.93911|Spa sức khỏe|69 Thủy Nguyên 01||
+0|lam-dep|Cloudy Spa - Thiên đường làm đẹp trên mây|20.94791,105.93627|Thẩm mỹ viện|110B Thủy Nguyên 01||
+0|lam-dep|Meraki Spa & Care|20.95031,105.94218|Thẩm mỹ viện|138 Thảo Nguyên||
+0|lam-dep|Amāya Yoga Spa|20.96956,105.93638|Yoga & spa|||
+0|lam-dep|Trung Tâm Phục Sắc|20.97021,105.93364|Spa sức khỏe|Park River Ecopark||
+0|lam-dep|Sorella Beauty Spa|20.96121,105.92006|Spa|Sol Forest 2||
+0|lam-dep|Vi Tiên Cát|20.95183,105.94170|Thẩm mỹ viện|02 Thảo Nguyên||
+0|lam-dep|VTM NGỌC THẢO SKY OASIS|20.96259,105.92040|Spa|S1SH20 Sky Oasis||
+0|lam-dep|Hoàng Thảo Spa|20.97021,105.93364|Spa|251 Park River Ecopark||
+0|lam-dep|Nét Thanh Clinic & Spa|20.96224,105.91984|Chuyên gia làm đẹp|TTPT2.39 Nhà phố Vịnh Đảo Sky Oasis||
+0|lam-dep|Viện Thẩm Mỹ Ngọc Thảo - 185 Marina Ecopark|20.94905,105.93453|Spa mặt|185 Marina||
+0|lam-dep|Dưỡng Tâm Eco - Health and beauty|20.94828,105.93535|Spa|26 Thủy Nguyên 01||
+0|lam-dep|H2M Skinlab Cosmetics & Spa|20.94777,105.93527|Mỹ phẩm & spa|08A Chung cư Thuỷ Tiên||
+0|lam-dep|D’Merit Beauty Center|20.94737,105.93658|Spa và sức khỏe|192 Thủy Nguyên 04||
+0|lam-dep|Mori Studio Hair & Beauty|20.96964,105.92274|Thẩm mỹ viện|15 Park River||
+0|lam-dep|Spa Hương Sen|20.95177,105.94168|Thẩm mỹ viện|Thảo Nguyên||
+0|lam-dep|Anna Beauté (Nail_Eyelash_Spa)|20.96317,105.92025|Nail, mi, spa|Sky Oasis||
+0|lam-dep|YUBUNE (Tiệm Gội Đầu - Massage Body - Hàng Nhật Bản)|20.95495,105.93159|Gội đầu, massage|Landmark Onsen||
+0|lam-dep|San Nails|20.95534,105.94249|Tiệm nail|005A Mimosa||
+0|lam-dep|Belle Nail|20.96323,105.92183|Tiệm chăm sóc móng|Sky Oasis||
+0|lam-dep|Khánh Quỳnh Hair - Nail - Mi|20.94803,105.93622|Hiệu làm tóc|111 Thủy Nguyên 01||
+0|the-thao|Bể bơi Park River - Ecopark|20.96883,105.92382|Bể bơi|Park River||
+0|the-thao|Phòng Tập Gym LT Fitness|20.96504,105.92326|Phòng tập thể dục|Tầng 2 tòa SP Sky Oasis||
+0|the-thao|TRANG DOAN GYM|20.96385,105.92242|Phòng tập thể dục|S301S18A toà S3, Sky Oasis||
+0|the-thao|GYM Forme Private Studio|20.96319,105.92002|Phòng tập thể dục|Sky Oasis, Chung cư S1||
+0|the-thao|CPT Gym|20.96218,105.92006|Phòng tập thể dục|TTPT2.38 Nhà phố Vịnh Đảo||
+0|the-thao|Đức Hiệu Gym_Ecopark|20.95853,105.91886|Phòng tập thể dục|142 Vạn Tuế||
+0|the-thao|Gofit Ecopark - Phòng tập dành riêng cho nữ|20.96913,105.92231|Phòng tập thể dục|260 Park River Ecopark||
+0|the-thao|The A Fitness Club Rừng Cọ|20.97264,105.92765|Câu lạc bộ thể dục|Clubhouse Rừng Cọ||
+0|the-thao|FourT Pilates Academy - Onsen Ecopark|20.95350,105.93305|Phòng tập Pilates|B2 Onsen Swanlake||
+0|the-thao|GymHaus Ecopark|20.95436,105.94243|Câu lạc bộ thể dục|166 Mimosa||
+0|the-thao|Super Power Studio - Group X, Dance & Yoga|20.96492,105.92325|Phòng tập thể dục|Tòa S Premium, SP01-S08A||
+0|the-thao|AquaFit Ecopark Gym - Kickfit - Therapy|20.96982,105.92240|Phòng tập thể dục|Park River||
+0|the-thao|Mimosa Clubhouse, Ecopark Township|20.95468,105.94359|Clubhouse|Biệt thự Mimosa 80||
+0|the-thao|The A Fitness Club Westbay|20.94918,105.93407|Câu lạc bộ thể dục|Tầng 1 CLB Westbay||
+0|the-thao|The A Fitness Club Lake|20.95254,105.93764|Câu lạc bộ thể dục|Tầng 2 Central Lake 1||
+0|the-thao|Unity Fitness & Pool Sky Oasis|20.96527,105.92287|Gym & bể bơi|Tòa Sky Oasis||
+0|the-thao|SUNRISE PILATES - MARINA ECOPARK|20.95069,105.93462|Phòng tập Pilates|102 Marina||
+0|the-thao|Unity Fitness & Pool Grand Park|20.95458,105.94117|Gym & bể bơi|Grand Park||
+0|the-thao|Pilates Stations|20.96548,105.92334|Phòng tập Pilates|Toà Sky Oasis Premium||
+0|the-thao|Thảo Nguyên Clubhouse|20.95189,105.94311|Clubhouse|Thảo Nguyên||
+0|the-thao|Mowin Gymkid Academy Ecopark|20.95281,105.93881|Thể dục trẻ em|Aquabay||
+0|the-thao|NNCB SKY OASIS|20.96394,105.92286|Câu lạc bộ thể dục|S301S20 Sky Oasis||
+0|the-thao|Elara Pilates & footora - bàn chân bẹt|20.95098,105.93902|Phòng tập Pilates|29 Grand Marina||
+0|the-thao|Unity Fitness & Pool Thủy Nguyên|20.94902,105.93683|Gym & bể bơi|Thủy Nguyên 01||
+0|the-thao|Star gym & kick boxing|20.94735,105.93533|Câu lạc bộ thể dục|T101S11 Thuỷ Tiên 1||
+0|the-thao|Fitcaree 640|20.96082,105.92029|Câu lạc bộ thể dục|Toà SO2||
+0|the-thao|Yoga By Chi Vu|20.96526,105.92313|Trung tâm yoga|Tòa SP Sky Oasis||
+0|the-thao|Fitcaree 637|20.94861,105.93841|Phòng tập thể dục|15A Marina||
+0|the-thao|Bể Bơi Sky Oasis|20.96468,105.92313|Bể bơi|Sky Oasis||
+0|the-thao|Linh Sport - Đồ Tập Gym Yoga & Aerobic|20.95073,105.93382|Đồ thể thao|Toà A West Bay||
+0|the-thao|Body training|20.94779,105.93680|Phòng tập thể dục|Thủy Nguyên 01||
+0|the-thao|Bể bơi 4 mùa Biệt thự đảo Ecopark|20.95994,105.92492|Bể bơi trong nhà|Biệt thự đảo||
+0|the-thao|Bể Bơi Thảo Nguyên Ecopark|20.95178,105.94320|Bể bơi|Clubhouse Thảo Nguyên|0395559339|
+0|the-thao|Bể bơi Rừng Cọ|20.97290,105.92744|Bể bơi|Rừng Cọ||
+0|the-thao|Bể bơi ngoài trời Landmark Onsen|20.95513,105.93149|Bể bơi|Landmark Onsen||
+0|ngan-hang|VPBANK VĂN GIANG|20.94868,105.93464|Ngân hàng|MRA-185A Thủy Nguyên|02217301800|
+0|ngan-hang|BIDV PGD Văn Giang|20.95141,105.94160|Ngân hàng|Số 01 phố Thảo Nguyên|02213930123|
+0|ngan-hang|VietinBank Chi nhánh Bắc Hưng Yên|20.95142,105.94056|Ngân hàng|GMA 01 nhà phố Thủy Nguyên||
+0|ngan-hang|Techcombank Dream City|20.95272,105.93774|Ngân hàng|Aquabay|02436789733|
+2|ngan-hang|Techcombank Ocean City|20.94305,105.97989|Ngân hàng|ĐLNT 21.28-21.31|02212206668|
+0|vat-tu|Cửa Hàng Điện Nước Kim Khí Lê Luật Ecopark|20.96696,105.92276|Điện nước, kim khí|||
+0|vat-tu|Trung tâm nội thất và thiết bị vệ sinh Huy Vũ|20.94734,105.93899|Thiết bị vệ sinh|||
+0|xay-dung|ECO6 Việt Nam - Tổng thầu|20.94624,105.93789|Công ty xây dựng|Số 48|0901245968|
+0|xay-dung|nguyen.h+ Studio|20.97021,105.93364|Công ty kiến trúc|21 Park River Ecopark|0867097216|
+0|xay-dung|IF-Design|20.96766,105.92298|Kiến trúc sư|198 Park River Ecopark|0963873218|
+0|xay-dung|Kiến Trúc Và Nội Thất VIETDESIGN GROUP|20.96255,105.92111|Thiết kế kiến trúc|Số 19 Phố Vịnh Đảo||
+0|xay-dung|CCPDESIGN|20.94827,105.93660|Thiết kế nội thất||0364283692|
+0|xay-dung|KientrucNhat|20.94700,105.93390|Thiết kế kiến trúc|Thủy Trúc|0986599098|
+0|xay-dung|BMC ARCHITECTS|20.97021,105.93364|Kiến trúc sư|Park River|0978195123|
+0|xay-dung|TOJA Koi|20.96957,105.93756|Thiết kế cảnh quan|SV106 Spring Valley|0922722222|
+0|xay-dung|Công ty Cổ Phần Xây Dựng & Nội Thất T89|20.95724,105.92049|Xây dựng & nội thất|05A Ecopark|0981092583|
+0|xay-dung|ADCONCEPT|20.95337,105.93860|Kiến trúc sư|Shophouse 501, Sky 2||
+0|xay-dung|Always Architects|20.94948,105.93397|Thiết kế kiến trúc|Tòa B Westbay|0976068326|
+0|xay-dung|Nhà Đẹp WoodPlus|20.95215,105.94256|Công ty xây dựng|Số 20 phố Thảo Nguyên|0911535888|
+0|xay-dung|G.mini' Interior design studio|20.94870,105.93599|Thiết kế nội thất||0969967963|
+0|xay-dung|ECO HOME DESIGN - Thiết Kế Kiến Trúc Và Nội Thất|20.94973,105.93923|Thiết kế kiến trúc|MRA 93 biệt thự Marina||
+0|xay-dung|Villatel - Thiết kế, xây dựng nội thất|20.97177,105.92429|Thiết kế – xây dựng|||
+1|showroom|Xe Điện JPM|20.99638,105.95772|Đại lý xe máy điện|Sao Biển 23|0888506044|
+1|showroom|VinFast Thịnh Cường Ocean Park 1|20.99522,105.93739|Đại lý VinFast||0898554567|
+1|showroom|VinFast Trạm sạc điện – hầm B2 CC01|20.99181,105.94125|Trạm sạc xe điện|Hầm B2 CC01, Vinhomes Ocean Park|01900232389|24
+1|showroom|Trạm sạc VinFast|20.99553,105.94059|Trạm sạc xe điện|Vinhomes Ocean Park|01900232389|24
+1|showroom|VinFast Trạm sạc điện – nhà xe nổi B5|20.99453,105.94161|Trạm sạc xe điện|Nhà xe nổi B5, PK4|01900232389|24
+1|showroom|Thế Giới Sofa - Vinhomes Ocean Park 1|21.00239,105.94550|Cửa hàng nội thất|Toà P1 Pavilion, 01S10|018001095|
+1|showroom|Nội thất Đại Dương - S2.11|20.99394,105.94187|Cửa hàng nội thất|Tầng 1, shop 03, Toà S2.11|0911818070|
+1|showroom|MYAN HOME|20.99167,105.94407|Cửa hàng nội thất|Toà S2.19||
+1|showroom|Nội thất Mộc Việt Vincom Ocean Park|20.99389,105.95938|Cửa hàng nội thất|L3-04 TTTM Vincom Mega Mall||
+1|showroom|Nội Thất MOHO Vinhomes Ocean Park 1|20.99312,105.94247|Cửa hàng nội thất|S2.09 SH19||
+1|showroom|KW COZY CORNER - Nến Thơm & Tinh Dầu|20.99590,105.95654|Trang trí nội thất|30 Sao Biển 17|0922576666|
+1|showroom|RD HOME Nội Thất & Kiến trúc|20.98884,105.95249|Cửa hàng nội thất|HA09.SP3B-69|0914531441|
+1|showroom|Nội thất Lumi Design|20.99744,105.95117|Thiết kế nội thất|SB01-132|0877653888|
+1|showroom|Nội thất nhập khẩu RubyHomes|21.00271,105.94975|Cửa hàng nội thất|||
+1|showroom|D&A Casa|20.99728,105.95112|Cửa hàng nội thất|SB1-126 & 128|0978809999|
+1|showroom|Kiến trúc Nội thất ID Hoàng Gia|20.99930,105.95413|Nhà sản xuất nội thất|499 Sao Biển 23|0925388388|
+1|showroom|Nội thất TeTa|20.99639,105.95808|Cửa hàng nội thất|311 Sao Biển 23|0398138868|
+3|showroom|Nội Thất MOHO Vinhomes Ocean Park 3|20.95804,105.97311|Cửa hàng nội thất|Bốn Mùa, 128 ĐL San Hô|0888718020|
+1|showroom|Nội Thất Century Home|20.99071,105.94939|Nhà thiết kế nội thất|San Hô 2A||
+1|showroom|Showroom Namin|20.99240,105.95894|Cửa hàng nội thất|24 & 26 Hải Âu 2|0942545430|
+1|showroom|Kiến trúc nội thất MYANHOME|20.99008,105.94221|Văn phòng kiến trúc nội thất|S2.19|0978264334|
+1|showroom|Thiết kế nội thất S-Decor|20.99346,105.94177|Nhà thiết kế nội thất|Tòa S2.08||
+1|showroom|Showroom Nội thất The Cedar|20.99912,105.95351|Cửa hàng nội thất|234 Sao Biển 1|0869282436|
+1|showroom|APOLLO LUMA - Thiết Kế Nội Thất|20.98828,105.95371|Nhà thiết kế nội thất|HA11 SP.12, 175 Hải Âu 11|0911001198|
+1|showroom|Nội Thất Phố Việt - Thiết kế thi công|20.99791,105.95244|Nhà thiết kế nội thất|SB96 Sao Biển 1||
+1|showroom|Showroom Nội thất DC Concept|20.99604,105.95382|Nội thất|39 Sao Biển 9|0968888309|
+1|showroom|Nội Thất Unlimited Decor Hà Nội|20.99094,105.94330|Cửa hàng nội thất|Tòa S2.16|0976452999|
+1|showroom|D.home Luxury Interior|20.99117,105.95262|Cửa hàng nội thất|201 Hải Âu 2||
+1|showroom|Hoàng Thổ Design - Thiết kế thi công nội thất|20.99664,105.95774|Cửa hàng nội thất|329 Sao Biển 23|0789383888|
+1|showroom|Nội Thất Nhập Khẩu Bocelli Hà Nội|20.99889,105.95446|Nội thất theo yêu cầu|33 Sao Biển 23|0942538118|
+1|lam-dep|Hair Salon Lan Oanh|20.99572,105.94417|Hiệu làm tóc|10 Biển Hồ||
+1|lam-dep|NỐI TÓC OCEAN PARK|20.99365,105.94052|Hiệu làm tóc|S2.07||
+1|lam-dep|Tom Barbershop|21.00194,105.94621|Tiệm cắt tóc|P4 01S01 Pavilion||
+1|lam-dep|Tiệm tóc 1990|20.99532,105.94455|Tiệm cắt tóc|Toà S1.10||
+1|lam-dep|DK Hair Studio 2|21.00040,105.94272|Tiệm cắt tóc|SPBH-54||
+1|lam-dep|Đông Tây Barbershop - Gia Lâm|20.99028,105.94318|Tiệm cắt tóc|S2.17 01SH17||
+1|lam-dep|Hôm Beauty Ocean Park|20.99359,105.94261|Hiệu làm tóc|S1.01||
+1|lam-dep|Chill Hair|20.99481,105.94649|Hiệu làm tóc|||
+1|lam-dep|HIỀN ANH BEAUTY SPA & SALON|20.99362,105.94155|Hiệu làm tóc|S2.08 SH25||
+1|lam-dep|Top 79 Hair Studio Ocean Park1|20.99265,105.95446|Hiệu làm tóc|79 Hải Âu 1||
+1|lam-dep|Công Barber House|20.99041,105.94312|Tiệm cắt tóc|S2.17, 01S15A||
+1|lam-dep|Tiệm tóc Phương Hàn|20.99116,105.94069|Hiệu làm tóc|Toà S2.02||

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="theme-color" content="#2b7a4b">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/am-thuc/am-thuc.css?v=30">
+<link rel="stylesheet" href="/tien-ich/tien-ich.css?v=1">
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<title>Tiện ích Ecopark & Vinhomes Ocean Park 1, 2, 3 – Ngô Hiếu</title>
+<meta name="description" content="Danh bạ tiện ích quanh Ecopark, Vinhomes Ocean Park 1, 2, 3: ẩm thực, giặt là, rửa xe, siêu thị, hoa, showroom, nhà thuốc, spa, gym, ngân hàng, thú cưng, sửa chữa, vật liệu xây dựng.">
+<link rel="canonical" href="https://ngohieu.com/tien-ich/">
+<meta property="og:title" content="Tiện ích khu đô thị – Ngô Hiếu">
+<meta property="og:url" content="https://ngohieu.com/tien-ich/">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="hd"><div class="wrap">
+ <a class="lg" href="/" aria-label="Trang chủ ngohieu.com">N</a>
+ <div><h1>Tiện ích khu đô thị</h1><small>Có “hiếu” với nhà – cần gì có nấy</small></div>
+ <nav><a class="hide-s" href="/">Trang chủ</a><a class="hide-s" href="/am-thuc/">Ẩm thực</a><a class="hide-s" href="/du-an/">Dự án</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+ <h2>Cần gì quanh nhà?</h2>
+ <p>Chọn tiện ích rồi chọn khu: Ecopark, Vinhomes Ocean Park 1, 2, 3. Có giờ mở cửa, số điện thoại, chỉ đường và gửi link cho người thân.</p>
+</div></section>
+<main class="wrap" style="padding-bottom:110px">
+ <div class="ti-khu" id="khuSel"></div>
+ <div class="ti-grid" id="grid"></div>
+ <div class="cta" style="margin-top:18px"><div><h2>Bạn có cửa hàng, dịch vụ trong khu?</h2><p>Gửi tên, địa chỉ, giờ mở cửa qua Zalo để được đăng miễn phí.</p></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn red" href="https://zalo.me/0914669669" target="_blank" rel="noopener">💬 Zalo 0914.669.669</a></div></div>
+</main>
+<nav class="bn" aria-label="Điều hướng">
+ <a href="/"><span>🏠</span>Trang chủ</a>
+ <a href="/tien-ich/" class="on"><span>🧭</span>Tiện ích</a>
+ <a href="/am-thuc/"><span>🍜</span>Ẩm thực</a>
+ <a href="https://zalo.me/0914669669" target="_blank" rel="noopener"><span>📞</span>Zalo</a>
+</nav>
+<script src="/tien-ich/data.js?v=1"></script>
+<script>
+(function(){
+ var khu='ecopark'; try{var s=localStorage.getItem('ti_khu'); if(s&&TI_KHU[s]) khu=s;}catch(e){}
+ function ve(){
+  document.getElementById('khuSel').innerHTML=Object.keys(TI_KHU).map(function(k){return '<button type="button" data-k="'+k+'" class="'+(k===khu?'on':'')+'">'+TI_KHU[k].ten+'</button>'}).join('');
+  var ds=(TI[khu]||[]).filter(function(x){return !x.dong}),dem={};ds.forEach(function(x){dem[x.c]=(dem[x.c]||0)+1});
+  var h='<a class="ti-o am" href="/am-thuc/'+khu+'/"><span class="ic">🍜</span><b>Ẩm thực</b><small>'+(TI_SO_QUAN[khu]||'')+' quán ăn, cà phê</small></a>';
+  Object.keys(TI_LOAI).forEach(function(c){var L=TI_LOAI[c];h+='<a class="ti-o'+(dem[c]?'':' rong')+'" href="/tien-ich/'+khu+'/?loai='+c+'" style="background:'+L.mau+';color:'+L.chu+'"><span class="ic">'+L.ic+'</span><b>'+L.vi+'</b><small>'+(dem[c]?dem[c]+' địa điểm':'Đang cập nhật')+'</small></a>'});
+  document.getElementById('grid').innerHTML=h;
+ }
+ document.getElementById('khuSel').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;khu=b.dataset.k;try{localStorage.setItem('ti_khu',khu)}catch(er){}ve();});
+ ve();
+})();
+</script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+</body>
+</html>

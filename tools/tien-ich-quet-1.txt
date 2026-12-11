@@ -1,0 +1,201 @@
+0|giat|Giặt Là Sạch Cộng Ecopark|20.96387,105.92257|Hiệu giặt là|Tòa S3, Sky Oasis, S3-02-S16|0968219695|
+0|giat|Giặt Sấy Tự Động Fast And Clean Ecopark|20.95408,105.93192|Dịch vụ giặt ủi|Căn L1.01S23 toà L1 Landmark, Khu đô thị Ecopark, Xã Phụng Công|0976959172|24
+0|giat|Giặt là Dr Clean Ecopark|20.95513,105.93086|Tiệm giặt khô|Landmark 2, Swanlake|0373017777|
+0|giat|Giặt Là An Tâm|20.96531,105.92344|Cửa hàng giặt là|Căn SP01S27 tòa sp sky oasis ecopark|0398598968|24
+0|giat|Giặt là sạch cộng Thiên Phương|20.94869,105.93519|Cửa hàng giặt là||0912810263|24
+2|giat|TIỆM GIẶT LÀ ECO|20.95112,105.97309|Cửa hàng giặt là|6 06 Sao Biển|0392500026|24
+0|giat|Green Tech Laundry|20.97397,105.92561|Dịch vụ giặt ủi|Chung cư Ecopark - Tháp B1, Rừng Cọ|0979742530|
+0|giat|Giặt Là Thiên Nga Ecopark|20.96115,105.91974|Hiệu giặt là|Sol Forest, Ecopark, SO1 01 S20|0947651333|
+0|giat|5S claundry ( Tiệm Giặt Là 5S)|20.94869,105.92967|Cửa hàng giặt là|||
+2|giat|Giặt Là Sạch Cộng Ocean Park 2|20.94641,105.97477|Cửa hàng giặt là|Số SB8-131 Phân khu Sao Biển|0968810428|
+2|giat|GIẶT LÀ SUNSHINE Grand World - KTown|20.95066,105.97724|Hiệu giặt là|PD7.KT-07|0988500566|
+1|giat|Giặt là Sạch Cộng|20.99455,105.94090|Cửa hàng giặt là|Toà S105, 01S109 VHOP|0923666686|
+0|giat|Dịch vụ giặt là và Vệ sinh công nghiệp Greennatural|20.95069,105.94306|Văn phòng công ty|Ecopark, 155A Thảo Nguyên|0345158822|
+0|xe|Hiếu Gà Auto - Sàn ô tô Ecopark|20.95081,105.93955|Phòng trưng bày|20 Thủy Nguyên 04|0986776333|24
+0|xe|Chăm sóc xe Nam Ninh Autospa|20.94855,105.93891|Bãi rửa xe ô tô|Marina 08||
+0|xe|Rửa xe Nhật Bản Wincar Ecopark|20.95708,105.92083|Bãi rửa xe ô tô|Căn 12 Vịnh Đảo|0979933285|
+0|xe|Ecopark Auto Car|20.95028,105.94070|Xưởng sửa chữa ô tô|Sân bóng Edison|0924297297|24
+0|xe|Rửa Xe 40k|20.97528,105.91966|Bãi rửa xe ô tô|, Đê|0902340988|
+0|xe|Sửa xe Ecopark|20.97118,105.92071|Xưởng sửa chữa ô tô|||
+0|xe|Sửa xe máy ecopark|20.95731,105.92057|Cửa hàng sửa chữa xe máy|||
+0|xe|Trung Đức Auto|20.94865,105.93770|Bãi rửa xe ô tô|21 Marina|0396281289|
+0|xe|H2 AUTO SPA|20.95723,105.92033|Bãi rửa xe ô tô|SH-PT, Biệt thự đảo Ecopark, 03 Nhà Phố Vịnh||
+0|sieu-thi|K - Mart Ecopark|20.95288,105.93801|Siêu thị|, ĐT379||
+0|sieu-thi|Aeon MaxValu Ecopark - Sky 2|20.95350,105.93896|||02212208668|
+0|sieu-thi|OHMEE R2 SWANLAKE ONSEN ECOPARK|20.95280,105.93326|Cửa hàng tiện lợi|Tòa R2 Swanlake Onsen Ecopark|0855240768|24
+0|sieu-thi|OHMEE A22 Phố Trúc Ecopark, Hưng Yên|20.97387,105.92349|Cửa hàng tiện lợi|A22 dãy A, Phố Trúc||24
+0|sieu-thi|AEON MaxValu Westbay|20.95055,105.93394|Siêu thị|, Tòa A, tầng 1 Westbay|02212228338|
+0|sieu-thi|Onsen Mart|20.95204,105.93358|Siêu thị|căn S08, toà, R1 Onsen|0964264173|
+0|sieu-thi|Siêu thị đèn led Ecopark|20.95106,105.94227|Cửa hàng thiết bị chiếu sáng|107 Thảo Nguyên|0903665115|
+0|sieu-thi|K-Market|20.97361,105.92625|Siêu thị|C2 Rừng Cọ||
+0|sieu-thi|Siêu thị mini Ecomart - Solforest 1|20.95691,105.92138||||
+0|sieu-thi|AEON MaxValu Ecopark Sky Oasis|20.96326,105.92159|Siêu thị|Sky Oasis|02212200068|
+0|sieu-thi|AEON MaxValu Ecopark Rừng Cọ|20.97245,105.92850|Siêu thị|Tầng 1 Tháp E2 Chung cư Rừng Cọ Ecopark, Long Biên - Xuân Quan|0336705586|
+0|sieu-thi|AEON MaxValu Sol Forest|20.96105,105.92037|Siêu thị|||
+0|sieu-thi|Minh Anh Book & Mart Ecopark|20.96433,105.92309|Siêu thị|Sky Oasis||
+0|sieu-thi|Xuân Bắc Thực Phẩm Sạch|20.95554,105.92372|Siêu thị|S02-SF3 -Sky Forest - Ecopark||
+0|sieu-thi|Siêu thị mẹ và bé Eco Baby mart|20.94779,105.93635|Cửa hàng trẻ em|148 Thủy Nguyên 01|0342229898|
+2|sieu-thi|AEON Văn Giang|20.95172,105.97442|Siêu thị|Tầng 1 và 2, TTTM Vincom Mega Mall Ocean City|02862887711|
+0|sieu-thi|AEON MaxValu Ecopark Haven Park|20.95878,105.92020|Siêu thị|||
+0|sieu-thi|Siêu thị QCMart|20.94794,105.93495|Siêu thị|130 Thủy Nguyên 01|0376603090|
+0|sieu-thi|Siêu thị Winmart+ S16 Sky Oasis|20.96274,105.92046|Cửa hàng||0968383537|
+0|sieu-thi|LECOMART HAVEN H2|20.95916,105.92055|Siêu thị||0336047986|
+0|sieu-thi|Tiện Ích Xanh - Sky I - Aquabay|20.95416,105.94024|Siêu thị|ĐT379|0386322751|
+0|sieu-thi|Út Minh Mart|20.95204,105.94190|Siêu thị|Số 14 phố Thảo Nguyên|0342268377|
+0|sieu-thi|SIÊU THỊ ĐỆM|20.95615,105.92278|Cửa hàng chăn đệm|SF3 01S11 Sky Forest|0988071996|24
+0|sieu-thi|Siêu thị|20.96164,105.92040|Siêu thị|Số 06 Solforest||
+0|sieu-thi|Won.D mart -supermarket|20.95217,105.94258|Siêu thị|068 Rd.Thảo Nguyên 04|0969779102|
+0|sieu-thi|Oasis Mart chuyên hàng nhập khẩu|20.96310,105.92211|Siêu thị|5A sky oasis 2|0962151973|
+0|sieu-thi|Cửa hàng WinMart+|20.95444,105.94034|||02471066866|
+0|sieu-thi|Trâm Anh Japanshop CS 3|20.95073,105.93484|Siêu thị|105 A Marina Town|0913559917|
+0|sieu-thi|Tiện Ích Xanh|20.95833,105.91986|Siêu thị||0986060895|
+0|sieu-thi|Cửa hàng WinMart+|20.96808,105.92295|Siêu thị|tầng 2A Khu thấp, Park River Ecopark, PRV - 209|02471066866|
+0|sieu-thi|Cửa hàng WinMart+|20.94789,105.93413|Siêu thị|Tầng 1, Khối D Khu Lake View|02471066866|
+0|sieu-thi|AEON MaxValu Landmark|20.95501,105.93175|Siêu thị|Landmark|0344607186|
+0|sieu-thi|Sim Thăng Long CN Hưng Yên|20.94779,105.93663|Siêu thị|71 Thủy Nguyên 01|0869208899|
+0|sieu-thi|Tiệm Nhà Tree|20.95150,105.94278|Cửa hàng tạp phẩm|56 Thảo Nguyên 04|0989615668|24
+0|sieu-thi|Trạm Ăn Vặt Ecopark|20.95878,105.92033|Cửa hàng tạp phẩm|H1s5 Haven Park||
+0|sieu-thi|Cửa hàng Tiện lợi|20.94900,105.93464|Cửa hàng tạp phẩm|185 Marina||
+0|sieu-thi|Tạp hóa Mậu hạnh|20.95377,105.94239||||
+0|sieu-thi|ANHECTOR|20.96897,105.92005|Cửa hàng tạp phẩm|c1116 westbay C|0867987273|
+0|sieu-thi|NÔNG TRANG THƯ THOẠI|20.97021,105.93364|Cửa hàng tạp phẩm|206 Park River Ecopark||
+0|sieu-thi|Dstation|20.94767,105.93687|Cửa hàng thực phẩm hữu cơ|THU155A, Thủy Nguyên 01|0914379096|
+0|sieu-thi|Vkook Mart Lake 2|20.95233,105.93855|Siêu thị||0961126026|
+0|sieu-thi|Phúc Long An (Đông Trùng Thiên Nhiên-Đồ Bổ Luxury)|20.95432,105.94071|Cửa hàng tạp phẩm|Toà Park 1,Ecopark|0986555565|
+0|sieu-thi|Tomato Food|20.94835,105.93522|Cửa hàng tạp phẩm||0962736116|24
+0|sieu-thi|Cửa hàng WinMart+|20.94965,105.93379|||02471066866|
+0|sieu-thi|Cửa hàng WinMart+|20.94869,105.93516|||02471066866|
+0|sieu-thi|NHÀ TỒ - MÓN NGON GIA TRUYỀN|20.96338,105.92252|Cửa hàng tạp phẩm|Căn vịnh đảo 05. Sky Oasis 2|0982803503|
+0|sieu-thi|Cửa hàng WinMart+|20.97420,105.92400|Siêu thị|Căn RA1, Tầng 01 Tòa A1, Rừng Cọ|02471066866|
+0|sieu-thi|NHÀ TỒ - MÓN NGON GIA TRUYỀN|20.94833,105.93498|Cửa hàng tạp phẩm|08 Thủy Nguyên 01||
+0|sieu-thi|Cửa hàng WinMart+|20.95913,105.92046|Siêu thị|Haven Park Residences, Căn H201S26 và H202S26 Tòa H2|02471066866|
+0|sieu-thi|Cửa hàng WinMart+|20.96125,105.91979|Siêu thị|Tòa SO02 Sol Forest, SO201S29 - SO202S29|02471066866|
+0|sieu-thi|Của Hàng Tiện Lợi Giá Tốt|20.97274,105.92316||||
+0|sieu-thi|OHMEE(L1) SwanLake Ecopark|20.95479,105.93181|Cửa hàng tiện lợi|||24
+0|sieu-thi|Circle K|20.96242,105.92076|Cửa hàng tiện lợi|23 Sky Oasis, Ecopark||24
+0|sieu-thi|Ohmee L1 Landmark Onsen Ecopark, Hưng Yên|20.95522,105.93107|Cửa hàng tiện lợi|Tòa L1 The Landmark Ecopark||24
+0|sieu-thi|Circle K|20.97428,105.92274|Cửa hàng tiện lợi|A9 Phố Trúc|019003110|24
+0|sieu-thi|Circle K|20.94979,105.93442|Cửa hàng tiện lợi|95A Marina||24
+0|sieu-thi|Ohmee Sky Oasis Ecopark|20.96302,105.92210|Cửa hàng tiện lợi|Khu Vịnh Sky Oasis, KĐT Ecopark|0855224068|24
+0|sieu-thi|VKook Mart Landmark 1|20.95502,105.93154|Cửa hàng tiện lợi|L101S08, Landmark 1|0961126026|
+0|sieu-thi|Quân Nhàn Mart|20.96376,105.92244|Cửa hàng tiện lợi|||
+0|sieu-thi|BABY MARK - Ecopark|20.94852,105.93632|Cửa hàng tiện lợi|165 Marina||
+0|sieu-thi|Sense Feel It|20.94778,105.93796|Cửa hàng tiện lợi|176 Thủy Nguyên 01||
+0|sieu-thi|Skymart Sky 3|20.95275,105.93928|Cửa hàng tiện lợi|Chung Cư Aqua Bay Ecopark, ĐT379||
+0|sieu-thi|VKook Mart Sky Oasis|20.96390,105.92264|Cửa hàng tiện lợi|Sky Oasis, S301S16|0961126026|
+0|hoa|Hoa Tươi Ecopark|20.95750,105.92705|Cửa hàng hoa|Park River Ecopark|0359946363|
+0|hoa|Hoa Tươi Ecopark|20.96307,105.92093|Cửa hàng hoa|Sky Oasis, Chung Cư S2|0827227333|24
+0|hoa|Hoa tươi Lahuong Floral Ecopark|20.97212,105.92918||||
+0|hoa|Softé Florals - Tiệm hoa thả bình|20.96305,105.92147|Cửa hàng hoa|S2 Sky oasis|0868976359|24
+0|hoa|Hoarosa - Shop Hoa Tươi Ecopark Văn Giang|20.97317,105.92355|Cửa hàng hoa|Khu Phố Trúc|0927225566|
+0|hoa|Quà Tặng Công Đoàn|20.97026,105.92327|Cửa hàng quà tặng|28PRV|0933846268|
+0|hoa|Aroma & More|20.94866,105.93860|Cửa hàng quà tặng|59 Thủy Nguyên 01||
+0|hoa|Zó Papermaking studio Ecopark|20.95343,105.94308|Cửa hàng quà tặng|49 Thảo Nguyên|0366602928|
+0|hoa|Xưởng đan móc Hải Trang|20.95151,105.94276|Cửa hàng quà tặng|162 Thảo Nguyên 04||
+0|hoa|365HappyFlower - Tiệm Hoa Tươi Văn Giang Hưng Yên|20.95944,105.92886|Cửa hàng hoa||0328546177|
+0|hoa|Mykingdom|20.94902,105.93570|Cửa hàng quà tặng|160 Marina|02217300566|
+0|hoa|Showroom Đá quý Phong thuỷ Lạc Việt|20.94875,105.93529|Cửa hàng quà tặng|175A KBT Marina|0961301116|
+0|hoa|Tomato Handmade Store|20.95359,105.94267|Cửa hàng quà tặng|177 Thảo Nguyên||
+0|ngan-hang|ATM Techcombank (ATM & CDM)|20.95270,105.93773|ATM|L1-03, tầng 1, tháp A2|01800588822|24
+0|ngan-hang|Vietcombank ecopark|20.95034,105.94198|ATM|136A 137A||
+0|ngan-hang|ATM Vietcombank|20.97370,105.92407|ATM|||24
+0|ngan-hang|Bidv Atm|20.97242,105.92834|ATM|Tháp E2 Chung cư Rừng Cọ Ecopark||
+0|ngan-hang|TPBank LiveBank Thủy Nguyên Ecopark|20.94911,105.93453|ATM|MRA186 Thủy Nguyên, KĐT Ecopark|019006036|
+0|ngan-hang|Vietcombank PGD Ecopark|20.96354,105.92322|Ngân hàng|Phố Vịnh, KĐT Ecopark|02213915555|
+0|ngan-hang|Vicpac|20.97317,105.92355|ATM|Phố Trúc|0985056700|
+0|ngan-hang|Vietcombank - Sky Oasis|20.96366,105.92317|Ngân hàng|Số 16 Sky Oasis 1, phố Vịnh Đảo||
+0|thu-cung|Phòng khám Thú Cưng Gaia Petcare- Ecopark|20.96455,105.92344|Bác sĩ thú y|Sky Oasis, Ecopark|0912071465|
+0|thu-cung|Phòng khám thú y Ecopet|20.97099,105.93463|Bệnh viện thú y|25 Thuỷ Tiên 2|0385153366|
+0|thu-cung|Phòng Khám Thú Y Gaia Pet-Ecopark|20.94735,105.93517|Bệnh viện thú y|TT101. S12, Thủy Tiên 1|0837263726|
+0|thu-cung|Nekko Pet Shop|20.96119,105.91984|Cửa hàng vật nuôi|SO2, Solforest|0867681801|24
+3|thu-cung|Hít Mèo Maina Pets ( spa grooming thú cưng)|20.96150,105.97811|Dịch vụ trông thú cưng|194 Phố Biển 2|0825313838|
+0|thu-cung|Phòng Khám Thú Y Ecovet - BSTY Bùi Anh Tuấn|20.97346,105.92215|Bác sĩ thú y|70 Phố Trúc||
+0|thu-cung|MeoMeo Pet - Cs5 - Pet Shop & Spa S1 Sky Oasis|20.96300,105.92105|Cửa hàng vật nuôi|Sky Oasis, S1SH09 Tòa S1|0362797247|
+0|thu-cung|Mini Coopet Spa|20.95967,105.92128|Dịch vụ trông thú cưng|Haven Park, Quảng trường Vịnh Đảo|0816846555|
+0|thu-cung|Ecopet|20.94771,105.93845|Cửa hàng thú cưng|Toà Thuỷ Tiên 2||
+0|thu-cung|Trung Tâm dịch Vụ Thú Cưng PKC Pet Center|20.96280,105.92102|Bệnh viện thú y|Căn S1SH15A, sảnh 3, Toà S1, Sky Oasis|0382800822|24
+0|thu-cung|Pet Box - S1 Sky Oasis|20.96305,105.92101|Dịch vụ trông thú cưng|Sảnh 5 Sky Oasis, Tòa S1|0362797247|
+0|thu-cung|The Curtis Pet|20.94742,105.93656|Dịch vụ chăm sóc thú nuôi|Thủy Nguyên 01/193 Westbay|0522797797|
+2|thu-cung|Phòng khám thú y Ocean park 2 Cọ xanh 14-65|20.94426,105.96876|Bệnh viện thú y|Cọ Xanh 14||
+2|thu-cung|Phòng khám thú y Ocean Vet|20.94081,105.98471|Phòng khám thú y|07 Chà Là 11|0374402230|
+0|thu-cung|Công Ty Tnhh Thủ Y Đông Phương Chi Nhánh Hưng Yên|20.94759,105.93746|Hiệu thuốc thú y|165 Thủy Nguyên 01||
+0|sua-chua|Trung Tâm ĐIỆN TỬ- ĐIỆN LẠNH HẠNH PHÚC|20.95097,105.93972|Điện tử điện lạnh|Số 12 Grand Marina, Thủy Nguyên|0398540238|
+0|sua-chua|Hà Nội Cooler - Sửa chữa Điện Lạnh|20.97352,105.92488|Dịch vụ sửa chữa điều hòa|Rừng Cọ|0353373812|24
+0|sua-chua|Điện tử điện lạnh Hoàng nhi|20.97352,105.92488|Cửa hàng sửa chữa đồ điện|Rừng Cọ||
+1|giat|Giặt là Vinhomes Ocean Park - Blue Elephant Laundry|20.99748,105.95611|Dịch vụ giặt ủi|127 Sao Biển 23|0378226223|24
+1|giat|Giặt Sấy Cao Cấp Vinhome Ocean Park 1|20.98982,105.94922|Dịch vụ giặt ủi|San Hô 2A|0914565690|
+1|giat|Giặt Là Oceanpark|21.00125,105.94278|Dịch vụ giặt ủi|Toà R1.02|0886767786|
+1|giat|Giặt Là PewPew|20.99542,105.94002|Hiệu giặt là|S106|0784666262|
+1|giat|Giặt Là S2.08 - SPEED QUEEN|20.99328,105.94145|Dịch vụ giặt ủi|S2.08 Vincom Oceanpark 1|0868795013|
+1|giat|Giặt Là Hải Vân|20.99282,105.94097|Dịch vụ giặt ủi|S206, 01S09|0783195555|
+1|giat|VINHOMES LAUNDRY|20.99435,105.94335|Hiệu giặt là|Tòa S1.08||
+1|giat|Giặt Là Cao Cấp 247|20.98973,105.94916|Cửa hàng giặt là|0236 San Hô 2A|0965934874|
+1|giat|A Wonderful Life - Giặt là SAPY|21.00340,105.94575|Dịch vụ giặt ủi|01S25- Pavillion 3||
+1|giat|Giặt là cao cấp Nhật Minh|21.00129,105.94165|Dịch vụ giặt ủi|09 Hải Đăng 2|0979540182|
+1|giat|Ocean Park Laundry|20.99588,105.94380|Hiệu giặt là|Hải Đăng 2||
+1|giat|Tiệm giặt là Iris Laundry - S2.09 - Vinhomes Ocean Park|20.99257,105.94221|Cửa hàng giặt là|Tầng 1, shop 10, Toà nhà S2.09, Vinhomes Ocean Park|0966694860|
+1|giat|Giặt Sofa-Đệm-Rèm @ Trung Hiếu Clean|20.99915,105.94629|Dịch vụ giặt ủi|Ngọc Trai 17||
+1|giat|Giặt Là Cao Cấp 247|20.99321,105.94384|Cửa hàng giặt là|Toà M2 Masteri|0965934874|
+1|giat|SISI LAUNDRY|20.99306,105.94252|Hiệu giặt là|Toà S209 Ocean Park||
+1|xe|Quang khải auto spa - Vinhoms Ocean park 1 Trung tâm chăm sóc xe & độ xe|20.99634,105.95508|Bãi rửa xe ô tô|Sao Biển 9A|0886396686|
+1|xe|Trung tâm chăm sóc xe độ xe|20.98999,105.95709|Bãi rửa xe ô tô|Hải Âu 11||
+1|xe|ĐĂNG ANH AUTO Trung Tâm Chăm Sóc xe Hơi Cao Cấp|20.98974,105.95860|Bãi rửa xe ô tô|HA11 SP, 11-46 đường Hải Âu 11||
+1|xe|Trung tâm chăm sóc xe nâng cấp phụ kiện|20.98981,105.95782|Bãi rửa xe ô tô|Hải Âu 11||
+1|xe|Trung Tâm chăm sóc xe Ocean car Vinhomes ocean park|20.99054,105.95803|||0964258666|
+1|xe|Việt Hải trung tâm chăm sóc xe hơi|21.00057,105.93969|||0969886363|
+1|xe|YÊU XẾ - Trung tâm chăm sóc và độ xế yêu của bạn|20.99745,105.94091|Bãi rửa xe ô tô|Đối diện toà Beverly 02|0986675291|
+1|sieu-thi|Coco Mart 4|20.99235,105.94226|Siêu thị|S2.09|0972202715|24
+1|sieu-thi|Love Mini - S1.1201S5A Vinhomes Ocean Park|20.99489,105.94387|Siêu thị|Tòa S1|0946452823|24
+1|sieu-thi|Coco Mart 5|21.00300,105.94597|Siêu thị|P3||24
+1|sieu-thi|AEON MaxValu Ocean Park|20.99133,105.93987|Siêu thị||0328653998|
+1|sieu-thi|Siêu Thị UTIMart S218 Vinhomes Ocean Park|20.98960,105.94261|Siêu thị|Tòa S2.18|0566638989|24
+1|sieu-thi|Siêu Thị 1|20.99121,105.93960|Siêu thị|Tầng 1, Shop 11, S2.03, Vinhomes Ocean Park||
+1|sieu-thi|Ocean Mart|20.99198,105.93927|||0948130392|24
+1|sieu-thi|Love Mini - P301S29 Ocean Park 1|20.99264,105.94230|Siêu thị||0586603888|24
+1|showroom|Showroom Vinfast Thịnh Cường Oecanpark - Gia Lâm|20.99527,105.93735|Đại lý ô tô|17 Đại Dương 8|0368349999|24
+1|showroom|VinFast Vincom Ocean Park|20.99388,105.95939|Đại lý ô tô|Tầng 1, TTTM Vincom Ocean Park|0368897995|
+1|showroom|Xưởng Dịch Vụ Vinfast Ocean Park|20.99322,105.96068|Xưởng sửa chữa ô tô|L1-16, Tầng 1 TTTM Vincom|0325108368|
+1|y-te|Circa - Nhà Thuốc Long Tâm Ocean Park|20.99271,105.94314|Nhà thuốc||0981810282|24
+1|y-te|Nhà thuốc Pharmacity|20.99583,105.94425|Hiệu thuốc|01S05|018006821|
+1|y-te|Nhà thuốc Pharmacity|21.00267,105.94633|Cửa hàng bán thuốc|P301S05|018006821|
+1|y-te|NHÀ THUỐC ĐỨC LAN|21.00074,105.94310|Nhà thuốc||0965499766|24
+1|y-te|Nhà thuốc Pharmacity|20.99125,105.94067|Hiệu thuốc|1S11, Tòa S2.02|018006821|
+1|y-te|Nhà thuốc Đức Lan|20.99538,105.94424|Hiệu thuốc|S1.10 Vinhomes Ocean Park||
+1|y-te|Nhà thuốc Pharmacity|20.99438,105.94328|Cửa hàng bán thuốc|Tòa S1, 1S01|018006821|
+1|y-te|Quầy Thuốc 24h Pharmacy & Supplements|20.99106,105.94373|Hiệu thuốc|01S01 Toà S2.15|0968847837|
+1|y-te|Phòng Khám Quốc Tế Vinmec Ocean Park|20.99071,105.95607|Phòng khám||02439751800|
+1|y-te|Phòng khám Nhi Vinmec Ocean Park|20.99046,105.95559|Phòng khám|Ngã tư Hải Âu 4 – Hải Âu 12||
+1|y-te|Phòng Khám Gia Đình Việt cs2 - Ngọc Trai 06-162|20.99521,105.94778|Phòng khám|162 Ngọc Trai 6|0919986456|
+1|y-te|Phòng khám GĐV Vinhomes Ocean Park|20.99523,105.94841|Phòng khám|Ngọc Trai 6|0904775858|
+1|y-te|Phòng khám Human Life|20.99478,105.94721|Phòng khám chuyên khoa|NT06, 150|0961146434|
+1|y-te|Phòng Khám Tai Mũi Họng San Hô - Vinhomes Ocean Park|20.99241,105.94534|Phòng khám nhi khoa|90 San Hô 16|0397210258|
+1|y-te|Phòng khám DR. MERA - Bác sĩ Đức Mạnh|20.99952,105.94999|Phòng khám chuyên khoa|SP.09, 05 Biển Hồ 9A|0395471888|
+1|y-te|Phòng Khám Đa khoa Nguyên Minh Hoàng|20.99183,105.95620|Phòng khám||0986301338|
+1|ngan-hang|Techcombank Gia Lâm|20.99319,105.94399|Ngân hàng|Masteri Waterfront|02473033699|
+1|ngan-hang|Ngân hàng TMCP Á Châu (ACB) - PGD Gia Lâm|20.99193,105.94517|Ngân hàng|SH16-66, SH16-68 Vinhomes Ocean Park|02439393963|
+1|ngan-hang|SACOMBANK-PGD Ocean Park|21.00023,105.94285|Ngân hàng|Hải Đăng 09, SP.BH 64|02432393136|
+1|ngan-hang|VPBANK GIA LÂM|20.99489,105.94387|Ngân hàng|Tòa S1.09|01900545415|
+1|ngan-hang|Ngân hàng TMCP Bắc Á - PGD Ocean Park|21.00054,105.94257|Ngân hàng|HD09-SP.BH 48|02432616668|
+1|ngan-hang|MSB Vinhomes|21.00036,105.94275|Ngân hàng|||
+1|ngan-hang|Ngân hàng Quốc tế - VIB Gia Lâm|20.99357,105.94360|Ngân hàng|Tầng 1 Tòa Masteri Waterfront|02432058888|
+1|ngan-hang|Techcombank Ruby|21.00030,105.94288|Ngân hàng|HD09-SP.BH 50|02473084866|
+0|showroom|Phê Decor Ecopark|20.96121,105.93259|Cửa hàng nội thất|S06A Tòa L2 Landmark 2 Ecopark|0987387081|
+0|showroom|Nội thất Hanoigreen|20.96763,105.92260|Cửa hàng nội thất|239 Park River Ecopark|0975863963|
+0|showroom|Chổi Xể - Nội thất giá rẻ Xuất Âu ECOPARK|20.94803,105.93859|Nhà cung cấp phụ kiện nội thất|Căn 79+79A Khu Thủy Nguyên|01900055585|
+0|showroom|Nội thất Nhà Xinh Ecopark|20.97252,105.92811|Cửa hàng nội thất|Rừng Cọ|02462620739|
+0|showroom|Nội Thất Luxhome - Văn Giang|20.96303,105.92198|Cửa hàng nội thất||0917286768|
+0|showroom|Nội thất Lumi Design CN Ecopark|20.95601,105.92315|Thiết kế nội thất|||
+0|showroom|Eobihome_ Nội Thất Nhà Đẹp 253 Park River Ecopark|20.96873,105.92233|Cửa hàng nội thất|253 Park River Ecopark|0969058199|
+0|showroom|Nội thất Gia Khánh (Ecopark)|20.95399,105.93269|Cửa hàng nội thất|SwanLake|0934608333|
+0|showroom|Nội thất Space|20.96075,105.92082|Cửa hàng nội thất văn phòng|Số 19 nhà mặt phố, Sol Forest||
+0|showroom|Nội thất Kiến Sang|20.95586,105.92379|Cửa hàng nội thất|SF2-01S06, Shophouse toà SF2 - Sky Forest|0904093382|
+0|showroom|Đệm Chăn Ga - Lê Nga Decor (Cơ Sở Ecopark)|20.95969,105.92055|Cửa hàng nội thất|||
+0|showroom|DEFA Ecopark Signature Showroom|20.95306,105.93327|Nhà thiết kế nội thất|R2, Onsen|0942491616|
+0|showroom|Công ty thiết kế và thi công nội thất trọn gói - NamVietdesign|20.96206,105.93180|Nhà thiết kế nội thất|11 Vịnh Đảo||
+0|showroom|Togotoso|20.96903,105.92234|Cửa hàng nội thất|Số 260 Park River Ecopark|0973483434|
+0|showroom|Công ty nội thất Newhomes Hà Nội - CN Ecopark|20.95419,105.93256|Cửa hàng nội thất|Toà R3 Onsen Ecopark||
+0|showroom|HB Space - Showroom Ecopark|20.95586,105.92296|Nhà thiết kế nội thất|Sky Forest|0904380387|
+0|showroom|Nội Thất An Cường|20.97445,105.91984|Cửa hàng nội thất|||
+0|showroom|Nội thất V9|20.96338,105.92290|Cửa hàng nội thất|Số 19 Phố Vịnh Đảo - Sky Oasis, Ecopark|0963772663|
+0|showroom|Poggenpohl Studio Hanoi|20.97310,105.92745|Cửa hàng nội thất nhà bếp|D2 Rừng Cọ|02466603011|
+0|showroom|Nội thất YourHome - VP|20.95285,105.94277|Cửa hàng đồ gia dụng||0984311098|
