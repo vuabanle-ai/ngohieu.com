@@ -85,7 +85,10 @@ button.gui:disabled{opacity:.6}
 <script type="module">
 import { FIREBASE } from '/firebase-config.js?v=2';
 const $ = id => document.getElementById(id), f = $('f');
-Object.entries(window.AT_LOAI || {}).forEach(([k, v]) => { if (k !== 'khu') $('loai').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + v.ic + ' ' + v.vi + '</option>'); });
+(() => { const L = window.AT_LOAI || {}, da = new Set(), op = k => { da.add(k); return '<option value="' + k + '">' + L[k].ic + ' ' + L[k].vi + '</option>'; };
+  let h = ''; (window.AT_HANG_LOC || []).forEach(g => { const ds = g.ds.filter(k => L[k] && !da.has(k)); if (ds.length) h += '<optgroup label="' + g.vi + '">' + ds.map(op).join('') + '</optgroup>'; });
+  const con = Object.keys(L).filter(k => k !== 'khu' && !da.has(k)); if (con.length) h += '<optgroup label="Khác">' + con.map(op).join('') + '</optgroup>';
+  $('loai').insertAdjacentHTML('beforeend', h); })();
 const khu = new URLSearchParams(location.search).get('khu'); if (khu) f.khu.value = khu;
 let ANH = [];
 // Nén ảnh: ảnh bìa 1200px (~150 KB), ảnh quán 900px (~110 KB), ảnh menu 1400px (~220 KB); tổng dưới giới hạn 1 MB/phiếu để đọc rõ giá
