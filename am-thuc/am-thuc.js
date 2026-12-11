@@ -130,13 +130,16 @@
       '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
       '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu qua Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a> để được đăng miễn phí.' : 'Full menu coming soon.') + '</p>' +
+      '<h3>📷 ' + (lang === 'vi' ? 'Hình ảnh' : 'Photos') + '</h3>' +
+      '<div class="ct-gal">' + ds.map((_, i) => '<img loading="lazy" alt="" data-anh="' + anhLon(x, i) + '" src="' + anhLon(x, i).replace('w=900&h=520', 'w=400&h=300') + '">').join('') + '</div>' +
+      '<p class="ct-note">' + (lang === 'vi' ? 'Ảnh minh họa món ' + l.vi.toLowerCase() + ' (Unsplash). ' : 'Illustrative photos. ') + '<a href="' + linkMap(x) + '" target="_blank" rel="noopener">' + (lang === 'vi' ? 'Xem ảnh thật của quán trên Google Maps →' : 'Real photos on Google Maps →') + '</a></p>' +
       '<h3>🧭 ' + (lang === 'vi' ? 'Bản đồ & chỉ đường' : 'Map & directions') + '</h3>' +
       '<div class="ct-map"><iframe title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + embed(x) + '"></iframe><a class="dir-ov" href="' + linkDir(x) + '" target="_blank" rel="noopener"><span>🧭 ' + T('bamdi') + '</span></a></div>' +
       (x.w && /facebook\.com/.test(x.w) ? '<h3>📷 ' + (lang === 'vi' ? 'Ảnh và bài đăng từ fanpage quán' : 'From the venue page') + '</h3><div class="ct-fb"><iframe title="Fanpage" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true" width="500" height="600" style="border:0;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media"></iframe></div>' :
         '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + (lang === 'vi' ? 'Xem ảnh thật và đánh giá của quán trên Google Maps' : 'See real photos & reviews on Google Maps') + ' →</a>') +
       '</div>';
     const d = $('#dCt'); d.innerHTML = h; d.showModal(); d.scrollTop = 0;
-    d.querySelectorAll('[data-anh]').forEach(im => im.onclick = () => { $('#ctAnh').src = im.dataset.anh; });
+    d.querySelectorAll('[data-anh]').forEach(im => im.onclick = () => { $('#ctAnh').src = im.dataset.anh; d.scrollTop = 0; });
     try { history.replaceState(null, '', '#' + x.id); } catch (e) {}
   }
   function chonQuan(id) {
