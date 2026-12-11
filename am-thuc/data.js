@@ -387,7 +387,7 @@ window.AT_QUAN = {
     { id:"o2-quan-ngon",n:"Quán Ngon",c:"com",a:"Chà Là 15-48, Vinhomes Ocean Park 2",h:null,m:"Cơm, món ăn hằng ngày",p:"Bình dân",t:"088 66 00 806",x:"Quán rộng, thoáng" },
     { id:"o2-cha-la-quan",ll:[20.938582,105.983567],n:"Chà Là Quán",c:"an-vat",a:"Đại lộ Ngọc Trai 11, Vinhomes Ocean Park 2",h:[[7.5,21.5]],m:"Món ăn nhanh, ăn vặt giá mềm",p:"10.000 – 40.000đ/phần",t:"0869 959 179" },
     { id:"o2-trung-nguyen",ll:[20.953595,105.979534],n:"Trung Nguyên E-Coffee",c:"ca-phe",a:"SH7-57 phân khu Ngọc Trai, Vinhomes Ocean Park 2",h:null,m:"Cà phê Trung Nguyên",p:"Bình dân" },
-    { id:"o2-damis",n:"Damis Cafe",c:"ca-phe",a:"Căn 234 Sao Biển 6, Vinhomes Ocean Park 2",h:null,m:"Cà phê, đồ uống; phong cách phương Tây",p:"Trung bình" },,,,,,
+    { id:"o2-damis",n:"Damis Cafe",c:"ca-phe",a:"Căn 234 Sao Biển 6, Vinhomes Ocean Park 2",h:null,m:"Cà phê, đồ uống; phong cách phương Tây",p:"Trung bình" },
     { id:'o2-yuki', n:'Yuki Food & Drink', c:'com', a:'Lagoon Food Paradise, biển hồ tạo sóng, Vinhomes Ocean Park 2', h:null, m:'Cơm gọi món, set trưa, đồ uống', p:'Bình dân' },
     { id:'o2-lagoon', n:'Lagoon Food Paradise', c:'khu', a:'Biển hồ tạo sóng, Vinhomes Ocean Park 2', h:[[9,22]], m:'Cụm quán ăn, đồ uống cạnh biển hồ', p:'Đủ mức' },
     { id:'o2-thuy-ta', n:'Nhà hàng Thủy Tạ', c:'nha-hang', a:'Cạnh Royal Wave Park, Vinhomes Ocean Park 2', h:null, m:'Món Á – Âu, view biển tạo sóng', p:'Trung bình – cao' },
