@@ -58,7 +58,12 @@ window.AT_LOAI = {
   'khu': { vi: 'Phố ẩm thực', en: 'Food streets', ic: '📍', mau: '#f1ecff', chu: '#5a3db5', gio: [[8,22]], re: 'phố ẩm thực|food court' }
 };
 
-window.AT_NHOM_CHINH = ['com','pho','bun','mien','lau','hu-tieu','banh-canh','mi','kho','xoi','banh-mi','chao','nuong','sup','banh','goi','cha','an-vat','nhau','trang-mieng','ga','oc','hai-san','pizza','ca-phe','tra-sua'];
+window.AT_HANG_LOC = [
+  { vi: 'Theo món', en: 'By dish', ds: ['com','pho','bun','mien','lau','hu-tieu','banh-canh','mi','kho','xoi','banh-mi','chao','sup','banh','goi','cha'] },
+  { vi: 'Theo loại hình', en: 'By style', ds: ['lau','nuong','goi','nhau','trang-mieng','an-vat','chay'] },
+  { vi: 'Món khác & đồ uống', en: 'More & drinks', ds: ['ga','oc','hai-san','pizza','ca-phe','tra-sua'], ship: 1 }
+];
+window.AT_DAT_NUOC = ['thai','nhat','han','trung','an'];
 
 window.AT_QUAN = {
   'ecopark': [

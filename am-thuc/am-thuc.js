@@ -240,15 +240,21 @@
   function veChip() {
     const dem = {}; DS.forEach(x => tags(x).forEach(k => dem[k] = (dem[k] || 0) + 1));
     const soShip = DS.filter(x => x.sh).length;
-    let s = '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>';
-    const CHINH = window.AT_NHOM_CHINH || [];
-    Object.keys(L).forEach(k => { if (dem[k] || CHINH.includes(k)) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + (dem[k] ? '' : ' rong') + '"' + (dem[k] ? '' : ' disabled title="' + (lang === 'vi' ? 'Đang cập nhật quán' : 'Coming soon') + '"') + '>' + L[k].ic + ' ' + L[k][lang] + '<em>' + (dem[k] || 0) + '</em></button>'; });
-    if (soShip) s += '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '<em>' + soShip + '</em></button>';
+    const nut1 = k => !L[k] ? '' : '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + (dem[k] ? '' : ' rong') + '"' + (dem[k] ? '' : ' disabled title="' + (lang === 'vi' ? 'Đang cập nhật quán' : 'Coming soon') + '"') + '>' + L[k].ic + ' ' + L[k][lang] + '<em>' + (dem[k] || 0) + '</em></button>';
+    let s = '';
+    (window.AT_HANG_LOC || [{ vi: '', en: '', ds: Object.keys(L) }]).forEach((h, i) => {
+      s += '<div class="hang"><span class="hang-t">' + (lang === 'vi' ? h.vi : h.en) + '</span><div class="hang-c">' +
+        (i === 0 ? '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>' : '') +
+        h.ds.map(nut1).join('') +
+        (h.ship && soShip ? '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '<em>' + soShip + '</em></button>' : '') +
+        '</div></div>';
+    });
     $('#loai').innerHTML = s;
     const demAm = {}; AM.forEach(a => demAm[a.id] = DS.filter(x => x.c !== 'khu' && diem(x, AM_KQ[a.id]) >= 0).length);
     const ra = $('#amthuc');
-    if (ra) ra.innerHTML = '<button data-am="" class="' + (st.am ? '' : 'on') + '">🌏 ' + (lang === 'vi' ? 'Mọi nền ẩm thực' : 'All cuisines') + '</button>' +
-      AM.filter(a => demAm[a.id]).map(a => '<button data-am="' + a.id + '" class="am' + (st.am === a.id ? ' on' : '') + '">' + a.co + ' <span class="am-t"><b>' + (lang === 'vi' ? a.vi : a.en) + '<em>' + demAm[a.id] + '</em></b><small>' + a.goc + (a.goc !== a.en ? ' · ' + a.en : '') + '</small></span></button>').join('');
+    const DN = window.AT_DAT_NUOC || AM.map(a => a.id);
+    if (ra) ra.innerHTML = '<div class="hang"><span class="hang-t">' + (lang === 'vi' ? 'Theo đất nước' : 'By country') + '</span><div class="hang-c"><button data-am="" class="' + (st.am ? '' : 'on') + '">🌏 ' + (lang === 'vi' ? 'Tất cả' : 'All') + '</button>' +
+      DN.map(id => AM.find(a => a.id === id)).filter(a => a && demAm[a.id]).map(a => '<button data-am="' + a.id + '" class="am' + (st.am === a.id ? ' on' : '') + '">' + a.co + ' <span class="am-t"><b>' + (lang === 'vi' ? a.vi : a.en) + '<em>' + demAm[a.id] + '</em></b><small>' + a.goc + (a.goc !== a.en ? ' · ' + a.en : '') + '</small></span></button>').join('') + '</div></div>';
     $('#buoi').innerHTML = BUOI.map(([k]) => '<button data-b="' + k + '" class="' + (st.b === k ? 'on' : '') + '">' + (k === 'all' ? T('moiluc') : k === 'now' ? '🟢 ' + T('dangmo') : T(k)) + '</button>').join('');
   }
 

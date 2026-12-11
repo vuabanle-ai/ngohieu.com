@@ -253,3 +253,10 @@ button.gan.dang{opacity:.7}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background-color:#2b7a4b!important;color:#fff!important;font-weight:800}
 
 #loai button.rong{opacity:.45;cursor:default}
+
+/* Hàng lọc có tiêu đề */
+#loai,#amthuc{display:block}
+.hang{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.hang-t{flex:0 0 118px;font:800 13px "Be Vietnam Pro",sans-serif;color:#1f4a32;text-transform:uppercase;letter-spacing:.3px;padding-top:9px}
+.hang-c{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+@media(max-width:640px){.hang{flex-direction:column;gap:4px}.hang-t{flex:none;padding-top:0}}
