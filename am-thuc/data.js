@@ -16,7 +16,7 @@ window.AT_KHU = {
   'vinhomes-ocean-park-2': {
     ten: 'Vinhomes Ocean Park 2', full: 'Vinhomes Ocean Park 2 The Empire, Văn Giang, Hưng Yên',
     gm: 'Vinhomes Ocean Park 2 Hưng Yên', saban: '/du-an/vinhomes-ocean-park-2/', sabanTen: 'Sa bàn Ocean Park 2',
-    mo: 'Phân khu Chà Là, Sao Biển, Đại lộ Ngọc Trai, Kinh đô Ánh Sáng, K-Town và phố Little Hong Kong.'
+    mo: 'Phân khu Chà Là, Sao Biển, San Hô, Đại lộ Ngọc Trai và biển hồ tạo sóng Royal Wave Park.'
   },
   'vinhomes-ocean-park-3': {
     ten: 'Vinhomes Ocean Park 3', full: 'Vinhomes Ocean Park 3 The Crown, Văn Giang, Hưng Yên',
@@ -387,12 +387,7 @@ window.AT_QUAN = {
     { id:"o2-quan-ngon",n:"Quán Ngon",c:"com",a:"Chà Là 15-48, Vinhomes Ocean Park 2",h:null,m:"Cơm, món ăn hằng ngày",p:"Bình dân",t:"088 66 00 806",x:"Quán rộng, thoáng" },
     { id:"o2-cha-la-quan",ll:[20.938582,105.983567],n:"Chà Là Quán",c:"an-vat",a:"Đại lộ Ngọc Trai 11, Vinhomes Ocean Park 2",h:[[7.5,21.5]],m:"Món ăn nhanh, ăn vặt giá mềm",p:"10.000 – 40.000đ/phần",t:"0869 959 179" },
     { id:"o2-trung-nguyen",ll:[20.953595,105.979534],n:"Trung Nguyên E-Coffee",c:"ca-phe",a:"SH7-57 phân khu Ngọc Trai, Vinhomes Ocean Park 2",h:null,m:"Cà phê Trung Nguyên",p:"Bình dân" },
-    { id:"o2-damis",n:"Damis Cafe",c:"ca-phe",a:"Căn 234 Sao Biển 6, Vinhomes Ocean Park 2",h:null,m:"Cà phê, đồ uống; phong cách phương Tây",p:"Trung bình" },
-    { id:"o2-lau-nuong-tuoi",n:"Lẩu Nướng Tươi BBQ",c:"lau",a:"K-Town, Vinhomes Ocean Park 2",h:[[9,23]],m:"Lẩu, nướng",p:"Trung bình",w:"https://www.facebook.com/profile.php?id=61596308219123" },
-    { id:"o2-kinh-do-anh-sang",n:"Quảng trường Kinh đô Ánh Sáng",c:"khu",a:"Vinhomes Ocean Park 2",h:[[8,22]],m:"Nhiều nhà hàng, cà phê quanh quảng trường",p:"Đủ mức" },
-    { id:"o2-little-hk",n:"Phố Little Hong Kong",c:"khu",a:"Vinhomes Ocean Park 2",h:[[8,22]],m:"Dãy shophouse có nhà hàng, cà phê, siêu thị",p:"Đủ mức" },
-    { id:"o2-ktown",n:"K-Town",c:"khu",a:"Vinhomes Ocean Park 2",h:[[9,22]],m:"Phố phong cách Hàn Quốc, quán ăn Hàn",p:"Đủ mức" },
-    { id:'o2-zozo', n:'Zozo BBQ K-Town', c:'nuong', a:'PĐ7.KT-01, K-Town, Vinhomes Ocean Park 2', h:null, m:'Buffet nướng – lẩu', p:'Trung bình' },
+    { id:"o2-damis",n:"Damis Cafe",c:"ca-phe",a:"Căn 234 Sao Biển 6, Vinhomes Ocean Park 2",h:null,m:"Cà phê, đồ uống; phong cách phương Tây",p:"Trung bình" },,,,,,
     { id:'o2-yuki', n:'Yuki Food & Drink', c:'com', a:'Lagoon Food Paradise, biển hồ tạo sóng, Vinhomes Ocean Park 2', h:null, m:'Cơm gọi món, set trưa, đồ uống', p:'Bình dân' },
     { id:'o2-lagoon', n:'Lagoon Food Paradise', c:'khu', a:'Biển hồ tạo sóng, Vinhomes Ocean Park 2', h:[[9,22]], m:'Cụm quán ăn, đồ uống cạnh biển hồ', p:'Đủ mức' },
     { id:'o2-thuy-ta', n:'Nhà hàng Thủy Tạ', c:'nha-hang', a:'Cạnh Royal Wave Park, Vinhomes Ocean Park 2', h:null, m:'Món Á – Âu, view biển tạo sóng', p:'Trung bình – cao' },
@@ -455,7 +450,12 @@ window.AT_QUAN = {
     { id:'o3-mangoos', n:'MANGOO’S Grand World – K-Town', c:'nha-hang', a:'K-Town, Grand World, Vinhomes Ocean Park 3', h:null, m:'Món Âu – Á, đồ uống', p:'' },
     { id:'o3-ven-song', n:'Ven Sông Quán Grand World', c:'nha-hang', a:'Grand World, Vinhomes Ocean Park 3', h:null, m:'Món Việt, view sông', p:'' },
     { id:'o3-moc-quan', n:'Mộc Quán Vin 3', c:'nhau', a:'Vinhomes Ocean Park 3', h:null, m:'Món nhậu, món Việt', p:'' },
-    { id:'o3-de-dong-giang', n:'Hệ Thống Dê Đông Giang', c:'nha-hang', a:'Vinhomes Ocean Park 3', h:null, m:'Dê các món', p:'' }
+    { id:'o3-de-dong-giang', n:'Hệ Thống Dê Đông Giang', c:'nha-hang', a:'Vinhomes Ocean Park 3', h:null, m:'Dê các món', p:'' },
+    { id:"o3-lau-nuong-tuoi",n:"Lẩu Nướng Tươi BBQ",c:"lau",a:"K-Town, Mega Grand World, Vinhomes Ocean Park 3",h:[[9,23]],m:"Lẩu, nướng",p:"Trung bình",w:"https://www.facebook.com/profile.php?id=61596308219123" },
+    { id:"o3-kinh-do-anh-sang",n:"Quảng trường Kinh đô Ánh Sáng",c:"khu",a:"Mega Grand World, Vinhomes Ocean Park 3",h:[[8,22]],m:"Nhiều nhà hàng, cà phê quanh quảng trường",p:"Đủ mức" },
+    { id:"o3-little-hk",n:"Phố Little Hong Kong",c:"khu",a:"Mega Grand World, Vinhomes Ocean Park 3",h:[[8,22]],m:"Dãy shophouse có nhà hàng, cà phê, siêu thị",p:"Đủ mức" },
+    { id:"o3-ktown",n:"K-Town",c:"khu",a:"Mega Grand World, Vinhomes Ocean Park 3",h:[[9,22]],m:"Phố phong cách Hàn Quốc, quán ăn Hàn",p:"Đủ mức" },
+    { id:'o3-zozo', n:'Zozo BBQ K-Town', c:'nuong', a:'PĐ7.KT-01, K-Town, Mega Grand World, Vinhomes Ocean Park 3', h:null, m:'Buffet nướng – lẩu', p:'Trung bình' }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
