@@ -289,3 +289,15 @@ dialog.dn[data-che="dn"] .dk-only{display:none}
 #btnDn{border:1.5px solid #fff;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 12px;font:700 13px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
 .cd .ph .fbbia{position:absolute;left:0;top:-14px;width:100%;height:180px;border:0;pointer-events:none;background:transparent}
 .cd .ph:has(.fbbia) .lb2{top:10px;bottom:auto}
+/* iPhone: chữ nút không bị xanh mặc định của Safari */
+.row-f button,.hang-c button,.goi-y button{color:#1f2a22;-webkit-appearance:none;appearance:none}
+.row-f button.on,.hang-c button.on{color:#fff}
+.row-f button:disabled,.hang-c button:disabled{color:#b9b9b0}
+/* Điện thoại: mỗi nhóm lọc 1 dòng, vuốt ngang — để danh sách quán hiện sớm hơn */
+@media(max-width:640px){
+ .hang-c,.goi-y,.row-f{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-right:-16px;padding-right:16px}
+ .hang-c::-webkit-scrollbar,.goi-y::-webkit-scrollbar,.row-f::-webkit-scrollbar{display:none}
+ .hang-c button,.goi-y button,.row-f button{flex:none}
+ .hang-c button.rong{display:none}
+ #amthuc button{min-height:40px}
+}
