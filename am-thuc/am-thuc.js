@@ -80,7 +80,7 @@
     { id:'viet', co:'🇻🇳', vi:'Món Việt', goc:'Ẩm thực Việt', en:'Vietnamese', kd:['phở','bún','miến','cơm','huế','bánh','xôi','gà ta','bò tơ','dê','ngan','lẩu cua','món việt','món nhà','bao cấp','dân tộc','truyền thống','cá lăng','ốc'] },
     { id:'nhat', co:'🇯🇵', vi:'Món Nhật', goc:'日本料理', en:'Japanese', kd:['nhật','sushi','sashimi','ramen','tantan','haruki','osakado','nagomi','moshi','donburi','udon','kai bbq'] },
     { id:'han', co:'🇰🇷', vi:'Món Hàn', goc:'한국 요리', en:'Korean', kd:['hàn','hàn quốc','món hàn','korea','samwon','gogi','dakgalbi','hee mang','k-town','kimchi','tokbokki','bonchon'] },
-    { id:'thai', co:'🇹🇭', vi:'Món Thái', goc:'อาหารไทย', en:'Thai', kd:['nhà hàng thái','món thái','thái lan','thai','siam','siamora','phayathai','koh yam','tom yum'] },
+    { id:'thai', co:'🇹🇭', vi:'Món Thái', goc:'อาหารไทย', en:'Thai', kd:['nhà hàng thái','món thái','thái lan','thai','siam','siamora','phayathai','kaffir','koh yam','tom yum'] },
     { id:'trung', co:'🇨🇳', vi:'Món Trung – Đài', goc:'中华料理', en:'Chinese & Taiwanese', kd:['trung hoa','shang hai','triều châu','mala','tứ xuyên','hồng kông','haidilao','manwah','đài loan','dimsum','long wang','vịt quay','yi he tang'] },
     { id:'an', co:'🇮🇳', vi:'Món Ấn Độ', goc:'भारतीय भोजन', en:'Indian', kd:['ấn độ','pakistan','cà ri','naan','bhai','indian'] },
     { id:'y', co:'🇮🇹', vi:'Món Ý', goc:'Cucina italiana', en:'Italian', kd:['pizza','mì ý','rotondo','olli','pasta','món ý','italian'] },
@@ -241,7 +241,8 @@
     const dem = {}; DS.forEach(x => tags(x).forEach(k => dem[k] = (dem[k] || 0) + 1));
     const soShip = DS.filter(x => x.sh).length;
     let s = '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>';
-    Object.keys(L).forEach(k => { if (dem[k]) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + '">' + L[k].ic + ' ' + L[k][lang] + '<em>' + dem[k] + '</em></button>'; });
+    const CHINH = window.AT_NHOM_CHINH || [];
+    Object.keys(L).forEach(k => { if (dem[k] || CHINH.includes(k)) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + (dem[k] ? '' : ' rong') + '"' + (dem[k] ? '' : ' disabled title="' + (lang === 'vi' ? 'Đang cập nhật quán' : 'Coming soon') + '"') + '>' + L[k].ic + ' ' + L[k][lang] + '<em>' + (dem[k] || 0) + '</em></button>'; });
     if (soShip) s += '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '<em>' + soShip + '</em></button>';
     $('#loai').innerHTML = s;
     const demAm = {}; AM.forEach(a => demAm[a.id] = DS.filter(x => x.c !== 'khu' && diem(x, AM_KQ[a.id]) >= 0).length);
