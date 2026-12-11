@@ -310,9 +310,12 @@
     else if (st.sx === 'dat') ds.sort((a, b) => (mucGia(b) % 9) - (mucGia(a) % 9) || mucGia(a) - mucGia(b));
     else if (st.sx === 'muon') ds.sort((a, b) => dongMuon(b) - dongMuon(a));
     else if (st.sx === 'sao') ds.sort((a, b) => diemSao(b) - diemSao(a));
+    else if (st.sx === 'moi') ds.sort((a, b) => (b.kt || '').localeCompare(a.kt || ''));
     return ds;
   }
 
+  // Mới khai trương: quán có ngày khai trương (kt, YYYY-MM-DD) trong 90 ngày gần đây
+  function moiKT(x) { if (!x.kt) return false; const d = (Date.now() - new Date(x.kt + 'T00:00:00+07:00')) / 864e5; return d >= -30 && d <= 90; }
   function trangThai(x) {
     if (x.tamnghi) return '<span class="st dong">' + (lang === 'vi' ? 'Tạm nghỉ' : 'Temporarily closed') + '</span>';
     if (!x.h) return '<span class="st nr">' + T('nr') + '</span>';
@@ -347,6 +350,7 @@
     return '<article class="cd' + (st.sel === x.id ? ' sel' : '') + '" data-id="' + x.id + '">' +
       '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span>' + trangThai(x) + '</div>' +
       (kc(x) != null ? '<span class="kc-b">📍 ' + (lang === 'vi' ? 'Cách bạn ' : '') + kcTxt(kc(x)) + (lang === 'vi' ? '' : ' away') + '</span>' : '') +
+      (moiKT(x) ? '<span class="kt-b">🎉 ' + (lang === 'vi' ? 'Mới khai trương' : 'New') + '</span>' : '') +
       (x.sh ? '<span class="ship-b">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '</span>' : '') +
       '<div class="bd"><h3>' + esc(x.n) + '</h3>' + saoNho(x) + '<div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách ' : '') + kcTxt(kc(x)) + '</b>' : '') + '</div>' +
       (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
@@ -378,7 +382,7 @@
   function ve() {
     if (LM) { try { LM.remove(); } catch (e) {} LM = null; }
     const r = loc();
-    const SX = [['phuhop', lang === 'vi' ? 'Phù hợp nhất' : 'Best match'], ['gan', lang === 'vi' ? 'Gần bạn nhất' : 'Nearest'], ['re', lang === 'vi' ? 'Giá thấp → cao' : 'Price: low → high'], ['dat', lang === 'vi' ? 'Giá cao → thấp' : 'Price: high → low'], ['muon', lang === 'vi' ? 'Đóng cửa muộn nhất' : 'Open latest'], ['sao', lang === 'vi' ? 'Đánh giá cao nhất ⭐' : 'Top rated ⭐']];
+    const SX = [['phuhop', lang === 'vi' ? 'Phù hợp nhất' : 'Best match'], ['gan', lang === 'vi' ? 'Gần bạn nhất' : 'Nearest'], ['re', lang === 'vi' ? 'Giá thấp → cao' : 'Price: low → high'], ['dat', lang === 'vi' ? 'Giá cao → thấp' : 'Price: high → low'], ['muon', lang === 'vi' ? 'Đóng cửa muộn nhất' : 'Open latest'], ['sao', lang === 'vi' ? 'Đánh giá cao nhất ⭐' : 'Top rated ⭐'], ['moi', lang === 'vi' ? 'Mới khai trương 🎉' : 'Newly opened 🎉']];
     $('#dem').innerHTML = '<label class="sx"><span>↕️ ' + (lang === 'vi' ? 'Sắp xếp theo' : 'Sort by') + '</span><select id="sx">' + SX.map(([k, t]) => '<option value="' + k + '"' + (st.sx === k ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label> <small class="so">' + esc(r.length + ' ' + T('quan')) + '</small>' + (HIEU.length ? ' <span class="hieu">✨ ' + (lang === 'vi' ? 'Hiểu là' : 'Understood') + ': ' + HIEU.map(h => '<b>' + esc(h) + '</b>').join(' ') + '</span>' : '');
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
     const o = $('#kq');
