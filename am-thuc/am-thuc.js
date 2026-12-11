@@ -35,10 +35,11 @@
 
   const gio = x => x.h || (L[x.c] && L[x.c].gio) || [[8,21]];
   const nowH = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
-  const moLuc = (x, t) => gio(x).some(([a, b]) => t >= a && t < b);
+  const moLuc = (x, t) => !(x.nghi && x.nghi.includes(new Date().getDay())) && gio(x).some(([a, b]) => t >= a && t < b);
   const giao = (x, [a, b]) => gio(x).some(([p, q]) => p < b && q > a);
   const fmt = h => { const g = Math.floor(h), m = Math.round((h - g) * 60); return (g === 24 ? '24' : String(g).padStart(2,'0')) + ':' + String(m).padStart(2,'0'); };
-  const gioTxt = x => x.h ? x.h.map(([a,b]) => (a === 0 && b === 24) ? '24/7' : fmt(a) + '–' + fmt(b)).join(', ') : '';
+  const THU = ['CN','T2','T3','T4','T5','T6','T7'];
+  const gioTxt = x => x.h ? x.h.map(([a,b]) => (a === 0 && b === 24) ? '24/7' : fmt(a) + '–' + fmt(b)).join(', ') + (x.nghi ? ' (nghỉ ' + x.nghi.map(d => THU[d]).join(', ') + ')' : '') : '';
   const mapQ = x => encodeURIComponent(x.n + ', ' + x.a + ', ' + K.gm);
   const linkMap = x => 'https://www.google.com/maps/search/?api=1&query=' + mapQ(x);
   const llQ = x => x.ll ? x.ll[0] + ',' + x.ll[1] : mapQ(x);
