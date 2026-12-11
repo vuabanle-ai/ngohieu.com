@@ -68,11 +68,12 @@
   const AM = [
     { id:'viet', co:'🇻🇳', vi:'Món Việt', goc:'Ẩm thực Việt', en:'Vietnamese', kd:['phở','bún','miến','cơm','huế','bánh','xôi','gà ta','bò tơ','dê','ngan','lẩu cua','món việt','món nhà','bao cấp','dân tộc','truyền thống','cá lăng','ốc'] },
     { id:'nhat', co:'🇯🇵', vi:'Món Nhật', goc:'日本料理', en:'Japanese', kd:['nhật','sushi','sashimi','ramen','nagomi','moshi','donburi','udon','kai bbq'] },
-    { id:'han', co:'🇰🇷', vi:'Món Hàn', goc:'한국 요리', en:'Korean', kd:['hàn','gogi','dakgalbi','hee mang','k-town','kimchi','tokbokki'] },
+    { id:'han', co:'🇰🇷', vi:'Món Hàn', goc:'한국 요리', en:'Korean', kd:['hàn','món hàn','gogi','dakgalbi','hee mang','k-town','kimchi','tokbokki','bonchon'] },
     { id:'thai', co:'🇹🇭', vi:'Món Thái', goc:'อาหารไทย', en:'Thai', kd:['nhà hàng thái','món thái','thai','siam','koh yam','tom yum'] },
-    { id:'trung', co:'🇨🇳', vi:'Món Trung – Đài', goc:'中华料理', en:'Chinese & Taiwanese', kd:['trung hoa','tứ xuyên','hồng kông','haidilao','manwah','đài loan','dimsum','long wang','vịt quay'] },
+    { id:'trung', co:'🇨🇳', vi:'Món Trung – Đài', goc:'中华料理', en:'Chinese & Taiwanese', kd:['trung hoa','tứ xuyên','hồng kông','haidilao','manwah','đài loan','dimsum','long wang','vịt quay','yi he tang'] },
+    { id:'an', co:'🇮🇳', vi:'Món Ấn Độ', goc:'भारतीय भोजन', en:'Indian', kd:['ấn độ','pakistan','cà ri','naan','bhai','indian'] },
     { id:'y', co:'🇮🇹', vi:'Món Ý', goc:'Cucina italiana', en:'Italian', kd:['pizza','mì ý','rotondo','olli','pasta','món ý','italian'] },
-    { id:'au', co:'🇺🇸', vi:'Món Âu – Mỹ', goc:'Western', en:'Western', kd:['bít tết','steak','burger','al fresco','texas','âu','sườn nướng','gà rán','bistro','island'] }
+    { id:'au', co:'🇺🇸', vi:'Món Âu – Mỹ', goc:'Western', en:'Western', kd:['bít tết','steak','burger','al fresco','texas','âu','sườn nướng','bistro','island','món anh','broadway'] }
   ];
   const AM_KQ = {}; AM.forEach(a => AM_KQ[a.id] = { nhom:[{ kd:a.kd }], tu:[], khac:[], cum:null, buoi:null, gia:null });
   const Y_BUOI = [ ['sang',['sang','an sang','buoi sang','breakfast','morning']], ['trua',['trua','an trua','lunch','noon']], ['chieu',['chieu','xe chieu','afternoon']], ['toi',['toi','an toi','toi nay','dinner','evening']], ['dem',['dem','khuya','an dem','dem khuya','late night','night']], ['now',['dang mo','mo cua','bay gio','luc nay','open now','ngay bay gio']] ];
