@@ -78,8 +78,8 @@ window.AT_LOAI = {
 };
 
 window.AT_HANG_LOC = [
-  { vi: 'Theo món', en: 'By dish', ds: ['com','pho','bun','mien','lau','hu-tieu','banh-canh','mi','kho','xoi','banh-mi','chao','sup','banh','goi','cha'] },
-  { vi: 'Theo loại hình', en: 'By style', ds: ['lau','nuong','goi','nhau','trang-mieng','an-vat','chay','pizza'], ship: 1 },
+  { vi: 'Theo món', en: 'By dish', ds: ['com','pho','bun','mien','lau','hu-tieu','banh-canh','mi','kho','xoi','banh-mi','chao','sup','banh','goi','cha','pizza'] },
+  { vi: 'Theo loại hình', en: 'By style', ds: ['lau','nuong','goi','nhau','trang-mieng','an-vat','chay'], ship: 1 },
   { vi: 'Theo nguyên liệu', en: 'By ingredient', ds: ['ga','bo','trau','lon','luon','cua','oc','ech','chim','hai-san','tom','ngan','vit','meo','cho','de','ca','chuot'] },
   { vi: 'Đồ uống', en: 'Drinks', ds: ['ca-phe','tra-sua','sinh-to','tra-tc','matcha','do-uong-khac'] }
 ];
