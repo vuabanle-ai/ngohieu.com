@@ -367,7 +367,6 @@
       s += '<div class="hang"><span class="hang-t">' + (lang === 'vi' ? h.vi : h.en) + '</span><div class="hang-c">' +
         (i === 0 ? '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>' : '') +
         h.ds.map(nut1).join('') +
-        (h.ship && soShip ? '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '<em>' + soShip + '</em></button>' : '') +
         '</div></div>';
     });
     $('#loai').innerHTML = s;
@@ -376,7 +375,8 @@
     const DN = window.AT_DAT_NUOC || AM.map(a => a.id);
     if (ra) ra.innerHTML = '<div class="hang"><span class="hang-t">' + (lang === 'vi' ? 'Theo đất nước' : 'By country') + '</span><div class="hang-c"><button data-am="" class="' + (st.am ? '' : 'on') + '">🌏 ' + (lang === 'vi' ? 'Tất cả' : 'All') + '</button>' +
       DN.map(id => AM.find(a => a.id === id)).filter(a => a && demAm[a.id]).map(a => '<button data-am="' + a.id + '" class="am' + (st.am === a.id ? ' on' : '') + '">' + a.co + ' <span class="am-t"><b>' + (lang === 'vi' ? a.vi : a.en) + '<em>' + demAm[a.id] + '</em></b><small>' + a.goc + (a.goc !== a.en ? ' · ' + a.en : '') + '</small></span></button>').join('') + '</div></div>';
-    $('#buoi').innerHTML = BUOI.map(([k]) => '<button data-b="' + k + '" class="' + (st.b === k ? 'on' : '') + '">' + (k === 'all' ? T('moiluc') : k === 'now' ? '🟢 ' + T('dangmo') : T(k)) + '</button>').join('');
+    $('#buoi').innerHTML = BUOI.map(([k]) => '<button data-b="' + k + '" class="' + (st.b === k ? 'on' : '') + '">' + (k === 'all' ? T('moiluc') : k === 'now' ? '🟢 ' + T('dangmo') : T(k)) + '</button>').join('') +
+      (soShip ? '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '<em>' + soShip + '</em></button>' : '');
   }
 
   function ve() {
