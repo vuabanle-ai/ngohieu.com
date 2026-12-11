@@ -1,5 +1,5 @@
 {
- "updated": "12:56 11/12/2026",
+ "updated": "15:56 11/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -289,7 +289,6 @@
    "DMLQC",
    "DV",
    "EC",
-   "MVQC",
    "NSL",
    "NSLQC",
    "SSM",
@@ -1194,6 +1193,7 @@
     "DVQC",
     "MD",
     "MG",
+    "MVQC",
     "THP"
    ]
   },

@@ -202,7 +202,6 @@ TC1-78,Check hàng,DML,Độc quyền,LK,Thô,70.0,238.0,,7296745630,,,Giá trư
 TC1-78,Check hàng,DMLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Check hàng,DV,Độc quyền,LK,,70.0,238.0,,7296000000,6703000000,7495000000,Tttđ: 7.259.000.000,
 TC1-78,Check hàng,EC,,LK,Thô,70.0,238.0,,7296745630,6703989382,7518773323,Giá chư vat: 6.767.589.527,
-TC1-78,Check hàng,MVQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Check hàng,NSL,Độc quyền,,,,,,,,,,
 TC1-78,Check hàng,NSLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Check hàng,SSM,Độc quyền,LK,Thô,70.0,238.0,Đông Nam,7296745630,6703989382,7259523887,Giá trước vat: 6.767.589.527; Giá 70% 18t: 7.518.773.323; Giá 70% 24t: 7.852.094.026; Giá 70% 36t: 8.703.913.601,https://drive.google.com/drive/folders/1FPH6gf29XVzzEaSBLfbQsJTHSJgSKZWV?usp=drive_link
