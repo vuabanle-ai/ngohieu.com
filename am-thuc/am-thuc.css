@@ -260,3 +260,6 @@ button.gan.dang{opacity:.7}
 .hang-t{flex:0 0 118px;font:800 13px "Be Vietnam Pro",sans-serif;color:#1f4a32;text-transform:uppercase;letter-spacing:.3px;padding-top:9px}
 .hang-c{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
 @media(max-width:640px){.hang{flex-direction:column;gap:4px}.hang-t{flex:none;padding-top:0}}
+
+.kc-b{display:inline-block;margin:10px 0 0 16px;background:#1a73e8;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;box-shadow:0 2px 8px rgba(26,115,232,.3)}
+.cd .bd .ad .kc{display:none}

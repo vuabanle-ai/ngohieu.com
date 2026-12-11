@@ -196,7 +196,7 @@
       if (d < 0) return;
       r.push([d, x]);
     });
-    if (kq) r.sort((a, b) => b[0] - a[0]);
+    if (kq) r.sort((a, b) => ME ? (Math.round(b[0]) - Math.round(a[0])) || ((kc(a[1]) ?? 99) - (kc(b[1]) ?? 99)) : b[0] - a[0]);
     else if (ME) r.sort((a, b) => (kc(a[1]) ?? 99) - (kc(b[1]) ?? 99));
     return r.map(z => z[1]);
   }
@@ -230,6 +230,7 @@
     const gt = gioTxt(x);
     return '<article class="cd' + (st.sel === x.id ? ' sel' : '') + '" data-id="' + x.id + '">' +
       '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span>' + trangThai(x) + '</div>' +
+      (kc(x) != null ? '<span class="kc-b">📍 ' + (lang === 'vi' ? 'Cách bạn ' : '') + kcTxt(kc(x)) + (lang === 'vi' ? '' : ' away') + '</span>' : '') +
       (x.sh ? '<span class="ship-b">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '</span>' : '') +
       '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách ' : '') + kcTxt(kc(x)) + '</b>' : '') + '</div>' +
       (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
@@ -287,7 +288,7 @@
       '<div class="ct-bd"><h2>' + esc(x.n) + '</h2>' +
       '<div class="ct-st">' + trangThai(x).replace('class="st', 'class="t st') + '</div>' +
       '<ul class="ct-tt">' +
-        '<li>📍 <span>' + esc(x.a) + '<br><small>' + esc(K.full) + '</small></span></li>' +
+        '<li>📍 <span>' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách bạn ' : '') + kcTxt(kc(x)) + '</b>' : '') + '<br><small>' + esc(K.full) + '</small></span></li>' +
         '<li>🕒 <span>' + (gt || '<em>' + T('nr') + '</em>') + '</span></li>' +
         (x.p ? '<li>💰 <span>' + esc(x.p) + '</span></li>' : '') +
         (x.t ? '<li>📞 <span><a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">' + esc(x.t) + '</a></span></li>' : '') +
@@ -437,6 +438,14 @@
     const mi = e.target.closest('.mi'); if (mi) { chonQuan(mi.dataset.id); return; }
     const cd = e.target.closest('.cd'); if (cd) moChiTiet(cd.dataset.id);
   });
+  // Tự lấy vị trí để hiện khoảng cách: đã cho phép thì lấy ngay; chưa thì hỏi một lần khi khách bắt đầu tìm/lọc
+  let daHoi = false;
+  function layViTri() {
+    if (ME || daHoi || !navigator.geolocation) return; daHoi = true;
+    navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; nutGan(); ve(); }, () => {}, { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 });
+  }
+  try { navigator.permissions && navigator.permissions.query({ name: 'geolocation' }).then(r => { if (r.state === 'granted') layViTri(); }).catch(() => {}); } catch (e) {}
+  ['#q', '#loai', '#amthuc', '#buoi'].forEach(sel => { const el = $(sel); if (el) el.addEventListener(sel === '#q' ? 'focus' : 'click', layViTri, { once: true }); });
   let hen; $('#q').addEventListener('input', e => { st.q = e.target.value; clearTimeout(hen); hen = setTimeout(ve, 180); });
   $('#sf').addEventListener('submit', e => e.preventDefault());
 
