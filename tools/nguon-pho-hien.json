@@ -16,7 +16,9 @@
   {"ten": "RM",   "id": "1QaPKBz2ea28WzPzKNQdGZUuARdunRKtKPKMT-vOeWMQ", "tabs": {"ĐQ": "RM:dq", "quỹ chung": "RMQC"}},
   {"ten": "SSM",  "id": "1Xm_vW1TbZYGqN52JXQ-OzEQxtGMs7-sEIKDeOI0WCxE", "tabs": {"QUỸ ĐQ PHỐ HIẾN": "SSM:dq"}},
   {"ten": "DML",  "id": "11WBvER7p11GFBI-BrRzglTkQX7gF1vHnQiqqNWz-9jw", "tabs": {"Quỹ Độc Quyền": "DML:dq", "Quỹ lock chung": "DMLQC"}},
-  {"ten": "MH",   "id": "14plBFQK_Z1k6Lt5zdsMnogD-7i3_gI6b_3yMSwoHaME", "tabs": {"Quỹ hàng": "MH"}}
+  {"ten": "MH",   "id": "14plBFQK_Z1k6Lt5zdsMnogD-7i3_gI6b_3yMSwoHaME", "tabs": {"Quỹ hàng": "MH"}},
+  {"ten": "VSR",  "id": "1mFEi-9o8Eo5e8n7XvOU0juF7aXGvS7lfy0lWbYobryA", "tabs": {"BẢNG HÀNG": "VSR"}},
+  {"ten": "MG",   "id": "1OmT92M72wOyj_u1Gd3MFtwxGb1_Rylcq"}
  ],
  "thu_cong": {"MICC": "nguon-thu-cong/MICC.json"}
 }
