@@ -51,7 +51,7 @@ window.AT_LOAI = {
 window.AT_QUAN = {
   'ecopark': [
     { id:"ep-quan-hue",ll:[20.9739,105.923151],n:"Quán Huế – Món truyền thống",c:"nha-hang",a:"Nhà 19 dãy A, Phố Trúc, KĐT Ecopark",h:[[8,21]],m:"Bún chả nướng, các món cuốn, món Huế",p:"Bình dân",t:"0985 367 829",w:"https://www.facebook.com/quanhue.ecopark" },
-    { id:"ep-alfresco",ll:[20.974062,105.923061],n:"Al Fresco's Ecopark",c:"nha-hang",a:"A17 Phố Trúc, KĐT Ecopark",h:[[11,21]],m:"Sườn nướng, bít tết, pizza, mì Ý",p:"Trung bình – cao" },
+    { id:"ep-alfresco",ll:[20.974062,105.923061],n:"Al Fresco's Ecopark",c:"nha-hang",a:"A17 Phố Trúc, KĐT Ecopark",h:[[11,21]],m:"Sườn nướng, bít tết, pizza, mì Ý",p:"Trung bình – cao",sh:1 },
     { id:"ep-nagomi",ll:[20.952472,105.938678],n:"Nagomi – Nhà hàng Nhật",c:"nha-hang",a:"Tầng 1 tòa Lake 2, KĐT Ecopark",h:[[11,14],[17.5,22]],m:"Sushi, sashimi, set cơm Nhật",p:"Trung bình – cao",t:"0366 786 168",w:"https://www.facebook.com/Nagomi.japanese168" },
     { id:"ep-ab-sushi",n:"AB Sushi",c:"nha-hang",a:"A13–A15 Phố Trúc, KĐT Ecopark",h:[[11,14.5],[17.5,21.5]],m:"Sushi, cơm cuộn, món Nhật",p:"Trung bình",t:"0915 926 266" },
     { id:"ep-ga-len-mam",n:"Gà Lên Mâm",c:"nha-hang",a:"Phố Trúc, KĐT Ecopark",h:null,m:"Gà ta các món, mẹt gà",p:"Trung bình",x:"Có chỗ đỗ ô tô" },
@@ -136,7 +136,7 @@ window.AT_QUAN = {
     { id:"gm-banh-mi-hoi-an",ll:[20.948621,105.943385],n:"Bánh mì Hội An",c:"banh-mi",a:"Số 1, Ecopark",h:null,m:"",p:"" },
     { id:"gm-banh-mi-sai-gon-bao-long",ll:[20.945474,105.93625],n:"Bánh mì Sài Gòn Bảo Long",c:"banh-mi",a:"289B ĐT. 179",h:null,m:"",p:"" },
     { id:"gm-banh-mi-dat-37",ll:[20.963474,105.921649],n:"Bánh mì Đạt 37",c:"banh-mi",a:"Sol Forest – Sky Oasis",h:null,m:"",p:"" },
-    { id:"gm-bo-to-quan",ll:[20.94814,105.943323],n:"Bò Tơ Quán",c:"nha-hang",a:"11 ĐT179",h:null,m:"",p:"" },
+    { id:"gm-bo-to-quan",ll:[20.94814,105.943323],n:"Bò Tơ Quán",c:"nha-hang",a:"11 ĐT179",h:null,m:"",p:"",sh:1 },
     { id:"gm-bun-bo-hue",ll:[20.968969,105.920053],n:"Bún Bò Huế",c:"bun",a:"Phố Trúc",h:null,m:"",p:"" },
     { id:"gm-bun-cha-123-van-giang",ll:[20.947292,105.942702],n:"Bún Chả 123 Văn Giang",c:"bun",a:"Vòng xuyến Văn Giang (ĐT179)",h:null,m:"",p:"" },
     { id:"gm-bun-cha-nguyen-vu",ll:[20.97315,105.923117],n:"Bún Chả Nguyên Vũ",c:"bun",a:"Phố Trúc",h:null,m:"",p:"" },
@@ -193,7 +193,7 @@ window.AT_QUAN = {
     { id:"gm-ca-phe-bon-bun",ll:[20.971171,105.91602],n:"Cà phê Bon Bún",c:"ca-phe",a:"Ecopark",h:null,m:"",p:"" },
     { id:"gm-com-tam-1983",ll:[20.947756,105.935105],n:"CƠM TẤM 1983",c:"com",a:"Căn S05 -Thuỷ Tiên, 1 Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"" },
     { id:"gm-com-ga-hoi-an-chuan-vi-pho-co",ll:[20.955265,105.931693],n:"Cơm Gà Hội An - Chuẩn Vị Phố Cổ",c:"com",a:"S12 L2, s12 Landmark 2, Swanlake – Onsen",h:null,m:"",p:"" },
-    { id:"gm-com-hoa-diep-anh",ll:[20.960872,105.920872],n:"Cơm Hoa Diệp Anh",c:"com",a:"bộ Sol Forest, 15A Solforest Đường nội, Sol Forest – Sky Oasis",h:null,m:"",p:"" },
+    { id:"gm-com-hoa-diep-anh",ll:[20.960872,105.920872],n:"Cơm Hoa Diệp Anh",c:"com",a:"bộ Sol Forest, 15A Solforest Đường nội, Sol Forest – Sky Oasis",h:null,m:"",p:"",sh:1 },
     { id:"gm-com-huyen-beo",ll:[20.976595,105.927598],n:"Cơm Huyền Béo",c:"com",a:"Phố Trúc",h:null,m:"",p:"" },
     { id:"gm-com-nieu-meat24-ecopark",ll:[20.950109,105.934416],n:"Cơm Niêu Meat24 - Ecopark",c:"com",a:"Thuỷ Nguyên, 96 Marina, Marina – Thủy Nguyên",h:null,m:"",p:"" },
     { id:"gm-com-yen",ll:[20.97418,105.92245],n:"Cơm Yến",c:"com",a:"A-04 Phố Trúc, Phố Trúc",h:null,m:"",p:"" },
@@ -225,7 +225,7 @@ window.AT_QUAN = {
     { id:"gm-hoa-qua-lac-ecochill",ll:[20.946687,105.935888],n:"Hoa quả Lắc EcoChill",c:"an-vat",a:"Đường Thủy Trúc/8 1, Marina – Thủy Nguyên",h:null,m:"",p:"" },
     { id:"gm-home-coffee",ll:[20.950414,105.938681],n:"Home Coffee",c:"ca-phe",a:"86 Marina, Marina – Thủy Nguyên",h:null,m:"",p:"" },
     { id:"gm-hu-co-ga-ran-mon-an-han-quoc",ll:[20.946596,105.940601],n:"Hu&Co gà rán món ăn Hàn Quốc",c:"ga",a:"96 khu đất mới, Vòng xuyến Văn Giang (ĐT179)",h:null,m:"",p:"" },
-    { id:"gm-ha-hin-s-food-tea",ll:[20.945853,105.938371],n:"Hà Hin’s food & tea",c:"ca-phe",a:"210A ĐT. 179",h:null,m:"",p:"" },
+    { id:"gm-ha-hin-s-food-tea",ll:[20.945853,105.938371],n:"Hà Hin’s food & tea",c:"ca-phe",a:"210A ĐT. 179",h:null,m:"",p:"",sh:1 },
     { id:"gm-huong-moc-quan",ll:[20.972517,105.925701],n:"Hương Mộc Quán",c:"nhau",a:"Phố Trúc",h:null,m:"",p:"" },
     { id:"gm-huong-muc-sky-oasis",ll:[20.963404,105.922379],n:"Hương Mực Sky oasis",c:"hai-san",a:"Biệt thự đảo Ecopark 29 khu vịnh Sky oasis",h:null,m:"",p:"" },
     { id:"gm-hai-san-da-bien",ll:[20.9517,105.941838],n:"Hải Sản Dạ Biển",c:"hai-san",a:"5 Thảo Nguyên, Thảo Nguyên",h:null,m:"",p:"" },
@@ -310,7 +310,7 @@ window.AT_QUAN = {
     { id:"gm-pho-gan-chay-ecopark",ll:[20.948338,105.936026],n:"Phở Gan Cháy Ecopark",c:"pho",a:"Số nhà, 22 Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"" },
     { id:"gm-pho-manh",ll:[20.968225,105.922442],n:"Phở Mạnh",c:"pho",a:"248 Park River Ecopark",h:null,m:"",p:"" },
     { id:"gm-pho-thin-13-lo-duc-co-so-kdt-ecopark",ll:[20.95259,105.942326],n:"Phở Thìn 13 Lò Đúc - cơ sở: KĐT Ecopark",c:"pho",a:"Thảo Nguyên",h:null,m:"",p:"" },
-    { id:"gm-pho-vua-ga-com-ga-dong-tao",ll:[20.959378,105.916809],n:"Phở Vua Gà - Cơm Gà Đông Tảo",c:"pho",a:"CL3 Đầm Lau, Ecopark",h:null,m:"",p:"" },
+    { id:"gm-pho-vua-ga-com-ga-dong-tao",ll:[20.959378,105.916809],n:"Phở Vua Gà - Cơm Gà Đông Tảo",c:"pho",a:"CL3 Đầm Lau, Ecopark",h:null,m:"",p:"",sh:1 },
     { id:"gm-pho-ga-nguyet",ll:[20.952091,105.938575],n:"Phở gà Nguyệt",c:"pho",a:"Chung Cư Aqua Bay Ecopark, ĐT379",h:null,m:"",p:"" },
     { id:"gm-pho-ga-phuong",ll:[20.948566,105.93799],n:"Phở gà Phương",c:"pho",a:"15 Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"" },
     { id:"gm-pho-ga-viet-chuyen-ga-ta",ll:[20.974529,105.915836],n:"Phở gà Việt - Chuyên gà ta",c:"pho",a:"Khu Chiên Mai, Số 31 CL2, Đường Trạng Nguyên, Ecopark",h:null,m:"",p:"" },
@@ -408,7 +408,9 @@ window.AT_QUAN = {
     { id:"gm-mixue-van-giang",ll:[20.947468,105.942851],n:"MIXUE VĂN GIANG",c:"che",a:"41 ĐT179",h:null,m:"",p:"" },
     { id:"gm-houjicha-tea-ice-cream-co-so-eco-park",ll:[20.952595,105.942326],n:"Houjicha, Tea & Ice Cream - Cơ Sở Eco Park",c:"che",a:"23 Thảo Nguyên, Thảo Nguyên",h:null,m:"",p:"" },
     { id:"gm-om-chay-thuc-duong-ecopark",ll:[20.953737,105.943495],n:"OM - Chay Thực Dưỡng Ecopark",c:"chay",a:"215A Thảo Nguyên, Thảo Nguyên",h:null,m:"",p:"" },
-    { id:"gm-nhat-khoi-chay",ll:[20.971329,105.934326],n:"Nhat Khoi Chay",c:"chay",a:"15 Đ. Rừng Thông, Ecopark",h:null,m:"",p:"" }
+    { id:"gm-nhat-khoi-chay",ll:[20.971329,105.934326],n:"Nhat Khoi Chay",c:"chay",a:"15 Đ. Rừng Thông, Ecopark",h:null,m:"",p:"" },
+    { id:"gm-vit-nuong-lu-tuan-linh",ll:[20.948692,105.937656],n:"Vịt Nướng Lu Tuấn Linh",c:"nuong",a:"Thủy Nguyên, Marina – Thủy Nguyên",h:null,m:"",p:"",sh:1 },
+    { id:"gm-ecochef",ll:[20.948335,105.934749],n:"Ecochef",c:"com",a:"Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"",sh:1 }
   ],
   'vinhomes-ocean-park-1': [
     { id:"o1-bun-cha-khuyen",ll:[20.990012,105.940754],n:"Bún chả Khuyên",c:"bun",a:"S2.01 – 01S15, Vinhomes Ocean Park",h:[[6,22]],m:"Bún chả, nem",p:"Bình dân" },

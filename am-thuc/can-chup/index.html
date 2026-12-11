@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#2b7a4b">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Danh sách quán cần đi chụp ảnh – Ẩm thực Ngô Hiếu</title>
+<style>
+:root{--g:#2b7a4b;--gd:#1f4a32;--bg:#f7f4ec;--ln:#e3ddcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 "Be Vietnam Pro",sans-serif;color:#22302a}
+header{background:linear-gradient(120deg,#2b7a4b,#4a9d6c);color:#fff;padding:16px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+h1{font:800 22px "Baloo 2",sans-serif;margin:0}
+.tien{margin-top:8px;height:10px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}.tien i{display:block;height:100%;background:#ffd34d;width:0}
+.sub{font-size:13px;opacity:.95;margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tabs button,.loc button{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--gd)}
+main{max-width:820px;margin:0 auto;padding:12px}
+.huong{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.huong b{color:var(--gd)}
+.nhom{margin:16px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nhom h2{font:800 19px "Baloo 2",sans-serif;margin:0;color:var(--gd)}
+.nhom a{font-size:13px;font-weight:700;color:#1a73e8;text-decoration:none;white-space:nowrap}
+.q{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:6px 0}
+.q.xong{opacity:.5}.q.xong b{text-decoration:line-through}
+.q input{width:24px;height:24px;accent-color:var(--g);flex:none}
+.q .ic{font-size:22px;flex:none}
+.q .tt{flex:1;min-width:0}.q b{display:block}.q small{color:#66746c;display:block;font-size:12.5px}
+.q a{flex:none;background:var(--g);color:#fff;text-decoration:none;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px}
+.loc{display:flex;gap:6px;margin-top:8px}.loc button.on{background:#fff;color:var(--gd)}
+</style>
+</head>
+<body>
+<header>
+ <h1>📸 Quán cần đi chụp ảnh</h1>
+ <div class="sub" id="sub"></div>
+ <div class="tien"><i id="tien"></i></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="loc"><button type="button" data-l="chua" class="on">Chưa chụp</button><button type="button" data-l="all">Tất cả</button></div>
+</header>
+<main>
+ <div class="huong">Mỗi quán chụp <b>1 ảnh mặt tiền thấy rõ biển tên</b> + <b>2–3 ảnh món ăn / không gian</b>. Chụp xong tích ✅. Gửi ảnh cho Claude kèm tên quán (hoặc đặt tên file theo tên quán) để gắn lên web. Danh sách xếp theo cụm, trong mỗi cụm sắp theo đường đi gần nhất.</div>
+ <div id="ds"></div>
+</main>
+<script src="/am-thuc/data.js?v=11"></script>
+<script>
+(() => {
+  const KHU = Object.keys(AT_KHU); let khu = (location.hash.slice(1) && AT_KHU[location.hash.slice(1)]) ? location.hash.slice(1) : 'ecopark', loc = 'chua';
+  const VUNG = {
+    'ecopark': [['Phố Trúc', 20.9735, 105.9225], ['Park River – Rừng Cọ', 20.9700, 105.9300], ['Sol Forest – Sky Oasis – Haven Park', 20.9615, 105.9205], ['Đảo – Island', 20.9590, 105.9260], ['Swanlake – Onsen – Landmark', 20.9540, 105.9320], ['Aqua Bay – Marina Arc', 20.9520, 105.9380], ['Marina – Thủy Nguyên', 20.9482, 105.9360], ['Thảo Nguyên', 20.9515, 105.9425], ['Vòng xuyến Văn Giang – ĐT179', 20.9462, 105.9400], ['Chiêm Mai – Xuân Quan', 20.9742, 105.9180], ['ĐT179 phía Tây', 20.9460, 105.9300]]
+  };
+  const L = AT_LOAI, km = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 104);
+  const da = () => { try { return JSON.parse(localStorage.getItem('chup_da') || '{}'); } catch (e) { return {}; } };
+  const luu = o => { try { localStorage.setItem('chup_da', JSON.stringify(o)); } catch (e) {} };
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function vung(k) { return VUNG[k] || (AT_CUM[k] || []).map(c => [c.ten, c.ll[0], c.ll[1]]); }
+  function ve() {
+    const D = da(), V = vung(khu);
+    const ds = (AT_QUAN[khu] || []).filter(x => x.c !== 'khu' && !(x.img && x.img.length));
+    const xong = ds.filter(x => D[x.id]).length;
+    document.getElementById('sub').textContent = AT_KHU[khu].ten + ': đã chụp ' + xong + '/' + ds.length + ' quán';
+    document.getElementById('tien').style.width = (ds.length ? xong / ds.length * 100 : 0) + '%';
+    const nhom = {}; V.forEach(v => nhom[v[0]] = []); const khac = [];
+    ds.forEach(x => { if (!x.ll || !V.length) { khac.push(x); return; } let best = V[0], bd = 1e9; V.forEach(v => { const d = km(x.ll, [v[1], v[2]]); if (d < bd) { bd = d; best = v; } }); nhom[best[0]].push(x); });
+    if (khac.length) nhom['Chưa có toạ độ'] = khac;
+    let h = '';
+    Object.keys(nhom).forEach(t => {
+      let a = nhom[t]; if (!a.length) return;
+      // sắp theo đường đi gần nhất (láng giềng gần nhất)
+      if (a[0].ll) { const r = [a.shift()]; while (a.length) { const cu = r[r.length - 1].ll; let i = 0, bd = 1e9; a.forEach((y, j) => { const d = y.ll ? km(cu, y.ll) : 99; if (d < bd) { bd = d; i = j; } }); r.push(a.splice(i, 1)[0]); } a = r; }
+      const hien = a.filter(x => loc === 'all' || !D[x.id]); if (!hien.length) return;
+      const tuyen = 'https://www.google.com/maps/dir/' + hien.filter(x => x.ll).slice(0, 10).map(x => x.ll.join(',')).join('/');
+      h += '<div class="nhom"><h2>' + esc(t) + ' · ' + hien.length + '</h2>' + (hien.length > 1 ? '<a href="' + tuyen + '" target="_blank" rel="noopener">🗺️ Lộ trình ' + Math.min(10, hien.length) + ' quán đầu</a>' : '') + '</div>';
+      h += hien.map(x => '<label class="q' + (D[x.id] ? ' xong' : '') + '"><input type="checkbox" data-id="' + x.id + '"' + (D[x.id] ? ' checked' : '') + '><span class="ic">' + (L[x.c] || {}).ic + '</span><span class="tt"><b>' + esc(x.n) + '</b><small>' + esc(x.a) + '</small></span>' +
+        '<a href="https://www.google.com/maps/dir/?api=1&destination=' + (x.ll ? x.ll.join(',') : encodeURIComponent(x.n + ', ' + x.a)) + '" target="_blank" rel="noopener">🧭 Đi</a></label>').join('');
+    });
+    document.getElementById('ds').innerHTML = h || '<p>Đã chụp hết khu này 🎉</p>';
+    document.getElementById('tabs').innerHTML = KHU.map(k => '<button type="button" data-k="' + k + '" class="' + (k === khu ? 'on' : '') + '">' + AT_KHU[k].ten + '</button>').join('');
+  }
+  document.addEventListener('change', e => { const c = e.target.closest('[data-id]'); if (!c) return; const D = da(); if (c.checked) D[c.dataset.id] = Date.now(); else delete D[c.dataset.id]; luu(D); ve(); });
+  document.addEventListener('click', e => {
+    const k = e.target.closest('[data-k]'); if (k) { khu = k.dataset.k; history.replaceState(null, '', '#' + khu); ve(); scrollTo(0, 0); }
+    const l = e.target.closest('[data-l]'); if (l) { loc = l.dataset.l; document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b === l)); ve(); }
+  });
+  ve();
+})();
+</script>
+</body>
+</html>
