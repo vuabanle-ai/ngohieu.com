@@ -1,4 +1,4 @@
-:root{--red:#2f8f5b;--red-d:#257349;--soft:#f4f7f1;--line:#e3e9df;--dark:#2b3a32;--ink:#26302a}
+:root{--red:#2b7a4b;--red-d:#1f5e39;--soft:#f3efe4;--line:#e4dfd0;--dark:#1f4a32;--ink:#23302a}
 body{background:var(--soft)}
 .hd{background:var(--red);color:#fff}
 .hd .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
@@ -168,3 +168,41 @@ dialog{border-radius:26px}
 .ct-gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;cursor:pointer;border:4px solid #fff;box-shadow:0 2px 10px rgba(47,90,60,.12)}
 .ct-th img{border-radius:12px;border:3px solid #fff;box-shadow:0 2px 8px rgba(47,90,60,.12)}
 .ct-hero img{border-bottom:5px solid #fff}
+
+/* Kem – xanh đậm, chữ tròn */
+body{background:#f7f4ec!important}
+.hd{background:linear-gradient(120deg,#2b7a4b,#4a9d6c)!important}
+.hd h1,.hero h2,.cd h3,.ct-bd h2,.kc .top2 h3,.cta h2{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.2px}
+.hd h1{font-size:24px;font-weight:800}
+.cd h3{font-size:20px;font-weight:700;color:#1f4a32}
+.ct-bd h2{font-size:28px;color:#1f4a32}
+.khu-tabs{background:#fbf9f3}
+.khu-tabs a.on,.row-f button.on,.seg button.on{background:#1f4a32!important;border-color:#1f4a32!important;color:#fff!important}
+.row-f.buoi button.on{background:#1f4a32!important;color:#fff!important}
+.row-f button,.khu-tabs a{background:#fffdf8;border-color:#e4dfd0}
+.sr input{background:#fffdf8;border-color:#e4dfd0}
+.cd{background:#fffdf8;border:1.5px solid #ece6d6}
+.note{background:#fffdf8}
+.bt a.pri{background:#1f4a32;border-color:#1f4a32}
+/* Bản đồ */
+.mapv{height:calc(100dvh - 230px);min-height:520px}
+#lmap{width:100%;height:100%}
+.mapv .frame{border:1.5px solid #e4dfd0;box-shadow:0 6px 24px rgba(31,74,50,.1)}
+.map-note{position:absolute;left:12px;right:12px;bottom:12px;z-index:500;background:rgba(255,253,248,.95);border-radius:999px;padding:7px 14px;font-size:13px;color:#1f4a32;font-weight:600;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.mapv .mi{background:#fffdf8;border:1.5px solid #ece6d6;border-radius:16px}
+.mapv .mi.sel{border-color:#2b7a4b;background:#eef6f0}
+.pin{background:none;border:0}
+.pin .pin-b{width:56px;height:46px;border-radius:23px;background:#1f4a32;color:#fff;display:flex;align-items:center;justify-content:center;gap:3px;box-shadow:0 6px 16px rgba(31,74,50,.35);border:3px solid #fff;font-size:18px}
+.pin .pin-b em{font-style:normal;font-weight:800;font-size:15px;font-family:"Baloo 2",sans-serif}
+.pin i{display:block;width:0;height:0;margin:-2px auto 0;border:9px solid transparent;border-top:12px solid #1f4a32}
+.pp-w .leaflet-popup-content-wrapper{border-radius:18px;background:#fffdf8}
+.pp-w .leaflet-popup-content{margin:12px 12px;font-family:"Be Vietnam Pro",sans-serif}
+.pp-t{display:block;font-family:"Baloo 2",sans-serif;font-size:16px;color:#1f4a32;margin-bottom:6px}
+.pp-l{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.pp-i{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;background:#f3efe4;font-size:13.5px;font-weight:600}
+.pp-i.sel{background:#dcefe2}
+.pp-i small{display:block;font-weight:400;color:#666;font-size:12px}
+.pp-b{display:flex;gap:4px;flex:none}
+.pp-b button,.pp-b a{font:inherit;font-size:12.5px;font-weight:700;border:0;border-radius:999px;padding:4px 10px;background:#1f4a32;color:#fff!important;cursor:pointer;text-decoration:none}
+.pp-b a{background:#fff;color:#1f4a32!important;border:1.5px solid #1f4a32}
+@media(max-width:760px){.mapv{grid-template-rows:420px auto}.mapv .frame{height:420px}}

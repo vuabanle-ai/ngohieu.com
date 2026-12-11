@@ -185,4 +185,25 @@ window.AT_ANH = {
   'nhau': ['1667249731862-e0ea0dd4b291','1633764598906-a30db6bdf692','1761138785122-84d9af99b111'],
   'khu': ['1763703396043-cc821fcc4bc2','1778057522012-0071acdce1dc','1611854064186-d8dccbccb031']
 };
+// Tọa độ cụm ẩm thực (lấy trên Google Maps). Quán được gán cụm theo địa chỉ; ghim là vị trí cụm, chỉ đường dẫn tới đúng quán.
+window.AT_CUM = {
+  'ecopark': [
+    { id:'pho-truc', ten:'Phố Trúc', ll:[20.97317,105.92355], k:['phố trúc','pho truc'] },
+    { id:'thao-nguyen', ten:'Thảo Nguyên', ll:[20.95077,105.93976], k:['thảo nguyên'] },
+    { id:'marina', ten:'Marina – Thủy Nguyên', ll:[20.94982,105.93831], k:['thủy nguyên','thuỷ nguyên','marina'] },
+    { id:'eco-khac', ten:'Khu đô thị Ecopark', ll:[20.95776,105.93692], k:[] }
+  ],
+  'vinhomes-ocean-park-1': [
+    { id:'vincom-op', ten:'Vincom Mega Mall Ocean Park', ll:[20.99380,105.96036], k:['vincom'] },
+    { id:'hai-au', ten:'Phố Hải Âu', ll:[20.99281,105.95488], k:['hải âu','ha01','ha10'] },
+    { id:'sao-bien-op1', ten:'Sao Biển', ll:[20.99500,105.95872], k:['sao biển','sb11'] },
+    { id:'toa-s', ten:'Chân đế các tòa S – P', ll:[20.99366,105.94258], k:['s2.','s201','s215','s212','tòa s','tòa p','toà'] }
+  ],
+  'vinhomes-ocean-park-2': [
+    { id:'cha-la', ten:'Chà Là – Sao Biển – Ngọc Trai', ll:[20.95243,105.96085], k:[] }
+  ],
+  'vinhomes-ocean-park-3': [
+    { id:'grand-world', ten:'Grand World', ll:[20.95441,105.97901], k:[] }
+  ]
+};
 window.AT_CAPNHAT = '11/12/2026';

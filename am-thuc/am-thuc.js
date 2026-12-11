@@ -90,6 +90,7 @@
   }
 
   function ve() {
+    if (LM) { try { LM.remove(); } catch (e) {} LM = null; }
     const r = loc();
     $('#dem').textContent = r.length + ' ' + T('quan') + ' · ' + K.ten;
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
@@ -98,9 +99,8 @@
     if (st.v === 'list') { o.innerHTML = '<div class="list">' + r.map(the).join('') + '</div>'; return; }
     let x = r.find(y => y.id === st.sel) || null;
     o.innerHTML = '<div class="mapv"><div class="side">' + r.map(y => '<div class="mi' + (x && x.id === y.id ? ' sel' : '') + '" data-id="' + y.id + '"><span class="ic">' + L[y.c].ic + '</span><span><b>' + esc(y.n) + '</b><small>' + esc(y.a) + '</small></span></div>').join('') +
-      '</div><div class="frame"><iframe title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + embed(x) + '"></iframe>' +
-      (x ? '<a class="dir-ov" href="' + linkDir(x) + '" target="_blank" rel="noopener" aria-label="' + T('chiduong') + ' ' + esc(x.n) + '"><span>🧭 ' + T('bamdi') + '</span></a>' : '') +
-      (x ? '<div class="cap"><b>' + L[x.c].ic + ' ' + esc(x.n) + '</b><div class="bt">' + nut(x) + '</div></div>' : '') + '</div></div>';
+      '</div><div class="frame"><div id="lmap"></div><div class="map-note">📍 ' + (lang === 'vi' ? 'Ghim theo cụm ẩm thực · bấm ghim xem quán, bấm “Chỉ đường” để đi tới đúng quán' : 'Pins show food clusters · tap for places & directions') + '</div></div></div>';
+    veBanDo(r, x);
   }
 
   // Trang chi tiết quán: ảnh, thông tin, thực đơn, bản đồ chỉ đường, fanpage
@@ -142,7 +142,42 @@
     d.querySelectorAll('[data-anh]').forEach(im => im.onclick = () => { $('#ctAnh').src = im.dataset.anh; d.scrollTop = 0; });
     try { history.replaceState(null, '', '#' + x.id); } catch (e) {}
   }
+  // Bản đồ ẩm thực (Leaflet + OpenStreetMap)
+  let LM = null, LL = null, MK = {};
+  const cumCua = x => { const ds = (window.AT_CUM || {})[KHU] || []; const a = bo(x.a); return ds.find(c => c.k.some(k => a.includes(bo(k)))) || ds[ds.length - 1]; };
+  function taiLeaflet() {
+    if (window.L && window.L.map) return Promise.resolve();
+    if (taiLeaflet.p) return taiLeaflet.p;
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    return taiLeaflet.p = new Promise((ok, loi) => { const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload = ok; sc.onerror = loi; document.head.appendChild(sc); });
+  }
+  function popupCum(c, ds) {
+    return '<div class="pp"><b class="pp-t">📍 ' + esc(c.ten) + ' · ' + ds.length + ' ' + T('quan') + '</b><div class="pp-l">' + ds.map(y => '<div class="pp-i' + (st.sel === y.id ? ' sel' : '') + '"><span>' + L[y.c].ic + ' ' + esc(y.n) + '<small>' + esc(y.a) + '</small></span><span class="pp-b"><button type="button" data-xem="' + y.id + '">' + T('xem') + '</button><a href="' + linkDir(y) + '" target="_blank" rel="noopener">🧭</a></span></div>').join('') + '</div></div>';
+  }
+  function veBanDo(r, x) {
+    taiLeaflet().then(() => {
+      const el = document.getElementById('lmap'); if (!el) return;
+      LM = window.L.map(el, { scrollWheelZoom: true, zoomControl: true });
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(LM);
+      const nhom = {}; r.forEach(y => { const c = cumCua(y); if (!c) return; (nhom[c.id] = nhom[c.id] || { c, ds: [] }).ds.push(y); });
+      MK = {}; const b = [];
+      Object.values(nhom).forEach(({ c, ds }) => {
+        const ic = window.L.divIcon({ className: 'pin', html: '<div class="pin-b"><span>' + (L[ds[0].c] || {}).ic + '</span><em>' + ds.length + '</em></div><i></i>', iconSize: [56, 64], iconAnchor: [28, 62], popupAnchor: [0, -58] });
+        const m = window.L.marker(c.ll, { icon: ic, title: c.ten }).addTo(LM).bindPopup(popupCum(c, ds), { maxWidth: 320, minWidth: 260, className: 'pp-w' });
+        MK[c.id] = m; b.push(c.ll);
+      });
+      if (b.length > 1) LM.fitBounds(b, { padding: [50, 50], maxZoom: 16 }); else if (b.length) LM.setView(b[0], 16);
+      if (x) { const c = cumCua(x); if (MK[c.id]) { LM.setView(c.ll, 16); MK[c.id].openPopup(); } }
+    }).catch(() => { const el = document.getElementById('lmap'); if (el) el.innerHTML = '<iframe title="Bản đồ" src="' + embed(null) + '" style="border:0;width:100%;height:100%"></iframe>'; });
+  }
   function chonQuan(id) {
+    if (st.v === 'map' && LM && document.getElementById('lmap')) {
+      st.sel = id; document.querySelectorAll('.mi').forEach(m => m.classList.toggle('sel', m.dataset.id === id));
+      const x = DS.find(y => y.id === id), c = cumCua(x);
+      if (MK[c.id]) { LM.setView(c.ll, 16); MK[c.id].setPopupContent(popupCum(c, loc().filter(y => cumCua(y).id === c.id))); MK[c.id].openPopup(); }
+      if (innerWidth <= 760) document.querySelector('.mapv .frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     st.sel = id; st.v = 'map'; ve();
     const el = document.querySelector('.mi.sel'); if (el && innerWidth > 760) el.scrollIntoView({ block: 'nearest' });
     if (innerWidth <= 760) document.querySelector('.mapv').scrollIntoView({ behavior: 'smooth', block: 'start' });
