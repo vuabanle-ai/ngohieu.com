@@ -28,8 +28,8 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Tài khoản quản trị duy nhất (số 0914 669 669, tạo ngày 11/12/2026).
-    function laAdmin() { return request.auth != null && request.auth.uid == '7V0z72AvhMPLL0ckjR7HppARYcm2'; }
+    // Tài khoản quản trị duy nhất (số 0914 669 669, tạo lại ngày 12/12/2026).
+    function laAdmin() { return request.auth != null && request.auth.uid == 'zTYvtucOfFNFn5GV2nfu8w955Xu1'; }
 
     // Văn phòng ảo (ngohieu.com/van-phong-ao/): chỉ quản trị và nhân sự đã được cấp số điện thoại mới vào được.
     // Danh sách số được phép nằm ở vp_members/{email đăng nhập}, chỉ quản trị thêm hoặc bớt.
