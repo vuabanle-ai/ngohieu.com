@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/am-thuc/am-thuc.css?v=1">
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<title>Ẩm thực Ecopark, Vinhomes Ocean Park 1, 2, 3 – Ăn gì ở đâu? | Ngô Hiếu</title>
+<meta name="description" content="Danh bạ quán ăn, nhà hàng, cà phê ở Ecopark, Vinhomes Ocean Park 1, Ocean Park 2 và Ocean Park 3: tìm theo món, theo buổi, xem bản đồ và chỉ đường.">
+<link rel="canonical" href="https://ngohieu.com/am-thuc/">
+<meta property="og:title" content="Ẩm thực Ecopark & Vinhomes Ocean Park – Ngô Hiếu">
+<meta property="og:url" content="https://ngohieu.com/am-thuc/">
+</head>
+<body>
+<header class="hd"><div class="wrap">
+ <a class="lg" href="/" aria-label="Trang chủ ngohieu.com">N</a>
+ <div><h1>Ẩm thực cùng Ngô Hiếu</h1><small>Có “hiếu” với nhà – có “hiếu” với bụng</small></div>
+ <nav><a class="hide-s" href="/">Trang chủ</a><a class="hide-s" href="/du-an/">Dự án</a><a class="hide-s" href="/tim-can-re/">Tìm căn rẻ</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+ <h2>Hôm nay ăn gì, ở khu nào?</h2>
+ <p>Chọn khu đô thị để xem quán ăn, nhà hàng, cà phê: lọc theo món, theo buổi sáng – trưa – tối, xem bản đồ và chỉ đường tận nơi.</p>
+</div></section>
+<main class="wrap" style="padding-bottom:110px">
+ <div class="khu-grid" id="grid"></div>
+ <p class="note"><b>Mẹo:</b> trong từng khu, bấm vào linh vật 🧑‍🍳 ở góc màn hình để Hiếu gợi ý ngẫu nhiên một quán đang mở cửa.</p>
+ <div class="cta"><div><h2>Tìm nhà gần quán ngon?</h2><p>Ngô Hiếu – Cố vấn BĐS Cao cấp: quỹ căn Ecopark, Ocean Park 1, 2, 3 cập nhật hằng ngày.</p></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn red" href="/du-an/">Xem dự án</a><a class="btn line" style="color:var(--ink)" href="https://zalo.me/0914669669" target="_blank" rel="noopener">💬 Zalo 0914.669.669</a></div></div>
+</main>
+<nav class="bn" aria-label="Điều hướng">
+ <a href="/"><span>🏠</span>Trang chủ</a>
+ <a href="/am-thuc/" class="on"><span>🍜</span>Ẩm thực</a>
+ <a href="/du-an/"><span>🏢</span>Dự án</a>
+ <a href="https://zalo.me/0914669669" target="_blank" rel="noopener"><span>📞</span>Zalo</a>
+</nav>
+<script src="/am-thuc/data.js?v=1"></script>
+<script>
+(function(){
+ var MAU={"ecopark": "linear-gradient(135deg,#1f7a4d,#2fa36b)", "vinhomes-ocean-park-1": "linear-gradient(135deg,#0b5fa5,#2b8ad6)", "vinhomes-ocean-park-2": "linear-gradient(135deg,#a3123a,#e31b23)", "vinhomes-ocean-park-3": "linear-gradient(135deg,#7a4b00,#c98a12)"};
+ var g=document.getElementById('grid');
+ g.innerHTML=Object.keys(AT_KHU).map(function(k){
+  var K=AT_KHU[k],ds=AT_QUAN[k]||[],dem={};ds.forEach(function(x){dem[x.c]=(dem[x.c]||0)+1});
+  var ic=Object.keys(AT_LOAI).filter(function(c){return dem[c]}).map(function(c){return '<span class="t">'+AT_LOAI[c].ic+' '+AT_LOAI[c].vi+' '+dem[c]+'</span>'}).join('');
+  return '<a class="kc" href="/am-thuc/'+k+'/"><div class="top2" style="background:'+MAU[k]+'"><small>'+ds.length+' địa điểm</small><h3>'+K.ten+'</h3></div><div class="bd"><p>'+K.mo+'</p><div class="ic">'+ic+'</div><span class="go">Xem quán →</span></div></a>';
+ }).join('');
+})();
+</script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+</body>
+</html>

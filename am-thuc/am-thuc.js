@@ -1,0 +1,145 @@
+// Danh bạ ẩm thực ngohieu.com/am-thuc – trang từng khu
+(() => {
+  const KHU = document.body.dataset.khu;
+  const K = AT_KHU[KHU], L = AT_LOAI, DS = (AT_QUAN[KHU] || []).slice();
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+
+  const TX = {
+    vi: { tim:'Tìm quán hoặc món: phở, lẩu, cà phê…', tatca:'Tất cả', moiluc:'Mọi lúc', sang:'Sáng', trua:'Trưa', chieu:'Chiều', toi:'Tối', dem:'Đêm', dangmo:'Đang mở',
+      quan:'quán', ds:'Danh sách', bd:'Bản đồ', mo:'Đang mở', dong:'Đã đóng', nr:'Giờ chưa xác minh', chiduong:'Chỉ đường', anh:'Xem ảnh', goi:'Gọi', fb:'Fanpage',
+      khong:'Chưa có quán phù hợp. Thử bỏ bớt bộ lọc nhé.', goiy:'Hôm nay ăn gì?', doi:'Đổi món khác', xem:'Xem quán', hoi:'Để Hiếu gợi ý một quán nhé!',
+      gia:'Giá', mon:'Món nổi bật', uoc:'giờ ước tính' },
+    en: { tim:'Search a place or dish: pho, hotpot, coffee…', tatca:'All', moiluc:'Any time', sang:'Morning', trua:'Noon', chieu:'Afternoon', toi:'Evening', dem:'Night', dangmo:'Open now',
+      quan:'places', ds:'List', bd:'Map', mo:'Open', dong:'Closed', nr:'Hours unverified', chiduong:'Directions', anh:'Photos', goi:'Call', fb:'Page',
+      khong:'No matching places. Try removing a filter.', goiy:'What to eat today?', doi:'Another pick', xem:'View place', hoi:'Let Hiếu pick a place for you!',
+      gia:'Price', mon:'Known for', uoc:'estimated hours' }
+  };
+  let lang = (() => { try { return localStorage.getItem('at_lang') || 'vi'; } catch (e) { return 'vi'; } })();
+  const T = k => TX[lang][k];
+
+  const BUOI = [['all',null],['now',null],['sang',[6,10.5]],['trua',[10.5,14]],['chieu',[14,17]],['toi',[17,21]],['dem',[21,24]]];
+  const st = { q:'', c:'all', b:'all', v:'list', sel:null };
+
+  const gio = x => x.h || (L[x.c] && L[x.c].gio) || [[8,21]];
+  const nowH = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+  const moLuc = (x, t) => gio(x).some(([a, b]) => t >= a && t < b);
+  const giao = (x, [a, b]) => gio(x).some(([p, q]) => p < b && q > a);
+  const fmt = h => { const g = Math.floor(h), m = Math.round((h - g) * 60); return (g === 24 ? '24' : String(g).padStart(2,'0')) + ':' + String(m).padStart(2,'0'); };
+  const gioTxt = x => x.h ? x.h.map(([a,b]) => (a === 0 && b === 24) ? '24/7' : fmt(a) + '–' + fmt(b)).join(', ') : '';
+  const mapQ = x => encodeURIComponent(x.n + ', ' + x.a + ', ' + K.gm);
+  const linkMap = x => 'https://www.google.com/maps/search/?api=1&query=' + mapQ(x);
+  const embed = x => 'https://maps.google.com/maps?q=' + (x ? mapQ(x) : encodeURIComponent(K.gm)) + '&z=' + (x ? 17 : 15) + '&output=embed';
+
+  function loc() {
+    const q = bo(st.q).trim(), t = nowH();
+    return DS.filter(x => {
+      if (st.c !== 'all' && x.c !== st.c) return false;
+      if (st.b === 'now' && !moLuc(x, t)) return false;
+      const b = BUOI.find(y => y[0] === st.b);
+      if (b && b[1] && !giao(x, b[1])) return false;
+      if (q && !bo([x.n, x.a, x.m, L[x.c].vi, L[x.c].en, x.x].join(' ')).includes(q)) return false;
+      return true;
+    });
+  }
+
+  function trangThai(x) {
+    if (!x.h) return '<span class="st nr">' + T('nr') + '</span>';
+    return moLuc(x, nowH()) ? '<span class="st mo">● ' + T('mo') + '</span>' : '<span class="st dong">' + T('dong') + '</span>';
+  }
+  function nut(x) {
+    let s = '<a class="pri" href="' + linkMap(x) + '" target="_blank" rel="noopener">📍 ' + T('chiduong') + '</a>';
+    s += '<a href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + T('anh') + '</a>';
+    if (x.t) s += '<a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">📞 ' + T('goi') + '</a>';
+    if (x.w) s += '<a href="' + esc(x.w) + '" target="_blank" rel="noopener nofollow">🌐 ' + T('fb') + '</a>';
+    return s;
+  }
+  function the(x) {
+    const l = L[x.c];
+    const gt = gioTxt(x);
+    return '<article class="cd' + (st.sel === x.id ? ' sel' : '') + '" data-id="' + x.id + '">' +
+      '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '"><span class="ic">' + l.ic + '</span><span class="lb">' + l[lang] + '</span>' + trangThai(x) + '</div>' +
+      '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + '</div>' +
+      (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
+      '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.p ? '<span class="t">💰 ' + esc(x.p) + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(x.x) + '</span>' : '') + '</div>' +
+      '<div class="bt">' + nut(x) + '</div></div></article>';
+  }
+
+  function veChip() {
+    const dem = {}; DS.forEach(x => dem[x.c] = (dem[x.c] || 0) + 1);
+    let s = '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>';
+    Object.keys(L).forEach(k => { if (dem[k]) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + '">' + L[k].ic + ' ' + L[k][lang] + '<em>' + dem[k] + '</em></button>'; });
+    $('#loai').innerHTML = s;
+    $('#buoi').innerHTML = BUOI.map(([k]) => '<button data-b="' + k + '" class="' + (st.b === k ? 'on' : '') + '">' + (k === 'all' ? T('moiluc') : k === 'now' ? '🟢 ' + T('dangmo') : T(k)) + '</button>').join('');
+  }
+
+  function ve() {
+    const r = loc();
+    $('#dem').textContent = r.length + ' ' + T('quan') + ' · ' + K.ten;
+    document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
+    const o = $('#kq');
+    if (!r.length) { o.innerHTML = '<div class="empty">' + T('khong') + '</div>'; return; }
+    if (st.v === 'list') { o.innerHTML = '<div class="list">' + r.map(the).join('') + '</div>'; return; }
+    let x = r.find(y => y.id === st.sel) || null;
+    o.innerHTML = '<div class="mapv"><div class="side">' + r.map(y => '<div class="mi' + (x && x.id === y.id ? ' sel' : '') + '" data-id="' + y.id + '"><span class="ic">' + L[y.c].ic + '</span><span><b>' + esc(y.n) + '</b><small>' + esc(y.a) + '</small></span></div>').join('') +
+      '</div><div class="frame"><iframe title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + embed(x) + '"></iframe>' +
+      (x ? '<div class="cap"><b>' + L[x.c].ic + ' ' + esc(x.n) + '</b><div class="bt">' + nut(x) + '</div></div>' : '') + '</div></div>';
+  }
+
+  function chonQuan(id) {
+    st.sel = id; st.v = 'map'; ve();
+    const el = document.querySelector('.mi.sel'); if (el && innerWidth > 760) el.scrollIntoView({ block: 'nearest' });
+    if (innerWidth <= 760) document.querySelector('.mapv').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function chu() {
+    document.documentElement.lang = lang;
+    $('#q').placeholder = T('tim');
+    $('#btnLang').textContent = lang === 'vi' ? 'EN' : 'VI';
+    $('#sDs').textContent = '☰ ' + T('ds'); $('#sBd').textContent = '🗺️ ' + T('bd');
+    $('#botHoi').textContent = T('hoi');
+    veChip(); ve();
+  }
+
+  // Linh vật "Hiếu" gợi ý món
+  function goiY() {
+    const t = nowH();
+    let pool = loc().filter(x => x.c !== 'khu' && moLuc(x, t));
+    if (!pool.length) pool = loc().filter(x => x.c !== 'khu');
+    if (!pool.length) pool = DS.filter(x => x.c !== 'khu');
+    const x = pool[Math.floor(Math.random() * pool.length)];
+    const b = $('#bubble');
+    b.innerHTML = '<small>' + T('goiy') + '</small><b>' + L[x.c].ic + ' ' + esc(x.n) + '</b><div style="font-size:13.5px;color:var(--mut)">' + esc(x.m || x.a) + '</div>' +
+      '<div class="bt"><button type="button" data-xem="' + x.id + '">' + T('xem') + '</button><button type="button" id="doi">🎲 ' + T('doi') + '</button></div>';
+    b.classList.add('on');
+  }
+
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; veChip(); ve(); return; }
+    const b = e.target.closest('[data-b]'); if (b) { st.b = b.dataset.b; veChip(); ve(); return; }
+    const v = e.target.closest('.seg [data-v]'); if (v) { st.v = v.dataset.v; ve(); return; }
+    if (e.target.closest('#btnLang')) { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('at_lang', lang); } catch (er) {} chu(); return; }
+    if (e.target.closest('#face')) { const bb = $('#bubble'); if (bb.classList.contains('on') && !bb.querySelector('[data-xem]')) goiY(); else if (bb.classList.contains('on')) bb.classList.remove('on'); else goiY(); return; }
+    if (e.target.closest('#doi')) { goiY(); return; }
+    const xm = e.target.closest('[data-xem]'); if (xm) { $('#bubble').classList.remove('on'); st.c = 'all'; st.b = 'all'; st.q = ''; $('#q').value = ''; veChip(); chonQuan(xm.dataset.xem); return; }
+    if (e.target.closest('a')) return;
+    const it = e.target.closest('.mi, .cd'); if (it) chonQuan(it.dataset.id);
+  });
+  $('#q').addEventListener('input', e => { st.q = e.target.value; ve(); });
+  $('#sf').addEventListener('submit', e => e.preventDefault());
+
+  // Gắn tab khu, giới thiệu
+  $('#tabs').innerHTML = Object.keys(AT_KHU).map(k => '<a href="/am-thuc/' + k + '/" class="' + (k === KHU ? 'on' : '') + '">' + AT_KHU[k].ten + ' <span style="opacity:.6">' + (AT_QUAN[k] || []).length + '</span></a>').join('');
+  $('#intro').textContent = K.mo;
+  $('#sb').href = K.saban; $('#sb').textContent = '🏢 ' + K.sabanTen;
+  $('#cn').textContent = AT_CAPNHAT;
+
+  // Dữ liệu có cấu trúc cho Google
+  const ld = { '@context':'https://schema.org', '@type':'ItemList', name:'Ẩm thực ' + K.ten,
+    itemListElement: DS.filter(x => x.c !== 'khu').map((x, i) => ({ '@type':'ListItem', position:i + 1, item:{ '@type':'Restaurant', name:x.n, address:x.a + ', ' + K.full, servesCuisine:x.m || L[x.c].vi, telephone:x.t || undefined } })) };
+  const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+
+  setTimeout(() => { if (!sessionStorage.getItem('at_bot')) { $('#bubble').classList.add('on'); try { sessionStorage.setItem('at_bot', 1); } catch (e) {} } }, 1500);
+  chu();
+})();
