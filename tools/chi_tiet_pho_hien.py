@@ -135,13 +135,13 @@ def extract(ws, src):
 
 
 def pick_prices(gia):
-    """Chọn giá chuẩn, giá thanh toán sớm, giá vay; các giá khác gom vào 1 ô."""
+    """Giá gồm VAT + KPBT, giá thanh toán sớm, giá vay: chỉ lấy cột có tiêu đề đúng nghĩa đó, không thay bằng cột khác."""
     std = tts = vay = None; khac = []
     for name, v in gia:
         u = name.upper()
-        if tts is None and re.search(r'TTS|SỚM|TT NHANH|THANH TOÁN NHANH|1 LẦN|TTN', u): tts = v
-        elif vay is None and re.search(r'VAY|HTLS|ÂN HẠN', u): vay = v
-        elif std is None: std = v
+        if std is None and re.search(r'GỒM VAT|FULL|ALL ?IN|NIÊM YẾT|TỔNG GIÁ', u) and not re.search(r'TTS|VAY|SỚM', u): std = v
+        elif tts is None and re.search(r'TTS|SỚM|TT NHANH|THANH TOÁN NHANH', u): tts = v
+        elif vay is None and re.search(r'VAY', u): vay = v
         else: khac.append(f'{name}: {v:,.0f}'.replace(',', '.'))
     return std, tts, vay, '; '.join(khac)
 
@@ -181,7 +181,7 @@ def write_csv(root, details, quy_path):
 
 
 def write_unit_csv(root, details, quy_path):
-    """Mỗi căn 1 dòng, không ghi tên đại lý: giá thấp nhất mỗi loại giữa các đại lý, 1 link phiếu tính giá."""
+    """Mỗi căn 1 dòng, không ghi tên đại lý: thông số lấy nguyên từ 1 dòng bảng hàng đại lý."""
     import statistics
     q = json.load(open(quy_path, encoding='utf-8'))
     status = {c: 'Còn hàng' for c in q.get('available', {})}
@@ -203,24 +203,13 @@ def write_unit_csv(root, details, quy_path):
     rows = []
     for c, st in status.items():
         ds = by.get(c, [])
-        info = lambda k: next((d[k] for d in ds if d.get(k)), '')
-        vals = [d.get(k, '') for d in ds for k in ('loai', 'tcbg') if d.get(k)]
-        TC = re.compile(r'THÔ|HOÀN THIỆN|HT|BÀN GIAO', re.I)
-        loai = next((v for v in vals if not TC.search(v) and len(v) < 30), '')
-        loai = {'LK': 'Liền kề', 'SH': 'Shophouse', 'BT': 'Biệt thự', 'SL': 'Song lập', 'ĐL': 'Đơn lập'}.get(loai.upper(), loai)
-        tcbg = next((v for v in vals if TC.search(v) and len(v) < 30), '')
-        prices = [pick_prices(d['gia']) for d in ds]
-        def low(i):
-            v = [p[i] for p in prices if p[i]]
-            if not v: return ''
-            m = statistics.median(v)
-            v = [x for x in v if x >= .6 * m]                      # bỏ số nhập nhầm cột (quá thấp)
-            return min(v) if v else ''
-        std = low(0) or old_price.get(c, {}).get('tot', '') or vua_ban.get(c, {}).get('gia', '')
-        ptg = next((d['ptg'] for d in ds if d['ptg'] and ('drive.google' in d['ptg'] or 'docs.google' in d['ptg'])), '') \
-              or info('ptg')
-        rows.append([c, st, loai, tcbg, info('dt') or old_price.get(c, {}).get('dt', ''),
-                     info('dtxd') or old_price.get(c, {}).get('x', ''), info('huong'), std, low(1), low(2), ptg,
+        # Lấy nguyên 1 dòng của 1 bảng hàng (ưu tiên quỹ độc quyền, rồi dòng có nhiều giá nhất):
+        # mọi thông số đúng như bảng hàng ghi, không trộn giữa các đại lý, không tự suy ra.
+        ds = sorted(ds, key=lambda d: (not d['src'].endswith(':dq'), -len(d['gia']), not d['ptg']))
+        d = ds[0] if ds else {}
+        std, tts, vay, _ = pick_prices(d.get('gia', []))
+        rows.append([c, st, d.get('loai', ''), d.get('tcbg', ''), d.get('dt', ''), d.get('dtxd', ''), d.get('huong', ''),
+                     std or '', tts or '', vay or '', d.get('ptg', ''),
                      'Vừa bán' if c in vua_ban else 'Mới' if c in moi else ''])
     rows.sort(key=lambda r: (re.sub(r'-\d+$', '', r[0]), int(re.search(r'\d+$', r[0]).group())))
     path = os.path.join(root, 'du-an', 'bang-hang-tong-hop', 'pho-hien-con-hang.csv')
