@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gửi bán, cho thuê nhà Vinhomes, Ocean Park, Cổ Loa – Ngô Hiếu</title>
+<meta name="description" content="Ký gửi căn hộ, liền kề, biệt thự Vinhomes Ocean Park, Cổ Loa, Riverside… cần bán hoặc cho thuê. Điền thông tin căn, Ngô Hiếu liên hệ lại và đưa căn lên trang tìm căn.">
+<link rel="canonical" href="https://ngohieu.com/gui-ban-cho-thue/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://ngohieu.com/gui-ban-cho-thue/"><meta property="og:title" content="Gửi bán, cho thuê nhà – Ngô Hiếu"><meta property="og:image" content="https://ngohieu.com/assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+body{background:var(--soft)}
+.hd{background:var(--red);color:#fff}
+.hd .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.hd .lg{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:20px;text-decoration:none}
+.hd h1{font-size:21px;font-weight:800}.hd small{display:block;font-size:12px;opacity:.85;font-weight:500}
+.hd nav{margin-left:auto;display:flex;gap:4px}.hd nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:10px}.hd nav a:hover{background:rgba(255,255,255,.15)}
+main.wrap{padding-top:18px;padding-bottom:60px;max-width:720px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.gd input{position:absolute;opacity:0}.gd label{display:block;text-align:center;font-weight:700;font-size:16px;padding:14px;border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.gd input:checked+span{color:var(--red)}.gd label:has(input:checked){border-color:var(--red);background:#fff5f5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{display:flex;flex-direction:column;font-size:13.5px;font-weight:600;color:var(--mut);gap:4px;margin-top:10px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;width:100%;box-sizing:border-box}
+.f textarea{min-height:110px;padding:10px 12px;resize:vertical}
+.f .req::after{content:' *';color:var(--red)}
+.f button{width:100%;margin-top:18px;min-height:52px;font-size:17px}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.ok{display:none;text-align:center;padding:30px 10px}.ok b{font-size:22px;display:block;margin-bottom:8px}
+.loi{color:#c62828;font-weight:600;margin-top:10px;min-height:1em}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.hd nav{display:none}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+ <a class="lg" href="/" aria-label="Trang chủ ngohieu.com">N</a>
+ <div><h1>Gửi bán / cho thuê</h1><small>Ký gửi căn nhà của anh chị cho Ngô Hiếu</small></div>
+ <nav><a href="/">Trang chủ</a><a href="/du-an/">Dự án</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="card">
+ <form class="f" id="fm" novalidate>
+  <div class="gd">
+   <label><input type="radio" name="gd" value="ban" checked><span>🏠 Cần bán</span></label>
+   <label><input type="radio" name="gd" value="thue"><span>🔑 Cho thuê</span></label>
+  </div>
+  <label><span class="req">Dự án</span><input id="da" list="dsDA" placeholder="VD: Vinhomes Ocean Park 2" maxlength="80" required><datalist id="dsDA"></datalist></label>
+  <div class="g2">
+   <label>Mã căn<input id="ma" placeholder="VD: HA3-25 hoặc S1.03-1203" maxlength="30"></label>
+   <label>Loại căn<select id="loai"><option>Căn hộ</option><option>Liền kề</option><option>Shophouse</option><option>Song lập</option><option>Đơn lập</option><option>Tứ lập</option><option>Khác</option></select></label>
+   <label>Diện tích (m²)<input id="dt" type="number" step="0.1" min="0" inputmode="decimal"></label>
+   <label>Phòng ngủ<input id="pn" placeholder="VD: 2PN+1" maxlength="12"></label>
+   <label><span id="lGia" class="req">Giá mong muốn (tỷ)</span><input id="gia" type="number" step="0.001" min="0" inputmode="decimal" required></label>
+   <label>Hướng<input id="huong" placeholder="VD: Đông Nam" maxlength="30"></label>
+  </div>
+  <label>Nội thất / tình trạng<input id="nt" placeholder="VD: Full đồ, đã có sổ" maxlength="40"></label>
+  <label>Mô tả thêm<textarea id="mt" maxlength="2000" placeholder="Vị trí, view, tiến độ thanh toán, thời gian xem nhà…"></textarea></label>
+  <div class="g2">
+   <label><span class="req">Tên anh/chị</span><input id="ten" maxlength="60" autocomplete="name" required></label>
+   <label><span class="req">Số điện thoại / Zalo</span><input id="sdt" inputmode="tel" maxlength="14" autocomplete="tel" required></label>
+  </div>
+  <div class="loi" id="loi"></div>
+  <button class="btn red" type="submit" id="gui">Gửi thông tin căn</button>
+  <p class="note">Ngô Hiếu sẽ gọi lại xác nhận trong ngày. Căn của anh chị được đưa lên mục tìm căn để khách và môi giới cùng thấy.</p>
+ </form>
+ <div class="ok" id="ok"><b>✅ Đã nhận thông tin căn</b><p>Cảm ơn anh/chị. Ngô Hiếu sẽ liên hệ lại sớm.<br>Cần gấp: <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo 0914.669.669</a></p><p><a class="btn line" href="/gui-ban-cho-thue/">Gửi thêm căn khác</a></p></div>
+</div>
+</main>
+
+<script type="module">
+import { FIREBASE } from '/firebase-config.js?v=2';
+import { PROJECTS } from '/assets/projects.js?v=20261209a';
+const $=id=>document.getElementById(id);
+$('dsDA').innerHTML=PROJECTS.map(p=>`<option value="${p.name.replace(/"/g,'&quot;')}">`).join('');
+const gd=()=>document.querySelector('input[name=gd]:checked').value;
+document.querySelectorAll('input[name=gd]').forEach(r=>r.addEventListener('change',()=>{$('lGia').textContent=gd()==='thue'?'Giá thuê (triệu/tháng)':'Giá mong muốn (tỷ)'}));
+const num=v=>parseFloat(String(v).replace(',','.'))||0;
+$('fm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loi').textContent='';
+ const th=gd()==='thue',sdt=$('sdt').value.replace(/\D/g,''),ten=$('ten').value.trim(),da=$('da').value.trim(),g=num($('gia').value);
+ if(!da)return $('loi').textContent='Anh/chị nhập tên dự án giúp em.';
+ if(!g)return $('loi').textContent='Anh/chị nhập giá mong muốn.';
+ if(!ten)return $('loi').textContent='Anh/chị nhập tên.';
+ if(sdt.length<9||sdt.length>12)return $('loi').textContent='Số điện thoại chưa đúng.';
+ const gia=Math.round(g*(th?1e6:1e9));
+ if(gia>=1e12)return $('loi').textContent='Giá chưa đúng.';
+ const dt=num($('dt').value),loai=$('loai').value,pn=$('pn').value.trim(),ma=$('ma').value.trim(),huong=$('huong').value.trim(),nt=$('nt').value.trim(),mt=$('mt').value.trim();
+ const nd=[(th?'Cho thuê':'Cần bán')+' '+loai+(ma?' '+ma:'')+' – '+da,dt?dt+' m²':'',pn,huong?'Hướng '+huong:'',nt,'Giá '+(th?g+' triệu/tháng':g+' tỷ'),mt,'Chủ nhà: '+ten].filter(Boolean).join(' · ');
+ $('gui').disabled=true;$('gui').textContent='Đang gửi…';
+ try{
+  const V='10.12.2';
+  const [{initializeApp},F]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-lite.js`)]);
+  const db=F.getFirestore(initializeApp(FIREBASE,'gui-ban'));
+  await F.addDoc(F.collection(db,'hang_cho'),{ma:ma.slice(0,30),du_an:da.slice(0,80),gd:th?'thue':'ban',loai,pn:pn.slice(0,12),dt:dt>0&&dt<100000?dt:0,gia,huong:huong.slice(0,30),nt:nt.slice(0,40),sdt:sdt.slice(0,12),nd:nd.slice(0,3000),nguon:'Chủ nhà ký gửi',link:'',nguoi:ten.slice(0,80),ban:false,t:F.serverTimestamp()});
+  try{gtag('event','gui_ban_cho_thue',{gd:th?'thue':'ban'})}catch(_){}
+  $('fm').style.display='none';$('ok').style.display='block';scrollTo(0,0);
+ }catch(err){$('loi').textContent='Chưa gửi được ('+(err.code||err.message)+'). Anh/chị nhắn Zalo 0914.669.669 giúp em.';$('gui').disabled=false;$('gui').textContent='Gửi thông tin căn'}
+});
+</script>
+</body>
+</html>
