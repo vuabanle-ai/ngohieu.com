@@ -1,5 +1,5 @@
 {
- "updated": "22:16 11/12/2026",
+ "updated": "22:21 11/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -225,7 +225,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "THP",
    "VHS",
    "VIC"
@@ -240,12 +239,10 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
-   "VIC",
-   "VSR"
+   "VIC"
   ],
   "TC1-66": [
    "EC",
@@ -1139,7 +1136,6 @@
     "DML",
     "MG",
     "NSL",
-    "RM",
     "VIC"
    ],
    "boi_do": [
@@ -1153,7 +1149,6 @@
     "DML",
     "MG",
     "NSL",
-    "RM",
     "SSM",
     "VIC"
    ],
