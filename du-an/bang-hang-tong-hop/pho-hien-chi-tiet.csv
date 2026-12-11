@@ -202,7 +202,6 @@ TC1-78,Check hàng,DML,Độc quyền,LK,Thô,70.0,238.0,,7296745630,,,Giá trư
 TC1-78,Check hàng,DMLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Check hàng,DV,Độc quyền,LK,,70.0,238.0,,7296000000,6703000000,7495000000,Tttđ: 7.259.000.000,
 TC1-78,Check hàng,EC,,LK,Thô,70.0,238.0,,7296745630,6703989382,7518773323,Giá chư vat: 6.767.589.527,
-TC1-78,Check hàng,MH,,LK,Thô,70.0,238.0,,7296745630,6704000000,7519000000,Giá tttđ tạm tính: 7.260.000.000,https://docs.google.com/spreadsheets/d/16SKsZHu7xDtVrxsrjV9L1LkgcKTw2OEIGbABcjMdr8A/edit?usp=drivesdk
 TC1-78,Check hàng,MVQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Check hàng,NSL,Độc quyền,,,,,,,,,,
 TC1-78,Check hàng,NSLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
