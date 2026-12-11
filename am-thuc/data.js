@@ -341,7 +341,26 @@ window.AT_QUAN = {
     { id:"o1-laika",ll:[20.994477,105.954648],n:"Laika Cafe",c:"ca-phe",a:"Sao Biển SB11.63, Vinhomes Ocean Park",h:null,m:"Cà phê; không gian rộng, hợp làm việc nhóm",p:"Trung bình",w:"https://www.facebook.com/profile.php?id=61587883792042" },
     { id:"o1-highlands",n:"Highlands Coffee – Sao Biển",c:"ca-phe",a:"Sao Biển 22-32, Vinhomes Ocean Park",h:[[7,23]],m:"Cà phê, trà, bánh",p:"Trung bình",t:"024 5678 0007",x:"Biệt thự view hồ",w:"https://www.facebook.com/highlandscoffeevietnam" },
     { id:"o1-cong",ll:[20.990396,105.951375],n:"Cộng Cà Phê",c:"ca-phe",a:"Số 139 Hải Âu 01, Vinhomes Ocean Park",h:null,m:"Cà phê cốt dừa, đồ uống kiểu bao cấp",p:"Trung bình" },
-    { id:"o1-vincom-t4",n:"Vincom Mega Mall – tầng 4",c:"khu",a:"Vincom Mega Mall Ocean Park, Gia Lâm",h:[[10,21.5]],m:"Tầng tập trung nhà hàng: lẩu, nướng, món Việt, đồ ăn nhanh",p:"Đủ mức",x:"Tiện cho gia đình có trẻ nhỏ" }
+    { id:"o1-vincom-t4",n:"Vincom Mega Mall – tầng 4",c:"khu",a:"Vincom Mega Mall Ocean Park, Gia Lâm",h:[[10,21.5]],m:"Tầng tập trung nhà hàng: lẩu, nướng, món Việt, đồ ăn nhanh",p:"Đủ mức",x:"Tiện cho gia đình có trẻ nhỏ" },
+    { id:'o1-bep-2-co-tam', n:'Bếp 2 Cô Tấm', c:'com', a:'Tầng trệt tòa S2.10, Vinhomes Ocean Park', h:[[10,15]], m:'Cơm trưa văn phòng', p:'35.000 – 55.000đ', t:'0977 463 490' },
+    { id:'o1-com-tho', n:'Cơm Thố Anh Nguyễn', c:'com', a:'HA02-37, Vinhomes Ocean Park', h:[[9.5,22]], m:'Cơm thố', p:'38.000 – 75.000đ', t:'097 214 99 33' },
+    { id:'o1-haochi', n:'HaoChi Dimsum', c:'nha-hang', a:'Hải Âu 1-27, Vinhomes Ocean Park', h:null, m:'Dimsum, há cảo, bánh bao, món Đài Loan – Quảng Đông', p:'150.000 – 350.000đ/người' },
+    { id:'o1-king-bbq', n:'King BBQ Buffet', c:'nuong', a:'L4-16-17, Vincom Mega Mall Ocean Park', h:null, m:'Buffet nướng lẩu Hàn Quốc', p:'250.000 – 500.000đ/người' },
+    { id:'o1-thaiexpress', n:'ThaiExpress', c:'nha-hang', a:'L22-23 tầng 4, Vincom Mega Mall Ocean Park', h:null, m:'Món Thái', p:'Trung bình' },
+    { id:'o1-sushimi-koto', n:'Sushimi Koto', c:'nha-hang', a:'S1.08 The Sapphire 1, Vinhomes Ocean Park', h:null, m:'Sushi, sashimi, món Nhật', p:'Trung bình' },
+    { id:'o1-sammy', n:'Nhà hàng Sammy', c:'nha-hang', a:'133 Hải Âu (HA2.133), Vinhomes Ocean Park', h:[[7,23]], m:'Món Việt, món Á', p:'Trung bình' },
+    { id:'o1-lang-chai', n:'Làng chài Hạ Long', c:'hai-san', a:'Tòa S1.01, Vinhomes Ocean Park', h:[[6,14],[17,22]], m:'Hải sản, bún – bánh đa hải sản', p:'Trung bình' },
+    { id:'o1-ngan-cua-dong', n:'Ngan Cửa Đông', c:'nha-hang', a:'Tòa S1.01, Vinhomes Ocean Park', h:null, m:'Ngan các món, bún ngan', p:'Bình dân' },
+    { id:'o1-ngan-pho', n:'Ngan Phố – Ocean Park', c:'nha-hang', a:'Vinhomes Ocean Park', h:null, m:'Ngan, bún miến ngan', p:'Bình dân' },
+    { id:'o1-the-hue', n:'The Hue', c:'nha-hang', a:'Nội khu tòa S2.12, Vinhomes Ocean Park', h:[[9,21.5]], m:'Món Huế', p:'Trung bình' },
+    { id:'o1-don-chicken', n:'Don Chicken', c:'ga', a:'33 San Hô 05, Vinhomes Ocean Park', h:null, m:'Gà rán Hàn Quốc', p:'Trung bình' },
+    { id:'o1-pizza-asahi', n:'Pizza Asahi', c:'pizza', a:'Vinhomes Ocean Park', h:null, m:'Pizza, món Ý', p:'Trung bình' },
+    { id:'o1-minori', n:'Minori', c:'nha-hang', a:'Vinhomes Ocean Park', h:null, m:'Món Nhật', p:'Trung bình' },
+    { id:'o1-oliver', n:'Tiệm Bánh Oliver', c:'ca-phe', a:'S215/01S16, Vinhomes Ocean Park', h:null, m:'Bánh ngọt, đồ uống; view bể bơi', p:'Trung bình', t:'0813 132 525', w:'https://www.facebook.com/oliver.huonghoa' },
+    { id:'o1-le-path', n:'Le Path Coffee', c:'ca-phe', a:'Biệt thự 01-02 San Hô, Vinhomes Ocean Park', h:null, m:'Cà phê, chỗ ngồi làm việc', p:'Trung bình' },
+    { id:'o1-shaballa', n:'Shaballa Coffee & Tea', c:'ca-phe', a:'Tòa S202, Vinhomes Ocean Park', h:[[7,23]], m:'Cà phê, trà', p:'Bình dân', t:'0967 145 888', w:'https://www.facebook.com/ShaballaCoffeeTea.VinHome' },
+    { id:'o1-tocotoco', n:'Trà sữa Tocotoco R1.01', c:'tra-sua', a:'Tòa R1.01, Vinhomes Ocean Park', h:[[9,22.5]], m:'Trà sữa', p:'Bình dân' },
+    { id:'o1-hai-au-pho-di-bo', n:'Phố đi bộ Hải Âu', c:'khu', a:'Phân khu Hải Âu, Vinhomes Ocean Park', h:[[8,22]], m:'Dãy nhà hàng, cà phê bên hồ trung tâm 24,5 ha', p:'Đủ mức', x:'Tối cuối tuần đông vui' }
   ],
   'vinhomes-ocean-park-2': [
     { id:"o2-pho-ly-quoc-su",n:"Phở Lý Quốc Sư",c:"pho",a:"Chà Là 15-42, Vinhomes Ocean Park 2",h:[[6,21]],m:"Phở bò kiểu Hà Nội, nước dùng thanh",p:"Từ 40.000đ",t:"091 193 19 21",menu:[["Phở bò","từ 40.000đ"]] },
@@ -355,7 +374,13 @@ window.AT_QUAN = {
     { id:"o2-lau-nuong-tuoi",n:"Lẩu Nướng Tươi BBQ",c:"lau",a:"K-Town, Vinhomes Ocean Park 2",h:[[9,23]],m:"Lẩu, nướng",p:"Trung bình",w:"https://www.facebook.com/profile.php?id=61596308219123" },
     { id:"o2-kinh-do-anh-sang",n:"Quảng trường Kinh đô Ánh Sáng",c:"khu",a:"Vinhomes Ocean Park 2",h:[[8,22]],m:"Nhiều nhà hàng, cà phê quanh quảng trường",p:"Đủ mức" },
     { id:"o2-little-hk",n:"Phố Little Hong Kong",c:"khu",a:"Vinhomes Ocean Park 2",h:[[8,22]],m:"Dãy shophouse có nhà hàng, cà phê, siêu thị",p:"Đủ mức" },
-    { id:"o2-ktown",n:"K-Town",c:"khu",a:"Vinhomes Ocean Park 2",h:[[9,22]],m:"Phố phong cách Hàn Quốc, quán ăn Hàn",p:"Đủ mức" }
+    { id:"o2-ktown",n:"K-Town",c:"khu",a:"Vinhomes Ocean Park 2",h:[[9,22]],m:"Phố phong cách Hàn Quốc, quán ăn Hàn",p:"Đủ mức" },
+    { id:'o2-zozo', n:'Zozo BBQ K-Town', c:'nuong', a:'PĐ7.KT-01, K-Town, Vinhomes Ocean Park 2', h:null, m:'Buffet nướng – lẩu', p:'Trung bình' },
+    { id:'o2-yuki', n:'Yuki Food & Drink', c:'com', a:'Lagoon Food Paradise, biển hồ tạo sóng, Vinhomes Ocean Park 2', h:null, m:'Cơm gọi món, set trưa, đồ uống', p:'Bình dân' },
+    { id:'o2-lagoon', n:'Lagoon Food Paradise', c:'khu', a:'Biển hồ tạo sóng, Vinhomes Ocean Park 2', h:[[9,22]], m:'Cụm quán ăn, đồ uống cạnh biển hồ', p:'Đủ mức' },
+    { id:'o2-thuy-ta', n:'Nhà hàng Thủy Tạ', c:'nha-hang', a:'Cạnh Royal Wave Park, Vinhomes Ocean Park 2', h:null, m:'Món Á – Âu, view biển tạo sóng', p:'Trung bình – cao' },
+    { id:'o2-san-ho', n:'Nhà hàng San Hô', c:'hai-san', a:'Vinhomes Ocean Park 2', h:null, m:'Hải sản tươi sống', p:'Trung bình – cao' },
+    { id:'o2-hoa-ban', n:'Hoa Ban Tây Bắc', c:'nha-hang', a:'Vinhomes Ocean Park 2', h:null, m:'Món Tây Bắc', p:'Trung bình' }
   ],
   'vinhomes-ocean-park-3': [
     { id:"o3-long-wang",ll:[20.956939,105.983058],n:"Lẩu hấp thủy nhiệt Long Wang",c:"lau",a:"Grand World, Vinhomes Ocean Park 3",h:[[10,22]],m:"Lẩu hấp kiểu Hồng Kông: cá, nghêu, ốc, nấm",p:"Trung bình – cao" },
@@ -384,7 +409,16 @@ window.AT_QUAN = {
     { id:"o3-trung-nguyen",n:"Trung Nguyên Legend",c:"ca-phe",a:"Grand World, Vinhomes Ocean Park 3",h:null,m:"Cà phê, cà phê đóng gói",p:"Trung bình" },
     { id:"o3-katinat",ll:[20.955938,105.980937],n:"Katinat",c:"ca-phe",a:"PT.TV-15, Grand World",h:null,m:"Trà sữa, trà trái cây",p:"Trung bình",w:"https://www.facebook.com/katinat.vn" },
     { id:"o3-nong",ll:[20.953482,105.976169],n:"Trà sữa Nọng",c:"ca-phe",a:"PT1.TV-05, Grand World",h:null,m:"Trà sữa",p:"Bình dân" },
-    { id:"o3-grand-world",n:"Grand World – phố ẩm thực",c:"khu",a:"Grand World, Vinhomes Ocean Park 3",h:[[8,23]],m:"Hàng trăm quán dọc sông Venice và các dãy phố",p:"Đủ mức",x:"Tối cuối tuần rất đông, nên đặt bàn trước" }
+    { id:"o3-grand-world",n:"Grand World – phố ẩm thực",c:"khu",a:"Grand World, Vinhomes Ocean Park 3",h:[[8,23]],m:"Hàng trăm quán dọc sông Venice và các dãy phố",p:"Đủ mức",x:"Tối cuối tuần rất đông, nên đặt bàn trước" },
+    { id:'o3-texgrill', n:'TexGrill', c:'nha-hang', a:'PT2.TV-18, Grand World', h:null, m:'Bít tết, món Âu', p:'Trung bình – cao', t:'0221 3992 699', w:'https://texgrill.vn' },
+    { id:'o3-kombo', n:'Cơm niêu Kombo', c:'com', a:'Grand World, Vinhomes Ocean Park 3', h:null, m:'Cơm niêu', p:'Trung bình' },
+    { id:'o3-asahi-sushi', n:'Asahi Sushi', c:'nha-hang', a:'Shophouse PT 86-88, The Venice, Grand World', h:null, m:'Sushi, món Nhật', p:'Trung bình – cao' },
+    { id:'o3-yuki-mien-trung', n:'Yuki – Món ngon miền Trung', c:'nha-hang', a:'Phố Tây, The Venice, Grand World', h:null, m:'Món miền Trung', p:'Trung bình' },
+    { id:'o3-sao-bien-cf', n:'Sao Biển Cà Phê', c:'ca-phe', a:'Sao Biển, Vinhomes Ocean Park 3', h:null, m:'Cà phê', p:'Trung bình' },
+    { id:'o3-ketot', n:'Ketot Café', c:'ca-phe', a:'Phố Tây, Grand World', h:null, m:'Cà phê', p:'Trung bình' },
+    { id:'o3-shan-mocha', n:'Shan Mocha Tea & Coffee', c:'ca-phe', a:'Phố Tây, The Venice, Grand World', h:null, m:'Trà, cà phê', p:'Trung bình' },
+    { id:'o3-xuong-cafe', n:'Xưởng Cafe Grand World', c:'ca-phe', a:'Phố Tây, The Venice, Grand World', h:null, m:'Cà phê', p:'Trung bình' },
+    { id:'o3-ananda', n:'Tiệm trái cây Hạnh Phúc Ananda', c:'trang-mieng', a:'Phố Tây, The Venice, Grand World', h:null, m:'Trái cây, nước ép', p:'Trung bình' }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
