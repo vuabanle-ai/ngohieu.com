@@ -64,9 +64,15 @@ button.gui:disabled{opacity:.6}
  <label>Fanpage hoặc website <small>(không bắt buộc)</small></label>
  <input type="url" name="web" maxlength="300" placeholder="https://facebook.com/tenquan">
  <label class="chk"><input type="checkbox" name="ship"> Quán có giao hàng (ship) tận nơi</label>
+ <label>Ảnh bìa quán <small>(1 ảnh đẹp nhất – hiện to trên thẻ quán, nên chụp ngang)</small></label>
+ <label class="chon">🖼️ Chọn ảnh bìa<input type="file" id="fileBia" accept="image/*"></label>
+ <div class="anh" id="bia"></div>
  <label>Ảnh quán <small>(tối đa 3 ảnh: mặt tiền, món ăn, không gian)</small></label>
  <label class="chon">📷 Chọn ảnh<input type="file" id="file" accept="image/*" multiple></label>
  <div class="anh" id="anh"></div>
+ <label>Ảnh chụp menu / bảng giá <small>(tối đa 2 ảnh, chụp thẳng, rõ chữ – để cập nhật giá lên web)</small></label>
+ <label class="chon">🧾 Chụp menu<input type="file" id="fileMenu" accept="image/*" multiple></label>
+ <div class="anh" id="menu"></div>
  <label>Ghi chú thêm</label>
  <textarea name="gc" maxlength="1000" placeholder="Khuyến mãi, chỗ đỗ xe, phòng riêng…"></textarea>
  <label class="chk"><input type="checkbox" name="dy" required> Tôi là chủ quán hoặc được quán đồng ý, ảnh do quán tự chụp, và đồng ý cho ngohieu.com đăng thông tin này.</label>
@@ -82,14 +88,14 @@ const $ = id => document.getElementById(id), f = $('f');
 Object.entries(window.AT_LOAI || {}).forEach(([k, v]) => { if (k !== 'khu') $('loai').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + v.ic + ' ' + v.vi + '</option>'); });
 const khu = new URLSearchParams(location.search).get('khu'); if (khu) f.khu.value = khu;
 let ANH = [];
-// Nén ảnh: cạnh dài tối đa 1000px, JPEG, mỗi ảnh dưới ~220 KB
-function nen(file) {
+// Nén ảnh: ảnh bìa 1200px (~150 KB), ảnh quán 900px (~110 KB), ảnh menu 1400px (~220 KB); tổng dưới giới hạn 1 MB/phiếu để đọc rõ giá
+function nen(file, m = 900, toi = 110000) {
   return new Promise((ok, loi) => {
     const r = new FileReader(); r.onerror = loi;
     r.onload = () => { const im = new Image(); im.onerror = loi; im.onload = () => {
-      let w = im.width, h = im.height, m = 1000; if (w > m || h > m) { const s = m / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+      let w = im.width, h = im.height; if (w > m || h > m) { const s = m / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
       const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h);
-      let q = .78, u = c.toDataURL('image/jpeg', q); while (u.length > 260000 && q > .35) { q -= .08; u = c.toDataURL('image/jpeg', q); }
+      let q = .78, u = c.toDataURL('image/jpeg', q); while (u.length > toi && q > .35) { q -= .08; u = c.toDataURL('image/jpeg', q); }
       ok(u);
     }; im.src = r.result; };
     r.readAsDataURL(file);
@@ -97,6 +103,14 @@ function nen(file) {
 }
 function veAnh() { $('anh').innerHTML = ANH.map((u, i) => '<div style="background-image:url(' + u + ')"><button type="button" data-x="' + i + '" aria-label="Bỏ ảnh">×</button></div>').join(''); }
 $('file').onchange = async e => { for (const fi of [...e.target.files]) { if (ANH.length >= 3) break; try { ANH.push(await nen(fi)); } catch (er) {} } e.target.value = ''; veAnh(); };
+let BIA = [];
+function veBia() { $('bia').innerHTML = BIA.map((u, i) => '<div style="background-image:url(' + u + ')"><button type="button" data-x="' + i + '" aria-label="Bỏ ảnh">×</button></div>').join(''); }
+$('fileBia').onchange = async e => { const fi = e.target.files[0]; if (fi) { try { BIA = [await nen(fi, 1200, 150000)]; } catch (er) {} } e.target.value = ''; veBia(); };
+$('bia').onclick = e => { if (e.target.closest('[data-x]')) { BIA = []; veBia(); } };
+let MENU = [];
+function veMenu() { $('menu').innerHTML = MENU.map((u, i) => '<div style="background-image:url(' + u + ')"><button type="button" data-x="' + i + '" aria-label="Bỏ ảnh">×</button></div>').join(''); }
+$('fileMenu').onchange = async e => { for (const fi of [...e.target.files]) { if (MENU.length >= 2) break; try { MENU.push(await nen(fi, 1400, 220000)); } catch (er) {} } e.target.value = ''; veMenu(); };
+$('menu').onclick = e => { const b = e.target.closest('[data-x]'); if (b) { MENU.splice(+b.dataset.x, 1); veMenu(); } };
 $('anh').onclick = e => { const b = e.target.closest('[data-x]'); if (b) { ANH.splice(+b.dataset.x, 1); veAnh(); } };
 const tb = (t, ok) => { const x = $('tb'); x.className = 'tb ' + (ok ? 'ok' : 'loi'); x.innerHTML = t; x.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 f.onsubmit = async e => {
@@ -113,7 +127,7 @@ f.onsubmit = async e => {
     await F.addDoc(F.collection(db, 'quan_dk'), {
       ten: f.ten.value.trim().slice(0, 120), khu: f.khu.value, loai: f.loai.value, dc: f.dc.value.trim().slice(0, 300),
       mon: f.mon.value.trim().slice(0, 2000), gio: f.gio.value.trim().slice(0, 80), sdt: sdt.slice(0, 20), web: f.web.value.trim().slice(0, 300),
-      ship: f.ship.checked, gc: f.gc.value.trim().slice(0, 1000), anh: ANH, tt: 'cho', t: F.serverTimestamp()
+      ship: f.ship.checked, gc: f.gc.value.trim().slice(0, 1000), bia: BIA, anh: ANH, menu: MENU, tt: 'cho', t: F.serverTimestamp()
     });
     f.reset(); ANH = []; veAnh();
     tb('✅ Đã gửi! Ngô Hiếu sẽ xem và đăng quán lên bản đồ ẩm thực trong 1–2 ngày. Cảm ơn anh/chị.', true);

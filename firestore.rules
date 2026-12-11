@@ -38,7 +38,7 @@ service cloud.firestore {
       allow update: if laAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tt','q'])
         && request.resource.data.tt in ['cho','duyet','bo'];
       allow delete: if false;
-      allow create: if request.resource.data.keys().hasOnly(['ten','khu','loai','dc','mon','gio','sdt','web','ship','gc','anh','tt','t'])
+      allow create: if request.resource.data.keys().hasOnly(['ten','khu','loai','dc','mon','gio','sdt','web','ship','gc','bia','anh','menu','tt','t'])
         && request.resource.data.ten is string && request.resource.data.ten.size() >= 2 && request.resource.data.ten.size() <= 120
         && request.resource.data.khu in ['ecopark','vinhomes-ocean-park-1','vinhomes-ocean-park-2','vinhomes-ocean-park-3']
         && request.resource.data.loai is string && request.resource.data.loai.size() <= 20
@@ -50,6 +50,8 @@ service cloud.firestore {
         && request.resource.data.ship is bool
         && request.resource.data.gc is string && request.resource.data.gc.size() <= 1000
         && request.resource.data.anh is list && request.resource.data.anh.size() <= 3
+        && (!('bia' in request.resource.data) || (request.resource.data.bia is list && request.resource.data.bia.size() <= 1))
+        && (!('menu' in request.resource.data) || (request.resource.data.menu is list && request.resource.data.menu.size() <= 2))
         && request.resource.data.tt == 'cho'
         && request.resource.data.t == request.time;
     }
@@ -73,7 +75,7 @@ service cloud.firestore {
     match /quan_anh/{q} {
       allow read: if true;
       allow create, update: if laAdmin()
-        && request.resource.data.keys().hasOnly(['khu','anh','nguon','t'])
+        && request.resource.data.keys().hasOnly(['khu','anh','menu','ngay','nguon','t'])
         && request.resource.data.khu in ['ecopark','vinhomes-ocean-park-1','vinhomes-ocean-park-2','vinhomes-ocean-park-3']
         && request.resource.data.anh is list && request.resource.data.anh.size() <= 6;
       allow delete: if laAdmin();
