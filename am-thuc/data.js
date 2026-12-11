@@ -331,7 +331,7 @@ window.AT_QUAN = {
     { id:"o1-pho-ly-quoc-su",n:"Phở Lý Quốc Sư – Ocean Park 1",c:"pho",a:"Căn 01S11 tòa P3, Vinhomes Ocean Park",h:[[7,13.5],[17,20.5]],m:"Phở bò, bún",p:"Bình dân" },
     { id:"o1-tinh-hoa",ll:[20.994697,105.958271],n:"Nhà hàng Tinh Hoa Ẩm Thực",c:"nha-hang",a:"Sao Biển 22-26, Vinhomes Ocean Park",h:[[6.5,13.5],[17,21.5]],m:"Phở, bún, lẩu",p:"Trung bình",w:"https://www.facebook.com/nhahangtinhhoaamthuc" },
     { id:"o1-huong-vi-viet",n:"Hương Vị Việt – Bún, Phở & Cơm",c:"com",a:"Sao Biển 22-18, Vinhomes Ocean Park",h:[[6,20.5]],m:"Phở, bún, xôi, cơm",p:"30.000 – 100.000đ/người" },
-    { id:"o1-oc-ba-dien",ll:[20.993938,105.943347],n:"Ốc Bà Điền",c:"an-vat",a:"Tòa S2.12, Vinhomes Ocean Park",h:null,m:"Ốc các món, bún ốc",p:"Bình dân" },
+    { id:"o1-oc-ba-dien",ll:[20.993938,105.943347],n:"Ốc Bà Điền",c:"oc",a:"Tầng 1 tòa S1.01, Vinhomes Ocean Park 1",h:null,m:"Ốc các món, bún ốc",p:"Bình dân",x:"Đã chuyển từ S2.12 sang tòa S1.01" },
     { id:"o1-lagoon",n:"Tổ hợp ẩm thực Lagoon",c:"khu",a:"SB11-61 Sao Biển 11, Vinhomes Ocean Park",h:null,m:"Nhiều tầng: đồ ăn Âu, Á, cà phê",p:"Đủ mức",ll:[20.994604,105.954699] },
     { id:"o1-tane",ll:[20.99238,105.953651],n:"Tane Cafe",c:"ca-phe",a:"Số 91 Hải Âu 01, Vinhomes Ocean Park",h:[[8,22]],m:"Cà phê, trà, đồ uống",p:"35.000 – 65.000đ",t:"097 694 97 50",w:"https://www.facebook.com/tane.kafe" },
     { id:"o1-noi-ca-phe",n:"Nơi Cà Phê – Ocean Park",c:"ca-phe",a:"Biệt thự HA01-87 đường Hải Âu 01, Vinhomes Ocean Park",h:[[8,23]],m:"Cà phê, trà, đồ uống",p:"35.000 – 65.000đ",t:"0352 305 123",x:"Không gian biệt thự" },
