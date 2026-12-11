@@ -380,7 +380,7 @@
     let b = $('#btnGan');
     if (!b) { const bar = document.querySelector('.bar'); if (!bar) return; b = document.createElement('button'); b.type = 'button'; b.id = 'btnGan'; b.className = 'gan'; bar.insertBefore(b, bar.querySelector('.seg')); }
     b.classList.remove('dang'); b.classList.toggle('on', !!ME);
-    b.textContent = ME ? (lang === 'vi' ? '📍 Gần tôi nhất' : '📍 Nearest first') : (lang === 'vi' ? '📍 Quán quanh đây' : '📍 Near me');
+    b.textContent = ME ? (lang === 'vi' ? '📍 Đang xếp quán gần bạn nhất' : '📍 Sorted by distance') : (lang === 'vi' ? '📍 Tìm quán quanh đây' : '📍 Find places near me');
   }
   function chonQuan(id) {
     if (st.v === 'map' && LM && document.getElementById('lmap')) {
