@@ -8,11 +8,11 @@
   const bo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 
   const TX = {
-    vi: { tim:'✨ Hỏi tự nhiên: “cafe ngoài trời”, “ăn sáng rẻ”, “lẩu tối nay gần Vincom”…', tatca:'Tất cả', moiluc:'Mọi lúc', sang:'Sáng', trua:'Trưa', chieu:'Chiều', toi:'Tối', dem:'Đêm', dangmo:'Đang mở',
+    vi: { tim:'Viết nhu cầu…', tatca:'Tất cả', moiluc:'Mọi lúc', sang:'Sáng', trua:'Trưa', chieu:'Chiều', toi:'Tối', dem:'Đêm', dangmo:'Đang mở',
       quan:'quán', ds:'Danh sách', bd:'Bản đồ', mo:'Đang mở', dong:'Đã đóng', nr:'Giờ chưa xác minh', chiduong:'Chỉ đường', anh:'Xem ảnh', goi:'Gọi', fb:'Fanpage',
       khong:'Chưa có quán phù hợp. Thử bỏ bớt bộ lọc nhé.', goiy:'Hôm nay ăn gì?', doi:'Đổi món khác', xem:'Xem quán', hoi:'Để Hiếu gợi ý một quán nhé!',
       gia:'Giá', mon:'Món nổi bật', uoc:'giờ ước tính', bamdi:'Bấm vào bản đồ để chỉ đường tới quán' },
-    en: { tim:'✨ Ask naturally: “coffee outdoor”, “cheap breakfast”, “hotpot tonight”…', tatca:'All', moiluc:'Any time', sang:'Morning', trua:'Noon', chieu:'Afternoon', toi:'Evening', dem:'Night', dangmo:'Open now',
+    en: { tim:'Tell us what you crave…', tatca:'All', moiluc:'Any time', sang:'Morning', trua:'Noon', chieu:'Afternoon', toi:'Evening', dem:'Night', dangmo:'Open now',
       quan:'places', ds:'List', bd:'Map', mo:'Open', dong:'Closed', nr:'Hours unverified', chiduong:'Directions', anh:'Photos', goi:'Call', fb:'Page',
       khong:'No matching places. Try removing a filter.', goiy:'What to eat today?', doi:'Another pick', xem:'View place', hoi:'Let Hiếu pick a place for you!',
       gia:'Price', mon:'Known for', uoc:'estimated hours', bamdi:'Tap the map for directions' }

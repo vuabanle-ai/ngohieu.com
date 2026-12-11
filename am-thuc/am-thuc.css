@@ -328,3 +328,10 @@ dialog.dd{width:min(560px,calc(100% - 16px));padding:12px;border-radius:20px}
 .ct-ngay{font-size:13px;font-weight:600;color:#8a5a00;background:#fff4d6;border-radius:10px;padding:6px 10px;margin:4px 0 10px}
 .ct-bao{margin:6px 0 12px}.ct-bao a{display:inline-block;font-size:13.5px;font-weight:600;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:6px 12px;text-decoration:none}
 .kt-b{display:inline-block;margin:8px 0 0 16px;font-size:12.5px;font-weight:800;color:#9d174d;background:#fce7f3;border-radius:999px;padding:3px 10px}
+/* Ô "Viết nhu cầu…" nổi bật */
+.sr{position:relative;margin-top:6px}
+.sr::before{content:"🔎";position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:22px;pointer-events:none;z-index:1}
+.sr input{min-height:62px!important;font-size:18px!important;font-weight:600;padding:0 22px 0 58px!important;border:2.5px solid #1f4a32!important;background:#fff!important;border-radius:999px!important;box-shadow:0 6px 22px rgba(31,74,50,.18),0 0 0 5px rgba(31,74,50,.07)!important;color:#1f2a22}
+.sr input::placeholder{color:#5b6b60;font-weight:600}
+.sr input:focus{outline:0;border-color:#e0782a!important;box-shadow:0 6px 24px rgba(224,120,42,.25),0 0 0 6px rgba(224,120,42,.12)!important}
+@media(max-width:640px){.sr input{min-height:54px!important;font-size:16.5px!important;padding-left:50px!important}.sr::before{left:16px;font-size:19px}}
