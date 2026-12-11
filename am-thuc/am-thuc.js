@@ -327,6 +327,7 @@
     if (x.t) s += '<a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">📞 ' + T('goi') + '</a>';
     if (x.w && /facebook\.com/.test(x.w)) s += '<button type="button" data-fb="' + x.id + '">👍 ' + T('fb') + '</button>';
     else if (x.w) s += '<a href="' + esc(x.w) + '" target="_blank" rel="noopener nofollow">🌐 Web</a>';
+    s += '<button type="button" class="chiase" data-link="' + x.id + '">🔗 ' + (lang === 'vi' ? 'Gửi link quán' : 'Share link') + '</button>';
     return s;
   }
   // Ảnh minh họa theo loại món (Unsplash), chọn cố định theo mã quán để các thẻ khác nhau
@@ -542,7 +543,23 @@
     b.classList.add('on');
   }
 
+  function toast(t) { let d = $('#atToast'); if (!d) { d = document.createElement('div'); d.id = 'atToast'; document.body.appendChild(d); } d.textContent = t; d.classList.add('on'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('on'), 3200); }
+  function chepLink(t) {
+    try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(() => true, () => chepCu(t)); } catch (e) {}
+    return Promise.resolve(chepCu(t));
+  }
+  function chepCu(t) { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:-1000px;opacity:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok; }
   document.addEventListener('click', e => {
+    const lk = e.target.closest('[data-link]'); if (lk) {
+      e.preventDefault(); const y = DS.find(z => z.id === lk.dataset.link); if (!y) return;
+      const url = location.origin + location.pathname + '?quan=' + encodeURIComponent(y.id);
+      const txt = y.n + ' – ' + y.a + '\nXem quán và chỉ đường: ' + url;
+      chepLink(txt).then(ok => {
+        toast(ok ? (lang === 'vi' ? '✅ Đã sao chép link quán – dán vào Zalo, Messenger để gửi' : '✅ Link copied') : url);
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: y.n, text: y.n + ' – ' + y.a, url }).catch(() => {});
+      });
+      return;
+    }
     const bao = e.target.closest('[data-bao]'); if (bao) { const y = DS.find(z => z.id === bao.dataset.bao); try { navigator.clipboard.writeText('Thông tin về quán trên ngohieu.com: ' + (y ? y.n + ' – ' + y.a : '') + ' (' + location.href.split('#')[0] + '#' + bao.dataset.bao + '). Thông tin đúng là: '); } catch (er) {} }
     const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; if (st.c !== 'all') st.am = ''; veChip(); ve(); return; }
     const sp = e.target.closest('[data-ship]'); if (sp) { st.ship = !st.ship; veChip(); ve(); return; }
@@ -600,7 +617,8 @@
   setTimeout(() => { if (!sessionStorage.getItem('at_bot')) { $('#bubble').classList.add('on'); try { sessionStorage.setItem('at_bot', 1); } catch (e) {} } }, 1500);
   chu();
   setTimeout(() => { veDn(); taiSao(); taiAnhQuan(); }, 400);
-  if (location.hash && DS.find(y => y.id === location.hash.slice(1))) moChiTiet(location.hash.slice(1));
+  const moTuLink = () => { let id = ''; try { id = new URLSearchParams(location.search).get('quan') || ''; } catch (e) {} id = id || decodeURIComponent(location.hash.slice(1)); if (id && DS.find(y => y.id === id)) moChiTiet(id); };
+  moTuLink(); window.addEventListener('hashchange', moTuLink);
   $('#dCt').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
   // Chỉ đường: mở hộp xem đường đi ngay trong trang, có nút quay lại trang ẩm thực (không bị đẩy sang Google Maps)
   (function () {
