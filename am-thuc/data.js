@@ -50,18 +50,38 @@ window.AT_LOAI = {
   'oc': { vi: 'Ốc', en: 'Snails', ic: '🐚', mau: '#f4ecf7', chu: '#6d3a86', gio: [[15,23.5]], re: '(^|[^a-zà-ỹ])ốc([^a-zà-ỹ]|$)' },
   'hai-san': { vi: 'Hải sản', en: 'Seafood', ic: '🦐', mau: '#e4f3fb', chu: '#0b6a93', gio: [[10,22.5]], re: 'hải sản|seafood|cá lăng|cua|tôm|mực|ghẹ|hàu|ngao|nghêu' },
   'pizza': { vi: 'Pizza', en: 'Pizza', ic: '🍕', mau: '#fff0e0', chu: '#b4440e', gio: [[10,22]], re: 'pizza|piza' },
-  'ca-phe': { vi: 'Cà phê', en: 'Coffee', ic: '☕', mau: '#efe7df', chu: '#5b3b22', gio: [[7,22.5]], re: 'cà phê|cafe|café|caffe|coffee|coffe|cofee|(^|[^a-zà-ỹ])trà([^a-zà-ỹ]|$)(?! sữa)|tea(?! *&? *ice)|starbucks|highlands|phúc long|katinat' },
+  'ca-phe': { vi: 'Cà phê', en: 'Coffee', ic: '☕', mau: '#efe7df', chu: '#5b3b22', gio: [[7,22.5]], re: 'cà phê|cafe|café|caffe|coffee|coffe|cofee|espresso|latte|starbucks|highlands|katinat|cộng cà phê' },
   'tra-sua': { vi: 'Trà sữa', en: 'Milk tea', ic: '🧋', mau: '#f5ece4', chu: '#7a4a2a', gio: [[8,22.5]], re: 'trà sữa|milk tea|tocotoco|mixue|sagit|gong cha|bobapop|trà bọt' },
   'chay': { vi: 'Chay', en: 'Vegetarian', ic: '🥬', mau: '#e9f7e4', chu: '#2f7a1f', gio: [[7,21]], re: '(^|[^a-zà-ỹ])chay([^a-zà-ỹ]|$)|thực dưỡng|vegan|vegetarian' },
   'nha-hang': { vi: 'Nhà hàng', en: 'Restaurants', ic: '🍽️', mau: '#e8f0ff', chu: '#1b4fb8', gio: [[10.5,14],[17,22]], re: 'nhà hàng|restaurant|bistro' },
   'tien-loi': { vi: 'Tiện lợi', en: 'Convenience', ic: '🏪', mau: '#eef1f4', chu: '#41505e', gio: [[0,24]], re: 'mart|tiện ích|siêu thị|circle k|family mart|7-eleven|winmart' },
+  'bo': { vi: 'Bò', en: 'Beef', ic: '🐄', mau: '#fbeee8', chu: '#8a2e12', gio: [[7,22]], re: "(^|[^a-zà-ỹ])bò([^a-zà-ỹ]|$)|(^|[^a-zà-ỹ])bê([^a-zà-ỹ]|$)|beef|bít tết|steak|wagyu" },
+  'trau': { vi: 'Trâu', en: 'Buffalo', ic: '🐃', mau: '#f1ece6', chu: '#5b4632', gio: [[7,22]], re: "(^|[^a-zà-ỹ])trâu([^a-zà-ỹ]|$)|buffalo" },
+  'lon': { vi: 'Lợn', en: 'Pork', ic: '🐖', mau: '#fdecef', chu: '#a33a52', gio: [[7,22]], re: "(^|[^a-zà-ỹ])lợn([^a-zà-ỹ]|$)|giả cầy|(^|[^a-zà-ỹ])heo([^a-zà-ỹ]|$)|pork|ba chỉ|sườn|xá xíu|thịt quay|bún chả|samgyeopsal" },
+  'luon': { vi: 'Lươn', en: 'Eel', ic: '🐍', mau: '#eef2e6', chu: '#4f6a1f', gio: [[7,22]], re: "(^|[^a-zà-ỹ])lươn([^a-zà-ỹ]|$)|unagi|(^|[^a-zà-ỹ])eel([^a-zà-ỹ]|$)" },
+  'cua': { vi: 'Cua', en: 'Crab', ic: '🦀', mau: '#fdeee6', chu: '#b4440e', gio: [[7,22]], re: "(^|[^a-zà-ỹ])cua([^a-zà-ỹ]|$)|(^|[^a-zà-ỹ])ghẹ([^a-zà-ỹ]|$)|crab" },
+  'ech': { vi: 'Ếch', en: 'Frog', ic: '🐸', mau: '#eaf6e4', chu: '#3f7a1f', gio: [[7,22]], re: "(^|[^a-zà-ỹ])ếch([^a-zà-ỹ]|$)|frog" },
+  'chim': { vi: 'Chim', en: 'Birds', ic: '🐦', mau: '#eef3f8', chu: '#3b5a7a', gio: [[7,22]], re: "(^|[^a-zà-ỹ])chim([^a-zà-ỹ]|$)|bồ câu|pigeon|quail" },
+  'tom': { vi: 'Tôm', en: 'Shrimp', ic: '🦐', mau: '#fff0ea', chu: '#b5461a', gio: [[7,22]], re: "(^|[^a-zà-ỹ])tôm([^a-zà-ỹ]|$)|shrimp|prawn|lobster" },
+  'ngan': { vi: 'Ngan', en: 'Muscovy duck', ic: '🦢', mau: '#f3f1ea', chu: '#5b5530', gio: [[7,22]], re: "(^|[^a-zà-ỹ])ngan([^a-zà-ỹ]|$)|(^|[^a-zà-ỹ])ngỗng([^a-zà-ỹ]|$)" },
+  'vit': { vi: 'Vịt', en: 'Duck', ic: '🦆', mau: '#eef5ec', chu: '#3e6a2a', gio: [[7,22]], re: "(^|[^a-zà-ỹ])vịt([^a-zà-ỹ]|$)|duck" },
+  'meo': { vi: 'Mèo', en: 'Cat meat', ic: '🐈', mau: '#f4efe8', chu: '#6b5530', gio: [[7,22]], re: "(^|[^a-zà-ỹ])mèo([^a-zà-ỹ]|$)|tiểu hổ" },
+  'cho': { vi: 'Chó', en: 'Dog meat', ic: '🐕', mau: '#f4ece4', chu: '#6b4020', gio: [[7,22]], re: "thịt chó|(^|[^a-zà-ỹ ]|[^ả] )cầy([^a-zà-ỹ]|$)|rựa mận|mộc tồn|(^|[^a-zà-ỹ])chó([^a-zà-ỹ]|$)" },
+  'de': { vi: 'Dê', en: 'Goat', ic: '🐐', mau: '#f2efe6', chu: '#5b5020', gio: [[7,22]], re: "(^|[^a-zà-ỹ])dê([^a-zà-ỹ]|$)|goat" },
+  'ca': { vi: 'Cá', en: 'Fish', ic: '🐟', mau: '#e6f2fb', chu: '#0b5a93', gio: [[7,22]], re: "(^|[^a-zà-ỹ])cá([^a-zà-ỹ]|$)|fish|sashimi" },
+  'chuot': { vi: 'Chuột', en: 'Field rat', ic: '🐀', mau: '#efede8', chu: '#55504a', gio: [[7,22]], re: "(^|[^a-zà-ỹ])chuột([^a-zà-ỹ]|$)" },
+  'sinh-to': { vi: 'Sinh tố – nước ép', en: 'Smoothies & juice', ic: '🥤', mau: '#fdf0f4', chu: '#a8326a', gio: [[7,22]], re: "sinh tố|smoothie|nước ép|juice" },
+  'tra-tc': { vi: 'Trà trái cây & thảo mộc', en: 'Fruit & herbal tea', ic: '🍹', mau: '#eef8ea', chu: '#2f7a1f', gio: [[7,22]], re: "trà trái cây|trà hoa|thảo mộc|herbal|trà chanh|trà đào|trà vải|trà quất|trà gừng|fruit tea|(^|[^a-zà-ỹ])trà([^a-zà-ỹ]|$)(?! sữa)|phúc long" },
+  'matcha': { vi: 'Matcha', en: 'Matcha', ic: '🍵', mau: '#eaf5e2', chu: '#3f6a12', gio: [[7,22]], re: "matcha|hojicha" },
+  'do-uong-khac': { vi: 'Đồ uống khác', en: 'Other drinks', ic: '🧃', mau: '#f1f0fb', chu: '#4a3db5', gio: [[7,22]], re: "nước mía|cacao|socola|chocolate|sữa chua|kombucha|nước dừa|soda|sữa tươi|nước ngọt" },
   'khu': { vi: 'Phố ẩm thực', en: 'Food streets', ic: '📍', mau: '#f1ecff', chu: '#5a3db5', gio: [[8,22]], re: 'phố ẩm thực|food court' }
 };
 
 window.AT_HANG_LOC = [
   { vi: 'Theo món', en: 'By dish', ds: ['com','pho','bun','mien','lau','hu-tieu','banh-canh','mi','kho','xoi','banh-mi','chao','sup','banh','goi','cha'] },
-  { vi: 'Theo loại hình', en: 'By style', ds: ['lau','nuong','goi','nhau','trang-mieng','an-vat','chay'] },
-  { vi: 'Món khác & đồ uống', en: 'More & drinks', ds: ['ga','oc','hai-san','pizza','ca-phe','tra-sua'], ship: 1 }
+  { vi: 'Theo loại hình', en: 'By style', ds: ['lau','nuong','goi','nhau','trang-mieng','an-vat','chay','pizza'], ship: 1 },
+  { vi: 'Theo nguyên liệu', en: 'By ingredient', ds: ['ga','bo','trau','lon','luon','cua','oc','ech','chim','hai-san','tom','ngan','vit','meo','cho','de','ca','chuot'] },
+  { vi: 'Đồ uống', en: 'Drinks', ds: ['ca-phe','tra-sua','sinh-to','tra-tc','matcha','do-uong-khac'] }
 ];
 window.AT_DAT_NUOC = ['thai','nhat','han','trung','an'];
 
