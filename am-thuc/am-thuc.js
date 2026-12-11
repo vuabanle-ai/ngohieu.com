@@ -18,6 +18,16 @@
   };
   let lang = (() => { try { return localStorage.getItem('at_lang') || 'vi'; } catch (e) { return 'vi'; } })();
   const T = k => TX[lang][k];
+  // Phân loại theo món: một quán có thể thuộc nhiều nhóm (VD: vừa Lẩu vừa Nướng)
+  const RE_L = {}; Object.keys(AT_LOAI).forEach(k => { if (AT_LOAI[k].re) RE_L[k] = new RegExp(AT_LOAI[k].re, 'i'); });
+  const TAG_C = new Map();
+  const tags = x => { let t = TAG_C.get(x.id); if (t) return t; t = new Set([x.c]); const s = (x.n + ' ' + (x.m || '')).toLowerCase();
+    Object.keys(RE_L).forEach(k => { if (k !== 'nha-hang' && k !== 'khu' && RE_L[k].test(s)) t.add(k); }); TAG_C.set(x.id, t); return t; };
+  let ME = null; // vị trí khách [lat,lng]
+  const kmTu = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const llCua = x => x.ll || (cumCua(x) || {}).ll;
+  const kc = x => { if (!ME) return null; const ll = llCua(x); return ll ? kmTu(ME, ll) : null; };
+  const kcTxt = d => d == null ? '' : d < 1 ? Math.round(d * 1000 / 10) * 10 + ' m' : d.toFixed(1).replace('.', ',') + ' km';
 
   const BUOI = [['all',null],['now',null],['sang',[6,10.5]],['trua',[10.5,14]],['chieu',[14,17]],['toi',[17,21]],['dem',[21,24]]];
   const st = { q:'', c:'all', b:'all', am:'', v:'list', sel:null };
@@ -68,10 +78,10 @@
   // Ẩm thực các nước: tên Việt · tiếng nước đó · tiếng Anh
   const AM = [
     { id:'viet', co:'🇻🇳', vi:'Món Việt', goc:'Ẩm thực Việt', en:'Vietnamese', kd:['phở','bún','miến','cơm','huế','bánh','xôi','gà ta','bò tơ','dê','ngan','lẩu cua','món việt','món nhà','bao cấp','dân tộc','truyền thống','cá lăng','ốc'] },
-    { id:'nhat', co:'🇯🇵', vi:'Món Nhật', goc:'日本料理', en:'Japanese', kd:['nhật','sushi','sashimi','ramen','nagomi','moshi','donburi','udon','kai bbq'] },
-    { id:'han', co:'🇰🇷', vi:'Món Hàn', goc:'한국 요리', en:'Korean', kd:['hàn','món hàn','gogi','dakgalbi','hee mang','k-town','kimchi','tokbokki','bonchon'] },
-    { id:'thai', co:'🇹🇭', vi:'Món Thái', goc:'อาหารไทย', en:'Thai', kd:['nhà hàng thái','món thái','thai','siam','koh yam','tom yum'] },
-    { id:'trung', co:'🇨🇳', vi:'Món Trung – Đài', goc:'中华料理', en:'Chinese & Taiwanese', kd:['trung hoa','tứ xuyên','hồng kông','haidilao','manwah','đài loan','dimsum','long wang','vịt quay','yi he tang'] },
+    { id:'nhat', co:'🇯🇵', vi:'Món Nhật', goc:'日本料理', en:'Japanese', kd:['nhật','sushi','sashimi','ramen','tantan','haruki','osakado','nagomi','moshi','donburi','udon','kai bbq'] },
+    { id:'han', co:'🇰🇷', vi:'Món Hàn', goc:'한국 요리', en:'Korean', kd:['hàn','hàn quốc','món hàn','korea','samwon','gogi','dakgalbi','hee mang','k-town','kimchi','tokbokki','bonchon'] },
+    { id:'thai', co:'🇹🇭', vi:'Món Thái', goc:'อาหารไทย', en:'Thai', kd:['nhà hàng thái','món thái','thái lan','thai','siam','siamora','phayathai','koh yam','tom yum'] },
+    { id:'trung', co:'🇨🇳', vi:'Món Trung – Đài', goc:'中华料理', en:'Chinese & Taiwanese', kd:['trung hoa','shang hai','triều châu','mala','tứ xuyên','hồng kông','haidilao','manwah','đài loan','dimsum','long wang','vịt quay','yi he tang'] },
     { id:'an', co:'🇮🇳', vi:'Món Ấn Độ', goc:'भारतीय भोजन', en:'Indian', kd:['ấn độ','pakistan','cà ri','naan','bhai','indian'] },
     { id:'y', co:'🇮🇹', vi:'Món Ý', goc:'Cucina italiana', en:'Italian', kd:['pizza','mì ý','rotondo','olli','pasta','món ý','italian'] },
     { id:'au', co:'🇺🇸', vi:'Món Âu – Mỹ', goc:'Western', en:'Western', kd:['bít tết','steak','burger','al fresco','texas','âu','sườn nướng','bistro','island','món anh','broadway'] }
@@ -176,7 +186,8 @@
     HIEU = kq ? kq.hieu : [];
     const r = [];
     DS.forEach(x => {
-      if (st.c !== 'all' && x.c !== st.c) return;
+      if (st.c !== 'all' && !tags(x).has(st.c)) return;
+      if (st.ship && !x.sh) return;
       if (st.b === 'now' && !moLuc(x, t)) return;
       const b = BUOI.find(y => y[0] === st.b);
       if (b && b[1] && !giao(x, b[1])) return;
@@ -186,6 +197,7 @@
       r.push([d, x]);
     });
     if (kq) r.sort((a, b) => b[0] - a[0]);
+    else if (ME) r.sort((a, b) => (kc(a[1]) ?? 99) - (kc(b[1]) ?? 99));
     return r.map(z => z[1]);
   }
 
@@ -203,9 +215,8 @@
   }
   // Ảnh minh họa theo loại món (Unsplash), chọn cố định theo mã quán để các thẻ khác nhau
   function anh(x) {
-    const ds = (window.AT_ANH || {})[x.c]; if (!ds || !ds.length) return '';
-    let h = 0; for (const ch of x.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    return '<img loading="lazy" alt="" src="https://images.unsplash.com/photo-' + ds[h % ds.length] + '?w=640&h=320&fit=crop&auto=format&q=70"><span class="mh">' + (lang === 'vi' ? 'Ảnh minh họa' : 'Illustrative') + '</span>';
+    if (x.img && x.img.length) return '<img loading="lazy" alt="' + esc(x.n) + '" src="' + esc(x.img[0]) + '">';
+    return '<span class="noimg">' + L[x.c].ic + '<small>' + (lang === 'vi' ? 'Ảnh quán đang cập nhật' : 'Photo coming soon') + '</small></span>';
   }
   function moFb(x) {
     const d = $('#dFb');
@@ -219,16 +230,19 @@
     const gt = gioTxt(x);
     return '<article class="cd' + (st.sel === x.id ? ' sel' : '') + '" data-id="' + x.id + '">' +
       '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span>' + trangThai(x) + '</div>' +
-      '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + '</div>' +
+      (x.sh ? '<span class="ship-b">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '</span>' : '') +
+      '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách ' : '') + kcTxt(kc(x)) + '</b>' : '') + '</div>' +
       (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
       '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.p ? '<span class="t">💰 ' + esc(x.p) + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(x.x) + '</span>' : '') + '</div>' +
       '<div class="bt">' + nut(x) + '</div></div></article>';
   }
 
   function veChip() {
-    const dem = {}; DS.forEach(x => dem[x.c] = (dem[x.c] || 0) + 1);
+    const dem = {}; DS.forEach(x => tags(x).forEach(k => dem[k] = (dem[k] || 0) + 1));
+    const soShip = DS.filter(x => x.sh).length;
     let s = '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>';
     Object.keys(L).forEach(k => { if (dem[k]) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + '">' + L[k].ic + ' ' + L[k][lang] + '<em>' + dem[k] + '</em></button>'; });
+    if (soShip) s += '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '<em>' + soShip + '</em></button>';
     $('#loai').innerHTML = s;
     const demAm = {}; AM.forEach(a => demAm[a.id] = DS.filter(x => x.c !== 'khu' && diem(x, AM_KQ[a.id]) >= 0).length);
     const ra = $('#amthuc');
@@ -246,25 +260,23 @@
     if (!r.length) { o.innerHTML = '<div class="empty">' + T('khong') + '</div>'; return; }
     if (st.v === 'list') { o.innerHTML = '<div class="list">' + r.map(the).join('') + '</div>'; return; }
     let x = r.find(y => y.id === st.sel) || null;
-    o.innerHTML = '<div class="mapv"><div class="side">' + r.map(y => '<div class="mi' + (x && x.id === y.id ? ' sel' : '') + '" data-id="' + y.id + '"><span class="ic">' + L[y.c].ic + '</span><span><b>' + esc(y.n) + '</b><small>' + esc(y.a) + '</small></span></div>').join('') +
-      '</div><div class="frame"><div id="lmap"></div><div class="map-note">📍 ' + (lang === 'vi' ? 'Ghim theo cụm ẩm thực · bấm ghim xem quán, bấm “Chỉ đường” để đi tới đúng quán' : 'Pins show food clusters · tap for places & directions') + '</div></div></div>';
+    o.innerHTML = '<div class="mapv"><div class="side">' + r.map(y => '<div class="mi' + (x && x.id === y.id ? ' sel' : '') + '" data-id="' + y.id + '"><span class="ic">' + L[y.c].ic + '</span><span><b>' + esc(y.n) + '</b><small>' + (kc(y) != null ? '<i class="kc">' + kcTxt(kc(y)) + '</i> · ' : '') + esc(y.a) + '</small></span></div>').join('') +
+      '</div><div class="frame"><div id="lmap"></div><div class="map-note">📍 ' + (lang === 'vi' ? 'Mỗi ghim là một quán · số tròn là nhóm quán gần nhau, phóng to để xem · bấm “Chỉ đường” để đi tới đúng quán' : 'Each pin is a place · zoom into numbered groups · tap Directions') + '</div></div></div>';
     veBanDo(r, x);
   }
 
   // Trang chi tiết quán: ảnh, thông tin, thực đơn, bản đồ chỉ đường, fanpage
   function anhLon(x, i) {
-    const ds = (window.AT_ANH || {})[x.c] || []; if (!ds.length) return '';
-    let h = 0; for (const ch of x.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    return 'https://images.unsplash.com/photo-' + ds[(h + i) % ds.length] + '?w=900&h=520&fit=crop&auto=format&q=72';
+    return (x.img && x.img[i]) || '';
   }
   function moChiTiet(id) {
     const x = DS.find(y => y.id === id); if (!x) return;
-    const l = L[x.c], ds = (window.AT_ANH || {})[x.c] || [];
+    const l = L[x.c], ds = x.img || [];
     const gt = gioTxt(x);
     const mon = (x.menu && x.menu.length) ? x.menu : String(x.m || '').split(/[,;]| – /).map(t => t.trim()).filter(Boolean).map(t => [t.charAt(0).toUpperCase() + t.slice(1), '']);
-    const thumbs = ds.length > 1 ? '<div class="ct-th">' + [0,1,2].slice(0, Math.min(3, ds.length)).map(i => '<img loading="lazy" alt="" data-anh="' + anhLon(x, i) + '" src="' + anhLon(x, i).replace('w=900&h=520', 'w=200&h=130') + '">').join('') + '</div>' : '';
+    const thumbs = ds.length > 1 ? '<div class="ct-th">' + [0,1,2].slice(0, Math.min(3, ds.length)).map(i => '<img loading="lazy" alt="" data-anh="' + anhLon(x, i) + '" src="' + anhLon(x, i) + '">').join('') + '</div>' : '';
     let h = '<button class="x" type="button" data-dongct aria-label="Đóng">×</button>' +
-      '<div class="ct-hero" style="background:' + l.mau + '"><img id="ctAnh" alt="" src="' + anhLon(x, 0) + '"><span class="lb2">' + l.ic + ' ' + l[lang] + '</span><span class="mh">' + (lang === 'vi' ? 'Ảnh minh họa' : 'Illustrative') + '</span></div>' + thumbs +
+      '<div class="ct-hero" style="background:' + l.mau + ';color:' + l.chu + '">' + (ds.length ? '<img id="ctAnh" alt="" src="' + esc(ds[0]) + '">' : '<span class="noimg">' + l.ic + '<small>' + (lang === 'vi' ? 'Ảnh quán đang cập nhật' : 'Photo coming soon') + '</small></span>') + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span></div>' + thumbs +
       '<div class="ct-bd"><h2>' + esc(x.n) + '</h2>' +
       '<div class="ct-st">' + trangThai(x).replace('class="st', 'class="t st') + '</div>' +
       '<ul class="ct-tt">' +
@@ -279,8 +291,8 @@
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
       '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu qua Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a> để được đăng miễn phí.' : 'Full menu coming soon.') + '</p>' +
       '<h3>📷 ' + (lang === 'vi' ? 'Hình ảnh' : 'Photos') + '</h3>' +
-      '<div class="ct-gal">' + ds.map((_, i) => '<img loading="lazy" alt="" data-anh="' + anhLon(x, i) + '" src="' + anhLon(x, i).replace('w=900&h=520', 'w=400&h=300') + '">').join('') + '</div>' +
-      '<p class="ct-note">' + (lang === 'vi' ? 'Ảnh minh họa món ' + l.vi.toLowerCase() + ' (Unsplash). ' : 'Illustrative photos. ') + '<a href="' + linkMap(x) + '" target="_blank" rel="noopener">' + (lang === 'vi' ? 'Xem ảnh thật của quán trên Google Maps →' : 'Real photos on Google Maps →') + '</a></p>' +
+      (ds.length > 1 ? '<div class="ct-gal">' + ds.map(u => '<img loading="lazy" alt="" data-anh="' + esc(u) + '" src="' + esc(u) + '">').join('') + '</div>' : '') +
+      '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + (lang === 'vi' ? 'Xem ảnh thật khách chụp tại quán trên Google Maps' : 'See real customer photos on Google Maps') + ' →</a>' +
       '<h3>🧭 ' + (lang === 'vi' ? 'Bản đồ & chỉ đường' : 'Map & directions') + '</h3>' +
       '<div class="ct-map"><iframe title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + embed(x) + '"></iframe><a class="dir-ov" href="' + linkDir(x) + '" target="_blank" rel="noopener"><span>🧭 ' + T('bamdi') + '</span></a></div>' +
       (x.w && /facebook\.com/.test(x.w) ? '<h3>📷 ' + (lang === 'vi' ? 'Ảnh và bài đăng từ fanpage quán' : 'From the venue page') + '</h3><div class="ct-fb"><iframe title="Fanpage" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true" width="500" height="600" style="border:0;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media"></iframe></div>' :
@@ -291,13 +303,15 @@
     try { history.replaceState(null, '', '#' + x.id); } catch (e) {}
   }
   // Bản đồ ẩm thực (Leaflet + OpenStreetMap)
-  let LM = null, LL = null, MK = {};
+  let LM = null, LL = null, MK = {}, GR = null;
   const cumCua = x => { const ds = (window.AT_CUM || {})[KHU] || []; const a = bo(x.a); return ds.find(c => c.k.some(k => a.includes(bo(k)))) || ds[ds.length - 1]; };
   function taiLeaflet() {
     if (window.L && window.L.map) return Promise.resolve();
     if (taiLeaflet.p) return taiLeaflet.p;
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
-    return taiLeaflet.p = new Promise((ok, loi) => { const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload = ok; sc.onerror = loi; document.head.appendChild(sc); });
+    ['MarkerCluster.css', 'MarkerCluster.Default.css'].forEach(f => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/' + f; document.head.appendChild(c); });
+    const nap = src => new Promise((ok, loi) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = loi; document.head.appendChild(sc); });
+    return taiLeaflet.p = nap('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js').then(() => nap('https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js').catch(() => {}));
   }
   function popupCum(c, ds) {
     return '<div class="pp"><b class="pp-t">📍 ' + esc(c.ten) + ' · ' + ds.length + ' ' + T('quan') + '</b><div class="pp-l">' + ds.map(y => '<div class="pp-i' + (st.sel === y.id ? ' sel' : '') + '"><span>' + L[y.c].ic + ' ' + esc(y.n) + '<small>' + esc(y.a) + '</small></span><span class="pp-b"><button type="button" data-xem="' + y.id + '">' + T('xem') + '</button><a href="' + linkDir(y) + '" target="_blank" rel="noopener">🧭</a></span></div>').join('') + '</div></div>';
@@ -307,7 +321,7 @@
   }
   function moPin(x, lai) {
     if (!x || !LM) return;
-    if (x.ll && MK[x.id]) { LM.setView(x.ll, 17); MK[x.id].openPopup(); return; }
+    if (x.ll && MK[x.id]) { if (GR) GR.zoomToShowLayer(MK[x.id], () => MK[x.id].openPopup()); else { LM.setView(x.ll, 17); MK[x.id].openPopup(); } return; }
     const c = cumCua(x); if (!c || !MK[c.id]) return;
     LM.setView(c.ll, 16);
     if (lai) MK[c.id].setPopupContent(popupCum(c, loc().filter(y => !y.ll && cumCua(y).id === c.id)));
@@ -319,10 +333,12 @@
       LM = window.L.map(el, { scrollWheelZoom: true, zoomControl: true });
       window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(LM);
       const nhom = {}; MK = {}; const b = [];
+      GR = window.L.markerClusterGroup ? window.L.markerClusterGroup({ maxClusterRadius: 42, disableClusteringAtZoom: 18, showCoverageOnHover: false, spiderfyOnMaxZoom: true }) : null;
+      const dich = GR || LM;
       r.forEach(y => {
         if (y.ll) {
           const ic = window.L.divIcon({ className: 'pin1', html: '<div class="p1" style="background:' + ((L[y.c] || {}).mau || '#eef7f1') + ';border-color:' + ((L[y.c] || {}).chu || '#2b7a4b') + '"><span>' + (L[y.c] || {}).ic + '</span></div><i></i>', iconSize: [38, 46], iconAnchor: [19, 45], popupAnchor: [0, -42] });
-          MK[y.id] = window.L.marker(y.ll, { icon: ic, title: y.n, riseOnHover: true }).addTo(LM).bindPopup(popupQuan(y), { maxWidth: 300, minWidth: 240, className: 'pp-w' });
+          MK[y.id] = window.L.marker(y.ll, { icon: ic, title: y.n, riseOnHover: true }).addTo(dich).bindPopup(popupQuan(y), { maxWidth: 300, minWidth: 240, className: 'pp-w' });
           b.push(y.ll); return;
         }
         const c = cumCua(y); if (!c) return; (nhom[c.id] = nhom[c.id] || { c, ds: [] }).ds.push(y);
@@ -332,9 +348,32 @@
         const m = window.L.marker(c.ll, { icon: ic, title: c.ten }).addTo(LM).bindPopup(popupCum(c, ds), { maxWidth: 320, minWidth: 260, className: 'pp-w' });
         MK[c.id] = m; b.push(c.ll);
       });
+      if (GR) LM.addLayer(GR);
       if (b.length > 1) LM.fitBounds(b, { padding: [40, 40], maxZoom: 16 }); else if (b.length) LM.setView(b[0], 16);
+      if (ME) {
+        window.L.circle(ME, { radius: 300, color: '#1a73e8', weight: 1, fillOpacity: .07 }).addTo(LM);
+        window.L.circleMarker(ME, { radius: 9, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(LM).bindTooltip(lang === 'vi' ? 'Bạn đang ở đây' : 'You are here');
+        if (!x) LM.setView(ME, 17);
+      }
       if (x) moPin(x);
     }).catch(() => { const el = document.getElementById('lmap'); if (el) el.innerHTML = '<iframe title="Bản đồ" src="' + embed(null) + '" style="border:0;width:100%;height:100%"></iframe>'; });
+  }
+  function timQuanhDay() {
+    const b = $('#btnGan');
+    if (!navigator.geolocation) { alert(lang === 'vi' ? 'Trình duyệt không hỗ trợ định vị.' : 'Location is not supported.'); return; }
+    if (b) { b.classList.add('dang'); b.textContent = lang === 'vi' ? '⏳ Đang tìm vị trí…' : '⏳ Locating…'; }
+    navigator.geolocation.getCurrentPosition(p => {
+      ME = [p.coords.latitude, p.coords.longitude];
+      const tam = (window.AT_CUM[KHU] || [])[0];
+      if (tam && kmTu(ME, tam.ll) > 15) alert(lang === 'vi' ? 'Bạn đang ở xa ' + K.ten + ' — danh sách vẫn xếp theo khoảng cách từ chỗ bạn.' : 'You are far from ' + K.ten + '.');
+      st.v = 'map'; st.sel = null; nutGan(); ve();
+    }, () => { nutGan(); alert(lang === 'vi' ? 'Chưa lấy được vị trí. Anh/chị bật định vị (GPS) và cho phép trang dùng vị trí rồi bấm lại nhé.' : 'Could not get your location. Please allow location access.'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  }
+  function nutGan() {
+    let b = $('#btnGan');
+    if (!b) { const bar = document.querySelector('.bar'); if (!bar) return; b = document.createElement('button'); b.type = 'button'; b.id = 'btnGan'; b.className = 'gan'; bar.insertBefore(b, bar.querySelector('.seg')); }
+    b.classList.remove('dang'); b.classList.toggle('on', !!ME);
+    b.textContent = ME ? (lang === 'vi' ? '📍 Gần tôi nhất' : '📍 Nearest first') : (lang === 'vi' ? '📍 Quán quanh đây' : '📍 Near me');
   }
   function chonQuan(id) {
     if (st.v === 'map' && LM && document.getElementById('lmap')) {
@@ -351,7 +390,8 @@
   function chu() {
     document.documentElement.lang = lang;
     $('#q').placeholder = T('tim');
-    $('#btnLang').textContent = lang === 'vi' ? 'EN' : 'VI';
+    $('#btnLang').innerHTML = lang === 'vi' ? '🇬🇧 English' : '🇻🇳 Tiếng Việt';
+    nutGan();
     $('#sDs').textContent = '☰ ' + T('ds'); $('#sBd').textContent = '🗺️ ' + T('bd');
     $('#botHoi').textContent = T('hoi');
     veChip(); ve();
@@ -372,6 +412,8 @@
 
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; veChip(); ve(); return; }
+    const sp = e.target.closest('[data-ship]'); if (sp) { st.ship = !st.ship; veChip(); ve(); return; }
+    if (e.target.closest('#btnGan')) { timQuanhDay(); return; }
     const b = e.target.closest('[data-b]'); if (b) { st.b = b.dataset.b; veChip(); ve(); return; }
     const am = e.target.closest('[data-am]'); if (am) { st.am = am.dataset.am; veChip(); ve(); return; }
     const v = e.target.closest('.seg [data-v]'); if (v) { st.v = v.dataset.v; ve(); return; }
