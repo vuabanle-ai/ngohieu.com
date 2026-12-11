@@ -75,6 +75,7 @@ function ve(){const L=DS.filter(p=>(p.tt||'cho')===LOC);
   <div class="mut">${p.t?new Date(p.t.seconds*1000).toLocaleString('vi-VN'):''} · ${esc(KHU[p.khu]||p.khu)}</div>
   <dl><dt>Địa chỉ</dt><dd>${esc(p.dc)}</dd><dt>Loại</dt><dd>${esc(p.loai)}</dd><dt>Giờ</dt><dd>${esc(p.gio)}</dd><dt>Điện thoại</dt><dd>${esc(p.sdt)}</dd>
   <dt>Ship</dt><dd>${p.ship?'Có':'Không'}</dd><dt>Món</dt><dd>${esc(p.mon)||'–'}</dd><dt>Web/fanpage</dt><dd>${esc(p.web)||'–'}</dd><dt>Ghi chú</dt><dd>${esc(p.gc)||'–'}</dd>${p.q?`<dt>Gắn với quán</dt><dd>${esc(p.q)}</dd>`:''}</dl>
+  ${(p.bia||[]).length?`<label>Ảnh bìa</label><div class="anh">${p.bia.map(a=>`<img src="${esc(a)}" alt="Ảnh bìa">`).join('')}</div><label>Ảnh quán</label>`:''}
   <div class="anh">${(p.anh||[]).map(a=>`<img src="${esc(a)}" alt="">`).join('')||'<span class="mut">Không có ảnh</span>'}</div>
   ${(p.menu||[]).length?`<label>Ảnh menu / bảng giá</label><div class="anh">${p.menu.map(a=>`<a href="${esc(a)}" target="_blank"><img src="${esc(a)}" alt="Menu"></a>`).join('')}</div>`:''}
   ${p.tt==='duyet'?'':`<label>Đăng ảnh vào quán</label><select class="chon">${ds.map(x=>`<option value="${esc(x.id)}" ${g&&g.id===x.id?'selected':''}>${esc(x.n)} — ${esc(x.a||'')}</option>`).join('')}</select>
@@ -85,7 +86,7 @@ $('ds').addEventListener('click',async e=>{const card=e.target.closest('[data-id
  if(e.target.closest('.bo')){if(!confirm('Bỏ phiếu đăng ký này?'))return;try{await F.updateDoc(F.doc(db,'quan_dk',p.id),{tt:'bo'});p.tt='bo';ve()}catch(er){loi.textContent=LOI[er.code]||er.code}return}
  const b=e.target.closest('.duyet');if(!b)return;const q=card.querySelector('.chon').value;if(!q){loi.textContent='Chọn quán trước.';return}
  b.disabled=true;b.textContent='Đang đăng…';
- try{const anh=[];for(const a of (p.anh||[]))anh.push(await nen(a));
+ try{const anh=[];for(const a of (p.bia||[]))anh.push(await nen(a,1000,.66));for(const a of (p.anh||[]))anh.push(await nen(a));
   const menu=[];for(const a of (p.menu||[]))menu.push(await nen(a,1400,.8));
   const ngay=p.t?new Date(p.t.seconds*1000).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):new Date().toLocaleDateString('vi-VN');
   if(anh.length||menu.length)await F.setDoc(F.doc(db,'quan_anh',q),{khu:p.khu,anh,menu,ngay,nguon:p.id,t:F.serverTimestamp()});
