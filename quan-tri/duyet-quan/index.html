@@ -93,4 +93,5 @@ $('ds').addEventListener('click',async e=>{const card=e.target.closest('[data-id
   await F.updateDoc(F.doc(db,'quan_dk',p.id),{tt:'duyet',q});p.tt='duyet';p.q=q;ve()}
  catch(er){loi.textContent='Chưa đăng được: '+(LOI[er.code]||er.code||er.message);b.disabled=false;b.textContent='Duyệt & đăng ảnh'}});
 </script>
+<script src="/assets/mat-khau.js?v=1" defer></script>
 </body></html>
