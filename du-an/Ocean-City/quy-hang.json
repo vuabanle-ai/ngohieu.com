@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:19 11/12/2026",
+"updated": "23:42 11/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -173,19 +173,30 @@
 },
 "AD6-88": {
 "src": [
-"Home Plus"
+"Home Plus",
+"Phúc Lộc"
 ],
 "loai": "Shophouse",
 "dt": "140.0",
-"dtxd": "378.0",
-"tcbg": "THÔ",
+"dtxd": "378.4",
+"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 20047809617,
 "bg": {
-"tttd": 18032000000,
 "tts": 16671000000,
 "vay": 18667000000
+},
+"offers": [
+{
+"src": "Phúc Lộc",
+"gia": 20047809617,
+"tcbg": "Thô"
+},
+{
+"src": "Home Plus",
+"gia": 20047809617
 }
+]
 },
 "AD6-90": {
 "src": [
@@ -703,7 +714,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "84.0",
 "dtxd": "316.6",
 "tcbg": "Hoàn thiện",
 "gia": 18679370793,
@@ -797,7 +807,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "84.0",
 "dtxd": "323.9",
 "tcbg": "Hoàn thiện",
 "gia": 18925567236,
@@ -1963,7 +1972,6 @@
 },
 "NT1-116": {
 "src": [
-"Home Plus",
 "Tân Hương Phát",
 "Đất Việt"
 ],
@@ -1976,18 +1984,7 @@
 "tts": 31151000000,
 "vay": 34863000000
 },
-"quy": "Độc quyền Tân Hương Phát",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 33851821250,
-"tcbg": "Biệt thự song lập"
-},
-{
-"src": "Home Plus",
-"gia": 33851821250
-}
-]
+"quy": "Độc quyền Tân Hương Phát"
 },
 "NT1-127": {
 "src": [
@@ -3807,7 +3804,6 @@
 },
 "PB-12": {
 "src": [
-"Home Plus",
 "Mayhomes",
 "Đất Việt"
 ],
@@ -3832,10 +3828,6 @@
 "src": "Đất Việt",
 "gia": 24005122513,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 24005122513
 }
 ]
 },
@@ -3981,22 +3973,6 @@
 "bg": {
 "tts": 19998000000,
 "vay": 22382000000
-}
-},
-"PB-48": {
-"src": [
-"Home Plus"
-],
-"loai": "Shophouse",
-"dt": "100.0",
-"dtxd": "378.2",
-"tcbg": "THÔ",
-"huong": "Tây Nam",
-"gia": 23959851882,
-"bg": {
-"tttd": 21560000000,
-"tts": 19939000000,
-"vay": 23439000000
 }
 },
 "PB-80": {
@@ -5677,32 +5653,6 @@
 "vay": 18676000000
 }
 },
-"VTĐ-52": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "277.8",
-"tcbg": "Liền kề",
-"gia": 18230877802,
-"bg": {
-"tts": 17938000000,
-"vay": 18140000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 18230877802,
-"tcbg": "Liền kề"
-},
-{
-"src": "Bighomes",
-"gia": 18230877802
-}
-]
-},
 "VTĐ-61": {
 "src": [
 "Tân Hương Phát",
@@ -5786,7 +5736,6 @@
 "Đất Việt"
 ],
 "loai": "Liền kề",
-"dt": "75.0",
 "dtxd": "277.7",
 "tcbg": "Thô",
 "gia": 18229899907,
@@ -5910,54 +5859,6 @@
 }
 ]
 },
-"VTĐ5-26": {
-"src": [
-"Home Plus"
-],
-"loai": "Biệt thự Shop",
-"dt": "187.0",
-"dtxd": "325.0",
-"tcbg": "THÔ",
-"huong": "Tây Bắc",
-"gia": 30398895635,
-"bg": {
-"tttd": 30464000000,
-"tts": 28170000000,
-"vay": 31534000000
-}
-},
-"VTĐ5-29": {
-"src": [
-"Home Plus"
-],
-"loai": "Biệt thự Shop",
-"dt": "153.0",
-"dtxd": "324.2",
-"tcbg": "THÔ",
-"huong": "Tây Bắc",
-"gia": 26205995547,
-"bg": {
-"tttd": 26252000000,
-"tts": 24276000000,
-"vay": 27174000000
-}
-},
-"VTĐ5-30": {
-"src": [
-"Home Plus"
-],
-"loai": "Biệt thự Shop",
-"dt": "153.0",
-"dtxd": "324.2",
-"tcbg": "THÔ",
-"huong": "Tây Bắc",
-"gia": 26205995547,
-"bg": {
-"tttd": 26252000000,
-"tts": 24276000000,
-"vay": 27174000000
-}
-},
 "VTĐ5-32": {
 "src": [
 "VHS",
@@ -5988,7 +5889,6 @@
 },
 "VTĐ5-33": {
 "src": [
-"Home Plus",
 "VHS",
 "Đất Việt"
 ],
@@ -6009,31 +5909,11 @@
 "tcbg": "Bàn giao thô"
 },
 {
-"src": "Home Plus",
-"gia": 25892724780
-},
-{
 "src": "VHS",
 "gia": 25892724780,
 "tcbg": "Bàn giao thô"
 }
 ]
-},
-"VTĐ5-34": {
-"src": [
-"Home Plus"
-],
-"loai": "Biệt thự Shop",
-"dt": "162.0",
-"dtxd": "324.0",
-"tcbg": "THÔ",
-"huong": "Tây Bắc",
-"gia": 26574368763,
-"bg": {
-"tttd": 26629000000,
-"tts": 24624000000,
-"vay": 27564000000
-}
 },
 "VTĐ7-64": {
 "src": [
@@ -7330,7 +7210,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
-"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23962996815,
@@ -8051,7 +7930,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
-"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23962996815,
@@ -8151,19 +8029,31 @@
 },
 "VX4-53": {
 "src": [
+"Phúc Lộc",
 "VHS"
 ],
-"loai": "Biệt thự Song lập",
+"loai": "Song lập",
 "dt": "126.0",
 "dtxd": "249.4",
-"tcbg": "Bàn giao thô",
+"tcbg": "Thô",
 "huong": "Tây Bắc",
 "gia": 19411228130,
 "bg": {
-"tttd": 17467985701,
-"tts": 16150435331,
-"vay": 18082842540
+"tts": 16142000000,
+"vay": 18074000000
+},
+"offers": [
+{
+"src": "Phúc Lộc",
+"gia": 19411228130,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 19411228130,
+"tcbg": "Bàn giao thô"
 }
+]
 },
 "VX4-56": {
 "src": [
@@ -9816,7 +9706,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "120.0",
 "dtxd": "462.6",
 "tcbg": "Thô",
 "gia": 29613134708,
@@ -17557,6 +17446,13 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"PB-48": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 23959851882,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "PB10-21": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: TPL",
@@ -19486,6 +19382,13 @@
 "tcbg": "Thô",
 "gia": 18137568125
 },
+"VTĐ-52": {
+"since": "11/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Liền kề",
+"dtxd": "277.8",
+"gia": 18230877802
+},
 "VTĐ2-137": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
@@ -19537,6 +19440,34 @@
 "loai": "Song lập VIP mặt hồ",
 "dtxd": "324.2",
 "gia": 34958724124
+},
+"VTĐ5-26": {
+"loai": "Biệt thự Shop",
+"dt": "187.0",
+"gia": 30398895635,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-29": {
+"loai": "Biệt thự Shop",
+"dt": "153.0",
+"gia": 26205995547,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-30": {
+"loai": "Biệt thự Shop",
+"dt": "153.0",
+"gia": 26205995547,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-34": {
+"loai": "Biệt thự Shop",
+"dt": "162.0",
+"gia": 26574368763,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX1-03": {
 "since": "07/12/2026",
