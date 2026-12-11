@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "00:01 11/12/2026",
+"updated": "10:51 11/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -422,6 +422,38 @@
 "tttd": 19754639907,
 "tts": 18279537318,
 "vay": 20443021115
+}
+},
+"TP4.1.SP1-12": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"dt": "127.1",
+"dtxd": "490.8",
+"tcbg": "HT tầng 1",
+"huong": "Đông Nam",
+"gia": 23691321893,
+"bg": {
+"tttd": 23691321893,
+"tts": 21920739380,
+"vay": 24517593733
+}
+},
+"TP4.1.SP1-24": {
+"src": [
+"HP Land"
+],
+"loai": "TMDV",
+"dt": "181.7",
+"dtxd": "456.4",
+"tcbg": "HT tầng 1",
+"huong": "Đông Nam",
+"gia": 34884787527,
+"bg": {
+"tttd": 34884787527,
+"tts": 32280811057,
+"vay": 36099976547
 }
 },
 "TV1.SP-07": {
