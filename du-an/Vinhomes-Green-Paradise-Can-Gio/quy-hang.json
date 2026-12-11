@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:31 10/12/2026",
+"updated": "09:31 11/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -18231,7 +18231,6 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"QLG",
 "SVH",
 "Tân Thời Đại",
 "Việt Á Land",
@@ -18250,11 +18249,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "QLG",
-"gia": 13659911669,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Đất Việt",
 "gia": 13659911669,
 "tcbg": "Thô có thang"
@@ -18265,7 +18259,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes, Newgen, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Mayhomes, Newgen, QLG, VSL bôi đỏ"
 },
 "TL-127": {
 "src": [
