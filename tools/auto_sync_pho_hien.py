@@ -7,6 +7,9 @@ Dùng:  python3 tools/auto_sync_pho_hien.py   (in THAY ĐỔI / KHÔNG ĐỔI)
 """
 import io, json, os, re, subprocess, sys, tempfile, urllib.request
 import openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chi_tiet_pho_hien as CT
+DETAILS = []
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'Happy-Home-Pho-Hien', 'quy-hang.json')
@@ -96,11 +99,15 @@ def main():
             pick[name] = (key, ws) if key else pick.get(name, (None, None))
             if key: continue
             rows = grid(ws)
+            try: DETAILS.extend(CT.extract(ws, name))
+            except Exception as e: print('  lỗi đọc chi tiết', ten, ws.title, e, file=sys.stderr)
             print(f'  {ten} | {ws.title} -> {name}: {len(rows)} căn', file=sys.stderr)
             emit(name, rows)
         for name, (key, ws) in pick.items():
             if not key: continue
             rows = grid(ws)
+            try: DETAILS.extend(CT.extract(ws, name))
+            except Exception as e: print('  lỗi đọc chi tiết', ten, ws.title, e, file=sys.stderr)
             print(f'  {ten} | {ws.title} (tab mới nhất) -> {name}: {len(rows)} căn', file=sys.stderr)
             emit(name, rows)
     for ten, path in CFG.get('thu_cong', {}).items():
@@ -108,6 +115,10 @@ def main():
     if not args: print('KHÔNG ĐỌC ĐƯỢC NGUỒN NÀO'); sys.exit(1)
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'sync_quy_hang.py'), OUT] + args,
                        capture_output=True, text=True)
-    sys.stderr.write(r.stderr); print(r.stdout.strip()); sys.exit(r.returncode)
+    sys.stderr.write(r.stderr); print(r.stdout.strip())
+    if r.returncode == 0:
+        try: print('CHI TIẾT', CT.write_csv(ROOT, DETAILS, OUT), file=sys.stderr)
+        except Exception as e: print('lỗi ghi chi tiết', e, file=sys.stderr)
+    sys.exit(r.returncode)
 
 main()
