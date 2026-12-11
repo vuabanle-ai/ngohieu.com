@@ -103,6 +103,42 @@
       (x ? '<div class="cap"><b>' + L[x.c].ic + ' ' + esc(x.n) + '</b><div class="bt">' + nut(x) + '</div></div>' : '') + '</div></div>';
   }
 
+  // Trang chi tiết quán: ảnh, thông tin, thực đơn, bản đồ chỉ đường, fanpage
+  function anhLon(x, i) {
+    const ds = (window.AT_ANH || {})[x.c] || []; if (!ds.length) return '';
+    let h = 0; for (const ch of x.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return 'https://images.unsplash.com/photo-' + ds[(h + i) % ds.length] + '?w=900&h=520&fit=crop&auto=format&q=72';
+  }
+  function moChiTiet(id) {
+    const x = DS.find(y => y.id === id); if (!x) return;
+    const l = L[x.c], ds = (window.AT_ANH || {})[x.c] || [];
+    const gt = gioTxt(x);
+    const mon = (x.menu && x.menu.length) ? x.menu : String(x.m || '').split(/[,;]| – /).map(t => t.trim()).filter(Boolean).map(t => [t.charAt(0).toUpperCase() + t.slice(1), '']);
+    const thumbs = ds.length > 1 ? '<div class="ct-th">' + [0,1,2].slice(0, Math.min(3, ds.length)).map(i => '<img loading="lazy" alt="" data-anh="' + anhLon(x, i) + '" src="' + anhLon(x, i).replace('w=900&h=520', 'w=200&h=130') + '">').join('') + '</div>' : '';
+    let h = '<button class="x" type="button" data-dongct aria-label="Đóng">×</button>' +
+      '<div class="ct-hero" style="background:' + l.mau + '"><img id="ctAnh" alt="" src="' + anhLon(x, 0) + '"><span class="lb2">' + l.ic + ' ' + l[lang] + '</span><span class="mh">' + (lang === 'vi' ? 'Ảnh minh họa' : 'Illustrative') + '</span></div>' + thumbs +
+      '<div class="ct-bd"><h2>' + esc(x.n) + '</h2>' +
+      '<div class="ct-st">' + trangThai(x).replace('class="st', 'class="t st') + '</div>' +
+      '<ul class="ct-tt">' +
+        '<li>📍 <span>' + esc(x.a) + '<br><small>' + esc(K.full) + '</small></span></li>' +
+        '<li>🕒 <span>' + (gt || '<em>' + T('nr') + '</em>') + '</span></li>' +
+        (x.p ? '<li>💰 <span>' + esc(x.p) + '</span></li>' : '') +
+        (x.t ? '<li>📞 <span><a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">' + esc(x.t) + '</a></span></li>' : '') +
+        (x.x ? '<li>💡 <span>' + esc(x.x) + '</span></li>' : '') +
+      '</ul>' +
+      '<div class="bt ct-nut">' + nut(x) + '</div>' +
+      '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
+      (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
+      '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu qua Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a> để được đăng miễn phí.' : 'Full menu coming soon.') + '</p>' +
+      '<h3>🧭 ' + (lang === 'vi' ? 'Bản đồ & chỉ đường' : 'Map & directions') + '</h3>' +
+      '<div class="ct-map"><iframe title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + embed(x) + '"></iframe><a class="dir-ov" href="' + linkDir(x) + '" target="_blank" rel="noopener"><span>🧭 ' + T('bamdi') + '</span></a></div>' +
+      (x.w && /facebook\.com/.test(x.w) ? '<h3>📷 ' + (lang === 'vi' ? 'Ảnh và bài đăng từ fanpage quán' : 'From the venue page') + '</h3><div class="ct-fb"><iframe title="Fanpage" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true" width="500" height="600" style="border:0;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media"></iframe></div>' :
+        '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + (lang === 'vi' ? 'Xem ảnh thật và đánh giá của quán trên Google Maps' : 'See real photos & reviews on Google Maps') + ' →</a>') +
+      '</div>';
+    const d = $('#dCt'); d.innerHTML = h; d.showModal(); d.scrollTop = 0;
+    d.querySelectorAll('[data-anh]').forEach(im => im.onclick = () => { $('#ctAnh').src = im.dataset.anh; });
+    try { history.replaceState(null, '', '#' + x.id); } catch (e) {}
+  }
   function chonQuan(id) {
     st.sel = id; st.v = 'map'; ve();
     const el = document.querySelector('.mi.sel'); if (el && innerWidth > 760) el.scrollIntoView({ block: 'nearest' });
@@ -138,11 +174,15 @@
     if (e.target.closest('#btnLang')) { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('at_lang', lang); } catch (er) {} chu(); return; }
     if (e.target.closest('#face')) { const bb = $('#bubble'); if (bb.classList.contains('on') && !bb.querySelector('[data-xem]')) goiY(); else if (bb.classList.contains('on')) bb.classList.remove('on'); else goiY(); return; }
     if (e.target.closest('#doi')) { goiY(); return; }
-    const xm = e.target.closest('[data-xem]'); if (xm) { $('#bubble').classList.remove('on'); st.c = 'all'; st.b = 'all'; st.q = ''; $('#q').value = ''; veChip(); chonQuan(xm.dataset.xem); return; }
+    const xm = e.target.closest('[data-xem]'); if (xm) { $('#bubble').classList.remove('on'); moChiTiet(xm.dataset.xem); return; }
+    if (e.target.closest('[data-dongct]')) { $('#dCt').close(); return; }
+    const bd = e.target.closest('[data-xembd]'); if (bd) { $('#dCt').close(); chonQuan(bd.dataset.xembd); return; }
     const fb = e.target.closest('[data-fb]'); if (fb) { moFb(DS.find(y => y.id === fb.dataset.fb)); return; }
     if (e.target.closest('[data-dong]')) { $('#dFb').close(); return; }
+    if (e.target.id === 'dCt') { $('#dCt').close(); return; }
     if (e.target.closest('a') || e.target.closest('dialog')) return;
-    const it = e.target.closest('.mi, .cd'); if (it) chonQuan(it.dataset.id);
+    const mi = e.target.closest('.mi'); if (mi) { chonQuan(mi.dataset.id); return; }
+    const cd = e.target.closest('.cd'); if (cd) moChiTiet(cd.dataset.id);
   });
   $('#q').addEventListener('input', e => { st.q = e.target.value; ve(); });
   $('#sf').addEventListener('submit', e => e.preventDefault());
@@ -160,4 +200,6 @@
 
   setTimeout(() => { if (!sessionStorage.getItem('at_bot')) { $('#bubble').classList.add('on'); try { sessionStorage.setItem('at_bot', 1); } catch (e) {} } }, 1500);
   chu();
+  if (location.hash && DS.find(y => y.id === location.hash.slice(1))) moChiTiet(location.hash.slice(1));
+  $('#dCt').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
 })();
