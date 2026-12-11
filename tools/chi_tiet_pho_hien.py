@@ -89,7 +89,7 @@ def kind(h):
     h = re.sub(r'\s+', ' ', h)
     if not h: return None
     if re.search(r'PTG|PHIẾU|PHIEU|CHỈ CĂN|LINK', h): return 'ptg'
-    if re.search(r'GIÁ|TỔNG TIỀN|TỔNG GT|GTHĐ|GIÁ TRỊ', h):
+    if re.search(r'GIÁ|TỔNG TIỀN|TỔNG GT|GTHĐ|GIÁ TRỊ', h) or re.match(r'(TTS|TTTĐ|TTC|VAY \d+)', h):
         if re.search(r'ĐƠN GIÁ|/M2|/M²|CHIẾT KHẤU|\bCK\b|CỌC|ĐỢT', h): return None
         return 'gia'
     if re.search(r'LOẠI', h): return 'loai'
@@ -195,6 +195,11 @@ def write_unit_csv(root, details, quy_path):
     for c, st in status.items():
         ds = by.get(c, [])
         info = lambda k: next((d[k] for d in ds if d.get(k)), '')
+        vals = [d.get(k, '') for d in ds for k in ('loai', 'tcbg') if d.get(k)]
+        TC = re.compile(r'THÔ|HOÀN THIỆN|HT|BÀN GIAO', re.I)
+        loai = next((v for v in vals if not TC.search(v) and len(v) < 30), '')
+        loai = {'LK': 'Liền kề', 'SH': 'Shophouse', 'BT': 'Biệt thự', 'SL': 'Song lập', 'ĐL': 'Đơn lập'}.get(loai.upper(), loai)
+        tcbg = next((v for v in vals if TC.search(v) and len(v) < 30), '')
         prices = [pick_prices(d['gia']) for d in ds]
         def low(i):
             v = [p[i] for p in prices if p[i]]
@@ -205,7 +210,7 @@ def write_unit_csv(root, details, quy_path):
         std = low(0) or old_price.get(c, {}).get('tot', '')
         ptg = next((d['ptg'] for d in ds if d['ptg'] and ('drive.google' in d['ptg'] or 'docs.google' in d['ptg'])), '') \
               or info('ptg')
-        rows.append([c, st, info('loai'), info('tcbg'), info('dt') or old_price.get(c, {}).get('dt', ''),
+        rows.append([c, st, loai, tcbg, info('dt') or old_price.get(c, {}).get('dt', ''),
                      info('dtxd') or old_price.get(c, {}).get('x', ''), info('huong'), std, low(1), low(2), ptg])
     rows.sort(key=lambda r: (re.sub(r'-\d+$', '', r[0]), int(re.search(r'\d+$', r[0]).group())))
     path = os.path.join(root, 'du-an', 'bang-hang-tong-hop', 'pho-hien-con-hang.csv')
