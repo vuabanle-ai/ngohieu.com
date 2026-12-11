@@ -1,0 +1,96 @@
+2|xe|Phương Nam Motor - Sửa chữa, bảo dưỡng xe máy|20.95414,105.98872|Sửa xe máy|||
+3|sieu-thi|Siêu thị tiện lợi VT Mart + 24h Vịnh Thiên Đường 6|20.95526,105.97534|Cửa hàng tiện lợi|125 Vịnh Thiên Đường 6|0399997109|24
+2|sieu-thi|Cơm Ngon Băng Tâm - Tạp phẩm|20.94250,105.97950|Cửa hàng tạp phẩm|SP.21-03 Đại Dương||
+2|y-te|Nhà thuốc Việt Đức|20.94076,105.97509|Hiệu thuốc|31 Đại Dương|0966788169|
+2|y-te|Phòng khám YHCT Quảng Thái Long|20.94879,105.96684|Phòng khám đông y|38 Cọ Xanh 1||
+2|y-te|Phòng Khám Bướu Hà Nội|20.94713,105.97515|Phòng khám chuyên khoa|Sao 6||
+3|y-te|Phòng Khám Hoàng Long Clinic|20.95560,105.98655|Phòng khám|||
+2|y-te|Nha Khoa Nghĩa Tài|20.94225,105.98101|Phòng khám nha khoa|Đại Dương|0976877788|
+3|y-te|Nha khoa Vin Dental|20.95679,105.98782|Phòng khám nha khoa|||
+2|y-te|Nha khoa Sunny Ocean Park 2|20.93880,105.97038|Phòng khám nha khoa|237 Đại Dương||
+3|y-te|Nhà thuốc 3P|20.95483,105.98853|Hiệu thuốc||0386215159|
+2|lam-dep|Salon tóc T_X|20.94957,105.96398|Tiệm cắt tóc|31 Biển Xanh||
+2|lam-dep|Wellness Spa|20.94710,105.97513|Spa|184 Sao Biển 6||
+3|lam-dep|Gội Đầu Vin3 (Phương Queeny Spa)|20.95751,105.97469|Gội đầu, spa|28 Vịnh Thiên Đường 1||
+2|lam-dep|GỘI ĐẦU - THE DAY SPA & BEAUTY|20.94999,105.98059|Thẩm mỹ viện|86 San Hô 7||
+2|lam-dep|Spa Thùy Linh - Làm Đẹp Quốc Tế KOREA|20.95059,105.97713|Thẩm mỹ viện|PĐ7-KT06 KTown||
+3|the-thao|S Private Fitness|20.95662,105.98791|Câu lạc bộ thể dục|||
+2|sieu-thi|Quán tạp hóa chị Ngọc|20.94804,105.96694|Cửa hàng tạp phẩm|Cọ Xanh 3||
+2|sieu-thi|Tạp hoá Happy|20.94943,105.97146|Cửa hàng tạp phẩm|SB11-71||
+2|sieu-thi|Tạp Hóa Bà Già|20.94119,105.97715|Cửa hàng tạp phẩm|||
+2|sieu-thi|Tạp hóa Long Nhật|20.95280,105.97549|Tạp hóa|||
+3|sieu-thi|Bách hoá Toàn Bình|20.95626,105.98826|Cửa hàng tiện lợi|||
+2|sieu-thi|TH Mart - Siêu Thị Tiện Lợi|20.94700,105.97024|Siêu thị|64 Biển Xanh|0852629292|24
+2|sieu-thi|Siêu Thị Tiện Ích Panda Mart|20.94275,105.98038|Siêu thị|SP21.27 Đại lộ Ngọc Trai|0939245555|24
+3|sieu-thi|Siêu thị Mini Bi-a Vịnh Tây|20.95789,105.96857|Siêu thị mini|Vịnh Tây|0981708896|24
+3|sieu-thi|Siêu thị tiện ích 24h mart vin 3|20.95611,105.98007|Cửa hàng tiện lợi|TV101 Phố Biển 19|0986989892|24
+3|sieu-thi|Candy World - Siêu thị kẹo ngọt Grand World Venice|20.95673,105.98191|Cửa hàng kẹo|PT.TV-38 The Venice||
+3|sieu-thi|Siêu Thị Kẹo Ngọt - Ocean Park 3|20.95449,105.97920|Cửa hàng kẹo|90 Phố Tây 1||
+3|sieu-thi|Siêu thị gia dụng Li Tepu|20.96454,105.96969|Đồ gia dụng|Vịnh Xanh 8||
+3|sieu-thi|Đại siêu thị Bát Cửu|20.96299,105.97071|Siêu thị|||
+3|sieu-thi|ONE8 Cửa hàng tiện lợi 24/7|20.95455,105.97566|Cửa hàng tiện lợi|51 Vịnh Thiên Đường 8|0833848338|24
+3|sieu-thi|Cửa hàng tiện lợi Mini K Grand World - KTown|20.95119,105.97659|Cửa hàng tiện lợi|DLSH KT23|0888822333|
+2|sieu-thi|01 Mall - Cửa hàng tiện lợi (siêu thị Trung Quốc)|20.95014,105.97492|Cửa hàng tiện lợi|1-06 Kinh Đô||
+2|sieu-thi|Chang Miu Family Mart - Cửa hàng tiện ích|20.95055,105.97339|Cửa hàng tiện ích||0362052567|
+3|sieu-thi|KP Mart Grand World - KTown|20.95258,105.97933|Cửa hàng tiện lợi|PD6-KT21 KTown||
+3|sieu-thi|Sức khỏe Vàng Grand World KTown|20.95195,105.97908|Cửa hàng tiện lợi|SH1.KT-14,15,16||
+3|sieu-thi|Papaya Mart Grand World - KTown|20.95235,105.97975|Cửa hàng tiện lợi|21 San Hô 1||
+3|sieu-thi|V-Mart|20.95408,105.97861|Siêu thị mini|||
+3|sieu-thi|MI.HOUSE Grand World - KTown|20.95207,105.97803|Cửa hàng tiện lợi|Phố Đông|0914378489|
+2|mua-sam|Tổ hợp mua sắm Hàn Quốc Midamché|20.94161,105.97247|Mỹ phẩm Hàn Quốc|Hải Âu 7|0941882168|
+3|mua-sam|May Studio Grand World - Venice|20.95415,105.97916|Cửa hàng quần áo|PT1.TV-154 The Venice|0936823678|
+2|mua-sam|Glam Beautique Văn Giang|20.95175,105.97363|Mỹ phẩm, làm đẹp|Tầng 2 Vincom Mega Mall Ocean City||
+3|mua-sam|Hannam Ieas|20.95257,105.97594|Cửa hàng mỹ phẩm|ĐLSH.KT-03 KTown|0345505286|
+2|mua-sam|Míc hát livestream, thu âm|20.94321,105.96927|Đồ điện tử|80 Cọ Xanh 17||
+2|mua-sam|Anh Khoa Mart|20.94731,105.97008|Cửa hàng|40 Biển Xanh||
+3|mua-sam|Quà lưu niệm móc đan, thủ công mỹ nghệ Grand World Venice|20.95666,105.98172|Cửa hàng lưu niệm|Kiosk 2 The Venice||
+2|mua-sam|Seoulful Seoul Creative Decor & Gifts|20.95195,105.97904|Đồ thủ công, quà tặng|SH1.KT-18 San Hô 1|0986923212|
+2|mua-sam|NTQ Ocean Park 2|20.94961,105.97009|Cửa hàng quần áo|36 Sao Biển 14|0989908313|
+2|mua-sam|Cửa hàng thời trang Phố Đông 2|20.95136,105.97705|Cửa hàng quần áo|Phố Đông 2||
+0|mua-sam|Nhím Shop - Thời Trang QC|20.94565,105.93264|Cửa hàng quần áo nữ|||
+2|mua-sam|Tiệm SHINGA|20.94286,105.97990|Cửa hàng mỹ phẩm|SP21-02 Đại Dương|0981708896|
+2|mua-sam|Trung tâm điện tử - điện lạnh Hạnh Phúc cơ sở 2|20.93993,105.97106|Điện tử, điện lạnh|67 Hải Âu 9|0398540238|
+3|khach-san|Royal Hotel|20.95626,105.97973|Khách sạn|||
+3|khach-san|Grand Central Hotel|20.95632,105.97837|Khách sạn|||
+2|khach-san|Timi'Homestay|20.94742,105.98233|Homestay|||
+2|khach-san|Keypad Hotel - Ocean Park 2|20.94592,105.97488|Khách sạn|||
+2|khach-san|OCEAN HOMES - Homestay, Hotel SH-24|20.95052,105.98104|Homestay, khách sạn|SH-24||
+2|khach-san|Homestay Ocean City - KD5-15|20.95021,105.97622|Homestay|KD5-15||
+3|khach-san|Aura Homestay & coffee|20.95732,105.97468|Homestay|||
+2|khach-san|Rosy Diamond Hotel|20.94604,105.97655|Khách sạn|||
+2|khach-san|Moonstone Homestay and Cafe|20.94316,105.97037|Homestay|||
+3|khach-san|Amanda Homestay - Vinhomes Ocean Park 3|20.95586,105.97781|Homestay|||
+2|khach-san|X Sense Hotel - Oceanpark 2|20.94541,105.97634|Khách sạn|||
+3|khach-san|Mei Villa|20.95668,105.97964|Villa|||
+3|khach-san|Màn Thầu Homestay CS2 Vin 3|20.95933,105.97824|Homestay|||
+3|khach-san|Homestay Lung Linh OCP3|20.95556,105.97725|Homestay|||
+3|khach-san|MYAN villa|20.95572,105.97652|Villa|||
+3|khach-san|Bami Homestay|20.95871,105.97399|Homestay|||
+3|khach-san|Paradise Bay Homestay|20.95547,105.97709|Homestay|||
+2|khach-san|Mai Corner HomeStay – Vinhomes Ocean Park 2&3|20.94919,105.97820|Homestay|||
+2|khach-san|Bay Luxury Villa ocp2|20.94506,105.97445|Villa|||
+3|khach-san|Anh Quốc Hotel|20.95798,105.97879|Khách sạn|||
+2|khach-san|Nhà Nghỉ 79 Ocean Park 2|20.95220,105.97965|Nhà nghỉ|||
+2|khach-san|Zenocean homestay|20.95142,105.97649|Homestay|||
+2|khach-san|Redamo Villa & Homestay San Hô|20.94819,105.97999|Villa, homestay|San Hô||
+2|khach-san|Moon Light Homestay|20.94857,105.97529|Homestay|||
+3|khach-san|U-ViVu Homestay Vịnh Thiên Đường|20.95526,105.97642|Homestay|Vịnh Thiên Đường||
+2|khach-san|AnChi Homestay|20.94627,105.98232|Homestay|||
+3|khach-san|Màn Thầu Homestay CS1 Vin 3|20.95816,105.97814|Homestay|||
+3|khach-san|ZenHomestay - Vinhomes Ocean Park 3|20.95583,105.97774|Homestay|||
+0|khach-san|Khách Sạn Bảo An Hotel - Ecopark Văn Giang|20.94717,105.94053|Khách sạn|||
+3|khach-san|Bella Hotel|20.95778,105.97156|Khách sạn|||
+2|khach-san|HC HomeStay - CS1|20.94978,105.97088|Homestay|||
+2|khach-san|Hotel G7 Ocean Park 2|20.94964,105.97649|Khách sạn|||
+3|khach-san|Màn Thầu Homestay CS3 Vin 3|20.96164,105.97711|Homestay|||
+2|khach-san|An nhiên homestay|20.94712,105.97399|Homestay|||
+3|khach-san|Nhỡ Phương Homestay|20.96418,105.97633|Homestay|||
+2|khach-san|HomeStay Ocean Park - SOL|20.94463,105.97884|Homestay|||
+2|khach-san|Sứ Ca Homestay Vincom Ocean Park 2|20.95054,105.97352|Homestay|||
+2|khach-san|Su Ca Homestay|20.95194,105.97897|Homestay|||
+3|khach-san|U-ViVu Homestay Phố Biển|20.95771,105.98225|Homestay|Phố Biển||
+2|khach-san|Dal Vostro Homestay Ocean Park 2|20.94946,105.98164|Homestay|||
+3|khach-san|Luxe Homestay OCP3|20.95566,105.97759|Homestay|||
+3|khach-san|Homestay Ocean Park PB7|20.96065,105.97809|Homestay|PB7||
+3|khach-san|T'S Garden HomeStay - Hotel|20.95802,105.98275|Homestay, khách sạn|||
+2|khach-san|Kinh Đô Homestay|20.94978,105.97634|Homestay|Kinh Đô||

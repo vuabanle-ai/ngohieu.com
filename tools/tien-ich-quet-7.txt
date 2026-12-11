@@ -1,0 +1,96 @@
+2|lam-dep|Dưỡng Sinh An Viên - Spa|20.94970,105.97428|Spa mát xa|70 Kinh Đô||
+3|lam-dep|Massage Body, Foot, Cắt Tóc Nam KTown|20.95338,105.97892|Massage, cắt tóc|Phố Đông||
+2|lam-dep|Salon TX Sao Biển 2|20.95084,105.97339|Hiệu làm tóc|340 Sao Biển 2||
+2|lam-dep|A Luna Beauty|20.94781,105.97265|Chuyên gia làm đẹp|104 Sao Biển||
+2|lam-dep|Uyên Nail - Gội Đầu|20.94530,105.97565|Tiệm chăm sóc móng|239 Sao Biển 7||
+2|lam-dep|Yến Xôi Nail Mi|20.94337,105.97586|Nail, mi|||
+2|lam-dep|Gội đầu - Nail Knila|20.95053,105.98033|Tiệm chăm sóc móng|114 San Hô 6||
+2|giat|Giặt Là Trần Nguyễn|20.94668,105.97402|Dịch vụ giặt ủi|238 Sao Biển 9|0946358622|
+2|giat|Giặt là Sạch Cộng Sao Biển 8|20.94547,105.97515|Dịch vụ giặt ủi|138 Sao Biển 8||
+2|xe|MGS CAR WASH - Rửa và chăm sóc xe hơi|20.94960,105.96860|Bãi rửa xe ô tô|Cọ Xanh 1||
+2|hoa|Tiệm hoa tráp Thu Trang|20.94751,105.97799|Cửa hàng hoa|ĐL San Hô|0986063599|
+2|hoa|Shop Hoa Hiền Trang|20.95121,105.98468|Cửa hàng hoa|||
+3|sua-chua|Sửa chữa điện tử điện lạnh Quỳnh Chi|20.95555,105.98155|Sửa đồ điện||0964792293|
+2|sua-chua|Điện Lạnh Việt Quang|20.94377,105.98167|Điện lạnh|Đại Dương||
+2|khach-san|S Homestay|20.95075,105.97916|Homestay|||
+2|khach-san|Calmstay - Soluna Pearl Villa Ocean Park|20.94074,105.97049|Villa|||
+2|khach-san|Tuấn Tú Homestay - Vinhomes Ocean Park 2|20.95363,105.97910|Homestay|||
+2|khach-san|Deja Vu Homestay Vinhomes Ocean Park 2|20.94975,105.97162|Homestay, villa|||
+2|khach-san|LangX Oceanpark 2|20.94042,105.98381|Căn hộ lưu trú|||
+3|khach-san|Phố Biển homestay and apartments|20.95712,105.97968|Homestay|Phố Biển||
+1|khach-san|Homestay Nhà Thu Thu Vinhome Ocean Park|20.99615,105.94405|Homestay|||
+1|khach-san|TH Villa Vinhome Ocean Park|20.98968,105.95241|Villa|||
+1|khach-san|LV homestay|20.99582,105.94530|Homestay|||
+1|khach-san|Zurich Homestay Ocean Park|20.99548,105.93745|Homestay|Zurich||
+1|khach-san|SHome Vinhomes Oceanpark 1|20.99283,105.94097|Căn hộ lưu trú|||
+1|khach-san|M1 Masterise Homestay|20.99321,105.94344|Homestay|Masteri M1||
+1|khach-san|Homestay Pearl house S108|20.99419,105.94343|Homestay|S1.08||
+1|khach-san|Deluxe and Luxury Homestay P101|20.99346,105.94177|Homestay|||
+1|khach-san|La La Homestay|20.99529,105.93651|Homestay|||
+1|khach-san|Moon Homestay 96|20.99022,105.94318|Homestay|||
+1|khach-san|PCA Hotel 1 - Khách Sạn Vinhomes Ocean Park|20.99721,105.95195|Khách sạn|||
+1|khach-san|PCA Hotel 2 - Khách Sạn Vinhomes Ocean Park|20.99485,105.95490|Khách sạn|||
+1|khach-san|Ocean Homes Hotel & Homestay|20.99849,105.95047|Khách sạn, homestay|||
+1|khach-san|20 October Homestay|21.00187,105.94320|Homestay|R1.03||
+1|khach-san|Homestay nhà Bơ R103 (2AN Homes)|21.00185,105.94321|Homestay|R1.03||
+1|khach-san|HC Homestay|20.99503,105.95468|Homestay|||
+1|khach-san|To the Moon homestay|20.99033,105.94113|Homestay|||
+1|khach-san|Minh Đức Hotel|20.99185,105.95672|Khách sạn|||
+1|khach-san|Gia Thịnh Homestay Ocean Park|20.99275,105.94654|Homestay|||
+1|khach-san|Mimi Homestay Ocean Park|20.99614,105.94405|Homestay|||
+1|khach-san|Alto Hostel Ocean|20.99254,105.94237|Hostel|||
+1|khach-san|NK Homestay Vinhomes Ocean Park 1|20.99919,105.93691|Homestay|||
+1|khach-san|The Q Homestay|20.99156,105.94382|Homestay|||
+1|khach-san|Minh Châu Homestay|20.99532,105.94546|Homestay|||
+0|khach-san|Armin Homestay Ecopark|20.96256,105.92109|Homestay|||
+0|khach-san|ECOPARK HOMESTAY Aquabay|20.95495,105.94054|Homestay|||
+0|khach-san|Onsen Landmark Luxury Apartments|20.95521,105.93128|Căn hộ lưu trú|Landmark Onsen||
+0|khach-san|Rose homestay Ecopark|20.95159,105.93353|Homestay|||
+0|khach-san|Ecopark - H2 homestay|20.94826,105.93415|Homestay|||
+0|khach-san|Fami Homestay Ecopark|20.95307,105.93331|Homestay|||
+0|khach-san|Mai Kenny Homestay Ecopark|20.95543,105.93102|Homestay|||
+0|khach-san|Củi Homestay Ecopark R2|20.95288,105.93322|Homestay|R2 Swanlake||
+0|khach-san|Calm Homestay Onsen Ecopark Lakeview|20.95231,105.93360|Homestay|||
+0|khach-san|Camy Homestay Ecopark|20.96539,105.92333|Homestay|||
+0|khach-san|Twiny Ecopark Sol Forest Apartment|20.96095,105.92000|Căn hộ lưu trú|Sol Forest||
+0|khach-san|Khách sạn Luxury Hotel Ecopark Văn Giang|20.94730,105.93989|Khách sạn|||
+0|khach-san|The First Stay Hotel|20.95279,105.93781|Khách sạn|||
+0|khach-san|Nhã Homestay Ecopark|20.96923,105.92954|Homestay|||
+0|khach-san|QV homestay JAPAN|20.95475,105.94036|Homestay|||
+0|khach-san|Skylux homestay Ecopark|20.95466,105.93215|Homestay|||
+0|khach-san|LALA Homestay Ecopark|20.96114,105.92027|Homestay|||
+0|khach-san|LaGom Homestay|20.95203,105.93350|Homestay|||
+0|khach-san|Ben's Homestay Ecopark - Haven Park H2|20.95920,105.92035|Homestay|Haven Park H2||
+0|khach-san|Ecopark Duplex Homestay by QMP|20.96042,105.92049|Homestay|||
+0|khach-san|MY'S HOME - Ecopark Sol Forest|20.96109,105.92024|Homestay|Sol Forest||
+0|khach-san|Thỏ's homestay khu Onsen|20.95946,105.93138|Homestay|Onsen||
+3|mua-sam|Duthaco Miền Bắc|20.96096,105.97822|Đồ gia dụng|165 Phố Biển 2|0356500583|
+3|y-te|Nhà Thuốc Thu Hiền|20.96454,105.98991|Hiệu thuốc|||
+3|lam-dep|Nhac Phương Spa|20.95950,105.98901|Spa|||
+3|lam-dep|Tú tóc|20.96531,105.97927|Tiệm cắt tóc|||
+1|mua-sam|Shop Hoa Tươi Oceanpark Hana Chang|20.99841,105.93556|Cửa hàng hoa|Hải Đăng|0766078368|
+1|mua-sam|The Body Shop Vincom Ocean Park|20.99394,105.95939|Cửa hàng mỹ phẩm|Tầng 1 Vincom Mega Mall|02473035845|
+1|mua-sam|TAMU - Quà tặng doanh nghiệp mạ vàng|20.99576,105.95391|Quà tặng|SP12-10 Sao Biển 9A|0389106235|
+1|mua-sam|Phamtienstore|20.99617,105.94412|Cửa hàng|S1.11|0969205427|
+1|mua-sam|KAMART|20.99387,105.94199|Cửa hàng tạp phẩm|S1.02||
+1|mua-sam|Monaco Shop Thời Trang Thiết Kế|20.99361,105.94383|Thời trang||0398866699|
+1|mua-sam|Thời trang trẻ em Mini Mom|20.99334,105.94038|Cửa hàng quần áo|S2.07|0908022380|
+1|mua-sam|The D - cửa hàng thời trang nam|20.99870,105.95031|Thời trang nam|BH9A SP05-29||
+1|mua-sam|Qp beauty Shop - Mỹ Phẩm & Quà Tặng|20.99394,105.94179|Cửa hàng mỹ phẩm||0862588139|
+1|mua-sam|Cureplus - Mỹ phẩm lô hội Hàn Quốc|20.99399,105.94283|Cửa hàng mỹ phẩm|S1.01||
+1|mua-sam|Cocolux Vincom Ocean Park|20.99418,105.95899|Cửa hàng mỹ phẩm|L1-10 Vincom Mega Mall|0988888825|
+1|mua-sam|Sammi Shop Vincom Ocean Park|20.99389,105.95938|Cửa hàng mỹ phẩm|Tầng L1 Vincom|0936768104|
+1|mua-sam|PHỤ KIỆN ĐIỆN THOẠI OCEAN PARK|20.99462,105.94361|Phụ kiện điện thoại||0965382555|
+1|mua-sam|Topcares - Bán lẻ, sửa chữa điện thoại, Macbook|20.99378,105.94066|Cửa hàng điện thoại|Sảnh S2.07|0854085555|
+1|mua-sam|Thế Giới Công Nghệ - Sửa chữa, phụ kiện điện thoại|20.99489,105.94384|Phụ kiện điện thoại|S1.09||
+0|mua-sam|Happy Vitamin - Official Store|20.96947,105.92230|Cửa hàng|266 Park River Ecopark|0966700209|
+0|mua-sam|Mai Happy Fruit & Flower|20.97088,105.93481|Hoa, trái cây|35 Rừng Thông|0889518282|
+0|mua-sam|Shop Thời Trang Modavia CS2|20.94828,105.93638|Cửa hàng quần áo nữ|28 Thủy Nguyên 04|0986532661|
+0|mua-sam|Shop Thời Trang Modavia CS1|20.94867,105.93727|Cửa hàng quần áo nữ|27 Marina|0986532661|
+0|mua-sam|Kene Sports - Thời trang thể thao|20.97393,105.92284|Quần áo thể thao|A12 Phố Trúc|0703232737|
+0|mua-sam|Cửa Hàng Thời Trang Celi|20.97285,105.92321|Quần áo công sở|Nhà 96 dãy C Phố Trúc||
+0|mua-sam|Mỹ Phẩm Dr.Lacir|20.95877,105.92043|Cửa hàng mỹ phẩm|Haven Park|0981187692|
+0|mua-sam|Mỹ phẩm Puderma|20.95326,105.94229|Cửa hàng mỹ phẩm|097 Thảo Nguyên|0913798525|
+0|mua-sam|H-Tech - Điện thoại, laptop|20.96928,105.92268|Cửa hàng điện thoại|Park River Ecopark|0961874054|
+0|mua-sam|Digiworld Hà Nội|20.95076,105.93963|Đồ điện tử|16 Thủy Nguyên 04|0838351616|
+0|mua-sam|Mix Store - Phụ kiện và sửa chữa điện thoại|20.94869,105.93494|Phụ kiện điện thoại|179 Marina, Thủy Nguyên|0857788000|

@@ -46,16 +46,16 @@ button.gui:disabled{opacity:.6}
 </header>
 <main>
 <form id="f" novalidate>
- <label>Tên quán *</label>
+ <label id="lbTen">Tên quán *</label>
  <input type="text" name="ten" maxlength="120" required placeholder="VD: Phở Gà Bảo Ngọc">
  <div class="two">
   <div><label>Khu *</label>
    <select name="khu" required><option value="">— Chọn khu —</option><option value="ecopark">Ecopark</option><option value="vinhomes-ocean-park-1">Vinhomes Ocean Park 1</option><option value="vinhomes-ocean-park-2">Vinhomes Ocean Park 2</option><option value="vinhomes-ocean-park-3">Vinhomes Ocean Park 3</option></select></div>
-  <div><label>Loại món chính *</label><select name="loai" id="loai" required><option value="">— Chọn —</option></select></div>
+  <div><label id="lbLoai">Loại món chính *</label><select name="loai" id="loai" required><option value="">— Chọn —</option></select></div>
  </div>
  <label>Địa chỉ *</label>
  <input type="text" name="dc" maxlength="300" required placeholder="Số nhà, toà, phân khu…">
- <label>Món nổi bật / menu <small>(mỗi món một dòng, có thể ghi giá)</small></label>
+ <label id="lbMon">Món nổi bật / menu <small>(mỗi món một dòng, có thể ghi giá)</small></label>
  <textarea name="mon" maxlength="2000" placeholder="Phở gà ta – 50.000đ&#10;Bún thang – 55.000đ"></textarea>
  <div class="two">
   <div><label>Giờ mở cửa</label><input type="text" name="gio" maxlength="80" placeholder="VD: 6:00 – 21:00"></div>
@@ -63,7 +63,7 @@ button.gui:disabled{opacity:.6}
  </div>
  <label>Fanpage hoặc website <small>(không bắt buộc)</small></label>
  <input type="url" name="web" maxlength="300" placeholder="https://facebook.com/tenquan">
- <label class="chk"><input type="checkbox" name="ship"> Quán có giao hàng (ship) tận nơi</label>
+ <label class="chk"><input type="checkbox" name="ship"> <span id="lbShip">Quán có giao hàng (ship) tận nơi</span></label>
  <label>Ảnh bìa quán <small>(1 ảnh đẹp nhất – hiện to trên thẻ quán, nên chụp ngang)</small></label>
  <label class="chon">🖼️ Chọn ảnh bìa<input type="file" id="fileBia" accept="image/*"></label>
  <div class="anh" id="bia"></div>
@@ -82,10 +82,24 @@ button.gui:disabled{opacity:.6}
 </form>
 </main>
 <script src="/am-thuc/data.js?v=24"></script>
+<script src="/tien-ich/loai.js?v=1"></script>
 <script type="module">
 import { FIREBASE } from '/firebase-config.js?v=2';
 const $ = id => document.getElementById(id), f = $('f');
-(() => { const L = window.AT_LOAI || {}, da = new Set(), op = k => { da.add(k); return '<option value="' + k + '">' + L[k].ic + ' ' + L[k].vi + '</option>'; };
+const TI = /[?&]ti=1/.test(location.search) || /\/tien-ich\//.test(location.pathname);
+if (TI && window.TI_LOAI) {
+  document.title = 'Đăng ký cửa hàng, dịch vụ miễn phí – Tiện ích ngohieu.com';
+  const hd = document.querySelector('header'); hd.querySelector('a').href = '/tien-ich/'; hd.querySelector('a').textContent = '← Tiện ích khu đô thị';
+  hd.querySelector('h1').textContent = '🏪 Đăng ký cửa hàng, dịch vụ miễn phí';
+  hd.querySelector('p').textContent = 'Chủ cửa hàng, cơ sở dịch vụ ở Ecopark, Vinhomes Ocean Park 1 – 2 – 3 gửi thông tin, giờ mở cửa và ảnh. Ngô Hiếu duyệt rồi đăng lên trang Tiện ích khu đô thị, hoàn toàn miễn phí.';
+  $('lbTen').textContent = 'Tên cửa hàng / cơ sở *'; $('lbLoai').textContent = 'Lĩnh vực *';
+  $('lbMon').innerHTML = 'Dịch vụ, sản phẩm nổi bật <small>(mỗi dòng một mục, có thể ghi giá)</small>';
+  document.querySelector('[name=mon]').placeholder = 'VD: Giặt sấy 15.000đ/kg\nGiặt chăn đệm';
+  document.querySelector('[name=ten]').placeholder = 'VD: Giặt là Sạch Cộng S2.09';
+  $('lbShip').textContent = 'Có giao hàng / phục vụ tận nhà';
+  document.querySelectorAll('label').forEach(l => { l.innerHTML = l.innerHTML.replace('Ảnh bìa quán', 'Ảnh bìa cửa hàng').replace('Ảnh quán <small>(tối đa 3 ảnh: mặt tiền, món ăn, không gian)', 'Ảnh cửa hàng <small>(tối đa 3 ảnh: mặt tiền, sản phẩm, không gian)').replace('Ảnh chụp menu / bảng giá', 'Ảnh bảng giá').replace('Tôi là chủ quán hoặc được quán đồng ý', 'Tôi là chủ cửa hàng hoặc được cửa hàng đồng ý').replace('ảnh do quán tự chụp', 'ảnh do cửa hàng tự chụp'); });
+  $('loai').insertAdjacentHTML('beforeend', Object.entries(window.TI_LOAI).map(([k, v]) => '<option value="ti-' + k + '">' + v.ic + ' ' + v.vi + '</option>').join('') + '<option value="ti-khac">✨ Lĩnh vực khác</option>');
+} else (() => { const L = window.AT_LOAI || {}, da = new Set(), op = k => { da.add(k); return '<option value="' + k + '">' + L[k].ic + ' ' + L[k].vi + '</option>'; };
   let h = ''; (window.AT_HANG_LOC || []).forEach(g => { const ds = g.ds.filter(k => L[k] && !da.has(k)); if (ds.length) h += '<optgroup label="' + g.vi + '">' + ds.map(op).join('') + '</optgroup>'; });
   const con = Object.keys(L).filter(k => k !== 'khu' && !da.has(k)); if (con.length) h += '<optgroup label="Khác">' + con.map(op).join('') + '</optgroup>';
   $('loai').insertAdjacentHTML('beforeend', h); })();

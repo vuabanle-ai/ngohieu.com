@@ -21,6 +21,8 @@ const LOAI = {
   'sua-chua': ['Sửa chữa điện nước, điện lạnh', '🔧', '#eef3f8', '#3b5a7a', /sửa|điện lạnh|điện nước|điều hòa|điều hoà|máy giặt|thợ|bảo trì|bảo hành|lắp đặt|thông tắc|chống thấm|điện máy/],
   'vat-tu': ['Vật tư điện nước', '🔌', '#fefce8', '#854d0e', /vật tư|điện nước|thiết bị vệ sinh|thiết bị điện|sen vòi|bồn|đèn|điện dân dụng|ống nước|thiết bị nhà tắm|inax|toto|kim khí|ngũ kim/],
   'vlxd': ['Vật liệu xây dựng', '🧱', '#f5ede6', '#7c3a12', /vật liệu|vlxd|xi măng|sắt|thép|gạch|sơn|đá ốp|kính|nhôm|cửa cuốn|tôn|gỗ ván|thạch cao|xây dựng/],
+  'khach-san': ['Khách sạn, homestay', '🏨', '#eef2ff', '#3730a3', /khách sạn|hotel|homestay|home stay|nhà nghỉ|villa|resort|căn hộ dịch vụ|apartment|motel|hostel|inn\b|lưu trú/],
+  'mua-sam': ['Mua sắm', '🛍️', '#fff1f2', '#be123c', /cửa hàng|shop|store|mỹ phẩm|thời trang|quần áo|giày|túi|đồng hồ|điện thoại|điện máy|đồ gia dụng|mẹ và bé|đồ chơi|sách|văn phòng phẩm|kính|trang sức|vàng bạc|outlet|boutique|mall|trung tâm thương mại|tttm|samsonite|vali|nước hoa|đồ lót/],
   'xay-dung': ['Thiết kế – xây dựng', '📐', '#eef6f0', '#1f4a32', /thiết kế|xây dựng|kiến trúc|thi công|nội thất|construction|design|nhà thầu|cải tạo|sửa nhà/]
 };
 const LANG = /\b(thôn|xóm|làng)\b|an đào|lê cao|phúc thọ|trâu quỳ|lý thánh tông|đa tốn|kiêu kỵ|dương xá|cửu cao|ninh hiệp|bát tràng|ngô xuân quảng|nguyễn đức thuận|cổ bi|yên viên|đặng xá/i;
@@ -43,7 +45,10 @@ for (const r of raw) {
   const k = KHU_I[+ki]; const ll = lls.split(',').map(Number);
   if (LANG.test((ad || '') + ' ' + n)) { thongke.bo_lang++; continue; }
   const dsk = out[k];
-  if (dsk.some(x => x.c === cat && km(x.ll, ll) < 0.03 && slug(x.n) === slug(n))) { thongke.trung++; continue; }
+  const STOP = new Set('vinhomes vinhome ocean park oceanpark ecopark cua hang shop the va cs co so vin hn ha noi phong kham nha thuoc khoa spa nail hair salon toc homestay hotel khach san sieu thi mart tap hoa giat la tiem beauty sua chua xe tri lieu duong sinh noi that thiet ke xay dung kien truc cong ty gym fitness ngan atm my pham thoi trang dien thoai home studio center trung tam'.split(' '));
+  const tk = t => new Set(slug(t).split('-').filter(w => w.length > 1 && !STOP.has(w) && !/^\d+$/.test(w)));
+  const t1 = tk(n);
+  if (dsk.some(x => (x.c === cat || km(x.ll, ll) < 0.01) && km(x.ll, ll) < 0.06 && (slug(x.n) === slug(n) || [...tk(x.n)].filter(w => t1.has(w)).length >= Math.min(2, t1.size)))) { thongke.trung++; continue; }
   let a = (ad || '').replace(/^[,\s]+/, '').trim();
   if (!a) a = AK[k].ten; else if (!/ecopark|ocean park|vinhomes/i.test(a)) a = a + ', ' + AK[k].ten;
   let id = TIEN[k] + '-' + slug(n); let i = 2; while (ids.has(id)) id = TIEN[k] + '-' + slug(n) + '-' + i++; ids.add(id);
@@ -61,6 +66,7 @@ s += 'window.TI_SO_QUAN = ' + JSON.stringify(SO) + ';\n';
 s += 'window.TI_LOAI = {\n' + Object.entries(LOAI).map(([k, v]) => "  '" + k + "': { vi: '" + v[0] + "', ic: '" + v[1] + "', mau: '" + v[2] + "', chu: '" + v[3] + "' }").join(',\n') + '\n};\n';
 s += 'window.TI = {\n' + Object.entries(out).map(([k, v]) => "  '" + k + "': [\n" + v.map(x => '    ' + JSON.stringify(x)).join(',\n') + '\n  ]').join(',\n') + '\n};\n';
 fs.writeFileSync(R + '/tien-ich/data.js', s);
+fs.writeFileSync(R + '/tien-ich/loai.js', '// Nhóm tiện ích (tự sinh)\nwindow.TI_LOAI = {\n' + Object.entries(LOAI).map(([k, v]) => "  '" + k + "': { vi: '" + v[0] + "', ic: '" + v[1] + "' }").join(',\n') + '\n};\n');
 const dem = {}; for (const k in out) { dem[k] = {}; out[k].forEach(x => dem[k][x.c] = (dem[k][x.c] || 0) + 1); }
 console.log(JSON.stringify(thongke), Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length])));
 console.log(JSON.stringify(dem));
