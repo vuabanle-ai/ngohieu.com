@@ -13,6 +13,7 @@ T={
 '/du-an/vinhomes-ocean-park-2/':('Vinhomes Ocean Park 2 The Empire – Bảng giá, quỹ căn, mặt bằng','Vinhomes Ocean Park 2','OCP2'),
 '/du-an/vinhomes-ocean-park-3/':('Vinhomes Ocean Park 3 The Crown – Bảng giá, quỹ căn, mặt bằng','Vinhomes Ocean Park 3','OCP3'),
 '/du-an/vinhomes-riverside/':('Biệt thự Vinhomes Riverside & The Harmony – Quỹ căn chuyển nhượng','Vinhomes Riverside','The Harmony'),
+'/du-an/Vinhomes-Wonder-City-Dan-Phuong/':('Vinhomes Wonder City Đan Phượng – Bảng giá, quỹ căn, mặt bằng','Vinhomes Đan Phượng','Vin Đan Phượng'),
 '/du-an/Vinhomes-Global-Gate-Co-Loa/':('Vinhomes Global Gate Cổ Loa – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cổ Loa','Vin Cổ Loa Đông Anh'),
 '/du-an/Vinhomes-Green-Paradise-Can-Gio/':('Vinhomes Green Paradise Cần Giờ – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cần Giờ','Green Paradise'),
 '/du-an/Vinhomes-King-Park/':('Vinhomes King Park Bắc Ninh – Mặt bằng, sa bàn 3D, quỹ căn','Vinhomes King Park','Vinhomes Kinh Bắc'),

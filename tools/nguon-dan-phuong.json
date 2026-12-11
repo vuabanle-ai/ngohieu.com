@@ -1,0 +1,14 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Vin Đan Phượng (Vinhomes Wonder City thấp tầng) = bảng hàng quỹ chung F1 Joy Homes + các link ở tab 'ĐAN PHƯỢNG' của sheet CHECK ĐL HUONG (anh Hiếu gửi 10/12/2026). Không ghi tabs = đọc mọi tab đang hiện có cột Mã căn; tab có chữ ĐQ/ĐỘC QUYỀN = quỹ độc quyền. Mayhomes là link rút gọn bom.so, chưa có id file.",
+ "nguon": [
+  {"ten": "Joy Homes", "id": "1STXcryA6TrLhQrYDpAgKZiIRAbNb_UtP"},
+  {"ten": "VSR", "id": "13TwFdk7pY-8nePTRY1FLVe-OmiV6xb3p"},
+  {"ten": "VHS Land", "id": "1ERRXqUsw7vCdG_vsu2q7jFYi-gVmfHZpwQBoddr_WEk"},
+  {"ten": "Tân Thời Đại", "id": "1Lfs1iPcJT2WU7Ef_1bExHQbM_AH16-YVQ376iVWbDd8", "tabs": {" TTĐ - BẢNG HÀNG VHWDC": "Tân Thời Đại:dq", "TTĐ - BẢNG HÀNG VHWDC": "Tân Thời Đại:dq", "QUỸ CHUNG": "Tân Thời Đại", "QUỸ HOÀN CỌC": "Tân Thời Đại"}},
+  {"ten": "MICC", "id": "1gmxRdwnmgewAKLt146l_iUY8zNiDL1swhMtJn2Y6P9w"},
+  {"ten": "Tân Long", "id": "1-3urA3TzFCk7Bs8vSw5_K3xWmuHxjsUSZ7oY6dw7LVg"},
+  {"ten": "Mayhomes", "id": "", "bo": "link rút gọn bom.so/RXYVF4, chưa có id bảng hàng"},
+  {"ten": "Vietstarland", "id": "1Ry6DKk0h-vUhK-6Hob78LN04NIxTnSTbqPvXjRm-2WE"},
+  {"ten": "Maxhomes", "id": "1Yvjlipg6MK328wENTHbwoiIgDjl-gnRs"}
+ ]
+}

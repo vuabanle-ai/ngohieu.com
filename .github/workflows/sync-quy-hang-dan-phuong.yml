@@ -1,0 +1,51 @@
+name: Cập nhật quỹ hàng Vin Đan Phượng
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'In chi tiết cách đọc từng tab'
+        default: ''
+concurrency:
+  group: sync-quy-hang-dan-phuong
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Đọc bảng hàng các đại lý (CHECK ĐL HUONG + Joy Homes) và cập nhật sa bàn
+        run: python3 tools/auto_sync_dan_phuong.py
+        env:
+          DEBUG_SYNC: ${{ inputs.debug }}
+      - name: Đẩy lên web nếu quỹ hàng thay đổi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          F=du-an/Vinhomes-Wonder-City-Dan-Phuong/quy-hang.json
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          if git diff --quiet -- $F; then echo "Không đổi"; exit 0; fi
+          python3 - <<'PY'
+          import json,subprocess
+          F='du-an/Vinhomes-Wonder-City-Dan-Phuong/quy-hang.json'
+          old=json.loads(subprocess.check_output(['git','show','HEAD:'+F]))
+          new=json.load(open(F))
+          if {k:old.get(k) for k in ('available','sold','check')}=={k:new.get(k) for k in ('available','sold','check')}:
+              subprocess.run(['git','checkout','--',F])
+          PY
+          git diff --quiet -- $F && { echo "Chỉ đổi giờ, bỏ qua"; exit 0; }
+          python3 tools/bien_dong.py du-an/Vinhomes-Wonder-City-Dan-Phuong/quy-hang.json   # căn mới / đã bán hôm nay
+          git add $F du-an/Vinhomes-Wonder-City-Dan-Phuong/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null)
+          git commit -m "Quỹ hàng Vin Đan Phượng: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push

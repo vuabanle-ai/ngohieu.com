@@ -8,7 +8,7 @@ export const PROJECTS = [
  {id:'ocp3',name:'Vinhomes Ocean Park 3 – The Crown',dev:'Vinhomes',area:'Văn Giang, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/vinhomes-ocean-park-3/anh-ocean-park-3.jpg',saban:'/du-an/vinhomes-ocean-park-3/',note:'8.437 căn có mã từng căn: Hải Đăng, Thời Đại, Ánh Dương, Phố Biển, Vịnh Thiên Đường, Vịnh Tây, Vịnh Xanh, Đảo Ngọc · thông số & quỹ căn đại lý tự cập nhật'},
  {id:'vinhomes-riverside',name:'Vinhomes Riverside & The Harmony',dev:'Vinhomes',area:'Long Biên, Hà Nội',type:'thap',tags:['hot','chuyen-nhuong'],img:'/du-an/vinhomes-riverside/anh-riverside.jpg',saban:'/du-an/vinhomes-riverside/',note:'Sa bàn 2D 9 phân khu: Tulip, Nguyệt Quế, Hướng Dương, Phong Lan, Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan'},
  {id:'global-gate',name:'Vinhomes Global Gate – Vin Cổ Loa',dev:'Vinhomes',area:'Cổ Loa, Đông Anh, Hà Nội',type:'thap',tags:['hot','moi'],img:'/du-an/Vinhomes-Global-Gate-Co-Loa/anh-co-loa.jpg',saban:'/du-an/Vinhomes-Global-Gate-Co-Loa/',note:'Tinh Hoa, Thịnh Vượng, Cát Tường trên một sa bàn · mã từng căn · quỹ căn đại lý'},
- {id:'wonder-city',name:'Vinhomes Wonder City',dev:'Vinhomes',area:'Đan Phượng, Hà Nội',type:'thap',tags:[]},
+ {id:'wonder-city',name:'Vinhomes Wonder City – Vin Đan Phượng',dev:'Vinhomes',area:'Đan Phượng, Hà Nội',type:'thap',tags:['hot','moi'],img:'/du-an/Vinhomes-Wonder-City-Dan-Phuong/anh-dan-phuong.jpg',saban:'/du-an/Vinhomes-Wonder-City-Dan-Phuong/',note:'Hừng Đông & Bình Minh trên một sa bàn · mã từng căn · quỹ căn đại lý'},
  {id:'green-paradise',name:'Vinhomes Green Paradise Cần Giờ',dev:'Vinhomes',area:'Cần Giờ, TP. Hồ Chí Minh',type:'thap',tags:['hot','moi'],img:'/du-an/Vinhomes-Green-Paradise-Can-Gio/anh-can-gio.jpg',saban:'/du-an/Vinhomes-Green-Paradise-Can-Gio/',note:'Khu A Vịnh Tiên và Khu B Vịnh Ngọc trên một sa bàn · mã từng căn · quỹ căn đại lý tự cập nhật'},
  {id:'king-park',name:'Vinhomes King Park',dev:'Vinhomes',area:'Kinh Bắc, Bắc Ninh',type:'thap',tags:['hot','sap-mo-ban'],quy:'/du-an/Vinhomes-King-Park/quy-hang.json',img:'/du-an/Vinhomes-King-Park/anh-king-park.jpg',saban:'/du-an/Vinhomes-King-Park/',note:'268,8ha, sân golf 90ha · 1.210 căn Thời Đại & Hưng Thịnh có mã từng căn trên sa bàn'},
  {id:'alumi-city',name:'Alumi – Căn hộ Alluvia City',dev:'Xuân Cầu Holding',area:'Văn Giang, Hưng Yên',type:'cao',tags:['hot','moi'],quy:'/du-an/Alluvia-City/quy-hang-alumi.json',img:'/du-an/Alluvia-City/pc/alumi-toan-canh.jpg',saban:'/du-an/Alumi/',note:'Đang mở bán · sa bàn 3D 7 tòa 39 tầng, bảng hàng tầng × căn và mặt bằng tầng từng tòa, quỹ căn tự cập nhật'},
@@ -67,4 +67,5 @@ export const BIEN_DONG = {
  'elegant-park':{src:['/du-an/Elegant-Park-Thach-Ban/bien-dong.json']},
  'windsor':{src:['/du-an/The-Windsor-Collection/bien-dong.json']},
  'the-gallery':{src:['/du-an/Vinhomes-The-Gallery-Giang-Vo/bien-dong.json']},
+ 'wonder-city':{src:['/du-an/Vinhomes-Wonder-City-Dan-Phuong/bien-dong.json']},
 };
