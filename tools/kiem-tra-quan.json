@@ -1976,5 +1976,644 @@
   "ngay": "2026-12-12",
   "kq": "ok",
   "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-koi-coffee": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-maicafe-s2-15": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-gucino-coffee-tea": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-highlands-coffee-bh68": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-sun-cafe": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-the-fitzroy-cafe-bistro": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-cafe-huong": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-vu-gia-cafe": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-cafe-mai": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-the-coffee-house-vincom-ocean-park": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-ta-leng-tea-coffee": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-tra-dao-but-tra-quan": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-an-cafe-hai-au-1": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-the-kafe-s2-07": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-sai-gon-cafe": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong khop ten"
+ },
+ "g1-the-cozzy-live-music": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-lagoon-cafe": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-blue-shark-bar-cafe": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "g1-madame-chun-nha-hang-trung-hoa": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-nha-hang-am-thuc-trung-hoa": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-thang-co-quanh": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong khop ten"
+ },
+ "g1-com-ngon-1996": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-com-nieu-dat-hue": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "Google khong co ket qua"
+ },
+ "g1-pho-tan-ocean-park-1": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-bbq-chicken-ocean-park-s106": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-trung-nguyen-legend-coffee": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "g1-ngan-hue-thuong": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-nhau-phi-truong-co-so-1": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-tiem-ga-gia-an": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-bbq-chicken-ocean-park-s112": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-quan-mi-de-nhat-on-chau": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-mi-bo-trung-quoc": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-cat-coffee-pho-ga-bung": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-ruoi-hai-duong-tiem-ba-nang": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-bep-nha-tu-xuyen-s1-08": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-banh-trang-thit-heo-nem-lui-1989": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-nha-hang-nhat-ban-koi-h3": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-phuc-tieu-chen": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-oc-san-san-s208": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-shio-sushi-r1-02": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-chai-bep-toa-h3": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-thai-express-ocean-park-1-h3": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-pachi-viet-nam-m2-masteri-waterfront": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-banh-cuon-nong-nghe-an": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-phuong-s-kitchen": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-them-pho-chan-pho-da-co-com": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-vua-cua-co-ut": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-oc-ngon-hai-dang": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT, mới khai trương",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-fam-s-chicken": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-banh-mi-truyen-thong-nem-nuong-pho-co": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-luon-cay-cong-thanh": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-pho-minh-s1-02": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-banh-cuon-tuyen-quang-s2-09": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-bun-dau-kinh-bac": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-com-ga-hoi-an-r1-01": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-nha-hang-nhat-ban-minori": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-pizza-hip-s-ocean-park-1": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-hola-tacos": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-bun-rieu-top-mo-co-huong-beo": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-chao-quan-ocean-park": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-kampong-chicken-house-com-ga-hai-nam": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-banh-mi-hoi-an": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-bep-khoi": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-bep-nha-an-bun-dau-lang-mo": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong khop ten"
+ },
+ "g1-bep-nha-nem-s1-02": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-chasu-chao-suon-tra-sua-dai-loan": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-lau-bo-ba-toa-pho-sach-kapy": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-oc-phuong-sai-gon": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-latafe-cafe-tra-sua-matcha": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-tra-sua-dear-tea": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-tra-sua-chill-chi": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-tra-sua-my-nhan": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-infuse-tiem-tra-pha-may": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-tra-sua-phuong-chi": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-yui-corner-tea-dessert": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-ruta-tra-sua-tuoi": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-tocotoco-s2-09": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "ten tren Google viet khac (TOCOTOCO TOA S209), chua cap nhat"
+ },
+ "g1-oatway-tra-sua-yen-mach": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-chin-chin-tra-sua-tra-hoa-qua": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-changtea": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "g1-tete-kimbap-tobokki": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-shio-sushi-s2-10": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-chuan-xiang-yue-lau-tu-xuyen": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-lau-ga-la-e-thang-beo-cs14": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-hoi-ngo-quan": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-the-eat-list-indian-restaurant": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-everest-indian-restaurant": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-greek-gyros": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-bia-khoi": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-bibindon-com-to-nhat-ban": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-hikami-sushi": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-mon-ngon-vi-quang-ocean-park": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-nuong-ae-trung-viet": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-am-thuc-dong-que": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-apollo-sports-bar": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "Google tra ve dia diem khac"
+ },
+ "g1-pho-roll-san-ho": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-nha-hang-trang-tien-garden": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-bia-hai-xom-ocean-park-1": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-pho-hoa-ocean-park": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-oc-hien": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-bia-thanh-loan-ocean-park1": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-88-lau-ga-than-hoa": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "g1-quan-1994": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-quan-cuon-xua": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-nuong-phi-truong": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT",
+  "khach": "khong-co-du-lieu"
+ },
+ "g1-nha-hang-tung-chim": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "g1-nha-hang-vua-ca-lang": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ, thêm SĐT"
+ },
+ "o2-pho-ly-quoc-su": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "o2-pho-minh": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong chac dung quan (co the la Pho Minh o Ocean Park 1)"
+ },
+ "o2-ngan-gia-bao": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "o2-manh-hoach": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm SĐT"
+ },
+ "o2-quan-ngon": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "Google tra ve quan khac (Quan Ngon Mien Tay)"
+ },
+ "o2-cha-la-quan": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "",
+  "khach": "khong-co-du-lieu"
+ },
+ "o2-trung-nguyen": {
+  "ngay": "2026-12-12",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "o2-damis": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong khop ten"
+ },
+ "o2-yuki": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "Google tra ve dia diem ngoai khu"
+ },
+ "o2-thuy-ta": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong khop ten"
+ },
+ "o2-san-ho": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong khop ten"
+ },
+ "o2-hoa-ban": {
+  "ngay": "2026-12-12",
+  "kq": "khong-tim-thay",
+  "ghi": "khong khop ten"
  }
 }
