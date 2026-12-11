@@ -2,6 +2,7 @@
 (() => {
   const KHU = document.body.dataset.khu;
   const K = AT_KHU[KHU], L = AT_LOAI, DS = (AT_QUAN[KHU] || []).slice();
+  DS.forEach(x => { if (!x.sh && /ship|giao hàng|giao tận/i.test((x.x || '') + ' ' + (x.m || ''))) x.sh = 1; });
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const bo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
@@ -30,7 +31,7 @@
   const kcTxt = d => d == null ? '' : d < 1 ? Math.round(d * 1000 / 10) * 10 + ' m' : d.toFixed(1).replace('.', ',') + ' km';
 
   const BUOI = [['all',null],['now',null],['sang',[6,10.5]],['trua',[10.5,14]],['chieu',[14,17]],['toi',[17,21]],['dem',[21,24]]];
-  const st = { q:'', c:'all', b:'all', am:'', v:'list', sel:null };
+  const st = { q:'', c:'all', b:'all', am:'', v:'list', sel:null, sx:'phuhop' };
 
   const gio = x => x.h || (L[x.c] && L[x.c].gio) || [[8,21]];
   const nowH = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
@@ -180,6 +181,14 @@
     return d;
   }
 
+  // Mức giá ước theo chữ/số trong trường p: 1 bình dân … 3 cao; chưa rõ = 9 (xếp cuối)
+  function mucGia(x) {
+    const p = bo(x.p || ''); if (!p) return 9;
+    const so = (x.p.match(/\d{1,3}(?:[.,]\d{3})+/) || [])[0];
+    if (so) { const v = +so.replace(/[.,]/g, ''); return v < 60000 ? 1 : v < 200000 ? 2 : 3; }
+    if (/binh dan|re/.test(p)) return 1; if (/trung binh/.test(p)) return /cao/.test(p) ? 2.5 : 2; if (/cao/.test(p)) return 3; return 9;
+  }
+  const dongMuon = x => x.h ? Math.max(...x.h.map(g => g[1] < g[0] ? g[1] + 24 : g[1])) + 0.01 : 0;
   let HIEU = [];
   function loc() {
     const t = nowH(), kq = st.q.trim() ? hieuCau(st.q) : null;
@@ -198,7 +207,12 @@
     });
     if (kq) r.sort((a, b) => ME ? (Math.round(b[0]) - Math.round(a[0])) || ((kc(a[1]) ?? 99) - (kc(b[1]) ?? 99)) : b[0] - a[0]);
     else if (ME) r.sort((a, b) => (kc(a[1]) ?? 99) - (kc(b[1]) ?? 99));
-    return r.map(z => z[1]);
+    const ds = r.map(z => z[1]);
+    if (st.sx === 'gan' && ME) ds.sort((a, b) => (kc(a) ?? 99) - (kc(b) ?? 99));
+    else if (st.sx === 're') ds.sort((a, b) => mucGia(a) - mucGia(b));
+    else if (st.sx === 'dat') ds.sort((a, b) => (mucGia(b) % 9) - (mucGia(a) % 9) || mucGia(a) - mucGia(b));
+    else if (st.sx === 'muon') ds.sort((a, b) => dongMuon(b) - dongMuon(a));
+    return ds;
   }
 
   function trangThai(x) {
@@ -262,7 +276,8 @@
   function ve() {
     if (LM) { try { LM.remove(); } catch (e) {} LM = null; }
     const r = loc();
-    $('#dem').innerHTML = esc(r.length + ' ' + T('quan') + ' · ' + K.ten) + (HIEU.length ? ' <span class="hieu">✨ ' + (lang === 'vi' ? 'Hiểu là' : 'Understood') + ': ' + HIEU.map(h => '<b>' + esc(h) + '</b>').join(' ') + '</span>' : '');
+    const SX = [['phuhop', lang === 'vi' ? 'Phù hợp nhất' : 'Best match'], ['gan', lang === 'vi' ? 'Gần bạn nhất' : 'Nearest'], ['re', lang === 'vi' ? 'Giá thấp → cao' : 'Price: low → high'], ['dat', lang === 'vi' ? 'Giá cao → thấp' : 'Price: high → low'], ['muon', lang === 'vi' ? 'Đóng cửa muộn nhất' : 'Open latest']];
+    $('#dem').innerHTML = '<label class="sx"><span>↕️ ' + (lang === 'vi' ? 'Sắp xếp theo' : 'Sort by') + '</span><select id="sx">' + SX.map(([k, t]) => '<option value="' + k + '"' + (st.sx === k ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label> <small class="so">' + esc(r.length + ' ' + T('quan')) + '</small>' + (HIEU.length ? ' <span class="hieu">✨ ' + (lang === 'vi' ? 'Hiểu là' : 'Understood') + ': ' + HIEU.map(h => '<b>' + esc(h) + '</b>').join(' ') + '</span>' : '');
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
     const o = $('#kq');
     if (!r.length) { o.innerHTML = '<div class="empty">' + T('khong') + '</div>'; return; }
@@ -446,6 +461,11 @@
   }
   try { navigator.permissions && navigator.permissions.query({ name: 'geolocation' }).then(r => { if (r.state === 'granted') layViTri(); }).catch(() => {}); } catch (e) {}
   ['#q', '#loai', '#amthuc', '#buoi'].forEach(sel => { const el = $(sel); if (el) el.addEventListener(sel === '#q' ? 'focus' : 'click', layViTri, { once: true }); });
+  document.addEventListener('change', e => {
+    if (e.target.id !== 'sx') return; st.sx = e.target.value;
+    if (st.sx === 'gan' && !ME) { daHoi = false; if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; nutGan(); ve(); }, () => { alert(lang === 'vi' ? 'Cần cho phép vị trí để xếp quán gần bạn nhất.' : 'Please allow location.'); st.sx = 'phuhop'; ve(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 }); }
+    ve();
+  });
   let hen; $('#q').addEventListener('input', e => { st.q = e.target.value; clearTimeout(hen); hen = setTimeout(ve, 180); });
   $('#sf').addEventListener('submit', e => e.preventDefault());
 

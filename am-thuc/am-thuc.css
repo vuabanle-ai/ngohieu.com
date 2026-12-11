@@ -263,3 +263,7 @@ button.gan.dang{opacity:.7}
 
 .kc-b{display:inline-block;margin:10px 0 0 16px;background:#1a73e8;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;box-shadow:0 2px 8px rgba(26,115,232,.3)}
 .cd .bd .ad .kc{display:none}
+
+.sx{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-weight:700;color:#1f4a32;font-size:14px}
+.sx select{border:0;background:#eef6f0;border-radius:999px;padding:7px 12px;font:700 14px "Be Vietnam Pro",sans-serif;color:#1f4a32;cursor:pointer}
+#dem .so{color:#6a776f;margin-left:6px}
