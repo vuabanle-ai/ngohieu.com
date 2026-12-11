@@ -31,6 +31,17 @@ service cloud.firestore {
     // Tài khoản quản trị duy nhất (số 0914 669 669, tạo ngày 11/12/2026).
     function laAdmin() { return request.auth != null && request.auth.uid == '7V0z72AvhMPLL0ckjR7HppARYcm2'; }
 
+    // Văn phòng ảo (ngohieu.com/van-phong-ao/): chỉ quản trị và nhân sự đã được cấp số điện thoại mới vào được.
+    // Danh sách số được phép nằm ở vp_members/{email đăng nhập}, chỉ quản trị thêm hoặc bớt.
+    function laNhanSuVP() {
+      return request.auth != null && (laAdmin()
+        || (request.auth.token.email != null && exists(/databases/$(database)/documents/vp_members/$(request.auth.token.email))));
+    }
+    match /vp_members/{mail} { allow read: if laNhanSuVP(); allow write: if laAdmin(); }
+    match /vp_staff/{id} { allow read, write: if laNhanSuVP(); }
+    match /vp_tasks/{id} { allow read, write: if laNhanSuVP(); }
+    match /vp_reports/{id} { allow read, write: if laNhanSuVP(); }
+
     // Form "Đăng ký quán miễn phí" (ngohieu.com/am-thuc/dang-ky-quan/): khách chỉ được GỬI.
     // Chỉ quản trị đọc phiếu và đổi trạng thái (trang ngohieu.com/quan-tri/duyet-quan/); không ai xoá qua web.
     match /quan_dk/{id} {
