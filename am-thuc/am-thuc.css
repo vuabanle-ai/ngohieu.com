@@ -215,3 +215,11 @@ body{background:#f7f4ec!important}
 /* Bộ lọc xuống hàng, không cần kéo ngang */
 .row-f,.khu-tabs .wrap{flex-wrap:wrap;overflow:visible}
 .row-f{row-gap:8px}
+
+/* Lọc theo nền ẩm thực */
+#amthuc button{min-height:46px;display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 12px}
+#amthuc .am-t{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+#amthuc .am-t b{font-size:14.5px;font-weight:700}
+#amthuc .am-t b em{font-style:normal;opacity:.6;font-weight:500;margin-left:4px}
+#amthuc .am-t small{font-size:11.5px;opacity:.75;font-weight:500}
+#amthuc button.on small{opacity:.9}

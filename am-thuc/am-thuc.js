@@ -20,7 +20,7 @@
   const T = k => TX[lang][k];
 
   const BUOI = [['all',null],['now',null],['sang',[6,10.5]],['trua',[10.5,14]],['chieu',[14,17]],['toi',[17,21]],['dem',[21,24]]];
-  const st = { q:'', c:'all', b:'all', v:'list', sel:null };
+  const st = { q:'', c:'all', b:'all', am:'', v:'list', sel:null };
 
   const gio = x => x.h || (L[x.c] && L[x.c].gio) || [[8,21]];
   const nowH = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
@@ -64,6 +64,17 @@
     { g:['nha hang','restaurant','an tiec','dai tiec'], c:'nha-hang', co:1, kd:['nhà hàng'] },
     { g:['cho','pho am thuc','food street','khu am thuc'], c:'khu', co:1, kd:['phố ẩm thực','chợ'] }
   ];
+  // Ẩm thực các nước: tên Việt · tiếng nước đó · tiếng Anh
+  const AM = [
+    { id:'viet', co:'🇻🇳', vi:'Món Việt', goc:'Ẩm thực Việt', en:'Vietnamese', kd:['phở','bún','miến','cơm','huế','bánh','xôi','gà ta','bò tơ','dê','ngan','lẩu cua','món việt','món nhà','bao cấp','dân tộc','truyền thống','cá lăng','ốc'] },
+    { id:'nhat', co:'🇯🇵', vi:'Món Nhật', goc:'日本料理', en:'Japanese', kd:['nhật','sushi','sashimi','ramen','nagomi','moshi','donburi','udon','kai bbq'] },
+    { id:'han', co:'🇰🇷', vi:'Món Hàn', goc:'한국 요리', en:'Korean', kd:['hàn','gogi','dakgalbi','hee mang','k-town','kimchi','tokbokki'] },
+    { id:'thai', co:'🇹🇭', vi:'Món Thái', goc:'อาหารไทย', en:'Thai', kd:['nhà hàng thái','món thái','thai','siam','koh yam','tom yum'] },
+    { id:'trung', co:'🇨🇳', vi:'Món Trung – Đài', goc:'中华料理', en:'Chinese & Taiwanese', kd:['trung hoa','tứ xuyên','hồng kông','haidilao','manwah','đài loan','dimsum','long wang','vịt quay'] },
+    { id:'y', co:'🇮🇹', vi:'Món Ý', goc:'Cucina italiana', en:'Italian', kd:['pizza','mì ý','rotondo','olli','pasta','món ý','italian'] },
+    { id:'au', co:'🇺🇸', vi:'Món Âu – Mỹ', goc:'Western', en:'Western', kd:['bít tết','steak','burger','al fresco','texas','âu','sườn nướng','gà rán','bistro','island'] }
+  ];
+  const AM_KQ = {}; AM.forEach(a => AM_KQ[a.id] = { nhom:[{ kd:a.kd }], tu:[], khac:[], cum:null, buoi:null, gia:null });
   const Y_BUOI = [ ['sang',['sang','an sang','buoi sang','breakfast','morning']], ['trua',['trua','an trua','lunch','noon']], ['chieu',['chieu','xe chieu','afternoon']], ['toi',['toi','an toi','toi nay','dinner','evening']], ['dem',['dem','khuya','an dem','dem khuya','late night','night']], ['now',['dang mo','mo cua','bay gio','luc nay','open now','ngay bay gio']] ];
   const Y_GIA = { re:['re','binh dan','gia re','sinh vien','cheap','tiet kiem','re re'], sang:['sang','cao cap','sang trong','tiep khach','hen ho','ky niem','fine dining','luxury','vip'] };
   const Y_KHAC = { tre:['tre em','tre con','gia dinh','family','kids','be'], ngoai:['ngoai troi','san vuon','view','view ho','view dep','song','lake'], oto:['o to','oto','do xe','dau xe','parking'], ve:['mang ve','take away','giao hang','ship','delivery'] };
@@ -167,6 +178,7 @@
       if (st.b === 'now' && !moLuc(x, t)) return;
       const b = BUOI.find(y => y[0] === st.b);
       if (b && b[1] && !giao(x, b[1])) return;
+      if (st.am && diem(x, AM_KQ[st.am]) < 0) return;
       const d = kq ? diem(x, kq) : 0;
       if (d < 0) return;
       r.push([d, x]);
@@ -216,6 +228,10 @@
     let s = '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>';
     Object.keys(L).forEach(k => { if (dem[k]) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + '">' + L[k].ic + ' ' + L[k][lang] + '<em>' + dem[k] + '</em></button>'; });
     $('#loai').innerHTML = s;
+    const demAm = {}; AM.forEach(a => demAm[a.id] = DS.filter(x => x.c !== 'khu' && diem(x, AM_KQ[a.id]) >= 0).length);
+    const ra = $('#amthuc');
+    if (ra) ra.innerHTML = '<button data-am="" class="' + (st.am ? '' : 'on') + '">🌏 ' + (lang === 'vi' ? 'Mọi nền ẩm thực' : 'All cuisines') + '</button>' +
+      AM.filter(a => demAm[a.id]).map(a => '<button data-am="' + a.id + '" class="am' + (st.am === a.id ? ' on' : '') + '">' + a.co + ' <span class="am-t"><b>' + (lang === 'vi' ? a.vi : a.en) + '<em>' + demAm[a.id] + '</em></b><small>' + a.goc + (a.goc !== a.en ? ' · ' + a.en : '') + '</small></span></button>').join('');
     $('#buoi').innerHTML = BUOI.map(([k]) => '<button data-b="' + k + '" class="' + (st.b === k ? 'on' : '') + '">' + (k === 'all' ? T('moiluc') : k === 'now' ? '🟢 ' + T('dangmo') : T(k)) + '</button>').join('');
   }
 
@@ -338,6 +354,7 @@
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; veChip(); ve(); return; }
     const b = e.target.closest('[data-b]'); if (b) { st.b = b.dataset.b; veChip(); ve(); return; }
+    const am = e.target.closest('[data-am]'); if (am) { st.am = am.dataset.am; veChip(); ve(); return; }
     const v = e.target.closest('.seg [data-v]'); if (v) { st.v = v.dataset.v; ve(); return; }
     if (e.target.closest('#btnLang')) { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('at_lang', lang); } catch (er) {} chu(); return; }
     if (e.target.closest('#face')) { const bb = $('#bubble'); if (bb.classList.contains('on') && !bb.querySelector('[data-xem]')) goiY(); else if (bb.classList.contains('on')) bb.classList.remove('on'); else goiY(); return; }
