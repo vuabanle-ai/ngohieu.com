@@ -223,3 +223,13 @@ body{background:#f7f4ec!important}
 #amthuc .am-t b em{font-style:normal;opacity:.6;font-weight:500;margin-left:4px}
 #amthuc .am-t small{font-size:11.5px;opacity:.75;font-weight:500}
 #amthuc button.on small{opacity:.9}
+
+.pin1{background:none;border:0}
+.pin1 .p1{width:38px;height:38px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(31,74,50,.35)}
+.pin1 .p1{font-size:17px;line-height:1}
+.pin1 .p1>*{transform:rotate(45deg)}
+.pin1 i{display:none}
+.pp-a{font-size:12.5px;color:#55635a;margin:6px 0 8px;line-height:1.45}
+.pp-b2{display:flex;gap:6px}
+.pp-b2 button,.pp-b2 a{flex:1;text-align:center;border-radius:999px;padding:7px 10px;font:600 13px "Be Vietnam Pro",sans-serif;border:1px solid #cfe3d6;background:#fff;color:#1f4a32;cursor:pointer;text-decoration:none}
+.pp-b2 a.pri{background:#2b7a4b;color:#fff;border-color:#2b7a4b}
