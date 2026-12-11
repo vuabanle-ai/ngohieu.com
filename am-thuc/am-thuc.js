@@ -598,7 +598,7 @@
       if (!a || e.ctrlKey || e.metaKey) return;
       e.preventDefault(); e.stopPropagation();
       const u = new URL(a.href), dest = u.searchParams.get('destination') || '';
-      const q = DS.find(y => a.closest('[data-id]') && y.id === a.closest('[data-id]').dataset.id) || DS.find(y => y.id === st.sel);
+      const q = DS.find(y => a.closest('[data-id]') && y.id === a.closest('[data-id]').dataset.id) || DS.find(y => '#' + y.id === location.hash) || DS.find(y => y.id === st.sel);
       d.querySelector('.dd-t').textContent = '📍 ' + (q ? q.n : (vi ? 'Đường đến quán' : 'Directions'));
       d.querySelector('iframe').src = 'https://maps.google.com/maps?' + (ME ? 'saddr=' + ME[0] + ',' + ME[1] + '&daddr=' : 'q=') + encodeURIComponent(dest) + '&z=15&output=embed';
       d.querySelector('.dd-go').href = a.href;
