@@ -287,3 +287,4 @@ dialog.dn::backdrop{background:rgba(20,40,28,.45)}
 dialog.dn[data-che="dn"] .dk-only{display:none}
 .dn-loi{color:#b3261e;font-size:13.5px;min-height:18px;margin:8px 0 0}.dn-gui{width:100%;margin-top:8px;border:0;border-radius:999px;background:#2b7a4b;color:#fff;font:800 16px "Be Vietnam Pro",sans-serif;padding:12px;cursor:pointer}
 #btnDn{border:1.5px solid #fff;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 12px;font:700 13px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
+.cd .ph .fbbia{position:absolute;left:0;top:-14px;width:100%;height:180px;border:0;pointer-events:none;background:transparent}

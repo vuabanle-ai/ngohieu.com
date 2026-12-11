@@ -317,7 +317,10 @@
   // Ảnh minh họa theo loại món (Unsplash), chọn cố định theo mã quán để các thẻ khác nhau
   function anh(x) {
     if (x.img && x.img.length) return '<img loading="lazy" alt="' + esc(x.n) + '" src="' + esc(x.img[0]) + '">';
-    return '<span class="noimg">' + L[x.c].ic + '<small>' + (lang === 'vi' ? 'Ảnh quán đang cập nhật' : 'Photo coming soon') + '</small></span>';
+    const o = '<span class="noimg">' + L[x.c].ic + '<small>' + (lang === 'vi' ? 'Ảnh quán đang cập nhật' : 'Photo coming soon') + '</small></span>';
+    // Quán có fanpage: hiện ảnh bìa qua khung chính thức của Facebook (ảnh vẫn do Facebook lưu và hiển thị)
+    if (x.w && /facebook\.com/.test(x.w)) return o + '<iframe class="fbbia" loading="lazy" tabindex="-1" title="' + esc(x.n) + '" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=&width=500&height=180&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false" width="500" height="180" scrolling="no"></iframe>';
+    return o;
   }
   function moFb(x) {
     const d = $('#dFb');
