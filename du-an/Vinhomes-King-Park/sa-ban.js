@@ -23,7 +23,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=10`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=11`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -558,6 +558,7 @@ const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138]
 // toạ độ tiện ích theo ảnh nền 2048px -> mét
 const k2m = W / 2048;
 for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n, X(x), 26, Z(z), 0, 9000); el.dataset.t = t; el.title = t;
+  if (/^Vườn (?!chủ đề)/.test(t)) addLabel('sign', t, X(x), 30, Z(z) - 14, 0, 1400);
   el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
