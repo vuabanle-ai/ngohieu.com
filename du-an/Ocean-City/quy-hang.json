@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "23:42 11/12/2026",
+"updated": "15:29 12/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -173,30 +173,17 @@
 },
 "AD6-88": {
 "src": [
-"Home Plus",
 "Phúc Lộc"
 ],
 "loai": "Shophouse",
 "dt": "140.0",
 "dtxd": "378.4",
 "tcbg": "Thô",
-"huong": "Tây Nam",
 "gia": 20047809617,
 "bg": {
 "tts": 16671000000,
 "vay": 18667000000
-},
-"offers": [
-{
-"src": "Phúc Lộc",
-"gia": 20047809617,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 20047809617
 }
-]
 },
 "AD6-90": {
 "src": [
@@ -525,17 +512,16 @@
 "SSM",
 "Đất Việt"
 ],
-"loai": "BTSL Shop",
+"loai": "Biệt thự song lập - Shop",
 "dt": "209.5",
-"dtxd": "455.9",
+"dtxd": "456",
 "tcbg": "Thô có thang",
 "gia": 37260159646,
 "bg": {
-"tttd": 33522617510,
-"tts": 30999139340,
-"vay": 34700240650
+"tttd": 33522000000,
+"tts": 30992000000,
+"vay": 34858000000
 },
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "Đất Việt",
@@ -9557,17 +9543,15 @@
 "SSM",
 "Đất Việt"
 ],
-"loai": "SH",
-"dt": "110",
+"loai": "Thô",
+"dt": "110.0",
 "dtxd": "401.3",
-"tcbg": "Thô",
+"tcbg": "Shophouse",
 "gia": 23023219643,
 "bg": {
-"tttd": 20715736230,
-"tts": 19157791520,
-"vay": 21442777100
+"tts": 21442000000,
+"vay": 19158000000
 },
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "Đất Việt",
@@ -10805,34 +10789,6 @@
 }
 },
 "check": {
-"AD6-46": {
-"src": [
-"Newstarland",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "140.0",
-"dtxd": "378.4",
-"tcbg": "Thô",
-"gia": 19696565063,
-"bg": {
-"tts": 16378000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 19696565063,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 19696565063,
-"tcbg": "Thô"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
-},
 "KĐ-101": {
 "src": [
 "5S",
@@ -15121,6 +15077,15 @@
 "loai": "Shophouse",
 "dt": "140.0",
 "tcbg": "Thô"
+},
+"AD6-46": {
+"since": "12/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "Shophouse",
+"dt": "140",
+"dtxd": "378.4",
+"tcbg": "Thô",
+"gia": 19696565063
 },
 "AD6-60": {
 "since": "26/11/2026",
