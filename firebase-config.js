@@ -10,3 +10,5 @@ export const FIREBASE = {
 };
 // Số điện thoại quản trị (xem báo cáo ở ngohieu.com/quan-tri/)
 export const ADMIN_PHONE = "+84914669669";
+// Địa chỉ nhận ảnh nhà ký gửi (Google Apps Script, mã ở tools/anh-ky-gui.gs) — ảnh lưu vào Google Drive của Ngô Hiếu.
+export const ANH_UPLOAD = "";

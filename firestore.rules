@@ -12,7 +12,8 @@ service cloud.firestore {
     // Ai cũng đọc và thêm tin được (kiểm tra đúng khuôn dữ liệu); chỉ được sửa mỗi ô "đã bán"; không ai xoá qua web.
     match /hang_cho/{id} {
       allow read: if true;
-      allow create: if request.resource.data.keys().hasOnly(['ma','du_an','gd','loai','pn','dt','gia','huong','nt','sdt','nd','nguon','link','nguoi','ban','t'])
+      allow create: if request.resource.data.keys().hasOnly(['ma','du_an','gd','loai','pn','dt','gia','huong','nt','sdt','nd','nguon','link','nguoi','ban','t','anh'])
+        && (!('anh' in request.resource.data) || (request.resource.data.anh is list && request.resource.data.anh.size() <= 40))
         && request.resource.data.nd is string && request.resource.data.nd.size() > 5 && request.resource.data.nd.size() <= 3000
         && request.resource.data.gd in ['ban','thue']
         && request.resource.data.gia is number && request.resource.data.gia >= 0 && request.resource.data.gia < 1000000000000

@@ -37,6 +37,17 @@ main.wrap{padding-top:18px;padding-bottom:60px;max-width:720px}
 .f button{width:100%;margin-top:18px;min-height:52px;font-size:17px}
 .note{font-size:13.5px;color:var(--mut);margin-top:10px}
 .ok{display:none;text-align:center;padding:30px 10px}.ok b{font-size:22px;display:block;margin-bottom:8px}
+.anh{margin-top:16px;border:2px dashed #e0b4b4;border-radius:16px;padding:14px;background:#fffafa}
+.anh b{font-size:15px}.anh b::after{content:' *';color:var(--red)}
+.anh small{display:block;color:var(--mut);font-size:13px;margin:3px 0 10px;line-height:1.4}
+.chon{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--red);color:#fff!important;font-weight:700!important;font-size:16px!important;cursor:pointer;margin:0!important;flex-direction:row!important}
+.chon input{display:none}
+.lw{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.lw div{aspect-ratio:1;border-radius:12px;background:#eee center/cover no-repeat;position:relative;overflow:hidden}
+.lw div i{position:absolute;inset:auto 0 0 0;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);text-align:center;padding:2px}
+.lw div.x-loi i{background:#c62828}.lw div.x-ok i{background:rgba(22,117,60,.85)}
+.lw button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:28px!important;height:28px;min-height:0!important;margin:0!important;padding:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;cursor:pointer;line-height:1}
+.lw .bia::before{content:'Ảnh bìa';position:absolute;top:4px;left:4px;font-size:11px;font-weight:700;background:var(--red);color:#fff;border-radius:6px;padding:1px 6px}
 .loi{color:#c62828;font-weight:600;margin-top:10px;min-height:1em}
 @media(max-width:560px){.g2{grid-template-columns:1fr}.hd nav{display:none}}
 </style>
@@ -66,6 +77,12 @@ main.wrap{padding-top:18px;padding-bottom:60px;max-width:720px}
   </div>
   <label>Nội thất / tình trạng<input id="nt" placeholder="VD: Full đồ, đã có sổ" maxlength="40"></label>
   <label>Mô tả thêm<textarea id="mt" maxlength="2000" placeholder="Vị trí, view, tiến độ thanh toán, thời gian xem nhà…"></textarea></label>
+  <div class="anh">
+   <b>Ảnh nhà</b>
+   <small>Chọn thoải mái ảnh gốc, không giới hạn dung lượng: web tự thu gọn mỗi ảnh còn khoảng 0,5 MB mà vẫn nét. Tối đa 30 ảnh, ảnh đầu tiên làm ảnh bìa.</small>
+   <label class="chon">📷 Chụp / chọn ảnh nhà<input type="file" id="file" accept="image/*" multiple></label>
+   <div class="lw" id="lw"></div>
+  </div>
   <div class="g2">
    <label><span class="req">Tên anh/chị</span><input id="ten" maxlength="60" autocomplete="name" required></label>
    <label><span class="req">Số điện thoại / Zalo</span><input id="sdt" inputmode="tel" maxlength="14" autocomplete="tel" required></label>
@@ -79,12 +96,52 @@ main.wrap{padding-top:18px;padding-bottom:60px;max-width:720px}
 </main>
 
 <script type="module">
-import { FIREBASE } from '/firebase-config.js?v=2';
+import { FIREBASE, ANH_UPLOAD } from '/firebase-config.js?v=3';
 import { PROJECTS } from '/assets/projects.js?v=20261209a';
 const $=id=>document.getElementById(id);
 $('dsDA').innerHTML=PROJECTS.map(p=>`<option value="${p.name.replace(/"/g,'&quot;')}">`).join('');
 const gd=()=>document.querySelector('input[name=gd]:checked').value;
 document.querySelectorAll('input[name=gd]').forEach(r=>r.addEventListener('change',()=>{$('lGia').textContent=gd()==='thue'?'Giá thuê (triệu/tháng)':'Giá mong muốn (tỷ)'}));
+
+// ---------- Ảnh nhà: nén trên máy khách rồi tải lên Google Drive (Apps Script) ngay khi chọn ----------
+const MAX_ANH=30,AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+if(!ANH_UPLOAD)document.querySelector('.anh').style.display='none';
+const TIN=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>AB[b%62]).join('');
+const ANH=[];let dangChay=0;
+async function nen(file){
+ let bm;try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){bm=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(file)})}
+ const W=bm.width,H=bm.height,k=Math.min(1,2048/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bm,0,0,w,h);if(bm.close)bm.close();
+ let q=.85,b;for(;;){b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(!b)throw new Error('nen');if(b.size<=1.8e6||q<.5)break;q-=.1}
+ c.width=c.height=0;return b}
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+function veAnh(){
+ $('lw').innerHTML=ANH.map((a,i)=>`<div class="x-${a.st}${i===0?' bia':''}" style="background-image:url(${a.xem})"><button type="button" data-x="${i}" aria-label="Bỏ ảnh">×</button><i>${a.st==='ok'?'✓ Đã tải':a.st==='loi'?'Lỗi – bấm gửi để thử lại':a.st==='tai'?'Đang tải…':'Đang xử lý…'}</i></div>`).join('');
+ if(GUI)tienDo()}
+async function taiMot(a){
+ if(!ANH_UPLOAD){a.st='loi';return}
+ a.st='tai';veAnh();
+ try{if(!a.blob)a.blob=await nen(a.file);
+  const r=await fetch(ANH_UPLOAD,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tin:TIN,b64:await b64(a.blob)})});
+  const j=await r.json();if(j.ok&&/^[\w-]{20,80}$/.test(j.id)){a.id=j.id;a.st='ok';a.file=null}else{a.st='loi';a.why=j.loi}
+ }catch(_){a.st='loi'}veAnh()}
+async function hangDoi(){
+ while(dangChay<2){const a=ANH.find(x=>x.st==='cho');if(!a)return;a.st='tai';dangChay++;
+  taiMot(a).finally(()=>{dangChay--;hangDoi()})}}
+$('file').addEventListener('change',e=>{
+ const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name));e.target.value='';
+ const con=MAX_ANH-ANH.length;if(fs.length>con)$('loi').textContent=`Tối đa ${MAX_ANH} ảnh, em lấy ${Math.max(con,0)} ảnh đầu.`;
+ for(const f of fs.slice(0,Math.max(con,0)))ANH.push({file:f,xem:URL.createObjectURL(f),st:'cho'});
+ veAnh();hangDoi()});
+$('lw').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){const a=ANH.splice(+b.dataset.x,1)[0];if(a)URL.revokeObjectURL(a.xem);veAnh()}});
+let GUI=false;
+function tienDo(){const n=ANH.filter(a=>a.st==='ok').length;$('gui').textContent=`Đang tải ảnh ${n}/${ANH.length}…`}
+async function choAnhXong(){
+ for(let lan=0;lan<2;lan++){
+  ANH.forEach(a=>{if(a.st==='loi')a.st='cho'});hangDoi();
+  while(ANH.some(a=>a.st==='cho'||a.st==='tai'))await new Promise(r=>setTimeout(r,400));
+  if(!ANH.some(a=>a.st==='loi'))return true}
+ return false}
 const num=v=>parseFloat(String(v).replace(',','.'))||0;
 $('fm').addEventListener('submit',async e=>{
  e.preventDefault();$('loi').textContent='';
@@ -93,17 +150,21 @@ $('fm').addEventListener('submit',async e=>{
  if(!g)return $('loi').textContent='Anh/chị nhập giá mong muốn.';
  if(!ten)return $('loi').textContent='Anh/chị nhập tên.';
  if(sdt.length<9||sdt.length>12)return $('loi').textContent='Số điện thoại chưa đúng.';
+ if(ANH_UPLOAD&&!ANH.length)return $('loi').textContent='Anh/chị thêm ít nhất 1 ảnh nhà giúp em (càng nhiều ảnh càng dễ bán).';
  const gia=Math.round(g*(th?1e6:1e9));
  if(gia>=1e12)return $('loi').textContent='Giá chưa đúng.';
  const dt=num($('dt').value),loai=$('loai').value,pn=$('pn').value.trim(),ma=$('ma').value.trim(),huong=$('huong').value.trim(),nt=$('nt').value.trim(),mt=$('mt').value.trim();
  const nd=[(th?'Cho thuê':'Cần bán')+' '+loai+(ma?' '+ma:'')+' – '+da,dt?dt+' m²':'',pn,huong?'Hướng '+huong:'',nt,'Giá '+(th?g+' triệu/tháng':g+' tỷ'),mt,'Chủ nhà: '+ten].filter(Boolean).join(' · ');
- $('gui').disabled=true;$('gui').textContent='Đang gửi…';
+ $('gui').disabled=true;GUI=true;tienDo();
+ if(!await choAnhXong()){GUI=false;$('gui').disabled=false;$('gui').textContent='Gửi thông tin căn';return $('loi').textContent='Có ảnh chưa tải lên được (ô đỏ). Anh/chị kiểm tra mạng rồi bấm gửi lại, hoặc bấm × bỏ ảnh đó.'}
+ GUI=false;$('gui').textContent='Đang gửi…';
+ const anh=ANH.map(a=>a.id).filter(Boolean).slice(0,40);
  try{
   const V='10.12.2';
   const [{initializeApp},F]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-lite.js`)]);
   const db=F.getFirestore(initializeApp(FIREBASE,'gui-ban'));
-  await F.addDoc(F.collection(db,'hang_cho'),{ma:ma.slice(0,30),du_an:da.slice(0,80),gd:th?'thue':'ban',loai,pn:pn.slice(0,12),dt:dt>0&&dt<100000?dt:0,gia,huong:huong.slice(0,30),nt:nt.slice(0,40),sdt:sdt.slice(0,12),nd:nd.slice(0,3000),nguon:'Chủ nhà ký gửi',link:'',nguoi:ten.slice(0,80),ban:false,t:F.serverTimestamp()});
-  try{gtag('event','gui_ban_cho_thue',{gd:th?'thue':'ban'})}catch(_){}
+  await F.setDoc(F.doc(db,'hang_cho',TIN),{anh,ma:ma.slice(0,30),du_an:da.slice(0,80),gd:th?'thue':'ban',loai,pn:pn.slice(0,12),dt:dt>0&&dt<100000?dt:0,gia,huong:huong.slice(0,30),nt:nt.slice(0,40),sdt:sdt.slice(0,12),nd:nd.slice(0,3000),nguon:'Chủ nhà ký gửi',link:'',nguoi:ten.slice(0,80),ban:false,t:F.serverTimestamp()});
+  try{gtag('event','gui_ban_cho_thue',{gd:th?'thue':'ban',so_anh:anh.length})}catch(_){}
   $('fm').style.display='none';$('ok').style.display='block';scrollTo(0,0);
  }catch(err){$('loi').textContent='Chưa gửi được ('+(err.code||err.message)+'). Anh/chị nhắn Zalo 0914.669.669 giúp em.';$('gui').disabled=false;$('gui').textContent='Gửi thông tin căn'}
 });

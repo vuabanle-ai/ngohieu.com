@@ -44,6 +44,8 @@ main.wrap{padding-top:16px;padding-bottom:110px}
 .cd{background:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:92px 1fr;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.05);position:relative}
 .cd.sold{opacity:.55}
 .th{width:92px;height:92px;border-radius:14px;background:#eceef1;display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;color:#555;line-height:1.2;padding:6px}
+.th.img{padding:0;background:#ddd center/cover no-repeat;cursor:pointer;position:relative;border:0}.th.img span{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;padding:1px 6px;font-size:12px}
+.gal{display:grid;gap:8px}.gal img{width:100%;border-radius:12px;display:block;background:#eee}
 .th.cho{background:#fff3e0;color:#a35a00}.th.fb{background:#e7efff;color:#1b4fd1}.th.zl{background:#e3f3ff;color:#0068ff}.th.tt{background:#f1f1f1;color:#111}
 .cd h3{font-size:18px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .cd h3 .pr{color:#1b5fd6}.cd h3 .pr.na{color:var(--mut);font-size:15px;font-weight:600}
@@ -182,6 +184,7 @@ dialog::backdrop{background:rgba(20,20,25,.55)}
  <div class="row"><button class="btn line" type="button" data-close>Hủy</button><button class="btn red" type="button" id="aSave" disabled>Lưu vào kho</button></div>
 </div></dialog>
 
+<dialog id="dAnh"><div class="dg" style="position:relative"><button type="button" data-close style="position:sticky;top:0;float:right;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer;z-index:2">×</button><h2 id="anhTit"></h2><div class="gal" id="gal"></div></div></dialog>
 <dialog id="dInfo"><div class="dg" style="position:relative">
  <button class="x" type="button" data-close aria-label="Đóng">×</button>
  <h2>Cách dùng</h2>
@@ -265,7 +268,7 @@ async function fb(){if(db)return;const V='10.12.2';
  F=X;db=F.getFirestore(initializeApp(FIREBASE,'tim-can-re'))}
 async function docCho(){
  try{await fb();const snap=await F.getDocs(F.query(F.collection(db,'hang_cho'),F.orderBy('t','desc'),F.limit(800)));
-  const out=[];snap.forEach(s=>{const o=s.data();out.push({id:'c:'+s.id,doc:s.id,src:'cho',p:o.du_an||'Chưa rõ dự án',ma:o.ma||'',loai:o.loai||'Khác',gd:o.gd||'ban',dt:o.dt||null,gia:o.gia||null,pn:o.pn||'',huong:o.huong||'',nt:o.nt||'',tt:o.ban?'ban':'con',nguon:o.nguon||'Khác',nguoi:o.nguoi||'',link:o.link||'',sdt:o.sdt||'',nd:o.nd||'',t:o.t&&o.t.toMillis?o.t.toMillis():0})});
+  const out=[];snap.forEach(s=>{const o=s.data();out.push({id:'c:'+s.id,doc:s.id,src:'cho',p:o.du_an||'Chưa rõ dự án',ma:o.ma||'',loai:o.loai||'Khác',gd:o.gd||'ban',dt:o.dt||null,gia:o.gia||null,pn:o.pn||'',huong:o.huong||'',nt:o.nt||'',tt:o.ban?'ban':'con',nguon:o.nguon||'Khác',nguoi:o.nguoi||'',link:o.link||'',sdt:o.sdt||'',nd:o.nd||'',anh:Array.isArray(o.anh)?o.anh.filter(x=>/^[\w-]{20,80}$/.test(x)):[],t:o.t&&o.t.toMillis?o.t.toMillis():0})});
   return out}catch(e){console.warn('hang_cho',e);CHO_ERR=e.code||String(e);return []}
 }
 let CHO_ERR='';
@@ -305,6 +308,7 @@ function loc(){
  a.sort((x,y)=>by(x)-by(y)||(x.gia||BIG)-(y.gia||BIG));
  return a}
 
+const GA=(id,w)=>`https://lh3.googleusercontent.com/d/${id}=w${w}`;
 function the(it){
  const cho=it.src==='cho',th=cho?(/zalo/i.test(it.nguon)?'zl':/tiktok/i.test(it.nguon)?'tt':/face/i.test(it.nguon)?'fb':'cho'):'';
  const thTxt=cho?esc(it.nguon):esc(it.p.replace('Hải Vân Bay · ','HVB ')).replace(/ /g,'<br>').replace(/<br>(\d)/,' $1');
@@ -329,7 +333,8 @@ function the(it){
  if(it.sdt)bt.push(`<a href="https://zalo.me/${esc(it.sdt)}" target="_blank" rel="noopener">Zalo ${esc(it.sdt)}</a>`);
  bt.push(`<button type="button" data-net="${esc(it.ma||it.p)}">Dò giá trên mạng</button>`);
  if(cho&&it.tt!=='ban')bt.push(`<button type="button" data-sold="${esc(it.doc)}">Báo đã bán</button>`);
- return `<article class="cd${it.tt==='ban'?' sold':''}"><div class="th ${th}">${thTxt}</div><div>
+ const thHtml=(it.anh&&it.anh.length)?`<button type="button" class="th img" data-anh="${esc(it.doc)}" style="background-image:url(${GA(it.anh[0],300)})" aria-label="Xem ${it.anh.length} ảnh"><span>📷 ${it.anh.length}</span></button>`:`<div class="th ${th}">${thTxt}</div>`;
+ return `<article class="cd${it.tt==='ban'?' sold':''}">${thHtml}<div>
   <h3><span>${esc(it.ma||(it.loai==='Căn hộ'?'Căn '+(it.pn||''):it.loai))}</span>${pr}</h3>
   <div class="tg">${tags.join('')}<span>${meta}</span></div>${body}${cmp}<div class="ft">${ft}</div><div class="bt">${bt.join('')}</div></div></article>`}
 
@@ -440,6 +445,7 @@ $('netBtn').addEventListener('click',()=>{$('net').classList.toggle('on');ve()})
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 $('run').addEventListener('click',e=>{const s=e.target.closest('[data-q]');if(s){$('q').value=s.dataset.q;$('fTT').value='';SHOW=40;ve();scrollTo({top:0,behavior:'smooth'})}});
 $('list').addEventListener('click',async e=>{
+ const g=e.target.closest('[data-anh]');if(g){const it=ALL.find(i=>i.doc===g.dataset.anh);if(it){$('anhTit').textContent=`${it.ma||it.loai} · ${it.p} · ${it.anh.length} ảnh`;$('gal').innerHTML=it.anh.map(id=>`<a href="${GA(id,2048)}" target="_blank" rel="noopener"><img loading="lazy" src="${GA(id,1200)}" alt="Ảnh nhà"></a>`).join('');$('dAnh').showModal()}return}
  const n=e.target.closest('[data-net]');if(n){$('net').classList.add('on');netLinks(n.dataset.net);$('net').scrollIntoView({behavior:'smooth',block:'center'});return}
  const s=e.target.closest('[data-sold]');if(s&&confirm('Đánh dấu tin này là đã bán? Mọi người sẽ thấy tin chuyển sang xám.')){
   try{await fb();await F.updateDoc(F.doc(db,'hang_cho',s.dataset.sold),{ban:true});const it=ALL.find(i=>i.doc===s.dataset.sold);if(it)it.tt='ban';ve()}catch(err){alert('Chưa cập nhật được: '+(err.code||err.message))}}});
