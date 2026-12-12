@@ -54,7 +54,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0;min-height:cal
 .ctrl button{background:rgba(5,10,35,.78);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;font-size:13px;font-weight:600}
 #music[aria-pressed=true]{background:#e0a43a;color:#1b1206;border-color:#ffd36b;box-shadow:0 0 18px rgba(255,211,107,.55)}
 #mus{position:absolute;left:14px;bottom:76px;width:min(380px,calc(100% - 28px));background:rgba(5,10,35,.9);border:1px solid #e0a43a;border-radius:14px;overflow:hidden;z-index:3}
-#mus iframe{display:block;width:100%;height:170px;border:0}
+#mus{padding:12px 14px;color:#fff;display:flex;flex-direction:column;gap:3px;font-size:13px}#mus b{color:#f5c15a;font-size:15px}#mus span{opacity:.75}#mus a{color:#8fd3ff;font-weight:600}#mus button{font:inherit;font-size:15px;font-weight:700;background:#e0a43a;color:#111;border:0;border-radius:10px;padding:10px;cursor:pointer}
 .hint{position:absolute;left:14px;bottom:76px;font-size:12px;color:var(--mute);background:rgba(5,10,35,.65);padding:5px 10px;border-radius:99px;pointer-events:none}
 .msg{padding:8px 10px;border-radius:10px;background:#0a1440;margin:6px 0;font-size:14px}
 .msg.me{background:#17296f}
@@ -850,7 +850,7 @@ function medCard(){
  <p class="note">Link chỉ lưu trên máy này. <a href="https://www.youtube.com/results?search_query=nghe+ph%C3%A1p" target="_blank" rel="noopener" style="color:var(--acc)">Tìm bài pháp trên YouTube</a></p></div>`;
 }
 function bell(){try{const A=window.__vpaAc||(window.__vpaAc=new (window.AudioContext||window.webkitAudioContext)());A.resume&&A.resume();const t=A.currentTime;[[432,1],[864,.35],[1296,.15]].forEach(([f,g])=>{const o=A.createOscillator(),v=A.createGain();o.frequency.value=f;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.3*g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+7);o.connect(v);v.connect(A.destination);o.start(t);o.stop(t+7.1)})}catch(e){}}
-function medStart(n){bell();if(!musicOn&&canEmbed)setMusic(true,true);medEnd=Date.now()+n*60000;const s=byId(ME);if(s)patch('staff',s.id,{room:'thien',status:'nghi',doing:'Đang thiền',at:Date.now()});
+function medStart(n){bell();if(!musicOn)setMusic(true,true);medEnd=Date.now()+n*60000;const s=byId(ME);if(s)patch('staff',s.id,{room:'thien',status:'nghi',doing:'Đang thiền',at:Date.now()});
  clearInterval(medTimer);medTimer=setInterval(()=>{const left=medEnd-Date.now();const e=$('medT');if(left<=0){medFinish(true);return}if(e)e.textContent=String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0')},1000);renderPanel.force=true;renderPanel()}
 function medFinish(ring){clearInterval(medTimer);medEnd=0;if(musicAuto)setMusic(false);if(ring)bell();const s=byId(ME);if(s&&s.room==='thien')patch('staff',s.id,{room:s.dept,status:'ranh',doing:'',at:Date.now()});if(ring)toast('Hết giờ thiền');renderPanel.force=true;renderPanel()}
 function vRoom(){
@@ -1067,17 +1067,38 @@ async function runSum(){
 /* ---------- sự kiện ---------- */
 function pickPerson(id){const s=byId(id);if(!s)return;selPerson=s.id;selRoom=roomOf(s);tab=s.kind==='ai'?'ai':'room';renderPanel.force=true;render()}
 function pickRoom(k){selRoom=k;selPerson=null;tab='room';renderPanel.force=true;render();O3.focus(k)}
-const ZING='https://zingmp3.vn/playlist/Thien-Dinh-Chua-Lanh/6B9DIEZU.html',ZEMB='https://zingmp3.vn/embed/playlist/6B9DIEZU?start=true';
+const ZING='https://zingmp3.vn/playlist/Thien-Dinh-Chua-Lanh/6B9DIEZU.html';
 const canEmbed=!(window.claude&&window.claude.use);
+// Nhạc thiền tự tạo trong trình duyệt (chuông xoay, nền trầm, gió nhẹ) — chạy được trên iPad/iPhone, không cần mạng, không bản quyền.
+const NT=(()=>{let ac=null,out=null,tm=null,keep=[];
+ function rv(c){const n=c.sampleRate*5,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}const v=c.createConvolver();v.buffer=b;return v}
+ function chuong(){if(!ac)return;const t=ac.currentTime+.05,F=[196,220,261.6,293.7,329.6,392][Math.random()*6|0]*(Math.random()<.3?.5:1),dur=9+Math.random()*5,vol=.10+Math.random()*.06;
+  [[1,1],[2.71,.45],[5.06,.18],[7.8,.07]].forEach(([k,a],j)=>[0,.6+j*.3].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=F*k+dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur/(1+j*.6));o.connect(g).connect(out);o.start(t);o.stop(t+dur+.2)}));
+  tm=setTimeout(chuong,(6+Math.random()*7)*1000)}
+ function start(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+   const m=ac.createGain();m.gain.value=.9;const cp=ac.createDynamicsCompressor();m.connect(cp).connect(ac.destination);
+   const r=rv(ac),wet=ac.createGain();wet.gain.value=.55;out=ac.createGain();out.connect(m);out.connect(r);r.connect(wet).connect(m);
+   [[110,.05],[110.4,.05],[164.8,.03],[220.2,.015]].forEach(([f,a],i)=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.type=i<2?'triangle':'sine';o.frequency.value=f;g.gain.value=a;l.frequency.value=.05+i*.03;lg.gain.value=a*.6;l.connect(lg).connect(g.gain);o.connect(g).connect(out);o.start();l.start();keep.push(o,l)});
+   const n=ac.sampleRate*4,nb=ac.createBuffer(1,n,ac.sampleRate),d=nb.getChannelData(0);let x=0;for(let i=0;i<n;i++){x=(x+.02*(Math.random()*2-1))/1.02;d[i]=x*3}
+   const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;const ng=ac.createGain();ng.gain.value=.05;ns.connect(lp).connect(ng).connect(m);ns.start();keep.push(ns)}
+  ac.resume();clearTimeout(tm);tm=setTimeout(chuong,600);return ac.state}
+ function stop(){clearTimeout(tm);tm=null;if(ac)ac.suspend()}
+ const dangChay=()=>!!ac&&ac.state==='running';
+ return{start,stop,dangChay}})();
 let musicOn=false,musicAuto=false;
 function setMusic(on,auto){
- if(!canEmbed){if(on){const a=document.createElement('a');a.href=ZING;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast('Mở playlist Thiền Định Chữa Lành trên Zing MP3')}return}
  musicOn=on;musicAuto=on&&!!auto;
  $('music').setAttribute('aria-pressed',on);$('musicT').textContent='Nhạc thiền: '+(on?'Bật':'Tắt');
  let m=$('mus');
- if(on&&!m){m=document.createElement('div');m.id='mus';m.innerHTML=`<iframe src="${ZEMB}" allow="autoplay; encrypted-media" title="Nhạc thiền – Thiền Định Chữa Lành"></iframe>`;document.querySelector('.stage').appendChild(m)}
- if(!on&&m)m.remove();
+ if(on){NT.start();
+  if(!m){m=document.createElement('div');m.id='mus';document.querySelector('.stage').appendChild(m)}
+  const ve=()=>{if(!$('mus'))return;$('mus').innerHTML=NT.dangChay()?`<b>♪ Nhạc thiền đang phát</b><span>Chuông xoay · nền trầm · gió nhẹ</span><a href="${ZING}" target="_blank" rel="noopener">Nghe playlist trên Zing MP3 ↗</a>`:`<button type="button" id="musGo">▶ Chạm để phát nhạc thiền</button>`};
+  ve();setTimeout(ve,400);
+ }else{NT.stop();if(m)m.remove()}
 }
+document.addEventListener('click',e=>{if(e.target.closest('#musGo')){NT.start();setTimeout(()=>{const m=$('mus');if(m&&NT.dangChay())m.innerHTML=`<b>♪ Nhạc thiền đang phát</b><span>Chuông xoay · nền trầm · gió nhẹ</span><a href="${ZING}" target="_blank" rel="noopener">Nghe playlist trên Zing MP3 ↗</a>`},300)}});
 $('music').addEventListener('click',()=>setMusic(!musicOn));
 $('vAll').addEventListener('click',()=>O3.view('all'));$('vTop').addEventListener('click',()=>O3.view('top'));
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;renderPanel.force=true;renderPanel();$('pv').scrollTop=0});
