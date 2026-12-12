@@ -693,7 +693,7 @@ function pic(s){const c=s.kind==='ai'?'#5de4ff':(RM[s.dept]||RM.kd).c;return `<s
 function statusSel(s){return `<select data-st="${esc(s.id)}" aria-label="Trạng thái của ${esc(s.name)}" style="min-height:36px;padding:5px 8px;font-size:13px">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${s.status===k?' selected':''}>${v[0]}</option>`).join('')}</select>`}
 const dueTs=t=>t.due?new Date(t.due+'T'+(t.dueTime||'23:59')).getTime():0;
 const OPEN=t=>!['done','cancel'].includes(t.state||'todo');
-const late=t=>OPEN(t)&&!!t.due&&Date.now()>dueTs(t);
+const late=t=>OPEN(t)&&t.state!=='review'&&!!t.due&&Date.now()>dueTs(t);
 const dueToday=t=>OPEN(t)&&t.due===TODAY&&!late(t);
 const doneLate=t=>t.state==='done'&&!!t.due&&(t.doneAt?t.doneAt>dueTs(t):(t.doneDate||'')>t.due);
 const dmy=d=>String(d||'').split('-').reverse().join('/');
@@ -702,6 +702,13 @@ const fmtMoney=n=>Math.round(+n||0).toLocaleString('vi-VN')+'đ';
 const score10=t=>+t.score||(+t.rating?+t.rating*2:0);
 const openTh=new Set();
 let selTask=null,tFilter='all',evP='year';
+const CFGDEF={pen:50000,bonus:100000,minSc:9};
+const cfg=()=>({...CFGDEF,...(D.reports.find(r=>r.id==='_config')||{})});
+const grade=x=>x>=85?['A','#3ee08a']:x>=70?['B','#5de4ff']:x>=50?['C','#ffc24d']:['D','#ff5d6c'];
+const DAY=86400000;
+const lateDays=t=>{if(!t.due)return 0;const ref=t.submittedAt||t.doneAt||Date.now(),d=ref-dueTs(t);return d>0?Math.ceil(d/DAY):0};
+const isEarly=t=>!!t.due&&(t.submittedAt||Date.now())<dueTs(t);
+const isAdminMe=()=>!FB?(!ME||ME==='hieu'):(FB.admin||ME==='hieu');
 function needsReply(t){if(!OPEN(t))return false;const th=(t.thread||[]).filter(m=>!m.type||m.type==='msg'||m.type==='report'),m=th[th.length-1];return !!m&&m.by!==t.assignee}
 function isBoss(t){if(!ME)return !FB;if(ME==='hieu'||(FB&&FB.admin)||t.by===ME)return true;let s=byId(t.assignee),k=0;while(s&&s.reportsTo&&k++<8){if(s.reportsTo===ME)return true;s=byId(s.reportsTo)}return false}
 const isDoer=t=>(!!ME&&t.assignee===ME)||(!FB&&!ME);
@@ -715,13 +722,14 @@ function taskRow(t){
  return `<div class="row" data-open="${esc(t.id)}" style="cursor:pointer;${L?'background:rgba(255,93,108,.07);border-radius:10px;padding-inline:6px':''}"><span class="st ${st}">${TST[st]||TST.todo}</span><div class="grow"><div class="nm"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${pr[1]};margin-right:6px;vertical-align:1px"></span>${esc(t.title)}</div><div class="rl">${a?esc(a.name):'Chưa giao'} · ${esc((RM[t.dept]||{}).n||'')}${flag}</div>${prog}${bd?`<div>${bd}</div>`:''}</div><span class="rl" aria-hidden="true">›</span></div>`;
 }
 function approveForm(t,label){
- const sc=score10(t)||8,rw=+t.reward||0;
- return `<form class="form card" data-tform="approve"><div class="nm">${label}</div>
- <div class="rl">Điểm chất lượng (1–10)</div><div class="scorepick">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="radio" name="sc" value="${n}"${n===sc?' checked':''}><span>${n}</span></label>`).join('')}</div>
+ const C=cfg(),ld=lateDays(t),sc=score10(t)||8;let rw=+t.reward||0,rn=t.rewardNote||'',auto='';
+ if(!t.reward&&t.state!=='done'){if(ld>0){rw=-C.pen*ld;rn=`Trễ hạn ${ld} ngày (${fmtMoney(C.pen)}/ngày)`;auto='pen'}else if(isEarly(t)&&sc>=C.minSc){rw=C.bonus;rn='Nộp sớm, đạt điểm cao';auto='bonus'}}
+ return `<form class="form card" data-tform="approve" data-early="${isEarly(t)?1:0}" data-auto="${auto}" data-late="${ld}"><div class="nm">${label}</div>
+ <div class="rl">Điểm chất lượng (1–10): 9–10 vượt yêu cầu · 7–8 đạt · 5–6 đạt một phần, phải sửa · dưới 5 không đạt</div><div class="scorepick">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="radio" name="sc" value="${n}"${n===sc?' checked':''}><span>${n}</span></label>`).join('')}</div>
  <textarea name="rv" placeholder="Nhận xét kết quả công việc">${esc(t.review||'')}</textarea>
  <div class="two"><select name="rk" aria-label="Thưởng hoặc phạt"><option value="0"${!rw?' selected':''}>Không thưởng/phạt</option><option value="1"${rw>0?' selected':''}>Thưởng</option><option value="-1"${rw<0?' selected':''}>Phạt</option></select><input name="amt" type="number" inputmode="numeric" min="0" step="10000" placeholder="Số tiền (đ)" aria-label="Số tiền" value="${rw?Math.abs(rw):''}"></div>
- <input name="rn" placeholder="Lý do thưởng/phạt" aria-label="Lý do thưởng phạt" value="${esc(t.rewardNote||'')}">
- ${(t.submittedAt||Date.now())>dueTs(t)&&t.due?'<p class="note" style="color:#ffc24d;margin:0">Việc này nộp sau hạn chót.</p>':''}
+ <input name="rn" placeholder="Lý do thưởng/phạt" aria-label="Lý do thưởng phạt" value="${esc(rn)}">
+ ${ld?`<p class="note" style="color:#ffc24d;margin:0">Nộp trễ ${ld} ngày: đã điền sẵn phạt ${fmtMoney(C.pen*ld)} theo quy định, anh vẫn sửa được.</p>`:isEarly(t)?`<p class="note" style="margin:0">Nộp trước hạn: chấm từ ${C.minSc} điểm sẽ tự gợi ý thưởng ${fmtMoney(C.bonus)}.</p>`:''}
  <button class="btn">${label}</button></form>`;
 }
 const LOGT={create:'Giao việc',start:'Nhận việc',submit:'Nộp kết quả',approve:'Duyệt & chấm điểm',redo:'Yêu cầu làm lại',due:'Đổi hạn',cancel:'Huỷ việc'};
@@ -807,8 +815,11 @@ function vEval(){
  let o=`<h2>Đánh giá & tổng kết</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${[['month','Tháng này'],['year','Năm nay'],...yrs.filter(y=>y!==now.getFullYear()).map(y=>[String(y),'Năm '+y]),['all','Tất cả']].map(([k,v])=>`<button class="btn sm ${evP===k?'':'ghost'}" data-evp="${k}">${v}</button>`).join('')}</div>`;
  o+=`<div class="card"><div class="nm">Tổng kết ${esc(label)}</div><div class="kv"><span>Việc đã giao</span><b>${sum('given')}</b><span>Đã hoàn thành</span><b>${sum('done')}</b><span>Điểm chất lượng TB</span><b>${avgAll?avgAll.toFixed(1)+'/10':'–'}</b><span>Tổng thưởng</span><b style="color:var(--ok)">${fmtMoney(sum('thuong'))}</b><span>Tổng phạt</span><b style="color:var(--busy)">${fmtMoney(sum('phat'))}</b><span>Đang mở / quá hạn</span><b>${allOpen.length} / <span style="color:var(--busy)">${allLate}</span></b></div>
  <p style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0"><button class="btn sm" id="evCopy">Sao chép bảng tổng kết</button>${canEmbed?'<button class="btn sm ghost" id="evCsv">Tải file Excel (CSV)</button>':''}${allLate?`<button class="btn sm ghost" id="remindAll">Nhắc ${allLate} việc quá hạn</button>`:''}</p></div>`;
+ {const C=cfg(),gr=rows.filter(r=>r.active).reduce((m,r)=>(m[grade(r.total)[0]]=(m[grade(r.total)[0]]||0)+1,m),{});
+ o+=`<div class="card"><div class="nm">Quy định đánh giá</div><div class="kv"><span>Thang điểm việc</span><b>9–10 vượt · 7–8 đạt · 5–6 đạt một phần · &lt;5 không đạt</b><span>Phạt trễ hạn</span><b style="color:var(--busy)">${fmtMoney(C.pen)}/ngày trễ</b><span>Thưởng nộp sớm</span><b style="color:var(--ok)">${fmtMoney(C.bonus)} khi đạt từ ${C.minSc} điểm</b><span>Xếp loại</span><b>A ≥ 85 · B 70–84 · C 50–69 · D &lt; 50</b><span>Kết quả kỳ này</span><b>${['A','B','C','D'].map(g=>`${g}: ${gr[g]||0}`).join(' · ')}</b></div>
+ ${isAdminMe()?`<details style="margin-top:8px"><summary>Sửa mức thưởng/phạt</summary><form class="form" id="cfgF" style="margin-top:8px"><div class="two"><input name="pen" type="number" min="0" step="10000" value="${C.pen}" aria-label="Phạt mỗi ngày trễ"><input name="bonus" type="number" min="0" step="10000" value="${C.bonus}" aria-label="Thưởng nộp sớm"></div><div class="two"><select name="minSc" aria-label="Điểm tối thiểu để thưởng">${[7,8,9,10].map(n=>`<option value="${n}"${n===+C.minSc?' selected':''}>Thưởng từ ${n} điểm</option>`).join('')}</select><button class="btn sm">Lưu quy định</button></div><p class="note" style="margin:0">Ô trái: phạt mỗi ngày trễ (đ). Ô phải: thưởng nộp sớm (đ).</p></form></details>`:''}</div>`}
  o+=`<h3>Xếp hạng nhân sự · ${esc(label)}</h3>`;
- o+=rows.length?rows.map((r,i)=>{const c=r.total>=80?'var(--ok)':r.total>=60?'#ffc24d':'var(--busy)';return `<div class="card"><div style="display:flex;gap:10px;align-items:center"><span class="rl" style="width:20px">${i+1}</span>${pic(r.s)}<div class="grow"><div class="nm">${esc(r.s.name)}</div><div class="rl">${esc((RM[r.s.dept]||{}).n||'')}</div></div><div style="font-size:26px;font-weight:800;color:${c}">${r.active?r.total:'–'}</div></div>
+ o+=rows.length?rows.map((r,i)=>{const c=r.total>=80?'var(--ok)':r.total>=60?'#ffc24d':'var(--busy)';return `<div class="card"><div style="display:flex;gap:10px;align-items:center"><span class="rl" style="width:20px">${i+1}</span>${pic(r.s)}<div class="grow"><div class="nm">${esc(r.s.name)}</div><div class="rl">${esc((RM[r.s.dept]||{}).n||'')}</div></div><div style="text-align:right"><div style="font-size:26px;font-weight:800;color:${c};line-height:1">${r.active?r.total:'–'}</div>${r.active?`<span class="bdg" style="color:${grade(r.total)[1]};margin:4px 0 0">Loại ${grade(r.total)[0]}</span>`:''}</div></div>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px;font-size:13px">
  <div>Hoàn thành ${r.done}/${r.given} việc${bar(r.donePct,'var(--acc)')}</div>
  <div>Đúng hạn ${r.ontPct==null?'–':r.ontPct+'%'}${bar(r.ontPct??0,'var(--ok)')}</div>
@@ -818,10 +829,10 @@ function vEval(){
  ${r.lt?`<div class="rl" style="color:var(--busy);margin-top:6px">${r.lt} việc đang quá hạn</div>`:''}</div>`}).join(''):`<div class="empty">Chưa có nhân sự. Thêm ở thẻ Nhân sự.</div>`;
  const ai=D.staff.filter(s=>s.kind==='ai').map(s=>[s,D.tasks.filter(t=>t.assignee===s.id&&t.state==='done').length]);
  o+=`<h3>Nhân viên AI</h3>`+ai.map(([s,n])=>`<div class="row">${pic(s)}<div class="grow"><div class="nm">${esc(s.name)}</div></div><span class="rl">${n} việc đã duyệt</span></div>`).join('');
- return o+`<p class="note">Điểm tổng = hoàn thành 35% + đúng hạn 25% + điểm chất lượng do cấp trên chấm 25% + đều đặn báo cáo ngày 15%, trừ 5 điểm mỗi việc đang quá hạn. Thưởng/phạt tính theo việc hoàn thành trong kỳ.</p>`;
+ return o+`<p class="note">Điểm tổng = hoàn thành 35% + đúng hạn 25% + điểm chất lượng do cấp trên chấm 25% + đều đặn báo cáo ngày 15%, trừ 5 điểm mỗi việc đang quá hạn. Thưởng/phạt tính theo việc hoàn thành trong kỳ. Xếp loại A ≥ 85 · B 70–84 · C 50–69 · D &lt; 50.</p>`;
 }
-function evalTable(){const[, ,label]=periodRange();const H=['Họ tên','Phòng','Việc được giao','Hoàn thành','Đúng hạn %','Điểm TB /10','Báo cáo ngày %','Thưởng (đ)','Phạt (đ)','Thưởng ròng (đ)','Việc quá hạn','Điểm tổng'];
- return[[`Tổng kết ${label}`],H,...evalRows().map(r=>[r.s.name,(RM[r.s.dept]||{}).n||'',r.given,r.done,r.ontPct??'',r.avg?r.avg.toFixed(1):'',r.repPct,r.thuong,r.phat,r.net,r.lt,r.active?r.total:''])]}
+function evalTable(){const[, ,label]=periodRange();const H=['Họ tên','Phòng','Việc được giao','Hoàn thành','Đúng hạn %','Điểm TB /10','Báo cáo ngày %','Thưởng (đ)','Phạt (đ)','Thưởng ròng (đ)','Việc quá hạn','Điểm tổng','Xếp loại'];
+ return[[`Tổng kết ${label}`],H,...evalRows().map(r=>[r.s.name,(RM[r.s.dept]||{}).n||'',r.given,r.done,r.ontPct??'',r.avg?r.avg.toFixed(1):'',r.repPct,r.thuong,r.phat,r.net,r.lt,r.active?r.total:'',r.active?grade(r.total)[0]:''])]}
 function remind(ids){const ts=Date.now();for(const id of ids){const t=D.tasks.find(x=>x.id===id);if(t)patch('tasks',id,{remindAt:ts,remindCount:(t.remindCount||0)+1,remindBy:ME||'',updatedAt:ts})}toast(ids.length>1?`Đã nhắc ${ids.length} việc`:'Đã nhắc việc')}
 
 let medEnd=0,medTimer=0;
@@ -1111,6 +1122,9 @@ pv.addEventListener('click',e=>{
  if(el=t.closest('[data-ask]')){if(!ME){toast('Chọn tên của bạn ở góc trên trước');return}const k=D.tasks.find(x=>x.id===el.dataset.ask);if(!k)return;openTh.add(k.id);addMsg(k,'Việc này tiến độ đến đâu rồi em?',true);toast('Đã hỏi '+(byId(k.assignee)?.name||''));return}
  if(t.id==='remindAll'){remind(D.tasks.filter(late).map(x=>x.id));return}
 });
+pv.addEventListener('change',e=>{const t=e.target;if(t.name!=='sc')return;const f=t.closest('form[data-tform=approve]');if(!f||f.dataset.early!=='1')return;const C=cfg();
+ if(+t.value>=C.minSc&&(f.rk.value==='0'||f.dataset.auto==='bonus')){f.rk.value='1';f.amt.value=C.bonus;f.rn.value='Nộp sớm, đạt điểm cao';f.dataset.auto='bonus'}
+ else if(+t.value<C.minSc&&f.dataset.auto==='bonus'){f.rk.value='0';f.amt.value='';f.rn.value='';f.dataset.auto=''}});
 pv.addEventListener('input',e=>{const t=e.target;if(t.name==='p'&&t.type==='range'){const b=t.parentElement.querySelector('b');if(b)b.textContent=t.value}});
 pv.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.th){d.open?openTh.add(d.dataset.th):openTh.delete(d.dataset.th)}},true);
 pv.addEventListener('change',e=>{
@@ -1123,6 +1137,7 @@ pv.addEventListener('change',e=>{
 pv.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));const ts=Date.now();
  if(f.id==='phapF'){const u=(v.u||'').trim();if(/^https:\/\//.test(u)){const L=phapList();L.unshift(u);try{localStorage.setItem('vpa_phap',JSON.stringify(L.slice(0,30)))}catch(e){}toast('Đã lưu bài pháp')}else toast('Link cần bắt đầu bằng https://');renderPanel.force=true;renderPanel();return}
+ if(f.id==='cfgF'){put('reports',{id:'_config',pen:Math.max(0,+v.pen||0),bonus:Math.max(0,+v.bonus||0),minSc:+v.minSc||9,at:ts,by:ME||''});toast('Đã lưu quy định thưởng/phạt');renderPanel.force=true;return}
  if(f.dataset.tform){const k=D.tasks.find(x=>x.id===selTask);if(!k)return;const ty=f.dataset.tform;
   if(ty==='report'){const pg=+v.p||0;tAct(k,'report',{progress:pg,lastReportAt:ts},(v.txt||'').trim());toast('Đã gửi báo cáo tiến độ')}
   else if(ty==='submit'){tAct(k,'submit',{state:'review',progress:100,submittedAt:ts,result:(v.res||'').trim(),resultLink:(v.link||'').trim()},'Nộp kết quả: '+(v.res||'').trim().slice(0,200));toast('Đã nộp kết quả, chờ duyệt')}
