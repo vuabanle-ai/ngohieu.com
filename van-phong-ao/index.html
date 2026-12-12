@@ -28,10 +28,12 @@ h1{margin:0;font-size:clamp(22px,3.2vw,32px);line-height:1.05;font-weight:800;le
 .who label{font-size:13px;color:var(--mute)}
 select,input,textarea{background:#0a1440;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px}
 textarea{width:100%;resize:vertical;min-height:90px}
+.nav{display:flex;gap:8px;margin-bottom:8px}.nav a{display:inline-flex;align-items:center;text-decoration:none}
 .badge{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(93,228,255,.12);color:var(--acc);border:1px solid rgba(93,228,255,.35)}
 </style>
 <header>
   <div>
+    <nav class="nav" aria-label="Điều hướng"><a class="btn sm ghost" href="/">Trang chủ</a><a class="btn sm ghost" href="/tien-ich/">Trang tiện ích</a></nav>
     <h1>Văn phòng ảo Ngô Hiếu</h1>
     <div class="sub" id="sub">Đang mở văn phòng…</div>
   </div>
