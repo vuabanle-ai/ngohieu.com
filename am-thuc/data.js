@@ -87,6 +87,7 @@ window.AT_DAT_NUOC = ['thai','nhat','han','trung','an'];
 
 window.AT_QUAN = {
   'ecopark': [
+    { id:"ep-compresso",n:"Compresso Ecopark",c:"ca-phe",a:"KĐT Ecopark, Văn Giang",h:null,m:"Cà phê, espresso",p:"",x:"Quán mới mở (12/2026). Mặt kính 2 tầng rộng, bàn ngoài hiên dưới mái che lớn, sân rộng hàng cọ",img:["/am-thuc/anh/ep-compresso-0.jpg","/am-thuc/anh/ep-compresso-1.jpg","/am-thuc/anh/ep-compresso-2.jpg","/am-thuc/anh/ep-compresso-3.jpg"],u:"12/12/2026",ok:1 },
     { id:"ep-quan-hue",n:"Quán Huế – Món truyền thống",c:"nha-hang",a:"Nhà 19 dãy A, Phố Trúc, KĐT Ecopark",h:[[8,21]],m:"Bún chả nướng, các món cuốn, món Huế",p:"Bình dân",t:"0985 367 829",w:"https://www.facebook.com/quanhue.ecopark",ll:[20.9739,105.923151] },
     { id:"ep-alfresco",ll:[20.974062,105.923061],n:"Al Fresco's Ecopark",c:"nha-hang",a:"A17 Phố Trúc, KĐT Ecopark",h:[[11,21]],m:"Sườn nướng, bít tết, pizza, mì Ý",p:"Trung bình – cao",sh:1,w:"https://www.facebook.com/alfrescosvietnam",t:"024 6261 8622" },
     { id:"ep-nagomi",n:"Nhà hàng Nhật Nagomi",c:"nha-hang",a:"Tầng 1 chân tòa Lake 2, KĐT Ecopark",h:[[10.5,13.5],[17.5,21.5]],m:"Sushi, sashimi thuyền, cơm bò Gyudon, set cơm cá hồi nướng",p:"Trung bình – cao",t:"0366 786 168",w:"https://www.facebook.com/Nagomi.japanese168",ll:[20.952472,105.938678],nghi:[1],sh:1,x:"Có phòng riêng, không gian chuẩn Nhật · nhận khách và gọi món đến 13:00 và 21:00",dk:"2026-12-11",img:["/am-thuc/anh/ep-nagomi-0.jpg","/am-thuc/anh/ep-nagomi-1.jpg","/am-thuc/anh/ep-nagomi-2.jpg","/am-thuc/anh/ep-nagomi-3.jpg"] },
