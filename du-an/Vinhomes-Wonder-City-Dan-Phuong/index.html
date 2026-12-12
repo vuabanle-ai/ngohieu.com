@@ -178,6 +178,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .side.closed{display:none!important}
 .sideX{position:sticky;top:-6px;float:right;margin:-8px -8px 0 6px;width:36px;height:36px;border-radius:50%;border:0;background:light-dark(#eceef0,#2c2f33);color:var(--ink);font-size:22px;line-height:1;z-index:2;display:grid;place-items:center}
 .sideX:hover{background:var(--mr);color:#fff}
+.msqBtn{display:block;margin:0 0 14px;padding:11px 14px;border-radius:12px;background:#7b3fe4;color:#fff;font-weight:700;text-decoration:none;text-align:center}.msqBtn:hover{background:#6a2fd0}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -229,6 +230,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <div class="sec">Đã bán · <span id="sdN"></span> căn</div>
  <ul class="quy" id="sold"></ul>
  <p class="nopos" id="nopos" hidden></p>
+ <div class="sec">Masteri Sky Quarter trong Wonder City</div>
+ <p class="note" style="margin:0 0 8px">Khối TMDV &amp; chung cư Masteri Sky Quarter (Masterise Homes) ở giao Đại lộ Thời Đại × Đại lộ Ban Mai: River Quarter (HH5), Park Quarter (HH6) và Sky Tower. Bấm vào khối tím trên sa bàn để xem quỹ căn, giá từng căn.</p>
+ <a class="msqBtn" href="/du-an/Masteri-Sky-Quarter/">Mở sa bàn Masteri Sky Quarter ›</a>
  <div class="sec">Hai phân khu trên sa bàn</div>
  <ul class="lk">
   <li><b>Hừng Đông</b>Wonder Avenue · mã HĐxx-yy, HĐ-xx, TL422-xx, TD-xx</li>
@@ -262,7 +266,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
 
 
-<script type="module" src="sa-ban.js?v=2"></script>
+<script type="module" src="sa-ban.js?v=3"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Vin Đan Phượng"></script>
 

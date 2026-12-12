@@ -8,15 +8,17 @@ import * as PTG from './ptg.js?v=1795593815';
 // quy-hang.json: {updated, available:{mã:{src,tcbg,loai,dt,dtxd,gia,huong}}, sold:{}}
 const $ = id => document.getElementById(id);
 const KHU = 'dan-phuong';
-const ZNAME = { HD: 'Hừng Đông (Wonder Avenue)', BM: 'Bình Minh (Wonder Bay)' }; let ZN = 'Đan Phượng';
+const ZNAME = { HD: 'Hừng Đông (Wonder Avenue)', BM: 'Bình Minh (Wonder Bay)', MSQ: 'Masteri Sky Quarter' }; let ZN = 'Đan Phượng';
 const small = matchMedia('(max-width:900px)').matches;
 const TYPE = {
   Y: { name: 'Nhà liền kề', short: 'LK', h: 15, roof: 0xf2d35b },
   P: { name: 'Biệt thự song lập', short: 'SL', h: 12.5, roof: 0x8f86d6 },
   K: { name: 'Biệt thự đơn lập', short: 'ĐL', h: 11.5, roof: 0xf07fb5 },
   B: { name: 'Biệt thự tam lập – tứ lập', short: 'TL', h: 12, roof: 0x8dd9f9 },
-  S: { name: 'Shophouse TMDV', short: 'TMDV', h: 15, roof: 0x6e83e7 }
+  S: { name: 'Shophouse TMDV', short: 'TMDV', h: 15, roof: 0x6e83e7 },
+  M: { name: 'Masteri Sky Quarter – TMDV & chung cư', short: 'MSQ', h: 15, roof: 0x7b3fe4 }
 };
+const MSQ_URL = '/du-an/Masteri-Sky-Quarter/';
 const WALL = new THREE.Color(0xfbf8f2), AV = new THREE.Color(0x12b336), SD = new THREE.Color(0x7d8085), CK = new THREE.Color(0xffd000), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
 const SRC = { MV: 'Mai Việt Land', RBS: 'RBS', MH: 'Mayhomes', TP: 'Trường Phát (CEN)', RM: 'Roman', VHS: 'VHS' }; // tên khác hiển thị nguyên văn
 const VN = n => n.toLocaleString('vi-VN');
@@ -24,7 +26,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=2`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=3`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -70,7 +72,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 const parts = small ? [[`nen-${KHU}-nho.jpg?v=2`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=2`, 0, .5], [`nen-${KHU}-b.jpg?v=2`, .5, .5]];
 let nTex = 0; const TEXS = [], BGM = [];
 // mặt nạ: chỉ giữ phần trong ranh giới dự án (viền đỏ), ngoài là ảnh vệ tinh
-const MASK = new THREE.TextureLoader().load('mask-co-loa.png?v=1', () => BGM.forEach(g => { const [u0, uw] = g.userData.uv, am = MASK.clone(); am.repeat.set(uw, 1); am.offset.set(u0, 0); am.needsUpdate = true; g.userData.am = am; if (SAT_ON) { g.material.alphaMap = am; g.material.needsUpdate = true } }));
+const MASK = new THREE.TextureLoader().load(`mask-${KHU}.png?v=1`, () => BGM.forEach(g => { const [u0, uw] = g.userData.uv, am = MASK.clone(); am.repeat.set(uw, 1); am.offset.set(u0, 0); am.needsUpdate = true; g.userData.am = am; if (SAT_ON) { g.material.alphaMap = am; g.material.needsUpdate = true } }));
 for (const [f, u0, uw] of parts) {
   const t = new THREE.TextureLoader().load(f, () => { if (++nTex === parts.length) { hideLoad(); if (curL) extras(curL, curQ) } });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); TEXS.push([t, u0, uw]);
@@ -197,7 +199,7 @@ const mesh = new THREE.Mesh(merged, new THREE.MeshBasicMaterial({ vertexColors: 
 mesh.renderOrder = 1; scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
 edges.visible = false;
-$('nLots').textContent = VN(lots.length) + ' căn';
+$('nLots').textContent = VN(lots.filter(l => l.t !== 'M').length) + ' căn';
 // viền căn còn hàng (xanh) / check hàng (cam): co đều từng cạnh vào trong
 function inset(pts, d) {
   const n = pts.length, A = THREE.ShapeUtils.area(pts) > 0 ? 1 : -1, L = [];
@@ -214,6 +216,7 @@ let mode = 'mo-ban', sel = -1, hov = -1, loai = 'all';
 const TMC = new THREE.Color(0x7b3fe4), LDC = new THREE.Color(0xff8a00), MUTE = new THREE.Color(0xffffff);
 // 2D giữ màu gốc bản đồ: chỉ phủ mờ căn đã bán / căn đang chọn, căn còn hàng & check hàng có viền
 function fillOf(L) {
+  if (L.t === 'M') return [TMC, L.i === hov ? .42 : .2];   // khối Masteri Sky Quarter: bấm vào mở trang riêng
   if (L.i === sel) return [SEL, .55];
   if (L.i === hov) return [SEL, .25];
   if (loai !== 'all' && (loai === 'tm') !== (L.t === 'S')) return [MUTE, .78];   // lọc Lâu dài / TMDV: làm mờ loại còn lại
@@ -298,6 +301,17 @@ const badges = [];
     badges.push({ sp, st, L, gia, chk });
   }
   badges.sort((a, b) => (b.chk - a.chk) || (a.gia - b.gia));
+  // biển tên khối Masteri Sky Quarter (bấm mở trang dự án)
+  for (const L of lots.filter(l => l.t === 'M')) {
+    const cn = document.createElement('canvas'); cn.width = 1024; cn.height = 200; const g = cn.getContext('2d');
+    g.fillStyle = '#7b3fe4'; g.strokeStyle = '#fff'; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, 1004, 180, 90); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = 'MASTERI · ' + L.code.split(' (')[0].toUpperCase() + ' ›'; let fp = 74; g.font = F(fp); while (g.measureText(tx).width > 900) { fp -= 3; g.font = F(fp) } g.fillText(tx, 512, 104);
+    const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
+    sp.center.set(.5, .5); sp.renderOrder = 7; sp.userData.lot = L.i; sp.userData.msq = 1; scene.add(sp);
+    const st = new THREE.Mesh(stickG, stickR); st.visible = false; scene.add(st);
+    badges.unshift({ sp, st, L, gia: 0, chk: 1, msq: 1 });
+  }
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
@@ -307,6 +321,7 @@ function placeBadges() {
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360));
   const bw = w * ppu + 4, bhh = h * ppu + 3, kept = [], pv = new THREE.Vector3();
   for (const b of badges) {
+    if (b.msq) { const ww = Math.max(40, Math.min(420, d * .11)); b.sp.visible = d < 9000; b.sp.scale.set(ww, ww * 200 / 1024, 1); b.sp.position.set(b.L.cx, b.L.h + 1, b.L.cz); b.st.visible = false; continue }
     let vis = show && !SOLD[b.L.code];
     if (vis) {
       pv.set(b.L.cx, b.L.h + lift, b.L.cz).project(camera);
@@ -373,14 +388,15 @@ function boxView(L, k, minD) {
 }
 const groupView = prefixes => boxView(lots.filter(l => prefixes.some(p => l.pre.startsWith(p))), 1.15, 260);
 const zoneView = z => boxView(lots.filter(l => l.zone === z), 1.05, 0);
+const lotsKV = () => lots.filter(l => l.t !== 'M');
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const VIEWS = {
-  'toan-canh': () => FLAT ? boxView(lots, 1, 0) : flyTo(-500, -150, 4100, .8, 0),
-  'z-HD': () => zoneView('HD'), 'z-BM': () => zoneView('BM')
+  'toan-canh': () => FLAT ? boxView(lotsKV(), 1, 0) : flyTo(-500, -150, 4100, .8, 0),
+  'z-HD': () => zoneView('HD'), 'z-BM': () => zoneView('BM'), 'msq': () => { location.href = MSQ_URL }
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
-  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-HD">Hừng Đông</button><button data-v="z-BM">Bình Minh</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
+  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-HD">Hừng Đông</button><button data-v="z-BM">Bình Minh</button><button data-v="msq">Masteri Sky Quarter ›</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
   document.querySelector('.brand span').textContent = 'Đan Phượng · Hà Nội · Sa bàn 2D';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = '2 phân khu';
@@ -397,6 +413,7 @@ $('chips').addEventListener('click', e => {
 // ---------- card / selection ----------
 function fmtArea(a) { return a.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' }
 function select(L, fly) {
+  if (L && L.t === 'M') { window.__track && window.__track('mo_msq', {}); location.href = MSQ_URL; return }
   const prev = lots[sel]; sel = L ? L.i : -1; if (prev) paint(prev); if (L) paint(L); colors.needsUpdate = true;
   if (!L) { $('card').classList.remove('show'); return }
   window.__track && window.__track('xem_can', { code: L.code });
