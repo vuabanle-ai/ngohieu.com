@@ -21,6 +21,7 @@ window.TI_LOAI = {
 };
 window.TI = {
   'ecopark': [
+    {"id":"ep-tung-minh-wine","n":"Rượu vang Tùng Minh – Wine & Spirits","c":"mua-sam","a":"18 Thủy Nguyên 01, Marina – Thủy Nguyên, Ecopark","ll":[20.948437,105.935874],"m":"Rượu vang, rượu mạnh","t":"0962 319 555","x":"ĐT 2: 086 607 2468","img":["/tien-ich/anh/ep-tung-minh-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-chaebol-kids","n":"Chaebol Kids","c":"mua-sam","a":"11 Thủy Nguyên 01, Marina – Thủy Nguyên, Ecopark","ll":[20.94833,105.935166],"m":"Quần áo trẻ em","t":"0977 56 3333","x":"ĐT 2: 09 1997 8888 · đóng cửa 21:30","img":["/tien-ich/anh/ep-chaebol-kids-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-5s-claundry-tiem-giat-la-5s","n":"5S claundry ( Tiệm Giặt Là 5S)","c":"giat","a":"Ecopark","ll":[20.94869,105.92967],"m":"Cửa hàng giặt là"},
     {"id":"ep-dich-vu-giat-la-va-ve-sinh-cong-nghiep-g","n":"Dịch vụ giặt là và Vệ sinh công nghiệp Greennatural","c":"giat","a":"Ecopark, 155A Thảo Nguyên","ll":[20.95069,105.94306],"m":"Văn phòng công ty","t":"0345 158 822"},
