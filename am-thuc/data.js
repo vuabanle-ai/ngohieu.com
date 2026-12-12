@@ -74,12 +74,13 @@ window.AT_LOAI = {
   'tra-tc': { vi: 'Trà trái cây & thảo mộc', en: 'Fruit & herbal tea', ic: '🍹', mau: '#eef8ea', chu: '#2f7a1f', gio: [[7,22]], re: "trà trái cây|trà hoa|thảo mộc|herbal|trà chanh|trà đào|trà vải|trà quất|trà gừng|fruit tea|(^|[^a-zà-ỹ])trà([^a-zà-ỹ]|$)(?! sữa)|phúc long" },
   'matcha': { vi: 'Matcha', en: 'Matcha', ic: '🍵', mau: '#eaf5e2', chu: '#3f6a12', gio: [[7,22]], re: "matcha|hojicha" },
   'do-uong-khac': { vi: 'Đồ uống khác', en: 'Other drinks', ic: '🧃', mau: '#f1f0fb', chu: '#4a3db5', gio: [[7,22]], re: "nước mía|cacao|socola|chocolate|sữa chua|kombucha|nước dừa|soda|sữa tươi|nước ngọt" },
+  'dac-san': { vi: 'Đặc sản – thực phẩm', en: 'Local specialties & groceries', ic: '🧺', mau: '#f3f6e6', chu: '#55691a', gio: [[7,22]], re: 'đặc sản|ruốc|nem chua|thực phẩm sạch|hữu cơ' },
   'khu': { vi: 'Phố ẩm thực', en: 'Food streets', ic: '📍', mau: '#f1ecff', chu: '#5a3db5', gio: [[8,22]], re: 'phố ẩm thực|food court' }
 };
 
 window.AT_HANG_LOC = [
   { vi: 'Theo món', en: 'By dish', ds: ['com','pho','bun','mien','lau','hu-tieu','banh-canh','mi','kho','xoi','banh-mi','chao','sup','banh','goi','cha','pizza'] },
-  { vi: 'Theo loại hình', en: 'By style', ds: ['lau','nuong','goi','nhau','trang-mieng','an-vat','chay'], ship: 1 },
+  { vi: 'Theo loại hình', en: 'By style', ds: ['lau','nuong','goi','nhau','trang-mieng','an-vat','chay','dac-san'], ship: 1 },
   { vi: 'Theo nguyên liệu', en: 'By ingredient', ds: ['ga','bo','trau','lon','luon','cua','oc','ech','chim','hai-san','tom','ngan','vit','meo','cho','de','ca','chuot'] },
   { vi: 'Đồ uống', en: 'Drinks', ds: ['ca-phe','tra-sua','sinh-to','tra-tc','matcha','do-uong-khac'] }
 ];
@@ -87,6 +88,7 @@ window.AT_DAT_NUOC = ['thai','nhat','han','trung','an'];
 
 window.AT_QUAN = {
   'ecopark': [
+    { id:"ep-nha-to",ll:[20.948313,105.934938],n:"Nhà Tồ – Món ngon gia truyền",c:"dac-san",a:"08 Thủy Nguyên 01, Marina – Thủy Nguyên, KĐT Ecopark",h:[[7,22]],m:"Đặc sản mang về: ruốc heo giã tay, nem bùi, nem tai, nem chua Thanh Hoá, cá kho, rau hữu cơ, gạo, nước mắm, hàng Tết",p:"Nem bùi 35k · nem tai 39k · nem chua 80k/chục (12/2026)",w:"https://www.facebook.com/nhato.vn",t:"0977 22 99 33",x:"Cơ sở 2 của Nhà Tồ. Cửa hàng đặc sản, đồ ăn gia truyền và thực phẩm sạch, có tủ đông, quầy rau củ",img:["/am-thuc/anh/ep-nha-to-0.jpg","/am-thuc/anh/ep-nha-to-1.jpg"],u:"12/12/2026",ok:1 },
     { id:"ep-compresso",ll:[20.9497942,105.9370368],n:"Compresso Ecopark",c:"ca-phe",a:"MAA-10 Thủy Nguyên 01, Marina – Thủy Nguyên, KĐT Ecopark",h:[[7,22.5]],m:"Cà phê, espresso",p:"",w:"https://compressovietnam.com/",x:"Quán mới mở (12/2026). Mặt kính 2 tầng rộng, bàn ngoài hiên dưới mái che lớn, sân rộng hàng cọ",img:["/am-thuc/anh/ep-compresso-0.jpg","/am-thuc/anh/ep-compresso-1.jpg","/am-thuc/anh/ep-compresso-2.jpg","/am-thuc/anh/ep-compresso-3.jpg"],u:"12/12/2026",ok:1 },
     { id:"ep-quan-hue",n:"Quán Huế – Món truyền thống",c:"nha-hang",a:"Nhà 19 dãy A, Phố Trúc, KĐT Ecopark",h:[[8,21]],m:"Bún chả nướng, các món cuốn, món Huế",p:"Bình dân",t:"0985 367 829",w:"https://www.facebook.com/quanhue.ecopark",ll:[20.9739,105.923151] },
     { id:"ep-alfresco",ll:[20.974062,105.923061],n:"Al Fresco's Ecopark",c:"nha-hang",a:"A17 Phố Trúc, KĐT Ecopark",h:[[11,21]],m:"Sườn nướng, bít tết, pizza, mì Ý",p:"Trung bình – cao",sh:1,w:"https://www.facebook.com/alfrescosvietnam",t:"024 6261 8622" },
