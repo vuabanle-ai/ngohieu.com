@@ -151,14 +151,12 @@ TC1-52,Check hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9387164078,,,Giá tr�
 TC1-52,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9387164078,,,Giá trước vat: 8.757.890.819,
 TC1-52,Check hàng,NSL,Độc quyền,,,,,,,,,,
 TC1-52,Check hàng,NSLQC,,LK,Thô,112.0,259.5,,9387164078,,,Giá trước vat: 8.757.890.819,
-TC1-52,Check hàng,THP,,Liền kề,Thô,112.0,259.5,Đông Nam,9387164078,8620000000,9674000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.586.000.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.902.200.000,
 TC1-52,Check hàng,VHS,,LK,Thô,112.0,259.5,Đông,8757890819,8620082316,9674488581,Giá gồm vat và kpbt: 9.387.164.078; Giá thanh toán tiến độ: 9.338.995.678,https://drive.google.com/file/d/1eSK8LjAI52GusqS_1rV5iTbf788jlb3O/view?usp=drivesdk
 TC1-52,Check hàng,VIC,Độc quyền,Thô,,112.0,259.5,,9387164078,8620000000,9674000000,Ttc: 9.338.000.000; Vay 24t: 10.105.000.000; Vay 36t: 11.208.000.000,https://drive.google.com/drive/folders/1jyP5Uz99xtWGn54h1WfSuO96XPE1cIJX?usp=drive_link
 TC1-54,Check hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9314230762,,,Giá trước vat: 8.691.887.818,
 TC1-54,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9314230762,,,Giá trước vat: 8.691.887.818,
 TC1-54,Check hàng,NSL,Độc quyền,,,,,,,,,,
 TC1-54,Check hàng,NSLQC,,LK,Thô,112.0,259.5,,9314230762,,,Giá trước vat: 8.691.887.818,
-TC1-54,Check hàng,THP,,Liền kề,Thô,112.0,259.5,Đông Nam,9314230762,8553000000,9599000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.565.900.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.879.700.000,
 TC1-54,Check hàng,VHS,,LK,Thô,112.0,259.5,Đông,8691887818,8552930038,9599389872,Giá gồm vat và kpbt: 9.314.230.762; Giá thanh toán tiến độ: 9.266.425.379,https://drive.google.com/file/d/1xVyHgv-bx0ieOzwcqgE7KXTapogbOe4g/view?usp=drivesdk
 TC1-54,Check hàng,VIC,Độc quyền,LK,,112.0,259.5,,8691887818,,9314230762,Ttc: 578.883.505,
 TC1-64,Đã bán,EC,,LK,Thô,70.0,241.4,,7330000000,,,,
