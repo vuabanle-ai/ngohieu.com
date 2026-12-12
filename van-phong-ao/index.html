@@ -1069,24 +1069,14 @@ function pickPerson(id){const s=byId(id);if(!s)return;selPerson=s.id;selRoom=roo
 function pickRoom(k){selRoom=k;selPerson=null;tab='room';renderPanel.force=true;render();O3.focus(k)}
 const ZING='https://zingmp3.vn/playlist/Thien-Dinh-Chua-Lanh/6B9DIEZU.html';
 const canEmbed=!(window.claude&&window.claude.use);
-// Nhạc thiền tự tạo trong trình duyệt (chuông xoay, nền trầm, gió nhẹ) — chạy được trên iPad/iPhone, không cần mạng, không bản quyền.
-const NT=(()=>{let ac=null,out=null,tm=null,keep=[];
- function rv(c){const n=c.sampleRate*5,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}const v=c.createConvolver();v.buffer=b;return v}
- function chuong(){if(!ac)return;const t=ac.currentTime+.05,F=[196,220,261.6,293.7,329.6,392][Math.random()*6|0]*(Math.random()<.3?.5:1),dur=9+Math.random()*5,vol=.10+Math.random()*.06;
-  [[1,1],[2.71,.45],[5.06,.18],[7.8,.07]].forEach(([k,a],j)=>[0,.6+j*.3].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=F*k+dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur/(1+j*.6));o.connect(g).connect(out);o.start(t);o.stop(t+dur+.2)}));
-  tm=setTimeout(chuong,(6+Math.random()*7)*1000)}
- function start(){
-  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
-   const m=ac.createGain();m.gain.value=.9;const cp=ac.createDynamicsCompressor();m.connect(cp).connect(ac.destination);
-   const r=rv(ac),wet=ac.createGain();wet.gain.value=.55;out=ac.createGain();out.connect(m);out.connect(r);r.connect(wet).connect(m);
-   [[110,.05],[110.4,.05],[164.8,.03],[220.2,.015]].forEach(([f,a],i)=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.type=i<2?'triangle':'sine';o.frequency.value=f;g.gain.value=a;l.frequency.value=.05+i*.03;lg.gain.value=a*.6;l.connect(lg).connect(g.gain);o.connect(g).connect(out);o.start();l.start();keep.push(o,l)});
-   const n=ac.sampleRate*4,nb=ac.createBuffer(1,n,ac.sampleRate),d=nb.getChannelData(0);let x=0;for(let i=0;i<n;i++){x=(x+.02*(Math.random()*2-1))/1.02;d[i]=x*3}
-   const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;const ng=ac.createGain();ng.gain.value=.05;ns.connect(lp).connect(ng).connect(m);ns.start();keep.push(ns)}
-  ac.resume();clearTimeout(tm);tm=setTimeout(chuong,600);return ac.state}
- function stop(){clearTimeout(tm);tm=null;if(ac)ac.suspend()}
- const dangChay=()=>!!ac&&ac.state==='running';
+// Nhạc thiền: file nhạc tự tạo (chuông xoay, nền trầm, gió nhẹ; 4 phút lặp liền), phát bằng thẻ audio nên chạy được cả khi iPad/iPhone gạt im lặng.
+const NT=(()=>{let au=null;
+ function start(){if(!au){au=new Audio('/van-phong-ao/nhac-thien.m4a?v=1');au.loop=true;au.preload='auto';au.setAttribute('playsinline','');au.volume=1;au.addEventListener('playing',()=>{const m=$('mus');if(m)m.innerHTML=musHTML()})}
+  const p=au.play();if(p&&p.catch)p.catch(()=>{const m=$('mus');if(m)m.innerHTML=`<button type="button" id="musGo">▶ Chạm để phát nhạc thiền</button>`});return p}
+ function stop(){if(au)au.pause()}
+ const dangChay=()=>!!au&&!au.paused;
  return{start,stop,dangChay}})();
+const musHTML=()=>`<b>♪ Nhạc thiền đang phát</b><span>Chuông xoay · nền trầm · gió nhẹ</span><a href="${ZING}" target="_blank" rel="noopener">Nghe playlist trên Zing MP3 ↗</a>`;
 let musicOn=false,musicAuto=false;
 function setMusic(on,auto){
  musicOn=on;musicAuto=on&&!!auto;
@@ -1094,11 +1084,10 @@ function setMusic(on,auto){
  let m=$('mus');
  if(on){NT.start();
   if(!m){m=document.createElement('div');m.id='mus';document.querySelector('.stage').appendChild(m)}
-  const ve=()=>{if(!$('mus'))return;$('mus').innerHTML=NT.dangChay()?`<b>♪ Nhạc thiền đang phát</b><span>Chuông xoay · nền trầm · gió nhẹ</span><a href="${ZING}" target="_blank" rel="noopener">Nghe playlist trên Zing MP3 ↗</a>`:`<button type="button" id="musGo">▶ Chạm để phát nhạc thiền</button>`};
-  ve();setTimeout(ve,400);
+  if(!NT.dangChay())m.innerHTML='<b>♪ Đang mở nhạc thiền…</b>';else m.innerHTML=musHTML();
  }else{NT.stop();if(m)m.remove()}
 }
-document.addEventListener('click',e=>{if(e.target.closest('#musGo')){NT.start();setTimeout(()=>{const m=$('mus');if(m&&NT.dangChay())m.innerHTML=`<b>♪ Nhạc thiền đang phát</b><span>Chuông xoay · nền trầm · gió nhẹ</span><a href="${ZING}" target="_blank" rel="noopener">Nghe playlist trên Zing MP3 ↗</a>`},300)}});
+document.addEventListener('click',e=>{if(e.target.closest('#musGo')){$('mus').innerHTML='<b>♪ Đang mở nhạc thiền…</b>';NT.start()}});
 $('music').addEventListener('click',()=>setMusic(!musicOn));
 $('vAll').addEventListener('click',()=>O3.view('all'));$('vTop').addEventListener('click',()=>O3.view('top'));
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;renderPanel.force=true;renderPanel();$('pv').scrollTop=0});
