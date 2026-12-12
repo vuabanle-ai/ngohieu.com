@@ -176,8 +176,7 @@ TC1-78,Check hàng,DML,Độc quyền,LK,Thô,70.0,238.0,,7296745630,,,Giá trư
 TC1-78,Check hàng,DMLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Check hàng,NSL,Độc quyền,,,,,,,,,,
 TC1-78,Check hàng,NSLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
-TC1-80,Còn hàng,MD,Độc quyền,Liền kề,Thô,70.0,241.4,ĐN,7330202647,6734000000,7553000000,Giá trước vat + kpbt: 6.797.867.371; Tttđ tạm tính: 7.292.000.000; Ngày cập nhật giá: 20.261.208.000.000,https://drive.google.com/drive/folders/16-uUQkZlmFAKqM7I0yYnZCRaJ5OhmyhC?usp=drive_link
-TC1-80,Còn hàng,MV,Độc quyền,LK,Thô,70.0,241.4,,6797867371,,,Giá gồm vat và kpbt: 7.330.202.647,https://drive.google.com/drive/folders/1dN3nxCvoRi4cOImfEqHP_YvRqulk6zpA?usp=drive_link
+TC1-80,Check hàng,MV,Độc quyền,LK,Thô,70.0,241.4,,6797867371,,,Giá gồm vat và kpbt: 7.330.202.647,https://drive.google.com/drive/folders/1dN3nxCvoRi4cOImfEqHP_YvRqulk6zpA?usp=drive_link
 TC1-82,Đã bán,THP,,Liền kề,Thô,70.0,241.0,Đông Nam,7375785970,6776000000,7600000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.032.800.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.280.000.000,https://drive.google.com/drive/folders/1jCWh4I6_nmg49JRbZ3Eof2vlG4wFbvm-
 TC1-84,Đã bán,MDQC,,,,,,,,,,,
 TC1-84,Đã bán,MGQC,,LK,Thô,70.0,238.0,,7387912368,6823000000,7652000000,Tttđ: 7.388.000.000,https://drive.google.com/drive/folders/1QVuNLHQe8QMMp2bCHBFOzWsJYXmQycZB?usp=drive_link
@@ -193,6 +192,7 @@ TC2-30,Đã bán,MDQC,,,,,,,,,,,
 TC2-31,Còn hàng,DVQC,,,,,,,,,,,
 TC2-31,Còn hàng,MD,Độc quyền,Liền kề,Thô,70.0,241.4,TB,6965535788,,,Giá trước vat + kpbt: 6.467.852.114; Ngày cập nhật giá: 20.261.212.000.000,
 TC2-31,Còn hàng,SSM,Độc quyền,LK,Thô,70.0,241.4,Tây Bắc,6965535788,6399032791,6929962602,Giá trước vat: 6.467.852.114; Giá 70% 18t: 7.177.729.847; Giá 70% 24t: 7.496.287.733; Giá 70% 36t: 8.310.380.109,
+TC2-31,Còn hàng,THP,,Liền kề,Thô,70.0,241.4,Tây Bắc,6965535788,,,,
 TC2-32,Check hàng,DML,Độc quyền,LK,Thô,70.0,241.4,,7239035910,,7459000000,Giá trước vat: 6.715.363.536; Giá tttđ tạm tính: 7.202.000.000,https://drive.google.com/drive/folders/1T4FuDSOk8HlFoRfsFuwTp-suJWtIgvNz
 TC2-32,Check hàng,EC,,LK,Thô,70.0,241.4,,7239035910,,,,
 TC2-32,Check hàng,MDQC,,,,,,,,,,,
