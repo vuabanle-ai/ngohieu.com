@@ -7,7 +7,7 @@ AD6-14,Còn hàng,Shophouse,,140,378.4,Thô,ĐB-TN,19907311930,"MD Land, Mayhome
 AD6-28,Còn hàng,Shophouse,,140.0,378.4,Thô,TN-ĐB,,"Tân Hương Phát, Đất Việt",Độc quyền Tân Hương Phát,
 AD6-30,Còn hàng,,,140.0,378.4,Thô,,20118058630,Đất Việt,,
 AD6-68,Còn hàng,Shophouse,,140.0,378.4,Thô,,20047809617,Đất Việt,,
-AD6-88,Còn hàng,Shophouse,,140.0,378.4,Thô,Tây Nam,20047809617,"Home Plus, Phúc Lộc",,
+AD6-88,Còn hàng,Shophouse,,140.0,378.4,Thô,,20047809617,Phúc Lộc,,
 AD6-90,Còn hàng,Shophouse,,140.0,378.0,Thô,TN,19837000000,"Novasky, Đất Việt",,
 AD7-36,Còn hàng,Biệt thự đơn lập - GÓC,,182.53,325.4,Thô,TB-TN,30552719561,"5S, Đất Việt",Độc quyền 5S,
 AD8-36,Còn hàng,Biệt thự đơn lập,,183.0,325.0,Thô,Tây Nam,30776260110,Home Plus,,
@@ -30,7 +30,7 @@ KĐ-13,Còn hàng,,,150.0,,HT 2 tầng cơ bản,,,VHS,,
 KĐ-310,Còn hàng,Biệt thự đơn lập - Shop,,268.0,477.4,Thô,ĐB-TB,50182180547,"MICC, Newstarland",Độc quyền Newstarland,
 KĐ-75,Còn hàng,Biệt thự song lập - Shop,,150.0,356.0,Thô ko thang,TN,28451000000,"Novasky, Đất Việt",,
 KĐ2-06,Còn hàng,Biệt thự song lập - Shop,,209.5,455.9,Thô,Đông-Nam Tây-Nam,38025420506,"Mayhomes, Đất Việt",,
-KĐ2-12,Còn hàng,BTSL Shop,,209.5,455.9,Thô có thang,,37260159646,"SSM, Đất Việt",Độc quyền SSM,
+KĐ2-12,Còn hàng,Biệt thự song lập - Shop,,209.5,456,Thô có thang,,37260159646,"SSM, Đất Việt",,
 KĐ5-114,Còn hàng,Shophouse,,,,Hoàn thiện,,,Newstarland,,
 KĐ5-119,Còn hàng,Shophouse,,84.0,317.0,Hoàn thiện,TN,19137868709,"MICC, Đất Việt",,
 KĐ5-131,Còn hàng,,,84.0,316.6,KPTM,,19904817063,Đất Việt,,
@@ -499,7 +499,7 @@ VX8-03,Còn hàng,Biệt thự đơn lập,,240.0,399.5,Thô,Tây Nam,5820185038
 ĐLBM-162,Còn hàng,Shophouse,,120.0,462.6,Thô,,26962698547,Đất Việt,,
 ĐLBM-163,Còn hàng,Shophouse,,110.0,402.9,Bàn giao thô,Đông Bắc,22987172447,"SSM, VHS, Đất Việt",,
 ĐLBM-167,Còn hàng,Shophouse,,110.0,401.3,Bàn giao thô,Đông Bắc,22970866780,"SSM, VHS, Đất Việt",,
-ĐLBM-173,Còn hàng,SH,,110,401.3,Thô,,23023219643,"Phúc Lộc, SSM, Đất Việt",Độc quyền SSM,
+ĐLBM-173,Còn hàng,Thô,,110.0,401.3,Shophouse,,23023219643,"Phúc Lộc, SSM, Đất Việt",,
 ĐLBM-177,Còn hàng,Shophouse,,110.0,402.9,Bàn giao thô,Đông Bắc,23039525306,"VHS, Đất Việt",,
 ĐLBM-181,Còn hàng,Shophouse,,110,401.3,Thô,ĐB-TN,23023219643,"MD Land, Đất Việt",Độc quyền MD Land,
 ĐLBM-186,Còn hàng,,,120.0,454.5,KPTM,,29517311329,Đất Việt,,
@@ -556,7 +556,6 @@ VX8-03,Còn hàng,Biệt thự đơn lập,,240.0,399.5,Thô,Tây Nam,5820185038
 ĐĐD-114,Còn hàng,Biệt thự song lập - Shop,,172.0,396.0,Thô,ĐN-ĐB,,"Novasky, Đất Việt",,
 ĐĐD-120,Còn hàng,Biệt thự song lập - Shop,,172.0,396.0,Thô,ĐN-TN,,"Novasky, Đất Việt",,
 ĐĐD-122,Còn hàng,Biệt thự đơn lập - Shop,,262.0,477.0,Thô,ĐN-ĐB,,"Novasky, Đất Việt",,
-AD6-46,Check hàng,Shophouse,,140.0,378.4,Thô,,19696565063,"Newstarland, Đất Việt",Độc quyền Newstarland; quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ,
 KĐ-101,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,25096433644,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng Bighomes, Tân Thời Đại bôi đỏ",
 KĐ-107,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng MD Land, Tân Thời Đại bôi đỏ",
 KĐ-109,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ",
@@ -648,6 +647,7 @@ AD6-22,Đã bán,Shophouse,,100.0,383.9,Thô,,20473918337,,đại lý bôi đỏ
 AD6-26,Đã bán,Shophouse,,100.0,378.2,Thô,,20413455234,,đại lý bôi đỏ / ghi đã bán: Hoàng Sơn,26/11/2026
 AD6-32,Đã bán,Shophouse,,100.0,378.2,Thô,,20413455234,,đại lý bôi đỏ / ghi đã bán: Hoàng Sơn,26/11/2026
 AD6-44,Đã bán,Shophouse,,140.0,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Tân Hương Phát,07/12/2026
+AD6-46,Đã bán,Shophouse,,140,378.4,Thô,,19696565063,,đại lý bôi đỏ / ghi đã bán: MD Land,12/12/2026
 AD6-60,Đã bán,Shophouse,,100.0,378.2,Thô,,20365109423,,đại lý bôi đỏ / ghi đã bán: Hoàng Sơn,26/11/2026
 AD6-70,Đã bán,Shophouse,,140.0,,,,19840000000,,không còn trên bảng hàng đại lý,09/12/2026
 AD6-74,Đã bán,Shophouse,,100.0,378.2,Thô,,19741980641,,đại lý bôi đỏ / ghi đã bán: Hoàng Sơn,26/11/2026
