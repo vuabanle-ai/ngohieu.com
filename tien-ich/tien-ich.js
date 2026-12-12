@@ -34,7 +34,7 @@
   function the(x) {
     const l = L[x.c]; const gt = gioTxt(x); const d = kc(x);
     return '<article class="cd" id="' + x.id + '" data-id="' + x.id + '">' +
-      '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '"><span class="noimg">' + l.ic + '</span><span class="lb2">' + l.ic + ' ' + l.vi + '</span>' + trangThai(x) + '</div>' +
+      (x.img && x.img.length ? '<div class="ph" style="background:' + l.mau + ' url(' + x.img[0] + ') center/cover;color:' + l.chu + '">' : '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '"><span class="noimg">' + l.ic + '</span>') + '<span class="lb2">' + l.ic + ' ' + l.vi + '</span>' + trangThai(x) + '</div>' +
       (d != null ? '<span class="kc-b">📍 Cách bạn ' + kcTxt(d) + '</span>' : '') +
       '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + '</div>' +
       (x.m ? '<div class="mn"><b>Dịch vụ:</b> ' + esc(x.m) + '</div>' : '') +
