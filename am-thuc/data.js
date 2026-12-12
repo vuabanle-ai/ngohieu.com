@@ -88,6 +88,7 @@ window.AT_DAT_NUOC = ['thai','nhat','han','trung','an'];
 
 window.AT_QUAN = {
   'ecopark': [
+    { id:"ep-rfoods",ll:[20.94866,105.93553],n:"R Foods – Thực phẩm sạch",c:"dac-san",a:"173 Marina, khu biệt thự Thủy Nguyên, KĐT Ecopark",h:[[7,20.5]],m:"Cá hồi, thịt bò nhập khẩu, hàng đông lạnh, rau quả tươi, gạo, rượu vang",p:"",x:"Siêu thị thực phẩm sạch (Công ty Bảo Hoa)",img:["/am-thuc/anh/ep-rfoods-0.jpg"],u:"12/12/2026",ok:1 },
     { id:"ep-tre-viet",ll:[20.948437,105.935563],n:"Tre Việt Quán",c:"nha-hang",a:"16 Thủy Nguyên 01, Marina – Thủy Nguyên, KĐT Ecopark",h:null,m:"Món Việt, cơm gia đình, phở, cua rang muối",p:"",t:"0865 951 699",x:"Quán rộng, có bàn trong nhà và ngoài hiên dưới mái che · trên Google Maps tên là Việt Tre Quán",img:["/am-thuc/anh/ep-tre-viet-0.jpg"],u:"12/12/2026",ok:1 },
     { id:"ep-cafe-gom",ll:[20.948437,105.935812],n:"Cafe Gốm",c:"ca-phe",a:"17 Thủy Nguyên 01, Marina – Thủy Nguyên, KĐT Ecopark",h:null,m:"Cà phê, đồ uống; có quầy Kem Tràng Tiền",p:"",t:"0962 319 555",x:"Trang trí gốm nghệ thuật, bàn mặt gốm vẽ hoa, nhiều chỗ ngồi ngoài hiên · đóng cửa 22:30",img:["/am-thuc/anh/ep-cafe-gom-0.jpg"],u:"12/12/2026",ok:1 },
     { id:"ep-nguyen-son",ll:[20.948437,105.935937],n:"Nguyễn Sơn Bakery",c:"banh",a:"019 Thủy Nguyên 01, Marina – Thủy Nguyên, KĐT Ecopark",h:null,m:"Bánh ngọt, bánh kem, bánh mì, bánh đông lạnh",p:"",t:"0332 672 050",w:"http://nguyenson.vn/",x:"Có vài bàn ngồi trước cửa · đóng cửa 22:00",img:["/am-thuc/anh/ep-nguyen-son-0.jpg"],u:"12/12/2026",ok:1 },
@@ -255,7 +256,7 @@ window.AT_QUAN = {
     { id:"gm-nha-hang-quan-ganh",ll:[20.951854,105.942444],n:"Nhà hàng Quán Gánh",c:"hai-san",a:"148THA - Khu Thảo Nguyên, Thảo Nguyên",h:[[9.5,22]],m:"",p:"",t:"0994 481 148" },
     { id:"gm-nouri-coffee-natural-drinks",ll:[20.95122,105.939356],n:"Nouri Coffee & Natural Drinks",c:"ca-phe",a:"32 Grand Marina, Ecopark",h:[[7.5,22]],m:"",p:"",w:"https://www.facebook.com/nouri.naturaldrinks",t:"0965 582 772" },
     { id:"gm-nuong-lau-eco",n:"Nướng Lẩu Eco",c:"lau",a:"098 Marina, Ecopark",h:null,m:"",p:"" },
-    { id:"gm-onion-s-pizza",ll:[20.948605,105.935894],n:"ONION'S PIZZA",c:"nha-hang",a:"171 Marina, Marina – Thủy Nguyên",h:[[10,14],[17,22]],m:"",p:"",w:"https://www.facebook.com/profile.php?id=100087096548887",t:"0377 397 999" },
+    { id:"gm-onion-s-pizza",ll:[20.948605,105.935894],n:"Onion's Pizza",c:"nha-hang",a:"171 Marina, Marina – Thủy Nguyên",h:[[10,14],[17,22]],m:"Pizza nướng lò củi",p:"",w:"https://www.facebook.com/profile.php?id=100087096548887",t:"0377 397 999",x:"Lò pizza đốt củi ngay trước cửa, bàn gỗ ngoài hiên",img:["/am-thuc/anh/ep-onions-pizza-0.jpg"],u:"12/12/2026",ok:1 },
     { id:"gm-oho-coffee-camping-bbq-ecopark",ll:[20.947379,105.934461],n:"Oho Coffee & Camping BBQ Ecopark",c:"ca-phe",a:"Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"",w:"https://www.facebook.com/ohocoffeeecopark",t:"0522 280 000" },
     { id:"gm-olive-cafe",ll:[20.962826,105.921315],n:"Olive Cafe",c:"ca-phe",a:"12A Sky Oasis 2, Sol Forest – Sky Oasis",h:[[7,22]],m:"",p:"",w:"https://www.facebook.com/profile.php?id=61574586783802",t:"0917 077 427" },
     { id:"gm-onsen-coffee",ll:[20.950187,105.939103],n:"Onsen Coffee",c:"ca-phe",a:"90 Marina, Thảo Nguyên",h:[[8,22.5]],m:"",p:"",t:"0968 155 565" },
@@ -313,7 +314,7 @@ window.AT_QUAN = {
     { id:"gm-oi-ca-phe",ll:[20.951012,105.935285],n:"Ơi cà phê",c:"ca-phe",a:"Chân cầu Thuỷ Tiên, lối vào Marina Arc, Ecopark",h:[[7.5,22.5]],m:"",p:"",t:"0878 543 164" },
     { id:"gm-am-thuc-tien-vua",ll:[20.951552,105.941673],n:"ẨM THỰC TIẾN VUA",c:"nha-hang",a:"Số 02 Phố Thảo Nguyên, Thảo Nguyên",h:null,m:"",p:"",t:"0904 817 268" },
     { id:"gm-oc-hoi-lim",ll:[20.94832,105.93488],n:"Ốc Hội Lim",c:"oc",a:"6 Thủy Nguyên 01, Marina – Thủy Nguyên",h:[[8,23]],m:"",p:"",t:"0985 753 692" },
-    { id:"gm-oc-loi-pham",ll:[20.948639,105.935632],n:"Ốc lơi phạm",c:"oc",a:"172 Marina, Marina – Thủy Nguyên",h:null,m:"",p:"",t:"0974 890 105" },
+    { id:"gm-oc-loi-pham",ll:[20.948639,105.935632],n:"Ốc Lơi Phạm – Thiên đường ăn vặt",c:"oc",a:"172 Marina, Marina – Thủy Nguyên",h:null,m:"Ốc các loại, đồ ăn vặt",p:"",t:"0974 890 105",x:"Bàn ghế ngoài hiên dưới mái che, có quầy nước miễn phí",img:["/am-thuc/anh/ep-oc-loi-pham-0.jpg"],u:"12/12/2026",ok:1 },
     { id:"gm-quan-che-goc-tre",ll:[20.948615,105.930253],n:"Quán chè gốc tre",c:"trang-mieng",a:"Ecopark",h:null,m:"",p:"" },
     { id:"gm-che-sau-huong-lan",ll:[20.948433,105.938964],n:"CHÈ SẦU HƯƠNG LAN",c:"trang-mieng",a:"065 Thủy Nguyên 01, Marina – Thủy Nguyên",h:[[10,22.5]],m:"",p:"",w:"https://www.facebook.com/profile.php?id=100087628870664",t:"0983 631 952" },
     { id:"gm-che-hue",ll:[20.948215,105.935375],n:"Chè Huế",c:"trang-mieng",a:"15 Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"",t:"0397 040 702" },
@@ -332,7 +333,7 @@ window.AT_QUAN = {
     { id:"gm-ecochef",ll:[20.948335,105.934749],n:"Ecochef",c:"com",a:"Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"",sh:1 },
     { id:"gm-nam-pho-ecopark-am-thuc-mien-nam",ll:[20.948347,105.935965],n:"Nam Phố Ecopark – Ẩm thực miền Nam",c:"nha-hang",a:"22 Thủy Nguyên 01, Marina – Thủy Nguyên",h:[[7,14],[17.5,21.5]],m:"",p:"",w:"https://www.facebook.com/nampho.ecopark",t:"0981 818 536" },
     { id:"gm-canh-banh-da-ca-ro-dong-phu-ly-madame-tr",ll:[20.962852,105.921702],n:"Canh Bánh Đa Cá Rô Đồng Phủ Lý – Madame Trang",c:"bun",a:"PT 02A–08A Vịnh Đảo, Sky Oasis 2",h:[[6,21.5]],m:"",p:"",w:"https://www.facebook.com/profile.php?id=61554699904246",t:"0972 778 868" },
-    { id:"gm-kaffir-lime-ecopark",ll:[20.948603,105.935834],n:"Kaffir Lime Ecopark",c:"nha-hang",a:"169 Marina, Marina – Thủy Nguyên",h:[[10.5,14],[17,22]],m:"Món Thái",p:"",w:"https://www.facebook.com/profile.php?id=61559196127370",t:"0586 876 868" },
+    { id:"gm-kaffir-lime-ecopark",ll:[20.948603,105.935834],n:"Kaffir Lime – Nhà hàng Thái",c:"nha-hang",a:"169 Marina, Marina – Thủy Nguyên",h:[[10.5,14],[17,22]],m:"Món Thái",p:"",w:"https://www.facebook.com/profile.php?id=61559196127370",t:"0586 876 868",x:"Bàn ghế ngoài hiên dưới hàng cọ, cổng hoa trang trí",img:["/am-thuc/anh/ep-kaffir-lime-0.jpg"],u:"12/12/2026",ok:1 },
     { id:"gm-family-ramen-onsen-ecopark",ll:[20.954303,105.932513],n:"Family Ramen – Onsen Ecopark",c:"mi",a:"B301S11 Onsen, Swanlake – Onsen",h:[[9,22]],m:"",p:"",w:"https://www.facebook.com/familyramen.onsen",t:"0966 315 818" },
     { id:"gm-mien-thang-luon",ll:[20.9478,105.93829],n:"Miến Thang Lươn",c:"mien",a:"Thủy Nguyên 01, Marina – Thủy Nguyên",h:null,m:"",p:"" }
   ],
