@@ -171,7 +171,8 @@ const ROOMS=[
  {k:'pt',n:'Pantry',x:0,y:18.8,w:6.6,d:4.4,c:'#5fd0c0',am:'pt'},
  {k:'an',n:'Phòng ăn',x:7,y:18.8,w:8.4,d:4.4,c:'#f2c14e',am:'an'},
  {k:'gt',n:'Phòng Giải trí',x:15.8,y:18.8,w:12.6,d:4.4,c:'#34c46f',am:'gt'},
- {k:'nghi',n:'Phòng nghỉ ngơi',x:28.8,y:18.8,w:6.6,d:4.4,c:'#8ab4ff',am:'nghi'}
+ {k:'nghi',n:'Phòng nghỉ ngơi',x:28.8,y:18.8,w:6.6,d:4.4,c:'#8ab4ff',am:'nghi'},
+ {k:'vuon',n:'Sân vườn cà phê',x:0,y:23.8,w:35.4,d:7.6,c:'#5fbf6a',am:'vuon',open:1}
 ];
 const RM=Object.fromEntries(ROOMS.map(r=>[r.k,r]));
 const DEPTS=ROOMS.filter(r=>(r.dept||r.exec)&&!r.vp);
@@ -223,6 +224,11 @@ function seats(r){
  if(r.am==='pt'){const o=[];for(let i=0;i<4;i++)o.push([r.x+1+i*1.1,r.y+1.3,0,PI]);o.push([r.x+2,r.y+2.6,0,.6],[r.x+3.2,r.y+2.7,0,-2.5]);return o}
  if(r.am==='an'){const o=[];for(const tx of[r.x+2.2,r.x+6])for(const dx of[-.6,.6]){o.push([tx+dx,r.y+2.25,1,0]);o.push([tx+dx,r.y+3.75,1,PI])}o.push([r.x+5.6,r.y+1.45,0,PI],[r.x+6.6,r.y+1.45,0,PI],[r.x+1.6,r.y+1.2,0,PI]);return o}
  if(r.am==='gt')return[[r.x+.9,r.y+2.85,1,PI],[r.x+1.7,r.y+2.85,1,PI],[r.x+2.5,r.y+2.85,1,PI],[r.x+4.5,r.y+2,0,PI],[r.x+5.3,r.y+2,0,PI],[r.x+6.35,r.y+1.5,0,PI/2],[r.x+9.4,r.y+2.4,0,-2.4],[r.x+7,r.y+3.55,0,PI/2],[r.x+8.8,r.y+3.55,0,-PI/2],[r.x+11.2,r.y+.55,0,0],[r.x+11.2,r.y+3.9,0,PI]];
+ if(r.am==='vuon'){const o=[];
+  for(const[tx,tz]of[[6,2.4],[9.5,2.4],[13,2.4],[6,5.2],[9.5,5.2],[13,5.2]])o.push([r.x+tx-.75,r.y+tz,1,PI/2],[r.x+tx+.75,r.y+tz,1,-PI/2]);
+  o.push([r.x+20.2,r.y+1.5,1,0],[r.x+21.8,r.y+1.5,1,0],[r.x+20.2,r.y+5.9,1,PI],[r.x+21.8,r.y+5.9,1,PI]);
+  o.push([r.x+29.6,r.y+2.4,1,0],[r.x+30.6,r.y+2.4,1,0],[r.x+31.6,r.y+2.4,1,0],[r.x+30.6,r.y+5.1,0,2.8],[r.x+2.4,r.y+4.3,0,PI],[r.x+3.4,r.y+4.4,0,PI],[r.x+25.5,r.y+3.8,0,-1.2]);
+  return o}
  if(r.am==='nghi'){const o=[];for(let i=0;i<3;i++)o.push([r.x+1.2+i*2.1,r.y+1.35,1,0]);o.push([r.x+2.2,r.y+3.2,0,.3],[r.x+4.4,r.y+3.2,0,-.4]);return o}
  const o=[];
  for(let j=0;r.y+1.9+j*2<r.y+r.d-.6;j++)for(let i=0;r.x+1.1+i*2.1<r.x+r.w-.6;i++)o.push([r.x+1.2+i*2.1,r.y+2+j*2,1,PI]);
@@ -259,7 +265,7 @@ const cam=new T.PerspectiveCamera(40,1,.1,400);
 const ctl=new T.OrbitControls(cam,R.domElement);
 ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.4;ctl.minDistance=5;ctl.maxDistance=95;ctl.screenSpacePanning=true;
 const CX=17.7,CZ=11.2,PI=Math.PI;
-const VIEWS={all:[[CX,25,CZ+25],[CX,0,CZ+1.5]],top:[[CX,54,CZ+3],[CX,0,CZ]]};
+const VIEWS={all:[[CX,32,CZ+36],[CX,0,CZ+5]],top:[[CX,62,CZ+8],[CX,0,CZ+4.5]]};
 let fly=null;
 const go=(p,t)=>{fly={p:new T.Vector3(...p),t:new T.Vector3(...t)}};
 cam.position.set(...VIEWS.all[0]);ctl.target.set(...VIEWS.all[1]);ctl.update();
@@ -283,7 +289,7 @@ const sp=(r,m,x,y,z,p)=>mesh(SG,m,r,r,r,x,y,z,p);
 
 // nền
 const gnd=new T.Mesh(new T.PlaneGeometry(120,90),lam('#0b1545'));gnd.rotation.x=-PI/2;gnd.position.set(CX,-.32,CZ);gnd.receiveShadow=true;sc.add(gnd);
-bx(37.6,.3,25.6,'#14265f',CX,-.15,CZ+.1);
+bx(37.6,.3,25.6,'#14265f',CX,-.15,CZ+.1);bx(37.6,.3,8.2,'#2f6b3a',CX,-.16,27.6);
 const grid=new T.GridHelper(37,37,0x2d4fb8,0x1e3688);grid.position.set(CX,.005,CZ+.1);grid.scale.z=25.6/37;grid.material.transparent=true;grid.material.opacity=.45;sc.add(grid);
 
 // chữ
@@ -390,6 +396,41 @@ function furnish(r){
   bx(1.4,.06,2.6,'#1f8f55',r.x+11.2,.76,r.y+2.2);bx(1.4,.16,.04,'#ffffff',r.x+11.2,.86,r.y+2.2);
   for(const[dx,dz]of[[-.6,-1.1],[.6,-1.1],[-.6,1.1],[.6,1.1]])bx(.1,.72,.1,'#155c37',r.x+11.2+dx,.36,r.y+2.2+dz);sign(r,'Bóng bàn · Bi lắc',r.x+11.2,1.75);
   return}
+ if(r.am==='vuon'){
+  const X=r.x,Z=r.y,CO=new T.ConeGeometry(1,1,20);
+  const tree=(x,z,s=1)=>{cy(.12*s,1.3*s,'#6b4a2f',x,.65*s,z);sp(.75*s,'#2f9d5d',x,1.6*s,z);sp(.55*s,'#3fd17f',x+.3*s,1.95*s,z-.2*s);sp(.5*s,'#47b86a',x-.35*s,1.85*s,z+.2*s)};
+  const flowers=(x,z,w,d)=>{bx(w,.25,d,'#6b4a2f',x,.13,z);bx(w-.1,.05,d-.1,'#2f6b3a',x,.27,z);const C=['#ff6b8a','#ffd36b','#ffffff','#ff9d5c','#c07bff'];for(let i=0;i<Math.round(w*d*6);i++){const m=sp(.07,C[i%5],x-w/2+.1+Math.random()*(w-.2),.33,z-d/2+.1+Math.random()*(d-.2));m.castShadow=false}};
+  // sàn gỗ & lối đi đá
+  bx(35,.06,1.1,'#a9784d',X+17.7,.04,Z+.65);for(let i=0;i<35;i++)bx(.03,.065,1.1,'#7a5435',X+.5+i,.045,Z+.65);
+  for(let i=0;i<12;i++)cy(.32,.04,'#cfd3da',X+17.4+(i%2)*.25,.04,Z+1.6+i*.5);
+  // ki-ốt cà phê
+  bx(2.6,1,.7,'#7a5435',X+2.9,.5,Z+3.2);bx(2.7,.06,.8,'#f2e6cf',X+2.9,1.03,Z+3.2);bx(2.6,1.1,.5,'#5b3a22',X+2.9,.55,Z+1.9);
+  bx(.4,.45,.35,'#1b1b2b',X+2.2,1.28,Z+3.15);for(let i=0;i<4;i++)cy(.05,.12,'#ffffff',X+2.8+i*.25,1.12,Z+3.2);
+  for(const dx of[-1.25,1.25])for(const dz of[1.7,3.5])cy(.05,2.3,'#4a2f1c',X+2.9+dx,1.15,Z+dz);
+  for(let i=0;i<7;i++){const s=bx(.42,.06,2.2,i%2?'#ffffff':'#e31b23',X+1.65+i*.42,2.33,Z+2.6);s.rotation.x=.12}
+  sign(r,'Cà phê sân vườn',X+2.9,2.75);
+  // bàn ô dù
+  const UC=['#e31b23','#ffd36b','#3f74ff','#34c46f','#ff8a5c','#c07bff'];
+  [[6,2.4],[9.5,2.4],[13,2.4],[6,5.2],[9.5,5.2],[13,5.2]].forEach(([tx,tz],i)=>{
+   cy(.45,.05,'#f6f8ff',X+tx,.74,Z+tz);cy(.05,.72,'#9aa7da',X+tx,.37,Z+tz);cy(.025,2.1,'#dddddd',X+tx,1.05,Z+tz);
+   const u=new T.Mesh(CO,lam(UC[i]));u.scale.set(1.15,.5,1.15);u.position.set(X+tx,2.15,Z+tz);u.castShadow=true;sc.add(u);
+   for(const dx of[-.75,.75])chair(X+tx+dx,Z+tz,dx<0?PI/2:-PI/2,'#c9a66b');
+   cy(.06,.12,'#ffffff',X+tx+.12,.82,Z+tz);});
+  // đài phun nước + ghế đá
+  cy(1.5,.35,'#cfd3da',X+21,.18,Z+3.7);cy(1.35,.05,lam('#5de4ff',{transparent:true,opacity:.8}),X+21,.37,Z+3.7);cy(.35,.9,'#e6e9ef',X+21,.6,Z+3.7);cy(.6,.12,'#cfd3da',X+21,1.05,Z+3.7);sp(.22,lam('#9ff0ff',{transparent:true,opacity:.85}),X+21,1.25,Z+3.7);
+  for(const zz of[1.5,5.9])bx(2.6,.42,.5,'#b8bfcc',X+21,.21,Z+zz);
+  // giàn hoa (pergola) + sofa
+  for(const dx of[-2,2])for(const dz of[1.2,5.8])bx(.15,2.4,.15,'#7a5435',X+30.6+dx,1.2,Z+dz);
+  for(let i=0;i<9;i++)bx(4.3,.08,.1,'#8a6440',X+30.6,2.42,Z+1.2+i*.57);
+  for(let i=0;i<14;i++)sp(.18,i%3?'#3fd17f':'#ff6b8a',X+28.7+Math.random()*3.8,2.55,Z+1.2+Math.random()*4.6);
+  sofa(X+30.6,Z+2,3.2,0,'#e8dcc4');bx(1.2,.35,.7,'#7a5435',X+30.6,.2,Z+3.4);sofa(X+30.6,Z+4.7,3.2,PI,'#e8dcc4');
+  // cây, bồn hoa, đèn dây
+  [[.6,.5],[16,.5],[25,.5],[34.8,.5],[.6,7],[34.8,7],[17.7,7],[26.5,6.6]].forEach(([x,z],i)=>tree(X+x,Z+z,i%2?1:1.2));
+  flowers(X+8,Z+7.1,5,.5);flowers(X+14,Z+7.1,4,.5);flowers(X+22.5,Z+7.1,4,.5);flowers(X+17.4,Z+3.7,.8,1.8);
+  const bulb=bas('#fff2a8');
+  for(const zz of[1.2,6.4]){for(let i=0;i<=8;i++)cy(.04,2.6,'#2a2a2a',X+4+i*3.2,1.3,Z+zz);
+   for(let i=0;i<8;i++)for(let k=1;k<8;k++){const t=k/8;const m=sp(.06,bulb,X+4+i*3.2+t*3.2,2.55-Math.sin(t*PI)*.35,Z+zz);m.castShadow=false}}
+  return}
  if(r.am==='nghi'){for(let i=0;i<3;i++){bx(1.7,.32,1.2,'#c9d4ff',r.x+1.2+i*2.1,.18,r.y+1.1);bx(1.5,.14,.4,'#ffffff',r.x+1.2+i*2.1,.4,r.y+.65)}plant(r.x+r.w-.5,r.y+r.d-.5);return}
 }
 
@@ -397,12 +438,12 @@ function furnish(r){
 const floors=[],roomTag={};
 for(const r of ROOMS){
  const cx=r.x+r.w/2,cz=r.y+r.d/2;
- const fc='#'+new T.Color(r.c).lerp(new T.Color('#0d1850'),.62).getHexString();
+ const fc=r.open?'#3f8f4e':'#'+new T.Color(r.c).lerp(new T.Color('#0d1850'),.62).getHexString();
  const fl=bx(r.w-.06,.06,r.d-.06,fc,cx,.03,cz);fl.castShadow=false;fl.userData.room=r.k;floors.push(fl);
- bx(r.w,1.4,.1,lam(r.c,{transparent:true,opacity:.6}),cx,.7,r.y+.05);
+ if(!r.open){bx(r.w,1.4,.1,lam(r.c,{transparent:true,opacity:.6}),cx,.7,r.y+.05);
  const gl=lam('#a8dcff',{transparent:true,opacity:.16,depthWrite:false}),trim=lam(r.c),seg=(r.w-1.6)/2;
  for(const sx of[r.x+.04,r.x+r.w-.04]){bx(.06,1.05,r.d,gl,sx,.53,cz).castShadow=false;bx(.08,.05,r.d,trim,sx,1.07,cz)}
- for(const sx of[r.x+seg/2,r.x+r.w-seg/2]){bx(seg,1.05,.06,gl,sx,.53,r.y+r.d-.03).castShadow=false;bx(seg,.05,.08,trim,sx,1.07,r.y+r.d-.03)}
+ for(const sx of[r.x+seg/2,r.x+r.w-seg/2]){bx(seg,1.05,.06,gl,sx,.53,r.y+r.d-.03).castShadow=false;bx(seg,.05,.08,trim,sx,1.07,r.y+r.d-.03)}}
  furnish(r);
  const tg=mkSprite(canvasTag([{t:r.n,s:34}],{border:r.c}),.011);tg.position.set(cx,2.05,r.y+.2);tg.renderOrder=3;sc.add(tg);roomTag[r.k]={s:tg,key:''};
 }
@@ -444,7 +485,7 @@ function updName(w){const s=w.s,st=STATUS[s.status]||STATUS.ranh,q=qWait(s.id);
  const l2=q?'Có câu hỏi chờ trả lời':st[0]+(s.doing?': '+cut(s.doing,24):'');
  setSprite(w.name,canvasTag([{t:s.name,s:30},{t:l2,s:22,w:600,c:q?'#ffc24d':st[2]}],{dot:st[2],border:selPerson===s.id?'#ffffff':q?'#ffc24d':s.kind==='ai'?'#5de4ff':'rgba(255,255,255,.35)'}))}
 function roomAt(x,z){return ROOMS.find(r=>x>r.x&&x<r.x+r.w&&z>r.y&&z<r.y+r.d)}
-function exitPts(r,x,z){const dx=r.x+r.w/2,fz=r.y+r.d;return[[x,Math.min(z+.62,fz-.35)],[dx,Math.min(z+.62,fz-.35)],[dx,fz-.3],[dx,fz+.3]]}
+function exitPts(r,x,z){if(r.open){const dx=x;return[[x,Math.max(z-.62,r.y+.3)],[dx,r.y+.3],[dx,r.y-.3]]}const dx=r.x+r.w/2,fz=r.y+r.d;return[[x,Math.min(z+.62,fz-.35)],[dx,Math.min(z+.62,fz-.35)],[dx,fz-.3],[dx,fz+.3]]}
 function route(px,pz,tx,tz){
  const A=roomAt(px,pz),B=roomAt(tx,tz);
  if(A&&A===B){const fz=A.y+A.d-.35;return[[px,Math.min(pz+.62,fz)],[tx,Math.min(tz+.62,fz)],[tx,tz]]}
@@ -495,7 +536,7 @@ O3.bubble=(id,text)=>{const w=P_[id];if(!w||!text)return;
 };
 
 // đi dạo cho sinh động
-const AM=['pt','an','an','gt','gt','gt','nghi'];
+const AM=['pt','an','gt','gt','nghi','vuon','vuon','vuon','vuon'];
 function wander(w){
  const h=w.home,s=w.s;
  if(!h||w.mode==='walk'||s.status!=='ranh'||(s.level??6)<=2||h.r.am||h.r.meet||selPerson===s.id)return;
