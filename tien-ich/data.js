@@ -17,10 +17,13 @@ window.TI_LOAI = {
   'vlxd': { vi: 'Vật liệu xây dựng', ic: '🧱', mau: '#f5ede6', chu: '#7c3a12' },
   'khach-san': { vi: 'Khách sạn, homestay', ic: '🏨', mau: '#eef2ff', chu: '#3730a3' },
   'mua-sam': { vi: 'Mua sắm', ic: '🛍️', mau: '#fff1f2', chu: '#be123c' },
+  'truong-hoc': { vi: 'Trường mầm non, giáo dục', ic: '🎒', mau: '#fff7e0', chu: '#9a6a00' },
   'xay-dung': { vi: 'Thiết kế – xây dựng', ic: '📐', mau: '#eef6f0', chu: '#1f4a32' }
 };
 window.TI = {
   'ecopark': [
+    {"id":"ep-ngu-hanh-duong-sinh-vien","n":"Ngũ Hành Dưỡng Sinh Viện","c":"lam-dep","a":"176 Marina, Thủy Nguyên, Ecopark","ll":[20.94869,105.93519],"m":"Gội đầu dưỡng sinh, massage, bấm huyệt giảm cân, nail, mi, phun xăm, chăm sóc da","t":"0961 579 983","x":"ĐT 2: 0977 374 970 · cùng toà với Giặt sấy Thiên Phương","img":["/tien-ich/anh/ep-thien-phuong-0.jpg"],"u":"12/12/2026"},
+    {"id":"ep-em-be-olivia","n":"Em Bé Olivia Ecopark","c":"truong-hoc","a":"181 Marina, Thủy Nguyên, Ecopark","ll":[20.94869,105.93482],"m":"Trường mầm non","x":"Có sân cỏ nhân tạo và cầu trượt trước cửa","img":["/tien-ich/anh/ep-olivia-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-tung-minh-wine","n":"Rượu vang Tùng Minh – Wine & Spirits","c":"mua-sam","a":"18 Thủy Nguyên 01, Marina – Thủy Nguyên, Ecopark","ll":[20.948437,105.935874],"m":"Rượu vang, rượu mạnh","t":"0962 319 555","x":"ĐT 2: 086 607 2468","img":["/tien-ich/anh/ep-tung-minh-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-chaebol-kids","n":"Chaebol Kids","c":"mua-sam","a":"11 Thủy Nguyên 01, Marina – Thủy Nguyên, Ecopark","ll":[20.94833,105.935166],"m":"Quần áo trẻ em","t":"0977 56 3333","x":"ĐT 2: 09 1997 8888 · đóng cửa 21:30","img":["/tien-ich/anh/ep-chaebol-kids-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-5s-claundry-tiem-giat-la-5s","n":"5S claundry ( Tiệm Giặt Là 5S)","c":"giat","a":"Ecopark","ll":[20.94869,105.92967],"m":"Cửa hàng giặt là"},
@@ -28,7 +31,7 @@ window.TI = {
     {"id":"ep-giat-la-an-tam","n":"Giặt Là An Tâm","c":"giat","a":"Căn SP01S27 tòa sp sky oasis ecopark","ll":[20.96531,105.92344],"m":"Cửa hàng giặt là","h":[[0,24]],"t":"0398 598 968"},
     {"id":"ep-giat-la-dr-clean-ecopark","n":"Giặt là Dr Clean Ecopark","c":"giat","a":"Landmark 2, Swanlake, Ecopark","ll":[20.95513,105.93086],"m":"Tiệm giặt khô","t":"0373 017 777"},
     {"id":"ep-giat-la-sach-cong-ecopark","n":"Giặt Là Sạch Cộng Ecopark","c":"giat","a":"Tòa S3, Sky Oasis, S3-02-S16, Ecopark","ll":[20.96387,105.92257],"m":"Hiệu giặt là","t":"0968 219 695"},
-    {"id":"ep-giat-la-sach-cong-thien-phuong","n":"Giặt là sạch cộng Thiên Phương","c":"giat","a":"Ecopark","ll":[20.94869,105.93519],"m":"Cửa hàng giặt là","h":[[0,24]],"t":"0912 810 263"},
+    {"id":"ep-giat-la-sach-cong-thien-phuong","n":"Giặt sấy Thiên Phương","c":"giat","a":"176 Marina, Thủy Nguyên, Ecopark","ll":[20.94869,105.93519],"m":"Giặt khô đồ cao cấp, là hơi, giặt gấu bông, giặt đệm, chăn, rèm","h":[[7,21]],"t":"0965 816 525","img":["/tien-ich/anh/ep-thien-phuong-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-giat-la-thien-nga-ecopark","n":"Giặt Là Thiên Nga Ecopark","c":"giat","a":"Sol Forest, Ecopark, SO1 01 S20","ll":[20.96115,105.91974],"m":"Hiệu giặt là","t":"0947 651 333"},
     {"id":"ep-giat-say-tu-dong-fast-and-clean-ecopark","n":"Giặt Sấy Tự Động Fast And Clean Ecopark","c":"giat","a":"Căn L1.01S23 toà L1 Landmark, Khu đô thị Ecopark, Xã Phụng Công","ll":[20.95408,105.93192],"m":"Dịch vụ giặt ủi","h":[[0,24]],"t":"0976 959 172"},
     {"id":"ep-green-tech-laundry","n":"Green Tech Laundry","c":"giat","a":"Chung cư Ecopark - Tháp B1, Rừng Cọ","ll":[20.97397,105.92561],"m":"Dịch vụ giặt ủi","t":"0979 742 530"},
@@ -59,7 +62,7 @@ window.TI = {
     {"id":"ep-cua-hang-winmart-2","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"tầng 2A Khu thấp, Park River Ecopark, PRV - 209","ll":[20.96808,105.92295],"m":"Siêu thị","t":"0247 106 6866"},
     {"id":"ep-cua-hang-winmart-3","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"Tầng 1, Khối D Khu Lake View, Ecopark","ll":[20.94789,105.93413],"m":"Siêu thị","t":"0247 106 6866"},
     {"id":"ep-cua-hang-winmart-4","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"Ecopark","ll":[20.94965,105.93379],"m":"","t":"0247 106 6866"},
-    {"id":"ep-cua-hang-winmart-5","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"Ecopark","ll":[20.94869,105.93516],"m":"","t":"0247 106 6866"},
+    {"id":"ep-cua-hang-winmart-5","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"175 Marina, khu biệt thự Thủy Nguyên, Ecopark","ll":[20.94869,105.93516],"m":"Siêu thị tiện lợi","t":"0247 106 6866","img":["/tien-ich/anh/ep-winmart-175-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-cua-hang-winmart-6","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"Căn RA1, Tầng 01 Tòa A1, Rừng Cọ, Ecopark","ll":[20.9742,105.924],"m":"Siêu thị","t":"0247 106 6866"},
     {"id":"ep-cua-hang-winmart-7","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"Haven Park Residences, Căn H201S26 và H202S26 Tòa H2, Ecopark","ll":[20.95913,105.92046],"m":"Siêu thị","t":"0247 106 6866"},
     {"id":"ep-cua-hang-winmart-8","n":"Cửa hàng WinMart+","c":"sieu-thi","a":"Tòa SO02 Sol Forest, SO201S29 - SO202S29, Ecopark","ll":[20.96125,105.91979],"m":"Siêu thị","t":"0247 106 6866"},
@@ -172,7 +175,7 @@ window.TI = {
     {"id":"ep-nha-thuoc-pharmacity-park-river","n":"Nhà thuốc Pharmacity Park River","c":"y-te","a":"PRV-250A Park River, Ecopark","ll":[20.96822,105.92236],"m":"Hiệu thuốc","t":"0180 068 21"},
     {"id":"ep-nha-thuoc-pharmacity-sky-oasis","n":"Nhà thuốc Pharmacity Sky Oasis","c":"y-te","a":"SH24, Sky Oasis S1, Ecopark","ll":[20.96347,105.92267],"m":"Hiệu thuốc","t":"0180 068 21"},
     {"id":"ep-nha-thuoc-pharmacity-sol-forest","n":"Nhà thuốc Pharmacity Sol Forest","c":"y-te","a":"Nhà phố Sol Forest PT3B, Ecopark","ll":[20.96097,105.92079],"m":"Hiệu thuốc","t":"0180 068 21"},
-    {"id":"ep-nha-thuoc-pharmacity-thuy-nguyen","n":"Nhà thuốc Pharmacity Thủy Nguyên","c":"y-te","a":"Khu biệt thự Thủy Nguyên, Ecopark","ll":[20.94832,105.93494],"m":"Hiệu thuốc","t":"0180 068 21"},
+    {"id":"ep-nha-thuoc-pharmacity-thuy-nguyen","n":"Nhà thuốc Pharmacity Thủy Nguyên","c":"y-te","a":"MRA-177 Marina, khu biệt thự Thủy Nguyên, Ecopark","ll":[20.94832,105.93494],"m":"Hiệu thuốc","t":"0180 068 21","img":["/tien-ich/anh/ep-pharmacity-thuy-nguyen-0.jpg"],"u":"12/12/2026"},
     {"id":"ep-nha-thuoc-tran-ngoc","n":"Nhà Thuốc Trần Ngọc","c":"y-te","a":"Landmark Onsen Ecopark","ll":[20.95403,105.93183],"m":"Nhà thuốc"},
     {"id":"ep-nha-thuoc-viet-bao-5","n":"Nhà thuốc Việt Bảo 5","c":"y-te","a":"002 Thủy Nguyên 01, Ecopark","ll":[20.94833,105.93469],"m":"Hiệu thuốc","t":"0967 839 005"},
     {"id":"ep-phong-chan-tri-y-hoc-co-truyen-ngan-ha-c","n":"Phòng chẩn trị y học cổ truyền Ngân Hà cơ sở 2","c":"y-te","a":"Landmark, Ecopark","ll":[20.95477,105.9314],"m":"Phòng khám đông y"},

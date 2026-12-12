@@ -15,5 +15,6 @@ window.TI_LOAI = {
   'vlxd': { vi: 'Vật liệu xây dựng', ic: '🧱' },
   'khach-san': { vi: 'Khách sạn, homestay', ic: '🏨' },
   'mua-sam': { vi: 'Mua sắm', ic: '🛍️' },
+  'truong-hoc': { vi: 'Trường mầm non, giáo dục', ic: '🎒' },
   'xay-dung': { vi: 'Thiết kế – xây dựng', ic: '📐' }
 };
