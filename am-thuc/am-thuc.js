@@ -17,8 +17,9 @@
       khong:'No matching places. Try removing a filter.', goiy:'What to eat today?', doi:'Another pick', xem:'View place', hoi:'Let Hiếu pick a place for you!',
       gia:'Price', mon:'Known for', uoc:'estimated hours', bamdi:'Tap the map for directions' }
   };
-  let lang = (() => { try { return localStorage.getItem('at_lang') || 'vi'; } catch (e) { return 'vi'; } })();
-  const T = k => TX[lang][k];
+  let lang = window.NN ? NN.lang : 'vi';
+  const T = (k, v) => window.NN ? NN.T(k, v) : (TX[lang] || TX.vi)[k];
+  const tenL = k => window.NN ? NN.tenLoai(k, L[k]) : L[k][lang] || L[k].vi;
   // Phân loại theo món: một quán có thể thuộc nhiều nhóm (VD: vừa Lẩu vừa Nướng)
   const RE_L = {}; Object.keys(AT_LOAI).forEach(k => { if (AT_LOAI[k].re) RE_L[k] = new RegExp(AT_LOAI[k].re, 'i'); });
   const TAG_C = new Map();
@@ -38,8 +39,7 @@
   const moLuc = (x, t) => !(x.nghi && x.nghi.includes(new Date().getDay())) && gio(x).some(([a, b]) => t >= a && t < b);
   const giao = (x, [a, b]) => gio(x).some(([p, q]) => p < b && q > a);
   const fmt = h => { const g = Math.floor(h), m = Math.round((h - g) * 60); return (g === 24 ? '24' : String(g).padStart(2,'0')) + ':' + String(m).padStart(2,'0'); };
-  const THU = ['CN','T2','T3','T4','T5','T6','T7'];
-  const gioTxt = x => x.h ? x.h.map(([a,b]) => (a === 0 && b === 24) ? '24/7' : fmt(a) + '–' + fmt(b)).join(', ') + (x.nghi ? ' (nghỉ ' + x.nghi.map(d => THU[d]).join(', ') + ')' : '') : '';
+    const gioTxt = x => x.h ? x.h.map(([a,b]) => (a === 0 && b === 24) ? '24/7' : fmt(a) + '–' + fmt(b)).join(', ') + (x.nghi ? ' (' + T('nghi') + ' ' + x.nghi.map(d => NN.thu(d)).join(', ') + ')' : '') : '';
   const mapQ = x => encodeURIComponent(x.n + ', ' + x.a + ', ' + K.gm);
   const linkMap = x => 'https://www.google.com/maps/search/?api=1&query=' + mapQ(x);
   const llQ = x => x.ll ? x.ll[0] + ',' + x.ll[1] : mapQ(x);
@@ -65,6 +65,7 @@
     { g:['nhat','mon nhat','japanese','sushi','sashimi','ramen','do nhat'], kd:['nhật','sushi','ramen','nagomi','moshi','donburi'] },
     { g:['han','han quoc','mon han','korean','kimchi','tokbokki','tteokbokki'], kd:['hàn','gogi','dakgalbi','hee mang','k-town'] },
     { g:['thai','thai lan','mon thai','tomyum','tom yum'], kd:['thái','koh yam'] },
+    { g:['trung hoa','chinese','mon trung','dimsum','dim sum'], kd:['trung hoa','shang hai','tứ xuyên','hồng kông','haidilao','manwah','đài loan','dimsum','mala','vịt quay','triều châu'] },
     { g:['au','mon au','tay','western','pizza','steak','bit tet','my y','pasta','burger','y'], kd:['pizza','bít tết','mì ý','âu','steak','burger','al fresco','olli','rotondo','món ý'] },
     { g:['hue','mon hue','bun bo hue'], kd:['huế'] },
     { g:['ga','chicken','ga ta','ga tuoi'], kd:['gà'] },
@@ -89,10 +90,10 @@
     { id:'au', co:'🇺🇸', vi:'Món Âu – Mỹ', goc:'Western', en:'Western', kd:['bít tết','steak','burger','al fresco','texas','âu','sườn nướng','bistro','island','món anh','broadway'] }
   ];
   const AM_KQ = {}; AM.forEach(a => AM_KQ[a.id] = { nhom:[{ kd:a.kd }], tu:[], khac:[], cum:null, buoi:null, gia:null });
-  const Y_BUOI = [ ['sang',['sang','an sang','buoi sang','breakfast','morning']], ['trua',['trua','an trua','lunch','noon']], ['chieu',['chieu','xe chieu','afternoon']], ['toi',['toi','an toi','toi nay','dinner','evening']], ['dem',['dem','khuya','an dem','dem khuya','late night','night']], ['now',['dang mo','mo cua','bay gio','luc nay','open now','ngay bay gio']] ];
+  const Y_BUOI = [ ['sang',['sang','an sang','buoi sang','breakfast','morning']], ['trua',['trua','an trua','lunch','noon']], ['chieu',['chieu','xe chieu','afternoon']], ['toi',['toi','an toi','toi nay','dinner','evening','tonight']], ['dem',['dem','khuya','an dem','dem khuya','late night','night']], ['now',['dang mo','mo cua','bay gio','luc nay','open now','ngay bay gio']] ];
   const Y_GIA = { re:['re','binh dan','gia re','sinh vien','cheap','tiet kiem','re re'], sang:['sang','cao cap','sang trong','tiep khach','hen ho','ky niem','fine dining','luxury','vip'] };
-  const Y_KHAC = { tre:['tre em','tre con','gia dinh','family','kids','be'], ngoai:['ngoai troi','san vuon','view','view ho','view dep','song','lake'], oto:['o to','oto','do xe','dau xe','parking'], ve:['mang ve','take away','giao hang','ship','delivery'] };
-  const BO_TU = ['quan','an','gi','o','tai','nao','mon','cung','di cung','voi','dan','dua','rui','muon an','ngon','muon','tim','dia diem','gan','khu','cai','mot','va','voi','co','khong','di','minh','em','anh','toi','hom nay','nay','the','nhe','a','de','nhung','cac','duoc','place','food','restaurant','where','eat','good','best','near'];
+  const Y_KHAC = { tre:['tre em','tre con','gia dinh','family','kids','be'], ngoai:['ngoai troi','outdoor','outside','terrace','san vuon','view','view ho','view dep','song','lake'], oto:['o to','oto','do xe','dau xe','parking'], ve:['mang ve','take away','giao hang','ship','delivery'] };
+  const BO_TU = ['quan','an','gi','o','tai','nao','mon','cung','di cung','voi','dan','dua','rui','muon an','ngon','muon','tim','dia diem','gan','khu','cai','mot','va','voi','co','khong','di','minh','em','anh','toi','hom nay','nay','the','nhe','a','de','nhung','cac','duoc','place','food','restaurant','where','eat','good','best','near','with','for','the','and','in','at','some','tonight','today'];
 
   // độ giống nhau giữa hai từ (chịu gõ sai 1–2 ký tự)
   function gan(a, b) {
@@ -106,8 +107,11 @@
 
   // Hiểu câu tìm: trả về { loai, buoi, gia, khac[], cum (cụm từ cần có), tu (từ lẻ), hieu (để hiện cho khách) }
   function hieuCau(raw) {
+    raw = NN.dichTu(raw);
+    const nhomL = [];
+    if (lang !== 'vi') Object.keys(L).forEach(k => { const t = String(tenL(k) || '').toLowerCase(); if (t.length > 1 && /[^\x00-\x7f]/.test(t) && String(raw).toLowerCase().includes(t)) { nhomL.push({ g:[tenL(k)], c:k, co:1, k:[] }); raw = String(raw).toLowerCase().split(t).join(' '); } });
     let cau = ' ' + bo(raw).replace(/[^a-z0-9.\- ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-    const kq = { nhom: [], buoi: null, gia: null, khac: [], tu: [], hieu: [], cum: null };
+    const kq = { nhom: nhomL, buoi: null, gia: null, khac: [], tu: [], hieu: [], cum: null };
     const an = cum => { cau = cau.replace(' ' + cum + ' ', ' '); };
     // cụm địa điểm (tên cụm trên bản đồ)
     const rawC = String(raw).toLowerCase();
@@ -138,11 +142,11 @@
       const nh = DONG_NGHIA.find(n => n.g.some(g => !g.includes(' ') && gan(w, g)));
       if (nh) { if (!kq.nhom.includes(nh)) kq.nhom.push(nh); } else kq.tu.push(w);
     });
-    if (kq.nhom.length) kq.hieu.push(kq.nhom.map(n => n.g[0]).join(' + '));
+    if (kq.nhom.length) kq.hieu.push(kq.nhom.map(n => lang !== 'vi' && n.c && L[n.c] ? tenL(n.c) : n.g[0]).join(' + '));
     if (kq.buoi) kq.hieu.push(kq.buoi === 'now' ? T('dangmo') : T(kq.buoi));
-    if (kq.gia) kq.hieu.push(kq.gia === 're' ? (lang === 'vi' ? 'giá rẻ' : 'cheap') : (lang === 'vi' ? 'sang trọng' : 'upscale'));
+    if (kq.gia) kq.hieu.push(kq.gia === 're' ? T('re') : T('sangtrong'));
     if (kq.cum) kq.hieu.push('📍 ' + kq.cum.ten);
-    kq.khac.forEach(k => kq.hieu.push({ tre:'trẻ em', ngoai:'ngoài trời', oto:'đỗ ô tô', ve:'mang về' }[k]));
+    kq.khac.forEach(k => kq.hieu.push(T('k_' + k)));
     if (kq.tu.length) kq.hieu.push('“' + kq.tu.join(' ') + '”');
     return kq;
   }
@@ -194,14 +198,14 @@
   const SAO = {}, CUA_TOI = {}; let FB = null, USER = null;
   const diemSao = x => { const r = SAO[x.id]; return r && r.n ? (r.s + 3.5 * 2) / (r.n + 2) + r.n / 1000 : 0; };
   const tb = x => { const r = SAO[x.id]; return r && r.n ? (r.s / r.n).toFixed(1).replace('.', ',') : ''; };
-  const saoNho = x => SAO[x.id] && SAO[x.id].n ? '<div class="sao-n">⭐ <b>' + tb(x) + '</b> <small>(' + SAO[x.id].n + ' ' + (lang === 'vi' ? 'đánh giá' : 'ratings') + ')</small></div>' : '';
+  const saoNho = x => SAO[x.id] && SAO[x.id].n ? '<div class="sao-n">⭐ <b>' + tb(x) + '</b> <small>(' + SAO[x.id].n + ' ' + T('danhgia') + ')</small></div>' : '';
   function khoiCham(x) {
     const r = SAO[x.id], d = CUA_TOI[x.id];
-    return '<h3>⭐ ' + (lang === 'vi' ? 'Đánh giá của khách' : 'Guest ratings') + '</h3>' +
-      '<p class="cham-tb">' + (r && r.n ? '<b>' + tb(x) + '/5</b> · ' + r.n + ' ' + (lang === 'vi' ? 'lượt chấm' : 'ratings') : (lang === 'vi' ? 'Chưa có ai chấm — bạn là người đầu tiên!' : 'No ratings yet')) + '</p>' +
+    return '<h3>⭐ ' + T('dgkhach') + '</h3>' +
+      '<p class="cham-tb">' + (r && r.n ? '<b>' + tb(x) + '/5</b> · ' + r.n + ' ' + T('luotcham') : T('chuacham')) + '</p>' +
       '<div class="cham-nut">' + [5, 4, 3, 2, 1].map(i => '<button type="button" data-sao="' + i + '" class="' + (d && i <= d ? 'on' : '') + '" aria-label="' + i + ' sao">★</button>').join('') + '</div>' +
-      '<small class="cham-g">' + (d ? (lang === 'vi' ? 'Bạn đã chấm ' + d + ' sao · bấm lại để đổi' : 'You rated ' + d + ' · tap to change')
-        : USER ? (lang === 'vi' ? 'Bấm số sao để chấm' : 'Tap to rate') : (lang === 'vi' ? 'Đăng nhập tài khoản ngohieu.com để chấm sao' : 'Log in to rate')) + '</small>';
+      '<small class="cham-g">' + (d ? T('dacham', { d })
+        : USER ? T('bamcham') : T('dncham')) + '</small>';
   }
   async function moFB() {
     if (FB) return FB;
@@ -234,41 +238,41 @@
   }
   async function cham(id, sao, box) {
     if (!USER) { moDn(() => cham(id, sao, box)); return; }
-    box.querySelector('.cham-g').textContent = lang === 'vi' ? 'Đang gửi…' : 'Sending…';
+    box.querySelector('.cham-g').textContent = T('danggui');
     try { const { F, db } = await moFB();
       await F.setDoc(F.doc(db, 'danh_gia', id + '__' + USER.uid), { q: id, khu: KHU, sao, uid: USER.uid, t: F.serverTimestamp() });
       PHIEU = PHIEU.filter(v => !(v.q === id && v.uid === USER.uid)); PHIEU.push({ q: id, khu: KHU, sao, uid: USER.uid }); tinhSao(); CUA_TOI[id] = sao;
-    } catch (e) { alert((lang === 'vi' ? 'Chưa gửi được đánh giá: ' : 'Could not save: ') + (e.code || e.message)); }
+    } catch (e) { alert(T('loigui') + (e.code || e.message)); }
     const x = DS.find(y => y.id === id); box.innerHTML = khoiCham(x); ve();
   }
   // Hộp đăng nhập / đăng ký (SĐT + mật khẩu, tài khoản dùng chung toàn ngohieu.com)
   let SAU_DN = null;
   const toE164 = raw => { let d = String(raw || '').replace(/\D/g, ''); if (d.startsWith('84')) d = d.slice(2); if (d.startsWith('0')) d = d.slice(1); return /^\d{9}$/.test(d) ? '+84' + d : null; };
   const mailOf = e => e.slice(1) + '@u.ngohieu.com';
-  const LOI = c => ({ 'auth/email-already-in-use': 'Số này đã đăng ký rồi, anh/chị chọn Đăng nhập nhé.', 'auth/invalid-credential': 'Số điện thoại hoặc mật khẩu chưa đúng.', 'auth/wrong-password': 'Mật khẩu chưa đúng.', 'auth/user-not-found': 'Số này chưa đăng ký.', 'auth/too-many-requests': 'Thao tác quá nhiều lần, thử lại sau ít phút.', 'auth/weak-password': 'Mật khẩu cần ít nhất 6 ký tự.', 'auth/network-request-failed': 'Mạng chập chờn, thử lại nhé.' }[c] || 'Có lỗi, thử lại (' + String(c || '').replace('auth/', '') + ').');
+  const LOI = c => lang !== 'vi' ? ({ 'auth/email-already-in-use': T('e_dadk'), 'auth/invalid-credential': T('e_sai'), 'auth/wrong-password': T('e_sai'), 'auth/weak-password': T('e_mk') }[c] || T('e_chung', { c: String(c || '').replace('auth/', '') })) : ({ 'auth/email-already-in-use': 'Số này đã đăng ký rồi, anh/chị chọn Đăng nhập nhé.', 'auth/invalid-credential': 'Số điện thoại hoặc mật khẩu chưa đúng.', 'auth/wrong-password': 'Mật khẩu chưa đúng.', 'auth/user-not-found': 'Số này chưa đăng ký.', 'auth/too-many-requests': 'Thao tác quá nhiều lần, thử lại sau ít phút.', 'auth/weak-password': 'Mật khẩu cần ít nhất 6 ký tự.', 'auth/network-request-failed': 'Mạng chập chờn, thử lại nhé.' }[c] || 'Có lỗi, thử lại (' + String(c || '').replace('auth/', '') + ').');
   function moDn(sau) {
     SAU_DN = sau || null;
     let d = $('#dDn');
     if (!d) {
       d = document.createElement('dialog'); d.id = 'dDn'; d.className = 'dn';
-      d.innerHTML = '<button class="x" type="button" data-dongdn aria-label="Đóng">×</button><h2>Đăng nhập để chấm sao</h2><p class="dn-g">Dùng chung tài khoản ngohieu.com (số điện thoại + mật khẩu). Chưa có thì đăng ký ngay, 30 giây.</p>' +
-        '<div class="dn-tab"><button type="button" data-dntab="dn" class="on">Đăng nhập</button><button type="button" data-dntab="dk">Đăng ký</button></div>' +
-        '<form id="fDn"><label class="dk-only">Họ tên</label><input class="dk-only" id="dnTen" maxlength="60" placeholder="Nguyễn Văn A">' +
-        '<label>Số điện thoại</label><input id="dnSdt" type="tel" inputmode="tel" placeholder="09xx xxx xxx" required>' +
-        '<label>Mật khẩu</label><input id="dnMk" type="password" minlength="6" placeholder="Ít nhất 6 ký tự" required>' +
-        '<label class="dk-only chk"><input type="checkbox" id="dnDy"> Đồng ý <a href="/chinh-sach-bao-mat/" target="_blank">chính sách bảo mật</a></label>' +
-        '<p class="dn-loi" id="dnLoi"></p><button class="dn-gui" type="submit" id="dnGui">Đăng nhập</button></form>';
+      d.innerHTML = '<button class="x" type="button" data-dongdn aria-label="×">×</button><h2>' + T('dn_tieude') + '</h2><p class="dn-g">' + T('dn_mota') + '</p>' +
+        '<div class="dn-tab"><button type="button" data-dntab="dn" class="on">' + T('dangnhap') + '</button><button type="button" data-dntab="dk">' + T('dangky') + '</button></div>' +
+        '<form id="fDn"><label class="dk-only">' + T('hoten') + '</label><input class="dk-only" id="dnTen" maxlength="60" placeholder="Nguyễn Văn A">' +
+        '<label>' + T('sdt') + '</label><input id="dnSdt" type="tel" inputmode="tel" placeholder="09xx xxx xxx" required>' +
+        '<label>' + T('matkhau') + '</label><input id="dnMk" type="password" minlength="6" placeholder="' + T('it6') + '" required>' +
+        '<label class="dk-only chk"><input type="checkbox" id="dnDy"> ' + T('dongy') + '</label>' +
+        '<p class="dn-loi" id="dnLoi"></p><button class="dn-gui" type="submit" id="dnGui">' + T('dangnhap') + '</button></form>';
       document.body.appendChild(d);
       d.addEventListener('click', e => {
         if (e.target.closest('[data-dongdn]')) { d.close(); return; }
-        const t = e.target.closest('[data-dntab]'); if (t) { d.dataset.che = t.dataset.dntab; d.querySelectorAll('[data-dntab]').forEach(b => b.classList.toggle('on', b === t)); $('#dnGui').textContent = t.dataset.dntab === 'dk' ? 'Đăng ký & chấm sao' : 'Đăng nhập'; $('#dnLoi').textContent = ''; }
+        const t = e.target.closest('[data-dntab]'); if (t) { d.dataset.che = t.dataset.dntab; d.querySelectorAll('[data-dntab]').forEach(b => b.classList.toggle('on', b === t)); $('#dnGui').textContent = t.dataset.dntab === 'dk' ? T('dkcham') : T('dangnhap'); $('#dnLoi').textContent = ''; }
       });
       d.dataset.che = 'dn';
       $('#fDn').addEventListener('submit', async ev => {
         ev.preventDefault(); const e164 = toE164($('#dnSdt').value), mk = $('#dnMk').value, dk = d.dataset.che === 'dk', loi = $('#dnLoi'), bt = $('#dnGui');
-        if (!e164) { loi.textContent = 'Số điện thoại gồm 10 số, ví dụ 0912 345 678.'; return; }
-        if (mk.length < 6) { loi.textContent = 'Mật khẩu cần ít nhất 6 ký tự.'; return; }
-        if (dk && !$('#dnDy').checked) { loi.textContent = 'Anh/chị tích đồng ý chính sách bảo mật nhé.'; return; }
+        if (!e164) { loi.textContent = T('e_sdt'); return; }
+        if (mk.length < 6) { loi.textContent = T('e_mk'); return; }
+        if (dk && !$('#dnDy').checked) { loi.textContent = T('e_dy'); return; }
         bt.disabled = true; loi.textContent = '';
         try { const { A, F, auth, db } = await moFB();
           const c = dk ? await A.createUserWithEmailAndPassword(auth, mailOf(e164), mk) : await A.signInWithEmailAndPassword(auth, mailOf(e164), mk);
@@ -283,8 +287,8 @@
   }
   function veDn() {
     const nav = document.querySelector('.hd nav'); if (!nav) return;
-    let b = $('#btnDn'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'btnDn'; b.className = 'lang'; nav.insertBefore(b, $('#btnLang')); b.onclick = async () => { if (USER) { if (confirm(lang === 'vi' ? 'Đăng xuất tài khoản?' : 'Log out?')) { const { A, auth } = await moFB(); await A.signOut(auth); USER = null; danhDauCuaToi(); veDn(); } } else moDn(); }; }
-    b.textContent = USER ? '👤 ' + (USER.email ? '0' + USER.email.split('@')[0].slice(2) : 'Tài khoản') : (lang === 'vi' ? '👤 Đăng nhập' : '👤 Log in');
+    let b = $('#btnDn'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'btnDn'; b.className = 'lang'; nav.insertBefore(b, $('#btnLang').closest('.nn-wrap') || $('#btnLang')); b.onclick = async () => { if (USER) { if (confirm(T('dangxuat'))) { const { A, auth } = await moFB(); await A.signOut(auth); USER = null; danhDauCuaToi(); veDn(); } } else moDn(); }; }
+    b.textContent = USER ? '👤 ' + (USER.email ? '0' + USER.email.split('@')[0].slice(2) : T('taikhoan')) : '👤 ' + T('dangnhap');
   }
   let HIEU = [];
   function loc() {
@@ -317,7 +321,7 @@
   // Mới khai trương: quán có ngày khai trương (kt, YYYY-MM-DD) trong 90 ngày gần đây
   function moiKT(x) { if (!x.kt) return false; const d = (Date.now() - new Date(x.kt + 'T00:00:00+07:00')) / 864e5; return d >= -30 && d <= 90; }
   function trangThai(x) {
-    if (x.tamnghi) return '<span class="st dong">' + (lang === 'vi' ? 'Tạm nghỉ' : 'Temporarily closed') + '</span>';
+    if (x.tamnghi) return '<span class="st dong">' + T('tamnghi') + '</span>';
     if (!x.h) return '<span class="st nr">' + T('nr') + '</span>';
     return moLuc(x, nowH()) ? '<span class="st mo">● ' + T('mo') + '</span>' : '<span class="st dong">' + T('dong') + '</span>';
   }
@@ -327,13 +331,13 @@
     if (x.t) s += '<a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">📞 ' + T('goi') + '</a>';
     if (x.w && /facebook\.com/.test(x.w)) s += '<button type="button" data-fb="' + x.id + '">👍 ' + T('fb') + '</button>';
     else if (x.w) s += '<a href="' + esc(x.w) + '" target="_blank" rel="noopener nofollow">🌐 Web</a>';
-    s += '<button type="button" class="chiase" data-link="' + x.id + '">🔗 ' + (lang === 'vi' ? 'Gửi link quán' : 'Share link') + '</button>';
+    s += '<button type="button" class="chiase" data-link="' + x.id + '">🔗 ' + T('guilink') + '</button>';
     return s;
   }
   // Ảnh minh họa theo loại món (Unsplash), chọn cố định theo mã quán để các thẻ khác nhau
   function anh(x) {
     if (x.img && x.img.length) return '<img loading="lazy" alt="' + esc(x.n) + '" src="' + esc(x.img[0]) + '">';
-    const o = '<span class="noimg">' + L[x.c].ic + '<small>' + (lang === 'vi' ? 'Ảnh quán đang cập nhật' : 'Photo coming soon') + '</small></span>';
+    const o = '<span class="noimg">' + L[x.c].ic + '<small>' + T('anhcn') + '</small></span>';
     // Quán có fanpage: hiện ảnh bìa qua khung chính thức của Facebook (ảnh vẫn do Facebook lưu và hiển thị)
     if (x.w && /facebook\.com/.test(x.w)) return o + '<iframe class="fbbia" loading="lazy" tabindex="-1" title="' + esc(x.n) + '" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=&width=500&height=180&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false" width="500" height="180" scrolling="no"></iframe>';
     return o;
@@ -349,11 +353,11 @@
     const l = L[x.c];
     const gt = gioTxt(x);
     return '<article class="cd' + (st.sel === x.id ? ' sel' : '') + '" data-id="' + x.id + '">' +
-      '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span>' + trangThai(x) + '</div>' +
-      (kc(x) != null ? '<span class="kc-b">📍 ' + (lang === 'vi' ? 'Cách bạn ' : '') + kcTxt(kc(x)) + (lang === 'vi' ? '' : ' away') + '</span>' : '') +
-      (moiKT(x) ? '<span class="kt-b">🎉 ' + (lang === 'vi' ? 'Mới khai trương' : 'New') + '</span>' : '') +
-      (x.sh ? '<span class="ship-b">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '</span>' : '') +
-      '<div class="bd"><h3>' + esc(x.n) + '</h3>' + saoNho(x) + '<div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách ' : '') + kcTxt(kc(x)) + '</b>' : '') + '</div>' +
+      '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + tenL(x.c) + '</span>' + trangThai(x) + '</div>' +
+      (kc(x) != null ? '<span class="kc-b">📍 ' + T('cachban', { d: kcTxt(kc(x)) }) + '</span>' : '') +
+      (moiKT(x) ? '<span class="kt-b">🎉 ' + T('moikt') + '</span>' : '') +
+      (x.sh ? '<span class="ship-b">🛵 ' + T('coship') + '</span>' : '') +
+      '<div class="bd"><h3>' + esc(x.n) + '</h3>' + saoNho(x) + '<div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + T('cach', { d: kcTxt(kc(x)) }) + '</b>' : '') + '</div>' +
       (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
       '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.p ? '<span class="t">💰 ' + esc(x.p) + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(x.x) + '</span>' : '') + '</div>' +
       '<div class="bt">' + nut(x) + '</div></div></article>';
@@ -362,10 +366,10 @@
   function veChip() {
     const dem = {}; DS.forEach(x => tags(x).forEach(k => dem[k] = (dem[k] || 0) + 1));
     const soShip = DS.filter(x => x.sh).length;
-    const nut1 = k => !L[k] ? '' : '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + (dem[k] ? '' : ' rong') + '"' + (dem[k] ? '' : ' disabled title="' + (lang === 'vi' ? 'Đang cập nhật quán' : 'Coming soon') + '"') + '>' + L[k].ic + ' ' + L[k][lang] + '<em>' + (dem[k] || 0) + '</em></button>';
+    const nut1 = k => !L[k] ? '' : '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + (dem[k] ? '' : ' rong') + '"' + (dem[k] ? '' : ' disabled title="' + T('dangcn') + '"') + '>' + L[k].ic + ' ' + tenL(k) + '<em>' + (dem[k] || 0) + '</em></button>';
     let s = '';
     (window.AT_HANG_LOC || [{ vi: '', en: '', ds: Object.keys(L) }]).forEach((h, i) => {
-      s += '<div class="hang"><span class="hang-t">' + (lang === 'vi' ? h.vi : h.en) + '</span><div class="hang-c">' +
+      s += '<div class="hang"><span class="hang-t">' + NN.tenHang(h) + '</span><div class="hang-c">' +
         (i === 0 ? '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">🍴 ' + T('tatca') + '<em>' + DS.length + '</em></button>' : '') +
         h.ds.map(nut1).join('') +
         '</div></div>';
@@ -374,24 +378,24 @@
     const demAm = {}; AM.forEach(a => demAm[a.id] = DS.filter(x => x.c !== 'khu' && diem(x, AM_KQ[a.id]) >= 0).length);
     const ra = $('#amthuc');
     const DN = window.AT_DAT_NUOC || AM.map(a => a.id);
-    if (ra) ra.innerHTML = '<div class="hang"><span class="hang-t">' + (lang === 'vi' ? 'Theo đất nước' : 'By country') + '</span><div class="hang-c"><button data-am="" class="' + (st.am ? '' : 'on') + '">🌏 ' + (lang === 'vi' ? 'Tất cả' : 'All') + '</button>' +
-      DN.map(id => AM.find(a => a.id === id)).filter(a => a && demAm[a.id]).map(a => '<button data-am="' + a.id + '" class="am' + (st.am === a.id ? ' on' : '') + '">' + a.co + ' <span class="am-t"><b>' + (lang === 'vi' ? a.vi : a.en) + '<em>' + demAm[a.id] + '</em></b><small>' + a.goc + (a.goc !== a.en ? ' · ' + a.en : '') + '</small></span></button>').join('') + '</div></div>';
+    if (ra) ra.innerHTML = '<div class="hang"><span class="hang-t">' + T('theodn') + '</span><div class="hang-c"><button data-am="" class="' + (st.am ? '' : 'on') + '">🌏 ' + T('tatca') + '</button>' +
+      DN.map(id => AM.find(a => a.id === id)).filter(a => a && demAm[a.id]).map(a => '<button data-am="' + a.id + '" class="am' + (st.am === a.id ? ' on' : '') + '">' + a.co + ' <span class="am-t"><b>' + NN.tenAm(a) + '<em>' + demAm[a.id] + '</em></b><small>' + a.goc + (a.goc !== a.en ? ' · ' + a.en : '') + '</small></span></button>').join('') + '</div></div>';
     $('#buoi').innerHTML = BUOI.map(([k]) => '<button data-b="' + k + '" class="' + (st.b === k ? 'on' : '') + '">' + (k === 'all' ? T('moiluc') : k === 'now' ? '🟢 ' + T('dangmo') : T(k)) + '</button>').join('') +
-      (soShip ? '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + (lang === 'vi' ? 'Có ship' : 'Delivery') + '<em>' + soShip + '</em></button>' : '');
+      (soShip ? '<button data-ship="1" class="ship' + (st.ship ? ' on' : '') + '">🛵 ' + T('coship') + '<em>' + soShip + '</em></button>' : '');
   }
 
   function ve() {
     if (LM) { try { LM.remove(); } catch (e) {} LM = null; }
     const r = loc();
-    const SX = [['phuhop', lang === 'vi' ? 'Phù hợp nhất' : 'Best match'], ['gan', lang === 'vi' ? 'Gần bạn nhất' : 'Nearest'], ['re', lang === 'vi' ? 'Giá thấp → cao' : 'Price: low → high'], ['dat', lang === 'vi' ? 'Giá cao → thấp' : 'Price: high → low'], ['muon', lang === 'vi' ? 'Đóng cửa muộn nhất' : 'Open latest'], ['sao', lang === 'vi' ? 'Đánh giá cao nhất ⭐' : 'Top rated ⭐'], ['moi', lang === 'vi' ? 'Mới khai trương 🎉' : 'Newly opened 🎉']];
-    $('#dem').innerHTML = '<label class="sx"><span>↕️ ' + (lang === 'vi' ? 'Sắp xếp theo' : 'Sort by') + '</span><select id="sx">' + SX.map(([k, t]) => '<option value="' + k + '"' + (st.sx === k ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label> <small class="so">' + esc(r.length + ' ' + T('quan')) + '</small>' + (HIEU.length ? ' <span class="hieu">✨ ' + (lang === 'vi' ? 'Hiểu là' : 'Understood') + ': ' + HIEU.map(h => '<b>' + esc(h) + '</b>').join(' ') + '</span>' : '');
+    const SX = ['phuhop', 'gan', 're', 'dat', 'muon', 'sao', 'moi'].map(k => [k, T('sx_' + k)]);
+    $('#dem').innerHTML = '<label class="sx"><span>↕️ ' + T('sapxep') + '</span><select id="sx">' + SX.map(([k, t]) => '<option value="' + k + '"' + (st.sx === k ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label> <small class="so">' + esc(r.length + ' ' + T('quan')) + '</small>' + (HIEU.length ? ' <span class="hieu">✨ ' + T('hieula') + ': ' + HIEU.map(h => '<b>' + esc(h) + '</b>').join(' ') + '</span>' : '');
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
     const o = $('#kq');
     if (!r.length) { o.innerHTML = '<div class="empty">' + T('khong') + '</div>'; return; }
     if (st.v === 'list') { o.innerHTML = '<div class="list">' + r.map(the).join('') + '</div>'; return; }
     let x = r.find(y => y.id === st.sel) || null;
     o.innerHTML = '<div class="mapv"><div class="side">' + r.map(y => '<div class="mi' + (x && x.id === y.id ? ' sel' : '') + '" data-id="' + y.id + '"><span class="ic">' + L[y.c].ic + '</span><span><b>' + esc(y.n) + '</b><small>' + (kc(y) != null ? '<i class="kc">' + kcTxt(kc(y)) + '</i> · ' : '') + esc(y.a) + '</small></span></div>').join('') +
-      '</div><div class="frame"><div id="lmap"></div><div class="map-note">📍 ' + (lang === 'vi' ? 'Mỗi ghim là một quán · số tròn là nhóm quán gần nhau, phóng to để xem · bấm “Chỉ đường” để đi tới đúng quán' : 'Each pin is a place · zoom into numbered groups · tap Directions') + '</div></div></div>';
+      '</div><div class="frame"><div id="lmap"></div><div class="map-note">📍 ' + T('mapnote') + '</div></div></div>';
     veBanDo(r, x);
   }
 
@@ -406,11 +410,11 @@
     const mon = (x.menu && x.menu.length) ? x.menu : String(x.m || '').split(/[,;]| – /).map(t => t.trim()).filter(Boolean).map(t => [t.charAt(0).toUpperCase() + t.slice(1), '']);
     const thumbs = ds.length > 1 ? '<div class="ct-th">' + [0,1,2].slice(0, Math.min(3, ds.length)).map(i => '<img loading="lazy" alt="" data-anh="' + anhLon(x, i) + '" src="' + anhLon(x, i) + '">').join('') + '</div>' : '';
     let h = '<button class="x" type="button" data-dongct aria-label="Đóng">×</button>' +
-      '<div class="ct-hero" style="background:' + l.mau + ';color:' + l.chu + '">' + (ds.length ? '<img id="ctAnh" alt="" src="' + esc(ds[0]) + '">' : '<span class="noimg">' + l.ic + '<small>' + (lang === 'vi' ? 'Ảnh quán đang cập nhật' : 'Photo coming soon') + '</small></span>') + '<span class="lb2">' + l.ic + ' ' + l[lang] + '</span></div>' + thumbs +
+      '<div class="ct-hero" style="background:' + l.mau + ';color:' + l.chu + '">' + (ds.length ? '<img id="ctAnh" alt="" src="' + esc(ds[0]) + '">' : '<span class="noimg">' + l.ic + '<small>' + T('anhcn') + '</small></span>') + '<span class="lb2">' + l.ic + ' ' + tenL(x.c) + '</span></div>' + thumbs +
       '<div class="ct-bd"><h2>' + esc(x.n) + '</h2>' +
       '<div class="ct-st">' + trangThai(x).replace('class="st', 'class="t st') + '</div>' +
       '<ul class="ct-tt">' +
-        '<li>📍 <span>' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + (lang === 'vi' ? 'cách bạn ' : '') + kcTxt(kc(x)) + '</b>' : '') + '<br><small>' + esc(K.full) + '</small></span></li>' +
+        '<li>📍 <span>' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + T('cach', { d: kcTxt(kc(x)) }) + '</b>' : '') + '<br><small>' + esc(K.full) + '</small></span></li>' +
         '<li>🕒 <span>' + (gt || '<em>' + T('nr') + '</em>') + '</span></li>' +
         (x.p ? '<li>💰 <span>' + esc(x.p) + '</span></li>' : '') +
         (x.t ? '<li>📞 <span><a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">' + esc(x.t) + '</a></span></li>' : '') +
@@ -418,18 +422,18 @@
       '</ul>' +
       '<div class="bt ct-nut">' + nut(x) + '</div>' +
       '<div class="cham" data-q="' + x.id + '">' + khoiCham(x) + '</div>' +
-      '<h3>📋 ' + (lang === 'vi' ? 'Thực đơn – món nổi bật' : 'Menu highlights') + '</h3>' +
+      '<h3>📋 ' + T('thucdon') + '</h3>' +
       (mon.length ? '<ul class="ct-menu">' + mon.map(([t, g]) => '<li><span>' + esc(t) + '</span>' + (g ? '<b>' + esc(g) + '</b>' : '') + '</li>').join('') + '</ul>' : '') +
-      (x.menuAnh ? '<div class="ct-menuanh">' + x.menuAnh.map(u => '<a href="' + u + '" target="_blank" rel="noopener"><img loading="lazy" alt="Menu" src="' + u + '"></a>').join('') + '</div><p class="ct-ngay">🗓 ' + (lang === 'vi' ? 'Menu do quán gửi ngày ' + esc(x.menuNgay) + ' · giá có thể đã thay đổi, vui lòng hỏi lại quán' : 'Menu sent by the venue on ' + esc(x.menuNgay) + ' · prices may have changed') + '</p>' : '') +
-      '<p class="ct-bao"><a href="https://zalo.me/0914669669" target="_blank" rel="noopener" data-bao="' + x.id + '">⚠️ ' + (lang === 'vi' ? 'Quý vị muốn thông báo thông tin về quán này như sai địa chỉ, đã đóng cửa, sai giá bán… hãy nhắn tin cho chúng tôi.' : 'Spotted wrong info about this place (address, closed, prices…)? Message us.') + '</a></p>' +
-      '<p class="ct-note">' + (lang === 'vi' ? 'Thực đơn đầy đủ và giá đang cập nhật. Chủ quán gửi menu và ảnh miễn phí tại <a href="/am-thuc/dang-ky-quan/?khu=' + KHU + '">Đăng ký quán</a> hoặc Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.' : 'Full menu coming soon.') + '</p>' +
-      '<h3>📷 ' + (lang === 'vi' ? 'Hình ảnh' : 'Photos') + '</h3>' +
+      (x.menuAnh ? '<div class="ct-menuanh">' + x.menuAnh.map(u => '<a href="' + u + '" target="_blank" rel="noopener"><img loading="lazy" alt="Menu" src="' + u + '"></a>').join('') + '</div><p class="ct-ngay">🗓 ' + T('menungay', { d: esc(x.menuNgay) }) + '</p>' : '') +
+      '<p class="ct-bao"><a href="https://zalo.me/0914669669" target="_blank" rel="noopener" data-bao="' + x.id + '">⚠️ ' + T('baosai') + '</a></p>' +
+      '<p class="ct-note">' + T('ctnote', { dk: '/am-thuc/dang-ky-quan/?khu=' + KHU }) + '</p>' +
+      '<h3>📷 ' + T('hinhanh') + '</h3>' +
       (ds.length > 1 ? '<div class="ct-gal">' + ds.map(u => '<img loading="lazy" alt="" data-anh="' + esc(u) + '" src="' + esc(u) + '">').join('') + '</div>' : '') +
-      '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + (lang === 'vi' ? 'Xem ảnh thật khách chụp tại quán trên Google Maps' : 'See real customer photos on Google Maps') + ' →</a>' +
-      '<h3>🧭 ' + (lang === 'vi' ? 'Bản đồ & chỉ đường' : 'Map & directions') + '</h3>' +
+      '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + T('xemgg') + ' →</a>' +
+      '<h3>🧭 ' + T('bando2') + '</h3>' +
       '<div class="ct-map"><iframe title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + embed(x) + '"></iframe><a class="dir-ov" href="' + linkDir(x) + '" target="_blank" rel="noopener"><span>🧭 ' + T('bamdi') + '</span></a></div>' +
-      (x.w && /facebook\.com/.test(x.w) ? '<h3>📷 ' + (lang === 'vi' ? 'Ảnh và bài đăng từ fanpage quán' : 'From the venue page') + '</h3><div class="ct-fb"><iframe title="Fanpage" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true" width="500" height="600" style="border:0;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media"></iframe></div>' :
-        '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + (lang === 'vi' ? 'Xem ảnh thật và đánh giá của quán trên Google Maps' : 'See real photos & reviews on Google Maps') + ' →</a>') +
+      (x.w && /facebook\.com/.test(x.w) ? '<h3>📷 ' + T('fbanh') + '</h3><div class="ct-fb"><iframe title="Fanpage" src="https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(x.w) + '&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true" width="500" height="600" style="border:0;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media"></iframe></div>' :
+        '<a class="ct-gg" href="' + linkMap(x) + '" target="_blank" rel="noopener">📷 ' + T('xemgg2') + ' →</a>') +
       '</div>';
     const d = $('#dCt'); d.innerHTML = h; d.showModal(); d.scrollTop = 0;
     d.querySelectorAll('[data-anh]').forEach(im => im.onclick = () => { $('#ctAnh').src = im.dataset.anh; d.scrollTop = 0; });
@@ -485,7 +489,7 @@
       if (b.length > 1) LM.fitBounds(b, { padding: [40, 40], maxZoom: 16 }); else if (b.length) LM.setView(b[0], 16);
       if (ME) {
         window.L.circle(ME, { radius: 300, color: '#1a73e8', weight: 1, fillOpacity: .07 }).addTo(LM);
-        window.L.circleMarker(ME, { radius: 9, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(LM).bindTooltip(lang === 'vi' ? 'Bạn đang ở đây' : 'You are here');
+        window.L.circleMarker(ME, { radius: 9, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(LM).bindTooltipT('oday');
         if (!x) LM.setView(ME, 17);
       }
       if (x) moPin(x);
@@ -493,20 +497,20 @@
   }
   function timQuanhDay() {
     const b = $('#btnGan');
-    if (!navigator.geolocation) { alert(lang === 'vi' ? 'Trình duyệt không hỗ trợ định vị.' : 'Location is not supported.'); return; }
-    if (b) { b.classList.add('dang'); b.textContent = lang === 'vi' ? '⏳ Đang tìm vị trí…' : '⏳ Locating…'; }
+    if (!navigator.geolocation) { alertT('kohotro'); return; }
+    if (b) { b.classList.add('dang'); b.textContent = T('dangtim'); }
     navigator.geolocation.getCurrentPosition(p => {
       ME = [p.coords.latitude, p.coords.longitude];
       const tam = (window.AT_CUM[KHU] || [])[0];
-      if (tam && kmTu(ME, tam.ll) > 15) alert(lang === 'vi' ? 'Bạn đang ở xa ' + K.ten + ' — danh sách vẫn xếp theo khoảng cách từ chỗ bạn.' : 'You are far from ' + K.ten + '.');
+      if (tam && kmTu(ME, tam.ll) > 15) alertT('xa', { k: K.ten });
       st.v = 'map'; st.sel = null; nutGan(); ve();
-    }, () => { nutGan(); alert(lang === 'vi' ? 'Chưa lấy được vị trí. Anh/chị bật định vị (GPS) và cho phép trang dùng vị trí rồi bấm lại nhé.' : 'Could not get your location. Please allow location access.'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    }, () => { nutGan(); alertT('loivitri'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   }
   function nutGan() {
     let b = $('#btnGan');
     if (!b) { const bar = document.querySelector('.bar'); if (!bar) return; b = document.createElement('button'); b.type = 'button'; b.id = 'btnGan'; b.className = 'gan'; bar.insertBefore(b, bar.querySelector('.seg')); }
     b.classList.remove('dang'); b.classList.toggle('on', !!ME);
-    b.textContent = ME ? (lang === 'vi' ? '📍 Đang xếp quán gần bạn nhất' : '📍 Sorted by distance') : (lang === 'vi' ? '📍 Tìm quán quanh đây' : '📍 Find places near me');
+    b.textContent = ME ? T('dangxep') : T('timquanh');
   }
   function chonQuan(id) {
     if (st.v === 'map' && LM && document.getElementById('lmap')) {
@@ -520,10 +524,19 @@
     if (innerWidth <= 760) document.querySelector('.mapv').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  const H1 = (document.querySelector('.hd h1') || {}), TAG = document.querySelector('.hd h1 + small');
   function chu() {
-    document.documentElement.lang = lang;
+    lang = NN.lang;
     $('#q').placeholder = T('tim');
-    $('#btnLang').innerHTML = lang === 'vi' ? '🇬🇧 English' : '🇻🇳 Tiếng Việt';
+    NN.tinh(H1, T('h1_at', { k: esc(K.ten) })); NN.tinh(TAG, T('tag_at'));
+    NN.tinh($('#intro'), lang === 'vi' ? '' : T('intro_at', { k: esc(K.ten) }));
+    NN.tinh(document.querySelector('main .note'), T('note_at', { d: esc(AT_CAPNHAT) }));
+    NN.tinh(document.querySelector('.cta h2'), T('cta_at_h')); NN.tinh(document.querySelector('.cta p'), T('cta_p', { k: esc(K.ten) }));
+    NN.tinh($('#sb'), '🏢 ' + T('nav_da')); NN.tinh($('#fbMo'), T('fbmo'));
+    try { document.title = lang === 'vi' ? TITLE : T('h1_at', { k: K.ten }) + ' – Ngô Hiếu'; } catch (e) {}
+    veGoiY();
+    const dn = $('#dDn'); if (dn && !dn.open) dn.remove();
+    if (typeof veDn === 'function' && $('#btnDn')) veDn();
     nutGan();
     $('#sDs').textContent = '☰ ' + T('ds'); $('#sBd').textContent = '🗺️ ' + T('bd');
     $('#botHoi').textContent = T('hoi');
@@ -553,9 +566,9 @@
     const lk = e.target.closest('[data-link]'); if (lk) {
       e.preventDefault(); const y = DS.find(z => z.id === lk.dataset.link); if (!y) return;
       const url = location.origin + location.pathname + '?quan=' + encodeURIComponent(y.id);
-      const txt = y.n + ' – ' + y.a + '\nXem quán và chỉ đường: ' + url;
+      const txt = y.n + ' – ' + y.a + '\n' + T('xemcd') + ': ' + url;
       chepLink(txt).then(ok => {
-        toast(ok ? (lang === 'vi' ? '✅ Đã sao chép link quán – dán vào Zalo, Messenger để gửi' : '✅ Link copied') : url);
+        toast(ok ? T('dachep') : url);
         if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: y.n, text: y.n + ' – ' + y.a, url }).catch(() => {});
       });
       return;
@@ -567,8 +580,7 @@
     const b = e.target.closest('[data-b]'); if (b) { st.b = b.dataset.b; veChip(); ve(); return; }
     const am = e.target.closest('[data-am]'); if (am) { st.am = am.dataset.am; if (st.am) st.c = 'all'; veChip(); ve(); return; }
     const v = e.target.closest('.seg [data-v]'); if (v) { st.v = v.dataset.v; ve(); return; }
-    if (e.target.closest('#btnLang')) { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('at_lang', lang); } catch (er) {} chu(); return; }
-    if (e.target.closest('#face')) { const bb = $('#bubble'); if (bb.classList.contains('on') && !bb.querySelector('[data-xem]')) goiY(); else if (bb.classList.contains('on')) bb.classList.remove('on'); else goiY(); return; }
+        if (e.target.closest('#face')) { const bb = $('#bubble'); if (bb.classList.contains('on') && !bb.querySelector('[data-xem]')) goiY(); else if (bb.classList.contains('on')) bb.classList.remove('on'); else goiY(); return; }
     if (e.target.closest('#doi')) { goiY(); return; }
     const xm = e.target.closest('[data-xem]'); if (xm) { $('#bubble').classList.remove('on'); moChiTiet(xm.dataset.xem); return; }
     if (e.target.closest('[data-dongct]')) { $('#dCt').close(); return; }
@@ -591,16 +603,15 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-sao]'); if (!b) return; const box = b.closest('.cham'); if (box) cham(box.dataset.q, +b.dataset.sao, box); });
   document.addEventListener('change', e => {
     if (e.target.id !== 'sx') return; st.sx = e.target.value;
-    if (st.sx === 'gan' && !ME) { daHoi = false; if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; nutGan(); ve(); }, () => { alert(lang === 'vi' ? 'Cần cho phép vị trí để xếp quán gần bạn nhất.' : 'Please allow location.'); st.sx = 'phuhop'; ve(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 }); }
+    if (st.sx === 'gan' && !ME) { daHoi = false; if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; nutGan(); ve(); }, () => { alertT('canvitri'); st.sx = 'phuhop'; ve(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 }); }
     ve();
   });
   let hen; $('#q').addEventListener('input', e => { st.q = e.target.value; clearTimeout(hen); hen = setTimeout(ve, 180); });
   $('#sf').addEventListener('submit', e => e.preventDefault());
 
-  // Gợi ý câu tìm
-  const GOI_Y = ['☕ cafe ngoài trời', '🌅 ăn sáng rẻ', '🍲 lẩu tối nay', '🍻 nhậu đang mở', '🍣 món Nhật', '👨‍👩‍👧 đi cùng trẻ em'];
+  // Gợi ý câu tìm (theo ngôn ngữ đang chọn)
   const gy = document.createElement('div'); gy.className = 'goi-y';
-  gy.innerHTML = GOI_Y.map(g => '<button type="button" data-gy="' + esc(g.replace(/^\S+\s/, '')) + '">' + esc(g) + '</button>').join('');
+  function veGoiY() { gy.innerHTML = NN.goiY().map(g => '<button type="button" data-gy="' + esc(g.replace(/^\S+\s/, '')) + '">' + esc(g) + '</button>').join(''); }
   $('#sf').after(gy);
   gy.addEventListener('click', e => { const b = e.target.closest('[data-gy]'); if (!b) return; $('#q').value = b.dataset.gy; st.q = b.dataset.gy; ve(); });
   // Gắn tab khu, giới thiệu
@@ -608,6 +619,8 @@
   $('#intro').textContent = K.mo;
   $('#sb').href = K.saban; $('#sb').textContent = '🏢 ' + K.sabanTen;
   $('#cn').textContent = AT_CAPNHAT;
+  const TITLE = document.title;
+  NN.nut(); NN.on(() => { chu(); });
 
   // Dữ liệu có cấu trúc cho Google
   const ld = { '@context':'https://schema.org', '@type':'ItemList', name:'Ẩm thực ' + K.ten,
@@ -622,12 +635,11 @@
   $('#dCt').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
   // Chỉ đường: mở hộp xem đường đi ngay trong trang, có nút quay lại trang ẩm thực (không bị đẩy sang Google Maps)
   (function () {
-    const vi = lang === 'vi';
     const d = document.createElement('dialog'); d.id = 'dDd'; d.className = 'dd';
-    d.innerHTML = '<div class="dd-h"><button type="button" class="dd-back">← ' + (vi ? 'Quay lại trang ẩm thực' : 'Back to food guide') + '</button></div>' +
+    d.innerHTML = '<div class="dd-h"><button type="button" class="dd-back"></button></div>' +
       '<b class="dd-t"></b><div class="dd-map"><iframe title="Đường đi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
-      '<div class="dd-b"><a class="dd-go" target="_blank" rel="noopener">🧭 ' + (vi ? 'Mở Google Maps để đi' : 'Open in Google Maps') + '</a>' +
-      '<button type="button" class="dd-back2">' + (vi ? 'Chọn quán khác' : 'Pick another place') + '</button></div>';
+      '<div class="dd-b"><a class="dd-go" target="_blank" rel="noopener"></a>' +
+      '<button type="button" class="dd-back2"></button></div>';
     document.body.appendChild(d);
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('.dd-back,.dd-back2')) { d.close(); d.querySelector('iframe').src = 'about:blank'; } });
     document.addEventListener('click', e => {
@@ -636,7 +648,8 @@
       e.preventDefault(); e.stopPropagation();
       const u = new URL(a.href), dest = u.searchParams.get('destination') || '';
       const q = DS.find(y => linkDir(y) === a.href) || DS.find(y => a.closest('[data-id]') && y.id === a.closest('[data-id]').dataset.id) || DS.find(y => '#' + y.id === location.hash) || DS.find(y => y.id === st.sel);
-      d.querySelector('.dd-t').textContent = '📍 ' + (q ? q.n : (vi ? 'Đường đến quán' : 'Directions'));
+      d.querySelector('.dd-t').textContent = '📍 ' + (q ? q.n : T('duongden'));
+      d.querySelector('.dd-back').textContent = '← ' + T('quaylai'); d.querySelector('.dd-go').textContent = '🧭 ' + T('mogg'); d.querySelector('.dd-back2').textContent = T('chonkhac');
       d.querySelector('iframe').src = 'https://maps.google.com/maps?' + (ME ? 'saddr=' + ME[0] + ',' + ME[1] + '&daddr=' : 'q=') + encodeURIComponent(dest) + '&z=15&output=embed';
       d.querySelector('.dd-go').href = a.href;
       const ct = document.getElementById('dCt'); if (ct && ct.open) ct.close();

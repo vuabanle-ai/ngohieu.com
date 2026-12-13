@@ -46,16 +46,24 @@
  <a href="/du-an/"><span>🏢</span>Dự án</a>
  <a href="https://zalo.me/0914669669" target="_blank" rel="noopener"><span>📞</span>Zalo</a>
 </nav>
+<script src="/assets/ngon-ngu.js?v=1"></script>
 <script src="/am-thuc/data.js?v=30"></script>
 <script>
 (function(){
  var MAU={"ecopark": "linear-gradient(135deg,#1f7a4d,#2fa36b)", "vinhomes-ocean-park-1": "linear-gradient(135deg,#2f7fa8,#5aa9cf)", "vinhomes-ocean-park-2": "linear-gradient(135deg,#1d7a7a,#3aa3a0)", "vinhomes-ocean-park-3": "linear-gradient(135deg,#8a6a2e,#c9a35a)"};
- var g=document.getElementById('grid');
+ var g=document.getElementById('grid'),T=NN.T,$=function(q){return document.querySelector(q)},cta=document.querySelectorAll('main .cta');
+ function ve(){
+ var vi=NN.lang==='vi';
+ NN.tinh($('.hd h1'),T('hub_at_h1'));NN.tinh($('.hd h1 + small'),T('hub_at_tag'));NN.tinh($('.hero h2'),T('hub_at_h2'));NN.tinh($('.hero p'),T('hub_at_p'));NN.tinh($('main .note'),T('hub_at_meo'));
+ NN.tinh(cta[0].querySelector('h2'),T('hub_at_cta1h'));NN.tinh(cta[0].querySelector('p'),T('hub_at_cta1p'));NN.tinh(cta[0].querySelector('.btn.red'),T('hub_at_cta1b'));
+ NN.tinh(cta[1].querySelector('h2'),T('hub_at_cta2h'));NN.tinh(cta[1].querySelector('p'),T('hub_at_cta2p'));NN.tinh(cta[1].querySelector('.btn.red'),T('hub_at_cta2b'));
  g.innerHTML=Object.keys(AT_KHU).map(function(k){
   var K=AT_KHU[k],ds=(AT_QUAN[k]||[]).filter(function(x){return !x.dong}),dem={};ds.forEach(function(x){dem[x.c]=(dem[x.c]||0)+1});
-  var ic=Object.keys(AT_LOAI).filter(function(c){return dem[c]}).map(function(c){return '<span class="t">'+AT_LOAI[c].ic+' '+AT_LOAI[c].vi+' '+dem[c]+'</span>'}).join('');
-  return '<a class="kc" href="/am-thuc/'+k+'/"><div class="top2" style="background:'+MAU[k]+'"><small>'+ds.length+' địa điểm</small><h3>'+K.ten+'</h3></div><div class="bd"><p>'+K.mo+'</p><div class="ic">'+ic+'</div><span class="go">Xem quán →</span></div></a>';
+  var ic=Object.keys(AT_LOAI).filter(function(c){return dem[c]}).map(function(c){return '<span class="t">'+AT_LOAI[c].ic+' '+NN.tenLoai(c,AT_LOAI[c])+' '+dem[c]+'</span>'}).join('');
+  return '<a class="kc" href="/am-thuc/'+k+'/"><div class="top2" style="background:'+(MAU[k]||'linear-gradient(135deg,#1f7a4d,#2fa36b)')+'"><small>'+ds.length+' '+T('diadiem')+'</small><h3>'+K.ten+'</h3></div><div class="bd"><p>'+(vi?K.mo:T('intro_at',{k:K.ten}).replace(/([.。]).*$/,'$1'))+'</p><div class="ic">'+ic+'</div><span class="go">'+T('xemquan')+'</span></div></a>';
  }).join('');
+ }
+ NN.on(ve);ve();
 })();
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>

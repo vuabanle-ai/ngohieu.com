@@ -46,6 +46,7 @@
  <a href="/am-thuc/"><span>🍜</span>Ẩm thực</a>
  <a href="https://zalo.me/0914669669" target="_blank" rel="noopener"><span>📞</span>Zalo</a>
 </nav>
+<script src="/assets/ngon-ngu.js?v=1"></script>
 <script src="/tien-ich/data.js?v=9"></script>
 <script>
 (function(){
@@ -53,12 +54,15 @@
  function ve(){
   document.getElementById('khuSel').innerHTML=Object.keys(TI_KHU).map(function(k){return '<button type="button" data-k="'+k+'" class="'+(k===khu?'on':'')+'">'+TI_KHU[k].ten+'</button>'}).join('');
   var ds=(TI[khu]||[]).filter(function(x){return !x.dong}),dem={};ds.forEach(function(x){dem[x.c]=(dem[x.c]||0)+1});
-  var h=TI_SO_QUAN[khu]?'<a class="ti-o am" href="/am-thuc/'+khu+'/"><span class="ic">🍜</span><b>Ẩm thực</b><small>'+TI_SO_QUAN[khu]+' quán ăn, cà phê</small></a>':'';
-  Object.keys(TI_LOAI).forEach(function(c){var L=TI_LOAI[c];h+='<a class="ti-o'+(dem[c]?'':' rong')+'" href="/tien-ich/'+khu+'/?loai='+c+'" style="background:'+L.mau+';color:'+L.chu+'"><span class="ic">'+L.ic+'</span><b>'+L.vi+'</b><small>'+(dem[c]?dem[c]+' địa điểm':'Đang cập nhật')+'</small></a>'});
+  var T=NN.T,$=function(q){return document.querySelector(q)};
+  NN.tinh($('.hd h1'),T('hub_ti_h1'));NN.tinh($('.hd h1 + small'),T('hub_ti_tag'));NN.tinh($('.hero h2'),T('hub_ti_h2'));NN.tinh($('.hero p'),T('hub_ti_p'));
+  NN.tinh($('.cta h2'),T('hub_ti_ctah'));NN.tinh($('.cta p'),T('hub_ti_ctap'));NN.tinh($('.cta .btn.red'),T('hub_ti_ctab'));
+  var h=TI_SO_QUAN[khu]?'<a class="ti-o am" href="/am-thuc/'+khu+'/"><span class="ic">🍜</span><b>'+T('nav_at')+'</b><small>'+TI_SO_QUAN[khu]+' '+T('quanan')+'</small></a>':'';
+  Object.keys(TI_LOAI).forEach(function(c){var L=TI_LOAI[c];h+='<a class="ti-o'+(dem[c]?'':' rong')+'" href="/tien-ich/'+khu+'/?loai='+c+'" style="background:'+L.mau+';color:'+L.chu+'"><span class="ic">'+L.ic+'</span><b>'+NN.tenTI(c,L)+'</b><small>'+(dem[c]?dem[c]+' '+T('diadiem'):T('dangcapnhat'))+'</small></a>'});
   document.getElementById('grid').innerHTML=h;
  }
  document.getElementById('khuSel').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;khu=b.dataset.k;try{localStorage.setItem('ti_khu',khu)}catch(er){}ve();});
- ve();
+ NN.on(ve); ve();
 })();
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
