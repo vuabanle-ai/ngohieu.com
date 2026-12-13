@@ -46,6 +46,12 @@ window.AT_KHU = {
   },
   'vinhomes-dcapitale': {
     ten: "Vinhomes D'Capitale", full: "Vinhomes D'Capitale, 119 Trần Duy Hưng, Cầu Giấy, Hà Nội", gm: "Vinhomes D'Capitale Trần Duy Hưng Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Center Trần Duy Hưng và chân đế các tòa C1–C7 D'Capitale."
+  },
+  'vinhomes-metropolis': {
+    ten: "Vinhomes Metropolis", full: "Vinhomes Metropolis, 29 Liễu Giai, Ba Đình, Hà Nội", gm: "Vinhomes Metropolis Liễu Giai Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Center Metropolis (29 Liễu Giai) và chân đế các tòa M1–M3."
+  },
+  'vinhomes-nguyen-chi-thanh': {
+    ten: "Vinhomes Nguyễn Chí Thanh", full: "Vinhomes Nguyễn Chí Thanh, 54A Nguyễn Chí Thanh, Đống Đa, Hà Nội", gm: "Vinhomes Nguyễn Chí Thanh 54A Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Center Nguyễn Chí Thanh (54A) – đang cập nhật thêm quán."
   }
 };
 
@@ -1075,6 +1081,21 @@ window.AT_QUAN = {
     { id:"dc-yakimono-vincom-tran-duy-hung",n:"Yakimono Vincom Trần Duy Hưng",c:"nuong",a:"Vincom Center Trần Duy Hưng",h:null,m:"Thịt nướng Nhật Bản",ll:[21.0067879, 105.7958186] },
     { id:"dc-starbucks-vincom-tran-duy-hung",n:"Starbucks Vincom Trần Duy Hưng",c:"ca-phe",a:"Vincom Center, 119 Trần Duy Hưng",h:[[7.0, 22]],m:"Cà phê",ll:[21.0068021, 105.7958258],t:"024 3202 0337" },
     { id:"dc-cafe-hao-vincom-tran-duy-hung",n:"Cafe Hào Vincom Trần Duy Hưng",c:"ca-phe",a:"119 Trần Duy Hưng",h:[[6.5, 22]],m:"Cà phê",ll:[21.0066, 105.7957] }
+  ],
+  'vinhomes-metropolis': [
+    { id:"mp-basta-hiro-vincom-center-metropolis",n:"Basta Hiro - Vincom Center Metropolis",c:"pizza",a:"L2-02,07 Vincom Center Metropolis, 29 Liễu Giai",h:[[10.5, 22]],m:"Pizza, mì Ý",ll:[21.0311531, 105.8151318],t:"0825 632 366" },
+    { id:"mp-wow-yakiniku-vincom-metropolis",n:"WOW Yakiniku Vincom Metropolis",c:"nuong",a:"Vincom Center Metropolis, 29 Liễu Giai",h:[[11.0, 22]],m:"Nướng Nhật",ll:[21.0310826, 105.8150326],t:"024 7304 3210" },
+    { id:"mp-kichi-kichi-vincom-metropolis",n:"Kichi-Kichi Vincom Metropolis",c:"lau",a:"L2-10 Vincom Center Metropolis, 29 Liễu Giai",h:[[10.0, 22]],m:"Lẩu băng chuyền",ll:[21.0321062, 105.8149811],t:"024 7304 4628" },
+    { id:"mp-mcdonald-s-vincom-center-metropolis",n:"McDonald's Vincom Center Metropolis",c:"ga",a:"L3-07 Vincom Center Metropolis, 29 Liễu Giai",h:[[9.0, 22]],m:"Burger, gà rán",ll:[21.0314572, 105.8148555],t:"0967 797 914" },
+    { id:"mp-starbucks-vincom-metropolis",n:"Starbucks Vincom Metropolis",c:"ca-phe",a:"Vincom Center Metropolis, 29 Liễu Giai",h:[[7.0, 22]],m:"Cà phê",ll:[21.0312325, 105.8153004],t:"024 3200 4433" },
+    { id:"mp-mr-dakgalbi-vincom-metropolis",n:"Mr. Dakgalbi Vincom Metropolis",c:"nha-hang",a:"Vincom Center Metropolis, 29 Liễu Giai",h:[[10.0, 22]],m:"Gà xào cay Hàn Quốc",ll:[21.0313982, 105.8152001],t:"0865 809 400" },
+    { id:"mp-highlands-coffee-vincom-lieu-giai-b1",n:"Highlands Coffee Vincom Liễu Giai B1",c:"ca-phe",a:"Tầng B1 Vincom Center Metropolis, 29 Liễu Giai",h:[[10.0, 22]],m:"Cà phê",ll:[21.0312325, 105.8153004],t:"024 7306 5558" },
+    { id:"mp-joseon-tteokbokki-vincom-metropolis",n:"Joseon Tteokbokki - Vincom Metropolis",c:"nha-hang",a:"Vincom Center Metropolis, 29 Liễu Giai",h:[[10.0, 22]],m:"Tokbokki Hàn Quốc",ll:[21.0321062, 105.8149811],t:"024 3208 6456" },
+    { id:"mp-ushi-mania-japanese-aging-beef-bar",n:"Ushi Mania - Japanese Aging Beef & Bar",c:"nha-hang",a:"L3-04 Vincom Center Metropolis, 29 Liễu Giai",h:[[10.0, 22]],m:"Bò Nhật ủ khô",ll:[21.0312034, 105.8152921],t:"024 7307 4979" }
+  ],
+  'vinhomes-nguyen-chi-thanh': [
+    { id:"nc-haidilao-nguyen-chi-thanh",n:"Haidilao Nguyễn Chí Thanh",c:"lau",a:"Lô L6-06 tầng 6, 54A Nguyễn Chí Thanh",h:[[10.0, 22]],m:"Lẩu Tứ Xuyên, mở đến khuya",ll:[21.0229547, 105.8090987] },
+    { id:"nc-lau-hoi-quan-buffet-lau",n:"Lẩu Hội Quán - Buffet Lẩu",c:"lau",a:"Tầng BH Vincom Center, 54A Nguyễn Chí Thanh",h:null,m:"Buffet lẩu",ll:[21.0229547, 105.8090987] }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
@@ -1134,6 +1155,12 @@ window.AT_CUM = {
   ],
   'vinhomes-dcapitale': [
     { id:'vincom-op', ten:'Vincom Center Trần Duy Hưng', ll:[21.00679,105.79582], k:['vincom','tttm'] }
+  ],
+  'vinhomes-metropolis': [
+    { id:'vincom-op', ten:'Vincom Center Metropolis', ll:[21.03108,105.81503], k:['vincom','tttm','lieu giai'] }
+  ],
+  'vinhomes-nguyen-chi-thanh': [
+    { id:'vincom-op', ten:'Vincom Center Nguyễn Chí Thanh', ll:[21.02295,105.8091], k:['vincom','54a'] }
   ]
 };
 window.AT_CAPNHAT = '14/12/2026';

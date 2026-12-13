@@ -1,6 +1,6 @@
 // Tiện ích khu đô thị – tự sinh bởi tools/tien-ich-build.js, không sửa tay (sửa ở tools/tien-ich-them.json)
-window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]},"vinhomes-co-loa":{"ten":"Vinhomes Cổ Loa","tam":[21.0955,105.8585]},"vinhomes-smart-city":{"ten":"Vinhomes Smart City","tam":[21.0035,105.74]},"vinhomes-thang-long":{"ten":"Vinhomes Thăng Long","tam":[21.0145,105.714]},"vinhomes-green-bay":{"ten":"Vinhomes Green Bay","tam":[21.0005,105.7845]},"vinhomes-dcapitale":{"ten":"Vinhomes D'Capitale","tam":[21.006,105.795]}};
-window.TI_SO_QUAN = {"ecopark":239,"vinhomes-ocean-park-1":249,"vinhomes-ocean-park-2":151,"vinhomes-ocean-park-3":153,"vinhomes-riverside":30,"vinhomes-times-city":39,"vinhomes-royal-city":16,"vinhomes-co-loa":3,"vinhomes-smart-city":24,"vinhomes-thang-long":0,"vinhomes-green-bay":11,"vinhomes-dcapitale":7};
+window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]},"vinhomes-co-loa":{"ten":"Vinhomes Cổ Loa","tam":[21.0955,105.8585]},"vinhomes-smart-city":{"ten":"Vinhomes Smart City","tam":[21.0035,105.74]},"vinhomes-thang-long":{"ten":"Vinhomes Thăng Long","tam":[21.0145,105.714]},"vinhomes-green-bay":{"ten":"Vinhomes Green Bay","tam":[21.0005,105.7845]},"vinhomes-dcapitale":{"ten":"Vinhomes D'Capitale","tam":[21.006,105.795]},"vinhomes-metropolis":{"ten":"Vinhomes Metropolis","tam":[21.0313,105.815]},"vinhomes-nguyen-chi-thanh":{"ten":"Vinhomes Nguyễn Chí Thanh","tam":[21.023,105.8091]}};
+window.TI_SO_QUAN = {"ecopark":239,"vinhomes-ocean-park-1":249,"vinhomes-ocean-park-2":151,"vinhomes-ocean-park-3":153,"vinhomes-riverside":30,"vinhomes-times-city":39,"vinhomes-royal-city":16,"vinhomes-co-loa":3,"vinhomes-smart-city":24,"vinhomes-thang-long":0,"vinhomes-green-bay":11,"vinhomes-dcapitale":7,"vinhomes-metropolis":9,"vinhomes-nguyen-chi-thanh":2};
 window.TI_LOAI = {
   'giat': { vi: 'Giặt là', ic: '🧺', mau: '#e7f3fb', chu: '#145a85' },
   'xe': { vi: 'Rửa xe, sửa xe', ic: '🚗', mau: '#eef1f4', chu: '#33414f' },
@@ -1322,5 +1322,11 @@ window.TI = {
   ],
   'vinhomes-dcapitale': [
     {"id":"dc-vincom-center-tran-duy-hung","n":"Vincom Center Trần Duy Hưng","c":"mua-sam","a":"119 Trần Duy Hưng, D'Capitale, Cầu Giấy, Hà Nội","ll":[21.0067879,105.7958186],"m":"Trung tâm thương mại, nhà hàng, cà phê"}
+  ],
+  'vinhomes-metropolis': [
+    {"id":"mp-vincom-center-metropolis","n":"Vincom Center Metropolis","c":"mua-sam","a":"29 Liễu Giai, Ba Đình, Hà Nội","ll":[21.0310826,105.8150326],"m":"Trung tâm thương mại, nhà hàng, cà phê","t":"0965 980 550","h":[[10,22]]}
+  ],
+  'vinhomes-nguyen-chi-thanh': [
+    {"id":"nc-vincom-center-nguyen-chi-thanh","n":"Vincom Center Nguyễn Chí Thanh","c":"mua-sam","a":"54A Nguyễn Chí Thanh, Đống Đa, Hà Nội","ll":[21.0229547,105.8090987],"m":"Trung tâm thương mại"}
   ]
 };
