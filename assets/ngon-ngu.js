@@ -310,9 +310,10 @@ window.NN = (function () {
     vi: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ff0" transform="translate(10,4.2)" ' + SAO + '/></svg>',
     zh: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon fill="#ffde00" transform="translate(1.5,1.5)" ' + SAO + '/><circle cx="12" cy="2.6" r=".9" fill="#ffde00"/><circle cx="14" cy="5" r=".9" fill="#ffde00"/><circle cx="14" cy="8" r=".9" fill="#ffde00"/><circle cx="12" cy="10.3" r=".9" fill="#ffde00"/></svg>',
     ko: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#0047a0"/><path d="M10,10a5,5 0 0 1 10,0a2.5,2.5 0 0 1-5,0a2.5,2.5 0 0 0-5,0z" fill="#cd2e3a"/><g stroke="#000" stroke-width="1.1"><path d="M4,4.5l3-2.6M5,5.7l3-2.6M6,6.9l3-2.6"/><path d="M21,15.7l3-2.6M22,16.9l3-2.6M23,18.1l3-2.6"/><path d="M4,15.5l3,2.6M5,14.3l3,2.6M6,13.1l3,2.6"/><path d="M21,4.3l3,2.6M22,3.1l3,2.6M23,1.9l3,2.6"/></g></svg>',
+    en: '<svg viewBox="0 0 60 30" preserveAspectRatio="none"><clipPath id="nnUkS"><path d="M0,0v30h60v-30z"/></clipPath><clipPath id="nnUkT"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#nnUkS)"><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#nnUkT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
     ja: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>'
   };
-  const NUT = [['en', '', 'English'], ['zh', CO.zh, '中文'], ['ko', CO.ko, '한국어'], ['ja', CO.ja, '日本語']];
+  const NUT = [['en', CO.en, 'English'], ['zh', CO.zh, '中文'], ['ko', CO.ko, '한국어'], ['ja', CO.ja, '日本語']];
   function css() {
     if (document.getElementById('nnCss')) return;
     const s = document.createElement('style'); s.id = 'nnCss';
