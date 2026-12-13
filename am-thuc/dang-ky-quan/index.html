@@ -83,6 +83,8 @@ button.gui:disabled{opacity:.6}
 </main>
 <script src="/am-thuc/data.js?v=33"></script>
 <script src="/tien-ich/loai.js?v=1"></script>
+<script src="/assets/ngon-ngu.js?v=7"></script>
+<script src="/assets/dich-dang-ky.js?v=1"></script>
 <script type="module">
 import { FIREBASE } from '/firebase-config.js?v=2';
 const $ = id => document.getElementById(id), f = $('f');
@@ -103,7 +105,9 @@ if (TI && window.TI_LOAI) {
   let h = ''; (window.AT_HANG_LOC || []).forEach(g => { const ds = g.ds.filter(k => L[k] && !da.has(k)); if (ds.length) h += '<optgroup label="' + g.vi + '">' + ds.map(op).join('') + '</optgroup>'; });
   const con = Object.keys(L).filter(k => k !== 'khu' && !da.has(k)); if (con.length) h += '<optgroup label="Khác">' + con.map(op).join('') + '</optgroup>';
   $('loai').insertAdjacentHTML('beforeend', h); })();
+try { const ks = Object.keys(window.AT_KHU || {}); if (ks.length) f.khu.innerHTML = '<option value="">— Chọn khu —</option>' + ks.map(k => '<option value="' + k + '">' + AT_KHU[k].ten + '</option>').join(''); } catch (er) {}
 const khu = new URLSearchParams(location.search).get('khu'); if (khu) f.khu.value = khu;
+const DK = s => window.DK ? window.DK(s) : s;
 let ANH = [];
 // Nén ảnh: ảnh bìa 1200px (~150 KB), ảnh quán 900px (~110 KB), ảnh menu 1400px (~220 KB); tổng dưới giới hạn 1 MB/phiếu để đọc rõ giá
 function nen(file, m = 900, toi = 110000) {
@@ -134,9 +138,9 @@ f.onsubmit = async e => {
   e.preventDefault();
   let thieu = []; ['ten', 'khu', 'loai', 'dc', 'sdt'].forEach(n => { const ok = f[n].value.trim(); f[n].classList.toggle('loi-f', !ok); if (!ok) thieu.push(n); });
   const sdt = f.sdt.value.replace(/[^\d+]/g, ''); if (sdt && !/^(\+84|0)\d{8,10}$/.test(sdt)) { f.sdt.classList.add('loi-f'); thieu.push('sdt'); }
-  if (thieu.length) return tb('Anh/chị điền đủ các ô có dấu * (số điện thoại dạng 09xx…).');
-  if (!f.dy.checked) return tb('Anh/chị tích ô xác nhận đồng ý đăng thông tin nhé.');
-  $('gui').disabled = true; $('gui').textContent = 'Đang gửi…';
+  if (thieu.length) return tb(DK('Anh/chị điền đủ các ô có dấu * (số điện thoại dạng 09xx…).'));
+  if (!f.dy.checked) return tb(DK('Anh/chị tích ô xác nhận đồng ý đăng thông tin nhé.'));
+  $('gui').disabled = true; $('gui').textContent = DK('Đang gửi…');
   try {
     const V = '10.12.2';
     const [{ initializeApp }, F] = await Promise.all([import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-lite.js`)]);
@@ -147,12 +151,12 @@ f.onsubmit = async e => {
       ship: f.ship.checked, gc: f.gc.value.trim().slice(0, 1000), bia: BIA, anh: ANH, menu: MENU, tt: 'cho', t: F.serverTimestamp()
     });
     f.reset(); ANH = []; veAnh();
-    tb('✅ Đã gửi! Ngô Hiếu sẽ xem và đăng quán lên bản đồ ẩm thực trong 1–2 ngày. Cảm ơn anh/chị.', true);
+    tb(DK('✅ Đã gửi! Ngô Hiếu sẽ xem và đăng quán lên bản đồ ẩm thực trong 1–2 ngày. Cảm ơn anh/chị.'), true);
     try { gtag('event', 'dang_ky_quan'); } catch (er) {}
   } catch (er) {
-    tb('Chưa gửi được (' + (er.code || er.message || 'lỗi mạng') + '). Anh/chị thử lại, hoặc gửi qua Zalo <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.');
+    tb(DK('Chưa gửi được') + ' (' + (er.code || er.message || 'lỗi mạng') + '). ' + DK('Anh/chị thử lại, hoặc gửi qua Zalo') + ' <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>.');
   }
-  $('gui').disabled = false; $('gui').textContent = 'Gửi đăng ký';
+  $('gui').disabled = false; $('gui').textContent = DK('Gửi đăng ký');
 };
 </script>
 <script src="/assets/mat-khau.js?v=1" defer></script>

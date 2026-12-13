@@ -358,8 +358,8 @@
       (moiKT(x) ? '<span class="kt-b">🎉 ' + T('moikt') + '</span>' : '') +
       (x.sh ? '<span class="ship-b">🛵 ' + T('coship') + '</span>' : '') +
       '<div class="bd"><h3>' + esc(x.n) + '</h3>' + saoNho(x) + '<div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + T('cach', { d: kcTxt(kc(x)) }) + '</b>' : '') + '</div>' +
-      (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(x.m) + '</div>' : '') +
-      '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.p ? '<span class="t">💰 ' + esc(x.p) + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(x.x) + '</span>' : '') + '</div>' +
+      (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(NN.nd(x.m)) + '</div>' : '') +
+      '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.p ? '<span class="t">💰 ' + esc(NN.nd(x.p)) + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(NN.nd(x.x)) + '</span>' : '') + '</div>' +
       '<div class="bt">' + nut(x) + '</div></div></article>';
   }
 
@@ -407,7 +407,7 @@
     const x = DS.find(y => y.id === id); if (!x) return;
     const l = L[x.c], ds = x.img || [];
     const gt = gioTxt(x);
-    const mon = (x.menu && x.menu.length) ? x.menu : String(x.m || '').split(/[,;]| – /).map(t => t.trim()).filter(Boolean).map(t => [t.charAt(0).toUpperCase() + t.slice(1), '']);
+    const mon = (x.menu && x.menu.length) ? x.menu.map(([t, g]) => [NN.nd(t), NN.nd(g)]) : String(NN.nd(x.m) || '').split(/[,;，、]| – /).map(t => t.trim()).filter(Boolean).map(t => [t.charAt(0).toUpperCase() + t.slice(1), '']);
     const thumbs = ds.length > 1 ? '<div class="ct-th">' + [0,1,2].slice(0, Math.min(3, ds.length)).map(i => '<img loading="lazy" alt="" data-anh="' + anhLon(x, i) + '" src="' + anhLon(x, i) + '">').join('') + '</div>' : '';
     let h = '<button class="x" type="button" data-dongct aria-label="Đóng">×</button>' +
       '<div class="ct-hero" style="background:' + l.mau + ';color:' + l.chu + '">' + (ds.length ? '<img id="ctAnh" alt="" src="' + esc(ds[0]) + '">' : '<span class="noimg">' + l.ic + '<small>' + T('anhcn') + '</small></span>') + '<span class="lb2">' + l.ic + ' ' + tenL(x.c) + '</span></div>' + thumbs +
@@ -416,9 +416,9 @@
       '<ul class="ct-tt">' +
         '<li>📍 <span>' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + T('cach', { d: kcTxt(kc(x)) }) + '</b>' : '') + '<br><small>' + esc(K.full) + '</small></span></li>' +
         '<li>🕒 <span>' + (gt || '<em>' + T('nr') + '</em>') + '</span></li>' +
-        (x.p ? '<li>💰 <span>' + esc(x.p) + '</span></li>' : '') +
+        (x.p ? '<li>💰 <span>' + esc(NN.nd(x.p)) + '</span></li>' : '') +
         (x.t ? '<li>📞 <span><a href="tel:' + x.t.replace(/[^\d+]/g, '') + '">' + esc(x.t) + '</a></span></li>' : '') +
-        (x.x ? '<li>💡 <span>' + esc(x.x) + '</span></li>' : '') +
+        (x.x ? '<li>💡 <span>' + esc(NN.nd(x.x)) + '</span></li>' : '') +
       '</ul>' +
       '<div class="bt ct-nut">' + nut(x) + '</div>' +
       '<div class="cham" data-q="' + x.id + '">' + khoiCham(x) + '</div>' +
@@ -551,7 +551,7 @@
     if (!pool.length) pool = DS.filter(x => x.c !== 'khu');
     const x = pool[Math.floor(Math.random() * pool.length)];
     const b = $('#bubble');
-    b.innerHTML = '<small>' + T('goiy') + '</small><b>' + L[x.c].ic + ' ' + esc(x.n) + '</b><div style="font-size:13.5px;color:var(--mut)">' + esc(x.m || x.a) + '</div>' +
+    b.innerHTML = '<small>' + T('goiy') + '</small><b>' + L[x.c].ic + ' ' + esc(x.n) + '</b><div style="font-size:13.5px;color:var(--mut)">' + esc(NN.nd(x.m) || x.a) + '</div>' +
       '<div class="bt"><button type="button" data-xem="' + x.id + '">' + T('xem') + '</button><button type="button" id="doi">🎲 ' + T('doi') + '</button></div>';
     b.classList.add('on');
   }

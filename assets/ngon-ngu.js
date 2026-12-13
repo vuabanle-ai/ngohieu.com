@@ -122,7 +122,7 @@ window.NN = (function () {
     nav_da: ['Dự án', 'Projects', '분양 정보', '楼盘项目', '物件'],
     nav_home: ['Trang chủ', 'Home', '홈', '首页', 'ホーム'],
     nav_gui: ['Gửi bán/cho thuê', 'List your home', '매물 등록', '委托出售/出租', '売却・賃貸の依頼'],
-    intro_at: ['', 'Restaurants and cafés in and around {k}. Venue names, dishes and addresses are shown in Vietnamese.', '{k} 안팎의 식당과 카페입니다. 가게 이름·메뉴·주소는 베트남어로 표시됩니다.', '{k} 及周边的餐厅和咖啡馆。店名、菜品和地址以越南语显示。', '{k} とその周辺のレストラン・カフェです。店名・料理・住所はベトナム語で表示されます。'],
+    intro_at: ['', 'Restaurants and cafés in and around {k}. Venue names and addresses stay in Vietnamese so drivers can find them.', '{k} 안팎의 식당과 카페입니다. 가게 이름과 주소는 기사님이 찾기 쉽도록 베트남어로 표시합니다.', '{k} 及周边的餐厅和咖啡馆。店名和地址保留越南语，方便司机找到。', '{k} とその周辺のレストラン・カフェです。店名と住所は、ドライバーが探しやすいようベトナム語のまま表示します。'],
     note_at: ['', '<b>Note:</b> compiled from public sources, updated <span id="cn">{d}</span>. Hours and prices may change — please call ahead. Real photos: tap “Photos” (Google Maps) or “Page”. <b>Venue owners</b> can list their place, menu and photos for free via Zalo ' + ZL + '.', '<b>안내:</b> 공개 자료를 바탕으로 정리했으며 <span id="cn">{d}</span>에 업데이트했습니다. 영업시간과 가격은 바뀔 수 있으니 방문 전 전화로 확인하세요. 실제 사진은 “사진”(Google 지도) 또는 “페이지” 버튼에서 볼 수 있습니다. <b>가게 사장님</b>은 Zalo ' + ZL + '로 가게·메뉴·사진을 무료로 등록할 수 있습니다.', '<b>说明：</b>信息整理自公开来源，更新于 <span id="cn">{d}</span>。营业时间和价格可能变动，建议到店前先致电。实拍照片请点“照片”（谷歌地图）或“主页”。<b>店主</b>可通过 Zalo ' + ZL + ' 免费登记店铺、菜单和照片。', '<b>ご注意：</b>公開情報をもとに作成し、<span id="cn">{d}</span> に更新しました。営業時間や価格は変わることがあるため、事前にお店へお電話ください。実際の写真は「写真」（Google マップ）または「ページ」から。<b>店舗オーナー</b>は Zalo ' + ZL + ' から店舗・メニュー・写真を無料で掲載できます。'],
     cta_at_h: ['', 'Live near these places?', '이 맛집들 가까이 살고 싶으신가요?', '想住在这些美食附近？', 'このお店の近くに住みませんか？'],
     cta_p: ['', 'See homes for sale in {k} with Ngô Hiếu – Senior Real Estate Advisor.', '{k}의 분양·매매 물건을 Ngô Hiếu(선임 부동산 컨설턴트)와 함께 확인하세요.', '与高级房产顾问 Ngô Hiếu 一起查看 {k} 在售房源。', 'シニア不動産アドバイザー Ngô Hiếu と {k} の販売物件をご覧ください。'],
@@ -144,7 +144,7 @@ window.NN = (function () {
     // ===== tiện ích =====
     ti_h1: ['Tiện ích {k}', '{k} services', '{k} 생활 편의시설', '{k} 生活服务', '{k} 生活サービス'],
     ti_tag: ['Tiện ích cùng Ngô Hiếu – Có “hiếu” với nhà', 'Local services guide by Ngô Hiếu', 'Ngô Hiếu의 생활 편의 안내', 'Ngô Hiếu 生活服务指南', 'Ngô Hiếu の生活サービスガイド'],
-    ti_intro: ['', 'Laundry, car wash, supermarkets, pharmacies, spas, banks… around {k}. Tap 📍 Directions to get there, 🔗 Share link to send it. Names and addresses are shown in Vietnamese.', '{k} 주변의 세탁소, 세차, 마트, 약국, 스파, 은행 등. 📍 길찾기로 찾아가고 🔗 링크 공유로 보내세요. 가게 이름과 주소는 베트남어로 표시됩니다.', '{k} 周边的洗衣、洗车、超市、药店、水疗、银行等。点 📍 导航前往，点 🔗 分享链接发送。店名和地址以越南语显示。', '{k} 周辺のクリーニング、洗車、スーパー、薬局、スパ、銀行など。📍 道案内で行き方を、🔗 リンク共有で送信できます。店名・住所はベトナム語で表示されます。'],
+    ti_intro: ['', 'Laundry, car wash, supermarkets, pharmacies, spas, banks… around {k}. Tap 📍 Directions to get there, 🔗 Share link to send it. Names and addresses stay in Vietnamese so drivers can find them.', '{k} 주변의 세탁소, 세차, 마트, 약국, 스파, 은행 등. 📍 길찾기로 찾아가고 🔗 링크 공유로 보내세요. 가게 이름과 주소는 기사님이 찾기 쉽도록 베트남어로 표시합니다.', '{k} 周边的洗衣、洗车、超市、药店、水疗、银行等。点 📍 导航前往，点 🔗 分享链接发送。店名和地址保留越南语，方便司机找到。', '{k} 周辺のクリーニング、洗車、スーパー、薬局、スパ、銀行など。📍 道案内で行き方を、🔗 リンク共有で送信できます。店名と住所は、ドライバーが探しやすいようベトナム語のまま表示します。'],
     ti_dk_b: ['', 'Own a shop or service here?', '이 지역에서 가게나 서비스를 운영하시나요?', '您在本区经营店铺或服务吗？', 'このエリアでお店やサービスを営んでいますか？'],
     ti_dk_s: ['', 'Register for free: add hours, photos and prices so residents can find you →', '무료 등록: 영업시간·사진·가격을 올려 주민들이 찾을 수 있게 하세요 →', '免费登记：添加营业时间、照片和价格，让居民找到您 →', '無料登録：営業時間・写真・料金を載せて住民に見つけてもらいましょう →'],
     ti_tim: ['Tìm dịch vụ: giặt là, rửa xe, nhà thuốc…', 'Search: laundry, car wash, pharmacy…', '검색: 세탁, 세차, 약국…', '搜索：洗衣、洗车、药店…', '検索：クリーニング、洗車、薬局…'],
@@ -270,6 +270,19 @@ window.NN = (function () {
     return s.replace(/\s+/g, ' ').trim();
   }
 
+  // Dịch nội dung quán / tiện ích (mô tả, món, ghi chú, giá) theo bảng NN_ND
+  const NDL = {};
+  function nd(str) {
+    if (lang === 'vi' || !str) return str;
+    const B = window.NN_ND || {}, i = I[lang] - 1;
+    if (!Object.keys(NDL).length) Object.keys(B).forEach(k => { NDL[k.toLowerCase()] = B[k]; });
+    const s = String(str), r = B[s] || NDL[s.toLowerCase()];
+    if (r) return r[i] || r[0] || s;
+    // ghép từng đoạn ngăn bởi dấu phẩy / chấm phẩy / chấm giữa
+    const ds = s.split(/(\s*[,;·]\s*)/); let ok = true;
+    const out = ds.map((g, j) => { if (j % 2) return g; const t = g.trim(); if (!t) return g; const q = B[t] || NDL[t.toLowerCase()]; if (q) return q[i] || q[0]; if (!/[a-zA-ZÀ-ỹ]/.test(t) || /^[\d.,\s–\-~kđ\/()]+$/.test(t)) return g; ok = false; return g; }).join('');
+    return ok ? out : s;
+  }
   // Dịch phần chữ cố định của trang; quay về tiếng Việt thì trả lại nguyên bản
   const GOC = new WeakMap();
   function tinh(el, html) {
@@ -323,7 +336,7 @@ window.NN = (function () {
       '.hd nav .nn-hd{display:inline-flex;gap:5px;margin-left:10px;align-items:center}.hd nav .nn-hd button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:700;white-space:nowrap}.hd nav .nn-hd button:hover{background:rgba(255,255,255,.25)}.hd nav .nn-hd button.on{background:#fff;color:#2b7a4b;border-color:#fff}.hd nav .nn-hd svg{width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}' +
       '.hd .wrap>div{min-width:0}.hd nav{flex-shrink:0}.hd nav a,.hd nav button{white-space:nowrap}.hd nav .nn-hd button{flex:none}.hd nav .nn-hd .nn-dai{display:none}.hd nav .nn-hd .nn-ngan{display:inline}' +
       '@media(min-width:1001px) and (max-width:1300px){.hd nav{gap:2px}.hd nav a{padding:8px 7px}.hd nav .dn-t{display:none}.hd h1{font-size:21px!important}}' +
-      '@media(min-width:1001px){.nn-bar{display:none}}@media(max-width:1000px){.hd nav .nn-hd{display:none}}' +
+      '.nn-bar.nn-luon .wrap{justify-content:center;max-width:960px;margin:0 auto}@media(min-width:1001px){.nn-bar:not(.nn-luon){display:none}}@media(max-width:1000px){.hd nav .nn-hd{display:none}}' +
       '.nn-ngan{display:none}@media(max-width:600px){.nn-bar .wrap{justify-content:center;gap:4px;flex-wrap:nowrap}.nn-bar button{padding:5px 8px;font-size:12.5px;gap:4px}.nn-dai{display:none}.nn-ngan{display:inline}}';
     document.head.appendChild(s);
   }
@@ -337,16 +350,16 @@ window.NN = (function () {
   function nut() {
     css();
     if (document.getElementById('nnBar')) return veNut();
-    const hd = document.querySelector('header.hd'); if (!hd) return;
+    const hd = document.querySelector('header.hd') || document.querySelector('body > header'); if (!hd) return;
     const bar = document.createElement('div'); bar.className = 'nn-bar'; bar.id = 'nnBar'; bar.setAttribute('aria-label', 'Language');
     bar.innerHTML = '<div class="wrap"></div>';
     hd.after(bar);
-    const nav = hd.querySelector('nav'); if (nav) { const h = document.createElement('span'); h.className = 'nn-hd'; h.id = 'nnHd'; nav.appendChild(h); h.addEventListener('click', e => { const x = e.target.closest('[data-nn]'); if (!x) return; e.stopPropagation(); const k = x.dataset.nn; set(k === lang ? 'vi' : k); }); }
+    const nav = hd.classList.contains('hd') ? hd.querySelector('nav') : null; if (!nav) bar.classList.add('nn-luon'); if (nav) { const h = document.createElement('span'); h.className = 'nn-hd'; h.id = 'nnHd'; nav.appendChild(h); h.addEventListener('click', e => { const x = e.target.closest('[data-nn]'); if (!x) return; e.stopPropagation(); const k = x.dataset.nn; set(k === lang ? 'vi' : k); }); }
     bar.addEventListener('click', e => { const x = e.target.closest('[data-nn]'); if (!x) return; e.stopPropagation(); const k = x.dataset.nn; set(k === lang ? 'vi' : k); });
     veNut();
   }
   function khoiDong() { ganLang(); nut(); navDuoi(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', khoiDong); else khoiDong();
 
-  return { get lang() { return lang; }, LANGS, T, set, on, tinh, tinhAttr, tenLoai, tenTI, tenTIall: k => (TI_LOAI[k] || []).join(' '), tenHang, tenAm, thu, dichTu, goiY: () => GOI_Y[lang], nut, navDuoi };
+  return { get lang() { return lang; }, LANGS, T, set, on, tinh, tinhAttr, tenLoai, tenTI, tenTIall: k => (TI_LOAI[k] || []).join(' '), tenHang, tenAm, thu, dichTu, goiY: () => GOI_Y[lang], nut, navDuoi, nd };
 })();

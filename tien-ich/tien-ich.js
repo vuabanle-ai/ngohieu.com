@@ -37,8 +37,8 @@
       (x.img && x.img.length ? '<div class="ph" style="background:' + l.mau + ' url(' + x.img[0] + ') center/cover;color:' + l.chu + '">' : '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '"><span class="noimg">' + l.ic + '</span>') + '<span class="lb2">' + l.ic + ' ' + tenL(x.c) + '</span>' + trangThai(x) + '</div>' +
       (d != null ? '<span class="kc-b">📍 ' + T('cachban', { d: kcTxt(d) }) + '</span>' : '') +
       '<div class="bd"><h3>' + esc(x.n) + '</h3><div class="ad">📍 ' + esc(x.a) + '</div>' +
-      (x.m ? '<div class="mn"><b>' + T('ti_dichvu') + ':</b> ' + esc(x.m) + '</div>' : '') +
-      '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(x.x) + '</span>' : '') + '</div>' +
+      (x.m ? '<div class="mn"><b>' + T('ti_dichvu') + ':</b> ' + esc(NN.nd(x.m)) + '</div>' : '') +
+      '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(NN.nd(x.x)) + '</span>' : '') + '</div>' +
       '<div class="bt">' + nut(x) + '</div></div></article>';
   }
   function loc() {

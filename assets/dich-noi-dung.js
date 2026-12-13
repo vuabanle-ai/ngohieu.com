@@ -1,0 +1,4002 @@
+/* Bản dịch nội dung quán & tiện ích: "câu tiếng Việt": [English, 한국어, 中文, 日本語]
+   Thêm quán/tiện ích mới thì bổ sung câu mô tả mới vào đây (chạy: node tools/kiem-dich.js để xem câu còn thiếu). */
+window.NN_ND = {
+"ATM": ["ATM", "ATM", "ATM", "ATM"],
+"Clubhouse": ["Clubhouse", "클럽하우스", "会所", "クラブハウス"],
+"10.000 – 40.000đ/phần": [
+"10,000 – 40,000đ/portion",
+"1만~4만 동/1인분",
+"1万–4万越南盾/份",
+"1万〜4万ドン/人前"
+],
+"150.000 – 350.000đ/người": [
+"150,000 – 350,000đ/person",
+"1인 15만~35만 동",
+"15万–35万越南盾/人",
+"1人15万〜35万ドン"
+],
+"199.000 – 539.000đ/người": [
+"199,000 – 539,000đ/person",
+"1인 19.9만~53.9만 동",
+"19.9万–53.9万越南盾/人",
+"1人19.9万〜53.9万ドン"
+],
+"250.000 – 500.000đ/người": [
+"250,000 – 500,000đ/person",
+"1인 25만~50만 동",
+"25万–50万越南盾/人",
+"1人25万〜50万ドン"
+],
+"30.000 – 100.000đ/người": [
+"30,000 – 100,000đ/person",
+"1인 3만~10만 동",
+"3万–10万越南盾/人",
+"1人3万〜10万ドン"
+],
+"35–75k (giá theo menu ngày 11/12/2026)": [
+"35–75k (menu prices as of 11/12/2026)",
+"3.5만~7.5만 동 (2026.12.11 메뉴 기준)",
+"3.5万–7.5万越南盾（2026年12月11日菜单价）",
+"3.5万〜7.5万ドン（2026年12月11日のメニュー価格）"
+],
+"40.000 – 80.000đ (giá theo menu ngày 11/12/2026)": [
+"40,000 – 80,000đ (menu prices as of 11/12/2026)",
+"4만~8만 동 (2026.12.11 메뉴 기준)",
+"4万–8万越南盾（2026年12月11日菜单价）",
+"4万〜8万ドン（2026年12月11日のメニュー価格）"
+],
+"40.000đ (trộn 45.000đ)": [
+"40,000đ (mixed: 45,000đ)",
+"4만 동 (비빔 4.5만 동)",
+"4万越南盾（拌面4.5万）",
+"4万ドン（和え麺4.5万）"
+],
+"45.000đ (trộn 50.000đ)": [
+"45,000đ (mixed: 50,000đ)",
+"4.5만 동 (비빔 5만 동)",
+"4.5万越南盾（拌面5万）",
+"4.5万ドン（和え麺5万）"
+],
+"50.000đ (trộn 55.000đ)": [
+"50,000đ (mixed: 55,000đ)",
+"5만 동 (비빔 5.5만 동)",
+"5万越南盾（拌面5.5万）",
+"5万ドン（和え麺5.5万）"
+],
+"Bia tươi, món kiểu Ý": [
+"Draft beer, Italian-style dishes",
+"생맥주, 이탈리아식 요리",
+"鲜啤、意式菜",
+"生ビール、イタリア風料理"
+],
+"Bia, đồ nhắm": [
+"Beer and bar snacks",
+"맥주, 안주",
+"啤酒、下酒菜",
+"ビール、おつまみ"
+],
+"Bistro Pháp, rượu vang": [
+"French bistro, wine",
+"프렌치 비스트로, 와인",
+"法式小馆、葡萄酒",
+"フレンチビストロ、ワイン"
+],
+"Biệt thự góc 3 tầng, có chỗ ngồi ngoài hiên và tầng trên": [
+"3-storey corner villa with terrace and upstairs seating",
+"3층 코너 빌라, 테라스와 위층 좌석",
+"三层转角别墅，有露台和楼上座位",
+"3階建て角地ヴィラ、テラス席・上階席あり"
+],
+"Biệt thự view hồ": [
+"Lake-view villa",
+"호수 전망 빌라",
+"湖景别墅",
+"湖が見えるヴィラ"
+],
+"Buffet Quý Viên": [
+"Quý Viên buffet",
+"Quý Viên 뷔페",
+"Quý Viên 自助餐",
+"Quý Viên ビュッフェ"
+],
+"Buffet Thượng Viên": [
+"Thượng Viên buffet",
+"Thượng Viên 뷔페",
+"Thượng Viên 自助餐",
+"Thượng Viên ビュッフェ"
+],
+"Buffet Thịnh Viên": [
+"Thịnh Viên buffet",
+"Thịnh Viên 뷔페",
+"Thịnh Viên 自助餐",
+"Thịnh Viên ビュッフェ"
+],
+"Buffet bò nướng đá": [
+"Hot-stone beef BBQ buffet",
+"돌판 소고기 구이 뷔페",
+"石板烤牛肉自助",
+"石焼き牛肉ビュッフェ"
+],
+"Buffet hải sản": [
+"Seafood buffet",
+"해산물 뷔페",
+"海鲜自助",
+"シーフードビュッフェ"
+],
+"Buffet hải sản, lẩu nướng": [
+"Seafood buffet, hotpot & BBQ",
+"해산물 뷔페, 훠궈·구이",
+"海鲜自助、火锅烧烤",
+"シーフードビュッフェ、鍋・焼き物"
+],
+"Buffet lẩu": [
+"Hotpot buffet",
+"훠궈 뷔페",
+"火锅自助",
+"鍋ビュッフェ"
+],
+"Buffet lẩu Mala": [
+"Mala hotpot buffet",
+"마라 훠궈 뷔페",
+"麻辣火锅自助",
+"麻辣鍋ビュッフェ"
+],
+"Buffet nướng (tùy gói)": [
+"BBQ buffet (various packages)",
+"구이 뷔페 (코스별)",
+"烧烤自助（多种套餐）",
+"焼き物ビュッフェ（コース別）"
+],
+"Buffet nướng Hàn": [
+"Korean BBQ buffet",
+"한국식 고기 뷔페",
+"韩式烤肉自助",
+"韓国焼肉ビュッフェ"
+],
+"Buffet nướng Hàn Quốc": [
+"Korean BBQ buffet",
+"한국식 고기 뷔페",
+"韩式烤肉自助",
+"韓国焼肉ビュッフェ"
+],
+"Buffet nướng Nhật": [
+"Japanese BBQ buffet",
+"일본식 야키니쿠 뷔페",
+"日式烤肉自助",
+"焼肉ビュッフェ（和風）"
+],
+"Buffet nướng lẩu Hàn Quốc": [
+"Korean BBQ & hotpot buffet",
+"한국식 고기·전골 뷔페",
+"韩式烤肉火锅自助",
+"韓国焼肉・鍋ビュッフェ"
+],
+"Buffet nướng đá: ba chỉ bò, sườn bò, ba chỉ heo": [
+"Hot-stone BBQ buffet: beef belly, beef ribs, pork belly",
+"돌판 구이 뷔페: 우삼겹, 소갈비, 삼겹살",
+"石板烤自助：牛五花、牛排骨、猪五花",
+"石焼きビュッフェ：牛バラ、牛カルビ、豚バラ"
+],
+"Buffet nướng – lẩu": [
+"BBQ & hotpot buffet",
+"구이·훠궈 뷔페",
+"烧烤火锅自助",
+"焼き物・鍋ビュッフェ"
+],
+"Buffet tokbokki Hàn Quốc": [
+"Korean tteokbokki buffet",
+"떡볶이 뷔페",
+"韩式炒年糕自助",
+"トッポッキビュッフェ"
+],
+"Burger, gà rán": [
+"Burgers, fried chicken",
+"버거, 프라이드치킨",
+"汉堡、炸鸡",
+"ハンバーガー、フライドチキン"
+],
+"Bàn ghế ngoài hiên dưới hàng cọ, cổng hoa trang trí": [
+"Terrace tables under palm trees, decorated flower arch",
+"야자수 아래 테라스 좌석, 꽃 장식 아치",
+"棕榈树下的露台座位，花门装饰",
+"ヤシの木の下のテラス席、花のアーチ"
+],
+"Bàn ghế ngoài hiên dưới mái che": [
+"Terrace tables under an awning",
+"차양 아래 테라스 좌석",
+"遮阳棚下的露台座位",
+"ひさし付きテラス席"
+],
+"Bàn ghế ngoài hiên dưới mái che, có quầy nước miễn phí": [
+"Terrace tables under an awning, free water station",
+"차양 아래 테라스 좌석, 무료 물",
+"遮阳棚下的露台座位，免费饮水",
+"ひさし付きテラス席、無料ドリンクコーナー"
+],
+"Bác sĩ thú y": [
+"Veterinarian",
+"수의사",
+"兽医",
+"獣医"
+],
+"Bánh canh cá lóc": [
+"Snakehead fish bánh canh noodles",
+"가물치 반깐",
+"黑鱼粗米面",
+"雷魚のバインカイン"
+],
+"Bánh cuốn": [
+"Bánh cuốn (steamed rice rolls)",
+"반꾸온(쌀 롤)",
+"越南粉卷",
+"バインクオン（蒸し米ロール）"
+],
+"Bánh mì chảo": [
+"Sizzling pan bánh mì",
+"철판 반미",
+"铁板越南面包",
+"鉄板バインミー"
+],
+"Bánh ngọt Pháp": [
+"French pastries",
+"프랑스 페이스트리",
+"法式甜点",
+"フランス菓子"
+],
+"Bánh ngọt, bánh kem, bánh mì, bánh đông lạnh": [
+"Pastries, cakes, bread, frozen bakery",
+"케이크, 생크림 케이크, 빵, 냉동 베이커리",
+"糕点、奶油蛋糕、面包、冷冻糕点",
+"洋菓子、ケーキ、パン、冷凍菓子"
+],
+"Bánh ngọt, đồ uống; view bể bơi": [
+"Pastries, drinks; pool view",
+"케이크, 음료; 수영장 전망",
+"糕点、饮品；泳池景观",
+"洋菓子、ドリンク；プールビュー"
+],
+"Bánh tráng cuốn thịt heo, bánh xèo, nem lụi": [
+"Rice-paper rolls with pork, bánh xèo, nem lụi",
+"돼지고기 라이스페이퍼 롤, 반쎄오, 넴루이",
+"猪肉米纸卷、越南煎饼、香茅烤肉串",
+"豚肉のライスペーパー巻き、バインセオ、ネムルイ"
+],
+"Bánh tráng cuốn thịt heo, món miền Trung": [
+"Rice-paper rolls with pork, Central Vietnamese dishes",
+"돼지고기 라이스페이퍼 롤, 베트남 중부 요리",
+"猪肉米纸卷、越南中部菜",
+"豚肉のライスペーパー巻き、ベトナム中部料理"
+],
+"Bãi rửa xe ô tô": [
+"Car wash yard",
+"자동차 세차장",
+"洗车场",
+"洗車場"
+],
+"Bê thui": [
+"Roasted veal (bê thui)",
+"송아지 통구이(베투이)",
+"烤小牛肉",
+"子牛の丸焼き"
+],
+"Bình dân": [
+"Budget",
+"저렴",
+"平价",
+"お手頃"
+],
+"Bít tết": [
+"Steak",
+"스테이크",
+"牛排",
+"ステーキ"
+],
+"Bít tết, món Âu": [
+"Steak, Western dishes",
+"스테이크, 양식",
+"牛排、西餐",
+"ステーキ、洋食"
+],
+"Bò Nhật ủ khô": [
+"Dry-aged Japanese beef",
+"드라이에이징 일본 소고기",
+"干式熟成日本牛肉",
+"熟成和牛"
+],
+"Bò sốt nấm tiêu xanh, tôm chiên hoàng bào": [
+"Beef with mushroom & green pepper sauce, golden fried shrimp",
+"버섯 그린페퍼 소스 소고기, 새우튀김",
+"青椒蘑菇汁牛肉、黄金炸虾",
+"牛肉のきのこ青胡椒ソース、エビフライ"
+],
+"Bò tơ các món": [
+"Young beef dishes",
+"송아지 고기 요리",
+"小牛肉各式菜",
+"子牛肉料理"
+],
+"Bún bò Huế, hến xúc bánh tráng, chả lươn": [
+"Huế beef noodle soup, baby clams with rice crackers, eel cakes",
+"분보후에, 재첩 비빔과 라이스크래커, 장어 짜",
+"顺化牛肉米线、蚬肉配米饼、鳝鱼饼",
+"フエ風牛肉麺、シジミと米せんべい、ウナギのチャー"
+],
+"Bún bò, bún trộn Nam Bộ": [
+"Beef noodle soup, Southern-style mixed noodles",
+"분보, 남부식 비빔 쌀국수",
+"牛肉米线、南部拌米线",
+"牛肉麺、南部風和え麺"
+],
+"Bún chả Hà Nội": [
+"Hanoi bún chả",
+"하노이 분짜",
+"河内烤肉米线",
+"ハノイ風ブンチャー"
+],
+"Bún chả nướng, các món cuốn, món Huế": [
+"Grilled pork bún chả, rolls, Huế dishes",
+"분짜, 롤 요리, 후에 요리",
+"烤肉米线、卷类、顺化菜",
+"ブンチャー、巻き物料理、フエ料理"
+],
+"Bún chả, nem": [
+"Bún chả, spring rolls",
+"분짜, 넴(스프링롤)",
+"烤肉米线、炸春卷",
+"ブンチャー、揚げ春巻き"
+],
+"Bún cá": [
+"Fish noodle soup",
+"생선 쌀국수",
+"鱼肉米线",
+"魚のブン"
+],
+"Bún cá chấm": [
+"Fish noodles with dipping sauce",
+"생선 찍어먹는 쌀국수",
+"蘸汁鱼肉米线",
+"魚のつけブン"
+],
+"Bún thang lươn kiểu Phố Hiến (Hưng Yên): lươn chiên giòn, giò lụa, trứng tráng": [
+"Phố Hiến-style eel bún thang: crispy fried eel, pork roll, egg strips",
+"포히엔식 장어 분탕: 바삭한 장어튀김, 베트남 햄, 계란 지단",
+"庯宪式鳝鱼什锦米线：脆炸鳝鱼、越南肉卷、蛋丝",
+"フォーヒエン風ウナギのブンタン：カリカリウナギ、ハム、錦糸卵"
+],
+"Bún ốc": [
+"Snail noodle soup",
+"달팽이 쌀국수(분옥)",
+"螺蛳米线",
+"タニシのブン"
+],
+"Bún ốc truyền thống": [
+"Traditional snail noodle soup",
+"전통 분옥",
+"传统螺蛳米线",
+"伝統的なタニシのブン"
+],
+"Bún ốc, bún riêu cua, ốc to, ốc nhỏ, bò, giò sụn; lẩu ốc": [
+"Snail noodles, crab noodle soup, big & small snails, beef, pork roll; snail hotpot",
+"분옥, 분리에우, 큰·작은 달팽이, 소고기, 연골 햄; 달팽이 전골",
+"螺蛳米线、蟹汤米线、大小螺、牛肉、脆骨肉卷；螺蛳火锅",
+"タニシのブン、カニ汁ブン、大小の巻貝、牛肉、軟骨ハム；タニシ鍋"
+],
+"Bạch tuộc xào cay Hàn Quốc": [
+"Korean spicy stir-fried octopus",
+"낙지볶음",
+"韩式辣炒章鱼",
+"韓国風タコの辛炒め"
+],
+"Bảo trì và sửa chữa ô tô": [
+"Car maintenance & repair",
+"자동차 정비·수리",
+"汽车保养维修",
+"車の整備・修理"
+],
+"Bếp mở": [
+"Open kitchen",
+"오픈 키친",
+"开放式厨房",
+"オープンキッチン"
+],
+"Bể bơi": [
+"Swimming pool",
+"수영장",
+"游泳池",
+"プール"
+],
+"Bể bơi trong nhà": [
+"Indoor pool",
+"실내 수영장",
+"室内游泳池",
+"屋内プール"
+],
+"Bệnh viện": [
+"Hospital",
+"병원",
+"医院",
+"病院"
+],
+"Bệnh viện mắt": [
+"Eye hospital",
+"안과 병원",
+"眼科医院",
+"眼科病院"
+],
+"Bệnh viện thú y": [
+"Veterinary hospital",
+"동물병원",
+"宠物医院",
+"動物病院"
+],
+"Bệnh viện thú y, chăm sóc thú cưng": [
+"Veterinary hospital, pet care",
+"동물병원, 반려동물 케어",
+"宠物医院、宠物护理",
+"動物病院、ペットケア"
+],
+"Bệnh viện đa khoa; cư dân Riverside & Symphony giảm 20% phí khám chữa (trừ thuốc) đến 30/4/2027": [
+"General hospital; Riverside & Symphony residents get 20% off consultation fees (excl. medicine) until 30/4/2027",
+"종합병원; Riverside·Symphony 주민 진료비 20% 할인(약값 제외, 2027.4.30까지)",
+"综合医院；Riverside 和 Symphony 居民诊疗费 8 折（药费除外），至 2027年4月30日",
+"総合病院；Riverside・Symphony 住民は診療費20%引き（薬代除く、2027年4月30日まで）"
+],
+"Cao cấp": [
+"Upscale",
+"고급",
+"高档",
+"高級"
+],
+"Chuyên gia làm đẹp": [
+"Beauty specialist",
+"뷰티 전문",
+"美容专家",
+"美容専門"
+],
+"Cháo hải sản 80k · cháo tôm/hàu 60k · mỳ/miến/cơm rang hải sản 80k · hàu nướng 10k/con (12/2026)": [
+"Seafood porridge 80k · shrimp/oyster porridge 60k · seafood fried noodles/rice 80k · grilled oysters 10k each (12/2026)",
+"해산물 죽 8만 · 새우/굴 죽 6만 · 해산물 볶음면/볶음밥 8만 · 굴구이 개당 1만 동 (2026.12)",
+"海鲜粥8万 · 虾/蚝粥6万 · 海鲜炒面/炒饭8万 · 烤生蚝每只1万越南盾（2026年12月）",
+"海鮮粥8万・エビ/カキ粥6万・海鮮焼きそば/チャーハン8万・焼きガキ1個1万ドン（2026年12月）"
+],
+"Chân gà luộc": [
+"Boiled chicken feet",
+"삶은 닭발",
+"白切鸡爪",
+"茹で鶏もみじ"
+],
+"Chăm sóc, độ xe": [
+"Car care & tuning",
+"자동차 관리·튜닝",
+"汽车养护改装",
+"カーケア・カスタム"
+],
+"Chợ, siêu thị": [
+"Market, supermarket",
+"시장, 마트",
+"市场、超市",
+"市場、スーパー"
+],
+"Cold brew, cà phê muối, matcha Sen Xanh, trà sữa Olong khoai mật, trà trái cây, trà kem cheese": [
+"Cold brew, salted coffee, lotus matcha, oolong milk tea with taro, fruit tea, cheese-foam tea",
+"콜드브루, 소금커피, 연꽃 말차, 우롱 토란 밀크티, 과일차, 치즈폼 티",
+"冷萃、咸咖啡、莲花抹茶、乌龙芋头奶茶、水果茶、芝士奶盖茶",
+"コールドブリュー、塩コーヒー、蓮の抹茶、烏龍タロイモミルクティー、フルーツティー、チーズティー"
+],
+"Cuối tuần có chợ ẩm thực ngoài trời": [
+"Outdoor food market on weekends",
+"주말 야외 푸드마켓",
+"周末户外美食市集",
+"週末は屋外フードマーケット"
+],
+"Cà phê": [
+"Coffee",
+"커피",
+"咖啡",
+"コーヒー"
+],
+"Cà phê Trung Nguyên": [
+"Trung Nguyên coffee",
+"쭝응우옌 커피",
+"中原咖啡",
+"チュングエンコーヒー"
+],
+"Cà phê cốt dừa, đồ uống kiểu bao cấp": [
+"Coconut coffee, retro subsidy-era drinks",
+"코코넛 커피, 옛날 감성 음료",
+"椰子咖啡、复古风饮品",
+"ココナッツコーヒー、レトロ風ドリンク"
+],
+"Cà phê phin rang tại chỗ, đá xay, kem, chè": [
+"Fresh-roasted phin coffee, blended ice drinks, ice cream, sweet soups",
+"직접 로스팅한 핀 커피, 스무디, 아이스크림, 쩨",
+"现烤滴滤咖啡、冰沙、冰淇淋、甜汤",
+"自家焙煎フィンコーヒー、フローズン、アイス、チェー"
+],
+"Cà phê rang xay": [
+"Freshly roasted & ground coffee",
+"로스팅 원두 커피",
+"现烘研磨咖啡",
+"焙煎コーヒー"
+],
+"Cà phê, bistro": [
+"Coffee, bistro",
+"커피, 비스트로",
+"咖啡、小馆",
+"コーヒー、ビストロ"
+],
+"Cà phê, chỗ ngồi làm việc": [
+"Coffee, work-friendly seating",
+"커피, 작업하기 좋은 좌석",
+"咖啡、适合办公的座位",
+"コーヒー、作業向きの席"
+],
+"Cà phê, cà phê đóng gói": [
+"Coffee, packaged coffee",
+"커피, 원두 판매",
+"咖啡、包装咖啡",
+"コーヒー、コーヒー豆販売"
+],
+"Cà phê, espresso": [
+"Coffee, espresso",
+"커피, 에스프레소",
+"咖啡、意式浓缩",
+"コーヒー、エスプレッソ"
+],
+"Cà phê, nhà hàng": [
+"Coffee, restaurant",
+"커피, 레스토랑",
+"咖啡、餐厅",
+"コーヒー、レストラン"
+],
+"Cà phê, nước ép, sinh tố, bánh ngọt": [
+"Coffee, juice, smoothies, pastries",
+"커피, 주스, 스무디, 케이크",
+"咖啡、果汁、奶昔、糕点",
+"コーヒー、ジュース、スムージー、洋菓子"
+],
+"Cà phê, nước ép, đồ ăn nhẹ": [
+"Coffee, juice, light bites",
+"커피, 주스, 간단한 음식",
+"咖啡、果汁、小食",
+"コーヒー、ジュース、軽食"
+],
+"Cà phê, sinh tố, nước ép": [
+"Coffee, smoothies, juice",
+"커피, 스무디, 주스",
+"咖啡、奶昔、果汁",
+"コーヒー、スムージー、ジュース"
+],
+"Cà phê, trà": [
+"Coffee, tea",
+"커피, 차",
+"咖啡、茶",
+"コーヒー、お茶"
+],
+"Cà phê, trà, bánh": [
+"Coffee, tea, cakes",
+"커피, 차, 케이크",
+"咖啡、茶、糕点",
+"コーヒー、お茶、ケーキ"
+],
+"Cà phê, trà, đồ uống": [
+"Coffee, tea, drinks",
+"커피, 차, 음료",
+"咖啡、茶、饮品",
+"コーヒー、お茶、ドリンク"
+],
+"Cà phê, trà; sân thượng nhìn hồ": [
+"Coffee, tea; rooftop lake view",
+"커피, 차; 호수가 보이는 루프탑",
+"咖啡、茶；湖景天台",
+"コーヒー、お茶；湖が見える屋上"
+],
+"Cà phê, đồ uống": [
+"Coffee, drinks",
+"커피, 음료",
+"咖啡、饮品",
+"コーヒー、ドリンク"
+],
+"Cà phê, đồ uống; có quầy Kem Tràng Tiền": [
+"Coffee, drinks; Tràng Tiền ice cream counter",
+"커피, 음료; 짱띠엔 아이스크림 코너",
+"咖啡、饮品；有长钱冰淇淋柜台",
+"コーヒー、ドリンク；チャンティエンアイスのコーナーあり"
+],
+"Cà phê, đồ uống; phong cách phương Tây": [
+"Coffee, drinks; Western style",
+"커피, 음료; 서양식 분위기",
+"咖啡、饮品；西式风格",
+"コーヒー、ドリンク；欧米風"
+],
+"Cà phê, đồ ăn nhẹ": [
+"Coffee, light bites",
+"커피, 간단한 음식",
+"咖啡、小食",
+"コーヒー、軽食"
+],
+"Cà phê; không gian rộng, hợp làm việc nhóm": [
+"Coffee; spacious, good for group work",
+"커피; 넓어서 그룹 작업에 좋음",
+"咖啡；空间大，适合团队办公",
+"コーヒー；広くてグループ作業向き"
+],
+"Cà ri, bánh naan, món Ấn Độ – Pakistan": [
+"Curry, naan, Indian – Pakistani dishes",
+"커리, 난, 인도·파키스탄 요리",
+"咖喱、馕、印度·巴基斯坦菜",
+"カレー、ナン、インド・パキスタン料理"
+],
+"Cá hồi, thịt bò nhập khẩu, hàng đông lạnh, rau quả tươi, gạo, rượu vang": [
+"Salmon, imported beef, frozen goods, fresh produce, rice, wine",
+"연어, 수입 소고기, 냉동식품, 신선 채소·과일, 쌀, 와인",
+"三文鱼、进口牛肉、冷冻食品、新鲜蔬果、大米、葡萄酒",
+"サーモン、輸入牛肉、冷凍食品、生鮮野菜・果物、米、ワイン"
+],
+"Cá lăng nướng riềng mẻ, xào nấm, trộn rau": [
+"Hemibagrus fish: grilled with galangal, stir-fried with mushrooms, salad",
+"까랑 생선: 갈랑갈 구이, 버섯볶음, 샐러드",
+"江团鱼：南姜烤、蘑菇炒、凉拌",
+"カーラン（ナマズ）：ガランガル焼き、きのこ炒め、和え物"
+],
+"Các món trâu tươi": [
+"Fresh buffalo dishes",
+"신선한 물소고기 요리",
+"鲜水牛肉各式菜",
+"新鮮な水牛料理"
+],
+"Câu lạc bộ thể dục": [
+"Fitness club",
+"피트니스 클럽",
+"健身俱乐部",
+"フィットネスクラブ"
+],
+"Câu lạc bộ thể thao": [
+"Sports club",
+"스포츠 클럽",
+"体育俱乐部",
+"スポーツクラブ"
+],
+"Câu lạc bộ võ thuật": [
+"Martial arts club",
+"무술 클럽",
+"武术俱乐部",
+"武道クラブ"
+],
+"Có bể hải sản tươi chọn tại chỗ, bàn ngoài hiên dưới mái che": [
+"Live seafood tank to choose from, terrace tables under an awning",
+"활어 수조에서 직접 고르기, 차양 아래 테라스 좌석",
+"现场挑选活海鲜，遮阳棚下的露台座位",
+"生け簀から選べる海鮮、ひさし付きテラス席"
+],
+"Có chỗ đỗ ô tô": [
+"Car parking available",
+"주차 가능",
+"可停车",
+"駐車場あり"
+],
+"Có phòng riêng, không gian chuẩn Nhật · nhận khách và gọi món đến 13:00 và 21:00": [
+"Private rooms, authentic Japanese setting · last orders 13:00 and 21:00",
+"룸 있음, 정통 일본식 공간 · 라스트 오더 13:00, 21:00",
+"有包间，正宗日式环境 · 最后点单13:00和21:00",
+"個室あり、本格和風空間・ラストオーダー13:00と21:00"
+],
+"Có ship · nhận đặt gà lễ · ĐT: 0888 355 989 – 088 616 0000": [
+"Delivery · ceremonial chicken orders · Tel: 0888 355 989 – 088 616 0000",
+"배달 가능 · 제사용 닭 주문 · 전화: 0888 355 989 – 088 616 0000",
+"可外送 · 接受祭祀用鸡预订 · 电话：0888 355 989 – 088 616 0000",
+"デリバリー可・お供え用鶏の予約可・電話：0888 355 989 – 088 616 0000"
+],
+"Có sân cỏ nhân tạo và cầu trượt trước cửa": [
+"Artificial lawn and slide out front",
+"앞마당에 인조잔디와 미끄럼틀",
+"门前有人造草坪和滑梯",
+"店前に人工芝と滑り台"
+],
+"Có vài bàn ngồi trước cửa · đóng cửa 22:00": [
+"A few tables out front · closes 22:00",
+"가게 앞 테이블 몇 개 · 22:00 마감",
+"门口有几张桌子 · 22:00关门",
+"店先に数席・22:00閉店"
+],
+"Công ty kiến trúc": [
+"Architecture firm",
+"건축 설계사무소",
+"建筑公司",
+"建築事務所"
+],
+"Công ty xây dựng": [
+"Construction company",
+"건설회사",
+"建筑施工公司",
+"建設会社"
+],
+"Căn hộ lưu trú": [
+"Serviced apartments",
+"레지던스",
+"酒店式公寓",
+"サービスアパートメント"
+],
+"Cơ sở 2 của Nhà Tồ. Cửa hàng đặc sản, đồ ăn gia truyền và thực phẩm sạch, có tủ đông, quầy rau củ": [
+"Nhà Tồ branch 2: specialty foods, family-recipe dishes and clean produce, with freezers and a vegetable counter",
+"Nhà Tồ 2호점: 특산품, 전통 가정식, 안심 식품; 냉동고·채소 코너",
+"Nhà Tồ 二店：特产、祖传美食和安全食品，有冷柜和蔬菜柜台",
+"Nhà Tồ 2号店：名産品、家伝の料理、安心食品；冷凍庫・野菜コーナーあり"
+],
+"Cơm Nhật donburi": [
+"Japanese donburi",
+"일본식 덮밥",
+"日式盖饭",
+"丼もの"
+],
+"Cơm chay": [
+"Vegetarian rice",
+"채식 밥",
+"素食饭",
+"ベジタリアン定食"
+],
+"Cơm gia đình": [
+"Home-style rice meals",
+"가정식 백반",
+"家常饭菜",
+"家庭料理定食"
+],
+"Cơm gia đình, món xào, canh": [
+"Home-style rice, stir-fries, soup",
+"가정식 백반, 볶음, 국",
+"家常饭、炒菜、汤",
+"家庭料理定食、炒め物、スープ"
+],
+"Cơm gà": [
+"Chicken rice",
+"닭고기 덮밥",
+"鸡饭",
+"鶏ご飯"
+],
+"Cơm gà, đùi gà xối mỡ, miến gà": [
+"Chicken rice, crispy fried chicken leg, chicken glass noodles",
+"닭밥, 기름 끼얹은 닭다리, 닭고기 당면",
+"鸡饭、淋油鸡腿、鸡肉粉丝",
+"鶏ご飯、揚げ鶏もも、鶏春雨"
+],
+"Cơm gọi món, set trưa, đồ uống": [
+"À la carte rice, lunch sets, drinks",
+"단품 밥, 점심 세트, 음료",
+"点菜饭、午餐套餐、饮品",
+"単品ご飯、ランチセット、ドリンク"
+],
+"Cơm kiểu bao cấp, món nhà": [
+"Retro subsidy-era rice, home cooking",
+"옛날식 백반, 집밥",
+"复古风米饭、家常菜",
+"レトロ風定食、家庭料理"
+],
+"Cơm niêu": [
+"Clay-pot rice",
+"뚝배기 밥(꼼니우)",
+"瓦罐饭",
+"土鍋ご飯"
+],
+"Cơm thố": [
+"Clay-pot rice",
+"도자기 그릇 밥",
+"瓦罐饭",
+"土鍋ご飯"
+],
+"Cơm trưa văn phòng": [
+"Office lunch rice",
+"직장인 점심 백반",
+"工作午餐饭",
+"オフィスランチ定食"
+],
+"Cơm tấm sườn bì chả": [
+"Broken rice with pork chop, shredded skin and egg meatloaf",
+"껌땀: 돼지갈비, 돼지껍질, 계란찜",
+"碎米饭配排骨、猪皮丝、蛋肉饼",
+"コムタム（豚スペアリブ・豚皮・卵ミートローフ）"
+],
+"Cơm tấm, cơm niêu thịt quay kho": [
+"Broken rice, clay-pot rice with braised roast pork",
+"껌땀, 삼겹살 조림 뚝배기 밥",
+"碎米饭、瓦罐饭配红烧烤肉",
+"コムタム、焼き豚煮込みの土鍋ご飯"
+],
+"Cơm văn phòng, cà phê": [
+"Office rice meals, coffee",
+"직장인 백반, 커피",
+"工作餐、咖啡",
+"オフィス定食、コーヒー"
+],
+"Cơm, món Việt": [
+"Rice, Vietnamese dishes",
+"밥, 베트남 요리",
+"米饭、越南菜",
+"ご飯、ベトナム料理"
+],
+"Cơm, món ăn hằng ngày": [
+"Rice, everyday dishes",
+"밥, 일상 요리",
+"米饭、家常菜",
+"ご飯、日常料理"
+],
+"Cắt tóc nam": [
+"Men's haircuts",
+"남성 이발",
+"男士理发",
+"メンズカット"
+],
+"Cắt tỉa, chăm sóc chó mèo": [
+"Dog & cat grooming and care",
+"강아지·고양이 미용·케어",
+"猫狗美容护理",
+"犬猫のトリミング・ケア"
+],
+"Cụm quán ăn, đồ uống cạnh biển hồ": [
+"Cluster of eateries and drinks by the sea lake",
+"바다호수 옆 식당·음료 거리",
+"海湖边的餐饮集群",
+"ラグーン沿いの飲食店エリア"
+],
+"Cứu hộ xe": [
+"Roadside rescue",
+"긴급 출동",
+"道路救援",
+"ロードサービス"
+],
+"Cứu hộ, sửa xe lưu động": [
+"Rescue, mobile vehicle repair",
+"긴급 출동, 출장 수리",
+"救援、上门修车",
+"ロードサービス、出張修理"
+],
+"Cửa hàng": [
+"Shop",
+"상점",
+"商店",
+"ショップ"
+],
+"Cửa hàng & spa thú cưng": [
+"Pet shop & spa",
+"반려동물 용품·스파",
+"宠物店及美容",
+"ペットショップ＆スパ"
+],
+"Cửa hàng bán thuốc": [
+"Pharmacy",
+"약국",
+"药店",
+"薬局"
+],
+"Cửa hàng chăn đệm": [
+"Bedding shop",
+"침구점",
+"床品店",
+"寝具店"
+],
+"Cửa hàng giặt là": [
+"Laundry shop",
+"세탁소",
+"洗衣店",
+"クリーニング店"
+],
+"Cửa hàng gạch ốp lát": [
+"Tile shop",
+"타일 매장",
+"瓷砖店",
+"タイル店"
+],
+"Cửa hàng hoa": [
+"Florist",
+"꽃집",
+"花店",
+"花屋"
+],
+"Cửa hàng kẹo": [
+"Candy shop",
+"사탕 가게",
+"糖果店",
+"お菓子屋"
+],
+"Cửa hàng lưu niệm": [
+"Souvenir shop",
+"기념품 가게",
+"纪念品店",
+"土産物店"
+],
+"Cửa hàng mỹ phẩm": [
+"Cosmetics shop",
+"화장품 가게",
+"化妆品店",
+"化粧品店"
+],
+"Cửa hàng nội thất": [
+"Furniture shop",
+"가구점",
+"家具店",
+"家具店"
+],
+"Cửa hàng nội thất nhà bếp": [
+"Kitchen furniture shop",
+"주방 가구점",
+"厨房家具店",
+"キッチン家具店"
+],
+"Cửa hàng nội thất văn phòng": [
+"Office furniture shop",
+"사무용 가구점",
+"办公家具店",
+"オフィス家具店"
+],
+"Cửa hàng quà tặng": [
+"Gift shop",
+"선물 가게",
+"礼品店",
+"ギフトショップ"
+],
+"Cửa hàng quần áo": [
+"Clothing shop",
+"옷가게",
+"服装店",
+"洋服店"
+],
+"Cửa hàng quần áo nữ": [
+"Women's clothing shop",
+"여성 의류점",
+"女装店",
+"レディース服店"
+],
+"Cửa hàng sơn": [
+"Paint shop",
+"페인트 가게",
+"油漆店",
+"塗料店"
+],
+"Cửa hàng sửa chữa xe máy": [
+"Motorbike repair shop",
+"오토바이 수리점",
+"摩托车维修店",
+"バイク修理店"
+],
+"Cửa hàng sửa chữa đồ điện": [
+"Electrical repair shop",
+"전기 수리점",
+"电器维修店",
+"電気製品修理店"
+],
+"Cửa hàng thiết bị chiếu sáng": [
+"Lighting shop",
+"조명 가게",
+"灯具店",
+"照明店"
+],
+"Cửa hàng thú cưng": [
+"Pet shop",
+"반려동물 가게",
+"宠物店",
+"ペットショップ"
+],
+"Cửa hàng thực phẩm hữu cơ": [
+"Organic food shop",
+"유기농 식품점",
+"有机食品店",
+"オーガニック食品店"
+],
+"Cửa hàng thực phẩm tươi sống, có quầy thịt mát và tủ đông": [
+"Fresh food shop with chilled meat counter and freezers",
+"신선식품점, 정육 냉장 코너와 냉동고",
+"生鲜店，有冷鲜肉柜和冷柜",
+"生鮮食品店、精肉冷蔵コーナー・冷凍庫あり"
+],
+"Cửa hàng tiện lợi": [
+"Convenience store",
+"편의점",
+"便利店",
+"コンビニ"
+],
+"Cửa hàng tiện ích": [
+"Convenience store",
+"편의점",
+"便利店",
+"コンビニ"
+],
+"Cửa hàng trẻ em": [
+"Kids' store",
+"유아·아동용품점",
+"儿童用品店",
+"子供用品店"
+],
+"Cửa hàng tạp hóa": [
+"Grocery store",
+"식료품점",
+"杂货店",
+"食料品店"
+],
+"Cửa hàng tạp phẩm": [
+"Grocery store",
+"식료품점",
+"杂货店",
+"食料品店"
+],
+"Cửa hàng tổng hợp": [
+"General store",
+"잡화점",
+"综合商店",
+"雑貨店"
+],
+"Cửa hàng vật liệu xây dựng": [
+"Building materials store",
+"건축자재 매장",
+"建材店",
+"建材店"
+],
+"Cửa hàng vật nuôi": [
+"Pet store",
+"반려동물 가게",
+"宠物店",
+"ペットショップ"
+],
+"Cửa hàng điện thoại": [
+"Phone shop",
+"휴대폰 매장",
+"手机店",
+"携帯電話ショップ"
+],
+"Cửa hàng đồ gia dụng": [
+"Household goods store",
+"생활용품점",
+"家居用品店",
+"生活用品店"
+],
+"Cửa hàng đồ thú cưng": [
+"Pet supplies store",
+"반려동물 용품점",
+"宠物用品店",
+"ペット用品店"
+],
+"Cửa hàng đồ vật nuôi": [
+"Pet supplies store",
+"반려동물 용품점",
+"宠物用品店",
+"ペット用品店"
+],
+"Cửa hàng, spa thú cưng": [
+"Pet shop & spa",
+"반려동물 용품·스파",
+"宠物店及美容",
+"ペットショップ＆スパ"
+],
+"Cửa hàng, trông thú cưng": [
+"Pet shop & pet sitting",
+"반려동물 용품·돌봄",
+"宠物店及寄养",
+"ペットショップ・ペットホテル"
+],
+"Dimsum, há cảo, bánh bao, món Đài Loan – Quảng Đông": [
+"Dim sum, har gow, steamed buns, Taiwanese & Cantonese dishes",
+"딤섬, 하가우, 찐빵, 대만·광둥 요리",
+"点心、虾饺、包子、台湾·广东菜",
+"点心、ハーガオ、肉まん、台湾・広東料理"
+],
+"Dimsum, lẩu Trung Hoa, mì, cơm": [
+"Dim sum, Chinese hotpot, noodles, rice",
+"딤섬, 중국식 훠궈, 면, 밥",
+"点心、中式火锅、面、饭",
+"点心、中華鍋、麺、ご飯"
+],
+"Dimsum, mì Hồng Kông": [
+"Dim sum, Hong Kong noodles",
+"딤섬, 홍콩식 면",
+"点心、港式面",
+"点心、香港麺"
+],
+"Dán phim cách nhiệt ô tô": [
+"Car window tinting",
+"자동차 썬팅",
+"汽车贴膜",
+"カーフィルム施工"
+],
+"Dãy nhà hàng, cà phê bên hồ trung tâm 24,5 ha": [
+"Restaurants and cafés along the 24.5 ha central lake",
+"24.5ha 중앙호수 옆 레스토랑·카페 거리",
+"24.5公顷中央湖畔的餐厅和咖啡馆",
+"24.5haの中央湖沿いのレストラン・カフェ街"
+],
+"Dãy shophouse có nhà hàng, cà phê, siêu thị": [
+"Shophouse row with restaurants, cafés, supermarket",
+"레스토랑·카페·마트가 있는 상가 거리",
+"有餐厅、咖啡馆、超市的商铺街",
+"レストラン・カフェ・スーパーが並ぶ店舗街"
+],
+"Dê các món": [
+"Goat dishes",
+"염소 요리",
+"山羊肉各式菜",
+"ヤギ料理"
+],
+"Dê tái chanh, dê luộc": [
+"Rare goat with lime, boiled goat",
+"라임 염소 육회, 삶은 염소",
+"柠檬生拌山羊肉、白煮山羊肉",
+"ヤギのレア・ライム和え、茹でヤギ"
+],
+"Dịch vụ chăm sóc thú nuôi": [
+"Pet care services",
+"반려동물 케어 서비스",
+"宠物护理服务",
+"ペットケアサービス"
+],
+"Dịch vụ giặt ủi": [
+"Laundry & ironing service",
+"세탁·다림질 서비스",
+"洗衣熨烫服务",
+"洗濯・アイロンサービス"
+],
+"Dịch vụ lốp xe": [
+"Tyre service",
+"타이어 서비스",
+"轮胎服务",
+"タイヤサービス"
+],
+"Dịch vụ sửa chữa điều hòa": [
+"Air-conditioner repair",
+"에어컨 수리",
+"空调维修",
+"エアコン修理"
+],
+"Dịch vụ trông thú cưng": [
+"Pet sitting",
+"반려동물 돌봄",
+"宠物寄养",
+"ペットシッター"
+],
+"Gara ô tô": [
+"Car garage",
+"자동차 정비소",
+"汽车修理厂",
+"自動車整備工場"
+],
+"Giày dép, túi": [
+"Shoes, bags",
+"신발, 가방",
+"鞋、包",
+"靴、バッグ"
+],
+"Giá tham khảo 10/2026, chưa gồm VAT": [
+"Reference prices 10/2026, excl. VAT",
+"참고 가격 2026.10, VAT 별도",
+"参考价 2026年10月，不含增值税",
+"参考価格 2026年10月、税別"
+],
+"Giá tham khảo, tùy gói và chương trình": [
+"Reference prices, depending on package and promotion",
+"참고 가격, 패키지·프로모션에 따라 다름",
+"参考价，视套餐和活动而定",
+"参考価格、プラン・キャンペーンにより異なる"
+],
+"Giặt khô đồ cao cấp, là hơi, giặt gấu bông, giặt đệm, chăn, rèm": [
+"Premium dry cleaning, steam ironing, plush toys, mattresses, blankets, curtains",
+"고급 드라이클리닝, 스팀 다림질, 인형·매트리스·이불·커튼 세탁",
+"高档干洗、蒸汽熨烫、清洗毛绒玩具、床垫、被子、窗帘",
+"高級ドライクリーニング、スチームアイロン、ぬいぐるみ・マットレス・布団・カーテン洗い"
+],
+"Giặt khô, giặt là": [
+"Dry cleaning, laundry",
+"드라이클리닝, 세탁",
+"干洗、洗衣",
+"ドライクリーニング、洗濯"
+],
+"Giặt là": [
+"Laundry",
+"세탁",
+"洗衣",
+"クリーニング"
+],
+"Giặt sofa, thảm, đệm, rèm": [
+"Sofa, carpet, mattress, curtain cleaning",
+"소파·카펫·매트리스·커튼 세탁",
+"沙发、地毯、床垫、窗帘清洗",
+"ソファ・カーペット・マットレス・カーテン洗浄"
+],
+"Giặt tự động": [
+"Self-service laundromat",
+"셀프 빨래방",
+"自助洗衣",
+"コインランドリー"
+],
+"Golf 3D": [
+"3D golf",
+"스크린 골프",
+"3D高尔夫",
+"シミュレーションゴルフ"
+],
+"Gym & bể bơi": [
+"Gym & pool",
+"헬스장·수영장",
+"健身房和泳池",
+"ジム＆プール"
+],
+"Gym, yoga": [
+"Gym, yoga",
+"헬스, 요가",
+"健身、瑜伽",
+"ジム、ヨガ"
+],
+"Gym, yoga, bể bơi": [
+"Gym, yoga, pool",
+"헬스, 요가, 수영장",
+"健身、瑜伽、泳池",
+"ジム、ヨガ、プール"
+],
+"Gà chiên hơn 15 loại sốt, pizza, cơm gà": [
+"Fried chicken with 15+ sauces, pizza, chicken rice",
+"15가지 이상 소스의 치킨, 피자, 닭밥",
+"15种以上酱汁炸鸡、披萨、鸡饭",
+"15種類以上のソースのフライドチキン、ピザ、鶏ご飯"
+],
+"Gà các món": [
+"Chicken dishes",
+"닭 요리",
+"鸡肉各式菜",
+"鶏料理"
+],
+"Gà lắn / cánh / lưng": [
+"Chicken: thighs / wings / backs",
+"닭: 다리 / 날개 / 등",
+"鸡：腿 / 翅 / 背",
+"鶏：もも／手羽／背"
+],
+"Gà rán": [
+"Fried chicken",
+"프라이드치킨",
+"炸鸡",
+"フライドチキン"
+],
+"Gà rán Hàn Quốc": [
+"Korean fried chicken",
+"한국식 치킨",
+"韩式炸鸡",
+"韓国風フライドチキン"
+],
+"Gà rán Hàn Quốc, cơm trộn, tokbokki – món Hàn": [
+"Korean fried chicken, bibimbap, tteokbokki – Korean food",
+"한국 치킨, 비빔밥, 떡볶이 – 한식",
+"韩式炸鸡、拌饭、炒年糕 – 韩国菜",
+"韓国チキン、ビビンバ、トッポッキ – 韓国料理"
+],
+"Gà rán, burger": [
+"Fried chicken, burgers",
+"프라이드치킨, 버거",
+"炸鸡、汉堡",
+"フライドチキン、ハンバーガー"
+],
+"Gà ta các món, mẹt gà": [
+"Free-range chicken dishes, chicken platter",
+"토종닭 요리, 닭 모둠",
+"土鸡各式菜、鸡肉拼盘",
+"地鶏料理、鶏の盛り合わせ"
+],
+"Gà tươi các món, lẩu gà": [
+"Fresh chicken dishes, chicken hotpot",
+"신선한 닭 요리, 닭 전골",
+"鲜鸡各式菜、鸡肉火锅",
+"新鮮な鶏料理、鶏鍋"
+],
+"Gà xào cay Dakgalbi": [
+"Spicy stir-fried chicken dakgalbi",
+"닭갈비",
+"韩式辣炒鸡排",
+"タッカルビ"
+],
+"Gà xào cay Hàn Quốc": [
+"Korean spicy stir-fried chicken",
+"한국식 매운 닭볶음",
+"韩式辣炒鸡",
+"韓国風ピリ辛鶏炒め"
+],
+"Gà đùi": [
+"Chicken thighs",
+"닭다리",
+"鸡腿",
+"鶏もも"
+],
+"Gạch, thiết bị vệ sinh": [
+"Tiles, sanitary ware",
+"타일, 욕실 설비",
+"瓷砖、卫浴",
+"タイル、衛生設備"
+],
+"Gọi món lẻ": [
+"À la carte",
+"단품 주문",
+"单点",
+"単品注文"
+],
+"Gốc Số 2 Hòe Nhai – 30 năm 1 hương vị · bàn ngoài hiên dưới ô": [
+"Original from No. 2 Hòe Nhai – 30 years, one flavour · terrace tables under umbrellas",
+"호에냐이 2번지 원조 – 30년 한결같은 맛 · 파라솔 테라스 좌석",
+"槐街2号老店 – 30年不变的味道 · 遮阳伞下露台座位",
+"ホエニャイ2番地の本店 – 30年変わらぬ味・パラソルのテラス席"
+],
+"Gội đầu dưỡng sinh": [
+"Herbal hair wash",
+"한방 헤드스파",
+"养生洗头",
+"漢方ヘッドスパ"
+],
+"Gội đầu dưỡng sinh, massage, bấm huyệt giảm cân, nail, mi, phun xăm, chăm sóc da": [
+"Herbal hair wash, massage, acupressure slimming, nails, lashes, tattoo makeup, skincare",
+"한방 헤드스파, 마사지, 지압 다이어트, 네일, 속눈썹, 반영구, 피부관리",
+"养生洗头、按摩、穴位减肥、美甲、美睫、纹绣、护肤",
+"漢方ヘッドスパ、マッサージ、ツボ押しダイエット、ネイル、まつ毛、アートメイク、スキンケア"
+],
+"Gội đầu dưỡng sinh, nail": [
+"Herbal hair wash, nails",
+"한방 헤드스파, 네일",
+"养生洗头、美甲",
+"漢方ヘッドスパ、ネイル"
+],
+"Gội đầu, massage": [
+"Hair wash, massage",
+"헤드스파, 마사지",
+"洗头、按摩",
+"ヘッドスパ、マッサージ"
+],
+"Gội đầu, nail": [
+"Hair wash, nails",
+"헤드스파, 네일",
+"洗头、美甲",
+"ヘッドスパ、ネイル"
+],
+"Gội đầu, spa": [
+"Hair wash, spa",
+"헤드스파, 스파",
+"洗头、水疗",
+"ヘッドスパ、スパ"
+],
+"Hair – nail – spa": [
+"Hair – nails – spa",
+"헤어 – 네일 – 스파",
+"美发 – 美甲 – 水疗",
+"ヘア・ネイル・スパ"
+],
+"Hiệu giặt là": [
+"Laundry",
+"세탁소",
+"洗衣店",
+"クリーニング店"
+],
+"Hiệu giặt tự động": [
+"Self-service laundromat",
+"셀프 빨래방",
+"自助洗衣店",
+"コインランドリー"
+],
+"Hiệu làm tóc": [
+"Hair salon",
+"미용실",
+"理发店",
+"美容室"
+],
+"Hiệu thuốc": [
+"Pharmacy",
+"약국",
+"药店",
+"薬局"
+],
+"Hiệu thuốc thú y": [
+"Veterinary pharmacy",
+"동물 약국",
+"兽药店",
+"動物用薬局"
+],
+"Hiệu thuốc, có giao hàng": [
+"Pharmacy, with delivery",
+"약국, 배달 가능",
+"药店，可送货",
+"薬局、配達あり"
+],
+"Hoa tươi": [
+"Fresh flowers",
+"생화",
+"鲜花",
+"生花"
+],
+"Hoa tươi, lan hồ điệp": [
+"Fresh flowers, phalaenopsis orchids",
+"생화, 호접란",
+"鲜花、蝴蝶兰",
+"生花、胡蝶蘭"
+],
+"Hoa, trái cây": [
+"Flowers, fruit",
+"꽃, 과일",
+"鲜花、水果",
+"花、果物"
+],
+"Homestay": [
+"Homestay",
+"홈스테이",
+"民宿",
+"民泊"
+],
+"Homestay, khách sạn": [
+"Homestay, hotel",
+"홈스테이, 호텔",
+"民宿、酒店",
+"民泊、ホテル"
+],
+"Homestay, villa": [
+"Homestay, villa",
+"홈스테이, 빌라",
+"民宿、别墅",
+"民泊、ヴィラ"
+],
+"Hostel": [
+"Hostel",
+"호스텔",
+"青年旅舍",
+"ホステル"
+],
+"Huấn luyện chó": [
+"Dog training",
+"반려견 훈련",
+"训犬",
+"ドッグトレーニング"
+],
+"Hàng trăm quán dọc sông Venice và các dãy phố": [
+"Hundreds of eateries along the Venice river and nearby streets",
+"베니스 운하와 주변 거리에 수백 개의 가게",
+"威尼斯河沿岸和街区上百家店",
+"ベニス運河沿いと周辺に数百の店"
+],
+"Hải sản": [
+"Seafood",
+"해산물",
+"海鲜",
+"シーフード"
+],
+"Hải sản tươi bể Quảng Ninh, cháo hải sản, mỳ/miến xào hải sản, cơm rang hải sản, cút lộn xào me, ốc hương sốt trứng muối, hàu nướng, lẩu và nướng": [
+"Fresh Quảng Ninh seafood from the tank, seafood porridge, seafood fried noodles, seafood fried rice, quail eggs in tamarind, snails in salted-egg sauce, grilled oysters, hotpot and BBQ",
+"꽝닌 활 해산물, 해산물 죽, 해산물 볶음면, 해산물 볶음밥, 메추리알 타마린드 볶음, 소라 솔티드에그 소스, 굴구이, 전골과 구이",
+"广宁鲜活海鲜、海鲜粥、海鲜炒面、海鲜炒饭、罗望子炒鹌鹑蛋、咸蛋黄焗螺、烤生蚝、火锅和烧烤",
+"クアンニン産の活き海鮮、海鮮粥、海鮮焼きそば、海鮮チャーハン、うずら卵のタマリンド炒め、巻貝の塩卵ソース、焼きガキ、鍋と焼き物"
+],
+"Hải sản tươi sống": [
+"Live seafood",
+"활 해산물",
+"鲜活海鲜",
+"活き海鮮"
+],
+"Hải sản, bún – bánh đa hải sản": [
+"Seafood, seafood noodles",
+"해산물, 해산물 쌀국수",
+"海鲜、海鲜米线",
+"シーフード、海鮮麺"
+],
+"Hồ cá koi, tầng 4 yên tĩnh": [
+"Koi pond, quiet 4th floor",
+"잉어 연못, 조용한 4층",
+"锦鲤池，安静的四楼",
+"鯉の池、静かな4階"
+],
+"Inox": [
+"Stainless steel",
+"스테인리스",
+"不锈钢",
+"ステンレス"
+],
+"Izakaya, nướng Nhật": [
+"Izakaya, Japanese grill",
+"이자카야, 일본식 구이",
+"居酒屋、日式烧烤",
+"居酒屋、和風焼き物"
+],
+"Kem dừa, kem xôi, trà sữa": [
+"Coconut ice cream, sticky-rice ice cream, milk tea",
+"코코넛 아이스크림, 찹쌀 아이스크림, 밀크티",
+"椰子冰淇淋、糯米冰淇淋、奶茶",
+"ココナッツアイス、もち米アイス、ミルクティー"
+],
+"Kem que, kem ốc quế": [
+"Ice pops, ice-cream cones",
+"아이스바, 콘 아이스크림",
+"冰棍、甜筒",
+"アイスキャンディー、ソフトクリーム"
+],
+"Kem, trà": [
+"Ice cream, tea",
+"아이스크림, 차",
+"冰淇淋、茶",
+"アイス、お茶"
+],
+"Kem, trà sữa": [
+"Ice cream, milk tea",
+"아이스크림, 밀크티",
+"冰淇淋、奶茶",
+"アイス、ミルクティー"
+],
+"Khu vui chơi trẻ em": [
+"Kids' play area",
+"키즈 놀이터",
+"儿童游乐区",
+"キッズエリア"
+],
+"Khu vui chơi trẻ em, thủy cung": [
+"Kids' play area, aquarium",
+"키즈 놀이터, 아쿠아리움",
+"儿童游乐区、水族馆",
+"キッズエリア、水族館"
+],
+"Khu ăn uống": [
+"Food court",
+"푸드코트",
+"餐饮区",
+"フードコート"
+],
+"Khu ẩm thực, đồ ăn nấu sẵn": [
+"Food court, ready meals",
+"푸드코트, 즉석 반찬",
+"美食区、熟食",
+"フードコート、惣菜"
+],
+"Khách sạn": [
+"Hotel",
+"호텔",
+"酒店",
+"ホテル"
+],
+"Khách sạn 3 sao": [
+"3-star hotel",
+"3성급 호텔",
+"三星级酒店",
+"3つ星ホテル"
+],
+"Khách sạn 4 sao": [
+"4-star hotel",
+"4성급 호텔",
+"四星级酒店",
+"4つ星ホテル"
+],
+"Khách sạn thú cưng": [
+"Pet hotel",
+"반려동물 호텔",
+"宠物酒店",
+"ペットホテル"
+],
+"Khách sạn, homestay": [
+"Hotel, homestay",
+"호텔, 홈스테이",
+"酒店、民宿",
+"ホテル、民泊"
+],
+"Không gian biệt thự": [
+"Villa setting",
+"빌라 공간",
+"别墅空间",
+"ヴィラ空間"
+],
+"Không gian gỗ ấm, rộng, có bàn dài cho nhóm": [
+"Warm, spacious wooden interior with long tables for groups",
+"따뜻하고 넓은 원목 인테리어, 단체용 긴 테이블",
+"温馨宽敞的木质空间，有适合团体的长桌",
+"温かく広い木の空間、グループ向け長テーブルあり"
+],
+"Không gian ngoài trời rộng": [
+"Large outdoor space",
+"넓은 야외 공간",
+"宽敞的户外空间",
+"広い屋外スペース"
+],
+"Không gian ấm cúng": [
+"Cosy space",
+"아늑한 공간",
+"温馨的空间",
+"居心地の良い空間"
+],
+"Ki ốt": [
+"Kiosk",
+"키오스크",
+"售货亭",
+"売店"
+],
+"Kim khí điện nước": [
+"Hardware, electrical & plumbing",
+"철물·전기·배관",
+"五金水电",
+"金物・電気・水道"
+],
+"Kim khí, vật liệu": [
+"Hardware, materials",
+"철물, 자재",
+"五金、材料",
+"金物、資材"
+],
+"Kiến trúc sư": [
+"Architect",
+"건축가",
+"建筑师",
+"建築家"
+],
+"Làm tóc": [
+"Hair",
+"헤어",
+"美发",
+"ヘア"
+],
+"Làm tóc, nail": [
+"Hair, nails",
+"헤어, 네일",
+"美发、美甲",
+"ヘア、ネイル"
+],
+"Làm tóc, spa": [
+"Hair, spa",
+"헤어, 스파",
+"美发、水疗",
+"ヘア、スパ"
+],
+"Lò pizza đốt củi ngay trước cửa, bàn gỗ ngoài hiên": [
+"Wood-fired pizza oven at the door, wooden terrace tables",
+"입구 앞 장작 화덕 피자, 원목 테라스 테이블",
+"门口的柴火披萨炉，木质露台餐桌",
+"店先に薪窯ピザ、木のテラス席"
+],
+"Lòng mề trần giá": [
+"Blanched offal and gizzards with bean sprouts",
+"곱창·모래집 데침과 숙주",
+"烫内脏鸡胗配豆芽",
+"モツ・砂肝のもやし和え"
+],
+"Lông mày, làm đẹp": [
+"Brows, beauty",
+"눈썹, 뷰티",
+"眉毛、美容",
+"眉、美容"
+],
+"Lẩu": [
+"Hotpot",
+"훠궈·전골",
+"火锅",
+"鍋料理"
+],
+"Lẩu Mala": [
+"Mala hotpot",
+"마라 훠궈",
+"麻辣火锅",
+"麻辣鍋"
+],
+"Lẩu Thái, lẩu ếch măng cay, lẩu riêu cua": [
+"Thai hotpot, spicy frog & bamboo-shoot hotpot, crab hotpot",
+"태국식 전골, 개구리 죽순 매운 전골, 게 전골",
+"泰式火锅、酸笋辣田鸡火锅、蟹汤火锅",
+"タイ鍋、カエルとタケノコの辛鍋、カニ鍋"
+],
+"Lẩu Tứ Xuyên": [
+"Sichuan hotpot",
+"쓰촨 훠궈",
+"四川火锅",
+"四川火鍋"
+],
+"Lẩu Tứ Xuyên, mở đến khuya": [
+"Sichuan hotpot, open late",
+"쓰촨 훠궈, 늦게까지 영업",
+"四川火锅，营业到深夜",
+"四川火鍋、深夜営業"
+],
+"Lẩu Tứ Xuyên, phục vụ đến khuya": [
+"Sichuan hotpot, served late",
+"쓰촨 훠궈, 늦게까지 영업",
+"四川火锅，营业到深夜",
+"四川火鍋、深夜営業"
+],
+"Lẩu băng chuyền": [
+"Conveyor-belt hotpot",
+"회전 훠궈",
+"回转火锅",
+"回転鍋"
+],
+"Lẩu băng chuyền Đài Loan": [
+"Taiwanese conveyor-belt hotpot",
+"대만식 회전 훠궈",
+"台湾回转火锅",
+"台湾式回転鍋"
+],
+"Lẩu cua đồng": [
+"Paddy-crab hotpot",
+"논게 전골",
+"田蟹火锅",
+"田ガニ鍋"
+],
+"Lẩu dê": [
+"Goat hotpot",
+"염소 전골",
+"山羊肉火锅",
+"ヤギ鍋"
+],
+"Lẩu hấp kiểu Hồng Kông: cá, nghêu, ốc, nấm": [
+"Hong Kong steam hotpot: fish, clams, snails, mushrooms",
+"홍콩식 찜 훠궈: 생선, 조개, 소라, 버섯",
+"港式蒸汽火锅：鱼、蛤蜊、螺、蘑菇",
+"香港式蒸し鍋：魚、アサリ、巻貝、きのこ"
+],
+"Lẩu hấp thủy nhiệt Hồng Kông": [
+"Hong Kong steam hotpot",
+"홍콩식 찜 훠궈",
+"港式蒸汽火锅",
+"香港式蒸し鍋"
+],
+"Lẩu nấm": [
+"Mushroom hotpot",
+"버섯 전골",
+"菌菇火锅",
+"きのこ鍋"
+],
+"Lẩu tươi tự chọn": [
+"Pick-your-own fresh hotpot",
+"직접 고르는 신선 훠궈",
+"自选鲜料火锅",
+"具材を選べる鍋"
+],
+"Lẩu Đài Loan": [
+"Taiwanese hotpot",
+"대만식 훠궈",
+"台湾火锅",
+"台湾鍋"
+],
+"Lẩu Đài Loan, quầy sốt – rau – tráng miệng": [
+"Taiwanese hotpot, sauce – vegetable – dessert bar",
+"대만식 훠궈, 소스·채소·디저트 바",
+"台湾火锅，酱料·蔬菜·甜品自助台",
+"台湾鍋、ソース・野菜・デザートバー"
+],
+"Lẩu ốc 299k – 499k (12/2026)": [
+"Snail hotpot 299k – 499k (12/2026)",
+"달팽이 전골 29.9만~49.9만 동 (2026.12)",
+"螺蛳火锅29.9万–49.9万越南盾（2026年12月）",
+"タニシ鍋29.9万〜49.9万ドン（2026年12月）"
+],
+"Lẩu, nướng": [
+"Hotpot, BBQ",
+"훠궈, 구이",
+"火锅、烧烤",
+"鍋、焼き物"
+],
+"Lẩu, nướng Hàn Quốc": [
+"Hotpot, Korean BBQ",
+"훠궈, 한국식 고기구이",
+"火锅、韩式烤肉",
+"鍋、韓国焼肉"
+],
+"Massage Nhật": [
+"Japanese massage",
+"일본식 마사지",
+"日式按摩",
+"和式マッサージ"
+],
+"Massage trị liệu": [
+"Therapeutic massage",
+"테라피 마사지",
+"理疗按摩",
+"整体マッサージ"
+],
+"Massage, cắt tóc": [
+"Massage, haircut",
+"마사지, 이발",
+"按摩、理发",
+"マッサージ、カット"
+],
+"Matcha": [
+"Matcha",
+"말차",
+"抹茶",
+"抹茶"
+],
+"Miễn phí": [
+"Free",
+"무료",
+"免费",
+"無料"
+],
+"Mì ramen Nhật": [
+"Japanese ramen",
+"일본 라멘",
+"日式拉面",
+"ラーメン"
+],
+"Món Bắc": [
+"Northern Vietnamese dishes",
+"베트남 북부 요리",
+"越南北部菜",
+"ベトナム北部料理"
+],
+"Món Huế": [
+"Huế dishes",
+"후에 요리",
+"顺化菜",
+"フエ料理"
+],
+"Món Hàn Quốc": [
+"Korean food",
+"한식",
+"韩国菜",
+"韓国料理"
+],
+"Món Hàn Quốc và món Anh": [
+"Korean and British food",
+"한식과 영국 요리",
+"韩国菜和英国菜",
+"韓国料理とイギリス料理"
+],
+"Món Nhật": [
+"Japanese food",
+"일식",
+"日本料理",
+"和食"
+],
+"Món Quảng Đông, dimsum": [
+"Cantonese food, dim sum",
+"광둥 요리, 딤섬",
+"粤菜、点心",
+"広東料理、点心"
+],
+"Món Thái": [
+"Thai food",
+"태국 요리",
+"泰国菜",
+"タイ料理"
+],
+"Món Thái, châu Á": [
+"Thai & Asian food",
+"태국·아시아 요리",
+"泰国菜、亚洲菜",
+"タイ・アジア料理"
+],
+"Món Thái, tráng miệng Thái": [
+"Thai food, Thai desserts",
+"태국 요리, 태국 디저트",
+"泰国菜、泰式甜品",
+"タイ料理、タイのデザート"
+],
+"Món Trung Hoa": [
+"Chinese food",
+"중국 요리",
+"中国菜",
+"中華料理"
+],
+"Món Tây Bắc": [
+"Northwest Vietnamese highland dishes",
+"베트남 서북부 요리",
+"越南西北菜",
+"ベトナム西北部料理"
+],
+"Món Việt": [
+"Vietnamese food",
+"베트남 요리",
+"越南菜",
+"ベトナム料理"
+],
+"Món Việt 3 miền, có món chay": [
+"Vietnamese food from all three regions, vegetarian options",
+"베트남 3지역 요리, 채식 메뉴 있음",
+"越南三地菜，有素食",
+"ベトナム3地方の料理、ベジタリアンあり"
+],
+"Món Việt ba miền": [
+"Vietnamese food from all three regions",
+"베트남 3지역 요리",
+"越南三地菜",
+"ベトナム3地方の料理"
+],
+"Món Việt, bánh tráng cuốn": [
+"Vietnamese food, rice-paper rolls",
+"베트남 요리, 라이스페이퍼 롤",
+"越南菜、米纸卷",
+"ベトナム料理、ライスペーパー巻き"
+],
+"Món Việt, cơm gia đình, phở, cua rang muối": [
+"Vietnamese food, home-style rice, phở, salt-roasted crab",
+"베트남 요리, 가정식 백반, 퍼, 소금 게볶음",
+"越南菜、家常饭、河粉、椒盐蟹",
+"ベトナム料理、家庭料理定食、フォー、カニの塩炒め"
+],
+"Món Việt, món Hà Nội": [
+"Vietnamese food, Hanoi dishes",
+"베트남 요리, 하노이 요리",
+"越南菜、河内菜",
+"ベトナム料理、ハノイ料理"
+],
+"Món Việt, món Á": [
+"Vietnamese & Asian food",
+"베트남·아시아 요리",
+"越南菜、亚洲菜",
+"ベトナム・アジア料理"
+],
+"Món Việt, view sông": [
+"Vietnamese food, river view",
+"베트남 요리, 강 전망",
+"越南菜、河景",
+"ベトナム料理、リバービュー"
+],
+"Món Việt, đặc sản đồng quê": [
+"Vietnamese food, countryside specialties",
+"베트남 요리, 시골 특산",
+"越南菜、田园特色",
+"ベトナム料理、田舎の名物"
+],
+"Món miền Trung": [
+"Central Vietnamese dishes",
+"베트남 중부 요리",
+"越南中部菜",
+"ベトナム中部料理"
+],
+"Món miền Tây": [
+"Mekong Delta dishes",
+"메콩 델타 요리",
+"越南西部（湄公河）菜",
+"メコンデルタ料理"
+],
+"Món nhậu": [
+"Bar food",
+"술안주",
+"下酒菜",
+"おつまみ料理"
+],
+"Món nhậu, lẩu, nướng": [
+"Bar food, hotpot, BBQ",
+"술안주, 훠궈, 구이",
+"下酒菜、火锅、烧烤",
+"おつまみ、鍋、焼き物"
+],
+"Món nhậu, món Việt": [
+"Bar food, Vietnamese dishes",
+"술안주, 베트남 요리",
+"下酒菜、越南菜",
+"おつまみ、ベトナム料理"
+],
+"Món nướng": [
+"Grilled dishes",
+"구이 요리",
+"烧烤",
+"焼き物"
+],
+"Món vùng cao, món dân tộc": [
+"Highland & ethnic minority dishes",
+"고산지대·소수민족 요리",
+"高原及少数民族菜",
+"山岳地帯・少数民族料理"
+],
+"Món Á – Việt": [
+"Asian – Vietnamese food",
+"아시아·베트남 요리",
+"亚洲·越南菜",
+"アジア・ベトナム料理"
+],
+"Món Á – Âu, set ăn sáng, rượu vang": [
+"Asian – Western food, breakfast sets, wine",
+"아시아·서양 요리, 아침 세트, 와인",
+"亚洲·西式菜、早餐套餐、葡萄酒",
+"アジア・洋食、モーニングセット、ワイン"
+],
+"Món Á – Âu, view biển tạo sóng": [
+"Asian – Western food, wave-pool view",
+"아시아·서양 요리, 인공 파도 해변 전망",
+"亚洲·西式菜、人造浪海滩景观",
+"アジア・洋食、人工ビーチの眺め"
+],
+"Món Âu – Á, đồ uống": [
+"Western – Asian food, drinks",
+"서양·아시아 요리, 음료",
+"西式·亚洲菜、饮品",
+"洋食・アジア料理、ドリンク"
+],
+"Món Âu, sân vườn": [
+"Western food, garden",
+"양식, 정원",
+"西餐、花园",
+"洋食、庭園"
+],
+"Món Âu, sườn nướng": [
+"Western food, grilled ribs",
+"양식, 폭립",
+"西餐、烤排骨",
+"洋食、スペアリブ"
+],
+"Món Âu, sườn, pizza": [
+"Western food, ribs, pizza",
+"양식, 립, 피자",
+"西餐、排骨、披萨",
+"洋食、スペアリブ、ピザ"
+],
+"Món ăn gia đình": [
+"Family dishes",
+"가정식",
+"家常菜",
+"家庭料理"
+],
+"Món ăn nhanh, ăn vặt giá mềm": [
+"Fast food, cheap snacks",
+"패스트푸드, 저렴한 간식",
+"快餐、平价小吃",
+"ファストフード、お手頃軽食"
+],
+"Món Ấn Độ: cà ri, bánh naan": [
+"Indian food: curry, naan",
+"인도 요리: 커리, 난",
+"印度菜：咖喱、馕",
+"インド料理：カレー、ナン"
+],
+"Măng + mọc": [
+"Bamboo shoots + pork balls",
+"죽순 + 완자",
+"竹笋 + 肉丸",
+"タケノコ＋肉団子"
+],
+"Mở từ 6h sáng, bán mang về, free ship quanh Ecopark": [
+"Opens 6am, takeaway, free delivery around Ecopark",
+"오전 6시 오픈, 포장, Ecopark 내 무료 배달",
+"早上6点开门，可外带，Ecopark内免费送餐",
+"朝6時開店、持ち帰り、Ecopark内無料配達"
+],
+"Mỳ gà tần": [
+"Herbal braised chicken noodles",
+"약재 닭고기 국수",
+"炖鸡面",
+"薬膳鶏麺"
+],
+"Mỹ phẩm & spa": [
+"Cosmetics & spa",
+"화장품·스파",
+"化妆品与水疗",
+"化粧品＆スパ"
+],
+"Mỹ phẩm Hàn Quốc": [
+"Korean cosmetics",
+"한국 화장품",
+"韩国化妆品",
+"韓国コスメ"
+],
+"Mỹ phẩm, làm đẹp": [
+"Cosmetics, beauty",
+"화장품, 뷰티",
+"化妆品、美容",
+"化粧品、美容"
+],
+"Nail": [
+"Nails",
+"네일",
+"美甲",
+"ネイル"
+],
+"Nail, làm tóc": [
+"Nails, hair",
+"네일, 헤어",
+"美甲、美发",
+"ネイル、ヘア"
+],
+"Nail, làm đẹp": [
+"Nails, beauty",
+"네일, 뷰티",
+"美甲、美容",
+"ネイル、美容"
+],
+"Nail, mi": [
+"Nails, lashes",
+"네일, 속눈썹",
+"美甲、美睫",
+"ネイル、まつ毛"
+],
+"Nail, mi, làm tóc": [
+"Nails, lashes, hair",
+"네일, 속눈썹, 헤어",
+"美甲、美睫、美发",
+"ネイル、まつ毛、ヘア"
+],
+"Nail, mi, makeup": [
+"Nails, lashes, makeup",
+"네일, 속눈썹, 메이크업",
+"美甲、美睫、化妆",
+"ネイル、まつ毛、メイク"
+],
+"Nail, mi, spa": [
+"Nails, lashes, spa",
+"네일, 속눈썹, 스파",
+"美甲、美睫、水疗",
+"ネイル、まつ毛、スパ"
+],
+"Nail, spa": [
+"Nails, spa",
+"네일, 스파",
+"美甲、水疗",
+"ネイル、スパ"
+],
+"Nem bùi 35k · nem tai 39k · nem chua 80k/chục (12/2026)": [
+"Nem bùi 35k · pork-ear nem 39k · fermented pork nem 80k/10 pcs (12/2026)",
+"넴부이 3.5만 · 돼지귀 넴 3.9만 · 넴쭈아 10개 8만 동 (2026.12)",
+"肉卷3.5万 · 猪耳肉卷3.9万 · 酸肉卷每10个8万越南盾（2026年12月）",
+"ネムブイ3.5万・豚耳ネム3.9万・ネムチュア10個8万ドン（2026年12月）"
+],
+"Ngan các món, bún ngan": [
+"Muscovy duck dishes, duck noodle soup",
+"머스코비오리 요리, 오리 쌀국수",
+"番鸭各式菜、番鸭米线",
+"バリケン料理、バリケン麺"
+],
+"Ngan, bún miến ngan": [
+"Muscovy duck, duck noodles",
+"머스코비오리, 오리 국수",
+"番鸭、番鸭米线粉丝",
+"バリケン、バリケン麺"
+],
+"Nghỉ thứ Hai": [
+"Closed Mondays",
+"월요일 휴무",
+"周一休息",
+"月曜定休"
+],
+"Ngân hàng": [
+"Bank",
+"은행",
+"银行",
+"銀行"
+],
+"Ngân hàng – chi nhánh": [
+"Bank – branch",
+"은행 – 지점",
+"银行 – 支行",
+"銀行 – 支店"
+],
+"Nha khoa": [
+"Dental clinic",
+"치과",
+"牙科",
+"歯科"
+],
+"Nhiều nhà hàng, cà phê quanh quảng trường": [
+"Many restaurants and cafés around the square",
+"광장 주변에 레스토랑·카페 다수",
+"广场周边有许多餐厅和咖啡馆",
+"広場周辺に多数のレストラン・カフェ"
+],
+"Nhiều tầng: đồ ăn Âu, Á, cà phê": [
+"Several floors: Western, Asian food, coffee",
+"여러 층: 양식, 아시아 요리, 커피",
+"多层：西餐、亚洲菜、咖啡",
+"複数フロア：洋食、アジア料理、コーヒー"
+],
+"Nhà cung cấp phụ kiện nội thất": [
+"Furniture fittings supplier",
+"가구 부자재 공급",
+"家具配件供应商",
+"家具部材サプライヤー"
+],
+"Nhà hàng": [
+"Restaurant",
+"레스토랑",
+"餐厅",
+"レストラン"
+],
+"Nhà nghỉ": [
+"Guesthouse",
+"모텔",
+"旅馆",
+"ゲストハウス"
+],
+"Nhà sản xuất nội thất": [
+"Furniture manufacturer",
+"가구 제조사",
+"家具制造商",
+"家具メーカー"
+],
+"Nhà thi đấu": [
+"Sports arena",
+"체육관",
+"体育馆",
+"体育館"
+],
+"Nhà thiết kế nội thất": [
+"Interior designer",
+"인테리어 디자이너",
+"室内设计师",
+"インテリアデザイナー"
+],
+"Nhà thuốc": [
+"Pharmacy",
+"약국",
+"药店",
+"薬局"
+],
+"Nhà thuốc đông y": [
+"Traditional medicine pharmacy",
+"한약방",
+"中药店",
+"漢方薬局"
+],
+"Nhà thầu": [
+"Contractor",
+"시공업체",
+"承包商",
+"施工業者"
+],
+"Nướng Hàn Quốc": [
+"Korean BBQ",
+"한국식 고기구이",
+"韩式烤肉",
+"韓国焼肉"
+],
+"Nướng Nhật": [
+"Japanese BBQ",
+"일본식 구이",
+"日式烤肉",
+"焼肉（和風）"
+],
+"Nướng kiểu Nhật: bò, ba chỉ, đùi gà": [
+"Japanese-style grill: beef, pork belly, chicken thigh",
+"일본식 구이: 소고기, 삼겹살, 닭다리",
+"日式烧烤：牛肉、五花肉、鸡腿",
+"和風焼き物：牛肉、豚バラ、鶏もも"
+],
+"Nướng, BBQ hun khói": [
+"Grill, smoked BBQ",
+"구이, 훈제 바비큐",
+"烧烤、烟熏烤肉",
+"グリル、スモークBBQ"
+],
+"Nối mi": [
+"Eyelash extensions",
+"속눈썹 연장",
+"嫁接睫毛",
+"まつ毛エクステ"
+],
+"Nội thất": [
+"Furniture",
+"가구",
+"家具",
+"家具"
+],
+"Nội thất theo yêu cầu": [
+"Custom furniture",
+"맞춤 가구",
+"定制家具",
+"オーダー家具"
+],
+"Nội thất văn phòng": [
+"Office furniture",
+"사무용 가구",
+"办公家具",
+"オフィス家具"
+],
+"Nộm gà xé phay": [
+"Shredded chicken salad",
+"닭고기 샐러드",
+"手撕鸡沙拉",
+"裂き鶏のサラダ"
+],
+"Onsen & spa": [
+"Onsen & spa",
+"온천 & 스파",
+"温泉与水疗",
+"温泉＆スパ"
+],
+"Pet shop & spa": [
+"Pet shop & spa",
+"반려동물 용품·스파",
+"宠物店及美容",
+"ペットショップ＆スパ"
+],
+"Pet shop, spa": [
+"Pet shop, spa",
+"반려동물 용품, 스파",
+"宠物店、美容",
+"ペットショップ、スパ"
+],
+"Phòng khám": [
+"Clinic",
+"의원",
+"诊所",
+"クリニック"
+],
+"Phòng khám & spa thú cưng": [
+"Vet clinic & pet spa",
+"동물병원 & 반려동물 스파",
+"宠物诊所及美容",
+"動物病院＆ペットスパ"
+],
+"Phòng khám chuyên khoa": [
+"Specialist clinic",
+"전문 의원",
+"专科诊所",
+"専門クリニック"
+],
+"Phòng khám da liễu": [
+"Dermatology clinic",
+"피부과",
+"皮肤科诊所",
+"皮膚科"
+],
+"Phòng khám mắt": [
+"Eye clinic",
+"안과",
+"眼科诊所",
+"眼科"
+],
+"Phòng khám nha khoa": [
+"Dental clinic",
+"치과",
+"牙科诊所",
+"歯科医院"
+],
+"Phòng khám nhi": [
+"Paediatric clinic",
+"소아과",
+"儿科诊所",
+"小児科"
+],
+"Phòng khám nhi khoa": [
+"Paediatric clinic",
+"소아과",
+"儿科诊所",
+"小児科"
+],
+"Phòng khám sản phụ khoa": [
+"Obstetrics & gynaecology clinic",
+"산부인과",
+"妇产科诊所",
+"産婦人科"
+],
+"Phòng khám tai mũi họng": [
+"ENT clinic",
+"이비인후과",
+"耳鼻喉科诊所",
+"耳鼻咽喉科"
+],
+"Phòng khám thú y": [
+"Vet clinic",
+"동물병원",
+"宠物诊所",
+"動物病院"
+],
+"Phòng khám đa khoa": [
+"General clinic",
+"종합 의원",
+"综合诊所",
+"総合クリニック"
+],
+"Phòng khám đa khoa, đặt lịch qua app Medpro": [
+"General clinic, book via the Medpro app",
+"종합 의원, Medpro 앱으로 예약",
+"综合诊所，可通过 Medpro 应用预约",
+"総合クリニック、Medproアプリで予約"
+],
+"Phòng khám đông y": [
+"Traditional medicine clinic",
+"한의원",
+"中医诊所",
+"漢方クリニック"
+],
+"Phòng khám đông y, dưỡng sinh": [
+"Traditional medicine clinic, wellness",
+"한의원, 건강관리",
+"中医诊所、养生",
+"漢方クリニック、養生"
+],
+"Phòng tiêm vắc xin": [
+"Vaccination clinic",
+"예방접종 센터",
+"疫苗接种点",
+"予防接種センター"
+],
+"Phòng trưng bày": [
+"Showroom",
+"쇼룸",
+"展厅",
+"ショールーム"
+],
+"Phòng tập Pilates": [
+"Pilates studio",
+"필라테스 스튜디오",
+"普拉提馆",
+"ピラティススタジオ"
+],
+"Phòng tập giảm cân cho nữ": [
+"Women's weight-loss gym",
+"여성 다이어트 피트니스",
+"女性减脂健身房",
+"女性専用ダイエットジム"
+],
+"Phòng tập gym": [
+"Gym",
+"헬스장",
+"健身房",
+"ジム"
+],
+"Phòng tập thể dục": [
+"Fitness studio",
+"피트니스",
+"健身房",
+"フィットネス"
+],
+"Phù hợp tiếp khách, kỷ niệm": [
+"Good for business meals and celebrations",
+"접대·기념일에 적합",
+"适合宴请和纪念日",
+"接待・記念日向き"
+],
+"Phố phong cách Hàn Quốc, quán ăn Hàn": [
+"Korean-style street, Korean restaurants",
+"한국풍 거리, 한식당",
+"韩式风情街，韩国餐厅",
+"韓国風の街並み、韓国料理店"
+],
+"Phố ẩm thực Việt": [
+"Vietnamese food street",
+"베트남 먹자골목",
+"越南美食街",
+"ベトナムグルメ街"
+],
+"Phở": [
+"Phở",
+"퍼(쌀국수)",
+"河粉",
+"フォー"
+],
+"Phở bò": [
+"Beef phở",
+"소고기 쌀국수",
+"牛肉河粉",
+"牛肉フォー"
+],
+"Phở bò Vân Cù": [
+"Vân Cù beef phở",
+"번꾸 소고기 쌀국수",
+"云渠牛肉河粉",
+"ヴァンクー牛肉フォー"
+],
+"Phở bò kiểu Hà Nội, nước dùng thanh": [
+"Hanoi-style beef phở, light broth",
+"하노이식 소고기 쌀국수, 맑은 육수",
+"河内式牛肉河粉，汤头清淡",
+"ハノイ風牛肉フォー、あっさりスープ"
+],
+"Phở bò tái lăn trứ danh 13 Lò Đúc, quẩy giòn, nước mía": [
+"Famous 13 Lò Đúc seared-beef phở, crispy dough sticks, sugarcane juice",
+"로둑 13번지의 유명한 볶은 소고기 쌀국수, 꽈이(튀긴 빵), 사탕수수 주스",
+"著名的炉铎街13号炒牛肉河粉、油条、甘蔗汁",
+"有名なロードゥック13番地の炒め牛肉フォー、揚げパン、サトウキビジュース"
+],
+"Phở bò, bò nhúng dấm": [
+"Beef phở, beef in vinegar hotpot",
+"소고기 쌀국수, 식초 샤브샤브",
+"牛肉河粉、醋涮牛肉",
+"牛肉フォー、牛肉の酢しゃぶ"
+],
+"Phở bò, bún": [
+"Beef phở, bún",
+"소고기 쌀국수, 분",
+"牛肉河粉、米线",
+"牛肉フォー、ブン"
+],
+"Phở bò, lẩu, món ăn trưa – tối": [
+"Beef phở, hotpot, lunch & dinner dishes",
+"소고기 쌀국수, 훠궈, 점심·저녁 메뉴",
+"牛肉河粉、火锅、午晚餐",
+"牛肉フォー、鍋、ランチ・ディナー"
+],
+"Phở gà, bún gà": [
+"Chicken phở, chicken noodle soup",
+"닭고기 쌀국수, 닭 분",
+"鸡肉河粉、鸡肉米线",
+"鶏フォー、鶏のブン"
+],
+"Phở gà, cháo gà, cơm đảo gà, mẹt gà": [
+"Chicken phở, chicken porridge, tossed chicken rice, chicken platter",
+"닭 쌀국수, 닭죽, 닭 볶음밥, 닭 모둠",
+"鸡肉河粉、鸡粥、炒鸡饭、鸡肉拼盘",
+"鶏フォー、鶏粥、鶏の混ぜご飯、鶏の盛り合わせ"
+],
+"Phở gà, gà Đông Tảo": [
+"Chicken phở, Đông Tảo chicken",
+"닭 쌀국수, 동따오 닭",
+"鸡肉河粉、东涛鸡",
+"鶏フォー、ドンタオ鶏"
+],
+"Phở gà, miến gà": [
+"Chicken phở, chicken glass noodles",
+"닭 쌀국수, 닭 당면",
+"鸡肉河粉、鸡肉粉丝",
+"鶏フォー、鶏春雨"
+],
+"Phở gà, phở trộn, cháo gà, bún – miến – mì – xôi gà, nộm gà xé phay": [
+"Chicken phở, mixed phở, chicken porridge, chicken bún/glass noodles/noodles/sticky rice, shredded chicken salad",
+"닭 쌀국수, 비빔 퍼, 닭죽, 닭 분·당면·면·찹쌀밥, 닭고기 샐러드",
+"鸡肉河粉、拌河粉、鸡粥、鸡肉米线/粉丝/面/糯米饭、手撕鸡沙拉",
+"鶏フォー、和えフォー、鶏粥、鶏のブン・春雨・麺・おこわ、裂き鶏サラダ"
+],
+"Phở sốt vang, bún giả cầy, đồ ăn sáng": [
+"Beef stew phở, mock-dog pork stew noodles, breakfast",
+"와인 소스 퍼, 분자까이, 아침 식사",
+"红酒炖牛肉河粉、仿狗肉米线、早餐",
+"ワイン煮込みフォー、ブンザーカイ、朝食"
+],
+"Phở, bún": [
+"Phở, bún",
+"퍼, 분",
+"河粉、米线",
+"フォー、ブン"
+],
+"Phở, bún, lẩu": [
+"Phở, bún, hotpot",
+"퍼, 분, 훠궈",
+"河粉、米线、火锅",
+"フォー、ブン、鍋"
+],
+"Phở, bún, xôi, cơm": [
+"Phở, bún, sticky rice, rice",
+"퍼, 분, 찹쌀밥, 밥",
+"河粉、米线、糯米饭、米饭",
+"フォー、ブン、おこわ、ご飯"
+],
+"Phở, món Việt": [
+"Phở, Vietnamese dishes",
+"퍼, 베트남 요리",
+"河粉、越南菜",
+"フォー、ベトナム料理"
+],
+"Phở/bún/miến/cháo gà lườn": [
+"Chicken breast phở/bún/glass noodles/porridge",
+"닭가슴살 퍼·분·당면·죽",
+"鸡胸肉河粉/米线/粉丝/粥",
+"鶏むね肉のフォー・ブン・春雨・粥"
+],
+"Phụ kiện nội thất": [
+"Furniture accessories",
+"인테리어 소품",
+"家居配件",
+"インテリア小物"
+],
+"Phụ kiện thời trang": [
+"Fashion accessories",
+"패션 액세서리",
+"时尚配饰",
+"ファッション小物"
+],
+"Phụ kiện điện thoại": [
+"Phone accessories",
+"휴대폰 액세서리",
+"手机配件",
+"スマホアクセサリー"
+],
+"Phụ kiện, chăm sóc thú cưng": [
+"Pet accessories & care",
+"반려동물 용품·케어",
+"宠物配件与护理",
+"ペット用品・ケア"
+],
+"Phụ kiện, spa chó mèo": [
+"Pet accessories, dog & cat spa",
+"반려동물 용품, 강아지·고양이 스파",
+"宠物配件、猫狗美容",
+"ペット用品、犬猫スパ"
+],
+"Pilates": [
+"Pilates",
+"필라테스",
+"普拉提",
+"ピラティス"
+],
+"Pizza": [
+"Pizza",
+"피자",
+"披萨",
+"ピザ"
+],
+"Pizza nướng lò củi": [
+"Wood-fired pizza",
+"화덕 피자",
+"柴火披萨",
+"薪窯ピザ"
+],
+"Pizza, BBQ": [
+"Pizza, BBQ",
+"피자, 바비큐",
+"披萨、烧烤",
+"ピザ、BBQ"
+],
+"Pizza, bít tết": [
+"Pizza, steak",
+"피자, 스테이크",
+"披萨、牛排",
+"ピザ、ステーキ"
+],
+"Pizza, mì Ý": [
+"Pizza, pasta",
+"피자, 파스타",
+"披萨、意面",
+"ピザ、パスタ"
+],
+"Pizza, mì Ý, món Ý": [
+"Pizza, pasta, Italian food",
+"피자, 파스타, 이탈리아 요리",
+"披萨、意面、意大利菜",
+"ピザ、パスタ、イタリア料理"
+],
+"Pizza, món Ý": [
+"Pizza, Italian food",
+"피자, 이탈리아 요리",
+"披萨、意大利菜",
+"ピザ、イタリア料理"
+],
+"Pizza, pasta, steak": [
+"Pizza, pasta, steak",
+"피자, 파스타, 스테이크",
+"披萨、意面、牛排",
+"ピザ、パスタ、ステーキ"
+],
+"Quà tặng": [
+"Gifts",
+"선물",
+"礼品",
+"ギフト"
+],
+"Quán 2 tầng, rộng": [
+"Spacious two-storey place",
+"넓은 2층 가게",
+"宽敞的两层店",
+"広い2階建て"
+],
+"Quán mới mở (12/2026). Mặt kính 2 tầng rộng, bàn ngoài hiên dưới mái che lớn, sân rộng hàng cọ": [
+"Newly opened (12/2026). Two-storey glass front, terrace tables under a large awning, wide yard with palms",
+"신규 오픈(2026.12). 2층 통유리, 큰 차양 아래 테라스, 야자수가 있는 넓은 마당",
+"新开业（2026年12月）。两层落地玻璃，大遮阳棚下的露台座位，种满棕榈的大院子",
+"新規オープン（2026年12月）。2階建てガラス張り、大きなひさしのテラス席、ヤシの並ぶ広い庭"
+],
+"Quán rộng, có bàn trong nhà và ngoài hiên dưới mái che · trên Google Maps tên là Việt Tre Quán": [
+"Spacious, indoor tables and terrace under an awning · listed on Google Maps as Việt Tre Quán",
+"넓은 가게, 실내와 차양 아래 테라스 좌석 · 구글 지도 이름은 Việt Tre Quán",
+"店面宽敞，有室内和遮阳棚露台座位 · 谷歌地图名称为 Việt Tre Quán",
+"広い店内とひさし付きテラス席・Googleマップでの名前は Việt Tre Quán"
+],
+"Quán rộng, thoáng": [
+"Spacious and airy",
+"넓고 쾌적함",
+"宽敞通风",
+"広々として開放的"
+],
+"Quần áo công sở": [
+"Office wear",
+"오피스룩",
+"职业装",
+"オフィスウェア"
+],
+"Quần áo thể thao": [
+"Sportswear",
+"스포츠웨어",
+"运动服",
+"スポーツウェア"
+],
+"Quần áo trẻ em": [
+"Children's clothing",
+"아동복",
+"童装",
+"子供服"
+],
+"Quẩy nóng": [
+"Hot fried dough sticks",
+"갓 튀긴 꽈이",
+"热油条",
+"揚げたて揚げパン"
+],
+"Rượu vang, rượu mạnh": [
+"Wine, spirits",
+"와인, 양주",
+"葡萄酒、烈酒",
+"ワイン、洋酒"
+],
+"Rạp chiếu phim": [
+"Cinema",
+"영화관",
+"电影院",
+"映画館"
+],
+"Rửa xe": [
+"Car wash",
+"세차",
+"洗车",
+"洗車"
+],
+"Rửa xe tự phục vụ": [
+"Self-service car wash",
+"셀프 세차",
+"自助洗车",
+"セルフ洗車"
+],
+"Rửa xe ô tô": [
+"Car wash",
+"자동차 세차",
+"汽车清洗",
+"洗車"
+],
+"Rửa xe ô tô (Eneos × Petrolimex)": [
+"Car wash (Eneos × Petrolimex)",
+"자동차 세차 (Eneos × Petrolimex)",
+"汽车清洗（Eneos × Petrolimex）",
+"洗車（Eneos × Petrolimex）"
+],
+"Rửa xe, chăm sóc ô tô": [
+"Car wash, car care",
+"세차, 자동차 관리",
+"洗车、汽车养护",
+"洗車、カーケア"
+],
+"Rửa xe, detailing": [
+"Car wash, detailing",
+"세차, 디테일링",
+"洗车、精洗",
+"洗車、ディテーリング"
+],
+"Rửa xe, sửa ô tô": [
+"Car wash, car repair",
+"세차, 자동차 수리",
+"洗车、修车",
+"洗車、車修理"
+],
+"Salon tóc": [
+"Hair salon",
+"헤어살롱",
+"美发沙龙",
+"ヘアサロン"
+],
+"Set bò tươi Ngũ Tuyền": [
+"Ngũ Tuyền fresh beef set",
+"우취안 신선 소고기 세트",
+"五泉鲜牛肉套餐",
+"五泉 鮮牛肉セット"
+],
+"Set bò tươi Tứ Xuyên": [
+"Sichuan fresh beef set",
+"쓰촨 신선 소고기 세트",
+"四川鲜牛肉套餐",
+"四川 鮮牛肉セット"
+],
+"Showroom đồ gia dụng Bosch": [
+"Bosch home appliance showroom",
+"보쉬 가전 쇼룸",
+"博世家电展厅",
+"ボッシュ家電ショールーム"
+],
+"Siêu thị": [
+"Supermarket",
+"마트",
+"超市",
+"スーパー"
+],
+"Siêu thị Hàn Quốc": [
+"Korean supermarket",
+"한국 마트",
+"韩国超市",
+"韓国スーパー"
+],
+"Siêu thị Trung Quốc": [
+"Chinese supermarket",
+"중국 마트",
+"中国超市",
+"中国系スーパー"
+],
+"Siêu thị mini": [
+"Mini supermarket",
+"미니마트",
+"小超市",
+"ミニスーパー"
+],
+"Siêu thị mẹ & bé": [
+"Mother & baby store",
+"유아용품 마트",
+"母婴超市",
+"ベビー用品店"
+],
+"Siêu thị mẹ và bé": [
+"Mother & baby store",
+"유아용품 마트",
+"母婴超市",
+"ベビー用品店"
+],
+"Siêu thị thực phẩm sạch (Công ty Bảo Hoa)": [
+"Clean-food supermarket (Bảo Hoa Co.)",
+"안심 식품 마트 (Bảo Hoa사)",
+"安全食品超市（宝华公司）",
+"安心食品スーパー（Bảo Hoa社）"
+],
+"Siêu thị tiện lợi": [
+"Convenience store",
+"편의점",
+"便利超市",
+"コンビニ"
+],
+"Siêu thị điện máy": [
+"Electronics superstore",
+"가전 매장",
+"电器超市",
+"家電量販店"
+],
+"Siêu thị đồ gia dụng Nhật": [
+"Japanese homeware store",
+"일본 생활용품점",
+"日本家居用品店",
+"日本の生活用品店"
+],
+"Spa": [
+"Spa",
+"스파",
+"水疗",
+"スパ"
+],
+"Spa chăm sóc da": [
+"Skincare spa",
+"피부관리 스파",
+"护肤水疗",
+"スキンケアスパ"
+],
+"Spa chăm sóc da, body": [
+"Skin & body spa",
+"얼굴·바디 스파",
+"面部身体护理",
+"フェイシャル・ボディスパ"
+],
+"Spa mát xa": [
+"Massage spa",
+"마사지 스파",
+"按摩水疗",
+"マッサージスパ"
+],
+"Spa mặt": [
+"Facial spa",
+"얼굴 관리 스파",
+"面部护理",
+"フェイシャルスパ"
+],
+"Spa sức khỏe": [
+"Wellness spa",
+"웰니스 스파",
+"养生水疗",
+"ウェルネススパ"
+],
+"Spa thú cưng": [
+"Pet spa",
+"반려동물 스파",
+"宠物美容",
+"ペットスパ"
+],
+"Spa và sức khỏe": [
+"Spa & wellness",
+"스파·웰니스",
+"水疗与养生",
+"スパ＆ウェルネス"
+],
+"Spa, grooming, khách sạn thú cưng": [
+"Spa, grooming, pet hotel",
+"스파, 미용, 반려동물 호텔",
+"美容、修剪、宠物酒店",
+"スパ、トリミング、ペットホテル"
+],
+"Spa, làm tóc": [
+"Spa, hair",
+"스파, 헤어",
+"水疗、美发",
+"スパ、ヘア"
+],
+"Spa, massage": [
+"Spa, massage",
+"스파, 마사지",
+"水疗、按摩",
+"スパ、マッサージ"
+],
+"Spa, mở 24/7": [
+"Spa, open 24/7",
+"스파, 24시간 영업",
+"水疗，24小时营业",
+"スパ、24時間営業"
+],
+"Spa, nail": [
+"Spa, nails",
+"스파, 네일",
+"水疗、美甲",
+"スパ、ネイル"
+],
+"Spa, tóc": [
+"Spa, hair",
+"스파, 헤어",
+"水疗、美发",
+"スパ、ヘア"
+],
+"Spa, xông hơi": [
+"Spa, sauna",
+"스파, 사우나",
+"水疗、桑拿",
+"スパ、サウナ"
+],
+"Steak Argentina": [
+"Argentine steak",
+"아르헨티나 스테이크",
+"阿根廷牛排",
+"アルゼンチンステーキ"
+],
+"Steak, pizza, burger, sườn nướng, pasta, salad – món Âu": [
+"Steak, pizza, burgers, grilled ribs, pasta, salad – Western food",
+"스테이크, 피자, 버거, 폭립, 파스타, 샐러드 – 양식",
+"牛排、披萨、汉堡、烤排骨、意面、沙拉 – 西餐",
+"ステーキ、ピザ、ハンバーガー、スペアリブ、パスタ、サラダ – 洋食"
+],
+"Sushi, cơm cuộn, món Nhật": [
+"Sushi, rolls, Japanese food",
+"초밥, 김밥롤, 일식",
+"寿司、卷寿司、日本料理",
+"寿司、巻き寿司、和食"
+],
+"Sushi, món Nhật": [
+"Sushi, Japanese food",
+"초밥, 일식",
+"寿司、日本料理",
+"寿司、和食"
+],
+"Sushi, món Nhật fusion": [
+"Sushi, Japanese fusion",
+"초밥, 일식 퓨전",
+"寿司、日式融合菜",
+"寿司、創作和食"
+],
+"Sushi, sashimi thuyền, cơm bò Gyudon, set cơm cá hồi nướng": [
+"Sushi, sashimi boat, gyudon beef bowl, grilled salmon rice set",
+"초밥, 사시미 보트, 규동, 연어구이 정식",
+"寿司、刺身船、牛肉盖饭、烤三文鱼套餐",
+"寿司、刺身舟盛り、牛丼、焼き鮭定食"
+],
+"Sushi, sashimi, món Nhật": [
+"Sushi, sashimi, Japanese food",
+"초밥, 사시미, 일식",
+"寿司、刺身、日本料理",
+"寿司、刺身、和食"
+],
+"Sàn SPC": [
+"SPC flooring",
+"SPC 바닥재",
+"SPC地板",
+"SPC床材"
+],
+"Sân trượt băng": [
+"Ice rink",
+"아이스링크",
+"滑冰场",
+"スケートリンク"
+],
+"Sườn bò, ba chỉ bò, ba chỉ heo, lườn": [
+"Beef ribs, beef belly, pork belly, chicken breast",
+"소갈비, 우삼겹, 삼겹살, 닭가슴살",
+"牛排骨、牛五花、猪五花、鸡胸",
+"牛カルビ、牛バラ、豚バラ、鶏むね"
+],
+"Sườn các món": [
+"Pork rib dishes",
+"갈비 요리",
+"排骨各式菜",
+"スペアリブ料理"
+],
+"Sườn nướng, bít tết, pizza": [
+"Grilled ribs, steak, pizza",
+"폭립, 스테이크, 피자",
+"烤排骨、牛排、披萨",
+"スペアリブ、ステーキ、ピザ"
+],
+"Sườn nướng, bít tết, pizza, mì Ý": [
+"Grilled ribs, steak, pizza, pasta",
+"폭립, 스테이크, 피자, 파스타",
+"烤排骨、牛排、披萨、意面",
+"スペアリブ、ステーキ、ピザ、パスタ"
+],
+"Sửa chữa nhà cửa, điện nước": [
+"Home repairs, electrical & plumbing",
+"집수리, 전기·배관",
+"房屋维修、水电",
+"住宅修理、電気・水道"
+],
+"Sửa chữa xe máy, cứu hộ": [
+"Motorbike repair, rescue",
+"오토바이 수리, 긴급 출동",
+"摩托车维修、救援",
+"バイク修理、ロードサービス"
+],
+"Sửa chữa ô tô, cứu hộ xe máy tận nơi": [
+"Car repair, on-site motorbike rescue",
+"자동차 수리, 오토바이 출장 출동",
+"汽车维修、上门摩托车救援",
+"車修理、バイク出張救援"
+],
+"Sửa chữa điện nước, đồ điện": [
+"Electrical, plumbing & appliance repair",
+"전기·배관·가전 수리",
+"水电及电器维修",
+"電気・水道・家電修理"
+],
+"Sửa chữa điện thoại": [
+"Phone repair",
+"휴대폰 수리",
+"手机维修",
+"スマホ修理"
+],
+"Sửa chữa, lắp đặt điện nước": [
+"Electrical & plumbing repair and installation",
+"전기·배관 수리 및 설치",
+"水电维修安装",
+"電気・水道の修理・設置"
+],
+"Sửa nhà trọn gói": [
+"All-in-one home renovation",
+"집수리 일괄 시공",
+"全包房屋翻修",
+"住宅リフォーム一括"
+],
+"Sửa xe máy": [
+"Motorbike repair",
+"오토바이 수리",
+"摩托车维修",
+"バイク修理"
+],
+"Sửa xe máy lưu động": [
+"Mobile motorbike repair",
+"오토바이 출장 수리",
+"上门摩托车维修",
+"バイク出張修理"
+],
+"Sửa điều hòa, điện nước": [
+"AC, electrical & plumbing repair",
+"에어컨·전기·배관 수리",
+"空调水电维修",
+"エアコン・電気・水道修理"
+],
+"Sửa điện nước": [
+"Electrical & plumbing repair",
+"전기·배관 수리",
+"水电维修",
+"電気・水道修理"
+],
+"Sửa điện nước tại nhà": [
+"Home electrical & plumbing repair",
+"출장 전기·배관 수리",
+"上门水电维修",
+"出張 電気・水道修理"
+],
+"Sửa điện nước, máy bơm": [
+"Electrical, plumbing & pump repair",
+"전기·배관·펌프 수리",
+"水电及水泵维修",
+"電気・水道・ポンプ修理"
+],
+"Sửa điện nước, máy bơm, điều hòa": [
+"Electrical, plumbing, pump & AC repair",
+"전기·배관·펌프·에어컨 수리",
+"水电、水泵、空调维修",
+"電気・水道・ポンプ・エアコン修理"
+],
+"Sửa điện nước, máy giặt, điều hòa, tủ lạnh": [
+"Electrical, plumbing, washing machine, AC & fridge repair",
+"전기·배관·세탁기·에어컨·냉장고 수리",
+"水电、洗衣机、空调、冰箱维修",
+"電気・水道・洗濯機・エアコン・冷蔵庫修理"
+],
+"Sửa điện nước, điều hòa": [
+"Electrical, plumbing & AC repair",
+"전기·배관·에어컨 수리",
+"水电空调维修",
+"電気・水道・エアコン修理"
+],
+"Sửa điện nước, điện lạnh tại nhà": [
+"Home electrical, plumbing & refrigeration repair",
+"출장 전기·배관·냉방 수리",
+"上门水电制冷维修",
+"出張 電気・水道・冷房修理"
+],
+"Sửa đồ điện": [
+"Electrical appliance repair",
+"전자제품 수리",
+"电器维修",
+"家電修理"
+],
+"Sửa đồ điện, nước": [
+"Electrical & water appliance repair",
+"전기·수도 설비 수리",
+"水电设备维修",
+"電気・水回り修理"
+],
+"Thang máy gia đình": [
+"Home elevators",
+"가정용 엘리베이터",
+"家用电梯",
+"ホームエレベーター"
+],
+"Thang máy, nội thất": [
+"Elevators, furniture",
+"엘리베이터, 가구",
+"电梯、家具",
+"エレベーター、家具"
+],
+"Thi công nội thất": [
+"Interior fit-out",
+"인테리어 시공",
+"室内装修施工",
+"内装工事"
+],
+"Thiết bị vệ sinh": [
+"Sanitary ware",
+"욕실 설비",
+"卫浴设备",
+"衛生設備"
+],
+"Thiết bị điện nước": [
+"Electrical & plumbing equipment",
+"전기·배관 설비",
+"水电设备",
+"電気・水道設備"
+],
+"Thiết kế công trình": [
+"Building design",
+"건축 설계",
+"工程设计",
+"建築設計"
+],
+"Thiết kế cảnh quan": [
+"Landscape design",
+"조경 설계",
+"景观设计",
+"ランドスケープデザイン"
+],
+"Thiết kế kiến trúc": [
+"Architectural design",
+"건축 디자인",
+"建筑设计",
+"建築デザイン"
+],
+"Thiết kế kiến trúc, nội thất, xây dựng": [
+"Architecture, interior design, construction",
+"건축·인테리어 설계, 시공",
+"建筑、室内设计、施工",
+"建築・インテリア設計、施工"
+],
+"Thiết kế nội thất": [
+"Interior design",
+"인테리어 디자인",
+"室内设计",
+"インテリアデザイン"
+],
+"Thiết kế – thi công": [
+"Design & build",
+"설계·시공",
+"设计施工",
+"設計・施工"
+],
+"Thiết kế – xây dựng": [
+"Design & construction",
+"설계·시공",
+"设计·施工",
+"設計・施工"
+],
+"Thú y & spa thú cưng": [
+"Vet & pet spa",
+"동물병원·반려동물 스파",
+"兽医与宠物美容",
+"動物病院＆ペットスパ"
+],
+"Thẩm mỹ viện": [
+"Beauty clinic",
+"피부·미용 클리닉",
+"美容院",
+"美容クリニック"
+],
+"Thể dục trẻ em": [
+"Kids' fitness",
+"어린이 체육",
+"儿童体能",
+"キッズフィットネス"
+],
+"Thịt lợn, thịt bò, gà vịt tươi; hải sản đông lạnh; rau củ quả; gạo, bún miến khô, dầu ăn, gia vị": [
+"Fresh pork, beef, chicken & duck; frozen seafood; vegetables & fruit; rice, dried noodles, cooking oil, spices",
+"신선 돼지·소·닭·오리고기; 냉동 해산물; 채소·과일; 쌀, 건면, 식용유, 양념",
+"新鲜猪肉、牛肉、鸡鸭；冷冻海鲜；蔬果；大米、干米粉粉丝、食用油、调料",
+"新鮮な豚・牛・鶏・鴨肉；冷凍海鮮；野菜・果物；米、乾麺、食用油、調味料"
+],
+"Thịt nướng Nhật Bản": [
+"Japanese yakiniku",
+"일본식 야키니쿠",
+"日式烤肉",
+"焼肉"
+],
+"Thời trang": [
+"Fashion",
+"패션",
+"时装",
+"ファッション"
+],
+"Thời trang gia đình": [
+"Family fashion",
+"가족 패션",
+"家庭服饰",
+"ファミリーファッション"
+],
+"Thời trang nam": [
+"Menswear",
+"남성 패션",
+"男装",
+"メンズファッション"
+],
+"Thợ sửa ống nước, điện nước": [
+"Plumber, electrician",
+"배관공, 전기 기사",
+"水管工、电工",
+"配管工、電気工事"
+],
+"Thực phẩm đặc sản": [
+"Specialty foods",
+"특산 식품",
+"特产食品",
+"名産食品"
+],
+"Tiêm chủng": [
+"Vaccinations",
+"예방접종",
+"疫苗接种",
+"予防接種"
+],
+"Tiệm chăm sóc móng": [
+"Nail care salon",
+"네일 케어 숍",
+"美甲店",
+"ネイルケアサロン"
+],
+"Tiệm cắt tóc": [
+"Barber shop",
+"이발소",
+"理发店",
+"理髪店"
+],
+"Tiệm giặt khô": [
+"Dry cleaner",
+"드라이클리닝 숍",
+"干洗店",
+"ドライクリーニング店"
+],
+"Tiệm làm mi": [
+"Lash studio",
+"속눈썹 숍",
+"美睫店",
+"まつ毛サロン"
+],
+"Tiệm nail": [
+"Nail salon",
+"네일숍",
+"美甲店",
+"ネイルサロン"
+],
+"Tiện cho gia đình có trẻ nhỏ": [
+"Convenient for families with young children",
+"어린 자녀가 있는 가족에게 편리",
+"适合有小孩的家庭",
+"小さな子ども連れに便利"
+],
+"Tokbokki Hàn Quốc": [
+"Korean tteokbokki",
+"떡볶이",
+"韩式炒年糕",
+"トッポッキ"
+],
+"Trang trí gốm nghệ thuật, bàn mặt gốm vẽ hoa, nhiều chỗ ngồi ngoài hiên · đóng cửa 22:30": [
+"Artistic pottery décor, hand-painted ceramic tables, plenty of terrace seating · closes 22:30",
+"도자기 예술 인테리어, 꽃무늬 도자기 테이블, 넓은 테라스 좌석 · 22:30 마감",
+"艺术陶瓷装饰，手绘花卉陶瓷桌面，大量露台座位 · 22:30关门",
+"陶芸アートの内装、花柄陶器のテーブル、テラス席多数・22:30閉店"
+],
+"Trang trí nội thất": [
+"Interior decoration",
+"실내 장식",
+"室内装饰",
+"インテリア装飾"
+],
+"Trung bình": [
+"Mid-range",
+"보통",
+"中等",
+"中価格帯"
+],
+"Trung bình – cao": [
+"Mid to high",
+"보통 – 고가",
+"中高档",
+"中〜高価格帯"
+],
+"Trung tâm mua sắm": [
+"Shopping centre",
+"쇼핑센터",
+"购物中心",
+"ショッピングセンター"
+],
+"Trung tâm thương mại": [
+"Shopping mall",
+"쇼핑몰",
+"商场",
+"ショッピングモール"
+],
+"Trung tâm thương mại, nhà hàng, cà phê": [
+"Shopping mall, restaurants, cafés",
+"쇼핑몰, 레스토랑, 카페",
+"商场、餐厅、咖啡馆",
+"ショッピングモール、レストラン、カフェ"
+],
+"Trung tâm thương mại, rạp CGV, bể bơi vô cực": [
+"Shopping mall, CGV cinema, infinity pool",
+"쇼핑몰, CGV 영화관, 인피니티 풀",
+"商场、CGV影院、无边泳池",
+"ショッピングモール、CGV映画館、インフィニティプール"
+],
+"Trung tâm thương mại, rạp CGV, khu vui chơi": [
+"Shopping mall, CGV cinema, play area",
+"쇼핑몰, CGV 영화관, 놀이시설",
+"商场、CGV影院、游乐区",
+"ショッピングモール、CGV映画館、遊び場"
+],
+"Trung tâm thể dục": [
+"Fitness centre",
+"피트니스 센터",
+"健身中心",
+"フィットネスセンター"
+],
+"Trung tâm yoga": [
+"Yoga centre",
+"요가 센터",
+"瑜伽中心",
+"ヨガセンター"
+],
+"Trung tâm ẩm thực, hội nghị": [
+"Food & convention centre",
+"음식·컨벤션 센터",
+"美食与会议中心",
+"グルメ・会議センター"
+],
+"Trà sữa": [
+"Milk tea",
+"밀크티",
+"奶茶",
+"ミルクティー"
+],
+"Trà sữa kiểu Đài Loan": [
+"Taiwanese-style milk tea",
+"대만식 밀크티",
+"台式奶茶",
+"台湾風ミルクティー"
+],
+"Trà sữa trân châu": [
+"Bubble milk tea",
+"버블티",
+"珍珠奶茶",
+"タピオカミルクティー"
+],
+"Trà sữa Đài Loan": [
+"Taiwanese milk tea",
+"대만 밀크티",
+"台湾奶茶",
+"台湾ミルクティー"
+],
+"Trà sữa, sữa chua yến mạch": [
+"Milk tea, oat yoghurt",
+"밀크티, 오트 요거트",
+"奶茶、燕麦酸奶",
+"ミルクティー、オーツヨーグルト"
+],
+"Trà sữa, trà trái cây": [
+"Milk tea, fruit tea",
+"밀크티, 과일차",
+"奶茶、水果茶",
+"ミルクティー、フルーツティー"
+],
+"Trà, cà phê": [
+"Tea, coffee",
+"차, 커피",
+"茶、咖啡",
+"お茶、コーヒー"
+],
+"Trà, cà phê Phê La": [
+"Phê La tea & coffee",
+"페라 차·커피",
+"Phê La 茶与咖啡",
+"Phê La のお茶・コーヒー"
+],
+"Trà, cà phê Phúc Long": [
+"Phúc Long tea & coffee",
+"푹롱 차·커피",
+"福隆茶与咖啡",
+"フックロンのお茶・コーヒー"
+],
+"Trà, cà phê đặc sản": [
+"Specialty tea & coffee",
+"스페셜티 차·커피",
+"精品茶和咖啡",
+"スペシャルティティー・コーヒー"
+],
+"Trái cây, nước ép": [
+"Fruit, juice",
+"과일, 주스",
+"水果、果汁",
+"果物、ジュース"
+],
+"Trông giữ thú cưng": [
+"Pet sitting",
+"반려동물 돌봄",
+"宠物寄养",
+"ペットシッター"
+],
+"Trông giữ, chăm sóc thú cưng": [
+"Pet sitting & care",
+"반려동물 돌봄·케어",
+"宠物寄养与护理",
+"ペット預かり・ケア"
+],
+"Trường THCS": [
+"Secondary school",
+"중학교",
+"初中",
+"中学校"
+],
+"Trường THCS – THPT": [
+"Secondary & high school",
+"중·고등학교",
+"初高中",
+"中学・高校"
+],
+"Trường THPT": [
+"High school",
+"고등학교",
+"高中",
+"高校"
+],
+"Trường dạy bơi": [
+"Swimming school",
+"수영 교실",
+"游泳学校",
+"スイミングスクール"
+],
+"Trường liên cấp": [
+"K-12 school",
+"통합학교",
+"一贯制学校",
+"一貫校"
+],
+"Trường mầm non": [
+"Kindergarten",
+"유치원",
+"幼儿园",
+"幼稚園"
+],
+"Trường quốc tế": [
+"International school",
+"국제학교",
+"国际学校",
+"インターナショナルスクール"
+],
+"Trường tiểu học": [
+"Primary school",
+"초등학교",
+"小学",
+"小学校"
+],
+"Trường tiểu học & THCS": [
+"Primary & secondary school",
+"초·중학교",
+"小学及初中",
+"小中学校"
+],
+"Trạm sạc xe điện": [
+"EV charging station",
+"전기차 충전소",
+"电动车充电站",
+"EV充電ステーション"
+],
+"Trẻ em dưới 1m": [
+"Children under 1 m",
+"키 1m 미만 어린이",
+"身高1米以下儿童",
+"身長1m未満の子ども"
+],
+"Trị liệu cơ xương khớp": [
+"Musculoskeletal therapy",
+"근골격계 치료",
+"骨关节理疗",
+"筋骨格治療"
+],
+"Tên cũ: Choong Nam Chicken": [
+"Formerly: Choong Nam Chicken",
+"옛 이름: Choong Nam Chicken",
+"原名：Choong Nam Chicken",
+"旧名：Choong Nam Chicken"
+],
+"Tạp hóa": [
+"Grocery",
+"식료품점",
+"杂货",
+"食料品店"
+],
+"Tầng tập trung nhà hàng: lẩu, nướng, món Việt, đồ ăn nhanh": [
+"Restaurant floor: hotpot, BBQ, Vietnamese food, fast food",
+"레스토랑 층: 훠궈, 구이, 베트남 요리, 패스트푸드",
+"餐饮楼层：火锅、烧烤、越南菜、快餐",
+"レストランフロア：鍋、焼き物、ベトナム料理、ファストフード"
+],
+"Tập trung nhà hàng, cà phê, bar; chợ quê, chợ đêm cuối tuần": [
+"Restaurants, cafés, bars; countryside market and weekend night market",
+"레스토랑·카페·바 밀집; 시골 장터, 주말 야시장",
+"餐厅、咖啡馆、酒吧集中；乡村集市、周末夜市",
+"レストラン・カフェ・バーが集まる；田舎市場、週末ナイトマーケット"
+],
+"Tối cuối tuần rất đông, nên đặt bàn trước": [
+"Very busy on weekend evenings, book ahead",
+"주말 저녁에 매우 붐비니 예약 권장",
+"周末晚上人很多，建议提前订位",
+"週末の夜は大変混むので予約推奨"
+],
+"Tối cuối tuần đông vui": [
+"Lively on weekend evenings",
+"주말 저녁에 활기참",
+"周末晚上很热闹",
+"週末の夜はにぎやか"
+],
+"Tủ bếp": [
+"Kitchen cabinets",
+"주방 수납장",
+"橱柜",
+"キッチンキャビネット"
+],
+"Từ 199.000đ/người": [
+"From 199,000đ/person",
+"1인 19.9만 동부터",
+"每人19.9万越南盾起",
+"1人19.9万ドンから"
+],
+"Từ 40.000đ": [
+"From 40,000đ",
+"4만 동부터",
+"4万越南盾起",
+"4万ドンから"
+],
+"Từ 429.000đ/người": [
+"From 429,000đ/person",
+"1인 42.9만 동부터",
+"每人42.9万越南盾起",
+"1人42.9万ドンから"
+],
+"Villa": [
+"Villa",
+"빌라",
+"别墅",
+"ヴィラ"
+],
+"Villa, homestay": [
+"Villa, homestay",
+"빌라, 홈스테이",
+"别墅、民宿",
+"ヴィラ、民泊"
+],
+"Văn phòng công ty": [
+"Company office",
+"회사 사무실",
+"公司办公室",
+"会社事務所"
+],
+"Văn phòng kiến trúc nội thất": [
+"Interior architecture office",
+"인테리어 건축 사무소",
+"室内建筑事务所",
+"インテリア建築事務所"
+],
+"Văn phòng kiến trúc sư nội thất": [
+"Interior architect office",
+"인테리어 건축가 사무소",
+"室内建筑师事务所",
+"インテリア建築家事務所"
+],
+"Vật liệu hoàn thiện": [
+"Finishing materials",
+"마감재",
+"装修材料",
+"仕上げ材"
+],
+"Vật liệu xây dựng": [
+"Building materials",
+"건축자재",
+"建材",
+"建築資材"
+],
+"Vật lý trị liệu": [
+"Physiotherapy",
+"물리치료",
+"物理治疗",
+"理学療法"
+],
+"Vật lý trị liệu cho bé": [
+"Children's physiotherapy",
+"소아 물리치료",
+"儿童物理治疗",
+"子どもの理学療法"
+],
+"Vật tư điện nước": [
+"Electrical & plumbing supplies",
+"전기·배관 자재",
+"水电材料",
+"電気・水道資材"
+],
+"Vệ sinh thảm, sofa": [
+"Carpet & sofa cleaning",
+"카펫·소파 청소",
+"地毯沙发清洗",
+"カーペット・ソファ清掃"
+],
+"Vịt các món": [
+"Duck dishes",
+"오리 요리",
+"鸭肉各式菜",
+"鴨料理"
+],
+"Vịt quay lu": [
+"Jar-roasted duck",
+"항아리 오리구이",
+"瓮烤鸭",
+"壺焼きダック"
+],
+"Xây dựng & nội thất": [
+"Construction & interiors",
+"시공·인테리어",
+"建筑与室内",
+"建築・内装"
+],
+"Xây dựng nhà ở": [
+"House building",
+"주택 건축",
+"住宅建造",
+"住宅建築"
+],
+"Xôi các loại": [
+"Sticky rice, many kinds",
+"여러 가지 찹쌀밥",
+"各式糯米饭",
+"いろいろなおこわ"
+],
+"Xưởng sửa chữa ô tô": [
+"Car repair workshop",
+"자동차 정비소",
+"汽车修理厂",
+"自動車修理工場"
+],
+"Y học cổ truyền": [
+"Traditional medicine",
+"전통 의학",
+"传统医学",
+"伝統医学"
+],
+"Yoga": [
+"Yoga",
+"요가",
+"瑜伽",
+"ヨガ"
+],
+"Yoga & spa": [
+"Yoga & spa",
+"요가·스파",
+"瑜伽与水疗",
+"ヨガ＆スパ"
+],
+"theo set": [
+"per set",
+"세트별",
+"按套餐",
+"セットで"
+],
+"trong buffet": [
+"included in buffet",
+"뷔페 포함",
+"含在自助中",
+"ビュッフェに含む"
+],
+"từ 199.000đ/người": [
+"from 199,000đ/person",
+"1인 19.9만 동부터",
+"每人19.9万越南盾起",
+"1人19.9万ドンから"
+],
+"từ 40.000đ": [
+"from 40,000đ",
+"4만 동부터",
+"4万越南盾起",
+"4万ドンから"
+],
+"từ 69.000đ/món": [
+"from 69,000đ/dish",
+"1메뉴 6.9만 동부터",
+"每道6.9万越南盾起",
+"1品6.9万ドンから"
+],
+"~40.000đ/bát": [
+"~40,000đ/bowl",
+"한 그릇 약 4만 동",
+"每碗约4万越南盾",
+"1杯約4万ドン"
+],
+"ĐT 2: 0382 062 682": [
+"Phone 2: 0382 062 682",
+"전화 2: 0382 062 682",
+"电话2：0382 062 682",
+"電話2：0382 062 682"
+],
+"ĐT 2: 086 607 2468": [
+"Phone 2: 086 607 2468",
+"전화 2: 086 607 2468",
+"电话2：086 607 2468",
+"電話2：086 607 2468"
+],
+"ĐT 2: 09 1997 8888 · đóng cửa 21:30": [
+"Phone 2: 09 1997 8888 · closes 21:30",
+"전화 2: 09 1997 8888 · 21:30 마감",
+"电话2：09 1997 8888 · 21:30关门",
+"電話2：09 1997 8888・21:30閉店"
+],
+"ĐT 2: 0971 199 302": [
+"Phone 2: 0971 199 302",
+"전화 2: 0971 199 302",
+"电话2：0971 199 302",
+"電話2：0971 199 302"
+],
+"ĐT 2: 0972 313 322": [
+"Phone 2: 0972 313 322",
+"전화 2: 0972 313 322",
+"电话2：0972 313 322",
+"電話2：0972 313 322"
+],
+"ĐT 2: 0977 374 970 · cùng toà với Giặt sấy Thiên Phương": [
+"Phone 2: 0977 374 970 · same building as Thiên Phương laundry",
+"전화 2: 0977 374 970 · Thiên Phương 세탁소와 같은 건물",
+"电话2：0977 374 970 · 与天芳洗衣店同楼",
+"電話2：0977 374 970・Thiên Phương ランドリーと同じ建物"
+],
+"Đang kinh doanh · ĐT: 0977 591 115 – 0926 997 222 · có bàn ngoài hiên": [
+"Open · Tel: 0977 591 115 – 0926 997 222 · terrace tables",
+"영업 중 · 전화: 0977 591 115 – 0926 997 222 · 테라스 좌석",
+"营业中 · 电话：0977 591 115 – 0926 997 222 · 有露台座位",
+"営業中・電話：0977 591 115 – 0926 997 222・テラス席あり"
+],
+"Điện dân dụng": [
+"Household electrical",
+"가정용 전기",
+"民用电器",
+"家庭用電気"
+],
+"Điện lạnh": [
+"Refrigeration",
+"냉동·냉장",
+"制冷",
+"冷凍・冷蔵"
+],
+"Điện lạnh, điều hòa": [
+"Refrigeration, air-conditioning",
+"냉방, 에어컨",
+"制冷、空调",
+"冷房、エアコン"
+],
+"Điện máy": [
+"Electronics & appliances",
+"전자제품",
+"电器",
+"家電"
+],
+"Điện nước": [
+"Electrical & plumbing",
+"전기·배관",
+"水电",
+"電気・水道"
+],
+"Điện nước, kim khí": [
+"Electrical, plumbing, hardware",
+"전기·배관, 철물",
+"水电、五金",
+"電気・水道、金物"
+],
+"Điện tử điện lạnh": [
+"Electronics & refrigeration",
+"전자·냉방 제품",
+"电子制冷",
+"電子機器・冷房"
+],
+"Điện tử, điện lạnh": [
+"Electronics, refrigeration",
+"전자, 냉방",
+"电子、制冷",
+"電子機器、冷房"
+],
+"Đá thạch anh nội thất": [
+"Quartz stone for interiors",
+"인테리어용 석영석",
+"室内石英石",
+"インテリア用クォーツストーン"
+],
+"Đá ốp lát": [
+"Stone tiles",
+"석재 타일",
+"石材饰面",
+"石材タイル"
+],
+"Đã chuyển từ S2.12 sang tòa S1.01": [
+"Moved from S2.12 to building S1.01",
+"S2.12에서 S1.01동으로 이전",
+"已从S2.12迁至S1.01栋",
+"S2.12からS1.01棟へ移転"
+],
+"Đại lý xe máy điện": [
+"Electric motorbike dealer",
+"전기 오토바이 대리점",
+"电动摩托车经销商",
+"電動バイク販売店"
+],
+"Đại lý ô tô": [
+"Car dealer",
+"자동차 대리점",
+"汽车经销商",
+"自動車ディーラー"
+],
+"Đại siêu thị, trung tâm thương mại, khu ẩm thực": [
+"Hypermarket, mall, food court",
+"대형마트, 쇼핑몰, 푸드코트",
+"大卖场、商场、美食区",
+"大型スーパー、モール、フードコート"
+],
+"Đặc biệt": [
+"Special",
+"스페셜",
+"特别",
+"スペシャル"
+],
+"Đặc sản mang về: ruốc heo giã tay, nem bùi, nem tai, nem chua Thanh Hoá, cá kho, rau hữu cơ, gạo, nước mắm, hàng Tết": [
+"Specialties to take home: hand-pounded pork floss, nem bùi, pork-ear nem, Thanh Hoá fermented nem, braised fish, organic vegetables, rice, fish sauce, Tết goods",
+"포장 특산품: 수제 돼지고기 플로스, 넴부이, 돼지귀 넴, 타인호아 넴쭈아, 생선조림, 유기농 채소, 쌀, 피시소스, 설 선물",
+"外带特产：手捣肉松、肉卷、猪耳肉卷、清化酸肉、红烧鱼、有机蔬菜、大米、鱼露、年货",
+"持ち帰り名産：手作り豚肉でんぶ、ネムブイ、豚耳ネム、タインホア産ネムチュア、魚の煮付け、有機野菜、米、ヌックマム、テト用品"
+],
+"Đặc sản miền Tây": [
+"Mekong Delta specialties",
+"메콩 델타 특산",
+"湄公河三角洲特产",
+"メコンデルタの名物"
+],
+"Đối diện Vincom Mega Mall": [
+"Opposite Vincom Mega Mall",
+"빈컴 메가몰 맞은편",
+"Vincom Mega Mall 对面",
+"ヴィンコム・メガモールの向かい"
+],
+"Đồ gia dụng": [
+"Household goods",
+"생활용품",
+"家居用品",
+"生活用品"
+],
+"Đồ jean": [
+"Denim",
+"청바지",
+"牛仔服",
+"デニム"
+],
+"Đồ nhà bếp": [
+"Kitchenware",
+"주방용품",
+"厨具",
+"キッチン用品"
+],
+"Đồ nướng": [
+"Grilled food",
+"구이",
+"烧烤",
+"焼き物"
+],
+"Đồ nướng, món hun khói": [
+"Grilled & smoked food",
+"구이, 훈제 요리",
+"烧烤、烟熏菜",
+"焼き物、燻製料理"
+],
+"Đồ thể thao": [
+"Sports gear",
+"스포츠 용품",
+"运动用品",
+"スポーツ用品"
+],
+"Đồ thủ công, quà tặng": [
+"Handicrafts, gifts",
+"수공예품, 선물",
+"手工艺品、礼品",
+"手工芸品、ギフト"
+],
+"Đồ uống pha chế, đồ ăn vặt": [
+"Mixed drinks, snacks",
+"제조 음료, 간식",
+"调制饮品、小吃",
+"ドリンク、軽食"
+],
+"Đồ ăn cho thú cưng": [
+"Pet food",
+"반려동물 사료",
+"宠物食品",
+"ペットフード"
+],
+"Đồ ăn nhanh": [
+"Fast food",
+"패스트푸드",
+"快餐",
+"ファストフード"
+],
+"Đồ ăn nhanh, đồ uống": [
+"Fast food, drinks",
+"패스트푸드, 음료",
+"快餐、饮品",
+"ファストフード、ドリンク"
+],
+"Đồ ăn vặt": [
+"Snacks",
+"간식",
+"小吃",
+"軽食"
+],
+"Đồ điện tử": [
+"Electronics",
+"전자제품",
+"电子产品",
+"電子機器"
+],
+"Đỗ được ô tô": [
+"Car parking available",
+"주차 가능",
+"可停车",
+"駐車可"
+],
+"Độ, chăm sóc ô tô": [
+"Car tuning & care",
+"자동차 튜닝·관리",
+"汽车改装养护",
+"カスタム・カーケア"
+],
+"Đủ mức": [
+"All price ranges",
+"가격대 다양",
+"各价位都有",
+"価格帯いろいろ"
+],
+"Ắc quy ô tô": [
+"Car batteries",
+"자동차 배터리",
+"汽车电瓶",
+"カーバッテリー"
+],
+"Ốc": [
+"Snails & shellfish",
+"고둥·조개",
+"螺类",
+"巻貝"
+],
+"Ốc các loại, đồ ăn vặt": [
+"Assorted snails, snacks",
+"각종 고둥, 간식",
+"各种螺、小吃",
+"いろいろな巻貝、軽食"
+],
+"Ốc các món, bún ốc": [
+"Snail dishes, snail noodles",
+"고둥 요리, 분옥",
+"螺类各式菜、螺蛳米线",
+"巻貝料理、タニシのブン"
+],
+"Ốc hương hấp sả, ốc móng tay, sò lông nướng": [
+"Lemongrass-steamed sweet snails, razor clams, grilled ark clams",
+"레몬그라스 찐 소라, 맛조개, 피조개 구이",
+"香茅蒸花螺、蛏子、烤毛蚶",
+"レモングラス蒸しバイ貝、マテ貝、焼き赤貝"
+]
+};
