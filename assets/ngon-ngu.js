@@ -308,7 +308,7 @@ window.NN = (function () {
   function css() {
     if (document.getElementById('nnCss')) return;
     const s = document.createElement('style'); s.id = 'nnCss';
-    s.textContent = '.nn-wrap{position:relative;display:inline-flex}.nn-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;color:#1d2a22;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;min-width:168px;z-index:1200;display:none}' +
+    s.textContent = '.nn-wrap{position:relative;display:inline-flex;margin-left:6px;flex:none}.nn-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;color:#1d2a22;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;min-width:168px;z-index:1200;display:none}' +
       '.nn-menu.on{display:block}.nn-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px 12px;border-radius:10px;font:600 15px/1.2 inherit;font-family:inherit;color:inherit;cursor:pointer;text-align:left}' +
       '.nn-c{display:none}@media(max-width:600px){.nn-t{display:none}.nn-c{display:inline}#btnLang{white-space:nowrap}}.nn-menu button:hover{background:#eef7f1}.nn-menu button.on{background:#2b7a4b;color:#fff}.nn-menu button span{font-size:18px}';
     document.head.appendChild(s);
