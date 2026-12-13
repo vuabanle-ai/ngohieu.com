@@ -1095,7 +1095,8 @@ window.AT_QUAN = {
   ],
   'vinhomes-nguyen-chi-thanh': [
     { id:"nc-haidilao-nguyen-chi-thanh",n:"Haidilao Nguyễn Chí Thanh",c:"lau",a:"Lô L6-06 tầng 6, 54A Nguyễn Chí Thanh",h:[[10.0, 22]],m:"Lẩu Tứ Xuyên, mở đến khuya",ll:[21.0229547, 105.8090987] },
-    { id:"nc-lau-hoi-quan-buffet-lau",n:"Lẩu Hội Quán - Buffet Lẩu",c:"lau",a:"Tầng BH Vincom Center, 54A Nguyễn Chí Thanh",h:null,m:"Buffet lẩu",ll:[21.0229547, 105.8090987] }
+    { id:"nc-lau-hoi-quan-buffet-lau",n:"Lẩu Hội Quán - Buffet Lẩu",c:"lau",a:"Tầng BH Vincom Center, 54A Nguyễn Chí Thanh",h:null,m:"Buffet lẩu",ll:[21.0234908, 105.8091002] },
+    { id:"nc-banh-trang-moc-vi",n:"Bánh Tráng Mộc Vị",c:"nha-hang",a:"54A Nguyễn Chí Thanh",h:[[10.0, 22]],m:"Món Việt, bánh tráng cuốn",ll:[21.023861, 105.8102287] }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
