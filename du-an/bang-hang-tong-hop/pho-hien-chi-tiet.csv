@@ -188,6 +188,7 @@ TC2-26,Đã bán,RMQC,,,,,,,,,,,
 TC2-30,Đã bán,MDQC,,,,,,,,,,,
 TC2-31,Còn hàng,DML,Độc quyền,LK,Thô,70.0,241.4,,6965535788,,,Giá trước vat: 6.467.852.114,
 TC2-31,Còn hàng,DVQC,,,,,,,,,,,
+TC2-31,Còn hàng,EC,,LK,Thô,70.0,241.4,,6965535788,6399032791,7177729847,Giá chư vat: 6.467.852.114,
 TC2-31,Còn hàng,MD,Độc quyền,Liền kề,Thô,70.0,241.4,TB,6965535788,,,Giá trước vat + kpbt: 6.467.852.114; Ngày cập nhật giá: 20.261.212.000.000,
 TC2-31,Còn hàng,RM,Độc quyền,LK,Thô,70.0,241.4,,6965535788,6399032791,7177729847,Giá trước vat: 6.467.852.114,https://drive.google.com/drive/u/0/folders/1o1iDdtsSZkGV4inJBpMAriNrScZpKzNt
 TC2-31,Còn hàng,SSM,Độc quyền,LK,Thô,70.0,241.4,Tây Bắc,6965535788,6399032791,6929962602,Giá trước vat: 6.467.852.114; Giá 70% 18t: 7.177.729.847; Giá 70% 24t: 7.496.287.733; Giá 70% 36t: 8.310.380.109,
