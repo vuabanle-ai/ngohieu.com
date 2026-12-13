@@ -1,5 +1,32 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 14/12/2026
+
+- **Số quán đã kiểm tra:** 250 (9 quán Ecopark đến hạn, 139 quán Vinhomes Ocean Park 2, 102 quán Ocean Park 3). Còn khoảng 51 quán Ocean Park 3 cho lần sau. Các khu mới thêm (Riverside, Times City, Royal City…) chưa nằm trong phạm vi nhiệm vụ này.
+- **Kết quả:** 202 quán vẫn hoạt động · 1 tạm nghỉ · 0 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 47 quán không khớp chắc chắn trên Google (giữ nguyên dữ liệu).
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ (đã gắn nhãn):** Kinh Đô Gà (Ocean Park 2), vì Google ghi "Tạm thời đóng cửa".
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 128 quán · **Thêm số điện thoại:** 139 quán · **Thêm toạ độ:** 9 quán chưa có toạ độ (Phở Đây, Vịt 99, Ẩm Thực Ocean, TexGrill, Asahi Sushi, Shan Mocha, Xưởng Cafe, Tiệm trái cây Ananda, Chicacu).
+- **Gắn nhãn Mới khai trương:** không có. Google không ghi nhãn "Mới khai trương" cho quán nào đã kiểm tra hay quán mới thêm.
+- Quán mở qua nửa đêm (ví dụ 16:00–02:00) được ghi thành 2 khung giờ, 16:00–24:00 và 00:00–02:00, để web báo đúng trạng thái đang mở.
+
+### Quán mới thêm lên web (28 quán)
+
+Em đã kiểm tra lại cả 28 quán đề xuất lần trước trên Google Maps. Quán nào cũng có địa chỉ ghi rõ khu, không ghi đóng cửa và chưa có trong danh bạ, nên em đã thêm hết.
+- **Ocean Park 1 (10):** Bếp Nhà Ngọc; Café Florian; Cafe Góc Mát OCP; Chớp Coffee & Tea; HUB coffee&space; Tiệm bánh itt – Tòa M1; Bánh canh ghẹ Tuấn Ngọc; Bún chả & bánh cuốn Mr Hói; Nghệ OceanPark; Bún Cá Trường Sa.
+- **Ocean Park 2 (3):** UNIROYAL COFFEE; Bami Bread – Bánh mì Hội An; Bánh Mỳ Chảo Hoè Nhai.
+- **Ocean Park 3 (4):** Cake Heaven; Mây Bistro; ChungGlass Café & Art; Bamichan – Bánh mì Hội An.
+- **Ecopark (11):** Quán Lòng Thủy Tiên; Đặc sản Gà Già; Xofa Ecopark; Kafeville Ecopark; Bold brew – Cafe & Work; MER Ecopark; XoBiTa Cafe & Tea; Tea & Tales; Wan Bao Chá; Minh Lam Tea – Teahouse; Tiệm Siu Ecopark.
+
+Em cũng tìm thêm "quán ăn mới khai trương" ở cả 4 khu nhưng Google không gắn nhãn mới khai trương cho kết quả nào.
+
+### Không xác định được trên Google (giữ nguyên)
+
+Thường là do Google trả về quán khác tên, quán ở khu khác (ví dụ Yukichi Ramen, Naruto Ramen, VNA Vua Ốc, Hoàng Ký ra chi nhánh trong Hà Nội), hoặc tên quá chung chung.
+Bún Chả Hàng Mành; Bếp Nhà 89 (Google ra "Bếp Đu Đu SB 11-89" cùng số nhà, có thể đã đổi tên, anh xem giúp); Lẩu nướng Hàn Quốc – Hằng Kim; Nhà hàng Sơn Dương – Vua gà; Dookki; Highlands Coffee (Vincom OCP2); Bún chả Hà Nội (Cọ Xanh); Cơm nhà; Bếp nhà Pozi; Phở gà phố cổ; Nhà hàng Hoang Phố; Nhà Hàng Green; PANDA QUÁN (Google ra "Little Panda Coffee" cách 28 m, có thể đã đổi tên); Quán cơm gia đình; Miến xào thập cẩm Cọ Xanh 15; Cơm Văn Phòng Chà Là; Cơm Gà Nha Trang; London Coffee; Zone Việt Coffee; Caffe Verra; Coffee The Empire; Bảo Sơn Coffee – Food (Ocean Park 2).
+Nhà hàng Bà Chìa; Yukichi Ramen; Naruto Ramen; Kai BBQ; Vịt quay lu đất Hoàng Ký; Phở Vinh Gia; Cơm gà Hội An; VNA Vua Ốc; Bánh tráng Hoàng Bèo; Kem Tràng Tiền; Gió Beer Club; Trung Nguyên Legend; Ketot Café; Zozo BBQ K-Town; Trà sữa Thảo Linh; Trung Thành quán; Quán Ngon 123; Quán ăn vặt Việt – Hàn; Mông Quán (Grand World); Ẩm thực Hoàng Dung; Chè Dừa Hoàng Gia; Quán Cơm Ngon (Phố Đông 2); Nhà Hàng Hasa-Tasa; Cafe Nhà của An; Rohome Coffee & Restaurant (Ocean Park 3).
+
 ## Lần chạy 12/12/2026
 
 - **Số quán đã kiểm tra:** 250 (238 quán còn lại của Vinhomes Ocean Park 1 + 12 quán đầu của Ocean Park 2). Đến nay đã kiểm tra 500/791 quán; còn khoảng 290 quán Ocean Park 2 và 3 cho lần sau.
