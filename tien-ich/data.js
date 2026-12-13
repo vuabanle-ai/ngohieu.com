@@ -1280,7 +1280,7 @@ window.TI = {
   ],
   'vinhomes-co-loa': [
 
-    {"id":"cl-sieu-thi-winmart-tien-hoi","n":"Siêu thị WinMart+ Tiên Hội","c":"sieu-thi","a":"Thôn Tiên Hội, Đông Anh, Đông Anh, Hà Nội","ll":[21.1026913,105.8649396],"m":"Siêu thị","t":"0971 997 095"},
+    {"id":"cl-sieu-thi-winmart-tien-hoi","n":"Siêu thị WinMart+ Tiên Hội","c":"sieu-thi","a":"Thôn Tiên Hội, Đông Anh, Hà Nội","ll":[21.1026913,105.8649396],"m":"Siêu thị","t":"0971 997 095"},
     {"id":"cl-sieu-thi-winmart-xom-cho-co-loa","n":"Siêu thị WinMart+ Xóm Chợ Cổ Loa","c":"sieu-thi","a":"Xóm Chợ, Cổ Loa, Đông Anh, Hà Nội","ll":[21.1157699,105.8701141],"m":"Siêu thị","t":"0966 129 245"},
     {"id":"cl-amily-mart","n":"AmiLy Mart","c":"sieu-thi","a":"Chợ Cổ Loa, Đông Anh, Hà Nội","ll":[21.1112229,105.8768977],"m":"Siêu thị","t":"0966 431 440"},
     {"id":"cl-sieu-thi-mini-co-thiem","n":"Siêu thị mini cô Thiêm","c":"sieu-thi","a":"Cổ Loa, Đông Anh, Hà Nội","ll":[21.1175373,105.8705313],"m":"Siêu thị mini","t":"0389 380 270"},
@@ -1288,7 +1288,7 @@ window.TI = {
     {"id":"cl-dien-may-xanh-co-loa","n":"Điện máy XANH Cổ Loa","c":"mua-sam","a":"44 Cổ Loa, Đông Anh, Hà Nội","ll":[21.1126086,105.8766752],"m":"Siêu thị điện máy","t":"1900 232461"},
     {"id":"cl-agribank-pgd-co-loa","n":"Agribank PGD Cổ Loa","c":"ngan-hang","a":"35 Cổ Loa, Đông Anh, Hà Nội","ll":[21.1110679,105.8766627],"m":"Ngân hàng"},
     {"id":"cl-nha-thuoc-fpt-long-chau-co-loa","n":"Nhà Thuốc FPT Long Châu Cổ Loa","c":"y-te","a":"63 Cổ Loa, Đông Anh, Hà Nội","ll":[21.112162,105.876479],"m":"Hiệu thuốc","t":"1800 6928"},
-    {"id":"cl-nha-thuoc-le-tung","n":"Nhà Thuốc Lệ Tùng","c":"y-te","a":"Đông Hội, Đông Anh, Đông Anh, Hà Nội","ll":[21.1071105,105.8659259],"m":"Hiệu thuốc","t":"0975 129 832"},
+    {"id":"cl-nha-thuoc-le-tung","n":"Nhà Thuốc Lệ Tùng","c":"y-te","a":"Đông Hội, Đông Anh, Hà Nội","ll":[21.1071105,105.8659259],"m":"Hiệu thuốc","t":"0975 129 832"},
     {"id":"cl-quay-thuoc-my-linh","n":"Quầy Thuốc Mỹ Linh","c":"y-te","a":"68 Tiên Hội, Đông Anh, Hà Nội","ll":[21.1006955,105.8643999],"m":"Hiệu thuốc"},
     {"id":"cl-quay-thuoc-khoa-phuong","n":"Quầy Thuốc Khoa Phương","c":"y-te","a":"QL3, Đông Hội, Đông Anh, Hà Nội","ll":[21.1031804,105.8604559],"m":"Hiệu thuốc","t":"0989 108 448"},
     {"id":"cl-nha-thuoc-dong-y-hoa-sinh-duong","n":"Nhà Thuốc Đông Y Hòa Sinh Đường","c":"y-te","a":"65 Cổ Loa, Đông Anh, Hà Nội","ll":[21.1124385,105.8763883],"m":"Nhà thuốc đông y","t":"0985 398 541"},
