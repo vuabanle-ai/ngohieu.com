@@ -304,36 +304,37 @@ window.NN = (function () {
   }
   function ganLang() { document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; }
 
-  // Nút chọn ngôn ngữ (menu 5 thứ tiếng)
+  // Thanh chọn ngôn ngữ: English · 中文 · 한국어 · 日本語 (đang ở tiếng nước ngoài thì có thêm nút Tiếng Việt)
+  const SAO = 'points="5,1.6 6.1,4.9 9.6,4.9 6.8,7 7.8,10.3 5,8.3 2.2,10.3 3.2,7 0.4,4.9 3.9,4.9"';
+  const CO = {
+    vi: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ff0" transform="translate(10,4.2)" ' + SAO + '/></svg>',
+    zh: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon fill="#ffde00" transform="translate(1.5,1.5)" ' + SAO + '/><circle cx="12" cy="2.6" r=".9" fill="#ffde00"/><circle cx="14" cy="5" r=".9" fill="#ffde00"/><circle cx="14" cy="8" r=".9" fill="#ffde00"/><circle cx="12" cy="10.3" r=".9" fill="#ffde00"/></svg>',
+    ko: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#0047a0"/><path d="M10,10a5,5 0 0 1 10,0a2.5,2.5 0 0 1-5,0a2.5,2.5 0 0 0-5,0z" fill="#cd2e3a"/><g stroke="#000" stroke-width="1.1"><path d="M4,4.5l3-2.6M5,5.7l3-2.6M6,6.9l3-2.6"/><path d="M21,15.7l3-2.6M22,16.9l3-2.6M23,18.1l3-2.6"/><path d="M4,15.5l3,2.6M5,14.3l3,2.6M6,13.1l3,2.6"/><path d="M21,4.3l3,2.6M22,3.1l3,2.6M23,1.9l3,2.6"/></g></svg>',
+    ja: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>'
+  };
+  const NUT = [['en', '', 'English'], ['zh', CO.zh, '中文'], ['ko', CO.ko, '한국어'], ['ja', CO.ja, '日本語']];
   function css() {
     if (document.getElementById('nnCss')) return;
     const s = document.createElement('style'); s.id = 'nnCss';
-    s.textContent = '.nn-wrap{position:relative;display:inline-flex;margin-left:6px;flex:none}.nn-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;color:#1d2a22;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;min-width:168px;z-index:1200;display:none}' +
-      '.nn-menu.on{display:block}.nn-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px 12px;border-radius:10px;font:600 15px/1.2 inherit;font-family:inherit;color:inherit;cursor:pointer;text-align:left}' +
-      '.nn-c{display:none}@media(max-width:600px){.nn-t{display:none}.nn-c{display:inline}#btnLang{white-space:nowrap}}.nn-menu button:hover{background:#eef7f1}.nn-menu button.on{background:#2b7a4b;color:#fff}.nn-menu button span{font-size:18px}';
+    s.textContent = '#btnLang{display:none!important}.nn-bar{background:#f3f8f4;border-bottom:1px solid #e3ece6}.nn-bar .wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding-top:6px;padding-bottom:6px}' +
+      '.nn-bar button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cfe0d5;background:#fff;color:#1d2a22;border-radius:999px;padding:5px 12px;font:700 13.5px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}' +
+      '.nn-bar button:hover{border-color:#2b7a4b}.nn-bar button.on{background:#2b7a4b;border-color:#2b7a4b;color:#fff}.nn-bar svg{width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}' +
+      '.nn-ngan{display:none}@media(max-width:600px){.nn-bar .wrap{justify-content:center;gap:4px;flex-wrap:nowrap}.nn-bar button{padding:5px 8px;font-size:12.5px;gap:4px}.nn-dai{display:none}.nn-ngan{display:inline}}';
     document.head.appendChild(s);
   }
   function veNut() {
-    const b = document.getElementById('btnLang'); if (!b) return;
-    const l = LANGS[I[lang]]; b.innerHTML = '🌐 <span class="nn-t">' + l[2] + '</span><span class="nn-c">' + l[0].toUpperCase() + '</span>';
-    b.setAttribute('aria-label', T('ngonngu')); b.setAttribute('aria-haspopup', 'true');
-    const m = document.getElementById('nnMenu'); if (m) m.querySelectorAll('[data-nn]').forEach(x => x.classList.toggle('on', x.dataset.nn === lang));
+    const bar = document.getElementById('nnBar'); if (!bar) return;
+    const ds = (lang === 'vi' ? [] : [['vi', CO.vi, '<span class="nn-dai">Tiếng Việt</span><span class="nn-ngan">VI</span>']]).concat(NUT);
+    bar.querySelector('.wrap').innerHTML = ds.map(([k, f, t]) => '<button type="button" data-nn="' + k + '" class="' + (k === lang ? 'on' : '') + '" aria-pressed="' + (k === lang) + '" lang="' + k + '">' + f + t + '</button>').join('');
   }
   function nut() {
     css();
-    let b = document.getElementById('btnLang');
-    const nav = document.querySelector('.hd nav');
-    if (!b) { if (!nav) return; b = document.createElement('button'); b.type = 'button'; b.className = 'lang'; b.id = 'btnLang'; nav.appendChild(b); }
-    if (!b.parentNode.classList.contains('nn-wrap')) {
-      const w = document.createElement('span'); w.className = 'nn-wrap'; b.parentNode.insertBefore(w, b); w.appendChild(b);
-      const m = document.createElement('div'); m.className = 'nn-menu'; m.id = 'nnMenu'; m.setAttribute('role', 'menu');
-      m.innerHTML = LANGS.map(([k, f, t]) => '<button type="button" role="menuitem" data-nn="' + k + '"><span>' + f + '</span>' + t + '</button>').join('');
-      w.appendChild(m);
-      // chặn sự kiện click cũ của trang trên nút này
-      b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); m.classList.toggle('on'); }, true);
-      m.addEventListener('click', e => { const x = e.target.closest('[data-nn]'); if (!x) return; e.stopPropagation(); m.classList.remove('on'); set(x.dataset.nn); });
-      document.addEventListener('click', e => { if (!e.target.closest('.nn-wrap')) m.classList.remove('on'); });
-    }
+    if (document.getElementById('nnBar')) return veNut();
+    const hd = document.querySelector('header.hd'); if (!hd) return;
+    const bar = document.createElement('div'); bar.className = 'nn-bar'; bar.id = 'nnBar'; bar.setAttribute('aria-label', 'Language');
+    bar.innerHTML = '<div class="wrap"></div>';
+    hd.after(bar);
+    bar.addEventListener('click', e => { const x = e.target.closest('[data-nn]'); if (!x) return; e.stopPropagation(); const k = x.dataset.nn; set(k === lang ? 'vi' : k); });
     veNut();
   }
   function khoiDong() { ganLang(); nut(); navDuoi(); }
