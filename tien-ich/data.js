@@ -1,6 +1,6 @@
 // Tiện ích khu đô thị – tự sinh bởi tools/tien-ich-build.js, không sửa tay (sửa ở tools/tien-ich-them.json)
-window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]}};
-window.TI_SO_QUAN = {"ecopark":239,"vinhomes-ocean-park-1":249,"vinhomes-ocean-park-2":151,"vinhomes-ocean-park-3":153};
+window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]},"vinhomes-co-loa":{"ten":"Vinhomes Cổ Loa","tam":[21.0955,105.8585]}};
+window.TI_SO_QUAN = {"ecopark":239,"vinhomes-ocean-park-1":249,"vinhomes-ocean-park-2":151,"vinhomes-ocean-park-3":153,"vinhomes-riverside":30,"vinhomes-times-city":39,"vinhomes-royal-city":16,"vinhomes-co-loa":3};
 window.TI_LOAI = {
   'giat': { vi: 'Giặt là', ic: '🧺', mau: '#e7f3fb', chu: '#145a85' },
   'xe': { vi: 'Rửa xe, sửa xe', ic: '🚗', mau: '#eef1f4', chu: '#33414f' },
@@ -1142,7 +1142,9 @@ window.TI = {
     {"id":"tc-pet-house-cua-hang-thu-cung","n":"Pet House - Cửa Hàng Thú Cưng","c":"thu-cung","a":"428 P. Minh Khai","ll":[20.9968493,105.8645356],"m":"Cửa hàng, trông thú cưng","h":[[0,24]],"t":"0981 427 586"},
     {"id":"tc-pet-mart-minh-khai","n":"Pet Mart Minh Khai","c":"thu-cung","a":"476 P. Minh Khai","ll":[20.997383,105.8662124],"m":"Cửa hàng đồ thú cưng","t":"0287 106 9906"},
     {"id":"tc-times-pet","n":"Times Pet","c":"thu-cung","a":"11i Ngõ 622 P. Minh Khai","ll":[20.9983133,105.8710935],"m":"Cửa hàng đồ thú cưng","t":"0338 931 818"},
-    {"id":"tc-vincom-mega-mall-times-city","n":"Vincom Mega Mall Times City","c":"mua-sam","a":"458 P. Minh Khai","ll":[20.9948192,105.86854],"m":"Trung tâm mua sắm","t":"0974 876 218"}
+    {"id":"tc-vincom-mega-mall-times-city","n":"Vincom Mega Mall Times City","c":"mua-sam","a":"458 P. Minh Khai","ll":[20.9948192,105.86854],"m":"Trung tâm mua sắm","t":"0974 876 218"},
+    {"id":"tc-vinke-thuy-cung-times-city","n":"VinKE & Thủy cung Times City","c":"mua-sam","a":"Tầng B1 Vincom Mega Mall Times City","ll":[20.9948192,105.86854],"m":"Khu vui chơi trẻ em, thủy cung"},
+    {"id":"tc-cgv-vincom-mega-mall-times-city","n":"CGV Vincom Mega Mall Times City","c":"mua-sam","a":"Tầng B1 Vincom Mega Mall Times City","ll":[20.9948192,105.86854],"m":"Rạp chiếu phim"}
   ],
   'vinhomes-royal-city': [
     {"id":"rc-giat-la-m2b","n":"GIẶT LÀ M2B","c":"giat","a":"1C Ngõ 47 P. Nhân Hòa, Thanh Xuân, Hà Nội","ll":[21.0018148,105.807588],"m":"Dịch vụ giặt ủi","t":"0983 487 250"},
@@ -1190,6 +1192,19 @@ window.TI = {
     {"id":"rc-pet-mart-nguyen-trai","n":"Pet Mart Nguyễn Trãi","c":"thu-cung","a":"242 Đ. Khương Đình, Thanh Xuân, Hà Nội","ll":[20.997563,105.8115831],"m":"Cửa hàng đồ thú cưng","t":"0247 106 9906"},
     {"id":"rc-phu-kien-thu-cung-pet-plaza","n":"Phụ Kiện Thú Cưng Pet Plaza","c":"thu-cung","a":"72 Nguyễn Trãi","ll":[21.0013722,105.8163097],"m":"Phụ kiện, chăm sóc thú cưng","t":"0333 394 713"},
     {"id":"rc-tommy-hilfiger-vincom-royal-city","n":"Tommy Hilfiger Vincom Royal City","c":"mua-sam","a":"B1-R6-6 Vincom Mega Mall Royal City, 72 Nguyễn Trãi","ll":[21.0017364,105.8157732],"m":"Thời trang","t":"0247 301 9099"},
-    {"id":"rc-vincom-mega-mall-royal-city","n":"Vincom Mega Mall Royal City","c":"mua-sam","a":"72A Nguyễn Trãi","ll":[21.0021365,105.8151956],"m":"Trung tâm thương mại, rạp CGV, khu vui chơi","t":"0979 901 101"}
+    {"id":"rc-vincom-mega-mall-royal-city","n":"Vincom Mega Mall Royal City","c":"mua-sam","a":"72A Nguyễn Trãi","ll":[21.0021365,105.8151956],"m":"Trung tâm thương mại, rạp CGV, khu vui chơi","t":"0979 901 101"},
+    {"id":"rc-minh-khue-fashion-vincom-royal-city","n":"Minh Khuê Fashion Vincom Royal City","c":"mua-sam","a":"R5-L1-02K1 Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.0021365,105.8151956],"m":"Thời trang"},
+    {"id":"rc-canifa-royal-city","n":"Canifa Royal City","c":"mua-sam","a":"Gian 44 B1-R6 Vincom Mega Mall Royal City","ll":[21.0015558,105.8163147],"m":"Thời trang gia đình","t":"024 7307 4866"},
+    {"id":"rc-uniqlo-vincom-royal-city","n":"UNIQLO Vincom Royal City","c":"mua-sam","a":"Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.0030548,105.8148246],"m":"Thời trang","t":"024 7109 8504"},
+    {"id":"rc-lemino-vincom-royal-city","n":"Lemino Vincom Royal City","c":"mua-sam","a":"B2-R5-K24 Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.0021365,105.8151956],"m":"Phụ kiện thời trang","t":"024 7106 1666"},
+    {"id":"rc-pedro-vincom-royal-city","n":"Pedro Vincom Royal City","c":"mua-sam","a":"Tầng B1 Vincom Mega Mall Royal City","ll":[21.003146,105.8148112],"m":"Giày dép, túi","t":"024 6660 7319"},
+    {"id":"rc-mlb-vincom-royal-city","n":"MLB Vincom Royal City","c":"mua-sam","a":"Lô B1-R3-17 Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.003146,105.8148112],"m":"Thời trang","t":"024 6663 3335"},
+    {"id":"rc-lee-vincom-royal-city","n":"Lee Vincom Royal City","c":"mua-sam","a":"Lô B1-R3-13 Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.0031505,105.815394],"m":"Đồ jean","t":"024 6688 4263"},
+    {"id":"rc-kizciti-vincom-royal-city","n":"KizCiti Vincom Royal City","c":"mua-sam","a":"Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.0036284,105.8153052],"m":"Khu vui chơi trẻ em"},
+    {"id":"rc-san-bang-vincom-royal-city","n":"Sân băng Vincom Royal City","c":"the-thao","a":"Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.0031749,105.8154535],"m":"Sân trượt băng","t":"0979 901 101"},
+    {"id":"rc-cgv-vincom-mega-mall-royal-city","n":"CGV Vincom Mega Mall Royal City","c":"mua-sam","a":"Tầng B2 R4 Vincom Mega Mall, 72A Nguyễn Trãi","ll":[21.0030833,105.8154419],"m":"Rạp chiếu phim"}
+  ],
+  'vinhomes-co-loa': [
+
   ]
 };

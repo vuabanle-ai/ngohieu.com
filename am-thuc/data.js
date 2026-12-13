@@ -22,6 +22,18 @@ window.AT_KHU = {
     ten: 'Vinhomes Ocean Park 3', full: 'Vinhomes Ocean Park 3 The Crown, Văn Giang, Hưng Yên',
     gm: 'Vinhomes Ocean Park 3 Hưng Yên', saban: '/du-an/vinhomes-ocean-park-3/', sabanTen: 'Sa bàn Ocean Park 3',
     mo: 'Grand World (The Venice, các dãy PT, PB) và phố biển quanh VinWonders Water Park.'
+  },
+  'vinhomes-riverside': {
+    ten: "Vinhomes Riverside – The Harmony", full: "Vinhomes Riverside & The Harmony, Long Biên, Hà Nội", gm: "Vinhomes Riverside Long Biên Hà Nội", saban: "/du-an/vinhomes-riverside/", sabanTen: "Sa bàn Riverside", mo: "Almaz, Vincom Plaza Long Biên, Symphony, Harmony và các quán quanh Sài Đồng, Việt Hưng, Aeon Long Biên (bán kính ~5km)."
+  },
+  'vinhomes-times-city': {
+    ten: "Vinhomes Times City", full: "Vinhomes Times City – Park Hill, 458 Minh Khai, Hà Nội", gm: "Vinhomes Times City Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Mega Mall Times City (tầng B1), chân đế các tòa T và Park Hill."
+  },
+  'vinhomes-royal-city': {
+    ten: "Vinhomes Royal City", full: "Vinhomes Royal City, 72A Nguyễn Trãi, Thanh Xuân, Hà Nội", gm: "Vinhomes Royal City Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Mega Mall Royal City (tầng B1, B2) và chân đế các tòa R."
+  },
+  'vinhomes-co-loa': {
+    ten: "Vinhomes Cổ Loa", full: "Vinhomes Global Gate Cổ Loa, Đông Anh, Hà Nội", gm: "Vinhomes Global Gate Cổ Loa Đông Anh", saban: "/du-an/vinhomes-global-gate/", sabanTen: "Sa bàn Cổ Loa", mo: "Khu đô thị mới – quán ăn, cà phê đang mở dần quanh phân khu Tinh Hoa và VinWonders Global Gate."
   }
 };
 
@@ -904,6 +916,102 @@ window.AT_QUAN = {
     { id:"g3-mit-88-cua-hang-mau-dich-drinks-and-food",ll:[20.952607,105.97917],n:"Mít 88 - Cửa hàng Mậu dịch Drinks and Foods",c:"ca-phe",a:"K-Town, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"",sh:1 },
     { id:"g3-sa-wol-ca-phe-to-tuong-grand-world-ktown",ll:[20.951659,105.977769],n:"Sa-wol Cà Phê Tô Tượng",c:"ca-phe",a:"K-Town, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"",sh:1 },
     { id:"g3-tra-vot-chu-du-grand-world-ktown",ll:[20.952724,105.976272],n:"Trà Vợt Chu Du",c:"ca-phe",a:"K-Town, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" }
+  ],
+  'vinhomes-riverside': [
+    { id:"rv-tam-ca-phe",n:"Tâm cà phê",c:"ca-phe",a:"28 Nguyệt Quế 25, Vinhomes The Harmony",h:[[7.0, 22]],m:"Cà phê",ll:[21.0422752, 105.9053409] },
+    { id:"rv-cherry-cafe",n:"Cherry Cafe",c:"nha-hang",a:"Vinhomes Riverside",h:null,m:"Cà phê, nhà hàng",ll:[21.0511638, 105.9079615] },
+    { id:"rv-huong-vi-xua-dac-san-3-mien",n:"Hương Vị Xưa – Đặc sản 3 miền",c:"nha-hang",a:"Đường Hoa Lan (Almaz), Vinhomes Riverside",h:[[6.5, 10.5], [11, 15], [18, 22]],m:"Món Việt 3 miền, có món chay",ll:[21.0454896, 105.9176425],t:"024 3657 3789" },
+    { id:"rv-tunglok-heen",n:"Tunglok Heen",c:"nha-hang",a:"Almaz, đường Hoa Lan, Vinhomes Riverside",h:[[11, 14], [18, 22]],m:"Món Trung Hoa",ll:[21.0454896, 105.9176425],t:"024 3657 3799" },
+    { id:"rv-le-bistro-rouge",n:"Le Bistro Rouge",c:"nha-hang",a:"Almaz, đường Hoa Lan, Vinhomes Riverside",h:null,m:"Bistro Pháp, rượu vang",ll:[21.0454896, 105.9176425],t:"024 3657 3141" },
+    { id:"rv-qua-pho",n:"Quá Phở",c:"pho",a:"Đường Hoa Lan, Vinhomes Riverside",h:null,m:"Phở, món Việt",ll:[21.0454896, 105.9176425],t:"024 3657 3133" },
+    { id:"rv-tiem-banh-boulangerie-almaz",n:"Tiệm bánh Boulangerie Almaz",c:"banh",a:"Almaz, đường Hoa Lan, Vinhomes Riverside",h:[[7, 21]],m:"Bánh ngọt Pháp",ll:[21.0454896, 105.9176425],t:"024 3657 3166" },
+    { id:"rv-topaz-beer-club",n:"Topaz Beer Club",c:"nhau",a:"Đường Hoa Lan, Vinhomes Riverside",h:[[10, 22]],m:"Bia tươi, món kiểu Ý",ll:[21.0454896, 105.9176425],t:"024 3657 3139" },
+    { id:"rv-bowthai",n:"BowThai",c:"nha-hang",a:"Đường Hoa Lan, Vinhomes Riverside",h:[[10, 22]],m:"Món Thái",ll:[21.0454896, 105.9176425],t:"024 3657 3147" },
+    { id:"rv-hai-san-bien-dong",n:"Hải Sản Biển Đông",c:"hai-san",a:"BT Phong Lan 01-01, Vinhomes Riverside",h:[[7, 23]],m:"Hải sản",t:"0906 263 616" },
+    { id:"rv-goong-bbq",n:"Goong BBQ",c:"nuong",a:"Shophouse PL01-15 The Harmony, đường Nguyễn Lam",h:[[9, 22]],m:"Nướng Hàn Quốc",t:"0366 812 999" },
+    { id:"rv-com-chay-thanh-tam",n:"Cơm chay Thành Tâm",c:"chay",a:"Vinhomes Riverside The Harmony",h:null,m:"Cơm chay" },
+    { id:"rv-pizza-4p-s-vincom-long-bien",n:"Pizza 4P's Vincom Long Biên",c:"pizza",a:"Tầng 1 Vincom Plaza Long Biên, Chu Huy Mân",h:[[10, 22]],m:"Pizza",ll:[21.050596, 105.9164512],t:"1900 6043" },
+    { id:"rv-al-fresco-s-vincom-long-bien",n:"Al Fresco's Vincom Long Biên",c:"nha-hang",a:"Tầng 4 Vincom Plaza Long Biên",h:null,m:"Món Âu, sườn nướng",ll:[21.050596, 105.9164512],t:"024 3657 4576" },
+    { id:"rv-el-gaucho-argentinian-steakhouse",n:"El Gaucho Argentinian Steakhouse",c:"nha-hang",a:"Vincom Plaza Long Biên, Chu Huy Mân",h:null,m:"Steak Argentina",ll:[21.050596, 105.9164512],t:"0961 925 553" },
+    { id:"rv-quan-bac-vincom-long-bien",n:"Quán Bắc Vincom Long Biên",c:"nha-hang",a:"Tầng 4 lô 408 Vincom Plaza Long Biên",h:null,m:"Món Bắc",ll:[21.050596, 105.9164512] },
+    { id:"rv-lau-de-tuan-hang",n:"Lẩu Dê Tuấn Hằng",c:"lau",a:"69 Tân Thụy, Long Biên",h:[[7.5, 21.5]],m:"Lẩu dê",t:"024 3674 0335" },
+    { id:"rv-le-champ",n:"Le Champ",c:"pizza",a:"C11-BT06 Bùi Thiện Ngộ, Giang Biên, Long Biên",h:[[7, 22]],m:"Pizza, pasta, steak",t:"024 3652 7057" },
+    { id:"rv-banh-mi-chao-xeo-xeo",n:"Bánh mì chảo Xèo Xèo",c:"banh-mi",a:"12 ngõ 42 Sài Đồng, Long Biên",h:null,m:"Bánh mì chảo" },
+    { id:"rv-papa-s-pizza-bbq",n:"Papa's Pizza & BBQ",c:"pizza",a:"20 ngõ 42 Sài Đồng, Long Biên",h:null,m:"Pizza, BBQ" },
+    { id:"rv-quan-thom-buffet-hai-san",n:"Quán Thơm – Buffet hải sản",c:"hai-san",a:"22 ngõ 42 Sài Đồng, Long Biên",h:[[9, 14], [16, 23]],m:"Buffet hải sản",t:"0362 109 658" },
+    { id:"rv-com-tho-anh-nguyen-sai-dong",n:"Cơm Thố Anh Nguyễn Sài Đồng",c:"com",a:"48 Sài Đồng, Long Biên",h:[[9.75, 21.75]],m:"Cơm thố",t:"0976 479 933" },
+    { id:"rv-be-thui-ha-noi",n:"Bê Thui Hà Nội",c:"nhau",a:"11 Việt Hưng, Long Biên",h:[[11, 22]],m:"Bê thui",t:"082 998 2929" },
+    { id:"rv-pho-ha-noi-viet-hung",n:"Phở Hà Nội Việt Hưng",c:"pho",a:"110 Việt Hưng, Long Biên",h:null,m:"Phở",t:"0912 246 996" },
+    { id:"rv-banh-cuon-phuong-loan-viet-hung",n:"Bánh cuốn Phương Loan Việt Hưng",c:"banh",a:"Ngõ 2 Nguyễn Văn Ninh, KĐT Việt Hưng, Long Biên",h:[[6, 13]],m:"Bánh cuốn",t:"0902 186 636" },
+    { id:"rv-oc-ba-dang",n:"Ốc Bà Đằng",c:"oc",a:"104 P6 Nguyễn Cao Luyện, KĐT Việt Hưng, Long Biên",h:[[7.5, 22]],m:"Ốc",t:"0902 522 299" },
+    { id:"rv-buk-buk-aeon-long-bien",n:"Buk Buk Aeon Long Biên",c:"nuong",a:"Tầng 1 Aeon Mall Long Biên, 27 Cổ Linh",h:[[10, 22]],m:"Buffet nướng Hàn",t:"1900 234 546" },
+    { id:"rv-sumo-yakiniku-aeon-long-bien",n:"SUMO Yakiniku Aeon Long Biên",c:"nuong",a:"Tầng 1 Aeon Mall Long Biên, 27 Cổ Linh",h:[[11, 22]],m:"Buffet nướng Nhật",t:"024 7300 5679" },
+    { id:"rv-ngon-pho-aeon-long-bien",n:"Ngon Phố Aeon Long Biên",c:"khu",a:"Tầng 3 Aeon Mall Long Biên, 27 Cổ Linh",h:null,m:"Phố ẩm thực Việt" },
+    { id:"rv-kaffirlime",n:"KaffirLime",c:"nha-hang",a:"Ngã 3 Lâm Hạ – Hồng Tiến, Long Biên",h:[[11, 22]],m:"Món Thái",t:"0868 325 688" }
+  ],
+  'vinhomes-times-city': [
+    { id:"tc-haidilao-vincom-times-city",n:"Haidilao Vincom Times City",c:"lau",a:"Sảnh T5, tầng B1 Vincom Mega Mall Times City",h:null,m:"Lẩu Tứ Xuyên, phục vụ đến khuya",ll:[20.9963402, 105.8685215] },
+    { id:"tc-thai-market-restaurant-vincom-mega-mall-",n:"Thai Market Restaurant - Vincom Mega Mall Times City",c:"nha-hang",a:"Lô Đ9-15 tầng B1 Vincom Mega Mall, 458 P. Minh Khai",h:null,m:"Món Thái",ll:[20.9958758, 105.8687104] },
+    { id:"tc-king-bbq-times-city",n:"King BBQ Times City",c:"nuong",a:"Đ9-11A-11B hầm B1 tòa T2, 458 P. Minh Khai",h:null,m:"Buffet nướng Hàn Quốc",ll:[20.9960482, 105.8695838] },
+    { id:"tc-kasa-sushi-times-city",n:"Kasa Sushi Times City",c:"nha-hang",a:"Vincom Mega Mall Times City",h:null,m:"Sushi, món Nhật fusion",ll:[20.9959391, 105.8682906] },
+    { id:"tc-thai-express-vincom-times-city",n:"Thai Express Vincom Times City",c:"nha-hang",a:"Vincom Mega Mall Times City",h:null,m:"Món Thái, châu Á",ll:[20.9950861, 105.8694205] },
+    { id:"tc-born-fire-times-city-smoke-grill-bbq",n:"BORN FIRE Times City - Smoke Grill & BBQ",c:"nuong",a:"T11, 458 P. Minh Khai",h:null,m:"Nướng, BBQ hun khói",ll:[20.9932304, 105.8683764] },
+    { id:"tc-buffet-poseidon-times-city",n:"Buffet Poseidon Times City",c:"nha-hang",a:"Tầng hầm B1 TTTM, 458 P. Minh Khai",h:null,m:"Buffet hải sản, lẩu nướng",ll:[20.9949341, 105.8696112] },
+    { id:"tc-every-half-coffee-roasters-times-city",n:"Every Half Coffee Roasters - Times City",c:"ca-phe",a:"SH05 Park 11, Park Hill",h:null,m:"Cà phê rang xay",ll:[20.9917091, 105.867364] },
+    { id:"tc-the-coffee-house-times-city",n:"The Coffee House - Times City",c:"ca-phe",a:"T5, 458 P. Minh Khai",h:null,m:"Cà phê, trà",ll:[20.9963994, 105.8687927] },
+    { id:"tc-green-coffee-house",n:"Green Coffee House",c:"ca-phe",a:"Shophouse T11, 458 P. Minh Khai",h:null,m:"Cà phê",ll:[20.993311, 105.8682129] },
+    { id:"tc-ting-ting-coffee-eatery",n:"TING TING Coffee & Eatery",c:"ca-phe",a:"06 Shophouse T11, 458 P. Minh Khai",h:null,m:"Cà phê, đồ ăn nhẹ",ll:[20.9933298, 105.8681817] },
+    { id:"tc-terminal-cafe",n:"Terminal Cafe",c:"ca-phe",a:"Tầng 1 tòa T5, 458 P. Minh Khai",h:null,m:"Cà phê",ll:[20.9964537, 105.8685934] },
+    { id:"tc-matcha-vibe-times-city",n:"Matcha Vibe - Times City",c:"matcha",a:"Lô K3 tầng 1 Vincom Mega Mall Times City",h:null,m:"Matcha",ll:[20.9958758, 105.8687104] },
+    { id:"tc-phe-la-vincom-times-city",n:"Phê La - Vincom Times City",c:"ca-phe",a:"Vincom Mega Mall Times City",h:null,m:"Trà, cà phê Phê La",ll:[20.9958758, 105.8687104] },
+    { id:"tc-pho-cao-gia",n:"Phở Cao Gia",c:"pho",a:"Park Hill, Times City",h:[[6.5, 22]],m:"Phở bò",ll:[20.9910201, 105.8689493] },
+    { id:"tc-pho-lanh-times-city",n:"Phở Lành - Times City",c:"pho",a:"Park Hill, Times City",h:[[6.0, 22]],m:"Phở",ll:[20.9914088, 105.8682223] },
+    { id:"tc-pho-cao-gia-t6",n:"Phở Cao Gia T6",c:"pho",a:"T6, 458 P. Minh Khai",h:[[6.5, 22]],m:"Phở bò",ll:[20.9958453, 105.8681946] },
+    { id:"tc-pho-hai",n:"Phở Hải",c:"pho",a:"Shop 03 Park 3, Park Hill",h:[[6.0, 24.0]],m:"Phở, món Việt",ll:[20.9921512, 105.8694076] },
+    { id:"tc-pho-ga-dong-tao",n:"Phở gà Đông Tảo",c:"ga",a:"SH02 Park 7, Park Hill",h:null,m:"Phở gà, gà Đông Tảo",ll:[20.9918008, 105.8689355] },
+    { id:"tc-pho-t7-times-city",n:"Phở T7 Times City",c:"pho",a:"T7, 458 P. Minh Khai",h:null,m:"Phở",ll:[20.9951335, 105.8683904] },
+    { id:"tc-koi-the-vincom-times-city",n:"KOI Thé Vincom Times City",c:"tra-sua",a:"TN-K3-K4 Vincom Mega Mall Times City",h:null,m:"Trà sữa trân châu",ll:[20.9948041, 105.8687586] },
+    { id:"tc-quan-bun-ca-cham-an-vien",n:"Quán Bún Cá Chấm An Viên",c:"bun",a:"105 Amber Riverside, Ngõ 622 P. Minh Khai",h:null,m:"Bún cá chấm",ll:[20.9974695, 105.8711246] },
+    { id:"tc-meat-plus-times-city",n:"Meat Plus Times City",c:"nuong",a:"458 P. Minh Khai",h:null,m:"Nướng Hàn Quốc",ll:[20.9970051, 105.8660415] },
+    { id:"tc-le-monde-steak-vincom-times-city",n:"Le Monde Steak Vincom Times City",c:"nha-hang",a:"TN-32 & 34 Vincom Mega Mall Times City",h:null,m:"Bít tết",ll:[20.9958704, 105.8693696] },
+    { id:"tc-ding-tea-vincom-times-city",n:"Ding Tea Vincom Times City",c:"tra-sua",a:"Kiot 25-26 hầm B1 Vincom Mega Mall Times City",h:null,m:"Trà sữa",ll:[20.995732, 105.868827] },
+    { id:"tc-dookki-vincom-times-city",n:"Dookki Vincom Times City",c:"nha-hang",a:"Vincom Mega Mall Times City, 458 P. Minh Khai",h:null,m:"Buffet tokbokki Hàn Quốc",ll:[20.9948192, 105.86854] },
+    { id:"tc-kfc-times-city-mega-mall",n:"KFC Times City Mega Mall",c:"ga",a:"Unit Đ9-3A Vincom Mega Mall Times City",h:null,m:"Gà rán",ll:[20.9948192, 105.86854] },
+    { id:"tc-shang-chi-lau-dai-loan-bang-chuyen",n:"Shang Chi - Lẩu Đài Loan Băng Chuyền",c:"lau",a:"Vincom Mega Mall Times City",h:null,m:"Lẩu băng chuyền Đài Loan",ll:[20.9948192, 105.86854] },
+    { id:"tc-shogun-vincom-times-city",n:"Shogun Vincom Times City",c:"nha-hang",a:"TN-20 & Đ9 Vincom Mega Mall Times City",h:null,m:"Izakaya, nướng Nhật",ll:[20.9948192, 105.86854] },
+    { id:"tc-yakimono-vincom-times-city",n:"YAKIMONO Vincom Times City",c:"nuong",a:"Vincom Mega Mall Times City",h:null,m:"Thịt nướng Nhật Bản",ll:[20.9948192, 105.86854] },
+    { id:"tc-the-pizza-company-vincom-times-city",n:"The Pizza Company Vincom Times City",c:"pizza",a:"Tầng B1 Vincom Mega Mall Times City",h:null,m:"Pizza",ll:[20.9948192, 105.86854] },
+    { id:"tc-kichi-kichi-vincom-times-city",n:"Kichi Kichi Vincom Times City",c:"lau",a:"TL-46C Vincom Mega Mall Times City",h:null,m:"Lẩu băng chuyền",ll:[20.9948192, 105.86854] },
+    { id:"tc-lotteria-times-city",n:"Lotteria Times City",c:"ga",a:"Tầng B1 tòa T5, 458 P. Minh Khai",h:null,m:"Gà rán, burger",ll:[20.9948192, 105.86854] },
+    { id:"tc-gogi-house-vincom-times-city",n:"GoGi House Vincom Times City",c:"nuong",a:"Vincom Mega Mall Times City",h:null,m:"Nướng Hàn Quốc",ll:[20.9948192, 105.86854] },
+    { id:"tc-manwah-vincom-times-city",n:"Manwah Vincom Times City",c:"lau",a:"TL-46C.46D Vincom Mega Mall Times City",h:null,m:"Lẩu Đài Loan",ll:[20.9948192, 105.86854] },
+    { id:"tc-tra-sua-tocotoco-times-city",n:"Trà Sữa ToCoToCo Times City",c:"tra-sua",a:"TL K9 tầng B1 Vincom Mega Mall Times City",h:null,m:"Trà sữa",ll:[20.9948192, 105.86854] },
+    { id:"tc-al-fresco-s-vincom-times-city",n:"Al Fresco's Vincom Times City",c:"nha-hang",a:"Gian 6-9 B1 Vincom Mega Mall Times City",h:null,m:"Món Âu, sườn, pizza",ll:[20.9948192, 105.86854] },
+    { id:"tc-popeyes-vincom-times-city",n:"Popeyes Vincom Times City",c:"ga",a:"TN-36 B1 Vincom Mega Mall Times City",h:null,m:"Gà rán",ll:[20.9948192, 105.86854] },
+    { id:"tc-phuc-long-times-city",n:"Phúc Long Times City",c:"ca-phe",a:"SO-01 T5, 458 P. Minh Khai",h:null,m:"Trà, cà phê",ll:[20.9948192, 105.86854] }
+  ],
+  'vinhomes-royal-city': [
+    { id:"rc-mala-vincom-mega-mall-royal-city",n:"Mala Vincom Mega Mall Royal City",c:"lau",a:"B2/R6-30B Vincom Mega Mall Royal City, 72A Nguyễn Trãi",h:null,m:"Buffet lẩu Mala",ll:[21.00165, 105.8166519] },
+    { id:"rc-quan-an-ngon-vincom-royal-city",n:"Quán Ăn Ngon - Vincom Royal City",c:"nha-hang",a:"Tòa B2, 72A Nguyễn Trãi",h:null,m:"Món Việt ba miền",ll:[21.0022542, 105.8165012] },
+    { id:"rc-pizza360-royal-city",n:"Pizza360 Royal City",c:"pizza",a:"R4-16 Royal City, 72A Nguyễn Trãi",h:null,m:"Pizza",ll:[21.0031749, 105.8154535] },
+    { id:"rc-long-wang-lau-hap-thuy-nhiet-royal-city",n:"Long Wang - Lẩu Hấp Thuỷ Nhiệt Royal City",c:"lau",a:"B2R6-39 tầng B2 Vincom Mega Mall Royal City",h:null,m:"Lẩu hấp thủy nhiệt Hồng Kông",ll:[21.0026877, 105.8153123] },
+    { id:"rc-ssamjang-royal-city-nuong-cuon-cho-han",n:"SSamjang Royal City - Nướng & Cuốn Chợ Hàn",c:"nuong",a:"Vincom Mega Mall Royal City, 72A Nguyễn Trãi",h:null,m:"Nướng Hàn Quốc",ll:[21.0028475, 105.8150866] },
+    { id:"rc-thai-market-restaurant-vincom-royal-city",n:"Thai Market Restaurant - Vincom Royal City",c:"nha-hang",a:"Lô B2-R6-31 tầng B2 Vincom Mega Mall Royal City",h:null,m:"Món Thái",ll:[21.0032494, 105.8164302] },
+    { id:"rc-phuc-long-royal-city",n:"Phúc Long Royal City",c:"ca-phe",a:"B2-R3-K6 tầng B2 Vincom Mega Mall Royal City",h:null,m:"Trà, cà phê Phúc Long",ll:[21.0032494, 105.8164302] },
+    { id:"rc-tra-sua-yi-he-tang-royal-city",n:"Trà sữa Yi He Tang Royal City",c:"tra-sua",a:"Lô B2-R3-K3A tầng B2 Vincom Mega Mall Royal City",h:null,m:"Trà sữa",ll:[21.0008676, 105.8159121],t:"0915 366 689" },
+    { id:"rc-mot-chut-chut-1-royal-city",n:"Một Chút Chút 1 點點 - Royal City",c:"tra-sua",a:"B2-R4-15CD Vincom Mega Mall Royal City",h:null,m:"Trà sữa Đài Loan",ll:[21.0027287, 105.8162479],t:"0989 114 371" },
+    { id:"rc-tra-sua-tocotoco-royal-city",n:"Trà Sữa ToCoToCo Royal City",c:"tra-sua",a:"B2 R4 Royal City, 72A Nguyễn Trãi",h:null,m:"Trà sữa",ll:[21.0030859, 105.8165938],t:"0846 358 503" },
+    { id:"rc-chago-tea-coffee-vincom-royal-city",n:"Chago Tea & Coffee Vincom Royal City",c:"ca-phe",a:"Vincom Mega Mall Royal City",h:null,m:"Trà, cà phê",ll:[21.0032494, 105.8164302] },
+    { id:"rc-since-tea-royal-city",n:"Since Tea Royal City",c:"tra-sua",a:"Vincom Mega Mall Royal City",h:null,m:"Trà sữa",ll:[21.0031509, 105.8151519],t:"0984 366 605" },
+    { id:"rc-bingxue-vincom-royal-city",n:"BINGXUE Vincom Royal City",c:"trang-mieng",a:"Lô B2-R3-K3B tầng B2 Vincom Mega Mall Royal City",h:null,m:"Kem, trà",ll:[21.0031005, 105.8149233],t:"0967 634 343" },
+    { id:"rc-goods-court-vincom-mega-mall-royal-city",n:"Goods Court - Vincom Mega Mall Royal City",c:"an-vat",a:"R6 hầm B2 Vincom Mega Mall Royal City",h:null,m:"Khu ẩm thực, đồ ăn nấu sẵn",ll:[21.0031749, 105.8154535],t:"0768 252 555" },
+    { id:"rc-mixue-vincom-royal-city",n:"MIXUE - Vincom Royal City",c:"trang-mieng",a:"K4 B2-R3 Vincom Mega Mall Royal City",h:null,m:"Kem, trà sữa",ll:[21.0032921, 105.8148083] },
+    { id:"rc-happy-cafe-royal-city",n:"Happy CaFé Royal City",c:"ca-phe",a:"Sảnh R3-L1, 72A Nguyễn Trãi",h:null,m:"Cà phê",ll:[21.0031478, 105.8150634],t:"0394 028 262" }
+  ],
+  'vinhomes-co-loa': [
+    { id:"cl-t-bri-coffee-co-loa",n:"T'BRI COFFEE Cổ Loa",c:"ca-phe",a:"Công viên Xứ sở thần tiên, VinWonders Global Gate",h:null,m:"Cà phê",ll:[21.0933926, 105.8595452] },
+    { id:"cl-hien-anh-coffee",n:"Hiền Anh Coffee",c:"ca-phe",a:"Gần cổng C4 Vinhomes Cổ Loa, Đ. Trường Sa",h:null,m:"Cà phê",ll:[21.0946099, 105.8600874] },
+    { id:"cl-binh-minh-quan-com-cafe-van-phong",n:"Bình Minh Quán Cơm Cafe Văn Phòng",c:"com",a:"TN1-57 phân khu Tinh Hoa",h:[[7.0, 22]],m:"Cơm văn phòng, cà phê",ll:[21.0968309, 105.8567737],t:"0375 366 345" }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
@@ -937,6 +1045,19 @@ window.AT_CUM = {
   ],
   'vinhomes-ocean-park-3': [
     { id:'grand-world', ten:'Grand World', ll:[20.95441,105.97901], k:[] }
+  ],
+  'vinhomes-riverside': [
+    { id:'vincom-op', ten:'Vincom Plaza Long Biên', ll:[21.0506,105.91645], k:['vincom'] },
+    { id:'almaz', ten:'Almaz – đường Hoa Lan', ll:[21.04549,105.91764], k:['almaz','hoa lan'] }
+  ],
+  'vinhomes-times-city': [
+    { id:'vincom-op', ten:'Vincom Mega Mall Times City', ll:[20.99482,105.86854], k:['vincom','b1','tttm'] }
+  ],
+  'vinhomes-royal-city': [
+    { id:'vincom-op', ten:'Vincom Mega Mall Royal City', ll:[21.00214,105.8152], k:['vincom','b1','b2','tttm'] }
+  ],
+  'vinhomes-co-loa': [
+    { id:'tinh-hoa', ten:'Phân khu Tinh Hoa', ll:[21.0968,105.8568], k:['tinh hoa'] }
   ]
 };
-window.AT_CAPNHAT = '11/12/2026';
+window.AT_CAPNHAT = '13/12/2026';
