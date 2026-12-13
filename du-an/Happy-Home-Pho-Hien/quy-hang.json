@@ -1,5 +1,5 @@
 {
- "updated": "22:41 13/12/2026",
+ "updated": "03:38 14/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -51,7 +51,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -69,7 +68,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -86,12 +84,10 @@
    "MV"
   ],
   "HK-63": [
-   "EC",
-   "THP"
+   "EC"
   ],
   "HK-65": [
    "SSM",
-   "THP",
    "VIC"
   ],
   "HK-73": [
@@ -157,7 +153,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -175,15 +170,13 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
   ],
   "TC1-41": [
    "EC",
-   "RM",
-   "THP"
+   "RM"
   ],
   "TC1-43": [
    "EC",
@@ -207,7 +200,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -375,7 +367,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -393,7 +384,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -411,7 +401,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -428,7 +417,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VIC",
    "VSR"
   ],
@@ -446,7 +434,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -464,7 +451,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -482,7 +468,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -503,7 +488,6 @@
    "NSLQC",
    "RM",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -521,8 +505,7 @@
   ],
   "TV-35": [
    "EC",
-   "RM",
-   "THP"
+   "RM"
   ],
   "ĐLTC-12": [
    "VIC"
@@ -921,7 +904,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -931,7 +913,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -941,7 +922,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -951,7 +931,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS",
     "VIC"
    ]
@@ -963,7 +942,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS",
     "VIC"
    ]
@@ -974,7 +952,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -984,7 +961,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -994,7 +970,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1012,7 +987,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1022,7 +996,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1032,7 +1005,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1042,7 +1014,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1053,7 +1024,6 @@
     "VIC"
    ],
    "boi_do": [
-    "THP",
     "VHS"
    ]
   },
@@ -1063,7 +1033,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1073,7 +1042,6 @@
     "VIC"
    ],
    "boi_do": [
-    "THP",
     "VHS"
    ]
   },
@@ -1108,7 +1076,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1120,7 +1087,6 @@
    "boi_do": [
     "DML",
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1131,7 +1097,6 @@
    "boi_do": [
     "DML",
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1141,7 +1106,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS",
     "VIC"
    ]
@@ -1152,7 +1116,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1169,8 +1132,7 @@
     "VIC"
    ],
    "boi_do": [
-    "MD",
-    "THP"
+    "MD"
    ]
   },
   "TC1-76": {
@@ -1190,7 +1152,6 @@
    "boi_do": [
     "DML",
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1207,8 +1168,7 @@
     "DML"
    ],
    "boi_do": [
-    "MD",
-    "THP"
+    "MD"
    ]
   },
   "TC2-32": {
@@ -1217,7 +1177,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1228,7 +1187,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1238,7 +1196,6 @@
     "VIC"
    ],
    "boi_do": [
-    "THP",
     "VHS"
    ]
   },
@@ -1248,7 +1205,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS",
     "VIC"
    ]
@@ -1259,7 +1215,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1269,7 +1224,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1279,7 +1233,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
@@ -1297,7 +1250,6 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
     "VHS"
    ]
   },
