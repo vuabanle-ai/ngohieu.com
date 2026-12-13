@@ -320,13 +320,19 @@ window.NN = (function () {
     s.textContent = '#btnLang{display:none!important}.nn-bar{background:#f3f8f4;border-bottom:1px solid #e3ece6}.nn-bar .wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding-top:6px;padding-bottom:6px}' +
       '.nn-bar button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cfe0d5;background:#fff;color:#1d2a22;border-radius:999px;padding:5px 12px;font:700 13.5px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}' +
       '.nn-bar button:hover{border-color:#2b7a4b}.nn-bar button.on{background:#2b7a4b;border-color:#2b7a4b;color:#fff}.nn-bar svg{width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}' +
+      '.hd nav .nn-hd{display:inline-flex;gap:5px;margin-left:10px;align-items:center}.hd nav .nn-hd button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:700;white-space:nowrap}.hd nav .nn-hd button:hover{background:rgba(255,255,255,.25)}.hd nav .nn-hd button.on{background:#fff;color:#2b7a4b;border-color:#fff}.hd nav .nn-hd svg{width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}' +
+      '.hd .wrap>div{min-width:0}.hd nav{flex-shrink:0}.hd nav a,.hd nav button{white-space:nowrap}.hd nav .nn-hd button{flex:none}.hd nav .nn-hd .nn-dai{display:none}.hd nav .nn-hd .nn-ngan{display:inline}' +
+      '@media(min-width:1001px) and (max-width:1300px){.hd nav{gap:2px}.hd nav a{padding:8px 7px}.hd nav .dn-t{display:none}.hd h1{font-size:21px!important}}' +
+      '@media(min-width:1001px){.nn-bar{display:none}}@media(max-width:1000px){.hd nav .nn-hd{display:none}}' +
       '.nn-ngan{display:none}@media(max-width:600px){.nn-bar .wrap{justify-content:center;gap:4px;flex-wrap:nowrap}.nn-bar button{padding:5px 8px;font-size:12.5px;gap:4px}.nn-dai{display:none}.nn-ngan{display:inline}}';
     document.head.appendChild(s);
   }
   function veNut() {
     const bar = document.getElementById('nnBar'); if (!bar) return;
     const ds = (lang === 'vi' ? [] : [['vi', CO.vi, '<span class="nn-dai">Tiếng Việt</span><span class="nn-ngan">VI</span>']]).concat(NUT);
-    bar.querySelector('.wrap').innerHTML = ds.map(([k, f, t]) => '<button type="button" data-nn="' + k + '" class="' + (k === lang ? 'on' : '') + '" aria-pressed="' + (k === lang) + '" lang="' + k + '">' + f + t + '</button>').join('');
+    const html = ds.map(([k, f, t]) => '<button type="button" data-nn="' + k + '" class="' + (k === lang ? 'on' : '') + '" aria-pressed="' + (k === lang) + '" lang="' + k + '">' + f + t + '</button>').join('');
+    bar.querySelector('.wrap').innerHTML = html;
+    const hdn = document.getElementById('nnHd'); if (hdn) hdn.innerHTML = html;
   }
   function nut() {
     css();
@@ -335,6 +341,7 @@ window.NN = (function () {
     const bar = document.createElement('div'); bar.className = 'nn-bar'; bar.id = 'nnBar'; bar.setAttribute('aria-label', 'Language');
     bar.innerHTML = '<div class="wrap"></div>';
     hd.after(bar);
+    const nav = hd.querySelector('nav'); if (nav) { const h = document.createElement('span'); h.className = 'nn-hd'; h.id = 'nnHd'; nav.appendChild(h); h.addEventListener('click', e => { const x = e.target.closest('[data-nn]'); if (!x) return; e.stopPropagation(); const k = x.dataset.nn; set(k === lang ? 'vi' : k); }); }
     bar.addEventListener('click', e => { const x = e.target.closest('[data-nn]'); if (!x) return; e.stopPropagation(); const k = x.dataset.nn; set(k === lang ? 'vi' : k); });
     veNut();
   }

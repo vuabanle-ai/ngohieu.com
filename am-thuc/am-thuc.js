@@ -288,7 +288,7 @@
   function veDn() {
     const nav = document.querySelector('.hd nav'); if (!nav) return;
     let b = $('#btnDn'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'btnDn'; b.className = 'lang'; nav.insertBefore(b, $('#btnLang').closest('.nn-wrap') || $('#btnLang')); b.onclick = async () => { if (USER) { if (confirm(T('dangxuat'))) { const { A, auth } = await moFB(); await A.signOut(auth); USER = null; danhDauCuaToi(); veDn(); } } else moDn(); }; }
-    b.textContent = USER ? '👤 ' + (USER.email ? '0' + USER.email.split('@')[0].slice(2) : T('taikhoan')) : '👤 ' + T('dangnhap');
+    b.title = T('dangnhap'); b.innerHTML = USER ? '👤 ' + (USER.email ? esc('0' + USER.email.split('@')[0].slice(2)) : esc(T('taikhoan'))) : '👤<span class="dn-t"> ' + esc(T('dangnhap')) + '</span>';
   }
   let HIEU = [];
   function loc() {
