@@ -50,7 +50,8 @@
   }
   function veChip() {
     const dem = {}; DS.forEach(x => dem[x.c] = (dem[x.c] || 0) + 1);
-    let s = '<a class="am-link" href="/am-thuc/' + KHU + '/">🍜 Ẩm thực <em>' + ((window.TI_SO_QUAN || {})[KHU] || '') + '</em> →</a>';
+    const soQuan = (window.TI_SO_QUAN || {})[KHU];
+    let s = soQuan ? '<a class="am-link" href="/am-thuc/' + KHU + '/">🍜 Ẩm thực <em>' + soQuan + '</em> →</a>' : '';
     s += '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">✨ Tất cả<em>' + DS.length + '</em></button>';
     Object.keys(L).forEach(k => { if (dem[k]) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + '">' + L[k].ic + ' ' + L[k].vi + '<em>' + dem[k] + '</em></button>'; });
     $('#loai').innerHTML = '<div class="hang"><div class="hang-c">' + s + '</div></div>';

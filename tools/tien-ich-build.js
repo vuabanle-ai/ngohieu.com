@@ -30,15 +30,23 @@ const bo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/
 const slug = s => bo(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const km = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 104);
 const TIEN = { 'ecopark': 'ep', 'vinhomes-ocean-park-1': 'o1', 'vinhomes-ocean-park-2': 'o2', 'vinhomes-ocean-park-3': 'o3' };
+// Khu chỉ có trang tiện ích (chưa có trang ẩm thực): chỉ số quét 4, 5, 6…
+const KHU_THEM = {
+  'vinhomes-riverside': { ten: 'Vinhomes Riverside – The Harmony', tien: 'rv', duoi: 'Long Biên, Hà Nội', nhan: /vinhomes|riverside|harmony|symphony|long biên/i },
+  'vinhomes-times-city': { ten: 'Vinhomes Times City', tien: 'tc', duoi: 'Times City, Hà Nội', nhan: /times ?city|park ?hill|minh khai/i },
+  'vinhomes-royal-city': { ten: 'Vinhomes Royal City', tien: 'rc', duoi: 'Thanh Xuân, Hà Nội', nhan: /royal ?city|nguyễn trãi/i }
+};
+for (const k in KHU_THEM) TIEN[k] = KHU_THEM[k].tien;
 const MOC = []; for (const k in AQ) AQ[k].forEach(x => x.ll && !x.dong && MOC.push([x.ll, k]));
 function khuCua(ll) {
   let best = null, d0 = 9; for (const [p, k] of MOC) { const d = km(p, ll); if (d < d0) { d0 = d; best = k; } }
   return d0 <= (best === 'ecopark' ? 0.45 : 0.3) ? best : null;
 }
 const out = { 'ecopark': [], 'vinhomes-ocean-park-1': [], 'vinhomes-ocean-park-2': [], 'vinhomes-ocean-park-3': [] };
+for (const k in KHU_THEM) out[k] = [];
 const thongke = { bo_loai: 0, bo_xa: 0, bo_lang: 0, trung: 0, dong: 0 };
 const ids = new Set();
-const KHU_I = Object.keys(AK);
+const KHU_I = Object.keys(AK).concat(Object.keys(KHU_THEM));
 for (const r of raw) {
   const [ki, cat, n0, lls, ty, ad, ph, a24] = r.split('|');
   const n = (n0 || '').trim(); if (!LOAI[cat] || !n) continue;
@@ -50,7 +58,8 @@ for (const r of raw) {
   const t1 = tk(n);
   if (dsk.some(x => (x.c === cat || km(x.ll, ll) < 0.01) && km(x.ll, ll) < 0.06 && (slug(x.n) === slug(n) || [...tk(x.n)].filter(w => t1.has(w)).length >= Math.min(2, t1.size)))) { thongke.trung++; continue; }
   let a = (ad || '').replace(/^[,\s]+/, '').trim();
-  if (!a) a = AK[k].ten; else if (!/ecopark|ocean park|vinhomes/i.test(a)) a = a + ', ' + AK[k].ten;
+  if (KHU_THEM[k]) { const T = KHU_THEM[k]; if (!a) a = T.ten; else if (!T.nhan.test(a)) a = a + ', ' + T.duoi; }
+  else if (!a) a = AK[k].ten; else if (!/ecopark|ocean park|vinhomes/i.test(a)) a = a + ', ' + AK[k].ten;
   let id = TIEN[k] + '-' + slug(n); let i = 2; while (ids.has(id)) id = TIEN[k] + '-' + slug(n) + '-' + i++; ids.add(id);
   const o = { id, n, c: cat, a, ll, m: ty || '' }; if (a24 === '24') o.h = [[0, 24]];
   if (ph) o.t = ph.replace(/^(1[89]00)(\d+)$/, '$1 $2').replace(/^(0\d{3})(\d{3})(\d+)$/, '$1 $2 $3');
@@ -61,7 +70,8 @@ for (const k in out) out[k].sort((a, b) => Object.keys(LOAI).indexOf(a.c) - Obje
 const SO = {}; for (const k in AQ) SO[k] = AQ[k].filter(x => !x.dong && x.c !== 'khu').length;
 const TAM = {}; for (const k in AQ) { const a = AQ[k].filter(x => x.ll).map(x => x.ll); TAM[k] = [a.reduce((s, p) => s + p[0], 0) / a.length, a.reduce((s, p) => s + p[1], 0) / a.length].map(v => +v.toFixed(5)); }
 let s = '// Tiện ích khu đô thị – tự sinh bởi tools/tien-ich-build.js, không sửa tay (sửa ở tools/tien-ich-them.json)\n';
-s += 'window.TI_KHU = ' + JSON.stringify(Object.fromEntries(Object.keys(AK).map(k => [k, { ten: AK[k].ten, tam: TAM[k] }])), null, 0) + ';\n';
+for (const k in KHU_THEM) { const a = out[k].filter(x => x.ll).map(x => x.ll); TAM[k] = a.length ? [a.reduce((s, p) => s + p[0], 0) / a.length, a.reduce((s, p) => s + p[1], 0) / a.length].map(v => +v.toFixed(5)) : null; }
+s += 'window.TI_KHU = ' + JSON.stringify(Object.fromEntries(Object.keys(AK).map(k => [k, { ten: AK[k].ten, tam: TAM[k] }]).concat(Object.keys(KHU_THEM).map(k => [k, { ten: KHU_THEM[k].ten, tam: TAM[k] }]))), null, 0) + ';\n';
 s += 'window.TI_SO_QUAN = ' + JSON.stringify(SO) + ';\n';
 s += 'window.TI_LOAI = {\n' + Object.entries(LOAI).map(([k, v]) => "  '" + k + "': { vi: '" + v[0] + "', ic: '" + v[1] + "', mau: '" + v[2] + "', chu: '" + v[3] + "' }").join(',\n') + '\n};\n';
 s += 'window.TI = {\n' + Object.entries(out).map(([k, v]) => "  '" + k + "': [\n" + v.map(x => '    ' + JSON.stringify(x)).join(',\n') + '\n  ]').join(',\n') + '\n};\n';

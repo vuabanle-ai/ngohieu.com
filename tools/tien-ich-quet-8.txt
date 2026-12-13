@@ -1,0 +1,150 @@
+4|giat|Giặt Là Minh Nguyệt 24/7|21.0256021,105.8927849|Cửa hàng giặt là|6 Ngõ 61 P. Trạm|0968833614|
+4|giat|TC FIX LONG BIÊN|21.0268554,105.8944893|Dịch vụ giặt ủi|16 Ngách 202/12 Đ. Cổ Linh|0911386816|
+4|giat|GIẶT LÀ SUNNY|21.021848,105.9042857|Dịch vụ giặt ủi|243 Thạch Bàn||
+4|giat|Nam Dương Home|21.0527477,105.9033688|Vệ sinh thảm, sofa|58 Ngõ 71 P. Việt Hưng|0878539999|
+4|giat|Tiệm Giặt Ký - Phố Long Biên 1|21.0073683,105.9063417|Giặt tự động|18 Tự Do 2/1, Ngọc Lâm|0989132183|
+4|giat|Trùm Giặt Là|21.0427965,105.9263037|Giặt khô, giặt là|2 Ngõ 199 Phúc Lợi|0337886117|24
+4|giat|Tiệm Giặt Là Thanh Minh|21.0266358,105.892284|Giặt là|81 Phố Trạm|0968527182|24
+4|y-te|Bệnh viện Đa khoa Quốc tế Vinmec Riverside|21.0414102,105.914391|Bệnh viện đa khoa; cư dân Riverside & Symphony giảm 20% phí khám chữa (trừ thuốc) đến 30/4/2027|Lô H1-YT, Trần Danh Tuyên, KĐT Vinhomes Riverside|02439756888|24
+4|y-te|Phòng Khám Nhi Windy Clinic|21.0245369,105.9073061|Phòng khám nhi|181 Thạch Bàn|0868689800|
+4|y-te|Phước Long Đường|21.0367292,105.9098857|Vật lý trị liệu|43 Ngõ 121/17 P. Sài Đồng|0869233567|
+4|y-te|Phòng Chẩn Trị YHCT Diệu Ngọc|21.0706127,105.8974096|Y học cổ truyền|50 Ngách 190/5 P. Thanh Am|0948910116|
+4|lam-dep|Spa chăm sóc da và body Trang Anh Healthcare|21.0394414,105.9073769|Spa chăm sóc da, body|Số 39 Phong Lan 01, Nguyễn Lam, The Harmony|0966943288|
+4|lam-dep|La'Ga Spa Symphony - Gội Đầu Dưỡng Sinh|21.0483579,105.9173367|Gội đầu dưỡng sinh, nail|S05 Vinhomes Symphony||
+4|lam-dep|Duong Hair Salon|21.0467679,105.9172876|Làm tóc, nail|Hoa Lan 1/04, Vinhomes Riverside||
+4|lam-dep|LAMJI SALON|21.0488421,105.9169269|Làm tóc, nail|S301S08 Symphony||
+4|lam-dep|LIH Hair & Nails|21.0488142,105.9172985|Làm tóc, nail|Vinhomes Symphony||
+4|lam-dep|A'MER LONG BIÊN|21.0399479,105.906296|Nail|Số 9 Phong Lan 1, Nguyễn Lam, The Harmony||
+4|mua-sam|Vincom Plaza Long Biên|21.050596,105.9164512|Trung tâm thương mại, rạp CGV, bể bơi vô cực|P. Chu Huy Mân, KĐT Vinhomes Riverside|0989000272|
+4|sieu-thi|WinMart Vincom Long Biên|21.0511214,105.9162845|Siêu thị|Tầng 1 Vincom Plaza Long Biên|02436721468|
+4|sieu-thi|K-Market Long Biên|21.0489375,105.9176875|Siêu thị Hàn Quốc|Vinhomes Riverside|02436573135|
+4|sieu-thi|Annam Gourmet - Vincom Long Biên|21.0507102,105.9165136|Siêu thị thực phẩm nhập khẩu|Vincom Plaza, P. Chu Huy Mân|0914461221|
+4|mua-sam|VinPro Long Biên|21.0504571,105.9162152|Điện máy|Vincom Plaza, P. Chu Huy Mân||
+4|sieu-thi|Siêu thị TATAMART|21.0468745,105.9173863|Siêu thị|Đường Hoa Lan, Vinhomes Riverside||24
+4|the-thao|Bể bơi vô cực Vincom Plaza Long Biên|21.050836,105.9160149|Bể bơi|Vincom Plaza Long Biên||
+4|mua-sam|Almaz|21.0454896,105.9176425|Trung tâm ẩm thực, hội nghị|Đường Hoa Lan, Vinhomes Riverside|0949898222|
+4|xe|PeaCare Detailing Studio|21.0465478,105.9020671|Rửa xe, chăm sóc ô tô|D2-03 The Diamond Point, Phúc Lợi|0777333388|
+4|xe|Bảo Bảnh|21.0377353,105.9097082|Rửa xe ô tô|121/18 P. Sài Đồng||
+4|xe|GARA PHONG NẾT|21.0380948,105.9098961|Rửa xe, sửa ô tô|Sài Đồng|0963147021|
+4|xe|Anh Tuấn - Rửa Xe|21.0376671,105.9097001|Rửa xe ô tô|38/121 P. Sài Đồng||
+4|xe|Điểm rửa xe A Dư|21.0369805,105.9119498|Rửa xe ô tô|136 P. Sài Đồng|0818220555|
+4|xe|Rửa xe tiêu chuẩn MEGUIAR'S|21.0370833,105.9078377|Rửa xe ô tô|Sài Đồng|0974257203|
+4|xe|Rửa xe Chiến Thắng|21.0358587,105.9087982|Rửa xe ô tô|Tổ 16 P. Sài Đồng|0976082355|
+4|xe|TPP - Tiên Phong Premium|21.0410972,105.9106646|Rửa xe, chăm sóc ô tô|Số 28 NO9, P. Huỳnh Văn Nghệ||
+4|xe|DC AUTO DETAILING|21.048627,105.923253|Rửa xe, detailing|191 Phúc Lợi|0963512338|24
+4|thu-cung|Bệnh viện Thú cưng GAIA Riverside|21.0419497,105.9108808|Bệnh viện thú y, chăm sóc thú cưng|Shophouse HD 21/05 P. Huỳnh Văn Nghệ|02432238238|
+4|thu-cung|Nice Pet Clinic & Spa - Symphony|21.0483244,105.917646|Phòng khám & spa thú cưng|S101-S02 Vinhomes Symphony|0343617768|
+5|giat|Giặt là 3S Times City|20.9958547,105.8687134|Dịch vụ giặt ủi|Sh02 Toà Park 06 KĐT Park Hill, 458 P. Minh Khai|0382972787|
+5|giat|Giặt sấy Fast and Clean Times City|20.9912608,105.8694063|Dịch vụ giặt ủi|Shophouse 3 Tòa Park 5|0888500508|
+5|giat|Giặt Là Hoàng Hải Vân|21.0006624,105.8752519|Dịch vụ giặt ủi|11 Ngõ 122 Phố Vĩnh Tuy|0948481977|
+5|giat|Giặt Sấy PhuongAnh Laundry|20.9892165,105.8734992|Dịch vụ giặt ủi|55 Ngõ 150 P. Tân Khai||
+5|giat|Giặt Sofa - Thảm - Đệm - Rèm|20.9920137,105.8661099|Giặt sofa, thảm, đệm, rèm||0837820280|
+5|giat|Cửa Hàng Thế Giới Giặt Là|21.0015547,105.8727376|Dịch vụ giặt ủi|11 Ngõ 58 Đ. Tam Trinh|0977213170|
+5|giat|Dịch vụ giặt là Hùng Ngọc|20.9909316,105.8789579|Dịch vụ giặt ủi|283 P. Vĩnh Hưng|0902865190|
+5|xe|Hello Thợ|20.9958758,105.8687104|Sửa chữa ô tô, cứu hộ xe máy tận nơi|458 P. Minh Khai|0906929478|
+5|xe|Honda Aki – Cứu Hộ Xe Máy Times City|20.9981819,105.8700455|Sửa chữa xe máy, cứu hộ|TT1, 536 P. Minh Khai|0929226996|
+5|xe|Quốc Bình Auto Corp|20.9983116,105.8686226|Bảo trì và sửa chữa ô tô|460 P. Minh Khai|0989086688|
+5|xe|HN Auto Carwash|20.998823,105.869275|Rửa xe ô tô|475 P. Minh Khai|0338666886|
+5|sieu-thi|Siêu Thị WinMart Times City|20.9940169,105.8696715|Siêu thị|Unit TN-2, 458 P. Minh Khai||
+5|sieu-thi|Siêu Thị Mẹ và Bé Shopbafy hàng châu Âu|20.9945935,105.8642704|Siêu thị mẹ và bé|P303 Park 8|0969703413|24
+5|sieu-thi|Mai Mart Times City|20.9926875,105.8668612|Cửa hàng tiện lợi||0969370039|
+5|sieu-thi|AEON MaxValu Park 5 Times City|20.9907525,105.8693896|Siêu thị|Park 5, KĐT Park Hill||
+5|sieu-thi|Mai's Park 10|20.9924816,105.8674344|Thực phẩm đặc sản|Park 10|0969986158|
+5|mua-sam|Vincom Mega Mall Times City|20.9948192,105.86854|Trung tâm mua sắm|458 P. Minh Khai|0974876218|
+5|y-te|Nhà thuốc BV Vinmec Times City|20.996466,105.867113|Hiệu thuốc|Bệnh viện Vinmec Times City, 458 P. Minh Khai|02439743556|24
+5|y-te|Nhà thuốc Circa Medly|20.9922759,105.867331|Hiệu thuốc|S01 toà Park 11, Park Hill|18002039|24
+5|y-te|Nhà thuốc Pharmacity Park Hill|20.9922097,105.8658704|Hiệu thuốc|Park Hill, Times City|18006821|
+5|y-te|Nhà thuốc Đức Lan - T07 Times city|20.9953143,105.868207|Hiệu thuốc|T7, 458 P. Minh Khai|0387541919|
+5|y-te|Nhà thuốc VinFa - T8 Times City|20.9939704,105.8694893|Hiệu thuốc|T8, 458 P. Minh Khai|1800234555|
+5|y-te|Nhà Thuốc Nghĩa Hưng|20.9933912,105.8689155|Hiệu thuốc, có giao hàng|T11, 458 P. Minh Khai|0328025222|
+5|y-te|Nhà thuốc Tuệ Tâm|20.9933192,105.8689101|Hiệu thuốc|T11, 458 P. Minh Khai|0931415888|
+5|y-te|Nhà thuốc Pharmacity Parkhill 2|20.9928663,105.8693859|Hiệu thuốc|SH0105 Park 2|18006821|
+5|y-te|Nhà thuốc REMEDI|20.9952928,105.8689251|Hiệu thuốc|458 P. Minh Khai|02462901133|
+5|y-te|Glee pharmacy & healthcare|20.9948262,105.8695352|Hiệu thuốc, có giao hàng|T4-L1-07, 458 P. Minh Khai|0879010001|
+5|y-te|Phòng khám quốc tế Vinmec Times City|20.9936346,105.86743|Phòng khám đa khoa|458 P. Minh Khai|02439743556|
+5|y-te|Bệnh viện Đa khoa Quốc tế Vinmec Times City|20.9962152,105.8669144|Bệnh viện đa khoa, cấp cứu 24/7|458 P. Minh Khai|02439743556|24
+5|y-te|Phòng Khám Tai Mũi Họng JIN|20.9928075,105.8669026|Phòng khám tai mũi họng|S10 tầng 1 Park 10, Park Hill|0965359365|
+5|y-te|Phòng Khám Tai Mũi Họng TINI DOCTOR|20.9913825,105.8689869|Phòng khám tai mũi họng|SH05 tầng 1 Park 7, Park Hill|0846552255|
+5|y-te|Trung Tâm Y Học Cổ Truyền Vinmec - Sao Phương Đông|20.9947428,105.8671075|Y học cổ truyền|Tầng 7 Phòng khám Vinmec, 458 P. Minh Khai|19005033|
+5|y-te|Phòng Khám Tai Mũi Họng Tuyết Mai 2|20.9920715,105.8657759|Phòng khám tai mũi họng|Shop 10 Park 12, 458 P. Minh Khai|0912950369|
+5|y-te|Trung Tâm Nam Khánh Baby Care|20.9964802,105.8622838|Vật lý trị liệu cho bé|458 P. Minh Khai|0855088777|
+5|lam-dep|30s Nails Spa|20.9914521,105.868567|Tiệm nail|SH0202 Park 7||
+5|lam-dep|VILA NAIL & SPA|20.9913354,105.8686079|Tiệm nail|Park 7, KĐT Park Hill||
+5|lam-dep|Ngoc Thao Nail & Spa|20.9939208,105.8695352|Nail, làm tóc|Tầng 1 Tòa T8, 458 P. Minh Khai||
+5|lam-dep|Ngoc Minh Hair Spa cơ sở T1|20.9964588,105.869187|Spa, làm tóc|Toà T1, 458 P. Minh Khai||
+5|lam-dep|Aila Beauty Spa - Times City|20.9966751,105.8710803|Spa|29A Ngõ 622 P. Minh Khai||
+5|lam-dep|a.SENSE Park 8 Times City|20.9920658,105.8689823|Spa|SH0108 tầng 1 Park 8, Park Hill||
+5|lam-dep|Nails by Thịnh|20.9977795,105.8671271|Tiệm nail|480 P. Minh Khai||
+5|lam-dep|Hair & Salon Ngọc Minh|20.9921053,105.8660975|Làm tóc|H12A, Park 12||
+5|lam-dep|Ngoc Minh Eyebrows & beauty|20.9953521,105.8689937|Lông mày, làm đẹp|T7, 458 P. Minh Khai||
+5|lam-dep|Hair Salon HTH|20.99232,105.865783|Làm tóc|S11 Park 12||
+5|lam-dep|Salon ANLY Hair & Beauty Park 7|20.9913951,105.8684783|Làm tóc|Park 7, Park Hill||
+5|lam-dep|30Shine TimesCity Cắt Tóc Nam|20.9973367,105.8711288|Cắt tóc nam|Số 03 Lô TT1A, Ngõ 622 P. Minh Khai||
+5|lam-dep|Meli Beauty|20.9941419,105.8685185|Thẩm mỹ viện|T10, 458 P. Minh Khai||
+5|the-thao|FitCity Private Fitness - Cơ sở Times City|20.9919591,105.8660514|Phòng tập gym|Park Hill, Times City||24
+5|the-thao|Alvafit Private Training - Gym Times City|20.9941419,105.8685185|Phòng tập gym|458 P. Minh Khai||
+5|the-thao|HT Private Fitness - Times City|20.9910189,105.8696166|Phòng tập gym|Park 5, 458 P. Minh Khai||
+5|the-thao|Fitcaree 18 T7 Timescity|20.9952623,105.8683156|Phòng tập giảm cân cho nữ|T7, 458 P. Minh Khai||24
+5|the-thao|Bể bơi 4 mùa Times City|20.9914531,105.8693602|Bể bơi trong nhà|T18, 458 P. Minh Khai||
+5|the-thao|SFit - phòng gym toà T7|20.9953333,105.8685574|Phòng tập gym|T7, 458 P. Minh Khai||
+5|thu-cung|Khách sạn Thú Cưng Apet|20.9938614,105.869931|Khách sạn thú cưng|T8, 458 P. Minh Khai||
+5|thu-cung|Pet House - Cửa Hàng Thú Cưng|20.9968493,105.8645356|Cửa hàng, trông thú cưng|428 P. Minh Khai|0981427586|24
+5|thu-cung|Pet Mart Minh Khai|20.997383,105.8662124|Cửa hàng đồ thú cưng|476 P. Minh Khai|02871069906|
+5|thu-cung|Times Pet|20.9983133,105.8710935|Cửa hàng đồ thú cưng|11i Ngõ 622 P. Minh Khai|0338931818|
+5|thu-cung|Apet - Thú Cưng Hạng A|20.9902849,105.8653718|Trông giữ, chăm sóc thú cưng|NV16 khu 12A, Ngõ 13 Đ. Lĩnh Nam|0878829555|24
+5|thu-cung|Pate Mẹ Mây - Đồ Ăn Cho Thú Cưng|20.9923744,105.8687937|Đồ ăn cho thú cưng|Park 8, Park Hill|0936433233|
+5|thu-cung|Khách Sạn Thú Cưng Hoa Hoa|20.9955636,105.8590121|Khách sạn thú cưng|241 P. Minh Khai|0775633024|
+5|hoa|Mơ hoa - Tiệm hoa tươi|20.9926839,105.868386|Hoa tươi|458 P. Minh Khai|0932282789|24
+5|hoa|Hoarosa - Cửa Hàng Hoa Tươi Times City|20.9937441,105.8690698|Hoa tươi, lan hồ điệp|Times City|0868111235|
+5|hoa|Mew Floral - Tiệm Hoa Nhà Bông|20.9926869,105.8660783|Hoa tươi|Park 9|0384586921|24
+5|hoa|Hoa tươi Mầm|20.9927805,105.8663573|Hoa tươi|Park Hill, Times City|0903460808|
+5|hoa|La Sol Flower|20.9940002,105.8686546|Hoa tươi|Times City|0332458220|24
+5|hoa|Hoa An Châu|20.9963402,105.8685215|Hoa tươi|458 P. Minh Khai|0977818630|
+6|giat|GIẶT LÀ M2B|21.0018148,105.807588|Dịch vụ giặt ủi|1C Ngõ 47 P. Nhân Hòa|0983487250|
+6|giat|Tiệm giặt là Minh Đăng - Thái Thịnh|21.0088107,105.8171821|Dịch vụ giặt ủi|80A Ngõ 67 P. Thái Thịnh||
+6|mua-sam|Tommy Hilfiger Vincom Royal City|21.0017364,105.8157732|Thời trang|B1-R6-6 Vincom Mega Mall Royal City, 72 Nguyễn Trãi|02473019099|
+6|showroom|Bosch Home VN - Royal City|21.0031749,105.8154535|Showroom đồ gia dụng Bosch|Tòa R3, 72A Nguyễn Trãi|0898720426|
+6|y-te|Phòng khám Quốc tế Vinmec Royal City|21.0039581,105.8158582|Phòng khám đa khoa|72A Nguyễn Trãi|02439756887|
+6|y-te|Vita Clinic Royal City|21.0031337,105.8156015|Phòng khám da liễu|Tầng 2 Tòa R3 Vincom Mega Mall, 72A Nguyễn Trãi|02871079889|
+6|y-te|Đông Y Royal|21.0042206,105.8154076|Phòng khám đông y, dưỡng sinh|L2 TTTM R2|0357179191|
+6|y-te|Nhà thuốc Pharmacity Royal City|21.0007314,105.8160439|Hiệu thuốc|72A Nguyễn Trãi|18006821|
+6|y-te|VP Bảo Đại Đường - Royal City|21.0035291,105.8137566|Phòng khám đông y|R1A Royal City|0842211348|
+6|y-te|Viện Nha khoa Thẩm mỹ Anh Dental|21.0029415,105.8161427|Nha khoa|R4 Royal City, 72A Nguyễn Trãi|02485856999|
+6|lam-dep|Danill.nails|21.0058261,105.8242364|Tiệm nail|25 P. Khương Thượng||
+6|mua-sam|Vincom Mega Mall Royal City|21.0021365,105.8151956|Trung tâm thương mại, rạp CGV, khu vui chơi|72A Nguyễn Trãi|0979901101|
+6|lam-dep|Lebon Skin lab|21.0008087,105.8155797|Spa chăm sóc da|B1 R6, 72A Nguyễn Trãi|0989383388|
+6|lam-dep|Nail & Spa Hoài Thương|21.0066762,105.8119663|Nail, spa|65 P. Quan Nhân||
+6|lam-dep|Na Mi Nails|21.0067455,105.8147784|Tiệm nail|70 P. Giáp Nhất|0978390286|
+6|lam-dep|Minari.beautyroom|21.0061778,105.8236034|Tiệm nail|40 P. Khương Thượng|0396896529|
+6|lam-dep|HOON BOUTIQUE NAIL ROOM|21.0064623,105.8219623|Tiệm nail|40 P. Thái Thịnh|0945063486|
+6|lam-dep|Te Mart|21.000206,105.815966|Tiệm nail|108 Nguyễn Trãi||
+6|lam-dep|Luv Beauty - Nail, Mi, Makeup|21.004669,105.8112422|Nail, mi, makeup|5 Ngõ 144 P. Quan Nhân|0987485154|
+6|sieu-thi|FamilyMart Royal City|21.0023399,105.8153226|Cửa hàng tiện lợi|72A Nguyễn Trãi||24
+6|sieu-thi|Siêu Thị WinMart Royal City|21.0033786,105.8162011|Siêu thị|B2-R2-06, 72A Nguyễn Trãi|0559701532|
+6|sieu-thi|WinMart R1|21.0032321,105.8138941|Siêu thị|R1 Royal City, Nguyễn Trãi||
+6|sieu-thi|K-Market Royal City R1|21.0032304,105.813894|Siêu thị Hàn Quốc|R1-L1-01B TTTM Royal City, 72A Nguyễn Trãi|02462973377|
+6|sieu-thi|MichiMart R1 Royal City|21.0030781,105.8136929|Siêu thị Nhật|R1-L1-06B Royal City, Nguyễn Trãi|1900636999|24
+6|mua-sam|THE COLORIST Vincom Royal City|21.0031749,105.8154535|Mỹ phẩm|Vincom Mega Mall, 72A Nguyễn Trãi||
+6|the-thao|California Centuryon Royal City|21.003146,105.8148112|Phòng tập gym|Tầng 2 R3 Vincom Mega Mall, 72A Nguyễn Trãi||
+6|the-thao|Pilates Lab Royal City|21.0039415,105.8147355|Pilates|Tòa R2 Royal City||
+6|the-thao|UP Fitness & Yoga Center|21.0006104,105.8158705|Gym, yoga|72A Nguyễn Trãi||
+6|the-thao|MBS Pilates cơ sở Royal City|21.0006553,105.8154886|Pilates|76 Nguyễn Trãi||
+6|the-thao|Royal Fitness Yoga & Pool|21.006759,105.8216986|Gym, yoga, bể bơi|27 P. Thái Thịnh||
+6|the-thao|Silk Yoga Studio|21.0020807,105.8148341|Yoga|72A Nguyễn Trãi||
+6|thu-cung|Mèo Ú Pet - Phụ kiện, Spa Chó Mèo|20.9951006,105.8175126|Phụ kiện, spa chó mèo|267 P. Khương Trung|0969621103|24
+6|thu-cung|Phụ Kiện Thú Cưng Pet Plaza|21.0013722,105.8163097|Phụ kiện, chăm sóc thú cưng|72 Nguyễn Trãi|0333394713|
+6|thu-cung|Pet Mart Nguyễn Trãi|20.997563,105.8115831|Cửa hàng đồ thú cưng|242 Đ. Khương Đình|02471069906|
+6|thu-cung|Barbie Pet Thượng Đình|20.9971651,105.8157389|Cửa hàng, spa thú cưng|210 P. Thượng Đình|0766393555|
+6|thu-cung|Mocii Pet - Pet Shop, Spa Thú Cưng|20.9981523,105.822167|Pet shop, spa|240 Phố Hoàng Văn Thái|0378836545|
+6|xe|Trạm rửa ô tô 107|21.0028129,105.8045128|Rửa xe ô tô|Cuối ngõ 107 P. Ngụy Như Kon Tum|0345016646|24
+6|xe|AuTo Spa Thanh Xuân|20.999728,105.8052745|Rửa xe, chăm sóc ô tô|2B P. Lê Văn Thiêm|0569116633|24
+6|xe|Rửa xe ô tô Minh Hải|20.9995575,105.8145753|Rửa xe ô tô|108 Nguyễn Trãi|0948851616|
+6|xe|Sửa Xe Máy Lưu Động Nguyễn Trãi - Hello Thợ|21.0031749,105.8154535|Sửa xe máy lưu động|72A Nguyễn Trãi|0906929478|
+6|xe|Cứu Hộ Xe Máy 24h - Sửa Xe Lưu Động|20.9979556,105.8134785|Cứu hộ, sửa xe lưu động|11 Đ. Khương Đình|0868005840|24
+6|xe|Rửa xe oto Hiệp Trung|20.9991166,105.805382|Rửa xe ô tô|25 P. Lê Văn Thiêm|0888901388|
+6|xe|Dịch Vụ Rửa Xe 59|20.999597,105.8185488|Rửa xe|59 P. Khương Trung||
+6|hoa|Shop Hoa Tươi Thanh Xuân - Linh Flower|21.0051667,105.8115081|Hoa tươi|117A P. Quan Nhân|0905884116|24
+6|hoa|Hoa Tươi TilLa|21.0027844,105.8151183|Hoa tươi|Royal City, 72A Nguyễn Trãi|0889317217|24
+6|hoa|ELY Floral - Hoa Tươi Thanh Xuân|21.0031749,105.8154535|Hoa tươi|72A Nguyễn Trãi|0345699280|24
+6|hoa|Hoa tươi Thanh Nga|20.9989387,105.8136302|Hoa tươi|164 Nguyễn Trãi|0986928914|24
+6|hoa|Emva Flower - Shop Hoa Tươi Vương Thừa Vũ|20.998634,105.8217562|Hoa tươi|104 P. Vương Thừa Vũ|0973651675|24

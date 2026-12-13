@@ -1,0 +1,182 @@
+[
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-cuddle-pet",
+  "n": "Cuddle Pet",
+  "c": "thu-cung",
+  "a": "38 Chu Huy Mân, Long Biên, Hà Nội",
+  "m": "Spa, grooming, khách sạn thú cưng",
+  "h": [
+   [
+    8.5,
+    21
+   ]
+  ]
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-haki-pet-long-bien",
+  "n": "Haki Pet Long Biên",
+  "c": "thu-cung",
+  "a": "07-TT2 Kim Quan Thượng, Việt Hưng, Long Biên, Hà Nội",
+  "m": "Spa thú cưng",
+  "t": "0985 268 207",
+  "x": "ĐT 2: 0971 199 302"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-poppy-pet",
+  "n": "Poppy Pet",
+  "c": "thu-cung",
+  "a": "613 Nguyễn Văn Linh, Sài Đồng, Long Biên, Hà Nội",
+  "m": "Cửa hàng & spa thú cưng",
+  "t": "0974 953 958",
+  "h": [
+   [
+    8,
+    20.5
+   ]
+  ]
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-lanlan-pet",
+  "n": "Lanlan Pet",
+  "c": "thu-cung",
+  "a": "BT 38 dãy B lô N09, KĐT mới Sài Đồng, Long Biên, Hà Nội",
+  "m": "Spa thú cưng",
+  "t": "0962 471 110"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-eneos-rua-xe-nhat",
+  "n": "Eneos – Rửa xe kiểu Nhật",
+  "c": "xe",
+  "a": "Cửa hàng xăng dầu Petrolimex số 84, Phúc Lợi, Long Biên, Hà Nội",
+  "m": "Rửa xe ô tô (Eneos × Petrolimex)"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-topcar-tuning",
+  "n": "Topcar Tuning",
+  "c": "xe",
+  "a": "E2-4 Ngách 2 Ngõ 58 Phố Việt Hưng, Long Biên, Hà Nội",
+  "m": "Độ, chăm sóc ô tô"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-aeon-mall-long-bien",
+  "n": "AEON Mall Long Biên",
+  "c": "mua-sam",
+  "a": "27 Cổ Linh, Long Biên, Hà Nội",
+  "m": "Đại siêu thị, trung tâm thương mại, khu ẩm thực"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-savico-megamall",
+  "n": "Savico Megamall",
+  "c": "mua-sam",
+  "a": "7–9 Nguyễn Văn Linh, Gia Thụy, Long Biên, Hà Nội",
+  "m": "Trung tâm thương mại"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-phong-kham-hong-ngoc-savico",
+  "n": "Phòng khám Đa khoa Hồng Ngọc Savico",
+  "c": "y-te",
+  "a": "Tầng 3 khối B Savico Megamall, 7–9 Nguyễn Văn Linh, Long Biên, Hà Nội",
+  "m": "Phòng khám đa khoa, đặt lịch qua app Medpro",
+  "h": [
+   [
+    7,
+    17
+   ]
+  ],
+  "nghi": [
+   0
+  ]
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-tiem-chung-long-chau-sai-dong",
+  "n": "Tiêm chủng FPT Long Châu Sài Đồng",
+  "c": "y-te",
+  "a": "1 Sài Đồng, Long Biên, Hà Nội",
+  "m": "Tiêm chủng",
+  "h": [
+   [
+    7.5,
+    18
+   ]
+  ]
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-renaissance-aeon-long-bien",
+  "n": "Renaissance Japan – Aeon Mall Long Biên",
+  "c": "the-thao",
+  "a": "AEON Mall Long Biên, 27 Cổ Linh, Long Biên, Hà Nội",
+  "m": "Phòng tập gym"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-lamia-beauty-boutique",
+  "n": "LAMIA Beauty Boutique",
+  "c": "lam-dep",
+  "a": "Số 9 khu Phong Lan 01, Vinhomes The Harmony, Long Biên",
+  "m": "Nail, làm đẹp",
+  "t": "0769 479 862"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-chuyen-gia-toc-minh-phuong",
+  "n": "Chuyên gia tóc Minh Phương",
+  "c": "lam-dep",
+  "a": "Shop S101S03, tòa S1 Vinhomes Symphony, Long Biên",
+  "m": "Hair – nail – spa",
+  "t": "0839 422 255"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-hair-salon-minh-hai",
+  "n": "Hair Salon Minh Hải",
+  "c": "lam-dep",
+  "a": "31 Việt Hưng, Long Biên, Hà Nội",
+  "m": "Salon tóc",
+  "t": "0822 298 383",
+  "h": [
+   [
+    8.5,
+    19.5
+   ]
+  ]
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-thuy-nail",
+  "n": "Thuỷ Nail",
+  "c": "lam-dep",
+  "a": "57 Ngõ 42 Sài Đồng, Long Biên, Hà Nội",
+  "m": "Nail",
+  "t": "0397 386 666",
+  "x": "ĐT 2: 0382 062 682"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-hanu-nails-beauty",
+  "n": "Hanu Nails & Beauty",
+  "c": "lam-dep",
+  "a": "104 tòa P9 phố Thép Mới, KĐT Việt Hưng, Long Biên, Hà Nội",
+  "m": "Nail, làm đẹp"
+ },
+ {
+  "khu": "vinhomes-riverside",
+  "id": "rv-an-florist",
+  "n": "An Florist",
+  "c": "hoa",
+  "a": "7/418 Nguyễn Văn Cừ, Long Biên, Hà Nội",
+  "m": "Hoa tươi",
+  "t": "0972 393 322",
+  "x": "ĐT 2: 0972 313 322"
+ }
+]
