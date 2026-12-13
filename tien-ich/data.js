@@ -1292,7 +1292,8 @@ window.TI = {
     {"id":"cl-quay-thuoc-khoa-phuong","n":"Quầy Thuốc Khoa Phương","c":"y-te","a":"QL3, Đông Hội, Đông Anh, Hà Nội","ll":[21.1031804,105.8604559],"m":"Hiệu thuốc","t":"0989 108 448"},
     {"id":"cl-nha-thuoc-dong-y-hoa-sinh-duong","n":"Nhà Thuốc Đông Y Hòa Sinh Đường","c":"y-te","a":"65 Cổ Loa, Đông Anh, Hà Nội","ll":[21.1124385,105.8763883],"m":"Nhà thuốc đông y","t":"0985 398 541"},
     {"id":"cl-nha-thuoc-ngoc-anh","n":"Nhà Thuốc Ngọc Ánh","c":"y-te","a":"105 Cổ Loa, Đông Anh, Hà Nội","ll":[21.1151525,105.8764082],"m":"Hiệu thuốc","t":"0986 505 607"},
-    {"id":"cl-hieu-thuoc-gia-huy","n":"Hiệu Thuốc Gia Huy","c":"y-te","a":"Đình Thư Cưu, Cổ Loa, Đông Anh, Hà Nội","ll":[21.1136518,105.8738238],"m":"Hiệu thuốc"}
+    {"id":"cl-hieu-thuoc-gia-huy","n":"Hiệu Thuốc Gia Huy","c":"y-te","a":"Đình Thư Cưu, Cổ Loa, Đông Anh, Hà Nội","ll":[21.1136518,105.8738238],"m":"Hiệu thuốc"},
+    {"id":"cl-tin-phat-homes","n":"Tín Phát Homes – Kiến trúc & Nội thất","c":"xay-dung","a":"TN2-89 phân khu Tinh Hoa (89 Thiên Nga 2), Vinhomes Global Gate Cổ Loa, Đông Anh, Hà Nội","ll":[21.0958941,105.8570897],"m":"Thiết kế kiến trúc, nội thất, xây dựng","t":"0964 892 893","h":[[8,17.5]]}
   ],
   'vinhomes-smart-city': [
     {"id":"sc-phong-kham-nhi-kily-smart-city","n":"Phòng khám Nhi Kily - Smart City","c":"y-te","a":"Shophouse 01SH15A tòa S1.06, Hà Nội","ll":[21.0079481,105.7376077],"m":"Phòng khám nhi","t":"0964 312 259"},
