@@ -1,6 +1,6 @@
 // Tiện ích khu đô thị – tự sinh bởi tools/tien-ich-build.js, không sửa tay (sửa ở tools/tien-ich-them.json)
-window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]},"vinhomes-co-loa":{"ten":"Vinhomes Cổ Loa","tam":[21.0955,105.8585]}};
-window.TI_SO_QUAN = {"ecopark":239,"vinhomes-ocean-park-1":249,"vinhomes-ocean-park-2":151,"vinhomes-ocean-park-3":153,"vinhomes-riverside":30,"vinhomes-times-city":39,"vinhomes-royal-city":16,"vinhomes-co-loa":3};
+window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]},"vinhomes-co-loa":{"ten":"Vinhomes Cổ Loa","tam":[21.0955,105.8585]},"vinhomes-smart-city":{"ten":"Vinhomes Smart City","tam":[21.0035,105.74]},"vinhomes-thang-long":{"ten":"Vinhomes Thăng Long","tam":[21.0145,105.714]},"vinhomes-green-bay":{"ten":"Vinhomes Green Bay","tam":[21.0005,105.7845]},"vinhomes-dcapitale":{"ten":"Vinhomes D'Capitale","tam":[21.006,105.795]}};
+window.TI_SO_QUAN = {"ecopark":239,"vinhomes-ocean-park-1":249,"vinhomes-ocean-park-2":151,"vinhomes-ocean-park-3":153,"vinhomes-riverside":30,"vinhomes-times-city":39,"vinhomes-royal-city":16,"vinhomes-co-loa":3,"vinhomes-smart-city":24,"vinhomes-thang-long":0,"vinhomes-green-bay":11,"vinhomes-dcapitale":7};
 window.TI_LOAI = {
   'giat': { vi: 'Giặt là', ic: '🧺', mau: '#e7f3fb', chu: '#145a85' },
   'xe': { vi: 'Rửa xe, sửa xe', ic: '🚗', mau: '#eef1f4', chu: '#33414f' },
@@ -1279,7 +1279,6 @@ window.TI = {
     {"id":"rc-nha-nghi-tuan-anh","n":"Nhà nghỉ Tuấn Anh","c":"khach-san","a":"Cạnh Royal City, Thanh Xuân, Hà Nội","ll":[21.0026488,105.8170395],"m":"Nhà nghỉ"}
   ],
   'vinhomes-co-loa': [
-
     {"id":"cl-sieu-thi-winmart-tien-hoi","n":"Siêu thị WinMart+ Tiên Hội","c":"sieu-thi","a":"Thôn Tiên Hội, Đông Anh, Hà Nội","ll":[21.1026913,105.8649396],"m":"Siêu thị","t":"0971 997 095"},
     {"id":"cl-sieu-thi-winmart-xom-cho-co-loa","n":"Siêu thị WinMart+ Xóm Chợ Cổ Loa","c":"sieu-thi","a":"Xóm Chợ, Cổ Loa, Đông Anh, Hà Nội","ll":[21.1157699,105.8701141],"m":"Siêu thị","t":"0966 129 245"},
     {"id":"cl-amily-mart","n":"AmiLy Mart","c":"sieu-thi","a":"Chợ Cổ Loa, Đông Anh, Hà Nội","ll":[21.1112229,105.8768977],"m":"Siêu thị","t":"0966 431 440"},
@@ -1294,5 +1293,33 @@ window.TI = {
     {"id":"cl-nha-thuoc-dong-y-hoa-sinh-duong","n":"Nhà Thuốc Đông Y Hòa Sinh Đường","c":"y-te","a":"65 Cổ Loa, Đông Anh, Hà Nội","ll":[21.1124385,105.8763883],"m":"Nhà thuốc đông y","t":"0985 398 541"},
     {"id":"cl-nha-thuoc-ngoc-anh","n":"Nhà Thuốc Ngọc Ánh","c":"y-te","a":"105 Cổ Loa, Đông Anh, Hà Nội","ll":[21.1151525,105.8764082],"m":"Hiệu thuốc","t":"0986 505 607"},
     {"id":"cl-hieu-thuoc-gia-huy","n":"Hiệu Thuốc Gia Huy","c":"y-te","a":"Đình Thư Cưu, Cổ Loa, Đông Anh, Hà Nội","ll":[21.1136518,105.8738238],"m":"Hiệu thuốc"}
+  ],
+  'vinhomes-smart-city': [
+    {"id":"sc-phong-kham-nhi-kily-smart-city","n":"Phòng khám Nhi Kily - Smart City","c":"y-te","a":"Shophouse 01SH15A tòa S1.06, Hà Nội","ll":[21.0079481,105.7376077],"m":"Phòng khám nhi","t":"0964 312 259"},
+    {"id":"sc-phong-kham-chuyen-khoa-nhi-bac-si-gau","n":"Phòng khám Chuyên khoa Nhi - Bác sĩ Gấu","c":"y-te","a":"Shophouse 17 tòa S1.06, Hà Nội","ll":[21.0084784,105.73742],"m":"Phòng khám nhi","t":"0975 756 845"},
+    {"id":"sc-nha-khoa-luno","n":"Nha khoa Luno","c":"y-te","a":"Shophouse S2.01-02 Vinhomes Smart City, Hà Nội","ll":[21.0069268,105.7368005],"m":"Nha khoa","t":"0929 596 222"},
+    {"id":"sc-dana-clinic","n":"Dana Clinic","c":"lam-dep","a":"Shophouse 08 tòa Masteri B, Hà Nội","ll":[20.9966732,105.7408702],"m":"Thẩm mỹ viện","t":"0394 428 689"},
+    {"id":"sc-pet-mart-s3-01-smart-city","n":"Pet Mart S3.01 Smart City","c":"thu-cung","a":"S3.01 Vinhomes Smart City, Hà Nội","ll":[21.0014507,105.7378409],"m":"Cắt tỉa, chăm sóc chó mèo","t":"024 7106 9906"},
+    {"id":"sc-love-mini-s24-gs1-vinsmart","n":"Love Mini S24-GS1 Vinsmart","c":"sieu-thi","a":"Tòa S2.4 GS1 Vinhomes Smart City, Hà Nội","ll":[21.0057021,105.736981],"m":"Cửa hàng tiện lợi","t":"0586 603 888","h":[[0,24]]},
+    {"id":"sc-circle-k-s1-05-smart-city","n":"Circle K S1.05 Smart City","c":"sieu-thi","a":"SH09 S1.05 Vinhomes Smart City, Hà Nội","ll":[21.0078043,105.7379253],"m":"Cửa hàng tiện lợi","h":[[0,24]]},
+    {"id":"sc-sieu-thi-fullmart-smart-city","n":"Siêu thị Fullmart - Smart City","c":"sieu-thi","a":"6 Đại Việt, Vinhomes Smart City, Hà Nội","ll":[20.9967843,105.7408306],"m":"Cửa hàng tiện lợi"},
+    {"id":"sc-vincom-mega-mall-smart-city","n":"Vincom Mega Mall Smart City","c":"mua-sam","a":"Vinhomes Smart City, Tây Mỗ, Hà Nội","ll":[21.0055672,105.7544203],"m":"Trung tâm thương mại","t":"0862 238 766"},
+    {"id":"sc-mt-beauty-spa","n":"MT Beauty Spa","c":"lam-dep","a":"Căn 0315A tầng 3 tòa Masteri D, Hà Nội","ll":[20.9985331,105.7396916],"m":"Spa, mở 24/7","t":"0896 599 993","h":[[0,24]]},
+    {"id":"sc-minas-nails-beauty","n":"MINAS NAILS & BEAUTY","c":"lam-dep","a":"Tòa GS5 Vinhomes Smart City, Hà Nội","ll":[21.0043661,105.7362909],"m":"Nail, làm đẹp","t":"0359 945 908"},
+    {"id":"sc-thanh-nguyen-nail-mi","n":"Thanh Nguyễn Nail - Mi","c":"lam-dep","a":"SA5 01S28 Sakura, đường Vạn Xuân, Hà Nội","ll":[21.0034248,105.7354868],"m":"Nail, mi","t":"0989 825 206"},
+    {"id":"sc-trendynails-studio-gs1","n":"Trendynails studio GS1","c":"lam-dep","a":"Tòa GS1 Vinhomes Smart City, Hà Nội","ll":[21.0054937,105.7372291],"m":"Nail","t":"0976 140 337"},
+    {"id":"sc-in-beauty","n":"Ỉn Beauty","c":"lam-dep","a":"01S10 tòa S4.02 Vinhomes Smart City, Hà Nội","ll":[21.0044548,105.7403238],"m":"Nail","t":"0867 768 886"},
+    {"id":"sc-lily-beauty-nail-mi","n":"LILY BEAUTY - Nail - Mi","c":"lam-dep","a":"Vinhomes Smart City, Hà Nội","ll":[21.0074009,105.7374089],"m":"Nail, mi, làm tóc","t":"0984 639 955"},
+    {"id":"sc-an-hair-salon","n":"AN HAIR SALON","c":"lam-dep","a":"Tòa Imperia I1, Hà Nội","ll":[21.00011,105.739668],"m":"Làm tóc","t":"0971 992 095"},
+    {"id":"sc-vin-hair-salon-cs2","n":"Vin Hair Salon CS2","c":"lam-dep","a":"Tòa TK2 Vinhomes Smart City, Hà Nội","ll":[20.9983607,105.7392693],"m":"Làm tóc, spa","t":"0977 998 090"}
+  ],
+  'vinhomes-thang-long': [
+
+  ],
+  'vinhomes-green-bay': [
+
+  ],
+  'vinhomes-dcapitale': [
+    {"id":"dc-vincom-center-tran-duy-hung","n":"Vincom Center Trần Duy Hưng","c":"mua-sam","a":"119 Trần Duy Hưng, D'Capitale, Cầu Giấy, Hà Nội","ll":[21.0067879,105.7958186],"m":"Trung tâm thương mại, nhà hàng, cà phê"}
   ]
 };

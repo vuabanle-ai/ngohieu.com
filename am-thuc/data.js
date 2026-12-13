@@ -34,6 +34,18 @@ window.AT_KHU = {
   },
   'vinhomes-co-loa': {
     ten: "Vinhomes Cổ Loa", full: "Vinhomes Global Gate Cổ Loa, Đông Anh, Hà Nội", gm: "Vinhomes Global Gate Cổ Loa Đông Anh", saban: "/du-an/vinhomes-global-gate/", sabanTen: "Sa bàn Cổ Loa", mo: "Khu đô thị mới – quán ăn, cà phê đang mở dần quanh phân khu Tinh Hoa và VinWonders Global Gate."
+  },
+  'vinhomes-smart-city': {
+    ten: "Vinhomes Smart City", full: "Vinhomes Smart City, Tây Mỗ, Nam Từ Liêm, Hà Nội", gm: "Vinhomes Smart City Tây Mỗ Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Mega Mall Smart City, Parking Zone 4, chân đế các tòa Sakura, GS, S và Masteri West Heights."
+  },
+  'vinhomes-thang-long': {
+    ten: "Vinhomes Thăng Long", full: "Vinhomes Thăng Long, An Khánh, Hoài Đức, Hà Nội", gm: "Vinhomes Thăng Long An Khánh Hoài Đức", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Khu biệt thự – quán trong khu còn ít, đang cập nhật thêm."
+  },
+  'vinhomes-green-bay': {
+    ten: "Vinhomes Green Bay", full: "Vinhomes Green Bay, 7 Đại lộ Thăng Long, Mễ Trì, Nam Từ Liêm, Hà Nội", gm: "Vinhomes Green Bay Mễ Trì Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Chân đế các tòa G1, G2, G3 và dãy shophouse Mộc Lan, Hoàng Lan, Lương Thế Vinh."
+  },
+  'vinhomes-dcapitale': {
+    ten: "Vinhomes D'Capitale", full: "Vinhomes D'Capitale, 119 Trần Duy Hưng, Cầu Giấy, Hà Nội", gm: "Vinhomes D'Capitale Trần Duy Hưng Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Center Trần Duy Hưng và chân đế các tòa C1–C7 D'Capitale."
   }
 };
 
@@ -1012,6 +1024,57 @@ window.AT_QUAN = {
     { id:"cl-t-bri-coffee-co-loa",n:"T'BRI COFFEE Cổ Loa",c:"ca-phe",a:"Công viên Xứ sở thần tiên, VinWonders Global Gate",h:null,m:"Cà phê",ll:[21.0933926, 105.8595452] },
     { id:"cl-hien-anh-coffee",n:"Hiền Anh Coffee",c:"ca-phe",a:"Gần cổng C4 Vinhomes Cổ Loa, Đ. Trường Sa",h:null,m:"Cà phê",ll:[21.0946099, 105.8600874] },
     { id:"cl-binh-minh-quan-com-cafe-van-phong",n:"Bình Minh Quán Cơm Cafe Văn Phòng",c:"com",a:"TN1-57 phân khu Tinh Hoa",h:[[7.0, 22]],m:"Cơm văn phòng, cà phê",ll:[21.0968309, 105.8567737],t:"0375 366 345" }
+  ],
+  'vinhomes-smart-city': [
+    { id:"sc-wufu-lau-tuoi-tu-chon-vincom-smart-city",n:"WUFU - Lẩu Tươi Tự Chọn - Vincom Smart City",c:"lau",a:"Vincom Mega Mall Smart City",h:[[10.0, 22]],m:"Lẩu tươi tự chọn",ll:[21.0061148, 105.7533155],t:"0832 143 366" },
+    { id:"sc-cao-vuong-dimsum-mi-tuoi-hong-kong",n:"Cảo Vương - Dimsum & Mì Tươi Hồng Kông",c:"nha-hang",a:"Vinhomes Smart City",h:[[10.0, 22]],m:"Dimsum, mì Hồng Kông",ll:[21.005817, 105.7544008],t:"0835 802 299" },
+    { id:"sc-trung-oc-dau-vinhomes-smart-city",n:"Trứng óc đậu Vinhomes Smart City",c:"an-vat",a:"Toà A Masteri West Heights",h:[[8.0, 22]],m:"Đồ ăn nhanh",ll:[20.998397, 105.740358],t:"0862 406 704" },
+    { id:"sc-bbq-chicken-parking-zone-4-smart-city",n:"bbq Chicken Parking Zone 4 - Smart City",c:"ga",a:"T1-04 Parking Zone 4",h:[[10.0, 22]],m:"Gà rán Hàn Quốc",ll:[20.9996628, 105.7369768],t:"0823 102 583" },
+    { id:"sc-mala-vincom-smartcity",n:"Mala Vincom SmartCity",c:"lau",a:"Vincom Mega Mall Smart City",h:[[11.0, 22]],m:"Lẩu Mala",ll:[21.0057638, 105.7544589],t:"0936 031 966" },
+    { id:"sc-nha-hang-sabai-thai-vinhomes-smart-city",n:"Nhà Hàng Sabai Thai - Vinhomes Smart City",c:"nha-hang",a:"Căn 43-44 Parking Zone 4",h:[[9.5, 22]],m:"Món Thái",ll:[20.9991492, 105.7367525],t:"0889 693 366" },
+    { id:"sc-jeonbok",n:"Jeonbok",c:"nha-hang",a:"Vincom Mega Mall Smart City",h:[[10.5, 22]],m:"Món Hàn Quốc",ll:[21.0058336, 105.7545424],t:"0944 953 399" },
+    { id:"sc-bbq-chicken-vinhomes-smart-city",n:"bbq Chicken Vinhomes Smart City",c:"ga",a:"S2.05 Vinhomes Smart City",h:null,m:"Gà rán Hàn Quốc",ll:[21.0062749, 105.7371047],t:"0903 229 282" },
+    { id:"sc-nha-hang-que-ta-dac-san-dong-que",n:"Nhà hàng Quê Ta - Đặc sản Đồng Quê",c:"nha-hang",a:"21 T1 Parking Zone 4",h:[[10.0, 22]],m:"Món Việt, đặc sản đồng quê",ll:[20.9993319, 105.7379095],t:"0969 583 553" },
+    { id:"sc-vuon-nuong-vinhomes-smart-city",n:"Vườn Nướng Vinhomes Smart City",c:"nuong",a:"16 Đ. Tây Mỗ",h:[[9.0, 22]],m:"Món nướng",ll:[20.9990226, 105.740741],t:"0852 364 222" },
+    { id:"sc-tra-sua-yi-he-tang-toa-sa3-smart-city",n:"Trà sữa Yi He Tang - Tòa SA3 Smart City",c:"tra-sua",a:"SA3 01S07 Vinhomes Smart City",h:[[8.0, 22]],m:"Trà sữa",ll:[21.0016347, 105.7387279],t:"0822 286 145" },
+    { id:"sc-hagicha-coffee",n:"Hagicha Coffee",c:"ca-phe",a:"Toà A Masteri West Heights",h:null,m:"Cà phê, trà",ll:[20.9987073, 105.740384],t:"0926 876 000" },
+    { id:"sc-oatway-tra-sua-sua-chua-yen-mach",n:"OATWAY - Trà sữa & Sữa chua yến mạch",c:"tra-sua",a:"Toà GS1 Vinhomes Smart City",h:[[8.0, 22]],m:"Trà sữa, sữa chua yến mạch",ll:[21.0055949, 105.7372544],t:"0985 040 567" },
+    { id:"sc-the-bloom-garden",n:"The Bloom Garden",c:"ca-phe",a:"S17 GS1 Vinhomes Smart City",h:[[7.5, 22]],m:"Cà phê",ll:[21.0054138, 105.7370802],t:"0865 682 858" },
+    { id:"sc-phuc-long-vincom-smart-city",n:"Phúc Long Vincom Smart City",c:"ca-phe",a:"L1-K16B tầng 1 Vincom Mega Mall Smart City",h:[[9.5, 22]],m:"Trà, cà phê",ll:[21.0057186, 105.7531538],t:"028 7100 1968" },
+    { id:"sc-moc-tra-vhsc",n:"Mộc Trà VHSC",c:"ca-phe",a:"PZ3-51 Vinhomes Smart City",h:[[8.0, 22]],m:"Trà, cà phê",ll:[20.9978662, 105.7380523] },
+    { id:"sc-selena-coffee-masteri-smart-city",n:"Selena Coffee Masteri Smart City",c:"ca-phe",a:"Tòa A Masteri West Heights",h:[[6.5, 22]],m:"Cà phê",ll:[20.9986089, 105.7402952],t:"0566 697 799" },
+    { id:"sc-sely-tra-va-cafe-dac-san",n:"Sely - Trà và cafe đặc sản",c:"ca-phe",a:"Masteri West Heights",h:null,m:"Trà, cà phê đặc sản",ll:[20.9987633, 105.7402841],t:"0962 629 506" },
+    { id:"sc-mei-tea",n:"Mei Tea",c:"tra-sua",a:"S402 Vinhomes Smart City",h:[[9.0, 22]],m:"Trà sữa",ll:[21.0044461, 105.7406898],t:"0973 718 487" },
+    { id:"sc-bep-moc",n:"Bếp Mộc",c:"nha-hang",a:"S403 Vinhomes Smart City",h:[[6.5, 22]],m:"Món Việt",ll:[21.0040432, 105.7406406],t:"0843 991 699" },
+    { id:"sc-pho-bo-tu-do",n:"Phở Bò Tự Do",c:"pho",a:"Parking Zone 4 Vinhomes Smart City",h:[[6.0, 22]],m:"Phở bò",ll:[20.9987155, 105.7365503],t:"024 3202 1386" },
+    { id:"sc-bep-nha-linh-vy",n:"Bếp nhà Linh Vy",c:"com",a:"Shop S10-S12 Sakura SA3",h:[[6.5, 22]],m:"Cơm, món Việt",ll:[21.0028513, 105.7368277],t:"0337 822 806" },
+    { id:"sc-am-thuc-mien-tay-smart-city",n:"Ẩm Thực Miền Tây - Smart City",c:"nha-hang",a:"Vinhomes Smart City",h:null,m:"Đặc sản miền Tây",ll:[21.0063579, 105.7332121] },
+    { id:"sc-cafe-de-mang-den-vinhomes-smart-city",n:"Café de Măng Đen - Vinhomes Smart City",c:"ca-phe",a:"Vinhomes Smart City",h:[[7.0, 22]],m:"Cà phê",ll:[20.9985556, 105.7372778] }
+  ],
+  'vinhomes-thang-long': [
+
+  ],
+  'vinhomes-green-bay': [
+    { id:"gb-pho-ly-quoc-su",n:"Phở Lý Quốc Sư",c:"pho",a:"ML 6-39 Vinhomes Green Bay, Lương Thế Vinh",h:[[6.0, 22]],m:"Phở",ll:[20.9998736, 105.7844965] },
+    { id:"gb-bbq-chicken-green-bay",n:"bbq Chicken Green Bay",c:"ga",a:"Gian 102 tầng 1 Vinhomes Green Bay",h:[[10.0, 22]],m:"Gà rán Hàn Quốc",ll:[21.0009604, 105.7827493] },
+    { id:"gb-quan-ngon",n:"Quán Ngon",c:"nha-hang",a:"0208A tòa G3 Vinhomes Green Bay",h:[[6.0, 22]],m:"Món Việt",ll:[21.0008991, 105.783636] },
+    { id:"gb-lau-cua-dong",n:"Lẩu Cua Đồng",c:"lau",a:"Hoàng Lan, Vinhomes Green Bay",h:null,m:"Lẩu cua đồng",ll:[21.0005796, 105.7855139] },
+    { id:"gb-bep-ba-su",n:"Bếp Bà Sự",c:"khu",a:"Tòa G2 Vinhomes Green Bay",h:null,m:"Khu ăn uống",ll:[21.0009495, 105.7833354] },
+    { id:"gb-t-coffee-bistro",n:"T coffee & bistro",c:"ca-phe",a:"Clubhouse 2, đường Hoàng Lan 1, Vinhomes Green Bay",h:[[6.5, 22]],m:"Cà phê, bistro",ll:[21.0005855, 105.7854559] },
+    { id:"gb-infinitea-greenbay",n:"Infinitea Greenbay",c:"tra-sua",a:"42 Mộc Lan 6, Vinhomes Green Bay",h:[[7.0, 22]],m:"Trà, cà phê",ll:[20.9999338, 105.7843028] },
+    { id:"gb-re-coffee-greenbay",n:"Re Coffee Greenbay",c:"ca-phe",a:"7 CT03 Vinhomes Green Bay",h:[[7.0, 22]],m:"Cà phê",ll:[21.0008247, 105.7836169] },
+    { id:"gb-trung-nguyen-vinhomes-greenbay",n:"Trung Nguyên Vinhomes Greenbay",c:"ca-phe",a:"ML6-40 Vinhomes Green Bay, Lương Thế Vinh",h:[[7.0, 22]],m:"Cà phê",ll:[20.999909, 105.7844097] },
+    { id:"gb-balzac-cafe",n:"Balzac Café",c:"ca-phe",a:"29 Mộc Lan 6, Vinhomes Green Bay",h:[[7.0, 22]],m:"Cà phê",ll:[20.9994512, 105.7851343] },
+    { id:"gb-lack-tack-cafe",n:"Lack Tack Cafe",c:"ca-phe",a:"Vinhomes Green Bay",h:null,m:"Cà phê",ll:[21.000675, 105.7835461] }
+  ],
+  'vinhomes-dcapitale': [
+    { id:"dc-bbq-chicken-d-capitale",n:"bbq Chicken D'Capitale",c:"ga",a:"Tòa C3 D'Capitale, Trần Duy Hưng",h:[[10.0, 22]],m:"Gà rán Hàn Quốc",ll:[21.0051021, 105.7940792] },
+    { id:"dc-le-monde-steak-vincom-tran-duy-hung",n:"Le Monde Steak Vincom Trần Duy Hưng",c:"nha-hang",a:"L4-04A Vincom Center Trần Duy Hưng",h:[[9.0, 22]],m:"Bít tết",ll:[21.0051003, 105.7939071] },
+    { id:"dc-crystal-jade-vincom-tran-duy-hung",n:"Crystal Jade Vincom Trần Duy Hưng",c:"nha-hang",a:"L5-6 tầng 5 Vincom Center, 119 Trần Duy Hưng",h:[[11.0, 22]],m:"Món Quảng Đông, dimsum",ll:[21.0068021, 105.7958258] },
+    { id:"dc-dozo-sushi",n:"Dozo Sushi",c:"nha-hang",a:"Shophouse S04 tầng 6 tòa C6 D'Capitale",h:[[11.0, 22]],m:"Sushi, món Nhật",ll:[21.0067867, 105.7956174] },
+    { id:"dc-yakimono-vincom-tran-duy-hung",n:"Yakimono Vincom Trần Duy Hưng",c:"nuong",a:"Vincom Center Trần Duy Hưng",h:null,m:"Thịt nướng Nhật Bản",ll:[21.0067879, 105.7958186] },
+    { id:"dc-starbucks-vincom-tran-duy-hung",n:"Starbucks Vincom Trần Duy Hưng",c:"ca-phe",a:"Vincom Center, 119 Trần Duy Hưng",h:[[7.0, 22]],m:"Cà phê",ll:[21.0068021, 105.7958258],t:"024 3202 0337" },
+    { id:"dc-cafe-hao-vincom-tran-duy-hung",n:"Cafe Hào Vincom Trần Duy Hưng",c:"ca-phe",a:"119 Trần Duy Hưng",h:[[6.5, 22]],m:"Cà phê",ll:[21.0066, 105.7957] }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
@@ -1058,6 +1121,19 @@ window.AT_CUM = {
   ],
   'vinhomes-co-loa': [
     { id:'tinh-hoa', ten:'Phân khu Tinh Hoa', ll:[21.0968,105.8568], k:['tinh hoa'] }
+  ],
+  'vinhomes-smart-city': [
+    { id:'vincom-op', ten:'Vincom Mega Mall Smart City', ll:[21.00557,105.75442], k:['vincom','tttm'] },
+    { id:'pz4', ten:'Parking Zone 4', ll:[20.99935,105.73729], k:['parking zone','pz4','pz3'] }
+  ],
+  'vinhomes-thang-long': [
+    { id:'cong', ten:'Cổng Vinhomes Thăng Long', ll:[21.0145,105.714], k:['thang long'] }
+  ],
+  'vinhomes-green-bay': [
+    { id:'g-toa', ten:'Chân đế tòa G1–G3', ll:[21.00085,105.78363], k:['g1','g2','g3','ct03'] }
+  ],
+  'vinhomes-dcapitale': [
+    { id:'vincom-op', ten:'Vincom Center Trần Duy Hưng', ll:[21.00679,105.79582], k:['vincom','tttm'] }
   ]
 };
-window.AT_CAPNHAT = '13/12/2026';
+window.AT_CAPNHAT = '14/12/2026';
