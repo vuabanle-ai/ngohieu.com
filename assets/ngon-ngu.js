@@ -1,11 +1,12 @@
 /* Đa ngôn ngữ cho Ẩm thực & Tiện ích – ngohieu.com
    Tiếng Việt · English · 한국어 · 中文 · 日本語
-   Mỗi mục: [vi, en, ko, zh, ja]. Ngôn ngữ lưu chung ở localStorage 'at_lang'. */
+   Mỗi mục: [vi, en, ko, zh, ja]. Mặc định tiếng Việt mỗi lần mới vào; ngôn ngữ khách chọn chỉ giữ trong lượt xem hiện tại (sessionStorage). */
 window.NN = (function () {
   const LANGS = [['vi', '🇻🇳', 'Tiếng Việt'], ['en', '🇬🇧', 'English'], ['ko', '🇰🇷', '한국어'], ['zh', '🇨🇳', '中文'], ['ja', '🇯🇵', '日本語']];
   const I = { vi: 0, en: 1, ko: 2, zh: 3, ja: 4 };
   let lang = 'vi';
-  try { const p = new URLSearchParams(location.search).get('lang'); const s = p || localStorage.getItem('at_lang'); if (s && I[s] != null) lang = s; if (p && I[p] != null) localStorage.setItem('at_lang', p); } catch (e) {}
+  try { localStorage.removeItem('at_lang'); } catch (e) {}
+  try { const p = new URLSearchParams(location.search).get('lang'); const s = p || sessionStorage.getItem('nn_lang'); if (s && I[s] != null) lang = s; if (p && I[p] != null) sessionStorage.setItem('nn_lang', p); } catch (e) {}
 
   const ZL = '<a href="https://zalo.me/0914669669" target="_blank" rel="noopener">0914.669.669</a>';
   const D = {
@@ -311,7 +312,7 @@ window.NN = (function () {
   function on(f) { CB.push(f); }
   function set(l) {
     if (I[l] == null) return; lang = l;
-    try { localStorage.setItem('at_lang', l); } catch (e) {}
+    try { sessionStorage.setItem('nn_lang', l); } catch (e) {}
     ganLang(); navDuoi(); veNut();
     CB.forEach(f => { try { f(l); } catch (e) { console.error(e); } });
   }
