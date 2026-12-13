@@ -349,7 +349,7 @@ const ROOF_TD = new THREE.Color(0xd8cdbb), ROOF_HT = new THREE.Color(0xc9bba6);
 function roofCol(L) {
   if (L.i === sel) return SEL;
   if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : DIM;
-  if (mode === 'kt') return L.zone === 'TD' ? ROOF_TD : ROOF_HT;
+  if (mode === 'kt') return new THREE.Color(TYPE[L.t].roof);   // giữ mặt tiền kiến trúc, mái tô màu loại căn theo mặt bằng CĐT (liền kề vàng · shop xanh · song lập tím · đơn lập hồng)
   if (L.sd) return SD;
   return new THREE.Color(TYPE[L.t].roof);
 }
@@ -786,7 +786,6 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 function legend() {
   const items = mode === 'mo-ban'
     ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], [DIM.getStyle(), 'Chưa có trên bảng hàng', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
-    : mode === 'kt' ? [['#' + ROOF_TD.getHexString(), 'Thời Đại · hiện đại, mái bằng', lots.filter(l => l.zone === 'TD').length], ['#' + ROOF_HT.getHexString(), 'Hưng Thịnh · tân cổ điển, mái mansard xám', lots.filter(l => l.zone !== 'TD').length]]
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
