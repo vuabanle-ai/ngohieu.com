@@ -1,5 +1,5 @@
 {
- "updated": "21:36 14/12/2026",
+ "updated": "04:57 15/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -49,7 +49,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -67,7 +66,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -78,7 +76,6 @@
    "MDQC",
    "MGQC",
    "MICCQC",
-   "RMQC",
    "VIC"
   ],
   "HK-61": [
@@ -98,14 +95,12 @@
    "MDQC",
    "MGQC",
    "MICCQC",
-   "RMQC",
    "VIC"
   ],
   "HK-75": [
    "MDQC",
    "MGQC",
    "MICCQC",
-   "RMQC",
    "VIC"
   ],
   "HK-77": [
@@ -155,7 +150,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -173,7 +167,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -182,7 +175,6 @@
   ],
   "TC1-41": [
    "EC",
-   "RM",
    "THP"
   ],
   "TC1-47": [
@@ -201,7 +193,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -224,7 +215,6 @@
    "MDQC",
    "MGQC",
    "MICCQC",
-   "RMQC",
    "VIC"
   ],
   "TC1-70": [
@@ -235,7 +225,6 @@
    "MDQC",
    "MGQC",
    "MICCQC",
-   "RMQC",
    "VHS",
    "VIC"
   ],
@@ -285,7 +274,6 @@
    "MDQC",
    "MGQC",
    "MICCQC",
-   "RMQC",
    "VIC"
   ],
   "TC2-48": [
@@ -293,8 +281,7 @@
    "MV"
   ],
   "TC3-13": [
-   "MV",
-   "RMQC"
+   "MV"
   ],
   "TC3-21": [
    "EC"
@@ -332,7 +319,6 @@
    "MDQC",
    "MGQC",
    "MICCQC",
-   "RMQC",
    "VIC"
   ],
   "TC3-69": [
@@ -357,7 +343,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -375,7 +360,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -393,7 +377,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -410,7 +393,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VIC",
@@ -428,7 +410,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -446,7 +427,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -464,7 +444,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
@@ -500,7 +479,6 @@
   ],
   "TV-35": [
    "EC",
-   "RM",
    "THP"
   ],
   "ĐLTC-12": [
@@ -1085,7 +1063,6 @@
     "MD",
     "MG",
     "NSL",
-    "RM",
     "SSM",
     "VIC"
    ],
