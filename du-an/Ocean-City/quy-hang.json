@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:36 14/12/2026",
+"updated": "16:55 14/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1960,7 +1960,6 @@
 },
 "NT1-128": {
 "src": [
-"Queen Land",
 "Đất Việt"
 ],
 "loai": "Thô không thang",
@@ -1971,23 +1970,10 @@
 "bg": {
 "tts": 35590902387,
 "vay": 39832178448
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 38676435565,
-"tcbg": "Biệt thự song lập"
-},
-{
-"src": "Queen Land",
-"gia": 38676435565,
-"tcbg": "Thô không thang"
 }
-]
 },
 "NT1-129": {
 "src": [
-"Queen Land",
 "Đất Việt"
 ],
 "loai": "Thô có thang",
@@ -1998,19 +1984,7 @@
 "bg": {
 "tts": 35842492797,
 "vay": 40110782276
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 38947678268,
-"tcbg": "Biệt thự song lập"
-},
-{
-"src": "Queen Land",
-"gia": 38947678268,
-"tcbg": "Thô có thang"
 }
-]
 },
 "NT1-130": {
 "src": [
@@ -5919,32 +5893,6 @@
 "src": "Novasky",
 "gia": 30807000000,
 "tcbg": "Thô"
-}
-]
-},
-"VTĐ8-15": {
-"src": [
-"Bighomes",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "128.0",
-"dtxd": "379.4",
-"tcbg": "Shophouse",
-"gia": 30694299694,
-"bg": {
-"tts": 27375000000,
-"vay": 27751000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 30694299694,
-"tcbg": "Shophouse"
-},
-{
-"src": "Bighomes",
-"gia": 30694299694
 }
 ]
 },
@@ -19415,6 +19363,13 @@
 "gia": 26574368763,
 "since": "11/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ8-15": {
+"since": "14/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse",
+"dtxd": "379.4",
+"gia": 30694299694
 },
 "VX1-03": {
 "since": "07/12/2026",
