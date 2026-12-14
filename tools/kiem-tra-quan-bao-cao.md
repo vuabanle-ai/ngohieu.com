@@ -1,5 +1,10 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Bổ sung 14/12/2026 (lần 2) – Almaz, The Harmony, Sài Đồng (theo yêu cầu anh Hiếu)
+
+- Đã thêm **28 quán**: Trung Nguyên Legend ở Almaz (L1-04A đường Hoa Lan) và ở tòa S5 Symphony, cùng các quán ở Phong Lan (AN café, Aha Cafe, Highlands Nguyễn Lam), Nguyệt Quế (CIAO CAFE, Việt Phương NQ 2-19), Bằng Lăng (Phở Bát Đàn), quán bia cây xoài, Đào Đình Luyện (GỌN, Bếp cuốn Kinh Đô) và Sài Đồng – Chu Huy Mân (Jollibee, Happy Vegan, Phở Chỉ và nhiều quán cà phê).
+- Google Maps chưa có quán ăn nào ghi địa chỉ dãy Tuy Líp (Tulip) của The Harmony. Ở đó Google chỉ ghi nhà ở và một tiệm tóc. Dãy Hướng Dương thì quán nào trên Google cũng đã có trong danh bạ.
+
 ## Bổ sung 14/12/2026 – quán quanh Riverside (theo yêu cầu anh Hiếu)
 
 - Anh yêu cầu thêm quán ăn quanh Vinhomes Riverside – The Harmony ở Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên. Em đã thêm **83 quán** vào khu Riverside, cả 4 quán anh nêu: Phở Quyền (35 Đào Đình Luyện), phở gà Việt Hưng (Phở Chiến Gà), canh cá rô Việt Hưng (Canh cá rô đồng Ngọc Nhạn, Canh Cá Thái Bình), Bún Cá Hải Sản B17.

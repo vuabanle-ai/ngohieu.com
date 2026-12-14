@@ -2,6 +2,9 @@
    Thêm quán/tiện ích mới thì bổ sung câu mô tả mới vào đây (chạy: node tools/kiem-dich.js để xem câu còn thiếu). */
 window.NN_ND = {
 "ATM": ["ATM", "ATM", "ATM", "ATM"],
+"Bia, món nhậu": ["Beer and drinking snacks", "맥주와 안주", "啤酒、下酒菜", "ビールとおつまみ"],
+"Món chay": ["Vegetarian dishes", "채식 요리", "素食", "精進・ベジタリアン料理"],
+"Món cuốn": ["Vietnamese rolls", "베트남식 롤", "越南卷类", "ベトナム風巻き物"],
 "Bia hơi, lẩu nướng": ["Draft beer, hotpot & grill", "생맥주, 전골·구이", "鲜啤、火锅烧烤", "生ビール・鍋・焼き物"],
 "Bánh mì": ["Bánh mì sandwiches", "반미", "越南法棍面包", "バインミー"],
 "Bánh tráng cuốn thịt heo": ["Rice paper pork rolls", "돼지고기 라이스페이퍼 롤", "猪肉米纸卷", "豚肉のライスペーパー巻き"],
