@@ -1,5 +1,13 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Bổ sung 14/12/2026 – quán quanh Riverside (theo yêu cầu anh Hiếu)
+
+- Anh yêu cầu thêm quán ăn quanh Vinhomes Riverside – The Harmony ở Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên. Em đã thêm **83 quán** vào khu Riverside, cả 4 quán anh nêu: Phở Quyền (35 Đào Đình Luyện), phở gà Việt Hưng (Phở Chiến Gà), canh cá rô Việt Hưng (Canh cá rô đồng Ngọc Nhạn, Canh Cá Thái Bình), Bún Cá Hải Sản B17.
+- Mỗi quán đều có địa chỉ và toạ độ từ Google Maps. Phần lớn có thêm giờ mở cửa và số điện thoại. Không quán nào bị Google ghi đóng cửa.
+- Thêm toạ độ cho 5 quán cũ quanh khu: Lẩu Dê Tuấn Hằng, Ốc Bà Đằng, Bê Thui Hà Nội, Phở Hà Nội Việt Hưng, Cơm Thố Anh Nguyễn.
+- Hai quán có địa chỉ trên Google khác với địa chỉ đang ghi, em để nguyên: Le Champ (Google ghi A26 HH04 Lưu Khánh Đàm) và Papa's Pizza & BBQ (Google ghi 36 Nông Vụ).
+- Khu Riverside giờ có 146 quán.
+
 ## Lần chạy 14/12/2026 (lần 2 – rà tất cả các khu)
 
 - **Số quán đã kiểm tra:** 250, chia đều theo khu: Ecopark 25 · Ocean Park 1: 23 · Ocean Park 2: 24 · Ocean Park 3: 23 · Riverside – The Harmony 23 · Times City 23 · Royal City 22 · Smart City 22 · D'Capitale 22 · Metropolis 19 · Green Bay 16 (hết) · Cổ Loa 4 (hết) · Nguyễn Chí Thanh 4 (hết). Thăng Long chưa có quán.
