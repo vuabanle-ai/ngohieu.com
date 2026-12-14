@@ -23,3 +23,14 @@ body:has(#loai .am-link) .cd .ph{height:110px;min-height:0}body:has(#loai .am-li
 .ti-dk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:4px 0 12px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid #fdba74;text-decoration:none;color:#7c2d12}
 .ti-dk span{font-size:24px}.ti-dk b{font-size:16px}.ti-dk small{flex-basis:100%;font-size:13.5px;color:#9a3412}
 @media(min-width:760px){.ti-dk small{flex-basis:auto}}
+@media(max-width:600px){
+.ti-khu{gap:6px;margin:4px 0 10px}
+.ti-khu button{font-size:13px;padding:6px 12px}
+.ti-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ti-o{padding:10px 9px;border-radius:14px;gap:2px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.ti-o .ic{font-size:24px;margin-bottom:2px}
+.ti-o b{font-size:13px;line-height:1.25}
+.ti-o small{font-size:11px}
+.ti-dk{padding:9px 12px;margin:2px 0 10px;border-radius:13px}
+.ti-dk span{font-size:20px}.ti-dk b{font-size:14px}.ti-dk small{font-size:12px}
+}
