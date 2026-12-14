@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:51 14/12/2026",
+"updated": "09:56 14/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -11249,6 +11249,11 @@
 "gia": 15930708915
 },
 {
+"src": "MICC",
+"gia": 15930708915,
+"tcbg": "Thô có thang"
+},
+{
 "src": "VHS",
 "gia": 15930708915,
 "tcbg": "Bàn giao thô - có thang"
@@ -11344,6 +11349,11 @@
 {
 "src": "Home Plus",
 "gia": 24096814507
+},
+{
+"src": "MICC",
+"gia": 24096814507,
+"tcbg": "Thô không thang"
 },
 {
 "src": "VHS",
@@ -11448,6 +11458,11 @@
 "gia": 27498244586
 },
 {
+"src": "MICC",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
 "src": "VHS",
 "gia": 27498244586,
 "tcbg": "Bàn giao thô"
@@ -11538,6 +11553,11 @@
 {
 "src": "Home Plus",
 "gia": 26339951576
+},
+{
+"src": "MICC",
+"gia": 26339951576,
+"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -12333,6 +12353,11 @@
 "gia": 34096797925
 },
 {
+"src": "MICC",
+"gia": 34096797925,
+"tcbg": "Thô có thang"
+},
+{
 "src": "VHS",
 "gia": 34096797925,
 "tcbg": "Bàn giao thô - có thang"
@@ -12423,6 +12448,11 @@
 {
 "src": "Home Plus",
 "gia": 25063858247
+},
+{
+"src": "MICC",
+"gia": 25063858247,
+"tcbg": "Thô có thang"
 },
 {
 "src": "VHS",
@@ -14463,6 +14493,11 @@
 "gia": 26013208481
 },
 {
+"src": "MICC",
+"gia": 26013208481,
+"tcbg": "Thô"
+},
+{
 "src": "VHS",
 "gia": 26013208481,
 "tcbg": "Bàn giao thô"
@@ -14560,6 +14595,11 @@
 "gia": 26013208481
 },
 {
+"src": "MICC",
+"gia": 26013208481,
+"tcbg": "Thô"
+},
+{
 "src": "VHS",
 "gia": 26013208481,
 "tcbg": "Bàn giao thô"
@@ -14655,6 +14695,11 @@
 {
 "src": "Home Plus",
 "gia": 26013208481
+},
+{
+"src": "MICC",
+"gia": 26013208481,
+"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -14854,6 +14899,11 @@
 {
 "src": "Home Plus",
 "gia": 19930418031
+},
+{
+"src": "MICC",
+"gia": 19930418031,
+"tcbg": "Thô"
 },
 {
 "src": "VHS",
