@@ -8,7 +8,7 @@ const SEC = [
   ['VinClub', 'Theo hạng thành viên (nếu có) – kiểm tra với đại lý'] ]],
  ['Ưu đãi khác', [
   ['Phí dịch vụ', 'Miễn phí dịch vụ quản lý 2 năm (24 tháng) đầu'],
-  ['Voucher', 'Giá trị voucher tối đa được áp khoảng 30% giá căn (tạm tính theo bảng hàng, tùy đối tượng đủ điều kiện)'],
+  ['Voucher', 'Tối đa khoảng 30% giá căn (tạm tính, tùy đối tượng đủ điều kiện)'],
   ['Bàn giao · Pháp lý', 'Bàn giao thô, dự kiến T7–T10/2028 · Sở hữu lâu dài'] ]],
  ['Phương án 1 · Tiến độ chuẩn', [
   ['Đặt cọc (T)', 'Ký TTĐC/TTKQ: 300.000.000 đ/căn'],
