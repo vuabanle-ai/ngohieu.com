@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:15 14/12/2026",
+"updated": "11:05 14/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1960,10 +1960,8 @@
 },
 "NT1-127": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
-"loai": "VBCN",
 "dt": "160.0",
 "dtxd": "377.1",
 "tcbg": "Thô không thang",
@@ -2554,7 +2552,6 @@
 "NT1-72": {
 "src": [
 "VHS",
-"VSL",
 "Đất Việt"
 ],
 "loai": "Biệt thự Song lập",
@@ -2725,10 +2722,8 @@
 },
 "NT2-03": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
-"loai": "VBCN",
 "dt": "160.0",
 "dtxd": "377.1",
 "tcbg": "Thô không thang",
@@ -3002,10 +2997,8 @@
 },
 "NT2-118": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
-"loai": "VBCN",
 "dt": "160.0",
 "dtxd": "377.1",
 "tcbg": "Thô",
@@ -3017,10 +3010,8 @@
 },
 "NT2-119": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
-"loai": "VBCN",
 "dt": "160.0",
 "dtxd": "377.1",
 "tcbg": "Thô",
@@ -3032,7 +3023,6 @@
 },
 "NT2-28": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
 "loai": "Đơn lập",
@@ -3405,10 +3395,8 @@
 },
 "NT2-83": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
-"loai": "VBCN",
 "dt": "140.1",
 "dtxd": "338.4",
 "tcbg": "Thô",
@@ -5326,7 +5314,6 @@
 },
 "VTĐ-04": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
 "loai": "Liền kề",
@@ -5556,10 +5543,8 @@
 },
 "VTĐ-27": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
-"loai": "VBCN",
 "dt": "75.0",
 "dtxd": "280.1",
 "tcbg": "Thô",
@@ -9716,10 +9701,8 @@
 },
 "ĐLBM-213": {
 "src": [
-"VSL",
 "Đất Việt"
 ],
-"loai": "VBCN",
 "dt": "110.0",
 "dtxd": "402.9",
 "tcbg": "KPTM",
