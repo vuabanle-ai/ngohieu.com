@@ -4425,5 +4425,17 @@ window.NN_ND = {
 "Nhà kiểu Nhật bên hồ cá, đèn lồng đá quanh hiên": ["Japanese-style house by a fish pond, stone lanterns around the veranda", "연못가 일본식 건물, 툇마루 주변 석등", "鱼池边的日式建筑，回廊四周有石灯笼", "池のほとりの和風建築、縁側に石灯籠"],
 "Toà nhà kiểu Pháp, mái hiên đỏ, sảnh chính có bậc thềm": ["French-style building with red awnings and front steps", "빨간 차양과 계단 입구가 있는 프랑스풍 건물", "法式建筑，红色遮阳篷，正门有台阶", "赤いオーニングと正面階段のあるフレンチ様式の建物"],
 "Trung tâm ẩm thực, hội nghị, giải trí": ["Dining, convention and entertainment center", "외식·컨벤션·엔터테인먼트 센터", "餐饮、会议、娱乐中心", "飲食・コンベンション・エンタメ施設"],
-"Trái cây nhập khẩu, nước hoa quả, hoa tươi, giỏ quà": ["Imported fruit, fruit juice, fresh flowers, gift baskets", "수입 과일, 과일 주스, 생화, 선물 바구니", "进口水果、果汁、鲜花、礼品篮", "輸入フルーツ、フルーツジュース、生花、ギフトバスケット"]
+"Trái cây nhập khẩu, nước hoa quả, hoa tươi, giỏ quà": ["Imported fruit, fruit juice, fresh flowers, gift baskets", "수입 과일, 과일 주스, 생화, 선물 바구니", "进口水果、果汁、鲜花、礼品篮", "輸入フルーツ、フルーツジュース、生花、ギフトバスケット"],
+"Biển trước cửa: mở 9h, đóng 21h · cùng hệ thống MP Beauty Salon (từ 1991)": ["Door sign: opens 9am, closes 9pm · part of MP Beauty Salon (since 1991)", "입구 안내: 오전 9시~오후 9시 · MP Beauty Salon 계열(1991년~)", "门口标示：9点开门，21点关门 · 属 MP Beauty Salon 系统（始于1991年）", "入口表示：9時開店、21時閉店 · MP Beauty Salon 系列（1991年創業）"],
+"Có cầu trượt ống, lưới leo, tường leo núi": ["Tube slide, climbing nets and a climbing wall", "튜브 미끄럼틀, 클라이밍 네트, 암벽 놀이", "有管道滑梯、攀爬网、攀岩墙", "チューブ滑り台、クライミングネット、ボルダリング壁あり"],
+"Gym, huấn luyện cá nhân, kickfit, boxing, Muay Thái, MMA": ["Gym, personal training, kickfit, boxing, Muay Thai, MMA", "헬스, PT, 킥핏, 복싱, 무에타이, MMA", "健身房、私教、搏击健身、拳击、泰拳、MMA", "ジム、パーソナルトレーニング、キックフィット、ボクシング、ムエタイ、MMA"],
+"Hệ thống nhà thuốc Circa (Buymed) · có giao thuốc": ["Circa pharmacy chain (Buymed) · delivery available", "Circa 약국 체인(Buymed) · 배달 가능", "Circa 连锁药房（Buymed）· 可送药", "Circa 薬局チェーン（Buymed）· 配達あり"],
+"Khu vui chơi trẻ em trong nhà": ["Indoor kids' playground", "실내 키즈 놀이터", "室内儿童游乐区", "屋内キッズプレイエリア"],
+"Phòng khám thú y, spa và đồ dùng thú cưng": ["Vet clinic, pet spa and pet supplies", "동물병원, 펫 스파, 반려동물 용품", "宠物诊所、宠物美容及用品", "動物病院、ペットサロン、ペット用品"],
+"Pilates máy (reformer)": ["Reformer Pilates", "리포머 필라테스", "器械普拉提（核心床）", "マシンピラティス（リフォーマー）"],
+"Quán có cây xanh và chỗ ngồi trong nhà": ["Indoor seating with greenery", "식물로 꾸민 실내 좌석", "店内有绿植和座位", "緑のある店内席"],
+"Quán ăn": ["Eatery", "식당", "餐馆", "食堂"],
+"Siêu thị mini, thực phẩm tươi": ["Mini supermarket, fresh food", "미니 마트, 신선식품", "小型超市、生鲜食品", "ミニスーパー、生鮮食品"],
+"Spa, chăm sóc da": ["Spa, skin care", "스파, 피부 관리", "水疗、护肤", "スパ、スキンケア"],
+"ĐT 2: 0982 669 748 · cạnh Organic Hair Salon La Soleil": ["Phone 2: 0982 669 748 · next to Organic Hair Salon La Soleil", "전화 2: 0982 669 748 · Organic Hair Salon La Soleil 옆", "电话2：0982 669 748 · 紧邻 Organic Hair Salon La Soleil", "電話2：0982 669 748 · Organic Hair Salon La Soleil の隣"]
 };
