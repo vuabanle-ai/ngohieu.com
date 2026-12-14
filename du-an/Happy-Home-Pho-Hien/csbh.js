@@ -1,6 +1,6 @@
-// Tóm tắt chính sách bán hàng Phố Hiến Heritage Collection – CSBH 20/11/2026
-// (tổng hợp từ phiếu tính giá đại lý theo CSBH 20/11/2026; chỉ mang tính tham khảo)
-const CSBH = '20/11/2026';
+// Tóm tắt chính sách bán hàng Phố Hiến Heritage Collection – CSBH 25/11/2026 (bảng hàng cập nhật 3/12/2026)
+// (tổng hợp từ phiếu tính giá đại lý theo CSBH 25/11/2026 (bảng hàng cập nhật 3/12/2026); chỉ mang tính tham khảo)
+const CSBH = '25/11/2026';
 const SEC = [
  ['Chiết khấu', [
   ['Thanh toán sớm', 'Chiết khấu 7,5% vào giá trước VAT'],
@@ -9,24 +9,24 @@ const SEC = [
  ['Ưu đãi khác', [
   ['Phí dịch vụ', 'Miễn phí dịch vụ quản lý 2 năm (24 tháng) đầu'],
   ['Voucher', 'Giá trị voucher tối đa được áp khoảng 30% giá căn (tạm tính theo bảng hàng, tùy đối tượng đủ điều kiện)'],
-  ['Bàn giao · Pháp lý', 'Bàn giao thô · Sở hữu lâu dài'] ]],
+  ['Bàn giao · Pháp lý', 'Bàn giao thô, dự kiến T7–T10/2028 · Sở hữu lâu dài'] ]],
  ['Phương án 1 · Tiến độ chuẩn', [
-  ['Đặt cọc (T)', 'Ký TTKQ: 300.000.000 đ/căn'],
-  ['Lần 2 · T+10 (D)', 'Ký HĐMB: 10% giá có VAT (gồm cọc) + 5% không VAT'],
+  ['Đặt cọc (T)', 'Ký TTĐC/TTKQ: 300.000.000 đ/căn'],
+  ['Lần 2 · T+15 (D)', 'Ký HĐMB: 10% giá có VAT (gồm cọc) + 5% không VAT'],
   ['Lần 3 · D+15', '15% giá có VAT'],
   ['Lần 4 · D+60', '15% giá có VAT'],
   ['Lần 5 · D+120', '15% giá có VAT'],
   ['Lần 6 · D+180', '15% giá có VAT'],
   ['Lần 7 · Bàn giao', '25% giá có VAT + KPBT + VAT phần 5%'] ]],
  ['Phương án 2 · Thanh toán sớm (CK 7,5%)', [
-  ['Đặt cọc (T)', 'Ký TTKQ: 300.000.000 đ/căn'],
-  ['Lần 2 · T+10 (D)', 'Ký HĐMB: 10% giá có VAT (gồm cọc) + 5% không VAT'],
-  ['Lần 3 · D+15', '85% giá có VAT + VAT phần 5%'],
-  ['Lần 4 · Bàn giao', 'Kinh phí bảo trì (KPBT)'] ]],
+  ['Đặt cọc (T)', 'Ký TTĐC/TTKQ: 300.000.000 đ/căn'],
+  ['Lần 2 · T+15 (D)', 'Ký HĐMB: 10% giá có VAT (gồm cọc) + 5% không VAT'],
+  ['Lần 3 · D+15', '85% giá có VAT'],
+  ['Lần 4 · Bàn giao', 'KPBT + VAT phần 5%'] ]],
  ['Phương án 3 · Vay hỗ trợ lãi suất 70%', [
   ['Giá vay cộng thêm', 'HTLS 18T +3,5% · 24T +8% · 30T +13,5% · 36T +19,5% (vào giá trước VAT)'],
-  ['Đặt cọc (T)', 'Ký TTKQ: 300.000.000 đ/căn'],
-  ['Lần 2 · T+10 (D)', 'Ký HĐMB: 10% giá có VAT (gồm cọc) + 5% không VAT'],
+  ['Đặt cọc (T)', 'Ký TTĐC/TTKQ: 300.000.000 đ/căn'],
+  ['Lần 2 · T+15 (D)', 'Ký HĐMB: 10% giá có VAT (gồm cọc) + 5% không VAT'],
   ['Lần 3 · D+14', '15% giá có VAT'],
   ['Lần 4 · D+15', 'Ngân hàng giải ngân 70% giá có VAT'],
   ['Lần 5 · Bàn giao', 'VAT phần 5% + KPBT'] ]],

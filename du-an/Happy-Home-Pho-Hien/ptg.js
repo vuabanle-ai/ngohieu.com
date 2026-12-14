@@ -1,5 +1,5 @@
-// Phiếu tính giá tạm tính Phố Hiến – công thức theo CSBH 20/11/2026 (đối chiếu khớp các PTG đại lý).
-export const CSBH = '20/11/2026';
+// Phiếu tính giá tạm tính Phố Hiến – công thức theo CSBH 25/11/2026 (bảng hàng cập nhật 3/12/2026) (đối chiếu khớp các PTG đại lý).
+export const CSBH = '25/11/2026';
 const LAND = 25920114;                       // đơn giá đất không chịu VAT (đ/m²)
 const LOAN = { 18: 1.035, 24: 1.08, 30: 1.135, 36: 1.195 };
 const R = Math.round;
@@ -20,13 +20,13 @@ export function plan(p, key) {               // key: 'tdc' | 'tts' | 'v18' | 'v2
   lines.push(['Chiết khấu thanh toán sớm', ck ? '7,5%' : '0%'], ['Chiết khấu bảo lãnh ngân hàng', '0,5%'],
     ['Tổng giá chưa VAT sau giảm trừ', P], ['Thuế VAT', VAT], ['Tổng giá gồm VAT sau giảm trừ', TV], ['Kinh phí bảo trì (KPBT)', KP]);
   let pay;
-  if (key === 'tdc') pay = [['Lần 1', 'Ký TTKQ (T)', '', 300e6], ['Lần 2', 'T+10 ngày – ký HĐMB (D)', '10% có VAT', R(TV * .1) - 300e6], ['', '', '5% không VAT', R(P * .05)],
+  if (key === 'tdc') pay = [['Lần 1', 'Đặt cọc + ký TTĐC/TTKQ (T)', '', 300e6], ['Lần 2', 'T+15 ngày – ký HĐMB (D)', '10% có VAT', R(TV * .1) - 300e6], ['', '', '5% không VAT', R(P * .05)],
     ['Lần 3', 'D+15', '15% có VAT', R(TV * .15)], ['Lần 4', 'D+60', '15% có VAT', R(TV * .15)], ['Lần 5', 'D+120', '15% có VAT', R(TV * .15)], ['Lần 6', 'D+180', '15% có VAT', R(TV * .15)],
-    ['Lần 7', 'Theo thông báo bàn giao', '25% có VAT + KPBT', R(TV * .25) + KP], ['', '', 'VAT 5%', R(VAT * .05)]];
-  else if (key === 'tts') pay = [['Lần 1', 'Ký TTKQ (T)', '', 300e6], ['Lần 2', 'T+10 ngày – ký HĐMB (D)', '10% có VAT', R(TV * .1) - 300e6], ['', '', '5% không VAT', R(P * .05)],
-    ['Lần 3', 'D+15', '85% có VAT', R(TV * .85)], ['', '', 'VAT 5%', R(VAT * .05)], ['Lần 4', 'Theo thông báo bàn giao', 'KPBT', KP]];
-  else pay = [['Lần 1', 'Ký TTKQ (T)', '', 300e6], ['Lần 2', 'T+10 ngày – ký HĐMB (D)', '10% có VAT', R(TV * .1) - 300e6], ['', '', '5% không VAT', R(P * .05)],
-    ['Lần 3', 'D+14', '15% có VAT', R(TV * .15)], ['Lần 4', 'Ngân hàng giải ngân D+15', '70% có VAT', R(TV * .7)], ['Lần 5', 'Theo thông báo bàn giao', 'VAT 5% + KPBT', R(VAT * .05) + KP]];
+    ['Lần 7', 'Bàn giao (dự kiến T7–T10/2028)', '25% có VAT + KPBT', R(TV * .25) + KP], ['', '', 'VAT 5%', R(VAT * .05)]];
+  else if (key === 'tts') pay = [['Lần 1', 'Đặt cọc + ký TTĐC/TTKQ (T)', '', 300e6], ['Lần 2', 'T+15 ngày – ký HĐMB (D)', '10% có VAT', R(TV * .1) - 300e6], ['', '', '5% không VAT', R(P * .05)],
+    ['Lần 3', 'D+15', '85% có VAT', R(TV * .85)], ['Lần 4', 'Bàn giao (dự kiến T7–T10/2028)', 'KPBT + VAT 5%', KP + R(VAT * .05)]];
+  else pay = [['Lần 1', 'Đặt cọc + ký TTĐC/TTKQ (T)', '', 300e6], ['Lần 2', 'T+15 ngày – ký HĐMB (D)', '10% có VAT', R(TV * .1) - 300e6], ['', '', '5% không VAT', R(P * .05)],
+    ['Lần 3', 'D+14', '15% có VAT', R(TV * .15)], ['Lần 4', 'Ngân hàng giải ngân D+15', '70% có VAT', R(TV * .7)], ['Lần 5', 'Bàn giao (dự kiến T7–T10/2028)', 'VAT 5% + KPBT', R(VAT * .05) + KP]];
   return { name: { tdc: 'Tiến độ chuẩn', tts: 'Thanh toán sớm' }[key] || `Vay HTLS ${m} tháng`, lines, pay, TOT };
 }
 export const PLANS = ['tdc', 'tts', 'v18', 'v24', 'v30', 'v36'];
