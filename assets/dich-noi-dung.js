@@ -4468,5 +4468,7 @@ window.NN_ND = {
 "Phòng giao dịch ngân hàng": ["Bank transaction office", "은행 영업점", "银行营业网点", "銀行の出張所"],
 "Chi nhánh Quang Trung": ["Quang Trung branch", "Quang Trung 지점", "Quang Trung 分行", "Quang Trung 支店"],
 "Siêu thị mini kết hợp điểm giao dịch Techcombank và mỹ phẩm Hi!Beauty": ["Mini supermarket combined with a Techcombank service point and Hi!Beauty cosmetics", "Techcombank 거래 창구와 Hi!Beauty 화장품을 함께 갖춘 미니 마트", "集 Techcombank 服务点与 Hi!Beauty 美妆于一体的小型超市", "Techcombank 窓口と Hi!Beauty コスメを併設したミニスーパー"],
-"Cùng dãy với BIDV Vincom Village": ["Same row as BIDV Vincom Village", "BIDV Vincom Village와 같은 줄", "与 BIDV Vincom Village 同一排", "BIDV Vincom Village と同じ並び"]
+"Cùng dãy với BIDV Vincom Village": ["Same row as BIDV Vincom Village", "BIDV Vincom Village와 같은 줄", "与 BIDV Vincom Village 同一排", "BIDV Vincom Village と同じ並び"],
+"Cơm nhà, món Việt": ["Home-style rice meals, Vietnamese dishes", "가정식 밥, 베트남 요리", "家常饭、越南菜", "家庭料理ご飯、ベトナム料理"],
+"Quán góc hai mặt tiền, gần La'Ga Spa; nhận order": ["Corner spot with two frontages, near La'Ga Spa; takes orders", "라가 스파 근처, 두 면이 트인 코너 매장; 주문 가능", "转角店两面临街，近 La'Ga Spa；可预订", "La'Ga Spa 近くの二面角店；注文受付"]
 };
