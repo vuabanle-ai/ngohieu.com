@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:35 14/12/2026",
+"updated": "09:45 14/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -424,31 +424,17 @@
 },
 "KĐ-310": {
 "src": [
-"MICC",
 "Newstarland"
 ],
 "loai": "Biệt thự đơn lập - Shop",
 "dt": "268.0",
 "dtxd": "477.4",
 "tcbg": "Thô",
-"huong": "ĐB-TB",
 "gia": 50182180547,
 "bg": {
 "tts": 41834000000
 },
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Newstarland",
-"gia": 50182180547,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 50182180547,
-"tcbg": "Thô có thang"
-}
-]
+"quy": "Độc quyền Newstarland"
 },
 "KĐ-75": {
 "src": [
