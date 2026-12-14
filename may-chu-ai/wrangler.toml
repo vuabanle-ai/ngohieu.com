@@ -3,3 +3,7 @@
 name = "ai-van-phong"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
+
+# Chạy ở Mỹ: Gemini không nhận yêu cầu từ một số vùng (ví dụ Hồng Kông).
+[placement]
+region = "gcp:us-central1"

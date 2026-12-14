@@ -28,11 +28,15 @@ export default {
 
     let lastErr = 'AI chưa trả lời được', lastStatus = 502;
     for (const model of MODELS) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      let r;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        signal: AbortSignal.timeout(50000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
         body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] }),
-      });
+        });
+      } catch (e) { lastErr = 'Google AI không phản hồi (' + (e && e.name || 'lỗi mạng') + ')'; continue; }
       const d = await r.json().catch(() => ({}));
       if (r.ok) {
         const parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
