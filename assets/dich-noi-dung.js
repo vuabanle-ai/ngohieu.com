@@ -4462,5 +4462,9 @@ window.NN_ND = {
 "ĐT khác: 0989 292 411": ["Other phone: 0989 292 411", "다른 전화: 0989 292 411", "其他电话：0989 292 411", "別の電話：0989 292 411"],
 "Đồ gia dụng, hộp đựng thực phẩm, nồi chảo": ["Housewares, food containers, pots and pans", "생활용품, 밀폐용기, 냄비·프라이팬", "家居用品、保鲜盒、锅具", "生活雑貨、保存容器、鍋・フライパン"],
 "Cửa hàng góc, mặt kính lớn dưới sảnh tòa nhà": ["Corner shop with large glass front under the building lobby", "건물 로비 아래 코너 매장, 대형 유리창", "位于楼下大堂的转角店，大面积玻璃门面", "建物ロビー下の角店、大きなガラス張り"],
-"Làm tóc, nail, chăm sóc da; thẩm mỹ": ["Hair, nails, skin care; aesthetics", "헤어, 네일, 피부 관리; 미용 시술", "美发、美甲、护肤；医美", "ヘア、ネイル、スキンケア；美容施術"]
+"Làm tóc, nail, chăm sóc da; thẩm mỹ": ["Hair, nails, skin care; aesthetics", "헤어, 네일, 피부 관리; 미용 시술", "美发、美甲、护肤；医美", "ヘア、ネイル、スキンケア；美容施術"],
+"Món Thái; set lòng se điếu": ["Thai dishes; special pork intestine set", "태국 요리; 돼지 곱창 세트", "泰国菜；特色猪肠套餐", "タイ料理；豚もつ特製セット"],
+"Hai mặt tiền, có cây xanh và đèn mây": ["Two frontages, greenery and rattan lamps", "두 개의 정면, 식물과 등나무 조명", "两面临街，绿植与藤编灯", "二面の店構え、緑と籐のランプ"],
+"Phòng giao dịch ngân hàng": ["Bank transaction office", "은행 영업점", "银行营业网点", "銀行の出張所"],
+"Chi nhánh Quang Trung": ["Quang Trung branch", "Quang Trung 지점", "Quang Trung 分行", "Quang Trung 支店"]
 };
