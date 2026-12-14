@@ -4437,5 +4437,12 @@ window.NN_ND = {
 "Quán ăn": ["Eatery", "식당", "餐馆", "食堂"],
 "Siêu thị mini, thực phẩm tươi": ["Mini supermarket, fresh food", "미니 마트, 신선식품", "小型超市、生鲜食品", "ミニスーパー、生鮮食品"],
 "Spa, chăm sóc da": ["Spa, skin care", "스파, 피부 관리", "水疗、护肤", "スパ、スキンケア"],
-"ĐT 2: 0982 669 748 · cạnh Organic Hair Salon La Soleil": ["Phone 2: 0982 669 748 · next to Organic Hair Salon La Soleil", "전화 2: 0982 669 748 · Organic Hair Salon La Soleil 옆", "电话2：0982 669 748 · 紧邻 Organic Hair Salon La Soleil", "電話2：0982 669 748 · Organic Hair Salon La Soleil の隣"]
+"ĐT 2: 0982 669 748 · cạnh Organic Hair Salon La Soleil": ["Phone 2: 0982 669 748 · next to Organic Hair Salon La Soleil", "전화 2: 0982 669 748 · Organic Hair Salon La Soleil 옆", "电话2：0982 669 748 · 紧邻 Organic Hair Salon La Soleil", "電話2：0982 669 748 · Organic Hair Salon La Soleil の隣"],
+"Cơm gà 60k – 95k · lẩu gà 315k – 610k (12/2026)": ["Chicken rice 60k – 95k · chicken hotpot 315k – 610k (12/2026)", "닭고기 덮밥 6만~9.5만동 · 닭 전골 31.5만~61만동 (2026년 12월)", "鸡饭 6万–9.5万盾 · 鸡肉火锅 31.5万–61万盾（2026年12月）", "チキンライス 6万〜9.5万ドン · 鶏鍋 31.5万〜61万ドン（2026年12月）"],
+"Cơm gà Hội An, phở gà, mẹt gà, lẩu gà lá é, lẩu gà nấm": ["Hội An chicken rice, chicken phở, chicken platters, chicken hotpot with lá é herb or mushrooms", "호이안식 닭고기 덮밥, 닭고기 쌀국수, 닭고기 모둠, 레몬바질·버섯 닭 전골", "会安鸡饭、鸡肉河粉、鸡肉拼盘、香草鸡火锅、蘑菇鸡火锅", "ホイアン風チキンライス、鶏肉フォー、鶏盛り合わせ、ハーブ鶏鍋、きのこ鶏鍋"],
+"Cạnh Fresh Garden và Xanhsam": ["Next to Fresh Garden and Xanhsam", "Fresh Garden, Xanhsam 옆", "紧邻 Fresh Garden 和 Xanhsam", "Fresh Garden と Xanhsam の隣"],
+"Làm đẹp tiện ích: gội đầu dưỡng sinh, chăm sóc da, nail, triệt lông": ["Express beauty: head spa, facials, nails, hair removal", "간편 뷰티: 헤드 스파, 피부 관리, 네일, 제모", "便捷美容：养生洗头、护肤、美甲、脱毛", "手軽な美容：ヘッドスパ、フェイシャル、ネイル、脱毛"],
+"Sữa tươi, sữa bột, sữa chua, sữa hạt": ["Fresh milk, formula, yogurt, plant milk", "우유, 분유, 요거트, 식물성 우유", "鲜奶、奶粉、酸奶、植物奶", "牛乳、粉ミルク、ヨーグルト、植物性ミルク"],
+"Thực phẩm hữu cơ, gia vị, đồ uống, quà Tết": ["Organic food, seasonings, drinks, Tết gifts", "유기농 식품, 양념, 음료, 설 선물", "有机食品、调味料、饮品、春节礼品", "オーガニック食品、調味料、飲料、テトのギフト"],
+"Đặc sản cơm gà phố cổ Hội An · nhận cơm văn phòng, gà lễ; giao miễn phí trong Symphony": ["Hội An old-town chicken rice · office lunches and ceremonial chicken to order; free delivery within Symphony", "호이안 구시가지 명물 닭고기 덮밥 · 사무실 도시락, 제례용 닭 주문 가능; Symphony 내 무료 배달", "会安古镇特色鸡饭 · 承接办公室盒饭、祭祀用鸡；Symphony 区内免费配送", "ホイアン旧市街名物チキンライス · オフィス弁当・お供え用の鶏も注文可；Symphony 内は配達無料"]
 };
