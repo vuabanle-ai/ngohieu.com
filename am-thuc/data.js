@@ -240,7 +240,6 @@ window.AT_QUAN = {
     { id:"gm-gu-nuong-ecopark",ll:[20.959671,105.920227],n:"GU Nướng Ecopark",c:"nuong",a:"41 Vạn Tuế, Sol Forest – Sky Oasis",h:null,m:"",p:"",w:"https://www.facebook.com/profile.php?id=61595243112552" },
     { id:"gm-ga-nuong-ha-quang",ll:[20.955677,105.932185],n:"Gà Nướng Hà Quang",c:"nuong",a:"Swanlake – Onsen",h:null,m:"",p:"" },
     { id:"gm-hoa-xuan-quan-phuong-huyen-am-thuc-viet",ll:[20.958785,105.920334],n:"HOA XUÂN QUÁN (Phượng Huyền - Ẩm Thực Việt)",c:"nha-hang",a:"Haven park H201S24, Sol Forest – Sky Oasis",h:null,m:"",p:"",t:"0938 756 467" },
-    { id:"gm-happy-eco-coffee",ll:[20.972298,105.931856],n:"Happy Eco Coffee",c:"ca-phe",a:"Rừng Cọ, Ecopark",h:[[8,20]],m:"",p:"",w:"https://www.facebook.com/happyeco.ecopark",t:"0989 960 724" },
     { id:"gm-highlands-coffee-sol-forest",ll:[20.961845,105.920244],n:"Highlands Coffee - Sol Forest",c:"ca-phe",a:"Sol Forest – Sky Oasis",h:null,m:"",p:"",w:"https://www.facebook.com/highlandscoffeevietnam" },
     { id:"gm-hilltop-cafe",ll:[20.951205,105.933752],n:"Hilltop cafe",c:"ca-phe",a:"Bùng binh west bay Ecopark",h:[[7,22.5]],m:"",p:"",w:"https://www.facebook.com/HillTopCafeEcopark",t:"0869 199 599" },
     { id:"gm-hoa-qua-lac-ecochill",ll:[20.946687,105.935888],n:"Hoa quả Lắc EcoChill",c:"an-vat",a:"Đường Thủy Trúc/8 1, Marina – Thủy Nguyên",h:[[8,21]],m:"",p:"",t:"0337 817 800" },
