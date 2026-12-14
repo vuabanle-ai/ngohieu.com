@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "16:55 14/12/2026",
+"updated": "17:10 14/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -993,7 +993,6 @@
 },
 "KĐ6-34": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -1002,21 +1001,9 @@
 "tcbg": "Thô",
 "gia": 32398908220,
 "bg": {
-"tts": 27011000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 32398908220,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 32398908220,
-"tcbg": "Thô"
+"tts": 27011000000,
+"vay": 30205000000
 }
-]
 },
 "KĐ6-38": {
 "src": [
@@ -3290,7 +3277,6 @@
 },
 "NT2-72": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
@@ -3299,21 +3285,9 @@
 "tcbg": "Thô",
 "gia": 32475157915,
 "bg": {
-"tts": 27073000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 32475157915,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 32475157915,
-"tcbg": "Thô"
+"tts": 27073000000,
+"vay": 30276000000
 }
-]
 },
 "NT2-78": {
 "src": [
@@ -5694,7 +5668,6 @@
 },
 "VTĐ-74": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Liền kề",
@@ -5703,21 +5676,9 @@
 "tcbg": "Thô",
 "gia": 25729393046,
 "bg": {
-"tts": 23690000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 25729393046,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 25729393046,
-"tcbg": "Thô"
+"tts": 23690000000,
+"vay": 26493000000
 }
-]
 },
 "VTĐ1-176": {
 "src": [
@@ -9896,7 +9857,6 @@
 },
 "ĐLBM-44": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -9905,21 +9865,9 @@
 "tcbg": "Thô",
 "gia": 27602589610,
 "bg": {
-"tts": 23013000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 27602589610,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 27602589610,
-"tcbg": "Thô"
+"tts": 23013000000,
+"vay": 25734000000
 }
-]
 },
 "ĐLBM-49": {
 "src": [
