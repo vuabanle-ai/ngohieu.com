@@ -2,6 +2,9 @@
    Thêm quán/tiện ích mới thì bổ sung câu mô tả mới vào đây (chạy: node tools/kiem-dich.js để xem câu còn thiếu). */
 window.NN_ND = {
 "ATM": ["ATM", "ATM", "ATM", "ATM"],
+"Burger": ["Burgers", "버거", "汉堡", "バーガー"],
+"Bánh ngọt, bánh mì": ["Cakes, pastries and bread", "케이크·빵", "蛋糕、面包", "ケーキ・パン"],
+"Thịt nướng Hàn Quốc": ["Korean BBQ", "한국식 고기구이", "韩式烤肉", "韓国焼肉"],
 "Clubhouse": ["Clubhouse", "클럽하우스", "会所", "クラブハウス"],
 "10.000 – 40.000đ/phần": [
 "10,000 – 40,000đ/portion",

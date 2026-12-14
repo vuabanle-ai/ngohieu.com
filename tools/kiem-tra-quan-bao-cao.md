@@ -1,5 +1,27 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 14/12/2026 (lần 2 – rà tất cả các khu)
+
+- **Số quán đã kiểm tra:** 250, chia đều theo khu: Ecopark 25 · Ocean Park 1: 23 · Ocean Park 2: 24 · Ocean Park 3: 23 · Riverside – The Harmony 23 · Times City 23 · Royal City 22 · Smart City 22 · D'Capitale 22 · Metropolis 19 · Green Bay 16 (hết) · Cổ Loa 4 (hết) · Nguyễn Chí Thanh 4 (hết). Thăng Long chưa có quán.
+- **Kết quả:** 225 quán vẫn hoạt động · 3 tạm nghỉ · 0 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 22 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ:** Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên (Ecopark) và Kinh Đô Gà (Ocean Park 2). Google vẫn ghi "Tạm thời đóng cửa" nên giữ nhãn tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 62 quán · **Thêm số điện thoại:** 59 quán · **Thêm toạ độ:** 1 quán (Nhà Hàng Hải Sản Biển Đông, The Harmony).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (6 quán)
+- **Smart City (3):** 미소숯불김 MISO SUTBUL KIM (Parking Zone 4); Big Bear Burger (Parking Zone 4); Aha Cafe (ô GS-CCTP1).
+- **D'Capitale (2):** De'licat Maison (SO08 tòa C3); Bread Factory (tầng 1 tòa C5).
+- **Royal City (1):** ChaPanda Royal City (tầng B1 TTTM).
+- Đã tìm thêm ở Thăng Long, Cổ Loa, Nguyễn Chí Thanh, Green Bay, Metropolis, Times City, Riverside. Phần lớn quán Google trả về đã có trong danh bạ. Số còn lại thì nằm ngoài khu (Nam An Khánh, Sudico, Tiên Hội, phố Sài Đồng…) hoặc không ghi rõ tên khu, nên em không thêm. BAOYU – Lẩu Trùng Khánh (tòa M2 Metropolis) chưa thêm vì Google đang ghi tạm đóng cửa.
+
+### Không xác định được trên Google (giữ nguyên)
+- **Riverside:** Goong BBQ; Cơm chay Thành Tâm; Lẩu Dê Tuấn Hằng; Le Champ; Bánh mì chảo Xèo Xèo; Papa's Pizza & BBQ; Quán Thơm – Buffet hải sản; Cơm Thố Anh Nguyễn; Bê Thui Hà Nội. Với các quán này, Google chỉ ra chi nhánh ở phố ngoài khu hoặc ở tỉnh khác. Thêm Quá Phở (Google ra Phở 9 Việt Úc), Quán Bắc Vincom Long Biên (Google chỉ ra TTTM), El Gaucho Long Biên (Google chỉ ra chi nhánh Metropolis) và Hương Vị Xưa (Google ra "Nhà hàng Hương Vị Xưa" cách 67 m, anh xem có phải cùng quán không).
+- **Ocean Park 2:** Quán nhậu Hạo Nam; Quán Ăn Vặt; Nướng Trung Hoa; Fresh Garden.
+- **Ocean Park 3:** Time Coffee; Quán Cà Phê và Homestay; Lẩu Cua Đồng (Grand World).
+- **D'Capitale:** HoLii Café & Bistro. **Metropolis:** WOW Yakiniku (Google ra điểm cách 305 m).
+
 ## Lần chạy 14/12/2026
 
 - **Số quán đã kiểm tra:** 250 (9 quán Ecopark đến hạn, 139 quán Vinhomes Ocean Park 2, 102 quán Ocean Park 3). Còn khoảng 51 quán Ocean Park 3 cho lần sau. Các khu mới thêm (Riverside, Times City, Royal City…) chưa nằm trong phạm vi nhiệm vụ này.
