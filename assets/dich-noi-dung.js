@@ -4466,5 +4466,7 @@ window.NN_ND = {
 "Món Thái; set lòng se điếu": ["Thai dishes; special pork intestine set", "태국 요리; 돼지 곱창 세트", "泰国菜；特色猪肠套餐", "タイ料理；豚もつ特製セット"],
 "Hai mặt tiền, có cây xanh và đèn mây": ["Two frontages, greenery and rattan lamps", "두 개의 정면, 식물과 등나무 조명", "两面临街，绿植与藤编灯", "二面の店構え、緑と籐のランプ"],
 "Phòng giao dịch ngân hàng": ["Bank transaction office", "은행 영업점", "银行营业网点", "銀行の出張所"],
-"Chi nhánh Quang Trung": ["Quang Trung branch", "Quang Trung 지점", "Quang Trung 分行", "Quang Trung 支店"]
+"Chi nhánh Quang Trung": ["Quang Trung branch", "Quang Trung 지점", "Quang Trung 分行", "Quang Trung 支店"],
+"Siêu thị mini kết hợp điểm giao dịch Techcombank và mỹ phẩm Hi!Beauty": ["Mini supermarket combined with a Techcombank service point and Hi!Beauty cosmetics", "Techcombank 거래 창구와 Hi!Beauty 화장품을 함께 갖춘 미니 마트", "集 Techcombank 服务点与 Hi!Beauty 美妆于一体的小型超市", "Techcombank 窓口と Hi!Beauty コスメを併設したミニスーパー"],
+"Cùng dãy với BIDV Vincom Village": ["Same row as BIDV Vincom Village", "BIDV Vincom Village와 같은 줄", "与 BIDV Vincom Village 同一排", "BIDV Vincom Village と同じ並び"]
 };
