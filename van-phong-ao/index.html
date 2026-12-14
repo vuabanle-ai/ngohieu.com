@@ -247,7 +247,14 @@ let db=null,live=false,sample=null,FB=null,unsub=[];
 /* Máy chủ AI (Cloudflare Worker + Gemini, mã ở /may-chu-ai). Để trống = nhân viên AI chưa làm việc trên ngohieu.com. */
 const AI_URL='https://ai-van-phong.hieuhgtc.workers.dev/';
 async function workerSample(prompt,opts){
- const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+ const st=!!(opts&&opts.onText);
+ const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,fast:!!(opts&&opts.fast),stream:st})});
+ if(r.ok&&st&&/text\/plain/.test(r.headers.get('content-type')||'')&&r.body){
+  const rd=r.body.getReader(),dec=new TextDecoder();let text='';
+  for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});opts.onText({text})}
+  text=text.trim();if(!text){const e=new Error('AI không trả nội dung');e.code='ai_error';throw e}
+  return{text};
+ }
  const d=await r.json().catch(()=>({}));
  if(!r.ok||!d.text){const e=new Error(r.status===429?'AI đang quá tải, thử lại sau ít phút':(d.error||'lỗi '+r.status));e.code=r.status===429?'rate_limited':'ai_error';throw e}
  if(opts&&opts.onText)opts.onText({text:d.text});
@@ -829,6 +836,7 @@ function vTask(t){
  if(!acts&&ME)o+=`<p class="note">Bạn đang xem việc này. Bạn vẫn trao đổi được ở dưới.</p>`;
  const th=t.thread||[];
  o+=`<h3>Lịch sử & trao đổi (${th.length})</h3>`+(th.length?th.map(m=>`<div class="msg${m.by===ME?' me':''}${m.type&&m.type!=='msg'?' log':''}"><b>${esc(m.name)}</b> <span class="rl">${fmtT(m.at)}</span>${m.type==='report'?` <span class="bdg">Báo cáo ${+m.progress||0}%</span>`:m.type&&LOGT[m.type]?` <span class="bdg">${LOGT[m.type]}</span>`:''}${m.text?`<div style="white-space:pre-wrap">${esc(m.text)}</div>`:''}</div>`).join(''):'<div class="empty">Chưa có trao đổi.</div>');
+ if(('r'+t.id) in aiOut){const a=byId(t.assignee);o+=`<div class="msg"><b>${esc(a?a.name:'AI')}</b> <span class="rl">đang trả lời…</span><div id="live-${esc(t.id)}" style="white-space:pre-wrap">${esc(aiOut['r'+t.id])}</div></div>`}
  if(ME){const ex=new Set([t.assignee,...WATCH(t)]);const opts=D.staff.filter(x=>!ex.has(x.id)).sort((x,y)=>x.name.localeCompare(y.name,'vi'));o+=`<div style="margin-top:8px"><select data-tagsel="${esc(t.id)}" aria-label="Gắn nhân sự theo dõi việc này" style="width:100%"><option value="">@ Gắn thêm người giám sát, theo dõi…</option>${opts.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.title?' · '+esc(x.title):''}</option>`).join('')}</select></div>`}
  o+=`<form class="form" data-reply="${esc(t.id)}" style="margin-top:6px"><textarea name="m" class="msgbox" rows="6" placeholder="Nhắn về việc này… (Enter để xuống dòng)" aria-label="Tin nhắn về việc" required></textarea><button class="btn" style="width:100%;margin-top:8px">Gửi</button></form>`;
  if(boss)o+=`<p style="margin-top:16px"><button class="x" data-deltask="${esc(t.id)}" style="width:auto;padding:0 10px;font-size:13px">Xoá công việc</button></p>`;
@@ -1100,15 +1108,16 @@ async function addMsg(t,text,ask){
 }
 async function aiReply(t,a){
  if(!sample){toast('Nhân viên AI chưa được kết nối máy chủ AI');return}
- if(aiBusy[a.id])return;aiBusy[a.id]=1;renderPanel.force=true;renderPanel();
+ for(let i=0;aiBusy[a.id]&&i<360;i++)await new Promise(r=>setTimeout(r,500));
+ aiBusy[a.id]=1;aiOut['r'+t.id]='';renderPanel.force=true;renderPanel();
  patch('staff',a.id,{status:'lam',doing:'Trả lời: '+t.title.slice(0,40),at:Date.now()});
  try{
   const conv=(t.thread||[]).map(m=>`${m.name}: ${m.text}`).join('\n');
-  const r=await sample(`${CTX}\n\nBạn là "${a.name}" – ${a.role}. Chuyên môn: ${a.brief}.${a.coord?orgData():''}\n\nViệc: ${t.title}\nTrạng thái: ${TST[t.state]||'Cần làm'}${t.due?', hạn '+t.due:''}\n${t.output?'Kết quả bạn đã nộp:\n'+t.output.slice(0,3000)+'\n':''}\nTrao đổi:\n${conv}\n\nHãy trả lời tin nhắn cuối cùng, ngắn gọn, đúng vai, xưng "em" với cấp trên. Nếu được yêu cầu làm thêm hoặc sửa thì làm luôn trong câu trả lời.`,{modelTier:'default'});
+  const r=await sample(`${CTX}\n\nBạn là "${a.name}" – ${a.role}. Chuyên môn: ${a.brief}.${a.coord?orgData():''}\n\nViệc: ${t.title}\nTrạng thái: ${TST[t.state]||'Cần làm'}${t.due?', hạn '+t.due:''}\n${t.output?'Kết quả bạn đã nộp:\n'+t.output.slice(0,3000)+'\n':''}\nTrao đổi:\n${conv}\n\nHãy trả lời tin nhắn cuối cùng, ngắn gọn, đúng vai, xưng "em" với cấp trên. Nếu được yêu cầu làm thêm hoặc sửa thì làm luôn trong câu trả lời.`,{modelTier:'default',fast:true,onText:({text})=>{aiOut['r'+t.id]=text;const el=document.getElementById('live-'+t.id);if(el)el.textContent=text}});
   const cur=D.tasks.find(x=>x.id===t.id),ts=Date.now();
   await patch('tasks',t.id,{thread:[...((cur&&cur.thread)||t.thread||[]),{by:a.id,name:a.name,text:r.text.trim(),at:ts}],updatedAt:ts});
  }catch(e){toast('AI chưa trả lời được: '+(e.message||e.code||'lỗi'))}
- aiBusy[a.id]=0;patch('staff',a.id,{status:'ranh',doing:'',at:Date.now()});renderPanel.force=true;renderPanel();
+ aiBusy[a.id]=0;delete aiOut['r'+t.id];patch('staff',a.id,{status:'ranh',doing:'',at:Date.now()});renderPanel.force=true;renderPanel();
 }
 async function aiDoTask(t,a){
  if(!sample){toast('Nhân viên AI chưa được kết nối máy chủ AI');return}
