@@ -244,7 +244,7 @@ const DEF=[{"id": "hieu", "name": "Ngô Quang Hiếu", "role": "Chủ tịch", "
 const D={staff:DEF.map(o=>({...o})),tasks:[],reports:[]};
 let db=null,live=false,sample=null,FB=null,unsub=[];
 /* Máy chủ AI (Cloudflare Worker + Gemini, mã ở /may-chu-ai). Để trống = nhân viên AI chưa làm việc trên ngohieu.com. */
-const AI_URL='';
+const AI_URL='https://ai-van-phong.hieuhgtc.workers.dev/';
 async function workerSample(prompt,opts){
  const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
  const d=await r.json().catch(()=>({}));
