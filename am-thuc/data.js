@@ -1317,7 +1317,16 @@ window.AT_QUAN = {
     { id:"rv-topaz-beer-club-2",n:"Topaz Beer Club",c:"nhau",a:"28 Hoa Lan 1, Khu đô thị Vinhomes Riverside, Phúc Lợi, Hà Nội",h:[[9,22]],m:"Nhà hàng ý",ll:[21.0462887,105.9182986],t:"0243 657 3139",w:"http://www.almaz.vn/" },
     { id:"rv-com-ga-hoi-pho",n:"Cơm Gà Hội Phố",c:"com",a:"S201S06, Khu đô thị Vinhomes Riverside, Phúc Lợi, Hà Nội",h:null,m:"Nhà hàng",ll:[21.0485499,105.9172877],t:"0911 232 058" },
     { id:"rv-song-lanh-healthy-zone",n:"Sống Lành - Healthy Zone",c:"nha-hang",a:"01S13 Toà Pavilion, 3 KĐT, Vinhomes Ocean Park 1, Gia Lâm, Hà Nội",h:[[7,21.5]],m:"Khu ăn uống",ll:[21.0389747,105.9088104],t:"0986 968 313" },
-    { id:"rv-thai-food",n:"Thai Food",c:"nha-hang",a:"S6A, Vinhome Symphony, Phố Hội Xá, Long Biên Hanoi City, Phúc Lợi, Hà Nội",h:[[10,14.5],[17,22]],m:"Nhà hàng",ll:[21.049137,105.9181671],t:"0819 918 899" }
+    { id:"rv-thai-food",n:"Thai Food",c:"nha-hang",a:"S6A, Vinhome Symphony, Phố Hội Xá, Long Biên Hanoi City, Phúc Lợi, Hà Nội",h:[[10,14.5],[17,22]],m:"Nhà hàng",ll:[21.049137,105.9181671],t:"0819 918 899" },
+    { id:"rv-highlands-coffee-vincom-long-bien",n:"Highlands Coffee Vincom Long Biên",c:"ca-phe",a:"Tầng 1 Vincom Plaza Long Biên, P. Chu Huy Mân, KĐT Vinhomes Riverside",h:[[7,22]],m:"Quán cà phê",ll:[21.050717,105.916618] },
+    { id:"rv-starbucks-vincom-long-bien",n:"Starbucks Vincom Long Biên",c:"ca-phe",a:"Vincom Plaza Long Biên, P. Chu Huy Mân, KĐT Vinhomes Riverside",h:[[7,22]],m:"Quán cà phê",ll:[21.050436,105.916159],t:"024 3201 3327",w:"https://starbucks.vn/" },
+    { id:"rv-since-tea-vincom-long-bien",n:"Since Tea Vincom Long Biên",c:"tra-sua",a:"Vincom Plaza Long Biên, P. Chu Huy Mân, KĐT Vinhomes Riverside",h:[[10,22]],m:"Trà sữa",ll:[21.0506,105.91645] },
+    { id:"rv-bo-tang-quan-vincom-long-bien",n:"Bò Tảng Quán Vincom Long Biên",c:"nha-hang",a:"Tầng 4 Vincom Plaza Long Biên, P. Chu Huy Mân, KĐT Vinhomes Riverside",h:[[10,22]],m:"Khu ăn uống",ll:[21.050632,105.916033],t:"0983 630 998" },
+    { id:"rv-am-thuc-viet-vincom-long-bien",n:"Ẩm Thực Việt Vincom Long Biên",c:"nha-hang",a:"Tầng 4 Vincom Plaza Long Biên, P. Chu Huy Mân, KĐT Vinhomes Riverside",h:[[10,22]],m:"Nhà hàng Việt Nam",ll:[21.050481,105.916057],t:"0788 886 669" },
+    { id:"rv-saint-honore-vincom-long-bien",n:"Saint-Honoré Vincom Plaza Long Biên",c:"trang-mieng",a:"Vincom Plaza Long Biên, P. Chu Huy Mân, KĐT Vinhomes Riverside",h:[[7,22]],m:"Tiệm bánh",ll:[21.050562,105.916438],t:"024 2243 2033",w:"https://sainthonore.com.vn/" },
+    { id:"rv-co-tu-sai-gon",n:"Cô Tư Sài Gòn",c:"nha-hang",a:"P. Hội Xá, cạnh Vincom Long Biên, KĐT Vinhomes Riverside",h:null,m:"Nhà hàng châu Á",ll:[21.049253,105.918048] },
+    { id:"rv-l-antique-cafe",n:"L’antique cafe",c:"ca-phe",a:"P. Hội Xá, cạnh Vincom Long Biên, KĐT Vinhomes Riverside",h:null,m:"Quán cà phê",ll:[21.049043,105.917753] },
+    { id:"rv-banh-mi-xoi-hoi-xa",n:"Bánh Mì - Xôi",c:"banh-mi",a:"P. Hội Xá, Symphony, KĐT Vinhomes Riverside",h:null,m:"Nhà hàng ăn nhanh",ll:[21.049121,105.917881] }
   ],
   'vinhomes-times-city': [
     { id:"tc-haidilao-vincom-times-city",n:"Haidilao Vincom Times City",c:"lau",a:"Sảnh T5, tầng B1 Vincom Mega Mall Times City",h:[[10,24],[0,3]],m:"Lẩu Tứ Xuyên, phục vụ đến khuya",ll:[20.9963402,105.8685215],t:"024 3918 8855" },

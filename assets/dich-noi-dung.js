@@ -4366,5 +4366,9 @@ window.NN_ND = {
 "Nhà hàng Hàn Quốc": ["Korean restaurant", "한식당", "韩国餐厅", "韓国料理店"],
 "Phòng khám chuyên khoa": ["Specialist clinic", "전문 클리닉", "专科诊所", "専門クリニック"],
 "Phòng khám mắt": ["Eye clinic", "안과", "眼科诊所", "眼科クリニック"],
-"Phòng khám tai mũi họng": ["ENT clinic", "이비인후과", "耳鼻喉科诊所", "耳鼻咽喉科"]
+"Phòng khám tai mũi họng": ["ENT clinic", "이비인후과", "耳鼻喉科诊所", "耳鼻咽喉科"],
+"Dịch vụ taxi điện": ["Electric taxi service", "전기 택시 서비스", "电动出租车服务", "電気タクシーサービス"],
+"Siêu thị thực phẩm nhập khẩu": ["Imported food supermarket", "수입식품 마트", "进口食品超市", "輸入食品スーパー"],
+"Văn phòng phẩm": ["Stationery", "문구점", "文具店", "文房具店"],
+"Đặc sản, quà biếu": ["Local specialties and gifts", "특산품·선물", "特产礼品", "名産品・ギフト"]
 };
