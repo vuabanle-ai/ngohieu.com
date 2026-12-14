@@ -16,6 +16,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.msgbox{width:100%;min-height:160px;max-height:70vh;font-size:17px;line-height:1.55;padding:12px 14px;resize:vertical;box-sizing:border-box;font-family:inherit;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -829,7 +830,7 @@ function vTask(t){
  const th=t.thread||[];
  o+=`<h3>Lịch sử & trao đổi (${th.length})</h3>`+(th.length?th.map(m=>`<div class="msg${m.by===ME?' me':''}${m.type&&m.type!=='msg'?' log':''}"><b>${esc(m.name)}</b> <span class="rl">${fmtT(m.at)}</span>${m.type==='report'?` <span class="bdg">Báo cáo ${+m.progress||0}%</span>`:m.type&&LOGT[m.type]?` <span class="bdg">${LOGT[m.type]}</span>`:''}${m.text?`<div style="white-space:pre-wrap">${esc(m.text)}</div>`:''}</div>`).join(''):'<div class="empty">Chưa có trao đổi.</div>');
  if(ME){const ex=new Set([t.assignee,...WATCH(t)]);const opts=D.staff.filter(x=>!ex.has(x.id)).sort((x,y)=>x.name.localeCompare(y.name,'vi'));o+=`<div style="margin-top:8px"><select data-tagsel="${esc(t.id)}" aria-label="Gắn nhân sự theo dõi việc này" style="width:100%"><option value="">@ Gắn thêm người giám sát, theo dõi…</option>${opts.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.title?' · '+esc(x.title):''}</option>`).join('')}</select></div>`}
- o+=`<form class="form" data-reply="${esc(t.id)}" style="margin-top:6px"><div class="two"><input name="m" placeholder="Nhắn về việc này…" aria-label="Tin nhắn về việc" required><button class="btn sm">Gửi</button></div></form>`;
+ o+=`<form class="form" data-reply="${esc(t.id)}" style="margin-top:6px"><textarea name="m" class="msgbox" rows="6" placeholder="Nhắn về việc này… (Enter để xuống dòng)" aria-label="Tin nhắn về việc" required></textarea><button class="btn" style="width:100%;margin-top:8px">Gửi</button></form>`;
  if(boss)o+=`<p style="margin-top:16px"><button class="x" data-deltask="${esc(t.id)}" style="width:auto;padding:0 10px;font-size:13px">Xoá công việc</button></p>`;
  return o;
 }
@@ -1323,6 +1324,7 @@ async function seedOffice(){
 })();
 }
 </script>
-<script src="/assets/mat-khau.js?v=1" defer></script>
+<script src="/assets/mat-khau.js?v=1" defer>document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('msgbox')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,innerHeight*.7)+'px'}});
+</script>
 </body>
 </html>
