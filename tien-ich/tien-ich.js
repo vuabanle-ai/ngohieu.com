@@ -6,7 +6,7 @@
   const DS = (window.TI[KHU] || []).filter(x => !x.dong);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bo = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
-  const st = { c: 'all', q: '', mo: false, v: 'list' };
+  const st = { c: 'all', q: '', mo: false, v: 'list', sx: 'phuhop' };
   let ME = null;
   const T = (k, v) => NN.T(k, v), tenL = k => NN.tenTI(k, L[k]);
 
@@ -15,6 +15,7 @@
   const fmt = h => { h = h % 24 || (h === 24 ? 24 : 0); const g = Math.floor(h), m = Math.round((h - g) * 60); return String(g).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
   const gioTxt = x => x.h ? x.h.map(([a, b]) => (a === 0 && b === 24) ? T('ti_247') : fmt(a) + '–' + fmt(b)).join(', ') + (x.nghi && x.nghi.length ? ' (' + T('nghi') + ' ' + x.nghi.map(d => NN.thu(d)).join(', ') + ')' : '') : '';
   const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const dongMuon = x => x.h ? Math.max(...x.h.map(g => g[1] < g[0] ? g[1] + 24 : g[1])) + 0.01 : 0;
   const kc = x => ME && x.ll ? km(ME, x.ll) : null;
   const kcTxt = d => d < 1 ? Math.round(d * 100) * 10 + ' m' : d.toFixed(1).replace('.', ',') + ' km';
   const linkDir = x => 'https://www.google.com/maps/dir/?api=1&destination=' + (x.ll ? x.ll.join(',') : encodeURIComponent(x.n + ', ' + x.a));
@@ -45,7 +46,17 @@
     const q = bo(NN.dichTu(st.q)).trim(), ws = q.split(/\s+/).filter(Boolean);
     let r = DS.filter(x => (st.c === 'all' || x.c === st.c) && (!st.mo || (x.h && moLuc(x))) &&
       (!ws.length || ws.every(w => bo(x.n + ' ' + x.a + ' ' + (x.m || '') + ' ' + L[x.c].vi + ' ' + NN.tenTIall(x.c)).includes(w))));
-    if (ME) r.sort((a, b) => (kc(a) ?? 99) - (kc(b) ?? 99));
+    // Phù hợp nhất: khớp tên trước, rồi địa điểm có đủ giờ/SĐT/ảnh, giữ thứ tự gốc
+    const diem = x => { let d = 0; if (ws.length) { const n = bo(x.n), loai = bo(L[x.c].vi + ' ' + NN.tenTIall(x.c) + ' ' + (x.m || ''));
+        d += n.includes(q) ? 200 : ws.every(w => n.includes(w)) ? 100 : ws.filter(w => n.includes(w)).length * 10;
+        if (loai.includes(q)) d += 150; }
+      return d + (x.h ? 3 : 0) + (x.t ? 2 : 0) + (x.img && x.img.length ? 2 : 0) + (x.ll ? 1 : 0); };
+    const goc = new Map(DS.map((x, i) => [x.id, i]));
+    if (st.sx === 'gan' && ME) r.sort((a, b) => (kc(a) ?? 99) - (kc(b) ?? 99));
+    else if (st.sx === 'mo') r.sort((a, b) => ((b.h && moLuc(b)) ? 1 : 0) - ((a.h && moLuc(a)) ? 1 : 0) || (b.h ? 1 : 0) - (a.h ? 1 : 0) || goc.get(a.id) - goc.get(b.id));
+    else if (st.sx === 'muon') r.sort((a, b) => dongMuon(b) - dongMuon(a) || goc.get(a.id) - goc.get(b.id));
+    else if (st.sx === 'az') r.sort((a, b) => a.n.localeCompare(b.n, 'vi'));
+    else r.sort((a, b) => diem(b) - diem(a) || goc.get(a.id) - goc.get(b.id));
     return r;
   }
   function veChip() {
@@ -61,7 +72,8 @@
   let MAP = null, LAYER = null;
   function ve() {
     const ds = loc();
-    $('#dem').textContent = ds.length + ' ' + T('diadiem');
+    const SX = [['phuhop', T('sx_phuhop')], ['gan', T('sx_gan')], ['mo', T('sx_mo')], ['muon', T('sx_muon')], ['az', T('sx_az')]];
+    $('#dem').innerHTML = '<label class="sx"><span>↕️ ' + T('sapxep') + '</span><select id="sx">' + SX.map(([k, t]) => '<option value="' + k + '"' + (st.sx === k ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label> <small class="so">' + esc(ds.length + ' ' + T('diadiem')) + '</small>';
     if (st.v === 'map') { $('#kq').innerHTML = '<div id="map" style="height:70vh;border-radius:18px;overflow:hidden"></div>'; veMap(ds); return; }
     $('#kq').innerHTML = ds.length ? '<div class="list">' + ds.map(the).join('') + '</div>' : '<p class="empty">' + T('ti_khong') + '</p>';
   }
@@ -96,10 +108,18 @@
     const m = e.target.closest('#buoi [data-mo]'); if (m) { st.mo = m.dataset.mo === '1'; veChip(); ve(); return; }
     if (e.target.closest('#ganDay')) {
       if (!navigator.geolocation) return toast(T('ti_kohotro'));
-      navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; veChip(); ve(); }, () => toast(T('ti_batvitri')), { enableHighAccuracy: true, timeout: 10000 });
+      navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; st.sx = 'gan'; veChip(); ve(); }, () => toast(T('ti_batvitri')), { enableHighAccuracy: true, timeout: 10000 });
       return;
     }
     const v = e.target.closest('[data-v]'); if (v) { st.v = v.dataset.v; document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b === v)); ve(); }
+  });
+  document.addEventListener('change', e => {
+    if (e.target.id !== 'sx') return; st.sx = e.target.value;
+    if (st.sx === 'gan' && !ME) {
+      if (!navigator.geolocation) { toast(T('ti_kohotro')); st.sx = 'phuhop'; return ve(); }
+      navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; veChip(); ve(); }, () => { toast(T('ti_batvitri')); st.sx = 'phuhop'; ve(); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 120000 });
+    }
+    ve();
   });
   $('#q').addEventListener('input', e => { st.q = e.target.value; ve(); });
   $('#sf').addEventListener('submit', e => e.preventDefault());

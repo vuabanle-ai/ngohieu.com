@@ -72,6 +72,8 @@ window.NN = (function () {
     sx_sao: ['Đánh giá cao nhất ⭐', 'Top rated ⭐', '평점 높은 순 ⭐', '评分最高 ⭐', '評価の高い順 ⭐'],
     sx_moi: ['Mới khai trương 🎉', 'Newly opened 🎉', '신규 오픈 🎉', '新开业 🎉', '新規オープン 🎉'],
     sapxep: ['Sắp xếp theo', 'Sort by', '정렬', '排序', '並べ替え'],
+    sx_mo: ['Đang mở cửa trước', 'Open now first', '영업 중 먼저', '营业中优先', '営業中を先に'],
+    sx_az: ['Tên A → Z', 'Name A → Z', '이름순 A → Z', '名称 A → Z', '名前順 A → Z'],
     hieula: ['Hiểu là', 'Understood', '검색 해석', '理解为', '検索内容'],
     mapnote: ['Mỗi ghim là một quán · số tròn là nhóm quán gần nhau, phóng to để xem · bấm “Chỉ đường” để đi tới đúng quán', 'Each pin is a place · numbered circles group nearby places, zoom in to see them · tap “Directions” to get there', '핀 하나가 가게 하나 · 숫자 원은 가까운 가게 묶음(확대해서 보기) · “길찾기”로 정확히 찾아가세요', '每个图钉是一家店 · 数字圆圈为附近店铺组，放大查看 · 点“导航”前往', 'ピン1つが1店舗 · 数字の丸は近くのお店のまとまり（拡大して表示）· 「道案内」でお店へ'],
     thucdon: ['Thực đơn – món nổi bật', 'Menu highlights', '메뉴 · 대표 요리', '菜单 · 招牌菜', 'メニュー・おすすめ'],
