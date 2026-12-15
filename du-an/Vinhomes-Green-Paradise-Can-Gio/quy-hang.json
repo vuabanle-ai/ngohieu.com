@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:26 15/12/2026",
+"updated": "10:16 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -816,17 +816,7 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-],
-"loai": "Thô có thang",
-"dt": "75.0",
-"dtxd": "249.2",
-"tcbg": "LK",
-"gia": 13314402816,
-"bg": {
-"tttd": 13165000000,
-"tts": 12180000000,
-"vay": 13628000000
-}
+]
 },
 "SX2-23": {
 "src": [
@@ -1679,17 +1669,7 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-],
-"loai": "Thô có thang",
-"dt": "75.0",
-"dtxd": "242.4",
-"tcbg": "LK",
-"gia": 13242398468,
-"bg": {
-"tttd": 13094000000,
-"tts": 12113000000,
-"vay": 13554000000
-}
+]
 },
 "SX3-16": {
 "src": [
@@ -1851,17 +1831,7 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-],
-"loai": "Thô có thang",
-"dt": "75.0",
-"dtxd": "240.7",
-"tcbg": "LK",
-"gia": 14223616270,
-"bg": {
-"tttd": 14070000000,
-"tts": 13017000000,
-"vay": 14564000000
-}
+]
 },
 "SX3-35": {
 "src": [
@@ -3501,17 +3471,7 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-],
-"loai": "Thô có thang",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "LK",
-"gia": 13237000160,
-"bg": {
-"tttd": 13088000000,
-"tts": 12108000000,
-"vay": 13549000000
-}
+]
 },
 "SX5-25": {
 "src": [
