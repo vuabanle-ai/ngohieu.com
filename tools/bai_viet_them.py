@@ -389,4 +389,31 @@ dict(
  faq=[('Vinhomes Symphony ở đâu?','Đường Chu Huy Mân và Hội Xá, phường Phúc Lợi, Long Biên, Hà Nội.'),
       ('Vinhomes Symphony có bao nhiêu căn hộ?','1.500 căn hộ ở 6 tòa S1, S2, S3, S5, S6A, S6B.'),
       ('Căn hộ 2 phòng ngủ Vinhomes Symphony rộng bao nhiêu?','Từ 53 đến 61 m² với loại 1 vệ sinh và từ 66 đến 77,8 m² với loại 2 vệ sinh.')]),
+dict(
+ dir='Vinhomes-Thang-Long', name='Vinhomes Thăng Long', short='Vinhomes Thăng Long',
+ title='Vinhomes Thăng Long Nam An Khánh: vị trí, phân khu, mẫu nhà',
+ desc='Tổng quan Vinhomes Thăng Long, Nam An Khánh, Hà Nội: 24,2 ha, 798 căn biệt thự, liền kề, shophouse, 5 phân khu, diện tích từng mẫu nhà, hàng chuyển nhượng.',
+ img='/du-an/Vinhomes-Thang-Long/anh-thang-long.jpg', area='Nam An Khánh, Hà Nội',
+ kv=[('Tên dự án','Vinhomes Thăng Long (Vinhomes Nam An Khánh)'),('Chủ đầu tư','Vingroup'),('Vị trí','Khu đô thị Nam An Khánh, xã An Khánh, Hà Nội'),('Quy mô','24,2 ha, 798 căn thấp tầng'),('Mật độ xây dựng','27,3%'),('Hồ điều hòa','10 ha'),('Phân khu','Long Cảnh Tây, Long Cảnh Đông, Long Hưng, Long Khánh, Long Phú'),('Bàn giao','Quý I/2017'),('Tình trạng','Giao dịch chuyển nhượng')],
+ body='''
+<h2>Vinhomes Thăng Long ở đâu?</h2>
+<p>Dự án nằm trong khu đô thị Nam An Khánh, xã An Khánh, Hà Nội (trước là huyện Hoài Đức), gần đại lộ Thăng Long và đường Lê Trọng Tấn, cách Vinhomes Smart City khoảng 500 m. Phía bắc dự án là hồ điều hòa 10 ha có đường dạo ven hồ.</p>
+<h2>Các loại nhà và diện tích</h2>
+<ul>
+<li><b>Biệt thự đơn lập (mẫu T5)</b>: 11 căn sát hồ, diện tích đất điển hình 436 m², sàn 325,07 m², 2 tầng.</li>
+<li><b>Biệt thự song lập ven hồ (mẫu T4)</b>: đất điển hình 250 m², sàn 283,81 m², 3 tầng.</li>
+<li><b>Biệt thự song lập (mẫu T3-A, T3-B)</b>: đất 154 m², 4 tầng, 5 phòng ngủ.</li>
+<li><b>Biệt thự song lập (mẫu T2-A, T2-B)</b>: đất 123 m², 4 tầng, 5 phòng ngủ.</li>
+<li><b>Liền kề (mẫu T1-B)</b>: 115 căn, đất 90 m², sàn 256,16 m², 4 tầng.</li>
+<li><b>Shophouse (mẫu T1-A)</b>: 72 căn quanh đường Long Khánh 7, đất 90 m², sàn 256,17 m², 4 tầng.</li>
+</ul>
+<p>Diện tích theo bản vẽ mẫu nhà của chủ đầu tư, từng lô có thể khác. Số chính thức theo hợp đồng và sổ.</p>
+<h2>Năm phân khu</h2>
+<p>Long Cảnh Tây và Long Cảnh Đông ôm mặt hồ. Long Hưng ở phía tây, có phần lớn nhà liền kề. Long Khánh ở giữa, có cổng chính và phố shophouse. Long Phú ở phía đông, toàn biệt thự song lập. Gõ số nhà trên <a href="/du-an/Vinhomes-Thang-Long/">sa bàn Vinhomes Thăng Long</a> để xem vị trí, hướng, mẫu nhà và bản vẽ từng tầng.</p>
+<h2>Mua nhà Vinhomes Thăng Long chuyển nhượng</h2>
+'''+CHUYEN_NHUONG.replace('tùy tầng, hướng','tùy vị trí, hướng')+'''
+<p>Gần dự án có <a href="/du-an/vinhomes-green-villas/">Vinhomes Green Villas Tây Mỗ</a>. Quán ăn và dịch vụ quanh khu xem tại <a href="/am-thuc/vinhomes-thang-long/">Ẩm thực Vinhomes Thăng Long</a>.</p>''',
+ faq=[('Vinhomes Thăng Long ở đâu?','Trong khu đô thị Nam An Khánh, xã An Khánh, Hà Nội, gần đại lộ Thăng Long và đường Lê Trọng Tấn.'),
+      ('Vinhomes Thăng Long có bao nhiêu căn?','Chủ đầu tư công bố 798 căn thấp tầng gồm biệt thự đơn lập, song lập, liền kề và shophouse.'),
+      ('Biệt thự Vinhomes Thăng Long rộng bao nhiêu?','Song lập có diện tích đất điển hình 123, 154 và 250 m². Đơn lập điển hình 436 m².')]),
 ]

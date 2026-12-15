@@ -25,6 +25,8 @@ DU_AN = {
   'Căn hộ Vinhomes Symphony Long Biên chuyển nhượng: sa bàn 3D 6 tòa, 1.500 căn, mặt bằng, diện tích và hướng từng căn. Hotline ' + HOT),
 '/du-an/vinhomes-green-villas/': ('Vinhomes Green Villas Tây Mỗ: 98 biệt thự đơn lập, mặt bằng', 'Vinhomes Green Villas', 'Green Villas Tây Mỗ',
   'Biệt thự Vinhomes Green Villas Tây Mỗ: sa bàn 98 căn đơn lập trên ảnh vệ tinh, diện tích, hướng, mặt bằng 7 mẫu nhà. Hotline ' + HOT),
+'/du-an/Vinhomes-Thang-Long/': ('Vinhomes Thăng Long Nam An Khánh: mặt bằng, giá chuyển nhượng', 'Vinhomes Thăng Long', 'Vinhomes Nam An Khánh',
+  'Biệt thự, liền kề Vinhomes Thăng Long Nam An Khánh: sa bàn từng căn, mặt bằng phân lô, mẫu nhà, diện tích, hướng, giá rao. Hotline ' + HOT),
 '/du-an/vinhomes-skylake/': ('Vinhomes Skylake Phạm Hùng: căn hộ chuyển nhượng, mặt bằng', 'Vinhomes Skylake', 'Vinhomes Skylake Phạm Hùng',
   'Căn hộ Vinhomes Skylake Phạm Hùng chuyển nhượng: sa bàn 3D tòa S1, S2, S3, mặt bằng, diện tích và hướng từng căn. Hotline ' + HOT),
 '/du-an/vinhomes-golden-river/': ('Vinhomes Golden River Ba Son: căn hộ chuyển nhượng, mặt bằng', 'Vinhomes Golden River', 'Vinhomes Ba Son',

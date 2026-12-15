@@ -1,0 +1,56 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh dự án bên hồ điều hòa",
+   "anh": "pc/toan-canh.webp",
+   "tai": "pc/toan-canh.webp"
+  },
+  {
+   "ten": "Biệt thự đơn lập",
+   "anh": "pc/don-lap.webp",
+   "tai": "pc/don-lap.webp"
+  },
+  {
+   "ten": "Biệt thự song lập",
+   "anh": "pc/song-lap.webp",
+   "tai": "pc/song-lap.webp"
+  },
+  {
+   "ten": "Dãy nhà liền kề",
+   "anh": "pc/lien-ke.webp",
+   "tai": "pc/lien-ke.webp"
+  },
+  {
+   "ten": "Phố shophouse Long Khánh",
+   "anh": "pc/shophouse.webp",
+   "tai": "pc/shophouse.webp"
+  },
+  {
+   "ten": "Biệt thự nhìn ra hồ",
+   "anh": "pc/ho-dieu-hoa.webp",
+   "tai": "pc/ho-dieu-hoa.webp"
+  },
+  {
+   "ten": "Vườn hoa nội khu",
+   "anh": "pc/noi-khu.webp",
+   "tai": "pc/noi-khu.webp"
+  },
+  {
+   "ten": "Bể bơi ngoài trời",
+   "anh": "pc/be-boi.webp",
+   "tai": "pc/be-boi.webp"
+  },
+  {
+   "ten": "Sân chơi trẻ em",
+   "anh": "pc/san-choi.webp",
+   "tai": "pc/san-choi.webp"
+  },
+  {
+   "ten": "Sân vườn biệt thự ven hồ",
+   "anh": "pc/san-vuon.webp",
+   "tai": "pc/san-vuon.webp"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán hết, hiện là giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}
