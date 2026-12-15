@@ -1,0 +1,20 @@
+name: hlx-ptg
+on:
+  push:
+    branches: [hlx-ptg]
+permissions:
+  contents: write
+concurrency: hlx-ptg
+jobs:
+  tai:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl pillow pymupdf
+      - run: python $(cat tools/chay.txt)
+      - if: always()
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add -A ra; git commit -qm "Kết quả [skip ci]" || true; git push origin HEAD:hlx-ptg
