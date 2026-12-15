@@ -67,5 +67,6 @@ export const BIEN_DONG = {
  'elegant-park':{src:['/du-an/Elegant-Park-Thach-Ban/bien-dong.json']},
  'windsor':{src:['/du-an/The-Windsor-Collection/bien-dong.json']},
  'the-gallery':{src:['/du-an/Vinhomes-The-Gallery-Giang-Vo/bien-dong.json']},
+ 'masteri-sky-quarter':{src:['/du-an/Masteri-Sky-Quarter/bien-dong.json']},
  'wonder-city':{src:['/du-an/Vinhomes-Wonder-City-Dan-Phuong/bien-dong.json']},
 };
