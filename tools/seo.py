@@ -27,6 +27,7 @@ T={
 '/du-an/Alumi/':('Alumi Alluvia City – Sa bàn 3D, bảng hàng căn hộ, mặt bằng tầng','Alumi Alluvia City','Căn hộ Alumi Văn Giang'),
 '/du-an/Vinhomes-Hai-Van-Bay/':('Vinhomes Hải Vân Bay Đà Nẵng – Bảng giá, quỹ căn, sa bàn mặt bằng','Vinhomes Hải Vân Bay','Hải Vân Bay'),
 '/du-an/Vinhomes-Global-Gate-Ha-Long/':('Vinhomes Global Gate Hạ Long (Hạ Long Xanh) – Bảng giá, quỹ căn','Hạ Long Xanh','Vinhomes Hạ Long'),
+'/du-an/Vinhomes-Royal-Island-Vu-Yen/':('Vinhomes Royal Island Vũ Yên Hải Phòng – Sa bàn vệ tinh, giá 12 phân khu, mặt bằng','Vinhomes Royal Island','Vinhomes Vũ Yên'),
 '/du-an/The-Fullton-Regal/':('The Fullton Regal Ocean Park 3 – Bảng giá, quỹ căn, mặt bằng','The Fullton Regal','CapitaLand Ocean Park 3'),
 '/du-an/Elegant-Park-Thach-Ban/':('Elegant Park Thạch Bàn (MIK) – Bảng giá, quỹ căn nhà phố, shophouse','Elegant Park Thạch Bàn','MIK Long Biên'),
 '/du-an/The-Windsor-Collection/':('The Windsor Collection Ciputra – Bảng giá, quỹ căn biệt thự','The Windsor Collection','Ciputra Hà Nội'),
@@ -35,6 +36,10 @@ T={
 '/du-an/Maison-Privee/':('Maison Privée Tây Hồ Tây – Bảng giá, quỹ căn, bảng tầng','Maison Privée','Maison Privee'),
 '/du-an/Masteri-Sky-Quarter/':('Masteri Sky Quarter Wonder City – Bảng giá, quỹ căn thấp tầng, Sky Tower','Masteri Sky Quarter','Masteri Wonder City Đan Phượng'),
 '/du-an/Imperia-The-Cityon/':('The CityOn Imperia Ocean Park 3 – Bảng giá, quỹ căn, bảng tầng','The CityOn','Imperia CityOn'),
+}
+# Mô tả riêng cho trang chưa có mã từng căn / quỹ căn (ghi đè câu mô tả chung)
+MOTA={
+'/du-an/Vinhomes-Royal-Island-Vu-Yen/':'Vinhomes Royal Island (đảo Vũ Yên, Hải Phòng) – sa bàn 12 phân khu trên ảnh vệ tinh, từng dãy nhà theo loại hình, số căn, diện tích đất, giá tham khảo và tiến độ bàn giao. Hotline 0914.669.669.',
 }
 OLD={'/du-an/Ocean-City/','/du-an/Ocean-Park-2/','/du-an/Ocean-Park-3/','/du-an/Imperia-The-Parkland/'}
 
@@ -71,6 +76,7 @@ for url,(title,k1,k2) in T.items():
     note=re.sub(r'\s*·\s*',', ',p.get('note','')).strip(', ')
     desc=f"{k1} ({area}) – sa bàn tương tác, mã từng căn, bảng giá và quỹ căn đại lý cập nhật liên tục. {note[:110].rsplit(' ',1)[0] if len(note)>110 else note}. Hotline {HOT}."
     desc=re.sub(r'\s+',' ',desc)
+    desc=MOTA.get(url,desc)
     img=p.get('img') or '/assets/hero.jpg'
     place={"@context":"https://schema.org","@type":"Place","name":name,"alternateName":[k1,k2],"description":desc,"image":B+img,"url":B+url,
            "address":{"@type":"PostalAddress","addressLocality":area,"addressCountry":"VN"}}

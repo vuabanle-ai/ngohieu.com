@@ -1,0 +1,10 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh đảo Vũ Yên", "anh": "pc/toan-canh.jpg", "tai": "pc/toan-canh.jpg"},
+  {"ten": "Cầu Hoàng Gia", "anh": "pc/cau-hoang-gia.jpg", "tai": "pc/cau-hoang-gia.jpg"},
+  {"ten": "Bãi biển nước mặn sau nhà", "anh": "pc/bien-noi-khu.jpg", "tai": "pc/bien-noi-khu.jpg"},
+  {"ten": "Vincom Mega Mall", "anh": "pc/vincom.jpg", "tai": "pc/vincom.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chính sách khác nhau theo từng phân khu và từng đợt mở bán."
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinhomes Royal Island Vũ Yên Hải Phòng – Sa bàn vệ tinh, giá 12 phân khu, mặt bằng</title>
+<meta name="description" content="Vinhomes Royal Island (đảo Vũ Yên, Hải Phòng) – sa bàn 12 phân khu trên ảnh vệ tinh, từng dãy nhà theo loại hình, số căn, diện tích đất, giá tham khảo và tiến độ bàn giao. Hotline 0914.669.669.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="sa-ban.css?v=1">
+<!-- SEO -->
+<link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-Royal-Island-Vu-Yen/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://ngohieu.com/du-an/Vinhomes-Royal-Island-Vu-Yen/"><meta property="og:title" content="Vinhomes Royal Island Vũ Yên Hải Phòng – Sa bàn vệ tinh, giá 12 phân khu, mặt bằng"><meta property="og:description" content="Vinhomes Royal Island (đảo Vũ Yên, Hải Phòng) – sa bàn 12 phân khu trên ảnh vệ tinh, từng dãy nhà theo loại hình, số căn, diện tích đất, giá tham khảo và tiến độ bàn giao. Hotline 0914.669.669.">
+<meta property="og:image" content="https://ngohieu.com/du-an/Vinhomes-Royal-Island-Vu-Yen/anh-royal-island.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Vinhomes Royal Island – Vũ Yên", "alternateName": ["Vinhomes Royal Island", "Vinhomes Vũ Yên"], "description": "Vinhomes Royal Island (đảo Vũ Yên, Hải Phòng) – sa bàn 12 phân khu trên ảnh vệ tinh, từng dãy nhà theo loại hình, số căn, diện tích đất, giá tham khảo và tiến độ bàn giao. Hotline 0914.669.669.", "image": "https://ngohieu.com/du-an/Vinhomes-Royal-Island-Vu-Yen/anh-royal-island.jpg", "url": "https://ngohieu.com/du-an/Vinhomes-Royal-Island-Vu-Yen/", "address": {"@type": "PostalAddress", "addressLocality": "Đảo Vũ Yên, Hải Phòng", "addressCountry": "VN"}, "containedInPlace": {"@type": "Place", "name": "Đảo Vũ Yên, Hải Phòng"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Royal Island – Vũ Yên", "item": "https://ngohieu.com/du-an/Vinhomes-Royal-Island-Vu-Yen/"}]}</script>
+<!-- /SEO -->
+</head>
+<body>
+<header class="top"><h1 class="brand">VINHOMES<br>ROYAL ISLAND</h1>
+<nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#phan-khu">Giá 12 phân khu</a><a href="#tien-ich">Tiện ích</a><a href="#mat-bang">Mặt bằng</a><a href="#vi-tri">Vị trí</a></nav>
+<select id="sel" aria-label="Chọn phân khu"><option value="">Chọn phân khu</option></select></header>
+<main>
+<section class="sb" id="sa-ban" aria-label="Sa bàn trên ảnh vệ tinh">
+<div id="khung"><div id="map"></div>
+<div id="ct"><label id="mo" hidden>Độ đậm<input type="range" min="20" max="100" value="100" aria-label="Độ đậm của mặt bằng"></label>
+<div class="nh"><button type="button" id="bv" class="on">Vệ tinh</button><button type="button" id="bm">Mặt bằng</button></div>
+<div class="nh"><button type="button" id="bd" class="on" aria-pressed="true">Dãy nhà</button><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button></div>
+<div class="nh"><button type="button" id="br">Toàn cảnh</button><button type="button" id="bf">Phóng to</button></div></div></div>
+<div id="panel">
+<div id="card" aria-live="polite"></div>
+<div><h3>Lọc theo loại hình</h3><div class="chips" id="loai" role="group" aria-label="Loại hình"></div><h3>Khoảng giá</h3><div class="chips" id="gia" role="group" aria-label="Khoảng giá"></div><p id="kq" class="mut" aria-live="polite" style="margin:0"></p></div>
+<div><h3>12 phân khu</h3><div class="ds" id="ds"></div></div>
+</div></section>
+
+<section class="sec" id="tong-quan"><h2>Thành phố trên đảo Vũ Yên, cách trung tâm Hải Phòng một cây cầu</h2>
+<div class="so"><div><b>877 ha</b><span>trọn đảo Vũ Yên</span></div><div><b>8.324 căn</b><span>nhà ở thấp tầng</span></div><div><b>22,53%</b><span>mật độ xây dựng</span></div><div><b>160 ha</b><span>sân golf 36 hố giữa đảo</span></div></div>
+<div class="hai"><table><tbody>
+<tr><th scope="row">Chủ đầu tư</th><td>Vinhomes, Tập đoàn Vingroup</td></tr>
+<tr><th scope="row">Vị trí</th><td>Đảo Vũ Yên, TP. Hải Phòng (địa giới cũ thuộc Thủy Nguyên và quận Hải An)</td></tr>
+<tr><th scope="row">Loại hình</th><td>Biệt thự đơn lập, song lập, tứ lập, dinh thự, liền kề, shophouse</td></tr>
+<tr><th scope="row">Khởi công</th><td>Năm 2020</td></tr>
+<tr><th scope="row">Bàn giao</th><td>Theo từng phân khu, xem bảng bên dưới</td></tr>
+<tr><th scope="row">Sở hữu</th><td>Sổ đỏ lâu dài</td></tr>
+<tr><th scope="row">Cây xanh, mặt nước</th><td>359 ha, 31 công viên nội khu</td></tr>
+</tbody></table>
+<div><h3>Khoảng diện tích và giá theo loại hình</h3><div class="scroll"><table><thead><tr><th>Loại hình</th><th class="n">Diện tích đất (m²)</th><th class="n">Giá (tỷ đồng)</th></tr></thead><tbody>
+<tr><td>Biệt thự đơn lập</td><td class="n">180 – 750</td><td class="n">22 – 70</td></tr><tr><td>Biệt thự song lập</td><td class="n">140 – 395,4</td><td class="n">15 – 35</td></tr><tr><td>Biệt thự tứ lập</td><td class="n">105 – 204,5</td><td class="n">15 – 30</td></tr><tr><td>Liền kề</td><td class="n">90 – 186,6</td><td class="n">9 – 23</td></tr><tr><td>Shophouse</td><td class="n">67,5 – 241,7</td><td class="n">9 – 30</td></tr></tbody></table></div>
+<p class="mut" style="margin-top:12px">Giá tham khảo tháng 12/2026, đổi theo từng căn và chính sách từng đợt.</p></div></div></section>
+
+<section class="sec x" id="phan-khu"><h2>Giá tham khảo và tiến độ 12 phân khu</h2><p class="mut">Giá tính theo tỷ đồng mỗi căn. Bấm tên phân khu để xem vị trí và diện tích đất trên sa bàn. Ô trống là phân khu không có loại hình đó.</p><div class="scroll" id="bk" tabindex="0" role="region" aria-label="Bảng 12 phân khu" style="background:#fff"></div></section>
+
+<section class="sec" id="tien-ich"><h2>Golf, VinWonders, cưỡi ngựa, phố đi bộ ngay trên đảo</h2>
+<div class="tg">
+<figure><img src="pc/vinpearl-golf.jpg" alt="Sân golf Vinpearl Golf Hải Phòng" width="800" height="449" loading="lazy"><b>Vinpearl Golf</b><span>36 hố trên 160 ha, IMG Worldwide thiết kế</span></figure>
+<figure><img src="pc/vinwonders.jpg" alt="Phối cảnh VinWonders Royal Park" width="800" height="449" loading="lazy"><b>VinWonders Royal Park</b><span>Công viên giải trí ở phía đông đảo</span></figure>
+<figure><img src="pc/hoc-vien-cuoi-ngua.jpg" alt="Phối cảnh học viện cưỡi ngựa" width="800" height="449" loading="lazy"><b>Học viện cưỡi ngựa</b><span>Quy mô 300 chuồng ngựa</span></figure>
+<figure><img src="pc/river-walk.jpg" alt="Phối cảnh phố đi bộ River Walk" width="800" height="449" loading="lazy"><b>Phố đi bộ River Walk</b><span>3 km dọc sông Cấm</span></figure>
+<figure><img src="pc/quang-truong-chau-au.jpg" alt="Phối cảnh quảng trường Châu Âu" width="800" height="449" loading="lazy"><b>Quảng trường Châu Âu</b><span>30.600 m², tháp Mặt Trời cao 45 m</span></figure>
+<figure><img src="pc/k-park.jpg" alt="Phối cảnh công viên K-Park" width="800" height="449" loading="lazy"><b>Công viên K-Park</b><span>16.900 m², phong cách Hàn Quốc</span></figure>
+</div>
+<p style="margin:26px 0 0;max-width:80ch">Trên đảo còn có bến du thuyền khoảng 10 ha, Vincom Mega Mall, trường Vinschool, phòng khám Vinmec, 10 bể bơi và khu đất trung tâm tiệc cưới Royal Palace. Vị trí từng tiện ích có trên sa bàn.</p></section>
+
+<section class="sec x" id="mat-bang"><h2>Mặt bằng tổng thể</h2>
+<button type="button" class="anh" data-anh="mat-bang-tong-the.webp" data-t="Mặt bằng tổng thể Vinhomes Royal Island"><img src="mat-bang-tong-the.webp" width="1465" height="1080" loading="lazy" alt="Mặt bằng tổng thể Vinhomes Royal Island với ranh 11 phân khu và các dãy nhà theo loại hình"></button>
+<p class="cg"><span><i style="background:#f0a0b4"></i>Đơn lập</span><span><i style="background:#b3a9dc"></i>Song lập</span><span><i style="background:#3fb0ac"></i>Tứ lập</span><span><i style="background:#f7e36b"></i>Liền kề, shophouse</span><span><i style="background:#1d5fae"></i>Trường học</span><span><i style="background:#ea1f4f"></i>Thương mại dịch vụ</span></p>
+<p class="mut" style="max-width:85ch">Mặt bằng phát hành năm 2024, khi đó phần đất The Tropic ngày nay còn gộp trong Hoàng Thành và Isla Bella mang tên Đảo Thiên Đường. Sa bàn đầu trang dùng ranh mới.</p>
+<a class="nut" href="mat-bang-tong-the.webp" download="Mat-bang-Vinhomes-Royal-Island.webp">Tải mặt bằng</a></section>
+
+<section class="sec" id="vi-tri"><div class="hai l"><button type="button" class="anh" data-anh="vi-tri.webp" data-t="Bản đồ vị trí"><img src="vi-tri.webp" width="800" height="600" loading="lazy" alt="Bản đồ vị trí Vinhomes Royal Island so với trung tâm Hải Phòng, sân bay Cát Bi và cầu Bạch Đằng"></button>
+<div><h2>Hai cây cầu nối đảo với đất liền</h2><table><tbody><tr><th scope="row">Cầu Hoàng Gia</th><td>Tới trung tâm Hải Phòng, khoảng 10 phút lái xe</td></tr><tr><th scope="row">Cầu Vũ Yên</th><td>Tới trung tâm hành chính mới Thủy Nguyên, khoảng 5 phút lái xe</td></tr><tr><th scope="row">Hà Nội, Quảng Ninh</th><td>Khoảng 1 – 2 giờ lái xe theo cao tốc</td></tr><tr><th scope="row">Sân bay</th><td>Cát Bi, Nội Bài, Vân Đồn</td></tr></tbody></table>
+<p style="margin-top:14px">Đảo nằm giữa ba con sông: Cấm, Ruột Lợn và Bạch Đằng.</p><a class="nut r" href="https://www.google.com/maps/dir/?api=1&destination=20.8667,106.7191" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a></div></div></section>
+<section id="taiLieu"></section>
+<section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Số căn, diện tích, giá và mốc bàn giao là thông tin tham khảo, cập nhật 16/12/2026. Ranh phân khu và dãy nhà được căn theo mặt bằng tổng thể của chủ đầu tư trên ảnh vệ tinh, có thể lệch vài mét; hiện trạng đọc từ ảnh vệ tinh nên có thể chậm hơn thực tế. Số liệu chính thức theo hợp đồng của từng căn.</p></section>
+</main>
+<div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh"><div><b></b><button type="button" data-z="0.8" aria-label="Thu nhỏ">−</button><button type="button" data-z="1.25" aria-label="Phóng to">+</button><button type="button" data-d>Đóng</button></div><div class="cu"><img alt=""></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="module" src="sa-ban.js?v=1"></script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
+</body>
+</html>
