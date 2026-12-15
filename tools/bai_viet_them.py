@@ -448,7 +448,6 @@ dict(
       ('Vinhomes Thăng Long có bao nhiêu căn?','Chủ đầu tư công bố 798 căn thấp tầng gồm biệt thự đơn lập, song lập, liền kề và shophouse.'),
       ('Biệt thự Vinhomes Thăng Long rộng bao nhiêu?','Song lập có diện tích đất điển hình 123, 154 và 250 m². Đơn lập điển hình 436 m².')]),
 dict(
-<<<<<<< Updated upstream
  dir='Vinhomes-Imperia-Hai-Phong', name='Vinhomes Imperia Hải Phòng', short='Vinhomes Imperia',
  title='Vinhomes Imperia Hải Phòng: vị trí, phân khu, diện tích',
  desc='Tổng quan Vinhomes Imperia Hải Phòng: 78,5 ha bên sông Cấm, 1.511 căn biệt thự, liền kề, Boutique House, 5 phân khu, diện tích, tiện ích, chuyển nhượng.',
@@ -481,7 +480,7 @@ dict(
  faq=[('Vinhomes Imperia Hải Phòng ở đâu?','Số 1 Bạch Đằng, phường Hồng Bàng, Hải Phòng, bên sông Cấm.'),
       ('Vinhomes Imperia Hải Phòng có bao nhiêu căn?','Chủ đầu tư công bố 1.511 căn thấp tầng gồm liền kề, song lập, đơn lập và Boutique House.'),
       ('Liền kề Vinhomes Imperia rộng bao nhiêu?','Diện tích đất phổ biến từ 96 đến 120 m², cao 3 đến 4 tầng.')]),
-=======
+dict(
  dir='Vinhomes-Global-Centre', name='Vinhomes Global Centre', short='Vinhomes Global Centre', alt='Sơ đồ vị trí 4 phân khu Vinhomes Global Centre',
  title='Vinhomes Global Centre ở đâu? Quy mô, 4 phân khu, tiến độ 2026',
  desc='Tổng quan Vinhomes Global Centre, tên cũ Vinhomes Olympic: 9.139 ha tại 13 xã, phường phía Nam Hà Nội, 4 phân khu, pháp lý, tiến độ và lịch mở bán.',
@@ -510,5 +509,4 @@ dict(
       ('Vinhomes Global Centre có phải Vinhomes Olympic không?','Đúng. Dự án từng có tên Khu đô thị thể thao Olympic, sau đó là Khu đô thị thể thao quốc tế Hà Nội, và mang tên Vinhomes Global Centre từ tháng 11/2026.'),
       ('Khi nào Vinhomes Global Centre mở bán?','Tính đến giữa tháng 12/2026, chủ đầu tư chưa công bố lịch mở bán và giá bán.'),
       ('Sân vận động VinFast – Trống Đồng khi nào xong?','Mục tiêu được công bố là khai trương ngày 31/7/2027. Sân có sức chứa thiết kế 135.000 chỗ.')]),
->>>>>>> Stashed changes
 ]

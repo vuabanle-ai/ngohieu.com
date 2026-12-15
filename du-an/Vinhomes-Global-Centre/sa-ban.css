@@ -60,3 +60,4 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 .moc{list-style:none;padding:0!important;margin:0}.moc li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:7px 0;margin:0;border-bottom:1px solid var(--line)}.moc b{color:var(--red)}
 details{border-bottom:1px solid var(--line);padding:8px 0}summary{font-weight:700;cursor:pointer;min-height:28px}details p{margin:6px 0 2px}
 @media(max-width:900px){.pk.b4{grid-template-columns:minmax(0,1fr)}}
+#map.vua .ti.g{display:none}

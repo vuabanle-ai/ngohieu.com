@@ -22,10 +22,10 @@ const O = {}, LK = L.featureGroup().addTo(map), GT = L.layerGroup().addTo(map), 
 for (const k in KHU) { O[k] = L.polygon(D.khu[k], kieu(k)).addTo(LK); nhan(`<b>${k}</b>${KHU[k].s}`, KHU[k].t, 'ten').addTo(LK) }
 for (const r of D.duong) { L.polyline(r.p, { color: '#1d2023', weight: NET[r.k][1] + 2.5, opacity: .5, interactive: false }).addTo(GT); L.polyline(r.p, { color: NET[r.k][0], weight: NET[r.k][1], dashArray: NET[r.k][2] }).bindTooltip(esc(r.t), { sticky: true }).addTo(GT) }
 L.polygon(D.san, { color: '#fff', weight: 2, fillColor: '#e31b23', fillOpacity: .9, interactive: false }).addTo(map);
-for (const d of D.diem) { const g = d.k === 'ga'; L.circleMarker(d.p, { radius: g ? 5 : 7, color: '#fff', weight: 2, fillColor: g ? '#8d35c9' : d.k === 'sv' ? '#e31b23' : '#e08a00', fillOpacity: 1, interactive: false }).addTo(g ? GT : map); nhan(esc(d.t), d.p, 'ti' + (g ? ' g' : ''), { direction: d.k === 'sv' ? 'bottom' : /Yên Phú|Tam Hưng|Mễ Sở/.test(d.t) ? 'left' : 'right', offset: d.k === 'sv' ? [0, 8] : [/Yên Phú|Tam Hưng|Mễ Sở/.test(d.t) ? -8 : 8, 0] }).addTo(g ? GT : map) }
+for (const d of D.diem) { const g = d.k === 'ga'; L.circleMarker(d.p, { radius: g ? 5 : 7, color: '#fff', weight: 2, fillColor: g ? '#8d35c9' : d.k === 'sv' ? '#e31b23' : '#e08a00', fillOpacity: 1, interactive: false }).addTo(g ? GT : map); nhan(esc(d.t), d.p, 'ti' + (g && d.t !== 'Ga Ngọc Hồi' ? ' g' : ''), { direction: d.k === 'sv' ? 'bottom' : /Yên Phú|Tam Hưng|Mễ Sở/.test(d.t) ? 'left' : 'right', offset: d.k === 'sv' ? [0, 8] : [/Yên Phú|Tam Hưng|Mễ Sở/.test(d.t) ? -8 : 8, 0] }).addTo(g ? GT : map) }
 for (const [t, p] of D.xa) nhan(esc(t), p, 'ti xa').addTo(XA);
 const toan = () => map.fitBounds(L.featureGroup(Object.values(O)).getBounds(), { paddingTopLeft: [16, 16], paddingBottomRight: [16, innerWidth > 900 ? 70 : 60] });
-const kt = () => $('#map').classList.toggle('kt', map.getZoom() < 11.6);
+const kt = () => { $('#map').classList.toggle('kt', map.getZoom() < 11.6); $('#map').classList.toggle('vua', map.getZoom() < 12.7) };
 map.on('zoomend', kt); toan(); kt(); new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
 const bat = (id, l) => $(id).onclick = e => { const on = !map.hasLayer(l); on ? l.addTo(map) : l.remove(); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on) };
 bat('#bt', GT); bat('#bx', XA); $('#br').onclick = () => { chon = null; ve(); toan() };

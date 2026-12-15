@@ -1,10 +1,6 @@
 {
 "/": [
-<<<<<<< Updated upstream
-"c6e138879cbb",
-=======
-"5ed18d7eebed",
->>>>>>> Stashed changes
+"b6f2620f722a",
 "2026-12-16"
 ],
 "/am-thuc/": [
@@ -88,11 +84,7 @@
 "2026-12-16"
 ],
 "/du-an/": [
-<<<<<<< Updated upstream
-"6f7ac5d14714",
-=======
-"a16e5c149aa5",
->>>>>>> Stashed changes
+"ed870b943e35",
 "2026-12-16"
 ],
 "/du-an/Alluvia-City/": [
@@ -100,11 +92,7 @@
 "2026-12-16"
 ],
 "/du-an/Alluvia-City/tong-quan/": [
-<<<<<<< Updated upstream
-"99fff5b31af1",
-=======
-"494dfe7a3f01",
->>>>>>> Stashed changes
+"4714682653ce",
 "2026-12-16"
 ],
 "/du-an/Alumi/": [
@@ -112,11 +100,7 @@
 "2026-12-16"
 ],
 "/du-an/Alumi/tong-quan/": [
-<<<<<<< Updated upstream
-"8d9224f6c740",
-=======
-"410334097315",
->>>>>>> Stashed changes
+"ccad79f1dfcd",
 "2026-12-16"
 ],
 "/du-an/Elegant-Park-Thach-Ban/": [
@@ -124,11 +108,7 @@
 "2026-12-16"
 ],
 "/du-an/Elegant-Park-Thach-Ban/tong-quan/": [
-<<<<<<< Updated upstream
-"5ac15fde1eb5",
-=======
-"7d49d71b5dec",
->>>>>>> Stashed changes
+"87e74f67f92f",
 "2026-12-16"
 ],
 "/du-an/Gamuda-Central-Park/": [
@@ -164,11 +144,7 @@
 "2026-12-16"
 ],
 "/du-an/The-Fullton-Regal/tong-quan/": [
-<<<<<<< Updated upstream
-"4b0d23a7e8e4",
-=======
-"6de8c570adea",
->>>>>>> Stashed changes
+"8170dda87684",
 "2026-12-16"
 ],
 "/du-an/The-Parkland/": [
@@ -180,11 +156,7 @@
 "2026-12-16"
 ],
 "/du-an/The-Windsor-Collection/tong-quan/": [
-<<<<<<< Updated upstream
-"8a7a63812857",
-=======
-"dd35cb8d5548",
->>>>>>> Stashed changes
+"696393fc4e67",
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Dragon-Bay/": [
@@ -192,11 +164,11 @@
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Global-Centre/": [
-"9adcd3f65eef",
+"32abe9fbe991",
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Global-Centre/tong-quan/": [
-"39ae23652ffe",
+"21ca4fc05a73",
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Global-Gate-Co-Loa/": [
@@ -212,7 +184,6 @@
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Global-Gate-Ha-Long/tong-quan/": [
-<<<<<<< Updated upstream
 "2c5d358a15c5",
 "2026-12-16"
 ],
@@ -222,9 +193,6 @@
 ],
 "/du-an/Vinhomes-Green-City-Hau-Nghia/tong-quan/": [
 "bb15d019daea",
-=======
-"6929113922a1",
->>>>>>> Stashed changes
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Green-Paradise-Can-Gio/": [
@@ -248,7 +216,7 @@
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Imperia-Hai-Phong/tong-quan/": [
-"596cf51f278e",
+"7702706a7cd5",
 "2026-12-16"
 ],
 "/du-an/Vinhomes-King-Park/": [
@@ -272,11 +240,7 @@
 "2026-12-16"
 ],
 "/du-an/Vinhomes-Thang-Long/tong-quan/": [
-<<<<<<< Updated upstream
-"06d469d94d91",
-=======
-"1f561b290516",
->>>>>>> Stashed changes
+"12bc3e32724c",
 "2026-12-16"
 ],
 "/du-an/Vinhomes-The-Gallery-Giang-Vo/": [
@@ -284,11 +248,7 @@
 "2026-12-16"
 ],
 "/du-an/Vinhomes-The-Gallery-Giang-Vo/tong-quan/": [
-<<<<<<< Updated upstream
-"1f6cca489003",
-=======
-"2f1091c3aa0d",
->>>>>>> Stashed changes
+"73a0ba55b4f2",
 "2026-12-16"
 ],
 "/du-an/Vinhomes-West-Point/": [
@@ -364,11 +324,7 @@
 "2026-12-16"
 ],
 "/du-an/vinhomes-symphony/tong-quan/": [
-<<<<<<< Updated upstream
-"476a7dc7cfc7",
-=======
-"1c1c17ff79f6",
->>>>>>> Stashed changes
+"1604a76f6e77",
 "2026-12-16"
 ],
 "/gui-ban-cho-thue/": [
