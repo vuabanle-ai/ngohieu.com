@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:16 15/12/2026",
+"updated": "14:11 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -36,8 +36,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "106.8",
@@ -47,11 +46,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 18711792561,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 18711792561,
 "tcbg": "Thô"
 },
@@ -86,8 +80,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -97,11 +90,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 15543464873,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 15543464873,
 "tcbg": "Thô"
 },
@@ -154,8 +142,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "114.9",
@@ -165,11 +152,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 18942107006,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 18942107006,
 "tcbg": "Thô"
 },
@@ -298,8 +280,7 @@
 "Newgen",
 "QLG",
 "THP",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "114.1",
@@ -309,11 +290,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 19065828610,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 19065828610,
 "tcbg": "Thô"
 },
@@ -665,8 +641,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -677,11 +652,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 13606012279,
 "tcbg": "Thô có thang"
 },
@@ -1459,8 +1429,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -1471,11 +1440,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 13988685987,
 "tcbg": "Thô có thang"
 },
@@ -1843,8 +1807,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -1855,11 +1818,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 14503766599,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 14503766599,
 "tcbg": "Thô có thang"
 },
@@ -2791,8 +2749,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -2803,11 +2760,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 13802114126,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 13802114126,
 "tcbg": "Thô có thang"
 },
@@ -3521,8 +3473,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "112.5",
@@ -3533,11 +3484,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 16510186660,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 16510186660,
 "tcbg": "Thô có thang"
 },
@@ -3600,8 +3546,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -3612,11 +3557,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 14020640385,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 14020640385,
 "tcbg": "Thô có thang"
 },
@@ -3670,8 +3610,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -3682,11 +3621,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 14326445442,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 14326445442,
 "tcbg": "Thô có thang"
 },
@@ -5786,8 +5720,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5797,11 +5730,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -5828,8 +5756,7 @@
 "Newgen",
 "QLG",
 "THP",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5839,11 +5766,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -5874,8 +5796,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -5885,11 +5806,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -7464,8 +7380,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SL",
 "dt": "171.0",
@@ -7475,11 +7390,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 22767810941,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 22767810941,
 "tcbg": "Thô"
 },
@@ -7616,8 +7526,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "100.1",
@@ -7627,11 +7536,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 15736709742,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 15736709742,
 "tcbg": "Giãn xây"
 },
@@ -7657,8 +7561,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "100.1",
@@ -7668,11 +7571,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 15825275835,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 15825275835,
 "tcbg": "Giãn xây"
 },
@@ -8466,8 +8364,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "ĐL",
 "dt": "295.6",
@@ -8477,11 +8374,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 40891560629,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 40891560629,
 "tcbg": "Giãn xây"
 },
@@ -8559,8 +8451,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SL",
 "dt": "234.0",
@@ -8570,11 +8461,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 29972242827,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 29972242827,
 "tcbg": "Giãn xây"
 },
@@ -8623,8 +8509,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SL",
 "dt": "250.6",
@@ -8634,11 +8519,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 28686397703,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 28686397703,
 "tcbg": "Giãn xây"
 },
@@ -8817,8 +8697,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "ĐL",
 "dt": "395.7",
@@ -8828,11 +8707,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 55431211718,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 55431211718,
 "tcbg": "Giãn xây"
 },
@@ -9188,8 +9062,7 @@
 "Mayhomes",
 "Newgen",
 "QLG",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "ĐL",
 "dt": "346.2",
@@ -9199,11 +9072,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 39765791002,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
 "gia": 39765791002,
 "tcbg": "Giãn xây"
 },
@@ -9366,8 +9234,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.1",
@@ -9378,11 +9245,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 19805505497,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Đất Việt",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
 },
@@ -10127,8 +9989,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -10139,11 +10000,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 17462284034,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 17462284034,
 "tcbg": "Thô có thang"
 },
@@ -10849,8 +10705,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.1",
@@ -10861,11 +10716,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 19805505497,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Đất Việt",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
 },
@@ -10901,8 +10751,7 @@
 "QLG",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "100.0",
@@ -10913,11 +10762,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 19790210299,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Đất Việt",
 "gia": 19790210299,
 "tcbg": "Thô không thang"
 },
