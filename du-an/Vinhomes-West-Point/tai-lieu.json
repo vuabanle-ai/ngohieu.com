@@ -1,0 +1,12 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh dự án", "anh": "pc/pc-1.jpg", "tai": "pc/pc-1.jpg"},
+  {"ten": "Bể bơi và vườn trên mái đế", "anh": "pc/pc-2.jpg", "tai": "pc/pc-2.jpg"},
+  {"ten": "Tầm nhìn phía khách sạn Marriott", "anh": "pc/pc-3.jpg", "tai": "pc/pc-3.jpg"},
+  {"ten": "Tầm nhìn phía trung tâm thành phố", "anh": "pc/pc-4.jpg", "tai": "pc/pc-4.jpg"},
+  {"ten": "Phòng khách", "anh": "pc/pc-5.jpg", "tai": "pc/pc-5.jpg"},
+  {"ten": "Sơ đồ vị trí", "anh": "pc/vi-tri.jpg", "tai": "pc/vi-tri.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán hết, giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}
