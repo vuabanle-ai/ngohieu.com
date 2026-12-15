@@ -586,4 +586,39 @@ dict(
  faq=[('Vinhomes Grand Park ở đâu?','Trên đường Nguyễn Xiển, phường Long Bình, TP. Hồ Chí Minh, trước là Quận 9.'),
       ('Vinhomes Grand Park có bao nhiêu tòa căn hộ?','Có 71 tòa, chia thành The Rainbow, The Origami, The Beverly, The Opus One, The Beverly Solari, Masteri Centre Point và Lumière Boulevard.'),
       ('Phân khu nào mới nhất ở Vinhomes Grand Park?','The Opus One, gồm 4 tòa OS1, OS2, OS3, OS5 với 1.952 căn, nằm cạnh Vincom Mega Mall.')]),
+dict(
+ dir='vinhomes-central-park', name='Vinhomes Central Park (Tân Cảng)', short='Vinhomes Central Park',
+ title='Vinhomes Central Park Tân Cảng: 18 tòa, diện tích, tiện ích',
+ desc='Tổng quan Vinhomes Central Park, 208 Nguyễn Hữu Cảnh, TP.HCM: 43,91 ha, 18 tòa căn hộ, Landmark 81, The Villas, diện tích từng loại căn chuyển nhượng.',
+ img='/du-an/vinhomes-central-park/anh-central-park.jpg', area='Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh',
+ kv=[('Tên dự án','Vinhomes Central Park (Vinhomes Tân Cảng)'),('Chủ đầu tư','Công ty CP Đầu tư Xây dựng Tân Liên Phát (Vingroup)'),('Vị trí','208 Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh'),('Quy mô','43,91 ha'),('Mật độ xây dựng','15,77%'),('Căn hộ','18 tòa, từ 1 đến 4 phòng ngủ, penthouse, sky villa'),('Biệt thự','The Villas, 88 căn đơn lập và song lập'),('Công viên','Central Park 14 ha ven sông'),('Khởi công','2014'),('Bàn giao','2016–2018, tùy tòa'),('Tình trạng','Giao dịch chuyển nhượng')],
+ body='''
+<h2>Vinhomes Central Park ở đâu?</h2>
+<p>Dự án ở số 208 đường Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh (trước là phường 22, quận Bình Thạnh), trên khu Tân Cảng cũ. Khu đô thị có hơn 1 km mặt sông Sài Gòn, gần ga metro Tân Cảng và ga Công viên Văn Thánh của tuyến số 1 Bến Thành – Suối Tiên.</p>
+<h2>18 tòa căn hộ</h2>
+<ul>
+<li><b>The Park</b>: 7 tòa Park 1 đến Park 7, nằm cạnh công viên và sông. Park 2 và Park 3 có căn 4 phòng ngủ 187,7 m² ở đầu tòa hướng sông. Park 6 chia hai cánh 6A và 6B.</li>
+<li><b>The Central</b>: 3 tòa Central 1, Central 2, Central 3. Các căn góc nhỏ dần ở tầng cao vì có thêm sân vườn.</li>
+<li><b>The Landmark</b>: 6 tòa Landmark 1 đến Landmark 6 quanh Landmark 81.</li>
+<li><b>Landmark Plus</b>: 20 căn mỗi sàn theo mặt bằng điển hình, nhiều căn 1 và 2 phòng ngủ.</li>
+<li><b>Landmark 81</b>: cao 461 m, 81 tầng nổi. Căn hộ ở tầng 6 đến 40, có thêm sky villa; khối đế là Vincom Center.</li>
+</ul>
+<h2>Diện tích các loại căn hộ</h2>
+<ul>
+<li><b>1 phòng ngủ</b>: 45,9 – 66 m².</li>
+<li><b>2 phòng ngủ</b>: 62,5 – 94 m².</li>
+<li><b>3 phòng ngủ</b>: 94,7 – 140,4 m².</li>
+<li><b>4 phòng ngủ</b>: 117,4 – 187,7 m².</li>
+</ul>
+<p>Đây là diện tích tim tường trên bản vẽ mặt bằng tầng của các tòa, chưa gồm penthouse và sky villa. Số chính thức theo hợp đồng và sổ. Gõ mã căn như P2-25.12 trên <a href="/du-an/vinhomes-central-park/">sa bàn 3D Vinhomes Central Park</a> để xem vị trí, diện tích và hướng.</p>
+<h2>Khu biệt thự The Villas</h2>
+<p>The Villas có 88 căn biệt thự cao 3 tầng nằm giữa công viên và bến du thuyền. Biệt thự đơn lập có diện tích đất từ 223 đến 700 m², song lập từ 223 đến 267,6 m².</p>
+<h2>Tiện ích</h2>
+<p>Công viên Central Park ven sông rộng 14 ha, có bến du thuyền Marina. Trong khu có Vincom Center Landmark 81, trường Vinschool, bệnh viện Vinmec, hồ bơi dưới chân các tòa, sân tennis, bóng rổ, cầu lông và vườn BBQ.</p>
+<h2>Mua căn hộ Vinhomes Central Park chuyển nhượng</h2>
+'''+CHUYEN_NHUONG+'''
+<p>Ở TP.HCM còn có <a href="/du-an/vinhomes-golden-river/">Vinhomes Golden River Ba Son</a> và <a href="/du-an/Vinhomes-Grand-Park/tong-quan/">Vinhomes Grand Park Quận 9</a>.</p>''',
+ faq=[('Vinhomes Central Park ở đâu?','Số 208 đường Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh, trước là phường 22, quận Bình Thạnh.'),
+      ('Vinhomes Central Park có bao nhiêu tòa?','Có 18 tòa căn hộ: Park 1 đến 7, Central 1 đến 3, Landmark 1 đến 6, Landmark Plus và Landmark 81.'),
+      ('Căn hộ 2 phòng ngủ Vinhomes Central Park rộng bao nhiêu?','Từ 62,5 đến 94 m² tim tường, tùy tòa và vị trí căn trên sàn.')]),
 ]
