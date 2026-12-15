@@ -37,12 +37,12 @@ const kieu = c => {
 for (const c of CAN) {
   const q = QH[c.m], ban = q && q.gia && q.tt !== 'ban';
   c.o = L.polygon(c.p, kieu(c)).addTo(map).on('click', () => mo(c.m));
-  c.o.bindTooltip(ban ? esc(gia(q.gia)) : `${c.m}<small>${so(c.s)} m²</small>`, { permanent: true, direction: 'center', className: 'ma' + (ban ? ' gia ' + (q.tt === 'check' ? 'check' : '') : '') });
+  c.o.bindTooltip(ban ? `${esc(gia(q.gia))}<small>${so(c.s)} m²</small>` : `<span>${c.m}</span><small>${so(c.s)} m²</small><i>${so0(Math.round(c.s))}</i>`, { permanent: true, direction: 'center', className: 'ma' + (ban ? ' gia ' + (q.tt === 'check' ? 'check' : '') : '') });
 }
 const TI = L.layerGroup(D.tienIch.map(t => L.tooltip({ permanent: true, direction: 'center', className: 'ti', interactive: false }).setLatLng(t.p).setContent(esc(t.t)))).addTo(map);
 const khungLo = L.latLngBounds(CAN.flatMap(c => c.p)), toan = () => map.fitBounds(khungLo, { padding: [14, 14] });
-// chữ trên lô to theo mức phóng; phóng nhỏ thì ẩn, phóng lớn thì thêm diện tích
-const chu = () => { const z = map.getZoom(), px = 11 * 2 ** (z - 19), e = $('#map'); e.style.setProperty('--cl', Math.min(px, 22) + 'px'); e.classList.toggle('z0', px < 7.6 || xemMB); e.classList.toggle('z2', px >= 10.5); e.classList.toggle('kt', z < 17.5); CAN.forEach(c => c.o.getTooltip().update()) };
+// chữ trên lô to theo mức phóng; toàn cảnh chỉ hiện số m²; phóng lên hiện mã căn kèm diện tích; quá nhỏ (điện thoại) thì ẩn
+const chu = () => { const z = map.getZoom(), px = 11 * 2 ** (z - 19), e = $('#map'); e.style.setProperty('--cl', Math.min(px, 22) + 'px'); e.classList.toggle('z0', px < 3.8 || xemMB); e.classList.toggle('z1', px >= 3.8 && px < 7.6); e.classList.toggle('kt', z < 17.5); CAN.forEach(c => c.o.getTooltip().update()) };
 map.on('zoomend', chu); toan(); chu();
 new ResizeObserver(() => { map.invalidateSize() }).observe($('#khung'));
 const ve = () => CAN.forEach(c => c.o.setStyle(kieu(c)));
