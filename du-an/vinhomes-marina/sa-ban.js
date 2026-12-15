@@ -22,6 +22,7 @@ map.attributionControl.setPrefix(false);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
 const MB = L.imageOverlay('mat-bang-ve-tinh.webp?v=1', D.khung, { pane: 'mb' });
+const MAUBV = { lk: '#9ab8f5', sh: '#ffab6e', sl: '#ff8fe3', dl: '#fff06a' };
 let chon = null, xemMB = false; const loc = { k: null, u: null, h: null };
 const hop = c => (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h);
 const coLoc = () => loc.k != null || loc.u != null || loc.h != null;
@@ -44,9 +45,17 @@ const Chu = L.Layer.extend({
     g.setTransform(dp, 0, 0, dp, 0, 0); const z = m.getZoom(), k = 2 ** z * 256 / (40075016.69 * Math.cos(20.82 * Math.PI / 180));
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     for (const c of CAN) {
-      const q = QH[c.m], cg = q && q.gia && q.tt !== 'ban'; if (xemMB && !cg && c !== chon) continue; if (!hop(c) && c !== chon) continue;
+      const q = QH[c.m], cg = q && q.gia && q.tt !== 'ban'; const net = xemMB && !cg; if (net && z < 18.25) continue; if (!hop(c) && c !== chon) continue;
       const a = m.latLngToLayerPoint(c.c), x = a.x - o.x, y = a.y - o.y; if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
       if (cg) { const t = gia(q.gia); g.font = '700 12px "Be Vietnam Pro",sans-serif'; const w = g.measureText(t).width + 10; if (z < 17.5) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); continue } g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - 9, w, 18); g.strokeRect(x - w / 2, y - 9, w, 18); g.fillStyle = '#1d2023'; g.fillText(t, x, y + .5); continue }
+      // nền "Mặt bằng": ảnh bản vẽ mờ khi phóng sâu nên vẽ lại mã căn bằng chữ nét, đúng màu bản vẽ
+      if (net) {
+        const [goc, dai, rong] = c.t, nha = c.k === 'lk' || c.k === 'sh', f = Math.min(rong * k * .5, dai * k * .84 / (c.m.length * .6), 22); 
+        if (nha) { g.beginPath(); c.p.forEach((q, i) => { const b = m.latLngToLayerPoint(q); g[i ? 'lineTo' : 'moveTo'](x + (b.x - a.x) * .94, y + (b.y - a.y) * .94) }); g.closePath(); g.fillStyle = MAUBV[c.k]; g.fill() }
+        g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`;
+        if (!nha) { const w = g.measureText(c.m).width + f * .7; g.fillStyle = MAUBV[c.k]; g.fillRect(-w / 2, -f * .75, w, f * 1.5) }
+        g.fillStyle = '#14181c'; g.fillText(c.m, 0, 0); g.restore(); continue;
+      }
       const [goc, dai, rong] = c.t, f = Math.min(rong * k * .62, dai * k * .92 / (c.m.length * .62), 20); if (f < 6.2) continue;
       g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = Math.max(2, f * .28); g.strokeStyle = 'rgba(0,0,0,.78)'; g.strokeText(c.m, 0, 0); g.fillStyle = '#fff'; g.fillText(c.m, 0, 0); g.restore();
     }

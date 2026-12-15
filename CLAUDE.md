@@ -37,3 +37,9 @@
 - Thẻ căn `#card` nằm ở phần dưới; bo-cuc.js tự vẽ thẻ tóm tắt nổi trên sa bàn, có nút "Xem chi tiết căn".
 - Dự án nào cũng phải có khung "Thông tin dự án" (chủ đầu tư, vị trí, quy mô, sản phẩm, tiện ích, pháp lý). Dự án có bài tổng quan: khung tự sinh giữa `<!-- TT-DA -->` và `<!-- /TT-DA -->` từ tools/bai_viet*.py, không sửa tay. Dự án khác viết thẳng trong trang, số liệu phải có nguồn.
 - Sửa bo-cuc.css / bo-cuc.js thì tăng ?v= ở mọi du-an/*/index.html.
+
+## Sa bàn, sơ đồ luôn phải nét nhất (anh Hiếu yêu cầu 16/12/2026)
+- Thêm hay sửa sa bàn, mặt bằng, sơ đồ nào cũng phải mở ở cỡ iPad (màn hình 2x), phóng to hết cỡ và đọc được mã căn trước khi đăng. Mờ thì tìm bản gốc của chủ đầu tư (Drive, PDF) thay vào.
+- Không dùng AI phóng to ảnh có mã căn, diện tích: dễ vẽ sai số. Chữ mờ mà đã có dữ liệu thì vẽ lại bằng canvas (xem `net` trong du-an/vinhomes-marina/sa-ban.js).
+- Trang hiện ảnh nhẹ thì phải khai bản nét: `<img src="ban-nhe.webp" data-net="ban-net.jpg">` và nạp `<script src="/assets/net-anh.js?v=1" defer></script>`; script tự đổi sang bản nét khi màn hình cần hoặc khi khách chụm tay phóng to.
+- Bản vẽ rất lớn (trên khoảng 6.000px) thì cắt ô như Ocean Park 2, 3 và Hạ Long Xanh (thư mục tiles/, net/).

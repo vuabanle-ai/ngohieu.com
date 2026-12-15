@@ -71,7 +71,7 @@ Object.assign(sun.shadow.camera, { left: -190, right: 190, top: 150, bottom: -15
 
 // ground: mặt bằng làm nền
 // nền: bản đồ Khu 1 Vịnh Thiên Đường (2 nửa ảnh trên máy tính, 1 ảnh nhỏ trên điện thoại)
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=3`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=3`, 0, 1]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=4`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=4`, 0, 1]];
 let nTex = 0; const TEXS = [];
 // mặt bằng tiện ích CĐT quanh dự án, mờ dần ở mép để hoà vào ảnh vệ tinh xung quanh
 const MASK = new THREE.TextureLoader().load('mask-elegant-park.png?v=1');
@@ -180,7 +180,7 @@ const sideTex = (() => {               // tường hông/sau: sơn kem, ô cửa
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t })();
 // ảnh phối cảnh đã có ánh sáng sẵn: dùng vật liệu không tính đèn, chỉ tối nhẹ mặt khuất nắng
 const MATS = [new THREE.MeshBasicMaterial({ map: ldTex('tex-nhapho.jpg?v=2'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-shophouse.jpg?v=1'), vertexColors: true }),
-  new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-mai.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc-np.jpg?v=2'), vertexColors: true })];
+  new THREE.MeshBasicMaterial({ map: sideTex, vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-mai.jpg?v=2'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc.jpg?v=1'), vertexColors: true }), new THREE.MeshBasicMaterial({ map: ldTex('tex-goc-np.jpg?v=2'), vertexColors: true })];
 // kiến trúc theo dãy (đúng phối cảnh CĐT), mỗi dãy 1 kiểu:
 //  - dãy shophouse mặt đường Thạch Bàn + đường 22m (LK1-01 → LK1-18): mặt tiền shophouse cột trụ, lam đen; căn góc = khối góc ENCHANTÉ
 //  - dãy nhà phố ban công (LK1-19 → LK1-28, LK2, LK3): mặt tiền ban công cây xanh; căn góc = khối góc cửa kính khung lớn (phối cảnh streetview)
