@@ -60,6 +60,14 @@ export const PROJECTS = [
  {id:'haus-coastal',name:'Haus Coastal Quảng Ngãi',dev:'',area:'Quảng Ngãi',type:'thap',tags:[]}
 ];
 export const TYPE={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
+// Khu vực đầu tư: tự nhận theo tỉnh/thành trong area (Miền Bắc gồm cả Hà Nội, Miền Nam gồm cả TP. Hồ Chí Minh). Tỉnh mới thì thêm vào TINH_MIEN; area trống thì dự án không hiện khi lọc khu vực.
+export const KHU_VUC=[['ha-noi','Hà Nội'],['ho-chi-minh','Hồ Chí Minh'],['mien-bac','Miền Bắc'],['mien-trung','Miền Trung'],['mien-nam','Miền Nam']];
+const TINH_MIEN={
+ 'mien-bac':['Hà Nội','Hưng Yên','Bắc Ninh','Bắc Giang','Hải Phòng','Hải Dương','Quảng Ninh','Lào Cai','Yên Bái','Vĩnh Phúc','Phú Thọ','Hòa Bình','Hà Nam','Nam Định','Ninh Bình','Thái Bình','Thái Nguyên','Lạng Sơn','Sơn La','Tuyên Quang'],
+ 'mien-trung':['Thanh Hóa','Nghệ An','Hà Tĩnh','Quảng Bình','Quảng Trị','Huế','Đà Nẵng','Quảng Nam','Quảng Ngãi','Bình Định','Phú Yên','Khánh Hòa','Ninh Thuận','Bình Thuận','Lâm Đồng','Đắk Lắk','Gia Lai'],
+ 'mien-nam':['Hồ Chí Minh','Long An','Tây Ninh','Đồng Nai','Bình Dương','Bà Rịa','Vũng Tàu','Cần Thơ','Phú Quốc','Kiên Giang','An Giang','Cà Mau','Vĩnh Long','Đồng Tháp','Tiền Giang','Bến Tre']};
+export const thuocKhuVuc=(p,kv)=>{if(!kv)return true;const a=p.area||'';
+ return kv==='ha-noi'?a.includes('Hà Nội'):kv==='ho-chi-minh'?a.includes('Hồ Chí Minh'):(TINH_MIEN[kv]||[]).some(t=>a.includes(t))};
 export const TAG={hot:'HOT',moi:'Mới','sap-mo-ban':'Sắp mở bán','chuyen-nhuong':'Chuyển nhượng'};
 
 // Biến động quỹ hàng trong ngày (căn mới / đã bán) của các sa bàn có quỹ hàng — file do tools/bien_dong.py ghi.
