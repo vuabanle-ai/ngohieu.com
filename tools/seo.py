@@ -19,6 +19,7 @@ T={
 '/du-an/vinhomes-symphony/':('Vinhomes Symphony Long Biên – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Symphony','Vinhomes Symphony Riverside'),
 '/du-an/vinhomes-green-villas/':('Vinhomes Green Villas Tây Mỗ – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Green Villas','Green Villas Tây Mỗ'),
 '/du-an/vinhomes-skylake/':('Vinhomes Skylake Phạm Hùng – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Skylake','Vinhomes Skylake Phạm Hùng'),
+'/du-an/vinhomes-golden-river/':('Vinhomes Golden River Ba Son – Sa bàn 3D, mặt bằng, mã từng căn','Vinhomes Golden River','Vinhomes Ba Son'),
 '/du-an/Vinhomes-Wonder-City-Dan-Phuong/':('Vinhomes Wonder City Đan Phượng – Bảng giá, quỹ căn, mặt bằng','Vinhomes Đan Phượng','Vin Đan Phượng'),
 '/du-an/Vinhomes-Global-Gate-Co-Loa/':('Vinhomes Global Gate Cổ Loa – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cổ Loa','Vin Cổ Loa Đông Anh'),
 '/du-an/Vinhomes-Green-Paradise-Can-Gio/':('Vinhomes Green Paradise Cần Giờ – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cần Giờ','Green Paradise'),
