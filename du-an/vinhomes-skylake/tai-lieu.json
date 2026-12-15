@@ -1,0 +1,51 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh ba toà bên hồ",
+   "anh": "pc/toan-canh.jpg",
+   "tai": "pc/toan-canh.jpg"
+  },
+  {
+   "ten": "Nhà hát ngoài trời trên hồ",
+   "anh": "pc/nha-hat-ho.jpg",
+   "tai": "pc/nha-hat-ho.jpg"
+  },
+  {
+   "ten": "Bể bơi tràn bờ",
+   "anh": "pc/be-boi.jpg",
+   "tai": "pc/be-boi.jpg"
+  },
+  {
+   "ten": "Vincom Plaza ở khối đế",
+   "anh": "pc/vincom.jpg",
+   "tai": "pc/vincom.jpg"
+  },
+  {
+   "ten": "Ban công nhìn ra hồ",
+   "anh": "pc/ban-cong.jpg",
+   "tai": "pc/ban-cong.jpg"
+  },
+  {
+   "ten": "Phòng khách căn hộ",
+   "anh": "pc/phong-khach.jpg",
+   "tai": "pc/phong-khach.jpg"
+  },
+  {
+   "ten": "Phòng ngủ căn hộ",
+   "anh": "pc/phong-ngu.jpg",
+   "tai": "pc/phong-ngu.jpg"
+  },
+  {
+   "ten": "Penthouse",
+   "anh": "pc/penthouse.jpg",
+   "tai": "pc/penthouse.jpg"
+  },
+  {
+   "ten": "Sky villa",
+   "anh": "pc/sky-villa.jpg",
+   "tai": "pc/sky-villa.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán hết, giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}
