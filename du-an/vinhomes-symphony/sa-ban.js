@@ -2,7 +2,7 @@ import * as T from 'three';
 import {K,CX,CY,H1,H,layout,OFFICE,TREES} from './hinh-hoc.js?v=2';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"S6A0812":{"tt":"con|check|ban","gia":4200}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, không đưa tên đại lý.
 const tai=(u,o)=>fetch(u,o).then(r=>r.json()),G='nen-symphony.webp?v=1';
-const [DATA,MB,QF]=await Promise.all([tai('du-lieu.json?v=2'),tai('mat-bang.json?v=1'),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);
+const [DATA,MB,QF]=await Promise.all([tai('du-lieu.json?v=2'),tai('mat-bang.json?v=2'),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);
 const QH=QF.can||{}, coQH=Object.keys(QH).length>0;
 const $=s=>document.getElementById(s), TW=Object.keys(DATA.u);
 const COL={'Studio':'#d98a3d','1PN':'#9a8bd0','2PN 1VS':'#6cb0dc','2PN 2VS':'#3f78bd','2PN':'#3f78bd','3PN':'#6b3f94'}, TT={con:['Còn hàng','#1f9d4d'],check:['Check admin','#e0ad00'],ban:['Đã bán','#8b9095']};
@@ -76,18 +76,18 @@ for(const t of TW){F[t]={};LAY[t]={};const fs=tangs(t);let y=H1;
  const b=document.createElement('span');b.className='lb vp';b.textContent='Văn phòng';map.append(b);lbl.push({b,v:new T.Vector3(X([330]),y+4,Z([0,640]))})}
 {const ta=new T.InstancedMesh(new T.IcosahedronGeometry(2.5,1),new T.MeshLambertMaterial({color:'#4f8a43'}),TREES.length),tb=new T.InstancedMesh(new T.CylinderGeometry(.25,.35,3),new T.MeshLambertMaterial({color:'#7a5c43'}),TREES.length),M=new T.Matrix4;
  TREES.forEach((p,i)=>{const s=.85+(i*7%5)*.08;M.makeScale(s,s*1.15,s).setPosition(X(p),4.6,Z(p));ta.setMatrixAt(i,M);M.makeTranslation(X(p),1.5,Z(p));tb.setMatrixAt(i,M)});ta.castShadow=true;sc.add(ta,tb)}
-const PH={},ANH={};
+const PH={},ANH={},MO='a6'; // MO: độ phủ màu căn lên bản vẽ gốc
 const taiAnh=n=>ANH[n]||(ANH[n]=new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=`mb/op-${n}.webp?v=1`}));
-function tamPhu(t){ // canvas 2 lần độ phân giải bản vẽ: bản vẽ CĐT + số căn + tô căn đang chọn/lọc
-  const o=PH[t]||(PH[t]={c:document.createElement('canvas')});if(!o.m){o.x=new T.CanvasTexture(o.c);o.x.colorSpace=T.SRGBColorSpace;o.x.anisotropy=8;o.m=new T.Mesh(new T.BufferGeometry,new T.MeshBasicMaterial({map:o.x,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));sc.add(o.m)}return o}
+function tamPhu(t){ // bản vẽ CĐT làm nền mờ, ranh căn + số căn + diện tích vẽ bằng nét vector trên canvas lớn cho sắc
+  const o=PH[t]||(PH[t]={c:document.createElement('canvas')});if(!o.m){o.x=new T.CanvasTexture(o.c);o.x.colorSpace=T.SRGBColorSpace;o.x.anisotropy=R.capabilities?R.capabilities.getMaxAnisotropy():8;o.m=new T.Mesh(new T.BufferGeometry,new T.MeshBasicMaterial({map:o.x,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));sc.add(o.m)}return o}
 function phu(t,f){const o=tamPhu(t);if(!f){o.m.visible=false;o.f=null;return}
   const n=ban(t,f),b=MB[n],[x0,y0,w,h]=b.b,us=DATA.u[t][f];o.f=f;
-  taiAnh(n).then(im=>{if(o.f!=f)return;const k=2,c=o.c;if(c.width!=w*k||c.height!=h*k){c.width=w*k;c.height=h*k;o.x.dispose()}
+  taiAnh(n).then(im=>{if(o.f!=f)return;const k=S.t==t&&S.f?Math.min(4,4096/Math.max(w,h)):2,c=o.c,W0=Math.round(w*k),H0=Math.round(h*k);if(c.width!=W0||c.height!=H0){c.width=W0;c.height=H0;o.x.dispose()}
     const x=c.getContext('2d'),nam=t[1]!='6',co=k*(nam?8.4/Math.abs(b.a[1]):13);x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
     for(const u of us){const p=b.c[u[0]].map(q=>[(q[0]-x0)*k,(q[1]-y0)*k]),chon=u[1]==S.u,q=QH[u[1]];x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();
-      if(chon){x.fillStyle='rgba(227,27,35,.5)';x.fill()}else if(loc()&&!ok(u)){x.fillStyle='rgba(255,255,255,.78)';x.fill()}else if(q&&TT[q.tt]){x.fillStyle=TT[q.tt][1]+'99';x.fill()}
-      x.lineWidth=chon?7:2.5;x.strokeStyle=chon?'#e31b23':'#2b2f33';x.stroke();
-      const g=p.reduce((s,q)=>[s[0]+q[0]/p.length,s[1]+q[1]/p.length],[0,0]);x.save();x.translate(...g);if(nam)x.rotate(Math.PI/2);x.font='800 '+co+'px "Be Vietnam Pro",sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=co/3.6;x.strokeStyle='#fff';x.strokeText(u[0],0,0);x.fillStyle=chon?'#c00c14':'#16191c';x.fillText(u[0],0,0);x.restore()}
+      if(chon){x.fillStyle='rgba(227,27,35,.5)';x.fill()}else if(loc()&&!ok(u)){x.fillStyle='rgba(255,255,255,.78)';x.fill()}else{x.fillStyle=q&&TT[q.tt]?TT[q.tt][1]+'99':b.m[u[0]]+MO;x.fill()}
+      x.lineJoin='round';x.lineWidth=(chon?3.2:1.5)*k;x.strokeStyle=chon?'#e31b23':'#22262a';x.stroke();
+      const g=p.reduce((s,q)=>[s[0]+q[0]/p.length,s[1]+q[1]/p.length],[0,0]);x.save();x.translate(...g);if(nam)x.rotate(Math.PI/2);x.font='800 '+co+'px "Be Vietnam Pro",sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeStyle='#fff';x.fillStyle=chon?'#c00c14':'#16191c';const chu=(s,y,z,d)=>{x.font=d+' '+z+'px "Be Vietnam Pro",sans-serif';x.lineWidth=z/3.2;x.strokeText(s,0,y);x.fillText(s,0,y)};chu(u[0],-co*.36,co*1.12,800);chu(so(u[5])+' m²',co*.62,co*.62,700);x.restore()}
     const y=F[t][f].y+H-.3+.12,q=[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]].map(p=>ap(b.a,p)),g=o.m.geometry;
     g.setAttribute('position',new T.Float32BufferAttribute(q.flatMap(p=>[X(p),y,Z(p)]),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);g.computeBoundingSphere();
     o.x.needsUpdate=true;o.m.visible=true;ve()}).catch(()=>{})}
@@ -137,7 +137,7 @@ document.addEventListener('visibilitychange',lai);addEventListener('pageshow',la
 let truoc=0,cham3=0,net=Math.min(devicePixelRatio,2);
 function doToc(t){const x=t-truoc;truoc=t;if(x>250||x<1||!(ng.size||vt))return;cham3=x>30?cham3+1:Math.max(0,cham3-1);if(cham3>12&&net>1){cham3=0;net=Math.max(1,net-.5);R.setPixelRatio(net)}}
 function ve(){if(!xin)xin=requestAnimationFrame(t=>{xin=0;doToc(t);R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;
-  for(const l of lbl){v3.copy(l.v);if(l.t==S.t&&S.f&&l.t)v3.y=F[S.t][S.f].y+8;v3.project(cam);l.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`;l.b.style.display=v3.z<1?'':'none'}
+  for(const l of lbl){v3.copy(l.v);if(l.t==S.t&&S.f&&l.t)v3.y=F[S.t][S.f].y+8;v3.project(cam);l.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`;l.b.style.display=v3.z<1&&!(l.t==S.t&&S.f)?'':'none'}
   $('kim').setAttribute('transform',`rotate(${-45+oc.getAzimuthalAngle()*180/Math.PI})`)})}
 const le=()=>tinh?0:76/Math.max(map.clientWidth,300);
 function xa(w=210,h=150){const a=Math.tan(cam.fov*Math.PI/360);return Math.max(h/2/a,w/2/a/cam.aspect/(1-le()))}
@@ -170,7 +170,7 @@ function cap(){to();const D=DATA.u[S.t],fs=tangs(S.t),all=fs.flatMap(f=>D[f]);
   s.setAttribute('viewBox',`${bx} ${by-m} ${bw} ${bh+2*m}`);
   const ten=q?['TB','ĐN']:['ĐB','TN'],nh=(y,k)=>`<text x="${bx+bw/2}" y="${y}" font-size="${fz}" style="fill:#5c6166;stroke:none">${HU[k]}</text>`;
   s.innerHTML=`<image href="mb/op-${bn}.webp?v=1" x="${bx}" y="${by}" width="${bw}" height="${bh}"/>`+us.map(u=>{const p=bv.c[u[0]],c=p.reduce((m,a)=>[m[0]+a[0]/p.length,m[1]+a[1]/p.length],[0,0]),cl=u[1]==S.u,qh=QH[u[1]]&&TT[QH[u[1]].tt];
-    return`<polygon class="u" tabindex="0" role="button" aria-label="Căn ${u[1]}" data-c="${u[1]}" points="${p.map(a=>a.join()).join(' ')}" style="${cl?'fill:#e31b2380;stroke:#e31b23;stroke-width:3':!ok(u)?'fill:#ffffffd0':qh?`fill:${qh[1]}88`:'fill:transparent'}"/><text x="${c[0]}" y="${c[1]}" font-size="${fz}">${u[0]}</text>`}).join('')
+    return`<polygon class="u" tabindex="0" role="button" aria-label="Căn ${u[1]}" data-c="${u[1]}" points="${p.map(a=>a.join()).join(' ')}" style="${cl?'fill:#e31b2380;stroke:#e31b23;stroke-width:3':!ok(u)?'fill:#ffffffd0':qh?`fill:${qh[1]}88`:`fill:${bv.m[u[0]]}${MO}`}"/><text x="${c[0]}" y="${c[1]-fz*.4}" font-size="${fz*1.1}">${u[0]}</text><text x="${c[0]}" y="${c[1]+fz*.6}" font-size="${Math.min(fz*.66,(Math.max(...p.map(a=>a[0]))-Math.min(...p.map(a=>a[0])))/4.6)}" style="stroke-width:.18em">${so(u[5])} m²</text>`}).join('')
     +nh(by-m/2,ten[0])+nh(by+bh+m/2,ten[1]);
   s.onclick=e=>{const c=e.target.dataset.c;if(c)chonCan(c)};s.onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.c)chonCan(e.target.dataset.c)};
   const x=S.u&&ID[S.u].u,Q=x&&QH[x[1]];

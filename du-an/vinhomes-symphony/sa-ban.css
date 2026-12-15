@@ -36,7 +36,7 @@ dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margi
 #tg b{background:var(--red);color:#fff;text-align:center;padding:7px 4px;font-size:14px;position:sticky;top:0}#tg button{border:0;background:#fff;min-width:62px;min-height:37px;font-weight:600;flex:none;padding:0 6px}#tg .on{background:#3b4045;color:#fff}
 #ng{position:absolute;left:84px;bottom:4px;font-size:10px;color:#fff;text-shadow:0 0 3px #000;pointer-events:none;z-index:1}.tinh #tg,.tinh #ng{display:none}
 #mbt{display:block;width:100%;min-height:44px;border:1px solid #b9bdc1;background:#fff;font-weight:600;margin-top:10px}
-#plan .u{stroke:#2b2f3366;stroke-width:1}#plan text{fill:#16191c;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:3px}
+#plan .u{stroke:#22262a;stroke-width:1.5;stroke-linejoin:round}#plan text{fill:#16191c;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:.26em}
 #phong{position:fixed;inset:0;z-index:80;background:#fff;display:flex;flex-direction:column}#phong[hidden]{display:none}#phong>div:first-child{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:17px}#phong button{min-height:44px;border:0;background:#3b4045;color:#fff;padding:0 18px;font-weight:600}
 #phong .cu{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:grid}#phong img{width:max(100%,1300px);max-width:none;margin:auto}
 @media(max-width:820px){#tg{top:62px;max-height:calc(100% - 116px)}#tg button{min-width:54px}#ct button{padding:0 9px;min-width:42px;font-size:14px}#ng{left:8px;bottom:60px;max-width:150px;display:none}}
