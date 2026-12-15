@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:25 15/12/2026",
+"updated": "14:31 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -748,7 +748,10 @@
 "QCBest",
 "SVH"
 ],
-"tcbg": "Thô có thang"
+"dt": "75.0",
+"dtxd": "249.2",
+"tcbg": "Thô có thang",
+"gia": 13314402816
 },
 "SX2-18": {
 "src": [
@@ -770,7 +773,10 @@
 "QCBest",
 "SVH"
 ],
-"tcbg": "Thô có thang"
+"dt": "75.0",
+"dtxd": "248.8",
+"tcbg": "Thô có thang",
+"gia": 13310167267
 },
 "SX2-20": {
 "src": [
@@ -815,6 +821,11 @@
 {
 "src": "Việt Á Land",
 "gia": 13065584245,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 13333462791,
 "tcbg": "Thô có thang"
 },
 {
@@ -1645,7 +1656,10 @@
 "QCBest",
 "SVH"
 ],
-"tcbg": "Thô có thang"
+"dt": "75.0",
+"dtxd": "251.0",
+"tcbg": "Thô có thang",
+"gia": 13240176823
 },
 "SX3-17": {
 "src": [
@@ -2873,6 +2887,37 @@
 },
 "quy": "Độc quyền VSL"
 },
+"SX4-10": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"QCBest",
+"SVH"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "246.0",
+"tcbg": "Thô có thang",
+"huong": "Danh Thủ-TPB",
+"gia": 13467090278,
+"bg": {
+"tts": 12320704444,
+"vay": 13799748389
+},
+"quy": "Độc quyền MICC",
+"offers": [
+{
+"src": "MICC",
+"gia": 13467090278
+},
+{
+"src": "Mayhomes",
+"gia": 13467090278,
+"tcbg": "Thô có thang"
+}
+]
+},
 "SX4-11": {
 "src": [
 "HD Homes",
@@ -3222,7 +3267,10 @@
 "QCBest",
 "SVH"
 ],
-"tcbg": "Thô có thang"
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 13566625702
 },
 "SX5-07": {
 "src": [
@@ -3364,7 +3412,10 @@
 "QCBest",
 "SVH"
 ],
-"tcbg": "Thô có thang"
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang",
+"gia": 13330286128
 },
 "SX5-20": {
 "src": [
@@ -3448,7 +3499,19 @@
 "tttd": 13247786128,
 "tts": 12255900624,
 "vay": 13713553530
+},
+"offers": [
+{
+"src": "VHS",
+"gia": 13330286128,
+"tcbg": "Bàn giao thô - có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 13330286128,
+"tcbg": "Thô có thang"
 }
+]
 },
 "SX5-26": {
 "src": [
@@ -17061,26 +17124,6 @@
 "bg": {
 "tts": 12448624441,
 "vay": 13942856395
-},
-"quy": "Độc quyền MICC",
-"why": "bảng hàng ghi Check admin"
-},
-"SX4-10": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH"
-],
-"loai": "LK",
-"dtxd": "246.0",
-"tcbg": "Thô có thang",
-"huong": "Danh Thủ-TPB",
-"gia": 13467090278,
-"bg": {
-"tts": 12320704444,
-"vay": 13799748389
 },
 "quy": "Độc quyền MICC",
 "why": "bảng hàng ghi Check admin"
