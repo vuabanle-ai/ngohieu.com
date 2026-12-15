@@ -22,7 +22,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=12`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=13`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -340,6 +340,29 @@ const mesh = new THREE.Mesh(merged, new THREE.MeshLambertMaterial({ vertexColors
 scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
 scene.add(edges);
+// ---------- phân khu sắp mở bán (Vinh Hoa, Phú Quý, Lâm Viên): khối nhà dựng theo phối cảnh tổng thể CĐT, chưa có mã căn ----------
+const QH = [];
+let qhGeo = null;
+if (data.meta.qh?.length) {
+  P_.length = 0; N_.length = 0; U_.length = 0; C_.length = 0;
+  for (const [t, z, poly] of data.meta.qh) {
+    const b = poly.map(([x, zz]) => [X(x), Z(zz)]), h = t === 'Y' ? 14 : 11.5, s0 = P_.length / 3; let cx = 0, cz = 0; b.forEach(p => { cx += p[0]; cz += p[1] }); cx /= b.length; cz /= b.length;
+    const col = t === 'Y' ? 11 : 3;
+    for (let i = 0; i < b.length; i++) { const p = b[i], q = b[(i + 1) % b.length], dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
+      let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
+      quad([p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], h, q[1]], [p[0], h, p[1]], [nx, 0, nz], [[U(col, 0), 0], [U(col, 1), 0], [U(col, 1), 1], [U(col, 0), 1]]) }
+    const uw = [U(6, .5), .5]; quad([b[0][0], h, b[0][1]], [b[1][0], h, b[1][1]], [b[2][0], h, b[2][1]], [b[3][0], h, b[3][1]], [0, 1, 0], [uw, uw, uw, uw]);
+    QH.push({ t, z, s: s0, n: P_.length / 3 - s0 }) }
+  qhGeo = new THREE.BufferGeometry();
+  qhGeo.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); qhGeo.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3));
+  qhGeo.setAttribute('uv', new THREE.Float32BufferAttribute(U_, 2)); qhGeo.setAttribute('color', new THREE.Float32BufferAttribute(C_, 3));
+  scene.add(new THREE.Mesh(qhGeo, new THREE.MeshLambertMaterial({ vertexColors: true, map: facade })));
+  scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(qhGeo, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .3 })));
+}
+function paintQH() { if (!qhGeo) return; const cA = qhGeo.attributes.color, nA = qhGeo.attributes.normal;
+  for (const q of QH) { const r = mode === 'mo-ban' ? DIM : new THREE.Color(TYPE[q.t].roof);
+    for (let k = q.s; k < q.s + q.n; k++) { const c = nA.getY(k) > .99 ? r : WHITE; cA.setXYZ(k, c.r, c.g, c.b) } }
+  cA.needsUpdate = true }
 $('nLots').textContent = VN(lots.length) + ' căn';
 
 let mode = (Object.keys(AVL).length + Object.keys(SOLD).length) ? 'mo-ban' : 'kt', sel = -1, hov = -1;
@@ -360,7 +383,7 @@ function paint(L) {
     colors.setXYZ(k, Math.min(1, c.r * hv), Math.min(1, c.g * hv), Math.min(1, c.b * hv));
   }
 }
-function paintAll() { lots.forEach(paint); colors.needsUpdate = true; legend(); drawRoofs() }
+function paintAll() { lots.forEach(paint); colors.needsUpdate = true; paintQH(); legend(); drawRoofs() }
 
 
 // ---------- mã căn + giá in trên mái (atlas canvas) ----------
