@@ -1,0 +1,14 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh dự án", "anh": "pc/toan-canh.jpg", "tai": "pc/toan-canh.jpg"},
+  {"ten": "Biệt thự Ngọc Trai sát biển", "anh": "pc/biet-thu-ngoc-trai.jpg", "tai": "pc/biet-thu-ngoc-trai.jpg"},
+  {"ten": "Liền kề Ngọc Trai", "anh": "pc/lien-ke-ngoc-trai.jpg", "tai": "pc/lien-ke-ngoc-trai.jpg"},
+  {"ten": "Phố shop Lam Ngọc", "anh": "pc/shop-lam-ngoc.jpg", "tai": "pc/shop-lam-ngoc.jpg"},
+  {"ten": "Boutique hotel 8 tầng", "anh": "pc/boutique-hotel.jpg", "tai": "pc/boutique-hotel.jpg"},
+  {"ten": "Cà phê ven biển", "anh": "pc/cafe-ven-bien.jpg", "tai": "pc/cafe-ven-bien.jpg"},
+  {"ten": "Cắm trại ven biển", "anh": "pc/cam-trai-ven-bien.jpg", "tai": "pc/cam-trai-ven-bien.jpg"},
+  {"ten": "Du thuyền trên vịnh", "anh": "pc/du-thuyen.jpg", "tai": "pc/du-thuyen.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Tóm tắt chính sách áp dụng từ 20/09/2026 nằm ở phần Chính sách phía trên."
+}

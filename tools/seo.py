@@ -26,6 +26,7 @@ T={
 '/du-an/Alluvia-City/':('Alluvia City Văn Giang – Sa bàn 3D phân khu Onsen, mã từng căn','Alluvia City','Alluvia Onsen'),
 '/du-an/Alumi/':('Alumi Alluvia City – Sa bàn 3D, bảng hàng căn hộ, mặt bằng tầng','Alumi Alluvia City','Căn hộ Alumi Văn Giang'),
 '/du-an/Vinhomes-Hai-Van-Bay/':('Vinhomes Hải Vân Bay Đà Nẵng – Bảng giá, quỹ căn, sa bàn mặt bằng','Vinhomes Hải Vân Bay','Hải Vân Bay'),
+'/du-an/Vinhomes-Pearl-Bay/':('Vinhomes Pearl Bay Nha Trang – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Pearl Bay','Vinhomes Nha Trang'),
 '/du-an/Vinhomes-Global-Gate-Ha-Long/':('Vinhomes Global Gate Hạ Long (Hạ Long Xanh) – Bảng giá, quỹ căn','Hạ Long Xanh','Vinhomes Hạ Long'),
 '/du-an/Vinhomes-Royal-Island-Vu-Yen/':('Vinhomes Royal Island Vũ Yên Hải Phòng – Sa bàn vệ tinh, giá 12 phân khu, mặt bằng','Vinhomes Royal Island','Vinhomes Vũ Yên'),
 '/du-an/The-Fullton-Regal/':('The Fullton Regal Ocean Park 3 – Bảng giá, quỹ căn, mặt bằng','The Fullton Regal','CapitaLand Ocean Park 3'),
