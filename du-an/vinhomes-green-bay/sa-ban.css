@@ -17,7 +17,8 @@ button,input,select{font:inherit;color:inherit}
 .nd{font-size:11px;font-weight:600;color:#fff;background:rgba(50,54,60,.78);border-radius:5px;padding:1px 6px}
 #tai{position:absolute;inset:0;display:grid;place-items:center;background:#e4e8e1;font-weight:600;color:var(--mute)}
 #che{position:fixed;left:12px;top:68px;z-index:6;display:flex;background:#fff;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.16);overflow:hidden}
-#che button{border:0;background:none;min-width:52px;height:42px;font-weight:700;cursor:pointer}#che [aria-pressed=true]{background:var(--ink);color:#fff}
+#che button{border:0;background:none;min-width:52px;height:42px;font-weight:700;cursor:pointer}#che [aria-pressed=true]{background:var(--ink);color:#fff}#che #vt{padding:0 12px;border-left:1px solid var(--line)}#che #vt[aria-pressed=true]{background:#1f7a4d}
+#ng{position:absolute;left:8px;bottom:6px;z-index:3;font-size:10.5px;color:#fff;background:rgba(20,26,30,.55);border-radius:5px;padding:1px 6px;pointer-events:none}#ng[hidden]{display:none}
 #zoom{position:fixed;right:372px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:6}
 #zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 #side{position:fixed;right:0;top:56px;bottom:0;width:360px;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:5}

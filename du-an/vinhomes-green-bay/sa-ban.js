@@ -10,7 +10,7 @@ const LOAI = { BT: 'Biệt thự đơn lập', SL: 'Biệt thự song lập', LK
 const TEN = { 0: 'Studio', 1: '1 phòng ngủ', 2: '2 phòng ngủ', 3: '3 phòng ngủ', 4: '4 phòng ngủ' }, MPN = { 0: '#f3e3a1', 1: '#f7c98b', 2: '#a9d8ee', 3: '#d5b9e2', 4: '#f5a3a0' };
 const ST = { con: ['Còn hàng', '#16a34a'], check: ['Check admin', '#eab308'], ban: ['Đã bán', '#9ca3af'] };
 const H0 = 10, HT = 3.2; // cao khối đế 2 tầng, cao mỗi tầng căn hộ
-const [D, Q] = await Promise.all([fetch('du-lieu.json?v=1').then(r => r.json()), fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
+const [D, Q] = await Promise.all([fetch('du-lieu.json?v=2').then(r => r.json()), fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
 const quy = Q.can || {}, coQuy = Object.keys(quy).length > 0;
 const gia = v => !v ? '' : v >= 1000 ? (v / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ' : v + ' tr';
 const tang2 = f => String(f).padStart(2, '0');
@@ -26,9 +26,27 @@ sc.add(new THREE.HemisphereLight('#ffffff', '#b9c4a8', 1.75));
 const sun = new THREE.DirectionalLight('#fff3dd', 2.1); sun.position.set(-260, 520, 330); sun.castShadow = true; sun.shadow.mapSize.set(nhe ? 2048 : 4096, nhe ? 2048 : 4096);
 Object.assign(sun.shadow.camera, { left: -640, right: 640, top: 520, bottom: -520, near: 50, far: 1500 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .6; sc.add(sun);
 const [X0, Y0, X1, Y1] = D.nen;
-const tex = new THREE.TextureLoader().load(nhe ? 'nen-green-bay-nho.webp?v=1' : 'nen-green-bay.webp?v=1', () => ve()); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+const tex = new THREE.TextureLoader().load(nhe ? 'nen-green-bay-nho.webp?v=2' : 'nen-green-bay.webp?v=2', () => ve()); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
 const nen = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, Y1 - Y0), new THREE.MeshLambertMaterial({ map: tex })); nen.rotation.x = -Math.PI / 2; nen.position.set((X0 + X1) / 2, 0, (Y0 + Y1) / 2); nen.receiveShadow = true; sc.add(nen);
-const rong = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: '#e4e8e1' })); rong.rotation.x = -Math.PI / 2; rong.position.y = -.6; sc.add(rong);
+const rong = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: '#e4e8e1' })); rong.rotation.x = -Math.PI / 2; rong.position.y = -2.4; sc.add(rong);
+/* ảnh vệ tinh Esri: D.vt đổi tọa độ sa bàn <-> mét thật quanh gốc (la, lo), căn theo đường, góc lô và bờ hồ trên ảnh */
+const NV = new THREE.Group(); sc.add(NV); let veTinh = true;
+const vung = new THREE.TextureLoader().load('nen-vung.webp?v=1', () => ve());
+nen.material.alphaMap = vung; nen.material.transparent = true; nen.renderOrder = -1;
+{ const V = D.vt, R = 6378137, N = Math.PI * R, rad = Math.PI / 180, C = Math.cos(V.la * rad), gx = R * V.lo * rad, gy = R * Math.asinh(Math.tan(V.la * rad)), n = V.a * V.a + V.b * V.b;
+  const qua = (mx, my) => { const e = (mx - gx) * C - V.x, s = (gy - my) * C - V.y; return [(V.a * e + V.b * s) / n, (V.a * s - V.b * e) / n] };
+  const ld = new THREE.TextureLoader(); ld.setCrossOrigin('anonymous'); const tx0 = gx + 60 / C, ty0 = gy + 70 / C;
+  const o = (z, k) => { const m = 2 * N / 2 ** z; return [m, Math.floor((tx0 - k / C + N) / m), Math.floor((N - ty0 - k * .8 / C) / m), Math.floor((tx0 + k / C + N) / m), Math.floor((N - ty0 + k * .8 / C) / m)] };
+  // mỗi lớp: mức phóng, bán kính (m), cao độ; ô đã có lớp nét hơn che kín thì bỏ qua
+  const lop = nhe ? [[15, 3400, -1.8], [17, 1150, -1.2], [18, 620, -.6]] : [[15, 3400, -1.8], [17, 1300, -1.2], [18, 800, -.6]];
+  lop.forEach(([z, k, y], i) => { const [m, a0, b0, a1, b1] = o(z, k), t = lop[i + 1] && o(lop[i + 1][0], lop[i + 1][1]);
+    for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) { if (t && a * m >= t[1] * t[0] && b * m >= t[2] * t[0] && (a + 1) * m <= (t[3] + 1) * t[0] && (b + 1) * m <= (t[4] + 1) * t[0]) continue;
+      ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${b}/${a}`, T => { T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 8; const x = a * m - N, yy = N - b * m, q = [[x, yy], [x + m, yy], [x + m, yy - m], [x, yy - m]].map(p => qua(...p)), g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(q.flatMap(p => [p[0], y, p[1]]), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 2, 0, 2, 1]);
+        const o = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: T })); o.receiveShadow = true; NV.add(o); ve() }) } }) }
+let cayM = []; // cây ngoài ranh dự án chỉ hiện khi tắt vệ tinh
+function doiNen(b) { veTinh = b; NV.visible = b; const m = nen.material; m.alphaMap = b ? vung : null; m.transparent = b; m.needsUpdate = true; rong.material.color.set(b ? '#5d6b54' : '#e4e8e1'); cayM.forEach(c => c.count = b ? D.cayTrong : D.cay.length / 3); $('#vt').setAttribute('aria-pressed', b); $('#ng').hidden = !b; ve() }
+$('#vt').onclick = () => doiNen(!veTinh);
 
 /* ---------- dựng hình ---------- */
 const dt = p => { let a = 0; for (let i = 0; i < p.length; i++) { const b = p[(i + 1) % p.length]; a += p[i][0] * b[1] - b[0] * p[i][1] } return a / 2 };
@@ -111,7 +129,7 @@ function lon(p, k) { const c = tam(p); return p.map(q => [c[0] + (q[0] - c[0]) *
 const nuoc = (() => { const k = new Khoi; k.mat(D.ho, .06, mauc('#2b93b6'), -1); const m = k.luoi(new THREE.MeshPhongMaterial({ color: '#2b93b6', shininess: 90, specular: '#9fd4e6', transparent: true, opacity: .55 })); m.castShadow = false; return m })(); sc.add(nuoc);
 { const n = D.cay.length / 3, g = new THREE.IcosahedronGeometry(2.6, 1); g.scale(1, 1.15, 1); g.translate(0, 4.2, 0); const th = new THREE.CylinderGeometry(.25, .35, 2.6, 5); th.translate(0, 1.3, 0);
   const L = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true }), n), K = new THREE.InstancedMesh(th, new THREE.MeshLambertMaterial({ color: '#7a5c42' }), n), o = new THREE.Object3D, xanh = ['#5f9a4b', '#6fa957', '#4f8a45', '#83b565'].map(mauc);
-  for (let i = 0; i < n; i++) { const s = D.cay[i * 3 + 2]; o.position.set(D.cay[i * 3], 0, D.cay[i * 3 + 1]); o.rotation.y = i * 1.7; o.scale.setScalar(s); o.updateMatrix(); L.setMatrixAt(i, o.matrix); K.setMatrixAt(i, o.matrix); L.setColorAt(i, xanh[i % 4]) } L.castShadow = true; nhom3.add(L, K) }
+  for (let i = 0; i < n; i++) { const s = D.cay[i * 3 + 2]; o.position.set(D.cay[i * 3], 0, D.cay[i * 3 + 1]); o.rotation.y = i * 1.7; o.scale.setScalar(s); o.updateMatrix(); L.setMatrixAt(i, o.matrix); K.setMatrixAt(i, o.matrix); L.setColorAt(i, xanh[i % 4]) } L.castShadow = true; nhom3.add(L, K); cayM = [L, K]; doiNen(true) }
 sun.shadow.autoUpdate = true;
 
 /* ---------- nhãn ---------- */
@@ -125,7 +143,7 @@ function datNhan() { const ds = []; const w = view.clientWidth, h = view.clientH
   if (chu3) { const v = cam.position.distanceTo(ctl.target) < 430; chu3.visible = v; chu2.visible = cam.position.distanceTo(ctl.target) < 620 } }
 
 /* ---------- vẽ theo nhu cầu ---------- */
-let can = 1, bong = 1, di = null, kieu = '3d'; function ve() { can = 1 }
+var can = 1, bong = 1, di = null, kieu = '3d'; function ve() { can = 1 }
 function co() { const w = view.clientWidth, h = view.clientHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ve() } addEventListener('resize', co);
 ctl.addEventListener('change', ve); ctl.addEventListener('start', () => di = null);
 function bay(c, xa, y = 0, huong) { const t1 = new THREE.Vector3(c[0], y, c[1]), v = huong || cam.position.clone().sub(ctl.target).normalize(); if (kieu === '2d') v.set(0, 1, .0001); else if (!huong) { v.y = Math.max(v.y, .62); v.normalize() } di = { a: cam.position.clone(), b: t1.clone().addScaledVector(v, xa), t0: ctl.target.clone(), t1, s: performance.now() }; ve() }
@@ -134,8 +152,8 @@ function toan() { const a = cam.aspect, r = a < 1.15 ? 930 : kieu === '2d' ? 111
 (function vong(t) { requestAnimationFrame(vong); if (di) { const k = Math.min(1, (performance.now() - di.s) / 750), e = 1 - (1 - k) ** 3; cam.position.lerpVectors(di.a, di.b, e); ctl.target.lerpVectors(di.t0, di.t1, e); if (k === 1) di = null; can = 1 }
   ctl.update(); ctl.target.x = Math.min(600, Math.max(-560, ctl.target.x)); ctl.target.z = Math.min(380, Math.max(-320, ctl.target.z));
   if (can) { can = 0; sun.shadow.needsUpdate = !!bong; ren.render(sc, cam); datNhan() } })();
-function doi(m) { kieu = m; document.querySelectorAll('#che button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); const h = m === '2d'; nhom3.visible = !h; nhom2.visible = h; for (const k in TOA) { TOA[k].g.scale.y = h ? .01 : 1; TOA[k].nh.p.y = h ? 4 : TOA[k].cao + 14 } ctl.enableRotate = !h; ctl.mouseButtons.LEFT = h ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; ctl.touches.ONE = h ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; ctl.screenSpacePanning = h; toan() }
-document.querySelectorAll('#che button').forEach(b => b.onclick = () => doi(b.dataset.m));
+function doi(m) { kieu = m; document.querySelectorAll('#che [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); const h = m === '2d'; nhom3.visible = !h; nhom2.visible = h; for (const k in TOA) { TOA[k].g.scale.y = h ? .01 : 1; TOA[k].nh.p.y = h ? 4 : TOA[k].cao + 14 } ctl.enableRotate = !h; ctl.mouseButtons.LEFT = h ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; ctl.touches.ONE = h ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; ctl.screenSpacePanning = h; toan() }
+document.querySelectorAll('#che [data-m]').forEach(b => b.onclick = () => doi(b.dataset.m));
 $('#zfit').onclick = () => { dong(); toan() }; const thu = k => { const v = cam.position.clone().sub(ctl.target), l = Math.min(1990, Math.max(50, v.length() * k)); di = { a: cam.position.clone(), b: ctl.target.clone().add(v.setLength(l)), t0: ctl.target.clone(), t1: ctl.target.clone(), s: performance.now() - 300 }; ve() }; $('#zin').onclick = () => thu(.62); $('#zout').onclick = () => thu(1.6);
 
 /* ---------- chọn căn ---------- */
@@ -193,4 +211,4 @@ $('#mau').innerHTML = Object.entries(MAU).map(([k, c]) => `<span><i class="o" st
 co(); ctl.target.set(5, 0, 5); cam.position.copy(GOC).multiplyScalar(1500); loc(); $('#tai').remove(); toan();
 const c0 = new URLSearchParams(location.search).get('can'); if (c0) setTimeout(() => tim(c0), 250);
 $('#phong').onclick = e => { if (!e.target.closest('a,img')) $('#phong').hidden = true }; addEventListener('keydown', e => { if (e.key === 'Escape') $('#phong').hidden = true });
-window.__gb = { TOA, LO, doi, moToa, tim, bay, cam, ctl, ren };
+window.__gb = { NV, doiNen, TOA, LO, doi, moToa, tim, bay, cam, ctl, ren };
