@@ -1,5 +1,4 @@
 import * as T from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {K,CX,CY,H1,H,layout,OFFICE,TREES} from './hinh-hoc.js?v=2';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"S6A0812":{"tt":"con|check|ban","gia":4200}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, không đưa tên đại lý.
 const tai=(u,o)=>fetch(u,o).then(r=>r.json()),G='nen-symphony.webp?v=1';
@@ -38,8 +37,9 @@ const VT=new T.Group,tinh=map.classList.contains('tinh');sc.add(VT);
 const mb=nen('nen-op.webp?v=1',true);let mb0=null,veTinh=true;
 if(!tinh){const R0=20037508.342789244,X0=11790693.3,Y0=2397674.6,px=(x,y)=>{const dx=x-X0,dy=y-Y0;return[952.9041+2.2392363*dx-4.2443411*dy,543.2529-4.2443411*dx-2.2392363*dy]};
  const ld=new T.TextureLoader;ld.setCrossOrigin('anonymous');
- for(const[z,n,y]of[[16,3,-1],[18,3,-.7],[19,3,-.4]]){const m=2*R0/2**z,cx=Math.floor((X0+R0)/m),cy=Math.floor((R0-Y0)/m);
-  for(let i=cx-n;i<=cx+n;i++)for(let j=cy-n;j<=cy+n;j++)ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+ const vung=(z,n)=>{const m=2*R0/2**z,cx=Math.floor((X0+R0)/m),cy=Math.floor((R0-Y0)/m);return{m,cx,cy,k:[(cx-n)*m,(cy-n)*m,(cx+n+1)*m,(cy+n+1)*m]}};
+ for(const[z,n,y,tr]of[[16,3,-1,18],[18,3,-.7,19],[19,3,-.4,0]]){const{m,cx,cy}=vung(z,n),k=tr&&vung(tr,3).k;
+  for(let i=cx-n;i<=cx+n;i++)for(let j=cy-n;j<=cy+n;j++)if(!(k&&i*m>=k[0]&&j*m>=k[1]&&(i+1)*m<=k[2]&&(j+1)*m<=k[3]))ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
    const x0=i*m-R0,y0=R0-j*m,q=[[x0,y0],[x0+m,y0],[x0+m,y0-m],[x0,y0-m]].map(p=>px(...p)),g=new T.BufferGeometry;
    g.setAttribute('position',new T.Float32BufferAttribute(q.flatMap(p=>[X(p),y,Z(p)]),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);
    VT.add(new T.Mesh(g,new T.MeshBasicMaterial({map:t,side:T.DoubleSide})));ve()})}}
@@ -98,23 +98,59 @@ function to(){for(const t of TW){const fs=tangs(t),cut=S.t==t&&S.f?fs.indexOf(S.
       for(let j=0;j<3;j++)c.setXYZ(i*3+j,k.r,k.g,k.b)});c.needsUpdate=true})}
   R.shadowMap.needsUpdate=true;ve()}
 // ---------- máy quay ----------
-const oc=new OrbitControls(cam,R.domElement);oc.maxPolarAngle=1.45;oc.minDistance=50;oc.maxDistance=800;oc.screenSpacePanning=false;oc.addEventListener('change',()=>ve());
+// Điều khiển riêng: 1 ngón xoay và nghiêng (2D: kéo), 2 ngón phóng, kéo, vặn xoay; chuột phải hoặc Shift để kéo, lăn để phóng.
+const oc={target:new T.Vector3,az:0,ph:.9,d:360,min:40,max:800,getAzimuthalAngle(){return this.az},
+  update(){this.ph=d2?.0001:Math.min(1.5,Math.max(.03,this.ph));this.d=Math.min(this.max,Math.max(this.min,this.d));for(const k of['x','z'])this.target[k]=Math.min(420,Math.max(-420,this.target[k]));
+    const s=Math.sin(this.ph)*this.d;cam.position.set(this.target.x+s*Math.sin(this.az),this.target.y+Math.cos(this.ph)*this.d,this.target.z+s*Math.cos(this.az));cam.lookAt(this.target);ve()},
+  xoay(dx,dy){const h=map.clientHeight;if(d2)return;this.az-=dx*5/h;this.ph-=dy*3.2/h},
+  keo(dx,dy){const k=2*this.d*Math.tan(cam.fov*Math.PI/360)/map.clientHeight,s=Math.sin(this.az),c=Math.cos(this.az),f=dy*k/Math.max(.35,Math.cos(this.ph));this.target.x-=c*dx*k+s*f;this.target.z-=-s*dx*k+c*f}};
 let xin=0,v3=new T.Vector3;
-function ve(){if(!xin)xin=requestAnimationFrame(()=>{xin=0;R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;
+const ng=new Map;let dn=null,vt=null,tr=0,chuot=0;
+const dung=()=>{vt=null;cancelAnimationFrame(tr)};
+const truot=()=>{if(!vt)return;vt[0]*=.92;vt[1]*=.92;if(Math.hypot(...vt)<.25){vt=null;return}oc[vt[2]](vt[0],vt[1]);oc.update();tr=requestAnimationFrame(truot)};
+const doi2=()=>{const[a,b]=[...ng.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,l:Math.max(10,Math.hypot(b.x-a.x,b.y-a.y)),g:Math.atan2(b.y-a.y,b.x-a.x)}};
+map.addEventListener('pointerdown',e=>{if(tinh||e.target.closest('#ct,#tg,#xo'))return;
+  if(e.isPrimary)ng.clear(); // ngón đầu tiên: xoá dấu vết ngón cũ nếu trình duyệt quên báo nhấc tay
+  dung();ng.set(e.pointerId,{x:e.clientX,y:e.clientY,t:e.timeStamp});dn=ng.size==1?[e.clientX,e.clientY]:null;chuot=e.pointerType=='mouse'&&(e.button==2||e.button==1||e.shiftKey);
+  if(e.pointerType=='mouse')e.preventDefault();document.activeElement?.blur?.()});
+addEventListener('pointermove',e=>{const p=ng.get(e.pointerId);if(!p)return;if(e.pointerType=='mouse'&&!e.buttons){ng.clear();return}
+  if(ng.size==1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<7)return;dn=null;const k=d2||chuot?'keo':'xoay';oc[k](dx,dy);
+    const n=Math.max(.5,(e.timeStamp-p.t)/16.7);vt=[dx/n,dy/n,k];p.x=e.clientX;p.y=e.clientY;p.t=e.timeStamp}
+  else{const a=doi2();p.x=e.clientX;p.y=e.clientY;const b=doi2();let g=b.g-a.g;if(g>Math.PI)g-=2*Math.PI;if(g<-Math.PI)g+=2*Math.PI;oc.d*=a.l/b.l;oc.az+=g;oc.keo(b.x-a.x,b.y-a.y);vt=null}
+  oc.update()});
+const nha=e=>{if(!ng.delete(e.pointerId))return;if(ng.size){vt=null;for(const p of ng.values())p.t=e.timeStamp;return}
+  if(dn&&e.type=='pointerup')cham(e);else if(vt&&e.type=='pointerup'){vt=vt.map(v=>typeof v=='number'?Math.max(-45,Math.min(45,v)):v);tr=requestAnimationFrame(truot)}dn=null};
+addEventListener('pointerup',nha);addEventListener('pointercancel',nha);addEventListener('blur',()=>ng.clear());
+map.addEventListener('wheel',e=>{if(tinh||e.target.closest('#tg'))return;e.preventDefault();dung();oc.d*=Math.exp(Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?20:1)))*.0035);oc.update()},{passive:false});
+map.addEventListener('contextmenu',e=>e.preventDefault());
+for(const k of['gesturestart','gesturechange'])map.addEventListener(k,e=>e.preventDefault(),{passive:false});
+map.addEventListener('touchmove',e=>{if(!e.target.closest('#tg')&&e.cancelable)e.preventDefault()},{passive:false});
+// nút xoay: giữ để xoay liên tục
+{let h=0;const di={t:[-7,0],p:[7,0],l:[0,6],x:[0,-6]};const het=()=>{cancelAnimationFrame(h);h=0};
+ $('xo').addEventListener('pointerdown',e=>{const k=di[e.target.closest('button')?.dataset.x];if(!k)return;e.preventDefault();dung();het();const b=()=>{oc.xoay(...k);oc.update();h=requestAnimationFrame(b)};b()});
+ for(const k of['pointerup','pointercancel','blur'])addEventListener(k,het);
+ $('xo').onclick=e=>{const k=di[e.target.closest('button')?.dataset.x];if(k&&!e.detail){oc.xoay(k[0]*8,k[1]*8);oc.update()}}}
+// quay lại tab hoặc máy thu hồi bộ nhớ đồ hoạ: vẽ lại
+const lai=()=>{if(document.hidden)return;ng.clear();cancelAnimationFrame(xin);xin=0;R.shadowMap.needsUpdate=true;ve()};
+document.addEventListener('visibilitychange',lai);addEventListener('pageshow',lai);R.domElement.addEventListener('webglcontextrestored',()=>setTimeout(lai,50));
+// máy yếu: tự giảm độ nét khi xoay bị giật
+let truoc=0,cham3=0,net=Math.min(devicePixelRatio,2);
+function doToc(t){const x=t-truoc;truoc=t;if(x>250||x<1||!(ng.size||vt))return;cham3=x>30?cham3+1:Math.max(0,cham3-1);if(cham3>12&&net>1){cham3=0;net=Math.max(1,net-.5);R.setPixelRatio(net)}}
+function ve(){if(!xin)xin=requestAnimationFrame(t=>{xin=0;doToc(t);R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;
   for(const l of lbl){v3.copy(l.v);if(l.t==S.t&&S.f&&l.t)v3.y=F[S.t][S.f].y+8;v3.project(cam);l.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`;l.b.style.display=v3.z<1?'':'none'}
   $('kim').setAttribute('transform',`rotate(${-45+oc.getAzimuthalAngle()*180/Math.PI})`)})}
 const le=()=>tinh?0:76/Math.max(map.clientWidth,300);
 function xa(w=210,h=150){const a=Math.tan(cam.fov*Math.PI/360);return Math.max(h/2/a,w/2/a/cam.aspect/(1-le()))}
-function nhin(tx,tz,d,dir,y=0){oc.target.set(tx,y,tz);cam.position.copy(dir).normalize().multiplyScalar(d).add(oc.target);oc.update();ve()}
+function nhin(tx,tz,d,dir,y=0){oc.target.set(tx,y,tz);dung();oc.d=d;oc.az=Math.atan2(dir.x,dir.z);oc.ph=Math.acos(dir.y/dir.length());oc.update()}
 const D3=new T.Vector3(.42,.78,1),D4=new T.Vector3(.16,1.5,1),D5=new T.Vector3(1,1.7,.3),DD=new T.Vector3(0,1,.0001);
 function toan(){nhin(d2?-12:-12,d2?0:6,xa(d2?318:262,d2?232:192),d2?DD:D3)}
 function gan(t){const l=lbl.find(x=>x.t==t);const y=!d2&&S.f?F[t][S.f].y:0;nhin(l.v.x*.95,l.v.z*.95+(t[1]=='6'?8:0),xa(...(S.f?[122,104]:[160,122])),d2?DD:S.f?(t=='S5'?D5:D4):D3,y)}
-function kieu(b){d2=b;$('b2').classList.toggle('on',b);$('b3').classList.toggle('on',!b);oc.enableRotate=!b;cam.fov=b?6:38;cam.far=b?9000:5000;cam.near=b?200:2;oc.minDistance=b?400:50;oc.maxDistance=b?6000:800;sc.fog=b?null:new T.Fog('#cfd9df',700,1900);cam.updateProjectionMatrix();to();toan()}
+function kieu(b){d2=b;$('b2').classList.toggle('on',b);$('b3').classList.toggle('on',!b);$('xo').hidden=b;cam.fov=b?6:38;cam.far=b?9000:5000;cam.near=b?200:2;oc.min=b?400:40;oc.max=b?6000:800;sc.fog=b?null:new T.Fog('#cfd9df',700,1900);cam.updateProjectionMatrix();to();toan()}
 $('b2').onclick=()=>kieu(true);$('b3').onclick=()=>kieu(false);$('br').onclick=()=>{S.f=S.u=null;toan();cap()};$('vt').onclick=()=>doiNen(!veTinh);
 let first=true;const ro=new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(map.classList.contains('tinh'))return;R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';cam.aspect=w/h;tinh||cam.setViewOffset(w,h,-38,0,w,h);cam.updateProjectionMatrix();if(first){first=false;S.f?gan(S.t):toan()}ve()});ro.observe(map);
-let dn;R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
-R.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const r=R.domElement.getBoundingClientRect(),rc=new T.Raycaster;
-  rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const h=rc.intersectObjects(FL.filter(m=>m.visible))[0];if(h&&h.object.geometry.userData[h.faceIndex])chonCan(h.object.geometry.userData[h.faceIndex],false)});
+function cham(e){for(const l of lbl){if(!l.t||l.b.style.display=='none')continue;const q=l.b.getBoundingClientRect();if(e.clientX>q.left-4&&e.clientX<q.right+4&&e.clientY>q.top-6&&e.clientY<q.bottom+6)return chonToa(l.t)}
+  const r=R.domElement.getBoundingClientRect(),rc=new T.Raycaster;
+  rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const h=rc.intersectObjects(FL.filter(m=>m.visible))[0];if(h&&h.object.geometry.userData[h.faceIndex])chonCan(h.object.geometry.userData[h.faceIndex],false)}
 // ---------- bảng bên ----------
 function chonToa(t){S.t=t;S.f=S.u=null;gan(t);cap()}
 function chonCan(c,bay=true){const x=ID[c];if(!x)return;const doi=S.t!=x.t;S.t=x.t;S.f=x.f;S.u=c;window.__track&&window.__track('xem_can');if(bay||doi)gan(x.t);cap()}
