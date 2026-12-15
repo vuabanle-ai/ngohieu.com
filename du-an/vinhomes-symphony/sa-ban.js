@@ -18,7 +18,10 @@ const ok=u=>(!S.loai.size||S.loai.has(u[2].split(' ')[0]))&&(!S.huong.size||u[3]
 const mau=u=>{const q=QH[u[1]];return q&&TT[q.tt]?TT[q.tt][1]:coQH?'#b9bec3':COL[u[2]]};
 
 // ---------- 3D ----------
-const map=$('map'),R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));map.prepend(R.domElement);
+const map=$('map');let R;
+try{R=new T.WebGLRenderer({antialias:true})}catch(e){ // máy không có WebGL: hiện mặt bằng tĩnh, bảng bên vẫn dùng bình thường
+  const i=document.createElement('img');i.src=G;i.alt='Tổng mặt bằng Vinhomes Symphony';R={domElement:i,shadowMap:{},setPixelRatio(){},setSize(){},render(){}};map.classList.add('tinh')}
+R.setPixelRatio(Math.min(devicePixelRatio,2));map.prepend(R.domElement);
 const sc=new T.Scene;sc.background=new T.Color('#cfd9df');
 const cam=new T.PerspectiveCamera(38,1,1,2000);
 sc.add(new T.HemisphereLight('#ffffff','#b9bfae',1.9));const sun=new T.DirectionalLight('#fff3df',2.1);sun.position.set(-110,190,120);sun.castShadow=true;
@@ -79,7 +82,7 @@ function toan(){nhin(d2?0:-6,d2?0:4,xa(d2?236:205,d2?174:150),d2?DD:D3)}
 function gan(t){const l=lbl.find(x=>x.t==t);const y=!d2&&S.f?F[t][S.f].y:0;nhin(l.v.x*.95,l.v.z*.95+(t[1]=='6'?8:0),xa(...(S.f?[92,84]:[125,95])),d2?DD:S.f?(t=='S5'?D5:D4):D3,y)}
 function kieu(b){d2=b;$('b2').classList.toggle('on',b);$('b3').classList.toggle('on',!b);oc.enableRotate=!b;cam.fov=b?6:38;cam.far=b?6000:2000;cam.near=b?200:1;oc.maxDistance=b?3500:520;cam.updateProjectionMatrix();to();toan()}
 $('b2').onclick=()=>kieu(true);$('b3').onclick=()=>kieu(false);$('br').onclick=()=>{S.f=S.u=null;toan();cap()};
-let first=true;const ro=new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;R.setSize(w,h,false);R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();if(first){first=false;toan()}ve()});ro.observe(map);
+let first=true;const ro=new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(map.classList.contains('tinh'))return;R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();if(first){first=false;toan()}ve()});ro.observe(map);
 let dn;R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 R.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const r=R.domElement.getBoundingClientRect(),rc=new T.Raycaster;
   rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const h=rc.intersectObjects(FL.filter(m=>m.visible))[0];if(h)chonCan(h.object.geometry.userData[h.faceIndex],false)});
@@ -111,7 +114,6 @@ function cap(){to();const D=DATA.u[S.t],fs=tangs(S.t),all=fs.flatMap(f=>D[f]);
   $('grid').innerHTML=`<tr><th>Tầng</th>${ks.map(k=>`<th>${k}</th>`).join('')}</tr>`+fs.slice().reverse().map(f=>{const m=Object.fromEntries(D[f].map(u=>[u[0],u]));return`<tr><th>${tang(f)}</th>${ks.map(k=>{const u=m[k];return u?`<td class="${ok(u)?'':'off'}"><button data-c="${u[1]}" class="${u[1]==S.u?'sel':''}" style="background:${mau(u)}" aria-label="${u[1]}">${Math.round(u[5])}</button></td>`:'<td></td>'}).join('')}</tr>`}).join('');
   $('grid').onclick=e=>{const c=e.target.dataset.c;if(c)chonCan(c)}}
 $('f').onsubmit=e=>{e.preventDefault();const s=$('q').value.toUpperCase().replace(/[^0-9A-Z]/g,'');if(ID[s]){$('q').setCustomValidity('');chonCan(s);$('q').blur();$('panel').scrollTop=0}else{$('q').setCustomValidity('Không có mã căn này. Ví dụ: S10206, S6A0812');$('q').reportValidity()}};
-$('q').oninput=()=>$('q').setCustomValidity('');
 $('q').oninput=()=>$('q').setCustomValidity('');
 cap();
 {const c=location.hash.slice(1).toUpperCase();if(ID[c])chonCan(c)}
