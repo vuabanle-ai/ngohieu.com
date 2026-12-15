@@ -1,19 +1,21 @@
 # Sinh trang bài viết tổng quan (chuẩn SEO) cho từng dự án: du-an/<thư mục>/tong-quan/index.html
 # Sửa nội dung trong BAI rồi chạy: python3 tools/bai_viet.py
-import json, html, os, re, datetime
+import json, html, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bang_gia as BG
+from bai_viet_them import BAI_THEM, NGAY_VIET
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = 'https://ngohieu.com'
 HOT, HOT_TEL, ZALO = '0914.669.669', '+84914669669', 'https://zalo.me/0914669669'
-NGAY = datetime.date.today()
 GA = open(os.path.join(R, 'du-an/index.html'), encoding='utf-8').read()
 GA = GA[GA.index('<!-- GA4 -->'):GA.index('<!-- /GA4 -->') + len('<!-- /GA4 -->')]
 
 BAI = [
 dict(
- dir='vinhomes-ocean-park-3', name='Vinhomes Ocean Park 3 – The Crown', short='Vinhomes Ocean Park 3',
- title='Vinhomes Ocean Park 3 The Crown: vị trí, phân khu, tiện ích, bảng giá 2026',
- desc='Tổng quan Vinhomes Ocean Park 3 The Crown (Hưng Yên): quy mô 294ha, 8 phân khu thấp tầng, vịnh biển Paradise Bay, bảng giá và quỹ căn liền kề, shophouse, biệt thự cập nhật hằng ngày.',
+ dir='vinhomes-ocean-park-3', dang='2026-12-09', name='Vinhomes Ocean Park 3 – The Crown', short='Vinhomes Ocean Park 3',
+ title='Vinhomes Ocean Park 3 The Crown: vị trí, 8 phân khu, giá 2026',
+ desc='Tổng quan Vinhomes Ocean Park 3 The Crown (Hưng Yên): quy mô 294ha, 8 phân khu thấp tầng, vịnh biển Paradise Bay, bảng giá và quỹ căn mới.',
  img='/du-an/vinhomes-ocean-park-3/anh-ocean-park-3.jpg', area='Văn Giang – Văn Lâm, Hưng Yên',
  kv=[('Tên thương mại','Vinhomes Ocean Park 3 – The Crown (còn gọi Vinhomes Đại An)'),('Chủ đầu tư','Vinhomes (Tập đoàn Vingroup)'),
      ('Vị trí','Xã Như Quỳnh và xã Nghĩa Trụ, Hưng Yên (trước sáp nhập: huyện Văn Lâm và Văn Giang)'),('Quy mô','294 ha'),
@@ -60,9 +62,9 @@ dict(
       ('Ocean Park 3 thuộc Hà Nội hay Hưng Yên?','Dự án thuộc tỉnh Hưng Yên, nằm trên xã Như Quỳnh và xã Nghĩa Trụ (trước sáp nhập là huyện Văn Lâm và Văn Giang), giáp ranh phía Đông Hà Nội.'),
       ('Xem quỹ căn và giá Ocean Park 3 mới nhất ở đâu?','Trên sa bàn Vinhomes Ocean Park 3 tại ngohieu.com, quỹ căn và giá được cập nhật tự động từ bảng hàng đại lý nhiều lần mỗi ngày. Có thể gọi hoặc nhắn Zalo 0914.669.669 để được tư vấn căn cụ thể.')]),
 dict(
- dir='Vinhomes-Global-Gate-Co-Loa', name='Vinhomes Global Gate – Vin Cổ Loa', short='Vinhomes Cổ Loa',
- title='Vinhomes Global Gate Cổ Loa: vị trí, 3 phân khu, tiện ích, bảng giá 2026',
- desc='Tổng quan Vinhomes Global Gate (Vin Cổ Loa, Đông Anh): quy mô 385ha trên trục Trường Sa, 3 phân khu Tinh Hoa – Thịnh Vượng – Cát Tường, liền kề, biệt thự, shophouse; quỹ căn và giá cập nhật hằng ngày.',
+ dir='Vinhomes-Global-Gate-Co-Loa', dang='2026-12-09', name='Vinhomes Global Gate – Vin Cổ Loa', short='Vinhomes Cổ Loa',
+ title='Vinhomes Global Gate Cổ Loa: vị trí, 3 phân khu, giá 2026',
+ desc='Tổng quan Vinhomes Cổ Loa (Global Gate, Đông Anh): 385ha trên đường Trường Sa, 3 phân khu Tinh Hoa, Thịnh Vượng, Cát Tường, giá và quỹ căn mới.',
  img='/du-an/Vinhomes-Global-Gate-Co-Loa/anh-co-loa.jpg', area='Cổ Loa, Đông Anh, Hà Nội',
  kv=[('Tên thương mại','Vinhomes Global Gate (thường gọi Vinhomes Cổ Loa, Vin Cổ Loa)'),('Chủ đầu tư','Vinhomes (Tập đoàn Vingroup)'),
      ('Vị trí','Mặt đường Trường Sa, Đông Anh, Hà Nội – cạnh Trung tâm Hội chợ Triển lãm Quốc gia'),('Quy mô','≈ 385 ha'),
@@ -110,9 +112,9 @@ dict(
       ('Vinhomes Cổ Loa có mấy phân khu thấp tầng?','Ba phân khu: Tinh Hoa, Thịnh Vượng và Cát Tường, cùng các khu shophouse thương mại.'),
       ('Xem quỹ căn Vinhomes Cổ Loa còn hàng ở đâu?','Trên sa bàn Vinhomes Global Gate Cổ Loa tại ngohieu.com, quỹ căn cập nhật tự động từ bảng hàng đại lý. Gọi hoặc nhắn Zalo 0914.669.669 để được tư vấn.')]),
 dict(
- dir='Vinhomes-King-Park', name='Vinhomes King Park', short='Vinhomes King Park',
- title='Vinhomes King Park Bắc Ninh: vị trí, mặt bằng, tiện ích, thông tin mở bán 2026',
- desc='Tổng quan Vinhomes King Park (phường Kinh Bắc, Bắc Ninh): quy mô 268,8ha bên sông Cầu, sân golf và quần thể thể thao, phân khu Thời Đại – Hưng Thịnh, mặt bằng từng căn và thông tin mở bán mới nhất.',
+ dir='Vinhomes-King-Park', dang='2026-12-09', name='Vinhomes King Park', short='Vinhomes King Park',
+ title='Vinhomes King Park Bắc Ninh: vị trí, mặt bằng, thông tin mở bán',
+ desc='Tổng quan Vinhomes King Park, Kinh Bắc, Bắc Ninh: 268,8ha bên sông Cầu, sân golf, phân khu Thời Đại, Hưng Thịnh, mặt bằng và thông tin mở bán.',
  img='/du-an/Vinhomes-King-Park/anh-king-park.jpg', area='Phường Kinh Bắc, Bắc Ninh',
  kv=[('Tên thương mại','Vinhomes King Park'),('Tên pháp lý','Khu đô thị mới phía Tây Bắc thành phố Bắc Ninh – Khu 1'),
      ('Chủ đầu tư','Liên danh nhà đầu tư do Tập đoàn Vingroup đại diện · Đối tác chiến lược: MIK Group'),
@@ -148,32 +150,55 @@ dict(
       ('Vinhomes King Park và Vinhomes Bắc Ninh có khác nhau không?','Khác nhau. Vinhomes Bắc Ninh là dự án trước đó của Vingroup tại Bắc Ninh; Vinhomes King Park là đại đô thị thứ hai, quy mô gần 270ha bên sông Cầu.')]),
 ]
 
+for b in BAI: b.setdefault('ngay', '2026-12-16')
+for b in BAI_THEM: b.setdefault('ngay', NGAY_VIET)
+BAI += BAI_THEM
+
 E = lambda s: html.escape(s, quote=True)
+
+def bang_gia(b):
+    """Bảng giá tham khảo tự tính từ quỹ căn đang còn; trả về (html, câu hỏi, ngày ISO)."""
+    x = BG.lay(b['dir'])
+    if not x: return '', None, None
+    ng, rows = x
+    tr = ''.join(f'<tr><td>{E(l)}</td><td><b>{BG.khoang(p, q, BG.ty)}</b></td><td>{BG.khoang(a, c, BG.m2)}</td><td class="sl">{n}</td></tr>' for l, n, a, c, p, q in rows)
+    h = (f'<h2 id="bang-gia">Bảng giá {E(b["short"])} tham khảo ({ng})</h2>'
+         f'<div class="cuon"><table class="gia"><thead><tr><th>Loại hình</th><th>Giá (tỷ đồng)</th><th>Diện tích (m²)</th><th class="sl">Số căn có giá</th></tr></thead><tbody>{tr}</tbody></table></div>'
+         f'<p class="nho">Tổng hợp từ các căn còn trên bảng hàng ngày {ng}. Giá thật tùy vị trí, hướng, kiểu bàn giao và phương án thanh toán của từng căn.</p>')
+    tu = min(r[4] for r in rows); l0 = min(rows, key=lambda r: r[4])[0]
+    hoi = (f'Giá {b["short"]} hiện nay bao nhiêu?', 'Theo quỹ căn ngày ' + ng + ': ' + '; '.join(f'{l} {BG.khoang(p, q, BG.ty)} tỷ đồng' for l, n, a, c, p, q in rows) + '. Giá từng căn xem trên sa bàn hoặc hỏi Zalo 0914.669.669.')
+    return h, hoi, '-'.join(reversed(ng.split('/')))
 CSS = '''<style>
 .art{max-width:820px;margin:auto;padding:26px 0 60px}.crumb{font-size:13.5px;color:var(--mut);margin:0 0 10px}.crumb a{color:inherit}
 .art h1{font-size:clamp(28px,3.6vw,40px);line-height:1.2;font-weight:800;margin:0 0 10px}.art .meta{color:var(--mut);font-size:14px;margin:0 0 18px}
 .art .hero-img{border-radius:16px;overflow:hidden;margin:0 0 20px;aspect-ratio:16/9;background:var(--soft)}.art .hero-img img{width:100%;height:100%;object-fit:cover}
 .art h2{font-size:24px;margin:34px 0 10px;line-height:1.3}.art p,.art li{font-size:16.5px}.art a{color:var(--red)}
+.art .cuon{overflow-x:auto}.art .gia th{width:auto;white-space:nowrap}.art .gia td:not(:first-child),.art .gia th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:560px){.art .gia .sl{display:none}.art .gia th,.art .gia td{padding:9px 7px;font-size:14.5px}}.cta .btn{white-space:normal;text-align:center;line-height:1.3;padding:8px 18px}
+.art .nho{font-size:14px;color:var(--mut)}
 .art table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15.5px}.art th,.art td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}.art th{width:34%;background:var(--soft);font-weight:700}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.cta .btn{min-height:46px}.btn.red{background:var(--red);color:#fff}.btn.ghost{border:2px solid var(--line);background:#fff;color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.cta .btn{min-height:46px;white-space:normal;text-align:center;line-height:1.3}.btn.red{background:var(--red);color:#fff}.btn.ghost{border:2px solid var(--line);background:#fff;color:var(--ink)}
 .art details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}.art summary{font-weight:700;cursor:pointer}
 .box{background:var(--soft);border-radius:16px;padding:18px 20px;margin:28px 0}.box h2{margin-top:0}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.more a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:600;background:#fff}
 </style>'''
 
 def page(b, others):
+    gia, hoi, ngay_gia = bang_gia(b)
+    faq_ds = ([hoi] if hoi else []) + list(b['faq'])
+    ngay = max(b['ngay'], ngay_gia or '')
+    ngay_vn = '/'.join(reversed(ngay.split('-')))
     url = f"/du-an/{b['dir']}/tong-quan/"; sab = f"/du-an/{b['dir']}/"
     ld = [
      {"@context":"https://schema.org","@type":"Article","headline":b['title'],"description":b['desc'],"image":B+b['img'],
-      "datePublished":"2026-12-09","dateModified":NGAY.isoformat(),"inLanguage":"vi","mainEntityOfPage":B+url,
+      "datePublished":b.get("dang", "2026-12-16"),"dateModified":ngay,"inLanguage":"vi","mainEntityOfPage":B+url,
       "author":{"@type":"Person","name":"Ngô Hiếu","url":B+"/"},"publisher":{"@type":"Organization","name":"ngohieu.com","logo":{"@type":"ImageObject","url":B+"/assets/hero.jpg"}},
       "about":{"@type":"Place","name":b['name'],"address":{"@type":"PostalAddress","addressLocality":b['area'],"addressCountry":"VN"}}},
-     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in b['faq']]},
+     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq_ds]},
      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":B+u} for i,(n,u) in enumerate([('Trang chủ','/'),('Dự án','/du-an/'),(b['short'],sab),('Tổng quan',url)])]}]
     kv = ''.join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k,v in b['kv'])
-    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in b['faq'])
+    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq_ds)
     cta = f'<div class="cta"><a class="btn red" href="{sab}">Mở sa bàn &amp; quỹ căn {E(b["short"])}</a><a class="btn ghost" href="tel:{HOT_TEL}">Gọi {HOT}</a><a class="btn ghost" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></div>'
-    more = ''.join(f'<a href="/du-an/{o["dir"]}/tong-quan/">{E(o["short"])}</a>' for o in others)
+    more = ''.join(f'<a href="/du-an/{o["dir"]}/tong-quan/">{E(o["short"])}</a>' for o in others[:9])
     return f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -189,27 +214,28 @@ def page(b, others):
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 {CSS}
 <script src="/assets/chong-copy.js?v=1"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <a class="logo" href="/"><i>N</i><span>Ngô Hiếu<small>Có "hiếu" với nhà</small></span></a>
- <nav class="menu" aria-label="Menu chính"><a class="on" href="/du-an/">Dự án</a><a href="/tim-can-re/">Tìm căn rẻ</a><a href="{sab}">Sa bàn</a></nav>
+ <nav class="menu" aria-label="Menu chính"><a class="on" href="/du-an/">Dự án</a><a href="/gui-ban-cho-thue/">Gửi bán/cho thuê</a></nav>
  <a class="btn red" href="{sab}">Mở sa bàn</a>
 </div></header>
 <main class="wrap"><article class="art">
 <p class="crumb"><a href="/">Trang chủ</a> › <a href="/du-an/">Dự án</a> › <a href="{sab}">{E(b['short'])}</a> › Tổng quan</p>
 <h1>{E(b['title'])}</h1>
-<p class="meta">Ngô Hiếu – Cố vấn BĐS cao cấp · Cập nhật {NGAY.strftime('%d/%m/%Y')}</p>
-<div class="hero-img"><img src="{b['img']}" alt="Phối cảnh {E(b['name'])}" width="1280" height="720"></div>
+<p class="meta">Ngô Hiếu – Cố vấn BĐS cao cấp · Cập nhật {ngay_vn}</p>
+<div class="hero-img"><img src="{b['img']}" alt="Phối cảnh {E(b['name'])}" width="1280" height="720" fetchpriority="high"></div>
 <p><b>{E(b['desc'])}</b></p>
 {cta}
 <h2>Thông tin tổng quan {E(b['short'])}</h2>
 <table>{kv}</table>
+{gia}
 {b['body']}
-<div class="box"><h2>Xem quỹ căn {E(b['short'])} còn hàng</h2><p>Mở sa bàn để xem mã từng căn, giá và tình trạng còn hàng, cập nhật từ bảng hàng đại lý nhiều lần mỗi ngày.</p>{cta}</div>
+<div class="box"><h2>Xem từng căn {E(b['short'])} trên sa bàn</h2><p>Mở sa bàn để xem vị trí, diện tích và thông số của từng mã căn. Cần tư vấn căn cụ thể, anh chị gọi hoặc nhắn Zalo {HOT}.</p>{cta}</div>
 <h2>Câu hỏi thường gặp về {E(b['short'])}</h2>
 {faq}
 <h2>Dự án khác</h2>
@@ -230,19 +256,19 @@ def page(b, others):
 # Nút "Bài tổng quan" trên thanh công cụ sa bàn
 NUT = '<!-- TQ --><a href="tong-quan/" style="display:inline-flex;align-items:center;text-decoration:none;border:0;background:var(--pan);border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.12);white-space:nowrap;color:inherit">Tổng quan dự án</a><!-- /TQ -->'
 
-for b in BAI:
-    d = os.path.join(R, 'du-an', b['dir'], 'tong-quan'); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(b, [o for o in BAI if o is not b]))
-    f = os.path.join(R, 'du-an', b['dir'], 'index.html'); h = open(f, encoding='utf-8').read()
-    h = re.sub(r'<!-- TQ -->.*?<!-- /TQ -->', '', h, flags=re.S)
-    h = h.replace('<button id="bInfo">Thông tin</button>', NUT + '<button id="bInfo">Thông tin</button>', 1)
-    open(f, 'w', encoding='utf-8').write(h)
+def chay():
+    for i, b in enumerate(BAI):
+        d = os.path.join(R, 'du-an', b['dir'], 'tong-quan'); os.makedirs(d, exist_ok=True)
+        khac = BAI[i+1:] + BAI[:i]
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(b, khac))
+        f = os.path.join(R, 'du-an', b['dir'], 'index.html'); h = open(f, encoding='utf-8').read()
+        h2 = re.sub(r'<!-- TQ -->.*?<!-- /TQ -->', '', h, flags=re.S)
+        if '<button id="bInfo">Thông tin</button>' in h2:
+            h2 = h2.replace('<button id="bInfo">Thông tin</button>', NUT + '<button id="bInfo">Thông tin</button>', 1)
+        elif '<!-- TQ-CHO -->' in h2:
+            h2 = h2.replace('<!-- TQ-CHO -->', '<!-- TQ-CHO --><!-- TQ --><a class="tq" href="tong-quan/">Tổng quan dự án</a><!-- /TQ -->', 1)
+        if h2 != h: open(f, 'w', encoding='utf-8').write(h2)
+    return [b['dir'] for b in BAI]
 
-# Thêm vào sitemap
-sm = os.path.join(R, 'sitemap.xml'); s = open(sm, encoding='utf-8').read()
-for b in BAI:
-    u = f"{B}/du-an/{b['dir']}/tong-quan/"
-    s = re.sub(r'<url><loc>' + re.escape(u) + r'</loc>.*?</url>\n', '', s)
-    s = s.replace('</urlset>', f'<url><loc>{u}</loc><lastmod>{NGAY.isoformat()}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><image:image><image:loc>{B}{b["img"]}</image:loc></image:image></url>\n</urlset>')
-open(sm, 'w', encoding='utf-8').write(s)
-print('Đã tạo', len(BAI), 'bài')
+if __name__ == '__main__':
+    print('Đã tạo', len(chay()), 'bài. Chạy tools/seo.py để cập nhật sitemap.')

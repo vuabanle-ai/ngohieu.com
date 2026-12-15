@@ -1,143 +1,188 @@
-import re, json, os, html, datetime
-R='/home/claude/ngohieu.com'; os.chdir(R)
-B='https://ngohieu.com'; HOT='0914.669.669'
-src=open('assets/projects.js',encoding='utf-8').read()
-P={}
-for m in re.finditer(r"\{id:'([^']*)',name:'([^']*)',dev:'([^']*)',area:'([^']*)'[^\n]*",src):
-    line=m.group(0); g=lambda k:(re.search(k+r":'([^']*)'",line) or [None,''])[1]
-    if g('saban'): P[g('saban')]=dict(name=m.group(2),dev=m.group(3),area=m.group(4),img=g('img'),note=g('note'),type=g('type'))
-# Tiêu đề + cụm từ khoá chính cho từng trang (khách hay gõ: bảng giá, quỹ căn, mặt bằng, sa bàn)
-T={
-'/du-an/Happy-Home-Pho-Hien/':('Phố Hiến Heritage Collection (Happy Home) – Bảng giá, quỹ căn, sa bàn','Happy Home Phố Hiến','Vinhomes Phố Hiến'),
-'/du-an/vinhomes-ocean-park/':('Vinhomes Ocean Park 1 Gia Lâm – Sa bàn, quỹ căn Masteri Lakeside, Masteri Waterfront','Vinhomes Ocean Park 1','OCP1'),
-'/du-an/vinhomes-ocean-park-2/':('Vinhomes Ocean Park 2 The Empire – Bảng giá, quỹ căn, mặt bằng','Vinhomes Ocean Park 2','OCP2'),
-'/du-an/vinhomes-ocean-park-3/':('Vinhomes Ocean Park 3 The Crown – Bảng giá, quỹ căn, mặt bằng','Vinhomes Ocean Park 3','OCP3'),
-'/du-an/vinhomes-riverside/':('Biệt thự Vinhomes Riverside & The Harmony – Quỹ căn chuyển nhượng','Vinhomes Riverside','The Harmony'),
-'/du-an/vinhomes-green-bay/':('Vinhomes Green Bay Mễ Trì – Sa bàn 3D, mặt bằng, mã từng căn','Vinhomes Green Bay','Green Bay Mễ Trì'),
-'/du-an/Vinhomes-West-Point/':('Vinhomes West Point Phạm Hùng, Đỗ Đức Dục – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes West Point','Vinhomes Đỗ Đức Dục'),
-'/du-an/vinhomes-gardenia/':('Vinhomes Gardenia Hàm Nghi – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Gardenia','Vinhomes Gardenia Mỹ Đình'),
-'/du-an/vinhomes-symphony/':('Vinhomes Symphony Long Biên – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Symphony','Vinhomes Symphony Riverside'),
-'/du-an/Vinhomes-Dragon-Bay/':('Vinhomes Dragon Bay Hạ Long – Sa bàn vệ tinh, mặt bằng, mã từng căn shophouse','Vinhomes Dragon Bay','Vinhomes Bến Đoan Hạ Long'),
-'/du-an/vinhomes-green-villas/':('Vinhomes Green Villas Tây Mỗ – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Green Villas','Green Villas Tây Mỗ'),
-'/du-an/vinhomes-skylake/':('Vinhomes Skylake Phạm Hùng – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Skylake','Vinhomes Skylake Phạm Hùng'),
-'/du-an/vinhomes-golden-river/':('Vinhomes Golden River Ba Son – Sa bàn 3D, mặt bằng, mã từng căn','Vinhomes Golden River','Vinhomes Ba Son'),
-'/du-an/Vinhomes-Wonder-City-Dan-Phuong/':('Vinhomes Wonder City Đan Phượng – Bảng giá, quỹ căn, mặt bằng','Vinhomes Đan Phượng','Vin Đan Phượng'),
-'/du-an/Vinhomes-Global-Gate-Co-Loa/':('Vinhomes Global Gate Cổ Loa – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cổ Loa','Vin Cổ Loa Đông Anh'),
-'/du-an/Vinhomes-Green-Paradise-Can-Gio/':('Vinhomes Green Paradise Cần Giờ – Bảng giá, quỹ căn, mặt bằng','Vinhomes Cần Giờ','Green Paradise'),
-'/du-an/Vinhomes-King-Park/':('Vinhomes King Park Bắc Ninh – Mặt bằng, sa bàn 3D, quỹ căn','Vinhomes King Park','Vinhomes Kinh Bắc'),
-'/du-an/Alluvia-City/':('Alluvia City Văn Giang – Sa bàn 3D phân khu Onsen, mã từng căn','Alluvia City','Alluvia Onsen'),
-'/du-an/Alumi/':('Alumi Alluvia City – Sa bàn 3D, bảng hàng căn hộ, mặt bằng tầng','Alumi Alluvia City','Căn hộ Alumi Văn Giang'),
-'/du-an/Vinhomes-Hai-Van-Bay/':('Vinhomes Hải Vân Bay Đà Nẵng – Bảng giá, quỹ căn, sa bàn mặt bằng','Vinhomes Hải Vân Bay','Hải Vân Bay'),
-'/du-an/Vinhomes-Pearl-Bay/':('Vinhomes Pearl Bay Nha Trang – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Pearl Bay','Vinhomes Nha Trang'),
-'/du-an/Vinhomes-Global-Gate-Ha-Long/':('Vinhomes Global Gate Hạ Long (Hạ Long Xanh) – Bảng giá, quỹ căn','Hạ Long Xanh','Vinhomes Hạ Long'),
-'/du-an/Vinhomes-Royal-Island-Vu-Yen/':('Vinhomes Royal Island Vũ Yên Hải Phòng – Sa bàn vệ tinh, giá 12 phân khu, mặt bằng','Vinhomes Royal Island','Vinhomes Vũ Yên'),
-'/du-an/The-Fullton-Regal/':('The Fullton Regal Ocean Park 3 – Bảng giá, quỹ căn, mặt bằng','The Fullton Regal','CapitaLand Ocean Park 3'),
-'/du-an/Elegant-Park-Thach-Ban/':('Elegant Park Thạch Bàn (MIK) – Bảng giá, quỹ căn nhà phố, shophouse','Elegant Park Thạch Bàn','MIK Long Biên'),
-'/du-an/The-Windsor-Collection/':('The Windsor Collection Ciputra – Bảng giá, quỹ căn biệt thự','The Windsor Collection','Ciputra Hà Nội'),
-'/du-an/The-Parkland/':('The Parkland Imperia Ocean City – Bảng giá, quỹ căn, bảng tầng','The Parkland','Imperia Ocean City'),
-'/du-an/Gamuda-Central-Park/':('Gamuda Central Park tháp Brighton – Bảng giá, quỹ căn, mặt bằng','Gamuda Central Park','Gamuda City Yên Sở'),
-'/du-an/Maison-Privee/':('Maison Privée Tây Hồ Tây – Bảng giá, quỹ căn, bảng tầng','Maison Privée','Maison Privee'),
-'/du-an/Masteri-Sky-Quarter/':('Masteri Sky Quarter Wonder City – Bảng giá, quỹ căn thấp tầng, Sky Tower','Masteri Sky Quarter','Masteri Wonder City Đan Phượng'),
-'/du-an/Imperia-The-Cityon/':('The CityOn Imperia Ocean Park 3 – Bảng giá, quỹ căn, bảng tầng','The CityOn','Imperia CityOn'),
-}
-# Mô tả riêng cho trang chưa có mã từng căn / quỹ căn (ghi đè câu mô tả chung)
-MOTA={
-'/du-an/Vinhomes-Royal-Island-Vu-Yen/':'Vinhomes Royal Island (đảo Vũ Yên, Hải Phòng) – sa bàn 12 phân khu trên ảnh vệ tinh, từng dãy nhà theo loại hình, số căn, diện tích đất, giá tham khảo và tiến độ bàn giao. Hotline 0914.669.669.',
-}
-OLD={'/du-an/Ocean-City/','/du-an/Ocean-Park-2/','/du-an/Ocean-Park-3/','/du-an/Imperia-The-Parkland/'}
+"""Gắn SEO chuẩn cho TOÀN BỘ trang ngohieu.com. Chạy: python3 tools/seo.py   (chỉ kiểm tra: python3 tools/seo.py --kiem-tra)
+- Dự án: tiêu đề, mô tả, canonical, OG, JSON-LD (Place, Breadcrumb), H1. Từ khoá khai ở tools/seo_du_lieu.py.
+- Bài tổng quan kèm bảng giá tự tính: tools/bai_viet.py (gọi tự động).
+- Ẩm thực, Tiện ích: tiêu đề, mô tả, danh sách chữ cho Google đọc, JSON-LD ItemList.
+- sitemap.xml: tự quét mọi trang không noindex; lastmod chỉ đổi khi nội dung đổi. robots.txt, 404.html.
+Trang đổi được nhiều lần: mọi thứ do công cụ thêm nằm giữa <!-- SEO --> và <!-- /SEO -->, chạy lại là thay mới.
+KHÔNG in tên đại lý."""
+import re, json, os, html, sys, glob, hashlib, datetime, subprocess
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path.insert(0, os.path.join(R, 'tools'))
+from seo_du_lieu import DU_AN, TRANG, HOT
+import bai_viet
+B = 'https://ngohieu.com'
+TRANG_THAI = 'tools/seo-trang-thai.json'
+CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du-an/Imperia-The-Parkland/', '/du-an/Alumi-City/', '/tien-ich/dang-ky/']   # trang cũ / chuyển hướng
+E = lambda s: html.escape(str(s), quote=True)
+T = lambda s: html.escape(str(s), quote=False)
+F = lambda url: url.strip('/') + '/index.html' if url != '/' else 'index.html'
+doc = lambda url: open(F(url), encoding='utf-8').read()
+def ghi(url, h): open(F(url), 'w', encoding='utf-8').write(h)
+def bo(h): return re.sub(r'\n?<!-- SEO -->.*?<!-- /SEO -->', '', h, flags=re.S)
 
-def strip_seo(h):
-    h=re.sub(r'\n?<!-- SEO -->.*?<!-- /SEO -->','',h,flags=re.S)
-    return h
+def du_an_js():
+    P = {}
+    for m in re.finditer(r"\{id:'([^']*)',name:'([^']*)',dev:'([^']*)',area:'([^']*)'[^\n]*", open('assets/projects.js', encoding='utf-8').read()):
+        g = lambda k: (re.search(r'\b' + k + r":'([^']*)'", m[0]) or [None, ''])[1]
+        if g('saban'): P[g('saban')] = dict(name=m[2], dev=m[3], area=m[4], img=g('img'), note=g('note'), tags=re.findall(r"'([^']*)'", (re.search(r'tags:\[([^\]]*)\]', m[0]) or [0, ''])[1]))
+    return P
 
-def head_block(url,title,desc,img,ld,robots=None):
-    e=lambda s:html.escape(s,quote=True)
-    b=['<!-- SEO -->',f'<link rel="canonical" href="{B}{url}">',
-       f'<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">',
-       f'<meta property="og:url" content="{B}{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">',
-       f'<meta property="og:image" content="{B}{img}"><meta name="twitter:card" content="summary_large_image">']
-    if robots: b.append(f'<meta name="robots" content="{robots}">')
-    for x in ld: b.append('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>')
-    b.append('<!-- /SEO -->'); return '\n'.join(b)
+def the_dau(url, title, desc, img, ld):
+    x = ['<!-- SEO -->', f'<link rel="canonical" href="{B}{url}">', '<meta name="robots" content="max-image-preview:large,max-snippet:-1">',
+         '<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">',
+         f'<meta property="og:url" content="{B}{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">',
+         f'<meta property="og:image" content="{B}{img}"><meta name="twitter:card" content="summary_large_image">']
+    x += ['<script type="application/ld+json">' + json.dumps(i, ensure_ascii=False).replace('</', '<\\/') + '</script>' for i in ld]
+    return '\n'.join(x + ['<!-- /SEO -->'])
 
-def set_tag(h,title,desc):
-    h=re.sub(r'<title>.*?</title>',lambda m:'<title>'+html.escape(title,quote=False)+'</title>',h,1,flags=re.S)
-    h=re.sub(r'<meta property="og:title"[^>]*>','',h); h=re.sub(r'<meta property="og:image"[^>]*>','',h)
-    d='<meta name="description" content="'+html.escape(desc,quote=True)+'">'
-    if re.search(r'<meta name="description"[^>]*>',h): h=re.sub(r'<meta name="description"[^>]*>',lambda m:d,h,1)
-    else: h=h.replace('</title>','</title>\n'+d,1)
-    return h
+def gan(h, url, title, desc, img, ld):
+    """Thay title, description, canonical, og cũ rồi chèn khối SEO vào cuối <head>."""
+    i = h.index('</head>'); d, than = h[:i], h[i:]
+    d = re.sub(r'\n?<link rel="canonical"[^>]*>|\n?<meta (?:property="og:|name="twitter:)[^>]*>|\n?<meta name="description"[^>]*>', '', d)
+    moi = f'<title>{T(title)}</title>\n<meta name="description" content="{E(desc)}">'
+    d = re.sub(r'<title>.*?</title>', lambda m: moi, d, count=1, flags=re.S) if '<title>' in d else d + moi + '\n'
+    return d.rstrip('\n') + '\n' + the_dau(url, title, desc, img, ld) + '\n' + than
 
-def crumbs(items): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":B+u} for i,(n,u) in enumerate(items)]}
-ORG={"@context":"https://schema.org","@type":"RealEstateAgent","@id":B+"/#ngohieu","name":"Ngô Hiếu – Có “hiếu” với nhà","url":B+"/","image":B+"/assets/hero.jpg","telephone":"+84914669669","areaServed":["Hà Nội","Hưng Yên","Bắc Ninh","Quảng Ninh","Đà Nẵng","TP. Hồ Chí Minh"],"description":"Quỹ căn, bảng giá và sa bàn 3D các dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda."}
+def duong_dan(*x): return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": B + u} for i, (n, u) in enumerate(x)]}
 
-SR='<h1 class="sr-seo" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">'
-done=[]
-for url,(title,k1,k2) in T.items():
-    f=R+url+'index.html'; h=strip_seo(open(f,encoding='utf-8').read()); p=P.get(url,{})
-    name=p.get('name',k1); area=p.get('area',''); dev=p.get('dev','')
-    note=re.sub(r'\s*·\s*',', ',p.get('note','')).strip(', ')
-    desc=f"{k1} ({area}) – sa bàn tương tác, mã từng căn, bảng giá và quỹ căn đại lý cập nhật liên tục. {note[:110].rsplit(' ',1)[0] if len(note)>110 else note}. Hotline {HOT}."
-    desc=re.sub(r'\s+',' ',desc)
-    desc=MOTA.get(url,desc)
-    img=p.get('img') or '/assets/hero.jpg'
-    place={"@context":"https://schema.org","@type":"Place","name":name,"alternateName":[k1,k2],"description":desc,"image":B+img,"url":B+url,
-           "address":{"@type":"PostalAddress","addressLocality":area,"addressCountry":"VN"}}
-    if dev: place["containedInPlace"]={"@type":"Place","name":area}
-    ld=[place,crumbs([('Trang chủ','/'),('Dự án','/du-an/'),(name,url)])]
-    h=set_tag(h,title,desc)
-    h=h.replace('</head>',head_block(url,title,desc,img,ld)+'\n</head>',1)
-    if not re.search(r'<h1[\s>]',h):
-        h=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+'\n<!-- SEO -->'+SR+html.escape(f'Sa bàn, bảng giá & quỹ căn {name} – {area}',quote=False)+'</h1><!-- /SEO -->',h,1)
-    open(f,'w',encoding='utf-8').write(h); done.append((url,img,P.get(url,{})))
+def ld_cu(h, loai):
+    """Giữ toạ độ, địa chỉ khai tay trong JSON-LD đã có."""
+    for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, flags=re.S):
+        try: j = json.loads(x)
+        except ValueError: continue
+        if isinstance(j, dict) and j.get('@type') == loai: return j
+    return {}
 
-# Trang cũ chuyển hướng: không cho Google index
-for url in OLD:
-    f=R+url+'index.html'; h=strip_seo(open(f,encoding='utf-8').read())
-    if 'location.replace' in h or 'http-equiv="refresh"' in h:
-        h=h.replace('</head>','<!-- SEO --><meta name="robots" content="noindex,follow"><!-- /SEO -->\n</head>',1)
-    open(f,'w',encoding='utf-8').write(h)
+ORG = {"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": B + "/#ngohieu", "name": "Ngô Hiếu – Có “hiếu” với nhà", "alternateName": "Ngô Hiếu BĐS", "url": B + "/", "image": B + "/assets/hero.jpg", "telephone": "+84914669669",
+       "areaServed": ["Hà Nội", "Hưng Yên", "Bắc Ninh", "Hải Phòng", "Quảng Ninh", "Đà Nẵng", "TP. Hồ Chí Minh"], "sameAs": ["https://www.tiktok.com/@cohieuvoinha"],
+       "description": "Cố vấn bất động sản cao cấp: quỹ căn, bảng giá và sa bàn 3D các dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda."}
+WEB = {"@context": "https://schema.org", "@type": "WebSite", "@id": B + "/#web", "name": "ngohieu.com", "alternateName": "Ngô Hiếu BĐS", "url": B + "/", "inLanguage": "vi", "publisher": {"@id": B + "/#ngohieu"}}
+AN = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0'
+CSS_DS = '<style>.seo-ds{padding:28px 0 40px;border-top:1px solid var(--line,#e3e5e8)}.seo-ds h2{font-size:22px;margin:0 0 14px}.seo-ds .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.seo-ds article{border:1px solid var(--line,#e3e5e8);border-radius:14px;padding:14px}.seo-ds h3{font-size:16px;margin:0 0 6px}.seo-ds h3 a{color:inherit}.seo-ds p{margin:0 0 4px;font-size:14px;color:var(--mut,#6b7077)}.seo-ds p a{color:var(--red,#e31b23)}.seo-lk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:10px}.seo-lk a{color:inherit;opacity:.8}footer .wrap .seo-lk{grid-column:1/-1;margin-top:0}footer .seo-lk a{display:inline-block;padding:3px 0}</style>'
 
-# Trang quản trị
-f=R+'/quan-tri/index.html'; h=strip_seo(open(f,encoding='utf-8').read())
-h=h.replace('</head>','<!-- SEO --><meta name="robots" content="noindex,nofollow"><!-- /SEO -->\n</head>',1); open(f,'w',encoding='utf-8').write(h)
+def lam_du_an():
+    P = du_an_js(); ds = []
+    for url in [u for u in DU_AN if os.path.exists(F(u))] + [u for u in P if u not in DU_AN and os.path.exists(F(u))]:
+        p = P.get(url, {}); h0 = doc(url); h = bo(h0)
+        if url in DU_AN: title, k1, k2, desc = DU_AN[url]
+        else:   # dự án mới chưa khai từ khoá: tạm dùng tên + khu vực
+            k1 = k2 = re.split(r' [–-] ', p['name'])[0]; title = f'{k1}: sa bàn, mặt bằng, quỹ căn'
+            desc = (f"{p['name']}, {p['area']}: sa bàn từng căn, mặt bằng, quỹ căn và giá mới nhất. Hotline {HOT}")[:160]
+            print('⚠ Chưa khai từ khoá trong tools/seo_du_lieu.py:', url)
+        ten, kv, img = p.get('name') or k1, p.get('area', ''), p.get('img') or '/assets/hero.jpg'
+        cu = ld_cu(h0, 'Place')
+        noi = {"@context": "https://schema.org", "@type": "Place", "name": ten, "alternateName": sorted({k1, k2} - {ten}) or [k1], "description": desc, "image": B + img, "url": B + url,
+               "address": {"@type": "PostalAddress", "addressLocality": kv, "addressCountry": "VN"}}
+        for k in ('geo', 'address'):
+            if cu.get(k): noi[k] = cu[k]
+        h = gan(h, url, title, desc, img, [noi, duong_dan(('Trang chủ', '/'), ('Dự án', '/du-an/'), (k1, url))])
+        if not re.search(r'<h1[\s>]', h):
+            h = re.sub(r'(<body[^>]*>)', lambda m: m[1] + f'\n<!-- SEO --><h1 style="{AN}">{T("Sa bàn, mặt bằng, quỹ căn " + ten)}</h1><!-- /SEO -->', h, count=1)
+        ghi(url, h); ds.append(dict(url=url, k=k1, title=title, **{**dict(name=k1, dev='', area='', note='', tags=[], img=img), **p}))
+    return ds
 
-# Trang chủ, danh sách dự án, tìm căn rẻ, chính sách
-PAGES={'/':('Ngô Hiếu – Bảng giá, quỹ căn & sa bàn 3D dự án Vinhomes, MIK, Masterise','Bảng giá, quỹ căn và sa bàn 3D các dự án Vinhomes Ocean Park 2, Ocean Park 3, Cổ Loa, Cần Giờ, King Park, Hải Vân Bay, The Fullton Regal, Maison Privée… Quỹ căn đại lý cập nhật liên tục. Hotline 0914.669.669.',[ORG,{"@context":"https://schema.org","@type":"WebSite","name":"ngohieu.com","url":B+"/","inLanguage":"vi"}]),
- '/du-an/':('Danh sách dự án Vinhomes, MIK, Masterise – Bảng giá, quỹ căn, sa bàn','Danh sách dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda kèm sa bàn tương tác, bảng giá và quỹ căn đại lý cập nhật liên tục. Hotline 0914.669.669.',[crumbs([('Trang chủ','/'),('Dự án','/du-an/')])]),
- '/tim-can-re/':('Tìm căn giá rẻ Vinhomes, Ocean Park, Cổ Loa – Trợ lý tìm căn rẻ','Tìm căn giá tốt nhất trong quỹ căn đại lý và tin chào bán trên hội nhóm Facebook, Zalo, TikTok: Vinhomes Ocean Park 2, 3, Cổ Loa, Cần Giờ, Hạ Long Xanh…',[crumbs([('Trang chủ','/'),('Tìm căn rẻ','/tim-can-re/')])]),
- '/chinh-sach-bao-mat/':('Chính sách bảo mật – ngohieu.com','Chính sách bảo mật thông tin khách hàng của ngohieu.com.',[])}
-for url,(title,desc,ld) in PAGES.items():
-    f=R+url+'index.html'; h=strip_seo(open(f,encoding='utf-8').read())
-    h=set_tag(h,title,desc); h=h.replace('</head>',head_block(url,title,desc,'/assets/hero.jpg',ld)+'\n</head>',1)
-    open(f,'w',encoding='utf-8').write(h)
+def trang_chung(ds, co_bai, khu):
+    muc = {"@context": "https://schema.org", "@type": "ItemList", "name": "Dự án bất động sản trên ngohieu.com", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d['k'], "url": B + d['url']} for i, d in enumerate(ds)]}
+    TEN = {'/du-an/': 'Dự án', '/tim-can-re/': 'Tìm căn rẻ', '/gui-ban-cho-thue/': 'Gửi bán, cho thuê', '/am-thuc/': 'Ẩm thực', '/tien-ich/': 'Tiện ích', '/chinh-sach-bao-mat/': 'Chính sách bảo mật'}
+    for url, (title, desc) in TRANG.items():
+        h = bo(doc(url))
+        ld = [ORG, WEB] if url == '/' else [duong_dan(('Trang chủ', '/'), ('Ẩm thực', '/am-thuc/'), ('Đăng ký quán', url))] if 'dang-ky' in url else [duong_dan(('Trang chủ', '/'), (TEN[url], url))]
+        if url == '/du-an/': ld.append(muc)
+        h = gan(h, url, title, desc, '/assets/hero.jpg', ld)
+        if url == '/du-an/':
+            o = ''
+            for d in ds:
+                bv = d['url'].strip('/').split('/')[-1]
+                o += (f'<article><h3><a href="{d["url"]}">{T(d["name"])}</a></h3><p>{T(d["area"])}{" · CĐT " + T(d["dev"]) if d["dev"] else ""}</p><p>{T(d["note"])}</p>'
+                      + (f'<p><a href="{d["url"]}tong-quan/">Tổng quan và giá {T(d["k"])}</a></p>' if bv in co_bai else '') + '</article>')
+            h = h.replace('</main>', f'<!-- SEO -->{CSS_DS}<section class="seo-ds"><h2>Bảng giá, quỹ căn, mặt bằng từng dự án</h2><div class="g">{o}</div></section><!-- /SEO -->\n</main>', 1)
+        if url == '/':
+            nhan = lambda d: ('Chuyển nhượng ' if 'chuyen-nhuong' in d['tags'] else 'Sa bàn ' if 'sap-mo-ban' in d['tags'] else 'Bảng giá ') + d['k']
+            lk = ''.join(f'<a href="{d["url"]}">{T(nhan(d))}</a>' for d in ds) + '<a href="/ban-do/">Bản đồ dự án</a>' * os.path.exists('ban-do/index.html')
+            lk2 = ''.join(f'<a href="/am-thuc/{k}/">Ăn gì ở {T(v)}</a>' for k, v in khu['at']) + ''.join(f'<a href="/tien-ich/{k}/">Tiện ích {T(v)}</a>' for k, v in khu['ti'])
+            h = re.sub(r'(</div></footer>)', lambda m: f'<!-- SEO -->{CSS_DS}<nav class="seo-lk" aria-label="Dự án">{lk}</nav><nav class="seo-lk" aria-label="Ẩm thực và tiện ích">{lk2}</nav><!-- /SEO -->' + m[1], h, count=1)
+        if url in ('/am-thuc/', '/tien-ich/'):   # chỉ tên khu (không dịch) để hợp cả 5 thứ tiếng
+            ks = khu['at' if url == '/am-thuc/' else 'ti']
+            h = h.replace('</main>', f'<!-- SEO -->{CSS_DS}<nav class="seo-lk" style="margin:18px 0">' + ''.join(f'<a href="{url}{k}/">{T(v)}</a>' for k, v in ks) + '</nav><!-- /SEO -->\n</main>', 1)
+        ghi(url, h)
 
-# Khối nội dung chữ có liên kết (Google đọc được ngay, không cần chạy JS)
-def block(full):
-    items=[]
-    for url,img,p in done:
-        name=p.get('name') or T[url][1]; area=p.get('area',''); dev=p.get('dev',''); note=p.get('note','')
-        t=T[url][0].split(' – ')[1]
-        if full:
-            items.append(f'<article><h3><a href="{url}">{html.escape(name)}</a></h3><p><b>{html.escape(t)}</b> · {html.escape(area)}{" · CĐT "+html.escape(dev) if dev else ""}.</p><p>{html.escape(note)}</p></article>')
-        else:
-            items.append(f'<a href="{url}">Bảng giá {html.escape(T[url][1])}</a>')
-    return items
-css='<style>.seo-ds{padding:28px 0 40px;border-top:1px solid var(--line,#e3e5e8)}.seo-ds h2{font-size:22px;margin:0 0 14px}.seo-ds .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.seo-ds article{border:1px solid var(--line,#e3e5e8);border-radius:14px;padding:14px}.seo-ds h3{font-size:16px;margin:0 0 6px}.seo-ds h3 a{color:inherit}.seo-ds p{margin:0 0 4px;font-size:14px;color:var(--mut,#6b7077)}.seo-lk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:10px}.seo-lk a{color:inherit;opacity:.8}</style>'
-f=R+'/du-an/index.html'; h=strip_seo(open(f,encoding='utf-8').read())
-h=h.replace('</main>','<!-- SEO -->'+css+'<section class="seo-ds"><h2>Sa bàn, bảng giá & quỹ căn từng dự án</h2><div class="g">'+''.join(block(1))+'</div></section><!-- /SEO -->\n</main>',1)
-open(f,'w',encoding='utf-8').write(h)
-f=R+'/index.html'; h=strip_seo(open(f,encoding='utf-8').read())
-h=re.sub(r'(</div></footer>)',lambda m:'<!-- SEO -->'+css+'<nav class="wrap seo-lk" aria-label="Dự án">'+''.join(block(0))+'</nav><!-- /SEO -->'+m.group(1),h,1)
-open(f,'w',encoding='utf-8').write(h)
+LOAI_LD = {'at': 'Restaurant', 'ti': 'LocalBusiness'}
+def danh_ba():
+    """Trang ẩm thực, tiện ích từng khu. Danh sách chữ nằm trong #kq, JavaScript thay bằng thẻ đẹp (đúng thứ tiếng) khi trang chạy."""
+    D = json.loads(subprocess.run(['node', 'tools/seo_danh_ba.js'], capture_output=True, check=True, text=True).stdout); khu = {'at': [], 'ti': []}
+    for loai, goc, lab in (('at', 'am-thuc', D['atl']), ('ti', 'tien-ich', D['til'])):
+        for k, info in D['khu'].items():
+            url = f'/{goc}/{k}/'; ten = info['ten'].split(' – ')[0]; q = D[loai].get(k, [])
+            if not os.path.exists(F(url)): continue
+            h = bo(doc(url)); n = len(q); nhom = {}
+            for x in q: nhom.setdefault(x['c'], []).append(x)
+            nhom = sorted(nhom.items(), key=lambda i: -len(i[1])); tron = n // 10 * 10
+            if loai == 'at':
+                title = f'Ăn gì ở {ten}? {"Hơn %d quán" % tron if tron >= 50 else "Quán"} ăn, cà phê, giờ mở cửa'
+                desc = f'Danh bạ {n} quán ăn, nhà hàng, cà phê ở {ten}: {", ".join(lab[c].lower() for c, _ in nhom[:5])}. Giờ mở cửa, số điện thoại, bản đồ chỉ đường.'
+            else:
+                title = f'Tiện ích {ten}: giặt là, siêu thị, nhà thuốc, spa'
+                desc = f'Danh bạ {n} tiện ích quanh {ten}: giặt là, rửa xe, siêu thị, nhà thuốc, phòng khám, spa, gym, ngân hàng. Giờ mở cửa, điện thoại, chỉ đường.'
+            if len(desc) > 160: desc = desc[:157].rsplit(',', 1)[0] + '.'
+            it = [{"@type": "ListItem", "position": i + 1, "item": {"@type": LOAI_LD[loai], "name": x['n'], "address": x['a'] or info['full'], **({"telephone": x['t']} if x['t'] else {})}} for i, x in enumerate(q[:30])]
+            ld = [duong_dan(('Trang chủ', '/'), ('Ẩm thực' if loai == 'at' else 'Tiện ích', f'/{goc}/'), (ten, url))]
+            if n: ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": title, "numberOfItems": n, "itemListElement": it})
+            h = gan(h, url, title, desc, '/assets/hero.jpg', ld)
+            if n < 3: h = h.replace('<meta name="robots" content="max-image-preview:large,max-snippet:-1">', '<meta name="robots" content="noindex,follow">')   # trang chưa có nội dung
+            else: khu[loai].append((k, ten))
+            con, o = 150, ''
+            for c, xs in nhom:
+                xs = xs[:max(0, con)]; con -= len(xs)
+                if xs: o += f'<h2>{T(lab.get(c, c))} ở {T(ten)}</h2><ul>' + ''.join(f'<li><b>{T(x["n"])}</b>{" – " + T(x["a"]) if x["a"] else ""}{". " + T(x["m"]) if x["m"] else ""}</li>' for x in xs) + '</ul>'
+            h = h.replace('<div id="kq"></div>', f'<div id="kq"><!-- SEO -->{o}<!-- /SEO --></div>', 1)
+            ghi(url, h)
+    return khu
 
-# robots.txt + sitemap.xml
-open('robots.txt','w').write(f"User-agent: *\nAllow: /\nDisallow: /quan-tri/\n\nSitemap: {B}/sitemap.xml\n")
-today=datetime.date.today().isoformat()
-urls=[('/','1.0','daily'),('/du-an/','0.9','daily'),('/tim-can-re/','0.7','daily')]+[(u,'0.9','daily') for u in T]+[('/chinh-sach-bao-mat/','0.2','yearly')]
-sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-for u,pr,cf in urls:
-    img=P.get(u,{}).get('img')
-    sm+=f'<url><loc>{B}{u}</loc><lastmod>{today}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority>'+(f'<image:image><image:loc>{B}{img}</image:loc></image:image>' if img else '')+'</url>\n'
-open('sitemap.xml','w').write(sm+'</urlset>\n')
-print(len(done),'trang dự án', [u for u in T if u not in P])
+def sitemap():
+    cu = json.load(open(TRANG_THAI)) if os.path.exists(TRANG_THAI) else {}
+    nay = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date().isoformat(); moi, dong = {}, []
+    for f in sorted(glob.glob('**/index.html', recursive=True)):
+        url = '/' + f[:-len('index.html')]; h = open(f, encoding='utf-8').read(); dau = h[:h.find('</head>')]
+        if re.search(r'name="robots" content="[^"]*noindex', dau) or f'rel="canonical" href="{B}{url}"' not in dau: continue
+        chu = re.sub(r'\s+', ' ', re.sub(r'<(script|style)\b.*?</\1>|<[^>]+>', ' ', h, flags=re.S)) + ''.join(re.findall(r'<title>.*?</title>|name="description" content="[^"]*"', dau))
+        m = hashlib.md5(chu.encode()).hexdigest()[:12]; ngay = cu[url][1] if url in cu and cu[url][0] == m else nay
+        moi[url] = [m, ngay]; img = re.search(r'og:image" content="([^"]+)"', dau)
+        ut = '1.0' if url == '/' else '0.9' if url.startswith('/du-an/') else '0.2' if 'chinh-sach' in url or 'dang-ky' in url else '0.6'
+        dong.append((-float(ut), url, f'<url><loc>{B}{url}</loc><lastmod>{ngay}</lastmod><priority>{ut}</priority>' + (f'<image:image><image:loc>{E(img[1])}</image:loc></image:image>' if img and 'hero.jpg' not in img[1] else '') + '</url>\n'))
+    open('sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(d[2] for d in sorted(dong)) + '</urlset>\n')
+    json.dump(moi, open(TRANG_THAI, 'w'), indent=0, sort_keys=True)
+    open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /quan-tri/\nDisallow: /du-an/bang-hang-tong-hop/\n\nSitemap: {B}/sitemap.xml\n')
+    return len(dong)
+
+def kiem_tra():
+    """Báo lỗi SEO còn sót trên mọi trang được index."""
+    loi, tt, mt = [], {}, {}
+    for f in sorted(glob.glob('**/index.html', recursive=True)):
+        url = '/' + f[:-len('index.html')]; h = open(f, encoding='utf-8').read(); dau = h[:h.find('</head>')]
+        if 'noindex' in dau: continue
+        g = lambda p: html.unescape((re.search(p, dau, re.S) or [0, ''])[1]); t, d = g(r'<title>(.*?)</title>'), g(r'name="description" content="([^"]*)"'); e = []
+        if not 20 <= len(t) <= 70: e.append(f'tiêu đề {len(t)} ký tự')
+        if not 70 <= len(d) <= 165: e.append(f'mô tả {len(d)} ký tự')
+        for ten, p in (('canonical', r'rel="canonical"'), ('og:title', 'og:title'), ('og:image', 'og:image'), ('description', 'name="description"'), ('title', '<title>')):
+            if len(re.findall(p, dau)) != 1: e.append(f'{ten} x{len(re.findall(p, dau))}')
+        if len(re.findall(r'<h1[\s>]', h)) != 1: e.append(f'h1 x{len(re.findall(r"<h1[ >]", h))}')
+        if re.search(r'<img(?![^>]*\balt=)[^>]*>', re.sub(r'<script.*?</script>', '', h, flags=re.S)): e.append('ảnh thiếu alt')
+        im = re.search(r'og:image" content="' + B + r'([^"]+)"', dau)
+        if im and not os.path.exists(im[1].strip('/')): e.append('ảnh og không có: ' + im[1])
+        for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, flags=re.S):
+            try: json.loads(x)
+            except ValueError: e.append('JSON-LD hỏng')
+        for l in set(re.findall(r'href="(/[^"#?]*/)(?:[#?][^"]*)?"', re.sub(r'<script.*?</script>', '', h, flags=re.S))):
+            if not os.path.exists(F(l)): e.append('link hỏng ' + l)
+        if t in tt: e.append('trùng tiêu đề ' + tt[t])
+        if d in mt: e.append('trùng mô tả ' + mt[d])
+        tt[t] = mt[d] = url
+        if e: loi.append(f'{url}: ' + '; '.join(e))
+    print(len(tt), 'trang được index,', len(loi), 'trang còn lỗi'); print('\n'.join(loi)); return loi
+
+if __name__ == '__main__':
+    if '--kiem-tra' in sys.argv: sys.exit(1 if kiem_tra() else 0)
+    for url in CU + ['/quan-tri/']:
+        if os.path.exists(F(url)) and not re.search(r'noindex', bo(doc(url))):
+            ghi(url, bo(doc(url)).replace('</head>', '<!-- SEO --><meta name="robots" content="noindex,follow"><!-- /SEO -->\n</head>', 1))
+    co_bai = bai_viet.chay(); ds = lam_du_an(); khu = danh_ba(); trang_chung(ds, co_bai, khu)
+    print(len(ds), 'dự án,', len(co_bai), 'bài tổng quan, sitemap', sitemap(), 'trang'); kiem_tra()

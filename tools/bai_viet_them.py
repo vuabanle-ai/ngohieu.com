@@ -1,0 +1,392 @@
+# Bài tổng quan bổ sung (12/2026). Mọi số liệu lấy từ phần Thông tin trên sa bàn và CSBH đã có trên web, không tự thêm số.
+# Bảng giá KHÔNG viết tay: bai_viet.py tự chèn từ quy-hang.json (tools/bang_gia.py).
+NGAY_VIET = '2026-12-16'
+CHUYEN_NHUONG = '<p>Chủ đầu tư đã bán hết, các căn đang giao dịch là hàng chuyển nhượng. Giá từng căn tùy tầng, hướng, nội thất và nhu cầu của chủ nhà, nên cần hỏi theo căn cụ thể. Anh chị là chủ nhà muốn bán hoặc cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>'
+
+BAI_THEM = [
+dict(
+ dir='vinhomes-ocean-park-2', name='Vinhomes Ocean Park 2 – The Empire', short='Vinhomes Ocean Park 2',
+ title='Vinhomes Ocean Park 2 The Empire: vị trí, 8 phân khu, giá 2026',
+ desc='Tổng quan Vinhomes Ocean Park 2 The Empire (Hưng Yên): quy mô 460ha, 8 phân khu thấp tầng, công viên tạo sóng Royal Wave Park, giá và quỹ căn mới.',
+ img='/du-an/vinhomes-ocean-park-2/anh-ocean-park-2.jpg', area='Văn Giang – Văn Lâm, Hưng Yên',
+ kv=[('Tên thương mại','Vinhomes Ocean Park 2 – The Empire'),('Chủ đầu tư','Vinhomes'),('Vị trí','Văn Giang – Văn Lâm, Hưng Yên'),('Quy mô','460 ha'),
+     ('Thấp tầng trên sa bàn','12.260 căn có mã từng căn'),('Phân khu','Sao Biển, Cọ Xanh, Chà Là, Kinh Đô, San Hô, Hải Âu, Đảo Dừa, Ngọc Trai'),
+     ('Loại hình','Liền kề, shophouse, biệt thự song lập, tứ lập, đơn lập')],
+ body='''
+<h2>Vinhomes Ocean Park 2 ở đâu?</h2>
+<p>Vinhomes Ocean Park 2 – The Empire thuộc địa bàn Văn Giang – Văn Lâm, tỉnh Hưng Yên, phía Đông Hà Nội. Dự án cùng <a href="/du-an/vinhomes-ocean-park/tong-quan/">Vinhomes Ocean Park 1</a> và <a href="/du-an/vinhomes-ocean-park-3/tong-quan/">Vinhomes Ocean Park 3</a> tạo thành quần thể Ocean City, cư dân ba khu dùng chung hệ tiện ích biển hồ.</p>
+<h2>8 phân khu thấp tầng</h2>
+<p>Sa bàn trên ngohieu.com có mã của 12.260 căn thấp tầng, chia theo 8 phân khu:</p>
+<ul>
+<li><b>Sao Biển</b>: 2.330 căn</li>
+<li><b>Cọ Xanh</b>: 2.326 căn</li>
+<li><b>San Hô</b>: 2.152 căn</li>
+<li><b>Chà Là</b>: 1.726 căn</li>
+<li><b>Đảo Dừa</b>: 1.399 căn</li>
+<li><b>Hải Âu</b>: 1.184 căn</li>
+<li><b>Kinh Đô</b>: 728 căn</li>
+<li><b>Ngọc Trai</b>: 415 căn</li>
+</ul>
+<p>Bấm vào từng căn trên <a href="/du-an/vinhomes-ocean-park-2/">sa bàn Vinhomes Ocean Park 2</a> để xem diện tích đất, diện tích từng tầng, mặt tiền và hướng nhà.</p>
+<h2>Tiện ích nổi bật</h2>
+<ul>
+<li><b>Royal Wave Park 5,4ha</b>: công viên nước với 6 bể tạo sóng.</li>
+<li><b>Laguna 9,3ha</b>: hồ bơi nước mặn.</li>
+<li>Dùng chung vịnh biển bốn mùa <b>Paradise Bay 12,3ha</b> ở Ocean Park 3.</li>
+<li>Vincom Mega Mall, trường Vinschool, bệnh viện Vinmec trong quần thể Ocean City.</li>
+</ul>
+<p>Xem thêm <a href="/am-thuc/vinhomes-ocean-park-2/">quán ăn ở Ocean Park 2</a> và <a href="/tien-ich/vinhomes-ocean-park-2/">tiện ích quanh nhà ở Ocean Park 2</a>.</p>
+<h2>Căn hộ trong Ocean Park 2</h2>
+<p>Ngoài thấp tầng, khu đô thị có dự án căn hộ <a href="/du-an/The-Parkland/">The Parkland – Imperia Ocean City</a> của MIK Group với các loại Studio, 1PN+, 2PN, 2PN+ và 3PN.</p>''',
+ faq=[('Vinhomes Ocean Park 2 thuộc tỉnh nào?','Dự án thuộc địa bàn Văn Giang – Văn Lâm, tỉnh Hưng Yên, phía Đông Hà Nội.'),
+      ('Vinhomes Ocean Park 2 rộng bao nhiêu?','Quy mô 460ha, có 8 phân khu thấp tầng: Sao Biển, Cọ Xanh, Chà Là, Kinh Đô, San Hô, Hải Âu, Đảo Dừa và Ngọc Trai.'),
+      ('The Empire là dự án nào?','The Empire là tên thương mại của Vinhomes Ocean Park 2. Tên The Crown là của Vinhomes Ocean Park 3.')]),
+dict(
+ dir='vinhomes-ocean-park', name='Vinhomes Ocean Park 1', short='Vinhomes Ocean Park 1',
+ title='Vinhomes Ocean Park 1 Gia Lâm: vị trí, phân khu, giá căn hộ 2026',
+ desc='Tổng quan Vinhomes Ocean Park 1 Gia Lâm, Hà Nội: quy mô 420ha, hồ trung tâm 24,5ha, các phân khu thấp tầng, căn hộ Masteri và giá tham khảo.',
+ img='/du-an/vinhomes-ocean-park/anh-ocean-park-1.jpg', area='Gia Lâm, Hà Nội',
+ kv=[('Tên dự án','Vinhomes Ocean Park 1 (Vinhomes Ocean Park Gia Lâm)'),('Chủ đầu tư','Vinhomes'),('Vị trí','Gia Lâm, Hà Nội'),('Quy mô','420 ha'),
+     ('Mật độ xây dựng','18,8%'),('Cây xanh, mặt nước','117 ha'),('Hồ trung tâm','24,5 ha'),('Phân khu thấp tầng','Ngọc Trai, San Hô, Sao Biển, Hải Âu'),('Căn hộ Masterise Homes','Masteri Waterfront, Masteri Lakeside')],
+ body='''
+<h2>Vinhomes Ocean Park 1 ở đâu?</h2>
+<p>Vinhomes Ocean Park 1 nằm ở huyện Gia Lâm cũ, phía Đông Hà Nội. Đây là dự án đầu tiên của quần thể Ocean City, trước <a href="/du-an/vinhomes-ocean-park-2/tong-quan/">Ocean Park 2</a> và <a href="/du-an/vinhomes-ocean-park-3/tong-quan/">Ocean Park 3</a>, và là khu duy nhất trong ba khu thuộc Hà Nội.</p>
+<h2>Quy mô và phân khu</h2>
+<p>Khu đô thị rộng 420ha, mật độ xây dựng 18,8%, dành 117ha cho cây xanh và mặt nước. Giữa khu là hồ trung tâm 24,5ha.</p>
+<ul>
+<li><b>Thấp tầng</b>: bốn phân khu Ngọc Trai, San Hô, Sao Biển, Hải Âu.</li>
+<li><b>Căn hộ</b>: các tòa của Vinhomes cùng Masteri Waterfront, Masteri Lakeside và The Pavilion.</li>
+</ul>
+<p>Vị trí từng phân khu có trên <a href="/du-an/vinhomes-ocean-park/">sa bàn tổng mặt bằng Vinhomes Ocean Park 1</a>.</p>
+<h2>Sống ở Ocean Park 1 có gì?</h2>
+<p>Khu đã có cư dân ở đông, hàng quán và dịch vụ đầy đủ. Anh chị xem thử <a href="/am-thuc/vinhomes-ocean-park-1/">danh bạ quán ăn, cà phê Ocean Park 1</a> và <a href="/tien-ich/vinhomes-ocean-park-1/">danh bạ tiện ích Ocean Park 1</a> (giặt là, siêu thị, nhà thuốc, phòng khám, gym) để hình dung cuộc sống quanh nhà.</p>''',
+ faq=[('Vinhomes Ocean Park 1 có thuộc Hà Nội không?','Có. Vinhomes Ocean Park 1 ở Gia Lâm, Hà Nội. Ocean Park 2 và Ocean Park 3 thuộc tỉnh Hưng Yên.'),
+      ('Vinhomes Ocean Park 1 rộng bao nhiêu?','420ha, trong đó 117ha là cây xanh và mặt nước, hồ trung tâm rộng 24,5ha.'),
+      ('Masteri Waterfront và Masteri Lakeside ở đâu?','Cả hai là các tòa căn hộ của Masterise Homes nằm trong Vinhomes Ocean Park 1, Gia Lâm.')]),
+dict(
+ dir='Happy-Home-Pho-Hien', name='Happy Home Phố Hiến – Phố Hiến Heritage Collection', short='Happy Home Phố Hiến',
+ title='Happy Home Phố Hiến Hưng Yên: vị trí, quy mô, quỹ căn shophouse',
+ desc='Tổng quan Happy Home Phố Hiến, Hưng Yên của Vinhomes: 303 căn liền kề shophouse Phố Hiến Heritage Collection và 25 tòa nhà ở xã hội 4.400 căn.',
+ img='/du-an/Happy-Home-Pho-Hien/img/phoi-canh-tren-cao.jpg', area='Phố Hiến, Hưng Yên',
+ kv=[('Tên dự án','Happy Home Phố Hiến'),('Phần thấp tầng','Phố Hiến Heritage Collection (khu Thịnh Vượng)'),('Chủ đầu tư','Công ty CP Vinhomes'),('Vị trí','Phố Hiến, Hưng Yên'),
+     ('Quy mô','311.226,9 m²'),('Mật độ xây dựng toàn khu','26,5%'),('Khu Thịnh Vượng','303 căn liền kề shophouse, sở hữu lâu dài'),('Khu Hạnh Phúc','Nhà ở xã hội cao tầng: 25 tòa, 4.400 căn Studio đến 3PN')],
+ body='''
+<h2>Happy Home Phố Hiến ở đâu?</h2>
+<p>Dự án nằm ở Phố Hiến, tỉnh Hưng Yên. Thời gian di chuyển theo tài liệu dự án:</p>
+<ul>
+<li>5 phút tới Khu đô thị Đại học Phố Hiến và Đại học Thủy Lợi cơ sở Phố Hiến.</li>
+<li>8 phút tới trung tâm phường Phố Hiến, 11 phút tới Bệnh viện Đa khoa tỉnh Hưng Yên.</li>
+<li>12 phút tới cầu Hưng Hà, 16 phút tới KCN số 5, KCN Sạch Hưng Yên.</li>
+</ul>
+<h2>Hai khu Thịnh Vượng và Hạnh Phúc</h2>
+<ul>
+<li><b>Khu Thịnh Vượng – Phố Hiến Heritage Collection</b>: 303 căn liền kề shophouse, mật độ xây dựng 90%, sở hữu lâu dài. Hợp để ở kết hợp kinh doanh.</li>
+<li><b>Khu Hạnh Phúc</b>: nhà ở xã hội cao tầng trên 112.453,4 m², chia 4 khu The Link, The Nest, The Haven, The Rise với 25 tòa và 4.400 căn hộ từ Studio đến 3PN.</li>
+</ul>
+<h2>Quỹ căn và giá shophouse Phố Hiến</h2>
+<p>Trên <a href="/du-an/Happy-Home-Pho-Hien/">sa bàn 3D Happy Home Phố Hiến</a>, anh chị xem được vị trí, hướng, diện tích và giá của từng căn đang mở bán. Căn đã bán được đánh dấu khi bảng hàng thay đổi.</p>''',
+ faq=[('Phố Hiến Heritage Collection có bao nhiêu căn?','303 căn liền kề shophouse ở khu Thịnh Vượng, sở hữu lâu dài.'),
+      ('Happy Home Phố Hiến có nhà ở xã hội không?','Có. Khu Hạnh Phúc là nhà ở xã hội cao tầng gồm 25 tòa với 4.400 căn từ Studio đến 3PN.'),
+      ('Chủ đầu tư Happy Home Phố Hiến là ai?','Công ty Cổ phần Vinhomes.')]),
+dict(
+ dir='vinhomes-riverside', name='Vinhomes Riverside & The Harmony', short='Vinhomes Riverside',
+ title='Vinhomes Riverside, The Harmony: 9 phân khu biệt thự Long Biên',
+ desc='Tổng quan biệt thự Vinhomes Riverside và The Harmony, Long Biên, Hà Nội: 9 phân khu, loại hình, sa bàn từng lô và cách mua bán chuyển nhượng.',
+ img='/du-an/vinhomes-riverside/anh-riverside.jpg', area='Long Biên, Hà Nội',
+ kv=[('Tên dự án','Vinhomes Riverside và Vinhomes Riverside – The Harmony'),('Chủ đầu tư','Vinhomes'),('Vị trí','Long Biên, Hà Nội'),
+     ('Phân khu Vinhomes Riverside','Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan'),('Phân khu The Harmony','Tulip, Nguyệt Quế, Hướng Dương, Phong Lan'),('Tình trạng','Giao dịch chuyển nhượng')],
+ body='''
+<h2>Vinhomes Riverside và The Harmony khác nhau thế nào?</h2>
+<p>Hai khu nằm liền nhau ở Long Biên, Hà Nội và thường được gọi chung là Vinhomes Riverside. Sa bàn trên ngohieu.com gộp cả hai để anh chị so sánh vị trí:</p>
+<ul>
+<li><b>Vinhomes Riverside</b>: 5 phân khu Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan.</li>
+<li><b>The Harmony</b>: 4 phân khu Tulip, Nguyệt Quế, Hướng Dương, Phong Lan.</li>
+</ul>
+<h2>Mua biệt thự Vinhomes Riverside chuyển nhượng</h2>
+'''+CHUYEN_NHUONG+'''
+<p>Trước khi đặt cọc, anh chị nên kiểm tra sổ, hiện trạng xây dựng so với hồ sơ và các khoản phí dịch vụ còn nợ của căn nhà.</p>
+<h2>Xem vị trí từng lô</h2>
+<p><a href="/du-an/vinhomes-riverside/">Sa bàn Vinhomes Riverside</a> có ranh từng lô của 9 phân khu, lọc được theo phân khu, loại hình và tình trạng còn hàng.</p>
+<h2>Tiện ích quanh khu</h2>
+<p>Anh chị xem <a href="/am-thuc/vinhomes-riverside/">quán ăn, nhà hàng quanh Vinhomes Riverside</a> (Almaz, Vincom Plaza Long Biên, Sài Đồng, Việt Hưng) và <a href="/tien-ich/vinhomes-riverside/">tiện ích Vinhomes Riverside</a>.</p>''',
+ faq=[('Vinhomes Riverside ở quận nào?','Ở Long Biên, Hà Nội.'),
+      ('Vinhomes Riverside có những phân khu nào?','Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan thuộc Vinhomes Riverside; Tulip, Nguyệt Quế, Hướng Dương, Phong Lan thuộc The Harmony.'),
+      ('Vinhomes Riverside còn mua trực tiếp chủ đầu tư được không?','Các căn hiện giao dịch là hàng chuyển nhượng từ chủ nhà. Gọi hoặc nhắn Zalo 0914.669.669 để hỏi căn đang bán.')]),
+dict(
+ dir='Vinhomes-Wonder-City-Dan-Phuong', name='Vinhomes Wonder City Đan Phượng', short='Vinhomes Đan Phượng',
+ title='Vinhomes Wonder City Đan Phượng: vị trí, phân khu, mặt bằng',
+ desc='Tổng quan Vinhomes Wonder City Đan Phượng, Hà Nội: 2 phân khu Hừng Đông, Bình Minh, 2.250 căn thấp tầng, kiểu bàn giao và Masteri Sky Quarter.',
+ img='/du-an/Vinhomes-Wonder-City-Dan-Phuong/anh-dan-phuong.jpg', area='Đan Phượng, Hà Nội',
+ kv=[('Tên thương mại','Vinhomes Wonder City (thường gọi Vinhomes Đan Phượng, Vin Đan Phượng)'),('Chủ đầu tư','Vinhomes'),('Vị trí','Đan Phượng, Hà Nội'),
+     ('Phân khu thấp tầng','Hừng Đông (Wonder Avenue), Bình Minh (Wonder Bay)'),('Số căn theo mặt bằng','2.250 căn'),('Loại hình','Liền kề, biệt thự song lập, biệt thự đơn lập'),('Cao tầng, TMDV','Masteri Sky Quarter của Masterise Homes')],
+ body='''
+<h2>Vinhomes Wonder City ở đâu?</h2>
+<p>Vinhomes Wonder City nằm ở Đan Phượng, phía Tây Hà Nội, nên khách hay gọi là Vinhomes Đan Phượng hoặc Vin Đan Phượng.</p>
+<h2>Hai phân khu Hừng Đông và Bình Minh</h2>
+<ul>
+<li><b>Hừng Đông – Wonder Avenue</b>: các mã HĐ, TL422, TD. Phần lớn là liền kề, có thêm biệt thự song lập và đơn lập.</li>
+<li><b>Bình Minh – Wonder Bay</b>: các mã BM, ĐLBM. Tỷ lệ biệt thự song lập cao hơn Hừng Đông.</li>
+</ul>
+<h2>Ba kiểu bàn giao</h2>
+<p>Theo mặt bằng phân khu thấp tầng, 2.250 căn chia thành ba nhóm. Nhóm bàn giao ảnh hưởng lớn tới giá và thời điểm vào ở, nên anh chị hỏi rõ trước khi chọn căn:</p>
+<ul><li>229 căn hoàn thiện nội thất.</li><li>1.133 căn bàn giao thô.</li><li>888 căn giãn xây 2 năm.</li></ul>
+<h2>Masteri Sky Quarter trong Wonder City</h2>
+<p>Khối căn hộ và thương mại dịch vụ <a href="/du-an/Masteri-Sky-Quarter/">Masteri Sky Quarter</a> của Masterise Homes ở giao Đại lộ Thời Đại và Đại lộ Ban Mai, gồm River Quarter (HH5), Park Quarter (HH6) và Sky Tower.</p>
+<h2>Giá và quỹ căn</h2>
+<p>Quỹ căn thay đổi theo từng đợt ra hàng của chủ đầu tư. Căn nào đang còn sẽ hiện màu và giá ngay trên <a href="/du-an/Vinhomes-Wonder-City-Dan-Phuong/">sa bàn Vinhomes Wonder City</a>.</p>''',
+ faq=[('Vinhomes Đan Phượng và Vinhomes Wonder City có phải là một?','Đúng. Vinhomes Wonder City là tên thương mại, Vinhomes Đan Phượng là tên gọi theo địa danh.'),
+      ('Vinhomes Wonder City có mấy phân khu thấp tầng?','Hai phân khu: Hừng Đông (Wonder Avenue) và Bình Minh (Wonder Bay), tổng 2.250 căn theo mặt bằng.'),
+      ('Masteri Sky Quarter có nằm trong Vinhomes Wonder City không?','Có, ở giao Đại lộ Thời Đại và Đại lộ Ban Mai, do Masterise Homes phát triển.')]),
+dict(
+ dir='Vinhomes-Green-Paradise-Can-Gio', name='Vinhomes Green Paradise Cần Giờ', short='Vinhomes Cần Giờ',
+ title='Vinhomes Green Paradise Cần Giờ: phân khu, giá, chính sách 2026',
+ desc='Tổng quan Vinhomes Green Paradise Cần Giờ, TP.HCM: quy mô khoảng 2.870ha, phân khu Vịnh Tiên, Vịnh Ngọc, giá tham khảo và chính sách bán hàng.',
+ img='/du-an/Vinhomes-Green-Paradise-Can-Gio/anh-can-gio.jpg', area='Cần Giờ, TP. Hồ Chí Minh',
+ kv=[('Tên thương mại','Vinhomes Green Paradise (thường gọi Vinhomes Cần Giờ)'),('Chủ đầu tư','Vinhomes'),('Vị trí','Cần Giờ, TP. Hồ Chí Minh'),('Quy mô','Khoảng 2.870 ha'),
+     ('Phân khu trên sa bàn','Khu A – Vịnh Tiên (The Haven Bay), Khu B – Vịnh Ngọc (The Green Bay)'),('Loại hình','Liền kề, biệt thự song lập, biệt thự đơn lập')],
+ body='''
+<h2>Vinhomes Cần Giờ ở đâu?</h2>
+<p>Vinhomes Green Paradise là khu đô thị biển ở Cần Giờ, TP. Hồ Chí Minh, quy mô khoảng 2.870ha.</p>
+<h2>Vịnh Tiên và Vịnh Ngọc</h2>
+<ul>
+<li><b>Khu A – Vịnh Tiên (The Haven Bay)</b>: các dãy Vịnh Tiên (VT), Sông Xanh (SX), Thời Đại (TĐ).</li>
+<li><b>Khu B – Vịnh Ngọc (The Green Bay)</b>: các dãy Vịnh Ngọc (VN), Ánh Sáng (AS), TĐX, TĐ.</li>
+</ul>
+<p>Mở <a href="/du-an/Vinhomes-Green-Paradise-Can-Gio/">sa bàn Vinhomes Cần Giờ</a> để xem vị trí từng mã căn của cả hai khu.</p>
+<h2>Chính sách bán hàng</h2>
+<p>Các điểm chính theo chính sách ngày 19/11/2026 của chủ đầu tư:</p>
+<ul>
+<li>Thanh toán sớm 100% trong 30 ngày, không vay: chiết khấu 7,5%.</li>
+<li>Thanh toán sớm từng đợt, không vay: chiết khấu 11%/năm.</li>
+<li>Đặt cọc 300 triệu đồng/căn.</li>
+<li>Quỹ xây luôn có cam kết thuê 6%/năm: 60 tháng với Vịnh Ngọc, 36 tháng với Vịnh Tiên.</li>
+</ul>
+<p>Chính sách có thể thay đổi theo từng đợt. Anh chị nên xin bản mới nhất trước khi đặt cọc.</p>''',
+ faq=[('Vinhomes Green Paradise ở đâu?','Ở Cần Giờ, TP. Hồ Chí Minh. Tên thường gọi là Vinhomes Cần Giờ.'),
+      ('Vinhomes Cần Giờ rộng bao nhiêu?','Khoảng 2.870ha.'),
+      ('Vịnh Tiên và Vịnh Ngọc là gì?','Là hai phân khu thấp tầng của Vinhomes Green Paradise: Khu A Vịnh Tiên (The Haven Bay) và Khu B Vịnh Ngọc (The Green Bay).')]),
+dict(
+ dir='Vinhomes-Hai-Van-Bay', name='Vinhomes Hải Vân Bay', short='Vinhomes Hải Vân Bay',
+ title='Vinhomes Hải Vân Bay Đà Nẵng: vị trí, phân khu, tiện ích, giá',
+ desc='Tổng quan Vinhomes Hải Vân Bay, Liên Chiểu, Đà Nẵng: phân khu Đảo Ngọc, Vịnh Mây, Bạch Vân, tiện ích VinWonders Hải Vân và giá tham khảo.',
+ img='/du-an/Vinhomes-Hai-Van-Bay/anh-dao-ngoc.jpg', area='Liên Chiểu, Đà Nẵng',
+ kv=[('Tên thương mại','Vinhomes Hải Vân Bay (khu Làng Vân)'),('Chủ đầu tư','Công ty CP Vinhomes'),('Vị trí','Liên Chiểu, Đà Nẵng'),
+     ('Phân khu','Đảo Ngọc (2.303 căn), Vịnh Mây (457 căn), Bạch Vân (2.518 căn)'),('Loại hình','Liền kề, biệt thự song lập, biệt thự đơn lập'),('Cảm hứng kiến trúc Đảo Ngọc','Costa Smeralda, Ý')],
+ body='''
+<h2>Vinhomes Hải Vân Bay ở đâu?</h2>
+<p>Dự án nằm ở Liên Chiểu, Đà Nẵng, tại khu vực Làng Vân, nên nhiều khách vẫn tìm bằng tên Vinhomes Làng Vân.</p>
+<h2>Ba phân khu</h2>
+<ul>
+<li><b>Đảo Ngọc</b>: 2.303 căn liền kề, song lập, đơn lập, lấy cảm hứng từ Costa Smeralda của Ý.</li>
+<li><b>Vịnh Mây</b>: 457 căn, hơn một nửa là biệt thự đơn lập.</li>
+<li><b>Bạch Vân</b>: 2.518 căn, phần lớn là liền kề và song lập.</li>
+</ul>
+<p>Xem vị trí từng mã căn trên <a href="/du-an/Vinhomes-Hai-Van-Bay/">sa bàn Vinhomes Hải Vân Bay</a>.</p>
+<h2>Tiện ích nổi bật</h2>
+<ul>
+<li>VinWonders Hải Vân 24,7ha và công viên bách thảo Botanica Park 8ha.</li>
+<li>Phố đi bộ bờ biển Emerald Boulevard dài 1,3km.</li>
+<li>Khách sạn Vinpearl Legend Lux Làng Vân 4,6ha.</li>
+<li>Khu khám phá thể thao, cắm trại, leo núi 225ha.</li>
+</ul>''',
+ faq=[('Vinhomes Hải Vân Bay có phải Vinhomes Làng Vân không?','Dự án nằm ở khu Làng Vân, Liên Chiểu, Đà Nẵng. Vinhomes Hải Vân Bay là tên thương mại.'),
+      ('Vinhomes Hải Vân Bay có những phân khu nào?','Đảo Ngọc, Vịnh Mây và Bạch Vân.'),
+      ('Đảo Ngọc Hải Vân Bay có bao nhiêu căn?','2.303 căn thấp tầng gồm liền kề, song lập và đơn lập.')]),
+dict(
+ dir='Vinhomes-Global-Gate-Ha-Long', name='Vinhomes Global Gate Hạ Long – Hạ Long Xanh', short='Vinhomes Hạ Long Xanh',
+ title='Vinhomes Hạ Long Xanh: vị trí, phân khu, giá, chính sách 2026',
+ desc='Tổng quan Vinhomes Global Gate Hạ Long (Hạ Long Xanh), Quảng Ninh: quy mô trên 6.220ha, Vịnh Bình Minh 1, Thiên Đường Nhiệt Đới 1, giá tham khảo.',
+ img='/du-an/Vinhomes-Global-Gate-Ha-Long/anh-ha-long-xanh.jpg', area='Quảng Yên – Hạ Long, Quảng Ninh',
+ kv=[('Tên thương mại','Vinhomes Global Gate Hạ Long (thường gọi Hạ Long Xanh)'),('Chủ đầu tư','Vinhomes'),('Vị trí','Quảng Yên và Hạ Long, Quảng Ninh'),('Quy mô','Trên 6.220 ha'),
+     ('Thiên Đường Nhiệt Đới 1','113,8 ha'),('Vịnh Bình Minh 1','84,4 ha'),('Loại hình','Liền kề 5x10, 5x12, 5x14m; song lập 9x18m; đơn lập và biệt thự biển')],
+ body='''
+<h2>Hạ Long Xanh ở đâu?</h2>
+<p>Vinhomes Global Gate Hạ Long, tên quen gọi là Hạ Long Xanh, nằm trên địa bàn Quảng Yên và Hạ Long, tỉnh Quảng Ninh, quy mô trên 6.220ha.</p>
+<h2>Hai phân khu đang có hàng</h2>
+<ul>
+<li><b>Thiên Đường Nhiệt Đới 1</b> (113,8ha): các dãy TĐ, NĐ, ĐLTĐ, ĐLTP.</li>
+<li><b>Vịnh Bình Minh 1</b> (84,4ha): các dãy BM.</li>
+</ul>
+<p>Sa bàn có 4.690 căn của hai phân khu. Anh chị mở <a href="/du-an/Vinhomes-Global-Gate-Ha-Long/">sa bàn Hạ Long Xanh</a> để xem từng căn và phiếu tính giá.</p>
+<h2>Chính sách bán hàng từ 19/11/2026</h2>
+<ul>
+<li>Thanh toán sớm: chiết khấu 7,5%.</li>
+<li>Thanh toán tiến độ: chiết khấu dòng tiền 11%.</li>
+<li>Đặt cọc 200 triệu đồng, quỹ hoàn thiện 300 triệu đồng.</li>
+<li>Có phương án vay 70%; quỹ thô, giãn xây có thêm phương án vay 80%.</li>
+<li>Quỹ căn xây luôn có thêm ưu đãi về ở sớm 10% theo danh sách của chủ đầu tư.</li>
+</ul>''',
+ faq=[('Hạ Long Xanh là dự án nào?','Là tên quen gọi của Vinhomes Global Gate Hạ Long tại Quảng Yên và Hạ Long, Quảng Ninh.'),
+      ('Hạ Long Xanh rộng bao nhiêu?','Trên 6.220ha. Hai phân khu đang có trên sa bàn là Thiên Đường Nhiệt Đới 1 (113,8ha) và Vịnh Bình Minh 1 (84,4ha).'),
+      ('Vinhomes Hạ Long Xanh có những loại nhà nào?','Liền kề, biệt thự song lập, biệt thự đơn lập và biệt thự biển.')]),
+dict(
+ dir='The-Fullton-Regal', name='The Fullton Regal', short='The Fullton Regal',
+ title='The Fullton Regal CapitaLand: 348 căn, giá, chính sách bán hàng',
+ desc='Tổng quan The Fullton Regal của CapitaLand tại Vinhomes Ocean Park 3: 14,5ha, 348 căn nhà phố, song lập, đơn lập, giá tham khảo, tiến độ thanh toán.',
+ img='/du-an/The-Fullton-Regal/anh-fullton.jpg', area='Vinhomes Ocean Park 3, Hưng Yên',
+ kv=[('Tên dự án','The Fullton Regal'),('Chủ đầu tư','CapitaLand Development'),('Vị trí','Trong Vinhomes Ocean Park 3, Hưng Yên'),('Diện tích đất','14,5 ha'),('Số căn','348 căn: Regal West 206, Regal East 142')],
+ body='''
+<h2>The Fullton Regal ở đâu?</h2>
+<p>The Fullton Regal nằm trong <a href="/du-an/vinhomes-ocean-park-3/tong-quan/">Vinhomes Ocean Park 3</a>, hai bên đại lộ Hưng Đông. <b>Regal West</b> (206 căn) ở phía Bắc đại lộ, giáp West Park. <b>Regal East</b> (142 căn) ở phía Nam, giáp East Park.</p>
+<h2>Bốn dòng sản phẩm</h2>
+<ul>
+<li><b>Terrace Townhouse</b>: 92 nhà phố 5 tầng, đất 115–174 m², xây dựng 449–463 m².</li>
+<li><b>Patio Twin Villa</b>: 116 biệt thự song lập 4 tầng, đất 150–187 m².</li>
+<li><b>Courtyard Villa</b>: 98 biệt thự đơn lập 4 tầng, đất 254–291 m².</li>
+<li><b>Park Mansion</b>: 42 biệt thự công viên 4 tầng, đất 288–324 m².</li>
+</ul>
+<h2>Phương thức thanh toán</h2>
+<p>Theo chính sách bán hàng ngày 24/10/2026, khách chọn một trong bốn phương án. Mức ưu đãi giảm dần khi thời gian trả chậm dài hơn:</p>
+<ul>
+<li>Thanh toán tiến độ: bàn giao 12/2027, ưu đãi 600 triệu + 18%.</li>
+<li>Thanh toán linh hoạt: bàn giao 12/2028, ưu đãi 600 triệu + 13%.</li>
+<li>Thanh toán đặc biệt: bàn giao 12/2029, ưu đãi 600 triệu + 11%.</li>
+<li>Hỗ trợ lãi suất 24 tháng (không muộn hơn 30/06/2029): ưu đãi 600 triệu + 3%.</li>
+</ul>
+<p>Tiền đặt cọc 300 triệu đồng/căn. Xem giá từng phương án của mỗi căn trên <a href="/du-an/The-Fullton-Regal/">sa bàn The Fullton Regal</a>.</p>''',
+ faq=[('Chủ đầu tư The Fullton Regal là ai?','CapitaLand Development.'),
+      ('The Fullton Regal có bao nhiêu căn?','348 căn, gồm 206 căn Regal West và 142 căn Regal East.'),
+      ('The Fullton Regal bàn giao khi nào?','Tùy phương án thanh toán: 12/2027, 12/2028 hoặc 12/2029 theo chính sách ngày 24/10/2026.')]),
+dict(
+ dir='Elegant-Park-Thach-Ban', name='Elegant Park – MIK Thạch Bàn', short='Elegant Park Thạch Bàn',
+ title='Elegant Park Thạch Bàn MIK: vị trí, giá nhà phố, chính sách',
+ desc='Tổng quan Elegant Park MIK Thạch Bàn, Long Biên, Hà Nội: 52 căn nhà phố, shophouse 5 tầng, giá tham khảo, chính sách bán hàng, tiến độ thanh toán.',
+ img='/du-an/Elegant-Park-Thach-Ban/anh-elegant-park.jpg', area='Thạch Bàn, Long Biên, Hà Nội',
+ kv=[('Tên dự án','Elegant Park (MIK Thạch Bàn)'),('Chủ đầu tư','MIK Group (Công ty Thạch Bàn Lakeside)'),('Vị trí','Phường Thạch Bàn, Long Biên, Hà Nội'),('Quy mô','52 căn nhà phố, shophouse 5 tầng'),('Các dãy','LK1 (28 căn), LK2 (14 căn), LK3 (10 căn)'),('Bàn giao','Dự kiến quý 3/2027')],
+ body='''
+<h2>Ba dãy nhà Elegant Park</h2>
+<ul>
+<li><b>LK1</b>: 28 căn, gồm nhà phố mặt vườn hoa và shophouse mặt đường 22m, đường Thạch Bàn.</li>
+<li><b>LK2</b>: 14 căn nhà phố 97–194 m², mặt đường nội khu 22m.</li>
+<li><b>LK3</b>: 10 căn nhà phố 108–190 m², mặt vườn hoa, cạnh bãi đỗ xe.</li>
+</ul>
+<p>Xem vị trí, mẫu nhà và phiếu tính giá từng căn trên <a href="/du-an/Elegant-Park-Thach-Ban/">sa bàn Elegant Park</a>.</p>
+<h2>Chính sách bán hàng ngày 03/11/2026</h2>
+<ul>
+<li>Đặt cọc 200 triệu đồng.</li>
+<li>Thanh toán sớm 90% trong 25 ngày: chiết khấu 10%. Trong 55 ngày: chiết khấu 8%.</li>
+<li>Vay ngân hàng có hỗ trợ lãi suất 24 tháng: chiết khấu 5,5% (giải ngân 30%) hoặc 4% (giải ngân 50%).</li>
+<li>Khách mua lần đầu chiết khấu 1%, cư dân MIK 2%, miễn phí dịch vụ 12 tháng.</li>
+</ul>
+<p>Tiến độ chuẩn: 10% khi ký, mỗi đợt 10% tới T+300, còn 50% và kinh phí bảo trì khi bàn giao.</p>''',
+ faq=[('Elegant Park Thạch Bàn ở đâu?','Phường Thạch Bàn, Long Biên, Hà Nội.'),
+      ('Elegant Park có bao nhiêu căn?','52 căn nhà phố và shophouse 5 tầng, chia ba dãy LK1, LK2, LK3.'),
+      ('Elegant Park bàn giao khi nào?','Dự kiến quý 3/2027 theo chính sách bán hàng ngày 03/11/2026.')]),
+dict(
+ dir='The-Windsor-Collection', name='The Windsor Collection – Ciputra Hà Nội', short='The Windsor Collection',
+ title='The Windsor Collection Ciputra: 3 phân khu, giá biệt thự 2026',
+ desc='Tổng quan The Windsor Collection, khu đô thị Ciputra Hà Nội: 3 phân khu The Regent, The Royal, The Hyde, dòng Elton, Everbloom và giá tham khảo.',
+ img='/du-an/The-Windsor-Collection/anh-windsor.jpg', area='Ciputra, Hà Nội',
+ kv=[('Tên dự án','The Windsor Collection'),('Chủ đầu tư','Legacy Holdings'),('Vị trí','Khu đô thị Ciputra Hà Nội, đường Nguyễn Văn Huyên kéo dài (vành đai 2,5)'),('Quỹ chào bán','Khoảng 140 căn: Elton 74, Everbloom 66'),('Phân khu','The Regent (Q2), The Royal (CT07), The Hyde (BT8-9)'),('Loại hình','Dinh thự, biệt thự đơn lập, song lập, liền kề')],
+ body='''
+<h2>The Windsor Collection ở đâu?</h2>
+<p>Dự án nằm trong khu đô thị Ciputra Hà Nội, thuộc khu vực Tây Hồ – Bắc Từ Liêm, trên đường Nguyễn Văn Huyên kéo dài (vành đai 2,5).</p>
+<h2>Ba phân khu</h2>
+<ul>
+<li><b>The Regent (Q2)</b>: dinh thự và biệt thự bên đại lộ Hoàng Hôn.</li>
+<li><b>The Royal (CT07)</b>: vòng biệt thự đơn lập ven hồ, liền kề và song lập quanh Club House 2.</li>
+<li><b>The Hyde (BT8-9)</b>: biệt thự đơn lập ven hồ và các dãy giữa đường Rạng Đông 1, Rạng Đông 2.</li>
+</ul>
+<h2>Phương án thanh toán</h2>
+<p>Bảng hàng có giá niêm yết, gồm tiền đất và chi phí xây dựng, cùng ba phương án thanh toán sớm. So với giá niêm yết, mức giảm vào khoảng 10% nếu hoàn thành trong 30 ngày, 6% trong 7 tháng và 3% trong 13 tháng.</p>
+<p>Giá từng phương án của mỗi căn có trên <a href="/du-an/The-Windsor-Collection/">sa bàn The Windsor Collection</a>.</p>''',
+ faq=[('The Windsor Collection ở đâu?','Trong khu đô thị Ciputra Hà Nội, trên đường Nguyễn Văn Huyên kéo dài (vành đai 2,5).'),
+      ('The Windsor Collection có bao nhiêu căn?','Quỹ chào bán khoảng 140 căn, gồm 74 căn dòng Elton và 66 căn dòng Everbloom.'),
+      ('Chủ đầu tư The Windsor Collection là ai?','Legacy Holdings.')]),
+dict(
+ dir='Alluvia-City', name='Alluvia City – Alluvia Onsen', short='Alluvia City',
+ title='Alluvia City Văn Giang: vị trí, phân khu Onsen, mặt bằng 719 căn',
+ desc='Tổng quan Alluvia City Xuân Cầu tại Văn Giang, Hưng Yên: quy mô 198,4ha, phân khu Alluvia Onsen 50ha, 719 căn thấp tầng và tiện ích khoáng nóng.',
+ img='/du-an/Alluvia-City/anh-alluvia.jpg', area='Văn Giang, Hưng Yên',
+ kv=[('Tên dự án','Alluvia City'),('Chủ đầu tư','Xuân Cầu Holding'),('Vị trí','Văn Giang, Hưng Yên, bên sông Hồng'),('Quy mô toàn dự án','198,4 ha'),('Phân khu đầu tiên','Alluvia Onsen 50 ha'),('Thấp tầng Onsen','719 căn, cao 3 – 4 tầng'),('Căn hộ','Phân khu Alumi, 7 tòa 39 tầng'),('Sở hữu','Lâu dài')],
+ body='''
+<h2>Alluvia City ở đâu?</h2>
+<p>Alluvia City nằm ở Văn Giang, Hưng Yên, bên sông Hồng. Dự án đi theo hướng thành phố sinh thái khoáng nóng, chia ba giai đoạn: Onsen 50ha, Island 56ha và phần còn lại 92,3ha.</p>
+<h2>Phân khu Alluvia Onsen</h2>
+<ul>
+<li><b>Tiểu khu 1</b> (7,3ha): 203 căn liền kề, shophouse, song lập.</li>
+<li><b>Tiểu khu 2</b> (8ha): 200 căn.</li>
+<li><b>Tiểu khu 4</b> (9,6ha): 99 biệt thự đảo.</li>
+<li><b>Tiểu khu 5</b> (12,11ha): 217 căn.</li>
+</ul>
+<p>Diện tích lô phổ biến từ 120 m² với liền kề, khoảng 200 m² với song lập và từ 300 m² với biệt thự đảo. Xem ranh từng lô trên <a href="/du-an/Alluvia-City/">sa bàn 3D Alluvia City</a>.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li>Bể ngâm và khu tắm khoáng nóng Onsen, Alluvia Onsen Center, clubhouse.</li>
+<li>4 hồ cảnh quan gần 40.000 m², 1.200m đường dạo bộ.</li>
+<li>Trường học liên cấp. Mật độ xây dựng phân khu Onsen 17%.</li>
+</ul>
+<h2>Căn hộ Alumi</h2>
+<p>Khách tìm căn hộ xem bài riêng về <a href="/du-an/Alumi/tong-quan/">Alumi – căn hộ Alluvia City</a>.</p>''',
+ faq=[('Alluvia City ở đâu?','Ở Văn Giang, Hưng Yên, bên sông Hồng.'),
+      ('Chủ đầu tư Alluvia City là ai?','Xuân Cầu Holding.'),
+      ('Alluvia Onsen có bao nhiêu căn thấp tầng?','719 căn, gồm liền kề, song lập, đơn lập và 99 biệt thự đảo.')]),
+dict(
+ dir='Alumi', name='Alumi – Căn hộ Alluvia City', short='Căn hộ Alumi',
+ title='Căn hộ Alumi Alluvia City Văn Giang: giá, mặt bằng, bàn giao',
+ desc='Tổng quan căn hộ Alumi Alluvia City, Văn Giang, Hưng Yên: 7 tòa 39 tầng, 4.853 căn Studio đến penthouse, giá tham khảo, bàn giao quý 4/2027.',
+ img='/du-an/Alluvia-City/pc/alumi-toan-canh.jpg', area='Văn Giang, Hưng Yên',
+ kv=[('Tên dự án','Alumi – phân khu căn hộ Alluvia City'),('Chủ đầu tư','Xuân Cầu Holding'),('Vị trí','Văn Giang, Hưng Yên'),('Quy mô','8,2 ha, 7 tòa cao 39 tầng'),('Số căn hộ','4.853 căn'),('Loại căn','Studio, 1PN+1, 2PN, 3PN, duplex, penthouse'),('Mật độ xây dựng','21%'),('Bàn giao','Dự kiến quý 4/2027, full nội thất liền tường'),('Sở hữu','Lâu dài')],
+ body='''
+<h2>Căn hộ Alumi ở đâu?</h2>
+<p>Alumi là phân khu căn hộ của <a href="/du-an/Alluvia-City/tong-quan/">Alluvia City</a> tại Văn Giang, Hưng Yên. Theo tài liệu dự án, từ đây đi vành đai 2, sân vận động PVF và các khu Vinhomes Ocean Park mất 5–10 phút, hồ Hoàn Kiếm 15–20 phút, sân bay Nội Bài 35–40 phút.</p>
+<h2>Tòa nào đang mở bán?</h2>
+<p>Các tòa A1 đến A4 (Alumi 1–4) đang mở bán. Alumi 5 đến 7 mở bán sau. Bảng hàng theo tầng và mặt bằng từng tòa có trên <a href="/du-an/Alumi/">sa bàn căn hộ Alumi</a>.</p>
+<h2>Tiện ích</h2>
+<p>Trung tâm khoáng nóng tự nhiên, trung tâm thương mại, bến du thuyền, trường liên cấp và công viên sinh thái, liền kề phân khu thấp tầng Alluvia Onsen.</p>''',
+ faq=[('Căn hộ Alumi có bao nhiêu tòa?','7 tòa cao 39 tầng với 4.853 căn hộ. Các tòa A1 đến A4 đang mở bán.'),
+      ('Căn hộ Alumi bàn giao khi nào?','Dự kiến quý 4/2027, bàn giao full nội thất liền tường.'),
+      ('Căn hộ Alumi có sở hữu lâu dài không?','Có, theo thông tin dự án căn hộ Alumi được sở hữu lâu dài.')]),
+dict(
+ dir='Vinhomes-The-Gallery-Giang-Vo', name='Vinhomes The Gallery – Giảng Võ', short='Vinhomes The Gallery',
+ title='Vinhomes The Gallery 148 Giảng Võ: vị trí, các dãy, chính sách',
+ desc='Tổng quan Vinhomes The Gallery, 148 Giảng Võ, Ba Đình, Hà Nội: 6,8ha, 199 căn thấp tầng thương mại Little Gum, Soho, Ginza, chính sách bán hàng.',
+ img='/du-an/Vinhomes-The-Gallery-Giang-Vo/anh-gallery.jpg', area='148 Giảng Võ, Ba Đình, Hà Nội',
+ kv=[('Tên dự án','Vinhomes The Gallery (Vinhomes Giảng Võ)'),('Chủ đầu tư','Vinhomes'),('Vị trí','148 Giảng Võ, Ba Đình, Hà Nội'),('Quy mô','6,8 ha'),('Thấp tầng','199 căn thương mại dịch vụ'),('Diện tích','73 – 191 m²')],
+ body='''
+<h2>Vinhomes The Gallery ở đâu?</h2>
+<p>Dự án ở 148 Giảng Võ, Ba Đình, ngay trung tâm Hà Nội, cạnh hồ Giảng Võ và phố Ngọc Khánh. Nhiều khách quen gọi là Vinhomes Giảng Võ.</p>
+<h2>Các dãy thấp tầng</h2>
+<ul>
+<li><b>Little Gum</b>: 17 căn ven hồ Giảng Võ, 19 căn giáp trường liên cấp và 49 căn hai bên phố Little Gum 1.</li>
+<li><b>Mặt đường Ngọc Khánh</b>: 42 căn.</li>
+<li><b>Little Soho</b>: 33 căn, trong đó 12 căn chạy dọc tòa tháp 40 tầng.</li>
+<li><b>Little Ginza 2</b>: 39 căn.</li>
+</ul>
+<p>Mỗi căn có ảnh kiến trúc riêng (Cổ điển Pháp, New York, Đông Âu, Gum, Manhattan) trên <a href="/du-an/Vinhomes-The-Gallery-Giang-Vo/">sa bàn 3D Vinhomes The Gallery</a>.</p>
+<h2>Chính sách bán hàng ngày 20/11/2026</h2>
+<ul>
+<li>Áp dụng cho gian thương mại dịch vụ các lô TM01 đến TM08.</li>
+<li>Thanh toán sớm trong 15 ngày từ khi ký, không vay: chiết khấu 7,5%.</li>
+<li>Thanh toán sớm từng đợt, không vay: chiết khấu 11%/năm.</li>
+<li>Đặt cọc 1 tỷ đồng/căn. Vay ngân hàng tối đa 70% giá bán gồm VAT.</li>
+</ul>
+<p>Đây là sản phẩm thương mại dịch vụ. Anh chị nên hỏi rõ thời hạn sử dụng đất và công năng của từng căn trước khi đặt cọc.</p>''',
+ faq=[('Vinhomes Giảng Võ tên thương mại là gì?','Là Vinhomes The Gallery, tại 148 Giảng Võ, Ba Đình, Hà Nội.'),
+      ('Vinhomes The Gallery có bao nhiêu căn thấp tầng?','199 căn thương mại dịch vụ, diện tích 73 – 191 m².'),
+      ('Mua Vinhomes The Gallery cần đặt cọc bao nhiêu?','1 tỷ đồng/căn theo chính sách ngày 20/11/2026.')]),
+dict(
+ dir='vinhomes-symphony', name='Vinhomes Symphony', short='Vinhomes Symphony',
+ title='Căn hộ Vinhomes Symphony Long Biên: vị trí, diện tích, mặt bằng',
+ desc='Tổng quan căn hộ Vinhomes Symphony, Phúc Lợi, Long Biên, Hà Nội: 6 tòa, 1.500 căn Studio đến 3PN, diện tích từng loại, hàng chuyển nhượng.',
+ img='/du-an/vinhomes-symphony/anh-symphony.jpg', area='Phúc Lợi, Long Biên, Hà Nội',
+ kv=[('Tên dự án','Vinhomes Symphony'),('Chủ đầu tư','Vinhomes'),('Vị trí','Đường Chu Huy Mân và Hội Xá, Phúc Lợi, Long Biên, Hà Nội'),('Quy mô','1.500 căn hộ, 62 shop, 1 tòa văn phòng'),('Các tòa','S1, S2, S3, S5, S6A, S6B'),('Chiều cao','10 đến 15 tầng'),('Tình trạng','Giao dịch chuyển nhượng')],
+ body='''
+<h2>Diện tích các loại căn hộ</h2>
+<ul>
+<li><b>Studio</b>: 139 căn, 37 – 39,4 m².</li>
+<li><b>1 phòng ngủ</b>: 121 căn, 35,6 – 46,8 m².</li>
+<li><b>2 phòng ngủ, 1 vệ sinh</b>: 160 căn, 53 – 61 m².</li>
+<li><b>2 phòng ngủ, 2 vệ sinh</b>: 908 căn, 66 – 77,8 m². Đây là loại nhiều nhất dự án.</li>
+<li><b>3 phòng ngủ</b>: 150 căn, 86,2 – 119,5 m².</li>
+</ul>
+<p>Diện tích theo bản vẽ của chủ đầu tư. Số chính thức theo hợp đồng và sổ.</p>
+<h2>Mặt bằng các tòa</h2>
+<p>Dự án có 6 tòa S1, S2, S3, S5, S6A và S6B, cao 10 đến 15 tầng. Gõ mã căn trên <a href="/du-an/vinhomes-symphony/">sa bàn 3D Vinhomes Symphony</a> để xem vị trí, hướng và mặt bằng tầng.</p>
+<h2>Mua căn hộ Vinhomes Symphony chuyển nhượng</h2>
+'''+CHUYEN_NHUONG+'''
+<p>Dự án gần <a href="/du-an/vinhomes-riverside/tong-quan/">Vinhomes Riverside</a>, cùng ở Long Biên.</p>''',
+ faq=[('Vinhomes Symphony ở đâu?','Đường Chu Huy Mân và Hội Xá, phường Phúc Lợi, Long Biên, Hà Nội.'),
+      ('Vinhomes Symphony có bao nhiêu căn hộ?','1.500 căn hộ ở 6 tòa S1, S2, S3, S5, S6A, S6B.'),
+      ('Căn hộ 2 phòng ngủ Vinhomes Symphony rộng bao nhiêu?','Từ 53 đến 61 m² với loại 1 vệ sinh và từ 66 đến 77,8 m² với loại 2 vệ sinh.')]),
+]

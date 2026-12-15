@@ -1,0 +1,40 @@
+name: SEO toàn bộ web
+# Gắn lại SEO, bảng giá trong bài tổng quan và sitemap: mỗi sáng 5h23 (giờ VN) và khi có trang / dự án mới.
+on:
+  schedule:
+    - cron: '23 22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['**/index.html', 'assets/projects.js', 'am-thuc/data.js', 'tien-ich/data.js', 'tools/seo*', 'tools/bai_viet*.py', 'tools/bang_gia.py']
+concurrency:
+  group: seo
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Chạy công cụ SEO và đẩy lên web nếu có thay đổi
+        run: |
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            PYTHONDONTWRITEBYTECODE=1 python3 tools/seo.py
+            git add -A
+            git diff --cached --quiet && { echo "Không đổi"; exit 0; }
+            git commit -qm "SEO: cập nhật tự động $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+            git push -q origin HEAD:main && exit 0
+            sleep 7
+          done
+          exit 1
