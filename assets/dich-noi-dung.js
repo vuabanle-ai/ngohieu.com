@@ -4483,5 +4483,9 @@ window.NN_ND = {
 "Lẩu hấp": ["Steam hotpot", "찜 전골", "蒸汽火锅", "蒸し鍋"],
 "Spa trẻ em": ["Baby & kids spa", "키즈 스파", "儿童水疗", "キッズスパ"],
 "Sữa chua": ["Yogurt", "요거트", "酸奶", "ヨーグルト"],
-"Đồ chơi trẻ em": ["Children's toys", "어린이 장난감", "儿童玩具", "子ども用おもちゃ"]
+"Đồ chơi trẻ em": ["Children's toys", "어린이 장난감", "儿童玩具", "子ども用おもちゃ"],
+"Món Âu, cà phê, rượu vang": ["Western dishes, coffee, wine", "양식, 커피, 와인", "西餐、咖啡、葡萄酒", "洋食、コーヒー、ワイン"],
+"Món Âu, rượu vang": ["Western dishes, wine", "양식, 와인", "西餐、葡萄酒", "洋食、ワイン"],
+"Sữa chua, trà hoa quả": ["Yogurt, fruit tea", "요거트, 과일차", "酸奶、水果茶", "ヨーグルト、フルーツティー"],
+"Trái cây tươi": ["Fresh fruit", "신선한 과일", "新鲜水果", "新鮮な果物"]
 };
