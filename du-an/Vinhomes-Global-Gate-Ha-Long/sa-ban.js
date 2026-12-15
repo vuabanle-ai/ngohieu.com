@@ -117,8 +117,6 @@ function tilesView() {
   // bỏ bớt ô lâu không dùng để máy nhẹ
   const old = OS.filter(o => o.st === 2 && o.li < 3 && !o.m.visible);
   if (OS.reduce((n, o) => n + (o.st === 2), 0) > OMAX) old.sort((a, b) => a.used - b.used).slice(0, 12).forEach(o => { scene.remove(o.m); o.m.material.map.dispose(); o.m.material.dispose(); o.m.geometry.dispose(); o.m = null; o.st = 0; o.pr = null });
-  // phóng gần: phủ màu nhạt bớt để đọc được mã căn, diện tích in trên bản đồ
-  mesh.material.opacity = Math.max(.74, Math.min(1, 1.1 - ppm / 30));
   controls.minDistance = FLAT ? renderer.domElement.height / (2 * Math.tan(FOV_FLAT * Math.PI / 360) * full * 2.4) : 40;
 }
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
@@ -153,7 +151,7 @@ const normals = merged.attributes.normal, colors = merged.attributes.color;
 const mesh = new THREE.Mesh(merged, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
 mesh.renderOrder = 1; scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
-edges.visible = false;
+edges.visible = false; edges.renderOrder = 1.5; scene.add(edges);   // ranh giữa các ô, chỉ bật khi phóng gần
 $('nLots').textContent = VN(lots.length) + ' căn';
 // viền căn còn hàng (xanh) / check hàng (cam): co đều từng cạnh vào trong
 function inset(pts, d) {
@@ -170,11 +168,10 @@ function inset(pts, d) {
 let mode = 'mo-ban', sel = -1, hov = -1;
 // 2D giữ màu gốc bản đồ: chỉ phủ mờ căn đã bán / căn đang chọn, căn còn hàng & check hàng có viền
 function fillOf(L) {
-  if (L.i === sel) return [SEL, .55];
-  if (L.i === hov) return [SEL, .25];
-  if (L.av) return [AV, .88];      // còn hàng: bôi xanh
-  if (L.ck) return [CK, .9];     // check admin: bôi vàng
-  if (L.sd) return [SD, .85];      // đã bán: bôi xám
+  const st = L.av ? AV : L.ck ? CK : L.sd ? SD : null;   // còn hàng: xanh · check admin: vàng · đã bán: xám
+  if (L.i === sel) return st ? [st.clone().lerp(SEL, .7), .97] : [SEL, .55];
+  if (L.i === hov) return st ? [st.clone().lerp(SEL, .3), .97] : [SEL, .25];
+  if (st) return [st, .97];        // phủ kín: mã căn và giá được in lại ngay trong ô (drawRoofs)
   return [SD, 0];                 // còn lại: giữ nguyên màu chủ đầu tư
 }
 function paint(L) {
@@ -212,11 +209,12 @@ function atlas(list, CW, CH, linesOf) {
         while (g.measureText(t).width > CW - 10 && px > 10) { px--; g.font = F(px) }
         const y = y0 + CH * frac;
         if (color === '#chk') { const w = g.measureText(t).width + 14; g.fillStyle = '#f5c518'; g.strokeStyle = '#b58900'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 + (CW - w) / 2, y - px * .62, w, px * 1.24, px * .3); g.fill(); g.stroke(); color = '#1c1d21' }
+        else if (color === '#gia') { const w = g.measureText(t).width + 26; g.fillStyle = '#fff'; g.strokeStyle = '#d7261e'; g.lineWidth = 4; g.beginPath(); g.roundRect(x0 + (CW - w) / 2, y - px * .6, w, px * 1.2, px * .6); g.fill(); g.stroke(); color = '#c8102e' }
         else if (color === '#fff') { const w = g.measureText(t).width + 14; g.fillStyle = '#c8102e'; g.beginPath(); g.roundRect(x0 + (CW - w) / 2, y - px * .62, w, px * 1.24, px * .3); g.fill() }
         else { g.lineWidth = Math.max(3, px * .2); g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeText(t, x0 + CW / 2, y) }
         g.fillStyle = color; g.fillText(t, x0 + CW / 2, y);
       });
-      const A = L.ax, w = Math.min(A.len * .9, A.wid * .92 * CW / CH), h = w * CH / CW;
+      const A = L.ax, w = Math.min(A.len * .94, A.wid * .98 * CW / CH), h = w * CH / CW;
       const vx = -A.uz, vz = A.ux, y = L.h + .1, cx = L.cx, cz = L.cz, base = pos.length / 3;
       for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pos.push(cx + A.ux * s * w / 2 + vx * t * h / 2, y, cz + A.uz * s * w / 2 + vz * t * h / 2);
       const u0 = x0 / cn.width, u1 = (x0 + CW) / cn.width, v0 = 1 - (y0 + CH) / cn.height, v1 = 1 - y0 / cn.height;
@@ -229,7 +227,17 @@ function atlas(list, CW, CH, linesOf) {
     m.renderOrder = 2; scene.add(m); roofMeshes.push(m);
   }
 }
-function drawRoofs() {} // mặt bằng gốc của chủ đầu tư đã có mã căn
+// phóng gần: in mã căn + giá ngay trong ô còn hàng / check / đã bán, xoay theo lô nên không che nhau
+const giaOf = L => { const q = AVL[L.code] || CHK[L.code]; return q && !SOLD[L.code] ? (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia)) : null };
+let roofsDone = false;
+function drawRoofs() {
+  if (roofsDone) return; roofsDone = true;
+  atlas(lots.filter(L => L.av || L.ck || L.sd), 256, 104, L => {
+    const gia = giaOf(L), c = L.sd && !L.av && !L.ck ? '#2b2d31' : '#10207a';
+    return gia ? [[L.code, c, .27, .4], [(gia / 1e9).toFixed(2).replace('.', ','), L.av ? '#gia' : '#chk', .73, .37]] : [[L.code, c, .5, .42]];
+  });
+  roofMeshes.forEach(m => m.visible = false);
+}
 // ---------- biển giá nổi trên căn (như sa bàn Phố Hiến): nền trắng, viền đỏ, số giá to ----------
 const badges = [];
 { const stickR = new THREE.MeshBasicMaterial({ color: 0xd7261e }), stickY = new THREE.MeshBasicMaterial({ color: 0xf2b705 });
@@ -237,7 +245,7 @@ const badges = [];
   for (const L of lots) {
     const q = AVL[L.code] || CHK[L.code], gia = q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
     if (!gia || SOLD[L.code]) continue;
-    const chk = !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
+    const chk = !AVL[L.code], cn = document.createElement('canvas'); cn.width = 256; cn.height = 100; const g = cn.getContext('2d'); g.scale(.5, .5);
     const t = (gia / 1e9).toFixed(2).replace('.', ',');
     g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 22;
     g.beginPath(); g.roundRect(14, 14, 484, 172, 86); g.fill(); g.stroke();
@@ -254,15 +262,18 @@ const badges = [];
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
-  const w = Math.max(9, Math.min(170, d * .036)), near = w < 13, h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
-  const show = d < 6500 && mode === 'mo-ban';
+  const w = Math.max(14, Math.min(170, d * .036)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
+  // ô liền kề 5 m cao từ ~21 điểm trên màn hình trở lên: hiện mã căn + giá trong ô, ẩn biển giá nổi
+  const near = FLAT && canvas.clientHeight / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360)) > 4.2;
+  for (const m of roofMeshes) m.visible = near; edges.visible = near;
+  const show = d < 6500 && mode === 'mo-ban' && !near;
   // chống chồng biển: biển nào đè lên biển đã hiện thì ẩn (phóng gần sẽ hiện đủ)
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360));
   const bw = w * ppu + 2, bhh = h * ppu + 1, kept = [], pv = new THREE.Vector3();
   for (const b of badges) {
     let vis = show && !SOLD[b.L.code];
     if (vis) {
-      pv.set(b.L.cx, b.L.h + lift, b.L.cz).project(camera); b.sp.center.y = near ? .5 : 0;   // phóng gần: biển giá nằm giữa đúng lô
+      pv.set(b.L.cx, b.L.h + lift, b.L.cz).project(camera);
       const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh;
       if (x < -bw || x > cw + bw || y < -bhh || y > chh + bhh) vis = false;
       else if (kept.some(([kx, ky]) => Math.abs(kx - x) < bw && Math.abs(ky - y) < bhh)) vis = false;
