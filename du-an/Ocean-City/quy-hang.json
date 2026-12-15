@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:31 15/12/2026",
+"updated": "17:35 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -554,15 +554,31 @@
 },
 "KĐ5-131": {
 "src": [
+"5S",
 "Đất Việt"
 ],
+"loai": "Shophouse",
 "dt": "84.0",
 "dtxd": "316.6",
-"tcbg": "KPTM",
+"tcbg": "Hoàn thiện",
 "gia": 19904817063,
 "bg": {
+"tttd": 16561000000,
 "tts": 15318000000
+},
+"quy": "Độc quyền 5S",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 19904817063,
+"tcbg": "KPTM"
+},
+{
+"src": "5S",
+"gia": 19904817063,
+"tcbg": "Hoàn thiện"
 }
+]
 },
 "KĐ5-133": {
 "src": [
@@ -578,6 +594,17 @@
 "tts": 15196000000,
 "vay": 16431000000
 }
+},
+"KĐ5-141": {
+"src": [
+"5S"
+],
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "323.9",
+"tcbg": "Hoàn thiện",
+"gia": 19472802589,
+"quy": "Độc quyền 5S"
 },
 "KĐ5-156": {
 "src": [
@@ -11775,6 +11802,53 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"KĐ7-99": {
+"src": [
+"5S",
+"MD Land",
+"Mayhomes",
+"Novasky",
+"SSM",
+"Tân Hương Phát",
+"VHS",
+"VSL"
+],
+"loai": "Biệt thự song lập - Shop",
+"dt": "153.0",
+"dtxd": "351.1",
+"tcbg": "Thô",
+"huong": "Tây - Nam",
+"gia": 30429094466,
+"quy": "Độc quyền 5S",
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 30429094466,
+"tcbg": "Thô"
+},
+{
+"src": "MD Land",
+"gia": 30429094466,
+"tcbg": "Thô"
+},
+{
+"src": "5S",
+"gia": 30429094466,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 30429094466,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Hương Phát",
+"gia": 30429094466,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "KĐ8-139": {
 "src": [
 "Tân Thời Đại",
@@ -16817,15 +16891,6 @@
 "why": "không còn trên bảng hàng đại lý"
 },
 "KĐ7-97": {
-"since": "10/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
-"loai": "Song lập phố đi bộ",
-"dtxd": "351.1",
-"gia": 30429094466,
-"dt": "153.0",
-"tcbg": "Thô"
-},
-"KĐ7-99": {
 "since": "10/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
 "loai": "Song lập phố đi bộ",
