@@ -28,8 +28,8 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
 .qs select{-webkit-appearance:none;appearance:none;width:100%;height:54px;font-size:17px;font-weight:700;line-height:1.2;padding:0 42px 0 16px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23d7261e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat right 16px center;text-overflow:ellipsis}
 .qs select.co{border-color:var(--red);color:var(--red)}.qs select option{color:#222;font-weight:500}
 @media(max-width:760px){.qs .bar{grid-template-columns:minmax(0,1fr)}.qs input,.qs select,.qs .chips{grid-area:auto}}
-.qs .res{position:absolute;left:0;top:calc(100% + 6px);width:min(640px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.14);z-index:20;overflow:hidden}.qs .res[hidden]{display:none}
-.qs .res a{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)}.qs .res a:hover,.qs .res a:focus{background:var(--soft)}.qs .res small{color:var(--mut)}.qs .res .all{color:var(--red);font-weight:700;justify-content:center}
+.loc{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 14px;font-size:17px}.loc[hidden]{display:none}.loc b{color:var(--red)}
+.loc button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:#fff;color:inherit;cursor:pointer}
 .hero{padding:clamp(10px,1.6vw,20px) 0 clamp(12px,1.8vw,24px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,2.6vw,32px);align-items:center}
 .hero h1{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.3px}.hero h1 em{font-style:normal;color:var(--red)}
@@ -84,11 +84,11 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
  <select id="hdev" name="dev" aria-label="Chọn theo chủ đầu tư"><option value="">Chọn theo chủ đầu tư</option></select>
  <select id="hkv" name="kv" aria-label="Chọn theo khu vực"><option value="">Chọn theo khu vực</option></select>
  <div class="chips" aria-label="Lọc loại hình"><a href="/du-an/" class="on">Tất cả</a><a href="/du-an/?f=thap">Thấp tầng</a><a href="/du-an/?f=cao">Cao tầng</a><a href="/du-an/?f=sb">Có sa bàn 3D</a><a href="/du-an/?f=hot">HOT</a></div>
- <div class="res" id="hres" hidden></div>
 </form></div></section>
 
 <section class="sec top-feat"><div class="wrap">
  <div class="head"><div><p class="eyebrow">Dự án</p><h2>Dự án nổi bật</h2></div><a class="btn line" href="/du-an/">Xem tất cả dự án ›</a></div>
+ <div class="loc" id="loc" hidden><span id="locT" role="status"></span><button type="button" id="locX">Bỏ lọc ×</button></div>
  <div class="frow" id="rowSap"><h3 class="fh">Dự án sắp mở bán</h3><div class="grid fgrid" id="featSap"></div></div>
  <div class="frow" id="rowBan"><h3 class="fh">Dự án đang bán</h3><div class="grid fgrid" id="featBan"></div></div>
  <div class="frow" id="rowCN"><h3 class="fh">Dự án hàng chuyển nhượng</h3><div class="grid fgrid" id="featCN"></div></div>
@@ -147,32 +147,38 @@ import { PROJECTS, TYPE, TAG, KHU_VUC, thuocKhuVuc } from '/assets/projects.js?v
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ini=n=>n.split(/\s+/).filter(w=>/^[A-ZÀ-Ỹ]/.test(w)).slice(0,3).map(w=>w[0]).join('');
 const card=p=>`<a class="pcard" href="${p.saban||'/du-an/#'+p.id}"><div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">`:`<b>${esc(ini(p.name))}</b>`}<span class="tags">${p.tags.map(t=>`<span class="tag ${t}">${TAG[t]}</span>`).join('')}${p.saban?'<span class="tag sb">Sa bàn 3D</span>':''}</span></div><div class="bd"><span class="meta">${TYPE[p.type]}${p.dev?' · '+esc(p.dev):''}</span><h3>${esc(p.name)}</h3><span class="meta">${esc(p.area)}</span><span class="go">${p.saban?'Mở sa bàn 3D ›':'Xem thông tin ›'}</span></div></a>`;
-{const $f=id=>document.getElementById(id);
- const coQuy=async p=>{try{const q=await (await fetch(p.quy,{cache:'no-store'})).json();return ['available','check'].some(k=>q[k]&&typeof q[k]==='object'&&Object.keys(q[k]).length>0)}catch(e){return false}};
- const ve=(id,L)=>{$f(id).innerHTML=L.map(card).join('');$f(id).closest('.frow').hidden=!L.length};
- const chia=async()=>{
-  const moBan=new Set();await Promise.all(PROJECTS.filter(p=>p.tags.includes('sap-mo-ban')&&p.quy).map(async p=>{if(await coQuy(p))moBan.add(p.id)}));
-  const P=PROJECTS.map(p=>moBan.has(p.id)?{...p,tags:p.tags.filter(t=>t!=='sap-mo-ban')}:p);
-  const sap=P.filter(p=>p.tags.includes('sap-mo-ban')).sort((x,y)=>!!y.saban-!!x.saban);
-  const cn=P.filter(p=>p.tags.includes('chuyen-nhuong')&&!sap.includes(p));
-  const ban=P.filter(p=>p.saban&&!sap.includes(p)&&!cn.includes(p));
-  const khac=P.filter(p=>!sap.includes(p)&&!ban.includes(p)&&!cn.includes(p)).sort((x,y)=>y.tags.includes('hot')-x.tags.includes('hot'));
-  ve('featSap',sap);ve('featBan',ban);ve('featCN',cn);
-  ve('featKhac',khac)};
- chia()}
-document.getElementById('nP').textContent=PROJECTS.length+'+';
-{const $=id=>document.getElementById(id);const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
- const DEVORD=d=>{const i=['Vinhomes','MIK Group'].indexOf(d);return i<0?9:i};[...new Set(PROJECTS.map(p=>p.dev).filter(Boolean))].sort((a,b)=>DEVORD(a)-DEVORD(b)||a.localeCompare(b,'vi')).forEach(d=>$('hdev').insertAdjacentHTML('beforeend',`<option>${esc(d)}</option>`));
- KHU_VUC.forEach(([k,t])=>$('hkv').insertAdjacentHTML('beforeend',`<option value="${k}">${t}</option>`));
- const go=f=>{const u=new URLSearchParams();if($('hq').value.trim())u.set('q',$('hq').value.trim());if($('hdev').value)u.set('dev',$('hdev').value);if($('hkv').value)u.set('kv',$('hkv').value);if(f)u.set('f',f);location.href='/du-an/'+(u+''?'?'+u:'')};
- const show=()=>{const q=fold($('hq').value.trim()),dv=$('hdev').value,kv=$('hkv').value;$('hdev').classList.toggle('co',!!dv);$('hkv').classList.toggle('co',!!kv);if(!q&&!dv&&!kv){$('hres').hidden=true;return}
-  const L=PROJECTS.filter(p=>(!q||fold(p.name+' '+p.area+' '+p.dev).includes(q))&&(!dv||p.dev===dv)&&thuocKhuVuc(p,kv)).sort((a,b)=>!!b.saban-!!a.saban);
-  $('hres').innerHTML=(L.length?L.slice(0,6).map(p=>`<a href="${p.saban||'/du-an/#'+p.id}"><span><b>${esc(p.name)}</b><br><small>${esc([TYPE[p.type],p.dev,p.area].filter(Boolean).join(' · '))}</small></span>${p.saban?'<small style="color:var(--red);font-weight:700;white-space:nowrap;flex:none">Sa bàn 3D ›</small>':''}</a>`).join(''):'<a href="/du-an/"><small>Chưa có dự án phù hợp</small></a>')+(L.length>6?`<a class="all" href="#" id="hall">Xem tất cả ${L.length} dự án ›</a>`:'');
-  $('hres').hidden=false;const a=$('hall');if(a)a.onclick=e=>{e.preventDefault();go()}};
- $('hq').oninput=show;$('hdev').onchange=$('hkv').onchange=show;$('qs').querySelector('.chips').onclick=e=>{const a=e.target.closest('a');if(a&&($('hq').value.trim()||$('hdev').value||$('hkv').value)){e.preventDefault();go(new URL(a.href).searchParams.get('f'))}};window.addEventListener('pageshow',show);$('qs').onsubmit=e=>{e.preventDefault();go()};
- document.addEventListener('click',e=>{if(!$('qs').contains(e.target))$('hres').hidden=true});$('hq').onfocus=show;
- document.addEventListener('keydown',e=>{if(e.key==='Escape')$('hres').hidden=true})}
-
+const $=id=>document.getElementById(id),fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
+$('nP').textContent=PROJECTS.length+'+';
+const DEVORD=d=>{const i=['Vinhomes','MIK Group'].indexOf(d);return i<0?9:i};[...new Set(PROJECTS.map(p=>p.dev).filter(Boolean))].sort((a,b)=>DEVORD(a)-DEVORD(b)||a.localeCompare(b,'vi')).forEach(d=>$('hdev').insertAdjacentHTML('beforeend',`<option>${esc(d)}</option>`));
+KHU_VUC.forEach(([k,t])=>$('hkv').insertAdjacentHTML('beforeend',`<option value="${k}">${t}</option>`));
+// Lọc ngay tại trang chủ: chọn chủ đầu tư, khu vực, loại hình hoặc gõ tên thì các nhóm Sắp mở bán / Đang bán / Chuyển nhượng / Khác bên dưới chỉ còn dự án phù hợp
+const chips=[...$('qs').querySelectorAll('.chips a')],fCua=a=>new URL(a.href).searchParams.get('f')||'';
+let F='',NHOM=null;
+const ve=()=>{const q=fold($('hq').value.trim()),dv=$('hdev').value,kv=$('hkv').value;
+ $('hdev').classList.toggle('co',!!dv);$('hkv').classList.toggle('co',!!kv);chips.forEach(a=>a.classList.toggle('on',fCua(a)===F));
+ const u=new URL(location.href);[['q',$('hq').value.trim()],['dev',dv],['kv',kv],['f',F]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));if(u.href!==location.href)history.replaceState(null,'',u);
+ if(!NHOM)return;
+ const hop=p=>(!q||fold(p.name+' '+p.area+' '+p.dev).includes(q))&&(!dv||p.dev===dv)&&thuocKhuVuc(p,kv)&&(!F||(F==='sb'?p.saban:F==='hot'?p.tags.includes('hot'):p.type===F||p.type==='ca-hai'));
+ let n=0;for(const id in NHOM){const L=NHOM[id].filter(hop);n+=L.length;$(id).innerHTML=L.map(card).join('');$(id).closest('.frow').hidden=!L.length}
+ const ten=[dv,kv&&KHU_VUC.find(k=>k[0]===kv)[1],F&&chips.find(a=>fCua(a)===F).textContent,q&&'“'+$('hq').value.trim()+'”'].filter(Boolean);
+ $('loc').hidden=!ten.length;$('locT').innerHTML=ten.length?`<b>${ten.map(esc).join(' · ')}</b>: ${n?n+' dự án':'chưa có dự án phù hợp'}`:''};
+{const u=new URLSearchParams(location.search);if(u.get('q'))$('hq').value=u.get('q');
+ for(const [id,k] of [['hdev','dev'],['hkv','kv']])if([...$(id).options].some(o=>o.value===u.get(k)))$(id).value=u.get(k);
+ if(chips.some(a=>fCua(a)===u.get('f')))F=u.get('f')}
+$('hq').oninput=ve;$('hdev').onchange=$('hkv').onchange=ve;
+$('qs').querySelector('.chips').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();F=fCua(a);ve()};
+$('qs').onsubmit=e=>{e.preventDefault();$('hq').blur();ve()};
+$('locX').onclick=()=>{$('hq').value=$('hdev').value=$('hkv').value='';F='';ve()};
+window.addEventListener('pageshow',ve);
+const coQuy=async p=>{try{const q=await (await fetch(p.quy,{cache:'no-store'})).json();return ['available','check'].some(k=>q[k]&&typeof q[k]==='object'&&Object.keys(q[k]).length>0)}catch(e){return false}};
+(async()=>{
+ const moBan=new Set();await Promise.all(PROJECTS.filter(p=>p.tags.includes('sap-mo-ban')&&p.quy).map(async p=>{if(await coQuy(p))moBan.add(p.id)}));
+ const P=PROJECTS.map(p=>moBan.has(p.id)?{...p,tags:p.tags.filter(t=>t!=='sap-mo-ban')}:p);
+ const sap=P.filter(p=>p.tags.includes('sap-mo-ban')).sort((x,y)=>!!y.saban-!!x.saban);
+ const cn=P.filter(p=>p.tags.includes('chuyen-nhuong')&&!sap.includes(p));
+ const ban=P.filter(p=>p.saban&&!sap.includes(p)&&!cn.includes(p));
+ const khac=P.filter(p=>!sap.includes(p)&&!ban.includes(p)&&!cn.includes(p)).sort((x,y)=>y.tags.includes('hot')-x.tags.includes('hot'));
+ NHOM={featSap:sap,featBan:ban,featCN:cn,featKhac:khac};ve()})();
 }
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
