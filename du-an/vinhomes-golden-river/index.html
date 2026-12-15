@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sa-ban.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/vinhomes-golden-river/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -24,20 +25,19 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Golden River", "item": "https://ngohieu.com/du-an/vinhomes-golden-river/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-d">
 <header id="top"><a class="logo" href="/">ngohieu.com</a><h1>Vinhomes Golden River · Ba Son</h1><span class="sp"></span><input id="q" type="search" placeholder="Tìm mã: A1-20.05, VT-23" aria-label="Tìm mã căn" autocomplete="off"></header>
+<div class="bc-san" id="sanKhau">
 <div id="view"><canvas id="cv"></canvas><div id="nhan"></div><div id="ng">Ảnh vệ tinh: Esri, Maxar</div><div id="tai">Đang dựng sa bàn…</div></div>
 <div id="che"><button type="button" data-m="3d" aria-pressed="true">3D</button><button type="button" data-m="2d" aria-pressed="false">2D</button><button type="button" id="vt" aria-pressed="false">Vệ tinh</button></div>
 <div id="zoom"><button type="button" id="zin" aria-label="Phóng to">+</button><button type="button" id="zout" aria-label="Thu nhỏ">−</button><button type="button" id="zfit" aria-label="Toàn cảnh">⤢</button></div>
+</div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
 <section id="card" aria-live="polite"></section>
-<aside id="side">
- <div class="tabs" role="tablist"><button type="button" role="tab" data-t="thap" aria-selected="true">Biệt thự</button><button type="button" role="tab" data-t="cao" aria-selected="false">Căn hộ 5 tòa</button><button type="button" role="tab" data-t="tin" aria-selected="false">Dự án</button></div>
- <div id="pThap" class="pane">
-  <div class="flt"><select id="fL" aria-label="Loại hình"><option value="">Mọi loại hình</option><option value="DL">Đơn lập</option><option value="SLG">Song lập góc</option><option value="SL">Song lập</option><option value="GOP">Lô lớn, ghép lô</option></select><select id="fH" aria-label="Hướng"><option value="">Mọi hướng</option><option>Đông Bắc</option><option>Tây Nam</option></select></div>
-  <div id="dem"></div><div id="list"></div>
- </div>
- <div id="pCao" class="pane" hidden></div>
- <div id="pTin" class="pane" hidden>
+</section>
+<section class="bc-da"><h2>Thông tin dự án Vinhomes Golden River</h2><div id="pTin" class="pane">
   <p>Dự án đã bàn giao, chủ đầu tư đã bán hết. Các căn hiện giao dịch là hàng chuyển nhượng.</p>
   <dl class="tt"><dt>Vị trí</dt><dd>Số 2 Tôn Đức Thắng, phường Sài Gòn, TP.HCM</dd><dt>Chủ đầu tư</dt><dd>Vinhomes, Tập đoàn Vingroup</dd><dt>Tổng diện tích</dt><dd>25,3 ha</dd><dt>Mật độ xây dựng</dt><dd>18,6%</dd><dt>Khởi công</dt><dd>2016</dd><dt>Bàn giao</dt><dd>Từ 2018</dd><dt>Căn hộ đã bàn giao</dt><dd>Aqua 1, 2, 3, 4 và Luxury 6</dd><dt>Thấp tầng</dt><dd>Biệt thự The Victoria, 51 lô trên bản vẽ chia lô</dd><dt>Sở hữu</dt><dd>Lâu dài; officetel 50 năm</dd></dl>
   <h2>Kết nối và tiện ích</h2>
@@ -47,8 +47,23 @@
   <h2>Màu loại hình biệt thự</h2><div id="mau"></div>
   <p class="mo">Mã căn, diện tích theo bản vẽ mặt bằng của chủ đầu tư. Căn chỉ ghi một loại diện tích là do bản vẽ tầng đó chỉ in một loại. Hình khối và chiều cao nhà trên sa bàn mang tính minh họa. Tầng 12A là tầng 13, tầng 12B là tầng 14. Các tầng trên cùng chưa có bản vẽ thì chưa hiện mã căn: Aqua 1 và Aqua 2 tầng 50, Aqua 3 tầng 42, Aqua 4 tầng 34 và 36, Luxury 6 tầng 47–50. Số liệu chính thức theo hợp đồng và sổ.</p>
   <section id="taiLieu"></section>
+ </div></section>
+<aside id="side">
+ <div class="tabs" role="tablist"><button type="button" role="tab" data-t="thap" aria-selected="true">Biệt thự</button><button type="button" role="tab" data-t="cao" aria-selected="false">Căn hộ 5 tòa</button></div>
+ <div id="pThap" class="pane">
+  <div class="flt"><select id="fL" aria-label="Loại hình"><option value="">Mọi loại hình</option><option value="DL">Đơn lập</option><option value="SLG">Song lập góc</option><option value="SL">Song lập</option><option value="GOP">Lô lớn, ghép lô</option></select><select id="fH" aria-label="Hướng"><option value="">Mọi hướng</option><option>Đông Bắc</option><option>Tây Nam</option></select></div>
+  <div id="dem"></div><div id="list"></div>
  </div>
+ <div id="pCao" class="pane" hidden></div>
+ 
 </aside>
+</div>
+
+
+
+
+
+
 <div id="phong" role="dialog" aria-label="Mặt bằng căn hộ" hidden><div><b></b><a download>Tải bản vẽ tầng</a><button type="button">Đóng</button></div><div class="hinh"></div></div>
 <script type="module" src="sa-ban.js?v=3"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -56,6 +71,7 @@
 <script src="/assets/nut-tien-ich.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -235,6 +235,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Alluvia-City/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -245,13 +246,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Alluvia City", "item": "https://ngohieu.com/du-an/Alluvia-City/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Alluvia City – Alluvia Onsen</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn 3D Alluvia City"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>ALLUVIA CITY</b><span>Phân khu Onsen · Sa bàn 3D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
@@ -263,7 +262,43 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p>
+  <section id="mn" hidden><div class="ptgh"><b id="mnT">Kiến trúc mặt tiền</b></div>
+   <a id="mnA" target="_blank" rel="noopener"><img id="mnImg" alt="" loading="lazy"></a>
+   <a id="mnB" target="_blank" rel="noopener"><img id="mnMd" class="md" alt="Mặt đứng mẫu nhà" loading="lazy"></a>
+   <p id="mnNote" class="mnn"></p></section>
+  <dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Alluvia City</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Alluvia City</dd></div><div><dt>Chủ đầu tư</dt><dd>Xuân Cầu Holding</dd></div><div><dt>Vị trí</dt><dd>Văn Giang, Hưng Yên, bên sông Hồng</dd></div><div><dt>Quy mô toàn dự án</dt><dd>198,4 ha</dd></div><div><dt>Phân khu đầu tiên</dt><dd>Alluvia Onsen 50 ha</dd></div><div><dt>Thấp tầng Onsen</dt><dd>719 căn, cao 3 – 4 tầng</dd></div><div><dt>Căn hộ</dt><dd>Phân khu Alumi, 7 tòa 39 tầng</dd></div><div><dt>Sở hữu</dt><dd>Lâu dài</dd></div></dl><div class="cot"><div><h3>Alluvia City ở đâu?</h3><p>Alluvia City nằm ở Văn Giang, Hưng Yên, bên sông Hồng. Dự án đi theo hướng thành phố sinh thái khoáng nóng, chia ba giai đoạn: Onsen 50ha, Island 56ha và phần còn lại 92,3ha.</p></div><div><h3>Phân khu Alluvia Onsen</h3><p>Diện tích lô phổ biến từ 120 m² với liền kề, khoảng 200 m² với song lập và từ 300 m² với biệt thự đảo. Xem ranh từng lô trên <a href="/du-an/Alluvia-City/">sa bàn 3D Alluvia City</a>.</p><ul>
+<li><b>Tiểu khu 1</b> (7,3ha): 203 căn liền kề, shophouse, song lập.</li>
+<li><b>Tiểu khu 2</b> (8ha): 200 căn.</li>
+<li><b>Tiểu khu 4</b> (9,6ha): 99 biệt thự đảo.</li>
+<li><b>Tiểu khu 5</b> (12,11ha): 217 căn.</li>
+</ul></div><div><h3>Tiện ích</h3><ul>
+<li>Bể ngâm và khu tắm khoáng nóng Onsen, Alluvia Onsen Center, clubhouse.</li>
+<li>4 hồ cảnh quan gần 40.000 m², 1.200m đường dạo bộ.</li>
+<li>Trường học liên cấp. Mật độ xây dựng phân khu Onsen 17%.</li>
+</ul></div><div><h3>Căn hộ Alumi</h3><p>Khách tìm căn hộ xem bài riêng về <a href="/du-an/Alumi/tong-quan/">Alumi – căn hộ Alluvia City</a>.</p></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Alluvia City</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <h2>Alluvia City · Alluvia Onsen</h2>
  <p class="sub">Thị trấn Văn Giang, Hưng Yên · Chủ đầu tư: Xuân Cầu Holding · Sở hữu lâu dài · Thành phố sinh thái khoáng nóng bên sông Hồng</p>
@@ -294,35 +329,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </ul>
  <p class="note">Ranh từng lô, mã căn, diện tích và loại hình đọc từ bản vẽ đánh dấu vị trí các lô phân khu Onsen 50ha của chủ đầu tư. Mặt tiền từng loại căn ốp theo phối cảnh các mẫu nhà trong tài liệu dự án của CĐT (SH-A, SHG-A, LK, LKG, SL1, SL4, DL4, DL4S*), biệt thự đảo Tiểu khu 4 theo phối cảnh Onsen Villas. Thông số bản vẽ là tương đối, thông số chính thức theo hợp đồng mua bán.</p>
 </aside>
-
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p>
-  <section id="mn" hidden><div class="ptgh"><b id="mnT">Kiến trúc mặt tiền</b></div>
-   <a id="mnA" target="_blank" rel="noopener"><img id="mnImg" alt="" loading="lazy"></a>
-   <a id="mnB" target="_blank" rel="noopener"><img id="mnMd" class="md" alt="Mặt đứng mẫu nhà" loading="lazy"></a>
-   <p id="mnNote" class="mnn"></p></section>
-  <dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=24"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module" src="sa-ban.js?v=25"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang.json" data-ten="Alluvia City"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

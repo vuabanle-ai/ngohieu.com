@@ -30,3 +30,9 @@
 - Khoảng đệm trên/dưới mỗi mục 16–24px (không quá 24px), tiêu đề cách nội dung 10–12px, cuối trang không chừa trống quá 24px.
 - Mục hai cột không để một bên hở lớn: chữ ngắn hơn ảnh thì chia cột chữ ở trên, ảnh xếp một hàng bên dưới (assets/thong-tin.js tự làm khi ảnh đứng sau chữ trong `.doi`).
 - Sửa assets/site.css, assets/thong-tin.css hay sa-ban.css thì tăng `?v=` ở mọi trang dùng tệp đó.
+## Bố cục chung trang dự án (anh Hiếu yêu cầu 16/12/2026)
+- Mọi trang dự án: sa bàn phủ kín màn hình đầu tiên, kéo xuống mới tới thông tin. KHÔNG đặt bảng thông tin bên phải/trái sa bàn, không để khung cuộn lồng trong trang.
+- Dùng `assets/bo-cuc.css` + `assets/bo-cuc.js` (nạp sau css riêng của trang; html có lớp `bc-html`, body có lớp `bc bc-<nhóm>`: a sa bàn #c/#stage, b toà căn hộ #map/#panel, c ảnh vệ tinh .sb, d #view/#side, e bảng tầng). Thứ tự trong trang: `.bc-san` (hoặc #map, #khung) rồi `nav.bc-thanh`, rồi `.bc-tt`.
+- Thẻ căn `#card` nằm ở phần dưới; bo-cuc.js tự vẽ thẻ tóm tắt nổi trên sa bàn, có nút "Xem chi tiết căn".
+- Dự án nào cũng phải có khung "Thông tin dự án" (chủ đầu tư, vị trí, quy mô, sản phẩm, tiện ích, pháp lý). Dự án có bài tổng quan: khung tự sinh giữa `<!-- TT-DA -->` và `<!-- /TT-DA -->` từ tools/bai_viet*.py, không sửa tay. Dự án khác viết thẳng trong trang, số liệu phải có nguồn.
+- Sửa bo-cuc.css / bo-cuc.js thì tăng ?v= ở mọi du-an/*/index.html.

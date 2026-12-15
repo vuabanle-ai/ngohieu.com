@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -160,6 +160,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Happy-Home-Pho-Hien/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -170,13 +171,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Happy Home Phố Hiến", "item": "https://ngohieu.com/du-an/Happy-Home-Pho-Hien/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Phố Hiến Heritage Collection</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn 3D dự án Happy Home Phố Hiến"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>H<i>A</i>PPY HOME</b><span>Phố Hiến Heritage Collection · Sa bàn 3D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
@@ -196,7 +195,36 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bCsbh" class="two">Chính sách<br>Bán hàng</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Tô màu sơ đồ Thịnh Vượng</div><div class="modes" id="lgModes"><button data-m="mac-dinh" class="on">Mặc định</button><button data-m="loai">Loại căn</button><button data-m="mo-ban">Đang mở bán</button></div><ul id="lgItems"></ul><div class="tip">Kéo để xoay · cuộn/chụm để phóng · mã căn ghi trên mái</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <img id="cImg" alt="">
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b><span id="ptgTot"></span></div>
+   <div class="ptgtabs" id="ptgTabs"></div>
+   <img id="ptgImg" alt="" title="Bấm để xem lớn">
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <div class="row"><button id="cFront">Xem mặt tiền</button><button id="cPic">Ảnh lớn</button></div>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Happy Home Phố Hiến</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Happy Home Phố Hiến</dd></div><div><dt>Phần thấp tầng</dt><dd>Phố Hiến Heritage Collection (khu Thịnh Vượng)</dd></div><div><dt>Chủ đầu tư</dt><dd>Công ty CP Vinhomes</dd></div><div><dt>Vị trí</dt><dd>Phố Hiến, Hưng Yên</dd></div><div><dt>Quy mô</dt><dd>311.226,9 m²</dd></div><div><dt>Mật độ xây dựng toàn khu</dt><dd>26,5%</dd></div><div><dt>Khu Thịnh Vượng</dt><dd>303 căn liền kề shophouse, sở hữu lâu dài</dd></div><div><dt>Khu Hạnh Phúc</dt><dd>Nhà ở xã hội cao tầng: 25 tòa, 4.400 căn Studio đến 3PN</dd></div></dl><div class="cot"><div><h3>Happy Home Phố Hiến ở đâu?</h3><p>Dự án nằm ở Phố Hiến, tỉnh Hưng Yên. Thời gian di chuyển theo tài liệu dự án:</p><ul>
+<li>5 phút tới Khu đô thị Đại học Phố Hiến và Đại học Thủy Lợi cơ sở Phố Hiến.</li>
+<li>8 phút tới trung tâm phường Phố Hiến, 11 phút tới Bệnh viện Đa khoa tỉnh Hưng Yên.</li>
+<li>12 phút tới cầu Hưng Hà, 16 phút tới KCN số 5, KCN Sạch Hưng Yên.</li>
+</ul></div><div><h3>Hai khu Thịnh Vượng và Hạnh Phúc</h3><ul>
+<li><b>Khu Thịnh Vượng – Phố Hiến Heritage Collection</b>: 303 căn liền kề shophouse, mật độ xây dựng 90%, sở hữu lâu dài. Hợp để ở kết hợp kinh doanh.</li>
+<li><b>Khu Hạnh Phúc</b>: nhà ở xã hội cao tầng trên 112.453,4 m², chia 4 khu The Link, The Nest, The Haven, The Rise với 25 tòa và 4.400 căn hộ từ Studio đến 3PN.</li>
+</ul></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Happy Home Phố Hiến</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <h2>Happy Home Phố Hiến</h2>
  <p class="sub">Phố Hiến, Hưng Yên · Chủ đầu tư: Công ty CP Vinhomes</p>
@@ -236,23 +264,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </ul>
  <p class="note">Số liệu theo tài liệu dự án. Hình khối, chiều cao và vị trí căn trên sa bàn mang tính minh họa; thông tin chính thức theo chủ đầu tư.</p>
 </aside>
-
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <img id="cImg" alt="">
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b><span id="ptgTot"></span></div>
-   <div class="ptgtabs" id="ptgTabs"></div>
-   <img id="ptgImg" alt="" title="Bấm để xem lớn">
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <div class="row"><button id="cFront">Xem mặt tiền</button><button id="cPic">Ảnh lớn</button></div>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Tô màu sơ đồ Thịnh Vượng</div><div class="modes" id="lgModes"><button data-m="mac-dinh" class="on">Mặc định</button><button data-m="loai">Loại căn</button><button data-m="mo-ban">Đang mở bán</button></div><ul id="lgItems"></ul><div class="tip">Kéo để xoay · cuộn/chụm để phóng · mã căn ghi trên mái</div></div>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 <div id="csbhView" hidden><img id="csbhImg" alt="Tóm tắt chính sách bán hàng Phố Hiến"><div class="csbhb"><button id="csbhDl" type="button">⬇ Tải về</button><button id="csbhX" type="button" class="g">Đóng</button></div></div>
@@ -263,13 +288,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <div class="nav"><button id="gPrev">‹ Trước</button><button id="gNext">Sau ›</button><button id="gDl" class="dl">⬇ Tải về</button></div>
 </div>
 
-<script type="module" src="sa-ban.js"></script>
+<script type="module" src="sa-ban.js?v=1"></script>
 <script type="module" src="csbh.js"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Phố Hiến Heritage"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -195,6 +195,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/The-Fullton-Regal/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -205,13 +206,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The Fullton Regal", "item": "https://ngohieu.com/du-an/The-Fullton-Regal/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn The Fullton Regal</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn The Fullton Regal"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>THE FULLTON REGAL</b><span>CapitaLand · Ocean Park 3 · Sa bàn 2D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
@@ -223,7 +222,39 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án The Fullton Regal</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>The Fullton Regal</dd></div><div><dt>Chủ đầu tư</dt><dd>CapitaLand Development</dd></div><div><dt>Vị trí</dt><dd>Trong Vinhomes Ocean Park 3, Hưng Yên</dd></div><div><dt>Diện tích đất</dt><dd>14,5 ha</dd></div><div><dt>Số căn</dt><dd>348 căn: Regal West 206, Regal East 142</dd></div></dl><div class="cot"><div><h3>The Fullton Regal ở đâu?</h3><p>The Fullton Regal nằm trong <a href="/du-an/vinhomes-ocean-park-3/tong-quan/">Vinhomes Ocean Park 3</a>, hai bên đại lộ Hưng Đông. <b>Regal West</b> (206 căn) ở phía Bắc đại lộ, giáp West Park. <b>Regal East</b> (142 căn) ở phía Nam, giáp East Park.</p></div><div><h3>Bốn dòng sản phẩm</h3><ul>
+<li><b>Terrace Townhouse</b>: 92 nhà phố 5 tầng, đất 115–174 m², xây dựng 449–463 m².</li>
+<li><b>Patio Twin Villa</b>: 116 biệt thự song lập 4 tầng, đất 150–187 m².</li>
+<li><b>Courtyard Villa</b>: 98 biệt thự đơn lập 4 tầng, đất 254–291 m².</li>
+<li><b>Park Mansion</b>: 42 biệt thự công viên 4 tầng, đất 288–324 m².</li>
+</ul></div><div><h3>Phương thức thanh toán</h3><p>Theo chính sách bán hàng ngày 24/10/2026, khách chọn một trong bốn phương án. Mức ưu đãi giảm dần khi thời gian trả chậm dài hơn:</p><ul>
+<li>Thanh toán tiến độ: bàn giao 12/2027, ưu đãi 600 triệu + 18%.</li>
+<li>Thanh toán linh hoạt: bàn giao 12/2028, ưu đãi 600 triệu + 13%.</li>
+<li>Thanh toán đặc biệt: bàn giao 12/2029, ưu đãi 600 triệu + 11%.</li>
+<li>Hỗ trợ lãi suất 24 tháng (không muộn hơn 30/06/2029): ưu đãi 600 triệu + 3%.</li>
+</ul></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ The Fullton Regal</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <button class="sideX" id="sideX" type="button" aria-label="Đóng ô thông tin dự án" title="Đóng (bấm Thông tin để mở lại)">×</button>
  <h2>The Fullton Regal</h2>
@@ -257,23 +288,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </ul>
  <p class="note">Nền là tổng mặt bằng The Fullton Regal của chủ đầu tư (bản 18/10/2026). Mã căn đọc từ tổng mặt bằng; mã trên tổng mặt bằng là mã thương mại, số nhà chính thức do cơ quan có thẩm quyền cấp. Thông tin chính thức theo chủ đầu tư.</p>
 </aside>
-
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -301,13 +329,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  addEventListener('keydown',ev=>{ if(ev.key==='Escape') $('csm').hidden=true });
 })();
 </script>
-<script type="module" src="sa-ban.js?v=2"></script>
+<script type="module" src="sa-ban.js?v=3"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/csbh.js?v=1" data-json="csbh/csbh.json"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="The Fullton Regal"></script>
 
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

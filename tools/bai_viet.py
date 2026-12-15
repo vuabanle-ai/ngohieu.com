@@ -256,6 +256,16 @@ def page(b, others):
 # Nút "Bài tổng quan" trên thanh công cụ sa bàn
 NUT = '<!-- TQ --><a href="tong-quan/" style="display:inline-flex;align-items:center;text-decoration:none;border:0;background:var(--pan);border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.12);white-space:nowrap;color:inherit">Tổng quan dự án</a><!-- /TQ -->'
 
+# Khung "Thông tin dự án" ngay dưới sa bàn: bảng tổng quan + các mục vị trí, quy mô, sản phẩm, tiện ích rút từ bài viết
+def khung(b):
+    kv = ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in b['kv'])
+    muc = []
+    for t, nd in re.findall(r'<h2>(.*?)</h2>(.*?)(?=<h2>|$)', b['body'], flags=re.S):
+        if re.search(r'bảng giá|giá |pháp lý|quỹ căn|chuyển nhượng', t, re.I): continue
+        p = re.search(r'<p>.*?</p>', nd, re.S); u = re.search(r'<ul>.*?</ul>', nd, re.S)
+        muc.append(f'<div><h3>{t}</h3>' + (p.group(0) if p else '') + (u.group(0) if u else '') + '</div>')
+    return f'<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án {E(b["short"])}</h2><dl class="kvd">{kv}</dl><div class="cot">{"".join(muc)}</div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ {E(b["short"])}</a></p></section><!-- /TT-DA -->'
+
 def chay():
     for i, b in enumerate(BAI):
         d = os.path.join(R, 'du-an', b['dir'], 'tong-quan'); os.makedirs(d, exist_ok=True)
@@ -267,6 +277,7 @@ def chay():
             h2 = h2.replace('<button id="bInfo">Thông tin</button>', NUT + '<button id="bInfo">Thông tin</button>', 1)
         elif '<!-- TQ-CHO -->' in h2:
             h2 = h2.replace('<!-- TQ-CHO -->', '<!-- TQ-CHO --><!-- TQ --><a class="tq" href="tong-quan/">Tổng quan dự án</a><!-- /TQ -->', 1)
+        h2 = re.sub(r'<!-- TT-DA -->.*?<!-- /TT-DA -->', lambda m: khung(b), h2, flags=re.S)
         if h2 != h: open(f, 'w', encoding='utf-8').write(h2)
     return [b['dir'] for b in BAI]
 

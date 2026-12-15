@@ -100,7 +100,7 @@ if (data.meta.geo) {
     const mat = new THREE.MeshBasicMaterial({ map: t, color: 0xf2f2f2 }); satMat.push(mat);
     const m = new THREE.Mesh(geo, mat); m.renderOrder = -20; scene.add(m) }
   const at = document.createElement('div'); at.textContent = 'Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics';
-  at.style.cssText = 'position:fixed;right:8px;bottom:4px;font:500 10px/1.2 "Be Vietnam Pro",Arial,sans-serif;color:#fff;text-shadow:0 0 3px #000;z-index:5;pointer-events:none;opacity:.85'; document.body.appendChild(at);
+  at.style.cssText = 'position:fixed;right:8px;bottom:4px;font:500 10px/1.2 "Be Vietnam Pro",Arial,sans-serif;color:#fff;text-shadow:0 0 3px #000;z-index:5;pointer-events:none;opacity:.85'; ($('sanKhau') || document.body).appendChild(at);
 }
 // ---------- nền sáng kiểu bản đồ: ảnh vệ tinh nhạt dần ra xa ranh dự án ----------
 { const c = data.meta.grounds[0].corners, gx = (c[0][0] + c[2][0]) / 2 - W / 2, gz = (c[0][1] + c[2][1]) / 2 - H / 2, r = Math.max(c[2][0] - c[0][0], c[2][1] - c[0][1]) * .5;
@@ -353,7 +353,7 @@ const tnum = t => { const m = /^(\d+)([A-Z]?)$/.exec(t) || [0, 0, '']; return +m
 const cnum = c => { const m = /^(\d+)([A-Z]?)$/.exec(c) || [0, 0, '']; return +m[1] + (m[2] ? .5 : 0) };
 async function openBH(toa) {
   if (!MB) MB = await fetch('mb-toa/mb-alumi.json?v=1').then(r => r.json()).catch(() => ({}));
-  let el = $('bh'); if (!el) { el = document.createElement('aside'); el.id = 'bh'; document.body.appendChild(el);
+  let el = $('bh'); if (!el) { el = document.createElement('aside'); el.id = 'bh'; ($('sanKhau') || document.body).appendChild(el);
     el.addEventListener('click', bhClick); }
   const T4 = ['A1', 'A2', 'A3', 'A4'], cnt = t => Object.keys(ALM_AV).filter(c => c.startsWith(t + '-')).length;
   bhToa = toa || bhToa || 'A1'; bhSel = null;
@@ -764,7 +764,7 @@ function bbox(L) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; L.forEach(l => 
 function boxView(L, k, minD) {
   if (!L.length) return; const [x0, x1, z0, z1] = bbox(L), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   if (FLAT) {
-    const t = Math.tan(camera.fov * Math.PI / 360), w = canvas.clientWidth, sideW = w > 900 ? 360 : 0, aw = Math.max(300, w - sideW) / w;
+    const t = Math.tan(camera.fov * Math.PI / 360), w = canvas.clientWidth, sideW = 0, aw = Math.max(300, w - sideW) / w;
     const d = Math.max((z1 - z0 + 80) * 1.12, (x1 - x0 + 80) * 1.12 / (camera.aspect * aw)) / (2 * t);
     const off = sideW ? -(sideW / 2) / w * 2 * d * t * camera.aspect : 0;   // dịch sang phải để không bị bảng bên trái che
     flyTo(cx + off, cz, Math.max(minD * .7 * KF(), d) / KF());

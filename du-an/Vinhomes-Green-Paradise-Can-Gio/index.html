@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -182,6 +182,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-Green-Paradise-Can-Gio/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -192,13 +193,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Cần Giờ", "item": "https://ngohieu.com/du-an/Vinhomes-Green-Paradise-Can-Gio/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Vinhomes Green Paradise Cần Giờ</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn Vinhomes Green Paradise Cần Giờ"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>VINHOMES CẦN GIỜ</b><span>Green Paradise · Cần Giờ · Sa bàn 2D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
@@ -209,7 +208,37 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Vinhomes Cần Giờ</h2><dl class="kvd"><div><dt>Tên thương mại</dt><dd>Vinhomes Green Paradise (thường gọi Vinhomes Cần Giờ)</dd></div><div><dt>Chủ đầu tư</dt><dd>Vinhomes</dd></div><div><dt>Vị trí</dt><dd>Cần Giờ, TP. Hồ Chí Minh</dd></div><div><dt>Quy mô</dt><dd>Khoảng 2.870 ha</dd></div><div><dt>Phân khu trên sa bàn</dt><dd>Khu A – Vịnh Tiên (The Haven Bay), Khu B – Vịnh Ngọc (The Green Bay)</dd></div><div><dt>Loại hình</dt><dd>Liền kề, biệt thự song lập, biệt thự đơn lập</dd></div></dl><div class="cot"><div><h3>Vinhomes Cần Giờ ở đâu?</h3><p>Vinhomes Green Paradise là khu đô thị biển ở Cần Giờ, TP. Hồ Chí Minh, quy mô khoảng 2.870ha.</p></div><div><h3>Vịnh Tiên và Vịnh Ngọc</h3><p>Mở <a href="/du-an/Vinhomes-Green-Paradise-Can-Gio/">sa bàn Vinhomes Cần Giờ</a> để xem vị trí từng mã căn của cả hai khu.</p><ul>
+<li><b>Khu A – Vịnh Tiên (The Haven Bay)</b>: các dãy Vịnh Tiên (VT), Sông Xanh (SX), Thời Đại (TĐ).</li>
+<li><b>Khu B – Vịnh Ngọc (The Green Bay)</b>: các dãy Vịnh Ngọc (VN), Ánh Sáng (AS), TĐX, TĐ.</li>
+</ul></div><div><h3>Chính sách bán hàng</h3><p>Các điểm chính theo chính sách ngày 19/11/2026 của chủ đầu tư:</p><ul>
+<li>Thanh toán sớm 100% trong 30 ngày, không vay: chiết khấu 7,5%.</li>
+<li>Thanh toán sớm từng đợt, không vay: chiết khấu 11%/năm.</li>
+<li>Đặt cọc 300 triệu đồng/căn.</li>
+<li>Quỹ xây luôn có cam kết thuê 6%/năm: 60 tháng với Vịnh Ngọc, 36 tháng với Vịnh Tiên.</li>
+</ul></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Vinhomes Cần Giờ</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <button class="sideX" id="sideX" type="button" aria-label="Đóng ô thông tin dự án" title="Đóng (bấm Thông tin để mở lại)">×</button>
  <h2>Vinhomes Green Paradise</h2>
@@ -242,32 +271,30 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </ul>
  <p class="note">Nền Khu A là tổng mặt bằng Khu A – The Haven Bay, nền Khu B là Tổng mặt bằng bán hàng Phân khu B – The Green Bay của chủ đầu tư (màu theo loại hình: đơn lập hồng, song lập tím, liền kề vàng); hai khu đặt cạnh nhau (A bên trái, B bên phải). Mã căn đọc từ tổng mặt bằng. Khu A đọc tự động từ ảnh nên một số căn chưa định vị được, các căn này vẫn liệt kê bên dưới. Thông tin chính thức theo chủ đầu tư.</p>
 </aside>
-
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
 
 
-<script type="module" src="sa-ban.js?v=9"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module" src="sa-ban.js?v=10"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/csbh.js?v=1" data-json="csbh/csbh.json"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Green Paradise Cần Giờ"></script>
 
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

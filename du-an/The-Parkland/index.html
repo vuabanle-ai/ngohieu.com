@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -158,6 +158,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 </style>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/The-Parkland/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -168,7 +169,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The Parkland", "item": "https://ngohieu.com/du-an/The-Parkland/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-e">
 <header class="top">
  <div class="brand"><b>THE PARKLAND – IMPERIA OCEAN CITY</b><span>Ocean Park 2 · MIK Group · Sa bàn cao tầng</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
@@ -182,11 +183,15 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
  <a href="#hinh-anh" data-v="hinh-anh">Hình ảnh dự án</a>
 </nav>
 
-<main class="wrap view" id="v-sa-ban">
- <section class="box map" aria-label="Mặt bằng tổng thể The Parkland">
-  <div class="mapin" id="mapin">
+<div class="bc-san bc-anh" id="sanKhau">
+<div class="mapin" id="mapin">
    <img src="mat-bang-the-parkland.jpg" width="2000" height="1769" alt="Mặt bằng tổng thể The Parkland: tòa P1, P2, P3, P5, P6, P8, M1, M3">
   </div>
+</div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<main class="bc-tt wrap view" id="v-sa-ban">
+ <section class="box map" aria-label="Mặt bằng tổng thể The Parkland">
+  
   <div class="lg"><span><i style="background:var(--stu)"></i>Studio</span><span><i style="background:var(--p1)"></i>1PN+</span><span><i style="background:var(--p2)"></i>2PN</span><span><i style="background:var(--p2p)"></i>2PN+</span><span><i style="background:var(--p3)"></i>3PN</span><span>Bấm vào tòa để xem bảng tầng</span></div>
  </section>
 
@@ -671,6 +676,7 @@ Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), 
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="The ParkLand"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

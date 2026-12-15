@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><!-- /GA4 -->
@@ -120,6 +120,7 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
 #map.zin .zn-lb{display:none}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Le-Phenix-Sapa/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -130,14 +131,43 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Le Phénix Sapa", "item": "https://ngohieu.com/du-an/Le-Phenix-Sapa/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-e">
 <header class="top">
  <a class="hm" href="/" aria-label="Trang chủ ngohieu.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></a>
  <div class="brand"><b>Le Phénix Sapa</b><span>Đồi chè Ô Quý Hồ · Sa Pa · Sa bàn thấp tầng</span></div>
  <div class="upd">Sắp mở bán – chưa có bảng hàng<br>Cập nhật 08/12/2026</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
-<main>
+<div class="bc-san" id="sanKhau">
+<div class="vp" id="map" aria-label="Sa bàn Le Phénix Sapa trên ảnh vệ tinh"><div class="vt-pn" id="vtp"><label><input type="checkbox" id="oPk" checked> Phân khu dự án</label><label><input type="checkbox" id="oMb"> Mặt bằng La Porte</label><label><input type="checkbox" id="oLot" checked> Bấm chọn căn La Porte</label><span>Độ đậm lớp phủ</span><input type="range" id="oOp" min="0" max="100" value="90" aria-label="Độ đậm lớp phủ"></div></div>
+<div class="vp" id="vp" hidden><div class="stage" id="st"><img src="mat-bang-la-porte.jpg" alt="Mặt bằng phân khu La Porte – Le Phénix Sapa" draggable="false" width="2500" height="1396"><svg id="sv" viewBox="0 0 2500 1396" aria-label="Các căn phân khu La Porte"></svg></div>
+    <div class="zb"><button type="button" id="zi" aria-label="Phóng to">+</button><button type="button" id="zo" aria-label="Thu nhỏ">−</button><button type="button" id="zr" aria-label="Về toàn cảnh" style="font-size:14px">⤢</button></div></div>
+</div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+
+<main class="bc-tt">
+<section class="box" id="sa-ban">
+ <h2>Sa bàn phân khu La Porte <small>· trên ảnh vệ tinh · bấm vào từng căn để xem mã, loại căn</small></h2>
+ <div class="tools">
+  <div class="vw" id="vw"><button type="button" class="on" data-v="sat">Ảnh vệ tinh</button><button type="button" data-v="mb">Mặt bằng</button></div>
+  <div class="chips" id="lt"><button class="on" data-t="">Tất cả</button><button data-t="tv"><i style="background:var(--tv)"></i>TownVilla</button><button data-t="dl"><i style="background:var(--dl)"></i>Villa đơn lập</button><button data-t="sl"><i style="background:var(--sl)"></i>Villa song lập</button><button data-t="g"><i style="background:var(--g)"></i>Villa căn góc</button></div>
+  <form class="srch" id="sf"><input id="sq" placeholder="Mã căn, VD LKA1-05" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
+ </div>
+ <div class="sb">
+  <div>
+   
+   
+   <p class="vt-note" id="vtn">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics. Ranh giới và vị trí căn đặt theo bản đồ vị trí &amp; mặt bằng CĐT, mang tính minh hoạ – sai lệch có thể vài chục mét.</p>
+   <div class="lg"><span><i style="background:var(--tv)"></i>TownVilla</span><span><i style="background:var(--dl)"></i>Villa đơn lập</span><span><i style="background:var(--sl)"></i>Villa song lập</span><span><i style="background:var(--g)"></i>Villa căn góc</span><span>Kéo để di chuyển · cuộn/chụm để phóng to · điện thoại, iPad: dùng 2 ngón để kéo ảnh vệ tinh</span></div>
+  </div>
+  <aside class="side">
+   <div class="card" id="card"><div class="cd" id="cCd">Chọn 1 căn trên sa bàn</div><dl id="cDl"><dt>Phân khu</dt><dd>La Porte</dd><dt>Tình trạng</dt><dd>Sắp mở bán – chưa có bảng hàng</dd></dl><a class="btn" id="cZl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo giữ chỗ sớm</a></div>
+   <div class="sum" id="sum"></div>
+   <div class="rows" id="rows" aria-label="Danh sách căn theo dãy"></div>
+  </aside>
+ </div>
+</section>
+
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Ảnh dự án Le Phénix Sapa"><figure class="hs on"><img src="anh/phoi-canh-tong-the.jpg" alt="Phối cảnh tổng thể trên đỉnh Ô Quý Hồ – Le Phénix Sapa" fetchpriority="high" width="1800" height="1021"><figcaption>Phối cảnh tổng thể trên đỉnh Ô Quý Hồ</figcaption></figure><figure class="hs"><img src="anh/arrival-pavilion.jpg" alt="Arrival Pavilion – show gallery & sự kiện – Le Phénix Sapa" loading="lazy" width="1800" height="900"><figcaption>Arrival Pavilion – show gallery & sự kiện</figcaption></figure><figure class="hs"><img src="anh/convention-center.jpg" alt="Convention Center – Le Phénix Sapa" loading="lazy" width="1800" height="1019"><figcaption>Convention Center</figcaption></figure><figure class="hs"><img src="anh/cho-tinh.jpg" alt="Chợ Tình – trái tim văn hoá Tây Bắc – Le Phénix Sapa" loading="lazy" width="1800" height="1005"><figcaption>Chợ Tình – trái tim văn hoá Tây Bắc</figcaption></figure><figure class="hs"><img src="anh/villa-don-lap.jpg" alt="Villa đơn lập – Le Phénix Sapa" loading="lazy" width="1800" height="1005"><figcaption>Villa đơn lập</figcaption></figure><figure class="hs"><img src="anh/villa-song-lap.jpg" alt="Villa song lập – Le Phénix Sapa" loading="lazy" width="1800" height="1005"><figcaption>Villa song lập</figcaption></figure><figure class="hs"><img src="anh/dia-hinh.jpg" alt="TownVilla xếp lớp ôm sườn núi – Le Phénix Sapa" loading="lazy" width="1800" height="1005"><figcaption>TownVilla xếp lớp ôm sườn núi</figcaption></figure><figure class="hs"><img src="anh/hoa-bon-mua.jpg" alt="Bốn mùa hoa Tây Bắc – Le Phénix Sapa" loading="lazy" width="1800" height="1014"><figcaption>Bốn mùa hoa Tây Bắc</figcaption></figure><figure class="hs"><img src="anh/canh-quan.jpg" alt="Cảnh quan kì vĩ – Le Phénix Sapa" loading="lazy" width="1800" height="1005"><figcaption>Cảnh quan kì vĩ</figcaption></figure><figure class="hs"><img src="anh/dau-an-ban-dia.jpg" alt="Dấu ấn bản địa – Le Phénix Sapa" loading="lazy" width="1487" height="838"><figcaption>Dấu ấn bản địa</figcaption></figure><figure class="hs"><img src="anh/phong-deluxe.jpg" alt="Phòng Deluxe phong cách Indochine – Le Phénix Sapa" loading="lazy" width="1728" height="1307"><figcaption>Phòng Deluxe phong cách Indochine</figcaption></figure><figure class="hs"><img src="anh/phong-suites.jpg" alt="Phòng Suites – Le Phénix Sapa" loading="lazy" width="1800" height="1345"><figcaption>Phòng Suites</figcaption></figure><figure class="hs"><img src="anh/phong-standard.jpg" alt="Phòng Standard – Le Phénix Sapa" loading="lazy" width="1729" height="1308"><figcaption>Phòng Standard</figcaption></figure><figure class="hs"><img src="anh/phong-an.jpg" alt="Phòng ăn & không gian tiếp đón – Le Phénix Sapa" loading="lazy" width="1500" height="1500"><figcaption>Phòng ăn & không gian tiếp đón</figcaption></figure><div class="ov"><b>LE PHÉNIX SAPA</b><span>Kiệt tác bất động sản di sản giữa đại ngàn Tây Bắc · Eco Holdings – nhà sáng lập Ecopark</span></div><button type="button" class="hn hp" id="hp" aria-label="Ảnh trước">‹</button><button type="button" class="hn hx" id="hx" aria-label="Ảnh sau">›</button><div class="hc" id="hc">1 / 14</div></section>
 <div class="ht" id="ht"><button type="button" data-i="0" aria-label="Phối cảnh tổng thể trên đỉnh Ô Quý Hồ" class="on"><img src="anh/phoi-canh-tong-the.jpg" alt="" loading="lazy" width="1800" height="1021"></button><button type="button" data-i="1" aria-label="Arrival Pavilion – show gallery & sự kiện"><img src="anh/arrival-pavilion.jpg" alt="" loading="lazy" width="1800" height="900"></button><button type="button" data-i="2" aria-label="Convention Center"><img src="anh/convention-center.jpg" alt="" loading="lazy" width="1800" height="1019"></button><button type="button" data-i="3" aria-label="Chợ Tình – trái tim văn hoá Tây Bắc"><img src="anh/cho-tinh.jpg" alt="" loading="lazy" width="1800" height="1005"></button><button type="button" data-i="4" aria-label="Villa đơn lập"><img src="anh/villa-don-lap.jpg" alt="" loading="lazy" width="1800" height="1005"></button><button type="button" data-i="5" aria-label="Villa song lập"><img src="anh/villa-song-lap.jpg" alt="" loading="lazy" width="1800" height="1005"></button><button type="button" data-i="6" aria-label="TownVilla xếp lớp ôm sườn núi"><img src="anh/dia-hinh.jpg" alt="" loading="lazy" width="1800" height="1005"></button><button type="button" data-i="7" aria-label="Bốn mùa hoa Tây Bắc"><img src="anh/hoa-bon-mua.jpg" alt="" loading="lazy" width="1800" height="1014"></button><button type="button" data-i="8" aria-label="Cảnh quan kì vĩ"><img src="anh/canh-quan.jpg" alt="" loading="lazy" width="1800" height="1005"></button><button type="button" data-i="9" aria-label="Dấu ấn bản địa"><img src="anh/dau-an-ban-dia.jpg" alt="" loading="lazy" width="1487" height="838"></button><button type="button" data-i="10" aria-label="Phòng Deluxe phong cách Indochine"><img src="anh/phong-deluxe.jpg" alt="" loading="lazy" width="1728" height="1307"></button><button type="button" data-i="11" aria-label="Phòng Suites"><img src="anh/phong-suites.jpg" alt="" loading="lazy" width="1800" height="1345"></button><button type="button" data-i="12" aria-label="Phòng Standard"><img src="anh/phong-standard.jpg" alt="" loading="lazy" width="1729" height="1308"></button><button type="button" data-i="13" aria-label="Phòng ăn & không gian tiếp đón"><img src="anh/phong-an.jpg" alt="" loading="lazy" width="1500" height="1500"></button></div>
 
@@ -156,28 +186,7 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
  </div>
 </section>
 
-<section class="box" id="sa-ban">
- <h2>Sa bàn phân khu La Porte <small>· trên ảnh vệ tinh · bấm vào từng căn để xem mã, loại căn</small></h2>
- <div class="tools">
-  <div class="vw" id="vw"><button type="button" class="on" data-v="sat">Ảnh vệ tinh</button><button type="button" data-v="mb">Mặt bằng</button></div>
-  <div class="chips" id="lt"><button class="on" data-t="">Tất cả</button><button data-t="tv"><i style="background:var(--tv)"></i>TownVilla</button><button data-t="dl"><i style="background:var(--dl)"></i>Villa đơn lập</button><button data-t="sl"><i style="background:var(--sl)"></i>Villa song lập</button><button data-t="g"><i style="background:var(--g)"></i>Villa căn góc</button></div>
-  <form class="srch" id="sf"><input id="sq" placeholder="Mã căn, VD LKA1-05" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
- </div>
- <div class="sb">
-  <div>
-   <div class="vp" id="map" aria-label="Sa bàn Le Phénix Sapa trên ảnh vệ tinh"><div class="vt-pn" id="vtp"><label><input type="checkbox" id="oPk" checked> Phân khu dự án</label><label><input type="checkbox" id="oMb"> Mặt bằng La Porte</label><label><input type="checkbox" id="oLot" checked> Bấm chọn căn La Porte</label><span>Độ đậm lớp phủ</span><input type="range" id="oOp" min="0" max="100" value="90" aria-label="Độ đậm lớp phủ"></div></div>
-   <div class="vp" id="vp" hidden><div class="stage" id="st"><img src="mat-bang-la-porte.jpg" alt="Mặt bằng phân khu La Porte – Le Phénix Sapa" draggable="false" width="2500" height="1396"><svg id="sv" viewBox="0 0 2500 1396" aria-label="Các căn phân khu La Porte"></svg></div>
-    <div class="zb"><button type="button" id="zi" aria-label="Phóng to">+</button><button type="button" id="zo" aria-label="Thu nhỏ">−</button><button type="button" id="zr" aria-label="Về toàn cảnh" style="font-size:14px">⤢</button></div></div>
-   <p class="vt-note" id="vtn">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics. Ranh giới và vị trí căn đặt theo bản đồ vị trí &amp; mặt bằng CĐT, mang tính minh hoạ – sai lệch có thể vài chục mét.</p>
-   <div class="lg"><span><i style="background:var(--tv)"></i>TownVilla</span><span><i style="background:var(--dl)"></i>Villa đơn lập</span><span><i style="background:var(--sl)"></i>Villa song lập</span><span><i style="background:var(--g)"></i>Villa căn góc</span><span>Kéo để di chuyển · cuộn/chụm để phóng to · điện thoại, iPad: dùng 2 ngón để kéo ảnh vệ tinh</span></div>
-  </div>
-  <aside class="side">
-   <div class="card" id="card"><div class="cd" id="cCd">Chọn 1 căn trên sa bàn</div><dl id="cDl"><dt>Phân khu</dt><dd>La Porte</dd><dt>Tình trạng</dt><dd>Sắp mở bán – chưa có bảng hàng</dd></dl><a class="btn" id="cZl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo giữ chỗ sớm</a></div>
-   <div class="sum" id="sum"></div>
-   <div class="rows" id="rows" aria-label="Danh sách căn theo dãy"></div>
-  </aside>
- </div>
-</section>
+
 
 <section class="box" id="tien-ich">
  <h2>Tổng thể phân khu &amp; tiện ích</h2>
@@ -362,6 +371,7 @@ z.querySelector('.zz').onclick=e=>{const b=e.target.closest('button');if(!b)retu
 im.addEventListener('load',()=>{k=1;ap()});addEventListener('resize',()=>z.classList.contains('show')&&ap());
 })();
 </script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

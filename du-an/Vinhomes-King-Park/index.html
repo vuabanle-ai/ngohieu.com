@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -169,6 +169,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-King-Park/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -179,13 +180,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes King Park", "item": "https://ngohieu.com/du-an/Vinhomes-King-Park/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Vinhomes King Park</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn 3D Vinhomes King Park"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>KING PARK</b><span>Vinhomes Bắc Ninh · Sa bàn 3D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
@@ -197,7 +196,38 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="kt">Kiến trúc</button><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="mn" hidden><div class="ptgh"><b id="mnT">Kiến trúc mặt tiền</b></div>
+   <a id="mnA" target="_blank" rel="noopener"><img id="mnImg" alt="" loading="lazy"></a>
+   <a id="mnB" target="_blank" rel="noopener"><img id="mnMd" class="md" alt="Mặt đứng mẫu nhà" loading="lazy"></a>
+   <p id="mnNote" class="mnn"></p></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Vinhomes King Park</h2><dl class="kvd"><div><dt>Tên thương mại</dt><dd>Vinhomes King Park</dd></div><div><dt>Tên pháp lý</dt><dd>Khu đô thị mới phía Tây Bắc thành phố Bắc Ninh – Khu 1</dd></div><div><dt>Chủ đầu tư</dt><dd>Liên danh nhà đầu tư do Tập đoàn Vingroup đại diện · Đối tác chiến lược: MIK Group</dd></div><div><dt>Vị trí</dt><dd>Phường Kinh Bắc, tỉnh Bắc Ninh – giáp sông Cầu, bán đảo Hòa Long</dd></div><div><dt>Quy mô</dt><dd>268,8 ha (gần 270ha), khoảng 31.500 dân</dd></div><div><dt>Tổng vốn đầu tư</dt><dd>Hơn 41.000 tỷ đồng</dd></div><div><dt>Khởi công</dt><dd>16/9/2026</dd></div><div><dt>Hình thức sở hữu</dt><dd>Nhà thấp tầng sở hữu lâu dài</dd></div></dl><div class="cot"><div><h3>Vinhomes King Park ở đâu?</h3><p>Vinhomes King Park nằm ở phía Bắc phường Kinh Bắc, tỉnh Bắc Ninh. Dự án giáp sông Cầu và ôm trọn bán đảo Hòa Long, nên có nhiều mặt nước và không khí thoáng. Từ dự án đi các khu hành chính, khu công nghiệp và các di tích văn hóa của vùng Kinh Bắc khá thuận tiện. Đây là đại đô thị thứ hai của Vingroup tại Bắc Ninh, sau Vinhomes Bắc Ninh.</p></div><div><h3>Quy mô và quy hoạch</h3><p>Dự án rộng 268,8ha (gần 270ha), tổng vốn đầu tư hơn 41.000 tỷ đồng, quy mô khoảng 31.500 dân. Mật độ xây dựng chưa tới 20%. Gần 57ha dành cho cây xanh, mặt nước và hơn 70ha cho quần thể thể thao. Toàn bộ bán đảo Hòa Long được làm thành không gian sinh thái và thể thao. Dự án khởi công ngày 16/9/2026.</p></div><div><h3>Tiện ích nổi bật</h3><ul>
+<li><b>Quần thể thể thao hơn 70ha</b> trên bán đảo Hòa Long, có sân golf do Vinpearl Golf vận hành và quảng trường quốc tế.</li>
+<li><b>Gần 57ha cây xanh, mặt nước</b>: hồ cảnh quan, công viên Thủy Viên, đại công viên nước và 26 vườn chủ đề nội khu.</li>
+<li>Trường Vinschool 2,1ha (mầm non và liên cấp), bệnh viện Vinmec, trung tâm thương mại Vincom Center.</li>
+<li>Các trục đại lộ rộng: Đại lộ Di Sản 40m, Tinh Hoa 32m, Thịnh Vượng 35m, Lam Viên 32m.</li>
+</ul></div><div><h3>Loại hình sản phẩm</h3><p>Vinhomes King Park tập trung vào nhà thấp tầng: liền kề, nhà phố thương mại (shophouse) và biệt thự, sở hữu lâu dài. Ngoài ra dự án còn có chung cư hỗn hợp, khối thương mại dịch vụ, giáo dục và y tế.</p></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Vinhomes King Park</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <h2>Vinhomes King Park</h2>
  <p class="sub">Phường Kinh Bắc, Bắc Ninh · Chủ đầu tư: Tập đoàn Vingroup · Đối tác chiến lược: MIK Group · Sở hữu lâu dài</p>
@@ -228,34 +258,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <p class="note"><b>Đang cập nhật:</b> các phân khu Văn Hiến, Vinh Hoa, Phú Quý, Lâm Viên, Cát Tường chưa mở bán, đang hiển thị theo tổng mặt bằng. Mã từng căn sẽ bổ sung khi chủ đầu tư ra hàng.</p>
  <p class="note">Mã căn, diện tích và vị trí từng lô đọc từ mặt bằng phân khu Thời Đại &amp; Hưng Thịnh của chủ đầu tư (bản 02/11/2026), đặt trên tổng mặt bằng dự án. Thông số bản vẽ là tương đối, thông số chính thức theo hợp đồng mua bán. Dự án chưa ra hàng; quỹ căn sẽ cập nhật khi chủ đầu tư mở bán.</p>
 </aside>
-
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="mn" hidden><div class="ptgh"><b id="mnT">Kiến trúc mặt tiền</b></div>
-   <a id="mnA" target="_blank" rel="noopener"><img id="mnImg" alt="" loading="lazy"></a>
-   <a id="mnB" target="_blank" rel="noopener"><img id="mnMd" class="md" alt="Mặt đứng mẫu nhà" loading="lazy"></a>
-   <p id="mnNote" class="mnn"></p></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="kt">Kiến trúc</button><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=34"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module" src="sa-ban.js?v=35"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="King Park"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

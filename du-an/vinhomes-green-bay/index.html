@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/assets/thong-tin.css?v=2">
 <link rel="stylesheet" href="sa-ban.css?v=8">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/vinhomes-green-bay/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -25,13 +26,23 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Green Bay", "item": "https://ngohieu.com/du-an/vinhomes-green-bay/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-d">
 <header id="top"><a class="logo" href="/">ngohieu.com</a><h1>Vinhomes Green Bay · Mễ Trì</h1><nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#vi-tri">Vị trí</a><a href="#thap-tang">Thấp tầng</a><a href="#mau-nha">Mẫu nhà</a></nav><span class="sp"></span><input id="q" type="search" placeholder="Tìm mã: TT2-24, G2-1205" aria-label="Tìm mã căn" autocomplete="off"></header>
-<section id="sa-ban" aria-label="Sa bàn">
+
+<section class="bc-san" id="sa-ban" aria-label="Sa bàn">
 <div id="view"><canvas id="cv"></canvas><div id="nhan"></div><div id="ng">Ảnh vệ tinh: Esri, Maxar</div><div id="tai">Đang dựng sa bàn…</div></div>
 <div id="che"><button type="button" data-m="3d" aria-pressed="true">3D</button><button type="button" data-m="2d" aria-pressed="false">2D</button><button type="button" id="vt" aria-pressed="true">Vệ tinh</button></div>
 <div id="zoom"><button type="button" id="zin" aria-label="Phóng to">+</button><button type="button" id="zout" aria-label="Thu nhỏ">−</button><button type="button" id="zfit" aria-label="Toàn cảnh">⤢</button></div>
+
+
+<a id="xuong" href="#tong-quan">Thông tin dự án <span aria-hidden="true">↓</span></a>
+</section>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
 <section id="card" aria-live="polite"></section>
+</section>
+<!-- TT-DA --><!-- /TT-DA -->
 <aside id="side">
  <div class="tabs" role="tablist"><button type="button" role="tab" data-t="thap" aria-selected="true">Thấp tầng</button><button type="button" role="tab" data-t="cao" aria-selected="false">Căn hộ G1 · G2 · G3</button><button type="button" role="tab" data-t="tin" aria-selected="false">Dự án</button></div>
  <div id="pThap" class="pane">
@@ -47,8 +58,7 @@
   <p class="mo">Diện tích đất theo mặt bằng chia lô của chủ đầu tư. Mặt tiền đo trên mặt bằng, hướng theo trục đường trước lô; số liệu chính thức theo hợp đồng và sổ.</p>
  </div>
 </aside>
-<a id="xuong" href="#tong-quan">Thông tin dự án <span aria-hidden="true">↓</span></a>
-</section>
+</div>
 <main class="tq">
 <section class="mk" id="tong-quan"><div class="doi"><figure class="al" data-anh="pc-toan-canh.webp|Toàn cảnh dự án bên hồ 8 ha;pc-ho.webp|Đảo xanh trên hồ điều hòa;pc-hoang-lan.webp|Tiểu khu Hoàng Lan ven hồ;pc-don-lap.webp|Biệt thự đơn lập;pc-shophouse.webp|Shophouse mặt đường Lương Thế Vinh"></figure>
 <div><h2>Tổng quan dự án Vinhomes Green Bay Mễ Trì</h2><ul class="ds"><li><b>Chủ đầu tư:</b> CTCP Phát triển Thể thao và Giải trí Mễ Trì (Vingroup)</li><li><b>Tổng diện tích đất dự án:</b> 31,8 ha</li><li><b>Mật độ xây dựng:</b> 19,3%</li><li><b>Quy mô:</b> 3 tòa căn hộ và 390 lô thấp tầng trên mặt bằng</li><li><b>Cao tầng:</b> Studio, 1, 2, 3 và 4 phòng ngủ</li><li><b>Thấp tầng:</b> Đơn lập, song lập, liền kề, shophouse</li><li><b>Khởi công:</b> Năm 2016</li><li><b>Bàn giao:</b> Quý I/2019</li><li><b>Sở hữu:</b> Lâu dài; riêng G3 tầng 3–34 là 50 năm</li></ul></div></div></section>
@@ -72,6 +82,7 @@
 <script src="/assets/nut-tien-ich.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

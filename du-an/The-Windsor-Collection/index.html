@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -183,6 +183,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/The-Windsor-Collection/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -193,13 +194,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The Windsor Collection", "item": "https://ngohieu.com/du-an/The-Windsor-Collection/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn The Windsor Collection – Ciputra Hà Nội</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn The Windsor Collection"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>THE WINDSOR</b><span>Ciputra Hà Nội · Sa bàn 2D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn dãy">
@@ -210,7 +209,33 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án The Windsor Collection</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>The Windsor Collection</dd></div><div><dt>Chủ đầu tư</dt><dd>Legacy Holdings</dd></div><div><dt>Vị trí</dt><dd>Khu đô thị Ciputra Hà Nội, đường Nguyễn Văn Huyên kéo dài (vành đai 2,5)</dd></div><div><dt>Quỹ chào bán</dt><dd>Khoảng 140 căn: Elton 74, Everbloom 66</dd></div><div><dt>Phân khu</dt><dd>The Regent (Q2), The Royal (CT07), The Hyde (BT8-9)</dd></div><div><dt>Loại hình</dt><dd>Dinh thự, biệt thự đơn lập, song lập, liền kề</dd></div></dl><div class="cot"><div><h3>The Windsor Collection ở đâu?</h3><p>Dự án nằm trong khu đô thị Ciputra Hà Nội, thuộc khu vực Tây Hồ – Bắc Từ Liêm, trên đường Nguyễn Văn Huyên kéo dài (vành đai 2,5).</p></div><div><h3>Ba phân khu</h3><ul>
+<li><b>The Regent (Q2)</b>: dinh thự và biệt thự bên đại lộ Hoàng Hôn.</li>
+<li><b>The Royal (CT07)</b>: vòng biệt thự đơn lập ven hồ, liền kề và song lập quanh Club House 2.</li>
+<li><b>The Hyde (BT8-9)</b>: biệt thự đơn lập ven hồ và các dãy giữa đường Rạng Đông 1, Rạng Đông 2.</li>
+</ul></div><div><h3>Phương án thanh toán</h3><p>Bảng hàng có giá niêm yết, gồm tiền đất và chi phí xây dựng, cùng ba phương án thanh toán sớm. So với giá niêm yết, mức giảm vào khoảng 10% nếu hoàn thành trong 30 ngày, 6% trong 7 tháng và 3% trong 13 tháng.</p></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ The Windsor Collection</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <button class="sideX" id="sideX" type="button" aria-label="Đóng ô thông tin dự án" title="Đóng (bấm Thông tin để mở lại)">×</button>
  <h2>The Windsor Collection</h2>
@@ -248,30 +273,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </ul>
  <p class="note">Sa bàn vẽ đủ các lô trên mặt bằng phân khu của chủ đầu tư; quỹ chào bán của The Windsor khoảng 140 căn (Elton 74, Everbloom 66). Diện tích, giá và tình trạng theo bảng hàng F1, chỉ để tham khảo; thông tin chính thức theo chủ đầu tư.</p>
 </aside>
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
 
 
-<script type="module" src="sa-ban.js?v=2"></script>
+
+
+
+
+
+
+
+
+
+
+
+<script type="module" src="sa-ban.js?v=3"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="The Windsor Collection"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

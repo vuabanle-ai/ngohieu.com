@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -167,6 +167,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/vinhomes-ocean-park-3/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -177,13 +178,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Ocean Park 3", "item": "https://ngohieu.com/du-an/vinhomes-ocean-park-3/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Vinhomes Ocean Park 3 – The Crown</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn Vinhomes Ocean Park 3 – The Crown"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>OCEAN PARK 3</b><span>The Crown · Sa bàn mặt bằng</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
@@ -203,7 +202,43 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Trạng thái căn</div><div class="modes" id="lgModes" style="display:none"></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn để xem thông số & bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+<div style="position:fixed;right:6px;bottom:4px;font:10px system-ui;color:#fff;text-shadow:0 0 2px #000;opacity:.8;pointer-events:none;z-index:5">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Vinhomes Ocean Park 3</h2><dl class="kvd"><div><dt>Tên thương mại</dt><dd>Vinhomes Ocean Park 3 – The Crown (còn gọi Vinhomes Đại An)</dd></div><div><dt>Chủ đầu tư</dt><dd>Vinhomes (Tập đoàn Vingroup)</dd></div><div><dt>Vị trí</dt><dd>Xã Như Quỳnh và xã Nghĩa Trụ, Hưng Yên (trước sáp nhập: huyện Văn Lâm và Văn Giang)</dd></div><div><dt>Quy mô</dt><dd>294 ha</dd></div><div><dt>Sản phẩm</dt><dd>Khoảng 8.500 căn thấp tầng (liền kề, shophouse, song lập, tứ lập, đơn lập) và 10 tòa chung cư</dd></div><div><dt>Phân khu thấp tầng</dt><dd>Hải Đăng, Thời Đại, Ánh Dương, Phố Biển, Vịnh Thiên Đường, Vịnh Tây, Vịnh Xanh, Đảo Ngọc</dd></div><div><dt>Ra mắt</dt><dd>Tháng 10/2022</dd></div></dl><div class="cot"><div><h3>Vinhomes Ocean Park 3 ở đâu?</h3><p>Vinhomes Ocean Park 3 – The Crown nằm ở trung tâm cụm đô thị biển Ocean City khoảng 1.200ha phía Đông Hà Nội, giữa Vinhomes Ocean Park 1 (Gia Lâm) và <a href="/du-an/vinhomes-ocean-park-2/">Vinhomes Ocean Park 2 – The Empire</a>. Dự án thuộc địa bàn xã Như Quỳnh và xã Nghĩa Trụ, tỉnh Hưng Yên sau sáp nhập (trước đây là huyện Văn Lâm và Văn Giang).</p></div><div><h3>Quy mô và các phân khu</h3><p>Dự án rộng 294ha, quy hoạch khoảng 8.500 sản phẩm thấp tầng cùng 10 tòa chung cư. Phần thấp tầng chia thành 8 phân khu, mỗi phân khu có phong cách kiến trúc riêng:</p><ul>
+<li><b>Thời Đại</b> – phân khu ra mắt đầu tiên (cuối năm 2022), kiến trúc phong cách Đông Dương, nhiều nhà phố và shophouse.</li>
+<li><b>Hải Đăng, Ánh Dương, Phố Biển</b> – các dãy nhà phố, shophouse ven đại lộ và khu thương mại.</li>
+<li><b>Vịnh Thiên Đường, Vịnh Tây, Vịnh Xanh, Đảo Ngọc</b> – các phân khu quanh vịnh biển và hồ cảnh quan, có thêm biệt thự song lập, tứ lập, đơn lập.</li>
+</ul></div><div><h3>Loại hình sản phẩm</h3><ul>
+<li><b>Liền kề (LK) và shophouse (SH)</b>: nhà phố nhiều tầng, hợp để ở kết hợp cho thuê hoặc kinh doanh; diện tích và số tầng từng căn có trên sa bàn.</li>
+<li><b>Biệt thự song lập (SL), tứ lập (TL)</b>: đất rộng hơn, có sân vườn, dành cho gia đình nhiều thế hệ.</li>
+<li><b>Biệt thự đơn lập (ĐL)</b>: quỹ căn hiếm, vị trí đẹp ven hồ, ven công viên.</li>
+<li><b>Căn hộ cao tầng</b>: các dự án trong lòng Ocean Park 3 như <a href="/du-an/Imperia-The-Cityon/">The CityOn – Imperia Ocean City</a> (MIK Group) và thấp tầng cao cấp <a href="/du-an/The-Fullton-Regal/">The Fullton Regal</a> (CapitaLand).</li>
+</ul></div><div><h3>Tiện ích nổi bật</h3><ul>
+<li>Vịnh biển bốn mùa <b>Paradise Bay 12,3ha</b>, tắm biển quanh năm ngay trong khu đô thị.</li>
+<li>Dùng chung hệ tiện ích cả cụm Ocean City: công viên Royal Wave Park 5,4ha (6 bể tạo sóng) và hồ bơi nước mặn Laguna 9,3ha ở Ocean Park 2, biển hồ ở Ocean Park 1.</li>
+<li>Vincom Mega Mall, trường Vinschool, bệnh viện Vinmec cùng hệ thống đại lộ Bốn Mùa, Hừng Đông, Ngọc Trai.</li>
+</ul></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Vinhomes Ocean Park 3</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <h2>Vinhomes Ocean Park 3 – The Crown</h2>
  <p class="sub">Văn Giang – Văn Lâm, Hưng Yên · Chủ đầu tư: Vinhomes · Phát triển: Masterise Homes</p>
@@ -233,31 +268,29 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  
  <p class="note">Mã căn và vị trí từng lô đọc từ tổng mặt bằng mã căn OCP3 và mặt bằng phân khu OCP2 (Sao Biển, Cọ Xanh, Chà Là). Các phân khu ghép trên một bản đồ chung, khoảng cách giữa OCP2 và OCP3 mang tính minh họa. Quỹ căn tự cập nhật từ bảng hàng.</p>
 </aside>
-
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Trạng thái căn</div><div class="modes" id="lgModes" style="display:none"></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn để xem thông số & bảng giá</div></div>
 
-<script type="module" src="sa-ban.js?v=26"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module" src="sa-ban.js?v=27"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="../Ocean-City/quy-hang.json" data-ma="^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)" data-ten="Ocean Park 3"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="../Ocean-City/bien-dong.json" data-ma="^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
-<div style="position:fixed;right:6px;bottom:4px;font:10px system-ui;color:#fff;text-shadow:0 0 2px #000;opacity:.8;pointer-events:none;z-index:5">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics</div>
+
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

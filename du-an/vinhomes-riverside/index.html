@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -63,6 +63,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}dt{c
 #note{position:fixed;left:12px;top:68px;z-index:6;background:rgba(255,255,255,.95);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mute);max-width:420px}
 @media(max-width:760px){#view{right:0;bottom:40vh}#side{top:auto;height:40vh;width:auto;left:0}#card{left:8px;right:8px;width:auto;top:64px;max-height:calc(60vh - 80px)}#zoom{right:8px;bottom:calc(40vh + 8px)}#top h1,#top a.logo{display:none}#note{display:none}}
 </style>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/vinhomes-riverside/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -73,11 +74,22 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}dt{c
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Riverside", "item": "https://ngohieu.com/du-an/vinhomes-riverside/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-d">
 <header id="top"><a class="logo" href="/">ngohieu.com</a><h1>Vinhomes Riverside &amp; The Harmony · Long Biên</h1><!-- TQ-CHO --><!-- TQ --><a class="tq" href="tong-quan/">Tổng quan dự án</a><!-- /TQ --><span class="sp"></span><input id="q" type="search" placeholder="Tìm mã căn, VD HD4-25" aria-label="Tìm mã căn"></header>
+<div class="bc-san" id="sanKhau">
 <div id="view"><div id="zl" style="position:absolute;inset:0;pointer-events:none"></div></div>
 <div id="note">Kéo để di chuyển · cuộn / chụm 2 ngón để phóng to · bấm vào căn để xem thông tin</div>
 <div id="zoom"><button type="button" id="zin" aria-label="Phóng to">+</button><button type="button" id="zout" aria-label="Thu nhỏ">−</button><button type="button" id="zfit" aria-label="Toàn cảnh" style="font-size:14px">⤢</button></div>
+</div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<section id="card" aria-live="polite"></section>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Vinhomes Riverside</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Vinhomes Riverside và Vinhomes Riverside – The Harmony</dd></div><div><dt>Chủ đầu tư</dt><dd>Vinhomes</dd></div><div><dt>Vị trí</dt><dd>Long Biên, Hà Nội</dd></div><div><dt>Phân khu Vinhomes Riverside</dt><dd>Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan</dd></div><div><dt>Phân khu The Harmony</dt><dd>Tulip, Nguyệt Quế, Hướng Dương, Phong Lan</dd></div><div><dt>Tình trạng</dt><dd>Giao dịch chuyển nhượng</dd></div></dl><div class="cot"><div><h3>Vinhomes Riverside và The Harmony khác nhau thế nào?</h3><p>Hai khu nằm liền nhau ở Long Biên, Hà Nội và thường được gọi chung là Vinhomes Riverside. Sa bàn trên ngohieu.com gộp cả hai để anh chị so sánh vị trí:</p><ul>
+<li><b>Vinhomes Riverside</b>: 5 phân khu Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan.</li>
+<li><b>The Harmony</b>: 4 phân khu Tulip, Nguyệt Quế, Hướng Dương, Phong Lan.</li>
+</ul></div><div><h3>Xem vị trí từng lô</h3><p><a href="/du-an/vinhomes-riverside/">Sa bàn Vinhomes Riverside</a> có ranh từng lô của 9 phân khu, lọc được theo phân khu, loại hình và tình trạng còn hàng.</p></div><div><h3>Tiện ích quanh khu</h3><p>Anh chị xem <a href="/am-thuc/vinhomes-riverside/">quán ăn, nhà hàng quanh Vinhomes Riverside</a> (Almaz, Vincom Plaza Long Biên, Sài Đồng, Việt Hưng) và <a href="/tien-ich/vinhomes-riverside/">tiện ích Vinhomes Riverside</a>.</p></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Vinhomes Riverside</a></p></section><!-- /TT-DA -->
 <aside id="side">
  <div class="stats">
   <button class="stat" type="button" data-s="available" style="--c:var(--ok)" aria-pressed="false"><b id="nA">0</b><span><i class="dot"></i>Còn hàng</span></button>
@@ -88,7 +100,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}dt{c
  <div id="list"></div>
  <div id="legend"><span><i class="dot" style="--c:var(--ok)"></i>Còn hàng</span><span><i class="dot" style="--c:var(--chk)"></i>Check hàng</span><span><i class="dot" style="--c:var(--sold)"></i>Đã bán</span><span>Giá: TTTĐ thấp nhất</span></div>
 </aside>
-<section id="card" aria-live="polite"></section>
+</div>
+
+
+
+
+
+
 <div id="admin"><b>Gắn vị trí mã căn</b> <span style="color:var(--mute)">– bấm vào lô trên bản đồ, gõ mã, Enter. Xong sao chép các dòng dán vào bảng hàng.</span><textarea id="adminRows" spellcheck="false"></textarea><button class="btn red" id="copyRows" type="button">Sao chép các dòng</button></div>
 
 <script>
@@ -204,7 +222,7 @@ document.querySelectorAll('.stat').forEach(b=>b.onclick=()=>{statusF=statusF===b
 $('#list').onclick=e=>{const r=e.target.closest('.row');if(r)pick(units.find(u=>u.code===r.dataset.c),true)};
 
 function pick(u,fly){if(!u)return;sel=u.code;draw();
-  if(fly&&u.slot>=0){const sl=M.slots[u.slot];flyTo(sl[1]+(innerWidth>760?180/0.6:0),sl[2],0.6)}
+  if(fly&&u.slot>=0){const sl=M.slots[u.slot];flyTo(sl[1]+(0),sl[2],0.6)}
   history.replaceState(null,'','?can='+encodeURIComponent(u.code));
   const zn=M.zones[u.z]?.n;
   const c=$('#card');c.innerHTML=`<div class="hd"><div><h2>Lô ${esc(u.code)}</h2><div style="color:var(--mute)">${esc(u.type)}${zn?' · '+esc(zn):''}</div></div><button class="x" type="button" aria-label="Đóng">×</button></div>
@@ -233,6 +251,7 @@ if(ADMIN){$('#admin').style.display='block';$('#copyRows').onclick=async()=>{try
 <script src="/assets/nut-tien-ich.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

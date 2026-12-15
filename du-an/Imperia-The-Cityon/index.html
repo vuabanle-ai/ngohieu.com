@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -142,6 +142,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Imperia-The-Cityon/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -152,14 +153,18 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The CityOn", "item": "https://ngohieu.com/du-an/Imperia-The-Cityon/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-e">
 <header class="top">
  <div class="brand"><b>The CityOn - Imperia Ocean City</b><span>Ocean Park 3 · Sa bàn cao tầng</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
 
-<main class="wrap">
+<div class="bc-san" id="sanKhau">
+<div id="g3" aria-label="Sa bàn 3D tòa A2"><div class="c3" id="c3"><button data-m="all" class="on">Tất cả căn</button><button data-m="con">Chỉ căn còn hàng</button><button data-m="dq" style="color:#b3121c">★ Độc quyền</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem giá</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="1" max="1" value="1" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
+</div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<main class="bc-tt wrap">
  <section class="box map" aria-label="Tổng mặt bằng Zone A The CityOn">
   <div class="mapin" id="mapin">
    <img src="mat-bang-the-cityon.jpg" width="2000" height="1677" alt="Tổng mặt bằng Zone A The CityOn: tòa A2 đang mở bán và các tòa giai đoạn sau">
@@ -187,7 +192,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
   <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: A2.1203" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
   <p class="msg" id="qm"></p>
   <div class="vsw" role="tablist"><button type="button" data-vw="3d" class="on">Sa bàn 3D tòa A2</button><button type="button" data-vw="grid">Bảng tầng</button></div>
-  <div id="g3" aria-label="Sa bàn 3D tòa A2"><div class="c3" id="c3"><button data-m="all" class="on">Tất cả căn</button><button data-m="con">Chỉ căn còn hàng</button><button data-m="dq" style="color:#b3121c">★ Độc quyền</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem giá</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="1" max="1" value="1" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
+  
   <div class="gw" id="gw" hidden><div class="load">Đang tải bảng hàng…</div></div>
   <div class="lg"><span><i style="background:var(--het)"></i>Đã bán / chưa mở bán</span><span><i style="background:var(--dq)"></i>Quỹ độc quyền</span><span><i style="background:#9aa0a6"></i>Lõi thang · khối đế shop</span><span>Số trong ô: giá tỷ đồng (gồm VAT, chưa KPBT)</span></div>
   <div class="sec" id="mbT" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Mặt bằng tầng <select id="fsel" aria-label="Chọn tầng" style="font:inherit;font-weight:800;border:2px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;background:var(--pan);color:inherit"></select><small id="fcnt" style="color:var(--mut);font-weight:600;font-size:13px"></small></div>
@@ -698,6 +703,7 @@ Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), 
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="The CityOn"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

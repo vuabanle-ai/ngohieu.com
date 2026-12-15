@@ -511,7 +511,7 @@ const amList=document.getElementById('amList');
 amList.innerHTML=AMEN.map(([n,t])=>`<li><button data-n="${n}"><span class="num">${String(n).padStart(2,'0')}</span>${t}</button></li>`).join('');
 amList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=AMEN[b.dataset.n-1];pins.forEach(p=>p.e.classList.remove('act'));pins[b.dataset.n-1].e.classList.add('act');flyTo(W(a[2],a[3]),200,.9)});
 const tmp=new THREE.Vector3();
-function placeLabels(){const Wd=innerWidth,H=innerHeight;const d=cam.position.distanceTo(ctl.target);
+function placeLabels(){const Wd=cv.clientWidth,H=cv.clientHeight;const d=cam.position.distanceTo(ctl.target);
  for(const l of labels){if((l.far&&d>l.far)||(l.near&&d<l.near)){l.e.style.display='none';continue}
   tmp.copy(l.p).project(cam);if(!(tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05)){l.e.style.display='none';continue}
   l.e.style.display='';l.e.style.transform=`translate(${(tmp.x+1)/2*Wd}px,${(1-tmp.y)/2*H}px) translate(-50%,-50%)`}}
@@ -727,16 +727,16 @@ document.getElementById('gDl').onclick=async()=>{const i=Math.round(stripEl.scro
 addEventListener('keydown',e=>{if(!gal.classList.contains('show'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Escape')gal.classList.remove('show')});
 
 // ================= VÒNG LẶP =================
-function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;
+function size(){R.setSize(cv.clientWidth,cv.clientHeight,false);cam.aspect=cv.clientWidth/cv.clientHeight;
  // tâm khung hình = giữa khoảng trống còn lại giữa bảng trái (#side) và thẻ căn (#card) -> Thịnh Vượng luôn ở giữa phần nhìn thấy
- let l=0,r=innerWidth,t=0,b=innerHeight;const Wd=innerWidth,Hd=innerHeight;
- ['side','card','legend'].forEach(id=>{const e=document.getElementById(id);if(!e||e.hidden||getComputedStyle(e).display==='none')return;const q=e.getBoundingClientRect();if(q.width<2||q.height<2)return;
+ let l=0,r=cv.clientWidth,t=0,b=cv.clientHeight;const Wd=cv.clientWidth,Hd=cv.clientHeight;
+ ['legend'].forEach(id=>{const e=document.getElementById(id);if(!e||e.hidden||getComputedStyle(e).display==='none')return;const q=e.getBoundingClientRect();if(q.width<2||q.height<2)return;
   if(q.width<Wd*.5&&q.left<40&&q.height>Hd*.4)l=Math.max(l,q.right);                 // cột trái
   else if(q.width<Wd*.5&&q.right>Wd-40&&q.height>Hd*.4)r=Math.min(r,q.left);          // cột phải
   else if(q.width>=Wd*.5&&q.top>Hd*.25)b=Math.min(b,q.top)});                         // tấm dưới
  const ox=((l+r)/2-Wd/2),oy=((t+b)/2-Hd/2);
  if(Math.abs(ox)>2||Math.abs(oy)>2)cam.setViewOffset(Wd,Hd,-ox,-oy,Wd,Hd);else cam.clearViewOffset();cam.updateProjectionMatrix()}
-{let _sz=0;const MO=new MutationObserver(()=>{if(!_sz)_sz=requestAnimationFrame(()=>{_sz=0;size()})});['side','card','legend'].forEach(id=>{const e=document.getElementById(id);e&&MO.observe(e,{attributes:true,attributeFilter:['hidden','class','style']})})}
+{let _sz=0;const MO=new MutationObserver(()=>{if(!_sz)_sz=requestAnimationFrame(()=>{_sz=0;size()})});['legend'].forEach(id=>{const e=document.getElementById(id);e&&MO.observe(e,{attributes:true,attributeFilter:['hidden','class','style']})})}
 addEventListener('resize',size);size();
 cam.position.set(300,2600,1400);ctl.target.copy(TVC);
 const h0=location.hash.slice(1);go(VIEWS[h0]?h0:'toan-canh');

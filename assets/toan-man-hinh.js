@@ -43,7 +43,7 @@
 
     if (kieu === 'nen') {
       dau.parentNode.insertBefore(b, dau);
-      var dat = function () { b.style.top = bat ? '' : Math.round(dau.getBoundingClientRect().bottom + 10) + 'px' };
+      var dat = function () { b.style.top = bat ? '' : Math.round((dau.offsetParent || dau.parentNode.classList.contains('bc-san') ? dau.offsetTop + dau.offsetHeight : dau.getBoundingClientRect().bottom) + 10) + 'px' };
       dat(); addEventListener('resize', dat); if (window.ResizeObserver) new ResizeObserver(dat).observe(dau);
     } else {
       hop.appendChild(b);

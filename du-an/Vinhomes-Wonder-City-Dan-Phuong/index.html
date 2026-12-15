@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -183,6 +183,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-Wonder-City-Dan-Phuong/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -193,13 +194,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Wonder City", "item": "https://ngohieu.com/du-an/Vinhomes-Wonder-City-Dan-Phuong/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Vinhomes Wonder City – Vin Đan Phượng</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn Vinhomes Wonder City Đan Phượng"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>VIN ĐAN PHƯỢNG</b><span>Đan Phượng · Hà Nội · Sa bàn 2D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
@@ -211,7 +210,32 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Vinhomes Đan Phượng</h2><dl class="kvd"><div><dt>Tên thương mại</dt><dd>Vinhomes Wonder City (thường gọi Vinhomes Đan Phượng, Vin Đan Phượng)</dd></div><div><dt>Chủ đầu tư</dt><dd>Vinhomes</dd></div><div><dt>Vị trí</dt><dd>Đan Phượng, Hà Nội</dd></div><div><dt>Phân khu thấp tầng</dt><dd>Hừng Đông (Wonder Avenue), Bình Minh (Wonder Bay)</dd></div><div><dt>Số căn theo mặt bằng</dt><dd>2.250 căn</dd></div><div><dt>Loại hình</dt><dd>Liền kề, biệt thự song lập, biệt thự đơn lập</dd></div><div><dt>Cao tầng, TMDV</dt><dd>Masteri Sky Quarter của Masterise Homes</dd></div></dl><div class="cot"><div><h3>Vinhomes Wonder City ở đâu?</h3><p>Vinhomes Wonder City nằm ở Đan Phượng, phía Tây Hà Nội, nên khách hay gọi là Vinhomes Đan Phượng hoặc Vin Đan Phượng.</p></div><div><h3>Hai phân khu Hừng Đông và Bình Minh</h3><ul>
+<li><b>Hừng Đông – Wonder Avenue</b>: các mã HĐ, TL422, TD. Phần lớn là liền kề, có thêm biệt thự song lập và đơn lập.</li>
+<li><b>Bình Minh – Wonder Bay</b>: các mã BM, ĐLBM. Tỷ lệ biệt thự song lập cao hơn Hừng Đông.</li>
+</ul></div><div><h3>Ba kiểu bàn giao</h3><p>Theo mặt bằng phân khu thấp tầng, 2.250 căn chia thành ba nhóm. Nhóm bàn giao ảnh hưởng lớn tới giá và thời điểm vào ở, nên anh chị hỏi rõ trước khi chọn căn:</p><ul><li>229 căn hoàn thiện nội thất.</li><li>1.133 căn bàn giao thô.</li><li>888 căn giãn xây 2 năm.</li></ul></div><div><h3>Masteri Sky Quarter trong Wonder City</h3><p>Khối căn hộ và thương mại dịch vụ <a href="/du-an/Masteri-Sky-Quarter/">Masteri Sky Quarter</a> của Masterise Homes ở giao Đại lộ Thời Đại và Đại lộ Ban Mai, gồm River Quarter (HH5), Park Quarter (HH6) và Sky Tower.</p></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Vinhomes Đan Phượng</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <button class="sideX" id="sideX" type="button" aria-label="Đóng ô thông tin dự án" title="Đóng (bấm Thông tin để mở lại)">×</button>
  <h2>Vinhomes Wonder City</h2>
@@ -248,31 +272,29 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </ul>
  <p class="note">Nền là mặt bằng phân khu thấp tầng Vinhomes Wonder City, giữ nguyên màu bản gốc. Mã căn và diện tích đọc từ mặt bằng; căn nào có trên bảng hàng thì lấy diện tích, giá theo bảng hàng. Thông tin chính thức theo chủ đầu tư.</p>
 </aside>
-
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
 
 
-<script type="module" src="sa-ban.js?v=4"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module" src="sa-ban.js?v=5"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Vin Đan Phượng"></script>
 
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>

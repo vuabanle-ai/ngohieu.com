@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -185,6 +185,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Elegant-Park-Thach-Ban/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -195,13 +196,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Elegant Park Thạch Bàn", "item": "https://ngohieu.com/du-an/Elegant-Park-Thach-Ban/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Elegant Park – MIK Thạch Bàn</h1><!-- /SEO -->
+<div class="bc-san" id="sanKhau">
 <canvas id="c" aria-label="Sa bàn Elegant Park – MIK Thạch Bàn"></canvas>
 <div id="labels"></div>
-<div id="tip" role="tooltip"></div>
-<div class="load" id="load">Đang vào sa bàn…</div>
-
 <header class="top">
  <div class="brand"><b>ELEGANT PARK</b><span>MIK Thạch Bàn · Sa bàn 3D</span></div>
  <nav class="chips" id="chips" aria-label="Chọn dãy">
@@ -212,7 +211,39 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-
+<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+<div class="load" id="load">Đang vào sa bàn…</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<section class="bc-can" aria-label="Căn đang chọn">
+<div class="card" id="card" role="dialog" aria-live="polite">
+ <button class="x" id="cardX" aria-label="Đóng">×</button>
+ <div class="in">
+  <span class="tag" id="cTag"></span>
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p><dl id="cRows"></dl>
+  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
+   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
+   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
+   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
+   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
+  <section id="tlc" hidden></section>
+ </div>
+</div>
+</section>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Elegant Park Thạch Bàn</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Elegant Park (MIK Thạch Bàn)</dd></div><div><dt>Chủ đầu tư</dt><dd>MIK Group (Công ty Thạch Bàn Lakeside)</dd></div><div><dt>Vị trí</dt><dd>Phường Thạch Bàn, Long Biên, Hà Nội</dd></div><div><dt>Quy mô</dt><dd>52 căn nhà phố, shophouse 5 tầng</dd></div><div><dt>Các dãy</dt><dd>LK1 (28 căn), LK2 (14 căn), LK3 (10 căn)</dd></div><div><dt>Bàn giao</dt><dd>Dự kiến quý 3/2027</dd></div></dl><div class="cot"><div><h3>Ba dãy nhà Elegant Park</h3><p>Xem vị trí, mẫu nhà và phiếu tính giá từng căn trên <a href="/du-an/Elegant-Park-Thach-Ban/">sa bàn Elegant Park</a>.</p><ul>
+<li><b>LK1</b>: 28 căn, gồm nhà phố mặt vườn hoa và shophouse mặt đường 22m, đường Thạch Bàn.</li>
+<li><b>LK2</b>: 14 căn nhà phố 97–194 m², mặt đường nội khu 22m.</li>
+<li><b>LK3</b>: 10 căn nhà phố 108–190 m², mặt vườn hoa, cạnh bãi đỗ xe.</li>
+</ul></div><div><h3>Chính sách bán hàng ngày 03/11/2026</h3><p>Tiến độ chuẩn: 10% khi ký, mỗi đợt 10% tới T+300, còn 50% và kinh phí bảo trì khi bàn giao.</p><ul>
+<li>Đặt cọc 200 triệu đồng.</li>
+<li>Thanh toán sớm 90% trong 25 ngày: chiết khấu 10%. Trong 55 ngày: chiết khấu 8%.</li>
+<li>Vay ngân hàng có hỗ trợ lãi suất 24 tháng: chiết khấu 5,5% (giải ngân 30%) hoặc 4% (giải ngân 50%).</li>
+<li>Khách mua lần đầu chiết khấu 1%, cư dân MIK 2%, miễn phí dịch vụ 12 tháng.</li>
+</ul></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Elegant Park Thạch Bàn</a></p></section><!-- /TT-DA -->
 <aside class="side" id="side">
  <button class="sideX" id="sideX" type="button" aria-label="Đóng ô thông tin dự án" title="Đóng (bấm Thông tin để mở lại)">×</button>
  <h2>Elegant Park – MIK Thạch Bàn</h2>
@@ -258,23 +289,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  </ul>
  <p class="note">Vị trí từng căn theo mặt bằng tổng thể dự án. Diện tích, giá và tình trạng theo bảng hàng F1, chỉ để tham khảo; thông tin chính thức theo chủ đầu tư MIK Group.</p>
 </aside>
-<div class="card" id="card" role="dialog" aria-live="polite">
- <button class="x" id="cardX" aria-label="Đóng">×</button>
- <div class="in">
-  <span class="tag" id="cTag"></span>
-  <h3 id="cTitle"></h3>
-  <p id="cText"></p><dl id="cRows"></dl>
-  <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
-   <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
-   <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
-  <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
-   <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
-   <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
-  <section id="tlc" hidden></section>
- </div>
 </div>
 
-<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+
+
+
+
+
+
+
+
+
+
+
 
 <div id="csbhView" hidden role="dialog" aria-label="Chính sách bán hàng"><div class="t" id="csbhT"></div><img id="csbhImg" alt="Chính sách bán hàng Elegant Park"><div class="csbhb"><button type="button" id="csbhP" class="g">‹ Trước</button><a id="csbhDl" download>⬇ Tải về</a><button type="button" id="csbhN" class="g">Sau ›</button><button type="button" id="csbhX" class="g">Đóng</button></div></div>
 <script>
@@ -289,12 +316,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  document.addEventListener('keydown',function(e){if(!$('csbhView').hidden){if(e.key==='Escape')$('csbhView').hidden=true;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)}});
 })();
 </script>
-<script type="module" src="sa-ban.js?v=16"></script>
+<script type="module" src="sa-ban.js?v=17"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Elegant Park"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>
