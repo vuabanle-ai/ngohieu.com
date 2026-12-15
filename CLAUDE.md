@@ -24,3 +24,9 @@
 ## Nút "Toàn màn hình" trên sa bàn
 - Mọi trang dự án có sa bàn phải có nút này ở góc trên bên phải sa bàn (anh Hiếu yêu cầu). Trang dự án mới: thêm `<script src="/assets/toan-man-hinh.js?v=1" defer></script>` trước `</body>`. Script tự nhận khung `#c`, `#stage`, `#view`, `#khung`, `#g3`, `#map`, `#mapin`.
 - Gamuda Central Park và Maison Privée có nút riêng trong trang, không nạp script này.
+
+## Cỡ chữ gọn, không để khoảng trống lớn (anh Hiếu yêu cầu 16/12/2026)
+- Áp dụng MỌI trang, kể cả trang và dự án mới. Chữ nội dung 14,5–15px, tiêu đề mục 18–24px, tiêu đề trang tối đa 27px (khối giới thiệu trang chủ tối đa 34px). Ô nhập liệu giữ 16px để iPhone/iPad không tự phóng to.
+- Khoảng đệm trên/dưới mỗi mục 16–24px (không quá 24px), tiêu đề cách nội dung 10–12px, cuối trang không chừa trống quá 24px.
+- Mục hai cột không để một bên hở lớn: chữ ngắn hơn ảnh thì chia cột chữ ở trên, ảnh xếp một hàng bên dưới (assets/thong-tin.js tự làm khi ảnh đứng sau chữ trong `.doi`).
+- Sửa assets/site.css, assets/thong-tin.css hay sa-ban.css thì tăng `?v=` ở mọi trang dùng tệp đó.
