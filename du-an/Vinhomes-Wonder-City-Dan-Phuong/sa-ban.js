@@ -68,7 +68,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 
 // ground: mặt bằng làm nền
 // nền: bản đồ Khu 1 Vịnh Thiên Đường (2 nửa ảnh trên máy tính, 1 ảnh nhỏ trên điện thoại)
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=2`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=2`, 0, .5], [`nen-${KHU}-b.jpg?v=2`, .5, .5]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=3`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=3`, 0, .5], [`nen-${KHU}-b.jpg?v=3`, .5, .5]];
 let nTex = 0; const TEXS = [], BGM = [];
 // mặt nạ: chỉ giữ phần trong ranh giới dự án (viền đỏ), ngoài là ảnh vệ tinh
 const MASK = new THREE.TextureLoader().load(`mask-${KHU}.png?v=1`, () => BGM.forEach(g => { const [u0, uw] = g.userData.uv, am = MASK.clone(); am.repeat.set(uw, 1); am.offset.set(u0, 0); am.needsUpdate = true; g.userData.am = am; if (SAT_ON) { g.material.alphaMap = am; g.material.needsUpdate = true } }));
@@ -87,7 +87,7 @@ const CT = { idx: null, T: new Map(), ld: new THREE.TextureLoader(), n: 0, last:
 fetch('chi-tiet/index.json?v=1').then(r => r.json()).then(j => { CT.idx = {}; for (const lv in j) { const m = new Map(); j[lv].forEach(([i, k, a]) => m.set(i + '_' + k, a)); CT.idx[lv] = m } }).catch(() => {});
 function ctLoad(T) {
   T.st = 1; CT.n++;
-  CT.ld.load(`chi-tiet/${T.lv}/${T.i}_${T.j}.${T.a ? 'webp' : 'jpg'}`, tex => {
+  CT.ld.load(`chi-tiet/${T.lv}/${T.i}_${T.j}.${T.a ? 'webp' : 'jpg'}?v=2`, tex => {
     CT.n--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const Tm = 512 / T.lv;
     T.m = new THREE.Mesh(new THREE.PlaneGeometry(Tm, Tm), new THREE.MeshLambertMaterial({ map: tex, transparent: true, depthWrite: false }));
