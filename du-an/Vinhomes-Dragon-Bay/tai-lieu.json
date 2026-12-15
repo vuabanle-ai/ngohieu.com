@@ -1,0 +1,13 @@
+{
+ "phoi_canh": [
+  {"ten": "Phối cảnh toàn cảnh dự án", "anh": "pc/toan-canh.jpg", "tai": "pc/toan-canh.jpg"},
+  {"ten": "Ảnh thực tế: toàn cảnh buổi tối", "anh": "pc/thuc-te-toan-canh-dem.jpg", "tai": "pc/thuc-te-toan-canh-dem.jpg"},
+  {"ten": "Ảnh thực tế: đường nội khu", "anh": "pc/thuc-te-duong-pho.jpg", "tai": "pc/thuc-te-duong-pho.jpg"},
+  {"ten": "Phối cảnh dãy shophouse", "anh": "pc/pho-shophouse.jpg", "tai": "pc/pho-shophouse.jpg"},
+  {"ten": "Phối cảnh quảng trường Châu Âu", "anh": "pc/quang-truong.jpg", "tai": "pc/quang-truong.jpg"},
+  {"ten": "Phối cảnh công viên trung tâm", "anh": "pc/cong-vien-trung-tam.jpg", "tai": "pc/cong-vien-trung-tam.jpg"},
+  {"ten": "Phối cảnh bể bơi ngoài trời", "anh": "pc/be-boi.jpg", "tai": "pc/be-boi.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Dự án đã bàn giao từ lâu, hiện là giao dịch chuyển nhượng nên không có chính sách bán hàng của chủ đầu tư. Giá và tình trạng theo từng căn."
+}
