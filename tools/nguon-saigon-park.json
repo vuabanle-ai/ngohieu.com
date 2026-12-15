@@ -1,0 +1,180 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Vinhomes Saigon Park = các link bảng hàng ở tab 'SGP' của sheet CHECK ĐL HUONG (lấy 16/12/2026). Không có 'tabs' = đọc mọi tab đang hiện có mã căn; tab có chữ ĐQ/độc quyền = quỹ độc quyền. Nguồn khoá quyền xem thì bỏ qua, mở lại là tự đọc. Chưa có id: Five Star (bom.so/nweLZj), QCBest (byvn.net/U3q5), Sol Group (vnshort.com/hk85). Kings Land: thư mục Drive sửa lần cuối 23/06/2026 nên không lấy.",
+ "nguon": [
+  {
+   "ten": "VHS",
+   "id": "1CVP7KorjsxgaU3dRdVe0ke-ju5MPOcXtUyt7K5xWZzg"
+  },
+  {
+   "ten": "Cen Hà Nội",
+   "id": "16Gsi7shIKlXwZqxC4oDs6HQNp0zG9ds0zzsE4ilYuIs"
+  },
+  {
+   "ten": "BHS",
+   "id": "1BZZj0Q3oiNgcEtxKKX2Hd2hTDjQ2IHy-kUvmJ5aLDGI"
+  },
+  {
+   "ten": "Newstarland",
+   "id": "1TEd-2RQE-rrTuEpSvq_foiC4W1Xo0NUdfqnfdZ4669Y",
+   "tabs": {
+    "ĐỘC QUYỀN NSL": "Newstarland:dq"
+   }
+  },
+  {
+   "ten": "Queenland",
+   "id": "1GFWNU1WWKVOAMUxgz_D3hXW0-M_m9YHPPzjoTtT2El0"
+  },
+  {
+   "ten": "Tân Thời Đại",
+   "id": "1nAUYOfs0sJ7JJ14ovE5dfFlbyO7U_DZz"
+  },
+  {
+   "ten": "VSR",
+   "id": "1G5zKp8gsCxRedLFKMELaS4DSyi4HD-62E1FDFK-R4II",
+   "tabs": {
+    "GHDQ": "VSR:dq",
+    "Giỏ chung": "VSR"
+   }
+  },
+  {
+   "ten": "MGLand",
+   "id": "1WneDzSiU1vjMid1cEk4ziDnwTkZoKWlz"
+  },
+  {
+   "ten": "VNX",
+   "id": "1OdDUwOzSGp_hfd9L0skZp7WhTmwAwU-h"
+  },
+  {
+   "ten": "Hợp Long",
+   "id": "1f6jPfJB1zeTVquS_Scfaky6RcCawKkBJ"
+  },
+  {
+   "ten": "KHP",
+   "id": "1vh9x40D3dLCkIG2syG6MXG3leoOQbKKfmbrUep_LgCg",
+   "tabs": {
+    "BH tổng": "KHP:dq"
+   }
+  },
+  {
+   "ten": "SSM",
+   "id": "1Lns9m3JEDHHnQOBTCpYENkHxOmVkseJ-hzUiScCQZUk"
+  },
+  {
+   "ten": "Vietstarland",
+   "id": "1jBDAYvi715xMYU7LxPCoWFhSb1cj7x3UKGOHzT9uSuw",
+   "tabs": {
+    "BẢNG HÀNG ĐỘC QUYỀN": "Vietstarland:dq"
+   }
+  },
+  {
+   "ten": "MDLand",
+   "id": "1kfudje41IO8_yRcbiqszPjStd6ts5ewAAgJtmLXTEMU"
+  },
+  {
+   "ten": "Sao Vàng",
+   "id": "1fb5SM-Cp-7MUGyHhQEl82gcGJf2T_Q5RCj-hxFI1-vg",
+   "bo": "tab bảng hàng gần nhất đề ngày 4/9/2026 (>3 tháng), kiểm tra 16/12/2026"
+  },
+  {
+   "ten": "VNR",
+   "id": "10UdGV-mN0WQI06sKSNuZ5d7w_PkRZcWXs6E1QO_TBrY",
+   "tabs": {
+    "BẢNG HÀNG": "VNR:dq"
+   }
+  },
+  {
+   "ten": "Á Đông Land",
+   "id": "1zFp-vMOKviIPQCMBl50GXZ3xCoB9R25fEalqfinDS7g"
+  },
+  {
+   "ten": "Saigon Group",
+   "id": "1InCWsX81wWXR00Z3qhQWFb2aUf-paE7TaGSpjvWM83A",
+   "bo": "tab VH SAIGON PARK đã ẩn, kiểm tra 16/12/2026"
+  },
+  {
+   "ten": "Thiên Phúc",
+   "id": "1_-1MOsZqxA9DMy-WZ_VRVSaQ5wUWZX5y"
+  },
+  {
+   "ten": "Đông Tây Land",
+   "id": "1ZxtrrKspd2b9-7EwpH3DnYuw5mIHVePq"
+  },
+  {
+   "ten": "QTC",
+   "id": "10DEneMyv-OlhsAAKpWW4l3WuBG6GuSAk"
+  },
+  {
+   "ten": "Ticaland",
+   "id": "1NwDfbo5b6vFPLVh1zWKIUbkIWWn0oNWZVHaWvENR_zk"
+  },
+  {
+   "ten": "Mega Realty",
+   "id": "12ClJSgx7sC_o9mirLGMRjtKVsmtDpDUB"
+  },
+  {
+   "ten": "Golden Land",
+   "id": "1RkvnJOxtPwVcf2RYXYmUkjY0dudQH9_J"
+  },
+  {
+   "ten": "GI Realty",
+   "id": "1IHTRfNtDqC9_nA8iNLbJ-ZmPLPMEzYOe7MSBV0uXgjM"
+  },
+  {
+   "ten": "Novasky",
+   "id": "1IbBt2OHd1tAqyR5lR4tqNvtOlXTwQuR40aKE_ulmE9U",
+   "tabs": {
+    "Quỹ độc quyền": "Novasky:dq",
+    "Lock chung": "Novasky"
+   }
+  },
+  {
+   "ten": "Minh Minh",
+   "id": "1m1gRczHTmlP7Ul5LzkA63YR1S8ZhpYO2FN-CrXGFz10",
+   "tabs": {
+    "BẢNG HÀNG ĐQ": "Minh Minh:dq"
+   }
+  },
+  {
+   "ten": "Minh An Homes",
+   "id": "13AYeoUiqQT1yv7JX1DmnWvH4SAOsFKqpLyV-gx5COn4"
+  },
+  {
+   "ten": "BAM Group",
+   "id": "1-EhzLibbgY4O-D-ZIEGh8886pHmfS590"
+  },
+  {
+   "ten": "Vietnam Groove",
+   "id": "1CPEPmQIfmYkX4D6xkBW-CwE2VG687vlv"
+  },
+  {
+   "ten": "MICC",
+   "id": "1PPAPR65BblhwEojLLBJcTYuyftdCKcG6S0htFEZ4x2I",
+   "tabs": {
+    "GIỎ ĐỘC QUYỀN MICC": "MICC:dq"
+   }
+  },
+  {
+   "ten": "Ngọc Phương Đông",
+   "id": "1ETX0nxA8uNKhFYdqqUiSp6q3Cno5doOZ9-hB8IBGl3g",
+   "tabs": {
+    "GIỎ HÀNG ĐỘC QUYỀN": "Ngọc Phương Đông:dq"
+   }
+  },
+  {
+   "ten": "Cali Homes",
+   "id": "1rQJddQgO7Wi8tKc5pJxtq8dXibpho_E3oohzkI58XoY"
+  },
+  {
+   "ten": "Khải Minh Land",
+   "id": "151pxMRBIdtDYWrrusU-GIIAh1eGzn-7HUjCm-SdeK-M"
+  },
+  {
+   "ten": "Global Homes",
+   "id": "1bV9y7fJH6PNwZS8sfv-Ed9mb7DeSefSN"
+  },
+  {
+   "ten": "ERA",
+   "id": "1srmcaIeio-D2Zhh51AU-uSIInSAVlbsJ74lMx6YnqrM"
+  }
+ ]
+}

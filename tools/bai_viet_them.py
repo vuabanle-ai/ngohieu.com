@@ -169,6 +169,50 @@ dict(
       ('Vinhomes Wonder City có mấy phân khu thấp tầng?','Hai phân khu: Hừng Đông (Wonder Avenue) và Bình Minh (Wonder Bay), tổng 2.250 căn theo mặt bằng.'),
       ('Masteri Sky Quarter có nằm trong Vinhomes Wonder City không?','Có, ở giao Đại lộ Thời Đại và Đại lộ Ban Mai, do Masterise Homes phát triển.')]),
 dict(
+ dir='Vinhomes-Saigon-Park', name='Vinhomes Saigon Park Hóc Môn', short='Vinhomes Hóc Môn',
+ title='Vinhomes Saigon Park Hóc Môn: vị trí, phân khu, giá, chính sách',
+ desc='Tổng quan Vinhomes Saigon Park Hóc Môn, TP.HCM: 1.080ha, 5 phân khu, 5.347 căn Ivy Park và Global Park đang mở bán, pháp lý, chính sách.',
+ img='/du-an/Vinhomes-Saigon-Park/anh-saigon-park.jpg', area='Xuân Thới Sơn, Hóc Môn, TP. Hồ Chí Minh',
+ kv=[('Tên thương mại','Vinhomes Saigon Park (thường gọi Vinhomes Hóc Môn)'),('Tên pháp lý','Khu đô thị Đại học Quốc tế'),('Chủ đầu tư','Công ty CP Đô thị Đại học Quốc tế Berjaya Việt Nam; Vinhomes phát triển'),('Vị trí','Xã Xuân Thới Sơn (khu vực Hóc Môn cũ), TP. Hồ Chí Minh'),
+     ('Quy mô','1.080 ha, gồm khoảng 880 ha đô thị và 200 ha sân golf'),('Phân khu','Ivy Park, Global Park, Laguna Park, Zen Park, Golf Park'),('Đang mở bán','Khu 1 Ivy Park và Khu 2 Global Park'),('Loại hình trên sa bàn','Liền kề, biệt thự song lập, biệt thự đơn lập'),('Tiện ích','Quần thể đại học 150ha, Global Village 19,3ha, Vinmec, Vincom Mega Mall, Galaxy Park'),('Pháp lý','QĐ 80/QĐ-TTg ngày 13/01/2025; QĐ 273/QĐ-UBND ngày 31/01/2026 (quy hoạch 1/500); QĐ 1426/QĐ-UBND ngày 12/03/2026 (giao đất giai đoạn 1)')],
+ body='''
+<h2>Vinhomes Saigon Park ở đâu?</h2>
+<p>Dự án nằm ở cửa ngõ Tây Bắc TP. Hồ Chí Minh, thuộc xã Xuân Thới Sơn, cạnh Quốc lộ 22 và gần Vành đai 3, Vành đai 4. Vì thuộc Hóc Môn cũ nên nhiều khách gọi là Vinhomes Hóc Môn.</p>
+<h2>Năm phân khu</h2>
+<ul>
+<li><b>Khu 1 – Ivy Park</b>: Công viên Tri Thức, gắn với quần thể đại học 150ha.</li>
+<li><b>Khu 2 – Global Park</b>: Công viên Quốc Tế, có Global Village 19,3ha và Little Hong Kong 7,5ha.</li>
+<li><b>Khu 3 – Laguna Park</b>: Công viên Biển Xanh.</li>
+<li><b>Khu 4 – Zen Park</b>: Công viên Thiền.</li>
+<li><b>Khu 5 – Golf Park</b>: cạnh sân golf 200ha.</li>
+</ul>
+<p>Toàn dự án dự kiến có 18.443 căn thấp tầng: 15.684 liền kề, 2.106 song lập, 653 đơn lập, cùng khoảng 60 tòa căn hộ.</p>
+<h2>Quỹ căn Khu 1 và Khu 2 đang mở bán</h2>
+<p>Mặt bằng chủ đầu tư bản 22/05/2026 có 5.347 căn đã đánh mã. Kiểu bàn giao khác nhau theo khu:</p>
+<ul>
+<li><b>Global Park</b> (mã TL, ĐLCV1, ĐLCV2): 2.177 căn bàn giao thô và 1.368 căn hoàn thiện. Hạn bàn giao tham khảo từ tháng 6 đến tháng 12/2027.</li>
+<li><b>Ivy Park</b> (mã AS, ĐLCV3): 1.802 căn giãn xây. Hạn bàn giao tham khảo từ tháng 7/2028 đến tháng 5/2029.</li>
+</ul>
+<p>Mở <a href="/du-an/Vinhomes-Saigon-Park/">sa bàn Vinhomes Saigon Park</a> để xem vị trí, diện tích và tình trạng từng mã căn.</p>
+<h2>Pháp lý</h2>
+<ul>
+<li>Quyết định 80/QĐ-TTg ngày 13/01/2025 chấp thuận điều chỉnh chủ trương đầu tư.</li>
+<li>Quyết định 273/QĐ-UBND ngày 31/01/2026 về quy hoạch 1/500.</li>
+<li>Quyết định 1426/QĐ-UBND ngày 12/03/2026 về giao đất giai đoạn 1.</li>
+</ul>
+<p>Anh chị nên xem văn bản đủ điều kiện bán của đúng căn định mua trước khi ký.</p>
+<h2>Chính sách bán hàng từ 19/11/2026</h2>
+<ul>
+<li>Thanh toán sớm 100% trong 15 ngày từ ngày ký hợp đồng: chiết khấu 7,5%.</li>
+<li>Vay tối đa 70%, lãi suất cố định từ 3%/năm (18 tháng) đến 9%/năm (60 tháng).</li>
+<li>Hoặc lãi suất 0% và cộng vào giá: 3,5% với 18 tháng, 8% với 24 tháng, 13,5% với 30 tháng, 19,5% với 36 tháng.</li>
+<li>Thành viên VinClub giảm thêm 0,3–0,5%.</li>
+</ul>
+<p>Chính sách khác nhau giữa quỹ thô, hoàn thiện và giãn xây, và có thể thay đổi theo đợt. Anh chị nên xin bản mới nhất trước khi đặt cọc.</p>''',
+ faq=[('Vinhomes Saigon Park và Vinhomes Hóc Môn có phải là một?','Đúng. Vinhomes Saigon Park là tên thương mại, Vinhomes Hóc Môn là tên gọi theo địa danh.'),
+      ('Vinhomes Saigon Park có mấy phân khu?','Năm phân khu: Ivy Park, Global Park, Laguna Park, Zen Park và Golf Park. Khu 1 Ivy Park và Khu 2 Global Park đang mở bán.'),
+      ('Căn giãn xây và căn thô nằm ở khu nào?','Căn giãn xây nằm ở Khu 1 Ivy Park (mã AS, ĐLCV3). Căn thô và căn hoàn thiện nằm ở Khu 2 Global Park (mã TL, ĐLCV1, ĐLCV2).')]),
+dict(
  dir='Vinhomes-Green-Paradise-Can-Gio', name='Vinhomes Green Paradise Cần Giờ', short='Vinhomes Cần Giờ',
  title='Vinhomes Green Paradise Cần Giờ: phân khu, giá, chính sách 2026',
  desc='Tổng quan Vinhomes Green Paradise Cần Giờ, TP.HCM: quy mô khoảng 2.870ha, phân khu Vịnh Tiên, Vịnh Ngọc, giá tham khảo và chính sách bán hàng.',

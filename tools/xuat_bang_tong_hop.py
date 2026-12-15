@@ -18,6 +18,7 @@ DU_AN = [
     ('dan-phuong', 'Vinhomes Wonder City – Đan Phượng', 'du-an/Vinhomes-Wonder-City-Dan-Phuong/quy-hang.json'),
     ('ha-long', 'Vinhomes Global Gate Hạ Long', 'du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json'),
     ('can-gio', 'Vinhomes Green Paradise Cần Giờ', 'du-an/Vinhomes-Green-Paradise-Can-Gio/quy-hang.json'),
+    ('saigon-park', 'Vinhomes Saigon Park', 'du-an/Vinhomes-Saigon-Park/quy-hang.json'),
     ('alumi', 'Alluvia City – Alumi', 'du-an/Alluvia-City/quy-hang-alumi.json'),
     ('fullton', 'The Fullton Regal', 'du-an/The-Fullton-Regal/quy-hang.json'),
     ('elegant-park', 'Elegant Park – MIK Thạch Bàn', 'du-an/Elegant-Park-Thach-Ban/quy-hang.json'),
