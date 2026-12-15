@@ -1,5 +1,5 @@
 {
- "updated": "08:36 15/12/2026",
+ "updated": "08:56 15/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -264,8 +264,7 @@
    "VIC"
   ],
   "TC2-31": [
-   "DML",
-   "EC"
+   "DML"
   ],
   "TC2-32": [
    "DML",
@@ -478,9 +477,7 @@
    "DML",
    "DMLQC",
    "DVQC",
-   "EC",
    "MG",
-   "MVQC",
    "THP",
    "VHS",
    "VIC",
