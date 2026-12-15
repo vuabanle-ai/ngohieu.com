@@ -41,6 +41,8 @@ DU_AN = {
   'Bảng giá Vinhomes Global Gate Cổ Loa, Đông Anh: quỹ căn liền kề, biệt thự, shophouse Tinh Hoa, Thịnh Vượng, Cát Tường. Hotline ' + HOT),
 '/du-an/Vinhomes-Green-Paradise-Can-Gio/': ('Vinhomes Green Paradise Cần Giờ: bảng giá, quỹ căn, mặt bằng', 'Vinhomes Cần Giờ', 'Vinhomes Green Paradise',
   'Bảng giá Vinhomes Green Paradise Cần Giờ: quỹ căn liền kề, song lập, đơn lập Vịnh Tiên, Vịnh Ngọc, mặt bằng từng căn. Hotline ' + HOT),
+'/du-an/Vinhomes-Global-Centre/': ('Vinhomes Global Centre (Vinhomes Olympic): mặt bằng, mở bán', 'Vinhomes Global Centre', 'Vinhomes Olympic',
+  'Vinhomes Global Centre (Vinhomes Olympic) 9.139 ha phía Nam Hà Nội: sa bàn 4 phân khu A, B, C, D, vị trí, tiến độ, tin mở bán. ' + HOT),
 '/du-an/Vinhomes-King-Park/': ('Vinhomes King Park Bắc Ninh: mặt bằng, sa bàn 3D, quỹ căn', 'Vinhomes King Park', 'Vinhomes Kinh Bắc',
   'Vinhomes King Park Bắc Ninh 268,8ha sắp mở bán: mặt bằng, sa bàn 3D 1.210 căn phân khu Thời Đại, Hưng Thịnh. Hotline ' + HOT),
 '/du-an/Alluvia-City/': ('Alluvia City Văn Giang: sa bàn 3D, mặt bằng phân khu Onsen', 'Alluvia City', 'Alluvia Onsen',

@@ -228,7 +228,7 @@ def page(b, others):
 <p class="crumb"><a href="/">Trang chủ</a> › <a href="/du-an/">Dự án</a> › <a href="{sab}">{E(b['short'])}</a> › Tổng quan</p>
 <h1>{E(b['title'])}</h1>
 <p class="meta">Ngô Hiếu – Cố vấn BĐS cao cấp · Cập nhật {ngay_vn}</p>
-<div class="hero-img"><img src="{b['img']}" alt="Phối cảnh {E(b['name'])}" width="1280" height="720" fetchpriority="high"></div>
+<div class="hero-img"><img src="{b['img']}" alt="{E(b.get('alt') or 'Phối cảnh ' + b['name'])}" width="1280" height="720" fetchpriority="high"></div>
 <p><b>{E(b['desc'])}</b></p>
 {cta}
 <h2>Thông tin tổng quan {E(b['short'])}</h2>

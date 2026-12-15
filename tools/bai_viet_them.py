@@ -448,6 +448,7 @@ dict(
       ('Vinhomes Thăng Long có bao nhiêu căn?','Chủ đầu tư công bố 798 căn thấp tầng gồm biệt thự đơn lập, song lập, liền kề và shophouse.'),
       ('Biệt thự Vinhomes Thăng Long rộng bao nhiêu?','Song lập có diện tích đất điển hình 123, 154 và 250 m². Đơn lập điển hình 436 m².')]),
 dict(
+<<<<<<< Updated upstream
  dir='Vinhomes-Imperia-Hai-Phong', name='Vinhomes Imperia Hải Phòng', short='Vinhomes Imperia',
  title='Vinhomes Imperia Hải Phòng: vị trí, phân khu, diện tích',
  desc='Tổng quan Vinhomes Imperia Hải Phòng: 78,5 ha bên sông Cấm, 1.511 căn biệt thự, liền kề, Boutique House, 5 phân khu, diện tích, tiện ích, chuyển nhượng.',
@@ -480,4 +481,34 @@ dict(
  faq=[('Vinhomes Imperia Hải Phòng ở đâu?','Số 1 Bạch Đằng, phường Hồng Bàng, Hải Phòng, bên sông Cấm.'),
       ('Vinhomes Imperia Hải Phòng có bao nhiêu căn?','Chủ đầu tư công bố 1.511 căn thấp tầng gồm liền kề, song lập, đơn lập và Boutique House.'),
       ('Liền kề Vinhomes Imperia rộng bao nhiêu?','Diện tích đất phổ biến từ 96 đến 120 m², cao 3 đến 4 tầng.')]),
+=======
+ dir='Vinhomes-Global-Centre', name='Vinhomes Global Centre', short='Vinhomes Global Centre', alt='Sơ đồ vị trí 4 phân khu Vinhomes Global Centre',
+ title='Vinhomes Global Centre ở đâu? Quy mô, 4 phân khu, tiến độ 2026',
+ desc='Tổng quan Vinhomes Global Centre, tên cũ Vinhomes Olympic: 9.139 ha tại 13 xã, phường phía Nam Hà Nội, 4 phân khu, pháp lý, tiến độ và lịch mở bán.',
+ img='/du-an/Vinhomes-Global-Centre/anh-global-centre.jpg', area='Ngọc Hồi, Thường Tín, Thanh Oai, Hà Nội',
+ kv=[('Tên đầy đủ','Khu đô thị Trung tâm thể thao Quốc tế – Vinhomes Global Centre'),('Tên trước đây','Khu đô thị thể thao Olympic (Vinhomes Olympic), Vinhomes Global Sportia'),('Nhà đầu tư','Liên danh 4 doanh nghiệp, Công ty Cổ phần Vinhomes góp 35%'),('Vị trí','13 xã, phường phía Nam Hà Nội'),('Quy mô','Khoảng 9.139 ha'),('Tổng vốn sơ bộ','Khoảng 1,22 triệu tỷ đồng'),('Dân số dự kiến','Khoảng 751.000 người'),('Khởi công','19/12/2025'),('Giai đoạn 1','Đến hết quý IV/2030'),('Tình trạng','Chưa mở bán, chưa công bố giá')],
+ body='''
+<h2>Vinhomes Global Centre ở đâu?</h2>
+<p>Dự án nằm ở cửa ngõ phía Nam Hà Nội, thuộc phường Thanh Liệt và các xã Đại Thanh, Ngọc Hồi, Nam Phù, Thường Tín, Hồng Vân, Chương Dương, Thượng Phúc, Tam Hưng, Thanh Oai, Dân Hòa, Ứng Thiên, Phượng Dực. Vành đai 4 cắt ngang dự án. Phía đông có cao tốc Pháp Vân – Cầu Giẽ và sông Hồng, phía tây có quốc lộ 21B.</p>
+<p>Sân vận động cách Hồ Gươm khoảng 20 km và cách ga Ngọc Hồi gần 8 km theo đường chim bay. Bấm một điểm bất kỳ trên <a href="/du-an/Vinhomes-Global-Centre/">sa bàn Vinhomes Global Centre</a> để biết điểm đó thuộc phân khu nào.</p>
+<h2>Vinhomes Olympic, Global Sportia và Global Centre có phải là một?</h2>
+<p>Đúng, ba tên này chỉ cùng một dự án. Tên ban đầu là Khu đô thị thể thao Olympic. Tháng 5/2026 dự án đổi thành Khu đô thị thể thao quốc tế Hà Nội, thị trường gọi là Vinhomes Global Sportia. Từ tháng 11/2026 tên là Khu đô thị Trung tâm thể thao Quốc tế – Vinhomes Global Centre.</p>
+<p>Dự án khác với <a href="/du-an/Vinhomes-Global-Gate-Co-Loa/tong-quan/">Vinhomes Global Gate Cổ Loa</a> ở Đông Anh và <a href="/du-an/Vinhomes-Global-Gate-Ha-Long/tong-quan/">Vinhomes Global Gate Hạ Long</a> ở Quảng Ninh.</p>
+<h2>Bốn phân khu</h2>
+<ul>
+<li><b>Phân khu A, khoảng 1.858 ha</b>: đô thị nén TOD quanh ga Ngọc Hồi, từ đường Phan Trọng Tuệ tới Vành đai 4.</li>
+<li><b>Phân khu B, khoảng 3.009 ha</b>: trung tâm thể thao, có sân vận động VinFast – Trống Đồng 135.000 chỗ và cung thể thao dưới nước.</li>
+<li><b>Phân khu C, khoảng 1.626 ha</b>: đô thị sinh thái, nghỉ dưỡng ven sông Hồng.</li>
+<li><b>Phân khu D, khoảng 2.645 ha</b>: thể thao và nghỉ dưỡng, có công viên bách thảo – bách thú.</li>
+</ul>
+<h2>Pháp lý và tiến độ</h2>
+<p>UBND TP Hà Nội ban hành Quyết định 6481 ngày 29/11/2026 chấp thuận điều chỉnh chủ trương đầu tư, nâng quy mô lên khoảng 9.139 ha. Giai đoạn 1 kéo dài đến hết quý IV/2030, gồm phân khu B, các công trình thể thao trọng điểm và hạ tầng chính của phân khu A, C, D. Quyết định ghi mốc hoàn thành toàn bộ là quý IV/2035, còn nghị quyết của Vinhomes nêu quý IV/2036.</p>
+<p>Đầu tháng 12/2026, giải phóng mặt bằng đạt hơn 62%. Sân vận động xong khoảng 85% phần thô khán đài và khoảng 70% kết cấu thép mái. Đại lộ 120 m đạt khoảng 90%.</p>
+<h2>Giá bán và lịch mở bán</h2>
+<p>Chủ đầu tư chưa công bố lịch mở bán, giá và số căn. Các bảng giá đang lan truyền là ước tính. Nhà hình thành trong tương lai chỉ được bán khi cơ quan quản lý xác nhận đủ điều kiện, anh chị nên kiểm tra văn bản này trước khi đặt cọc.</p>''',
+ faq=[('Vinhomes Global Centre ở đâu?','Ở phía Nam Hà Nội, trên địa bàn phường Thanh Liệt và 12 xã, gồm Ngọc Hồi, Thường Tín, Thanh Oai, Đại Thanh, Nam Phù, Hồng Vân, Chương Dương, Thượng Phúc, Tam Hưng, Dân Hòa, Ứng Thiên, Phượng Dực.'),
+      ('Vinhomes Global Centre có phải Vinhomes Olympic không?','Đúng. Dự án từng có tên Khu đô thị thể thao Olympic, sau đó là Khu đô thị thể thao quốc tế Hà Nội, và mang tên Vinhomes Global Centre từ tháng 11/2026.'),
+      ('Khi nào Vinhomes Global Centre mở bán?','Tính đến giữa tháng 12/2026, chủ đầu tư chưa công bố lịch mở bán và giá bán.'),
+      ('Sân vận động VinFast – Trống Đồng khi nào xong?','Mục tiêu được công bố là khai trương ngày 31/7/2027. Sân có sức chứa thiết kế 135.000 chỗ.')]),
+>>>>>>> Stashed changes
 ]
