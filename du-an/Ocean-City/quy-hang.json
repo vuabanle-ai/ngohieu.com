@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:26 15/12/2026",
+"updated": "10:20 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -250,7 +250,6 @@
 "loai": "Biệt thự đơn lập",
 "dt": "183.0",
 "dtxd": "325.0",
-"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 30776260110,
 "bg": {
@@ -2375,30 +2374,17 @@
 },
 "NT1-67": {
 "src": [
-"Home Plus",
 "Đất Việt"
 ],
 "loai": "Thô",
 "dt": "140.0",
 "dtxd": "338.0",
 "tcbg": "Biệt thự song lập",
-"huong": "Tây Nam",
 "gia": 33030890149,
 "bg": {
 "tts": 27537000000,
 "vay": 30794000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 33030890149,
-"tcbg": "Biệt thự song lập"
-},
-{
-"src": "Home Plus",
-"gia": 33030890149
 }
-]
 },
 "NT1-68": {
 "src": [
@@ -5343,7 +5329,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5359,7 +5344,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5856,8 +5840,6 @@
 "loai": "Shophouse",
 "dt": "128.0",
 "dtxd": "379.0",
-"tcbg": "THÔ",
-"huong": "ĐÔNG NAM",
 "gia": 30694299694,
 "bg": {
 "tttd": 27751000000,
@@ -8944,7 +8926,6 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 25299261898,
 "bg": {
@@ -9038,21 +9019,6 @@
 }
 ]
 },
-"ĐLBM-123": {
-"src": [
-"Home Plus"
-],
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "401.0",
-"tcbg": "THÔ-KPTM",
-"huong": "Đông Bắc",
-"gia": 26784613250,
-"bg": {
-"tttd": 23979000000,
-"tts": 20605000000
-}
-},
 "ĐLBM-135": {
 "src": [
 "Home Plus"
@@ -9060,7 +9026,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "403.0",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 23405995600,
 "bg": {
@@ -9804,7 +9769,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.0",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 26114107738,
 "bg": {
@@ -10046,7 +10010,6 @@
 "dt": "110",
 "dtxd": "402.9",
 "tcbg": "Thô",
-"huong": "ĐÔNG BẮC-TÂY NAM",
 "gia": 23717892324,
 "bg": {
 "tttd": 21341135650,
@@ -10154,7 +10117,6 @@
 "loai": "Shophouse",
 "dt": "167.4",
 "dtxd": "534.4",
-"tcbg": "Thô",
 "huong": "Tây Bắc - Tây Nam",
 "gia": 28216919774,
 "bg": {
@@ -12606,6 +12568,7 @@
 "SH24-34": {
 "src": [
 "Bighomes",
+"VHS",
 "Đất Việt"
 ],
 "loai": "Thô không thang",
@@ -12625,6 +12588,11 @@
 },
 {
 "src": "Bighomes",
+"gia": 27592830543,
+"tcbg": "Thô không thang"
+},
+{
+"src": "VHS",
 "gia": 27592830543,
 "tcbg": "Thô không thang"
 }
@@ -13115,6 +13083,7 @@
 "VX5-10": {
 "src": [
 "Bighomes",
+"VHS",
 "Đất Việt"
 ],
 "loai": "BTSL",
@@ -13136,6 +13105,11 @@
 "src": "Bighomes",
 "gia": 23408777979,
 "tcbg": "BTSL"
+},
+{
+"src": "VHS",
+"gia": 23408777979,
+"tcbg": "Thô"
 }
 ],
 "why": "bảng hàng ghi Check admin"
@@ -20600,6 +20574,13 @@
 "dtxd": "401.3",
 "tcbg": "Thô",
 "gia": 26784613250
+},
+"ĐLBM-123": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 26784613250,
+"since": "15/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-124": {
 "loai": "Shophouse",
