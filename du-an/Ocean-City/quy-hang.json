@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:51 15/12/2026",
+"updated": "09:26 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -567,19 +567,17 @@
 "KĐ5-133": {
 "src": [
 "Newstarland",
-"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "Shophouse",
+"loai": "Hoàn thiện",
 "dt": "84.0",
 "dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"huong": "TN",
+"tcbg": "Shophouse",
+"gia": 19751500461,
 "bg": {
 "tts": 15196000000,
 "vay": 16431000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "KĐ5-156": {
 "src": [
@@ -1604,19 +1602,17 @@
 },
 "KĐ8-141": {
 "src": [
-"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "Shophouse",
+"loai": "Hoàn thiện",
 "dt": "84.0",
 "dtxd": "323.9",
-"tcbg": "Hoàn thiện",
-"huong": "TN",
+"tcbg": "Shophouse",
+"gia": 18686807653,
 "bg": {
 "tts": 14381000000,
 "vay": 15548000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "KĐ8-146": {
 "src": [
@@ -1679,19 +1675,17 @@
 },
 "KĐ8-150": {
 "src": [
-"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "Shophouse",
+"loai": "Hoàn thiện",
 "dt": "84.0",
 "dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"huong": "ĐB",
+"tcbg": "Shophouse",
+"gia": 18420387710,
 "bg": {
 "tts": 14176000000,
 "vay": 15327000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "KĐ8-158": {
 "src": [
@@ -2836,19 +2830,17 @@
 },
 "NT2-111": {
 "src": [
-"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "BTSL",
+"loai": "Thô",
 "dt": "160.0",
 "dtxd": "377.1",
-"tcbg": "Thô",
-"huong": "TB",
+"tcbg": "BTSL",
+"gia": 36692967152,
 "bg": {
 "tts": 33784000000,
 "vay": 37782000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "NT2-112": {
 "src": [
@@ -7754,19 +7746,17 @@
 },
 "VX4-106": {
 "src": [
-"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "BTSL",
+"loai": "Thô",
 "dt": "144.0",
 "dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "ĐN",
+"tcbg": "BTSL",
+"gia": 23962996815,
 "bg": {
 "tts": 19930000000,
 "vay": 22314000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "VX4-113": {
 "src": [
@@ -8176,19 +8166,17 @@
 },
 "VX5-08": {
 "src": [
-"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "BTSL",
+"loai": "Thô",
 "dt": "144.0",
 "dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "ĐN",
+"tcbg": "BTSL",
+"gia": 23501602423,
 "bg": {
 "tts": 19546000000,
 "vay": 21884000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "VX5-12": {
 "src": [
@@ -8301,20 +8289,18 @@
 },
 "VX5-24": {
 "src": [
-"Tân Hương Phát",
 "VSL",
 "Đất Việt"
 ],
-"loai": "BTSL",
+"loai": "Thô",
 "dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
-"huong": "ĐN",
+"gia": 23408777979,
 "bg": {
-"tts": 19469000000,
+"tts": 19389000000,
 "vay": 21798000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "VX5-26": {
 "src": [
@@ -10135,19 +10121,17 @@
 },
 "ĐLBM-99": {
 "src": [
-"Tân Hương Phát",
 "Đất Việt"
 ],
-"loai": "Shophouse",
+"loai": "Thô",
 "dt": "110.0",
 "dtxd": "401.3",
-"tcbg": "Thô",
-"huong": "TN-ĐB",
+"tcbg": "Shophouse",
+"gia": 23703807499,
 "bg": {
 "tts": 19724000000,
 "vay": 22076000000
-},
-"quy": "Độc quyền Tân Hương Phát"
+}
 },
 "ĐLHĐ-207": {
 "src": [
@@ -13034,23 +13018,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"VX2-89": {
-"src": [
-"Tân Hương Phát",
-"Đất Việt"
-],
-"loai": "Liền Kề",
-"dt": "126.0",
-"dtxd": "339.1",
-"tcbg": "Thô",
-"huong": "TB",
-"bg": {
-"tts": 17181000000,
-"vay": 19237000000
-},
-"quy": "Độc quyền Tân Hương Phát",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
 "VX3-97": {
 "src": [
 "SSM",
@@ -13114,23 +13081,6 @@
 }
 ],
 "why": "bảng hàng ghi Check admin"
-},
-"VX4-104": {
-"src": [
-"Tân Hương Phát",
-"Đất Việt"
-],
-"loai": "BTSL",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "ĐN",
-"bg": {
-"tts": 19930000000,
-"vay": 22314000000
-},
-"quy": "Độc quyền Tân Hương Phát",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
 "VX4-153": {
 "src": [
@@ -19620,6 +19570,15 @@
 "tcbg": "Thô",
 "gia": 24797528538
 },
+"VX2-89": {
+"since": "15/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề- xẻ khe",
+"dt": "126.0",
+"dtxd": "339.1",
+"tcbg": "Thô",
+"gia": 20658987882
+},
 "VX2-90": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -19786,6 +19745,15 @@
 "dtxd": "358.9",
 "tcbg": "Thô",
 "gia": 14960921739
+},
+"VX4-104": {
+"since": "15/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 20633319989
 },
 "VX4-108": {
 "since": "26/11/2026",
