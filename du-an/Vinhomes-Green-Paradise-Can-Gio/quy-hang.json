@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:01 15/12/2026",
+"updated": "15:11 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -758,7 +758,19 @@
 "tttd": 13165856209,
 "tts": 12180110595,
 "vay": 13628743891
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 13314402816,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13314402816,
+"tcbg": "Thô có thang"
 }
+]
 },
 "SX2-18": {
 "src": [
@@ -845,6 +857,11 @@
 },
 {
 "src": "VSL",
+"gia": 13333462791,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13333462791,
 "tcbg": "Thô có thang"
 }
@@ -3262,7 +3279,19 @@
 "tttd": 13416824035,
 "tts": 12412346651,
 "vay": 13888453210
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 13566625702,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13566625702,
+"tcbg": "Thô có thang"
 }
+]
 },
 "SX5-07": {
 "src": [
