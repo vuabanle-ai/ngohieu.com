@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:35 15/12/2026",
+"updated": "17:21 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6048,19 +6048,28 @@
 },
 "VX1-09": {
 "src": [
+"5S",
 "VHS"
 ],
-"loai": "Biệt thự Song lập",
+"loai": "Biệt thự song lập",
 "dt": "126.0",
 "dtxd": "249.4",
-"tcbg": "Bàn giao thô",
-"huong": "Tây Bắc",
+"tcbg": "Thô",
+"huong": "TB",
 "gia": 22823890762,
-"bg": {
-"tttd": 20541027776,
-"tts": 18994175627,
-"vay": 21262892112
+"quy": "Độc quyền 5S",
+"offers": [
+{
+"src": "5S",
+"gia": 22823890762,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 22823890762,
+"tcbg": "Bàn giao thô"
 }
+]
 },
 "VX1-11": {
 "src": [
@@ -6154,6 +6163,18 @@
 "tcbg": "Bàn giao thô"
 }
 ]
+},
+"VX1-15": {
+"src": [
+"5S"
+],
+"loai": "Biệt thự song lập",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"huong": "TB",
+"gia": 22091534346,
+"quy": "Độc quyền 5S"
 },
 "VX1-16": {
 "src": [
@@ -6514,6 +6535,7 @@
 },
 "VX2-119": {
 "src": [
+"5S",
 "Mayhomes",
 "Đất Việt"
 ],
@@ -6521,13 +6543,9 @@
 "dt": "144.0",
 "dtxd": "405.5",
 "tcbg": "Thô",
-"huong": "Tây Bắc",
+"huong": "TB",
 "gia": 25215322369,
-"bg": {
-"tttd": 22682000000,
-"tts": 20972000000,
-"vay": 23480000000
-},
+"quy": "Độc quyền 5S",
 "offers": [
 {
 "src": "Mayhomes",
@@ -6536,6 +6554,11 @@
 },
 {
 "src": "Đất Việt",
+"gia": 25215322369,
+"tcbg": "Thô"
+},
+{
+"src": "5S",
 "gia": 25215322369,
 "tcbg": "Thô"
 }
@@ -6645,6 +6668,7 @@
 },
 "VX2-26": {
 "src": [
+"5S",
 "MD Land",
 "Đất Việt"
 ],
@@ -6658,7 +6682,7 @@
 "tts": 21195000000,
 "vay": 22308000000
 },
-"quy": "Độc quyền MD Land",
+"quy": "Độc quyền 5S, MD Land",
 "offers": [
 {
 "src": "MD Land",
@@ -6667,6 +6691,11 @@
 },
 {
 "src": "Đất Việt",
+"gia": 23962996815,
+"tcbg": "Thô"
+},
+{
+"src": "5S",
 "gia": 23962996815,
 "tcbg": "Thô"
 }
@@ -7205,24 +7234,27 @@
 },
 "VX3-32": {
 "src": [
+"5S",
 "VHS",
 "Đất Việt"
 ],
-"loai": "Biệt thự Song lập",
+"loai": "Biệt thự song lập",
 "dt": "144.0",
 "dtxd": "294.5",
-"tcbg": "Bàn giao thô",
-"huong": "Đông Nam",
+"tcbg": "Thô",
+"huong": "TB",
 "gia": 23777347927,
-"bg": {
-"tts": 19785051481,
-"vay": 22150567013
-},
+"quy": "Độc quyền 5S",
 "offers": [
 {
 "src": "Đất Việt",
 "gia": 23777347927,
 "tcbg": "Bàn giao thô"
+},
+{
+"src": "5S",
+"gia": 23777347927,
+"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -7363,24 +7395,27 @@
 },
 "VX3-44": {
 "src": [
+"5S",
 "VHS",
 "Đất Việt"
 ],
-"loai": "Biệt thự Song lập",
+"loai": "Biệt thự song lập",
 "dt": "144.0",
 "dtxd": "294.5",
-"tcbg": "Bàn giao thô",
-"huong": "Đông Nam",
+"tcbg": "Thô",
+"huong": "TB",
 "gia": 23498874592,
-"bg": {
-"tts": 19553020780,
-"vay": 21891082497
-},
+"quy": "Độc quyền 5S",
 "offers": [
 {
 "src": "Đất Việt",
 "gia": 23498874592,
 "tcbg": "Bàn giao thô"
+},
+{
+"src": "5S",
+"gia": 23498874592,
+"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -7805,6 +7840,18 @@
 "vay": 19690000000
 }
 },
+"VX4-115": {
+"src": [
+"5S"
+],
+"loai": "Liền kề",
+"dt": "126.0",
+"dtxd": "339.1",
+"tcbg": "Thô",
+"huong": "TB",
+"gia": 21129148528,
+"quy": "Độc quyền 5S"
+},
 "VX4-124": {
 "src": [
 "VSL",
@@ -7833,6 +7880,18 @@
 "tts": 18210000000,
 "vay": 20388000000
 }
+},
+"VX4-195": {
+"src": [
+"5S"
+],
+"loai": "Liền kề",
+"dt": "126.0",
+"dtxd": "340.4",
+"tcbg": "Thô",
+"huong": "TB",
+"gia": 21894783369,
+"quy": "Độc quyền 5S"
 },
 "VX4-53": {
 "src": [
@@ -10054,7 +10113,11 @@
 ],
 "loai": "Shophouse",
 "dtxd": "454.5",
-"gia": 31509151109
+"gia": 31509151109,
+"bg": {
+"tts": 24245000000,
+"vay": 26214000000
+}
 },
 "ĐLBM-99": {
 "src": [
@@ -19125,13 +19188,6 @@
 "tcbg": "Thô",
 "gia": 24365733425
 },
-"VX1-15": {
-"loai": "Song lập",
-"dt": "126.0",
-"gia": 22091534346,
-"since": "09/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VX1-17": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -19737,13 +19793,6 @@
 "dtxd": "344.3",
 "tcbg": "Thô",
 "gia": 14578177367
-},
-"VX4-195": {
-"loai": "Liền kề",
-"dt": "126.0",
-"gia": 21894783369,
-"since": "09/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "VX4-41": {
 "since": "26/11/2026",
