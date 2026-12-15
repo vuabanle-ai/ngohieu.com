@@ -1,0 +1,12 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh dự án", "anh": "pc/pc-1.jpg", "tai": "pc/pc-1.jpg"},
+  {"ten": "Quảng trường trung tâm", "anh": "pc/pc-2.jpg", "tai": "pc/pc-2.jpg"},
+  {"ten": "Cảnh quan nội khu", "anh": "pc/pc-3.jpg", "tai": "pc/pc-3.jpg"},
+  {"ten": "Bể bơi ngoài trời", "anh": "pc/pc-4.jpg", "tai": "pc/pc-4.jpg"},
+  {"ten": "Tầm nhìn từ căn hộ", "anh": "pc/pc-5.jpg", "tai": "pc/pc-5.jpg"},
+  {"ten": "Nhìn từ hồ công viên khủng long", "anh": "pc/pc-6.jpg", "tai": "pc/pc-6.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán hết, giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}
