@@ -1,9 +1,9 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {K,CX,CY,H1,H,layout,OFFICE,TREES} from './hinh-hoc.js?v=1';
+import {K,CX,CY,H1,H,layout,OFFICE,TREES} from './hinh-hoc.js?v=2';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"S6A0812":{"tt":"con|check|ban","gia":4200}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, không đưa tên đại lý.
 const tai=(u,o)=>fetch(u,o).then(r=>r.json()),G='nen-symphony.webp?v=1';
-const [DATA,QF]=await Promise.all([tai('du-lieu.json?v=1'),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);
+const [DATA,MB,QF]=await Promise.all([tai('du-lieu.json?v=2'),tai('mat-bang.json?v=1'),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);
 const QH=QF.can||{}, coQH=Object.keys(QH).length>0;
 const $=s=>document.getElementById(s), TW=Object.keys(DATA.u);
 const COL={'Studio':'#d98a3d','1PN':'#9a8bd0','2PN 1VS':'#6cb0dc','2PN 2VS':'#3f78bd','2PN':'#3f78bd','3PN':'#6b3f94'}, TT={con:['Còn hàng','#1f9d4d'],check:['Check admin','#e0ad00'],ban:['Đã bán','#8b9095']};
@@ -11,6 +11,9 @@ const HU={'ĐB':'Đông Bắc','ĐN':'Đông Nam','TB':'Tây Bắc','TN':'Tây N
 const huong=h=>h.split('-').map(x=>HU[x]).join(', '), vs=l=>l.replace(' 1VS',', 1 vệ sinh').replace(' 2VS',', 2 vệ sinh').replace('PN',' phòng ngủ');
 const so=n=>String(n).replace('.',','), tang=f=>f.replace(/^0/,'');
 const THU='02 03 5A 05 06 8A 08 09 10 11 12 12A 15A 15'.split(' '),tangs=t=>THU.filter(f=>DATA.u[t][f]);
+// tên bản vẽ theo toà và tầng
+const ban=(t,f)=>t[1]=='6'?'s6'+t[2].toLowerCase()+'-'+({'02':2,'03':3,'5A':3,'05':5,'06':6}[f]||7):t=='S3'&&(f=='11'||f=='12')?'s3-11':t=='S5'&&!['02','03','5A','05'].includes(f)?'s5-6':t.toLowerCase();
+const ap=(a,p)=>[a[0]*p[0]+a[1]*p[1]+a[2],a[3]*p[0]+a[4]*p[1]+a[5]];
 const S={t:'S6A',f:null,u:null,loai:new Set,huong:new Set,dt:null};
 const DT=[['Dưới 40 m²',0,40],['40 đến 60 m²',40,60],['60 đến 70 m²',60,70],['Từ 70 m²',70,999]];
 const loc=()=>S.loai.size||S.huong.size||S.dt!=null;
@@ -23,14 +26,24 @@ try{R=new T.WebGLRenderer({antialias:true})}catch(e){ // máy không có WebGL: 
   const i=document.createElement('img');i.src=G;i.alt='Tổng mặt bằng Vinhomes Symphony';R={domElement:i,shadowMap:{},setPixelRatio(){},setSize(){},render(){}};map.classList.add('tinh')}
 R.setPixelRatio(Math.min(devicePixelRatio,2));map.prepend(R.domElement);
 const sc=new T.Scene;sc.background=new T.Color('#cfd9df');
-const cam=new T.PerspectiveCamera(38,1,1,2000);
-sc.add(new T.HemisphereLight('#ffffff','#b9bfae',1.9));const sun=new T.DirectionalLight('#fff3df',2.1);sun.position.set(-110,190,120);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:10,far:500});sun.shadow.bias=-.0006;sun.shadow.normalBias=.3;sc.add(sun);
+const cam=new T.PerspectiveCamera(38,1,2,5000);sc.fog=new T.Fog('#cfd9df',700,1900);
+sc.add(new T.HemisphereLight('#ffffff','#b9bfae',1.9));const sun=new T.DirectionalLight('#fff3df',2.1);sun.position.set(-140,245,155);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-190,right:190,top:190,bottom:-190,near:10,far:640});sun.shadow.bias=-.0006;sun.shadow.normalBias=.3;sc.add(sun);
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
 const X=p=>(p[0]-CX)/K,Z=p=>(p[1]-CY)/K;
-const base=new T.Mesh(new T.PlaneGeometry(2400,2400),new T.MeshBasicMaterial({color:'#cfd9df'}));base.rotation.x=-Math.PI/2;base.position.y=-.3;sc.add(base);
-const gt=new T.TextureLoader().load(G,()=>ve());gt.colorSpace=T.SRGBColorSpace;gt.anisotropy=8;
-const g=new T.Mesh(new T.PlaneGeometry(1580/K,1145/K),new T.MeshLambertMaterial({map:gt}));g.rotation.x=-Math.PI/2;g.position.set(0,0,-.07);g.receiveShadow=true;sc.add(g);
+const base=new T.Mesh(new T.PlaneGeometry(9000,9000),new T.MeshBasicMaterial({color:'#6d7a62'}));base.rotation.x=-Math.PI/2;base.position.y=-1.2;sc.add(base);
+const nen=(u,vt)=>{const t=new T.TextureLoader().load(u,()=>ve());t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const o=new T.Mesh(new T.PlaneGeometry(1580/K,1145/K),new T.MeshLambertMaterial({map:t,transparent:vt,depthWrite:!vt}));o.rotation.x=-Math.PI/2;o.position.set(0,0,-.07);o.receiveShadow=true;o.renderOrder=-1;sc.add(o);return o};
+// Ảnh vệ tinh Esri: web mercator -> điểm ảnh tổng mặt bằng (căn theo đài phun nước, bể bơi, 4 sân thể thao)
+const VT=new T.Group,tinh=map.classList.contains('tinh');sc.add(VT);
+const mb=nen('nen-op.webp?v=1',true);let mb0=null,veTinh=true;
+if(!tinh){const R0=20037508.342789244,X0=11790693.3,Y0=2397674.6,px=(x,y)=>{const dx=x-X0,dy=y-Y0;return[952.9041+2.2392363*dx-4.2443411*dy,543.2529-4.2443411*dx-2.2392363*dy]};
+ const ld=new T.TextureLoader;ld.setCrossOrigin('anonymous');
+ for(const[z,n,y]of[[16,3,-1],[18,3,-.7],[19,3,-.4]]){const m=2*R0/2**z,cx=Math.floor((X0+R0)/m),cy=Math.floor((R0-Y0)/m);
+  for(let i=cx-n;i<=cx+n;i++)for(let j=cy-n;j<=cy+n;j++)ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+   const x0=i*m-R0,y0=R0-j*m,q=[[x0,y0],[x0+m,y0],[x0+m,y0-m],[x0,y0-m]].map(p=>px(...p)),g=new T.BufferGeometry;
+   g.setAttribute('position',new T.Float32BufferAttribute(q.flatMap(p=>[X(p),y,Z(p)]),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);
+   VT.add(new T.Mesh(g,new T.MeshBasicMaterial({map:t,side:T.DoubleSide})));ve()})}}
+function doiNen(b){veTinh=b;$('vt').classList.toggle('on',b);$('vt').setAttribute('aria-pressed',b);VT.visible=mb.visible=b;$('ng').hidden=!b;if(!b&&!mb0)mb0=nen(G,false);if(mb0)mb0.visible=!b;base.material.color.set(b?'#6d7a62':'#cfd9df');ve()}
 function tex(fn){const c=document.createElement('canvas');c.width=c.height=64;fn(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t}
 const win=tex(x=>{x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#5f7482';x.fillRect(12,12,40,40);x.fillStyle='#8fa6b3';x.fillRect(12,12,40,9);x.fillStyle='#e9ecee';x.fillRect(31,12,3,40);x.fillRect(8,44,48,4)});
 const glass=tex(x=>{x.fillStyle='#f3f4f4';x.fillRect(0,0,64,64);x.fillStyle='#6b8899';x.fillRect(6,8,52,50);x.fillStyle='#8da9b8';x.fillRect(6,8,52,14)});
@@ -51,10 +64,10 @@ let d2=false;const F={},LAY={},ID={},FL=[],lbl=[];
 for(const t of TW){F[t]={};LAY[t]={};const fs=tangs(t);let y=H1;
   const l1=layout(t,fs[0],DATA.u[t][fs[0]]);
   mesh([{p:no(l1.foot,2),y0:0,y1:H1-.35,c:NAU}],MG);mesh([{p:no(l1.foot,5),y0:H1-.35,y1:H1,c:W}],MS);
-  fs.forEach((f,n)=>{const us=DATA.u[t][f],L=LAY[t][f]=layout(t,f,us);us.forEach(u=>ID[u[1]]={u,t,f});
+  fs.forEach((f,n)=>{const us=DATA.u[t][f],L=LAY[t][f]=layout(t,f,us),bv=MB[ban(t,f)];L.poly=Object.fromEntries(Object.entries(bv.c).map(([k,p])=>[k,p.map(q=>ap(bv.a,q))]));us.forEach(u=>ID[u[1]]={u,t,f});
     const m=mesh(us.map(u=>({p:L.poly[u[0]],y0:y,y1:y+H-.3,c:W,id:u[1]})),MW);
     const loi=mesh([{p:no(L.foot,-3),y0:y,y1:y+H-.36,c:W}],MS,false),san=mesh([{p:no(L.foot,3),y0:y+H-.3,y1:y+H,c:W}],MS);
-    F[t][f]={m,loi,san,y};FL.push(m);y+=H});
+    F[t][f]={m,loi,san,y};FL.push(m,loi);y+=H});
   const f=LAY[t][fs.at(-1)].foot,cx=(Math.min(...f.map(a=>a[0]))+Math.max(...f.map(a=>a[0])))/2,cy=(Math.min(...f.map(a=>a[1]))+Math.max(...f.map(a=>a[1])))/2;
   F[t].tum=mesh([{p:[[cx-22,cy-22],[cx+22,cy-22],[cx+22,cy+22],[cx-22,cy+22]].map(a=>t=='S5'?[a[0]-60,a[1]-5]:t[1]=='6'?[a[0]+(t=='S6A'?50:-35),a[1]-85]:a),y0:y,y1:y+2.6,c:W2}],MS);
   const b=document.createElement('button');b.className='lb';b.textContent=t;b.onclick=()=>chonToa(t);map.append(b);
@@ -63,29 +76,45 @@ for(const t of TW){F[t]={};LAY[t]={};const fs=tangs(t);let y=H1;
  const b=document.createElement('span');b.className='lb vp';b.textContent='Văn phòng';map.append(b);lbl.push({b,v:new T.Vector3(X([330]),y+4,Z([0,640]))})}
 {const ta=new T.InstancedMesh(new T.IcosahedronGeometry(2.5,1),new T.MeshLambertMaterial({color:'#4f8a43'}),TREES.length),tb=new T.InstancedMesh(new T.CylinderGeometry(.25,.35,3),new T.MeshLambertMaterial({color:'#7a5c43'}),TREES.length),M=new T.Matrix4;
  TREES.forEach((p,i)=>{const s=.85+(i*7%5)*.08;M.makeScale(s,s*1.15,s).setPosition(X(p),4.6,Z(p));ta.setMatrixAt(i,M);M.makeTranslation(X(p),1.5,Z(p));tb.setMatrixAt(i,M)});ta.castShadow=true;sc.add(ta,tb)}
-function to(){for(const t of TW){const fs=tangs(t),cut=S.t==t&&S.f?fs.indexOf(S.f):d2?fs.length-1:99;F[t].tum.visible=cut==99;
+const PH={},ANH={};
+const taiAnh=n=>ANH[n]||(ANH[n]=new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=`mb/op-${n}.webp?v=1`}));
+function tamPhu(t){ // canvas 2 lần độ phân giải bản vẽ: bản vẽ CĐT + số căn + tô căn đang chọn/lọc
+  const o=PH[t]||(PH[t]={c:document.createElement('canvas')});if(!o.m){o.x=new T.CanvasTexture(o.c);o.x.colorSpace=T.SRGBColorSpace;o.x.anisotropy=8;o.m=new T.Mesh(new T.BufferGeometry,new T.MeshBasicMaterial({map:o.x,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));sc.add(o.m)}return o}
+function phu(t,f){const o=tamPhu(t);if(!f){o.m.visible=false;o.f=null;return}
+  const n=ban(t,f),b=MB[n],[x0,y0,w,h]=b.b,us=DATA.u[t][f];o.f=f;
+  taiAnh(n).then(im=>{if(o.f!=f)return;const k=2,c=o.c;if(c.width!=w*k||c.height!=h*k){c.width=w*k;c.height=h*k;o.x.dispose()}
+    const x=c.getContext('2d'),nam=t[1]!='6',co=k*(nam?8.4/Math.abs(b.a[1]):13);x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    for(const u of us){const p=b.c[u[0]].map(q=>[(q[0]-x0)*k,(q[1]-y0)*k]),chon=u[1]==S.u,q=QH[u[1]];x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();
+      if(chon){x.fillStyle='rgba(227,27,35,.5)';x.fill()}else if(loc()&&!ok(u)){x.fillStyle='rgba(255,255,255,.78)';x.fill()}else if(q&&TT[q.tt]){x.fillStyle=TT[q.tt][1]+'99';x.fill()}
+      x.lineWidth=chon?7:2.5;x.strokeStyle=chon?'#e31b23':'#2b2f33';x.stroke();
+      const g=p.reduce((s,q)=>[s[0]+q[0]/p.length,s[1]+q[1]/p.length],[0,0]);x.save();x.translate(...g);if(nam)x.rotate(Math.PI/2);x.font='800 '+co+'px "Be Vietnam Pro",sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=co/3.6;x.strokeStyle='#fff';x.strokeText(u[0],0,0);x.fillStyle=chon?'#c00c14':'#16191c';x.fillText(u[0],0,0);x.restore()}
+    const y=F[t][f].y+H-.3+.12,q=[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]].map(p=>ap(b.a,p)),g=o.m.geometry;
+    g.setAttribute('position',new T.Float32BufferAttribute(q.flatMap(p=>[X(p),y,Z(p)]),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);g.computeBoundingSphere();
+    o.x.needsUpdate=true;o.m.visible=true;ve()}).catch(()=>{})}
+function to(){for(const t of TW){const fs=tangs(t),cut=S.t==t&&S.f?fs.indexOf(S.f):d2?fs.length-1:99;F[t].tum.visible=cut==99;if(!tinh)phu(t,cut==99?null:fs[cut]);
   fs.forEach((f,n)=>{const o=F[t][f],vis=n<=cut;o.m.visible=o.loi.visible=vis;o.san.visible=vis&&n!=cut;if(!vis)return;
     const c=o.m.geometry.attributes.color,own=o.m.geometry.userData;own.forEach((id,i)=>{const u=ID[id].u;let k;
       if(id==S.u)k=DO;else if(loc())k=ok(u)?c0.set(mau(u)):W;else if(n==cut||coQH)k=c0.set(mau(u));else k=W;
       for(let j=0;j<3;j++)c.setXYZ(i*3+j,k.r,k.g,k.b)});c.needsUpdate=true})}
   R.shadowMap.needsUpdate=true;ve()}
 // ---------- máy quay ----------
-const oc=new OrbitControls(cam,R.domElement);oc.maxPolarAngle=1.45;oc.minDistance=45;oc.maxDistance=520;oc.screenSpacePanning=false;oc.addEventListener('change',()=>ve());
+const oc=new OrbitControls(cam,R.domElement);oc.maxPolarAngle=1.45;oc.minDistance=50;oc.maxDistance=800;oc.screenSpacePanning=false;oc.addEventListener('change',()=>ve());
 let xin=0,v3=new T.Vector3;
 function ve(){if(!xin)xin=requestAnimationFrame(()=>{xin=0;R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;
   for(const l of lbl){v3.copy(l.v);if(l.t==S.t&&S.f&&l.t)v3.y=F[S.t][S.f].y+8;v3.project(cam);l.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`;l.b.style.display=v3.z<1?'':'none'}
   $('kim').setAttribute('transform',`rotate(${-45+oc.getAzimuthalAngle()*180/Math.PI})`)})}
-function xa(w=210,h=150){const a=Math.tan(cam.fov*Math.PI/360);return Math.max(h/2/a,w/2/a/cam.aspect)}
+const le=()=>tinh?0:76/Math.max(map.clientWidth,300);
+function xa(w=210,h=150){const a=Math.tan(cam.fov*Math.PI/360);return Math.max(h/2/a,w/2/a/cam.aspect/(1-le()))}
 function nhin(tx,tz,d,dir,y=0){oc.target.set(tx,y,tz);cam.position.copy(dir).normalize().multiplyScalar(d).add(oc.target);oc.update();ve()}
 const D3=new T.Vector3(.42,.78,1),D4=new T.Vector3(.16,1.5,1),D5=new T.Vector3(1,1.7,.3),DD=new T.Vector3(0,1,.0001);
-function toan(){nhin(d2?0:-6,d2?0:4,xa(d2?236:205,d2?174:150),d2?DD:D3)}
-function gan(t){const l=lbl.find(x=>x.t==t);const y=!d2&&S.f?F[t][S.f].y:0;nhin(l.v.x*.95,l.v.z*.95+(t[1]=='6'?8:0),xa(...(S.f?[92,84]:[125,95])),d2?DD:S.f?(t=='S5'?D5:D4):D3,y)}
-function kieu(b){d2=b;$('b2').classList.toggle('on',b);$('b3').classList.toggle('on',!b);oc.enableRotate=!b;cam.fov=b?6:38;cam.far=b?6000:2000;cam.near=b?200:1;oc.maxDistance=b?3500:520;cam.updateProjectionMatrix();to();toan()}
-$('b2').onclick=()=>kieu(true);$('b3').onclick=()=>kieu(false);$('br').onclick=()=>{S.f=S.u=null;toan();cap()};
-let first=true;const ro=new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(map.classList.contains('tinh'))return;R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();if(first){first=false;S.f?gan(S.t):toan()}ve()});ro.observe(map);
+function toan(){nhin(d2?-12:-12,d2?0:6,xa(d2?318:262,d2?232:192),d2?DD:D3)}
+function gan(t){const l=lbl.find(x=>x.t==t);const y=!d2&&S.f?F[t][S.f].y:0;nhin(l.v.x*.95,l.v.z*.95+(t[1]=='6'?8:0),xa(...(S.f?[122,104]:[160,122])),d2?DD:S.f?(t=='S5'?D5:D4):D3,y)}
+function kieu(b){d2=b;$('b2').classList.toggle('on',b);$('b3').classList.toggle('on',!b);oc.enableRotate=!b;cam.fov=b?6:38;cam.far=b?9000:5000;cam.near=b?200:2;oc.minDistance=b?400:50;oc.maxDistance=b?6000:800;sc.fog=b?null:new T.Fog('#cfd9df',700,1900);cam.updateProjectionMatrix();to();toan()}
+$('b2').onclick=()=>kieu(true);$('b3').onclick=()=>kieu(false);$('br').onclick=()=>{S.f=S.u=null;toan();cap()};$('vt').onclick=()=>doiNen(!veTinh);
+let first=true;const ro=new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(map.classList.contains('tinh'))return;R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';cam.aspect=w/h;tinh||cam.setViewOffset(w,h,-38,0,w,h);cam.updateProjectionMatrix();if(first){first=false;S.f?gan(S.t):toan()}ve()});ro.observe(map);
 let dn;R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 R.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const r=R.domElement.getBoundingClientRect(),rc=new T.Raycaster;
-  rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const h=rc.intersectObjects(FL.filter(m=>m.visible))[0];if(h)chonCan(h.object.geometry.userData[h.faceIndex],false)});
+  rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const h=rc.intersectObjects(FL.filter(m=>m.visible))[0];if(h&&h.object.geometry.userData[h.faceIndex])chonCan(h.object.geometry.userData[h.faceIndex],false)});
 // ---------- bảng bên ----------
 function chonToa(t){S.t=t;S.f=S.u=null;gan(t);cap()}
 function chonCan(c,bay=true){const x=ID[c];if(!x)return;const doi=S.t!=x.t;S.t=x.t;S.f=x.f;S.u=c;window.__track&&window.__track('xem_can');if(bay||doi)gan(x.t);cap()}
@@ -96,17 +125,22 @@ function cap(){to();const D=DATA.u[S.t],fs=tangs(S.t),all=fs.flatMap(f=>D[f]);
   $('tabs').innerHTML=TW.map(t=>{const n=Object.values(DATA.u[t]).flat().filter(ok).length;return`<button data-t="${t}" class="${t==S.t?'on':''}">${t}<small>${n} căn</small></button>`}).join('');$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)chonToa(b.dataset.t)};
   const f=S.f||fs[0],us=D[f],L=LAY[S.t][f];
   $('ten').textContent=`Toà ${S.t}, tầng ${tang(f)}`;$('mo').textContent=`${us.length} căn trên tầng này, cả toà ${all.length} căn và ${DATA.shops[S.t]} shop tầng 1. Bấm một căn để xem thông số.`;
-  chip('tang',fs.map(x=>[x,tang(x)]),x=>x==f,x=>{S.f=x;S.u=null;gan(S.t)});
-  const xs=L.foot.map(a=>a[0]),ys=L.foot.map(a=>a[1]),x0=Math.min(...xs)-14,y0=Math.min(...ys)-14,w=Math.max(...xs)-x0+14,h=Math.max(...ys)-y0+14,q=h>w*1.6;
-  const P=a=>q?[a[1]-y0,w-(a[0]-x0)]:[a[0]-x0,a[1]-y0],pt=p=>p.map(a=>P(a).map(v=>v.toFixed(1)).join()).join(' '),sw=q?h:w,sh=q?w:h,s=$('plan');
-  s.setAttribute('viewBox',`0 0 ${sw} ${sh+16}`);const fz=Math.max(8.5,sw/36);
-  const ten=q?['ĐN','TB']:['ĐB','TN'],nh=(y,k)=>`<text x="${sw/2}" y="${y}" font-size="${fz}" style="fill:#5c6166">${HU[k]}</text>`;
-  s.innerHTML=`<polygon points="${pt(L.foot)}" fill="#c9cdd0"/>`+us.map(u=>{const p=L.poly[u[0]].map(P),c=p.reduce((m,a)=>[m[0]+a[0]/p.length,m[1]+a[1]/p.length],[0,0]);
-    return`<polygon class="u ${ok(u)?'':'off'}" tabindex="0" role="button" aria-label="Căn ${u[1]}" data-c="${u[1]}" points="${pt(L.poly[u[0]])}" fill="${u[1]==S.u?'#d7141a':mau(u)}"/><text x="${c[0]}" y="${c[1]}" font-size="${fz}">${u[0]}</text>`}).join('')
-    +nh(6,ten[0])+nh(sh+6,ten[1]);
+  const tg=$('tg');if(tg.dataset.k!=S.t+(S.f||'')){tg.dataset.k=S.t+(S.f||'');
+    tg.innerHTML=`<b>${S.t}</b><button data-f="" class="${S.f?'':'on'}">Cả toà</button>`+fs.slice().reverse().map(x=>`<button data-f="${x}" class="${x==S.f?'on':''}" aria-label="Tầng ${tang(x)}">${tang(x)}</button>`).join('');
+    const o=tg.querySelector('.on');if(o)tg.scrollTop=o.offsetTop-tg.clientHeight/2}
+  tg.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f=b.dataset.f||null;S.u=null;gan(S.t);cap()};
+  chip('tang',fs.map(x=>[x,tang(x)]),x=>x==S.f,x=>{S.f=x;S.u=null;gan(S.t)});
+  const bn=ban(S.t,f),bv=MB[bn],[bx,by,bw,bh]=bv.b,s=$('plan'),fz=Math.max(11,bw/52),q=S.t[1]!='6',m=fz*1.7;
+  s.setAttribute('viewBox',`${bx} ${by-m} ${bw} ${bh+2*m}`);
+  const ten=q?['TB','ĐN']:['ĐB','TN'],nh=(y,k)=>`<text x="${bx+bw/2}" y="${y}" font-size="${fz}" style="fill:#5c6166;stroke:none">${HU[k]}</text>`;
+  s.innerHTML=`<image href="mb/op-${bn}.webp?v=1" x="${bx}" y="${by}" width="${bw}" height="${bh}"/>`+us.map(u=>{const p=bv.c[u[0]],c=p.reduce((m,a)=>[m[0]+a[0]/p.length,m[1]+a[1]/p.length],[0,0]),cl=u[1]==S.u,qh=QH[u[1]]&&TT[QH[u[1]].tt];
+    return`<polygon class="u" tabindex="0" role="button" aria-label="Căn ${u[1]}" data-c="${u[1]}" points="${p.map(a=>a.join()).join(' ')}" style="${cl?'fill:#e31b2380;stroke:#e31b23;stroke-width:3':!ok(u)?'fill:#ffffffd0':qh?`fill:${qh[1]}88`:'fill:transparent'}"/><text x="${c[0]}" y="${c[1]}" font-size="${fz}">${u[0]}</text>`}).join('')
+    +nh(by-m/2,ten[0])+nh(by+bh+m/2,ten[1]);
   s.onclick=e=>{const c=e.target.dataset.c;if(c)chonCan(c)};s.onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.c)chonCan(e.target.dataset.c)};
   const x=S.u&&ID[S.u].u,Q=x&&QH[x[1]];
   $('card').innerHTML=x?`<b class="m">${x[1]}</b><dl>${[['Loại căn',vs(x[2])],['Hướng',huong(x[3])],['Thông thuỷ',so(x[5])+' m²'],['Tim tường',so(x[4])+' m²'],['Vị trí',`Toà ${S.t}, tầng ${tang(f)}, căn ${x[0]}`],['Chuyển nhượng',Q&&TT[Q.tt]?TT[Q.tt][0]+(+Q.gia?', '+(Q.gia/1000).toLocaleString('vi')+' tỷ':''):'Chưa có tin chuyển nhượng']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:'';$('card').hidden=!x;
+  const im=$('mbt'),src=`mb/${bn.replace(/^s6[ab]/,'s6')}.webp?v=1`;
+  im.onclick=()=>{$('phong').querySelector('img').src=src;$('phong').querySelector('b').textContent=`Toà ${S.t}, tầng ${tang(f)}`;$('phong').hidden=false;$('phong').querySelector('button').focus()};
   chip('loai',['Studio','1PN','2PN','3PN'].map(k=>[k,`<i style="background:${COL[k]}"></i>${k}`]),k=>S.loai.has(k),k=>bat(S.loai,k));
   chip('huong',Object.entries(HU),k=>S.huong.has(k),k=>bat(S.huong,k));chip('dt',DT.map((d,i)=>[i,d[0]]),k=>S.dt===k,k=>S.dt=S.dt===+k?null:+k);
   const n=TW.flatMap(t=>Object.values(DATA.u[t]).flat()).filter(ok).length;$('kq').textContent=loc()?`${n.toLocaleString('vi')} căn phù hợp, ${all.filter(ok).length} căn ở toà ${S.t}.`:'Chọn loại, hướng hoặc diện tích thông thuỷ để tô màu căn trên sa bàn.';
@@ -115,5 +149,6 @@ function cap(){to();const D=DATA.u[S.t],fs=tangs(S.t),all=fs.flatMap(f=>D[f]);
   $('grid').onclick=e=>{const c=e.target.dataset.c;if(c)chonCan(c)}}
 $('f').onsubmit=e=>{e.preventDefault();const s=$('q').value.toUpperCase().replace(/[^0-9A-Z]/g,'');if(ID[s]){$('q').setCustomValidity('');chonCan(s);$('q').blur();$('panel').scrollTop=0}else{$('q').setCustomValidity('Không có mã căn này. Ví dụ: S10206, S6A0812');$('q').reportValidity()}};
 $('q').oninput=()=>$('q').setCustomValidity('');
+$('phong').querySelector('button').onclick=()=>$('phong').hidden=true;addEventListener('keydown',e=>{if(e.key=='Escape')$('phong').hidden=true});
 cap();
 {const c=location.hash.slice(1).toUpperCase();if(ID[c])chonCan(c)}

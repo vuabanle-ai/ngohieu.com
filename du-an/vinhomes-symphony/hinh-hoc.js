@@ -1,5 +1,6 @@
 // Toạ độ theo điểm ảnh của tổng mặt bằng CĐT (trên = Đông Bắc)
-export const K=6.9, CX=870, CY=590, H1=4.6, H=3.3;
+// K: số điểm ảnh tổng mặt bằng trên 1 m, đo theo ảnh vệ tinh
+export const K=5.142, CX=870, CY=590, H1=4.6, H=3.3;
 const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 function offset(p,d){ // d>0: lệch sang phải hướng đi (trục y xuống)
   const n=p.slice(1).map((b,i)=>{const a=p[i],l=len(a,b);return[-(b[1]-a[1])/l*d,(b[0]-a[0])/l*d]});

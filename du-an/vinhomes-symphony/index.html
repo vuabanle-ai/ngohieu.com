@@ -12,7 +12,7 @@
 <title>Vinhomes Symphony Long Biên – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn</title>
 <meta name="description" content="Vinhomes Symphony (Phúc Lợi, Long Biên, Hà Nội) – căn hộ chuyển nhượng, sa bàn 3D các tòa S1, S2, S3, S5, S6A, S6B: mã, diện tích, hướng của 1.500 căn, mặt bằng từng tầng. Hotline 0914.669.669.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sa-ban.css?v=2">
+<link rel="stylesheet" href="sa-ban.css?v=3">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/vinhomes-symphony/">
@@ -27,18 +27,20 @@
 <header class="top"><h1 class="brand">VINHOMES<br>SYMPHONY</h1><form id="f"><input id="q" placeholder="Mã căn, ví dụ S6A0812" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form></header>
 <main>
 <div id="map"><div id="bac" aria-label="Hướng Bắc"><svg viewBox="-23 -23 46 46"><g id="kim"><path d="M0-5 6 14 0 10-6 14z" fill="#e31b23"/><text y="-8" text-anchor="middle" font-size="11" font-weight="800">B</text></g></svg></div>
-<div id="ct"><button id="b3" class="on">3D</button><button id="b2">2D</button><button id="br">Toàn cảnh</button></div></div>
+<div id="ct"><button id="b3" class="on">3D</button><button id="b2">2D</button><button id="vt" class="on" aria-pressed="true">Vệ tinh</button><button id="br">Toàn cảnh</button></div><div id="tg" role="group" aria-label="Chọn tầng"></div><div id="ng">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics</div></div>
 <div id="panel">
 <div class="tabs" id="tabs"></div>
 <section><h2 id="ten"></h2><p id="mo" class="mut"></p><div id="card" aria-live="polite"></div><div class="chips" id="tang"></div>
-<svg id="plan" role="group" aria-label="Sơ đồ vị trí căn trên tầng"></svg></section>
+<svg id="plan" role="group" aria-label="Sơ đồ vị trí căn trên tầng"></svg>
+<button type="button" id="mbt">Phóng to bản vẽ mặt bằng tầng</button></section>
 <section><h2>Lọc căn</h2><div class="chips" id="loai"></div><div class="chips" id="huong"></div><div class="chips" id="dt"></div><p id="kq"></p></section>
 <section><h2>Bảng căn theo tầng</h2><div class="scroll"><table id="grid"></table></div></section>
 <section><h2>Thông tin dự án</h2><p>Chủ đầu tư đã bán hết. Các căn hiện giao dịch là hàng chuyển nhượng.</p><dl><div><dt>Vị trí</dt><dd>Chu Huy Mân và Hội Xá, Phúc Lợi, Hà Nội</dd></div><div><dt>Chủ đầu tư</dt><dd>Vinhomes</dd></div><div><dt>Quy mô</dt><dd>1.500 căn hộ, 62 shop, 1 toà văn phòng</dd></div><div><dt>Chiều cao</dt><dd>10 đến 15 tầng</dd></div></dl>
-<p class="mut" style="margin-top:12px">Vị trí căn trên sơ đồ được dựng theo thứ tự mã căn, hướng và diện tích, không thay bản vẽ trong hợp đồng. Nền là tổng mặt bằng của chủ đầu tư, mang tính tham khảo.</p></section>
+<p class="mut" style="margin-top:12px">Mặt bằng tầng là bản vẽ của chủ đầu tư. Diện tích theo bản vẽ và bảng hàng của chủ đầu tư, số liệu chính thức theo hợp đồng và sổ.</p></section>
 <section id="taiLieu"></section>
 </div></main>
-<script type="module" src="sa-ban.js?v=3"></script>
+<div id="phong" hidden role="dialog" aria-label="Mặt bằng tầng"><div><b></b><button type="button">Đóng</button></div><div class="cu"><img alt="Mặt bằng tầng phóng to"></div></div>
+<script type="module" src="sa-ban.js?v=4"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
