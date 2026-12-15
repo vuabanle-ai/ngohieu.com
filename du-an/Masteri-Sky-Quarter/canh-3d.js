@@ -3,13 +3,14 @@
 import * as THREE from 'three';
 
 export const FH = 4;                       // chiều cao tầng Sky Tower (đúng tỷ lệ với bề ngang mặt bằng)
+const THAN = { T: 0x666b75, N: 0x6a707c, S: 0xb7b1a6 };
 const LEN = 62, MAU = { con: 0x18a85c, check: 0xf0b010 };
 const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(20261215);
 const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t };
 
 // ---------- trời, ánh sáng, nền ----------
 export function dungTroi(r, scene, cam) {
-  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .95;
+  r.localClippingEnabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .95;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
   const sky = cv(2048, 1024, (x, w, h) => {
     const g = x.createLinearGradient(0, 0, 0, h * .53); g.addColorStop(0, '#2f66a4'); g.addColorStop(.45, '#5d95ca'); g.addColorStop(.8, '#a5cbe6'); g.addColorStop(1, '#e6eff2');
@@ -100,7 +101,7 @@ function matDung(cans, zG, G, M, tang, dinhF, ten) {
     khung.add('toi', 0, (y0 + y1) / 2, z, w, y1 - y0, 1); khung.add('dong', -w / 2 - .4, (y0 + y1) / 2, z, .9, y1 - y0 + 1, 1.8); khung.add('dong', w / 2 + .4, (y0 + y1) / 2, z, .9, y1 - y0 + 1, 1.8); khung.add('dong', 0, y1 + .3, z, w + 1.7, .8, 1.8);
     for (let i = 0; i < 15; i++) khung.add('den', -w / 2 + .5 + i * (w - 1) / 14, (y0 + y1) / 2, z + s * .6, .22, y1 - y0, .3);
     const tx = cv(512, 512, (x, W) => { x.clearRect(0, 0, W, W); x.fillStyle = '#ffe3ac'; x.textAlign = 'center'; x.font = '800 128px "Be Vietnam Pro",sans-serif'; x.fillText('SKY', W / 2, 190); x.font = '800 250px "Be Vietnam Pro",sans-serif'; x.fillText(ten, W / 2, 425) });
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: tx, transparent: true, toneMapped: false })); p.position.set(0, (y0 + y1) / 2 + 1, z + s * .82); if (s < 0) p.rotation.y = Math.PI; bien.push(p) }
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: tx, transparent: true, toneMapped: false, clippingPlanes: M.op.clippingPlanes })); p.position.set(0, (y0 + y1) / 2 + 1, z + s * .82); if (s < 0) p.rotation.y = Math.PI; bien.push(p) }
   const gN = new THREE.Group(), gL = new THREE.Group(), gK = new THREE.Group(); nong.xuat(M, gN); lanh.xuat(M, gL); khung.xuat(M, gK, 1); gK.add(...bien); G.add(gN, gL, gK);
   return { nong: gN, lanh: gL, khung: gK };
 }
@@ -174,10 +175,12 @@ function nen(G) {
 
 // ---------- dựng toàn cảnh ----------
 export function dungCanh(t, Q, H) {
-  const { scene, units } = t, { poly, groupOf, nhan } = H, M = vatLieu(), st = ma => (Q.can[ma] || { st: 'na' }).st;
+  const { scene, units } = t, { poly, groupOf, nhan } = H, M = vatLieu(), MB = vatLieu(), st = ma => (Q.can[ma] || { st: 'na' }).st;
   // vật liệu căn: dùng chung theo tình trạng × loại nhà, để lọc đổi độ mờ một lần
-  const vl = {}, mat = (s, l) => vl[s + l] ||= new THREE.MeshStandardMaterial({ color: MAU[s] ?? { T: 0x666b75, N: 0x6a707c, S: 0xb7b1a6 }[l], roughness: .72, envMapIntensity: .5, emissive: MAU[s] ?? 0, emissiveIntensity: MAU[s] ? .3 : 0, transparent: false });
-  t.vl = vl;
+  const vl = {}, mat = (s, l) => vl[s + l] ||= new THREE.MeshStandardMaterial({ color: MAU[s] ?? THAN[l.at(-1)], roughness: .72, envMapIntensity: .5, emissive: MAU[s] ?? 0, emissiveIntensity: MAU[s] ? .3 : 0, transparent: false });
+  t.vl = vl; t.cat = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4);      // mặt cắt ngang Sky Tower B khi chọn tầng
+  const catM = m => { m.clippingPlanes = [t.cat]; m.clipShadows = true; return m }; Object.values(MB).forEach(catM);
+  const matB = s => vl[s + 'bT'] || catM(mat(s, 'bT'));
   nen(scene);
   // --- mặt bằng -> toạ độ: mỗi ảnh mặt bằng tự co về đúng khung toà nhà
   const P = Q.towerB.plans, ref = P['msq-t10'], SC = LEN / ((97.47 - 2.42) / 100 * ref.w);
@@ -193,10 +196,10 @@ export function dungCanh(t, Q, H) {
       if (f === 21 && u.ma) return;                        // tầng trên của duplex 20–21: đã dựng cao 2 tầng ở tầng 20
       if (f === 19 && dupT) return;                        // tầng trên của duplex 18–19
       let pts = ve(pl, u.s); if (pts.length < 3) return; if (f >= 20) pts = pts.map(([x, z]) => [x * .965, z * .93]);
-      const h = dupT && (f === 18 || f === 20) ? 2 : 1, s0 = st(ma), m = new THREE.Mesh(hinh(pts, h * FH - .16), mat(s0, 'T'));
-      m.position.y = (f - 1) * FH; m.castShadow = m.receiveShadow = true; m.userData = { ma, st: s0, l: u.t, net: u.net, img: u.img, B: 1 }; TB.add(m); units.push(m); cans.push({ f, h, pts, st: s0 }) }) }
-  t.gB = matDung(cans, zG, TB, M, 21, 21, 'B'); khoiDe(TB, M);
-  const lb = nhan(THREE, 'Sky Tower B', 112, 26); lb.position.set(0, 21 * FH + 16, 0); TB.add(lb);
+      const h = dupT && (f === 18 || f === 20) ? 2 : 1, s0 = st(ma), m = new THREE.Mesh(hinh(pts, h * FH - .16), matB(s0));
+      m.position.y = (f - 1) * FH; m.castShadow = m.receiveShadow = true; m.userData = { ma, st: s0, l: u.t, net: u.net, img: u.img, B: 1, f, h, pts }; TB.add(m); units.push(m); cans.push({ f, h, pts, st: s0 }) }) }
+  t.gB = matDung(cans, zG, TB, MB, 21, 21, 'B'); khoiDe(TB, M); t.TB = TB; t.ZH = ZH; t.plans = P; t.khungPl = khungPl; t.groupOf = groupOf;
+  const lb = nhan(THREE, 'Sky Tower B', 112, 26); lb.position.set(0, 21 * FH + 16, 0); TB.add(lb); t.lbB = lb;
   // --- Sky Tower A (đã bán hết): cùng kiểu mặt đứng, 16 tầng
   const TA = new THREE.Group(); TA.position.set(190, 0, 0); scene.add(TA); const cA = [];
   for (let f = 3; f <= 16; f++) ref.units.forEach(u => { let pts = ve(ref, u.s); if (f >= 15) pts = pts.map(([x, z]) => [x * .965, z * .93]); cA.push({ f, h: 1, pts, st: 'ban' }) });
@@ -222,7 +225,7 @@ export function dungCanh(t, Q, H) {
   for (const [n, x, z] of [['River Quarter', 176, 109], ['Park Quarter', 62, -111]]) { const s = nhan(THREE, n, 110, 26); s.material.depthTest = true; s.position.set(x, 33, z); scene.add(s); t.lbTh.push(s) }
   // --- mái vòm công viên, nhà xa, cây, xe
   const vom = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xb9c4cc, metalness: .85, roughness: .28, flatShading: true })); vom.scale.set(26, 13, 17); vom.position.set(-125, 0, -22); vom.rotation.y = .4; vom.castShadow = true; scene.add(vom);
-  const xa = Gom(); for (let i = 0; i < 90; i++) { const a = rnd() * 6.283, R = 560 + rnd() * 420, h = 8 + rnd() * rnd() * 55; xa.add(i % 3 ? 'san' : 'xam', Math.cos(a) * R, h / 2, Math.sin(a) * R, 14 + rnd() * 26, h, 14 + rnd() * 20) } xa.xuat(M, scene);
+  const xa = Gom(); for (let i = 0; i < 90; i++) { const a = rnd() * 6.283, R = 900 + rnd() * 250, h = 8 + rnd() * rnd() * 55; xa.add(i % 3 ? 'san' : 'xam', Math.cos(a) * R, h / 2, Math.sin(a) * R, 14 + rnd() * 26, h, 14 + rnd() * 20) } xa.xuat(M, scene);
   const O = (x, z, a, b, c, d) => x > a && x < b && z > c && z < d;
   cayCoi(scene, (x, z) => O(x, z, -62, -45, -200, 40) || O(x, z, -300, 400, 24, 85) || O(x, z, -50, 47, -24, 30) || O(x, z, -160, -90, -48, 4) || O(x, z, -78, 205, -145, -78) || O(x, z, 52, 400, 78, 145) || O(x, z, -300, 400, -118, -104) || O(x, z, -62, 400, -78, -64) || O(x, z, 90, 105, -90, 40), [TB, TA]);
   t.r.shadowMap.needsUpdate = true;
@@ -230,9 +233,39 @@ export function dungCanh(t, Q, H) {
 export function locCanh(t, f) {            // f: all | con | B | th | pc (phối cảnh, không tô màu)
   for (const k in t.vl) { const m = t.vl[k], hot = /^(con|check)/.test(k), s = k.startsWith('con') ? 'con' : 'check'; const mo = f === 'con' && !hot;
     if (m.transparent !== mo) { m.transparent = mo; m.needsUpdate = true } m.opacity = mo ? .13 : 1; m.depthWrite = !mo;
-    if (hot) { const pc = f === 'pc'; m.color.set(pc ? { T: 0x666b75, N: 0x6a707c, S: 0xb7b1a6 }[k.at(-1)] : MAU[s]); m.emissive.set(pc ? 0 : MAU[s]) } }
+    if (hot) { const pc = f === 'pc'; m.color.set(pc ? THAN[k.at(-1)] : MAU[s]); m.emissive.set(pc ? 0 : MAU[s]) } }
   t.units.forEach(u => { const d = u.userData; u.visible = f === 'B' ? !!d.B : f === 'th' ? !!d.th : true; u.castShadow = !(f === 'con' && d.st !== 'con' && d.st !== 'check') });
   t.gB.nong.parent.visible = f !== 'th'; t.gB.lanh.visible = t.gB.khung.visible = f !== 'con'; t.TA.forEach(o => o.visible = f === 'all' || f === 'pc');
   t.thL.forEach(o => o.visible = f !== 'con' && f !== 'B'); t.thN.forEach(o => o.visible = f !== 'B'); t.lbTh.forEach(o => o.visible = f !== 'B' && f !== 'pc');
   t.r.shadowMap.needsUpdate = true;
+}
+
+// ---------- chọn tầng: cắt ngang Sky Tower B, trải mặt bằng thật lên mặt cắt ----------
+const anh = {};
+function anhXam(src, t) {                  // mặt bằng chuyển xám nhạt để màu chỉ còn nói tình trạng căn
+  const c = document.createElement('canvas'); c.width = c.height = 2; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, 2, 2);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const im = new Image();
+  im.onload = () => { c.width = im.naturalWidth; c.height = im.naturalHeight; x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { const v = Math.max(a[i], a[i + 1], a[i + 2]), g = v > 150 ? 205 + (v - 150) * .476 : v * 1.36; a[i] = a[i + 1] = a[i + 2] = g } x.putImageData(d, 0, 0); tx.dispose(); tx.needsUpdate = true; t.ve = true };
+  im.src = src; return tx;
+}
+function theCan(d, a, gia) {               // thẻ nổi trên từng căn: trục căn + giá / loại
+  const hot = d.st === 'con' || d.st === 'check', t = cv(256, 128, (x, w, h) => { x.fillStyle = d.st === 'con' ? '#0f8a4a' : d.st === 'check' ? '#d79a00' : 'rgba(52,58,66,.86)'; x.beginPath(); x.roundRect(2, 2, w - 4, h - 4, 26); x.fill();
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '800 50px "Be Vietnam Pro",sans-serif'; x.fillText('Căn ' + d.ma.slice(9), w / 2, 55); x.font = `${hot ? 800 : 500} ${hot ? 46 : 38}px "Be Vietnam Pro",sans-serif`; x.fillText(hot && gia ? gia : d.st === 'ban' ? 'Đã bán' : d.l.split(' ')[0], w / 2, 107, w - 20) });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, toneMapped: false, fog: false })); const k = hot ? 8.6 : 6.8; s.scale.set(k, k / 2, 1); s.renderOrder = hot ? 12 : 11; return s;
+}
+export const canTang = (t, f) => t.units.map(u => u.userData).filter(d => d.B && d.f <= f && f < d.f + d.h);
+export function catTang(t, f, gia) {       // f = 0: bỏ cắt
+  if (t.mc) { t.mc.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.isSprite) o.material.map.dispose(); o.material.dispose() } }); t.TB.remove(t.mc); t.mc = null } t.tam = null;
+  t.cat.constant = f ? f * FH - .3 : 1e4; t.lbB.visible = !f; t.r.shadowMap.needsUpdate = true; if (!f) return;
+  const G = t.mc = new THREE.Group(), pl = t.plans[t.groupOf(f).plan], b = t.khungPl(pl), kx = f >= 20 ? .965 : 1, kz = f >= 20 ? .93 : 1, y = f * FH - .2; t.TB.add(G); t.tam = [];
+  const tex = anh[pl.img] ||= anhXam(pl.img, t);
+  const uv = (x, z) => [(b[0] + (x / kx / LEN + .5) * (b[1] - b[0])) / 100, 1 - (b[2] + (z / kz / (2 * t.ZH) + .5) * (b[3] - b[2])) / 100];
+  const tam = (pts, yy, mau) => { const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))), p = g.attributes.position, q = g.attributes.uv; for (let i = 0; i < p.count; i++) q.setXY(i, ...uv(p.getX(i), -p.getY(i))); g.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, color: mau, toneMapped: false, fog: false })); m.position.y = yy; G.add(m); return m };
+  const X = LEN / 2 * kx, Z = t.ZH * kz; tam([[-X, -Z], [X, -Z], [X, Z], [-X, Z]], y, 0xffffff);
+  for (const d of canTang(t, f)) { const m = tam(d.pts, y + .06, { con: 0x7fe0a6, check: 0xffd566 }[d.st] ?? 0xe6e4df); m.userData = d; t.tam.push(m);
+    const v = [...d.pts, d.pts[0]].map(([x, z]) => new THREE.Vector3(x, y + .14, z)), hot = d.st === 'con' || d.st === 'check'; G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(v), new THREE.LineBasicMaterial({ color: hot ? 0x0b6b39 : 0x5a5148, toneMapped: false })));
+    let A = 0, cx = 0, cz = 0; for (let i = 0; i < v.length - 1; i++) { const c = v[i].x * v[i + 1].z - v[i + 1].x * v[i].z; A += c; cx += (v[i].x + v[i + 1].x) * c; cz += (v[i].z + v[i + 1].z) * c }
+    const s = theCan(d, 0, gia(d.ma)); s.position.set(cx / (3 * A), y + 1.5, cz / (3 * A)); G.add(s) }
 }
