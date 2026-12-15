@@ -24,7 +24,7 @@ try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new 
 const [data, quy, NET] = await Promise.all([
   fetch(`lots-${KHU}.json?v=5`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  fetch('net/net.json?v=1').then(r => r.json()).catch(() => null)
+  fetch('net/net.json?v=2').then(r => r.json()).catch(() => null)
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
@@ -80,7 +80,7 @@ const OS = [], otl = new THREE.TextureLoader(), OMAX = small ? 40 : 90; let oBus
 if (NET) for (const [k, b] of Object.entries(NET.khu)) b.lv.forEach((L, li) => L.forEach(([c, r]) => {
   const f = 2 ** li, ux = b.ux.map(v => v * f), uy = b.uy.map(v => v * f), x = b.o[0] + ux[0] * c + uy[0] * r, z = b.o[1] + ux[1] * c + uy[1] * r;
   const P = [[x, z], [x + ux[0], z + ux[1]], [x + ux[0] + uy[0], z + ux[1] + uy[1]], [x + uy[0], z + uy[1]]];
-  OS.push({ li, url: `net/${k}/${li}/${c}_${r}.webp?v=1`, x, z, ux, uy, P, x0: Math.min(...P.map(p => p[0])), x1: Math.max(...P.map(p => p[0])), z0: Math.min(...P.map(p => p[1])), z1: Math.max(...P.map(p => p[1])), m: null, st: 0, used: 0 });
+  OS.push({ li, url: `net/${k}/${li}/${c}_${r}.webp?v=2`, x, z, ux, uy, P, x0: Math.min(...P.map(p => p[0])), x1: Math.max(...P.map(p => p[0])), z0: Math.min(...P.map(p => p[1])), z1: Math.max(...P.map(p => p[1])), m: null, st: 0, used: 0 });
 }));
 function loadO(o) {
   if (o.pr) return o.pr;
