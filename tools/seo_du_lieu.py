@@ -47,6 +47,8 @@ DU_AN = {
   'Bảng giá căn hộ Alumi Alluvia City Văn Giang: quỹ căn Studio đến 3PN tòa A1–A4, mặt bằng tầng, sa bàn 3D 7 tòa. Hotline ' + HOT),
 '/du-an/Vinhomes-Hai-Van-Bay/': ('Vinhomes Hải Vân Bay Đà Nẵng: bảng giá, quỹ căn, mặt bằng', 'Vinhomes Hải Vân Bay', 'Vinhomes Làng Vân',
   'Bảng giá Vinhomes Hải Vân Bay (Làng Vân, Đà Nẵng): quỹ căn Đảo Ngọc, Vịnh Mây, Bạch Vân, sa bàn mặt bằng từng căn. Hotline ' + HOT),
+'/du-an/vinhomes-marina/': ('Vinhomes Marina Cầu Rào 2 Hải Phòng: chuyển nhượng, mặt bằng', 'Vinhomes Marina', 'Vinhomes Cầu Rào 2',
+  'Vinhomes Marina Cầu Rào 2, Hải Phòng: sa bàn 1.153 căn San Hô, Hải Âu, Ngọc Trai, Sao Biển, mặt bằng, giá rao tham khảo. Hotline ' + HOT),
 '/du-an/Vinhomes-Royal-Island-Vu-Yen/': ('Vinhomes Royal Island Vũ Yên Hải Phòng: giá, sa bàn 12 phân khu', 'Vinhomes Royal Island', 'Vinhomes Vũ Yên',
   'Vinhomes Royal Island đảo Vũ Yên, Hải Phòng: sa bàn 12 phân khu trên ảnh vệ tinh, giá tham khảo, mặt bằng, tiến độ bàn giao. ' + HOT),
 '/du-an/Vinhomes-Global-Gate-Ha-Long/': ('Vinhomes Hạ Long Xanh (Global Gate Hạ Long): bảng giá, quỹ căn', 'Vinhomes Hạ Long Xanh', 'Vinhomes Global Gate Hạ Long',
