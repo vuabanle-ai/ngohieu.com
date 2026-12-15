@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:46 15/12/2026",
+"updated": "17:50 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -12181,6 +12181,36 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"PB-102": {
+"src": [
+"5S",
+"Đất Việt"
+],
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "383.9",
+"tcbg": "Thô",
+"gia": 23900495210,
+"bg": {
+"tttd": 23781000000,
+"tts": 22006000000,
+"vay": 24609000000
+},
+"quy": "Độc quyền 5S",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 23900495210,
+"tcbg": "Thô"
+},
+{
+"src": "5S",
+"gia": 23900495210,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "SB-01": {
 "src": [
 "5S",
@@ -12866,7 +12896,8 @@
 "gia": 18137568125,
 "bg": {
 "tttd": 18047000000,
-"tts": 16700000000
+"tts": 16700000000,
+"vay": 18676000000
 },
 "quy": "Độc quyền 5S",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
@@ -17245,15 +17276,6 @@
 },
 "PB-100": {
 "since": "07/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "Shophouse",
-"dt": "100.0",
-"dtxd": "383.9",
-"tcbg": "Thô",
-"gia": 23900495210
-},
-"PB-102": {
-"since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
 "loai": "Shophouse",
 "dt": "100.0",
