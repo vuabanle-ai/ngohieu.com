@@ -4,8 +4,6 @@ window.DK_TX = {
 "← Tiện ích khu đô thị": ["← Local services", "← 생활 편의", "← 生活服务", "← 生活サービス"],
 "🍜 Đăng ký quán miễn phí": ["🍜 List your restaurant for free", "🍜 가게 무료 등록", "🍜 免费登记店铺", "🍜 お店を無料で掲載"],
 "🏪 Đăng ký cửa hàng, dịch vụ miễn phí": ["🏪 List your shop or service for free", "🏪 가게·서비스 무료 등록", "🏪 免费登记商店或服务", "🏪 お店・サービスを無料で掲載"],
-"Chủ quán ở Ecopark, Vinhomes Ocean Park 1 – 2 – 3 gửi thông tin, menu và ảnh quán. Ngô Hiếu duyệt rồi đăng lên bản đồ ẩm thực, hoàn toàn miễn phí.": ["Restaurant owners in the urban areas: send your details, menu and photos. Ngô Hiếu reviews them and adds your place to the food map, completely free.", "신도시 지역 가게 사장님: 가게 정보, 메뉴, 사진을 보내 주세요. Ngô Hiếu가 확인 후 맛집 지도에 무료로 올려 드립니다.", "各新城区的店主：请提交店铺信息、菜单和照片。Ngô Hiếu 审核后免费登上美食地图。", "各エリアの店舗オーナーの方：店舗情報・メニュー・写真をお送りください。Ngô Hiếu が確認のうえ、グルメマップに無料で掲載します。"],
-"Chủ cửa hàng, cơ sở dịch vụ ở Ecopark, Vinhomes Ocean Park 1 – 2 – 3 gửi thông tin, giờ mở cửa và ảnh. Ngô Hiếu duyệt rồi đăng lên trang Tiện ích khu đô thị, hoàn toàn miễn phí.": ["Shop and service owners in the urban areas: send your details, opening hours and photos. Ngô Hiếu reviews them and lists you on the Local services page, completely free.", "신도시 지역 가게·서비스 사장님: 정보, 영업시간, 사진을 보내 주세요. Ngô Hiếu가 확인 후 생활 편의 페이지에 무료로 올려 드립니다.", "各新城区的商家：请提交信息、营业时间和照片。Ngô Hiếu 审核后免费登上生活服务页面。", "各エリアのお店・サービス事業者の方：情報・営業時間・写真をお送りください。Ngô Hiếu が確認のうえ、生活サービスのページに無料で掲載します。"],
 "Tên quán *": ["Restaurant name *", "가게 이름 *", "店名 *", "店名 *"],
 "Tên cửa hàng / cơ sở *": ["Shop / business name *", "가게·업체 이름 *", "商店/商家名称 *", "店名・事業者名 *"],
 "Khu *": ["Area *", "지역 *", "区域 *", "エリア *"],
@@ -58,6 +56,37 @@ window.DK_TX = {
 "Chưa gửi được": ["Could not send", "보내지 못했습니다", "提交失败", "送信できませんでした"],
 "Anh/chị thử lại, hoặc gửi qua Zalo": ["Please try again, or send via Zalo", "다시 시도하거나 Zalo로 보내 주세요", "请重试，或通过 Zalo 发送", "もう一度お試しいただくか、Zalo でお送りください"]
 };
+/* Mô tả đầu trang: {khu} = tên khu đang chọn (chỉ hiện đúng khu đó) */
+window.DK_MOTA = {
+ "at": {
+  "vi": "Chủ quán gửi thông tin, menu và ảnh quán. Ngô Hiếu duyệt rồi đăng lên bản đồ ẩm thực, hoàn toàn miễn phí.",
+  "en": "Restaurant owners: send your details, menu and photos. Ngô Hiếu reviews them and adds your place to the food map, completely free.",
+  "ko": "가게 사장님: 가게 정보, 메뉴, 사진을 보내 주세요. Ngô Hiếu가 확인 후 맛집 지도에 무료로 올려 드립니다.",
+  "zh": "店主：请提交店铺信息、菜单和照片。Ngô Hiếu 审核后免费登上美食地图。",
+  "ja": "店舗オーナーの方：店舗情報・メニュー・写真をお送りください。Ngô Hiếu が確認のうえ、グルメマップに無料で掲載します。"
+ },
+ "at-khu": {
+  "vi": "Chủ quán ở {khu} gửi thông tin, menu và ảnh quán. Ngô Hiếu duyệt rồi đăng lên bản đồ ẩm thực, hoàn toàn miễn phí.",
+  "en": "Restaurant owners in {khu}: send your details, menu and photos. Ngô Hiếu reviews them and adds your place to the food map, completely free.",
+  "ko": "{khu} 가게 사장님: 가게 정보, 메뉴, 사진을 보내 주세요. Ngô Hiếu가 확인 후 맛집 지도에 무료로 올려 드립니다.",
+  "zh": "{khu} 的店主：请提交店铺信息、菜单和照片。Ngô Hiếu 审核后免费登上美食地图。",
+  "ja": "{khu} の店舗オーナーの方：店舗情報・メニュー・写真をお送りください。Ngô Hiếu が確認のうえ、グルメマップに無料で掲載します。"
+ },
+ "ti": {
+  "vi": "Chủ cửa hàng, cơ sở dịch vụ gửi thông tin, giờ mở cửa và ảnh. Ngô Hiếu duyệt rồi đăng lên trang Tiện ích khu đô thị, hoàn toàn miễn phí.",
+  "en": "Shop and service owners: send your details, opening hours and photos. Ngô Hiếu reviews them and lists you on the Local services page, completely free.",
+  "ko": "가게·서비스 사장님: 정보, 영업시간, 사진을 보내 주세요. Ngô Hiếu가 확인 후 생활 편의 페이지에 무료로 올려 드립니다.",
+  "zh": "商家：请提交信息、营业时间和照片。Ngô Hiếu 审核后免费登上生活服务页面。",
+  "ja": "お店・サービス事業者の方：情報・営業時間・写真をお送りください。Ngô Hiếu が確認のうえ、生活サービスのページに無料で掲載します。"
+ },
+ "ti-khu": {
+  "vi": "Chủ cửa hàng, cơ sở dịch vụ ở {khu} gửi thông tin, giờ mở cửa và ảnh. Ngô Hiếu duyệt rồi đăng lên trang Tiện ích khu đô thị, hoàn toàn miễn phí.",
+  "en": "Shop and service owners in {khu}: send your details, opening hours and photos. Ngô Hiếu reviews them and lists you on the Local services page, completely free.",
+  "ko": "{khu} 가게·서비스 사장님: 정보, 영업시간, 사진을 보내 주세요. Ngô Hiếu가 확인 후 생활 편의 페이지에 무료로 올려 드립니다.",
+  "zh": "{khu} 的商家：请提交信息、营业时间和照片。Ngô Hiếu 审核后免费登上生活服务页面。",
+  "ja": "{khu} のお店・サービス事業者の方：情報・営業時間・写真をお送りください。Ngô Hiếu が確認のうえ、生活サービスのページに無料で掲載します。"
+ }
+};
 (function () {
   if (!window.NN) return;
   const D = window.DK_TX, gocTxt = new Map(), gocPh = new Map();
@@ -67,7 +96,7 @@ window.DK_TX = {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const ds = []; while (w.nextNode()) ds.push(w.currentNode);
     ds.forEach(n => {
-      if (n.parentNode.closest('script,style,.nn-bar,#tb')) return;
+      if (n.parentNode.closest('script,style,.nn-bar,#tb,#moTa')) return;
       if (!gocTxt.has(n)) gocTxt.set(n, n.nodeValue);
       const g = gocTxt.get(n), t = g.trim();
       if (NN.lang === 'vi') { n.nodeValue = g; return; }
