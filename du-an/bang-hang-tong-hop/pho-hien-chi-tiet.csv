@@ -277,20 +277,16 @@ TV-01,Còn hàng,THP,,Liền kề,Thô,191.6,557.6,Tây Bắc,23041402664,211750
 TV-01,Còn hàng,VHS,,LK,Thô,191.6,557.6,Đông Bắc,21301386469,21175667477,23740247901,Giá gồm vat và kpbt: 23.041.402.664; Giá thanh toán tiến độ: 22.924.245.038,https://drive.google.com/file/d/1q3U1_fy1yrMRvUuyDmPkP9WWd9UebJqm/view?usp=drivesdk
 TV-01,Còn hàng,VIC,Độc quyền,LK,,191.6,557.6,,21301386469,,23041402664,Ttc: 1.633.509.263,
 TV-01,Còn hàng,VSR,,Liền kề,Thô,191.6,557.6,Đông Bắc,23041000000,21176000000,23740000000,,https://drive.google.com/drive/folders/1unjQD-HOuSON-VEsSox2dbCLKQffCape
-TV-03,Còn hàng,DML,Độc quyền,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
-TV-03,Còn hàng,DVQC,,,,,,,,,,,
-TV-03,Còn hàng,EC,,LK,Thô,80.0,270.0,,8684124163,7979343213,8948112757,Giá vat: 597.298.371; Giá chư vat: 8.046.592.828,
-TV-03,Còn hàng,MD,Độc quyền,Liền kề,Thô,80.0,270.0,TB,8684124163,7979000000,8948000000,Giá trước vat + kpbt: 8.046.592.828; Tttđ tạm tính: 8.639.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/folders/13FbpkkRWyrlb2-UhXYWBwOVpPDR17Faz?usp=drive_link
-TV-03,Còn hàng,MG,Độc quyền,LK,Thô,80.0,270.0,Tây Bắc,8684124163,7979000000,8948000000,Tttđ: 8.640.000.000,https://drive.google.com/file/d/1-GW5_2xc_X_FB6i9x_xQ9P1cGkjFz50v/view?usp=drive_link
-TV-03,Còn hàng,MH,,LK,Thô,80.0,270.0,,8046592828,7979000000,8948000000,Giá tttđ tạm tính: 8.640.000.000,https://docs.google.com/spreadsheets/d/1nW3XlpVlpE7Vc1O52XhFT5lnG07-TVsNuEkqrCZWifc/edit?usp=drivesdk
-TV-03,Còn hàng,MVQC,,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
-TV-03,Còn hàng,NSL,Độc quyền,,,,,,,,,,
-TV-03,Còn hàng,NSLQC,,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
-TV-03,Còn hàng,RM,Độc quyền,LK,Thô,80.0,270.0,,8684124163,7979343213,8948112757,Giá trước vat: 8.046.592.828,https://drive.google.com/drive/u/0/folders/1B4SME9RiQd_9EU7Nx9OUmckzgEaV2qs6
-TV-03,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,270.0,Tây Bắc,8684124163,7979343213,8639867902,Giá trước vat: 8.046.592.828; Giá 70% 18t: 8.948.112.757; Giá 70% 24t: 9.344.427.570; Giá 70% 36t: 10.357.232.090,https://drive.google.com/drive/folders/19t7Qn6V0I4X7mMwdo363sVBCk_QaEhel?usp=drive_link
-TV-03,Còn hàng,THP,,Liền kề,Thô,80.0,270.0,Tây Bắc,8684124163,7979000000,8948000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.393.700.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.684.400.000,
-TV-03,Còn hàng,VIC,Độc quyền,LK,,80.0,270.0,,8046592828,,8684124163,Ttc: 597.298.371,
-TV-03,Còn hàng,VSR,,Liền kề,Thô,80.0,270.0,Tây Bắc,8684000000,7979000000,8948000000,,https://drive.google.com/drive/folders/1NZvzGNTSSMaafMV2i1iisEVDG-6xW5ib
+TV-03,Check hàng,DML,Độc quyền,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
+TV-03,Check hàng,DVQC,,,,,,,,,,,
+TV-03,Check hàng,EC,,LK,Thô,80.0,270.0,,8684124163,7979343213,8948112757,Giá vat: 597.298.371; Giá chư vat: 8.046.592.828,
+TV-03,Check hàng,MH,,LK,Thô,80.0,270.0,,8046592828,7979000000,8948000000,Giá tttđ tạm tính: 8.640.000.000,https://docs.google.com/spreadsheets/d/1nW3XlpVlpE7Vc1O52XhFT5lnG07-TVsNuEkqrCZWifc/edit?usp=drivesdk
+TV-03,Check hàng,MVQC,,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
+TV-03,Check hàng,NSLQC,,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
+TV-03,Check hàng,RM,Độc quyền,LK,Thô,80.0,270.0,,8684124163,7979343213,8948112757,Giá trước vat: 8.046.592.828,https://drive.google.com/drive/u/0/folders/1B4SME9RiQd_9EU7Nx9OUmckzgEaV2qs6
+TV-03,Check hàng,SSM,Độc quyền,LK,Thô,80.0,270.0,Tây Bắc,8684124163,7979343213,8639867902,Giá trước vat: 8.046.592.828; Giá 70% 18t: 8.948.112.757; Giá 70% 24t: 9.344.427.570; Giá 70% 36t: 10.357.232.090,https://drive.google.com/drive/folders/19t7Qn6V0I4X7mMwdo363sVBCk_QaEhel?usp=drive_link
+TV-03,Check hàng,THP,,Liền kề,Thô,80.0,270.0,Tây Bắc,8684124163,7979000000,8948000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.393.700.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.684.400.000,
+TV-03,Check hàng,VIC,Độc quyền,LK,,80.0,270.0,,8046592828,,8684124163,Ttc: 597.298.371,
 TV-05,Còn hàng,DML,Độc quyền,LK,Thô,80.0,270.0,,8632028832,,,Giá trước vat: 7.999.447.732,
 TV-05,Còn hàng,DMLQC,,LK,Thô,80.0,270.0,,8632028832,,,Giá trước vat: 7.999.447.732,
 TV-05,Còn hàng,DV,Độc quyền,LK,,80.0,270.0,,8632000000,7931000000,8866000000,Tttđ: 8.588.000.000,

@@ -1,5 +1,5 @@
 {
- "updated": "09:41 15/12/2026",
+ "updated": "17:16 15/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -403,17 +403,13 @@
    "DML",
    "DVQC",
    "EC",
-   "MD",
-   "MG",
    "MH",
    "MVQC",
-   "NSL",
    "NSLQC",
    "RM",
    "SSM",
    "THP",
-   "VIC",
-   "VSR"
+   "VIC"
   ],
   "TV-05": [
    "DML",
@@ -1265,6 +1261,17 @@
   },
   "TC3-69": {
    "dq": [
+    "SSM",
+    "VIC"
+   ],
+   "boi_do": [
+    "MD"
+   ]
+  },
+  "TV-03": {
+   "dq": [
+    "DML",
+    "RM",
     "SSM",
     "VIC"
    ],
