@@ -15,6 +15,7 @@ T={
 '/du-an/vinhomes-riverside/':('Biệt thự Vinhomes Riverside & The Harmony – Quỹ căn chuyển nhượng','Vinhomes Riverside','The Harmony'),
 '/du-an/vinhomes-green-bay/':('Vinhomes Green Bay Mễ Trì – Sa bàn 3D, mặt bằng, mã từng căn','Vinhomes Green Bay','Green Bay Mễ Trì'),
 '/du-an/Vinhomes-West-Point/':('Vinhomes West Point Phạm Hùng, Đỗ Đức Dục – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes West Point','Vinhomes Đỗ Đức Dục'),
+'/du-an/vinhomes-gardenia/':('Vinhomes Gardenia Hàm Nghi – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Gardenia','Vinhomes Gardenia Mỹ Đình'),
 '/du-an/vinhomes-symphony/':('Vinhomes Symphony Long Biên – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Symphony','Vinhomes Symphony Riverside'),
 '/du-an/vinhomes-green-villas/':('Vinhomes Green Villas Tây Mỗ – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Green Villas','Green Villas Tây Mỗ'),
 '/du-an/vinhomes-skylake/':('Vinhomes Skylake Phạm Hùng – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Skylake','Vinhomes Skylake Phạm Hùng'),

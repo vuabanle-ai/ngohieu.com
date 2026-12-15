@@ -1,0 +1,13 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh dự án", "anh": "pc/toan-canh.jpg", "tai": "pc/toan-canh.jpg"},
+  {"ten": "Bể bơi The Arcadia", "anh": "pc/be-boi.jpg", "tai": "pc/be-boi.jpg"},
+  {"ten": "Quảng trường", "anh": "pc/quang-truong.jpg", "tai": "pc/quang-truong.jpg"},
+  {"ten": "Vườn Bốn Mùa", "anh": "pc/vuon-bon-mua.jpg", "tai": "pc/vuon-bon-mua.jpg"},
+  {"ten": "Biệt thự", "anh": "pc/biet-thu.jpg", "tai": "pc/biet-thu.jpg"},
+  {"ten": "Liền kề", "anh": "pc/lien-ke.jpg", "tai": "pc/lien-ke.jpg"},
+  {"ten": "Shophouse", "anh": "pc/shophouse.jpg", "tai": "pc/shophouse.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán hết, giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}
