@@ -1,0 +1,36 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh dự án bên sông Cấm",
+   "anh": "pc/toan-canh.webp",
+   "tai": "pc/toan-canh.webp"
+  },
+  {
+   "ten": "Nhạc nước trước quảng trường",
+   "anh": "pc/nhac-nuoc.webp",
+   "tai": "pc/nhac-nuoc.webp"
+  },
+  {
+   "ten": "Nhạc nước buổi tối",
+   "anh": "pc/nhac-nuoc-toi.webp",
+   "tai": "pc/nhac-nuoc-toi.webp"
+  },
+  {
+   "ten": "Công viên ven hồ",
+   "anh": "pc/cong-vien.webp",
+   "tai": "pc/cong-vien.webp"
+  },
+  {
+   "ten": "Dãy nhà The Paris",
+   "anh": "pc/nha-paris.webp",
+   "tai": "pc/nha-paris.webp"
+  },
+  {
+   "ten": "Biệt thự",
+   "anh": "pc/biet-thu.webp",
+   "tai": "pc/biet-thu.webp"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Dự án đã bàn giao, hiện là giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}

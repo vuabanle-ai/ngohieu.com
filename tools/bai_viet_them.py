@@ -416,4 +416,37 @@ dict(
  faq=[('Vinhomes Thăng Long ở đâu?','Trong khu đô thị Nam An Khánh, xã An Khánh, Hà Nội, gần đại lộ Thăng Long và đường Lê Trọng Tấn.'),
       ('Vinhomes Thăng Long có bao nhiêu căn?','Chủ đầu tư công bố 798 căn thấp tầng gồm biệt thự đơn lập, song lập, liền kề và shophouse.'),
       ('Biệt thự Vinhomes Thăng Long rộng bao nhiêu?','Song lập có diện tích đất điển hình 123, 154 và 250 m². Đơn lập điển hình 436 m².')]),
+dict(
+ dir='Vinhomes-Imperia-Hai-Phong', name='Vinhomes Imperia Hải Phòng', short='Vinhomes Imperia',
+ title='Vinhomes Imperia Hải Phòng: vị trí, phân khu, diện tích',
+ desc='Tổng quan Vinhomes Imperia Hải Phòng: 78,5 ha bên sông Cấm, 1.511 căn biệt thự, liền kề, Boutique House, 5 phân khu, diện tích, tiện ích, chuyển nhượng.',
+ img='/du-an/Vinhomes-Imperia-Hai-Phong/anh-imperia.jpg', area='Hồng Bàng, Hải Phòng',
+ kv=[('Tên dự án','Vinhomes Imperia Hải Phòng'),('Chủ đầu tư','Vingroup'),('Vị trí','Số 1 Bạch Đằng, phường Hồng Bàng, Hải Phòng'),('Quy mô','78,5 ha, 1.511 căn thấp tầng'),('Mật độ xây dựng','34,6%'),('Phân khu','The Paris, The Venice, The Manhattan, The New Monaco, Boutique House'),('Bàn giao','Từ quý I/2018'),('Pháp lý','Sổ đỏ lâu dài'),('Tình trạng','Giao dịch chuyển nhượng')],
+ body='''
+<h2>Vinhomes Imperia Hải Phòng ở đâu?</h2>
+<p>Dự án ở số 1 Bạch Đằng, phường Hồng Bàng, Hải Phòng. Phía bắc là sông Cấm, phía đông là nhánh sông Thượng Lý, phía nam là đường Bạch Đằng, phía tây là đường dẫn cầu Bính.</p>
+<h2>Các loại nhà và diện tích</h2>
+<ul>
+<li><b>Liền kề</b>: đất phổ biến 96 – 120 m², 3 – 4 tầng, có ở khu Paris và Venice.</li>
+<li><b>Boutique House</b>: đất phổ biến 105 – 135 m², 4,5 – 5,5 tầng, dùng để ở và kinh doanh.</li>
+<li><b>Biệt thự song lập, đơn lập</b>: đất 140 – 500 m², có ở cả bốn khu Paris, Venice, Manhattan và Monaco.</li>
+</ul>
+<p>Từng lô có thể khác. Số chính thức theo hợp đồng và sổ.</p>
+<h2>Các phân khu</h2>
+<ul>
+<li><b>The Paris</b>: 10,1 ha, 535 căn, dọc nhánh sông phía đông.</li>
+<li><b>The Venice</b>: 6,8 ha, 460 căn, giữa dự án, mở bán tháng 5/2017.</li>
+<li><b>The Manhattan</b>: 4,1 ha, 236 căn, hai bên quảng trường trung tâm.</li>
+<li><b>The New Monaco</b>: 3,6 ha, 114 căn, sát sông Cấm, mở bán tháng 4/2018.</li>
+<li><b>Boutique House</b>: các dãy BH01 đến BH06 quanh quảng trường và dọc đường Bạch Đằng.</li>
+</ul>
+<p>Gõ mã căn trên <a href="/du-an/Vinhomes-Imperia-Hai-Phong/">sa bàn Vinhomes Imperia Hải Phòng</a> để xem vị trí, hướng, diện tích và tải mặt bằng phân lô.</p>
+<h2>Tiện ích</h2>
+<p>Trong dự án có Vincom Plaza 20.000 m², khách sạn 45 tầng, quảng trường 3,18 ha, trường Vinschool, hồ nhạc nước, bể bơi và các sân thể thao.</p>
+<h2>Mua nhà Vinhomes Imperia chuyển nhượng</h2>
+'''+CHUYEN_NHUONG.replace('tùy tầng, hướng','tùy vị trí, hướng')+'''
+<p>Cùng ở Hải Phòng có <a href="/du-an/vinhomes-marina/">Vinhomes Marina Cầu Rào 2</a>.</p>''',
+ faq=[('Vinhomes Imperia Hải Phòng ở đâu?','Số 1 Bạch Đằng, phường Hồng Bàng, Hải Phòng, bên sông Cấm.'),
+      ('Vinhomes Imperia Hải Phòng có bao nhiêu căn?','Chủ đầu tư công bố 1.511 căn thấp tầng gồm liền kề, song lập, đơn lập và Boutique House.'),
+      ('Liền kề Vinhomes Imperia rộng bao nhiêu?','Diện tích đất phổ biến từ 96 đến 120 m², cao 3 đến 4 tầng.')]),
 ]
