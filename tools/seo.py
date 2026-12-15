@@ -19,6 +19,7 @@ T={
 '/du-an/vinhomes-symphony/':('Vinhomes Symphony Long Biên – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Symphony','Vinhomes Symphony Riverside'),
 '/du-an/Vinhomes-Dragon-Bay/':('Vinhomes Dragon Bay Hạ Long – Sa bàn vệ tinh, mặt bằng, mã từng căn shophouse','Vinhomes Dragon Bay','Vinhomes Bến Đoan Hạ Long'),
 '/du-an/vinhomes-green-villas/':('Vinhomes Green Villas Tây Mỗ – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Green Villas','Green Villas Tây Mỗ'),
+'/du-an/vinhomes-marina/':('Vinhomes Marina Hải Phòng (Cầu Rào 2) – Sa bàn vệ tinh, mặt bằng, mã từng căn','Vinhomes Marina','Vinhomes Cầu Rào 2'),
 '/du-an/vinhomes-skylake/':('Vinhomes Skylake Phạm Hùng – Căn hộ chuyển nhượng, sa bàn 3D, mã từng căn','Vinhomes Skylake','Vinhomes Skylake Phạm Hùng'),
 '/du-an/vinhomes-golden-river/':('Vinhomes Golden River Ba Son – Sa bàn 3D, mặt bằng, mã từng căn','Vinhomes Golden River','Vinhomes Ba Son'),
 '/du-an/Vinhomes-Wonder-City-Dan-Phuong/':('Vinhomes Wonder City Đan Phượng – Bảng giá, quỹ căn, mặt bằng','Vinhomes Đan Phượng','Vin Đan Phượng'),
@@ -42,6 +43,7 @@ T={
 }
 # Mô tả riêng cho trang chưa có mã từng căn / quỹ căn (ghi đè câu mô tả chung)
 MOTA={
+'/du-an/vinhomes-marina/':'Vinhomes Marina (Cầu Rào 2, Hải Phòng) – sa bàn 1.153 căn trên ảnh vệ tinh: mã, loại hình, hướng từng căn San Hô, Hải Âu, Ngọc Trai, Sao Biển; mặt bằng, tiện ích, giá rao tham khảo. Hotline 0914.669.669.',
 '/du-an/Vinhomes-Royal-Island-Vu-Yen/':'Vinhomes Royal Island (đảo Vũ Yên, Hải Phòng) – sa bàn 12 phân khu trên ảnh vệ tinh, từng dãy nhà theo loại hình, số căn, diện tích đất, giá tham khảo và tiến độ bàn giao. Hotline 0914.669.669.',
 }
 OLD={'/du-an/Ocean-City/','/du-an/Ocean-Park-2/','/du-an/Ocean-Park-3/','/du-an/Imperia-The-Parkland/'}

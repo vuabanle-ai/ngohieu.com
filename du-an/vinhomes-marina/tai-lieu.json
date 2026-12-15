@@ -1,0 +1,17 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh dự án bên sông Lạch Tray", "anh": "pc/toan-canh.webp", "tai": "pc/toan-canh.webp"},
+  {"ten": "Đường Hải Âu giữa hai hồ", "anh": "pc/dai-lo-anh-sang.webp", "tai": "pc/dai-lo-anh-sang.webp"},
+  {"ten": "Nhà hàng thủy tạ", "anh": "pc/nha-hang-thuy-ta.webp", "tai": "pc/nha-hang-thuy-ta.webp"},
+  {"ten": "Biệt thự nhìn ra sông cảnh quan", "anh": "pc/view-song.webp", "tai": "pc/view-song.webp"},
+  {"ten": "Đơn lập Ngọc Trai", "anh": "pc/don-lap-ngoc-trai.webp", "tai": "pc/don-lap-ngoc-trai.webp"},
+  {"ten": "Đơn lập Sao Biển", "anh": "pc/don-lap-sao-bien.webp", "tai": "pc/don-lap-sao-bien.webp"},
+  {"ten": "Nhà liền kề", "anh": "pc/lien-ke.webp", "tai": "pc/lien-ke.webp"},
+  {"ten": "Shophouse", "anh": "pc/shophouse.webp", "tai": "pc/shophouse.webp"},
+  {"ten": "Khu shop The Premium Collection", "anh": "pc/premium-collection.webp", "tai": "pc/premium-collection.webp"},
+  {"ten": "Phố mua sắm buổi tối", "anh": "pc/khu-mua-sam.webp", "tai": "pc/khu-mua-sam.webp"},
+  {"ten": "Công viên và khu thể thao", "anh": "pc/san-the-thao.webp", "tai": "pc/san-the-thao.webp"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán hết, hiện là giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}

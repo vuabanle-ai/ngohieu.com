@@ -97,7 +97,7 @@ main.wrap{padding-top:18px;padding-bottom:60px;max-width:720px}
 
 <script type="module">
 import { FIREBASE, ANH_UPLOAD } from '/firebase-config.js?v=3';
-import { PROJECTS } from '/assets/projects.js?v=20261216pb3';
+import { PROJECTS } from '/assets/projects.js?v=20261216ma';
 const $=id=>document.getElementById(id);
 $('dsDA').innerHTML=PROJECTS.map(p=>`<option value="${p.name.replace(/"/g,'&quot;')}">`).join('');
 const gd=()=>document.querySelector('input[name=gd]:checked').value;
