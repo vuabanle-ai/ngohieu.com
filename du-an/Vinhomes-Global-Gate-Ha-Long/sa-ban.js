@@ -21,10 +21,11 @@ const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
-const [data, quy, NET] = await Promise.all([
+const [data, quy, NET, PDL] = await Promise.all([
   fetch(`lots-${KHU}.json?v=5`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  fetch('net/net.json?v=2').then(r => r.json()).catch(() => null)
+  fetch('net/net.json?v=2').then(r => r.json()).catch(() => null),
+  fetch('ptg-can.json?v=1').then(r => r.json()).then(j => j.can).catch(() => ({}))   // phiếu tính giá từng căn
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
@@ -204,12 +205,13 @@ function atlas(list, CW, CH, linesOf) {
     const pos = [], uv = [], idx = [];
     part.forEach((L, k) => {
       const x0 = (k % COLS) * CW, y0 = ((k / COLS) | 0) * CH, lines = linesOf(L);
-      lines.forEach(([t, color, frac, size], j) => {
+      lines.forEach(([t, color, frac, size, tag], j) => {
         let px = Math.round(CH * size); g.font = F(px);
         while (g.measureText(t).width > CW - 10 && px > 10) { px--; g.font = F(px) }
         const y = y0 + CH * frac;
         if (color === '#chk') { const w = g.measureText(t).width + 14; g.fillStyle = '#f5c518'; g.strokeStyle = '#b58900'; g.lineWidth = 3; g.beginPath(); g.roundRect(x0 + (CW - w) / 2, y - px * .62, w, px * 1.24, px * .3); g.fill(); g.stroke(); color = '#1c1d21' }
-        else if (color === '#gia') { const w = g.measureText(t).width + 26; g.fillStyle = '#fff'; g.strokeStyle = '#d7261e'; g.lineWidth = 4; g.beginPath(); g.roundRect(x0 + (CW - w) / 2, y - px * .6, w, px * 1.2, px * .6); g.fill(); g.stroke(); color = '#c8102e' }
+        else if (color === '#gia') { const w = g.measureText(t).width + 26; g.fillStyle = '#fff'; g.strokeStyle = '#d7261e'; g.lineWidth = 4; g.beginPath(); g.roundRect(x0 + (CW - w) / 2, y - px * .6, w, px * 1.2, px * .6); g.fill(); g.stroke(); color = '#c8102e';
+          if (tag) { const r = px * .52, bx = x0 + (CW + w) / 2 + r + 5; g.fillStyle = '#1257c7'; g.beginPath(); g.arc(bx, y, r, 0, 7); g.fill(); g.fillStyle = '#fff'; const f0 = g.font; g.font = F(Math.round(px * .72)); g.fillText('P', bx, y + 1); g.font = f0 } }
         else if (color === '#fff') { const w = g.measureText(t).width + 14; g.fillStyle = '#c8102e'; g.beginPath(); g.roundRect(x0 + (CW - w) / 2, y - px * .62, w, px * 1.24, px * .3); g.fill() }
         else { g.lineWidth = Math.max(3, px * .2); g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeText(t, x0 + CW / 2, y) }
         g.fillStyle = color; g.fillText(t, x0 + CW / 2, y);
@@ -234,7 +236,7 @@ function drawRoofs() {
   if (roofsDone) return; roofsDone = true;
   atlas(lots.filter(L => L.av || L.ck || L.sd), 256, 104, L => {
     const gia = giaOf(L), c = L.sd && !L.av && !L.ck ? '#2b2d31' : '#10207a';
-    return gia ? [[L.code, c, .27, .4], [(gia / 1e9).toFixed(2).replace('.', ','), L.av ? '#gia' : '#chk', .73, .37]] : [[L.code, c, .5, .42]];
+    return gia ? [[L.code, c, .27, .4], [(gia / 1e9).toFixed(2).replace('.', ','), L.av ? '#gia' : '#chk', .73, .37, PDL[L.code]]] : [[L.code, c, .5, .42]];
   });
   roofMeshes.forEach(m => m.visible = false);
 }
@@ -367,7 +369,7 @@ function select(L, fly) {
   $('card').classList.toggle('chk', !!ck);
   $('card').classList.toggle('open', !!AVL[L.code]); $('card').classList.toggle('sold', !!sd);
   $('cTitle').textContent = L.code;
-  $('cText').textContent = AVL[L.code] ? 'Còn trên bảng hàng của ' + q.src.map(s => SRC[s] || s).join(', ') + '.' : sd ? 'Đã bán: ' + (sd.why || '') + '.' : ck ? 'Cần check lại với admin: ' + (ck.why || '') + '.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
+  $('cText').textContent = AVL[L.code] ? 'Còn trên bảng hàng của ' + q.src.map(s => SRC[s] || s).join(', ') + '.' : sd ? 'Đã bán: ' + (sd.why || '') + '.' : ck ? 'Cần check lại với admin: ' + (ck.why || '') + '.' : PDL[L.code] ? 'Đại lý đang có phiếu tính giá căn này (đọc 15/12/2026). Hỏi lại admin trước khi chốt.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
   const rows = [['Phân khu', ZNAME[L.zone]], ['Dãy', L.pre], ['Loại hình', q?.loai ? q.loai + ' · ' + TYPE[L.t].name : TYPE[L.t].name]];
   rows.push(['DT đất', fmtArea(L.dt)]);   // theo bản vẽ mã căn của chủ đầu tư
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
@@ -393,6 +395,20 @@ function select(L, fly) {
 }
 $('cardX').onclick = () => select(null);
 
+// ---------- phiếu tính giá từng căn (ảnh): xem phóng to, tải về ----------
+const pdlU = (c, i) => `ptg-can/${c.replace(/Đ/g, 'D')}/${i + 1}.webp?v=1`;
+let pdC = '', pdI = 0, pdZ = 1;
+function pdlFit() { const b = $('pdlW'), i = $('pdlI'), cx = (b.scrollLeft + b.clientWidth / 2) / (b.scrollWidth || 1), cy = (b.scrollTop + b.clientHeight / 2) / (b.scrollHeight || 1);
+  const [, w, h] = PDL[pdC][pdI], f = Math.max(Math.min(b.clientWidth / w, b.clientHeight / h), w > h * 1.1 ? 0 : Math.min(1, b.clientWidth / w)); i.style.width = Math.round(w * f * pdZ) + 'px'; b.scrollLeft = cx * b.scrollWidth - b.clientWidth / 2; if (pdZ > 1) b.scrollTop = cy * b.scrollHeight - b.clientHeight / 2 }
+function pdlShow(c, i) { const P = PDL[c]; pdC = c; pdI = (i + P.length) % P.length; pdZ = 1; $('pdlV').hidden = false; $('pdlI').src = pdlU(c, pdI); $('pdlT').textContent = `${c} · ${P[pdI][0]}${P.length > 1 ? ` (${pdI + 1}/${P.length})` : ''}`;
+  $('pdlP').hidden = $('pdlNx').hidden = P.length < 2; $('pdlW').scrollTop = $('pdlW').scrollLeft = 0; pdlFit(); window.__track && window.__track('xem_ptg', { code: c }) }
+const pdlZ = k => { pdZ = Math.max(1, Math.min(6, pdZ * k)); pdlFit() };
+$('pdlG').onclick = e => { const b = e.target.closest('button'); if (b) pdlShow(curL.code, +b.dataset.i) };
+$('pdlX').onclick = () => $('pdlV').hidden = true; $('pdlP').onclick = () => pdlShow(pdC, pdI - 1); $('pdlNx').onclick = () => pdlShow(pdC, pdI + 1);
+$('pdlZi').onclick = () => pdlZ(1.5); $('pdlZo').onclick = () => pdlZ(1 / 1.5); $('pdlI').ondblclick = () => { pdZ = pdZ > 1 ? 1 : 2.5; pdlFit() };
+$('pdlD').onclick = async () => { const i = $('pdlI'); await i.decode().catch(() => {}); const cn = document.createElement('canvas'); cn.width = i.naturalWidth; cn.height = i.naturalHeight; cn.getContext('2d').drawImage(i, 0, 0); save(cn, `PTG-${pdC}-${pdI + 1}.png`); window.__track && window.__track('tai_ptg', { code: pdC }) };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('pdlV').hidden = true });
+
 // ---------- phiếu tính giá + ảnh chỉ căn ----------
 let curL = null, curQ = null, ptgKey = 'tttd';
 function extras(L, q) {
@@ -405,6 +421,8 @@ function extras(L, q) {
     $('ptgTabs').innerHTML = ks.map(k => `<button data-k="${k}" class="${k === ptgKey ? 'on' : ''}">${PTG.NAME[k]}</button>`).join('');
     $('ptgBody').innerHTML = PTG.html(L.code, q, ptgKey);
   }
+  const P = SOLD[L.code] ? null : PDL[L.code]; $('pdl').hidden = !P;
+  if (P) { $('pdlN').textContent = P.length > 1 ? P.length + ' phiếu' : ''; $('pdlG').innerHTML = P.map(([t], i) => `<button type="button" data-i="${i}"><img loading="lazy" alt="" src="${pdlU(L.code, i)}">${t}</button>`).join('') }
   $('ccImg').src = chiCan(L).toDataURL('image/jpeg', .9);
   ccTiles(L).then(() => { if (curL === L) $('ccImg').src = chiCan(L).toDataURL('image/jpeg', .9) });
   const links = (q?.anh || []).map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Ảnh căn ${q.anh.length > 1 ? i + 1 : ''} ›</a>`).join(' ');
@@ -494,7 +512,7 @@ $('srch').onsubmit = e => {
 const avl = Object.entries(AVL).sort((a, b) => (tttd(a[1]) || 9e15) - (tttd(b[1]) || 9e15));
 const onMap = avl.filter(([c]) => byCode.has(c)), off = [...Object.keys(AVL), ...Object.keys(CHK), ...Object.keys(SOLD)].filter(c => !byCode.has(c)).map(c => [c]);
 $('quyN').textContent = onMap.length; $('quyD').textContent = quy.updated || '';
-$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('');
+$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}${PDL[c] ? '<i class="ptgtag">PTG</i>' : ''}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('');
 const ckl = Object.entries(CHK).filter(([c]) => byCode.has(c));
 $('ckN').textContent = ckl.length;
 $('chk').innerHTML = ckl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="o">${q.gia ? ty(q.gia) : 'check'}</em></button></li>`).join('');
@@ -510,6 +528,7 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 function legend() {
   const items = [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check admin', lots.filter(l => l.ck && !l.av).length],
     [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd && !l.av && !l.ck).length]];
+  items.push(['#1257c7', 'P: có PTG', lots.filter(l => l.av && PDL[l.code]).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c};opacity:.85"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
 // ---------- tools ----------

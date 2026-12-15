@@ -144,6 +144,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 #ptg{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ptgh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ptgh b{font-size:15px}.ptgh span{font-weight:800;color:var(--mr);white-space:nowrap}
 .ptgtabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.ptgtabs button{border:1px solid var(--line);background:none;border-radius:999px;font-size:12.5px;font-weight:600;min-height:32px;padding:0 10px}.ptgtabs button.on{background:var(--mr);border-color:var(--mr);color:#fff}
 #ptgImg{display:block;width:100%;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;aspect-ratio:auto}
+.pdlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.pdlg button{border:1px solid #dfe2e6;border-radius:12px;background:#fff;padding:6px;font:700 13px/1.3 inherit;font-family:inherit;color:#1c1d21;text-align:center;cursor:pointer;min-height:44px}.pdlg img{width:100%;height:104px;object-fit:cover;object-position:top;border-radius:8px;display:block;margin-bottom:6px}
+#pdlV [hidden]{display:none!important}#pdlV{position:fixed;inset:0;z-index:45;background:rgba(18,18,22,.94);display:flex;flex-direction:column;gap:10px;padding:12px 12px max(12px,env(safe-area-inset-bottom))}#pdlV[hidden]{display:none}#pdlV .pt1{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:16px}#pdlV .pt1 button{border:0;width:44px;height:44px;border-radius:50%;background:#5d636b;color:#fff;font-size:24px}#pdlV .pw{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:10px;touch-action:pan-x pan-y pinch-zoom}#pdlV img{display:block;max-width:none;margin:0 auto}
+.ptgtag{display:inline-block;background:#1257c7;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:6px}
 .ptgbtn{width:100%;margin-top:8px;border:0;border-radius:12px;min-height:44px;background:var(--mr);color:#fff;font-weight:700}
 #bCsbh.two{font-size:12px;line-height:1.15;padding-top:4px;padding-bottom:4px}
 #csbhView{position:fixed;inset:0;z-index:30;background:rgba(18,18,22,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}#csbhView[hidden]{display:none}#csbhView img{max-width:min(720px,100%);max-height:calc(100dvh - 100px);border-radius:10px;background:#fff;overflow:auto}.csbhb{display:flex;gap:8px}.csbhb button{border:0;border-radius:12px;min-height:46px;padding:0 22px;background:var(--mr);color:#fff;font-weight:700}.csbhb button.g{background:#5d636b}
@@ -270,6 +273,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <section id="ptg" hidden><div class="ptgh"><b>Phiếu tính giá tạm tính</b></div>
    <div class="ptgtabs" id="ptgTabs"></div><div id="ptgBody"></div>
    <button id="ptgDl" class="ptgbtn" type="button">⬇ Tải phiếu tính giá</button></section>
+  <section id="pdl" hidden><div class="ptgh"><b>Phiếu tính giá</b><span id="pdlN"></span></div>
+   <div class="pdlg" id="pdlG"></div><p class="ptn">Phiếu tạm tính theo CSBH 18–19/11/2026, cập nhật 15/12/2026. Số chính thức theo phiếu của chủ đầu tư.</p></section>
   <section id="cc"><div class="ptgh"><b>Ảnh chỉ căn</b><span id="ccLinks"></span></div>
    <img id="ccImg" alt="Ảnh chỉ căn" title="Bấm để tải về">
    <button id="ccDl" class="ptgbtn" type="button">⬇ Tải ảnh chỉ căn</button></section>
@@ -278,6 +283,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 
 <div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
 
+<div id="pdlV" hidden role="dialog" aria-label="Phiếu tính giá"><div class="pt1"><b id="pdlT"></b><button type="button" id="pdlX" aria-label="Đóng">×</button></div><div class="pw" id="pdlW"><img id="pdlI" alt="Phiếu tính giá"></div><div class="csbhb"><button type="button" id="pdlP" class="g">‹</button><button type="button" id="pdlZo" class="g" aria-label="Thu nhỏ">−</button><button type="button" id="pdlZi" class="g" aria-label="Phóng to">+</button><button type="button" id="pdlNx" class="g">›</button><button type="button" id="pdlD">⬇ Tải về</button></div></div>
 <div id="csbhView" hidden role="dialog" aria-label="Chính sách bán hàng"><div class="t" id="csbhT"></div><img id="csbhImg" alt="Chính sách bán hàng Vinhomes Global Gate Hạ Long"><div class="csbhb"><button type="button" id="csbhP" class="g">‹ Trước</button><a id="csbhDl" download>⬇ Tải về</a><button type="button" id="csbhN" class="g">Sau ›</button><button type="button" id="csbhX" class="g">Đóng</button></div></div>
 <script>
 (function(){
@@ -290,7 +296,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  document.addEventListener('keydown',function(e){if(!$('csbhView').hidden){if(e.key==='Escape')$('csbhView').hidden=true;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)}});
 })();
 </script>
-<script type="module" src="sa-ban.js?v=15"></script>
+<script type="module" src="sa-ban.js?v=16"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Hạ Long Xanh"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
