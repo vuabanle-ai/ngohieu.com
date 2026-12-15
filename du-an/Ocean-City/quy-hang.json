@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:25 15/12/2026",
+"updated": "10:46 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -16836,28 +16836,36 @@
 "why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
 "loai": "Song lập phố đi bộ",
 "dtxd": "351.1",
-"gia": 30429094466
+"gia": 30429094466,
+"dt": "153.0",
+"tcbg": "Thô"
 },
 "KĐ7-81": {
 "since": "10/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
 "loai": "Song lập phố đi bộ áp góc",
 "dtxd": "351.1",
-"gia": 33583187380
+"gia": 33583187380,
+"dt": "153.0",
+"tcbg": "Thô"
 },
 "KĐ7-83": {
 "since": "10/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
 "loai": "Song lập phố đi bộ",
 "dtxd": "351.1",
-"gia": 32125018957
+"gia": 32125018957,
+"dt": "153.0",
+"tcbg": "Thô"
 },
 "KĐ7-93": {
 "since": "10/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
 "loai": "Song lập xẻ khe phố đi bộ",
 "dtxd": "351.1",
-"gia": 33207834715
+"gia": 33207834715,
+"dt": "153.0",
+"tcbg": "Thô có thang"
 },
 "KĐ7-95": {
 "loai": "Biệt thự song lập - Shop",
@@ -16871,14 +16879,18 @@
 "why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
 "loai": "Song lập phố đi bộ",
 "dtxd": "351.1",
-"gia": 30429094466
+"gia": 30429094466,
+"dt": "153.0",
+"tcbg": "Thô"
 },
 "KĐ7-99": {
 "since": "10/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes",
 "loai": "Song lập phố đi bộ",
 "dtxd": "351.1",
-"gia": 30429094466
+"gia": 30429094466,
+"dt": "153.0",
+"tcbg": "Thô"
 },
 "KĐ8-100": {
 "loai": "Shophouse",
