@@ -42,7 +42,7 @@ for (const c of CAN) {
 const TI = L.layerGroup(D.tienIch.map(t => L.tooltip({ permanent: true, direction: 'center', className: 'ti', interactive: false }).setLatLng(t.p).setContent(esc(t.t)))).addTo(map);
 const khungLo = L.latLngBounds(CAN.flatMap(c => c.p)), toan = () => map.fitBounds(khungLo, { padding: [14, 14] });
 // chữ trên lô to theo mức phóng; phóng nhỏ thì ẩn, phóng lớn thì thêm diện tích
-const chu = () => { const z = map.getZoom(), px = 11 * 2 ** (z - 19), e = $('#map'); e.style.setProperty('--cl', Math.min(px, 22) + 'px'); e.classList.toggle('z0', px < 7.6 || xemMB); e.classList.toggle('z2', px >= 10.5); e.classList.toggle('kt', z < 17.5) };
+const chu = () => { const z = map.getZoom(), px = 11 * 2 ** (z - 19), e = $('#map'); e.style.setProperty('--cl', Math.min(px, 22) + 'px'); e.classList.toggle('z0', px < 7.6 || xemMB); e.classList.toggle('z2', px >= 10.5); e.classList.toggle('kt', z < 17.5); CAN.forEach(c => c.o.getTooltip().update()) };
 map.on('zoomend', chu); toan(); chu();
 new ResizeObserver(() => { map.invalidateSize() }).observe($('#khung'));
 const ve = () => CAN.forEach(c => c.o.setStyle(kieu(c)));
