@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:11 15/12/2026",
+"updated": "15:16 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -802,7 +802,19 @@
 "tttd": 13161641751,
 "tts": 12176210927,
 "vay": 13624382531
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 13310167267,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13310167267,
+"tcbg": "Thô có thang"
 }
+]
 },
 "SX2-20": {
 "src": [
@@ -1593,6 +1605,11 @@
 "src": "Mayhomes",
 "gia": 13428970330,
 "tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13428970330,
+"tcbg": "Thô có thang"
 }
 ]
 },
@@ -1680,7 +1697,19 @@
 "tttd": 13091999375,
 "tts": 12111763470,
 "vay": 13552315860
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 13240176823,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13240176823,
+"tcbg": "Thô có thang"
 }
+]
 },
 "SX3-17": {
 "src": [
@@ -2846,6 +2875,11 @@
 "src": "Mayhomes",
 "gia": 13890105658,
 "tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13890105658,
+"tcbg": "Thô có thang"
 }
 ]
 },
@@ -2915,6 +2949,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13467090278,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13467090278,
 "tcbg": "Thô có thang"
 }
@@ -3443,7 +3482,19 @@
 "tttd": 13181660428,
 "tts": 12194734351,
 "vay": 13645098993
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 13330286128,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13330286128,
+"tcbg": "Thô có thang"
 }
+]
 },
 "SX5-20": {
 "src": [
@@ -3524,6 +3575,11 @@
 },
 {
 "src": "Mayhomes",
+"gia": 13330286128,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13330286128,
 "tcbg": "Thô có thang"
 }
