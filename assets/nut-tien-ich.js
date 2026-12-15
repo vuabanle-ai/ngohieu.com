@@ -27,7 +27,7 @@
       '@media(max-width:1500px){.top nav~#nutKhu em{display:none}}' +
       '#nutKhu em{font-style:normal}#nutKhu b{font-weight:inherit}' +
       '@media(max-width:1000px){#nutKhu em{display:none}#nutKhu a{padding:0 11px}}' +
-      '@media(max-width:700px){header.top{flex-wrap:wrap}header.top #nutKhu{order:9;flex:1 0 100%;margin:0}header.top #nutKhu a{flex:1;height:40px}header.top #nutKhu em{display:inline}header.top #f{margin-left:auto;flex:1 1 0}' +
+      '@media(max-width:700px){header.top{flex-wrap:wrap}header.top #nutKhu{order:9;flex:1 0 100%;margin:0}header.top #nutKhu a{flex:1;height:40px;padding:0 6px;gap:5px;font-size:14px}header.top #nutKhu em{display:inline}header.top #f{margin-left:auto;flex:1 1 0}' +
       'header#top .logo{display:none}header#top #nutKhu{gap:6px;margin:0}header#top #nutKhu a{flex-direction:column;gap:1px;padding:0 7px;font-size:11.5px}header#top #nutKhu span{font-size:15px;line-height:1}header#top #q{flex:1 1 0;width:auto;min-width:0}}';
     document.head.appendChild(st);
     var d = document.createElement('nav');
