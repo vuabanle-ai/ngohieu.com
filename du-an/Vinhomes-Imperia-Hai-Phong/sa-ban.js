@@ -3,7 +3,7 @@
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"VEN04-05":{"tt":"con|check|ban","gia":13400,"dt":144}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=2'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
 const LOAI = { lk: ['Liền kề', '#ffd24d', '96 – 120 m²', '3 – 4 tầng'], bh: ['Boutique House', '#4fe3ea', '105 – 135 m²', '4,5 – 5,5 tầng'], sl: ['Biệt thự song lập', '#ff9fd0', '140 – 500 m²', '3 – 4 tầng'], dl: ['Biệt thự đơn lập', '#ff8a3d', '140 – 500 m²', '3 – 4 tầng'] };
@@ -23,6 +23,7 @@ map.attributionControl.setPrefix(false);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
 const MB = L.imageOverlay('mat-bang-ve-tinh.webp?v=1', D.khung, { pane: 'mb' });
+const MAUBV = { lk: '#f2c14b', bh: '#5fe0e4', sl: '#ffb092', dl: '#ff8350' }, MAUMNC = { sl: '#ffc766', dl: '#fff08a' }; // màu bản vẽ, khu Monaco tô riêng
 let chon = null, xemMB = false; const loc = { k: null, u: null, h: null };
 const hop = c => (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h);
 const coLoc = () => loc.k != null || loc.u != null || loc.h != null;
@@ -46,9 +47,15 @@ const Chu = L.Layer.extend({
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     if (!xemMB && z >= 16.5) for (const d of D.duong) { const a = m.latLngToLayerPoint(d.p), f = Math.min(16, 6 * k); if (f < 8) break; g.save(); g.translate(a.x - o.x, a.y - o.y); g.rotate(d.a * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.8)'; g.strokeText(d.t, 0, 0); g.fillStyle = '#ffe27a'; g.fillText(d.t, 0, 0); g.restore() }
     for (const c of CAN) {
-      const q = QH[c.m], cg = q && q.gia && q.tt !== 'ban'; if (xemMB && !cg && c !== chon) continue; if (!hop(c) && c !== chon) continue;
+      const q = QH[c.m], cg = q && q.gia && q.tt !== 'ban'; const net = xemMB && !cg; if (net && z < 17.75) continue; if (!hop(c) && c !== chon) continue;
       const a = m.latLngToLayerPoint(c.c), x = a.x - o.x, y = a.y - o.y; if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
       if (cg) { const t = gia(q.gia); g.font = '700 12px "Be Vietnam Pro",sans-serif'; const w = g.measureText(t).width + 10; if (z < 17.5) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); continue } g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - 9, w, 18); g.strokeRect(x - w / 2, y - 9, w, 18); g.fillStyle = '#1d2023'; g.fillText(t, x, y + .5); continue }
+      // nền "Mặt bằng": ảnh mờ khi phóng sâu nên vẽ lại ô và mã căn bằng canvas
+      if (net) {
+        const [goc, dai, rong] = c.t, f = Math.min(rong * k * .6, dai * k * .9 / (c.m.length * .63), 24);
+        g.beginPath(); c.p.forEach((p, i) => { const b = m.latLngToLayerPoint(p); g[i ? 'lineTo' : 'moveTo'](b.x - o.x, b.y - o.y) }); g.closePath(); g.fillStyle = (c.u === 'MNC' ? MAUMNC : MAUBV)[c.k]; g.fill(); g.strokeStyle = c === chon ? '#e31b23' : '#47474d'; g.lineWidth = c === chon ? 4 : 1; g.stroke();
+        g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.fillStyle = '#14181c'; g.fillText(c.m, 0, 0); g.restore(); continue;
+      }
       const [goc, dai, rong] = c.t, f = Math.min(rong * k * .62, dai * k * .92 / (c.m.length * .62), 20); if (f < 6.2) continue;
       g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = Math.max(2, f * .28); g.strokeStyle = 'rgba(0,0,0,.78)'; g.strokeText(c.m, 0, 0); g.fillStyle = '#fff'; g.fillText(c.m, 0, 0); g.restore();
     }
