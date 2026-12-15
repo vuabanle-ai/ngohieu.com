@@ -34,7 +34,7 @@ dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:8px 0}dt{col
   <div class="loi" id="loiDn"></div></form>
  </div>
  <div id="boxDs" hidden>
-  <div class="tabs"><button class="on" data-loc="cho">Chờ duyệt</button><button data-loc="duyet">Đã duyệt</button><button data-loc="bo">Đã bỏ</button><button class="phu" id="btnThoat" style="margin-left:auto">Đăng xuất</button></div>
+  <div class="tabs"><button class="on" data-loc="cho">Chờ duyệt</button><button data-loc="duyet">Đã duyệt</button><button data-loc="bo">Đã bỏ</button><button data-loc="chu">👤 Chủ quán</button><button class="phu" id="btnThoat" style="margin-left:auto">Đăng xuất</button></div>
   <div id="ds"></div>
  </div>
 </main>
@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toE164=raw=>{let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('84'))d=d.slice(2);if(d.startsWith('0'))d=d.slice(1);return /^\d{9}$/.test(d)?'+84'+d:null};
 const mailOf=e=>e.slice(1)+'@u.ngohieu.com';
-const KHU={'ecopark':'Ecopark','vinhomes-ocean-park-1':'Ocean Park 1','vinhomes-ocean-park-2':'Ocean Park 2','vinhomes-ocean-park-3':'Ocean Park 3'};
+const KHU=Object.fromEntries(Object.entries(window.AT_KHU||{}).map(([k,v])=>[k,v.ten]));
 const nm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const LOI={'auth/invalid-credential':'Sai số điện thoại hoặc mật khẩu.','auth/email-already-in-use':'Số này đã có tài khoản, bấm Đăng nhập.','auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','permission-denied':'Tài khoản này chưa có quyền quản trị (cần cấp quyền trong quy tắc Firebase).'};
 let LOC='cho',DS=[];
@@ -68,12 +68,22 @@ async function tai(){$('ds').innerHTML='<div class="card mut">Đang tải…</di
  catch(er){$('ds').innerHTML='<div class="card loi">Không đọc được danh sách: '+esc(LOI[er.code]||er.code||er.message)+'</div>'}}
 function goiY(p){const ds=(window.AT_QUAN||{})[p.khu]||[];const a=nm(p.ten).split(/[^a-z0-9]+/).filter(w=>w.length>1&&!['nha','hang','quan','nhat','ecopark','vinhomes','ocean','park'].includes(w));
  let best=null,bs=0;for(const x of ds){const b=nm(x.n);const sc=a.filter(w=>b.includes(w)).length;if(sc>bs){bs=sc;best=x}}return bs?best:null}
-function ve(){const L=DS.filter(p=>(p.tt||'cho')===LOC);
+const goi=s=>`<a href="tel:${esc(s)}">${esc(s)}</a>`;
+const dongY=p=>p.tv?'<span class="tag ok">Đồng ý nhận tư vấn nhà đất</span>':'<span class="tag bo">Chưa đồng ý nhận tư vấn</span>';
+// Danh bạ chủ quán: đồng ý nhận tư vấn xếp trước; chỉ gọi giới thiệu nhà đất cho người đã đồng ý
+function veChu(){const L=DS.filter(p=>p.chu).sort((a,b)=>(b.tv?1:0)-(a.tv?1:0)),n=L.filter(p=>p.tv).length;
+ $('ds').innerHTML=`<div class="card"><h2>Liên hệ chủ quán, thương hiệu</h2><p class="mut">${L.length} người, ${n} người đồng ý nhận tư vấn nhà đất. Chỉ gọi giới thiệu nhà đất cho người đã đồng ý.</p>${n?'<button id="csv">Tải danh sách đã đồng ý (mở bằng Excel)</button>':''}</div>`
+ +L.map(p=>`<div class="card"><h2>${esc(p.chu)} · ${goi(p.sdtc)}</h2>${dongY(p)}<div class="mut">${esc(p.ten)} · ${esc(KHU[p.khu]||p.khu)} · ${esc(p.dc)}</div></div>`).join('');
+ if(n)$('csv').onclick=()=>{const o=t=>{t=String(t??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const h=[['Tên chủ','Điện thoại chủ','Quán / cửa hàng','Khu','Địa chỉ','Ngày đăng ký'],...L.filter(p=>p.tv).map(p=>[p.chu,' '+p.sdtc,p.ten,KHU[p.khu]||p.khu,p.dc,p.t?new Date(p.t.seconds*1000).toLocaleDateString('vi-VN'):''])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+h.map(r=>r.map(o).join(',')).join('\r\n')],{type:'text/csv'}));a.download='chu-quan-dong-y-tu-van.csv';a.click()}}
+function ve(){if(LOC==='chu')return veChu();const L=DS.filter(p=>(p.tt||'cho')===LOC);
  if(!L.length){$('ds').innerHTML='<div class="card mut">Không có phiếu nào.</div>';return}
  $('ds').innerHTML=L.map(p=>{const ds=(window.AT_QUAN||{})[p.khu]||[];const g=goiY(p);
   return `<div class="card" data-id="${p.id}"><h2>${esc(p.ten)} <span class="tag ${p.tt==='duyet'?'ok':p.tt==='bo'?'bo':''}">${p.tt==='duyet'?'Đã duyệt':p.tt==='bo'?'Đã bỏ':'Chờ duyệt'}</span></h2>
   <div class="mut">${p.t?new Date(p.t.seconds*1000).toLocaleString('vi-VN'):''} · ${esc(KHU[p.khu]||p.khu)}</div>
   <dl><dt>Địa chỉ</dt><dd>${esc(p.dc)}</dd><dt>Loại</dt><dd>${esc(p.loai)}</dd><dt>Giờ</dt><dd>${esc(p.gio)}</dd><dt>Điện thoại</dt><dd>${esc(p.sdt)}</dd>
+  <dt>Chủ quán</dt><dd>${p.chu?esc(p.chu)+' · '+goi(p.sdtc)+' '+dongY(p):'–'}</dd>
   <dt>Ship</dt><dd>${p.ship?'Có':'Không'}</dd><dt>Món</dt><dd>${esc(p.mon)||'–'}</dd><dt>Web/fanpage</dt><dd>${esc(p.web)||'–'}</dd><dt>Ghi chú</dt><dd>${esc(p.gc)||'–'}</dd>${p.q?`<dt>Gắn với quán</dt><dd>${esc(p.q)}</dd>`:''}</dl>
   ${(p.bia||[]).length?`<label>Ảnh bìa</label><div class="anh">${p.bia.map(a=>`<img src="${esc(a)}" alt="Ảnh bìa">`).join('')}</div><label>Ảnh quán</label>`:''}
   <div class="anh">${(p.anh||[]).map(a=>`<img src="${esc(a)}" alt="">`).join('')||'<span class="mut">Không có ảnh</span>'}</div>
