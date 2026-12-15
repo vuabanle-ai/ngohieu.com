@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "00:01 15/12/2026",
+"updated": "08:55 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -123,21 +123,6 @@
 "tts": 19037935273,
 "vay": 21291428534
 }
-},
-"CT1B.SP-12": {
-"src": [
-"QL"
-],
-"dt": "109.5",
-"dtxd": "353.0",
-"tcbg": "HT tầng 1",
-"gia": 20275903898,
-"bg": {
-"tttd": 20275903898,
-"tts": 18761652846,
-"vay": 20982554389
-},
-"quy": "Độc quyền QL"
 },
 "CT1C.SP-14": {
 "src": [
@@ -1150,6 +1135,12 @@
 "gia": 23805547677,
 "since": "04/12/2026",
 "why": "nguồn bảng hàng cũ/không còn (Mayhomes, Mai Việt)"
+},
+"CT1B.SP-12": {
+"dt": "109.5",
+"gia": 20275903898,
+"since": "15/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "CT1B.SP-14": {
 "loai": "TMDV",
