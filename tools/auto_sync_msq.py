@@ -75,7 +75,7 @@ def doc_tab(sid, gid):
 
 
 def MIN(m):
-    return 2.5e9 if m.startswith('HH4') else 15e9 if 'TMDV' in m else 9e9 if '-04-' in m else 5.5e9
+    return 2.5e9 if m.startswith(('HH4', 'HH2E')) else 15e9 if 'TMDV' in m else 9e9 if '-04-' in m else 5.5e9
 
 
 def mode(v):
@@ -130,18 +130,20 @@ def main():
         dls = []
         for r in ds:
             if r['dai_ly'] != KHONG_RO and r['dai_ly'] not in dls: dls.append(r['dai_ly'])
-        lp = mode([(r['loai'] or r['pn'] or '').strip() for r in ds]) if m.startswith('HH4') else None
+        lp = mode([(r['loai'] or r['pn'] or '').strip() for r in ds]) if m.startswith(('HH4', 'HH2E')) else None
         e = {'st': st, 'gia': mode(gf), 'dt': mode([r['dt_tt'] for r in ds]), 'tim': mode([r['dt_tim'] for r in ds]),
              'huong': mode([hg(r['huong']) for r in ds if 0 < len(hg(r['huong'])) <= 6]),
              'tts': mode([r['tts'] for r in ds if r['tts']]), 'vay': mode([r['vay'] for r in ds if r['vay']]), 'n': len(dls), 'lp': lp}
         can[m] = {k: v for k, v in e.items() if v not in (None, '', 0) or k == 'st'}
-        if m.startswith('HH4'):
-            pk, toa, loai = 'Sky Tower B', 'Sky B', ('Căn hộ ' + lp) if lp else 'Căn hộ'
+        if m.startswith('HH4') or m.startswith('HH2E'):
+            pk, toa = ('Sky Tower B', 'Sky B') if m.startswith('HH4') else ('Sky Tower A', 'Sky A')
+            loai = ('Căn hộ ' + lp) if lp else 'Căn hộ'
         else:
             pk, toa = ('River Quarter' if m.startswith('HH5') else 'Park Quarter'), m[:5]
             loai = 'Shop TMDV' if 'TMDV' in m else 'Duplex' if '-04-' in m else ('Simplex' if kmap.get(m) == 'sd' else 'Triplex')
         it = {'loai': loai, 'dt': e['dt'], 'gia': e['gia'], 'phan_khu': pk, 'toa': toa, 'tts': e['tts'], 'vay': e['vay'], 'huong': e['huong'], 'src': dls or None}
         if m.startswith('HH4'): it['tang'] = int(m[6:8])
+        if m.startswith('HH2E'): it['tang'] = int(m[7:9])
         if not it['gia'] and e['vay']: it['gia'] = e['vay']; it['gia_la_vay'] = 1
         if st == 'check': it['check'] = 1
         it = {k: v for k, v in it.items() if v not in (None, '')}

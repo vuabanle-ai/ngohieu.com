@@ -200,12 +200,27 @@ export function dungCanh(t, Q, H) {
       m.position.y = (f - 1) * FH; m.castShadow = m.receiveShadow = true; m.userData = { ma, st: s0, l: u.t, net: u.net, img: u.img, B: 1, f, h, pts }; TB.add(m); units.push(m); cans.push({ f, h, pts, st: s0 }) }) }
   t.gB = matDung(cans, zG, TB, MB, 21, 21, 'B'); khoiDe(TB, M); t.TB = TB; t.ZH = ZH; t.plans = P; t.khungPl = khungPl; t.groupOf = groupOf;
   const lb = nhan(THREE, 'Sky Tower B', 112, 26); lb.position.set(0, 21 * FH + 16, 0); TB.add(lb); t.lbB = lb;
-  // --- Sky Tower A (đã bán hết): cùng kiểu mặt đứng, 16 tầng
-  const TA = new THREE.Group(); TA.position.set(190, 0, 0); scene.add(TA); const cA = [];
-  for (let f = 3; f <= 16; f++) ref.units.forEach(u => { let pts = ve(ref, u.s); if (f >= 15) pts = pts.map(([x, z]) => [x * .965, z * .93]); cA.push({ f, h: 1, pts, st: 'ban' }) });
-  ref.units.forEach(u => { const a = new THREE.Mesh(hinh(ve(ref, u.s), 12 * FH), mat('ban', 'T')); a.position.y = 2 * FH; const b = new THREE.Mesh(hinh(ve(ref, u.s).map(([x, z]) => [x * .965, z * .93]), 2 * FH), mat('ban', 'T')); b.position.y = 14 * FH; for (const m of [a, b]) { m.castShadow = m.receiveShadow = true; TA.add(m) } });
-  matDung(cA, zG, TA, M, 16, 16, 'A'); khoiDe(TA, M);
-  const la = nhan(THREE, 'Sky Tower A · đã bán', 160, 26); la.position.set(0, 16 * FH + 16, 0); TA.add(la); t.TA = [TA];
+  // --- Sky Tower A: dựng từng căn theo mặt bằng tầng của chủ đầu tư (tầng 4–8, 9–12), tô theo tình trạng
+  const TA = new THREE.Group(); TA.position.set(190, 0, 0); scene.add(TA); const cA = [], A2 = Q.towerA2;
+  const stA = ma => (Q.can[ma] || {}).st || ((A2 && A2.ban || []).includes(ma) ? 'ban' : 'na');
+  if (A2) {
+    const kA = pl => { const u = pl.units; return [Math.min(...u.map(x => x.r[0])), Math.max(...u.map(x => x.r[1])), Math.min(...u.map(x => x.r[2])), Math.max(...u.map(x => x.r[3]))] };
+    const pr = A2.plans.a912, br = kA(pr), ZA = LEN * (br[3] - br[2]) * pr.h / ((br[1] - br[0]) * pr.w) / 2;
+    const veA = (pl, u) => { const b = kA(pl), [x0, x1, y0, y1] = u.r, X = v => ((v - b[0]) / (b[1] - b[0]) - .5) * LEN, Z = v => ((v - b[2]) / (b[3] - b[2]) - .5) * 2 * ZA;
+      return [[X(x0) + .1, Z(y0) + .1], [X(x1) - .1, Z(y0) + .1], [X(x1) - .1, Z(y1) - .1], [X(x0) + .1, Z(y1) - .1]] };
+    const da = {};
+    for (let f = 3; f <= 16; f++) { const pad = String(f).padStart(2, '0'), g = A2.groups.find(g => f >= g.from && f <= g.to), pl = A2.plans[(g || { plan: 'a912' }).plan];
+      const gr = Q.towerA.find(x => x.tang.includes(pad)); if (!gr) continue;
+      gr.cot.forEach((c, i) => { if (da[c] === f) return; const u = pl.units.find(x => x.c === c); if (!u) return;
+        const l = ((gr.loai || [])[i] || '').replace('(góc)', '').trim(), h = /DUPLEX/i.test(l) ? 2 : 1; if (h === 2) da[c] = f + 1;
+        let pts = veA(pl, u); if (f >= 14) pts = pts.map(([x, z]) => [x * .965, z * .93]);
+        const ma = `HH2E-2-${pad}-${c}`, s0 = stA(ma), m = new THREE.Mesh(hinh(pts, h * FH - .16), mat(s0, 'T'));
+        m.position.y = (f - 1) * FH; m.castShadow = m.receiveShadow = true; m.userData = { ma, st: s0, l: l || 'Căn hộ', A: 1, f, c, h, pts }; TA.add(m); units.push(m); cA.push({ f, h, pts, st: s0 }) }) }
+    const zyA = v => ((v - br[2]) / (br[3] - br[2]) - .5) * 2 * ZA, top = pr.units.find(x => x.c === '05A'), bot = pr.units.find(x => x.c === '03');
+    matDung(cA, [-ZA, ZA, zyA(top.r[3]), zyA(bot.r[2])], TA, M, 16, 16, 'A');
+  }
+  khoiDe(TA, M);
+  const la = nhan(THREE, 'Sky Tower A', 112, 26); la.position.set(0, 16 * FH + 16, 0); TA.add(la); t.TA = [TA];
   // --- Thấp tầng: mỗi dãy một hàng lô, đế sáng có shop, thân xám, viền đồng
   const LW = 6.4, DEP = 14, HT = 3.6, F2 = 3.3; t.lbTh = []; t.thL = []; t.thN = []; t.bmN = []; t.bmL = []; t.day = {};
   const day = (k, z, x0) => { const los = Q.khoi[k], G = new THREE.Group(); G.position.set(x0, 0, z); scene.add(G); const kn = Gom(), kl = Gom(), L = los.length * LW;
@@ -236,7 +251,7 @@ export function locCanh(t, f) {            // f: all | con | B | th | pc (phối
     if (m.transparent !== mo) { m.transparent = mo; m.needsUpdate = true } m.opacity = mo ? .13 : 1; m.depthWrite = !mo;
     if (hot) { const pc = f === 'pc'; m.color.set(pc ? THAN[k.at(-1)] : MAU[s]); m.emissive.set(pc ? 0 : MAU[s]) } }
   t.units.forEach(u => { const d = u.userData; u.visible = f === 'B' ? !!d.B : f === 'th' ? !!d.th : true; u.castShadow = !(f === 'con' && d.st !== 'con' && d.st !== 'check') });
-  t.gB.nong.parent.visible = f !== 'th'; t.gB.lanh.visible = t.gB.khung.visible = f !== 'con'; t.TA.forEach(o => o.visible = f === 'all' || f === 'pc');
+  t.gB.nong.parent.visible = f !== 'th'; t.gB.lanh.visible = t.gB.khung.visible = f !== 'con'; t.TA.forEach(o => o.visible = f === 'all' || f === 'pc' || f === 'con');
   t.thL.forEach(o => o.visible = f !== 'con' && f !== 'B'); t.thN.forEach(o => o.visible = f !== 'B'); t.lbTh.forEach(o => o.visible = f !== 'B' && f !== 'pc'); t.bmN.forEach(o => o.visible = f !== 'B' && f !== 'pc'); t.bmL.forEach(o => o.visible = f === 'all' || f === 'th');
   t.r.shadowMap.needsUpdate = true;
 }

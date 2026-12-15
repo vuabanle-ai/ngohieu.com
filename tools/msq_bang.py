@@ -74,6 +74,8 @@ def ma_chuan(s):
     if m:
         so = m.group(4); a = 'A' if so.endswith('A') else ''
         return f'HH{m.group(1)}-{m.group(2)}-{m.group(3)}-{int(so.rstrip("A")):02d}{a}'
+    m = re.match(r'^HH-?2E-?2-?(\d{2})-?(\d{2}A?)$', s)
+    if m: return f'HH2E-2-{m.group(1)}-{m.group(2)}'
     m = re.match(r'^HH-?4-?3-?(\d{2})-?(\d{2}A?)$', s)
     if m: return f'HH4-3-{m.group(1)}-{m.group(2)}'
     m = re.match(r'^(A|B|SA|SB)-?(\d{2})-?(\d{2}A?)$', s)

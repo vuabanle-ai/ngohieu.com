@@ -165,7 +165,11 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
  </section>
 
  <section class="box" id="vA" hidden>
-  <p class="note" style="margin:0 0 10px">Sky Tower A (16 tầng) – theo bảng hàng các đại lý cập nhật hôm nay, toàn bộ căn tòa A đã bán; dưới đây là bảng loại căn, diện tích thông thủy và hướng ban công từng tầng để tham khảo khi tìm hàng chuyển nhượng.</p>
+  <div class="fl"><label for="fA"><b>Tầng</b></label><select id="fA"></select><span class="sub" id="noteA" style="margin:0"></span></div>
+  <div class="plan" id="planA"></div>
+  <div class="lg"><span><i style="background:rgba(47,158,91,.45);border-color:var(--con)"></i>Còn hàng / chuyển nhượng</span><span><i style="background:rgba(120,120,120,.45)"></i>Đã bán</span><span><i style="background:rgba(31,78,90,.72)"></i>Chưa có trong quỹ đại lý</span></div>
+  <p class="note" style="margin:10px 0 0">Sky Tower A (mã căn HH2E-2-tầng-căn): 16 tầng, tầng 3–13 mỗi tầng 10–14 căn Studio → 3PN, tầng 14–15 Duplex, tầng 16 Penthouse. Mặt bằng tầng của chủ đầu tư; tình trạng theo bảng hàng đại lý. Căn đại lý nhận chuyển nhượng sẽ tự hiện màu xanh kèm giá.</p>
+  <h3 style="margin:16px 0 6px;font-size:16px">Bảng loại căn theo tầng</h3>
   <div class="tawrap" id="tabA"></div>
  </section>
 
@@ -232,11 +236,29 @@ function drawB(f) {
     const ma = maOf(u), e = Q.can[ma], a = Q.available[ma] || {};
     showCard(ma, '', { tag: e ? TT[e.st] : 'Chưa có trong quỹ đại lý', cls: e ? e.st : 'na', img: u.img, rows: [['Tòa', 'Sky Tower B'], ['Tầng', String(u.ma ? 20 : f)], ['Trục căn', u.c.replace('D', '')], ['Loại', (e && e.lp) || u.t], ['DT tim tường', m2((e && e.tim) || u.gross)], ['DT thông thủy', m2((e && e.dt) || u.net)], ['Hướng', e && e.huong], ['Giá gồm VAT + KPBT', a.gia_la_vay ? '' : ty(a.gia)], ['Giá TTS tạm tính', ty(a.tts)], ['Giá vay tạm tính', ty(a.vay)]] }) };
 }
+function stA(ma) { const e = Q.can[ma]; if (e) return e.st; return ((Q.towerA2 || {}).ban || []).includes(ma) ? 'ban' : 'na' }
+function infoA(f, c) { const pad = String(f).padStart(2, '0'), ma = `HH2E-2-${pad}-${c}`, m = ((Q.towerA2 || {}).meta || {})[ma];
+  const g = Q.towerA.find(g => g.tang.includes(pad)); let l = '', dt = ''; if (g) { const i = g.cot.indexOf(c); if (i >= 0) { l = (g.loai || [])[i] || ''; dt = (g.dt || [])[i] || '' } }
+  return { ma, l: (m && m[0]) || l.replace('(góc)', '').trim(), dt: (m && m[1]) || dt, huong: m && m[2] } }
+function cardA(f, c) { const d = infoA(f, c), st = stA(d.ma), a = Q.available[d.ma] || {}, e = Q.can[d.ma] || {};
+  showCard(d.ma, '', { tag: TT[st], cls: st, rows: [['Tòa', 'Sky Tower A'], ['Tầng', String(f)], ['Trục căn', c], ['Loại', e.lp || d.l], ['DT thông thủy', m2(e.dt || d.dt)], ['Hướng BC', e.huong || d.huong], ['Giá gồm VAT + KPBT', a.gia_la_vay ? '' : ty(a.gia)], ['Giá TTS tạm tính', ty(a.tts)], ['Giá vay tạm tính', ty(a.vay)]] }) }
+function drawPlanA(f) {
+  const pad = String(f).padStart(2, '0'), A2 = Q.towerA2 || { groups: [], plans: {} }, g = A2.groups.find(g => f >= g.from && f <= g.to), p = g && A2.plans[g.plan];
+  const gr = Q.towerA.find(x => x.tang.includes(pad)), ban = gr ? gr.cot.filter(c => stA(`HH2E-2-${pad}-${c}`) === 'ban').length : 0;
+  $('noteA').textContent = gr ? `${gr.cot.length} căn · ${ban} căn đã bán` : '';
+  if (!p) { $('planA').style.maxWidth = ''; $('planA').innerHTML = gr ? `<div class="tawrap"><table class="ta"><tr><th>Căn</th>${gr.cot.map(c => `<th>${c}</th>`).join('')}</tr><tr><td><b>Loại</b></td>${gr.cot.map(c => `<td>${esc(infoA(f, c).l)}</td>`).join('')}</tr><tr><td><b>DT TT</b></td>${gr.cot.map(c => `<td>${esc(infoA(f, c).dt)}</td>`).join('')}</tr><tr><td><b>Tình trạng</b></td>${gr.cot.map(c => { const st = stA(`HH2E-2-${pad}-${c}`); return `<td class="${st === 'ban' ? 'ban' : ''}"><button type="button" class="u ${st}" style="min-height:0;padding:2px 6px" data-a="${c}">${st === 'ban' ? 'Đã bán' : st === 'na' ? 'Xem' : TT[st]}</button></td>` }).join('')}</tr></table></div><p class="note" style="margin:8px 0 0">Tầng ${f} chưa có mặt bằng tầng chi tiết, xem theo bảng.</p>` : '';
+    $('planA').querySelectorAll('[data-a]').forEach(b => b.onclick = () => cardA(f, b.dataset.a)); return }
+  $('planA').style.maxWidth = p.w < 1200 ? Math.round(p.w * 1.25) + 'px' : ''; $('planA').style.margin = '0 auto';
+  $('planA').innerHTML = `<img src="${p.img}" width="${p.w}" height="${p.h}" alt="Mặt bằng tầng ${f} Sky Tower A"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${p.units.map((u, i) => `<path d="${u.s}" data-i="${i}" class="${stA(`HH2E-2-${pad}-${u.c}`)}" vector-effect="non-scaling-stroke"><title>HH2E-2-${pad}-${u.c}</title></path>`).join('')}</svg>` +
+    p.units.map(u => { const ma = `HH2E-2-${pad}-${u.c}`, st = stA(ma), a = Q.available[ma]; return `<span class="lb ${st === 'ban' ? 'na' : st}" style="left:${u.x}%;top:${u.y}%;${st === 'ban' ? 'background:rgba(110,110,110,.85)' : ''}">${u.c}<small>${a && a.gia ? tyN(a.gia) + ' tỷ' : st === 'ban' ? 'Đã bán' : esc(u.t)}</small></span>` }).join('');
+  $('planA').querySelector('svg').onclick = ev => { const pth = ev.target.closest('path'); if (!pth) return; document.querySelectorAll('#planA path.on').forEach(x => x.classList.remove('on')); pth.classList.add('on'); cardA(f, p.units[+pth.dataset.i].c) };
+}
 function drawA() {
+  if (!$('fA').options.length) { for (let f = 3; f <= 16; f++) $('fA').insertAdjacentHTML('beforeend', `<option value="${f}"${f === 9 ? ' selected' : ''}>Tầng ${f}</option>`); $('fA').onchange = () => drawPlanA(+$('fA').value) }
+  drawPlanA(+$('fA').value || 9);
   $('tabA').innerHTML = Q.towerA.map(g => `<table class="ta" style="margin:0 0 12px"><tr><th>Tầng</th>${g.cot.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` +
     `<tr><td><b>Loại</b></td>${(g.loai || []).map(x => `<td>${esc(x)}</td>`).join('')}</tr><tr><td><b>DT TT</b></td>${(g.dt || []).map(x => `<td>${esc(x)}</td>`).join('')}</tr>` +
-    (g.huong ? `<tr><td><b>Hướng BC</b></td>${g.huong.map(x => `<td>${esc(x)}</td>`).join('')}</tr>` : '') +
-    g.tang.map(t => `<tr><td><b>${t}</b></td>${g.cot.map(() => '<td class="ban">Đã bán</td>').join('')}</tr>`).join('') + '</table>').join('');
+    g.tang.map(t => `<tr><td><b>${t}</b></td>${g.cot.map(c => { const st = stA(`HH2E-2-${t}-${c}`); return `<td class="${st === 'ban' ? 'ban' : ''}">${st === 'ban' ? 'Đã bán' : st === 'na' ? '–' : TT[st]}</td>` }).join('')}</tr>`).join('') + '</table>').join('');
 }
 function setV(v) {
   cur = v; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
@@ -250,6 +272,8 @@ function tim(ma) {
   let m = ma.match(/^HH(\d)-?(\d)-?(03|04|TMDV)-?(\d{1,2}A?)$/);
   if (m) { const lo = m[4].padStart(m[4].endsWith('A') ? 3 : 2, '0'), code = `HH${m[1]}-${m[2]}-${m[3]}${m[3] === 'TMDV' ? '' : '-'}${lo}`; setV(m[1] === '5' ? 'river' : 'park');
     const b = document.querySelector(`.u[data-ma="${code}"]`); if (b) { b.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); b.click(); return true } }
+  const mA = ma.match(/^HH-?2E-?2-?(\d{2})-?(\d{2}A?)$/);
+  if (mA) { setV('a'); $('fA').value = +mA[1]; drawPlanA(+mA[1]); cardA(+mA[1], mA[2]); return true }
   m = ma.match(/^(?:HH-?4-?3-?|B-?)(\d{2})-?(\d{2}A?)$/);
   if (m) { setV('b'); $('fB').value = +m[1]; drawB(+m[1]); const p = [...document.querySelectorAll('#planB path')].find(x => x.querySelector('title').textContent === `HH4-3-${m[1]}-${m[2]}`); if (p) { p.scrollIntoView({ block: 'center', behavior: 'smooth' }); p.dispatchEvent(new MouseEvent('click', { bubbles: true })) } return true }
   return false;
@@ -275,7 +299,7 @@ function poly(d) {
 }
 async function init3d() {
   if (T3) return T3;
-  CANH = await import('./canh-3d.js?v=3');
+  CANH = await import('./canh-3d.js?v=4');
   const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const box = $('g3'), W = () => box.clientWidth, Hh = () => box.clientHeight;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
@@ -307,6 +331,7 @@ function nhan(THREE, txt, w = 150, h = 34) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, toneMapped: false, fog: false })); s.scale.set(w / 4.2, h / 4.2, 1); s.renderOrder = 9; return s;
 }
 function open3d(d) {
+  if (d.A) return cardA(d.f, d.c);
   if (d.ma.startsWith('HH4')) { const f = +d.ma.slice(6, 8), ax = d.ma.slice(9), e = Q.can[d.ma], a = Q.available[d.ma] || {};
     showCard(d.ma, '', { tag: e ? TT[e.st] : TT.na, cls: e ? e.st : 'na', img: d.img, rows: [['Tòa', 'Sky Tower B'], ['Tầng', String(f)], ['Trục căn', ax], ['Loại', (e && e.lp) || d.l], ['DT thông thủy', m2((e && e.dt) || d.net)], ['Hướng', e && e.huong], ['Giá gồm VAT + KPBT', a.gia_la_vay ? '' : ty(a.gia)], ['Giá TTS tạm tính', ty(a.tts)], ['Giá vay tạm tính', ty(a.vay)]] }) }
   else showCard(d.ma, d.k);
@@ -359,8 +384,8 @@ document.querySelector('.g3bar').addEventListener('click', ev => { const b = ev.
   document.querySelectorAll('.g3bar button').forEach(x => x.setAttribute('aria-pressed', x === b)); loc3d();
   if (T3 && T3.built) { if (tang) chonTang(0); else gocNhin() } });
 
-fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).then(q => {
-  Q = q; window.SB_Q = q;
+Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('toa-a.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null)]).then(([q, a2]) => {
+  if (a2) q.towerA2 = a2; Q = q; window.SB_Q = q;
   const av = Object.entries(q.available), gia = av.map(([, e]) => e.gia).filter(Boolean);
   const dem = p => av.filter(([m]) => m.startsWith(p)).length, gB = av.filter(([m, e]) => m.startsWith('HH4') && e.gia && !e.gia_la_vay).map(([, e]) => e.gia), gT = av.filter(([m, e]) => !m.startsWith('HH4') && e.gia).map(([, e]) => e.gia);
   $('kv').innerHTML = `<div><b>${dem('HH5')}</b><span>căn River Quarter (HH5) trong quỹ đại lý</span></div><div><b>${dem('HH6')}</b><span>căn Park Quarter (HH6)</span></div><div><b>${dem('HH4')}</b><span>căn Sky Tower B · giá từ ${gB.length ? ty(Math.min(...gB)) : '–'}</span></div><div><b>${gT.length ? ty(Math.min(...gT)) : '–'}</b><span>thấp tầng giá từ (gồm VAT + KPBT)</span></div>`;
