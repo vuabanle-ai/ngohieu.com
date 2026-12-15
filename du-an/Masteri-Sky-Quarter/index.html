@@ -79,11 +79,19 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
 .card img{width:100%;border-radius:10px;margin:4px 0 8px}
 .cact{display:flex;gap:8px}.cact a,.cact button{flex:1;border:0;border-radius:999px;min-height:44px;font-weight:700;text-decoration:none;display:grid;place-items:center}
 .cact a{background:var(--gr);color:#fff}.cact button{background:var(--bg)}
+#g3{position:relative;height:min(74vh,760px);border-radius:14px;overflow:hidden;background:linear-gradient(#dfeaf0,#eef3ee)}
+#g3 canvas{display:block;width:100%;height:100%;touch-action:none}
+#tip{position:absolute;display:none;pointer-events:none;transform:translate(12px,12px);background:rgba(20,24,28,.9);color:#fff;font-size:12.5px;line-height:1.4;padding:6px 9px;border-radius:8px;white-space:nowrap;z-index:3}
+.g3bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.g3bar button{border:1px solid var(--line);background:var(--pan);border-radius:999px;padding:6px 14px;min-height:38px;font-weight:600;font-size:13.5px}
+.g3bar button[aria-pressed=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
+.g3hint{font-size:12px;color:var(--mut);margin-left:auto}
 [hidden]{display:none!important}
 @media(max-width:600px){.brand b{font-size:15px}.brand span{display:none}.top a.zl{padding:0 12px;font-size:14px}}
 @media(max-width:900px){.two{grid-template-columns:1fr}.two>.box:first-child{position:static}.kv{grid-template-columns:repeat(2,1fr)}.top .upd{display:none}}
 .vdp{margin-left:12px;padding:8px 12px;border-radius:999px;background:#eef3f2;color:#1d4d52;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}@media(max-width:600px){.vdp{display:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <!-- SEO -->
@@ -108,7 +116,8 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
   <p class="sub">Masterise Homes · Đại lộ Thời Đại × Đại lộ Ban Mai, Vinhomes Wonder City, Đan Phượng, Hà Nội · 2 phân khu thấp tầng MultiLex (River Quarter HH5, Park Quarter HH6) và 2 tòa căn hộ Sky Tower A (16 tầng), Sky Tower B (22 tầng). Sở hữu lâu dài.</p>
   <div class="kv" id="kv"></div>
   <div class="tabs" role="tablist">
-   <button role="tab" aria-selected="true" data-v="river">River Quarter (HH5)</button>
+   <button role="tab" aria-selected="true" data-v="3d">Sa bàn 3D</button>
+   <button role="tab" aria-selected="false" data-v="river">River Quarter (HH5)</button>
    <button role="tab" aria-selected="false" data-v="park">Park Quarter (HH6)</button>
    <button role="tab" aria-selected="false" data-v="b">Sky Tower B</button>
    <button role="tab" aria-selected="false" data-v="a">Sky Tower A</button>
@@ -116,7 +125,14 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
   <div class="srch"><input id="q" type="search" placeholder="Gõ mã căn (VD: HH5-2-03-25) hoặc hỏi: &quot;triplex rẻ nhất&quot;, &quot;shop TMDV dưới 21 tỷ&quot;…" aria-label="Tìm căn"></div>
  </section>
 
- <section class="two" id="vThap">
+ <section class="box" id="v3d">
+  <div class="g3bar"><button type="button" data-f="all" aria-pressed="true">Tất cả</button><button type="button" data-f="con" aria-pressed="false">Chỉ căn còn hàng</button><button type="button" data-f="B" aria-pressed="false">Sky Tower B</button><button type="button" data-f="th" aria-pressed="false">Thấp tầng</button><span class="g3hint">Kéo để xoay · cuộn / chụm 2 ngón để phóng to · bấm vào căn để xem giá</span></div>
+  <div id="g3"><div id="tip"></div></div>
+  <div class="lg"><span><i style="background:#3aa865"></i>Còn hàng</span><span><i style="background:#e3b52c"></i>Check admin / đang lock</span><span><i style="background:#a9adb2"></i>Đã bán</span><span><i style="background:#efe9df"></i>Chưa có trong quỹ đại lý</span><span><i style="background:#c9cdd2"></i>Khối đế, lõi, Sky Tower A (đã bán hết)</span></div>
+  <p class="note" style="margin:10px 0 0">Sa bàn 3D minh hoạ: Sky Tower B dựng theo mặt bằng từng tầng (tầng 3–21), mỗi lô thấp tầng gồm shop TMDV tầng 1–2 và căn ở tầng 3–5. Vị trí các khối được sắp xếp để dễ xem, không đúng tỷ lệ mặt bằng tổng thể. Màu căn tự cập nhật theo bảng hàng đại lý.</p>
+ </section>
+
+ <section class="two" id="vThap" hidden>
   <div class="box">
    <img id="tmb" src="tmb-river-quarter.jpg" width="1400" height="509" alt="Mặt bằng tiện ích tổng thể phân khu River Quarter">
    <p class="cap" id="tmbCap">Mặt bằng tiện ích tổng thể của chủ đầu tư. Mỗi phân khu gồm 2 dãy nhà MultiLex: tầng 1–2 shop TMDV, tầng 3–5 căn ở (Triplex, hoặc Simplex T3 + Duplex T4–5).</p>
@@ -212,8 +228,9 @@ function drawA() {
 }
 function setV(v) {
   cur = v; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
-  $('vThap').hidden = !(v === 'river' || v === 'park'); $('vB').hidden = v !== 'b'; $('vA').hidden = v !== 'a';
-  if (v === 'river' || v === 'park') drawThap(); else if (v === 'b') { drawB(curFB || 10); drawListB() } else drawA();
+  $('vThap').hidden = !(v === 'river' || v === 'park'); $('vB').hidden = v !== 'b'; $('vA').hidden = v !== 'a'; $('v3d').hidden = v !== '3d';
+  if (v === '3d') build3d();
+  else if (v === 'river' || v === 'park') drawThap(); else if (v === 'b') { drawB(curFB || 10); drawListB() } else drawA();
 }
 document.querySelector('.tabs').onclick = ev => { const b = ev.target.closest('button'); if (b) setV(b.dataset.v) };
 function tim(ma) {
@@ -230,13 +247,129 @@ for (let f = 3; f <= 21; f++) $('fB').insertAdjacentHTML('beforeend', `<option v
 $('listB').addEventListener('click', ev => { const b = ev.target.closest('[data-b]'); if (b) tim(b.dataset.b) });
 $('fB').onchange = () => drawB(+$('fB').value);
 
+
+// ===== Sa bàn 3D =====
+const C3 = { con: 0x3aa865, check: 0xe3b52c, ban: 0xa9adb2, na: 0xefe9df, khoi: 0xc9cdd2 };
+let T3 = null, f3 = 'all';
+function poly(d) {
+  const pts = []; let x = 0, y = 0;
+  for (const [, c, n] of d.matchAll(/([MLHVZ])([^MLHVZ]*)/gi)) {
+    const v = n.trim().split(/[\s,]+/).filter(Boolean).map(Number), C = c.toUpperCase();
+    if (C === 'M' || C === 'L') for (let k = 0; k + 1 < v.length; k += 2) { x = v[k]; y = v[k + 1]; pts.push([x, y]) }
+    else if (C === 'H') v.forEach(t => { x = t; pts.push([x, y]) });
+    else if (C === 'V') v.forEach(t => { y = t; pts.push([x, y]) });
+  }
+  return pts;
+}
+async function init3d() {
+  if (T3) return T3;
+  const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const box = $('g3'), W = () => box.clientWidth, Hh = () => box.clientHeight;
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, W() / Hh(), 1, 4000);
+  cam.position.set(260, 230, 330);
+  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 900; ctl.target.set(0, 20, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.7)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(120, 260, 90); scene.add(sun);
+  const gd = new THREE.Mesh(new THREE.PlaneGeometry(900, 700), new THREE.MeshLambertMaterial({ color: 0xa9cc93 })); gd.rotation.x = -Math.PI / 2; scene.add(gd);
+  const units = [], lineMat = new THREE.LineBasicMaterial({ color: 0x3a3f45, transparent: true, opacity: .3 });
+  T3 = { THREE, r, scene, cam, ctl, units, lineMat, box, built: false };
+  new ResizeObserver(() => { r.setSize(W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix() }).observe(box);
+  const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;
+  const pick = e => { const b = r.domElement.getBoundingClientRect(); p.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(p, cam);
+    const h = ray.intersectObjects(units.filter(u => u.visible && u.material.opacity > .5), false)[0]; return h && h.object };
+  r.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+  r.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const u = pick(e), t = $('tip');
+    if (!u) { t.style.display = 'none'; r.domElement.style.cursor = ''; return }
+    const d = u.userData, a = Q.available[d.ma], b = box.getBoundingClientRect();
+    t.innerHTML = `<b>${esc(d.ma)}</b> · ${esc(d.l)}<br>${a && a.gia ? (a.gia_la_vay ? 'Giá vay ' : '') + ty(a.gia) : TT[d.st]}`;
+    t.style.left = (e.clientX - b.left) + 'px'; t.style.top = (e.clientY - b.top) + 'px'; t.style.display = 'block'; r.domElement.style.cursor = 'pointer' });
+  r.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
+  r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const u = pick(e); if (u) open3d(u.userData) });
+  (function loop() { requestAnimationFrame(loop); if (!$('v3d').hidden) { ctl.update(); r.render(scene, cam) } })();
+  return T3;
+}
+function nhan(THREE, txt, w = 150, h = 34) {
+  const c = document.createElement('canvas'); c.width = w * 4; c.height = h * 4; const x = c.getContext('2d');
+  x.fillStyle = 'rgba(31,78,90,.92)'; x.beginPath(); x.roundRect(0, 0, c.width, c.height, 28); x.fill();
+  x.fillStyle = '#fff'; x.font = `800 ${h * 2.2}px "Be Vietnam Pro",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, c.width / 2, c.height / 2 + 4);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(w / 4.2, h / 4.2, 1); s.renderOrder = 9; return s;
+}
+function open3d(d) {
+  if (d.ma.startsWith('HH4')) { const f = +d.ma.slice(6, 8), ax = d.ma.slice(9), e = Q.can[d.ma], a = Q.available[d.ma] || {};
+    showCard(d.ma, '', { tag: e ? TT[e.st] : TT.na, cls: e ? e.st : 'na', img: d.img, rows: [['Tòa', 'Sky Tower B'], ['Tầng', String(f)], ['Trục căn', ax], ['Loại', (e && e.lp) || d.l], ['DT thông thủy', m2((e && e.dt) || d.net)], ['Hướng', e && e.huong], ['Giá gồm VAT + KPBT', a.gia_la_vay ? '' : ty(a.gia)], ['Giá TTS tạm tính', ty(a.tts)], ['Giá vay tạm tính', ty(a.vay)]] }) }
+  else showCard(d.ma, d.k);
+}
+function boxM(THREE, w, h, dd, col) {
+  const g = new THREE.BoxGeometry(w, h, dd), m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: col, transparent: true }));
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), T3.lineMat)); return m;
+}
+async function build3d() {
+  const t = await init3d(); if (t.built) { loc3d(); return } t.built = true;
+  const { THREE, scene, units } = t, FH = 3.3, st = ma => (Q.can[ma] || { st: 'na' }).st;
+  // --- Sky Tower B: dựng từng tầng theo mặt bằng ---
+  const P = Q.towerB.plans, ref = P['msq-t10'];
+  const px = (pl, x, y) => [x / 100 * pl.w, y / 100 * pl.h];
+  let bb = [1e9, -1e9, 1e9, -1e9]; ref.units.forEach(u => poly(u.s).forEach(([x, y]) => { const [a, b] = px(ref, x, y); bb = [Math.min(bb[0], a), Math.max(bb[1], a), Math.min(bb[2], b), Math.max(bb[3], b)] }));
+  const SC = 62 / (bb[1] - bb[0]), CX = (bb[0] + bb[1]) / 2, CZ = (bb[2] + bb[3]) / 2;
+  const ssmBB = [122, 887, 108, 428];   // khung toà nhà trên ảnh mặt bằng SM Group 971×483
+  const toW = (pl, x, y) => { let [a, b] = px(pl, x, y); if (pl.w < 1200) { a = bb[0] + (a - ssmBB[0]) / (ssmBB[1] - ssmBB[0]) * (bb[1] - bb[0]); b = bb[2] + (b - ssmBB[2]) / (ssmBB[3] - ssmBB[2]) * (bb[3] - bb[2]) } return [(a - CX) * SC, (b - CZ) * SC] };
+  const TB = new THREE.Group(); TB.position.set(0, 0, 0); scene.add(TB);
+  const de = boxM(THREE, 66, FH * 2, (bb[3] - bb[2]) * SC + 4, C3.khoi); de.position.y = FH; TB.add(de);
+  for (let f = 3; f <= 21; f++) {
+    const g = groupOf(f); if (!g) continue; const pl = P[g.plan]; if (!pl) continue;
+    const pad = String(f).padStart(2, '0');
+    pl.units.forEach(u => {
+      const ma = u.ma || `HH4-3-${pad}-${u.c.replace('D', '')}`;
+      if (u.ma && f === 21) return;   // tầng trên của duplex 20–21 đã dựng cao 2 tầng ở tầng 20
+      const pts = poly(u.s).map(([x, y]) => toW(pl, x, y)); if (pts.length < 3) return;
+      const dup = /Duplex/.test(u.t) && (f === 18 || f === 20);
+      const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)));
+      const gg = new THREE.ExtrudeGeometry(sh, { depth: FH * (dup ? 2 : 1) - .35, bevelEnabled: false }); gg.rotateX(-Math.PI / 2);
+      const s0 = st(ma), m = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ color: C3[s0], transparent: true }));
+      m.position.y = (f - 1) * FH; m.userData = { ma, st: s0, l: u.t, net: u.net, img: u.img, B: 1 };
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(gg, 30), t.lineMat)); TB.add(m); units.push(m);
+    });
+  }
+  const mai = boxM(THREE, 64, 1.2, (bb[3] - bb[2]) * SC + 2, C3.khoi); mai.position.y = 21 * FH + .6; TB.add(mai);
+  const lbB = nhan(THREE, 'Sky Tower B'); lbB.position.set(0, 22 * FH + 9, 0); TB.add(lbB);
+  // --- Sky Tower A: đã bán hết ---
+  const TA = boxM(THREE, 58, 16 * FH, 24, C3.khoi); TA.position.set(-120, 8 * FH, 10); TA.userData.A = 1; scene.add(TA); T3.TA = [TA];
+  const lbA = nhan(THREE, 'Sky Tower A · đã bán', 210); lbA.position.set(-120, 16 * FH + 9, 10); scene.add(lbA); T3.TA.push(lbA);
+  // --- Thấp tầng: mỗi dãy một hàng lô ---
+  const LW = 6.4, DEP = 14, HT = 3.6; T3.lbTh = [];
+  const day = (k, z, quay, x0) => {
+    const los = Q.khoi[k], G = new THREE.Group(); G.position.set(x0, 0, z); scene.add(G);
+    los.forEach((u, i) => {
+      const x = (i - (los.length - 1) / 2) * LW;
+      const add = (ma, y0, h, l, kk) => { const s0 = st(ma), m = boxM(THREE, LW - .5, h - .3, DEP, C3[s0]); m.position.set(x, y0 + h / 2, 0); m.userData = { ma, st: s0, l, k: kk, th: 1 }; G.add(m); units.push(m) };
+      add(u.tm, 0, 2 * HT, 'Shop TMDV', u.k);
+      if (u.k === 'sd') { add(u.c3, 2 * HT, FH, 'Simplex', 'sd'); add(u.c4, 2 * HT + FH, 2 * FH, 'Duplex', 'sd') }
+      else add(u.c3, 2 * HT, 3 * FH, 'Triplex', 't');
+    });
+    const lb = nhan(THREE, 'Dãy ' + k, 90); lb.position.set(x0 + (quay ? 1 : -1) * ((los.length / 2) * LW + 14), 12, z); scene.add(lb); T3.lbTh.push(lb);
+  };
+  day('HH5-2', 95, 0, 0); day('HH5-3', 125, 0, 0); day('HH6-2', -95, 1, 0); day('HH6-3', -125, 1, 0);
+  const lR = nhan(THREE, 'River Quarter', 130); lR.position.set(0, 26, 110); scene.add(lR);
+  const lP = nhan(THREE, 'Park Quarter', 130); lP.position.set(0, 26, -110); scene.add(lP); T3.lbTh.push(lR, lP);
+  loc3d();
+}
+function loc3d() {
+  if (!T3) return;
+  T3.units.forEach(m => { const d = m.userData, okK = f3 !== 'B' || d.B, okT = f3 !== 'th' || d.th, okC = f3 !== 'con' || d.st === 'con' || d.st === 'check';
+    m.visible = !!(okK && okT); m.material.opacity = okC ? 1 : .12; m.children.forEach(c => c.visible = okC) });
+  (T3.TA || []).forEach(o => o.visible = f3 === 'all'); (T3.lbTh || []).forEach(o => o.visible = f3 !== 'B');
+}
+document.querySelector('.g3bar').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; f3 = b.dataset.f;
+  document.querySelectorAll('.g3bar button').forEach(x => x.setAttribute('aria-pressed', x === b)); loc3d();
+  if (T3) { const c = T3.cam, tg = T3.ctl.target; if (f3 === 'B') { tg.set(0, 35, 0); c.position.set(110, 90, 140) } else if (f3 === 'th') { tg.set(0, 5, 0); c.position.set(150, 260, 260) } else { tg.set(0, 20, 0); c.position.set(260, 230, 330) } } });
+
 fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).then(q => {
   Q = q; window.SB_Q = q;
   const av = Object.entries(q.available), gia = av.map(([, e]) => e.gia).filter(Boolean);
   const dem = p => av.filter(([m]) => m.startsWith(p)).length, gB = av.filter(([m, e]) => m.startsWith('HH4') && e.gia && !e.gia_la_vay).map(([, e]) => e.gia), gT = av.filter(([m, e]) => !m.startsWith('HH4') && e.gia).map(([, e]) => e.gia);
   $('kv').innerHTML = `<div><b>${dem('HH5')}</b><span>căn River Quarter (HH5) trong quỹ đại lý</span></div><div><b>${dem('HH6')}</b><span>căn Park Quarter (HH6)</span></div><div><b>${dem('HH4')}</b><span>căn Sky Tower B · giá từ ${gB.length ? ty(Math.min(...gB)) : '–'}</span></div><div><b>${gT.length ? ty(Math.min(...gT)) : '–'}</b><span>thấp tầng giá từ (gồm VAT + KPBT)</span></div>`;
   $('upd').innerHTML = `Còn <b>${av.length}</b> căn · cập nhật ${esc(q.updated)}`;
-  setV('river');
+  setV('3d');
   const h = decodeURIComponent(location.hash.slice(1)); if (h) tim(h);
 }).catch(() => { $('grid').innerHTML = '<p class="note">Chưa tải được quỹ căn, vui lòng thử lại.</p>' });
 </script>
