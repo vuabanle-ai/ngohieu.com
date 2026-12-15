@@ -1,1 +1,12424 @@
-{"ver": 0, "updated": "", "available": {}, "check": {}, "sold": {}}
+{
+"ver": 1,
+"updated": "06:07 16/12/2026",
+"nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
+"doc_duoc": [
+"BAM Group",
+"GI Realty",
+"Global Homes",
+"Golden Land",
+"Hợp Long",
+"KHP",
+"MDLand",
+"MGLand",
+"MICC",
+"Mega Realty",
+"Minh Minh",
+"Newstarland",
+"Ngọc Phương Đông",
+"Novasky",
+"Saigon Group",
+"Sao Vàng",
+"Thiên Phúc",
+"Tân Thời Đại",
+"VNR",
+"VNX",
+"VSR",
+"Vietnam Groove",
+"Vietstarland",
+"Đông Tây Land"
+],
+"available": {
+"AS47-36": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.0",
+"tcbg": "Giãn xây",
+"gia": 8540530081
+},
+"AS48-19": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "185,4",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 7303229039,
+"bg": {
+"tttd": 7275264094,
+"tts": 6857887297,
+"vay": 7448721427
+},
+"quy": "Độc quyền KHP"
+},
+"AS48-34": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6004965862,
+"quy": "Độc quyền KHP"
+},
+"AS48-40": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6126008116,
+"quy": "Độc quyền KHP"
+},
+"AS48-46": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6204941475,
+"quy": "Độc quyền KHP"
+},
+"AS48A-05": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 6784659606,
+"quy": "Độc quyền KHP"
+},
+"AS48A-18": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"huong": "ĐB",
+"gia": 6168983878,
+"bg": {
+"tts": 5788000000,
+"vay": 6311000000
+},
+"quy": "Độc quyền MICC"
+},
+"AS48A-20": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 6044432541,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6044432541,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 6126865245,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS48A-27": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "Xẻ khe",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn xây",
+"gia": 10025152857
+},
+"AS48A-30": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "150.4",
+"tcbg": "Giãn Xây",
+"huong": "Đông Bắc",
+"gia": 7740514915,
+"quy": "Độc quyền KHP"
+},
+"AS48A-50": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6165474796,
+"quy": "Độc quyền KHP"
+},
+"AS50-18": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6165474796,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6165474796,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 6248888413,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS50-34": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6480882111
+},
+"AS50-42": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "150.4",
+"tcbg": "Giãn xây",
+"gia": 8119395038,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 8119395038,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 8249187311,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS50-46": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "150.20",
+"tcbg": "Giãn xây",
+"gia": 6328793016,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 6328793016,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 6328793016,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 6328793016,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS50-51": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 7345814695,
+"quy": "Độc quyền KHP"
+},
+"AS50-53": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.8",
+"tcbg": "Giãn xây",
+"gia": 7404155062,
+"quy": "Độc quyền KHP"
+},
+"AS51-02": {
+"src": [
+"KHP",
+"MDLand"
+],
+"loai": "LK góc",
+"dt": "81.4",
+"dtxd": "226.5",
+"tcbg": "Giãn xây",
+"gia": 11129851182,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "MDLand",
+"gia": 11019409924,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 11129851182,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS51-31": {
+"src": [
+"KHP",
+"Tân Thời Đại",
+"VNR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7602353515,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 7602353515,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 7602353515,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VNR",
+"gia": 7602353515,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS51-33": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 7562905015
+},
+"AS51-36": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 6066444043,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6066444043,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 6148881802,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 6148881802,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS51-40": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6086541504,
+"quy": "Độc quyền KHP"
+},
+"AS52-02": {
+"src": [
+"KHP"
+],
+"loai": "LK góc",
+"dt": "80.9",
+"dtxd": "226.5",
+"tcbg": "Giãn xây",
+"gia": 11074808585,
+"quy": "Độc quyền KHP"
+},
+"AS52-14": {
+"src": [
+"MDLand"
+],
+"loai": "LK - xẻ khe",
+"dt": "80.0",
+"dtxd": "150.4",
+"tcbg": "Giãn xây",
+"gia": 7288334490,
+"bg": {
+"tts": 6789661073,
+"vay": 7242215485
+}
+},
+"AS52-15": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8857655193,
+"quy": "Độc quyền KHP"
+},
+"AS52-20": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6044432541,
+"quy": "Độc quyền KHP"
+},
+"AS52-28": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "150.4",
+"tcbg": "Giãn Xây",
+"huong": "Đông Bắc",
+"gia": 7740514915,
+"quy": "Độc quyền KHP"
+},
+"AS52-40": {
+"src": [
+"VSR"
+],
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6168983878
+},
+"AS52-46": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6165474796,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6165474796,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 6248888413,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 6248888413,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS52-48": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6123361582,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6123361582,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 6206765529,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 6206765529,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS52A-03": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6959891095,
+"bg": {
+"tttd": 6934000000,
+"tts": 6545000000,
+"vay": 7115000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS52A-27": {
+"src": [
+"Newstarland"
+],
+"loai": "Xẻ khe",
+"dtxd": "190.9",
+"tcbg": "Giãn xây",
+"gia": 9529001842,
+"bg": {
+"tttd": 9490000000,
+"tts": 8909000000,
+"vay": 9761000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"AS52A-40": {
+"src": [
+"Đông Tây Land"
+],
+"dtxd": "150.20",
+"tcbg": "Giãn xây",
+"gia": 6208936112
+},
+"AS52A-55": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7487894661,
+"quy": "Độc quyền KHP"
+},
+"AS54-35": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "188.3",
+"tcbg": "Giãn xây",
+"gia": 7759613468,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 7759613468,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 7858359343,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS54-37": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 7731859833,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 7731859833,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 7830599334,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS54-45": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn Xây",
+"gia": 7772054752,
+"quy": "Độc quyền KHP"
+},
+"AS54-49": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 7724694737,
+"quy": "Độc quyền KHP"
+},
+"AS54-53": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "185.8",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 7783035186,
+"quy": "Độc quyền KHP"
+},
+"AS55-14": {
+"src": [
+"Đông Tây Land"
+],
+"dtxd": "150.40",
+"tcbg": "Giãn xây",
+"gia": 7524026917
+},
+"AS56-13": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8933431216,
+"quy": "Độc quyền KHP"
+},
+"AS60-01": {
+"src": [
+"KHP"
+],
+"loai": "Góc",
+"dt": "93.0",
+"dtxd": "274.0",
+"tcbg": "Giãn xây",
+"gia": 12850350579,
+"quy": "Độc quyền KHP"
+},
+"AS60-26": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 5967184444,
+"quy": "Độc quyền KHP"
+},
+"AS60-30": {
+"src": [
+"KHP",
+"Ngọc Phương Đông"
+],
+"loai": "LK XẺ KHE",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 7618032870,
+"quy": "Độc quyền KHP, Ngọc Phương Đông",
+"offers": [
+{
+"src": "KHP",
+"gia": 7618032870,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Ngọc Phương Đông",
+"gia": 7720372553,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS60-42": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 7870619618,
+"quy": "Độc quyền KHP"
+},
+"AS61-20": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "144.0",
+"tcbg": "Giãn xây",
+"gia": 5950186831,
+"quy": "Độc quyền KHP"
+},
+"AS61-22": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6031644776,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 6031644776,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 6031644776,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 6031644776,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS61-30": {
+"src": [
+"MICC"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"huong": "ĐB",
+"gia": 7656448979,
+"bg": {
+"tts": 7150000000,
+"vay": 7845000000
+},
+"quy": "Độc quyền MICC"
+},
+"AS61-42": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80",
+"dtxd": "144,2",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 7912143598,
+"bg": {
+"tttd": 7879126937,
+"tts": 7386353279,
+"vay": 8083637312
+},
+"quy": "Độc quyền KHP"
+},
+"AS62-02": {
+"src": [
+"KHP",
+"VNR"
+],
+"loai": "LK",
+"dt": "74.7",
+"dtxd": "210.0",
+"tcbg": "Giãn xây",
+"gia": 10949964756,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "KHP",
+"gia": 10949964756,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VNR",
+"gia": 10949964756,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS62-22": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "144.20",
+"tcbg": "Giãn xây",
+"gia": 5991692474,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 5991692474,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 5991692474,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 5991692474,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS62-42": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn Xây",
+"huong": "Đông Bắc",
+"gia": 7744326245,
+"quy": "Độc quyền KHP"
+},
+"AS62-44": {
+"src": [
+"MICC"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "144.1",
+"tcbg": "Giãn xây",
+"huong": "ĐB",
+"gia": 7847262675,
+"bg": {
+"tts": 7326000000,
+"vay": 8042000000
+},
+"quy": "Độc quyền MICC"
+},
+"AS63-19": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7057335436,
+"quy": "Độc quyền KHP"
+},
+"AS63-28": {
+"src": [
+"Golden Land"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6351263119,
+"bg": {
+"tttd": 6326157919,
+"tts": 5951462820,
+"vay": 6501015632
+}
+},
+"AS63-29": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "184.0",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 9616369005,
+"bg": {
+"tttd": 9577000000,
+"tts": 8984000000,
+"vay": 9853000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS63-33": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 7195856615,
+"bg": {
+"tttd": 7168000000,
+"tts": 6758000000,
+"vay": 7360000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS63-35": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 8846953106,
+"bg": {
+"tttd": 8811000000,
+"tts": 8278000000,
+"vay": 9059000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS63-37": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 8847910347,
+"bg": {
+"tttd": 8812000000,
+"tts": 8279000000,
+"vay": 9061000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS63-41": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "184.0",
+"tcbg": "Giãn xây",
+"gia": 12874315820
+},
+"AS63-53": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "60.0",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 8666618776,
+"quy": "Độc quyền KHP"
+},
+"AS64-01": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề góc",
+"dt": "90.5",
+"dtxd": "274.0",
+"tcbg": "Giãn xây",
+"gia": 12393338244,
+"quy": "Độc quyền KHP"
+},
+"AS64-25": {
+"src": [
+"KHP",
+"VNR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 7862905982,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "KHP",
+"gia": 7862905982,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VNR",
+"gia": 7862905982,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS64-27": {
+"src": [
+"VNR"
+],
+"loai": "LK",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"quy": "Độc quyền VNR"
+},
+"AS66-30": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "156.5",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 7528167531,
+"quy": "Độc quyền KHP"
+},
+"AS66-32": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.0",
+"tcbg": "Giãn xây",
+"gia": 8598552853,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 8598552853,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 8733118724,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS68-09": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6428773226,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6428773226,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 6510057374,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS68-13": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8004807188,
+"quy": "Độc quyền KHP"
+},
+"AS69-13": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn Xây",
+"gia": 7929031164,
+"quy": "Độc quyền KHP"
+},
+"AS69-23": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "198.0",
+"tcbg": "Giãn xây",
+"gia": 6618213207,
+"quy": "Độc quyền KHP"
+},
+"AS69-29": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8459463336,
+"quy": "Độc quyền KHP"
+},
+"AS69-33": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6701828339,
+"bg": {
+"tttd": 6677000000,
+"tts": 6313000000,
+"vay": 6847000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS70-01": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "274.9",
+"tcbg": "Giãn xây",
+"gia": 12286287738
+},
+"AS70-24": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 5471914236,
+"quy": "Độc quyền KHP"
+},
+"AS70-26": {
+"src": [
+"Hợp Long"
+],
+"loai": "LK",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 5958056554
+},
+"AS70-29": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8232135262,
+"quy": "Độc quyền KHP"
+},
+"AS70-33": {
+"src": [
+"KHP",
+"MICC"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 6523493256,
+"quy": "Độc quyền KHP, MICC",
+"offers": [
+{
+"src": "KHP",
+"gia": 6523493256,
+"tcbg": "Giãn Xây"
+},
+{
+"src": "MICC",
+"gia": 6605942896,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS70-41": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 8741686626,
+"bg": {
+"tttd": 8707000000,
+"tts": 8188000000,
+"vay": 8949000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS70-42": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "157.0",
+"tcbg": "Giãn xây",
+"gia": 7167426485,
+"quy": "Độc quyền KHP"
+},
+"AS70-43": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 8741686626,
+"bg": {
+"tttd": 8707000000,
+"tts": 8188000000,
+"vay": 8949000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS71-20": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 5645251313,
+"quy": "Độc quyền KHP"
+},
+"AS71-25": {
+"src": [
+"BAM Group"
+],
+"loai": "197.7",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6653885578
+},
+"AS71-27": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 8511561372,
+"bg": {
+"tttd": 8477000000,
+"tts": 7976000000,
+"vay": 8712000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS71-29": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8383687312,
+"quy": "Độc quyền KHP"
+},
+"AS71-37": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6665573221,
+"quy": "Độc quyền KHP"
+},
+"AS71-39": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6665573221,
+"quy": "Độc quyền KHP"
+},
+"AS71-45": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6845656623,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS72-13": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8004807188,
+"quy": "Độc quyền KHP"
+},
+"AS72-18": {
+"src": [
+"Thiên Phúc"
+],
+"loai": "Giãn xây",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "LK",
+"gia": 6177028222,
+"bg": {
+"tts": 6059417011,
+"vay": 5777433506
+},
+"quy": "Độc quyền Thiên Phúc"
+},
+"AS72-20": {
+"src": [
+"Thiên Phúc"
+],
+"loai": "Giãn xây",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "LK",
+"gia": 6177028222,
+"bg": {
+"tts": 6059417011,
+"vay": 5777433506
+},
+"quy": "Độc quyền Thiên Phúc"
+},
+"AS72-25": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6749771099,
+"bg": {
+"tttd": 6725000000,
+"tts": 6357000000,
+"vay": 6897000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS72-32": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK xẻ khe",
+"dt": "80.0",
+"dtxd": "156.5",
+"tcbg": "Giãn xây",
+"gia": 7104279799,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 7104279799,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 7198876564,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS72-44": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "156.5",
+"tcbg": "Giãn xây",
+"gia": 7454571293,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS73-02": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền kề - Góc",
+"dt": "109.9",
+"dtxd": "308.6",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 15339261740,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 15339261740,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 15572968367,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 15572968367,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS73-05": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "197.7",
+"tcbg": "Giãn Xây",
+"huong": "TÂY NAM",
+"gia": 7325084239,
+"bg": {
+"tttd": 7287000000,
+"tts": 6887000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"AS73-09": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7281253422,
+"quy": "Độc quyền KHP"
+},
+"AS73-15": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7707493480,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 7707493480,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 7804511774,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS73-16": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6441741553,
+"quy": "Độc quyền KHP"
+},
+"AS73-19": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7804511774,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS73-21": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7707493480,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 7707493480,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 7804511774,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS73-22": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6715366025,
+"quy": "Độc quyền KHP"
+},
+"AS73-25": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"huong": "TN",
+"gia": 7948340059,
+"bg": {
+"tts": 7461000000,
+"vay": 8130000000
+},
+"quy": "Độc quyền MICC"
+},
+"AS73-41": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "196.8",
+"tcbg": "Giãn xây",
+"gia": 12854472379,
+"quy": "Độc quyền KHP"
+},
+"AS73-45": {
+"src": [
+"Golden Land",
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 9365093940,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 9365093940,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Golden Land",
+"gia": 9504508352,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS73-53": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 9317733923,
+"quy": "Độc quyền KHP"
+},
+"AS74-09": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn Xây",
+"gia": 6405779564,
+"quy": "Độc quyền KHP"
+},
+"AS74-19": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.8",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6923503161,
+"bg": {
+"tttd": 6897000000,
+"tts": 6509000000,
+"vay": 7079000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS74-24": {
+"src": [
+"Novasky"
+],
+"loai": "LK",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6049126974,
+"bg": {
+"tttd": 6025000000,
+"tts": 5677000000,
+"vay": 6188000000
+},
+"quy": "Độc quyền Novasky"
+},
+"AS74-25": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "185.8",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 7214715082,
+"quy": "Độc quyền KHP"
+},
+"AS74-27": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 7298454680,
+"quy": "Độc quyền KHP"
+},
+"AS74-28": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6248888413,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 6248888413,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 6248888413,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 6248888413,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS74-29": {
+"src": [
+"KHP"
+],
+"loai": "LK GÓC",
+"dt": "76.0",
+"dtxd": "232.3",
+"tcbg": "Giãn xây",
+"gia": 12180616148,
+"quy": "Độc quyền KHP"
+},
+"AS75-05": {
+"src": [
+"KHP"
+],
+"loai": "DÃY HOT THÔNG THOÁNG, GIÁ MỀM",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 6338813168,
+"quy": "Độc quyền KHP"
+},
+"AS75-07": {
+"src": [
+"KHP"
+],
+"loai": "DÃY THOÁNG, HÀNG HOT GẦN CÔNG VIÊN",
+"dt": "60.0",
+"dtxd": "188.3",
+"tcbg": "Giãn xây",
+"gia": 6338813168,
+"quy": "Độc quyền KHP"
+},
+"AS75-13": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8024118920,
+"quy": "Độc quyền KHP"
+},
+"AS75-23": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 7103719379,
+"bg": {
+"tttd": 7077000000,
+"tts": 6677000000,
+"vay": 7263000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS75-25": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.8",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 7259102493,
+"bg": {
+"tttd": 7231000000,
+"tts": 6818000000,
+"vay": 7424000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS76-13": {
+"src": [
+"MICC"
+],
+"loai": "Xẻ khe",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn xây",
+"huong": "TN",
+"gia": 8224958857,
+"bg": {
+"tts": 7707000000,
+"vay": 8418000000
+},
+"quy": "Độc quyền MICC"
+},
+"AS77-01": {
+"src": [
+"MICC"
+],
+"loai": "Góc",
+"dt": "84.0",
+"dtxd": "250.0",
+"tcbg": "Giãn xây",
+"huong": "TN",
+"gia": 11741846742,
+"bg": {
+"tts": 10991000000,
+"vay": 12023000000
+},
+"quy": "Độc quyền MICC"
+},
+"AS77-07": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "188.3",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6515962180,
+"bg": {
+"tttd": 6492000000,
+"tts": 6135000000,
+"vay": 6659000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS77-09": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6536144852,
+"bg": {
+"tttd": 6512000000,
+"tts": 6152000000,
+"vay": 6680000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS77-17": {
+"src": [
+"KHP"
+],
+"loai": "DÃY THOÁNG, HÀNG HOT GẦN CÔNG VIÊN",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 6919574556,
+"quy": "Độc quyền KHP"
+},
+"AS77-20": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 5807628214,
+"quy": "Độc quyền KHP"
+},
+"AS77-26": {
+"src": [
+"KHP"
+],
+"loai": "DÃY SIÊU HOT, GIÁ RẺ PHÙ HỢP TÀI CHÍNH",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 5968141465,
+"quy": "Độc quyền KHP"
+},
+"AS77-32": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.4",
+"tcbg": "Giãn xây",
+"gia": 6877789070,
+"quy": "Độc quyền KHP"
+},
+"AS77-36": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 7231075075,
+"quy": "Độc quyền KHP"
+},
+"AS77-50": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 7231075075,
+"quy": "Độc quyền KHP"
+},
+"AS79-05": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 6642579559,
+"quy": "Độc quyền KHP"
+},
+"AS79-07": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "188.3",
+"tcbg": "Giãn xây",
+"gia": 6670333193,
+"quy": "Độc quyền KHP"
+},
+"AS79-11": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"huong": "TN",
+"gia": 6768120048,
+"bg": {
+"tts": 6368000000,
+"vay": 6917000000
+},
+"quy": "Độc quyền MICC"
+},
+"AS79-13": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 8327223019,
+"quy": "Độc quyền KHP"
+},
+"AS79-18": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 5849741428,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 5849741428,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 5929270071,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS79-26": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn Xây",
+"huong": "Đông Bắc",
+"gia": 5770808068,
+"quy": "Độc quyền KHP"
+},
+"AS79-28": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "150.4",
+"tcbg": "Giãn xây",
+"gia": 7361634899,
+"quy": "Độc quyền KHP"
+},
+"AS79-30": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "150.4",
+"tcbg": "Giãn xây",
+"gia": 7361634899,
+"quy": "Độc quyền KHP"
+},
+"AS79-31": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 10297399532,
+"quy": "Độc quyền KHP"
+},
+"AS79-32": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 5770808068,
+"quy": "Độc quyền KHP"
+},
+"AS79-51": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7151662142
+},
+"AS80-01": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "85.7",
+"dtxd": "261.3",
+"tcbg": "Giãn xây",
+"gia": 12153814548,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS80-03": {
+"src": [
+"Đông Tây Land"
+],
+"dtxd": "189.60",
+"tcbg": "Giãn xây",
+"gia": 6816062810
+},
+"AS80-05": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 6775858661,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS80-07": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "188.3",
+"tcbg": "Giãn xây",
+"gia": 6717693209,
+"quy": "Độc quyền KHP"
+},
+"AS80-22": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 5949120295,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 5949120295,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 5949120295,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 5949120295,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS80-27": {
+"src": [
+"KHP",
+"Vietstarland"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn xây",
+"gia": 8933431216,
+"quy": "Độc quyền KHP, Vietstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 8933431216,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Vietstarland",
+"gia": 9068751461,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS80-32": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 5810274748,
+"quy": "Độc quyền KHP"
+},
+"AS81-41": {
+"src": [
+"KHP"
+],
+"loai": "TRỤC ĐƯỜNG 19M HOT NHẤT GIÃN XÂY, DÃY CH",
+"dt": "96.0",
+"dtxd": "190.9",
+"tcbg": "Giãn xây",
+"gia": 10524727605,
+"quy": "Độc quyền KHP"
+},
+"AS82-07": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 6725815327,
+"quy": "Độc quyền KHP"
+},
+"AS82-11": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 6812314521,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS82-16": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn Xây",
+"huong": "Đông Bắc",
+"gia": 7049712792,
+"quy": "Độc quyền KHP"
+},
+"AS82-22": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 5871253472,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 5871253472,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 5951740173,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS82-30": {
+"src": [
+"Golden Land",
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 7428592916,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 7428592916,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Golden Land",
+"gia": 7528601615,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS82-34": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn Xây",
+"gia": 5792320113,
+"quy": "Độc quyền KHP"
+},
+"AS82-36": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 5871253472,
+"quy": "Độc quyền KHP"
+},
+"AS82-44": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "144.1",
+"tcbg": "Giãn xây",
+"gia": 7680222537,
+"quy": "Độc quyền KHP"
+},
+"AS82-51": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 7194899373
+},
+"AS83-17": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"gia": 7060562827,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS83-18": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 5968265129,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 5968265129,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 5968265129,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 5968265129,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS83-20": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 5831786793,
+"quy": "Độc quyền KHP"
+},
+"AS83-23": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 6820535357,
+"quy": "Độc quyền KHP"
+},
+"AS83-28": {
+"src": [
+"KHP"
+],
+"loai": "LK XẺ KHE",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 7365446229,
+"quy": "Độc quyền KHP"
+},
+"AS83-30": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 7365446229,
+"quy": "Độc quyền KHP"
+},
+"AS83-34": {
+"src": [
+"MDLand"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 5695690554,
+"bg": {
+"tts": 5314895828,
+"vay": 5657350463
+}
+},
+"AS83-39": {
+"src": [
+"Golden Land",
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "60.0",
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"gia": 6971719681,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6971719681,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Golden Land",
+"gia": 7060562827,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS83-44": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "144.1",
+"tcbg": "Giãn Xây",
+"huong": "Đông Bắc",
+"gia": 7617075849,
+"quy": "Độc quyền KHP"
+},
+"AS83-48": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 5967184444,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 5967184444,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 6048169733,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS84-13": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề xẻ khe",
+"dt": "96.0",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 8337921555,
+"quy": "Độc quyền KHP"
+},
+"AS84-44": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80.0",
+"dtxd": "144.1",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 7617075849,
+"quy": "Độc quyền KHP"
+},
+"AS85-07": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 6583735282,
+"quy": "Độc quyền KHP"
+},
+"AS85-21": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 6961658383,
+"quy": "Độc quyền KHP"
+},
+"AS85-34": {
+"src": [
+"KHP"
+],
+"loai": "trục thông",
+"dt": "50.0",
+"dtxd": "144.0",
+"tcbg": "Giãn xây",
+"gia": 5792320113,
+"quy": "Độc quyền KHP"
+},
+"AS85-39": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 7108505587,
+"bg": {
+"tttd": 7082000000,
+"tts": 6682000000,
+"vay": 7268000000
+},
+"quy": "Độc quyền VSR"
+},
+"AS85-45": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7057335436,
+"quy": "Độc quyền KHP"
+},
+"AS86-01": {
+"src": [
+"Novasky"
+],
+"loai": "LK góc",
+"dtxd": "274.0",
+"tcbg": "Giãn xây",
+"gia": 15034878988,
+"bg": {
+"tttd": 14972000000,
+"tts": 14040000000,
+"vay": 15407000000
+},
+"quy": "Độc quyền Novasky"
+},
+"AS86-11": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 8383415706,
+"quy": "Độc quyền KHP"
+},
+"AS86-15": {
+"src": [
+"KHP",
+"MGLand"
+],
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "184.0",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 12414000000,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "MGLand",
+"gia": 12414000000,
+"tcbg": "LK"
+},
+{
+"src": "KHP",
+"gia": 12414000000,
+"tcbg": "Giãn xây"
+}
+]
+},
+"AS86-17": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"gia": 8913480152,
+"quy": "Độc quyền KHP"
+},
+"AS86-19": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 8991738632,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"AS86-51": {
+"src": [
+"Novasky"
+],
+"loai": "LK",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 8990781392,
+"bg": {
+"tttd": 8954000000,
+"tts": 8410000000,
+"vay": 9208000000
+},
+"quy": "Độc quyền Novasky"
+},
+"TL-12": {
+"src": [
+"VSR"
+],
+"loai": "SL",
+"dt": "112.0",
+"dtxd": "153.3",
+"tcbg": "Hoàn thiện",
+"huong": "Đông",
+"gia": 14693211801,
+"bg": {
+"tttd": 14620000000,
+"tts": 13520000000,
+"vay": 15132000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL-32": {
+"src": [
+"KHP"
+],
+"loai": "Góc",
+"dt": "149.0",
+"dtxd": "197.8",
+"tcbg": "Hoàn thiện",
+"gia": 21823734027,
+"quy": "Độc quyền KHP"
+},
+"TL1-04": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "84.0",
+"dtxd": "272.0",
+"tcbg": "Thô",
+"gia": 14088827676,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"TL1-08": {
+"src": [
+"KHP",
+"MGLand"
+],
+"loai": "LK",
+"dt": "84.0",
+"dtxd": "272.0",
+"tcbg": "Thô",
+"huong": "Đông Bắc",
+"gia": 15293000000,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "MGLand",
+"gia": 15293000000,
+"tcbg": "LK"
+},
+{
+"src": "KHP",
+"gia": 15293000000,
+"tcbg": "Thô"
+}
+]
+},
+"TL1-28": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "84.0",
+"dtxd": "272.0",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 13745297407,
+"bg": {
+"tttd": 13676000000,
+"tts": 12650000000,
+"vay": 14156000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL10-03": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-04": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"gia": 8509942111,
+"quy": "Độc quyền KHP"
+},
+"TL10-06": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-08": {
+"src": [
+"MICC",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"huong": "Đ",
+"gia": 8676265352,
+"bg": {
+"tts": 7255000000,
+"vay": 8121000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL10-104": {
+"src": [
+"KHP",
+"VNR"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.0",
+"tcbg": "Thô",
+"gia": 8716198261,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "KHP",
+"gia": 8716198261,
+"tcbg": "Thô"
+},
+{
+"src": "VNR",
+"gia": 8716198261,
+"tcbg": "Thô"
+}
+]
+},
+"TL10-107": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80",
+"dtxd": "145,4",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7635842521,
+"bg": {
+"tttd": 7597462548,
+"tts": 7024641448,
+"vay": 7835592847
+},
+"quy": "Độc quyền KHP"
+},
+"TL10-12": {
+"src": [
+"MICC",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"huong": "Đ",
+"gia": 8102666097,
+"bg": {
+"tts": 6774000000,
+"vay": 7583000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL10-121": {
+"src": [
+"Novasky"
+],
+"loai": "LK góc",
+"dtxd": "245.2",
+"tcbg": "Thô",
+"gia": 13764172129,
+"bg": {
+"tttd": 13695000000,
+"tts": 12667000000,
+"vay": 14175000000
+},
+"quy": "Độc quyền Novasky"
+},
+"TL10-13": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-14": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239,3",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 8216481608,
+"bg": {
+"tttd": 7765103282,
+"tts": 7180630181,
+"vay": 8008434242
+},
+"quy": "Độc quyền KHP"
+},
+"TL10-15": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-16": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-17": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-19": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-20": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-22": {
+"src": [
+"Tân Thời Đại",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "228.9",
+"tcbg": "Thô",
+"gia": 11557238472
+},
+"TL10-23": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-24": {
+"src": [
+"Tân Thời Đại",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"gia": 8717420986
+},
+"TL10-26": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-27": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-28": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239,3",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 8216481608,
+"bg": {
+"tttd": 7765103282,
+"tts": 7180630181,
+"vay": 8008434242
+},
+"quy": "Độc quyền KHP"
+},
+"TL10-30": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-32": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-34": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239,3",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 8273954554,
+"bg": {
+"tttd": 7819444983,
+"tts": 7230917351,
+"vay": 8064478847
+},
+"quy": "Độc quyền KHP"
+},
+"TL10-35": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-36": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8168778651,
+"quy": "Độc quyền KHP"
+},
+"TL10-38": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-39": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-40": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-42": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-44": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-46": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-47": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-48": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"huong": "ĐÔNG",
+"gia": 8112103901,
+"quy": "Độc quyền KHP"
+},
+"TL10-49": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-50": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-51": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-52": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-53": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-54": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-55": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-56": {
+"src": [
+"Minh Minh",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"huong": "NAM",
+"gia": 8216481608,
+"bg": {
+"tttd": 7396000000,
+"tts": 6852000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL10-57": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-58": {
+"src": [
+"Minh Minh",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"huong": "NAM",
+"gia": 8216481608,
+"bg": {
+"tttd": 7396000000,
+"tts": 6852000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL10-59": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-62": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 8216481608,
+"bg": {
+"tttd": 7765000000,
+"tts": 7181000000,
+"vay": 8038000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL10-63": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-64": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-65": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-66": {
+"src": [
+"MDLand",
+"Đông Tây Land"
+],
+"loai": "LK - Xẻ khe",
+"tcbg": "Thô",
+"bg": {
+"tts": 9106000000
+}
+},
+"TL10-67": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-68": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-69": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-70": {
+"src": [
+"Minh Minh",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"huong": "NAM",
+"gia": 8102666097,
+"bg": {
+"tttd": 7294000000,
+"tts": 6757000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL10-71": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-73": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-74": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239,3",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 8273954554,
+"bg": {
+"tttd": 7819444983,
+"tts": 7230917351,
+"vay": 8064478847
+},
+"quy": "Độc quyền KHP"
+},
+"TL10-76": {
+"src": [
+"KHP",
+"VSR",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 8056543828,
+"quy": "Độc quyền KHP, VSR",
+"offers": [
+{
+"src": "KHP",
+"gia": 8056543828,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
+"gia": 8217611986,
+"tcbg": "Thô"
+}
+]
+},
+"TL10-77": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-79": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-80": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-81": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL10-94": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "228,1",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10525357224,
+"bg": {
+"tttd": 10472444224,
+"tts": 9682717704,
+"vay": 10800692975
+},
+"quy": "Độc quyền KHP"
+},
+"TL11-03": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 7009919426,
+"quy": "Độc quyền KHP"
+},
+"TL11-106": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "228,1",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 11807870559,
+"bg": {
+"tttd": 11748576496,
+"tts": 10863612607,
+"vay": 12116824942
+},
+"quy": "Độc quyền KHP"
+},
+"TL11-121": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "Góc",
+"dt": "152.6",
+"dtxd": "462.0",
+"tcbg": "Thô",
+"gia": 28509073839
+},
+"TL11-125": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "267.2",
+"tcbg": "Thô",
+"gia": 12195610473,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"TL11-139": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "80.0",
+"dtxd": "262.9",
+"tcbg": "Thô",
+"huong": "TÂY BẮC",
+"gia": 12152079132,
+"quy": "Độc quyền KHP"
+},
+"TL11-145": {
+"src": [
+"Minh Minh"
+],
+"loai": "Xẻ khe",
+"dt": "128",
+"dtxd": "269.1",
+"tcbg": "Thô",
+"huong": "TÂY BẮC",
+"gia": 16918625247,
+"bg": {
+"tttd": 16803000000,
+"tts": 15568000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL11-146": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 9044635294,
+"bg": {
+"tttd": 8999000000,
+"tts": 8323000000,
+"vay": 9315000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL11-147": {
+"src": [
+"Minh Minh"
+],
+"loai": "Xẻ khe",
+"dt": "128",
+"dtxd": "269.1",
+"tcbg": "Thô",
+"huong": "TÂY BẮC",
+"gia": 16918625247,
+"bg": {
+"tttd": 16803000000,
+"tts": 15568000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL11-15": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "159.0",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6783369390,
+"quy": "Độc quyền KHP"
+},
+"TL11-151": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "281.1",
+"tcbg": "Thô",
+"huong": "ĐN",
+"gia": 12336328067,
+"bg": {
+"tts": 11352000000,
+"vay": 12704000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL11-158": {
+"src": [
+"Newstarland"
+],
+"loai": "LK đường 19m",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 9215274281,
+"bg": {
+"tttd": 9169000000,
+"tts": 8479000000,
+"vay": 9490000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"TL11-160": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 9159145346,
+"bg": {
+"tttd": 9113000000,
+"tts": 8428000000,
+"vay": 9433000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL11-164": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "161.6",
+"dtxd": "501.0",
+"tcbg": "Thô",
+"gia": 26376624462,
+"quy": "Độc quyền KHP"
+},
+"TL11-21": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80",
+"dtxd": "149,6",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 8747311091,
+"bg": {
+"tttd": 8703400536,
+"tts": 8048035511,
+"vay": 8976199285
+},
+"quy": "Độc quyền KHP"
+},
+"TL11-35": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6865162351
+},
+"TL11-53": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "149.6",
+"tcbg": "Thô",
+"gia": 8531136202,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 8531136202,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 8681876776,
+"tcbg": "Thô"
+}
+]
+},
+"TL11-71": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "159,3",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 6783369390,
+"bg": {
+"tttd": 6749376230,
+"tts": 6242028310,
+"vay": 6960928255
+},
+"quy": "Độc quyền KHP"
+},
+"TL11-73": {
+"src": [
+"Vietstarland"
+],
+"loai": "LK",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6824265904,
+"bg": {
+"tts": 6279000000
+},
+"quy": "Độc quyền Vietstarland"
+},
+"TL11-75": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 6646263967,
+"quy": "Độc quyền KHP"
+},
+"TL11-77": {
+"src": [
+"KHP"
+],
+"loai": "LK áp góc. đường 19m",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 6686670114,
+"quy": "Độc quyền KHP"
+},
+"TL11-91": {
+"src": [
+"KHP"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "149.6",
+"tcbg": "Thô",
+"gia": 8466486259,
+"quy": "Độc quyền KHP"
+},
+"TL11-93": {
+"src": [
+"Minh Minh"
+],
+"loai": "Xẻ khe",
+"dt": "80",
+"dtxd": "149.6",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 8616442352,
+"bg": {
+"tttd": 8557000000,
+"tts": 7927000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL11-95": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6701576427,
+"bg": {
+"tttd": 6656000000,
+"tts": 6166000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL11-97": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6701576427,
+"bg": {
+"tttd": 6656000000,
+"tts": 6166000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL11-98": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8718843857,
+"quy": "Độc quyền KHP"
+},
+"TL12-01": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-02": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Góc",
+"dt": "83.0",
+"dtxd": "300.5",
+"tcbg": "Thô VOS",
+"gia": 14940553945,
+"quy": "Độc quyền KHP"
+},
+"TL12-03": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-04": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-06": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-08": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-09": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 6294683167,
+"quy": "Độc quyền KHP"
+},
+"TL12-10": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "HÀNG ĐẸP,  THÍCH HỢP ĐẦU TƯ",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8469632896,
+"quy": "Độc quyền KHP"
+},
+"TL12-107": {
+"src": [
+"KHP"
+],
+"loai": "LK XẺ KHE",
+"dt": "80.0",
+"dtxd": "149.6",
+"tcbg": "Thô",
+"gia": 7561388130,
+"quy": "Độc quyền KHP"
+},
+"TL12-11": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-110": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "247,1",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10717705013,
+"bg": {
+"tttd": 10663834999,
+"tts": 9859825042,
+"vay": 10998082794
+},
+"quy": "Độc quyền KHP"
+},
+"TL12-111": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 6129025966,
+"bg": {
+"tts": 5639000000,
+"vay": 6312000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL12-12": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-125": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 5918952980,
+"quy": "Độc quyền KHP"
+},
+"TL12-129": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 5950165239,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 5950165239,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 6047233004,
+"tcbg": "Thô"
+}
+]
+},
+"TL12-13": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-136": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8283742480,
+"quy": "Độc quyền KHP"
+},
+"TL12-14": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-147": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 5950165239,
+"quy": "Độc quyền KHP"
+},
+"TL12-158": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8283742480,
+"quy": "Độc quyền KHP"
+},
+"TL12-16": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-160": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8340311088,
+"quy": "Độc quyền KHP"
+},
+"TL12-162": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8396879692,
+"quy": "Độc quyền KHP"
+},
+"TL12-17": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-18": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-19": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-20": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-21": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-22": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-23": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-24": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8129584299,
+"quy": "Độc quyền KHP"
+},
+"TL12-26": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-27": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-28": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-30": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 8291681142,
+"bg": {
+"tttd": 7836000000,
+"tts": 7246000000,
+"vay": 8111000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL12-31": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-32": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-33": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-34": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 8291681142,
+"bg": {
+"tttd": 7836000000,
+"tts": 7246000000,
+"vay": 8111000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL12-35": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6204508098,
+"quy": "Độc quyền KHP"
+},
+"TL12-36": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-37": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-38": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-39": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "82.0",
+"dtxd": "235.4",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 11057324468,
+"quy": "Độc quyền KHP"
+},
+"TL12-40": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-41": {
+"src": [
+"Vietstarland",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dtxd": "235.4",
+"tcbg": "Thô - VOS",
+"gia": 11078377958,
+"bg": {
+"tts": 9683000000
+},
+"quy": "Độc quyền Vietstarland"
+},
+"TL12-42": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "CĂN GÓC 2 MẶT TIỀN, QUỸ VOS",
+"dt": "83.0",
+"dtxd": "300.5",
+"tcbg": "Thô",
+"gia": 11815749706,
+"quy": "Độc quyền KHP"
+},
+"TL12-43": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-44": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-45": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-46": {
+"src": [
+"MICC",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 8464100070,
+"bg": {
+"tts": 7077000000,
+"vay": 7922000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL12-47": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-50": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-51": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-52": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8129584299,
+"quy": "Độc quyền KHP"
+},
+"TL12-53": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-54": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-55": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-56": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-57": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-58": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8129584299,
+"quy": "Độc quyền KHP"
+},
+"TL12-59": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-60": {
+"src": [
+"Vietstarland",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dtxd": "246.7",
+"tcbg": "Thô - VOS",
+"gia": 8291681142,
+"bg": {
+"tts": 7246000000
+},
+"quy": "Độc quyền Vietstarland"
+},
+"TL12-61": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-62": {
+"src": [
+"Vietstarland",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dtxd": "249.5",
+"tcbg": "Thô - VOS",
+"gia": 8320135020,
+"bg": {
+"tts": 7271000000
+},
+"quy": "Độc quyền Vietstarland"
+},
+"TL12-63": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6123544102,
+"quy": "Độc quyền KHP"
+},
+"TL12-64": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-65": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-66": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8186259050,
+"quy": "Độc quyền KHP"
+},
+"TL12-67": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-68": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-69": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-70": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-71": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-72": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-73": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-74": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-75": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-76": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "249.5",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 8377607963,
+"bg": {
+"tttd": 7917000000,
+"tts": 7321000000,
+"vay": 8195000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL12-77": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-78": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-79": {
+"src": [
+"KHP",
+"Newstarland",
+"Đông Tây Land"
+],
+"loai": "LK góc",
+"dt": "72.0",
+"dtxd": "198.1",
+"tcbg": "Thô",
+"gia": 10380761751,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 10380761751,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 10607591081,
+"tcbg": "Thô"
+}
+]
+},
+"TL12-80": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-82": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL12-87": {
+"src": [
+"Đông Tây Land"
+],
+"dtxd": "159.30",
+"tcbg": "Thô",
+"gia": 6169922413
+},
+"TL12-89": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6030977602,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6030977602,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 6129025966,
+"tcbg": "Thô"
+}
+]
+},
+"TL12-95": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6030977602,
+"quy": "Độc quyền KHP"
+},
+"TL12-97": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6030977602,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6030977602,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 6129025966,
+"tcbg": "Thô"
+}
+]
+},
+"TL12-99": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 5918952980,
+"quy": "Độc quyền KHP"
+},
+"TL12A-07": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "167.0",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6531112079,
+"quy": "Độc quyền KHP"
+},
+"TL12A-101": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "170.0",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6191389912,
+"quy": "Độc quyền KHP"
+},
+"TL12A-108": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "247,1",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10534488929,
+"bg": {
+"tttd": 10481530495,
+"tts": 9691125869,
+"vay": 10810064051
+},
+"quy": "Độc quyền KHP"
+},
+"TL12A-111": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6064587722,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6064587722,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 6163043922,
+"tcbg": "Thô"
+}
+]
+},
+"TL12A-113": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 6163043922,
+"bg": {
+"tttd": 6132000000,
+"tts": 5671000000,
+"vay": 6347000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL12A-115": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "169.5",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 6232286358,
+"bg": {
+"tttd": 6201000000,
+"tts": 5735000000,
+"vay": 6419000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL12A-117": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 6244836815,
+"bg": {
+"tttd": 6213000000,
+"tts": 5746000000,
+"vay": 6432000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL12A-125": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6104993869,
+"quy": "Độc quyền KHP"
+},
+"TL12A-127": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6064587722,
+"quy": "Độc quyền KHP"
+},
+"TL12A-129": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "169.5",
+"tcbg": "Thô",
+"gia": 6052187662,
+"quy": "Độc quyền KHP"
+},
+"TL12A-131": {
+"src": [
+"Golden Land"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6072389475,
+"bg": {
+"tttd": 6050751078,
+"tts": 5595541344,
+"vay": 6263182287
+}
+},
+"TL12A-133": {
+"src": [
+"Golden Land"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6072389475,
+"bg": {
+"tttd": 6050751078,
+"tts": 5595541344,
+"vay": 6263182287
+}
+},
+"TL12A-135": {
+"src": [
+"KHP"
+],
+"loai": "LK XẺ KHE",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7542477094,
+"quy": "Độc quyền KHP"
+},
+"TL12A-137": {
+"src": [
+"KHP"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7542477094,
+"quy": "Độc quyền KHP"
+},
+"TL12A-143": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 5983775294,
+"quy": "Độc quyền KHP"
+},
+"TL12A-145": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "TÂY NAM",
+"gia": 5983775294,
+"quy": "Độc quyền KHP"
+},
+"TL12A-149": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 5983775294,
+"quy": "Độc quyền KHP"
+},
+"TL12A-150": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Thô",
+"gia": 10871618615,
+"quy": "Độc quyền KHP"
+},
+"TL12A-153": {
+"src": [
+"KHP"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7477827044,
+"quy": "Độc quyền KHP"
+},
+"TL12A-154": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8227173781,
+"quy": "Độc quyền KHP"
+},
+"TL12A-157": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "TÂY NAM",
+"gia": 6024181507,
+"quy": "Độc quyền KHP"
+},
+"TL12A-158": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "249.5",
+"tcbg": "Thô",
+"gia": 8311748636,
+"quy": "Độc quyền KHP"
+},
+"TL12A-160": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"huong": "TÂY NAM",
+"gia": 8340311088,
+"quy": "Độc quyền KHP"
+},
+"TL12A-162": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"huong": "TÂY NAM",
+"gia": 8396879692,
+"quy": "Độc quyền KHP"
+},
+"TL12A-25": {
+"src": [
+"Novasky"
+],
+"loai": "LK",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6244836815,
+"bg": {
+"tttd": 6213000000,
+"tts": 5746000000,
+"vay": 6431000000
+},
+"quy": "Độc quyền Novasky"
+},
+"TL12A-35": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "169,5",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 6314079254,
+"bg": {
+"tttd": 6282421016,
+"tts": 5809921825,
+"vay": 6479336576
+},
+"quy": "Độc quyền KHP"
+},
+"TL12A-47": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6326629710,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"TL12A-53": {
+"src": [
+"Golden Land"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7855523943,
+"bg": {
+"tttd": 7816050959,
+"tts": 7226916672,
+"vay": 8090980293
+}
+},
+"TL12A-81": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "72.0",
+"dtxd": "221.7",
+"tcbg": "Thô",
+"huong": "TÂY NAM",
+"gia": 10597046102,
+"quy": "Độc quyền KHP"
+},
+"TL12A-83": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK căn góc",
+"dt": "72.0",
+"dtxd": "221.7",
+"tcbg": "Thô",
+"gia": 10410854556,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 10410854556,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 10617309611,
+"tcbg": "Thô"
+}
+]
+},
+"TL12A-85": {
+"src": [
+"KHP"
+],
+"loai": "LK áp góc",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6185806162,
+"quy": "Độc quyền KHP"
+},
+"TL12A-89": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "166,7",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 6203940369,
+"bg": {
+"tttd": 6172830120,
+"tts": 5708509664,
+"vay": 6366310610
+},
+"quy": "Độc quyền KHP"
+},
+"TL12A-91": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "166,7",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 6163043922,
+"bg": {
+"tttd": 6132137151,
+"tts": 5670853599,
+"vay": 6342342142
+},
+"quy": "Độc quyền KHP"
+},
+"TL12A-95": {
+"src": [
+"Minh Minh"
+],
+"loai": "Xẻ khe",
+"dt": "80",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 7790089629,
+"bg": {
+"tttd": 7737000000,
+"tts": 7166000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL12A-97": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6163043922,
+"bg": {
+"tttd": 6121000000,
+"tts": 5670000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL12A-99": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "166,7",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 6163043922,
+"bg": {
+"tttd": 6132137151,
+"tts": 5670853599,
+"vay": 6324342142
+},
+"quy": "Độc quyền KHP"
+},
+"TL14-01": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-02": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-03": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-04": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-06": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô VOS",
+"gia": 8678851685,
+"quy": "Độc quyền KHP"
+},
+"TL14-07": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-08": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-09": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-10": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-105": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 6203940369,
+"bg": {
+"tts": 5708000000,
+"vay": 6389000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL14-107": {
+"src": [
+"KHP"
+],
+"loai": "LK XẺ KHE",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7736426601,
+"quy": "Độc quyền KHP"
+},
+"TL14-108": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "236,8",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10613432264,
+"bg": {
+"tttd": 10560081052,
+"tts": 9763814222,
+"vay": 10891076734
+},
+"quy": "Độc quyền KHP"
+},
+"TL14-11": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-113": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6104993869,
+"quy": "Độc quyền KHP"
+},
+"TL14-115": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "169.5",
+"tcbg": "Thô",
+"gia": 6173406172,
+"quy": "Độc quyền KHP"
+},
+"TL14-12": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "236.8",
+"tcbg": "Thô",
+"gia": 8030376733,
+"quy": "Độc quyền KHP"
+},
+"TL14-127": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6104993869,
+"quy": "Độc quyền KHP"
+},
+"TL14-135": {
+"src": [
+"MICC"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 7724655313,
+"bg": {
+"tts": 7106000000,
+"vay": 7956000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL14-141": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 6122147407,
+"bg": {
+"tts": 5633000000,
+"vay": 6305000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL14-15": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-153": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6024181507,
+"quy": "Độc quyền KHP"
+},
+"TL14-155": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6024181507,
+"quy": "Độc quyền KHP"
+},
+"TL14-16": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8055429150,
+"quy": "Độc quyền KHP"
+},
+"TL14-17": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-18": {
+"src": [
+"Minh Minh",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "236.8",
+"tcbg": "Thô",
+"huong": "NAM",
+"gia": 8191076359,
+"bg": {
+"tttd": 7374000000,
+"tts": 6831000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL14-19": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-20": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-21": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-22": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-23": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-24": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-26": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-27": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-28": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-29": {
+"src": [
+"MDLand",
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô",
+"bg": {
+"tts": 5320000000
+}
+},
+"TL14-30": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-31": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-32": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-33": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-34": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-35": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-36": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-37": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-38": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-39": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-40": {
+"src": [
+"BAM Group",
+"Đông Tây Land"
+],
+"loai": "384.3",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 16679396214
+},
+"TL14-41": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-42": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-44": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-45": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-46": {
+"src": [
+"Vietstarland",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dtxd": "239.3",
+"tcbg": "Thô - VOS",
+"gia": 8331427497,
+"bg": {
+"tts": 7281000000
+},
+"quy": "Độc quyền Vietstarland"
+},
+"TL14-47": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-48": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-49": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-50": {
+"src": [
+"MICC",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "236.8",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 8191076359,
+"bg": {
+"tts": 6848000000,
+"vay": 7666000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL14-51": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-52": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-53": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-54": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-55": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7880826358,
+"quy": "Độc quyền KHP"
+},
+"TL14-56": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-57": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-58": {
+"src": [
+"Newstarland",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8216481608,
+"bg": {
+"tttd": 7765000000,
+"tts": 7180000000,
+"vay": 8037000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"TL14-59": {
+"src": [
+"MDLand",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô có thang",
+"gia": 6136160572,
+"bg": {
+"tts": 5259211358,
+"vay": 5782736297
+}
+},
+"TL14-60": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-61": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-62": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8055429150,
+"quy": "Độc quyền KHP"
+},
+"TL14-63": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-64": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-65": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-66": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Xẻ khe",
+"dt": "112.0",
+"dtxd": "236.8",
+"tcbg": "Thô VOS",
+"gia": 10698521824,
+"quy": "Độc quyền KHP"
+},
+"TL14-67": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "HÀNG XẺ KHE VOS GIÁ RẺ",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7816055215,
+"quy": "Độc quyền KHP"
+},
+"TL14-68": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-69": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 7816055215,
+"quy": "Độc quyền KHP"
+},
+"TL14-70": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-71": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6197699252,
+"quy": "Độc quyền KHP"
+},
+"TL14-72": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8055429150,
+"quy": "Độc quyền KHP"
+},
+"TL14-73": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-74": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-75": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-76": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-77": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-78": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-79": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-80": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL14-81": {
+"src": [
+"Vietstarland",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dtxd": "221.7",
+"tcbg": "Thô - VOS",
+"gia": 10847416620,
+"bg": {
+"tts": 9482000000
+},
+"quy": "Độc quyền Vietstarland"
+},
+"TL14-83": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Góc",
+"dt": "72.0",
+"dtxd": "221.7",
+"tcbg": "Xây thô",
+"huong": "Tây Bắc",
+"gia": 10410854556,
+"quy": "Độc quyền KHP"
+},
+"TL14-95": {
+"src": [
+"KHP"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Thô",
+"gia": 7736426601,
+"quy": "Độc quyền KHP"
+},
+"TL14-97": {
+"src": [
+"KHP"
+],
+"loai": "Trục thông",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6104993869,
+"quy": "Độc quyền KHP"
+},
+"TL14-99": {
+"src": [
+"Đông Tây Land"
+],
+"dtxd": "166.70",
+"tcbg": "Thô",
+"gia": 6203940369
+},
+"TL15-01": {
+"src": [
+"KHP"
+],
+"loai": "CĂN GÓC VIEW SÔNG, TRỤC ĐƯỜNG 42M, VỊ TR",
+"dt": "72.0",
+"dtxd": "207.1",
+"tcbg": "Thô",
+"gia": 12592217608,
+"quy": "Độc quyền KHP"
+},
+"TL15-09": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "156.8",
+"tcbg": "Thô",
+"gia": 6935313962,
+"quy": "Độc quyền KHP"
+},
+"TL15-129": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề xẻ khe",
+"dt": "90.0",
+"dtxd": "187.9",
+"tcbg": "Thô",
+"gia": 10593457716,
+"quy": "Độc quyền KHP"
+},
+"TL15-131": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề xẻ khe",
+"dt": "90.0",
+"dtxd": "187.9",
+"tcbg": "Thô",
+"gia": 10593457716,
+"quy": "Độc quyền KHP"
+},
+"TL15-15": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "TÂY NAM",
+"gia": 6783369390,
+"bg": {
+"tttd": 6737000000,
+"tts": 6242000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL15-151": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "LK",
+"dt": "122.3",
+"dtxd": "356.4",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 22116548906,
+"quy": "Độc quyền KHP, VSR",
+"offers": [
+{
+"src": "KHP",
+"gia": 22116548906,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
+"gia": 22465638679,
+"tcbg": "Thô"
+}
+]
+},
+"TL15-23": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "156.8",
+"tcbg": "Thô",
+"gia": 6652470730,
+"quy": "Độc quyền KHP"
+},
+"TL15-25": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6677476227,
+"quy": "Độc quyền KHP"
+},
+"TL15-39": {
+"src": [
+"KHP"
+],
+"loai": "Góc",
+"dt": "72.0",
+"dtxd": "207.1",
+"tcbg": "Thô",
+"gia": 10625568659,
+"quy": "Độc quyền KHP"
+},
+"TL15-43": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "156.80",
+"tcbg": "Thô",
+"gia": 6880749879,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 6880749879,
+"tcbg": "Thô"
+},
+{
+"src": "KHP",
+"gia": 6880749879,
+"tcbg": "Thô"
+},
+{
+"src": "Novasky",
+"gia": 6880749879,
+"tcbg": "Thô"
+}
+]
+},
+"TL15-47": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6717882441,
+"quy": "Độc quyền KHP"
+},
+"TL15-55": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "156.8",
+"tcbg": "Thô",
+"gia": 6652470730,
+"quy": "Độc quyền KHP"
+},
+"TL15-57": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6677476227,
+"quy": "Độc quyền KHP"
+},
+"TL15-61": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6677476227,
+"quy": "Độc quyền KHP"
+},
+"TL15-63": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "156.8",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6652470730,
+"quy": "Độc quyền KHP"
+},
+"TL15-65": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80.0",
+"dtxd": "156.8",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 8667801866,
+"quy": "Độc quyền KHP"
+},
+"TL15-67": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80.0",
+"dtxd": "156.8",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 8667801866,
+"quy": "Độc quyền KHP"
+},
+"TL15-71": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6677476227,
+"quy": "Độc quyền KHP"
+},
+"TL15-73": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "Trục thông",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6717882441,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6717882441,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
+"gia": 6824265904,
+"tcbg": "Thô"
+}
+]
+},
+"TL15-79": {
+"src": [
+"KHP"
+],
+"loai": "CĂN GÓC ĐỐI DIỆN BÃI XE 9 TẦNG, ĐƯỜNG TO",
+"dt": "72.0",
+"dtxd": "207.1",
+"tcbg": "Thô",
+"gia": 10625568659,
+"quy": "Độc quyền KHP"
+},
+"TL2-05": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "176.0",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7424702699,
+"quy": "Độc quyền KHP"
+},
+"TL2-07": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "177.8",
+"tcbg": "Thô",
+"gia": 7297244445,
+"quy": "Độc quyền KHP"
+},
+"TL2-11": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "177.8",
+"tcbg": "Thô",
+"gia": 6957832568,
+"quy": "Độc quyền KHP"
+},
+"TL2-31": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "177.8",
+"tcbg": "Thô",
+"gia": 7103294857,
+"quy": "Độc quyền KHP"
+},
+"TL2-33": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Góc",
+"dt": "82.0",
+"dtxd": "224.7",
+"tcbg": "Xây thô",
+"huong": "Tây Nam",
+"gia": 11393110855,
+"quy": "Độc quyền KHP"
+},
+"TL2-35": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Góc",
+"dt": "82.0",
+"dtxd": "224.7",
+"tcbg": "Xây thô",
+"huong": "Tây Bắc",
+"gia": 11181059263,
+"quy": "Độc quyền KHP"
+},
+"TL2-67": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Góc",
+"dt": "73.7",
+"dtxd": "187.2",
+"tcbg": "Xây thô",
+"huong": "Tây Nam",
+"gia": 11986405796,
+"quy": "Độc quyền KHP"
+},
+"TL3-03": {
+"src": [
+"KHP",
+"MGLand"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "148.0",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6509436644,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6509436644,
+"tcbg": "Thô"
+},
+{
+"src": "MGLand",
+"gia": 7114000000,
+"tcbg": "LK"
+}
+]
+},
+"TL3-09": {
+"src": [
+"KHP",
+"VNR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 6918465353,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "KHP",
+"gia": 6918465353,
+"tcbg": "Thô"
+},
+{
+"src": "VNR",
+"gia": 6918465353,
+"tcbg": "Thô"
+}
+]
+},
+"TL3-20": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "226,8",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10603804627,
+"bg": {
+"tttd": 10550501317,
+"tts": 9754949419,
+"vay": 10881196727
+},
+"quy": "Độc quyền KHP"
+},
+"TL3-41": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "Góc",
+"dt": "82.0",
+"dtxd": "224.7",
+"tcbg": "Thô",
+"gia": 12329766476
+},
+"TL3-43": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 6189793507,
+"quy": "Độc quyền KHP"
+},
+"TL3-45": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "148.4",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7699824926,
+"quy": "Độc quyền KHP"
+},
+"TL3-53": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "148.2",
+"tcbg": "Thô",
+"gia": 10198029604,
+"quy": "Độc quyền KHP"
+},
+"TL3-55": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "146.8",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 10453258056,
+"bg": {
+"tttd": 10401000000,
+"tts": 9619000000,
+"vay": 10766000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL3-63": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7604009333,
+"quy": "Độc quyền KHP"
+},
+"TL3-65": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80.0",
+"dtxd": "148.2",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 10262679440,
+"quy": "Độc quyền KHP"
+},
+"TL3-69": {
+"src": [
+"KHP",
+"VNR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.4",
+"tcbg": "Thô",
+"gia": 8459819428,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "KHP",
+"gia": 8459819428,
+"tcbg": "Thô"
+},
+{
+"src": "VNR",
+"gia": 8459819428,
+"tcbg": "Thô"
+}
+]
+},
+"TL3-73": {
+"src": [
+"KHP",
+"Tân Thời Đại",
+"VNR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.4",
+"tcbg": "Thô",
+"gia": 8571929916,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "Tân Thời Đại",
+"gia": 8486959534,
+"tcbg": "Thô"
+},
+{
+"src": "KHP",
+"gia": 8571929916,
+"tcbg": "Thô"
+},
+{
+"src": "VNR",
+"gia": 8571929916,
+"tcbg": "Thô"
+}
+]
+},
+"TL3-75": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 8559276801
+},
+"TL3-77": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.4",
+"tcbg": "Thô",
+"gia": 7841246542,
+"quy": "Độc quyền KHP"
+},
+"TL30-21": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn Thiện",
+"huong": "NAM",
+"gia": 9836293426,
+"quy": "Độc quyền KHP"
+},
+"TL30-55": {
+"src": [
+"Newstarland"
+],
+"loai": "LK",
+"dtxd": "225.3",
+"tcbg": "Hoàn thiện",
+"gia": 11101309936,
+"bg": {
+"tttd": 12145000000,
+"tts": 11233000000,
+"vay": 12570000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"TL31-44": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn Thiện",
+"gia": 10865441663
+},
+"TL31-46": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn Thiện",
+"gia": 10865441663
+},
+"TL31-49": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "145.4",
+"tcbg": "Hoàn thiện",
+"huong": "Tây",
+"gia": 8544088461,
+"bg": {
+"tttd": 8501000000,
+"tts": 7861000000,
+"vay": 8800000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL31-52": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "225.0",
+"tcbg": "Hoàn thiện",
+"gia": 9492270805,
+"quy": "Độc quyền KHP"
+},
+"TL32-19": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn thiện",
+"gia": 9307027839,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 9307027839,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "Newstarland",
+"gia": 9467859345,
+"tcbg": "Hoàn thiện"
+}
+]
+},
+"TL32-23": {
+"src": [
+"Newstarland"
+],
+"loai": "LK",
+"dtxd": "225.3",
+"tcbg": "Hoàn thiện",
+"gia": 9467859345,
+"bg": {
+"tttd": 9420000000,
+"tts": 8712000000,
+"vay": 9750000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"TL32-51": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn Thiện",
+"gia": 10896048797
+},
+"TL33-03": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn Thiện",
+"huong": "NAM",
+"gia": 10700292565,
+"quy": "Độc quyền KHP"
+},
+"TL33-24": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn Thiện",
+"gia": 11814261740
+},
+"TL33-32": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "225.4",
+"tcbg": "Hoàn thiện",
+"gia": 13120982871,
+"quy": "Độc quyền KHP"
+},
+"TL35-45": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Hoàn thiện",
+"gia": 7263147499,
+"quy": "Độc quyền KHP"
+},
+"TL35-47": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Hoàn Thiện",
+"huong": "NAM",
+"gia": 8968846350,
+"quy": "Độc quyền KHP"
+},
+"TL35-49": {
+"src": [
+"MICC"
+],
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Hoàn thiện",
+"huong": "ĐB",
+"gia": 9064438757,
+"bg": {
+"tts": 8340000000,
+"vay": 9335000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL35-51": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Hoàn Thiện",
+"gia": 8494092014
+},
+"TL36-32": {
+"src": [
+"KHP",
+"Vietstarland"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Hoàn Thiện",
+"gia": 12667252829,
+"quy": "Độc quyền KHP, Vietstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 12667252829,
+"tcbg": "Hoàn Thiện"
+},
+{
+"src": "Vietstarland",
+"gia": 12902636929,
+"tcbg": "Hoàn Thiện"
+}
+]
+},
+"TL36-34": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Hoàn thiện",
+"gia": 12667252829,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 12667252829,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "Newstarland",
+"gia": 12902636929,
+"tcbg": "Hoàn thiện"
+}
+]
+},
+"TL36-36": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 10065173935,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 10065173935,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "Newstarland",
+"gia": 10268267921,
+"tcbg": "Hoàn thiện"
+}
+]
+},
+"TL36-43": {
+"src": [
+"MDLand"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Hoàn thiện",
+"gia": 7322144956,
+"bg": {
+"tts": 6612414318,
+"vay": 7268985483
+}
+},
+"TL36-50": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Hoàn Thiện",
+"gia": 14862306425
+},
+"TL36-53": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Hoàn Thiện",
+"huong": "NAM",
+"gia": 7433268561,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 7433268561,
+"tcbg": "Hoàn Thiện"
+},
+{
+"src": "VSR",
+"gia": 7548969835,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "Novasky",
+"gia": 7548969835,
+"tcbg": "Hoàn thiện"
+}
+]
+},
+"TL36-60": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề áp góc",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 10329806728,
+"quy": "Độc quyền KHP"
+},
+"TL37-07": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 10241481303,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"TL37-44": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 9932857586,
+"quy": "Độc quyền KHP"
+},
+"TL37-46": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 9932857586,
+"quy": "Độc quyền KHP"
+},
+"TL37-48": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Hoàn thiện",
+"gia": 12624911688,
+"quy": "Độc quyền KHP"
+},
+"TL37-57": {
+"src": [
+"Novasky"
+],
+"loai": "LK",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 10295054538,
+"bg": {
+"tttd": 10243000000,
+"tts": 9474000000,
+"vay": 10602000000
+},
+"quy": "Độc quyền Novasky"
+},
+"TL38-14": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 10118100456,
+"quy": "Độc quyền KHP"
+},
+"TL38-16": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Hoàn thiện",
+"huong": "Đông",
+"gia": 12902636929,
+"bg": {
+"tttd": 12838000000,
+"tts": 11872000000,
+"vay": 13289000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL38-32": {
+"src": [
+"KHP",
+"Vietstarland"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Hoàn Thiện",
+"gia": 12582570396,
+"quy": "Độc quyền KHP, Vietstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 12582570396,
+"tcbg": "Hoàn Thiện"
+},
+{
+"src": "Vietstarland",
+"gia": 12816919907,
+"tcbg": "Hoàn Thiện"
+}
+]
+},
+"TL38-34": {
+"src": [
+"Newstarland"
+],
+"loai": "LK",
+"dtxd": "247.1",
+"tcbg": "Hoàn thiện",
+"gia": 12816919907,
+"bg": {
+"tttd": 12752000000,
+"tts": 11792000000,
+"vay": 13200000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"TL38-43": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "186.7",
+"tcbg": "Hoàn thiện cơ bản - nội thất liền tường",
+"huong": "Bắc",
+"gia": 8496555475,
+"quy": "Độc quyền KHP"
+},
+"TL38-46": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 10012247414,
+"quy": "Độc quyền KHP"
+},
+"TL38-50": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "112.0",
+"dtxd": "247.1",
+"tcbg": "Hoàn thiện",
+"gia": 12751935263,
+"quy": "Độc quyền KHP"
+},
+"TL38-53": {
+"src": [
+"KHP"
+],
+"loai": "trục thông",
+"dt": "60.0",
+"dtxd": "187.0",
+"tcbg": "Hoàn thiện",
+"gia": 8541921144,
+"quy": "Độc quyền KHP"
+},
+"TL38-54": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 10118100456,
+"quy": "Độc quyền KHP"
+},
+"TL38-56": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "249.5",
+"tcbg": "Hoàn thiện",
+"gia": 10221748974,
+"quy": "Độc quyền KHP"
+},
+"TL3A-07": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "148.0",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6345850788,
+"quy": "Độc quyền KHP"
+},
+"TL3A-17": {
+"src": [
+"BAM Group"
+],
+"loai": "146.9",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 6044390172
+},
+"TL3A-21": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80",
+"dtxd": "146,8",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7715449830,
+"bg": {
+"tttd": 7676673776,
+"tts": 7097941166,
+"vay": 7917286910
+},
+"quy": "Độc quyền KHP"
+},
+"TL3A-22": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "228,2",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10617977620,
+"bg": {
+"tttd": 10564603793,
+"tts": 9767999432,
+"vay": 10895741238
+},
+"quy": "Độc quyền KHP"
+},
+"TL3A-33": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 5987762636,
+"quy": "Độc quyền KHP"
+},
+"TL3A-37": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 6068574997,
+"quy": "Độc quyền KHP"
+},
+"TL5-07": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "148.0",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6386747236,
+"quy": "Độc quyền KHP"
+},
+"TL5-10": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "84.0",
+"dtxd": "274.6",
+"tcbg": "Thô",
+"gia": 10768960290
+},
+"TL5-17": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 5987762636,
+"quy": "Độc quyền KHP"
+},
+"TL5-21": {
+"src": [
+"Golden Land"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "146.8",
+"tcbg": "Thô",
+"gia": 7780884147,
+"bg": {
+"tttd": 7741782528,
+"tts": 7158190872,
+"vay": 8014125301
+}
+},
+"TL5-27": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "148.4",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6100471972,
+"bg": {
+"tttd": 6058000000,
+"tts": 5613000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL5-33": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 6028168783,
+"quy": "Độc quyền KHP"
+},
+"TL5-34": {
+"src": [
+"KHP",
+"VNR"
+],
+"loai": "LK GÓC",
+"dt": "118.0",
+"dtxd": "341.9",
+"tcbg": "Thô",
+"gia": 17496144749,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "KHP",
+"gia": 17496144749,
+"tcbg": "Thô"
+},
+{
+"src": "VNR",
+"gia": 17496144749,
+"tcbg": "Thô"
+}
+]
+},
+"TL6-104": {
+"src": [
+"KHP"
+],
+"loai": "LK ÁP GÓC",
+"dt": "84.0",
+"dtxd": "265.9",
+"tcbg": "Thô",
+"gia": 10317599324,
+"quy": "Độc quyền KHP"
+},
+"TL6-106": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "108.0",
+"dtxd": "305.4",
+"tcbg": "Thô",
+"gia": 16216873130,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 16216873130,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 16494205552,
+"tcbg": "Thô"
+}
+]
+},
+"TL6-18": {
+"src": [
+"KHP"
+],
+"loai": "Xẻ khe",
+"dt": "126.0",
+"dtxd": "274.4",
+"tcbg": "Thô",
+"gia": 13823709203,
+"quy": "Độc quyền KHP"
+},
+"TL6-29": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "169.9",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 7897050676,
+"quy": "Độc quyền KHP"
+},
+"TL6-31": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "169.9",
+"tcbg": "Thô",
+"gia": 7945538053,
+"quy": "Độc quyền KHP"
+},
+"TL6-33": {
+"src": [
+"KHP"
+],
+"loai": "HÀNG THÔ VỊ TRÍ GÓC",
+"dt": "72.0",
+"dtxd": "176.7",
+"tcbg": "Thô",
+"gia": 10612426186,
+"quy": "Độc quyền KHP"
+},
+"TL6-35": {
+"src": [
+"Novasky"
+],
+"loai": "LK",
+"dtxd": "176.7",
+"tcbg": "Thô",
+"gia": 10632876225,
+"bg": {
+"tttd": 10579000000,
+"tts": 9784000000,
+"vay": 10950000000
+},
+"quy": "Độc quyền Novasky"
+},
+"TL6-36": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Góc",
+"dt": "107,3",
+"dtxd": "298,6",
+"tcbg": "Xây thô",
+"huong": "Đông Bắc",
+"gia": 16137162560,
+"bg": {
+"tttd": 16056351158,
+"tts": 14850240990,
+"vay": 16559625248
+},
+"quy": "Độc quyền KHP"
+},
+"TL6-43": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Thô",
+"gia": 7790120133,
+"quy": "Độc quyền KHP"
+},
+"TL6-55": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "169.9",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7703101008,
+"quy": "Độc quyền KHP"
+},
+"TL6-59": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Thô",
+"gia": 7790120133,
+"quy": "Độc quyền KHP"
+},
+"TL6-61": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7790120133,
+"quy": "Độc quyền KHP"
+},
+"TL6-87": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "144.0",
+"dtxd": "328.2",
+"tcbg": "Thô",
+"gia": 19784581098,
+"quy": "Độc quyền KHP"
+},
+"TL6-92": {
+"src": [
+"Newstarland"
+],
+"loai": "LK đường 23m",
+"dtxd": "265.9",
+"tcbg": "Thô",
+"gia": 10660476800,
+"bg": {
+"tttd": 10607000000,
+"tts": 9809000000,
+"vay": 10979000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"TL7-01": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "82.0",
+"dtxd": "212.8",
+"tcbg": "Thô",
+"gia": 13871533361,
+"quy": "Độc quyền KHP"
+},
+"TL7-02": {
+"src": [
+"KHP"
+],
+"loai": "LK căn góc",
+"dt": "83.0",
+"dtxd": "256.3",
+"tcbg": "Thô",
+"gia": 14470129309,
+"quy": "Độc quyền KHP"
+},
+"TL7-04": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-05": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-06": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô VOS",
+"gia": 8538558158,
+"quy": "Độc quyền KHP"
+},
+"TL7-07": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 7319258063,
+"quy": "Độc quyền KHP"
+},
+"TL7-08": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-09": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-10": {
+"src": [
+"Minh Minh",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"huong": "NAM",
+"gia": 8419049980,
+"bg": {
+"tttd": 7579000000,
+"tts": 7022000000
+},
+"quy": "Độc quyền Minh Minh"
+},
+"TL7-11": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-12": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-13": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-14": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-15": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-16": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-17": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "HÀNG XẺ KHE VOS",
+"dt": "90.0",
+"dtxd": "178.4",
+"tcbg": "Thô",
+"gia": 8696805903,
+"quy": "Độc quyền KHP"
+},
+"TL7-18": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-19": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-20": {
+"src": [
+"BAM Group",
+"Đông Tây Land"
+],
+"loai": "384.3",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 16679396214
+},
+"TL7-22": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-23": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-26": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-27": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-28": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-30": {
+"src": [
+"KHP",
+"Ngọc Phương Đông",
+"Đông Tây Land"
+],
+"loai": "Trục thông",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô VOS",
+"gia": 7915135623,
+"quy": "Độc quyền KHP, Ngọc Phương Đông",
+"offers": [
+{
+"src": "KHP",
+"gia": 7915135623,
+"tcbg": "Thô VOS"
+},
+{
+"src": "Ngọc Phương Đông",
+"gia": 8074212220,
+"tcbg": "Thô"
+}
+]
+},
+"TL7-31": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-32": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-33": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-34": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-35": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-36": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-38": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-40": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-41": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-42": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề góc",
+"dt": "83.0",
+"dtxd": "256.3",
+"tcbg": "Thô",
+"gia": 11372822998,
+"quy": "Độc quyền KHP"
+},
+"TL7-43": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-45": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-46": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-47": {
+"src": [
+"Thiên Phúc",
+"Đông Tây Land"
+],
+"loai": "Thô",
+"dt": "60.0",
+"dtxd": "169.9",
+"tcbg": "LK",
+"gia": 7639311807,
+"bg": {
+"tts": 6735287750,
+"vay": 6321456656
+},
+"quy": "Độc quyền Thiên Phúc"
+},
+"TL7-48": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8028485123,
+"quy": "Độc quyền KHP"
+},
+"TL7-50": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 8131685165,
+"bg": {
+"tttd": 7685000000,
+"tts": 7106000000,
+"vay": 7955000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL7-51": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-52": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-53": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-54": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-55": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-56": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "225.4",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 10722570491,
+"bg": {
+"tttd": 10132000000,
+"tts": 9368000000,
+"vay": 10489000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL7-57": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-58": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7915135623,
+"quy": "Độc quyền KHP"
+},
+"TL7-60": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"huong": "ĐÔNG",
+"gia": 7915135623,
+"quy": "Độc quyền KHP"
+},
+"TL7-61": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-62": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-64": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7915135623,
+"quy": "Độc quyền KHP"
+},
+"TL7-66": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-68": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-69": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề góc",
+"dt": "72.0",
+"dtxd": "176.7",
+"tcbg": "Thô",
+"gia": 10146947175,
+"quy": "Độc quyền KHP"
+},
+"TL7-70": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "225,4",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10722570491,
+"bg": {
+"tttd": 10132417646,
+"tts": 9368250555,
+"vay": 10449931437
+},
+"quy": "Độc quyền KHP"
+},
+"TL7-72": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-74": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-76": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-78": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền Kề",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8028485123,
+"quy": "Độc quyền KHP"
+},
+"TL7-80": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL7-82": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-01": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-02": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-03": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-04": {
+"src": [
+"MICC",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"huong": "Đ",
+"gia": 8591469001,
+"bg": {
+"tts": 7184000000,
+"vay": 8041000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL8-06": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-07": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-08": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-09": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-10": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-102": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7730283610,
+"quy": "Độc quyền KHP"
+},
+"TL8-11": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-114": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8686645124
+},
+"TL8-116": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8748808159
+},
+"TL8-13": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-15": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-18": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-19": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-20": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "225.4",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 10630613477,
+"bg": {
+"tttd": 10045000000,
+"tts": 9288000000,
+"vay": 10399000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL8-21": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-22": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-23": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-24": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-25": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-27": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-29": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-30": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-31": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-32": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-33": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-35": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-38": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7971810373,
+"quy": "Độc quyền KHP"
+},
+"TL8-40": {
+"src": [
+"MICC",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"huong": "Đ",
+"gia": 8189158108,
+"bg": {
+"tts": 6847000000,
+"vay": 7664000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL8-41": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-42": {
+"src": [
+"MICC",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "83.0",
+"dtxd": "256.3",
+"tcbg": "Thô",
+"huong": "ĐN",
+"gia": 11613775183,
+"bg": {
+"tts": 9713000000,
+"vay": 10871000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL8-43": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-44": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-46": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-48": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-49": {
+"src": [
+"MDLand",
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô",
+"bg": {
+"tts": 5101000000
+}
+},
+"TL8-50": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-51": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-52": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-53": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-54": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-56": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "112.0",
+"dtxd": "225.4",
+"tcbg": "Thô",
+"huong": "ĐÔNG",
+"gia": 10402923307,
+"quy": "Độc quyền KHP"
+},
+"TL8-57": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-58": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-59": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-60": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-61": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-62": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-63": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-64": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-66": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-67": {
+"src": [
+"MDLand",
+"Đông Tây Land"
+],
+"loai": "LK - Xẻ khe",
+"dt": "80.0",
+"dtxd": "145.4",
+"tcbg": "Thô có thang",
+"gia": 7522972218,
+"bg": {
+"tts": 6449022214,
+"vay": 7092408761
+}
+},
+"TL8-68": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-69": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-70": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "225.4",
+"tcbg": "Thô",
+"gia": 10402923307,
+"quy": "Độc quyền KHP"
+},
+"TL8-71": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-73": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-75": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-76": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-77": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-78": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-79": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-80": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-81": {
+"src": [
+"Đông Tây Land"
+],
+"loai": "LK",
+"tcbg": "Thô"
+},
+"TL8-82": {
+"src": [
+"BAM Group",
+"Đông Tây Land"
+],
+"loai": "328.0",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 16511553297
+},
+"TL8-89": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 5987296017,
+"bg": {
+"tts": 5509000000,
+"vay": 6166000000
+},
+"quy": "Độc quyền MICC"
+},
+"TL8-92": {
+"src": [
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7849188220,
+"quy": "Độc quyền Ngọc Phương Đông"
+},
+"TL8-94": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề xẻ khe",
+"dt": "112.0",
+"dtxd": "225.4",
+"tcbg": "Thô",
+"gia": 10202021762,
+"quy": "Độc quyền KHP"
+},
+"TL9-05": {
+"src": [
+"KHP",
+"Ngọc Phương Đông"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 6335414646,
+"quy": "Độc quyền KHP, Ngọc Phương Đông",
+"offers": [
+{
+"src": "KHP",
+"gia": 6335414646,
+"tcbg": "Thô"
+},
+{
+"src": "Ngọc Phương Đông",
+"gia": 6437157137,
+"tcbg": "Thô"
+}
+]
+},
+"TL9-105": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 5850540675,
+"quy": "Độc quyền KHP"
+},
+"TL9-108": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "225,4",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10406415548,
+"bg": {
+"tttd": 10354094335,
+"tts": 9573200232,
+"vay": 10678633472
+},
+"quy": "Độc quyền KHP"
+},
+"TL9-111": {
+"src": [
+"KHP"
+],
+"loai": "Trục thông",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 5850540675,
+"quy": "Độc quyền KHP"
+},
+"TL9-13": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 5987296017,
+"bg": {
+"tttd": 5957000000,
+"tts": 5509000000,
+"vay": 6166000000
+},
+"quy": "Độc quyền VSR"
+},
+"TL9-21": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80.0",
+"dtxd": "145.4",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 7584028735,
+"quy": "Độc quyền KHP"
+},
+"TL9-41": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề góc",
+"dt": "57.0",
+"dtxd": "174.3",
+"tcbg": "Thô",
+"gia": 8147144647,
+"quy": "Độc quyền KHP"
+},
+"TL9-47": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 6012165266,
+"quy": "Độc quyền KHP"
+},
+"TL9-50": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8686645124
+},
+"TL9-57": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 5931352971,
+"quy": "Độc quyền KHP"
+},
+"TL9-59": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Xây thô",
+"huong": "Tây",
+"gia": 5931352971,
+"quy": "Độc quyền KHP"
+},
+"TL9-63": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "145.0",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6028192463,
+"quy": "Độc quyền KHP"
+},
+"TL9-67": {
+"src": [
+"BAM Group"
+],
+"loai": "145.4",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 7701276838
+},
+"TL9-69": {
+"src": [
+"Newstarland"
+],
+"loai": "LK",
+"dtxd": "145.4",
+"tcbg": "Thô",
+"gia": 7701276838,
+"bg": {
+"tttd": 7662000000,
+"tts": 7084000000,
+"vay": 7932000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"TL9-77": {
+"src": [
+"Đông Tây Land"
+],
+"dtxd": "145.30",
+"tcbg": "Thô",
+"gia": 6109985357
+},
+"TL9-87": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 6028192463,
+"bg": {
+"tttd": 5998000000,
+"tts": 5547000000,
+"vay": 6208000000
+},
+"quy": "Độc quyền VSR"
+},
+"ĐLCV1-05": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "SL",
+"dt": "112.5",
+"dtxd": "150.0",
+"tcbg": "Hoàn thiện",
+"gia": 19836700831
+},
+"ĐLCV1-07": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "SL",
+"dt": "112.5",
+"dtxd": "150.0",
+"tcbg": "Hoàn thiện",
+"gia": 19836700831
+},
+"ĐLCV1-09": {
+"src": [
+"KHP"
+],
+"loai": "SL",
+"dt": "112.2",
+"dtxd": "150.3",
+"tcbg": "Hoàn thiện",
+"gia": 17231818864,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV2-16": {
+"src": [
+"KHP"
+],
+"loai": "SL",
+"dt": "112.0",
+"dtxd": "155.1",
+"tcbg": "Thô",
+"gia": 17340524710,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV2-22": {
+"src": [
+"KHP"
+],
+"loai": "SONG LẬP",
+"dt": "112.0",
+"dtxd": "155.1",
+"tcbg": "Thô",
+"gia": 17340524710,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV2-44": {
+"src": [
+"KHP"
+],
+"loai": "Song lập",
+"dt": "112.0",
+"dtxd": "167.6",
+"tcbg": "Hoàn thiện",
+"gia": 17801755590,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV2-62": {
+"src": [
+"KHP"
+],
+"loai": "Song lập",
+"dt": "112.0",
+"dtxd": "167.6",
+"tcbg": "Hoàn Thiện",
+"huong": "BẮC",
+"gia": 17801755590,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV2-76": {
+"src": [
+"Tân Thời Đại"
+],
+"loai": "SL",
+"dt": "191.5",
+"dtxd": "326.1",
+"tcbg": "Hoàn thiện",
+"gia": 40229018312
+},
+"ĐLCV3-104": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "270.1",
+"tcbg": "Giãn xây",
+"gia": 13495777967,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV3-108": {
+"src": [
+"KHP"
+],
+"loai": "trục thông",
+"dt": "80.0",
+"dtxd": "264.1",
+"tcbg": "Giãn xây",
+"gia": 13438356655,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV3-116": {
+"src": [
+"Vietstarland"
+],
+"loai": "LK",
+"dtxd": "264.1",
+"tcbg": "Giãn xây",
+"gia": 13653457466,
+"bg": {
+"tts": 12761000000
+},
+"quy": "Độc quyền Vietstarland"
+},
+"ĐLCV3-120": {
+"src": [
+"Newstarland"
+],
+"loai": "LK  đường 50m",
+"dtxd": "264.1",
+"tcbg": "Giãn xây",
+"gia": 19359834777,
+"bg": {
+"tttd": 19275000000,
+"tts": 18012000000,
+"vay": 19864000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"ĐLCV3-126": {
+"src": [
+"Newstarland"
+],
+"loai": "LK  đường 50m",
+"dtxd": "264.1",
+"tcbg": "Giãn xây",
+"gia": 13845228513,
+"bg": {
+"tttd": 13788000000,
+"tts": 12938000000,
+"vay": 14184000000
+},
+"quy": "Độc quyền Newstarland"
+},
+"ĐLCV3-132": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "80.0",
+"dtxd": "264.1",
+"tcbg": "Giãn Xây",
+"huong": "Tây Nam",
+"gia": 13627796717,
+"quy": "Độc quyền KHP"
+},
+"ĐLCV3-134": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "126.0",
+"dtxd": "386.9",
+"tcbg": "Giãn xây",
+"gia": 23479646911,
+"quy": "Độc quyền KHP"
+}
+},
+"check": {
+"AS48-25": {
+"src": [
+"KHP"
+],
+"loai": "trục thông",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7156374634,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"AS52A-34": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6004965862,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6004965862,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 6086912944,
+"tcbg": "Giãn xây"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"AS52A-36": {
+"src": [
+"KHP",
+"Novasky",
+"VSR"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "148.10",
+"tcbg": "Giãn xây",
+"gia": 6188834036,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "VSR",
+"gia": 6188834036,
+"tcbg": "Giãn xây"
+},
+{
+"src": "KHP",
+"gia": 6188834036,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Novasky",
+"gia": 6188834036,
+"tcbg": "Giãn xây"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Đông Tây Land bôi đỏ"
+},
+"AS52A-48": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6162828262,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6162828262,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Newstarland",
+"gia": 6246717831,
+"tcbg": "Giãn xây"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"AS60-34": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn Xây",
+"huong": "Đông Bắc",
+"gia": 5910720151,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky, VSR bôi đỏ"
+},
+"AS69-02": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "LK",
+"dt": "71.9",
+"dtxd": "227.7",
+"tcbg": "Giãn xây",
+"gia": 10038713510,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 10038713510,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VSR",
+"gia": 10216093097,
+"tcbg": "Giãn xây"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"AS69-35": {
+"src": [
+"Golden Land",
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6712933237,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 6712933237,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Golden Land",
+"gia": 6797713862,
+"tcbg": "Giãn xây"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"AS69-44": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "80.0",
+"dtxd": "156.5",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 7293719860,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"AS70-37": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"huong": "TN",
+"gia": 6701828339,
+"bg": {
+"tts": 6313000000,
+"vay": 6847000000
+},
+"quy": "Độc quyền MICC",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"AS71-18": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"huong": "Đông Bắc",
+"gia": 5645251313,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"AS77-58": {
+"src": [
+"KHP",
+"VNX"
+],
+"loai": "LK GÓC",
+"dt": "67.0",
+"dtxd": "174.8",
+"tcbg": "Giãn xây",
+"gia": 11604206252,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 11604206252,
+"tcbg": "Giãn xây"
+},
+{
+"src": "VNX",
+"gia": 12684244635,
+"tcbg": "Giãn xây"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"AS80-13": {
+"src": [
+"Minh Minh"
+],
+"loai": "Xẻ khe",
+"dt": "96",
+"dtxd": "190.9",
+"tcbg": "Giãn Xây",
+"huong": "TÂY NAM",
+"gia": 8531792531,
+"bg": {
+"tttd": 8485000000,
+"tts": 7990000000
+},
+"quy": "Độc quyền Minh Minh",
+"why": "bảng hàng ghi Check admin"
+},
+"AS80-42": {
+"src": [
+"Minh Minh"
+],
+"loai": "Xẻ khe",
+"dt": "80",
+"dtxd": "150.4",
+"tcbg": "Giãn Xây",
+"huong": "ĐÔNG BẮC",
+"gia": 7779721537,
+"bg": {
+"tttd": 7736000000,
+"tts": 7269000000
+},
+"quy": "Độc quyền Minh Minh",
+"why": "quỹ độc quyền chưa bôi nhưng VNR bôi đỏ"
+},
+"AS82-10": {
+"src": [
+"GI Realty",
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "50.0",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 5730384366,
+"quy": "Độc quyền KHP",
+"offers": [
+{
+"src": "KHP",
+"gia": 5730384366,
+"tcbg": "Giãn xây"
+},
+{
+"src": "GI Realty",
+"gia": 6131005839,
+"tcbg": "Giãn xây"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng BAM Group bôi đỏ"
+},
+"TL10-106": {
+"src": [
+"VNR"
+],
+"loai": "LK",
+"tcbg": "Thô",
+"quy": "Độc quyền VNR",
+"why": "quỹ độc quyền chưa bôi nhưng Hợp Long bôi đỏ"
+},
+"TL10-83": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề góc",
+"dt": "72.0",
+"dtxd": "210.0",
+"tcbg": "Thô",
+"gia": 10293828835,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"TL11-63": {
+"src": [
+"Vietstarland"
+],
+"loai": "LK",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6783369390,
+"bg": {
+"tts": 6242000000
+},
+"quy": "Độc quyền Vietstarland",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"TL12-133": {
+"src": [
+"MICC"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 5933849046,
+"bg": {
+"tts": 5459000000,
+"vay": 6111000000
+},
+"quy": "Độc quyền MICC",
+"why": "quỹ độc quyền chưa bôi nhưng Đông Tây Land bôi đỏ"
+},
+"TL14-14": {
+"src": [
+"Minh Minh",
+"Đông Tây Land"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"huong": "NAM",
+"gia": 8216481608,
+"bg": {
+"tttd": 7396000000,
+"tts": 6852000000
+},
+"quy": "Độc quyền Minh Minh",
+"why": "bảng hàng ghi Check admin"
+},
+"TL14-43": {
+"src": [
+"KHP",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "82.0",
+"dtxd": "272.8",
+"tcbg": "Thô",
+"gia": 11219659125,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng BAM Group bôi đỏ"
+},
+"TL15-75": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6758288588,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky, VSR bôi đỏ"
+},
+"TL2-20": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề - Xẻ khe",
+"dt": "112",
+"dtxd": "226,8",
+"tcbg": "Xây thô",
+"huong": "Đông",
+"gia": 10695412971,
+"bg": {
+"tttd": 10641653869,
+"tts": 9839299284,
+"vay": 10975206408
+},
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng BAM Group bôi đỏ"
+},
+"TL2-45": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "176.0",
+"tcbg": "Thô",
+"gia": 6842853857,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6842853857,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 6950871951,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"TL2-49": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "176.0",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 6901796214,
+"bg": {
+"tttd": 6867000000,
+"tts": 6350000000,
+"vay": 7108000000
+},
+"quy": "Độc quyền VSR",
+"why": "quỹ độc quyền chưa bôi nhưng BAM Group bôi đỏ"
+},
+"TL3-71": {
+"src": [
+"KHP",
+"VNR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 8510434542,
+"quy": "Độc quyền KHP, VNR",
+"offers": [
+{
+"src": "KHP",
+"gia": 8510434542,
+"tcbg": "Thô"
+},
+{
+"src": "VNR",
+"gia": 8510434542,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL35-61": {
+"src": [
+"KHP"
+],
+"loai": "Liền kề",
+"dt": "77.0",
+"dtxd": "241.5",
+"tcbg": "Hoàn Thiện",
+"huong": "NAM",
+"gia": 12801021096,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL38-23": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "186.7",
+"tcbg": "Hoàn thiện",
+"huong": "Tây",
+"gia": 8647366217,
+"bg": {
+"tttd": 8604000000,
+"tts": 7958000000,
+"vay": 8906000000
+},
+"quy": "Độc quyền VSR",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL38-29": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "60.0",
+"dtxd": "186.7",
+"tcbg": "Hoàn thiện",
+"gia": 8496555475,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL38-55": {
+"src": [
+"KHP"
+],
+"loai": "Liền Kề",
+"dt": "60.0",
+"dtxd": "189.5",
+"tcbg": "Hoàn thiện",
+"gia": 8683374308,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL5-29": {
+"src": [
+"VSR"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 6085286619,
+"bg": {
+"tttd": 6055000000,
+"tts": 5599000000,
+"vay": 6267000000
+},
+"quy": "Độc quyền VSR",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"TL7-25": {
+"src": [
+"VSR",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 7102967372,
+"bg": {
+"tttd": 6713000000,
+"tts": 6208000000,
+"vay": 6949000000
+},
+"quy": "Độc quyền VSR",
+"why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky bôi đỏ"
+},
+"TL8-26": {
+"src": [
+"KHP",
+"Newstarland",
+"Đông Tây Land"
+],
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7858460777,
+"quy": "Độc quyền KHP, Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 7858460777,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 7994739180,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL9-09": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 6214196136,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"TL9-45": {
+"src": [
+"KHP"
+],
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 6052571480,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"TL9-51": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"huong": "TÂY",
+"gia": 6028192463,
+"bg": {
+"tttd": 5987000000,
+"tts": 5546000000
+},
+"quy": "Độc quyền Minh Minh",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL9-53": {
+"src": [
+"Newstarland"
+],
+"loai": "LK",
+"dtxd": "145.4",
+"tcbg": "Thô",
+"gia": 7635842521,
+"bg": {
+"tttd": 7597000000,
+"tts": 7024000000,
+"vay": 7864000000
+},
+"quy": "Độc quyền Newstarland",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"ĐLCV2-02": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "Song Lập góc",
+"dt": "172.0",
+"dtxd": "235.9",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 31504638198,
+"quy": "Độc quyền KHP, VSR",
+"offers": [
+{
+"src": "KHP",
+"gia": 31504638198,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
+"gia": 31968233121,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"ĐLCV2-38": {
+"src": [
+"KHP"
+],
+"loai": "Song Lập",
+"dt": "112.0",
+"dtxd": "167.6",
+"tcbg": "Hoàn thiện",
+"gia": 17801755590,
+"quy": "Độc quyền KHP",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+}
+},
+"sold": {
+"AS47-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS47-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS47-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS47-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "146.00",
+"tcbg": "Giãn xây",
+"gia": 8518927331
+},
+"AS47-38": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS47-40": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 8068741839
+},
+"AS48-06": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS48-07": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "188.3",
+"tcbg": "Giãn xây",
+"gia": 7329967251
+},
+"AS48-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS48-12": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "150.2",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6218670428
+},
+"AS48-30": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "150.4",
+"tcbg": "Giãn xây",
+"gia": 8411496381
+},
+"AS48A-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 6198946178
+},
+"AS48A-10": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS48A-12": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh, Novasky"
+},
+"AS48A-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.0",
+"tcbg": "Giãn xây"
+},
+"AS48A-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS48A-58": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Thiên Phúc",
+"loai": "Giãn xây",
+"dt": "67.0",
+"dtxd": "174.8",
+"tcbg": "LK",
+"gia": 10815398377
+},
+"AS50-14": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "150.4",
+"tcbg": "Giãn xây",
+"gia": 8064595146
+},
+"AS50-22": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "148.1",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6655288884
+},
+"AS50-23": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "LK",
+"dt": "60.0",
+"tcbg": "Giãn xây",
+"gia": 7666975421
+},
+"AS50-26": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS50-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6522209111
+},
+"AS50-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 6589210125
+},
+"AS50-38": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6567607375
+},
+"AS50-58": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS51-17": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7706423921
+},
+"AS51-19": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 7666975421
+},
+"AS51-41": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "96.00",
+"dtxd": "190.90",
+"tcbg": "Giãn xây",
+"gia": 10274921830
+},
+"AS52-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7363295626
+},
+"AS52-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6131945089
+},
+"AS52-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 7323454426
+},
+"AS52-06": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6177343428
+},
+"AS52-39": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7706423921
+},
+"AS52-50": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6608934375
+},
+"AS52-55": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7966599846
+},
+"AS52A-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 6242308846
+},
+"AS52A-10": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6177343428
+},
+"AS52A-12": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS52A-28": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.00",
+"dtxd": "150.40",
+"tcbg": "Giãn xây",
+"gia": 8411496381
+},
+"AS52A-30": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS52A-52": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS52A-54": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.7",
+"tcbg": "Giãn xây",
+"gia": 6696756131
+},
+"AS52A-56": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6782385050
+},
+"AS54-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS54-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS55-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNX",
+"dt": "79.3",
+"dtxd": "226.5",
+"tcbg": "Giãn xây",
+"gia": 11795321165
+},
+"AS55-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "150.20",
+"tcbg": "Giãn xây",
+"gia": 6565571705
+},
+"AS55-39": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "LK",
+"dt": "60.0",
+"tcbg": "Giãn xây",
+"gia": 7758459123
+},
+"AS55-58": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "67.00",
+"dtxd": "175.00",
+"tcbg": "Giãn xây",
+"gia": 10815398377
+},
+"AS56-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS56-23": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS56-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Thiên Phúc",
+"loai": "Giãn xây",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "LK",
+"gia": 7706423921
+},
+"AS56-31": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Thiên Phúc",
+"loai": "Giãn xây",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "LK",
+"gia": 7706423921
+},
+"AS56-33": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes",
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 7666975421
+},
+"AS56-49": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "189.6",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 7941380830
+},
+"AS56-57": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS59-30": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 9740868170
+},
+"AS60-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "LK",
+"dt": "50.0",
+"tcbg": "Giãn xây",
+"gia": 7666975421
+},
+"AS60-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6249040766
+},
+"AS60-10": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 6261093846
+},
+"AS60-14": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "144.1",
+"tcbg": "Giãn xây",
+"gia": 7238195832
+},
+"AS60-22": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6422491441
+},
+"AS60-38": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "144.2",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 5989653510
+},
+"AS61-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS61-14": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "144.1",
+"tcbg": "Giãn xây",
+"gia": 7727901314
+},
+"AS61-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 7728840564
+},
+"AS61-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS61-40": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 6434544522
+},
+"AS61-43": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "96.00",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 10127796506
+},
+"AS61-46": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "144.2",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6530704891
+},
+"AS61-57": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS62-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS62-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS62-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.00",
+"dtxd": "144.20",
+"tcbg": "Giãn xây",
+"gia": 7659460293
+},
+"AS62-20": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "144.2",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6399321890
+},
+"AS63-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS63-07": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7031281988
+},
+"AS63-09": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"gia": 7138732940
+},
+"AS63-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, Thiên Phúc, VNR",
+"loai": "LK",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7031281988
+},
+"AS63-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS64-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "210.0",
+"tcbg": "Giãn xây",
+"gia": 10841801626
+},
+"AS64-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS64-07": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7049305225
+},
+"AS64-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS64-29": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "76.0",
+"dtxd": "235.2",
+"tcbg": "Giãn xây",
+"gia": 13553416428
+},
+"AS65-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 6927211583
+},
+"AS65-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 6926272333
+},
+"AS65-13": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "184.1",
+"tcbg": "Giãn xây",
+"gia": 8884185255
+},
+"AS65-22": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS66-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7655704421
+},
+"AS66-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7655704421
+},
+"AS66-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS66-12": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "156.5",
+"tcbg": "Giãn xây",
+"gia": 8538170900
+},
+"AS66-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 7934318523
+},
+"AS66-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 7934318523
+},
+"AS68-01": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS68-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS68-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7210115940
+},
+"AS68-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7106045535
+},
+"AS68-30": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes",
+"dtxd": "156.6",
+"tcbg": "Giãn xây",
+"gia": 7637166753
+},
+"AS68-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 6028938164
+},
+"AS68-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS68-42": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "156.5",
+"tcbg": "Giãn xây",
+"gia": 7913748584
+},
+"AS68-46": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS68-53": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh, Novasky"
+},
+"AS69-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6741799204
+},
+"AS69-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS69-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6809493912
+},
+"AS69-06": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS69-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 5768762150
+},
+"AS69-20": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 6133233889
+},
+"AS69-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7229919426
+},
+"AS69-22": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 6133233889
+},
+"AS69-30": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "156.6",
+"tcbg": "Giãn xây",
+"gia": 7567786484
+},
+"AS69-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS69-38": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 6072300832
+},
+"AS69-40": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 6072300832
+},
+"AS69-42": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK Xẻ khe",
+"dtxd": "156.5",
+"tcbg": "Giãn xây",
+"gia": 7844368314
+},
+"AS69-46": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MGLand",
+"loai": "Giãn xây",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "LK",
+"gia": 6159026170
+},
+"AS69-48": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MGLand, VNX",
+"loai": "Giãn xây",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "LK",
+"gia": 6159026170
+},
+"AS70-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS70-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS70-13": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "197.0",
+"tcbg": "Giãn xây",
+"gia": 7777479244
+},
+"AS70-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "Xẻ khe",
+"dt": "80.0",
+"dtxd": "156.9",
+"tcbg": "Giãn xây",
+"gia": 7086163195
+},
+"AS70-20": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "157.7",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 5605784634
+},
+"AS70-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS70-35": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "198.00",
+"tcbg": "Giãn xây",
+"gia": 7054010333
+},
+"AS70-52": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 5682827136
+},
+"AS70-58": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "67.0",
+"dtxd": "204.0",
+"tcbg": "Giãn xây",
+"gia": 10194268924
+},
+"AS71-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6237403516
+},
+"AS71-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6224172385
+},
+"AS71-06": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS71-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6749771099
+},
+"AS71-23": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6653885578
+},
+"AS71-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây"
+},
+"AS71-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "157.7",
+"tcbg": "Giãn xây"
+},
+"AS71-40": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"dtxd": "157.70",
+"tcbg": "Giãn xây",
+"gia": 5721397086
+},
+"AS71-55": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 6833786967
+},
+"AS72-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"dtxd": "227.70",
+"tcbg": "Giãn xây",
+"gia": 10061179331
+},
+"AS72-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "156.9",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 7037292089
+},
+"AS72-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "158.0",
+"tcbg": "Giãn xây",
+"gia": 6177028222
+},
+"AS72-38": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "158.0",
+"tcbg": "Giãn xây",
+"gia": 6177028222
+},
+"AS72-46": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "158.0",
+"tcbg": "Giãn xây"
+},
+"AS74-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "69.5",
+"dtxd": "194.6",
+"tcbg": "Giãn xây",
+"gia": 9656272851
+},
+"AS74-15": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "191.0",
+"tcbg": "Giãn xây",
+"gia": 8009656513
+},
+"AS75-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 6351254451
+},
+"AS76-14": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS77-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS77-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes, Novasky"
+},
+"AS77-06": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "146.0",
+"tcbg": "Giãn xây",
+"gia": 5888967487
+},
+"AS77-54": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 7188961862
+},
+"AS79-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS79-06": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS79-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes, Novasky"
+},
+"AS79-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS79-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6195527822
+},
+"AS80-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes",
+"loai": "LK",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6045219752
+},
+"AS80-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh",
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "189.6",
+"tcbg": "Giãn Xây",
+"gia": 6816062810
+},
+"AS80-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS80-20": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group, VNR",
+"loai": "LK",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6264068766
+},
+"AS80-26": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS80-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS80-40": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6305395766
+},
+"AS80-54": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "144.00",
+"tcbg": "Giãn xây",
+"gia": 6726030050
+},
+"AS81-09": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-10": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-17": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "185.00",
+"tcbg": "Giãn xây",
+"gia": 8551573779
+},
+"AS81-30": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-33": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "188.3",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 8507134142
+},
+"AS81-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-43": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-44": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-49": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-50": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS81-53": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS82-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6032227420
+},
+"AS82-06": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS82-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS82-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "150.0",
+"tcbg": "Giãn xây"
+},
+"AS82-20": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6292403434
+},
+"AS82-24": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6267938890
+},
+"AS82-26": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS82-28": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS82-54": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 6530704891
+},
+"AS82-56": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS82-58": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS83-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS83-07": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"gia": 7135352394
+},
+"AS83-15": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "184.0",
+"tcbg": "Giãn xây",
+"gia": 8328929675
+},
+"AS83-22": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "144.2",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6311733224
+},
+"AS83-24": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "144.00",
+"tcbg": "Giãn xây",
+"gia": 6162315428
+},
+"AS83-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 5888360526
+},
+"AS83-55": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS84-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS84-12": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 5902139414
+},
+"AS84-15": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "184.0",
+"tcbg": "Giãn xây",
+"gia": 8328929675
+},
+"AS84-20": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "144.2",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6249040766
+},
+"AS84-26": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS84-30": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS84-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 6217731178
+},
+"AS84-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS84-38": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "144.0",
+"tcbg": "Giãn xây"
+},
+"AS84-39": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"gia": 7450944158
+},
+"AS84-40": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 6304456516
+},
+"AS84-42": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 8214502340
+},
+"AS85-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "72.3",
+"dtxd": "210.0",
+"tcbg": "Giãn xây",
+"gia": 10264294979
+},
+"AS85-04": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS85-22": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "144.2",
+"dt": "LK",
+"tcbg": "Giãn xây",
+"gia": 6355527557
+},
+"AS85-24": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS85-41": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "96.0",
+"dtxd": "184.0",
+"tcbg": "Giãn xây",
+"gia": 9386243749
+},
+"AS85-54": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"AS86-35": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "184.00",
+"tcbg": "Giãn xây",
+"gia": 9528032295
+},
+"AS86-49": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"AS86-55": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "184.0",
+"tcbg": "Giãn xây",
+"gia": 8857015859
+},
+"TL1-26": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "84.0",
+"dtxd": "273.8",
+"tcbg": "Thô"
+},
+"TL10-01": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, Thiên Phúc",
+"loai": "Thô",
+"dt": "57.0",
+"dtxd": "174.3",
+"tcbg": "LK",
+"gia": 11275317874
+},
+"TL10-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "379.60",
+"tcbg": "Thô",
+"gia": 22783215839
+},
+"TL10-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "145.00",
+"tcbg": "Thô",
+"gia": 7009815098
+},
+"TL10-07": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "145.3",
+"tcbg": "Thô"
+},
+"TL10-09": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-10": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Đông Tây Land",
+"dtxd": "228.10",
+"tcbg": "Thô",
+"gia": 8447503859
+},
+"TL10-102": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8716198261
+},
+"TL10-103": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.30",
+"tcbg": "Thô",
+"gia": 6476988862
+},
+"TL10-105": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.30",
+"tcbg": "Thô",
+"gia": 6476988862
+},
+"TL10-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-18": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "228.10",
+"tcbg": "Thô",
+"gia": 8717420986
+},
+"TL10-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group, Novasky",
+"loai": "LK",
+"dtxd": "145.4",
+"tcbg": "Thô",
+"gia": 8411443716
+},
+"TL10-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-29": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-31": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-33": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-37": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 6654597607
+},
+"TL10-41": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "57.0",
+"dtxd": "174.3",
+"tcbg": "Thô",
+"gia": 9046708021
+},
+"TL10-43": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "245.2",
+"tcbg": "Thô",
+"gia": 12008942783
+},
+"TL10-45": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-60": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-61": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "143.5",
+"tcbg": "Thô",
+"gia": 5983250576
+},
+"TL10-72": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"gia": 8216481608
+},
+"TL10-75": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "145.3",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 6023732540
+},
+"TL10-78": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"gia": 8993225143
+},
+"TL10-84": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"gia": 8867661333
+},
+"TL10-86": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "228.1",
+"tcbg": "Thô",
+"gia": 8867661333
+},
+"TL10-89": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL10-91": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.30",
+"tcbg": "Thô",
+"gia": 6476988862
+},
+"TL10-93": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.40",
+"tcbg": "Thô",
+"gia": 8269356778
+},
+"TL11-07": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 7728778300
+},
+"TL11-156": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "239.3",
+"tcbg": "Thô"
+},
+"TL12-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL12-07": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Golden Land",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6406917991
+},
+"TL12-101": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6030977602
+},
+"TL12-103": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "159.3",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 5971082009
+},
+"TL12-131": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Đông Tây Land",
+"dtxd": "159.30",
+"tcbg": "Thô",
+"gia": 6047233004
+},
+"TL12-15": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6062735988
+},
+"TL12-159": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 5860161026
+},
+"TL12-161": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "148.1",
+"tcbg": "Thô",
+"gia": 5900169101
+},
+"TL12-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô"
+},
+"TL12-29": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "148.1",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 5945134339
+},
+"TL12-48": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"gia": 8406627030
+},
+"TL12-49": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6194061884
+},
+"TL12A-01": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "187.7",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 11536864208
+},
+"TL12A-126": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "246.7",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 8313483884
+},
+"TL14-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL14-103": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "166.7",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 6779507516
+},
+"TL14-129": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6163043922
+},
+"TL14-13": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô"
+},
+"TL14-131": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Đông Tây Land",
+"dtxd": "166.70",
+"tcbg": "Thô",
+"gia": 6122147407
+},
+"TL14-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "166.7",
+"tcbg": "Thô"
+},
+"TL15-105": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"dtxd": "156.80",
+"tcbg": "Thô",
+"gia": 8558463302
+},
+"TL15-107": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "156.8",
+"tcbg": "Thô",
+"gia": 8409202309
+},
+"TL15-119": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "72.0",
+"dtxd": "207.1",
+"tcbg": "Thô"
+},
+"TL15-135": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "191.2",
+"tcbg": "Thô",
+"gia": 8304047087
+},
+"TL15-145": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL15-147": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL15-19": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"dtxd": "156.80",
+"tcbg": "Thô",
+"gia": 8820200780
+},
+"TL15-37": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"dtxd": "156.80",
+"tcbg": "Thô",
+"gia": 6880749879
+},
+"TL15-45": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"dtxd": "159.30",
+"tcbg": "Thô",
+"gia": 6865162351
+},
+"TL15-77": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "156.8",
+"tcbg": "Thô"
+},
+"TL15-81": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL2-17": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "176.10",
+"tcbg": "Thô",
+"gia": 9520617303
+},
+"TL2-28": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"TL2-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "226.9",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 8791558525
+},
+"TL2-37": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "176.0",
+"tcbg": "Thô",
+"gia": 7683847205
+},
+"TL2-38": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "228.4",
+"tcbg": "Thô",
+"gia": 8907207609
+},
+"TL2-62": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "226.90",
+"tcbg": "Thô",
+"gia": 8579905158
+},
+"TL2-63": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, Tân Thời Đại",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "177.8",
+"tcbg": "Thô",
+"gia": 7810196978
+},
+"TL2-70": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "226.9",
+"tcbg": "Thô",
+"gia": 8579905158
+},
+"TL3-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "LK",
+"dt": "50.0",
+"tcbg": "Thô",
+"gia": 6555464306
+},
+"TL3-12": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"TL3-19": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.00",
+"dtxd": "148.20",
+"tcbg": "Thô",
+"gia": 8300132640
+},
+"TL3-29": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "146.9",
+"tcbg": "Thô",
+"gia": 6604555940
+},
+"TL3-57": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.4",
+"tcbg": "Thô"
+},
+"TL3-59": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "146.90",
+"tcbg": "Thô",
+"gia": 8359467008
+},
+"TL3-79": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "194.5",
+"tcbg": "Thô",
+"gia": 14516645979
+},
+"TL30-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn thiện",
+"gia": 11314312758
+},
+"TL30-09": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL30-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "225.30",
+"tcbg": "Hoàn thiện",
+"gia": 11079691386
+},
+"TL30-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn thiện",
+"gia": 13849078981
+},
+"TL30-27": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Hoàn thiện",
+"gia": 13849078981
+},
+"TL31-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.30",
+"tcbg": "Hoàn thiện",
+"gia": 8089453430
+},
+"TL31-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"TL31-23": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "145.30",
+"tcbg": "Hoàn thiện",
+"gia": 7870831275
+},
+"TL31-35": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.3",
+"tcbg": "Hoàn thiện",
+"gia": 7870831275
+},
+"TL31-48": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"loai": "Xẻ khe",
+"dt": "112.0",
+"dtxd": "225.4",
+"tcbg": "Hoàn Thiện",
+"gia": 13868973031
+},
+"TL31-53": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL31-55": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "145.30",
+"tcbg": "Hoàn thiện",
+"gia": 8133177907
+},
+"TL31-57": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "145.30",
+"tcbg": "Hoàn thiện",
+"gia": 8264351107
+},
+"TL31-59": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.3",
+"tcbg": "Hoàn thiện",
+"gia": 8308075507
+},
+"TL32-56": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "225.30",
+"tcbg": "Hoàn thiện",
+"gia": 11314312758
+},
+"TL32-58": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "225.30",
+"tcbg": "Hoàn thiện",
+"gia": 11499783572
+},
+"TL32-60": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "225.30",
+"tcbg": "Hoàn thiện",
+"gia": 11561607103
+},
+"TL33-51": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "246.70",
+"tcbg": "Hoàn thiện",
+"gia": 12201410532
+},
+"TL34-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "246.7",
+"tcbg": "Hoàn thiện",
+"gia": 11344411858
+},
+"TL34-51": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "246.70",
+"tcbg": "Hoàn thiện",
+"gia": 11466840179
+},
+"TL35-53": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes, Novasky"
+},
+"TL35-59": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL36-31": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "167.1",
+"tcbg": "Hoàn thiện",
+"gia": 9217505031
+},
+"TL36-57": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.00",
+"dtxd": "166.70",
+"tcbg": "Hoàn thiện",
+"gia": 8822011755
+},
+"TL37-17": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "112.00",
+"dtxd": "247.10",
+"tcbg": "Hoàn thiện",
+"gia": 14519506869
+},
+"TL37-19": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "246.70",
+"tcbg": "Hoàn thiện",
+"gia": 11436233153
+},
+"TL37-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "246.70",
+"tcbg": "Hoàn thiện",
+"gia": 11436233153
+},
+"TL38-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "186.70",
+"tcbg": "Hoàn thiện",
+"gia": 9834712840
+},
+"TL38-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "186.70",
+"tcbg": "Hoàn thiện",
+"gia": 9834712840
+},
+"TL38-37": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "186.7",
+"tcbg": "Hoàn thiện",
+"gia": 8496555475
+},
+"TL38-57": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "60.00",
+"dtxd": "186.70",
+"tcbg": "Hoàn thiện",
+"gia": 10145163316
+},
+"TL3A-11": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "50.0",
+"dtxd": "148.4",
+"tcbg": "Thô",
+"gia": 6621207134
+},
+"TL3A-32": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "226.9",
+"tcbg": "Thô",
+"gia": 8642068193
+},
+"TL5-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "274.6",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 11027653541
+},
+"TL5-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
+"loai": "274.4",
+"dt": "LK",
+"tcbg": "Thô",
+"gia": 11708419046
+},
+"TL5-19": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "148.2",
+"tcbg": "Thô",
+"gia": 8527035473
+},
+"TL5-25": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "146.90",
+"tcbg": "Thô",
+"gia": 6583379404
+},
+"TL5-31": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "148.40",
+"tcbg": "Thô",
+"gia": 6599866474
+},
+"TL5-48": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "84.00",
+"dtxd": "265.90",
+"tcbg": "Thô",
+"gia": 13284184005
+},
+"TL6-08": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "84.00",
+"dtxd": "274.60",
+"tcbg": "Thô",
+"gia": 12335469520
+},
+"TL6-13": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL6-45": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Thô",
+"gia": 8564946770
+},
+"TL6-75": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
+},
+"TL6-84": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "265.90",
+"tcbg": "Thô",
+"gia": 11493887725
+},
+"TL6-90": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNR",
+"loai": "LK",
+"dtxd": "274.4",
+"tcbg": "Thô",
+"gia": 14865912707
+},
+"TL7-03": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VNX",
+"dt": "60.0",
+"dtxd": "169.90",
+"tcbg": "Thô 30 tháng",
+"gia": 8149626071
+},
+"TL7-21": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "169.9",
+"tcbg": "Thô",
+"gia": 7639391807
+},
+"TL7-24": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL7-29": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL7-37": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "169.90",
+"tcbg": "Thô",
+"gia": 7723365082
+},
+"TL7-39": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL7-44": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "118.00",
+"dtxd": "387.70",
+"tcbg": "Thô",
+"gia": 17737576871
+},
+"TL7-49": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL7-59": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Thô",
+"gia": 6909875358
+},
+"TL7-63": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky, VSR",
+"loai": "LK",
+"dt": "60.0",
+"dtxd": "178.6",
+"tcbg": "Thô"
+},
+"TL7-65": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Global Homes",
+"dtxd": "169.9",
+"tcbg": "Thô",
+"gia": 7670082480
+},
+"TL7-92": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "225.30",
+"tcbg": "Thô",
+"gia": 8562318951
+},
+"TL7-94": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "112.00",
+"dtxd": "225.40",
+"tcbg": "Thô",
+"gia": 11319846602
+},
+"TL7-95": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-05": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-106": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8500155916
+},
+"TL8-112": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8500155916
+},
+"TL8-12": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7858460777
+},
+"TL8-14": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7858460777
+},
+"TL8-16": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-17": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-28": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô"
+},
+"TL8-34": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7994739180
+},
+"TL8-36": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-37": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-39": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-45": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-47": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-55": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-65": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL8-72": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô"
+},
+"TL8-74": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.0",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7858460777
+},
+"TL8-83": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "72.00",
+"dtxd": "210.00",
+"tcbg": "Thô",
+"gia": 11317419074
+},
+"TL8-85": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL9-02": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "256.3",
+"tcbg": "Thô",
+"gia": 15907800051
+},
+"TL9-106": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8500155916
+},
+"TL9-107": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky"
+},
+"TL9-118": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "225.30",
+"tcbg": "Thô",
+"gia": 8935297369
+},
+"TL9-120": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "225.30",
+"tcbg": "Thô",
+"gia": 8997460404
+},
+"TL9-17": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Đông Tây Land",
+"dtxd": "145.30",
+"tcbg": "Thô",
+"gia": 6028192463
+},
+"TL9-79": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 6721327283
+},
+"TL9-81": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "210.0",
+"tcbg": "Thô",
+"gia": 11766674830
+},
+"TL9-88": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "70.00",
+"dtxd": "225.30",
+"tcbg": "Thô",
+"gia": 8686645124
+},
+"TL9-98": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"loai": "LK",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8500155916
+},
+"ĐLCV1-35": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "SL",
+"dt": "112.1",
+"dtxd": "150.3",
+"tcbg": "Hoàn thiện",
+"gia": 22164769112
+},
+"ĐLCV1-37": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "SL",
+"dt": "112.0",
+"dtxd": "150.3",
+"tcbg": "Hoàn thiện",
+"gia": 22147805909
+},
+"ĐLCV2-54": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "SL",
+"dt": "112.0",
+"dtxd": "167.6",
+"tcbg": "Hoàn thiện",
+"gia": 20604923337
+},
+"ĐLCV2-64": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "SL",
+"dt": "112.0",
+"dtxd": "167.6",
+"tcbg": "Hoàn thiện",
+"gia": 20811126202
+},
+"ĐLCV2-70": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "167.6",
+"tcbg": "Hoàn thiện",
+"gia": 20811126202
+},
+"ĐLCV2-72": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "112.0",
+"dtxd": "167.6",
+"tcbg": "Hoàn thiện",
+"gia": 20811126202
+},
+"ĐLCV3-96": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "264.1",
+"tcbg": "Giãn xây",
+"gia": 14619671502
+}
+}
+}
