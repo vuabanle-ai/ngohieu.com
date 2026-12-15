@@ -509,4 +509,37 @@ dict(
       ('Vinhomes Global Centre có phải Vinhomes Olympic không?','Đúng. Dự án từng có tên Khu đô thị thể thao Olympic, sau đó là Khu đô thị thể thao quốc tế Hà Nội, và mang tên Vinhomes Global Centre từ tháng 11/2026.'),
       ('Khi nào Vinhomes Global Centre mở bán?','Tính đến giữa tháng 12/2026, chủ đầu tư chưa công bố lịch mở bán và giá bán.'),
       ('Sân vận động VinFast – Trống Đồng khi nào xong?','Mục tiêu được công bố là khai trương ngày 31/7/2027. Sân có sức chứa thiết kế 135.000 chỗ.')]),
+dict(
+ dir='Vinhomes-Grand-Park', name='Vinhomes Grand Park Quận 9', short='Vinhomes Grand Park',
+ title='Vinhomes Grand Park Quận 9: vị trí, các phân khu, số tòa',
+ desc='Tổng quan Vinhomes Grand Park, phường Long Bình, TP.HCM: 271,8 ha, 71 tòa căn hộ, khoảng 1.600 căn thấp tầng, công viên 36 ha và từng phân khu.',
+ img='/du-an/Vinhomes-Grand-Park/anh-grand-park.jpg', area='Phường Long Bình, TP. Hồ Chí Minh',
+ kv=[('Tên dự án','Vinhomes Grand Park (Vinhomes Quận 9)'),('Chủ đầu tư','Công ty Cổ phần Vinhomes'),('Vị trí','Đường Nguyễn Xiển, phường Long Bình, TP. Hồ Chí Minh'),('Quy mô','271,8 ha'),('Mật độ xây dựng','22,53%'),('Căn hộ','71 tòa, từ Studio đến 3PN+1'),('Thấp tầng','Khoảng 1.600 căn'),('Công viên','Công viên ven sông 36 ha'),('Khởi công','2018')],
+ body='''
+<h2>Vinhomes Grand Park ở đâu?</h2>
+<p>Dự án nằm trên đường Nguyễn Xiển, phường Long Bình, TP. Hồ Chí Minh (trước là Quận 9, TP. Thủ Đức), bên sông Đồng Nai và sông Tắc. Vành đai 3 chạy giữa khu đô thị. Cư dân đi trung tâm thành phố và các tỉnh lân cận qua Xa lộ Hà Nội, cao tốc TP.HCM – Long Thành – Dầu Giây và metro số 1 Bến Thành – Suối Tiên.</p>
+<h2>Các phân khu căn hộ</h2>
+<ul>
+<li><b>The Rainbow</b>: 17 tòa S1, S2, S3, S5, diện tích 28–76 m², bàn giao từ năm 2020.</li>
+<li><b>The Origami</b>: 21 tòa S6 đến S10, diện tích 27–108 m², nội khu vườn Nhật, hợp tác với Nomura và Mitsubishi.</li>
+<li><b>The Beverly Solari</b>: 13 tòa gồm Glory Heights (GH1, GH2, GH3, GH5, GH6), The Tropical (BS7 đến BS10) và The Oasis (BS11, BS12, BS15, BS16), diện tích 27–108 m².</li>
+<li><b>The Beverly</b>: 6 tòa BE1, BE2, BE3, BE5, BE6, BE7, giáp công viên 36 ha, diện tích 28–120 m².</li>
+<li><b>The Opus One</b>: 4 tòa OS1, OS2, OS3, OS5 cao 32–34 tầng, 1.952 căn, cạnh Vincom Mega Mall. Đây là phân khu căn hộ mới nhất.</li>
+<li><b>Masteri Centre Point</b>: 5 tòa của Masterise Homes, diện tích 47–91 m².</li>
+<li><b>Lumière Boulevard</b>: 5 tòa của Masterise Homes, 2.422 căn, diện tích 50–99 m².</li>
+</ul>
+<p>Bấm vào từng tòa trên <a href="/du-an/Vinhomes-Grand-Park/">sa bàn 3D Vinhomes Grand Park</a> để xem vị trí, số tầng và khoảng giá rao tham khảo.</p>
+<h2>Nhà phố, biệt thự</h2>
+<ul>
+<li><b>The Manhattan</b>: nhà phố, shophouse và biệt thự thương mại phong cách Địa Trung Hải, sát công viên 36 ha.</li>
+<li><b>The Manhattan Glory</b>: shophouse, biệt thự thương mại, biệt thự ven sông Tắc phong cách Đông Dương, diện tích 84–639 m².</li>
+<li><b>The Rivus Elie Saab</b>: 118 dinh thự của Masterise Homes ở nơi sông Tắc gặp sông Đồng Nai.</li>
+</ul>
+<h2>Tiện ích</h2>
+<p>Công viên ven sông 36 ha có 15 công viên chủ đề. Trong khu có Vincom Mega Mall 48.000 m² sàn, trường Vinschool và công viên giải trí VinWonders. Từng phân khu có hồ bơi ngoài trời, sân thể thao, sân chơi trẻ em và khu BBQ.</p>
+<h2>Mua căn hộ Vinhomes Grand Park</h2>
+<p>Khu đô thị có cả căn chủ đầu tư đang chào bán và căn chuyển nhượng. Giá và chính sách khác nhau theo phân khu, tầng, hướng và thời điểm, nên cần hỏi theo căn cụ thể. Chủ nhà muốn bán hoặc cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>. Ở TP.HCM còn có <a href="/du-an/vinhomes-golden-river/">Vinhomes Golden River Ba Son</a> và <a href="/du-an/Vinhomes-Green-Paradise-Can-Gio/">Vinhomes Green Paradise Cần Giờ</a>.</p>''',
+ faq=[('Vinhomes Grand Park ở đâu?','Trên đường Nguyễn Xiển, phường Long Bình, TP. Hồ Chí Minh, trước là Quận 9.'),
+      ('Vinhomes Grand Park có bao nhiêu tòa căn hộ?','Có 71 tòa, chia thành The Rainbow, The Origami, The Beverly, The Opus One, The Beverly Solari, Masteri Centre Point và Lumière Boulevard.'),
+      ('Phân khu nào mới nhất ở Vinhomes Grand Park?','The Opus One, gồm 4 tòa OS1, OS2, OS3, OS5 với 1.952 căn, nằm cạnh Vincom Mega Mall.')]),
 ]

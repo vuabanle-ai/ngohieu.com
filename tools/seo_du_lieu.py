@@ -29,6 +29,8 @@ DU_AN = {
   'Biệt thự, liền kề Vinhomes Thăng Long Nam An Khánh: sa bàn từng căn, mặt bằng phân lô, mẫu nhà, diện tích, hướng, giá rao. Hotline ' + HOT),
 '/du-an/vinhomes-skylake/': ('Vinhomes Skylake Phạm Hùng: căn hộ chuyển nhượng, mặt bằng', 'Vinhomes Skylake', 'Vinhomes Skylake Phạm Hùng',
   'Căn hộ Vinhomes Skylake Phạm Hùng chuyển nhượng: sa bàn 3D tòa S1, S2, S3, mặt bằng, diện tích và hướng từng căn. Hotline ' + HOT),
+'/du-an/Vinhomes-Grand-Park/': ('Vinhomes Grand Park Quận 9: sa bàn 3D 71 tòa, giá, mặt bằng', 'Vinhomes Grand Park', 'Vinhomes Quận 9',
+  'Vinhomes Grand Park Quận 9, TP.HCM: sa bàn 3D 71 tòa Opus One, Beverly, Origami, Rainbow, giá rao tham khảo, mặt bằng. ' + HOT),
 '/du-an/vinhomes-golden-river/': ('Vinhomes Golden River Ba Son: căn hộ chuyển nhượng, mặt bằng', 'Vinhomes Golden River', 'Vinhomes Ba Son',
   'Căn hộ Vinhomes Golden River Ba Son, TP.HCM chuyển nhượng: sa bàn 3D Aqua 1–4, Luxury 6, The Victoria, mặt bằng từng tầng. Hotline ' + HOT),
 '/du-an/Vinhomes-Dragon-Bay/': ('Vinhomes Dragon Bay Hạ Long: shophouse chuyển nhượng, mặt bằng', 'Vinhomes Dragon Bay', 'Vinhomes Bến Đoan Hạ Long',
