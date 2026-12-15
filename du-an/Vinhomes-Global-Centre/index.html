@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="bc-html" lang="vi">
 <head>
 <!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="sa-ban.css?v=1">
 <script type="application/ld+json">{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":20.8462,"longitude":105.8312}}</script>
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-Global-Centre/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -25,7 +26,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Global Centre", "item": "https://ngohieu.com/du-an/Vinhomes-Global-Centre/"}]}</script>
 <!-- /SEO -->
 </head>
-<body>
+<body class="bc bc-c">
 <header class="top"><h1 class="brand">VINHOMES<br>GLOBAL CENTRE</h1>
 <nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#phan-khu">Phân khu</a><a href="#tien-ich">Tiện ích</a><a href="#tien-do">Tiến độ</a><a href="#mo-ban">Mở bán</a><a href="#vi-tri">Vị trí</a></nav>
 <form id="f"><input id="q" list="goiy" placeholder="Tìm xã, ga, phân khu" aria-label="Tìm xã, ga, phân khu" autocomplete="off"><datalist id="goiy"></datalist><button>Tìm</button></form></header>
@@ -33,7 +34,8 @@
 <section class="sb" id="sa-ban" aria-label="Sa bàn 4 phân khu trên ảnh vệ tinh">
 <div id="khung"><div id="map"></div>
 <div id="ct"><div class="nh"><button type="button" id="bt" class="on" aria-pressed="true">Giao thông</button><button type="button" id="bx" aria-pressed="false">Xã, phường</button><button type="button" id="br">Toàn cảnh</button></div></div></div>
-<div id="panel">
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div id="panel" class="bc-tt">
 <div id="card" aria-live="polite"></div>
 <div><h3>Chọn phân khu</h3><div class="chips" id="khu" role="group" aria-label="Phân khu"></div><p class="mut" style="margin:0">Ranh phân khu vẽ lại theo sơ đồ quy hoạch, mang tính tham khảo. Trong ranh có khu dân cư hiện hữu không thuộc diện tích dự án.</p></div>
 </div></section>
@@ -99,6 +101,7 @@
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
-<script src="/assets/toan-man-hinh.js?v=1" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
 </body>
 </html>
