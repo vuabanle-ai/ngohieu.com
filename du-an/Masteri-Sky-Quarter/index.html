@@ -60,6 +60,8 @@ h1{margin:0 0 2px;font-size:22px;line-height:1.2;font-weight:800;color:var(--tea
 .plan{position:relative;line-height:0}.plan img{width:100%;height:auto;border-radius:10px}
 .plan svg{position:absolute;inset:0;width:100%;height:100%}
 .plan path{fill:rgba(31,78,90,0);stroke:transparent;stroke-width:.25;cursor:pointer;transition:.15s}
+.plan path.con{fill:rgba(47,158,91,.30);stroke:#2f9e5b}.plan path.check{fill:rgba(217,164,0,.35);stroke:#d9a400}.plan path.ban{fill:rgba(120,120,120,.35)}
+.plan .lb.con{background:#2f9e5b}.plan .lb.check{background:#b38700}.plan .lb.na{background:rgba(31,78,90,.72)}
 .plan path:hover,.plan path.on{fill:rgba(227,27,35,.18);stroke:var(--mr)}
 .plan .lb{position:absolute;transform:translate(-50%,-50%);background:var(--teal);color:#fff;font:700 12px/1 "Be Vietnam Pro",sans-serif;padding:4px 6px;border-radius:7px;pointer-events:none;white-space:nowrap;line-height:1.2;text-align:center}
 .plan .lb small{display:block;font-weight:500;font-size:10px;opacity:.9}
@@ -129,7 +131,9 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
  <section class="box" id="vB" hidden>
   <div class="fl"><label for="fB"><b>Tầng</b></label><select id="fB"></select><span class="sub" id="noteB" style="margin:0"></span></div>
   <div class="plan" id="planB"></div>
-  <p class="note" style="margin:10px 0 0">Sky Tower B: 22 tầng, tầng 1–2 shophouse, tầng 3 tiện ích, mỗi tầng 12 căn Studio → 3PN. Bấm vào căn để xem diện tích và layout. Quỹ căn Sky Tower B đang bán sơ cấp, liên hệ để nhận bảng giá từng căn.</p>
+  <div class="lg"><span><i style="background:rgba(47,158,91,.45);border-color:var(--con)"></i>Còn hàng (giá tỷ, gồm VAT + KPBT)</span><span><i style="background:rgba(217,164,0,.5);border-color:var(--chk)"></i>Check admin / đang lock</span><span><i style="background:rgba(31,78,90,.72)"></i>Chưa có trong quỹ đại lý</span></div>
+  <div id="listB" style="margin-top:12px"></div>
+  <p class="note" style="margin:10px 0 0">Sky Tower B (mã căn HH4-3-tầng-căn): tầng 3 đến 21, mỗi tầng 11–12 căn Studio → 3PN, tầng 18–21 có Duplex. Bấm vào căn để xem diện tích, giá và layout. Giá là giá tạm tính gồm VAT + KPBT, luôn check lại tình trạng căn trước khi tư vấn khách.</p>
  </section>
 
  <section class="box" id="vA" hidden>
@@ -172,7 +176,7 @@ function drawThap() {
 }
 function showCard(ma, k, extra) {
   const e = Q.can[ma] || {}, st = Q.can[ma] ? e.st : 'na';
-  $('cMa').textContent = ma; const t = $('cTag'); t.className = 'tag ' + (extra ? 'na' : st); t.textContent = extra ? extra.tag : TT[st];
+  $('cMa').textContent = ma; const t = $('cTag'); t.className = 'tag ' + (extra ? (extra.cls || 'na') : st); t.textContent = extra ? extra.tag : TT[st];
   const rows = extra ? extra.rows : [['Phân khu', ma.startsWith('HH5') ? 'River Quarter' : 'Park Quarter'], ['Dãy', ma.slice(0, 5)], ['Loại', LOAI(ma, k)], ['DT thông thủy', m2(e.dt)], ['DT tim tường', m2(e.tim)], ['Hướng', e.huong], ['Giá gồm VAT + KPBT', st !== 'ban' ? ty(e.gia) : ''], ['Giá TTS tạm tính', st !== 'ban' ? ty(e.tts) : ''], ['Giá vay tạm tính', st !== 'ban' ? ty(e.vay) : '']];
   $('cDl').innerHTML = rows.filter(r => r[1]).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') || '<dt>Ghi chú</dt><dd>Chưa có thông tin căn này trong quỹ đại lý</dd>';
   $('cImg').innerHTML = extra && extra.img ? `<img src="${esc(extra.img)}" alt="Layout căn ${esc(ma)}" loading="lazy">` : '';
@@ -183,15 +187,22 @@ $('cClose').onclick = () => { $('card').classList.remove('show'); document.query
 $('grid').addEventListener('click', ev => { const b = ev.target.closest('.u'); if (!b) return; document.querySelectorAll('.u.hit').forEach(x => x.classList.remove('hit')); b.classList.add('hit'); showCard(b.dataset.ma, b.dataset.k) });
 
 function groupOf(f) { return Q.towerB.groups.find(g => f >= g.from && f <= g.to) }
+function drawListB() {
+  const ds = Object.entries(Q.available).filter(([m]) => m.startsWith('HH4-3')).sort((a, b) => (a[1].gia || 9e20) - (b[1].gia || 9e20));
+  $('listB').innerHTML = `<h3 style="margin:0 0 6px;font-size:16px">${ds.length} căn Sky Tower B đang có trong quỹ đại lý</h3><div class="tawrap"><table class="ta"><tr><th>Mã căn</th><th>Tầng</th><th>Loại</th><th>DT thông thủy</th><th>Hướng</th><th>Giá gồm VAT + KPBT</th><th>Giá TTS</th><th>Giá vay</th></tr>` +
+    ds.map(([m, e]) => `<tr><td><button type="button" class="u ${e.check ? 'check' : 'con'}" style="min-height:0;display:inline-block;padding:2px 8px" data-b="${m}">${m}</button></td><td>${e.tang}</td><td>${esc(e.loai.replace('Căn hộ ', ''))}</td><td>${m2(e.dt)}</td><td>${esc(e.huong || '')}</td><td>${e.gia_la_vay ? '' : ty(e.gia)}</td><td>${ty(e.tts)}</td><td>${ty(e.vay)}</td></tr>`).join('') + '</table></div>';
+}
 function drawB(f) {
   curFB = f; const g = groupOf(f); $('noteB').textContent = g ? g.note : (f <= 2 ? 'Tầng 1–2 shophouse khối đế' : 'Tầng 3 tiện ích');
   const p = g && Q.towerB.plans[g.plan];
   if (!p) { $('planB').innerHTML = `<img src="sky-tower-b.jpg" width="1200" height="1449" alt="Phối cảnh Sky Tower B" style="max-width:520px">`; return }
-  const pad = String(f).padStart(2, '0');
-  $('planB').innerHTML = `<img src="${p.img}" width="${p.w}" height="${p.h}" alt="Mặt bằng tầng ${f} Sky Tower B"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${p.units.map((u, i) => `<path d="${u.s}" data-i="${i}" vector-effect="non-scaling-stroke"><title>B-${pad}${u.c}</title></path>`).join('')}</svg>` +
-    p.units.map(u => `<span class="lb" style="left:${u.x}%;top:${u.y}%">${u.c}<small>${esc(u.t)} · ${String(u.net).replace('.', ',')}</small></span>`).join('');
+  const pad = String(f).padStart(2, '0'), maOf = u => u.ma || `HH4-3-${pad}-${u.c.replace('D', '')}`, stOf = u => { const e = Q.can[maOf(u)]; return e ? e.st : 'na' };
+  $('planB').style.maxWidth = p.w < 1200 ? Math.round(p.w * 1.3) + 'px' : ''; $('planB').style.margin = '0 auto';
+  $('planB').innerHTML = `<img src="${p.img}" width="${p.w}" height="${p.h}" alt="Mặt bằng tầng ${f} Sky Tower B"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${p.units.map((u, i) => `<path d="${u.s}" data-i="${i}" class="${stOf(u)}" vector-effect="non-scaling-stroke"><title>${maOf(u)}</title></path>`).join('')}</svg>` +
+    p.units.map(u => { const e = Q.can[maOf(u)], st = stOf(u), a = Q.available[maOf(u)]; const g = a && a.gia; return `<span class="lb ${st}" style="left:${u.x}%;top:${u.y}%">${u.c.replace('D', '')}<small>${g ? (a.gia_la_vay ? 'vay ' : '') + tyN(g) + ' tỷ' : esc(u.t) + (u.net ? ' · ' + String(u.net).replace('.', ',') : '')}</small></span>` }).join('');
   $('planB').querySelector('svg').onclick = ev => { const pth = ev.target.closest('path'); if (!pth) return; document.querySelectorAll('#planB path.on').forEach(x => x.classList.remove('on')); pth.classList.add('on'); const u = p.units[+pth.dataset.i];
-    showCard(`B-${pad}${u.c}`, '', { tag: 'Sơ cấp – liên hệ nhận giá', img: u.img, rows: [['Tòa', 'Sky Tower B'], ['Tầng', String(f)], ['Trục căn', u.c], ['Loại', u.t], ['DT tim tường', m2(u.gross)], ['DT thông thủy', m2(u.net)]] }) };
+    const ma = maOf(u), e = Q.can[ma], a = Q.available[ma] || {};
+    showCard(ma, '', { tag: e ? TT[e.st] : 'Chưa có trong quỹ đại lý', cls: e ? e.st : 'na', img: u.img, rows: [['Tòa', 'Sky Tower B'], ['Tầng', String(u.ma ? 20 : f)], ['Trục căn', u.c.replace('D', '')], ['Loại', (e && e.lp) || u.t], ['DT tim tường', m2((e && e.tim) || u.gross)], ['DT thông thủy', m2((e && e.dt) || u.net)], ['Hướng', e && e.huong], ['Giá gồm VAT + KPBT', a.gia_la_vay ? '' : ty(a.gia)], ['Giá TTS tạm tính', ty(a.tts)], ['Giá vay tạm tính', ty(a.vay)]] }) };
 }
 function drawA() {
   $('tabA').innerHTML = Q.towerA.map(g => `<table class="ta" style="margin:0 0 12px"><tr><th>Tầng</th>${g.cot.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` +
@@ -202,7 +213,7 @@ function drawA() {
 function setV(v) {
   cur = v; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   $('vThap').hidden = !(v === 'river' || v === 'park'); $('vB').hidden = v !== 'b'; $('vA').hidden = v !== 'a';
-  if (v === 'river' || v === 'park') drawThap(); else if (v === 'b') drawB(curFB || 10); else drawA();
+  if (v === 'river' || v === 'park') drawThap(); else if (v === 'b') { drawB(curFB || 10); drawListB() } else drawA();
 }
 document.querySelector('.tabs').onclick = ev => { const b = ev.target.closest('button'); if (b) setV(b.dataset.v) };
 function tim(ma) {
@@ -210,19 +221,20 @@ function tim(ma) {
   let m = ma.match(/^HH(\d)-?(\d)-?(03|04|TMDV)-?(\d{1,2}A?)$/);
   if (m) { const lo = m[4].padStart(m[4].endsWith('A') ? 3 : 2, '0'), code = `HH${m[1]}-${m[2]}-${m[3]}${m[3] === 'TMDV' ? '' : '-'}${lo}`; setV(m[1] === '5' ? 'river' : 'park');
     const b = document.querySelector(`.u[data-ma="${code}"]`); if (b) { b.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); b.click(); return true } }
-  m = ma.match(/^B-?(\d{1,2})(\d{2}A?)$/);
-  if (m) { setV('b'); $('fB').value = +m[1]; drawB(+m[1]); const p = [...document.querySelectorAll('#planB path')].find(x => x.querySelector('title').textContent === `B-${m[1].padStart(2, '0')}${m[2]}`); if (p) p.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true }
+  m = ma.match(/^(?:HH-?4-?3-?|B-?)(\d{2})-?(\d{2}A?)$/);
+  if (m) { setV('b'); $('fB').value = +m[1]; drawB(+m[1]); const p = [...document.querySelectorAll('#planB path')].find(x => x.querySelector('title').textContent === `HH4-3-${m[1]}-${m[2]}`); if (p) { p.scrollIntoView({ block: 'center', behavior: 'smooth' }); p.dispatchEvent(new MouseEvent('click', { bubbles: true })) } return true }
   return false;
 }
 $('q').addEventListener('keydown', ev => { if (ev.key === 'Enter') tim($('q').value) });
-for (let f = 1; f <= 22; f++) $('fB').insertAdjacentHTML('beforeend', `<option value="${f}"${f === 10 ? ' selected' : ''}>Tầng ${f}</option>`);
+for (let f = 3; f <= 21; f++) $('fB').insertAdjacentHTML('beforeend', `<option value="${f}"${f === 10 ? ' selected' : ''}>Tầng ${f}</option>`);
+$('listB').addEventListener('click', ev => { const b = ev.target.closest('[data-b]'); if (b) tim(b.dataset.b) });
 $('fB').onchange = () => drawB(+$('fB').value);
 
 fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).then(q => {
   Q = q; window.SB_Q = q;
   const av = Object.entries(q.available), gia = av.map(([, e]) => e.gia).filter(Boolean);
-  const dem = p => av.filter(([m]) => m.startsWith(p)).length;
-  $('kv').innerHTML = `<div><b>${av.length}</b><span>căn thấp tầng đang có trong quỹ đại lý</span></div><div><b>${dem('HH5')}</b><span>River Quarter (HH5)</span></div><div><b>${dem('HH6')}</b><span>Park Quarter (HH6)</span></div><div><b>${gia.length ? ty(Math.min(...gia)) : '–'}</b><span>giá từ (gồm VAT + KPBT)</span></div>`;
+  const dem = p => av.filter(([m]) => m.startsWith(p)).length, gB = av.filter(([m, e]) => m.startsWith('HH4') && e.gia && !e.gia_la_vay).map(([, e]) => e.gia), gT = av.filter(([m, e]) => !m.startsWith('HH4') && e.gia).map(([, e]) => e.gia);
+  $('kv').innerHTML = `<div><b>${dem('HH5')}</b><span>căn River Quarter (HH5) trong quỹ đại lý</span></div><div><b>${dem('HH6')}</b><span>căn Park Quarter (HH6)</span></div><div><b>${dem('HH4')}</b><span>căn Sky Tower B · giá từ ${gB.length ? ty(Math.min(...gB)) : '–'}</span></div><div><b>${gT.length ? ty(Math.min(...gT)) : '–'}</b><span>thấp tầng giá từ (gồm VAT + KPBT)</span></div>`;
   $('upd').innerHTML = `Còn <b>${av.length}</b> căn · cập nhật ${esc(q.updated)}`;
   setV('river');
   const h = decodeURIComponent(location.hash.slice(1)); if (h) tim(h);
