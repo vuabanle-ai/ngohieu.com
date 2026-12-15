@@ -53,6 +53,8 @@ DU_AN = {
   'Biệt thự, liền kề Vinhomes Imperia Hải Phòng: sa bàn 1.513 căn Paris, Venice, Manhattan, Monaco, mặt bằng phân lô, giá rao. Hotline ' + HOT),
 '/du-an/vinhomes-marina/': ('Vinhomes Marina Cầu Rào 2 Hải Phòng: chuyển nhượng, mặt bằng', 'Vinhomes Marina', 'Vinhomes Cầu Rào 2',
   'Vinhomes Marina Cầu Rào 2, Hải Phòng: sa bàn 1.153 căn San Hô, Hải Âu, Ngọc Trai, Sao Biển, mặt bằng, giá rao tham khảo. Hotline ' + HOT),
+'/du-an/Vinhomes-Green-City-Hau-Nghia/': ('Vinhomes Green City Hậu Nghĩa: giá, mặt bằng, sa bàn 5 phân khu', 'Vinhomes Green City', 'Vinhomes Hậu Nghĩa',
+  'Vinhomes Green City Hậu Nghĩa, Tây Ninh (Đức Hòa, Long An cũ) 197,22ha: giá liền kề, biệt thự, mặt bằng, sa bàn 5 phân khu. ' + HOT),
 '/du-an/Vinhomes-Royal-Island-Vu-Yen/': ('Vinhomes Royal Island Vũ Yên Hải Phòng: giá, sa bàn 12 phân khu', 'Vinhomes Royal Island', 'Vinhomes Vũ Yên',
   'Vinhomes Royal Island đảo Vũ Yên, Hải Phòng: sa bàn 12 phân khu trên ảnh vệ tinh, giá tham khảo, mặt bằng, tiến độ bàn giao. ' + HOT),
 '/du-an/Vinhomes-Global-Gate-Ha-Long/': ('Vinhomes Hạ Long Xanh (Global Gate Hạ Long): bảng giá, quỹ căn', 'Vinhomes Hạ Long Xanh', 'Vinhomes Global Gate Hạ Long',

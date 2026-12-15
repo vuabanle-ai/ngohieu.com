@@ -5,6 +5,37 @@ CHUYEN_NHUONG = '<p>Chủ đầu tư đã bán hết, các căn đang giao dịc
 
 BAI_THEM = [
 dict(
+ dir='Vinhomes-Green-City-Hau-Nghia', name='Vinhomes Green City Hậu Nghĩa', short='Vinhomes Green City',
+ title='Vinhomes Green City Hậu Nghĩa: vị trí, 5 phân khu, pháp lý',
+ desc='Tổng quan Vinhomes Green City Hậu Nghĩa, Tây Ninh (Long An cũ): 197,22ha, 4.572 căn thấp tầng, 5 phân khu, tiện ích, pháp lý, tiến độ bàn giao.',
+ img='/du-an/Vinhomes-Green-City-Hau-Nghia/anh-green-city.jpg', area='Hậu Nghĩa, Tây Ninh',
+ kv=[('Tên thương mại','Vinhomes Green City'),('Chủ đầu tư','Công ty CP Phát triển Thành Phố Xanh, thành viên Vinhomes'),('Vị trí','Xã Hậu Nghĩa, tỉnh Tây Ninh (trước thuộc Đức Hòa, Long An)'),('Quy mô','197,22 ha'),
+     ('Thấp tầng','4.572 căn: 4.176 liền kề, shophouse và 396 biệt thự'),('Cao tầng','17 tòa, chưa mở bán'),('Phân khu','The Liberty, Thiên Nga, The Island, Trường Xuân, Bình Minh')],
+ body='''
+<h2>Vinhomes Green City ở đâu?</h2>
+<p>Vinhomes Green City nằm trên quốc lộ N2, thuộc xã Hậu Nghĩa, tỉnh Tây Ninh. Trước sáp nhập, khu đất này thuộc thị trấn Hậu Nghĩa và các xã Đức Lập Thượng, Tân Mỹ, huyện Đức Hòa, tỉnh Long An. Dự án cách nút giao An Sương khoảng 32 km. Vành đai 4 khởi công ngày 15/10/2026, điểm đầu ở Hậu Nghĩa, dự kiến hoàn thành khoảng 2029 – 2030.</p>
+<h2>5 phân khu</h2>
+<ul>
+<li><b>Thiên Nga (The Swan Lake)</b>: 1.435 căn, gồm 97 biệt thự và 1.338 liền kề, shophouse quanh hồ The Green Lake.</li>
+<li><b>Trường Xuân (The Forest)</b>: 2.531 căn, gồm 60 biệt thự và 2.471 liền kề, shophouse, có phố Nhật Bản và phố Trung Hoa.</li>
+<li><b>Bình Minh (The Sunrise)</b>: 407 căn, gồm 40 biệt thự và 367 liền kề, shophouse, xen giữa các công viên.</li>
+<li><b>The Island</b>: 199 biệt thự trên các nhánh đảo.</li>
+<li><b>The Liberty</b>: khu căn hộ 17 tòa và thương mại, chưa mở bán.</li>
+</ul>
+<p>Bấm từng khu trên <a href="/du-an/Vinhomes-Green-City-Hau-Nghia/">sa bàn Vinhomes Green City</a> để xem diện tích đất, khoảng giá và mặt bằng.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>The Green Lake 8 ha</b> ở trung tâm, cạnh công viên nước Aqua Adventure.</li>
+<li><b>The Pop Art Park 4,3 ha</b>: bóng đá, tennis, pickleball, cầu lông, bóng rổ.</li>
+<li><b>Wellness Park 3,65 ha</b> và <b>Retreat Park 2,57 ha</b>.</li>
+<li>Vincom Mega Mall dự kiến 60.000 m², trường Vinschool.</li>
+</ul>
+<h2>Pháp lý và bàn giao</h2>
+<p>Dự án có chủ trương đầu tư theo Quyết định 438/QĐ-TTg ngày 25/4/2023 và quy hoạch 1/500 điều chỉnh theo Quyết định 18836/QĐ-UBND ngày 22/11/2024. Cả 4.572 căn thấp tầng đã có thông báo đủ điều kiện bán trong năm 2025. Đợt nhà đầu dự kiến bàn giao quý IV/2026, các căn giãn xây cuối 2027 đến đầu 2028.</p>''',
+ faq=[('Vinhomes Green City thuộc tỉnh nào?','Dự án thuộc xã Hậu Nghĩa, tỉnh Tây Ninh. Trước sáp nhập là huyện Đức Hòa, tỉnh Long An.'),
+      ('Vinhomes Green City có bao nhiêu căn?','Có 4.572 căn thấp tầng, gồm 4.176 căn liền kề, shophouse và 396 biệt thự. Khu căn hộ 17 tòa chưa mở bán.'),
+      ('Vinhomes Green City khi nào bàn giao?','Đợt nhà đầu dự kiến bàn giao quý IV/2026. Các căn giãn xây dự kiến bàn giao cuối 2027 đến đầu 2028.')]),
+dict(
  dir='vinhomes-ocean-park-2', name='Vinhomes Ocean Park 2 – The Empire', short='Vinhomes Ocean Park 2',
  title='Vinhomes Ocean Park 2 The Empire: vị trí, 8 phân khu, giá 2026',
  desc='Tổng quan Vinhomes Ocean Park 2 The Empire (Hưng Yên): quy mô 460ha, 8 phân khu thấp tầng, công viên tạo sóng Royal Wave Park, giá và quỹ căn mới.',

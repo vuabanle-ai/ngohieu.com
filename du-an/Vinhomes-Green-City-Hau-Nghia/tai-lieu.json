@@ -1,0 +1,9 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh", "anh": "pc/toan-canh.jpg", "tai": "pc/toan-canh.jpg"},
+  {"ten": "Biệt thự bên mặt nước", "anh": "pc/biet-thu.jpg", "tai": "pc/biet-thu.jpg"},
+  {"ten": "Dãy liền kề, shophouse", "anh": "pc/lien-ke.jpg", "tai": "pc/lien-ke.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chính sách khác nhau giữa căn xây luôn và căn giãn xây, đổi theo từng đợt."
+}
