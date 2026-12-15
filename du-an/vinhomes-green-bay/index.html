@@ -12,7 +12,8 @@
 <title>Vinhomes Green Bay Mễ Trì – Sa bàn 3D, mặt bằng, mã từng căn</title>
 <meta name="description" content="Vinhomes Green Bay Mễ Trì – sa bàn 3D gộp 390 căn thấp tầng Hoàng Lan, Mộc Lan, Thạch Thảo và 3 tòa căn hộ G1, G2, G3: mã từng căn, diện tích, hướng, mặt bằng tầng.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sa-ban.css?v=4">
+<link rel="stylesheet" href="/assets/thong-tin.css?v=1">
+<link rel="stylesheet" href="sa-ban.css?v=5">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/vinhomes-green-bay/">
@@ -24,7 +25,8 @@
 <!-- /SEO -->
 </head>
 <body>
-<header id="top"><a class="logo" href="/">ngohieu.com</a><h1>Vinhomes Green Bay · Mễ Trì</h1><span class="sp"></span><input id="q" type="search" placeholder="Tìm mã: TT2-24, G2-1205" aria-label="Tìm mã căn" autocomplete="off"></header>
+<header id="top"><a class="logo" href="/">ngohieu.com</a><h1>Vinhomes Green Bay · Mễ Trì</h1><nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#vi-tri">Vị trí</a><a href="#thap-tang">Thấp tầng</a><a href="#mau-nha">Mẫu nhà</a></nav><span class="sp"></span><input id="q" type="search" placeholder="Tìm mã: TT2-24, G2-1205" aria-label="Tìm mã căn" autocomplete="off"></header>
+<section id="sa-ban" aria-label="Sa bàn">
 <div id="view"><canvas id="cv"></canvas><div id="nhan"></div><div id="ng">Ảnh vệ tinh: Esri, Maxar</div><div id="tai">Đang dựng sa bàn…</div></div>
 <div id="che"><button type="button" data-m="3d" aria-pressed="true">3D</button><button type="button" data-m="2d" aria-pressed="false">2D</button><button type="button" id="vt" aria-pressed="true">Vệ tinh</button></div>
 <div id="zoom"><button type="button" id="zin" aria-label="Phóng to">+</button><button type="button" id="zout" aria-label="Thu nhỏ">−</button><button type="button" id="zfit" aria-label="Toàn cảnh">⤢</button></div>
@@ -38,29 +40,32 @@
  </div>
  <div id="pCao" class="pane" hidden></div>
  <div id="pTin" class="pane" hidden>
-  <h2 style="margin-top:0">Tổng quan</h2>
-  <dl class="tt"><dt>Vị trí</dt><dd>Số 7 Đại lộ Thăng Long, phường Đại Mỗ, Hà Nội</dd><dt>Chủ đầu tư</dt><dd>CTCP Phát triển Thể thao và Giải trí Mễ Trì (Vingroup)</dd><dt>Tổng diện tích</dt><dd>31,8 ha</dd><dt>Mật độ xây dựng</dt><dd>19,3%</dd><dt>Hồ điều hòa</dt><dd>8 ha</dd><dt>Thấp tầng</dt><dd>390 lô trên mặt bằng</dd><dt>Cao tầng</dt><dd>3 tòa G1, G2, G3</dd><dt>Khởi công</dt><dd>Năm 2016</dd><dt>Bàn giao</dt><dd>Quý I/2019</dd><dt>Sở hữu</dt><dd>Lâu dài; G3 tầng 3–34: 50 năm</dd></dl>
-  <h2>Sản phẩm thấp tầng</h2>
-  <p>Nhà xây 3 tầng và 1 hầm, kiến trúc tân cổ điển: mái dốc, cửa vòm xen cửa sổ vuông, ban công sắt uốn.</p>
-  <table class="sn lh"><thead><tr><th>Loại hình</th><th>Đất · mật độ</th><th>Số lô</th></tr></thead><tbody><tr><td>Biệt thự đơn lập</td><td>240,5 – 496,7 m² · 30 – 40%</td><td>65</td></tr><tr><td>Biệt thự song lập</td><td>150 – 264,9 m² · 40 – 50%</td><td>201</td></tr><tr><td>Liền kề</td><td>92,5 – 170 m² · 75 – 80%</td><td>80</td></tr><tr><td>Shophouse</td><td>96 – 261,6 m² · 60 – 80%</td><td>44</td></tr></tbody></table>
-  <p class="mo">Số lô đếm trên mặt bằng chia lô.</p>
-  <h2>Mẫu nhà và diện tích từng sàn</h2>
-  <div id="mauNha"></div>
-  <h2>Ba tiểu khu</h2>
-  <ul><li><b>Hoàng Lan</b>: chạy dọc hồ điều hòa, nhiều lô đơn lập lớn, mức giá cao nhất khu thấp tầng.</li><li><b>Mộc Lan</b>: sát ba tòa căn hộ và đường Lương Thế Vinh, có dãy 44 shophouse mặt đường.</li><li><b>Thạch Thảo</b>: phía đường Hồ Mễ Trì, đường nội bộ ít xe, gần vịnh ánh sáng và công viên.</li></ul>
-  <h2>Căn hộ</h2>
-  <ul><li><b>G1, G2 và G3 tầng 35–40</b>: studio đến 4 phòng ngủ, 27,8 – 115,3 m².</li><li><b>G3 tầng 3–34</b>: SOHO vừa ở vừa làm văn phòng, studio và 2 phòng ngủ, 27,8 – 58,3 m².</li></ul>
-  <h2>Vị trí và kết nối</h2>
-  <ul><li>Mặt Đại lộ Thăng Long, đối diện Trung tâm Hội nghị Quốc gia.</li><li>Nối nhanh ra Lương Thế Vinh, Khuất Duy Tiến, Phạm Hùng, Trần Duy Hưng và Vành đai 3.</li></ul>
-  <h2>Tiện ích nội khu</h2>
-  <ul><li>Hồ 8 ha với 3,6 km đường dạo và 16 cụm cảnh quan: vịnh ánh sáng, đảo nhân tạo, chòi ngắm cảnh, vườn nướng BBQ.</li><li>Hai khu thể thao ngoài trời có bể bơi, sân tennis, bóng rổ, cầu lông và clubhouse.</li><li>Trường Vinschool đủ bốn cấp, từ mầm non đến THPT.</li></ul>
+  <dl class="tt"><dt>Vị trí</dt><dd>Số 7 Đại lộ Thăng Long, phường Đại Mỗ, Hà Nội</dd><dt>Tổng diện tích</dt><dd>31,8 ha</dd><dt>Mật độ xây dựng</dt><dd>19,3%</dd><dt>Hồ điều hòa</dt><dd>8 ha</dd><dt>Thấp tầng</dt><dd>390 lô trên mặt bằng</dd><dt>Cao tầng</dt><dd>3 tòa G1, G2, G3</dd><dt>Bàn giao</dt><dd>Quý I/2019</dd><dt>Sở hữu</dt><dd>Lâu dài; G3 tầng 3–34: 50 năm</dd></dl>
+  <p style="margin-top:14px"><a class="bt" href="#tong-quan">Xem đầy đủ thông tin dự án</a></p>
   <h2>Màu loại hình</h2><div id="mau"></div>
   <p class="mo">Diện tích đất theo mặt bằng chia lô của chủ đầu tư. Mặt tiền đo trên mặt bằng, hướng theo trục đường trước lô; số liệu chính thức theo hợp đồng và sổ.</p>
-  <section id="taiLieu"></section>
  </div>
 </aside>
+<a id="xuong" href="#tong-quan">Thông tin dự án <span aria-hidden="true">↓</span></a>
+</section>
+<main class="tq">
+<section class="mk" id="tong-quan"><div class="doi"><figure class="al" data-anh="pc-toan-canh.webp|Toàn cảnh dự án bên hồ 8 ha;pc-ho.webp|Đảo xanh trên hồ điều hòa;pc-hoang-lan.webp|Tiểu khu Hoàng Lan ven hồ;pc-don-lap.webp|Biệt thự đơn lập;pc-shophouse.webp|Shophouse mặt đường Lương Thế Vinh"></figure>
+<div><h2>Tổng quan dự án Vinhomes Green Bay Mễ Trì</h2><ul class="ds"><li><b>Chủ đầu tư:</b> CTCP Phát triển Thể thao và Giải trí Mễ Trì (Vingroup)</li><li><b>Tổng diện tích đất dự án:</b> 31,8 ha</li><li><b>Mật độ xây dựng:</b> 19,3%</li><li><b>Quy mô:</b> 3 tòa căn hộ và 390 lô thấp tầng trên mặt bằng</li><li><b>Cao tầng:</b> Studio, 1, 2, 3 và 4 phòng ngủ</li><li><b>Thấp tầng:</b> Đơn lập, song lập, liền kề, shophouse</li><li><b>Khởi công:</b> Năm 2016</li><li><b>Bàn giao:</b> Quý I/2019</li><li><b>Sở hữu:</b> Lâu dài; riêng G3 tầng 3–34 là 50 năm</li></ul></div></div></section>
+<section class="mk xanh" id="vi-tri"><h2>Vị trí Vinhomes Green Bay</h2><p>Dự án ở <b>số 7 Đại lộ Thăng Long</b>, phường Đại Mỗ, cửa ngõ phía Tây Hà Nội, đối diện Trung tâm Hội nghị Quốc gia. Từ đây nối nhanh ra Vành đai 3, Trần Duy Hưng, Phạm Hùng, Khuất Duy Tiến và Lương Thế Vinh để vào trung tâm hoặc sang khu Mỹ Đình.</p><p>Quanh dự án có Bảo tàng Hà Nội, khách sạn JW Marriott, trường THPT Hà Nội Amsterdam và hồ Mễ Trì. Khoảng cây xanh, mặt nước của Trung tâm Hội nghị Quốc gia phía trước giúp khu đô thị thoáng tầm nhìn.</p><a class="di" href="https://www.google.com/maps/dir/?api=1&destination=20.9995,105.7865" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a></section>
+<section class="mk bando"><button type="button" class="bd" data-xem="vi-tri.webp" data-ten="Bản đồ vị trí"><img src="vi-tri.webp" width="1500" height="1000" loading="lazy" alt="Bản đồ vị trí Vinhomes Green Bay trên Đại lộ Thăng Long"></button></section>
+<section class="mk" id="canh-quan"><h2>Vịnh xanh 8 ha giữa phía Tây Hà Nội</h2><div class="doi"><div><p>Hồ điều hòa rộng 8 ha nằm gọn trong khu đô thị, vừa làm mát không khí vừa là nơi dạo bộ. Quanh hồ có <b>3,6 km đường dạo</b> và <b>16 cụm cảnh quan</b>: vịnh ánh sáng, đảo nhân tạo, chòi ngắm cảnh, vườn nghệ thuật, vườn nướng BBQ.</p><h3>Thể thao</h3><p>Hai khu thể thao ngoài trời, một cạnh tòa G1, G2, G3 và một cạnh tiểu khu Thạch Thảo, có bể bơi, sân tennis, bóng rổ, cầu lông và clubhouse.</p><h3>Trường học</h3><p>Vinschool Green Bay ngay trong khu, dạy đủ bốn cấp từ mầm non đến trung học phổ thông.</p></div><figure class="al" data-anh="pc-ho.webp|Đảo xanh trên hồ điều hòa;pc-toan-canh.webp|Hồ điều hòa nhìn từ trên cao;pc-hoang-lan.webp|Bờ hồ trước tiểu khu Hoàng Lan"></figure></div></section>
+<section class="mk xam" id="can-ho"><h2>Căn hộ G1, G2, G3</h2><div class="the3"><div><h3>Căn hộ cao cấp</h3><p>Tòa G1, G2 và tầng 35–40 tòa G3. Từ studio đến 4 phòng ngủ, 27,8 – 115,3 m². Phòng khách và phòng ngủ đều có ban công hoặc cửa sổ lớn nhìn ra hồ, sân vườn nội khu hay Trung tâm Hội nghị Quốc gia.</p></div><div><h3>Căn hộ SOHO</h3><p>Tầng 3–34 tòa G3. Studio và 2 phòng ngủ, 27,8 – 58,3 m². Diện tích nhỏ, vừa ở vừa làm văn phòng, hợp với công ty mới hoặc mua để cho thuê.</p></div><div><h3>Xem từng căn</h3><p>Chọn tòa, kéo tầng và bấm vào căn để xem diện tích, hướng và mặt bằng.</p><a class="di" href="#sa-ban" data-mo="G1">Mở sa bàn tòa G1</a></div></div></section>
+<section class="mk" id="thap-tang"><h2>Nhà ở thấp tầng</h2><p class="dan">Kiến trúc tân cổ điển, cao 3 tầng và 1 hầm. Nhà có mái dốc, cửa vòm xen cửa sổ vuông và ban công sắt uốn.</p>
+<div class="the3" style="margin-bottom:36px"><div><h3>Hoàng Lan</h3><p>Chạy dọc hồ điều hòa, nhiều lô đơn lập lớn, mức giá cao nhất khu thấp tầng.</p></div><div><h3>Mộc Lan</h3><p>Sát ba tòa căn hộ và đường Lương Thế Vinh, có 44 căn shophouse mặt đường, hợp người thích sôi động.</p></div><div><h3>Thạch Thảo</h3><p>Phía đường Hồ Mễ Trì, đường nội bộ ít xe, gần vịnh ánh sáng và công viên, yên tĩnh.</p></div></div>
+<div class="the3 the4"><div><img src="pc-don-lap.webp" loading="lazy" alt="Biệt thự đơn lập Vinhomes Green Bay"><h3>Biệt thự đơn lập</h3><p>65 lô, đất 240,5 – 496,7 m², mật độ 30 – 40%. Bốn mặt thoáng, nằm ven hồ và ở các góc đường.</p></div><div><img src="pc-song-lap.webp" loading="lazy" alt="Biệt thự song lập Vinhomes Green Bay"><h3>Biệt thự song lập</h3><p>201 lô, đất 150 – 264,9 m², mật độ 40 – 50%. Ba mặt thoáng, có sân vườn riêng.</p></div><div><img src="pc-lien-ke.webp" loading="lazy" alt="Liền kề Vinhomes Green Bay"><h3>Liền kề</h3><p>80 lô, đất 92,5 – 170 m², mật độ 75 – 80%. Có gara trong nhà và tầng hầm.</p></div><div><img src="pc-shophouse.webp" loading="lazy" alt="Shophouse Vinhomes Green Bay"><h3>Shophouse</h3><p>44 lô, đất 96 – 261,6 m², mật độ 60 – 80%. Tầng 1 kinh doanh mặt kính, tầng 2 và 3 để ở.</p></div></div>
+<p class="nhoc" style="margin-top:22px">Số lô đếm trên mặt bằng chia lô.</p></section>
+<section class="mk xam" id="mau-nha"><h2>Mẫu nhà và diện tích từng sàn</h2><div class="chon" id="chonMau" role="group" aria-label="Chọn mẫu nhà"></div><div id="ctMau"></div></section>
+<section id="taiLieu"></section>
+<section class="mk" style="padding-top:0"><p class="nhoc">Thông tin tổng hợp từ tài liệu chủ đầu tư công bố khi mở bán. Diện tích, hướng trên sa bàn để tham khảo; số chính thức theo hợp đồng và sổ của từng căn.</p></section>
+</main>
 <div id="phong" role="dialog" aria-label="Mặt bằng căn hộ" hidden><div><b></b><a download>Tải ảnh</a><button type="button">Đóng</button></div><img alt=""></div>
-<script type="module" src="sa-ban.js?v=4"></script>
+<script type="module" src="sa-ban.js?v=5"></script>
+<script src="/assets/thong-tin.js?v=1" defer></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>

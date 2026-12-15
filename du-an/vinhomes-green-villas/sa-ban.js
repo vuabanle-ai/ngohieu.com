@@ -111,6 +111,7 @@ $('#ct24').innerHTML = ['Hồ cảnh quan', 'Bể bơi ngoài trời có mái ch
 // ---------- phóng to bản vẽ
 const P = $('#phong'), pi = P.querySelector('img'); let rong = 0, tro = null;
 const moAnh = (u, t, e) => { tro = e; P.querySelector('b').textContent = t; pi.alt = t; pi.onload = () => { const w = P.querySelector('.cu'); rong = Math.min(w.clientWidth, w.clientHeight * pi.naturalWidth / pi.naturalHeight); pi.style.width = rong + 'px' }; pi.removeAttribute('src'); pi.src = u; P.hidden = false; document.body.style.overflow = 'hidden'; P.querySelector('[data-d]').focus() };
+addEventListener('xem-anh', e => moAnh(e.detail.src, e.detail.ten, e.detail.tu));
 const dong = () => { P.hidden = true; document.body.style.overflow = ''; tro?.focus?.() };
 P.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { rong = Math.max(200, Math.min(5200, rong * b.dataset.k)); pi.style.width = rong + 'px' } else dong() };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !P.hidden) dong() });
