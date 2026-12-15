@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:55 15/12/2026",
+"updated": "15:01 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -749,6 +749,7 @@
 "QCBest",
 "SVH"
 ],
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "249.2",
 "tcbg": "Thô có thang",
@@ -780,6 +781,7 @@
 "QCBest",
 "SVH"
 ],
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "248.8",
 "tcbg": "Thô có thang",
@@ -1652,6 +1654,7 @@
 "QCBest",
 "SVH"
 ],
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "251.0",
 "tcbg": "Thô có thang",
@@ -3250,6 +3253,7 @@
 "QCBest",
 "SVH"
 ],
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "255.4",
 "tcbg": "Thô có thang",
@@ -3401,6 +3405,7 @@
 "QCBest",
 "SVH"
 ],
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "250.7",
 "tcbg": "Thô có thang",
