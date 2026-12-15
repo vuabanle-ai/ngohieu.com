@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "18:21 14/12/2026",
+"updated": "09:21 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -715,23 +715,6 @@
 "QCBest",
 "SVH"
 ]
-},
-"SX2-09": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH"
-],
-"loai": "LK",
-"dtxd": "242.4",
-"gia": 13615542266,
-"bg": {
-"tts": 12457398695,
-"vay": 13952673921
-},
-"quy": "Độc quyền MICC"
 },
 "SX2-10": {
 "src": [
@@ -1602,24 +1585,6 @@
 "tcbg": "Thô có thang"
 }
 ]
-},
-"SX3-08": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "LK",
-"dtxd": "241.5",
-"gia": 13606012279,
-"bg": {
-"tts": 12448624441,
-"vay": 13942856395
-},
-"quy": "Độc quyền MICC"
 },
 "SX3-09": {
 "src": [
@@ -2996,24 +2961,6 @@
 "vay": 14081000000
 },
 "quy": "Độc quyền VSL"
-},
-"SX4-10": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH"
-],
-"loai": "LK",
-"dtxd": "246.0",
-"huong": "Danh Thủ-TPB",
-"gia": 13467090278,
-"bg": {
-"tts": 12320704444,
-"vay": 13799748389
-},
-"quy": "Độc quyền MICC"
 },
 "SX4-11": {
 "src": [
@@ -17305,6 +17252,62 @@
 "dtxd": "404.5",
 "tcbg": "Thô - CKT",
 "gia": 24022984752,
+"why": "bảng hàng ghi Check admin"
+},
+"SX2-09": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"QCBest",
+"SVH"
+],
+"loai": "LK",
+"dtxd": "242.4",
+"gia": 13615542266,
+"bg": {
+"tts": 12457398695,
+"vay": 13952673921
+},
+"quy": "Độc quyền MICC",
+"why": "bảng hàng ghi Check admin"
+},
+"SX3-08": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"QCBest",
+"SVH",
+"Đất Việt"
+],
+"loai": "LK",
+"dtxd": "241.5",
+"gia": 13606012279,
+"bg": {
+"tts": 12448624441,
+"vay": 13942856395
+},
+"quy": "Độc quyền MICC",
+"why": "bảng hàng ghi Check admin"
+},
+"SX4-10": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"QCBest",
+"SVH"
+],
+"loai": "LK",
+"dtxd": "246.0",
+"huong": "Danh Thủ-TPB",
+"gia": 13467090278,
+"bg": {
+"tts": 12320704444,
+"vay": 13799748389
+},
+"quy": "Độc quyền MICC",
 "why": "bảng hàng ghi Check admin"
 },
 "TL-127": {
