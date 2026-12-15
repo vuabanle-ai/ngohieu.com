@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: pip install openpyxl pillow pymupdf
+      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie >/dev/null && pip install openpyxl pillow pymupdf
       - run: python $(cat tools/chay.txt)
       - if: always()
         run: |
