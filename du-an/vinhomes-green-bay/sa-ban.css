@@ -60,3 +60,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0}dt{color:va
  .nt{font-size:12.5px;padding:3px 7px}.nk{font-size:12px;padding:3px 8px}
  #card{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(42dvh - 12px)}.tabs button{padding:10px 4px;font-size:13px}
 }
+
+.sn{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.sn th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:4px 6px 4px 0;border-bottom:1px solid var(--line)}.sn td{padding:7px 6px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}.sn td:first-child{font-weight:600;white-space:nowrap}.sn th:last-child,.sn td:last-child{text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}.sn tbody td:last-child{font-weight:600}.sn tfoot td{font-weight:700;border-bottom:0}
+#pTin p{font-size:14px;line-height:1.55;margin:0 0 8px}#pTin p.mo{font-size:12.5px;margin-top:10px}#pTin ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}#pTin li{margin-bottom:4px}#pTin h3{font-size:14px;margin:12px 0 4px}
+.sn.lh td:first-child{white-space:normal}
+#mauNha details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:0 12px}#mauNha summary{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:46px;cursor:pointer;font-size:14px;list-style:none}#mauNha summary::-webkit-details-marker{display:none}#mauNha summary span{color:var(--mute);font-size:12.5px;text-align:right}#mauNha details[open]{padding-bottom:12px}#mauNha .mbc img{height:auto;max-height:260px}

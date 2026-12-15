@@ -1,5 +1,46 @@
 {
- "phoi_canh": [{"ten": "Sa bàn 3D Vinhomes Green Bay", "anh": "anh-green-bay.jpg", "tai": "anh-green-bay.jpg"}],
+ "phoi_canh": [
+  {
+   "ten": "Sa bàn 3D Vinhomes Green Bay",
+   "anh": "anh-green-bay.jpg",
+   "tai": "anh-green-bay.jpg"
+  },
+  {
+   "ten": "Mặt tiền biệt thự đơn lập",
+   "anh": "pc-don-lap.webp",
+   "tai": "pc-don-lap.webp"
+  },
+  {
+   "ten": "Mặt tiền biệt thự song lập",
+   "anh": "pc-song-lap.webp",
+   "tai": "pc-song-lap.webp"
+  },
+  {
+   "ten": "Mặt tiền liền kề",
+   "anh": "pc-lien-ke.webp",
+   "tai": "pc-lien-ke.webp"
+  },
+  {
+   "ten": "Mặt tiền shophouse",
+   "anh": "pc-shophouse.webp",
+   "tai": "pc-shophouse.webp"
+  },
+  {
+   "ten": "Tiểu khu Hoàng Lan",
+   "anh": "pc-hoang-lan.webp",
+   "tai": "pc-hoang-lan.webp"
+  },
+  {
+   "ten": "Hồ điều hòa 8 ha",
+   "anh": "pc-ho.webp",
+   "tai": "pc-ho.webp"
+  },
+  {
+   "ten": "Bản đồ vị trí dự án",
+   "anh": "vi-tri.webp",
+   "tai": "vi-tri.webp"
+  }
+ ],
  "csbh": [],
  "csbh_note": "Dự án đã bàn giao, giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
 }
