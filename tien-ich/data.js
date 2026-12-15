@@ -1,6 +1,6 @@
 // Tiện ích khu đô thị – tự sinh bởi tools/tien-ich-build.js, không sửa tay (sửa ở tools/tien-ich-them.json)
-window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]},"vinhomes-co-loa":{"ten":"Vinhomes Cổ Loa","tam":[21.0955,105.8585]},"vinhomes-smart-city":{"ten":"Vinhomes Smart City","tam":[21.0035,105.74]},"vinhomes-thang-long":{"ten":"Vinhomes Thăng Long","tam":[21.0145,105.714]},"vinhomes-green-bay":{"ten":"Vinhomes Green Bay","tam":[21.0005,105.7845]},"vinhomes-dcapitale":{"ten":"Vinhomes D'Capitale","tam":[21.006,105.795]},"vinhomes-metropolis":{"ten":"Vinhomes Metropolis","tam":[21.0313,105.815]},"vinhomes-nguyen-chi-thanh":{"ten":"Vinhomes Nguyễn Chí Thanh","tam":[21.023,105.8091]}};
-window.TI_SO_QUAN = {"ecopark":303,"vinhomes-ocean-park-1":420,"vinhomes-ocean-park-2":181,"vinhomes-ocean-park-3":224,"vinhomes-riverside":63,"vinhomes-times-city":136,"vinhomes-royal-city":89,"vinhomes-co-loa":4,"vinhomes-smart-city":107,"vinhomes-thang-long":0,"vinhomes-green-bay":16,"vinhomes-dcapitale":29,"vinhomes-metropolis":19,"vinhomes-nguyen-chi-thanh":4};
+window.TI_KHU = {"ecopark":{"ten":"Ecopark","tam":[20.95559,105.93272]},"vinhomes-ocean-park-1":{"ten":"Vinhomes Ocean Park 1","tam":[20.9933,105.94916]},"vinhomes-ocean-park-2":{"ten":"Vinhomes Ocean Park 2","tam":[20.94708,105.97629]},"vinhomes-ocean-park-3":{"ten":"Vinhomes Ocean Park 3","tam":[20.95369,105.978]},"vinhomes-riverside":{"ten":"Vinhomes Riverside – The Harmony","tam":[21.04097,105.91045]},"vinhomes-times-city":{"ten":"Vinhomes Times City","tam":[20.99422,105.86836]},"vinhomes-royal-city":{"ten":"Vinhomes Royal City","tam":[21.00224,105.81518]},"vinhomes-co-loa":{"ten":"Vinhomes Cổ Loa","tam":[21.0955,105.8585]},"vinhomes-smart-city":{"ten":"Vinhomes Smart City","tam":[21.0035,105.74]},"vinhomes-thang-long":{"ten":"Vinhomes Thăng Long","tam":[21.0145,105.714]},"vinhomes-green-bay":{"ten":"Vinhomes Green Bay","tam":[21.0005,105.7845]},"vinhomes-dcapitale":{"ten":"Vinhomes D'Capitale","tam":[21.006,105.795]},"vinhomes-metropolis":{"ten":"Vinhomes Metropolis","tam":[21.0313,105.815]},"vinhomes-nguyen-chi-thanh":{"ten":"Vinhomes Nguyễn Chí Thanh","tam":[21.023,105.8091]},"vinhomes-west-point":{"ten":"Vinhomes West Point","tam":[21.0114,105.7853]},"vinhomes-gardenia":{"ten":"Vinhomes Gardenia","tam":[21.03586,105.760735]},"vinhomes-skylake":{"ten":"Vinhomes Skylake","tam":[21.019485,105.781256]},"vinhomes-golden-river":{"ten":"Vinhomes Golden River","tam":[10.786881,106.711518]}};
+window.TI_SO_QUAN = {"ecopark":303,"vinhomes-ocean-park-1":420,"vinhomes-ocean-park-2":181,"vinhomes-ocean-park-3":224,"vinhomes-riverside":63,"vinhomes-times-city":136,"vinhomes-royal-city":89,"vinhomes-co-loa":4,"vinhomes-smart-city":107,"vinhomes-thang-long":0,"vinhomes-green-bay":16,"vinhomes-dcapitale":29,"vinhomes-metropolis":19,"vinhomes-nguyen-chi-thanh":4,"vinhomes-west-point":6,"vinhomes-gardenia":6,"vinhomes-skylake":9,"vinhomes-golden-river":8};
 window.TI_LOAI = {
   'giat': { vi: 'Giặt là', ic: '🧺', mau: '#e7f3fb', chu: '#145a85' },
   'xe': { vi: 'Rửa xe, sửa xe', ic: '🚗', mau: '#eef1f4', chu: '#33414f' },
@@ -3904,5 +3904,60 @@ window.TI = {
     {"id":"nc-dien-may-gia-khanh","n":"Điện máy Gia Khánh","c":"sieu-thi","a":"Tầng 3, 54A Đ. Nguyễn Chí Thanh, Láng, Hà Nội","ll":[21.023348,105.809329],"m":"Siêu thị","t":"0942 244 486","h":[[8,21]]},
     {"id":"nc-sojo-hotels","n":"SOJO Hotels","c":"khach-san","a":"Tầng 21 Tòa TNR, 54A Đ. Nguyễn Chí Thanh, Láng, Hà Nội","ll":[21.023362,105.809698],"m":"Khách sạn","t":"0247 309 9066"},
     {"id":"nc-hong-duc-mobile","n":"Hồng Đức Mobile","c":"mua-sam","a":"54A Nguyễn Chí Thanh, 56 Đ. Nguyễn Chí Thanh, Láng, Hà Nội","ll":[21.023452,105.809287],"m":"Cửa hàng điện thoại di động"}
+  ],
+  'vinhomes-west-point': [
+    {"id":"wp-a-sense-w2-west-point","n":"a.SENSE W2 West Point","c":"lam-dep","a":"Shophouse W2-01S02, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Spa","ll":[21.011431,105.784965],"t":"1800 646425"},
+    {"id":"wp-an-rose-spa-west-point","n":"An Rose Spa West Point","c":"lam-dep","a":"Tòa W3, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Spa","ll":[21.011011,105.784881]},
+    {"id":"wp-winmart-west-point","n":"WinMart West Point","c":"sieu-thi","a":"Tầng 2 khối đế W1–W2, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Siêu thị"},
+    {"id":"wp-cao-thanh-dat-boxing","n":"Cao Thành Đạt Boxing","c":"the-thao","a":"Tòa W3, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Boxing","ll":[21.011011,105.784881]},
+    {"id":"wp-luna-thai-yoga-west-point","n":"Luna Thái Yoga West Point","c":"the-thao","a":"Sảnh officetel tòa W1, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Yoga","ll":[21.011667,105.785898]},
+    {"id":"wp-golfzon-west-point","n":"Golfzon West Point","c":"the-thao","a":"Sảnh shop tòa W1, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Golf 3D","ll":[21.011667,105.785898]},
+    {"id":"wp-be-boi-bon-mua-west-point","n":"Bể bơi bốn mùa West Point","c":"the-thao","a":"Tầng 4 khối đế W1–W2, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Bể bơi"},
+    {"id":"wp-truong-mam-non-vinschool-west-point","n":"Trường mầm non Vinschool West Point","c":"truong-hoc","a":"Tầng 2 khối đế W1–W2, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Trường mầm non"}
+  ],
+  'vinhomes-gardenia': [
+    {"id":"gd-winmart-gardenia","n":"WinMart Gardenia","c":"sieu-thi","a":"SO05A tầng 1 tòa A3, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Siêu thị","h":[[8,22]],"t":"024 7106 6866"},
+    {"id":"gd-k-market-gardenia","n":"K-Market Gardenia","c":"sieu-thi","a":"Tầng 1 tòa A3, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Siêu thị Hàn Quốc"},
+    {"id":"gd-phong-kham-vinmec-gardenia","n":"Phòng khám Vinmec Gardenia","c":"y-te","a":"A1OF09 tầng 2 tòa A1, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Phòng khám","t":"024 3975 6788"},
+    {"id":"gd-lanikai-spa","n":"Lanikai Spa","c":"lam-dep","a":"Tầng 2 tòa A1, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Spa"},
+    {"id":"gd-anrose-spa-vinhomes-gardenia","n":"AnRose Spa Vinhomes Gardenia","c":"lam-dep","a":"Dãy B2, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Spa"},
+    {"id":"gd-jenny-beauty-spa-ha-noi","n":"Jenny Beauty & Spa Hà Nội","c":"lam-dep","a":"Dãy B5, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Spa"},
+    {"id":"gd-bb-wellness","n":"BB Wellness","c":"lam-dep","a":"Dãy B5, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Spa trẻ em"},
+    {"id":"gd-be-boi-ngoai-troi-the-arcadia","n":"Bể bơi ngoài trời The Arcadia","c":"the-thao","a":"Giữa tòa A1, A2, A3, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Hồ bơi ngoài trời"},
+    {"id":"gd-be-boi-bon-mua-gardenia","n":"Bể bơi bốn mùa Gardenia","c":"the-thao","a":"Tòa A3, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Bể bơi trong nhà"},
+    {"id":"gd-truong-vinschool-gardenia","n":"Trường Vinschool Gardenia","c":"truong-hoc","a":"Trong khu đô thị, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Trường liên cấp"},
+    {"id":"gd-truong-mam-non-winston","n":"Trường Mầm non Winston","c":"truong-hoc","a":"Biệt thự 12A lô B17, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Trường mầm non"}
+  ],
+  'vinhomes-skylake': [
+    {"id":"sk-vincom-plaza-skylake","n":"Vincom Plaza Skylake","c":"mua-sam","a":"Khối đế, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Trung tâm thương mại","ll":[21.019485,105.781256],"h":[[10,22]],"t":"0369 629 600"},
+    {"id":"sk-winmart-skylake","n":"WinMart Skylake","c":"sieu-thi","a":"Tầng 1, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Siêu thị","ll":[21.019485,105.781256]},
+    {"id":"sk-nha-thuoc-phan-dinh-skylake","n":"Nhà thuốc Phan Đình Skylake","c":"y-te","a":"Tầng 1, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Nhà thuốc","ll":[21.019485,105.781256]},
+    {"id":"sk-rise-fitness-skylake","n":"Rise Fitness Skylake","c":"the-thao","a":"Tầng 3, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Phòng tập gym","ll":[21.019485,105.781256]},
+    {"id":"sk-face-wash-fox-skylake","n":"Face Wash Fox Skylake","c":"lam-dep","a":"Tầng 2, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Cơ sở chăm sóc da","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-audrey-nail-skylake","n":"Audrey Nail Skylake","c":"lam-dep","a":"Tầng 2, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Nail","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-cgv-skylake","n":"CGV Skylake","c":"mua-sam","a":"Tầng 3, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Rạp chiếu phim","ll":[21.019485,105.781256]},
+    {"id":"sk-photo-story-skylake","n":"Photo Story Skylake","c":"mua-sam","a":"Tầng 3, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Chụp ảnh lấy ngay","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-mykingdom-skylake","n":"MyKingdom Skylake","c":"mua-sam","a":"Tầng 2, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Đồ chơi trẻ em","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-litibaby-skylake","n":"Litibaby Skylake","c":"mua-sam","a":"Tầng 2, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Cửa hàng đồ trẻ em","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-anta-skylake","n":"Anta Skylake","c":"mua-sam","a":"Tầng 1, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Cửa hàng quần áo thể thao","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-xtep-skylake","n":"Xtep Skylake","c":"mua-sam","a":"Tầng 1, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Cửa hàng quần áo thể thao","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-ief-skylake","n":"IEF Skylake","c":"mua-sam","a":"Tầng 1, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Thời trang","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-mialala-skylake","n":"Mialala Skylake","c":"mua-sam","a":"Tầng 2, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Thời trang","ll":[21.019485,105.781256],"h":[[10,22]]}
+  ],
+  'vinhomes-golden-river': [
+    {"id":"gr-7-eleven-ba-son","n":"7-Eleven Ba Son","c":"sieu-thi","a":"L6-SH02, Luxury 6, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Cửa hàng tiện lợi","h":[[0,24]],"t":"0866 205 711"},
+    {"id":"gr-gs25-aqua-1","n":"GS25 Aqua 1","c":"sieu-thi","a":"A1-SH04, Aqua 1, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Cửa hàng tiện lợi","ll":[10.786742,106.710601],"h":[[0,24]],"t":"028 7302 5028"},
+    {"id":"gr-gs25-aqua-3","n":"GS25 Aqua 3","c":"sieu-thi","a":"A3-SH04, Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Cửa hàng tiện lợi","h":[[0,24]],"t":"028 7302 5028"},
+    {"id":"gr-k-market-ba-son","n":"K-Market Ba Son","c":"sieu-thi","a":"A1-SH02, Aqua 1, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Siêu thị Hàn Quốc","ll":[10.786742,106.710601],"h":[[7,22]]},
+    {"id":"gr-winmart-golden-river","n":"WinMart Golden River","c":"sieu-thi","a":"A3-SH10, Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Siêu thị","h":[[6,22]]},
+    {"id":"gr-pharmacity-ba-son","n":"Pharmacity Ba Son","c":"y-te","a":"A1-SH07, Aqua 1, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Nhà thuốc","ll":[10.786742,106.710601],"h":[[6,23.5]],"t":"1800 6821"},
+    {"id":"gr-nha-khoa-quoc-te-hoang-huong","n":"Nha khoa Quốc tế Hoàng Hường","c":"y-te","a":"A3-SH08, Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Nha khoa","h":[[8,18]],"t":"0977 115 888"},
+    {"id":"gr-honeybee-beauty-salon","n":"Honeybee Beauty Salon","c":"lam-dep","a":"A1-SH05, Aqua 1, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Spa, làm tóc","ll":[10.786742,106.710601],"h":[[9,21]],"t":"0908 502 703"},
+    {"id":"gr-euphorea-salon-and-spa","n":"Euphorea Salon and Spa","c":"lam-dep","a":"A3-SH09, Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Spa, làm tóc","h":[[9,20]],"t":"0933 333 925"},
+    {"id":"gr-tham-my-starlight","n":"Thẩm mỹ Starlight","c":"lam-dep","a":"A4-SH07, Aqua 4, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Thẩm mỹ viện","ll":[10.786977,106.712229],"h":[[8,18]],"t":"0964 202 040"},
+    {"id":"gr-25-fit","n":"25 FIT","c":"the-thao","a":"A3-SH02, Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Phòng tập gym","h":[[6,22]],"t":"1800 6176"},
+    {"id":"gr-vietcombank-ba-son","n":"Vietcombank Ba Son","c":"ngan-hang","a":"Khu biệt thự The Victoria, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Ngân hàng"},
+    {"id":"gr-truong-vinschool-golden-river","n":"Trường Vinschool Golden River","c":"truong-hoc","a":"Trong khu đô thị, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Trường liên cấp"},
+    {"id":"gr-hoc-vien-giao-duc-va-huan-luyen-my","n":"Học viện giáo dục và huấn luyện Mỹ","c":"truong-hoc","a":"A4-SH01, Aqua 4, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Trung tâm giáo dục","ll":[10.786977,106.712229],"h":[[7,20]]}
   ]
 };

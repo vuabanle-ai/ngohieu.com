@@ -4476,4 +4476,12 @@ window.NN_ND = {
 "Buffet tokbokki": ["Tteokbokki buffet", "떡볶이 뷔페", "炒年糕自助餐", "トッポッキビュッフェ"],
 "Dimsum": ["Dim sum", "딤섬", "港式点心", "点心"],
 "Món Âu": ["Western dishes", "양식", "西餐", "洋食"],
+"Boxing": ["Boxing", "복싱", "拳击", "ボクシング"],
+"Buffet lẩu tokbokki Hàn Quốc": ["Korean tteokbokki hotpot buffet", "떡볶이 뷔페", "韩式辣炒年糕火锅自助", "韓国トッポッキ鍋ビュッフェ"],
+"Chụp ảnh lấy ngay": ["Instant photo booth", "셀프 포토부스", "自助即拍照相馆", "セルフ写真館"],
+"Cơm tấm": ["Broken rice (com tam)", "껌땀(베트남식 쌀밥)", "越式碎米饭", "コムタム（砕き米ご飯）"],
+"Lẩu hấp": ["Steam hotpot", "찜 전골", "蒸汽火锅", "蒸し鍋"],
+"Spa trẻ em": ["Baby & kids spa", "키즈 스파", "儿童水疗", "キッズスパ"],
+"Sữa chua": ["Yogurt", "요거트", "酸奶", "ヨーグルト"],
+"Đồ chơi trẻ em": ["Children's toys", "어린이 장난감", "儿童玩具", "子ども用おもちゃ"]
 };

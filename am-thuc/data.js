@@ -33,7 +33,7 @@ window.AT_KHU = {
     ten: "Vinhomes Royal City", full: "Vinhomes Royal City, 72A Nguyễn Trãi, Thanh Xuân, Hà Nội", gm: "Vinhomes Royal City Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Mega Mall Royal City (tầng B1, B2) và chân đế các tòa R."
   },
   'vinhomes-co-loa': {
-    ten: "Vinhomes Cổ Loa", full: "Vinhomes Global Gate Cổ Loa, Đông Anh, Hà Nội", gm: "Vinhomes Global Gate Cổ Loa Đông Anh", saban: "/du-an/vinhomes-global-gate/", sabanTen: "Sa bàn Cổ Loa", mo: "Khu đô thị mới – quán ăn, cà phê đang mở dần quanh phân khu Tinh Hoa và VinWonders Global Gate."
+    ten: "Vinhomes Cổ Loa", full: "Vinhomes Global Gate Cổ Loa, Đông Anh, Hà Nội", gm: "Vinhomes Global Gate Cổ Loa Đông Anh", saban: "/du-an/Vinhomes-Global-Gate-Co-Loa/", sabanTen: "Sa bàn Cổ Loa", mo: "Khu đô thị mới – quán ăn, cà phê đang mở dần quanh phân khu Tinh Hoa và VinWonders Global Gate."
   },
   'vinhomes-smart-city': {
     ten: "Vinhomes Smart City", full: "Vinhomes Smart City, Tây Mỗ, Nam Từ Liêm, Hà Nội", gm: "Vinhomes Smart City Tây Mỗ Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Mega Mall Smart City, Parking Zone 4, chân đế các tòa Sakura, GS, S và Masteri West Heights."
@@ -42,7 +42,7 @@ window.AT_KHU = {
     ten: "Vinhomes Thăng Long", full: "Vinhomes Thăng Long, An Khánh, Hoài Đức, Hà Nội", gm: "Vinhomes Thăng Long An Khánh Hoài Đức", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Khu biệt thự – quán trong khu còn ít, đang cập nhật thêm."
   },
   'vinhomes-green-bay': {
-    ten: "Vinhomes Green Bay", full: "Vinhomes Green Bay, 7 Đại lộ Thăng Long, Mễ Trì, Nam Từ Liêm, Hà Nội", gm: "Vinhomes Green Bay Mễ Trì Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Chân đế các tòa G1, G2, G3 và dãy shophouse Mộc Lan, Hoàng Lan, Lương Thế Vinh."
+    ten: "Vinhomes Green Bay", full: "Vinhomes Green Bay, 7 Đại lộ Thăng Long, Mễ Trì, Nam Từ Liêm, Hà Nội", gm: "Vinhomes Green Bay Mễ Trì Hà Nội", saban: "/du-an/vinhomes-green-bay/", sabanTen: "Sa bàn Green Bay", mo: "Chân đế các tòa G1, G2, G3 và dãy shophouse Mộc Lan, Hoàng Lan, Lương Thế Vinh."
   },
   'vinhomes-dcapitale': {
     ten: "Vinhomes D'Capitale", full: "Vinhomes D'Capitale, 119 Trần Duy Hưng, Cầu Giấy, Hà Nội", gm: "Vinhomes D'Capitale Trần Duy Hưng Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Center Trần Duy Hưng và chân đế các tòa C1–C7 D'Capitale."
@@ -52,6 +52,18 @@ window.AT_KHU = {
   },
   'vinhomes-nguyen-chi-thanh': {
     ten: "Vinhomes Nguyễn Chí Thanh", full: "Vinhomes Nguyễn Chí Thanh, 54A Nguyễn Chí Thanh, Đống Đa, Hà Nội", gm: "Vinhomes Nguyễn Chí Thanh 54A Hà Nội", saban: "/du-an/", sabanTen: "Dự án đang bán", mo: "Vincom Center Nguyễn Chí Thanh (54A) – đang cập nhật thêm quán."
+  },
+  "vinhomes-west-point": {
+    ten: "Vinhomes West Point", full: "Vinhomes West Point, Phạm Hùng – Đỗ Đức Dục, Từ Liêm, Hà Nội", gm: "Vinhomes West Point Phạm Hùng Hà Nội", saban: "/du-an/Vinhomes-West-Point/", sabanTen: "Sa bàn West Point", mo: "Chân đế ba tòa West 1, West 2, West 3: gà Hàn Quốc, tiệm bánh, cà phê."
+  },
+  "vinhomes-gardenia": {
+    ten: "Vinhomes Gardenia", full: "Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội", gm: "Vinhomes Gardenia Hàm Nghi Hà Nội", saban: "/du-an/vinhomes-gardenia/", sabanTen: "Sa bàn Gardenia", mo: "Dãy shophouse B2, B3, B5 đường Hàm Nghi và chân đế các tòa A1–A3."
+  },
+  "vinhomes-skylake": {
+    ten: "Vinhomes Skylake", full: "Vinhomes Skylake, Phạm Hùng, Cầu Giấy, Hà Nội", gm: "Vinhomes Skylake Phạm Hùng Hà Nội", saban: "/du-an/vinhomes-skylake/", sabanTen: "Sa bàn Skylake", mo: "Vincom Plaza Skylake ngay chân tòa: buffet hải sản, lẩu, món Nhật, món Huế, cà phê."
+  },
+  "vinhomes-golden-river": {
+    ten: "Vinhomes Golden River", full: "Vinhomes Golden River (Ba Son), 2 Tôn Đức Thắng, TP. Hồ Chí Minh", gm: "Vinhomes Golden River Ba Son Hồ Chí Minh", saban: "/du-an/vinhomes-golden-river/", sabanTen: "Sa bàn Golden River", mo: "Chân đế các tòa Aqua 1–4 và Luxury 6 bên sông Sài Gòn: cà phê, tiệm bánh, cơm tấm, trà sữa."
   }
 };
 
@@ -1893,6 +1905,43 @@ window.AT_QUAN = {
     { id:"nc-lau-hoi-quan-buffet-lau",n:"Lẩu Hội Quán - Buffet Lẩu",c:"lau",a:"Tầng BH Vincom Center, 54A Nguyễn Chí Thanh",h:[[0,24]],m:"Buffet lẩu",ll:[21.0234908,105.8091002],t:"0989 390 101" },
     { id:"nc-banh-trang-moc-vi",n:"Bánh Tráng Mộc Vị",c:"nha-hang",a:"54A Nguyễn Chí Thanh",h:[[10,22]],m:"Món Việt, bánh tráng cuốn",ll:[21.023861,105.8102287],t:"0915 398 012" },
     { id:"nc-hulu-keo-ho-lo-vincom-nguyen-chi-thanh",n:"Hulu - Kẹo hồ lô Vincom Nguyễn Chí Thanh",c:"ca-phe",a:"54A Đ. Nguyễn Chí Thanh, Láng, Hà Nội",h:null,m:"Quán cà phê",ll:[21.0234612,105.8093844] }
+  ],
+  'vinhomes-west-point': [
+    {"id":"wp-artisan-west-point","n":"Artisan West Point","c":"banh","a":"W3-01S15, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Tiệm bánh","ll":[21.011306,105.784645],"h":[[6.5,22]],"t":"0392 879 902"},
+    {"id":"wp-pandora-cafe","n":"Pandora Cafe","c":"ca-phe","a":"S02 tòa W1, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Cà phê, trà, bánh","ll":[21.011729,105.786256],"h":null,"t":"0988 710 930"},
+    {"id":"wp-dagiya-ga-han-quoc","n":"Dagiya – gà Hàn Quốc","c":"ga","a":"Sảnh shop tòa W1, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Gà rán Hàn Quốc","ll":[21.012032,105.78599],"h":null,"t":"0984 298 905"},
+    {"id":"wp-hello-chicken-beer-pocha","n":"Hello Chicken Beer & Pocha","c":"nhau","a":"S01–S09 tòa W2, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Nhà hàng Hàn Quốc","ll":[21.011945,105.785392],"h":null,"t":"0386 378 088"},
+    {"id":"wp-lounge-19-bistro-golf","n":"Lounge 19 Bistro & Golf","c":"nha-hang","a":"Căn S03–S05 tầng 1 tòa W3, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Nhà hàng, quán bar, cà phê","ll":[21.011011,105.784881],"h":null},
+    {"id":"wp-neca-fresh-yogurt","n":"Neca Fresh Yogurt","c":"trang-mieng","a":"S01-04, Vinhomes West Point, Đỗ Đức Dục, Từ Liêm, Hà Nội","m":"Sữa chua","h":null}
+  ],
+  'vinhomes-gardenia': [
+    {"id":"gd-meat-plus-4-4-vinhomes-gardenia","n":"Meat Plus 4+4 Vinhomes Gardenia","c":"nuong","a":"Shophouse B5-01, B5-02, B5-03, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Nướng Hàn Quốc","h":[[11,22]],"t":"024 6652 5449"},
+    {"id":"gd-lau-nam-gia-khanh-vinhomes-gardenia","n":"Lẩu Nấm Gia Khánh Vinhomes Gardenia","c":"lau","a":"B2-02, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Lẩu nấm","h":[[9,22]]},
+    {"id":"gd-the-coffee-house-gardenia-ham-nghi","n":"The Coffee House Gardenia Hàm Nghi","c":"ca-phe","a":"B3-01, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Cà phê, trà","h":null},
+    {"id":"gd-lau-hap-fresh","n":"Lẩu hấp Fresh","c":"lau","a":"Dãy B2, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Lẩu hấp","h":null},
+    {"id":"gd-bun-ca-cay","n":"Bún Cá Cay","c":"bun","a":"Tòa A3, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Bún cá","h":null},
+    {"id":"gd-cafe-pavilion","n":"Cafe Pavilion","c":"ca-phe","a":"Cạnh bể bơi ngoài trời, giữa tòa A1, A2, A3, Vinhomes Gardenia, Hàm Nghi, Từ Liêm, Hà Nội","m":"Cà phê, đồ uống","h":null}
+  ],
+  'vinhomes-skylake': [
+    {"id":"sk-poseidon-skylake","n":"Poseidon Skylake","c":"hai-san","a":"Tầng 2, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Buffet hải sản","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-dookki-skylake","n":"Dookki Skylake","c":"lau","a":"Tầng 3, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Buffet lẩu tokbokki Hàn Quốc","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-kai-sushi-skylake","n":"Kai Sushi Skylake","c":"nha-hang","a":"Tầng 3, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Món Nhật","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-oebisuya-skylake","n":"Oebisuya Skylake","c":"nha-hang","a":"Tầng 3, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Món Nhật","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-bareumi-skylake","n":"Bareumi Skylake","c":"nuong","a":"Tòa trung tâm thương mại, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Lẩu, nướng","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-net-hue-skylake","n":"Nét Huế Skylake","c":"nha-hang","a":"Tầng 3, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Món Huế","ll":[21.019485,105.781256],"h":[[10,22]]},
+    {"id":"sk-highlands-coffee-skylake","n":"Highlands Coffee Skylake","c":"ca-phe","a":"Tầng 1, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Quán cà phê","ll":[21.019485,105.781256],"h":null},
+    {"id":"sk-phuc-long-skylake","n":"Phúc Long Skylake","c":"ca-phe","a":"Tầng 1, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Trà, cà phê","ll":[21.019485,105.781256],"h":null},
+    {"id":"sk-yoajung-skylake","n":"Yoajung Skylake","c":"trang-mieng","a":"Tầng 2, Vincom Plaza Skylake, Phạm Hùng, Cầu Giấy, Hà Nội","m":"Sữa chua","ll":[21.019485,105.781256],"h":[[10,22]]}
+  ],
+  'vinhomes-golden-river': [
+    {"id":"gr-atelier-premium-bakery","n":"Atelier Premium Bakery","c":"banh","a":"L6-SH08, Luxury 6, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Tiệm bánh","h":[[6,22]],"t":"028 3620 8883"},
+    {"id":"gr-tho-dat-restaurant","n":"Thố Đất Restaurant","c":"nha-hang","a":"A1-SH08, Aqua 1, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Nhà hàng","ll":[10.786742,106.710601],"h":[[7,21]],"t":"0989 897 939"},
+    {"id":"gr-saigon-cafe","n":"Saigon Cafe","c":"ca-phe","a":"A2-SH06, Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Quán cà phê","h":[[7,22]],"t":"028 3636 9406"},
+    {"id":"gr-wayne-s-coffee","n":"Wayne's Coffee","c":"ca-phe","a":"A2-SH08, Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Quán cà phê","h":[[7,21]],"t":"0914 917 422"},
+    {"id":"gr-gong-cha-ba-son","n":"Gong Cha Ba Son","c":"tra-sua","a":"A2-SH10, Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Trà sữa","h":[[9.5,21.5]],"t":"028 6270 5666"},
+    {"id":"gr-com-tam-sai-gon","n":"Cơm Tấm Sài Gòn","c":"com","a":"Shophouse 06, Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Cơm tấm","h":[[7,21.5]],"t":"0764 273 690"},
+    {"id":"gr-wein-cafe-bistro","n":"Wein Cafe Bistro","c":"ca-phe","a":"A2-SH05, Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Quán cà phê","h":[[7.5,19.75]]},
+    {"id":"gr-highlands-coffee-ba-son","n":"Highlands Coffee Ba Son","c":"ca-phe","a":"A4-SH02, Aqua 4, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh","m":"Quán cà phê","ll":[10.786977,106.712229],"h":[[7,22]]}
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
@@ -1958,6 +2007,18 @@ window.AT_CUM = {
   ],
   'vinhomes-nguyen-chi-thanh': [
     { id:'vincom-op', ten:'Vincom Center Nguyễn Chí Thanh', ll:[21.02295,105.8091], k:['vincom','54a'] }
+  ],
+  'vinhomes-west-point': [
+    {"id":"w","ten":"Chân đế tòa W1–W3","ll":[21.0114,105.7853],"k":["w1","w2","w3"]}
+  ],
+  'vinhomes-gardenia': [
+    {"id":"hn","ten":"Shophouse Hàm Nghi và tòa A1–A3","ll":[21.03586,105.760735],"k":["gardenia"]}
+  ],
+  'vinhomes-skylake': [
+    {"id":"vincom-op","ten":"Vincom Plaza Skylake","ll":[21.019485,105.781256],"k":["vincom","tttm"]}
+  ],
+  'vinhomes-golden-river': [
+    {"id":"aq","ten":"Chân đế Aqua 1–4, Luxury 6","ll":[10.786881,106.711518],"k":["aqua","luxury"]}
   ]
 };
-window.AT_CAPNHAT = '14/12/2026';
+window.AT_CAPNHAT = '16/12/2026';
