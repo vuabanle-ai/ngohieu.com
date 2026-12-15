@@ -12,6 +12,7 @@ def get(u,t=90):
 def norm(v):
     t=re.sub(r'\s+','',str(v or '')).upper(); t=re.sub(r'^([TN])D',r'\1Đ',t); t=re.sub(r'^[DĐ]LT[DĐ]','ĐLTĐ',t)
     m=re.match(r'^(.*-)(\d)$',t); return m.group(1)+'0'+m.group(2) if m else t
+os.makedirs('ra',exist_ok=True)
 rows=[];log=[]
 for ten,sid in json.load(open('tools/hlx-nguon.json')):
     b=get(f'https://docs.google.com/spreadsheets/d/{sid}/export?format=xlsx')
