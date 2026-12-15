@@ -1,6 +1,7 @@
 // Ô "Ảnh phối cảnh" + "Chính sách bán hàng" dùng chung cho mọi sa bàn trên ngohieu.com, có nút tải về.
 // Cách dùng: <script src="/assets/tai-lieu.js?v=1" data-src="tai-lieu.json" defer></script>
 // tai-lieu.json: { "phoi_canh": [{"ten": "...", "anh": "pc/a-nho.webp", "tai": "pc/a.jpg"}],
+// "het_hang": "câu ghi chú" – dự án chủ đầu tư đã bán hết: thay ô Chính sách bán hàng bằng ô Hàng chuyển nhượng
 //                  "csbh": [{"ten": "...", "anh": "csbh.webp", "tai": "csbh.jpg"}], "csbh_note": "...", "drive": "link thư mục tài liệu" }
 // Trang có thẻ <section id="taiLieu"></section> thì vẽ vào đó, không thì chèn trước cuối trang.
 (() => {
@@ -30,7 +31,8 @@
     const pc = d.phoi_canh || [], cs = d.csbh || [];
     let h = '';
     if (pc.length) h += `<section class="tl-box" aria-label="Ảnh phối cảnh dự án"><div class="tl-hd"><h2>Ảnh phối cảnh dự án</h2>${zip(pc, pc.length + ' ảnh')}${d.drive ? `<a class="tl-btn ln" href="${esc(d.drive)}" target="_blank" rel="noopener">Thư mục gốc</a>` : ''}</div><div class="tl-g">${pc.map(x => card(x)).join('')}</div><p class="tl-note">Hình phối cảnh mang tính minh họa theo tài liệu chủ đầu tư. Bấm ảnh để xem lớn, bấm "Tải về" để lưu ảnh chất lượng cao.</p></section>`;
-    h += `<section class="tl-box" aria-label="Chính sách bán hàng"><div class="tl-hd"><h2>Chính sách bán hàng</h2>${cs.length ? zip(cs, 'CSBH') : ''}</div>${cs.length ? `<div class="tl-g">${cs.map(x => card(x, 1)).join('')}</div>` : '<p class="tl-note">Chính sách bán hàng đang được cập nhật – nhắn Zalo để nhận bản mới nhất.</p>'}${d.csbh_note ? `<p class="tl-note">${esc(d.csbh_note)}</p>` : ''}</section>`;
+    if (d.het_hang) h += `<section class="tl-box" aria-label="Hàng chuyển nhượng"><div class="tl-hd"><h2>Hàng chuyển nhượng</h2></div><p class="tl-note">${esc(d.het_hang)}</p></section>`;
+    else h += `<section class="tl-box" aria-label="Chính sách bán hàng"><div class="tl-hd"><h2>Chính sách bán hàng</h2>${cs.length ? zip(cs, 'CSBH') : ''}</div>${cs.length ? `<div class="tl-g">${cs.map(x => card(x, 1)).join('')}</div>` : '<p class="tl-note">Chính sách bán hàng đang được cập nhật – nhắn Zalo để nhận bản mới nhất.</p>'}${d.csbh_note ? `<p class="tl-note">${esc(d.csbh_note)}</p>` : ''}</section>`;
     let box = document.getElementById('taiLieu');
     // trang sa bàn toàn màn hình (canvas cố định): đặt vào bảng thông tin bên trái, không thì nằm đè lên sa bàn
     const side = !box && document.getElementById('side');
