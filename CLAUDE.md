@@ -20,3 +20,7 @@
 - KHÔNG sửa tay phần giữa `<!-- SEO -->` và `<!-- /SEO -->`, sitemap.xml, robots.txt, du-an/*/tong-quan/index.html: công cụ sẽ ghi đè. Sửa ở tools/seo_du_lieu.py, tools/bai_viet.py, tools/bai_viet_them.py.
 - Bảng giá trong bài tổng quan tự tính từ quy-hang.json (tools/bang_gia.py), không gõ giá tay. Số liệu dự án phải có nguồn, không tự đặt.
 - Workflow seo.yml tự chạy lại hằng ngày và khi có trang, dự án mới. Không xoá google8378ec672fb92ec2.html (xác minh Search Console).
+
+## Nút "Toàn màn hình" trên sa bàn
+- Mọi trang dự án có sa bàn phải có nút này ở góc trên bên phải sa bàn (anh Hiếu yêu cầu). Trang dự án mới: thêm `<script src="/assets/toan-man-hinh.js?v=1" defer></script>` trước `</body>`. Script tự nhận khung `#c`, `#stage`, `#view`, `#khung`, `#g3`, `#map`, `#mapin`.
+- Gamuda Central Park và Maison Privée có nút riêng trong trang, không nạp script này.

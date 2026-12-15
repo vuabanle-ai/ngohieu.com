@@ -63,7 +63,7 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.15));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 500); scene.add(sun);
 
 // ground: mặt bằng làm nền
-const tex = new THREE.TextureLoader().load(small ? `nen-${KHU}-nho.jpg` : `nen-${KHU}.jpg`, () => { hideLoad(); if (curL) extras(curL, curQ) });
+const tex = new THREE.TextureLoader().load(small ? `nen-${KHU}-nho.jpg` : `nen-${KHU}.jpg`, () => { const xong = () => { try { curL; loaded } catch (_) { return setTimeout(xong, 60) } hideLoad(); if (curL) extras(curL, curQ) }; xong() }); // ảnh có sẵn trong máy có thể tải xong trước khi mã chạy hết: chờ rồi mới bỏ màn chờ
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex }));
 ground.rotation.x = -Math.PI / 2; ground.renderOrder = -3; scene.add(ground);
