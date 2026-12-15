@@ -1,5 +1,5 @@
 {
- "updated": "06:12 16/12/2026",
+ "updated": "06:16 16/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -50,6 +50,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -67,6 +68,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -88,6 +90,7 @@
    "THP"
   ],
   "HK-65": [
+   "SSM",
    "THP",
    "VIC"
   ],
@@ -153,6 +156,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -170,6 +174,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -197,6 +202,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -270,6 +276,7 @@
   ],
   "TC2-42": [
    "EC",
+   "SSM",
    "VIC"
   ],
   "TC2-44": [
@@ -314,7 +321,8 @@
    "MICC"
   ],
   "TC3-51": [
-   "EC"
+   "EC",
+   "SSM"
   ],
   "TC3-61": [
    "MICC"
@@ -327,6 +335,7 @@
    "VIC"
   ],
   "TC3-69": [
+   "SSM",
    "VIC"
   ],
   "TC3-71": [
@@ -348,6 +357,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -365,6 +375,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -382,6 +393,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -394,6 +406,7 @@
    "MVQC",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VIC"
   ],
@@ -410,6 +423,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -427,6 +441,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -444,6 +459,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VIC",
@@ -1059,6 +1075,7 @@
     "MG",
     "NSL",
     "RM",
+    "SSM",
     "VIC"
    ],
    "boi_do": [
@@ -1163,6 +1180,7 @@
   },
   "TC2-42": {
    "dq": [
+    "SSM",
     "VIC"
    ],
    "boi_do": [
@@ -1242,6 +1260,7 @@
   },
   "TC3-69": {
    "dq": [
+    "SSM",
     "VIC"
    ],
    "boi_do": [
@@ -1252,6 +1271,7 @@
    "dq": [
     "DML",
     "RM",
+    "SSM",
     "VIC"
    ],
    "boi_do": [
