@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:40 15/12/2026",
+"updated": "17:46 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -12855,6 +12855,22 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"VTĐ-48": {
+"src": [
+"5S"
+],
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "277.7",
+"tcbg": "Thô",
+"gia": 18137568125,
+"bg": {
+"tttd": 18047000000,
+"tts": 16700000000
+},
+"quy": "Độc quyền 5S",
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "VTĐ-57": {
 "src": [
 "Bighomes",
@@ -13175,6 +13191,23 @@
 "tcbg": "Thô"
 }
 ],
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
+"ĐLBM-114": {
+"src": [
+"5S"
+],
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "463.9",
+"tcbg": "Thô",
+"gia": 31416933497,
+"bg": {
+"tttd": 30645000000,
+"tts": 28344000000,
+"vay": 31719000000
+},
+"quy": "Độc quyền 5S",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
 "ĐLBM-209": {
@@ -19183,15 +19216,6 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"VTĐ-48": {
-"since": "07/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "277.7",
-"tcbg": "Thô",
-"gia": 18137568125
-},
 "VTĐ-62": {
 "since": "15/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -20616,15 +20640,6 @@
 "gia": 31304101372,
 "since": "04/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"ĐLBM-114": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "Shophouse",
-"dt": "120.0",
-"dtxd": "463.9",
-"tcbg": "Thô",
-"gia": 30800078011
 },
 "ĐLBM-121": {
 "since": "26/11/2026",
