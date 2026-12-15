@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:11 15/12/2026",
+"updated": "14:25 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -747,7 +747,8 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-]
+],
+"tcbg": "Thô có thang"
 },
 "SX2-18": {
 "src": [
@@ -768,7 +769,8 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-]
+],
+"tcbg": "Thô có thang"
 },
 "SX2-20": {
 "src": [
@@ -1642,7 +1644,8 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-]
+],
+"tcbg": "Thô có thang"
 },
 "SX3-17": {
 "src": [
@@ -3218,7 +3221,8 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-]
+],
+"tcbg": "Thô có thang"
 },
 "SX5-07": {
 "src": [
@@ -3359,7 +3363,8 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-]
+],
+"tcbg": "Thô có thang"
 },
 "SX5-20": {
 "src": [
@@ -17070,6 +17075,7 @@
 ],
 "loai": "LK",
 "dtxd": "246.0",
+"tcbg": "Thô có thang",
 "huong": "Danh Thủ-TPB",
 "gia": 13467090278,
 "bg": {
