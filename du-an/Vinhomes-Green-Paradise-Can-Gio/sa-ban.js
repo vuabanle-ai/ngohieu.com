@@ -66,7 +66,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 
 // ground: mặt bằng làm nền
 // nền: bản đồ Khu 1 Vịnh Thiên Đường (2 nửa ảnh trên máy tính, 1 ảnh nhỏ trên điện thoại)
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=2`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=2`, 0, .5], [`nen-${KHU}-b.jpg?v=2`, .5, .5]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=3`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=3`, 0, .5], [`nen-${KHU}-b.jpg?v=3`, .5, .5]];
 let nTex = 0; const TEXS = [];
 for (const [f, u0, uw] of parts) {
   const t = new THREE.TextureLoader().load(f, () => { if (++nTex === parts.length) { hideLoad(); if (curL) extras(curL, curQ) } });
@@ -75,25 +75,32 @@ for (const [f, u0, uw] of parts) {
   g.rotation.x = -Math.PI / 2; g.position.x = -W / 2 + W * (u0 + uw / 2); scene.add(g);
 }
 // ---------- nền nét: ô ảnh độ phân giải cao, chỉ tải ô trong khung nhìn khi phóng to ----------
-const HD = { tiles: [], live: new Map(), max: small ? 10 : 18, ppm: small ? 2 : 4, need: small ? .55 : 1.3, t: 0 };
-fetch('nen/tiles.json?v=1').then(r => r.json()).then(j => { HD.tiles = (small ? j.sd : j.hd).map(([f, u0, uw, v0, vh]) => ({ f, u0, uw, v0, vh,
-  box: new THREE.Box3(new THREE.Vector3(-W / 2 + W * u0, -1, -H / 2 + H * v0), new THREE.Vector3(-W / 2 + W * (u0 + uw), 1, -H / 2 + H * (v0 + vh))) })) }).catch(() => {});
+const HD = { lv: [], live: new Map(), t: 0 };
+// mức nền: sd 2 điểm ảnh/m, hd 4, uhd 8 (uhd chỉ Khu B, bản vẽ vector); điện thoại không dùng hd
+fetch('nen/tiles.json?v=2').then(r => r.json()).then(j => {
+  const mk = (k, ppm, need, max, y) => ({ k, ppm, need, max, y, tiles: (j[k] || []).map(([f, u0, uw, v0, vh]) => ({ f, u0, uw, v0, vh, y,
+    box: new THREE.Box3(new THREE.Vector3(-W / 2 + W * u0, -1, -H / 2 + H * v0), new THREE.Vector3(-W / 2 + W * (u0 + uw), 1, -H / 2 + H * (v0 + vh))) })) });
+  HD.lv = small ? [mk('sd', 2, .55, 10, .02), mk('uhd', 8, 2.2, 6, .03)] : [mk('hd', 4, 1.3, 16, .02), mk('uhd', 8, 3, 10, .03)];
+}).catch(() => {});
 const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4();
 function lodTiles(now) {
-  if (!HD.tiles.length || now - HD.t < 250) return; HD.t = now;
+  if (!HD.lv.length || now - HD.t < 250) return; HD.t = now;
   const d = camera.position.distanceTo(controls.target);
   const pxm = renderer.domElement.height / (2 * d * Math.tan(camera.fov * Math.PI / 360));   // điểm ảnh màn hình / mét
   _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
-  const want = pxm > HD.need ? HD.tiles.filter(t => _fr.intersectsBox(t.box)) : [];
-  want.sort((a, b) => a.box.distanceToPoint(controls.target) - b.box.distanceToPoint(controls.target));
-  const keep = new Set(want.slice(0, HD.max).map(t => t.f));
+  const keep = new Map();
+  for (const L of HD.lv) {
+    if (pxm <= L.need) continue;
+    const want = L.tiles.filter(t => _fr.intersectsBox(t.box)).sort((a, b) => a.box.distanceToPoint(controls.target) - b.box.distanceToPoint(controls.target));
+    for (const t of want.slice(0, L.max)) keep.set(t.f, t);
+  }
   for (const [f, m] of HD.live) if (!keep.has(f)) { scene.remove(m); m.material.map?.dispose(); m.material.dispose(); m.geometry.dispose(); HD.live.delete(f) }
-  for (const t of want.slice(0, HD.max)) {
+  for (const t of keep.values()) {
     if (HD.live.has(t.f)) continue;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(W * t.uw, H * t.vh), new THREE.MeshLambertMaterial({ transparent: true, opacity: 0 }));
-    m.rotation.x = -Math.PI / 2; m.position.set(-W / 2 + W * (t.u0 + t.uw / 2), .02, -H / 2 + H * (t.v0 + t.vh / 2)); m.renderOrder = -1;
+    m.rotation.x = -Math.PI / 2; m.position.set(-W / 2 + W * (t.u0 + t.uw / 2), t.y, -H / 2 + H * (t.v0 + t.vh / 2)); m.renderOrder = -1;
     m.userData.t = t; HD.live.set(t.f, m);
-    new THREE.TextureLoader().load('nen/' + t.f, tex => {
+    new THREE.TextureLoader().load('nen/' + t.f + '?v=2', tex => {
       if (HD.live.get(t.f) !== m) { tex.dispose(); return }
       tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       m.material.map = tex; m.material.opacity = 1; m.material.transparent = false; m.material.needsUpdate = true; scene.add(m);
@@ -433,7 +440,7 @@ function chiCan(L, size = 900) {
     const b0 = Math.max(0, sym), b1 = Math.min(H, sym + shm);
     try { g.drawImage(im, (a0 - u0 * W) * k, b0 * k, (a1 - a0) * k, (b1 - b0) * k, (a0 - sxm) * s, (b0 - sym) * s, (a1 - a0) * s, (b1 - b0) * s) } catch (_) {}
   }
-  for (const m of HD.live.values()) {   // đè ô nền nét đã tải (nếu có)
+  for (const m of [...HD.live.values()].sort((a, b) => a.userData.t.y - b.userData.t.y)) {   // đè ô nền nét đã tải (nếu có), mức nét nhất vẽ sau cùng
     const im = m.material.map?.image, t = m.userData.t; if (!im || !im.width) continue;
     const x0 = t.u0 * W, x1 = (t.u0 + t.uw) * W, y0 = t.v0 * H, y1 = (t.v0 + t.vh) * H;
     const a0 = Math.max(sxm, x0), a1 = Math.min(sxm + swm, x1), b0 = Math.max(sym, y0), b1 = Math.min(sym + shm, y1);
