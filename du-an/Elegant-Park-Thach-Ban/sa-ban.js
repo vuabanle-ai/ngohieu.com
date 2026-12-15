@@ -15,7 +15,6 @@ const TYPE = {
   S: { name: 'Shophouse', short: 'SH', h: 15, roof: 0x8fc98f }
 };
 const WALL = new THREE.Color(0xfbf8f2), AV = new THREE.Color(0x12b336), SD = new THREE.Color(0x7d8085), CK = new THREE.Color(0xffd000), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
-const SRC = { MV: 'Mai Việt Land', RBS: 'RBS', MH: 'Mayhomes', TP: 'Trường Phát (CEN)', RM: 'Roman', VHS: 'VHS' }; // tên khác hiển thị nguyên văn
 const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
@@ -488,7 +487,7 @@ function select(L, fly) {
   $('card').classList.toggle('chk', !!ck);
   $('card').classList.toggle('open', !!AVL[L.code]); $('card').classList.toggle('sold', !!sd);
   $('cTitle').textContent = L.code;
-  $('cText').textContent = (AVL[L.code] ? 'Còn trong quỹ lock chung của bảng hàng.' : sd ? 'Đã bán: ' + (sd.why || '') + '.' : ck ? 'Cần check lại với admin: ' + (ck.why || '') + '.' : 'Chưa thấy trên bảng hàng.') + (q?.dac_diem ? ' ' + q.dac_diem + '.' : '');
+  $('cText').textContent = (AVL[L.code] ? 'Còn trong quỹ lock chung của bảng hàng.' : sd ? 'Căn đã bán.' : ck ? 'Cần check lại tình trạng căn với admin.' : 'Chưa thấy trên bảng hàng.') + (q?.dac_diem ? ' ' + q.dac_diem + '.' : '');
   const rows = [['Dãy', L.pre], ['Loại hình', q?.loai || TYPE[L.t].name]];
   if (q?.dt) rows.push(['DT đất', q.dt + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
@@ -504,7 +503,7 @@ function select(L, fly) {
     const P = [['Tiến độ (TTTĐ)', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], ['Giá gồm VAT, chưa KPBT', q.gia],
       ['Thanh toán sớm', bg.tts], ['Vay 70%, HTLS 18 th', bg.vay], ['Vay 70%, HTLS 18 th + CĐLS 18 th', bg.vay_cd], ['Đơn giá TTS / m² đất', bg.don_gia]];
     for (const [a, v, c] of P) if (v) html += `<dt>${a}</dt><dd${c ? ' class="big"' : ''}>${d(v)}</dd>`;
-    if (q.offers?.length > 1) html += `<dt class="h">Giá theo đại lý</dt><dd class="h"></dd>` + q.offers.map(o => `<dt>${SRC[o.src] || o.src}</dt><dd>${ty(o.gia)}${o.tcbg ? ' · ' + o.tcbg : ''}</dd>`).join('');
+    if (q.offers?.length > 1) html += `<dt class="h">Giá theo từng nguồn</dt><dd class="h"></dd>` + q.offers.map((o, i) => `<dt>Nguồn ${i + 1}</dt><dd>${ty(o.gia)}${o.tcbg ? ' · ' + o.tcbg : ''}</dd>`).join('');
   }
   $('cRows').innerHTML = html;
   extras(L, q);

@@ -17,7 +17,6 @@ const TYPE = {
   M: { name: 'Biệt thự công viên Park Mansion', short: 'CV', h: 12, roof: 0xcdbebb }
 };
 const WALL = new THREE.Color(0xfbf8f2), AV = new THREE.Color(0x12b336), SD = new THREE.Color(0x7d8085), CK = new THREE.Color(0xffd000), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
-const SRC = { MV: 'Mai Việt Land', RBS: 'RBS', MH: 'Mayhomes', TP: 'Trường Phát (CEN)', RM: 'Roman', VHS: 'VHS' }; // tên khác hiển thị nguyên văn
 const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
@@ -151,8 +150,6 @@ function lotAxis(poly) {
   return { ux, uz, len: hi - lo, wid: wh - wl };
 }
 // giá thanh toán theo tiến độ (TTTĐ): lấy cột TTTĐ của đại lý nếu có, không thì giá niêm yết gồm VAT & KPBT
-// giấu tên đại lý: bỏ phần tên nguồn sau dấu ':' trong lý do
-const anTen = w => String(w || '').split(':')[0].trim();
 const tttd = q => q ? (q.bg?.tttd || q.gia) : null;
 const F = px => `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
 function atlas(list, CW, CH, linesOf) {
@@ -344,7 +341,7 @@ function select(L, fly) {
   $('card').classList.toggle('chk', !!ck);
   $('card').classList.toggle('open', !!AVL[L.code]); $('card').classList.toggle('sold', !!sd);
   $('cTitle').textContent = L.code;
-  $('cText').textContent = AVL[L.code] ? 'Còn hàng trên bảng hàng đại lý.' : sd ? 'Đã bán: ' + anTen(sd.why) + '.' : ck ? 'Cần check lại với admin: ' + anTen(ck.why) + '.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
+  $('cText').textContent = AVL[L.code] ? 'Còn hàng trên bảng hàng đại lý.' : sd ? 'Căn đã bán.' : ck ? 'Cần check lại tình trạng căn với admin.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
   const rows = [['Phân khu', ZNAME[L.zone]], ['Dãy', L.pre], ['Loại hình', q?.loai ? q.loai + ' · ' + TYPE[L.t].name : TYPE[L.t].name]];
   if (q?.dt) rows.push(['DT đất', q.dt + ' m²']);
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);

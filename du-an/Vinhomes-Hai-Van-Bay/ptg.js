@@ -2,7 +2,7 @@
 // Theo CSBH quỹ giãn xây phân khu Đảo Ngọc áp dụng từ 20/09/2026 (bảng CSBH của đại lý).
 // Số liệu đất/xây/VAT/KPBT lấy từ bảng hàng đại lý; chỗ thiếu thì ước tính và ghi rõ "ước tính".
 export const CSBH = '20/09/2026';
-// Tham số CSBH từng phân khu (bảng CSBH của đại lý Vision Realty / Trường Phát)
+// Tham số CSBH từng phân khu (bảng CSBH)
 export const ZC = {
   DN: { ten: 'Đảo Ngọc', csbh: '20/09/2026', loan: { 18: .035, 24: .08, 30: .135, 36: .195 } },
   BV: { ten: 'Bạch Vân', csbh: '21/07/2026', loan: { 18: .035, 24: .08, 30: .135, 36: .195 }, ckTTS: .075 },
