@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:46 15/12/2026",
+"updated": "14:51 15/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -781,7 +781,12 @@
 "dt": "75.0",
 "dtxd": "248.8",
 "tcbg": "Thô có thang",
-"gia": 13310167267
+"gia": 13310167267,
+"bg": {
+"tttd": 13161641751,
+"tts": 12176210927,
+"vay": 13624382531
+}
 },
 "SX2-20": {
 "src": [
@@ -1442,7 +1447,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -1473,11 +1477,6 @@
 },
 {
 "src": "VSL",
-"gia": 13988685987,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
 "gia": 13988685987,
 "tcbg": "Thô có thang"
 }
@@ -1816,7 +1815,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -1847,11 +1845,6 @@
 },
 {
 "src": "VSL",
-"gia": 14503766599,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
 "gia": 14503766599,
 "tcbg": "Thô có thang"
 }
@@ -2758,7 +2751,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -2789,11 +2781,6 @@
 },
 {
 "src": "VSL",
-"gia": 13802114126,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
 "gia": 13802114126,
 "tcbg": "Thô có thang"
 }
@@ -3408,7 +3395,12 @@
 "dt": "75.0",
 "dtxd": "250.7",
 "tcbg": "Thô có thang",
-"gia": 13330286128
+"gia": 13330286128,
+"bg": {
+"tttd": 13181660428,
+"tts": 12194734351,
+"vay": 13645098993
+}
 },
 "SX5-20": {
 "src": [
@@ -3516,7 +3508,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -3547,11 +3538,6 @@
 },
 {
 "src": "VSL",
-"gia": 16510186660,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
 "gia": 16510186660,
 "tcbg": "Thô có thang"
 }
@@ -3589,7 +3575,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -3622,11 +3607,6 @@
 "src": "VSL",
 "gia": 14020640385,
 "tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 14020640385,
-"tcbg": "Thô có thang"
 }
 ]
 },
@@ -3653,7 +3633,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -3684,11 +3663,6 @@
 },
 {
 "src": "VSL",
-"gia": 14326445442,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
 "gia": 14326445442,
 "tcbg": "Thô có thang"
 }
@@ -9264,7 +9238,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -9295,11 +9268,6 @@
 },
 {
 "src": "VSL",
-"gia": 19805505497,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Newgen",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
 }
@@ -10019,7 +9987,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -10050,11 +10017,6 @@
 },
 {
 "src": "VSL",
-"gia": 17462284034,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
 "gia": 17462284034,
 "tcbg": "Thô có thang"
 }
@@ -10735,7 +10697,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -10768,11 +10729,6 @@
 "src": "VSL",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
-},
-{
-"src": "Newgen",
-"gia": 19805505497,
-"tcbg": "Thô không thang"
 }
 ]
 },
@@ -10781,7 +10737,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"Newgen",
 "QCBest",
 "QLG",
 "SVH",
@@ -10812,11 +10767,6 @@
 },
 {
 "src": "VSL",
-"gia": 19790210299,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Newgen",
 "gia": 19790210299,
 "tcbg": "Thô không thang"
 }
