@@ -1,5 +1,41 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 15/12/2026
+
+- **Số quán đã kiểm tra:** 252, theo khu: Ecopark 24 · Ocean Park 1: 45 · Ocean Park 2: 5 · Ocean Park 3: 40 · Riverside – The Harmony 20 · Times City 45 · Royal City 30 · Smart City 37 · D'Capitale 6. Các khu Metropolis, Green Bay, Cổ Loa, Nguyễn Chí Thanh đã kiểm tra hôm 14/12 nên chưa đến hạn. Thăng Long chưa có quán.
+- **Kết quả:** 235 quán không thấy Google ghi đóng cửa · 6 tạm nghỉ · 2 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 9 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (2):** Buk Buk Aeon Long Biên (Riverside) và De'licat Maison (D'Capitale, quán em mới thêm hôm 14/12).
+- **Tạm nghỉ:** gắn mới 3 quán là Bánh Mì Hội An Ecopark landmark2, An Chay Buffet (Ecopark) và Nhà hàng Nhật Bản MARUK (Smart City). Giữ nhãn 3 quán cũ là Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Kinh Đô Gà. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 42 quán · **Thêm số điện thoại:** 38 quán · **Thêm hoặc chỉnh toạ độ:** 16 quán, phần lớn là quán trong Vincom Times City trước đây dùng chung một điểm.
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Cần biết: lần kiểm tra trước có thể đã bỏ sót quán đóng cửa
+Google Maps hiện ghi quán đã đóng là **"Bị đóng vĩnh viễn"**, khác với câu "Đã đóng cửa vĩnh viễn" mà nhiệm vụ đang dò. Các lần chạy trước không báo quán nào đóng cửa vĩnh viễn, nên có thể đã bỏ sót. Lần này em đã dò cả hai câu cho mọi quán không có giờ trên Google. **Lần chạy sau cần dò cả "Bị đóng vĩnh viễn"** và nên xem lại trước các quán đã kiểm tra từ 11 đến 14/12 mà vẫn chưa có giờ mở cửa.
+
+### Quán mới thêm (30 quán)
+- **Smart City (13):** D'Maris; Dookki; Tian Long; Lẩu Nấm Gia Khánh; Gui Gui Buffet; McDonald's; Highlands Coffee; BINGXUE; TocoToco; Since Tea; Phê La; Kichi-Kichi (đều ở Vincom Mega Mall); Fam's Chicken (S1.05).
+- **Royal City (10):** KFC; Som Tum Thai; Al Fresco's; Bao Dimsum; Roll House; Thai Express; Lotteria; Skyline Coffee; LABOONG; Patisserie Lapin.
+- **Times City (6):** McDonald's; Ngan Park 11; Highlands Coffee T5; MIXUE Park 8; Karong; BreadHill.
+- **Green Bay (1):** Phở Thiện (tòa G1).
+- Đã tìm ở cả 14 khu. Thăng Long, Cổ Loa, Nguyễn Chí Thanh, Metropolis và D'Capitale không có thêm quán nào nằm trong khu.
+
+### Quán có thể thêm lần sau (đã đủ 30 quán, chưa xem kỹ địa chỉ và giờ)
+- **Smart City:** Raimu Coffee; Lotteria; Nhà hàng Chả cá ngon Hà Nội; Vun Banh Mi; Ốc Hải Sản – Thỏ Đế; Bánh Canh S2.05; FamiCháo S4.03; LaBoong S1.05; B.E.E Coffee S3.03; Milano Coffee (Masteri B).
+- **Ocean Park 1:** bb.q Chicken S2.12; Gui Gui Vincom; Kafebean Coffee Roastery R1.03; An Nhi coffee and food; LaBoong Hải Âu 1; Sha Trà; Cafe 39 Tạ Hiện; Trendy Musttry; Hương Bốn Mùa S2.05.
+- **Ocean Park 2 và 3:** An Cà Phê 64 Phố Đông; MV coffee; Lẩu gà lá é Oshi Toriniku; Nhà Hàng Bắc Bộ Garden; Hoa Hoa Kitchen; Milan Tea & Coffee; The Su Coffee.
+- **Ecopark:** 7:AM; Oola; JDM Cafe; Bake & Co; Mello Donut Space; Cafe Trầm; Highlands Coffee Phố Trúc.
+- **Riverside:** The 350F; La Tropica; Mymy riverside.
+
+### Nghi trùng trong danh bạ – anh xem giúp (em không tự xoá)
+- **Times City:** Dookki, Shang Chi, Shogun, YAKIMONO, The Pizza Company, Kichi Kichi, GoGi House, Manwah, Phúc Long và ToCoToCo B1 đều đang có 2 mục cho cùng một quán.
+- **Khu khác:** BonChon (Ecopark); Phê La H1, Gyeongbokgung, Sakura Coffee, An Coffee (Ocean Park 1); Cộng Cà Phê K-Town (Ocean Park 3); Hải Sản Biển Đông, Bánh mì xôi (Riverside); ToCoToCo B2-R4 (Royal City).
+
+### Không xác định được trên Google (giữ nguyên)
+- **D'Capitale:** Nhà hàng. **Royal City:** Nhà Hàng Quà Ngon (Google ra "Quán Ăn Ngon" cách 199 m); Nhà Thương Mại. **Ocean Park 1:** Quán thịt nướng.
+- **Ocean Park 3:** Highlands Coffee Bốn Mùa – The Venice (Google ghi tên "Highlands Coffee DLSH VH Ocean Park" đúng vị trí đó); Kyoto Coffee & Tea; Lanute.
+- **Riverside:** SUMO Yakiniku Aeon Long Biên (Google ra "SUMOGOYA" tầng 1 Aeon Mall, có thể đã đổi tên); KaffirLime (Google ra Kaffir Lime ở A39 BT07 Nguyễn Cao Luyện, có thể đã chuyển chỗ).
+
 ## Bổ sung 14/12/2026 (lần 2) – Almaz, The Harmony, Sài Đồng (theo yêu cầu anh Hiếu)
 
 - Đã thêm **28 quán**: Trung Nguyên Legend ở Almaz (L1-04A đường Hoa Lan) và ở tòa S5 Symphony, cùng các quán ở Phong Lan (AN café, Aha Cafe, Highlands Nguyễn Lam), Nguyệt Quế (CIAO CAFE, Việt Phương NQ 2-19), Bằng Lăng (Phở Bát Đàn), quán bia cây xoài, Đào Đình Luyện (GỌN, Bếp cuốn Kinh Đô) và Sài Đồng – Chu Huy Mân (Jollibee, Happy Vegan, Phở Chỉ và nhiều quán cà phê).

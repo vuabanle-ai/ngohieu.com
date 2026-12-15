@@ -5021,8 +5021,9 @@
   "kq": "moi-them"
  },
  "dc-delicat-maison": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them"
+  "ngay": "2026-12-15",
+  "kq": "dong",
+  "ghi": "Google ghi \"Bị đóng vĩnh viễn\""
  },
  "dc-bread-factory": {
   "ngay": "2026-12-14",
@@ -5033,16 +5034,20 @@
   "kq": "moi-them"
  },
  "_tim_khu": {
-  "vinhomes-thang-long": "2026-12-14",
-  "vinhomes-co-loa": "2026-12-14",
-  "vinhomes-nguyen-chi-thanh": "2026-12-14",
-  "vinhomes-green-bay": "2026-12-14",
-  "vinhomes-metropolis": "2026-12-14",
-  "vinhomes-dcapitale": "2026-12-14",
-  "vinhomes-royal-city": "2026-12-14",
-  "vinhomes-times-city": "2026-12-14",
-  "vinhomes-smart-city": "2026-12-14",
-  "vinhomes-riverside": "2026-12-14"
+  "vinhomes-thang-long": "2026-12-15",
+  "vinhomes-co-loa": "2026-12-15",
+  "vinhomes-nguyen-chi-thanh": "2026-12-15",
+  "vinhomes-green-bay": "2026-12-15",
+  "vinhomes-metropolis": "2026-12-15",
+  "vinhomes-dcapitale": "2026-12-15",
+  "vinhomes-royal-city": "2026-12-15",
+  "vinhomes-times-city": "2026-12-15",
+  "vinhomes-smart-city": "2026-12-15",
+  "vinhomes-riverside": "2026-12-15",
+  "ecopark": "2026-12-15",
+  "vinhomes-ocean-park-1": "2026-12-15",
+  "vinhomes-ocean-park-2": "2026-12-15",
+  "vinhomes-ocean-park-3": "2026-12-15"
  },
  "rv-trau-thuy-hang": {
   "ngay": "2026-12-14",
@@ -5771,8 +5776,8 @@
  },
  "rv-buk-buk-aeon-long-bien": {
   "ngay": "2026-12-15",
-  "kq": "ok",
-  "ghi": "Bổ sung toạ độ"
+  "kq": "dong",
+  "ghi": "Google ghi \"Bị đóng vĩnh viễn\""
  },
  "rv-sumo-yakiniku-aeon-long-bien": {
   "ngay": "2026-12-15",
@@ -6842,6 +6847,161 @@
  "o3-kaisushi-grand-world-venice": {
   "ngay": "2026-12-15",
   "kq": "ok",
+  "ghi": ""
+ },
+ "sc-nha-hang-nhat-ban-maruk-vinhomes-smart-c": {
+  "ngay": "2026-12-15",
+  "kq": "tamnghi",
+  "ghi": "Google ghi Tạm thời đóng cửa"
+ },
+ "gb-pho-thien": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-kfc-vincom-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-som-tum-thai-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-al-fresco-s-vincom-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-bao-dimsum-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-roll-house-vincom-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-thai-express-vincom-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-lotteria-vincom-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-skyline-coffee-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-laboong-vincom-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "rc-patisserie-lapin-royal-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-d-maris-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-dookki-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-fam-s-chicken-s105": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-tian-long-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-lau-nam-gia-khanh-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-gui-gui-buffet-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-mcdonald-s-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-highlands-coffee-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-bingxue-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-tocotoco-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-since-tea-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-phe-la-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sc-kichi-kichi-vincom-smart-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "tc-mcdonald-s-times-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "tc-ngan-park-11": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "tc-highlands-coffee-t5-times-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "tc-mixue-park-8": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "tc-karong-vincom-times-city": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "tc-breadhill-park-5": {
+  "ngay": "2026-12-15",
+  "kq": "moi-them",
   "ghi": ""
  }
 }
