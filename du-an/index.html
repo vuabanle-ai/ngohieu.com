@@ -65,7 +65,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
   <input id="q" type="search" placeholder="Tìm theo tên dự án, khu vực…" aria-label="Tìm dự án">
   <select id="dev" aria-label="Chủ đầu tư"><option value="">Tất cả chủ đầu tư</option></select>
   <div class="chips" id="chips" role="group" aria-label="Lọc loại hình">
-   <button data-f="" class="on">Tất cả</button><button data-f="thap">Thấp tầng</button><button data-f="cao">Cao tầng</button><button data-f="sb">Có sa bàn 3D</button><button data-f="hot">HOT</button>
+   <button data-f="" class="on">Tất cả</button><button data-f="thap">Thấp tầng</button><button data-f="cao">Cao tầng</button><button data-f="sb">Có sa bàn 3D</button><button data-f="hot">HOT</button><button data-f="cn">Chuyển nhượng</button>
   </div>
  </div>
  <div class="lay">
@@ -90,7 +90,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
 </div></footer>
 
 <script type="module">
-import { PROJECTS, TYPE, TAG, BIEN_DONG } from '/assets/projects.js?v=20261216dc';
+import { PROJECTS, TYPE, TAG, BIEN_DONG } from '/assets/projects.js?v=20261216ch';
 {
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -101,7 +101,7 @@ const card=p=>`<a class="pcard" href="${p.saban||'#'+p.id}" data-id="${p.id}"><d
 const DEVORD=d=>{const i=['Vinhomes','MIK Group'].indexOf(d);return i<0?9:i};[...new Set(PROJECTS.map(p=>p.dev).filter(Boolean))].sort((a,b)=>DEVORD(a)-DEVORD(b)||a.localeCompare(b,'vi')).forEach(d=>$('dev').insertAdjacentHTML('beforeend',`<option>${esc(d)}</option>`));
 let F='',shown=12;
 function list(){const q=fold($('q').value),dv=$('dev').value;
- return PROJECTS.filter(p=>(!q||fold(p.name+' '+p.area+' '+p.dev).includes(q))&&(!dv||p.dev===dv)&&(!F||(F==='sb'?p.saban:F==='hot'?p.tags.includes('hot'):p.type===F||p.type==='ca-hai')))
+ return PROJECTS.filter(p=>(!q||fold(p.name+' '+p.area+' '+p.dev).includes(q))&&(!dv||p.dev===dv)&&(!F||(F==='sb'?p.saban:F==='hot'?p.tags.includes('hot'):F==='cn'?p.tags.includes('chuyen-nhuong'):p.type===F||p.type==='ca-hai')))
   .sort((a,b)=>(!!b.saban-!!a.saban)||(b.tags.includes('hot')-a.tags.includes('hot')))}
 function render(){const L=list();$('count').textContent=`${L.length} dự án`;
  $('grid').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">Chưa có dự án phù hợp. Thử bỏ bớt bộ lọc.</div>';
