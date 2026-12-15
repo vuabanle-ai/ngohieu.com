@@ -1,0 +1,12 @@
+{
+ "phoi_canh": [
+  {"ten": "Toàn cảnh dự án", "anh": "pc/toan-canh.jpg", "tai": "pc/toan-canh.jpg"},
+  {"ten": "Biệt thự đơn lập", "anh": "pc/biet-thu.jpg", "tai": "pc/biet-thu.jpg"},
+  {"ten": "Hồ cảnh quan", "anh": "pc/ho-canh-quan.jpg", "tai": "pc/ho-canh-quan.jpg"},
+  {"ten": "Bể bơi có mái che bên hồ", "anh": "pc/be-boi.jpg", "tai": "pc/be-boi.jpg"},
+  {"ten": "Không gian xanh bên hồ", "anh": "pc/san-choi-ben-ho.jpg", "tai": "pc/san-choi-ben-ho.jpg"},
+  {"ten": "Sân chơi trẻ em", "anh": "pc/san-choi-tre-em.jpg", "tai": "pc/san-choi-tre-em.jpg"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán hết, hiện là giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}
