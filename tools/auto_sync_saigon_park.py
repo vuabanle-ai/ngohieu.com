@@ -24,13 +24,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'Vinhomes-Saigon-Park', 'quy-hang.json')
 CFG = json.load(open(os.path.join(ROOT, 'tools', 'nguon-saigon-park.json'), encoding='utf-8'))
 CODE = re.compile(r'^(?:TL\d{0,2}A?|AS\d{2}A?|ĐLCV[1-3])-\d{2,3}$')
-MA_MB = {l[0] for l in json.load(open(os.path.join(ROOT, 'du-an', 'Vinhomes-Saigon-Park', 'lots-saigon-park.json'), encoding='utf-8'))['lots']}   # mã có trên mặt bằng
+MB = {l[0]: l for l in json.load(open(os.path.join(ROOT, 'du-an', 'Vinhomes-Saigon-Park', 'lots-saigon-park.json'), encoding='utf-8'))['lots']}   # [mã, loại, đường bao, khu, DT, bàn giao, hạn]
+MA_MB = set(MB)   # mã có trên mặt bằng
 SOLD_TXT = re.compile(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b')
 CHECK_TXT = re.compile(r'CHECK\s*ADMIN')
-SKIP_TAB = re.compile(r'THÔNG SỐ|THONG SO|DIỆN TÍCH|DIEN TICH|GIỎ\s*BANK|NGÂN HÀNG|^VOS|CĂN VOS|GIÁ CĂN|THAY ĐỔI|TĐ DTXD|HẠN BÀN GIAO|KÍCH THƯỚC|DỰ KIẾN|^QUỸ F1$|TÀI KHOẢN|STK|KPTM|ELITE|CSDL|^TK|DS K|TEST|BIỂU MẪU|CÂU TRẢ LỜI|'
+SKIP_TAB = re.compile(r'THÔNG SỐ|THONG SO|DIỆN TÍCH|DIEN TICH|GIỎ\s*BANK|NGÂN HÀNG|^VOS|CĂN VOS|DS VOS|GIÁ CĂN|THAY ĐỔI|TĐ DTXD|HẠN BÀN GIAO|KÍCH THƯỚC|DỰ KIẾN|^QUỸ F1$|TÀI KHOẢN|STK|KPTM|ELITE|CSDL|^TK|DS K|TEST|BIỂU MẪU|CÂU TRẢ LỜI|'
                       r'NGƯỜI NƯỚC NGOÀI|NNN|\(CŨ\)|\bCŨ\b|CSBH|CHÍNH SÁCH|PTG|PHIẾU|NHẬN TIỀN|NỘP TIỀN|TRC|KHÔNG ÁP DỤNG|TCBG|BÀN GIAO|FULLTON', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
-VER = 1
+VER = 2
 
 
 def norm_code(t):
@@ -243,6 +244,13 @@ def main():
         if c in sold:
             for k in ('loai', 'dt', 'dtxd', 'tcbg', 'gia'):
                 if q.get(k) and not sold[c].get(k): sold[c][k] = q[k]
+    for kho in (avail, check, sold):                 # loại, diện tích, bàn giao lấy thống nhất theo mặt bằng chủ đầu tư
+        for c, q in kho.items():
+            if c not in MB: continue
+            cu = str(q.get('loai') or '').lower()
+            q['loai'] = {'Y': 'Liền kề', 'P': 'Song lập', 'K': 'Đơn lập'}[MB[c][1]] + (' góc' if 'góc' in cu else ' xẻ khe' if 'xẻ khe' in cu else '')
+            q['dt'] = f'{MB[c][4]:g}'.replace('.', ','); q['tcbg'] = MB[c][5]
+            for o in q.get('offers') or []: o.pop('tcbg', None)
     for c in list(sold):
         if sold[c].get('why') == 'báo thủ công': avail.pop(c, None); check.pop(c, None); continue
         if c in avail or c in check: del sold[c]

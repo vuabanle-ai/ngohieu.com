@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Nguồn quỹ hàng sa bàn Vinhomes Saigon Park = các link bảng hàng ở tab 'SGP' của sheet CHECK ĐL HUONG (lấy 16/12/2026). Không có 'tabs' = đọc mọi tab đang hiện có mã căn; tab có chữ ĐQ/độc quyền = quỹ độc quyền. Nguồn khoá quyền xem thì bỏ qua, mở lại là tự đọc. Chưa có id: Five Star (bom.so/nweLZj), QCBest (byvn.net/U3q5), Sol Group (vnshort.com/hk85). Kings Land: thư mục Drive sửa lần cuối 23/06/2026 nên không lấy.",
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Vinhomes Saigon Park = các link bảng hàng ở tab 'SGP' của sheet CHECK ĐL HUONG (lấy 16/12/2026). Không có 'tabs' = đọc mọi tab đang hiện có mã căn; tab có chữ ĐQ/độc quyền = quỹ độc quyền. Nguồn khoá quyền xem thì bỏ qua, mở lại là tự đọc. KHP phần lớn là 'Quỹ ẩn' gom từ nơi khác nên không tính độc quyền. Tab DS VOS / VOS là danh sách căn theo chính sách Về ở sớm, không phải quỹ hàng. Chưa có id: Five Star (bom.so/nweLZj), QCBest (byvn.net/U3q5), Sol Group (vnshort.com/hk85). Kings Land: thư mục Drive sửa lần cuối 23/06/2026 nên không lấy.",
  "nguon": [
   {
    "ten": "VHS",
@@ -52,7 +52,7 @@
    "ten": "KHP",
    "id": "1vh9x40D3dLCkIG2syG6MXG3leoOQbKKfmbrUep_LgCg",
    "tabs": {
-    "BH tổng": "KHP:dq"
+    "BH tổng": "KHP"
    }
   },
   {
