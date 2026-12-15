@@ -54,7 +54,7 @@
   // thẻ căn đang ở ngay trước mắt, hoặc bấm ngay trên sơ đồ cạnh thẻ căn: đứng yên tại chỗ
   const trongTT = e => { if (!tt || !tt.contains(e.target) || card.contains(e.target)) return; const r = card.getBoundingClientRect(); tuDuoi = (r.height && r.top < innerHeight - 120 && r.bottom > 120) || (la('b') && e.target.closest('section') === card.closest('section')) ? 0 : Date.now() };
   // bảng hàng căn hộ (Alumi) nằm trên sa bàn: bấm căn ở danh sách dưới thì đưa về sa bàn để xem
-  if (tt) tt.addEventListener('click', e => { if (e.target.closest('.quy button')) setTimeout(() => { const bh = $('bh'); if (bh && bh.classList.contains('show') && card.getClientRects().length === 0) dau() }, 300) }, true);
+  if (tt) tt.addEventListener('click', e => { if (e.target.closest('.quy button')) { let n = 0; const cho = setInterval(() => { const bh = $('bh'), hien = bh && bh.classList.contains('show') && !card.getClientRects().length; if (hien || ++n > 20) clearInterval(cho); if (hien) dau() }, 150) } }, true);
   ['pointerdown', 'submit', 'keydown'].forEach(t => D.addEventListener(t, trongTT, true));
   const hien = el => !!(el && el.getClientRects().length);
   const doc = () => {

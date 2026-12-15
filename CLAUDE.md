@@ -22,7 +22,7 @@
 - Workflow seo.yml tự chạy lại hằng ngày và khi có trang, dự án mới. Không xoá google8378ec672fb92ec2.html (xác minh Search Console).
 
 ## Nút "Toàn màn hình" trên sa bàn
-- Mọi trang dự án có sa bàn phải có nút này ở góc trên bên phải sa bàn (anh Hiếu yêu cầu). Trang dự án mới: thêm `<script src="/assets/toan-man-hinh.js?v=1" defer></script>` trước `</body>`. Script tự nhận khung `#c`, `#stage`, `#view`, `#khung`, `#g3`, `#map`, `#mapin`.
+- Mọi trang dự án có sa bàn phải có nút này ở góc trên bên phải sa bàn (anh Hiếu yêu cầu). Trang dự án mới: thêm `<script src="/assets/toan-man-hinh.js?v=2" defer></script>` trước `</body>`. Script tự nhận khung `#c`, `#stage`, `#view`, `#khung`, `#g3`, `#map`, `#mapin`.
 - Gamuda Central Park và Maison Privée có nút riêng trong trang, không nạp script này.
 
 ## Cỡ chữ gọn, không để khoảng trống lớn (anh Hiếu yêu cầu 16/12/2026)
@@ -30,6 +30,7 @@
 - Khoảng đệm trên/dưới mỗi mục 16–24px (không quá 24px), tiêu đề cách nội dung 10–12px, cuối trang không chừa trống quá 24px.
 - Mục hai cột không để một bên hở lớn: chữ ngắn hơn ảnh thì chia cột chữ ở trên, ảnh xếp một hàng bên dưới (assets/thong-tin.js tự làm khi ảnh đứng sau chữ trong `.doi`).
 - Sửa assets/site.css, assets/thong-tin.css hay sa-ban.css thì tăng `?v=` ở mọi trang dùng tệp đó.
+
 ## Bố cục chung trang dự án (anh Hiếu yêu cầu 16/12/2026)
 - Mọi trang dự án: sa bàn phủ kín màn hình đầu tiên, kéo xuống mới tới thông tin. KHÔNG đặt bảng thông tin bên phải/trái sa bàn, không để khung cuộn lồng trong trang.
 - Dùng `assets/bo-cuc.css` + `assets/bo-cuc.js` (nạp sau css riêng của trang; html có lớp `bc-html`, body có lớp `bc bc-<nhóm>`: a sa bàn #c/#stage, b toà căn hộ #map/#panel, c ảnh vệ tinh .sb, d #view/#side, e bảng tầng). Thứ tự trong trang: `.bc-san` (hoặc #map, #khung) rồi `nav.bc-thanh`, rồi `.bc-tt`.
