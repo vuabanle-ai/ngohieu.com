@@ -44,7 +44,7 @@ window.DK_TX = {
 "Tôi là chủ cửa hàng hoặc được cửa hàng đồng ý, ảnh do cửa hàng tự chụp, và đồng ý cho ngohieu.com đăng thông tin này.": ["I am the owner or have the owner's permission, the photos were taken by us, and I agree to ngohieu.com publishing this information.", "본인은 가게 주인이거나 가게의 동의를 받았으며, 사진은 가게에서 직접 촬영했고, ngohieu.com이 이 정보를 게시하는 데 동의합니다.", "我是店主或已获店铺同意，照片由店铺自行拍摄，并同意 ngohieu.com 发布此信息。", "私は店舗の所有者または店舗の同意を得た者で、写真は店舗が撮影したものです。ngohieu.com がこの情報を掲載することに同意します。"],
 "Gửi đăng ký": ["Submit", "등록하기", "提交登记", "送信する"],
 "Đang gửi…": ["Sending…", "보내는 중…", "提交中…", "送信中…"],
-"Số điện thoại chỉ dùng để Ngô Hiếu liên hệ xác minh, không công khai trừ khi quán đồng ý. Cần hỗ trợ: Zalo": ["Your phone number is only used by Ngô Hiếu to verify your listing and is not shown publicly unless you agree. Need help? Zalo", "전화번호는 Ngô Hiếu가 확인 연락용으로만 사용하며, 동의 없이 공개하지 않습니다. 문의: Zalo", "电话号码仅供 Ngô Hiếu 联系核实，未经同意不会公开。需要帮助：Zalo", "電話番号は Ngô Hiếu が確認の連絡にのみ使用し、同意なく公開しません。お問い合わせ：Zalo"],
+"Số điện thoại chỉ dùng để Ngô Hiếu liên hệ xác minh, không công khai trừ khi quán đồng ý. Cần hỗ trợ:": ["Your phone number is only used by Ngô Hiếu to verify your listing and is not shown publicly unless you agree. Need help?", "전화번호는 Ngô Hiếu가 확인 연락용으로만 사용하며, 동의 없이 공개하지 않습니다. 문의:", "电话号码仅供 Ngô Hiếu 联系核实，未经同意不会公开。需要帮助：", "電話番号は Ngô Hiếu が確認の連絡にのみ使用し、同意なく公開しません。お問い合わせ："],
 "VD: Phở Gà Bảo Ngọc": ["e.g. Phở Gà Bảo Ngọc", "예: Phở Gà Bảo Ngọc", "例：Phở Gà Bảo Ngọc", "例：Phở Gà Bảo Ngọc"],
 "VD: Giặt là Sạch Cộng S2.09": ["e.g. Sạch Cộng Laundry S2.09", "예: Sạch Cộng 세탁소 S2.09", "例：Sạch Cộng 洗衣店 S2.09", "例：Sạch Cộng ランドリー S2.09"],
 "Số nhà, toà, phân khu…": ["Unit no., building, zone…", "호수, 동, 구역…", "门牌号、楼栋、分区…", "部屋番号、棟、区画…"],

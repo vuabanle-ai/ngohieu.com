@@ -23,7 +23,7 @@
         '<ol><li>Bấm <b>Nhắn Zalo</b> bên dưới, gửi số điện thoại anh/chị đã đăng ký.</li>' +
         '<li>Ngô Hiếu sẽ xoá mật khẩu cũ, thường trong ngày.</li>' +
         '<li>Anh/chị quay lại trang, chọn <b>Đăng ký / Tạo tài khoản</b> với chính số đó và đặt mật khẩu mới.</li></ol>' +
-        '<div class="n"><button type="button" class="d">Đóng</button><a class="z" target="_blank" rel="noopener" href="https://zalo.me/' + ZALO + '">💬 Nhắn Zalo ' + ZALO.replace(/(\d{4})(\d{3})(\d{3})/, '$1.$2.$3') + '</a></div></div>';
+        '<div class="n"><button type="button" class="d">Đóng</button><a class="z" target="_blank" rel="noopener" href="https://zalo.me/' + ZALO + '">💬 Nhắn Zalo</a></div></div>';
       document.body.appendChild(d);
       d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.d')) d.classList.remove('on'); });
     }
