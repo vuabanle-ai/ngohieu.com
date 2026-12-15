@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Vinhomes Green Bay Mễ Trì – Sa bàn 3D, mặt bằng, mã từng căn</title>
+<meta name="description" content="Vinhomes Green Bay Mễ Trì – sa bàn 3D gộp 390 căn thấp tầng Hoàng Lan, Mộc Lan, Thạch Thảo và 3 tòa căn hộ G1, G2, G3: mã từng căn, diện tích, hướng, mặt bằng tầng.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sa-ban.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<!-- SEO -->
+<link rel="canonical" href="https://ngohieu.com/du-an/vinhomes-green-bay/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://ngohieu.com/du-an/vinhomes-green-bay/"><meta property="og:title" content="Vinhomes Green Bay Mễ Trì – Sa bàn 3D, mặt bằng, mã từng căn"><meta property="og:description" content="Vinhomes Green Bay Mễ Trì – sa bàn 3D gộp 390 căn thấp tầng Hoàng Lan, Mộc Lan, Thạch Thảo và 3 tòa căn hộ G1, G2, G3: mã từng căn, diện tích, hướng, mặt bằng tầng.">
+<meta property="og:image" content="https://ngohieu.com/du-an/vinhomes-green-bay/anh-green-bay.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Vinhomes Green Bay Mễ Trì", "alternateName": ["Vinhomes Green Bay", "Vinhomes Mễ Trì"], "description": "Vinhomes Green Bay Mễ Trì – sa bàn 3D gộp 390 căn thấp tầng Hoàng Lan, Mộc Lan, Thạch Thảo và 3 tòa căn hộ G1, G2, G3: mã từng căn, diện tích, hướng, mặt bằng tầng.", "image": "https://ngohieu.com/du-an/vinhomes-green-bay/anh-green-bay.jpg", "url": "https://ngohieu.com/du-an/vinhomes-green-bay/", "address": {"@type": "PostalAddress", "addressLocality": "Mễ Trì, Hà Nội", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Green Bay Mễ Trì", "item": "https://ngohieu.com/du-an/vinhomes-green-bay/"}]}</script>
+<!-- /SEO -->
+</head>
+<body>
+<header id="top"><a class="logo" href="/">ngohieu.com</a><h1>Vinhomes Green Bay · Mễ Trì</h1><span class="sp"></span><input id="q" type="search" placeholder="Tìm mã: TT2-24, G2-1205" aria-label="Tìm mã căn" autocomplete="off"></header>
+<div id="view"><canvas id="cv"></canvas><div id="nhan"></div><div id="tai">Đang dựng sa bàn…</div></div>
+<div id="che"><button type="button" data-m="3d" aria-pressed="true">3D</button><button type="button" data-m="2d" aria-pressed="false">2D</button></div>
+<div id="zoom"><button type="button" id="zin" aria-label="Phóng to">+</button><button type="button" id="zout" aria-label="Thu nhỏ">−</button><button type="button" id="zfit" aria-label="Toàn cảnh">⤢</button></div>
+<section id="card" aria-live="polite"></section>
+<aside id="side">
+ <div class="tabs" role="tablist"><button type="button" role="tab" data-t="thap" aria-selected="true">Thấp tầng</button><button type="button" role="tab" data-t="cao" aria-selected="false">Căn hộ G1 · G2 · G3</button><button type="button" role="tab" data-t="tin" aria-selected="false">Dự án</button></div>
+ <div id="pThap" class="pane">
+  <div class="flt"><select id="fK" aria-label="Tiểu khu"><option value="">Cả 3 tiểu khu</option><option>Hoàng Lan</option><option>Mộc Lan</option><option>Thạch Thảo</option></select><select id="fL" aria-label="Loại hình"><option value="">Mọi loại hình</option><option value="BT">Đơn lập</option><option value="SL">Song lập</option><option value="LK">Liền kề</option><option value="SH">Shophouse</option></select></div>
+  <div class="flt"><select id="fH" aria-label="Hướng"><option value="">Mọi hướng</option><option>Đông Bắc</option><option>Đông Nam</option><option>Tây Bắc</option><option>Tây Nam</option></select><select id="fD" aria-label="Diện tích đất"><option value="">Mọi diện tích</option><option value="0-120">Dưới 120 m²</option><option value="120-180">120 – 180 m²</option><option value="180-280">180 – 280 m²</option><option value="280-999">Trên 280 m²</option></select></div>
+  <div id="dem"></div><div id="list"></div>
+ </div>
+ <div id="pCao" class="pane" hidden></div>
+ <div id="pTin" class="pane" hidden>
+  <dl class="tt"><dt>Vị trí</dt><dd>Số 7 Đại lộ Thăng Long, Mễ Trì, Hà Nội</dd><dt>Tổng diện tích</dt><dd>31,8 ha</dd><dt>Mật độ xây dựng</dt><dd>19,3%</dd><dt>Hồ điều hòa</dt><dd>8 ha</dd><dt>Thấp tầng</dt><dd>390 lô trên mặt bằng</dd><dt>Cao tầng</dt><dd>3 tòa G1, G2, G3</dd><dt>Sở hữu</dt><dd>Lâu dài; G3 tầng 3–34: 50 năm</dd></dl>
+  <h2>Màu loại hình</h2><div id="mau"></div>
+  <p class="mo">Diện tích đất theo mặt bằng chia lô của chủ đầu tư. Mặt tiền đo trên mặt bằng, hướng theo trục đường trước lô; số liệu chính thức theo hợp đồng và sổ.</p>
+  <section id="taiLieu"></section>
+ </div>
+</aside>
+<script type="module" src="sa-ban.js?v=1"></script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
+</body>
+</html>
