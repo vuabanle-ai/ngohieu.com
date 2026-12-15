@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "02:11 16/12/2026",
+"updated": "02:16 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "HD Homes",
@@ -9,6 +9,7 @@
 "MICC",
 "Mai Việt",
 "Mayhomes",
+"QL",
 "Tân Long",
 "VHS",
 "Đất Việt"
@@ -27,8 +28,7 @@
 "tts": 21385014181,
 "vay": 23923291454
 },
-"quy": "Độc quyền QL",
-"giu": "16/12/2026"
+"quy": "Độc quyền QL"
 },
 "AD.SP-09": {
 "src": [
@@ -43,8 +43,7 @@
 "tts": 20685589932,
 "vay": 23141099151
 },
-"quy": "Độc quyền QL",
-"giu": "16/12/2026"
+"quy": "Độc quyền QL"
 },
 "AD.SP-11": {
 "src": [
@@ -107,8 +106,7 @@
 "tts": 20685589932,
 "vay": 23141099151
 },
-"quy": "Độc quyền QL",
-"giu": "16/12/2026"
+"quy": "Độc quyền QL"
 },
 "CT1A.SP-10": {
 "src": [
@@ -219,8 +217,7 @@
 "tts": 17825361437,
 "vay": 19942398629
 },
-"quy": "Độc quyền QL",
-"giu": "16/12/2026"
+"quy": "Độc quyền QL"
 },
 "NN7.SP-20": {
 "src": [
@@ -235,8 +232,7 @@
 "tts": 17059442548,
 "vay": 19085842883
 },
-"quy": "Độc quyền QL",
-"giu": "16/12/2026"
+"quy": "Độc quyền QL"
 },
 "TH1.SP1-12": {
 "src": [
@@ -363,8 +359,7 @@
 "tts": 26252595955,
 "vay": 29369664827
 },
-"quy": "Độc quyền QL",
-"giu": "16/12/2026"
+"quy": "Độc quyền QL"
 },
 "TP4.1.SP-08": {
 "src": [
