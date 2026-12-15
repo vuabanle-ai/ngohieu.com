@@ -126,10 +126,10 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
  </section>
 
  <section class="box" id="v3d">
-  <div class="g3bar"><button type="button" data-f="all" aria-pressed="true">Tất cả</button><button type="button" data-f="con" aria-pressed="false">Chỉ căn còn hàng</button><button type="button" data-f="B" aria-pressed="false">Sky Tower B</button><button type="button" data-f="th" aria-pressed="false">Thấp tầng</button><span class="g3hint">Kéo để xoay · cuộn / chụm 2 ngón để phóng to · bấm vào căn để xem giá</span></div>
+  <div class="g3bar"><button type="button" data-f="all" aria-pressed="true">Tất cả</button><button type="button" data-f="con" aria-pressed="false">Chỉ căn còn hàng</button><button type="button" data-f="B" aria-pressed="false">Sky Tower B</button><button type="button" data-f="th" aria-pressed="false">Thấp tầng</button><button type="button" data-f="pc" aria-pressed="false">Phối cảnh</button><span class="g3hint">Kéo để xoay · cuộn / chụm 2 ngón để phóng to · bấm vào căn để xem giá</span></div>
   <div id="g3"><div id="tip"></div></div>
-  <div class="lg"><span><i style="background:#3aa865"></i>Còn hàng</span><span><i style="background:#e3b52c"></i>Check admin / đang lock</span><span><i style="background:#a9adb2"></i>Đã bán</span><span><i style="background:#efe9df"></i>Chưa có trong quỹ đại lý</span><span><i style="background:#c9cdd2"></i>Khối đế, lõi, Sky Tower A (đã bán hết)</span></div>
-  <p class="note" style="margin:10px 0 0">Sa bàn 3D minh hoạ: Sky Tower B dựng theo mặt bằng từng tầng (tầng 3–21), mỗi lô thấp tầng gồm shop TMDV tầng 1–2 và căn ở tầng 3–5. Vị trí các khối được sắp xếp để dễ xem, không đúng tỷ lệ mặt bằng tổng thể. Màu căn tự cập nhật theo bảng hàng đại lý.</p>
+  <div class="lg"><span><i style="background:#27b36a"></i>Còn hàng</span><span><i style="background:#f0b92b"></i>Check admin / đang lock</span><span><i style="background:#4b4f58"></i>Màu thật của toà nhà: đã bán hoặc chưa có trong quỹ đại lý</span></div>
+  <p class="note" style="margin:10px 0 0">Sa bàn 3D minh hoạ theo phối cảnh của chủ đầu tư: Sky Tower B dựng theo mặt bằng từng tầng (tầng 3–21), mỗi lô thấp tầng gồm shop TMDV tầng 1–2 và căn ở tầng 3–5. Vị trí các khối và cảnh quan được sắp xếp để dễ xem, không đúng tỷ lệ mặt bằng tổng thể. Màu căn tự cập nhật theo bảng hàng đại lý; bấm "Phối cảnh" để xem toà nhà không tô màu.</p>
  </section>
 
  <section class="two" id="vThap" hidden>
@@ -249,8 +249,7 @@ $('fB').onchange = () => drawB(+$('fB').value);
 
 
 // ===== Sa bàn 3D =====
-const C3 = { con: 0x3aa865, check: 0xe3b52c, ban: 0xa9adb2, na: 0xefe9df, khoi: 0xc9cdd2 };
-let T3 = null, f3 = 'all';
+let T3 = null, CANH = null, f3 = 'all';
 function poly(d) {
   const pts = []; let x = 0, y = 0;
   for (const [, c, n] of d.matchAll(/([MLHVZ])([^MLHVZ]*)/gi)) {
@@ -263,20 +262,20 @@ function poly(d) {
 }
 async function init3d() {
   if (T3) return T3;
+  CANH = await import('./canh-3d.js?v=1');
   const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const box = $('g3'), W = () => box.clientWidth, Hh = () => box.clientHeight;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, W() / Hh(), 1, 4000);
-  cam.position.set(260, 230, 330);
-  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 900; ctl.target.set(0, 20, 0);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.7)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(120, 260, 90); scene.add(sun);
-  const gd = new THREE.Mesh(new THREE.PlaneGeometry(900, 700), new THREE.MeshLambertMaterial({ color: 0xa9cc93 })); gd.rotation.x = -Math.PI / 2; scene.add(gd);
-  const units = [], lineMat = new THREE.LineBasicMaterial({ color: 0x3a3f45, transparent: true, opacity: .3 });
-  T3 = { THREE, r, scene, cam, ctl, units, lineMat, box, built: false };
-  new ResizeObserver(() => { r.setSize(W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix() }).observe(box);
+  CANH.dungTroi(r, scene, cam);
+  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .495; ctl.minDistance = 30; ctl.maxDistance = 700;
+  const units = [];
+  T3 = { THREE, r, scene, cam, ctl, units, box, built: false, ve: true }; gocNhin();
+  ctl.addEventListener('change', () => T3.ve = true);
+  new ResizeObserver(() => { r.setSize(W(), Hh()); if (!W()) return; cam.aspect = W() / Hh(); cam.updateProjectionMatrix(); T3.ve = true }).observe(box);
   const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;
   const pick = e => { const b = r.domElement.getBoundingClientRect(); p.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(p, cam);
-    const h = ray.intersectObjects(units.filter(u => u.visible && u.material.opacity > .5), false)[0]; return h && h.object };
+    const h = ray.intersectObjects(units.filter(u => u.visible && u.material.opacity > .5 && (u.userData.th || u.parent.visible)), false)[0]; return h && h.object };
   r.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
   r.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const u = pick(e), t = $('tip');
     if (!u) { t.style.display = 'none'; r.domElement.style.cursor = ''; return }
@@ -285,83 +284,33 @@ async function init3d() {
     t.style.left = (e.clientX - b.left) + 'px'; t.style.top = (e.clientY - b.top) + 'px'; t.style.display = 'block'; r.domElement.style.cursor = 'pointer' });
   r.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
   r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const u = pick(e); if (u) open3d(u.userData) });
-  (function loop() { requestAnimationFrame(loop); if (!$('v3d').hidden) { ctl.update(); r.render(scene, cam) } })();
+  (function loop() { requestAnimationFrame(loop); if (!$('v3d').hidden) { ctl.update(); if (T3.ve) { T3.ve = false; r.render(scene, cam) } } })();
   return T3;
 }
 function nhan(THREE, txt, w = 150, h = 34) {
   const c = document.createElement('canvas'); c.width = w * 4; c.height = h * 4; const x = c.getContext('2d');
   x.fillStyle = 'rgba(31,78,90,.92)'; x.beginPath(); x.roundRect(0, 0, c.width, c.height, 28); x.fill();
   x.fillStyle = '#fff'; x.font = `800 ${h * 2.2}px "Be Vietnam Pro",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, c.width / 2, c.height / 2 + 4);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(w / 4.2, h / 4.2, 1); s.renderOrder = 9; return s;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, toneMapped: false, fog: false })); s.scale.set(w / 4.2, h / 4.2, 1); s.renderOrder = 9; return s;
 }
 function open3d(d) {
   if (d.ma.startsWith('HH4')) { const f = +d.ma.slice(6, 8), ax = d.ma.slice(9), e = Q.can[d.ma], a = Q.available[d.ma] || {};
     showCard(d.ma, '', { tag: e ? TT[e.st] : TT.na, cls: e ? e.st : 'na', img: d.img, rows: [['Tòa', 'Sky Tower B'], ['Tầng', String(f)], ['Trục căn', ax], ['Loại', (e && e.lp) || d.l], ['DT thông thủy', m2((e && e.dt) || d.net)], ['Hướng', e && e.huong], ['Giá gồm VAT + KPBT', a.gia_la_vay ? '' : ty(a.gia)], ['Giá TTS tạm tính', ty(a.tts)], ['Giá vay tạm tính', ty(a.vay)]] }) }
   else showCard(d.ma, d.k);
 }
-function boxM(THREE, w, h, dd, col) {
-  const g = new THREE.BoxGeometry(w, h, dd), m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: col, transparent: true }));
-  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), T3.lineMat)); return m;
-}
 async function build3d() {
-  const t = await init3d(); if (t.built) { loc3d(); return } t.built = true;
-  const { THREE, scene, units } = t, FH = 3.3, st = ma => (Q.can[ma] || { st: 'na' }).st;
-  // --- Sky Tower B: dựng từng tầng theo mặt bằng ---
-  const P = Q.towerB.plans, ref = P['msq-t10'];
-  const px = (pl, x, y) => [x / 100 * pl.w, y / 100 * pl.h];
-  let bb = [1e9, -1e9, 1e9, -1e9]; ref.units.forEach(u => poly(u.s).forEach(([x, y]) => { const [a, b] = px(ref, x, y); bb = [Math.min(bb[0], a), Math.max(bb[1], a), Math.min(bb[2], b), Math.max(bb[3], b)] }));
-  const SC = 62 / (bb[1] - bb[0]), CX = (bb[0] + bb[1]) / 2, CZ = (bb[2] + bb[3]) / 2;
-  const ssmBB = [122, 887, 108, 428];   // khung toà nhà trên ảnh mặt bằng SM Group 971×483
-  const toW = (pl, x, y) => { let [a, b] = px(pl, x, y); if (pl.w < 1200) { a = bb[0] + (a - ssmBB[0]) / (ssmBB[1] - ssmBB[0]) * (bb[1] - bb[0]); b = bb[2] + (b - ssmBB[2]) / (ssmBB[3] - ssmBB[2]) * (bb[3] - bb[2]) } return [(a - CX) * SC, (b - CZ) * SC] };
-  const TB = new THREE.Group(); TB.position.set(0, 0, 0); scene.add(TB);
-  const de = boxM(THREE, 66, FH * 2, (bb[3] - bb[2]) * SC + 4, C3.khoi); de.position.y = FH; TB.add(de);
-  for (let f = 3; f <= 21; f++) {
-    const g = groupOf(f); if (!g) continue; const pl = P[g.plan]; if (!pl) continue;
-    const pad = String(f).padStart(2, '0');
-    pl.units.forEach(u => {
-      const ma = u.ma || `HH4-3-${pad}-${u.c.replace('D', '')}`;
-      if (u.ma && f === 21) return;   // tầng trên của duplex 20–21 đã dựng cao 2 tầng ở tầng 20
-      const pts = poly(u.s).map(([x, y]) => toW(pl, x, y)); if (pts.length < 3) return;
-      const dup = /Duplex/.test(u.t) && (f === 18 || f === 20);
-      const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)));
-      const gg = new THREE.ExtrudeGeometry(sh, { depth: FH * (dup ? 2 : 1) - .35, bevelEnabled: false }); gg.rotateX(-Math.PI / 2);
-      const s0 = st(ma), m = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ color: C3[s0], transparent: true }));
-      m.position.y = (f - 1) * FH; m.userData = { ma, st: s0, l: u.t, net: u.net, img: u.img, B: 1 };
-      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(gg, 30), t.lineMat)); TB.add(m); units.push(m);
-    });
-  }
-  const mai = boxM(THREE, 64, 1.2, (bb[3] - bb[2]) * SC + 2, C3.khoi); mai.position.y = 21 * FH + .6; TB.add(mai);
-  const lbB = nhan(THREE, 'Sky Tower B'); lbB.position.set(0, 22 * FH + 9, 0); TB.add(lbB);
-  // --- Sky Tower A: đã bán hết ---
-  const TA = boxM(THREE, 58, 16 * FH, 24, C3.khoi); TA.position.set(-120, 8 * FH, 10); TA.userData.A = 1; scene.add(TA); T3.TA = [TA];
-  const lbA = nhan(THREE, 'Sky Tower A · đã bán', 210); lbA.position.set(-120, 16 * FH + 9, 10); scene.add(lbA); T3.TA.push(lbA);
-  // --- Thấp tầng: mỗi dãy một hàng lô ---
-  const LW = 6.4, DEP = 14, HT = 3.6; T3.lbTh = [];
-  const day = (k, z, quay, x0) => {
-    const los = Q.khoi[k], G = new THREE.Group(); G.position.set(x0, 0, z); scene.add(G);
-    los.forEach((u, i) => {
-      const x = (i - (los.length - 1) / 2) * LW;
-      const add = (ma, y0, h, l, kk) => { const s0 = st(ma), m = boxM(THREE, LW - .5, h - .3, DEP, C3[s0]); m.position.set(x, y0 + h / 2, 0); m.userData = { ma, st: s0, l, k: kk, th: 1 }; G.add(m); units.push(m) };
-      add(u.tm, 0, 2 * HT, 'Shop TMDV', u.k);
-      if (u.k === 'sd') { add(u.c3, 2 * HT, FH, 'Simplex', 'sd'); add(u.c4, 2 * HT + FH, 2 * FH, 'Duplex', 'sd') }
-      else add(u.c3, 2 * HT, 3 * FH, 'Triplex', 't');
-    });
-    const lb = nhan(THREE, 'Dãy ' + k, 90); lb.position.set(x0 + (quay ? 1 : -1) * ((los.length / 2) * LW + 14), 12, z); scene.add(lb); T3.lbTh.push(lb);
-  };
-  day('HH5-2', 95, 0, 0); day('HH5-3', 125, 0, 0); day('HH6-2', -95, 1, 0); day('HH6-3', -125, 1, 0);
-  const lR = nhan(THREE, 'River Quarter', 130); lR.position.set(0, 26, 110); scene.add(lR);
-  const lP = nhan(THREE, 'Park Quarter', 130); lP.position.set(0, 26, -110); scene.add(lP); T3.lbTh.push(lR, lP);
-  loc3d();
+  const t = await init3d(); if (!t.built) { t.built = true; CANH.dungCanh(t, Q, { poly, groupOf, nhan }) } loc3d();
 }
-function loc3d() {
-  if (!T3) return;
-  T3.units.forEach(m => { const d = m.userData, okK = f3 !== 'B' || d.B, okT = f3 !== 'th' || d.th, okC = f3 !== 'con' || d.st === 'con' || d.st === 'check';
-    m.visible = !!(okK && okT); m.material.opacity = okC ? 1 : .12; m.children.forEach(c => c.visible = okC) });
-  (T3.TA || []).forEach(o => o.visible = f3 === 'all'); (T3.lbTh || []).forEach(o => o.visible = f3 !== 'B');
+function loc3d() { if (T3 && T3.built) { CANH.locCanh(T3, f3); T3.ve = true } }
+// góc nhìn giống phối cảnh chủ đầu tư; màn dọc (điện thoại) lùi ra cho vừa toà
+const GOC = { all: [[4, 42, 0], [-128, 2, 158]], pc: [[4, 42, 0], [-128, 2, 158]], con: [[4, 42, 0], [-128, 2, 158]], B: [[0, 46, 0], [-104, 12, 132]], th: [[110, 5, 0], [-110, 150, 250]] };
+function gocNhin() {
+  const [g, v] = GOC[f3], k = Math.min(1.9, Math.max(1, (f3 === 'th' ? 1.5 : .78) / T3.cam.aspect));
+  T3.ctl.target.set(...g); T3.cam.position.set(g[0] + v[0] * k, g[1] + v[1] * k, g[2] + v[2] * k); T3.ctl.update(); T3.ve = true;
 }
 document.querySelector('.g3bar').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; f3 = b.dataset.f;
   document.querySelectorAll('.g3bar button').forEach(x => x.setAttribute('aria-pressed', x === b)); loc3d();
-  if (T3) { const c = T3.cam, tg = T3.ctl.target; if (f3 === 'B') { tg.set(0, 35, 0); c.position.set(110, 90, 140) } else if (f3 === 'th') { tg.set(0, 5, 0); c.position.set(150, 260, 260) } else { tg.set(0, 20, 0); c.position.set(260, 230, 330) } } });
+  if (T3) gocNhin() });
 
 fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()).then(q => {
   Q = q; window.SB_Q = q;
