@@ -79,7 +79,7 @@ function toi(x, z, r, nhanh) { const a = Math.min(1, cam.aspect), d = Math.min(5
   bay = { t0: ctl.target.clone(), p0: cam.position.clone(), t1, p1, s: performance.now() } }
 const toanCanh = n => toi(150, 10, cam.aspect < 1 ? 1080 : 830, n);
 ctl.addEventListener('change', ve); ctl.addEventListener('start', () => bay = null);
-(function lap(t) { requestAnimationFrame(lap); if (document.hidden) return; if (bay) { const k = Math.min(1, (performance.now() - bay.s) / 700), e = 1 - (1 - k) ** 3; ctl.target.lerpVectors(bay.t0, bay.t1, e); cam.position.lerpVectors(bay.p0, bay.p1, e); if (k === 1) bay = null; can = true } ctl.update(); if (can) { can = false; ren.render(sc, cam); datNhan() } })();
+function lap() { requestAnimationFrame(lap); if (document.hidden) return; if (bay) { const k = Math.min(1, (performance.now() - bay.s) / 700), e = 1 - (1 - k) ** 3; ctl.target.lerpVectors(bay.t0, bay.t1, e); cam.position.lerpVectors(bay.p0, bay.p1, e); if (k === 1) bay = null; can = true } ctl.update(); if (can) { can = false; ren.render(sc, cam); datNhan() } }
 
 /* ---------- chọn ---------- */
 const card = $('#card'), dong = () => { card.style.display = 'none'; if (S.toa) { S.toa.mT.color.copy(S.toa.c1); S.toa.mB.color.copy(S.toa.c2); S.toa.n.b.classList.remove('on') } S.toa = null; veToa(); ve() };
@@ -115,5 +115,5 @@ $('#q').addEventListener('input', e => { const s = e.target.value.toUpperCase().
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const s = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), k = [...D.khu, ...D.thap].find(k => k.ten.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(s)); if (s.length > 2 && k) chonKhu(k.id); e.target.blur() } });
 addEventListener('keydown', e => { if (e.key === 'Escape') { $('#phong').hidden = true; dong() } });
 const ph = $('#phong'); $('#tmb').onclick = () => { ph.querySelector('.hinh').innerHTML = '<img src="nen-tmb.webp?v=1" alt="Tổng mặt bằng Vinhomes Grand Park">'; ph.hidden = false }; ph.querySelector('button').onclick = () => ph.hidden = true;
-ren.shadowMap.needsUpdate = true; toanCanh('dau'); $('#tai').remove();
+ren.shadowMap.needsUpdate = true; toanCanh('dau'); lap(); $('#tai').remove();
 document.fonts?.ready.then(() => { NH.forEach(n => n.w = 0); ve() });
