@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:55 16/12/2026",
+"updated": "11:01 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1069,10 +1069,10 @@
 "Newstarland",
 "Đất Việt"
 ],
-"loai": "Thô",
-"dt": "Biệt thự song lập - Shop",
-"dtxd": "153.0",
-"tcbg": "351.1",
+"loai": "Biệt thự song lập - Shop",
+"dt": "153.0",
+"dtxd": "351.1",
+"tcbg": "Thô",
 "gia": 30146834889,
 "quy": "Độc quyền Newstarland",
 "offers": [
@@ -1084,7 +1084,7 @@
 {
 "src": "Newstarland",
 "gia": 30146834889,
-"tcbg": "351.1"
+"tcbg": "Thô"
 }
 ]
 },
@@ -11095,6 +11095,7 @@
 "5S",
 "Bighomes",
 "MD Land",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -11115,7 +11116,7 @@
 "tts": 13279576740,
 "vay": 14851464830
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "MD Land",
@@ -11150,6 +11151,11 @@
 "src": "5S",
 "gia": 15930708915,
 "tcbg": "Shophouse"
+},
+{
+"src": "Newstarland",
+"gia": 15930708915,
+"tcbg": "Thô có thang"
 },
 {
 "src": "VHS",
@@ -13236,6 +13242,7 @@
 "5S",
 "Bighomes",
 "Home Plus",
+"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13257,7 +13264,7 @@
 "tts": 14203745600,
 "vay": 15901392760
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Đất Việt",
@@ -13302,6 +13309,11 @@
 "src": "5S",
 "gia": 17075594386,
 "tcbg": "Liền kề"
+},
+{
+"src": "Newstarland",
+"gia": 17075594386,
+"tcbg": "Thô"
 },
 {
 "src": "Home Plus",
