@@ -854,6 +854,46 @@ dict(
       ('Imperia Sky Park có mấy tòa?','Dự án có 6 tòa căn hộ: Sky 1, Sky 2, Sky 3, Sky 5, Sky Elite 1 và Sky Elite 2. Hiện có hàng ở Sky 1, Sky 2, Sky 3 và Sky Elite 1.'),
       ('Khi nào Imperia Sky Park bàn giao?','Theo chính sách bán hàng, dự kiến bàn giao căn hộ vào tháng 9/2028.')]),
 dict(
+ dir='The-Senique', name='The Senique Hanoi', short='The Senique Hanoi',
+ title='The Senique Hanoi: vị trí, mặt bằng, diện tích, tiện ích',
+ desc='Tổng quan The Senique Hanoi của CapitaLand tại Vinhomes Ocean Park 1, Gia Lâm: 3 tòa 37 tầng, 2.152 căn hộ, 24 shophouse, diện tích, tiện ích.',
+ img='/du-an/The-Senique/anh-the-senique.jpg', area='Vinhomes Ocean Park 1, Gia Lâm, Hà Nội',
+ kv=[('Tên thương mại','The Senique Hanoi'),('Chủ đầu tư','Công ty CP Đầu tư Phát triển Kinh doanh Bình Minh, thuộc Tập đoàn CapitaLand'),('Đối tác góp vốn','Mitsubishi Estate và Nomura Real Estate Development'),('Vị trí','Ô B6-CT02, khu đô thị Vinhomes Ocean Park, Gia Lâm, Hà Nội'),('Quy mô','Khoảng 2,1 ha, 3 tòa 37 tầng, 2.152 căn hộ và 24 shophouse'),('Ba tòa','Senique I: 726 căn; Senique II: 726 căn; Senique Premier: 700 căn'),
+     ('Loại căn','1PN, 2PN, 3PN, 4PN, Duplex, Penthouse'),('Khởi công','Tháng 10/2024'),('Bàn giao dự kiến','Năm 2027')],
+ body='''
+<h2>The Senique Hanoi ở đâu?</h2>
+<p>Dự án nằm ở ô B6-CT02 trong khu đô thị Vinhomes Ocean Park, Gia Lâm, Hà Nội, sát đường Đại Tây Dương. Theo CapitaLand, từ dự án vào trung tâm khoảng 30 phút, ra sân bay Nội Bài khoảng 40 phút và nối thuận tiện với cao tốc Hà Nội – Hải Phòng.</p>
+<p>Cư dân ở gần Vincom Mega Mall, biển hồ nước mặn, trường liên cấp Vinschool, đại học VinUni và bệnh viện Vinmec trong khu đô thị.</p>
+<h2>Ba tòa căn hộ</h2>
+<ul>
+<li><b>Senique I và Senique II</b>: mỗi tòa 726 căn, căn hộ từ tầng 2 đến tầng 37, mỗi tầng 8 đến 24 căn. Giữa hai tòa là sân vườn và hồ bơi 50 m.</li>
+<li><b>Senique Premier</b>: 700 căn từ tầng 2 đến tầng 37, có 4 căn penthouse. Tầng 20 là tầng tiện ích.</li>
+</ul>
+<p>Số căn mỗi tòa đếm theo bản vẽ mặt bằng tầng của chủ đầu tư. Xem vị trí từng căn trên <a href="/du-an/The-Senique/">sa bàn 3D The Senique Hanoi</a>.</p>
+<h2>Diện tích căn hộ The Senique</h2>
+<p>Diện tích thông thủy theo bản vẽ của chủ đầu tư:</p>
+<ul>
+<li><b>1PN</b>: 42 m², 224 căn.</li>
+<li><b>2PN</b>: 53,5 – 81,3 m², 942 căn.</li>
+<li><b>3PN</b>: 83,2 – 107,5 m², 722 căn.</li>
+<li><b>4PN</b>: 153,6 – 187,4 m², 12 căn.</li>
+<li><b>Duplex</b>: 117,5 – 189,6 m² tính cả hai tầng, 248 căn.</li>
+<li><b>Penthouse</b>: 351,7 – 431,5 m², 4 căn ở Senique Premier.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Ngoài trời tầng 1</b>: hồ bơi 50 m, bể sục Jacuzzi, bể bơi trẻ em có cầu trượt nước, vườn BBQ, sân chơi trẻ em, sân tập gym ngoài trời, công viên thú cưng, trạm sạc xe điện.</li>
+<li><b>Trong nhà Senique I</b>: phòng gym, phòng yoga, phòng xông hơi, trạm đọc, góc làm việc SkyLab, vườn thiền trên cao.</li>
+<li><b>Trong nhà Senique II</b>: phòng tiệc, phòng livestream, golf 3D, phòng chiếu phim, thư viện, không gian làm việc chung.</li>
+<li><b>Tầng 20 Senique Premier</b>: bể bơi trong nhà, phòng gym trên cao và vườn BBQ.</li>
+</ul>
+<h2>Shophouse khối đế</h2>
+<p>Dự án có 24 căn thương mại dịch vụ ở tầng 1, diện tích sử dụng 65,9 – 201 m², trần cao 5,5 m, bàn giao thô. Loại hình này ký hợp đồng mua bán và không bán cho cá nhân người nước ngoài.</p>''',
+ faq=[('The Senique Hanoi ở đâu?','Ở ô B6-CT02, khu đô thị Vinhomes Ocean Park, Gia Lâm, Hà Nội, sát đường Đại Tây Dương.'),
+      ('The Senique Hanoi có bao nhiêu căn hộ?','Dự án có 2.152 căn hộ trong ba tòa 37 tầng và 24 căn shophouse khối đế.'),
+      ('Khi nào The Senique Hanoi bàn giao?','CapitaLand công bố bàn giao năm 2027. Tài liệu bán shophouse ghi dự kiến tháng 6/2027.'),
+      ('Chủ đầu tư The Senique Hanoi là ai?','Công ty CP Đầu tư Phát triển Kinh doanh Bình Minh thuộc Tập đoàn CapitaLand, có Mitsubishi Estate và Nomura Real Estate Development góp vốn.')]),
+dict(
  dir='The-Magnolia', name='The Magnolia', short='The Magnolia',
  title='The Magnolia Long Biên: vị trí, mặt bằng, giá, pháp lý',
  desc='Tổng quan The Magnolia tại lô HH1 Khai Sơn City, phường Bồ Đề, Long Biên của MIK Group: 2 tòa 33 tầng, 645 căn, diện tích, tiện ích, pháp lý.',

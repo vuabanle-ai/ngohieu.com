@@ -14,11 +14,12 @@
     'vinhomes-marina': 'vinhomes-marina',
     'vinhomes-dragon-bay': 'vinhomes-dragon-bay',
     'vinhomes-thang-long': 'vinhomes-thang-long',
+    'the-senique': 'vinhomes-ocean-park-1', // nằm trong khu đô thị Ocean Park 1
     'vinhomes-green-villas': 'vinhomes-smart-city' // sát Smart City, trong khu chỉ có biệt thự
   };
   var duAn = (location.pathname.split('/')[2] || '').toLowerCase(), khu = KHU[duAn];
   if (!khu) return;
-  var o = duAn === 'vinhomes-green-villas' || duAn === 'vinhomes-thang-long' ? 'cạnh dự án' : 'tại dự án';
+  var o = duAn === 'vinhomes-green-villas' || duAn === 'vinhomes-thang-long' || duAn === 'the-senique' ? 'cạnh dự án' : 'tại dự án';
   function them() {
     var hd = document.querySelector('header.top, header#top');
     if (!hd || document.getElementById('nutKhu')) return;

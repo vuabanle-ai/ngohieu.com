@@ -1,0 +1,36 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh Senique I và Senique II",
+   "anh": "pc/toan-canh-nho.webp",
+   "tai": "pc/toan-canh.jpg"
+  },
+  {
+   "ten": "Mặt đứng và tầng mái",
+   "anh": "pc/premier-nho.webp",
+   "tai": "pc/premier.jpg"
+  },
+  {
+   "ten": "Hồ bơi Fjord 50 m nhìn từ trên cao",
+   "anh": "pc/ho-boi-nho.webp",
+   "tai": "pc/ho-boi.jpg"
+  },
+  {
+   "ten": "Sân vườn giữa hai tòa",
+   "anh": "pc/canh-quan-nho.webp",
+   "tai": "pc/canh-quan.jpg"
+  },
+  {
+   "ten": "Cổng chào Senique I và II",
+   "anh": "pc/cong-chao-nho.webp",
+   "tai": "pc/cong-chao.jpg"
+  },
+  {
+   "ten": "Sảnh đón Senique I",
+   "anh": "pc/sanh-nho.webp",
+   "tai": "pc/sanh.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": ""
+}
