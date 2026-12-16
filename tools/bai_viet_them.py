@@ -5,6 +5,52 @@ CHUYEN_NHUONG = '<p>Chủ đầu tư đã bán hết, các căn đang giao dịc
 
 BAI_THEM = [
 dict(
+ dir='Lumiere-Hanoi-Seasons-Garden', name='Lumière Hanoi Seasons Garden', short='Lumière Hanoi Seasons Garden',
+ title='Lumière Hanoi Seasons Garden Nguyễn Trãi: vị trí, giá, pháp lý',
+ desc='Tổng quan Lumière Hanoi Seasons Garden 233 Nguyễn Trãi (khu Cao Xà Lá cũ): phân khu The Bloom tòa L1, L2, diện tích, giá, chính sách, pháp lý.',
+ img='/du-an/Lumiere-Hanoi-Seasons-Garden/anh-hsg.jpg', area='233 – 235 Nguyễn Trãi, Khương Đình, Hà Nội',
+ kv=[('Tên thương mại','Hanoi Seasons Garden; dòng căn hộ Lumière'),('Phát triển dự án','Masterise Homes'),('Vị trí','Số 233, 233B và 235 đường Nguyễn Trãi, phường Khương Đình, Hà Nội'),('Quy mô','82.820 m², 10 tòa cao 35 – 46 tầng, mật độ xây dựng 28,8%'),('Hầm để xe','3 tầng, 227.539 m²'),('Đang mở bán','Phân khu The Bloom: tòa L1 (HH-A) và L2 (HH-B)'),
+     ('Loại căn trên bảng hàng','Studio, 1BR, 1BR+1MR, 2BR, 2BR+1MR, 3BR+1MR'),('Bàn giao dự kiến','Quý 2/2029'),('Sở hữu','Người mua nhà sử dụng đất lâu dài'),('Pháp lý','QĐ 3638/QĐ-UBND ngày 30/07/2015 (quy hoạch 1/500); QĐ 4259/QĐ-UBND ngày 15/08/2025 (điều chỉnh chủ trương đầu tư); QĐ 4998/QĐ-UBND ngày 06/10/2025 (giao đất)')],
+ body='''
+<h2>Lumière Hanoi Seasons Garden ở đâu?</h2>
+<p>Dự án nằm ở số 233, 233B và 235 đường Nguyễn Trãi, phường Khương Đình, Hà Nội, trước đây là phường Thượng Đình, quận Thanh Xuân. Khu đất trước là nhà máy thuốc lá Thăng Long và các nhà máy xà phòng, bột giặt, thuộc khu người Hà Nội quen gọi là Cao Xà Lá. Mặt trước hướng ra đường Nguyễn Trãi và tuyến metro Cát Linh – Hà Đông.</p>
+<p>Theo tài liệu của chủ đầu tư, từ dự án đi ga metro Thượng Đình khoảng 1 phút, Vành đai 2 và Vành đai 3 khoảng 3 phút, hồ Hoàn Kiếm khoảng 10 phút, sân bay Nội Bài khoảng 30 phút.</p>
+<h2>Phân khu The Bloom</h2>
+<ul>
+<li><b>Tòa L1 (mã căn HH-A)</b>: 956 căn từ tầng 5 đến tầng 46, mỗi tầng 20 đến 23 căn. Tòa hình chữ L, một cánh song song đường Nguyễn Trãi.</li>
+<li><b>Tòa L2 (mã căn HH-B)</b>: 1.028 căn từ tầng 4 đến tầng 43, mỗi tầng 18 đến 26 căn, có mặt nhìn về công viên nội khu, trường học và khu dân cư.</li>
+</ul>
+<p>Số căn mỗi tòa đếm theo bảng hàng. Xem vị trí từng căn trên <a href="/du-an/Lumiere-Hanoi-Seasons-Garden/">sa bàn 3D Lumière Hanoi Seasons Garden</a>.</p>
+<h2>Diện tích căn hộ</h2>
+<ul>
+<li><b>Studio</b>: 27,2 – 27,9 m².</li>
+<li><b>1BR</b>: 46 – 59,2 m².</li>
+<li><b>1BR+1MR</b>: 66,8 – 85,5 m².</li>
+<li><b>2BR</b>: 74,4 – 87,9 m².</li>
+<li><b>2BR+1MR</b>: 96,5 – 120,5 m².</li>
+<li><b>3BR+1MR</b>: 125,9 – 142,4 m².</li>
+</ul>
+<p>Đây là diện tích thông thủy. BR là phòng ngủ, MR là phòng đa năng.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Clubhouse</b>: tầng 1 có bể bơi bốn mùa 628 m²; tầng 2 là gym, yoga, kids club; tầng 3 là business lounge và golf 3D; trên mái là rooftop bar.</li>
+<li><b>Cảnh quan The Bloom</b>: Family Pavilion, Vườn phiêu lưu, Vườn diệu kỳ, khu skating, tiểu cảnh thác nước.</li>
+<li><b>Trường học</b>: quy hoạch có một nhà trẻ 7.880 m² và một trường tiểu học 9.470 m² trong khu đất.</li>
+</ul>
+<h2>Chính sách bán hàng</h2>
+<p>Chính sách cho tòa L1, L2 áp dụng từ 01/12/2026 đến 31/03/2027, hoặc đến khi có chính sách mới. Khách chọn một trong ba phương án:</p>
+<ul>
+<li><b>Thanh toán chuẩn</b>: giá gốc, trả theo tiến độ, 50% khi nhận bàn giao.</li>
+<li><b>Thanh toán sớm</b>: chiết khấu 13% trên giá gốc.</li>
+<li><b>Vay 70%</b>: cộng 8,8% trên giá gốc, lãi suất 0% đến khi đủ điều kiện bàn giao hoặc 30/04/2029, tùy mốc nào đến trước.</li>
+</ul>
+<h2>Pháp lý</h2>
+<p>Khu đất được duyệt quy hoạch chi tiết 1/500 theo Quyết định 3638/QĐ-UBND ngày 30/07/2015. UBND TP. Hà Nội giao đất theo Quyết định 4998/QĐ-UBND ngày 06/10/2025, trong đó đất ở được sử dụng lâu dài với người mua nhà. Ngày 31/03/2026, Sở Xây dựng có Quyết định 515/QĐ-SXD cho phép chuyển nhượng toàn bộ dự án cho Công ty CP Đầu tư và Phát triển Bất động sản Minh An.</p>
+<p>Về người nước ngoài, Văn bản 7875/SXD-QLN ngày 14/04/2026 nêu hai ô đất được phép bán là E-HH1 và E-HH2. Khách nước ngoài cần kiểm tra ô đất của căn trước khi đặt cọc.</p>''',
+ faq=[('Lumière Hanoi Seasons Garden có phải khu Cao Xà Lá không?','Dự án nằm trong khu này, trên đất 233, 233B và 235 Nguyễn Trãi, trước là nhà máy thuốc lá Thăng Long và xà phòng Hà Nội.'),
+      ('Phân khu The Bloom có mấy tòa?','Hai tòa: L1 (mã căn HH-A) từ tầng 5 đến 46 và L2 (mã căn HH-B) từ tầng 4 đến 43.'),
+      ('Khi nào Lumière Hanoi Seasons Garden bàn giao?','Chủ đầu tư dự kiến bàn giao Quý 2/2029.')]),
+dict(
  dir='Vinhomes-Green-City-Hau-Nghia', name='Vinhomes Green City Hậu Nghĩa', short='Vinhomes Green City',
  title='Vinhomes Green City Hậu Nghĩa: vị trí, 5 phân khu, pháp lý',
  desc='Tổng quan Vinhomes Green City Hậu Nghĩa, Tây Ninh (Long An cũ): 197,22ha, 4.572 căn thấp tầng, 5 phân khu, tiện ích, pháp lý, tiến độ bàn giao.',
