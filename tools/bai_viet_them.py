@@ -856,10 +856,10 @@ dict(
 dict(
  dir='The-Senique', name='The Senique Hanoi', short='The Senique Hanoi',
  title='The Senique Hanoi: vị trí, mặt bằng, diện tích, tiện ích',
- desc='Tổng quan The Senique Hanoi của CapitaLand tại Vinhomes Ocean Park 1, Gia Lâm: 3 tòa 37 tầng, 2.152 căn hộ, 24 shophouse, diện tích, tiện ích.',
+ desc='Tổng quan The Senique Hanoi của CapitaLand tại Vinhomes Ocean Park 1, Gia Lâm: 3 tòa 37 tầng, 2.152 căn hộ, diện tích, tiện ích, mua căn chuyển nhượng.',
  img='/du-an/The-Senique/anh-the-senique.jpg', area='Vinhomes Ocean Park 1, Gia Lâm, Hà Nội',
  kv=[('Tên thương mại','The Senique Hanoi'),('Chủ đầu tư','Công ty CP Đầu tư Phát triển Kinh doanh Bình Minh, thuộc Tập đoàn CapitaLand'),('Đối tác góp vốn','Mitsubishi Estate và Nomura Real Estate Development'),('Vị trí','Ô B6-CT02, khu đô thị Vinhomes Ocean Park, Gia Lâm, Hà Nội'),('Quy mô','Khoảng 2,1 ha, 3 tòa 37 tầng, 2.152 căn hộ và 24 shophouse'),('Ba tòa','Senique I: 726 căn; Senique II: 726 căn; Senique Premier: 700 căn'),
-     ('Loại căn','1PN, 2PN, 3PN, 4PN, Duplex, Penthouse'),('Khởi công','Tháng 10/2024'),('Bàn giao dự kiến','Năm 2027')],
+     ('Loại căn','1PN, 2PN, 3PN, 4PN, Duplex, Penthouse'),('Khởi công','Tháng 10/2024'),('Bàn giao dự kiến','Năm 2027'),('Tình trạng','Chủ đầu tư đã bán hết, giao dịch là hàng chuyển nhượng')],
  body='''
 <h2>The Senique Hanoi ở đâu?</h2>
 <p>Dự án nằm ở ô B6-CT02 trong khu đô thị Vinhomes Ocean Park, Gia Lâm, Hà Nội, sát đường Đại Tây Dương. Theo CapitaLand, từ dự án vào trung tâm khoảng 30 phút, ra sân bay Nội Bài khoảng 40 phút và nối thuận tiện với cao tốc Hà Nội – Hải Phòng.</p>
@@ -888,10 +888,15 @@ dict(
 <li><b>Tầng 20 Senique Premier</b>: bể bơi trong nhà, phòng gym trên cao và vườn BBQ.</li>
 </ul>
 <h2>Shophouse khối đế</h2>
-<p>Dự án có 24 căn thương mại dịch vụ ở tầng 1, diện tích sử dụng 65,9 – 201 m², trần cao 5,5 m, bàn giao thô. Loại hình này ký hợp đồng mua bán và không bán cho cá nhân người nước ngoài.</p>''',
+<p>Dự án có 24 căn thương mại dịch vụ ở tầng 1, diện tích sử dụng 65,9 – 201 m², trần cao 5,5 m, bàn giao thô, ký hợp đồng mua bán.</p>
+<h2>Mua căn hộ The Senique chuyển nhượng</h2>
+'''+CHUYEN_NHUONG.replace('nội thất','tiến độ đã đóng')+'''
+<p>Dự án chưa bàn giao, nên khi mua lại anh chị cần xem hợp đồng mua bán, số tiền đã đóng, các đợt còn lại và tình trạng thế chấp ngân hàng của căn trước khi đặt cọc.</p>
+<p>Cùng chủ đầu tư có <a href="/du-an/Maison-Privee/">Maison Privée Tây Hồ Tây</a> và <a href="/du-an/The-Fullton-Regal/">The Fullton Regal Ocean Park 3</a>.</p>''',
  faq=[('The Senique Hanoi ở đâu?','Ở ô B6-CT02, khu đô thị Vinhomes Ocean Park, Gia Lâm, Hà Nội, sát đường Đại Tây Dương.'),
       ('The Senique Hanoi có bao nhiêu căn hộ?','Dự án có 2.152 căn hộ trong ba tòa 37 tầng và 24 căn shophouse khối đế.'),
       ('Khi nào The Senique Hanoi bàn giao?','CapitaLand công bố bàn giao năm 2027. Tài liệu bán shophouse ghi dự kiến tháng 6/2027.'),
+      ('The Senique Hanoi còn căn từ chủ đầu tư không?','Không. Chủ đầu tư đã bán hết, các căn đang giao dịch là hàng chuyển nhượng.'),
       ('Chủ đầu tư The Senique Hanoi là ai?','Công ty CP Đầu tư Phát triển Kinh doanh Bình Minh thuộc Tập đoàn CapitaLand, có Mitsubishi Estate và Nomura Real Estate Development góp vốn.')]),
 dict(
  dir='The-Magnolia', name='The Magnolia', short='The Magnolia',
