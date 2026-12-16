@@ -1,28 +1,30 @@
 import { lopVeTinh } from '/assets/mat-nuoc.js?v=8';
 // Sa bàn Ecopark Hưng Yên trên ảnh vệ tinh (Leaflet + Esri World Imagery)
-// du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
+// du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=1').then(r => r.json());
+const D = await fetch('du-lieu.json?v=2').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map); map.attributionControl.setPrefix(false);
 lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('qh').style.zIndex = 340; map.createPane('mb').style.zIndex = 350;
 
-let dam = .9, nen = 'sb', chon = null;
+let dam = .9, nen = 'sb', chon = null, toa = null, dau = 0;
 for (const k of KHU) {
-  k.o = L.imageOverlay(k.lop + '?v=1', k.khung, { pane: 'mb', opacity: dam, alt: 'Mặt bằng phân lô ' + k.t });
+  k.o = L.imageOverlay(k.lop + '?v=2', k.khung, { pane: 'mb', opacity: dam, alt: 'Mặt bằng phân lô ' + k.t });
   k.p = L.polygon(k.vien.map(v => [v]), { color: '#ffd34d', weight: 1.6, opacity: .9, fillColor: '#fff', fillOpacity: .01 }).on('click', () => mo(k.id));
   k.n = L.tooltip({ permanent: true, direction: 'center', className: 'ku', interactive: true }).setLatLng(k.c).setContent(esc(k.t.replace(/^(Biệt thự|Nhà phố) (?!Đảo)/, ''))).on('click', () => mo(k.id, 1));
 }
-const QH = L.imageOverlay(D.qh.lop + '?v=1', D.qh.khung, { pane: 'qh', opacity: .85, alt: 'Bản vẽ quy hoạch của chủ đầu tư' });
-const nhan = (ds, cls, o = {}) => L.layerGroup(ds.map(t => { const x = L.tooltip({ permanent: true, direction: 'center', className: cls, interactive: !!o.bam }).setLatLng(t.c).setContent(esc(t.t)); if (o.bam) x.on('click', () => bay(t)); return x }));
-const bay = t => map.setView(t.c, Math.max(map.getZoom(), 18));
-const TOA = nhan(D.toa, 'to', { bam: 1 }), TI = nhan(D.ti, 'ti'), RANH = L.layerGroup(KHU.map(k => k.p)), NH = L.layerGroup(KHU.map(k => k.n));
+const QH = L.imageOverlay(D.qh.lop + '?v=2', D.qh.khung, { pane: 'qh', opacity: .85, alt: 'Bản vẽ quy hoạch của chủ đầu tư' });
+const nhan = (ds, cls, o = {}) => L.layerGroup(ds.map(t => { const x = L.tooltip({ permanent: true, direction: 'center', className: cls, interactive: !!o.bam }).setLatLng(t.c).setContent(esc(t.t)); if (o.bam) x.on('click', () => moT(t)); return x }));
+const bay = t => map.setView(t.c, t.mb ? (innerWidth < 600 ? 17.25 : 17.75) : Math.max(map.getZoom(), 18));
+const TOA = L.layerGroup(D.toa.flatMap(t => {
+  t.n = L.tooltip({ permanent: true, direction: 'center', className: 'to' + (t.x && !/Thủy Tiên/.test(t.t) ? '' : ' tg') + (t.vt.length ? ' co' : ''), interactive: true }).setLatLng(t.x || t.c).setContent(esc(t.t)).on('click', () => moT(t));
+  return [t.n, ...t.vt.map(([n, c]) => L.tooltip({ permanent: true, direction: 'center', className: 'to thap', interactive: true }).setLatLng(c).setContent(`${esc(t.t)}<b>${esc(n)}</b>`).on('click', () => moT(t, n)))] })), TI = nhan(D.ti, 'ti'), RANH = L.layerGroup(KHU.map(k => k.p)), NH = L.layerGroup(KHU.map(k => k.n));
 RANH.addTo(map); NH.addTo(map); TOA.addTo(map); TI.addTo(map);
 const toan = () => map.fitBounds(D.toan, { paddingTopLeft: [6, 10], paddingBottomRight: [6, innerWidth < 600 ? 120 : 76] });
-const muc = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('xa', z < 15.6); e.classList.toggle('gan', z >= 17.75) }; map.on('zoomend', muc); toan(); muc();
+const muc = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('xa', z < 15.6); e.classList.toggle('gan', z >= 17.75); e.classList.toggle('thay', z >= 17.25); D.toa.forEach(t => t.n.setLatLng(z < 15.6 && t.x || t.c)) }; map.on('zoomend', muc); toan(); muc();
 new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
 const kieu = () => KHU.forEach(k => k.p.setStyle(k === chon ? { color: '#e31b23', weight: 3.5 } : { color: '#ffd34d', weight: 1.6 }));
 
@@ -35,33 +37,49 @@ $('#br').onclick = toan; doi('sb');
 
 // ---------- thẻ khu
 const ten = a => ({ 'dao-jade': 'Đảo Jade', 'dao-sapphire': 'Đảo Sapphire', 'dao-topaz': 'Đảo Topaz', 'dao-asteria': 'Đảo Asteria', 'dao-emerald': 'Đảo Emerald', 'dao-starlight': 'Đảo Starlight' }[a]);
-const nutAnh = k => k.anh.map(a => `<button type="button" data-z="goc/${a}.jpg" data-t="Mặt bằng ${esc(ten(a) || k.t)}">Mặt bằng ${esc(ten(a) || 'phân lô')}</button>`).join('');
+const nutAnh = k => k.anh.map(a => `<button type="button" data-z="goc/${a}.jpg?v=2" data-t="Mặt bằng ${esc(ten(a) || k.t)}">Mặt bằng ${esc(ten(a) || 'phân lô')}</button>`).join('');
+const nutMB = (t, n) => t.mb.slice(0, n).map((m, i) => `<button type="button" data-mb="${t.id}" data-i="${i}">${esc(m[1])}</button>`).join('');
 function the() {
   const k = chon;
+  if (toa) { $('#card').innerHTML = `<b class="m">${esc(toa.t)}</b><dl><div><dt>Loại hình</dt><dd>Chung cư</dd></div><div><dt>Mặt bằng</dt><dd>${toa.mb.length} bản vẽ</dd></div><div style="grid-column:1/-1"><dt>Ghi chú</dt><dd>${esc(toa.g)}</dd></div></dl><div class="mbg">${nutMB(toa)}</div><p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi căn hộ ${esc(toa.t)} qua Zalo</a></p>`; return }
   $('#card').innerHTML = !k ? '<h3>Bấm vào một khu trên sa bàn</h3><p class="mut" style="margin:0">Phóng to để đọc mã căn, hướng và diện tích in trên mặt bằng phân lô. Bấm tên khu để xem thông số và mở bản gốc.</p>'
     : `<b class="m">${esc(k.t)}</b><dl><div><dt>Quy mô</dt><dd>${esc(k.so)}</dd></div><div><dt>Sản phẩm</dt><dd>${esc(k.sp)}</dd></div><div><dt>Diện tích đất</dt><dd>${esc(k.dt)}</dd></div><div><dt>Ghi chú</dt><dd>${esc(k.g)}</dd></div></dl><div class="mbg">${nutAnh(k)}</div><p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi căn ${esc(k.t)} qua Zalo</a></p>`;
 }
-function mo(id, bayToi) { chon = THEO.get(id); if (!chon) return; kieu(); the(); chips(); window.__track?.('xem_can'); if (bayToi) { scrollTo({ top: 0, behavior: 'smooth' }); map.fitBounds(chon.khung, { padding: [14, 14], maxZoom: 19 }) } }
+// chọn tòa chung cư: bay tới, hiện thẻ có nút mở mặt bằng tầng
+function moT(t, thap) { dau = Math.max(0, t.mb.findIndex(m => thap && new RegExp('^(Tháp |Tầng điển hình tháp .*)?' + thap + '\\b').test(m[1]))); toa = t; chon = null; kieu(); the(); chips(); luoiT(t); window.__track?.('xem_can'); if (t.c) bay(t) }
+function mo(id, bayToi) { toa = null; chon = THEO.get(id); if (!chon) return; kieu(); the(); chips(); window.__track?.('xem_can'); if (bayToi) { scrollTo({ top: 0, behavior: 'smooth' }); map.fitBounds(chon.khung, { padding: [14, 14], maxZoom: 19 }) } }
 const chips = () => { $('#khu').innerHTML = KHU.map(k => `<button type="button" data-khu="${k.id}" aria-pressed="${k === chon}" class="${k === chon ? 'on' : ''}">${esc(k.t)}</button>`).join('') };
 $('#dsKhu').innerHTML = KHU.map(k => `<article><h3>${esc(k.t)}</h3><p><b>${esc(k.so)}.</b> ${esc(k.sp)}. ${esc(k.dt)}.</p><button type="button" data-khu="${k.id}">Xem trên sa bàn</button></article>`).join('');
-$('#dsMB').innerHTML = KHU.flatMap(k => k.anh.map(a => `<button type="button" class="anh" data-z="goc/${a}.jpg" data-t="Mặt bằng ${esc(ten(a) || k.t)}"><img src="goc/nho/${a}.webp" data-net="goc/${a}.jpg" loading="lazy" alt="Mặt bằng phân lô ${esc(ten(a) || k.t)} Ecopark"><span>${esc(ten(a) || k.t)}</span></button>`)).join('');
-document.addEventListener('click', e => { const b = e.target.closest('[data-khu]'); if (b) mo(b.dataset.khu, 1) });
+const anhMB = (u, w) => `srcset="can-ho/nho/${u}.webp ${Math.min(760, w)}w, can-ho/${u}.webp ${w}w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"`;
+function luoiT(t) {
+  $('#dsToa').innerHTML = D.toa.map(x => `<button type="button" data-toa="${x.id}" aria-pressed="${x === t}" class="${x === t ? 'on' : ''}">${esc(x.t)}</button>`).join('');
+  $('#toaG').textContent = t.g;
+  $('#dsCH').innerHTML = t.mb.map((m, i) => `<button type="button" class="anh" data-mb="${t.id}" data-i="${i}"><img src="can-ho/nho/${m[0]}.webp" ${anhMB(m[0], m[2])} width="${m[2]}" height="${m[3]}" loading="lazy" alt="Mặt bằng căn hộ ${esc(t.t)} Ecopark, ${esc(m[1])}"><span>${esc(m[1])}</span></button>`).join('');
+}
+luoiT(D.toa.find(t => t.id === 'sky-oasis'));
+$('#dsMB').innerHTML = KHU.flatMap(k => k.anh.map(a => `<button type="button" class="anh" data-z="goc/${a}.jpg?v=2" data-t="Mặt bằng ${esc(ten(a) || k.t)}"><img src="goc/nho/${a}.webp?v=2" data-net="goc/${a}.jpg?v=2" loading="lazy" alt="Mặt bằng phân lô ${esc(ten(a) || k.t)} Ecopark"><span>${esc(ten(a) || k.t)}</span></button>`)).join('');
+document.addEventListener('click', e => { const b = e.target.closest('[data-khu]'); if (b) mo(b.dataset.khu, 1); const x = e.target.closest('[data-toa]'); if (x) luoiT(D.toa.find(t => t.id === x.dataset.toa)) });
 
 // ---------- phóng to bản vẽ
 const P = $('#phong'), pi = P.querySelector('img'); let rong = 0, tro = null;
-const moAnh = (u, t, e) => { tro = e; P.querySelector('b').textContent = t; pi.alt = t; pi.onload = () => { const w = P.querySelector('.cu'); rong = Math.min(w.clientWidth, w.clientHeight * pi.naturalWidth / pi.naturalHeight); pi.style.width = rong + 'px' }; pi.removeAttribute('src'); pi.src = u; P.hidden = false; document.body.style.overflow = 'hidden'; P.querySelector('[data-d]').focus() };
+const chonTang = P.querySelector('select');
+const moAnh = (u, t, e, ds) => { tro = e; chonTang.hidden = !ds; P.classList.toggle('tang2', !!ds); P.querySelector('b').textContent = t; pi.alt = t; pi.onload = () => { const w = P.querySelector('.cu'); rong = Math.min(w.clientWidth, w.clientHeight * pi.naturalWidth / pi.naturalHeight); pi.style.width = rong + 'px' }; pi.removeAttribute('src'); pi.src = u; P.hidden = false; document.body.style.overflow = 'hidden'; P.querySelector('[data-d]').focus() };
+const moMB = (id, i, e) => { const t = D.toa.find(x => x.id === id), m = t.mb[i]; chonTang.innerHTML = t.mb.map((x, j) => `<option value="${j}"${j === +i ? ' selected' : ''}>${esc(x[1])}</option>`).join(''); chonTang.dataset.t = id; moAnh(`can-ho/${m[0]}.webp`, t.t, e || tro, t.mb) };
+chonTang.onchange = () => moMB(chonTang.dataset.t, chonTang.value);
 const dong = () => { P.hidden = true; document.body.style.overflow = ''; tro?.focus?.() };
 P.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { rong = Math.max(200, Math.min(6200, rong * b.dataset.k)); pi.style.width = rong + 'px' } else dong() };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !P.hidden) dong() });
-document.addEventListener('click', e => { const z = e.target.closest('[data-z]'); if (z) moAnh(z.dataset.z, z.dataset.t, z) });
+document.addEventListener('click', e => { const z = e.target.closest('[data-z]'); if (z) moAnh(z.dataset.z, z.dataset.t, z); const b = e.target.closest('[data-mb]'); if (b) moMB(b.dataset.mb, b.dataset.i, b) });
+// thẻ tóm tắt nổi trên sa bàn: tòa chung cư thì nút mở thẳng mặt bằng
+document.addEventListener('click', e => { const x = e.target.closest('.bc-tom .x'); if (x && toa) { e.stopPropagation(); e.preventDefault(); const mo2 = () => moMB(toa.id, dau, x); document.fullscreenElement ? document.exitFullscreen().then(mo2, mo2) : mo2() } }, true);
 
 // ---------- tìm khu, tòa, tiện ích
 const DS = [...KHU.map(k => ({ n: k.t, l: 'Khu thấp tầng', k })), ...D.toa.map(t => ({ n: 'Chung cư ' + t.t, l: 'Chung cư', t })), ...D.ti.map(t => ({ n: t.t, l: 'Địa điểm trong khu', t }))];
-const toi = x => { const q = $('#q'); q.value = x.n; q.blur(); if (x.k) mo(x.k.id, 1); else { scrollTo({ top: 0, behavior: 'smooth' }); bay(x.t) } };
+const toi = x => { const q = $('#q'); q.value = x.n; q.blur(); if (x.k) mo(x.k.id, 1); else if (x.t.mb) { scrollTo({ top: 0, behavior: 'smooth' }); moT(x.t) } else { scrollTo({ top: 0, behavior: 'smooth' }); bay(x.t) } };
 const MAY = window.TTM && TTM.tao(DS, x => [[x.n, 10, 1], [x.l, 4], [x.k && x.k.sp, 3]]);
 if (MAY) TTM.goiY($('#q'), { gan: 'Có phải anh/chị tìm:', lay: q => { const r = MAY.tim(q); return { kieu: r.kieu, ds: r.ds.slice(0, 7).map(x => ({ ten: x.n, phu: x.l, x })) } }, chon: o => toi(o.x) });
 $('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), r = MAY && MAY.tim(q.value).ds[0]; if (r) { q.setCustomValidity(''); toi(r) } else { q.setCustomValidity('Chưa thấy khu này. Thử gõ Marina, Mimosa, Vườn Tùng, Sky Oasis.'); q.reportValidity() } };
 $('#q').addEventListener('input', e => e.target.setCustomValidity(''));
 the(); chips();
-new MutationObserver(() => { const x = document.querySelector('.bc-tom .x'); if (x && x.textContent !== 'Xem thông tin khu') x.textContent = 'Xem thông tin khu' }).observe($('#khung'), { childList: true, subtree: true });
-window.__ecopark = { map, mo, doi };
+new MutationObserver(() => { const x = document.querySelector('.bc-tom .x'); const c = toa ? 'Xem mặt bằng căn hộ' : 'Xem thông tin khu'; if (x && x.textContent !== c) x.textContent = c }).observe($('#khung'), { childList: true, subtree: true });
+window.__ecopark = { map, mo, doi, moT, D };
