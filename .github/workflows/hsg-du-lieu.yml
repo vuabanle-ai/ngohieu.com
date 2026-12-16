@@ -11,45 +11,17 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils imagemagick
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - run: |
-          mkdir -p _hsg && cd _hsg
-          S=1J6acx6bWNtfTMP5hKCPrjwySri3-9Wmo8OL5gIztyKg
-          curl -sL "https://docs.google.com/spreadsheets/d/$S/htmlview" -o view.html
-          grep -oE 'name: "[^"]*", pageUrl: "[^"]*"' view.html | sed 's/\\//g' > tabs.txt || true
-          grep -oE 'gid(=|\\x3d|: ")[0-9]+' view.html | grep -oE '[0-9]+$' | sort -u > gids.txt
-          for g in $(cat gids.txt); do curl -sL "https://docs.google.com/spreadsheets/d/$S/htmlview/sheet?headers=false&gid=$g" -o tab-$g.html; done
+          mkdir -p _hsg2 && cd _hsg2
           t(){ curl -sL "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t" -o "$2"; file "$2"; }
-          mkdir -p /tmp/p
-          t 1conHeLIdZ15xiyUimDwL5bet3Ygoob5m /tmp/p/L1.pdf
-          t 1eVZ5tqSPmt3xhDFxOeLe6ou59v6OpHi7 /tmp/p/L2.pdf
-          t 1w2dgy681VGwRdV6e2WFTPVnTPSQs323o /tmp/p/GT.pdf
-          t 1BhelFxaMQtCUEldXrbAlniZLLYHO3e8B /tmp/p/tmb.png
-          t 1mRhOCWmwiq_F8LSHiqUqONo5It27qys0 /tmp/p/quyL2.png
-          for k in L1 L2 GT; do
-            pdfinfo /tmp/p/$k.pdf > $k.info; pdftotext -layout /tmp/p/$k.pdf $k.txt 2>/dev/null; pdftotext -bbox /tmp/p/$k.pdf $k.bbox.html; pdfimages -list /tmp/p/$k.pdf > $k.images
-            pdftoppm -jpeg -jpegopt quality=88 -scale-to 3600 /tmp/p/$k.pdf $k 2>/dev/null || true
-          done
-          pip install -q pillow
-          t 1MjOGwDTLuWnri8QjdhMFztkwAcEIyRMc /tmp/p/tmbgoc.png
-          t 1svgHc5ziM1f3rtOLDqL1GyLylvevH5lS /tmp/p/tmbpk.png
-          mkdir -p anh
-          for x in 18Z_rMB3TyVKWCDPA3oDHF3gkno6fBtaG:facade 15bO7gnZSlTfFhRwKN2VnDSmcQpCAgu7O:tong-the-1 1lkQFjydwJ1cEonQgpuMFvJCMbdB_hM44:tong-the-2 1xZXEA0eNm7bRdxWYCC8zkeMtcihHfPXb:kien-truc 1xHRaNZ6kGP414NVoqSUkYNlEURbcervr:clubhouse 1f6ANZkePh-cKZGvkxv9hBZtwL9pMC-Dz:clubhouse-2 1ecMPJ43wHhhzgby2Rtcm6XEEBlpX1JiY:clubhouse-3 1gltKk-BNSYUuHeY4N40gaHhde1HjG2yA:family-pavilion 1cnz04HgS3vLeSqF71K35T38S-tRvH2XV:sanh-don 1K2AWUhQS19QI5zPmedjB-Fwa9dUG6utn:cong-chinh 1ux7QctSxN67fuKZ3ywQhudX3YykF__10:mai-vom 1WD1UW8lI95bFwAEPkXZjjXdhx0bjD0tk:vuon-dieu-ky 1SYAeY2U00efG-F1J_R2HoMQTCcsf67lM:vuon-phieu-luu 1uFk74hPAT39DRxyGiYrfDrkWE10u-oPl:skating; do t ${x%%:*} /tmp/p/a-${x##*:}.png; done
-          python3 - <<'PY'
-          import glob,os
-          from PIL import Image
-          Image.MAX_IMAGE_PIXELS=None
-          def luu(a,b,w,q):
-              try:
-                  im=Image.open(a); print(a,im.size); im=im.convert('RGB')
-                  if im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
-                  im.save(b,quality=q)
-              except Exception as e: print('LOI',a,e)
-          luu('/tmp/p/tmb.png','tmb.jpg',7000,92); luu('/tmp/p/quyL2.png','quyL2.jpg',4000,88)
-          luu('/tmp/p/tmbgoc.png','tmbgoc.jpg',7000,92); luu('/tmp/p/tmbpk.png','tmbpk.jpg',5000,90)
-          for a in glob.glob('/tmp/p/a-*.png'): luu(a,'anh/'+os.path.basename(a)[2:-4]+'.jpg',2600,88)
-          PY
+          t 1conHeLIdZ15xiyUimDwL5bet3Ygoob5m /tmp/L1.pdf
+          t 1eVZ5tqSPmt3xhDFxOeLe6ou59v6OpHi7 /tmp/L2.pdf
+          pdftoppm -jpeg -jpegopt quality=90 -scale-to 7200 -f 3 -l 11 /tmp/L1.pdf L1 2>/dev/null
+          pdftoppm -jpeg -jpegopt quality=90 -scale-to 7200 -f 3 -l 10 /tmp/L2.pdf L2 2>/dev/null
+          pdftoppm -jpeg -jpegopt quality=90 -scale-to 6000 -f 12 -l 26 /tmp/L1.pdf L1 2>/dev/null
+          pdftoppm -jpeg -jpegopt quality=90 -scale-to 6000 -f 11 -l 21 /tmp/L2.pdf L2 2>/dev/null
           ls -la; du -sh .
       - run: |
           git config user.name "ngohieu-bot"; git config user.email "ngohieu-bot@users.noreply.github.com"
-          git add _hsg && git commit -qm "HSG: dữ liệu nháp" && git push
+          git add _hsg2 && git commit -qm "HSG: bản vẽ nét" && git push
