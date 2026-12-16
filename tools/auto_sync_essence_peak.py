@@ -162,7 +162,7 @@ def main():
     for k in ('available', 'check'):
         for m, v in (cu.get(k) or {}).items():
             if m in can and m not in av and m not in ck: sd[m] = {**can[m], **({'gia': v['gia']} if v.get('gia') else {}), 'since': nay.strftime('%d/%m/%Y')}
-    s = lambda d: dict(sorted(d.items()))
+    s = lambda d: dict(sorted(d.items())); os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({'updated': nay.strftime('%H:%M %d/%m/%Y'), 'tang': tang, 'available': s(av), 'check': s(ck), 'sold': s(sd)}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'{len(can)} căn · {len(av)} còn ({sum("gia" in v for v in av.values())} có giá) · {len(ck)} check · {len(sd)} đã bán · độc quyền {len(dq)}')
 
