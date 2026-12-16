@@ -133,8 +133,10 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 .c3{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
 .c3 button{border:0;border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .c3 button.on{background:var(--gr);color:#fff}
-.c3r{position:absolute;right:8px;bottom:8px;left:8px;display:flex;align-items:center;gap:8px;z-index:2;background:rgba(255,255,255,.92);color:#24262a;border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:700}
-.c3r input{flex:1;accent-color:var(--gr)}
+.c3r{position:absolute;right:8px;top:64px;bottom:12px;width:58px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;background:rgba(255,255,255,.92);color:#24262a;border-radius:14px;padding:8px 4px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.15;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.c3r input{flex:1;min-height:0;width:32px;margin:0;accent-color:var(--gr);writing-mode:vertical-lr;direction:rtl;touch-action:none;cursor:grab}
+.c3r #cutv{font-size:17px;font-weight:800;color:var(--gr)}
+.c3 {right:76px}
 .h3{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.85);color:#555;border-radius:10px;padding:4px 8px;font-size:11.5px}
 .pl{position:relative;line-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.pl img{width:100%;display:block;border:0;border-radius:0;cursor:default}.pl svg{position:absolute;inset:0;width:100%;height:100%}.pl polygon[data-ma]:not([data-ma=""]){cursor:pointer}.pl polygon[data-ma]:not([data-ma=""]):hover{fill:rgba(227,27,35,.4)!important}
 .g td.t{cursor:pointer}
@@ -161,7 +163,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 </header>
 
 <div class="bc-san" id="sanKhau">
-<div id="g3" aria-label="Sa bàn 3D tòa A2"><div class="c3" id="c3"><button data-m="all" class="on">Tất cả căn</button><button data-m="con">Chỉ căn còn hàng</button><button data-m="dq" style="color:#b3121c">★ Độc quyền</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem giá</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="1" max="1" value="1" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
+<div id="g3" aria-label="Sa bàn 3D tòa A2"><div class="c3" id="c3"><button data-m="all" class="on">Tất cả căn</button><button data-m="con">Chỉ căn còn hàng</button><button data-m="dq" style="color:#b3121c">★ Độc quyền</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem giá</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến<br>tầng</span><span id="cutv">35</span><input type="range" id="cut" min="1" max="1" value="1" aria-label="Cắt tòa đến tầng" orient="vertical"></div></div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <main class="bc-tt wrap">
@@ -496,14 +498,14 @@ async function init3d() {
  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
  const scene = new THREE.Scene();
- const cam = new THREE.PerspectiveCamera(38, W() / Hh(), 1, 2000);
- cam.position.set(150, 105, 190);
+ const cam = new THREE.PerspectiveCamera(38, W() / Hh(), 1, 5000);
+ cam.position.set(-275, 185, 215);   // nhìn từ phía Tây Nam (đường Phố Biển 1) để tòa A2 ở trước, các tòa khác phía sau
  const ctl = new OrbitControls(cam, r.domElement);
- ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 25; ctl.maxDistance = 420;
+ ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 30; ctl.maxDistance = 900;
  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.6));
  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(80, 160, 60); scene.add(sun);
- const g = new THREE.Mesh(new THREE.CircleGeometry(150, 64), new THREE.MeshLambertMaterial({ color: 0x9cc58a }));
- g.rotation.x = -Math.PI / 2; scene.add(g);
+ const g = new THREE.Mesh(new THREE.CircleGeometry(1200, 64), new THREE.MeshLambertMaterial({ color: 0x8fb57e }));
+ g.rotation.x = -Math.PI / 2; g.position.y = -.3; scene.add(g);
  const pos = ([x0, x1, z0, z1]) => [((x0 + x1) / 2 - CX) * S, ((z0 + z1) / 2 - CZ) * S, (x1 - x0) * S, (z1 - z0) * S];
  const geo = new THREE.BoxGeometry(1, 1, 1), edg = new THREE.EdgesGeometry(geo);
  const lineMat = new THREE.LineBasicMaterial({ color: 0x3a3f45, transparent: true, opacity: .35 });
@@ -526,11 +528,11 @@ async function init3d() {
  return T3;
 }
 
-function label(THREE, txt, w = 64, h = 32, bg = 'rgba(17,85,68,.92)') {
+function label(THREE, txt, w = 64, h = 32, bg = 'rgba(17,85,68,.92)', k = 1) {
  const c = document.createElement('canvas'); c.width = w * 4; c.height = h * 4; const x = c.getContext('2d');
  x.fillStyle = bg; x.beginPath(); x.roundRect(0, 0, c.width, c.height, 24); x.fill();
  x.fillStyle = '#fff'; x.font = `800 ${h * 2.3}px "Be Vietnam Pro",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, c.width / 2, c.height / 2 + 4);
- const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(w / 11, h / 11, 1); return s;
+ const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(w / 11 * k, h / 11 * k, 1); return s;
 }
 
 // đường viền SVG (M/L/H/V/Z, toạ độ % ảnh mặt bằng) -> [[x,y],...]
@@ -547,31 +549,72 @@ function poly(d) {
 const SX = 0.78, SZ = 0.78 * 1346 / 2400, OX = 50, OY = 44;
 const vat = f => f === '12A' ? 13 : f === '15A' ? 14 : parseInt(f, 10);
 const yTang = f => 9.9 + (vat(f) - 3) * FH;
+// toạ độ thật: kinh/vĩ độ -> mét quanh tâm dự án (x = Đông, y = Bắc); mặt bằng tầng % -> mét theo khung ảnh cắt
+const M = { k: 1 };
+function geoInit() {
+ const [lon0, lat0] = MB.canh.center; M.lon0 = lon0; M.lat0 = lat0; M.kx = 111320 * Math.cos(lat0 * Math.PI / 180); M.ky = 110540;
+}
+const toM = ([lon, lat]) => [(lon - M.lon0) * M.kx, (lat - M.lat0) * M.ky];
+function planToM(k, x, y) {
+ const p = MB.plans[k], [x0, y0, x1, y1] = p.cut, c = p.plate.map(toM), u = (x - x0) / (x1 - x0), v = (y - y0) / (y1 - y0);
+ return [c[0][0] + u * (c[1][0] - c[0][0]) + v * (c[3][0] - c[0][0]), c[0][1] + u * (c[1][1] - c[0][1]) + v * (c[3][1] - c[0][1])];
+}
+function khoi(THREE, pts, h, mat, edge) {   // đa giác (mét, x Đông y Bắc) đùn lên cao h
+ const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+ const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+ const m = new THREE.Mesh(g, mat); if (edge) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), edge)); return m;
+}
+const tamCua = pts => [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+async function canhQuan(t) {   // nền phối cảnh, các tòa lân cận, trường liên cấp, Mega Grand World (dựng 1 lần)
+ if (t.canh || !MB || !MB.canh) return; t.canh = 1;
+ const { THREE, scene } = t, C = MB.canh, tl = new THREE.TextureLoader();
+ for (const gr of C.ground || []) {
+  const c = gr.corners.map(toM), geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute([c[0][0], 0, -c[0][1], c[1][0], 0, -c[1][1], c[2][0], 0, -c[2][1], c[3][0], 0, -c[3][1]], 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 3, 1, 1, 3, 2]);
+  const tex = tl.load(gr.img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.position.y = .05; m.renderOrder = -1; scene.add(m);
+ }
+ const vien = new THREE.LineBasicMaterial({ color: 0x6b7178, transparent: true, opacity: .45 });
+ let school = null;
+ for (const b of C.blocks || []) {
+  const pts = b.ring.map(toM), soon = b.kind === 'soon';
+  const m = khoi(THREE, pts, b.h, new THREE.MeshLambertMaterial({ color: soon ? 0xe9ecef : 0xf3e7cf, transparent: true, opacity: soon ? .62 : .95, depthWrite: !soon }), vien);
+  scene.add(m);
+  if (soon) { const [x, y] = tamCua(pts), s = label(THREE, 'Sắp mở bán', 124, 28, 'rgba(75,80,88,.92)', 2); s.position.set(x, b.h + 14, -y); scene.add(s) }
+  else if (!school || b.ring.length > school.ring.length) school = b;
+ }
+ if (school) { const [x, y] = tamCua(school.ring.map(toM)), s = label(THREE, 'Trường liên cấp', 150, 28, 'rgba(160,110,30,.92)', 2); s.position.set(x, 34, -y); scene.add(s) }
+ for (const f of C.far || []) {
+  const [x, y] = toM(f.at), cot = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, 60, 8), new THREE.MeshBasicMaterial({ color: 0xe31b23 }));
+  cot.position.set(x, 30, -y); scene.add(cot);
+  const s = label(THREE, f.name, 180, 30, 'rgba(227,27,35,.95)', 3); s.position.set(x, 72, -y); scene.add(s);
+ }
+}
 async function build3d() {
- const t = await init3d(), { THREE, scene, units, cores, geo, edg, lineMat } = t, d = Q.toa.A2;
+ const t = await init3d(), { THREE, scene, units, cores, lineMat } = t, d = Q.toa.A2;
+ if (!MB || !MB.canh) return;
+ geoInit(); await canhQuan(t);
  units.splice(0).forEach(u => scene.remove(u)); cores.splice(0).forEach(u => scene.remove(u));
  const nT = d.tang.length, top = yTang(d.tang[nT - 1]) + FH;
+ const tam = planToM('f4-31', 49, 44), tay = planToM('f4-31', 2, 40);
  d.tang.forEach((f, i) => {
-  const y = yTang(f), sh = shapesFor(f); if (!sh) return;
+  const y = yTang(f), sh = shapesFor(f), k = MB.floors[f]; if (!sh || !MB.plans[k].plate) return;
   d.o[i].forEach((g, j) => {
    if (g == null) return; const c = info('A2', i, j), pts = sh[c.c]; if (!pts) return;
-   const s2 = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2((x - OX) * SX, -(z - OY) * SZ)));
-   const gg = new THREE.ExtrudeGeometry(s2, { depth: FH * .9, bevelEnabled: false }); gg.rotateX(-Math.PI / 2);
-   const m = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ transparent: true }));
+   const m = khoi(THREE, pts.map(([x, z]) => planToM(k, x, z)), FH * .9, new THREE.MeshLambertMaterial({ transparent: true }), lineMat);
    m.position.y = y;
    m.userData = { ma: `A2.${f}${c.c}`, l: c.l, tt: c.tt, g, cls: lcls(c.l), fi: i };
-   m.add(new THREE.LineSegments(new THREE.EdgesGeometry(gg, 30), lineMat));
    scene.add(m); units.push(m);
   });
-  if (i % 5 === 0 || i === nT - 1) { const s = label(THREE, f); s.position.set(-40, y + FH / 2, 0); s.userData.fi = i; scene.add(s); cores.push(s) }
+  if (i % 5 === 0 || i === nT - 1) { const s = label(THREE, f); s.position.set(tay[0] - 4, y + FH / 2, -tay[1]); s.userData.fi = i; scene.add(s); cores.push(s) }
  });
- // lõi thang + khối đế
- const core = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0x9aa0a6 }));
- core.scale.set(9, 1, 11); core.position.set((48 - OX) * SX, 0, (51 - OY) * SZ); core.userData.core = 1; scene.add(core); cores.push(core);
- const pod = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xb9b4aa }));
- pod.scale.set(88 * SX, 9.9, 58 * SZ); pod.position.set((49.4 - OX) * SX, 4.95, (43.8 - OY) * SZ); scene.add(pod); cores.push(pod);
- const tg = label(THREE, 'A2', 64, 34, 'rgba(227,27,35,.95)'); tg.position.set(0, top + 10, 0); tg.userData.top = 1; scene.add(tg); cores.push(tg);
- t.ctl.target.set(0, top * .42, 0);
+ // lõi thang + khối đế shop 2 tầng
+ const lo = [[43, 40], [53, 40], [53, 62], [43, 62]].map(([x, y]) => planToM('f4-31', x, y));
+ const core = khoi(THREE, lo, 1, new THREE.MeshLambertMaterial({ color: 0x9aa0a6 })); core.position.y = 9.9; core.userData.core = 1; scene.add(core); cores.push(core);
+ if (MB.canh.podium) { const pod = khoi(THREE, MB.canh.podium.map(toM), 9.9, new THREE.MeshLambertMaterial({ color: 0xc9c2b6 }), lineMat); scene.add(pod); cores.push(pod) }
+ const tg = label(THREE, 'Tòa A2 · đang mở bán', 240, 34, 'rgba(227,27,35,.95)', 1.6); tg.position.set(tam[0], top + 14, -tam[1]); tg.userData.top = 1; scene.add(tg); cores.push(tg);
+ t.ctl.target.set(tam[0] + 25, top * .35, -tam[1] + 10);
  $('cut').max = nT; $('cut').value = nT; $('cutv').textContent = d.tang[nT - 1];
  paint3d();
 }
@@ -593,7 +636,7 @@ function paint3d() {
  for (const c of T3.cores) {
   if (c.userData.fi != null) c.visible = c.userData.fi < cut;
   const ytop = yTang(Q.toa.A2.tang[cut - 1]) + FH;
-  if (c.userData.core) { const h = ytop - 9.9 + 1.5; c.scale.y = h; c.position.y = 9.9 + h / 2 }
+  if (c.userData.core) { c.scale.y = ytop - 9.9 + 1.5; c.position.y = 9.9 }
   if (c.userData.top) c.position.y = ytop + 10;
  }
 }
