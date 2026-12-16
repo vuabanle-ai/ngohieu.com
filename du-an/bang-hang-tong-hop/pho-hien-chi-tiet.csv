@@ -279,7 +279,6 @@ TV-01,Còn hàng,VIC,Độc quyền,LK,,191.6,557.6,,21301386469,,23041402664,Tt
 TV-01,Còn hàng,VSR,,Liền kề,Thô,191.6,557.6,Đông Bắc,23041000000,21176000000,23740000000,,https://drive.google.com/drive/folders/1unjQD-HOuSON-VEsSox2dbCLKQffCape
 TV-03,Check hàng,DML,Độc quyền,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
 TV-03,Check hàng,DVQC,,,,,,,,,,,
-TV-03,Check hàng,THP,,Liền kề,Thô,80.0,270.0,Tây Bắc,8684124163,7979000000,8948000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.393.700.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.684.400.000,
 TV-03,Check hàng,VIC,Độc quyền,LK,,80.0,270.0,,8046592828,,8684124163,Ttc: 597.298.371,
 TV-05,Còn hàng,DML,Độc quyền,LK,Thô,80.0,270.0,,8632028832,,,Giá trước vat: 7.999.447.732,
 TV-05,Còn hàng,DMLQC,,LK,Thô,80.0,270.0,,8632028832,,,Giá trước vat: 7.999.447.732,
@@ -333,7 +332,7 @@ TV-13,Còn hàng,VSR,,Liền kề,Thô,141.9,319.9,Tây Bắc,12083000000,110960
 TV-15,Check hàng,SSM,Độc quyền,LK,Thô,80.0,265.4,Tây Bắc,8482572897,7793767850,8439319833,Giá trước vat: 7.864.193.493; Giá 70% 18t: 8.740.577.425; Giá 70% 24t: 9.127.908.615; Giá 70% 36t: 10.117.754.990,https://drive.google.com/drive/folders/1CtAADoCftlfIH2AJ9JjdxUXkZfhEFFxQ
 TV-17,Check hàng,DML,Độc quyền,LK,Thô,80.0,265.4,,7961620320,,,Giá trước vat: 7.392.743.196,
 TV-17,Check hàng,DMLQC,,LK,Thô,80.0,265.4,,7961620320,,,Giá trước vat: 7.392.743.196,
-TV-17,Check hàng,THP,,Liền kề,Thô,80.0,265.4,Tây Bắc,7961620320,7314000000,8204000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.194.200.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.461.200.000,
+TV-17,Check hàng,THP,,Liền kề,Thô,80.0,265.4,Tây Bắc,7961620320,7314000000,8204000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.194.200.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.461.200.000,https://drive.google.com/drive/folders/195MOHk6es9WcRDahRlguxIs7PvISgRkC
 TV-17,Check hàng,VHS,,LK,Thô,80.0,265.4,Đông Bắc,7392743196,7314108425,8204157742,Giá gồm vat và kpbt: 7.961.620.320; Giá thanh toán tiến độ: 7.920.960.232,https://drive.google.com/file/d/1jopazpFhStzMxMAr-LJKOYp6UhqI7f3m/view?usp=drivesdk
 TV-17,Check hàng,VIC,Độc quyền,LK,,80.0,265.4,,7392743196,,7961620320,Ttc: 531.913.408,
 TV-19,Đã bán,VHS,,LK,Thô,80.0,262.0,Đông Bắc,7268175255,7187371445,8062423405,Giá gồm vat và kpbt: 7.823.972.745; Giá thanh toán tiến độ: 7.783.997.781,https://drive.google.com/file/d/1gUawVkA_Nbf08qQf3Hz_iUSJjRKZPNY5/view?usp=drivesdk
