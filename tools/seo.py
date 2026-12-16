@@ -116,12 +116,13 @@ def danh_ba():
             h = bo(doc(url)); n = len(q); nhom = {}
             for x in q: nhom.setdefault(x['c'], []).append(x)
             nhom = sorted(nhom.items(), key=lambda i: -len(i[1])); tron = n // 10 * 10
+            co = any(x['t'] for x in q); sdt = 'số điện thoại, ' * co; dt = 'điện thoại, ' * co   # khu chưa có số thì không hứa
             if loai == 'at':
                 title = f'Ăn gì ở {ten}? {"Hơn %d quán" % tron if tron >= 50 else "Quán"} ăn, cà phê, giờ mở cửa'
-                desc = f'Danh bạ {n} quán ăn, nhà hàng, cà phê ở {ten}: {", ".join(lab[c].lower() for c, _ in nhom[:5])}. Giờ mở cửa, số điện thoại, bản đồ chỉ đường.'
+                desc = f'Danh bạ {n} quán ăn, nhà hàng, cà phê ở {ten}: {", ".join(lab[c].lower() for c, _ in nhom[:5])}. Giờ mở cửa, {sdt}bản đồ chỉ đường.'
             else:
                 title = f'Tiện ích {ten}: giặt là, siêu thị, nhà thuốc, spa'
-                desc = f'Danh bạ {n} tiện ích quanh {ten}: giặt là, rửa xe, siêu thị, nhà thuốc, phòng khám, spa, gym, ngân hàng. Giờ mở cửa, điện thoại, chỉ đường.'
+                desc = f'Danh bạ {n} tiện ích quanh {ten}: giặt là, rửa xe, siêu thị, nhà thuốc, phòng khám, spa, gym, ngân hàng. Giờ mở cửa, {dt}chỉ đường.'
             if len(desc) > 160: desc = desc[:157].rsplit(',', 1)[0] + '.'
             it = [{"@type": "ListItem", "position": i + 1, "item": {"@type": LOAI_LD[loai], "name": x['n'], "address": x['a'] or info['full'], **({"telephone": x['t']} if x['t'] else {})}} for i, x in enumerate(q[:30])]
             ld = [duong_dan(('Trang chủ', '/'), ('Ẩm thực' if loai == 'at' else 'Tiện ích', f'/{goc}/'), (ten, url))]

@@ -9,6 +9,11 @@
     'vinhomes-gardenia': 'vinhomes-gardenia',
     'vinhomes-skylake': 'vinhomes-skylake',
     'vinhomes-golden-river': 'vinhomes-golden-river',
+    'vinhomes-central-park': 'vinhomes-central-park',
+    'vinhomes-imperia-hai-phong': 'vinhomes-imperia-hai-phong',
+    'vinhomes-marina': 'vinhomes-marina',
+    'vinhomes-dragon-bay': 'vinhomes-dragon-bay',
+    'vinhomes-thang-long': 'vinhomes-thang-long',
     'vinhomes-green-villas': 'vinhomes-smart-city' // sát Smart City, trong khu chỉ có biệt thự
   };
   var duAn = (location.pathname.split('/')[2] || '').toLowerCase(), khu = KHU[duAn];
