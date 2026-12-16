@@ -50,7 +50,7 @@
 ## Hồ nước trên ảnh vệ tinh phải màu xanh nước (anh Hiếu yêu cầu 16/12/2026)
 - Mọi sa bàn có lớp vệ tinh Esri: hồ, ao phải tô xanh màu nước bằng `assets/mat-nuoc.js` (viền hồ theo toạ độ web mercator, dùng chung cho mọi dự án).
 - Three.js: gọi `toNuoc(texture, z, x, y)` ngay đầu hàm nhận ô ảnh (ảnh lấy theo bbox thì `toNuocKhung(texture, [x0,y0,x1,y1])`). Leaflet: dùng `lopVeTinh(L, url, opts)` thay cho `L.tileLayer`.
-- Dự án mới: thêm viền hồ quanh dự án vào mảng `HO`, rồi tăng `?v=` của mat-nuoc.js ở mọi nơi nạp. Sông, biển giữ nguyên ảnh chụp.
+- Dự án mới: thêm viền hồ quanh dự án vào mảng `HO`, rồi tăng `?v=` của mat-nuoc.js ở mọi nơi nạp. Sông Sài Gòn (Central Park, Golden River) cũng tô xanh, cầu để hở; sông khác và biển giữ nguyên ảnh chụp trừ khi anh Hiếu yêu cầu.
 
 ## Thêm, cập nhật dự án thì rà luôn tiện ích (anh Hiếu yêu cầu 16/12/2026)
 - Mỗi lần thêm hoặc cập nhật dự án, nhất là hàng chuyển nhượng: rà và cập nhật trang /tien-ich/ và /am-thuc/ của dự án đó trong cùng lần làm, không chờ nhắc.

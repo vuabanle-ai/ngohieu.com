@@ -3,6 +3,7 @@
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"VT-05":{"tt":"con|check|ban","gia":250000,"ghi_chu":""},"A1-12A.05":{...}}} – gia tính theo triệu. Không đưa tên đại lý.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { toNuoc } from '/assets/mat-nuoc.js?v=3';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const so = v => Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const MAU = { DL: '#f0b95a', SLG: '#8fc9a3', SL: '#c9e3c0', GOP: '#b9c6e4' };
@@ -41,7 +42,7 @@ const NV = new THREE.Group(); sc.add(NV); let veTinh = false;
   const lop = nhe ? [[15, 3000, -1.8], [17, 900, -1.2], [18, 420, -.6]] : [[15, 3000, -1.8], [17, 1000, -1.2], [19, 400, -.3]];
   lop.forEach(([z, k, y], i) => { const [m, a0, b0, a1, b1] = o(z, k), t = lop[i + 1] && o(lop[i + 1][0], lop[i + 1][1]);
     for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) { if (t && a * m >= t[1] * t[0] && b * m >= t[2] * t[0] && (a + 1) * m <= (t[3] + 1) * t[0] && (b + 1) * m <= (t[4] + 1) * t[0]) continue;
-      ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${b}/${a}`, T => { T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 8; const x = a * m - N, yy = N - b * m, q = [[x, yy], [x + m, yy], [x + m, yy - m], [x, yy - m]].map(p => qua(...p)), g = new THREE.BufferGeometry();
+      ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${b}/${a}`, T => { toNuoc(T, z, a, b); T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 8; const x = a * m - N, yy = N - b * m, q = [[x, yy], [x + m, yy], [x + m, yy - m], [x, yy - m]].map(p => qua(...p)), g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(q.flatMap(p => [p[0], y, p[1]]), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 2, 0, 2, 1]);
         const o = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: T, depthWrite: false })); o.renderOrder = -55 + i; NV.add(o); ve() }) } }) }
 function doiNen(b) { veTinh = b; NV.visible = b; nenXa.forEach(m => m.visible = !b); nenKhu.forEach(m => m.visible = b); rong.material.color.set(b ? '#5d6b54' : '#e6e9e0'); $('#vt').setAttribute('aria-pressed', b); $('#ng').textContent = b ? 'Ảnh vệ tinh: Esri, Maxar' : '© OpenStreetMap contributors'; ve() }
