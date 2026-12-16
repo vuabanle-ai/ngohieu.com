@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:35 16/12/2026",
+"updated": "10:41 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -11094,16 +11094,18 @@
 "VHS",
 "VSL"
 ],
-"loai": "Shophouse",
-"dt": "75.0",
+"loai": "SH",
+"dt": "75",
 "dtxd": "311.6",
 "tcbg": "Thô",
 "huong": "ĐB",
+"gia": 15930708915,
 "bg": {
-"tts": 13279000000,
-"vay": 14851000000
+"tttd": 14351318620,
+"tts": 13279576740,
+"vay": 14851464830
 },
-"quy": "Độc quyền Tân Hương Phát",
+"quy": "Độc quyền SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "MD Land",
@@ -11132,7 +11134,7 @@
 {
 "src": "SSM",
 "gia": 15930708915,
-"tcbg": "Shophouse"
+"tcbg": "Thô"
 },
 {
 "src": "5S",
@@ -13234,7 +13236,7 @@
 "VSL",
 "Đất Việt"
 ],
-"loai": "BT SL",
+"loai": "LK",
 "dt": "90",
 "dtxd": "345.3",
 "tcbg": "Thô",
