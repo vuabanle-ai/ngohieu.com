@@ -1,13 +1,13 @@
 import { lopVeTinh } from '/assets/mat-nuoc.js?v=2';
 // Sa bàn Vinhomes Marina (Cầu Rào 2, Hải Phòng) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
-// du-lieu.json: 1.153 lô {m mã, k loại lk|sh|sl|dl, u phân khu, h hướng phía đường theo mã (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng]}
+// du-lieu.json: 1.153 lô {m mã, k loại lk|sh|sl|dl, u phân khu, h hướng phía đường theo mã (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d diện tích đất m², n nguồn diện tích 1 công bố đúng mã | 2 kích thước lô chuẩn của dãy | 3 đo trên mặt bằng (hiện dấu ≈), s [mặt tiền, sâu] mét}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"SH3.12":{"tt":"con|check|ban","gia":10500,"dt":90}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=2'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
-const LOAI = { lk: ['Liền kề', '#8db4ff', '75 – 105 m²', '4 – 5 tầng', 'khoảng 80%'], sh: ['Shophouse', '#ffa45c', '105 – 120 m²', '4 – 5 tầng', 'khoảng 80%'], sl: ['Biệt thự song lập', '#ff7fe0', 'từ 165 m²', '3 – 4 tầng', '35 – 50%'], dl: ['Biệt thự đơn lập', '#ffe94a', 'đến 386 m²', '3 – 4 tầng', '35 – 50%'] };
+const LOAI = { lk: ['Liền kề', '#8db4ff', '65 – 105 m²', '4 – 5 tầng', 'khoảng 80%'], sh: ['Shophouse', '#ffa45c', '105 – 120 m²', '4 – 5 tầng', 'khoảng 80%'], sl: ['Biệt thự song lập', '#ff7fe0', 'từ 165 m²', '3 – 4 tầng', '35 – 50%'], dl: ['Biệt thự đơn lập', '#ffe94a', 'đến 386 m²', '3 – 4 tầng', '35 – 50%'] };
 const KHU = { SH: 'San Hô', HA: 'Hải Âu', NT: 'Ngọc Trai', SB: 'Sao Biển' };
 const DUONG = { SH: 'San Hô', HD: 'Hải Đăng', HA: 'Hải Âu', NT: 'Ngọc Trai', SB: 'Sao Biển' };
 const duong = c => { const [, a, n] = c.m.match(/^([A-Z]+)(\d*)\./); return DUONG[a] + (n ? ' ' + n : '') };
@@ -15,6 +15,9 @@ const TT = { con: ['Còn hàng', '#17a34a'], check: ['Check admin', '#f2b705'], 
 const HG = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'], nhomH = h => h == null ? -1 : Math.round(h / 45) % 8;
 const tenH = c => c.h == null ? '' : HG[nhomH(c.h)];
 const gia = g => g >= 1000 ? so0(Math.round(g / 10) / 100) + ' tỷ' : so0(g) + ' tr';
+
+// diện tích đất: ưu tiên số theo sổ trong quy-hang.json
+const dt = c => QH[c.m]?.dt || c.d, dtChu = c => (QH[c.m]?.dt || c.n < 3 ? '' : '≈ ') + so0(dt(c)) + ' m²';
 
 // ---------- bản đồ
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
@@ -51,14 +54,14 @@ const Chu = L.Layer.extend({
       if (cg) { const t = gia(q.gia); g.font = '700 12px "Be Vietnam Pro",sans-serif'; const w = g.measureText(t).width + 10; if (z < 17.5) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); continue } g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - 9, w, 18); g.strokeRect(x - w / 2, y - 9, w, 18); g.fillStyle = '#1d2023'; g.fillText(t, x, y + .5); continue }
       // nền "Mặt bằng": ảnh bản vẽ mờ khi phóng sâu nên vẽ lại mã căn bằng chữ nét, đúng màu bản vẽ
       if (net) {
-        const [goc, dai, rong] = c.t, nha = c.k === 'lk' || c.k === 'sh', f = Math.min(rong * k * .5, dai * k * .84 / (c.m.length * .6), 22); 
+        const [goc, dai, rong] = c.t, nha = c.k === 'lk' || c.k === 'sh', f1 = Math.min(rong * k * .5, dai * k * .84 / (c.m.length * .6), 22), hai = Math.min(f1, rong * k * .37) >= 7, f = hai ? Math.min(f1, rong * k * .37) : f1;
         if (nha) { g.beginPath(); c.p.forEach((q, i) => { const b = m.latLngToLayerPoint(q); g[i ? 'lineTo' : 'moveTo'](x + (b.x - a.x) * .94, y + (b.y - a.y) * .94) }); g.closePath(); g.fillStyle = MAUBV[c.k]; g.fill() }
         g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`;
-        if (!nha) { const w = g.measureText(c.m).width + f * .7; g.fillStyle = MAUBV[c.k]; g.fillRect(-w / 2, -f * .75, w, f * 1.5) }
-        g.fillStyle = '#14181c'; g.fillText(c.m, 0, 0); g.restore(); continue;
+        if (!nha) { const w = g.measureText(c.m).width + f * .7; g.fillStyle = MAUBV[c.k]; g.fillRect(-w / 2, -f * (hai ? 1.2 : .75), w, f * (hai ? 2.4 : 1.5)) }
+        g.fillStyle = '#14181c'; g.fillText(c.m, 0, hai ? -f * .5 : 0); if (hai) { g.font = `600 ${f * .86}px "Be Vietnam Pro",sans-serif`; g.fillText(dtChu(c), 0, f * .58) } g.restore(); continue;
       }
-      const [goc, dai, rong] = c.t, f = Math.min(rong * k * .62, dai * k * .92 / (c.m.length * .62), 20); if (f < 6.2) continue;
-      g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = Math.max(2, f * .28); g.strokeStyle = 'rgba(0,0,0,.78)'; g.strokeText(c.m, 0, 0); g.fillStyle = '#fff'; g.fillText(c.m, 0, 0); g.restore();
+      const [goc, dai, rong] = c.t, f1 = Math.min(rong * k * .62, dai * k * .92 / (c.m.length * .62), 20), f2 = Math.min(f1, rong * k * .37), hai = f2 >= 7, f = hai ? f2 : f1; if (f < 6.2) continue;
+      g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = Math.max(2, f * .28); g.strokeStyle = 'rgba(0,0,0,.78)'; g.fillStyle = '#fff'; const y1 = hai ? -f * .52 : 0; g.strokeText(c.m, 0, y1); g.fillText(c.m, 0, y1); if (hai) { const t = dtChu(c); g.font = `600 ${f * .86}px "Be Vietnam Pro",sans-serif`; g.strokeText(t, 0, f * .6); g.fillText(t, 0, f * .6) } g.restore();
     }
   }
 });
@@ -85,13 +88,13 @@ document.addEventListener('fullscreenchange', () => { $('#bf').textContent = doc
 // ---------- thẻ căn
 function the() {
   const c = chon;
-  if (!c) { $('#card').innerHTML = '<h3>Bấm vào một căn trên sa bàn</h3><p class="mut" style="margin:0">Xem mã căn, loại hình, phân khu, tuyến đường và hướng. Màu trên sa bàn là loại hình, theo màu mặt bằng của chủ đầu tư. Phóng to để đọc mã từng căn.</p>'; return }
+  if (!c) { $('#card').innerHTML = '<h3>Bấm vào một căn trên sa bàn</h3><p class="mut" style="margin:0">Xem mã căn, diện tích đất, loại hình, phân khu, tuyến đường và hướng. Màu trên sa bàn là loại hình, theo màu mặt bằng của chủ đầu tư. Phóng to để đọc mã và diện tích từng căn.</p>'; return }
   const q = QH[c.m], t = q && TT[q.tt], l = LOAI[c.k];
   $('#card').innerHTML = `<b class="m">${c.m}</b>${t ? `<span class="tt ${q.tt}">${t[0]}${q.gia && q.tt !== 'ban' ? ' · ' + gia(q.gia) : ''}</span>` : ''}
-<dl><div><dt>Loại hình</dt><dd>${l[0]}</dd></div><div><dt>Phân khu</dt><dd>${KHU[c.u]}</dd></div>
+<dl><div><dt>Loại hình</dt><dd>${l[0]}</dd></div><div><dt>Diện tích đất</dt><dd>${dtChu(c)}</dd></div>${c.s && !q?.dt ? `<div><dt>Mặt tiền × chiều sâu</dt><dd>${so0(c.s[0])} × ${so0(c.s[1])} m</dd></div>` : ''}<div><dt>Phân khu</dt><dd>${KHU[c.u]}</dd></div>
 <div><dt>Đường theo mã căn</dt><dd>${duong(c)}</dd></div><div><dt>Hướng phía đường này</dt><dd>${tenH(c) || 'Liên hệ để kiểm tra'}</dd></div>
-${q?.dt ? `<div><dt>Diện tích đất</dt><dd>${so0(q.dt)} m²</dd></div>` : `<div><dt>Đất ${c.k === 'lk' || c.k === 'sh' ? l[0].toLowerCase() : 'biệt thự'} của dự án</dt><dd>${c.k === 'lk' || c.k === 'sh' ? l[2] : '165 – 386 m²'}</dd></div>`}<div><dt>Số tầng</dt><dd>${l[3]}</dd></div></dl>
-<p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi giá căn ${c.m} qua Zalo</a></p>`;
+<div><dt>Số tầng</dt><dd>${l[3]}</dd></div></dl>
+${c.n === 3 && !q?.dt ? '<p class="mut" style="margin:8px 0 0">Diện tích đo trên mặt bằng, có thể lệch khoảng 5%. Số chính xác theo sổ.</p>' : ''}<p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi giá căn ${c.m} qua Zalo</a></p>`;
 }
 function mo(ma, bay) {
   const c = THEO.get(ma); if (!c) return; const cu = chon; chon = c; cu?.o.setStyle(kieu(cu)); c.o.setStyle(kieu(c)); c.o.bringToFront(); CHU.ve(); the(); danhDau(); window.__track?.(bay ? 'tim_can' : 'xem_can');
@@ -113,9 +116,9 @@ const dc = (u, k) => CAN.filter(c => (!u || c.u === u) && (!k || c.k === k)).len
 $('#coCau').innerHTML = `<table><thead><tr><th>Phân khu</th>${Object.values(LOAI).map(l => `<th class="n">${l[0].replace('Biệt thự song', 'Song').replace('Biệt thự đơn', 'Đơn')}</th>`).join('')}<th class="n">Tổng</th></tr></thead><tbody>${[...Object.entries(KHU), ['', 'Toàn dự án']].map(([u, n]) => `<tr><td><b>${n}</b></td>${Object.keys(LOAI).map(k => `<td class="n">${so0(dc(u, k)) === '0' ? '–' : so0(dc(u, k))}</td>`).join('')}<td class="n"><b>${so0(dc(u))}</b></td></tr>`).join('')}</tbody></table>`;
 
 // ---------- bảng căn
-const COT = [['Mã căn', c => c.m], ['Loại hình', c => LOAI[c.k][0]], ['Phân khu', c => KHU[c.u]], ['Hướng phía đường', c => tenH(c) || '–']];
+const COT = [['Mã căn', c => c.m], ['Diện tích đất', c => dtChu(c), dt], ['Loại hình', c => LOAI[c.k][0]], ['Phân khu', c => KHU[c.u]], ['Hướng phía đường', c => tenH(c) || '–']];
 let cot = 0, chieu = 1, hien = 100; const tn = new Intl.Collator('vi', { numeric: true });
-const xep = (a, b) => tn.compare(COT[cot][1](a), COT[cot][1](b)) * chieu || tn.compare(a.m, b.m);
+const xep = (a, b) => (COT[cot][2] ? COT[cot][2](a) - COT[cot][2](b) : tn.compare(COT[cot][1](a), COT[cot][1](b))) * chieu || tn.compare(a.m, b.m);
 const danhDau = () => document.querySelectorAll('#bang tr[data-r]').forEach(r => r.style.background = r.dataset.r === chon?.m ? '#fdecee' : '');
 function veBang() {
   const cu = $('#bang').scrollTop, ds = CAN.filter(hop).sort(xep);
