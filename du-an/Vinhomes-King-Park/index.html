@@ -260,7 +260,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <div class="o"><small>Thời Đại &amp; Hưng Thịnh · diện tích 60 m²</small><b class="so">Chỉ từ 6,8 tỷ</b><small>Đã gồm VAT, chính sách bán hàng và chi phí xây dựng</small></div>
  <div class="o"><small>Thời Đại &amp; Hưng Thịnh · diện tích 72–74 m²</small><b class="so">Chỉ từ 7,9 tỷ</b><small>Đã gồm VAT, chính sách bán hàng và chi phí xây dựng</small></div>
  <div class="o uu"><small>Quà tặng Early Bird</small><b class="so">100 triệu</b><small>Giá công bố chưa áp dụng chiết khấu, quà tặng và chưa gồm kinh phí bảo trì</small></div>
- <div class="o uu"><small>Thanh toán sớm</small><b class="so">Chiết khấu 8%</b><small>Trên giá trị đất · áp dụng cả quỹ căn xây thô và giãn xây</small></div>
+ <div class="o uu"><small>Thanh toán sớm</small><b class="so">Chiết khấu 8%</b><small>Quỹ xây thô: CK 8% · Quỹ giãn xây: CK 8% giá trị đất</small></div>
 </div>
 <p class="ghi">Giá khảo sát không áp dụng cho các căn đặc biệt: căn góc, áp góc, xẻ khe. Đặt cọc: liền kề 100 triệu/căn, biệt thự 200 triệu/căn.</p>
 
@@ -288,7 +288,7 @@ gian:{
  chuan:{s:[...A,L('15%','T+2|Tháng'),L('15%','T+4|Tháng'),L('15%','T+6|Tháng'),{k:'bar',p:'30%',d:'12/2027'},...XAY,{k:'bar',c:XA,t:'',p:'20%|'+BG,d:'Bàn Giao'},GC],gx:1},
  som:{s:[...A,{k:'bar',p:'70%',d:'T+30 ngày'},{k:'gap'},...XAY,{k:'bar',c:XA,t:'',p:'20%|+5% đất|'+BG,d:'Bàn Giao'},GC],gx:1},
  vay:{s:[...A,{k:'bar',p:'70%',d:'T+30 ngày'},{k:'gap'},...XAY,{k:'bar',c:XA,t:'',p:'20%|+5% đất|'+BG,d:'Bàn Giao'},GC],gx:1,ls:[3,'x']}}};
-const G={chuan:'',som:'Thanh toán sớm được chiết khấu 8% trên giá trị đất (áp dụng cả quỹ căn xây thô và giãn xây).',vay:'Ngân hàng hỗ trợ vay tối đa 70%, lãi suất 0% trong 18, 24 hoặc 36 tháng.'};
+let q='tho',p='chuan';const G0=()=>({chuan:'',som:q==='gian'?'Quỹ giãn xây thanh toán sớm: chiết khấu 8% giá trị đất.':'Quỹ xây thô thanh toán sớm: chiết khấu 8%.',vay:'Ngân hàng hỗ trợ vay tối đa 70%, lãi suất 0% trong 18, 24 hoặc 36 tháng.'});
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const lines=(x,y,txt,sz,col,w,lh)=>txt.split('|').map((t,i)=>`<text x="${x}" y="${y+i*lh}" text-anchor="middle" font-size="${i&&sz>15?Math.round(sz*.62):sz}" fill="${col}" font-weight="${w}">${esc(t)}</text>`).join('');
 function ve(q,p){const sc=D[q][p],S=sc.s,W=92,X0=46,AX=300,n=S.length,Wd=X0+n*W+30,Y0=sc.gx&&sc.ls?40:105,H=(sc.gx?470:(sc.ls?440:365))-Y0,i16=S.findIndex(e=>e.d==='T+16 tháng');let o='',xs=[];
@@ -306,8 +306,8 @@ function ve(q,p){const sc=D[q][p],S=sc.s,W=92,X0=46,AX=300,n=S.length,Wd=X0+n*W+
  if(sc.gx){const a=xs[1],b=xs[i16],yb=AX+80;o+=`<path d="M${a} ${AX+50}V${yb}H${b}V${AX+50}" fill="none" stroke="#7d1d1d" stroke-dasharray="5 4" stroke-width="1.6"/><rect x="${(a+b)/2-110}" y="${yb-17}" width="220" height="34" rx="6" fill="${DO}"/>`+lines((a+b)/2,yb+6,'Giãn xây 18 tháng',15,'#fff',700,18)+
   lines((a+b)/2,yb+60,'THANH TOÁN TIỀN ĐẤT',19,'#2a1f1b',800,20)+lines((xs[i16]+xs[n-2])/2,yb+60,'THANH TOÁN TIỀN XÂY',19,'#2a1f1b',800,20)}
  return `<svg viewBox="0 ${Y0} ${Wd} ${H}" style="width:100%;min-width:${Math.round(Wd*.68)}px">${o}</svg>`}
-let q='tho',p='chuan';const tl=document.getElementById('kpTL'),gh=document.getElementById('kpGhi'),vy=document.getElementById('kpVay');
-const show=()=>{tl.innerHTML=ve(q,p);vy.hidden=p!=='vay';gh.textContent=G[p]};
+const tl=document.getElementById('kpTL'),gh=document.getElementById('kpGhi'),vy=document.getElementById('kpVay');
+const show=()=>{tl.innerHTML=ve(q,p);vy.hidden=p!=='vay';gh.textContent=G0()[p]};
 const tab=(id,f)=>document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;f(b);[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));show()};
 tab('kpQ',b=>q=b.dataset.q);tab('kpP',b=>p=b.dataset.p);show()})();
 </script>

@@ -144,7 +144,7 @@ dict(
 <p>Tại sự kiện ra mắt tháng 12/2026, chủ đầu tư công bố giá khảo sát phân khu Thời Đại và Hưng Thịnh: căn 60m² chỉ từ 6,8 tỷ đồng, căn 72–74m² chỉ từ 7,9 tỷ đồng. Giá đã gồm VAT, chính sách bán hàng và chi phí xây dựng, chưa gồm kinh phí bảo trì, và không áp dụng cho căn góc, áp góc, xẻ khe.</p>
 <ul>
 <li><b>Quà tặng Early Bird</b> 100 triệu đồng.</li>
-<li><b>Thanh toán sớm</b> được chiết khấu 8% trên giá trị đất, áp dụng cả quỹ căn xây thô và quỹ căn giãn xây.</li>
+<li><b>Thanh toán sớm</b>: quỹ căn xây thô chiết khấu 8%; quỹ căn giãn xây chiết khấu 8% giá trị đất.</li>
 <li><b>Đặt cọc</b>: liền kề 100 triệu/căn, biệt thự 200 triệu/căn. Ký thỏa thuận (TTKQ) 01/2027 đóng 10%, ký HĐMB dự kiến 03/2027 đóng 10% và 5% đảm bảo nghĩa vụ hợp đồng.</li>
 <li><b>Quỹ căn xây thô</b>, tiến độ chuẩn: 15% sau 2, 4, 6 tháng; 30% khi bàn giao dự kiến 12/2027. Thanh toán sớm: 70% sau 30 ngày, 5% khi bàn giao.</li>
 <li><b>Quỹ căn giãn xây 18 tháng</b>: trả tiền đất trước, tiền xây từ tháng thứ 16 (15% + 5%, rồi 15% các tháng 19, 22, 24, 26), 20% khi bàn giao.</li>
@@ -156,7 +156,7 @@ dict(
  faq=[('Vinhomes King Park ở đâu?','Ở phía Bắc phường Kinh Bắc, tỉnh Bắc Ninh, giáp sông Cầu và bán đảo Hòa Long.'),
       ('Vinhomes King Park rộng bao nhiêu?','268,8ha (gần 270ha), tổng vốn đầu tư hơn 41.000 tỷ đồng, khoảng 31.500 dân.'),
       ('Giá Vinhomes King Park bao nhiêu?','Theo giá khảo sát chủ đầu tư công bố tháng 12/2026, phân khu Thời Đại và Hưng Thịnh: căn 60m² từ 6,8 tỷ, căn 72–74m² từ 7,9 tỷ (đã gồm VAT và chi phí xây dựng, không gồm căn góc, áp góc, xẻ khe).'),
-      ('Vinhomes King Park có chính sách gì?','Quà tặng Early Bird 100 triệu, thanh toán sớm chiết khấu 8% giá trị đất, vay ngân hàng tối đa 70% lãi suất 0% trong 18–36 tháng, quỹ căn giãn xây 18 tháng.'),
+      ('Vinhomes King Park có chính sách gì?','Quà tặng Early Bird 100 triệu, thanh toán sớm chiết khấu 8% (quỹ giãn xây: 8% giá trị đất), vay ngân hàng tối đa 70% lãi suất 0% trong 18–36 tháng, quỹ căn giãn xây 18 tháng.'),
       ('Vinhomes King Park và Vinhomes Bắc Ninh có khác nhau không?','Khác nhau. Vinhomes Bắc Ninh là dự án trước đó của Vingroup tại Bắc Ninh; Vinhomes King Park là đại đô thị thứ hai, quy mô gần 270ha bên sông Cầu.')]),
 ]
 
