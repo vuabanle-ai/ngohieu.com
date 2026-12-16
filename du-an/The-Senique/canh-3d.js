@@ -113,7 +113,7 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, gia }) {
     const x = T[cat.t], { k, mb } = x, hep = W() < 700; mb.position.y = caoDo(cat.n) + FH;
     const g = new THREE.ShapeGeometry(hinh(lui(x.vien, -.45))), gp = g.attributes.position, gu = g.attributes.uv; for (let i = 0; i < gp.count; i++) gu.setXY(i, (gp.getX(i) - k.x0) * P / k.w, 1 + (gp.getY(i) + k.y0) * P / k.h); g.rotateX(-Math.PI / 2);
     const mt = phang({ color: 0xffffff, side: THREE.DoubleSide }), me = new THREE.Mesh(g, mt); me.position.y = .06; mb.add(me);
-    const u = `mb/${cat.t}-${x.F[cat.n]}.webp`, gan = t => { mt.map = t; mt.needsUpdate = true; can() }; if (pool[u]) gan(pool[u]); else tai.load(u, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); pool[u] = t; gan(t) });
+    const u = `mat-bang/${cat.t}-${x.F[cat.n]}.webp`, gan = t => { mt.map = t; mt.needsUpdate = true; can() }; if (pool[u]) gan(pool[u]); else tai.load(u, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); pool[u] = t; gan(t) });
     for (const [c, h, ma, tren] of dsTang(K, cat.t, cat.n)) { const s = tt(ma), p = x.m(k.hinh[h]), ge = new THREE.ShapeGeometry(hinh(lui(p, .12))); ge.rotateX(-Math.PI / 2); const mo = loc && CO[ma] !== loc;
       const f = new THREE.Mesh(ge, phang({ color: mo ? 0xffffff : { con: 0x18b862, check: 0xf2b51f, ban: 0x30353a, na: 0xffffff }[s], transparent: true, opacity: mo ? .72 : { con: .36, check: .36, ban: .5, na: 0 }[s], depthWrite: false })); f.position.y = .12; f.renderOrder = 3; f.userData = { ma }; mb.add(f); tam.push(f);
       const [cx, cz] = giua(p), a = Q.available[ma], n = s === 'con' && a.gia ? [c, gia(a.gia)] : tren ? [c, 'tầng trên'] : c; if (mo) continue;
