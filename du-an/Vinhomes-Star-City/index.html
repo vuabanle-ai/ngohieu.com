@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html class="bc-html" lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinhomes Star City Thanh Hóa: mặt bằng, giá chuyển nhượng</title>
+<meta name="description" content="Vinhomes Star City Thanh Hóa: sa bàn 1.709 lô Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương, Mẫu Đơn, diện tích, hướng, giá rao.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="sa-ban.css?v=1">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
+<!-- SEO -->
+<link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-Star-City/">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://ngohieu.com/du-an/Vinhomes-Star-City/"><meta property="og:title" content="Vinhomes Star City Thanh Hóa: mặt bằng, giá chuyển nhượng"><meta property="og:description" content="Vinhomes Star City Thanh Hóa: sa bàn 1.709 lô Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương, Mẫu Đơn, diện tích, hướng, giá rao.">
+<meta property="og:image" content="https://ngohieu.com/du-an/Vinhomes-Star-City/anh-star-city.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Vinhomes Star City Thanh Hóa", "alternateName": ["Vinhomes Star City", "Vinhomes Thanh Hóa"], "description": "Vinhomes Star City Thanh Hóa: sa bàn 1.709 lô Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương, Mẫu Đơn, diện tích, hướng, giá rao.", "image": "https://ngohieu.com/du-an/Vinhomes-Star-City/anh-star-city.jpg", "url": "https://ngohieu.com/du-an/Vinhomes-Star-City/", "address": {"@type": "PostalAddress", "addressLocality": "Phường Hạc Thành, Thanh Hóa", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Vinhomes Star City", "item": "https://ngohieu.com/du-an/Vinhomes-Star-City/"}]}</script>
+<!-- /SEO -->
+</head>
+<body class="bc bc-c">
+<header class="top"><h1 class="brand">VINHOMES<br>STAR CITY</h1>
+<nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#phan-khu">Phân khu</a><a href="#tien-ich">Tiện ích</a><a href="#gia">Giá</a><a href="#danh-sach">1.709 lô</a><a href="#vi-tri">Vị trí</a></nav>
+<form id="f"><input id="q" placeholder="Mã căn, ví dụ HH9-45" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form></header>
+<main>
+<section class="sb" id="sa-ban" aria-label="Sa bàn trên ảnh vệ tinh">
+<div id="khung"><div id="map"></div>
+<div id="ct"><label id="mo" hidden>Độ đậm<input type="range" min="20" max="100" value="100" aria-label="Độ đậm của mặt bằng"></label>
+<div class="nh"><button type="button" id="bv" class="on">Vệ tinh</button><button type="button" id="bm">Mặt bằng</button></div>
+<div class="nh"><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button><button type="button" id="br">Toàn cảnh</button><button type="button" id="bf">Phóng to</button></div></div></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div id="panel" class="bc-tt">
+<div id="card" aria-live="polite"></div>
+<div><h3>Lọc căn</h3><div class="chips" id="khu" role="group" aria-label="Phân khu"></div><div class="chips" id="loai" role="group" aria-label="Loại hình"></div><div class="chips" id="huong" role="group" aria-label="Hướng phía đường"></div><p id="kq" class="mut" aria-live="polite" style="margin:0"></p></div>
+</div></section>
+
+<section class="sec" id="tong-quan"><h2>Khu đô thị 147,5 ha phong cách châu Âu bên sông Mã, TP. Thanh Hóa cũ</h2>
+<div class="so"><div><b>147,5 ha</b><span>tổng diện tích đất</span></div><div><b>1.557 căn</b><span>thấp tầng theo công bố ban đầu</span></div><div><b>5 phân khu</b><span>Pháp, Hy Lạp, Ý, Monaco</span></div><div><b>21%</b><span>mật độ xây dựng</span></div></div>
+<div class="hai"><table><tbody>
+<tr><th scope="row">Chủ đầu tư</th><td>Vinhomes, Tập đoàn Vingroup</td></tr>
+<tr><th scope="row">Vị trí</th><td>Đại lộ Lê Lợi, phường Hạc Thành, tỉnh Thanh Hóa (trước là phường Đông Hải, Đông Hương, TP. Thanh Hóa)</td></tr>
+<tr><th scope="row">Ra mắt</th><td>Tháng 4/2018</td></tr>
+<tr><th scope="row">Bàn giao</th><td>Các căn đầu tiên từ tháng 12/2018. Hướng Dương mở bán tháng 9/2021, Mẫu Đơn mở bán tháng 12/2021</td></tr>
+<tr><th scope="row">Sở hữu</th><td>Sổ đỏ lâu dài</td></tr>
+<tr><th scope="row">Tiêu chuẩn bàn giao</th><td>Thô bên trong, hoàn thiện mặt ngoài</td></tr>
+<tr><th scope="row">Tình trạng</th><td>Thấp tầng đang giao dịch chuyển nhượng; chủ đầu tư triển khai thêm các tòa căn hộ</td></tr>
+</tbody></table>
+<div><h3>Các dòng sản phẩm thấp tầng</h3><div class="scroll"><table><thead><tr><th>Loại hình</th><th class="n">Diện tích đất</th><th class="n">Mật độ</th><th class="n">Số tầng</th></tr></thead><tbody><tr><td>Biệt thự đơn lập, song lập</td><td class="n">145 – 544 m²</td><td class="n">35 – 50%</td><td class="n">3,5 – 4,5</td></tr><tr><td>Nhà vườn</td><td class="n">144 – 225 m²</td><td class="n">khoảng 75%</td><td class="n">4</td></tr><tr><td>Liền kề</td><td class="n">72 – 120 m²</td><td class="n">75 – 80%</td><td class="n">4</td></tr><tr><td>Shophouse</td><td class="n">120 – 219 m²</td><td class="n">khoảng 75%</td><td class="n">4,5</td></tr></tbody></table></div>
+<p class="mut" style="margin-top:12px">Khoảng diện tích theo công bố chung. Từng lô trên bản vẽ có thể nằm ngoài khoảng này, nhất là căn góc.</p>
+<h3 style="margin-top:22px">Số lô theo phân khu</h3><div class="scroll" id="coCau"></div><p class="mut" style="margin-top:8px">Đếm từng lô trên các mặt bằng phân khu của chủ đầu tư, loại hình theo màu bản vẽ. Tổng cao hơn con số 1.557 căn công bố ban đầu.</p></div></div></section>
+
+<section class="sec x" id="phan-khu"><h2>Năm phân khu, bốn phong cách kiến trúc</h2>
+<div class="khu4">
+<article><h3>Hoa Hồng</h3><p>Kiến trúc Pháp. Phân khu lớn nhất, có đủ shophouse, liền kề, nhà vườn, song lập và đơn lập. Nằm hai bên Đại lộ Châu Âu, gần Vinschool.</p><button type="button" data-khu="HH">Xem Hoa Hồng trên sa bàn</button></article>
+<article><h3>Nguyệt Quế</h3><p>Kiến trúc Hy Lạp. Nằm hai bên Đại lộ Châu Âu, có bể bơi và sân chơi ở giữa, kề vườn hồ 1 và vườn hồ 2.</p><button type="button" data-khu="NQ">Xem Nguyệt Quế trên sa bàn</button></article>
+<article><h3>Phong Lan</h3><p>Kiến trúc Ý, 205 biệt thự song lập và đơn lập. Nằm giữa dự án, nước bao quanh, nhiều căn có kênh sau nhà.</p><button type="button" data-khu="PL">Xem Phong Lan trên sa bàn</button></article>
+<article><h3>Hướng Dương</h3><p>Phong cách Ý, 274 căn: 84 đơn lập và 190 song lập. Giáp đại lộ Hùng Vương, có bể bơi riêng, các nhánh nhà vươn ra mặt nước.</p><button type="button" data-khu="HD">Xem Hướng Dương trên sa bàn</button></article>
+<article><h3>Mẫu Đơn</h3><p>Phong cách Monaco, 231 căn: 74 đơn lập, 78 song lập, 79 liền kề. Phân khu thấp tầng ra sau cùng, có bể bơi và công viên riêng.</p><button type="button" data-khu="MD">Xem Mẫu Đơn trên sa bàn</button></article>
+</div></section>
+
+<section class="sec" id="tien-ich"><h2>Mặt bằng tổng thể và các cụm tiện ích</h2>
+<button type="button" class="anh" data-z="mat-bang-tong-the.jpg" data-t="Tổng mặt bằng Vinhomes Star City"><img src="mat-bang-nho.webp" data-net="mat-bang-tong-the.jpg" width="1700" height="1459" loading="lazy" alt="Tổng mặt bằng Vinhomes Star City Thanh Hóa với số căn, diện tích từng lô và số hiệu cụm tiện ích"></button>
+<p style="margin:14px 0 20px;display:flex;flex-wrap:wrap;gap:10px"><a class="nut" href="mat-bang-tong-the.jpg" download="Mat-bang-Vinhomes-Star-City.jpg">Tải tổng mặt bằng</a> <button type="button" class="nut" data-z="mat-bang-mau-don.jpg" data-t="Mặt bằng phân khu Mẫu Đơn">Xem mặt bằng Mẫu Đơn</button></p>
+<ul class="ct11">
+<li><b>0</b><div><strong>Đại lộ Châu Âu</strong><span>Trục giữa dự án nối đại lộ Nam Sông Mã với đại lộ Hùng Vương, hai bên là shophouse</span></div></li>
+<li><b>1</b><div><strong>Vườn hồ 1, cạnh Nguyệt Quế</strong><span>Đường dạo ven hồ, gym ngoài trời, bãi cỏ, quảng trường và vườn hoa, thềm ngắm cảnh, vườn BBQ, khu picnic</span></div></li>
+<li><b>2</b><div><strong>Vườn hồ 2</strong><span>Nhà hàng ven hồ, quảng trường, sân cầu lông, khu học ngoài trời, gym, sân chơi trẻ em, vườn BBQ, chòi nghỉ</span></div></li>
+<li><b>3</b><div><strong>Vườn hồ 3</strong><span>Thềm ngắm cảnh, vườn hoa, đường dạo ven hồ, chỗ để xe</span></div></li>
+<li><b>4</b><div><strong>Vườn hồ 4 và sân thể thao</strong><span>Sân tennis, sân bóng rổ, gym ngoài trời, bãi cỏ, bậc thềm ven hồ, đường dạo</span></div></li>
+<li><b>5</b><div><strong>Sân chơi giữa Hoa Hồng</strong><span>Sân bóng rổ, gym ngoài trời, sân chơi trẻ em, bãi cỏ, đường dạo</span></div></li>
+<li><b>6</b><div><strong>Vườn Châu Âu</strong><span>Sân cầu lông, giàn hoa, chòi nghỉ, sân chơi trẻ em, vườn hoa và cảnh quan nước</span></div></li>
+<li><b>7</b><div><strong>Bể bơi Nguyệt Quế</strong><span>Bể bơi phong cách resort, sân chơi trẻ em, quảng trường và cảnh quan nước, trong khu Nguyệt Quế</span></div></li>
+<li><b>8</b><div><strong>Công viên Mẫu Đơn và Phong Lan</strong><span>Bể bơi Mẫu Đơn, sân chơi, vườn dạo, sân thể thao nhỏ</span></div></li>
+</ul>
+<p class="mut" style="margin-top:20px">Theo mặt bằng tiện ích của chủ đầu tư, hạng mục thực tế có thể được điều chỉnh. Trong khu còn có trường Vinschool và phòng khám Vinmec.</p></section>
+
+<section class="sec x" id="gia"><h2>Giá chuyển nhượng tham khảo</h2>
+<div class="hai l"><div class="scroll"><table><thead><tr><th>Loại hình</th><th class="n">Diện tích đất</th><th class="n">Giá rao</th></tr></thead><tbody>
+<tr><td>Liền kề</td><td class="n">72 – 120 m²</td><td class="n"><b>5,7 – 9,5 tỷ</b></td></tr>
+<tr><td>Shophouse mặt đại lộ</td><td class="n">khoảng 72 m²</td><td class="n"><b>7,1 – 7,6 tỷ</b></td></tr>
+<tr><td>Liền kề trục Hoa Hồng, có thang máy</td><td class="n">khoảng 122 m²</td><td class="n"><b>khoảng 17,8 tỷ</b></td></tr>
+<tr><td>Biệt thự song lập</td><td class="n">145 – 180 m²</td><td class="n"><b>10 – 13 tỷ</b></td></tr>
+<tr><td>Biệt thự đơn lập</td><td class="n">trên 300 m²</td><td class="n"><b>từ khoảng 16 tỷ</b></td></tr>
+</tbody></table></div>
+<div><p>Đây là mức rao trên tin đăng công khai, tháng 10/2026, không phải giá giao dịch. Giá thật khác nhau theo vị trí, hướng, căn còn thô hay đã hoàn thiện, có thang máy hay không.</p><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi quỹ căn hiện có qua Zalo</a></div></div></section>
+
+<section class="sec" id="danh-sach"><h2>Danh sách 1.709 lô</h2><p class="mut">Bấm mã căn để xem vị trí trên sa bàn, bấm tiêu đề cột để xếp theo diện tích. Bộ lọc của sa bàn cũng áp dụng cho bảng này.</p><div id="bang"></div></section>
+
+<section class="sec x" id="vi-tri"><div class="hai l"><button type="button" class="anh" data-z="vi-tri.webp" data-t="Bản đồ vị trí"><img src="vi-tri.webp" width="1600" height="998" loading="lazy" alt="Bản đồ vị trí Vinhomes Star City giữa đại lộ Hùng Vương, đại lộ Nam Sông Mã và quốc lộ 1A, Thanh Hóa"></button>
+<div><h2>Ba mặt giáp Lê Lợi, Hùng Vương và Nam Sông Mã</h2><p>Đại lộ Lê Lợi là quốc lộ 1A, qua cầu Nguyệt Viên ra phía Bắc. Phía đông là sông Mã, siêu thị Big C ở bên kia quốc lộ 1A.</p><p>Ga Thanh Hóa cách khoảng 4,5 km, biển Sầm Sơn cách khoảng 10 km.</p><a class="nut r" href="https://www.google.com/maps/dir/?api=1&destination=19.8150,105.8030" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a></div></div></section>
+<section id="taiLieu"></section>
+<section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Mã căn, số căn, diện tích và loại hình lấy từ tổng mặt bằng và mặt bằng phân khu của chủ đầu tư. Hoa Hồng, Nguyệt Quế: bản vẽ ghi số căn và tên đường, mã ghép theo cách gọi này (Hoa Hồng 9 số 45 là HH9-45). Căn có dấu ≈ đọc từ bản vẽ chữ nhỏ. Ranh lô được căn theo mái nhà trên ảnh vệ tinh, hướng đo trên bản đồ, đều mang tính tham khảo. Diện tích và thông số chính thức theo hợp đồng và sổ của từng căn.</p></section>
+</main>
+<div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ"><div><b></b><button type="button" data-k="0.8" aria-label="Thu nhỏ">−</button><button type="button" data-k="1.25" aria-label="Phóng to">+</button><button type="button" data-d>Đóng</button></div><div class="cu"><img alt=""></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="module" src="sa-ban.js?v=1"></script>
+<script src="/assets/net-anh.js?v=1" defer></script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=1"></script>
+</body>
+</html>

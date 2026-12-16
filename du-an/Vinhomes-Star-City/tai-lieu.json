@@ -1,0 +1,19 @@
+{
+ "phoi_canh": [
+  {"ten": "Đại lộ Châu Âu", "anh": "pc/dai-lo-chau-au.webp", "tai": "pc/dai-lo-chau-au.webp"},
+  {"ten": "Toàn cảnh dự án bên sông Mã", "anh": "pc/toan-canh.webp", "tai": "pc/toan-canh.webp"},
+  {"ten": "Phân khu Hoa Hồng", "anh": "pc/hoa-hong.webp", "tai": "pc/hoa-hong.webp"},
+  {"ten": "Phân khu Nguyệt Quế", "anh": "pc/nguyet-que.webp", "tai": "pc/nguyet-que.webp"},
+  {"ten": "Phân khu Hướng Dương", "anh": "pc/huong-duong.webp", "tai": "pc/huong-duong.webp"},
+  {"ten": "Đơn lập Phong Lan", "anh": "pc/phong-lan.webp", "tai": "pc/phong-lan.webp"},
+  {"ten": "Đơn lập Mẫu Đơn", "anh": "pc/mau-don.webp", "tai": "pc/mau-don.webp"},
+  {"ten": "Liền kề Hoa Hồng", "anh": "pc/lien-ke.webp", "tai": "pc/lien-ke.webp"},
+  {"ten": "Shophouse Đại lộ Châu Âu", "anh": "pc/shophouse.webp", "tai": "pc/shophouse.webp"},
+  {"ten": "Vườn Châu Âu", "anh": "pc/vuon-chau-au.webp", "tai": "pc/vuon-chau-au.webp"},
+  {"ten": "Đường dạo ven hồ", "anh": "pc/ven-ho.webp", "tai": "pc/ven-ho.webp"},
+  {"ten": "Bể bơi", "anh": "pc/be-boi.webp", "tai": "pc/be-boi.webp"},
+  {"ten": "Sân chơi trẻ em", "anh": "pc/san-choi.webp", "tai": "pc/san-choi.webp"}
+ ],
+ "csbh": [],
+ "csbh_note": "Chủ đầu tư đã bán các căn thấp tầng, hiện là giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}

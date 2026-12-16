@@ -3,7 +3,7 @@
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"P2-25.12":{"tt":"con|check|ban","gia":16000,"ghi_chu":""},"P6A-20.05":{...}}} – gia tính theo triệu. Không đưa tên đại lý.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=5';
+import { toNuoc } from '/assets/mat-nuoc.js?v=6';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const so = v => Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const TEN = { 1: '1 phòng ngủ', 2: '2 phòng ngủ', 3: '3 phòng ngủ', 4: '4 phòng ngủ', P: 'Penthouse' }, MPN = { 1: '#f7c98b', 2: '#a9d8ee', 3: '#d5b9e2', 4: '#f5a3a0', P: '#e6cf7a' };

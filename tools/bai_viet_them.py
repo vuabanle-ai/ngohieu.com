@@ -981,4 +981,40 @@ dict(
  faq=[('The Matrix One Premium ở đâu?','Ở ngã tư Lê Quang Đạo – Mễ Trì, phường Từ Liêm, Hà Nội, đối diện công viên và hồ điều hòa 14 ha.'),
       ('The Matrix One Premium có bao nhiêu căn?','Dự án có 990 sản phẩm trong 2 tòa The Luxe và The Elite, gồm căn hộ, duplex, penthouse và shop khối đế.'),
       ('Khi nào The Matrix One Premium bàn giao?','Tài liệu chủ đầu tư ghi dự kiến quý 3/2027.')]),
+dict(
+ dir='Vinhomes-Star-City', name='Vinhomes Star City Thanh Hóa', short='Vinhomes Star City', alt='Đại lộ Châu Âu trong khu đô thị Vinhomes Star City Thanh Hóa',
+ title='Vinhomes Star City Thanh Hóa ở đâu? 5 phân khu, diện tích, pháp lý',
+ desc='Tổng quan Vinhomes Star City Thanh Hóa 147,5 ha: vị trí, 5 phân khu Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương, Mẫu Đơn, tiện ích, pháp lý.',
+ img='/du-an/Vinhomes-Star-City/anh-star-city.jpg', area='Phường Hạc Thành, Thanh Hóa',
+ kv=[('Chủ đầu tư','Vinhomes, Tập đoàn Vingroup'),('Vị trí','Đại lộ Lê Lợi, phường Hạc Thành, tỉnh Thanh Hóa'),('Quy mô','147,5 ha, mật độ xây dựng 21%'),('Sản phẩm','Đơn lập, song lập, nhà vườn, liền kề, shophouse'),('Số căn công bố','1.557 căn thấp tầng'),('Phân khu','Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương, Mẫu Đơn'),('Tiện ích','Vinschool, phòng khám Vinmec, bể bơi, hồ cảnh quan, sân tennis, bóng rổ, cầu lông'),('Pháp lý','Sổ đỏ lâu dài'),('Bàn giao','Các căn đầu tiên từ tháng 12/2018'),('Tình trạng','Thấp tầng giao dịch chuyển nhượng')],
+ body='''
+<h2>Vinhomes Star City ở đâu?</h2>
+<p>Dự án nằm trên đại lộ Lê Lợi (quốc lộ 1A), phường Hạc Thành, tỉnh Thanh Hóa, trước đây là phường Đông Hải và Đông Hương của TP. Thanh Hóa. Ba mặt giáp đại lộ Lê Lợi, đại lộ Hùng Vương và đại lộ Nam Sông Mã, gần sông Mã và trung tâm hành chính.</p>
+<p>Ga Thanh Hóa cách khoảng 4,5 km, biển Sầm Sơn cách khoảng 10 km.</p>
+<h2>Các loại nhà và diện tích</h2>
+<ul>
+<li><b>Liền kề</b>: đất 72 – 120 m², 4 tầng, chủ yếu ở Hoa Hồng.</li>
+<li><b>Shophouse</b>: đất 120 – 219 m², 4,5 tầng, dọc Đại lộ Châu Âu và các trục chính.</li>
+<li><b>Nhà vườn</b>: 160 căn, đất 144 – 225 m², 4 tầng, chỉ có ở Hoa Hồng.</li>
+<li><b>Biệt thự song lập, đơn lập</b>: đất 145 – 544 m², 3,5 – 4,5 tầng, có ở cả năm phân khu.</li>
+</ul>
+<p>Đây là khoảng diện tích công bố chung, từng lô có thể khác. Số chính thức theo hợp đồng và sổ.</p>
+<h2>Năm phân khu</h2>
+<ul>
+<li><b>Hoa Hồng</b>: kiến trúc Pháp, có đủ các loại nhà, nằm hai bên Đại lộ Châu Âu.</li>
+<li><b>Nguyệt Quế</b>: kiến trúc Hy Lạp, kề vườn hồ, có bể bơi.</li>
+<li><b>Phong Lan</b>: kiến trúc Ý, biệt thự có nước bao quanh ở giữa dự án.</li>
+<li><b>Hướng Dương</b>: phong cách Ý, 274 căn gồm 84 đơn lập và 190 song lập, mở bán tháng 9/2021.</li>
+<li><b>Mẫu Đơn</b>: phong cách Monaco, 231 căn gồm 74 đơn lập, 78 song lập, 79 liền kề, mở bán tháng 12/2021.</li>
+</ul>
+<p>Gõ mã căn trên <a href="/du-an/Vinhomes-Star-City/">sa bàn Vinhomes Star City</a> để xem vị trí, diện tích, hướng và tải tổng mặt bằng.</p>
+<h2>Tiện ích</h2>
+<p>Trong khu có trường Vinschool, phòng khám Vinmec, bể bơi ở Nguyệt Quế, Hướng Dương và Mẫu Đơn, các hồ cảnh quan, vườn BBQ, sân tennis, bóng rổ, cầu lông và sân chơi trẻ em.</p>
+<h2>Pháp lý và bàn giao</h2>
+<p>Nhà thấp tầng sở hữu lâu dài, bàn giao thô bên trong và hoàn thiện mặt ngoài. Khi mua lại nên xem sổ gốc, tình trạng thế chấp và lịch trả nợ vay của căn.</p>
+<h2>Mua nhà Vinhomes Star City chuyển nhượng</h2>
+'''+CHUYEN_NHUONG.replace('tùy tầng, hướng','tùy vị trí, hướng'),
+ faq=[('Vinhomes Star City Thanh Hóa ở đâu?','Trên đại lộ Lê Lợi, phường Hạc Thành, tỉnh Thanh Hóa, giáp đại lộ Hùng Vương và đại lộ Nam Sông Mã.'),
+      ('Vinhomes Star City có bao nhiêu phân khu?','Năm phân khu thấp tầng: Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương và Mẫu Đơn.'),
+      ('Vinhomes Star City có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
 ]

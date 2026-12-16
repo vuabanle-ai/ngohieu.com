@@ -1,4 +1,4 @@
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=5';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=6';
 // Sa bàn Vinhomes Imperia Hải Phòng trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 1.513 lô {m mã, k loại lk|bh|sl|dl, u phân khu, h hướng phía đường (độ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d m² đất theo bản vẽ. Không có d nghĩa là chưa có số chính thức: KHÔNG ghi số ước tính, x mẫu nhà, s m² sàn}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"VEN04-05":{"tt":"con|check|ban","gia":13400,"dt":144}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
