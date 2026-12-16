@@ -7,14 +7,15 @@
   - Tab "Quỹ độc quyền": giá HTLS, TTTĐ, TTS và tháng chính sách; dòng ẩn = đại lý đã rút. Căn có ở đây mà tab P1, P2 không còn hiện -> Check admin.
   - Lượt trước còn hàng, lượt này không còn -> đã bán.
 Bảng hàng ghi giá lẫn đơn vị (7.618 / 78803 / 14.382.652.896): đổi ra đồng bằng cách chọn bậc 10 cho đơn giá thông thủy nằm trong KHOANG.
-Không ghi tên đại lý vào tệp đưa lên web.  Dùng: python3 tools/auto_sync_essence_peak.py [tep.xlsx]
+Không ghi tên đại lý vào tệp đưa lên web.  Dùng: python3 tools/auto_sync_essence_peak.py [thư_mục_html_thử: p1.html, p2.html, th-p1.html, th-p2.html, dq.html]
 """
-import datetime, io, json, os, re, sys, unicodedata, urllib.request
-import openpyxl
+import datetime, json, os, re, sys, unicodedata, urllib.request
+from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'Lumiere-Essence-Peak', 'quy-hang.json')
 SHEET = '12_DHhdT2sUeC2QNuLxXWy4DFS6eMCeIOzZBKyF1-2IA'
+TAB = {'p1': 893133204, 'p2': 965052408, 'th-p1': 78146801, 'th-p2': 1924611262, 'dq': 206934518}
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
 KHOANG = (6e7, 5.5e8)      # đồng/m² thông thủy; hẹp hơn 10 lần nên chỉ có một bậc 10 hợp lệ
 LOAI = {'STUDIO': 'Studio', '1BR': '1PN', '1BR+': '1PN+', '2BR': '2PN', '2BR+': '2PN+', '2BR-LIFT': '2PN thang máy riêng', '3BR': '3PN', '3BR-LIFT': '3PN thang máy riêng',
@@ -44,31 +45,47 @@ def can2(v):
     return t.zfill(3 if t.endswith('A') else 2) if re.fullmatch(r'\d{1,2}A?', t) else None
 
 
-def tai(tep):
-    if tep: return open(tep, 'rb').read()
-    u = f'https://docs.google.com/spreadsheets/d/{SHEET}/export?format=xlsx'
-    d = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90).read()
-    if d[:2] != b'PK': raise RuntimeError('không tải được xlsx')
-    return d
+class Bang(HTMLParser):
+    """Trang xem (htmlview) của Google Sheets -> các dòng ô; ô gộp được điền cho cả vùng gộp, gop = ô nằm trong vùng gộp (trừ ô đầu)."""
+    def __init__(self):
+        super().__init__(); self.g, self.gop, self.treo, self.o = [], set(), {}, None
+    def lap(self):
+        r = self.g[-1]
+        while len(r) in self.treo:
+            c = len(r); n, v = self.treo.pop(c); self.gop.add((len(self.g) - 1, c)); r.append(v)
+            if n > 1: self.moi[c] = [n - 1, v]
+    def handle_starttag(self, t, a):
+        a = dict(a)
+        if t == 'tr': self.g.append([]); self.moi = {}
+        elif t == 'td' and self.g: self.lap(); self.o = ['', int(a.get('colspan') or 1), int(a.get('rowspan') or 1)]
+        elif t == 'br' and self.o: self.o[0] += ' '
+    def handle_data(self, d):
+        if self.o: self.o[0] += d
+    def handle_endtag(self, t):
+        if t == 'td' and self.o:
+            v, cs, rs = N(self.o[0]), self.o[1], self.o[2]; r = self.g[-1]
+            for k in range(cs):
+                if k: self.gop.add((len(self.g) - 1, len(r)))
+                if rs > 1: self.moi[len(r)] = [rs - 1, v]
+                r.append(v)
+            self.o = None
+        elif t == 'tr' and self.g: self.lap(); self.treo = self.moi
 
 
-def luoi(ws):
-    """Giá trị ô, ô gộp được điền cho cả vùng gộp; trả thêm bản gốc để biết ô nào thật sự có chữ."""
-    R, C = min(ws.max_row, 200), min(ws.max_column, 40)
-    g = [[ws.cell(r, c).value for c in range(1, C + 1)] for r in range(1, R + 1)]
-    goc = [x[:] for x in g]; gop = {}
-    for m in ws.merged_cells.ranges:
-        for r in range(m.min_row, min(m.max_row, R) + 1):
-            for c in range(m.min_col, min(m.max_col, C) + 1):
-                g[r - 1][c - 1] = ws.cell(m.min_row, m.min_col).value
-                if c > m.min_col: gop[r - 1, c - 1] = 1
-    return g, goc, gop
+def tai(ten, thu_muc):
+    """Chủ sheet tắt tải xuống nên đọc trang xem công khai, chỉ lấy các dòng đang hiện."""
+    if thu_muc: t = open(os.path.join(thu_muc, ten + '.html'), encoding='utf-8').read()
+    else: t = urllib.request.urlopen(urllib.request.Request(f'https://docs.google.com/spreadsheets/d/{SHEET}/htmlview/sheet?headers=true&gid={TAB[ten]}', headers=UA), timeout=90).read().decode('utf-8')
+    i, j = t.find('<tbody>'), t.rfind('</tbody>')
+    b = Bang(); b.feed(t[i + 7:j])
+    if len(b.g) < 10: raise SystemExit(f'Không đọc được tab {ten}, giữ nguyên')
+    return b.g, b.gop
 
 
-def doc_toa(ws, toa):
-    g, goc, gop = luoi(ws); nhom, quy, hd = [], {}, None
+def doc_toa(bg, toa):
+    g, gop = bg; nhom, quy, hd = [], {}, None
     for i, r in enumerate(g):
-        a = N(r[0]).upper()
+        a = N(r[0]).upper() if r else ''
         if a.startswith('TẦNG/CĂN'):
             hd = {'cot': [(j, can2(x)) for j, x in enumerate(r) if j and can2(x) and (i, j) not in gop]}; cur = None
         elif hd is None: continue
@@ -89,49 +106,49 @@ def doc_toa(ws, toa):
                 hd['ok'] = {x[0] for x in cur['c']}
             cur['t'].append(f)
             for j, c in hd['cot']:
-                v = goc[i][j]
+                v = r[j] if j < len(r) and (i, j) not in gop else ''
                 if N(v) and c in hd['ok']: quy[f'{toa}-{f:02d}-{c}'] = v
     return nhom, quy
 
 
-def doc_tong(ws, dt):
+def doc_tong(bg, dt):
     """Mã căn -> danh sách giá đầy đủ (cột "Giá bán gồm VAT và KPBT")."""
     out = {}
-    for r in ws.iter_rows(min_row=2, max_col=6, values_only=True):
+    for r in bg[0]:
+        if len(r) < 5: continue
         m = re.sub(r'\s', '', N(r[1])).upper()
         if m in dt and (p := tien(r[3], dt[m])): out.setdefault(m, []).append(p)
     return out
 
 
-def doc_dq(ws, dt):
+def doc_dq(bg, dt):
     out, cot = {}, {}
-    for row in ws.iter_rows(max_row=300):
-        low = [N(c.value).lower() for c in row]
+    for row in bg[0]:
+        low = [t.lower() for t in row]
         if any('mã căn' in t for t in low):
             cot = {k: next((i for i, t in enumerate(low) if p in t), None) for k, p in (('ma', 'mã căn'), ('vay', 'giá htls'), ('tttd', 'giá tttđ'), ('tts', 'giá tts'), ('cs', 'csbh'))}; continue
-        if not cot or ws.row_dimensions[row[0].row].hidden: continue
-        m = re.sub(r'\s', '', N(row[cot['ma']].value)).upper()
+        if not cot or len(row) < 12: continue
+        m = re.sub(r'\s', '', row[cot['ma']]).upper()
         if m not in dt: continue
-        o = {k: p for k in ('vay', 'tttd', 'tts') if cot[k] is not None and (p := tien(row[cot[k]].value, dt[m]))}
-        cs = row[cot['cs']].value if cot['cs'] is not None else None
-        t = cs.strftime('%m/%Y') if isinstance(cs, (datetime.date, datetime.datetime)) else N(cs).upper().lstrip('T')
+        o = {k: p for k in ('vay', 'tttd', 'tts') if cot[k] is not None and (p := tien(row[cot[k]], dt[m]))}
+        t = row[cot['cs']].upper().lstrip('T') if cot['cs'] is not None else ''
         if re.fullmatch(r'\d{1,2}/\d{4}', t): o['cs'] = t.zfill(7)
         out[m] = o
     return out
 
 
 def main():
-    wb = openpyxl.load_workbook(io.BytesIO(tai(sys.argv[1] if len(sys.argv) > 1 else None)), data_only=True)
-    tab = {N(w.title).lower(): w for w in wb.worksheets}
+    thu = sys.argv[1] if len(sys.argv) > 1 else None
+    tab = {k: tai(k, thu) for k in TAB}
     tang, can, quy, gia = {}, {}, {}, {}
     for toa, t in (('Y2', 'p1'), ('Y3', 'p2')):
         tang[toa], q = doc_toa(tab[t], toa); quy.update(q)
         for n in tang[toa]:
             for f in n['t']:
                 for c in n['c']: can[f'{toa}-{f:02d}-{c[0]}'] = {'loai': c[1], 'dt': c[3], 'tang': f}
-        gia.update(doc_tong(tab['bảng tổng hợp ' + t], {m: v['dt'] for m, v in can.items()}))
+        gia.update(doc_tong(tab['th-' + t], {m: v['dt'] for m, v in can.items()}))
     if len(can) < 1000 or not quy: raise SystemExit(f'Đọc thiếu ({len(can)} căn, {len(quy)} trong quỹ), giữ nguyên')
-    dq = doc_dq(tab['quỹ độc quyền'], {m: v['dt'] for m, v in can.items()})
+    dq = doc_dq(tab['dq'], {m: v['dt'] for m, v in can.items()})
     av, ck = {}, {}
     for m, v in quy.items():
         g = tien(v, can[m]['dt'])
