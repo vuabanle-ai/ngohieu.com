@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Tự cập nhật quỹ căn sa bàn Lumière Essence Peak (Y2 = Peak I, Y3 = Peak II) từ bảng hàng đại lý (công khai theo link).
+"""Tự cập nhật quỹ căn sa bàn Lumière Essence Peak (Y2 = Peak I, Y3 = Peak II) từ bảng hàng Joy Homes và các đại lý trong tab LEK của CHECK ĐL HUONG
+(tools/nguon_essence_peak.py đọc từng đại lý; cách ghép, cách loại quỹ cũ ghi ở hàm gop).
 
+Bảng Joy Homes (công khai theo link):
   - Tab "P1", "P2": bảng tầng × căn, mỗi nhóm tầng có khối tiêu đề riêng (mã căn, loại, DT tim, DT thông thủy, hướng, view).
     Ô có giá hoặc chữ "còn" = chưa bán, ô trống = không có trong bảng hàng. Giá gồm VAT và KPBT.
   - Tab "bảng tổng hợp P1/P2": giá đầy đủ từng căn (tab P1, P2 bị cắt bớt số lẻ).
@@ -11,6 +13,7 @@ Không ghi tên đại lý vào tệp đưa lên web.  Dùng: python3 tools/auto
 """
 import datetime, json, os, re, sys, unicodedata, urllib.request
 from html.parser import HTMLParser
+import nguon_essence_peak
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'Lumiere-Essence-Peak', 'quy-hang.json')
@@ -137,6 +140,48 @@ def doc_dq(bg, dt):
     return out
 
 
+def gop(can, joy, dq, nguon, cache):
+    """Ghép bảng Joy Homes với các đại lý còn cập nhật.
+    Còn hàng : có trong quỹ độc quyền ghi chính sách 4 tháng gần nhất; hoặc có ở bảng Joy Homes và được một bảng khác còn cập nhật xác nhận.
+    Check    : chỉ có ở bảng Joy Homes, hoặc đại lý giữ căn còn ghi chính sách cũ; đại lý ghi check admin; hoặc nơi này còn, nơi khác bôi đỏ.
+    Bỏ       : quỹ đại lý ghi chính sách cũ hơn 4 tháng mà không nơi nào khác còn."""
+    thang = lambda t: (lambda m, y: (NAY.year - y) * 12 + NAY.month - m)(*map(int, t.split('/')))
+    NAY = nguon_essence_peak.NAY; X = {k: {} for k in ('con', 'check', 'cu', 'ban')}; luoi, thuan, G, gl = {}, {}, {}, {}
+    for ten, c in nguon.items():
+        for m, st, q, tho in c['dong']:
+            if m not in can: print('bỏ mã lạ', m, ten, file=sys.stderr); continue
+            X[st].setdefault(m, []).append(ten)
+            if st in ('con', 'check') and q: G.setdefault(m, []).append(((st == 'con', 'gia' in q, len(q)), q))
+            if tho: thuan.setdefault(m, tho)
+        for m, g in c['luoi'].items():
+            luoi.setdefault(m, []).append(ten)
+            if c.get('luoi_vat'): gl[m] = g
+    for c in nguon.values():
+        for m, g in (c.get('thuan') or {}).items(): thuan.setdefault(m, g)
+    dqj = {m for m, o in dq.items() if o.get('cs') and thang(o['cs']) <= nguon_essence_peak.THANG}
+    av, ck, sai = {}, {}, 0
+    for m in sorted(set(joy) | set(dq) | set(X['con']) | set(X['check'])):
+        src = list(dict.fromkeys(X['con'].get(m, []) + X['check'].get(m, []))); g = {}
+        if m in G: g = max(G[m], key=lambda x: x[0])[1]
+        elif m in dqj: g = dq[m]
+        hop = lambda x: all(a <= g[k] / x <= b for k, (a, b) in nguon_essence_peak.KHOANG.items() if k in g)
+        if 'gia' not in g and (joy.get(m) or gl.get(m)):
+            t, j = thuan.get(m), joy.get(m)      # chỉ nhận giá Joy Homes khi đúng là giá gồm VAT và KPBT (khoảng 1,12 lần giá chưa VAT)
+            if j and t and 1.09 <= j / t <= 1.14 and hop(j): g = {**g, 'gia': j}
+            elif gl.get(m) and hop(gl[m]) and (not t or 1.09 <= gl[m] / t <= 1.14): g = {**g, 'gia': gl[m]}; sai += bool(j)
+            elif j and not t and hop(j): g = {**g, 'gia': j, 'gc': 1}      # chưa có gì để kiểm lại
+            else: sai += bool(j)
+        if m in joy or m in dqj: src = src + ['Joy Homes']
+        if m not in joy and m not in X['con'] and m not in X['check'] and m not in dqj: continue
+        con = m in X['con'] or m in dqj or (m in joy and m not in X['cu'] and (m in X['check'] or m in luoi))
+        x = {**can[m], **g, 'src': src}
+        if con and m not in X['ban']: av[m] = x
+        else: ck[m] = x
+    print(f"Joy Homes {len(joy)} căn: {sum(m in av for m in joy)} được xác nhận, {sum(m in ck for m in joy)} chờ check · bỏ {sai} giá sai loại · chính sách cũ {len(X['cu'])} căn")
+    nguon_essence_peak.luu(cache)
+    return av, ck, X['ban']
+
+
 def main():
     thu = sys.argv[1] if len(sys.argv) > 1 else None
     tab = {k: tai(k, thu) for k in TAB}
@@ -149,19 +194,20 @@ def main():
         gia.update(doc_tong(tab['th-' + t], {m: v['dt'] for m, v in can.items()}))
     if len(can) < 1000 or not quy: raise SystemExit(f'Đọc thiếu ({len(can)} căn, {len(quy)} trong quỹ), giữ nguyên')
     dq = doc_dq(tab['dq'], {m: v['dt'] for m, v in can.items()})
-    av, ck = {}, {}
+    joy = {}
     for m, v in quy.items():
         g = tien(v, can[m]['dt'])
         if g and (gan := [p for p in gia.get(m, []) if abs(p / g - 1) < .011]): g = gan[0]      # lấy số đầy đủ của đúng giá đang hiện
-        av[m] = {**can[m], **({'gia': g} if g else {}), **dq.get(m, {}), **({'dq': 1} if m in dq else {})}
-    for m, o in dq.items():
-        if m not in av: ck[m] = {**can[m], **o, 'dq': 1}
+        joy[m] = g
+    av, ck, ban = gop(can, joy, dq, *nguon_essence_peak.doc(thu))
     cu = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     nay = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7)))
     sd = {m: v for m, v in (cu.get('sold') or {}).items() if m in can and m not in av and m not in ck}
     for k in ('available', 'check'):
         for m, v in (cu.get(k) or {}).items():
-            if m in can and m not in av and m not in ck: sd[m] = {**can[m], **({'gia': v['gia']} if v.get('gia') else {}), 'since': nay.strftime('%d/%m/%Y')}
+            if m in can and m not in av and m not in ck and m not in ban: sd[m] = {**can[m], **({'gia': v['gia']} if v.get('gia') else {}), 'since': nay.strftime('%d/%m/%Y')}
+    for m in ban:
+        if m not in av and m not in ck: sd[m] = {**can[m], 'why': 'đại lý bôi đỏ: ' + ', '.join(ban[m]), **({'since': sd[m]['since']} if sd.get(m, {}).get('since') else {})}
     s = lambda d: dict(sorted(d.items())); os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({'updated': nay.strftime('%H:%M %d/%m/%Y'), 'tang': tang, 'available': s(av), 'check': s(ck), 'sold': s(sd)}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'{len(can)} căn · {len(av)} còn ({sum("gia" in v for v in av.values())} có giá) · {len(ck)} check · {len(sd)} đã bán · độc quyền {len(dq)}')

@@ -1,0 +1,19 @@
+{
+ "_ghi_chu": "Nguồn quỹ căn sa bàn Lumière Essence Peak = bảng hàng Joy Homes + các link đại lý ở tab 'LEK' của sheet CHECK ĐL HUONG (anh Hiếu chỉ định 17/12/2026, yêu cầu loại quỹ lâu không cập nhật). dq: tab quỹ độc quyền; luoi: bảng tầng quỹ chung, chỉ dùng để xác nhận căn của Joy Homes (luoi_vat: bảng ghi rõ giá đã gồm VAT và KPBT); gia: bảng giá chưa VAT, chỉ dùng để kiểm giá. Tab hoặc dòng bị đại lý ẩn = đã rút. doi: ngày sửa cuối thấy trên Drive khi thêm nguồn.",
+ "_da_loai": "Không sửa quá 3 tháng: Galaxy (14/01), Phú Gia (12/08), Tân Long (17/08), NSL (30/05), QL (15/04), BH (27/01), 5S (23/04, đã vào thùng rác), MW (10/04), Tân Hương Phát (thư mục PTG, 01/06). Không mở được: Ellie, Phúc Lộc AHS, An Holding, Wonderhomes, Novasky, SSM, Vinsland (bom.so), TP.Land (vnshort), Thiên Phúc, Future Homes. Đông Đô: trang riêng, không ghi ngày. Mai Việt: hết.",
+ "nguon": [
+  {"ten": "NewWay", "id": "1--uBjhPBvh0W8nES36QJA--aosu7SjxD", "doi": "2026-12-15", "dq": ["ĐQ"], "luoi": {"Y2-PEAK1": "Y2", "Y3-PEAK2": "Y3"}, "luoi_vat": 1},
+  {"ten": "Trường Phát", "id": "1NPZwW-N-1gBal_1pxqiPs2Xb0pEXEGM_", "doi": "2026-12-14", "dq": ["Quỹ LEK"], "gia": ["CHI TIẾT"]},
+  {"ten": "Elite Capital", "id": "1OSgmuneY--MvAT2hKvtXYeN0MFY0cYxlGnlN0AWS624", "doi": "2026-12-16", "dq": ["LEK"]},
+  {"ten": "HD Homes", "id": "1T1aDS2Os2yFEuxS8SaXunNSnkZn5B3Fc", "doi": "2026-12-15", "dq": ["Quỹ ĐQ LEK"]},
+  {"ten": "Đất Việt", "id": "1ufc-I-cTJ5DiOAPMA7U5PwUQm46s7fKArR8pIqn6BBY", "doi": "2026-12-15", "dq": ["BH"]},
+  {"ten": "EG", "id": "1RrJ-ptyhOkTKRqYOlcqf8AE7jCkypzQ4QMm-GR4V7gY", "doi": "2026-12-14", "dq": ["LEK"]},
+  {"ten": "ATD", "id": "1UJM7hfboFTZ7_gvTtsoWzRO4UCxcYUZhJNKS5paoqcM", "doi": "2026-12-01", "dq": ["Độc quyền TOÀ PEAK I"], "luoi": {"TOÀ PEAK I": "Y2", "TOÀ PEAK II": "Y3"}, "gia": ["Bảng giá chi tiết"]},
+  {"ten": "Mayhomes", "id": "1lTw7aoAQtibVVgLqCylpFH_fKO1fvAetREPiQM9PtCs", "doi": "2026-10-21", "dq": ["PEAK 1", "PEAK 2"]},
+  {"ten": "VSL", "id": "1zc4S1zELshpf3kL5OfVZIe2KMo3z9wkrk3zt8Ux3zE4", "doi": "2026-09-22", "dq": ["Mas-Bảng hàng ĐQ"]},
+  {"ten": "Homeplus", "id": "1JcPb_YG_84qXsxk0rR9OqpjY4bnlDmI_", "doi": "2026-12-15", "dq": ["ĐQ LEK"]},
+  {"ten": "Thành Phát", "id": "1TXdAH40mUrMK-kPUSNAbQHDjKojquOYiYPwJr-ebQtI", "doi": "2026-12-14", "dq": ["Quỹ ĐQ- MEL - LEK"]},
+  {"ten": "Cella", "id": "1eZisr46qomH5mGi6jOKA-OOboyJhuaF4", "doi": "2026-12-15", "dq": ["LEK-ĐQ", "Y3-LEK", "Y1-LEK"]},
+  {"ten": "MD Land", "id": "1X8QiskRQwiv6Ho8izxWj0Sg9UWWCMW90", "doi": "2026-12-13", "dq": ["LEK"]}
+ ]
+}

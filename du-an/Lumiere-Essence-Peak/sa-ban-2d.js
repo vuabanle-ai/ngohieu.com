@@ -24,7 +24,7 @@ function veTang(){let a='';const ds=[];
     const[p,q,,r]=u10(T.khung);a+=`<image href="mb/${N.mb}.webp?v=1" x="${p[0]}" y="${p[1]}" width="${q[0]-p[0]}" height="${r[1]-p[1]}" preserveAspectRatio="none"/>`;const D=[];
     N.o.forEach((o,i)=>{const c=O[t][S.f][i];if(!c||c[0]==='-')return;const ma=`${t}-${p2(S.f)}-${c[0]}`,[st,e]=lay(ma),mo=(S.toa&&S.toa!==t)||!hop(c[1]);
       a+=`<path class="u ${mo?'mo':''}${ma===S.ma?' on':''}" data-m="${ma}" d="${d10(o.p)}" style="fill:${mo?'#fff':MC[st]||'#fff'};fill-opacity:${mo?.6:st==='na'?0:.22};stroke:${ma===S.ma?'#e31b23':'#22262a'};stroke-width:${ma===S.ma?7:2}" tabindex="${st==='na'?-1:0}" role="button" aria-label="${ma}, ${c[1]}, ${TT[st]}"><title>${ma}</title></path>`;
-      D.push({ma,ten:c[0],phu:st==='na'?so(c[3])+' m²':e.gia||e.tts?ty(e.gia||e.tts,2):st==='con'?'Còn':'Check',tt:ma===S.ma?st+' on':st==='na'?'':st,uu:st==='na'?3:1,mo,p:u10(o.p)})});ds.push(D)}
+      D.push({ma,ten:c[0],phu:st==='na'?so(c[3])+' m²':e.gia||e.vay?ty(e.gia||e.vay,2):st==='con'?'Còn':'Check',tt:ma===S.ma?st+' on':st==='na'?'':st,uu:st==='na'?3:1,mo,p:u10(o.p)})});ds.push(D)}
   $('gc').innerHTML=a;NN.dat([S.f,S.toa,S.loai,S.ma].join(),ds);ap();
   const n=CO.filter(m=>CAN[m].f===S.f).length;$('tieu').innerHTML=`Tầng ${S.f}<small>${n?`${n} căn trong bảng hàng`:'Chưa có căn trong bảng hàng'}</small>`;
   document.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',+x.dataset.f===S.f));
@@ -54,11 +54,11 @@ new ResizeObserver(()=>vua(S.xem)).observe(M);
 
 // ---------- thẻ căn ----------
 function chon(ma,dua){const u=CAN[ma];if(!u)return;const[st,e]=lay(ma);S.f=u.f;S.ma=ma;if(S.toa&&S.toa!==u.t)S.toa='';veTang();if(dua&&nho())vua(u.t);
- const d=[],g=st==='ban'||st==='na'?{}:e;if(g.gia)d.push(['Giá gồm VAT, KPBT',ty(g.gia),'big']);
+ const d=[],g=st==='ban'||st==='na'?{}:e;if(g.gia)d.push([g.gc?'Giá trên bảng hàng':'Giá gồm VAT, KPBT',ty(g.gia),'big']);else if(g.vay)d.push(['Giá theo gói vay',ty(g.vay),'big']);
  d.push(['Loại căn',u.loai],['Thông thủy',so(u.dt)+' m²'],['Tòa',`${TOA[u.t]} (${u.t})`],['Tầng',u.f]);if(g.gia)d.push(['Đơn giá thông thủy',so(g.gia/u.dt/1e6)+' triệu/m²']);d.push(['Hướng',u.hg],['Tầm nhìn',u.vw]);
- if(g.vay)d.push(['Vay hỗ trợ lãi suất',ty(g.vay)]);if(g.tttd)d.push(['Thanh toán theo tiến độ',ty(g.tttd)]);if(g.tts)d.push(['Thanh toán sớm',ty(g.tts)]);
- const csg=g.vay||g.tttd||g.tts?` Giá theo từng phương án thanh toán tính theo chính sách ${g.cs?'tháng '+g.cs.replace(/^0/,''):'đã công bố trước đó'}, có thể đã thay đổi.`:'';
- const cau=st==='con'?(g.gia?`Giá theo bảng hàng cập nhật ${Q.updated}. Cần kiểm tra lại căn trước khi đặt cọc.`:`Căn còn trong bảng hàng cập nhật ${Q.updated} nhưng chưa ghi giá. Hỏi qua Zalo để nhận giá.`)+csg:st==='check'?'Căn này cần xác nhận lại còn hàng và giá trước khi báo khách.'+csg:st==='ban'?'Căn này không còn trong bảng hàng.':'Căn này không có trong bảng hàng hiện tại.';
+ if(g.vay&&g.gia)d.push(['Vay hỗ trợ lãi suất',ty(g.vay)]);if(g.tttd)d.push(['Thanh toán theo tiến độ',ty(g.tttd)]);if(g.tts)d.push(['Thanh toán sớm',ty(g.tts)]);
+ const csg=g.vay||g.tttd||g.tts?` Giá theo từng phương án thanh toán tính theo chính sách ${g.cs?'tháng '+g.cs.replace(/^0/,''):'đại lý đang dùng'}, có thể đã thay đổi.`:'';
+ const cau=st==='con'?(g.gia||g.vay?`${g.gc?'Bảng hàng không ghi rõ giá đã gồm VAT hay chưa. ':''}Giá theo bảng hàng cập nhật ${Q.updated}. Cần kiểm tra lại căn trước khi đặt cọc.`:`Căn còn trong bảng hàng cập nhật ${Q.updated} nhưng chưa ghi giá. Hỏi qua Zalo để nhận giá.`)+csg:st==='check'?'Căn này chưa có bảng hàng mới nào xác nhận còn, cần kiểm tra lại tình trạng và giá trước khi báo khách.'+csg:st==='ban'?'Căn này không còn trong bảng hàng.':'Căn này không có trong bảng hàng hiện tại.';
   $('card').innerHTML=`<b class="m">${ma}</b><span class="tag ${st}">${TT[st]}</span><dl>${d.map(x=>`<div><dt>${x[0]}</dt><dd class="${x[2]||''}">${x[1]}</dd></div>`).join('')}</dl><p class="mut">${cau}</p><p><a class="nut" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi căn này qua Zalo</a></p>`;
   $('card').hidden=false}
 $('f').onsubmit=e=>{e.preventDefault();const t=$('q').value.toUpperCase().replace(/[^0-9A-Z]/g,''),k=m=>m.replace(/-/g,'');if(!t)return;
@@ -69,9 +69,9 @@ $('f').onsubmit=e=>{e.preventDefault();const t=$('q').value.toUpperCase().replac
 const LO=['Studio','1PN','1PN+','2PN','2PN+','3PN','4PN','Duplex'].filter(l=>CO.some(m=>CAN[m].loai.replace(' thang máy riêng','').replace('Penthouse ','')===l));
 $('loc').innerHTML=[['toa','','Cả hai tòa'],['toa','Y2','Peak I'],['toa','Y3','Peak II'],['loai','','Mọi loại'],...LO.map(l=>['loai',l,l])].map(([k,v,t])=>`<button type="button" data-k="${k}" data-v="${v}">${t}</button>`).join('');
 function veDs(){document.querySelectorAll('#loc button').forEach(b=>{const on=S[b.dataset.k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&hop(CAN[m].loai)).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||1e15)-(b[1][1].gia||1e15));
+ const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&hop(CAN[m].loai)).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||a[1][1].vay||1e15)-(b[1][1].gia||b[1][1].vay||1e15));
  $('kq').textContent=`${d.filter(x=>x[1][0]==='con').length} căn còn hàng, ${d.filter(x=>x[1][0]==='check').length} căn cần check admin. Giá gồm VAT và KPBT, theo bảng hàng cập nhật ${Q.updated}. Căn chưa ghi giá thì hỏi qua Zalo.`;
- const gon=d.length>24&&!S.het;$('them').hidden=!gon;$('them').textContent=`Xem tất cả ${d.length} căn`;$('quy').innerHTML='<thead><tr><th>Mã căn</th><th>Tòa</th><th class="r">Tầng</th><th>Loại</th><th class="r">Thông thủy</th><th class="r">Giá</th></tr></thead><tbody>'+(gon?d.slice(0,20):d).map(([m,[st,e]])=>`<tr><td><button type="button" data-m="${m}">${m}</button>${st==='check'?'<span class="c">Check admin</span>':''}</td><td>${TOA[CAN[m].t]}</td><td class="r">${CAN[m].f}</td><td>${CAN[m].loai}</td><td class="r">${so(CAN[m].dt)} m²</td><td class="r"><b>${e.gia?ty(e.gia):'Hỏi giá'}</b></td></tr>`).join('')+'</tbody>'}
+ const gon=d.length>24&&!S.het;$('them').hidden=!gon;$('them').textContent=`Xem tất cả ${d.length} căn`;$('quy').innerHTML='<thead><tr><th>Mã căn</th><th>Tòa</th><th class="r">Tầng</th><th>Loại</th><th class="r">Thông thủy</th><th class="r">Giá</th></tr></thead><tbody>'+(gon?d.slice(0,20):d).map(([m,[st,e]])=>`<tr><td><button type="button" data-m="${m}">${m}</button>${st==='check'?'<span class="c">Check admin</span>':''}</td><td>${TOA[CAN[m].t]}</td><td class="r">${CAN[m].f}</td><td>${CAN[m].loai}</td><td class="r">${so(CAN[m].dt)} m²</td><td class="r"><b>${e.gia||e.vay?ty(e.gia||e.vay):'Hỏi giá'}</b></td></tr>`).join('')+'</tbody>'}
 $('them').onclick=()=>{S.het=true;veDs()};
 $('them').onclick=()=>{S.het=true;veDs()};
 $('loc').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]=b.dataset.v;veDs();veTang()}};

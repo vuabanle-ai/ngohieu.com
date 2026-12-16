@@ -52,7 +52,7 @@ def tinh(rows):
         if len(v) >= 3 and ds: out.append((l, len(v), *c(ds), *c(ps)))
     return sorted(out, key=lambda x: THU_TU.index(x[0]) if x[0] in THU_TU else 99)
 
-def _rows(q, loc=None, dt={}): return [(x.get('loai'), so(x.get('dt')) or dt.get(m), x.get('gia')) for m, x in q['available'].items() if isinstance(x, dict) and (not loc or m in loc)]
+def _rows(q, loc=None, dt={}): return [(x.get('loai'), so(x.get('dt')) or dt.get(m), x.get('gia')) for m, x in q['available'].items() if isinstance(x, dict) and not x.get('gc') and (not loc or m in loc)]
 
 def lay(d):
     """Trả về (ngày dd/mm/yyyy, các dòng) hoặc None nếu dự án chưa có quỹ căn đủ dữ liệu."""
