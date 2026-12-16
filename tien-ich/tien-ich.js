@@ -42,14 +42,15 @@
       '<div class="meta">' + (gt ? '<span class="t gr">🕒 ' + gt + '</span>' : '') + (x.x ? '<span class="t ck">' + esc(NN.nd(x.x)) + '</span>' : '') + '</div>' +
       '<div class="bt">' + nut(x) + '</div></div></article>';
   }
+  // Tìm hiểu ý (assets/tim-thong-minh.js): gõ sai, gõ liền, viết tắt vẫn ra
+  let MAY = null; const may = () => MAY || (MAY = TTM.tao(DS, x => [[x.n, 10], [L[x.c].vi + ' ' + NN.tenTIall(x.c), 7], [x.m, 4], [x.a, 3]]));
+  const GAN = { vi: 'Có phải anh/chị tìm:', en: 'Did you mean:', ko: '혹시 찾으시는 곳:', zh: '您是不是要找：', ja: 'もしかして：' };
   function loc() {
-    const q = bo(NN.dichTu(st.q)).trim(), ws = q.split(/\s+/).filter(Boolean);
+    const cau = NN.dichTu(st.q).trim(), hang = cau ? new Map(may().tim(cau).ds.map((x, i) => [x, i])) : null;
     let r = DS.filter(x => (st.c === 'all' || x.c === st.c) && (!st.mo || (x.h && moLuc(x))) &&
-      (!ws.length || ws.every(w => bo(x.n + ' ' + x.a + ' ' + (x.m || '') + ' ' + L[x.c].vi + ' ' + NN.tenTIall(x.c)).includes(w))));
+      (!hang || hang.has(x)));
     // Phù hợp nhất: khớp tên trước, rồi địa điểm có đủ giờ/SĐT/ảnh, giữ thứ tự gốc
-    const diem = x => { let d = 0; if (ws.length) { const n = bo(x.n), loai = bo(L[x.c].vi + ' ' + NN.tenTIall(x.c) + ' ' + (x.m || ''));
-        d += n.includes(q) ? 200 : ws.every(w => n.includes(w)) ? 100 : ws.filter(w => n.includes(w)).length * 10;
-        if (loai.includes(q)) d += 150; }
+    const diem = x => { const d = hang ? -20 * hang.get(x) : 0;
       return d + (x.h ? 3 : 0) + (x.t ? 2 : 0) + (x.img && x.img.length ? 2 : 0) + (x.ll ? 1 : 0); };
     const goc = new Map(DS.map((x, i) => [x.id, i]));
     if (st.sx === 'gan' && ME) r.sort((a, b) => (kc(a) ?? 99) - (kc(b) ?? 99));
@@ -122,6 +123,8 @@
     ve();
   });
   $('#q').addEventListener('input', e => { st.q = e.target.value; ve(); });
+  TTM.goiY($('#q'), { get gan() { return GAN[NN.lang] || GAN.vi; }, lay: q => { const r = may().tim(NN.dichTu(q)); return { kieu: r.kieu, ds: r.ds.slice(0, 6).map(x => ({ ten: x.n, phu: tenL(x.c) + ' · ' + x.a, hinh: L[x.c].ic, x })) }; },
+    chon: o => { $('#q').value = st.q = o.x.n; st.c = 'all'; st.mo = false; veChip(); ve(); } });
   $('#sf').addEventListener('submit', e => e.preventDefault());
 
   $('#tabs').innerHTML = Object.keys(KH).map(k => '<a href="/tien-ich/' + k + '/" class="' + (k === KHU ? 'on' : '') + '">' + KH[k].ten + ' <span style="opacity:.6">' + (window.TI[k] || []).filter(x => !x.dong).length + '</span></a>').join('');

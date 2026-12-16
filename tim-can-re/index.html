@@ -201,7 +201,7 @@ dialog::backdrop{background:rgba(20,20,25,.55)}
 
 <script type="module">
 import { FIREBASE } from '/firebase-config.js?v=2';
-import { TAT_CA as PROJECTS } from '/assets/projects.js?v=20261217goi1';
+import { TAT_CA as PROJECTS, timDuAn } from '/assets/projects.js?v=20261217tim1';
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bo=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
@@ -288,8 +288,16 @@ function tinhMatBang(){
 // ---------- Bộ lọc ----------
 let CHIP='all',SHOW=40;
 const fillSel=(id,vals,label)=>{const el=$(id),cur=el.value;el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');if(vals.includes(cur))el.value=cur};
+// Tìm hiểu ý: gõ sai, viết tắt, "2pn ocp1 dưới 3 tỷ" đều hiểu (assets/tim-thong-minh.js)
+let MAY=null,MAYDA=null,MAYCUA=null;const DACUA=new Map(PROJECTS.filter(p=>p.saban).map(p=>[p.saban,p]));
+const mayTim=()=>{if(!MAY||MAYCUA!==ALL){MAYCUA=ALL;MAY=TTM.tao(ALL,it=>{const p=DACUA.get(it.url)||{};return[[it.ma,10],[it.p,8],[p.name,7],[p.goi,7],[p.tk,7],[[it.loai,it.loaiGoc,it.pn].join(' '),6],[it.huong&&'hướng '+it.huong,5],[p.area,4],[[it.nt,it.nguoi,it.nguon,it.nd].join(' '),1]]});
+ const g=new Map();for(const it of ALL)if(it.tt==='con')g.set(it.p,{p:it.p,n:(g.get(it.p)||{n:0}).n+1,d:DACUA.get(it.url)||(g.get(it.p)||{}).d});MAYDA=TTM.tao([...g.values()],x=>[[x.p,10,1],...(x.d?[[x.d.name,9,1],[x.d.goi,9],[x.d.tk,9],[x.d.area,5]]:[])])}return MAY};
+TTM.goiY($('q'),{gan:'Có phải anh/chị tìm:',lay:c=>{const y=TTM.gia(c);if(!y.con)return{ds:[]};const M=mayTim(),tda=y.con.replace(/(^| )(\d ?pn(\s*\+\s*\d)?|studio|can goc)(?= |$)/g,' ').trim(),r=tda?MAYDA.tim(tda):{ds:[],kieu:'dung'},da=r.ds.slice(0,5).map(x=>({ten:x.p,phu:x.d&&x.d.area,anh:x.d&&x.d.img,hinh:'🏙️',nhan:x.n+' căn',v:x.p}));
+ const m=/\d/.test(y.con)?M.tim(y.con):{ds:[]},can=m.kieu==='dung'?m.ds.filter(i=>i.ma).slice(0,da.length?3:6).map(i=>({ten:i.ma,phu:[i.p,i.loai==='Căn hộ'?i.pn:i.loai,i.dt&&i.dt+' m²'].filter(Boolean).join(' · '),hinh:'🔑',nhan:i.gia?ty(i.gia):'',v:i.ma})):[];
+ const co=new Set(ALL.map(i=>i.url)),t=da.length&&r.kieu==='dung'?{ds:[]}:tda?timDuAn(tda):{ds:[]},khac=t.ds.filter(p=>p.saban&&!co.has(p.saban)).slice(0,can.length?0:4).map(p=>({ten:p.name,phu:[p.goi,p.area].filter(Boolean).join(' · '),anh:p.img,hinh:'🏙️',nhan:'Mở sa bàn',href:p.saban}));
+ const gan=r.kieu==='gan'&&khac.length&&t.kieu==='dung';return{kieu:can.length||gan?'dung':da.length?r.kieu:t.kieu,ds:[...(gan?[]:da),...can,...khac]}},chon:x=>{if(x.href)return void(location.href=x.href);$('q').value=x.v;SHOW=40;ve()}});
 function loc(){
- const q=bo($('q').value.trim()),words=q.split(/\s+/).filter(Boolean);
+ const y=TTM.gia($('q').value),TIM=y.con?new Set(mayTim().tim(y.con).ds):null;
  const tt=$('fTT').value,da=$('fDA').value,lo=$('fLoai').value,pn=$('fPN').value,ng=$('fNguon').value;
  const mx=num($('fMax').value),mdt=num($('fDt').value);
  let a=ALL.filter(it=>{
@@ -301,7 +309,8 @@ function loc(){
   if(ng&&(it.src==='quy'?'Quỹ đại lý':it.nguon)!==ng)return false;
   if(mx&&(!it.gia||it.gia>mx*1e9*(it.gd==='thue'?1e-3:1)))return false;
   if(mdt&&(!it.dt||it.dt<mdt))return false;
-  if(words.length){const h=it._h||(it._h=bo([it.ma,it.p,it.loai,it.loaiGoc,it.pn,it.huong,it.nt,it.nguoi,it.nguon,it.nd].join(' ')));if(!words.every(w=>h.includes(w)))return false}
+  if(TIM&&!TIM.has(it))return false;
+  if((y.min||y.max)&&(it.gd==='thue'||!it.gia||it.gia<y.min*1e9||(y.max&&it.gia>y.max*1e9)))return false;
   return true});
  const s=$('fSort').value,BIG=1e30;
  const by={re:it=>it.la?1e3:it.pct??BIG,gia:it=>it.gia||BIG,dg:it=>it.dg||BIG,moi:it=>-(it.t||0)}[s];

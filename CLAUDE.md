@@ -64,3 +64,8 @@
 - MỌI mặt bằng tầng (sa bàn 3D cắt tầng, bản vẽ 2D, ảnh phóng to): mã căn, diện tích, giá đặt NGOÀI mép tòa, có đường gióng vào căn, như Gamuda Central Park. Không in chữ lên giữa căn, không phủ màu đặc làm mất nét bản vẽ.
 - Dùng chung `assets/nhan-ngoai.js` (cách gọi ghi ở đầu tệp). 3D: `NhanNgoai.tao(khung, { chon })` rồi `dat(...)`, `xep(...)` sau mỗi lần vẽ. 2D: nạp script với `data-phang="#plan"`, tự nhận svg và nhãn `.lb`, `.pl`, `<text>`.
 - Trang mới có mặt bằng căn hộ phải nạp tệp này. Sửa tệp thì tăng `?v=` ở mọi trang nạp.
+
+## Tìm kiếm phải hiểu ý (anh Hiếu yêu cầu 17/12/2026)
+- Mọi ô tìm dự án, quán, tiện ích, căn rẻ dùng chung `assets/tim-thong-minh.js` (TTM.tao, TTM.goiY): gõ liền, gõ cách, thiếu dấu, viết tắt, sai chính tả đều ra, và xổ danh sách gợi ý để bấm chọn. Không viết bộ lọc `includes` mới.
+- Thêm dự án: khai `goi` (tên gọi quen thuộc, hiện trên thẻ, ví dụ Cao Xà Lá) và `tk` (từ khoá ẩn: viết tắt, tên cũ) trong assets/projects.js.
+- Sửa tim-thong-minh.js hay projects.js thì tăng `?v=` ở mọi nơi nạp (kể cả dòng import đầu projects.js).

@@ -292,6 +292,9 @@
     const ten = T(USER ? 'taikhoan' : 'dangnhap'); b.title = ten; b.setAttribute('aria-label', ten); b.innerHTML = '👤<span class="dn-t"> ' + esc(ten) + '</span>';
   }
   let HIEU = [];
+  // Tìm hiểu ý dùng chung (assets/tim-thong-minh.js), cho gợi ý xổ xuống và khi gõ sai tên quán
+  let MAY = null; const may = () => MAY || (MAY = TTM.tao(DS, x => [[x.n, 10], [x.m, 5], [L[x.c].vi, 5], [(x.menu || []).map(m => m[0]).join(', '), 3], [x.a, 3]]));
+  const GAN = { vi: 'Có phải anh/chị tìm:', en: 'Did you mean:', ko: '혹시 찾으시는 곳:', zh: '您是不是要找：', ja: 'もしかして：' };
   function loc() {
     const t = nowH(), kq = st.q.trim() ? hieuCau(st.q) : null;
     HIEU = kq ? kq.hieu : [];
@@ -309,7 +312,8 @@
     });
     if (kq) r.sort((a, b) => ME ? (Math.round(b[0]) - Math.round(a[0])) || ((kc(a[1]) ?? 99) - (kc(b[1]) ?? 99)) : b[0] - a[0]);
     else if (ME) r.sort((a, b) => (kc(a[1]) ?? 99) - (kc(b[1]) ?? 99));
-    const ds = r.map(z => z[1]);
+    let ds = r.map(z => z[1]);
+    if (kq && !ds.length) { const t2 = new Set(DS.filter(x => (st.c === 'all' || tags(x).has(st.c)) && (!st.ship || x.sh) && (st.b !== 'now' || moLuc(x, t)))); ds = may().tim(NN.dichTu(st.q)).ds.filter(x => t2.has(x)); if (ds.length) HIEU = []; }   // gõ sai tên quán, gõ liền: lấy quán gần đúng nhất
     if (st.sx === 'gan' && ME) ds.sort((a, b) => (kc(a) ?? 99) - (kc(b) ?? 99));
     else if (st.sx === 're') ds.sort((a, b) => mucGia(a) - mucGia(b));
     else if (st.sx === 'dat') ds.sort((a, b) => (mucGia(b) % 9) - (mucGia(a) % 9) || mucGia(a) - mucGia(b));
@@ -608,6 +612,8 @@
     if (st.sx === 'gan' && !ME) { daHoi = false; if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => { ME = [p.coords.latitude, p.coords.longitude]; nutGan(); ve(); }, () => { alertT('canvitri'); st.sx = 'phuhop'; ve(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 }); }
     ve();
   });
+  TTM.goiY($('#q'), { get gan() { return GAN[lang] || GAN.vi; }, lay: q => { const r = may().tim(NN.dichTu(q)); return { kieu: r.kieu, ds: r.ds.slice(0, 6).map(x => ({ ten: x.n, phu: tenL(x.c) + ' · ' + x.a, hinh: L[x.c].ic, x })) }; },
+    chon: o => { $('#q').value = st.q = o.x.n; ve(); } });
   let hen; $('#q').addEventListener('input', e => { st.q = e.target.value; clearTimeout(hen); hen = setTimeout(ve, 180); });
   $('#sf').addEventListener('submit', e => e.preventDefault());
 

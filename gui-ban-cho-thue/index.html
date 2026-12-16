@@ -71,7 +71,7 @@ main.wrap{padding-top:12px;padding-bottom:24px;max-width:720px}
    <label><input type="radio" name="gd" value="ban" checked><span>🏠 Cần bán</span></label>
    <label><input type="radio" name="gd" value="thue"><span>🔑 Cho thuê</span></label>
   </div>
-  <label><span class="req">Dự án</span><input id="da" list="dsDA" placeholder="VD: Vinhomes Ocean Park 2" maxlength="80" required><datalist id="dsDA"></datalist></label>
+  <label><span class="req">Dự án</span><input id="da" placeholder="VD: Vinhomes Ocean Park 2" maxlength="80" required></label>
   <div class="g2">
    <label>Mã căn<input id="ma" placeholder="VD: HA3-25 hoặc S1.03-1203" maxlength="30"></label>
    <label>Loại căn<select id="loai"><option>Căn hộ</option><option>Liền kề</option><option>Shophouse</option><option>Song lập</option><option>Đơn lập</option><option>Tứ lập</option><option>Khác</option></select></label>
@@ -102,9 +102,9 @@ main.wrap{padding-top:12px;padding-bottom:24px;max-width:720px}
 
 <script type="module">
 import { FIREBASE, ANH_UPLOAD } from '/firebase-config.js?v=3';
-import { TAT_CA as PROJECTS } from '/assets/projects.js?v=20261217goi1';
+import { TAT_CA as PROJECTS, goiYDuAn } from '/assets/projects.js?v=20261217tim1';
 const $=id=>document.getElementById(id);
-$('dsDA').innerHTML=PROJECTS.map(p=>`<option value="${p.name.replace(/"/g,'&quot;')}"${p.goi?` label="${p.goi}"`:''}>`).join('');
+goiYDuAn($('da'),x=>{$('da').value=x.ten;$('ma').focus()},PROJECTS);
 const gd=()=>document.querySelector('input[name=gd]:checked').value;
 document.querySelectorAll('input[name=gd]').forEach(r=>r.addEventListener('change',()=>{$('lGia').textContent=gd()==='thue'?'Giá thuê (triệu/tháng)':'Giá mong muốn (tỷ)'}));
 
