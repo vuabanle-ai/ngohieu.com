@@ -43,7 +43,7 @@ DU_AN = {
     'du-an/vinhomes-ocean-park/quy-hang.json': [(r'^MLS:', 'Masteri Lakeside – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),
                                                 (r'^MWF:', 'Masteri Waterfront – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),
                                                 (None, 'The Pavilion – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/')],
-    'du-an/Imperia-Holiday-Ha-Long/quy-hang.json': [(None, 'Imperia Holiday Hạ Long', 'https://ngohieu.com/du-an/Imperia-Holiday-Ha-Long/')],
+    'du-an/Imperia-Sky-Park/quy-hang.json': [(None, 'Imperia Sky Park – An Khánh', 'https://ngohieu.com/du-an/Imperia-Sky-Park/')],
     'du-an/Imperia-The-Cityon/quy-hang.json': [(None, 'The CityOn - Imperia Ocean City', 'https://ngohieu.com/du-an/Imperia-The-Cityon/')],
     'du-an/The-Fullton-Regal/quy-hang.json': [(None, 'The Fullton Regal', 'https://ngohieu.com/du-an/The-Fullton-Regal/')],
     'du-an/Elegant-Park-Thach-Ban/quy-hang.json': [(None, 'Elegant Park – MIK Thạch Bàn', 'https://ngohieu.com/du-an/Elegant-Park-Thach-Ban/')],
@@ -59,6 +59,7 @@ def ty(v):
 
 # Dự án chỉ có 1 nguồn bảng hàng (không ghi đại lý theo từng căn)
 DL_MAC_DINH = {
+    'du-an/Imperia-Sky-Park/quy-hang.json': 'Joy Homes',
     'du-an/Imperia-The-Cityon/quy-hang.json': 'Joy Homes',
     'du-an/Imperia-Holiday-Ha-Long/quy-hang.json': 'Joy Homes',
     'du-an/Lumiere-Ocean-Crest/quy-hang.json': 'Joy Homes',

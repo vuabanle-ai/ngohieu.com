@@ -734,36 +734,44 @@ dict(
       ('Vinhomes Central Park có bao nhiêu tòa?','Có 18 tòa căn hộ: Park 1 đến 7, Central 1 đến 3, Landmark 1 đến 6, Landmark Plus và Landmark 81.'),
       ('Căn hộ 2 phòng ngủ Vinhomes Central Park rộng bao nhiêu?','Từ 62,5 đến 94 m² tim tường, tùy tòa và vị trí căn trên sàn.')]),
 dict(
- dir='Lumiere-Orient-Pearl', name='Lumière Orient Pearl – Vinhomes Ocean Park 1', short='Lumière Orient Pearl',
- title='Lumière Orient Pearl: vị trí, tòa Palma, loại căn, tiện ích',
- desc='Tổng quan Lumière Orient Pearl của Masterise Homes tại Vinhomes Ocean Park 1, Gia Lâm: tòa Palma 1, Palma 2, diện tích từng loại căn, tiện ích, pháp lý.',
- img='/du-an/Lumiere-Orient-Pearl/anh-lumiere-orient-pearl.jpg', area='Vinhomes Ocean Park 1, Gia Lâm, Hà Nội',
- kv=[('Tên thương mại','LUMIÈRE Orient Pearl'),('Nhà phát triển','Masterise Homes'),('Vị trí','Lô B5-CT02, B5-CXDV01 và GT2, Vinhomes Ocean Park 1, xã Gia Lâm, Hà Nội'),('Quy mô','36.609 m², 4 tòa cao 30 tầng, 1 công viên'),('Phân khu','The Palma và The Foresta'),('Tòa trên sa bàn','Palma 1 (L31-1) và Palma 2 (L31M-1)'),('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 3PN thang máy riêng, Duplex, Penthouse Duplex'),('Sở hữu','Lâu dài với khách quốc tịch Việt Nam')],
+ dir='Imperia-Sky-Park', name='Imperia Sky Park', short='Imperia Sky Park',
+ title='Imperia Sky Park An Khánh: vị trí, các tòa, loại căn, tiện ích',
+ desc='Tổng quan Imperia Sky Park của MIK Group, mặt đường Đại lộ Thăng Long, An Khánh, Hà Nội: 6 tòa 31 đến 40 tầng, khoảng 3.000 căn, gần ga metro số 5.',
+ img='/du-an/Imperia-Sky-Park/anh-imperia-sky-park.jpg', area='An Khánh, Hà Nội',
+ kv=[('Tên dự án','Imperia Sky Park'),('Chủ đầu tư','MIK Group'),('Vị trí','Mặt đường Đại lộ Thăng Long, An Khánh, Hà Nội'),('Diện tích','4 ha'),('Quy mô','6 tòa căn hộ 31 đến 40 tầng, khối tiện ích và nhà để xe 7 tầng'),('Sản phẩm','Khoảng 3.000 căn: Studio, 1PN+, 2PN, 2PN+, 3PN, Duplex, Sky Villa'),('Tòa đang mở bán','Sky 1, Sky 2, Sky 3, Sky Elite 1'),('Bàn giao dự kiến','Tháng 9/2028'),('Pháp lý','Sở hữu lâu dài')],
  body='''
-<h2>Lumière Orient Pearl ở đâu?</h2>
-<p>Dự án nằm trong <a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a>, xã Gia Lâm, Hà Nội (trước là thị trấn Trâu Quỳ, huyện Gia Lâm). Hai tòa Palma nhìn về hồ Ngọc Trai 24,5 ha và biển hồ nước mặn 6,1 ha.</p>
-<h2>Hai tòa Palma 1 và Palma 2</h2>
-<p>Palma 1 có mã L31-1, Palma 2 có mã L31M-1. Mã căn ghi theo thứ tự tòa, tầng, căn, ví dụ L31-1-07-02 là căn 02 tầng 7 tòa Palma 1. Căn hộ bắt đầu từ tầng 2, mỗi tầng từ 2 đến 17 có 21 căn. Từ tầng 18 ở Palma 1 và tầng 19 ở Palma 2, một số căn được gộp nên số căn đổi theo tầng. Bấm từng tầng trên <a href="/du-an/Lumiere-Orient-Pearl/">sa bàn Lumière Orient Pearl</a> để xem vị trí và diện tích.</p>
-<h2>Diện tích thông thủy từng loại căn</h2>
+<h2>Imperia Sky Park ở đâu?</h2>
+<p>Dự án nằm ở mặt đường Đại lộ Thăng Long, An Khánh, phía Tây Hà Nội. Hai cạnh bên và phía sau giáp đường Thăng Long Capital và Thăng Long Victory. Tuyến metro số 5 Văn Cao – Hòa Lạc chạy dọc Đại lộ Thăng Long, có ga gần dự án.</p>
+<h2>Các tòa căn hộ</h2>
 <ul>
-<li><b>Studio</b>: 28,6 – 31,6 m².</li>
-<li><b>1 phòng ngủ</b>: 39,3 – 41,3 m².</li>
-<li><b>1 phòng ngủ +</b>: 43,2 – 47,4 m².</li>
-<li><b>2 phòng ngủ</b>: 58,8 – 63,3 m².</li>
-<li><b>2 phòng ngủ +</b>: 63,5 – 69,2 m².</li>
-<li><b>3 phòng ngủ</b>: 78,5 – 94,4 m².</li>
-<li><b>3 phòng ngủ có thang máy riêng</b>: 92,5 – 93,9 m², là căn 05 tòa Palma 1 và căn 16 tòa Palma 2 ở các tầng điển hình.</li>
+<li><b>Sky 1</b>: 35 tầng nổi, 494 căn. Studio 31 căn, 1PN+ 91 căn, 2PN 310 căn, 2PN+ 62 căn. Căn hộ từ tầng 4, tầng 20 là tầng lánh nạn.</li>
+<li><b>Sky 2</b>: 31 tầng, 413 căn. Studio 25 căn, 1PN+ 73 căn, 2PN 250 căn, 2PN+ 50 căn và 15 Sky Villa ở tầng 30, 31.</li>
+<li><b>Sky 3</b>: 31 tầng, bố trí đối xứng với Sky 2, tầng 30 và 31 là căn diện tích lớn.</li>
+<li><b>Sky Elite 1</b>: 40 tầng, 616 căn. Studio 51 căn, 1PN+ 103 căn, 2PN 393 căn, 2PN+ 35 căn, 3PN 18 căn và 16 Sky Villa ở tầng 39, 40.</li>
+<li><b>Sky 5 và Sky Elite 2</b>: chưa mở bán.</li>
 </ul>
-<p>Tầng 22 đến 29 có thêm căn Duplex, tầng 29 có Penthouse Duplex.</p>
-<h2>Tiện ích</h2>
+<h2>Loại căn và diện tích thông thủy</h2>
 <ul>
-<li><b>Công viên The Foresta</b> gần 1,6 ha: hồ cảnh quan, sân tennis, pickleball, cầu lông, đường chạy bộ, khu vui chơi trẻ em.</li>
-<li><b>Nội khu The Palma</b>: bể bơi người lớn và trẻ em, bể sục, khu sauna, sàn tập yoga, chòi nghỉ gia đình.</li>
-<li><b>Tầng 13</b>: kids club, thư viện, phòng gym, yoga, phòng tập múa; Palma 2 có bể bơi bốn mùa trong nhà.</li>
-<li>Hai tầng hầm đỗ xe.</li>
+<li><b>Studio</b>: 27,7 đến 28,6 m².</li>
+<li><b>1PN+</b>: 43,4 đến 44,7 m².</li>
+<li><b>2PN</b>: 52,5 đến 69,4 m².</li>
+<li><b>2PN+</b>: 68,3 đến 69,4 m².</li>
+<li><b>3PN</b>: từ 85 m² ở tòa Sky Elite 1.</li>
+<li><b>Sky Villa</b>: phần lớn từ 98 đến 174 m².</li>
 </ul>
-<p>Cư dân dùng chung tiện ích của Vinhomes Ocean Park như Vincom Mega Mall, Vinmec, Vinschool và VinUni.</p>''',
- faq=[('Lumière Orient Pearl của chủ đầu tư nào?','Dự án do Masterise Homes phát triển, nằm trong Vinhomes Ocean Park 1, Gia Lâm, Hà Nội.'),
-      ('Lumière Orient Pearl có mấy tòa?','Dự án có 4 tòa cao 30 tầng. Phân khu The Palma gồm hai tòa Palma 1 và Palma 2.'),
-      ('Căn 3 phòng ngủ Lumière Orient Pearl rộng bao nhiêu?','Từ 78,5 đến 94,4 m² thông thủy, tùy tòa, tầng và vị trí căn.')]),
+<p>Gõ mã căn như S1.2801 trên <a href="/du-an/Imperia-Sky-Park/">sa bàn Imperia Sky Park</a> để xem bản vẽ, hướng, giá và phiếu tính giá.</p>
+<h2>Tiện ích nội khu</h2>
+<ul>
+<li>Bể bơi trung tâm, bể bơi trẻ em, bể sục Jacuzzi dưới mái vòm Enso.</li>
+<li>Sân bóng rổ, vườn thể thao ngoài trời, đường chạy Skyline.</li>
+<li>Khu vui chơi và sân chơi sáng tạo cho trẻ em.</li>
+<li>Quảng trường giao hưởng nước, quảng trường sinh hoạt cộng đồng, không gian chiếu phim ngoài trời, Sky Café.</li>
+<li>Cầu Skylink nối các tòa với khối tiện ích ở giữa.</li>
+</ul>
+<h2>Mua Imperia Sky Park thanh toán thế nào?</h2>
+<p>Có 4 phương án: thanh toán chuẩn theo tiến độ, thanh toán nhanh chiết khấu 1%, thanh toán sớm chiết khấu 10% và vay vốn có hỗ trợ lãi suất 24 tháng. Cả 4 phương án đều đóng 20% khi ký hợp đồng mua bán.</p>
+<p>Các dự án căn hộ khác của MIK Group: <a href="/du-an/The-Parkland/">The Parkland – Imperia Ocean City</a> và <a href="/du-an/Imperia-The-Cityon/">The CityOn – Imperia Ocean City</a>.</p>''',
+ faq=[('Imperia Sky Park ở đâu?','Ở mặt đường Đại lộ Thăng Long, An Khánh, Hà Nội, gần ga của tuyến metro số 5 Văn Cao – Hòa Lạc.'),
+      ('Imperia Sky Park có mấy tòa?','Dự án có 6 tòa căn hộ: Sky 1, Sky 2, Sky 3, Sky 5, Sky Elite 1 và Sky Elite 2. Hiện có hàng ở Sky 1, Sky 2, Sky 3 và Sky Elite 1.'),
+      ('Khi nào Imperia Sky Park bàn giao?','Theo chính sách bán hàng, dự kiến bàn giao căn hộ vào tháng 9/2028.')]),
 ]
