@@ -53,8 +53,7 @@ export function taoMatBang(hop, K, { ds, tin, mau, onChon }) {
   function veThe(moT) {
     the.forEach(v => { const c = v.u.m === chon, a = tin(v.u.m); x.globalAlpha = moT(v.u) ? .2 : 1; const [gx, gy] = ra(...v.u.mep);
       x.strokeStyle = c ? '#e31b23' : '#9aa19d'; x.lineWidth = c ? 1.6 : 1; x.setLineDash(c ? [] : [2, 3]); x.beginPath(); x.moveTo(...v.n); x.lineTo(gx, gy); x.stroke(); x.setLineDash([]);
-      if (c || a.tt === 'con') { oNen(v.x - 2, v.y - 3, v.w + 4, v.cao + 5, 7); x.fillStyle = c ? '#ffe9ea' : '#e2f6ea'; x.fill(); x.strokeStyle = c ? '#e31b23' : '#0f7a43'; x.lineWidth = 1.2; x.stroke() }
-      let y = v.y; v.d.forEach(([tx, dam, co, m], i) => { y += co * .66; x.font = `${dam} ${co}px ${FONT}`; x.fillStyle = i === 0 && c ? '#e31b23' : m; x.fillText(tx, v.x + v.w / 2, y); y += co * .66 }) });
+      const hd = xoay ? 1 : 2, hc = v.d.slice(0, hd).reduce((q, l) => q + l[2] * 1.32, 0) + 2; oNen(v.x - 2, v.y - 3, v.w + 4, v.cao + 6, 5); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 1; x.strokeStyle = '#c9cecb'; x.stroke(); oNen(v.x - .5, v.y - 1.5, v.w + 1, hc + 1, 4); x.fillStyle = c ? '#e31b23' : a.tt === 'con' ? '#0f9d4f' : '#1f7a63'; x.fill(); let y = v.y; v.d.forEach(([tx, dam, co, m], i) => { y += co * .66; x.font = `${dam} ${co}px ${FONT}`; x.fillStyle = i < hd ? '#fff' : m; x.fillText(tx, v.x + v.w / 2, y); y += co * .66 }) });
     x.globalAlpha = 1;
     if (W >= 820) phong.forEach(([a, b, tx]) => { if (tx !== 'Gian lánh nạn') return; x.font = `600 12px ${FONT}`; x.fillStyle = '#5c6166'; x.fillText(tx, ...ra(a, b)) }) }
   function veTrong(moT) { const m1 = s * PPM, o = [], cham = (a, b, w, h) => o.some(r => a < r[2] && a + w > r[0] && b < r[3] && b + h > r[1]), lay = (a, b, w, h) => o.push([a, b, a + w, b + h]);
