@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:21 16/12/2026",
+"updated": "17:41 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -14907,11 +14907,6 @@
 "quy": "Độc quyền SSM, Tân Hương Phát",
 "offers": [
 {
-"src": "Novasky",
-"gia": 19930000000,
-"tcbg": "Thô"
-},
-{
 "src": "Đất Việt",
 "gia": 19930418031,
 "tcbg": "Bàn giao thô - có thang"
@@ -14947,7 +14942,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MICC, Newstarland, Tân Thời Đại, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MICC, Newstarland, Novasky, Tân Thời Đại, Đất Việt bôi đỏ"
 },
 "ĐĐD-68": {
 "src": [
