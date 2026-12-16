@@ -165,7 +165,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 <main class="bc-tt wrap">
  <section class="box map" aria-label="Tổng mặt bằng Maison Privée">
   <div class="mtabs" id="mtabs" role="tablist"></div>
-  <div class="mapin" id="mapin"><img id="mapImg" src="tmb-dien-hinh.webp" width="1800" height="1364" alt="Tổng mặt bằng Maison Privée"></div>
+  <div class="mapin" id="mapin"><img id="mapImg" src="tmb-dien-hinh.webp?v=20261216" width="1800" height="1364" alt="Tổng mặt bằng Maison Privée"></div>
   <p class="note" id="mapNote">Bấm vào tòa M hoặc tòa P trên tổng mặt bằng để xem bảng tầng. Bấm ảnh để phóng to.</p>
   <div class="lg"><span><i class="c2"></i>2PN+</span><span><i class="c3"></i>3PN+</span><span><i class="c4"></i>4PN / 4PN+</span><span><i class="cdp"></i>Duplex</span><span><i class="cph"></i>Penthouse</span></div>
  </section>
@@ -212,7 +212,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
    <li><b>Vitality Hub</b> (tầng 3): BBQ, đường dạo, khu vui chơi trẻ em, sảnh tiệc, golf 3D, phòng chiếu phim</li>
    <li><b>The Gathering</b> (tầng 13) · <b>Terrace Gardens</b> (tầng 20) · <b>The Crest 35</b>: cầu ánh sao, bể bơi vô cực, jacuzzi</li>
   </ul>
-  <div class="pimg" style="margin-top:10px"><img src="tien-ich.webp" data-z="tien-ich.webp" alt="Tiện ích dự án Maison Privée" loading="lazy"></div>
+  <div class="pimg" style="margin-top:10px"><img src="tien-ich.webp?v=20261216" data-z="tien-ich.webp?v=20261216" alt="Tiện ích dự án Maison Privée" loading="lazy"></div>
  </div>
  <div class="box">
   <div class="sec" style="margin-top:0">Chính sách bán hàng (theo bảng báo giá CĐT 24/11/2026)</div>
@@ -226,7 +226,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
    <tr><td>PTTT 4 – Siêu đặc quyền (căn 2PN+)</td><td>500 triệu + 10%</td></tr>
   </table>
   <p class="note">Giá sau chiết khấu = giá niêm yết − 500 triệu − % chiết khấu. Tổng giá = giá sau CK + VAT 10% (tính trên giá sau CK trừ tiền sử dụng đất tạm tính) + 2% phí bảo trì. Chưa trừ ưu đãi CapitaOne (nếu có). Chính sách có thể thay đổi theo thông báo của chủ đầu tư.</p>
-  <div class="pimg" style="margin-top:10px"><img src="csbh.webp" data-z="csbh.webp" alt="Chính sách bán hàng dự kiến Maison Privée" loading="lazy"></div>
+  <div class="pimg" style="margin-top:10px"><img src="csbh.webp?v=20261216" data-z="csbh.webp?v=20261216" alt="Chính sách bán hàng dự kiến Maison Privée" loading="lazy"></div>
  </div>
 </section>
 
@@ -272,10 +272,10 @@ const PLAN = (t, f) => { const n = +f;
  if (t === 'M') return n === 13 ? 'm-tang-13' : n === 20 ? 'm-tang-20' : n === 35 ? 'm-tang-35' : 'm-tang-dien-hinh';
  return n === 35 ? 'p-tang-35' : (n === 2 || n === 20) ? 'p-tang-02-20' : n >= 21 ? (n % 2 ? 'p-tang-le-21-33' : 'p-tang-chan-22-34') : 'p-tang-03-19' };
 const MAPS = [
- { k: 'dh', ten: 'Tầng điển hình', img: 'tmb-dien-hinh.webp', note: 'Tòa M tầng 4–12, 14–19, 21–34 · tòa P tầng 3–19' },
- { k: '13', ten: 'M tầng 13 · P tầng chẵn', img: 'tmb-m13-p-chan.webp', note: 'Tòa M tầng 13 · tòa P tầng 22, 24 … 34 (tầng trên căn Duplex)' },
- { k: '20', ten: 'Tầng 20', img: 'tmb-tang-20.webp', note: 'Tòa M và tòa P tầng 20 (Terrace Gardens)' },
- { k: '35', ten: 'Tầng 35', img: 'tmb-tang-35.webp', note: 'Tầng 35: Penthouse PH1, PH2, PH3 và căn 4PN tòa M' },
+ { k: 'dh', ten: 'Tầng điển hình', img: 'tmb-dien-hinh.webp?v=20261216', note: 'Tòa M tầng 4–12, 14–19, 21–34 · tòa P tầng 3–19' },
+ { k: '13', ten: 'M tầng 13 · P tầng chẵn', img: 'tmb-m13-p-chan.webp?v=20261216', note: 'Tòa M tầng 13 · tòa P tầng 22, 24 … 34 (tầng trên căn Duplex)' },
+ { k: '20', ten: 'Tầng 20', img: 'tmb-tang-20.webp?v=20261216', note: 'Tòa M và tòa P tầng 20 (Terrace Gardens)' },
+ { k: '35', ten: 'Tầng 35', img: 'tmb-tang-35.webp?v=20261216', note: 'Tầng 35: Penthouse PH1, PH2, PH3 và căn 4PN tòa M' },
 ];
 // Vị trí 2 tòa trên ảnh tổng mặt bằng (% ảnh)
 const HS = { P: [15, 12, 35, 33], M: [6.5, 61, 38, 27] };
@@ -347,7 +347,7 @@ function drawPlan(f) {
  sel.innerHTML = fl.slice().reverse().map(x => `<option value="${x}">Tầng ${x}</option>`).join('');
  f = f && fl.includes(f) ? f : fl.includes('14') ? '14' : fl[0]; sel.value = f;
  const k = PLAN(cur, f);
- $('lay').innerHTML = `<img src="mb/${k}.webp" data-z="mb/${k}.webp" alt="Mặt bằng tầng ${f} tòa ${cur}" loading="lazy"><p class="note">Mặt bằng tòa ${cur} tầng ${f} theo bản vẽ CĐT – số trong vòng tròn là số căn. ${cur === 'M' && f === '03' ? 'Tầng 3 tòa M chỉ có 2 căn 3PN+MA (vị trí 09–10), dùng mặt bằng điển hình để tham khảo. ' : ''}Bấm ảnh để phóng to.</p>`;
+ $('lay').innerHTML = `<img src="mb/${k}.webp?v=20261216" data-z="mb/${k}.webp?v=20261216" alt="Mặt bằng tầng ${f} tòa ${cur}" loading="lazy"><p class="note">Mặt bằng tòa ${cur} tầng ${f} theo bản vẽ CĐT – số trong vòng tròn là số căn. ${cur === 'M' && f === '03' ? 'Tầng 3 tòa M chỉ có 2 căn 3PN+MA (vị trí 09–10), dùng mặt bằng điển hình để tham khảo. ' : ''}Bấm ảnh để phóng to.</p>`;
 }
 
 function show(t) {
@@ -412,8 +412,8 @@ function open(ma) {
  $('lp').value = g ? (g / 1e9).toString().replace('.', ',') : '';
  drawCalc();
  const L = LAYOUT(u.l), k = PLAN(u.toa, u.f);
- $('cLay').innerHTML = (L ? `<img src="layout/${L}.webp" data-z="layout/${L}.webp" alt="Layout căn ${esc(u.l)}" loading="lazy">${/\(M\)/.test(u.l) ? '<p class="note">Căn (M) là căn đối xứng (mirror) của layout trên.</p>' : u.l === 'DP2' ? '<p class="note">DP2 đối xứng với DP1; ảnh là tầng dưới (L1) căn DP1.</p>' : ''}` : '<p class="note">Penthouse – xem mặt bằng tầng 35 bên dưới.</p>')
-  + `<div class="sec" style="font-size:14px">Vị trí căn ${esc(u.u)} trên mặt bằng tầng ${esc(u.f)}</div><img src="mb/${k}.webp" data-z="mb/${k}.webp" alt="Mặt bằng tầng ${esc(u.f)} tòa ${u.toa}" loading="lazy"><p class="note">Bấm ảnh để phóng to.</p>`;
+ $('cLay').innerHTML = (L ? `<img src="layout/${L}.webp?v=20261216" data-z="layout/${L}.webp?v=20261216" alt="Layout căn ${esc(u.l)}" loading="lazy">${/\(M\)/.test(u.l) ? '<p class="note">Căn (M) là căn đối xứng (mirror) của layout trên.</p>' : u.l === 'DP2' ? '<p class="note">DP2 đối xứng với DP1; ảnh là tầng dưới (L1) căn DP1.</p>' : ''}` : '<p class="note">Penthouse – xem mặt bằng tầng 35 bên dưới.</p>')
+  + `<div class="sec" style="font-size:14px">Vị trí căn ${esc(u.u)} trên mặt bằng tầng ${esc(u.f)}</div><img src="mb/${k}.webp?v=20261216" data-z="mb/${k}.webp?v=20261216" alt="Mặt bằng tầng ${esc(u.f)} tòa ${u.toa}" loading="lazy"><p class="note">Bấm ảnh để phóng to.</p>`;
  $('card').classList.add('show'); document.body.style.overflow = 'hidden';
  track('xem_can', { code: ma });
 }
