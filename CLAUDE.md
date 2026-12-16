@@ -73,3 +73,7 @@
 ## Sunshine Legend City: L1A và L1B là một tòa (anh Hiếu yêu cầu 17/12/2026)
 - Sa bàn, bảng căn, mặt bằng, bộ lọc gộp chung thành tòa L1 (khai ở `GOP` trong du-an/Sunshine-Legend-City/index.html). Nhãn căn của tòa này luôn ghi đủ `L1A-28-05` (khối, tầng, căn).
 - Dữ liệu quy-hang.json, toa.json và bot vẫn dùng mã gốc `L1A-2805`, không đổi.
+
+## Thông số căn lấy đúng sơ đồ chủ đầu tư (anh Hiếu yêu cầu 17/12/2026)
+- Diện tích, mã căn, số căn phải chép đúng số in trên sơ đồ chủ đầu tư, giữ nguyên số lẻ. KHÔNG làm tròn, KHÔNG tự đo hay tự tính, KHÔNG ghi dấu ≈, không lấy từ tin rao.
+- Sơ đồ mờ thì tìm bản nét hơn rồi mới nhập. Sơ đồ không in thì ghi "Sơ đồ không ghi", không điền số đoán.

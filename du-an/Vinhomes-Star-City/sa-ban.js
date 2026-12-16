@@ -1,10 +1,10 @@
 import { lopVeTinh } from '/assets/mat-nuoc.js?v=7';
 // Sa bàn Vinhomes Star City (Hạc Thành, Thanh Hóa) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
-// du-lieu.json: 1.709 lô {m mã, k loại lk|sh|nv|sl|dl|gc, u phân khu, h hướng phía đường (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d diện tích đất m² (không có = bản vẽ không ghi), n nguồn 1 in rõ trên bản vẽ | 3 bản vẽ chữ nhỏ (hiện dấu ≈), g ghi chú cần đối chiếu}
+// du-lieu.json: 1.709 lô {m mã, k loại lk|sh|nv|sl|dl|gc, u phân khu, h hướng phía đường (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d diện tích đất m² (không có = bản vẽ không ghi), n 1 = in trên sơ đồ chủ đầu tư. Giữ nguyên số lẻ như sơ đồ, KHÔNG làm tròn, KHÔNG tự tính, g ghi chú cần đối chiếu}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"HH9-45":{"tt":"con|check|ban","gia":10500,"dt":90}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=2'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=3'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
 const LOAI = { sh: ['Shophouse', '#8db4ff', '', '4,5 tầng'], lk: ['Liền kề', '#ffe94a', '', '4 tầng'], nv: ['Nhà vườn', '#8fe08a', '', '4 tầng'], sl: ['Biệt thự song lập', '#ffa45c', '', '3,5 – 4,5 tầng'], dl: ['Biệt thự đơn lập', '#ff7fe0', '', '3,5 – 4,5 tầng'], gc: ['Căn góc đầu dãy', '#d9c9ff', '', ''] };
@@ -19,7 +19,7 @@ const tenH = c => c.h == null ? '' : HG[nhomH(c.h)];
 const gia = g => g >= 1000 ? so0(Math.round(g / 10) / 100) + ' tỷ' : so0(g) + ' tr';
 
 // diện tích đất: ưu tiên số theo sổ trong quy-hang.json
-const dt = c => QH[c.m]?.dt || c.d || 0, dtChu = c => dt(c) ? (QH[c.m]?.dt || c.n < 3 ? '' : '≈ ') + so0(dt(c)) + ' m²' : '';
+const dt = c => QH[c.m]?.dt || c.d || 0, dtChu = c => dt(c) ? so0(dt(c)) + ' m²' : '';
 
 // ---------- bản đồ
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
@@ -93,9 +93,9 @@ function the() {
   if (!c) { $('#card').innerHTML = '<h3>Bấm vào một căn trên sa bàn</h3><p class="mut" style="margin:0">Xem mã căn, diện tích đất, loại hình, phân khu, tuyến đường và hướng. Màu trên sa bàn là loại hình. Phóng to để đọc mã và diện tích từng căn.</p>'; return }
   const q = QH[c.m], t = q && TT[q.tt], l = LOAI[c.k];
   $('#card').innerHTML = `<b class="m">${c.m}</b>${t ? `<span class="tt ${q.tt}">${t[0]}${q.gia && q.tt !== 'ban' ? ' · ' + gia(q.gia) : ''}</span>` : ''}
-<dl><div><dt>Loại hình</dt><dd>${l[0]}</dd></div><div><dt>Diện tích đất</dt><dd>${dtChu(c) || (c.u === 'MD' ? 'trong khoảng ' + MDKH[c.k] : 'Xem theo sổ')}</dd></div><div><dt>Phân khu</dt><dd>${KHU[c.u]}</dd></div>
+<dl><div><dt>Loại hình</dt><dd>${l[0]}</dd></div><div><dt>Diện tích đất</dt><dd>${dtChu(c) || (c.u === 'MD' ? 'Sơ đồ không ghi' : 'Xem theo sổ')}</dd></div><div><dt>Phân khu</dt><dd>${KHU[c.u]}</dd></div>
 <div><dt>Đường trước nhà</dt><dd>${duong(c)}</dd></div><div><dt>Hướng phía đường</dt><dd>${tenH(c)}</dd></div>${l[3] ? `<div><dt>Số tầng</dt><dd>${l[3]}</dd></div>` : ''}</dl>
-${c.g ? `<p class="mut" style="margin:8px 0 0"><b>Lưu ý:</b> ${esc(c.g)}</p>` : ''}${!dt(c) && c.u === 'MD' ? '<p class="mut" style="margin:8px 0 0">Bản vẽ Mẫu Đơn không in diện tích từng lô, đây là khoảng chủ đầu tư công bố cho loại hình này.</p>' : ''}${c.n === 3 && !q?.dt ? '<p class="mut" style="margin:8px 0 0">Diện tích đọc từ bản vẽ chữ nhỏ, có thể lệch vài m². Số chính xác theo sổ.</p>' : ''}<p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi giá căn ${c.m} qua Zalo</a></p>`;
+${c.g ? `<p class="mut" style="margin:8px 0 0"><b>Lưu ý:</b> ${esc(c.g)}</p>` : ''}${!dt(c) && c.u === 'MD' ? '<p class="mut" style="margin:8px 0 0">Sơ đồ Mẫu Đơn của chủ đầu tư chỉ in mã căn, không in diện tích từng lô. Khoảng công bố cho loại hình này: ' + MDKH[c.k] + '.</p>' : ''}<p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi giá căn ${c.m} qua Zalo</a></p>`;
 }
 function mo(ma, bay) {
   const c = THEO.get(ma); if (!c) return; const cu = chon; chon = c; cu?.o.setStyle(kieu(cu)); c.o.setStyle(kieu(c)); c.o.bringToFront(); CHU.ve(); the(); danhDau(); window.__track?.(bay ? 'tim_can' : 'xem_can');
