@@ -1,0 +1,20 @@
+name: Tạm - tải mặt bằng Sunshine Legend City
+on:
+  push:
+    branches: [tam-slc2]
+    paths: ['tam/tai.py']
+permissions:
+  contents: write
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow==11.0.0 pymupdf
+      - run: python3 tam/tai.py
+      - run: |
+          git config user.name "ngohieu-bot"; git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add tam/out && git commit -qm "Tạm: xong lần 2" && git push
