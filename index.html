@@ -174,11 +174,13 @@ window.addEventListener('pageshow',ve);
 const coQuy=async p=>{try{const q=await (await fetch(p.quy,{cache:'no-store'})).json();return ['available','check'].some(k=>q[k]&&typeof q[k]==='object'&&Object.keys(q[k]).length>0)}catch(e){return false}};
 (async()=>{
  const moBan=new Set();await Promise.all(PROJECTS.filter(p=>p.tags.includes('sap-mo-ban')&&p.quy).map(async p=>{if(await coQuy(p))moBan.add(p.id)}));
- const P=PROJECTS.map(p=>moBan.has(p.id)?{...p,tags:p.tags.filter(t=>t!=='sap-mo-ban')}:p);
- const sap=P.filter(p=>p.tags.includes('sap-mo-ban')).sort((x,y)=>!!y.saban-!!x.saban);
+ // Mọi nhóm xếp A–Z theo tên: so từ thứ nhất, trùng thì so từ thứ hai, thứ ba…
+ const AZ=new Intl.Collator('vi',{numeric:true,sensitivity:'base'});
+ const P=PROJECTS.map(p=>moBan.has(p.id)?{...p,tags:p.tags.filter(t=>t!=='sap-mo-ban')}:p).sort((a,b)=>AZ.compare(a.name,b.name));
+ const sap=P.filter(p=>p.tags.includes('sap-mo-ban'));
  const cn=P.filter(p=>p.tags.includes('chuyen-nhuong')&&!sap.includes(p));
  const ban=P.filter(p=>p.saban&&!sap.includes(p)&&!cn.includes(p));
- const khac=P.filter(p=>!sap.includes(p)&&!ban.includes(p)&&!cn.includes(p)).sort((x,y)=>y.tags.includes('hot')-x.tags.includes('hot'));
+ const khac=P.filter(p=>!sap.includes(p)&&!ban.includes(p)&&!cn.includes(p));
  NHOM={featSap:sap,featBan:ban,featCN:cn,featKhac:khac};ve()})();
 }
 </script>
