@@ -1,10 +1,10 @@
 {
 "/": [
-"4ada3cb229b8",
+"1a3cdafeb2f7",
 "2026-12-16"
 ],
 "/am-thuc/": [
-"07e27795eaeb",
+"8ab65273a168",
 "2026-12-16"
 ],
 "/am-thuc/dang-ky-quan/": [
@@ -16,7 +16,7 @@
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-central-park/": [
-"c00555032f38",
+"045def2a29ff",
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-co-loa/": [
@@ -27,12 +27,16 @@
 "db1e03b21ae7",
 "2026-12-16"
 ],
+"/am-thuc/vinhomes-dragon-bay/": [
+"cb4657cf90b3",
+"2026-12-16"
+],
 "/am-thuc/vinhomes-gardenia/": [
-"bee4f5054883",
+"deaa52b6d47d",
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-golden-river/": [
-"21cfe47c8e5e",
+"858403d61247",
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-green-bay/": [
@@ -40,7 +44,11 @@
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-imperia-hai-phong/": [
-"97b11d2b99e6",
+"800a57d81ae7",
+"2026-12-16"
+],
+"/am-thuc/vinhomes-marina/": [
+"ff98898eb2d2",
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-metropolis/": [
@@ -72,7 +80,7 @@
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-skylake/": [
-"de69e1557668",
+"a2ee54013ce1",
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-smart-city/": [
@@ -84,7 +92,7 @@
 "2026-12-16"
 ],
 "/am-thuc/vinhomes-west-point/": [
-"5d0f861cca0f",
+"8f0980733cfd",
 "2026-12-16"
 ],
 "/chinh-sach-bao-mat/": [

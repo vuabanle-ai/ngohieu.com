@@ -1,5 +1,48 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 16/12/2026
+
+- **Số quán đã kiểm tra:** 250, theo khu: Central Park 54 · Imperia Hải Phòng 13 · Gardenia 12 · Golden River 11 · Skylake 9 · West Point 7 · Marina 2 · Dragon Bay 2 (8 khu mới, đã kiểm tra hết) · Ocean Park 1: 23 · Ocean Park 3: 23 · Times City 23 · Smart City 23 · Royal City 22 · Riverside 21 · Ecopark 4 · Ocean Park 2: 1. Các khu Metropolis, D'Capitale, Green Bay, Cổ Loa, Nguyễn Chí Thanh chưa đến hạn. Thăng Long chưa có quán.
+- **Kết quả:** 208 quán không thấy Google ghi đóng cửa · 7 tạm nghỉ · 13 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 22 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì Google ghi "Bị đóng vĩnh viễn" (13):**
+  - **Central Park (5):** Phở 24 (Park 4); Hủ tiếu Cô My; Hanok BBQ; Cộng Cà Phê (Landmark 1); Sushi Kei Landmark 81.
+  - **Gardenia (3):** Lẩu hấp Fresh; ACOS Coffee; De Ville Cafe Hàm Nghi.
+  - **West Point (2):** Lounge 19 Bistro & Golf (Google ghi tên "Lounge 19: Restaurant & Bar"); Phở Lý Quốc Sư.
+  - **Imperia Hải Phòng (2):** Domino's Pizza; Mercy Café & Bread.
+  - **Golden River (1):** Wein Cafe Bistro.
+- **Tạm nghỉ:** gắn mới 1 quán là Bareumi Skylake. Giữ nhãn 6 quán cũ: Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, An Chay Buffet, Kinh Đô Gà, Nhà hàng Nhật Bản MARUK. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 45 quán · **Thêm toạ độ:** 11 quán · **Thêm số điện thoại:** 0 (xem mục dưới).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Cần anh quyết: số điện thoại quán
+CLAUDE.md ngày 16/12 ghi không để số điện thoại trên bất kỳ trang nào, còn nhiệm vụ hằng ngày lại dặn bổ sung số điện thoại quán. Lần này em theo quy định trong CLAUDE.md: **không thêm số mới**, kể cả cho quán mới. Các số đã có từ trước vẫn đang hiện trên trang ẩm thực, em chưa gỡ.
+
+### Quán mới thêm (30 quán)
+- **Dragon Bay (7):** Umai Matcha & Coffee; Bún cù kỳ Thu Hạnh; Vũ Lê; Clefs Café; Cộng Cà Phê; Ozone Coffee; 8AM Coffee & Tea.
+- **Skylake (7):** Back's Burger; Oven & Baked Chicken; Yooksiri; Pizza & Pub; My Salad; Yeun Kyung Gam Ja Tang; Starbucks.
+- **Gardenia (6):** Furyu; Popeyes; Domino's Pizza; BBQ Chicken; Kimmari Chicken; Selena Coffee.
+- **Marina (5):** Toscana; Niran Sushi; Indian Kitchen; Gekko Sushi; Café De Linh.
+- **Imperia Hải Phòng (4):** Hoa Cúc Vàng – Sushiya Kiku; Hikari Sushi; Mixue; GoGi House.
+- **Golden River (1):** Nàng Tấm Ba Son.
+- Đã tìm ở 11 khu: 8 khu mới cùng Thăng Long, Cổ Loa, Nguyễn Chí Thanh. West Point, Thăng Long, Cổ Loa, Nguyễn Chí Thanh không có thêm quán nào nằm trong khu. Central Park còn nhiều quán nhưng đã đủ 30 quán. 11 khu còn lại vừa tìm hôm 15/12, để lượt sau.
+
+### Quán có thể thêm lần sau (chưa xem kỹ địa chỉ và giờ)
+- **Central Park:** CHAGEE; Gong Cha; TOUS les JOURS; Starbucks Central 2; Every Half; Highlands Landmark 4 và Park 1; Homie Bistro; Buôn Cà Phê; U Café; Pin Wei Park 5; ISSHIN Izakaya; Tenku; Miwaku Premium; Oriental Pearl; Ussina; S79; Blank Lounge.
+- **Gardenia:** Lotteria; Phúc Long; Heaven Beer; Gardenai Chay; Hana bap; Quán Bít Tết SCM; Bếp M; Bánh Tráng Trảng Bàng; Ah Ma Handmade; Zentaro Cafe; Rosier; Fanfan; Durian House; Trung Nguyên E-Coffee; Tiệm bánh Đánh Bột.
+- **Imperia Hải Phòng:** Harbour D'Coffee; Unnie Bakery; Hàng Cuốn Phố 37; Lách Ca Lách Cách; Quán Ba Bữa; Zan Izakaya; Paul Coffee; 18 Coffee; My Place; Phê Phin; URI Dessert; Tiệm Bánh Bảo Bao; Cafe The Espresso.
+- **Marina:** Castello Lounge; 종가 고기꾼; PISTOLET; AHA Cafe; GEM Coffee & Golf; Terra Coffee; Tiệm Bánh Dear Flour; Trung Nguyên E-Coffee SB1.17.
+- **Dragon Bay:** KAFA Café; Cafe Đậm; U-Tea; Sora Coffee; Pozza Tea; Yoko. **Skylake:** Maeil Coffee; D'art Bistro; Bread Factory; Papaya Coffee.
+
+### Không xác định được trên Google (giữ nguyên)
+- **Central Park:** Artisan Bakery Landmark 4 (Google chỉ có Artisan Bakery ở Park 2, cách khoảng 450 m, có thể đã chuyển); Saigon Kitchen & Cafe; Sushi Ko; Hokkaido Sachi (tại đó Google có "Sushi Sachi"); Bingxue; Royce Chocolate; Su Sheng Cake; Genki Sushi; Yakiniku Like.
+- **Gardenia:** The Coffee House (gần đó Google chỉ có Highlands Coffee B2-21); Bún Cá Cay; Cafe Pavilion; The Yogurt House. **West Point:** Neca Fresh Yogurt.
+- **Golden River:** Atelier Premium Bakery; Thố Đất Restaurant; Vier Lounge. **Imperia:** ThaChang.
+- **Riverside:** Tiểu Hà Khẩu cơ sở 5; Since Tea Vincom Long Biên; Cơm – Xôi – Bún – Phở – Bánh mỳ Sốt Vang; The No.1 Coffee.
+
+### Nghi sai hoặc trùng – anh xem giúp (em không tự sửa)
+- **Riverside:** "Bánh Mì - Xôi" đang có 2 mục cho cùng một quán. "Sống Lành - Healthy Zone" có địa chỉ ở tòa Pavilion, Ocean Park 1 nhưng lại nằm trong khu Riverside.
+
 ## Lần chạy 15/12/2026
 
 - **Số quán đã kiểm tra:** 252, theo khu: Ecopark 24 · Ocean Park 1: 45 · Ocean Park 2: 5 · Ocean Park 3: 40 · Riverside – The Harmony 20 · Times City 45 · Royal City 30 · Smart City 37 · D'Capitale 6. Các khu Metropolis, Green Bay, Cổ Loa, Nguyễn Chí Thanh đã kiểm tra hôm 14/12 nên chưa đến hạn. Thăng Long chưa có quán.

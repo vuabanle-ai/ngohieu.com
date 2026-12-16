@@ -4512,5 +4512,10 @@ window.NN_ND = {
 "Trà matcha": ["Matcha", "말차", "抹茶", "抹茶"],
 "Trường tiểu học, THCS": ["Primary and lower secondary school", "초등학교, 중학교", "小学、初中", "小学校・中学校"],
 "Vali, túi xách": ["Luggage, bags", "여행 가방, 가방", "行李箱、包", "スーツケース、バッグ"],
-"Cửa hàng đồ golf": ["Golf shop", "골프용품점", "高尔夫用品店", "ゴルフ用品店"]
+"Cửa hàng đồ golf": ["Golf shop", "골프용품점", "高尔夫用品店", "ゴルフ用品店"],
+"Bún cù kỳ": ["Stone crab (cu ky) noodle soup", "돌게(꾸끼) 쌀국수", "石蟹（cù kỳ）米线", "クーキー蟹のブン（米麺）"],
+"Món Hàn": ["Korean food", "한식", "韩国菜", "韓国料理"],
+"Món Ý": ["Italian food", "이탈리아 요리", "意大利菜", "イタリア料理"],
+"Món Ấn Độ": ["Indian food", "인도 요리", "印度菜", "インド料理"],
+"Salad": ["Salad", "샐러드", "沙拉", "サラダ"]
 };

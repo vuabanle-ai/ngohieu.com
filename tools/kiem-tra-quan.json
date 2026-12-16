@@ -93,9 +93,9 @@
   "ghi": "ten khac tren Google"
  },
  "ep-bhai-bhai": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-16",
   "kq": "tamnghi",
-  "ghi": "Google ghi Tạm thời đóng cửa"
+  "ghi": "Google: Tạm thời đóng cửa"
  },
  "ep-kaigoshi": {
   "ngay": "2026-12-11",
@@ -119,9 +119,9 @@
   "khach": "khong-co-du-lieu"
  },
  "ep-an-nhien": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-16",
   "kq": "tamnghi",
-  "ghi": "Google ghi Tạm thời đóng cửa"
+  "ghi": "Google: Tạm thời đóng cửa"
  },
  "ep-bun-ca-linh-dam": {
   "ngay": "2026-12-11",
@@ -3182,9 +3182,9 @@
   "ghi": ""
  },
  "g2-kinh-do-ga": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-16",
   "kq": "tamnghi",
-  "ghi": "Google ghi Tạm thời đóng cửa"
+  "ghi": "Google: Tạm thời đóng cửa"
  },
  "g2-com-ga-nha-trang": {
   "ngay": "2026-12-14",
@@ -5034,9 +5034,9 @@
   "kq": "moi-them"
  },
  "_tim_khu": {
-  "vinhomes-thang-long": "2026-12-15",
-  "vinhomes-co-loa": "2026-12-15",
-  "vinhomes-nguyen-chi-thanh": "2026-12-15",
+  "vinhomes-thang-long": "2026-12-16",
+  "vinhomes-co-loa": "2026-12-16",
+  "vinhomes-nguyen-chi-thanh": "2026-12-16",
   "vinhomes-green-bay": "2026-12-15",
   "vinhomes-metropolis": "2026-12-15",
   "vinhomes-dcapitale": "2026-12-15",
@@ -5047,7 +5047,15 @@
   "ecopark": "2026-12-15",
   "vinhomes-ocean-park-1": "2026-12-15",
   "vinhomes-ocean-park-2": "2026-12-15",
-  "vinhomes-ocean-park-3": "2026-12-15"
+  "vinhomes-ocean-park-3": "2026-12-15",
+  "vinhomes-marina": "2026-12-16",
+  "vinhomes-dragon-bay": "2026-12-16",
+  "vinhomes-west-point": "2026-12-16",
+  "vinhomes-skylake": "2026-12-16",
+  "vinhomes-golden-river": "2026-12-16",
+  "vinhomes-gardenia": "2026-12-16",
+  "vinhomes-imperia-hai-phong": "2026-12-16",
+  "vinhomes-central-park": "2026-12-16"
  },
  "rv-trau-thuy-hang": {
   "ngay": "2026-12-14",
@@ -5640,9 +5648,9 @@
   "ghi": ""
  },
  "ep-banh-mi-hoi-an-ecopark-landmark2": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-16",
   "kq": "tamnghi",
-  "ghi": "Google ghi Tạm thời đóng cửa"
+  "ghi": "Google: Tạm thời đóng cửa"
  },
  "ep-quan-nha-ta-97-marina-ecopark": {
   "ngay": "2026-12-15",
@@ -5705,9 +5713,9 @@
   "ghi": ""
  },
  "ep-an-chay-buffet": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-16",
   "kq": "tamnghi",
-  "ghi": "Google ghi Tạm thời đóng cửa"
+  "ghi": "Google: Tạm thời đóng cửa"
  },
  "ep-kem-trang-tien-chi-nhanh-75-thao-nguyen": {
   "ngay": "2026-12-15",
@@ -6850,9 +6858,9 @@
   "ghi": ""
  },
  "sc-nha-hang-nhat-ban-maruk-vinhomes-smart-c": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-16",
   "kq": "tamnghi",
-  "ghi": "Google ghi Tạm thời đóng cửa"
+  "ghi": "Google: Tạm thời đóng cửa"
  },
  "gb-pho-thien": {
   "ngay": "2026-12-15",
@@ -7001,6 +7009,1376 @@
  },
  "tc-breadhill-park-5": {
   "ngay": "2026-12-15",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "wp-artisan-west-point": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "wp-pandora-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "wp-dagiya-ga-han-quoc": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "wp-hello-chicken-beer-pocha": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "wp-lounge-19-bistro-golf": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "wp-neca-fresh-yogurt": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "wp-pho-ly-quoc-su-west-point": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "gd-meat-plus-4-4-vinhomes-gardenia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gd-lau-nam-gia-khanh-vinhomes-gardenia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gd-the-coffee-house-gardenia-ham-nghi": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "gd-lau-hap-fresh": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "gd-bun-ca-cay": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "gd-cafe-pavilion": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "gd-pho-thin-vinhomes-gardenia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gd-pho-duom-vinhomes-gardenia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gd-tam-sen-pho-cafe-garden": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ, toạ độ"
+ },
+ "gd-acos-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "gd-de-ville-cafe-ham-nghi": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "gd-the-yogurt-house-vinhomes-gardenia": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "sk-poseidon-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sk-dookki-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sk-kai-sushi-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sk-oebisuya-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sk-bareumi-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "tamnghi",
+  "ghi": "Google: Tạm thời đóng cửa"
+ },
+ "sk-net-hue-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sk-highlands-coffee-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "sk-phuc-long-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "sk-yoajung-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "gr-atelier-premium-bakery": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "gr-tho-dat-restaurant": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "gr-saigon-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gr-wayne-s-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gr-gong-cha-ba-son": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gr-com-tam-sai-gon": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm toạ độ"
+ },
+ "gr-wein-cafe-bistro": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "gr-highlands-coffee-ba-son": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "gr-ciocan-bistrot-lounge": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "gr-vier-lounge": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "gr-artisan-bakery-ba-son": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ, toạ độ"
+ },
+ "cp-artisan-bakery": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-co-khi-ha-noi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-papa-food": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-hai-san-anh-trai": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-bun-bo-hue-an-hoa": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-bob-chef": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-nha-hang-hoang-tam": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-asa-bistro": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-pho-hoi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-saigon-kitchen-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-don-chicken": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-pho-chat": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-taste-of-saigon": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-pho-24-central-park": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "cp-hu-tieu-co-my": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "cp-sushi-ko": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-hanok-bbq": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "cp-cong-ca-phe-central-park": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "cp-haidilao-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-long-wang-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-tian-long-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-chilli-thai-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-som-tum-thai-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-hokkaido-sachi-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-kohaku-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-sushi-kei-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "cp-g-master-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-machida-shoten-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-hue-delights-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-capricciosa-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-texas-roadhouse-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-texas-chicken-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-hulu-keo-ho-lo-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-highlands-coffee-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-cafe-1975-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-passio-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-matcha-hitotsu-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-bingxue-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-new-zealand-natural-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-royce-chocolate-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-su-sheng-cake-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-dai-phat-bakery-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-starbucks-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-katinat-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-phe-la-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-runam-boutique-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "cp-coco-ichibanya-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-di-mai-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-dookki-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-bhc-chicken-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-matsuri-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "cp-genki-sushi-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-yakiniku-like-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "cp-phuc-long-landmark-81": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "im-texgrill": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-domino-s-pizza-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "im-thachang": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "im-mercy-cafe-bread": {
+  "ngay": "2026-12-16",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
+ },
+ "im-the-hideout-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-hong-tra-tra-nguyen-vi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-highlands-coffee-vincom-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm chỉnh toạ độ"
+ },
+ "im-phe-la-vincom-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-since-tea-vincom-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-jollibee-vincom-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-long-wang-vincom-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-tian-long-vincom-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "im-poseidon-vincom-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "mr-pho-ly-quoc-su-vinhomes-marina": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "mr-zebee-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "db-miam-signature-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "db-pizza-goong-ha-long": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-pho-bo-gia-truyen": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-ga-bao-ngoc": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bep-vi-nha-com-ngon-pho-am-s2-02-ocp1": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-pho-ga-pho-co-vi-xua": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-pho-ga-pho-co": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-bung-0km-viet-nam": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-ca-cham-goc-da-ocean-park-1": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "o1-bun-bo-hue-co-do": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-suon-chua-xa-dan": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-ca-cay-co-lyn": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-rieu-cua-mr-tam": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-suon-chua-oceanpark-1": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-bo-hue-ngu-vien": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-dau-viet": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-hai-san-phu-quy": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-hoa-beo-bun-rieu-top-mo-co-truyen": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-doc-mung-chao-suon-nhung": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-banh-cuon-bun-cha-banh-duc-nong-trung-vi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-cha-que-che-huyen-anh": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-doc-mung-song-giang": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-rieu-top-mo-huyen-anh-ocean-park": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-cha-thuong-ocean-park-chuyen-ship": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o1-bun-ca-cham-co-dung-beo": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "o3-izakaya-tanoshii": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-nha-hang-vb-bai-chay": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-kem-dua-grand-world-venice": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-bami-bread-vinhomes-ocean-park-2-banh-mi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-nha-hang-viet-trung-grand-world-little-h": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "o3-mong-quan": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-tiem-an-nha-beu": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-ka-coffee-ocean-park-2": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-tak-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-eggyolk-coffee-ocean-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-trung-nguyen-e-coffee-sh3-01": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "o3-thi-la-tea-presso-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-phuc-long": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-onsen-coffee-grand-world-venice": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-lau-cua-dong-hoa-lac-2-grand-world-venic": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "o3-nha-hang-lau-bo-seoul-bulgogi-grand-worl": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-bun-cha-o-linh-lau-bo-a86": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-lau-de-nhat-ly": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-nem-nuong-hoa-beo-grand-world-ktown": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-pho-thinh-grand-world-venice": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-pho-vit-99-grand-world-venice": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "o3-bun-ca-song-thu-hang-grand-world-venice": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "o3-bun-cha-ha-noi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-banh-mi-xoi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "rv-bia-ho-sen": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-fresh-garden": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-fresh-garden-2": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-dr-tea-68": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "rv-bep-nha-lim": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "rv-tieu-ha-khau-symphony": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "rv-com-ga-hoi-pho": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-song-lanh-healthy-zone": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-thai-food": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-highlands-coffee-vincom-long-bien": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-starbucks-vincom-long-bien": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-since-tea-vincom-long-bien": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "rv-bo-tang-quan-vincom-long-bien": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-am-thuc-viet-vincom-long-bien": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-saint-honore-vincom-long-bien": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-co-tu-sai-gon": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-com-xoi-sot-vang-symphony": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "rv-l-antique-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rv-banh-mi-xoi-hoi-xa": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "rv-the-no1-coffee-almaz": {
+  "ngay": "2026-12-16",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không có kết quả khớp chắc chắn"
+ },
+ "tc-com-ga-ba-nga-hoi-an-times-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-bep-nhat-loc-lucy-bep-online": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-kimsushi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-tn-coffee-nghien": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-hoang-ha": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-the-bing-su-coffee-bakery": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-cafe-dois": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-sahanji-vincom-mega-mall-times-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-ca-phe-thu-bay": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-highlands-coffee-park-hill-8": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-phe-la-vinhomes-times-city-park-11": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-hy-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-highlands-coffee-t11-times-city-hn": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-nha-hang-va-ca-phe-fresh-garden": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-joytopia-kidz-cafe": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-highlands-coffee-times-city-ha-noi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-flash-box-photobooth-bingsu-drinks-vinco": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-mot-chut-chut-1-times-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-trung-nguyen-legend-century-tower": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-trung-nguyen-legend-ca-phe-thu-bay": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-the-independent-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-tokin-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "tc-phe-la-dong-chill-times-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-ca-phe-cot-dua-co-hanh": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-milana-gelato-vincom-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-amara-royal-city-cafe-bedding": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-cafe-harmonie": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-aha-cafe-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-tra-sua-tocotoco-b2-r4-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-trung-nguyen-e-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-quan-tra-sua-tea-house": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-gogi-house-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-zbbq-buffet-nuong-cap-nhi-tan-vincom-meg": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-yosyoku-baekchae-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-king-bbq-premium-vincom-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-pho-ly-quoc-su-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-tous-les-jours-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-breadtalk": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-breadbae-vincom-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-la-paris-royal": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-banh-trung-thu-madame-huong": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-banh-su-kem-nhat-ban-beard-papa-s-vinhom": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-the-pizza-company-vincom-royal-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-pizza-hut": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "rc-com-que-cuc-cu": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-fresh-garden": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-mixue-sa3-smart-city": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-tra-sua-jiang-nan": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-a-nhat-lau-thai-tomyum": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-pho-ngua-lau-ngua-sa3": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-phuc-lac-lac-malatang-2-my-tu-chon": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-hongdae-bbq-nha-hang-thit-nuong-han-quoc": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-bo-nam-nuong-puka-co-so-2": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "sc-pho-ga-ta-phuc-ha": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-pho-moc": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-pho-trang-smart": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-tiem-banh-itt-sanh-toa-sa3-vinhome-smart": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-banh-mi-pate-cot-den": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-bami-banh-mi-nghe-an": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-bami-bread-banh-mi-hoi-an-s101-vinhome-s": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-wallace": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-ngan-ban-quan": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-hieu-banh-trung-thu-dong-phuong-hai-phon": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "sc-tiem-banh-cafe-metz": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-flourish-cakery": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": "thêm giờ"
+ },
+ "sc-tous-les-jours-bakery": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "sc-tiem-banh-halumi": {
+  "ngay": "2026-12-16",
+  "kq": "ok",
+  "ghi": ""
+ },
+ "mr-toscana-italian-restaurant": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "mr-niran-sushi-vinhomes-marina": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "mr-indian-kitchen-hai-phong": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "mr-nha-hang-gekko-sushi": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "mr-cafe-de-linh": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "db-umai-matcha-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "db-bun-cu-ky-thu-hanh": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "db-vu-le-restaurant-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "db-clefs-cafe-ha-long": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "db-cong-ca-phe-dragon-bay": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "db-ozone-coffee": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "db-8am-coffee-tea": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sk-back-s-burger-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sk-oven-baked-chicken": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sk-yooksiri-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sk-pizza-pub": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sk-my-salad": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sk-yeun-kyung-gam-ja-tang": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "sk-starbucks-vinhomes-skylake": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "gr-nang-tam-ba-son": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "gd-furyu-japanese-restaurant": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "gd-popeyes-ham-nghi": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "gd-domino-s-pizza-ham-nghi": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "gd-bbq-chicken-gardenia": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "gd-kimmari-chicken-ham-nghi": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "gd-selena-coffee-gardenia": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "im-nha-hang-nhat-hoa-cuc-vang-sushiya-kiku": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "im-hikari-sushi": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "im-mixue-vinhomes-imperia": {
+  "ngay": "2026-12-16",
+  "kq": "moi-them",
+  "ghi": ""
+ },
+ "im-gogi-house-vinhomes-imperia": {
+  "ngay": "2026-12-16",
   "kq": "moi-them",
   "ghi": ""
  }
