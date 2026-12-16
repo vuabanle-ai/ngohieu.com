@@ -52,7 +52,7 @@ service cloud.firestore {
       allow delete: if false;
       allow create: if request.resource.data.keys().hasOnly(['ten','khu','loai','dc','mon','gio','sdt','web','ship','gc','bia','anh','menu','tt','t'])
         && request.resource.data.ten is string && request.resource.data.ten.size() >= 2 && request.resource.data.ten.size() <= 120
-        && request.resource.data.khu in ['ecopark','vinhomes-ocean-park-1','vinhomes-ocean-park-2','vinhomes-ocean-park-3','vinhomes-riverside','vinhomes-times-city','vinhomes-royal-city','vinhomes-co-loa','vinhomes-smart-city','vinhomes-thang-long','vinhomes-green-bay','vinhomes-dcapitale','vinhomes-metropolis','vinhomes-nguyen-chi-thanh','vinhomes-west-point','vinhomes-gardenia','vinhomes-skylake','vinhomes-golden-river','vinhomes-central-park','vinhomes-imperia-hai-phong','vinhomes-marina','vinhomes-dragon-bay']
+        && request.resource.data.khu in ['ecopark','vinhomes-ocean-park-1','vinhomes-ocean-park-2','vinhomes-ocean-park-3','vinhomes-riverside','vinhomes-times-city','vinhomes-royal-city','vinhomes-co-loa','vinhomes-smart-city','vinhomes-thang-long','vinhomes-green-bay','vinhomes-dcapitale','vinhomes-metropolis','vinhomes-nguyen-chi-thanh','vinhomes-west-point','vinhomes-gardenia','vinhomes-skylake','vinhomes-golden-river','vinhomes-central-park','vinhomes-imperia-hai-phong','vinhomes-marina','vinhomes-star-city','vinhomes-dragon-bay']
         && request.resource.data.loai is string && request.resource.data.loai.size() <= 20
         && request.resource.data.dc is string && request.resource.data.dc.size() >= 3 && request.resource.data.dc.size() <= 300
         && request.resource.data.mon is string && request.resource.data.mon.size() <= 2000

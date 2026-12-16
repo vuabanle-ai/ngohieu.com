@@ -76,6 +76,9 @@ window.AT_KHU = {
   },
   "vinhomes-dragon-bay": {
     ten: "Vinhomes Dragon Bay", full: "Vinhomes Dragon Bay, Bến Đoan, Hồng Gai, Quảng Ninh", gm: "Vinhomes Dragon Bay Hạ Long", saban: "/du-an/Vinhomes-Dragon-Bay/", sabanTen: "Sa bàn Dragon Bay", mo: "Shophouse Hoàng Gia, Mỹ Gia bên vịnh Hạ Long: cà phê, pizza. Đang cập nhật thêm quán."
+  },
+  "vinhomes-star-city": {
+    ten: "Vinhomes Star City", full: "Vinhomes Star City, Hạc Thành, Thanh Hóa", gm: "Vinhomes Star City Thanh Hóa", saban: "/du-an/Vinhomes-Star-City/", sabanTen: "Sa bàn Star City", mo: "Shophouse Đại lộ Châu Âu, đường Hoa Hồng, Nguyệt Quế: cà phê, cơm, nhà hàng. Đang cập nhật thêm quán."
   }
 };
 
@@ -2073,6 +2076,21 @@ window.AT_QUAN = {
     { id:"db-cong-ca-phe-dragon-bay",n:"Cộng Cà Phê Dragon Bay",c:"ca-phe",a:"PG-228, Vinhomes Dragon Bay, Bến Đoan, Hồng Gai, Quảng Ninh",h:[[7,22.5]],m:"Quán cà phê",p:"",ll:[20.94943,107.071091] },
     { id:"db-ozone-coffee",n:"Ozone Coffee",c:"ca-phe",a:"MG01-28 Mỹ Gia 1, Vinhomes Dragon Bay, Bến Đoan, Hồng Gai, Quảng Ninh",h:[[8,23]],m:"Quán cà phê",p:"",ll:[20.947844,107.072705] },
     { id:"db-8am-coffee-tea",n:"8AM Coffee & Tea",c:"ca-phe",a:"HG03-16 Hoàng Gia 3, Vinhomes Dragon Bay, Bến Đoan, Hồng Gai, Quảng Ninh",h:[[7,22.5]],m:"Cà phê, trà",p:"",ll:[20.949386,107.072724] }
+  ],
+  'vinhomes-star-city': [
+    { id:"st-nha-hang-hoa-mai",n:"Nhà Hàng Hoa Mai",c:"nha-hang",a:"Nguyệt Quế 7, lô 19–20, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Nhà hàng",ll:[19.8118233,105.8015411] },
+    { id:"st-quan-com-thao-hien",n:"Quán cơm Thảo Hiền",c:"com",a:"HH1-04 đường Hoa Hồng 1, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Cơm",ll:[19.8196093,105.8033762] },
+    { id:"st-mixue-vinhomes-star-city",n:"Mixue Vinhomes Star City",c:"trang-mieng",a:"Đại lộ Châu Âu, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Kem, trà",ll:[19.8133231,105.8027806] },
+    { id:"st-legia-coffee",n:"LEGIA Coffee",c:"ca-phe",a:"NQ6-52A Đại lộ Châu Âu, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.8132216,105.8025477] },
+    { id:"st-goc-cafe",n:"Góc Cafe",c:"ca-phe",a:"HH15-35 Đại lộ Châu Âu, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.8134482,105.8032083] },
+    { id:"st-milano-coffee",n:"Milano Coffee",c:"ca-phe",a:"HH9-60 Đại lộ Châu Âu, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.8153461,105.8060693] },
+    { id:"st-laika-cafe",n:"LAIKA Cafe",c:"ca-phe",a:"NQ7-21 đường Nguyệt Quế 7, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.8115232,105.8017281] },
+    { id:"st-moon-cafe-vinhomes",n:"Moon Cafe Vinhomes",c:"ca-phe",a:"Số 09/11 đường Nguyệt Quế, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.810541,105.8032022] },
+    { id:"st-hai-coffe",n:"Hải Coffe",c:"ca-phe",a:"HH5-25 đường Hoa Hồng 5, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.8157645,105.8067481] },
+    { id:"st-cafe-f5",n:"Cafe F5",c:"ca-phe",a:"HH23-12A đường Hoa Hồng 23, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.8140048,105.808429] },
+    { id:"st-coffee-tam-ky",n:"Coffee Tam Kỳ",c:"ca-phe",a:"HH-26 đường Hoa Hồng, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Quán cà phê",ll:[19.8153629,105.8069651] },
+    { id:"st-dong-nhan-tra-quan",n:"Đồng Nhân Trà Quán",c:"ca-phe",a:"HH3-03 đường Hoa Hồng 3, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Phòng trà",ll:[19.8177447,105.8061194] },
+    { id:"st-vua-nem-chua-thanh-hoa",n:"Vua Nem Chua Thanh Hoá",c:"dac-san",a:"PL3-15 đường Phong Lan 3, Vinhomes Star City, Hạc Thành, Thanh Hóa",m:"Nem chua Thanh Hóa",ll:[19.8148794,105.8008597] }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
@@ -2165,6 +2183,11 @@ window.AT_CUM = {
   ],
   'vinhomes-dragon-bay': [
     {"id":"sh","ten":"Shophouse Phú Gia, Hoàng Gia, Mỹ Gia","ll":[20.9489686,107.0725256],"k":["gia"]}
+  ],
+  'vinhomes-star-city': [
+    {"id":"ca","ten":"Shophouse Đại lộ Châu Âu","ll":[19.8142,105.8043],"k":["châu âu"]},
+    {"id":"hh","ten":"Đường Hoa Hồng","ll":[19.8164,105.8068],"k":["hoa hồng"]},
+    {"id":"nq","ten":"Đường Nguyệt Quế","ll":[19.8115,105.8020],"k":["nguyệt quế"]}
   ]
 };
 window.AT_CAPNHAT = '16/12/2026';

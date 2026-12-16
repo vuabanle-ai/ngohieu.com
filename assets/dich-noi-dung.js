@@ -4517,5 +4517,12 @@ window.NN_ND = {
 "Món Hàn": ["Korean food", "한식", "韩国菜", "韓国料理"],
 "Món Ý": ["Italian food", "이탈리아 요리", "意大利菜", "イタリア料理"],
 "Món Ấn Độ": ["Indian food", "인도 요리", "印度菜", "インド料理"],
-"Salad": ["Salad", "샐러드", "沙拉", "サラダ"]
+"Salad": ["Salad", "샐러드", "沙拉", "サラダ"],
+"Cửa hàng gạo": ["Rice shop", "쌀 가게", "米店", "米店"],
+"Mỹ phẩm": ["Cosmetics", "화장품", "化妆品", "化粧品"],
+"Nem chua Thanh Hóa": ["Thanh Hoa fermented pork rolls", "탄호아식 발효 돼지고기 소시지", "清化酸肉肠", "タインホア名物の発酵豚肉ソーセージ"],
+"Phòng trà": ["Tea room", "찻집", "茶馆", "茶館"],
+"Spa, thẩm mỹ": ["Spa, beauty care", "스파, 피부 미용", "水疗、美容", "スパ、美容"],
+"Sân cầu lông, sân chơi trẻ em": ["Badminton court, playground", "배드민턴장, 어린이 놀이터", "羽毛球场、儿童游乐场", "バドミントンコート、子どもの遊び場"],
+"Thiết bị gia dụng nhà bếp": ["Kitchen appliances", "주방 가전", "厨房电器", "キッチン家電"]
 };

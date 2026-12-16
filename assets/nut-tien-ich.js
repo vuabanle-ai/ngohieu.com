@@ -12,6 +12,7 @@
     'vinhomes-central-park': 'vinhomes-central-park',
     'vinhomes-imperia-hai-phong': 'vinhomes-imperia-hai-phong',
     'vinhomes-marina': 'vinhomes-marina',
+    'vinhomes-star-city': 'vinhomes-star-city',
     'vinhomes-dragon-bay': 'vinhomes-dragon-bay',
     'vinhomes-thang-long': 'vinhomes-thang-long',
     'the-senique': 'vinhomes-ocean-park-1', // nằm trong khu đô thị Ocean Park 1
