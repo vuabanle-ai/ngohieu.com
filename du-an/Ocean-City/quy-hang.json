@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:41 16/12/2026",
+"updated": "10:55 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1066,17 +1066,27 @@
 },
 "KĐ6-38": {
 "src": [
+"Newstarland",
 "Đất Việt"
 ],
-"loai": "Biệt thự song lập- Shop",
-"dt": "153.0",
-"dtxd": "351.1",
-"tcbg": "Thô",
+"loai": "Thô",
+"dt": "Biệt thự song lập - Shop",
+"dtxd": "153.0",
+"tcbg": "351.1",
 "gia": 30146834889,
-"bg": {
-"tts": 25133000000,
-"vay": 28105000000
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 30146834889,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 30146834889,
+"tcbg": "351.1"
 }
+]
 },
 "KĐ6-40": {
 "src": [
