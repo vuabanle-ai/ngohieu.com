@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:01 16/12/2026",
+"updated": "11:21 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -3433,30 +3433,13 @@
 },
 "TL12-129": {
 "src": [
-"KHP",
-"Newstarland"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "159.3",
 "tcbg": "Thô",
-"gia": 6047233004,
-"bg": {
-"tttd": 6016000000,
-"tts": 5564000000,
-"vay": 6228000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 5950165239
-},
-{
-"src": "Newstarland",
-"gia": 6047233004
-}
-]
 },
 "TL12-136": {
 "src": [
