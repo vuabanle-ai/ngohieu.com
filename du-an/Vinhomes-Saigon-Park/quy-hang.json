@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "09:56 16/12/2026",
+"updated": "10:06 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -114,6 +114,7 @@
 "AS48A-20": {
 "src": [
 "KHP",
+"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -437,6 +438,7 @@
 },
 "AS52-40": {
 "src": [
+"Novasky",
 "VSR"
 ],
 "dtxd": "150.2",
@@ -1965,6 +1967,7 @@
 "AS79-18": {
 "src": [
 "KHP",
+"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -2195,6 +2198,7 @@
 "AS82-22": {
 "src": [
 "KHP",
+"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -2270,11 +2274,22 @@
 "VSR"
 ],
 "loai": "Liền kề",
+"dt": "60",
 "dtxd": "184.1",
 "tcbg": "Giãn xây",
 "huong": "Tây Nam",
+"gia": 7194899373,
 "quy": "Độc quyền VSR",
-"dt": "60"
+"offers": [
+{
+"src": "VSR",
+"gia": 7194899373
+},
+{
+"src": "Mega Realty",
+"gia": 7194899373
+}
+]
 },
 "AS83-17": {
 "src": [
@@ -4891,6 +4906,7 @@
 "TL15-73": {
 "src": [
 "KHP",
+"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -6120,13 +6136,26 @@
 },
 "TL7-06": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "225.3",
 "tcbg": "Thô",
+"huong": "Đông",
+"gia": 8706414891,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
 "gia": 8538558158
+},
+{
+"src": "VSR",
+"gia": 8706414891
+}
+]
 },
 "TL7-07": {
 "src": [
@@ -7016,6 +7045,30 @@
 "quy": "Độc quyền VNR",
 "why": "quỹ độc quyền chưa bôi nhưng Hợp Long bôi đỏ",
 "dt": "112"
+},
+"TL10-83": {
+"src": [
+"KHP",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "72",
+"dtxd": "210.0",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 10498863867,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
+"gia": 10293828835
+},
+{
+"src": "VSR",
+"gia": 10498863867
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
 },
 "TL11-63": {
 "src": [
@@ -9353,15 +9406,6 @@
 "dtxd": "228.1",
 "tcbg": "Thô",
 "gia": 8993225143
-},
-"TL10-83": {
-"since": "16/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
-"loai": "Liền kề",
-"dtxd": "210.0",
-"tcbg": "Thô",
-"gia": 11317419074,
-"dt": "72"
 },
 "TL10-84": {
 "since": "16/12/2026",
