@@ -59,7 +59,7 @@ DU_AN = {
 '/du-an/Vinhomes-Imperia-Hai-Phong/': ('Vinhomes Imperia Hải Phòng: mặt bằng, giá chuyển nhượng', 'Vinhomes Imperia Hải Phòng', 'Vinhomes Thượng Lý',
   'Biệt thự, liền kề Vinhomes Imperia Hải Phòng: sa bàn 1.513 căn Paris, Venice, Manhattan, Monaco, mặt bằng phân lô, giá rao.'),
 '/du-an/Ecopark-Hung-Yen/': ('Ecopark Hưng Yên: sa bàn, mặt bằng phân lô, chuyển nhượng', 'Ecopark Hưng Yên', 'Ecopark Văn Giang',
-  'Ecopark Hưng Yên (Văn Giang): sa bàn trên ảnh vệ tinh, mặt bằng phân lô Biệt thự Đảo, Marina, Mimosa, Vườn Tùng, Vườn Mai, nhà phố.'),
+  'Ecopark Hưng Yên (Văn Giang): sa bàn trên ảnh vệ tinh, mặt bằng phân lô biệt thự, nhà phố, mặt bằng căn hộ Sky Oasis, Haven Park, Onsen, Landmark.'),
 '/du-an/vinhomes-marina/': ('Vinhomes Marina Cầu Rào 2 Hải Phòng: chuyển nhượng, mặt bằng', 'Vinhomes Marina', 'Vinhomes Cầu Rào 2',
   'Vinhomes Marina Cầu Rào 2, Hải Phòng: sa bàn 1.153 căn San Hô, Hải Âu, Ngọc Trai, Sao Biển, mặt bằng, giá rao tham khảo.'),
 '/du-an/Vincom-Shophouse-Royal-Park/': ('Vincom Shophouse Royal Park Quảng Trị: mặt bằng, giá bán', 'Vincom Shophouse Royal Park', 'Vincom Shophouse Đông Hà',
