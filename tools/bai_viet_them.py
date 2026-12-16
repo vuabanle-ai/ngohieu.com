@@ -121,28 +121,61 @@ dict(
       ('Chủ đầu tư Happy Home Phố Hiến là ai?','Công ty Cổ phần Vinhomes.')]),
 dict(
  dir='vinhomes-riverside', name='Vinhomes Riverside & The Harmony', short='Vinhomes Riverside',
- title='Vinhomes Riverside, The Harmony: 9 phân khu biệt thự Long Biên',
- desc='Tổng quan biệt thự Vinhomes Riverside và The Harmony, Long Biên, Hà Nội: 9 phân khu, loại hình, sa bàn từng lô và cách mua bán chuyển nhượng.',
+ title='Vinhomes Riverside, The Harmony: quy mô, loại hình, 9 phân khu',
+ desc='Vinhomes Riverside và The Harmony, Long Biên: 97,5ha, khoảng 1.500 căn thấp tầng, diện tích từng loại hình, 9 phân khu, tiện ích, sa bàn từng lô.',
  img='/du-an/vinhomes-riverside/anh-riverside.jpg', area='Long Biên, Hà Nội',
- kv=[('Tên dự án','Vinhomes Riverside và Vinhomes Riverside – The Harmony'),('Chủ đầu tư','Vinhomes'),('Vị trí','Long Biên, Hà Nội'),
-     ('Phân khu Vinhomes Riverside','Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan'),('Phân khu The Harmony','Tulip, Nguyệt Quế, Hướng Dương, Phong Lan'),('Tình trạng','Giao dịch chuyển nhượng')],
+ kv=[('Tên dự án','Vinhomes Riverside (giai đoạn 1) và Vinhomes Riverside – The Harmony (giai đoạn 2)'),
+     ('Chủ đầu tư The Harmony','Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng (Vingroup)'),
+     ('Vị trí','Phường Phúc Lợi, Hà Nội (trước đây thuộc quận Long Biên); giáp đường Đoàn Khuê, Nguyễn Lam, Chu Huy Mân (Vành đai 2)'),
+     ('Diện tích The Harmony','97,5 ha, mật độ xây dựng 21%'),
+     ('Quy mô The Harmony','Khoảng 1.500 căn thấp tầng: biệt thự đơn lập, song lập, tứ lập, nhà vườn, liền kề, shophouse'),
+     ('Số tầng','3 tầng + tum'),
+     ('Phân khu Vinhomes Riverside','Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan'),
+     ('Phân khu The Harmony','Tulip, Nguyệt Quế, Hướng Dương, Phong Lan'),
+     ('Kiến trúc','Pháp, Hy Lạp, Italia; riêng Hướng Dương theo phong cách Đông Dương'),
+     ('Tiến độ The Harmony','Khởi công 2016, bàn giao quý IV/2017'),
+     ('Pháp lý','Sổ đỏ lâu dài'),
+     ('Tình trạng','Chủ đầu tư đã bán hết, giao dịch chuyển nhượng')],
  body='''
 <h2>Vinhomes Riverside và The Harmony khác nhau thế nào?</h2>
-<p>Hai khu nằm liền nhau ở Long Biên, Hà Nội và thường được gọi chung là Vinhomes Riverside. Sa bàn trên ngohieu.com gộp cả hai để anh chị so sánh vị trí:</p>
+<p>Hai khu nằm liền nhau và thường được gọi chung là Vinhomes Riverside. The Harmony là giai đoạn 2, nằm phía Tây giai đoạn 1 và dùng chung tiện ích. Sa bàn trên ngohieu.com gộp cả hai để anh chị so sánh vị trí:</p>
 <ul>
-<li><b>Vinhomes Riverside</b>: 5 phân khu Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan.</li>
-<li><b>The Harmony</b>: 4 phân khu Tulip, Nguyệt Quế, Hướng Dương, Phong Lan.</li>
+<li><b>Vinhomes Riverside</b> (giai đoạn 1): 5 phân khu Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan.</li>
+<li><b>The Harmony</b> (giai đoạn 2): 4 phân khu Tulip, Nguyệt Quế, Hướng Dương, Phong Lan.</li>
 </ul>
+<h2>Quy mô và loại hình The Harmony</h2>
+<p>The Harmony rộng 97,5ha, mật độ xây dựng chỉ 21%, gồm khoảng 1.500 căn thấp tầng. Tất cả các loại hình đều cao 3 tầng + tum.</p>
+<div class="cuon"><table class="gia"><tr><th>Loại hình</th><th>Số căn</th><th>DT đất</th><th class="sl">Mật độ XD</th></tr>
+<tr><td>Biệt thự đơn lập, song lập, tứ lập</td><td>758</td><td>163–495 m²</td><td class="sl">40–50%</td></tr>
+<tr><td>Nhà vườn</td><td>134</td><td>151–168 m²</td><td class="sl">~75%</td></tr>
+<tr><td>Liền kề</td><td>563</td><td>88–146 m²</td><td class="sl">75–80%</td></tr>
+<tr><td>Shophouse</td><td>57</td><td>165–218 m²</td><td class="sl">~50%</td></tr></table></div>
+<h2>4 phân khu The Harmony</h2>
+<ul>
+<li><b>Nguyệt Quế</b>: phân khu lớn nhất, có đủ 6 loại hình.</li>
+<li><b>Tulip</b>: nằm dọc hồ điều hòa trung tâm.</li>
+<li><b>Hướng Dương</b>: phân khu nhỏ nhất, không có liền kề, kiến trúc phong cách Đông Dương.</li>
+<li><b>Phong Lan</b>: phân khu phía Nam của The Harmony.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li>Hồ điều hòa 12,4ha, hệ thống kênh sinh thái dài 18,6km bao quanh các dãy biệt thự, đường dạo bộ 2,5km.</li>
+<li>Clubhouse, bể bơi bốn mùa và ngoài trời, sân tennis, bóng rổ, cầu lông, khu BBQ, sân chơi trẻ em, sân tập dưỡng sinh.</li>
+<li>Dùng chung tiện ích giai đoạn 1: trung tâm thương mại Vincom Plaza Long Biên, Almaz, công viên Jura Park.</li>
+</ul>
+<p>Anh chị xem thêm <a href="/am-thuc/vinhomes-riverside/">quán ăn, nhà hàng quanh Vinhomes Riverside</a> và <a href="/tien-ich/vinhomes-riverside/">tiện ích Vinhomes Riverside</a>.</p>
+<h2>Kết nối giao thông</h2>
+<p>Dự án giáp các trục Đoàn Khuê, Nguyễn Lam và Chu Huy Mân (Vành đai 2). Từ đây vào hồ Hoàn Kiếm khoảng 15 phút, đi sân bay Nội Bài chưa tới 30 phút.</p>
 <h2>Mua biệt thự Vinhomes Riverside chuyển nhượng</h2>
 '''+CHUYEN_NHUONG+'''
 <p>Trước khi đặt cọc, anh chị nên kiểm tra sổ, hiện trạng xây dựng so với hồ sơ và các khoản phí dịch vụ còn nợ của căn nhà.</p>
 <h2>Xem vị trí từng lô</h2>
-<p><a href="/du-an/vinhomes-riverside/">Sa bàn Vinhomes Riverside</a> có ranh từng lô của 9 phân khu, lọc được theo phân khu, loại hình và tình trạng còn hàng.</p>
-<h2>Tiện ích quanh khu</h2>
-<p>Anh chị xem <a href="/am-thuc/vinhomes-riverside/">quán ăn, nhà hàng quanh Vinhomes Riverside</a> (Almaz, Vincom Plaza Long Biên, Sài Đồng, Việt Hưng) và <a href="/tien-ich/vinhomes-riverside/">tiện ích Vinhomes Riverside</a>.</p>''',
- faq=[('Vinhomes Riverside ở quận nào?','Ở Long Biên, Hà Nội.'),
+<p><a href="/du-an/vinhomes-riverside/">Sa bàn Vinhomes Riverside</a> có ranh từng lô của 9 phân khu, lọc được theo phân khu, loại hình và tình trạng còn hàng.</p>''',
+ faq=[('Vinhomes Riverside ở đâu?','Ở phường Phúc Lợi, Hà Nội (trước đây thuộc quận Long Biên), giáp đường Đoàn Khuê, Nguyễn Lam và Chu Huy Mân.'),
       ('Vinhomes Riverside có những phân khu nào?','Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan thuộc Vinhomes Riverside; Tulip, Nguyệt Quế, Hướng Dương, Phong Lan thuộc The Harmony.'),
-      ('Vinhomes Riverside còn mua trực tiếp chủ đầu tư được không?','Các căn hiện giao dịch là hàng chuyển nhượng từ chủ nhà. Gọi hoặc nhắn Zalo 0914.669.669 để hỏi căn đang bán.')]),
+      ('The Harmony có bao nhiêu căn?','Khoảng 1.500 căn thấp tầng: 758 biệt thự, 134 nhà vườn, 563 liền kề và 57 shophouse, đều cao 3 tầng + tum.'),
+      ('Biệt thự The Harmony có sổ đỏ không?','Có, sổ đỏ lâu dài. Dự án bàn giao từ quý IV/2017.'),
+      ('Vinhomes Riverside còn mua trực tiếp chủ đầu tư được không?','Chủ đầu tư đã bán hết, các căn hiện giao dịch là hàng chuyển nhượng từ chủ nhà. Gọi hoặc nhắn Zalo 0914.669.669 để hỏi căn đang bán.')]),
 dict(
  dir='Vinhomes-Wonder-City-Dan-Phuong', name='Vinhomes Wonder City Đan Phượng', short='Vinhomes Đan Phượng',
  title='Vinhomes Wonder City Đan Phượng: vị trí, phân khu, mặt bằng',
