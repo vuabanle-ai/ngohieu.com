@@ -7,7 +7,7 @@ Trang đổi được nhiều lần: mọi thứ do công cụ thêm nằm giữ
 KHÔNG in tên đại lý."""
 import re, json, os, html, sys, glob, hashlib, datetime, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path.insert(0, os.path.join(R, 'tools'))
-from seo_du_lieu import DU_AN, TRANG, HOT
+from seo_du_lieu import DU_AN, TRANG
 import bai_viet
 B = 'https://ngohieu.com'
 TRANG_THAI = 'tools/seo-trang-thai.json'
@@ -52,7 +52,7 @@ def ld_cu(h, loai):
         if isinstance(j, dict) and j.get('@type') == loai: return j
     return {}
 
-ORG = {"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": B + "/#ngohieu", "name": "Ngô Hiếu – Có “hiếu” với nhà", "alternateName": "Ngô Hiếu BĐS", "url": B + "/", "image": B + "/assets/hero.jpg", "telephone": "+84914669669",
+ORG = {"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": B + "/#ngohieu", "name": "Ngô Hiếu – Có “hiếu” với nhà", "alternateName": "Ngô Hiếu BĐS", "url": B + "/", "image": B + "/assets/hero.jpg",
        "areaServed": ["Hà Nội", "Hưng Yên", "Bắc Ninh", "Hải Phòng", "Quảng Ninh", "Đà Nẵng", "TP. Hồ Chí Minh"], "sameAs": ["https://www.tiktok.com/@cohieuvoinha"],
        "description": "Cố vấn bất động sản cao cấp: quỹ căn, bảng giá và sa bàn 3D các dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda."}
 WEB = {"@context": "https://schema.org", "@type": "WebSite", "@id": B + "/#web", "name": "ngohieu.com", "alternateName": "Ngô Hiếu BĐS", "url": B + "/", "inLanguage": "vi", "publisher": {"@id": B + "/#ngohieu"}}
@@ -66,7 +66,7 @@ def lam_du_an():
         if url in DU_AN: title, k1, k2, desc = DU_AN[url]
         else:   # dự án mới chưa khai từ khoá: tạm dùng tên + khu vực
             k1 = k2 = re.split(r' [–-] ', p['name'])[0]; title = f'{k1}: sa bàn, mặt bằng, quỹ căn'
-            desc = (f"{p['name']}, {p['area']}: sa bàn từng căn, mặt bằng, quỹ căn và giá mới nhất. Hotline {HOT}")[:160]
+            desc = (f"{p['name']}, {p['area']}: sa bàn từng căn, mặt bằng, quỹ căn và giá mới nhất.")[:160]
             print('⚠ Chưa khai từ khoá trong tools/seo_du_lieu.py:', url)
         ten, kv, img = p.get('name') or k1, p.get('area', ''), p.get('img') or '/assets/hero.jpg'
         cu = ld_cu(h0, 'Place')

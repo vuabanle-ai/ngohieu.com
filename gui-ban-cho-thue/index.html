@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ký gửi bán, cho thuê nhà Vinhomes, Ocean Park, Cổ Loa, Ecopark</title>
-<meta name="description" content="Gửi bán, cho thuê căn hộ, liền kề, shophouse, biệt thự Vinhomes, Ecopark: điền thông tin, gửi ảnh, Ngô Hiếu liên hệ tư vấn. Hotline 0914.669.669">
+<meta name="description" content="Gửi bán, cho thuê căn hộ, liền kề, shophouse, biệt thự Vinhomes, Ecopark: điền thông tin, gửi ảnh, Ngô Hiếu liên hệ tư vấn.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=6">
@@ -52,7 +52,7 @@ main.wrap{padding-top:12px;padding-bottom:24px;max-width:720px}
 <link rel="canonical" href="https://ngohieu.com/gui-ban-cho-thue/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://ngohieu.com/gui-ban-cho-thue/"><meta property="og:title" content="Ký gửi bán, cho thuê nhà Vinhomes, Ocean Park, Cổ Loa, Ecopark"><meta property="og:description" content="Gửi bán, cho thuê căn hộ, liền kề, shophouse, biệt thự Vinhomes, Ecopark: điền thông tin, gửi ảnh, Ngô Hiếu liên hệ tư vấn. Hotline 0914.669.669">
+<meta property="og:url" content="https://ngohieu.com/gui-ban-cho-thue/"><meta property="og:title" content="Ký gửi bán, cho thuê nhà Vinhomes, Ocean Park, Cổ Loa, Ecopark"><meta property="og:description" content="Gửi bán, cho thuê căn hộ, liền kề, shophouse, biệt thự Vinhomes, Ecopark: điền thông tin, gửi ảnh, Ngô Hiếu liên hệ tư vấn.">
 <meta property="og:image" content="https://ngohieu.com/assets/hero.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Gửi bán, cho thuê", "item": "https://ngohieu.com/gui-ban-cho-thue/"}]}</script>
 <!-- /SEO -->
@@ -96,7 +96,7 @@ main.wrap{padding-top:12px;padding-bottom:24px;max-width:720px}
   <button class="btn red" type="submit" id="gui">Gửi thông tin căn</button>
   <p class="note">Ngô Hiếu sẽ gọi lại xác nhận trong ngày. Căn của anh chị được đưa lên mục tìm căn để khách và môi giới cùng thấy.</p>
  </form>
- <div class="ok" id="ok"><b>✅ Đã nhận thông tin căn</b><p>Cảm ơn anh/chị. Ngô Hiếu sẽ liên hệ lại sớm.<br>Cần gấp: <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo 0914.669.669</a></p><p><a class="btn line" href="/gui-ban-cho-thue/">Gửi thêm căn khác</a></p></div>
+ <div class="ok" id="ok"><b>✅ Đã nhận thông tin căn</b><p>Cảm ơn anh/chị. Ngô Hiếu sẽ liên hệ lại sớm.<br>Cần gấp: <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo</a></p><p><a class="btn line" href="/gui-ban-cho-thue/">Gửi thêm căn khác</a></p></div>
 </div>
 </main>
 
@@ -171,7 +171,7 @@ $('fm').addEventListener('submit',async e=>{
   await F.setDoc(F.doc(db,'hang_cho',TIN),{anh,ma:ma.slice(0,30),du_an:da.slice(0,80),gd:th?'thue':'ban',loai,pn:pn.slice(0,12),dt:dt>0&&dt<100000?dt:0,gia,huong:huong.slice(0,30),nt:nt.slice(0,40),sdt:sdt.slice(0,12),nd:nd.slice(0,3000),nguon:'Chủ nhà ký gửi',link:'',nguoi:ten.slice(0,80),ban:false,t:F.serverTimestamp()});
   try{gtag('event','gui_ban_cho_thue',{gd:th?'thue':'ban',so_anh:anh.length})}catch(_){}
   $('fm').style.display='none';$('ok').style.display='block';scrollTo(0,0);
- }catch(err){$('loi').textContent='Chưa gửi được ('+(err.code||err.message)+'). Anh/chị nhắn Zalo 0914.669.669 giúp em.';$('gui').disabled=false;$('gui').textContent='Gửi thông tin căn'}
+ }catch(err){$('loi').textContent='Chưa gửi được ('+(err.code||err.message)+'). Anh/chị nhắn Zalo giúp em.';$('gui').disabled=false;$('gui').textContent='Gửi thông tin căn'}
 });
 </script>
 </body>

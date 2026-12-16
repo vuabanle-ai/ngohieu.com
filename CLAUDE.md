@@ -13,6 +13,9 @@
 - Anh Hiếu yêu cầu: KHÔNG BAO GIỜ để tên đại lý (Đất Việt, Salepro, VHS, Mayhomes…) trên bất kỳ trang nào của ngohieu.com, kể cả trong ảnh. Không hiện các trường `src`, `offers[].src`, `why` của quy-hang*.json; nhiều giá thì ghi "Nguồn 1, Nguồn 2".
 - Tên đại lý chỉ dùng trong tin Telegram của bot quỹ hàng.
 
+## Không hiện số điện thoại trên web (anh Hiếu yêu cầu 16/12/2026)
+- Không để số điện thoại, nút "Gọi", "Hotline" trên bất kỳ trang nào, kể cả mô tả SEO và dữ liệu có cấu trúc. Chỉ để nút hoặc liên kết Zalo, không ghi số ra chữ.
+
 ## SEO chuẩn cho mọi trang (anh Hiếu yêu cầu 16/12/2026)
 - MỌI trang, dự án, dữ liệu trên ngohieu.com phải chuẩn SEO theo từ khoá khách hay tìm. Không đăng trang mới thiếu SEO.
 - **Thêm dự án mới**: khai trong assets/projects.js, thêm dòng từ khoá (tiêu đề ≤ 65 ký tự, mô tả ≤ 160 ký tự) vào tools/seo_du_lieu.py, viết bài tổng quan trong tools/bai_viet_them.py, rồi chạy `python3 tools/seo.py`.

@@ -7,7 +7,7 @@ from bai_viet_them import BAI_THEM, NGAY_VIET
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = 'https://ngohieu.com'
-HOT, HOT_TEL, ZALO = '0914.669.669', '+84914669669', 'https://zalo.me/0914669669'
+ZALO = 'https://zalo.me/0914669669'  # không hiện số điện thoại trên web, chỉ để nút Zalo
 GA = open(os.path.join(R, 'du-an/index.html'), encoding='utf-8').read()
 GA = GA[GA.index('<!-- GA4 -->'):GA.index('<!-- /GA4 -->') + len('<!-- /GA4 -->')]
 
@@ -60,7 +60,7 @@ dict(
  faq=[('Vinhomes Ocean Park 3 có phải là The Crown không?','Đúng. Vinhomes Ocean Park 3 có tên thương mại là The Crown, trước khi ra mắt thường được gọi là Vinhomes Đại An.'),
       ('Vinhomes Ocean Park 3 rộng bao nhiêu hecta?','Dự án rộng 294ha, gồm khoảng 8.500 căn thấp tầng và 10 tòa chung cư.'),
       ('Ocean Park 3 thuộc Hà Nội hay Hưng Yên?','Dự án thuộc tỉnh Hưng Yên, nằm trên xã Như Quỳnh và xã Nghĩa Trụ (trước sáp nhập là huyện Văn Lâm và Văn Giang), giáp ranh phía Đông Hà Nội.'),
-      ('Xem quỹ căn và giá Ocean Park 3 mới nhất ở đâu?','Trên sa bàn Vinhomes Ocean Park 3 tại ngohieu.com, quỹ căn và giá được cập nhật tự động từ bảng hàng đại lý nhiều lần mỗi ngày. Có thể gọi hoặc nhắn Zalo 0914.669.669 để được tư vấn căn cụ thể.')]),
+      ('Xem quỹ căn và giá Ocean Park 3 mới nhất ở đâu?','Trên sa bàn Vinhomes Ocean Park 3 tại ngohieu.com, quỹ căn và giá được cập nhật tự động từ bảng hàng đại lý nhiều lần mỗi ngày. Có thể nhắn Zalo để được tư vấn căn cụ thể.')]),
 dict(
  dir='Vinhomes-Global-Gate-Co-Loa', dang='2026-12-09', name='Vinhomes Global Gate – Vin Cổ Loa', short='Vinhomes Cổ Loa',
  title='Vinhomes Global Gate Cổ Loa: vị trí, 3 phân khu, giá 2026',
@@ -110,7 +110,7 @@ dict(
  faq=[('Vinhomes Global Gate và Vinhomes Cổ Loa có phải là một?','Đúng. Vinhomes Global Gate là tên thương mại, còn Vinhomes Cổ Loa hay Vin Cổ Loa là tên thường gọi theo địa danh.'),
       ('Vinhomes Cổ Loa rộng bao nhiêu?','Khoảng 385ha, hơn 15.100 sản phẩm, trong đó khoảng 4.147 căn thấp tầng.'),
       ('Vinhomes Cổ Loa có mấy phân khu thấp tầng?','Ba phân khu: Tinh Hoa, Thịnh Vượng và Cát Tường, cùng các khu shophouse thương mại.'),
-      ('Xem quỹ căn Vinhomes Cổ Loa còn hàng ở đâu?','Trên sa bàn Vinhomes Global Gate Cổ Loa tại ngohieu.com, quỹ căn cập nhật tự động từ bảng hàng đại lý. Gọi hoặc nhắn Zalo 0914.669.669 để được tư vấn.')]),
+      ('Xem quỹ căn Vinhomes Cổ Loa còn hàng ở đâu?','Trên sa bàn Vinhomes Global Gate Cổ Loa tại ngohieu.com, quỹ căn cập nhật tự động từ bảng hàng đại lý. Nhắn Zalo để được tư vấn.')]),
 dict(
  dir='Vinhomes-King-Park', dang='2026-12-09', name='Vinhomes King Park', short='Vinhomes King Park',
  title='Vinhomes King Park Bắc Ninh: vị trí, mặt bằng, thông tin mở bán',
@@ -142,7 +142,7 @@ dict(
 
 <h2>Giá bán và thời điểm mở bán</h2>
 <p>Dự án đang trong giai đoạn chuẩn bị ra hàng; giá bán chính thức và chính sách bán hàng do chủ đầu tư công bố khi mở bán. Ngay khi có bảng hàng, ngohieu.com sẽ cập nhật quỹ căn còn hàng và giá thanh toán theo tiến độ lên sa bàn. Căn còn hàng hiện màu xanh, căn đã bán được đánh dấu ngay.</p>
-<p>Anh chị muốn đăng ký nhận bảng hàng và chọn căn sớm thì để lại liên hệ hoặc nhắn Zalo <a href="''' + ZALO + '''">''' + HOT + '''</a>.</p>
+<p>Anh chị muốn đăng ký nhận bảng hàng và chọn căn sớm thì để lại liên hệ hoặc <a href="''' + ZALO + '''">nhắn Zalo</a>.</p>
 ''',
  faq=[('Vinhomes King Park ở đâu?','Ở phía Bắc phường Kinh Bắc, tỉnh Bắc Ninh, giáp sông Cầu và bán đảo Hòa Long.'),
       ('Vinhomes King Park rộng bao nhiêu?','268,8ha (gần 270ha), tổng vốn đầu tư hơn 41.000 tỷ đồng, khoảng 31.500 dân.'),
@@ -166,7 +166,7 @@ def bang_gia(b):
          f'<div class="cuon"><table class="gia"><thead><tr><th>Loại hình</th><th>Giá (tỷ đồng)</th><th>Diện tích (m²)</th><th class="sl">Số căn có giá</th></tr></thead><tbody>{tr}</tbody></table></div>'
          f'<p class="nho">Tổng hợp từ các căn còn trên bảng hàng ngày {ng}. Giá thật tùy vị trí, hướng, kiểu bàn giao và phương án thanh toán của từng căn.</p>')
     tu = min(r[4] for r in rows); l0 = min(rows, key=lambda r: r[4])[0]
-    hoi = (f'Giá {b["short"]} hiện nay bao nhiêu?', 'Theo quỹ căn ngày ' + ng + ': ' + '; '.join(f'{l} {BG.khoang(p, q, BG.ty)} tỷ đồng' for l, n, a, c, p, q in rows) + '. Giá từng căn xem trên sa bàn hoặc hỏi Zalo 0914.669.669.')
+    hoi = (f'Giá {b["short"]} hiện nay bao nhiêu?', 'Theo quỹ căn ngày ' + ng + ': ' + '; '.join(f'{l} {BG.khoang(p, q, BG.ty)} tỷ đồng' for l, n, a, c, p, q in rows) + '. Giá từng căn xem trên sa bàn hoặc hỏi Zalo.')
     return h, hoi, '-'.join(reversed(ng.split('/')))
 CSS = '''<style>
 .art{max-width:820px;margin:auto;padding:14px 0 24px}.crumb{font-size:13.5px;color:var(--mut);margin:0 0 10px}.crumb a{color:inherit}
@@ -197,9 +197,7 @@ def page(b, others):
      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":B+u} for i,(n,u) in enumerate([('Trang chủ','/'),('Dự án','/du-an/'),(b['short'],sab),('Tổng quan',url)])]}]
     kv = ''.join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k,v in b['kv'])
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq_ds)
-    an = b.get('an_sdt')  # dự án không hiện số điện thoại, chỉ để nút Zalo
-    goi = '' if an else f'<a class="btn ghost" href="tel:{HOT_TEL}">Gọi {HOT}</a>'
-    cta = f'<div class="cta"><a class="btn red" href="{sab}">Mở sa bàn &amp; quỹ căn {E(b["short"])}</a>{goi}<a class="btn ghost" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></div>'
+    cta = f'<div class="cta"><a class="btn red" href="{sab}">Mở sa bàn &amp; quỹ căn {E(b["short"])}</a><a class="btn ghost" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></div>'
     more = ''.join(f'<a href="/du-an/{o["dir"]}/tong-quan/">{E(o["short"])}</a>' for o in others[:9])
     return f'''<!DOCTYPE html>
 <html lang="vi">
@@ -237,7 +235,7 @@ def page(b, others):
 <table>{kv}</table>
 {gia}
 {b['body']}
-<div class="box"><h2>Xem từng căn {E(b['short'])} trên sa bàn</h2><p>Mở sa bàn để xem vị trí, diện tích và thông số của từng mã căn. Cần tư vấn căn cụ thể, anh chị {'nhắn Zalo' if an else 'gọi hoặc nhắn Zalo ' + HOT}.</p>{cta}</div>
+<div class="box"><h2>Xem từng căn {E(b['short'])} trên sa bàn</h2><p>Mở sa bàn để xem vị trí, diện tích và thông số của từng mã căn. Cần tư vấn căn cụ thể, anh chị nhắn Zalo.</p>{cta}</div>
 <h2>Câu hỏi thường gặp về {E(b['short'])}</h2>
 {faq}
 <h2>Dự án khác</h2>
@@ -247,7 +245,7 @@ def page(b, others):
 <footer><div class="wrap">
  <div><h4>Ngô Hiếu – Có "hiếu" với nhà</h4><p style="margin:0;max-width:46ch">Thông tin dự án mang tính tham khảo, giá và chính sách chính thức theo chủ đầu tư.</p></div>
  <div><h4>Khám phá</h4><a href="/">Trang chủ</a><a href="/du-an/">Dự án</a><a href="/tim-can-re/">Trợ lý tìm căn rẻ</a></div>
- <div><h4>Thông tin</h4><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="{ZALO}" target="_blank" rel="noopener">Liên hệ qua Zalo{'' if an else ': ' + HOT}</a></div>
+ <div><h4>Thông tin</h4><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="{ZALO}" target="_blank" rel="noopener">Liên hệ qua Zalo</a></div>
  <p class="copy">© 2026 ngohieu.com</p>
 </div></footer>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
