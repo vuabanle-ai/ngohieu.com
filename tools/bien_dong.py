@@ -39,6 +39,7 @@ DU_AN = {
     'du-an/Masteri-Sky-Quarter/quy-hang.json': [(r'^HH4-3', 'Masteri Sky Quarter · Sky Tower B', 'https://ngohieu.com/du-an/Masteri-Sky-Quarter/'), (None, 'Masteri Sky Quarter · thấp tầng', 'https://ngohieu.com/du-an/Masteri-Sky-Quarter/')],
     'du-an/Lumiere-Orient-Pearl/quy-hang.json': [(None, 'Lumière Orient Pearl', 'https://ngohieu.com/du-an/Lumiere-Orient-Pearl/')],
     'du-an/Lumiere-Essence-Peak/quy-hang.json': [(None, 'Lumière Essence Peak – Cổ Loa', 'https://ngohieu.com/du-an/Lumiere-Essence-Peak/')],
+    'du-an/Lumiere-Prime-Hills/quy-hang.json': [(None, 'Lumière Prime Hills – Cổ Loa', 'https://ngohieu.com/du-an/Lumiere-Prime-Hills/')],
     'du-an/Lumiere-Ocean-Crest/quy-hang.json': [(None, 'Lumière Ocean Crest', 'https://ngohieu.com/du-an/Lumiere-Ocean-Crest/')],
     'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json': [(None, 'Lumière Hanoi Seasons Garden', 'https://ngohieu.com/du-an/Lumiere-Hanoi-Seasons-Garden/')],
     'du-an/The-Parkland/quy-hang.json': [(None, 'The Parkland – Imperia Ocean City', 'https://ngohieu.com/du-an/The-Parkland/')],

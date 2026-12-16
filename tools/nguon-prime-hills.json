@@ -1,0 +1,14 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Lumière Prime Hills = các link bảng hàng đại lý ở tab 'MGA & LPH' của sheet CHECK ĐL HUONG (đọc 17/12/2026). Chỉ đọc tab quỹ độc quyền; tab 'giá chi tiết' là bảng giá nội bộ, không tính là quỹ. Căn chưa bôi đỏ mà không ghi chính sách bán hàng trong 4 tháng gần nhất thì để Check admin. Các link còn lại trong tab: không mở được hoặc đã đổi sang dự án khác.",
+ "nguon": [
+  {"ten": "Cella", "id": "16x6px6cr3bmZWC4xVvJT9rvgwVeaYCZ9-R2OPFbjj0A", "tabs": ["Giỏ hàng B1", "GIỎ HÀNG A1"]},
+  {"ten": "ATD", "id": "1emKJ1GI-d5lEuOYjiuxkwwWrp2uTYxD1PG_g4rqH2Bk", "tabs": ["Độc quyền B1"]},
+  {"ten": "Homeplus", "id": "1iHDzedGcodFGsV2GuOxQdqvLgk82Cqj2t7u9_ezzHJg", "tabs": ["QUỸ ĐỘC QUYỀN"]},
+  {"ten": "Elite Capital", "id": "1An3X9uGUES8Ia0Rc97vxNrZlFO2qg0vbsaxNX2hHg2A", "tabs": ["LUMIÈRE PRIME HILLS"]},
+  {"ten": "Thành Phát", "id": "1m74comHIN-NiFalq_sdmWWYC5mCd5ycEpDCHHUBPEX4", "tabs": ["QUỸ Độc Quyền"]},
+  {"ten": "VSL", "id": "1cqSMtagjJGaITZdtDEcZfsHYsfEBOWsa2BnFtf32-0I", "tabs": ["QUỸ ĐQ MGA + LPH"]},
+  {"ten": "Đất Việt", "id": "1EAOOPCR_YKGJf1LnxTCt2HQlGcCyLZwJ", "tabs": ["Quỹ độc quyền"]},
+  {"ten": "EG", "id": "15zrrcBpBlEv9ZTHOt8B9CWQwZqCdiCOg", "tabs": ["Độc quyền LPH"]},
+  {"ten": "Micc", "id": "1ZP9CSv7yjrQejXewX7UMgSsZvsjZq6iu", "tabs": ["Bảng giá Quỹ ĐQ-LPH"]}
+ ]
+}

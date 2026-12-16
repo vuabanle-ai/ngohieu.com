@@ -1161,4 +1161,45 @@ dict(
  faq=[('Vinhomes Star City Thanh Hóa ở đâu?','Trên đại lộ Lê Lợi, phường Hạc Thành, tỉnh Thanh Hóa, giáp đại lộ Hùng Vương và đại lộ Nam Sông Mã.'),
       ('Vinhomes Star City có bao nhiêu phân khu?','Năm phân khu thấp tầng: Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương và Mẫu Đơn.'),
       ('Vinhomes Star City có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
+dict(
+ dir='Lumiere-Prime-Hills', name='Lumière Prime Hills', short='Lumière Prime Hills',
+ title='Lumière Prime Hills Cổ Loa: vị trí, mặt bằng, tiện ích',
+ desc='Tổng quan Lumière Prime Hills của Masterise Homes trong Vinhomes Global Gate Cổ Loa: 2 tòa căn hộ 45 tầng, diện tích, tiện ích, bàn giao.',
+ img='/du-an/Lumiere-Prime-Hills/anh-lumiere-prime-hills.jpg', area='Vinhomes Global Gate, Đông Anh, Hà Nội',
+ kv=[('Tên thương mại','Lumière Prime Hills'),('Chủ đầu tư','Công ty CP Thời đại mới T&T; Masterise Homes phát triển'),('Vị trí','Lô HH-01, đường Trường Sa, khu đô thị Vinhomes Global Gate, xã Đông Anh, Hà Nội'),('Quy mô','13.335,6 m², 2 tòa căn hộ và 1 tòa văn phòng cao 45 tầng, 4 tầng hầm'),
+     ('Hai tòa căn hộ','B1 Skyline và A1 Cityline, mỗi tòa 904 căn từ tầng 3 đến 43'),('Loại căn','Studio, 1PN, 2PN, 3PN, Duplex'),('Tiện ích','57 tiện ích nội khu, tầng 13 mỗi tòa là tầng tiện ích'),('Vận hành','Masterise Property Management'),('Bàn giao dự kiến','Quý 3/2027'),('Pháp lý','Sở hữu lâu dài với người mua có quốc tịch Việt Nam')],
+ body='''
+<h2>Lumière Prime Hills ở đâu?</h2>
+<p>Dự án nằm ở mặt đường Trường Sa, trong khu đô thị Vinhomes Global Gate (Cổ Loa), xã Đông Anh, Hà Nội. Theo Masterise Homes, từ dự án tới Trung tâm Triển lãm Quốc gia khoảng 3 phút, cầu Tứ Liên 5 phút, Hồ Tây và hồ Hoàn Kiếm 15 phút, sân bay Nội Bài 20 phút. Cầu Tứ Liên đang xây dựng.</p>
+<p>Trong khu đô thị có hồ trung tâm 32 ha và Vincom Mega Mall.</p>
+<h2>Hai tòa Skyline và Cityline</h2>
+<p>Mỗi tòa cao 45 tầng, mặt bằng hình chữ L, 23 căn một tầng điển hình. Tầng 13 là tầng tiện ích. Tầng 27 có 13 căn. Căn Duplex nằm ở tầng 40 đến 43. Hai tòa đối xứng nhau qua khu bể bơi ở giữa, tòa văn phòng nằm phía sau.</p>
+<p>Số căn đếm theo bản vẽ mặt bằng tầng 3 đến 43 của chủ đầu tư. Tầng 44 và 45 chưa công bố mặt bằng. Xem vị trí, hướng và tầm nhìn từng căn trên <a href="/du-an/Lumiere-Prime-Hills/">sa bàn 3D Lumière Prime Hills</a>.</p>
+<h2>Diện tích căn hộ</h2>
+<p>Diện tích thông thủy theo bản vẽ của chủ đầu tư:</p>
+<ul>
+<li><b>Studio</b>: 25,2 – 26,2 m².</li>
+<li><b>1PN</b>: 40,8 – 47,7 m².</li>
+<li><b>1PN+</b>: 45,2 – 47,4 m².</li>
+<li><b>1PN và phòng đa năng</b>: 61,9 – 63,7 m².</li>
+<li><b>2PN</b>: 56,1 – 57,4 m².</li>
+<li><b>2PN+</b>: 64,5 – 66,2 m².</li>
+<li><b>2PN và phòng đa năng</b>: 78,1 – 80,5 m².</li>
+<li><b>3PN</b>: 83,3 – 84 m².</li>
+<li><b>Duplex</b>: mỗi tầng 79,4 – 84,5 m², hai tầng.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Ngoài trời</b>: bể bơi người lớn và trẻ em, bể Jacuzzi, sân thể thao đa năng, khu vui chơi trẻ em, vườn nướng BBQ, vườn trị liệu, vườn thú cưng.</li>
+<li><b>Tầng 13 mỗi tòa</b>: bể bơi bốn mùa trong nhà, phòng gym, yoga, xông hơi khô, thư viện, Business Lounge, phòng họp, Teen Club.</li>
+</ul>
+<h2>Đơn vị thiết kế và thi công</h2>
+<p>Masterise Homes công bố 10 Design thiết kế kiến trúc, Belt Collins thiết kế cảnh quan và Studio HBA thiết kế nội thất. Newtecons là nhà thầu thi công, HanmiGlobal Việt Nam tư vấn quản lý dự án và giám sát.</p>
+<h2>Mua căn hộ Lumière Prime Hills</h2>
+<p>Tòa A1 và B1 mở bán từ tháng 8/2025. Hiện các bảng hàng đại lý gần như đã hết quỹ. Anh chị cần hỏi theo từng căn để biết căn còn hàng của chủ đầu tư hay là hàng chuyển nhượng.</p>
+<p>Dự án chưa bàn giao, nên khi mua lại anh chị cần xem hợp đồng mua bán, số tiền đã đóng, các đợt còn lại và khoản vay ngân hàng của căn trước khi đặt cọc.</p>
+<p>Cùng khu đô thị có <a href="/du-an/The-Cosmopolitan/">The Cosmopolitan Cổ Loa</a> do MIK Group phát triển.</p>''',
+ faq=[('Lumière Prime Hills ở đâu?','Ở mặt đường Trường Sa, trong khu đô thị Vinhomes Global Gate Cổ Loa, xã Đông Anh, Hà Nội.'),
+      ('Lumière Prime Hills có bao nhiêu căn hộ?','Theo mặt bằng tầng 3 đến 43, hai tòa A1 và B1 có 1.808 căn, mỗi tòa 904 căn.'),
+      ('Khi nào Lumière Prime Hills bàn giao?','Chủ đầu tư dự kiến bàn giao vào quý 3/2027.')]),
 ]
