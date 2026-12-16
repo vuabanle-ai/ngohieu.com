@@ -828,6 +828,46 @@ dict(
       ('Vinhomes Central Park có bao nhiêu tòa?','Có 18 tòa căn hộ: Park 1 đến 7, Central 1 đến 3, Landmark 1 đến 6, Landmark Plus và Landmark 81.'),
       ('Căn hộ 2 phòng ngủ Vinhomes Central Park rộng bao nhiêu?','Từ 62,5 đến 94 m² tim tường, tùy tòa và vị trí căn trên sàn.')]),
 dict(
+ dir='Lumiere-Essence-Peak', name='Lumière Essence Peak – Vinhomes Global Gate Cổ Loa', short='Lumière Essence Peak',
+ title='Lumière Essence Peak: vị trí, tòa Peak I, II, diện tích căn',
+ desc='Tổng quan Lumière Essence Peak của Masterise Homes tại Vinhomes Global Gate, Cổ Loa, Đông Anh: 2 tòa 45 tầng, 1.400 căn, diện tích, 53 tiện ích.',
+ img='/du-an/Lumiere-Essence-Peak/anh-essence-peak.jpg', area='Cổ Loa, Đông Anh, Hà Nội',
+ kv=[('Tên thương mại','LUMIÈRE Essence Peak'),('Nhà phát triển','Masterise Homes'),('Vị trí','Trong Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội'),('Quy mô','1,51 ha, 2 tòa cao khoảng 45 tầng, 3 tầng hầm, khoảng 1.400 căn'),('Tòa','Peak I (Y2) và Peak II (Y3)'),('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 4PN, căn thang máy riêng, Duplex, Penthouse Duplex'),('Tiện ích','23 tiện ích ngoài trời và 30 tiện ích trong nhà'),('Bàn giao dự kiến','Quý III/2028'),('Sở hữu','Lâu dài với khách quốc tịch Việt Nam')],
+ body='''
+<h2>Lumière Essence Peak ở đâu?</h2>
+<p>Dự án nằm trong <a href="/du-an/Vinhomes-Global-Gate-Co-Loa/">Vinhomes Global Gate</a>, Cổ Loa, Đông Anh, phía Đông Bắc Hà Nội. Một bên lô đất nhìn ra hồ trung tâm 32 ha, bên kia là công viên. Dự án ở gần Trung tâm Triển lãm Quốc gia và trục Trường Sa nối về cầu Tứ Liên.</p>
+<h2>Hai tòa Peak I và Peak II</h2>
+<p>Peak I có mã Y2, Peak II có mã Y3. Mã căn ghi theo thứ tự tòa, tầng, căn, ví dụ Y2-07-01 là căn 01 tầng 7 tòa Peak I. Căn hộ bắt đầu từ tầng 2, tầng 13 là tầng tiện ích. Peak I có căn đến tầng 43, tầng điển hình 21 căn. Peak II có căn đến tầng 42, tầng điển hình 14 đến 16 căn, diện tích rộng hơn. Tầng 27 có gian lánh nạn nên ít căn hơn. Bấm từng tầng trên <a href="/du-an/Lumiere-Essence-Peak/">sa bàn Lumière Essence Peak</a> để xem mặt bằng.</p>
+<h2>Diện tích thông thủy tòa Peak I</h2>
+<ul>
+<li><b>Studio</b>: 34,4 – 34,8 m².</li>
+<li><b>1 phòng ngủ</b>: 36,3 – 45,8 m².</li>
+<li><b>2 phòng ngủ</b>: 57,1 – 65,9 m².</li>
+<li><b>3 phòng ngủ</b>: 78,5 – 103,7 m².</li>
+<li><b>3 phòng ngủ thang máy riêng</b>: 92,4 – 93,1 m².</li>
+<li><b>Duplex, Penthouse Duplex</b>: ở các tầng 35 đến 43.</li>
+</ul>
+<h2>Diện tích thông thủy tòa Peak II</h2>
+<ul>
+<li><b>1 phòng ngủ</b>: 53 – 68,6 m², <b>1 phòng ngủ +</b>: 49,2 – 50,3 m².</li>
+<li><b>2 phòng ngủ</b>: 72,9 – 92 m², <b>2 phòng ngủ +</b>: 79,1 – 88,2 m².</li>
+<li><b>2 phòng ngủ thang máy riêng</b>: 111,9 m².</li>
+<li><b>3 phòng ngủ</b>: 107,5 – 114,4 m².</li>
+<li><b>3 phòng ngủ thang máy riêng</b>: 114,3 – 147,5 m².</li>
+<li><b>4 phòng ngủ thang máy riêng</b>: 181,6 – 182,7 m².</li>
+<li><b>Duplex thang máy riêng</b>: ở các tầng 35 đến 42.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Ngoài trời</b>: hồ bơi, bể jacuzzi, sân pickleball, sân bóng bàn, công viên thú cưng, khu vui chơi trẻ em, chòi nghỉ gia đình, khu cà phê ngoài trời.</li>
+<li><b>Tầng 13</b>: bể bơi bốn mùa, gym, yoga, xông hơi, thư viện, phòng thưởng trà, phòng trưng bày nghệ thuật, khu vui chơi trẻ em.</li>
+<li>Ba tầng hầm đỗ xe.</li>
+</ul>''',
+ faq=[('Lumière Essence Peak của chủ đầu tư nào?','Dự án do Masterise Homes phát triển, nằm trong Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội.'),
+      ('Lumière Essence Peak có mấy tòa?','Dự án có hai tòa Peak I và Peak II, cao khoảng 45 tầng, tổng cộng khoảng 1.400 căn.'),
+      ('Khi nào Lumière Essence Peak bàn giao?','Dự kiến Quý III/2028, theo thông báo của chủ đầu tư.'),
+      ('Căn 2 phòng ngủ Lumière Essence Peak rộng bao nhiêu?','Từ 57,1 đến 65,9 m² thông thủy ở Peak I và từ 72,9 đến 92 m² ở Peak II.')]),
+dict(
  dir='Lumiere-Orient-Pearl', name='Lumière Orient Pearl – Vinhomes Ocean Park 1', short='Lumière Orient Pearl',
  title='Lumière Orient Pearl: vị trí, tòa Palma, loại căn, tiện ích',
  desc='Tổng quan Lumière Orient Pearl của Masterise Homes tại Vinhomes Ocean Park 1, Gia Lâm: tòa Palma 1, Palma 2, diện tích từng loại căn, tiện ích, pháp lý.',

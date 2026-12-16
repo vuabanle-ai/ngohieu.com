@@ -1,0 +1,41 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Phòng khách Peak II",
+   "anh": "pc/phong-khach-peak-2-nho.webp",
+   "tai": "pc/phong-khach-peak-2.jpg"
+  },
+  {
+   "ten": "Phòng ngủ chính căn 4PN Peak II",
+   "anh": "pc/phong-ngu-chinh-peak-2-nho.webp",
+   "tai": "pc/phong-ngu-chinh-peak-2.jpg"
+  },
+  {
+   "ten": "Phòng xông hơi Peak II",
+   "anh": "pc/phong-xong-hoi-peak-2-nho.webp",
+   "tai": "pc/phong-xong-hoi-peak-2.jpg"
+  },
+  {
+   "ten": "Bếp và phòng khách Peak I",
+   "anh": "pc/bep-phong-khach-peak-1-nho.webp",
+   "tai": "pc/bep-phong-khach-peak-1.jpg"
+  },
+  {
+   "ten": "Phòng khách Peak I",
+   "anh": "pc/phong-khach-peak-1-nho.webp",
+   "tai": "pc/phong-khach-peak-1.jpg"
+  },
+  {
+   "ten": "Phòng ngủ Peak I",
+   "anh": "pc/phong-ngu-peak-1-nho.webp",
+   "tai": "pc/phong-ngu-peak-1.jpg"
+  },
+  {
+   "ten": "Phòng tắm Peak I",
+   "anh": "pc/phong-tam-peak-1-nho.webp",
+   "tai": "pc/phong-tam-peak-1.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Ảnh phối cảnh minh họa của chủ đầu tư. Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}

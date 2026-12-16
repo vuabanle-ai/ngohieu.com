@@ -88,6 +88,8 @@ DU_AN = {
   'Căn hộ Gamuda Central Park tháp Brighton, Yên Sở: 928 căn Studio đến 3PN, bảng giá tham khảo, mặt bằng tầng, chính sách.'),
 '/du-an/Maison-Privee/': ('Maison Privée CapitaLand: bảng giá, quỹ căn, mặt bằng tầng', 'Maison Privée', 'Maison Privee',
   'Căn hộ Maison Privée CapitaLand, Hà Nội: 490 căn 2PN+ đến Duplex, Penthouse tòa M và P, bảng tính giá, mặt bằng tầng.'),
+'/du-an/Lumiere-Essence-Peak/': ('Lumière Essence Peak Cổ Loa: bảng giá, mặt bằng, quỹ căn', 'Lumière Essence Peak', 'Lumiere Cổ Loa',
+  'Bảng giá Lumière Essence Peak của Masterise Homes tại Vinhomes Global Gate Cổ Loa: sa bàn 3D từng căn Peak I, Peak II, mặt bằng tầng, quỹ căn, chính sách.'),
 '/du-an/Lumiere-Orient-Pearl/': ('Lumière Orient Pearl Ocean Park 1: bảng giá, mặt bằng Palma', 'Lumière Orient Pearl', 'Lumiere Ocean Park 1',
   'Bảng giá Lumière Orient Pearl, Vinhomes Ocean Park 1 Gia Lâm: sa bàn từng căn tòa Palma 1, Palma 2, mặt bằng tầng, diện tích, quỹ căn.'),
 '/du-an/Lumiere-Hanoi-Seasons-Garden/': ('Lumière Hanoi Seasons Garden (Cao Xà Lá): bảng giá, quỹ căn', 'Lumière Hanoi Seasons Garden', 'Hanoi Seasons Garden',

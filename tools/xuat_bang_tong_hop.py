@@ -25,6 +25,7 @@ DU_AN = [
     ('windsor', 'The Windsor Collection', 'du-an/The-Windsor-Collection/quy-hang.json'),
     ('parkland', 'The Parkland – Imperia Ocean City', 'du-an/The-Parkland/quy-hang.json'),
     ('lumiere-ocean-crest', 'Lumière Ocean Crest', 'du-an/Lumiere-Ocean-Crest/quy-hang.json'),
+    ('lumiere-essence-peak', 'Lumière Essence Peak – Cổ Loa', 'du-an/Lumiere-Essence-Peak/quy-hang.json'),
     ('sky-park', 'Imperia Sky Park – An Khánh', 'du-an/Imperia-Sky-Park/quy-hang.json'),
     ('cityon', 'The CityOn – Imperia Ocean City', 'du-an/Imperia-The-Cityon/quy-hang.json'),
     ('imperia-holiday', 'Imperia Holiday Hạ Long', 'du-an/Imperia-Holiday-Ha-Long/quy-hang.json'),
