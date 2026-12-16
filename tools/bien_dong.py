@@ -70,7 +70,6 @@ DL_MAC_DINH = {
     'du-an/Imperia-Sky-Park/quy-hang.json': 'Joy Homes',
     'du-an/Imperia-The-Cityon/quy-hang.json': 'Joy Homes',
     'du-an/Imperia-Holiday-Ha-Long/quy-hang.json': 'Joy Homes',
-    'du-an/Lumiere-Essence-Peak/quy-hang.json': 'Joy Homes',
     'du-an/Lumiere-Ocean-Crest/quy-hang.json': 'Joy Homes',
     'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json': 'Joy Homes',
     'du-an/The-Parkland/quy-hang.json': 'Joy Homes',

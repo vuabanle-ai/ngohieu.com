@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/auto_sync_essence_peak.py', 'tools/nguon_essence_peak.py', 'tools/nguon-essence-peak.json']
+    paths: ['tools/auto_sync_essence_peak.py', 'tools/nguon_essence_peak.py', 'tools/nguon-essence-peak.json', 'tools/essence-peak-can.json']
 concurrency:
   group: sync-quy-hang-essence-peak
   cancel-in-progress: false
@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openpyxl==3.1.5
-      - name: Đọc bảng hàng Joy Homes và các đại lý (CHECK ĐL HUONG, tab LEK), cập nhật sa bàn
+      - name: Đọc bảng hàng các đại lý (CHECK ĐL HUONG, tab LEK), cập nhật sa bàn
         run: python3 tools/auto_sync_essence_peak.py
       - name: Đẩy lên web nếu quỹ hàng thay đổi
         env:

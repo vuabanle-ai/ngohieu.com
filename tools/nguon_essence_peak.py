@@ -128,6 +128,7 @@ def tai(fid, local):
 def doc(local=None):
     import openpyxl
     cache = json.load(open(CACHE, encoding='utf-8')) if os.path.exists(CACHE) else {}; ra = {}
+    cache = {k: v for k, v in cache.items() if k in {n['ten'] for n in CFG}}
     for n in CFG:
         c = cache.get(n['ten'], {}); loi = None
         try:
@@ -144,7 +145,7 @@ def doc(local=None):
         tuoi = (NAY.date() - datetime.date.fromisoformat(c['doi'])).days
         dem = {s: sum(r[1] == s for r in c['dong']) for s in ('con', 'check', 'cu', 'ban')}
         print(f"{n['ten']:14} đổi {c['doi']} ({tuoi} ngày){' BỎ: quá cũ' if tuoi > CU_NGAY else ''} · {dem} · bảng tầng {len(c['luoi'])}" + (f' · {loi}, dùng lần đọc trước' if loi else ''))
-        if tuoi <= CU_NGAY: ra[n['ten']] = c
+        if tuoi <= CU_NGAY: ra[n['ten']] = {**c, 'chinh': n.get('chinh', 0)}
     return ra, cache
 
 
