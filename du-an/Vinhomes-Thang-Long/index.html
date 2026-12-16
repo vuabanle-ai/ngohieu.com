@@ -13,7 +13,7 @@
 <meta name="description" content="Biệt thự, liền kề Vinhomes Thăng Long Nam An Khánh: sa bàn từng căn, mặt bằng phân lô, mẫu nhà, diện tích, hướng, giá rao.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="sa-ban.css?v=2">
+<link rel="stylesheet" href="sa-ban.css?v=3">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-Thang-Long/">
@@ -32,8 +32,8 @@
 <main>
 <section class="sb" id="sa-ban" aria-label="Sa bàn trên ảnh vệ tinh">
 <div id="khung"><div id="map"></div>
-<div id="ct"><label id="mo" hidden>Độ đậm<input type="range" min="20" max="100" value="100" aria-label="Độ đậm của mặt bằng"></label>
-<div class="nh"><button type="button" id="bv" class="on">Vệ tinh</button><button type="button" id="bm">Mặt bằng</button></div>
+<div id="ct"><div id="cg" role="group" aria-label="Tình trạng bàn giao ban đầu" hidden></div><label id="mo" hidden>Độ đậm<input type="range" min="20" max="100" value="100" aria-label="Độ đậm của mặt bằng"></label>
+<div class="nh"><button type="button" id="bv" class="on">Vệ tinh</button><button type="button" id="bm">Mặt bằng</button><button type="button" id="bh">Sơ đồ bán hàng</button></div>
 <div class="nh"><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button><button type="button" id="br">Toàn cảnh</button><button type="button" id="bf">Phóng to</button></div></div></div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div id="panel" class="bc-tt">
@@ -66,8 +66,11 @@
 <p class="mut" style="margin:12px 0 0;max-width:85ch">Diện tích ghi trên bản vẽ là diện tích điển hình của mẫu, lô góc và lô ven hồ có thể lớn hơn. Hai mẫu chưa có bản vẽ: T2-C (57 căn, đất 129,5 m², sàn 258,53 m²) và T3-C (25 căn, đất 196,2 m², sàn 274,81 m²).</p></section>
 
 <section class="sec x" id="tien-ich"><h2>Mặt bằng phân lô và tiện ích</h2>
-<button type="button" class="anh" data-z="mat-bang-phan-lo.jpg?v=2" data-t="Mặt bằng phân lô"><img src="mat-bang-phan-lo.webp?v=2" data-net="mat-bang-phan-lo.jpg?v=2" width="2400" height="1001" loading="lazy" alt="Mặt bằng phân lô Vinhomes Thăng Long với tên đường và số nhà từng căn"></button>
-<p style="margin:10px 0 16px"><a class="nut" href="mat-bang-phan-lo.jpg?v=2" download="Mat-bang-Vinhomes-Thang-Long.jpg">Tải mặt bằng</a> <span class="mut" style="margin-left:10px">Vẽ lại theo mặt bằng phân lô của chủ đầu tư. Bấm ảnh để phóng to.</span></p>
+<button type="button" class="anh" data-z="mat-bang-phan-lo.jpg?v=3" data-t="Mặt bằng phân lô"><img src="mat-bang-phan-lo.webp?v=3" data-net="mat-bang-phan-lo.jpg?v=3" width="2400" height="1001" loading="lazy" alt="Mặt bằng phân lô Vinhomes Thăng Long với tên đường và số nhà từng căn"></button>
+<p style="margin:10px 0 16px"><a class="nut" href="mat-bang-phan-lo.jpg?v=3" download="Mat-bang-Vinhomes-Thang-Long.jpg">Tải mặt bằng</a> <span class="mut" style="margin-left:10px">Vẽ lại theo mặt bằng phân lô của chủ đầu tư. Bấm ảnh để phóng to.</span></p>
+<h3>Sơ đồ bán hàng theo tình trạng bàn giao</h3>
+<button type="button" class="anh" data-z="so-do-ban-hang.jpg?v=1" data-t="Sơ đồ bán hàng"><img src="so-do-ban-hang.webp?v=1" data-net="so-do-ban-hang.jpg?v=1" width="2400" height="1001" loading="lazy" alt="Sơ đồ bán hàng Vinhomes Thăng Long tô màu căn hoàn thiện, thô, bán hoàn thiện"></button>
+<p style="margin:10px 0 16px"><a class="nut" href="so-do-ban-hang.jpg?v=1" download="So-do-ban-hang-Vinhomes-Thang-Long.jpg">Tải sơ đồ bán hàng</a> <span class="mut" style="margin-left:10px">Tình trạng lúc chủ đầu tư bàn giao, đọc màu từ sơ đồ bán hàng năm 2017 nên chỉ để tham khảo. Nhiều căn nay đã được chủ nhà hoàn thiện hoặc sửa lại.</span></p>
 <div class="hai l"><button type="button" class="anh" data-z="mat-bang-tien-ich.webp" data-t="Mặt bằng tiện ích"><img src="mat-bang-tien-ich.webp" width="1600" height="770" loading="lazy" alt="Mặt bằng tiện ích Vinhomes Thăng Long: clubhouse, bể bơi, trường mẫu giáo, khu thể thao"></button>
 <ol class="ct"><li><b>1</b>Cổng vào</li><li><b>2</b>Clubhouse</li><li><b>3</b>Hồ bơi tiêu chuẩn 5 sao</li><li><b>4</b>Khu sinh hoạt cộng đồng</li><li><b>5</b>Thư viện</li><li><b>6</b>Khu đánh cờ ngoài trời</li><li><b>7</b>Đường dạo bộ</li><li><b>8</b>Trường mẫu giáo</li><li><b>9</b>Shophouse</li><li><b>10</b>Khu thể thao</li><li><b>11</b>Khu thể thao ngoài trời</li><li><b>12</b>Vườn bốn mùa</li><li><b>13</b>Đường chạy bộ ven hồ</li><li><b>14</b>Khu tập dưỡng sinh</li><li><b>15</b>Khu vui chơi trẻ em</li></ol></div>
 <p class="mut" style="margin-top:12px">Theo mặt bằng giới thiệu của chủ đầu tư, hạng mục thực tế có thể đã thay đổi. Tìm quán ăn, dịch vụ quanh khu tại <a href="/am-thuc/vinhomes-thang-long/">Ẩm thực Vinhomes Thăng Long</a> và <a href="/tien-ich/vinhomes-thang-long/">Tiện ích Vinhomes Thăng Long</a>.</p></section>
@@ -87,7 +90,7 @@
 <section class="sec" id="vi-tri"><div class="hai l"><button type="button" class="anh" data-z="vi-tri.webp" data-t="Bản đồ vị trí"><img src="vi-tri.webp" width="1600" height="800" loading="lazy" alt="Bản đồ vị trí Vinhomes Thăng Long trên trục đại lộ Thăng Long và đường Lê Trọng Tấn"></button>
 <div><h2>Giữa đại lộ Thăng Long và đường Lê Trọng Tấn</h2><p>Theo đại lộ Thăng Long, Trung tâm Hội nghị Quốc gia cách dự án khoảng 5 km. Đường Lê Trọng Tấn nối xuống Dương Nội, Hà Đông.</p><p>Vinhomes Smart City cách khoảng 500 m, có Vincom Mega Mall, Vinmec và công viên.</p><a class="nut r" href="https://www.google.com/maps/dir/?api=1&destination=20.9975,105.7212" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a></div></div></section>
 <section id="taiLieu"></section>
-<section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Mã trên sa bàn gồm tên đường và số nhà trong mặt bằng phân lô, ví dụ LP4-36 là số 36 Long Phú 4. Số 4, 13, 44, 49, 53 được chủ đầu tư ghi thành 2A, 11A, 42A, 47A, 51A. Ranh lô trên ảnh vệ tinh và hướng đo trên bản đồ mang tính tham khảo. Diện tích chính thức theo hợp đồng và sổ của từng căn.</p></section>
+<section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Mã trên sa bàn gồm tên đường và số nhà trong mặt bằng phân lô, ví dụ LP4-36 là số 36 Long Phú 4. Số 4, 13, 53 được ghi thành 2A, 11A, 51A. Số 44 và 49 tùy tuyến đường: nơi ghi 42A, 47A, nơi giữ nguyên 44, 49. Ranh lô trên ảnh vệ tinh và hướng đo trên bản đồ mang tính tham khảo. Diện tích chính thức theo hợp đồng và sổ của từng căn.</p></section>
 </main>
 <div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ"><div><b></b><button type="button" data-k="0.8" aria-label="Thu nhỏ">−</button><button type="button" data-k="1.25" aria-label="Phóng to">+</button><button type="button" data-d>Đóng</button></div><div class="cu"><img alt=""></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

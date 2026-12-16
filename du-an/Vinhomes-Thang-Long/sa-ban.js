@@ -1,11 +1,11 @@
 import { lopVeTinh } from '/assets/mat-nuoc.js?v=1';
 // Sa bàn Vinhomes Thăng Long (Nam An Khánh, Hà Nội) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
-// du-lieu.json: 816 lô {m mã tuyến-số, k loại lk|sh|sl|dl, u phân khu, n mẫu nhà, h hướng phía đường theo mã (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng]}
+// du-lieu.json: 816 lô {m mã tuyến-số, k loại lk|sh|sl|dl, b bàn giao H|T|1|B|2 theo sơ đồ bán hàng (thiếu = không ghi rõ), u phân khu, n mẫu nhà, h hướng phía đường theo mã (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng]}
 // duong: tim đường {k mã, t tên, m màu, r rộng mét, p điểm}. Chế độ Mặt bằng vẽ nền, đường, lô, số nhà bằng canvas nên phóng to mấy cũng nét.
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"LP4-36":{"tt":"con|check|ban","gia":26000,"dt":130}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=2'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=3'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
 const LOAI = { sl: ['Biệt thự song lập', '#ffd34d'], dl: ['Biệt thự đơn lập', '#ff7fe0'], lk: ['Liền kề', '#8db4ff'], sh: ['Shophouse', '#ff9b4a'] };
@@ -21,6 +21,9 @@ const duong = c => { const [, a, n] = c.m.match(/^(\D+)(\d*)-/); return DUONG[a]
 const TT = { con: ['Còn hàng', '#17a34a'], check: ['Check admin', '#f2b705'], ban: ['Đã bán', '#9aa0a6'] };
 const HG = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'], nhomH = h => h == null ? -1 : Math.round(h / 45) % 8;
 const tenH = c => c.h == null ? '' : HG[nhomH(c.h)];
+// tình trạng bàn giao ban đầu theo sơ đồ bán hàng: [tên, màu nhạt để đọc rõ số nhà]
+const BG = { H: ['Hoàn thiện', '#f7a3cb'], T: ['Thô', '#8ed3a0'], 1: ['Thô 1', '#f9c65c'], B: ['Bán hoàn thiện 1', '#8fcaf3'], 2: ['Bán hoàn thiện 2', '#fff27d'], X: ['Không ghi rõ', '#ffffff'] };
+const bg = c => c.b || 'X';
 const gia = g => g >= 1000 ? so0(Math.round(g / 10) / 100) + ' tỷ' : so0(g) + ' tr';
 
 // ---------- bản đồ
@@ -29,14 +32,14 @@ L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'T
 map.attributionControl.setPrefix(false);
 lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
-let chon = null, xemMB = false; const loc = { k: null, u: null, h: null, n: null };
-const hop = c => (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h) && (loc.n == null || c.n === loc.n);
-const coLoc = () => loc.k != null || loc.u != null || loc.h != null || loc.n != null;
+let chon = null, xemMB = false, xemBH = false; const loc = { b: null, k: null, u: null, h: null, n: null };
+const hop = c => (loc.b == null || bg(c) === loc.b) && (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h) && (loc.n == null || c.n === loc.n);
+const coLoc = () => loc.b != null || loc.k != null || loc.u != null || loc.h != null || loc.n != null;
 let manh = 1, dam = 1; const NHAT = { sl: '#fff3bf', dl: '#ffd9f4', lk: '#d6e4ff', sh: '#ffdcc0' };
 const R = L.canvas({ padding: .3 });
 const kieu = c => {
   const q = QH[c.m], t = q && TT[q.tt], on = hop(c), s = c === chon;
-  return { renderer: R, color: s ? '#e31b23' : on ? (xemMB ? '#5b646b' : '#fff') : '#cfd4d8', weight: s ? 4 : (on ? (xemMB ? .9 : 1) : .6) * manh, opacity: on || s ? 1 : .35, fillColor: t ? t[1] : xemMB ? (on ? NHAT[c.k] : '#f2f3f3') : LOAI[c.k][1], fillOpacity: s ? .15 : !on ? (xemMB ? dam : .03) : t ? .65 : xemMB ? dam : .42 };
+  return { renderer: R, color: s ? '#e31b23' : on ? (xemMB ? '#5b646b' : '#fff') : '#cfd4d8', weight: s ? 4 : (on ? (xemMB ? .9 : 1) : .6) * manh, opacity: on || s ? 1 : .35, fillColor: t ? t[1] : xemMB ? (on ? (xemBH ? BG[bg(c)][1] : NHAT[c.k]) : '#f2f3f3') : LOAI[c.k][1], fillOpacity: s ? .15 : !on ? (xemMB ? dam : .03) : t ? .65 : xemMB ? dam : .42 };
 };
 L.polygon(D.ranh, { renderer: R, interactive: false, fill: false, color: '#ffd34d', weight: 2.5, dashArray: '7 6' }).addTo(map);
 for (const c of CAN) c.o = L.polygon(c.p, kieu(c)).addTo(map).on('click', () => mo(c.m));
@@ -117,9 +120,9 @@ map.on('zoomend', muc); toan(); muc();
 new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
 const ve = () => { CAN.forEach(c => c.o.setStyle(kieu(c))); CHU.ve() };
 
-const doiNen = v => { xemMB = v; $('#bm').classList.toggle('on', v); $('#bv').classList.toggle('on', !v); $('#mo').hidden = !v; v ? MB.addTo(map) : MB.remove(); $('#map').classList.toggle('mbm', v); tienIch(!v); ve() };
+const doiNen = (v, b) => { xemMB = !!v; xemBH = !!b; $('#bm').classList.toggle('on', v && !b); $('#bh').classList.toggle('on', !!b); $('#cg').hidden = !b; if (!b && loc.b != null) dat('b', null); $('#bv').classList.toggle('on', !v); $('#mo').hidden = !v; v ? MB.addTo(map) : MB.remove(); $('#map').classList.toggle('mbm', v); tienIch(!v); ve() };
 const tienIch = on => { on ? TI.addTo(map) : TI.remove(); $('#bt').classList.toggle('on', on); $('#bt').setAttribute('aria-pressed', on) };
-$('#bm').onclick = () => doiNen(true); $('#bv').onclick = () => doiNen(false);
+$('#bm').onclick = () => doiNen(true); $('#bh').onclick = () => doiNen(true, true); $('#bv').onclick = () => doiNen(false);
 $('#mo input').oninput = e => { dam = e.target.value / 100; map.getPane('mb').style.opacity = dam; CAN.forEach(c => c.o.setStyle(kieu(c))) };
 $('#bt').onclick = () => { tienIch(!map.hasLayer(TI)); CHU.ve() };
 $('#br').onclick = toan;
@@ -135,6 +138,7 @@ function the() {
   $('#card').innerHTML = `<b class="m">${c.m}</b>${t ? `<span class="tt ${q.tt}">${t[0]}${q.gia && q.tt !== 'ban' ? ' · ' + gia(q.gia) : ''}</span>` : ''}
 <dl><div><dt>Loại hình</dt><dd>${l[0]}</dd></div><div><dt>Phân khu</dt><dd>${KHU[c.u]}</dd></div>
 <div><dt>Tuyến đường</dt><dd>${duong(c)}</dd></div><div><dt>Hướng phía đường này</dt><dd>${tenH(c)}</dd></div>
+${c.b ? `<div style="grid-column:1/-1"><dt>Bàn giao ban đầu theo sơ đồ bán hàng</dt><dd>${BG[c.b][0]}</dd></div>` : ''}
 ${u ? `<div><dt>Mẫu nhà</dt><dd>${c.n}, ${u[3]} tầng</dd></div>${q?.dt ? `<div><dt>Diện tích đất</dt><dd>${so0(q.dt)} m²</dd></div>` : `<div><dt>Đất của mẫu ${c.n}</dt><dd>${u[0]} m²</dd></div>`}<div><dt>Xây dựng tầng 1</dt><dd>${u[1]} m²</dd></div><div><dt>Tổng diện tích sàn</dt><dd>${u[2]} m²</dd></div>${u[4] ? `<div style="grid-column:1/-1"><dt>Công năng thiết kế</dt><dd>${u[4]}</dd></div>` : ''}` : `<div style="grid-column:1/-1"><dt>Diện tích, mẫu nhà</dt><dd>Mặt bằng không ghi mẫu cho lô này, liên hệ để kiểm tra</dd></div>`}</dl>
 ${u?.[5] ? `<button type="button" class="bv bvm" data-z="mb/${u[5]}.webp" data-t="Mẫu ${c.n}: mặt bằng các tầng"><img src="mb/${u[5]}.webp" alt="Mặt bằng các tầng mẫu ${c.n} Vinhomes Thăng Long"></button>` : ''}
 <p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi giá căn ${c.m} qua Zalo</a></p>`;
@@ -147,21 +151,22 @@ function mo(ma, bay) {
 
 // ---------- lọc
 const nut = (el, ds, khoa) => { el.innerHTML = ds.map(([n, v]) => `<button type="button" data-v="${v}" aria-pressed="false">${n}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) dat(khoa, loc[khoa] === b.dataset.v || loc[khoa] === +b.dataset.v ? null : khoa === 'h' ? +b.dataset.v : b.dataset.v) } };
-const dat = (khoa, v) => { loc[khoa] = v; for (const [id, k] of [['#loai', 'k'], ['#khu', 'u'], ['#mau', 'n'], ['#huong', 'h']]) [...$(id).children].forEach(x => { const on = loc[k] != null && String(loc[k]) === x.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on) }); hien = 100; ve(); dem(); veBang() };
+const dat = (khoa, v) => { loc[khoa] = v; for (const [id, k] of [['#cg', 'b'], ['#loai', 'k'], ['#khu', 'u'], ['#mau', 'n'], ['#huong', 'h']]) [...$(id).children].forEach(x => { const on = loc[k] != null && String(loc[k]) === x.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on) }); hien = 100; ve(); dem(); veBang() };
+nut($('#cg'), ['H', 'T', '1', 'B', '2', 'X'].map(k => [`<i style="background:${BG[k][1]}"></i>${BG[k][0]}`, k]), 'b');
 nut($('#loai'), Object.entries(LOAI).map(([k, l]) => [`<i style="background:${l[1]}"></i>${l[0]}`, k]), 'k');
 nut($('#khu'), Object.entries(KHU).map(([k, n]) => [n, k]), 'u');
 nut($('#mau'), Object.keys(MAU).map(k => [k, k]), 'n');
 nut($('#huong'), HG.map((n, i) => [n, i]), 'h');
 const dem = () => { const n = CAN.filter(hop).length; $('#kq').textContent = n === CAN.length ? `Đang hiện cả ${so0(n)} căn.` : n ? `${so0(n)} căn hợp bộ lọc.` : 'Không có căn nào hợp bộ lọc. Bỏ bớt một điều kiện để xem thêm.' };
-document.addEventListener('click', e => { const b = e.target.closest('[data-mau]'); if (!b) return; loc.k = loc.u = loc.h = null; dat('n', b.dataset.mau); $('#sa-ban').scrollIntoView(); toan() });
-document.addEventListener('click', e => { const b = e.target.closest('[data-khu]'); if (!b) return; loc.k = loc.n = loc.h = null; dat('u', b.dataset.khu); $('#sa-ban').scrollIntoView(); map.fitBounds(L.latLngBounds(CAN.filter(c => c.u === b.dataset.khu).flatMap(c => c.p)), { padding: [16, 16] }) });
+document.addEventListener('click', e => { const b = e.target.closest('[data-mau]'); if (!b) return; loc.b = loc.k = loc.u = loc.h = null; dat('n', b.dataset.mau); $('#sa-ban').scrollIntoView(); toan() });
+document.addEventListener('click', e => { const b = e.target.closest('[data-khu]'); if (!b) return; loc.b = loc.k = loc.n = loc.h = null; dat('u', b.dataset.khu); $('#sa-ban').scrollIntoView(); map.fitBounds(L.latLngBounds(CAN.filter(c => c.u === b.dataset.khu).flatMap(c => c.p)), { padding: [16, 16] }) });
 
 // ---------- bảng cơ cấu
 const dc = (u, k) => CAN.filter(c => (!u || c.u === u) && (!k || c.k === k)).length;
 $('#coCau').innerHTML = `<table><thead><tr><th>Phân khu</th>${Object.values(LOAI).map(l => `<th class="n">${l[0].replace('Biệt thự song', 'Song').replace('Biệt thự đơn', 'Đơn')}</th>`).join('')}<th class="n">Tổng</th></tr></thead><tbody>${[...Object.entries(KHU), ['', 'Toàn dự án']].map(([u, n]) => `<tr><td><b>${n}</b></td>${Object.keys(LOAI).map(k => `<td class="n">${so0(dc(u, k)) === '0' ? '–' : so0(dc(u, k))}</td>`).join('')}<td class="n"><b>${so0(dc(u))}</b></td></tr>`).join('')}</tbody></table>`;
 
 // ---------- bảng căn
-const COT = [['Mã căn', c => c.m], ['Loại hình', c => LOAI[c.k][0]], ['Phân khu', c => KHU[c.u]], ['Mẫu nhà', c => c.n || '–'], ['Đất theo mẫu', c => c.n ? MAU[c.n][0] + ' m²' : '–'], ['Hướng', c => tenH(c) || '–']];
+const COT = [['Mã căn', c => c.m], ['Loại hình', c => LOAI[c.k][0]], ['Phân khu', c => KHU[c.u]], ['Mẫu nhà', c => c.n || '–'], ['Đất theo mẫu', c => c.n ? MAU[c.n][0] + ' m²' : '–'], ['Hướng', c => tenH(c) || '–'], ['Bàn giao ban đầu', c => c.b ? BG[c.b][0] : '–']];
 let cot = 0, chieu = 1, hien = 100; const tn = new Intl.Collator('vi', { numeric: true });
 const xep = (a, b) => tn.compare(COT[cot][1](a), COT[cot][1](b)) * chieu || tn.compare(a.m, b.m);
 const danhDau = () => document.querySelectorAll('#bang tr[data-r]').forEach(r => r.style.background = r.dataset.r === chon?.m ? '#fdecee' : '');
@@ -182,9 +187,9 @@ document.addEventListener('click', e => { const z = e.target.closest('[data-z]')
 
 // ---------- tìm mã căn: nhận LP4-36, lp4 36, "Long Phú 4 số 36", LC-100, 4 = 2A, 13 = 11A…
 const boDau = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'D').toUpperCase();
-const SO = { 4: '2A', 13: '11A', 44: '42A', 49: '47A', 53: '51A' };
+const SO = { 4: '2A', 13: '11A', 44: '42A', 49: '47A', 53: '51A', '42A': 44, '47A': 49 };
 const khoa = s => { const x = boDau(s).replace(/LONG\s*CANH\s*TAY/g, 'LCT').replace(/LONG\s*CANH\s*DONG/g, 'LCD').replace(/LONG\s*CANH/g, 'LC').replace(/LONG\s*HUNG/g, 'LH').replace(/LONG\s*KHANH/g, 'LK').replace(/LONG\s*PHU/g, 'LP').replace(/\b(SO|CAN|LO)\b/g, ' '); const m = x.match(/^\W*(LCT|LCD|LC|LH|LK|LP)\W*(.*)$/); if (!m) return []; const g = m[2].match(/\d+A?/g) || []; return m[1] === 'LC' ? (g.length === 1 ? [m[1], '', g[0]] : []) : g.length === 2 ? [m[1], ...g] : [] };
-$('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), [d, t, n] = khoa(q.value), k = d && (d.replace('LCD', 'LCĐ') + t + '-'), r = k && (THEO.has(k + n) ? k + n : THEO.has(k + SO[+n]) ? k + SO[+n] : null); if (r) { q.setCustomValidity(''); q.blur(); if (!hop(THEO.get(r))) { loc.k = loc.u = loc.n = null; dat('h', null) } mo(r, 1) } else { q.setCustomValidity('Chưa thấy mã này. Mã gồm tên đường và số nhà, ví dụ LP4-36, LK7-12, LC-100, LCT2-15.'); q.reportValidity() } };
+$('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), [d, t, n] = khoa(q.value), k = d && (d.replace('LCD', 'LCĐ') + t + '-'), r = k && (THEO.has(k + n) ? k + n : THEO.has(k + SO[n]) ? k + SO[n] : null); if (r) { q.setCustomValidity(''); q.blur(); if (!hop(THEO.get(r))) { loc.b = loc.k = loc.u = loc.n = null; dat('h', null) } mo(r, 1) } else { q.setCustomValidity('Chưa thấy mã này. Mã gồm tên đường và số nhà, ví dụ LP4-36, LK7-12, LC-100, LCT2-15.'); q.reportValidity() } };
 $('#q').oninput = e => e.target.setCustomValidity('');
 the(); dem(); veBang();
-window.__thangLong = { map, mo, doiNen, D, veNen, veChu };
+window.__thangLong = { map, mo, doiNen, D, BG, veNen, veChu };
