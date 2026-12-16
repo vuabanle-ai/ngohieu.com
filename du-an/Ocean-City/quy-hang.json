@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:56 16/12/2026",
+"updated": "19:31 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -14883,7 +14883,6 @@
 },
 "ĐĐD-48": {
 "src": [
-"5S",
 "Novasky",
 "Phúc Lộc",
 "SSM",
@@ -14921,11 +14920,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "5S",
-"gia": 19930418031,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 19930418031,
 "tcbg": "Bàn giao thô - có thang"
@@ -14936,7 +14930,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Thời Đại, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Thời Đại, Đất Việt bôi đỏ"
 },
 "ĐĐD-68": {
 "src": [
