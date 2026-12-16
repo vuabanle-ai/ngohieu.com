@@ -173,6 +173,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <section id="taiLieu"></section>
 </main>
 
+<script src="/assets/nhan-ngoai.js?v=2" data-phang="#plan .in"></script>
 <script type="module">
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -243,7 +244,7 @@ $('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) chonTa
 $('bToan').onclick = () => S3 && chonTang(''); $('bTang').onclick = () => S3 && chonTang(S3.cat ? S3.cat.f : ff);
 $('bCon').onclick = e => { if (!S3) return; const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); S3.loc(on ? 'con' : 'all') };
 async function dung3d() { try {
-  const M = await import('./canh-3d.js?v=1'); if (document.fonts) await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+  const M = await import('./canh-3d.js?v=2'); if (document.fonts) await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
   S3 = M.taoCanh($('g3'), K, Q, { gia: ty, nhe: innerWidth < 700, onChon: m => mo(m, true), onRe: (m, e) => { const x = $('tip'); S3.r.domElement.style.cursor = m ? 'pointer' : ''; if (!m) { x.style.display = 'none'; return } const c = CAN[m], a = tin(m), s = tt(m), b = $('g3').getBoundingClientRect(); x.innerHTML = `<b>${m}</b> · ${c[2]} · ${so(c[3])} m²<br>${s === 'con' && a.gia ? tyF(a.gia) : TT[s]}`; x.style.left = Math.min(e.clientX - b.left, b.width - 260) + 'px'; x.style.top = Math.min(e.clientY - b.top, b.height - 70) + 'px'; x.style.display = 'block' } });
   window.__S3 = S3; $('lo3').remove(); $('tang').hidden = false; veCotTang(); if (ma0) { S3.danhDau(ma0); chonTang(CAN[ma0].f) }
  } catch (e) { console.error(e); $('lo3').innerHTML = 'Máy này chưa mở được sa bàn 3D. Kéo xuống để xem bảng quỹ căn và mặt bằng từng tầng.'; $('g3').style.background = '#dfeaf0 url(nen-tmb-nho.jpg) center/cover'; $('lo3').style.cssText = 'inset:auto 12px 12px;background:#fff;border-radius:10px;padding:10px 14px;display:block'; $('toaBar').hidden = $('goi').hidden = true } }

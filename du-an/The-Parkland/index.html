@@ -396,7 +396,7 @@ function planHtml(k, f, hiA) {
   const ma = `${k}.${f}${u.a}`, l = j >= 0 ? d.cot[j].l : (TYPE[u.t] || '');
   paths += `<path d="${u.s}" class="${g ? '' : 'het'}${g < 0 ? ' dq' : ''}${u.a === hiA ? ' hi' : ''}" data-ma="${ma}"><title>${ma} · ${l}${g ? ' · ' + tyFull(Math.abs(g)) : ' · đã bán'}</title></path>`;
   const [x0, y0, x1, y1] = bbox(u.s);
-  labs += g ? `<span class="pl" style="left:${(x0 + x1) / 2}%;top:${(y0 + y1) / 2}%">${ty(Math.abs(g))}</span>` : `<span class="pl ax" style="left:${(x0 + x1) / 2}%;top:${(y0 + y1) / 2}%">${esc(u.a)}</span>`;
+  labs += g ? `<span class="pl" style="left:${(x0 + x1) / 2}%;top:${(y0 + y1) / 2}%"><b>${esc(u.a)}</b>${ty(Math.abs(g))} tỷ</span>` : `<span class="pl ax" style="left:${(x0 + x1) / 2}%;top:${(y0 + y1) / 2}%">${esc(u.a)}</span>`;
  }
  return `<div class="plan"><img src="${p.image}" alt="Mặt bằng tầng ${esc(f)} tòa ${k}" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${paths}</svg>${labs}</div>`;
 }
@@ -678,5 +678,6 @@ Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), 
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=1"></script>
+<script src="/assets/nhan-ngoai.js?v=2" data-phang=".plan"></script>
 </body>
 </html>

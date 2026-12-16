@@ -113,7 +113,6 @@ function chuSan(t, f) { // sàn tầng đang xem: từng căn tô theo số phò
   const G = new THREE.Group(), k = new Khoi, y = yTang(f), bo = boTang(t, f);
   t.loi.forEach(p => k.mat(p, y + .15, mauc('#d9dce0'), -1)); bo.can.forEach((u, i) => { const s = tt(maCan(t, f, u)), m = mauc(s ? ST[s][1] : MPN[u.pn]); k.mat(u.p, y + .3, m, i); k.tuong(u.p, y, y + 1.1, mauc('#ffffff'), i) });
   const S = k.luoi(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); S.userData.toa = t; S.userData.tang = f; G.add(S);
-  bo.can.forEach(u => { const c = tam(u.p), tx = vai(96, 48, g => { g.font = '800 34px "Be Vietnam Pro",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f2329'; g.fillText(u.ma, 48, 25) }), r = u.pn ? 6.4 : 4.6, m = new THREE.Mesh(new THREE.PlaneGeometry(r, r / 2), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false })); m.rotation.set(-Math.PI / 2, 0, 0); m.position.set(c[0], y + 1.5, c[1]); G.add(m) });
   T.san = G; T.g.add(G); ve() }
 if (coQuy) for (const t of D.toa) { const k = new Khoi; for (const b of t.bo) for (let f = b.tu; f <= b.den; f++) for (const u of b.can) { const s = tt(maCan(t, f, u)); if (s) k.tuong(lon(u.p, 1.015), yTang(f) + .1, yTang(f) + HT - .1, mauc(ST[s][1]), 0) } if (k.id.length) { const m = k.luoi(new THREE.MeshLambertMaterial({ vertexColors: true, clippingPlanes: [TOA[t.id].kep] })); m.castShadow = false; TOA[t.id].g.add(m) } }
 function lon(p, k) { const c = tam(p); return p.map(q => [c[0] + (q[0] - c[0]) * k, c[1] + (q[1] - c[1]) * k]) }
@@ -133,6 +132,11 @@ for (const k of ['Hoàng Lan', 'Mộc Lan', 'Thạch Thảo']) { const L = LO.fi
 for (const [n, x, y] of D.nhan) nhan('ni', n, x, 6, y, 900, 0);
 for (const [n, x, y] of D.duong) nhan('nd', n, x, 1, y, /Đại lộ|Đường/.test(n) ? 1100 : 430, 0);
 const tmp = new THREE.Vector3;
+// mã căn, diện tích nằm ngoài mép tòa, có đường gióng vào căn (assets/nhan-ngoai.js)
+const NN = NhanNgoai.tao(view, { boQua: '#nhan', chon: ma => { const k = Object.keys(TOA).find(k => TOA[k].f); if (k) chonCan(k, TOA[k].f, ma) } });
+function xepNhanCan() { const k = Object.keys(TOA).find(k => TOA[k].f), T = k && TOA[k]; if (!T) return NN.dat('', null); const t = T.t, f = T.f, b = boTang(t, f), w = view.clientWidth, h = view.clientHeight, y = (kieu === '2d' ? 0 : yTang(f)) + 1.1;
+  NN.dat([k, f, chon].join('|'), b.can.map(u => { const m = maCan(t, f, u), s = tt(m); return { ma: u.ma, ten: u.ma, phu: u.tt ? so(u.tt) + ' m²' : '', tt: s && ST[s] ? s : '', on: m === chon, uu: m === chon ? 9 : s === 'con' ? 5 : s ? 3 : 1, p: u.p } }), t.loi);
+  NN.xep(p => { tmp.set(p[0], y, p[1]).project(cam); return [(tmp.x + 1) / 2 * w, (1 - tmp.y) / 2 * h] }) }
 function datNhan() { const ds = []; const w = view.clientWidth, h = view.clientHeight, d = cam.position.distanceTo(ctl.target) * (w < 600 ? 1.5 : 1); for (const n of NH) { tmp.copy(n.p).project(cam); const ok = d < n.xa * (w < 600 ? 1.5 : 1) && d > n.gan && tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1; let hien = ok; if (ok) { const x = (tmp.x + 1) / 2 * w, y = (1 - tmp.y) / 2 * h; n.w ||= n.e.offsetWidth || 60; n.h ||= n.e.offsetHeight || 20; if (n.e.className !== 'nt' && ds.some(b => Math.abs(b[0] - x) < (b[2] + n.w) / 2 + 3 && Math.abs(b[1] - y) < (b[3] + n.h) / 2 + 2)) hien = false; else { ds.push([x, y, n.w, n.h]); n.e.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)` } } n.e.style.display = hien ? '' : 'none' }
   if (chu3) { const kc = cam.position.distanceTo(ctl.target); chu3.visible = kc < 430 && (kc > 120 || ctl.getPolarAngle() < .72); chu2.visible = cam.position.distanceTo(ctl.target) < 620 } }
 
@@ -145,7 +149,7 @@ const GOC = new THREE.Vector3(.1, .74, .86).normalize();
 function toan() { const a = cam.aspect, r = a < 1.15 ? 930 : kieu === '2d' ? 1110 : 1130; bay(a < 1.15 ? [-20, 0] : kieu === '2d' ? [45, 10] : [35, 10], Math.min(1990, Math.max(930, r / (.6887 * a))), 0, kieu === '2d' ? null : GOC.clone()) }
 (function vong(t) { requestAnimationFrame(vong); if (di) { const k = Math.min(1, (performance.now() - di.s) / 750), e = 1 - (1 - k) ** 3; cam.position.lerpVectors(di.a, di.b, e); ctl.target.lerpVectors(di.t0, di.t1, e); if (k === 1) di = null; can = 1 }
   ctl.update(); ctl.target.x = Math.min(600, Math.max(-560, ctl.target.x)); ctl.target.z = Math.min(380, Math.max(-320, ctl.target.z));
-  if (can) { can = 0; sun.shadow.needsUpdate = !!bong; ren.render(sc, cam); datNhan() } })();
+  if (can) { can = 0; sun.shadow.needsUpdate = !!bong; ren.render(sc, cam); datNhan(); xepNhanCan() } })();
 function doi(m) { kieu = m; document.querySelectorAll('#che [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); const h = m === '2d'; nhom3.visible = !h; nhom2.visible = h; for (const k in TOA) { TOA[k].g.scale.y = h ? .01 : 1; TOA[k].nh.p.y = h ? 4 : TOA[k].cao + 14 } ctl.enableRotate = !h; ctl.mouseButtons.LEFT = h ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; ctl.touches.ONE = h ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; ctl.screenSpacePanning = h; toan() }
 document.querySelectorAll('#che [data-m]').forEach(b => b.onclick = () => doi(b.dataset.m));
 $('#zfit').onclick = () => { dong(); toan() }; const thu = k => { const v = cam.position.clone().sub(ctl.target), l = Math.min(1990, Math.max(22, v.length() * k)); di = { a: cam.position.clone(), b: ctl.target.clone().add(v.setLength(l)), t0: ctl.target.clone(), t1: ctl.target.clone(), s: performance.now() - 300 }; ve() }; $('#zin').onclick = () => thu(.62); $('#zout').onclick = () => thu(1.6);

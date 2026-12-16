@@ -202,6 +202,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <section id="taiLieu"></section>
 </main>
 
+<script src="/assets/nhan-ngoai.js?v=2" data-phang="#plan .in"></script>
 <script type="module">
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -298,7 +299,7 @@ const doc = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Er
 Promise.all([doc('quy-hang.json'), doc('toa.json'), import('./mat-bang.js?v=1')]).then(([q, k, N]) => { Q = q; K = k; V = dsTang;
   for (const t in K.toa) K.toa[t].tang.forEach(([f, mb]) => K.toa[t].mau[mb].forEach(c => { const l = K.loai[c[2]]; CAN[`${t}.${hai(f)}.${c[0]}`] = { t, f, h: c[1], g: c[2], dx: c[3], nhom: l.nhom, nfa: l.nfa, gfa: l.gfa, l1: l.l1, l2: l.l2 } }));
   MB = N.taoMatBang($('mbNet'), K, { ds, mau: MAU, onChon: m => mo(m, true), tin: m => { const c = CAN[m], a = tin(m), v = tt(m); return { nhom: c.nhom, nfa: so(c.nfa), gfa: so(c.gfa), l1: c.l2 ? so(c.l1) : '', l2: c.l2 ? so(c.l2) : '', huong: huong(c), tt: v, gia: v === 'con' && a.gia ? ty(a.gia) + ' tỷ' : '' } } }); window.__MB = MB;
-  tomTat(); veLoc(); veTang(); veBang(); veLoai(); veThanh(); tieuDe(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); import('./canh-3d.js?v=5').then(dung3d).catch(() => dung3d({}));
+  tomTat(); veLoc(); veTang(); veBang(); veLoai(); veThanh(); tieuDe(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); import('./canh-3d.js?v=6').then(dung3d).catch(() => dung3d({}));
   setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n; tomTat(); veBang(); veTang(); MB.capNhat(); tieuDe(); if (S3) S3.capNhat(n) }).catch(() => {}) }, 300000);
 }).catch(e => { console.error(e); $('lo3').textContent = 'Chưa tải được dữ liệu. Anh chị tải lại trang giúp.' });
 </script>

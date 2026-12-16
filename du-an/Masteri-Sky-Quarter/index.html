@@ -196,6 +196,7 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
  <div class="cact"><a id="cZalo" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo hỏi căn này</a><button id="cClose" type="button">Đóng</button></div>
 </aside>
 
+<script src="/assets/nhan-ngoai.js?v=2" data-phang="#planA,#planB"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -312,7 +313,7 @@ function poly(d) {
 }
 async function init3d() {
   if (T3) return T3;
-  CANH = await import('./canh-3d.js?v=4');
+  CANH = await import('./canh-3d.js?v=5');
   const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const box = $('g3'), W = () => box.clientWidth, Hh = () => box.clientHeight;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
@@ -320,7 +321,7 @@ async function init3d() {
   CANH.dungTroi(r, scene, cam);
   const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .495; ctl.minDistance = 30; ctl.maxDistance = 700;
   const units = [];
-  T3 = { THREE, r, scene, cam, ctl, units, box, built: false, ve: true }; gocNhin();
+  T3 = { THREE, r, scene, cam, ctl, units, box, built: false, ve: true, onNhan: d => open3d(d) }; gocNhin();
   ctl.addEventListener('change', () => T3.ve = true);
   new ResizeObserver(() => { r.setSize(W(), Hh()); if (!W()) return; if (cam.view && cam.view.enabled) cam.setViewOffset(W(), Hh(), 28, 0, W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix(); T3.ve = true }).observe(box);
   const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;
@@ -334,7 +335,7 @@ async function init3d() {
     t.style.left = (e.clientX - b.left) + 'px'; t.style.top = (e.clientY - b.top) + 'px'; t.style.display = 'block'; r.domElement.style.cursor = 'pointer' });
   r.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
   r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const u = pick(e); if (u) open3d(u.userData) });
-  (function loop() { requestAnimationFrame(loop); if (!$('v3d').hidden) { ctl.update(); if (T3.ve) { T3.ve = false; r.render(scene, cam) } } })();
+  (function loop() { requestAnimationFrame(loop); if (!$('v3d').hidden) { ctl.update(); if (T3.ve) { T3.ve = false; r.render(scene, cam); if (T3.built) CANH.xepNhan(T3) } } })();
   return T3;
 }
 function nhan(THREE, txt, w = 150, h = 34) {

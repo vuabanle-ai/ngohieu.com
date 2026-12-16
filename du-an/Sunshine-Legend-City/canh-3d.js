@@ -22,7 +22,7 @@ function vanMat(r) {       // mặt đứng một tầng: khung màu đồng, c�
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 3.8, 1 / FH); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
 }
 
-export function taoCanh(box, J, Q, { onChon, onRe, onToa, gia, nhe }) {
+export function taoCanh(box, J, Q, { onChon, onRe, onToa, gia, dt, nhe }) {
   const W = () => box.clientWidth || 1, H = () => box.clientHeight || 1, N = J.nen;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
@@ -84,14 +84,19 @@ export function taoCanh(box, J, Q, { onChon, onRe, onToa, gia, nhe }) {
   }
   const tim = ma => { for (const u of U) { const d = u.ds.find(a => a.ma === ma); if (d) return { u, d } } return null };
   const chonM = new THREE.MeshBasicMaterial({ color: 0xe31b23, transparent: true, opacity: .72, depthWrite: false, depthTest: true });
-  function danhDau(ma) { if (chonO) { scene.remove(chonO); chonO.geometry.dispose(); chonO = null } const k = ma && tim(ma); if (k) { chonO = new THREE.Mesh(dung(lui(k.u.p, -.3), FH + .2), chonM); chonO.position.set(k.d.x, caoDo(k.d.n) - .1, k.d.z); chonO.renderOrder = 4; if (cat && cat.n === k.d.n) { chonO.scale.y = .1; chonO.position.y = caoDo(k.d.n) + FH + .1 } scene.add(chonO) } can() }
+  function danhDau(ma) { NN.chon(ma); if (chonO) { scene.remove(chonO); chonO.geometry.dispose(); chonO = null } const k = ma && tim(ma); if (k) { chonO = new THREE.Mesh(dung(lui(k.u.p, -.3), FH + .2), chonM); chonO.position.set(k.d.x, caoDo(k.d.n) - .1, k.d.z); chonO.renderOrder = 4; if (cat && cat.n === k.d.n) { chonO.scale.y = .1; chonO.position.y = caoDo(k.d.n) + FH + .1 } scene.add(chonO) } can() }
 
   // ---- nhãn chữ (HTML): tên tòa, phân khu; khi cắt tầng thì là số căn và giá
   const lop = document.createElement('div'); lop.className = 'nhan3'; box.append(lop); let nhan = []; const v = new THREE.Vector3();
   const them = (html, cls, p, uu, bam) => { const e = document.createElement(bam ? 'button' : 'span'); e.innerHTML = html; e.className = cls; if (bam) { e.type = 'button'; e.onclick = bam } lop.append(e); nhan.push({ e, p, uu }) };
+  // khi cắt tầng: mã căn, diện tích, giá nằm ngoài mép tòa, có đường gióng vào căn
+  const NN = NhanNgoai.tao(box, { chon: onChon, boQua: '.nhan3' }); let lanN = 0;
+  const xepN = () => { if (cat) { const y = caoDo(cat.n) + FH + .2; NN.xep(p => { v.set(p[0], y, p[1]).project(cam); return [(v.x + 1) / 2 * W(), (1 - v.y) / 2 * H()] }) } };
   function nhanToa() { lop.textContent = ''; nhan = [];
-    if (cat) { const x = T[cat.t], y = caoDo(cat.n) + FH; U.forEach(u => { const d = u.ds.find(a => a.t === cat.t && a.n === cat.n); if (!d) return; const q = Q.available[d.ma] || Q.check[d.ma], g = giua(u.p), s = d.ma.slice(cat.t.length + 1 + d.f.length);
-      them(`${s}${q ? `<small>${q.gia ? gia(q.gia) : 'hỏi giá'}</small>` : ''}`, 'c ' + d.tt, [g[0] + d.x, y + .3, g[1] + d.z], d.tt === 'con' ? 3 : d.tt === 'check' ? 2 : 1, () => onChon(d.ma)) }); return }
+    if (cat) { const ds = []; U.forEach(u => { const d = u.ds.find(a => a.t === cat.t && a.n === cat.n); if (!d) return; const q = Q.available[d.ma] || Q.check[d.ma], s = d.ma.slice(cat.t.length + 1 + d.f.length);
+      ds.push({ ma: d.ma, ten: s, phu: (dt ? dt(d.ma) + ' m²' : '') + (q ? `</i><i>${q.gia ? gia(q.gia) : 'hỏi giá'}` : ''), tt: d.tt === 'khong' ? '' : d.tt, uu: { con: 5, check: 4 }[d.tt] || 1, p: u.p.map(a => [a[0] + d.x, a[1] + d.z]) }) });
+      NN.dat(++lanN, ds, [T[cat.t].v.map(a => [a[0] + T[cat.t].xz[0], a[1] + T[cat.t].xz[1]])]); return }
+    NN.dat('', null);
     for (const x of Object.values(T)) { if (xem && xem !== x.t) continue; const n = Object.keys(Q.available).filter(m => m.startsWith(x.t + '-')).length; them(`${x.t}${n ? `<i>${n}</i>` : ''}`, 't' + (n ? ' co' : ''), [x.c[0], caoDo(40) + 8, x.c[1]], 5 + n / 100, () => onToa(x.t)) }
     if (!xem) { J.khac.filter(k => k.ten).forEach(k => them(k.ten, 'k', [k.o[0], caoDo((k.t2 ? Math.max(...k.t2) : k.t) + 1) + 8, k.o[1]], 3)); J.khu.forEach(k => them(k.ten, 'kh', [k.o[0], k.o[2] || 14, k.o[1]], 2)) } }
   function xepNhan() { const w = W(), h = H(), dd = []; [...nhan].sort((a, b) => b.uu - a.uu).forEach(x => { v.set(...x.p).project(cam); const X = (v.x + 1) / 2 * w, Y = (1 - v.y) / 2 * h; if (!x.w) { x.w = x.e.offsetWidth; x.h = x.e.offsetHeight }
@@ -123,11 +128,11 @@ export function taoCanh(box, J, Q, { onChon, onRe, onToa, gia, nhe }) {
   let thay = true; new IntersectionObserver(a => { thay = a[0].isIntersecting; can() }).observe(box);
   // kim chỉ Bắc: trên tổng mặt bằng, hướng Bắc lệch về phía Wonder Island
   const kim = document.getElementById('kim');
-  (function lap() { requestAnimationFrame(lap); if (!thay || document.hidden) return; ctl.update(); if (!ve) return; ve = false; r.render(scene, cam); xepNhan(); if (kim) { const a = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); kim.style.transform = `rotate(${(Math.atan2(-.912, .41) + a) * 180 / Math.PI}deg)` } })();
+  (function lap() { requestAnimationFrame(lap); if (!thay || document.hidden) return; ctl.update(); if (!ve) return; ve = false; r.render(scene, cam); xepNhan(); xepN(); if (kim) { const a = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); kim.style.transform = `rotate(${(Math.atan2(-.912, .41) + a) * 180 / Math.PI}deg)` } })();
 
   const S = { the: false, r, cam, ctl, get cat() { return cat }, danhDau, loc(l) { loc = l; apDung() }, tim: tim,
     xem(t, f, giu) { xem = t || ''; const x = t && T[t]; cat = x && f ? { t, f, n: LV(f) } : null; matBang(); apDung(); nhanToa(); if (!giu) gocNhin() },
-    capNhat(q) { Q = q; toMau(); apDung(); matBang() }, ve: () => { r.render(scene, cam); xepNhan() } };
+    capNhat(q) { Q = q; toMau(); apDung(); matBang() }, ve: () => { r.render(scene, cam); xepNhan(); xepN() } };
   toMau(); apDung(); gocNhin(true);
   return S;
 }

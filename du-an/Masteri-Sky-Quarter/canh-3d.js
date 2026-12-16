@@ -265,16 +265,11 @@ function anhXam(src, t) {                  // mặt bằng chuyển xám nhạt 
     for (let i = 0; i < a.length; i += 4) { const v = Math.max(a[i], a[i + 1], a[i + 2]), g = v > 150 ? 205 + (v - 150) * .476 : v * 1.36; a[i] = a[i + 1] = a[i + 2] = g } x.putImageData(d, 0, 0); tx.dispose(); tx.needsUpdate = true; t.ve = true };
   im.src = src; return tx;
 }
-function theCan(d, a, gia) {               // thẻ nổi trên từng căn: trục căn + giá / loại
-  const hot = d.st === 'con' || d.st === 'check', t = cv(256, 128, (x, w, h) => { x.fillStyle = d.st === 'con' ? '#0f8a4a' : d.st === 'check' ? '#d79a00' : 'rgba(52,58,66,.86)'; x.beginPath(); x.roundRect(2, 2, w - 4, h - 4, 26); x.fill();
-    x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '800 50px "Be Vietnam Pro",sans-serif'; x.fillText('Căn ' + d.ma.slice(9), w / 2, 55); x.font = `${hot ? 800 : 500} ${hot ? 46 : 38}px "Be Vietnam Pro",sans-serif`; x.fillText(hot && gia ? gia : d.st === 'ban' ? 'Đã bán' : d.l.split(' ')[0], w / 2, 107, w - 20) });
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, toneMapped: false, fog: false })); const k = hot ? 8.6 : 6.8; s.scale.set(k, k / 2, 1); s.renderOrder = hot ? 12 : 11; return s;
-}
 export const canTang = (t, f) => t.units.map(u => u.userData).filter(d => d.B && d.f <= f && f < d.f + d.h);
 export function catTang(t, f, gia) {       // f = 0: bỏ cắt
   if (t.mc) { t.mc.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.isSprite) o.material.map.dispose(); o.material.dispose() } }); t.TB.remove(t.mc); t.mc = null } t.tam = null;
-  t.cat.constant = f ? f * FH - .3 : 1e4; t.lbB.visible = !f; t.r.shadowMap.needsUpdate = true; if (!f) return;
-  const G = t.mc = new THREE.Group(), pl = t.plans[t.groupOf(f).plan], b = t.khungPl(pl), kx = f >= 20 ? .965 : 1, kz = f >= 20 ? .93 : 1, y = f * FH - .2; t.TB.add(G); t.tam = [];
+  t.cat.constant = f ? f * FH - .3 : 1e4; t.lbB.visible = !f; t.r.shadowMap.needsUpdate = true; t.NN ||= NhanNgoai.tao(t.box, { chon: ma => { const d = canTang(t, t.fN).find(d => d.ma === ma); if (d) t.onNhan(d) } }); t.fN = f; if (!f) { t.NN.dat('', null); return } const nc = [];
+  const G = t.mc = new THREE.Group(), pl = t.plans[t.groupOf(f).plan], b = t.khungPl(pl), kx = f >= 20 ? .965 : 1, kz = f >= 20 ? .93 : 1, y = f * FH - .2; t.yN = y + .1; t.TB.add(G); t.tam = [];
   const tex = anh[pl.img] ||= anhXam(pl.img, t);
   const uv = (x, z) => [(b[0] + (x / kx / LEN + .5) * (b[1] - b[0])) / 100, 1 - (b[2] + (z / kz / (2 * t.ZH) + .5) * (b[3] - b[2])) / 100];
   const tam = (pts, yy, mau) => { const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))), p = g.attributes.position, q = g.attributes.uv; for (let i = 0; i < p.count; i++) q.setXY(i, ...uv(p.getX(i), -p.getY(i))); g.rotateX(-Math.PI / 2);
@@ -282,9 +277,12 @@ export function catTang(t, f, gia) {       // f = 0: bỏ cắt
   const X = LEN / 2 * kx, Z = t.ZH * kz; tam([[-X, -Z], [X, -Z], [X, Z], [-X, Z]], y, 0xffffff);
   for (const d of canTang(t, f)) { const m = tam(d.pts, y + .06, { con: 0x7fe0a6, check: 0xffd566 }[d.st] ?? 0xe6e4df); m.userData = d; t.tam.push(m);
     const v = [...d.pts, d.pts[0]].map(([x, z]) => new THREE.Vector3(x, y + .14, z)), hot = d.st === 'con' || d.st === 'check'; G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(v), new THREE.LineBasicMaterial({ color: hot ? 0x0b6b39 : 0x5a5148, toneMapped: false })));
-    let A = 0, cx = 0, cz = 0; for (let i = 0; i < v.length - 1; i++) { const c = v[i].x * v[i + 1].z - v[i + 1].x * v[i].z; A += c; cx += (v[i].x + v[i + 1].x) * c; cz += (v[i].z + v[i + 1].z) * c }
-    const s = theCan(d, 0, gia(d.ma)); s.position.set(cx / (3 * A), y + 1.5, cz / (3 * A)); G.add(s) }
+    const g = hot && gia(d.ma), n = d.net ? String(d.net).replace('.', ',') + ' m²</i><i>' : ''; nc.push({ ma: d.ma, ten: d.ma.slice(9), phu: n + (g || (d.st === 'ban' ? 'Đã bán' : d.l.split(' ')[0])), tt: d.st === 'na' ? '' : d.st, uu: { con: 5, check: 4 }[d.st] || 1, p: d.pts }) }
+  t.NN.dat(++lanN, nc, [[[-X, -Z], [X, -Z], [X, Z], [-X, Z]]]);
 }
+// mã căn, giá nằm ngoài mép tòa, có đường gióng vào căn
+let lanN = 0; const vN = new THREE.Vector3();
+export function xepNhan(t) { if (!t.mc || !t.NN) return; const w = t.box.clientWidth, h = t.box.clientHeight; t.NN.xep(p => { vN.set(p[0], t.yN, p[1]); t.mc.localToWorld(vN).project(t.cam); return [(vN.x + 1) / 2 * w, (1 - vN.y) / 2 * h] }) }
 
 // ---------- biển mã căn thấp tầng: mỗi căn một biển (mã + loại + giá) ở mặt trước, mặt sau; số lô trên mái ----------
 function bienMa(t, G, los, LW, DEP, HT, F2, yM, st, gia) {
