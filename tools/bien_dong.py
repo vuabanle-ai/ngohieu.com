@@ -46,6 +46,7 @@ DU_AN = {
                                                 (None, 'The Pavilion – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/')],
     'du-an/Imperia-Holiday-Ha-Long/quy-hang.json': [(None, 'Imperia Holiday Hạ Long', 'https://ngohieu.com/du-an/Imperia-Holiday-Ha-Long/')],
     'du-an/The-Magnolia/quy-hang.json': [(None, 'The Magnolia – Khai Sơn City', 'https://ngohieu.com/du-an/The-Magnolia/')],
+    'du-an/Sunshine-Legend-City/quy-hang.json': [(None, 'Sunshine Legend City', 'https://ngohieu.com/du-an/Sunshine-Legend-City/')],
     'du-an/The-Matrix-One/quy-hang.json': [(None, 'The Matrix One Premium – Mễ Trì', 'https://ngohieu.com/du-an/The-Matrix-One/')],
     'du-an/Imperia-Sky-Park/quy-hang.json': [(None, 'Imperia Sky Park – An Khánh', 'https://ngohieu.com/du-an/Imperia-Sky-Park/')],
     'du-an/Imperia-The-Cityon/quy-hang.json': [(None, 'The CityOn - Imperia Ocean City', 'https://ngohieu.com/du-an/Imperia-The-Cityon/')],

@@ -98,6 +98,8 @@ DU_AN = {
   'Căn hộ The Senique Hanoi chuyển nhượng, Ocean Park 1 Gia Lâm: sa bàn 3D 3 tòa CapitaLand, 2.152 căn, mặt bằng, diện tích và hướng từng căn.'),
 '/du-an/The-Magnolia/': ('The Magnolia Long Biên: bảng giá, quỹ căn, mặt bằng tòa M', 'The Magnolia', 'The Magnolia Khai Sơn',
   'Bảng giá The Magnolia Long Biên (MIK Group, Khai Sơn City): quỹ căn tòa M 569 căn 2BR đến Duplex, sa bàn 3D, mặt bằng từng tầng.'),
+'/du-an/Sunshine-Legend-City/': ('Sunshine Legend City Hưng Yên: bảng giá, quỹ căn, mặt bằng', 'Sunshine Legend City', 'Sunshine Văn Giang',
+  'Bảng giá Sunshine Legend City, Văn Giang, Hưng Yên: quỹ căn 14 tòa Legend, sa bàn 3D, mặt bằng từng tầng, diện tích, chính sách.'),
 '/du-an/The-Matrix-One/': ('The Matrix One Premium Mễ Trì: mặt bằng, giá, quỹ căn', 'The Matrix One Premium', 'The Matrix One Mễ Trì',
   'Sa bàn 3D The Matrix One Premium (MIK Group) Lê Quang Đạo – Mễ Trì: mặt bằng từng tầng The Luxe, The Elite, diện tích, giá niêm yết, quỹ căn.'),
 '/du-an/Imperia-Sky-Park/': ('Imperia Sky Park An Khánh: bảng giá, quỹ căn, mặt bằng tầng', 'Imperia Sky Park', 'Chung cư MIK Đại lộ Thăng Long',

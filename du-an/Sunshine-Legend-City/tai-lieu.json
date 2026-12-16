@@ -1,0 +1,41 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Hai dãy tháp Legend lúc hoàng hôn",
+   "anh": "pc/hoang-hon-nho.webp",
+   "tai": "pc/hoang-hon.jpg"
+  },
+  {
+   "ten": "Mặt tiền dãy tháp và cổng chính",
+   "anh": "pc/mat-tien-nho.webp",
+   "tai": "pc/mat-tien.jpg"
+  },
+  {
+   "ten": "Hai bên quảng trường Legacy",
+   "anh": "pc/quang-truong-nho.webp",
+   "tai": "pc/quang-truong.jpg"
+  },
+  {
+   "ten": "Toàn cảnh dự án về đêm",
+   "anh": "pc/ve-dem-nho.webp",
+   "tai": "pc/ve-dem.jpg"
+  },
+  {
+   "ten": "Toàn cảnh 49,9 ha nhìn từ trên cao",
+   "anh": "pc/toan-canh-nho.webp",
+   "tai": "pc/toan-canh.jpg"
+  },
+  {
+   "ten": "Vị trí ba phân khu",
+   "anh": "pc/ba-phan-khu-nho.webp",
+   "tai": "pc/ba-phan-khu.jpg"
+  },
+  {
+   "ten": "Bản đồ vị trí dự án",
+   "anh": "pc/vi-tri-nho.webp",
+   "tai": "pc/vi-tri.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": ""
+}

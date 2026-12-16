@@ -1,0 +1,170 @@
+{
+ "_ghi_chu": "Nguồn quỹ căn Sunshine Legend City = link bảng hàng đại lý ở tab SLC của sheet CHECK ĐL HUONG (đọc 16/12/2026). tabs: mẫu tên tab -> chung (giỏ chung CĐT) | dq (quỹ đại lý) | cu (quỹ cũ, chỉ để Check admin). sua = ngày file được sửa gần nhất khi khai; sau đó bộ đồng bộ tự theo dõi ngày nội dung đổi. Zen Homes, Newgen, Hoàng Minh Phú khoá tải và sao chép nên không dùng: muốn thêm thì xin đại lý mở quyền rồi khai vào đây.",
+ "nguon": [
+  {
+   "ten": "Lumia",
+   "id": "1DmPbB_HuAJM_FQ3HpXZcQi8QmAYtXWk_GWKswAmyu6Y",
+   "tabs": {
+    "Giỏ chung": "chung",
+    "Quỹ Độc Quyền": "dq"
+   },
+   "sua": "2026-12-02"
+  },
+  {
+   "ten": "IHD",
+   "id": "1dZxespD0bjXS7z55zogLGV7K49AFO58T4flSPTr_h5U",
+   "tabs": {
+    "LOCK CHUNG": "chung",
+    "BẢNG HÀNG ĐQ": "cu",
+    "QUỸ CHÉO": "cu"
+   },
+   "sua": "2026-12-15"
+  },
+  {
+   "ten": "Minh Hưng",
+   "id": "19fkh7tufCxqyAXwYkevx60rzewdH5aApUq3r4L-exrQ",
+   "tabs": {
+    "MHL1": "chung"
+   },
+   "sua": "2026-12-03",
+   "vang_la_ban": 1
+  },
+  {
+   "ten": "TH Homes",
+   "id": "192vLMNWgJgW5NJ8eAqxWPG3SxkkG0t8auuI_ihUATD4",
+   "tabs": {
+    "Bảng hàng LGC": "dq"
+   },
+   "sua": "2026-12-02"
+  },
+  {
+   "ten": "Roman",
+   "id": "1n3d1Bvj-XuhLjKwwdwVCETgWuGmtripgT9j9tWkLKlI",
+   "tabs": {
+    "SLC": "dq"
+   },
+   "sua": "2026-11-11"
+  },
+  {
+   "ten": "Global Property",
+   "id": "1PHSvF3Rtoy-V-wkgjapwKduv0BVTib9OPJcmhP9vEbU",
+   "tabs": {
+    "QUỸ CHÉO": "dq"
+   },
+   "sua": "2026-10-14"
+  },
+  {
+   "ten": "VHD",
+   "id": "1Jj3fn0kspOoVOIevcEEluVAiSQNjrcpbxBv1uFOGVnM",
+   "tabs": {
+    "Độc quyền": "dq",
+    "Check căn": "cu"
+   },
+   "sua": "2026-09-30"
+  },
+  {
+   "ten": "Hoàng Thổ Trí Tín",
+   "id": "1xIP4UaeopFQK8PhjnR5hB0-L27z24nMDP9HusLOA2PU",
+   "tabs": {
+    "QUỸ": "dq"
+   },
+   "sua": "2026-09-26"
+  },
+  {
+   "ten": "Tiến Phát",
+   "id": "1NKuLB50bGSFTyBvrzA4jJ67uUbqQ9-PsQDkckxYSXU0",
+   "tabs": {
+    "ĐỘC QUYỀN": "dq"
+   },
+   "sua": "2026-09-12"
+  },
+  {
+   "ten": "An Phúc",
+   "id": "1PBKIFNAdwIh1pAf8y-uqJyJZqWRV7ZmQu0GEGcUtd6A",
+   "tabs": {
+    ".*": "dq"
+   },
+   "sua": "2026-08-19"
+  },
+  {
+   "ten": "SGG Homes",
+   "id": "1f3fshPw8jENkCis7D51E8pnx4G-SLr-X7TTEwAoB5Pw",
+   "tabs": {
+    "Giỏ hàng": "dq"
+   },
+   "sua": "2026-08-13"
+  },
+  {
+   "ten": "YD Homes",
+   "id": "1JCTAVbAlnE46_xRR80IGEFErPqZchY4iS35SnUGFrdw",
+   "tabs": {
+    "Trang tính5": "dq"
+   },
+   "sua": "2026-08-11"
+  },
+  {
+   "ten": "Thiên Phúc",
+   "id": "1SnmTYkV2jMC4QV7pTpRKcv-dXq-7FGb-",
+   "tabs": {
+    "BHĐQ": "dq"
+   },
+   "sua": "2026-07-30"
+  },
+  {
+   "ten": "Phúc Lộc",
+   "id": "1HcRvJakQbUpv_4JpM1Wqe8rLXEEMDPPBhCtwWF6U7bA",
+   "tabs": {
+    "Q": "dq"
+   },
+   "sua": "2026-07-23"
+  },
+  {
+   "ten": "Superland",
+   "id": "1iBUJZeJpWAf3AZmmxb-uwJCyTbse6KRuUmYTYd_2pSg",
+   "tabs": {
+    "Trang tính1": "dq"
+   },
+   "sua": "2026-06-30"
+  },
+  {
+   "ten": "Trí Long",
+   "id": "1o2weTaTjpikAjWt4_Jh05zH-1pK4upsZRtJHNreRAHg",
+   "tabs": {
+    "GĐ2": "dq"
+   },
+   "sua": "2026-05-26"
+  },
+  {
+   "ten": "VNHomes",
+   "id": "1LaRKZnwExvnMh5QR_5kbaAilyn5cgFP3",
+   "tabs": {
+    "Sunshine": "dq"
+   },
+   "sua": "2026-05-15"
+  },
+  {
+   "ten": "Grand Holdings",
+   "id": "1BPAFjzy7OSryA_AfZ_YaLzRAUMKKte87qA7dlIEhr64",
+   "tabs": {
+    "Trang tính1": "dq"
+   },
+   "sua": "2026-04-21"
+  },
+  {
+   "ten": "TDLand",
+   "id": "1FftfyqGaOPHmSAvhHcwDUtdncolc6JTCq9TakyZ1Q2k",
+   "tabs": {
+    "BẢNG HÀNG": "dq"
+   },
+   "sua": "2026-04-15"
+  },
+  {
+   "ten": "MHD",
+   "id": "1Wfu-6f6RzPgriDwAt04q9dNZsqGSev4vyztS6AnlD04",
+   "tabs": {
+    "Trang tính9": "dq"
+   },
+   "sua": "2026-02-24"
+  }
+ ]
+}

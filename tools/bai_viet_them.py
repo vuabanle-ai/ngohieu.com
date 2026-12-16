@@ -939,6 +939,56 @@ dict(
       ('The Magnolia có bao nhiêu căn hộ?','Toàn dự án 645 căn theo quy hoạch, riêng tòa M có 569 căn.'),
       ('Khi nào The Magnolia bàn giao?','Phiếu tính giá ghi bàn giao căn hộ dự kiến quý 3/2028. Tiến độ dự án trong văn bản của Sở Xây dựng kéo dài đến quý 4/2028.')]),
 dict(
+ dir='Sunshine-Legend-City', name='Sunshine Legend City', short='Sunshine Legend City',
+ title='Sunshine Legend City: vị trí, mặt bằng, giá, pháp lý',
+ desc='Tổng quan Sunshine Legend City tại xã Nghĩa Trụ, Hưng Yên: 49,9 ha, ba phân khu Legend, Riviera, Wonder Island, diện tích căn hộ, tiện ích, pháp lý.',
+ img='/du-an/Sunshine-Legend-City/anh-sunshine-legend-city.jpg', area='Xã Nghĩa Trụ, Hưng Yên',
+ kv=[('Tên thương mại','Sunshine Legend City'),('Tên pháp lý','Khu A, Khu đô thị phía Đông huyện Văn Giang (Khu đô thị Modus)'),('Chủ đầu tư','Công ty CP Phát triển đầu tư xây dựng Bách Giang – DCI; Sunshine Group phát triển'),('Vị trí','Xã Nghĩa Trụ, tỉnh Hưng Yên (trước là xã Long Hưng, huyện Văn Giang)'),
+     ('Quy mô','49,9 ha, dân số khoảng 18.300 người, tổng vốn đầu tư 16.957,2 tỷ đồng'),('Sản phẩm','6.253 căn hộ (gồm 563 căn nhà ở xã hội), 470 nhà liền kề, 195 biệt thự'),('Ba phân khu','Legend (cao tầng), Riviera và Wonder Island (thấp tầng)'),('Tòa trên sa bàn','L1A, L1B, L3, L3A, L5 đến L12, L12A, L12B, cao 39 tầng'),
+     ('Bàn giao căn hộ','Dự kiến quý 1/2028, theo chính sách bán hàng tháng 7/2026'),('Pháp lý','QĐ 1499/QĐ-UBND ngày 06/07/2020 (quy hoạch 1/500); quyết định điều chỉnh chủ trương đầu tư ngày 01/11/2022; QĐ 2603 ngày 05/12/2023 (giao đất điều chỉnh)')],
+ body='''
+<h2>Sunshine Legend City ở đâu?</h2>
+<p>Dự án nằm ở xã Nghĩa Trụ, tỉnh Hưng Yên, trước đây là xã Long Hưng, huyện Văn Giang. Khu đất dài theo cao tốc Hà Nội – Hải Phòng: phía Đông giáp đường bên cao tốc, phía Tây giáp kênh Đông, hai đầu Bắc và Nam là đất canh tác. Trên bản đồ vị trí của dự án, khu đất nằm giữa vành đai 3,5 và vành đai 4.</p>
+<h2>Ba phân khu</h2>
+<ul>
+<li><b>Legend</b>: khu cao tầng ở giữa dự án, hai bên quảng trường Legacy. Có ba ô đất căn hộ CT-01, CT-02, CT-03, tòa L2 cao 50 tầng trên đất thương mại dịch vụ và khu nhà ở xã hội 9 tầng.</li>
+<li><b>Riviera</b>: khu biệt thự và shophouse ở phía Nam, quanh công viên nước.</li>
+<li><b>Wonder Island</b>: khu biệt thự đảo, biệt thự ven hồ và shophouse ở phía Bắc.</li>
+</ul>
+<h2>14 tòa căn hộ trên sa bàn</h2>
+<ul>
+<li><b>Ô đất CT-01</b>: L9, L10, L11, L12, L12A, L12B, nằm cạnh sông Cửu An, về phía Wonder Island.</li>
+<li><b>Ô đất CT-02</b>: L3, L3A, L5, L6, L7, L8, nằm cạnh sông Cửu An, về phía Riviera.</li>
+<li><b>Ô đất CT-03</b>: L1A và L1B, nằm phía trong, cạnh nhà cộng đồng.</li>
+</ul>
+<p>Các tòa cao 39 tầng, khối đế 5 tầng. Căn hộ ở tầng 6 đến 37, tầng 38 và 39 là penthouse. Tầng 19 có gian lánh nạn nên ít căn hơn. Xem vị trí, hướng và giá từng căn trên <a href="/du-an/Sunshine-Legend-City/">sa bàn 3D Sunshine Legend City</a>.</p>
+<h2>Diện tích căn hộ</h2>
+<p>Diện tích thông thủy theo mặt bằng của chủ đầu tư, tầng 6 đến 37:</p>
+<ul>
+<li><b>Studio</b>: 28 – 36,5 m², 345 căn.</li>
+<li><b>1PN</b>: 37,8 – 42,3 m², 318 căn.</li>
+<li><b>1PN+</b>: 49,1 – 56,4 m², 643 căn.</li>
+<li><b>2PN</b>: 60,2 – 83,8 m², 3.643 căn.</li>
+<li><b>3PN</b>: 87,6 – 122,8 m², 648 căn.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Cây xanh, thể thao và mặt nước</b>: gần 11,9 ha, chiếm 23,84% diện tích đất.</li>
+<li><b>Sông Cửu An</b>: trục cảnh quan dọc dự án, có bến thuyền, trục phố di sản, chèo kayak.</li>
+<li><b>Trường học</b>: trường tiểu học – THCS 2,2 ha và trường THPT trong khu.</li>
+<li><b>Thể thao, vui chơi</b>: clubhouse, bể bơi ngoài trời, sông lười, sân pickleball, khu vui chơi trẻ em, vườn nướng BBQ, khu cắm trại.</li>
+<li><b>Trên cao</b>: vườn, bể bơi và quầy bar tầng mái.</li>
+</ul>
+<h2>Chính sách bán hàng</h2>
+<p>Chính sách ngày 15/07/2026 có ba phương án: thanh toán chuẩn chiết khấu 5%, thanh toán sớm 95% chiết khấu 10%, hoặc vay ngân hàng tối đa 70% với lãi suất 0% trong 36 tháng hoặc đến sau bàn giao 6 tháng, tùy điều kiện nào đến trước. Đặt mua 100 triệu đồng một căn. Chính sách có thể đã thay đổi, nhắn Zalo để nhận bản đang áp dụng.</p>
+<h2>Pháp lý</h2>
+<p>UBND tỉnh Hưng Yên duyệt điều chỉnh quy hoạch chi tiết 1/500 theo Quyết định 1499/QĐ-UBND ngày 06/07/2020. Ngày 01/11/2022, tỉnh chấp thuận điều chỉnh chủ trương đầu tư, chủ đầu tư là Công ty Bách Giang – DCI. Dự án có Quyết định 2603 ngày 05/12/2023 về giao đất điều chỉnh.</p>
+<p>Theo chính sách tháng 7/2026, khách ký hợp đồng bảo đảm trước, hợp đồng mua bán dự kiến ký từ quý 3/2026. Trước khi đặt tiền nên hỏi văn bản đủ điều kiện bán nhà ở hình thành trong tương lai của đúng tòa mình mua và loại hợp đồng sẽ ký.</p>''',
+ faq=[('Sunshine Legend City ở đâu?','Ở xã Nghĩa Trụ, tỉnh Hưng Yên, trước là xã Long Hưng, huyện Văn Giang, cạnh cao tốc Hà Nội – Hải Phòng.'),
+      ('Sunshine Legend City có bao nhiêu căn hộ?','Toàn dự án 6.253 căn hộ theo quyết định chủ trương đầu tư năm 2022, gồm 5.690 căn ở khu cao tầng và 563 căn nhà ở xã hội.'),
+      ('Khi nào Sunshine Legend City bàn giao?','Chính sách bán hàng tháng 7/2026 ghi bàn giao căn hộ dự kiến quý 1/2028.'),
+      ('Chủ đầu tư Sunshine Legend City là ai?','Công ty CP Phát triển đầu tư xây dựng Bách Giang – DCI. Sunshine Group là đơn vị phát triển dự án.')]),
+dict(
  dir='The-Matrix-One', name='The Matrix One Premium', short='The Matrix One Premium',
  title='The Matrix One Premium: vị trí, mặt bằng, giá, pháp lý',
  desc='Tổng quan The Matrix One Premium ngã tư Lê Quang Đạo – Mễ Trì của MIK Group: The Luxe 44 tầng, The Elite 37 tầng, diện tích, giá niêm yết, tiện ích.',
