@@ -1051,8 +1051,8 @@ dict(
 <p>Diện tích thông thủy theo bản vẽ của chủ đầu tư:</p>
 <ul>
 <li><b>Studio</b>: 31 – 33,7 m², 233 căn theo bản vẽ.</li>
-<li><b>1PN</b>: 42,4 – 42,5 m², 78 căn theo bản vẽ.</li>
-<li><b>1PN+1</b>: 45,6 – 51,3 m², 696 căn theo bản vẽ.</li>
+<li><b>1PN</b>: 42,4 – 42,5 m², 39 căn theo bản vẽ.</li>
+<li><b>1PN+1</b>: 42,4 – 51,3 m², 735 căn theo bản vẽ.</li>
 <li><b>2PN</b>: 60,5 – 76,1 m², 875 căn theo bản vẽ.</li>
 <li><b>3PN</b>: 90,1 – 94,5 m², 273 căn theo bản vẽ.</li>
 </ul>
