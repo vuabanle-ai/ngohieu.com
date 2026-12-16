@@ -698,6 +698,43 @@ dict(
       ('Vinhomes Thăng Long có bao nhiêu căn?','Chủ đầu tư công bố 798 căn thấp tầng gồm biệt thự đơn lập, song lập, liền kề và shophouse.'),
       ('Biệt thự Vinhomes Thăng Long rộng bao nhiêu?','Song lập có diện tích đất điển hình 123, 154 và 250 m². Đơn lập điển hình 436 m².')]),
 dict(
+ dir='Ecopark-Hung-Yen', name='Ecopark Hưng Yên', short='Ecopark Hưng Yên',
+ title='Ecopark Hưng Yên ở đâu? Các phân khu, mặt bằng, diện tích',
+ desc='Tổng quan Ecopark Hưng Yên (Văn Giang): 499,07 ha, các khu biệt thự, nhà phố, chung cư, diện tích lô đất, tiện ích và hàng chuyển nhượng.',
+ img='/du-an/Ecopark-Hung-Yen/anh-ecopark.jpg', area='Phụng Công – Văn Giang, Hưng Yên',
+ kv=[('Tên pháp lý','Khu đô thị Thương mại và Du lịch Văn Giang'),('Chủ đầu tư','Công ty Cổ phần Tập đoàn Ecopark (trước là Vihajico)'),('Vị trí','Xã Phụng Công và xã Văn Giang, tỉnh Hưng Yên'),('Quy mô','499,07 ha'),('Cây xanh, mặt nước','109,09 ha'),('Khởi công','2009'),('Quy hoạch mới','Quyết định 547/QĐ-UBND ngày 12/8/2025, điều chỉnh cục bộ khu phía Tây'),('Tình trạng','Chủ yếu là giao dịch chuyển nhượng')],
+ body='''
+<h2>Ecopark Hưng Yên ở đâu?</h2>
+<p>Ecopark thuộc xã Phụng Công và xã Văn Giang, tỉnh Hưng Yên, trước là địa bàn huyện Văn Giang. Khu đô thị nằm cạnh làng gốm Bát Tràng, phía đông nam Hà Nội. Sông Bắc Hưng Hải chảy ngang, chia khu đô thị thành bờ bắc và bờ nam.</p>
+<h2>Khu biệt thự</h2>
+<ul>
+<li><b>Biệt thự Đảo – The Island</b>: 60,4 ha, các nhánh Jade, Sapphire, Topaz, Asteria, Emerald, Starlight. Lô phổ biến 270, 300, 360, 450, 600 m².</li>
+<li><b>Vườn Tùng</b>: 209 lô, song lập điển hình 162 m², đơn lập điển hình 324 m².</li>
+<li><b>Vườn Mai</b>: 142 lô, cùng cỡ lô điển hình như Vườn Tùng.</li>
+<li><b>Marina</b>: 189 căn quanh vịnh, song lập 189 – 230 m², nhà phố điển hình 180 m².</li>
+<li><b>Mimosa</b>: 176 căn, gồm 124 song lập điển hình, 20 song lập thương mại, 26 song lập hướng sông và 6 đơn lập.</li>
+<li><b>Park River</b>: biệt thự ven sông, ven hồ và nhà phố vườn 80, 120, 135 m².</li>
+<li><b>Làng Hà Lan</b>: song lập 166,5 m², đơn lập 328 – 450 m².</li>
+</ul>
+<h2>Nhà phố, shophouse</h2>
+<ul>
+<li><b>Thủy Nguyên</b>: lô điển hình 100 m².</li>
+<li><b>Thảo Nguyên</b>: lô điển hình 90 – 110 m².</li>
+<li><b>Thủy Trúc</b>: shophouse điển hình 122,5 m², liền kề 87,5 – 90 m².</li>
+<li><b>Phố Trúc</b>: lô điển hình 110 m².</li>
+<li><b>Spring Valley</b>: nhà phố 105 và 90 m², nhà vườn 80 m², có thêm song lập và đơn lập.</li>
+</ul>
+<p>Số căn và diện tích chép từ sơ đồ phân lô của chủ đầu tư. Bấm từng khu trên <a href="/du-an/Ecopark-Hung-Yen/">sa bàn Ecopark Hưng Yên</a> để xem vị trí và mở mặt bằng gốc.</p>
+<h2>Chung cư Ecopark</h2>
+<p>Các cụm chung cư gồm Rừng Cọ, West Bay, Aqua Bay, Sky Oasis, Sol Forest, Haven Park, Swanlake Onsen, The Landmark và Sky Forest.</p>
+<h2>Tiện ích</h2>
+<p>Trong khu có trường Greenfield, Edison, Chadwick, Đại học Anh Quốc BUV, Đại học Y khoa Tokyo, Bệnh viện Kusumi, học viện golf EPGA và Hồ Thiên Nga. Quán ăn xem tại <a href="/am-thuc/ecopark/">Ẩm thực Ecopark</a>, dịch vụ xem tại <a href="/tien-ich/ecopark/">Tiện ích Ecopark</a>.</p>
+<h2>Mua nhà Ecopark chuyển nhượng</h2>
+<p>Các căn đang giao dịch chủ yếu là hàng chuyển nhượng. Giá tùy khu, vị trí, hướng, nội thất và nhu cầu của chủ nhà, nên cần hỏi theo căn cụ thể. Anh chị là chủ nhà muốn bán hoặc cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>''',
+ faq=[('Ecopark Hưng Yên rộng bao nhiêu?','Tổng diện tích 499,07 ha, trong đó cây xanh và mặt nước 109,09 ha.'),
+      ('Chủ đầu tư Ecopark là ai?','Công ty Cổ phần Tập đoàn Ecopark, trước đây là Công ty CP Đầu tư và Phát triển đô thị Việt Hưng (Vihajico).'),
+      ('Ecopark có những khu biệt thự nào?','Biệt thự Đảo, Vườn Tùng, Vườn Mai, Marina, Mimosa, Park River, Làng Hà Lan và một phần Spring Valley.')]),
+dict(
  dir='Vinhomes-Imperia-Hai-Phong', name='Vinhomes Imperia Hải Phòng', short='Vinhomes Imperia',
  title='Vinhomes Imperia Hải Phòng: vị trí, phân khu, diện tích',
  desc='Tổng quan Vinhomes Imperia Hải Phòng: 78,5 ha bên sông Cấm, 1.511 căn biệt thự, liền kề, Boutique House, 5 phân khu, diện tích, tiện ích, chuyển nhượng.',

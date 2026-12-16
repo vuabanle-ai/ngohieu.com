@@ -5,7 +5,7 @@
 window.AT_KHU = {
   'ecopark': {
     ten: 'Ecopark', full: 'Khu đô thị Ecopark, Văn Giang, Hưng Yên',
-    gm: 'Ecopark Văn Giang Hưng Yên', saban: '/du-an/', sabanTen: 'Dự án đang bán',
+    gm: 'Ecopark Văn Giang Hưng Yên', saban: '/du-an/Ecopark-Hung-Yen/', sabanTen: 'Sa bàn Ecopark',
     mo: 'Phố Trúc, Thảo Nguyên, Marina Thủy Nguyên, Đảo – quán ăn quanh khu đô thị xanh Ecopark.'
   },
   'vinhomes-ocean-park-1': {

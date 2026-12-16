@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html class="bc-html" lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecopark Hưng Yên: sa bàn, mặt bằng phân lô, chuyển nhượng</title>
+<meta name="description" content="Ecopark Hưng Yên (Văn Giang): sa bàn trên ảnh vệ tinh, mặt bằng phân lô Biệt thự Đảo, Marina, Mimosa, Vườn Tùng, Vườn Mai, nhà phố.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="sa-ban.css?v=1">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<!-- SEO -->
+<link rel="canonical" href="https://ngohieu.com/du-an/Ecopark-Hung-Yen/">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://ngohieu.com/du-an/Ecopark-Hung-Yen/"><meta property="og:title" content="Ecopark Hưng Yên: sa bàn, mặt bằng phân lô, chuyển nhượng"><meta property="og:description" content="Ecopark Hưng Yên (Văn Giang): sa bàn trên ảnh vệ tinh, mặt bằng phân lô Biệt thự Đảo, Marina, Mimosa, Vườn Tùng, Vườn Mai, nhà phố.">
+<meta property="og:image" content="https://ngohieu.com/du-an/Ecopark-Hung-Yen/anh-ecopark.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Ecopark Hưng Yên", "alternateName": ["Ecopark Văn Giang"], "description": "Ecopark Hưng Yên (Văn Giang): sa bàn trên ảnh vệ tinh, mặt bằng phân lô Biệt thự Đảo, Marina, Mimosa, Vườn Tùng, Vườn Mai, nhà phố.", "image": "https://ngohieu.com/du-an/Ecopark-Hung-Yen/anh-ecopark.jpg", "url": "https://ngohieu.com/du-an/Ecopark-Hung-Yen/", "address": {"@type": "PostalAddress", "addressLocality": "Phụng Công – Văn Giang, Hưng Yên", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Ecopark Hưng Yên", "item": "https://ngohieu.com/du-an/Ecopark-Hung-Yen/"}]}</script>
+<!-- /SEO -->
+</head>
+<body class="bc bc-c">
+<header class="top"><h1 class="brand">ECOPARK<br>HƯNG YÊN</h1>
+<nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#phan-khu">Phân khu</a><a href="#mat-bang">Mặt bằng</a><a href="#vi-tri">Vị trí</a></nav>
+<form id="f"><input id="q" placeholder="Tìm khu, ví dụ Marina" aria-label="Tìm khu, tòa, tiện ích" autocomplete="off"><button>Tìm</button></form></header>
+<main>
+<section class="sb" id="sa-ban" aria-label="Sa bàn trên ảnh vệ tinh">
+<div id="khung"><div id="map"></div>
+<div id="ct"><label id="mo">Độ đậm<input type="range" min="20" max="100" value="90" aria-label="Độ đậm của mặt bằng"></label>
+<div class="nh"><button type="button" id="bm" class="on">Phân lô</button><button type="button" id="bv">Vệ tinh</button><button type="button" id="bq">Quy hoạch</button></div>
+<div class="nh"><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button><button type="button" id="br">Toàn cảnh</button></div></div></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div id="panel" class="bc-tt">
+<div id="card" aria-live="polite"></div>
+<div><h3>Chọn khu</h3><div class="chips" id="khu" role="group" aria-label="Phân khu" style="margin:0"></div></div>
+</div></section>
+
+<section class="sec" id="tong-quan"><h2>Thông tin dự án Ecopark Hưng Yên</h2>
+<div class="so"><div><b>499,07 ha</b><span>tổng diện tích</span></div><div><b>109,09 ha</b><span>cây xanh, mặt nước</span></div><div><b>60,4 ha</b><span>khu Biệt thự Đảo</span></div><div><b>2009</b><span>khởi công</span></div></div>
+<table><tbody>
+<tr><th scope="row">Chủ đầu tư</th><td>Công ty Cổ phần Tập đoàn Ecopark (tên trước đây: Công ty CP Đầu tư và Phát triển đô thị Việt Hưng – Vihajico)</td></tr>
+<tr><th scope="row">Tên pháp lý</th><td>Khu đô thị Thương mại và Du lịch Văn Giang</td></tr>
+<tr><th scope="row">Vị trí</th><td>Xã Phụng Công và xã Văn Giang, tỉnh Hưng Yên (trước là các xã Xuân Quan, Cửu Cao, Phụng Công và thị trấn Văn Giang, huyện Văn Giang)</td></tr>
+<tr><th scope="row">Cơ cấu đất</th><td>Đất ở 168,95 ha; thương mại, du lịch, dịch vụ 111,18 ha; cây xanh, mặt nước 109,09 ha; giao thông 85,48 ha; công cộng 24,37 ha</td></tr>
+<tr><th scope="row">Thấp tầng</th><td>Biệt thự Đảo, Làng Hà Lan, Park River, Vườn Tùng, Vườn Mai, Spring Valley, Marina, Mimosa; nhà phố Phố Trúc, Phố Cúc, Thảo Nguyên, Thủy Nguyên, Thủy Trúc</td></tr>
+<tr><th scope="row">Chung cư</th><td>Rừng Cọ, West Bay, Aqua Bay, Sky Oasis, Sol Forest, Haven Park, Swanlake Onsen, The Landmark, Sky Forest</td></tr>
+<tr><th scope="row">Tiện ích</th><td>Trường Greenfield, Edison, Chadwick, Đại học Anh Quốc BUV, Đại học Y khoa Tokyo, Bệnh viện Kusumi, học viện golf EPGA, Hồ Thiên Nga, các công viên Mùa Xuân, Mùa Hạ</td></tr>
+<tr><th scope="row">Quy hoạch mới</th><td>Quyết định 547/QĐ-UBND ngày 12/8/2025 của UBND tỉnh Hưng Yên điều chỉnh cục bộ quy hoạch chi tiết 1/500 khu phía Tây</td></tr>
+<tr><th scope="row">Tình trạng</th><td>Phần lớn đã bán và có cư dân ở, giao dịch chủ yếu là hàng chuyển nhượng</td></tr>
+</tbody></table></section>
+
+<section class="sec x" id="phan-khu"><h2>Các phân khu thấp tầng trên sa bàn</h2><div class="khu4" id="dsKhu"></div></section>
+
+<section class="sec" id="mat-bang"><h2>Mặt bằng phân lô từng khu</h2><p class="mut">Bấm ảnh để phóng to, đọc mã căn, hướng và diện tích.</p><div class="luoi" id="dsMB"></div>
+<p style="margin:14px 0 0"><button type="button" class="nut" data-z="goc/quy-hoach-cdt-2025.jpg" data-t="Bản vẽ quy hoạch kèm Quyết định 547/QĐ-UBND">Xem bản vẽ quy hoạch 2025</button></p></section>
+
+<section class="sec x" id="vi-tri"><h2>Vị trí Ecopark Hưng Yên</h2><p>Ecopark nằm cạnh làng gốm Bát Tràng, phía đông nam Hà Nội. Sông Bắc Hưng Hải chảy qua khu đô thị: Phố Trúc, Rừng Cọ, Vườn Tùng, Vườn Mai, Spring Valley ở bờ bắc; Park River, Biệt thự Đảo, Marina, Mimosa ở bờ nam.</p><a class="nut r" href="https://www.google.com/maps/dir/?api=1&destination=20.9583,105.9275" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a> <a class="nut" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi căn chuyển nhượng qua Zalo</a>
+<p class="mut" style="margin:14px 0 0;max-width:85ch">Mặt bằng phân lô là tài liệu bán hàng của chủ đầu tư theo từng thời điểm, được nắn khớp theo mái nhà trên ảnh vệ tinh nên vị trí có thể lệch vài mét. Một số căn đã gộp, tách hoặc đổi thiết kế. Diện tích chính thức theo sổ của từng căn.</p></section>
+</main>
+<div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ"><div><b></b><button type="button" data-k="0.8" aria-label="Thu nhỏ">−</button><button type="button" data-k="1.25" aria-label="Phóng to">+</button><button type="button" data-d>Đóng</button></div><div class="cu"><img alt=""></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script type="module" src="sa-ban.js?v=1"></script>
+<script src="/assets/net-anh.js?v=1" defer></script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script src="/assets/nut-tien-ich.js?v=12" defer></script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=6"></script>
+</body>
+</html>
