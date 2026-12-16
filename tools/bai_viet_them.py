@@ -947,6 +947,52 @@ dict(
       ('The Senique Hanoi còn căn từ chủ đầu tư không?','Không. Chủ đầu tư đã bán hết, các căn đang giao dịch là hàng chuyển nhượng.'),
       ('Chủ đầu tư The Senique Hanoi là ai?','Công ty CP Đầu tư Phát triển Kinh doanh Bình Minh thuộc Tập đoàn CapitaLand, có Mitsubishi Estate và Nomura Real Estate Development góp vốn.')]),
 dict(
+ dir='The-Cosmopolitan', name='The Cosmopolitan', short='The Cosmopolitan Cổ Loa',
+ title='The Cosmopolitan Cổ Loa: vị trí, mặt bằng, diện tích, tiến độ',
+ desc='Tổng quan The Cosmopolitan của MIK Group tại Vinhomes Global Gate Cổ Loa: 3 tòa 45 tầng, diện tích căn hộ, tiện ích, tiến độ, mua căn chuyển nhượng.',
+ img='/du-an/The-Cosmopolitan/anh-the-cosmopolitan.jpg', area='Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội',
+ kv=[('Tên thương mại','The Cosmopolitan, thuộc Imperia Signature Cổ Loa'),('Đơn vị phát triển','MIK Group'),('Vị trí','Ô HH3, phân khu Cát Tường, Vinhomes Global Gate, mặt đường Trường Sa, Đông Anh, Hà Nội'),('Quy mô','3 tòa 45 tầng, 3 tầng hầm thông nhau, 2.184 căn hộ theo tài liệu giới thiệu'),('Khối đế','4 tầng thương mại, shophouse, văn phòng'),('Ba tòa','Mayfair (M1), Monaco (M2), Madison (M3)'),
+     ('Loại căn','Studio, 1PN, 1PN+1, 2PN, 3PN'),('Thang máy','8 đến 9 thang mỗi tòa'),('Tiến độ','Cuối tháng 9/2026 thi công kết cấu đến tầng 22'),('Bàn giao dự kiến','Quý 1/2028'),('Sở hữu','Lâu dài, theo tài liệu chủ đầu tư'),('Tình trạng','Giao dịch là hàng chuyển nhượng')],
+ body='''
+<h2>The Cosmopolitan ở đâu?</h2>
+<p>Dự án nằm ở ô HH3, đầu phân khu Cát Tường của khu đô thị <a href="/du-an/Vinhomes-Global-Gate-Co-Loa/">Vinhomes Global Gate Cổ Loa</a>, Đông Anh, Hà Nội. Một mặt giáp đường Trường Sa (quốc lộ 5 kéo dài) rộng 72,5 m, một mặt nhìn công viên 1,5 ha và hồ trung tâm 32 ha. Bên kia đường Trường Sa là tổ hợp khách sạn, văn phòng và Trung tâm triển lãm quốc gia.</p>
+<p>Theo bản đồ của chủ đầu tư, từ dự án ra sân bay Nội Bài khoảng 15 phút, sang Hồ Tây khoảng 5 phút khi có cầu Tứ Liên, vào Hồ Gươm khoảng 15 phút, sang Vinhomes Riverside khoảng 10 phút.</p>
+<h2>Ba tòa căn hộ</h2>
+<ul>
+<li><b>Mayfair (M1)</b>: sát đường Trường Sa, 18 căn mỗi tầng điển hình.</li>
+<li><b>Monaco (M2)</b>: tòa giữa, 20 căn mỗi tầng điển hình.</li>
+<li><b>Madison (M3)</b>: phía Đông Bắc, 18 căn mỗi tầng điển hình, bố cục đối xứng với Mayfair.</li>
+</ul>
+<p>Căn hộ bắt đầu từ tầng 5. Tầng 9 và tầng 28 có khu tiện ích cư dân, tầng 10 và 29 không có căn hộ. Tầng 13 ghi mã 12A, tầng 14 ghi mã 15A. Đếm theo bản vẽ mặt bằng, Mayfair và Madison mỗi tòa 693 căn, Monaco 769 căn, tổng 2.155 căn. Tài liệu giới thiệu dự án ghi 2.184 căn.</p>
+<p>Xem vị trí, hướng và view từng căn trên <a href="/du-an/The-Cosmopolitan/">sa bàn 3D The Cosmopolitan</a>.</p>
+<h2>Diện tích căn hộ The Cosmopolitan</h2>
+<p>Diện tích thông thủy theo bản vẽ của chủ đầu tư:</p>
+<ul>
+<li><b>Studio</b>: 31 – 33,7 m², 233 căn theo bản vẽ.</li>
+<li><b>1PN</b>: 42,4 – 42,5 m², 78 căn theo bản vẽ.</li>
+<li><b>1PN+1</b>: 45,6 – 51,3 m², 696 căn theo bản vẽ.</li>
+<li><b>2PN</b>: 60,5 – 76,1 m², 875 căn theo bản vẽ.</li>
+<li><b>3PN</b>: 90,1 – 94,5 m², 273 căn theo bản vẽ.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Ngoài trời</b>: tổ hợp bể bơi, đồi cỏ đa năng, sân chơi trẻ em, đường chạy bộ, đường dạo nội khu, chòi nghỉ.</li>
+<li><b>Công viên 1,5 ha trước dự án</b>: sân tennis, sân bóng chuyền, sân bóng rổ nửa sân, sân tập gym ngoài trời, sân chơi trẻ em, khu BBQ.</li>
+<li><b>Trong tòa nhà</b>: sảnh đón, Sky Lounge, co-working và Business Lounge, Cigar Lounge và hầm rượu.</li>
+<li><b>Khối đế</b>: 4 tầng thương mại, shophouse, văn phòng. Xe xuống 3 tầng hầm thông nhau.</li>
+</ul>
+<h2>Tiến độ xây dựng</h2>
+<p>Cuối tháng 9/2026, kết cấu The Cosmopolitan lên đến tầng 22. Giai đoạn 1 cùng tổ hợp là The Continental đã cất nóc ngày 20/11/2026. Chủ đầu tư dự kiến bàn giao The Cosmopolitan trong quý 1/2028.</p>
+<h2>Mua căn The Cosmopolitan chuyển nhượng</h2>
+<p>Các căn đang giao dịch là hàng chuyển nhượng. Giá tùy tầng, hướng, view và số tiền chủ căn đã đóng, nên cần hỏi theo căn cụ thể. Anh chị là chủ căn muốn bán thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>
+<p>Theo lịch thanh toán chuẩn trong chính sách tháng 3/2025, chủ căn đóng 20% khi ký hợp đồng mua bán, rồi mỗi quý 5% từ tháng 1/2026. Đến hết năm 2026 là 40% giá trị căn. Căn mua theo phương án thanh toán sớm đã đóng 95%, căn vay hỗ trợ lãi suất đang thế chấp tại ngân hàng.</p>
+<p>Dự án chưa bàn giao, nên trước khi đặt cọc anh chị cần xem hợp đồng mua bán, phiếu thu từng đợt, các đợt còn lại và tình trạng vay ngân hàng của căn.</p>''',
+ faq=[('The Cosmopolitan Cổ Loa ở đâu?','Ở ô HH3, phân khu Cát Tường, khu đô thị Vinhomes Global Gate, mặt đường Trường Sa, Đông Anh, Hà Nội.'),
+      ('The Cosmopolitan có mấy tòa?','Ba tòa cao 45 tầng: Mayfair (M1), Monaco (M2) và Madison (M3), thông nhau bằng 3 tầng hầm.'),
+      ('Khi nào The Cosmopolitan bàn giao?','Chủ đầu tư dự kiến bàn giao quý 1/2028. Cuối tháng 9/2026, kết cấu lên đến tầng 22.'),
+      ('The Cosmopolitan có những loại căn nào?','Studio, 1PN, 1PN+1, 2PN và 3PN, diện tích thông thủy từ 31 đến 94,5 m².'),
+      ('Căn The Cosmopolitan chuyển nhượng đã đóng bao nhiêu tiền?','Theo lịch thanh toán chuẩn, đến hết năm 2026 chủ căn đã đóng 40%. Căn thanh toán sớm đã đóng 95%. Số đúng ghi trong hợp đồng và phiếu thu của từng căn.')]),
+dict(
  dir='The-Magnolia', name='The Magnolia', short='The Magnolia',
  title='The Magnolia Long Biên: vị trí, mặt bằng, giá, pháp lý',
  desc='Tổng quan The Magnolia tại lô HH1 Khai Sơn City, phường Bồ Đề, Long Biên của MIK Group: 2 tòa 33 tầng, 645 căn, diện tích, tiện ích, pháp lý.',

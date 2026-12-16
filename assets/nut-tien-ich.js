@@ -16,12 +16,13 @@
     'vinhomes-dragon-bay': 'vinhomes-dragon-bay',
     'vinhomes-thang-long': 'vinhomes-thang-long',
     'the-senique': 'vinhomes-ocean-park-1', // nằm trong khu đô thị Ocean Park 1
+    'the-cosmopolitan': 'vinhomes-co-loa', // đầu phân khu Cát Tường, Vinhomes Global Gate
     'masteri-grand-coast': 'vinhomes-ocean-park-2', // nằm trong khu đô thị Ocean Park 2
     'vinhomes-green-villas': 'vinhomes-smart-city' // sát Smart City, trong khu chỉ có biệt thự
   };
   var duAn = (location.pathname.split('/')[2] || '').toLowerCase(), khu = KHU[duAn];
   if (!khu) return;
-  var o = duAn === 'vinhomes-green-villas' || duAn === 'vinhomes-thang-long' || duAn === 'the-senique' || duAn === 'masteri-grand-coast' ? 'cạnh dự án' : 'tại dự án';
+  var o = duAn === 'vinhomes-green-villas' || duAn === 'vinhomes-thang-long' || duAn === 'the-senique' || duAn === 'masteri-grand-coast' || duAn === 'the-cosmopolitan' ? 'cạnh dự án' : 'tại dự án';
   function them() {
     var hd = document.querySelector('header.top, header#top');
     if (!hd || document.getElementById('nutKhu')) return;
