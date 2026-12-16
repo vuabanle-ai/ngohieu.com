@@ -1,4 +1,4 @@
-// Sa bàn Masteri Grand Coast: tổng mặt bằng + bản vẽ tầng của chủ đầu tư đặt đúng lên mái 7 tòa L1, Z1, L2, Z2, L3, Z3, L4.
+// Sa bàn Masteri Grand Coast: 3D (sa-ban-3d.js) và 2D. Bản 2D: tổng mặt bằng + bản vẽ tầng của chủ đầu tư đặt đúng lên mái 7 tòa L1, Z1, L2, Z2, L3, Z3, L4.
 // mat-bang.json (hình + thông số căn, dựng bằng tools/build_grand_coast.py), mb/<tòa>-<a|b|c>.webp (bản vẽ), quy-hang.json (quỹ căn).
 const $ = id => document.getElementById(id), D = document;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -13,6 +13,7 @@ const LOAI = Object.keys(MAU), THU = '01 02 03 05A 05 06 08A 08 09 10 11 12 12A 
 const TI = [['Hồ Wonder Wave Park', 1900, 800, 2], ['Bãi cát ven hồ', 1300, 672, 2], ['Bể bơi Olympic 50 m', 1115, 493], ['Bể bơi trẻ em', 1043, 420], ['Bể bơi vô cực', 1790, 480], ['Công viên nước', 1606, 425], ['Pickleball', 838, 248], ['Bóng rổ', 2066, 235], ['Futsal mini', 2114, 235], ['Thảm cỏ trung tâm', 610, 395], ['Quảng trường', 1310, 372], ['Vườn thú cưng', 1322, 222], ['Suối cảnh quan', 1510, 245], ['Hồ cảnh quan', 2290, 455], ['Sân chơi nước', 470, 482], ['Bãi cỏ đón khách', 2240, 385]];
 const TT = { con: 'Còn hàng', check: 'Check admin', ban: 'Đã bán' };
 let MB, Q = { available: {}, check: {}, sold: {} }, toa = 'L1', tang = '12', chon = null, loc = 'all', nhin = 'all', qT = 'all', qL = 'all', qS = 'all', het = false;
+let G = null, b3 = false, cat = false; // lớp 3D; đang xem 3D; đang cắt tầng (3D)
 
 const nhomT = (k, t) => MB[k].nhom.find(n => n.t.includes(t)), dsT = k => MB[k].nhom.flatMap(n => n.t).sort(), maCan = (k, t, c) => `${k}-${t}-${c}`;
 const tinh = ma => Q.available[ma] ? 'con' : Q.check[ma] ? 'check' : ma in Q.sold ? 'ban' : '';
@@ -33,6 +34,7 @@ function veCan(k, t) {
 }
 const coToa = () => !!DAT[nhin];
 function veSan() {
+  if (b3) { G.capNhat(); datNhan(); veTang(); return }
   let h = '';
   for (const k in DAT) { const [a, x, y] = DAT[k]; h += `<g transform="matrix(${a} 0 0 ${a} ${x} ${y})">${nhin === k ? veCan(k, tang) : `<polygon class="vung" data-vao="${k}" points="${vien(k)}"><title>Xem từng căn ${MB[k].ten}</title></polygon>`}</g>` }
   $('ve').innerHTML = h + '<g id="nhan"></g>'; veNhan(); datNhan();
@@ -60,10 +62,10 @@ let N = null; const chieu = p => [p[0] * V.k + V.x, p[1] * V.k + V.y];
 const dsNhan = (k, t) => { const [a, x, y] = DAT[k]; return nhomT(k, t).o.filter(u => u.c).map(u => { const ma = maCan(k, t, u.c), s = tinh(ma); return { ma, ten: u.c, phu: gt(ma) || (s === 'ban' ? 'Đã bán' : phu(u)), tt: s, uu: ma === chon ? 9 : s === 'con' ? 4 : s === 'check' ? 3 : 1, on: ma === chon, mo: loc !== 'all' && u.l !== loc, p: u.s.map(([p, q]) => [p * a + x, q * a + y]) } }) };
 function datNhan() {
   if (!window.NhanNgoai) return; N ||= NhanNgoai.tao(box, { chon: ma => moCan(ma), boQua: '#lop' });
-  if (!coToa()) return N.dat('khong', []);
-  const [a, x, y] = DAT[nhin], T = MB[nhin]; N.dat([nhin, tang, loc, chon, Q.updated].join(), dsNhan(nhin, tang), [T.nen, ...T.loi, vien(nhin).split(' ').map(p => p.split(',').map(Number))].map(s => s.map(([p, q]) => [p * a + x, q * a + y]))); henXep();
+  if (!coToa() || (b3 && !cat)) { N.dat('khong', []); return b3 && G.ve() }
+  const [a, x, y] = DAT[nhin], T = MB[nhin]; N.dat([nhin, tang, loc, chon, Q.updated].join(), dsNhan(nhin, tang), [T.nen, ...T.loi, vien(nhin).split(' ').map(p => p.split(',').map(Number))].map(s => s.map(([p, q]) => [p * a + x, q * a + y]))); b3 ? G.ve() : henXep();
 }
-let hx = 0; const henXep = () => { if (!hx) hx = requestAnimationFrame(() => { hx = 0; if (N && coToa()) N.xep(chieu) }) };
+let hx = 0; const henXep = () => { if (!hx) hx = requestAnimationFrame(() => { hx = 0; if (N && !b3 && coToa()) N.xep(chieu) }) };
 
 /* ---------- khung nhìn ---------- */
 const box = $('khung'), V = { k: .3, x: 0, y: 0 }, kMax = 9, kMin = () => Math.min(box.clientWidth / W, box.clientHeight / H);
@@ -73,20 +75,37 @@ function ap() {
   const l = $('lop'); l.style.width = iw + 'px'; l.style.height = ih + 'px'; l.style.transform = `translate(${V.x}px,${V.y}px)`;
   if (Math.abs(V.k / nhanCu - 1) > .04) veNhan(); henXep();
 }
-function phong(f, cx = box.clientWidth / 2, cy = box.clientHeight / 2) { const k = Math.max(kMin(), Math.min(kMax, V.k * f)), r = k / V.k; V.x = cx - (cx - V.x) * r; V.y = cy - (cy - V.y) * r; V.k = k; ap() }
+function phong(f, cx = box.clientWidth / 2, cy = box.clientHeight / 2) { if (b3) return G.phong(f); const k = Math.max(kMin(), Math.min(kMax, V.k * f)), r = k / V.k; V.x = cx - (cx - V.x) * r; V.y = cy - (cy - V.y) * r; V.k = k; ap() }
 function khung(x0, y0, x1, y1, [tr, ph, du, tg]) { const w = box.clientWidth, h = box.clientHeight; V.k = Math.min((w - tg - ph) / (x1 - x0), (h - tr - du) / (y1 - y0)); V.x = tg + (w - tg - ph) / 2 - (x0 + x1) / 2 * V.k; V.y = tr + (h - tr - du) / 2 - (y0 + y1) / 2 * V.k; ap() }
 function toiKhung() {
+  if (b3) return G.nhin();
   const w = box.clientWidth, hep = w < 700;
   if (!coToa()) { const [x0, y0, x1, y1] = nhin === 'all' ? [600, 250, 4170, 1300] : PK[nhin][2]; return khung(x0, y0, x1, y1, [0, 0, 0, 0]) }
   const [a, tx, t0] = DAT[nhin], [x, y, kw, kh] = MB[nhin].khung, z = nhin[0] === 'Z'; // chừa lề cho mã căn bên ngoài
   khung(a * x + tx, a * y + t0, a * (x + kw) + tx, a * (y + kh) + t0, hep ? [190, z ? 74 : 40, z ? 26 : 90, z ? 74 : 30] : [z ? 70 : 130, 110, z ? 30 : 90, 110]);
 }
-function chuyen(n) {
+function chuyen(n, c) {
+  cat = !!DAT[n] && (c ?? (cat && coToa()));
   nhin = n; D.querySelectorAll('[data-nhin]').forEach(b => { const o = b.dataset.nhin === n || !!(PK[b.dataset.nhin] && PK[b.dataset.nhin][1].includes(n)); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o) });
-  if (coToa() && n !== toa) doiToa(n); $('tangdk').hidden = $('cg').hidden = !coToa(); veSan(); toiKhung();
+  if (coToa() && n !== toa) doiToa(n); veSan(); nutTang(); toiKhung();
+}
+// nút chọn tầng: cột tầng trên màn hình rộng, thanh cộng trừ trên điện thoại
+function nutTang() { $('tangdk').hidden = !coToa(); $('cg').hidden = !coToa() || (b3 && !cat); $('cg3').hidden = !b3 || cat; $('tg').hidden = !b3 || !coToa(); $('caToa').hidden = !b3; $('tangdk').classList.toggle('ca', b3 && !cat); box.classList.toggle('b3', b3); veTang() }
+function veTang() {
+  if (!b3 || !coToa()) return; const dem = {}; for (const [o, l] of [[Q.available, 0], [Q.check, 1]]) for (const m in o) { const [k, t] = m.split('-'); if (k === toa && (loc === 'all' || o[m].loai === loc)) (dem[t] ||= [0, 0])[l]++ }
+  $('tg').innerHTML = `<button type="button" data-cat="" class="ca${cat ? '' : ' on'}" aria-pressed="${!cat}">Cả tòa</button>` + dsT(toa).slice().reverse().map(t => { const [a, b] = dem[t] || [0, 0], on = cat && t === tang; return `<button type="button" data-cat="${t}" class="${on ? 'on' : ''}" aria-pressed="${on}" aria-label="Tầng ${+t}${a ? `, ${a} căn còn hàng` : ''}${b ? `, ${b} căn check admin` : ''}">${+t}${a + b ? `<i${a ? '' : ' class="c"'}>${a + b}</i>` : ''}</button>` }).join('');
+}
+function xemCat(t) { if (t) doiTang(t); else { cat = false; if (chon) dong(); else veSan(); nutTang(); toiKhung() } }
+// nhãn tòa, tiện ích trên sa bàn 3D
+const NH = []; function taoNhan3() { for (const k in DAT) NH.push({ k, t: MB[k].ten }); for (const [t, x, y, m] of TI) if (m === 2) NH.push({ t, x: x * 1.665, y: y * 1.665 }); for (const n of NH) { const e = D.createElement(n.k ? 'button' : 'span'); e.className = 'lb3' + (n.k ? ' t' : ''); e.textContent = n.t; if (n.k) { e.type = 'button'; e.dataset.vao3 = n.k } else e.setAttribute('aria-hidden', 'true'); $('lop3').append(e); n.e = e } }
+function sauVe() { if (N && cat) N.xep(G.chieu); const w = box.clientWidth, h = box.clientHeight; for (const n of NH) { const q = n.k ? G.dinhToa(n.k) : G.diemDat(n.x, n.y, 2), an = !q || q[0] < 30 || q[1] < 14 || q[0] > w - 30 || q[1] > h - 14 || (cat && (!n.k || n.k === nhin)); n.e.style.display = an ? 'none' : ''; if (!an) n.e.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)` } $('laB').setAttribute('transform', `rotate(${-64 + G.gocBac()})`); $('laC').setAttribute('transform', `rotate(${G.gocBac()})`) }
+function kieu(b) { b3 = b && !!G; $('lop').hidden = b3; $('lop3').hidden = !b3; G.canvas.style.display = b3 ? '' : 'none'; $('k2').textContent = b3 ? '2D' : '3D'; $('k2').setAttribute('aria-label', b3 ? 'Chuyển sang 2D' : 'Chuyển sang 3D'); D.querySelectorAll('[data-r]').forEach(x => { x.hidden = !b3 }); if (N) N.dat('khong', []); if (b3) G.co(); else { $('laB').setAttribute('transform', 'rotate(-64)'); $('laC').removeAttribute('transform') } veSan(); nutTang(); toiKhung() }
+async function mo3D() {
+  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=1'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe }); taoNhan3(); $('k2').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;
-box.addEventListener('pointerdown', e => { if (e.target.closest('.dk,.ph,.bc-tom,#tmh')) return; tro.set(e.pointerId, [e.clientX, e.clientY]); if (tro.size === 1) { di = 0; dau = e.target } else di = 99; kc = 0; box.classList.add('keo') });
+box.addEventListener('pointerdown', e => { if (b3 || e.target.closest('.dk,.ph,.bc-tom,#tmh')) return; tro.set(e.pointerId, [e.clientX, e.clientY]); if (tro.size === 1) { di = 0; dau = e.target } else di = 99; kc = 0; box.classList.add('keo') });
 addEventListener('pointermove', e => {
   const p = tro.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
   if (tro.size === 1) { di += Math.hypot(dx, dy); if (di > 6) { V.x += dx; V.y += dy; ap() } }
@@ -95,12 +114,12 @@ addEventListener('pointermove', e => {
 });
 const tha = e => { if (!tro.delete(e.pointerId)) return; kc = 0; if (!tro.size) box.classList.remove('keo'); if (e.type === 'pointerup' && !tro.size && di <= 6 && dau) bam(dau); if (!tro.size) dau = null };
 addEventListener('pointerup', tha); addEventListener('pointercancel', tha);
-box.addEventListener('wheel', e => { if (e.target.closest('.bc-tom')) return; e.preventDefault(); const r = box.getBoundingClientRect(); phong(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - r.left, e.clientY - r.top) }, { passive: false });
+box.addEventListener('wheel', e => { if (b3 || e.target.closest('.bc-tom')) return; e.preventDefault(); const r = box.getBoundingClientRect(); phong(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - r.left, e.clientY - r.top) }, { passive: false });
 function bam(el) { const v = el.closest && el.closest('[data-vao]'); if (v) return chuyen(v.dataset.vao); const c = el.closest && el.closest('[data-ma]'); if (c) moCan(c.dataset.ma) }
 
 /* ---------- phần dưới ---------- */
 function doiToa(k) { toa = k; if (!nhomT(k, tang)) tang = '04'; if (chon && chon.split('-')[0] !== k) dong(); veDuoi() }
-function doiTang(t) { tang = t; if (chon && chon.split('-')[1] !== t) dong(); veSan(); veMB(); $('tSel').value = t }
+function doiTang(t) { tang = t; cat = b3 && coToa(); if (chon && chon.split('-')[1] !== t) dong(); else veSan(); veMB(); $('tSel').value = t; if (b3) { nutTang(); if (cat) toiKhung() } }
 function veMB() {
   const n = nhomT(toa, tang), [x, y, w, h] = MB[toa].khung; $('mbT').textContent = `Mặt bằng tầng ${tang} ${MB[toa].ten.toLowerCase().replace(/ (\w\d)$/, (_, m) => ' ' + m.toUpperCase())}`;
   $('plan').className = toa[0] === 'Z' ? 'dung' : '';
@@ -130,7 +149,7 @@ function veDuoi() {
 }
 function moCan(ma) {
   const [k, t, c] = ma.split('-'), n = MB[k] && nhomT(k, t), u = n && n.o.find(x => x.c === c); if (!u) return false;
-  const doi = nhin !== k; chon = ma; toa = k; tang = t; if (doi) chuyen(k); else veSan(); veDuoi();
+  const doi = nhin !== k; chon = ma; toa = k; tang = t; if (doi) chuyen(k, b3); else { cat = b3; veSan(); if (b3) { nutTang(); toiKhung() } } veDuoi();
   const g = gi(ma), s = tinh(ma), tg = $('cTag'), tien = v => ty(v) + ' tỷ'; tg.textContent = TT[s] || 'Không có trên bảng hàng'; tg.className = 'tag ' + s;
   $('cTen').textContent = ma; $('cGia').textContent = gt(ma);
   const R = [['Loại căn', u.l], ['Thông thủy', so(u.tt) + ' m²' + (u.tt2 ? ' + ' + so(u.tt2) + ' m²' : '')], ['Tim tường', so(u.tim) + ' m²' + (u.tim2 ? ' + ' + so(u.tim2) + ' m²' : '')], ['Tầng', t + (u.tt2 ? ' và ' + (+t + 1) : '')], ['Tòa', k], ['Phân khu', MB[k].pk]];
@@ -141,7 +160,7 @@ function moCan(ma) {
 }
 // thẻ tóm tắt nổi che mất căn vừa chọn thì kéo sa bàn cho căn hiện ra
 function loRa(u, k) {
-  const t = D.querySelector('.bc-tom'); if (!t || t.hidden || !chon || nhin !== k) return; const [a, x, y] = DAT[k], P = u.s.map(([p, q]) => chieu([p * a + x, q * a + y])), r = t.getBoundingClientRect(), o = box.getBoundingClientRect(), x0 = r.left - o.left, y0 = r.top - o.top, mx = Math.max(...P.map(p => p[0])), my = Math.max(...P.map(p => p[1]));
+  if (b3) return; const t = D.querySelector('.bc-tom'); if (!t || t.hidden || !chon || nhin !== k) return; const [a, x, y] = DAT[k], P = u.s.map(([p, q]) => chieu([p * a + x, q * a + y])), r = t.getBoundingClientRect(), o = box.getBoundingClientRect(), x0 = r.left - o.left, y0 = r.top - o.top, mx = Math.max(...P.map(p => p[0])), my = Math.max(...P.map(p => p[1]));
   if (mx < x0 - 4 || my < y0 - 40) return; if (x0 < 60) V.y -= my - y0 + 56; else V.x -= mx - x0 + 90; ap();
 }
 /* ---------- bảng hàng ---------- */
@@ -159,6 +178,7 @@ function dong() { if (!chon) return; chon = null; $('card').hidden = true; veSan
 /* ---------- sự kiện ---------- */
 D.addEventListener('click', e => {
   const b = e.target.closest('button,[data-to],#plan [data-ma]'); if (!b) return; const d = b.dataset;
+  if (b.id === 'k2') return kieu(!b3); if ('cat' in d) return xemCat(d.cat); if (b.id === 'caToa') return xemCat(''); if (d.vao3) return chuyen(d.vao3); if (d.r) return G.xoay(+d.r);
   if (d.nhin) { if (chon && chon.split('-')[0] !== d.nhin) dong(); chuyen(d.nhin) } else if (d.z) phong(+d.z);
   else if (d.t) { const T = dsT(toa), i = T.indexOf(tang) + +d.t; if (T[i]) doiTang(T[i]) }
   else if (d.toa) { if (coToa()) { if (chon && chon.split('-')[0] !== d.toa) dong(); chuyen(d.toa) } else doiToa(d.toa) } else if (d.l) { loc = d.l; veDuoi(); veSan() }
@@ -171,7 +191,7 @@ $('srch').onsubmit = e => {
   e.preventDefault(); const m = $('q').value.toUpperCase().replace(/CH|TÒA|TOA|^\s*C5/g, '').trim().replace(/[\s._]+/g, '-').match(/^-?([LZ]\d)-?(\d{1,2})-?(\d{2}A?)$/), ma = m && `${m[1]}-${m[2].padStart(2, '0')}-${m[3]}`;
   if (ma && moCan(ma)) $('qm').textContent = ''; else $('qm').textContent = 'Không thấy mã căn này. Gõ theo dạng L1-12-05A: tòa, tầng, số căn.';
 };
-let rong = 0; new ResizeObserver(() => { if (!MB) return; const f = D.documentElement.classList.contains('tmh-bat'); if (Math.abs(box.clientWidth - rong) > 40 || f !== !!box.dataset.full) { rong = box.clientWidth; box.dataset.full = f ? '1' : ''; toiKhung() } else ap() }).observe(box);
+let rong = 0; new ResizeObserver(() => { if (!MB) return; const f = D.documentElement.classList.contains('tmh-bat'); if (Math.abs(box.clientWidth - rong) > 40 || f !== !!box.dataset.full) { rong = box.clientWidth; box.dataset.full = f ? '1' : ''; if (G) G.co(); toiKhung() } else { if (G) G.co(); ap() } }).observe(box);
 
 /* ---------- dữ liệu ---------- */
 const lay = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() });
@@ -180,6 +200,6 @@ const docQuy = () => lay('quy-hang.json?t=' + Math.floor(Date.now() / 60000)).th
 Promise.all([lay('mat-bang.json?v=1'), docQuy().catch(() => { $('upd').textContent = '' })]).then(([m]) => {
   MB = m; $('cg').innerHTML = LOAI.map(l => `<span><i style="background:var(${MAU[l]})"></i>${l}</span>`).join('');
   const p = new URLSearchParams(location.search), ma = (p.get('can') || '').toUpperCase(); rong = box.clientWidth;
-  veQuy(); veDuoi(); chuyen(MB[p.get('toa')] ? p.get('toa') : 'all'); if (ma) moCan(ma);
+  veQuy(); veDuoi(); chuyen(MB[p.get('toa')] ? p.get('toa') : 'all'); if (ma) moCan(ma); mo3D();
   setInterval(() => { if (!D.hidden) docQuy().then(() => { veSan(); veDuoi(); veQuy() }).catch(() => { }) }, 5 * 60 * 1000);
 }).catch(e => { console.error(e); $('gw').innerHTML = '<p>Chưa tải được dữ liệu sa bàn. Anh chị tải lại trang giúp em.</p>' });

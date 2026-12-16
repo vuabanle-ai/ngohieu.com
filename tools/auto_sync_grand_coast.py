@@ -88,16 +88,26 @@ def mau(o):
     return 'do' if r > 200 and g < 70 and b < 70 else 'vang' if r > 235 and g > 235 and b < 90 else ''
 
 
-def doc_tab(ws, kieu, can, nay):
+def dong_xlsx(ws):
+    for row in ws.iter_rows(): yield [o.value for o in row], bool(ws.row_dimensions[row[0].row].hidden), (lambda i, row=row: mau(row[i]))
+
+
+def dong_html(t):
+    """Trang xem công khai (chủ sheet tắt tải xuống): không có dòng ẩn."""
+    from auto_sync_parkland import bang
+    MAU = {'#ff0000': 'do', '#ffff00': 'vang'}
+    for row in bang(t): yield [o[0] or None for o in row], False, (lambda i, row=row: MAU.get(row[i][1], ''))
+
+
+def doc_tab(ten, cac_dong, kieu, can, nay):
     c, het, ra = None, False, []
-    for row in ws.iter_rows():
-        v = [o.value for o in row]
+    for v, an, mau_o in cac_dong:
         if (m := cot(v)): c = m; continue
         chu = ' | '.join(N(x) for x in v if isinstance(x, str)).lower()
         if re.search(r'tài khoản nhận|nhận đặt cọc|nhận cọc|tên tài khoản|chủ tk|\bstk\b', chu): het = True
         if not c or c['ma'] >= len(v) or not (ma := ma_can(v[c['ma']])): continue
-        if ma not in can: print('   mã lạ', ws.title, v[c['ma']], file=sys.stderr); continue
-        an, m = bool(ws.row_dimensions[row[0].row].hidden), mau(row[c['ma']])
+        if ma not in can: print('   mã lạ', ten, v[c['ma']], file=sys.stderr); continue
+        m = mau_o(c['ma'])
         tt = 'ban' if m == 'do' or 'đã bán' in chu else 'check' if m == 'vang' or kieu == 'check' or re.search(r'check ad|\block|tạm khóa|tạm khoá', chu) else 'con'
         if tt != 'ban' and (an or het or 'giá cũ' in chu): continue
         o, d = {'ma': ma, 'tt': tt}, can[ma]['tong']
@@ -106,7 +116,7 @@ def doc_tab(ws, kieu, can, nay):
         if g := next((g for i in c['vay'] if (g := tien(v[i], d))), None): o['vay'] = g
         if c['cs'] is not None and (s := chinh_sach(v[c['cs']], nay)): o['cs'] = s
         ra.append(o)
-    if c is None: raise RuntimeError(f'tab {ws.title}: không thấy cột mã căn')
+    if c is None: raise RuntimeError(f'tab {ten}: không thấy cột mã căn')
     return ra
 
 
@@ -139,8 +149,21 @@ def tai(n, local):
     raise RuntimeError(f'không tải được ({loi})')
 
 
+def doc_xem(n, can, nay):
+    lay = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90).read().decode('utf-8', 'ignore')
+    goc = f'https://docs.google.com/spreadsheets/d/{n["id"]}/htmlview'; t, ra, thay = lay(goc), [], 0
+    for ten, gid in re.findall(r'items\.push\(\{name: "((?:[^"\\]|\\.)*)".*?gid: "(\d+)"', t):
+        k = n['tabs'].get(N(json.loads('"' + re.sub(r'\\x([0-9a-fA-F]{2})', r'\\u00\1', ten).replace("\\'", "'").replace('\\/', '/') + '"')))
+        if k: thay += 1; ra += doc_tab(ten, dong_html(lay(f'{goc}/sheet?headers=false&gid={gid}')), k, can, nay)
+    if not thay: raise RuntimeError('trang xem không có tab: ' + ', '.join(n['tabs']))
+    return ra
+
+
 def doc(n, local, can, nay):
-    d = tai(n, local)
+    try: d = tai(n, local)
+    except RuntimeError:
+        if local or 'url' in n: raise
+        return doc_xem(n, can, nay)
     if 'url' in n: return doc_web(d.decode('utf-8', 'ignore'), can)
     import openpyxl
     wb, ra, thay = openpyxl.load_workbook(io.BytesIO(d), data_only=True), [], 0
@@ -148,7 +171,7 @@ def doc(n, local, can, nay):
         k = n['tabs'].get(N(ws.title))
         if not k: continue
         thay += 1
-        if ws.sheet_state == 'visible': ra += doc_tab(ws, k, can, nay)
+        if ws.sheet_state == 'visible': ra += doc_tab(N(ws.title), dong_xlsx(ws), k, can, nay)
     if not thay: raise RuntimeError('không thấy tab: ' + ', '.join(n['tabs']))
     return ra
 

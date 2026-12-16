@@ -81,7 +81,7 @@ DU_AN = {
 '/du-an/Lumiere-Ocean-Crest/': ('Lumière Ocean Crest Ocean Park 2: bảng giá, mặt bằng, quỹ căn', 'Lumière Ocean Crest', 'Lumiere Ocean Crest',
   'Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 973 căn The Rise 1, The Rise 2, bảng giá dự kiến, mặt bằng từng tầng.'),
 '/du-an/Masteri-Grand-Coast/': ('Masteri Grand Coast Ocean Park 2: chuyển nhượng, mặt bằng', 'Masteri Grand Coast', 'Masteri Ocean Park 2',
-  'Căn hộ Masteri Grand Coast chuyển nhượng, Ocean Park 2: bảng hàng, giá từng căn, sa bàn 7 tòa The Wave, The Sand, mặt bằng từng tầng.'),
+  'Căn hộ Masteri Grand Coast chuyển nhượng, Ocean Park 2: bảng hàng, giá từng căn, sa bàn 3D 7 tòa The Wave, The Sand, mặt bằng từng tầng.'),
 '/du-an/Le-Phenix-Sapa/': ('Le Phénix Sapa Ô Quý Hồ: sa bàn villa, TownVilla La Porte', 'Le Phénix Sapa', 'Le Phenix Sapa',
   'Le Phénix Sapa (Đồi chè Ô Quý Hồ, Lào Cai) của Eco Holdings: sa bàn 91 căn villa, TownVilla phân khu La Porte, sở hữu lâu dài.'),
 '/du-an/Gamuda-Central-Park/': ('Gamuda Central Park tháp Brighton: bảng giá, mặt bằng, quỹ căn', 'Gamuda Central Park', 'Gamuda City Yên Sở',
