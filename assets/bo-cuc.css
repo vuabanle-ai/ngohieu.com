@@ -15,9 +15,11 @@ html.bc-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bc-top) + var(
 .bc-thanh{position:sticky;top:var(--bc-top);z-index:11;height:var(--bc-bar);display:flex;align-items:center;gap:10px;padding:0 max(12px,calc((100vw - 1240px)/2));background:#fff;color:#1d2023;border-bottom:1px solid #d9dbdd;font:15px/1.3 "Be Vietnam Pro",system-ui,sans-serif;touch-action:pan-y}
 .bc-thanh #bcNut{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:10px;background:#e31b23;color:#fff;font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
 .bc-thanh #bcNut svg{width:18px;height:18px;transition:transform .2s}.bc-thanh.duoi #bcNut svg{transform:rotate(180deg)}
-.bc-thanh:not(.duoi){justify-content:center}.bc-thanh:not(.duoi) .bc-muc{display:none}
+
 .bc-muc{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;touch-action:pan-x pan-y}.bc-muc::-webkit-scrollbar{display:none}
-.bc-muc button{flex:none;border:0;background:none;color:inherit;height:44px;padding:0 11px;font:600 15px/1 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;cursor:pointer}.bc-muc button:hover{color:#e31b23}
+.bc-muc button{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;height:44px;padding:0 12px;font:500 15px/1 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;cursor:pointer;position:relative}.bc-muc button:hover{color:#e31b23}
+.bc-muc button+button:before{content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:1px solid #d3d5d8}
+.bc-muc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:#e31b23}
 .bc-thanh :focus-visible{outline:3px solid #1d2023;outline-offset:2px}
 @media(min-width:1081px){.bc-c .bc-thanh{position:relative;top:auto}}
 

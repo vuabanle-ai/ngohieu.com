@@ -246,7 +246,7 @@ def page(b, others):
 {gia}
 {b['body']}
 <div class="box"><h2>Xem từng căn {E(b['short'])} trên sa bàn</h2><p>Mở sa bàn để xem vị trí, diện tích và thông số của từng mã căn. Cần tư vấn căn cụ thể, anh chị nhắn Zalo.</p>{cta}</div>
-<h2>Câu hỏi thường gặp về {E(b['short'])}</h2>
+<h2 id="hoi-dap">Câu hỏi thường gặp về {E(b['short'])}</h2>
 {faq}
 <h2>Dự án khác</h2>
 <div class="more">{more}<a href="/du-an/">Tất cả dự án</a></div>

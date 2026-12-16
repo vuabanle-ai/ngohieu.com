@@ -18,15 +18,44 @@
   addEventListener('scroll', xet, { passive: true }); xet();
   nut.onclick = () => { if (duoi()) return dau(); const dich = D.querySelector('.bc-da') || $('tt') || $('tong-quan') || $('v-thong-tin') || (tt && [...D.querySelectorAll('.bc-tt h2, .bc-e .sec')].find(x => /^(thông tin|tổng quan) dự án/i.test(x.textContent.trim()))); if (dich) return toi(dich); const y = thanh.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(R).getPropertyValue('--bc-top')) || 0); scrollTo({ top: Math.max(y, 130), behavior: 'smooth' }) };
 
+  // thanh phân loại nội dung (kiểu trang dự án môi giới): gom tiêu đề về nhóm quen thuộc, có biểu tượng, để khách dễ tra
+  const IC = {
+    tq: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    vt: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    pk: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+    mb: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+    qc: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    bd: '<path d="M4 19h16M6 15l4-4 3 3 5-6"/>',
+    ck: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
+    db: '<path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/>',
+    ti: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    an: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    td: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    cs: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    tl: '<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3"/><path d="M20 5v13h-7"/>',
+    hd: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+    tt: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' };
+  const NHOM = [[/thông tin dự án|tổng quan/i, 'Tổng quan', 'tq'], [/vị trí|liên kết vùng/i, 'Vị trí', 'vt'], [/phân khu/i, 'Phân khu', 'pk'],
+    [/mặt bằng|sơ đồ/i, 'Mặt bằng', 'mb'], [/biến động/i, 'Biến động quỹ hàng', 'bd'], [/check/i, 'Check hàng', 'ck'], [/đã bán/i, 'Đã bán', 'db'],
+    [/quỹ căn|còn hàng|bảng hàng|bảng giá|giỏ hàng/i, 'Quỹ căn', 'qc'], [/tiện ích/i, 'Tiện ích', 'ti'], [/ảnh|phối cảnh|360|video|hình/i, 'Hình ảnh', 'an'],
+    [/tiến độ/i, 'Tiến độ', 'td'], [/chính sách|giá khảo sát|thanh toán/i, 'Chính sách bán hàng', 'cs'], [/tài liệu|brochure/i, 'Tài liệu', 'tl'],
+    [/hỏi đáp|câu hỏi|thắc mắc|faq/i, 'Hỏi đáp', 'hd'], [/tin tức|bài viết|tin mới/i, 'Tin tức', 'tt']];
+  const phan = t => { const g = NHOM.find(([r]) => r.test(t)); return g ? [g[1], g[2]] : [t, ''] };
+
   // mục lục: lấy từ các tiêu đề đang hiện (nhóm C có sẵn mục lục trên đầu trang thì dùng lại)
   let cu = '', TD = [];
   const lapMuc = () => {
     const nav = la('c') && hd && hd.querySelector('nav[aria-label="Các phần trên trang"]');
     TD = nav ? [...nav.querySelectorAll('a[href^="#"]')].slice(1).map(a => [a.textContent.trim(), D.querySelector(a.getAttribute('href'))])
       : tt ? [...(la('e') ? D : tt).querySelectorAll('h2, .sec')].filter(h => h.offsetParent && !h.closest('#card, .tl-z, .bc-san')).map(h => [h.closest('.bc-da') && h.parentNode.classList.contains('bc-da') ? 'Thông tin dự án' : (h.firstChild && h.firstChild.nodeType === 3 && h.firstChild.textContent.trim().length > 3 ? h.firstChild.textContent : h.textContent).split(/ [·–] /)[0].trim(), h]) : [];
-    TD = TD.filter(([t, e], i) => e && t && t.length < 34 && TD.findIndex(x => x[0] === t) === i).slice(0, 12);
+    const ten = (D.querySelector('.bc-da h2') || {}).textContent; const tenDA = ten ? ten.replace(/^Thông tin dự án\s*/i, '').trim() : '';
+    TD = TD.map(([t, e]) => { const [n, ic] = phan(t); return [n, e, ic] }).filter(([t, e]) => e && t && t !== tenDA && t.length < 34);
+    if (tt) D.querySelectorAll('.bc-da h3').forEach(h => { const t = h.textContent; if (/ở đâu|vị trí/i.test(t)) TD.push(['Vị trí', h, 'vt']); else if (/tiện ích/i.test(t)) TD.push(['Tiện ích', h, 'ti']) });
+    const tq = D.querySelector('.bc-da a[href="tong-quan/"]'); if (tq) TD.push(['Hỏi đáp', 'tong-quan/#hoi-dap', 'hd']);
+    const THU = ['Tổng quan', 'Vị trí', 'Phân khu', 'Mặt bằng', 'Quỹ căn', 'Biến động quỹ hàng', 'Check hàng', 'Đã bán', 'Tiện ích', 'Hình ảnh', 'Tiến độ', 'Chính sách bán hàng', 'Tài liệu', 'Hỏi đáp', 'Tin tức'], thu = t => { const i = THU.indexOf(t); return i < 0 ? 50 : i };
+    TD = TD.filter(([t], i) => TD.findIndex(x => x[0] === t) === i).sort((a, b) => thu(a[0]) - thu(b[0])).slice(0, 14);
     const m = TD.map(x => x[0]).join('|'); if (m === cu) return; cu = m; muc.textContent = '';
-    TD.forEach(([t], i) => { const b = D.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => toi(TD[i][1]); muc.append(b) });
+    TD.forEach(([t, , ic], i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = (IC[ic] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>` : '') + '<span></span>'; b.lastChild.textContent = t; b.onclick = () => typeof TD[i][1] === 'string' ? (location.href = TD[i][1]) : toi(TD[i][1]); muc.append(b) });
   };
 
   // danh sách dài: hiện trước một phần, bấm để xem hết (không còn khung cuộn lồng trong trang)
