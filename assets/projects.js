@@ -1,7 +1,8 @@
 // Danh mục dự án hiển thị trên ngohieu.com. Sửa/thêm dự án tại đây.
 // type: 'thap' (thấp tầng) | 'cao' (cao tầng) | 'ca-hai'; tags: 'hot' | 'moi' | 'sap-mo-ban' | 'chuyen-nhuong'; saban: đường dẫn sa bàn 3D nếu có
 // Trang chủ: dự án có tag 'sap-mo-ban' nằm ở hàng "Dự án sắp mở bán"; nếu có quy (file quỹ hàng) và quỹ đã có căn thì tự chuyển sang "Dự án đang bán"; tag 'chuyen-nhuong' nằm ở hàng "Dự án hàng chuyển nhượng"
-export const PROJECTS = [
+// Dự án chưa có sa bàn và chưa có ảnh thì KHÔNG hiện trên web (anh Hiếu yêu cầu 16/12/2026). Thêm saban hoặc img vào dòng dự án là tự hiện lại.
+export const TAT_CA = [
  {id:'pho-hien',name:'Phố Hiến Heritage Collection',dev:'Vinhomes',area:'Phố Hiến, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/Happy-Home-Pho-Hien/img/phoi-canh-tren-cao.jpg',saban:'/du-an/Happy-Home-Pho-Hien/',note:'303 căn liền kề shophouse · sở hữu lâu dài'},
  {id:'ocp1',name:'Vinhomes Ocean Park 1',dev:'Vinhomes',area:'Gia Lâm, Hà Nội',type:'ca-hai',tags:['hot'],quy:'/du-an/vinhomes-ocean-park/quy-hang.json',img:'/du-an/vinhomes-ocean-park/anh-ocean-park-1.jpg',saban:'/du-an/vinhomes-ocean-park/',note:'Sa bàn tổng mặt bằng 420ha · Masteri Lakeside, Masteri Waterfront, The Pavilion có quỹ căn hộ đại lý tự cập nhật · Ngọc Trai, San Hô, Sao Biển, Hải Âu'},
  {id:'ocp2',name:'Vinhomes Ocean Park 2 – The Empire',dev:'Vinhomes',area:'Văn Lâm, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/vinhomes-ocean-park-2/anh-ocean-park-2.jpg',saban:'/du-an/vinhomes-ocean-park-2/',note:'Sao Biển, Cọ Xanh, Chà Là có mã từng căn; Kinh Đô, San Hô, Hải Âu, Đảo Dừa, Ngọc Trai trên ảnh mặt bằng · thông số & quỹ căn đại lý tự cập nhật'},
@@ -42,7 +43,6 @@ export const PROJECTS = [
  {id:'masteri-era',name:'Masteri Era Landmark',dev:'Masterise Homes',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'cao',tags:[]},
  {id:'masteri-ocp2',name:'Masteri Ocean Park 2',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
  {id:'lumiere-prime-hills',name:'Lumière Prime Hills',dev:'Masterise Homes',area:'Cổ Loa, Đông Anh, Hà Nội',type:'cao',tags:[]},
- {id:'lumiere-orient-pearl',name:'Lumière Orient Pearl',dev:'Masterise Homes',area:'',type:'cao',tags:[]},
  {id:'lumiere-ocean-crest',name:'Lumière Ocean Crest',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:['hot','moi'],quy:'/du-an/Lumiere-Ocean-Crest/quy-hang.json',img:'/du-an/Lumiere-Ocean-Crest/anh-ocean-crest.jpg',saban:'/du-an/Lumiere-Ocean-Crest/',note:'The Rise 1 & The Rise 2: 973 căn Studio đến 4PN, Duplex có mã từng căn · sa bàn trên phối cảnh, mặt bằng từng tầng · bảng giá dự kiến 3 phương án · quỹ căn tự cập nhật'},
  {id:'senique',name:'The Senique',dev:'CapitaLand',area:'Hà Nội',type:'cao',tags:[]},
  {id:'fullton',name:'The Fullton Regal',dev:'CapitaLand',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/The-Fullton-Regal/anh-fullton.jpg',saban:'/du-an/The-Fullton-Regal/',note:'348 căn Regal West & Regal East có mã từng căn: nhà phố, song lập, đơn lập, biệt thự công viên · CSBH · quỹ căn đại lý tự cập nhật'},
@@ -68,6 +68,7 @@ export const PROJECTS = [
  {id:'eco-retreat',name:'Eco Retreat',dev:'Ecopark',area:'Long An',type:'thap',tags:[]},
  {id:'haus-coastal',name:'Haus Coastal Quảng Ngãi',dev:'',area:'Quảng Ngãi',type:'thap',tags:[]}
 ];
+export const PROJECTS = TAT_CA.filter(p=>p.saban||p.img);
 export const TYPE={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
 // Khu vực đầu tư: tự nhận theo tỉnh/thành trong area (Miền Bắc gồm cả Hà Nội, Miền Nam gồm cả TP. Hồ Chí Minh). Tỉnh mới thì thêm vào TINH_MIEN; area trống thì dự án không hiện khi lọc khu vực.
 export const KHU_VUC=[['ha-noi','Hà Nội'],['ho-chi-minh','Hồ Chí Minh'],['mien-bac','Miền Bắc'],['mien-trung','Miền Trung'],['mien-nam','Miền Nam']];

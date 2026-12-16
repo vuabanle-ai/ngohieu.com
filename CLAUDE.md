@@ -56,3 +56,6 @@
 - Mỗi lần thêm hoặc cập nhật dự án, nhất là hàng chuyển nhượng: rà và cập nhật trang /tien-ich/ và /am-thuc/ của dự án đó trong cùng lần làm, không chờ nhắc.
 - Dự án mới chỉ lấy địa điểm nằm TRONG dự án, không lấy phố xung quanh. Không ghi số điện thoại.
 - Khu mới: thêm vào AT_KHU, AT_QUAN, AT_CUM (am-thuc/data.js), TI_KHU, TI_SO_QUAN, TI (tien-ich/data.js), sao trang từ một khu có sẵn, thêm dòng vào KHU trong assets/nut-tien-ich.js rồi nạp file đó ở trang sa bàn.
+
+## Ẩn dự án chưa có thông tin (anh Hiếu yêu cầu 16/12/2026)
+- Dự án chưa có sa bàn và chưa có ảnh không hiện trên trang chủ, trang Dự án. assets/projects.js tự lọc (TAT_CA là danh sách đủ, PROJECTS là danh sách hiện). Mỗi dự án chỉ khai một dòng: khi dựng sa bàn cho dự án đã có tên sẵn thì sửa dòng cũ, không thêm dòng mới.
