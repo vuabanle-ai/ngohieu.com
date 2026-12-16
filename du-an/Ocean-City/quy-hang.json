@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "12:01 16/12/2026",
+"updated": "17:02 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -499,7 +499,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
-"dt": "209.5",
+"dt": "210.0",
 "dtxd": "456",
 "tcbg": "Thô có thang",
 "gia": 37260159646,
@@ -719,6 +719,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "84.0",
 "dtxd": "316.6",
 "tcbg": "Hoàn thiện",
 "gia": 18679370793,
@@ -838,6 +839,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "84.0",
 "dtxd": "323.9",
 "tcbg": "Hoàn thiện",
 "gia": 18925567236,
@@ -5742,6 +5744,7 @@
 "Đất Việt"
 ],
 "loai": "Liền kề",
+"dt": "75.0",
 "dtxd": "277.7",
 "tcbg": "Thô",
 "gia": 18229899907,
@@ -7183,6 +7186,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
+"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23962996815,
@@ -7919,6 +7923,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
+"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23962996815,
@@ -9616,6 +9621,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "120.0",
 "dtxd": "462.6",
 "tcbg": "Thô",
 "gia": 29613134708,
@@ -11149,7 +11155,8 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL"
+"VSL",
+"Đất Việt"
 ],
 "loai": "SH",
 "dt": "75",
@@ -11171,6 +11178,11 @@
 },
 {
 "src": "MD Land",
+"gia": 15930708915,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Đất Việt",
 "gia": 15930708915,
 "tcbg": "Thô có thang"
 },
