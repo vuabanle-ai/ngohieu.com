@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:06 16/12/2026",
+"updated": "11:31 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -11098,6 +11098,7 @@
 "5S",
 "Bighomes",
 "MD Land",
+"Mayhomes",
 "Newstarland",
 "Novasky",
 "Phúc Lộc",
@@ -11112,7 +11113,7 @@
 "dt": "75",
 "dtxd": "311.6",
 "tcbg": "Thô",
-"huong": "ĐB",
+"huong": "Đông-Bắc",
 "gia": 15930708915,
 "bg": {
 "tttd": 14351318620,
@@ -11121,6 +11122,11 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
+{
+"src": "Mayhomes",
+"gia": 15930708915,
+"tcbg": "Thô"
+},
 {
 "src": "MD Land",
 "gia": 15930708915,
@@ -13245,6 +13251,7 @@
 "5S",
 "Bighomes",
 "Home Plus",
+"Mayhomes",
 "Newstarland",
 "Novasky",
 "Phúc Lộc",
@@ -13282,6 +13289,11 @@
 {
 "src": "Tân Hương Phát",
 "gia": 15970870894,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 17075594386,
 "tcbg": "Thô"
 },
 {
