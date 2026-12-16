@@ -944,7 +944,7 @@ dict(
  desc='Tổng quan Sunshine Legend City tại xã Nghĩa Trụ, Hưng Yên: 49,9 ha, ba phân khu Legend, Riviera, Wonder Island, diện tích căn hộ, tiện ích, pháp lý.',
  img='/du-an/Sunshine-Legend-City/anh-sunshine-legend-city.jpg', area='Xã Nghĩa Trụ, Hưng Yên',
  kv=[('Tên thương mại','Sunshine Legend City'),('Tên pháp lý','Khu A, Khu đô thị phía Đông huyện Văn Giang (Khu đô thị Modus)'),('Chủ đầu tư','Công ty CP Phát triển đầu tư xây dựng Bách Giang – DCI; Sunshine Group phát triển'),('Vị trí','Xã Nghĩa Trụ, tỉnh Hưng Yên (trước là xã Long Hưng, huyện Văn Giang)'),
-     ('Quy mô','49,9 ha, dân số khoảng 18.300 người, tổng vốn đầu tư 16.957,2 tỷ đồng'),('Sản phẩm','6.253 căn hộ (gồm 563 căn nhà ở xã hội), 470 nhà liền kề, 195 biệt thự'),('Ba phân khu','Legend (cao tầng), Riviera và Wonder Island (thấp tầng)'),('Tòa trên sa bàn','L1A, L1B, L3, L3A, L5 đến L12, L12A, L12B, cao 39 tầng'),
+     ('Quy mô','49,9 ha, dân số khoảng 18.300 người, tổng vốn đầu tư 16.957,2 tỷ đồng'),('Sản phẩm','6.253 căn hộ (gồm 563 căn nhà ở xã hội), 470 nhà liền kề, 195 biệt thự'),('Ba phân khu','Legend (cao tầng), Riviera và Wonder Island (thấp tầng)'),('Tòa trên sa bàn','L1 (gồm L1A và L1B), L3, L3A, L5 đến L12, L12A, L12B, cao 39 tầng'),
      ('Bàn giao căn hộ','Dự kiến quý 1/2028, theo chính sách bán hàng tháng 7/2026'),('Pháp lý','QĐ 1499/QĐ-UBND ngày 06/07/2020 (quy hoạch 1/500); quyết định điều chỉnh chủ trương đầu tư ngày 01/11/2022; QĐ 2603 ngày 05/12/2023 (giao đất điều chỉnh)')],
  body='''
 <h2>Sunshine Legend City ở đâu?</h2>
@@ -955,11 +955,11 @@ dict(
 <li><b>Riviera</b>: khu biệt thự và shophouse ở phía Nam, quanh công viên nước.</li>
 <li><b>Wonder Island</b>: khu biệt thự đảo, biệt thự ven hồ và shophouse ở phía Bắc.</li>
 </ul>
-<h2>14 tòa căn hộ trên sa bàn</h2>
+<h2>13 tòa căn hộ trên sa bàn</h2>
 <ul>
 <li><b>Ô đất CT-01</b>: L9, L10, L11, L12, L12A, L12B, nằm cạnh sông Cửu An, về phía Wonder Island.</li>
 <li><b>Ô đất CT-02</b>: L3, L3A, L5, L6, L7, L8, nằm cạnh sông Cửu An, về phía Riviera.</li>
-<li><b>Ô đất CT-03</b>: L1A và L1B, nằm phía trong, cạnh nhà cộng đồng.</li>
+<li><b>Ô đất CT-03</b>: tòa L1 gồm hai khối L1A và L1B, nằm phía trong, cạnh nhà cộng đồng.</li>
 </ul>
 <p>Các tòa cao 39 tầng, khối đế 5 tầng. Căn hộ ở tầng 6 đến 37, tầng 38 và 39 là penthouse. Tầng 19 có gian lánh nạn nên ít căn hơn. Xem vị trí, hướng và giá từng căn trên <a href="/du-an/Sunshine-Legend-City/">sa bàn 3D Sunshine Legend City</a>.</p>
 <h2>Diện tích căn hộ</h2>

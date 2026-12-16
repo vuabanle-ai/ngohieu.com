@@ -69,3 +69,7 @@
 - Mọi ô tìm dự án, quán, tiện ích, căn rẻ dùng chung `assets/tim-thong-minh.js` (TTM.tao, TTM.goiY): gõ liền, gõ cách, thiếu dấu, viết tắt, sai chính tả đều ra, và xổ danh sách gợi ý để bấm chọn. Không viết bộ lọc `includes` mới.
 - Thêm dự án: khai `goi` (tên gọi quen thuộc, hiện trên thẻ, ví dụ Cao Xà Lá) và `tk` (từ khoá ẩn: viết tắt, tên cũ) trong assets/projects.js.
 - Sửa tim-thong-minh.js hay projects.js thì tăng `?v=` ở mọi nơi nạp (kể cả dòng import đầu projects.js).
+
+## Sunshine Legend City: L1A và L1B là một tòa (anh Hiếu yêu cầu 17/12/2026)
+- Sa bàn, bảng căn, mặt bằng, bộ lọc gộp chung thành tòa L1 (khai ở `GOP` trong du-an/Sunshine-Legend-City/index.html). Nhãn căn của tòa này luôn ghi đủ `L1A-28-05` (khối, tầng, căn).
+- Dữ liệu quy-hang.json, toa.json và bot vẫn dùng mã gốc `L1A-2805`, không đổi.
