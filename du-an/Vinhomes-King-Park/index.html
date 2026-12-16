@@ -241,11 +241,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .kpcs .tab{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
 .kpcs .tab button{border:1px solid #e3d6cf;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
 .kpcs .tab button.on{background:#b3261e;border-color:#b3261e;color:#fff}
-.kpcs .tl{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
 .kpcs .tl div{flex:0 0 auto;min-width:104px;border-radius:12px;background:#7d1d1d;color:#fff;padding:10px 12px;scroll-snap-align:start}
 .kpcs .tl div.tx{background:#3f4a44}.kpcs .tl div.tv{background:#a8551f}
 .kpcs .tl b{display:block;font-size:20px}.kpcs .tl span{display:block;font-size:12.5px;opacity:.85}
 .kpcs .tl i{display:block;font-style:normal;font-size:12px;opacity:.9;margin-top:2px}
+.kpcs .tl{overflow-x:auto;background:#f6f1fb;border-radius:16px;padding:8px 6px 4px;margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+.kpcs .tl svg{display:block;height:auto;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.kpcs .vay0{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:6px 16px;background:#7d1d1d;color:#fff;border-radius:14px;padding:12px 18px;margin:4px 0 10px}
+.kpcs .vay0 span{font-weight:700;font-size:17px}.kpcs .vay0 b{font-size:40px;line-height:1}
+.kpcs .vay0 div{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:2px}.kpcs .vay0 i{font-style:normal;font-size:13px;opacity:.85}.kpcs .vay0 em{font-style:normal;font-weight:700;font-size:18px}
+.kpcs .vay0[hidden]{display:none}.kpcs .vay0 small{grid-column:1/-1;font-size:12.5px;opacity:.85}
 .kpcs .ghi{font-size:13.5px;color:#55504c;margin:6px 0 0}
 .kpcs .vid{margin-top:18px}.kpcs video{width:100%;border-radius:14px;background:#000;display:block}
 </style>
@@ -263,26 +268,48 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 <div class="tab" id="kpQ"><button class="on" data-q="tho">Quỹ căn xây thô</button><button data-q="gian">Quỹ căn giãn xây 18 tháng</button></div>
 <div class="tab" id="kpP"><button class="on" data-p="chuan">Tiến độ chuẩn</button><button data-p="som">Thanh toán sớm</button><button data-p="vay">Vay ngân hàng HTLS 0%</button></div>
 <div class="tl" id="kpTL"></div>
+<div class="vay0" id="kpVay" hidden><span>Hỗ trợ vay tối đa</span><b>70%</b><div><i>18 tháng</i><i>24 tháng</i><i>36 tháng</i><em>+3,5%</em><em>+8%</em><em>+19,5%</em></div><small>Cộng thêm vào giá bán theo các phương án lãi suất 0%</small></div>
 <p class="ghi" id="kpGhi"></p>
-<p class="ghi">(*) 5% ký HĐMB là giá trị không gồm VAT, nhằm đảm bảo nghĩa vụ thực hiện HĐMB. T là thời điểm ký HĐMB (dự kiến 03/2027). KPBT: kinh phí bảo trì.</p>
+<p class="ghi">(*) Đặt cọc: liền kề 100.000.000 VNĐ/căn, biệt thự 200.000.000 VNĐ/căn. (**) Giá trị không gồm VAT nhằm đảm bảo nghĩa vụ thực hiện HĐMB. T là thời điểm ký HĐMB (dự kiến 03/2027). KPBT: kinh phí bảo trì.</p>
 
-<div class="vid"><h3>Sa bàn mô hình của chủ đầu tư</h3>
-<video src="sa-ban-cdt.mp4" poster="sa-ban-cdt.jpg" controls muted playsinline preload="none"></video></div>
+
 <script>
-(()=>{const A=[['10%','Ký TTKQ','01/2027'],['10% + 5%*','Ký HĐMB','03/2027 (T)']],
-X=[['15% + 5%*','Tiền xây','T+16 tháng','tx'],['15%','Tiền xây','T+19 tháng','tx'],['15%','Tiền xây','T+22 tháng','tx'],['15%','Tiền xây','T+24 tháng','tx'],['15%','Tiền xây','T+26 tháng','tx']],
-BG=t=>[t,'Bàn giao','+VAT 5% tổng giá + KPBT','tv'],
-D={tho:{chuan:[...A,['15%','','T+2 tháng'],['15%','','T+4 tháng'],['15%','','T+6 tháng'],['30%','Bàn giao','12/2027 · +VAT 5% + KPBT','tv']],
-som:[...A,['70%','Thanh toán','T+30 ngày'],['5%','Bàn giao','12/2027 · +VAT 5% + KPBT','tv']],
-vay:[...A,['70%','Ngân hàng giải ngân','T+30 ngày'],['5%','Bàn giao','12/2027 · +VAT 5% + KPBT','tv']]},
-gian:{chuan:[...A,['15%','Tiền đất','T+2 tháng'],['15%','Tiền đất','T+4 tháng'],['15%','Tiền đất','T+6 tháng'],['30%','Tiền đất','12/2027'],...X,BG('20%')],
-som:[...A,['70%','Tiền đất','T+30 ngày'],...X,BG('20% + 5% đất')],
-vay:[...A,['70%','Ngân hàng giải ngân','T+30 ngày'],...X,BG('20% + 5% đất')]}},
-G={chuan:'',som:'Thanh toán sớm được chiết khấu 8% trên giá trị đất (áp dụng cả quỹ căn xây thô và giãn xây).',vay:'Ngân hàng hỗ trợ vay tối đa 70%, lãi suất 0% trong 18, 24 hoặc 36 tháng; giá bán cộng thêm lần lượt 3,5%, 8% hoặc 19,5% theo phương án lãi suất 0%.'};
-let q='tho',p='chuan';const tl=document.getElementById('kpTL'),gh=document.getElementById('kpGhi');
-const ve=()=>{tl.innerHTML=D[q][p].map(([a,b,c,k])=>`<div class="${k||''}"><b>${a}</b><span>${b||'&nbsp;'}</span><i>${c}</i></div>`).join('');gh.textContent=(q=='gian'?'Giãn xây 18 tháng: thanh toán tiền đất trước, tiền xây từ tháng T+16. ':'')+G[p]};
-document.getElementById('kpQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;q=b.dataset.q;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));ve()};
-document.getElementById('kpP').onclick=e=>{const b=e.target.closest('button');if(!b)return;p=b.dataset.p;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));ve()};ve()})();
+(()=>{
+const DO='#7d1d1d',XA='#3f4a44',GCN='#4a1424';
+const BG='+VAT của 5%|tổng giá bán|khảo sát|+KPBT';
+const A=[{k:'dc'},{k:'bar',p:'10%',t:'Ký TTKQ',d:'01/2027'},{k:'bar',p:'10%|+5%**',t:'Ký HĐMB',d:'03/2027|(T)'}];
+const L=(p,d)=>({k:'ln',p,d}),GC={k:'bar',t:'GCN',c:GCN};
+const XAY=[{k:'bar',c:XA,t:'Thanh toán|tiền xây',p:'15%|+5%**',d:'T+16 tháng'},L('15%','T+19|Tháng'),L('15%','T+22|Tháng'),L('15%','T+24|Tháng'),L('15%','T+26|Tháng')];
+const D={tho:{
+ chuan:{s:[...A,L('15%','T+2|Tháng'),L('15%','T+4|Tháng'),L('15%','T+6|Tháng'),{k:'gap'},{k:'bar',t:'Bàn giao',p:'30%|'+BG,d:'Dự kiến|12/2027'},GC]},
+ som:{s:[...A,{k:'bar',p:'70%',d:'T+30 ngày'},{k:'gap'},{k:'gap'},{k:'bar',t:'Bàn giao',p:'5%|'+BG,d:'Dự kiến|12/2027'},GC]},
+ vay:{s:[...A,{k:'bar',t:'Ngân hàng|giải ngân',p:'70%',d:'T+30 ngày'},{k:'gap'},{k:'gap'},{k:'bar',t:'Bàn giao',p:'5%|'+BG,d:'Dự kiến|12/2027'},GC,{k:'end'}],ls:[3,8]}},
+gian:{
+ chuan:{s:[...A,L('15%','T+2|Tháng'),L('15%','T+4|Tháng'),L('15%','T+6|Tháng'),{k:'bar',p:'30%',d:'12/2027'},...XAY,{k:'bar',c:XA,t:'',p:'20%|'+BG,d:'Bàn Giao'},GC],gx:1},
+ som:{s:[...A,{k:'bar',p:'70%',d:'T+30 ngày'},{k:'gap'},...XAY,{k:'bar',c:XA,t:'',p:'20%|+5% đất|'+BG,d:'Bàn Giao'},GC],gx:1},
+ vay:{s:[...A,{k:'bar',p:'70%',d:'T+30 ngày'},{k:'gap'},...XAY,{k:'bar',c:XA,t:'',p:'20%|+5% đất|'+BG,d:'Bàn Giao'},GC],gx:1,ls:[3,'x']}}};
+const G={chuan:'',som:'Thanh toán sớm được chiết khấu 8% trên giá trị đất (áp dụng cả quỹ căn xây thô và giãn xây).',vay:'Ngân hàng hỗ trợ vay tối đa 70%, lãi suất 0% trong 18, 24 hoặc 36 tháng.'};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const lines=(x,y,txt,sz,col,w,lh)=>txt.split('|').map((t,i)=>`<text x="${x}" y="${y+i*lh}" text-anchor="middle" font-size="${i&&sz>15?Math.round(sz*.62):sz}" fill="${col}" font-weight="${w}">${esc(t)}</text>`).join('');
+function ve(q,p){const sc=D[q][p],S=sc.s,W=92,X0=46,AX=300,n=S.length,Wd=X0+n*W+30,Y0=sc.gx&&sc.ls?40:105,H=(sc.gx?470:(sc.ls?440:365))-Y0,i16=S.findIndex(e=>e.d==='T+16 tháng');let o='',xs=[];
+ S.forEach((e,i)=>{const x=X0+i*W+W/2;xs.push(x);
+  if(e.k==='dc'){o+=`<line x1="${x-30}" y1="${AX}" x2="${x-26}" y2="${AX-120}" stroke="#222" stroke-width="2"/>`+lines(x-30,AX-128,'Đặt cọc*',13,'#222',600,16)+`<circle cx="${x-30}" cy="${AX}" r="6" fill="#222"/>`;return}
+  if(e.k==='bar'){const top=AX-(e.t==='GCN'?190:e.t&&/Bàn|giao/.test(e.t)||(e.p||'').includes('VAT')?180:e.t==='Thanh toán|tiền xây'?175:160),c=e.c||DO;
+   o+=`<rect x="${x-39}" y="${top}" width="78" height="${AX-top}" rx="5" fill="${c}"/>`;
+   if(e.t)o+=lines(x,top+20,e.t,12,'#f3dede',500,14);
+   if(e.p){const pl=e.p.split('|'),y0=pl.length>2?top+(e.t?50:28):top+(AX-top)/2-(pl.length-1)*11;o+=pl.map((t,k)=>`<text x="${x}" y="${y0+k*(k?15:22)}" text-anchor="middle" font-size="${k?(t.startsWith('+5%')?15:10.5):19}" font-weight="700" fill="#fff">${esc(t)}</text>`).join('')}}
+  if(e.k==='ln'){o+=`<line x1="${x}" y1="${AX}" x2="${x}" y2="${AX-110}" stroke="#222" stroke-width="2"/>`+lines(x,AX-122,e.p,24,'#3a1010',800,22)}
+  if(e.k!=='gap'&&e.k!=='end')o+=`<circle cx="${x}" cy="${AX}" r="6" fill="#222"/>`;
+  if(e.d)o+=lines(x,AX+28,e.d,14,'#2a2a2a',500,18)});
+ o=`<line x1="${xs[0]-30}" y1="${AX}" x2="${Wd-20}" y2="${AX}" stroke="#222" stroke-width="3"/>`+o;
+ if(sc.ls){const a=xs[sc.ls[0]],b=sc.ls[1]==='x'?xs[i16+1]:(xs[sc.ls[1]]||Wd-40),yb=sc.gx?72:AX+86;o+=`<path d="M${a} ${sc.gx?AX-185:AX+50}V${yb}H${b}V${sc.gx?AX-185:AX}" fill="none" stroke="#7d1d1d" stroke-dasharray="5 4" stroke-width="1.6"/><rect x="${(a+b)/2-140}" y="${yb-24}" width="280" height="48" rx="6" fill="${DO}"/>`+lines((a+b)/2,yb-4,'Phương án lãi suất 0%|trong 18 - 24 - 36 tháng',14,'#fff',700,18)}
+ if(sc.gx){const a=xs[1],b=xs[i16],yb=AX+80;o+=`<path d="M${a} ${AX+50}V${yb}H${b}V${AX+50}" fill="none" stroke="#7d1d1d" stroke-dasharray="5 4" stroke-width="1.6"/><rect x="${(a+b)/2-110}" y="${yb-17}" width="220" height="34" rx="6" fill="${DO}"/>`+lines((a+b)/2,yb+6,'Giãn xây 18 tháng',15,'#fff',700,18)+
+  lines((a+b)/2,yb+60,'THANH TOÁN TIỀN ĐẤT',19,'#2a1f1b',800,20)+lines((xs[i16]+xs[n-2])/2,yb+60,'THANH TOÁN TIỀN XÂY',19,'#2a1f1b',800,20)}
+ return `<svg viewBox="0 ${Y0} ${Wd} ${H}" style="width:100%;min-width:${Math.round(Wd*.68)}px">${o}</svg>`}
+let q='tho',p='chuan';const tl=document.getElementById('kpTL'),gh=document.getElementById('kpGhi'),vy=document.getElementById('kpVay');
+const show=()=>{tl.innerHTML=ve(q,p);vy.hidden=p!=='vay';gh.textContent=G[p]};
+const tab=(id,f)=>document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;f(b);[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));show()};
+tab('kpQ',b=>q=b.dataset.q);tab('kpP',b=>p=b.dataset.p);show()})();
 </script>
 </section><!-- /CSBH -->
 
