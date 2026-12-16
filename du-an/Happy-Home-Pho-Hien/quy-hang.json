@@ -1,5 +1,5 @@
 {
- "updated": "10:26 16/12/2026",
+ "updated": "20:36 16/12/2026",
  "available": {
   "HK-13": [
    "DV"
@@ -39,8 +39,6 @@
    "MV"
   ],
   "HK-49": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -57,8 +55,6 @@
    "VSR"
   ],
   "HK-53": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -144,8 +140,6 @@
    "VIC"
   ],
   "TC1-35": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -163,8 +157,6 @@
    "VSR"
   ],
   "TC1-37": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -190,8 +182,6 @@
    "VHS"
   ],
   "TC1-49": [
-   "DML",
-   "DMLQC",
    "DV",
    "DVQC",
    "EC",
@@ -213,7 +203,6 @@
    "EC"
   ],
   "TC1-52": [
-   "DMLQC",
    "VIC"
   ],
   "TC1-66": [
@@ -243,7 +232,6 @@
    "DV"
   ],
   "TC1-76": [
-   "DMLQC",
    "VIC"
   ],
   "TC1-80": [
@@ -345,8 +333,6 @@
    "FSQC"
   ],
   "TP-60": [
-   "DML",
-   "DMLQC",
    "DV",
    "DVQC",
    "EC",
@@ -364,8 +350,6 @@
    "VSR"
   ],
   "TP-62": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -382,8 +366,6 @@
    "VSR"
   ],
   "TV-01": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -400,13 +382,10 @@
    "VSR"
   ],
   "TV-03": [
-   "DML",
    "DVQC",
    "VIC"
   ],
   "TV-05": [
-   "DML",
-   "DMLQC",
    "DV",
    "DVQC",
    "EC",
@@ -424,8 +403,6 @@
    "VSR"
   ],
   "TV-07": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -442,8 +419,6 @@
    "VSR"
   ],
   "TV-13": [
-   "DML",
-   "DMLQC",
    "DVQC",
    "EC",
    "MD",
@@ -463,8 +438,6 @@
    "SSM"
   ],
   "TV-17": [
-   "DML",
-   "DMLQC",
    "THP",
    "VHS",
    "VIC"
@@ -1055,14 +1028,11 @@
     "MICC"
    ],
    "boi_do": [
-    "DML",
-    "DMLQC",
     "MD"
    ]
   },
   "TC1-49": {
    "dq": [
-    "DML",
     "DV",
     "MD",
     "MG",
@@ -1090,7 +1060,6 @@
     "VIC"
    ],
    "boi_do": [
-    "DML",
     "MD",
     "THP",
     "VHS"
@@ -1139,7 +1108,6 @@
     "VIC"
    ],
    "boi_do": [
-    "DML",
     "MD",
     "VHS"
    ]
@@ -1262,7 +1230,6 @@
   },
   "TV-03": {
    "dq": [
-    "DML",
     "VIC"
    ],
    "boi_do": [
@@ -1275,15 +1242,12 @@
     "SSM"
    ],
    "boi_do": [
-    "DML",
-    "DMLQC",
     "MD",
     "VHS"
    ]
   },
   "TV-17": {
    "dq": [
-    "DML",
     "VIC"
    ],
    "boi_do": [
