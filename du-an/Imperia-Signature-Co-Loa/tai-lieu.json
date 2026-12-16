@@ -1,0 +1,59 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "The Continental: hai tòa tháp nhìn từ hồ trung tâm",
+   "anh": "pc/tu-ho-trung-tam-nho.webp",
+   "tai": "pc/tu-ho-trung-tam.jpg"
+  },
+  {
+   "ten": "The Continental: nhìn từ đường Trường Sa",
+   "anh": "pc/tu-duong-truong-sa-nho.webp",
+   "tai": "pc/tu-duong-truong-sa.jpg"
+  },
+  {
+   "ten": "The Continental: sảnh đón và shop chân đế",
+   "anh": "pc/sanh-don-nho.webp",
+   "tai": "pc/sanh-don.jpg"
+  },
+  {
+   "ten": "The Continental: tầng cao nhìn ra hồ",
+   "anh": "pc/tang-cao-nho.webp",
+   "tai": "pc/tang-cao.jpg"
+  },
+  {
+   "ten": "The Continental: mặt đứng tòa tháp",
+   "anh": "pc/mat-dung-nho.webp",
+   "tai": "pc/mat-dung.jpg"
+  },
+  {
+   "ten": "The Cosmopolitan: ba tòa tháp nhìn từ hồ trung tâm",
+   "anh": "pc/toan-canh-nho.webp",
+   "tai": "pc/toan-canh.jpg"
+  },
+  {
+   "ten": "The Cosmopolitan: ba tòa tháp về đêm",
+   "anh": "pc/ve-dem-nho.webp",
+   "tai": "pc/ve-dem.jpg"
+  },
+  {
+   "ten": "The Cosmopolitan: sảnh đón cư dân",
+   "anh": "pc/sanh-nho.webp",
+   "tai": "pc/sanh.jpg"
+  },
+  {
+   "ten": "The Cosmopolitan: Sky Lounge",
+   "anh": "pc/sky-lounge-nho.webp",
+   "tai": "pc/sky-lounge.jpg"
+  },
+  {
+   "ten": "The Cosmopolitan: Co-working và Business Lounge",
+   "anh": "pc/co-working-nho.webp",
+   "tai": "pc/co-working.jpg"
+  },
+  {
+   "ten": "The Cosmopolitan: Cigar Lounge và hầm rượu",
+   "anh": "pc/cigar-lounge-nho.webp",
+   "tai": "pc/cigar-lounge.jpg"
+  }
+ ]
+}

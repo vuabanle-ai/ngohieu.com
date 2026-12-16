@@ -11,7 +11,7 @@ from seo_du_lieu import DU_AN, TRANG
 import bai_viet
 B = 'https://ngohieu.com'
 TRANG_THAI = 'tools/seo-trang-thai.json'
-CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du-an/Imperia-The-Parkland/', '/du-an/Alumi-City/', '/tien-ich/dang-ky/']   # trang cũ / chuyển hướng
+CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du-an/Imperia-The-Parkland/', '/du-an/Alumi-City/', '/du-an/The-Continental/', '/du-an/The-Cosmopolitan/', '/du-an/The-Continental/tong-quan/', '/du-an/The-Cosmopolitan/tong-quan/', '/tien-ich/dang-ky/']   # trang cũ / chuyển hướng
 E = lambda s: html.escape(str(s), quote=True)
 T = lambda s: html.escape(str(s), quote=False)
 F = lambda url: url.strip('/') + '/index.html' if url != '/' else 'index.html'
