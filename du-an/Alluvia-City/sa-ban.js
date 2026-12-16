@@ -26,10 +26,12 @@ const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
-const [data, quy, ALM] = await Promise.all([
+const [data, quy, ALM, MAI, MB0] = await Promise.all([
   fetch(`lots-${KHU}.json?v=14`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  fetch('quy-hang-alumi.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  fetch('quy-hang-alumi.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch('mb-toa/mai.json?v=1').then(r => r.json()).catch(() => ({})),
+  fetch('mb-toa/mb-alumi.json?v=2').then(r => r.json()).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
@@ -281,29 +283,43 @@ const towers = [];
       g.fillStyle = gr; for (let y = 0; y < 512; y += 16) if (Math.random() > .12) g.fillRect(x - 7, y + 3, 14, 10) }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t })();
   const DARK = new THREE.MeshLambertMaterial({ color: 0x2b2e34 }), RED = new THREE.MeshLambertMaterial({ color: 0xb3262d, emissive: 0x3a0508 }), ROOF = new THREE.MeshLambertMaterial({ color: 0x4a4e56 });
-  const boxes = () => [[0, 0, 66, 21], [0, 0, 21, 66]];   // mặt bằng tòa hình chữ thập (mặt bằng tầng HĐMB)
-  for (const T of data.meta.towers || []) {
+  // thân tòa dựng đúng viền mặt bằng (mb-toa/mai.json: tâm và viền tính bằng mét), mặt bằng tầng áp thẳng lên mái
+  const POD = new THREE.MeshLambertMaterial({ color: 0xe8e4dc }), CAP = new THREE.MeshBasicMaterial({ color: 0xeceef1 });
+  const GLASS = new THREE.MeshLambertMaterial({ map: ftex, emissiveMap: ftex, emissive: 0xffffff, emissiveIntensity: .42 });
+  const walls = (o, y0, y1, uv) => { const P = [], N = [], V = [], I = []; let run = 0; const n = o.length;
+    const sgn = THREE.ShapeUtils.area(o.map(([x, z]) => new THREE.Vector2(x, z))) > 0 ? 1 : -1;
+    for (let i = 0; i < n; i++) { const p = o[i], q = o[(i + 1) % n], dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz); if (l < .01) continue;
+      const nx = sgn * dz / l, nz = -sgn * dx / l, k = P.length / 3, u0 = run / 16, u1 = (run + l) / 16; run += l;
+      P.push(p[0], y0, p[1], q[0], y0, q[1], q[0], y1, q[1], p[0], y1, p[1]); for (let j = 0; j < 4; j++) N.push(nx, 0, nz);
+      V.push(u0, 0, u1, 0, u1, uv, u0, uv); sgn > 0 ? I.push(k, k + 2, k + 1, k, k + 3, k + 2) : I.push(k, k + 1, k + 2, k, k + 2, k + 3) }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(V, 2)); g.setIndex(I); return g };
+  const flat = (o, y, M) => { const g = new THREE.ShapeGeometry(new THREE.Shape(o.map(([x, z]) => new THREE.Vector2(x, -z)))); g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
+    if (M) { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + M.cx) / M.w, 1 - (p.getZ(i) + M.cy) / M.h) } return g };
+  // vẽ mặt bằng tầng: căn còn hàng tô xanh, số căn in to để đọc được từ trên cao
+  const planTex = (M, toa) => { const B = MB0[M.pk], S = small ? 1500 : 2200, cn = document.createElement('canvas'); cn.width = S; cn.height = Math.round(S * M.h / M.w); const g = cn.getContext('2d'), CW = cn.width, CH = cn.height, pm = CW / M.w;
+    const av = new Set(Object.entries(ALM_AV).filter(([c, q]) => c.startsWith(toa + '-') && (toa !== 'A3' || parseInt(q.tang) >= 18)).map(([c]) => c.split('.')[1]));
+    const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const draw = im => { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, CW, CH);
+      for (const [n, u] of Object.entries(B.units)) { if (!u.p) continue; g.beginPath(); u.p.forEach(([x, y], i) => i ? g.lineTo(x * CW, y * CH) : g.moveTo(x * CW, y * CH)); g.closePath(); g.fillStyle = av.has(n) ? '#8fdcb0' : '#efe9dd'; g.fill() }
+      if (im) { g.globalCompositeOperation = 'multiply'; g.drawImage(im, 0, 0, CW, CH); g.globalCompositeOperation = 'source-over' }
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(pm * 2.9)}px "Be Vietnam Pro",Arial,sans-serif`;
+      for (const [n, u] of Object.entries(B.units)) { g.lineWidth = pm * .5; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.strokeText(n, u.c[0] * CW, u.c[1] * CH); g.fillStyle = av.has(n) ? '#0b5a30' : '#3a3d42'; g.fillText(n, u.c[0] * CW, u.c[1] * CH) }
+      t.needsUpdate = true };
+    draw(); const im = new Image(); im.onload = () => draw(im); im.src = M.net + '?v=1'; return t };
+  for (const T0 of data.meta.towers || []) {
+    const M = MAI[T0.toa || T0.name.replace('Alumi ', 'A')]; if (!M) continue;
+    const T = { ...T0, x: M.x, z: M.z }, hasPlan = !!(M.net && MB0[M.pk]);
     const grp = new THREE.Group(); grp.position.set(X(T.x), 0, Z(T.z)); grp.rotation.y = rot;
     const n = T.toa ? Object.keys(ALM_AV).filter(c => c.startsWith(T.toa + '-')).length : 0, ti = towers.length;
     const tag = m => { m.userData.tower = ti; grp.add(m); return m };
-    for (const [bx, bz, w, d] of boxes(T.shape)) {
-      const t2 = ftex.clone(); t2.needsUpdate = true; t2.repeat.set(Math.max(1, w / 16), FL / 32);
-      const gm = () => new THREE.MeshLambertMaterial({ map: t2, emissiveMap: t2, emissive: 0xffffff, emissiveIntensity: .42 });
-      const body = tag(new THREE.Mesh(new THREE.BoxGeometry(w, HT, d), [gm(), gm(), ROOF, ROOF, gm(), gm()])); body.position.set(bx, HT / 2, bz);
-      const pod = tag(new THREE.Mesh(new THREE.BoxGeometry(w + 6, 8, d + 6), new THREE.MeshLambertMaterial({ color: 0xe8e4dc }))); pod.position.set(bx, 4, bz);
-      const along = w > d;   // khung đen ở 2 đầu cánh, cao vượt mái như mô hình
-      for (const sg of [-1, 1]) {
-        for (const sc of [-1, 1]) { const fr = tag(new THREE.Mesh(new THREE.BoxGeometry(2.6, HT + 9, 2.6), DARK));   // cột khung đen ở góc đầu cánh
-          fr.position.set(bx + (along ? sg * w / 2 : sc * w / 2), (HT + 9) / 2, bz + (along ? sc * d / 2 : sg * d / 2)) }
-        const lin = tag(new THREE.Mesh(new THREE.BoxGeometry(along ? 2.6 : w + 2.6, 4, along ? d + 2.6 : 2.6), DARK)); lin.position.set(bx + (along ? sg * w / 2 : 0), HT + 7, bz + (along ? 0 : sg * d / 2));
-        for (const f of [13, 26]) { const rb = tag(new THREE.Mesh(new THREE.BoxGeometry(along ? 5 : w + 1.2, 2.4, along ? d + 1.2 : 5), RED));
-          rb.position.set(bx + (along ? sg * (w / 2 - 2) : 0), 6 + f * FH, bz + (along ? 0 : sg * (d / 2 - 2))) }
-      }
-    }
-    const top = tag(new THREE.Mesh(new THREE.BoxGeometry(16, 6, 16), DARK)); top.position.set(0, HT + 3, 0);
-    const crown = tag(new THREE.Mesh(new THREE.BoxGeometry(8, 2, 8), new THREE.MeshLambertMaterial({ color: n ? 0x25b768 : 0xb58a55, emissive: n ? 0x0b4d27 : 0x000000 }))); crown.position.set(0, HT + 7, 0);
+    tag(new THREE.Mesh(walls(M.o, 0, 8, 1), POD)); tag(new THREE.Mesh(walls(M.o, 8, HT, FL / 32), GLASS));
+    const big = M.o.map(([x, z]) => [x * 1.006, z * 1.006]);   // băng đỏ tầng lánh nạn + gờ mái chạy theo viền tòa
+    for (const f of [13, 26]) tag(new THREE.Mesh(walls(big, 6 + f * FH - 1.2, 6 + f * FH + 1.2, 1), RED));
+    tag(new THREE.Mesh(walls(big, HT - 2.4, HT, 1), DARK));
+    const roof = tag(new THREE.Mesh(flat(M.o, HT, hasPlan ? M : null), hasPlan ? new THREE.MeshBasicMaterial({ map: planTex(M, T.toa) }) : CAP)); if (hasPlan) roof.userData.mai = M.pk;
+    const rim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(M.o.map(([x, z]) => new THREE.Vector3(x, HT + .1, z))), new THREE.LineBasicMaterial({ color: 0x2b2e34 })); rim.raycast = () => {}; grp.add(rim);
     scene.add(grp); towers.push({ ...T, grp, n, h: HT });
-    setTimeout(() => addLabel('day tw', T.name + (n ? ` · ${n} căn` : ''), X(T.x), HT + 14, Z(T.z), 0, 1700), 0);
+    setTimeout(() => addLabel('day tw', T.name + (n ? ` · ${n} căn` : ''), X(T.x) + (hasPlan ? -21 : 0), HT + 2, Z(T.z) + (hasPlan ? (M.h > 60 ? 24 : 14) : 0), 0, 1700), 0);   // nhãn đặt ở góc trống, không che số căn
   }
 }
 
@@ -348,11 +364,10 @@ const towers = [];
   window.__marina = P(-150, 2235); lbl('Bến du thuyền thượng lưu', ...P(-150, 2235).slice(0, 1), 30, P(-150, 2235)[1]);
 }
 // ---------- bảng hàng căn hộ Alumi: lưới tầng × căn + mặt bằng tầng từng tòa (HĐMB) ----------
-let MB = null, bhToa = null, bhSel = null;
+let MB = MB0, bhToa = null, bhSel = null;
 const tnum = t => { const m = /^(\d+)([A-Z]?)$/.exec(t) || [0, 0, '']; return +m[1] + (m[2] ? (m[2].charCodeAt(0) - 64) / 10 : 0) };
 const cnum = c => { const m = /^(\d+)([A-Z]?)$/.exec(c) || [0, 0, '']; return +m[1] + (m[2] ? .5 : 0) };
 async function openBH(toa) {
-  if (!MB) MB = await fetch('mb-toa/mb-alumi.json?v=1').then(r => r.json()).catch(() => ({}));
   let el = $('bh'); if (!el) { el = document.createElement('aside'); el.id = 'bh'; ($('sanKhau') || document.body).appendChild(el);
     el.addEventListener('click', bhClick); }
   const T4 = ['A1', 'A2', 'A3', 'A4'], cnt = t => Object.keys(ALM_AV).filter(c => c.startsWith(t + '-')).length;
@@ -375,9 +390,9 @@ function bhRender(planKey) {
     h += `<div class="mbh"><b>Mặt bằng tầng · tòa ${bhToa}</b>${tabs}</div><div class="mbw"><img src="${P.img}" alt="Mặt bằng tầng tòa ${bhToa} Alumi" width="${P.w}" height="${P.h}"><svg viewBox="0 0 1 1" preserveAspectRatio="none">`
       + Object.entries(P.units).map(([n, u]) => u.p ? `<polygon data-n="${n}" class="${avN[n] ? 'av' : ''}${bhSel && bhSel.n === n ? ' on' : ''}" points="${u.p.map(q => q.join(',')).join(' ')}"><title>Căn ${n}${avN[n] ? ' · ' + avN[n] + ' căn còn' : ''}</title></polygon>` : '').join('')
       + `</svg>${Object.entries(P.units).filter(([n]) => avN[n]).map(([n, u]) => `<span class="cn" style="left:${u.c[0] * 100}%;top:${u.c[1] * 100}%">${avN[n]}</span>`).join('')}</div>
-      <p class="mbn">Ô xanh: căn còn hàng (số là số tầng còn). Bấm căn trên mặt bằng hoặc ô giá trong bảng để xem chi tiết.</p>` }
+      <p class="mbn">Ô xanh: căn còn hàng (số là số tầng còn). Bấm căn trên mặt bằng hoặc ô giá trong bảng để xem chi tiết.${P.note ? ' ' + P.note : ''}</p>` }
   else h += `<p class="mbn">Chưa có mặt bằng tầng tòa ${bhToa}.</p>`;
-  if (bhSel) { const q = bhSel.q, hd = P && P.units[bhSel.n] ? `${bhToa}-xx-${P.units[bhSel.n].hdmb}` : '';
+  if (bhSel) { const q = bhSel.q, hd = P && P.units[bhSel.n] && P.units[bhSel.n].hdmb ? `${bhToa}-xx-${P.units[bhSel.n].hdmb}` : '';
     h += `<div class="bhd"><b>${bhSel.c}</b><span>${q.loai}${q.dt ? ' · ' + q.dt + ' m²' : ''}${q.huong ? ' · ' + q.huong : ''}${q.view ? ' · view ' + q.view : ''}</span><em>${ty(q.gia)}</em>${hd ? `<small>Mã căn theo HĐMB: ${hd} (tầng theo bảng đối chiếu CĐT)</small>` : ''}</div>` }
   else if (bhSelN) { const L = U.filter(u => u.n === bhSelN).sort((a, b) => a.q.gia - b.q.gia); h += `<div class="bhd"><b>Căn số ${bhSelN} · tòa ${bhToa}</b><span>${L.length ? L.length + ' tầng còn hàng: ' + L.map(u => `tầng ${u.t} (${ty(u.q.gia)})`).join(', ') : 'Hiện không còn hàng'}</span></div>` }
   h += U.length ? `<div class="grid"><table><thead><tr><th>Tầng</th>${cans.map(n => `<th class="${bhSel && bhSel.n === n || bhSelN === n ? 'on' : ''}">${n}</th>`).join('')}</tr></thead><tbody>`
@@ -395,7 +410,7 @@ function bhClick(e) {
   if (b.dataset.n) { bhSel = null; bhSelN = b.dataset.n; const pk = $('bh').querySelector('.pt button.on'); bhRender(pk ? pk.dataset.p : undefined) }
 }
 function selectTower(T) {
-  if (T.toa) { select(null); $('card').classList.remove('show'); openBH(T.toa); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
+  bhSelN = null; if (T.toa) { select(null); $('card').classList.remove('show'); openBH(T.toa); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
   select(null); const L = T.toa ? Object.entries(ALM_AV).filter(([c]) => c.startsWith(T.toa + '-')).sort((a, b) => a[1].gia - b[1].gia) : [];
   window.__track && window.__track('xem_toa', { toa: T.name });
   $('cTag').textContent = 'Căn hộ cao tầng · Alumi'; $('cTitle').textContent = T.name + (T.toa ? ` (tòa ${T.toa})` : '');
@@ -912,20 +927,24 @@ function chiCan(L, size = 900) {
 
 // ---------- picking ----------
 const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let down = null;
+function canMai(h) {   // căn đang chỉ trên mặt bằng áp mái
+  const pk = h.object.userData.mai, P = pk && MB0[pk]; if (!P || !h.uv) return null; const x = h.uv.x, y = 1 - h.uv.y;
+  for (const [n, u] of Object.entries(P.units)) { let c = false; const p = u.p || []; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; if (c) return { n, pk } }
+  return null }
 function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mp, camera);
   const bh = ray.intersectObjects(badges.filter(b => b.sp.visible).map(b => b.sp))[0]; if (bh) return lots[bh.object.userData.lot];
   const th = ray.intersectObjects(towers.map(t => t.grp), true)[0], hit = ray.intersectObject(mesh)[0];
-  if (th && (!hit || th.distance < hit.distance)) return { tower: towers[th.object.userData.tower] };
+  if (th && (!hit || th.distance < hit.distance)) return { tower: towers[th.object.userData.tower], can: canMai(th) };
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; stopRot() });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower) selectTower(p.tower); else select(p, false) } down = null });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower) { if (p.can) { select(null); $('card').classList.remove('show'); openBH(p.tower.toa); bhSelN = p.can.n; bhRender(p.can.pk) } else selectTower(p.tower) } else select(p, false) } down = null });
 const tip = $('tip');
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  let L = pick(e); if (L && L.tower) { const T = L.tower; tip.innerHTML = `<b>${T.name}</b><span class="s">39 tầng${T.n ? ' · ' + T.n + ' căn còn hàng' : T.toa ? '' : ' · chưa có bảng hàng'}</span>`; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; canvas.style.cursor = 'pointer'; return }
+  let L = pick(e); if (L && L.tower) { const T = L.tower; tip.innerHTML = `<b>${T.name}${L.can ? ' · căn ' + L.can.n : ''}</b><span class="s">39 tầng${T.n ? ' · ' + T.n + ' căn còn hàng' : T.toa ? '' : ' · chưa có bảng hàng'}</span>`; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; canvas.style.cursor = 'pointer'; return }
   const old = lots[hov]; hov = L ? L.i : -1;
   if (old !== L) { if (old) paint(old); if (L) paint(L); colors.needsUpdate = true }
   if (!L) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return }
