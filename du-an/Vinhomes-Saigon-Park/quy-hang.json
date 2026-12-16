@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "06:10 16/12/2026",
+"updated": "09:56 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2266,12 +2266,14 @@
 },
 "AS82-51": {
 "src": [
-"Mega Realty"
+"Mega Realty",
+"VSR"
 ],
+"loai": "Liền kề",
 "dtxd": "184.1",
 "tcbg": "Giãn xây",
-"gia": 7194899373,
-"loai": "Liền kề",
+"huong": "Tây Nam",
+"quy": "Độc quyền VSR",
 "dt": "60"
 },
 "AS83-17": {
