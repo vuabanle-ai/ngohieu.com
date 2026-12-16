@@ -532,7 +532,7 @@ function ptgPng() {
  x.fillText('Phiếu tạm tính, số liệu chính xác theo HĐMB và CSBH của chủ đầu tư tại thời điểm ký.', P, y); y += 30;
  x.fillText(`Lập ngày ${new Date().toLocaleDateString('vi-VN')} · ngohieu.com/du-an/The-Parkland`, P, y);
  x.fillStyle = '#e31b23'; x.fillRect(0, H - 70, W, 70); x.fillStyle = '#fff'; x.font = '800 26px "Be Vietnam Pro",sans-serif';
- x.fillText('Ngô Hiếu – Có "hiếu" với nhà · Zalo 0914.669.669', P, H - 26);
+ x.fillText('Ngô Hiếu – Có "hiếu" với nhà · ngohieu.com', P, H - 26);
  return cv;
 }
 $('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ptgPA = +b.dataset.pa; drawPtg(); track('xem_ptg', { code: ptgCur && ptgCur.ma, pa: ptgPA }) };
