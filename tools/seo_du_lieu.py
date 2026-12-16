@@ -76,6 +76,8 @@ DU_AN = {
   'Vinhomes The Gallery 148 Giảng Võ, Ba Đình: sa bàn 3D 199 căn thấp tầng Little Gum, Soho, Ginza, diện tích, chính sách bán hàng.'),
 '/du-an/The-Parkland/': ('The Parkland Imperia Ocean City: bảng giá, quỹ căn, mặt bằng', 'The Parkland', 'Imperia Ocean City',
   'Bảng giá căn hộ The Parkland Imperia Ocean City (MIK, Ocean Park 2): quỹ căn Studio đến 3PN 8 tòa, bảng tầng, mặt bằng.'),
+'/du-an/Lumiere-Ocean-Crest/': ('Lumière Ocean Crest Ocean Park 2: bảng giá, mặt bằng, quỹ căn', 'Lumière Ocean Crest', 'Lumiere Ocean Crest',
+  'Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 973 căn The Rise 1, The Rise 2, bảng giá dự kiến, mặt bằng từng tầng.'),
 '/du-an/Le-Phenix-Sapa/': ('Le Phénix Sapa Ô Quý Hồ: sa bàn villa, TownVilla La Porte', 'Le Phénix Sapa', 'Le Phenix Sapa',
   'Le Phénix Sapa (Đồi chè Ô Quý Hồ, Lào Cai) của Eco Holdings: sa bàn 91 căn villa, TownVilla phân khu La Porte, sở hữu lâu dài.'),
 '/du-an/Gamuda-Central-Park/': ('Gamuda Central Park tháp Brighton: bảng giá, mặt bằng, quỹ căn', 'Gamuda Central Park', 'Gamuda City Yên Sở',

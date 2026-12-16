@@ -36,6 +36,52 @@ dict(
       ('Vinhomes Green City có bao nhiêu căn?','Có 4.572 căn thấp tầng, gồm 4.176 căn liền kề, shophouse và 396 biệt thự. Khu căn hộ 17 tòa chưa mở bán.'),
       ('Vinhomes Green City khi nào bàn giao?','Đợt nhà đầu dự kiến bàn giao quý IV/2026. Các căn giãn xây dự kiến bàn giao cuối 2027 đến đầu 2028.')]),
 dict(
+ dir='Lumiere-Ocean-Crest', name='Lumière Ocean Crest', short='Lumière Ocean Crest',
+ title='Lumière Ocean Crest: vị trí, mặt bằng, loại căn, tiến độ',
+ desc='Tổng quan Lumière Ocean Crest của Masterise Homes tại Ocean Park 2: 4 tòa 27 tầng, phân khu The Rise 973 căn, loại căn, diện tích, tiện ích, bàn giao.',
+ img='/du-an/Lumiere-Ocean-Crest/anh-ocean-crest.jpg', area='Vinhomes Ocean Park 2, Hưng Yên',
+ kv=[('Tên thương mại','LUMIÈRE Ocean Crest'),('Chủ đầu tư','Masterise Homes'),('Vị trí','Vinhomes Ocean Park 2, Ocean City, Hưng Yên'),('Tổng diện tích','44.443 m²'),('Quy mô','4 tòa, 27 tầng, 2 tầng hầm'),('Mật độ xây dựng','15,4%'),
+     ('Cảnh quan và mặt nước','37.736 m² cảnh quan, 1.675 m² mặt nước'),('Đang giới thiệu','Phân khu The Rise: The Rise 1 (498 căn) và The Rise 2 (475 căn)'),('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 3PN+, 4PN, Duplex, Penthouse'),('Bàn giao dự kiến','Quý 1/2028'),('Sở hữu','Lâu dài với người Việt Nam, theo thông tin mở bán')],
+ body='''
+<h2>Lumière Ocean Crest ở đâu?</h2>
+<p>Dự án nằm trong <a href="/du-an/vinhomes-ocean-park-2/tong-quan/">Vinhomes Ocean Park 2</a>, thuộc quần thể Ocean City, giữa hồ tạo sóng Wonder Wave Park và hồ bán đảo Ngọc Trai. Theo tài liệu chủ đầu tư, đi AEON Mall Long Biên khoảng 10 phút, hồ Hoàn Kiếm khoảng 15 phút, sân bay Nội Bài khoảng 30 phút.</p>
+<h2>Quy mô và phân khu The Rise</h2>
+<p>Dự án có 4 tòa xếp quanh công viên nội khu. Phân khu ra mắt đầu tiên là The Rise, gồm hai tòa. Hai tòa còn lại chưa mở bán.</p>
+<ul>
+<li><b>The Rise 1</b>: 498 căn từ tầng 3 đến tầng 26, tầng điển hình 21 căn.</li>
+<li><b>The Rise 2</b>: 475 căn từ tầng 4 đến tầng 26, tầng điển hình 21 căn.</li>
+<li>Tầng 23 đến tầng 26 có thêm căn 3PN+ và Duplex thông tầng.</li>
+</ul>
+<p>Bấm từng căn trên <a href="/du-an/Lumiere-Ocean-Crest/">sa bàn Lumière Ocean Crest</a> để xem vị trí, diện tích, hướng ban công và view.</p>
+<h2>Các loại căn hộ</h2>
+<p>Diện tích dưới đây là thông thủy, theo mặt bằng tầng của chủ đầu tư.</p>
+<ul>
+<li><b>Studio</b>: 30,3 đến 31,9 m²</li>
+<li><b>1PN và 1PN+</b>: 43,8 đến 48,2 m²</li>
+<li><b>2PN</b>: 62,9 đến 72,1 m²; <b>2PN+</b>: 79,1 đến 79,7 m²</li>
+<li><b>3PN</b>: 98,5 đến 103,7 m²; <b>3PN+</b>: 103,9 đến 121 m²</li>
+<li><b>4PN</b> có thang máy riêng: 134,9 đến 135 m²</li>
+<li><b>Duplex</b>: 177,9 và 182,7 m² tính cả hai tầng</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li>Bể bơi ngoài trời dài 50 m, bể bơi trẻ em, bể bơi thư giãn.</li>
+<li>Sân tennis, pickleball, sân đa năng, khu trượt ván, đường chạy bộ liên hoàn.</li>
+<li>Sân khấu trung tâm có mái che, khu nướng BBQ, vườn thú cưng.</li>
+<li>Trong nhà: phòng gym, yoga, thư viện, Business Lounge ở The Rise 1; bể bơi bốn mùa ở The Rise 2.</li>
+</ul>
+<h2>Tiêu chuẩn bàn giao</h2>
+<ul>
+<li>Cửa kính Low-E, trần thạch cao, sàn gỗ xương cá, điều hòa âm trần.</li>
+<li>Bếp Bosch gồm bếp từ, máy hút mùi, lò nướng, máy rửa bát.</li>
+<li>Thiết bị vệ sinh, phòng tắm Kohler, Duravit.</li>
+</ul>
+<h2>Giá và chính sách</h2>
+<p>Khoảng giá dự kiến theo từng loại căn, từng view và ba phương án thanh toán có trong mục Bảng giá trên <a href="/du-an/Lumiere-Ocean-Crest/">trang sa bàn</a>. Giá và chính sách thay đổi theo từng đợt, anh chị nên xin bản mới nhất trước khi đặt cọc.</p>''',
+ faq=[('Lumière Ocean Crest ở đâu?','Dự án nằm trong Vinhomes Ocean Park 2, Ocean City, tỉnh Hưng Yên, giữa hồ Wonder Wave Park và hồ bán đảo Ngọc Trai.'),
+      ('Lumière Ocean Crest có mấy tòa?','Có 4 tòa cao 27 tầng. Hai tòa đang giới thiệu là The Rise 1 với 498 căn và The Rise 2 với 475 căn.'),
+      ('Lumière Ocean Crest khi nào bàn giao?','Chủ đầu tư dự kiến bàn giao quý 1/2028.')]),
+dict(
  dir='vinhomes-ocean-park-2', name='Vinhomes Ocean Park 2 – The Empire', short='Vinhomes Ocean Park 2',
  title='Vinhomes Ocean Park 2 The Empire: vị trí, 8 phân khu, giá 2026',
  desc='Tổng quan Vinhomes Ocean Park 2 The Empire (Hưng Yên): quy mô 460ha, 8 phân khu thấp tầng, công viên tạo sóng Royal Wave Park, giá và quỹ căn mới.',
@@ -68,7 +114,7 @@ dict(
 </ul>
 <p>Xem thêm <a href="/am-thuc/vinhomes-ocean-park-2/">quán ăn ở Ocean Park 2</a> và <a href="/tien-ich/vinhomes-ocean-park-2/">tiện ích quanh nhà ở Ocean Park 2</a>.</p>
 <h2>Căn hộ trong Ocean Park 2</h2>
-<p>Ngoài thấp tầng, khu đô thị có dự án căn hộ <a href="/du-an/The-Parkland/">The Parkland – Imperia Ocean City</a> của MIK Group với các loại Studio, 1PN+, 2PN, 2PN+ và 3PN.</p>''',
+<p>Ngoài thấp tầng, khu đô thị có dự án căn hộ <a href="/du-an/The-Parkland/">The Parkland – Imperia Ocean City</a> của MIK Group với các loại Studio, 1PN+, 2PN, 2PN+ và 3PN, và <a href="/du-an/Lumiere-Ocean-Crest/">Lumière Ocean Crest</a> của Masterise Homes bên hồ Wonder Wave Park.</p>''',
  faq=[('Vinhomes Ocean Park 2 thuộc tỉnh nào?','Dự án thuộc địa bàn Văn Giang – Văn Lâm, tỉnh Hưng Yên, phía Đông Hà Nội.'),
       ('Vinhomes Ocean Park 2 rộng bao nhiêu?','Quy mô 460ha, có 8 phân khu thấp tầng: Sao Biển, Cọ Xanh, Chà Là, Kinh Đô, San Hô, Hải Âu, Đảo Dừa và Ngọc Trai.'),
       ('The Empire là dự án nào?','The Empire là tên thương mại của Vinhomes Ocean Park 2. Tên The Crown là của Vinhomes Ocean Park 3.')]),
