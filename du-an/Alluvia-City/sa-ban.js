@@ -739,15 +739,15 @@ for (const [n, t, d, p] of TI) { const [x, z] = PX(p), el = addLabel('ti', '', x
 // ---------- album tiện ích / mẫu nhà: bến du thuyền, clubhouse, biệt thự đảo BT300 ----------
 let GAL = null;
 async function openGal(k) {
-  if (!GAL) GAL = await fetch('gal/gal.json?v=1').then(r => r.json()).catch(() => ({})); const g = GAL[k]; if (!g) return;
+  if (!GAL) GAL = await fetch('gal/gal.json?v=4').then(r => r.json()).catch(() => ({})); const g = GAL[k]; if (!g) return;
   let el = $('gal'); if (!el) { el = document.createElement('div'); el.id = 'gal'; document.body.appendChild(el);
-    el.addEventListener('click', e => { if (e.target === el || e.target.closest('.x')) el.classList.remove('show'); const t = e.target.closest('[data-i]'); if (t) show(+t.dataset.i) });
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('.x')) el.classList.remove('show'); const t = e.target.closest('[data-i]'); if (t) show(+t.dataset.i); const r = e.target.closest('[data-g]'); if (r) openGal(r.dataset.g) });
     addEventListener('keydown', e => { if (!el.classList.contains('show')) return; if (e.key === 'Escape') el.classList.remove('show'); if (e.key === 'ArrowRight') show(el._i + 1); if (e.key === 'ArrowLeft') show(el._i - 1) }) }
   const show = i => { const n = el._g.img.length; i = (i + n) % n; el._i = i; el.querySelector('.big img').src = 'gal/' + el._g.img[i]; el.querySelector('.big span').textContent = (i + 1) + ' / ' + n;
     el.querySelectorAll('.th img').forEach((t, j) => t.classList.toggle('on', j === i)) };
   el._g = g;
   el.innerHTML = `<div class="box"><button class="x" aria-label="Đóng">×</button><div class="big"><img alt="${g.t}"><button class="pv" data-i="-1">‹</button><button class="nx" data-i="1">›</button><span></span></div>
-   <div class="side"><b>${g.t}</b><dl>${g.info.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><small>${g.note || ''}</small>
+   <div class="side"><b>${g.t}</b><dl>${g.info.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><small>${g.note || ''}</small>${(g.rel || []).map(([k, t]) => `<button class="rel" data-g="${k}">${t}</button>`).join('')}
    <div class="th">${g.img.map((u, j) => `<img loading="lazy" src="gal/${u.replace('.jpg', '-s.jpg')}" data-i="${j}" alt="">`).join('')}</div></div></div>`;
   el.querySelector('.pv').dataset.i = ''; el.querySelector('.nx').dataset.i = '';
   el.querySelector('.pv').onclick = e => { e.stopPropagation(); show(el._i - 1) }; el.querySelector('.nx').onclick = e => { e.stopPropagation(); show(el._i + 1) };
@@ -757,7 +757,7 @@ window.openGal = openGal;
 function centerMark(name, x, z, dist, cls = '', sub = '', st = 'Đang mở bán', zk = null, minD = 0, maxD = 1700) {
   const el = addLabel('zone ctr' + cls, '', x, 30, z, minD, maxD); el.title = 'Bấm để xem 3D xoay quanh ' + name;
   el.innerHTML = `<i>${st}</i><b>${name}</b><span>${sub ? sub + ' · ' : ''}<u>Xem 3D ⟳</u></span>`;
-  const gk = /Bến du thuyền/.test(name) ? 'ben' : /Royal/.test(name) ? 'bt300' : null;
+  const gk = /Bến du thuyền/.test(name) ? 'ben' : zk === 'TK4' ? 'onsen' : null;
   if (gk) el.querySelector('span').insertAdjacentHTML('beforeend', ' · <u class="al">Xem ảnh ▸</u>');
   el.onclick = e => { e.stopPropagation(); if (gk && e.target.closest('.al')) { openGal(gk); return } setFocus(zk); orbitAt(x, z, dist); if (cls.includes('alm')) openBH(); if (gk) openGal(gk) };
 }
