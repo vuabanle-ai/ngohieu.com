@@ -89,18 +89,17 @@ button.gui:disabled{opacity:.6}
    <div><label>Tên chủ *</label><input type="text" name="chu" maxlength="80" required autocomplete="name" placeholder="VD: Nguyễn Văn An"></div>
    <div><label>Số điện thoại chủ *</label><input type="tel" name="sdtc" maxlength="20" required autocomplete="tel" placeholder="09xx xxx xxx"></div>
   </div>
-  <label class="chk"><input type="checkbox" name="tv"> <span>Tôi đồng ý để Ngô Hiếu liên hệ tư vấn mua, bán, thuê nhà đất (không bắt buộc, báo dừng lúc nào cũng được).</span></label>
  </div>
  <label class="chk"><input type="checkbox" name="dy" required> Tôi là chủ quán hoặc được quán đồng ý, ảnh do quán tự chụp, và đồng ý cho ngohieu.com đăng thông tin này.</label>
  <button class="gui" type="submit" id="gui">Gửi đăng ký</button>
  <div class="tb" id="tb"></div>
- <p class="note">Tên và số điện thoại chủ quán không công khai, chỉ Ngô Hiếu xem để liên hệ xác minh. Ngô Hiếu chỉ gọi tư vấn nhà đất khi anh/chị tích đồng ý ở trên. Cần hỗ trợ: <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo</a>.</p>
+ <p class="note">Tên và số điện thoại chủ quán không công khai, chỉ Ngô Hiếu xem để liên hệ xác minh. Cần hỗ trợ: <a href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo</a>.</p>
 </form>
 </main>
 <script src="/am-thuc/data.js?v=52"></script>
 <script src="/tien-ich/loai.js?v=1"></script>
-<script src="/assets/ngon-ngu.js?v=12"></script>
-<script src="/assets/dich-dang-ky.js?v=4"></script>
+<script src="/assets/ngon-ngu.js?v=13"></script>
+<script src="/assets/dich-dang-ky.js?v=5"></script>
 <script type="module">
 import { FIREBASE } from '/firebase-config.js?v=2';
 const $ = id => document.getElementById(id), f = $('f');
@@ -173,12 +172,12 @@ f.onsubmit = async e => {
       mon: f.mon.value.trim().slice(0, 2000), gio: f.gio.value.trim().slice(0, 80), sdt: sdt.slice(0, 20), web: f.web.value.trim().slice(0, 300),
       ship: f.ship.checked, gc: f.gc.value.trim().slice(0, 1000), bia: BIA, anh: ANH, menu: MENU, tt: 'cho', t: F.serverTimestamp()
     };
-    const chu = f.chu.value.trim().slice(0, 80), tv = f.tv.checked;
+    const chu = f.chu.value.trim().slice(0, 80), tv = false; // form không còn hỏi đồng ý nhận tư vấn nhà đất
     try { await F.addDoc(F.collection(db, 'quan_dk'), { ...phieu, chu, sdtc: sdtc.slice(0, 20), tv }); }
     catch (er) {
       // Quy tắc Firestore bản cũ chưa có 3 ô chu, sdtc, tv: ghi tạm vào ô ghi chú để không mất liên hệ
       if (er.code !== 'permission-denied') throw er;
-      await F.addDoc(F.collection(db, 'quan_dk'), { ...phieu, gc: ('[Chủ: ' + chu + ' – ' + sdtc + ' – ' + (tv ? 'đồng ý' : 'KHÔNG đồng ý') + ' nhận tư vấn nhà đất] ' + phieu.gc).slice(0, 1000) });
+      await F.addDoc(F.collection(db, 'quan_dk'), { ...phieu, gc: ('[Chủ: ' + chu + ' – ' + sdtc + '] ' + phieu.gc).slice(0, 1000) });
     }
     f.reset(); ANH = []; veAnh(); BIA = []; veBia(); MENU = []; veMenu(); moTa();
     tb(DK('✅ Đã gửi! Ngô Hiếu sẽ xem và đăng quán lên bản đồ ẩm thực trong 1–2 ngày. Cảm ơn anh/chị.'), true);

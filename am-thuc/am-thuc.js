@@ -531,6 +531,7 @@
     $('#q').placeholder = T('tim');
     NN.tinh(H1, T('h1_at', { k: esc(K.ten) })); NN.tinh(TAG, T('tag_at'));
     NN.tinh($('#intro'), lang === 'vi' ? '' : T('intro_at', { k: esc(K.ten) }));
+    NN.tinh($('#dkTo b'), T('hub_at_cta1h')); NN.tinh($('#dkTo small'), T('hub_at_cta1p')); NN.tinh($('#dkTo .nut'), T('hub_at_cta1b'));
     NN.tinh(document.querySelector('main .note'), T('note_at', { d: esc(AT_CAPNHAT) }));
     NN.tinh(document.querySelector('.cta h2'), T('cta_at_h')); NN.tinh(document.querySelector('.cta p'), T('cta_p', { k: esc(K.ten) }));
     NN.tinh($('#sb'), '🏢 ' + T('nav_da')); NN.tinh($('#fbMo'), T('fbmo'));
