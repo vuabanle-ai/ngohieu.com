@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:06 16/12/2026",
+"updated": "10:16 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -13220,6 +13220,7 @@
 "src": [
 "5S",
 "Bighomes",
+"Home Plus",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -13275,6 +13276,10 @@
 "src": "5S",
 "gia": 17075594386,
 "tcbg": "Liền kề"
+},
+{
+"src": "Home Plus",
+"gia": 17075594386
 },
 {
 "src": "Novasky",
