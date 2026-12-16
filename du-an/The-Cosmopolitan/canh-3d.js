@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const FH = 3.3, HD = 4.5, RAD = Math.PI / 180, DE = 4, NOC = 45;          // 4 tầng khối đế cao 4,5 m, tầng căn hộ 3,3 m (dựng minh họa)
 export const caoDo = n => n <= DE + 1 ? (n - 1) * HD : DE * HD + (n - DE - 1) * FH;
-// số tầng ghi trong mã căn: tầng 13 là 12A, tầng 14 là 15A
-export const tenTang = n => n === 13 ? '12A' : n === 14 ? '15A' : String(n).padStart(2, '0');
+// số tầng ghi trong mã căn: tầng 7 là 08A, tầng 13 là 12A, tầng 14 là 15A
+export const tenTang = n => n === 7 ? '08A' : n === 13 ? '12A' : n === 14 ? '15A' : String(n).padStart(2, '0');
 export const MAU = { con: 0x1fc56c, check: 0xf5b21c, ban: 0x7f858c };
 export const MAU_LOAI = { 'Studio': 0xb98a5c, '1PN': 0xd9b878, '1PN+1': 0xe6d8bd, '2PN': 0x9cc7a4, '3PN': 0xcf9184 };
 
