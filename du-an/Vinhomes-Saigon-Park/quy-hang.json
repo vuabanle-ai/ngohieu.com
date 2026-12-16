@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:26 16/12/2026",
+"updated": "11:41 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -6678,6 +6678,11 @@
 "tcbg": "Thô",
 "huong": "Tây",
 "gia": 6028192463,
+"bg": {
+"tttd": 5997000000,
+"tts": 5546000000,
+"vay": 6208000000
+},
 "quy": "Độc quyền Newstarland",
 "offers": [
 {
