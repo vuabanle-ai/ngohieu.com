@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:36 16/12/2026",
+"updated": "08:41 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6804,6 +6804,11 @@
 "src": "Đất Việt",
 "gia": 23962996815,
 "tcbg": "Song lập"
+},
+{
+"src": "Novasky",
+"gia": 23963000000,
+"tcbg": "Thô"
 }
 ]
 },
@@ -12782,7 +12787,8 @@
 },
 {
 "src": "Novasky",
-"gia": 27391000000
+"gia": 27391000000,
+"tcbg": "Thô ko thang"
 }
 ],
 "why": "bảng hàng ghi Check admin"
