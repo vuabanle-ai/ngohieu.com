@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:31 16/12/2026",
+"updated": "09:51 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -11083,6 +11083,53 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
 },
+"KĐ-270": {
+"src": [
+"Bighomes",
+"MD Land",
+"Novasky",
+"Queen Land",
+"Tân Hương Phát",
+"Tân Thời Đại",
+"VHS",
+"VSL"
+],
+"loai": "KĐ-270",
+"dt": "75.0",
+"dtxd": "311.6",
+"tcbg": "Shophouse",
+"huong": "Thô",
+"gia": 15930708915,
+"quy": "Độc quyền Tân Hương Phát",
+"offers": [
+{
+"src": "MD Land",
+"gia": 15930708915,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Queen Land",
+"gia": 15930708915,
+"tcbg": "Shophouse"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 15930708915,
+"tcbg": "Shophouse"
+},
+{
+"src": "VHS",
+"gia": 15930708915,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Tân Hương Phát",
+"gia": 15930708915,
+"tcbg": "Shophouse"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Novasky, Queen Land, Tân Thời Đại, VSL bôi đỏ"
+},
 "KĐ-272": {
 "src": [
 "5S",
@@ -12412,7 +12459,7 @@
 {
 "src": "Tân Hương Phát",
 "gia": 25063858247,
-"tcbg": "Shophouse"
+"tcbg": "Thô có thang"
 },
 {
 "src": "Novasky",
@@ -12420,7 +12467,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land, Tân Hương Phát, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng MD Land, Tân Thời Đại, VSL bôi đỏ"
 },
 "SB-25": {
 "src": [
@@ -13144,6 +13191,53 @@
 }
 ],
 "why": "bảng hàng ghi Check admin"
+},
+"VX3-99": {
+"src": [
+"Bighomes",
+"Novasky",
+"Queen Land",
+"Tân Hương Phát",
+"Tân Thời Đại",
+"VHS",
+"VSL",
+"Đất Việt"
+],
+"loai": "VX3-99",
+"dt": "90.0",
+"dtxd": "345.3",
+"tcbg": "Liền kề",
+"huong": "Thô",
+"gia": 17075594386,
+"quy": "Độc quyền Tân Hương Phát",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 15970870894,
+"tcbg": "Liền kề"
+},
+{
+"src": "VHS",
+"gia": 15970870894,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Hương Phát",
+"gia": 15970870894,
+"tcbg": "Thô"
+},
+{
+"src": "Queen Land",
+"gia": 17075594386,
+"tcbg": "Liền kề"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 17075594386,
+"tcbg": "Liền kề"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng MD Land, Novasky, Queen Land, Tân Thời Đại bôi đỏ"
 },
 "VX4-153": {
 "src": [
@@ -16613,15 +16707,6 @@
 "tcbg": "Thô có thang",
 "gia": 22291157975
 },
-"KĐ-270": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL",
-"loai": "Shophouse",
-"dt": "75.0",
-"dtxd": "311.6",
-"tcbg": "Thô có thang",
-"gia": 15930708915
-},
 "KĐ-35": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -19797,15 +19882,6 @@
 "dt": "90.0",
 "dtxd": "344.0",
 "gia": 15214377674
-},
-"VX3-99": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại",
-"loai": "Liền kề",
-"dt": "90.0",
-"dtxd": "345.3",
-"tcbg": "Thô",
-"gia": 15970870894
 },
 "VX4-101": {
 "since": "26/11/2026",
