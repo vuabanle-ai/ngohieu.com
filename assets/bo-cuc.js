@@ -55,7 +55,7 @@
     const THU = ['Tổng quan', 'Vị trí', 'Phân khu', 'Mặt bằng', 'Quỹ căn', 'Biến động quỹ hàng', 'Check hàng', 'Đã bán', 'Tiện ích', 'Hình ảnh', 'Tiến độ', 'CSBH', 'Tài liệu', 'Hỏi đáp', 'Tin tức'], thu = t => { const i = THU.indexOf(t); return i < 0 ? 50 : i };
     TD = TD.filter(([t], i) => TD.findIndex(x => x[0] === t) === i).sort((a, b) => thu(a[0]) - thu(b[0])).slice(0, 14);
     const m = TD.map(x => x[0]).join('|'); if (m === cu) return; cu = m; muc.textContent = '';
-    TD.forEach(([t, , ic], i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = (IC[ic] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>` : '') + '<span></span>'; b.lastChild.textContent = t; b.onclick = () => typeof TD[i][1] === 'string' ? (location.href = TD[i][1]) : toi(TD[i][1]); muc.append(b) });
+    TD.forEach(([t, , ic], i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = (IC[ic] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>` : '') + '<span></span>'; b.lastChild.textContent = t; if (t.split(' ').length >= 4) b.classList.add('d2'); b.onclick = () => typeof TD[i][1] === 'string' ? (location.href = TD[i][1]) : toi(TD[i][1]); muc.append(b) });
   };
 
   // danh sách dài: hiện trước một phần, bấm để xem hết (không còn khung cuộn lồng trong trang)
