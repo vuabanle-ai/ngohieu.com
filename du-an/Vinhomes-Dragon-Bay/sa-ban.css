@@ -55,3 +55,4 @@ ul.ds{columns:2;column-gap:28px;margin:0 0 18px;padding-left:20px}ul.ds li{paddi
 #card .bv img{height:auto;max-height:290px}
 @media(max-width:900px){.khu{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){ul.ds{columns:1}}
 .dsm{max-height:236px;overflow-y:auto}#panel>#cn{padding:11px 16px;background:#3b4045;color:#fff;font-size:15px;border:0}
+.leaflet-mb-pane canvas{width:257px!important;height:257px!important}

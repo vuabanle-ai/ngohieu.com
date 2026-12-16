@@ -22,12 +22,14 @@ L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'T
 map.attributionControl.setPrefix(false);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
-const MB = L.imageOverlay('mat-bang-ve-tinh.webp?v=1', D.khung, { pane: 'mb' });
+let MB = null, dam = 1; // lớp mặt bằng vẽ nét, chỉ nạp khi bấm nút Mặt bằng
+const hienMB = async () => { MB ??= await (await import('./mat-bang.js?v=1')).default(map, { pane: 'mb', bounds: D.khung, minZoom: 13, maxZoom: 21, keepBuffer: 1 }); MB.setOpacity(dam); xemMB ? MB.addTo(map) : MB.remove() };
 let chon = null, xemMB = false; const loc = { u: null, t: null, h: null, v: null };
 const hop = c => (loc.u == null || khu(c) === loc.u) && (loc.t == null || nhomMT(c.k) === loc.t) && (loc.h == null || nhomH(c) === loc.h) && (loc.v == null || c.v === loc.v);
 const kieu = c => {
   const q = QH[c.m], t = q && TT[q.tt], on = hop(c), s = c === chon;
-  return { color: xemMB && !s ? '#3b4045' : '#fff', weight: s ? 4 : 1, opacity: on || s ? (xemMB && !s ? .25 : 1) : .3, fillColor: t ? t[1] : KHU[khu(c)][1], fillOpacity: s ? .1 : !on ? .04 : t ? .65 : xemMB ? (c === chon ? 0 : .02) : .34 };
+  if (xemMB) return { color: '#e41b23', weight: s ? 4 : 0, opacity: s ? 1 : 0, fillColor: !on ? '#fff' : t ? t[1] : '#fff', fillOpacity: s ? .05 : !on ? .78 : t ? .6 : .01 };
+  return { color: '#fff', weight: s ? 4 : 1, opacity: on || s ? 1 : .3, fillColor: t ? t[1] : KHU[khu(c)][1], fillOpacity: s ? .1 : !on ? .04 : t ? .65 : .34 };
 };
 // góc xoay chữ theo chiều sâu lô để mã căn nằm gọn trong lô 6 x 15 m
 const xoay = h => { let a = h - 90; while (a > 90) a -= 180; while (a < -90) a += 180; return a };
@@ -36,7 +38,7 @@ for (const c of CAN) {
   c.o = L.polygon(c.p, kieu(c)).addTo(map).on('click', () => mo(c.m));
   c.o.bindTooltip(ban ? `<b>${esc(gia(q.gia))}</b>` : `<b class="n1" ${r}>${c.m.slice(5)}</b><b class="n2" ${r}>${c.m}</b>`, { permanent: true, direction: 'center', className: 'ma' + (ban ? ' gia ' + (q.tt === 'check' ? 'check' : '') : '') });
 }
-L.polygon(D.club, { color: '#fff', weight: 1.5, fillColor: '#3b4045', fillOpacity: .35, interactive: false }).addTo(map);
+const CLUB = L.polygon(D.club, { color: '#fff', weight: 1.5, fillColor: '#3b4045', fillOpacity: .35, interactive: false }).addTo(map);
 const nhan = (x, cl) => L.tooltip({ permanent: true, direction: 'center', className: cl, interactive: false }).setLatLng(x.p).setContent(esc(x.t));
 D.day.forEach(x => nhan(x, 'day').addTo(map));
 const TI = L.layerGroup(D.tienIch.map(x => nhan(x, 'ti'))).addTo(map);
@@ -46,9 +48,9 @@ map.on('zoomend', chu); toan(); chu();
 new ResizeObserver(() => { map.invalidateSize() }).observe($('#khung'));
 const ve = () => CAN.forEach(c => c.o.setStyle(kieu(c)));
 
-const doiNen = v => { xemMB = v; $('#bm').classList.toggle('on', v); $('#bv').classList.toggle('on', !v); $('#mo').hidden = !v; v ? MB.addTo(map) : MB.remove(); ve(); chu() };
+const doiNen = v => { xemMB = v; $('#bm').classList.toggle('on', v); $('#bv').classList.toggle('on', !v); $('#mo').hidden = !v; CLUB.setStyle({ opacity: v ? 0 : 1, fillOpacity: v ? 0 : .35 }); hienMB(); ve(); chu() };
 $('#bm').onclick = () => doiNen(true); $('#bv').onclick = () => doiNen(false);
-$('#mo input').oninput = e => MB.setOpacity(e.target.value / 100);
+$('#mo input').oninput = e => { dam = e.target.value / 100; MB?.setOpacity(dam) };
 $('#bt').onclick = e => { const on = map.hasLayer(TI); on ? TI.remove() : TI.addTo(map); e.target.classList.toggle('on', !on); e.target.setAttribute('aria-pressed', !on) };
 $('#br').onclick = toan;
 const kh = $('#khung'); if (!kh.requestFullscreen) $('#bf').hidden = true;
