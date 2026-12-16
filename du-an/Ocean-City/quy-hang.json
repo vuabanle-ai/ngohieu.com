@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:31 16/12/2026",
+"updated": "12:01 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1052,17 +1052,32 @@
 },
 "KĐ6-34": {
 "src": [
+"Mayhomes",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "170.0",
 "dtxd": "399.7",
 "tcbg": "Thô",
+"huong": "Đông - Bắc",
 "gia": 32398908220,
 "bg": {
+"tttd": 29189000000,
 "tts": 27011000000,
-"vay": 30205000000
+"vay": 30206000000
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 32398908220,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 32398908220,
+"tcbg": "Thô"
 }
+]
 },
 "KĐ6-38": {
 "src": [
@@ -1094,6 +1109,7 @@
 "KĐ6-40": {
 "src": [
 "MD Land",
+"Mayhomes",
 "Đất Việt"
 ],
 "loai": "BTSL - Shop",
@@ -1109,6 +1125,11 @@
 },
 "quy": "Độc quyền MD Land",
 "offers": [
+{
+"src": "Mayhomes",
+"gia": 29861455156,
+"tcbg": "Thô"
+},
 {
 "src": "MD Land",
 "gia": 29861455156,
@@ -3270,17 +3291,32 @@
 },
 "NT2-72": {
 "src": [
+"Mayhomes",
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
 "dt": "140.0",
 "dtxd": "338.4",
 "tcbg": "Thô",
+"huong": "Tây - Nam",
 "gia": 32475157915,
 "bg": {
-"tts": 27073000000,
+"tttd": 29257000000,
+"tts": 27074000000,
 "vay": 30276000000
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 32475157915,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 32475157915,
+"tcbg": "Thô"
 }
+]
 },
 "NT2-78": {
 "src": [
@@ -9892,6 +9928,7 @@
 },
 "ĐLBM-40": {
 "src": [
+"Mayhomes",
 "Novasky",
 "Đất Việt"
 ],
@@ -9899,7 +9936,7 @@
 "dt": "120.0",
 "dtxd": "464.0",
 "tcbg": "Thô",
-"huong": "TN",
+"huong": "Tây Nam",
 "gia": 27892000000,
 "bg": {
 "tts": 24404000000,
@@ -9914,6 +9951,11 @@
 {
 "src": "Novasky",
 "gia": 27892000000,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 27892083473,
 "tcbg": "Thô"
 }
 ]
