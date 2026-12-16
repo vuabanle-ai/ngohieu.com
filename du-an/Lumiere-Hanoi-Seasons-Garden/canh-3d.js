@@ -137,8 +137,8 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     for (const u of o.o) { const n = u.ids.indexOf(i); if (n < 0) continue; const tt = u.tt[n], ma = `${o.k === 'L1' ? 'HH-A' : 'HH-B'}-${o.d.tang[i][0]}-${nh.c[u.j]}`;
       const ge = new THREE.ShapeGeometry(hinh(lui(u.p, .15))); ge.rotateX(-Math.PI / 2);
       const ph = new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ color: tt === 'con' ? 0x18b862 : tt === 'check' ? 0xf2b51f : 0x30353a, transparent: true, opacity: tt === 'ban' ? .5 : .34, depthWrite: false, toneMapped: false })); ph.position.y = .12; ph.renderOrder = 3; ph.userData = { ma }; mb.add(ph); tam.push(ph);
-      const [cx, cz] = u.mep.p, con = tt === 'con', L = chu(con ? `${nh.c[u.j]} · ${gia(v[u.j])}` : nh.c[u.j], { cao: 1, pad: con ? 16 : 14, nen: con ? '#0f7a43' : tt === 'check' ? '#a87700' : 'rgba(40,44,48,.82)' });
-      L.position.set(cx, .3, cz); L.userData = { ma }; mb.add(L); nhan.push({ L, n: u.mep.n, con, tl: L.scale.x, px: con ? (hep ? 17 : 24) : (hep ? 13 : 18), met: con ? (hep ? 5.6 : 4.2) : hep ? 4.2 : 3.2 }) }
+      const [cx, cz] = u.mep.p, con = tt === 'con', L = chu(con ? `${nh.c[u.j]} · ${gia(v[u.j])} tỷ` : nh.c[u.j], { cao: 1, pad: con ? 16 : 14, nen: con ? '#0f7a43' : tt === 'check' ? '#a87700' : 'rgba(40,44,48,.82)' });
+      L.position.set(cx, .3, cz); L.userData = { ma }; mb.add(L); nhan.push({ L, n: u.mep.n, con, tl: L.scale.x, px: con ? (hep ? 15.5 : 24) : (hep ? 13 : 18), met: con ? (hep ? 5.6 : 4.2) : hep ? 4.2 : 3.2 }) }
     nhan.sort((a, b) => b.con - a.con);
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nhan.length * 6), 3)); const dc = new Float32Array(nhan.length * 6);
     nhan.forEach((x, i) => { const c = new THREE.Color(x.con ? 0x0f7a43 : 0x33383d); for (const k of [0, 3]) c.toArray(dc, i * 6 + k) }); dg.setAttribute('color', new THREE.BufferAttribute(dc, 3));
@@ -153,7 +153,7 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
       const ch = Math.min(x.px, x.met / mpp), cw = ch * x.tl; x.L.scale.set(cw * mpp, ch * mpp, 1);
       v2.set(v1.x + x.n[0], v1.y, v1.z + x.n[1]).project(cam); v1.project(cam); const ax = v1.x * w / 2, ay = v1.y * h / 2; let dx = v2.x * w / 2 - ax, dy = v2.y * h / 2 - ay; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
       const toi = Math.max(Math.abs(dx), Math.abs(dy)), kx = dx / toi * cw / 2, ky = dy / toi * ch / 2; let ox, oy, g = ch * .3;
-      for (let n = 0; n < 40; n++, g += 3) { ox = kx + dx * g; oy = ky + dy * g; const X = ax + ox, Y = ay + oy; if (!dat.some(d => Math.abs(d[0] - X) < (d[2] + cw) / 2 + 2 && Math.abs(d[1] - Y) < (d[3] + ch) / 2 + 2)) break }
+      for (let n = 0; n < 90; n++, g += 3) { ox = kx + dx * g; oy = ky + dy * g; const X = ax + ox, Y = ay + oy; if (!dat.some(d => Math.abs(d[0] - X) < (d[2] + cw) / 2 + 2 && Math.abs(d[1] - Y) < (d[3] + ch) / 2 + 2)) break }
       dat.push([ax + ox, ay + oy, cw, ch]); x.L.center.set(.5 - ox / cw, .5 - oy / ch);
       P.setXYZ(i * 2, x.L.position.x, x.L.position.y, x.L.position.z); v2.set((ax + ox) * 2 / w, (ay + oy) * 2 / h, v1.z).unproject(cam); mb.worldToLocal(v2); P.setXYZ(i * 2 + 1, v2.x, v2.y, v2.z);
     }); P.needsUpdate = true;
@@ -171,7 +171,7 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     const s = t => { const k = Math.min(1, Math.max(0, (t - t0) / 700)), e = k < .5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2; ctl.target.lerpVectors(a, c, e); cam.position.lerpVectors(b, d, e); can(); if (k < 1) bay = requestAnimationFrame(s) }; bay = requestAnimationFrame(s) }
   function gocNhin(k, ngay) {
     const as = cam.aspect, vg = Math.tan(cam.fov * Math.PI / 360);
-    if (cat) { const o = T[cat.k], y = caoDo(cat.f) + FH, w = o.g.w / o.g.ppm, h = o.g.h / o.g.ppm, cx = o.g.x + w / 2, cz = o.g.z + h / 2, D = Math.max(w / 2 / (vg * as * (1 - (W() < 700 ? 128 : 250) / W())), h / 2 / (vg * (1 - 150 / H()))) * 1.04;
+    if (cat) { const o = T[cat.k], y = caoDo(cat.f) + FH, w = o.g.w / o.g.ppm, h = o.g.h / o.g.ppm, cx = o.g.x + w / 2, cz = o.g.z + h / 2, D = Math.max(w / 2 / (vg * as * (1 - (W() < 700 ? 142 : 250) / W())), h / 2 / (vg * (1 - 150 / H()))) * 1.04;
       cam.setViewOffset(W(), H(), W() < 700 ? (cat.k === 'L1' ? 6 : 62) : as < .9 ? 34 : 0, as < .9 ? H() * .06 : 0, W(), H()); return bayToi([cx, y, cz], [cx, y + D * .94, cz + D * .34], ngay) }
     cam.clearViewOffset(); const L = k && T[k], g = L ? [L.g.x + L.giua[0], 84, L.g.z + L.giua[1]] : [(T.L1.g.x + T.L2.g.x + 80) / 2, 84, T.L1.g.z + 40], dd = Math.max(L ? 365 : 430, (L ? 74 : 110) / (vg * as));
     bayToi(g, [g[0] + (k === 'L1' ? -.5 : k === 'L2' ? .7 : .4) * dd, g[1] + dd * .34, g[2] - dd * (k === 'L2' ? .62 : .84)], ngay);
