@@ -255,7 +255,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <div class="o"><small>Thời Đại &amp; Hưng Thịnh · diện tích 60 m²</small><b class="so">Chỉ từ 6,8 tỷ</b><small>Đã gồm VAT, chính sách bán hàng và chi phí xây dựng</small></div>
  <div class="o"><small>Thời Đại &amp; Hưng Thịnh · diện tích 72–74 m²</small><b class="so">Chỉ từ 7,9 tỷ</b><small>Đã gồm VAT, chính sách bán hàng và chi phí xây dựng</small></div>
  <div class="o uu"><small>Quà tặng Early Bird</small><b class="so">100 triệu</b><small>Giá công bố chưa áp dụng chiết khấu, quà tặng và chưa gồm kinh phí bảo trì</small></div>
- <div class="o uu"><small>Thanh toán sớm</small><b class="so">Chiết khấu 8%</b><small>Trên giá trị đất</small></div>
+ <div class="o uu"><small>Thanh toán sớm</small><b class="so">Chiết khấu 8%</b><small>Trên giá trị đất · áp dụng cả quỹ căn xây thô và giãn xây</small></div>
 </div>
 <p class="ghi">Giá khảo sát không áp dụng cho các căn đặc biệt: căn góc, áp góc, xẻ khe. Đặt cọc: liền kề 100 triệu/căn, biệt thự 200 triệu/căn.</p>
 
@@ -278,7 +278,7 @@ vay:[...A,['70%','Ngân hàng giải ngân','T+30 ngày'],['5%','Bàn giao','12/
 gian:{chuan:[...A,['15%','Tiền đất','T+2 tháng'],['15%','Tiền đất','T+4 tháng'],['15%','Tiền đất','T+6 tháng'],['30%','Tiền đất','12/2027'],...X,BG('20%')],
 som:[...A,['70%','Tiền đất','T+30 ngày'],...X,BG('20% + 5% đất')],
 vay:[...A,['70%','Ngân hàng giải ngân','T+30 ngày'],...X,BG('20% + 5% đất')]}},
-G={chuan:'',som:'Thanh toán sớm được chiết khấu 8% trên giá trị đất.',vay:'Ngân hàng hỗ trợ vay tối đa 70%, lãi suất 0% trong 18, 24 hoặc 36 tháng; giá bán cộng thêm lần lượt 3,5%, 8% hoặc 19,5% theo phương án lãi suất 0%.'};
+G={chuan:'',som:'Thanh toán sớm được chiết khấu 8% trên giá trị đất (áp dụng cả quỹ căn xây thô và giãn xây).',vay:'Ngân hàng hỗ trợ vay tối đa 70%, lãi suất 0% trong 18, 24 hoặc 36 tháng; giá bán cộng thêm lần lượt 3,5%, 8% hoặc 19,5% theo phương án lãi suất 0%.'};
 let q='tho',p='chuan';const tl=document.getElementById('kpTL'),gh=document.getElementById('kpGhi');
 const ve=()=>{tl.innerHTML=D[q][p].map(([a,b,c,k])=>`<div class="${k||''}"><b>${a}</b><span>${b||'&nbsp;'}</span><i>${c}</i></div>`).join('');gh.textContent=(q=='gian'?'Giãn xây 18 tháng: thanh toán tiền đất trước, tiền xây từ tháng T+16. ':'')+G[p]};
 document.getElementById('kpQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;q=b.dataset.q;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));ve()};
