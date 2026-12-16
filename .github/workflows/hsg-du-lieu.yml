@@ -1,0 +1,37 @@
+name: HSG tải dữ liệu nháp
+on:
+  push:
+    branches: [hsg-du-lieu]
+    paths: ['.github/workflows/hsg-du-lieu.yml']
+permissions:
+  contents: write
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils imagemagick
+      - run: |
+          mkdir -p _hsg && cd _hsg
+          S=1J6acx6bWNtfTMP5hKCPrjwySri3-9Wmo8OL5gIztyKg
+          curl -sL "https://docs.google.com/spreadsheets/d/$S/htmlview" -o view.html
+          grep -oE 'name: "[^"]*", pageUrl: "[^"]*"' view.html | sed 's/\\//g' > tabs.txt || true
+          grep -oE 'gid(=|\\x3d|: ")[0-9]+' view.html | grep -oE '[0-9]+$' | sort -u > gids.txt
+          for g in $(cat gids.txt); do curl -sL "https://docs.google.com/spreadsheets/d/$S/htmlview/sheet?headers=false&gid=$g" -o tab-$g.html; done
+          t(){ curl -sL "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t" -o "$2"; file "$2"; }
+          mkdir -p /tmp/p
+          t 1conHeLIdZ15xiyUimDwL5bet3Ygoob5m /tmp/p/L1.pdf
+          t 1eVZ5tqSPmt3xhDFxOeLe6ou59v6OpHi7 /tmp/p/L2.pdf
+          t 1w2dgy681VGwRdV6e2WFTPVnTPSQs323o /tmp/p/GT.pdf
+          t 1BhelFxaMQtCUEldXrbAlniZLLYHO3e8B /tmp/p/tmb.png
+          t 1mRhOCWmwiq_F8LSHiqUqONo5It27qys0 /tmp/p/quyL2.png
+          for k in L1 L2 GT; do
+            pdfinfo /tmp/p/$k.pdf > $k.info; pdftotext -layout /tmp/p/$k.pdf $k.txt; pdftotext -bbox /tmp/p/$k.pdf $k.bbox.html; pdfimages -list /tmp/p/$k.pdf > $k.images
+            pdftoppm -jpeg -jpegopt quality=88 -scale-to 3600 /tmp/p/$k.pdf $k || true
+          done
+          convert /tmp/p/tmb.png -quality 92 tmb.jpg; convert /tmp/p/quyL2.png -quality 88 quyL2.jpg
+          identify *.jpg; du -sh .
+      - run: |
+          git config user.name "ngohieu-bot"; git config user.email "ngohieu-bot@users.noreply.github.com"
+          git add _hsg && git commit -qm "HSG: dữ liệu nháp" && git push
