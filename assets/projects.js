@@ -1,4 +1,4 @@
-import '/assets/tim-thong-minh.js?v=1';
+import '/assets/tim-thong-minh.js?v=2';
 // Danh mục dự án hiển thị trên ngohieu.com. Sửa/thêm dự án tại đây.
 // type: 'thap' (thấp tầng) | 'cao' (cao tầng) | 'ca-hai'; tags: 'hot' | 'moi' | 'sap-mo-ban' | 'chuyen-nhuong'; saban: đường dẫn sa bàn 3D nếu có
 // Trang chủ: dự án có tag 'sap-mo-ban' nằm ở hàng "Dự án sắp mở bán"; nếu có quy (file quỹ hàng) và quỹ đã có căn thì tự chuyển sang "Dự án đang bán"; tag 'chuyen-nhuong' nằm ở hàng "Dự án hàng chuyển nhượng"
@@ -44,7 +44,7 @@ export const TAT_CA = [
  {id:'lumiere-hanoi-seasons-garden',name:'Lumière Hanoi Seasons Garden',dev:'Masterise Homes',area:'233 – 235 Nguyễn Trãi, Khương Đình, Hà Nội',tk:'HSG, Thanh Xuân, Masterise Nguyễn Trãi, Vinhomes Galaxy',goi:'Cao Xà Lá',type:'cao',tags:['hot','moi'],quy:'/du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json',img:'/du-an/Lumiere-Hanoi-Seasons-Garden/anh-hsg.jpg',saban:'/du-an/Lumiere-Hanoi-Seasons-Garden/',note:'Phân khu The Bloom: tòa L1, L2 · sa bàn 3D từng căn, mặt bằng từng tầng · Studio đến 3BR+1MR · phiếu tính giá 3 phương án · quỹ căn tự cập nhật'},
  {id:'masteri-sky-quarter',name:'Masteri Sky Quarter',dev:'Masterise Homes',area:'Vinhomes Wonder City, Đan Phượng, Hà Nội',type:'ca-hai',tags:['hot','moi'],quy:'/du-an/Masteri-Sky-Quarter/quy-hang.json',img:'/du-an/Masteri-Sky-Quarter/anh-msq.jpg',saban:'/du-an/Masteri-Sky-Quarter/',note:'Thấp tầng River Quarter (HH5) & Park Quarter (HH6): Triplex, Duplex, Simplex, Shop TMDV từng lô · mặt bằng tầng Sky Tower B, Sky Tower A · quỹ căn tổng hợp các đại lý'},
  {id:'masteri-era',name:'Masteri Era Landmark',dev:'Masterise Homes',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'cao',tags:[]},
- {id:'masteri-ocp2',name:'Masteri Ocean Park 2',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
+ {id:'masteri-ocp2',name:'Masteri Grand Coast',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',tk:'Masteri Ocean Park 2, MGC, The Wave, The Sand',type:'cao',tags:[]},
  {id:'lumiere-prime-hills',name:'Lumière Prime Hills',dev:'Masterise Homes',area:'Cổ Loa, Đông Anh, Hà Nội',type:'cao',tags:[]},
  {id:'lumiere-ocean-crest',name:'Lumière Ocean Crest',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:['hot','moi'],quy:'/du-an/Lumiere-Ocean-Crest/quy-hang.json',img:'/du-an/Lumiere-Ocean-Crest/anh-ocean-crest.jpg',saban:'/du-an/Lumiere-Ocean-Crest/',note:'The Rise 1 & The Rise 2: 973 căn Studio đến 4PN, Duplex có mã từng căn · sa bàn trên phối cảnh, mặt bằng từng tầng · bảng giá dự kiến 3 phương án · quỹ căn tự cập nhật'},
  {id:'senique',name:'The Senique Hanoi',dev:'CapitaLand',area:'Vinhomes Ocean Park 1, Gia Lâm, Hà Nội',tk:'CapitaLand Ocean Park',type:'cao',tags:['chuyen-nhuong','moi'],img:'/du-an/The-Senique/anh-the-senique.jpg',saban:'/du-an/The-Senique/',note:'3 tòa Senique I, Senique II, Senique Premier cao 37 tầng, 2.152 căn 1PN đến Duplex, Penthouse và 24 shophouse · sa bàn 3D trên ảnh vệ tinh, mặt bằng từng tầng, bản vẽ từng loại căn · chủ đầu tư đã bán hết, hàng chuyển nhượng'},
@@ -69,6 +69,12 @@ export const TAT_CA = [
  {id:'ninety',name:'The Ninety Complex',dev:'',area:'90 Đường Láng, Hà Nội',type:'cao',tags:[]},
  {id:'eco-central-park',name:'Eco Central Park',dev:'Ecopark',area:'Nghệ An',type:'thap',tags:[]},
  {id:'eco-retreat',name:'Eco Retreat',dev:'Ecopark',area:'Long An',type:'thap',tags:[]},
+ {id:'vinhomes-smart-city',name:'Vinhomes Smart City',dev:'Vinhomes',area:'Tây Mỗ – Đại Mỗ, Hà Nội',type:'cao',tags:[]},
+ {id:'vinhomes-times-city',name:'Vinhomes Times City',dev:'Vinhomes',area:'458 Minh Khai, Hà Nội',type:'cao',tags:[]},
+ {id:'vinhomes-royal-city',name:'Vinhomes Royal City',dev:'Vinhomes',area:'72A Nguyễn Trãi, Hà Nội',type:'cao',tags:[]},
+ {id:'vinhomes-metropolis',name:'Vinhomes Metropolis',dev:'Vinhomes',area:'29 Liễu Giai, Hà Nội',type:'cao',tags:[]},
+ {id:'vinhomes-dcapitale',name:"Vinhomes D’Capitale",dev:'Vinhomes',area:'Trần Duy Hưng, Hà Nội',type:'cao',tags:[]},
+ {id:'vinhomes-nguyen-chi-thanh',name:'Vinhomes Nguyễn Chí Thanh',dev:'Vinhomes',area:'54A Nguyễn Chí Thanh, Hà Nội',type:'cao',tags:[]},
  {id:'haus-coastal',name:'Haus Coastal Quảng Ngãi',dev:'',area:'Quảng Ngãi',type:'thap',tags:[]}
 ];
 export const PROJECTS = TAT_CA.filter(p=>p.saban||p.img);
@@ -78,11 +84,19 @@ const Y=[[/\b(chung cu|can ho|cao tang|cc|studio)\b/g,p=>p.type!=='thap'],[/\b(t
  [/\b(hang )?(chuyen nhuong|thu cap)\b/g,p=>p.tags.includes('chuyen-nhuong')],[/\bsap (mo ban|ra mat)\b/g,p=>p.tags.includes('sap-mo-ban')],[/\bco sa ban( 3d)?\b/g,p=>!!p.saban],[/\b(sa ban|bang gia|quy can|quy hang|mat bang)( 3d)?\b/g,()=>true],
  [/\bmien bac\b/g,p=>thuocKhuVuc(p,'mien-bac')],[/\bmien trung\b/g,p=>thuocKhuVuc(p,'mien-trung')],[/\bmien nam\b/g,p=>thuocKhuVuc(p,'mien-nam')]];
 const MAY=new Map();
-export function timDuAn(q,DS=PROJECTS){const T=globalThis.TTM;if(!T)return{ds:DS,kieu:'het'};
+// Dự án có tên nhưng chưa có trên web (chưa sa bàn, chưa ảnh): trả thêm thieu = tên dự án đó, ds = dự án cùng khu rồi cùng chủ đầu tư
+const AN=TAT_CA.filter(p=>!PROJECTS.includes(p));
+export function timDuAn(q,DS=PROJECTS){
+ const r=tim1(q,DS);if(DS!==PROJECTS||r.kieu==='het')return r;
+ const a=tim1(q,AN);if(a.kieu!=='dung'||!a.ds.length||(r.kieu==='dung'&&!(/\S\s+\S/.test(q.trim())&&a.s>(r.s||0)*1.3)))return r;
+ const tinh=p=>(p.area||'').split(/[,–]/).pop().trim(),khu=p=>(p.area||'').split(',')[0],x=a.ds[0],d=p=>(khu(x)&&(p.name.includes(khu(x))||khu(p)===khu(x))?4:0)+(x.dev&&p.dev===x.dev?2:0)+(tinh(p)===tinh(x)?1:0);
+ const g=PROJECTS.map(p=>[d(p),p]).filter(y=>y[0]>1).sort((m,n)=>n[0]-m[0]).slice(0,6).map(y=>y[1]);
+ return{ds:g,kieu:'gan',thieu:a.ds.slice(0,2).map(p=>p.name).join(', ')}}
+function tim1(q,DS){const T=globalThis.TTM;if(!T)return{ds:DS,kieu:'het'};
  if(!MAY.has(DS))MAY.set(DS,T.tao(DS,p=>[[p.name,10,1],[p.goi,10],[p.tk,9],[p.area,5],[p.dev,4],[p.note,1.5]]));const M=MAY.get(DS);
  const goc=T.chuan(q);let c=goc;const loc=[];for(const[re,f]of Y){re.lastIndex=0;if(re.test(c)){loc.push(f);c=c.replace(re,' ').replace(/\s+/g,' ').trim()}}
  if(!loc.length)return M.tim(q);
- const r=M.tim(c),ds=r.ds.filter(p=>loc.every(f=>f(p)));if(ds.length)return{ds,kieu:r.kieu==='het'?'dung':r.kieu};
+ const r=M.tim(c),ds=r.ds.filter(p=>loc.every(f=>f(p)));if(ds.length)return{ds,s:r.kieu==='het'?1e9:r.s,kieu:r.kieu==='het'?'dung':r.kieu};
  return{ds:r.kieu==='het'?[]:r.ds,kieu:'gan'}}
 export const TYPE={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
 // Khu vực đầu tư: tự nhận theo tỉnh/thành trong area (Miền Bắc gồm cả Hà Nội, Miền Nam gồm cả TP. Hồ Chí Minh). Tỉnh mới thì thêm vào TINH_MIEN; area trống thì dự án không hiện khi lọc khu vực.
@@ -124,4 +138,4 @@ export const BIEN_DONG = {
 };
 // Gợi ý dự án xổ xuống dưới ô tìm; chon bỏ trống thì bấm là mở thẳng sa bàn
 const LOAI={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
-export const goiYDuAn=(ip,chon,DS)=>globalThis.TTM&&TTM.goiY(ip,{chon,lay:q=>{const r=timDuAn(q,DS);return{kieu:r.kieu,ds:r.ds.slice(0,7).map(p=>({ten:p.name,phu:[p.goi,p.area,LOAI[p.type]].filter(Boolean).join(' · '),anh:p.img,hinh:'🏙️',nhan:p.saban?'Sa bàn 3D':'',href:p.saban||'/du-an/#'+p.id,p}))}}});
+export const goiYDuAn=(ip,chon,DS)=>globalThis.TTM&&TTM.goiY(ip,{chon,lay:q=>{const r=timDuAn(q,DS);return{kieu:r.kieu,loi:r.thieu&&r.thieu+' chưa có sa bàn trên web. Dự án cùng khu, cùng chủ đầu tư:',ds:r.ds.slice(0,7).map(p=>({ten:p.name,phu:[p.goi,p.area,LOAI[p.type]].filter(Boolean).join(' · '),anh:p.img,hinh:'🏙️',nhan:p.saban?'Sa bàn 3D':'',href:p.saban||'/du-an/#'+p.id,p}))}}});

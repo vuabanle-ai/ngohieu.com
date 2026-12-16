@@ -25,18 +25,22 @@
     // mảnh u (đã dính liền) có nằm đúng đầu từ trong ô chữ f không: 3 trọn từ, 2 đầu từ, 1 nằm giữa mã
     const khop = (u, f, cuoiCau, so) => { let i = -1, r = 0; while ((i = f.sq.indexOf(u, i + 1)) >= 0) { if (f.dau.has(i)) { if (f.cuoi.has(i + u.length)) return 3; if (!so && (u.length > 2 || cuoiCau)) r = 2 } else if (!r && /\d/.test(u) && u.length > 2 && !so) r = 1 }
       if (!r && f.vt && u.length > 2) { const v = u.replace(/^vh/, 'v'); if (f.vt.includes(v) || (u !== v && v.length > 2 && f.vt.includes(v.slice(1)))) r = 2.5 } return r };
-    function cham(d, ts) {                  // ghép các từ khách gõ thành mảnh dài nhất có trong d; thiếu một từ là 0
+    // gõ tắt: một hai chữ đầu ("lu ha se") hoặc bỏ nguyên âm ("mst", "lmr"), chỉ xét ở tên, tên khác, từ khoá, khu vực
+    const xuong = w => w[0] + w.slice(1).replace(/[aeiouy]/g, '');
+    const khopTat = (u, f) => { if (f.w < 4 || /^\d/.test(u)) return 0; for (const i of f.dau) if (f.sq.startsWith(u, i)) return 1.5; return u.length > 2 && !/[aeiouy]/.test(u.slice(1)) && f.ts.some(t => t.length > 3 && xuong(t).startsWith(u)) ? 1.2 : 0 };
+    function cham(d, ts, tat) {                  // ghép các từ khách gõ thành mảnh dài nhất có trong d; thiếu một từ là 0
       const n = ts.length, nho = new Map();
       const di = i => { if (i === n) return 0; if (nho.has(i)) return nho.get(i); let best = -1;
         for (let j = n; j > i; j--) { const u = ts.slice(i, j).join(''), so = j - i > 1 && /^\d{1,2}$/.test(ts[j - 1]); let s = 0;
-          if (j < n && /^\d{1,2}$/.test(ts[j]) && !/\d/.test(ts[j - 1])) continue;        // "park 2" phải đi liền nhau
-          for (const f of d.f) { const k = khop(u, f, j === n, so || /^\d{1,2}$/.test(u)); if (k) s = Math.max(s, f.w * k * (u.length + (j - i - 1) * 3)) }
+          if (!tat && j < n && /^\d{1,2}$/.test(ts[j]) && !/\d/.test(ts[j - 1])) continue;        // "park 2" phải đi liền nhau
+          for (const f of d.f) { const k = khop(u, f, j === n, so || /^\d{1,2}$/.test(u)) || (tat ? khopTat(u, f) : 0); if (k) s = Math.max(s, f.w * k * (u.length + (j - i - 1) * 3)) }
           if (s) { const r = di(j); if (r >= 0) best = Math.max(best, s + r) } }
         nho.set(i, best); return best };
       const s = di(0); if (s <= 0) return 0; const q = ts.join(''); let t = 0; for (const f of d.f) if (f.sq === q) t = f.w * 40; else if (f.sq.startsWith(q)) t = Math.max(t, f.w * 12); return s + t;
     }
+    const cao = r => r.length ? Math.max(...r.map(x => x.s)) : 0;
     const xep = r => r.sort((a, b) => b.s - a.s || a.d.i - b.d.i).map(x => x.d.x);
-    const dung = cau => { let r = []; for (const d of D) { let s = 0, lien = false; for (const ts of cau) if (ts.length) { const k = cham(d, ts); if (k) { s = Math.max(s, k); const u = ts.join(''), so = /^\d{1,2}$/.test(ts[ts.length - 1]); lien = lien || (ts.length > 1 && d.f.some(f => khop(u, f, true, so) >= 2)) } } if (s) r.push({ d, s, lien }) }
+    const dung = (cau, tat) => { let r = []; for (const d of D) { let s = 0, lien = false; for (const ts of cau) if (ts.length) { const k = cham(d, ts, tat); if (k) { s = Math.max(s, k); const u = ts.join(''), so = /^\d{1,2}$/.test(ts[ts.length - 1]); lien = lien || (ts.length > 1 && d.f.some(f => khop(u, f, true, so) >= 2)) } } if (s) r.push({ d, s, lien }) }
       if (r.some(x => x.lien)) r = r.filter(x => x.lien); return r };   // cả câu nằm liền nhau thì chỉ lấy những dòng như vậy
     const ganTu = t => { if (/\d/.test(t) || t.length < 2) return []; const a = am(t), max = t.length < 4 ? 0 : t.length < 6 ? 1 : 2, r = [];
       for (const v of khoTu()) { if (/\d/.test(v.t)) continue; let c = v.a === a ? .3 : max ? cach(a, v.a, max) : 99; if (c > max && a.length > 4 && v.a.length > a.length) c = cach(a, v.a.slice(0, a.length), max - (max > 1)) + .5; if (c <= max + .5) r.push([v.t, c, v.n]) }
@@ -50,21 +54,22 @@
     function phan(ts) {                     // khớp một phần: bỏ từ lạ, giữ từ đặc trưng (không tính từ có ở quá nhiều dòng như "vinhomes")
       const tong = ts.join('').length, co = ts.map(t => D.map(d => t.length < 3 && !/\d/.test(t) ? 0 : Math.max(0, ...d.f.filter(f => f.w >= 4).map(f => khop(t, f, false, /^\d{1,2}$/.test(t)) > 1 ? f.w * t.length : 0)))), r = [];
       const hiem = co.map(c => c.filter(Boolean).length <= Math.max(3, D.length * .25));
-      D.forEach((d, k) => { let s = 0, dai = 0, dt = false; ts.forEach((t, i) => { if (co[i][k]) { s += co[i][k]; dai += t.length; if (hiem[i] && t.length > 3) dt = true } }); if (dt && dai >= tong * .5) r.push({ d, s, dai }) });
+      D.forEach((d, k) => { let s = 0, dai = 0, dt = false; ts.forEach((t, i) => { if (co[i][k]) { s += co[i][k]; dai += t.length; if (hiem[i] && t.length > 2) dt = true } }); if (dt && dai >= tong * .34) r.push({ d, s, dai }) });
       const m = Math.max(0, ...r.map(x => x.dai)); return r.filter(x => x.dai === m);
     }
     function tim(q) {
       const t0 = tach(q); if (!t0.length) return { ds: ds.slice(), kieu: 'het' };
       const loc = t => { const r = t.filter(w => !THUA.has(w)); return r.length ? r : t }, b0 = bung(t0);
-      let r = dung([t0, b0]); if (r.length) return { ds: xep(r), kieu: 'dung' };
-      const t1 = loc(t0), b1 = bung(t1); if (t1.length < t0.length) { r = dung([t1, b1]); if (r.length) return { ds: xep(r), kieu: 'dung' } }
-      const tl = loc(t0.map(telex)); r = dung([tl, bung(tl)]); if (r.length) return { ds: xep(r), kieu: 'dung' };
-      const vn = loc(t0.map(vni)); if (vn.join() !== t1.join()) { r = dung([vn]); if (r.length) return { ds: xep(r), kieu: 'dung' } }
-      if (b1.length > 2 && b1.length < 5) { const hv = a => a.length < 2 ? [a] : a.flatMap((t, i) => hv([...a.slice(0, i), ...a.slice(i + 1)]).map(x => [t, ...x])); r = dung(hv(b1)); if (r.length) return { ds: xep(r), kieu: 'dung' } }      // gõ đảo thứ tự
+      let r = dung([t0, b0]); if (r.length) return { s: cao(r), ds: xep(r), kieu: 'dung' };
+      const t1 = loc(t0), b1 = bung(t1); if (t1.length < t0.length) { r = dung([t1, b1]); if (r.length) return { s: cao(r), ds: xep(r), kieu: 'dung' } }
+      const tl = loc(t0.map(telex)); r = dung([tl, bung(tl)]); if (r.length) return { s: cao(r), ds: xep(r), kieu: 'dung' };
+      const vn = loc(t0.map(vni)); if (vn.join() !== t1.join()) { r = dung([vn]); if (r.length) return { s: cao(r), ds: xep(r), kieu: 'dung' } }
+      if (b1.length > 2 && b1.length < 5 && !b1.some(t => /^[a-z]$/.test(t))) { const hv = a => a.length < 2 ? [a] : a.flatMap((t, i) => hv([...a.slice(0, i), ...a.slice(i + 1)]).map(x => [t, ...x])); r = dung(hv(b1)); if (r.length) return { s: cao(r), ds: xep(r), kieu: 'dung' } }      // gõ đảo thứ tự
+      r = dung([b1], true); if (r.length) { const M = Math.max(...r.map(x => x.s)); return { s: cao(r), ds: xep(r.filter(x => x.s >= M * .5)), kieu: 'dung' } }      // gõ tắt
       const roi = b1.flatMap(t => (t.match(/^([a-z]{3,})(\d{1,3})$/) || [0, t]).slice(1));          // lanmark81 -> lanmark 81
       const co = new Set(khoTu().map(v => v.t)), dinh = c => { const r = []; for (let i = 0; i < c.length; i++) if (c[i + 1] && !/\d/.test(c[i] + c[i + 1]) && co.has(c[i] + c[i + 1])) { r.push(c[i] + c[i + 1]); i++ } else r.push(c[i]); return r }, cap = b1.slice(1).map((t, i) => [...b1.slice(0, i), b1[i] + t, ...b1.slice(i + 2)]).filter((c, i) => b1[i].length < 7 && b1[i + 1].length < 7 && !/\d/.test(c.join('')));
-      for (const c of [dinh(b1), b1, roi, tl, ...cap]) { r = doan(c); if (r.length) return { ds: xep(r), kieu: 'gan' } }
-      r = phan(b1); return { ds: xep(r), kieu: 'gan' };
+      for (const c of [dinh(b1), b1, roi, tl, ...cap]) { r = doan(c); if (r.length) return { s: cao(r), ds: xep(r), kieu: 'gan' } }
+      r = phan(b1); return { s: cao(r), ds: xep(r), kieu: 'gan' };
     }
     return { tim };
   }
@@ -87,7 +92,7 @@
     let ds = [], at = -1, tat = false; const dong = () => { h.hidden = true; at = -1; ip.setAttribute('aria-expanded', 'false') };
     const dat = () => { const b = ip.getBoundingClientRect(), c = cha === doc.body ? { left: -scrollX, top: -scrollY } : (r => ({ left: r.left + cha.clientLeft - cha.scrollLeft, top: r.top + cha.clientTop - cha.scrollTop }))(cha.getBoundingClientRect()), vh = (G.visualViewport || { height: innerHeight }).height; h.style.left = b.left - c.left + 'px'; h.style.top = b.bottom - c.top + 6 + 'px'; h.style.width = b.width + 'px'; h.style.maxHeight = Math.max(190, Math.min(460, vh - b.bottom - 14)) + 'px' };
     const ve = () => { if (tat || doc.activeElement !== ip) return; const q = ip.value.trim(); if (!q) return dong(); const r = o.lay(q); ds = r.ds; if (!ds.length) return dong(); at = -1;
-      h.innerHTML = (r.kieu === 'gan' ? `<p>${esc(o.gan || 'Có phải anh/chị tìm:')}</p>` : '') + ds.map((x, i) => `<a role="option" data-i="${i}"${x.href ? ` href="${esc(x.href)}"` : ''}>${x.anh ? `<img src="${esc(x.anh)}" alt="" loading="lazy">` : x.hinh ? `<i>${x.hinh}</i>` : ''}<span><b>${esc(x.ten)}</b>${x.phu ? `<small>${esc(x.phu)}</small>` : ''}</span>${x.nhan ? `<em>${esc(x.nhan)}</em>` : ''}</a>`).join(''); h.scrollTop = 0; h.hidden = false; dat(); ip.setAttribute('aria-expanded', 'true') };
+      h.innerHTML = (r.kieu === 'gan' || r.loi ? `<p>${esc(r.loi || o.gan || 'Có phải anh/chị tìm:')}</p>` : '') + ds.map((x, i) => `<a role="option" data-i="${i}"${x.href ? ` href="${esc(x.href)}"` : ''}>${x.anh ? `<img src="${esc(x.anh)}" alt="" loading="lazy">` : x.hinh ? `<i>${x.hinh}</i>` : ''}<span><b>${esc(x.ten)}</b>${x.phu ? `<small>${esc(x.phu)}</small>` : ''}</span>${x.nhan ? `<em>${esc(x.nhan)}</em>` : ''}</a>`).join(''); h.scrollTop = 0; h.hidden = false; dat(); ip.setAttribute('aria-expanded', 'true') };
     const chon = i => { const x = ds[i]; dong(); if (o.chon) { o.chon(x); return } if (x.href) location.href = x.href };
     ip.addEventListener('input', () => { tat = false; ve() }); ip.addEventListener('focus', () => { tat = false; ve() });
     ip.addEventListener('keydown', e => { if (h.hidden) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + ds.length) % ds.length; [...h.querySelectorAll('a')].forEach((a, i) => { a.classList.toggle('on', i === at); if (i === at) a.scrollIntoView({ block: 'nearest' }) }) } else if (e.key === 'Enter' && !e.isComposing) { if (at >= 0) { e.preventDefault(); e.stopPropagation(); chon(at) } else { tat = true; dong() } } else if (e.key === 'Escape') { tat = true; dong() } }, true);

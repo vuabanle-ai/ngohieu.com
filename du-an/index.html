@@ -97,7 +97,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
 </div></footer>
 
 <script type="module">
-import { PROJECTS, TYPE, TAG, BIEN_DONG, KHU_VUC, thuocKhuVuc, timDuAn, goiYDuAn } from '/assets/projects.js?v=20261217tim1';
+import { PROJECTS, TYPE, TAG, BIEN_DONG, KHU_VUC, thuocKhuVuc, timDuAn, goiYDuAn } from '/assets/projects.js?v=20261217tim2';
 {
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -110,7 +110,7 @@ let F='',shown=12;
 function list(){const q=$('q').value.trim(),kq=timDuAn(q),hang=new Map(kq.ds.map((p,i)=>[p.id,i])),dv=$('dev').value,kv=$('kv').value;$('dev').classList.toggle('co',!!dv);$('kv').classList.toggle('co',!!kv);
  return PROJECTS.filter(p=>hang.has(p.id)&&(!dv||p.dev===dv)&&thuocKhuVuc(p,kv)&&(!F||(F==='sb'?p.saban:F==='hot'?p.tags.includes('hot'):F==='cn'?p.tags.includes('chuyen-nhuong'):p.type===F||p.type==='ca-hai')))
   .sort((a,b)=>(q?hang.get(a.id)-hang.get(b.id):0)||(!!b.saban-!!a.saban)||(b.tags.includes('hot')-a.tags.includes('hot')))}
-function render(){const L=list();$('count').textContent=`${L.length} dự án`;
+function render(){const L=list();const th=timDuAn($('q').value.trim()).thieu;$('count').textContent=(th?th+' chưa có sa bàn trên web. Dự án liên quan: ':'')+`${L.length} dự án`;
  $('grid').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">Chưa có dự án phù hợp. Thử bỏ bớt bộ lọc.</div>';
  $('moreBtn').hidden=L.length<=shown}
 $('q').oninput=()=>{shown=12;render()};goiYDuAn($('q'));$('dev').onchange=$('kv').onchange=()=>{shown=12;render()};
