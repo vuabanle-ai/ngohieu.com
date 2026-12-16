@@ -40,15 +40,7 @@ def cay(f,d,s=0,w=4200):
             if s<4: cay(i,d+'/'+slug(n),s+1,w)
         else: tep(i,n,d,w)
 
-import pymupdf
-W={}
-for i,n in [('1i4UF7HxWx-g1_3mct1T-2VYFQ6r6knTJ','l9'),('1HDv1QMCPJexjmubnyD_ZCa2T7O4WcJqb','l1')]:
-    doc=pymupdf.open(stream=get(f'https://drive.usercontent.google.com/download?id={i}&export=download&confirm=t',200))
-    W[n]=[[round(p.rect.width,1),round(p.rect.height,1),[[round(v,1) for v in w[:4]]+[w[4]] for w in p.get_text('words')]] for p in doc]
-    if n=='l9':
-        for k in range(40,len(doc)):
-            pg=doc[k];z=3200/max(pg.rect.width,pg.rect.height);pm=pg.get_pixmap(matrix=pymupdf.Matrix(z,z)); luu(Image.frombytes('RGB',(pm.width,pm.height),pm.samples),f'tam/out/l9b/{k+1:02d}.webp',3200)
-cay('15MTr7OfAjfSSFCfTA51J8TG8kveEb9mL','tt-mb',w=4200)
-cay('1K-fDpcKFZYWFr2_gLfcCSMEOOoI7KyS2','tt-gt',w=1600)
-json.dump(W,open('tam/out/chu.json','w'),ensure_ascii=False)
-json.dump(IDX,open('tam/out/index.json','w'),ensure_ascii=False,indent=0)
+
+import shutil; shutil.rmtree('tam/out',ignore_errors=True)
+for i,n in [('1IXvAO3MfTU-WhumfXa-vtij2guOby8WK','ktcq'),('1oI1iAQvGuaNx5TSCgVboT0wbt3wmQIch','tmb')]: tep(i,n,'nen',9000)
+for i,n in [('1nuNPdsWJaKMXfWij1jRUegmipDFVqEc1','tc01'),('1v7M49ivw2zki736Yky15WwIpIWyGmb20','tt01'),('1e8178BQdsSPCjRZDrlMB05ECFNpnx6w2','pv08'),('1b5usqoZVyBMcDSWPC4mWELTF_I4AB6V9','pv13')]: tep(i,n,'nen',3000)
