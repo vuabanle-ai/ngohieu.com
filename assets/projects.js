@@ -2,6 +2,7 @@
 // type: 'thap' (thấp tầng) | 'cao' (cao tầng) | 'ca-hai'; tags: 'hot' | 'moi' | 'sap-mo-ban' | 'chuyen-nhuong'; saban: đường dẫn sa bàn 3D nếu có
 // Trang chủ: dự án có tag 'sap-mo-ban' nằm ở hàng "Dự án sắp mở bán"; nếu có quy (file quỹ hàng) và quỹ đã có căn thì tự chuyển sang "Dự án đang bán"; tag 'chuyen-nhuong' nằm ở hàng "Dự án hàng chuyển nhượng"
 // Dự án chưa có sa bàn và chưa có ảnh thì KHÔNG hiện trên web (anh Hiếu yêu cầu 16/12/2026). Thêm saban hoặc img vào dòng dự án là tự hiện lại.
+// goi: tên gọi quen thuộc khác của dự án (nhiều tên thì cách nhau dấu phẩy), hiện dưới tên dự án và gõ vào ô tìm kiếm là ra
 export const TAT_CA = [
  {id:'pho-hien',name:'Phố Hiến Heritage Collection',dev:'Vinhomes',area:'Phố Hiến, Hưng Yên',type:'thap',tags:['hot','moi'],img:'/du-an/Happy-Home-Pho-Hien/img/phoi-canh-tren-cao.jpg',saban:'/du-an/Happy-Home-Pho-Hien/',note:'303 căn liền kề shophouse · sở hữu lâu dài'},
  {id:'ocp1',name:'Vinhomes Ocean Park 1',dev:'Vinhomes',area:'Gia Lâm, Hà Nội',type:'ca-hai',tags:['hot'],quy:'/du-an/vinhomes-ocean-park/quy-hang.json',img:'/du-an/vinhomes-ocean-park/anh-ocean-park-1.jpg',saban:'/du-an/vinhomes-ocean-park/',note:'Sa bàn tổng mặt bằng 420ha · Masteri Lakeside, Masteri Waterfront, The Pavilion có quỹ căn hộ đại lý tự cập nhật · Ngọc Trai, San Hô, Sao Biển, Hải Âu'},
@@ -39,7 +40,7 @@ export const TAT_CA = [
  {id:'masteri-lakeside',name:'Masteri Lakeside',dev:'Masterise Homes',area:'Vinhomes Ocean Park 1, Hà Nội',type:'cao',tags:[]},
  {id:'masteri-trinity',name:'Masteri Trinity Square',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
  {id:'lumiere-orient-pearl',name:'Lumière Orient Pearl',dev:'Masterise Homes',area:'Vinhomes Ocean Park 1, Gia Lâm, Hà Nội',type:'cao',tags:['hot','moi'],quy:'/du-an/Lumiere-Orient-Pearl/quy-hang.json',img:'/du-an/Lumiere-Orient-Pearl/anh-lumiere-orient-pearl.jpg',saban:'/du-an/Lumiere-Orient-Pearl/',note:'Sa bàn 2 tòa Palma 1, Palma 2 · từng căn tầng 2 đến 29 · giá gồm VAT và KPBT · Studio đến 3PN thang máy riêng, Duplex, Penthouse'},
- {id:'lumiere-hanoi-seasons-garden',name:'Lumière Hanoi Seasons Garden',dev:'Masterise Homes',area:'233 – 235 Nguyễn Trãi, Khương Đình, Hà Nội',type:'cao',tags:['hot','moi'],quy:'/du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json',img:'/du-an/Lumiere-Hanoi-Seasons-Garden/anh-hsg.jpg',saban:'/du-an/Lumiere-Hanoi-Seasons-Garden/',note:'Phân khu The Bloom: tòa L1, L2 · sa bàn 3D từng căn, mặt bằng từng tầng · Studio đến 3BR+1MR · phiếu tính giá 3 phương án · quỹ căn tự cập nhật'},
+ {id:'lumiere-hanoi-seasons-garden',name:'Lumière Hanoi Seasons Garden',dev:'Masterise Homes',area:'233 – 235 Nguyễn Trãi, Khương Đình, Hà Nội',goi:'Cao Xà Lá',type:'cao',tags:['hot','moi'],quy:'/du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json',img:'/du-an/Lumiere-Hanoi-Seasons-Garden/anh-hsg.jpg',saban:'/du-an/Lumiere-Hanoi-Seasons-Garden/',note:'Phân khu The Bloom: tòa L1, L2 · sa bàn 3D từng căn, mặt bằng từng tầng · Studio đến 3BR+1MR · phiếu tính giá 3 phương án · quỹ căn tự cập nhật'},
  {id:'masteri-sky-quarter',name:'Masteri Sky Quarter',dev:'Masterise Homes',area:'Vinhomes Wonder City, Đan Phượng, Hà Nội',type:'ca-hai',tags:['hot','moi'],quy:'/du-an/Masteri-Sky-Quarter/quy-hang.json',img:'/du-an/Masteri-Sky-Quarter/anh-msq.jpg',saban:'/du-an/Masteri-Sky-Quarter/',note:'Thấp tầng River Quarter (HH5) & Park Quarter (HH6): Triplex, Duplex, Simplex, Shop TMDV từng lô · mặt bằng tầng Sky Tower B, Sky Tower A · quỹ căn tổng hợp các đại lý'},
  {id:'masteri-era',name:'Masteri Era Landmark',dev:'Masterise Homes',area:'Vinhomes Ocean Park 3, Hưng Yên',type:'cao',tags:[]},
  {id:'masteri-ocp2',name:'Masteri Ocean Park 2',dev:'Masterise Homes',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:[]},
@@ -70,6 +71,9 @@ export const TAT_CA = [
  {id:'haus-coastal',name:'Haus Coastal Quảng Ngãi',dev:'',area:'Quảng Ngãi',type:'thap',tags:[]}
 ];
 export const PROJECTS = TAT_CA.filter(p=>p.saban||p.img);
+// Tìm dự án theo tên, tên gọi khác, địa chỉ, chủ đầu tư: không phân biệt dấu, chữ hoa, gõ liền hay gõ cách
+const gon=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/\s+/g,' ').trim();
+export const khopTim=(p,q)=>{q=gon(q);if(!q)return true;const t=gon([p.name,p.goi,p.area,p.dev].filter(Boolean).join(' ')),l=q.replace(/ /g,'');return t.includes(q)||(l.length>=5&&gon(p.name+','+(p.goi||'')).replace(/ /g,'').includes(l))};
 export const TYPE={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
 // Khu vực đầu tư: tự nhận theo tỉnh/thành trong area (Miền Bắc gồm cả Hà Nội, Miền Nam gồm cả TP. Hồ Chí Minh). Tỉnh mới thì thêm vào TINH_MIEN; area trống thì dự án không hiện khi lọc khu vực.
 export const KHU_VUC=[['ha-noi','Hà Nội'],['ho-chi-minh','Hồ Chí Minh'],['mien-bac','Miền Bắc'],['mien-trung','Miền Trung'],['mien-nam','Miền Nam']];
