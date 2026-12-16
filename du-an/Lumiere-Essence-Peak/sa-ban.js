@@ -3,7 +3,7 @@
 import * as T from 'three';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
-if(R)await chay();else await import('./sa-ban-2d.js?v=2');
+if(R)await chay();else await import('./sa-ban-2d.js?v=3');
 async function chay(){
 const [H,Q]=await Promise.all([tai('hinh-3d.json?v=1'),tai('quy-hang.json',{cache:'no-cache'})]);
 const map=$('map');$('ve').remove();R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Sa bàn 3D hai tòa Peak I và Peak II của Lumière Essence Peak');map.prepend(R.domElement);map.classList.add('b3');
