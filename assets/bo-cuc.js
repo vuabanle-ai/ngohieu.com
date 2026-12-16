@@ -49,7 +49,7 @@
     TD = nav ? [...nav.querySelectorAll('a[href^="#"]')].slice(1).map(a => [a.textContent.trim(), D.querySelector(a.getAttribute('href'))])
       : tt ? [...(la('e') ? D : tt).querySelectorAll('h2, .sec')].filter(h => h.offsetParent && !h.closest('#card, .tl-z, .bc-san')).map(h => [h.closest('.bc-da') && h.parentNode.classList.contains('bc-da') ? 'Thông tin dự án' : (h.firstChild && h.firstChild.nodeType === 3 && h.firstChild.textContent.trim().length > 3 ? h.firstChild.textContent : h.textContent).split(/ [·–] /)[0].trim(), h]) : [];
     const ten = (D.querySelector('.bc-da h2') || {}).textContent; const tenDA = ten ? ten.replace(/^Thông tin dự án\s*/i, '').trim() : '';
-    TD = TD.map(([t, e]) => { const [n, ic] = phan(t); return [n, e, ic] }).filter(([t, e]) => e && t && t !== tenDA && t.length < 34);
+    TD = TD.map(([t, e]) => { const [n, ic] = phan(t); return [n, e, ic] }).filter(([t, e]) => e && t && t !== tenDA && t !== 'Đã bán' && t.length < 34);
     if (tt) D.querySelectorAll('.bc-da h3').forEach(h => { const t = h.textContent; if (/ở đâu|vị trí/i.test(t)) TD.push(['Vị trí', h, 'vt']); else if (/tiện ích/i.test(t)) TD.push(['Tiện ích', h, 'ti']) });
     const tq = D.querySelector('.bc-da a[href="tong-quan/"]'); if (tq) TD.push(['Hỏi đáp', 'tong-quan/#hoi-dap', 'hd']);
     const THU = ['Tổng quan', 'Vị trí', 'Phân khu', 'Mặt bằng', 'Quỹ căn', 'Biến động quỹ hàng', 'Check hàng', 'Đã bán', 'Tiện ích', 'Hình ảnh', 'Tiến độ', 'CSBH', 'Tài liệu', 'Hỏi đáp', 'Tin tức'], thu = t => { const i = THU.indexOf(t); return i < 0 ? 50 : i };
