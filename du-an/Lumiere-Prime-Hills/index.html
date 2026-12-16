@@ -78,7 +78,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 0}.pt
 details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cursor:pointer;font-weight:700;min-height:28px}
 
 /* Lumière Prime Hills */
-#tang[hidden]{display:none}.hd{display:none}@media(max-width:699px){.hd{display:inline}}#goi{right:80px}#toaBar{max-width:calc(100% - 64px);overflow-x:auto;scrollbar-width:none}#toaBar::-webkit-scrollbar{display:none}#toaBar button{flex:none}
+#tang[hidden]{display:none}.hd{display:none}@media(max-width:699px){.hd{display:inline}}#goi{right:80px}#toaBar{max-width:calc(100% - 64px);overflow-x:auto;scrollbar-width:none}#toaBar::-webkit-scrollbar{display:none}#toaBar button{flex:none}#toaBar [hidden],#goi [hidden]{display:none!important}
 #goi{pointer-events:auto;display:flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.95);color:#1d2023;padding:5px;max-width:min(760px,calc(100% - 20px));box-shadow:0 2px 10px rgba(20,40,50,.22)}#goi[hidden]{display:none}
 #goi button{display:inline-flex;align-items:center;border:0;background:none;border-radius:8px;min-height:34px;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap}#goi button i{width:13px;height:13px;margin:0 6px 0 0;border:1px solid rgba(0,0,0,.18);display:inline-block;border-radius:3px}#goi button[aria-pressed=true]{background:#1d2023;color:#fff}#goi span+span{margin-left:0}#goi span{display:inline-flex;align-items:center;font-size:13px;padding:0 8px;min-height:34px}#goi span i{border:0}
 .chon2{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.chon2 button{border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:0 16px;min-height:44px;font-weight:700}.chon2 button[aria-pressed=true]{background:var(--mr);border-color:var(--mr);color:#fff}
@@ -108,13 +108,13 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <body class="bc bc-e">
 <header class="top">
  <div class="brand"><b>Lumière Prime Hills</b><span>Vinhomes Global Gate, Đông Anh · Masterise Homes</span></div>
- <div class="upd" id="upd">Đang tải quỹ căn…</div>
+ <div class="upd" id="upd">1.808 căn hộ · Hàng chuyển nhượng</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo<span class="zt">&nbsp;tư vấn</span></a>
 </header>
 
 <div class="bc-san" id="sanKhau">
  <div id="g3"><div id="lo3">Đang dựng sa bàn…</div>
-  <div id="toaBar" role="group" aria-label="Chọn tòa"><button type="button" data-t="" aria-pressed="true">Toàn cảnh</button><button type="button" data-t="B1" aria-pressed="false">B1 Skyline</button><button type="button" data-t="A1" aria-pressed="false">A1 Cityline</button><button type="button" id="bCon" aria-pressed="false">Còn / Check</button></div>
+  <div id="toaBar" role="group" aria-label="Chọn tòa"><button type="button" data-t="" aria-pressed="true">Toàn cảnh</button><button type="button" data-t="B1" aria-pressed="false">B1 Skyline</button><button type="button" data-t="A1" aria-pressed="false">A1 Cityline</button><button type="button" id="bCon" aria-pressed="false" hidden>Đang bán</button></div>
   <div id="tangTt" aria-live="polite" hidden></div>
   <nav id="tang" aria-label="Chọn tầng" hidden><span>Tầng</span><div id="tangDs"></div></nav>
   <div id="goi" role="group" aria-label="Tô màu theo loại căn"></div>
@@ -155,7 +155,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
  <div class="chon2" id="toa2" role="group" aria-label="Chọn tòa"><button type="button" data-t="B1" aria-pressed="true">B1 Skyline</button><button type="button" data-t="A1" aria-pressed="false">A1 Cityline</button></div>
  <div class="hang" id="loai" role="group" aria-label="Lọc loại căn"></div>
  <div class="gw" id="gw"></div>
- <div class="lg"><span><i style="background:var(--con-bg)"></i>Còn hàng</span><span><i style="background:var(--chk-bg)"></i>Check admin</span><span><i style="background:var(--het)"></i>Đã bán</span><span><i style="background:#dcd9a8"></i>Màu khác: theo loại căn, hỏi hàng chuyển nhượng</span></div>
+ <div class="lg"><span><i style="background:var(--con-bg)"></i>Đang chuyển nhượng</span><span><i style="background:#dcd9a8"></i>Màu theo loại căn, bấm vào căn để hỏi giá chuyển nhượng</span></div>
  <p class="note">Tầng 13 là tầng tiện ích. Tầng 27 có 13 căn và đánh số lại từ 01 đến 13. Căn Duplex ở tầng 40 và 42 có tầng trên là tầng 41 và 43. Bấm số tầng để xem mặt bằng.</p>
 </section>
 
@@ -218,12 +218,14 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
 const so = (v, n = 1) => String(+(+v).toFixed(n)).replace('.', ','), ty = v => (v / 1e9).toFixed(v >= 1e10 ? 2 : 3).replace('.', ','), tyF = v => (v / 1e9).toFixed(3).replace(/\.?0+$/, '').replace('.', ',') + ' tỷ', ngan = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
-const TT = { con: 'Còn hàng', check: 'Check admin', ban: 'Đã bán', na: 'Hỏi hàng chuyển nhượng' };
+const TT = { con: 'Đang chuyển nhượng', check: 'Check admin', ban: 'Đã bán', na: 'Hỏi hàng chuyển nhượng' };
 const LOAI = [['Studio', 'Studio', '#f0dfc0'], ['1BR', '1PN', '#cdb9ab'], ['1BR+', '1PN+', '#dcd9a8'], ['1BR+1MR', '1PN + đa năng', '#a3bda4'], ['2BR', '2PN', '#b9cb86'], ['2BR+', '2PN+', '#8fc7bd'], ['2BR+1MR', '2PN + đa năng', '#a9bb94'], ['3BR', '3PN', '#8fb089'], ['Duplex', 'Duplex', '#bcc3ea']];
 const TEN = Object.fromEntries(LOAI.map(l => [l[0], l[1]])), NGAN = { '1BR+1MR': '1PN+ĐN', '2BR+1MR': '2PN+ĐN' }, tenLoai = l => TEN[l] || l, MAU = Object.fromEntries(LOAI.map(l => [l[0], l[2]]));
 const COT = Array.from({ length: 23 }, (_, i) => String(i + 1).padStart(2, '0'));
 let Q, K, S3 = null, loai = '', tb = 'B1', ft = 'B1', ff = '20', ma0 = ''; const CAN = {};
-const tt = m => Q.available[m] ? 'con' : Q.check[m] ? 'check' : Q.sold[m] ? 'ban' : 'na', tin = m => Q.available[m] || Q.check[m] || Q.sold[m] || {};
+const tt = m => Q.available[m] ? 'con' : Q.check[m] ? 'check' : Q.sold[m] ? 'ban' : 'na', tin = m => Q.available[m] || Q.cu[m] || {};
+// Dự án chuyển nhượng: tình trạng check / đã bán trên bảng hàng đại lý là của đợt bán đầu, không hiện lên sa bàn; chỉ giữ giá niêm yết để tham khảo
+const chuanQ = q => ({ ...q, cu: { ...q.sold, ...q.check }, sold: {}, check: {} });
 const tangCo = (T, f) => K.toa[T].tang.find(t => t.f === f), dem = (T, t, nh = 'available') => t.can.filter(c => Q[nh][`${T}-${t.f}-${c[0]}`]).length, s0 = f => f.replace(/^0/, ''), toaTen = T => `${T} ${K.toa[T].ten}`;
 const giua = p => { let s = 0, x = 0, y = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = a[0] * b[1] - b[0] * a[1]; s += c; x += (a[0] + b[0]) * c; y += (a[1] + b[1]) * c }); return [x / s / 3, y / s / 3] };
 
@@ -280,7 +282,7 @@ const zo = $('zoom'), dongZ = () => zo.classList.remove('show'); zo.onclick = e 
 document.addEventListener('click', e => { const i = e.target.closest('img[data-zoom]'); if (i) { const z = zo.querySelector('img'); z.src = i.src; z.alt = i.alt; zo.classList.add('show') } });
 const BV = [['studio', 'Studio', 'CH.04'], ['1pn', '1PN, hai kiểu', 'CH.09 và CH.23'], ['1pn-cong', '1PN+', 'CH.01'], ['1pn-da-nang', '1PN + đa năng, kiểu 1 và 2', 'CH.05 và CH.06'], ['1pn-da-nang-2', '1PN + đa năng, kiểu 3', 'CH.20'], ['2pn', '2PN, hai kiểu', 'CH.16 và CH.11'], ['2pn-cong', '2PN+', 'CH.17'], ['2pn-da-nang', '2PN + đa năng, hai kiểu', 'CH.14 và CH.19'], ['3pn', '3PN', 'CH.15'], ['duplex-1', 'Duplex kiểu 1, tầng dưới và tầng trên', 'CH.14'], ['duplex-2', 'Duplex kiểu 2, tầng dưới và tầng trên', 'CH.15'], ['duplex-3', 'Duplex kiểu 3, tầng dưới và tầng trên', 'CH.19']];
 $('gl').innerHTML = BV.map(b => `<figure><img src="can/${b[0]}.webp" loading="lazy" alt="Bản vẽ căn ${b[1]} Lumière Prime Hills" data-zoom><figcaption><b>${b[1]}</b>${b[2]}</figcaption></figure>`).join('');
-function veGia() { const g = {}; for (const [m, v] of [...Object.entries(Q.sold), ...Object.entries(Q.check)]) if (v.gia && CAN[m]) (g[v.loai] = g[v.loai] || []).push([v.gia, v.gia / 1e6 / v.dt]);
+function veGia() { const g = {}; for (const [m, v] of Object.entries(Q.cu)) if (v.gia && CAN[m]) (g[v.loai] = g[v.loai] || []).push([v.gia, v.gia / 1e6 / v.dt]);
   $('giaTb').innerHTML = LOAI.filter(l => g[l[0]]).map(l => { const a = g[l[0]], p = a.map(x => x[0]), d = a.map(x => x[1]); return `<tr><th>${l[1]}</th><td>${a.length}</td><td>${tyF(Math.min(...p)).replace(' tỷ', '')} – ${tyF(Math.max(...p))}</td><td>${Math.round(Math.min(...d))} – ${Math.round(Math.max(...d))} triệu/m²</td></tr>` }).join('') }
 
 // ---- sa bàn 3D ----
@@ -291,20 +293,19 @@ function chon(T, f) { const cu = S3.toa; S3.xem(T, f); veCotTang(); document.que
   const t = tangCo(T, f), n = dem(T, t), k = dem(T, t, 'check'); x.innerHTML = `<b>${T}, tầng ${s0(f)}</b> · ${t.can.length} căn${n ? `, còn <b>${n}</b>` : ''}${k ? `, ${k} căn cần check` : ''}`; cuon(); track('xem_tang', { toa: T, tang: f }) }
 $('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) chon(S3.toa, b.dataset.f) };
 $('toaBar').onclick = e => { if (!S3) return; const b = e.target.closest('button'); if (!b) return; if (b.id === 'bCon') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); S3.loc(on ? 'con' : 'all'); return } chon(b.dataset.t, b.dataset.t && S3.cat ? S3.cat.f : '') };
-$('goi').innerHTML = LOAI.map(l => `<button type="button" data-l="${l[0]}" aria-pressed="false"><i style="background:${l[2]}"></i>${l[1]}</button>`).join('') + '<span><i style="background:#f5b21c"></i>Check admin</span><span><i style="background:#777d84"></i>Đã bán</span>';
+$('goi').innerHTML = LOAI.map(l => `<button type="button" data-l="${l[0]}" aria-pressed="false"><i style="background:${l[2]}"></i>${l[1]}</button>`).join('') + '<span id="ctCon" hidden><i style="background:#1fc56c"></i>Đang chuyển nhượng</span>';
 $('goi').onclick = e => { const b = e.target.closest('button'); if (!b || !S3) return; const on = b.getAttribute('aria-pressed') !== 'true'; $('goi').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b && on)); S3.loaiCan(on ? b.dataset.l : '') };
 async function dung3d() { try {
-  const M = await import('./canh-3d.js?v=6'); if (document.fonts) await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+  const M = await import('./canh-3d.js?v=7'); if (document.fonts) await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
   S3 = M.taoCanh($('g3'), K, Q, { gia: ty, tenLoai, onChon: m => mo(m, true), onToa: T => { if (!S3.toa) chon(T, '') }, onRe: (m, e) => { const x = $('tip'); S3.r.domElement.style.cursor = m ? 'pointer' : ''; if (!m) { x.style.display = 'none'; return } const c = CAN[m], a = tin(m), s = tt(m), b = $('g3').getBoundingClientRect(); x.innerHTML = `<b>${m}</b> · ${tenLoai(c[2])} · ${so(c[3])} m²<br>${s === 'con' && a.gia ? tyF(a.gia) : TT[s]}`; x.style.left = Math.min(e.clientX - b.left, b.width - 260) + 'px'; x.style.top = Math.min(e.clientY - b.top, b.height - 70) + 'px'; x.style.display = 'block' } });
   window.__S3 = S3; $('lo3').remove(); veCotTang(); if (ma0) { S3.danhDau(ma0); chon(CAN[ma0].T, CAN[ma0].f) }
  } catch (e) { console.error(e); $('lo3').innerHTML = 'Máy này chưa mở được sa bàn 3D. Kéo xuống để xem bảng căn và mặt bằng từng tầng.'; $('g3').style.background = '#dfeaf0 url(nen-tmb-nho.jpg) center/cover'; $('lo3').style.cssText = 'inset:auto 12px 12px;background:#fff;border-radius:10px;padding:10px 14px;display:block'; $('toaBar').hidden = $('goi').hidden = true; $('toaBar').style.display = 'none' } }
-function tomTat() { const n = x => Object.keys(Q[x]).length, c = n('available'), k = n('check'); window.SB_Q = Q; $('upd').innerHTML = `${c ? `Còn <b>${c}</b> căn · ` : ''}<b>${k}</b> căn cần check · đọc bảng hàng ${esc(Q.updated)}`; $('kv').innerHTML = `<div><b>${ngan(Object.keys(CAN).length)}</b><span>căn tầng 3 – 43, hai tòa</span></div>${c ? `<div><b>${c}</b><span>căn đang chào bán</span></div>` : ''}<div><b>${k}</b><span>căn cần check admin</span></div><div><b>${n('sold')}</b><span>căn đã báo bán trên bảng hàng</span></div>` }
+function tomTat() { const c = Object.keys(Q.available).length; window.SB_Q = Q; $('upd').innerHTML = c ? `<b>${c}</b> căn đang chuyển nhượng · cập nhật ${esc(Q.updated)}` : `${ngan(Object.keys(CAN).length)} căn hộ · Hàng chuyển nhượng`; $('bCon').hidden = !c; if ($('ctCon')) $('ctCon').hidden = !c; $('kv').innerHTML = `<div><b>${ngan(Object.keys(CAN).length)}</b><span>căn tầng 3 – 43, hai tòa</span></div><div><b>904</b><span>căn mỗi tòa B1, A1</span></div>${c ? `<div><b>${c}</b><span>căn đang chuyển nhượng</span></div>` : ''}<div><b>Q3/2027</b><span>bàn giao dự kiến</span></div>` }
 const doc = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(u); return r.json() });
-Promise.all([doc('quy-hang.json'), doc('toa.json')]).then(([q, k]) => { Q = q; K = k; for (const T in K.toa) K.toa[T].tang.forEach(t => t.can.forEach(c => { CAN[`${T}-${t.f}-${c[0]}`] = Object.assign([...c], { f: t.f, T }) })); tomTat(); veLoai(); veBang(); veTang(); veGia(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); dung3d();
-  setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n; tomTat(); veLoai(); veBang(); veTang(); veGia(); if (S3) { S3.capNhat(n); veCotTang() } }).catch(() => {}) }, 300000);
+Promise.all([doc('quy-hang.json'), doc('toa.json')]).then(([q, k]) => { Q = chuanQ(q); K = k; for (const T in K.toa) K.toa[T].tang.forEach(t => t.can.forEach(c => { CAN[`${T}-${t.f}-${c[0]}`] = Object.assign([...c], { f: t.f, T }) })); tomTat(); veLoai(); veBang(); veTang(); veGia(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); dung3d();
+  setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n = chuanQ(n); tomTat(); veLoai(); veBang(); veTang(); veGia(); if (S3) { S3.capNhat(n); veCotTang() } }).catch(() => {}) }, 300000);
 }).catch(e => { console.error(e); $('gw').innerHTML = '<p class="note" style="padding:0 12px 10px">Chưa tải được quỹ căn. Anh chị tải lại trang giúp.</p>'; if ($('lo3')) $('lo3').textContent = 'Chưa tải được quỹ căn. Anh chị tải lại trang giúp.' });
 </script>
-<script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang.json" data-ten="Lumière Prime Hills"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
 <script src="/assets/nut-tien-ich.js?v=11" defer></script>
