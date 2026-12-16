@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "12:46 16/12/2026",
+"updated": "17:11 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -3462,6 +3462,17 @@
 "dtxd": "159.3",
 "tcbg": "Thô",
 "gia": 5950165239
+},
+"TL12-135": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề xẻ khe",
+"dt": "80",
+"dtxd": "149.6",
+"tcbg": "Thô",
+"gia": 7547492876,
+"quy": "Độc quyền Minh Minh"
 },
 "TL12-136": {
 "src": [
