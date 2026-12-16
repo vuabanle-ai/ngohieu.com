@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:41 16/12/2026",
+"updated": "12:46 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -130,6 +130,10 @@
 },
 {
 "src": "VSR",
+"gia": 6126865245
+},
+{
+"src": "Novasky",
 "gia": 6126865245
 }
 ]
@@ -444,6 +448,16 @@
 "dtxd": "150.2",
 "tcbg": "Giãn xây",
 "gia": 6168983878,
+"offers": [
+{
+"src": "VSR",
+"gia": 6168983878
+},
+{
+"src": "Novasky",
+"gia": 6168983878
+}
+],
 "loai": "Liền kề",
 "dt": "50"
 },
@@ -1984,6 +1998,10 @@
 {
 "src": "VSR",
 "gia": 5929270071
+},
+{
+"src": "Novasky",
+"gia": 5929270071
 }
 ]
 },
@@ -2202,6 +2220,10 @@
 },
 {
 "src": "VSR",
+"gia": 5951740173
+},
+{
+"src": "Novasky",
 "gia": 5951740173
 }
 ]
@@ -4898,6 +4920,10 @@
 },
 {
 "src": "VSR",
+"gia": 6824265904
+},
+{
+"src": "Novasky",
 "gia": 6824265904
 }
 ]
