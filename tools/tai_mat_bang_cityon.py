@@ -4,6 +4,7 @@
 Nguồn: cấu hình showroom công khai /showroom/cityon/config.json (mặt bằng tầng 3, 4–31, 32, 33, 34, 35;
 mỗi căn có đa giác vị trí theo % ảnh mặt bằng và ảnh layout căn).
 Ghi: du-an/Imperia-The-Cityon/mb/*.jpg|webp  +  du-an/Imperia-The-Cityon/mat-bang.json
+  (gồm cả canh: các tòa xung quanh, trường liên cấp, ảnh nền cảnh quan theo toạ độ, tiện ích)
   {plans: {f4-31: {img, w, h, units: [{c, t, s, img, gross, net}], upper: {...}}},
    floors: {"3": "f3", "4": "f4-31", ..., "35": "f35"}, types: {...}}
 Tầng vật lý 13 = 12A, 14 = 15A (giống bảng hàng).
@@ -54,7 +55,9 @@ def main():
             ca = cat.get(u.get('catalog') or '', {})
             units.append({'c': u['axis'], 't': u.get('type'), 's': u.get('shape'), 'img': luu(ca.get('image')),
                           'gross': ca.get('areaGross'), 'net': ca.get('areaNet')})
-        e = {'img': luu(p['image']), 'w': w, 'h': h, 'units': units}
+        e = {'img': luu(p['image']), 'w': w, 'h': h, 'units': units, 'cut': p.get('cutBox')}
+        pl = (c.get('tower3d', {}).get('plates') or {}).get(k)
+        if pl: e['plate'] = pl.get('corners')
         up = p.get('upper')
         if up:
             e['upper'] = {'plan': up.get('floorPlan'), 'img': luu(up.get('image')),
@@ -67,7 +70,15 @@ def main():
         if f.get('plan') in plans:
             n = f['f']
             floors[NHAN.get(n, f'{n:02d}')] = f['plan']
-    out = {'plans': plans, 'floors': floors, 'types': c.get('types', {})}
+    t3 = c.get('tower3d', {})
+    ol = t3.get('outlines') or {}
+    canh = {'center': t3.get('center'),
+            'podium': ol.get('pod') or ol.get('f3'),
+            'blocks': [{'name': b.get('name'), 'kind': b.get('kind'), 'h': b.get('h'), 'ring': b.get('ring')} for b in t3.get('blocks', [])],
+            'ground': [{'img': luu(g['img']), 'corners': g['corners']} for g in t3.get('ground', [])],
+            'far': t3.get('far', []),
+            'tienich': [{'n': a.get('n'), 'name': a.get('name'), 'at': a.get('at')} for a in (t3.get('amenities') or {}).get('items', [])]}
+    out = {'plans': plans, 'floors': floors, 'types': c.get('types', {}), 'canh': canh}
     json.dump(out, open(os.path.join(DIR, 'mat-bang.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('Tầng:', floors)
     print('Ảnh đã tải:', len(DONE))
