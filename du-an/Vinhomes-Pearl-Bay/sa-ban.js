@@ -22,6 +22,9 @@ const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map);
 map.attributionControl.setPrefix(false);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
+// Lớp tô xanh mặt biển phủ trên ảnh vệ tinh (3 độ nét: xa, vừa, gần dự án)
+map.createPane('bien').style.zIndex = 300; map.getPane('bien').style.pointerEvents = 'none';
+for (const [n, k] of [["xa",[[12.0425082,108.9992041],[12.3585971,109.4303955]]],["vua",[[12.1373744,109.1285615],[12.2638101,109.3010381]]],["gan",[[12.1907218,109.2013251],[12.2104774,109.2282745]]]]) L.imageOverlay(`bien-${n}.webp`, k, { pane: 'bien' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
 const MB = L.imageOverlay('mat-bang-ve-tinh.webp', D.khung, { pane: 'mb' });
 let chon = null, xemMB = false; const loc = { z: null, k: null, h: null, s: null, v: null };
