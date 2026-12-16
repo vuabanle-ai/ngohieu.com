@@ -94,6 +94,8 @@ DU_AN = {
   'Bảng giá căn hộ Imperia Holiday Hạ Long (The Bayside, MIK Group) tại Bãi Cháy: quỹ căn 4 tòa A1, A2, B1, B2, mặt bằng từng tầng.'),
 '/du-an/The-Magnolia/': ('The Magnolia Long Biên: bảng giá, quỹ căn, mặt bằng tòa M', 'The Magnolia', 'The Magnolia Khai Sơn',
   'Bảng giá The Magnolia Long Biên (MIK Group, Khai Sơn City): quỹ căn tòa M 569 căn 2BR đến Duplex, sa bàn 3D, mặt bằng từng tầng.'),
+'/du-an/The-Matrix-One/': ('The Matrix One Premium Mễ Trì: mặt bằng, giá, quỹ căn', 'The Matrix One Premium', 'The Matrix One Mễ Trì',
+  'Sa bàn 3D The Matrix One Premium (MIK Group) Lê Quang Đạo – Mễ Trì: mặt bằng từng tầng The Luxe, The Elite, diện tích, giá niêm yết, quỹ căn.'),
 '/du-an/Imperia-Sky-Park/': ('Imperia Sky Park An Khánh: bảng giá, quỹ căn, mặt bằng tầng', 'Imperia Sky Park', 'Chung cư MIK Đại lộ Thăng Long',
   'Bảng giá căn hộ Imperia Sky Park MIK, Đại lộ Thăng Long, An Khánh: quỹ căn Sky 1, Sky 2, Sky 3, Sky Elite 1, mặt bằng từng tầng.'),
 '/du-an/Imperia-The-Cityon/': ('The CityOn Imperia Ocean City: bảng giá, quỹ căn tòa A2', 'The CityOn', 'Imperia The CityOn',

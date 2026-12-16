@@ -893,4 +893,47 @@ dict(
  faq=[('The Magnolia ở đâu?','Ở lô HH1 Khai Sơn City, đường Nguyễn Gia Bồng, phường Bồ Đề, Hà Nội (trước thuộc quận Long Biên).'),
       ('The Magnolia có bao nhiêu căn hộ?','Toàn dự án 645 căn theo quy hoạch, riêng tòa M có 569 căn.'),
       ('Khi nào The Magnolia bàn giao?','Phiếu tính giá ghi bàn giao căn hộ dự kiến quý 3/2028. Tiến độ dự án trong văn bản của Sở Xây dựng kéo dài đến quý 4/2028.')]),
+dict(
+ dir='The-Matrix-One', name='The Matrix One Premium', short='The Matrix One Premium',
+ title='The Matrix One Premium: vị trí, mặt bằng, giá, pháp lý',
+ desc='Tổng quan The Matrix One Premium ngã tư Lê Quang Đạo – Mễ Trì của MIK Group: The Luxe 44 tầng, The Elite 37 tầng, diện tích, giá niêm yết, tiện ích.',
+ img='/du-an/The-Matrix-One/anh-the-matrix-one.jpg', area='P. Từ Liêm, Hà Nội',
+ kv=[('Tên thương mại','The Matrix One Premium, giai đoạn 2 của The Matrix One'),('Chủ đầu tư','Công ty CP Đầu tư Mai Linh; MIK Group phát triển'),('Vị trí','Ngã tư Lê Quang Đạo – Mễ Trì, phường Từ Liêm, Hà Nội (trước là phường Mễ Trì, Nam Từ Liêm)'),('Quy mô','15.986 m², 2 tòa, 3 tầng hầm, 990 sản phẩm'),('Hai tòa','The Luxe (M1) 44 tầng, 14 thang máy; The Elite (M2) 37 tầng, 6 thang máy'),
+     ('Loại căn','Studio, 2PN, 3PN, 4PN, Duplex, Penthouse, shop khối đế'),('Thiết kế, thi công','Azusa Sekkei (kiến trúc); Coteccons (thi công)'),('Bàn giao','Dự kiến quý 3/2027'),('Sở hữu','Lâu dài với người Việt Nam, 50 năm với người nước ngoài'),('Pháp lý','Văn bản 6596/SXD-QLN của Sở Xây dựng Hà Nội về điều kiện bán nhà ở hình thành trong tương lai')],
+ body='''
+<h2>The Matrix One Premium ở đâu?</h2>
+<p>Dự án nằm ở góc ngã tư Lê Quang Đạo – Mễ Trì, phường Từ Liêm, Hà Nội. Bên kia đường Lê Quang Đạo là công viên và hồ điều hòa 14 ha. Đại lộ Thăng Long, sân vận động Mỹ Đình và giai đoạn 1 của The Matrix One đều ở gần dự án.</p>
+<h2>Hai tòa The Luxe và The Elite</h2>
+<p>The Luxe (mã M1) hình chữ L, cao 44 tầng. Tầng 1 đến 3 là shop khối đế, tầng 4 và 24 là tiện ích, tầng 5 đến 42 là căn hộ, mỗi tầng 19 căn. Hai tầng trên cùng là penthouse.</p>
+<p>The Elite (mã M2) cao 37 tầng. Tầng 1 đến 4 là trung tâm thương mại và tiện ích, tầng 17 là tiện ích, căn hộ ở tầng 5 đến 35, mỗi tầng 9 căn. Trục 01 từ tầng 30 đến 35 là 3 căn duplex.</p>
+<p>Xem vị trí, hướng và diện tích từng căn trên <a href="/du-an/The-Matrix-One/">sa bàn 3D The Matrix One Premium</a>.</p>
+<h2>Diện tích căn hộ</h2>
+<p>Diện tích thông thủy theo mặt bằng chủ đầu tư:</p>
+<ul>
+<li><b>Studio</b>: 34,1 m².</li>
+<li><b>2PN</b>: 75,5 – 87,9 m².</li>
+<li><b>3PN</b>: 106,1 – 125,4 m².</li>
+<li><b>4PN</b>: 137,1 – 149,6 m².</li>
+<li><b>Duplex</b>: khoảng 232 m².</li>
+</ul>
+<h2>Giá niêm yết khi mở bán</h2>
+<p>Trên các bảng hàng đợt mở bán 2025, căn 2PN niêm yết khoảng 9,2 – 12,6 tỷ, căn 3PN 14,3 – 19 tỷ, căn 4PN 19,4 – 23,4 tỷ. Giá gồm VAT, chưa gồm kinh phí bảo trì.</p>
+<p>Đến tháng 12/2026 căn hộ sơ cấp gần như đã bán hết. Giá chuyển nhượng phụ thuộc tầng, hướng và tiến độ đã đóng của từng căn.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Tầng 4 The Elite</b>: tổ hợp bể bơi 1.182 m², bể bơi trẻ em, bể sục, xông hơi, phòng tập.</li>
+<li><b>Tầng 4 The Luxe</b>: vườn giải trí, khu vui chơi trẻ em trong nhà và ngoài trời, phòng gym, phòng sinh hoạt cộng đồng.</li>
+<li><b>Tầng 24 The Luxe</b>: vườn ngắm cảnh, vườn ngắm sao, thư viện, khu uống trà, phòng họp, vườn yoga.</li>
+<li><b>Tầng 17 The Elite</b>: vườn thiền, sảnh thưởng trà, phòng giải trí, phòng đọc, phòng yoga.</li>
+<li><b>Sân vườn</b>: mặt nước cảnh quan, chòi nghỉ, sân bóng rổ, sân chơi trẻ em, vườn mái dốc.</li>
+<li><b>The Matrix One Mall</b>: 11.500 m² ở khối đế The Elite.</li>
+</ul>
+<h2>Bàn giao</h2>
+<p>Căn hộ bàn giao có nội thất: điều hòa âm trần, thiết bị bếp, hệ thống lọc và cấp khí tươi, cửa kính Double Low-E. Phiếu tính giá ghi thời gian bàn giao dự kiến tháng 9/2027.</p>
+<h2>Pháp lý</h2>
+<p>Tên pháp lý của dự án là Công viên giải trí, Trường học và Tổ hợp nhà ở thương mại, dịch vụ Golden Palace A. UBND TP. Hà Nội quyết định chủ trương đầu tư tại Quyết định 1208/QĐ-UBND ngày 20/02/2017. Website dự án dẫn Văn bản 6596/SXD-QLN của Sở Xây dựng Hà Nội về điều kiện đưa vào kinh doanh.</p>
+<p>Khách mua lại nên xem hợp đồng mua bán, tiến độ đã đóng và tình trạng bảo lãnh, thế chấp của căn trước khi đặt cọc.</p>''',
+ faq=[('The Matrix One Premium ở đâu?','Ở ngã tư Lê Quang Đạo – Mễ Trì, phường Từ Liêm, Hà Nội, đối diện công viên và hồ điều hòa 14 ha.'),
+      ('The Matrix One Premium có bao nhiêu căn?','Dự án có 990 sản phẩm trong 2 tòa The Luxe và The Elite, gồm căn hộ, duplex, penthouse và shop khối đế.'),
+      ('Khi nào The Matrix One Premium bàn giao?','Tài liệu chủ đầu tư ghi dự kiến quý 3/2027.')]),
 ]

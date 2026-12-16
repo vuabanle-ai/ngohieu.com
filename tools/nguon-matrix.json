@@ -1,0 +1,12 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn The Matrix One Premium = các link bảng hàng đại lý đọc được ở tab TMOP của sheet CHECK ĐL HUONG (đọc 16/12/2026). tabs: dq = quỹ độc quyền, chung = quỹ chung CĐT, luoi:M1 / luoi:M2 = bảng tầng của tòa (ô đỏ là đã bán). kiem_lai = căn bảng hàng vẫn để còn nhưng phần lớn bảng không sửa gì từ cuối 2025 đến đầu 2026, nên để Check admin tới khi anh Hiếu hỏi lại. Xác nhận còn hàng thì chuyển mã căn từ kiem_lai sang xac_nhan_con. Căn MỚI xuất hiện trên bảng hàng (không nằm trong kiem_lai) tự lên Còn hàng. Không dùng bảng của Trí Long, Phú Lâm vì dừng sửa từ giữa 2025.",
+ "nguon": [
+  {"ten": "Vision Realty", "id": "1XiBM-9xGhE69tUD7SmNCHsK19Q1DiP1mSdJdGWNwcg4", "tabs": {"Độc Quyền TMOP": "dq", "THE LUXE": "luoi:M1", "THE ELITE": "luoi:M2"}},
+  {"ten": "Cenland", "id": "1pBfk5uxfqPwezvhN5ZoaLYHJlxGqMGrkCV2CwfU2CJI", "tabs": {"Check căn": "chung"}},
+  {"ten": "Queenland", "id": "1xGV2XwbJRMvJCP_VKxazViq5xpNTu7Sf0yCY_tqDKsw", "tabs": {"Quỹ Chung": "chung"}},
+  {"ten": "Tân Long", "id": "1gKWAUcuGwTeUZGM55Y2_cCdXoiCyCub4EUkKMGHZEvI", "tabs": {"Bảng hàng": "dq"}},
+  {"ten": "Diamond Homes", "id": "1ZwZ1YZoTURLs_vOnyoht3N3zNeOpTU3bmXSyC0Iiz60", "tabs": {"3. TMOP": "dq"}}
+ ],
+ "kiem_lai": ["M1.0519", "M1.2301", "M2.0502", "M2.0602"],
+ "xac_nhan_con": []
+}

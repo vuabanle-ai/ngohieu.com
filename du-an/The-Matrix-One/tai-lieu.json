@@ -1,0 +1,41 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh tổ hợp The Matrix One bên hồ điều hòa",
+   "anh": "pc/toan-canh-nho.webp",
+   "tai": "pc/toan-canh.jpg"
+  },
+  {
+   "ten": "Sảnh đón góc Lê Quang Đạo – Mễ Trì",
+   "anh": "pc/cong-vao-nho.webp",
+   "tai": "pc/cong-vao.jpg"
+  },
+  {
+   "ten": "Sân vườn nội khu",
+   "anh": "pc/san-vuon-nho.webp",
+   "tai": "pc/san-vuon.jpg"
+  },
+  {
+   "ten": "Hồ bơi trong nhà tầng 4 The Elite",
+   "anh": "pc/be-boi-nho.webp",
+   "tai": "pc/be-boi.jpg"
+  },
+  {
+   "ten": "Vị trí dự án cạnh công viên 14 ha",
+   "anh": "pc/vi-tri-nho.webp",
+   "tai": "pc/vi-tri.jpg"
+  },
+  {
+   "ten": "Tổng mặt bằng căn hộ hai tòa",
+   "anh": "pc/tong-mat-bang-nho.webp",
+   "tai": "pc/tong-mat-bang.jpg"
+  },
+  {
+   "ten": "Mặt bằng tiện ích ngoài trời",
+   "anh": "pc/mat-bang-tien-ich-nho.webp",
+   "tai": "pc/mat-bang-tien-ich.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": ""
+}
