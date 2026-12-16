@@ -1,0 +1,56 @@
+name: Cập nhật quỹ hàng Masteri Grand Coast
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/nguon-grand-coast.json', 'tools/auto_sync_grand_coast.py']
+concurrency:
+  group: sync-quy-hang-grand-coast
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Đọc bảng hàng các đại lý (CHECK ĐL HUONG, tab MGC) và cập nhật sa bàn
+        run: python3 tools/auto_sync_grand_coast.py
+      - name: Đẩy lên web nếu quỹ hàng thay đổi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          F=du-an/Masteri-Grand-Coast/quy-hang.json
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          S=tools/bien-dong-trang-thai/grand-coast-nguon.json
+          luu_nguon() {   # nhớ ngày từng bảng hàng đổi nội dung, để loại quỹ lâu không cập nhật
+            git add $S; git diff --cached --quiet && return 0
+            git commit -m "Masteri Grand Coast: ghi ngày bảng hàng đổi"; git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true; git push
+          }
+          git add -N $F 2>/dev/null || true
+          if git ls-files --error-unmatch $F >/dev/null 2>&1 && git diff --quiet -- $F; then echo "Không đổi"; luu_nguon; exit 0; fi
+          if git cat-file -e HEAD:$F 2>/dev/null; then
+          python3 - <<'PY'
+          import json,subprocess
+          F='du-an/Masteri-Grand-Coast/quy-hang.json'
+          old=json.loads(subprocess.check_output(['git','show','HEAD:'+F]))
+          new=json.load(open(F))
+          if {k:old.get(k) for k in ('available','sold','check')}=={k:new.get(k) for k in ('available','sold','check')}:
+              subprocess.run(['git','checkout','--',F])
+          PY
+          git diff --quiet -- $F && { echo "Chỉ đổi giờ, bỏ qua"; luu_nguon; exit 0; }
+          fi
+          python3 tools/bien_dong.py $F || true
+          git add $F du-an/Masteri-Grand-Coast/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null) 2>/dev/null || git add $F
+          git commit -m "Quỹ hàng Masteri Grand Coast: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push

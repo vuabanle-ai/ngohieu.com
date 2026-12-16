@@ -170,7 +170,7 @@ dict(
 <li>Thiết bị vệ sinh Toto, Moen, Grohe hoặc tương đương.</li>
 </ul>
 <h2>Giá và chính sách</h2>
-<p>Căn đang giao dịch tại dự án là hàng chuyển nhượng, giá và điều kiện theo thỏa thuận với từng chủ căn. Web chưa có giá từng căn. Chính sách của chủ đầu tư tháng 10/2026 trên <a href="/du-an/Masteri-Grand-Coast/">trang sa bàn</a> đã hết hạn, chỉ để tham khảo. Trước khi đặt cọc, anh chị nên kiểm tra số tiền chủ căn đã đóng, khoản vay còn lại và thủ tục chuyển nhượng hợp đồng.</p>''',
+<p>Căn đang giao dịch tại dự án là hàng chuyển nhượng, giá và điều kiện theo thỏa thuận với từng chủ căn. Danh sách căn đang có, giá tạm tính và tình trạng từng căn xem tại mục Căn đang có trên bảng hàng ở <a href="/du-an/Masteri-Grand-Coast/">trang sa bàn</a>. Chính sách của chủ đầu tư tháng 10/2026 trên cùng trang đã hết hạn, chỉ để tham khảo. Trước khi đặt cọc, anh chị nên kiểm tra số tiền chủ căn đã đóng, khoản vay còn lại và thủ tục chuyển nhượng hợp đồng.</p>''',
  faq=[('Masteri Grand Coast ở đâu?','Dự án nằm ở trung tâm Vinhomes Ocean Park 2, Ocean City, tỉnh Hưng Yên, bên hồ Wonder Wave Park.'),
       ('Masteri Grand Coast có mấy tòa?','Có 7 tòa cao 27 tầng: L1, Z1, L2 thuộc phân khu The Wave; Z2, L3, Z3, L4 thuộc phân khu The Sand.'),
       ('Mua Masteri Grand Coast lúc này theo hình thức nào?','Mua lại từ chủ căn theo hình thức chuyển nhượng, giá và điều kiện theo thỏa thuận từng căn.'),

@@ -11,10 +11,12 @@ const PK = { W: ['The Wave', ['L1', 'Z1', 'L2'], [640, 250, 2330, 1000]], S: ['T
 const MAU = { 'Studio': '--stu', '1PN': '--p1', '1PN+': '--p1p', '2PN': '--p2', '2PN+': '--p2p', '3PN': '--p3', '4PN': '--p4', 'Duplex': '--dup' };
 const LOAI = Object.keys(MAU), THU = '01 02 03 05A 05 06 08A 08 09 10 11 12 12A 15A 15 16 18A 18 19 20 21 22'.split(' ');
 const TI = [['Hồ Wonder Wave Park', 1900, 800, 2], ['Bãi cát ven hồ', 1300, 672, 2], ['Bể bơi Olympic 50 m', 1115, 493], ['Bể bơi trẻ em', 1043, 420], ['Bể bơi vô cực', 1790, 480], ['Công viên nước', 1606, 425], ['Pickleball', 838, 248], ['Bóng rổ', 2066, 235], ['Futsal mini', 2114, 235], ['Thảm cỏ trung tâm', 610, 395], ['Quảng trường', 1310, 372], ['Vườn thú cưng', 1322, 222], ['Suối cảnh quan', 1510, 245], ['Hồ cảnh quan', 2290, 455], ['Sân chơi nước', 470, 482], ['Bãi cỏ đón khách', 2240, 385]];
-let MB, Q = { available: {}, sold: {} }, toa = 'L1', tang = '12', chon = null, loc = 'all', nhin = 'all';
+const TT = { con: 'Còn hàng', check: 'Check admin', ban: 'Đã bán' };
+let MB, Q = { available: {}, check: {}, sold: {} }, toa = 'L1', tang = '12', chon = null, loc = 'all', nhin = 'all', qT = 'all', qL = 'all', qS = 'all', het = false;
 
 const nhomT = (k, t) => MB[k].nhom.find(n => n.t.includes(t)), dsT = k => MB[k].nhom.flatMap(n => n.t).sort(), maCan = (k, t, c) => `${k}-${t}-${c}`;
-const tinh = ma => Q.available[ma] ? 'con' : ma in Q.sold ? 'ban' : '';
+const tinh = ma => Q.available[ma] ? 'con' : Q.check[ma] ? 'check' : ma in Q.sold ? 'ban' : '';
+const gi = ma => Q.available[ma] || Q.check[ma], gt = ma => { const g = gi(ma); return g && g.gia ? ty(g.gia) + ' tỷ' : '' }; // giá theo tiến độ, gồm VAT và KPBT
 const tam = s => { let a = 0, x = 0, y = 0; s.forEach(([p, q], i) => { const [r, t] = s[(i + 1) % s.length], c = p * t - r * q; a += c; x += (p + r) * c; y += (q + t) * c }); return [x / 3 / a, y / 3 / a] };
 const pts = s => s.map(p => p.join()).join(' ');
 const dt = u => so(u.tt) + (u.tt2 ? ' + ' + so(u.tt2) : '') + ' m²', phu = u => `${u.l} · ${dt(u)}`;
@@ -24,8 +26,8 @@ function veCan(k, t) {
   const n = nhomT(k, t), T = MB[k], [x, y, w, h0] = T.khung;
   let h = n.a ? `<image href="mb/${n.a}.webp" x="${x - LE}" y="${y - LE}" width="${w + 2 * LE}" height="${h0 + 2 * LE}"/>` : `<polygon class="hanh" points="${pts(T.nen)}"/>` + T.loi.map(s => `<polygon class="loi" points="${pts(s)}"/>`).join('');
   for (const u of n.o) {
-    const ma = u.c ? maCan(k, t, u.c) : '', s = ma ? tinh(ma) : '', g = Q.available[ma], la = ma ? `${ma}, ${u.l}, ${so(u.tt)} m² thông thủy` : 'Tầng trên của căn Duplex';
-    h += `<polygon class="can ${n.a ? 'anh' : 've'}${ma ? '' : ' tren'}${s ? ' ' + s : ''}${loc !== 'all' && u.l !== loc ? ' mo' : ''}${ma && ma === chon ? ' chon' : ''}" ${ma ? `data-ma="${ma}" role="button" aria-label="${esc(la)}"` : ''} style="fill:var(${MAU[u.l]})" points="${pts(u.s)}"><title>${esc(la)}${g ? ' · ' + ty(g.gia) + ' tỷ' : s ? ' · đã bán' : ''}</title></polygon>`;
+    const ma = u.c ? maCan(k, t, u.c) : '', s = ma ? tinh(ma) : '', la = ma ? `${ma}, ${u.l}, ${so(u.tt)} m² thông thủy` : 'Tầng trên của căn Duplex';
+    h += `<polygon class="can ${n.a ? 'anh' : 've'}${ma ? '' : ' tren'}${s ? ' ' + s : ''}${loc !== 'all' && u.l !== loc ? ' mo' : ''}${ma && ma === chon ? ' chon' : ''}" ${ma ? `data-ma="${ma}" role="button" aria-label="${esc(la)}"` : ''} style="fill:var(${MAU[u.l]})" points="${pts(u.s)}"><title>${esc(la)}${gt(ma) ? ' · ' + gt(ma) : ''}${s ? ' · ' + TT[s] : ''}</title></polygon>`;
   }
   return h;
 }
@@ -55,7 +57,7 @@ function veNhan() {
 }
 // mã căn ngoài mép tòa
 let N = null; const chieu = p => [p[0] * V.k + V.x, p[1] * V.k + V.y];
-const dsNhan = (k, t) => { const [a, x, y] = DAT[k]; return nhomT(k, t).o.filter(u => u.c).map(u => { const ma = maCan(k, t, u.c), g = Q.available[ma]; return { ma, ten: u.c, phu: g ? ty(g.gia) + ' tỷ' : phu(u), tt: tinh(ma), uu: ma === chon ? 9 : g ? 4 : 1, on: ma === chon, mo: loc !== 'all' && u.l !== loc, p: u.s.map(([p, q]) => [p * a + x, q * a + y]) } }) };
+const dsNhan = (k, t) => { const [a, x, y] = DAT[k]; return nhomT(k, t).o.filter(u => u.c).map(u => { const ma = maCan(k, t, u.c), s = tinh(ma); return { ma, ten: u.c, phu: gt(ma) || (s === 'ban' ? 'Đã bán' : phu(u)), tt: s, uu: ma === chon ? 9 : s === 'con' ? 4 : s === 'check' ? 3 : 1, on: ma === chon, mo: loc !== 'all' && u.l !== loc, p: u.s.map(([p, q]) => [p * a + x, q * a + y]) } }) };
 function datNhan() {
   if (!window.NhanNgoai) return; N ||= NhanNgoai.tao(box, { chon: ma => moCan(ma), boQua: '#lop' });
   if (!coToa()) return N.dat('khong', []);
@@ -102,7 +104,7 @@ function doiTang(t) { tang = t; if (chon && chon.split('-')[1] !== t) dong(); ve
 function veMB() {
   const n = nhomT(toa, tang), [x, y, w, h] = MB[toa].khung; $('mbT').textContent = `Mặt bằng tầng ${tang} ${MB[toa].ten.toLowerCase().replace(/ (\w\d)$/, (_, m) => ' ' + m.toUpperCase())}`;
   $('plan').className = toa[0] === 'Z' ? 'dung' : '';
-  $('plan').innerHTML = `<div class="plan-o"><svg viewBox="${x - LE} ${y - LE} ${w + 2 * LE} ${h + 2 * LE}" role="group" aria-label="Mặt bằng tầng ${tang} tòa ${toa}">${veCan(toa, tang)}${n.o.filter(u => u.c).map(u => { const [a, b] = tam(u.s), g = Q.available[maCan(toa, tang, u.c)]; return `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}">${u.c}</text><text x="${a.toFixed(1)}" y="${(b + 5).toFixed(1)}">${g ? ty(g.gia) + ' tỷ' : phu(u)}</text>` }).join('')}</svg></div>`;
+  $('plan').innerHTML = `<div class="plan-o"><svg viewBox="${x - LE} ${y - LE} ${w + 2 * LE} ${h + 2 * LE}" role="group" aria-label="Mặt bằng tầng ${tang} tòa ${toa}">${veCan(toa, tang)}${n.o.filter(u => u.c).map(u => { const [a, b] = tam(u.s), gg = gt(maCan(toa, tang, u.c)); return `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}">${u.c}</text><text x="${a.toFixed(1)}" y="${(b + 5).toFixed(1)}">${gg || phu(u)}</text>` }).join('')}</svg></div>`;
   $('mbN').textContent = (n.a ? 'Bản vẽ theo tài liệu mặt bằng tầng của chủ đầu tư.' : `Hình tòa ${toa} ở tầng này vẽ lại theo tài liệu mặt bằng tầng của chủ đầu tư, không vẽ nội thất.`) + ' Diện tích chính thức theo hợp đồng mua bán.' + (+tang > 22 && !(+tang % 2) ? ' Ô Duplex không có mã là tầng trên của căn Duplex tầng ' + (tang - 1) + '.' : ''); xepPlan();
 }
 // nhan-ngoai.js bỏ lỡ lần vẽ lại sát nhau, nên xếp nhãn lại khi bản vẽ chưa có nhãn ngoài
@@ -112,16 +114,16 @@ function veBang() {
   for (const n of MB[toa].nhom.slice().reverse()) {
     const o = n.o.filter(u => u.c).sort((a, b) => THU.indexOf(a.c) - THU.indexOf(b.c));
     h += `<tr><th class="t" scope="col">Tầng</th>${o.map(u => `<th scope="col">${u.c}<small>${u.l}</small><small>${dt(u)}</small></th>`).join('')}</tr>`;
-    for (const t of n.t.slice().reverse()) h += `<tr><th class="t" scope="row">${t}</th>${o.map(u => { const ma = maCan(toa, t, u.c), s = tinh(ma), g = Q.available[ma]; return `<td><button type="button" data-ma="${ma}" class="${s === 'ban' ? 'ban' : ''}${loc !== 'all' && u.l !== loc ? ' mo' : ''}${ma === chon ? ' chon' : ''}" style="background:var(${MAU[u.l]})" aria-label="${ma}, ${u.l}${g ? ', ' + ty(g.gia) + ' tỷ' : s ? ', đã bán' : ', chưa có giá'}">${g ? ty(g.gia).slice(0, -1) : s ? 'bán' : '·'}</button></td>` }).join('')}</tr>`;
+    for (const t of n.t.slice().reverse()) h += `<tr><th class="t" scope="row">${t}</th>${o.map(u => { const ma = maCan(toa, t, u.c), s = tinh(ma), g = gt(ma); return `<td><button type="button" data-ma="${ma}" class="${s}${loc !== 'all' && u.l !== loc ? ' mo' : ''}${ma === chon ? ' chon' : ''}" style="background:var(${MAU[u.l]})" aria-label="${ma}, ${u.l}${s ? ', ' + TT[s] : ', không có trên bảng hàng'}${g ? ', ' + g : ''}">${g ? g.slice(0, -4) : s === 'ban' ? 'bán' : s ? 'hỏi' : '·'}</button></td>` }).join('')}</tr>`;
   }
   $('gw').innerHTML = h + '</tbody></table>';
 }
 function veDuoi() {
   D.querySelectorAll('[data-toa]').forEach(b => { b.classList.toggle('on', b.dataset.toa === toa); b.setAttribute('aria-pressed', b.dataset.toa === toa) });
   const dem = {}; let tong = 0; MB[toa].nhom.forEach(n => n.o.forEach(u => { if (u.c) { dem[u.l] = (dem[u.l] || 0) + n.t.length; tong += n.t.length } }));
-  const con = Object.entries(Q.available).filter(([m]) => m.startsWith(toa + '-')), T = dsT(toa);
-  $('tomTat').innerHTML = `<b>${MB[toa].ten}, phân khu ${MB[toa].pk}</b>: ${tong} căn hộ từ tầng ${+T[0]} đến tầng ${T[T.length - 1]}. ` + (con.length ? `Bảng hàng đang có <b>${con.length} căn</b>, giá từ <b>${ty(Math.min(...con.map(x => x[1].gia)))} tỷ</b>.` : 'Web chưa có giá từng căn, anh chị nhắn Zalo để hỏi căn đang chuyển nhượng.');
-  $('gwNote').textContent = con.length ? 'Số trong ô là giá tỷ đồng. Ô có dấu chấm: chưa có thông tin trên bảng hàng.' : 'Màu ô theo loại căn. Bấm vào ô để xem vị trí, diện tích của căn.';
+  const cua = o => Object.entries(o).filter(([m]) => m.startsWith(toa + '-')), con = cua(Q.available), hoi = cua(Q.check), gg = con.map(x => x[1].gia).filter(Boolean), T = dsT(toa);
+  $('tomTat').innerHTML = `<b>${MB[toa].ten}, phân khu ${MB[toa].pk}</b>: ${tong} căn hộ từ tầng ${+T[0]} đến tầng ${T[T.length - 1]}. ` + (con.length || hoi.length ? `Bảng hàng đang có <b>${con.length} căn còn hàng</b>${gg.length ? `, giá từ <b>${ty(Math.min(...gg))} tỷ</b>` : ''}${hoi.length ? ` và ${hoi.length} căn cần check admin` : ''}.` : 'Web chưa có giá từng căn, anh chị nhắn Zalo để hỏi căn đang chuyển nhượng.');
+  $('gwNote').textContent = con.length || hoi.length ? 'Số trong ô là giá theo tiến độ, tỷ đồng, gồm VAT và KPBT. Ô xanh: còn hàng. Ô vàng: check admin. Ô xám: đã bán. Dấu chấm: không có trên bảng hàng.' : 'Màu ô theo loại căn. Bấm vào ô để xem vị trí, diện tích của căn.';
   $('chips').innerHTML = `<button type="button" data-l="all" aria-pressed="${loc === 'all'}" class="${loc === 'all' ? 'on' : ''}">Tất cả</button>` + LOAI.filter(l => dem[l]).map(l => `<button type="button" data-l="${l}" aria-pressed="${loc === l}" class="${loc === l ? 'on' : ''}"><i style="background:var(${MAU[l]})"></i>${l} (${dem[l]} căn)</button>`).join('');
   $('tSel').innerHTML = T.slice().reverse().map(t => `<option${t === tang ? ' selected' : ''}>${t}</option>`).join('');
   veBang(); veMB();
@@ -129,18 +131,28 @@ function veDuoi() {
 function moCan(ma) {
   const [k, t, c] = ma.split('-'), n = MB[k] && nhomT(k, t), u = n && n.o.find(x => x.c === c); if (!u) return false;
   const doi = nhin !== k; chon = ma; toa = k; tang = t; if (doi) chuyen(k); else veSan(); veDuoi();
-  const g = Q.available[ma], s = tinh(ma), tg = $('cTag'); tg.textContent = g ? 'Còn hàng' : s ? 'Đã bán' : 'Chưa có giá trên web'; tg.className = 'tag ' + s;
-  $('cTen').textContent = ma; $('cGia').textContent = g ? ty(g.gia) + ' tỷ' : '';
+  const g = gi(ma), s = tinh(ma), tg = $('cTag'), tien = v => ty(v) + ' tỷ'; tg.textContent = TT[s] || 'Không có trên bảng hàng'; tg.className = 'tag ' + s;
+  $('cTen').textContent = ma; $('cGia').textContent = gt(ma);
   const R = [['Loại căn', u.l], ['Thông thủy', so(u.tt) + ' m²' + (u.tt2 ? ' + ' + so(u.tt2) + ' m²' : '')], ['Tim tường', so(u.tim) + ' m²' + (u.tim2 ? ' + ' + so(u.tim2) + ' m²' : '')], ['Tầng', t + (u.tt2 ? ' và ' + (+t + 1) : '')], ['Tòa', k], ['Phân khu', MB[k].pk]];
-  if (g) R.unshift(['Giá', ty(g.gia) + ' tỷ']);
+  if (g) { const P = [['Giá theo tiến độ', g.gia], ['Giá thanh toán sớm', g.tts], ['Giá có vay ngân hàng', g.vay], ['Giá chưa VAT, KPBT', g.cv]].filter(x => x[1]).map(([a, v]) => [a, tien(v)]); if (g.cs && P.length) P.push(['Giá tính theo chính sách', g.cs]); R.unshift(...P) }
   $('cDl').innerHTML = R.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
-  $('cNote').textContent = 'Diện tích theo tài liệu mặt bằng tầng của chủ đầu tư.' + (u.tt2 ? ' Căn Duplex hai tầng, ghi diện tích tầng dưới + tầng trên.' : '') + ' Trạng thái và giá căn, anh chị nhắn Zalo để kiểm tra tại thời điểm hỏi.';
+  $('cNote').textContent = (g && g.gia ? `Giá tạm tính theo bảng hàng cập nhật ${Q.updated}, gồm VAT và KPBT. ` : '') + (s === 'check' ? 'Căn này cần hỏi lại admin trước khi đặt cọc. ' : '') + 'Diện tích theo tài liệu mặt bằng tầng của chủ đầu tư.' + (u.tt2 ? ' Căn Duplex hai tầng, ghi diện tích tầng dưới + tầng trên.' : '') + ' Trạng thái và giá căn, anh chị nhắn Zalo để kiểm tra tại thời điểm hỏi.';
   $('card').hidden = false; track('xem_can', { code: ma }); setTimeout(() => loRa(u, k), 140); return true;
 }
 // thẻ tóm tắt nổi che mất căn vừa chọn thì kéo sa bàn cho căn hiện ra
 function loRa(u, k) {
   const t = D.querySelector('.bc-tom'); if (!t || t.hidden || !chon || nhin !== k) return; const [a, x, y] = DAT[k], P = u.s.map(([p, q]) => chieu([p * a + x, q * a + y])), r = t.getBoundingClientRect(), o = box.getBoundingClientRect(), x0 = r.left - o.left, y0 = r.top - o.top, mx = Math.max(...P.map(p => p[0])), my = Math.max(...P.map(p => p[1]));
   if (mx < x0 - 4 || my < y0 - 40) return; if (x0 < 60) V.y -= my - y0 + 56; else V.x -= mx - x0 + 90; ap();
+}
+/* ---------- bảng hàng ---------- */
+function veQuy() {
+  const d = Object.entries(Q.available).map(([m, v]) => [m, v, 'con']).concat(Object.entries(Q.check).map(([m, v]) => [m, v, 'check'])); $('quy').hidden = !d.length; if (!d.length) return;
+  const n = [...new Set(d.map(x => x[1].loai))].sort((a, b) => LOAI.indexOf(a) - LOAI.indexOf(b)), chonO = (id, v, ds) => { $(id).innerHTML = ds.map(([a, b]) => `<option value="${a}"${a === v ? ' selected' : ''}>${b}</option>`).join('') };
+  chonO('qT', qT, [['all', 'Tất cả tòa'], ...Object.keys(DAT).map(k => [k, 'Tòa ' + k])]); chonO('qL', qL, [['all', 'Tất cả loại căn'], ...n.map(l => [l, l])]); chonO('qS', qS, [['all', 'Còn hàng và check admin'], ['con', 'Chỉ căn còn hàng'], ['check', 'Chỉ căn check admin']]);
+  const L = d.filter(([m, v, s]) => (qT === 'all' || m.startsWith(qT + '-')) && (qL === 'all' || v.loai === qL) && (qS === 'all' || s === qS)).sort((a, b) => (a[2] === 'con' ? 0 : 1) - (b[2] === 'con' ? 0 : 1) || (a[1].gia || 9e12) - (b[1].gia || 9e12)), g = v => v ? ty(v) : '–';
+  $('qN').textContent = `${L.filter(x => x[2] === 'con').length} căn còn hàng, ${L.filter(x => x[2] === 'check').length} căn check admin. Giá tỷ đồng, tạm tính, gồm VAT và KPBT, cập nhật ${Q.updated}.`;
+  $('qB').innerHTML = '<table><thead><tr><th>Mã căn</th><th>Loại</th><th>Thông thủy</th><th>Theo tiến độ</th><th>Thanh toán sớm</th><th>Có vay</th><th>Tình trạng</th></tr></thead><tbody>' + L.slice(0, het ? 999 : 15).map(([m, v, s]) => `<tr><td><button type="button" class="lk" data-ma="${m}">${m}</button></td><td>${v.loai}</td><td>${so(v.dt)} m²</td><td><b>${g(v.gia)}</b></td><td>${g(v.tts)}</td><td>${g(v.vay)}</td><td><span class="tag ${s}">${TT[s]}</span></td></tr>`).join('') + '</tbody></table>';
+  $('qX').hidden = het || L.length <= 15; $('qX').textContent = `Xem tất cả ${L.length} căn`;
 }
 function dong() { if (!chon) return; chon = null; $('card').hidden = true; veSan(); veBang(); veMB() }
 
@@ -152,6 +164,7 @@ D.addEventListener('click', e => {
   else if (d.toa) { if (coToa()) { if (chon && chon.split('-')[0] !== d.toa) dong(); chuyen(d.toa) } else doiToa(d.toa) } else if (d.l) { loc = d.l; veDuoi(); veSan() }
   else if (d.ma) moCan(d.ma); else if ('to' in d) { const z = $('zoom'), i = z.querySelector('img'); i.src = b.src; i.alt = b.alt; z.hidden = false; $('zoomX').focus() }
 });
+$('qT').onchange = e => { qT = e.target.value; veQuy() }; $('qL').onchange = e => { qL = e.target.value; veQuy() }; $('qS').onchange = e => { qS = e.target.value; veQuy() }; $('qX').onclick = () => { het = true; veQuy() };
 $('tSel').onchange = e => doiTang(e.target.value); $('cardX').onclick = dong;
 $('zoom').onclick = () => { $('zoom').hidden = true }; addEventListener('keydown', e => { if (e.key === 'Escape') $('zoom').hidden = true });
 $('srch').onsubmit = e => {
@@ -162,11 +175,11 @@ let rong = 0; new ResizeObserver(() => { if (!MB) return; const f = D.documentEl
 
 /* ---------- dữ liệu ---------- */
 const lay = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() });
-function nhanQ(q) { Q = { ...q, available: q.available || {}, sold: q.sold || {} }; const n = Object.keys(Q.available).length; window.SB_Q = n ? Q : undefined; $('upd').textContent = n ? `Còn ${n} căn, cập nhật ${q.updated || ''}` : '3.128 căn, 7 tòa' }
+function nhanQ(q) { Q = { ...q, available: q.available || {}, check: q.check || {}, sold: q.sold || {} }; const n = Object.keys(Q.available).length, c = Object.keys(Q.check).length; window.SB_Q = n ? Q : undefined; $('upd').textContent = n + c ? `Còn ${n} căn, ${c} căn check admin, cập nhật ${q.updated || ''}` : '3.128 căn, 7 tòa' }
 const docQuy = () => lay('quy-hang.json?t=' + Math.floor(Date.now() / 60000)).then(nhanQ);
 Promise.all([lay('mat-bang.json?v=1'), docQuy().catch(() => { $('upd').textContent = '' })]).then(([m]) => {
   MB = m; $('cg').innerHTML = LOAI.map(l => `<span><i style="background:var(${MAU[l]})"></i>${l}</span>`).join('');
   const p = new URLSearchParams(location.search), ma = (p.get('can') || '').toUpperCase(); rong = box.clientWidth;
-  veDuoi(); chuyen(MB[p.get('toa')] ? p.get('toa') : 'all'); if (ma) moCan(ma);
-  setInterval(() => { if (!D.hidden) docQuy().then(() => { veSan(); veDuoi() }).catch(() => { }) }, 5 * 60 * 1000);
+  veQuy(); veDuoi(); chuyen(MB[p.get('toa')] ? p.get('toa') : 'all'); if (ma) moCan(ma);
+  setInterval(() => { if (!D.hidden) docQuy().then(() => { veSan(); veDuoi(); veQuy() }).catch(() => { }) }, 5 * 60 * 1000);
 }).catch(e => { console.error(e); $('gw').innerHTML = '<p>Chưa tải được dữ liệu sa bàn. Anh chị tải lại trang giúp em.</p>' });

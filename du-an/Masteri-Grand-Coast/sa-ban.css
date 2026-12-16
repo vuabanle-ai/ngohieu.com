@@ -65,3 +65,9 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 @media(max-width:700px){.dk .seg button{min-height:36px;font-size:13.5px}.dk .seg.toa button{padding:0 9px}.labc{width:44px;height:44px}}
 .pas.bon{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 header.top #nutKhu{margin-left:0}
+.tag.check{background:#f2b705;color:#1d2023}.can.anh.check{fill:rgba(242,183,5,.3)!important}.can.anh.check.mo,.can.anh.con.mo{fill:rgba(255,255,255,.78)!important}.can.ve.con{fill:#8fd0aa!important}.can.ve.check{fill:#f6d774!important}
+.lo .g button.con{background:#1b7f43!important;color:#fff}.lo .g button.check{background:#f2b705!important;color:#1d2023}
+.qf{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.qf select{border:1.5px solid #b9bdc1;border-radius:10px;min-height:44px;padding:0 10px;background:#fff;font-size:16px;font-weight:600;max-width:100%}
+.qb{overflow-x:auto;margin:0 0 10px}.lo .qb th,.lo .qb td{white-space:nowrap;padding:6px 10px 6px 4px;vertical-align:middle}.qb .tag{font-size:13px;padding:2px 8px}.lk{border:0;background:none;padding:8px 0;font-weight:800;color:var(--mr);text-decoration:underline;text-underline-offset:3px}
+#qX{cursor:pointer;margin:0 0 12px;font-size:15px}
+.top .zl,.top .brand{flex:none}.top .brand{white-space:nowrap}@media(max-width:1000px){.top .zt{display:none}}

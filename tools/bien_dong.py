@@ -42,6 +42,7 @@ DU_AN = {
     'du-an/Lumiere-Prime-Hills/quy-hang.json': [(None, 'Lumière Prime Hills – Cổ Loa', 'https://ngohieu.com/du-an/Lumiere-Prime-Hills/')],
     'du-an/Lumiere-Ocean-Crest/quy-hang.json': [(None, 'Lumière Ocean Crest', 'https://ngohieu.com/du-an/Lumiere-Ocean-Crest/')],
     'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json': [(None, 'Lumière Hanoi Seasons Garden', 'https://ngohieu.com/du-an/Lumiere-Hanoi-Seasons-Garden/')],
+    'du-an/Masteri-Grand-Coast/quy-hang.json': [(None, 'Masteri Grand Coast – Ocean Park 2', 'https://ngohieu.com/du-an/Masteri-Grand-Coast/')],
     'du-an/The-Parkland/quy-hang.json': [(None, 'The Parkland – Imperia Ocean City', 'https://ngohieu.com/du-an/The-Parkland/')],
     'du-an/vinhomes-ocean-park/quy-hang.json': [(r'^MLS:', 'Masteri Lakeside – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),
                                                 (r'^MWF:', 'Masteri Waterfront – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),
