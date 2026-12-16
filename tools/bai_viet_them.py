@@ -987,11 +987,11 @@ dict(
       ('The Senique Hanoi còn căn từ chủ đầu tư không?','Không. Chủ đầu tư đã bán hết, các căn đang giao dịch là hàng chuyển nhượng.'),
       ('Chủ đầu tư The Senique Hanoi là ai?','Công ty CP Đầu tư Phát triển Kinh doanh Bình Minh thuộc Tập đoàn CapitaLand, có Mitsubishi Estate và Nomura Real Estate Development góp vốn.')]),
 dict(
- dir='The-Continental', name='The Continental', short='The Continental Cổ Loa',
- title='The Continental Cổ Loa: vị trí, mặt bằng, diện tích, tiến độ',
- desc='Tổng quan The Continental của MIK Group tại Vinhomes Global Gate Cổ Loa: tòa Atlantic, Pacific, diện tích căn hộ, tiện ích, tiến độ, chuyển nhượng.',
+ dir='The-Continental', name='Imperia Signature Cổ Loa – The Continental', short='Imperia Signature Cổ Loa – The Continental',
+ title='Imperia Signature Cổ Loa – The Continental: vị trí, mặt bằng',
+ desc='Imperia Signature Cổ Loa, phân khu The Continental của MIK Group: tòa Atlantic, Pacific, diện tích căn hộ, tiện ích, tiến độ, chuyển nhượng.',
  img='/du-an/The-Continental/anh-the-continental.jpg', area='Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội',
- kv=[('Tên thương mại','The Continental, thuộc Imperia Signature Cổ Loa'),('Đơn vị phát triển','MIK Group'),('Vị trí','Ô A5, phân khu Thịnh Vượng, Vinhomes Global Gate, trục đường Trường Sa, Đông Anh, Hà Nội'),('Quy mô','2 tòa 45 tầng, 3 tầng hầm, 1.706 căn hộ theo tài liệu giới thiệu'),('Hai tòa','Atlantic (Y4, mã căn A) và Pacific (Y5, mã căn P)'),('Mật độ','20 căn mỗi tầng điển hình, 9 thang máy mỗi tòa'),
+ kv=[('Tên dự án','Imperia Signature Cổ Loa'),('Phân khu','The Continental'),('Đơn vị phát triển','MIK Group'),('Vị trí','Ô A5, phân khu Thịnh Vượng, Vinhomes Global Gate, trục đường Trường Sa, Đông Anh, Hà Nội'),('Quy mô','2 tòa 45 tầng, 3 tầng hầm, 1.706 căn hộ theo tài liệu giới thiệu'),('Hai tòa','Atlantic (Y4, mã căn A) và Pacific (Y5, mã căn P)'),('Mật độ','20 căn mỗi tầng điển hình, 9 thang máy mỗi tòa'),
      ('Loại căn','Studio, 1PN+1, 2PN, 3PN'),('Khởi công','Tháng 3/2025'),('Tiến độ','Cất nóc ngày 20/11/2026, đang hoàn thiện'),('Bàn giao dự kiến','Quý 1/2028'),('Sở hữu','Lâu dài, theo tài liệu chủ đầu tư'),('Tình trạng','Giao dịch là hàng chuyển nhượng')],
  body='''
 <h2>The Continental ở đâu?</h2>
@@ -1029,11 +1029,11 @@ dict(
       ('The Continental có những loại căn nào?','Studio, 1PN+1, 2PN và 3PN, diện tích thông thủy theo bản vẽ từ 32 đến 89,6 m².'),
       ('The Continental và The Cosmopolitan khác nhau thế nào?','Cùng thuộc Imperia Signature Cổ Loa của MIK Group. The Continental có 2 tòa, đã cất nóc. The Cosmopolitan có 3 tòa ở bên kia hồ, mở bán sau.')]),
 dict(
- dir='The-Cosmopolitan', name='The Cosmopolitan', short='The Cosmopolitan Cổ Loa',
- title='The Cosmopolitan Cổ Loa: vị trí, mặt bằng, diện tích, tiến độ',
- desc='Tổng quan The Cosmopolitan của MIK Group tại Vinhomes Global Gate Cổ Loa: 3 tòa 45 tầng, diện tích căn hộ, tiện ích, tiến độ, mua căn chuyển nhượng.',
+ dir='The-Cosmopolitan', name='Imperia Signature Cổ Loa – The Cosmopolitan', short='Imperia Signature Cổ Loa – The Cosmopolitan',
+ title='Imperia Signature Cổ Loa – The Cosmopolitan: vị trí, mặt bằng',
+ desc='Imperia Signature Cổ Loa, phân khu The Cosmopolitan của MIK Group: 3 tòa 45 tầng, diện tích căn hộ, tiện ích, tiến độ, mua căn chuyển nhượng.',
  img='/du-an/The-Cosmopolitan/anh-the-cosmopolitan.jpg', area='Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội',
- kv=[('Tên thương mại','The Cosmopolitan, thuộc Imperia Signature Cổ Loa'),('Đơn vị phát triển','MIK Group'),('Vị trí','Ô HH3, phân khu Cát Tường, Vinhomes Global Gate, mặt đường Trường Sa, Đông Anh, Hà Nội'),('Quy mô','3 tòa 45 tầng, 3 tầng hầm thông nhau, 2.184 căn hộ theo tài liệu giới thiệu'),('Khối đế','4 tầng thương mại, shophouse, văn phòng'),('Ba tòa','Mayfair (M1), Monaco (M2), Madison (M3)'),
+ kv=[('Tên dự án','Imperia Signature Cổ Loa'),('Phân khu','The Cosmopolitan'),('Đơn vị phát triển','MIK Group'),('Vị trí','Ô HH3, phân khu Cát Tường, Vinhomes Global Gate, mặt đường Trường Sa, Đông Anh, Hà Nội'),('Quy mô','3 tòa 45 tầng, 3 tầng hầm thông nhau, 2.184 căn hộ theo tài liệu giới thiệu'),('Khối đế','4 tầng thương mại, shophouse, văn phòng'),('Ba tòa','Mayfair (M1), Monaco (M2), Madison (M3)'),
      ('Loại căn','Studio, 1PN, 1PN+1, 2PN, 3PN'),('Thang máy','8 đến 9 thang mỗi tòa'),('Tiến độ','Cuối tháng 9/2026 thi công kết cấu đến tầng 22'),('Bàn giao dự kiến','Quý 1/2028'),('Sở hữu','Lâu dài, theo tài liệu chủ đầu tư'),('Tình trạng','Giao dịch là hàng chuyển nhượng')],
  body='''
 <h2>The Cosmopolitan ở đâu?</h2>
