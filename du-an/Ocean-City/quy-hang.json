@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "06:41 16/12/2026",
+"updated": "08:01 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6785,6 +6785,7 @@
 },
 "VX2-36": {
 "src": [
+"Novasky",
 "VHS",
 "Đất Việt"
 ],
@@ -11813,7 +11814,6 @@
 "5S",
 "MD Land",
 "Mayhomes",
-"Novasky",
 "SSM",
 "Tân Hương Phát",
 "VHS",
@@ -12757,6 +12757,7 @@
 "SH24-42": {
 "src": [
 "Bighomes",
+"Novasky",
 "Đất Việt"
 ],
 "loai": "Thô không thang",
@@ -14263,7 +14264,6 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
-"Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
@@ -14286,11 +14286,6 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Novasky",
-"gia": 26013000000,
-"tcbg": "Thô"
-},
 {
 "src": "Mayhomes",
 "gia": 26013208481,
@@ -14365,7 +14360,6 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
-"Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
@@ -14388,11 +14382,6 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Novasky",
-"gia": 26013000000,
-"tcbg": "Thô"
-},
 {
 "src": "Mayhomes",
 "gia": 26013208481,
@@ -14467,7 +14456,6 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
-"Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
@@ -14490,11 +14478,6 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Novasky",
-"gia": 26013000000,
-"tcbg": "Thô"
-},
 {
 "src": "Mayhomes",
 "gia": 26013208481,
@@ -14569,7 +14552,6 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
-"Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
@@ -14592,11 +14574,6 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Novasky",
-"gia": 26013000000,
-"tcbg": "Thô"
-},
 {
 "src": "Mayhomes",
 "gia": 26013208481,
