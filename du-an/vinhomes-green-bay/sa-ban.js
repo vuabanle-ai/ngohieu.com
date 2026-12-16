@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { dungNha } from './nha.js?v=1';
-import { toNuoc } from '/assets/mat-nuoc.js?v=1';
+import { toNuoc } from '/assets/mat-nuoc.js?v=2';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const so = v => Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const MAU = { BT01: '#8fd8f7', BT02: '#62a9bd', BT03: '#c5e8fa', BT04: '#fbf4bd', BT05: '#9bd0f0', BT06: '#a6c0c5', SL01: '#9fd0ae', SL01A: '#c5cbc3', SL02: '#e1edc0', SL02A: '#92a585', SL03: '#cbdf70', SL03A: '#aeb07f', SL05: '#fbc6d2', LK01: '#cfcde5', LK02: '#bca7d2', LK03: '#f68aa8', LK04: '#cd9fae', LK05: '#ac9ea4', LK06: '#d3c6e2', SH1A: '#f3d6e8', SH1: '#9089c2', SH2: '#cb84ad' };

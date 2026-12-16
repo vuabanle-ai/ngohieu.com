@@ -1,4 +1,4 @@
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=1';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=2';
 // Sa bàn Vinhomes Thăng Long (Nam An Khánh, Hà Nội) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 816 lô {m mã tuyến-số, k loại lk|sh|sl|dl, b bàn giao H|T|1|B|2 theo sơ đồ bán hàng (thiếu = không ghi rõ), u phân khu, n mẫu nhà, h hướng phía đường theo mã (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng]}
 // duong: tim đường {k mã, t tên, m màu, r rộng mét, p điểm}. Chế độ Mặt bằng vẽ nền, đường, lô, số nhà bằng canvas nên phóng to mấy cũng nét.

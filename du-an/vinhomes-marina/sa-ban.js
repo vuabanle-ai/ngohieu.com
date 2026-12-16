@@ -1,4 +1,4 @@
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=1';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=2';
 // Sa bàn Vinhomes Marina (Cầu Rào 2, Hải Phòng) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 1.153 lô {m mã, k loại lk|sh|sl|dl, u phân khu, h hướng phía đường theo mã (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng]}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"SH3.12":{"tt":"con|check|ban","gia":10500,"dt":90}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
