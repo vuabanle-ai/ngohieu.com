@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:01 16/12/2026",
+"updated": "10:06 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -11085,6 +11085,7 @@
 },
 "KĐ-270": {
 "src": [
+"5S",
 "Bighomes",
 "MD Land",
 "Novasky",
@@ -11131,6 +11132,11 @@
 "tcbg": "Shophouse"
 },
 {
+"src": "5S",
+"gia": 15930708915,
+"tcbg": "Shophouse"
+},
+{
 "src": "VHS",
 "gia": 15930708915,
 "tcbg": "Thô có thang"
@@ -11146,7 +11152,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Queen Land, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Queen Land, Tân Thời Đại, VSL bôi đỏ"
 },
 "KĐ-272": {
 "src": [
@@ -13212,6 +13218,7 @@
 },
 "VX3-99": {
 "src": [
+"5S",
 "Bighomes",
 "Novasky",
 "Phúc Lộc",
@@ -13251,6 +13258,10 @@
 "tcbg": "Liền kề"
 },
 {
+"src": "Bighomes",
+"gia": 17075594386
+},
+{
 "src": "Phúc Lộc",
 "gia": 17075594386,
 "tcbg": "Thô"
@@ -13261,12 +13272,17 @@
 "tcbg": "Liền kề"
 },
 {
+"src": "5S",
+"gia": 17075594386,
+"tcbg": "Liền kề"
+},
+{
 "src": "Novasky",
 "gia": 17076000000,
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land, Queen Land, Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, MD Land, Queen Land, Tân Thời Đại bôi đỏ"
 },
 "VX4-153": {
 "src": [
