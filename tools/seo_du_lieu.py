@@ -88,6 +88,8 @@ DU_AN = {
   'Bảng giá Lumière Orient Pearl, Vinhomes Ocean Park 1 Gia Lâm: sa bàn từng căn tòa Palma 1, Palma 2, mặt bằng tầng, diện tích, quỹ căn.'),
 '/du-an/Masteri-Sky-Quarter/': ('Masteri Sky Quarter Wonder City: bảng giá, quỹ căn, mặt bằng', 'Masteri Sky Quarter', 'Masteri Wonder City',
   'Bảng giá Masteri Sky Quarter, Vinhomes Wonder City Đan Phượng: Simplex, Duplex, Triplex, shop TMDV, Sky Tower, quỹ căn.'),
+'/du-an/Imperia-Holiday-Ha-Long/': ('Imperia Holiday Hạ Long: bảng giá, quỹ căn, mặt bằng The Bayside', 'Imperia Holiday Hạ Long', 'The Bayside Hạ Long',
+  'Bảng giá căn hộ Imperia Holiday Hạ Long (The Bayside, MIK Group) tại Bãi Cháy: quỹ căn 4 tòa A1, A2, B1, B2, mặt bằng từng tầng.'),
 '/du-an/Imperia-Sky-Park/': ('Imperia Sky Park An Khánh: bảng giá, quỹ căn, mặt bằng tầng', 'Imperia Sky Park', 'Chung cư MIK Đại lộ Thăng Long',
   'Bảng giá căn hộ Imperia Sky Park MIK, Đại lộ Thăng Long, An Khánh: quỹ căn Sky 1, Sky 2, Sky 3, Sky Elite 1, mặt bằng từng tầng.'),
 '/du-an/Imperia-The-Cityon/': ('The CityOn Imperia Ocean City: bảng giá, quỹ căn tòa A2', 'The CityOn', 'Imperia The CityOn',

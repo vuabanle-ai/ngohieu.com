@@ -734,6 +734,39 @@ dict(
       ('Vinhomes Central Park có bao nhiêu tòa?','Có 18 tòa căn hộ: Park 1 đến 7, Central 1 đến 3, Landmark 1 đến 6, Landmark Plus và Landmark 81.'),
       ('Căn hộ 2 phòng ngủ Vinhomes Central Park rộng bao nhiêu?','Từ 62,5 đến 94 m² tim tường, tùy tòa và vị trí căn trên sàn.')]),
 dict(
+ dir='Lumiere-Orient-Pearl', name='Lumière Orient Pearl – Vinhomes Ocean Park 1', short='Lumière Orient Pearl',
+ title='Lumière Orient Pearl: vị trí, tòa Palma, loại căn, tiện ích',
+ desc='Tổng quan Lumière Orient Pearl của Masterise Homes tại Vinhomes Ocean Park 1, Gia Lâm: tòa Palma 1, Palma 2, diện tích từng loại căn, tiện ích, pháp lý.',
+ img='/du-an/Lumiere-Orient-Pearl/anh-lumiere-orient-pearl.jpg', area='Vinhomes Ocean Park 1, Gia Lâm, Hà Nội',
+ kv=[('Tên thương mại','LUMIÈRE Orient Pearl'),('Nhà phát triển','Masterise Homes'),('Vị trí','Lô B5-CT02, B5-CXDV01 và GT2, Vinhomes Ocean Park 1, xã Gia Lâm, Hà Nội'),('Quy mô','36.609 m², 4 tòa cao 30 tầng, 1 công viên'),('Phân khu','The Palma và The Foresta'),('Tòa trên sa bàn','Palma 1 (L31-1) và Palma 2 (L31M-1)'),('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 3PN thang máy riêng, Duplex, Penthouse Duplex'),('Sở hữu','Lâu dài với khách quốc tịch Việt Nam')],
+ body='''
+<h2>Lumière Orient Pearl ở đâu?</h2>
+<p>Dự án nằm trong <a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a>, xã Gia Lâm, Hà Nội (trước là thị trấn Trâu Quỳ, huyện Gia Lâm). Hai tòa Palma nhìn về hồ Ngọc Trai 24,5 ha và biển hồ nước mặn 6,1 ha.</p>
+<h2>Hai tòa Palma 1 và Palma 2</h2>
+<p>Palma 1 có mã L31-1, Palma 2 có mã L31M-1. Mã căn ghi theo thứ tự tòa, tầng, căn, ví dụ L31-1-07-02 là căn 02 tầng 7 tòa Palma 1. Căn hộ bắt đầu từ tầng 2, mỗi tầng từ 2 đến 17 có 21 căn. Từ tầng 18 ở Palma 1 và tầng 19 ở Palma 2, một số căn được gộp nên số căn đổi theo tầng. Bấm từng tầng trên <a href="/du-an/Lumiere-Orient-Pearl/">sa bàn Lumière Orient Pearl</a> để xem vị trí và diện tích.</p>
+<h2>Diện tích thông thủy từng loại căn</h2>
+<ul>
+<li><b>Studio</b>: 28,6 – 31,6 m².</li>
+<li><b>1 phòng ngủ</b>: 39,3 – 41,3 m².</li>
+<li><b>1 phòng ngủ +</b>: 43,2 – 47,4 m².</li>
+<li><b>2 phòng ngủ</b>: 58,8 – 63,3 m².</li>
+<li><b>2 phòng ngủ +</b>: 63,5 – 69,2 m².</li>
+<li><b>3 phòng ngủ</b>: 78,5 – 94,4 m².</li>
+<li><b>3 phòng ngủ có thang máy riêng</b>: 92,5 – 93,9 m², là căn 05 tòa Palma 1 và căn 16 tòa Palma 2 ở các tầng điển hình.</li>
+</ul>
+<p>Tầng 22 đến 29 có thêm căn Duplex, tầng 29 có Penthouse Duplex.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Công viên The Foresta</b> gần 1,6 ha: hồ cảnh quan, sân tennis, pickleball, cầu lông, đường chạy bộ, khu vui chơi trẻ em.</li>
+<li><b>Nội khu The Palma</b>: bể bơi người lớn và trẻ em, bể sục, khu sauna, sàn tập yoga, chòi nghỉ gia đình.</li>
+<li><b>Tầng 13</b>: kids club, thư viện, phòng gym, yoga, phòng tập múa; Palma 2 có bể bơi bốn mùa trong nhà.</li>
+<li>Hai tầng hầm đỗ xe.</li>
+</ul>
+<p>Cư dân dùng chung tiện ích của Vinhomes Ocean Park như Vincom Mega Mall, Vinmec, Vinschool và VinUni.</p>''',
+ faq=[('Lumière Orient Pearl của chủ đầu tư nào?','Dự án do Masterise Homes phát triển, nằm trong Vinhomes Ocean Park 1, Gia Lâm, Hà Nội.'),
+      ('Lumière Orient Pearl có mấy tòa?','Dự án có 4 tòa cao 30 tầng. Phân khu The Palma gồm hai tòa Palma 1 và Palma 2.'),
+      ('Căn 3 phòng ngủ Lumière Orient Pearl rộng bao nhiêu?','Từ 78,5 đến 94,4 m² thông thủy, tùy tòa, tầng và vị trí căn.')]),
+dict(
  dir='Imperia-Sky-Park', name='Imperia Sky Park', short='Imperia Sky Park',
  title='Imperia Sky Park An Khánh: vị trí, các tòa, loại căn, tiện ích',
  desc='Tổng quan Imperia Sky Park của MIK Group, mặt đường Đại lộ Thăng Long, An Khánh, Hà Nội: 6 tòa 31 đến 40 tầng, khoảng 3.000 căn, gần ga metro số 5.',
