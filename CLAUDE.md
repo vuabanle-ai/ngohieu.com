@@ -77,3 +77,6 @@
 ## Thông số căn lấy đúng sơ đồ chủ đầu tư (anh Hiếu yêu cầu 17/12/2026)
 - Diện tích, mã căn, số căn phải chép đúng số in trên sơ đồ chủ đầu tư, giữ nguyên số lẻ. KHÔNG làm tròn, KHÔNG tự đo hay tự tính, KHÔNG ghi dấu ≈, không lấy từ tin rao.
 - Sơ đồ mờ thì tìm bản nét hơn rồi mới nhập. Sơ đồ không in thì ghi "Sơ đồ không ghi", không điền số đoán.
+
+## Vincom Shophouse Royal Park: nền mặt bằng
+- Chế độ "Mặt bằng" là mặc định (anh Hiếu chọn 17/12/2026). Nền lấy từ tổng mặt bằng anh gửi bằng `tools/nen_mat_bang_royal_park.py <ảnh>`: đường, vỉa hè, ô dân cư là vector, chỉ công viên giữ ảnh. Có ảnh cùng khung độ phân giải cao hơn thì chạy lại script này rồi `tools/ve_mat_bang_royal_park.py`, tăng `?v=` trong sa-ban.js và index.html.

@@ -59,6 +59,6 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 td.n b{white-space:nowrap}#gia td.n{white-space:nowrap}
 @media(max-width:600px){.sec table{font-size:14px}.sec th,.sec td{padding:8px 5px}}
 /* ---- riêng Royal Park ---- */
-#map.mb{background:#eef0ee}#map.mb .leaflet-tile-pane{display:none}
+#map.mb{background:#f1f1f1}#map.mb .leaflet-tile-pane{display:none}
 .khu3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px}.khu3 article{border-top:8px solid var(--k);padding-top:12px}.khu3 p{margin:0 0 8px}.khu3 button{min-height:44px;border:0;background:var(--dark);color:#fff;font-weight:600;padding:0 14px}
 @media(max-width:900px){.khu3{grid-template-columns:minmax(0,1fr)}}

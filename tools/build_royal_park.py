@@ -185,7 +185,7 @@ def be(kh, x0, x1, t0, t1, r=60):  # ô nhà có vỉa hè, bo góc
     return o
 HO = '3836,2656 3768,2684 3644,2812 3580,2840 3384,2856 3328,2896 3320,2936 3372,2972 3340,3036 3364,3084 3592,3156 3688,3276 3732,3428 3716,3720 3748,3808 3800,3856 4032,3868 4080,3868 4212,3736 4400,3632 4428,3468 4372,3248 4152,2896 4092,2728 4028,2672 3948,2656'
 CVTT = '2640,2820 3257,2550 3980,2196 4130,2180 4225,2350 5030,3990 5080,4110 4970,4170 3960,4490 3800,4500 3640,4200 3390,3790 3200,3740 3050,3660 2700,3600 2690,3400 2600,3000'
-NEN = {  # nền vẽ lại theo sơ đồ cho chế độ "Mặt bằng"
+NEN = {  # vùng trên sơ đồ, dùng cho tools/nen_mat_bang_royal_park.py
  'duong': [I('250,3120 4050,1480 6350,560 6950,1080 7330,2830 8700,2080 9300,2420 9850,3650 9650,4200 6150,6300 5650,6000 5330,5080 2500,6060 2330,6180 1760,6180')],
  'nha': [I('5305,4323 7073,3144 7336,3602 5567,4742'), I('960,3560 2420,2960 2500,3530 1190,4080')],
  'he': [be('P1', -700, 770, -200, 255), be('P2', -680, 630, -265, 190), be('P3', -640, 650, -225, 235), be('P4', -745, 675, -300, 325, 90), be('C1a', -400, 425, -110, 130), be('C1b', -610, 665, -120, 120), be('C2', -905, 745, -85, 285), be('C3', -905, 678, -165, 205), be('C4', -918, 595, -240, 130),
@@ -195,13 +195,14 @@ NEN = {  # nền vẽ lại theo sơ đồ cho chế độ "Mặt bằng"
  'dv': [I('9016,2912 8664,3120 8640,3188 9132,4000 9216,3912 9272,3812 9304,3712 9316,3568 9288,3428 9136,2984 9096,2928')]}
 T = lambda kh, x, t, n, g=0: {'t': n, 'p': ll(pt(kh, x, t)), 'g': round(BL[kh][2] + GOC + g, 1)}
 TG = lambda x, y, n, g: {'t': n, 'p': ll((x, y)), 'g': g}
-DUONG = [T('P1', 250, -262, 'Đường Duy Tân'), T('P1', 350, 290, 'Phú Gia 1'), T('P2', 60, 232, 'Phú Gia 2'), T('P3', 200, -262, 'Phú Gia 3'), T('P4', 60, -350, 'Phú Gia 3', -8), T('P3', 100, 292, 'Đường Trương Công Kỉnh'), T('A1w', 400, -245, 'Đường Trương Công Kỉnh'),
+DUONG = [T('P1', 250, -262, 'Đường Duy Tân'), T('P1', 350, 290, 'Phú Gia 1'), T('P2', 60, 212, 'Phú Gia 2'), T('P3', 200, -262, 'Phú Gia 3'), T('P4', 60, -350, 'Phú Gia 3', -8), T('P3', 100, 292, 'Đường Trương Công Kỉnh'), T('A1w', 400, -245, 'Đường Trương Công Kỉnh'),
          TG(2330, 4960, 'Phú Gia 4', 66), T('P2', 690, -40, 'Phú Gia 1', 90), T('C2', 0, -130, 'Hoàng Gia 1'), T('C3', 0, -210, 'Hoàng Gia 2'), T('C4', 0, -285, 'Hoàng Gia 3'), T('C4', 0, 178, 'Hoàng Gia 4'), T('C5', -60, 262, 'Hoàng Gia 5'), T('C5', 0, -270, 'Đường Hà Huy Tập'),
          T('A1w', 0, 240, 'Mỹ Gia 1'), T('A1e', 0, 240, 'Mỹ Gia 1'), T('A2w', 0, 198, 'Mỹ Gia 2'), T('A2e', 0, 201, 'Mỹ Gia 2'), T('A1e', 580, 60, 'Mỹ Gia 3', 90), T('A3w', 300, 300, 'Đường Điện Biên Phủ (QL9D)'), T('C1b', 0, -205, 'Đường Đại Cồ Việt'), TG(1000, 4160, 'Đường Hùng Vương nối dài', 63), TG(4700, 3180, 'Đường Hoàng Hữu Chấp', 63), TG(9480, 3250, 'Đường Lê Lợi kéo dài', 67)]
-TI = [('1', 'Vincom Plaza', 2000, 5110), ('2', 'Công viên Vincom Đông Hà', 3950, 3250), ('3', 'Công viên âm nhạc', 3060, 4760), ('4', 'Công viên thể thao', 5500, 2080), ('5', 'Vườn vui chơi gia đình', 6850, 4940), ('', 'Đất công cộng dịch vụ', 9000, 3400)]
+# số thứ tự và vị trí theo tổng mặt bằng anh Hiếu gửi 17/12/2026
+TI = [('1', 'Vincom Plaza', 16.795577, 107.110041), ('2', 'Công viên âm nhạc', 16.796096, 107.111092), ('3', 'Công viên thể thao', 16.798257, 107.113055), ('4', 'Công viên Vincom Đông Hà', 16.797097, 107.111588), ('5', 'Bãi đỗ xe', 16.796808, 107.110633), ('6', 'Vườn vui chơi gia đình', *ll((6850, 4940))), ('', 'Đất công cộng dịch vụ', *ll((9000, 3400)))]
 allp = [p for c0 in CAN for p in c0['p']] + [p for k in ('cay', 'tttm', 'dv') for s in NEN[k] for p in s]
-json.dump(dict(can=CAN, nen=NEN, duong=DUONG, khu=[{'t': 'The Park', 'u': 'P', 'p': ll(pt('P2', 60, -330))}, {'t': 'The Central', 'u': 'H', 'p': ll(pt('C3', 0, 20))}, {'t': 'The Avenue', 'u': 'M', 'p': ll(pt('A2m', 0, -80))}],
-               tienIch=[{'n': n, 't': t, 'p': ll((x, y))} for n, t, x, y in TI], khung=[[min(p[0] for p in allp), min(p[1] for p in allp)], [max(p[0] for p in allp), max(p[1] for p in allp)]]),
+json.dump(dict(can=CAN, duong=DUONG, khu=[{'t': 'The Park', 'u': 'P', 'p': ll(pt('P2', 60, -330))}, {'t': 'The Central', 'u': 'H', 'p': ll(pt('C3', 0, 20))}, {'t': 'The Avenue', 'u': 'M', 'p': ll(pt('A2m', 0, -80))}],
+               tienIch=[{'n': n, 't': t, 'p': [x, y]} for n, t, x, y in TI], khung=[[min(p[0] for p in allp), min(p[1] for p in allp)], [max(p[0] for p in allp), max(p[1] for p in allp)]]),
           open(os.path.join(DIR, 'du-lieu.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 if __name__ == '__main__':
     from collections import Counter

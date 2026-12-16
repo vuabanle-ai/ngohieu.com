@@ -4,11 +4,11 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=8';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"HG01-33":{"tt":"con|check|ban","gia":4500}}} – gia tính theo triệu. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, N, Q] = await Promise.all([tai('du-lieu.json?v=2'), tai('nen-mat-bang.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
 const LOAI = { sh: 'Shophouse', gc: 'Shophouse góc, đầu khối', bt: 'Biệt thự' };
-const KHU = { P: ['The Park', '#ff8f84', '#f07f74'], H: ['The Central', '#ffe94a', '#fff08a'], M: ['The Avenue', '#7fe9f2', '#a5f7fb'] };
+const KHU = { P: ['The Park', '#ff8f84', '#ff8585'], H: ['The Central', '#ffe94a', '#fff37f'], M: ['The Avenue', '#7fe9f2', '#9ffaff'] };
 const CO = [['62,5 – 72 m²', 0, 72], ['75 – 78 m²', 72.01, 78], ['81 – 100 m²', 78.01, 100], ['Trên 100 m²', 100.01, 1e9]], nhomD = c => CO.findIndex(x => c.d >= x[1] && c.d <= x[2]);
 const hai = c => c.m.startsWith('MG03');
 const TT = { con: ['Còn hàng', '#17a34a'], check: ['Check admin', '#f2b705'], ban: ['Đã bán', '#9aa0a6'] };
@@ -23,10 +23,10 @@ const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map);
 map.attributionControl.setPrefix(false);
 lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
-map.createPane('mb').style.zIndex = 350;
+map.createPane('mb').style.zIndex = 350; map.createPane('mba').style.zIndex = 351;
 // nền "Mặt bằng" vẽ lại theo sơ đồ chủ đầu tư, nét ở mọi mức phóng
-const RN = L.svg({ pane: 'mb', padding: .5 }), MAUNEN = { duong: '#8d939a', nha: '#dfe2e4', he: '#f3f1ec', cay: '#bfe3a1', nuoc: '#6bb7cf', tttm: '#2fb3a6', dv: '#9dbfe6' };
-const MB = L.layerGroup(Object.entries(D.nen).flatMap(([k, ds]) => ds.map(p => L.polygon(p, { renderer: RN, pane: 'mb', interactive: false, stroke: k === 'he' || k === 'cay', color: '#fff', weight: 1.5, fillColor: MAUNEN[k], fillOpacity: 1 }))));
+const RN = L.svg({ pane: 'mb', padding: .5 }), MAUNEN = { duong: '#7a7a7a', he: '#afafaf', nha: '#f1f1f1', san: '#d1ecd3', tttm: '#00bcb1', dv: '#96bfe6' };
+const MB = L.layerGroup([...Object.entries(MAUNEN).flatMap(([k, mau]) => (k === 'duong' ? [N.khung] : N[k]).map(p => L.polygon(p, { renderer: RN, pane: 'mb', interactive: false, smoothFactor: .4, stroke: k !== 'duong', color: '#4a4a4a', weight: .6, fillColor: mau, fillOpacity: 1 }))), L.imageOverlay('nen-cong-vien.webp?v=1', N.anh, { pane: 'mba' })]);
 let chon = null, xemMB = false; const loc = { k: null, u: null, h: null, d: null };
 const hop = c => (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h || hai(c) && loc.h === 7) && (loc.d == null || nhomD(c) === loc.d);
 const coLoc = () => loc.k != null || loc.u != null || loc.h != null || loc.d != null;
@@ -47,7 +47,7 @@ const Chu = L.Layer.extend({
     const o = m.containerPointToLayerPoint([-P, -P]); L.DomUtil.setPosition(e, o);
     g.setTransform(dp, 0, 0, dp, 0, 0); const z = m.getZoom(), k = 2 ** z * 256 / (40075016.69 * Math.cos(16.797 * Math.PI / 180));
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    if (z >= 17.4) for (const d of D.duong) { const a = m.latLngToLayerPoint(d.p), f = Math.min(15, 3.6 * k); g.save(); g.translate(a.x - o.x, a.y - o.y); g.rotate(d.g * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(d.t, 0, 0); g.fillStyle = '#fff'; g.fillText(d.t, 0, 0); g.restore() }
+    if (z >= (xemMB ? 16.6 : 17.4)) for (const d of xemMB ? D.duong.concat(N.nhan) : D.duong) { const toi = !d.t.match(/^(Đường|Phú|Hoàng|Mỹ) /), a = m.latLngToLayerPoint(d.p), f = Math.min(xemMB ? 24 : 15, (xemMB ? 5.2 : 3.6) * k * (toi ? .8 : 1)); if (f < 6) continue; g.save(); g.translate(a.x - o.x, a.y - o.y); g.rotate(d.g * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.6)'; if (!xemMB) g.strokeText(d.t, 0, 0); g.fillStyle = toi ? '#4a4f55' : '#fff'; g.fillText(d.t, 0, 0); g.restore() }
     for (const c of CAN) {
       const q = QH[c.m], cg = q && q.gia && q.tt !== 'ban'; if (!hop(c) && c !== chon) continue;
       const a = m.latLngToLayerPoint(c.c), x = a.x - o.x, y = a.y - o.y; if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
@@ -135,5 +135,5 @@ const MA = new Map(), LIEN = new Map();
 for (const c of CAN) { MA.set(c.m.replace(/([A-Z]+)0+/, '$1').replace(/-0+/, '-'), c.m); const k = c.m.replace('-', ''); LIEN.set(k, LIEN.has(k) ? null : c.m) }
 $('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), v = chuan(q.value), r = MA.get(khoa(v)) || LIEN.get(v.replace(/ /g, '')); if (r) { q.setCustomValidity(''); q.blur(); if (!hop(THEO.get(r))) { loc.k = loc.u = loc.d = null; dat('h', null) } mo(r, 1) } else { q.setCustomValidity('Chưa thấy mã này. Mã có dạng PG01-12, HG03-25 hoặc MG02-40.'); q.reportValidity() } };
 $('#q').oninput = e => e.target.setCustomValidity('');
-the(); dem(); veBang();
+doiNen(true); the(); dem(); veBang();
 window.__royalpark = { map, mo, doiNen };
