@@ -101,6 +101,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  .brand b{font-size:16px}.tools{margin-left:0}
 }
 @media(min-width:1101px){#bInfo{display:none}}
+.sb3{display:flex;align-items:center;justify-content:center;min-height:44px;margin:10px 0;background:#e31b23;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}
 </style>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
@@ -129,6 +130,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  <div class="brand"><b>OCEAN PARK 1</b><span>Gia Lâm · Sa bàn tổng mặt bằng</span></div>
  <nav class="chips" id="chips" aria-label="Chọn khu">
   <button class="on" data-z="">Toàn cảnh</button>
+  <button data-z="lumiere">Lumière Orient Pearl</button>
   <button data-z="mls">Masteri Lakeside</button>
   <button data-z="mwf">Masteri Waterfront</button>
   <button data-z="pav">The Pavilion</button>
@@ -200,6 +202,10 @@ const TRACK = (t, d) => window.__track && window.__track(t, d);
 
 // ---- Khu trên mặt bằng (toạ độ theo ảnh 2576×1814) ----
 const Z = [
+ { id: 'lumiere', type: 'cao', du: 'LOP', name: 'Lumière Orient Pearl', tag: 'Căn hộ · Masterise Homes', link: '/du-an/Lumiere-Orient-Pearl/',
+   sub: 'Phía Bắc khu biệt thự Ngọc Trai, hai tòa Palma 1 và Palma 2',
+   facts: [['Quy mô', '36.609 m² · 4 tòa 30 tầng, 1 công viên'], ['Tòa', 'Palma 1 (L31-1) · Palma 2 (L31M-1)'], ['Loại căn', 'Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, Duplex']],
+   polys: [[[1128,508],[1299,381],[1346,445],[1175,573]], [[1303,377],[1384,317],[1431,381],[1350,442]]], at: [1190, 462] },
  { id: 'mls', type: 'cao', du: 'MLS', name: 'Masteri Lakeside', tag: 'Căn hộ · Masterise Homes',
    sub: 'Nút giao Lý Thánh Tông – Đại Tây Dương, góc Bắc hồ trung tâm',
    facts: [['Quy mô', '17.930 m² · 3 tòa 34–38 tầng'], ['Số căn', 'khoảng 2.461 căn hộ'], ['Tòa', 'L1 (Z34) · L2 The Harmony (U38) · L3 The Majesty (U38A)'], ['Loại căn', 'Studio, 1PN, 2PN, 2PN+, 3PN']],
@@ -233,13 +239,15 @@ const Z = [
 Z.find(z => z.id === 'san-ho').poly = [[1305,1045],[1345,1040],[1680,1262],[1650,1323],[1300,1095]];
 Z.find(z => z.id === 'vinuni').poly = [[1066,1190],[1230,1185],[1580,1390],[1583,1410],[1450,1545],[1290,1600],[1100,1622],[1040,1570],[1035,1240]];
 
-const DU = { MLS: 'Masteri Lakeside', MWF: 'Masteri Waterfront', PAV: 'The Pavilion' };
-const TOAS = { MLS: ['L1', 'L2', 'L3'], MWF: ['M1', 'M2', 'M3', 'H1', 'H2', 'H3'], PAV: ['P1', 'P2', 'P3', 'P4'] };
+const DU = { MLS: 'Masteri Lakeside', MWF: 'Masteri Waterfront', PAV: 'The Pavilion', LOP: 'Lumière Orient Pearl' };
+const TOAS = { MLS: ['L1', 'L2', 'L3'], MWF: ['M1', 'M2', 'M3', 'H1', 'H2', 'H3'], PAV: ['P1', 'P2', 'P3', 'P4'], LOP: ['Palma 1', 'Palma 2'] };
 let Q = { available: {}, check: {} }, units = [];
 
 // ---- vẽ khu ----
 const svg = $('zones'), pins = $('pins');
 const NS = 'http://www.w3.org/2000/svg';
+// mặt bằng Lumière Orient Pearl đặt đúng vị trí trên mặt bằng tổng thể
+{ const i = document.createElementNS(NS, 'image'); i.setAttribute('href', '/du-an/Lumiere-Orient-Pearl/nen-lumiere.webp?v=1'); i.setAttribute('width', 3540); i.setAttribute('height', 1232); i.setAttribute('transform', 'matrix(0.08242 -0.06150 0.06223 0.08536 1074.32933 506.46142)'); i.style.pointerEvents = 'none'; svg.appendChild(i) }
 Z.forEach(z => {
   const ps = z.polys || (z.poly ? [z.poly] : []);
   z.el = ps.map(p => {
@@ -336,6 +344,7 @@ const loaiN = l => { const t = String(l || '').toUpperCase().replace(/\s/g, '');
 function render() {
   const z = curZ, b = $('cBody');
   let h = z.facts.length ? '<dl class="facts">' + z.facts.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('') + '</dl>' : '';
+  if (z.link) h += `<a class="sb3" href="${z.link}">Mở sa bàn 3D từng tầng</a>`;
   if (z.type === 'cao') {
     const all = units.filter(u => u.du_an === z.du);
     const toas = TOAS[z.du].filter(t => all.some(u => u.toa === t));
@@ -351,7 +360,7 @@ function render() {
   } else if (z.type === 'thap') h += '<p class="empty">Phân khu đã bàn giao, giao dịch dạng chuyển nhượng. Quỹ căn chuyển nhượng sẽ được bổ sung lên sa bàn.</p>';
   b.innerHTML = h;
   b.querySelectorAll('.flt button').forEach(x => x.onclick = () => { curF[x.parentNode.dataset.k] = x.dataset.v; render() });
-  b.querySelectorAll('.quy button').forEach(x => x.onclick = () => unit(units.find(u => u.key === x.dataset.k)));
+  b.querySelectorAll('.quy button').forEach(x => x.onclick = () => { const u = units.find(u => u.key === x.dataset.k); if (u.link) location.href = u.link; else unit(u) });
 }
 function unit(u) {
   const b = $('cBody'); TRACK('xem_can', { code: u.key });
@@ -375,12 +384,14 @@ $('srch').onsubmit = e => { e.preventDefault();
   const v = $('q').value.trim().toUpperCase().replace(/\s+/g, ''); if (!v) return;
   const u = units.find(x => x.ma.toUpperCase() === v) || units.find(x => x.ma.toUpperCase().includes(v));
   if (!u) { $('srMsg').textContent = 'Không thấy mã này trong quỹ đang bán.'; return }
-  $('srMsg').textContent = ''; open(Z.find(z => z.du === u.du_an), true); unit(u); TRACK('tim_can', { code: u.key }); $('side').classList.remove('open') };
+  $('srMsg').textContent = ''; if (u.link) { location.href = u.link; return } open(Z.find(z => z.du === u.du_an), true); unit(u); TRACK('tim_can', { code: u.key }); $('side').classList.remove('open') };
 
 // ---- quỹ căn ----
-fetch('quy-hang.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+const lay = u => fetch(u + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+Promise.all([lay('quy-hang.json'), lay('/du-an/Lumiere-Orient-Pearl/quy-hang.json')]).then(([d, lop]) => {
   if (d) Q = d;
   units = [...Object.entries(Q.available || {}).map(([k, v]) => ({ key: k, ...v })), ...Object.entries(Q.check || {}).map(([k, v]) => ({ key: k, ck: 1, ...v }))].filter(u => u.du_an && u.ma);
+  if (lop) for (const [k, ck] of [['available', 0], ['check', 1]]) for (const [m, v] of Object.entries(lop[k] || {})) units.push({ key: m, ma: m, du_an: 'LOP', toa: m.startsWith('L31M') ? 'Palma 2' : 'Palma 1', loai: v.loai, dt: v.dt, gia: v.gia || v.vay, ck, link: '/du-an/Lumiere-Orient-Pearl/#' + m });
   const cnt = {}; units.forEach(u => cnt[u.du_an] = (cnt[u.du_an] || 0) + 1);
   document.querySelectorAll('em[data-n]').forEach(e => e.textContent = (cnt[e.dataset.n] || 0) + ' căn');
   $('upd').textContent = Q.updated ? 'Quỹ căn cập nhật lúc ' + Q.updated + ' từ bảng hàng đại lý F1.' : 'Quỹ căn đang được tổng hợp từ bảng hàng đại lý F1.';
