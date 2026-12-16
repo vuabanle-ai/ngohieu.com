@@ -133,7 +133,7 @@ dict(
  desc='Tổng quan Masteri Grand Coast của Masterise Homes tại Ocean Park 2: 7 tòa 27 tầng, phân khu The Wave, The Sand, loại căn, diện tích, tiện ích, bàn giao.',
  img='/du-an/Masteri-Grand-Coast/anh-grand-coast.jpg', area='Vinhomes Ocean Park 2, Hưng Yên',
  kv=[('Tên thương mại','Masteri Grand Coast'),('Chủ đầu tư','Masterise Homes'),('Vị trí','Vinhomes Ocean Park 2, Ocean City, Hưng Yên'),('Tổng diện tích','72.498 m²'),('Quy mô','7 tòa, 27 tầng, 2 tầng hầm'),('Mật độ xây dựng','15,8%'),
-     ('Phân khu','The Wave: tòa L1, Z1, L2. The Sand: tòa Z2, L3, Z3, L4'),('Căn có mã trên sa bàn','3.128 căn từ tầng 3 đến tầng 26'),('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 4PN, Duplex, Penthouse'),('Tiện ích','4 công viên nội khu, hơn 180 tiện ích')],
+     ('Phân khu','The Wave: tòa L1, Z1, L2. The Sand: tòa Z2, L3, Z3, L4'),('Căn có mã trên sa bàn','3.128 căn từ tầng 3 đến tầng 26'),('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 4PN, Duplex, Penthouse'),('Tiện ích','4 công viên nội khu, hơn 180 tiện ích'),('Hình thức giao dịch','Hàng chuyển nhượng')],
  body='''
 <h2>Masteri Grand Coast ở đâu?</h2>
 <p>Dự án nằm ở trung tâm <a href="/du-an/vinhomes-ocean-park-2/tong-quan/">Vinhomes Ocean Park 2</a>, thuộc quần thể Ocean City, dọc một cạnh hồ Wonder Wave Park. Xung quanh là Grand World và trung tâm thương mại Mega Mall. Khu vực kết nối Vành đai 3.5, Vành đai 4 và cao tốc Hà Nội – Hải Phòng.</p>
@@ -170,9 +170,10 @@ dict(
 <li>Thiết bị vệ sinh Toto, Moen, Grohe hoặc tương đương.</li>
 </ul>
 <h2>Giá và chính sách</h2>
-<p>Web chưa có giá từng căn. Bản chính sách bán hàng gần nhất trên <a href="/du-an/Masteri-Grand-Coast/">trang sa bàn</a> áp dụng đến 31/10/2026, đã hết hạn và chỉ để tham khảo. Anh chị nên xin bảng hàng và chính sách mới nhất trước khi đặt cọc.</p>''',
+<p>Căn đang giao dịch tại dự án là hàng chuyển nhượng, giá và điều kiện theo thỏa thuận với từng chủ căn. Web chưa có giá từng căn. Chính sách của chủ đầu tư tháng 10/2026 trên <a href="/du-an/Masteri-Grand-Coast/">trang sa bàn</a> đã hết hạn, chỉ để tham khảo. Trước khi đặt cọc, anh chị nên kiểm tra số tiền chủ căn đã đóng, khoản vay còn lại và thủ tục chuyển nhượng hợp đồng.</p>''',
  faq=[('Masteri Grand Coast ở đâu?','Dự án nằm ở trung tâm Vinhomes Ocean Park 2, Ocean City, tỉnh Hưng Yên, bên hồ Wonder Wave Park.'),
       ('Masteri Grand Coast có mấy tòa?','Có 7 tòa cao 27 tầng: L1, Z1, L2 thuộc phân khu The Wave; Z2, L3, Z3, L4 thuộc phân khu The Sand.'),
+      ('Mua Masteri Grand Coast lúc này theo hình thức nào?','Mua lại từ chủ căn theo hình thức chuyển nhượng, giá và điều kiện theo thỏa thuận từng căn.'),
       ('Masteri Grand Coast có những loại căn nào?','Có Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 4PN, Duplex và Penthouse. Căn Studio từ 28 m² thông thủy, căn 4PN đến 130,4 m².')]),
 dict(
  dir='Imperia-Holiday-Ha-Long', name='Imperia Holiday Hạ Long – The Bayside', short='Imperia Holiday Hạ Long',

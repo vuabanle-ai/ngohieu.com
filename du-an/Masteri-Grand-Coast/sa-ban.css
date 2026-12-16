@@ -64,3 +64,4 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 .het{border-left:0;background:#fff4f4;border-radius:10px;padding:10px 14px;font-weight:600}
 @media(max-width:700px){.dk .seg button{min-height:36px;font-size:13.5px}.dk .seg.toa button{padding:0 9px}.labc{width:44px;height:44px}}
 .pas.bon{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+header.top #nutKhu{margin-left:0}
