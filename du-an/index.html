@@ -32,7 +32,6 @@
 .rail h3{font-size:16px;margin:0 0 8px}.rail ol{margin:0;padding-left:20px}.rail li{margin:3px 0}.rail a{text-decoration:none;font-weight:600}.rail a:hover{color:var(--red)}
 .count{color:var(--mut);font-size:14px;margin:-4px 0 8px}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:18px}
-.more{display:flex;justify-content:center;margin-top:14px}
 dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));box-shadow:0 30px 80px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(20,20,25,.5)}
 .dl .ph{aspect-ratio:16/8;background:linear-gradient(135deg,#3a3f45,#24272b);display:grid;place-items:center;color:#fff;font-size:44px;font-weight:800}
 .dl .ph img{width:100%;height:100%;object-fit:cover}
@@ -76,7 +75,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
   </div>
  </div>
  <div class="lay">
-  <div><p class="count" id="count"></p><div class="grid" id="grid"></div><div class="more"><button class="btn line" id="moreBtn" hidden>Xem thêm dự án</button></div></div>
+  <div><p class="count" id="count"></p><div class="grid" id="grid"></div></div>
   <aside class="rail">
    <section id="bdSec"><h3>Biến động quỹ hàng hôm nay</h3><p class="bdn" id="bdNote">Đang tải…</p><ul class="bdl" id="bdList"></ul></section>
    <section><h3>Dự án HOT</h3><ol id="rHot"></ol></section>
@@ -108,16 +107,14 @@ const DEVORD=d=>{const i=['Vinhomes','MIK Group'].indexOf(d);return i<0?9:i};[..
 KHU_VUC.forEach(([k,t])=>$('kv').insertAdjacentHTML('beforeend',`<option value="${k}">${t}</option>`));
 // Xếp A–Z theo tên: so từ thứ nhất, trùng thì so từ thứ hai…; khi gõ tìm thì kết quả khớp nhất lên trước
 const AZ=new Intl.Collator('vi',{numeric:true,sensitivity:'base'});
-let F='',shown=12;
+let F='';
 function list(){const q=$('q').value.trim(),kq=timDuAn(q),hang=new Map(kq.ds.map((p,i)=>[p.id,i])),dv=$('dev').value,kv=$('kv').value;$('dev').classList.toggle('co',!!dv);$('kv').classList.toggle('co',!!kv);
  return PROJECTS.filter(p=>hang.has(p.id)&&(!dv||p.dev===dv)&&thuocKhuVuc(p,kv)&&(!F||(F==='sb'?p.saban:F==='hot'?p.tags.includes('hot'):F==='cn'?p.tags.includes('chuyen-nhuong'):p.type===F||p.type==='ca-hai')))
   .sort((a,b)=>(q?hang.get(a.id)-hang.get(b.id):0)||AZ.compare(a.name,b.name))}
 function render(){const L=list();const th=timDuAn($('q').value.trim()).thieu;$('count').textContent=(th?th+' chưa có sa bàn trên web. Dự án liên quan: ':'')+`${L.length} dự án`;
- $('grid').innerHTML=L.length?L.slice(0,shown).map(card).join(''):'<div class="empty">Chưa có dự án phù hợp. Thử bỏ bớt bộ lọc.</div>';
- $('moreBtn').hidden=L.length<=shown}
-$('q').oninput=()=>{shown=12;render()};goiYDuAn($('q'));$('dev').onchange=$('kv').onchange=()=>{shown=12;render()};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;shown=12;$('chips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
-$('moreBtn').onclick=()=>{shown+=12;render()};
+ $('grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">Chưa có dự án phù hợp. Thử bỏ bớt bộ lọc.</div>';}
+$('q').oninput=()=>render();goiYDuAn($('q'));$('dev').onchange=$('kv').onchange=()=>render();
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;$('chips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
 {const u=new URLSearchParams(location.search);if(u.get('q'))$('q').value=u.get('q');if(u.get('dev'))$('dev').value=u.get('dev');if(KHU_VUC.some(k=>k[0]===u.get('kv')))$('kv').value=u.get('kv');
  const f=u.get('f');if(f!==null){const b=$('chips').querySelector(`button[data-f="${CSS.escape(f)}"]`);if(b){F=f;$('chips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}}
 const li=p=>`<li><a href="${p.saban||'#'+p.id}">${esc(p.name)}</a></li>`;
