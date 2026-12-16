@@ -82,6 +82,39 @@ dict(
       ('Lumière Ocean Crest có mấy tòa?','Có 4 tòa cao 27 tầng. Hai tòa đang giới thiệu là The Rise 1 với 498 căn và The Rise 2 với 475 căn.'),
       ('Lumière Ocean Crest khi nào bàn giao?','Chủ đầu tư dự kiến bàn giao quý 1/2028.')]),
 dict(
+ dir='Imperia-Holiday-Ha-Long', name='Imperia Holiday Hạ Long – The Bayside', short='Imperia Holiday Hạ Long',
+ title='Imperia Holiday Hạ Long: vị trí, mặt bằng, tiện ích, pháp lý',
+ desc='Tổng quan Imperia Holiday Hạ Long (The Bayside) của MIK Group tại Bãi Cháy: 1,6ha, cao 30 tầng, 1.994 căn hộ sở hữu lâu dài, tiện ích, tiến độ.',
+ img='/du-an/Imperia-Holiday-Ha-Long/anh-imperia-holiday.jpg', area='Bãi Cháy, Hạ Long, Quảng Ninh',
+ kv=[('Tên thương mại','The Bayside – Imperia Holiday Hạ Long'),('Chủ đầu tư','MIK Group'),('Vị trí','Mặt đường Hoàng Quốc Việt, phường Bãi Cháy, Hạ Long, Quảng Ninh'),('Quy mô','1,6 ha (giai đoạn 1), 4 tòa A1, A2, B1, B2'),
+     ('Chiều cao','30 tầng và 3 tầng hầm'),('Sản phẩm','1.994 căn hộ Studio đến Duplex, 76 shophouse khối đế'),('Tiện ích nổi bật','Bể bơi vô cực 100m, tầng tiện ích 15, bể bơi bốn mùa'),('Pháp lý','Sở hữu lâu dài'),('Bàn giao','Dự kiến tháng 3/2029')],
+ body='''
+<h2>Imperia Holiday Hạ Long ở đâu?</h2>
+<p>The Bayside là giai đoạn 1 của Imperia Holiday Hạ Long, nằm trên mặt đường Hoàng Quốc Việt, phường Bãi Cháy. Mặt Nam của dự án nhìn ra vịnh, mặt Bắc nhìn núi. Dự án ở gần chợ Hùng Thắng, khu InterContinental, à la carte, Citadines, biển Bãi Cháy và Sun World Hạ Long.</p>
+<h2>Quy mô và loại căn</h2>
+<p>Dự án rộng 1,6ha, gồm bốn tòa A1, A2, B1, B2 nối liền thành một dãy, cao 30 tầng. Mỗi tầng điển hình có 80 căn. Tổng cộng có 1.994 căn hộ và 76 shophouse khối đế.</p>
+<ul>
+<li><b>Studio, 1PN, 1PN+</b>: khoảng 1.300 căn. Studio rộng 31,6 – 48,6 m², 1PN và 1PN+ rộng 45 – 59,9 m² thông thủy.</li>
+<li><b>2PN, 2PN+</b>: khoảng 500 căn, 61 – 72,7 m².</li>
+<li><b>3PN</b>: 188 căn, 80 – 107,4 m².</li>
+<li><b>Duplex</b>: 6 căn.</li>
+</ul>
+<p>Vị trí, diện tích và giá từng căn có trên <a href="/du-an/Imperia-Holiday-Ha-Long/">sa bàn Imperia Holiday Hạ Long</a>.</p>
+<h2>Căn nào nhìn biển, căn nào nhìn núi?</h2>
+<p>Dãy căn phía Bắc của bốn tòa nhìn núi. Các căn phía Nam và các cánh tòa vươn ra trước nhìn biển. Một số căn hai đầu A1 và B2 nhìn sườn. Căn nhìn núi có giá thấp hơn căn cùng diện tích nhìn biển.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Tầng 3</b>: bể bơi bốn mùa, gym, yoga, phòng sinh hoạt cộng đồng, nhà trẻ.</li>
+<li><b>Tầng 4</b>: bể bơi vô cực 100m, bể bơi trẻ em, sân thể thao đa năng, sân vườn.</li>
+<li><b>Tầng 15</b>: Heritage Hall, rạp phim mini, thư viện, phòng làm việc, phòng thiền, khu vui chơi trẻ em và vườn cảnh quan.</li>
+</ul>
+<p>Kiến trúc do Nikken (Nhật Bản) tư vấn, mặt ngoài lấy cảm hứng từ đường nét núi đá vịnh Hạ Long.</p>
+<h2>Pháp lý, tiến độ và thanh toán</h2>
+<p>Căn hộ sở hữu lâu dài. Theo chính sách chủ đầu tư ban hành tháng 6/2026, hợp đồng mua bán dự kiến ký tháng 3/2027 và bàn giao dự kiến tháng 3/2029. Có bốn phương án chính: thanh toán chuẩn chiết khấu 5%, thanh toán nhanh chiết khấu 6%, thanh toán sớm 95% chiết khấu 11,5%, hoặc vay 70% với lãi suất 0% trong 24 tháng, không muộn hơn 30/06/2029.</p>''',
+ faq=[('Imperia Holiday Hạ Long có sở hữu lâu dài không?','Có. Căn hộ The Bayside – Imperia Holiday Hạ Long có pháp lý sở hữu lâu dài.'),
+      ('Imperia Holiday Hạ Long có bao nhiêu căn?','Dự án có 1.994 căn hộ từ Studio đến Duplex và 76 shophouse khối đế, chia 4 tòa A1, A2, B1, B2.'),
+      ('Khi nào The Bayside Hạ Long bàn giao?','Theo tài liệu chủ đầu tư tháng 6/2026, dự án dự kiến ký hợp đồng mua bán tháng 3/2027 và bàn giao tháng 3/2029.')]),
+dict(
  dir='vinhomes-ocean-park-2', name='Vinhomes Ocean Park 2 – The Empire', short='Vinhomes Ocean Park 2',
  title='Vinhomes Ocean Park 2 The Empire: vị trí, 8 phân khu, giá 2026',
  desc='Tổng quan Vinhomes Ocean Park 2 The Empire (Hưng Yên): quy mô 460ha, 8 phân khu thấp tầng, công viên tạo sóng Royal Wave Park, giá và quỹ căn mới.',

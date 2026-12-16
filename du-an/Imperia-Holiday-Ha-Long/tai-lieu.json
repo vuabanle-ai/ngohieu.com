@@ -1,0 +1,20 @@
+{
+ "phoi_canh": [
+  {"ten": "Phối cảnh mặt trước The Bayside", "anh": "anh-imperia-holiday.jpg", "tai": "anh-imperia-holiday.jpg"},
+  {"ten": "Phối cảnh từ trên cao", "anh": "phoi-canh-tren-cao.jpg", "tai": "phoi-canh-tren-cao.jpg"},
+  {"ten": "Bể bơi vô cực 100m tầng 4", "anh": "be-boi-vo-cuc.jpg", "tai": "be-boi-vo-cuc.jpg"},
+  {"ten": "Bể bơi bốn mùa tầng 3", "anh": "be-boi-trong-nha.jpg", "tai": "be-boi-trong-nha.jpg"},
+  {"ten": "Sảnh đón", "anh": "sanh-don.jpg", "tai": "sanh-don.jpg"},
+  {"ten": "Heritage Hall tầng 15", "anh": "heritage-hall.jpg", "tai": "heritage-hall.jpg"},
+  {"ten": "Gym & Fitness tầng 3", "anh": "gym.jpg", "tai": "gym.jpg"},
+  {"ten": "Hệ tiện ích tầng 3, 4, 15", "anh": "tien-ich.jpg", "tai": "tien-ich.jpg"}
+ ],
+ "csbh": [
+  {"ten": "Tóm tắt 5 phương án", "anh": "csbh-tom-tat.jpg", "tai": "csbh-tom-tat.jpg"},
+  {"ten": "Thanh toán chuẩn", "anh": "csbh-thanh-toan-chuan.jpg", "tai": "csbh-thanh-toan-chuan.jpg"},
+  {"ten": "Thanh toán nhanh", "anh": "csbh-thanh-toan-nhanh.jpg", "tai": "csbh-thanh-toan-nhanh.jpg"},
+  {"ten": "Thanh toán sớm 95%", "anh": "csbh-thanh-toan-som.jpg", "tai": "csbh-thanh-toan-som.jpg"},
+  {"ten": "Vay 70%, hỗ trợ lãi suất", "anh": "csbh-vay-70.jpg", "tai": "csbh-vay-70.jpg"}
+ ],
+ "csbh_note": "Chính sách chủ đầu tư ban hành tháng 6/2026, có thể thay đổi theo thông báo mới."
+}
