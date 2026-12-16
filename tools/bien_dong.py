@@ -37,6 +37,7 @@ DU_AN = {
     'du-an/Vinhomes-Saigon-Park/quy-hang.json': [(None, 'Vinhomes Saigon Park', 'https://ngohieu.com/du-an/Vinhomes-Saigon-Park/')],
     'du-an/Vinhomes-Green-Paradise-Can-Gio/quy-hang.json': [(None, 'Green Paradise Cần Giờ', 'https://ngohieu.com/du-an/Vinhomes-Green-Paradise-Can-Gio/')],
     'du-an/Masteri-Sky-Quarter/quy-hang.json': [(r'^HH4-3', 'Masteri Sky Quarter · Sky Tower B', 'https://ngohieu.com/du-an/Masteri-Sky-Quarter/'), (None, 'Masteri Sky Quarter · thấp tầng', 'https://ngohieu.com/du-an/Masteri-Sky-Quarter/')],
+    'du-an/Lumiere-Orient-Pearl/quy-hang.json': [(None, 'Lumière Orient Pearl', 'https://ngohieu.com/du-an/Lumiere-Orient-Pearl/')],
     'du-an/The-Parkland/quy-hang.json': [(None, 'The Parkland – Imperia Ocean City', 'https://ngohieu.com/du-an/The-Parkland/')],
     'du-an/vinhomes-ocean-park/quy-hang.json': [(r'^MLS:', 'Masteri Lakeside – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),
                                                 (r'^MWF:', 'Masteri Waterfront – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),

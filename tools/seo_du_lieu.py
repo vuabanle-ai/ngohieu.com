@@ -82,6 +82,8 @@ DU_AN = {
   'Căn hộ Gamuda Central Park tháp Brighton, Yên Sở: 928 căn Studio đến 3PN, bảng giá tham khảo, mặt bằng tầng, chính sách.'),
 '/du-an/Maison-Privee/': ('Maison Privée CapitaLand: bảng giá, quỹ căn, mặt bằng tầng', 'Maison Privée', 'Maison Privee',
   'Căn hộ Maison Privée CapitaLand, Hà Nội: 490 căn 2PN+ đến Duplex, Penthouse tòa M và P, bảng tính giá, mặt bằng tầng.'),
+'/du-an/Lumiere-Orient-Pearl/': ('Lumière Orient Pearl Ocean Park 1: bảng giá, mặt bằng Palma', 'Lumière Orient Pearl', 'Lumiere Ocean Park 1',
+  'Bảng giá Lumière Orient Pearl, Vinhomes Ocean Park 1 Gia Lâm: sa bàn từng căn tòa Palma 1, Palma 2, mặt bằng tầng, diện tích, quỹ căn.'),
 '/du-an/Masteri-Sky-Quarter/': ('Masteri Sky Quarter Wonder City: bảng giá, quỹ căn, mặt bằng', 'Masteri Sky Quarter', 'Masteri Wonder City',
   'Bảng giá Masteri Sky Quarter, Vinhomes Wonder City Đan Phượng: Simplex, Duplex, Triplex, shop TMDV, Sky Tower, quỹ căn.'),
 '/du-an/Imperia-The-Cityon/': ('The CityOn Imperia Ocean City: bảng giá, quỹ căn tòa A2', 'The CityOn', 'Imperia The CityOn',

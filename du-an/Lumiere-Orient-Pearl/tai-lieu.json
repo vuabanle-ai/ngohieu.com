@@ -1,0 +1,36 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Hai tòa Palma bên hồ",
+   "anh": "pc/toan-canh-ho-nho.webp",
+   "tai": "pc/toan-canh-ho.jpg"
+  },
+  {
+   "ten": "Dự án và biển hồ nước mặn",
+   "anh": "pc/tu-tren-cao-nho.webp",
+   "tai": "pc/tu-tren-cao.jpg"
+  },
+  {
+   "ten": "Dự án và hồ Ngọc Trai",
+   "anh": "pc/ho-ngoc-trai-nho.webp",
+   "tai": "pc/ho-ngoc-trai.jpg"
+  },
+  {
+   "ten": "Mặt đứng hai tòa",
+   "anh": "pc/mat-dung-nho.webp",
+   "tai": "pc/mat-dung.jpg"
+  },
+  {
+   "ten": "Sảnh đón Palma 1",
+   "anh": "pc/sanh-palma-1-nho.webp",
+   "tai": "pc/sanh-palma-1.jpg"
+  },
+  {
+   "ten": "Sảnh thang máy",
+   "anh": "pc/sanh-thang-may-nho.webp",
+   "tai": "pc/sanh-thang-may.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Chính sách có thể thay đổi theo thông báo của chủ đầu tư."
+}
