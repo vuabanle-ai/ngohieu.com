@@ -179,7 +179,7 @@ def bang_gia(b):
     hoi = (f'Giá {b["short"]} hiện nay bao nhiêu?', 'Theo quỹ căn ngày ' + ng + ': ' + '; '.join(f'{l} {BG.khoang(p, q, BG.ty)} tỷ đồng' for l, n, a, c, p, q in rows) + '. Giá từng căn xem trên sa bàn hoặc hỏi Zalo.')
     return h, hoi, '-'.join(reversed(ng.split('/')))
 CSS = '''<style>
-.art{max-width:820px;margin:auto;padding:14px 0 24px}.crumb{font-size:13.5px;color:var(--mut);margin:0 0 10px}.crumb a{color:inherit}
+.art{max-width:680px;margin:auto;padding:14px 0 24px}.crumb{font-size:13.5px;color:var(--mut);margin:0 0 10px}.crumb a{color:inherit}
 .art h1{font-size:clamp(21px,2.3vw,27px);line-height:1.2;font-weight:800;margin:0 0 10px}.art .meta{color:var(--mut);font-size:14px;margin:0 0 12px}
 .art .hero-img{border-radius:16px;overflow:hidden;margin:0 0 14px;aspect-ratio:2/1;background:var(--soft)}.art .hero-img img{width:100%;height:100%;object-fit:cover}
 .art h2{font-size:19px;margin:20px 0 6px;line-height:1.3}.art p{margin:0 0 8px}.art p,.art li{font-size:15px}.art a{color:var(--red)}
