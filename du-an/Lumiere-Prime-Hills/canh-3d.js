@@ -6,6 +6,8 @@ const FH = 3.35, Y0 = 5.4, N1 = 3, N2 = 43, NT = 45;             // chiều cao 
 export const caoDo = n => n <= 1 ? 0 : Y0 + (n - 2) * FH;
 // căn ở góc trong của tòa khó đặt nhãn: xếp trước
 const GOC = { B1: ['16', '05'], A1: ['23', '12'] };
+// toàn cảnh hai tòa: các căn quay vào góc trong chỉ hiện mã căn cho đủ chỗ
+const TRONG = { B1: ['13', '14', '15', '16', '17', '18'], A1: ['01', '02', '03', '21', '22', '23'] };
 const MAU = { con: 0x1fc56c, check: 0xffb000, ban: 0x8b9097 };
 export const MAU_LOAI = { 'Studio': 0xfff0d6, '1BR': 0xeadbd0, '1BR+': 0xf4f2cf, '1BR+1MR': 0xcfe3d0, '2BR': 0xdfebba, '2BR+': 0xbfe6de, '2BR+1MR': 0xc9d8b4, '3BR': 0xb0cdaa, 'Duplex': 0xd3d9f7 };
 
@@ -85,25 +87,32 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
       const s = chu([`${t.k.ten} – ${t.ma}`, c ? `còn ${c} căn` : k ? `${k} căn cần check` : '45 tầng'], { cao: 10, nen: 'rgba(227,27,35,.95)' }); s.position.set(t.tam[0], yM + 22, t.tam[1]); t.ten.add(s) } can();
   }
   function apDung() {
-    GV.visible = !cat;
-    for (const t of Object.values(T)) { const c = cat && cat.toa === t.ma; t.G.visible = !cat || c; t.ng.visible = t.ten.visible = !cat; t.t13.visible = !cat || cat.n >= 13; t.loi.count = c ? cat.n - N1 + 1 : N2 - N1 + 1 }
+    GV.visible = !cat; scene.fog.near = cat ? 1600 : 620; scene.fog.far = cat ? 3000 : 1500;
+    for (const t of Object.values(T)) { const c = cat && (!cat.toa || cat.toa === t.ma); t.G.visible = !cat || c; t.ng.visible = t.ten.visible = !cat; t.t13.visible = !cat || cat.n >= 13; t.loi.count = c ? cat.n - N1 + 1 : N2 - N1 + 1 }
     for (const u of o) { u.ds.forEach((d, i) => { const an = cat ? d.n > cat.n : loc === 'con' && d.t !== 'con' && d.t !== 'check', cut = cat && u.dup && d.n === cat.n;
       u.im.setMatrixAt(i, an ? M.makeScale(0, 0, 0) : (M.makeScale(1, cut ? .49 : 1, 1), M.setPosition(0, caoDo(d.n), 0), M)) }); u.im.instanceMatrix.needsUpdate = true; u.im.boundingSphere = null }
     can();
   }
   const NN = NhanNgoai.tao(box, { chon: onChon }), vN = new THREE.Vector3();
-  const xepN = () => { if (cat) NN.xep(p => { vN.set(p[0], .2, p[1]); T[cat.toa].mb.localToWorld(vN).project(cam); return [(vN.x + 1) / 2 * W(), (1 - vN.y) / 2 * H()] }) };
+  const xepN = () => { if (cat) NN.xep(p => { vN.set(p[0], caoDo(cat.n) + FH + .2, p[1]).project(cam); return [(vN.x + 1) / 2 * W(), (1 - vN.y) / 2 * H()] }) };
+  // máy quay dừng mà còn nhãn chưa đủ chỗ: cho các nhãn đó xếp trước rồi đặt lại (tối đa 5 lần)
+  let uuT = {}, lanBu = 0, henBu = 0;
+  const bu = () => { clearTimeout(henBu); henBu = setTimeout(() => { if (!cat || lanBu >= 5) return; const s = NN.thieu; if (!s.length) return; lanBu++; s.forEach(x => { uuT[x] = 3 + lanBu * .1 }); matBang(); can(); bu() }, 160) };
   function matBang() {
     for (const t of Object.values(T)) { t.mb.traverse(x => { if (x.isMesh) { x.geometry.dispose(); x.material.dispose() } }); t.mb.clear() } tam = []; if (!cat) { NN.dat('', null); return }
-    const t = T[cat.toa], g = t.g, f = cat.t, nc = []; t.mb.position.y = caoDo(cat.n) + FH;
+    // đang ở toàn cảnh thì ốp mặt bằng cùng tầng lên cả hai tòa
+    const nhomN = [], nenN = [];
+    for (const t of Object.values(T)) { if (cat.toa && cat.toa !== t.ma) continue; const g = t.g, f = t.k.tang.find(x => x.f === cat.f), nc = [], raThe = p => p.map(([x, z]) => [x + g.x, z + g.z]); if (!f) continue; t.mb.position.y = caoDo(cat.n) + FH;
     const s = new THREE.ShapeGeometry(hinh(lui(t.vien, -.6))), sp = s.attributes.position, uv = s.attributes.uv; for (let n = 0; n < sp.count; n++) uv.setXY(n, sp.getX(n) * g.ppm / g.w, 1 + sp.getY(n) * g.ppm / g.h); s.rotateX(-Math.PI / 2);
     const mt = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), me = new THREE.Mesh(s, mt); me.position.y = .06; t.mb.add(me);
-    const u0 = `mb/${cat.toa.toLowerCase()}-${f.mb}.webp`, gan = x => { mt.map = x; mt.needsUpdate = true }; if (pool[u0]) gan(pool[u0]); else nap(u0, x => { pool[u0] = x; gan(x) });
-    const ds = [...f.can.map(c => [c[0], c[1], `${cat.toa}-${f.f}-${c[0]}`, c[3], c[2]]), ...(f.tren || []).map(c => [c[0], c[1], `${cat.toa}-${c[2]}-${c[0]}`, 0, 'Duplex'])];
+    const u0 = `mb/${t.ma.toLowerCase()}-${f.mb}.webp`, gan = x => { mt.map = x; mt.needsUpdate = true }; if (pool[u0]) gan(pool[u0]); else nap(u0, x => { pool[u0] = x; gan(x) });
+    const ds = [...f.can.map(c => [c[0], c[1], `${t.ma}-${f.f}-${c[0]}`, c[3], c[2]]), ...(f.tren || []).map(c => [c[0], c[1], `${t.ma}-${c[2]}-${c[0]}`, 0, 'Duplex'])];
     for (const [c, h, ma, dt, l] of ds) { const k = tt(ma), q = t.m(t.k.hinh[h]), ge = new THREE.ShapeGeometry(hinh(lui(q, .12))); ge.rotateX(-Math.PI / 2);
       const x = new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ color: { con: 0x18b862, check: 0xf2b51f, ban: 0x30353a, na: 0xffffff }[k], transparent: true, opacity: { con: .34, check: .36, ban: .3, na: 0 }[k], depthWrite: false, toneMapped: false })); x.position.y = .12; x.renderOrder = 3; x.userData = { ma }; t.mb.add(x); tam.push(x);
-      const a = Q.available[ma] || Q.check[ma]; nc.push({ ma, ten: c, phu: dt ? `${String(dt).replace('.', ',')} m²` + (k === 'con' ? `</i><i>${a.gia ? gia(a.gia) + ' tỷ' : 'Còn'}` : k === 'check' ? '</i><i>Check' : '') : 'Tầng trên', tt: k === 'na' ? '' : k, uu: { con: 5, check: 4 }[k] || (GOC[cat.toa].includes(h) ? 2 : 1), p: q }) }
-    NN.dat(++lanN, nc, [t.vien]); NN.chon(maN)
+      const a = Q.available[ma] || Q.check[ma]; nc.push({ ma, ten: c, phu: !cat.toa && (W() < 1000 || !dt || TRONG[t.ma].includes(h)) ? '' : dt ? `${String(dt).replace('.', ',')} m²` + (k === 'con' ? `</i><i>${a.gia ? gia(a.gia) + ' tỷ' : 'Còn'}` : k === 'check' && cat.toa ? '</i><i>Check' : '') : 'Tầng trên', tt: k === 'na' ? '' : k, uu: { con: 5, check: 4 }[k] || (uuT[c] || (GOC[t.ma].includes(h) ? 2 : 1)), p: raThe(q) }) }
+    nhomN.push(nc); nenN.push(raThe(t.vien)) }
+    // điện thoại ở toàn cảnh: hai mặt bằng nhỏ, không đủ chỗ cho 46 nhãn; chọn từng tòa mới hiện mã căn
+    if (hep() && !cat.toa) NN.dat('', null); else NN.dat(++lanN, nhomN, nenN); NN.chon(maN)
   }
   function danhDau(ma) { maN = ma; NN.chon(ma);
     if (chonO) { chonO.parent.remove(chonO); chonO.geometry.dispose(); chonO = null }
@@ -111,14 +120,14 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
   }
   let bay = 0;
   function bayToi(a1, v, ngay) { cancelAnimationFrame(bay); const a = ctl.target.clone(), b = cam.position.clone(), c = new THREE.Vector3(...a1), d = new THREE.Vector3(...v), t0 = performance.now();
-    if (ngay || matchMedia('(prefers-reduced-motion:reduce)').matches) { ctl.target.copy(c); cam.position.copy(d); can(); return }
-    const s = t => { const k = Math.min(1, Math.max(0, (t - t0) / 700)), e = k < .5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2; ctl.target.lerpVectors(a, c, e); cam.position.lerpVectors(b, d, e); can(); if (k < 1) bay = requestAnimationFrame(s) }; bay = requestAnimationFrame(s) }
+    if (ngay || matchMedia('(prefers-reduced-motion:reduce)').matches) { ctl.target.copy(c); cam.position.copy(d); can(); bu(); return }
+    const s = t => { const k = Math.min(1, Math.max(0, (t - t0) / 700)), e = k < .5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2; ctl.target.lerpVectors(a, c, e); cam.position.lerpVectors(b, d, e); can(); if (k < 1) bay = requestAnimationFrame(s); else bu() }; bay = requestAnimationFrame(s) }
   function gocNhin(ngay) {
     const as = cam.aspect, vg = Math.tan(cam.fov * Math.PI / 360);
-    if (cat) { const t = T[cat.toa], g = t.g, w = g.w / g.ppm, h = g.h / g.ppm, y = caoDo(cat.n) + FH, cx = g.x + w / 2, cz = g.z + h / 2, hd = Math.max(.6, 1 - 78 / W()), D = Math.max(w / 2 / (vg * as * hd), h / 2 / vg) * (hep() ? 1.36 : 1.26);
+    if (cat) { const ds = Object.values(T).filter(t => !cat.toa || t.ma === cat.toa).map(t => t.g), x0 = Math.min(...ds.map(g => g.x)), z0 = Math.min(...ds.map(g => g.z)), w = Math.max(...ds.map(g => g.x + g.w / g.ppm)) - x0, h = Math.max(...ds.map(g => g.z + g.h / g.ppm)) - z0, y = caoDo(cat.n) + FH, cx = x0 + w / 2, cz = z0 + h / 2, hd = Math.max(.6, 1 - 78 / W()), D = Math.max(w / 2 / (vg * as * hd), h / 2 / vg) * (!cat.toa ? (hep() ? 1.04 : 1.2) : hep() ? 1.36 : 1.26);
       cam.setViewOffset(W(), H(), as < 1.1 ? 35 : 0, as < .9 ? H() * .01 : 0, W(), H()); return bayToi([cx, y, cz], [cx, y + D * .995, cz + D * .06], ngay) }
     if (toa) { const t = T[toa], D = Math.max(330, 66 / (vg * as)), cx = t.g.x + t.tam[0], cz = t.g.z + t.tam[1], s = toa === 'B1' ? -1 : 1; cam.setViewOffset(W(), H(), as < 1.1 ? 35 : 0, 0, W(), H()); return bayToi([cx, 74, cz], [cx + D * .45 * s, 74 + D * .3, cz + D * .84], ngay) }
-    cam.clearViewOffset(); const D = Math.max(as < .9 ? 580 : 490, 112 / (vg * as)); bayToi([0, as < .9 ? 78 : 92, 10], [-D * .34, 92 + D * .3, 10 + D * .88], ngay);
+    cam.setViewOffset(W(), H(), as < 1.1 ? 33 : 0, 0, W(), H()); const D = Math.max(as < .9 ? 580 : 490, (as < .7 ? 136 : 112) / (vg * as)); bayToi([0, as < .9 ? 78 : 92, 10], [-D * .34, 92 + D * .3, 10 + D * .88], ngay);
   }
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2(); let xuong = null;
   const bat = e => { const b = r.domElement.getBoundingClientRect(); pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); ray.setFromCamera(pt, cam);
@@ -136,7 +145,7 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
   return {
     cam, ctl, r, danhDau,
     capNhat(q) { Q = q; toMau(); apDung(); matBang() },
-    xem(ma, f, ngay) { toa = ma || ''; const t = toa && f && K.toa[toa].tang.find(x => x.f === f); cat = t ? { toa, f, n: t.lv, t } : null; if (chonO) chonO.visible = !cat; matBang(); apDung(); gocNhin(ngay) },
+    xem(ma, f, ngay) { toa = ma || ''; const t = f && K.toa[toa || 'B1'].tang.find(x => x.f === f); cat = t ? { toa, f, n: t.lv } : null; uuT = {}; lanBu = 0; if (chonO) chonO.visible = !cat; matBang(); apDung(); gocNhin(ngay) },
     loc(v) { loc = v; apDung() }, loaiCan(l) { lc = l; toMau(); apDung() }, get cat() { return cat }, get toa() { return toa }
   };
 }

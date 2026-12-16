@@ -1216,10 +1216,10 @@ dict(
 dict(
  dir='Lumiere-Prime-Hills', name='Lumière Prime Hills', short='Lumière Prime Hills',
  title='Lumière Prime Hills Cổ Loa: vị trí, mặt bằng, tiện ích',
- desc='Tổng quan Lumière Prime Hills của Masterise Homes trong Vinhomes Global Gate Cổ Loa: 2 tòa căn hộ 45 tầng, diện tích, tiện ích, bàn giao.',
+ desc='Tổng quan Lumière Prime Hills của Masterise Homes trong Vinhomes Global Gate Cổ Loa: 2 tòa căn hộ 45 tầng, diện tích, tiện ích, mua chuyển nhượng.',
  img='/du-an/Lumiere-Prime-Hills/anh-lumiere-prime-hills.jpg', area='Vinhomes Global Gate, Đông Anh, Hà Nội',
  kv=[('Tên thương mại','Lumière Prime Hills'),('Chủ đầu tư','Công ty CP Thời đại mới T&T; Masterise Homes phát triển'),('Vị trí','Lô HH-01, đường Trường Sa, khu đô thị Vinhomes Global Gate, xã Đông Anh, Hà Nội'),('Quy mô','13.335,6 m², 2 tòa căn hộ và 1 tòa văn phòng cao 45 tầng, 4 tầng hầm'),
-     ('Hai tòa căn hộ','B1 Skyline và A1 Cityline, mỗi tòa 904 căn từ tầng 3 đến 43'),('Loại căn','Studio, 1PN, 2PN, 3PN, Duplex'),('Tiện ích','57 tiện ích nội khu, tầng 13 mỗi tòa là tầng tiện ích'),('Vận hành','Masterise Property Management'),('Bàn giao dự kiến','Quý 3/2027'),('Pháp lý','Sở hữu lâu dài với người mua có quốc tịch Việt Nam')],
+     ('Hai tòa căn hộ','B1 Skyline và A1 Cityline, mỗi tòa 904 căn từ tầng 3 đến 43'),('Loại căn','Studio, 1PN, 2PN, 3PN, Duplex'),('Tiện ích','57 tiện ích nội khu, tầng 13 mỗi tòa là tầng tiện ích'),('Vận hành','Masterise Property Management'),('Bàn giao dự kiến','Quý 3/2027'),('Pháp lý','Sở hữu lâu dài với người mua có quốc tịch Việt Nam'),('Tình trạng','Giao dịch là hàng chuyển nhượng')],
  body='''
 <h2>Lumière Prime Hills ở đâu?</h2>
 <p>Dự án nằm ở mặt đường Trường Sa, trong khu đô thị Vinhomes Global Gate (Cổ Loa), xã Đông Anh, Hà Nội. Theo Masterise Homes, từ dự án tới Trung tâm Triển lãm Quốc gia khoảng 3 phút, cầu Tứ Liên 5 phút, Hồ Tây và hồ Hoàn Kiếm 15 phút, sân bay Nội Bài 20 phút. Cầu Tứ Liên đang xây dựng.</p>
@@ -1247,11 +1247,12 @@ dict(
 </ul>
 <h2>Đơn vị thiết kế và thi công</h2>
 <p>Masterise Homes công bố 10 Design thiết kế kiến trúc, Belt Collins thiết kế cảnh quan và Studio HBA thiết kế nội thất. Newtecons là nhà thầu thi công, HanmiGlobal Việt Nam tư vấn quản lý dự án và giám sát.</p>
-<h2>Mua căn hộ Lumière Prime Hills</h2>
-<p>Tòa A1 và B1 mở bán từ tháng 8/2025. Hiện các bảng hàng đại lý gần như đã hết quỹ. Anh chị cần hỏi theo từng căn để biết căn còn hàng của chủ đầu tư hay là hàng chuyển nhượng.</p>
+<h2>Mua căn hộ Lumière Prime Hills chuyển nhượng</h2>
+<p>Tòa A1 và B1 mở bán từ tháng 8/2025. Hiện các căn đang giao dịch là hàng chuyển nhượng. Giá tùy tầng, hướng, tầm nhìn và số tiền chủ căn đã đóng, nên cần hỏi theo căn cụ thể. Anh chị là chủ căn muốn bán thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>
 <p>Dự án chưa bàn giao, nên khi mua lại anh chị cần xem hợp đồng mua bán, số tiền đã đóng, các đợt còn lại và khoản vay ngân hàng của căn trước khi đặt cọc.</p>
 <p>Cùng khu đô thị có <a href="/du-an/Imperia-Signature-Co-Loa/">Imperia Signature Cổ Loa</a> do MIK Group phát triển.</p>''',
  faq=[('Lumière Prime Hills ở đâu?','Ở mặt đường Trường Sa, trong khu đô thị Vinhomes Global Gate Cổ Loa, xã Đông Anh, Hà Nội.'),
       ('Lumière Prime Hills có bao nhiêu căn hộ?','Theo mặt bằng tầng 3 đến 43, hai tòa A1 và B1 có 1.808 căn, mỗi tòa 904 căn.'),
-      ('Khi nào Lumière Prime Hills bàn giao?','Chủ đầu tư dự kiến bàn giao vào quý 3/2027.')]),
+      ('Khi nào Lumière Prime Hills bàn giao?','Chủ đầu tư dự kiến bàn giao vào quý 3/2027.'),
+      ('Lumière Prime Hills còn hàng chủ đầu tư không?','Các căn đang giao dịch là hàng chuyển nhượng. Anh chị nhắn Zalo để hỏi giá theo từng căn.')]),
 ]
