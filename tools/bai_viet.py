@@ -197,7 +197,9 @@ def page(b, others):
      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":B+u} for i,(n,u) in enumerate([('Trang chủ','/'),('Dự án','/du-an/'),(b['short'],sab),('Tổng quan',url)])]}]
     kv = ''.join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k,v in b['kv'])
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq_ds)
-    cta = f'<div class="cta"><a class="btn red" href="{sab}">Mở sa bàn &amp; quỹ căn {E(b["short"])}</a><a class="btn ghost" href="tel:{HOT_TEL}">Gọi {HOT}</a><a class="btn ghost" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></div>'
+    an = b.get('an_sdt')  # dự án không hiện số điện thoại, chỉ để nút Zalo
+    goi = '' if an else f'<a class="btn ghost" href="tel:{HOT_TEL}">Gọi {HOT}</a>'
+    cta = f'<div class="cta"><a class="btn red" href="{sab}">Mở sa bàn &amp; quỹ căn {E(b["short"])}</a>{goi}<a class="btn ghost" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a></div>'
     more = ''.join(f'<a href="/du-an/{o["dir"]}/tong-quan/">{E(o["short"])}</a>' for o in others[:9])
     return f'''<!DOCTYPE html>
 <html lang="vi">
@@ -235,7 +237,7 @@ def page(b, others):
 <table>{kv}</table>
 {gia}
 {b['body']}
-<div class="box"><h2>Xem từng căn {E(b['short'])} trên sa bàn</h2><p>Mở sa bàn để xem vị trí, diện tích và thông số của từng mã căn. Cần tư vấn căn cụ thể, anh chị gọi hoặc nhắn Zalo {HOT}.</p>{cta}</div>
+<div class="box"><h2>Xem từng căn {E(b['short'])} trên sa bàn</h2><p>Mở sa bàn để xem vị trí, diện tích và thông số của từng mã căn. Cần tư vấn căn cụ thể, anh chị {'nhắn Zalo' if an else 'gọi hoặc nhắn Zalo ' + HOT}.</p>{cta}</div>
 <h2>Câu hỏi thường gặp về {E(b['short'])}</h2>
 {faq}
 <h2>Dự án khác</h2>
@@ -245,7 +247,7 @@ def page(b, others):
 <footer><div class="wrap">
  <div><h4>Ngô Hiếu – Có "hiếu" với nhà</h4><p style="margin:0;max-width:46ch">Thông tin dự án mang tính tham khảo, giá và chính sách chính thức theo chủ đầu tư.</p></div>
  <div><h4>Khám phá</h4><a href="/">Trang chủ</a><a href="/du-an/">Dự án</a><a href="/tim-can-re/">Trợ lý tìm căn rẻ</a></div>
- <div><h4>Thông tin</h4><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="{ZALO}" target="_blank" rel="noopener">Liên hệ qua Zalo: {HOT}</a></div>
+ <div><h4>Thông tin</h4><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="{ZALO}" target="_blank" rel="noopener">Liên hệ qua Zalo{'' if an else ': ' + HOT}</a></div>
  <p class="copy">© 2026 ngohieu.com</p>
 </div></footer>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>

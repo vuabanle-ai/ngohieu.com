@@ -46,7 +46,7 @@ DU_AN = {
 '/du-an/Vinhomes-Green-Paradise-Can-Gio/': ('Vinhomes Green Paradise Cần Giờ: bảng giá, quỹ căn, mặt bằng', 'Vinhomes Cần Giờ', 'Vinhomes Green Paradise',
   'Bảng giá Vinhomes Green Paradise Cần Giờ: quỹ căn liền kề, song lập, đơn lập Vịnh Tiên, Vịnh Ngọc, mặt bằng từng căn. Hotline ' + HOT),
 '/du-an/Vinhomes-Global-Centre/': ('Vinhomes Global Centre (Vinhomes Olympic): mặt bằng, mở bán', 'Vinhomes Global Centre', 'Vinhomes Olympic',
-  'Vinhomes Global Centre (Vinhomes Olympic) 9.139 ha phía Nam Hà Nội: sa bàn 4 phân khu A, B, C, D, vị trí, tiến độ, tin mở bán. ' + HOT),
+  'Vinhomes Global Centre (Vinhomes Olympic) 9.139 ha phía Nam Hà Nội: sa bàn 4 phân khu A, B, C, D, vị trí, tiến độ, tin mở bán.'),
 '/du-an/Vinhomes-Saigon-Park/': ('Vinhomes Saigon Park Hóc Môn: bảng giá, quỹ căn, mặt bằng', 'Vinhomes Saigon Park', 'Vinhomes Hóc Môn',
   'Vinhomes Saigon Park Hóc Môn 1.080ha: bảng giá, quỹ căn liền kề Ivy Park, Global Park, mặt bằng mã căn 5.347 lô. Hotline ' + HOT),
 '/du-an/Vinhomes-King-Park/': ('Vinhomes King Park Bắc Ninh: mặt bằng, sa bàn 3D, quỹ căn', 'Vinhomes King Park', 'Vinhomes Kinh Bắc',

@@ -525,7 +525,7 @@ dict(
       ('Vinhomes Imperia Hải Phòng có bao nhiêu căn?','Chủ đầu tư công bố 1.511 căn thấp tầng gồm liền kề, song lập, đơn lập và Boutique House.'),
       ('Liền kề Vinhomes Imperia rộng bao nhiêu?','Diện tích đất phổ biến từ 96 đến 120 m², cao 3 đến 4 tầng.')]),
 dict(
- dir='Vinhomes-Global-Centre', name='Vinhomes Global Centre', short='Vinhomes Global Centre', alt='Sơ đồ vị trí 4 phân khu Vinhomes Global Centre',
+ dir='Vinhomes-Global-Centre', an_sdt=True, name='Vinhomes Global Centre', short='Vinhomes Global Centre', alt='Sơ đồ vị trí 4 phân khu Vinhomes Global Centre',
  title='Vinhomes Global Centre ở đâu? Quy mô, 4 phân khu, tiến độ 2026',
  desc='Tổng quan Vinhomes Global Centre, tên cũ Vinhomes Olympic: 9.139 ha tại 13 xã, phường phía Nam Hà Nội, 4 phân khu, pháp lý, tiến độ và lịch mở bán.',
  img='/du-an/Vinhomes-Global-Centre/anh-global-centre.jpg', area='Ngọc Hồi, Thường Tín, Thanh Oai, Hà Nội',
