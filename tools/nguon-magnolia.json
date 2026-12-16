@@ -1,0 +1,42 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn The Magnolia = các link bảng hàng đại lý ở tab MAGNOLIA của sheet CHECK ĐL HUONG (đọc 16/12/2026). tabs: dq = quỹ độc quyền của đại lý, ban = tab căn đã bán, sao = bản chép trong file tổng 19 đại lý (chỉ tính còn hàng khi căn có trong danh sach). danh_sach = căn anh ghi ở tab MAGNOLIA; căn có trong danh sách mà bảng hàng đại lý không đọc được hoặc không còn hiện thì để Check admin. gia_tk = giá trên ảnh chụp bảng hàng cũ, chỉ để tham khảo.",
+ "nguon": [
+  {"ten": "Tân Long", "id": "1s-ojFsT-CUYr0KYEU8XjkMLaCT70GCBmvjOq4Bzjg9g", "tabs": {"Trang tính1": "dq"}},
+  {"ten": "VHS", "id": "1GHvx5NINBUwVsKEyktdVcu7ceK-NTsHOvY2-PIPcFdQ", "tabs": {"BH ĐỘC QUYỀN THE MAGNOLIA": "dq", "Quỹ đã bán": "ban"}},
+  {"ten": "VSL", "id": "1mi72IZhmSiXnwvpjmepNppe74GzXZbNeDR9MsJHOKqY", "tabs": {"Trang tính1": "dq"}},
+  {"ten": "Five Star", "id": "1J_loqWuCu_Fcjj3cKDZ7866srh0sDzIDwkXjGvmh9nA", "tabs": {"Bảng hàng": "dq"}},
+  {"ten": "Vision Realty", "id": "1ssxU1vdbUnCk57i0jBEFazZuNTNF3ZidxDC-orOcr30", "tabs": {"Độc Quyền": "dq"}},
+  {"ten": "Homeplus", "id": "1Pnr7ZKPedOleU8WwBw20fBXNL263THaQj81odOxxEg0", "tabs": {"ĐQ": "dq", "QUỸ CHUNG": "chung"}},
+  {"ten": "Phú Lâm", "id": "1vDAYrGKcJqxyY4c6dgpfr4ESlN_ro3yX", "tabs": {"The Magnolia": "dq"}},
+  {"ten": "G.Empire", "id": "1pd88qgaXJBQAZyeS1I9z0Xq6SMke-tW1", "tabs": {"Bảng giá": "dq"}},
+  {"ten": "Mayhomes", "id": "1rmsDTwwPKS0PUqW2q2gwz_uAp_zgc_SvXtCWTeSuxPk", "tabs": {"BH": "dq"}},
+  {"ten": "RETI", "id": "1MqhvHHvUxudfIg3D3Xa9LQ7oANxuSoRK", "tabs": {"RETI": "sao"}},
+  {"ten": "Astar", "id": "1MqhvHHvUxudfIg3D3Xa9LQ7oANxuSoRK", "tabs": {"Astar": "sao"}}
+ ],
+ "danh_sach": {
+  "Tân Long": "0716 0721 2322 2705 0720 2008A 12A08 15A01 1716",
+  "RETI": "1201 1202 1802 1816 2108A 2508",
+  "Novasky": "1210 1005",
+  "VHS": "1506 1602 0805",
+  "VSL": "1108A 1605A 1812 1118 2908 1122 2522 2406 2503 1911 2115 2215A",
+  "Five Star": "1508A 1823 1702 2006 1608 1021",
+  "MICC": "1101 15A20 1206 1905 1526 0615",
+  "Smartland": "1205A 2215 1026 2815A 0608A 12A24 0912 1724",
+  "Vision Realty": "0610 1108 1808 0822 1502 0826 2206",
+  "Homeplus": "1002 1222 0821",
+  "SSM": "1126 2706 2608A 1805 12A12 0908 0608 1611",
+  "Astar": "2123 2306 0715",
+  "M Holding": "0802 0617 1017 0618 1205 0621",
+  "Phú Lâm": "15A12",
+  "G.Empire": "1022 0920 1012 15A15",
+  "Aura": "2605 12A20 0817",
+  "Mayhomes": "1216 0708A 0901 0812 15A25 2106",
+  "DHD": "0615 15A20 1908 1526 1206 1905 0724 2419"
+ },
+ "gia_tk": {
+  "1210": 12550000000, "1005": 15324000000,
+  "0618": 11900000000, "0802": 12200000000, "0617": 12000000000, "1017": 12600000000, "1205": 14800000000, "0621": 15800000000,
+  "0615": 11800525000, "15A20": 12329856000, "1908": 13095027000, "1526": 12238930000, "1206": 16214396000, "1905": 16002074000, "0724": 8270064000, "2419": 14558566000,
+  "2605": 15790027000, "12A20": 12252801000, "0817": 12382304000
+ }
+}

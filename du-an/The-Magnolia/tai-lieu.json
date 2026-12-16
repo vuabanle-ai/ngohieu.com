@@ -1,0 +1,21 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh The Magnolia bên sông Hồng",
+   "anh": "pc/toan-canh-nho.webp",
+   "tai": "pc/toan-canh.jpg"
+  },
+  {
+   "ten": "Hai tòa tháp The Magnolia",
+   "anh": "pc/hai-toa-nho.webp",
+   "tai": "anh-the-magnolia.jpg"
+  },
+  {
+   "ten": "Tổng mặt bằng và tiện ích tầng 1",
+   "anh": "pc/tong-mat-bang-nho.webp",
+   "tai": "pc/tong-mat-bang.jpg"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": ""
+}

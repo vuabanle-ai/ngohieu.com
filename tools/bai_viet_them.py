@@ -853,4 +853,44 @@ dict(
  faq=[('Imperia Sky Park ở đâu?','Ở mặt đường Đại lộ Thăng Long, An Khánh, Hà Nội, gần ga của tuyến metro số 5 Văn Cao – Hòa Lạc.'),
       ('Imperia Sky Park có mấy tòa?','Dự án có 6 tòa căn hộ: Sky 1, Sky 2, Sky 3, Sky 5, Sky Elite 1 và Sky Elite 2. Hiện có hàng ở Sky 1, Sky 2, Sky 3 và Sky Elite 1.'),
       ('Khi nào Imperia Sky Park bàn giao?','Theo chính sách bán hàng, dự kiến bàn giao căn hộ vào tháng 9/2028.')]),
+dict(
+ dir='The-Magnolia', name='The Magnolia', short='The Magnolia',
+ title='The Magnolia Long Biên: vị trí, mặt bằng, giá, pháp lý',
+ desc='Tổng quan The Magnolia tại lô HH1 Khai Sơn City, phường Bồ Đề, Long Biên của MIK Group: 2 tòa 33 tầng, 645 căn, diện tích, tiện ích, pháp lý.',
+ img='/du-an/The-Magnolia/anh-the-magnolia.jpg', area='Khai Sơn City, P. Bồ Đề, Hà Nội',
+ kv=[('Tên thương mại','The Magnolia – Private Residences'),('Chủ đầu tư','Công ty CP KLC Hà Nội; MIK Group phát triển'),('Vị trí','Lô HH1, Khai Sơn City, phường Bồ Đề, Hà Nội'),('Quy mô','22.900 m², 2 tòa cao 33 tầng, 2 tầng hầm, 645 căn'),('Tòa M (Khối tháp A)','569 căn, đủ điều kiện bán theo văn bản ngày 03/12/2026'),
+     ('Loại căn','2BR, 3BR, Sky 4BR, Duplex, Garden Townhouse, Duplex Penthouse'),('Thiết kế','Benoy (kiến trúc, cảnh quan), Studio HBA (nội thất), Turner International (quản lý dự án)'),('Tiến độ dự án','Quý 2/2026 đến quý 4/2028'),('Sở hữu','Lâu dài'),('Pháp lý','QĐ 5276/QĐ-UBND ngày 22/10/2025 (điều chỉnh quy hoạch 1/500); QĐ 2937/QĐ-UBND ngày 10/06/2026 (điều chỉnh chủ trương đầu tư); VB 27700/SXD-QLN ngày 03/12/2026 (đủ điều kiện bán)')],
+ body='''
+<h2>The Magnolia ở đâu?</h2>
+<p>Dự án nằm ở lô HH1 thuộc Khai Sơn City, phường Bồ Đề, Hà Nội, trước đây là phường Ngọc Thụy và Thượng Thanh, quận Long Biên. Khu đất giáp phố Lê Đại, phố Gia Thượng, ngõ 71/1 phố Gia Thượng và đường Nguyễn Gia Bồng, cạnh sân thể thao của trường quốc tế Pháp Alexandre Yersin.</p>
+<p>Theo brochure của chủ đầu tư, từ dự án vào khu phố cổ khoảng 10 phút, sân bay Nội Bài khoảng 30 phút.</p>
+<h2>Tòa M có gì?</h2>
+<p>Tòa M hình chữ Y, ba cánh. Căn hộ mã tầng 1 và 3 là Garden Townhouse, tầng 5 là The Magnolia Club, tầng 6 đến 31 là căn hộ, tầng 32 và 33 là Duplex Penthouse. Từ tầng 6 đến 31 mỗi tầng có 8 đến 26 căn.</p>
+<p>Xem vị trí và giá từng căn trên <a href="/du-an/The-Magnolia/">sa bàn 3D The Magnolia</a>. Tòa thứ hai có 76 căn theo quy hoạch, chưa công bố bảng kê.</p>
+<h2>Diện tích căn hộ The Magnolia</h2>
+<p>Diện tích thông thủy theo phụ lục văn bản 27700/SXD-QLN:</p>
+<ul>
+<li><b>2BR</b>: 72,6 – 84,1 m², 52 căn.</li>
+<li><b>3BR-M</b>: 100 – 115,7 m², 263 căn.</li>
+<li><b>3BR-L</b>: 128,5 – 182,3 m², 116 căn.</li>
+<li><b>Sky 4BR</b>: 188,9 – 236,3 m², 25 căn.</li>
+<li><b>Duplex 3BR-L, 4BR-M, 4BR-L</b>: 234,4 – 398,4 m², 58 căn.</li>
+<li><b>Garden Townhouse</b>: 162,1 – 372,4 m², 42 căn.</li>
+<li><b>Duplex Penthouse</b>: 325,9 – 596,1 m², 13 căn.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Tầng 5 tòa M</b>: hồ bơi vô cực 25 m, bể sục Jacuzzi, Spa Lounge, phòng yoga, phòng golf trong nhà, sân pickleball trong nhà, không gian làm việc.</li>
+<li><b>Sân vườn tầng 1</b>: sảnh đón, sân thể thao đa năng, đại lộ cây xanh, vườn sen, không gian vận động, 3 quảng trường.</li>
+<li><b>Cây xanh</b>: 4.580 m² theo quy hoạch, trong đó 1.600 m² bố trí tập trung.</li>
+<li><b>Thang máy riêng</b>: 90% căn hộ có thang máy riêng, theo brochure.</li>
+</ul>
+<h2>Phương án thanh toán</h2>
+<p>Phiếu tính giá của dự án có bốn phương án: thanh toán chuẩn theo tiến độ, thanh toán sớm, vay 70% và vay 50%. Cả bốn đều đóng đủ 20% khi ký hợp đồng mua bán. Bàn giao dự kiến quý 3/2028.</p>
+<h2>Pháp lý</h2>
+<p>UBND TP. Hà Nội duyệt điều chỉnh quy hoạch chi tiết 1/500 lô HH1 theo Quyết định 5276/QĐ-UBND ngày 22/10/2025, số căn tăng từ 400 lên 645. Ngày 03/12/2026, Sở Xây dựng có Văn bản 27700/SXD-QLN về 569 căn hộ tại Khối tháp A đủ điều kiện được bán.</p>
+<p>Văn bản này cũng nêu dự án đang thế chấp tại VPBank và ngân hàng có văn bản ngày 01/12/2026 đồng ý cho chủ đầu tư bán nhà ở hình thành trong tương lai. Khách nên đọc phần này trong hợp đồng trước khi ký.</p>''',
+ faq=[('The Magnolia ở đâu?','Ở lô HH1 Khai Sơn City, đường Nguyễn Gia Bồng, phường Bồ Đề, Hà Nội (trước thuộc quận Long Biên).'),
+      ('The Magnolia có bao nhiêu căn hộ?','Toàn dự án 645 căn theo quy hoạch, riêng tòa M có 569 căn.'),
+      ('Khi nào The Magnolia bàn giao?','Phiếu tính giá ghi bàn giao căn hộ dự kiến quý 3/2028. Tiến độ dự án trong văn bản của Sở Xây dựng kéo dài đến quý 4/2028.')]),
 ]

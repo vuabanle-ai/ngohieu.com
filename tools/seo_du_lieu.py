@@ -92,6 +92,8 @@ DU_AN = {
   'Bảng giá Masteri Sky Quarter, Vinhomes Wonder City Đan Phượng: Simplex, Duplex, Triplex, shop TMDV, Sky Tower, quỹ căn.'),
 '/du-an/Imperia-Holiday-Ha-Long/': ('Imperia Holiday Hạ Long: bảng giá, quỹ căn, mặt bằng The Bayside', 'Imperia Holiday Hạ Long', 'The Bayside Hạ Long',
   'Bảng giá căn hộ Imperia Holiday Hạ Long (The Bayside, MIK Group) tại Bãi Cháy: quỹ căn 4 tòa A1, A2, B1, B2, mặt bằng từng tầng.'),
+'/du-an/The-Magnolia/': ('The Magnolia Long Biên: bảng giá, quỹ căn, mặt bằng tòa M', 'The Magnolia', 'The Magnolia Khai Sơn',
+  'Bảng giá The Magnolia Long Biên (MIK Group, Khai Sơn City): quỹ căn tòa M 569 căn 2BR đến Duplex, sa bàn 3D, mặt bằng từng tầng.'),
 '/du-an/Imperia-Sky-Park/': ('Imperia Sky Park An Khánh: bảng giá, quỹ căn, mặt bằng tầng', 'Imperia Sky Park', 'Chung cư MIK Đại lộ Thăng Long',
   'Bảng giá căn hộ Imperia Sky Park MIK, Đại lộ Thăng Long, An Khánh: quỹ căn Sky 1, Sky 2, Sky 3, Sky Elite 1, mặt bằng từng tầng.'),
 '/du-an/Imperia-The-Cityon/': ('The CityOn Imperia Ocean City: bảng giá, quỹ căn tòa A2', 'The CityOn', 'Imperia The CityOn',

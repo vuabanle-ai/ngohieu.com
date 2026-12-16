@@ -29,6 +29,7 @@ DU_AN = [
     ('cityon', 'The CityOn – Imperia Ocean City', 'du-an/Imperia-The-Cityon/quy-hang.json'),
     ('imperia-holiday', 'Imperia Holiday Hạ Long', 'du-an/Imperia-Holiday-Ha-Long/quy-hang.json'),
     ('hanoi-seasons-garden', 'Lumière Hanoi Seasons Garden – The Bloom', 'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json'),
+    ('the-magnolia', 'The Magnolia – Khai Sơn City', 'du-an/The-Magnolia/quy-hang.json'),
     ('maison-privee', 'Maison Privée', 'du-an/Maison-Privee/quy-hang.json'),
 ]
 
