@@ -1,0 +1,9 @@
+{
+ "phoi_canh": [
+  {"ten": "Phối cảnh The Park và Vincom Plaza", "anh": "pc/toan-canh.webp", "tai": "pc/toan-canh.webp"},
+  {"ten": "Phố thương mại về đêm (ảnh minh họa)", "anh": "pc/ve-dem.webp", "tai": "pc/ve-dem.webp"},
+  {"ten": "Bể bơi ngoài trời (ảnh minh họa)", "anh": "pc/be-boi.webp", "tai": "pc/be-boi.webp"}
+ ],
+ "csbh": [],
+ "csbh_note": "Các căn đang giao dịch chuyển nhượng. Giá và tình trạng theo từng căn."
+}

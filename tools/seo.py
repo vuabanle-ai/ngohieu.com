@@ -123,6 +123,7 @@ def danh_ba():
             else:
                 title = f'Tiện ích {ten}: giặt là, siêu thị, nhà thuốc, spa'
                 desc = f'Danh bạ {n} tiện ích quanh {ten}: giặt là, rửa xe, siêu thị, nhà thuốc, phòng khám, spa, gym, ngân hàng. Giờ mở cửa, {dt}chỉ đường.'
+            if loai == 'ti' and info.get('td'): title, desc = info['td'], info['mt']
             if len(desc) > 160: desc = desc[:157].rsplit(',', 1)[0] + '.'
             it = [{"@type": "ListItem", "position": i + 1, "item": {"@type": LOAI_LD[loai], "name": x['n'], "address": x['a'] or info['full'], **({"telephone": x['t']} if x['t'] else {})}} for i, x in enumerate(q[:30])]
             ld = [duong_dan(('Trang chủ', '/'), ('Ẩm thực' if loai == 'at' else 'Tiện ích', f'/{goc}/'), (ten, url))]

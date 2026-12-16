@@ -1214,6 +1214,39 @@ dict(
       ('Vinhomes Star City có bao nhiêu phân khu?','Năm phân khu thấp tầng: Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương và Mẫu Đơn.'),
       ('Vinhomes Star City có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
 dict(
+ dir='Vincom-Shophouse-Royal-Park', name='Vincom Shophouse Royal Park Quảng Trị', short='Vincom Shophouse Royal Park', alt='Phối cảnh Vincom Shophouse Royal Park và Vincom Plaza Đông Hà, Quảng Trị',
+ title='Vincom Shophouse Royal Park ở đâu? Phân khu, diện tích, tiện ích',
+ desc='Tổng quan Vincom Shophouse Royal Park Đông Hà, Quảng Trị: 13,2 ha, 3 phân khu The Park, The Central, The Avenue, diện tích, tiện ích, pháp lý.',
+ img='/du-an/Vincom-Shophouse-Royal-Park/anh-royal-park.jpg', area='Phường Nam Đông Hà, Quảng Trị',
+ kv=[('Chủ đầu tư','Công ty TNHH Vận hành Vincom Retail, Tập đoàn Vingroup'),('Vị trí','Đường Hùng Vương và Điện Biên Phủ, phường Nam Đông Hà, tỉnh Quảng Trị'),('Quy mô','13,2 ha, mật độ xây dựng khoảng 40%'),('Sản phẩm','Shophouse, biệt thự'),('Số căn','515 căn có mã trên sơ đồ chủ đầu tư; công bố ban đầu 523 căn'),('Phân khu','The Park, The Central, The Avenue'),('Diện tích đất','Shophouse 62,5 – 164,8 m², biệt thự 193,2 – 329,8 m²'),('Tiện ích','Vincom Plaza, công viên Vincom Đông Hà, công viên thể thao, công viên âm nhạc'),('Pháp lý','Sở hữu lâu dài, kiểm tra sổ từng căn'),('Tình trạng','Giao dịch chuyển nhượng')],
+ body='''
+<h2>Vincom Shophouse Royal Park ở đâu?</h2>
+<p>Dự án nằm giữa đường Hùng Vương và đường Điện Biên Phủ (quốc lộ 9D), phường Nam Đông Hà, tỉnh Quảng Trị, trước đây là phường Đông Lương, TP. Đông Hà. Phía bắc là đường Đại Cồ Việt, phía đông là đường Lê Lợi kéo dài.</p>
+<p>Trung tâm thương mại Vincom Plaza Đông Hà nằm ngay mặt đường Hùng Vương, mở cửa từ ngày 8/11/2024.</p>
+<h2>Ba phân khu</h2>
+<ul>
+<li><b>The Park</b> (dãy Phú Gia): kiến trúc tân cổ điển, 149 căn gồm 9 biệt thự, sát Vincom Plaza và công viên trung tâm.</li>
+<li><b>The Central</b> (dãy Hoàng Gia): kiến trúc Hà Lan, 180 căn gồm 6 biệt thự, có công viên thể thao.</li>
+<li><b>The Avenue</b> (dãy Mỹ Gia): kiến trúc Địa Trung Hải, 186 căn shophouse, giáp đường Điện Biên Phủ.</li>
+</ul>
+<h2>Diện tích các căn</h2>
+<ul>
+<li><b>HG02</b>: phần lớn 62,5 m² đất, sàn 211,5 – 213,3 m².</li>
+<li><b>PG01 – PG03, HG01, HG03 – HG05</b>: phần lớn 75 m² đất, sàn 234,6 – 259,5 m².</li>
+<li><b>MG01</b>: phần lớn 78 m², <b>MG02</b>: phần lớn 72 m², <b>MG03</b>: từ 81,8 m² trở lên.</li>
+<li><b>Biệt thự</b>: đất 193,2 – 329,8 m², sàn 361,2 – 422,7 m².</li>
+</ul>
+<p>Số liệu chép từ tổng mặt bằng của chủ đầu tư. Gõ mã căn trên <a href="/du-an/Vincom-Shophouse-Royal-Park/">sa bàn Vincom Shophouse Royal Park</a> để xem vị trí, diện tích, hướng và tải mặt bằng mã căn.</p>
+<h2>Tiện ích</h2>
+<p>Vincom Plaza Đông Hà có rạp Rio Cinema, sân trượt patin, bowling và nhà sách Fahasa. Công viên Vincom Đông Hà khai trương ngày 14/2/2025, rộng khoảng 25.578 m² với hồ nước 5.000 m² và 9 trò chơi. Trong khu còn có sân tennis, cầu lông, bóng rổ và các vườn cảnh quan.</p>
+<h2>Pháp lý và bàn giao</h2>
+<p>Nhà sở hữu lâu dài, bàn giao hoàn thiện mặt ngoài và thô bên trong. Các tin rao có căn ghi đã ra sổ, có căn còn hợp đồng mua bán, nên xem bản gốc và dư nợ ngân hàng trước khi đặt cọc.</p>
+<h2>Mua shophouse Royal Park chuyển nhượng</h2>
+<p>Các căn đang giao dịch chuyển nhượng. Giá tùy vị trí, hướng, căn còn thô hay đã hoàn thiện và hợp đồng thuê đang có. Nhắn mã căn qua Zalo để kiểm tra chủ nhà còn bán hay không.</p>''',
+ faq=[('Vincom Shophouse Royal Park ở đâu?','Giữa đường Hùng Vương và đường Điện Biên Phủ, phường Nam Đông Hà, tỉnh Quảng Trị, quanh Vincom Plaza Đông Hà.'),
+      ('Vincom Shophouse Royal Park có mấy phân khu?','Ba phân khu: The Park (Phú Gia), The Central (Hoàng Gia) và The Avenue (Mỹ Gia).'),
+      ('Vincom Shophouse Royal Park có sổ đỏ không?','Nhà sở hữu lâu dài. Từng căn đã ra sổ hay còn hợp đồng mua bán cần kiểm tra trên bản gốc.')]),
+dict(
  dir='Lumiere-Prime-Hills', name='Lumière Prime Hills', short='Lumière Prime Hills',
  title='Lumière Prime Hills Cổ Loa: vị trí, mặt bằng, tiện ích',
  desc='Tổng quan Lumière Prime Hills của Masterise Homes trong Vinhomes Global Gate Cổ Loa: 2 tòa căn hộ 45 tầng, diện tích, tiện ích, mua chuyển nhượng.',
