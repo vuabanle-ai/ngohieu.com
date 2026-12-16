@@ -140,7 +140,7 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, gia, info }) {
   }
   const huongD = new THREE.Vector3(), huongU = new THREE.Vector3();
   // thẻ luôn quay chữ về phía người xem; xa quá không đọc được thì ẩn cho gọn
-  function xoayThe() { if (!cat || nhin) return; const e = cam.matrixWorld.elements; huongD.set(e[8] - e[4], 0, e[10] - e[6]); const f = H() / 2 / Math.tan(cam.fov * Math.PI / 360);
+  function xoayThe() { if (!cat || nhin) return; cam.updateMatrixWorld(); const e = cam.matrixWorld.elements; huongD.set(e[8] - e[4], 0, e[10] - e[6]); const f = H() / 2 / Math.tan(cam.fov * Math.PI / 360);
     const gan = cat.t || Object.values(T).map(x => [Math.hypot(x.k.x - ctl.target.x, x.k.z - ctl.target.z), x.t]).sort((a, b) => a[0] - b[0])[0][1];
     for (const x of Object.values(T)) { if (!x.the) continue; x.mb.getWorldPosition(huongU); const hien = gan === x.t && (!!cat.t || f / Math.max(1, huongU.distanceTo(cam.position)) > 4.2); x.the.visible = hien; if (!hien) continue;
       const a = Math.atan2(huongD.x, huongD.z) / RAD - x.k.goc, l = ((a - (x.q ?? 1e3)) % 360 + 540) % 360 - 180; if (x.q == null || Math.abs(l) > 55) { const q = Math.round(a / 90) * 90; x.q = ((q % 360) + 540) % 360 - 180; if (x.q === -180) x.q = 180; xepThe(x); ve = true } } }
