@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:06 16/12/2026",
+"updated": "17:16 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -250,7 +250,6 @@
 "loai": "Biệt thự đơn lập",
 "dt": "183.0",
 "dtxd": "325.0",
-"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 30776260110,
 "bg": {
@@ -5496,7 +5495,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5512,7 +5510,6 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -6005,8 +6002,6 @@
 "loai": "Shophouse",
 "dt": "128.0",
 "dtxd": "379.0",
-"tcbg": "THÔ",
-"huong": "ĐÔNG NAM",
 "gia": 30694299694,
 "bg": {
 "tttd": 27751000000,
@@ -9132,7 +9127,6 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
-"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 25299261898,
 "bg": {
@@ -9233,7 +9227,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "403.0",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 23405995600,
 "bg": {
@@ -9917,7 +9910,6 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.0",
-"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 26114107738,
 "bg": {
@@ -10165,7 +10157,6 @@
 "dt": "110.0",
 "dtxd": "402.9",
 "tcbg": "SH",
-"huong": "ĐÔNG BẮC-TÂY NAM",
 "gia": 23717892324,
 "bg": {
 "tts": 19736000000
@@ -10282,7 +10273,6 @@
 "loai": "Shophouse",
 "dt": "167.4",
 "dtxd": "534.4",
-"tcbg": "Thô",
 "huong": "Tây Bắc - Tây Nam",
 "gia": 28216919774,
 "bg": {
@@ -14903,17 +14893,12 @@
 "ĐĐD-48": {
 "src": [
 "5S",
-"Bighomes",
-"Home Plus",
-"MICC",
-"Mayhomes",
 "Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
 "Tân Hương Phát",
-"Tân Thời Đại",
 "VHS",
 "VSL",
 "Đất Việt"
@@ -14922,7 +14907,7 @@
 "dt": "112",
 "dtxd": "330.7",
 "tcbg": "Thô có thang",
-"huong": "Đông - Nam",
+"huong": "Đông Nam",
 "gia": 19930418031,
 "bg": {
 "tttd": 17957087730,
@@ -14937,14 +14922,9 @@
 "tcbg": "Thô"
 },
 {
-"src": "Mayhomes",
-"gia": 19930418031,
-"tcbg": "Thô"
-},
-{
 "src": "Đất Việt",
 "gia": 19930418031,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô - có thang"
 },
 {
 "src": "Queen Land",
@@ -14952,16 +14932,7 @@
 "tcbg": "Thô"
 },
 {
-"src": "Bighomes",
-"gia": 19930418031
-},
-{
 "src": "Phúc Lộc",
-"gia": 19930418031,
-"tcbg": "Thô"
-},
-{
-"src": "Tân Thời Đại",
 "gia": 19930418031,
 "tcbg": "Thô"
 },
@@ -14981,15 +14952,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 19930418031
-},
-{
-"src": "MICC",
-"gia": 19930418031,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 19930418031,
 "tcbg": "Bàn giao thô - có thang"
@@ -15000,7 +14962,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MICC, Tân Thời Đại, Đất Việt bôi đỏ"
 },
 "ĐĐD-68": {
 "src": [
