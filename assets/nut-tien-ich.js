@@ -18,7 +18,7 @@
   };
   var duAn = (location.pathname.split('/')[2] || '').toLowerCase(), khu = KHU[duAn];
   if (!khu) return;
-  var o = duAn === 'vinhomes-green-villas' ? 'cạnh dự án' : 'tại dự án';
+  var o = duAn === 'vinhomes-green-villas' || duAn === 'vinhomes-thang-long' ? 'cạnh dự án' : 'tại dự án';
   function them() {
     var hd = document.querySelector('header.top, header#top');
     if (!hd || document.getElementById('nutKhu')) return;
