@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "10:31 16/12/2026",
+"updated": "11:01 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2048,17 +2048,6 @@
 "gia": 7151662142,
 "loai": "Liền kề",
 "dt": "60"
-},
-"AS80-01": {
-"src": [
-"Ngọc Phương Đông"
-],
-"loai": "Liền kề",
-"dt": "85,7",
-"dtxd": "261.3",
-"tcbg": "Giãn xây",
-"gia": 12153814548,
-"quy": "Độc quyền Ngọc Phương Đông"
 },
 "AS80-03": {
 "src": [
@@ -8717,6 +8706,14 @@
 "dtxd": "145.8",
 "tcbg": "Giãn xây",
 "gia": 6195527822
+},
+"AS80-01": {
+"loai": "Liền kề",
+"dt": "85,7",
+"gia": 12153814548,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
 },
 "AS80-04": {
 "since": "16/12/2026",
