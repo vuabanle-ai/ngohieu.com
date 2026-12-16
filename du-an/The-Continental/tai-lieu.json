@@ -1,0 +1,29 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Hai tòa tháp nhìn từ hồ trung tâm",
+   "anh": "pc/tu-ho-trung-tam-nho.webp",
+   "tai": "pc/tu-ho-trung-tam.jpg"
+  },
+  {
+   "ten": "Nhìn từ đường Trường Sa",
+   "anh": "pc/tu-duong-truong-sa-nho.webp",
+   "tai": "pc/tu-duong-truong-sa.jpg"
+  },
+  {
+   "ten": "Sảnh đón và shop chân đế",
+   "anh": "pc/sanh-don-nho.webp",
+   "tai": "pc/sanh-don.jpg"
+  },
+  {
+   "ten": "Tầng cao nhìn ra hồ",
+   "anh": "pc/tang-cao-nho.webp",
+   "tai": "pc/tang-cao.jpg"
+  },
+  {
+   "ten": "Mặt đứng tòa tháp",
+   "anh": "pc/mat-dung-nho.webp",
+   "tai": "pc/mat-dung.jpg"
+  }
+ ]
+}

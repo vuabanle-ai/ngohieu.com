@@ -98,6 +98,8 @@ DU_AN = {
   'Bảng giá Masteri Sky Quarter, Vinhomes Wonder City Đan Phượng: Simplex, Duplex, Triplex, shop TMDV, Sky Tower, quỹ căn.'),
 '/du-an/Imperia-Holiday-Ha-Long/': ('Imperia Holiday Hạ Long: bảng giá, quỹ căn, mặt bằng The Bayside', 'Imperia Holiday Hạ Long', 'The Bayside Hạ Long',
   'Bảng giá căn hộ Imperia Holiday Hạ Long (The Bayside, MIK Group) tại Bãi Cháy: quỹ căn 4 tòa A1, A2, B1, B2, mặt bằng từng tầng.'),
+'/du-an/The-Continental/': ('The Continental Cổ Loa: căn hộ chuyển nhượng, mặt bằng', 'The Continental', 'Imperia Signature Cổ Loa',
+  'Căn hộ The Continental Cổ Loa chuyển nhượng, Vinhomes Global Gate: sa bàn 3D tòa Atlantic, Pacific, mặt bằng, diện tích, hướng, view từng căn.'),
 '/du-an/The-Cosmopolitan/': ('The Cosmopolitan Cổ Loa: căn hộ chuyển nhượng, mặt bằng', 'The Cosmopolitan Cổ Loa', 'Imperia Signature Cổ Loa',
   'Căn hộ The Cosmopolitan Cổ Loa chuyển nhượng, Vinhomes Global Gate: sa bàn 3D tòa Mayfair, Monaco, Madison, mặt bằng, diện tích, hướng, view từng căn.'),
 '/du-an/The-Senique/': ('The Senique Hanoi Ocean Park 1: căn hộ chuyển nhượng, mặt bằng', 'The Senique Hanoi', 'Chung cư CapitaLand Ocean Park',

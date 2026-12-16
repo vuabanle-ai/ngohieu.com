@@ -987,6 +987,48 @@ dict(
       ('The Senique Hanoi còn căn từ chủ đầu tư không?','Không. Chủ đầu tư đã bán hết, các căn đang giao dịch là hàng chuyển nhượng.'),
       ('Chủ đầu tư The Senique Hanoi là ai?','Công ty CP Đầu tư Phát triển Kinh doanh Bình Minh thuộc Tập đoàn CapitaLand, có Mitsubishi Estate và Nomura Real Estate Development góp vốn.')]),
 dict(
+ dir='The-Continental', name='The Continental', short='The Continental Cổ Loa',
+ title='The Continental Cổ Loa: vị trí, mặt bằng, diện tích, tiến độ',
+ desc='Tổng quan The Continental của MIK Group tại Vinhomes Global Gate Cổ Loa: tòa Atlantic, Pacific, diện tích căn hộ, tiện ích, tiến độ, chuyển nhượng.',
+ img='/du-an/The-Continental/anh-the-continental.jpg', area='Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội',
+ kv=[('Tên thương mại','The Continental, thuộc Imperia Signature Cổ Loa'),('Đơn vị phát triển','MIK Group'),('Vị trí','Ô A5, phân khu Thịnh Vượng, Vinhomes Global Gate, trục đường Trường Sa, Đông Anh, Hà Nội'),('Quy mô','2 tòa 45 tầng, 3 tầng hầm, 1.706 căn hộ theo tài liệu giới thiệu'),('Hai tòa','Atlantic (Y4, mã căn A) và Pacific (Y5, mã căn P)'),('Mật độ','20 căn mỗi tầng điển hình, 9 thang máy mỗi tòa'),
+     ('Loại căn','Studio, 1PN+1, 2PN, 3PN'),('Khởi công','Tháng 3/2025'),('Tiến độ','Cất nóc ngày 20/11/2026, đang hoàn thiện'),('Bàn giao dự kiến','Quý 1/2028'),('Sở hữu','Lâu dài, theo tài liệu chủ đầu tư'),('Tình trạng','Giao dịch là hàng chuyển nhượng')],
+ body='''
+<h2>The Continental ở đâu?</h2>
+<p>Dự án nằm ở ô A5, phân khu Thịnh Vượng của khu đô thị <a href="/du-an/Vinhomes-Global-Gate-Co-Loa/">Vinhomes Global Gate Cổ Loa</a>, Đông Anh, Hà Nội. Phía Tây Nam là công viên có sân bóng đá mini, sân bóng rổ, sân tennis, rồi đến đường Trường Sa (quốc lộ 5 kéo dài). Phía Đông Nam là công viên và hồ trung tâm. Phía Đông Bắc là dãy nhà thấp tầng.</p>
+<p>Theo trục Trường Sa, cư dân đi được vào nội đô và ra sân bay Nội Bài. Khi cầu Tứ Liên hoàn thành, đường sang Tây Hồ sẽ gần hơn.</p>
+<h2>Hai tòa căn hộ</h2>
+<ul>
+<li><b>Atlantic (Y4)</b>: phía Tây Bắc, mã căn bắt đầu bằng chữ A.</li>
+<li><b>Pacific (Y5)</b>: phía Đông Nam, gần hồ trung tâm hơn, mã căn bắt đầu bằng chữ P.</li>
+</ul>
+<p>Hai tòa hình chữ Y, đặt đối xứng, cùng 20 căn mỗi tầng điển hình. Tầng 1 là sảnh và shop chân đế, căn hộ từ tầng 2. Tầng 9, 10, 28, 29 dành cho tiện ích và gian lánh nạn. Mã căn ghi tầng 4 là 05A, tầng 7 là 08A, tầng 13 là 12A, tầng 14 là 15A.</p>
+<p>Xem vị trí, hướng và view từng căn trên <a href="/du-an/The-Continental/">sa bàn 3D The Continental</a>. Ba tòa còn lại của tổ hợp nằm bên kia hồ, xem tại <a href="/du-an/The-Cosmopolitan/">The Cosmopolitan</a>.</p>
+<h2>Diện tích căn hộ The Continental</h2>
+<p>Diện tích thông thủy theo bản vẽ của chủ đầu tư tháng 11/2024, mỗi tầng điển hình có:</p>
+<ul>
+<li><b>Studio</b>: 32 m², 2 căn.</li>
+<li><b>1PN+1</b>: 44,8 – 45,7 m², 6 căn.</li>
+<li><b>2PN</b>: 59,2 – 71,1 m², 9 căn.</li>
+<li><b>3PN</b>: 88,9 – 89,6 m², 3 căn.</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Nội khu</b>: bể bơi nhiệt đới, sân tập gym ngoài trời, sân pickleball, sân chơi trẻ em theo chủ đề, sân đa năng kết hợp chòi nghỉ, đường dạo.</li>
+<li><b>Trong tòa nhà</b>: các tầng tiện ích chia khu tiếp khách và làm việc, thể thao, giải trí gia đình, chăm sóc sức khỏe.</li>
+<li><b>Công viên cạnh dự án</b>: quảng trường, điểm câu cá, sân bóng đá mini, sân tennis, sân bóng chuyền, sân bóng rổ, sân chơi trẻ em, bếp BBQ.</li>
+</ul>
+<h2>Tiến độ xây dựng</h2>
+<p>The Continental khởi công tháng 3/2025. Ngày 20/11/2026, MIK Group tổ chức lễ cất nóc, hoàn thành kết cấu hai tòa 45 tầng và chuyển sang giai đoạn hoàn thiện. Nhà thầu chính là SOL E&amp;C. Bàn giao dự kiến quý 1/2028.</p>
+<h2>Mua căn The Continental chuyển nhượng</h2>
+<p>Các căn đang giao dịch là hàng chuyển nhượng. Giá tùy tầng, hướng, view và số tiền chủ căn đã đóng, nên cần hỏi theo căn cụ thể. Anh chị là chủ căn muốn bán thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>
+<p>Dự án chưa bàn giao, nên trước khi đặt cọc anh chị cần xem hợp đồng mua bán, phiếu thu từng đợt, các đợt còn phải đóng và tình trạng vay ngân hàng của căn.</p>''',
+ faq=[('The Continental Cổ Loa ở đâu?','Ở ô A5, phân khu Thịnh Vượng, khu đô thị Vinhomes Global Gate, trục đường Trường Sa, Đông Anh, Hà Nội.'),
+      ('The Continental có mấy tòa?','Hai tòa cao 45 tầng: Atlantic (Y4) và Pacific (Y5), có 3 tầng hầm.'),
+      ('Khi nào The Continental bàn giao?','Dự kiến quý 1/2028. Dự án đã cất nóc ngày 20/11/2026.'),
+      ('The Continental có những loại căn nào?','Studio, 1PN+1, 2PN và 3PN, diện tích thông thủy theo bản vẽ từ 32 đến 89,6 m².'),
+      ('The Continental và The Cosmopolitan khác nhau thế nào?','Cùng thuộc Imperia Signature Cổ Loa của MIK Group. The Continental có 2 tòa, đã cất nóc. The Cosmopolitan có 3 tòa ở bên kia hồ, mở bán sau.')]),
+dict(
  dir='The-Cosmopolitan', name='The Cosmopolitan', short='The Cosmopolitan Cổ Loa',
  title='The Cosmopolitan Cổ Loa: vị trí, mặt bằng, diện tích, tiến độ',
  desc='Tổng quan The Cosmopolitan của MIK Group tại Vinhomes Global Gate Cổ Loa: 3 tòa 45 tầng, diện tích căn hộ, tiện ích, tiến độ, mua căn chuyển nhượng.',
@@ -1022,7 +1064,7 @@ dict(
 <li><b>Khối đế</b>: 4 tầng thương mại, shophouse, văn phòng. Xe xuống 3 tầng hầm thông nhau.</li>
 </ul>
 <h2>Tiến độ xây dựng</h2>
-<p>Cuối tháng 9/2026, kết cấu The Cosmopolitan lên đến tầng 22. Giai đoạn 1 cùng tổ hợp là The Continental đã cất nóc ngày 20/11/2026. Chủ đầu tư dự kiến bàn giao The Cosmopolitan trong quý 1/2028.</p>
+<p>Cuối tháng 9/2026, kết cấu The Cosmopolitan lên đến tầng 22. Giai đoạn 1 cùng tổ hợp là <a href="/du-an/The-Continental/">The Continental</a> đã cất nóc ngày 20/11/2026. Chủ đầu tư dự kiến bàn giao The Cosmopolitan trong quý 1/2028.</p>
 <h2>Mua căn The Cosmopolitan chuyển nhượng</h2>
 <p>Các căn đang giao dịch là hàng chuyển nhượng. Giá tùy tầng, hướng, view và số tiền chủ căn đã đóng, nên cần hỏi theo căn cụ thể. Anh chị là chủ căn muốn bán thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>
 <p>Theo lịch thanh toán chuẩn trong chính sách tháng 3/2025, chủ căn đóng 20% khi ký hợp đồng mua bán, rồi mỗi quý 5% từ tháng 1/2026. Đến hết năm 2026 là 40% giá trị căn. Căn mua theo phương án thanh toán sớm đã đóng 95%, căn vay hỗ trợ lãi suất đang thế chấp tại ngân hàng.</p>
