@@ -12,7 +12,7 @@ export function taoMatBang(hop, K, { ds, tin, mau, onChon }) {
   const kho = new Map();
   const ra = (a, b) => xoay ? [px - (b - k.h / 2) * s, py + (a - k.w / 2) * s] : [px + (a - k.w / 2) * s, py + (b - k.h / 2) * s];
   const vao = (a, b) => xoay ? [(b - py) / s + k.w / 2, k.h / 2 - (a - px) / s] : [(a - px) / s + k.w / 2, (b - py) / s + k.h / 2];
-  const le = () => hop.classList.contains('hep') ? { l: 8, r: 66, t: 104, b: 52 } : { l: 12, r: 78, t: 62, b: 54 };
+  const le = () => hop.classList.contains('hep') ? { l: 8, r: 66, t: 104, b: 52 } : { l: 12, r: 78, t: 70, b: 54 };
   const coThe = () => s <= s0 * 1.12;
 
   function tai(u) { if (kho.has(u)) { const v = kho.get(u); kho.delete(u); kho.set(u, v); return v }
@@ -26,8 +26,8 @@ export function taoMatBang(hop, K, { ds, tin, mau, onChon }) {
     px = e.l + w / 2; py = e.t + h / 2; xepThe() }
 
   // ---- thẻ thông tin quanh mặt bằng ----
-  const dong = u => { const a = tin(u.m), r = [[u.ten, 800, xoay ? 13.5 : 16, '#14213d']];
-    if (xoay) { r[0][0] = `${u.ten} · ${a.nhom.replace('Penthouse', 'PH')}`; r[0][2] = u.tren !== null || a.nhom === 'Duplex' || a.nhom === 'Penthouse' ? 10.5 : 12.5; r.push(a.gia ? [a.gia, 800, 12, '#0f7a43'] : [`${u.dt} m²`, 600, 12, '#33393f']) }
+  const dong = u => { const a = tin(u.m), r = [[u.m, 800, xoay ? 12 : 12.5, '#14213d']];
+    if (xoay) { r.push(a.gia ? [a.gia, 800, 12, '#0f7a43'] : [`${u.dt} m²`, 600, 12, '#33393f']) }
     else { r.push([a.nhom, 700, 12.5, '#1d2023'], [`${u.dt} m²`, 700, 12.5, '#1d2023']); if (u.phan) r.push([u.phan, 500, 11, '#5c6166']); else r.push([`XD ${a.gfa}`, 500, 11, '#5c6166']); if (a.gia) r.push([a.gia, 800, 12.5, '#0f7a43']); else r.push([u.huong, 500, 11, '#5c6166']) }
     return r };
   function xepThe() { the = []; if (!k) return; const e = le(), dau = xoay ? e.t - 4 : 4, cuoi = xoay ? H - e.b + 6 : W - e.r + 4;
@@ -55,14 +55,14 @@ export function taoMatBang(hop, K, { ds, tin, mau, onChon }) {
       x.strokeStyle = c ? '#e31b23' : '#9aa19d'; x.lineWidth = c ? 1.6 : 1; x.setLineDash(c ? [] : [2, 3]); x.beginPath(); x.moveTo(...v.n); x.lineTo(gx, gy); x.stroke(); x.setLineDash([]);
       if (c || a.tt === 'con') { oNen(v.x - 2, v.y - 3, v.w + 4, v.cao + 5, 7); x.fillStyle = c ? '#ffe9ea' : '#e2f6ea'; x.fill(); x.strokeStyle = c ? '#e31b23' : '#0f7a43'; x.lineWidth = 1.2; x.stroke() }
       let y = v.y; v.d.forEach(([tx, dam, co, m], i) => { y += co * .66; x.font = `${dam} ${co}px ${FONT}`; x.fillStyle = i === 0 && c ? '#e31b23' : m; x.fillText(tx, v.x + v.w / 2, y); y += co * .66 }) });
-    the.forEach(({ u }) => { if (moT(u)) return; const [a, b] = ra(...u.c), co = u.ten.length > 2 ? 9.5 : W < 700 ? 10.5 : 12.5; x.globalAlpha = 1; x.font = `800 ${co}px ${FONT}`; const w = x.measureText(u.ten).width + 8, h = co + 6; oNen(a - w / 2, b - h / 2, w, h, 5); x.fillStyle = u.m === chon ? '#e31b23' : 'rgba(20,33,61,.9)'; x.fill(); x.fillStyle = '#fff'; x.fillText(u.ten, a, b + .5) }); x.globalAlpha = 1;
+    x.globalAlpha = 1;
     if (W >= 820) phong.forEach(([a, b, tx]) => { if (tx !== 'Gian lánh nạn') return; x.font = `600 12px ${FONT}`; x.fillStyle = '#5c6166'; x.fillText(tx, ...ra(a, b)) }) }
   function veTrong(moT) { const m1 = s * PPM, o = [], cham = (a, b, w, h) => o.some(r => a < r[2] && a + w > r[0] && b < r[3] && b + h > r[1]), lay = (a, b, w, h) => o.push([a, b, a + w, b + h]);
     const ds2 = U.filter(u => !moT(u)).sort((a, b) => (b.m === chon) - (a.m === chon));
     ds2.forEach(u => { const a = tin(u.m), c = u.m === chon, [gx, gy] = ra(...u.c), rong = (xoay ? u.b[3] - u.b[1] : u.b[2] - u.b[0]) * s; if (gx < -120 || gx > W + 120 || gy < -60 || gy > H + 60) return;
-      const co = Math.min(14, Math.max(10.5, m1 * .95)), L = [[rong > 84 ? u.m : u.ten, 800, co + 1.5], [`${a.nhom} · ${u.dt} m²`, 600, co]]; if (u.phan) L.push([u.phan, 500, co - 1]); if (a.gia) L.push([a.gia, 800, co + .5]); else if (rong > 120) L.push([(rong > 190 ? 'Hướng ' : '') + u.huong, 500, co - 1]); if (rong < 70) L[1][0] = `${u.dt} m²`;
-      let w = 0, h = 8; L.forEach(([tx, d, z]) => { x.font = `${d} ${z}px ${FONT}`; w = Math.max(w, x.measureText(tx).width); h += z * 1.3 }); w += 14; const ax = gx - w / 2, ay = gy - h / 2; if (cham(ax, ay, w, h)) return; lay(ax - 2, ay - 2, w + 4, h + 4);
-      oNen(ax, ay, w, h, 7); x.fillStyle = c ? '#e31b23' : a.tt === 'con' ? 'rgba(15,122,67,.95)' : 'rgba(20,33,61,.9)'; x.fill(); x.fillStyle = '#fff'; let y = ay + 4; L.forEach(([tx, d, z]) => { y += z * .65; x.font = `${d} ${z}px ${FONT}`; x.fillText(tx, gx, y); y += z * .65 }) });
+      const co = Math.min(14, Math.max(10.5, m1 * .95)), L = [[u.m, 800, co - .5], [`${u.dt} m²${u.phan ? ' ' + u.phan.toLowerCase() : ''}`, 600, co - 1.5]]; if (a.gia) L.push([a.gia, 800, co]);
+      let w = 0, h = 5; L.forEach(([tx, d, z]) => { x.font = `${d} ${z}px ${FONT}`; w = Math.max(w, x.measureText(tx).width); h += z * 1.3 }); w += 10; const ax = gx - w / 2, ay = gy - h / 2; if (cham(ax, ay, w, h)) return; lay(ax - 2, ay - 2, w + 4, h + 4);
+      const dac = c || a.tt === 'con'; if (dac) { oNen(ax, ay, w, h, 7); x.fillStyle = c ? '#e31b23' : 'rgba(15,122,67,.95)'; x.fill() } x.fillStyle = dac ? '#fff' : '#b3131a'; x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 3; x.lineJoin = 'round'; let y = ay + 2.5; L.forEach(([tx, d, z]) => { y += z * .65; x.font = `${d} ${z}px ${FONT}`; if (!dac) x.strokeText(tx, gx, y); x.fillText(tx, gx, y); y += z * .65 }) });
     if (m1 < 15) return; const z = Math.min(15, Math.max(9.5, m1 * .36)); x.font = `600 ${z}px ${FONT}`; x.lineJoin = 'round'; x.lineWidth = 3;
     phong.forEach(([a, b, tx]) => { const [gx, gy] = ra(a, b); if (gx < -40 || gx > W + 40 || gy < -10 || gy > H + 10) return; const w = x.measureText(tx).width, ax = gx - w / 2, ay = gy - z / 2; if (cham(ax, ay, w, z)) return; lay(ax - 2, ay - 1, w + 4, z + 2); x.strokeStyle = 'rgba(255,255,255,.75)'; x.strokeText(tx, gx, gy); x.fillStyle = '#1d2023'; x.fillText(tx, gx, gy) }) }
 
@@ -87,7 +87,7 @@ export function taoMatBang(hop, K, { ds, tin, mau, onChon }) {
   function dsCan() { U = ds(t, f).map(([so, h, m, tren]) => { const p = k.hinh[h], xs = p.map(a => a[0]), ys = p.map(a => a[1]), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], c = tam(p), a = tin(m), giua = Math.abs((b[0] + b[2]) / 2 - k.w / 2) / PPM < 28.6, tr = (b[1] + b[3]) / 2 < k.hl[giua ? 1 : 0];
     // điểm mép căn nơi đường chỉ dẫn chạm vào
     let mep = tr ? b[1] : b[3]; const cat = []; p.forEach((v, i) => { const w = p[(i + 1) % p.length]; if ((v[0] > c[0]) !== (w[0] > c[0])) cat.push(v[1] + (w[1] - v[1]) * (c[0] - v[0]) / (w[0] - v[0])) }); if (cat.length) mep = tr ? Math.min(...cat) : Math.max(...cat);
-    return { m, p, b, c, tr, mep: [c[0], mep], tren: tren ? 1 : null, ten: tren ? `T${m.slice(3, 5)}.${so}` : so, dt: a.l2 ? (tren ? a.l2 : a.l1) : a.nfa, phan: a.l2 ? (tren ? 'Tầng trên' : 'Tầng dưới') : '', huong: a.huong } }) }
+    return { m, p, b, c, tr, mep: [c[0], mep], tren: tren ? 1 : null, dt: a.l2 ? (tren ? a.l2 : a.l1) : a.nfa, phan: a.l2 ? (tren ? 'Tầng trên' : 'Tầng dưới') : '', huong: a.huong } }) }
   return {
     async mo(t1, f1) { t = t1; f = f1; k = K.toa[t]; const n = ++lan, mb = q => (k.tang.find(v => v[0] === q) || [])[1], u = q => `mat-bang/${t}-${mb(q)}`; hop.hidden = false; anh = null; phong = []; cho.hidden = false; dsCan(); co(); cv.setAttribute('aria-label', `Mặt bằng tầng ${f} tòa ${k.ten}`);
       try { const v = await tai(u(f)); if (n !== lan) return; anh = v.i; nho = v.c; phong = v.p; cho.hidden = true; can(); const ke = [f + 1, f - 1].find(q => mb(q) && mb(q) !== mb(f)); if (ke) tai(u(ke)).catch(() => {}) } catch (_) { if (n === lan) cho.textContent = 'Chưa tải được mặt bằng. Kiểm tra mạng rồi chọn lại tầng.' } },
