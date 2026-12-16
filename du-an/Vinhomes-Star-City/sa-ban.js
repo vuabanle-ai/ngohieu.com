@@ -4,7 +4,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=7';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"HH9-45":{"tt":"con|check|ban","gia":10500,"dt":90}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=3'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=4'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
 const LOAI = { sh: ['Shophouse', '#8db4ff', '', '4,5 tầng'], lk: ['Liền kề', '#ffe94a', '', '4 tầng'], nv: ['Nhà vườn', '#8fe08a', '', '4 tầng'], sl: ['Biệt thự song lập', '#ffa45c', '', '3,5 – 4,5 tầng'], dl: ['Biệt thự đơn lập', '#ff7fe0', '', '3,5 – 4,5 tầng'], gc: ['Căn góc đầu dãy', '#d9c9ff', '', ''] };
