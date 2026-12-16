@@ -83,11 +83,10 @@ function tamPhu(t){ // bản vẽ CĐT làm nền mờ, ranh căn + số căn + 
 function phu(t,f){const o=tamPhu(t);if(!f){o.m.visible=false;o.f=null;return}
   const n=ban(t,f),b=MB[n],[x0,y0,w,h]=b.b,us=DATA.u[t][f];o.f=f;
   taiAnh(n).then(im=>{if(o.f!=f)return;const k=S.t==t&&S.f?Math.min(innerWidth<821?2:2.8,4096/Math.max(w,h)):1.2,c=o.c,W0=Math.round(w*k),H0=Math.round(h*k);if(c.width!=W0||c.height!=H0){c.width=W0;c.height=H0;o.x.dispose()}
-    const x=c.getContext('2d'),nam=false,co=k*(t=='S1'?20:15);x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
     for(const u of us){const p=b.c[u[0]].map(q=>[(q[0]-x0)*k,(q[1]-y0)*k]),chon=u[1]==S.u,q=QH[u[1]];x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();
       if(chon){x.fillStyle='rgba(227,27,35,.5)';x.fill()}else if(loc()&&!ok(u)){x.fillStyle='rgba(255,255,255,.78)';x.fill()}else{x.fillStyle=q&&TT[q.tt]?TT[q.tt][1]+'99':b.m[u[0]]+MO;x.fill()}
-      x.lineJoin='round';x.lineWidth=(chon?3.2:1.5)*k;x.strokeStyle=chon?'#e31b23':'#22262a';x.stroke();
-      const g=p.reduce((s,q)=>[s[0]+q[0]/p.length,s[1]+q[1]/p.length],[0,0]);x.save();x.translate(...g);if(nam)x.rotate(Math.PI/2);x.font='800 '+co+'px "Be Vietnam Pro",sans-serif';x.textAlign='center';x.textBaseline='middle';x.strokeStyle='#fff';x.fillStyle=chon?'#c00c14':'#16191c';const chu=(s,y,z,d)=>{x.font=d+' '+z+'px "Be Vietnam Pro",sans-serif';x.lineWidth=z/3.2;x.strokeText(s,0,y);x.fillText(s,0,y)};chu(u[0],-co*.36,co*1.12,800);chu(so(u[5])+' m²',co*.62,co*.62,700);x.restore()}
+      x.lineJoin='round';x.lineWidth=(chon?3.2:1.5)*k;x.strokeStyle=chon?'#e31b23':'#22262a';x.stroke();}
     const y=F[t][f].y+H-.3+.12,q=[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]].map(p=>ap(b.a,p)),g=o.m.geometry;
     g.setAttribute('position',new T.Float32BufferAttribute(q.flatMap(p=>[X(p),y,Z(p)]),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);g.computeBoundingSphere();
     o.x.needsUpdate=true;o.m.visible=true;ve()}).catch(()=>{})}
@@ -136,9 +135,15 @@ document.addEventListener('visibilitychange',lai);addEventListener('pageshow',la
 // máy yếu: tự giảm độ nét khi xoay bị giật
 let truoc=0,cham3=0,net=Math.min(devicePixelRatio,2);
 function doToc(t){const x=t-truoc;truoc=t;if(x>250||x<1||!(ng.size||vt))return;cham3=x>30?cham3+1:Math.max(0,cham3-1);if(cham3>12&&net>1){cham3=0;net=Math.max(1,net-.5);R.setPixelRatio(net)}}
+// mã căn, diện tích nằm ngoài mép toà, có đường gióng vào căn (assets/nhan-ngoai.js)
+const NN=tinh?null:NhanNgoai.tao(map,{chon:c=>chonCan(c,false),boQua:'.lb'});
+function nhanCan(w,h){if(!NN)return;const t=S.t,f=S.f||(d2&&PH[t]?PH[t].f:null);if(!f){NN.dat('',null);return}
+  const b=MB[ban(t,f)],y=PH[t]&&PH[t].m&&PH[t].m.geometry.attributes.position?PH[t].m.geometry.attributes.position.getY(0):F[t][f].y;
+  NN.dat([t,f,S.u,[...S.loai],[...S.huong],S.dt].join('|'),DATA.u[t][f].map(u=>{const q=QH[u[1]];return{ma:u[1],ten:u[0],phu:so(u[5])+' m²'+(q&&+q.gia?'</i><i>'+(q.gia/1000).toLocaleString('vi')+' tỷ':''),tt:q&&TT[q.tt]?q.tt:'',on:u[1]==S.u,mo:loc()&&!ok(u),uu:u[1]==S.u?9:q&&q.tt=='con'?5:q&&q.tt=='check'?4:1,p:b.c[u[0]].map(p=>ap(b.a,p))}}),LAY[t][f].foot&&[LAY[t][f].foot]);
+  NN.xep(p=>{v3.set(X(p),y,Z(p)).project(cam);return[(v3.x+1)/2*w,(1-v3.y)/2*h]})}
 function ve(){if(!xin)xin=requestAnimationFrame(t=>{xin=0;doToc(t);R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;
   for(const l of lbl){v3.copy(l.v);if(S.f&&l.t&&!d2)v3.y=Math.min(v3.y,F[S.t][S.f].y+8);v3.project(cam);l.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`;l.b.style.display=v3.z<1&&!(l.t==S.t&&S.f)?'':'none'}
-  $('kim').setAttribute('transform',`rotate(${oc.getAzimuthalAngle()*180/Math.PI})`)})}
+  nhanCan(w,h);$('kim').setAttribute('transform',`rotate(${oc.getAzimuthalAngle()*180/Math.PI})`)})}
 const le=()=>tinh?0:76/Math.max(map.clientWidth,300);
 function xa(w=210,h=150){const a=Math.tan(cam.fov*Math.PI/360);return Math.max(h/2/a,w/2/a/cam.aspect/(1-le()))}
 function nhin(tx,tz,d,dir,y=0){oc.target.set(tx,y,tz);dung();oc.d=d;oc.az=Math.atan2(dir.x,dir.z);oc.ph=Math.acos(dir.y/dir.length());oc.update()}

@@ -1,0 +1,130 @@
+// Nhãn căn (mã căn, diện tích, giá) đặt NGOÀI mép tòa, có đường gióng vào căn, không che layout.
+// 1) Sa bàn 3D:  const N = NhanNgoai.tao(khung, { chon: ma => … });
+//      N.dat(khoa, [{ ma, ten, phu, tt, uu, mo, p: [[x, y], …] }]);   // p: viền căn trên mặt sàn; khoa đổi mới dựng lại
+//      N.xep(p => [xManHinh, yManHinh]);                              // gọi sau mỗi lần vẽ
+// 2) Mặt bằng 2D: <script src="/assets/nhan-ngoai.js" data-phang="#plan"></script>
+//      tự nhận khối có svg (polygon/path) và nhãn .lb hoặc <text> nằm giữa căn, rồi đẩy nhãn ra ngoài.
+(() => {
+  if (window.NhanNgoai) return;
+  const css = document.createElement('style');
+  css.textContent = `.nn-lop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.nn-lop svg,.nn-vach{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.nn-v{fill:none;stroke:#1d2023;stroke-width:1.3}.nn-v.con{stroke:#0f8a4a;stroke-width:2}.nn-v.check{stroke:#c58a00;stroke-width:2}.nn-v.on{stroke:#e31b23;stroke-width:2.4}
+.nn{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;background:#fff;color:#1d2023;box-shadow:0 1px 4px #0005;border-radius:4px;overflow:hidden;font:600 11px/1.25 "Be Vietnam Pro",system-ui,sans-serif;will-change:transform}
+.nn b{display:block;background:#1f4a3c;color:#fff;font-weight:800;font-size:12px;padding:1px 6px}.nn i{display:block;font-style:normal;padding:1px 5px}.nn.gon i{display:none}
+.nn.con b{background:#0f8a4a}.nn.check b{background:#c58a00}.nn.ban b{background:#6d7378}.nn.on b{background:#e31b23}.nn.mo,.nn-v.mo{opacity:.35}
+@media(max-width:820px){.nn{font-size:9.5px}.nn b{font-size:10.5px;padding:0 4px}.nn i{padding:0 3px}}
+.nn,.nn-vach{grid-area:auto!important}.nn-goc{display:none!important}.nn-phang{position:relative}.nn-phang .nn{z-index:2;cursor:pointer}`;
+  document.head.append(css);
+  const NS = 'http://www.w3.org/2000/svg';
+  const trong = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c };
+  const cham = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const cat = (a, b, q) => { let t0 = 0, t1 = 1; const d = [b[0] - a[0], b[1] - a[1]]; for (const k of [0, 1]) { if (Math.abs(d[k]) < 1e-9) { if (a[k] < q[k] || a[k] > q[k + 2]) return false; continue } let u = (q[k] - a[k]) / d[k], v = (q[k + 2] - a[k]) / d[k]; if (u > v) [u, v] = [v, u]; t0 = Math.max(t0, u); t1 = Math.min(t1, v); if (t0 > t1) return false } return true };
+  // Lưới chiếm chỗ của mặt sàn (căn + hành lang, lõi thang), tính một lần cho mỗi tầng
+  function san(ds, nen) { // nen(x, y): điểm thuộc mặt bằng (lõi thang, hành lang) dù không thuộc căn nào
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, S = 0; for (const u of ds) { let a = 0; u.p.forEach((q, i) => { const r = u.p[(i + 1) % u.p.length]; a += q[0] * r[1] - r[0] * q[1]; x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]) }); u.s = Math.abs(a / 2) }
+    const c = Math.sqrt(ds.map(u => u.s).sort((a, b) => a - b)[ds.length >> 1] || 1), o = Math.max(c / 9, Math.max(x1 - x0, y1 - y0) / 260), R = Math.ceil(c * .6 / o), L = R + 2;
+    const nx = Math.ceil((x1 - x0) / o) + 2 * L, ny = Math.ceil((y1 - y0) / o) + 2 * L, X0 = x0 - L * o, Y0 = y0 - L * o; let g = new Uint8Array(nx * ny);
+    for (const u of ds) { let a = 1e9, b = 1e9, e = -1e9, f = -1e9; for (const q of u.p) { a = Math.min(a, q[0]); e = Math.max(e, q[0]); b = Math.min(b, q[1]); f = Math.max(f, q[1]) } for (let j = Math.max(0, (b - Y0) / o - 1 | 0); j <= Math.min(ny - 1, (f - Y0) / o + 1); j++) for (let i = Math.max(0, (a - X0) / o - 1 | 0); i <= Math.min(nx - 1, (e - X0) / o + 1); i++) if (!g[j * nx + i] && trong(u.p, X0 + (i + .5) * o, Y0 + (j + .5) * o)) g[j * nx + i] = 1 }
+    if (nen) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (!g[j * nx + i] && nen(X0 + (i + .5) * o, Y0 + (j + .5) * o)) g[j * nx + i] = 1;
+    // đóng hình: nở R rồi co R, để hành lang và lõi thang cũng tính là trong tòa
+    const lan = (s, dau) => { for (const [n, m, b, k] of [[ny, nx, nx, 1], [nx, ny, 1, nx]]) { const t = new Uint8Array(s.length); for (let j = 0; j < n; j++) { const w = new Int32Array(m + 1); for (let i = 0; i < m; i++) w[i + 1] = w[i] + (s[j * b + i * k] === dau ? 1 : 0); for (let i = 0; i < m; i++) { const h = w[Math.min(m, i + R + 1)] - w[Math.max(0, i - R)] > 0; t[j * b + i * k] = h ? dau : 1 - dau } } s = t } return s };
+    g = lan(lan(g, 1), 0);
+    const co = (x, y) => { const i = (x - X0) / o | 0, j = (y - Y0) / o | 0; return x >= X0 && y >= Y0 && i < nx && j < ny && g[j * nx + i] === 1 };
+    for (const u of ds) { // điểm neo: giữa mặt ngoài của căn
+      const G = {}; let dt = 0; u.p.forEach((q, i) => { const r = u.p[(i + 1) % u.p.length]; dt += q[0] * r[1] - r[0] * q[1] }); const d = dt > 0 ? 1 : -1, b = c / 12;
+      u.p.forEach((q, i) => { const r = u.p[(i + 1) % u.p.length], l = Math.hypot(r[0] - q[0], r[1] - q[1]); if (l < 1e-6) return; const n = [(r[1] - q[1]) / l * d, -(r[0] - q[0]) / l * d], m = Math.max(1, Math.round(l / b)); for (let k = 0; k < m; k++) { const t = (k + .5) / m, x = q[0] + (r[0] - q[0]) * t, y = q[1] + (r[1] - q[1]) * t; if (co(x + n[0] * o * 2.2, y + n[1] * o * 2.2) || co(x + n[0] * c * .5, y + n[1] * c * .5)) continue; const a = Math.round(Math.atan2(n[1], n[0]) / (Math.PI / 4)) & 7; (G[a] = G[a] || []).push([x, y, n[0], n[1]]) } });
+      u.neo = Object.values(G).sort((a, b) => b.length - a.length).slice(0, 3).filter((a, i, z) => !i || a.length > z[0].length * .3).map(a => { const m = [0, 1, 2, 3].map(k => a.reduce((s, q) => s + q[k], 0) / a.length), z = a.reduce((s, q) => Math.hypot(q[0] - m[0], q[1] - m[1]) < Math.hypot(s[0] - m[0], s[1] - m[1]) ? q : s); return { p: [z[0], z[1]], n: [m[2], m[3]] } });
+      if (!u.neo.length) { const m = u.p.reduce((s, q) => [s[0] + q[0] / u.p.length, s[1] + q[1] / u.p.length], [0, 0]); let t = null; for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12, n = [Math.cos(a), Math.sin(a)]; let l = 0; while (l < c * 12 && co(m[0] + n[0] * l, m[1] + n[1] * l)) l += o; if (!t || l < t.l) t = { l, n } } u.neo = [{ p: [m[0] + t.n[0] * t.l, m[1] + t.n[1] * t.l], n: t.n, g: m }] }
+      u.sau = Math.sqrt(u.s) * .16 }
+    return { co, c, b: [x0, y0, x1, y1] };
+  }
+  // Phép chiếu phẳng: hệ số từ 4 góc, trả hàm đổi ngược màn hình -> mặt sàn
+  function nguoc(chieu, b) {
+    const P = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].map(chieu); if (P.some(p => !p || !isFinite(p[0]) || !isFinite(p[1]))) return null;
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = P, dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, D = dx1 * dy2 - dx2 * dy1; if (Math.abs(D) < 1e-6) return null;
+    const g = (dx3 * dy2 - dx2 * dy3) / D, h = (dx1 * dy3 - dx3 * dy1) / D, A = x1 - x0 + g * x1, B = x3 - x0 + h * x3, C = x0, E = y1 - y0 + g * y1, F = y3 - y0 + h * y3, I = y0;
+    const m = [F - I * h, C * h - B, B * I - C * F, I * g - E, A - C * g, C * E - A * I, E * h - F * g, B * g - A * h, A * F - B * E], w = b[2] - b[0], z = b[3] - b[1];
+    return (x, y) => { const k = m[6] * x + m[7] * y + m[8]; return [b[0] + (m[0] * x + m[1] * y + m[2]) / k * w, b[1] + (m[3] * x + m[4] * y + m[5]) / k * z] };
+  }
+  // Xếp nhãn: ds đã có .neo, .w/.h (đủ) và .w2/.h2 (gọn); trả về .r = [x, y, gọn?, A] hoặc null
+  function xepNhan(ds, S, chieu, { w, h, vat = [], le = 3, xa = 14, gonDuoc = true }) {
+    const ng = nguoc(chieu, S.b), da = [...vat], vach = []; for (const u of ds) u.r = null; if (!ng) return;
+    const che = q => { const nx = Math.max(2, Math.ceil((q[2] - q[0]) / 9)), ny = Math.max(2, Math.ceil((q[3] - q[1]) / 9)); for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) { const [x, y] = ng(q[0] + (q[2] - q[0]) * i / nx, q[1] + (q[3] - q[1]) * j / ny); if (S.co(x, y)) return true } return false };
+    const qua = (B, X, Y) => { const n = Math.ceil(Math.hypot(X - B[0], Y - B[1]) / 8); for (let i = 1; i < n; i++) { const t = i / n, [x, y] = ng(B[0] + (X - B[0]) * t, B[1] + (Y - B[1]) * t); if (i * 8 > 10 && S.co(x, y)) return true } return false }; // đường gióng không cắt qua căn khác
+    for (const chat of [true, false]) for (const u of ds) { if (u.r) continue;
+      tim: for (const gon of gonDuoc ? [0, 1] : [0]) { const W = gon ? u.w2 : u.w, H = gon ? u.h2 : u.h; let tot = null;
+        for (const N of u.neo) { const g = N.g || [N.p[0] - N.n[0] * u.sau, N.p[1] - N.n[1] * u.sau], A = chieu(g), B = chieu(N.p), C = chieu([N.p[0] + N.n[0] * S.c * .3, N.p[1] + N.n[1] * S.c * .3]); if (!A || !B || !C || B[0] < 0 || B[1] < 0 || B[0] > w || B[1] > h) continue;
+          let dx = C[0] - B[0], dy = C[1] - B[1], l = Math.hypot(dx, dy); if (l < .01) continue; dx /= l; dy /= l; const nua = Math.min(W / 2 / Math.max(.01, Math.abs(dx)), H / 2 / Math.max(.01, Math.abs(dy)));
+          for (let k = 0; k < xa; k++) { const D = 7 + nua + k * 9; if (tot && D + 0 >= tot.d) break; for (const e of k ? [0, 1, -1, 2, -2, 3, -3] : [0, .5, -.5]) { const d = D + Math.abs(e) * 9; if (tot && d >= tot.d) continue; const X = B[0] + dx * D - dy * e * 14, Y = B[1] + dy * D + dx * e * 14, q = [X - W / 2 - le, Y - H / 2 - le, X + W / 2 + le, Y + H / 2 + le];
+              if (q[0] < 0 || q[1] < 0 || q[2] > w || q[3] > h || da.some(o => cham(q, o)) || (chat && (qua(B, X, Y) || vach.some(v => cat(v[0], v[1], q)) || da.some(o => cat(A, [X, Y], o)))) || che(q)) continue; tot = { d, X, Y, q, A } } } }
+        if (tot) { u.r = [tot.X, tot.Y, gon, tot.A]; da.push(tot.q); vach.push([tot.A, [tot.X, tot.Y]]); break tim } } }
+  }
+  const dung = u => { const e = document.createElement('span'); e.className = `nn ${u.tt || ''}${u.on ? ' on' : ''}${u.mo ? ' mo' : ''}`; e.innerHTML = `<b>${u.ten}</b>${u.phu ? `<i>${u.phu}</i>` : ''}`; return e };
+  const do2 = u => { u.e.style.display = ''; u.e.classList.remove('gon'); u.w = u.e.offsetWidth; u.h = u.e.offsetHeight; u.e.classList.add('gon'); u.w2 = u.e.offsetWidth; u.h2 = u.e.offsetHeight };
+  const dat1 = (u, ox = 0, oy = 0) => { const an = !u.r; u.e.style.display = u.v.style.display = an ? 'none' : ''; if (an) return; const [x, y, gon, A] = u.r; u.e.classList.toggle('gon', !!gon); u.e.style.transform = `translate(${Math.round(x - (gon ? u.w2 : u.w) / 2 - ox)}px,${Math.round(y - (gon ? u.h2 : u.h) / 2 - oy)}px)`; u.v.setAttribute('d', `M${(A[0] - ox).toFixed(1)} ${(A[1] - oy).toFixed(1)}L${(x - ox).toFixed(1)} ${(y - oy).toFixed(1)}`) };
+
+  function tao(khung, { chon, boQua = '' } = {}) {
+    const lop = document.createElement('div'), svg = document.createElementNS(NS, 'svg'); lop.className = 'nn-lop'; lop.setAttribute('aria-hidden', 'true'); lop.append(svg); khung.append(lop);
+    let khoa = null, T = [], vat = [], vatT = -1e9, dn = null;
+    const docVat = () => { const t = performance.now(); if (t - vatT < 400) return; vatT = t; const m = khung.getBoundingClientRect(); vat = [];
+      const goc = khung.closest('.bc-san') || khung.parentElement, xet = e => { for (const c of e.children) { if (c === lop || c === khung || c.tagName === 'CANVAS' || c.tagName === 'STYLE' || c.tagName === 'SCRIPT' || (boQua && c.matches(boQua))) continue; const q = c.getBoundingClientRect(); if (c.contains(khung)) { continue } if (!q.width || !q.height || q.right < m.left || q.left > m.right || q.bottom < m.top || q.top > m.bottom) continue; const s = getComputedStyle(c); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0) continue; if (q.width > m.width * .8 && q.height > m.height * .5) { xet(c); continue } if (q.width > m.width * .8 && s.backgroundColor === 'rgba(0, 0, 0, 0)') { xet(c); continue } vat.push([q.left - m.left - 3, q.top - m.top - 3, q.right - m.left + 3, q.bottom - m.top + 3]) } };
+      xet(khung); if (goc && goc !== khung && goc !== document.body) xet(goc) };
+    if (chon) { khung.addEventListener('pointerdown', e => { dn = e.isPrimary ? [e.clientX, e.clientY] : null }, true); khung.addEventListener('pointerup', e => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 7) return; const m = khung.getBoundingClientRect(), x = e.clientX - m.left, y = e.clientY - m.top; for (const t of T) for (const u of t.ds) if (u.r && Math.abs(x - u.r[0]) < (u.r[2] ? u.w2 : u.w) / 2 + 4 && Math.abs(y - u.r[1]) < (u.r[2] ? u.h2 : u.h) / 2 + 4) { const ma = u.ma; setTimeout(() => chon(ma), 0); return } }, true) }
+    return {
+      // nhom: mảng căn của một tầng, hoặc mảng nhiều tòa [[…], […]]
+      dat(k, nhom, nen) { if (k === khoa) return; khoa = k; lop.querySelectorAll('.nn').forEach(e => e.remove()); svg.textContent = ''; T = []; if (!nhom || !nhom.length) return; if (!Array.isArray(nhom[0])) nhom = [nhom];
+        for (const ds0 of nhom) { const ds = ds0.filter(u => u.p && u.p.length > 2); if (!ds.length) continue; const S = san(ds, nen && ((x, y) => nen.some(p => trong(p, x, y)))); for (const u of ds) { u.e = dung(u); u.v = document.createElementNS(NS, 'path'); u.v.setAttribute('class', `nn-v ${u.tt || ''}${u.on ? ' on' : ''}${u.mo ? ' mo' : ''}`); svg.append(u.v); lop.append(u.e) } ds.sort((a, b) => (b.uu || 0) - (a.uu || 0)); T.push({ ds, S }) } for (const t of T) t.ds.forEach(do2) },
+      doLai() { for (const t of T) t.ds.forEach(do2) },
+      xep(chieu) { if (!T.length) return; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - 3, u.r[1] - H / 2 - 3, u.r[0] + W / 2 + 3, u.r[1] + H / 2 + 3]) } dat1(u) } } },
+      get thieu() { return T.flatMap(t => t.ds.filter(u => !u.r).map(u => u.ten)) }
+    };
+  }
+
+  // ---------- mặt bằng 2D ----------
+  const diem = s => { if (s.points) return [...s.points].map(p => [p.x, p.y]); const L = s.getTotalLength(), n = 72, a = []; for (let i = 0; i < n; i++) { const p = s.getPointAtLength(L * i / n); a.push([p.x, p.y]) } return a };
+  // ảnh bản vẽ thu nhỏ: chỗ có nét vẽ (hoặc không trong suốt) là thuộc mặt bằng
+  const KHO = {}, docAnh = u => KHO[u] ||= new Promise((ok, no) => { const i = new Image; i.onload = () => { try { const w = Math.min(360, i.naturalWidth), h = Math.max(1, Math.round(w * i.naturalHeight / i.naturalWidth)), c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data; let tr = 0; for (let k = 3; k < d.length; k += 4) if (d[k] < 40) tr++; const suot = tr > w * h * .03, o = new Uint8Array(w * h); for (let k = 0; k < o.length; k++) o[k] = d[k * 4 + 3] > 60 && (suot || Math.min(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) < 225) ? 1 : 0; KHO[u].o = (a, b) => { const p = a * w | 0, q = b * h | 0; return a >= 0 && b >= 0 && p < w && q < h && o[q * w + p] === 1 }; ok() } catch (e) { no(e) } }; i.onerror = no; i.src = u });
+  function phang(goc) {
+    const svg = goc.querySelector('svg[viewBox]') || (goc.matches('svg[viewBox]') ? goc : null); if (!svg) return; const nha = svg.parentElement, vb = svg.viewBox.baseVal; if (!vb.width) return;
+    const hinh = [...svg.querySelectorAll('polygon,path')].filter(s => !s.closest('.nn-vach') && (s.dataset.m || s.dataset.ma || s.dataset.u || s.dataset.c || s.dataset.i || s.closest('[data-ma],[data-u]'))); if (!hinh.length) return;
+    const lb = [...nha.querySelectorAll(':scope > .lb')], chu = [...svg.querySelectorAll('text')], img = nha.querySelector(':scope > img');
+    const cu = nha.__nn; if (cu) { cu.forEach(e => e.remove()) } nha.__nn = null;
+    const khoi = img ? nha : svg; khoi.style.margin = khoi.style.width = khoi.style.maxWidth = ''; khoi.style.boxSizing = 'border-box';
+    const W0 = khoi.getBoundingClientRect().width, ch = khoi.parentElement, cs = getComputedStyle(ch), trai = khoi.getBoundingClientRect().left - ch.getBoundingClientRect().left - ch.clientLeft + ch.scrollLeft - parseFloat(cs.paddingLeft), giua = Math.max(0, trai);
+    const dat = (t, r, b, l) => { khoi.style.maxWidth = 'none'; khoi.style.width = W0 - l - r + 'px'; khoi.style.margin = `${t}px 0 ${b}px ${giua + l}px` }; nha.classList.add('nn-phang');
+    let le = [40, 40, 40, 40], ds = null, vach = null;
+    const tinhLai = () => {
+      dat(...le); const R = svg.getBoundingClientRect(), N = nha.getBoundingClientRect(); if (!R.width) return null;
+      const m = svg.getScreenCTM(), T = (x, y) => [m.a * x + m.c * y + m.e - R.left, m.b * x + m.d * y + m.f - R.top];
+      return { p: hinh.map(s => diem(s).map(q => T(...q))), W: R.width, H: R.height, dx: R.left - N.left - nha.clientLeft, dy: R.top - N.top - nha.clientTop, T } };
+    let g = tinhLai(); if (!g) return;
+    const nd = hinh.map((s, i) => { if (lb.length === hinh.length) { const e = lb[i], sm = e.querySelector('small'); return { ten: e.firstChild.textContent.trim(), phu: sm ? sm.textContent.trim() : '', cls: e.className } }
+      const c = [], nh = s.closest('g[data-ma],g[data-u]'), ds = nh ? [...nh.querySelectorAll('text')] : chu; for (const t of ds) { const [x, y] = g.T(+t.getAttribute('x'), +t.getAttribute('y')); if (nh || trong(g.p[i], x, y)) { c.push(t); t.classList.add('nn-goc') } } const tx = c.flatMap(t => { const sp = [...t.querySelectorAll('tspan')]; return sp.length ? [[...t.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(''), ...sp.map(n => n.textContent)] : [t.textContent] }).map(t => t.trim()).filter(Boolean); return { ten: tx[0] || '', phu: tx.slice(1).join(' '), cls: '' } });
+    lb.forEach(e => e.classList.add('nn-goc'));
+    const hh = s => (s.getAttribute('class') || '') + ' ' + (s.closest('g')?.getAttribute('class') || '');
+    vach = document.createElementNS(NS, 'svg'); vach.setAttribute('class', 'nn-vach'); vach.setAttribute('aria-hidden', 'true');
+    ds = hinh.map((s, i) => { const k = (nd[i].cls + ' ' + hh(s)).split(/\s+/), u = { i, ten: nd[i].ten, phu: nd[i].phu, tt: ['con', 'check', 'ban'].find(x => k.includes(x)) || (k.includes('ck') || k.includes('chk') ? 'check' : k.includes('het') ? 'ban' : ''), on: k.includes('on') || k.includes('chon'), mo: k.includes('mo') || k.includes('dim') || k.includes('off'), s0: s }; u.uu = u.on ? 5 : u.tt === 'con' ? 4 : u.tt === 'check' ? 3 : 1; return u }).filter(u => u.ten);
+    if (!ds.length) return;
+    for (const u of ds) { u.e = dung(u); u.v = document.createElementNS(NS, 'path'); u.v.setAttribute('class', `nn-v ${u.tt}${u.on ? ' on' : ''}${u.mo ? ' mo' : ''}`); u.e.onclick = () => u.s0.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); vach.append(u.v); nha.append(u.e) } nha.append(vach); nha.__nn = [vach, ...ds.map(u => u.e)];
+    ds.forEach(do2); ds.sort((a, b) => b.uu - a.uu);
+    const ve = svg.querySelector('image'), nguon = img ? img.currentSrc || img.src : ve && new URL(ve.getAttribute('href'), document.baseURI).href;
+    if (nguon && !KHO[nguon]?.o) docAnh(nguon).then(() => { if (nha.__nn && nha.__nn[0] === vach) phang(goc) }).catch(() => {});
+    const M = 130; for (let lan = 0; lan < 5; lan++) { // chừa lề vừa đủ cho nhãn, đo lại tới khi khớp
+      if (lan) g = tinhLai(); ds.forEach(u => u.p = g.p[u.i]); const R0 = svg.getBoundingClientRect(), A = nguon && KHO[nguon]?.o && (img || ve).getBoundingClientRect(), S = san(ds, A && ((x, y) => KHO[nguon].o((x + R0.left - A.left) / A.width, (y + R0.top - A.top) / A.height))), vat = chu.filter(t => !t.classList.contains('nn-goc')).map(t => t.getBoundingClientRect()).filter(q => q.width).map(q => [q.left - R0.left + M - 2, q.top - R0.top + M - 1, q.right - R0.left + M + 2, q.bottom - R0.top + M + 1]);
+      xepNhan(ds, S, p => [p[0] + M, p[1] + M], { vat, w: g.W + 2 * M, h: g.H + 2 * M, xa: 16 });
+      const z = [0, 0, 0, 0]; for (const u of ds) if (u.r) { const W = (u.r[2] ? u.w2 : u.w) / 2 + 3, H = (u.r[2] ? u.h2 : u.h) / 2 + 3; z[0] = Math.max(z[0], M - (u.r[1] - H)); z[1] = Math.max(z[1], u.r[0] + W - M - g.W); z[2] = Math.max(z[2], u.r[1] + H - M - g.H); z[3] = Math.max(z[3], M - (u.r[0] - W)) }
+      const m = z.map(v => Math.ceil(v)); if (lan === 4 || m.every((v, i) => v <= le[i] + 2 && le[i] - v < 14)) break; le = lan < 3 ? m : m.map((v, i) => Math.max(v, le[i])) }
+    vach.style.cssText = `left:${g.dx}px;top:${g.dy}px;width:1px;height:1px`; for (const u of ds) { dat1(u, M, M); u.e.style.left = g.dx + 'px'; u.e.style.top = g.dy + 'px' }
+    nha.dataset.nnThieu = ds.filter(u => !u.r).map(u => u.ten).join(',');
+  }
+  function canh(sel) {
+    const rong = e => e.getBoundingClientRect().width, rs = new Map(), lam = e => { if (!rong(e) || e.__nnBan) return; e.__nnBan = true; try { phang(e) } catch (x) { console.warn('nhan-ngoai', x) } rs.set(e, rong(e)); requestAnimationFrame(() => { e.__nnBan = false }) };
+    const xet = e => { if (e.__nnCo) return; e.__nnCo = true; let h = 0; const hen = () => { if (e.__nnBan) return; clearTimeout(h); h = setTimeout(() => lam(e), 30) };
+      new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && !n.matches('.nn,.nn-vach,.nn-vach *')))) hen() }).observe(e, { childList: true, subtree: true });
+      new MutationObserver(ms => { if (ms.some(m => m.target.matches('polygon,path') && !m.target.closest('.nn-vach'))) hen() }).observe(e, { attributes: true, subtree: true, attributeFilter: ['class'] });
+      const c = e.tagName === 'svg' ? e.parentElement : e; let w0 = rong(c); new ResizeObserver(() => { if (Math.abs(w0 - rong(c)) > 2) { w0 = rong(c); hen() } }).observe(c); lam(e) };
+    const quet = () => document.querySelectorAll(sel).forEach(xet); quet(); new MutationObserver(quet).observe(document.body, { childList: true, subtree: true }); document.fonts?.ready.then(() => document.querySelectorAll(sel).forEach(lam));
+  }
+  window.NhanNgoai = { tao, phang, canh };
+  const sel = document.currentScript && document.currentScript.dataset.phang; if (sel) { if (document.body && document.readyState !== 'loading') canh(sel); else document.addEventListener('DOMContentLoaded', () => canh(sel)) }
+})();
