@@ -4,7 +4,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=8';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"HG01-33":{"tt":"con|check|ban","gia":4500}}} – gia tính theo triệu. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, N, Q] = await Promise.all([tai('du-lieu.json?v=2'), tai('nen-mat-bang.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, N, Q] = await Promise.all([tai('du-lieu.json?v=2'), tai('nen-mat-bang.json?v=2'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
 const LOAI = { sh: 'Shophouse', gc: 'Shophouse góc, đầu khối', bt: 'Biệt thự' };
@@ -26,7 +26,7 @@ lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery
 map.createPane('mb').style.zIndex = 350; map.createPane('mba').style.zIndex = 351;
 // nền "Mặt bằng" vẽ lại theo sơ đồ chủ đầu tư, nét ở mọi mức phóng
 const RN = L.svg({ pane: 'mb', padding: .5 }), MAUNEN = { duong: '#7a7a7a', he: '#afafaf', nha: '#f1f1f1', san: '#d1ecd3', tttm: '#00bcb1', dv: '#96bfe6' };
-const MB = L.layerGroup([...Object.entries(MAUNEN).flatMap(([k, mau]) => (k === 'duong' ? [N.khung] : N[k]).map(p => L.polygon(p, { renderer: RN, pane: 'mb', interactive: false, smoothFactor: .4, stroke: k !== 'duong', color: '#4a4a4a', weight: .6, fillColor: mau, fillOpacity: 1 }))), L.imageOverlay('nen-cong-vien.webp?v=1', N.anh, { pane: 'mba' })]);
+const MB = L.layerGroup([...Object.entries(MAUNEN).flatMap(([k, mau]) => (k === 'duong' ? [N.khung] : N[k]).map(p => L.polygon(p, { renderer: RN, pane: 'mb', interactive: false, smoothFactor: .4, stroke: k !== 'duong', color: '#4a4a4a', weight: .6, fillColor: mau, fillOpacity: 1 }))), L.imageOverlay('nen-cong-vien.webp?v=2', N.anh, { pane: 'mba' })]);
 let chon = null, xemMB = false; const loc = { k: null, u: null, h: null, d: null };
 const hop = c => (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h || hai(c) && loc.h === 7) && (loc.d == null || nhomD(c) === loc.d);
 const coLoc = () => loc.k != null || loc.u != null || loc.h != null || loc.d != null;

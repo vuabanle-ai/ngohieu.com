@@ -30,7 +30,8 @@ o = lambda m, x0, y0, x1, y1, v: m.__setitem__((slice(int(y0 * u), int(y1 * u)),
 KH = ((6, 96), (2290, 96), (2290, 1600), (6, 1600)); TR = Z(); TR[int(96 * u):int(1600 * u), int(6 * u):int(2290 * u)] = 1
 # ô dân cư: nền sáng, lấp chữ; bỏ tiêu đề, logo, chú giải, la bàn
 dc = sang.astype(np.uint8); o(dc, 0, 0, 2296, 84, 0); o(dc, 0, 84, 284, 314, 1); o(dc, 1560, 1325, 2296, 1612, 1); o(dc, 2120, 90, 2275, 245, 1)
-for t in ((608, 318, 705, 420), (66, 360, 152, 422), (0, 955, 62, 1038), (150, 1312, 212, 1390)): o(dc, *t, 1)   # ghim bản đồ, mũi tên
+cv2.fillPoly(dc, [np.int32(np.array([(655, 374), (725, 341), (725, 440), (655, 440)]) * s)], 1)   # ghim bản đồ ở khối Tòa án, cắt đúng theo mép vỉa hè
+for t in ((66, 360, 152, 422), (0, 955, 62, 1038), (150, 1312, 212, 1390)): o(dc, *t, 1)   # ghim bản đồ, mũi tên
 dc = cv2.morphologyEx(dc, cv2.MORPH_OPEN, kk(5)); dc = lap(dc)
 # khối có vỉa hè: mọi thứ không phải mặt đường
 kh = (~duong).astype(np.uint8); o(kh, 0, 0, 284, 314, 1); o(kh, 1560, 1325, 2296, 1612, 1); o(kh, 2120, 90, 2275, 245, 1); kh = lap(kh); kh = cv2.morphologyEx(kh, cv2.MORPH_OPEN, kk(9))
