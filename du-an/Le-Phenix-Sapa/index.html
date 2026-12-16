@@ -121,6 +121,11 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=1">
+<style>
+/* Anh Hiếu yêu cầu 16/12/2026: thanh mục lục nằm TRÊN sa bàn, luôn hiện đủ mục để khách chọn */
+.bc-e .bc-thanh:not(.duoi){justify-content:flex-start}.bc-e .bc-thanh:not(.duoi) .bc-muc{display:flex}
+.bc-e .bc-san{isolation:isolate}
+</style>
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Le-Phenix-Sapa/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
@@ -138,12 +143,12 @@ h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--mr)}h2 small{color:
  <div class="upd">Sắp mở bán – chưa có bảng hàng<br>Cập nhật 08/12/2026</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div class="bc-san" id="sanKhau">
 <div class="vp" id="map" aria-label="Sa bàn Le Phénix Sapa trên ảnh vệ tinh"><div class="vt-pn" id="vtp"><label><input type="checkbox" id="oPk" checked> Phân khu dự án</label><label><input type="checkbox" id="oMb"> Mặt bằng La Porte</label><label><input type="checkbox" id="oLot" checked> Bấm chọn căn La Porte</label><span>Độ đậm lớp phủ</span><input type="range" id="oOp" min="0" max="100" value="90" aria-label="Độ đậm lớp phủ"></div></div>
 <div class="vp" id="vp" hidden><div class="stage" id="st"><img src="mat-bang-la-porte.jpg" alt="Mặt bằng phân khu La Porte – Le Phénix Sapa" draggable="false" width="2500" height="1396"><svg id="sv" viewBox="0 0 2500 1396" aria-label="Các căn phân khu La Porte"></svg></div>
     <div class="zb"><button type="button" id="zi" aria-label="Phóng to">+</button><button type="button" id="zo" aria-label="Thu nhỏ">−</button><button type="button" id="zr" aria-label="Về toàn cảnh" style="font-size:14px">⤢</button></div></div>
 </div>
-<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 
 <main class="bc-tt">
 <section class="box" id="sa-ban">
@@ -373,5 +378,10 @@ im.addEventListener('load',()=>{k=1;ap()});addEventListener('resize',()=>z.class
 </script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=1"></script>
+<script>
+// thanh mục lục nằm trên sa bàn: nút đỏ ở đầu trang đưa thẳng xuống phần thông tin, qua hết sa bàn
+(()=>{const t=document.getElementById('bcThanh'),n=document.getElementById('bcNut'),cu=n.onclick;
+ n.onclick=e=>{if(t.classList.contains('duoi'))return cu(e);scrollTo({top:document.querySelector('.bc-tt').getBoundingClientRect().top+scrollY-t.getBoundingClientRect().bottom,behavior:'smooth'})}})();
+</script>
 </body>
 </html>
