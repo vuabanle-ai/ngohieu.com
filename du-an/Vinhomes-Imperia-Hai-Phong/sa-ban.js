@@ -1,18 +1,20 @@
 import { lopVeTinh } from '/assets/mat-nuoc.js?v=2';
 // Sa bàn Vinhomes Imperia Hải Phòng trên ảnh vệ tinh (Leaflet + Esri World Imagery)
-// du-lieu.json: 1.513 lô {m mã, k loại lk|bh|sl|dl, u phân khu, h hướng phía đường (độ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d m² đất theo bản vẽ, e m² đất ước tính từ ranh, x mẫu nhà, s m² sàn}
+// du-lieu.json: 1.513 lô {m mã, k loại lk|bh|sl|dl, u phân khu, h hướng phía đường (độ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d m² đất theo bản vẽ. Không có d nghĩa là chưa có số chính thức: KHÔNG ghi số ước tính, x mẫu nhà, s m² sàn}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"VEN04-05":{"tt":"con|check|ban","gia":13400,"dt":144}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw Error(u); return r.json() });
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=4'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=5'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const so0 = x => x.toLocaleString('vi-VN');
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), QH = Q.can || {};
 const LOAI = { lk: ['Liền kề', '#ffd24d', '96 – 120 m²', '3 – 4 tầng'], bh: ['Boutique House', '#4fe3ea', '105 – 135 m²', '4,5 – 5,5 tầng'], sl: ['Biệt thự song lập', '#ff9fd0', '140 – 500 m²', '3 – 4 tầng'], dl: ['Biệt thự đơn lập', '#ff8a3d', '140 – 500 m²', '3 – 4 tầng'] };
 const KHU = { PAR: 'The Paris', VEN: 'The Venice', MHT: 'The Manhattan', BH: 'Boutique House', MNC: 'The New Monaco' };
 const DUONG = { PAR: 'Paris', VEN: 'Venice', MHT: 'Manhattan', BH: 'Dãy BH', MNC: 'Monaco' };
 const duong = c => { const [, a, n] = c.m.match(/^([A-Z]+)(\d+A?)-/); return a === 'BH' ? 'Dãy BH' + n : DUONG[a] + ' ' + n.replace(/^0/, '') };
-const dat1 = c => { const q = QH[c.m]; return q?.dt ? so0(q.dt) + ' m²' : c.d ? so0(c.d) + ' m²' : 'khoảng ' + c.e + ' m²' };
-const datNgan = c => { const q = QH[c.m]; return q?.dt ? so0(q.dt) + ' m²' : c.d ? so0(c.d) + ' m²' : '≈ ' + c.e + ' m²' }; // dấu ≈ là số ước tính
+const dat1 = c => { const q = QH[c.m]; return q?.dt ? so0(q.dt) + ' m²' : c.d ? so0(c.d) + ' m²' : 'Theo sổ' };
+const datNgan = c => { const d = QH[c.m]?.dt || c.d; return d ? so0(d) + ' m²' : '' }; // rỗng khi chưa có số chính thức
+// cỡ Vinhomes công bố theo loại, chỉ hiện trong thẻ căn khi chưa có số riêng
+const CO = { PARdl: '287, 300 và 400 m²', MHTsl: '140 – 160 m²', MHTdl: '250 – 280 m²', BHbh: '105 – 135 m²', PARsl: '200 m²', VENlk: '96 – 120 m²', VENdl: '216, 300 và 400 m²' };
 const TT = { con: ['Còn hàng', '#17a34a'], check: ['Check admin', '#f2b705'], ban: ['Đã bán', '#9aa0a6'] };
 const HG = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'], nhomH = h => h == null ? -1 : Math.round(h / 45) % 8;
 const tenH = c => c.h == null ? '' : HG[nhomH(c.h)];
@@ -24,7 +26,7 @@ L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'T
 map.attributionControl.setPrefix(false);
 lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
-const MB = L.imageOverlay('mat-bang-ve-tinh.webp?v=2', D.khung, { pane: 'mb' });
+const MB = L.imageOverlay('mat-bang-ve-tinh.webp?v=3', D.khung, { pane: 'mb' });
 const MAUBV = { lk: '#f2c14b', bh: '#5fe0e4', sl: '#ffb092', dl: '#ff8350' }, MAUMNC = { sl: '#ffc766', dl: '#fff08a' }; // màu bản vẽ, khu Monaco tô riêng
 let chon = null, xemMB = false; const loc = { k: null, u: null, h: null };
 const hop = c => (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h);
@@ -56,9 +58,9 @@ const Chu = L.Layer.extend({
       if (net) {
         const [goc, dai, rong] = c.t, f = Math.min(rong * k * .4, dai * k * .84 / (c.m.length * .63), 24);
         g.beginPath(); c.p.forEach((p, i) => { const b = m.latLngToLayerPoint(p); g[i ? 'lineTo' : 'moveTo'](b.x - o.x, b.y - o.y) }); g.closePath(); g.fillStyle = (c.u === 'MNC' ? MAUMNC : MAUBV)[c.k]; g.fill(); g.strokeStyle = c === chon ? '#e31b23' : '#47474d'; g.lineWidth = c === chon ? 4 : 1; g.stroke();
-        g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.fillStyle = '#14181c'; g.fillText(c.m, 0, -f * .54); g.font = `600 ${f * .92}px "Be Vietnam Pro",sans-serif`; g.fillText(datNgan(c), 0, f * .6); g.restore(); continue;
+        g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; const dn = datNgan(c); g.fillStyle = '#14181c'; g.fillText(c.m, 0, dn ? -f * .54 : 0); g.font = `600 ${f * .92}px "Be Vietnam Pro",sans-serif`; g.fillText(dn, 0, f * .6); g.restore(); continue;
       }
-      const [goc, dai, rong] = c.t, hai = rong * k * .4 >= 7.5, f = Math.min(rong * k * (hai ? .4 : .62), dai * k * (hai ? .84 : .92) / (c.m.length * .62), 20); if (f < 6.2) continue;
+      const [goc, dai, rong] = c.t, hai = datNgan(c) && rong * k * .4 >= 7.5, f = Math.min(rong * k * (hai ? .4 : .5), dai * k * .84 / (c.m.length * .66), 20); if (f < 6.2) continue;
       g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.font = `700 ${f}px "Be Vietnam Pro",sans-serif`; g.lineWidth = Math.max(2, f * .28); g.strokeStyle = 'rgba(0,0,0,.78)'; for (const [t, dy] of hai ? [[c.m, -f * .56], [datNgan(c), f * .6]] : [[c.m, 0]]) { g.strokeText(t, 0, dy); g.fillStyle = '#fff'; g.fillText(t, 0, dy) } g.restore();
     }
   }
@@ -91,7 +93,7 @@ function the() {
   $('#card').innerHTML = `<b class="m">${c.m}</b>${t ? `<span class="tt ${q.tt}">${t[0]}${q.gia && q.tt !== 'ban' ? ' · ' + gia(q.gia) : ''}</span>` : ''}
 <dl><div><dt>Loại hình</dt><dd>${l[0]}</dd></div><div><dt>Phân khu</dt><dd>${KHU[c.u]}</dd></div>
 <div><dt>Đường theo mã căn</dt><dd>${duong(c)}</dd></div><div><dt>Hướng phía đường này</dt><dd>${tenH(c) || 'Liên hệ để kiểm tra'}</dd></div>
-<div><dt>Diện tích đất${!q?.dt && !c.d ? ' (ước tính)' : ''}</dt><dd>${dat1(c)}</dd></div>${c.s ? `<div><dt>Tổng diện tích sàn${c.x ? ', mẫu ' + c.x : ''}</dt><dd>${so0(c.s)} m²</dd></div>` : c.x ? `<div><dt>Mẫu nhà</dt><dd>${c.x}</dd></div>` : ''}<div><dt>Số tầng</dt><dd>${l[3]}</dd></div></dl>
+<div><dt>Diện tích đất</dt><dd>${q?.dt || c.d ? dat1(c) : 'Theo hợp đồng, sổ'}</dd></div>${!q?.dt && !c.d && CO[c.u + c.k] ? `<div><dt>Cỡ phổ biến của loại này</dt><dd>${CO[c.u + c.k]}</dd></div>` : ''}${c.s ? `<div><dt>Tổng diện tích sàn${c.x ? ', mẫu ' + c.x : ''}</dt><dd>${so0(c.s)} m²</dd></div>` : c.x ? `<div><dt>Mẫu nhà</dt><dd>${c.x}</dd></div>` : ''}<div><dt>Số tầng</dt><dd>${l[3]}</dd></div></dl>
 <p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi giá căn ${c.m} qua Zalo</a></p>`;
 }
 function mo(ma, bay) {
@@ -114,7 +116,7 @@ const dc = (u, k) => CAN.filter(c => (!u || c.u === u) && (!k || c.k === k)).len
 $('#coCau').innerHTML = `<table><thead><tr><th>Phân khu</th>${Object.values(LOAI).map(l => `<th class="n">${l[0].replace('Biệt thự song', 'Song').replace('Biệt thự đơn', 'Đơn')}</th>`).join('')}<th class="n">Tổng</th></tr></thead><tbody>${[...Object.entries(KHU), ['', 'Toàn dự án']].map(([u, n]) => `<tr><td><b>${n}</b></td>${Object.keys(LOAI).map(k => `<td class="n">${so0(dc(u, k)) === '0' ? '–' : so0(dc(u, k))}</td>`).join('')}<td class="n"><b>${so0(dc(u))}</b></td></tr>`).join('')}</tbody></table>`;
 
 // ---------- bảng căn
-const COT = [['Mã căn', c => c.m], ['Loại hình', c => LOAI[c.k][0]], ['Phân khu', c => KHU[c.u]], ['Diện tích đất', dat1, c => QH[c.m]?.dt || c.d || c.e], ['Hướng phía đường', c => tenH(c) || '–']];
+const COT = [['Mã căn', c => c.m], ['Loại hình', c => LOAI[c.k][0]], ['Phân khu', c => KHU[c.u]], ['Diện tích đất', dat1, c => QH[c.m]?.dt || c.d || 1e9], ['Hướng phía đường', c => tenH(c) || '–']];
 let cot = 0, chieu = 1, hien = 100; const tn = new Intl.Collator('vi', { numeric: true });
 const xep = (a, b) => (COT[cot][2] ? COT[cot][2](a) - COT[cot][2](b) : tn.compare(COT[cot][1](a), COT[cot][1](b))) * chieu || tn.compare(a.m, b.m);
 const danhDau = () => document.querySelectorAll('#bang tr[data-r]').forEach(r => r.style.background = r.dataset.r === chon?.m ? '#fdecee' : '');
