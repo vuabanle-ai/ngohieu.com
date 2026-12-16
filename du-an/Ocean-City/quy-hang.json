@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "17:16 16/12/2026",
+"updated": "17:21 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -250,6 +250,7 @@
 "loai": "Biệt thự đơn lập",
 "dt": "183.0",
 "dtxd": "325.0",
+"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 30776260110,
 "bg": {
@@ -3722,7 +3723,6 @@
 },
 "NT3-58": {
 "src": [
-"Newstarland",
 "SSM",
 "Đất Việt"
 ],
@@ -3732,9 +3732,9 @@
 "tcbg": "Thô không thang",
 "gia": 82801814731,
 "bg": {
-"tts": 76200000000
+"tts": 76200000000,
+"vay": 85274000000
 },
-"quy": "Độc quyền Newstarland",
 "offers": [
 {
 "src": "Đất Việt",
@@ -3743,11 +3743,6 @@
 },
 {
 "src": "SSM",
-"gia": 82801814731,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Newstarland",
 "gia": 82801814731,
 "tcbg": "Thô không thang"
 }
@@ -5495,6 +5490,7 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -5510,6 +5506,7 @@
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "277.8",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 18228720416,
 "bg": {
@@ -6002,6 +5999,8 @@
 "loai": "Shophouse",
 "dt": "128.0",
 "dtxd": "379.0",
+"tcbg": "THÔ",
+"huong": "ĐÔNG NAM",
 "gia": 30694299694,
 "bg": {
 "tttd": 27751000000,
@@ -9127,6 +9126,7 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
+"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 25299261898,
 "bg": {
@@ -9227,6 +9227,7 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "403.0",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 23405995600,
 "bg": {
@@ -9910,6 +9911,7 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.0",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 26114107738,
 "bg": {
@@ -10157,6 +10159,7 @@
 "dt": "110.0",
 "dtxd": "402.9",
 "tcbg": "SH",
+"huong": "ĐÔNG BẮC-TÂY NAM",
 "gia": 23717892324,
 "bg": {
 "tts": 19736000000
@@ -10273,6 +10276,7 @@
 "loai": "Shophouse",
 "dt": "167.4",
 "dtxd": "534.4",
+"tcbg": "Thô",
 "huong": "Tây Bắc - Tây Nam",
 "gia": 28216919774,
 "bg": {
@@ -10366,7 +10370,6 @@
 },
 "ĐLSH-07": {
 "src": [
-"Newstarland",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -10375,21 +10378,9 @@
 "tcbg": "Thô",
 "gia": 31050314213,
 "bg": {
-"tts": 25888000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 31050314213,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 31050314213,
-"tcbg": "Thô"
+"tts": 25888000000,
+"vay": 28948000000
 }
-]
 },
 "ĐLSH-117": {
 "src": [
@@ -14893,7 +14884,6 @@
 "ĐĐD-48": {
 "src": [
 "5S",
-"Newstarland",
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
@@ -14914,7 +14904,7 @@
 "tts": 16618026240,
 "vay": 18581983100
 },
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
+"quy": "Độc quyền SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Novasky",
@@ -14947,11 +14937,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Newstarland",
-"gia": 19930418031,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 19930418031,
 "tcbg": "Bàn giao thô - có thang"
@@ -14962,7 +14947,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MICC, Tân Thời Đại, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MICC, Newstarland, Tân Thời Đại, Đất Việt bôi đỏ"
 },
 "ĐĐD-68": {
 "src": [
