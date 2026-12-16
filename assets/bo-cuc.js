@@ -38,7 +38,7 @@
   const NHOM = [[/thông tin dự án|tổng quan/i, 'Tổng quan', 'tq'], [/vị trí|liên kết vùng/i, 'Vị trí', 'vt'], [/phân khu/i, 'Phân khu', 'pk'],
     [/mặt bằng|sơ đồ/i, 'Mặt bằng', 'mb'], [/biến động/i, 'Biến động quỹ hàng', 'bd'], [/check/i, 'Check hàng', 'ck'], [/đã bán/i, 'Đã bán', 'db'],
     [/quỹ căn|còn hàng|bảng hàng|bảng giá|giỏ hàng/i, 'Quỹ căn', 'qc'], [/tiện ích/i, 'Tiện ích', 'ti'], [/ảnh|phối cảnh|360|video|hình/i, 'Hình ảnh', 'an'],
-    [/tiến độ/i, 'Tiến độ', 'td'], [/chính sách|giá khảo sát|thanh toán/i, 'Chính sách bán hàng', 'cs'], [/tài liệu|brochure/i, 'Tài liệu', 'tl'],
+    [/tiến độ/i, 'Tiến độ', 'td'], [/chính sách|giá khảo sát|thanh toán/i, 'CSBH', 'cs'], [/tài liệu|brochure/i, 'Tài liệu', 'tl'],
     [/hỏi đáp|câu hỏi|thắc mắc|faq/i, 'Hỏi đáp', 'hd'], [/tin tức|bài viết|tin mới/i, 'Tin tức', 'tt']];
   const phan = t => { const g = NHOM.find(([r]) => r.test(t)); return g ? [g[1], g[2]] : [t, ''] };
 
@@ -52,7 +52,7 @@
     TD = TD.map(([t, e]) => { const [n, ic] = phan(t); return [n, e, ic] }).filter(([t, e]) => e && t && t !== tenDA && t.length < 34);
     if (tt) D.querySelectorAll('.bc-da h3').forEach(h => { const t = h.textContent; if (/ở đâu|vị trí/i.test(t)) TD.push(['Vị trí', h, 'vt']); else if (/tiện ích/i.test(t)) TD.push(['Tiện ích', h, 'ti']) });
     const tq = D.querySelector('.bc-da a[href="tong-quan/"]'); if (tq) TD.push(['Hỏi đáp', 'tong-quan/#hoi-dap', 'hd']);
-    const THU = ['Tổng quan', 'Vị trí', 'Phân khu', 'Mặt bằng', 'Quỹ căn', 'Biến động quỹ hàng', 'Check hàng', 'Đã bán', 'Tiện ích', 'Hình ảnh', 'Tiến độ', 'Chính sách bán hàng', 'Tài liệu', 'Hỏi đáp', 'Tin tức'], thu = t => { const i = THU.indexOf(t); return i < 0 ? 50 : i };
+    const THU = ['Tổng quan', 'Vị trí', 'Phân khu', 'Mặt bằng', 'Quỹ căn', 'Biến động quỹ hàng', 'Check hàng', 'Đã bán', 'Tiện ích', 'Hình ảnh', 'Tiến độ', 'CSBH', 'Tài liệu', 'Hỏi đáp', 'Tin tức'], thu = t => { const i = THU.indexOf(t); return i < 0 ? 50 : i };
     TD = TD.filter(([t], i) => TD.findIndex(x => x[0] === t) === i).sort((a, b) => thu(a[0]) - thu(b[0])).slice(0, 14);
     const m = TD.map(x => x[0]).join('|'); if (m === cu) return; cu = m; muc.textContent = '';
     TD.forEach(([t, , ic], i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = (IC[ic] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>` : '') + '<span></span>'; b.lastChild.textContent = t; b.onclick = () => typeof TD[i][1] === 'string' ? (location.href = TD[i][1]) : toi(TD[i][1]); muc.append(b) });
