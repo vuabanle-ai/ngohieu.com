@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:41 16/12/2026",
+"updated": "18:26 16/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -3067,44 +3067,6 @@
 "Mayhomes",
 "QCBest",
 "SVH"
-]
-},
-"SX5-25": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Liền kề",
-"dt": "75.0",
-"dtxd": "250.7",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 13330286128,
-"bg": {
-"tttd": 13247786128,
-"tts": 12255900624,
-"vay": 13713553530
-},
-"offers": [
-{
-"src": "VHS",
-"gia": 13330286128,
-"tcbg": "Bàn giao thô - có thang"
-},
-{
-"src": "Mayhomes",
-"gia": 13330286128,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13330286128,
-"tcbg": "Thô có thang"
-}
 ]
 },
 "SX5-26": {
@@ -16886,6 +16848,14 @@
 "gia": 16521863765
 },
 "SX5-23": {
+"since": "16/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang",
+"gia": 13330286128
+},
+"SX5-25": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
 "dt": "75.0",
