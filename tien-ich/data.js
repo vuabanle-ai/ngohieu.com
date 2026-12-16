@@ -4130,10 +4130,10 @@ window.TI = {
   'vincom-royal-park': [
     {"id":"rp-vincom-plaza-dong-ha","n":"Vincom Plaza Đông Hà","c":"mua-sam","a":"252 Hùng Vương, Nam Đông Hà, Quảng Trị","m":"Trung tâm thương mại","ll":[16.7957586,107.1099721]},
     {"id":"rp-fahasa-vincom-dong-ha","n":"Nhà sách Fahasa","c":"mua-sam","a":"Vincom Plaza Đông Hà, 252 Hùng Vương, Nam Đông Hà, Quảng Trị","m":"Nhà sách","ll":[16.7956877,107.1100203]},
-    {"id":"rp-rio-cinema-dong-ha","n":"Rio Cinema Đông Hà","c":"the-thao","a":"Tầng 4, Vincom Plaza Đông Hà, 252 Hùng Vương, Nam Đông Hà, Quảng Trị","m":"Rạp chiếu phim","ll":[16.7957047,107.1098899]},
+    {"id":"rp-rio-cinema-dong-ha","n":"Rio Cinema Đông Hà","c":"mua-sam","a":"Tầng 4, Vincom Plaza Đông Hà, 252 Hùng Vương, Nam Đông Hà, Quảng Trị","m":"Rạp chiếu phim","ll":[16.7957047,107.1098899]},
     {"id":"rp-hd-sporty-patin","n":"HD Sporty Patin","c":"the-thao","a":"Vincom Plaza Đông Hà, 252 Hùng Vương, Nam Đông Hà, Quảng Trị","m":"Sân trượt patin","ll":[16.7957968,107.1100541]},
-    {"id":"rp-happy-bowling","n":"Happy Bowling","c":"the-thao","a":"Vincom Plaza Đông Hà, 252 Hùng Vương, Nam Đông Hà, Quảng Trị","m":"Bowling","ll":[16.7958214,107.1099402]},
-    {"id":"rp-cong-vien-vincom-dong-ha","n":"Công viên Vincom Đông Hà","c":"the-thao","a":"Cạnh Vincom Plaza, Vincom Shophouse Royal Park, Nam Đông Hà, Quảng Trị","m":"Công viên, khu trò chơi","ll":[16.7965314,107.1115721]},
+    {"id":"rp-happy-bowling","n":"Happy Bowling","c":"mua-sam","a":"Vincom Plaza Đông Hà, 252 Hùng Vương, Nam Đông Hà, Quảng Trị","m":"Bowling","ll":[16.7958214,107.1099402]},
+    {"id":"rp-cong-vien-vincom-dong-ha","n":"Công viên Vincom Đông Hà","c":"mua-sam","a":"Cạnh Vincom Plaza, Vincom Shophouse Royal Park, Nam Đông Hà, Quảng Trị","m":"Công viên, khu trò chơi","ll":[16.7965314,107.1115721]},
     {"id":"rp-san-tennis-royal-park","n":"Sân tennis công viên thể thao","c":"the-thao","a":"Công viên thể thao, đường Hoàng Gia 1, Vincom Shophouse Royal Park, Nam Đông Hà, Quảng Trị","m":"Sân tennis, cầu lông, bóng rổ","ll":[16.7979297,107.1123628]}
   ]
 };
