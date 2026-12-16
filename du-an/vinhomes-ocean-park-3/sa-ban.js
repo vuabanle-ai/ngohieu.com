@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { toNuoc } from '/assets/mat-nuoc.js?v=1';
 {
 // ===== Sa bàn 3D Vinhomes Ocean City – Ocean Park 2 & Ocean Park 3 trên một bản đồ =====
 // lots-dao-ngoc.json: {meta:{w,h} (mét), lots:[[mã, loại Y|P|K, [[x,z]…] (mét, gốc góc trên-trái ảnh nền)]]}
@@ -148,7 +149,7 @@ function loadSat(T) {
   T.st = 1; satLoading++;
   const [z, x, y] = T.key.split('/');
   satL.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, tex => {
-    satLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    satLoading--; toNuoc(tex, z, x, y); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(T.cs.flatMap(([a, b]) => [a, 0, b]), 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);

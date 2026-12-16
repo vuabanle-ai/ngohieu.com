@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { toNuoc } from '/assets/mat-nuoc.js?v=1';
 const PTG = { ZC: {} };   // MIK: bảng hàng đã có sẵn 4 phương án giá, không dựng phiếu tính giá
 {
 // ===== Sa bàn 3D Elegant Park – MIK Thạch Bàn (Long Biên) – 52 căn LK1, LK2, LK3 =====
@@ -99,7 +100,7 @@ function loadSat(T) {
   T.st = 1; satLoading++;
   const [z, x, y] = T.key.split('/');
   satL.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, tex => {
-    satLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.minFilter = THREE.LinearMipmapLinearFilter;
+    satLoading--; toNuoc(tex, z, x, y); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.minFilter = THREE.LinearMipmapLinearFilter;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(T.cs.flatMap(([a, b]) => [a, 0, b]), 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);

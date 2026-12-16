@@ -1,3 +1,4 @@
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=1';
 // Sa bàn Vinhomes Green Villas trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 98 lô {m mã, k mẫu DL, s diện tích đất, h hướng mặt tiền (độ), g lô góc, p ranh lô [lat,lng]}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"GV7-12":{"tt":"con|check|ban","gia":60000}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, KHÔNG đưa tên đại lý.
@@ -24,7 +25,7 @@ const gia = g => g >= 1000 ? so0(Math.round(g / 10) / 100) + ' tỷ' : so0(g) + 
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 14, maxZoom: 21, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map);
 map.attributionControl.setPrefix(false);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
+lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
 const MB = L.imageOverlay('mat-bang-ve-tinh.webp', D.khung, { pane: 'mb' });
 let chon = null, xemMB = false; const loc = { k: null, h: null, s: null };

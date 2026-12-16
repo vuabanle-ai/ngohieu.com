@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { dungNha } from './nha.js?v=1';
+import { toNuoc } from '/assets/mat-nuoc.js?v=1';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const so = v => Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const MAU = { BT01: '#8fd8f7', BT02: '#62a9bd', BT03: '#c5e8fa', BT04: '#fbf4bd', BT05: '#9bd0f0', BT06: '#a6c0c5', SL01: '#9fd0ae', SL01A: '#c5cbc3', SL02: '#e1edc0', SL02A: '#92a585', SL03: '#cbdf70', SL03A: '#aeb07f', SL05: '#fbc6d2', LK01: '#cfcde5', LK02: '#bca7d2', LK03: '#f68aa8', LK04: '#cd9fae', LK05: '#ac9ea4', LK06: '#d3c6e2', SH1A: '#f3d6e8', SH1: '#9089c2', SH2: '#cb84ad' };
@@ -42,7 +43,7 @@ nen.material.alphaMap = vung; nen.material.transparent = true; nen.renderOrder =
   const lop = nhe ? [[15, 3400, -1.8], [17, 1150, -1.2], [18, 620, -.6]] : [[15, 3400, -1.8], [17, 1300, -1.2], [18, 800, -.6]];
   lop.forEach(([z, k, y], i) => { const [m, a0, b0, a1, b1] = o(z, k), t = lop[i + 1] && o(lop[i + 1][0], lop[i + 1][1]);
     for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) { if (t && a * m >= t[1] * t[0] && b * m >= t[2] * t[0] && (a + 1) * m <= (t[3] + 1) * t[0] && (b + 1) * m <= (t[4] + 1) * t[0]) continue;
-      ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${b}/${a}`, T => { T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 8; const x = a * m - N, yy = N - b * m, q = [[x, yy], [x + m, yy], [x + m, yy - m], [x, yy - m]].map(p => qua(...p)), g = new THREE.BufferGeometry();
+      ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${b}/${a}`, T => { toNuoc(T, z, a, b); T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 8; const x = a * m - N, yy = N - b * m, q = [[x, yy], [x + m, yy], [x + m, yy - m], [x, yy - m]].map(p => qua(...p)), g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(q.flatMap(p => [p[0], y, p[1]]), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 2, 0, 2, 1]);
         const o = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: T })); o.receiveShadow = true; NV.add(o); ve() }) } }) }
 let cayM = []; // cây ngoài ranh dự án chỉ hiện khi tắt vệ tinh

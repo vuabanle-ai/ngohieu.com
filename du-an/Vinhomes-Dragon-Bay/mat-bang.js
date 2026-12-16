@@ -27,7 +27,7 @@ export default async function (map, opt) {
       to(P.dat, '#e7e8e6'); net(P.dat, '#a9adab', .6);
       g.setLineDash([3.2, 3.2]); g.lineCap = 'butt'; P.duong.forEach(p => net(p, '#fff', .75)); g.setLineDash([]); g.lineCap = 'round';
       P.he.forEach(p => { to(p, '#f8f1dd'); net(p, '#8d8a7c', .4) }); P.dai.forEach(p => { to(p, '#d3e0ae'); net(p, '#8d8a7c', .4) });
-      P.ho.forEach(p => { to(p, '#e3eaf3'); net(p, '#6b7480', .7) });
+      P.ho.forEach(p => { to(p, '#54a5d8'); net(p, '#6b7480', .7) });
       const tron = t => { g.beginPath(); g.arc(t[3], t[4], t[5], 0, 7); if (t[0]) { g.fillStyle = t[0]; g.fill() } g.strokeStyle = t[1]; g.lineWidth = Math.max(t[2], px(.5)); g.stroke() };
       P.ve.forEach(x => { if (x[0]) to(x[3], x[0]); net(x[3], x[1], x[2]) }); D.tron.forEach(tron);
       P.khoi.forEach(x => to(x[1], x[0])); to(P.club, '#efe6da');

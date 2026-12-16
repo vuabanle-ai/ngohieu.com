@@ -23,7 +23,7 @@ map.attributionControl.setPrefix(false);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
 let MB = null, dam = 1; // lớp mặt bằng vẽ nét, chỉ nạp khi bấm nút Mặt bằng
-const hienMB = async () => { MB ??= await (await import('./mat-bang.js?v=1')).default(map, { pane: 'mb', bounds: D.khung, minZoom: 13, maxZoom: 21, keepBuffer: 1 }); MB.setOpacity(dam); xemMB ? MB.addTo(map) : MB.remove() };
+const hienMB = async () => { MB ??= await (await import('./mat-bang.js?v=2')).default(map, { pane: 'mb', bounds: D.khung, minZoom: 13, maxZoom: 21, keepBuffer: 1 }); MB.setOpacity(dam); xemMB ? MB.addTo(map) : MB.remove() };
 let chon = null, xemMB = false; const loc = { u: null, t: null, h: null, v: null };
 const hop = c => (loc.u == null || khu(c) === loc.u) && (loc.t == null || nhomMT(c.k) === loc.t) && (loc.h == null || nhomH(c) === loc.h) && (loc.v == null || c.v === loc.v);
 const kieu = c => {

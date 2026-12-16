@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { toNuoc } from '/assets/mat-nuoc.js?v=1';
 const PTG = { ZC: {} };   // The Gallery: chưa có bảng hàng đại lý, không dựng phiếu tính giá
 {
 // ===== Sa bàn 2D Vinhomes The Gallery – 148 Giảng Võ, Ba Đình: 199 căn thấp tầng thương mại (Gum · Soho · Ginza) =====
@@ -75,7 +76,7 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.15));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 500); scene.add(sun);
 
 // nền: mặt bằng 3D tiện ích của CĐT (đã căn khớp từng căn với TMB v3), mờ dần ở mép để hoà vào ảnh vệ tinh xung quanh
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=4`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=4`, 0, 1]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=5`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=5`, 0, 1]];
 let nTex = 0; const TEXS = [];
 const MASK = new THREE.TextureLoader().load('mask-gallery.png?v=1');
 for (const [f, u0, uw] of parts) {
@@ -102,7 +103,7 @@ function loadSat(T) {
   T.st = 1; satLoading++;
   const [z, x, y] = T.key.split('/');
   satL.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, tex => {
-    satLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.minFilter = THREE.LinearMipmapLinearFilter;
+    satLoading--; toNuoc(tex, z, x, y); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.minFilter = THREE.LinearMipmapLinearFilter;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(T.cs.flatMap(([a, b]) => [a, 0, b]), 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);

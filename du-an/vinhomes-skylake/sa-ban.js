@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {K,CX,CY,W as RW,HH as RH,H1,H,LOI,NHAN,DE,VX,VY,veTinh as vtm,TREES} from './hinh-hoc.js?v=1';
+import { toNuoc } from '/assets/mat-nuoc.js?v=1';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"S2-2505A":{"tt":"con|check|ban","gia":4200}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, không đưa tên đại lý.
 const tai=(u,o)=>fetch(u,o).then(r=>r.json()),G='nen-skylake.webp?v=1';
 const [DATA,MB,QF]=await Promise.all([tai('du-lieu.json?v=1'),tai('mat-bang.json?v=1'),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);
@@ -40,7 +41,7 @@ const mb=nen('nen-op.webp?v=1',true);let mb0=null,veTinh=true;
 if(!tinh){const ld=new T.TextureLoader;ld.setCrossOrigin('anonymous');
  const vung=(z,n)=>{const q=2**(18-z),cx=Math.floor((VX+400/256)/q),cy=Math.floor((VY+294/256)/q);return{q,cx,cy,k:[(cx-n)*q,(cy-n)*q,(cx+n+1)*q,(cy+n+1)*q]}};
  for(const[z,n,y,tr]of[[15,2,-1.1,17],[17,3,-.8,18],[18,3,-.45,0]]){const{q,cx,cy}=vung(z,n),k=tr&&vung(tr,3).k,N=z==15?2:8;
-  for(let i=cx-n;i<=cx+n;i++)for(let j=cy-n;j<=cy+n;j++)if(!(k&&i*q>=k[0]&&j*q>=k[1]&&(i+1)*q<=k[2]&&(j+1)*q<=k[3]))ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+  for(let i=cx-n;i<=cx+n;i++)for(let j=cy-n;j<=cy+n;j++)if(!(k&&i*q>=k[0]&&j*q>=k[1]&&(i+1)*q<=k[2]&&(j+1)*q<=k[3]))ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,t=>{toNuoc(t,z,i,j);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
    const P=[],U=[],I=[],g=new T.BufferGeometry;for(let b=0;b<=N;b++)for(let a=0;a<=N;a++){const p=vtm(((i+a/N)*q-VX)*256,((j+b/N)*q-VY)*256);P.push(X(p),y,Z(p));U.push(a/N,1-b/N);if(a<N&&b<N){const o=b*(N+1)+a;I.push(o,o+N+1,o+1,o+1,o+N+1,o+N+2)}}
    g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);
    VT.add(new T.Mesh(g,new T.MeshBasicMaterial({map:t,side:T.DoubleSide})));ve()})}}

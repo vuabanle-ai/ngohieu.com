@@ -1,3 +1,4 @@
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=1';
 // Sa bàn Vinhomes Thăng Long (Nam An Khánh, Hà Nội) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 816 lô {m mã tuyến-số, k loại lk|sh|sl|dl, u phân khu, n mẫu nhà, h hướng phía đường theo mã (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng]}
 // duong: tim đường {k mã, t tên, m màu, r rộng mét, p điểm}. Chế độ Mặt bằng vẽ nền, đường, lô, số nhà bằng canvas nên phóng to mấy cũng nét.
@@ -26,7 +27,7 @@ const gia = g => g >= 1000 ? so0(Math.round(g / 10) / 100) + ' tỷ' : so0(g) + 
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map);
 map.attributionControl.setPrefix(false);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
+lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
 let chon = null, xemMB = false; const loc = { k: null, u: null, h: null, n: null };
 const hop = c => (loc.k == null || c.k === loc.k) && (loc.u == null || c.u === loc.u) && (loc.h == null || nhomH(c.h) === loc.h) && (loc.n == null || c.n === loc.n);

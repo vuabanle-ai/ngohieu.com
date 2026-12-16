@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {K,CX,CY,H1,H,layout,OFFICE,TREES} from './hinh-hoc.js?v=2';
+import { toNuoc } from '/assets/mat-nuoc.js?v=1';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"S6A0812":{"tt":"con|check|ban","gia":4200}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, không đưa tên đại lý.
 const tai=(u,o)=>fetch(u,o).then(r=>r.json()),G='nen-symphony.webp?v=1';
 const [DATA,MB,QF]=await Promise.all([tai('du-lieu.json?v=2'),tai('mat-bang.json?v=2'),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);
@@ -39,7 +40,7 @@ if(!tinh){const R0=20037508.342789244,X0=11790693.3,Y0=2397674.6,px=(x,y)=>{cons
  const ld=new T.TextureLoader;ld.setCrossOrigin('anonymous');
  const vung=(z,n)=>{const m=2*R0/2**z,cx=Math.floor((X0+R0)/m),cy=Math.floor((R0-Y0)/m);return{m,cx,cy,k:[(cx-n)*m,(cy-n)*m,(cx+n+1)*m,(cy+n+1)*m]}};
  for(const[z,n,y,tr]of[[16,3,-1,18],[18,3,-.7,19],[19,3,-.4,0]]){const{m,cx,cy}=vung(z,n),k=tr&&vung(tr,3).k;
-  for(let i=cx-n;i<=cx+n;i++)for(let j=cy-n;j<=cy+n;j++)if(!(k&&i*m>=k[0]&&j*m>=k[1]&&(i+1)*m<=k[2]&&(j+1)*m<=k[3]))ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+  for(let i=cx-n;i<=cx+n;i++)for(let j=cy-n;j<=cy+n;j++)if(!(k&&i*m>=k[0]&&j*m>=k[1]&&(i+1)*m<=k[2]&&(j+1)*m<=k[3]))ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`,t=>{toNuoc(t,z,i,j);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
    const x0=i*m-R0,y0=R0-j*m,q=[[x0,y0],[x0+m,y0],[x0+m,y0-m],[x0,y0-m]].map(p=>px(...p)),g=new T.BufferGeometry;
    g.setAttribute('position',new T.Float32BufferAttribute(q.flatMap(p=>[X(p),y,Z(p)]),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);
    VT.add(new T.Mesh(g,new T.MeshBasicMaterial({map:t,side:T.DoubleSide})));ve()})}}

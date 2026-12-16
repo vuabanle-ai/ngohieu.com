@@ -46,3 +46,8 @@
 - Không dùng AI phóng to ảnh có mã căn, diện tích: dễ vẽ sai số. Chữ mờ mà đã có dữ liệu thì vẽ lại bằng canvas (xem `net` trong du-an/vinhomes-marina/sa-ban.js).
 - Trang hiện ảnh nhẹ thì phải khai bản nét: `<img src="ban-nhe.webp" data-net="ban-net.jpg">` và nạp `<script src="/assets/net-anh.js?v=1" defer></script>`; script tự đổi sang bản nét khi màn hình cần hoặc khi khách chụm tay phóng to.
 - Bản vẽ rất lớn (trên khoảng 6.000px) thì cắt ô như Ocean Park 2, 3 và Hạ Long Xanh (thư mục tiles/, net/).
+
+## Hồ nước trên ảnh vệ tinh phải màu xanh nước (anh Hiếu yêu cầu 16/12/2026)
+- Mọi sa bàn có lớp vệ tinh Esri: hồ, ao phải tô xanh màu nước bằng `assets/mat-nuoc.js` (viền hồ theo toạ độ web mercator, dùng chung cho mọi dự án).
+- Three.js: gọi `toNuoc(texture, z, x, y)` ngay đầu hàm nhận ô ảnh (ảnh lấy theo bbox thì `toNuocKhung(texture, [x0,y0,x1,y1])`). Leaflet: dùng `lopVeTinh(L, url, opts)` thay cho `L.tileLayer`.
+- Dự án mới: thêm viền hồ quanh dự án vào mảng `HO`, rồi tăng `?v=` của mat-nuoc.js ở mọi nơi nạp. Sông, biển giữ nguyên ảnh chụp.

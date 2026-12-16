@@ -385,6 +385,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 <div id="zoom" role="dialog" aria-label="Xem ảnh lớn"><div class="zst"><img id="zoomImg" alt="Ảnh phóng to" draggable="false"></div><button id="zoomX" class="zx" type="button">✕ Đóng</button><div class="zz"><button type="button" id="zzi" aria-label="Phóng to">+</button><button type="button" id="zzo" aria-label="Thu nhỏ">−</button><button type="button" id="zzr" aria-label="Về vừa màn hình">⟲</button><button type="button" id="zzq" class="q" aria-label="Thoát">✕</button></div><div class="zh">Kéo để di chuyển · chụm 2 ngón hoặc chạm đúp để phóng to</div></div>
 
 <script type="module">
+import { toNuocKhung } from '/assets/mat-nuoc.js?v=1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -909,7 +910,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  const SAT = new THREE.Group(); SAT.visible = false; scene.add(SAT);
  const LAT0 = 20.95936, LON0 = 105.85999, RE = 6378137, MX = RE * LON0 * Math.PI / 180, MY = RE * Math.log(Math.tan(Math.PI / 4 + LAT0 * Math.PI / 360)), KM = 1 / Math.cos(LAT0 * Math.PI / 180);
  const satTile = (G, px, y, ro) => { const h = G * KM, u = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${MX - h},${MY - h},${MX + h},${MY + h}&bboxSR=3857&imageSR=3857&size=${px},${px}&format=jpg&f=image`;
-  const t = new THREE.TextureLoader().setCrossOrigin('anonymous').load(u, () => { renderer.shadowMap.needsUpdate = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const t = new THREE.TextureLoader().setCrossOrigin('anonymous').load(u, tx => { toNuocKhung(tx, [MX - h, MY - h, MX + h, MY + h]); renderer.shadowMap.needsUpdate = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * G, 2 * G), new THREE.MeshBasicMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: ro, polygonOffsetUnits: ro })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = -ro; SAT.add(m); };
  satTile(2400, 2048, -0.6, 3); satTile(650, 2048, -0.3, 1);
  { const sh2 = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), mat(0x6d7a5c)); sh2.rotation.x = -Math.PI / 2; sh2.position.y = -1; SAT.add(sh2); }

@@ -251,6 +251,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 <div id="zoom"><button id="zoomX" type="button">Đóng</button><img id="zoomImg" alt="Ảnh phóng to"></div>
 
 <script type="module">
+import { toNuocKhung } from '/assets/mat-nuoc.js?v=1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -478,12 +479,12 @@ async function init3d() {
  const out = new THREE.Mesh(new THREE.PlaneGeometry(SAT, SAT), sat); out.rotation.x = -Math.PI / 2; out.position.y = -.08; scene.add(out);
  const ld = new THREE.TextureLoader(); ld.setCrossOrigin('anonymous');
  ld.load('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11777058.1,2400542.6,11778558.1,2402042.6&bboxSR=3857&imageSR=3857&size=2048,2048&format=jpg&f=image',
-  tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; sat.map = tx; sat.color.setHex(0xffffff); sat.needsUpdate = true }, undefined, () => {});
+  tx => { toNuocKhung(tx, [11777058.1,2400542.6,11778558.1,2402042.6]); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; sat.map = tx; sat.color.setHex(0xffffff); sat.needsUpdate = true }, undefined, () => {});
  // vùng rộng 9 × 9 km: Ciputra, sông Hồng, cầu Nhật Tân, Hồ Tây (tâm lệch 1,8 km Đông, 0,8 km Bắc so với dự án)
  const BIG = 8400, big = new THREE.MeshLambertMaterial({ color: 0x9db58f });
  const bg = new THREE.Mesh(new THREE.PlaneGeometry(BIG, BIG), big); bg.rotation.x = -Math.PI / 2; bg.position.set(1680, -.2, -747); scene.add(bg);
  ld.load('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11775108.1,2397592.6,11784108.1,2406592.6&bboxSR=3857&imageSR=3857&size=4096,4096&format=jpg&f=image',
-  tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; big.map = tx; big.color.setHex(0xffffff); big.needsUpdate = true }, undefined, () => {});
+  tx => { toNuocKhung(tx, [11775108.1,2397592.6,11784108.1,2406592.6]); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; big.map = tx; big.color.setHex(0xffffff); big.needsUpdate = true }, undefined, () => {});
  const fog = new THREE.Mesh(new THREE.RingGeometry(BIG * .74, 30000, 64), new THREE.MeshLambertMaterial({ color: 0x8fa786 })); fog.rotation.x = -Math.PI / 2; fog.position.set(1680, -.3, -747); scene.add(fog);
  scene.fog = new THREE.Fog(0xcfe0ee, 2500, 11000);
  // nhãn định hướng (vị trí theo tọa độ thật)

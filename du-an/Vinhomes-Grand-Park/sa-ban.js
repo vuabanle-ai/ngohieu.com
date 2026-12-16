@@ -4,6 +4,7 @@
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"OS1-12.05":{"tt":"con|check|ban","gia":5200,"dt":54,"loai":"1PN+"}}} – mã căn = mã tòa + "-" + tầng.số căn; gia tính theo triệu. Không đưa tên đại lý.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { toNuoc } from '/assets/mat-nuoc.js?v=1';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => r.json());
 const [D, Q] = await Promise.all([tai('du-lieu.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
@@ -30,7 +31,7 @@ const VT = new THREE.Group(); sc.add(VT); let TMB;
 { const ld = new THREE.TextureLoader(); ld.setCrossOrigin('anonymous'); const r = Math.PI / 180, C = Math.cos(10.84 * r), K = 111319.49;
   const X = (a, z) => (a / 2 ** z * 360 - 180 - 106.84) * K * C, Y = (b, z) => (10.84 - Math.atan(Math.sinh(Math.PI * (1 - 2 * b / 2 ** z))) / r) * K * .9934;
   const A = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z), B = (lat, z) => Math.floor((1 - Math.asinh(Math.tan(lat * r)) / Math.PI) / 2 * 2 ** z);
-  let coNet = false; const co = {}, o = (z, a, b, l) => { const k = z + '/' + b + '/' + a; if (co[k]) return; co[k] = 1; ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${k}`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; VT.add(tam4([[X(a, z), Y(b, z)], [X(a + 1, z), Y(b, z)], [X(a + 1, z), Y(b + 1, z)], [X(a, z), Y(b + 1, z)]], t, l, false)); if (z === 18) { coNet = true; ctl.dispatchEvent({ type: 'change' }) } ve() }) };
+  let coNet = false; const co = {}, o = (z, a, b, l) => { const k = z + '/' + b + '/' + a; if (co[k]) return; co[k] = 1; ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${k}`, t => { toNuoc(t, z, a, b); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; VT.add(tam4([[X(a, z), Y(b, z)], [X(a + 1, z), Y(b, z)], [X(a + 1, z), Y(b + 1, z)], [X(a, z), Y(b + 1, z)]], t, l, false)); if (z === 18) { coNet = true; ctl.dispatchEvent({ type: 'change' }) } ve() }) };
   const lop = (z, w, n, e, s, l) => { for (let a = A(w, z); a <= A(e, z); a++) for (let b = B(n, z); b <= B(s, z); b++) o(z, a, b, l) };
   lop(14, 106.80, 10.875, 106.885, 10.805, -55); lop(16, 106.826, 10.851, 106.857, 10.829, -54);
   // phóng gần: nạp thêm ô ảnh nét quanh chỗ đang xem; tổng mặt bằng mờ dần vì bản gốc chỉ rộng 2.000 điểm ảnh

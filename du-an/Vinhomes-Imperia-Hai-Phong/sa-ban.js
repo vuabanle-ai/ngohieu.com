@@ -1,3 +1,4 @@
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=1';
 // Sa bàn Vinhomes Imperia Hải Phòng trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 1.513 lô {m mã, k loại lk|bh|sl|dl, u phân khu, h hướng phía đường (độ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d m² đất theo bản vẽ, e m² đất ước tính từ ranh, x mẫu nhà, s m² sàn}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"VEN04-05":{"tt":"con|check|ban","gia":13400,"dt":144}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.
@@ -20,7 +21,7 @@ const gia = g => g >= 1000 ? so0(Math.round(g / 10) / 100) + ' tỷ' : so0(g) + 
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map);
 map.attributionControl.setPrefix(false);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
+lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('mb').style.zIndex = 350;
 const MB = L.imageOverlay('mat-bang-ve-tinh.webp?v=1', D.khung, { pane: 'mb' });
 const MAUBV = { lk: '#f2c14b', bh: '#5fe0e4', sl: '#ffb092', dl: '#ff8350' }, MAUMNC = { sl: '#ffc766', dl: '#fff08a' }; // màu bản vẽ, khu Monaco tô riêng
