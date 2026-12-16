@@ -59,3 +59,8 @@
 
 ## Ẩn dự án chưa có thông tin (anh Hiếu yêu cầu 16/12/2026)
 - Dự án chưa có sa bàn và chưa có ảnh không hiện trên trang chủ, trang Dự án. assets/projects.js tự lọc (TAT_CA là danh sách đủ, PROJECTS là danh sách hiện). Mỗi dự án chỉ khai một dòng: khi dựng sa bàn cho dự án đã có tên sẵn thì sửa dòng cũ, không thêm dòng mới.
+
+## Mã căn, diện tích không được che layout (anh Hiếu yêu cầu 16/12/2026)
+- MỌI mặt bằng tầng (sa bàn 3D cắt tầng, bản vẽ 2D, ảnh phóng to): mã căn, diện tích, giá đặt NGOÀI mép tòa, có đường gióng vào căn, như Gamuda Central Park. Không in chữ lên giữa căn, không phủ màu đặc làm mất nét bản vẽ.
+- Dùng chung `assets/nhan-ngoai.js` (cách gọi ghi ở đầu tệp). 3D: `NhanNgoai.tao(khung, { chon })` rồi `dat(...)`, `xep(...)` sau mỗi lần vẽ. 2D: nạp script với `data-phang="#plan"`, tự nhận svg và nhãn `.lb`, `.pl`, `<text>`.
+- Trang mới có mặt bằng căn hộ phải nạp tệp này. Sửa tệp thì tăng `?v=` ở mọi trang nạp.

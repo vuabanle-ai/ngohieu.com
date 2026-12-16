@@ -65,20 +65,22 @@
 
   function tao(khung, { chon, boQua = '' } = {}) {
     const lop = document.createElement('div'), svg = document.createElementNS(NS, 'svg'); lop.className = 'nn-lop'; lop.setAttribute('aria-hidden', 'true'); lop.append(svg); khung.append(lop);
-    let khoa = null, T = [], vat = [], vatT = -1e9, dn = null;
+    let khoa = null, T = [], vat = [], vatT = -1e9, dn = null, chuaDo = false, cu = null;
+    document.fonts?.ready.then(() => { chuaDo = true; if (cu && T.length) api.xep(cu) });
     const docVat = () => { const t = performance.now(); if (t - vatT < 400) return; vatT = t; const m = khung.getBoundingClientRect(); vat = [];
       const goc = khung.closest('.bc-san') || khung.parentElement, xet = e => { for (const c of e.children) { if (c === lop || c === khung || c.tagName === 'CANVAS' || c.tagName === 'STYLE' || c.tagName === 'SCRIPT' || (boQua && c.matches(boQua))) continue; const q = c.getBoundingClientRect(); if (c.contains(khung)) { continue } if (!q.width || !q.height || q.right < m.left || q.left > m.right || q.bottom < m.top || q.top > m.bottom) continue; const s = getComputedStyle(c); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0) continue; if (q.width > m.width * .8 && q.height > m.height * .5) { xet(c); continue } if (q.width > m.width * .8 && s.backgroundColor === 'rgba(0, 0, 0, 0)') { xet(c); continue } vat.push([q.left - m.left - 3, q.top - m.top - 3, q.right - m.left + 3, q.bottom - m.top + 3]) } };
       xet(khung); if (goc && goc !== khung && goc !== document.body) xet(goc) };
     if (chon) { khung.addEventListener('pointerdown', e => { dn = e.isPrimary ? [e.clientX, e.clientY] : null }, true); khung.addEventListener('pointerup', e => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 7) return; const m = khung.getBoundingClientRect(), x = e.clientX - m.left, y = e.clientY - m.top; for (const t of T) for (const u of t.ds) if (u.r && Math.abs(x - u.r[0]) < (u.r[2] ? u.w2 : u.w) / 2 + 4 && Math.abs(y - u.r[1]) < (u.r[2] ? u.h2 : u.h) / 2 + 4) { const ma = u.ma; setTimeout(() => chon(ma), 0); return } }, true) }
-    return {
+    const api = {
       // nhom: mảng căn của một tầng, hoặc mảng nhiều tòa [[…], […]]
       dat(k, nhom, nen) { if (k === khoa) return; khoa = k; lop.querySelectorAll('.nn').forEach(e => e.remove()); svg.textContent = ''; T = []; if (!nhom || !nhom.length) return; if (!Array.isArray(nhom[0])) nhom = [nhom];
         for (const ds0 of nhom) { const ds = ds0.filter(u => u.p && u.p.length > 2); if (!ds.length) continue; const S = san(ds, nen && ((x, y) => nen.some(p => trong(p, x, y)))); for (const u of ds) { u.e = dung(u); u.v = document.createElementNS(NS, 'path'); u.v.setAttribute('class', `nn-v ${u.tt || ''}${u.on ? ' on' : ''}${u.mo ? ' mo' : ''}`); svg.append(u.v); lop.append(u.e) } ds.sort((a, b) => (b.uu || 0) - (a.uu || 0)); T.push({ ds, S }) } for (const t of T) t.ds.forEach(do2) },
       chon(ma) { for (const t of T) for (const u of t.ds) { const o = u.ma === ma; u.e.classList.toggle('on', o); u.v.classList.toggle('on', o) } },
       doLai() { for (const t of T) t.ds.forEach(do2) },
-      xep(chieu) { if (!T.length) return; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - 3, u.r[1] - H / 2 - 3, u.r[0] + W / 2 + 3, u.r[1] + H / 2 + 3]) } dat1(u) } } },
+      xep(chieu) { if (!T.length || !khung.clientWidth) return; if (!T[0].ds[0].w || chuaDo) { chuaDo = false; for (const t of T) t.ds.forEach(do2) } cu = chieu; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - 3, u.r[1] - H / 2 - 3, u.r[0] + W / 2 + 3, u.r[1] + H / 2 + 3]) } dat1(u) } } },
       get thieu() { return T.flatMap(t => t.ds.filter(u => !u.r).map(u => u.ten)) }
     };
+    return api;
   }
 
   // ---------- mặt bằng 2D ----------
@@ -92,7 +94,7 @@
     const cu = nha.__nn; if (cu) { cu.forEach(e => e.remove()) } nha.__nn = null;
     const khoi = img ? nha : svg; khoi.style.margin = khoi.style.width = khoi.style.maxWidth = khoi.style.minWidth = ''; khoi.style.boxSizing = 'border-box';
     const W0 = khoi.getBoundingClientRect().width, ch = khoi.parentElement, cs = getComputedStyle(ch), trai = khoi.getBoundingClientRect().left - ch.getBoundingClientRect().left - ch.clientLeft + ch.scrollLeft - parseFloat(cs.paddingLeft), giua = Math.max(0, trai);
-    const dat = (t, r, b, l) => { khoi.style.maxWidth = 'none'; khoi.style.minWidth = '0'; khoi.style.width = W0 - l - r + 'px'; khoi.style.margin = `${t}px 0 ${b}px ${giua + l}px` }; nha.classList.add('nn-phang');
+    const dat = (t, r, b, l) => { khoi.style.maxWidth = 'none'; khoi.style.minWidth = '0'; khoi.style.width = W0 - l - r + 'px'; khoi.style.margin = `${t}px ${giua + r}px ${b}px ${giua + l}px` }; nha.classList.add('nn-phang');
     let le = [40, 40, 40, 40], ds = null, vach = null;
     const tinhLai = () => {
       dat(...le); const R = svg.getBoundingClientRect(), N = nha.getBoundingClientRect(); if (!R.width) return null;
