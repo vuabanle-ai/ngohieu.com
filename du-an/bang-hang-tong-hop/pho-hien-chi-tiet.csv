@@ -109,11 +109,9 @@ TC1-37,Check hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9095430664,,,Giá tr�
 TC1-37,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
 TC1-37,Check hàng,EC,,LK,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá vat: 559.082.591; Giá chư vat: 8.493.878.680,
 TC1-37,Check hàng,MD,Độc quyền,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,Giá trước vat + kpbt: 8.493.878.680; Tttđ tạm tính: 9.048.000.000; Ngày cập nhật giá: 20.261.126.000.000,https://drive.google.com/drive/folders/1dyb4nCoRLV-_36fI8Qr0ZC5usqnOUFBy?usp=drive_link
-TC1-37,Check hàng,MG,Độc quyền,LK- Xẻ khe,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9374093589,Tttđ: 9.048.714.331,https://drive.google.com/file/d/1QJ_-3Y3eZn5_oCigdypj7yljmuCKde63/view?usp=drive_link
 TC1-37,Check hàng,MVQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
 TC1-37,Check hàng,NSL,Độc quyền,,,,,,,,,,
 TC1-37,Check hàng,NSLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-37,Check hàng,SSM,Độc quyền,LK xẻ khe,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9048714331,Giá trước vat: 8.493.878.680; Giá 70% 18t: 9.374.093.589; Giá 70% 24t: 9.792.438.349; Giá 70% 36t: 10.861.541.620,https://drive.google.com/drive/folders/1gqDzR8BNXs6veM2TF3YRpbOVUxXhwtP9?usp=drive_link
 TC1-37,Check hàng,THP,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095430664,8351000000,9374000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.505.300.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.812.200.000,
 TC1-37,Check hàng,VHS,,LK,Thô,112.0,259.5,Tây,8493878680,8351473065,9374093589,Giá gồm vat và kpbt: 9.095.430.664; Giá thanh toán tiến độ: 9.048.714.331,https://drive.google.com/file/d/1K33aNYkFHQxOTeAPqxDhefrHm9QJ2_MM/view?usp=drivesdk
 TC1-37,Check hàng,VIC,Độc quyền,LK,,112.0,259.5,,8493878680,,9095430664,Ttc: 559.082.591,
