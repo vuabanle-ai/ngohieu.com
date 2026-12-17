@@ -2,7 +2,7 @@
 // Mỗi kiểu hình căn của một tòa là một InstancedMesh, mỗi tầng một bản sao. Căn duplex dựng riêng tầng dưới và tầng trên.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=8';
+import { toNuoc } from '/assets/mat-nuoc.js?v=10';
 const FH = 3.3, Y0 = 5.5, RAD = Math.PI / 180;                    // tầng 1 cao 5,5 m (trần shophouse), các tầng trên dựng minh họa 3,3 m
 export const caoDo = n => n <= 1 ? 0 : Y0 + (n - 2) * FH;
 export const MAU = { con: 0x1fc56c, check: 0xf5b21c, ban: 0x7f858c };

@@ -1,4 +1,4 @@
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=8';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=10';
 // Sa bàn Vincom Shophouse Royal Park (Nam Đông Hà, Quảng Trị) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json do tools/build_royal_park.py dựng: 515 căn {m mã, u phân khu P|H|M, k sh|gc|bt, d diện tích đất, x tổng DT xây dựng (đúng số in trên sơ đồ chủ đầu tư, KHÔNG làm tròn), r đường, h hướng phía đường (độ), p hình nhà, c tâm, t [góc chữ, dài, rộng mét]}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"HG01-33":{"tt":"con|check|ban","gia":4500}}} – gia tính theo triệu. KHÔNG đưa tên đại lý.
