@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "16:35 17/12/2026",
+"updated": "17:31 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1840,18 +1840,6 @@
 "bg": {
 "tts": 31257804579,
 "vay": 34580665049
-}
-},
-"NT2-85": {
-"src": [
-"Bighomes"
-],
-"loai": "Biệt thự song lập- thô giãn xây",
-"dtxd": "338.4",
-"gia": 33675189366,
-"bg": {
-"tts": 31409000000,
-"vay": 33523000000
 }
 },
 "NT2-87": {
@@ -11890,6 +11878,13 @@
 "dtxd": "338.4",
 "tcbg": "Thô có thang",
 "gia": 32516536370
+},
+"NT2-85": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Biệt thự song lập- thô giãn xây",
+"dtxd": "338.4",
+"gia": 33675189366
 },
 "NT3-12": {
 "since": "17/12/2026",
