@@ -195,7 +195,7 @@ const facade = (() => {
   box(5 * CW_, 0, CW_ * 3, CH_, '#ffffff');
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   // mặt tiền thật cắt từ ảnh phối cảnh CĐT theo từng mẫu nhà — hàng 2 của atlas
-  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=2';
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=3';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -739,7 +739,7 @@ for (const [n, t, d, p] of TI) { const [x, z] = PX(p), el = addLabel('ti', '', x
 // ---------- album tiện ích / mẫu nhà: bến du thuyền, clubhouse, biệt thự đảo BT300 ----------
 let GAL = null;
 async function openGal(k) {
-  if (!GAL) GAL = await fetch('gal/gal.json?v=4').then(r => r.json()).catch(() => ({})); const g = GAL[k]; if (!g) return;
+  if (!GAL) GAL = await fetch('gal/gal.json?v=5').then(r => r.json()).catch(() => ({})); const g = GAL[k]; if (!g) return;
   let el = $('gal'); if (!el) { el = document.createElement('div'); el.id = 'gal'; document.body.appendChild(el);
     el.addEventListener('click', e => { if (e.target === el || e.target.closest('.x')) el.classList.remove('show'); const t = e.target.closest('[data-i]'); if (t) show(+t.dataset.i); const r = e.target.closest('[data-g]'); if (r) openGal(r.dataset.g) });
     addEventListener('keydown', e => { if (!el.classList.contains('show')) return; if (e.key === 'Escape') el.classList.remove('show'); if (e.key === 'ArrowRight') show(el._i + 1); if (e.key === 'ArrowLeft') show(el._i - 1) }) }
@@ -815,13 +815,14 @@ const VIEWS = {
   'mo-ban': () => zoneView(ZORD)
 };
 for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
+VIEWS.thucte = () => openGal('thucte');
 VIEWS.alumi = (mo = true) => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, innerWidth < 700 ? 1000 : 560); if (mo) openBH() };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const RZ = data.meta.rzones || [];
   RZ.forEach(([n, x, z], i) => { VIEWS['r-' + i] = () => flyTo(X(x), Z(z), 900, .85) });
   $('chips').innerHTML = (MODE === 'alumi' ? '<button data-v="alumi" class="on">📋 Bảng hàng Alumi</button><button data-v="toan-canh">Toàn dự án Alluvia</button><button data-v="onsen">Phân khu Onsen</button>'
-      : `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>` + (towers.length ? '<button data-v="alumi">Căn hộ Alumi</button>' : ''))
+      : `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>` + (towers.length ? '<button data-v="alumi">Căn hộ Alumi</button>' : '') + '<button data-v="thucte">📷 Ảnh thực tế</button>')
     + ZORD.map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
     + RZ.map(([n], i) => `<button class="soon" data-v="r-${i}" title="Phân khu ${n}">${n.split(" · ")[0]}<small>chưa mở bán</small></button>`).join('')
     + `<select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option>${p}</option>`).join('')}</select>`;
