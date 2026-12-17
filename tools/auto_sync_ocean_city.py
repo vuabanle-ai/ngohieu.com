@@ -30,6 +30,7 @@ SKIP_TAB = re.compile(r'THÔNG SỐ|THONG SO|DIỆN TÍCH|DIEN TICH|GIỎ|BANK|S
                       r'NGƯỜI NƯỚC NGOÀI|NNN|TMDV|\(CŨ\)|\bCŨ\b|CSBH|CHÍNH SÁCH|PTG|PHIẾU|NHẬN TIỀN|NỘP TIỀN|TRC|KHÔNG ÁP DỤNG|TCBG|BÀN GIAO|FULLTON|131 CĂN|QŨY 131|QUỸ HOÀN THIỆN|HT OCP2|CHÉO|CHEO', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
 VER = 8
+NGUONG_RIENG = 30   # số căn tối đa 1 đại lý đăng riêng trước khi coi là bất thường
 
 
 def norm_code(t):
@@ -237,10 +238,15 @@ def main():
         if srcs and not srcs <= ok:                  # nguồn cũ lỗi -> chưa kết luận
             avail[c] = q; continue
         sold.setdefault(c, {**{k: q[k] for k in ('loai', 'dt', 'gia') if k in q}, 'since': today, 'why': 'không còn trên bảng hàng đại lý'})
-    # anh Hiếu 17/12/2026: căn chỉ 1 đại lý đăng (thường là quỹ lưu, không phải bảng hàng) -> check hàng, không tính còn hàng
-    for c in list(avail):
-        if len(set(avail[c].get('src', []))) < 2:
-            check[c] = {**avail.pop(c), 'why': 'chỉ 1 đại lý đăng, cần check lại'}
+    # anh Hiếu 17/12/2026: 1 đại lý không thể đăng riêng quá 30 căn -> các căn đó chuyển check hàng và báo anh qua Telegram
+    rieng = {}
+    for c, q in avail.items():
+        ss = set(q.get('src', []))
+        if len(ss) == 1: rieng.setdefault(next(iter(ss)), []).append(c)
+    canh_bao = {d: len(cs) for d, cs in sorted(rieng.items()) if len(cs) > NGUONG_RIENG}
+    for d in canh_bao:
+        for c in rieng[d]:
+            check[c] = {**avail.pop(c), 'why': f'đại lý đăng riêng {canh_bao[d]} căn (bất thường), cần check lại'}
     for c, q in ban_info.items():                    # ghi kèm giá/thông số cho căn đã bán nếu còn thiếu
         if c in sold:
             for k in ('loai', 'dt', 'dtxd', 'tcbg', 'gia'):
@@ -251,6 +257,14 @@ def main():
     out = {'ver': VER, 'updated': now.strftime('%H:%M %d/%m/%Y'), 'nguon': 'Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG',
            'doc_duoc': sorted(ok), 'available': dict(sorted(avail.items())), 'check': dict(sorted(check.items())), 'sold': dict(sorted(sold.items()))}
     changed = {k: prev.get(k) for k in ('available', 'check', 'sold')} != {k: out[k] for k in ('available', 'check', 'sold')}
+    out['canh_bao'] = canh_bao
+    if changed and canh_bao != (prev.get('canh_bao') or {}) and canh_bao:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import telegram
+            telegram.send('⚠️ Ocean City: đại lý đăng riêng quá nhiều căn (có thể là quỹ lưu, không phải bảng hàng)\n'
+                          + '\n'.join(f'• {d}: {n} căn' for d, n in canh_bao.items())
+                          + '\nCác căn này đang để CHECK HÀNG trên sa bàn. Anh xem lại tab nào của đại lý cần bỏ.')
+        except Exception as e: print('Telegram lỗi:', e)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(('THAY ĐỔI' if changed else 'KHÔNG ĐỔI'), f'còn {len(avail)} · check {len(check)} · đã bán {len(sold)} · đọc được {len(ok)}/{len(CFG["nguon"])} nguồn')
 
