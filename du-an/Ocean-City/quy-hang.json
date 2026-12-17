@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:16 17/12/2026",
+"updated": "09:21 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -14692,49 +14692,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"ĐĐD-48": {
-"src": [
-"Phúc Lộc",
-"SSM",
-"Tân Hương Phát",
-"VHS",
-"VSL",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "112.0",
-"dtxd": "330.7",
-"tcbg": "Thô",
-"huong": "ĐN",
-"bg": {
-"tts": 16617000000,
-"vay": 18581000000
-},
-"quy": "Độc quyền Tân Hương Phát",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 19930418031,
-"tcbg": "Bàn giao thô - có thang"
-},
-{
-"src": "Phúc Lộc",
-"gia": 19930418031,
-"tcbg": "Thô"
-},
-{
-"src": "SSM",
-"gia": 19930418031,
-"tcbg": "Shophouse"
-},
-{
-"src": "VHS",
-"gia": 19930418031,
-"tcbg": "Bàn giao thô - có thang"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, Đất Việt bôi đỏ"
-},
 "ĐĐD-68": {
 "src": [
 "Home Plus",
@@ -21749,6 +21706,14 @@
 "dt": "80.0",
 "tcbg": "Thô",
 "gia": 23073000000
+},
+"ĐĐD-48": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S, Bighomes, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, Đất Việt",
+"loai": "Shophouse",
+"dtxd": "330.7",
+"tcbg": "Thô",
+"gia": 19930418031
 },
 "ĐĐD-70": {
 "loai": "Shophouse",
