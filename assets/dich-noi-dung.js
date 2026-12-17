@@ -4544,5 +4544,20 @@ window.NN_ND = {
 "Gọi thêm: chả trứng, trứng ốp la": ["Add-on: egg meatloaf, fried egg", "추가: 계란 미트로프, 계란프라이", "加点：蛋肉饼、煎蛋", "追加：卵入りミートローフ、目玉焼き"],
 "Gọi thêm: lạp xưởng": ["Add-on: Chinese sausage", "추가: 중국식 소시지", "加点：腊肠", "追加：中華ソーセージ"],
 "Sườn cốt lết / đùi gà / ba rọi / thịt đầu giòn nướng": ["Grilled pork cutlet / chicken thigh / pork belly / crispy pork jowl (side)", "단품 구이: 돼지 커틀릿 / 닭다리 / 삼겹살 / 항정살", "单点烤肉：猪排 / 鸡腿 / 五花肉 / 脆猪颈肉", "単品焼き：豚カツレツ / 鶏もも / 豚バラ / 豚トロ"],
-"Trà đá / trà chanh / đá me": ["Iced tea / lemon tea / tamarind drink", "아이스티 / 레몬티 / 타마린드 음료", "冰茶 / 柠檬茶 / 罗望子饮", "アイスティー / レモンティー / タマリンドドリンク"]
+"Trà đá / trà chanh / đá me": ["Iced tea / lemon tea / tamarind drink", "아이스티 / 레몬티 / 타마린드 음료", "冰茶 / 柠檬茶 / 罗望子饮", "アイスティー / レモンティー / タマリンドドリンク"],
+"Bò húc / bia": ["Red Bull / beer", "레드불 / 맥주", "红牛 / 啤酒", "レッドブル / ビール"],
+"Có bàn ngoài hiên · ảnh anh Hiếu chụp 17/12/2026": ["Outdoor seating · photo by Mr. Hiếu, 17/12/2026", "야외 테이블 있음 · 히에우 씨 촬영 2026/12/17", "设有户外座位 · 照片由Hiếu先生拍摄于2026/12/17", "屋外席あり · ヒエウ氏撮影 2026/12/17"],
+"Có bàn, ô dù ngoài hiên · ảnh anh Hiếu chụp 17/12/2026": ["Outdoor tables with umbrellas · photo by Mr. Hiếu, 17/12/2026", "야외 파라솔 테이블 · 히에우 씨 촬영 2026/12/17", "户外遮阳伞座位 · 照片由Hiếu先生拍摄于2026/12/17", "パラソル付き屋外席 · ヒエウ氏撮影 2026/12/17"],
+"Cơ sở 2 của Chaebols (cơ sở 1: 4 Nguyễn Hữu Huân, Hoàn Kiếm) · cạnh Cơm Tấm 1983": ["Chaebols branch 2 (branch 1: 4 Nguyễn Hữu Huân, Hoàn Kiếm) · next to Cơm Tấm 1983", "Chaebols 2호점 (1호점: 4 Nguyễn Hữu Huân, 호안끼엠) · Cơm Tấm 1983 옆", "Chaebols 第2分店（第1分店：还剑郡 Nguyễn Hữu Huân 4号）· 位于 Cơm Tấm 1983 旁", "Chaebols 2号店（1号店：ホアンキエム区 Nguyễn Hữu Huân 4番地）· Cơm Tấm 1983 の隣"],
+"Cơm ba rọi, bì, chả": ["Grilled pork belly rice with pork skin and egg meatloaf", "삼겹살 구이 덮밥 + 돼지껍질채, 계란찜", "烤五花肉碎米饭配猪皮丝、蛋肉饼", "豚バラ焼きの砕き米ご飯（豚皮・卵ミートローフ付き）"],
+"Cơm thịt đầu giòn đầy đủ": ["Crispy pork jowl rice, full set", "바삭한 항정살 덮밥 풀세트", "脆皮猪颈肉碎米饭（全套）", "カリカリ豚トロご飯 フルセット"],
+"Cơm thịt đầu giòn đặc biệt": ["Crispy pork jowl rice, special", "바삭한 항정살 덮밥 스페셜", "脆皮猪颈肉碎米饭（特别版）", "カリカリ豚トロご飯 スペシャル"],
+"Cơm thịt đầu giòn, bì, chả": ["Crispy pork jowl rice with pork skin and egg meatloaf", "바삭한 항정살 덮밥 + 돼지껍질채, 계란찜", "脆皮猪颈肉碎米饭配猪皮丝、蛋肉饼", "カリカリ豚トロご飯（豚皮・卵ミートローフ付き）"],
+"Cơm tấm gà, bì, chả": ["Chicken broken rice with pork skin and egg meatloaf", "닭고기 껌땀 + 돼지껍질채, 계란찜", "鸡肉碎米饭配猪皮丝、蛋肉饼", "鶏肉の砕き米ご飯（豚皮・卵ミートローフ付き）"],
+"Gọi thêm: tóp mỡ, mỡ hành, cơm thêm, bì thính": ["Extras: pork cracklings, scallion oil, extra rice, shredded pork skin", "추가: 돼지비계 튀김, 파기름, 밥 추가, 돼지껍질채", "加点：猪油渣、葱油、加饭、猪皮丝", "追加：豚の脂かす、ネギ油、ご飯追加、豚皮の和え物"],
+"Nước suối": ["Bottled water", "생수", "矿泉水", "ミネラルウォーター"],
+"Trà ô long đậm vị": ["Rich oolong tea", "진한 우롱차", "浓香乌龙茶", "濃厚ウーロン茶"],
+"Trà đá": ["Iced tea", "아이스티", "冰茶", "アイスティー"],
+"Đá me, trà chanh, Coca / Pepsi": ["Tamarind drink, lemon tea, Coke / Pepsi", "타마린드 음료, 레몬티, 콜라 / 펩시", "罗望子饮、柠檬茶、可乐 / 百事", "タマリンドドリンク、レモンティー、コーラ / ペプシ"],
+"Đồ dùng mẹ & bé, quần áo trẻ em (Chaebols, Nous)": ["Mother & baby goods, children's clothing (Chaebols, Nous)", "엄마와 아기 용품, 아동복 (Chaebols, Nous)", "母婴用品、童装（Chaebols、Nous）", "ママ＆ベビー用品、子ども服（Chaebols、Nous）"]
 };
