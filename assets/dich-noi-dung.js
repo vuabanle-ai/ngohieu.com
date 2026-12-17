@@ -4529,5 +4529,20 @@ window.NN_ND = {
 "Phòng trà": ["Tea room", "찻집", "茶馆", "茶館"],
 "Spa, thẩm mỹ": ["Spa, beauty care", "스파, 피부 미용", "水疗、美容", "スパ、美容"],
 "Sân cầu lông, sân chơi trẻ em": ["Badminton court, playground", "배드민턴장, 어린이 놀이터", "羽毛球场、儿童游乐场", "バドミントンコート、子どもの遊び場"],
-"Thiết bị gia dụng nhà bếp": ["Kitchen appliances", "주방 가전", "厨房电器", "キッチン家電"]
+"Thiết bị gia dụng nhà bếp": ["Kitchen appliances", "주방 가전", "厨房电器", "キッチン家電"],
+"45.000 – 85.000đ (giá theo menu ngày 17/12/2026)": ["45,000 – 85,000 VND (prices per menu photographed 17/12/2026)", "45,000 – 85,000동 (2026.12.17 촬영 메뉴 기준 가격)", "45,000 – 85,000越南盾（按2026年12月17日拍摄的菜单价格）", "45,000〜85,000ドン（2026年12月17日撮影のメニュー価格）"],
+"Cơm tấm sườn nướng, ba rọi nướng, thịt đầu giòn nướng, cơm tấm gà; bì, chả trứng, lạp xưởng": ["Saigon broken rice with grilled pork chop, grilled pork belly, crispy grilled pork jowl or chicken; shredded pork skin, egg meatloaf, Chinese sausage", "사이공식 껌떰: 돼지갈비구이, 삼겹살구이, 바삭한 항정살구이, 닭고기; 돼지껍질채, 계란 미트로프, 중국식 소시지", "西贡碎米饭：烤排骨、烤五花肉、脆烤猪颈肉、鸡肉；猪皮丝、蛋肉饼、腊肠", "サイゴン式コムタム：豚スペアリブ焼き、豚バラ焼き、カリカリ豚トロ焼き、鶏肉；豚皮、卵入りミートローフ、中華ソーセージ"],
+"Cơm sườn": ["Broken rice with grilled pork chop", "돼지갈비구이 껌떰", "烤排骨碎米饭", "豚スペアリブ焼きのコムタム"],
+"Cơm sườn, bì, chả": ["Pork chop rice with pork skin & egg meatloaf", "갈비, 돼지껍질, 미트로프 껌떰", "排骨、猪皮、蛋肉饼碎米饭", "スペアリブ・豚皮・ミートローフのコムタム"],
+"Cơm sườn đầy đủ / đặc biệt": ["Pork chop rice – full / special", "갈비 껌떰 – 풀세트 / 스페셜", "排骨碎米饭 – 全套 / 特别", "スペアリブのコムタム – フル / スペシャル"],
+"Cơm ba rọi": ["Broken rice with grilled pork belly", "삼겹살구이 껌떰", "烤五花肉碎米饭", "豚バラ焼きのコムタム"],
+"Cơm ba rọi đầy đủ / đặc biệt": ["Pork belly rice – full / special", "삼겹살 껌떰 – 풀세트 / 스페셜", "五花肉碎米饭 – 全套 / 特别", "豚バラのコムタム – フル / スペシャル"],
+"Cơm thịt đầu giòn": ["Broken rice with crispy grilled pork jowl", "바삭한 항정살구이 껌떰", "脆烤猪颈肉碎米饭", "カリカリ豚トロ焼きのコムタム"],
+"Cơm thịt đầu giòn đầy đủ / đặc biệt": ["Crispy pork jowl rice – full / special", "항정살 껌떰 – 풀세트 / 스페셜", "脆猪颈肉碎米饭 – 全套 / 特别", "豚トロのコムタム – フル / スペシャル"],
+"Cơm tấm gà": ["Broken rice with grilled chicken", "닭고기구이 껌떰", "烤鸡碎米饭", "鶏肉焼きのコムタム"],
+"Cơm tấm gà đầy đủ / đặc biệt": ["Chicken broken rice – full / special", "닭고기 껌떰 – 풀세트 / 스페셜", "鸡肉碎米饭 – 全套 / 特别", "鶏肉のコムタム – フル / スペシャル"],
+"Gọi thêm: chả trứng, trứng ốp la": ["Add-on: egg meatloaf, fried egg", "추가: 계란 미트로프, 계란프라이", "加点：蛋肉饼、煎蛋", "追加：卵入りミートローフ、目玉焼き"],
+"Gọi thêm: lạp xưởng": ["Add-on: Chinese sausage", "추가: 중국식 소시지", "加点：腊肠", "追加：中華ソーセージ"],
+"Sườn cốt lết / đùi gà / ba rọi / thịt đầu giòn nướng": ["Grilled pork cutlet / chicken thigh / pork belly / crispy pork jowl (side)", "단품 구이: 돼지 커틀릿 / 닭다리 / 삼겹살 / 항정살", "单点烤肉：猪排 / 鸡腿 / 五花肉 / 脆猪颈肉", "単品焼き：豚カツレツ / 鶏もも / 豚バラ / 豚トロ"],
+"Trà đá / trà chanh / đá me": ["Iced tea / lemon tea / tamarind drink", "아이스티 / 레몬티 / 타마린드 음료", "冰茶 / 柠檬茶 / 罗望子饮", "アイスティー / レモンティー / タマリンドドリンク"]
 };
