@@ -31,6 +31,7 @@ SKIP_TAB = re.compile(r'THÔNG SỐ|THONG SO|DIỆN TÍCH|DIEN TICH|GIỎ|BANK|S
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
 VER = 8
 NGUONG_RIENG = 30   # số căn tối đa 1 đại lý đăng riêng trước khi coi là bất thường
+DL_LON = {'Mayhomes', 'VHS', 'VSL'}   # anh Hiếu xác nhận 17/12/2026: đại lý lớn, nhiều căn riêng là hợp lý
 
 
 def norm_code(t):
@@ -243,7 +244,7 @@ def main():
     for c, q in avail.items():
         ss = set(q.get('src', []))
         if len(ss) == 1: rieng.setdefault(next(iter(ss)), []).append(c)
-    canh_bao = {d: len(cs) for d, cs in sorted(rieng.items()) if len(cs) > NGUONG_RIENG}
+    canh_bao = {d: len(cs) for d, cs in sorted(rieng.items()) if len(cs) > NGUONG_RIENG and d not in DL_LON}
     for d in canh_bao:
         for c in rieng[d]:
             check[c] = {**avail.pop(c), 'why': f'đại lý đăng riêng {canh_bao[d]} căn (bất thường), cần check lại'}
