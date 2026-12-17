@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "21:56 16/12/2026",
+"updated": "08:16 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -14891,18 +14891,16 @@
 "VSL",
 "Đất Việt"
 ],
-"loai": "SH",
-"dt": "112",
+"loai": "Shophouse",
+"dt": "112.0",
 "dtxd": "330.7",
-"tcbg": "Thô có thang",
-"huong": "Đông Nam",
-"gia": 19930418031,
+"tcbg": "Thô",
+"huong": "ĐN",
 "bg": {
-"tttd": 17957087730,
-"tts": 16618026240,
-"vay": 18581983100
+"tts": 16617000000,
+"vay": 18581000000
 },
-"quy": "Độc quyền SSM, Tân Hương Phát",
+"quy": "Độc quyền Tân Hương Phát",
 "offers": [
 {
 "src": "Đất Việt",
@@ -14917,7 +14915,7 @@
 {
 "src": "SSM",
 "gia": 19930418031,
-"tcbg": "Thô có thang"
+"tcbg": "Shophouse"
 },
 {
 "src": "VHS",
@@ -14930,7 +14928,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Thời Đại, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Thời Đại, Đất Việt bôi đỏ"
 },
 "ĐĐD-68": {
 "src": [
