@@ -186,5 +186,7 @@ if __name__ == '__main__':
     for url in CU + ['/quan-tri/']:
         if os.path.exists(F(url)) and not re.search(r'noindex', bo(doc(url))):
             ghi(url, bo(doc(url)).replace('</head>', '<!-- SEO --><meta name="robots" content="noindex,follow"><!-- /SEO -->\n</head>', 1))
+    import anh_the; anh_the.chay()
+    subprocess.run(['node', 'tools/the_trang_chu.js'], check=True)   # ghi sẵn thẻ dự án vào trang chủ
     co_bai = bai_viet.chay(); ds = lam_du_an(); khu = danh_ba(); trang_chung(ds, co_bai, khu)
     print(len(ds), 'dự án,', len(co_bai), 'bài tổng quan, sitemap', sitemap(), 'trang'); kiem_tra()

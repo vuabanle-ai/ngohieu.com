@@ -95,3 +95,8 @@
 ## Vinhomes Golden Avenue Móng Cái (18/12/2026)
 - Sa bàn mới có phân khu Asia Vibe (tên cũ New York), 746 căn, dựng bằng `tools/build_golden_avenue.py` từ `tools/golden-avenue-lo.json`. Sơ đồ chủ đầu tư in nhầm 14 nhãn, đã sửa theo thứ tự dãy, danh sách ghi ở đầu script.
 - Zen Harmony, Grand Europa chưa có sơ đồ phân lô. Chưa có nguồn bảng hàng: tab "MGC" trong CHECK ĐL HUONG là Masteri Grand Coast, KHÔNG phải Móng Cái.
+
+## Trang chủ không được nhảy bố cục (18/12/2026)
+- Thẻ dự án ở trang chủ được ghi sẵn trong index.html bằng `tools/the_trang_chu.js` (tools/seo.py tự gọi). KHÔNG sửa tay các thẻ trong `#featSap`, `#featBan`, `#featCN`, `#featKhac`. Đổi mẫu thẻ hay cách chia nhóm thì sửa đoạn `// <THE>` trong index.html rồi chạy `python3 tools/seo.py`.
+- Ảnh thẻ trang chủ dùng bản nhẹ trong `assets/the/`, do `tools/anh_the.py` tự tạo từ `img` trong projects.js (cần Pillow; máy chủ GitHub không có thì thẻ dùng ảnh gốc, nên chạy `python3 tools/seo.py` ở máy có Pillow khi thêm dự án hoặc đổi ảnh).
+- Khối mới nào vẽ bằng JavaScript phải có sẵn nội dung hoặc chừa sẵn chiều cao, để chỉ số CLS dưới 0,1.
