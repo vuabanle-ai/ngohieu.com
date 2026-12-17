@@ -40,10 +40,10 @@ function veTang(){
   for(const t of TK){const o=H.nhom[t].find(n=>n.t.includes(S.f)).o,g=Q.tang[t].find(n=>n.t.includes(S.f));
     o.forEach((h,i)=>{if(!h)return;const c=g.c[i];if(!c)return;
       if(c[0]==='-'){a+=`<path class="u vo" d="${h.d}" fill="#d9cfc8"/>`;b+=`<text x="${h.x}" y="${h.y-9}" font-size="15">Duplex</text><text x="${h.x}" y="${h.y+10}" font-size="13">tầng trên</text>`;return}
-      const ma=`${t}-${p2(S.f)}-${c[0]}`,[st,e]=lay(ma),mo=(S.toa&&S.toa!==t)||!hop(ma)?' mo':'',trang=st==='con'||st==='ban'?' s':'',gia=(st==='con'||st==='check')&&e.gia;
+      const ma=`${t}-${p2(S.f)}-${c[0]}`,[st,e]=lay(ma),mo=(S.toa&&S.toa!==t)||!hop(ma)?' mo':'',trang=mo?'':st==='con'||st==='ban'?' s':'',gia=(st==='con'||st==='check')&&e.gia;
       a+=`<path class="u ${st}${mo}${ma===S.ma?' on':''}" data-m="${ma}" d="${h.d}"${st==='na'?` fill="${MAU[c[1]]}"`:''} tabindex="${st==='na'?-1:0}" role="button" aria-label="${ma}, ${c[1]}, ${TT[st]}"><title>${ma}</title></path>`;
       const r=h.r,hep=r<30,k=hep?17:22;
-      b+=`<text class="${trang}${mo}" x="${h.x}" y="${h.y-(hep?8:11)}" font-size="${k}">${c[0]}</text><text class="${trang}${mo}" x="${h.x}" y="${h.y+(hep?10:13)}" font-size="${gia?(hep?14:19):(hep?12:15)}">${gia?ty(gia,hep?1:2):st==='ban'?'Đã bán':st==='check'?'Check':c[1].replace(' thang máy riêng','+').replace('3PN+','3PN L')}</text>`})}
+      b+=`<text class="${trang}${mo}" x="${h.x}" y="${h.y-(hep?8:11)}" font-size="${k}">${c[0]}</text><text class="${trang}${mo}" x="${h.x}" y="${h.y+(hep?10:13)}" font-size="${gia?(hep?14:19):(hep?12:15)}">${gia?ty(gia,hep?1:2):st==='ban'?'Đã bán':st==='check'?'Check':so(c[2])+' m²'}</text>`})}
   $('gc').innerHTML=a+b;
   const n=CO.filter(m=>CAN[m].f===S.f).length;$('tieu').innerHTML=`Tầng ${S.f}<small>${n?`${n} căn trong bảng hàng`:'Chưa có căn trong bảng hàng'}</small>`;
   document.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',+x.dataset.f===S.f));

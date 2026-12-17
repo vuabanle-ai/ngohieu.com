@@ -38,7 +38,7 @@ function lopCan(f, hl, gon) {
 // mã căn, diện tích, giá nằm ngoài mép tòa, có đường gióng vào căn (assets/nhan-ngoai.js)
 let NN2 = null;
 function nhan2() { const v = $('v2'); NN2 ||= NhanNgoai.tao(v, { chon: ma => mo(ma) }); const ds = Object.entries(MB.can).filter(([t]) => !toa || t.startsWith(toa));
-  NN2.dat([tang, chon, toa, chiCon, lan, Q.updated].join('|'), ds.map(([t, u]) => { const ma = maCua(t, tang), c = can(ma), ban = c.st === 'con' || c.st === 'check'; return { ma, ten: t, phu: c.gia && c.st !== 'ban' ? ty(c.gia) + ' tỷ' : c.st === 'ban' ? 'Đã bán' : '', tt: stL(c) === 'ngoai' ? '' : c.st, mo: (chiCon && !ban) || (tap && !tap.has(ma)), on: ma === chon, uu: ma === chon ? 9 : c.st === 'con' ? 5 : c.st === 'check' ? 4 : c.st === 'ban' ? 2 : 1, p: u.p } }), MB.loi);
+  NN2.dat([tang, chon, toa, chiCon, lan, Q.updated].join('|'), ds.map(([t, u]) => { const ma = maCua(t, tang), c = can(ma), ban = c.st === 'con' || c.st === 'check'; return { ma, ten: ma, phu: m2(c.dt || u.tt) + (c.gia && c.st !== 'ban' ? `</i><i>${ty(c.gia)} tỷ` : c.st === 'ban' ? '</i><i>Đã bán' : ''), tt: stL(c) === 'ngoai' ? '' : c.st, mo: chiCon && !ban, on: ma === chon, uu: ma === chon ? 9 : c.st === 'con' ? 5 : c.st === 'check' ? 4 : c.st === 'ban' ? 2 : 1, p: u.p } }), MB.loi);
   const r = khung2(); NN2.xep(p => [(p[0] - VB.x) / VB.w * r.width, (p[1] - VB.y) / VB.h * r.height]) }
 const VB = { x: 0, y: 0, w: 4000, h: 1315 }; let net = false, henN = 0;
 const khung2 = () => $('v2').getBoundingClientRect();
@@ -47,7 +47,7 @@ function datVB() { const s = $('v2').firstElementChild; if (!s) return; s.setAtt
 function vua2(t) {                                                   // đưa cả dãy hoặc 1 tòa vào vừa khung nhìn
   const r = khung2(); if (!r.width) return; let x0 = 0, x1 = 4000, y0 = 0, y1 = MB.h;
   const ds = Object.entries(MB.can).filter(([k]) => !t || k.startsWith(t)).flatMap(([, u]) => u.p); x0 = Math.min(...ds.map(p => p[0])) - 40; x1 = Math.max(...ds.map(p => p[0])) + 40; y0 = Math.min(...ds.map(p => p[1])) - 40; y1 = Math.max(...ds.map(p => p[1])) + 40;
-  const tren = r.width < 700 ? 110 : 64, duoi = 100, a = r.width / Math.max(120, r.height - tren - duoi), k = Math.max(x1 - x0, (y1 - y0) * a) / r.width;
+  const tren = r.width < 700 ? 150 : 170, duoi = 100, a = r.width / Math.max(120, r.height - tren - duoi), k = Math.max(x1 - x0, (y1 - y0) * a) / r.width;
   VB.w = r.width * k; VB.h = r.height * k; VB.x = (x0 + x1 - VB.w) / 2; VB.y = (y0 + y1) / 2 - (tren + (r.height - tren - duoi) / 2) * k; datVB();
 }
 function ve2() {

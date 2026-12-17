@@ -12,7 +12,7 @@ const MAU = { 'Studio': '--stu', '1PN': '--p1', '1PN+': '--p1p', '2PN': '--p2', 
 const LOAI = Object.keys(MAU), THU = '01 02 03 05A 05 06 08A 08 09 10 11 12 12A 15A 15 16 18A 18 19 20 21 22'.split(' ');
 const TI = [['Hồ Wonder Wave Park', 1900, 800, 2], ['Bãi cát ven hồ', 1300, 672, 2], ['Bể bơi Olympic 50 m', 1115, 493], ['Bể bơi trẻ em', 1043, 420], ['Bể bơi vô cực', 1790, 480], ['Công viên nước', 1606, 425], ['Pickleball', 838, 248], ['Bóng rổ', 2066, 235], ['Futsal mini', 2114, 235], ['Thảm cỏ trung tâm', 610, 395], ['Quảng trường', 1310, 372], ['Vườn thú cưng', 1322, 222], ['Suối cảnh quan', 1510, 245], ['Hồ cảnh quan', 2290, 455], ['Sân chơi nước', 470, 482], ['Bãi cỏ đón khách', 2240, 385]];
 const TT = { con: 'Còn hàng', check: 'Check admin', ban: 'Đã bán' };
-let MB, Q = { available: {}, check: {}, sold: {} }, toa = 'L1', tang = '12', chon = null, loc = 'all', nhin = 'all', qT = 'all', qL = 'all', qS = 'all', het = false, tap = null; // tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
+let MB, Q = { available: {}, check: {}, sold: {} }, toa = 'L1', tang = '12', chon = null, loc = 'all', nhin = 'all', qT = 'all', qL = 'all', qS = 'all', het = false, tap = null, lanL = 0; // tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
 let G = null, b3 = false, cat = false; // lớp 3D; đang xem 3D; đang cắt tầng (3D)
 
 const nhomT = (k, t) => MB[k].nhom.find(n => n.t.includes(t)), dsT = k => MB[k].nhom.flatMap(n => n.t).sort(), maCan = (k, t, c) => `${k}-${t}-${c}`;
@@ -59,11 +59,11 @@ function veNhan() {
 }
 // mã căn ngoài mép tòa
 let N = null; const chieu = p => [p[0] * V.k + V.x, p[1] * V.k + V.y];
-const dsNhan = (k, t) => { const [a, x, y] = DAT[k]; return nhomT(k, t).o.filter(u => u.c).map(u => { const ma = maCan(k, t, u.c), s = tinh(ma); return { ma, ten: u.c, phu: gt(ma) || (s === 'ban' ? 'Đã bán' : phu(u)), tt: s, uu: ma === chon ? 9 : s === 'con' ? 4 : s === 'check' ? 3 : 1, on: ma === chon, mo: loc !== 'all' && u.l !== loc, p: u.s.map(([p, q]) => [p * a + x, q * a + y]) } }) };
+const dsNhan = (k, t) => { const [a, x, y] = DAT[k]; return nhomT(k, t).o.filter(u => u.c).map(u => { const ma = maCan(k, t, u.c), s = tinh(ma); return { ma, ten: ma, phu: dt(u) + (gt(ma) ? `</i><i>${gt(ma)}` : s === 'ban' ? '</i><i>Đã bán' : ''), tt: tap && !tap.has(ma) ? '' : s, uu: ma === chon ? 9 : s === 'con' ? 4 : s === 'check' ? 3 : 1, on: ma === chon, mo: loc !== 'all' && u.l !== loc, p: u.s.map(([p, q]) => [p * a + x, q * a + y]) } }) };
 function datNhan() {
-  if (!window.NhanNgoai) return; N ||= NhanNgoai.tao(box, { chon: ma => moCan(ma), boQua: '#lop' });
+  if (!window.NhanNgoai) return; N ||= NhanNgoai.tao(box, { xa: 30, le: 1, chon: ma => moCan(ma), boQua: '#lop' });
   if (!coToa() || (b3 && !cat)) { N.dat('khong', []); return b3 && G.ve() }
-  const [a, x, y] = DAT[nhin], T = MB[nhin]; N.dat([nhin, tang, loc, chon, Q.updated].join(), dsNhan(nhin, tang), [T.nen, ...T.loi, vien(nhin).split(' ').map(p => p.split(',').map(Number))].map(s => s.map(([p, q]) => [p * a + x, q * a + y]))); b3 ? G.ve() : henXep();
+  const [a, x, y] = DAT[nhin], T = MB[nhin]; N.dat([nhin, tang, loc, chon, lanL, Q.updated].join(), dsNhan(nhin, tang), [T.nen, ...T.loi, vien(nhin).split(' ').map(p => p.split(',').map(Number))].map(s => s.map(([p, q]) => [p * a + x, q * a + y]))); b3 ? G.ve() : henXep();
 }
 let hx = 0; const henXep = () => { if (!hx) hx = requestAnimationFrame(() => { hx = 0; if (N && !b3 && coToa()) N.xep(chieu) }) };
 
@@ -193,7 +193,7 @@ $('srch').onsubmit = e => {
 };
 let rong = 0; new ResizeObserver(() => { if (!MB) return; const f = D.documentElement.classList.contains('tmh-bat'); if (Math.abs(box.clientWidth - rong) > 40 || f !== !!box.dataset.full) { rong = box.clientWidth; box.dataset.full = f ? '1' : ''; if (G) G.co(); toiKhung() } else { if (G) G.co(); ap() } }).observe(box);
 
-LocCan.tao({ khung: '#khung', can: () => MB ? LocCan.tuQuy(Q) : [], chon: ma => moCan(ma), loc: t => { tap = t; veSan() } });
+LocCan.tao({ khung: '#khung', can: () => MB ? LocCan.tuQuy(Q) : [], chon: ma => moCan(ma), loc: t => { tap = t; lanL++; veSan() } });
 
 /* ---------- dữ liệu ---------- */
 const lay = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() });

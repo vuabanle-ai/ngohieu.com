@@ -90,3 +90,4 @@
 - Thanh tự tìm chỗ trống, tự thu thành nút "Lọc căn" trên điện thoại, tự ẩn khi bảng hàng dưới 5 căn. Mục nào bảng hàng thiếu số liệu (dưới 60% số căn) thì tự ẩn, không điền số đoán. Hướng lấy từ bảng hàng hoặc sơ đồ chủ đầu tư qua hàm bù của `LocCan.tuQuy`.
 - Sa bàn chỉ tô màu căn khớp: 3D `S3.loc(Set)` hoặc biến `tap` trong từng trang. Dự án mới phải nối cả phần này.
 - Sửa loc-can.js thì tăng `?v=` ở mọi trang nạp.
+- **Không bao giờ ẩn thông số khi lọc** (anh Hiếu nhắc 17/12/2026): mặt bằng tầng luôn đủ nhãn mọi căn gồm mã đầy đủ tòa-tầng-căn (Y3-40-10), diện tích, giá; không phủ trắng hay làm mờ căn khác. Lọc chỉ để TÔ SÁNG căn khớp, căn không khớp giữ nhãn nền trắng. Làm mẫu: du-an/Lumiere-Essence-Peak/sa-ban.js (`dungNhan`).

@@ -1,5 +1,5 @@
 // Sa bàn 2D Lumière Essence Peak cho máy không có WebGL: mặt bằng tầng của chủ đầu tư trên nền mặt bằng tổng thể, nhãn căn nằm ngoài mép tòa (assets/nhan-ngoai.js).
-import '/assets/nhan-ngoai.js?v=3';
+import '/assets/nhan-ngoai.js?v=4';
 const $=i=>document.getElementById(i),tai=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json());
 const [H,Q]=await Promise.all([tai('hinh-3d.json?v=1'),tai('quy-hang.json')]);
 const TOA={Y2:'Peak I',Y3:'Peak II'},TK=Object.keys(TOA),TT={con:'Còn hàng',check:'Check admin',ban:'Đã bán',na:'Không có trong bảng hàng'};
@@ -23,8 +23,8 @@ function veTang(){let a='';const ds=[];
   for(const t of TK){const T=H.toa[t],N=T.nhom.find(n=>n.t.includes(S.f));a+=`<path d="${d10(T.bao)}" fill="#f4f2ec" stroke="#1d2023" stroke-width="3"/>`;if(!N)continue;
     const[p,q,,r]=u10(T.khung);a+=`<image href="mb/${N.mb}.webp?v=1" x="${p[0]}" y="${p[1]}" width="${q[0]-p[0]}" height="${r[1]-p[1]}" preserveAspectRatio="none"/>`;const D=[];
     N.o.forEach((o,i)=>{const c=O[t][S.f][i];if(!c||c[0]==='-')return;const ma=`${t}-${p2(S.f)}-${c[0]}`,[st,e]=lay(ma),mo=(S.toa&&S.toa!==t)||!hop(ma);
-      a+=`<path class="u ${mo?'mo':''}${ma===S.ma?' on':''}" data-m="${ma}" d="${d10(o.p)}" style="fill:${mo?'#fff':MC[st]||'#fff'};fill-opacity:${mo?.6:st==='na'?0:.22};stroke:${ma===S.ma?'#e31b23':'#22262a'};stroke-width:${ma===S.ma?7:2}" tabindex="${st==='na'?-1:0}" role="button" aria-label="${ma}, ${c[1]}, ${TT[st]}"><title>${ma}</title></path>`;
-      D.push({ma,ten:c[0],phu:st==='na'?so(c[3])+' m²':st==='ban'?'Đã bán':e.gia||e.vay?ty(e.gia||e.vay,2):st==='con'?'Còn':'Check',tt:ma===S.ma?st+' on':st==='na'?'':st,uu:st==='na'?3:1,mo,p:u10(o.p)})});ds.push(D)}
+      a+=`<path class="u${ma===S.ma?' on':''}" data-m="${ma}" d="${d10(o.p)}" style="fill:${MC[st]||'#fff'};fill-opacity:${mo||st==='na'?0:.22};stroke:${ma===S.ma?'#e31b23':'#22262a'};stroke-width:${ma===S.ma?7:2}" tabindex="${st==='na'?-1:0}" role="button" aria-label="${ma}, ${c[1]}, ${TT[st]}"><title>${ma}</title></path>`;
+      D.push({ma,ten:ma,phu:so(c[3])+' m²'+(st==='na'?'':'</i><i>'+(st==='ban'?'Đã bán':e.gia||e.vay?ty(e.gia||e.vay,2):st==='con'?'Hỏi giá':'Check admin')),tt:ma===S.ma?st+' on':mo||st==='na'?'':st,uu:st==='na'?3:1,p:u10(o.p)})});ds.push(D)}
   $('gc').innerHTML=a;NN.dat([S.f,S.toa,S.lan,S.ma].join(),ds);ap();
   const n=CO.filter(m=>CAN[m].f===S.f).length;$('tieu').innerHTML=`Tầng ${S.f}<small>${n?`${n} căn trong bảng hàng`:'Chưa có căn trong bảng hàng'}</small>`;
   document.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',+x.dataset.f===S.f));
