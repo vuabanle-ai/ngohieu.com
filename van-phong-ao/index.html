@@ -293,7 +293,7 @@ async function aiCatchUp(){
   if(!t||!a||a.kind!=='ai'||t.state==='done'||t.state==='cancel')continue;
   const last=(t.thread||[]).slice(-1)[0];
   if(!t.result&&(t.state==='todo'||t.state==='doing')){await aiDoTask(t,a);await wait(13000)}
-  else if(last&&last.by!==a.id&&last.type!=='create'&&last.type!=='submit'&&last.type!=='file'&&last.type!=='fdel'&&last.type!=='edit'&&(byId(last.by)||{}).kind!=='ai'){await aiReply(t,a);await wait(13000)}
+  else if(last&&last.by!==a.id&&last.type!=='create'&&last.type!=='submit'&&last.type!=='assign'&&last.type!=='file'&&last.type!=='fdel'&&last.type!=='edit'&&(byId(last.by)||{}).kind!=='ai'){await aiReply(t,a);await wait(13000)}
  }
  aiCatchUp.on=0;aiCatchUp.done=1;
 }
@@ -420,8 +420,8 @@ $('fv').addEventListener('click',e=>{if(e.target===$('fv')||e.target.closest('[d
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fv').hidden){e.stopImmediatePropagation();fvClose()}},true);
 /* Giữ chữ đang gõ dở ở form giao việc khi bảng tự cập nhật (ví dụ lúc đang chọn tệp). */
 const DRAFT={};
-const dKey=f=>f.id==='tf'?'tf':f.dataset.quick?'q_'+f.dataset.quick:f.dataset.ai?'a_'+f.dataset.ai:f.dataset.tform==='desc'?'d_'+f.dataset.tid:'';
-function draftSave(){$('pv').querySelectorAll('form').forEach(f=>{const k=dKey(f);if(!k)return;const v={};let any=0;for(const e of f.elements){if(!e.name||e.type==='file')continue;v[e.name]=e.value;if(e.tagName!=='SELECT'&&e.value!==e.defaultValue)any=1}const d=f.closest('details');if(any)DRAFT[k]={v,open:d&&d.open};else delete DRAFT[k]})}
+const dKey=f=>f.id==='tf'?'tf':f.dataset.quick?'q_'+f.dataset.quick:f.dataset.ai?'a_'+f.dataset.ai:f.dataset.tform==='desc'?'d_'+f.dataset.tid:f.dataset.tform==='assign'?'g_'+f.dataset.tid:'';
+function draftSave(){$('pv').querySelectorAll('form').forEach(f=>{const k=dKey(f);if(!k)return;const v={};let any=0;for(const e of f.elements){if(!e.name||e.type==='file')continue;v[e.name]=e.value;if(e.tagName!=='SELECT'?e.value!==e.defaultValue:e.name==='to'&&e.value!==f.dataset.cur)any=1}const d=f.closest('details');if(any)DRAFT[k]={v,open:d&&d.open};else delete DRAFT[k]})}
 /* Form có thể đã được vẽ lại trong lúc tải tệp: xoá cả bản nháp lẫn form đang hiện. */
 function fReset(f){const k=dKey(f);f.reset();delete DRAFT[k];$('pv').querySelectorAll('form').forEach(g=>{if(dKey(g)===k)g.reset()})}
 function draftLoad(){$('pv').querySelectorAll('form').forEach(f=>{const k=dKey(f),s=DRAFT[k],d=f.closest('details');if(s){for(const n in s.v)if(f.elements[n])f.elements[n].value=s.v[n]}if(d&&((s&&s.open)||(k==='tf'&&(PF.tf.length||UPS.tf))))d.open=true;const b=f.querySelector('[data-att]');if(b&&UPS[b.dataset.att])attDraw(b.dataset.att)})}
@@ -932,7 +932,7 @@ function approveForm(t,label){
  ${ld?`<p class="note" style="color:#ffc24d;margin:0">Nộp trễ ${ld} ngày: đã điền sẵn phạt ${fmtMoney(C.pen*ld)} theo quy định, anh vẫn sửa được.</p>`:isEarly(t)?`<p class="note" style="margin:0">Nộp trước hạn: chấm từ ${C.minSc} điểm sẽ tự gợi ý thưởng ${fmtMoney(C.bonus)}.</p>`:''}
  <button class="btn">${label}</button></form>`;
 }
-const LOGT={create:'Giao việc',start:'Nhận việc',submit:'Nộp kết quả',approve:'Duyệt & chấm điểm',redo:'Yêu cầu làm lại',due:'Đổi hạn',cancel:'Huỷ việc',watch:'Gắn theo dõi',edit:'Sửa nội dung',file:'Đính kèm',fdel:'Xoá tệp',unwatch:'Bỏ theo dõi'};
+const LOGT={create:'Giao việc',start:'Nhận việc',submit:'Nộp kết quả',approve:'Duyệt & chấm điểm',redo:'Yêu cầu làm lại',due:'Đổi hạn',cancel:'Huỷ việc',watch:'Gắn theo dõi',edit:'Sửa nội dung',assign:'Giao cho',file:'Đính kèm',fdel:'Xoá tệp',unwatch:'Bỏ theo dõi'};
 const WATCH=t=>Array.isArray(t.watchers)?t.watchers:[];
 function seenGet(){try{return JSON.parse(localStorage.getItem('vpa_seen')||'{}')}catch(e){return{}}}
 function seenSet(id){const o=seenGet();o[id]=Date.now();try{localStorage.setItem('vpa_seen',JSON.stringify(o))}catch(e){}}
@@ -945,6 +945,8 @@ function vTask(t){
  let o=`<button class="btn sm ghost" data-backtask>← Danh sách việc</button><h2 style="margin-top:12px">${esc(t.title)}</h2>
  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><span class="st ${st}">${TST[st]||TST.todo}</span><span class="bdg" style="color:${pr[1]};margin:0">Ưu tiên: ${pr[0]}</span>${late(t)?'<span class="bdg" style="color:var(--busy);margin:0">Quá hạn</span>':''}</div>
  <div class="kv"><span>Người giao</span><b>${esc(g?g.name:'—')}</b><span>Người làm</span><b>${esc(a?a.name:'Chưa giao')}</b><span>Phòng</span><b>${esc((RM[t.dept]||{}).n||'—')}</b><span>Hạn chót</span><b>${t.due?esc(dmy(t.due)+(t.dueTime?' '+t.dueTime:'')):'Không đặt'}</b><span>Giao lúc</span><b>${fmtT(t.createdAt)}</b><span>Giám sát, theo dõi</span><b>${WATCH(t).length?WATCH(t).map(id=>{const w=byId(id);return w?`<span class="bdg" style="margin:0 4px 4px 0">@${esc(w.name)}${boss||id===ME?` <a href="#" data-unwatch="${esc(id)}" data-tid="${esc(t.id)}" aria-label="Bỏ theo dõi ${esc(w.name)}" style="color:var(--busy);text-decoration:none">×</a>`:''}</span>`:''}).join(''):'Chưa có'}</b>${t.submittedAt?`<span>Nộp kết quả</span><b>${fmtT(t.submittedAt)}</b>`:''}${t.doneAt?`<span>Hoàn thành</span><b>${fmtT(t.doneAt)}${doneLate(t)?' · trễ hạn':''}</b>`:''}</div>`;
+ const asF=boss&&OPEN(t)&&st!=='review'?`<form class="form" data-tform="assign" data-tid="${esc(t.id)}" data-cur="${esc(t.assignee||'')}" style="margin-top:8px"><div class="two"><select name="to" aria-label="Giao cho"><option value="">Chọn người làm…</option>${DEPTS.map(r=>{const l=D.staff.filter(s=>s.dept===r.k).sort((x,y)=>(x.level??6)-(y.level??6));return l.length?`<optgroup label="${esc(r.n)}">${l.map(s=>`<option value="${esc(s.id)}"${s.id===t.assignee?' selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:''}).join('')}</select><button class="btn${a?' ghost':''}">${a?'Đổi người làm':'Giao việc'}</button></div></form>`:'';
+ if(asF&&!a)o+=`<div class="card" style="margin-top:12px"><div class="nm">Giao cho</div>${asF}</div>`;
  const canEd=boss&&OPEN(t),edF=`<form class="form" data-tform="desc" data-tid="${esc(t.id)}" style="margin-top:6px"><textarea name="desc" class="msgbox" rows="5" placeholder="Nội dung, yêu cầu, tiêu chí hoàn thành…" aria-label="Nội dung công việc" required>${esc(t.desc||'')}</textarea><button class="btn">Lưu nội dung</button></form>`;
  if(t.desc||canEd)o+=`<h3>Nội dung công việc</h3>`+(t.desc?`<div class="out" style="margin-top:0">${linkify(t.desc)}</div>`+(canEd?`<details><summary>Sửa nội dung</summary>${edF}</details>`:''):edF);
  o+=`<h3>Tài liệu đính kèm (${FLS(t).length})</h3>`+FLS(t).map(f=>fRow(f,`data-fopen="${esc(f.id)}"`,ME&&(boss||f.by===ME)&&OPEN(t)?`<button type="button" class="x" data-fdel="${esc(f.id)}" aria-label="Xoá tệp ${esc(f.name)}">×</button>`:'')).join('')+(ME&&OPEN(t)?`<div style="margin-top:8px">${attBox(t.id)}</div>`:FLS(t).length?'':'<div class="empty">Chưa có tài liệu.</div>');
@@ -962,7 +964,7 @@ function vTask(t){
  if(doer&&st==='review'&&!boss){acts++;o+=`<p class="note">Đã nộp kết quả, đang chờ cấp trên duyệt và chấm điểm.</p>`}
  if(boss&&st==='review'){acts++;o+=approveForm(t,'Duyệt hoàn thành & chấm điểm')+`<form class="form card" data-tform="redo"><div class="nm">Chưa đạt, yêu cầu làm lại</div><textarea name="why" placeholder="Cần sửa hoặc bổ sung gì?" required></textarea><button class="btn ghost">Trả về làm lại</button></form>`}
  if(boss&&st==='done'){acts++;o+=`<details><summary>Sửa điểm, nhận xét, thưởng/phạt</summary>${approveForm(t,'Lưu đánh giá')}</details>`}
- if(boss&&OPEN(t)){acts++;o+=`<div class="card"><div class="nm">Điều hành</div><form class="form" data-tform="due" style="margin-top:8px"><div class="two"><input type="date" name="due" value="${esc(t.due||'')}" aria-label="Hạn mới"><input type="time" name="tm" value="${esc(t.dueTime||'')}" aria-label="Giờ"></div><button class="btn sm ghost">Gia hạn / đổi hạn chót</button></form>
+ if(boss&&OPEN(t)){acts++;o+=`<div class="card"><div class="nm">Điều hành</div>${a?asF:''}<form class="form" data-tform="due" style="margin-top:8px"><div class="two"><input type="date" name="due" value="${esc(t.due||'')}" aria-label="Hạn mới"><input type="time" name="tm" value="${esc(t.dueTime||'')}" aria-label="Giờ"></div><button class="btn sm ghost">Gia hạn / đổi hạn chót</button></form>
  <p style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0">${a?'<button class="btn sm ghost" data-act="ask">Hỏi tiến độ</button>':''}<button class="btn sm ghost" data-act="cancel" style="color:var(--busy)">Huỷ việc</button></p>
  ${st!=='review'?`<details style="margin-top:8px"><summary>Kết thúc và đánh giá ngay (không chờ nộp)</summary>${approveForm(t,'Kết thúc & chấm điểm')}</details>`:''}</div>`}
  if(!acts&&ME)o+=`<p class="note">Bạn đang xem việc này. Bạn vẫn trao đổi được ở dưới.</p>`;
@@ -1262,7 +1264,7 @@ async function aiDoTask(t,a){
  try{
   const r=await sample(`${CTX}\n\nBạn là "${a.name}" – ${a.role}. Chuyên môn: ${a.brief}.\nNgười giao: ${byId(t.by)?.name||'anh Hiếu'}.${a.coord?orgData():''}\n\nViệc được giao: ${t.title}${t.desc?'\nNội dung: '+t.desc:''}${t.due?' (hạn '+t.due+')':''}${await fileCtx(FLS(t))}\nHãy làm xong việc này ngay và nộp kết quả hoàn chỉnh.`,{modelTier:'default'});
   const cur=D.tasks.find(x=>x.id===t.id),ts=Date.now();
-  await patch('tasks',t.id,{state:'review',progress:100,submittedAt:ts,result:r.text,updatedAt:ts,thread:[...((cur&&cur.thread)||[]),{by:a.id,name:a.name,text:'Em đã làm xong và nộp kết quả, anh duyệt giúp em.',at:ts,type:'submit'}]});
+  if(!cur||cur.assignee===a.id)await patch('tasks',t.id,{state:'review',progress:100,submittedAt:ts,result:r.text,updatedAt:ts,thread:[...((cur&&cur.thread)||[]),{by:a.id,name:a.name,text:'Em đã làm xong và nộp kết quả, anh duyệt giúp em.',at:ts,type:'submit'}]});
  }catch(e){toast('AI chưa làm được: '+(e.message||e.code||'lỗi'))}
  aiBusy[a.id]=0;patch('staff',a.id,{status:'ranh',doing:'',at:Date.now()});
 }
@@ -1380,6 +1382,11 @@ pv.addEventListener('submit',async e=>{
    tAct(k,'approve',{state:'done',doneAt:k.doneAt||ts,doneDate:k.doneDate||TODAY,progress:100,score:sc,review:(v.rv||'').trim(),reward:rw,rewardNote:rw?(v.rn||'').trim():'',approvedBy:ME||'',approvedAt:ts},txt);toast('Đã duyệt và ghi nhận kết quả')}
   else if(ty==='redo'){tAct(k,'redo',{state:'doing',submittedAt:0},(v.why||'').trim());toast('Đã trả về làm lại')}
   else if(ty==='desc'){const d=(v.desc||'').trim();if(!d||!isBoss(k))return;f.reset();delete DRAFT['d_'+k.id];if(d!==k.desc)tAct(k,'edit',{desc:d},'Cập nhật nội dung công việc');toast('Đã lưu nội dung')}
+  else if(ty==='assign'){const n=byId(v.to),old=byId(k.assignee);if(!isBoss(k))return;if(!n){toast('Chọn người làm trước');return}if(n.id===k.assignee){toast(n.name+' đang làm việc này rồi');return}
+   delete DRAFT['g_'+k.id];const ch={assignee:n.id,dept:n.dept||k.dept,state:'todo',startedAt:0,progress:0,watchers:WATCH(k).filter(x=>x!==n.id)};
+   if(old&&old.kind!=='ai'&&old.status==='lam'&&String(old.doing||'').slice(0,20)===k.title.slice(0,20))patch('staff',old.id,{status:'ranh',doing:'',at:ts});
+   await tAct(k,'assign',ch,old?`Chuyển việc từ ${old.name} sang ${n.name}`:'Giao việc cho '+n.name);
+   if(n.kind==='ai'){if(!aiBusy[n.id])toast(n.name+' bắt đầu làm');aiDoTask({...(D.tasks.find(x=>x.id===k.id)||k),...ch},n)}else toast('Đã giao cho '+n.name)}
   else if(ty==='due'){if(!v.due){toast('Chọn ngày hạn mới');return}tAct(k,'due',{due:v.due,dueTime:v.tm||''},`Đổi hạn chót thành ${dmy(v.due)}${v.tm?' '+v.tm:''}`);toast('Đã đổi hạn')}
   renderPanel.force=true;return}
  if(f.dataset.reply){if(!ME){toast('Chọn tên của bạn ở góc trên trước');return}const k=D.tasks.find(x=>x.id===f.dataset.reply);const m=(v.m||'').trim();if(k&&m){openTh.add(k.id);addMsg(k,m)}f.reset()}
