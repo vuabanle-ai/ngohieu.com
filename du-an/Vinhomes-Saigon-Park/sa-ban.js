@@ -202,13 +202,15 @@ function paintAll() { lots.forEach(paint); colors.needsUpdate = true; legend(); 
 // ---------- mã căn + giá in trên mái (atlas canvas) ----------
 const roofMeshes = [];
 function lotAxis(poly) {
-  let mx = 0, mz = 0; poly.forEach(([x, z]) => { mx += x; mz += z }); mx /= poly.length; mz /= poly.length;
-  let a = 0, b = 0, c = 0; poly.forEach(([x, z]) => { const dx = x - mx, dz = z - mz; a += dx * dx; b += dx * dz; c += dz * dz });
+  // trọng tâm và hướng tính theo diện tích lô, nên đỉnh thừa trên cạnh không kéo lệch chữ
+  let S = 0, mx = 0, mz = 0, a = 0, b = 0, c = 0; const [ox, oz] = poly[0], P = poly.map(([x, z]) => [x - ox, z - oz]);
+  P.forEach(([x, z], i) => { const [X, Z] = P[(i + 1) % P.length], k = x * Z - X * z; S += k / 2; mx += (x + X) * k / 6; mz += (z + Z) * k / 6; a += (x * x + x * X + X * X) * k / 12; c += (z * z + z * Z + Z * Z) * k / 12; b += (x * Z + 2 * x * z + 2 * X * Z + X * z) * k / 24 });
+  mx /= S; mz /= S; a = a / S - mx * mx; b = b / S - mx * mz; c = c / S - mz * mz; mx += ox; mz += oz;
   let th = .5 * Math.atan2(2 * b, a - c); let ux = Math.cos(th), uz = Math.sin(th);
   let lo = 1e9, hi = -1e9, wl = 1e9, wh = -1e9;
   poly.forEach(([x, z]) => { const p = (x - mx) * ux + (z - mz) * uz, q = -(x - mx) * uz + (z - mz) * ux; lo = Math.min(lo, p); hi = Math.max(hi, p); wl = Math.min(wl, q); wh = Math.max(wh, q) });
   if (ux < 0) { ux = -ux; uz = -uz }
-  return { ux, uz, len: hi - lo, wid: wh - wl };
+  return { ux, uz, len: hi - lo, wid: wh - wl, cx: mx, cz: mz, day: Math.abs(S) / ((hi - lo) * (wh - wl)) };   // day: lô góc vát thì nhỏ hơn 1
 }
 // giá thanh toán theo tiến độ (TTTĐ): lấy cột TTTĐ của đại lý nếu có, không thì giá niêm yết gồm VAT & KPBT
 const tttd = q => q ? (q.bg?.tttd || q.gia) : null;
@@ -247,6 +249,11 @@ function atlas(list, CW, CH, linesOf) {
 function drawRoofs() {} // mặt bằng gốc của chủ đầu tư đã có mã căn
 // ---------- biển giá nổi trên căn (như sa bàn Phố Hiến): nền trắng, viền đỏ, số giá to ----------
 const badges = [];
+// đầu lô quay ra đường (phía không có lô khác): biển giá đặt ở đó để không che mã căn, diện tích
+function dauDuong(L) {
+  const { ux, uz, len } = L.ax, gan = s => { const x = L.cx + s * ux * (len / 2 + 5), z = L.cz + s * uz * (len / 2 + 5); let m = 1e9; for (const o of lots) if (o !== L) m = Math.min(m, Math.hypot(o.cx - x, o.cz - z)); return m };
+  return gan(1) >= gan(-1) ? 1 : -1;
+}
 { const stickR = new THREE.MeshBasicMaterial({ color: 0xd7261e }), stickY = new THREE.MeshBasicMaterial({ color: 0xf2b705 });
   const stickG = new THREE.CylinderGeometry(.35, .35, 1, 6);
   for (const L of lots) {
@@ -261,31 +268,31 @@ const badges = [];
     g.fillStyle = chk ? '#8a6a00' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, 104);
     const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
-    sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
+    sp.center.set(.5, .5); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
-    badges.push({ sp, st, L, gia, chk });
+    badges.push({ sp, st, L, gia, chk, dau: dauDuong(L) });
   }
   badges.sort((a, b) => (b.chk - a.chk) || (a.gia - b.gia));
 }
-// ---------- mã căn + diện tích in trên từng lô (như mặt bằng chủ đầu tư), hiện khi phóng to ----------
+// ---------- mã căn + diện tích in trên từng lô (như mặt bằng chủ đầu tư), luôn hiện ở mọi mức phóng ----------
 const codeMeshes = [];
-{ const CH = '0123456789ATLSĐCV-,m²', GW = 40, GH = 56, cn = document.createElement('canvas'); cn.width = 512; cn.height = 128; const g = cn.getContext('2d');
+{ const CH = '0123456789ATLSĐCV-,m²', GW = 40, GH = 56, cn = document.createElement('canvas'); cn.width = 2048; cn.height = 512; const g = cn.getContext('2d'); g.scale(4, 4);   // vẽ gấp 4 cho nét khi phóng hết cỡ
   g.font = '700 46px "Be Vietnam Pro",Arial,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1b1b18';
   const G = {}; [...CH].forEach((c, i) => { const x = (i % 12) * 42 + 2, y = ((i / 12) | 0) * 60 + 4, w = Math.min(GW, g.measureText(c).width); g.save(); g.beginPath(); g.rect(x - 1, y, GW + 1, GH); g.clip(); g.fillText(c, x, y + GH / 2 + 2, GW); g.restore(); G[c] = { u0: x / 512, u1: (x + w) / 512, v1: 1 - y / 128, v0: 1 - (y + GH) / 128, a: w / GH } });
   const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const pos = [], uv = [], idx = [];
   const put = (L, txt, off, size) => { // off, size theo mét; chữ chạy dọc chiều dài lô
     const { ux, uz, len } = L.ax, vx = -uz, vz = ux; let w = 0; for (const c of txt) w += (G[c] ? G[c].a : .3) * size;
-    if (w > len * .84) { size *= len * .84 / w; w = len * .84 }
+    const max = len * Math.min(.92, L.ax.day * .9); if (w > max) { size *= max / w; w = max }
     let p = -w / 2; for (const c of txt) { const q = G[c]; if (!q) { p += .3 * size; continue } const a = q.a * size, b = pos.length / 3;
-      for (const [s, t] of [[p, off - size / 2], [p + a, off - size / 2], [p + a, off + size / 2], [p, off + size / 2]]) pos.push(L.cx + ux * s + vx * t, L.h + .06, L.cz + uz * s + vz * t);
+      for (const [s, t] of [[p, off - size / 2], [p + a, off - size / 2], [p + a, off + size / 2], [p, off + size / 2]]) pos.push(L.ax.cx + ux * s + vx * t, L.h + .06, L.ax.cz + uz * s + vz * t);
       uv.push(q.u0, q.v1, q.u1, q.v1, q.u1, q.v0, q.u0, q.v0); idx.push(b, b + 2, b + 1, b, b + 3, b + 2); p += a } };
-  for (const L of lots) { const s = Math.min(2.1, L.ax.wid * .36); put(L, L.code, -s * .52, s); put(L, L.dtmb.toLocaleString('vi-VN') + 'm²', s * .52, s * .8) }
+  for (const L of lots) { const s = Math.min(3.6, L.ax.wid * .62); put(L, L.code, -s * .33, s); put(L, L.dtmb.toLocaleString('vi-VN') + 'm²', s * .4, s * .8) }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
-  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 3; m.visible = false; scene.add(m); codeMeshes.push(m) }
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide })); m.renderOrder = 3; scene.add(m); codeMeshes.push(m) }
 function placeCodes() {
   const ppm = canvas.clientHeight / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360));   // điểm ảnh / mét
-  edges.visible = ppm > 1.1; codeMeshes.forEach(m => m.visible = ppm > 3.2);
+  edges.visible = ppm > 1.1;
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
@@ -293,11 +300,12 @@ function placeBadges() {
   const show = d < 6500 && mode === 'mo-ban';
   // chống chồng biển: biển nào đè lên biển đã hiện thì ẩn (phóng gần sẽ hiện đủ)
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360));
+  const choBien = b => { const A = b.L.ax, t = b.dau * (A.len / 2 + Math.min(5.5, Math.abs(A.ux) * w / 2 + Math.abs(A.uz) * h / 2)); return [A.cx + A.ux * t, A.cz + A.uz * t] };
   const bw = w * ppu + 4, bhh = h * ppu + 3, kept = [], pv = new THREE.Vector3();
   for (const b of badges) {
     let vis = show && !SOLD[b.L.code] && okF(b.L);
     if (vis) {
-      pv.set(b.L.cx, b.L.h + lift, b.L.cz).project(camera);
+      b.p = choBien(b); pv.set(b.p[0], b.L.h + lift, b.p[1]).project(camera);
       const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh;
       if (x < -bw || x > cw + bw || y < -bhh || y > chh + bhh) vis = false;
       else if (kept.some(([kx, ky]) => Math.abs(kx - x) < bw && Math.abs(ky - y) < bhh)) vis = false;
@@ -306,7 +314,7 @@ function placeBadges() {
     
     b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
+    b.sp.scale.set(w, h, 1); b.sp.position.set(b.p[0], b.L.h + lift, b.p[1]);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, b.L.h + lift / 2, b.L.cz);
   }
 }
