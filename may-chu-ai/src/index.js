@@ -1,5 +1,8 @@
 // Máy chủ AI cho nhân viên AI trong Văn phòng ảo (ngohieu.com/van-phong-ao).
 // Trang gửi { prompt } -> máy chủ hỏi Google Gemini -> trả { text }.
+// Có ảnh hoặc PDF scan: trang gửi ?raw=1 với thân là yêu cầu Gemini dựng sẵn (contents kèm inlineData);
+// máy chủ chuyển nguyên, không phân tích để khỏi vượt giới hạn CPU của gói miễn phí.
+const RAW_MAX = 15 * 1024 * 1024;
 const ALLOW = ['https://ngohieu.com', 'https://www.ngohieu.com'];
 const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 
@@ -17,17 +20,22 @@ export default {
       'Vary': 'Origin',
     };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET') return json({ ok: true, may_chu: 'ai-van-phong', da_co_khoa_gemini: !!env.GEMINI_API_KEY }, 200, cors);
+    if (req.method === 'GET') return json({ ok: true, may_chu: 'ai-van-phong', doc_anh: true, da_co_khoa_gemini: !!env.GEMINI_API_KEY }, 200, cors);
     if (req.method !== 'POST' || !ALLOW.includes(origin)) return json({ error: 'Không được phép' }, 403, cors);
     if (!env.GEMINI_API_KEY) return json({ error: 'Chưa dán khoá Gemini vào Cloudflare (GEMINI_API_KEY)' }, 500, cors);
 
-    let body;
-    try { body = await req.json(); } catch { return json({ error: 'Dữ liệu gửi lên không đúng' }, 400, cors); }
+    const q = new URL(req.url).searchParams, raw = q.get('raw') === '1';
+    let body, rawBody;
+    if (raw) {
+      rawBody = await req.arrayBuffer();
+      if (!rawBody.byteLength) return json({ error: 'Thiếu nội dung' }, 400, cors);
+      if (rawBody.byteLength > RAW_MAX) return json({ error: 'Ảnh gửi kèm quá lớn' }, 413, cors);
+    } else try { body = await req.json(); } catch { return json({ error: 'Dữ liệu gửi lên không đúng' }, 400, cors); }
     const prompt = String((body && body.prompt) || '').slice(0, 60000);
-    if (!prompt) return json({ error: 'Thiếu nội dung' }, 400, cors);
+    if (!raw && !prompt) return json({ error: 'Thiếu nội dung' }, 400, cors);
 
     // fast: trả lời tin nhắn – bỏ bước "suy nghĩ" của Gemini cho nhanh. stream: gửi chữ về dần dần.
-    const fast = !!(body && body.fast), stream = !!(body && body.stream);
+    const fast = !!(body && body.fast), stream = raw ? q.get('stream') === '1' : !!(body && body.stream);
     let lastErr = 'AI chưa trả lời được', lastStatus = 502;
     for (const model of MODELS) {
       for (const think of fast ? [true, false] : [false]) {
@@ -37,10 +45,10 @@ export default {
         let r;
         try {
           r = await fetch(url, {
-            signal: AbortSignal.timeout(50000),
+            signal: AbortSignal.timeout(raw ? 90000 : 50000),
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-            body: JSON.stringify(payload),
+            body: raw ? rawBody : JSON.stringify(payload),
           });
         } catch (e) { lastErr = 'Google AI không phản hồi (' + (e && e.name || 'lỗi mạng') + ')'; break; }
         if (r.ok && stream) {
