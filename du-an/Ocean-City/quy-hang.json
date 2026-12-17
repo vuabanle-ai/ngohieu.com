@@ -15477,11 +15477,43 @@
 }
 },
 "sold": {
+"AD10-14": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21913747799
+},
+"AD11-14": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập  (Tặng sale VF3)",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21763692967
+},
 "AD11-18": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
 "dt": "120.0",
 "dtxd": "2845.0"
+},
+"AD11-31": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BT Tứ Lập",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21841381149
+},
+"AD11-34": {
+"loai": "BT Tứ Lập",
+"gia": 21991454157,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "AD11-36": {
 "since": "17/12/2026",
@@ -15489,6 +15521,27 @@
 "dt": "182.56",
 "dtxd": "325.4",
 "tcbg": "Thô"
+},
+"AD11-74": {
+"loai": "Liền kề",
+"dt": "80.0",
+"gia": 13014000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD12-53": {
+"loai": "Liền kề",
+"dt": "62.5",
+"gia": 10884000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD12-63": {
+"loai": "Liền kề",
+"dt": "62.5",
+"gia": 10642000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "AD16-01": {
 "since": "17/12/2026",
@@ -15498,6 +15551,177 @@
 "dtxd": "397.3",
 "tcbg": "Thô",
 "gia": 20193735451
+},
+"AD16-05": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn, TPL",
+"loai": "Villa",
+"dt": "91.0",
+"dtxd": "243.2",
+"tcbg": "Thô",
+"gia": 15628086131
+},
+"AD16-06": {
+"loai": "Liền kề",
+"dt": "91.0",
+"gia": 15687000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD16-22": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "91.0",
+"dtxd": "243.2",
+"tcbg": "Thô",
+"gia": 15747911612
+},
+"AD18-12": {
+"loai": "Liền kề",
+"dt": "112.0",
+"gia": 17071000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD19-24": {
+"loai": "Liền kề",
+"dt": "64.0",
+"gia": 10890000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD19-30": {
+"loai": "Liền kề",
+"dt": "64.0",
+"gia": 10890000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD19-36": {
+"loai": "Liền kề",
+"dt": "96.0",
+"gia": 14981000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD19-42": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "64.0",
+"dtxd": "250.0",
+"tcbg": "Thô",
+"gia": 11069437352
+},
+"AD2-31": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 17060000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD2-41": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 17060000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD2-45": {
+"loai": "Shophouse",
+"dt": "140.0",
+"gia": 21300000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD2-49": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 17163682956
+},
+"AD2-56": {
+"loai": "Shophouse",
+"dt": "145.0",
+"gia": 24387982466,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD20-40": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "64.0",
+"dtxd": "250.0",
+"tcbg": "Thô",
+"gia": 11198537858
+},
+"AD20-42": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "64.0",
+"dtxd": "250.0",
+"tcbg": "Thô",
+"gia": 11198537858
+},
+"AD4-04": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "78.0",
+"dtxd": "294.9",
+"tcbg": "Thô",
+"gia": 14650633812
+},
+"AD5-04": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "85.0",
+"dtxd": "336.8",
+"tcbg": "Thô",
+"gia": 14527866425
+},
+"AD5-20": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "85.0",
+"dtxd": "336.8",
+"tcbg": "Thô",
+"gia": 14739460903
+},
+"AD6-22": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "383.9",
+"tcbg": "Thô",
+"gia": 20473918337
+},
+"AD6-26": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 20413455234
+},
+"AD6-32": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 20413455234
 },
 "AD6-44": {
 "since": "17/12/2026",
@@ -15515,6 +15739,63 @@
 "tcbg": "Thô",
 "gia": 19696565063
 },
+"AD6-60": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 20365109423
+},
+"AD6-70": {
+"loai": "Shophouse",
+"dt": "140.0",
+"gia": 19840000000,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD6-74": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Shophouse",
+"dt": "100.0",
+"dtxd": "378.2",
+"tcbg": "Thô",
+"gia": 19741980641
+},
+"AD7-06": {
+"loai": "Tứ lập",
+"dt": "120.0",
+"gia": 23300000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD7-13": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21613638679
+},
+"AD7-16": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BT Tứ Lập",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21988775620
+},
+"AD7-18": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BT Tứ Lập",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21988775620
+},
 "AD7-19": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
@@ -15527,11 +15808,77 @@
 "dt": "120.0",
 "dtxd": "284.5"
 },
+"AD7-25": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BT Tứ Lập",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21838720740
+},
+"AD7-33": {
+"loai": "BT Tứ Lập",
+"gia": 21841381149,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD7-73": {
+"loai": "Liền kề",
+"dt": "70.0",
+"gia": 11035000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD8-13": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "BT Tứ Lập (Tặng sale VF3)",
+"dt": "120.0",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21763692967
+},
+"AD8-19": {
+"loai": "Tứ lập",
+"dt": "120.0",
+"gia": 22340000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD8-23": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BT Tứ Lập",
+"dtxd": "284.5",
+"tcbg": "Thô",
+"gia": 21988775620
+},
 "AD8-34": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
 "dt": "120.0",
 "dtxd": "284.5"
+},
+"AD8-46": {
+"loai": "Liền kề",
+"dt": "80.0",
+"gia": 13122000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD8-47": {
+"loai": "Liền kề",
+"dt": "70.0",
+"gia": 11764000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"AD8-80": {
+"loai": "Liền kề",
+"dt": "112.0",
+"gia": 18406000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "BX-08": {
 "since": "17/12/2026",
@@ -17075,6 +17422,20 @@
 "tcbg": "Thô không thang",
 "gia": 23668314641
 },
+"KĐ-117": {
+"loai": "BTSL-shop",
+"dt": "150.0",
+"gia": 24541070822,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ-119": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"gia": 24767334459,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ-176": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -17110,6 +17471,20 @@
 "tcbg": "Thô không thang",
 "gia": 53229007139
 },
+"KĐ-71": {
+"loai": "Shophouse",
+"dt": "150.0",
+"gia": 26048970388,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ-77": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"gia": 29717594484,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ-79": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -17125,6 +17500,13 @@
 "dt": "150.0",
 "tcbg": "Thô",
 "gia": 38925000000
+},
+"KĐ-97": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"gia": 25096433644,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "KĐ1-03": {
 "since": "17/12/2026",
@@ -17157,6 +17539,13 @@
 "dt": "108.0",
 "tcbg": "Hoàn thiện",
 "gia": 21898873383
+},
+"KĐ5-139": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 20769050644,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "KĐ5-152": {
 "since": "17/12/2026",
@@ -17191,6 +17580,20 @@
 "tcbg": "HT tầng 2-3-4",
 "gia": 22175131401
 },
+"KĐ5-37": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 21255567675,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ5-50": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 21119208282,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ5-52": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -17206,6 +17609,13 @@
 "dt": "84.0",
 "tcbg": "Hoàn thiện",
 "gia": 18293037646
+},
+"KĐ5-63": {
+"loai": "Shophouse",
+"dt": "108.0",
+"gia": 20527369684,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "KĐ5-76": {
 "since": "17/12/2026",
@@ -17224,6 +17634,20 @@
 "tcbg": "Thô",
 "gia": 35895000000
 },
+"KĐ6-109": {
+"loai": "Song lập",
+"dt": "150.0",
+"gia": 24153647087,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ6-14": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "170.0",
+"gia": 32336534294,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ6-24": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -17232,6 +17656,20 @@
 "dtxd": "399.7",
 "tcbg": "Thô có thang",
 "gia": 31248378611
+},
+"KĐ6-76": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "153.0",
+"gia": 36676431904,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ6-80": {
+"loai": "Song lập - Shop",
+"dt": "153.0",
+"gia": 35702237671,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "KĐ6-86": {
 "since": "17/12/2026",
@@ -17249,6 +17687,29 @@
 "dt": "150.0",
 "tcbg": "Thô không thang",
 "gia": 29183359798
+},
+"KĐ7-103": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "153.0",
+"gia": 29360348434,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ7-104": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"gia": 23323079133,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ7-119": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BTSL -Shop",
+"dt": "153.0",
+"dtxd": "351.1",
+"tcbg": "Thô có thang",
+"gia": 29554039887
 },
 "KĐ7-15": {
 "since": "17/12/2026",
@@ -17294,6 +17755,13 @@
 "tcbg": "Thô có thang",
 "gia": 33207834715
 },
+"KĐ7-95": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "153.0",
+"gia": 30429094466,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ7-97": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -17303,6 +17771,20 @@
 "tcbg": "Thô",
 "gia": 30429094466
 },
+"KĐ8-100": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 19636400070,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ8-103": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 22799624649,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ8-104": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -17310,6 +17792,29 @@
 "dt": "84.0",
 "tcbg": "Thô có thang",
 "gia": 20936596693
+},
+"KĐ8-105": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 23682047387,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ8-106": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "323.9",
+"tcbg": "Hoàn Thiện",
+"gia": 21181610658
+},
+"KĐ8-107": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 24625073424,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "KĐ8-95": {
 "since": "17/12/2026",
@@ -17319,6 +17824,13 @@
 "dtxd": "317.5",
 "tcbg": "Thô có thang",
 "gia": 17099907438
+},
+"KĐ8-96": {
+"loai": "Shophouse",
+"dt": "108.0",
+"gia": 20614595448,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "KĐ8-97": {
 "since": "17/12/2026",
@@ -17338,6 +17850,13 @@
 "tcbg": "Thô có thang",
 "gia": 16974807728
 },
+"NT1-104": {
+"since": "07/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Biệt thự song lập",
+"dtxd": "322.6",
+"gia": 33415517732
+},
 "NT1-110": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
@@ -17354,6 +17873,27 @@
 "tcbg": "Thô có thang",
 "gia": 37813612837
 },
+"NT1-50": {
+"since": "07/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Biệt thự song lập",
+"dtxd": "319.3",
+"gia": 32919062660
+},
+"NT1-70": {
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"gia": 33030890149,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"NT1-82": {
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"gia": 37306348932,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "NT1-93": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Thời Đại",
@@ -17361,12 +17901,62 @@
 "dtxd": "338.4",
 "tcbg": "Thô không thang"
 },
+"NT2-102": {
+"loai": "Biệt thự song lập",
+"dt": "168.8",
+"gia": 37993612505,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"NT2-103": {
+"loai": "Biệt thự song lập",
+"dt": "168.8",
+"gia": 37993612505,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"NT2-117": {
+"loai": "BTSL",
+"dt": "160.0",
+"gia": 36663409042,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"NT2-14": {
+"loai": "Biệt thự song lập",
+"dt": "168.8",
+"gia": 36864978844,
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "NT2-16": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
 "loai": "SL",
 "dt": "168.8",
 "tcbg": "Thô không thang"
+},
+"NT2-41": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "BTSL",
+"dt": "141.7",
+"dtxd": "322.6",
+"tcbg": "Thô",
+"gia": 32324204812
+},
+"NT2-42": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Song lập",
+"dtxd": "319.3"
+},
+"NT2-58": {
+"loai": "BT Song lập",
+"dt": "140.0",
+"gia": 32924121644,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "NT2-73": {
 "since": "17/12/2026",
@@ -17416,6 +18006,20 @@
 "tcbg": "Tự xây",
 "gia": 38799000000
 },
+"NT3-42": {
+"loai": "BT Song lập",
+"dt": "140.0",
+"gia": 40406865930,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"NT3-48": {
+"loai": "BT Song lập",
+"dt": "173.8",
+"gia": 45496737070,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "NT3-73": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -17431,6 +18035,115 @@
 "dtxd": "377.1",
 "tcbg": "Thô không thang"
 },
+"PB-124": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 25844156801,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-130": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 25844156801,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-138": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 29863000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-158": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 24051188758,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-36": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 24044340627,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-48": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 23959851882,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-58": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 29863000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-84": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 28908000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB10-12": {
+"loai": "Liền kề",
+"dt": "119.0",
+"gia": 19473000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB10-21": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Liền kề",
+"dt": "294.00",
+"dtxd": "22658885052.0",
+"tcbg": "Hoàn thiện",
+"gia": 163000000000
+},
+"PB10-35": {
+"loai": "Liền kề",
+"dt": "139.92",
+"gia": 36927269762,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB11-02": {
+"loai": "Liền kề",
+"dt": "135.8",
+"gia": 30620000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB12-12": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "119.0",
+"dtxd": "336.2",
+"tcbg": "Hoàn thiện",
+"gia": 24575963187
+},
+"PB12-14": {
+"loai": "Liền kề",
+"dt": "119.0",
+"gia": 24316634754,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB12-24": {
+"loai": "Liền kề",
+"dt": "119.0",
+"gia": 24575963187,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "PB19-16": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -17440,6 +18153,68 @@
 "tcbg": "Thô",
 "gia": 24089000000
 },
+"PB20-70": {
+"loai": "Liền kề",
+"dt": "96.0",
+"gia": 14491000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB4-18": {
+"loai": "Liền kề",
+"dt": "136.0",
+"gia": 19894000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB4-24": {
+"loai": "Liền kề",
+"dt": "102.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB4-25": {
+"loai": "Liền kề",
+"dt": "78.0",
+"gia": 11509000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB4-34": {
+"loai": "Liền kề",
+"dt": "102.0",
+"gia": 15063000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB8-14": {
+"loai": "Liền kề",
+"dt": "119.0",
+"gia": 16764000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB8-40": {
+"loai": "Liền kề",
+"dt": "85.0",
+"gia": 14431000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB8-42": {
+"loai": "Liền kề",
+"dt": "85.0",
+"gia": 14641000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB9-08": {
+"loai": "Liền kề",
+"dt": "85.0",
+"gia": 13877000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "SB-09": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -17448,6 +18223,13 @@
 "tcbg": "Thô có thang",
 "gia": 24218940347
 },
+"SB-103": {
+"loai": "Shophouse",
+"dt": "145.6",
+"gia": 27579928999,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "SB-13": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -17455,6 +18237,13 @@
 "dt": "145.6",
 "tcbg": "Thô có thang",
 "gia": 31033992206
+},
+"SB-131": {
+"loai": "Shophouse",
+"dt": "145.6",
+"gia": 27633757184,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "SB-227": {
 "since": "17/12/2026",
@@ -17714,6 +18503,13 @@
 "tcbg": "Thô có thang",
 "gia": 9777476392
 },
+"SH1-01": {
+"loai": "Biệt thự đơn lập",
+"dt": "400.0",
+"gia": 67604376247,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "SH10-02": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -17901,6 +18697,13 @@
 "dt": "320.0",
 "tcbg": "Thô có thang",
 "gia": 71120924502
+},
+"SH13-31": {
+"loai": "Biệt thự đơn lập - Shop",
+"dt": "320.0",
+"gia": 55135578640,
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "SH13-34": {
 "since": "17/12/2026",
@@ -18588,6 +19391,12 @@
 "tcbg": "Thô loại 1",
 "gia": 15411160168
 },
+"SH22-17": {
+"loai": "Liền kề",
+"gia": 11495541576,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "SH22-21": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -18638,6 +19447,14 @@
 "tcbg": "Thô loại 1",
 "gia": 11364637104
 },
+"SH22-49": {
+"since": "02/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "48.0",
+"dtxd": "183.8",
+"tcbg": "Thô loại 1"
+},
 "SH22-59": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -18679,6 +19496,12 @@
 "dt": "48.0",
 "tcbg": "Thô loại 1",
 "gia": 11668036809
+},
+"SH22-69": {
+"loai": "Liền kề",
+"gia": 11609515503,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "SH22-71": {
 "since": "17/12/2026",
@@ -18733,6 +19556,50 @@
 "dt": "48.0",
 "dtxd": "192.3",
 "tcbg": "Hoàn thiện"
+},
+"SH24-24": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô không thang",
+"gia": 27266965194
+},
+"SH24-25": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 30237560305,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"SH24-29": {
+"since": "04/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse đối diện chung cư",
+"dtxd": "448.5",
+"gia": 27702893029
+},
+"SH24-33": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 30046584328,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"SH24-37": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 27500883182,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"SH24-38": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 27478890799,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "SH3-04": {
 "since": "17/12/2026",
@@ -18971,6 +19838,13 @@
 "dt": "96.0",
 "dtxd": "391.6"
 },
+"SH7-24": {
+"loai": "Shophouse",
+"dt": "144.0",
+"gia": 25464300909,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "SH7-25": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -18978,6 +19852,13 @@
 "dt": "135.0",
 "tcbg": "Thô có thang",
 "gia": 30235111208
+},
+"SH7-26": {
+"loai": "Shophouse",
+"dt": "144.0",
+"gia": 25464300909,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "SH7-30": {
 "since": "17/12/2026",
@@ -19154,6 +20035,709 @@
 "tcbg": "Thô có thang",
 "gia": 13399395103
 },
+"TĐ1-05": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 10453000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ17-77": {
+"loai": "Liền kề",
+"dt": "102.0",
+"gia": 13115000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ2-01": {
+"loai": "Liền kề",
+"dt": "124.7",
+"gia": 21950000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ2-07": {
+"loai": "Liền kề",
+"dt": "60.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ2-12": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 10415000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ3-26": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 12514000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ3-52": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 12321000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ4-23": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 11487000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ5-04": {
+"loai": "Liền kề",
+"dt": "60.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ5-14": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 10452000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ5-42": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 9656000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ7-09": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 16453503797,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ7-11": {
+"loai": "Liền kề",
+"gia": 16349737098,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"TĐ8-25": {
+"loai": "Liền kề",
+"dt": "90.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT12-49": {
+"loai": "Liền kề",
+"dt": "75.0",
+"gia": 11720000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT12-53": {
+"loai": "Liền kề",
+"dt": "75.0",
+"gia": 11729000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT2-14": {
+"loai": "Liền kề",
+"dt": "75.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT2-92": {
+"loai": "Liền kề",
+"dt": "75.0",
+"gia": 12826000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-24": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9847000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-32": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9852000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-43": {
+"loai": "Liền kề",
+"dt": "78.0",
+"gia": 9832000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-50": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9847000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-64": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9852000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-70": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9685000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-72": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9685000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-80": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9689000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT4-82": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9685000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-11": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9711000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-13": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9586000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-14": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9590000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-29": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9711000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-35": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9545000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-37": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9550000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-39": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9545000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT5-41": {
+"loai": "Liền kề",
+"dt": "68.0",
+"gia": 9545000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT8-07": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 10383000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT8-13": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 9986000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT8-14": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 10384000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT8-20": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 9588000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT8-24": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 13133000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT9-08": {
+"loai": "Liền kề",
+"dt": "60.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VT9-52": {
+"loai": "Liền kề",
+"dt": "90.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ-13": {
+"loai": "Liền kề",
+"dt": "100.0",
+"gia": 29104000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ-14": {
+"loai": "Liền kề",
+"dt": "112.5",
+"gia": 32352000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ-22": {
+"loai": "Liền kề",
+"dt": "100.0",
+"gia": 25955789262,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ-53": {
+"loai": "Liền kề",
+"dt": "75.0",
+"gia": 22502000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ-59": {
+"loai": "Liền kề",
+"dt": "100.0",
+"gia": 29000000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ1-13": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9508000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ1-151": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9401000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ1-31": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 10213000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ1-59": {
+"loai": "Liền kề",
+"dt": "78.0",
+"gia": 11926000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-129": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9935000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-130": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 10909000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-137": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "78.0",
+"dtxd": "198.3",
+"tcbg": "Hoàn thiện",
+"gia": 15673502565
+},
+"VTĐ2-15": {
+"loai": "Liền kề",
+"dt": "78.0",
+"gia": 11827000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-153": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 10664000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-161": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9314000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-164": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9386000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-167": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9333000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-175": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 10817000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-190": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "54.0",
+"dtxd": "201.3",
+"tcbg": "Hoàn thiện",
+"gia": 13410970035
+},
+"VTĐ2-191": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 13405000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-39": {
+"loai": "Liền kề",
+"dt": "78.0",
+"gia": 12433000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-40": {
+"loai": "Liền kề",
+"dt": "78.0",
+"gia": 11728000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-41": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9115000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ2-88": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 9594000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ3-108": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Hoàng Sơn",
+"loai": "Liền kề",
+"dt": "54.0",
+"dtxd": "200.9",
+"tcbg": "Hoàn thiện",
+"gia": 13490494353
+},
+"VTĐ3-140": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 10894000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ3-144": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 10909000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ3-150": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 10916000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ3-162": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "54.0",
+"dtxd": "199.5",
+"tcbg": "Hoàn thiện",
+"gia": 13196755795
+},
+"VTĐ3-164": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: TPL",
+"loai": "Villa",
+"dt": "54.0",
+"dtxd": "199.5",
+"tcbg": "Hoàn thiện",
+"gia": 13196755795
+},
+"VTĐ3-186": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 13395000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ3-188": {
+"loai": "Liền kề",
+"dt": "54.0",
+"gia": 13498000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-06": {
+"since": "04/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Song lập VIP mặt hồ",
+"dtxd": "324.2",
+"gia": 34958724124
+},
+"VTĐ5-26": {
+"loai": "Biệt thự Shop",
+"dt": "187.0",
+"gia": 30398895635,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-27": {
+"loai": "BTSL",
+"dt": "153.0",
+"gia": 34487000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-29": {
+"loai": "Biệt thự Shop",
+"dt": "153.0",
+"gia": 26205995547,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-30": {
+"loai": "Biệt thự Shop",
+"dt": "153.0",
+"gia": 26205995547,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-31": {
+"loai": "BTSL",
+"dt": "153.0",
+"gia": 34500000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ5-34": {
+"loai": "Biệt thự Shop",
+"dt": "162.0",
+"gia": 26574368763,
+"since": "11/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-102": {
+"loai": "Liền kề",
+"dt": "104.0",
+"gia": 17836000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-129": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 14515000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-145": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 14873000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-149": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 11787000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-30": {
+"loai": "Liền kề",
+"dt": "117.0",
+"gia": 20307000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-33": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 10854000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-43": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 14427000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-58": {
+"loai": "Liền kề",
+"dt": "104.0",
+"gia": 17839000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-89": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 11789000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-93": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 11806000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ6-95": {
+"loai": "Liền kề",
+"dt": "60.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ7-124": {
+"loai": "Liền kề",
+"dt": "60.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ7-130": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 14984000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ7-136": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 11238000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ7-32": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 11063000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ7-42": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 11155000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VTĐ7-92": {
+"loai": "Liền kề",
+"dt": "60.0",
+"gia": 11412000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX1-03": {
+"since": "07/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"gia": 24365733425
+},
+"VX1-22": {
+"loai": "BT Đơn lập",
+"dt": "240.0",
+"gia": 58571472945,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX1-23": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -19161,6 +20745,49 @@
 "dt": "126.0",
 "dtxd": "249.4",
 "gia": 22091534346
+},
+"VX1-33": {
+"loai": "BTSL",
+"dt": "126.0",
+"gia": 22904307441,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX1-57": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "126.0",
+"dtxd": "249.4",
+"gia": 19163364099
+},
+"VX1-59": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "126.0",
+"dtxd": "249.4",
+"gia": 19163364099
+},
+"VX2-02": {
+"loai": "VBCN",
+"dt": "417.62",
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX2-06": {
+"loai": "BTĐL",
+"dt": "277.13",
+"gia": 52054000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX2-08": {
+"loai": "BTĐL",
+"dt": "277.13",
+"gia": 50217000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX2-09": {
 "since": "17/12/2026",
@@ -19170,6 +20797,20 @@
 "dtxd": "359.0",
 "gia": 15424179334
 },
+"VX2-101": {
+"loai": "LK",
+"dt": "144.0",
+"gia": 20694000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX2-103": {
+"loai": "LK",
+"dt": "144.0",
+"gia": 20694000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX2-107": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
@@ -19177,6 +20818,13 @@
 "dt": "90.0",
 "tcbg": "Thô",
 "gia": 14960921739
+},
+"VX2-11": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 15110000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX2-113": {
 "since": "17/12/2026",
@@ -19210,6 +20858,24 @@
 "dtxd": "294.5",
 "gia": 23962996815
 },
+"VX2-29": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "344.3",
+"tcbg": "Giá tốt",
+"gia": 14694243847
+},
+"VX2-33": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Có BC, có mái",
+"gia": 14845342488
+},
 "VX2-34": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -19227,6 +20893,33 @@
 "dtxd": "295.0",
 "gia": 24520224060
 },
+"VX2-41": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Có BC, có mái",
+"gia": 15134899679
+},
+"VX2-43": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "LK",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Có BC, có mái",
+"gia": 15134899679
+},
+"VX2-45": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "345.3",
+"tcbg": "Có ban công,  Gần căn góc",
+"gia": 15109956136
+},
 "VX2-46": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -19243,6 +20936,42 @@
 "dtxd": "358.9",
 "tcbg": "Thô",
 "gia": 15366511429
+},
+"VX2-49": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề",
+"dt": "90.0",
+"dtxd": "358.9",
+"tcbg": "Thô",
+"gia": 15424649397
+},
+"VX2-52": {
+"loai": "BTSL",
+"dt": "144.0",
+"gia": 20633000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX2-60": {
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"gia": 23684133792,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX2-64": {
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"gia": 23684133792,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX2-65": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Liền kề",
+"dtxd": "345.3"
 },
 "VX2-66": {
 "since": "17/12/2026",
@@ -19267,6 +20996,12 @@
 "dt": "90.0",
 "dtxd": "359.0",
 "gia": 14960921739
+},
+"VX2-78": {
+"loai": "Biệt thự song lập",
+"gia": 23962996815,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX2-81": {
 "since": "17/12/2026",
@@ -19309,6 +21044,13 @@
 "tcbg": "Thô",
 "gia": 14704593068
 },
+"VX3-08": {
+"loai": "BTĐL",
+"dt": "277.13",
+"gia": 49112000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX3-101": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
@@ -19345,6 +21087,13 @@
 "tcbg": "Thô",
 "gia": 14729519564
 },
+"VX3-129": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 14578000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX3-145": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -19363,6 +21112,20 @@
 "tcbg": "Thô",
 "gia": 15214377674
 },
+"VX3-155": {
+"loai": "BTĐL",
+"dt": "315.07",
+"gia": 55961000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-18": {
+"loai": "BTĐL",
+"dt": "260.0",
+"gia": 63664000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX3-19": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -19378,6 +21141,56 @@
 "dt": "144.0",
 "dtxd": "295.0",
 "gia": 20473235785
+},
+"VX3-49": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Liền kề xẻ khe",
+"dt": "126.0",
+"dtxd": "339.0",
+"tcbg": "Thô",
+"gia": 17949295859
+},
+"VX3-51": {
+"loai": "Liền kề",
+"dt": "126.0",
+"gia": 20956685452,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-54": {
+"loai": "BT Song lập",
+"dt": "144.0",
+"gia": 24334551789,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-57": {
+"loai": "Liền kề",
+"gia": 19845697286,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-67": {
+"loai": "Liền kề",
+"dt": "90.0",
+"gia": 19626000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-80": {
+"loai": "Song lập",
+"dt": "144.0",
+"gia": 23498484902,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-82": {
+"loai": "Song lập",
+"dt": "144.0",
+"gia": 23498484902,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX3-91": {
 "since": "17/12/2026",
@@ -19421,6 +21234,28 @@
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23684133792
+},
+"VX4-117": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Liền kề",
+"dtxd": "358.9"
+},
+"VX4-126": {
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"gia": 23962996815,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX4-132": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24520224060
 },
 "VX4-147": {
 "since": "17/12/2026",
@@ -19483,6 +21318,15 @@
 "tcbg": "Thô",
 "gia": 15942010120
 },
+"VX4-44": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Cặp SL giá rẻ",
+"gia": 20313541269
+},
 "VX4-45": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -19491,6 +21335,14 @@
 "dtxd": "249.4",
 "tcbg": "Thô",
 "gia": 16642378518
+},
+"VX4-46": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SL",
+"dt": "144.0",
+"dtxd": "294.5",
+"gia": 20553667576
 },
 "VX4-47": {
 "since": "17/12/2026",
@@ -19507,6 +21359,37 @@
 "dt": "126.0",
 "tcbg": "Thô"
 },
+"VX4-51": {
+"loai": "Liền kề",
+"dt": "126.0",
+"gia": 21881309894,
+"since": "04/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX4-60": {
+"loai": "BT SL",
+"dt": "144.0",
+"gia": 23962996815,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX4-62": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"gia": 20633319989
+},
+"VX4-64": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 20633319989
+},
 "VX4-83": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
@@ -19514,6 +21397,20 @@
 "dt": "90.0",
 "tcbg": "Thô",
 "gia": 15482317301
+},
+"VX4-84": {
+"loai": "BTSL",
+"dt": "144.0",
+"gia": 21114000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX4-98": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Biệt thự song lập",
+"dtxd": "294.5",
+"gia": 23962996815
 },
 "VX4-99": {
 "since": "17/12/2026",
@@ -19539,6 +21436,31 @@
 "dtxd": "294.5",
 "gia": 19995711000
 },
+"VX5-06": {
+"loai": "BTSL",
+"dt": "144.0",
+"gia": 30400000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX5-104": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24894078421
+},
+"VX5-106": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24708304830
+},
 "VX5-14": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus, MD Land",
@@ -19548,6 +21470,20 @@
 "tcbg": "Thô",
 "gia": 20155795204
 },
+"VX5-140": {
+"loai": "BTSL",
+"dt": "144.0",
+"gia": 21274000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX5-142": {
+"loai": "BTSL",
+"dt": "144.0",
+"gia": 21433000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX5-20": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Queen Land",
@@ -19556,6 +21492,27 @@
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23408777979
+},
+"VX5-22": {
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"gia": 23408777979,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX5-30": {
+"loai": "Song lập",
+"dt": "144.0",
+"gia": 23594426868,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX5-36": {
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"gia": 23594426868,
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX5-40": {
 "since": "17/12/2026",
@@ -19581,6 +21538,50 @@
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 20716089923
+},
+"VX5-64": {
+"loai": "BTĐL",
+"dt": "251.12",
+"gia": 48267000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX5-96": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 21276369240
+},
+"VX8-02": {
+"loai": "BT Đơn lập",
+"dt": "240.0",
+"gia": 58571732738,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX8-11": {
+"loai": "BTĐL",
+"dt": "240.0",
+"gia": 58600000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX8-13": {
+"loai": "BTĐL",
+"dt": "240.0",
+"gia": 56166034120,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX8-16": {
+"loai": "BTĐL",
+"dt": "240.0",
+"gia": 56351267745,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐD1-01": {
 "since": "17/12/2026",
@@ -19678,6 +21679,12 @@
 "tcbg": "Thô có thang",
 "gia": 12844818337
 },
+"ĐD1-23": {
+"loai": "Liền kề",
+"gia": 14222568693,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "ĐD1-28": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -19695,6 +21702,12 @@
 "dtxd": "263.4",
 "tcbg": "Thô không thang",
 "gia": 12645127890
+},
+"ĐD1-37": {
+"loai": "Liền kề",
+"gia": 14359743764,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐD1-49": {
 "since": "17/12/2026",
@@ -19950,6 +21963,27 @@
 "tcbg": "Thô không thang",
 "gia": 18724835802
 },
+"ĐD8-01": {
+"loai": "Biệt thự song lập",
+"dt": "180.0",
+"gia": 32905000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐD8-05": {
+"loai": "Song lập",
+"dt": "180.0",
+"gia": 32484981920,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐD8-07": {
+"loai": "Biệt thự song lập",
+"dt": "180.0",
+"gia": 32379868738,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "ĐD8-33": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -19984,6 +22018,142 @@
 "tcbg": "Thô",
 "gia": 23703807499
 },
+"ĐLBM-102": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse trục chính",
+"dtxd": "462.6",
+"gia": 25378872681
+},
+"ĐLBM-104": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse trục chính",
+"dtxd": "462.6",
+"gia": 25378872681
+},
+"ĐLBM-109": {
+"loai": "Shophouse - KPTM",
+"dt": "110.0",
+"gia": 27078382676,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-112": {
+"loai": "Shophouse",
+"gia": 31304101372,
+"since": "04/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-123": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 26784613250,
+"since": "15/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-124": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 32924853897,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-126": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 32940699507,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-142": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 30339482556,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-146": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 30419186586,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-175": {
+"since": "07/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "Shophouse",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"gia": 23023219643
+},
+"ĐLBM-188": {
+"loai": "shophouse",
+"gia": 36196906521,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-189": {
+"loai": "shophouse",
+"gia": 28096206103,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-220": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 28842547971,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-241": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 28559205715,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-249": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 27472474092,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-255": {
+"loai": "shophouse",
+"gia": 40110308316,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-29": {
+"loai": "shophouse",
+"gia": 32164167842,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-291": {
+"loai": "shophouse",
+"gia": 65971041201,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-65": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 31077000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-72": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 33485516148,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "ĐLBM-73": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -19991,6 +22161,60 @@
 "dtxd": "401.3",
 "tcbg": "Thô",
 "gia": 23702199250
+},
+"ĐLBM-74": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 33406659332,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-76": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 33406659332,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-86": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 33730379400,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-88": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 33730379400,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-90": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 33422699387,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLHĐ-271": {
+"loai": "SH",
+"dt": "75.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLHĐ-333": {
+"loai": "Shophouse",
+"dt": "105.0",
+"gia": 18902000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLHĐ-357": {
+"loai": "SH",
+"dt": "75.0",
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLSH-09": {
 "since": "17/12/2026",
@@ -20008,6 +22232,41 @@
 "tcbg": "Thô",
 "gia": 35628000000
 },
+"ĐLSH-111": {
+"since": "26/11/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
+"loai": "Shophouse trục chính đối diện Quảng trườ",
+"dtxd": "448.5",
+"gia": 28954237694
+},
+"ĐLSH-125": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 28954237694,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLSH-133": {
+"loai": "Shophouse",
+"dt": "120.0",
+"gia": 28954237694,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLSH-155": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 22611000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLSH-157": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 22611000000,
+"since": "16/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "ĐLSH-159": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -20017,6 +22276,27 @@
 "tcbg": "Thô",
 "gia": 22517259234
 },
+"ĐLSH-163": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 22611233335,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLSH-17": {
+"loai": "Shophouse",
+"dt": "170.0",
+"gia": 32817531694,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLSH-171": {
+"loai": "Shophouse",
+"dt": "100.0",
+"gia": 22611233335,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "ĐLSH-187": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -20025,6 +22305,13 @@
 "dtxd": "397.5",
 "tcbg": "Thô có thang",
 "gia": 23543697136
+},
+"ĐLSH-189": {
+"loai": "Shophouse",
+"dt": "100",
+"gia": 24285677665,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLSH-34": {
 "since": "17/12/2026",
@@ -20065,6 +22352,20 @@
 "dt": "150.0",
 "tcbg": "Thô",
 "gia": 40473000000
+},
+"ĐLSH-49": {
+"loai": "Thô có thang",
+"dt": "180.0",
+"gia": 33286057302,
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLSH-61": {
+"loai": "Shophouse",
+"dt": "160.0",
+"gia": 30492927270,
+"since": "07/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLSH-86": {
 "since": "17/12/2026",
@@ -20138,6 +22439,13 @@
 "tcbg": "Thô",
 "gia": 19930418031
 },
+"ĐĐD-70": {
+"loai": "Shophouse",
+"dt": "112.0",
+"gia": 19933492979,
+"since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "ĐĐD-80": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -20161,6 +22469,13 @@
 "dt": "80.0",
 "tcbg": "Thô",
 "gia": 22065000000
+},
+"ĐĐD-97": {
+"loai": "Shophouse",
+"dt": "128.0",
+"gia": 23329206072,
+"since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 }
 }
 }
