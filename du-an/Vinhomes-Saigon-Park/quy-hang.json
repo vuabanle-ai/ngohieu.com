@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "17:26 16/12/2026",
+"updated": "14:02 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2097,6 +2097,22 @@
 "dtxd": "188.3",
 "tcbg": "Giãn xây",
 "gia": 6717693209
+},
+"AS80-13": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề xẻ khe",
+"dt": "96",
+"dtxd": "190.9",
+"tcbg": "Giãn xây",
+"huong": "TÂY NAM",
+"gia": 8531792531,
+"bg": {
+"tttd": 8485000000,
+"tts": 7990000000
+},
+"quy": "Độc quyền Minh Minh"
 },
 "AS80-22": {
 "src": [
@@ -7042,23 +7058,6 @@
 },
 "quy": "Độc quyền MICC",
 "why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
-},
-"AS80-13": {
-"src": [
-"Minh Minh"
-],
-"loai": "Liền kề xẻ khe",
-"dt": "96",
-"dtxd": "190.9",
-"tcbg": "Giãn xây",
-"huong": "TÂY NAM",
-"gia": 8531792531,
-"bg": {
-"tttd": 8485000000,
-"tts": 7990000000
-},
-"quy": "Độc quyền Minh Minh",
-"why": "bảng hàng ghi Check admin"
 },
 "AS80-42": {
 "src": [
