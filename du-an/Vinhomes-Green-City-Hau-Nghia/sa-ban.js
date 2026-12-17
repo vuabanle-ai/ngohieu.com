@@ -29,7 +29,8 @@ for (const k of KHU) {
 const TI = L.layerGroup(D.tienIch.map(t => L.circleMarker(t.p, { radius: 6, color: '#fff', weight: 2, fillColor: '#e31b23', fillOpacity: 1, pane: 'markerPane' }).bindTooltip(`<b>${esc(t.t)}</b><br>${esc(t.m)}`, { direction: 'top', offset: [0, -6] }))).addTo(map);
 const nhan = L.layerGroup(D.tienIch.map(t => L.tooltip({ permanent: true, direction: 'bottom', offset: [0, 4], className: 'ti', interactive: false }).setLatLng(t.p).setContent(esc(t.t))));
 const khung = L.latLngBounds(KHU.flatMap(k => k.p)), toan = () => map.fitBounds(khung, { padding: [14, 14] }), vung = () => map.setView(khung.getCenter(), innerWidth < 700 ? 11.5 : 12.5);
-const chu = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('nho', z < 14.75); e.classList.toggle('to', z >= 17); z >= 16 && map.hasLayer(TI) ? nhan.addTo(map) : nhan.remove() };
+L.tooltip({ permanent: true, direction: 'top', className: 'pk da', interactive: false }).setLatLng([khung.getNorth(), khung.getCenter().lng]).setContent('Vinhomes Green City').addTo(map);
+const chu = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('xa', z < 13.75); e.classList.toggle('nho', z < 14.75); e.classList.toggle('to', z >= 17); z >= 16 && map.hasLayer(TI) ? nhan.addTo(map) : nhan.remove() };
 map.on('zoomend', chu); toan(); chu();
 let tuDong = true; map.on('dragstart', () => tuDong = false); $('#khung').addEventListener('wheel', () => tuDong = false, { passive: true }); $('#khung').addEventListener('click', e => { if (e.target.closest('.leaflet-control-zoom')) tuDong = false });
 new ResizeObserver(() => { map.invalidateSize(); tuDong && !chon && toan() }).observe($('#khung'));

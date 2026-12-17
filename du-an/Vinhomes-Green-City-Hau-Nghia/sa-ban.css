@@ -60,3 +60,4 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 @media(max-width:600px){.tg{grid-template-columns:minmax(0,1fr)}#sel{flex:1 1 auto}.pk{font-size:13px}}
 
 .tg figure .anh{border:1px solid var(--line)}.tg figure .anh img{object-fit:contain;background:#26312a}#card .nut+.nut{margin-top:8px}#card .mut{display:block}
+#map .da{display:none;font-size:15px!important}#map.xa .da{display:block}#map.xa .pk:not(.da),#map.xa .leaflet-marker-pane{display:none}
