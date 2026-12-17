@@ -107,7 +107,6 @@ TC1-35,Còn hàng,VIC,Độc quyền,LK,,112.0,259.5,,8493878680,,9095430664,Ttc
 TC1-35,Còn hàng,VSR,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095000000,8351000000,9374000000,,https://drive.google.com/drive/folders/1UBrHRFie5uTvD7H4Fs9FineOavzR1uGL
 TC1-37,Check hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
 TC1-37,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-37,Check hàng,DVQC,,,,,,,,,,,
 TC1-37,Check hàng,EC,,LK,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá vat: 559.082.591; Giá chư vat: 8.493.878.680,
 TC1-37,Check hàng,MD,Độc quyền,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,Giá trước vat + kpbt: 8.493.878.680; Tttđ tạm tính: 9.048.000.000; Ngày cập nhật giá: 20.261.126.000.000,https://drive.google.com/drive/folders/1dyb4nCoRLV-_36fI8Qr0ZC5usqnOUFBy?usp=drive_link
 TC1-37,Check hàng,MG,Độc quyền,LK- Xẻ khe,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9374093589,Tttđ: 9.048.714.331,https://drive.google.com/file/d/1QJ_-3Y3eZn5_oCigdypj7yljmuCKde63/view?usp=drive_link
@@ -119,7 +118,6 @@ TC1-37,Check hàng,SSM,Độc quyền,LK xẻ khe,Thô,112.0,259.5,Tây Bắc,90
 TC1-37,Check hàng,THP,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095430664,8351000000,9374000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.505.300.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.812.200.000,
 TC1-37,Check hàng,VHS,,LK,Thô,112.0,259.5,Tây,8493878680,8351473065,9374093589,Giá gồm vat và kpbt: 9.095.430.664; Giá thanh toán tiến độ: 9.048.714.331,https://drive.google.com/file/d/1K33aNYkFHQxOTeAPqxDhefrHm9QJ2_MM/view?usp=drivesdk
 TC1-37,Check hàng,VIC,Độc quyền,LK,,112.0,259.5,,8493878680,,9095430664,Ttc: 559.082.591,
-TC1-37,Check hàng,VSR,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095000000,8351000000,9374000000,,https://drive.google.com/drive/folders/1tBfBiy_qXc7L0vnG7RQJ_Swt5cXEoOHM
 TC1-39,Đã bán,EC,,LK,Thô,70.0,241.4,,7057000000,,,,
 TC1-41,Còn hàng,EC,,LK,Thô,70.0,241.4,,7056702526,,,,
 TC1-41,Còn hàng,RM,Độc quyền,LK,Thô,70.0,241.4,,7056702526,6482973224,7271603329,Giá trước vat: 6.550.355.949,https://drive.google.com/drive/u/0/folders/11PyL3PsQlsYE4-y_BxuxUyegHA40tSpV
