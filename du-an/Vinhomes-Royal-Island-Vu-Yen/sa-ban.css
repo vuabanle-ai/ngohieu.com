@@ -58,3 +58,8 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}.tg figure{margin:0}.tg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.tg b{display:block;margin:10px 0 2px;font-size:17px}.tg span{color:var(--mut);font-size:15px}
 @media(max-width:900px){.tg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}}
 @media(max-width:600px){.tg{grid-template-columns:minmax(0,1fr)}#sel{flex:1 1 auto}.pk{font-size:13px}}
+#f+#sel{margin-left:0;flex:0 1 190px}
+@media(max-width:900px){#f{flex:1 1 auto;margin-left:0}#f button{display:none}#f+#sel{flex:0 1 132px;font-size:15px}}
+#map.to .pk{display:none}
+@media(max-width:1330px){#f+#sel{display:none}#f{flex:0 1 270px;margin-left:auto}}
+@media(max-width:900px){#f{flex:1 1 auto}}

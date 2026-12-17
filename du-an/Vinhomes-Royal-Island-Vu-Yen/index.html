@@ -13,7 +13,7 @@
 <meta name="description" content="Vinhomes Royal Island đảo Vũ Yên, Hải Phòng: sa bàn 12 phân khu trên ảnh vệ tinh, giá tham khảo, mặt bằng, tiến độ bàn giao.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="sa-ban.css?v=2">
+<link rel="stylesheet" href="sa-ban.css?v=3">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
 <!-- SEO -->
 <link rel="canonical" href="https://ngohieu.com/du-an/Vinhomes-Royal-Island-Vu-Yen/">
@@ -28,13 +28,13 @@
 <body class="bc bc-c">
 <header class="top"><h1 class="brand">VINHOMES<br>ROYAL ISLAND</h1>
 <nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#phan-khu">Giá 12 phân khu</a><a href="#tien-ich">Tiện ích</a><a href="#mat-bang">Mặt bằng</a><a href="#vi-tri">Vị trí</a></nav>
-<select id="sel" aria-label="Chọn phân khu"><option value="">Chọn phân khu</option></select></header>
+<form id="f" role="search"><input id="q" type="search" placeholder="Tìm mã căn, ví dụ TL32-10" aria-label="Tìm mã căn hoặc phân khu" enterkeyhint="search"><button type="submit">Tìm</button></form><select id="sel" aria-label="Chọn phân khu"><option value="">Chọn phân khu</option></select></header>
 <main>
 <section class="sb" id="sa-ban" aria-label="Sa bàn trên ảnh vệ tinh">
 <div id="khung"><div id="map"></div>
 <div id="ct"><label id="mo" hidden>Độ đậm<input type="range" min="20" max="100" value="100" aria-label="Độ đậm của mặt bằng"></label>
 <div class="nh"><button type="button" id="bv" class="on">Vệ tinh</button><button type="button" id="bm">Mặt bằng</button></div>
-<div class="nh"><button type="button" id="bd" class="on" aria-pressed="true">Dãy nhà</button><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button></div>
+<div class="nh"><button type="button" id="bd" class="on" aria-pressed="true">Lô nhà</button><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button></div>
 <div class="nh"><button type="button" id="br">Toàn cảnh</button><button type="button" id="bf">Phóng to</button></div></div></div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div id="panel" class="bc-tt">
@@ -72,10 +72,10 @@
 <p style="margin:26px 0 0;max-width:80ch">Trên đảo còn có bến du thuyền khoảng 10 ha, Vincom Mega Mall, trường Vinschool, phòng khám Vinmec, 10 bể bơi và khu đất trung tâm tiệc cưới Royal Palace. Vị trí từng tiện ích có trên sa bàn.</p></section>
 
 <section class="sec x" id="mat-bang"><h2>Mặt bằng tổng thể</h2>
-<button type="button" class="anh" data-anh="mat-bang-tong-the.webp" data-t="Mặt bằng tổng thể Vinhomes Royal Island"><img src="mat-bang-tong-the.webp" width="1465" height="1080" loading="lazy" alt="Mặt bằng tổng thể Vinhomes Royal Island với ranh 11 phân khu và các dãy nhà theo loại hình"></button>
+<button type="button" class="anh" data-anh="tong-mat-bang-net.webp" data-t="Mặt bằng tổng thể Vinhomes Royal Island"><img src="tong-mat-bang.webp" data-net="tong-mat-bang-net.webp" width="1400" height="706" loading="lazy" alt="Mặt bằng tổng thể Vinhomes Royal Island với ranh 11 phân khu và các dãy nhà theo loại hình"></button>
 <p class="cg"><span><i style="background:#f0a0b4"></i>Đơn lập</span><span><i style="background:#b3a9dc"></i>Song lập</span><span><i style="background:#3fb0ac"></i>Tứ lập</span><span><i style="background:#f7e36b"></i>Liền kề, shophouse</span><span><i style="background:#1d5fae"></i>Trường học</span><span><i style="background:#ea1f4f"></i>Thương mại dịch vụ</span></p>
 <p class="mut" style="max-width:85ch">Mặt bằng phát hành năm 2024, khi đó phần đất The Tropic ngày nay còn gộp trong Hoàng Thành và Isla Bella mang tên Đảo Thiên Đường. Sa bàn đầu trang dùng ranh mới.</p>
-<a class="nut" href="mat-bang-tong-the.webp" download="Mat-bang-Vinhomes-Royal-Island.webp">Tải mặt bằng</a></section>
+<a class="nut" href="tong-mat-bang-net.webp" download="Mat-bang-Vinhomes-Royal-Island.webp">Tải mặt bằng</a></section>
 
 <section class="sec" id="vi-tri"><div class="hai l"><button type="button" class="anh" data-anh="vi-tri.webp" data-t="Bản đồ vị trí"><img src="vi-tri.webp" width="800" height="600" loading="lazy" alt="Bản đồ vị trí Vinhomes Royal Island so với trung tâm Hải Phòng, sân bay Cát Bi và cầu Bạch Đằng"></button>
 <div><h2>Hai cây cầu nối đảo với đất liền</h2><table><tbody><tr><th scope="row">Cầu Hoàng Gia</th><td>Tới trung tâm Hải Phòng, khoảng 10 phút lái xe</td></tr><tr><th scope="row">Cầu Vũ Yên</th><td>Tới trung tâm hành chính mới Thủy Nguyên, khoảng 5 phút lái xe</td></tr><tr><th scope="row">Hà Nội, Quảng Ninh</th><td>Khoảng 1 – 2 giờ lái xe theo cao tốc</td></tr><tr><th scope="row">Sân bay</th><td>Cát Bi, Nội Bài, Vân Đồn</td></tr></tbody></table>
@@ -85,7 +85,9 @@
 </main>
 <div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh"><div><b></b><button type="button" data-z="0.8" aria-label="Thu nhỏ">−</button><button type="button" data-z="1.25" aria-label="Phóng to">+</button><button type="button" data-d>Đóng</button></div><div class="cu"><img alt=""></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script type="module" src="sa-ban.js?v=1"></script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/net-anh.js?v=1" defer></script>
+<script type="module" src="sa-ban.js?v=2"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
