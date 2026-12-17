@@ -5,7 +5,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=9';
 import { docLo, trongLo, LopLo } from './lop-lo.js?v=1';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = u => fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.json() });
-const [D, G] = await Promise.all([tai('du-lieu.json?v=2'), tai('lo.json?v=1').then(docLo)]).catch(() => { $('#card').innerHTML = '<h3>Chưa tải được dữ liệu sa bàn</h3><p class="mut">Kiểm tra kết nối mạng rồi tải lại trang.</p>'; throw Error('du-lieu') });
+const [D, G] = await Promise.all([tai('du-lieu.json?v=2'), tai('lo.json?v=2').then(docLo)]).catch(() => { $('#card').innerHTML = '<h3>Chưa tải được dữ liệu sa bàn</h3><p class="mut">Kiểm tra kết nối mạng rồi tải lại trang.</p>'; throw Error('du-lieu') });
 const so0 = x => x.toLocaleString('vi-VN'), KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 // loại sản phẩm → [tên, nhóm màu trên sa bàn]
 const LH = { dl: ['Biệt thự đơn lập', 'dl'], dltm: ['Đơn lập thương mại', 'dl'], dt: ['Dinh thự', 'dl'], sl: ['Biệt thự song lập', 'sl'], sltm: ['Song lập thương mại', 'sl'], tl: ['Biệt thự tứ lập', 'tl'], lk: ['Liền kề', 'lk'], sh: ['Shophouse', 'lk'] };
