@@ -80,3 +80,7 @@
 
 ## Vincom Shophouse Royal Park: nền mặt bằng
 - Chế độ "Mặt bằng" là mặc định (anh Hiếu chọn 17/12/2026). Nền lấy từ tổng mặt bằng anh gửi bằng `tools/nen_mat_bang_royal_park.py <ảnh>`: đường, vỉa hè, ô dân cư là vector, chỉ công viên giữ ảnh. Có ảnh cùng khung độ phân giải cao hơn thì chạy lại script này rồi `tools/ve_mat_bang_royal_park.py`, tăng `?v=` trong sa-ban.js và index.html.
+
+## Lumière Prime Hills: nhãn căn đứng yên, nền toàn khu (anh Hiếu yêu cầu 17/12/2026)
+- Mã căn và diện tích dán cố định cạnh căn, đủ cho mọi căn, KHÔNG chạy theo khi phóng to hay kéo. Vị trí nhãn tính sẵn trong `toa.json` (`nhan`) bằng `python3 tools/nhan_prime_hills.py`; đổi mặt bằng thì chạy lại, tăng `?v=` của toa.json trong index.html.
+- Nền rộng (`khu.js`) ghép ảnh vệ tinh với bản đồ toàn khu, dùng chung nen-co-loa, mask-co-loa, chi-tiet của sa bàn Vinhomes-Global-Gate-Co-Loa: đừng xoá hay đổi khung các tệp đó.
