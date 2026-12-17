@@ -29,7 +29,7 @@ CHECK_TXT = re.compile(r'CHECK\s*ADMIN')
 SKIP_TAB = re.compile(r'THÔNG SỐ|THONG SO|DIỆN TÍCH|DIEN TICH|GIỎ|BANK|STK|KPTM|ELITE|CSDL|^TK|DS K|TEST|BIỂU MẪU|CÂU TRẢ LỜI|'
                       r'NGƯỜI NƯỚC NGOÀI|NNN|TMDV|\(CŨ\)|\bCŨ\b|CSBH|CHÍNH SÁCH|PTG|PHIẾU|NHẬN TIỀN|NỘP TIỀN|TRC|KHÔNG ÁP DỤNG|TCBG|BÀN GIAO|FULLTON', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
-VER = 7
+VER = 8
 
 
 def norm_code(t):
@@ -237,6 +237,10 @@ def main():
         if srcs and not srcs <= ok:                  # nguồn cũ lỗi -> chưa kết luận
             avail[c] = q; continue
         sold.setdefault(c, {**{k: q[k] for k in ('loai', 'dt', 'gia') if k in q}, 'since': today, 'why': 'không còn trên bảng hàng đại lý'})
+    # anh Hiếu 17/12/2026: căn chỉ 1 đại lý đăng (thường là quỹ lưu, không phải bảng hàng) -> check hàng, không tính còn hàng
+    for c in list(avail):
+        if len(set(avail[c].get('src', []))) < 2:
+            check[c] = {**avail.pop(c), 'why': 'chỉ 1 đại lý đăng, cần check lại'}
     for c, q in ban_info.items():                    # ghi kèm giá/thông số cho căn đã bán nếu còn thiếu
         if c in sold:
             for k in ('loai', 'dt', 'dtxd', 'tcbg', 'gia'):
