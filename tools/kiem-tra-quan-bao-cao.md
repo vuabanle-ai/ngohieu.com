@@ -1,5 +1,40 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 17/12/2026
+
+- **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 1: 70 · Ecopark 50 · Times City 45 · Ocean Park 3: 32 · Smart City 24 · Royal City 14 · Star City 13 (khu mới, đã kiểm tra hết) · Ocean Park 2: 1 · Skylake 1. Gồm 7 quán đang tạm nghỉ, 197 quán chưa kiểm tra lần nào và 46 quán Ecopark chưa có giờ, được xem lại vì trước đây dò thiếu câu "Bị đóng vĩnh viễn". Các khu còn lại chưa đến hạn 7 ngày. Thăng Long chưa có quán.
+- **Kết quả:** 222 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 1 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 19 quán không khớp chắc chắn (giữ nguyên, gồm Bareumi đang gắn tạm nghỉ).
+- **Đã ẩn vì Google ghi "Bị đóng vĩnh viễn" (1):** Gà Lên Mâm (Ecopark), đã khớp cả số điện thoại.
+- **Tạm nghỉ:** gắn mới 2 quán ở Ocean Park 1 là Gioia Cafe & Restaurant và Buffet chay Diệu Toàn - Cơ sở 2. Giữ nhãn 7 quán cũ: Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, An Chay Buffet, Kinh Đô Gà, Nhà hàng Nhật Bản MARUK, Bareumi Skylake (lần này không tìm thấy trên Google). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có quán chuyển chỗ. Nướng Lẩu Eco được ghi rõ hơn thành 98 Marina, KĐT Ecopark.
+- **Thêm giờ mở cửa:** 36 quán, trong đó 23 quán Google ghi mở cả ngày · **Thêm toạ độ:** 3 quán · **Thêm số điện thoại:** 0 (xem mục dưới).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Cần anh quyết: số điện thoại quán
+CLAUDE.md dặn không để số điện thoại trên bất kỳ trang nào, còn nhiệm vụ hằng ngày dặn bổ sung số. Em vẫn theo CLAUDE.md nên không thêm số mới. Khoảng 1.360 quán có số từ trước vẫn đang hiện số và nút gọi, em chưa gỡ.
+
+### Quán mới thêm (30 quán)
+- **Gardenia (10):** Phở Đượm; Phở Thìn 13 Lò Đúc; Lotteria; Bếp M; Majang Meat; Phúc Long; Ah Ma Handmade; Rosier; Tiệm bánh Đánh Bột; Durian House.
+- **Imperia Hải Phòng (6):** Quán Ba Bữa; Zan Izakaya; Cafe The Espresso; 18 Coffee; Paul Coffee; My Place.
+- **Marina (4):** 종가 고기꾼; Terra Coffee; Trung Nguyên E-Coffee; GEM Coffee & Golf 3D.
+- **Star City (2):** Intechco Coffee; ALITA Cafe & Cake. **Dragon Bay (2):** Pozza Tea; U-Tea. **Green Bay (2):** Milk's Coffee and Tea; YangJa Healing Golf Café.
+- **Royal City (1):** King BBQ Buffet. **Times City (1):** K-Coffee (Century Tower). **Ocean Park 3 (1):** Bắc Bộ Garden. **D'Capitale (1):** Everything Coffee 'n Bagel.
+- Đã tìm ở 17 khu. Metropolis không thấy quán nào còn thiếu. Chưa tìm lại Thăng Long, Cổ Loa, Nguyễn Chí Thanh, West Point, Skylake, Golden River vì vừa tìm hôm 16/12.
+
+### Quán có thể thêm lần sau (chưa xem kỹ)
+- **Central Park:** Lotteria Park 5; ISSHIN Izakaya; Starbucks Central 2; Gong Cha Central 1; Pin Wei Park 5; Kohaku Ramen Park 6; Kohaku Sashimi & Yakiniku; Homie Bistro; BUKCHON Park 5; Haeduri Chicken Park 3; Every Half; #TOGO Cafe Park 5 và Park 3; Highlands Park 1 và Landmark 4; Buôn Cà Phê; U Café; Ussina; Oriental Pearl; Truffle; Blank Lounge.
+- **Smart City:** Chả cá ngon Hà Nội; Vun Banh Mi; Quán Nhậu Tự Do; Trung Nguyên E-Coffee (Parking Zone 4); Long Wang; Pao Cafe S3.02; B.E.E Coffee S3.03.
+- **Ocean Park 1:** LA'NUT; bb.q Chicken S2.12; Gà Tươi Mạnh Hoạch; Oola; Rock King Coffee; Family Ramen Ruby; Ryu Sushi; La Pizza Steak; Mơ Cà Phê.
+- **Ocean Park 2, 3:** Kim's Coffee; An Cà Phê; Ting Ting Coffee; Hùng Thuý (Phố Tây 1); Hoa Hoa Kitchen.
+- **Ecopark:** Siamora; Gà Già Hùng Thúy 2; The Office; Oola; Cafe Trầm; 7:AM; Ưu Đàm Trà Hoa; Eagle Cafe; Highlands Phố Trúc.
+- **Gardenia:** Hana bap; Lang Thang Cà Phê; Quán Bít Tết SCM; Trung Nguyên E-Coffee; Bánh Tráng Trảng Bàng. **Imperia:** Hẻm Chill; Alien Coffee; Highlands BH02-08; Phê Phin; URI Dessert. **Marina:** Castello Lounge. **Royal City:** Sushi Kei.
+- **Chưa thêm vì hai quán cùng ghi một địa chỉ:** Cafe Đậm và KAFA Café (PG1-28, Dragon Bay); Lách Ca Lách Cách và Hàng Cuốn Phố 37 (BH01-06, Imperia, trùng cả với GoGi House). Có thể quán này đã thay quán kia.
+
+### Không xác định được trên Google (giữ nguyên)
+- **Ecopark:** Thúy Béo; Vạn An; Bún Bò Ngon Ecopark; Phở Hiếu; Crazy Horse; Mỹ Tường Viên; KaiGoshi; Broadway Grill; Ngon Nướng; Cafe ecopark; Ava Cafeteria; Moonlight; Chicken By Lotteria (Google ghi ở Công Luận, Văn Giang); Lẩu mang về - lẩu chợ Viềng (Google ghi ở Thôn 7, Phụng Công, ngoài khu).
+- **Ocean Park 1:** Sảnh phụ T2; kings pizza. **Ocean Park 3:** Iatalia Gelato Grand World. **Star City:** Cafe F5. **Skylake:** Bareumi (đang gắn tạm nghỉ).
+- **Nghi nhập sai tên:** "Sảnh phụ T2" (Ocean Park 1) có vẻ là tên sảnh tòa nhà chứ không phải tên quán.
+
 ## Lần chạy 16/12/2026
 
 - **Số quán đã kiểm tra:** 250, theo khu: Central Park 54 · Imperia Hải Phòng 13 · Gardenia 12 · Golden River 11 · Skylake 9 · West Point 7 · Marina 2 · Dragon Bay 2 (8 khu mới, đã kiểm tra hết) · Ocean Park 1: 23 · Ocean Park 3: 23 · Times City 23 · Smart City 23 · Royal City 22 · Riverside 21 · Ecopark 4 · Ocean Park 2: 1. Các khu Metropolis, D'Capitale, Green Bay, Cổ Loa, Nguyễn Chí Thanh chưa đến hạn. Thăng Long chưa có quán.
