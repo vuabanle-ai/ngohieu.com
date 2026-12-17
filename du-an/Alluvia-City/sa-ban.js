@@ -195,7 +195,7 @@ const facade = (() => {
   box(5 * CW_, 0, CW_ * 3, CH_, '#ffffff');
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   // mặt tiền thật cắt từ ảnh phối cảnh CĐT theo từng mẫu nhà — hàng 2 của atlas
-  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=3';
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=4';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
