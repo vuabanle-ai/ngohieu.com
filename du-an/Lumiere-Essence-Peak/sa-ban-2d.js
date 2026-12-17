@@ -11,21 +11,21 @@ const lay=m=>Q.available[m]?['con',Q.available[m]]:Q.check[m]?['check',Q.check[m
 const CAN={},O={};for(const t of TK){O[t]={};for(const g of Q.tang[t]){const B=Object.fromEntries(g.c.map(c=>[c[0],c]));for(const f of g.t){const n=H.toa[t].nhom.find(x=>x.t.includes(f));if(!n)continue;O[t][f]=n.o.map((o,i)=>{const c=B[o.c];if(!c)return o.c==='-'?['-','Duplex']:null;const ma=`${t}-${p2(f)}-${c[0]}`;CAN[ma]={t,f,i,ma,c:c[0],loai:c[1],dt:c[3],hg:huong(c[4]),vw:nhinRa(c[5])};return c})}}}
 const CO=[...Object.keys(Q.available),...Object.keys(Q.check)].filter(m=>CAN[m]);
 const nho=()=>$('map').clientWidth<700;
-const S={f:7,xem:'all',ma:null,toa:'',loai:''};
+const S={f:7,xem:'all',ma:null,toa:'',tap:null,lan:0};
 
 // ---------- vẽ (1 đơn vị svg = 0,1 m) ----------
 const u10=p=>p.map(a=>[a[0]*10,a[1]*10]),d10=p=>'M'+u10(p).map(a=>a.map(x=>x.toFixed(1)).join(' ')).join('L')+'Z',MC={con:'#16874a',check:'#f2b705',ban:'#8f9499'};
 const [x0,z0,x1,z1]=H.nen.map(v=>v*10);
 $('ve').innerHTML=`<rect x="-9000" y="-9000" width="18000" height="18000" fill="#8b9283"/><image href="nen.webp?v=1" x="${x0}" y="${z0}" width="${x1-x0}" height="${z1-z0}" preserveAspectRatio="none"/><g id="gc"></g>`;
-const hop=loai=>!S.loai||loai.replace(' thang máy riêng','').replace('Penthouse ','')===S.loai;
+const hop=ma=>!S.tap||ma===S.ma||S.tap.has(ma); // S.tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
 const NN=NhanNgoai.tao($('map'),{chon:m=>chon(m)});
 function veTang(){let a='';const ds=[];
   for(const t of TK){const T=H.toa[t],N=T.nhom.find(n=>n.t.includes(S.f));a+=`<path d="${d10(T.bao)}" fill="#f4f2ec" stroke="#1d2023" stroke-width="3"/>`;if(!N)continue;
     const[p,q,,r]=u10(T.khung);a+=`<image href="mb/${N.mb}.webp?v=1" x="${p[0]}" y="${p[1]}" width="${q[0]-p[0]}" height="${r[1]-p[1]}" preserveAspectRatio="none"/>`;const D=[];
-    N.o.forEach((o,i)=>{const c=O[t][S.f][i];if(!c||c[0]==='-')return;const ma=`${t}-${p2(S.f)}-${c[0]}`,[st,e]=lay(ma),mo=(S.toa&&S.toa!==t)||!hop(c[1]);
+    N.o.forEach((o,i)=>{const c=O[t][S.f][i];if(!c||c[0]==='-')return;const ma=`${t}-${p2(S.f)}-${c[0]}`,[st,e]=lay(ma),mo=(S.toa&&S.toa!==t)||!hop(ma);
       a+=`<path class="u ${mo?'mo':''}${ma===S.ma?' on':''}" data-m="${ma}" d="${d10(o.p)}" style="fill:${mo?'#fff':MC[st]||'#fff'};fill-opacity:${mo?.6:st==='na'?0:.22};stroke:${ma===S.ma?'#e31b23':'#22262a'};stroke-width:${ma===S.ma?7:2}" tabindex="${st==='na'?-1:0}" role="button" aria-label="${ma}, ${c[1]}, ${TT[st]}"><title>${ma}</title></path>`;
       D.push({ma,ten:c[0],phu:st==='na'?so(c[3])+' m²':st==='ban'?'Đã bán':e.gia||e.vay?ty(e.gia||e.vay,2):st==='con'?'Còn':'Check',tt:ma===S.ma?st+' on':st==='na'?'':st,uu:st==='na'?3:1,mo,p:u10(o.p)})});ds.push(D)}
-  $('gc').innerHTML=a;NN.dat([S.f,S.toa,S.loai,S.ma].join(),ds);ap();
+  $('gc').innerHTML=a;NN.dat([S.f,S.toa,S.lan,S.ma].join(),ds);ap();
   const n=CO.filter(m=>CAN[m].f===S.f).length;$('tieu').innerHTML=`Tầng ${S.f}<small>${n?`${n} căn trong bảng hàng`:'Chưa có căn trong bảng hàng'}</small>`;
   document.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',+x.dataset.f===S.f));
 }
@@ -68,13 +68,14 @@ $('f').onsubmit=e=>{e.preventDefault();const t=$('q').value.toUpperCase().replac
 // ---------- danh sách ----------
 const LO=['Studio','1PN','1PN+','2PN','2PN+','3PN','4PN','Duplex'].filter(l=>CO.some(m=>CAN[m].loai.replace(' thang máy riêng','').replace('Penthouse ','')===l));
 $('loc').innerHTML=[['toa','','Cả hai tòa'],['toa','Y2','Peak I'],['toa','Y3','Peak II'],['loai','','Mọi loại'],...LO.map(l=>['loai',l,l])].map(([k,v,t])=>`<button type="button" data-k="${k}" data-v="${v}">${t}</button>`).join('');
-function veDs(){document.querySelectorAll('#loc button').forEach(b=>{const on=S[b.dataset.k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&hop(CAN[m].loai)).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||a[1][1].vay||1e15)-(b[1][1].gia||b[1][1].vay||1e15));
+function veDs(){document.querySelectorAll('#loc button').forEach(b=>{const{k,v}=b.dataset,l=LC.tt.loai,on=k==='toa'?S.toa===v:v?l.includes(v):!l.length;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&(!S.tap||S.tap.has(m))).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||a[1][1].vay||1e15)-(b[1][1].gia||b[1][1].vay||1e15));
  $('kq').textContent=`${d.filter(x=>x[1][0]==='con').length} căn còn hàng, ${d.filter(x=>x[1][0]==='check').length} căn cần check admin. Giá gồm VAT và KPBT, theo bảng hàng cập nhật ${Q.updated}. Căn chưa ghi giá thì hỏi qua Zalo.`;
  const gon=d.length>24&&!S.het;$('them').hidden=!gon;$('them').textContent=`Xem tất cả ${d.length} căn`;$('quy').innerHTML='<thead><tr><th>Mã căn</th><th>Tòa</th><th class="r">Tầng</th><th>Loại</th><th class="r">Thông thủy</th><th class="r">Giá</th></tr></thead><tbody>'+(gon?d.slice(0,20):d).map(([m,[st,e]])=>`<tr><td><button type="button" data-m="${m}">${m}</button>${st==='check'?'<span class="c">Check admin</span>':''}</td><td>${TOA[CAN[m].t]}</td><td class="r">${CAN[m].f}</td><td>${CAN[m].loai}</td><td class="r">${so(CAN[m].dt)} m²</td><td class="r"><b>${e.gia||e.vay?ty(e.gia||e.vay):'Hỏi giá'}</b></td></tr>`).join('')+'</tbody>'}
 $('them').onclick=()=>{S.het=true;veDs()};
 $('them').onclick=()=>{S.het=true;veDs()};
-$('loc').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]=b.dataset.v;veDs();veTang()}};
+$('loc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;if(k==='loai')return LC.dat({loai:v?[v]:[]});S.toa=v;LC.capNhat();veDs();veTang()};
 $('quy').onclick=e=>{const b=e.target.closest('button');if(b)chon(b.dataset.m,1)};
+const LC=LocCan.tao({khung:$('map'),can:()=>LocCan.tuQuy(Q,m=>CAN[m]?{loai:CAN[m].loai.replace('Penthouse ',''),dt:CAN[m].dt,tang:CAN[m].f,huong:CAN[m].hg}:{}).filter(u=>CAN[u.ma]&&(!S.toa||CAN[u.ma].t===S.toa)),chon:m=>chon(m,1),loc:t=>{S.tap=t;S.lan++;veTang();veDs()}});
 S.xem=nho()?'Y2':'all';vua(S.xem);veTang();veDs();
 const m0=decodeURIComponent(location.hash.slice(1));if(CAN[m0])chon(m0,1);

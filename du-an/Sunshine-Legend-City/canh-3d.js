@@ -84,7 +84,8 @@ export function taoCanh(box, J, Q, { onChon, onRe, onToa, gia, dt, nhe, gop = {}
 
   // ---- màu, cắt tầng, lọc
   let cat = null, xem = '', loc = 'all', chonO = null; const tt = ma => Q.available[ma] ? 'con' : Q.check[ma] ? 'check' : Q.sold[ma] ? 'ban' : 'khong';
-  function toMau() { const C = new THREE.Color(); for (const u of U) { u.ds.forEach((d, i) => { d.tt = tt(d.ma); C.setHex(MAU[d.tt]); if (d.tt === 'khong') C.offsetHSL(0, 0, ((d.n * 7 + d.ma.length) % 3 - 1) * .012); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true } nhanToa(); can() }
+  let tap = null;   // các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
+  function toMau() { const C = new THREE.Color(); for (const u of U) { u.ds.forEach((d, i) => { d.tt = tt(d.ma); const mo = tap && !tap.has(d.ma) ? 'khong' : d.tt; C.setHex(MAU[mo]); if (mo === 'khong') C.offsetHSL(0, 0, ((d.n * 7 + d.ma.length) % 3 - 1) * .012); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true } nhanToa(); can() }
   const hien = d => !cat || (cat.ts.includes(d.t) && d.n <= cat.n), O0 = new THREE.Matrix4().makeScale(0, 0, 0);
   function apDung() {
     for (const u of U) { u.ds.forEach((d, i) => { const an = !hien(d) || (loc === 'con' && !cat && d.tt !== 'con'); u.im.setMatrixAt(i, an ? O0 : M.makeTranslation(d.x, caoDo(d.n), d.z)) }); u.im.instanceMatrix.needsUpdate = true; u.im.boundingSphere = null }
@@ -119,7 +120,7 @@ export function taoCanh(box, J, Q, { onChon, onRe, onToa, gia, dt, nhe, gop = {}
         p: u.p.map(a => [a[0] + d.x, a[1] + d.z]) }) }));
       NN.dat(++lanN, ds, cat.ts.map(t => T[t].v.map(a => [a[0] + T[t].xz[0], a[1] + T[t].xz[1]]))); return }
     NN.dat('', null);
-    for (const x of Object.values(G)) { if (xem && xem !== x.k) continue; const n = Object.keys(Q.available).filter(m => x.ts.some(t => m.startsWith(t.t + '-'))).length; them(`${tv(x.k).join(' + ')}${n ? `<i>${n}</i>` : ''}`, 't' + (n ? ' co' : ''), [x.c[0], caoDo(40) + 8, x.c[1]], 5 + n / 100, () => onToa(x.k)) }
+    for (const x of Object.values(G)) { if (xem && xem !== x.k) continue; const n = (tap ? [...tap] : Object.keys(Q.available)).filter(m => x.ts.some(t => m.startsWith(t.t + '-'))).length; them(`${tv(x.k).join(' + ')}${n ? `<i>${n}</i>` : ''}`, 't' + (n ? ' co' : ''), [x.c[0], caoDo(40) + 8, x.c[1]], 5 + n / 100, () => onToa(x.k)) }
     if (!xem) { J.khac.filter(k => k.ten).forEach(k => them(k.ten, 'k', [k.o[0], caoDo((k.t2 ? Math.max(...k.t2) : k.t) + 1) + 8, k.o[1]], 3)); J.khu.forEach(k => them(k.ten, 'kh', [k.o[0], k.o[2] || 14, k.o[1]], 2)) } }
   function xepNhan() { const w = W(), h = H(), dd = []; [...nhan].sort((a, b) => b.uu - a.uu).forEach(x => { v.set(...x.p).project(cam); const X = (v.x + 1) / 2 * w, Y = (1 - v.y) / 2 * h; if (!x.w) { x.w = x.e.offsetWidth; x.h = x.e.offsetHeight }
       const an = v.z > 1 || X < -20 || X > w + 20 || Y < 56 || Y > h - 56 || (x.uu <= 3 && !cat && khuat(x.p)) || dd.some(d => Math.abs(d[0] - X) < (d[2] + x.w) / 2 - 1 && Math.abs(d[1] - Y) < (d[3] + x.h) / 2 - 1); x.e.style.visibility = an ? 'hidden' : 'visible'; if (an) return; dd.push([X, Y, x.w, x.h]); x.e.style.transform = `translate(${(X - x.w / 2).toFixed(1)}px,${(Y - x.h / 2).toFixed(1)}px)` }) }
@@ -152,7 +153,7 @@ export function taoCanh(box, J, Q, { onChon, onRe, onToa, gia, dt, nhe, gop = {}
   const kim = document.getElementById('kim');
   (function lap() { requestAnimationFrame(lap); if (!thay || document.hidden) return; ctl.update(); if (!ve) return; ve = false; r.render(scene, cam); xepNhan(); xepN(); if (kim) { const a = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); kim.style.transform = `rotate(${(Math.atan2(-.912, .41) + a) * 180 / Math.PI}deg)` } })();
 
-  const S = { the: false, r, cam, ctl, get cat() { return cat }, danhDau, loc(l) { loc = l; apDung() }, tim: tim,
+  const S = { the: false, r, cam, ctl, get cat() { return cat }, danhDau, loc(l) { if (typeof l === 'string') { loc = l; apDung() } else { tap = l; toMau() } }, tim: tim,
     xem(t, f, giu) { xem = t || ''; const x = t && G[t]; cat = x && f ? { t, ts: tv(t), f, n: LV(f) } : null; matBang(); apDung(); nhanToa(); if (!giu) gocNhin() },
     capNhat(q) { Q = q; toMau(); apDung(); matBang() }, ve: () => { r.render(scene, cam); xepNhan(); xepN() } };
   toMau(); apDung(); gocNhin(true);

@@ -110,13 +110,14 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
   const mb = new THREE.Group(); scene.add(mb); const pool = {};
   let cat = null, loc = 'all';
 
+  let tap = null;   // các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
   function toMau() {
     const C = new THREE.Color();
     for (const o of Object.values(T)) {
       let n = 0; for (const u of o.o) { u.tt = u.ids.map(i => { const v = o.d.tang[i][2][u.j]; return v > 0 ? 'con' : v < 0 ? 'check' : 'ban' });
-        u.tt.forEach((t, i) => { if (t === 'con') n++; C.setHex(MAU[t]); if (t === 'ban') C.offsetHSL(0, 0, ((u.ids[i] % 3) - 1) * .012); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true }
+        u.tt.forEach((t, i) => { if (tap && t !== 'ban') { const g = o.d.tang[u.ids[i]]; if (tap.has(`HH-${o.k === 'L1' ? 'A' : 'B'}-${g[0]}-${o.d.nhom[g[1]].c[u.j]}`)) n++; else t = 'ban' } else if (t === 'con') n++; C.setHex(MAU[t]); if (t === 'ban') C.offsetHSL(0, 0, ((u.ids[i] % 3) - 1) * .012); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true }
       o.ten.children.forEach(x => { x.material.map.dispose(); x.material.dispose() }); o.ten.clear();
-      const s = chu(`Tòa ${o.k} · còn ${n} căn`, { cao: 11, nen: 'rgba(227,27,35,.95)' }); s.position.set(o.giua[0], caoDo(o.f1 + 1) + (o.k === 'L1' ? 26 : 16), o.giua[1]); o.ten.add(s);
+      const s = chu(`Tòa ${o.k} · ${tap ? n + ' căn khớp' : `còn ${n} căn`}`, { cao: 11, nen: 'rgba(227,27,35,.95)' }); s.position.set(o.giua[0], caoDo(o.f1 + 1) + (o.k === 'L1' ? 26 : 16), o.giua[1]); o.ten.add(s);
     } can();
   }
   const cacToa = () => !cat ? [] : Object.values(T).filter(o => (!cat.k || cat.k === o.k) && o.d.tang.some(x => +x[0] === cat.f));   // các tòa đang bị cắt; cat.k rỗng là cắt cả khu
@@ -206,6 +207,6 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     T, cam, ctl, r, danhDau,
     capNhat(q) { for (const k in T) T[k].d = q.toa[k]; toMau(); apDung(); matBang() },
     catTang(k, f, ngay) { cat = f ? { k: k || '', f } : null; matBang(); apDung(); gocNhin(f ? null : k, ngay) },
-    loc(v) { loc = v; apDung() }, get cat() { return cat }
+    loc(v) { if (typeof v === 'string') { loc = v; apDung() } else { tap = v; toMau() } }, get cat() { return cat }
   };
 }

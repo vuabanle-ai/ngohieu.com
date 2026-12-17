@@ -135,10 +135,11 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
   const mb = new THREE.Group(); scene.add(mb); const pool = {};
   let cat = null, loc = 'all', xem = '';
 
+  let tap = null;   // các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
   function toMau() {
     const C = new THREE.Color();
     for (const o of Object.values(T)) {
-      for (const u of o.o) { u.ds.forEach((d, i) => { d.tt = tt(d.ma); C.setHex(MAU[d.tt]); if (d.tt === 'ban') C.offsetHSL(0, 0, ((d.n % 3) - 1) * .012); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true }
+      for (const u of o.o) { u.ds.forEach((d, i) => { d.tt = tt(d.ma); const mo = tap && !tap.has(d.ma) ? 'ban' : d.tt; C.setHex(MAU[mo]); if (mo === 'ban') C.offsetHSL(0, 0, ((d.n % 3) - 1) * .012); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true }
       const n = l => Object.keys(Q[l]).filter(m => m.startsWith(o.k + '.')).length, a = n('available'), b = n('check');
       o.ten.children.forEach(x => { x.material.map.dispose(); x.material.dispose() }); o.ten.clear();
       const s = chu(`${o.g.ten} · ${a ? `còn ${a} căn` : b ? `${b} căn cần hỏi` : 'đã bán hết'}`, { cao: 10, nen: 'rgba(227,27,35,.95)' }); s.position.set(o.giua[0], o.yM + 14, o.giua[1]); o.ten.add(s);
@@ -218,6 +219,6 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     T, cam, ctl, r, danhDau,
     capNhat(q) { Q = q; toMau(); apDung(); matBang() },
     catTang(k, f, ngay) { const t = f && HK.toa[k].tang.find(x => x.f === f); xem = k || ''; cat = t ? { k, f, n: t.lv, t } : null; if (chonO) chonO.visible = !cat; matBang(); apDung(); gocNhin(f ? null : k, ngay) },
-    loc(v) { loc = v; apDung() }, get cat() { return cat }
+    loc(v) { if (typeof v === 'string') { loc = v; apDung() } else { tap = v; toMau() } }, get cat() { return cat }
   };
 }

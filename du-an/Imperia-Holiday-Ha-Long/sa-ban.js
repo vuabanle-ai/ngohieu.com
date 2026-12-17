@@ -16,6 +16,8 @@ const QUA = {};
 [95, 'A1.16 A2.12A A2.15A A2.23 B1.12 B1.21 B1.22 B2.10 A1.10 B2.16'], [115, 'A1.02 A2.05 A2.08 A2.22 B1.05A B1.08A B1.12A B2.08A'], [85, 'A1.06 A1.08A A1.15 A2.15 B1.20 B2.02 B2.03 B2.11'],
 [155, 'A1.01 A1.05 A1.05A A2.06 A2.08A B1.05 B1.06 B2.05A B2.05 B2.08']].forEach(([g, s]) => s.split(' ').forEach(c => QUA[c] = g));
 
+let tap = null, lan = 0;   // tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
+const stL = c => tap && !tap.has(c.ma) && (c.st === 'con' || c.st === 'check') ? 'ngoai' : c.st;
 let MB, Q, vw = '3', toa = '', chiCon = false, tang = '17', chon = null, gToa = 'A2', moHet = false;
 const tach = ma => { const m = /^(A1|A2|B1|B2)\.(\d{2}A?)(\d{2}A?)$/.exec(ma); return m && { toa: m[1], tang: m[2], can: m[3], truc: m[1] + '.' + m[3] } };
 const maCua = (truc, f) => truc.slice(0, 3) + f + truc.slice(3);
@@ -29,14 +31,14 @@ const CO = { con: ['#15803d', .34], check: ['#f5b301', .4], ban: ['#5d6166', .42
 const dg = p => p.map(q => q.join(',')).join(' ');
 function lopCan(f, hl, gon) {
   return Object.entries(MB.can).map(([t, u]) => {
-    const ma = maCua(t, f), c = can(ma), [mau, mo] = CO[c.st], mo2 = !gon && ((toa && !t.startsWith(toa)) || (chiCon && c.st !== 'con' && c.st !== 'check'));
+    const ma = maCua(t, f), c = can(ma), [mau, mo] = CO[stL(c)], mo2 = !gon && ((toa && !t.startsWith(toa)) || (chiCon && c.st !== 'con' && c.st !== 'check'));
     return `<g class="u" data-ma="${ma}"${mo2 ? ' opacity=".35"' : ''}><polygon points="${dg(u.p)}" fill="${mau}" fill-opacity="${mo}" stroke="${ma === hl ? '#e31b23' : '#1d2023'}" stroke-width="${ma === hl ? 12 : 2}" stroke-linejoin="round"/>` + '</g>';
   }).join('');
 }
 // mã căn, diện tích, giá nằm ngoài mép tòa, có đường gióng vào căn (assets/nhan-ngoai.js)
 let NN2 = null;
 function nhan2() { const v = $('v2'); NN2 ||= NhanNgoai.tao(v, { chon: ma => mo(ma) }); const ds = Object.entries(MB.can).filter(([t]) => !toa || t.startsWith(toa));
-  NN2.dat([tang, chon, toa, chiCon, Q.updated].join('|'), ds.map(([t, u]) => { const ma = maCua(t, tang), c = can(ma), ban = c.st === 'con' || c.st === 'check'; return { ma, ten: t, phu: c.gia && c.st !== 'ban' ? ty(c.gia) + ' tỷ' : c.st === 'ban' ? 'Đã bán' : '', tt: c.st === 'ngoai' ? '' : c.st, mo: chiCon && !ban, on: ma === chon, uu: ma === chon ? 9 : c.st === 'con' ? 5 : c.st === 'check' ? 4 : c.st === 'ban' ? 2 : 1, p: u.p } }), MB.loi);
+  NN2.dat([tang, chon, toa, chiCon, lan, Q.updated].join('|'), ds.map(([t, u]) => { const ma = maCua(t, tang), c = can(ma), ban = c.st === 'con' || c.st === 'check'; return { ma, ten: t, phu: c.gia && c.st !== 'ban' ? ty(c.gia) + ' tỷ' : c.st === 'ban' ? 'Đã bán' : '', tt: stL(c) === 'ngoai' ? '' : c.st, mo: (chiCon && !ban) || (tap && !tap.has(ma)), on: ma === chon, uu: ma === chon ? 9 : c.st === 'con' ? 5 : c.st === 'check' ? 4 : c.st === 'ban' ? 2 : 1, p: u.p } }), MB.loi);
   const r = khung2(); NN2.xep(p => [(p[0] - VB.x) / VB.w * r.width, (p[1] - VB.y) / VB.h * r.height]) }
 const VB = { x: 0, y: 0, w: 4000, h: 1315 }; let net = false, henN = 0;
 const khung2 = () => $('v2').getBoundingClientRect();
@@ -124,7 +126,7 @@ function vua3() {                                                   // góc nhì
 }
 function to3() {
   if (!T || !Q) return; const { THREE, khoi, san, loi, t15, tren, ten, giaN, nhan, vien, M, tatTang, day } = T, n = +$('cut').value, mau = new THREE.Color(), an = new THREE.Matrix4().makeScale(0, 0, 0);
-  for (const im of khoi) { const t = im.userData.t; TANG.forEach((f, i) => { const c = can(maCua(t, f)), k = so(f), hien = k <= n && (!toa || t.startsWith(toa)) && (!chiCon || c.st === 'con' || c.st === 'check'); im.setMatrixAt(i, hien ? M.makeTranslation(0, yT(k) + .42, 0) : an); im.setColorAt(i, mau.setHex(MAU[c.st])) }); im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.computeBoundingSphere() }
+  for (const im of khoi) { const t = im.userData.t; TANG.forEach((f, i) => { const c = can(maCua(t, f)), k = so(f), hien = k <= n && (!toa || t.startsWith(toa)) && (!chiCon || c.st === 'con' || c.st === 'check'); im.setMatrixAt(i, hien ? M.makeTranslation(0, yT(k) + .42, 0) : an); im.setColorAt(i, mau.setHex(MAU[stL(c)])) }); im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; im.computeBoundingSphere() }
   tatTang.forEach((k, i) => san.setMatrixAt(i, k <= n + (n >= 30 ? 1 : 0) ? M.makeTranslation(0, yT(k), 0) : an)); san.setMatrixAt(26, n >= 30 ? M.makeTranslation(0, yT(31), 0) : an); san.instanceMatrix.needsUpdate = true; san.computeBoundingSphere();
   const mo = chiCon || toa; san.material.transparent = !!mo; san.material.opacity = mo ? .045 : 1; san.material.depthWrite = !mo; san.material.needsUpdate = true;
   loi.scale.y = yT(Math.min(n, 30)) + FH - .5 - 13.9; loi.position.y = 13.9; loi.material.transparent = !!mo; loi.material.opacity = mo ? .06 : 1; loi.material.depthWrite = !mo; loi.material.needsUpdate = true;
@@ -185,6 +187,8 @@ $('tangs').onclick = e => { const b = e.target.closest('button'); if (!b) return
 const doCut = () => { const n = +$('cut').value, f = TANG.find(x => so(x) === n); $('cutv').textContent = f || (n === 15 ? '15 (tiện ích)' : n) };
 $('cut').oninput = () => { doCut(); to3(); const c = +$('cut').value >= 29; if (c !== cao) { cao = c; vua3() } };
 let rw = innerWidth; addEventListener('resize', () => { if (!Q) return; if (vw === '2') vua2(toa || (innerWidth < 700 ? 'A2' : '')); else if (Math.abs(innerWidth - rw) > 80) vua3(); rw = innerWidth });
+
+LocCan.tao({ khung: '#g3', can: () => Q && MB ? LocCan.tuQuy(Q) : [], chon: ma => mo(ma, 1), loc: t => { tap = t; lan++; ve2(); to3() } });
 
 /* ───────── Nạp dữ liệu, tự đọc lại mỗi 5 phút ───────── */
 const doc = () => fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json());

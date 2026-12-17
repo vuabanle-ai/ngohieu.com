@@ -271,6 +271,8 @@ body.bc-e .bc-anh{background:#26312a}body.bc-e .bc-anh>.mapin{width:min(100%,cal
 </div>
 <div id="zoom" class="one"><button id="zoomX" type="button">Đóng</button><div id="zoomIn"></div></div>
 
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=1"></script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -434,6 +436,7 @@ Promise.all([docQ(), fetch('mb/mb.json?v=2').then(r => r.json())]).then(([q, mb]
  show(TOA[k] ? k : cur); if (MA.test(c)) moCan(c);
  setInterval(() => { if (!document.hidden && !$('card').classList.contains('show') && !$('zoom').classList.contains('show')) docQ().then(q => { if (q.updated !== Q.updated) { apply(q); show(cur) } }).catch(() => {}) }, 3 * 60 * 1000);
 }).catch(e => { console.error(e); $('gw').innerHTML = $('lay').innerHTML = '<div class="load">Chưa tải được bảng hàng, anh chị tải lại trang giúp em.</div>' });
+LocCan.tao({ khung: '#sanKhau', can: () => Q && MB ? LocCan.tuQuy(Q) : [], chon: ma => { hit = ma; moCan(ma) } });
 </script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Imperia Sky Park"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>

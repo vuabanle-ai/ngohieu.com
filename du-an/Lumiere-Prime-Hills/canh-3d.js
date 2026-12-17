@@ -91,9 +91,10 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
   const chonM = new THREE.MeshBasicMaterial({ color: 0xe31b23, transparent: true, opacity: .66, depthWrite: false }); let chonO = null, toa = '', cat = null, loc = 'all', lc = '', tam = [], maN = null, lanN = 0; const pool = {};
   const tt = m => Q.available[m] ? 'con' : Q.check[m] ? 'check' : Q.sold[m] ? 'ban' : 'na';
 
+  let tap = null;   // các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
   function toMau() {
     const C = new THREE.Color();
-    for (const u of o) { u.ds.forEach((d, i) => { d.t = tt(d.ma); C.setHex(MAU[d.t] || MAU_LOAI[d.l]); if (lc && d.l !== lc) C.setHex(0xe6e4df); else if (d.t === 'na') C.offsetHSL(0, .04, ((d.n % 2) - .5) * .02); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true }
+    for (const u of o) { u.ds.forEach((d, i) => { d.t = tt(d.ma); C.setHex(MAU[d.t] || MAU_LOAI[d.l]); if ((lc && d.l !== lc) || (tap && !tap.has(d.ma))) C.setHex(0xe6e4df); else if (d.t === 'na') C.offsetHSL(0, .04, ((d.n % 2) - .5) * .02); u.im.setColorAt(i, C) }); u.im.instanceColor.needsUpdate = true }
     for (const t of Object.values(T)) { t.ten.children.forEach(x => { x.material.map.dispose(); x.material.dispose() }); t.ten.clear(); const c = Object.keys(Q.available).filter(m => m.startsWith(t.ma)).length, k = 0;
       const s = chu([`${t.k.ten} – ${t.ma}`, c ? `${c} căn chuyển nhượng` : '45 tầng'], { cao: 10, nen: 'rgba(227,27,35,.95)' }); s.position.set(t.tam[0], yM + 22, t.tam[1]); t.ten.add(s) } can();
   }
@@ -160,6 +161,6 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
     cam, ctl, r, danhDau, toanKhu() { this.xem('', '', true, true); khuOn = true; toanKhu() }, KHU,
     capNhat(q) { Q = q; toMau(); apDung(); matBang() },
     xem(ma, f, ngay, giu) { khuOn = false; toa = ma || ''; const t = f && K.toa[toa || 'B1'].tang.find(x => x.f === f); cat = t ? { toa, f, n: t.lv } : null; if (chonO) chonO.visible = !cat; matBang(); apDung(); if (!giu) gocNhin(ngay) },
-    loc(v) { loc = v; apDung() }, loaiCan(l) { lc = l; toMau(); apDung() }, get cat() { return cat }, get toa() { return toa }
+    loc(v) { if (typeof v === 'string') { loc = v; apDung() } else { tap = v; toMau() } }, loaiCan(l) { lc = l; toMau(); apDung() }, get cat() { return cat }, get toa() { return toa }
   };
 }

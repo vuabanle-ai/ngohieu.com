@@ -137,6 +137,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 .g3top a.home{width:46px;min-height:46px;padding:0;background:#e31b23;color:#fff}.g3top a.home:hover{background:#c8102e}
 #g3.full .fsb{top:auto;bottom:62px}
 @media(max-width:700px){#g3.full .c3{top:112px}.g3top .bd span{display:none}}
+.bc-tom{display:none!important}body:has(#card.show) #tmh,body:has(#zoom.show) #tmh{visibility:hidden}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -250,6 +251,8 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 </div>
 <div id="zoom"><button id="zoomX" type="button">Đóng</button><img id="zoomImg" alt="Ảnh phóng to"></div>
 
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=1"></script>
 <script type="module">
 import { toNuocKhung } from '/assets/mat-nuoc.js?v=8';
 const $ = id => document.getElementById(id);
@@ -645,7 +648,7 @@ async function build3d() {
 function paint3d() {
  if (!T3) return; const cut = +$('cut').value;
  for (const o of T3.units) {
-  const { u, f, top } = o.userData, s = st(u.ma), n = nhom(u.l);
+  const { u, f, top } = o.userData, s = tap && !tap.has(u.ma) ? '' : st(u.ma), n = nhom(u.l);
   o.visible = f <= cut && (mode3 === 'all' || mode3 === 'con' || mode3 === u.toa);
   // mặt tiền giữ nguyên kính theo thiết kế; căn còn hàng phủ xanh, check admin phủ vàng, căn chọn phủ đỏ
   let col = s === 'con' ? 0x8dffb8 : s === 'chk' ? 0xffe27a : 0xffffff, em = s === 'con' ? 0x15a04a : s === 'chk' ? 0x9a7400 : 0, op = 1;
@@ -697,6 +700,8 @@ Promise.all([fetch('can-ho.json').then(r => r.json()), fetch('quy-hang.json', { 
  $('upd').innerHTML = n ? `${Q.tam ? 'Quỹ tạm' : 'Còn'} <b>${n}</b> căn có giá · cập nhật ${esc(Q.updated)}` : '490 căn theo danh sách CĐT · chờ bảng hàng đại lý';
  show('M'); setVw('3d');
 }).catch(() => { $('gw').innerHTML = '<div class="load">Chưa tải được dữ liệu, thử tải lại trang.</div>' });
+let tap = null;   // các căn khớp thanh lọc, null là không lọc
+LocCan.tao({ khung: '#g3', can: () => U.length ? LocCan.tuQuy(Q) : [], chon: ma => open(ma), loc: t => { tap = t; paint3d() } });
 </script>
 <section id="taiLieu"></section>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>

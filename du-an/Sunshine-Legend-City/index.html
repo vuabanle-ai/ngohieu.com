@@ -268,7 +268,7 @@ function chonTang(t, f) { if (ma0 && (!t || gt(CAN[ma0].t) !== t)) $('cDong').on
   const b = document.querySelector('#tangDs [aria-pressed=true]'); if (b && f) $('tangDs').scrollTop = b.offsetTop - $('tangDs').clientHeight / 2; if (f) { kk = t; ff = f; veBang(); veTang() } track('xem_tang', { toa: t, tang: f }) }
 $('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) chonTang(toaXem, b.dataset.f) };
 $('toaBar').onclick = e => { const b = e.target.closest('button'); if (!S3 || !b) return; if (b.id === 'bCon') { S3.l = !S3.l; b.setAttribute('aria-pressed', S3.l); S3.loc(S3.l ? 'con' : 'all') } else chonTang(b.dataset.k, '') };
-async function dung3d() { try { const M = await import('./canh-3d.js?v=4');
+async function dung3d() { try { const M = await import('./canh-3d.js?v=5');
   S3 = M.taoCanh($('g3'), K, Q, { gop: GOP, ten: hm, gia: v => ty(v) + ' tỷ', dt: m => so(dt(m)), nhe: false, onToa: t => chonTang(t, ''), onChon: m => mo(m, true), onRe: (m, e) => { const x = $('tip'); S3.r.domElement.style.cursor = m ? 'pointer' : ''; if (!m) { x.style.display = 'none'; return } const a = tin(m), s = tt(m), b = $('g3').getBoundingClientRect(); x.innerHTML = `<b>${hm(m)}</b> · ${CAN[m].loai} · ${so(dt(m))} m²<br>${TT[s]}${(s === 'con' || s === 'check') && a.gia ? ' · ' + tyF(a.gia) : ''}`; x.style.left = Math.min(e.clientX - b.left, b.width - 260) + 'px'; x.style.top = Math.min(e.clientY - b.top, b.height - 70) + 'px'; x.style.display = 'block' } });
   window.__S3 = S3; $('lo3').remove(); if (ma0) { chonTang(gt(CAN[ma0].t), CAN[ma0].f); S3.danhDau(ma0) }
  } catch (e) { console.error(e); S3 = null; $('lo3').innerHTML = 'Máy này chưa mở được sa bàn 3D. Kéo xuống để xem quỹ căn và mặt bằng từng tầng.'; $('g3').style.background = '#dfeaf0 url(nen-nho.webp) center/cover'; $('lo3').style.cssText = 'inset:auto 12px 12px;background:#fff;border-radius:10px;padding:10px 14px;display:block'; $('toaBar').hidden = $('goi').hidden = true; $('kim').style.display = 'none' } }
@@ -278,10 +278,13 @@ Promise.all([doc('quy-hang.json'), doc('toa.json')]).then(([q, k]) => { Q = q; K
   tomTat(); danhSach(); veBang(); veTang(); veGia(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); dung3d();
   setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n; tomTat(); danhSach(); veBang(); veTang(); veGia(); if (S3) { S3.capNhat(n); veCotTang() } }).catch(() => {}) }, 300000);
 }).catch(e => { console.error(e); if ($('lo3')) $('lo3').textContent = 'Chưa tải được quỹ căn. Anh chị tải lại trang giúp.' });
+LocCan.tao({ khung: '#g3', can: () => Q ? LocCan.tuQuy(Q, m => ({ ten: hm(m) })) : [], chon: m => mo(m), loc: t => S3 && S3.loc(t) });
 </script>
 <script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang.json" data-ten="Sunshine Legend City"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=6"></script>
 </body>

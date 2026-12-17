@@ -3,7 +3,7 @@
 import * as T from 'three';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
-if(R)await chay();else await import('./sa-ban-2d.js?v=1');
+if(R)await chay();else await import('./sa-ban-2d.js?v=2');
 async function chay(){
 const [H,Q]=await Promise.all([tai('hinh-3d.json?v=2'),tai('quy-hang.json',{cache:'no-cache'})]);
 const map=$('map');$('ve').remove();R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Sa bàn 3D hai tòa Palma 1 và Palma 2 trên mặt bằng Vinhomes Ocean Park 1');map.prepend(R.domElement);map.classList.add('b3');
@@ -16,8 +16,9 @@ const so=(x,n=1)=>x.toLocaleString('vi-VN',{maximumFractionDigits:n}),ty=(g,n=3)
 const lay=m=>Q.available[m]?['con',Q.available[m]]:Q.check[m]?['check',Q.check[m]]:Q.sold[m]?['ban',Q.sold[m]]:['na',{}];
 const CAN={},O={};for(const t of TK){O[t]={};for(const g of Q.tang[t])for(const f of g.t){O[t][f]=[];g.c.forEach((c,i)=>{O[t][f][i]=c;if(c&&c[0]!=='-')CAN[`${t}-${p2(f)}-${c[0]}`]={t,f,i,ma:`${t}-${p2(f)}-${c[0]}`,c:c[0],loai:c[1],dt:c[2]}})}}
 const CO=[...Object.keys(Q.available),...Object.keys(Q.check)],nhom=(t,f)=>H.toa[t].nhom.find(n=>n.t.includes(f)),maO=(t,f,i)=>{const c=O[t][f]&&O[t][f][i];return c&&c[0]!=='-'?`${t}-${p2(f)}-${c[0]}`:null};
-const nho=()=>map.clientWidth<700,S={f:null,xem:'all',ma:null,toa:'',loai:'',d2:false};
-const hop=loai=>!S.loai||loai.replace(' thang máy riêng','').replace('Penthouse ','')===S.loai;
+const nho=()=>map.clientWidth<700,S={f:null,xem:'all',ma:null,toa:'',tap:null,lan:0,d2:false};
+const hop=ma=>!S.tap||ma===S.ma||S.tap.has(ma); // S.tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
+const hopL=m=>!S.tap||S.tap.has(m);
 
 // ---------- cảnh ----------
 const H1=6.2,HT=3.3,F0=2,F1=29,yS=f=>H1+(f-F0)*HT,DINH=yS(30);
@@ -77,7 +78,7 @@ const xaP=(p,x,z)=>{let m=1e9;p.forEach((a,i)=>{const b=p[(i+1)%p.length],dx=b[0
 const oTai=(t,f,x,z,gan=2.2)=>{const o=nhom(t,f).o;let i=o.findIndex(h=>h&&trong(h.p,x,z));if(i<0&&gan){let m=gan;o.forEach((h,k)=>{if(!h)return;const d=xaP(h.p,x,z);if(d<m){m=d;i=k}})}return i};
 // tô màu căn trong bảng hàng lên mặt đứng
 const tt3=new T.Group;sc.add(tt3);
-function toMat(){for(const k of tt3.children)k.geometry.dispose();tt3.clear();for(const t of TK){const B={};for(const m of[...CO,...Object.keys(Q.sold)]){const u=CAN[m];if(!u||u.t!==t||(S.f&&u.f>=S.f))continue;const[st]=lay(m);if((S.toa&&S.toa!==t)||!hop(u.loai))continue;const key=m===S.ma?'chon':st;(B[key]=B[key]||[]).push(u)}
+function toMat(){for(const k of tt3.children)k.geometry.dispose();tt3.clear();for(const t of TK){const B={};for(const m of[...CO,...Object.keys(Q.sold)]){const u=CAN[m];if(!u||u.t!==t||(S.f&&u.f>=S.f))continue;const[st]=lay(m);if((S.toa&&S.toa!==t)||!hop(m))continue;const key=m===S.ma?'chon':st;(B[key]=B[key]||[]).push(u)}
  for(const k in B){const P=[],N=[];for(const u of B[k])for(const d of toaM[t].doan){if(oTai(t,u.f,...d.m)!==u.i)continue;const e=.62,[a,b]=d.p.map(q=>[q[0]+d.n[0]*e,q[1]+d.n[1]*e]),y0=yS(u.f)+.1,y1=yS(u.f+1)-.4;for(const[q,y]of[[a,y0],[b,y1],[b,y0],[a,y0],[a,y1],[b,y1]]){P.push(q[0],y,q[1]);N.push(d.n[0],0,d.n[1])}}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));
   tt3.add(new T.Mesh(g,new T.MeshBasicMaterial({color:k==='chon'?'#e31b23':k==='con'?'#1fb561':MC[k],transparent:true,opacity:k==='ban'?.8:.86,side:T.DoubleSide})))}}}
@@ -104,11 +105,11 @@ function veMb(t,f){const o=tamMb(t);if(!f){o.m.visible=o.n.visible=false;o.f=nul
  taiAnh(N.mb).then(im=>{if(o.f!==f)return;const W=im.naturalWidth,Hh=im.naturalHeight,k=Math.min(nho()?1.5:S.xem===t?2.2:1.7,4096/W),w=Math.round(W*k),h=Math.round(Hh*k);if(o.c.width!==w){o.c.width=w;o.c.height=h;o.x.dispose()}
   const x=o.c.getContext('2d'),q=vaoAnh(t);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);x.lineJoin='round';x.textAlign='center';x.textBaseline='middle';
   const duong=p=>{x.beginPath();p.forEach((a,i)=>{const b=q(a);x[i?'lineTo':'moveTo'](b[0]*k,b[1]*k)});x.closePath()};
-  N.o.forEach((b,i)=>{if(!b)return;const c=O[t][f][i];if(!c)return;const ma=maO(t,f,i),[st]=ma?lay(ma):['na'],mo=(S.toa&&S.toa!==t)||!hop(c[1]);duong(b.p);if(mo){x.fillStyle='rgba(255,255,255,.72)';x.fill()}else if(st!=='na'){x.fillStyle=MC[st]+(st==='ban'?'88':'38');x.fill();x.save();x.clip();x.lineWidth=15*k;x.strokeStyle=st==='con'?'#12b455':MC[st];x.stroke();x.restore()}x.lineWidth=2.4*k;x.strokeStyle='#14181b';x.stroke()});
+  N.o.forEach((b,i)=>{if(!b)return;const c=O[t][f][i];if(!c)return;const ma=maO(t,f,i),[st]=ma?lay(ma):['na'],mo=(S.toa&&S.toa!==t)||!hop(ma);duong(b.p);if(mo){x.fillStyle='rgba(255,255,255,.72)';x.fill()}else if(st!=='na'){x.fillStyle=MC[st]+(st==='ban'?'88':'38');x.fill();x.save();x.clip();x.lineWidth=15*k;x.strokeStyle=st==='con'?'#12b455':MC[st];x.stroke();x.restore()}x.lineWidth=2.4*k;x.strokeStyle='#14181b';x.stroke()});
   if(S.ma&&CAN[S.ma].t===t&&CAN[S.ma].f===f){duong(N.o[CAN[S.ma].i].p);x.lineWidth=9*k;x.strokeStyle='#e31b23';x.stroke()}
   o.x.needsUpdate=true;o.m.visible=true;ve()}).catch(()=>{});ve()}
 function capNhat(){for(const t of TK){const o=toaM[t];o.cat.constant=S.f?yS(S.f)+.05:9999;o.tren.visible=!S.f;veMb(t,S.f)}toMat();R.shadowMap.needsUpdate=true;
- const n=S.f?CO.filter(m=>CAN[m].f===S.f).length:CO.length;$('tieu').innerHTML=S.f?`Tầng ${S.f}<small>${n?`${n} căn trong bảng hàng`:'Chưa có căn trong bảng hàng'}</small>`:`Lumière Orient Pearl<small>${n} căn trong bảng hàng. Chọn tầng để xem mặt bằng</small>`;
+ const n=CO.filter(m=>(!S.f||CAN[m].f===S.f)&&hopL(m)).length,cn=S.tap?'căn khớp điều kiện lọc':'căn trong bảng hàng';$('tieu').innerHTML=S.f?`Tầng ${S.f}<small>${n?`${n} ${cn}`:S.tap?'Tầng này không có căn khớp':'Chưa có căn trong bảng hàng'}</small>`:`Lumière Orient Pearl<small>${n} ${cn}</small>`;
  document.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',(+x.dataset.f||null)===S.f));ve()}
 
 // ---------- máy quay ----------
@@ -147,7 +148,7 @@ const sv=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke=
 $('ct').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x==='ocp'&&S.f){S.f=S.ma=null;$('card').hidden=true;capNhat()}nhin(b.dataset.x);if(S.f)capNhat()};
 const NH=[['Palma 1',toaM['L31-1'].c,()=>S.f?yS(S.f)+5:DINH+14,'L31-1'],['Palma 2',toaM['L31M-1'].c,()=>S.f?yS(S.f)+5:DINH+14,'L31M-1'],['Công viên The Foresta',[145,0],()=>9],['Lumière Orient Pearl',[0,0],()=>DINH+26,'*'],['2 tòa còn lại',[286,-8],()=>DINH+12],['Biệt thự đảo Ngọc Trai',[110,190],()=>18]].map(([s,p,y,t])=>{const b=document.createElement('span');b.className='lb'+(t?' t':'');b.textContent=s;map.append(b);return{b,p,y,t}});
 const DS=[];for(let f=F1;f>=F0;f--)DS.push(f);
-$('tg').innerHTML='<b>Tầng</b><button type="button" data-f="" class="ca">Cả tòa</button>'+DS.map(f=>{const c=Object.keys(Q.available).filter(m=>CAN[m].f===f).length,k=Object.keys(Q.check).filter(m=>CAN[m].f===f).length;return`<button type="button" data-f="${f}" aria-label="Tầng ${f}, ${c+k} căn">${f}${c+k?`<i${c?'':' class="c"'}>${c+k}</i>`:''}</button>`}).join('');
+const veTg=()=>{$('tg').innerHTML='<b>Tầng</b><button type="button" data-f="" class="ca">Cả tòa</button>'+DS.map(f=>{const c=Object.keys(Q.available).filter(m=>CAN[m].f===f&&hopL(m)).length,k=Object.keys(Q.check).filter(m=>CAN[m].f===f&&hopL(m)).length;return`<button type="button" data-f="${f}" aria-label="Tầng ${f}, ${c+k} căn">${f}${c+k?`<i${c?'':' class="c"'}>${c+k}</i>`:''}</button>`}).join('');};veTg();
 $('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const cu=S.f;S.f=+b.dataset.f||null;S.ma=null;$('card').hidden=true;if(S.xem==='ocp')S.xem='all';if(!cu||!S.f)nhin(S.xem);else den(oc.g.x,oc.g.z,yS(S.f),oc.d,oc.az,oc.ph);capNhat()};
 const v3=new T.Vector3;let truoc=0,giat=0;
 // tên căn và giá nằm ngoài mép căn, có vạch nối, chữ luôn đứng thẳng theo màn hình
@@ -158,8 +159,8 @@ function mep(t,f,i){const N=nhom(t,f),key=N.mb+i;if(MEP[key])return MEP[key];con
  let c=null;for(const g of Object.values(G)){const x=g.x/g.n,z=g.z/g.n,l=Math.hypot(g.u,g.v)||1,u=g.u/l,v=g.v/l,thoang=!gan2(b,x+u*5,z+v*5,3.2),d=g.n*(thoang?1:.02);if(!c||d>c.d)c={d,x,z,u,v}}
  const q=N.o[i];return MEP[key]=c?{p:[c.x,c.z],n:[c.u,c.v]}:{p:q.x,n:[0,1]}}
 let NH2=[],nhKey='';
-function dungNhan(){const key=[S.f,S.toa,S.loai,S.ma].join();if(key===nhKey)return;nhKey=key;khNhan.textContent='';vach.textContent='';NH2=[];if(!S.f)return;
- for(const t of TK)nhom(t,S.f).o.forEach((b,i)=>{const ma=b&&maO(t,S.f,i);if(!ma)return;const u=CAN[ma],[st,e]=lay(ma);if((S.toa&&S.toa!==t)||!hop(u.loai))return;const g=document.createElement('span');g.className='nh '+st+(ma===S.ma?' chon':'');
+function dungNhan(){const key=[S.f,S.toa,S.lan,S.ma].join();if(key===nhKey)return;nhKey=key;khNhan.textContent='';vach.textContent='';NH2=[];if(!S.f)return;
+ for(const t of TK)nhom(t,S.f).o.forEach((b,i)=>{const ma=b&&maO(t,S.f,i);if(!ma)return;const u=CAN[ma],[st,e]=lay(ma);if((S.toa&&S.toa!==t)||!hop(ma))return;const g=document.createElement('span');g.className='nh '+st+(ma===S.ma?' chon':'');
   g.innerHTML=`<b>${u.c}</b>`+(st==='na'?`<small>${ngan(u.loai)} · ${so(u.dt)} m²</small>`:`<i>${st==='ban'?'Đã bán':e.gia?ty(e.gia,2):'Check admin'}</i>`);khNhan.append(g);const l=document.createElementNS(NSV,'path');l.setAttribute('class',st+(ma===S.ma?' chon':''));vach.append(l);NH2.push({g,l,ma,st,m:mep(t,S.f,i),b,w:0,h:0,uu:ma===S.ma?0:st==='con'?1:st==='check'?2:st==='ban'?3:4})});
  NH2.sort((a,b)=>a.uu-b.uu)}
 // vùng các nút, thẻ đang nằm trên sa bàn: nhãn phải né
@@ -199,12 +200,13 @@ $('f').onsubmit=e=>{e.preventDefault();const t=$('q').value.toUpperCase().replac
 // ---------- danh sách ----------
 const LO=['Studio','1PN+','2PN+','3PN'];
 $('loc').innerHTML=[['toa','','Cả hai tòa'],['toa','L31-1','Palma 1'],['toa','L31M-1','Palma 2'],['loai','','Mọi loại'],...LO.map(l=>['loai',l,l])].map(([k,v,t])=>`<button type="button" data-k="${k}" data-v="${v}">${t}</button>`).join('');
-function veDs(){document.querySelectorAll('#loc button').forEach(b=>{const on=S[b.dataset.k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&hop(CAN[m].loai)).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||a[1][1].vay)-(b[1][1].gia||b[1][1].vay));
+function veDs(){document.querySelectorAll('#loc button').forEach(b=>{const{k,v}=b.dataset,l=LC.tt.loai,on=k==='toa'?S.toa===v:v?l.includes(v):!l.length;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&hopL(m)).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||a[1][1].vay)-(b[1][1].gia||b[1][1].vay));
  $('kq').textContent=`${d.filter(x=>x[1][0]==='con').length} căn còn hàng, ${d.filter(x=>x[1][0]==='check').length} căn cần check admin. Giá gồm VAT và KPBT, theo bảng hàng ngày ${Q.updated}.`;
  $('quy').innerHTML='<thead><tr><th>Mã căn</th><th>Tòa</th><th class="r">Tầng</th><th>Loại</th><th class="r">Thông thủy</th><th class="r">Giá</th></tr></thead><tbody>'+d.map(([m,[st,e]])=>`<tr><td><button type="button" data-m="${m}">${m}</button>${st==='check'?'<span class="c">Check admin</span>':''}</td><td>${TOA[CAN[m].t]}</td><td class="r">${CAN[m].f}</td><td>${CAN[m].loai}</td><td class="r">${so(CAN[m].dt)} m²</td><td class="r"><b>${e.gia?ty(e.gia):'Hỏi admin'}</b></td></tr>`).join('')+'</tbody>'}
-$('loc').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]=b.dataset.v;veDs();capNhat()}};
+$('loc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;if(k==='loai')return LC.dat({loai:v?[v]:[]});S.toa=v;LC.capNhat();veDs();capNhat()};
 $('quy').onclick=e=>{const b=e.target.closest('button');if(b)chon(b.dataset.m,1)};
+const LC=LocCan.tao({khung:map,can:()=>LocCan.tuQuy(Q,m=>CAN[m]?{loai:CAN[m].loai.replace('Penthouse ',''),dt:CAN[m].dt,tang:CAN[m].f,huong:''}:{}).filter(u=>CAN[u.ma]&&(!S.toa||CAN[u.ma].t===S.toa)),chon:m=>chon(m,1),loc:t=>{S.tap=t;S.lan++;veTg();veDs();capNhat()}});
 veDs();capNhat();const m0=decodeURIComponent(location.hash.slice(1));if(CAN[m0])chon(m0,1);
 window.__lop={S,oc,cam,CAN,chon,nhin,kieu,oTai,toaM,H,dem:()=>tt3.children.length};
 }

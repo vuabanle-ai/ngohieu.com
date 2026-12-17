@@ -84,3 +84,9 @@
 ## Lumière Prime Hills: nhãn căn đứng yên, nền toàn khu (anh Hiếu yêu cầu 17/12/2026)
 - Mã căn và diện tích dán cố định cạnh căn, đủ cho mọi căn, KHÔNG chạy theo khi phóng to hay kéo. Vị trí nhãn tính sẵn trong `toa.json` (`nhan`) bằng `python3 tools/nhan_prime_hills.py`; đổi mặt bằng thì chạy lại, tăng `?v=` của toa.json trong index.html.
 - Nền rộng (`khu.js`) ghép ảnh vệ tinh với bản đồ toàn khu, dùng chung nen-co-loa, mask-co-loa, chi-tiet của sa bàn Vinhomes-Global-Gate-Co-Loa: đừng xoá hay đổi khung các tệp đó.
+
+## Thanh lọc căn trên sa bàn chung cư (anh Hiếu yêu cầu 17/12/2026)
+- Mọi sa bàn chung cư có bảng hàng phải có thanh lọc ở dải trên sa bàn: Mã căn, Khoảng tầng, Loại căn (gọi "1 ngủ", "2 ngủ +"), Tài chính (một thanh kéo từ 0 đến giá căn cao nhất), Hướng ban công. Dùng chung `assets/loc-can.js` (cách gọi ghi ở đầu tệp), nạp sau `tim-thong-minh.js`.
+- Thanh tự tìm chỗ trống, tự thu thành nút "Lọc căn" trên điện thoại, tự ẩn khi bảng hàng dưới 5 căn. Mục nào bảng hàng thiếu số liệu (dưới 60% số căn) thì tự ẩn, không điền số đoán. Hướng lấy từ bảng hàng hoặc sơ đồ chủ đầu tư qua hàm bù của `LocCan.tuQuy`.
+- Sa bàn chỉ tô màu căn khớp: 3D `S3.loc(Set)` hoặc biến `tap` trong từng trang. Dự án mới phải nối cả phần này.
+- Sửa loc-can.js thì tăng `?v=` ở mọi trang nạp.

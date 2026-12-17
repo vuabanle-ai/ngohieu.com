@@ -266,7 +266,7 @@ function chonTang(k, f) { toaXem = k; S3.catTang(k, f); veCotTang(); document.qu
 $('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) chonTang(toaXem, b.dataset.f) };
 $('toaBar').onclick = e => { const b = e.target.closest('button'); if (!S3 || !b) return; if (b.id === 'bCon') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); S3.loc(on ? 'con' : 'all') } else chonTang(b.dataset.k, '') };
 async function dung3d() { try {
-  const M = await import('./canh-3d.js?v=1'); if (document.fonts) await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+  const M = await import('./canh-3d.js?v=2'); if (document.fonts) await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
   S3 = M.taoCanh($('g3'), K, Q, { gia: ty, nhe: innerWidth < 700, onChon: m => mo(m, true), onRe: (m, e) => { const x = $('tip'); S3.r.domElement.style.cursor = m ? 'pointer' : ''; if (!m) { x.style.display = 'none'; return } const c = CAN[m], a = tin(m), s = tt(m), b = $('g3').getBoundingClientRect(); x.innerHTML = `<b>${m}</b> · ${c[1]} · ${so(c[2])} m²<br>${TT[s]}${s !== 'ban' && a.gia ? ' · ' + tyF(a.gia) : ''}`; x.style.left = Math.min(e.clientX - b.left, b.width - 260) + 'px'; x.style.top = Math.min(e.clientY - b.top, b.height - 70) + 'px'; x.style.display = 'block' } });
   window.__S3 = S3; $('lo3').remove(); if (ma0) { S3.danhDau(ma0); chonTang(CAN[ma0].k, CAN[ma0].f) }
  } catch (e) { console.error(e); $('lo3').innerHTML = 'Máy này chưa mở được sa bàn 3D. Kéo xuống để xem bảng căn và mặt bằng từng tầng.'; $('g3').style.background = '#dfeaf0 url(nen-tmb-nho.jpg) center/cover'; $('lo3').style.cssText = 'inset:auto 12px 12px;background:#fff;border-radius:10px;padding:10px 14px;display:block'; $('toaBar').hidden = $('goi').hidden = true } }
@@ -274,10 +274,13 @@ const doc = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Er
 Promise.all([doc('quy-hang.json'), doc('toa.json')]).then(([q, k]) => { Q = q; K = k; for (const t in K.toa) K.toa[t].tang.forEach(x => x.can.forEach(c => { CAN[`${t}.${x.f}${c[0]}`] = Object.assign([...c], { f: x.f, k: t }) })); tomTat(); veLoai(); veBang(); veTang(); veGia(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); dung3d();
   setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n; tomTat(); veBang(); veTang(); if (S3) { S3.capNhat(n); veCotTang() } }).catch(() => {}) }, 300000);
 }).catch(e => { console.error(e); $('gw').innerHTML = '<p class="note" style="padding:0 12px 10px">Chưa tải được quỹ căn. Anh chị tải lại trang giúp.</p>'; if ($('lo3')) $('lo3').textContent = 'Chưa tải được quỹ căn. Anh chị tải lại trang giúp.' });
+LocCan.tao({ khung: '#g3', can: () => Q ? LocCan.tuQuy(Q, m => CAN[m] ? { huong: K.toa[CAN[m].k].huong[CAN[m][0]] } : {}).filter(u => CAN[u.ma]) : [], it: 1, chon: m => mo(m), loc: t => S3 && S3.loc(t) });
 </script>
 <script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang.json" data-ten="The Matrix One Premium"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=6"></script>
 </body>

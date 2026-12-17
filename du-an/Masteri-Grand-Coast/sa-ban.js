@@ -12,7 +12,7 @@ const MAU = { 'Studio': '--stu', '1PN': '--p1', '1PN+': '--p1p', '2PN': '--p2', 
 const LOAI = Object.keys(MAU), THU = '01 02 03 05A 05 06 08A 08 09 10 11 12 12A 15A 15 16 18A 18 19 20 21 22'.split(' ');
 const TI = [['Hồ Wonder Wave Park', 1900, 800, 2], ['Bãi cát ven hồ', 1300, 672, 2], ['Bể bơi Olympic 50 m', 1115, 493], ['Bể bơi trẻ em', 1043, 420], ['Bể bơi vô cực', 1790, 480], ['Công viên nước', 1606, 425], ['Pickleball', 838, 248], ['Bóng rổ', 2066, 235], ['Futsal mini', 2114, 235], ['Thảm cỏ trung tâm', 610, 395], ['Quảng trường', 1310, 372], ['Vườn thú cưng', 1322, 222], ['Suối cảnh quan', 1510, 245], ['Hồ cảnh quan', 2290, 455], ['Sân chơi nước', 470, 482], ['Bãi cỏ đón khách', 2240, 385]];
 const TT = { con: 'Còn hàng', check: 'Check admin', ban: 'Đã bán' };
-let MB, Q = { available: {}, check: {}, sold: {} }, toa = 'L1', tang = '12', chon = null, loc = 'all', nhin = 'all', qT = 'all', qL = 'all', qS = 'all', het = false;
+let MB, Q = { available: {}, check: {}, sold: {} }, toa = 'L1', tang = '12', chon = null, loc = 'all', nhin = 'all', qT = 'all', qL = 'all', qS = 'all', het = false, tap = null; // tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
 let G = null, b3 = false, cat = false; // lớp 3D; đang xem 3D; đang cắt tầng (3D)
 
 const nhomT = (k, t) => MB[k].nhom.find(n => n.t.includes(t)), dsT = k => MB[k].nhom.flatMap(n => n.t).sort(), maCan = (k, t, c) => `${k}-${t}-${c}`;
@@ -101,7 +101,7 @@ const NH = []; function taoNhan3() { for (const k in DAT) NH.push({ k, t: MB[k].
 function sauVe() { if (N && cat) N.xep(G.chieu); const w = box.clientWidth, h = box.clientHeight; for (const n of NH) { const q = n.k ? G.dinhToa(n.k) : G.diemDat(n.x, n.y, 2), an = !q || q[0] < 30 || q[1] < 14 || q[0] > w - 30 || q[1] > h - 14 || (cat && (!n.k || n.k === nhin)); n.e.style.display = an ? 'none' : ''; if (!an) n.e.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)` } $('laB').setAttribute('transform', `rotate(${-64 + G.gocBac()})`); $('laC').setAttribute('transform', `rotate(${G.gocBac()})`) }
 function kieu(b) { b3 = b && !!G; $('lop').hidden = b3; $('lop3').hidden = !b3; G.canvas.style.display = b3 ? '' : 'none'; $('k2').textContent = b3 ? '2D' : '3D'; $('k2').setAttribute('aria-label', b3 ? 'Chuyển sang 2D' : 'Chuyển sang 3D'); D.querySelectorAll('[data-r]').forEach(x => { x.hidden = !b3 }); if (N) N.dat('khong', []); if (b3) G.co(); else { $('laB').setAttribute('transform', 'rotate(-64)'); $('laC').removeAttribute('transform') } veSan(); nutTang(); toiKhung() }
 async function mo3D() {
-  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=1'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe }); taoNhan3(); $('k2').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=2'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe }); taoNhan3(); $('k2').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
   catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;
@@ -192,6 +192,8 @@ $('srch').onsubmit = e => {
   if (ma && moCan(ma)) $('qm').textContent = ''; else $('qm').textContent = 'Không thấy mã căn này. Gõ theo dạng L1-12-05A: tòa, tầng, số căn.';
 };
 let rong = 0; new ResizeObserver(() => { if (!MB) return; const f = D.documentElement.classList.contains('tmh-bat'); if (Math.abs(box.clientWidth - rong) > 40 || f !== !!box.dataset.full) { rong = box.clientWidth; box.dataset.full = f ? '1' : ''; if (G) G.co(); toiKhung() } else { if (G) G.co(); ap() } }).observe(box);
+
+LocCan.tao({ khung: '#khung', can: () => MB ? LocCan.tuQuy(Q) : [], chon: ma => moCan(ma), loc: t => { tap = t; veSan() } });
 
 /* ---------- dữ liệu ---------- */
 const lay = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() });
