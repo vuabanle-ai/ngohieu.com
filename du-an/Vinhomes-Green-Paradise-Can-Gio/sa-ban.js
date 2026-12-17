@@ -66,7 +66,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 
 // ground: mặt bằng làm nền
 // nền: bản đồ Khu 1 Vịnh Thiên Đường (2 nửa ảnh trên máy tính, 1 ảnh nhỏ trên điện thoại)
-const parts = small ? [[`nen-${KHU}-nho.jpg?v=5`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=5`, 0, .5], [`nen-${KHU}-b.jpg?v=5`, .5, .5]];
+const parts = small ? [[`nen-${KHU}-nho.jpg?v=6`, 0, 1]] : [[`nen-${KHU}-a.jpg?v=6`, 0, .5], [`nen-${KHU}-b.jpg?v=6`, .5, .5]];
 let nTex = 0; const TEXS = [];
 for (const [f, u0, uw] of parts) {
   const t = new THREE.TextureLoader().load(f, () => { if (++nTex === parts.length) { hideLoad(); if (curL) extras(curL, curQ) } });
@@ -77,7 +77,7 @@ for (const [f, u0, uw] of parts) {
 // ---------- nền nét: ô ảnh độ phân giải cao, chỉ tải ô trong khung nhìn khi phóng to ----------
 const HD = { lv: [], live: new Map(), t: 0 };
 // mức nền: sd 2 điểm ảnh/m, hd 4, uhd 8 (uhd chỉ Khu B, bản vẽ vector); điện thoại không dùng hd
-fetch('nen/tiles.json?v=4').then(r => r.json()).then(j => {
+fetch('nen/tiles.json?v=5').then(r => r.json()).then(j => {
   const mk = (k, ppm, need, max, y) => ({ k, ppm, need, max, y, tiles: (j[k] || []).map(([f, u0, uw, v0, vh]) => ({ f, u0, uw, v0, vh, y,
     box: new THREE.Box3(new THREE.Vector3(-W / 2 + W * u0, -1, -H / 2 + H * v0), new THREE.Vector3(-W / 2 + W * (u0 + uw), 1, -H / 2 + H * (v0 + vh))) })) });
   HD.lv = small ? [mk('sd', 2, .4, 10, .02), mk('uhd', 8, 2.2, 6, .03)] : [mk('hd', 4, .9, 16, .02), mk('uhd', 8, 3, 10, .03)];
@@ -100,7 +100,7 @@ function lodTiles(now) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(W * t.uw, H * t.vh), new THREE.MeshLambertMaterial({ transparent: true, opacity: 0 }));
     m.rotation.x = -Math.PI / 2; m.position.set(-W / 2 + W * (t.u0 + t.uw / 2), t.y, -H / 2 + H * (t.v0 + t.vh / 2)); m.renderOrder = -1;
     m.userData.t = t; HD.live.set(t.f, m);
-    new THREE.TextureLoader().load('nen/' + t.f + "?v=4", tex => {
+    new THREE.TextureLoader().load('nen/' + t.f + "?v=5", tex => {
       if (HD.live.get(t.f) !== m) { tex.dispose(); return }
       tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       m.material.map = tex; m.material.opacity = 1; m.material.transparent = false; m.material.needsUpdate = true; scene.add(m);
