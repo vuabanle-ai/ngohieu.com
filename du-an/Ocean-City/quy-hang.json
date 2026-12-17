@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:36 17/12/2026",
+"updated": "10:06 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -7336,20 +7336,6 @@
 "tcbg": "Thô"
 }
 ]
-},
-"VX2-78": {
-"src": [
-"Đất Việt"
-],
-"loai": "Biệt thự song lập",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23962996815,
-"bg": {
-"tttd": 21555000000,
-"tts": 19926000000,
-"vay": 22416000000
-}
 },
 "VX2-87": {
 "src": [
@@ -20709,6 +20695,12 @@
 "dt": "90.0",
 "dtxd": "359.0",
 "gia": 14960921739
+},
+"VX2-78": {
+"loai": "Biệt thự song lập",
+"gia": 23962996815,
+"since": "17/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX2-81": {
 "since": "26/11/2026",
