@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:16 17/12/2026",
+"updated": "10:31 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3341,17 +3341,30 @@
 },
 "NT2-68": {
 "src": [
+"Home Plus",
 "Đất Việt"
 ],
 "loai": "Thô",
 "dt": "140.0",
 "dtxd": "338.0",
 "tcbg": "Biệt thự song lập",
+"huong": "Tây Nam",
 "gia": 32891957048,
 "bg": {
 "tts": 27421000000,
 "vay": 30664000000
+},
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 32891957048,
+"tcbg": "Biệt thự song lập"
+},
+{
+"src": "Home Plus",
+"gia": 32891957048
 }
+]
 },
 "NT2-71": {
 "src": [
