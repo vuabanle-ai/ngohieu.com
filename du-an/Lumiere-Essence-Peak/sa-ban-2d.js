@@ -1,5 +1,5 @@
 // Sa bàn 2D Lumière Essence Peak cho máy không có WebGL: mặt bằng tầng của chủ đầu tư trên nền mặt bằng tổng thể, nhãn căn nằm ngoài mép tòa (assets/nhan-ngoai.js).
-import '/assets/nhan-ngoai.js?v=4';
+import '/assets/nhan-ngoai.js?v=5';
 const $=i=>document.getElementById(i),tai=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json());
 const [H,Q]=await Promise.all([tai('hinh-3d.json?v=1'),tai('quy-hang.json')]);
 const TOA={Y2:'Peak I',Y3:'Peak II'},TK=Object.keys(TOA),TT={con:'Còn hàng',check:'Check admin',ban:'Đã bán',na:'Không có trong bảng hàng'};
@@ -18,7 +18,7 @@ const u10=p=>p.map(a=>[a[0]*10,a[1]*10]),d10=p=>'M'+u10(p).map(a=>a.map(x=>x.toF
 const [x0,z0,x1,z1]=H.nen.map(v=>v*10);
 $('ve').innerHTML=`<rect x="-9000" y="-9000" width="18000" height="18000" fill="#8b9283"/><image href="nen.webp?v=1" x="${x0}" y="${z0}" width="${x1-x0}" height="${z1-z0}" preserveAspectRatio="none"/><g id="gc"></g>`;
 const hop=ma=>!S.tap||ma===S.ma||S.tap.has(ma); // S.tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
-const NN=NhanNgoai.tao($('map'),{chon:m=>chon(m)});
+const NN=NhanNgoai.tao($('map'),{chon:m=>chon(m),xa:30,le:1});
 function veTang(){let a='';const ds=[];
   for(const t of TK){const T=H.toa[t],N=T.nhom.find(n=>n.t.includes(S.f));a+=`<path d="${d10(T.bao)}" fill="#f4f2ec" stroke="#1d2023" stroke-width="3"/>`;if(!N)continue;
     const[p,q,,r]=u10(T.khung);a+=`<image href="mb/${N.mb}.webp?v=1" x="${p[0]}" y="${p[1]}" width="${q[0]-p[0]}" height="${r[1]-p[1]}" preserveAspectRatio="none"/>`;const D=[];
