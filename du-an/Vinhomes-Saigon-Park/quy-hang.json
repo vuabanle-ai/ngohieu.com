@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:36 17/12/2026",
+"updated": "15:01 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -7269,23 +7269,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
 },
-"TL9-51": {
-"src": [
-"Minh Minh"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "145.3",
-"tcbg": "Thô",
-"huong": "TÂY",
-"gia": 6028192463,
-"bg": {
-"tttd": 5987000000,
-"tts": 5546000000
-},
-"quy": "Độc quyền Minh Minh",
-"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
-},
 "TL9-53": {
 "src": [
 "Newstarland"
@@ -10660,6 +10643,15 @@
 "loai": "Liền kề",
 "dt": "50",
 "tcbg": "Thô"
+},
+"TL9-51": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 5931352971
 },
 "TL9-79": {
 "since": "16/12/2026",
