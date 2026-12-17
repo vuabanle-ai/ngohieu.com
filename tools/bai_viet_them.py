@@ -1251,6 +1251,40 @@ dict(
       ('Vinhomes Star City có bao nhiêu phân khu?','Năm phân khu thấp tầng: Hoa Hồng, Nguyệt Quế, Phong Lan, Hướng Dương và Mẫu Đơn.'),
       ('Vinhomes Star City có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
 dict(
+ dir='Vinhomes-Golden-Avenue', ngay='2026-12-18', name='Vinhomes Golden Avenue Móng Cái', short='Vinhomes Golden Avenue', alt='Phối cảnh phố thương mại Vinhomes Golden Avenue Móng Cái',
+ title='Vinhomes Golden Avenue Móng Cái ở đâu? Phân khu, diện tích, pháp lý',
+ desc='Tổng quan Vinhomes Golden Avenue Móng Cái 116 ha: vị trí, 3 phân khu Asia Vibe, Zen Harmony, Grand Europa, diện tích, tiện ích, pháp lý.',
+ img='/du-an/Vinhomes-Golden-Avenue/anh-golden-avenue.jpg', area='Phường Móng Cái 1, Quảng Ninh',
+ kv=[('Chủ đầu tư','Vinhomes, Tập đoàn Vingroup'),('Vị trí','Khu Bắc Luân II, phường Móng Cái 1, tỉnh Quảng Ninh'),('Quy mô','116 ha, mật độ xây dựng 28%'),('Số căn công bố','2.322 căn thấp tầng'),('Phân khu','Asia Vibe, Zen Harmony, Grand Europa'),('Sản phẩm','Liền kề, shophouse, shop villa, biệt thự song lập, đơn lập'),('Asia Vibe','746 căn có mã trên sơ đồ chủ đầu tư, đất 54 – 271 m²'),('Tiện ích','Công viên trung tâm, bể bơi ngoài trời, Mission Park, sân tennis, khu phố thương mại'),('Mở bán','Từ tháng 8/2023'),('Pháp lý','Sở hữu lâu dài, kiểm tra sổ từng căn'),('Tình trạng','Asia Vibe đã bàn giao, có hàng chuyển nhượng')],
+ body='''
+<h2>Vinhomes Golden Avenue ở đâu?</h2>
+<p>Dự án nằm ở khu Bắc Luân II, phường Móng Cái 1, tỉnh Quảng Ninh, trước đây là phường Hải Hòa, TP. Móng Cái. Khu đô thị bám theo trục đường dẫn ra cửa khẩu Bắc Luân II, nối với cao tốc Hạ Long – Vân Đồn – Móng Cái.</p>
+<h2>Ba phân khu</h2>
+<ul>
+<li><b>Asia Vibe</b>: phân khu đầu tiên, trước gọi là New York. Có công viên trung tâm, bể bơi và khu phố thương mại do Vincom Retail phát triển.</li>
+<li><b>Zen Harmony</b>: định hướng nghỉ dưỡng, chăm sóc sức khỏe, có công viên Zen Park và tổ hợp Cung điện Kỳ sắc bốn mùa.</li>
+<li><b>Grand Europa</b>: có công viên vận động cho trẻ em và thanh thiếu niên.</li>
+</ul>
+<h2>Các loại nhà ở Asia Vibe</h2>
+<ul>
+<li><b>Liền kề</b>: 249 căn, đất 54 – 154 m².</li>
+<li><b>Shophouse</b>: 431 căn, đất 67,5 – 214 m².</li>
+<li><b>Biệt thự song lập</b>: 44 căn, đất 144 – 208 m².</li>
+<li><b>Biệt thự đơn lập</b>: 11 căn bên công viên trung tâm, đất 225 – 271 m².</li>
+<li><b>Shop villa</b>: 11 căn mặt đại lộ Thương Cảng, đất 225 – 262 m².</li>
+</ul>
+<p>Số căn đếm theo từng mã trên mặt bằng chi tiết của chủ đầu tư. Gõ mã căn trên <a href="/du-an/Vinhomes-Golden-Avenue/">sa bàn Vinhomes Golden Avenue</a> để xem vị trí, diện tích, đường và hướng.</p>
+<h2>Tiện ích</h2>
+<p>Ở Asia Vibe, công viên trung tâm, bể bơi ngoài trời và sân thể thao đã hoạt động. Khu phố thương mại khai trương ngày 24/12/2024. Phòng khám Vinmec 3 tầng có kế hoạch khai trương trước ngày 30/4/2027. Trường Vinschool và công viên Zen Park đã công bố kế hoạch xây dựng trong năm 2025, tiến độ thực tế cần kiểm tra lại.</p>
+<h2>Pháp lý và bàn giao</h2>
+<p>Nhà thấp tầng sở hữu lâu dài, bàn giao hoàn thiện mặt ngoài và thô bên trong. Asia Vibe đã có khách nhận nhà từ năm 2024. Khi mua lại nên xem sổ hoặc hợp đồng gốc, tình trạng thế chấp và hợp đồng thuê đang có.</p>
+<h2>Mua nhà Vinhomes Golden Avenue chuyển nhượng</h2>
+'''+CHUYEN_NHUONG.replace('tùy tầng, hướng','tùy vị trí, hướng'),
+ faq=[('Vinhomes Golden Avenue ở đâu?','Ở khu Bắc Luân II, phường Móng Cái 1, tỉnh Quảng Ninh, trên trục đường ra cửa khẩu Bắc Luân II.'),
+      ('Vinhomes Golden Avenue có mấy phân khu?','Ba phân khu: Asia Vibe, Zen Harmony và Grand Europa, tổng 2.322 căn thấp tầng trên 116 ha.'),
+      ('Asia Vibe có bao nhiêu căn?','Mặt bằng chi tiết của chủ đầu tư có 746 mã căn, gồm liền kề, shophouse, shop villa, song lập và đơn lập.'),
+      ('Vinhomes Golden Avenue có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
+dict(
  dir='Vincom-Shophouse-Royal-Park', name='Vincom Shophouse Royal Park Quảng Trị', short='Vincom Shophouse Royal Park', alt='Phối cảnh Vincom Shophouse Royal Park và Vincom Plaza Đông Hà, Quảng Trị',
  title='Vincom Shophouse Royal Park ở đâu? Phân khu, diện tích, tiện ích',
  desc='Tổng quan Vincom Shophouse Royal Park Đông Hà, Quảng Trị: 13,2 ha, 3 phân khu The Park, The Central, The Avenue, diện tích, tiện ích, pháp lý.',

@@ -4512,6 +4512,7 @@ window.NN_ND = {
   "Nhà sách": ["Bookstore", "서점", "书店", "書店"],
   "Sân tennis, cầu lông, bóng rổ": ["Tennis, badminton and basketball courts", "테니스장, 배드민턴장, 농구장", "网球场、羽毛球场、篮球场", "テニス・バドミントン・バスケットボールコート"],
   "Sân trượt patin": ["Roller skating rink", "롤러스케이트장", "轮滑场", "ローラースケート場"],
+  "Sân tennis": ["Tennis court", "테니스장", "网球场", "テニスコート"],
   "Sân tennis, bóng rổ": ["Tennis and basketball courts", "테니스장, 농구장", "网球场、篮球场", "テニス・バスケットボールコート"],
 "Sô cô la Nhật Bản": ["Japanese chocolate", "일본 초콜릿", "日本巧克力", "日本のチョコレート"],
 "Trà matcha": ["Matcha", "말차", "抹茶", "抹茶"],

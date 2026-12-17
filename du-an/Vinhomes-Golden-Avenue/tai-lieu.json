@@ -1,0 +1,31 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Ảnh thực tế: đại lộ Thương Cảng",
+   "anh": "pc/thuc-te-dai-lo.webp",
+   "tai": "pc/thuc-te-dai-lo.webp"
+  },
+  {
+   "ten": "Ảnh thực tế: công viên trung tâm",
+   "anh": "pc/thuc-te-cong-vien.webp",
+   "tai": "pc/thuc-te-cong-vien.webp"
+  },
+  {
+   "ten": "Phối cảnh phố thương mại (ảnh minh họa)",
+   "anh": "pc/pho-thuong-mai.webp",
+   "tai": "pc/pho-thuong-mai.webp"
+  },
+  {
+   "ten": "Phối cảnh nhà phố bên công viên (ảnh minh họa)",
+   "anh": "pc/biet-thu-cong-vien.webp",
+   "tai": "pc/biet-thu-cong-vien.webp"
+  },
+  {
+   "ten": "Phối cảnh sân thể thao trong công viên (ảnh minh họa)",
+   "anh": "pc/cong-vien-the-thao.webp",
+   "tai": "pc/cong-vien-the-thao.webp"
+  }
+ ],
+ "csbh": [],
+ "csbh_note": "Chính sách của chủ đầu tư thay đổi theo từng đợt. Nhắn Zalo để nhận bản đang áp dụng."
+}

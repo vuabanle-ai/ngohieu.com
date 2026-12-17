@@ -91,3 +91,7 @@
 - Sa bàn chỉ tô màu căn khớp: 3D `S3.loc(Set)` hoặc biến `tap` trong từng trang. Dự án mới phải nối cả phần này.
 - Sửa loc-can.js thì tăng `?v=` ở mọi trang nạp.
 - **Không bao giờ ẩn thông số khi lọc** (anh Hiếu nhắc 17/12/2026): mặt bằng tầng luôn đủ nhãn mọi căn gồm mã đầy đủ tòa-tầng-căn (Y3-40-10), diện tích, giá; không phủ trắng hay làm mờ căn khác. Lọc chỉ để TÔ SÁNG căn khớp, căn không khớp giữ nhãn nền trắng. Làm mẫu: du-an/Lumiere-Essence-Peak/sa-ban.js (`dungNhan`).
+
+## Vinhomes Golden Avenue Móng Cái (18/12/2026)
+- Sa bàn mới có phân khu Asia Vibe (tên cũ New York), 746 căn, dựng bằng `tools/build_golden_avenue.py` từ `tools/golden-avenue-lo.json`. Sơ đồ chủ đầu tư in nhầm 14 nhãn, đã sửa theo thứ tự dãy, danh sách ghi ở đầu script.
+- Zen Harmony, Grand Europa chưa có sơ đồ phân lô. Chưa có nguồn bảng hàng: tab "MGC" trong CHECK ĐL HUONG là Masteri Grand Coast, KHÔNG phải Móng Cái.

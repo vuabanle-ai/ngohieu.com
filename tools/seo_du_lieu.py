@@ -62,6 +62,8 @@ DU_AN = {
   'Ecopark Hưng Yên (Văn Giang): sa bàn trên ảnh vệ tinh, mặt bằng phân lô biệt thự, nhà phố, mặt bằng căn hộ Sky Oasis, Haven Park, Onsen, Landmark.'),
 '/du-an/vinhomes-marina/': ('Vinhomes Marina Cầu Rào 2 Hải Phòng: chuyển nhượng, mặt bằng', 'Vinhomes Marina', 'Vinhomes Cầu Rào 2',
   'Vinhomes Marina Cầu Rào 2, Hải Phòng: sa bàn 1.153 căn San Hô, Hải Âu, Ngọc Trai, Sao Biển, mặt bằng, giá rao tham khảo.'),
+'/du-an/Vinhomes-Golden-Avenue/': ('Vinhomes Golden Avenue Móng Cái: sa bàn, mặt bằng, giá bán', 'Vinhomes Golden Avenue', 'Vinhomes Móng Cái',
+  'Sa bàn Vinhomes Golden Avenue Móng Cái: 746 căn Asia Vibe, mã căn, diện tích, hướng, mặt bằng, giá rao liền kề, shophouse.'),
 '/du-an/Vincom-Shophouse-Royal-Park/': ('Vincom Shophouse Royal Park Quảng Trị: mặt bằng, giá bán', 'Vincom Shophouse Royal Park', 'Vincom Shophouse Đông Hà',
   'Vincom Shophouse Royal Park Đông Hà, Quảng Trị: sa bàn 515 căn Phú Gia, Hoàng Gia, Mỹ Gia, diện tích, hướng, giá chuyển nhượng.'),
 '/du-an/Vinhomes-Star-City/': ('Vinhomes Star City Thanh Hóa: mặt bằng, giá chuyển nhượng', 'Vinhomes Star City', 'Vinhomes Thanh Hóa',

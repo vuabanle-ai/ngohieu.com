@@ -21,6 +21,7 @@
     'imperia-signature-co-loa': 'vinhomes-co-loa', // ô A5 và HH3, Vinhomes Global Gate
     'masteri-grand-coast': 'vinhomes-ocean-park-2', // nằm trong khu đô thị Ocean Park 2
     'vincom-shophouse-royal-park': 'vincom-royal-park',
+    'vinhomes-golden-avenue': 'vinhomes-golden-avenue',
     'vinhomes-green-villas': 'vinhomes-smart-city' // sát Smart City, trong khu chỉ có biệt thự
   };
   var duAn = (location.pathname.split('/')[2] || '').toLowerCase(), khu = KHU[duAn];
@@ -45,7 +46,7 @@
     var d = document.createElement('nav');
     d.id = 'nutKhu'; d.setAttribute('aria-label', 'Ẩm thực và tiện ích ' + o);
     var nut = function (c, ic, ten, href) { return '<a class="' + c + '" href="' + href + '"><span aria-hidden="true">' + ic + '</span><b>' + ten + '<em> ' + o + '</em></b></a>'; };
-    d.innerHTML = (khu === 'vincom-royal-park' ? '' /* chưa có danh bạ quán đã kiểm chứng */ : nut('nk-at', '🍜', 'Ẩm thực', '/am-thuc/' + khu + '/')) + nut('nk-ti', '🧭', 'Tiện ích', '/tien-ich/' + khu + '/');
+    d.innerHTML = (khu === 'vincom-royal-park' || khu === 'vinhomes-golden-avenue' ? '' /* chưa có danh bạ quán đã kiểm chứng */ : nut('nk-at', '🍜', 'Ẩm thực', '/am-thuc/' + khu + '/')) + nut('nk-ti', '🧭', 'Tiện ích', '/tien-ich/' + khu + '/');
     hd.insertBefore(d, tim && tim.parentNode === hd ? tim : null);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', them); else them();

@@ -385,7 +385,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 <div id="zoom" role="dialog" aria-label="Xem ảnh lớn"><div class="zst"><img id="zoomImg" alt="Ảnh phóng to" draggable="false"></div><button id="zoomX" class="zx" type="button">✕ Đóng</button><div class="zz"><button type="button" id="zzi" aria-label="Phóng to">+</button><button type="button" id="zzo" aria-label="Thu nhỏ">−</button><button type="button" id="zzr" aria-label="Về vừa màn hình">⟲</button><button type="button" id="zzq" class="q" aria-label="Thoát">✕</button></div><div class="zh">Kéo để di chuyển · chụm 2 ngón hoặc chạm đúp để phóng to</div></div>
 
 <script type="module">
-import { toNuocKhung } from '/assets/mat-nuoc.js?v=10';
+import { toNuocKhung } from '/assets/mat-nuoc.js?v=11';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

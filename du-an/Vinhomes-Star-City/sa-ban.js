@@ -1,4 +1,4 @@
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=10';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=11';
 // Sa bàn Vinhomes Star City (Hạc Thành, Thanh Hóa) trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 1.709 lô {m mã, k loại lk|sh|nv|sl|dl|gc, u phân khu, h hướng phía đường (độ, đo trên bản đồ), c tâm, t [góc chữ, dài, rộng mét], p ranh lô [lat,lng], d diện tích đất m² (không có = bản vẽ không ghi), n 1 = in trên sơ đồ chủ đầu tư. Giữ nguyên số lẻ như sơ đồ, KHÔNG làm tròn, KHÔNG tự tính, g ghi chú cần đối chiếu}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"HH9-45":{"tt":"con|check|ban","gia":10500,"dt":90}}} – gia tính theo triệu, dt là m² theo sổ. KHÔNG đưa tên đại lý.

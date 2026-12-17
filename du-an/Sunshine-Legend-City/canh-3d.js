@@ -3,7 +3,7 @@
 // Mỗi kiểu căn là một InstancedMesh dùng chung cho các tòa cùng thiết kế, mỗi căn là một bản sao tô màu theo tình trạng.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=10';
+import { toNuoc } from '/assets/mat-nuoc.js?v=11';
 const FH = 3.35, Y1 = 4.2;                                  // chiều cao minh họa một tầng
 export const caoDo = n => n <= 1 ? 0 : Y1 + (n - 2) * FH;   // mặt sàn tầng thứ n
 const MAU = { con: 0x12e36a, check: 0xffc414, ban: 0x9aa0a8, khong: 0xf1dfc3 };
