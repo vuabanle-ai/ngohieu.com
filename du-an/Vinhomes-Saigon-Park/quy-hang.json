@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:02 17/12/2026",
+"updated": "14:36 17/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1225,23 +1225,6 @@
 }
 ]
 },
-"AS70-41": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "96",
-"dtxd": "196.8",
-"tcbg": "Giãn xây",
-"huong": "Tây Nam",
-"gia": 8741686626,
-"bg": {
-"tttd": 8707000000,
-"tts": 8188000000,
-"vay": 8949000000
-},
-"quy": "Độc quyền VSR"
-},
 "AS70-42": {
 "src": [
 "KHP"
@@ -1251,23 +1234,6 @@
 "dtxd": "157.0",
 "tcbg": "Giãn xây",
 "gia": 7167426485
-},
-"AS70-43": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "96",
-"dtxd": "196.8",
-"tcbg": "Giãn xây",
-"huong": "Tây Nam",
-"gia": 8741686626,
-"bg": {
-"tttd": 8707000000,
-"tts": 8188000000,
-"vay": 8949000000
-},
-"quy": "Độc quyền VSR"
 },
 "AS71-20": {
 "src": [
@@ -1288,23 +1254,6 @@
 "dt": "60",
 "tcbg": "Giãn xây",
 "gia": 6653885578
-},
-"AS71-27": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "96",
-"dtxd": "196.8",
-"tcbg": "Giãn xây",
-"huong": "Tây Nam",
-"gia": 8511561372,
-"bg": {
-"tttd": 8477000000,
-"tts": 7976000000,
-"vay": 8712000000
-},
-"quy": "Độc quyền VSR"
 },
 "AS71-29": {
 "src": [
@@ -8489,6 +8438,24 @@
 "tcbg": "Giãn xây",
 "gia": 7054010333
 },
+"AS70-41": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "96",
+"dtxd": "196.8",
+"tcbg": "Giãn xây",
+"gia": 8741686626
+},
+"AS70-43": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "96",
+"dtxd": "196.8",
+"tcbg": "Giãn xây",
+"gia": 8741686626
+},
 "AS70-52": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -8558,6 +8525,15 @@
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
 "gia": 6653885578
+},
+"AS71-27": {
+"since": "17/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "96",
+"dtxd": "196.8",
+"tcbg": "Giãn xây",
+"gia": 8511561372
 },
 "AS71-32": {
 "since": "16/12/2026",
