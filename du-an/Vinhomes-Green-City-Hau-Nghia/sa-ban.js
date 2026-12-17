@@ -1,9 +1,9 @@
-// Sa bàn Vinhomes Green City (Hậu Nghĩa) trên mặt bằng tổng thể của chủ đầu tư: Leaflet CRS.Simple
-// du-lieu.json: khu = 5 phân khu {id, ten, n, p ranh [x,y] theo pixel mat-bang-tong-the.webp, sp [[loại, số căn, diện tích đất, [giá từ, đến] tỷ | null, vị trí]]}, tienIch
+// Sa bàn Vinhomes Green City (Hậu Nghĩa) trên ảnh vệ tinh: Leaflet + Esri World Imagery, mặt bằng chủ đầu tư nắn theo toạ độ thật (mat-bang-ve-tinh.webp)
+// du-lieu.json: khu = 5 phân khu {id, ten, n, p ranh [vĩ độ, kinh độ], sp [[loại, số căn, diện tích đất, [giá từ, đến] tỷ | null, vị trí]]}, tienIch
 // Chưa có quỹ căn từng mã. KHÔNG đưa tên đại lý lên trang.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=1').then(r => { if (!r.ok) throw Error(r.status); return r.json() }).catch(() => { $('#card').innerHTML = '<h3>Chưa tải được dữ liệu sa bàn</h3><p class="mut">Kiểm tra kết nối mạng rồi tải lại trang.</p>'; throw Error('du-lieu') });
-const [W, H] = D['cỡ'], KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k])), vi = x => x.toLocaleString('vi-VN'), ll = p => [-p[1], p[0]];
+const D = await fetch('du-lieu.json?v=2').then(r => { if (!r.ok) throw Error(r.status); return r.json() }).catch(() => { $('#card').innerHTML = '<h3>Chưa tải được dữ liệu sa bàn</h3><p class="mut">Kiểm tra kết nối mạng rồi tải lại trang.</p>'; throw Error('du-lieu') });
+const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k])), vi = x => x.toLocaleString('vi-VN');
 const LH = { bt: 'Biệt thự', lk: 'Liền kề, shophouse', ch: 'Căn hộ' };
 const GIA = [['Dưới 6 tỷ', 0, 6], ['6 – 10 tỷ', 6, 10], ['Trên 10 tỷ', 10, 1e9]];
 const loc = { m: null, g: null }; let chon = null;
@@ -12,25 +12,30 @@ const hop = k => k.sp.some(hopSP), dangLoc = () => loc.m != null || loc.g != nul
 const gia = g => g ? `${vi(g[0])} – ${vi(g[1])} tỷ` : 'Chưa có giá';
 
 // ---------- bản đồ
-const map = L.map('map', { crs: L.CRS.Simple, zoomSnap: .1, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: -3, maxZoom: 2, zoomControl: false, tap: false, attributionControl: false, maxBounds: [[-H - 300, -400], [300, W + 400]] });
+const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 10, maxZoom: 19, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map);
-L.imageOverlay('mat-bang-tong-the.webp?v=1', [[-H, 0], [0, W]], { alt: 'Mặt bằng tổng thể Vinhomes Green City' }).addTo(map);
+map.attributionControl.setPrefix(false);
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 19, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
+map.createPane('mb').style.zIndex = 350; map.createPane('ten').style.zIndex = 340; map.getPane('ten').style.pointerEvents = 'none';
+const DUONG = L.layerGroup(['World_Transportation', 'World_Boundaries_and_Places'].map(n => L.tileLayer(ESRI + 'Reference/' + n + '/MapServer/tile/{z}/{y}/{x}', { pane: 'ten', maxNativeZoom: 17, maxZoom: 19 }))).addTo(map);
+const MB = L.imageOverlay('mat-bang-ve-tinh.webp?v=1', D.khung, { pane: 'mb', alt: 'Mặt bằng tổng thể Vinhomes Green City' }).addTo(map);
 const kKhu = k => { const s = k === chon, on = hop(k); return { color: '#fff', weight: s ? 5 : 2, opacity: s ? 1 : on ? .9 : .4, fillColor: s ? '#e31b23' : on ? '#fff' : '#000', fillOpacity: s ? .12 : on ? .01 : .6 } };
 const NK = L.layerGroup().addTo(map);
 for (const k of KHU) {
-  k.o = L.polygon(k.p.map(ll), kKhu(k)).addTo(map).on('click', () => mo(k.id));
-  L.tooltip({ permanent: true, direction: 'center', className: 'pk', interactive: false }).setLatLng(ll(k.c)).setContent(`${esc(k.ten)}<small>${esc(k.n)}</small>`).addTo(NK);
+  k.o = L.polygon(k.p, kKhu(k)).addTo(map).on('click', () => mo(k.id));
+  L.tooltip({ permanent: true, direction: 'center', className: 'pk', interactive: false }).setLatLng(k.c).setContent(`${esc(k.ten)}<small>${esc(k.n)}</small>`).addTo(NK);
 }
-const TI = L.layerGroup(D.tienIch.map(t => L.circleMarker(ll(t.p), { radius: 6, color: '#fff', weight: 2, fillColor: '#e31b23', fillOpacity: 1, pane: 'markerPane' }).bindTooltip(`<b>${esc(t.t)}</b><br>${esc(t.m)}`, { direction: 'top', offset: [0, -6] }))).addTo(map);
-const nhan = L.layerGroup(D.tienIch.map(t => L.tooltip({ permanent: true, direction: 'bottom', offset: [0, 4], className: 'ti', interactive: false }).setLatLng(ll(t.p)).setContent(esc(t.t))));
-const khung = L.latLngBounds(KHU.flatMap(k => k.p.map(ll))), toan = () => map.fitBounds(khung, { padding: [14, 14], animate: false });
-const chu = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('nho', z < -1.6); e.classList.toggle('to', z >= .3); z >= -.6 && map.hasLayer(TI) ? nhan.addTo(map) : nhan.remove() };
+const TI = L.layerGroup(D.tienIch.map(t => L.circleMarker(t.p, { radius: 6, color: '#fff', weight: 2, fillColor: '#e31b23', fillOpacity: 1, pane: 'markerPane' }).bindTooltip(`<b>${esc(t.t)}</b><br>${esc(t.m)}`, { direction: 'top', offset: [0, -6] }))).addTo(map);
+const nhan = L.layerGroup(D.tienIch.map(t => L.tooltip({ permanent: true, direction: 'bottom', offset: [0, 4], className: 'ti', interactive: false }).setLatLng(t.p).setContent(esc(t.t))));
+const khung = L.latLngBounds(KHU.flatMap(k => k.p)), toan = () => map.fitBounds(khung, { padding: [14, 14] }), vung = () => map.setView(khung.getCenter(), innerWidth < 700 ? 11.5 : 12.5);
+const chu = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('nho', z < 14.75); e.classList.toggle('to', z >= 17); z >= 16 && map.hasLayer(TI) ? nhan.addTo(map) : nhan.remove() };
 map.on('zoomend', chu); toan(); chu();
 let tuDong = true; map.on('dragstart', () => tuDong = false); $('#khung').addEventListener('wheel', () => tuDong = false, { passive: true }); $('#khung').addEventListener('click', e => { if (e.target.closest('.leaflet-control-zoom')) tuDong = false });
 new ResizeObserver(() => { map.invalidateSize(); tuDong && !chon && toan() }).observe($('#khung'));
 const ve = () => { KHU.forEach(k => k.o.setStyle(kKhu(k))); chon && chon.o.bringToFront() };
 const bat = (n, l) => { $(n).onclick = e => { const on = map.hasLayer(l); on ? l.remove() : l.addTo(map); e.target.classList.toggle('on', !on); e.target.setAttribute('aria-pressed', !on); chu() } };
-bat('#bt', TI); bat('#bk', NK); $('#br').onclick = () => { tuDong = true; toan() };
+bat('#bt', TI); bat('#bm', MB); bat('#bd', DUONG); $('#bv').onclick = () => { tuDong = false; vung() }; $('#br').onclick = () => { tuDong = true; toan() };
 
 // ---------- thẻ phân khu
 function the() {
@@ -43,7 +48,7 @@ ${k.mb ? `<button type="button" class="nut" data-anh="${k.mb}" data-t="Mặt b�
 }
 function mo(id, bay) {
   chon = THEO.get(id) || null; $('#sel').value = chon ? id : ''; ve(); the(); ds();
-  if (chon && bay) { $('#sa-ban').scrollIntoView(); map.flyToBounds(chon.o.getBounds(), { padding: [30, 30], maxZoom: 0, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : .8 }) }
+  if (chon && bay) { $('#sa-ban').scrollIntoView(); map.flyToBounds(chon.o.getBounds(), { padding: [30, 30], maxZoom: 17, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : .8 }) }
   if (innerWidth > 900) $('#panel').scrollTop = 0;
 }
 
