@@ -7,7 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { toNuoc } from '/assets/mat-nuoc.js?v=8';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => r.json());
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=4'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const quy = Q.can || {}, ST = { con: ['Còn hàng', '#16a34a'], check: ['Check admin', '#eab308'], ban: ['Đã bán', '#9ca3af'] };
 const gia = v => !v ? 'Liên hệ' : v >= 1000 ? (v / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ' : v + ' tr';
 const KHU = Object.fromEntries([...D.khu, ...D.thap].map(k => [k.id, k])), HT = 3.2, MD = { rainbow: 28, origami: 26, beverly: 28 };
@@ -19,7 +19,7 @@ let ren; try { ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true }) } 
 ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.shadowMap.autoUpdate = false;
 const sc = new THREE.Scene(); sc.background = new THREE.Color('#dbe8f0'); sc.fog = new THREE.Fog('#dbe8f0', 7000, 15000);
 const cam = new THREE.PerspectiveCamera(36, 1, 8, 12000), ctl = new OrbitControls(cam, cv);
-Object.assign(ctl, { enableDamping: true, dampingFactor: .12, minDistance: 120, maxDistance: 5200, maxPolarAngle: 1.42, screenSpacePanning: false, zoomToCursor: true });
+Object.assign(ctl, { enableDamping: true, dampingFactor: .12, minDistance: 150, maxDistance: 5200, maxPolarAngle: 1.42, screenSpacePanning: false, zoomToCursor: true });
 sc.add(new THREE.HemisphereLight('#ffffff', '#b9c4a8', 1.8));
 const sun = new THREE.DirectionalLight('#fff3dd', 2); sun.position.set(-900, 1500, 900); sun.castShadow = true; sun.shadow.mapSize.set(nhe ? 2048 : 4096, nhe ? 2048 : 4096);
 Object.assign(sun.shadow.camera, { left: -1500, right: 1500, top: 1300, bottom: -1300, near: 200, far: 4000 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = 1.5; sc.add(sun);
@@ -36,9 +36,15 @@ const VT = new THREE.Group(); sc.add(VT); let TMB;
   lop(14, 106.80, 10.875, 106.885, 10.805, -55); lop(16, 106.826, 10.851, 106.857, 10.829, -54);
   // phóng gần: nạp thêm ô ảnh nét quanh chỗ đang xem; tổng mặt bằng mờ dần vì bản gốc chỉ rộng 2.000 điểm ảnh
   const quanh = (z, r, l) => { const lo = 106.84 + ctl.target.x / K / C, la = 10.84 - ctl.target.z / K / .9934, d = r / K; lop(z, lo - d, la + d, lo + d, la - d, l) };
-  let hen = 0; ctl.addEventListener('change', () => { const d = cam.position.distanceTo(ctl.target), m = S.vt ? 0 : !coNet ? 1 : Math.max(0, Math.min(1, (d - 800) / 500)); TMB.material.opacity = m; TMB.visible = m > 0; clearTimeout(hen); hen = setTimeout(() => { const d = cam.position.distanceTo(ctl.target); if (d < (S.vt ? 2600 : 1350)) quanh(18, Math.min(750, Math.max(350, d * .6)), -53); if (d < 650) quanh(19, 280, -52) }, 180) }) }
-const bd = new THREE.TextureLoader().load('nen-tmb.webp?v=1', () => ve()); bd.colorSpace = THREE.SRGBColorSpace; bd.anisotropy = aniso;
+  let hen = 0; ctl.addEventListener('change', () => { const d = cam.position.distanceTo(ctl.target), px = view.clientHeight * ren.getPixelRatio() * 1.47 / (2 * d * Math.tan(cam.fov * Math.PI / 360)), m = S.vt ? 0 : !coNet ? 1 : Math.max(0, Math.min(1, (2.1 - px) / .6)); nenNet(d); TMB.material.opacity = m; TMB.visible = m > 0; clearTimeout(hen); hen = setTimeout(() => { const d = cam.position.distanceTo(ctl.target); if (d < 2600) quanh(18, Math.min(750, Math.max(350, d * .6)), -53); if (d < 650) quanh(19, 280, -52) }, 180) }) }
+const bd = new THREE.TextureLoader().load('nen-tmb.webp?v=2', () => ve()); bd.colorSpace = THREE.SRGBColorSpace; bd.anisotropy = aniso;
 TMB = tam4(D.nen, bd, -50, true); sc.add(TMB);
+// bản vẽ nét từng khu (net-*.webp) đè lên tổng mặt bằng; lô nhà thấp tầng vẽ vector nên phóng gần vẫn sắc
+const NET = new THREE.Group(), LO = new THREE.Group(); sc.add(NET, LO); LO.visible = false;
+D.manh.forEach((e, i) => new THREE.TextureLoader().load(e.f + '?v=1', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; NET.add(tam4(e.q, t, -49 + i * .1, true)); ve() }));
+{ const net = []; for (const [k, c] of [['xanh', '#8cc0ea'], ['ngoc', '#6fc0b0'], ['do', '#e98787'], ['luc', '#c9dc8c']]) { const v = [], n = []; D.lo[k].forEach(p => { const i = v.length / 3; for (let j = 0; j < 8; j += 2) { v.push(p[j], 0, p[j + 1]); net.push(p[j], 0, p[j + 1], p[(j + 2) % 8], 0, p[(j + 3) % 8]) } n.push(i, i + 1, i + 2, i, i + 2, i + 3) }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(n); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = -47; LO.add(m) }
+  D.vach.forEach(p => net.push(p[0], 0, p[1], p[2], 0, p[3])); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(net, 3)); const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#4d6377', transparent: true, opacity: .8, depthWrite: false })); l.renderOrder = -46; LO.add(l) }
+function nenNet(d) { NET.visible = !S.vt; LO.visible = !S.vt && d < 1700; ctl.minDistance = S.vt ? 150 : 380 } // bản vẽ chỉ nét tới mức này, gần hơn thì xem vệ tinh
 const bong = new THREE.Mesh(new THREE.PlaneGeometry(3200, 2600), new THREE.ShadowMaterial({ opacity: .3, depthWrite: false })); bong.rotation.x = -Math.PI / 2; bong.position.set(150, .1, 0); bong.receiveShadow = true; bong.renderOrder = -40; sc.add(bong);
 
 /* ---------- tòa ---------- */
@@ -54,7 +60,7 @@ for (const t of D.toa) { const c = new THREE.Color(KHU[t.k].mau), f = t.f || MD[
 /* ranh thấp tầng */
 const VUNG = [];
 for (const k of D.thap) { k.o = []; for (const p of k.p) { const g = new THREE.ShapeGeometry(shape(p)); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: k.mau, transparent: true, opacity: .0, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = -45; m.userData.k = k; sc.add(m); VUNG.push(m); k.o.push(m);
-    const l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(q => new THREE.Vector3(q[0], 1.5, q[1]))), new THREE.LineBasicMaterial({ color: k.mau })); sc.add(l) } }
+    const l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(q => new THREE.Vector3(q[0], 1.5, q[1]))), new THREE.LineBasicMaterial({ color: k.mau })); l.visible = false; (k.l ||= []).push(l); sc.add(l) } }
 
 /* ---------- nhãn ---------- */
 const NH = [], nhan = $('#nhan');
@@ -88,7 +94,7 @@ const the = (ten, phu, hang, them = '') => { card.innerHTML = `<div class="hd"><
 const canToa = m => Object.entries(quy).filter(([c]) => c.startsWith(m + '-'));
 const bangCan = m => { const r = canToa(m); return r.length ? `<table class="tbl" style="margin-top:12px"><tbody>${r.map(([c, q]) => `<tr><td><b>${esc(c)}</b><br>${esc([q.loai, q.dt && q.dt + ' m²'].filter(Boolean).join(', '))}</td><td>${esc((ST[q.tt] || ST.check)[0])}<br>${q.tt === 'ban' ? '' : esc(gia(q.gia))}</td></tr>`).join('')}</tbody></table>` : '' };
 function chonToa(t, dung) { if (S.toa) dong(); const k = KHU[t.k]; S.toa = t; t.c1 = t.mT.color.clone(); t.c2 = t.mB.color.clone(); t.mT.color.set('#e31b23'); t.mB.color.set('#ff9a94'); t.n.b.classList.add('on'); if (S.khu !== t.k) { S.khu = t.k; veCao() } the(t.ten, k.ten, [['Số tầng', t.f ? t.f + ' tầng' : k.tang + ' (cả phân khu)'], ['Diện tích căn', k.dt], ['Giá tham khảo', k.gia], ['Bàn giao', k.bg], ['Tình trạng', k.tt]], bangCan(t.m)); veToa(); if (!dung) toi(t.c[0], t.c[1], 290); ve() }
-function chonKhu(id) { const k = KHU[id], thap = !!k.p; dong(); S.khu = id; D.thap.forEach(x => x.o.forEach(m => m.material.opacity = x.id === id ? .3 : 0)); the_tab(thap ? 'thap' : 'cao'); thap ? veThap() : veCao();
+function chonKhu(id) { const k = KHU[id], thap = !!k.p; dong(); S.khu = id; D.thap.forEach(x => (x.o.forEach(m => m.material.opacity = x.id === id ? .16 : 0), x.l.forEach(l => l.visible = x.id === id))); the_tab(thap ? 'thap' : 'cao'); thap ? veThap() : veCao();
   if (thap) { const q = k.p.flat(), x = q.map(p => p[0]), y = q.map(p => p[1]), m = a => (Math.min(...a) + Math.max(...a)) / 2; toi(m(x), m(y), Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * .55); the(k.ten, 'Phân khu thấp tầng', [['Loại hình', k.loai], ['Kiến trúc', k.kt], ['Diện tích', k.dt]]) } else toi(k.c[0], k.c[1], k.r); ve() }
 const ray = new THREE.Raycaster(); let xuong = null;
 cv.addEventListener('pointerdown', e => xuong = [e.clientX, e.clientY]);
@@ -115,6 +121,6 @@ $('#zin').onclick = () => zoom(.65); $('#zout').onclick = () => zoom(1.5); $('#z
 $('#q').addEventListener('input', e => { const s = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TOA/, ''); if (s.length < 2) return; const ma = t => t.m.toUpperCase().replace(/[^A-Z0-9]/g, ''), r = D.toa.find(t => ma(t) === s); if (r && r !== S.toa) { the_tab('cao'); chonToa(r) } });
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const s = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), k = [...D.khu, ...D.thap].find(k => k.ten.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(s)); if (s.length > 2 && k) chonKhu(k.id); e.target.blur() } });
 addEventListener('keydown', e => { if (e.key === 'Escape') { $('#phong').hidden = true; dong() } });
-const ph = $('#phong'); $('#tmb').onclick = () => { ph.querySelector('.hinh').innerHTML = '<img src="nen-tmb.webp?v=1" alt="Tổng mặt bằng Vinhomes Grand Park">'; ph.hidden = false }; ph.querySelector('button').onclick = () => ph.hidden = true;
+const ph = $('#phong'); $('#tmb').onclick = () => { ph.querySelector('.hinh').innerHTML = '<img src="mat-bang-net.webp?v=1" alt="Tổng mặt bằng Vinhomes Grand Park">'; ph.hidden = false }; ph.querySelector('button').onclick = () => ph.hidden = true;
 ren.shadowMap.needsUpdate = true; toanCanh('dau'); lap(); $('#tai').remove();
 document.fonts?.ready.then(() => { NH.forEach(n => n.w = 0); ve() });
