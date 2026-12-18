@@ -85,7 +85,7 @@ async function dung3() {
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2((mx + (x - mx) * co - CX) * S, -(my + (y - my) * co - CZ) * S))), { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g };
   const M = new THREE.Matrix4(), hop = (x0, x1, z0, z1, y0, y1, c, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), lam(c, o)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); sc.add(m); return m };
   // nền, đường Hoàng Quốc Việt phía Nam, mặt nước, khối đế, bể bơi vô cực tầng 4
-  const g0 = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), lam(0xaab6a4)); g0.rotation.x = -Math.PI / 2; g0.position.y = -.9; sc.add(g0);
+  const g0 = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), lam(0xaab6a4)); g0.rotation.x = -Math.PI / 2; g0.position.y = -.9; g0.renderOrder = -100; g0.material.depthWrite = false; sc.add(g0);   // vẽ trước ảnh vệ tinh, không che ảnh
   veTinh(THREE, sc, r, () => T.can = true);
   hop(-104, 104, -33, 46, 0, .3, 0xd9d4c8); hop(-97, 97, -29, 37, .3, 13.6, 0xcdbfa8); hop(-97.5, 97.5, -29.5, 37.5, 5.2, 5.9, 0x8a5c3c); hop(-97.5, 97.5, -29.5, 37.5, 12.9, 13.8, 0x8a5c3c); hop(-96.5, 96.5, -28.5, 36.5, 13.8, 13.9, 0xa9bd8b);
   hop(-95, 95, 37, 37.4, 1, 5, 0x6f8894); hop(-95, 95, 37, 37.4, 6.4, 12.4, 0x7f9aa6); hop(-52, 52, 26.5, 36.8, 13.9, 14.1, 0xe7dfcf); hop(-50, 50, 29.5, 36.5, 14.1, 14.3, 0x3fb4d0);
