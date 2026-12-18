@@ -1,7 +1,6 @@
 Mã căn,Tình trạng,Loại căn,Phân khu / Tòa,Diện tích (m²),DTXD (m²),TCBG,Hướng,Giá (đ),Quỹ hàng đại lý,Ghi chú,Đã bán từ ngày
 AS10-35,Còn hàng,LK,,106.8,328.4,Thô,,18711792561,"Mayhomes, Newgen, QLG",,
 AS19-01,Còn hàng,Thô,,AS19-01,,162.7,,2334368354,THP,,
-AS21-10,Còn hàng,LK,,112.5,243.7,Thô,,15543464873,"Mayhomes, Newgen, QLG",,
 AS24-174,Còn hàng,Biệt thự Đơn lập,,302.7,419.5,Bàn giao thô - có thang,Đông Bắc,,VHS,,
 AS25-07,Còn hàng,,,LK,,62.5,,,THP,,
 AS25-08,Còn hàng,Thô,,AS25-08,,,,,THP,,
@@ -1535,6 +1534,7 @@ VT-234,Check hàng,LK,,,254.0,,,14811987227,"HD Homes, MICC, Mayhomes, QCBest, S
 AS14-02,Đã bán,LK,,109.8,,Thô,,28094267062,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 AS14-13,Đã bán,LK,,125.9,,,,,,không còn trên bảng hàng đại lý,02/12/2026
 AS20-02,Đã bán,,,LK,,127.4,,,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
+AS21-10,Đã bán,,,112.5,243.7,Thô,,15543464873,,đại lý bôi đỏ / ghi đã bán: Mayhomes,18/12/2026
 AS22-17,Đã bán,LK,,AS22,,Thô,,20873934467,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 AS23-14,Đã bán,LK,,AS23,,Thô,,25928127061,,đại lý bôi đỏ / ghi đã bán: THP,30/11/2026
 AS25-06,Đã bán,Liền kề,,75.0,,,,13170250452,,không còn trên bảng hàng đại lý,02/12/2026
