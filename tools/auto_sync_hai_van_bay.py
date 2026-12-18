@@ -38,7 +38,7 @@ CHECK_TT = re.compile(r'THU\s*HỒI|CHECK')
 SOLD_TXT = re.compile(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b')
 CHECK_TXT = re.compile(r'CHECK\s*ADMIN')
 SKIP_TAB = re.compile(r'THÔNG SỐ|THONG SO|DIỆN TÍCH|DIEN TICH|GIỎ|BANK|STK|KPTM|ELITE|CSDL|^TK|DS K|TEST|BIỂU MẪU|CÂU TRẢ LỜI|'
-                      r'NGƯỜI NƯỚC NGOÀI|NNN|\(CŨ\)|\bCŨ\b|CSBH|CHÍNH SÁCH|PTG|PHIẾU|NHẬN TIỀN|NỘP TIỀN|TRC|KHÔNG ÁP DỤNG|TCBG|BÀN GIAO|FULLTON', re.I)
+                      r'NGƯỜI NƯỚC NGOÀI|NNN|\(CŨ\)|\bCŨ\b|CSBH|CHÍNH SÁCH|PTG|PHIẾU|NHẬN TIỀN|NỘP TIỀN|TRC|KHÔNG ÁP DỤNG|TCBG|BÀN GIAO|FULLTON|VOS|CHECK|CHÉO|GIÁ CHI TIẾT|GIA CHI TIET|^DS\\b|DANH SÁCH', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
 VER = 7
 
