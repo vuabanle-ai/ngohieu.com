@@ -8,6 +8,15 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['views', 'visitors', 'newV', 'returning', 'units', 'pages', 'src']);
     }
 
+    // "Đang truy cập": mỗi tab đang mở có một bản ghi online/{mã ngẫu nhiên} chỉ chứa giờ tín hiệu cuối (không thông tin cá nhân).
+    match /online/{id} {
+      allow read: if true;
+      allow create, update: if id.matches('^[a-z0-9]{12,30}$')
+        && request.resource.data.keys().hasOnly(['t'])
+        && request.resource.data.t == request.time;
+      allow delete: if false;
+    }
+
     // Kho "hàng chợ" của trang Tìm căn rẻ (ngohieu.com/tim-can-re/): tin chào bán/cho thuê chép từ hội nhóm.
     // Ai cũng đọc và thêm tin được (kiểm tra đúng khuôn dữ liệu); chỉ được sửa mỗi ô "đã bán"; không ai xoá qua web.
     match /hang_cho/{id} {
