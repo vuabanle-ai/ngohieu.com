@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "10:21 18/12/2026",
+"updated": "11:06 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -94,22 +94,6 @@
 "dtxd": "185.4",
 "tcbg": "Giãn xây",
 "gia": 6784659606
-},
-"AS48A-18": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "150.2",
-"tcbg": "Giãn xây",
-"huong": "ĐB",
-"gia": 6168983878,
-"bg": {
-"tts": 5788000000,
-"vay": 6311000000
-},
-"quy": "Độc quyền MICC"
 },
 "AS48A-20": {
 "src": [
@@ -7349,6 +7333,14 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Minh Minh, Novasky",
 "loai": "Liền kề",
 "dt": "50",
+"tcbg": "Giãn xây"
+},
+"AS48A-18": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6168983878,
+"since": "18/12/2026",
+"why": "không còn trên bảng hàng đại lý",
 "tcbg": "Giãn xây"
 },
 "AS48A-32": {
