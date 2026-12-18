@@ -88,7 +88,6 @@ TC1-33,Đã bán,EC,,LK,Thô,70.0,241.4,,7057000000,,,,
 TC1-34,Đã bán,RMQC,,,,,,,,,,,
 TC1-35,Check hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
 TC1-35,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-35,Check hàng,DVQC,,,,,,,,,,,
 TC1-35,Check hàng,EC,,LK,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá vat: 559.082.591; Giá chư vat: 8.493.878.680,
 TC1-35,Check hàng,MD,Độc quyền,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,Giá trước vat + kpbt: 8.493.878.680; Tttđ tạm tính: 9.048.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/folders/1h9Vc4FAKCelJ0RJUBJKtaiAQspGbGIfy?usp=drive_link
 TC1-35,Check hàng,MV,Độc quyền,LK,Thô,112.0,259.5,,8493878680,,,Giá gồm vat và kpbt: 9.095.430.664,https://drive.google.com/drive/folders/19lLMjs-0LRBrCUFctrPnqpSyJomuzfV7?usp=drive_link
