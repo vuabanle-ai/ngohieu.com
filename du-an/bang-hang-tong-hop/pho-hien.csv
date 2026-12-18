@@ -8,7 +8,7 @@ HK-33,Còn hàng,,,70.1,232.7,,,7617000000,MICC,,
 HK-35,Còn hàng,,,70.1,232.9,,,7664000000,MICC,,
 HK-45,Còn hàng,,,70.1,238.0,,,7623363221,"EC, SSM",,
 HK-47,Còn hàng,,,70.1,241.4,,,7611171705,MV,,
-HK-49,Còn hàng,,,,,,,,"DML, DMLQC, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS, VIC, VSR",,
+HK-49,Còn hàng,,,,,,,,"DMLQC, EC, MG, MVQC, NSL, NSLQC, RM, VIC",,
 HK-53,Còn hàng,,,,,,,,"DML, DMLQC, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS, VIC, VSR",,
 HK-55,Còn hàng,,,,241.4,,,7611171705,"MDQC, MGQC, MICCQC, RMQC, VIC",,
 HK-61,Còn hàng,,,70.1,238.0,,,7577714688,"EC, MV",,
@@ -68,7 +68,6 @@ TV-13,Còn hàng,,,,,,,,"DML, DMLQC, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM,
 TV-15,Còn hàng,,,,,,,,SSM,,
 TV-17,Còn hàng,,,,,,,,"DMLQC, THP, VIC",,
 TV-25,Còn hàng,,,,,,,,"EC, VHS",,
-TV-27,Còn hàng,,,,,,,,"EC, VHS",,
 TV-33,Còn hàng,,,,,,,,EC,,
 TV-35,Còn hàng,,,,,,,,"EC, THP",,
 ĐLTC-12,Còn hàng,,,75.0,255.4,,,8945181970,VIC,,
@@ -83,6 +82,7 @@ HK-31,Check hàng,,,70.1,232.7,,,7571209635,VIC,"Đại lý khác bôi đỏ: MD
 HK-33,Check hàng,,,70.1,232.7,,,7617000000,MICC,"Đại lý khác bôi đỏ: MD, THP, VHS, VIC",
 HK-45,Check hàng,,,70.1,238.0,,,7623363221,SSM,"Đại lý khác bôi đỏ: MD, THP, VHS",
 HK-47,Check hàng,,,70.1,241.4,,,7611171705,MV,"Đại lý khác bôi đỏ: MD, THP, VHS",
+HK-49,Check hàng,,,,,,,,"MG, NSL, RM, VIC","Đại lý khác bôi đỏ: DML, DVQC, MD, THP, VHS",
 HK-55,Check hàng,,,,241.4,,,7611171705,VIC,"Đại lý khác bôi đỏ: MD, THP, VHS",
 HK-61,Check hàng,,,70.1,238.0,,,7577714688,MV,Đại lý khác bôi đỏ: MD,
 HK-73,Check hàng,,,,239.4,,,7584022170,VIC,"Đại lý khác bôi đỏ: MD, THP, VHS",
@@ -209,6 +209,7 @@ TV-11,Đã bán,,,,,,,,,không còn trên bảng hàng,05/12/2026
 TV-19,Đã bán,,,,,,,,,bôi đỏ,09/12/2026
 TV-21,Đã bán,,,,,,,,,bôi đỏ,09/12/2026
 TV-23,Đã bán,,,,,,,,,không còn trên bảng hàng,06/12/2026
+TV-27,Đã bán,,,,,,,,,bôi đỏ,18/12/2026
 TV-29,Đã bán,,,,,,,,,bôi đỏ,08/12/2026
 TV-41,Đã bán,,,,,,,,,không còn trên bảng hàng,05/12/2026
 TV-43,Đã bán,,,,,,,,,bôi đỏ,05/12/2026
