@@ -1,0 +1,69 @@
+name: Cập nhật quỹ hàng Vinhomes Hải Vân Bay
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'In chi tiết cách đọc từng tab'
+        default: ''
+      thu:
+        description: 'Chạy thử: chỉ in kết quả, không đẩy lên web'
+        default: ''
+concurrency:
+  group: sync-quy-hang-hai-van-bay
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Đọc bảng hàng các đại lý (CHECK ĐL HUONG, tab HVB) và cập nhật sa bàn
+        run: python3 tools/auto_sync_hai_van_bay.py
+        env:
+          DEBUG_SYNC: ${{ inputs.debug }}
+      - name: Đẩy lên web nếu quỹ hàng thay đổi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          D=du-an/Vinhomes-Hai-Van-Bay
+          if [ -n "${{ inputs.thu }}" ]; then
+          python3 - <<'PY'
+          import json,subprocess
+          for F in ['quy-hang.json','quy-hang-vinh-may.json','quy-hang-bach-van.json']:
+              F='du-an/Vinhomes-Hai-Van-Bay/'+F
+              old=json.loads(subprocess.check_output(['git','show','HEAD:'+F])); new=json.load(open(F))
+              st=lambda d,c: next((k for k in ('available','check','sold') if c in (d.get(k) or {})),'-')
+              ch={}
+              for c in set().union(*[set(old.get(k) or {}) for k in ('available','check','sold')],*[set(new.get(k) or {}) for k in ('available','check','sold')]):
+                  a,b=st(old,c),st(new,c)
+                  if a!=b: ch.setdefault(a+'->'+b,[]).append(c)
+              print('==',F); [print(' ',k,len(v),sorted(v)[:60]) for k,v in sorted(ch.items())]
+          PY
+          exit 0; fi
+          FS="$D/quy-hang.json $D/quy-hang-vinh-may.json $D/quy-hang-bach-van.json"
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          python3 - <<'PY'
+          import json,subprocess
+          for F in ['du-an/Vinhomes-Hai-Van-Bay/quy-hang.json','du-an/Vinhomes-Hai-Van-Bay/quy-hang-vinh-may.json','du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json']:
+              try: old=json.loads(subprocess.check_output(['git','show','HEAD:'+F]))
+              except Exception: continue
+              new=json.load(open(F))
+              if {k:old.get(k) for k in ('available','sold','check')}=={k:new.get(k) for k in ('available','sold','check')}:
+                  subprocess.run(['git','checkout','--',F])
+          PY
+          if git diff --quiet -- $FS; then echo "Quỹ không đổi"; git add tools/nguon-hai-van-bay-trang-thai.json; git diff --cached --quiet || { git commit -m "Hải Vân Bay: trạng thái nguồn bảng hàng"; git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true; git push; }; exit 0; fi
+          for F in $FS; do git diff --quiet -- $F || python3 tools/bien_dong.py $F || true; done
+          git add $FS $D/bien-dong*.json tools/nguon-hai-van-bay-trang-thai.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null) 2>/dev/null || git add $FS
+          git commit -m "Quỹ hàng Hải Vân Bay: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push

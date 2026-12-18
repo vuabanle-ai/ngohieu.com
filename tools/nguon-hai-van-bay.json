@@ -1,0 +1,199 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Vinhomes Hải Vân Bay = link bảng hàng đại lý ở tab 'HVB' của sheet CHECK ĐL HUONG (cả mục Link PTG và mục GH chéo). Chỉ lấy tab và dòng đang HIỆN: dòng bị ẩn = hết hàng (anh Hiếu 18/12/2026). Bảng hàng không đổi quá 30 ngày thì bỏ (chỉ dùng bảng mới gần đây). RBS bỏ hẳn.",
+ "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
+ "check_tab": "HVB",
+ "nguon": [
+  {
+   "ten": "Minh Minh",
+   "id": "1zv-UF7g8ih8hGvKStCVM8iwtG1uDGmY0"
+  },
+  {
+   "ten": "Novasky",
+   "id": "1yeHEV9F-cbz-GojsXEGSWG8ZLvBroQubg3VghlJb09M"
+  },
+  {
+   "ten": "Newstarland",
+   "id": "1jloUHzmzqcawj9Nc9TGt5gsdKSYaGzgx"
+  },
+  {
+   "ten": "Mai Việt Land",
+   "id": "1dlSh8qVW-MPebXK32xmXRnBYPi4bRn7ejfeG94BAdH4",
+   "sua_cuoi": "2026-12-14"
+  },
+  {
+   "ten": "MDLand",
+   "id": "11lTr9yvJAxZToOPJdLJGSKc5D0LKEKHP"
+  },
+  {
+   "ten": "Vision Realty",
+   "id": "1Z184VTnAYTt4UBQNU0Inpd8Mcytv0duB"
+  },
+  {
+   "ten": "RBS",
+   "id": "1dISj3KNCIEnlRcbUUyV6rLSKLYsBLCRsMzUw1FTxbXI",
+   "bo": "bảng hàng không cập nhật từ 28/06/2026 (anh Hiếu bỏ 18/12/2026)",
+   "sua_cuoi": "2026-06-28"
+  },
+  {
+   "ten": "Home Plus",
+   "id": "18isaflvFAVOiDlOk9EcgyvEOFzHmA2Obit9qSb55gjk",
+   "sua_cuoi": "2026-12-18"
+  },
+  {
+   "ten": "SSM",
+   "id": "1H5HWGQKpOBZOJQGSgJTfXPxHHyM07Qx5fC4N6mx-DYI"
+  },
+  {
+   "ten": "VHS",
+   "id": "1p25t3bnp_rJMlpsYhJqHPOW7rslRf23UEVPsg2ERfYQ"
+  },
+  {
+   "ten": "Five Star",
+   "id": "1sOfQyCfn_1kYDZHkjVYV77iddrZIV4vtwd93n2gWAMA"
+  },
+  {
+   "ten": "MGLand",
+   "id": "1XzgCi3pbW1jYR-hi4lIVmp31e17o2KK9"
+  },
+  {
+   "ten": "QTC",
+   "id": "1cUsP-K-a_6fPPwxmNM1Fj1tj_sy70lOt"
+  },
+  {
+   "ten": "MICC",
+   "id": "1nI7mvKD4sJWkNk3anqZdmHFPYEEwENTw"
+  },
+  {
+   "ten": "Mayhomes",
+   "id": "1ZaeHKdYjiiBdTcVmcUW_heXk_pmfSgk5W_IuLUlTwmU"
+  },
+  {
+   "ten": "Queenland",
+   "id": "1brunQ7tVsoFxjdlGT2kWMBU-fvg38Addwf7jPUPOsyc"
+  },
+  {
+   "ten": "Vietstarland",
+   "id": "1bgaV3sCjkmo_1RxolUxgLuLe05LlL-ZD"
+  },
+  {
+   "ten": "Đông Phương",
+   "id": "1r8HkFAtKiM6_0gRnPr_HiawRF7Zo64Zl"
+  },
+  {
+   "ten": "360Land",
+   "id": "1Si3XMFiXZpX0Zyvd-vipUc3EY2FiytwRkdICwGfEIuY"
+  },
+  {
+   "ten": "Hợp Long Land",
+   "id": "1vfsT5fStzJgCbpOaUVWezEbXRdEEJhYm"
+  },
+  {
+   "ten": "Bighomes",
+   "id": "1vPEpYKUF8yTTJ-Va11nhRCcunHzEr24X"
+  },
+  {
+   "ten": "Hoàng Gia",
+   "id": "1wBU0rkCHreZHZEGmG_ibdniU6kNHBNh5t89N0ZdbmFY"
+  },
+  {
+   "ten": "Bigstarland",
+   "id": "1j9T-Pnp750tcrjAJXudOhSPyMyctS3vrisHJR76p128"
+  },
+  {
+   "ten": "HD Homes",
+   "id": "1JZP19hMY8CQhQnayuBrR03K4iht7hSle"
+  },
+  {
+   "ten": "Phú Gia (Hưng Phát)",
+   "id": "1WbHH9KOxCcCjnfL6oaTHYIthihMbl-MyWFnJHDp4WCY"
+  },
+  {
+   "ten": "ĐXMT",
+   "id": "15qS8TzZ4q4CpOPflHBi0kgSHvMCpQMOwy7YDxGL6KhU"
+  },
+  {
+   "ten": "Redland",
+   "id": "1TDeKioKdAPriOdpO_8ZAHRhcC795RQfvbs-cWm1o4gI"
+  },
+  {
+   "ten": "Roman",
+   "id": "1aemuGsPQD8FkFJwsWekMTbBd6y2ovrCqy3aQyuHoR6c",
+   "sua_cuoi": "2026-12-18"
+  },
+  {
+   "ten": "Trường Phát (CEN)",
+   "id": "1-4SnXyMwiCY2Js3tC4Ri1Eprjw76vfnQNS8S6nt3R1Q",
+   "sua_cuoi": "2026-12-17"
+  },
+  {
+   "ten": "Tân Hương Phát",
+   "id": "19RUkYgoupE-zWrfMVSg1hph0-kPWvaAxK9YLSkiOkVY",
+   "sua_cuoi": "2026-12-18"
+  },
+  {
+   "ten": "Joy Homes",
+   "id": "1oLQ7Pt4wP-NZWrWskhVPFvMUj4ntToWH55r4lYSc1g0"
+  },
+  {
+   "ten": "Elite Capital",
+   "id": "1v_8JWknyzg9xbbKLcM_wmXntsxc2Xxna2JTf-UlPP8Y"
+  },
+  {
+   "ten": "STH",
+   "id": "16w2gc7F_JFKele83OrqOfdZauHHeqayLXlyjA4tJUoo"
+  },
+  {
+   "ten": "VHS",
+   "id": "1ONPUJuewSw1xu_I5SSgnr1YUqIEyGcUJ"
+  },
+  {
+   "ten": "BHS Partners",
+   "id": "1s27ks61cq_4vloR7C49hRS2Skt6HSWiVBN7qFl_cZyo",
+   "sua_cuoi": "2026-12-07"
+  },
+  {
+   "ten": "AKA",
+   "id": "1XvYL7yy03OHupSN4Wf1u8EeKWTblVD5gWfRMauONhhs"
+  },
+  {
+   "ten": "Cali Homes",
+   "id": "1km6CMmYgN7iDZGZDFSSKRtNRl-z2CHtdggBLo6qibms"
+  },
+  {
+   "ten": "ERA",
+   "id": "1FbBNr8c_ZZxFTbsG-qrZ9n_-wBBhSwxWR5SkegiDfc0"
+  },
+  {
+   "ten": "Five Star",
+   "id": "1f1hUqqsevOdb0o8JVCwzRNSIebdbG3GwmbdICPOeaDc"
+  },
+  {
+   "ten": "Đất Việt",
+   "id": "1L1tjYVgvkh5lh-xO5Di2ltjLPm6wtYqWLWNW1nzW1QA"
+  },
+  {
+   "ten": "MICC",
+   "id": "1TzaXMF2ahE9zF01H-rHIhtYBvOl5l8C-m8hZmClCgVA"
+  },
+  {
+   "ten": "Sao Vàng",
+   "id": "1OckLBpX2hdI5F02Ifudz_p1YHFULsr0qYRUFK8XQ6qk"
+  },
+  {
+   "ten": "Ann Home",
+   "id": "1MmkTCn2_mT29oMPL5DHoEIhwvMpfsGBBrTfOoSwZFZY"
+  },
+  {
+   "ten": "Lâm Thủy Mộc",
+   "id": "1ZQTJihY7N5PGzx2lpr0zoLgC_Rc-sEzyXGayvOJDyaA"
+  },
+  {
+   "ten": "Hợp Long Land (L2)",
+   "id": "18pQ1_1GQ8wRCiK0XZG-rw8mzSedjwtIcJikHkCWGpSY"
+  },
+  {
+   "ten": "VNX",
+   "id": "18a4rWWnttyhGg4jv0e7ccuWw1Ou4C1bSABYxoWabuAw"
+  }
+ ]
+}
