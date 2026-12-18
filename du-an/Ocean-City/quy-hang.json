@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:46 18/12/2026",
+"updated": "09:51 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6992,13 +6992,26 @@
 },
 "NT1-58": {
 "src": [
-"Bighomes"
+"Bighomes",
+"MICC"
 ],
 "loai": "BTSL",
 "dt": "142.8",
 "dtxd": "322.6",
 "tcbg": "Thô",
 "gia": 32608730491,
+"offers": [
+{
+"src": "Bighomes",
+"gia": 32608730491,
+"tcbg": "Thô"
+},
+{
+"src": "MICC",
+"gia": 32608730491,
+"tcbg": "Thô"
+}
+],
 "why": "bảng hàng ghi Check admin"
 },
 "NT1-62": {
