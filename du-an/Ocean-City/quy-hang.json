@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:16 18/12/2026",
+"updated": "11:26 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -192,32 +192,13 @@
 },
 "KĐ-79": {
 "src": [
-"MICC",
-"Mayhomes"
+"MICC"
 ],
-"loai": "Biệt thự đơn lập - Shop",
-"dt": "253.0",
+"loai": "Đơn lập",
 "dtxd": "477.4",
-"tcbg": "Thô",
-"huong": "Tây Nam - Đông Nam",
-"gia": 54311748873,
-"bg": {
-"tttd": 48931000000,
-"tts": 45280000000,
-"vay": 50635000000
-},
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 54311748873,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 54311748873,
-"tcbg": "Thô có thang"
-}
-]
+"tcbg": "Thô có thang",
+"huong": "TN-ĐN",
+"gia": 54311748873
 },
 "KĐ2-06": {
 "src": [
