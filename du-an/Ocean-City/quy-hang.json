@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "15:36 18/12/2026",
+"updated": "16:01 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2439,29 +2439,51 @@
 },
 "VTĐ-09": {
 "src": [
+"MICC",
 "VHS"
 ],
 "loai": "Liền kề",
 "dt": "75",
 "dtxd": "279.6",
-"tcbg": "Bàn giao thô",
-"huong": "Đông Bắc",
+"tcbg": "Thô",
+"huong": "ĐB",
 "gia": 18288878037,
-"bg": {
-"tttd": 16462016816,
-"tts": 15225282108,
-"vay": 17039159680
+"offers": [
+{
+"src": "MICC",
+"gia": 18288878037,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 18288878037,
+"tcbg": "Bàn giao thô"
 }
+]
 },
 "VTĐ-10": {
 "src": [
+"MICC",
 "VHS"
 ],
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "279.6",
 "tcbg": "Thô",
-"gia": 18247506429
+"huong": "ĐB",
+"gia": 18245882267,
+"offers": [
+{
+"src": "MICC",
+"gia": 18245882267,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 18247506429,
+"tcbg": "Thô"
+}
+]
 },
 "VTĐ-11": {
 "src": [
