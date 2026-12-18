@@ -1,5 +1,4 @@
 Mã căn,Tình trạng,Đại lý,Quỹ,Loại hình,TCBG,DT đất (m²),DTXD (m²),Hướng,Giá chuẩn (đ),Giá TT sớm (đ),Giá vay (đ),Giá khác,Phiếu tính giá
-HK-13,Còn hàng,DV,Độc quyền,LK,,70.0,232.9,,7474000000,6867000000,7701000000,Tttđ: 7.436.000.000,https://drive.google.com/drive/folders/1ibw8N1u1peO965KkMRysaC-xDtfu6q07
 HK-19,Còn hàng,VIC,Độc quyền,Thô,,112.1,254.1,,9924115825,9161000000,10280000000,Ttc: 9.924.000.000; Vay 24t: 10.737.000.000; Vay 36t: 11.906.000.000,https://drive.google.com/drive/folders/1tv3H1u55oBoNAStK0hNp2x7asl__Ha-_?usp=drive_link
 HK-23,Check hàng,EC,,LK,Thô,70.0,232.7,,7518092167,,,,
 HK-23,Check hàng,MDQC,,,,,,,,,,,
@@ -10,7 +9,7 @@ HK-27,Check hàng,MDQC,,,,,,,,,,,
 HK-27,Check hàng,VIC,Độc quyền,Thô,,70.1,232.9,,7527529161,6916000000,7756000000,Ttc: 7.489.000.000; Vay 24t: 8.100.000.000; Vay 36t: 8.978.000.000,https://drive.google.com/drive/folders/1lpTk4VRws6uVjTFapqqJbI1J7cGyGpid?usp=drive_link
 HK-31,Check hàng,EC,,LK,Thô,70.0,232.7,,7571209635,,,,
 HK-31,Check hàng,VIC,Độc quyền,Thô,,70.1,232.7,,7571209635,6992000000,7841000000,Ttc: 7.571.000.000; Vay 24t: 8.188.000.000; Vay 36t: 9.076.000.000,https://drive.google.com/drive/folders/1goGC567zzeNctDtcqv-g8WwNwIkZfeOy?usp=drive_link
-HK-33,Check hàng,DV,Độc quyền,LK,,70.1,232.7,,7616000000,6998000000,7848000000,Tttđ: 7.578.000.000,https://drive.google.com/drive/folders/1TG23Vs7wZ-069T-kfoZOBl58oISdqCrR
+HK-33,Check hàng,MICC,,,,70.1,232.7,,7617000000,,,,
 HK-35,Còn hàng,MICC,,,,70.1,232.9,,7664000000,,,,
 HK-45,Check hàng,EC,,LK,Thô,70.0,238.0,,7623363221,,,,
 HK-45,Check hàng,SSM,Độc quyền,LK,Thô,70.1,238.0,Tây Bắc,7623363221,7004697180,7584514490,Giá trước vat: 7.063.405.629; Giá 70% 18t: 7.855.095.901; Giá 70% 24t: 8.202.986.287; Giá 70% 36t: 9.092.039.495,https://drive.google.com/drive/folders/1rmAjPj5AeAaRQZP-XLoYXC8qQx8O3Vrm?usp=drive_link
@@ -76,7 +75,6 @@ TC1-17,Check hàng,MDQC,,,,,,,,,,,
 TC1-17,Check hàng,MV,Độc quyền,LK,Thô,70.0,232.7,,6596636001,,,Giá gồm vat và kpbt: 7.107.841.983,https://drive.google.com/drive/folders/1EJ8IvMf3hAORBLP8TYQxkD1U4YVv7yoc?usp=drive_link
 TC1-22,Check hàng,MDQC,,,,,,,,,,,
 TC1-22,Check hàng,VIC,Độc quyền,Thô,,112.0,254.1,,9261093146,8504000000,9544000000,Ttc: 9.213.000.000; Vay 24t: 9.970.000.000; Vay 36t: 11.058.000.000,https://drive.google.com/drive/folders/17sDtWhGLCmKcQns56yWauehXzlVXtteR?usp=drive_link
-TC1-27,Check hàng,DV,Độc quyền,LK,,70.0,239.8,,7177000000,6594000000,7396000000,Tttđ: 7.141.000.000,https://drive.google.com/drive/folders/1GKIVOB7SMxQBXSiPXBjYr4OkAQc8MXrB
 TC1-27,Check hàng,MD,Độc quyền,Liền kề,Thô,70.0,239.8,TB,7177708107,,,Giá trước vat + kpbt: 6.659.863.263; Ngày cập nhật giá: 20.261.126.000.000,https://drive.google.com/drive/folders/1cdOpil7edYw6DYk-9A8t-cSs0pm202Ln?usp=drive_link
 TC1-27,Check hàng,MDQC,,,,,,,,,,,
 TC1-27,Check hàng,VIC,Độc quyền,Thô,,70.0,239.8,,7177708107,6594000000,7396000000,Ttc: 7.114.000.000; Vay 24t: 7.724.000.000; Vay 36t: 8.562.000.000,https://drive.google.com/drive/folders/1lSG0BRpFuf3UoOO62wDLXj-oMmI0SJ8R?usp=drive_link
@@ -145,14 +143,12 @@ TC1-68,Check hàng,MDQC,,,,,,,,,,,
 TC1-68,Check hàng,MGQC,,LK,Thô,112.0,259.5,,9605964176,8867000000,9951000000,Tttđ: 9.606.000.000,https://drive.google.com/drive/folders/10ELlq9liu5iXjamJz_ULItHEERjYA0el?usp=drive_link
 TC1-68,Check hàng,RMQC,,,,,,,,,,,
 TC1-68,Check hàng,VIC,Độc quyền,Thô,,112.0,259.5,,9605964176,8821000000,9899000000,Ttc: 9.556.000.000; Vay 24t: 10.340.000.000; Vay 36t: 11.468.000.000,https://drive.google.com/drive/folders/1YVBUGCB7SnngPVR13kRDEi0G9BdUE4V2?usp=drive_link
-TC1-70,Check hàng,DV,Độc quyền,LK,,112.0,259.5,,9533000000,8754000000,9824000000,Tttđ: 9.484.000.000,https://drive.google.com/drive/folders/1wXIMrQG1W1QDuV6qxs-4A3JdF1UGv9Up
 TC1-72,Check hàng,EC,,LK,Thô,70.0,241.4,,7330202647,,,,
 TC1-72,Check hàng,MDQC,,,,,,,,,,,
 TC1-72,Check hàng,MGQC,,LK,Thô,70.0,241.4,,7330202647,6769000000,7592000000,Tttđ: 7.330.000.000,https://drive.google.com/drive/folders/1P0vv821Ibbloa0DhR9zaAqwSnWHyh_Th?usp=drive_link
 TC1-72,Check hàng,RMQC,,,,,,,,,,,
 TC1-72,Check hàng,VHS,,LK,Thô,70.0,241.4,Đông,6797867371,6734794439,7553223681,Giá gồm vat và kpbt: 7.330.202.647; Giá thanh toán tiến độ: 7.292.814.376,https://drive.google.com/file/d/1jyS9pIvoiXZBmRI8vqfWUjCT1V9NyDg2/view?usp=drivesdk
 TC1-72,Check hàng,VIC,Độc quyền,Thô,,70.0,241.4,,7330202647,6734000000,7553000000,Ttc: 7.292.000.000; Vay 24t: 7.888.000.000; Vay 36t: 8.743.000.000,https://drive.google.com/drive/folders/11VK_E1PIRl_mOGBn3XzaBM-kks8J2WVT?usp=drive_link
-TC1-74,Còn hàng,DV,Độc quyền,LK,,70.0,241.4,,7330000000,6734000000,7553000000,Tttđ: 7.292.000.000,https://drive.google.com/drive/folders/1fY70Hb-QhRvuPsoocAN0FWVTVFn6ve9I
 TC1-76,Check hàng,DMLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-76,Check hàng,VIC,Độc quyền,Thô,,70.0,238.0,,7296745630,6738000000,7557000000,Ttc: 7.296.000.000; Vay 24t: 7.892.000.000; Vay 36t: 8.748.000.000,https://drive.google.com/drive/folders/1daT3vdCiThH8X-CHHo9xdRhZ8GsSOALR?usp=drive_link
 TC1-78,Đã bán,DMLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
@@ -161,7 +157,6 @@ TC1-82,Đã bán,THP,,Liền kề,Thô,70.0,241.0,Đông Nam,7375785970,67760000
 TC1-84,Đã bán,MDQC,,,,,,,,,,,
 TC1-84,Đã bán,MGQC,,LK,Thô,70.0,238.0,,7387912368,6823000000,7652000000,Tttđ: 7.388.000.000,https://drive.google.com/drive/folders/1QVuNLHQe8QMMp2bCHBFOzWsJYXmQycZB?usp=drive_link
 TC1-84,Đã bán,RMQC,,,,,,,,,,,
-TC1-86,Còn hàng,DV,Độc quyền,LK,,70.0,238.0,,7479000000,6871000000,7706000000,Tttđ: 7.440.000.000,https://drive.google.com/drive/folders/1OG-nlA1fFIigw6R3xglMGKcYBmTtqNN5
 TC1-86,Còn hàng,EC,,LK,Thô,70.0,238.0,,7479079015,,,,
 TC1-86,Còn hàng,VHS,,LK,Thô,70.0,238.0,Đông,6932597115,6871870165,7706520195,Giá gồm vat và kpbt: 7.479.079.015; Giá thanh toán tiến độ: 7.440.949.731,https://drive.google.com/file/d/15AETBLqG-Pb-QFUPzDGKt1TKIrpncrqy/view?usp=drivesdk
 TC2-10,Còn hàng,VIC,Độc quyền,,,,,,,,,,https://drive.google.com/drive/folders/1WwzTw3ZmAhPctAxZdS20-beE9W1lJR4J?usp=drive_link
@@ -173,7 +168,6 @@ TC2-32,Check hàng,DML,Độc quyền,LK,Thô,70.0,241.4,,7239035910,,7459000000
 TC2-32,Check hàng,EC,,LK,Thô,70.0,241.4,,7239035910,,,,
 TC2-32,Check hàng,MDQC,,,,,,,,,,,
 TC2-33,Đã bán,EC,,LK,Thô,70.0,241.4,,6929962601,,,,
-TC2-34,Còn hàng,DV,Độc quyền,LK,,70.0,241.4,,7239000000,6650000000,7459000000,Tttđ: 7.202.000.000,https://drive.google.com/drive/folders/1aajRJhXk_mOunIPFSoo6OfY3Cvw8OcEy
 TC2-37,Đã bán,EC,,LK,Thô,112.0,259.5,,8949563884,,,,
 TC2-39,Đã bán,EC,,LK,Thô,70.0,238.0,,6932078770,,,,
 TC2-41,Đã bán,EC,,LK,Thô,70.0,239.8,,7040958047,,,,
@@ -194,7 +188,6 @@ TC3-23,Còn hàng,FS,,,,70,232.7,,6788758446,,,,
 TC3-25,Check hàng,MDQC,,,,,,,,,,,
 TC3-25,Check hàng,VIC,Độc quyền,Thô,,70.0,232.7,,6879925185,,,,
 TC3-27,Còn hàng,VIC,Độc quyền,Thô,,70.0,232.9,,8112643884,7493000000,8401000000,Ttc: 8.112.000.000; Vay 24t: 8.773.000.000; Vay 36t: 9.722.000.000,https://drive.google.com/drive/folders/1fLynvj3PbKN01sODwWkIMSwO5jyGl-cE?usp=drive_link
-TC3-29,Còn hàng,DV,Độc quyền,LK,,70.0,233.0,,8112000000,7455000000,8358000000,Tttđ: 8.071.000.000,https://drive.google.com/drive/folders/167VyE1dyMfrpWGKS7wlKXmlrPy_6vuma
 TC3-30,Còn hàng,EC,,LK,Thô,70.0,238.0,,7296745630,,,,
 TC3-31,Đã bán,RMQC,,,,,,,,,,,
 TC3-35,Check hàng,MD,Độc quyền,Liền kề,Thô,70.0,232.9,TB,8249393946,7581000000,8499000000,Giá trước vat + kpbt: 7.629.714.700; Tttđ tạm tính: 8.207.000.000; Ngày cập nhật giá: 20.261.126.000.000,https://drive.google.com/drive/u/2/folders/1sWC96Y2OXoDrmYocp_yY1COfDFJZ5ont
@@ -335,6 +328,6 @@ TV-45,Đã bán,VHS,,LK- Góc,Thô,172.5,541.3,Đông Bắc,19385445462,19275872
 ĐLTC-12,Còn hàng,VIC,Độc quyền,Thô,,75.0,255.4,,8945181970,8342000000,9339000000,Ttc: 9.021.000.000; Vay 24t: 9.748.000.000; Vay 36t: 10.795.000.000,https://drive.google.com/drive/folders/1hJDoOSpFTwK8L6tyDkbdj1u36ZKz8rjd?usp=drive_link
 ĐLTC-26,Còn hàng,VIC,Độc quyền,Thô,,75.0,252.7,,8625577114,7967000000,8932000000,Ttc: 8.625.000.000; Vay 24t: 9.327.000.000; Vay 36t: 10.337.000.000,https://drive.google.com/drive/folders/1dAPQzexWuIUyKXoZI1ys4352T5UVd9QC?usp=drive_link
 ĐLTC-48,Còn hàng,VIC,Độc quyền,Thô,,75.0,259.8,,8402407598,7760000000,8701000000,Ttc: 8.402.000.000; Vay 24t: 9.087.000.000; Vay 36t: 10.071.000.000,https://drive.google.com/drive/folders/1cy7gSOQrODUUQa94WlDPHZlLPSZKv1N3?usp=drive_link
-ĐLTC-50,Check hàng,VIC,Độc quyền,,,75.0,,,,,,,https://drive.google.com/drive/folders/1ue65a-lMQaTckBksOYY8fK_8uGes0jap?usp=drive_link
+ĐLTC-50,Còn hàng,VIC,Độc quyền,,,75.0,,,,,,,https://drive.google.com/drive/folders/1ue65a-lMQaTckBksOYY8fK_8uGes0jap?usp=drive_link
 ĐLTC-58,Đã bán,RMQC,,,,,,,,,,,
 ĐLTC-66,Còn hàng,VIC,Độc quyền,,,75.0,,,,,,,https://drive.google.com/drive/folders/11i4kmNUqILNm7B7Wb09rabWPrxHmQHxw?usp=drive_link
