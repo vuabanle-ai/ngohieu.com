@@ -1,5 +1,5 @@
 {
- "updated": "13:06 18/12/2026",
+ "updated": "13:47 18/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -144,7 +144,6 @@
    "DVQC",
    "EC",
    "MD",
-   "MG",
    "MV",
    "MVQC",
    "NSLQC",
@@ -1034,7 +1033,6 @@
    "dq": [
     "DML",
     "MD",
-    "MG",
     "MV",
     "SSM",
     "VIC"
