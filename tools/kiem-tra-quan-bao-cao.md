@@ -1,5 +1,24 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 18/12/2026
+
+- **Số quán đã kiểm tra:** 10 (mọi quán khác đã kiểm tra trong 7 ngày qua), theo khu: Ecopark 5 · Ocean Park 1: 2 · Ocean Park 2: 1 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 1 quán mới thêm hôm qua (Oola Ecopark). Ngoài ra khớp thêm toạ độ cho 2 quán cũ ở Ocean Park 1 khi tìm quán mới.
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ / mở lại:** 8 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có quán chuyển chỗ. La Pizza Steak Ocean Park 1 được ghi rõ địa chỉ (Nhà để xe Hải Đăng 2).
+- **Thêm giờ:** 1 quán (Oola Ecopark 7:00–23:00) · **Thêm toạ độ:** 2 quán (Ryu Sushi, La Pizza Steak OP1) · **Thêm số điện thoại:** 0 (vẫn theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+- **Không xác định được:** Bareumi Skylake (không thấy trên Google, giữ nhãn tạm nghỉ).
+
+### Quán mới thêm (24 quán)
+- **Central Park (10):** Lotteria Park 5; ISSHIN Izakaya; Gong Cha Central 1; Pin Wei Park 5; Kohaku Ramen & Udon Park 6; Homie Bistro & Café; BUKCHON Korean Restaurant; Haeduri Chicken; Starbucks Central 2; Every Half Coffee Roasters.
+- **Smart City (4):** Chả cá ngon Hà Nội; Vun Banh Mi; B.E.E Coffee & MilkTea; Long Wang Vincom Smart City.
+- **Ocean Park 1 (2):** Rock King Coffee; Family Ramen cơ sở Ruby. **Ecopark (2):** Eagle Cafe; Ưu Đàm Trà Hoa.
+- **Gardenia (2):** Hana bap; Lang Thang Cà Phê. **Imperia Hải Phòng (2):** Hẻm Chill Vinhomes Thượng Lý; Alien Coffee.
+- **Marina (1):** Castello Lounge. **Royal City (1):** Sushi Kei Vincom Royal City.
+- Bỏ qua vì đã có: LA'NUT, Ryu Sushi, La Pizza Steak OP1, Highlands Ecopark. Bỏ qua vì chưa chắc: Siamora (địa chỉ không ghi Ecopark), bb.q Chicken S2.12 (Google ghi đã đóng), Mơ Cà Phê, URI Dessert, Trung Nguyên E-Coffee Gardenia. Thăng Long tìm lại vẫn chưa thấy quán nào trong khu.
+
+
 ## Lần chạy 17/12/2026
 
 - **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 1: 70 · Ecopark 50 · Times City 45 · Ocean Park 3: 32 · Smart City 24 · Royal City 14 · Star City 13 (khu mới, đã kiểm tra hết) · Ocean Park 2: 1 · Skylake 1. Gồm 7 quán đang tạm nghỉ, 197 quán chưa kiểm tra lần nào và 46 quán Ecopark chưa có giờ, được xem lại vì trước đây dò thiếu câu "Bị đóng vĩnh viễn". Các khu còn lại chưa đến hạn 7 ngày. Thăng Long chưa có quán.

@@ -4560,5 +4560,12 @@ window.NN_ND = {
 "Trà ô long đậm vị": ["Rich oolong tea", "진한 우롱차", "浓香乌龙茶", "濃厚ウーロン茶"],
 "Trà đá": ["Iced tea", "아이스티", "冰茶", "アイスティー"],
 "Đá me, trà chanh, Coca / Pepsi": ["Tamarind drink, lemon tea, Coke / Pepsi", "타마린드 음료, 레몬티, 콜라 / 펩시", "罗望子饮、柠檬茶、可乐 / 百事", "タマリンドドリンク、レモンティー、コーラ / ペプシ"],
-"Đồ dùng mẹ & bé, quần áo trẻ em (Chaebols, Nous)": ["Mother & baby goods, children's clothing (Chaebols, Nous)", "엄마와 아기 용품, 아동복 (Chaebols, Nous)", "母婴用品、童装（Chaebols、Nous）", "ママ＆ベビー用品、子ども服（Chaebols、Nous）"]
+"Đồ dùng mẹ & bé, quần áo trẻ em (Chaebols, Nous)": ["Mother & baby goods, children's clothing (Chaebols, Nous)", "엄마와 아기 용품, 아동복 (Chaebols, Nous)", "母婴用品、童装（Chaebols、Nous）", "ママ＆ベビー用品、子ども服（Chaebols、Nous）"],
+"Chả cá": ["Grilled fish (chả cá)", "짜까 (구운 생선 요리)", "烤鱼（chả cá）", "チャーカー（焼き魚料理）"],
+"Món Singapore": ["Singaporean food", "싱가포르 요리", "新加坡菜", "シンガポール料理"],
+"Món Tứ Xuyên": ["Sichuan food", "쓰촨 요리", "川菜", "四川料理"],
+"Quán cà phê, lounge": ["Café, lounge", "카페, 라운지", "咖啡馆、酒廊", "カフェ、ラウンジ"],
+"Ramen": ["Ramen", "라멘", "拉面", "ラーメン"],
+"Ramen, udon": ["Ramen, udon", "라멘, 우동", "拉面、乌冬面", "ラーメン、うどん"],
+"Đồ ăn Hàn nấu sẵn": ["Ready-made Korean food", "한국식 반찬·즉석 음식", "韩式熟食", "韓国のお惣菜"]
 };

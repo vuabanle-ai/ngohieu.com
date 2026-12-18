@@ -93,9 +93,9 @@
   "ghi": "thêm giờ, thêm toạ độ"
  },
  "ep-bhai-bhai": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": ""
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-kaigoshi": {
   "ngay": "2026-12-17",
@@ -119,9 +119,9 @@
   "khach": "khong-co-du-lieu"
  },
  "ep-an-nhien": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": ""
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-bun-ca-linh-dam": {
   "ngay": "2026-12-11",
@@ -1509,10 +1509,9 @@
   "ghi": "Google tra ve dia diem ngoai khu"
  },
  "o1-la-pizza": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-18",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": "Thêm toạ độ, địa chỉ Nhà để xe Hải Đăng 2"
  },
  "o1-lotteria": {
   "ngay": "2026-12-12",
@@ -1578,9 +1577,9 @@
   "khach": "khong-co-du-lieu"
  },
  "o1-ryu-sushi": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-18",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": "Thêm toạ độ"
  },
  "o1-pho-ga-thinh-vu": {
   "ngay": "2026-12-12",
@@ -3182,9 +3181,9 @@
   "ghi": ""
  },
  "g2-kinh-do-ga": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": ""
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "g2-com-ga-nha-trang": {
   "ngay": "2026-12-14",
@@ -5034,28 +5033,28 @@
   "kq": "moi-them"
  },
  "_tim_khu": {
-  "vinhomes-thang-long": "2026-12-16",
+  "vinhomes-thang-long": "2026-12-18",
   "vinhomes-co-loa": "2026-12-16",
   "vinhomes-nguyen-chi-thanh": "2026-12-16",
   "vinhomes-green-bay": "2026-12-17",
   "vinhomes-metropolis": "2026-12-17",
   "vinhomes-dcapitale": "2026-12-17",
-  "vinhomes-royal-city": "2026-12-17",
+  "vinhomes-royal-city": "2026-12-18",
   "vinhomes-times-city": "2026-12-17",
-  "vinhomes-smart-city": "2026-12-17",
+  "vinhomes-smart-city": "2026-12-18",
   "vinhomes-riverside": "2026-12-17",
-  "ecopark": "2026-12-17",
-  "vinhomes-ocean-park-1": "2026-12-17",
+  "ecopark": "2026-12-18",
+  "vinhomes-ocean-park-1": "2026-12-18",
   "vinhomes-ocean-park-2": "2026-12-17",
   "vinhomes-ocean-park-3": "2026-12-17",
-  "vinhomes-marina": "2026-12-17",
+  "vinhomes-marina": "2026-12-18",
   "vinhomes-dragon-bay": "2026-12-17",
   "vinhomes-west-point": "2026-12-16",
   "vinhomes-skylake": "2026-12-16",
   "vinhomes-golden-river": "2026-12-16",
-  "vinhomes-gardenia": "2026-12-17",
-  "vinhomes-imperia-hai-phong": "2026-12-17",
-  "vinhomes-central-park": "2026-12-17",
+  "vinhomes-gardenia": "2026-12-18",
+  "vinhomes-imperia-hai-phong": "2026-12-18",
+  "vinhomes-central-park": "2026-12-18",
   "vinhomes-star-city": "2026-12-17"
  },
  "rv-trau-thuy-hang": {
@@ -5649,9 +5648,9 @@
   "ghi": ""
  },
  "ep-banh-mi-hoi-an-ecopark-landmark2": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": ""
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-quan-nha-ta-97-marina-ecopark": {
   "ngay": "2026-12-15",
@@ -5714,9 +5713,9 @@
   "ghi": ""
  },
  "ep-an-chay-buffet": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": ""
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-kem-trang-tien-chi-nhanh-75-thao-nguyen": {
   "ngay": "2026-12-15",
@@ -6859,9 +6858,9 @@
   "ghi": ""
  },
  "sc-nha-hang-nhat-ban-maruk-vinhomes-smart-c": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": ""
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "gb-pho-thien": {
   "ngay": "2026-12-15",
@@ -7129,9 +7128,9 @@
   "ghi": ""
  },
  "sk-bareumi-skylake": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "khong-tim-thay",
-  "ghi": "không khớp chắc chắn trên Google"
+  "ghi": "Không thấy trên Google, giữ nhãn tạm nghỉ"
  },
  "sk-net-hue-skylake": {
   "ngay": "2026-12-16",
@@ -8579,9 +8578,9 @@
   "ghi": "không khớp chắc chắn trên Google"
  },
  "o1-gioia-cafe-restaurant": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": "Google ghi tạm thời đóng cửa"
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "o1-com-nieu-doi-quang-ganh": {
   "ngay": "2026-12-17",
@@ -8699,9 +8698,9 @@
   "ghi": ""
  },
  "o1-buffet-chay-dieu-toan-co-so-2": {
-  "ngay": "2026-12-17",
+  "ngay": "2026-12-18",
   "kq": "tamnghi",
-  "ghi": "Google ghi tạm thời đóng cửa"
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "o1-gelato-italia-ocean-park": {
   "ngay": "2026-12-17",
@@ -9517,5 +9516,130 @@
   "ngay": "2026-12-17",
   "kq": "moi-them",
   "ghi": ""
+ },
+ "ep-oola-thuy-tien": {
+  "ngay": "2026-12-18",
+  "kq": "ok",
+  "ghi": "Thêm giờ 7:00–23:00"
+ },
+ "ep-eagle-cafe": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "ep-uu-dam-tra-hoa": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "o1-rock-king-coffee": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "o1-family-ramen-co-so-ruby": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "rc-sushi-kei-vincom-royal-city": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "sc-nha-hang-cha-ca-ngon-ha-noi": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "sc-vun-banh-mi": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "sc-b-e-e-coffee-milktea": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "sc-long-wang-vincom-smart-city": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "gd-hana-bap": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "gd-lang-thang-ca-phe": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-lotteria-park-5": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-isshin-izakaya": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-gong-cha-central-1": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-pin-wei-park-5": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-kohaku-ramen-udon-park-6": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-homie-bistro-cafe": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-bukchon-korean-restaurant": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-haeduri-chicken": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-starbucks-central-2": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "cp-every-half-coffee-roasters": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "im-hem-chill-vinhomes-thuong-ly": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "im-alien-coffee": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
+ },
+ "mr-castello-lounge": {
+  "ngay": "2026-12-18",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps 18/12"
  }
 }
