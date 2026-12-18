@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "08:56 18/12/2026",
+"updated": "12:46 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -68,35 +68,6 @@
 "dt": "AS19-01",
 "tcbg": "162.7",
 "gia": 2334368354
-},
-"AS21-10": {
-"src": [
-"Mayhomes",
-"Newgen",
-"QLG"
-],
-"loai": "LK",
-"dt": "112.5",
-"dtxd": "243.7",
-"tcbg": "Thô",
-"gia": 15543464873,
-"offers": [
-{
-"src": "QLG",
-"gia": 15543464873,
-"tcbg": "Thô"
-},
-{
-"src": "Mayhomes",
-"gia": 15543464873,
-"tcbg": "Thô"
-},
-{
-"src": "Newgen",
-"gia": 15543464873,
-"tcbg": "Thô"
-}
-]
 },
 "AS24-174": {
 "src": [
@@ -16054,6 +16025,14 @@
 "why": "đại lý bôi đỏ / ghi đã bán: THP",
 "dt": "LK",
 "tcbg": "127.4"
+},
+"AS21-10": {
+"since": "18/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "112.5",
+"dtxd": "243.7",
+"tcbg": "Thô",
+"gia": 15543464873
 },
 "AS22-17": {
 "since": "30/11/2026",
