@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "15:01 17/12/2026",
+"updated": "09:06 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -230,32 +230,6 @@
 {
 "src": "Newstarland",
 "gia": 8249187311
-}
-]
-},
-"AS50-46": {
-"src": [
-"KHP",
-"Novasky",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "150.20",
-"tcbg": "Giãn xây",
-"gia": 6328793016,
-"offers": [
-{
-"src": "VSR",
-"gia": 6328793016
-},
-{
-"src": "KHP",
-"gia": 6328793016
-},
-{
-"src": "Novasky",
-"gia": 6328793016
 }
 ]
 },
@@ -1652,32 +1626,6 @@
 "tcbg": "Giãn xây",
 "huong": "Tây Nam",
 "gia": 7298454680
-},
-"AS74-28": {
-"src": [
-"KHP",
-"Novasky",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "150.2",
-"tcbg": "Giãn xây",
-"gia": 6248888413,
-"offers": [
-{
-"src": "VSR",
-"gia": 6248888413
-},
-{
-"src": "KHP",
-"gia": 6248888413
-},
-{
-"src": "Novasky",
-"gia": 6248888413
-}
-]
 },
 "AS74-29": {
 "src": [
@@ -7518,6 +7466,15 @@
 "gia": 6567607375,
 "dt": "50"
 },
+"AS50-46": {
+"since": "18/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6328793016,
+"loai": "Liền kề",
+"dt": "50"
+},
 "AS50-58": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -8612,6 +8569,15 @@
 "dtxd": "191.0",
 "tcbg": "Giãn xây",
 "gia": 8009656513
+},
+"AS74-28": {
+"since": "18/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6248888413,
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS75-11": {
 "since": "16/12/2026",
