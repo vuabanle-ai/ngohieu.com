@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "16:26 18/12/2026",
+"updated": "16:36 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -4662,20 +4662,6 @@
 "tts": 24245000000,
 "vay": 26214000000
 }
-},
-"ĐLHĐ-207": {
-"src": [
-"Newstarland"
-],
-"loai": "Shophouse",
-"dt": "167.38",
-"dtxd": "534.4",
-"tcbg": "Thô",
-"gia": 28219053394,
-"bg": {
-"tts": 23472000000
-},
-"quy": "Độc quyền Newstarland"
 },
 "ĐLHĐ-231": {
 "src": [
@@ -16223,6 +16209,13 @@
 "dt": "120.0",
 "gia": 33422699387,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLHĐ-207": {
+"loai": "Shophouse",
+"dt": "167.38",
+"gia": 28219053394,
+"since": "18/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "ĐLHĐ-271": {
