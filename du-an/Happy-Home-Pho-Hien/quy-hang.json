@@ -1,5 +1,5 @@
 {
- "updated": "10:36 18/12/2026",
+ "updated": "11:56 18/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -148,7 +148,6 @@
    "MH",
    "MV",
    "MVQC",
-   "NSL",
    "NSLQC",
    "RM",
    "SSM",
@@ -1033,6 +1032,20 @@
    "boi_do": [
     "THP",
     "VHS"
+   ]
+  },
+  "TC1-35": {
+   "dq": [
+    "DML",
+    "MD",
+    "MG",
+    "MV",
+    "RM",
+    "SSM",
+    "VIC"
+   ],
+   "boi_do": [
+    "NSL"
    ]
   },
   "TC1-37": {

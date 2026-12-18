@@ -86,23 +86,22 @@ TC1-29,Check hàng,VIC,Độc quyền,Thô,,70.0,238.0,,7023245509,6452000000,72
 TC1-31,Còn hàng,VIC,Độc quyền,Thô,,70.0,241.4,,7056702526,6516000000,7308000000,Ttc: 7.056.000.000; Vay 24t: 7.633.000.000; Vay 36t: 8.461.000.000,https://drive.google.com/drive/folders/1V2D9vB83lp-NLyQ7uvmZt515WxlahhcE?usp=drive_link
 TC1-33,Đã bán,EC,,LK,Thô,70.0,241.4,,7057000000,,,,
 TC1-34,Đã bán,RMQC,,,,,,,,,,,
-TC1-35,Còn hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-35,Còn hàng,DMLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-35,Còn hàng,DVQC,,,,,,,,,,,
-TC1-35,Còn hàng,EC,,LK,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá vat: 559.082.591; Giá chư vat: 8.493.878.680,
-TC1-35,Còn hàng,MD,Độc quyền,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,Giá trước vat + kpbt: 8.493.878.680; Tttđ tạm tính: 9.048.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/folders/1h9Vc4FAKCelJ0RJUBJKtaiAQspGbGIfy?usp=drive_link
-TC1-35,Còn hàng,MG,Độc quyền,LK- Xẻ khe,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9374093589,Tttđ: 9.048.714.331,https://drive.google.com/file/d/1Eho7CGd2-kRmKzYineEaTM0H6W9bT0_I/view?usp=drive_link
-TC1-35,Còn hàng,MH,,LK,Thô,112.0,259.5,,9095430664,8351000000,9374000000,Giá tttđ tạm tính: 9.049.000.000,https://docs.google.com/spreadsheets/d/12vKy2_i-1RNdPsZ0YNx1Ijg-0CZqtdo-pD_r4u4XwTo/edit?usp=drivesdk
-TC1-35,Còn hàng,MV,Độc quyền,LK,Thô,112.0,259.5,,8493878680,,,Giá gồm vat và kpbt: 9.095.430.664,https://drive.google.com/drive/folders/19lLMjs-0LRBrCUFctrPnqpSyJomuzfV7?usp=drive_link
-TC1-35,Còn hàng,MVQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-35,Còn hàng,NSL,Độc quyền,,,,,,,,,,
-TC1-35,Còn hàng,NSLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-35,Còn hàng,RM,Độc quyền,LK xẻ khe,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá trước vat: 8.493.878.680,https://drive.google.com/drive/folders/13NxZhXgtNB0M0PDqrzkJ2az5WezPudTp
-TC1-35,Còn hàng,SSM,Độc quyền,LK xẻ khe,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9048714331,Giá trước vat: 8.493.878.680; Giá 70% 18t: 9.374.093.589; Giá 70% 24t: 9.792.438.349; Giá 70% 36t: 10.861.541.620,https://drive.google.com/drive/folders/1tQZqx98MIQhbWgP6UUKzds2CTMu9qLEc?usp=drive_link
-TC1-35,Còn hàng,THP,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095430664,8351000000,9374000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.505.300.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.812.200.000,
-TC1-35,Còn hàng,VHS,,LK- xẻ khe,Thô,112.0,259.5,Tây,8493878680,8351473065,9374093589,Giá gồm vat và kpbt: 9.095.430.664; Giá thanh toán tiến độ: 9.048.714.331,https://drive.google.com/file/d/116A321q_A7l1y7wAwEL7PtFe6mZAuSUc/view?usp=drivesdk
-TC1-35,Còn hàng,VIC,Độc quyền,LK,,112.0,259.5,,8493878680,,9095430664,Ttc: 559.082.591,
-TC1-35,Còn hàng,VSR,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095000000,8351000000,9374000000,,https://drive.google.com/drive/folders/1UBrHRFie5uTvD7H4Fs9FineOavzR1uGL
+TC1-35,Check hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
+TC1-35,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
+TC1-35,Check hàng,DVQC,,,,,,,,,,,
+TC1-35,Check hàng,EC,,LK,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá vat: 559.082.591; Giá chư vat: 8.493.878.680,
+TC1-35,Check hàng,MD,Độc quyền,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,Giá trước vat + kpbt: 8.493.878.680; Tttđ tạm tính: 9.048.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/folders/1h9Vc4FAKCelJ0RJUBJKtaiAQspGbGIfy?usp=drive_link
+TC1-35,Check hàng,MG,Độc quyền,LK- Xẻ khe,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9374093589,Tttđ: 9.048.714.331,https://drive.google.com/file/d/1Eho7CGd2-kRmKzYineEaTM0H6W9bT0_I/view?usp=drive_link
+TC1-35,Check hàng,MH,,LK,Thô,112.0,259.5,,9095430664,8351000000,9374000000,Giá tttđ tạm tính: 9.049.000.000,https://docs.google.com/spreadsheets/d/12vKy2_i-1RNdPsZ0YNx1Ijg-0CZqtdo-pD_r4u4XwTo/edit?usp=drivesdk
+TC1-35,Check hàng,MV,Độc quyền,LK,Thô,112.0,259.5,,8493878680,,,Giá gồm vat và kpbt: 9.095.430.664,https://drive.google.com/drive/folders/19lLMjs-0LRBrCUFctrPnqpSyJomuzfV7?usp=drive_link
+TC1-35,Check hàng,MVQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
+TC1-35,Check hàng,NSLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
+TC1-35,Check hàng,RM,Độc quyền,LK xẻ khe,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá trước vat: 8.493.878.680,https://drive.google.com/drive/folders/13NxZhXgtNB0M0PDqrzkJ2az5WezPudTp
+TC1-35,Check hàng,SSM,Độc quyền,LK xẻ khe,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9048714331,Giá trước vat: 8.493.878.680; Giá 70% 18t: 9.374.093.589; Giá 70% 24t: 9.792.438.349; Giá 70% 36t: 10.861.541.620,https://drive.google.com/drive/folders/1tQZqx98MIQhbWgP6UUKzds2CTMu9qLEc?usp=drive_link
+TC1-35,Check hàng,THP,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095430664,8351000000,9374000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.505.300.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.812.200.000,
+TC1-35,Check hàng,VHS,,LK- xẻ khe,Thô,112.0,259.5,Tây,8493878680,8351473065,9374093589,Giá gồm vat và kpbt: 9.095.430.664; Giá thanh toán tiến độ: 9.048.714.331,https://drive.google.com/file/d/116A321q_A7l1y7wAwEL7PtFe6mZAuSUc/view?usp=drivesdk
+TC1-35,Check hàng,VIC,Độc quyền,LK,,112.0,259.5,,8493878680,,9095430664,Ttc: 559.082.591,
+TC1-35,Check hàng,VSR,,Liền kề,Thô,112.0,259.5,Tây Bắc,9095000000,8351000000,9374000000,,https://drive.google.com/drive/folders/1UBrHRFie5uTvD7H4Fs9FineOavzR1uGL
 TC1-37,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
 TC1-37,Check hàng,MD,Độc quyền,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,Giá trước vat + kpbt: 8.493.878.680; Tttđ tạm tính: 9.048.000.000; Ngày cập nhật giá: 20.261.126.000.000,https://drive.google.com/drive/folders/1dyb4nCoRLV-_36fI8Qr0ZC5usqnOUFBy?usp=drive_link
 TC1-37,Check hàng,NSLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
