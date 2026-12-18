@@ -860,8 +860,13 @@ VIEWS.thucte = () => openGal('thucte');
 if (MODE === 'alumi' && window.LocCan) {
   const HG = { 'tây-bắc': 'Tây Bắc', 'bắc-tây': 'Tây Bắc', 'bắc-đông': 'Đông Bắc', 'đông-bắc': 'Đông Bắc', 'đông-nam': 'Đông Nam', 'nam-đông': 'Đông Nam', 'nam-tây': 'Tây Nam', 'tây-nam': 'Tây Nam' };
   // màn rộng: thanh lọc nằm hàng trên cùng, bên phải khối ALUMI (dải trống); màn hẹp: nút "Lọc căn" như các sa bàn khác
-  const san = $('sanKhau'), br = document.querySelector('header.top .brand'); let kh = san;
-  if (san && br) { const K = san.getBoundingClientRect(), x = br.getBoundingClientRect().right - K.left + 12; if (K.width - x - 10 >= 770) { kh = document.createElement('div'); kh.id = 'lcDai'; kh.style.cssText = `position:absolute;left:${Math.round(x)}px;right:10px;top:0;height:64px;z-index:10;pointer-events:none`; san.appendChild(kh) } }
+  // màn rộng: thanh lọc nằm ngay dưới cụm nút trên cùng (không che chip, nút), né nút Toàn màn hình; màn hẹp: nút "Lọc căn" như các sa bàn khác
+  const san = $('sanKhau'), hd = document.querySelector('header.top'); let kh = san;
+  if (san && hd && san.clientWidth >= 800) { kh = document.createElement('div'); kh.id = 'lcDai'; san.appendChild(kh);
+    const datDai = () => { const K = san.getBoundingClientRect(), top = Math.round(hd.getBoundingClientRect().bottom - K.top + 6), tm = $('tmh'); let r = 10;
+      if (tm) { const q = tm.getBoundingClientRect(); if (q.width && q.top - K.top < top + 54 && q.bottom - K.top > top) r = Math.round(K.right - q.left + 8) }
+      kh.style.cssText = `position:absolute;left:10px;right:${r}px;top:${top - 10}px;height:64px;z-index:8;pointer-events:none` };
+    datDai(); addEventListener('resize', () => setTimeout(datDai, 60)); setTimeout(datDai, 800); setTimeout(datDai, 2500) }
   window.__lcAlumi = LocCan.tao({ khung: kh, can: () => LocCan.tuQuy(ALM, (ma, q) => ({ ten: ma.replace('.', '-'), tang: q.tang, loai: q.loai, dt: q.dt ? parseFloat(String(q.dt).replace(',', '.')) : null, huong: q.huong ? HG[q.huong.toLowerCase()] || q.huong : '' })),
     chon: ma => { const q = ALM_AV[ma]; if (!q) return; const T = towers.find(t => t.toa === q.toa); select(null); $('card').classList.remove('show'); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = ma.split('.')[1]; openBH(q.toa, q.tang).then(() => { bhSelN = ma.split('.')[1]; bhRender(); bhTangScroll() }); window.__track && window.__track('xem_can', { ma }) },
     loc: t => { LCtap = t; if ($('bh') && $('bh').classList.contains('show')) bhRender() } });
