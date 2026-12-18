@@ -10,10 +10,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lumière Ocean Crest Ocean Park 2: bảng giá, mặt bằng, quỹ căn</title>
-<meta name="description" content="Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 973 căn The Rise 1, The Rise 2, bảng giá dự kiến, mặt bằng từng tầng.">
+<meta name="description" content="Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 3D 973 căn The Rise 1, The Rise 2 giữa Vin 2, Vin 3, bảng giá dự kiến, mặt bằng tầng.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sa-ban.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<link rel="stylesheet" href="sa-ban.css?v=2">
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
@@ -21,9 +22,9 @@
 <link rel="canonical" href="https://ngohieu.com/du-an/Lumiere-Ocean-Crest/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://ngohieu.com/du-an/Lumiere-Ocean-Crest/"><meta property="og:title" content="Lumière Ocean Crest Ocean Park 2: bảng giá, mặt bằng, quỹ căn"><meta property="og:description" content="Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 973 căn The Rise 1, The Rise 2, bảng giá dự kiến, mặt bằng từng tầng.">
+<meta property="og:url" content="https://ngohieu.com/du-an/Lumiere-Ocean-Crest/"><meta property="og:title" content="Lumière Ocean Crest Ocean Park 2: bảng giá, mặt bằng, quỹ căn"><meta property="og:description" content="Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 3D 973 căn The Rise 1, The Rise 2 giữa Vin 2, Vin 3, bảng giá dự kiến, mặt bằng tầng.">
 <meta property="og:image" content="https://ngohieu.com/du-an/Lumiere-Ocean-Crest/anh-ocean-crest.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Lumière Ocean Crest", "alternateName": ["Lumiere Ocean Crest"], "description": "Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 973 căn The Rise 1, The Rise 2, bảng giá dự kiến, mặt bằng từng tầng.", "image": "https://ngohieu.com/du-an/Lumiere-Ocean-Crest/anh-ocean-crest.jpg", "url": "https://ngohieu.com/du-an/Lumiere-Ocean-Crest/", "address": {"@type": "PostalAddress", "addressLocality": "Vinhomes Ocean Park 2, Hưng Yên", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Lumière Ocean Crest", "alternateName": ["Lumiere Ocean Crest"], "description": "Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 3D 973 căn The Rise 1, The Rise 2 giữa Vin 2, Vin 3, bảng giá dự kiến, mặt bằng tầng.", "image": "https://ngohieu.com/du-an/Lumiere-Ocean-Crest/anh-ocean-crest.jpg", "url": "https://ngohieu.com/du-an/Lumiere-Ocean-Crest/", "address": {"@type": "PostalAddress", "addressLocality": "Vinhomes Ocean Park 2, Hưng Yên", "addressCountry": "VN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Lumière Ocean Crest", "item": "https://ngohieu.com/du-an/Lumiere-Ocean-Crest/"}]}</script>
 <!-- /SEO -->
 </head>
@@ -38,12 +39,16 @@
 <div class="bc-san" id="sanKhau">
  <div class="mapin" id="khung" aria-label="Sa bàn Lumière Ocean Crest">
   <div id="lop"><img id="nen" src="tong-the.webp" width="6000" height="3610" alt="Tổng mặt bằng Lumière Ocean Crest nhìn từ trên cao: 4 tòa quanh công viên nội khu, giữa hồ Wonder Wave Park và hồ bán đảo Ngọc Trai" draggable="false"><svg id="ve" viewBox="0 0 6000 3610" role="group" aria-label="Các căn hộ trên sa bàn"></svg></div>
+  <div id="lop3" hidden></div>
   <div class="dk" id="dk">
-   <div class="seg" role="group" aria-label="Chọn khung nhìn"><button type="button" data-nhin="all">Toàn cảnh</button><button type="button" data-nhin="R1">The Rise 1</button><button type="button" data-nhin="R2">The Rise 2</button></div>
-   <div class="tangdk" id="tangdk"><button type="button" data-t="-1" aria-label="Xuống một tầng">−</button><label>Tầng <select id="tSel" aria-label="Chọn tầng"></select></label><button type="button" data-t="1" aria-label="Lên một tầng">+</button></div>
+   <div class="seg" role="group" aria-label="Chọn khung nhìn"><button type="button" data-nhin="vin" id="vin" hidden title="Xem Lumière Ocean Crest trong toàn khu Vinhomes Ocean Park 2 và Ocean Park 3">Vin 2 &amp; Vin 3</button><button type="button" data-nhin="all">Toàn cảnh</button><button type="button" data-nhin="R1">The Rise 1</button><button type="button" data-nhin="R2">The Rise 2</button></div>
+   <div class="tangdk" id="tangdk" hidden><button type="button" data-t="-1" aria-label="Xuống một tầng">−</button><label>Tầng <select id="tSel" aria-label="Chọn tầng"></select></label><button type="button" data-t="1" aria-label="Lên một tầng">+</button><button type="button" id="caToa" hidden>Cả tòa</button></div>
+   <div class="tg" id="tg" role="group" aria-label="Chọn tầng để cắt tòa nhà" hidden></div>
   </div>
-  <div class="ph"><button type="button" data-z="1.5" aria-label="Phóng to">+</button><button type="button" data-z="0.667" aria-label="Thu nhỏ">−</button></div>
-  <div class="cg" id="cg"></div>
+  <div class="ph"><button type="button" id="k2" hidden aria-label="Chuyển sang 2D">2D</button><button type="button" data-z="1.5" aria-label="Phóng to">+</button><button type="button" data-z="0.667" aria-label="Thu nhỏ">−</button><button type="button" data-r="-1" hidden aria-label="Xoay trái">↺</button><button type="button" data-r="1" hidden aria-label="Xoay phải">↻</button></div>
+  <div class="cg" id="cg" hidden></div>
+  <div class="cg" id="cg3" hidden><span><i style="background:#1fc268"></i>Còn hàng</span><span><i style="background:#e31b23"></i>Căn đang chọn</span></div>
+  <svg class="labc" viewBox="-30 -30 60 60" role="img" aria-label="La bàn, mũi đỏ chỉ hướng Bắc"><circle r="28" fill="#fff" stroke="#1d2023" stroke-width="1.5"/><g id="laC"><g id="laB" transform="rotate(22.6)"><path d="M0-16 6 8 0 4-6 8z" fill="#e31b23"/><text x="0" y="-19" font-size="9" font-weight="800" text-anchor="middle" fill="#1d2023" font-family="Be Vietnam Pro,sans-serif">B</text></g></g></svg>
  </div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
@@ -141,9 +146,13 @@
 </main>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Ảnh phóng to" hidden><button type="button" id="zoomX">Đóng</button><img alt=""></div>
 
-<script type="module" src="sa-ban.js?v=1"></script>
+<script src="/assets/nhan-ngoai.js?v=5" data-phang="#plan"></script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=1"></script>
+<script type="module" src="sa-ban.js?v=2"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Lumière Ocean Crest"></script>
+<script src="/assets/nut-tien-ich.js?v=14" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=6"></script>
 </body>

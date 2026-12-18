@@ -85,7 +85,7 @@ DU_AN = {
 '/du-an/The-Parkland/': ('The Parkland Imperia Ocean City: bảng giá, quỹ căn, mặt bằng', 'The Parkland', 'Imperia Ocean City',
   'Bảng giá căn hộ The Parkland Imperia Ocean City (MIK, Ocean Park 2): quỹ căn Studio đến 3PN 8 tòa, bảng tầng, mặt bằng.'),
 '/du-an/Lumiere-Ocean-Crest/': ('Lumière Ocean Crest Ocean Park 2: bảng giá, mặt bằng, quỹ căn', 'Lumière Ocean Crest', 'Lumiere Ocean Crest',
-  'Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 973 căn The Rise 1, The Rise 2, bảng giá dự kiến, mặt bằng từng tầng.'),
+  'Căn hộ Lumière Ocean Crest Masterise, Ocean Park 2: sa bàn 3D 973 căn The Rise 1, The Rise 2 giữa Vin 2, Vin 3, bảng giá dự kiến, mặt bằng tầng.'),
 '/du-an/Masteri-Grand-Coast/': ('Masteri Grand Coast Ocean Park 2: chuyển nhượng, mặt bằng', 'Masteri Grand Coast', 'Masteri Ocean Park 2',
   'Căn hộ Masteri Grand Coast chuyển nhượng, Ocean Park 2: bảng hàng, giá từng căn, sa bàn 3D 7 tòa The Wave, The Sand, mặt bằng từng tầng.'),
 '/du-an/Le-Phenix-Sapa/': ('Le Phénix Sapa Ô Quý Hồ: sa bàn villa, TownVilla La Porte', 'Le Phénix Sapa', 'Le Phenix Sapa',
