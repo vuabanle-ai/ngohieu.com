@@ -1,5 +1,7 @@
 name: Cập nhật quỹ hàng Vinhomes Hải Vân Bay
 on:
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       debug:
