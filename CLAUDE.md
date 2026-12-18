@@ -100,3 +100,7 @@
 - Thẻ dự án ở trang chủ được ghi sẵn trong index.html bằng `tools/the_trang_chu.js` (tools/seo.py tự gọi). KHÔNG sửa tay các thẻ trong `#featSap`, `#featBan`, `#featCN`, `#featKhac`. Đổi mẫu thẻ hay cách chia nhóm thì sửa đoạn `// <THE>` trong index.html rồi chạy `python3 tools/seo.py`.
 - Ảnh thẻ trang chủ dùng bản nhẹ trong `assets/the/`, do `tools/anh_the.py` tự tạo từ `img` trong projects.js (cần Pillow; máy chủ GitHub không có thì thẻ dùng ảnh gốc, nên chạy `python3 tools/seo.py` ở máy có Pillow khi thêm dự án hoặc đổi ảnh).
 - Khối mới nào vẽ bằng JavaScript phải có sẵn nội dung hoặc chừa sẵn chiều cao, để chỉ số CLS dưới 0,1.
+
+## Masteri Grand Coast: nút "Vin 2 & Vin 3" (18/12/2026)
+- Xem dự án trong toàn khu Ocean Park 2 và 3: `du-an/Masteri-Grand-Coast/khu/khu.js`, nền `khu/nen-khu.webp` tạo bằng `python3 tools/nen_khu_grand_coast.py` từ nen-ocp2, nen-ocp3. Phóng to thì dùng lại ô nét `tiles/` của sa bàn OCP2, OCP3 (khung theo `Ocean-City/lots-ocean-city.json`): đừng đổi khung các tệp đó.
+- Khung đỏ là dải cây xanh có 7 tòa phía đông Công viên Royal Wave Park (nay gọi Wonder Wave Park) trên mặt bằng OCP2.

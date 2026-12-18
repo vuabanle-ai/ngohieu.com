@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<link rel="stylesheet" href="sa-ban.css?v=4">
+<link rel="stylesheet" href="sa-ban.css?v=5">
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
@@ -41,7 +41,7 @@
   <div id="lop"><img id="nen" src="tong-the.webp" width="4289" height="1528" alt="Tổng mặt bằng Masteri Grand Coast nhìn từ trên cao: 7 tòa The Wave và The Sand bên hồ Wonder Wave Park" draggable="false"><svg id="ve" viewBox="0 0 4289 1528" role="group" aria-label="Các tòa và căn hộ trên sa bàn"></svg></div>
   <div id="lop3" hidden></div>
   <div class="dk" id="dk">
-   <div class="seg" role="group" aria-label="Chọn khung nhìn"><button type="button" data-nhin="all">Toàn cảnh</button><button type="button" data-nhin="W">The Wave</button><button type="button" data-nhin="S">The Sand</button></div>
+   <div class="seg" role="group" aria-label="Chọn khung nhìn"><button type="button" data-khu aria-pressed="false" title="Xem Masteri Grand Coast trong toàn khu Ocean Park 2 và Ocean Park 3">Vin 2 &amp; Vin 3</button><button type="button" data-nhin="all">Toàn cảnh</button><button type="button" data-nhin="W">The Wave</button><button type="button" data-nhin="S">The Sand</button></div>
    <div class="seg toa" role="group" aria-label="Chọn tòa trên sa bàn"><button type="button" data-nhin="L1">L1</button><button type="button" data-nhin="Z1">Z1</button><button type="button" data-nhin="L2">L2</button><button type="button" data-nhin="Z2">Z2</button><button type="button" data-nhin="L3">L3</button><button type="button" data-nhin="Z3">Z3</button><button type="button" data-nhin="L4">L4</button></div>
    <div class="tangdk" id="tangdk" hidden><button type="button" data-t="-1" aria-label="Xuống một tầng">−</button><label>Tầng <select id="tSel" aria-label="Chọn tầng"></select></label><button type="button" data-t="1" aria-label="Lên một tầng">+</button><button type="button" id="caToa" hidden>Cả tòa</button></div>
    <div class="tg" id="tg" role="group" aria-label="Chọn tầng để cắt tòa nhà" hidden></div>
@@ -144,6 +144,7 @@
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=1"></script>
 <script type="module" src="sa-ban.js?v=6"></script>
+<script src="khu/khu.js?v=1" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/nut-tien-ich.js?v=13" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
