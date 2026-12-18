@@ -220,6 +220,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 #bh .mbn{color:#6b7077;font-size:11.5px;margin:6px 0 10px}
 #bh .bhd{background:#fff3ea;border:1px solid #ffd7bd;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:2px}
 #bh .bhd b{font-size:15px}#bh .bhd em{font-style:normal;font-weight:800;color:#c4501a;font-size:16px}#bh .bhd small{color:#6b7077}
+#lcDai .lc{pointer-events:auto}#bh .hb{display:flex;gap:6px;flex:none}#bh .hb .x,#bh .hb .lon{position:static;inset:auto;margin:0}#bh .mbh>b{white-space:nowrap;flex:none}#bh .mbh{flex-wrap:wrap;row-gap:2px}#bh .lon{border:0;background:#f1f1f3;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+#bh.lon{width:min(1180px,calc(100vw - 28px))}
+#bh .tgb{display:flex;align-items:center;gap:6px;margin:2px 0 8px;position:sticky;top:0;z-index:3;background:rgba(255,255,255,.97);padding:4px 0}
+#bh .tgb>b{font-size:12.5px;white-space:nowrap;color:#1f5f9e}
+#bh .tgb>button{flex:none;width:30px;height:30px;border:1px solid #e3e3e8;background:#fff;border-radius:8px;font-size:18px;line-height:1;cursor:pointer}#bh .tgb>button:disabled{opacity:.35}
+#bh .tgs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin;padding-bottom:2px}
+#bh .tgs button{flex:none;border:1px solid #e3e3e8;background:#fff;border-radius:8px;padding:4px 8px;font:700 12px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer;color:#26282b}
+#bh .tgs button em{font-style:normal;margin-left:4px;background:#e7f6ee;color:#1d9a58;border-radius:6px;padding:0 4px;font-size:10.5px}
+#bh .tgs button.het{color:#8a8e94}#bh .tgs button.on{background:#e31b23;border-color:#e31b23;color:#fff}#bh .tgs button.on em{background:rgba(255,255,255,.25);color:#fff}
+#bh .tgw{position:relative;background:#fff;border:1px solid #eee;border-radius:12px;padding:64px 92px}
+#bh .tgw img{display:block;width:100%;height:auto}
+#bh .tgw>svg{position:absolute;left:92px;top:64px;width:calc(100% - 184px);height:calc(100% - 128px)}
+#bh .tgw polygon{fill:transparent;stroke:none;cursor:pointer}
+#bh .tgw polygon.av{fill:rgba(29,154,88,.16);stroke:#1d9a58;stroke-width:.004}
+#bh .tgw polygon.kh:hover{fill:rgba(31,95,158,.1)}
+#bh .tgw polygon.on{fill:rgba(227,27,35,.2);stroke:#e31b23;stroke-width:.005}
+#bh .bhd.kh{background:#f5f6f8;border-color:#e3e5e9}#bh .bhd em.kh{color:#6b7077;font-size:13px;font-weight:700}
+#bh .tgt{max-height:none}#bh .tgt table{width:100%}#bh .tgt th,#bh .tgt td{text-align:left;padding:5px 7px;white-space:nowrap}
+#bh .tgt tbody tr{cursor:pointer}#bh .tgt tr.av th,#bh .tgt tr.av td{background:#f0faf4}#bh .tgt tr.av b{color:#146c3e}#bh .tgt tr.kh td span{color:#9a9ea4}
+#bh .tgt tr.on th,#bh .tgt tr.on td{background:#ffe9e0}
+#bh td.av.lk{box-shadow:inset 0 0 0 2px #e31b23}#bh .tgt tr.lk th{box-shadow:inset 3px 0 0 #e31b23}#bh .tgw polygon.lk{stroke:#e31b23;stroke-width:.005}#bh .tgs button.lk{border-color:#e31b23}
+@media(max-width:700px){#bh .tgw{padding:44px 56px}#bh .tgw>svg{left:56px;top:44px;width:calc(100% - 112px);height:calc(100% - 88px)}#bh .tgb>b{display:none}#bh.lon{height:94vh}}
 #bh .grid{overflow:auto;border:1px solid #eee;border-radius:12px;max-height:46vh}
 #bh table{border-collapse:separate;border-spacing:0;font-size:11.5px;width:max-content;min-width:100%}
 #bh th,#bh td{padding:4px 5px;text-align:center;border-bottom:1px solid #f0f0f2;min-width:44px}
@@ -361,7 +383,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 
 
 
-<script type="module" src="sa-ban.js?v=33"></script>
+<script src="/assets/nhan-ngoai.js?v=6"></script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=1"></script>
+<script type="module" src="sa-ban.js?v=34"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=6" data-quy="quy-hang.json" data-ten="Alluvia City"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>

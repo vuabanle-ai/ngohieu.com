@@ -364,28 +364,63 @@ const towers = [];
   window.__marina = P(-150, 2235); lbl('Bến du thuyền thượng lưu', ...P(-150, 2235).slice(0, 1), 30, P(-150, 2235)[1]);
 }
 // ---------- bảng hàng căn hộ Alumi: lưới tầng × căn + mặt bằng tầng từng tòa (HĐMB) ----------
-let MB = MB0, bhToa = null, bhSel = null;
+let MB = MB0, bhToa = null, bhSel = null, bhTang = null, bhRO = null, LCtap = null;
+const lk = c => !!(LCtap && LCtap.has(c));   // căn khớp thanh lọc (assets/loc-can.js): chỉ tô sáng, không ẩn căn khác
 const tnum = t => { const m = /^(\d+)([A-Z]?)$/.exec(t) || [0, 0, '']; return +m[1] + (m[2] ? (m[2].charCodeAt(0) - 64) / 10 : 0) };
 const cnum = c => { const m = /^(\d+)([A-Z]?)$/.exec(c) || [0, 0, '']; return +m[1] + (m[2] ? .5 : 0) };
-async function openBH(toa) {
+async function openBH(toa, tang) {
   let el = $('bh'); if (!el) { el = document.createElement('aside'); el.id = 'bh'; ($('sanKhau') || document.body).appendChild(el);
     el.addEventListener('click', bhClick); }
   const T4 = ['A1', 'A2', 'A3', 'A4'], cnt = t => Object.keys(ALM_AV).filter(c => c.startsWith(t + '-')).length;
-  bhToa = toa || bhToa || 'A1'; bhSel = null;
-  el.innerHTML = `<header><div><i>Đang mở bán</i><b>Bảng hàng căn hộ Alumi</b><small>${Object.keys(ALM_AV).length} căn còn${ALM.updated ? ' · cập nhật ' + ALM.updated : ''} · tự cập nhật theo bảng hàng</small></div><button class="x" data-a="x" aria-label="Đóng">×</button></header>
+  bhToa = toa || bhToa || 'A1'; bhSel = null; if (tang !== undefined) bhTang = tang; if (bhTang && !bhFloors().includes(bhTang)) bhTang = null;
+  el.innerHTML = `<header><div><i>Đang mở bán</i><b>Bảng hàng căn hộ Alumi</b><small>${Object.keys(ALM_AV).length} căn còn${ALM.updated ? ' · cập nhật ' + ALM.updated : ''} · tự cập nhật theo bảng hàng</small></div><span class="hb"><button class="lon" data-a="lon" aria-label="Phóng to bảng" title="Phóng to">⤢</button><button class="x" data-a="x" aria-label="Đóng">×</button></span></header>
   <nav>${T4.map(t => `<button data-t="${t}" class="${t === bhToa ? 'on' : ''}">Tòa ${t}<em>${cnt(t)}</em></button>`).join('')}<button class="soon" disabled>A5–A7<em>chưa mở</em></button></nav><div id="bhB"></div>`;
   el.classList.add('show'); bhRender();
   window.__track && window.__track('bang_hang_alumi', { toa: bhToa });
 }
+// ----- chọn tầng: mặt bằng từng tầng, căn nào còn, loại, diện tích, hướng, view -----
+const ALM_TANG = [...new Set(Object.values(ALM_AV).map(q => q.tang).filter(Boolean))].sort((a, b) => tnum(a) - tnum(b));
+function bhFloors() { return ALM_TANG.filter(t => { const n = tnum(t); return n < 38 && (bhToa !== 'A4' || n >= 15) && (bhToa !== 'A1' && bhToa !== 'A2' || Math.floor(n) !== 20) }) }
+const avOf = (t, n) => ALM_AV[`${bhToa}-${t}.${n}`];
+function bhStack(pk) {   // thông số từng căn theo cột căn (cùng mặt bằng), lấy từ bảng hàng
+  const S = {}; Object.entries(ALM_AV).forEach(([c, q]) => { if (!c.startsWith(bhToa + '-') || bhPlan(q.tang) !== pk) return; const n = c.split('.')[1], s = S[n] || (S[n] = { loai: new Set(), dt: new Set(), huong: new Set(), view: new Set() }); ['loai', 'dt', 'huong', 'view'].forEach(k => q[k] && s[k].add(q[k])) });
+  const j = (s, k) => s && s[k].size ? [...s[k]].join(' / ') : ''; return n => { const s = S[n]; return { loai: j(s, 'loai'), dt: j(s, 'dt'), huong: j(s, 'huong'), view: j(s, 'view') } } }
+function bhTangBar() {
+  const F = bhFloors(), cnt = t => Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa}-${t}.`) && (!LCtap || lk(c))).length;
+  return `<div class="tgb"><b>${LCtap ? 'Tầng có căn khớp lọc' : 'Chọn tầng'}</b><button data-tg="-1" aria-label="Tầng dưới" ${!bhTang ? 'disabled' : ''}>‹</button><div class="tgs"><button data-tf="" class="${!bhTang ? 'on' : ''}">Tất cả</button>${F.slice().reverse().map(t => { const k = cnt(t); return `<button data-tf="${t}" class="${t === bhTang ? 'on' : ''}${k ? (LCtap ? ' lk' : '') : ' het'}">${t}${k ? `<em>${k}</em>` : ''}</button>` }).join('')}</div><button data-tg="1" aria-label="Tầng trên">›</button></div>`
+}
+function bhRenderTang() {
+  const t = bhTang, pk = bhPlan(t), P = pk && MB[pk], st = bhStack(pk), maC = n => `${bhToa}-${t}-${n}`;
+  let h = bhTangBar();
+  if (!P) { $('bhB').innerHTML = h + `<p class="mbn">Chưa có mặt bằng tầng tòa ${bhToa}.</p>`; return }
+  const cans = Object.keys(P.units).sort((a, b) => cnum(a) - cnum(b)), nAv = cans.filter(n => avOf(t, n)).length;
+  h += `<div class="mbh"><b>Tầng ${t} · tòa ${bhToa}</b><span class="pt"><small>${nAv ? nAv + ' căn còn hàng' : 'Không còn căn trên bảng hàng'} · ${cans.length} căn/tầng</small></span></div>
+  <div class="tgw"><img src="${P.img}" alt="Mặt bằng tầng ${t} tòa ${bhToa} Alumi" width="${P.w}" height="${P.h}"><svg viewBox="0 0 1 1" preserveAspectRatio="none">`
+    + cans.map(n => { const u = P.units[n]; return u.p ? `<polygon data-u="${n}" class="${avOf(t, n) ? 'av' : 'kh'}${lk(`${bhToa}-${t}.${n}`) ? ' lk' : ''}${bhSelN === n ? ' on' : ''}" points="${u.p.map(q => q.join(',')).join(' ')}"><title>${maC(n)}</title></polygon>` : '' }).join('') + `</svg></div>
+  <p class="mbn">Khung xanh: căn còn trên bảng hàng (giá full). Căn khác: hiện không có trên bảng hàng đang theo dõi. Bấm căn để xem chi tiết.${P.note ? ' ' + P.note : ''}</p>`;
+  if (bhSelN) { const q = avOf(t, bhSelN), s = st(bhSelN), u = P.units[bhSelN], hd = u && u.hdmb ? `${bhToa}-${t}-${u.hdmb}` : '';
+    h += `<div class="bhd${q ? '' : ' kh'}"><b>${maC(bhSelN)}</b><span>${[q ? q.loai : s.loai, (q && q.dt || s.dt) ? (q && q.dt || s.dt) + ' m²' : '', (q && q.huong || s.huong) ? 'hướng ' + (q && q.huong || s.huong) : '', (q && q.view || s.view) ? 'view ' + (q && q.view || s.view) : ''].filter(Boolean).join(' · ') || 'Bảng hàng chưa ghi thông số căn này'}</span>${q ? `<em>${ty(q.gia)}</em>` : '<em class="kh">Không có trên bảng hàng đang theo dõi</em>'}${hd ? `<small>Mã căn theo HĐMB: ${hd}</small>` : ''}</div>` }
+  h += `<div class="grid tgt"><table><thead><tr><th>Căn</th><th>Loại</th><th>DT (m²)</th><th>Hướng</th><th>View</th><th>Giá full</th></tr></thead><tbody>`
+    + cans.map(n => { const q = avOf(t, n), s = st(n); return `<tr data-u="${n}" class="${q ? 'av' : 'kh'}${lk(`${bhToa}-${t}.${n}`) ? ' lk' : ''}${bhSelN === n ? ' on' : ''}"><th>${maC(n)}</th><td>${q ? q.loai : s.loai || '–'}</td><td>${q && q.dt || s.dt || '–'}</td><td>${q && q.huong || s.huong || '–'}</td><td>${q && q.view || s.view || '–'}</td><td>${q ? `<b>${ty(q.gia)}</b>` : '<span>không có</span>'}</td></tr>` }).join('')
+    + `</tbody></table></div><p class="mbn">Loại, diện tích, hướng, view của căn không còn hàng lấy theo cùng cột căn trên bảng hàng; ô "–" là bảng hàng chưa ghi. Giá full gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH. Danh sách tầng theo mã tầng trên bảng hàng.</p>`;
+  $('bhB').innerHTML = h;
+  const wr = $('bhB').querySelector('.tgw'), img = wr.querySelector('img'); if (bhRO) bhRO.disconnect(); if (!window.NhanNgoai) return;
+  const N = NhanNgoai.tao(wr, { chon: n => { bhSelN = n; bhRender() }, xa: 18, le: 2 });
+  N.dat(bhToa + t + bhSelN + (LCtap ? [...LCtap].join() : ''), cans.filter(n => P.units[n].p).map(n => { const q = avOf(t, n), s = st(n), dt = q && q.dt || s.dt; return { ma: n, ten: maC(n), phu: [dt ? dt + ' m²' : '', q ? ty(q.gia) : ''].filter(Boolean).join(' · '), tt: q && (!LCtap || lk(`${bhToa}-${t}.${n}`)) ? 'con' : '', on: bhSelN === n, uu: bhSelN === n ? 5 : lk(`${bhToa}-${t}.${n}`) ? 4.5 : q ? 4 : 1, p: P.units[n].p.map(p => [p[0] * P.w, p[1] * P.h]) } }));
+  const xep = () => { if (!img.clientWidth) return; const k = img.clientWidth / P.w; N.xep(p => [img.offsetLeft + p[0] * k, img.offsetTop + p[1] * k]) };
+  if (img.complete) xep(); else img.addEventListener('load', xep); bhRO = new ResizeObserver(xep); bhRO.observe(wr);
+}
 function bhPlan(tang) { if (bhToa === 'A3') return tang && tnum(tang) >= 18 ? 'A3c' : 'A3'; return MB[bhToa] ? bhToa : null }
 function bhRender(planKey) {
+  if (bhTang) return bhRenderTang();
+  if (bhRO) { bhRO.disconnect(); bhRO = null }
   const U = Object.entries(ALM_AV).filter(([c]) => c.startsWith(bhToa + '-')).map(([c, q]) => ({ c, q, t: q.tang, n: c.split('.')[1] }));
   const pk = planKey || bhPlan(bhSel && bhSel.t), P = pk && MB[pk];
   const cans = [...new Set([...(P ? Object.keys(P.units) : []), ...U.map(u => u.n)])].sort((a, b) => cnum(a) - cnum(b));
   const floors = [...new Set(U.map(u => u.t))].sort((a, b) => tnum(b) - tnum(a));
   const by = {}; U.forEach(u => by[u.t + '|' + u.n] = u);
   const avN = {}; U.forEach(u => { if (!P || bhToa !== 'A3' || bhPlan(u.t) === pk) avN[u.n] = (avN[u.n] || 0) + 1 });
-  let h = '';
+  let h = bhTangBar();
   if (P) { const tabs = bhToa === 'A3' ? `<span class="pt">${['A3', 'A3c'].map(k => `<button data-p="${k}" class="${k === pk ? 'on' : ''}">${MB[k].tang}</button>`).join('')}</span>` : `<span class="pt"><small>${P.tang}</small></span>`;
     h += `<div class="mbh"><b>Mặt bằng tầng · tòa ${bhToa}</b>${tabs}</div><div class="mbw"><img src="${P.img}" alt="Mặt bằng tầng tòa ${bhToa} Alumi" width="${P.w}" height="${P.h}"><svg viewBox="0 0 1 1" preserveAspectRatio="none">`
       + Object.entries(P.units).map(([n, u]) => u.p ? `<polygon data-n="${n}" class="${avN[n] ? 'av' : ''}${bhSel && bhSel.n === n ? ' on' : ''}" points="${u.p.map(q => q.join(',')).join(' ')}"><title>Căn ${n}${avN[n] ? ' · ' + avN[n] + ' căn còn' : ''}</title></polygon>` : '').join('')
@@ -396,15 +431,20 @@ function bhRender(planKey) {
     h += `<div class="bhd"><b>${bhSel.c}</b><span>${q.loai}${q.dt ? ' · ' + q.dt + ' m²' : ''}${q.huong ? ' · ' + q.huong : ''}${q.view ? ' · view ' + q.view : ''}</span><em>${ty(q.gia)}</em>${hd ? `<small>Mã căn theo HĐMB: ${hd} (tầng theo bảng đối chiếu CĐT)</small>` : ''}</div>` }
   else if (bhSelN) { const L = U.filter(u => u.n === bhSelN).sort((a, b) => a.q.gia - b.q.gia); h += `<div class="bhd"><b>Căn số ${bhSelN} · tòa ${bhToa}</b><span>${L.length ? L.length + ' tầng còn hàng: ' + L.map(u => `tầng ${u.t} (${ty(u.q.gia)})`).join(', ') : 'Hiện không còn hàng'}</span></div>` }
   h += U.length ? `<div class="grid"><table><thead><tr><th>Tầng</th>${cans.map(n => `<th class="${bhSel && bhSel.n === n || bhSelN === n ? 'on' : ''}">${n}</th>`).join('')}</tr></thead><tbody>`
-    + floors.map(t => `<tr><th>${t}</th>${cans.map(n => { const u = by[t + '|' + n]; return u ? `<td class="av${bhSel && bhSel.c === u.c ? ' on' : ''}" data-c="${u.c}" title="${u.c} · ${u.q.loai} · ${u.q.dt || '?'} m² · ${ty(u.q.gia)}">${(u.q.gia / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}<small>${u.q.loai}</small></td>` : '<td></td>' }).join('')}</tr>`).join('')
+    + floors.map(t => `<tr><th>${t}</th>${cans.map(n => { const u = by[t + '|' + n]; return u ? `<td class="av${lk(u.c) ? ' lk' : ''}${bhSel && bhSel.c === u.c ? ' on' : ''}" data-c="${u.c}" title="${u.c} · ${u.q.loai} · ${u.q.dt || '?'} m² · ${ty(u.q.gia)}">${(u.q.gia / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}<small>${u.q.loai}</small></td>` : '<td></td>' }).join('')}</tr>`).join('')
     + `</tbody></table></div><p class="mbn">Giá full (tỷ) niêm yết gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH. Tầng, mã căn theo bảng hàng (TTKQ).</p>` : `<p class="mbn">Tòa ${bhToa} hiện chưa có căn còn trên bảng hàng đang theo dõi.</p>`;
   $('bhB').innerHTML = h;
 }
 let bhSelN = null;
+function bhTangScroll() { const o = $('bhB').querySelector('.tgs .on'); o && o.scrollIntoView({ block: 'nearest', inline: 'center' }) }
 function bhClick(e) {
-  const b = e.target.closest('[data-a],[data-t],[data-p],[data-c],polygon[data-n]'); if (!b) return;
-  if (b.dataset.a === 'x') { $('bh').classList.remove('show'); return }
-  if (b.dataset.t) { bhToa = b.dataset.t; bhSel = null; bhSelN = null; $('bh').querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b)); bhRender(); const T = towers.find(t => t.toa === bhToa); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
+  const b = e.target.closest('[data-a],[data-t],[data-p],[data-c],[data-tf],[data-tg],[data-u],polygon[data-n]'); if (!b) return;
+  if (b.dataset.a === 'x') { $('bh').classList.remove('show', 'lon'); return }
+  if (b.dataset.a === 'lon') { $('bh').classList.toggle('lon'); return }
+  if (b.dataset.tf !== undefined) { bhTang = b.dataset.tf || null; bhSel = null; bhSelN = null; bhRender(); bhTangScroll(); bhTang && window.__track && window.__track('xem_tang', { toa: bhToa, tang: bhTang }); return }
+  if (b.dataset.tg) { const F = bhFloors(), i = F.indexOf(bhTang), j = bhTang ? i + +b.dataset.tg : 0; if (F[j]) { bhTang = F[j]; bhSel = null; bhSelN = null; bhRender(); bhTangScroll() } return }
+  if (b.dataset.u) { bhSelN = bhSelN === b.dataset.u ? null : b.dataset.u; bhRender(); return }
+  if (b.dataset.t) { bhToa = b.dataset.t; bhSel = null; bhSelN = null; if (bhTang && !bhFloors().includes(bhTang)) bhTang = null; $('bh').querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b)); bhRender(); const T = towers.find(t => t.toa === bhToa); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
   if (b.dataset.p) { bhSel = null; bhSelN = null; bhRender(b.dataset.p); return }
   if (b.dataset.c) { const q = ALM_AV[b.dataset.c]; bhSel = { c: b.dataset.c, q, t: q.tang, n: b.dataset.c.split('.')[1] }; bhSelN = null; bhRender(); window.__track && window.__track('xem_can', { ma: b.dataset.c }); return }
   if (b.dataset.n) { bhSel = null; bhSelN = b.dataset.n; const pk = $('bh').querySelector('.pt button.on'); bhRender(pk ? pk.dataset.p : undefined) }
@@ -816,13 +856,24 @@ const VIEWS = {
 };
 for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
 VIEWS.thucte = () => openGal('thucte');
+// thanh lọc căn Alumi: Mã căn, Khoảng tầng, Loại căn, Tài chính, Hướng ban công (assets/loc-can.js)
+if (MODE === 'alumi' && window.LocCan) {
+  const HG = { 'tây-bắc': 'Tây Bắc', 'bắc-tây': 'Tây Bắc', 'bắc-đông': 'Đông Bắc', 'đông-bắc': 'Đông Bắc', 'đông-nam': 'Đông Nam', 'nam-đông': 'Đông Nam', 'nam-tây': 'Tây Nam', 'tây-nam': 'Tây Nam' };
+  // màn rộng: thanh lọc nằm hàng trên cùng, bên phải khối ALUMI (dải trống); màn hẹp: nút "Lọc căn" như các sa bàn khác
+  const san = $('sanKhau'), br = document.querySelector('header.top .brand'); let kh = san;
+  if (san && br) { const K = san.getBoundingClientRect(), x = br.getBoundingClientRect().right - K.left + 12; if (K.width - x - 10 >= 770) { kh = document.createElement('div'); kh.id = 'lcDai'; kh.style.cssText = `position:absolute;left:${Math.round(x)}px;right:10px;top:0;height:64px;z-index:10;pointer-events:none`; san.appendChild(kh) } }
+  window.__lcAlumi = LocCan.tao({ khung: kh, can: () => LocCan.tuQuy(ALM, (ma, q) => ({ ten: ma.replace('.', '-'), tang: q.tang, loai: q.loai, dt: q.dt ? parseFloat(String(q.dt).replace(',', '.')) : null, huong: q.huong ? HG[q.huong.toLowerCase()] || q.huong : '' })),
+    chon: ma => { const q = ALM_AV[ma]; if (!q) return; const T = towers.find(t => t.toa === q.toa); select(null); $('card').classList.remove('show'); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = ma.split('.')[1]; openBH(q.toa, q.tang).then(() => { bhSelN = ma.split('.')[1]; bhRender(); bhTangScroll() }); window.__track && window.__track('xem_can', { ma }) },
+    loc: t => { LCtap = t; if ($('bh') && $('bh').classList.contains('show')) bhRender() } });
+}
+VIEWS.tang = () => { VIEWS.alumi(false); bhSelN = null; openBH(null, bhTang || bhFloors().slice().sort((a, b) => Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${b}.`)).length - Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${a}.`)).length)[0]).then(bhTangScroll) };
 VIEWS.alumi = (mo = true) => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, innerWidth < 700 ? 1000 : 560); if (mo) openBH() };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const RZ = data.meta.rzones || [];
   RZ.forEach(([n, x, z], i) => { VIEWS['r-' + i] = () => flyTo(X(x), Z(z), 900, .85) });
-  $('chips').innerHTML = (MODE === 'alumi' ? '<button data-v="alumi" class="on">📋 Bảng hàng Alumi</button><button data-v="toan-canh">Toàn dự án Alluvia</button><button data-v="onsen">Phân khu Onsen</button>'
-      : `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>` + (towers.length ? '<button data-v="alumi">Căn hộ Alumi</button>' : '') + '<button data-v="thucte">📷 Ảnh thực tế</button>')
+  $('chips').innerHTML = (MODE === 'alumi' ? '<button data-v="alumi" class="on">📋 Bảng hàng Alumi</button><button data-v="tang">🏢 Chọn tầng</button><button data-v="toan-canh">Toàn dự án Alluvia</button><button data-v="onsen">Phân khu Onsen</button>'
+      : `<button data-v="toan-canh">Toàn dự án</button><button data-v="onsen" class="on">Phân khu Onsen</button><button data-v="mo-ban">Đang mở bán</button>` + (towers.length ? '<button data-v="alumi">Căn hộ Alumi</button><button data-v="tang">🏢 Alumi · chọn tầng</button>' : '') + '<button data-v="thucte">📷 Ảnh thực tế</button>')
     + ZORD.map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
     + RZ.map(([n], i) => `<button class="soon" data-v="r-${i}" title="Phân khu ${n}">${n.split(" · ")[0]}<small>chưa mở bán</small></button>`).join('')
     + `<select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option>${p}</option>`).join('')}</select>`;
