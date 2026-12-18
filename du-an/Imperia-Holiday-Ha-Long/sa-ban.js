@@ -123,7 +123,7 @@ async function dung3() {
 // Ảnh vệ tinh Esri quanh dự án: mức 15 phủ rộng 2,5 km (vịnh, núi), mức 17 quanh 800 m, mức 18 sát dự án. Ô gần tải trước.
 async function veTinh(THREE, sc, r, xong) {
   let toNuoc = () => { }; try { ({ toNuoc } = await import('/assets/mat-nuoc.js?v=11')) } catch (_) { }
-  const R = 20037508.342789244, la = VT.lat * Math.PI / 180, km = 1 / Math.cos(la), X0 = R * VT.lon / 180, Y0 = R * Math.log(Math.tan(Math.PI / 4 + la / 2));
+  const R = 20037508.342789244, la = VT.lat * Math.PI / 180, km = 1 / Math.cos(la), X0 = R * VT.lon / 180, Y0 = R / Math.PI * Math.log(Math.tan(Math.PI / 4 + la / 2));
   const g = new THREE.Group(); g.rotation.y = VT.goc; g.position.z = VT.z; sc.add(g); const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
   const nhe = Math.min(innerWidth, innerHeight) < 600, c = Math.cos(VT.goc), s = Math.sin(VT.goc);
   const lop = (z, lay, y) => { const T = 2 * R / 2 ** z, k = T / km, n = Math.ceil(2600 / k), i0 = Math.floor((X0 + R) / T), j0 = Math.floor((R - Y0) / T), ds = [];
