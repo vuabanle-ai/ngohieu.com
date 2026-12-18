@@ -745,7 +745,24 @@ let lastT=0;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function loop(now){requestAnimationFrame(loop);{const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;if(!RM)updateCars(dt)}
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.d),e=ease(k);cam.position.lerpVectors(fly.fp,fly.tp,e);ctl.target.lerpVectors(fly.ft,fly.tt,e);if(k>=1)fly=null}
  ctl.update();if(!fly&&(curView==='toan-canh'||curView==='thinh-vuong')){const t=ctl.target,cx=Math.min(Math.max(t.x,TVC.x-140),TVC.x+140),cz=Math.min(Math.max(t.z,TVC.z-160),TVC.z+160);if(cx!==t.x||cz!==t.z){const dx=cx-t.x,dz=cz-t.z;t.x=cx;t.z=cz;cam.position.x+=dx;cam.position.z+=dz}}
- {const d=cam.position.distanceTo(ctl.target);S.fog.near=Math.max(1700,d*.9);S.fog.far=Math.max(3800,d*2.6)}orientRoadTags();R.render(S,cam);placeLabels()}
+ {const d=cam.position.distanceTo(ctl.target);S.fog.near=Math.max(1700,d*.9);S.fog.far=Math.max(3800,d*2.6)}orientRoadTags();R.render(S,cam);placeLabels();rose()}
+// ---- hoa gió chỉ hướng (Bắc theo hướng căn trong bảng hàng: mặt tiền -x = Tây Bắc, -z = Đông Bắc)
+const NORTH=new THREE.Vector3(-Math.SQRT1_2,0,-Math.SQRT1_2);
+const roseEl=(()=>{const d=document.createElement('div');d.id='rose';d.title='Hoa gió – hướng Bắc theo bản đồ';
+ const D=[['B',0],['ĐB',45],['Đ',90],['ĐN',135],['N',180],['TN',225],['T',270],['TB',315]];
+ const pt=(a,r)=>[60+r*Math.sin(a*Math.PI/180),60-r*Math.cos(a*Math.PI/180)];
+ let g='<circle cx="60" cy="60" r="57" fill="rgba(255,255,255,.93)" stroke="#d7261e" stroke-width="2"/><circle cx="60" cy="60" r="40" fill="none" stroke="#e4ded6" stroke-width="1"/>';
+ D.forEach(([n,a],i)=>{const m=i%2===0,L=m?38:26,w=m?7:5,[x1,y1]=pt(a,L),[xl,yl]=pt(a-90,w),[xr,yr]=pt(a+90,w);
+  g+=`<polygon points="60,60 ${xl},${yl} ${x1},${y1}" fill="${n==='B'?'#d7261e':m?'#3a3836':'#8a8580'}"/><polygon points="60,60 ${xr},${yr} ${x1},${y1}" fill="${n==='B'?'#9e1612':m?'#6e6a66':'#b9b4ae'}"/>`});
+ g+='<circle cx="60" cy="60" r="3.5" fill="#fff" stroke="#3a3836"/>';
+ D.forEach(([n,a],i)=>{const[x,y]=pt(a,i%2?46:49);g+=`<text data-a="${a}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${i%2?9.5:13}" font-weight="800" fill="${n==='B'?'#d7261e':'#24272b'}">${n}</text>`});
+ d.innerHTML=`<svg viewBox="0 0 120 120" width="100%" height="100%"><g id="roseG">${g}</g></svg>`;
+ const st=document.createElement('style');st.textContent='#rose{position:fixed;right:18px;bottom:104px;width:118px;height:118px;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25));font-family:"Be Vietnam Pro",Arial,sans-serif}@media(max-width:700px){#rose{width:84px;height:84px;right:10px;bottom:84px}}';
+ document.head.appendChild(st);document.body.appendChild(d);return d})();
+const roseG=roseEl.querySelector('#roseG'),roseT=[...roseEl.querySelectorAll('text')];let roseA=null;
+function rose(){const t=ctl.target,a=t.clone().project(cam),b=t.clone().addScaledVector(NORTH,60).project(cam);
+ const ang=Math.atan2(b.x-a.x,(b.y-a.y)*innerHeight/innerWidth)*180/Math.PI;if(roseA!==null&&Math.abs(ang-roseA)<.2)return;roseA=ang;
+ roseG.setAttribute('transform',`rotate(${ang.toFixed(1)} 60 60)`);roseT.forEach(e=>e.setAttribute('transform',`rotate(${(-ang).toFixed(1)} ${e.getAttribute('x')} ${e.getAttribute('y')})`))}
 requestAnimationFrame(loop);
 const ld=document.getElementById('load');ld.style.opacity=0;setTimeout(()=>ld.remove(),700);
 window.__lots=NL;window.__L=lots;window.__go=(x,z,d,p,az)=>{setRot(false);flyTo(W(x,z),d,p,az)};window.__sel=c=>selectLot(byCode.get(c),true);window.__codes=()=>[...byCode.keys()];
