@@ -2,6 +2,7 @@
 // 1) Sa bàn 3D:  const N = NhanNgoai.tao(khung, { chon: ma => … });
 //      N.dat(khoa, [{ ma, ten, phu, tt, uu, mo, p: [[x, y], …] }]);   // p: viền căn trên mặt sàn; khoa đổi mới dựng lại
 //      N.xep(p => [xManHinh, yManHinh]);                              // gọi sau mỗi lần vẽ
+//      tao(khung, { thuNho: 70 }): tòa thu nhỏ trên màn hình thì nhãn nhỏ theo (đủ cỡ khi một căn rộng từ 70px, nhỏ nhất 55%); CSS trang dùng calc(…*var(--nn,1))
 // 2) Mặt bằng 2D: <script src="/assets/nhan-ngoai.js" data-phang="#plan"></script>
 //      tự nhận khối có svg (polygon/path) và nhãn .lb hoặc <text> nằm giữa căn, rồi đẩy nhãn ra ngoài.
 (() => {
@@ -9,10 +10,10 @@
   const css = document.createElement('style');
   css.textContent = `.nn-lop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.nn-lop svg,.nn-vach{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .nn-v{fill:none!important;stroke:#1d2023!important;stroke-width:1.3!important;pointer-events:none}.nn-v.con{stroke:#0f8a4a!important;stroke-width:2!important}.nn-v.check{stroke:#c58a00!important;stroke-width:2!important}.nn-v.on{stroke:#e31b23!important;stroke-width:2.4!important}
-.nn{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;background:#fff;color:#1d2023;box-shadow:0 1px 4px #0005;border-radius:4px;overflow:hidden;font:600 11px/1.25 "Be Vietnam Pro",system-ui,sans-serif;will-change:transform}
-.nn b{display:block;background:#1f4a3c;color:#fff;font-weight:800;font-size:12px;padding:1px 6px}.nn i{display:block;font-style:normal;padding:1px 5px}.nn.gon i{display:none}
+.nn{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;background:#fff;color:#1d2023;box-shadow:0 1px 4px #0005;border-radius:calc(4px*var(--nn,1));overflow:hidden;font:600 calc(11px*var(--nn,1))/1.25 "Be Vietnam Pro",system-ui,sans-serif;will-change:transform}
+.nn b{display:block;background:#1f4a3c;color:#fff;font-weight:800;font-size:calc(12px*var(--nn,1));padding:1px calc(6px*var(--nn,1))}.nn i{display:block;font-style:normal;padding:1px calc(5px*var(--nn,1))}.nn.gon i{display:none}
 .nn.con b{background:#0f8a4a}.nn.check b{background:#c58a00}.nn.ban b{background:#6d7378}.nn.on b{background:#e31b23}.nn.mo,.nn-v.mo{opacity:.35}
-@media(max-width:820px){.nn{font-size:9.5px}.nn b{font-size:10.5px;padding:0 4px}.nn i{padding:0 3px}}
+@media(max-width:820px){.nn{font-size:calc(9.5px*var(--nn,1))}.nn b{font-size:calc(10.5px*var(--nn,1));padding:0 calc(4px*var(--nn,1))}.nn i{padding:0 calc(3px*var(--nn,1))}}
 .nn,.nn-vach{grid-area:auto!important}.nn-goc{display:none!important}.nn-phang{position:relative;overflow:visible!important}.nn-phang .nn{z-index:2;cursor:pointer}`;
   document.head.append(css);
   const NS = 'http://www.w3.org/2000/svg';
@@ -63,9 +64,9 @@
   const do2 = u => { u.e.style.display = ''; u.e.classList.remove('gon'); u.w = u.e.offsetWidth; u.h = u.e.offsetHeight; u.e.classList.add('gon'); u.w2 = u.e.offsetWidth; u.h2 = u.e.offsetHeight };
   const dat1 = (u, ox = 0, oy = 0) => { const an = !u.r; u.e.style.display = u.v.style.display = an ? 'none' : ''; if (an) return; const [x, y, gon, A] = u.r; u.e.classList.toggle('gon', !!gon); u.e.style.transform = `translate(${Math.round(x - (gon ? u.w2 : u.w) / 2 - ox)}px,${Math.round(y - (gon ? u.h2 : u.h) / 2 - oy)}px)`; u.v.setAttribute('d', `M${(A[0] - ox).toFixed(1)} ${(A[1] - oy).toFixed(1)}L${(x - ox).toFixed(1)} ${(y - oy).toFixed(1)}`) };
 
-  function tao(khung, { chon, boQua = '', xa = 14, le = 3 } = {}) {   // xa: số nấc được đẩy nhãn ra xa; le: khe hở giữa hai nhãn. Tầng nhiều căn nhỏ thì tăng xa, giảm le
+  function tao(khung, { chon, boQua = '', xa = 14, le = 3, thuNho = 0 } = {}) {   // xa: số nấc được đẩy nhãn ra xa; le: khe hở giữa hai nhãn. Tầng nhiều căn nhỏ thì tăng xa, giảm le
     const lop = document.createElement('div'), svg = document.createElementNS(NS, 'svg'); lop.className = 'nn-lop'; lop.setAttribute('aria-hidden', 'true'); lop.append(svg); khung.append(lop);
-    let khoa = null, T = [], vat = [], vatT = -1e9, dn = null, chuaDo = false, cu = null;
+    let khoa = null, T = [], vat = [], vatT = -1e9, dn = null, chuaDo = false, cu = null, kCo = 1;
     document.fonts?.ready.then(() => { chuaDo = true; if (cu && T.length) api.xep(cu) });
     const docVat = () => { const t = performance.now(); if (t - vatT < 400) return; vatT = t; const m = khung.getBoundingClientRect(); vat = [];
       const goc = khung.closest('.bc-san') || khung.parentElement, xet = e => { for (const c of e.children) { if (c === lop || c === khung || c.tagName === 'CANVAS' || c.tagName === 'STYLE' || c.tagName === 'SCRIPT' || (c.tagName === 'svg' && c.clientWidth > khung.clientWidth * .5) || (boQua && c.matches(boQua))) continue; const q = c.getBoundingClientRect(); if (c.contains(khung)) { xet(c); continue } if (!q.width || !q.height || q.right < m.left || q.left > m.right || q.bottom < m.top || q.top > m.bottom) continue; const s = getComputedStyle(c); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0) continue; if (q.width > m.width * .8 && q.height > m.height * .5) { xet(c); continue } if (s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none' && c.tagName !== 'svg' && c.children.length && (q.width > m.width * .8 || ![...c.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))) { xet(c); continue } /* khung bọc trong suốt: chỉ né các nút bên trong */ vat.push([q.left - m.left - 3, q.top - m.top - 3, q.right - m.left + 3, q.bottom - m.top + 3]) } };
@@ -77,7 +78,9 @@
         for (const ds0 of nhom) { const ds = ds0.filter(u => u.p && u.p.length > 2); if (!ds.length) continue; const S = san(ds, nen && ((x, y) => nen.some(p => trong(p, x, y)))); for (const u of ds) { u.e = dung(u); u.v = document.createElementNS(NS, 'path'); u.v.setAttribute('class', `nn-v ${u.tt || ''}${u.on ? ' on' : ''}${u.mo ? ' mo' : ''}`); svg.append(u.v); lop.append(u.e) } ds.sort((a, b) => (b.uu || 0) - (a.uu || 0)); T.push({ ds, S }) } for (const t of T) t.ds.forEach(do2) },
       chon(ma) { for (const t of T) for (const u of t.ds) { const o = u.ma === ma; u.e.classList.toggle('on', o); u.v.classList.toggle('on', o) } },
       doLai() { for (const t of T) t.ds.forEach(do2) },
-      xep(chieu) { if (!T.length || !khung.clientWidth) return; if (!T[0].ds[0].w || chuaDo) { chuaDo = false; for (const t of T) t.ds.forEach(do2) } cu = chieu; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v, xa, le }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - le, u.r[1] - H / 2 - le, u.r[0] + W / 2 + le, u.r[1] + H / 2 + le]) } dat1(u) } } },
+      xep(chieu) { if (!T.length || !khung.clientWidth) return; if (thuNho) { const S = T[0].S, c0 = typeof chieu === 'function' ? chieu : chieu[0], m = [(S.b[0] + S.b[2]) / 2, (S.b[1] + S.b[3]) / 2], a = c0(m), b = c0([m[0] + S.c, m[1]]), d = c0([m[0], m[1] + S.c]);
+        if (a && b && d) { const k = Math.round(Math.min(1, Math.max(.55, (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(d[0] - a[0], d[1] - a[1])) / 2 / thuNho)) * 20) / 20; if (k !== kCo) { kCo = k; khung.style.setProperty('--nn', k); chuaDo = true } } }
+        if (!T[0].ds[0].w || chuaDo) { chuaDo = false; for (const t of T) t.ds.forEach(do2) } cu = chieu; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v, xa, le }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - le, u.r[1] - H / 2 - le, u.r[0] + W / 2 + le, u.r[1] + H / 2 + le]) } dat1(u) } } },
       tai(x, y) { for (const t of T) for (const u of t.ds) if (u.r && Math.abs(x - u.r[0]) < (u.r[2] ? u.w2 : u.w) / 2 + 4 && Math.abs(y - u.r[1]) < (u.r[2] ? u.h2 : u.h) / 2 + 4) return u.ma; return null },   // mã căn của nhãn tại điểm bấm
       get thieu() { return T.flatMap(t => t.ds.filter(u => !u.r).map(u => u.ten)) }
     };
