@@ -30,7 +30,7 @@ const [data, quy, ALM, MAI, MB0] = await Promise.all([
   fetch(`lots-${KHU}.json?v=14`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch('quy-hang-alumi.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  fetch('mb-toa/mai.json?v=1').then(r => r.json()).catch(() => ({})),
+  fetch('mb-toa/mai.json?v=2').then(r => r.json()).catch(() => ({})),
   fetch('mb-toa/mb-alumi.json?v=2').then(r => r.json()).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -295,17 +295,17 @@ const towers = [];
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(V, 2)); g.setIndex(I); return g };
   const flat = (o, y, M) => { const g = new THREE.ShapeGeometry(new THREE.Shape(o.map(([x, z]) => new THREE.Vector2(x, -z)))); g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
     if (M) { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + M.cx) / M.w, 1 - (p.getZ(i) + M.cy) / M.h) } return g };
-  // vẽ mặt bằng tầng: căn còn hàng tô xanh, số căn in to để đọc được từ trên cao
+  // vẽ mặt bằng tầng: ốp mặt bằng bố trí nội thất từng căn của CĐT (mb-toa/lay-*.webp), căn còn hàng tô xanh, số căn in to để đọc được từ trên cao
   const planTex = (M, toa) => { const B = MB0[M.pk], S = small ? 1500 : 2200, cn = document.createElement('canvas'); cn.width = S; cn.height = Math.round(S * M.h / M.w); const g = cn.getContext('2d'), CW = cn.width, CH = cn.height, pm = CW / M.w;
     const av = new Set(Object.entries(ALM_AV).filter(([c, q]) => c.startsWith(toa + '-') && (toa !== 'A3' || parseInt(q.tang) >= 18)).map(([c]) => c.split('.')[1]));
     const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const draw = im => { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, CW, CH);
       for (const [n, u] of Object.entries(B.units)) { if (!u.p) continue; g.beginPath(); u.p.forEach(([x, y], i) => i ? g.lineTo(x * CW, y * CH) : g.moveTo(x * CW, y * CH)); g.closePath(); g.fillStyle = av.has(n) ? '#8fdcb0' : '#efe9dd'; g.fill() }
       if (im) { g.globalCompositeOperation = 'multiply'; g.drawImage(im, 0, 0, CW, CH); g.globalCompositeOperation = 'source-over' }
-      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(pm * 2.9)}px "Be Vietnam Pro",Arial,sans-serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(pm * 2.6)}px "Be Vietnam Pro",Arial,sans-serif`;
       for (const [n, u] of Object.entries(B.units)) { g.lineWidth = pm * .5; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.strokeText(n, u.c[0] * CW, u.c[1] * CH); g.fillStyle = av.has(n) ? '#0b5a30' : '#3a3d42'; g.fillText(n, u.c[0] * CW, u.c[1] * CH) }
       t.needsUpdate = true };
-    draw(); const im = new Image(); im.onload = () => draw(im); im.src = M.net + '?v=1'; return t };
+    draw(); const im = new Image(); im.onload = () => draw(im); im.src = M.net + '?v=2'; return t };
   for (const T0 of data.meta.towers || []) {
     const M = MAI[T0.toa || T0.name.replace('Alumi ', 'A')]; if (!M) continue;
     const T = { ...T0, x: M.x, z: M.z }, hasPlan = !!(M.net && MB0[M.pk]);
