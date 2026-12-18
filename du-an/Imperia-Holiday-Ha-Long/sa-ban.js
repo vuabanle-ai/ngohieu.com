@@ -69,22 +69,24 @@ function phong(f, cx, cy) { const r = khung2(), w = Math.min(9000, Math.max(220,
 
 /* ───────── 3D: mỗi trục căn là một khối theo đúng viền mặt bằng, xếp theo tầng thật ───────── */
 const S = .0476, CX = 2003.5, CZ = 640, FH = 3.3, Y5 = 18.5, MAU = { con: 0x16934a, check: 0xf5b301, ban: 0x85888d, ngoai: 0x9db0ba };
-const yT = n => Y5 + (n - 5) * FH; let T = null, cho3 = null;
+const yT = n => Y5 + (n - 5) * FH;
+// Vị trí thật: tâm khu đất HHO-B1.8 trên đường Hoàng Quốc Việt, Bãi Cháy (đo trên ảnh vệ tinh), trục dài tòa nhà lệch về phía Nam 3,4° ở đầu phía Đông
+const VT = { lat: 20.95847, lon: 107.009407, goc: .06, z: 6.5 }; let T = null, cho3 = null;
 const init3 = () => cho3 || (cho3 = dung3());
 async function dung3() {
   const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js'), { mergeGeometries } = await import('three/addons/utils/BufferGeometryUtils.js');
   const box = $('v3'), r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); box.append(r.domElement);
-  const sc = new THREE.Scene(); sc.background = new THREE.Color(0xd5e4ec); sc.fog = new THREE.Fog(0xd5e4ec, 520, 1500);
-  const cam = new THREE.PerspectiveCamera(36, 1, 2, 3000), ctl = new OrbitControls(cam, r.domElement);
-  ctl.enableDamping = true; ctl.dampingFactor = .09; ctl.maxPolarAngle = Math.PI * .485; ctl.minDistance = 35; ctl.maxDistance = 900;
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0xd5e4ec); sc.fog = new THREE.Fog(0xd5e4ec, 1100, 3400);
+  const cam = new THREE.PerspectiveCamera(36, 1, 2, 6000), ctl = new OrbitControls(cam, r.domElement);
+  ctl.enableDamping = true; ctl.dampingFactor = .09; ctl.maxPolarAngle = Math.PI * .485; ctl.minDistance = 35; ctl.maxDistance = 1500;
   sc.add(new THREE.HemisphereLight(0xffffff, 0x9fb08a, 1.9)); const sun = new THREE.DirectionalLight(0xfff3df, 2.1); sun.position.set(-120, 190, 160); sc.add(sun);
   const lam = (c, o) => new THREE.MeshLambertMaterial({ color: c, ...o });
   const day = (pts, h, co = 1) => { const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2((mx + (x - mx) * co - CX) * S, -(my + (y - my) * co - CZ) * S))), { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g };
   const M = new THREE.Matrix4(), hop = (x0, x1, z0, z1, y0, y1, c, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), lam(c, o)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); sc.add(m); return m };
   // nền, đường Hoàng Quốc Việt phía Nam, mặt nước, khối đế, bể bơi vô cực tầng 4
-  const g0 = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600), lam(0xb9c9a4)); g0.rotation.x = -Math.PI / 2; g0.position.y = -.3; sc.add(g0);
-  hop(-400, 400, 58, 84, -.2, .1, 0x5b6065); hop(-400, 400, 70.4, 71.6, .1, .3, 0x9db87f); hop(-1300, 1300, 120, 1300, -.25, .05, 0x7fb2c6);
+  const g0 = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), lam(0xaab6a4)); g0.rotation.x = -Math.PI / 2; g0.position.y = -.9; sc.add(g0);
+  veTinh(THREE, sc, r, () => T.can = true);
   hop(-104, 104, -33, 46, 0, .3, 0xd9d4c8); hop(-97, 97, -29, 37, .3, 13.6, 0xcdbfa8); hop(-97.5, 97.5, -29.5, 37.5, 5.2, 5.9, 0x8a5c3c); hop(-97.5, 97.5, -29.5, 37.5, 12.9, 13.8, 0x8a5c3c); hop(-96.5, 96.5, -28.5, 36.5, 13.8, 13.9, 0xa9bd8b);
   hop(-95, 95, 37, 37.4, 1, 5, 0x6f8894); hop(-95, 95, 37, 37.4, 6.4, 12.4, 0x7f9aa6); hop(-52, 52, 26.5, 36.8, 13.9, 14.1, 0xe7dfcf); hop(-50, 50, 29.5, 36.5, 14.1, 14.3, 0x3fb4d0);
   // tòa nhà
@@ -97,7 +99,7 @@ async function dung3() {
   // vành mái màu đồng ở 4 mũi tòa, cây xanh quanh khối đế
   const vanh = new THREE.Group(); for (const ds of [['A1.05', 'A1.05A'], ['A2.08A', 'A2.06'], ['B1.06', 'B1.05'], ['B2.05', 'B2.05A']]) { const ps = ds.flatMap(t => MB.can[t].p), x = (ps.reduce((a, p) => a + p[0], 0) / ps.length - CX) * S, z = (ps.reduce((a, p) => a + p[1], 0) / ps.length - CZ) * S; for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(new THREE.TorusGeometry(5.2 + i * .35, .32, 6, 40), lam(0xa9673a)); o.rotation.x = Math.PI / 2; o.scale.y = .72; o.position.set(x, yT(31) + 2.6 + i * 1.1, z - 1); vanh.add(o) } } sc.add(vanh);
   const cay = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.4, 1), lam(0x5f8a4b), 150); let ic = 0; const trong = (x, y, z, k) => { if (ic < 150) cay.setMatrixAt(ic++, M.makeScale(k, k * 1.15, k).setPosition(x, y, z)) };
-  for (let i = 0; i < 44; i++) { const x = -104 + i * 4.85; trong(x, 2.4, 43 + (i % 3) * 1.6, .8 + (i * 7 % 5) * .09); trong(x * 1.7, 2.3, 54 + (i % 2), .95); trong(x, 2.4, -38 - (i % 4) * 1.5, 1) } for (let i = 0; i < 18; i++) trong(-64 + i * 1.6 + (i > 8 ? 100 : 0), 15.4, 14 + (i % 3) * 3.4, .6); cay.count = ic; sc.add(cay);
+  for (let i = 0; i < 44; i++) { const x = -104 + i * 4.85; trong(x, 2.4, 43 + (i % 3) * 1.6, .8 + (i * 7 % 5) * .09); trong(x, 2.4, -38 - (i % 4) * 1.5, 1) } for (let i = 0; i < 18; i++) trong(-64 + i * 1.6 + (i > 8 ? 100 : 0), 15.4, 14 + (i % 3) * 3.4, .6); cay.count = ic; sc.add(cay);
   // nhãn
   const nhan = (txt, nen, chu, w = 18, dt = false) => { const c = D.createElement('canvas'); const x = c.getContext('2d'), ft = '800 60px "Be Vietnam Pro",sans-serif'; x.font = ft; c.width = Math.ceil(x.measureText(txt).width) + 44; c.height = 88; x.font = ft; x.fillStyle = nen; x.beginPath(); x.roundRect ? x.roundRect(0, 0, c.width, 88, 18) : x.rect(0, 0, c.width, 88); x.fill(); x.fillStyle = chu; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, c.width / 2, 47);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: dt, transparent: true, fog: false })); s.scale.set(w, w * 88 / c.width, 1); s.renderOrder = 5; return s };
@@ -117,6 +119,21 @@ async function dung3() {
   let thay = true; new IntersectionObserver(d => thay = d[0].isIntersecting).observe(box);
   (function v() { requestAnimationFrame(v); if (vw !== '3' || !thay) return; ctl.update(); if (T.can) { T.can = false; r.render(sc, cam) } })();
   to3(); vua3(); return T;
+}
+// Ảnh vệ tinh Esri quanh dự án: mức 15 phủ rộng 2,5 km (vịnh, núi), mức 17 quanh 800 m, mức 18 sát dự án. Ô gần tải trước.
+async function veTinh(THREE, sc, r, xong) {
+  let toNuoc = () => { }; try { ({ toNuoc } = await import('/assets/mat-nuoc.js?v=11')) } catch (_) { }
+  const R = 20037508.342789244, la = VT.lat * Math.PI / 180, km = 1 / Math.cos(la), X0 = R * VT.lon / 180, Y0 = R * Math.log(Math.tan(Math.PI / 4 + la / 2));
+  const g = new THREE.Group(); g.rotation.y = VT.goc; g.position.z = VT.z; sc.add(g); const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
+  const nhe = Math.min(innerWidth, innerHeight) < 600, c = Math.cos(VT.goc), s = Math.sin(VT.goc);
+  const lop = (z, lay, y) => { const T = 2 * R / 2 ** z, k = T / km, n = Math.ceil(2600 / k), i0 = Math.floor((X0 + R) / T), j0 = Math.floor((R - Y0) / T), ds = [];
+    for (let i = i0 - n; i <= i0 + n; i++) for (let j = j0 - n; j <= j0 + n; j++) { const a = ((i + .5) * T - R - X0) / km, b = (Y0 - (R - (j + .5) * T)) / km, x = a * c + b * s, w = -a * s + b * c; if (lay(x, w, k)) ds.push({ i, j, a, b, d: Math.hypot(x, w - 60) }) }
+    return ds.sort((p, q) => p.d - q.d).map(o => () => new Promise(ok => tai.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${o.j}/${o.i}`, t => {
+      toNuoc(t, z, o.i, o.j); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(k + .2, k + .2), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, depthWrite: false, fog: true })); m.material.color.setScalar(1.12);
+      m.rotation.x = -Math.PI / 2; m.position.set(o.a, y, o.b); m.renderOrder = z - 40; g.add(m); xong(); ok() }, undefined, ok))) };
+  const viec = [...lop(15, (x, z, k) => Math.hypot(x, z) < 2500 + k, -.6), ...lop(17, (x, z, k) => Math.abs(x) < 800 + k / 2 && Math.abs(z) < 650 + k / 2, -.4), ...(nhe ? [] : lop(18, (x, z, k) => Math.abs(x) < 330 + k / 2 && z > -260 - k / 2 && z < 300 + k / 2, -.2))];
+  const chay = () => { const f = viec.shift(); if (f) f().then(chay) }; for (let i = 0; i < 6; i++) chay();
 }
 function vua3() {                                                   // góc nhìn từ phía biển (Nam)
   if (!T) return; const { cam, ctl } = T, a = cam.aspect, t = Math.tan(cam.fov * Math.PI / 360), n = +$('cut').value, cao = yT(n) + 4;
