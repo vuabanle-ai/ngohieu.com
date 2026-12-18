@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:06 18/12/2026",
+"updated": "16:01 18/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1115,16 +1115,6 @@
 },
 "quy": "Độc quyền VSR"
 },
-"AS70-01": {
-"src": [
-"Mega Realty"
-],
-"dtxd": "274.9",
-"tcbg": "Giãn xây",
-"gia": 12286287738,
-"loai": "Liền kề",
-"dt": "87,6"
-},
 "AS70-24": {
 "src": [
 "KHP"
@@ -1870,6 +1860,16 @@
 }
 ]
 },
+"AS79-21": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 7007833857,
+"loai": "Liền kề",
+"dt": "60"
+},
 "AS79-26": {
 "src": [
 "KHP"
@@ -1921,16 +1921,6 @@
 "dtxd": "150.2",
 "tcbg": "Giãn xây",
 "gia": 5770808068
-},
-"AS79-51": {
-"src": [
-"Mega Realty"
-],
-"dtxd": "189.6",
-"tcbg": "Giãn xây",
-"gia": 7151662142,
-"loai": "Liền kề",
-"dt": "60"
 },
 "AS80-03": {
 "src": [
@@ -2040,6 +2030,16 @@
 "tcbg": "Giãn xây",
 "huong": "Đông Bắc",
 "gia": 5810274748
+},
+"AS80-37": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "185.4",
+"tcbg": "Giãn xây",
+"gia": 7015572468,
+"loai": "Liền kề",
+"dt": "60"
 },
 "AS81-41": {
 "src": [
@@ -2162,7 +2162,6 @@
 },
 "AS82-51": {
 "src": [
-"Mega Realty",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -2176,17 +2175,7 @@
 "tts": 6757000000,
 "vay": 7359000000
 },
-"quy": "Độc quyền VSR",
-"offers": [
-{
-"src": "VSR",
-"gia": 7194899373
-},
-{
-"src": "Mega Realty",
-"gia": 7194899373
-}
-]
+"quy": "Độc quyền VSR"
 },
 "AS83-17": {
 "src": [
@@ -3096,16 +3085,6 @@
 "tts": 8048035511,
 "vay": 8976199285
 }
-},
-"TL11-35": {
-"src": [
-"Mega Realty"
-],
-"dtxd": "159.3",
-"tcbg": "Thô",
-"gia": 6865162351,
-"loai": "Liền kề",
-"dt": "50"
 },
 "TL11-53": {
 "src": [
@@ -4893,6 +4872,16 @@
 "huong": "Tây Nam",
 "gia": 11986405796
 },
+"TL21-19": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "293.9",
+"tcbg": "Thô",
+"gia": 16337950806,
+"loai": "Liền kề",
+"dt": "97"
+},
 "TL3-03": {
 "src": [
 "KHP",
@@ -5971,6 +5960,16 @@
 "tcbg": "Thô",
 "huong": "Tây",
 "gia": 7790120133
+},
+"TL6-79": {
+"src": [
+"Mega Realty"
+],
+"dtxd": "328.3",
+"tcbg": "Thô",
+"gia": 15088777912,
+"loai": "Liền kề",
+"dt": "96"
 },
 "TL6-87": {
 "src": [
@@ -8282,6 +8281,14 @@
 "tcbg": "Giãn xây",
 "gia": 6159026170
 },
+"AS70-01": {
+"loai": "Liền kề",
+"dt": "87,6",
+"gia": 12286287738,
+"since": "18/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
+},
 "AS70-08": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -8640,6 +8647,14 @@
 "dtxd": "145.8",
 "tcbg": "Giãn xây",
 "gia": 6195527822
+},
+"AS79-51": {
+"loai": "Liền kề",
+"dt": "60",
+"gia": 7151662142,
+"since": "18/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
 },
 "AS80-01": {
 "loai": "Liền kề",
@@ -9411,6 +9426,14 @@
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "239.3",
+"tcbg": "Thô"
+},
+"TL11-35": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6865162351,
+"since": "18/12/2026",
+"why": "không còn trên bảng hàng đại lý",
 "tcbg": "Thô"
 },
 "TL12-05": {
