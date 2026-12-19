@@ -90,7 +90,7 @@ const MODERN = z => z === 'TD';
 const HTB = new Set(['HT', 'HT10', 'HT11', 'HT12', 'HT15', 'HT16', 'HT17']);   // khu 3B (Hưng Thịnh - B): LKE, SHA, SL1, ĐL
 // chọn cột mặt đứng / tường hồi / mái theo mẫu nhà từng dãy
 function arch(zone, t, code) { const pre = code.split('-')[0], n = parseInt(code.split('-')[1]) || 0;
-  if (ZMOI.has(zone)) return { f: t === 'S' ? 1 : t === 'Y' ? 0 : 2, s: 3, r: 4, m: '' };   // chưa có mặt đứng mẫu nhà: khối minh họa
+  if (ZMOI.has(zone)) return (t === 'P' || t === 'K') ? { f: 2, s: 3, r: 5, m: 'SL1' } : t === 'S' ? { f: 1, s: 3, r: n % 4 < 2 ? 4 : 14, m: 'SHC' } : { f: 0, s: 3, r: n % 4 < 2 ? 4 : 14, m: (n >> 1) % 3 === 2 ? 'LKE' : 'LKA' };   // chưa có mẫu nhà: minh họa bằng mặt tiền tân cổ điển xen kẽ theo phối cảnh CĐT
   if (zone === 'TD') return { f: t === 'S' ? 9 : 8, s: 11, r: t === 'S' ? 12 : 10, m: t === 'S' ? 'SHB/SHD' : 'LKB' };
   if (HTB.has(pre)) return (t === 'P' || t === 'K') ? { f: 2, s: 3, r: 5, m: t === 'K' ? 'ĐL' : 'SL1' } : { f: 13, s: 3, r: 7, m: t === 'S' ? 'SHA' : 'LKE' };
   return t === 'S' ? { f: 1, s: 3, r: n % 4 < 2 ? 4 : 14, m: 'SHC' } : { f: 0, s: 3, r: n % 4 < 2 ? 4 : 14, m: 'LKA' } }
@@ -204,7 +204,7 @@ const facade = (() => {
     archWin(x0 + 78, 260, 100, 600, '#f6f2ea', '#4f6272') }
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   // ảnh mặt đứng thật của CĐT, cắt TỪNG CĂN theo đúng thứ tự trên bản vẽ (2 hàng dưới của atlas, ô rộng 128px)
-  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=7';
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=8';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -213,7 +213,7 @@ const byCode = new Map();
 const P_ = [], N_ = [], U_ = [], C_ = [];
 const SLOT = {"LKA": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "SHC": [10, 11, 12, 13, 14, 15], "LKE": [16, 17, 18, 19, 20, 21, 22, 23, 24], "SL1": [25, 26], "SHB": [27, 28, 29, 30], "LKB": [45, 46, 47, 48, 49, 50], "SHD": [39, 40, 41, 42, 43, 44]};   // mẫu → các ô ảnh mặt tiền từng căn, theo thứ tự trái → phải trên mặt đứng CĐT
 // mặt đứng trước 13 mẫu nhà điển hình trong booklet CĐT (12/2026): mẫu → [hàng, ô đầu, số ô 128px] trong mat-tien.webp
-const MS = {"LKA.11": [0, 0, 2], "LKB.6": [0, 2, 3], "LKA.10B": [0, 5, 3], "SHA.11": [0, 8, 2], "SHB.6": [0, 10, 3], "SHD.9": [0, 13, 3], "LKA.10": [0, 16, 2], "LKE.9": [0, 18, 2], "LKC.8": [0, 20, 3], "SHB.8": [0, 23, 3], "SHD.8A": [0, 26, 3], "SHC.6": [1, 0, 3], "SL1": [1, 3, 8]};
+const MS_BOOKLET = {"LKA.11": [0, 0, 2], "LKB.6": [0, 2, 3], "LKA.10B": [0, 5, 3], "SHA.11": [0, 8, 2], "SHB.6": [0, 10, 3], "SHD.9": [0, 13, 3], "LKA.10": [0, 16, 2], "LKE.9": [0, 18, 2], "LKC.8": [0, 20, 3], "SHB.8": [0, 23, 3], "SHD.8A": [0, 26, 3], "SHC.6": [1, 0, 3], "SL1": [1, 3, 8]};
 const MAUINFO = {
   'LKA.11': ['LKA.11 mẫu B', 'Liền kề 5×12 m · đất 60 m² · sàn 236,5 m²'], 'LKB.6': ['LKB.6 mẫu H', 'Liền kề 10×12 m · đất 120 m² · sàn 277,8 m²'],
   'LKA.10B': ['LKA.10B mẫu G', 'Liền kề góc 4×12×8×8×5,7 m · đất 88,1 m² · sàn 315,2 m²'], 'SHA.11': ['SHA.11 mẫu B', 'Shophouse 5×12 m · đất 60 m² · sàn 242,5 m²'],
@@ -222,11 +222,8 @@ const MAUINFO = {
   'LKC.8': ['LKC.8 mẫu HA', 'Liền kề 9×16 m · đất 144 m² · sàn 387,1 m²'], 'SHB.8': ['SHB.8 mẫu A', 'Shophouse 6×12 m · đất 72 m² · sàn 290,7 m²'],
   'SHD.8A': ['SHD.8A mẫu A', 'Shophouse 6×15,25 m · đất 91,5 m² · sàn 425,8 m²'], 'SHC.6': ['SHC.6 mẫu A', 'Shophouse 6×18 m · đất 108 m² · sàn 417,9 m²'],
   'SL1': ['SL1 - SL1M', 'Biệt thự song lập 9×20,6 m · đất 184,9 m² · sàn 427,3 m²'] };
-// tỉ lệ chiều cao ảnh tới sàn tầng trên cùng (mặt đứng CĐT: vỉa hè -0,2; tầng 5 +14,3; đỉnh mái theo từng mẫu) → phần trên ảnh ốp lên mái
-const TOPM = { 'LKA.11': 18.8, 'LKB.6': 17.8, 'LKA.10B': 18.8 }, VBI = m => m === 'SL1' ? 11.3 / 14.8 : 14.5 / ((TOPM[m] || 17.5) + .2);
-const IU = (m, a, v) => { const [r, c0, k] = MS[m], g = m === 'SL1' ? ARCH.P.hb / (ARCH.P.hb + ARCH.P.man) : ARCH.Y.hb / (ARCH.Y.hb + ARCH.Y.man), vi = VBI(m);
-  const w = v <= g ? v / g * vi : vi + (v - g) / (1 - g) * (1 - vi);
-  return [(c0 * 128 + 2 + a * (k * 128 - 4)) / (CW_ * NCOL), (2 - r) / 3 - 1 / 3 + (.004 + w * .992) / 3, 1] };
+// mặt tiền 3D: ảnh cắt từ phối cảnh CĐT theo đúng nhịp từng dãy (mỗi dãy xen kẽ các mẫu như phối cảnh), không lặp một mẫu
+const IU = (sl, a, v) => { const r = Math.floor(sl / 30), c = sl % 30; return [(c * 128 + 2 + a * 124) / (CW_ * NCOL), (2 - r) / 3 - 1 / 3 + (.004 + v * .992) / 3, 1] };
 // chọn mẫu nhà cho từng lô theo phân khu, loại, mặt tiền và chiều sâu lô (theo các mẫu điển hình trong booklet CĐT)
 const MAUC = new Map();
 function mauOf(zone, t, code, poly) {
@@ -302,7 +299,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     if (Math.max(...pr) - cut > .8) { const g0 = poly.map(([x, z]) => [X(x), Z(z)]), gd = clipHalf(g0, k.gx, k.gz, cut - .25, false), hs = clipHalf(base, k.gx, k.gz, cut, true);
       if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
       if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
-  let tower = null; const CC = false;   // căn góc Thời Đại nay ốp mặt đứng mẫu LKA.10B / SHD.9 của booklet
+  let tower = null; const CC = zone === 'TD' && CORNER.has(code);
   if (CORNER.has(code) && !PRE.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.dx + (p[1] - cz) * k.dz);
     const ci = sc.indexOf(Math.max(...sc)), nb2 = [], N = base.length;
     const eMin = Math.min(...base.map((p, i) => Math.hypot(base[(i + 1) % N][0] - p[0], base[(i + 1) % N][1] - p[1])).filter(v => v > 1.5)), c = Math.min(3.2, eMin * .38);
@@ -310,9 +307,9 @@ for (const [code, t, poly, zone, dt] of data.lots) {
       nb2.push([p[0] + (a[0] - p[0]) * c / la, p[1] + (a[1] - p[1]) * c / la], [p[0] + (b[0] - p[0]) * c / lb, p[1] + (b[1] - p[1]) * c / lb]) });
     base = nb2 }
   if (CORNER.has(code)) tower = { k: CORNER.get(code) };
-  const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = mauOf(zone, t, code, poly), ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
+  const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = unitSlot(mk, code), mau = mauOf(zone, t, code, poly), ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
     top = CC ? base.map(p => [...p]) : inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
-  const n = base.length; if (sl) MAUC.set(code, sl);
+  const n = base.length; if (mau) MAUC.set(code, mau);
   const bk = (p, q, nx, nz) => quayLung(code, (p[0] + q[0]) / 2 + nx * 1.6 + W / 2, (p[1] + q[1]) / 2 + nz * 1.6 + H / 2);
   if (tower && (zone !== 'TD' || (!PRE.has(code) && parseInt(code.split('-')[1]) % 2))) {   // căn góc: Hưng Thịnh tháp mái chóp đá xám đen; Thời Đại xen kẽ mái chóp tối / mái bằng như phối cảnh CĐT
     const k = tower.k, pr = top.map(p => p[0] * k.dx + p[1] * k.dz), tp = clipHalf(top, k.dx, k.dz, Math.max(...pr) - ax.wid * .95, false);
@@ -321,7 +318,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
   for (let i = 0; i < n; i++) { const p = base[i], q = base[(i + 1) % n]; const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const fl = dx * nz - dz * nx < 0 ? 1 : 0;   // ảnh mặt tiền luôn đọc trái → phải khi nhìn từ ngoài phố
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, img = front && !!sl && !bk(p, q, nx, nz), col = front && !(sl && !img) ? AR.f : AR.s, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : Math.max(1, Math.round(len / (front ? A.bay : 4))), ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, img = front && sl >= 0 && !bk(p, q, nx, nz), col = front && !(sl >= 0 && !img) ? AR.f : AR.s, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : Math.max(1, Math.round(len / (front ? A.bay : 4))), ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, x0 = p[0] + dx * a0, z0 = p[1] + dz * a0, x1 = p[0] + dx * a1, z1 = p[1] + dz * a1;
       quad([x0, 0, z0], [x1, 0, z1], [x1, hb, z1], [x0, hb, z0], [nx, 0, nz], CC ? [CUV(u0, 0), CUV(u1, 0), CUV(u1, vb), CUV(u0, vb)] : img ? [IU(sl, fl, 0), IU(sl, 1 - fl, 0), IU(sl, 1 - fl, vb), IU(sl, fl, vb)] : [[U(col, 0), 0], [U(col, 1), 0], [U(col, 1), 1], [U(col, 0), 1]]) } }
   // mái mansard: mặt nghiêng từ mép thân lên đỉnh lùi vào
@@ -329,7 +326,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const fl = dx * nz - dz * nx < 0 ? 1 : 0;   // ảnh mặt tiền luôn đọc trái → phải khi nhìn từ ngoài phố
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front && !CC ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && !!sl && !bk(p, q, nx, nz), nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1, ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front && !CC ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && sl >= 0 && !bk(p, q, nx, nz), nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1, ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, L = (P, Q, a) => [P[0] + (Q[0] - P[0]) * a, P[1] + (Q[1] - P[1]) * a];
       const b0 = L(p, q, a0), b1 = L(p, q, a1), t1 = L(s2, r, a1), t0 = L(s2, r, a0), c = front ? AR.r : AR.s;
       quad([b0[0], hb, b0[1]], [b1[0], hb, b1[1]], [t1[0], h, t1[1]], [t0[0], h, t0[1]], [nx / nl, ny / nl, nz / nl], CC ? [CUV(u0, vb), CUV(u1, vb), CUV(u1, 1), CUV(u0, 1)] : img ? [IU(sl, fl, vb), IU(sl, 1 - fl, vb), IU(sl, 1 - fl, 1), IU(sl, fl, 1)] : [[U(c, 0), 0], [U(c, 1), 0], [U(c, 1), 1], [U(c, 0), 1]]) } }
