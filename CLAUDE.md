@@ -124,3 +124,9 @@
 - Trang du-an/Noble-Crystal-Tay-Ho: sa bàn là tổng mặt bằng gốc lấy thẳng từ crystaltayho.noblex.vn (không lưu bản sao), 5 nút tòa S1 Luna … S5 Sol Crystal đặt theo tỉ lệ ảnh (mảng `TOA` trong index.html). Ảnh thẻ/og `anh-noble-crystal-tay-ho.jpg` là ảnh tự vẽ.
 - CHƯA có bảng hàng, mặt bằng tầng S5: các link bom.so của đại lý không mở được từ máy chủ lẫn trình duyệt; sheet CHECK ĐL HUONG chưa có tab. Có bảng hàng thì dựng mặt bằng tầng tòa S5 như Masteri Lakeside, không điền số đoán.
 - KHÔNG đưa số tài khoản booking/cọc lên web.
+
+## Noble Crystal Long Biên (19/12/2026)
+- Trang du-an/Noble-Crystal-Long-Bien: sa bàn 3D (canh-3d.js) trên ảnh vệ tinh Esri. Khối 2 tòa CT5 Emirates, CT6 Atlantis trong `toa.json` dò theo tổng mặt bằng chủ đầu tư, đặt khớp 2 hố móng trên ảnh vệ tinh (toạ độ mét quanh `tam` web mercator), thu cho đúng diện tích xây dựng công bố (CT5 7.095 m², CT6 5.585 m²). Tầng 1 – 3 cao 5,9 / 4,5 / 5,1 m theo chủ đầu tư; tầng 4 – 17 dựng minh họa 3,5 m.
+- Nút "Mặt bằng CĐT" hiện ảnh tổng mặt bằng lấy thẳng từ nguồn (không lưu bản sao); ảnh lỗi thì nút tự ẩn. Ảnh thẻ/og `anh-noble-crystal-long-bien.jpg` là ảnh tự vẽ.
+- CHƯA có bảng hàng, mặt bằng tầng: 3 link bom.so anh Hiếu gửi không mở được từ máy làm việc; CHECK ĐL HUONG chưa có tab. Có bảng hàng thì dựng mặt bằng tầng và tô màu căn, không điền số đoán. KHÔNG đưa số tài khoản nhận cọc, số điện thoại hỗ trợ đối tác lên web.
+- Dự án đang xây, chưa có quán, tiện ích hoạt động bên trong nên chưa thêm khu vào /tien-ich/, /am-thuc/.

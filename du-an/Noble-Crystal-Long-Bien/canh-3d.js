@@ -1,0 +1,113 @@
+// Sa bàn 3D Noble Crystal Long Biên trên ảnh vệ tinh Esri.
+// Khối 2 tòa CT5 Emirates, CT6 Atlantis dò theo tổng mặt bằng chủ đầu tư, đặt khớp 2 hố móng trên ảnh vệ tinh, thu cho đúng diện tích xây dựng công bố (CT5 7.095 m², CT6 5.585 m²).
+// Chiều cao khối đế theo chủ đầu tư: tầng 1 cao 5,9 m, tầng 2 cao 4,5 m, tầng 3 cao 5,1 m; tầng 4 – 17 (Sky Villa) dựng minh họa 3,5 m mỗi tầng.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { toNuoc } from '/assets/mat-nuoc.js?v=12';
+const RAD = Math.PI / 180, RR = 20037508.342789244, FH = 3.5;
+const DE = [0, 5.9, 10.4, 15.5];                                     // mặt sàn tầng 1, 2, 3, 4
+export const caoDo = n => n <= 4 ? DE[n - 1] : DE[3] + (n - 4) * FH;  // mặt sàn tầng n
+export const CAO = caoDo(18);                                         // mái tầng 17
+
+const hinh = p => new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));
+const dung = (p, h) => { const g = new THREE.ExtrudeGeometry(hinh(p), { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g };
+const giua = p => { let s = 0, x = 0, y = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = a[0] * b[1] - b[0] * a[1]; s += c; x += (a[0] + b[0]) * c; y += (a[1] + b[1]) * c }); return [x / s / 3, y / s / 3] };
+
+function vanMat(r) {       // mặt đứng một tầng Sky Villa: kính sàn – trần, lan can, bể bơi riêng
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = '#f4f1ea'; x.fillRect(0, 0, 256, 128); x.fillStyle = '#e1dccf'; x.fillRect(0, 108, 256, 20);
+  const kinh = a => { x.fillStyle = '#2f3d47'; x.fillRect(a, 14, 108, 94); x.fillStyle = '#7f9db0'; x.fillRect(a + 4, 18, 48, 86); x.fillStyle = '#6a889b'; x.fillRect(a + 56, 18, 48, 86); x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.moveTo(a + 8, 104); x.lineTo(a + 34, 18); x.lineTo(a + 46, 18); x.lineTo(a + 20, 104); x.fill() };
+  kinh(8); kinh(136); x.fillStyle = '#5fb7d8'; x.fillRect(0, 100, 256, 8); x.fillStyle = '#c9a46a'; x.fillRect(124, 0, 8, 128); x.fillRect(0, 0, 256, 6);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 9, 1 / FH); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
+}
+function vanDe(r) {        // khối đế thương mại: kính cao, khung đồng
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = '#26323a'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#8db0c2'; x.fillRect(6, 10, 54, 112); x.fillStyle = '#7499ad'; x.fillRect(68, 10, 54, 112); x.fillStyle = '#c9a46a'; x.fillRect(0, 0, 128, 8); x.fillRect(62, 0, 4, 128);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 6, 1 / 5); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function chu(dong, o = {}) {
+  dong = [].concat(dong); const h = 64, pad = o.pad ?? 26, c = document.createElement('canvas'), x = c.getContext('2d'), f = i => `800 ${h * (i ? .48 : .62)}px "Be Vietnam Pro",sans-serif`;
+  let w = 0; dong.forEach((t, i) => { x.font = f(i); w = Math.max(w, x.measureText(t).width) }); const lh = h * .66;
+  c.width = Math.ceil(w + pad * 2); c.height = h + 8 + lh * (dong.length - 1);
+  x.fillStyle = o.nen || 'rgba(20,33,61,.92)'; x.beginPath(); x.roundRect(2, 2, c.width - 4, c.height - 4, 18); x.fill();
+  x.fillStyle = o.chu || '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; dong.forEach((t, i) => { x.font = f(i); x.fillText(t, c.width / 2, (h + 8) / 2 + 2 + i * lh) });
+  const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; m.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: m, depthTest: false, depthWrite: false, toneMapped: false, fog: false })), H = (o.cao || 7) * c.height / (h + 8); s.scale.set(H * c.width / c.height, H, 1); s.renderOrder = 9; return s;
+}
+function chuDat(t, goc, cao = 8) {   // tên đường nằm trên mặt đất
+  const c = document.createElement('canvas'), x = c.getContext('2d'), f = '700 56px "Be Vietnam Pro",sans-serif'; x.font = f;
+  c.width = Math.ceil(x.measureText(t).width + 30); c.height = 76; x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 10; x.strokeStyle = 'rgba(0,0,0,.65)'; x.strokeText(t, c.width / 2, 40); x.fillStyle = '#fff'; x.fillText(t, c.width / 2, 40);
+  const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; m.anisotropy = 8;
+  const me = new THREE.Mesh(new THREE.PlaneGeometry(cao * c.width / c.height, cao), new THREE.MeshBasicMaterial({ map: m, transparent: true, depthWrite: false, toneMapped: false }));
+  me.rotation.x = -Math.PI / 2; me.renderOrder = 3; let a = -goc * RAD;
+  const len = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+  if (len.x * .78 + len.z * -.5 > 0) a += Math.PI;   // đầu chữ quay xa camera mặc định (nhìn từ phố Đào Hinh) để đọc xuôi
+  const g = new THREE.Group(); g.rotation.y = a; g.add(me); return g;
+}
+
+export function taoCanh(box, K, { onToa }) {
+  const W = () => box.clientWidth || 1, H = () => box.clientHeight || 1, TAM = K.tam, KM = 1 / Math.cos(K.lat * RAD);
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, W() / H(), 5, 5200);
+  scene.fog = new THREE.Fog(0xdbe4ea, 900, 2400);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xa59f90, 1.9)); const sun = new THREE.DirectionalLight(0xffeccb, 2.3); sun.position.set(220, 300, 160); scene.add(sun);
+  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 40; ctl.maxDistance = 1400; ctl.zoomToCursor = true;
+  let ve = true; const can = () => { ve = true }; ctl.addEventListener('change', can);
+  const lam = o => new THREE.MeshLambertMaterial(o), phang = o => new THREE.MeshBasicMaterial({ toneMapped: false, ...o });
+
+  // ---- nền: ảnh vệ tinh Esri ----
+  const dat = new THREE.Mesh(new THREE.CircleGeometry(2600, 48), phang({ color: 0x77806a })); dat.rotation.x = -Math.PI / 2; dat.position.y = -12; scene.add(dat);
+  const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
+  const o4 = (z, ban, y, lech) => { const T = 2 * RR / 2 ** z, i0 = Math.floor((TAM[0] + RR) / T), j0 = Math.floor((RR - TAM[1]) / T), k = T / KM;
+    for (let i = i0 - ban; i <= i0 + ban; i++) for (let j = j0 - ban; j <= j0 + ban; j++) {
+      const cx = ((i + .5) * T - RR - TAM[0]) / KM, cz = (TAM[1] - (RR - (j + .5) * T)) / KM; if (Math.hypot(cx, cz) > (ban + .75) * k) continue;
+      tai.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`, t => { toNuoc(t, z, i, j); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(k + .2, k + .2), phang({ map: t, color: 0xf2efe8 })); m.rotation.x = -Math.PI / 2; m.position.set(cx, y, cz); m.renderOrder = -lech; scene.add(m); can() }, undefined, () => {}) } };
+  o4(16, 3, -3, 4); o4(18, 2, -.5, 2);
+
+  // ---- ranh dự án và sân vườn mặt đất (minh họa) ----
+  const ranh = K.ranh, sanG = new THREE.Mesh(new THREE.ShapeGeometry(hinh(ranh)), phang({ color: 0x8aa56c, transparent: true, opacity: .55, depthWrite: false })); sanG.rotation.x = -Math.PI / 2; sanG.position.y = .05; scene.add(sanG);
+  const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ranh.map(([x, z]) => new THREE.Vector3(x, .4, z))), new THREE.LineDashedMaterial({ color: 0xe31b23, dashSize: 5, gapSize: 3.5, toneMapped: false }));
+  vien.computeLineDistances(); scene.add(vien);
+  for (const d of K.duong) { const m = chuDat(d.ten, d.g); m.position.set(d.p[0], .6, d.p[1]); scene.add(m) }
+
+  // ---- 2 tòa ----
+  const matDe = lam({ map: vanDe(r) }), matTang = lam({ map: vanMat(r) }), matMai = lam({ color: 0xd9d4c8 }), matVuon = lam({ color: 0x6f9a55 });
+  const T = {}, bam = [];
+  for (const [ma, t] of Object.entries(K.toa)) {
+    const g = new THREE.Group(); g.userData.ma = ma; scene.add(g); const p = t.vien;
+    const de = new THREE.Mesh(dung(p, DE[3]), [matMai, matDe]); g.add(de);
+    const than = new THREE.Mesh(dung(p, CAO - DE[3]), [matMai, matTang]); than.position.y = DE[3]; g.add(than);
+    const vuon = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), matVuon); vuon.rotation.x = -Math.PI / 2; vuon.position.y = CAO + .05; g.add(vuon);
+    const vien2 = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, CAO + .3, z))), new THREE.LineBasicMaterial({ color: 0xc9a46a, toneMapped: false })); g.add(vien2);
+    const [gx, gz] = giua(p), ten = chu([`${ma} · ${t.ten.toUpperCase()}`, '17 tầng · Sky Villa'], { cao: 9 }); ten.position.set(gx, CAO + 14, gz); g.add(ten);
+    de.userData.ma = than.userData.ma = ma; bam.push(de, than);
+    T[ma] = { g, de, than, ten, gx, gz };
+  }
+  const sang = (ma, on) => { const t = T[ma]; if (!t) return; for (const m of [t.de, t.than]) { m.material = on ? [lam({ color: 0xffd23f }), m === t.de ? lam({ map: matDe.map, color: 0xffe8a3 }) : lam({ map: matTang.map, color: 0xffe8a3 })] : [matMai, m === t.de ? matDe : matTang] } can() };
+  let chonMa = null;
+  const chon = ma => { if (chonMa) sang(chonMa, false); chonMa = ma; if (ma) sang(ma, true) };
+
+  // ---- camera ----
+  const nhin = (ma, nhanh) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 0, d = (t ? 260 : 470) * Math.max(1, 1.7 / (W() / H()));
+    const toi = new THREE.Vector3(cx, t ? 30 : 20, cz), tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
+    if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
+    const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
+    const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
+  nhin(null, true);
+
+  // ---- bấm, rê ----
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  const trung = e => { const b = r.domElement.getBoundingClientRect(); v2.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(bam, false)[0]; return h ? h.object.userData.ma : null };
+  let xuong = null;
+  r.domElement.addEventListener('pointerdown', e => { xuong = [e.clientX, e.clientY] });
+  r.domElement.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 6) return; const ma = trung(e); chon(ma); onToa && onToa(ma) });
+  r.domElement.addEventListener('pointermove', e => { if (e.buttons) return; r.domElement.style.cursor = trung(e) ? 'pointer' : '' });
+
+  const doi = () => { cam.aspect = W() / H(); cam.updateProjectionMatrix(); r.setSize(W(), H()); can() };
+  new ResizeObserver(doi).observe(box);
+  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam) }; lap();
+  return { nhin, chon: ma => { chon(ma); if (ma) nhin(ma) }, r };
+}

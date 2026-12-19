@@ -1497,4 +1497,38 @@ dict(
       ('Masteri Lakeside có mấy tòa?','Ba tòa: L1 The Liberty (mã Z34), L2 The Harmony (mã U38) và L3 The Majesty (mã U38A), cao 34 – 38 tầng.'),
       ('Khi nào Masteri Lakeside bàn giao?','Dự kiến bàn giao quý 4/2026.'),
       ('Masteri Lakeside còn hàng chủ đầu tư không?','Theo bảng tầng đại lý ngày 19/12/2026, quỹ chủ đầu tư đã bán hết. Anh chị nhắn Zalo để hỏi căn chuyển nhượng.')]),
+dict(
+ dir='Noble-Crystal-Long-Bien', name='Noble Crystal Long Biên', short='Noble Crystal Long Biên',
+ title='Noble Crystal Long Biên: vị trí, 2 tòa, Sky Villa, chính sách, pháp lý',
+ desc='Tổng quan Noble Crystal Long Bien WorldHotels Residences: 2 tòa Emirates, Atlantis 17 tầng, 413 Sky Villa có vườn và bể bơi riêng, tiện ích, chính sách 12/2026.',
+ img='/du-an/Noble-Crystal-Long-Bien/anh-noble-crystal-long-bien.jpg', alt='Sa bàn 3D Noble Crystal Long Biên, tòa CT5 Emirates và CT6 Atlantis', area='Phúc Đồng, Long Biên, Hà Nội',
+ kv=[('Tên thương mại','Noble Crystal Long Bien WorldHotels Residences'),('Chủ đầu tư','Công ty CP Đầu tư Thái Minh Land, thuộc Sunshine Group (thương hiệu Noble)'),('Quản lý vận hành','Tiêu chuẩn WorldHotels của BWH Hotels'),
+     ('Vị trí','Ô quy hoạch C14 (lô B3/CT5 và B4/CT6), Phúc Đồng, Long Biên, Hà Nội; giáp phố Đào Hinh, Đào Đình Luyện, Nguyễn Minh Châu'),
+     ('Quy mô','28.060 m², 2 tòa 17 tầng: CT5 Emirates và CT6 Atlantis, 2 tầng hầm'),('Sản phẩm','413 Sky Villa 1PN, 3PN, 4PN, mỗi căn có vườn và bể bơi riêng'),
+     ('Tiện ích','Crystal Garden mặt đất, Crystal Plaza thương mại dịch vụ, bể bơi tầng 3'),('Pháp lý','Sở hữu lâu dài với người Việt Nam'),('Khởi công','Tháng 10/2024')],
+ body='''
+<h2>Noble Crystal Long Biên ở đâu?</h2>
+<p>Noble Crystal Long Bien WorldHotels Residences nằm ở ô quy hoạch C14 (lô B3/CT5 và B4/CT6), Phúc Đồng, Long Biên, Hà Nội. Theo tổng mặt bằng chủ đầu tư, dự án giáp phố Đào Hinh và phố Đào Đình Luyện (cùng rộng 30 m) và phố Nguyễn Minh Châu. Xem vị trí hai tòa trên <a href="/du-an/Noble-Crystal-Long-Bien/">sa bàn 3D Noble Crystal Long Biên</a>.</p>
+<h2>Quy mô và hai tòa</h2>
+<p>Dự án rộng 28.060 m², mật độ xây dựng 45%, gồm 2 tòa 17 tầng cách nhau 15 m:</p>
+<ul>
+<li><b>CT5 Emirates</b>: diện tích xây dựng 7.095 m², tổng sàn 80.685 m².</li>
+<li><b>CT6 Atlantis</b>: diện tích xây dựng 5.585 m², tổng sàn 68.130 m².</li>
+</ul>
+<p>Tầng 1 – 3 là khối đế thương mại dịch vụ, tầng 4 – 17 là Sky Villa thông tầng, 2 tầng hầm đỗ xe.</p>
+<h2>Sky Villa</h2>
+<p>Bộ sưu tập 413 Sky Villa gồm căn 1 phòng ngủ (99,64 – 100,54 m²), 3 phòng ngủ (164,65 – 242,08 m²) và 4 phòng ngủ (282,85 – 321,28 m²). Mỗi căn có sân vườn và bể bơi riêng tổng tới 52 m², thang máy riêng đi thẳng vào căn, vận hành theo dịch vụ "One Villa – One Service" chuẩn WorldHotels.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Crystal Garden</b>: sân thể thao đa năng, sân pickleball, hồ nước cảnh quan, sân chơi trẻ em, chòi nghỉ, đường dạo.</li>
+<li><b>Crystal Plaza</b>: trung tâm thương mại, nhà trẻ, bể bơi ngoài trời và trong nhà, Wellness Center có tắm khoáng Onsen, rạp chiếu phim, fitness.</li>
+</ul>
+<h2>Chính sách bán hàng</h2>
+<p>Chính sách tháng 12/2026: hỗ trợ vay tới 70% lãi suất 0%, ân hạn nợ gốc 12 tháng (vay 50% ân hạn 18 tháng); chiết khấu thanh toán tiêu chuẩn 2%, thanh toán sớm 8%; hỗ trợ cho thuê 2% trong 12 tháng; quà nội thất 500 triệu (1PN), 900 triệu (3PN), 1,2 tỷ (4PN); chiết khấu Limited Gift 1%.</p>
+<h2>Pháp lý và tiến độ</h2>
+<p>Chủ đầu tư là Công ty CP Đầu tư Thái Minh Land, thuộc Sunshine Group; ngân hàng bảo trợ MB Bank. Căn hộ sở hữu lâu dài với người Việt Nam, 50 năm với người nước ngoài. Dự án khởi công tháng 10/2024.</p>''',
+ faq=[('Noble Crystal Long Biên ở đâu?','Ở ô quy hoạch C14, Phúc Đồng, Long Biên, Hà Nội, giáp phố Đào Hinh, Đào Đình Luyện và Nguyễn Minh Châu.'),
+      ('Noble Crystal Long Biên có mấy tòa?','2 tòa 17 tầng: CT5 Emirates và CT6 Atlantis, tổng 413 Sky Villa.'),
+      ('Sky Villa Noble Crystal Long Biên rộng bao nhiêu?','Căn 1 phòng ngủ 99,64 – 100,54 m², 3 phòng ngủ 164,65 – 242,08 m², 4 phòng ngủ 282,85 – 321,28 m².'),
+      ('Ai là chủ đầu tư?','Công ty CP Đầu tư Thái Minh Land, thuộc Sunshine Group, phát triển dưới thương hiệu Noble.')]),
 ]

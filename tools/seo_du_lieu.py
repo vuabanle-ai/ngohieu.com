@@ -128,6 +128,8 @@ DU_AN = {
   'Bảng giá căn hộ The CityOn Imperia Ocean City (MIK, Ocean Park 3): tòa A2 601 căn Studio đến Penthouse, bảng tầng, mặt bằng.'),
 '/du-an/Noble-Crystal-Tay-Ho/': ('Noble Crystal Tây Hồ: mặt bằng, tòa S5 Sol Crystal, chính sách', 'Noble Crystal Tây Hồ', 'Noble Crystal Tay Ho WorldHotels Residences',
   'Noble Crystal Tay Ho WorldHotels Residences, Ciputra: tổng mặt bằng 5 tòa, tòa S5 Sol Crystal đang bán, tiện ích, chính sách, tiến độ.'),
+'/du-an/Noble-Crystal-Long-Bien/': ('Noble Crystal Long Biên: sa bàn 3D, 413 Sky Villa, chính sách', 'Noble Crystal Long Biên', 'Noble Crystal Long Bien WorldHotels Residences',
+  'Sa bàn 3D Noble Crystal Long Biên trên ảnh vệ tinh: 2 tòa CT5 Emirates, CT6 Atlantis 17 tầng, 413 Sky Villa có bể bơi riêng, chính sách bán hàng.'),
 }
 
 # Trang chung
