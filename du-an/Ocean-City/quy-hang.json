@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:46 19/12/2026",
+"updated": "09:51 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -7309,7 +7309,7 @@
 {
 "src": "VHS",
 "gia": 27592830543,
-"tcbg": "Thô không thang"
+"tcbg": "Bàn giao thô - không thang"
 }
 ],
 "why": "bảng hàng ghi Check admin"
@@ -7852,7 +7852,7 @@
 {
 "src": "VHS",
 "gia": 17075594386,
-"tcbg": "Liền kề"
+"tcbg": "Bàn giao thô"
 },
 {
 "src": "Novasky",
@@ -7908,7 +7908,7 @@
 {
 "src": "VHS",
 "gia": 23408777979,
-"tcbg": "Thô"
+"tcbg": "Bàn giao thô"
 }
 ],
 "why": "bảng hàng ghi Check admin"
