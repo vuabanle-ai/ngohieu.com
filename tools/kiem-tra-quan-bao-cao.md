@@ -1,5 +1,26 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 19/12/2026
+
+- **Số quán đã kiểm tra:** 210, theo khu: Ecopark 194 · Ocean Park 1: 13 · Ocean Park 2: 1 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 201 quán kiểm tra lần trước hôm 11/12 (đã quá 7 ngày). Các khu khác đã kiểm tra trong 7 ngày qua nên chưa đến hạn.
+- **Kết quả:** 185 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 0 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 17 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ / mở lại:** 8 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City). Không quán nào mở lại. Bareumi Skylake vẫn không thấy trên Google, giữ nhãn tạm nghỉ.
+- **Đã sửa địa chỉ:** không có quán chuyển chỗ.
+- **Thêm giờ mở cửa:** 11 quán Ecopark (9 quán Google ghi mở cả ngày: Cá Lăng Việt Trì 5, Quán nhậu Vườn Dừa, Sun Coffee, Tiệm ăn vặt Mẹ Gấu, Việt Tre Quán, Ẩm Thực Tiến Vua, Quán chè gốc tre, SENHY, Ecochef; Ốc Lơi Phạm 16:00–22:00; Reovang Valley Wine Club mở cả ngày, nghỉ Chủ nhật) · **Thêm toạ độ:** 4 quán (The Island, Reovang, Manwah và Haidilao Vincom Ocean Park) · **Thêm số điện thoại:** 0 (vẫn theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (6 quán)
+- **Skylake (3):** Maeil Coffee (S3); Bread Factory Skylake (S1); D'art Bistro (S2).
+- **Golden River (3):** La Trattoria (Aqua 2); de Anh Cafe & Bistro (biệt thự VIC6); SAKEYA Omakase (Aqua 2).
+- Đã tìm ở 9 khu: Cổ Loa, Nguyễn Chí Thanh, West Point, Skylake, Golden River, Green Bay, Metropolis, D'Capitale, Thăng Long. Cổ Loa, West Point, Green Bay, Metropolis, D'Capitale không thấy quán ăn uống nào còn thiếu. Thăng Long vẫn chưa có quán trong khu (kết quả ra Thăng Long Victory, dự án khác).
+- **Không thêm vì Google ghi đóng cửa:** GoGi House, Al Fresco's, Nét Huế, Daruma, T Coffee (Vincom Nguyễn Chí Thanh, đóng vĩnh viễn); LAB Cafe (Metropolis, đóng vĩnh viễn); BAOYU Lẩu Trùng Khánh (Metropolis, tạm đóng); Phở Khánh 1991 (Golden River, tạm đóng); River Garden BBQ, The Kitchen Garden (Golden River, đóng vĩnh viễn).
+- **Chưa thêm vì chưa chắc:** Maison K (Aqua 3 Golden River, chưa có giờ và đánh giá); Vier Dining (52 Riverview 4, có thể trùng Vier Lounge); Papaya Coffee and Food (S3 Skylake, Google xếp loại chung cư).
+
+### Không xác định được trên Google (giữ nguyên)
+- **Ecopark:** AB Sushi (ra Kanbe Sushi); Bún Bò Huế (ra Tiệm bún bò ngon đã đóng vĩnh viễn nhưng tên không khớp, chưa ẩn); Lẩu cua đồng (ra Nhà hàng Nam Dương đã có); Nướng Lẩu Eco; Phúc Long (Thảo Nguyên, kết quả gần nhất là quán Phố Trúc cách 1,3 km); Chè Ngọc Thạch (Google có "Ngoc Thach Quan" đóng vĩnh viễn nhưng cách 315 m, anh xem giúp); Tiệm Cháo BaBuu (Google ghi ở Văn Giang, ngoài khu); Ciao Cafe; Đắk Hà Cafe; Nhà Hàng Độ Tươi; Oho Coffee & Camping BBQ; Olive Cafe.
+- **Ocean Park 1:** Phở gà S2.09 (ra Phở gà VM17, quán khác); Quán Bún ốc Ngon; Cơm Bao Cấp 1993s; Gà chiên Hee Mang. **Skylake:** Bareumi.
+
 ## Lần chạy 18/12/2026
 
 - **Số quán đã kiểm tra:** 10 (mọi quán khác đã kiểm tra trong 7 ngày qua), theo khu: Ecopark 5 · Ocean Park 1: 2 · Ocean Park 2: 1 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 1 quán mới thêm hôm qua (Oola Ecopark). Ngoài ra khớp thêm toạ độ cho 2 quán cũ ở Ocean Park 1 khi tìm quán mới.
