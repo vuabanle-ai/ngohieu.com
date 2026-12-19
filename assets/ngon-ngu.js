@@ -146,7 +146,7 @@ window.NN = (function () {
     xemquan: ['Xem quán →', 'See places →', '보기 →', '查看 →', '見る →'],
     // ===== tiện ích =====
     ti_h1: ['Tiện ích {k}', '{k} services', '{k} 생활 편의시설', '{k} 生活服务', '{k} 生活サービス'],
-    ti_tag: ['Tiện ích cùng Ngô Hiếu – Có “hiếu” với nhà', 'Local services guide by Ngô Hiếu', 'Ngô Hiếu의 생활 편의 안내', 'Ngô Hiếu 生活服务指南', 'Ngô Hiếu の生活サービスガイド'],
+    ti_tag: ['Tiện ích cùng Chợ Dự Án', 'Local services guide by Chợ Dự Án', 'Chợ Dự Án 생활 편의 안내', 'Chợ Dự Án 生活服务指南', 'Chợ Dự Án の生活サービスガイド'],
     ti_intro: ['', 'Laundry, car wash, supermarkets, pharmacies, spas, banks… around {k}. Tap 📍 Directions to get there, 🔗 Share link to send it. Names and addresses stay in Vietnamese so drivers can find them.', '{k} 주변의 세탁소, 세차, 마트, 약국, 스파, 은행 등. 📍 길찾기로 찾아가고 🔗 링크 공유로 보내세요. 가게 이름과 주소는 기사님이 찾기 쉽도록 베트남어로 표시합니다.', '{k} 周边的洗衣、洗车、超市、药店、水疗、银行等。点 📍 导航前往，点 🔗 分享链接发送。店名和地址保留越南语，方便司机找到。', '{k} 周辺のクリーニング、洗車、スーパー、薬局、スパ、銀行など。📍 道案内で行き方を、🔗 リンク共有で送信できます。店名と住所は、ドライバーが探しやすいようベトナム語のまま表示します。'],
     ti_dk_b: ['', 'Own a shop or service here?', '이 지역에서 가게나 서비스를 운영하시나요?', '您在本区经营店铺或服务吗？', 'このエリアでお店やサービスを営んでいますか？'],
     ti_dk_s: ['', 'Register for free: add hours, photos and prices so residents can find you →', '무료 등록: 영업시간·사진·가격을 올려 주민들이 찾을 수 있게 하세요 →', '免费登记：添加营业时间、照片和价格，让居民找到您 →', '無料登録：営業時間・写真・料金を載せて住民に見つけてもらいましょう →'],

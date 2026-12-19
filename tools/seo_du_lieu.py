@@ -126,7 +126,7 @@ DU_AN = {
 
 # Trang chung
 TRANG = {
-'/': ('Ngô Hiếu: bảng giá, quỹ căn, sa bàn 3D dự án Vinhomes, MIK',
+'/': ('Chợ Dự Án – bảng giá, quỹ căn, sa bàn 3D dự án Vinhomes, MIK',
   'Bảng giá, quỹ căn, sa bàn 3D từng căn các dự án Vinhomes Ocean Park 2, 3, Cổ Loa, Cần Giờ, King Park, Masterise, MIK. Cập nhật hằng ngày.'),
 '/du-an/': ('Dự án Vinhomes, MIK, Masterise: bảng giá, quỹ căn, sa bàn 3D',
   'Danh sách dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda: bảng giá, quỹ căn, mặt bằng và sa bàn 3D từng căn, cập nhật hằng ngày.'),
@@ -138,7 +138,7 @@ TRANG = {
   'Danh bạ quán ăn, nhà hàng, cà phê ở Ecopark và các khu Vinhomes Hà Nội: món ngon, giờ mở cửa, số điện thoại, bản đồ chỉ đường.'),
 '/tien-ich/': ('Tiện ích Ecopark, khu đô thị Vinhomes: giặt là, siêu thị, spa',
   'Danh bạ tiện ích Ecopark và các khu Vinhomes Hà Nội: giặt là, siêu thị, nhà thuốc, spa, gym, ngân hàng, sửa chữa, giờ mở cửa, chỉ đường.'),
-'/am-thuc/dang-ky-quan/': ('Đăng ký quán ăn miễn phí ở Ecopark, Vinhomes | Ngô Hiếu',
+'/am-thuc/dang-ky-quan/': ('Đăng ký quán ăn miễn phí ở Ecopark, Vinhomes | Chợ Dự Án',
   'Chủ quán ăn, cà phê, cửa hàng ở Ecopark và các khu Vinhomes đăng ký miễn phí: tên quán, menu, ảnh, giờ mở cửa, bản đồ chỉ đường.'),
 '/chinh-sach-bao-mat/': ('Chính sách bảo mật thông tin | choduan.com',
   'Chính sách bảo mật của choduan.com: cách web đếm lượt truy cập, dùng Google Analytics vào việc gì và cách anh chị tắt, xoá dữ liệu.'),
