@@ -117,28 +117,29 @@ dict(
  desc='Tổng quan Vinhomes King Park, Kinh Bắc, Bắc Ninh: 268,8ha bên sông Cầu, sân golf, phân khu Thời Đại, Hưng Thịnh, mặt bằng và thông tin mở bán.',
  img='/du-an/Vinhomes-King-Park/anh-king-park.jpg', area='Phường Kinh Bắc, Bắc Ninh',
  kv=[('Tên thương mại','Vinhomes King Park'),('Tên pháp lý','Khu đô thị mới phía Tây Bắc thành phố Bắc Ninh – Khu 1'),
-     ('Chủ đầu tư','Liên danh nhà đầu tư do Tập đoàn Vingroup đại diện · Đối tác chiến lược: MIK Group'),
-     ('Vị trí','Phường Kinh Bắc, tỉnh Bắc Ninh – giáp sông Cầu, bán đảo Hòa Long'),('Quy mô','268,8 ha (gần 270ha), khoảng 31.500 dân'),
-     ('Tổng vốn đầu tư','Hơn 41.000 tỷ đồng'),('Khởi công','16/9/2026'),('Hình thức sở hữu','Nhà thấp tầng sở hữu lâu dài')],
+     ('Chủ đầu tư','Liên danh Tập đoàn Vingroup – Thanh Bình – Cuộc Sống Mới – Phú Thọ Land, Vingroup đứng đầu · Đồng kiến tạo: MIK Group'),
+     ('Vị trí','Phường Kinh Bắc, tỉnh Bắc Ninh – giáp sông Cầu, bán đảo Hòa Long'),('Quy mô','268,8 ha, 31.436 dân, 4.222 căn thấp tầng, 7 phân khu'),
+     ('Tổng vốn đầu tư','41.270 tỷ đồng'),('Khởi công','16/9/2026 · hoàn thành dự án 2032'),('Hình thức sở hữu','Nhà thấp tầng sở hữu lâu dài'),
+     ('Pháp lý','Chấp thuận đầu tư 24/01/2025 · Quy hoạch 1/500 20/05/2026 · Giao đất đợt 1 (112 ha) 20/08/2026')],
  body='''
 <h2>Vinhomes King Park ở đâu?</h2>
 <p>Vinhomes King Park nằm ở phía Bắc phường Kinh Bắc, tỉnh Bắc Ninh. Dự án giáp sông Cầu và ôm trọn bán đảo Hòa Long, nên có nhiều mặt nước và không khí thoáng. Từ dự án đi các khu hành chính, khu công nghiệp và các di tích văn hóa của vùng Kinh Bắc khá thuận tiện. Đây là đại đô thị thứ hai của Vingroup tại Bắc Ninh, sau Vinhomes Bắc Ninh.</p>
 
 <h2>Quy mô và quy hoạch</h2>
-<p>Dự án rộng 268,8ha (gần 270ha), tổng vốn đầu tư hơn 41.000 tỷ đồng, quy mô khoảng 31.500 dân. Mật độ xây dựng chưa tới 20%. Gần 57ha dành cho cây xanh, mặt nước và hơn 70ha cho quần thể thể thao. Toàn bộ bán đảo Hòa Long được làm thành không gian sinh thái và thể thao. Dự án khởi công ngày 16/9/2026.</p>
-<p>Toàn dự án có khoảng 4.222 căn thấp tầng chia nhiều phân khu. Hai phân khu đầu tiên là <b>Thời Đại</b> và <b>Hưng Thịnh</b> với 1.210 căn, đã có mặt bằng từng căn. Các phân khu Văn Hiến, Vinh Hoa, Phú Quý, Lâm Viên, Cát Tường sẽ ra hàng sau.</p>
+<p>Dự án rộng 268,8ha, tổng vốn đầu tư 41.270 tỷ đồng, quy mô 31.436 dân. Đất ở chỉ chiếm 18,5% diện tích; tổng cây xanh 101,69ha và mặt nước 27,26ha. Toàn bộ bán đảo Hòa Long được làm thành không gian sinh thái và thể thao. Dự án khởi công ngày 16/9/2026, dự kiến hoàn thành năm 2032.</p>
+<p>Toàn dự án có 4.222 căn thấp tầng chia 7 phân khu. Hai phân khu đầu tiên là <b>Thời Đại</b> (535 căn: 334 liền kề, 201 shophouse) và <b>Hưng Thịnh</b> (675 căn: 523 liền kề, 139 shophouse, 12 song lập, 1 đơn lập), đã có mặt bằng từng căn. Các phân khu Vinh Hoa, Phú Quý, Lam Viên, Văn Hiến, Cát Tường sẽ ra hàng sau.</p>
 <p>Trên <a href="/du-an/Vinhomes-King-Park/">sa bàn 3D Vinhomes King Park</a>, anh chị xem được mã căn, diện tích và vị trí từng lô của Thời Đại và Hưng Thịnh trên tổng mặt bằng 268,8ha.</p>
 
 <h2>Tiện ích nổi bật</h2>
 <ul>
-<li><b>Quần thể thể thao hơn 70ha</b> trên bán đảo Hòa Long, có sân golf do Vinpearl Golf vận hành và quảng trường quốc tế.</li>
-<li><b>Gần 57ha cây xanh, mặt nước</b>: hồ cảnh quan, công viên Thủy Viên, đại công viên nước và 26 vườn chủ đề nội khu.</li>
-<li>Trường Vinschool 2,1ha (mầm non và liên cấp), bệnh viện Vinmec, trung tâm thương mại Vincom Center.</li>
+<li><b>Sân golf khoảng 90ha</b> trên đảo trung tâm tại bán đảo Hòa Long, bao quanh là mặt nước, dự kiến Vinpearl Golf vận hành.</li>
+<li><b>Hơn 100 tiện ích</b>: 65 sân thể thao, 4 bể bơi ngoài trời, 13 sân gym, 14 sân chơi trẻ em, 8 vườn BBQ, công viên nước; 36 lô công viên khoảng 27,31ha, chuỗi công viên ven kênh khoảng 9,84ha.</li>
+<li>Trường Vinschool mầm non 0,82ha và liên cấp 1,3ha, phòng khám đa khoa Vinmec.</li>
 <li>Các trục đại lộ rộng: Đại lộ Di Sản 40m, Tinh Hoa 32m, Thịnh Vượng 35m, Lam Viên 32m.</li>
 </ul>
 
 <h2>Loại hình sản phẩm</h2>
-<p>Vinhomes King Park tập trung vào nhà thấp tầng: liền kề, nhà phố thương mại (shophouse) và biệt thự, sở hữu lâu dài. Ngoài ra dự án còn có chung cư hỗn hợp, khối thương mại dịch vụ, giáo dục và y tế.</p>
+<p>Vinhomes King Park tập trung vào nhà thấp tầng: liền kề, nhà phố thương mại (shophouse) và biệt thự, sở hữu lâu dài, bàn giao thô móng cọc. Ngoài ra có các lô thương mại dịch vụ, giáo dục và y tế; dự án không có nhà ở xã hội và tái định cư. Xem thêm <a href="/du-an/Vinhomes-King-Park/#hoi-dap">hỏi đáp chi tiết của chủ đầu tư</a>.</p>
 
 <h2>Giá khảo sát và chính sách bán hàng</h2>
 <p>Tại sự kiện ra mắt tháng 12/2026, chủ đầu tư công bố giá khảo sát phân khu Thời Đại và Hưng Thịnh: căn 60m² chỉ từ 6,8 tỷ đồng, căn 72–74m² chỉ từ 7,9 tỷ đồng. Giá đã gồm VAT, chính sách bán hàng và chi phí xây dựng, chưa gồm kinh phí bảo trì, và không áp dụng cho căn góc, áp góc, xẻ khe.</p>
@@ -154,7 +155,9 @@ dict(
 ''' + ZALO + '''">nhắn Zalo</a>.</p>
 ''',
  faq=[('Vinhomes King Park ở đâu?','Ở phía Bắc phường Kinh Bắc, tỉnh Bắc Ninh, giáp sông Cầu và bán đảo Hòa Long.'),
-      ('Vinhomes King Park rộng bao nhiêu?','268,8ha (gần 270ha), tổng vốn đầu tư hơn 41.000 tỷ đồng, khoảng 31.500 dân.'),
+      ('Vinhomes King Park rộng bao nhiêu?','268,8ha, tổng vốn đầu tư 41.270 tỷ đồng, 31.436 dân, 4.222 căn thấp tầng chia 7 phân khu.'),
+      ('Chủ đầu tư Vinhomes King Park là ai?','Liên danh do Tập đoàn Vingroup đứng đầu, gồm Thanh Bình, Cuộc Sống Mới và Phú Thọ Land; MIK Group đồng kiến tạo.'),
+      ('Vinhomes King Park và dự án Hòa Long có phải một?','Là một. Hòa Long là tên địa danh và tên dự án trong tài liệu giai đoạn đầu; tên pháp lý là Khu đô thị mới phía Tây Bắc thành phố Bắc Ninh (Khu 1).'),
       ('Giá Vinhomes King Park bao nhiêu?','Theo giá khảo sát chủ đầu tư công bố tháng 12/2026, phân khu Thời Đại và Hưng Thịnh: căn 60m² từ 6,8 tỷ, căn 72–74m² từ 7,9 tỷ (đã gồm VAT và chi phí xây dựng, không gồm căn góc, áp góc, xẻ khe).'),
       ('Vinhomes King Park có chính sách gì?','Quà tặng Early Bird 100 triệu, thanh toán sớm chiết khấu 8% (quỹ giãn xây: 8% giá trị đất), vay ngân hàng tối đa 70% lãi suất 0% trong 18–36 tháng, quỹ căn giãn xây 18 tháng.'),
       ('Vinhomes King Park và Vinhomes Bắc Ninh có khác nhau không?','Khác nhau. Vinhomes Bắc Ninh là dự án trước đó của Vingroup tại Bắc Ninh; Vinhomes King Park là đại đô thị thứ hai, quy mô gần 270ha bên sông Cầu.')]),
