@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html class="bc-html" lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noble Palace Long Biên: sa bàn 172 lô, mặt bằng Venus, Artemis</title>
+<meta name="description" content="Sa bàn Noble Palace Long Biên của Sunshine Group: 172 lô biệt thự song lập phân khu Venus, Artemis, mã lô, diện tích đất, diện tích xây dựng từng lô.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="sa-ban.css?v=1">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<style>#khung,#map{background:#e3e7e2}</style>
+<!-- SEO -->
+<!-- /SEO -->
+</head>
+<body class="bc bc-c">
+<header class="top"><h1 class="brand">NOBLE PALACE<br>LONG BIÊN</h1>
+<nav aria-label="Các phần trên trang"><a href="#sa-ban">Sa bàn</a><a href="#tong-quan">Tổng quan</a><a href="#phan-khu">Phân khu</a><a href="#san-pham">Sản phẩm</a><a href="#vi-tri">Vị trí</a><a href="#phap-ly">Pháp lý</a><a href="#hoi-dap">Hỏi đáp</a><a href="#danh-sach">172 lô</a></nav>
+<form id="f"><input id="q" placeholder="Mã lô, ví dụ V1-05A" aria-label="Tìm mã lô" autocomplete="off"><button>Tìm</button></form></header>
+<main>
+<section class="sb" id="sa-ban" aria-label="Sa bàn Noble Palace Long Biên">
+<div id="khung"><div id="map"></div>
+<div id="ct"><div class="nh"><button type="button" id="bV" class="on">Venus</button><button type="button" id="bA">Artemis</button><button type="button" id="bTk">Cả hai khu</button></div>
+<div class="nh"><button type="button" id="bf">Phóng to</button></div></div></div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div id="panel" class="bc-tt">
+<div id="card" aria-live="polite"></div>
+<div><h3>Lọc lô</h3><div class="chips" id="pk" role="group" aria-label="Phân khu"></div><div class="chips" id="dt" role="group" aria-label="Diện tích đất"></div><div class="chips" id="tt" role="group" aria-label="Tình trạng"></div><p id="kq" class="mut" aria-live="polite" style="margin:0"></p><p id="capNhat" class="mut" style="margin:4px 0 0"></p></div>
+</div></section>
+
+<section class="sec" id="tong-quan"><h2>172 dinh thự song lập của Sunshine Group giữa Long Biên</h2>
+<div class="so"><div><b>172 lô</b><span>biệt thự song lập</span></div><div><b>2 phân khu</b><span>Venus 80 lô, Artemis 92 lô</span></div><div><b>116,6 – 465,1 m²</b><span>diện tích đất từng lô</span></div><div><b>216,8 – 690,5 m²</b><span>tổng diện tích xây dựng</span></div></div>
+<div class="hai"><table><tbody>
+<tr><th scope="row">Tên dự án</th><td>Noble Palace Long Biên (Noble Palace Long Bien)</td></tr>
+<tr><th scope="row">Phát triển</th><td>Sunshine Group, dòng sản phẩm hàng hiệu Noble</td></tr>
+<tr><th scope="row">Vị trí</th><td>Giữa các đường Đào Thế Tuấn, Đào Hinh, Nguyễn Minh Châu, Đào Đình Luyện và phố Việt Hưng, Long Biên, Hà Nội</td></tr>
+<tr><th scope="row">Quy mô</th><td>Hơn 4 ha, 172 lô biệt thự song lập</td></tr>
+<tr><th scope="row">Phân khu</th><td>Venus (phía tây đường Đào Hinh) và Artemis (phía đông, quanh vườn Verona Garden)</td></tr>
+<tr><th scope="row">Đặc điểm</th><td>100% căn có bể bơi riêng và vườn riêng</td></tr>
+<tr><th scope="row">Tiến độ</th><td>Tháng 7/2026: 100% căn đã cất nóc, đang hoàn thiện mặt ngoài, cảnh quan, vỉa hè</td></tr>
+<tr><th scope="row">Bàn giao</th><td>Từ quý 3/2026, kèm thủ tục cấp sổ đỏ</td></tr>
+</tbody></table>
+<div><h3>Số lô theo phân khu</h3><div class="scroll" id="coCau"></div><p class="mut" style="margin-top:8px">Đếm từng mã lô trên mặt bằng phân khu Venus và Artemis của chủ đầu tư.</p></div></div></section>
+
+<section class="sec x" id="phan-khu"><h2>Hai phân khu Venus và Artemis</h2>
+<div class="khu4">
+<article><h3>Venus · 80 lô</h3><p>Diện tích đất phân khu 12.197 m², tổng diện tích sàn 24.000 m². Bốn khối nhà giữa các đường Venus 2, 4, 5, 6, giới hạn bởi phố Việt Hưng, đường Nguyễn Minh Châu, Đào Hinh và Đào Thế Tuấn.</p><p class="mut">Dãy V1 đến V7. Phần lớn lô có 148 – 165,5 m² đất.</p><button type="button" data-pk="v">Xem Venus trên sa bàn</button></article>
+<article><h3>Artemis · 92 lô</h3><p>Diện tích đất phân khu 15.090 m², tổng diện tích sàn 28.200 m². Các dãy bao quanh vườn thượng uyển Verona Garden, giữa đường Đào Hinh, Đào Thế Tuấn, Đào Đình Luyện và kênh cảnh quan.</p><p class="mut">Dãy A1 đến A6. Phần lớn lô có khoảng 150 m² đất, lô góc lớn nhất A5-09 rộng 465,1 m².</p><button type="button" data-pk="a">Xem Artemis trên sa bàn</button></article>
+</div></section>
+
+<section class="sec" id="san-pham"><h2>Sản phẩm: biệt thự song lập có bể bơi riêng</h2>
+<div class="hai l"><div class="scroll"><table><thead><tr><th>Nhóm lô</th><th class="n">Số lô</th><th class="n">Đất</th><th class="n">Tổng DTXD</th></tr></thead><tbody id="nhomLo"></tbody></table></div>
+<div><p>Mọi lô là biệt thự song lập. Diện tích đất và tổng diện tích xây dựng của từng lô chép đúng số in trên mặt bằng phân khu của chủ đầu tư, xem trên sa bàn hoặc bảng 172 lô bên dưới.</p><p>Theo thông tin chủ đầu tư công bố, 100% căn có bể bơi và vườn riêng, mỗi căn có không gian đa năng. Mặt tiền, số tầng và mẫu nhà từng lô cần đối chiếu bộ tài liệu bán hàng.</p><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi quỹ lô và chính sách qua Zalo</a></div></div></section>
+
+<section class="sec x" id="vi-tri"><h2>Vị trí trung tâm Long Biên</h2>
+<p style="max-width:85ch">Dự án nằm giữa các đường Đào Thế Tuấn, Đào Hinh, Nguyễn Minh Châu, Đào Đình Luyện và phố Việt Hưng, Long Biên, Hà Nội. Bên cạnh là hai dự án cùng Sunshine Group: Noble Crystal Long Bien và Sunshine Green Iconic, gần khu đô thị Vinhomes Riverside.</p>
+<p style="max-width:85ch">Đường Đào Hinh và Đào Đình Luyện rộng 30 m, đường Đào Thế Tuấn 15 m. Trong khu có các đường nội bộ Venus 2 đến Venus 6 (10 – 15 m) và Artemis 2 đến Artemis 6 (13 – 15,5 m).</p>
+<a class="nut r" href="https://www.google.com/maps/search/?api=1&query=Noble+Palace+Long+Bi%C3%AAn" target="_blank" rel="noopener">Xem trên Google Maps</a></section>
+
+<section class="sec" id="phap-ly"><h2>Pháp lý, tiến độ và giao dịch</h2>
+<ul style="margin:0 0 10px;padding-left:20px;max-width:85ch">
+<li>Chủ đầu tư công bố bàn giao từ quý 3/2026 cùng thủ tục cấp sổ đỏ từng căn (tin tháng 7/2026).</li>
+<li>Tháng 7/2026, 100% căn đã cất nóc, đang hoàn thiện mặt ngoài, cảnh quan, công viên và vỉa hè.</li>
+<li>Hồ sơ pháp lý gốc, chính sách bán hàng, quy trình giao dịch và biểu mẫu đang chờ bộ tài liệu của chủ đầu tư. Trang sẽ cập nhật ngay khi có.</li>
+</ul>
+<p class="mut" style="max-width:85ch;margin:0">Trước khi đặt cọc nên xem hợp đồng mẫu, tiến độ thanh toán và giấy tờ pháp lý của đúng lô định mua.</p></section>
+
+<section class="sec x" id="hoi-dap"><h2>Hỏi đáp nhanh</h2>
+<div class="khu4">
+<article><h3>Noble Palace Long Biên có bao nhiêu căn?</h3><p>172 lô biệt thự song lập: phân khu Venus 80 lô, phân khu Artemis 92 lô.</p></article>
+<article><h3>Diện tích mỗi căn bao nhiêu?</h3><p>Đất từ 116,6 m² (V7-01) đến 465,1 m² (A5-09). Tổng diện tích xây dựng từ 216,8 m² đến 690,5 m². Phần lớn lô rộng 148 – 166 m² đất.</p></article>
+<article><h3>Khi nào bàn giao?</h3><p>Chủ đầu tư công bố bàn giao từ quý 3/2026, kèm thủ tục cấp sổ đỏ.</p></article>
+<article><h3>Đã có bảng giá chưa?</h3><p>Chưa có bảng hàng. Sa bàn sẽ hiện giá và tình trạng từng lô khi có quỹ căn.</p></article>
+</div></section>
+
+<section class="sec" id="danh-sach"><h2>Danh sách 172 lô</h2><p class="mut">Bấm mã lô để xem vị trí trên sa bàn, bấm tiêu đề cột để sắp xếp. Bộ lọc của sa bàn cũng áp dụng cho bảng này.</p><div id="bang"></div></section>
+<section id="taiLieu"></section>
+<section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Mã lô, diện tích đất và tổng diện tích xây dựng chép từ mặt bằng phân khu Venus và Artemis của chủ đầu tư, giữ nguyên số in trên sơ đồ. Sơ đồ Venus in trùng mã ở 5 lô đầu dãy giáp đường Venus 5 (in V4-06, V4-08, V4-08A, V4-09, V4-10 như dãy đối diện), sa bàn đánh lại thành V5-06, V5-08, V5-08A, V5-09, V5-10 theo thứ tự dãy. Đường, kênh, vườn trên sa bàn vẽ giản lược. Thông số chính thức theo hợp đồng và sổ của từng căn.</p></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="module" src="sa-ban.js?v=1"></script>
+<script type="module">
+const D = await fetch('du-lieu.json?v=1').then(r => r.json()), f = s => parseFloat(s.replace(',', '.')), v = x => x.toLocaleString('vi-VN');
+const nhom = [['Venus · lô thường', c => c.pk === 'v' && f(c.d) < 170], ['Venus · lô góc, lô lớn', c => c.pk === 'v' && f(c.d) >= 170], ['Artemis · lô thường', c => c.pk === 'a' && f(c.d) < 170], ['Artemis · lô góc, lô lớn', c => c.pk === 'a' && f(c.d) >= 170]];
+document.getElementById('nhomLo').innerHTML = nhom.map(([t, k]) => { const ds = D.can.filter(k), d = ds.map(c => f(c.d)), x = ds.map(c => f(c.x)); return `<tr><td>${t}</td><td class="n">${ds.length}</td><td class="n">${v(Math.min(...d))} – ${v(Math.max(...d))} m²</td><td class="n">${v(Math.min(...x))} – ${v(Math.max(...x))} m²</td></tr>` }).join('');
+</script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=6"></script>
+</body>
+</html>
