@@ -77,24 +77,35 @@ export function taoCanh(box, K, { onToa }) {
 
   // ---- 2 tòa ----
   const matDe = lam({ map: vanDe(r) }), matTang = lam({ map: vanMat(r) }), matMai = lam({ color: 0xd9d4c8 }), matVuon = lam({ color: 0x6f9a55 });
+  // từng tầng một khối riêng để cắt tầng: tầng 1 – 3 khối đế, tầng 4 – 17 Sky Villa
+  const matTop = lam({ color: 0xe9e4d8 }), matSang = lam({ color: 0xffd23f }), matSangMat = lam({ map: matTang.map, color: 0xffe08a }), matDeSang = lam({ map: matDe.map, color: 0xffe8a3 });
   const T = {}, bam = [];
   for (const [ma, t] of Object.entries(K.toa)) {
-    const g = new THREE.Group(); g.userData.ma = ma; scene.add(g); const p = t.vien;
-    const de = new THREE.Mesh(dung(p, DE[3]), [matMai, matDe]); g.add(de);
-    const than = new THREE.Mesh(dung(p, CAO - DE[3]), [matMai, matTang]); than.position.y = DE[3]; g.add(than);
+    const g = new THREE.Group(); g.userData.ma = ma; scene.add(g); const p = t.vien, tang = [];
+    for (let i = 1; i <= 17; i++) {
+      const y0 = caoDo(i), h = caoDo(i + 1) - y0 - (i > 3 ? .25 : 0), m = new THREE.Mesh(dung(p, h), [matTop, i <= 3 ? matDe : matTang]);
+      m.position.y = y0; m.userData = { ma, i }; g.add(m); tang.push(m); bam.push(m);
+    }
     const vuon = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), matVuon); vuon.rotation.x = -Math.PI / 2; vuon.position.y = CAO + .05; g.add(vuon);
     const vien2 = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, CAO + .3, z))), new THREE.LineBasicMaterial({ color: 0xc9a46a, toneMapped: false })); g.add(vien2);
     const [gx, gz] = giua(p), ten = chu([`${ma} · ${t.ten.toUpperCase()}`, '17 tầng · Sky Villa'], { cao: 9 }); ten.position.set(gx, CAO + 14, gz); g.add(ten);
-    de.userData.ma = than.userData.ma = ma; bam.push(de, than);
-    T[ma] = { g, de, than, ten, gx, gz };
+    const nhanT = new THREE.Group(); g.add(nhanT);
+    T[ma] = { g, tang, vuon, vien2, ten, nhanT, gx, gz, p };
   }
-  const sang = (ma, on) => { const t = T[ma]; if (!t) return; for (const m of [t.de, t.than]) { m.material = on ? [lam({ color: 0xffd23f }), m === t.de ? lam({ map: matDe.map, color: 0xffe8a3 }) : lam({ map: matTang.map, color: 0xffe8a3 })] : [matMai, m === t.de ? matDe : matTang] } can() };
-  let chonMa = null;
-  const chon = ma => { if (chonMa) sang(chonMa, false); chonMa = ma; if (ma) sang(ma, true) };
-
+  let chonMa = null, catT = null;
+  const ve2 = () => { for (const [ma, t] of Object.entries(T)) {
+      const cat = ma === chonMa && catT ? catT : 0, on = ma === chonMa;
+      t.tang.forEach((m, k) => { const i = k + 1; m.visible = !cat || i <= cat;
+        m.material = cat && i === cat ? [matSang, matSangMat] : on && !cat ? [matTop, i <= 3 ? matDeSang : matSangMat] : [matTop, i <= 3 ? matDe : matTang] });
+      t.vuon.visible = t.vien2.visible = !cat; t.ten.visible = !cat;
+      t.nhanT.visible = !!cat;
+    } can() };
+  const chon = ma => { chonMa = ma; catT = null; ve2() };
+  const datTang = (ma, i, ten) => { chonMa = ma; catT = i; ve2(); const t = T[ma]; if (!t || !i) return;
+    const s = chu(ten, { cao: 7, nen: 'rgba(227,27,35,.95)' }); t.g.remove(t.nhanT); t.nhanT = s; s.position.set(t.gx, caoDo(i + 1) + 8, t.gz); t.g.add(s); can() };
   // ---- camera ----
-  const nhin = (ma, nhanh) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 0, d = (t ? 260 : 470) * Math.max(1, 1.7 / (W() / H()));
-    const toi = new THREE.Vector3(cx, t ? 30 : 20, cz), tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
+  const nhin = (ma, nhanh, yT) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 0, d = (t ? 260 : 470) * Math.max(1, 1.7 / (W() / H()));
+    const toi = new THREE.Vector3(cx, yT ?? (t ? 30 : 20), cz), tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
@@ -102,14 +113,14 @@ export function taoCanh(box, K, { onToa }) {
 
   // ---- bấm, rê ----
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
-  const trung = e => { const b = r.domElement.getBoundingClientRect(); v2.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(bam, false)[0]; return h ? h.object.userData.ma : null };
+  const trung = e => { const b = r.domElement.getBoundingClientRect(); v2.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(bam.filter(m => m.visible), false)[0]; return h ? h.object.userData : null };
   let xuong = null;
   r.domElement.addEventListener('pointerdown', e => { xuong = [e.clientX, e.clientY] });
-  r.domElement.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 6) return; const ma = trung(e); chon(ma); onToa && onToa(ma) });
+  r.domElement.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 6) return; const h = trung(e); onToa && onToa(h ? h.ma : null, h ? h.i : null) });
   r.domElement.addEventListener('pointermove', e => { if (e.buttons) return; r.domElement.style.cursor = trung(e) ? 'pointer' : '' });
 
   const doi = () => { cam.aspect = W() / H(); cam.updateProjectionMatrix(); r.setSize(W(), H()); can() };
   new ResizeObserver(doi).observe(box);
   const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam) }; lap();
-  return { nhin, chon: ma => { chon(ma); if (ma) nhin(ma) }, r };
+  return { nhin, chon: ma => { chon(ma); if (ma) nhin(ma) }, tang: (ma, i, ten) => { datTang(ma, i, ten); nhin(ma, false, caoDo(i) + 4) }, r };
 }
