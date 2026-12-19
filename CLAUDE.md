@@ -119,3 +119,8 @@
 - `toa.json` dựng bằng `python3 tools/build_masteri_lakeside.py grid.json merges.json` (Sheets API của 3 tab "L1 (Z34)", "L2 (U38)", "L3 (U38A)" trong bảng hàng đại lý). Tầng 38 tòa L2, L3 có dãy căn riêng (3 Penthouse), bảng tầng không ghi hướng tầng này: không tự điền.
 - Quỹ căn dùng chung `du-an/vinhomes-ocean-park/quy-hang.json` (mục du_an "MLS", tools/auto_sync_ocp1.py). Link bảng hàng Joy Homes anh Hiếu gửi (bom.so/h8zjvF) đã thêm vào tools/nguon-ocp1.json.
 - Sa bàn mặc định là "Mặt bằng tầng": ảnh mặt bằng gốc lấy thẳng từ masterisehomes.com (không lưu bản sao), khung từng căn trong `mat-bang.json` dựng bằng `python3 tools/build_mb_masteri_lakeside.py` (khung đo tay, DT TT chép đúng nhãn trên từng ảnh). Tòa L3 dùng chung mặt bằng L2 như trang chủ đầu tư. Tầng 20 chủ đầu tư không có ảnh riêng: hiện ảnh tầng 5–19, DT theo bảng hàng.
+
+## Noble Crystal Tây Hồ (19/12/2026)
+- Trang du-an/Noble-Crystal-Tay-Ho: sa bàn là tổng mặt bằng gốc lấy thẳng từ crystaltayho.noblex.vn (không lưu bản sao), 5 nút tòa S1 Luna … S5 Sol Crystal đặt theo tỉ lệ ảnh (mảng `TOA` trong index.html). Ảnh thẻ/og `anh-noble-crystal-tay-ho.jpg` là ảnh tự vẽ.
+- CHƯA có bảng hàng, mặt bằng tầng S5: các link bom.so của đại lý không mở được từ máy chủ lẫn trình duyệt; sheet CHECK ĐL HUONG chưa có tab. Có bảng hàng thì dựng mặt bằng tầng tòa S5 như Masteri Lakeside, không điền số đoán.
+- KHÔNG đưa số tài khoản booking/cọc lên web.
