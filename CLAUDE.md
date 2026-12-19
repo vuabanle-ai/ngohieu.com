@@ -152,3 +152,9 @@
 - Trang du-an/Noble-Palace-Long-Bien: 172 lô biệt thự song lập Venus (80), Artemis (92). Viền lô, mã, DT đất, tổng DTXD trong `du-lieu.json` dò từ mặt bằng phân khu chủ đầu tư.
 - Chế độ mặc định "3D vệ tinh" (canh-3d.js, anh Hiếu yêu cầu 19/12/2026): lô đặt lên ảnh Esri bằng `python3 tools/build_noble_palace_3d.py` → `vt.json` (phép đặt `DAT` khớp bằng mắt với móng, khung nhà đang xây trên ảnh, sai lệch khoảng 2 – 3 m). Nhà 3 tầng + tum là minh họa. Nhãn mã lô + giá (chưa có giá thì DT đất) vẽ canvas 2D, hiện khi phóng gần. Nút "Mặt bằng" giữ sa bàn 2D cũ.
 - CHƯA có bảng hàng: các link bom.so anh Hiếu gửi chưa đọc được; quy-hang.json rỗng. Có bảng hàng thì ghi quy-hang.json (`tt` con|check|ban, `gia` triệu), mái tự tô màu và nhãn tự hiện giá.
+
+## Sunshine Green Iconic (20/12/2026)
+- Trang du-an/Sunshine-Green-Iconic: sa bàn 3D (canh-3d.js, khung theo Noble Crystal Long Biên) trên ảnh vệ tinh Esri. Ranh và khối 4 tòa A, B, C, D trong `toa.json` lấy từ OpenStreetMap (tổng 4 khối ≈ diện tích xây dựng 7.005 m² chủ đầu tư công bố). 15 tầng: tầng 1 – 3 khối đế 4,5 m, tầng 4 – 15 căn hộ 3,3 m là chiều cao minh họa.
+- Mặt bằng tầng tòa B, C, D lấy thẳng từ greeniconic.sunshinegroup.vn/wp-content/uploads/2022/06/ (thap-b-01…thap-d-15, không lưu bản sao). Ba tòa cùng bố trí; ký hiệu, diện tích căn chép đúng số in trên sơ đồ vào `CAN` trong index.html (tầng 4 có dấu * như sơ đồ). Tòa A chủ đầu tư chưa công bố mặt bằng tầng: không vẽ đoán.
+- Dự án đã vận hành, chỉ có hàng chuyển nhượng; CHECK ĐL HUONG chưa có tab, chưa có bảng hàng nên chưa có quy-hang.json, không ghi giá. Ảnh thẻ/og `anh-sunshine-green-iconic.jpg` là ảnh tự vẽ.
+- Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa có địa điểm, giờ mở cửa đã kiểm chứng trong dự án.

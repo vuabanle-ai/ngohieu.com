@@ -1560,4 +1560,36 @@ dict(
       ('Ai là chủ đầu tư Capital Square?','Capital Square 2 do Công ty TNHH Mega Assets, Capital Square 3 do Công ty Bất động sản SIH làm chủ đầu tư.'),
       ('Capital Square có bao nhiêu căn?','14 tòa căn hộ cao 24 – 29 tầng, tổng 3.391 căn.'),
       ('Tòa Broadway Place có những loại căn nào?','Căn 1, 2 và 3 phòng ngủ, diện tích thông thủy 47,26 – 101,35 m².')]),
+dict(
+ dir='Sunshine-Green-Iconic', name='Sunshine Green Iconic', short='Sunshine Green Iconic',
+ title='Sunshine Green Iconic Long Biên: vị trí, 4 tòa, mặt bằng, tiện ích',
+ desc='Tổng quan Sunshine Green Iconic Phúc Lợi, Long Biên: 4 tòa 15 tầng, căn hộ, Duplex, Sky Villa, diện tích từng loại căn, tiện ích Vertical Garden, pháp lý.',
+ img='/du-an/Sunshine-Green-Iconic/anh-sunshine-green-iconic.jpg', alt='Sa bàn 3D Sunshine Green Iconic, 4 tòa A, B, C, D trên ảnh vệ tinh', area='Phúc Lợi (Phúc Đồng cũ), Long Biên, Hà Nội',
+ kv=[('Tên dự án','Sunshine Green Iconic (Vertical Garden 4.0)'),('Chủ đầu tư','Sunshine Group'),
+     ('Vị trí','Phường Phúc Lợi (trước là phường Phúc Đồng), Long Biên, Hà Nội; đối diện sân golf Long Biên'),
+     ('Diện tích đất','16.770 m², mật độ xây dựng 41,8%'),('Quy mô','4 tòa A, B, C, D cao 15 tầng, 2 tầng hầm; diện tích xây dựng 7.005 m², sàn xây dựng 72.405 m² (không gồm hầm, tầng kỹ thuật)'),
+     ('Sản phẩm','Căn hộ cao cấp, Duplex, Sky Villa'),('Tiện ích','Gym và spa, bể bơi, vườn thiền, nhà trẻ, siêu thị S-Mart, khu vui chơi trẻ em, phòng sinh hoạt cộng đồng'),
+     ('Pháp lý','Đã có giấy chứng nhận quyền sử dụng đất, đủ điều kiện bán cho người nước ngoài'),('Tình trạng','Đã đi vào vận hành, giao dịch hàng chuyển nhượng')],
+ body='''
+<h2>Sunshine Green Iconic ở đâu?</h2>
+<p>Sunshine Green Iconic nằm ở phường Phúc Lợi (trước là phường Phúc Đồng), Long Biên, Hà Nội, đối diện sân golf Long Biên. Theo chủ đầu tư, từ dự án đi vài phút là tới cầu Chương Dương, cầu Vĩnh Tuy và cầu Long Biên. Cùng khu có hai dự án khác của Sunshine Group là <a href="/du-an/Noble-Crystal-Long-Bien/">Noble Crystal Long Biên</a> và <a href="/du-an/Noble-Palace-Long-Bien/">Noble Palace Long Biên</a>. Xem vị trí 4 tòa trên <a href="/du-an/Sunshine-Green-Iconic/">sa bàn 3D Sunshine Green Iconic</a>.</p>
+<h2>Quy mô và bốn tòa</h2>
+<p>Theo trang dự án của chủ đầu tư, khu đất rộng 16.770 m², mật độ xây dựng 41,8%, diện tích xây dựng 7.005 m², tổng sàn xây dựng 72.405 m² (không gồm hầm và tầng kỹ thuật), sàn tầng hầm 17.082 m². Dự án có 4 tòa căn hộ A, B, C, D cao 15 tầng nổi và 2 tầng hầm.</p>
+<h2>Mặt bằng tầng tòa B, C, D</h2>
+<p>Chủ đầu tư công bố mặt bằng điển hình của tòa B, C, D, ba tòa có cùng bố trí căn. Tầng 4 – 13 mỗi tầng 10 căn ký hiệu CH và DL; tầng 14 – 15 là 6 căn ký hiệu SK. Diện tích in trên sơ đồ:</p>
+<ul>
+<li><b>Tầng 4</b>: DL 99,1 m²; CH 52,5 – 108,4 m².</li>
+<li><b>Tầng 5, 7, 9, 11, 13</b>: DL 65,7 m²; CH 51,6 – 108,1 m².</li>
+<li><b>Tầng 6, 8, 10, 12</b>: DL 98,5 m²; CH 51,6 – 108,1 m².</li>
+<li><b>Tầng 14</b>: SK 135,4 – 154,7 m². <b>Tầng 15</b>: SK 82,2 – 92,7 m².</li>
+</ul>
+<p>Tầng 6, 10, 14 có sân xanh chung. Mặt bằng tầng tòa A chưa được công bố trên trang dự án.</p>
+<h2>Tiện ích</h2>
+<p>Dự án theo giải pháp vườn đứng Vertical Garden 4.0, căn hộ có ban công trồng cây. Tiện ích nội khu gồm Gym Fitness Center và spa, siêu thị S-Mart, nhà trẻ, phòng sinh hoạt cộng đồng, khu vui chơi trẻ em, bể bơi điện phân đồng, vườn thiền và khuôn viên cảnh quan dạo bộ.</p>
+<h2>Pháp lý và tình trạng</h2>
+<p>Dự án đã có giấy chứng nhận quyền sử dụng đất, được cấp phép bán nhà ở hình thành trong tương lai và đủ điều kiện bán cho người nước ngoài. Dự án đã đi vào vận hành; căn đang giao dịch là hàng chuyển nhượng. Anh chị là chủ căn muốn bán hoặc cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>''',
+ faq=[('Sunshine Green Iconic ở đâu?','Ở phường Phúc Lợi (trước là Phúc Đồng), Long Biên, Hà Nội, đối diện sân golf Long Biên.'),
+      ('Sunshine Green Iconic có mấy tòa?','4 tòa căn hộ A, B, C, D cao 15 tầng, 2 tầng hầm.'),
+      ('Căn hộ Sunshine Green Iconic rộng bao nhiêu?','Theo mặt bằng tầng tòa B, C, D: căn CH 51,6 – 108,4 m², Duplex (DL) 65,7 – 99,1 m², Sky Villa (SK) tầng 14 là 135,4 – 154,7 m².'),
+      ('Ai là chủ đầu tư Sunshine Green Iconic?','Sunshine Group.')]),
 ]
