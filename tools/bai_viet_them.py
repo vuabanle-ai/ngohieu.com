@@ -1531,4 +1531,33 @@ dict(
       ('Noble Crystal Long Biên có mấy tòa?','2 tòa 17 tầng: CT5 Emirates và CT6 Atlantis, tổng 413 Sky Villa.'),
       ('Sky Villa Noble Crystal Long Biên rộng bao nhiêu?','Căn 1 phòng ngủ 99,64 – 100,54 m², 3 phòng ngủ 164,65 – 242,08 m², 4 phòng ngủ 282,85 – 321,28 m².'),
       ('Ai là chủ đầu tư?','Công ty CP Đầu tư Thái Minh Land, thuộc Sunshine Group, phát triển dưới thương hiệu Noble.')]),
+dict(
+ dir='Capital-Square-Da-Nang', name='Capital Square Đà Nẵng', short='Capital Square',
+ title='Capital Square Đà Nẵng: vị trí, các tòa, diện tích, chính sách',
+ desc='Tổng quan Capital Square Đà Nẵng bên sông Hàn: 14 tòa căn hộ, tòa S3 Broadway Place, S4 Hudson Place, diện tích căn, chính sách bán hàng, pháp lý.',
+ img='/du-an/Capital-Square-Da-Nang/anh-capital-square.jpg', alt='Tổng mặt bằng Capital Square Đà Nẵng bên sông Hàn', area='Đường Ngô Quyền, phường An Hải, Đà Nẵng',
+ kv=[('Tên dự án','Capital Square, gồm Khu đô thị Capital Square 2 và Capital Square 3'),('Chủ đầu tư','Capital Square 2: Công ty TNHH Mega Assets; Capital Square 3: Công ty Bất động sản SIH'),
+     ('Vị trí','Bờ đông sông Hàn giữa cầu Rồng và cầu sông Hàn, giáp Trần Hưng Đạo, Ngô Quyền, Nguyễn Công Trứ, phường An Hải, Đà Nẵng'),
+     ('Diện tích khu đất','61.368 m²; riêng Capital Square 3 là 29.427 m²'),('Quy mô','14 tòa căn hộ cao 24 – 29 tầng nổi, 2 tầng hầm, 3.391 căn (Capital Square 2: 1.681 căn, Capital Square 3: 1.710 căn)'),
+     ('Phân khu','Capital State (tòa C) và Square District (tòa S)'),('Loại căn','1PN, 2PN, 2PN+1, 3PN'),('Tiện ích','Trung tâm thương mại 7 tầng Grand Central Mall, phố đi bộ, hồ bơi, công viên trung tâm'),('Pháp lý','Sở hữu lâu dài')],
+ body='''
+<h2>Capital Square Đà Nẵng ở đâu?</h2>
+<p>Capital Square nằm ở bờ đông sông Hàn, phường An Hải, Đà Nẵng, trong khúc sông giữa cầu Rồng và cầu sông Hàn, liền kề Vincom Plaza. Khu đất giáp các đường Trần Hưng Đạo, Ngô Quyền và Nguyễn Công Trứ. Từ dự án đi biển Mỹ Khê, chợ Hàn, cầu Rồng khoảng 5 phút; sân bay Đà Nẵng, Ngũ Hành Sơn, bán đảo Sơn Trà khoảng 15 phút.</p>
+<h2>Quy mô và chủ đầu tư</h2>
+<p>Dự án rộng 61.368 m², chia thành Khu đô thị Capital Square 2 do Công ty TNHH Mega Assets làm chủ đầu tư và Khu đô thị Capital Square 3 do Công ty Bất động sản SIH làm chủ đầu tư. Toàn dự án có 14 tòa căn hộ cao 24 – 29 tầng nổi, 2 tầng hầm, tổng 3.391 căn. Riêng Capital Square 3 rộng 29.427 m², có 1.710 căn.</p>
+<h2>Các tòa đang bán</h2>
+<ul>
+<li><b>S3 Broadway Place</b> (Square District): tầng 5 – 12, 12A, 14 – 24, mỗi tầng 13 căn 1PN, 2PN, 3PN, diện tích thông thủy 47,26 – 101,35 m².</li>
+<li><b>S4 Hudson Place</b> (Square District): mặt đường Nguyễn Công Trứ, mỗi tầng 15 căn, diện tích thông thủy 46,33 – 101,62 m², bán theo hình thức chuyển nhượng hợp đồng mua bán.</li>
+<li><b>C1 Times Place, C4 Queens Place, C6 Kings Place, C7 Victory Place</b> (Capital State): căn 1PN đến 3PN, diện tích thông thủy khoảng 45 – 120 m².</li>
+</ul>
+<p>Xem giá, tình trạng và diện tích từng căn trên <a href="/du-an/Capital-Square-Da-Nang/">bảng tầng Capital Square Đà Nẵng</a>.</p>
+<h2>Chính sách bán hàng</h2>
+<p>Theo văn bản chính sách áp dụng đến 31/12/2026: thanh toán sớm 95% được chiết khấu 18%, thanh toán thường chiết khấu 8%, hỗ trợ vay tới 70% với lãi suất 0% từ 24 đến 36 tháng tùy tòa, tặng gói Smarthome 100 – 300 triệu đồng theo loại căn ở tòa S3, S4 và miễn phí dịch vụ quản lý 1 năm.</p>
+<h2>Tiện ích</h2>
+<p>Trung tâm thương mại 7 tầng Grand Central Mall, phố đi bộ Park Boulevard, quảng trường, con đường Ánh sáng, vườn hoa nghệ thuật, công viên trung tâm, hồ bơi hơn 500 m², sân gôn mini và sân thể thao đa năng.</p>''',
+ faq=[('Capital Square Đà Nẵng ở đâu?','Ở bờ đông sông Hàn, phường An Hải, Đà Nẵng, giáp các đường Trần Hưng Đạo, Ngô Quyền, Nguyễn Công Trứ, cạnh Vincom Plaza.'),
+      ('Ai là chủ đầu tư Capital Square?','Capital Square 2 do Công ty TNHH Mega Assets, Capital Square 3 do Công ty Bất động sản SIH làm chủ đầu tư.'),
+      ('Capital Square có bao nhiêu căn?','14 tòa căn hộ cao 24 – 29 tầng, tổng 3.391 căn.'),
+      ('Tòa Broadway Place có những loại căn nào?','Căn 1, 2 và 3 phòng ngủ, diện tích thông thủy 47,26 – 101,35 m².')]),
 ]

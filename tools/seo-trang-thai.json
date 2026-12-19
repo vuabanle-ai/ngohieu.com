@@ -1,6 +1,6 @@
 {
 "/": [
-"f791586d7083",
+"71d5915869c9",
 "2026-12-19"
 ],
 "/am-thuc/": [
@@ -104,7 +104,7 @@
 "2026-12-19"
 ],
 "/du-an/": [
-"362bbc62f1dc",
+"3648a53a94a6",
 "2026-12-19"
 ],
 "/du-an/Alluvia-City/": [
@@ -121,6 +121,14 @@
 ],
 "/du-an/Alumi/tong-quan/": [
 "84a709c8673a",
+"2026-12-19"
+],
+"/du-an/Capital-Square-Da-Nang/": [
+"54933a512c8d",
+"2026-12-19"
+],
+"/du-an/Capital-Square-Da-Nang/tong-quan/": [
+"daa4b9de3a83",
 "2026-12-19"
 ],
 "/du-an/Ecopark-Hung-Yen/": [
@@ -220,7 +228,7 @@
 "2026-12-17"
 ],
 "/du-an/Lumiere-Prime-Hills/tong-quan/": [
-"0d04cb0e1a64",
+"a4e7f3dd4c2b",
 "2026-12-19"
 ],
 "/du-an/Maison-Privee/": [
@@ -232,7 +240,7 @@
 "2026-12-19"
 ],
 "/du-an/Masteri-Grand-Avenue/tong-quan/": [
-"a306894b5e70",
+"b120f0ff2cbf",
 "2026-12-19"
 ],
 "/du-an/Masteri-Grand-Coast/": [
@@ -248,7 +256,7 @@
 "2026-12-19"
 ],
 "/du-an/Masteri-Lakeside/tong-quan/": [
-"3b0596195836",
+"a1857594a5a0",
 "2026-12-19"
 ],
 "/du-an/Masteri-Sky-Quarter/": [
@@ -260,7 +268,7 @@
 "2026-12-19"
 ],
 "/du-an/Noble-Crystal-Long-Bien/tong-quan/": [
-"d99ca1a4e911",
+"a987980daed0",
 "2026-12-19"
 ],
 "/du-an/Noble-Crystal-Tay-Ho/": [
@@ -268,7 +276,7 @@
 "2026-12-19"
 ],
 "/du-an/Noble-Crystal-Tay-Ho/tong-quan/": [
-"7ba04bb8a965",
+"e5a3930aeb69",
 "2026-12-19"
 ],
 "/du-an/Noble-Palace-Long-Bien/": [
@@ -276,7 +284,7 @@
 "2026-12-19"
 ],
 "/du-an/Noble-Palace-Long-Bien/tong-quan/": [
-"d06f7b81c5be",
+"fa6632d7c829",
 "2026-12-19"
 ],
 "/du-an/Sunshine-Legend-City/": [
@@ -336,7 +344,7 @@
 "2026-12-17"
 ],
 "/du-an/Vincom-Shophouse-Royal-Park/tong-quan/": [
-"55f7a9c94b22",
+"5c442a8a8f4f",
 "2026-12-19"
 ],
 "/du-an/Vinhomes-Dragon-Bay/": [
@@ -372,7 +380,7 @@
 "2026-12-18"
 ],
 "/du-an/Vinhomes-Golden-Avenue/tong-quan/": [
-"316827d089eb",
+"c58302845893",
 "2026-12-19"
 ],
 "/du-an/Vinhomes-Grand-Park/": [
@@ -444,7 +452,7 @@
 "2026-12-17"
 ],
 "/du-an/Vinhomes-Star-City/tong-quan/": [
-"e9bf0bf80a59",
+"e270e3b51591",
 "2026-12-19"
 ],
 "/du-an/Vinhomes-Thang-Long/": [
