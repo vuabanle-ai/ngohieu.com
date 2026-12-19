@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "09:01 19/12/2026",
+"updated": "11:46 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -7007,24 +7007,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
 },
-"TL2-49": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "60",
-"dtxd": "176.0",
-"tcbg": "Thô",
-"huong": "Tây",
-"gia": 6901796214,
-"bg": {
-"tttd": 6867000000,
-"tts": 6350000000,
-"vay": 7108000000
-},
-"quy": "Độc quyền VSR",
-"why": "quỹ độc quyền chưa bôi nhưng BAM Group bôi đỏ"
-},
 "TL3-71": {
 "src": [
 "KHP",
@@ -9753,6 +9735,15 @@
 "tcbg": "Thô",
 "gia": 8907207609,
 "dt": "70"
+},
+"TL2-49": {
+"since": "19/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: BAM Group, VSR",
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "176.0",
+"tcbg": "Thô",
+"gia": 6901796214
 },
 "TL2-62": {
 "since": "16/12/2026",
