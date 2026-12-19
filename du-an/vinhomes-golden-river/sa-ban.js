@@ -3,7 +3,7 @@
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"VT-05":{"tt":"con|check|ban","gia":250000,"ghi_chu":""},"A1-12A.05":{...}}} – gia tính theo triệu. Không đưa tên đại lý.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=11';
+import { toNuoc } from '/assets/mat-nuoc.js?v=12';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const so = v => Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const MAU = { DL: '#f0b95a', SLG: '#8fc9a3', SL: '#c9e3c0', GOP: '#b9c6e4' };

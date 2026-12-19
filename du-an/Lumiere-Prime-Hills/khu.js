@@ -2,7 +2,7 @@
 // Bản đồ khu dùng chung tệp với sa bàn Cổ Loa (nen-co-loa, mask-co-loa). MET: tổng mặt bằng dự án (mét, gốc giữa) -> bản đồ khu (mét, gốc giữa),
 // khớp bằng 252 điểm trùng giữa hai bản vẽ, lệch trung bình 0,1 m. GEO: bản đồ khu -> ảnh vệ tinh, lấy từ sa bàn Cổ Loa.
 import * as THREE from 'three';
-import { toNuoc } from '/assets/mat-nuoc.js?v=11';
+import { toNuoc } from '/assets/mat-nuoc.js?v=12';
 const THU = '/du-an/Vinhomes-Global-Gate-Co-Loa/', WK = 3975.4, HK = 3180.3;
 const MET = [-.00375, -1.03929, 1.04099, -.00387, 153.49, -1242.57];
 const GEO = { A: [[.169670588, .14496093], [-.14496093, .169670588]], b: [132.871, 114.0515], X0: 26017, Y0: 14419 };

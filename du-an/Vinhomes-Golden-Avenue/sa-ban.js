@@ -1,4 +1,4 @@
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=11';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=12';
 // Sa bàn Vinhomes Golden Avenue Móng Cái, phân khu Asia Vibe (Leaflet + Esri World Imagery), dùng chung cách dựng với Vincom Shophouse Royal Park
 // du-lieu.json, nen-mat-bang.json do tools/build_golden_avenue.py dựng: 746 căn {m mã, u khu phố theo màu sơ đồ, k lk|sh|sl|dl|sv, d diện tích đất (đúng số in trên sơ đồ chủ đầu tư, KHÔNG làm tròn), r đường theo mã căn, h hướng phía đường (độ), p hình lô, c tâm, t [góc chữ, dài, rộng mét]}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"TC3-28":{"tt":"con|check|ban","gia":4500}}} – gia tính theo triệu. KHÔNG đưa tên đại lý.
