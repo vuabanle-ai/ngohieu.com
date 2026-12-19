@@ -270,7 +270,7 @@ scene.add(edges);
 $('nLots').textContent = VN(lots.length) + ' căn';
 // ---------- phân khu cao tầng Alumi: 7 tòa 39 tầng (4 tòa Premium hình chữ thập A1–A4, 3 tòa Elite chữ T) ----------
 const ALM_AV = ALM.available || {}, ALM_SD = ALM.sold || {};
-const towers = [];
+const towers = []; let catTang = () => {};
 { // dựng theo mô hình sa bàn tại nhà mẫu: thân kính sáng có dải đèn LED dọc, khung đứng xám đen ở đầu các cánh, băng đỏ tầng lánh nạn
   const FL = 39, FH = 3.3, HT = 6 + FL * FH;
   const rot = -(data.meta.towerRot || 0) * Math.PI / 180;
@@ -296,31 +296,57 @@ const towers = [];
   const flat = (o, y, M) => { const g = new THREE.ShapeGeometry(new THREE.Shape(o.map(([x, z]) => new THREE.Vector2(x, -z)))); g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
     if (M) { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + M.cx) / M.w, 1 - (p.getZ(i) + M.cy) / M.h) } return g };
   // vẽ mặt bằng tầng: ốp mặt bằng bố trí nội thất từng căn của CĐT (mb-toa/lay-*.webp), căn còn hàng tô xanh, số căn in to để đọc được từ trên cao
-  const planTex = (M, toa) => { const B = MB0[M.pk], S = small ? 1500 : 2200, cn = document.createElement('canvas'); cn.width = S; cn.height = Math.round(S * M.h / M.w); const g = cn.getContext('2d'), CW = cn.width, CH = cn.height, pm = CW / M.w;
-    const av = new Set(Object.entries(ALM_AV).filter(([c, q]) => c.startsWith(toa + '-') && (toa !== 'A3' || parseInt(q.tang) >= 18)).map(([c]) => c.split('.')[1]));
+  // dùng chung cho mái và cho mặt cắt tầng: B là bộ khung căn (mb-alumi.json), src là ảnh bố trí nội thất ốp lên, av là tập căn còn hàng, lk là tập căn khớp lọc
+  const veMB = (M, B, src, av, lk) => { const S = small ? 1500 : 2200, cn = document.createElement('canvas'); cn.width = S; cn.height = Math.round(S * M.h / M.w); const g = cn.getContext('2d'), CW = cn.width, CH = cn.height, pm = CW / M.w;
     const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const draw = im => { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, CW, CH);
-      for (const [n, u] of Object.entries(B.units)) { if (!u.p) continue; g.beginPath(); u.p.forEach(([x, y], i) => i ? g.lineTo(x * CW, y * CH) : g.moveTo(x * CW, y * CH)); g.closePath(); g.fillStyle = av.has(n) ? '#8fdcb0' : '#efe9dd'; g.fill() }
+      for (const [n, u] of Object.entries(B.units)) { if (!u.p) continue; g.beginPath(); u.p.forEach(([x, y], i) => i ? g.lineTo(x * CW, y * CH) : g.moveTo(x * CW, y * CH)); g.closePath(); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#ffb4a8' : '#8fdcb0') : '#efe9dd'; g.fill() }
       if (im) { g.globalCompositeOperation = 'multiply'; g.drawImage(im, 0, 0, CW, CH); g.globalCompositeOperation = 'source-over' }
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(pm * 2.6)}px "Be Vietnam Pro",Arial,sans-serif`;
-      for (const [n, u] of Object.entries(B.units)) { g.lineWidth = pm * .5; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.strokeText(n, u.c[0] * CW, u.c[1] * CH); g.fillStyle = av.has(n) ? '#0b5a30' : '#3a3d42'; g.fillText(n, u.c[0] * CW, u.c[1] * CH) }
+      for (const [n, u] of Object.entries(B.units)) { g.lineWidth = pm * .5; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.strokeText(n, u.c[0] * CW, u.c[1] * CH); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#a3140c' : '#0b5a30') : '#3a3d42'; g.fillText(n, u.c[0] * CW, u.c[1] * CH) }
       t.needsUpdate = true };
-    draw(); const im = new Image(); im.onload = () => draw(im); im.src = M.net + '?v=2'; return t };
+    draw(); if (src) { const im = new Image(); im.onload = () => draw(im); im.src = src + '?v=2' } return t };
+  const planTex = (M, toa) => veMB(M, MB0[M.pk], M.net, new Set(Object.entries(ALM_AV).filter(([c, q]) => c.startsWith(toa + '-') && (toa !== 'A3' || parseInt(q.tang) >= 18)).map(([c]) => c.split('.')[1])));
   for (const T0 of data.meta.towers || []) {
     const M = MAI[T0.toa || T0.name.replace('Alumi ', 'A')]; if (!M) continue;
     const T = { ...T0, x: M.x, z: M.z }, hasPlan = !!(M.net && MB0[M.pk]);
     const grp = new THREE.Group(); grp.position.set(X(T.x), 0, Z(T.z)); grp.rotation.y = rot;
     const n = T.toa ? Object.keys(ALM_AV).filter(c => c.startsWith(T.toa + '-')).length : 0, ti = towers.length;
     const tag = m => { m.userData.tower = ti; grp.add(m); return m };
-    tag(new THREE.Mesh(walls(M.o, 0, 8, 1), POD)); tag(new THREE.Mesh(walls(M.o, 8, HT, FL / 32), GLASS));
+    tag(new THREE.Mesh(walls(M.o, 0, 8, 1), POD)); const tren = [tag(new THREE.Mesh(walls(M.o, 8, HT, FL / 32), GLASS))];
     const big = M.o.map(([x, z]) => [x * 1.006, z * 1.006]);   // băng đỏ tầng lánh nạn + gờ mái chạy theo viền tòa
-    for (const f of [13, 26]) tag(new THREE.Mesh(walls(big, 6 + f * FH - 1.2, 6 + f * FH + 1.2, 1), RED));
-    tag(new THREE.Mesh(walls(big, HT - 2.4, HT, 1), DARK));
+    for (const f of [13, 26]) tren.push(tag(new THREE.Mesh(walls(big, 6 + f * FH - 1.2, 6 + f * FH + 1.2, 1), RED)));
+    tren.push(tag(new THREE.Mesh(walls(big, HT - 2.4, HT, 1), DARK)));
     const roof = tag(new THREE.Mesh(flat(M.o, HT, hasPlan ? M : null), hasPlan ? new THREE.MeshBasicMaterial({ map: planTex(M, T.toa) }) : CAP)); if (hasPlan) roof.userData.mai = M.pk;
-    const rim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(M.o.map(([x, z]) => new THREE.Vector3(x, HT + .1, z))), new THREE.LineBasicMaterial({ color: 0x2b2e34 })); rim.raycast = () => {}; grp.add(rim);
-    scene.add(grp); towers.push({ ...T, grp, n, h: HT });
+    const rim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(M.o.map(([x, z]) => new THREE.Vector3(x, HT + .1, z))), new THREE.LineBasicMaterial({ color: 0x2b2e34 })); rim.raycast = () => {}; grp.add(rim); tren.push(roof, rim);
+    scene.add(grp); towers.push({ ...T, grp, n, h: HT, M, hasPlan, tren, big });
     setTimeout(() => addLabel('day tw', T.name + (n ? ` · ${n} căn` : ''), X(T.x) + (hasPlan ? -21 : 0), HT + 2, Z(T.z) + (hasPlan ? (M.h > 60 ? 24 : 14) : 0), 0, 1700), 0);   // nhãn đặt ở góc trống, không che số căn
   }
+  // cắt tòa đúng tầng đang chọn (anh Hiếu yêu cầu 19/12/2026): ẩn các tầng phía trên (chỉ còn khung mờ), mặt cắt là mặt bằng tầng đó, căn còn hàng ở tầng đó tô xanh, căn khớp lọc tô đỏ nhạt
+  const GHOST = new THREE.MeshBasicMaterial({ color: 0x8fa3ba, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide });
+  let cat = null; const texCat = {};
+  catTang = (toa, f, bay) => { const key = toa && f ? `${toa}|${f}|${LCtap ? [...LCtap].join() : ''}` : '';
+    if (cat && cat.key === key) { if (bay) cat.bay(); return }
+    if (cat) { cat.T.grp.remove(cat.g); cat.g.traverse(o => { o.geometry && o.geometry.dispose() }); cat.T.tren.forEach(m => m.visible = true); cat = null }
+    const T = toa && f && towers.find(t => t.toa === toa); if (!T || !T.hasPlan) return; const M = T.M;
+    const nT = tnum(f), yF = 6 + nT * FH, pk = toa === 'A3' ? (nT >= 18 ? 'A3c' : 'A3') : M.pk, B = MB0[pk]; if (!B) return;
+    const av = new Set(Object.keys(ALM_AV).filter(c => c.startsWith(`${toa}-${f}.`)).map(c => c.split('.')[1])), lk = LCtap ? new Set([...av].filter(n => LCtap.has(`${toa}-${f}.${n}`))) : null;
+    const tk = key; if (!texCat[tk]) texCat[tk] = veMB(M, B, pk === M.pk ? M.net : B.img, av, lk);
+    const g = new THREE.Group(), add = m => { m.userData.tower = towers.indexOf(T); g.add(m); return m };
+    add(new THREE.Mesh(walls(M.o, 8, yF, (yF - 8) / (HT - 8) * FL / 32), GLASS));
+    for (const r of [13, 26]) if (6 + r * FH + 1.2 < yF - 1) add(new THREE.Mesh(walls(T.big, 6 + r * FH - 1.2, 6 + r * FH + 1.2, 1), RED));
+    add(new THREE.Mesh(walls(T.big, yF - 1.4, yF, 1), DARK));
+    const san = add(new THREE.Mesh(flat(M.o, yF + .05, M), new THREE.MeshBasicMaterial({ map: texCat[tk] }))); san.userData.mai = pk; san.userData.tang = f;
+    const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(M.o.map(([x, z]) => new THREE.Vector3(x, yF + .15, z))), new THREE.LineBasicMaterial({ color: 0xd0121a })); vien.raycast = () => {}; g.add(vien);
+    const ma = new THREE.Mesh(walls(M.o, yF + .2, HT, 1), GHOST); ma.raycast = () => {}; ma.renderOrder = 2; g.add(ma);
+    const dinh = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(M.o.map(([x, z]) => new THREE.Vector3(x, HT, z))), new THREE.LineBasicMaterial({ color: 0x8fa3ba, transparent: true, opacity: .5 })); dinh.raycast = () => {}; g.add(dinh);
+    T.tren.forEach(m => m.visible = false); T.grp.add(g);
+    const bayT = () => { const az = controls.getAzimuthalAngle(), dist = innerWidth < 700 ? 300 : 230, b = $('bh'), C = $('c'), W = (C && C.clientWidth) || innerWidth;
+      // bảng hàng che bên phải (màn rộng) thì dịch tâm nhìn để tòa nằm giữa phần sa bàn còn trống
+      const pw = b && b.classList.contains('show') && innerWidth >= 700 ? b.getBoundingClientRect().width + 14 : 0, lw = $('ctg') && !$('ctg').hidden ? 84 : 0;
+      const vis = 2 * dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect, d = (pw - lw) / 2 / W * vis;
+      flyTo(X(T.x) + Math.cos(az) * d, Z(T.z) - Math.sin(az) * d, dist, .42, az, yF) };
+    cat = { key, T, g, bay: bayT }; if (bay !== false) bayT() };
 }
 
 // ---------- công trình theo mô hình sa bàn tại nhà mẫu: 3 tòa TMDV cạnh Vành đai 3.5, khách sạn Onsen, các cụm chung cư Sunshine Marina ----------
@@ -828,10 +854,10 @@ function placeLabels() {
 
 // ---------- camera moves ----------
 let anim = null;
-function flyTo(tx, tz, dist, pol = .9, az = .35) {
+function flyTo(tx, tz, dist, pol = .9, az = .35, ty = 0) {
   if (FLAT) { pol = FP; az = 0; dist *= KF() }
   const t0 = performance.now(), fromT = controls.target.clone(), fromP = camera.position.clone();
-  const to = new THREE.Vector3(tx, 0, tz);
+  const to = new THREE.Vector3(tx, ty, tz);
   const p = new THREE.Vector3(Math.sin(az) * Math.sin(pol), Math.cos(pol), Math.cos(az) * Math.sin(pol)).multiplyScalar(dist).add(to);
   anim = s => { const k = Math.min(1, (s - t0) / 1100), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
     controls.target.lerpVectors(fromT, to, e); camera.position.lerpVectors(fromP, p, e); if (k >= 1) anim = null };
@@ -873,7 +899,7 @@ if (MODE === 'alumi' && window.LocCan) {
     window.__datDai = datDai; datDai(); addEventListener('resize', () => setTimeout(datDai, 60)); setTimeout(datDai, 800); setTimeout(datDai, 2500) }
   window.__lcAlumi = LocCan.tao({ khung: kh, can: () => LocCan.tuQuy(ALM, (ma, q) => ({ ten: ma.replace('.', '-'), tang: q.tang, loai: q.loai, dt: q.dt ? parseFloat(String(q.dt).replace(',', '.')) : null, huong: q.huong ? HG[q.huong.toLowerCase()] || q.huong : '' })),
     chon: ma => { const q = ALM_AV[ma]; if (!q) return; const T = towers.find(t => t.toa === q.toa); select(null); $('card').classList.remove('show'); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = ma.split('.')[1]; openBH(q.toa, q.tang).then(() => { bhSelN = ma.split('.')[1]; bhRender(); bhTangScroll() }); window.__track && window.__track('xem_can', { ma }) },
-    loc: t => { LCtap = t; if ($('bh') && $('bh').classList.contains('show')) bhRender(); window.__veTang && window.__veTang() } });
+    loc: t => { LCtap = t; if ($('bh') && $('bh').classList.contains('show')) bhRender(); window.__veTang && window.__veTang(); window.__dongBoCat && window.__dongBoCat() } });
 }
 // thanh chọn tầng dọc bên trái sa bàn (anh Hiếu yêu cầu 19/12/2026): chọn tòa, bấm tầng là bay tới tòa và mở mặt bằng tầng đó; số nhỏ là căn còn hàng (hoặc căn khớp lọc)
 if (MODE === 'alumi') {
@@ -909,6 +935,11 @@ if (MODE === 'alumi') {
   let moBh = null; const theoBh = () => { const b = $('bh'); if (!b || moBh) return; moBh = new MutationObserver(() => ve()); moBh.observe(b, { attributes: true, attributeFilter: ['class'] }) };
   window.__veTang = ve; ve(); dat(); new ResizeObserver(() => setTimeout(dat, 60)).observe(san); [400, 1200, 3000].forEach(t => setTimeout(() => { theoBh(); ve(); dat() }, t));
 }
+// tòa trên sa bàn luôn cắt đúng tầng đang xem trong bảng hàng (thanh chọn tầng trái, dãy tầng trong bảng, bấm căn trên mặt cắt); đóng bảng hay chọn "Tất cả" thì tòa trở lại nguyên
+{ const r1 = bhRender; let k0 = '', mo0 = false;
+  const dongBo = () => { const b = $('bh'), on = !!(b && b.classList.contains('show') && bhToa && bhTang), k = on ? bhToa + '|' + bhTang : ''; catTang(on ? bhToa : null, on ? bhTang : null, k !== k0); k0 = k };
+  bhRender = (...a) => { const x = r1(...a); dongBo(); return x };
+  window.__dongBoCat = dongBo; setInterval(() => { const b = $('bh'), m = !!(b && b.classList.contains('show')); if (m !== mo0) { mo0 = m; dongBo() } }, 400) }
 VIEWS.tang = () => { VIEWS.alumi(false); bhSelN = null; openBH(null, bhTang || bhFloors().slice().sort((a, b) => Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${b}.`)).length - Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${a}.`)).length)[0]).then(bhTangScroll) };
 VIEWS.alumi = (mo = true) => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, innerWidth < 700 ? 1000 : 560); if (mo) openBH() };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
@@ -1045,7 +1076,7 @@ function chiCan(L, size = 900) {
 const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let down = null;
 function canMai(h) {   // căn đang chỉ trên mặt bằng áp mái
   const pk = h.object.userData.mai, P = pk && MB0[pk]; if (!P || !h.uv) return null; const x = h.uv.x, y = 1 - h.uv.y;
-  for (const [n, u] of Object.entries(P.units)) { let c = false; const p = u.p || []; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; if (c) return { n, pk } }
+  for (const [n, u] of Object.entries(P.units)) { let c = false; const p = u.p || []; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; if (c) return { n, pk, tang: h.object.userData.tang } }
   return null }
 function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
@@ -1056,7 +1087,7 @@ function pick(e) {
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; stopRot() });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower) { if (p.can) { select(null); $('card').classList.remove('show'); openBH(p.tower.toa); bhSelN = p.can.n; bhRender(p.can.pk) } else selectTower(p.tower) } else select(p, false) } down = null });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower) { if (p.can) { select(null); $('card').classList.remove('show'); if (p.can.tang) { const n = p.can.n; openBH(p.tower.toa, p.can.tang).then(() => { bhSelN = n; bhRender() }) } else { openBH(p.tower.toa); bhSelN = p.can.n; bhRender(p.can.pk) } } else selectTower(p.tower) } else select(p, false) } down = null });
 const tip = $('tip');
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
