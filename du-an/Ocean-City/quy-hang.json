@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "12:02 19/12/2026",
+"updated": "12:26 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1543,19 +1543,33 @@
 },
 "NT2-64": {
 "src": [
+"MICC",
 "SSM"
 ],
 "loai": "BT SL",
 "dt": "140",
 "dtxd": "338.4",
 "tcbg": "Thô có thang",
+"huong": "ĐB",
 "gia": 32443806681,
 "bg": {
 "tttd": 29229422850,
 "tts": 27048207870,
 "vay": 30247323180
 },
-"quy": "Độc quyền SSM"
+"quy": "Độc quyền SSM",
+"offers": [
+{
+"src": "SSM",
+"gia": 32443806681,
+"tcbg": "Thô có thang"
+},
+{
+"src": "MICC",
+"gia": 32443806681,
+"tcbg": "Thô"
+}
+]
 },
 "NT2-66": {
 "src": [
@@ -1575,6 +1589,7 @@
 },
 "NT2-67": {
 "src": [
+"MICC",
 "Mayhomes"
 ],
 "loai": "Biệt thự song lập",
@@ -1587,7 +1602,19 @@
 "tttd": 29257000000,
 "tts": 27074000000,
 "vay": 30276000000
+},
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 32475157915,
+"tcbg": "Thô"
+},
+{
+"src": "MICC",
+"gia": 32475157915,
+"tcbg": "Thô"
 }
+]
 },
 "NT2-71": {
 "src": [
