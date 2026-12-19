@@ -1401,6 +1401,37 @@ dict(
       ('Tòa nào là The Sunset, tòa nào là The Sunrise?','The Sunset là tòa S2, mã căn bắt đầu bằng A2. The Sunrise là tòa S1, mã căn bắt đầu bằng B2.'),
       ('Khi nào Masteri Grand Avenue bàn giao?','Dự kiến bàn giao quý 3/2027.')]),
 dict(
+ dir='Noble-Crystal-Tay-Ho', name='Noble Crystal Tây Hồ', short='Noble Crystal Tây Hồ',
+ title='Noble Crystal Tây Hồ: vị trí, 5 tòa, tiện ích, chính sách, bàn giao',
+ desc='Tổng quan Noble Crystal Tay Ho WorldHotels Residences tại Ciputra: 5 tòa 40 tầng, tòa S5 Sol Crystal đang bán, tiện ích, chính sách, tiến độ, bàn giao 2027.',
+ img='/du-an/Noble-Crystal-Tay-Ho/anh-noble-crystal-tay-ho.jpg', alt='Noble Crystal Tây Hồ, 5 tòa S1 đến S5', area='KĐT Nam Thăng Long (Ciputra), phường Phú Thượng, Hà Nội',
+ kv=[('Tên thương mại','Noble Crystal Tay Ho WorldHotels Residences'),('Phát triển dự án','Sunshine Group, thương hiệu Noble (NobleX)'),('Quản lý vận hành','Tiêu chuẩn WorldHotels của BWH Hotels'),
+     ('Vị trí','Giao lộ đại lộ 40m và trục Nguyễn Văn Huyên kéo dài, KĐT Nam Thăng Long (Ciputra), phường Phú Thượng, Hà Nội'),
+     ('Quy mô','5 tòa tháp 40 tầng: S1 Luna, S2 Lumina, S3 Aura, S4 Stella, S5 Sol Crystal'),('Sản phẩm','Căn hộ hàng hiệu, gần 90% là căn thông tầng (duplex)'),
+     ('Đang mở bán','Tòa S5 Sol Crystal'),('Tiện ích','Hơn 50 tiện ích, biển hồ Crystal Lagoon 7.200 m²'),('Pháp lý','Sở hữu lâu dài'),('Bàn giao dự kiến','Năm 2027')],
+ body='''
+<h2>Noble Crystal Tây Hồ ở đâu?</h2>
+<p>Noble Crystal Tay Ho WorldHotels Residences nằm trong khu đô thị Nam Thăng Long (Ciputra), phường Phú Thượng, Hà Nội, ở giao lộ của đại lộ 40m và trục Nguyễn Văn Huyên kéo dài nối Cầu Giấy, Tây Hồ, Bắc Từ Liêm. Theo chủ đầu tư, dự án có 4 mặt tiền, nhìn sông Hồng và Hồ Tây, liền kề công viên 65 ha, gần cầu Nhật Tân và cầu Thăng Long.</p>
+<h2>Quy mô và 5 tòa tháp</h2>
+<p>Dự án có 5 tòa cao 40 tầng xếp dọc đại lộ 40m: S1 Luna, S2 Lumina, S3 Aura, S4 Stella và S5 Sol Crystal. Gần 90% sản phẩm là căn hộ thông tầng, bàn giao nội thất hàng hiệu theo phong cách Modern hoặc Indochine. Tòa đang mở bán là <b>S5 Sol Crystal</b>. Xem vị trí từng tòa trên <a href="/du-an/Noble-Crystal-Tay-Ho/">tổng mặt bằng Noble Crystal Tây Hồ</a>.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Mặt đất</b>: biển hồ Crystal Lagoon rộng 7.200 m², dài gần 500 m, hồ bơi trung tâm, bãi cát, bóng chuyền bãi biển, khu vui chơi trẻ em, khu cắm trại, vườn hoa bốn mùa.</li>
+<li><b>Tầng 1 – 5</b>: tổ hợp thương mại dịch vụ chạy qua 5 tòa, thông tầng ở tầng 4 – 5.</li>
+<li><b>Tầng 20</b>: clubhouse riêng của từng tòa.</li>
+<li><b>Tầng 39 – 40</b>: tổ hợp nghỉ dưỡng trên cao, có nhà hàng do Sunset Hospitality Group vận hành.</li>
+</ul>
+<h2>Căn hộ hàng hiệu chuẩn WorldHotels</h2>
+<p>Cư dân có lễ tân, người gác cửa, Residence Lounge và các dịch vụ tùy chọn như đầu bếp riêng, giặt ủi, dọn phòng, xe đưa đón. Căn hộ và tòa nhà dùng hệ thống thông minh: điều khiển giọng nói, Face ID, thang máy gọi bằng điện thoại, camera AI.</p>
+<h2>Chính sách bán hàng</h2>
+<p>Theo chủ đầu tư công bố tháng 7/2026: chiết khấu tới 11,5% khi thanh toán sớm; hỗ trợ vay tới 70%, lãi suất 0% 24 tháng đầu và bình ổn 8%/năm 24 tháng tiếp theo; quà nội thất tới 2 tỷ đồng; miễn phí quản lý vận hành 36 tháng. Chính sách hiện hành có thể đã thay đổi.</p>
+<h2>Tiến độ và bàn giao</h2>
+<p>Đến tháng 9/2026, 4/5 tòa đã cất nóc (S1, S2, S3, S5), tòa S4 thi công tới tầng 38. Dự án sở hữu lâu dài, dự kiến bàn giao năm 2027.</p>''',
+ faq=[('Noble Crystal Tây Hồ ở đâu?','Trong khu đô thị Nam Thăng Long (Ciputra), phường Phú Thượng, Hà Nội, ở giao lộ đại lộ 40m và trục Nguyễn Văn Huyên kéo dài.'),
+      ('Noble Crystal Tây Hồ có mấy tòa?','5 tòa cao 40 tầng: S1 Luna, S2 Lumina, S3 Aura, S4 Stella, S5 Sol Crystal.'),
+      ('Tòa nào đang mở bán?','Tòa S5 Sol Crystal.'),
+      ('Khi nào bàn giao?','Chủ đầu tư dự kiến bàn giao năm 2027.')]),
+dict(
  dir='Masteri-Lakeside', name='Masteri Lakeside', short='Masteri Lakeside',
  title='Masteri Lakeside Ocean Park 1: vị trí, 3 tòa, diện tích, tiện ích',
  desc='Tổng quan Masteri Lakeside (The Lake, Masterise Homes) tại Vinhomes Ocean Park 1 Gia Lâm: 3 tòa The Liberty, The Harmony, The Majesty, diện tích, tiện ích, bàn giao.',

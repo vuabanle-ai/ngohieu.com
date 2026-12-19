@@ -124,6 +124,8 @@ DU_AN = {
   'Bảng giá căn hộ Imperia Sky Park MIK, Đại lộ Thăng Long, An Khánh: quỹ căn Sky 1, Sky 2, Sky 3, Sky Elite 1, mặt bằng từng tầng.'),
 '/du-an/Imperia-The-Cityon/': ('The CityOn Imperia Ocean City: bảng giá, quỹ căn tòa A2', 'The CityOn', 'Imperia The CityOn',
   'Bảng giá căn hộ The CityOn Imperia Ocean City (MIK, Ocean Park 3): tòa A2 601 căn Studio đến Penthouse, bảng tầng, mặt bằng.'),
+'/du-an/Noble-Crystal-Tay-Ho/': ('Noble Crystal Tây Hồ: mặt bằng, tòa S5 Sol Crystal, chính sách', 'Noble Crystal Tây Hồ', 'Noble Crystal Tay Ho WorldHotels Residences',
+  'Noble Crystal Tay Ho WorldHotels Residences, Ciputra: tổng mặt bằng 5 tòa, tòa S5 Sol Crystal đang bán, tiện ích, chính sách, tiến độ.'),
 }
 
 # Trang chung
