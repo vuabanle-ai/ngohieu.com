@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "16:56 18/12/2026",
+"updated": "09:06 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1045,21 +1045,6 @@
 "vay": 42807000000
 },
 "quy": "Độc quyền Tân Hương Phát"
-},
-"NT1-29": {
-"src": [
-"Queen Land"
-],
-"loai": "Biệt thự song lập",
-"dt": "168.6",
-"dtxd": "377.1",
-"tcbg": "Thô xây trong 1 năm",
-"gia": 41675193235,
-"bg": {
-"tttd": 41485369390,
-"tts": 38652248496,
-"vay": 42807492473
-}
 },
 "NT1-37": {
 "src": [
@@ -3872,21 +3857,6 @@
 "bg": {
 "tts": 19389000000,
 "vay": 21797954180
-}
-},
-"VX5-44": {
-"src": [
-"Queen Land"
-],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23501212733,
-"bg": {
-"tttd": 22208226404,
-"tts": 20533986230,
-"vay": 22989538485
 }
 },
 "VX5-52": {
@@ -7298,7 +7268,6 @@
 },
 "VTĐ-17": {
 "src": [
-"Queen Land",
 "Tân Thời Đại"
 ],
 "loai": "Liền kề",
@@ -11872,6 +11841,13 @@
 "tcbg": "Thô có thang",
 "gia": 37813612837
 },
+"NT1-29": {
+"loai": "Biệt thự song lập",
+"dt": "168.6",
+"gia": 41675193235,
+"since": "19/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "NT1-50": {
 "since": "07/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
@@ -15542,6 +15518,13 @@
 "dt": "144.0",
 "dtxd": "295.0",
 "gia": 23779686067
+},
+"VX5-44": {
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"gia": 23501212733,
+"since": "19/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX5-48": {
 "since": "17/12/2026",
