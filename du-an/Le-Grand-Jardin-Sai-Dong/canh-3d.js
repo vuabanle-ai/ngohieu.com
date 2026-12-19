@@ -105,7 +105,7 @@ export function taoCanh(box, K, { onToa, tenTang }) {
     const s = chu(ten, { cao: 7, nen: 'rgba(227,27,35,.95)' }); t.g.remove(t.nhanT); t.nhanT = s; s.position.set(t.gx, caoDo(i + 1) + 8, t.gz); t.g.add(s); can() };
   // ---- camera ----
   const TAMN = [-8, 58];   // giữa khu: giữa Garden View và Lake View
-  const nhin = (ma, nhanh, yT) => { const t = ma ? T[ma] : null, cx = t ? t.gx : TAMN[0], cz = t ? t.gz : TAMN[1], d = (t ? 230 : 520) * Math.max(1, 1.7 / (W() / H()));
+  const nhin = (ma, nhanh, yT) => { const t = ma ? T[ma] : null, cx = t ? t.gx : TAMN[0], cz = t ? t.gz : TAMN[1], d = (t ? 220 : 400) * Math.max(1, 1.45 / (W() / H()));
     const toi = new THREE.Vector3(cx, yT ?? (t ? 26 : 14), cz), tu = new THREE.Vector3(cx + d * CAM[0], d * .62, cz + d * CAM[1]);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();

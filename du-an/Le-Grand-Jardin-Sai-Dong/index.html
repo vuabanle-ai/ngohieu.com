@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tangNav button[data-i="0"]{font-size:12px;white-space:nowrap}
 #tangNav button[aria-pressed=true]{background:var(--mr);color:#fff}
 #tangNav button.de{color:#8a8f94;font-weight:500}
-#mbt{position:absolute;left:12px;bottom:12px;top:88px;z-index:6;width:min(500px,calc(100% - 100px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+#mbt{position:absolute;left:12px;bottom:12px;max-height:calc(100% - 100px);z-index:6;width:min(500px,calc(100% - 100px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
 #mbt[hidden]{display:none}
 #mbt .d{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px;flex:none}
 #mbt .d b{flex:1;font-size:15px}
@@ -218,7 +218,7 @@ $('bangToa').tBodies[0].innerHTML = Object.entries(CAN).map(([ma, ds]) => `<tr><
 $('bangToa').onclick = e => { const a = e.target.closest('[data-toa]'); if (!a) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); che(false); chonToa(a.dataset.toa) };
 const goc = '/du-an/Le-Grand-Jardin-Sai-Dong/';
 const mo3d = async () => { try {
- const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=1'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=2'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
  S = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
 } catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Đang hiện tổng mặt bằng.'; console.error(e) } };
 $('loi3dNut').onclick = mo3d; await mo3d();
