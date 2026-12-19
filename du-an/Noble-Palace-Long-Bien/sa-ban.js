@@ -120,7 +120,7 @@ const cheDo = ba => { che3 = ba; g3.hidden = !ba; $('#map').hidden = ba; S3?.bat
 $('#b3').onclick = () => cheDo(true); $('#b2').onclick = () => cheDo(false);
 const moi3 = () => cheDo(false);
 try {
-  const [M, K] = await Promise.all([import('./canh-3d.js?v=2'), tai('vt.json?v=1')]);
+  const [M, K] = await Promise.all([import('./canh-3d.js?v=3'), tai('vt.json?v=1')]);
   S3 = M.taoCanh(g3, K, {
     dau: 't',
     mau: ma => { const c = THEO.get(ma), q = QH[ma], t = q && TT[q.tt]; return { mai: t ? t[1] : null, mo: hop(c), gia: !!(q && q.gia && q.tt !== 'ban') } },

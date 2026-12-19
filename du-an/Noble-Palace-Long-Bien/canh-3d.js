@@ -92,7 +92,8 @@ export function taoCanh(box, K, o) {
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
   const nhin = (k, nhanh) => { const b = KH[k || 't'], cx = (b[0] + b[2]) / 2, cz = (b[1] + b[3]) / 2, asp = W() / H();
-    const d = Math.max((b[2] - b[0]) / asp, (b[3] - b[1]) * 1.3) * (asp < 1 ? 1.25 : 1.05) + 40; bay(new THREE.Vector3(cx, 0, cz + 6), new THREE.Vector3(cx + d * .18, d * .62, cz + d * .62), nhanh) };
+    const tv = Math.tan(cam.fov * RAD / 2), D = Math.max((b[2] - b[0]) / 2 / (tv * asp), (b[3] - b[1]) * .75 / tv) * 1.08, d = D / .895; const ox = asp < 1 ? 0 : .18; scene.fog.near = Math.max(1000, D * 1.6); scene.fog.far = scene.fog.near + 1600;
+    bay(new THREE.Vector3(cx, 0, cz + 6), new THREE.Vector3(cx + d * ox, d * .64, cz + d * .64), nhanh) };
   const toiLo = ma => { const x = L.get(ma); if (!x) return; const v = new THREE.Vector3(x.cn[0], 4, x.cn[1]), h = cam.position.clone().sub(ctl.target); const d = Math.min(Math.max(h.length(), 90), 150);
     h.setLength(d); bay(v, v.clone().add(h)) };
   nhin(o.dau || 't', true);
