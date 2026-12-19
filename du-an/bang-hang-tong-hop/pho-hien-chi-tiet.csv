@@ -15,7 +15,6 @@ HK-45,Check hàng,EC,,LK,Thô,70.0,238.0,,7623363221,,,,
 HK-45,Check hàng,SSM,Độc quyền,LK,Thô,70.1,238.0,Tây Bắc,7623363221,7004697180,7584514490,Giá trước vat: 7.063.405.629; Giá 70% 18t: 7.855.095.901; Giá 70% 24t: 8.202.986.287; Giá 70% 36t: 9.092.039.495,https://drive.google.com/drive/folders/1rmAjPj5AeAaRQZP-XLoYXC8qQx8O3Vrm?usp=drive_link
 HK-47,Check hàng,MV,Độc quyền,LK,Thô,70.1,241.4,,7052372583,,,Giá gồm vat và kpbt: 7.611.171.705,https://drive.google.com/drive/folders/13GVzth8ljXXh4l4Wa0SYfktyYzb839N6?usp=drive_link
 HK-49,Check hàng,DMLQC,,LK,Thô,70.1,241.4,,7565523262,,,Giá trước vat: 7.011.061.775,
-HK-49,Check hàng,EC,,LK,Thô,70.1,241.4,,7565523262,6951441889,7795538672,Giá vat: 519.406.178; Giá chư vat: 7.011.061.775,
 HK-49,Check hàng,MVQC,,LK,Thô,70.1,241.4,,7565523262,,,Giá trước vat: 7.011.061.775,
 HK-49,Check hàng,VIC,Độc quyền,LK,,70.1,241.4,,7011061775,,7565523262,Ttc: 519.406.178,
 HK-53,Còn hàng,DML,Độc quyền,LK,Thô,112.2,259.5,,9983875828,,,Giá trước vat: 9.298.370.595,
@@ -76,7 +75,6 @@ TC1-33,Đã bán,EC,,LK,Thô,70.0,241.4,,7057000000,,,,
 TC1-34,Đã bán,RMQC,,,,,,,,,,,
 TC1-35,Check hàng,DML,Độc quyền,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
 TC1-35,Check hàng,DMLQC,,LK,Thô,112.0,259.5,,9095430664,,,Giá trước vat: 8.493.878.680,
-TC1-35,Check hàng,EC,,LK,Thô,112.0,259.5,,9095430664,8351473065,9374093589,Giá vat: 559.082.591; Giá chư vat: 8.493.878.680,
 TC1-35,Check hàng,MD,Độc quyền,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,Giá trước vat + kpbt: 8.493.878.680; Tttđ tạm tính: 9.048.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/folders/1h9Vc4FAKCelJ0RJUBJKtaiAQspGbGIfy?usp=drive_link
 TC1-35,Check hàng,MV,Độc quyền,LK,Thô,112.0,259.5,,8493878680,,,Giá gồm vat và kpbt: 9.095.430.664,https://drive.google.com/drive/folders/19lLMjs-0LRBrCUFctrPnqpSyJomuzfV7?usp=drive_link
 TC1-35,Check hàng,VIC,Độc quyền,LK,,112.0,259.5,,8493878680,,9095430664,Ttc: 559.082.591,
@@ -231,6 +229,7 @@ TV-01,Còn hàng,THP,,Liền kề,Thô,191.6,557.6,Tây Bắc,23041402664,211750
 TV-01,Còn hàng,VHS,,LK,Thô,191.6,557.6,Đông Bắc,21301386469,21175667477,23740247901,Giá gồm vat và kpbt: 23.041.402.664; Giá thanh toán tiến độ: 22.924.245.038,https://drive.google.com/file/d/1q3U1_fy1yrMRvUuyDmPkP9WWd9UebJqm/view?usp=drivesdk
 TV-01,Còn hàng,VIC,Độc quyền,LK,,191.6,557.6,,21301386469,,23041402664,Ttc: 1.633.509.263,
 TV-01,Còn hàng,VSR,,Liền kề,Thô,191.6,557.6,Đông Bắc,23041000000,21176000000,23740000000,,https://drive.google.com/drive/folders/1unjQD-HOuSON-VEsSox2dbCLKQffCape
+TV-03,Còn hàng,EC,,LK,Thô,80.0,270.0,,8684124163,7979000000,8948112757,Giá vat: 597.298.371; Giá chư vat: 8.046.592.828,
 TV-03,Còn hàng,MD,Độc quyền,Liền kề,Thô,80.0,270.0,TB,8684124163,7979000000,8948000000,Giá trước vat + kpbt: 8.046.592.828; Tttđ tạm tính: 8.639.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/folders/13FbpkkRWyrlb2-UhXYWBwOVpPDR17Faz?usp=drive_link
 TV-03,Còn hàng,MG,Độc quyền,LK,Thô,80.0,270.0,Tây Bắc,8684124163,7979000000,8948000000,Tttđ: 8.640.000.000,https://drive.google.com/file/d/1-GW5_2xc_X_FB6i9x_xQ9P1cGkjFz50v/view?usp=drive_link
 TV-03,Còn hàng,NSL,Độc quyền,,,,,,,,,,
@@ -300,6 +299,7 @@ TV-29,Đã bán,EC,,LK,Thô,128.0,285.7,,9871037646,,,,
 TV-33,Còn hàng,EC,,LK,Thô,80.0,281.4,,7858588766,,,,
 TV-35,Còn hàng,EC,,LK,Thô,80.0,281.4,,7858588766,,,,
 TV-35,Còn hàng,THP,,Liền kề,Thô,80.0,281.4,Tây Bắc,7858588766,7219000000,8098000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.165.700.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.429.400.000,https://drive.google.com/drive/folders/1VqdkKDqnjfwfLld1bHpWwarlFWiA1WsK
+TV-45,Check hàng,EC,,LK,Thô,172.5,541.3,,20973795269,7979000000,21609783270,Giá vat: 1.491.422.580; Giá chư vat: 19.385.445.462,
 TV-45,Check hàng,MD,Độc quyền,Liền kề,Thô,172.5,541.3,TB,20973795269,19275000000,21609000000,Giá trước vat + kpbt: 19.385.445.462; Tttđ tạm tính: 20.867.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/u/2/folders/1yqqgU04151XH4RSNhHgZ2HVHIc1DrI5u
 TV-45,Check hàng,MG,Độc quyền,LK,Thô,172.5,541.3,Tây Bắc-Góc 2 mặt tiền,20973795269,19276000000,21610000000,Tttđ: 20.867.000.000,https://drive.google.com/file/d/1ONlOz8iw9OBmY8HM8tUXhpCnyXCc4NlC/view?usp=drive_link
 TV-45,Check hàng,NSL,Độc quyền,,,,,,,,,,
