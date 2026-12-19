@@ -123,6 +123,8 @@
 ## Noble Crystal Tây Hồ (19/12/2026)
 - Trang du-an/Noble-Crystal-Tay-Ho: sa bàn là tổng mặt bằng gốc lấy thẳng từ crystaltayho.noblex.vn (không lưu bản sao), 5 nút tòa S1 Luna … S5 Sol Crystal đặt theo tỉ lệ ảnh (mảng `TOA` trong index.html). Ảnh thẻ/og `anh-noble-crystal-tay-ho.jpg` là ảnh tự vẽ.
 - CHƯA có bảng hàng, mặt bằng tầng S5: các link bom.so của đại lý không mở được từ máy chủ lẫn trình duyệt; sheet CHECK ĐL HUONG chưa có tab. Có bảng hàng thì dựng mặt bằng tầng tòa S5 như Masteri Lakeside, không điền số đoán.
+- Chế độ Vệ tinh (mặc định): ranh `VIEN`, 5 tòa `VT` dò trên ảnh Esri z18; tổng mặt bằng chủ đầu tư ốp lên bằng phép chiếu 4 góc (`OP.goc` trên ảnh gốc ↔ 4 góc `VIEN`, CSS matrix3d), có nút tắt và chỉnh độ đậm. Đổi ranh thì sửa cả hai cho khớp.
+- Chế độ Mặt bằng: thanh tầng 1–40; chỉ tầng 4, 5, 20, 39, 40 có mặt bằng gốc (`MBT`), tầng căn hộ báo chưa có bản vẽ.
 - KHÔNG đưa số tài khoản booking/cọc lên web.
 
 ## Noble Crystal Long Biên (19/12/2026)
