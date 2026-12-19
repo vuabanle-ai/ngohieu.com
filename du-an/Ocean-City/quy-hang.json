@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:21 19/12/2026",
+"updated": "09:46 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -466,6 +466,16 @@
 "tts": 14657834002,
 "vay": 16723259005
 }
+},
+"KĐ5-76": {
+"src": [
+"VHS"
+],
+"loai": "Shophouse",
+"dt": "84.0",
+"dtxd": "323.9",
+"tcbg": "Hoàn thiện",
+"gia": 18925567236
 },
 "KĐ5-83": {
 "src": [
@@ -7782,11 +7792,6 @@
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
-"src": "VHS",
-"gia": 15970870894,
-"tcbg": "Thô"
-},
-{
 "src": "Tân Hương Phát",
 "gia": 15970870894,
 "tcbg": "Thô"
@@ -7843,6 +7848,11 @@
 "src": "MICC",
 "gia": 17075594386,
 "tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 17075594386,
+"tcbg": "Liền kề"
 },
 {
 "src": "Novasky",
@@ -11529,15 +11539,6 @@
 "gia": 20527369684,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"KĐ5-76": {
-"since": "17/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: VHS",
-"loai": "Shophouse",
-"dt": "84",
-"dtxd": "323.9",
-"tcbg": "Bàn giao hoàn thiện",
-"gia": 18925567236
 },
 "KĐ6-03": {
 "since": "17/12/2026",
