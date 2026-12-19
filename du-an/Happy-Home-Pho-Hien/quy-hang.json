@@ -1,5 +1,5 @@
 {
- "updated": "09:41 19/12/2026",
+ "updated": "10:32 19/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -336,6 +336,7 @@
    "VSR"
   ],
   "TV-03": [
+   "DVQC",
    "EC",
    "MD",
    "MG",
@@ -423,6 +424,7 @@
    "THP"
   ],
   "TV-45": [
+   "DVQC",
    "EC",
    "MD",
    "MG",
@@ -946,7 +948,6 @@
    ],
    "boi_do": [
     "DML",
-    "DVQC",
     "MD",
     "THP",
     "VHS"
@@ -1048,7 +1049,6 @@
     "VIC"
    ],
    "boi_do": [
-    "DVQC",
     "MVQC",
     "THP",
     "VHS"
@@ -1060,7 +1060,6 @@
     "VIC"
    ],
    "boi_do": [
-    "DVQC",
     "MD",
     "THP",
     "VHS"
