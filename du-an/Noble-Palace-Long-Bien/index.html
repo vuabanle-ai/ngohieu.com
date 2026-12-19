@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="sa-ban.css?v=1">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
-<style>#khung,#map{background:#e3e7e2}</style>
+<style>#khung,#map{background:#e3e7e2}#g3{position:absolute;inset:0;z-index:0;background:#dbe4ea;touch-action:none}#g3 canvas{display:block}#g3[hidden]{display:none}</style>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/Noble-Palace-Long-Bien/">
@@ -33,8 +33,8 @@
 <form id="f"><input id="q" placeholder="Mã lô, ví dụ V1-05A" aria-label="Tìm mã lô" autocomplete="off"><button>Tìm</button></form></header>
 <main>
 <section class="sb" id="sa-ban" aria-label="Sa bàn Noble Palace Long Biên">
-<div id="khung"><div id="map"></div>
-<div id="ct"><div class="nh"><button type="button" id="bV" class="on">Venus</button><button type="button" id="bA">Artemis</button><button type="button" id="bTk">Cả hai khu</button></div>
+<div id="khung"><div id="map" hidden></div><div id="g3" aria-label="Sa bàn 3D trên ảnh vệ tinh"></div>
+<div id="ct"><div class="nh"><button type="button" id="b3" class="on" aria-pressed="true">3D vệ tinh</button><button type="button" id="b2" aria-pressed="false">Mặt bằng</button></div><div class="nh"><button type="button" id="bV">Venus</button><button type="button" id="bA">Artemis</button><button type="button" id="bTk" class="on">Cả hai khu</button></div>
 <div class="nh"><button type="button" id="bf">Phóng to</button></div></div></div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div id="panel" class="bc-tt">
@@ -89,10 +89,10 @@
 
 <section class="sec" id="danh-sach"><h2>Danh sách 172 lô</h2><p class="mut">Bấm mã lô để xem vị trí trên sa bàn, bấm tiêu đề cột để sắp xếp. Bộ lọc của sa bàn cũng áp dụng cho bảng này.</p><div id="bang"></div></section>
 <section id="taiLieu"></section>
-<section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Mã lô, diện tích đất và tổng diện tích xây dựng chép từ mặt bằng phân khu Venus và Artemis của chủ đầu tư, giữ nguyên số in trên sơ đồ. Sơ đồ Venus in trùng mã ở 5 lô đầu dãy giáp đường Venus 5 (in V4-06, V4-08, V4-08A, V4-09, V4-10 như dãy đối diện), sa bàn đánh lại thành V5-06, V5-08, V5-08A, V5-09, V5-10 theo thứ tự dãy. Đường, kênh, vườn trên sa bàn vẽ giản lược. Thông số chính thức theo hợp đồng và sổ của từng căn.</p></section>
+<section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Mã lô, diện tích đất và tổng diện tích xây dựng chép từ mặt bằng phân khu Venus và Artemis của chủ đầu tư, giữ nguyên số in trên sơ đồ. Sơ đồ Venus in trùng mã ở 5 lô đầu dãy giáp đường Venus 5 (in V4-06, V4-08, V4-08A, V4-09, V4-10 như dãy đối diện), sa bàn đánh lại thành V5-06, V5-08, V5-08A, V5-09, V5-10 theo thứ tự dãy. Đường, kênh, vườn trên sa bàn vẽ giản lược. Sa bàn 3D đặt mặt bằng lên ảnh vệ tinh Esri (ảnh chụp lúc dự án đang xây), khối nhà 3 tầng + tum là minh họa, sai lệch vị trí khoảng 2 – 3 m. Thông số chính thức theo hợp đồng và sổ của từng căn.</p></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script type="module" src="sa-ban.js?v=1"></script>
+<script type="module" src="sa-ban.js?v=2"></script>
 <script type="module">
 const D = await fetch('du-lieu.json?v=1').then(r => r.json()), f = s => parseFloat(s.replace(',', '.')), v = x => x.toLocaleString('vi-VN');
 const nhom = [['Venus · lô thường', c => c.pk === 'v' && f(c.d) < 170], ['Venus · lô góc, lô lớn', c => c.pk === 'v' && f(c.d) >= 170], ['Artemis · lô thường', c => c.pk === 'a' && f(c.d) < 170], ['Artemis · lô góc, lô lớn', c => c.pk === 'a' && f(c.d) >= 170]];

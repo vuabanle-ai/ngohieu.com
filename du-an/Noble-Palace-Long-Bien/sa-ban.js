@@ -54,10 +54,11 @@ const Chu = L.Layer.extend({
 const CHU = new Chu().addTo(map);
 document.fonts?.load('700 12px "Be Vietnam Pro"').then(() => CHU.ve());
 const kh = k => L.latLngBounds(k.map(ll)), TOAN = kh([D.khung.v[0], D.khung.a[1]]).extend(kh(D.khung.v)).extend(kh(D.khung.a));
-const xem = k => { map.fitBounds(k === 'v' ? kh(D.khung.v) : k === 'a' ? kh(D.khung.a) : TOAN, { padding: [8, 8] }); for (const [id, v] of [['#bTk', null], ['#bV', 'v'], ['#bA', 'a']]) $(id).classList.toggle('on', v === k) };
+let khuDang = null, che3 = true, S3 = null;
+const xem = k => { khuDang = k; if (!che3 || !S3) map.fitBounds(k === 'v' ? kh(D.khung.v) : k === 'a' ? kh(D.khung.a) : TOAN, { padding: [8, 8] }); if (che3) S3?.nhin(k || 't'); for (const [id, v] of [['#bTk', null], ['#bV', 'v'], ['#bA', 'a']]) $(id).classList.toggle('on', v === k) };
 new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
-xem('v');
-const ve = () => { CAN.forEach(c => c.o.setStyle(kieu(c))); CHU.ve() };
+xem(null);
+const ve = () => { CAN.forEach(c => c.o.setStyle(kieu(c))); CHU.ve(); S3?.capNhat() };
 $('#bTk').onclick = () => xem(null); $('#bV').onclick = () => xem('v'); $('#bA').onclick = () => xem('a');
 const khF = $('#khung'); if (!khF.requestFullscreen) $('#bf').hidden = true;
 $('#bf').onclick = () => document.fullscreenElement ? document.exitFullscreen() : khF.requestFullscreen().catch(() => { });
@@ -75,8 +76,8 @@ ${c.in ? `<p class="mut" style="margin:0 0 8px">Mặt bằng phân khu của ch�
 <p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi giá lô ${c.m} qua Zalo</a></p>`;
 }
 function mo(ma, bay) {
-  const c = THEO.get(ma); if (!c) return; const cu = chon; chon = c; cu?.o.setStyle(kieu(cu)); c.o.setStyle(kieu(c)); c.o.bringToFront(); CHU.ve(); the(); danhDau(); window.__track?.(bay ? 'tim_can' : 'xem_can');
-  if (bay) { $('#sa-ban').scrollIntoView(); map.setView(ll(c.c), Math.max(map.getZoom(), 1)) }
+  const c = THEO.get(ma); if (!c) return; const cu = chon; chon = c; cu?.o.setStyle(kieu(cu)); c.o.setStyle(kieu(c)); c.o.bringToFront(); CHU.ve(); S3?.chon(ma, !!bay); the(); danhDau(); window.__track?.(bay ? 'tim_can' : 'xem_can');
+  if (bay) { $('#sa-ban').scrollIntoView(); if (!che3) map.setView(ll(c.c), Math.max(map.getZoom(), 1)) }
   else if (innerWidth > 900) $('#panel').scrollTop = 0;
 }
 
@@ -111,4 +112,21 @@ $('#q').oninput = e => e.target.setCustomValidity('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return; $('#sa-ban').scrollIntoView(); xem(b.dataset.pk) });
 if (Q.cap_nhat) $('#capNhat').textContent = 'Quỹ căn cập nhật ' + Q.cap_nhat;
 the(); dem(); veBang();
-window.__noblepalace = { map, mo, xem };
+
+// ---------- sa bàn 3D trên ảnh vệ tinh (mặc định) và mặt bằng 2D
+const g3 = $('#g3');
+const cheDo = ba => { che3 = ba; g3.hidden = !ba; $('#map').hidden = ba; S3?.bat(ba); for (const [id, v] of [['#b3', true], ['#b2', false]]) { $(id).classList.toggle('on', v === ba); $(id).setAttribute('aria-pressed', v === ba) }
+  if (!ba) { map.invalidateSize(); xem(khuDang); if (chon) map.setView(ll(chon.c), Math.max(map.getZoom(), 0)) } else if (chon) S3?.chon(chon.m, true); window.__track?.('che_do', { v: ba ? '3d' : '2d' }) };
+$('#b3').onclick = () => cheDo(true); $('#b2').onclick = () => cheDo(false);
+const moi3 = () => cheDo(false);
+try {
+  const [M, K] = await Promise.all([import('./canh-3d.js?v=1'), tai('vt.json?v=1')]);
+  S3 = M.taoCanh(g3, K, {
+    dau: 't',
+    mau: ma => { const c = THEO.get(ma), q = QH[ma], t = q && TT[q.tt]; return { mai: t ? t[1] : null, mo: hop(c), gia: !!(q && q.gia && q.tt !== 'ban') } },
+    nhan: ma => { const c = THEO.get(ma), q = QH[ma]; return [ma, q && q.gia && q.tt !== 'ban' ? gia(q.gia) : c.d + ' m²'] },
+    onLo: ma => mo(ma),
+  });
+  if (chon) S3.chon(chon.m);
+} catch (e) { console.warn('3D', e); $('#b3').hidden = true; moi3() }
+window.__noblepalace = { map, mo, xem, cheDo, get S3() { return S3 } };

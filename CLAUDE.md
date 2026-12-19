@@ -146,3 +146,8 @@
 - Phân khu mới chưa có mẫu nhà: `ZMOI` trong sa-ban.js dựng khối minh họa, thẻ căn chỉ ghi phong cách kiến trúc theo Q&A CĐT. Có mặt đứng mẫu nhà thì thêm vào `arch()` / `MAU`.
 - Nền `nen-phan-khu-moi.webp` (ảnh render trong PDF MAP, chỉ 4096px nên mờ hơn nền cũ) phủ riêng vùng lô mới, chừa vùng TD/HT. Có ảnh tổng mặt bằng nét hơn của CĐT thì thay vào. Phân khu Văn Hiến chưa có mã căn.
 - Mặt tiền 3D Thời Đại, Hưng Thịnh (19/12/2026, anh Hiếu yêu cầu "mặt tiền căn làm đúng"): `mat-tien.webp` là mặt đứng trước 13 mẫu nhà điển hình cắt từ booklet CĐT (LKA.11, LKB.6, LKA.10B, SHA.11, SHB.6, SHD.9 cho TD; LKA.10, LKE.9, LKC.8, SHB.8, SHD.8A, SHC.6, SL1 cho HT), vị trí trong ảnh ở `MS`. `mauOf()` chọn mẫu theo phân khu, loại, mặt tiền, chiều sâu lô; cạnh ngắn quay lưng vào lô khác (`quayLung`) không ốp mặt tiền. Thẻ căn hiện trang mẫu nhà `mau-nha/bk-<mẫu>.jpg`. Có bảng phân mẫu từng căn của CĐT thì thay quy tắc trong `mauOf()` bằng bảng đó.
+
+## Noble Palace Long Biên (19/12/2026)
+- Trang du-an/Noble-Palace-Long-Bien: 172 lô biệt thự song lập Venus (80), Artemis (92). Viền lô, mã, DT đất, tổng DTXD trong `du-lieu.json` dò từ mặt bằng phân khu chủ đầu tư.
+- Chế độ mặc định "3D vệ tinh" (canh-3d.js, anh Hiếu yêu cầu 19/12/2026): lô đặt lên ảnh Esri bằng `python3 tools/build_noble_palace_3d.py` → `vt.json` (phép đặt `DAT` khớp bằng mắt với móng, khung nhà đang xây trên ảnh, sai lệch khoảng 2 – 3 m). Nhà 3 tầng + tum là minh họa. Nhãn mã lô + giá (chưa có giá thì DT đất) vẽ canvas 2D, hiện khi phóng gần. Nút "Mặt bằng" giữ sa bàn 2D cũ.
+- CHƯA có bảng hàng: các link bom.so anh Hiếu gửi chưa đọc được; quy-hang.json rỗng. Có bảng hàng thì ghi quy-hang.json (`tt` con|check|ban, `gia` triệu), mái tự tô màu và nhãn tự hiện giá.
