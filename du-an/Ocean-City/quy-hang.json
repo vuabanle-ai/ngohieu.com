@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "12:26 19/12/2026",
+"updated": "12:31 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1718,6 +1718,7 @@
 "loai": "Song lập",
 "dtxd": "338.4",
 "tcbg": "Thô",
+"huong": "ĐB",
 "gia": 33597654614,
 "bg": {
 "tttd": 33430000000,
@@ -2210,18 +2211,31 @@
 },
 "SH14-01": {
 "src": [
+"MICC",
 "Novasky"
 ],
-"loai": "Liền kề",
+"loai": "LK Góc",
 "dt": "132.0",
 "dtxd": "486.5",
 "tcbg": "Thô có thang",
-"huong": "ĐN-TN",
-"gia": 26204000000,
+"huong": "ĐN",
+"gia": 26203960266,
 "bg": {
-"tts": 22903000000,
-"vay": 25635000000
+"tttd": 23577000000,
+"tts": 21804000000
+},
+"offers": [
+{
+"src": "MICC",
+"gia": 26203960266,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Novasky",
+"gia": 26204000000,
+"tcbg": "Thô có thang"
 }
+]
 },
 "SH17-01": {
 "src": [
@@ -6701,6 +6715,7 @@
 "dt": "142.8",
 "dtxd": "322.6",
 "tcbg": "Thô",
+"huong": "ĐB",
 "gia": 32608730491,
 "offers": [
 {
