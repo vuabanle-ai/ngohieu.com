@@ -1,9 +1,11 @@
 // Sa bàn 3D Noble Crystal Long Biên trên ảnh vệ tinh Esri.
 // Khối 2 tòa CT5 Emirates, CT6 Atlantis dò theo tổng mặt bằng chủ đầu tư, đặt khớp 2 hố móng trên ảnh vệ tinh, thu cho đúng diện tích xây dựng công bố (CT5 7.095 m², CT6 5.585 m²).
 // Chiều cao khối đế theo chủ đầu tư: tầng 1 cao 5,9 m, tầng 2 cao 4,5 m, tầng 3 cao 5,1 m; tầng 4 – 17 (Sky Villa) dựng minh họa 3,5 m mỗi tầng.
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// Nạp three qua bản +esm của jsDelivr: không cần importmap (iPhone iOS cũ chưa hỗ trợ importmap).
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
 import { toNuoc } from '/assets/mat-nuoc.js?v=12';
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
 const RAD = Math.PI / 180, RR = 20037508.342789244, FH = 3.5;
 const DE = [0, 5.9, 10.4, 15.5];                                     // mặt sàn tầng 1, 2, 3, 4
 export const caoDo = n => n <= 4 ? DE[n - 1] : DE[3] + (n - 4) * FH;  // mặt sàn tầng n
