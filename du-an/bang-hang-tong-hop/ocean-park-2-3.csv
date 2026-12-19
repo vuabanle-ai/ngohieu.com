@@ -653,7 +653,7 @@ HA9-135,Đã bán,Liền kề,,65.0,251.3,Thô loại 2,,10868942227,,đại lý
 HA9-162,Đã bán,Liền kề,,75.0,296.4,Thô có thang,,13864104204,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 HA9-48,Đã bán,LK xẻ khe,,96.0,,Thô không thang,,14381933366,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 KĐ-103,Đã bán,BTSL - Shop,,150.0,,Thô không thang,,,,đại lý bôi đỏ / ghi đã bán: Tân Hương Phát,17/12/2026
-KĐ-105,Đã bán,Biệt thự song lập - Shop,,,355.9,Thô,,24143897077,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
+KĐ-105,Đã bán,Biệt thự song lập - Shop,,150.0,355.9,Thô,,24143897077,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
 KĐ-113,Đã bán,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,,23668314641,,đại lý bôi đỏ / ghi đã bán: Newstarland,17/12/2026
 KĐ-115,Đã bán,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,,23668314641,,đại lý bôi đỏ / ghi đã bán: Newstarland,17/12/2026
 KĐ-117,Đã bán,BTSL-shop,,150.0,,,,24541070822,,không còn trên bảng hàng đại lý,09/12/2026
@@ -1283,9 +1283,9 @@ VX8-16,Đã bán,BTĐL,,240.0,,,,56351267745,,không còn trên bảng hàng đ�
 ĐLSH-187,Đã bán,Shophouse,,100,397.5,Thô có thang,,23543697136,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
 ĐLSH-189,Đã bán,Shophouse,,100,,,,24285677665,,không còn trên bảng hàng đại lý,09/12/2026
 ĐLSH-34,Đã bán,SL,,150.0,,Thô,,40473000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-ĐLSH-41,Đã bán,Shophouse,,,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
-ĐLSH-43,Đã bán,Shophouse,,,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
-ĐLSH-45,Đã bán,Shophouse,,,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
+ĐLSH-41,Đã bán,Shophouse,,120.0,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
+ĐLSH-43,Đã bán,Shophouse,,120.0,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
+ĐLSH-45,Đã bán,Shophouse,,120.0,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
 ĐLSH-48,Đã bán,SL,,150.0,,Thô,,40473000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐLSH-49,Đã bán,Thô có thang,,180.0,,,,33286057302,,không còn trên bảng hàng đại lý,07/12/2026
 ĐLSH-61,Đã bán,Shophouse,,160.0,,,,30492927270,,không còn trên bảng hàng đại lý,07/12/2026
@@ -1297,7 +1297,7 @@ VX8-16,Đã bán,BTĐL,,240.0,,,,56351267745,,không còn trên bảng hàng đ�
 ĐĐD-234,Đã bán,,,105.0,299.1,Thô có thang,,,,đại lý bôi đỏ / ghi đã bán: Tân Thời Đại,17/12/2026
 ĐĐD-44,Đã bán,LK,,80.0,,Thô,,25573000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐĐD-46,Đã bán,LK,,80.0,,Thô,,23073000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-ĐĐD-48,Đã bán,Shophouse,,,330.7,Thô,,19930418031,,"đại lý bôi đỏ / ghi đã bán: 5S, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, Đất Việt",17/12/2026
+ĐĐD-48,Đã bán,Shophouse,,112.0,330.7,Thô,,19930418031,,"đại lý bôi đỏ / ghi đã bán: 5S, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, Đất Việt",17/12/2026
 ĐĐD-70,Đã bán,Shophouse,,112.0,,,,19933492979,,không còn trên bảng hàng đại lý,09/12/2026
 ĐĐD-80,Đã bán,LK,,80.0,,Thô,,22208000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐĐD-82,Đã bán,LK,,80.0,,Thô,,22065000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
