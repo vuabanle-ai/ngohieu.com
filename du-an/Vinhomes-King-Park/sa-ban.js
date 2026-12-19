@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 {
-// ===== Sa bàn 3D Vinhomes King Park – Bắc Ninh: tổng mặt bằng + từng căn phân khu Thời Đại & Hưng Thịnh =====
+// ===== Sa bàn 3D Vinhomes King Park – Bắc Ninh: tổng mặt bằng + từng căn phân khu Thời Đại, Hưng Thịnh, Vinh Hoa, Phú Quý, Lam Viên, Cát Tường (mặt bằng CĐT 12/12/2026) =====
 // lots-dao-ngoc.json: {meta:{w,h} (mét), lots:[[mã, loại Y|P|K, [[x,z]…] (mét, gốc góc trên-trái ảnh nền)]]}
 // quy-hang.json: {updated, available:{mã:{src,tcbg,loai,dt,dtxd,gia,huong}}, sold:{}}
 const $ = id => document.getElementById(id);
 const KHU = 'king-park';
-const ZNAME = { TD: 'Thời Đại', HT: 'Hưng Thịnh' };
+const ZNAME = { TD: 'Thời Đại', HT: 'Hưng Thịnh', VHO: 'Vinh Hoa', PQ: 'Phú Quý', LV: 'Lam Viên', CT: 'Cát Tường' };
+const ZMOI = new Set(['VHO', 'PQ', 'LV', 'CT']);   // phân khu chưa mở bán: mã căn, diện tích theo mặt bằng tổng CĐT 12/12/2026, chưa có mẫu nhà chi tiết
 const duAn = () => 'Vinhomes King Park';
 const small = matchMedia('(max-width:900px)').matches;
 const TYPE = {
@@ -22,7 +23,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=14`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=17`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -84,11 +85,12 @@ const ARCH = {   // số tầng thân (chưa tính tầng áp mái), chiều cao
   P: { fl: 3, hb: 11.55, col: 2, bay: 7.5, man: 3.7 },   // SL1: 0,45 + 4,1 + 3,5 + 3,5; áp mái 3,5 → 15,25m
   K: { fl: 3, hb: 11.55, col: 2, bay: 7.5, man: 3.7 }
 };
-const ZARCH = { TD: 'Hiện đại', HT: 'Tân cổ điển' };   // theo tài liệu CĐT: PK1 Thời Đại kiến trúc hiện đại, PK2 Hưng Thịnh kiến trúc tân cổ điển
+const ZARCH = { TD: 'Hiện đại', HT: 'Tân cổ điển', VHO: 'Light Neo-classic', PQ: 'Elegant Tonkin', LV: 'Prestige Classic', CT: 'Future Heritage' };   // PK3–PK7 theo Q&A CĐT   // theo tài liệu CĐT: PK1 Thời Đại kiến trúc hiện đại, PK2 Hưng Thịnh kiến trúc tân cổ điển
 const MODERN = z => z === 'TD';
 const HTB = new Set(['HT', 'HT10', 'HT11', 'HT12', 'HT15', 'HT16', 'HT17']);   // khu 3B (Hưng Thịnh - B): LKE, SHA, SL1, ĐL
 // chọn cột mặt đứng / tường hồi / mái theo mẫu nhà từng dãy
 function arch(zone, t, code) { const pre = code.split('-')[0], n = parseInt(code.split('-')[1]) || 0;
+  if (ZMOI.has(zone)) return { f: t === 'S' ? 1 : t === 'Y' ? 0 : 2, s: 3, r: 4, m: '' };   // chưa có mặt đứng mẫu nhà: khối minh họa
   if (zone === 'TD') return { f: t === 'S' ? 9 : 8, s: 11, r: t === 'S' ? 12 : 10, m: t === 'S' ? 'SHB/SHD' : 'LKB' };
   if (HTB.has(pre)) return (t === 'P' || t === 'K') ? { f: 2, s: 3, r: 5, m: t === 'K' ? 'ĐL' : 'SL1' } : { f: 13, s: 3, r: 7, m: t === 'S' ? 'SHA' : 'LKE' };
   return t === 'S' ? { f: 1, s: 3, r: n % 4 < 2 ? 4 : 14, m: 'SHC' } : { f: 0, s: 3, r: n % 4 < 2 ? 4 : 14, m: 'LKA' } }
@@ -632,7 +634,8 @@ for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const RZ = data.meta.rzones || [];
-  RZ.forEach(([n, x, z], i) => { VIEWS['r-' + i] = () => flyTo(X(x), Z(z), 900, .85) });
+  const ZK = Object.fromEntries(Object.entries(ZNAME).map(([k, v]) => [v, k]));
+  RZ.forEach(([n, x, z], i) => { const k = ZK[n]; VIEWS['r-' + i] = k && lots.some(l => l.zone === k) ? () => zoneView(k) : () => flyTo(X(x), Z(z), 900, .85) });
   $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="mo-ban">Đang mở bán</button>`
     + ZORD.map(z => `<button data-v="z-${z}">${ZNAME[z]}</button>`).join('')
     + RZ.map(([n], i) => `<button class="soon" data-v="r-${i}" title="Chưa mở bán">${n}<small>sắp mở</small></button>`).join('')
@@ -660,7 +663,7 @@ function select(L, fly) {
   $('cText').textContent = AVL[L.code] ? 'Căn đang còn hàng.' : sd ? 'Căn đã bán.' : ck ? 'Cần check lại tình trạng căn với admin.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
   const tn = TYPE[L.t].name, lo = q?.loai && q.loai.toLowerCase() !== tn.toLowerCase() ? q.loai + ' · ' + tn : tn;
   const rows = [['Dự án', duAn(L.zone)], ['Phân khu', ZNAME[L.zone] || L.zone], ['Dãy', L.pre], ['Loại hình', lo]];
-  { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · mẫu ${arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
+  if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · mẫu ${arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);

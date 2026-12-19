@@ -139,3 +139,9 @@
 - Trang du-an/Capital-Square-Da-Nang: chế độ mặc định "3D" (canh-3d.js, nạp lười từ sa-ban.js) trên ảnh vệ tinh Esri. 14 khối tòa + TTTM trong `canh.json` lấy theo tổng mặt bằng chủ đầu tư, ốp lên ảnh vệ tinh bằng phép chiếu 4 góc ranh dự án (góc Trần Hưng Đạo, Ngô Quyền, Nguyễn Công Trứ; kiểm bằng ngôi chùa số 31 khớp trong 5 m). Khối và chiều cao là minh họa: khối đế 4 tầng 4,5 m, tầng căn hộ 3,3 m.
 - 6 tòa đang bán (S3, S4, C1, C4, C6, C7) dựng đúng dãy tầng trong `TOA` của sa-ban.js (có 12A, không có 13); 8 tòa còn lại khối xám 25 tầng minh họa. Mỗi tầng tô màu theo căn trên tầng (còn hàng, check, đã bán; khi lọc thì tầng có căn khớp sáng xanh). Chọn tầng ở cột phải: tòa cắt tại tầng, bảng bên trái hiện từng căn của tầng và ảnh mặt bằng tầng chủ đầu tư. Link thẳng tới tầng: #S3-15.
 - Chưa có khung từng căn trên 3D (chưa dò viền căn trên mặt bằng). Có thời gian thì dò viền theo mặt bằng chủ đầu tư như The Senique.
+
+## Vinhomes King Park: mặt bằng tổng bản 12/12/2026 (19/12/2026)
+- `lots-king-park.json` có 2.912 lô: 1.210 lô Thời Đại (TD), Hưng Thịnh (HT) giữ nguyên (đã đối chiếu bản 12/12: mã, diện tích, vị trí không đổi) và 1.702 lô mới của Vinh Hoa (VHO), Phú Quý (PQ), Lam Viên (LV), Cát Tường (CT) đọc từ PDF vector "MAP_VHKP_261212" (ô lô = vùng màu tách bằng nét chia lô, mã + diện tích = chữ trong PDF). Các dãy DLTH, DLTV, DLLV, DLDS mới gán phân khu theo lô lân cận.
+- Bản TMB_VHKP_261212 cùng ngày ghi Vinh Hoa là "HO1…HO10", bản MAP ghi "VHO1…VHO10": sa bàn dùng mã VHO theo bản MAP. Khi có bảng hàng, đối chiếu lại tiền tố.
+- Phân khu mới chưa có mẫu nhà: `ZMOI` trong sa-ban.js dựng khối minh họa, thẻ căn chỉ ghi phong cách kiến trúc theo Q&A CĐT. Có mặt đứng mẫu nhà thì thêm vào `arch()` / `MAU`.
+- Nền `nen-phan-khu-moi.webp` (ảnh render trong PDF MAP, chỉ 4096px nên mờ hơn nền cũ) phủ riêng vùng lô mới, chừa vùng TD/HT. Có ảnh tổng mặt bằng nét hơn của CĐT thì thay vào. Phân khu Văn Hiến chưa có mã căn.

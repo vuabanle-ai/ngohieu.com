@@ -127,8 +127,18 @@ dict(
 
 <h2>Quy mô và quy hoạch</h2>
 <p>Dự án rộng 268,8ha, tổng vốn đầu tư 41.270 tỷ đồng, quy mô 31.436 dân. Đất ở chỉ chiếm 18,5% diện tích; tổng cây xanh 101,69ha và mặt nước 27,26ha. Toàn bộ bán đảo Hòa Long được làm thành không gian sinh thái và thể thao. Dự án khởi công ngày 16/9/2026, dự kiến hoàn thành năm 2032.</p>
-<p>Toàn dự án có 4.222 căn thấp tầng chia 7 phân khu. Hai phân khu đầu tiên là <b>Thời Đại</b> (535 căn: 334 liền kề, 201 shophouse) và <b>Hưng Thịnh</b> (675 căn: 523 liền kề, 139 shophouse, 12 song lập, 1 đơn lập), đã có mặt bằng từng căn. Các phân khu Vinh Hoa, Phú Quý, Lam Viên, Văn Hiến, Cát Tường sẽ ra hàng sau.</p>
-<p>Trên <a href="/du-an/Vinhomes-King-Park/">sa bàn 3D Vinhomes King Park</a>, anh chị xem được mã căn, diện tích và vị trí từng lô của Thời Đại và Hưng Thịnh trên tổng mặt bằng 268,8ha.</p>
+<p>Toàn dự án có 4.222 căn thấp tầng chia 7 phân khu. Hai phân khu đầu tiên là <b>Thời Đại</b> (535 căn: 334 liền kề, 201 shophouse) và <b>Hưng Thịnh</b> (675 căn: 523 liền kề, 139 shophouse, 12 song lập, 1 đơn lập), đã có mặt bằng từng căn, nhà 5 tầng. Theo tổng mặt bằng chủ đầu tư bản 12/12/2026, các phân khu Vinh Hoa, Phú Quý, Lam Viên và một phần Cát Tường cũng đã có mã căn, diện tích từng lô; các phân khu này và Văn Hiến sẽ ra hàng sau.</p>
+<p>Trên <a href="/du-an/Vinhomes-King-Park/">sa bàn 3D Vinhomes King Park</a>, anh chị xem được mã căn, diện tích và vị trí từng lô của Thời Đại, Hưng Thịnh, Vinh Hoa, Phú Quý, Lam Viên trên tổng mặt bằng 268,8ha.</p>
+
+<h2>Kết nối</h2>
+<p>Dự án nằm cạnh các trục QL18, cao tốc Hà Nội – Bắc Giang, Vành đai 4, ĐT.299 và ĐT.295C. Theo tài liệu chủ đầu tư:</p>
+<ul>
+<li><b>5 phút</b>: Nhà hát Dân ca Quan họ Bắc Ninh, Đền Cùng – Giếng Ngọc, Trường liên cấp FPT, Đại học Kinh Bắc.</li>
+<li><b>10 phút</b>: Thành cổ Bắc Ninh, Đền Bà Chúa Kho, Trung tâm Văn hóa Kinh Bắc, Trung tâm Hành chính công tỉnh, Vincom Plaza.</li>
+<li><b>20 phút</b>: KCN Yên Phong, KCN Quế Võ, cao tốc Hà Nội – Bắc Giang.</li>
+<li><b>30 phút</b>: KCN VSIP Bắc Ninh, sân bay Nội Bài, sân bay Gia Bình.</li>
+</ul>
+<p>Văn phòng trải nghiệm đặt tại Trung tâm Văn hóa Kinh Bắc, phường Vũ Ninh.</p>
 
 <h2>Tiện ích nổi bật</h2>
 <ul>
@@ -139,7 +149,7 @@ dict(
 </ul>
 
 <h2>Loại hình sản phẩm</h2>
-<p>Vinhomes King Park tập trung vào nhà thấp tầng: liền kề, nhà phố thương mại (shophouse) và biệt thự, sở hữu lâu dài, bàn giao thô móng cọc. Ngoài ra có các lô thương mại dịch vụ, giáo dục và y tế; dự án không có nhà ở xã hội và tái định cư. Xem thêm <a href="/du-an/Vinhomes-King-Park/#hoi-dap">hỏi đáp chi tiết của chủ đầu tư</a>.</p>
+<p>Vinhomes King Park tập trung vào nhà thấp tầng: liền kề, nhà phố thương mại (shophouse), biệt thự song lập và đơn lập, sở hữu lâu dài, bàn giao thô móng cọc; ngoài ra có căn hộ cao tầng. Ngoài ra có các lô thương mại dịch vụ, giáo dục và y tế; dự án không có nhà ở xã hội và tái định cư. Xem thêm <a href="/du-an/Vinhomes-King-Park/#hoi-dap">hỏi đáp chi tiết của chủ đầu tư</a>.</p>
 
 <h2>Giá khảo sát và chính sách bán hàng</h2>
 <p>Tại sự kiện ra mắt tháng 12/2026, chủ đầu tư công bố giá khảo sát phân khu Thời Đại và Hưng Thịnh: căn 60m² chỉ từ 6,8 tỷ đồng, căn 72–74m² chỉ từ 7,9 tỷ đồng. Giá đã gồm VAT, chính sách bán hàng và chi phí xây dựng, chưa gồm kinh phí bảo trì, và không áp dụng cho căn góc, áp góc, xẻ khe.</p>

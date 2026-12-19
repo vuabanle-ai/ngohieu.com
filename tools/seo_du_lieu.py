@@ -49,7 +49,7 @@ DU_AN = {
 '/du-an/Vinhomes-Saigon-Park/': ('Vinhomes Saigon Park Hóc Môn: bảng giá, quỹ căn, mặt bằng', 'Vinhomes Saigon Park', 'Vinhomes Hóc Môn',
   'Vinhomes Saigon Park Hóc Môn 1.080ha: bảng giá, quỹ căn liền kề Ivy Park, Global Park, mặt bằng mã căn 5.347 lô.'),
 '/du-an/Vinhomes-King-Park/': ('Vinhomes King Park Bắc Ninh: mặt bằng, sa bàn 3D, quỹ căn', 'Vinhomes King Park', 'Vinhomes Kinh Bắc',
-  'Vinhomes King Park Bắc Ninh: giá từ 6,8 tỷ, chiết khấu 8%, tiến độ thanh toán, sa bàn 3D 1.210 căn Thời Đại, Hưng Thịnh.'),
+  'Vinhomes King Park Bắc Ninh: giá từ 6,8 tỷ, chiết khấu 8%, sa bàn 3D 2.912 căn có mã: Thời Đại, Hưng Thịnh, Vinh Hoa, Phú Quý, Lam Viên.'),
 '/du-an/Alluvia-City/': ('Alluvia City Văn Giang: sa bàn 3D, mặt bằng phân khu Onsen', 'Alluvia City', 'Alluvia Onsen',
   'Alluvia City Xuân Cầu, Văn Giang, Hưng Yên: sa bàn 3D 719 căn liền kề, song lập, biệt thự đảo phân khu Onsen khoáng nóng.'),
 '/du-an/Alumi/': ('Căn hộ Alumi Alluvia City: bảng giá, quỹ căn, mặt bằng tầng', 'Alumi Alluvia City', 'Căn hộ Alumi Văn Giang',
