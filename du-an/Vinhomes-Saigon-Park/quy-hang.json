@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "16:01 18/12/2026",
+"updated": "09:01 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1805,22 +1805,6 @@
 "dtxd": "188.3",
 "tcbg": "Giãn xây",
 "gia": 6670333193
-},
-"AS79-11": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề",
-"dt": "60",
-"dtxd": "189.6",
-"tcbg": "Giãn xây",
-"huong": "TN",
-"gia": 6768120048,
-"bg": {
-"tts": 6368000000,
-"vay": 6917000000
-},
-"quy": "Độc quyền MICC"
 },
 "AS79-13": {
 "src": [
@@ -6890,23 +6874,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
 },
-"AS70-37": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề",
-"dt": "60",
-"dtxd": "197.7",
-"tcbg": "Giãn xây",
-"huong": "TN",
-"gia": 6701828339,
-"bg": {
-"tts": 6313000000,
-"vay": 6847000000
-},
-"quy": "Độc quyền MICC",
-"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
-},
 "AS80-42": {
 "src": [
 "Minh Minh"
@@ -8345,6 +8312,15 @@
 "tcbg": "Giãn xây",
 "gia": 7054010333
 },
+"AS70-37": {
+"since": "19/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"gia": 7124813025
+},
 "AS70-41": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: VSR",
@@ -8630,6 +8606,14 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Global Homes, Novasky",
 "loai": "Liền kề",
 "dt": "50",
+"tcbg": "Giãn xây"
+},
+"AS79-11": {
+"loai": "Liền kề",
+"dt": "60",
+"gia": 6768120048,
+"since": "19/12/2026",
+"why": "không còn trên bảng hàng đại lý",
 "tcbg": "Giãn xây"
 },
 "AS79-16": {
