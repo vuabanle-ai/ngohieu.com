@@ -119,8 +119,10 @@ export function taoCanh(box, K, { onToa }) {
   r.domElement.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 6) return; const h = trung(e); onToa && onToa(h ? h.ma : null, h ? h.i : null) });
   r.domElement.addEventListener('pointermove', e => { if (e.buttons) return; r.domElement.style.cursor = trung(e) ? 'pointer' : '' });
 
-  const doi = () => { cam.aspect = W() / H(); cam.updateProjectionMatrix(); r.setSize(W(), H()); can() };
+  let lechOn = false;   // khi mở bảng mặt bằng tầng: dời khung hình để tòa nằm ngoài bảng (bên phải trên máy tính, phía trên trên điện thoại)
+  const lech = on => { lechOn = on; if (on) { const w = W(), h = H(); w > 700 ? cam.setViewOffset(w, h, -w * .22, 0, w, h) : cam.setViewOffset(w, h, 0, h * .2, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
+  const doi = () => { cam.aspect = W() / H(); lech(lechOn); r.setSize(W(), H()); can() };
   new ResizeObserver(doi).observe(box);
   const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam) }; lap();
-  return { nhin, chon: ma => { chon(ma); if (ma) nhin(ma) }, tang: (ma, i, ten) => { datTang(ma, i, ten); nhin(ma, false, caoDo(i) + 4) }, r };
+  return { nhin: (...a) => { lech(false); nhin(...a) }, chon: ma => { lech(false); chon(ma); if (ma) nhin(ma) }, tang: (ma, i, ten) => { datTang(ma, i, ten); lech(true); nhin(ma, false, caoDo(i) + 4) }, r };
 }
