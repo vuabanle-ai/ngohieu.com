@@ -69,7 +69,7 @@ function mo3d() {
         toa = id; tang3d = null; S3D.chon(id); ve() },
       onTang: (id, f) => { toa = id; chonTang(f); ve() } });
     mau3d(); S3D.chay(che === '3d'); if (tang3d) S3D.tang(toa, tang3d); else if (toa && location.hash) S3D.chon(toa);
-  }).catch(e => { dang3d = false; $('loi3d').textContent = 'Máy chưa mở được sa bàn 3D. Anh chị xem Bảng tầng hoặc Tổng mặt bằng.'; $('loi3d').hidden = false; console.error(e) });
+  }).catch(e => { console.error(e); $('sV').querySelector('[data-v="3d"]').hidden = true; if (che === '3d') { che = 'tm'; ve() } });   // máy không có WebGL: ẩn nút 3D, hiện tổng mặt bằng
 }
 
 function dung() {

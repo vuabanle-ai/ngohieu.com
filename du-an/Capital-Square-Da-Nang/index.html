@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .dk{position:absolute;z-index:3;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 70px)}
 .seg{display:flex;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.22);overflow:hidden}
 .seg button{border:0;background:none;min-height:44px;min-width:44px;padding:0 12px;font-weight:700;font-size:14px;white-space:nowrap}
-.seg button.on{background:var(--ink);color:#fff}
+.seg button.on{background:var(--ink);color:#fff}.seg button[hidden]{display:none}
 .cgiai{position:absolute;z-index:2;left:10px;bottom:10px;display:flex;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.95);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;pointer-events:none;max-width:calc(100% - 20px)}
 .cgiai i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}
 .ngan{display:none}.bc-san{isolation:isolate}.cgiai[hidden]{display:none}
@@ -70,7 +70,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #mbtCan button.con{background:var(--con);border-color:var(--con);color:#fff}#mbtCan button.con small{color:#e4f4e9}#mbtCan button.check{background:var(--chk);border-color:var(--chk);color:#2b2100}#mbtCan button.check small{color:#4a3a00}
 #mbtCan button.ban{background:#b4b7bb;border-color:#b4b7bb}#mbtCan button.ban small{color:#3a3d40}#mbtCan button.chon{outline:3px solid var(--mr);outline-offset:1px}#mbtCan button.mo{opacity:.35}
 #mbtHinh img{display:block;width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}#mbtHinh p{margin:4px 0 0;font-size:13px;color:var(--mut)}
-@media(max-width:700px){#tangNav{top:174px;width:54px;bottom:auto;max-height:calc(53% - 180px)}#mbt{left:6px;right:6px;width:auto;top:auto;bottom:6px;height:46%}#mbtCan{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}#g3.la3d .cgiai{display:none}}
+@media(max-width:700px){#tangNav{top:174px;width:54px;bottom:auto;max-height:calc(53% - 180px)}#mbt{left:6px;right:6px;width:auto;top:auto;bottom:6px;height:46%}#mbtCan{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}#tangNav button{padding:0 16px 0 2px;font-size:13.5px}#tangNav button i{min-width:15px;height:15px;line-height:15px;font-size:9.5px;right:1px}#g3.la3d .cgiai{display:none}}
 @media(max-width:700px){.seg button{padding:0 9px;font-size:13.5px;min-width:40px}.top{padding:8px 10px}.brand b{font-size:14px;white-space:nowrap}.brand span,.upd{display:none}.zl{margin-left:auto;padding:0 12px}.dai{display:none}.ngan{display:inline}.vw{padding-top:112px}.bt th{top:-112px}.cgiai{gap:8px;font-size:12px}}
 /* thông tin */
 .bc-tt>section{max-width:1240px;margin:0 auto;padding:20px}
@@ -205,7 +205,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=1"></script>
-<script src="sa-ban.js?v=2"></script>
+<script src="sa-ban.js?v=3"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=6"></script>
