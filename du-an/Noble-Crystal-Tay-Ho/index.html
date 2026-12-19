@@ -31,6 +31,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ve.gon .duong{font-size:10.5px}
 .duong{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font:600 12px/1 "Be Vietnam Pro",system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
 .nut button[aria-pressed=true]{background:#1d2023;color:#fff}
+#tang{position:absolute;right:12px;top:150px;bottom:64px;z-index:5;width:58px;display:none;flex-direction:column;background:rgba(255,255,255,.95);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);overflow:hidden}
+#stage.mb #tang{display:flex}
+#tang b{font-size:11px;text-align:center;padding:6px 2px 4px;color:#5c6166;border-bottom:1px solid #e3e5e7}
+#tang div{overflow-y:auto;flex:1;display:flex;flex-direction:column;padding:3px}
+#tang button{border:0;background:none;border-radius:7px;min-height:26px;font-size:12.5px;font-weight:600;color:#9aa0a6;flex:none}
+#tang button.co{color:#1d2023;background:#f1f2f3}
+#tang button.co::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e31b23;margin-left:3px;vertical-align:2px}
+#tang button[aria-pressed=true]{background:#e31b23;color:#fff}#tang button[aria-pressed=true]::after{background:#fff}
+#tangTb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:#fff;border-radius:14px;padding:14px 16px;max-width:min(360px,calc(100% - 100px));box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14.5px}
+#tangTb[hidden]{display:none}#tangTb h3{margin:0 0 6px;font-size:18px;color:#e31b23}#tangTb p{margin:0 0 10px}#tangTb button{border:0;border-radius:9px;background:#1d2023;color:#fff;padding:8px 14px;font-weight:600}
+.tenTang{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:5;background:rgba(29,32,35,.86);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;white-space:nowrap;display:none}
+#stage.mb .tenTang{display:block}
+@media(max-width:700px){#tang{top:190px;width:50px}.tenTang{top:auto;bottom:70px}}
 .toa{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;background:rgba(29,32,35,.82);color:#fff;font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:7px 11px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.45)}
 .toa.ban{background:var(--mr);animation:nhay 1.8s ease-in-out infinite}
 .toa[aria-pressed=true]{outline:3px solid #ffd23f;outline-offset:2px}
@@ -86,6 +99,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <a href="https://crystaltayho.noble.vn/vr-360/" target="_blank" rel="noopener">Tham quan 360°</a>
  </nav>
 </header>
+<div class="tenTang" id="tenTang">Tổng mặt bằng</div>
+<div id="tang" aria-label="Chọn tầng"><b>Tầng</b><div id="tangDs"></div></div>
+<div id="tangTb" hidden role="dialog" aria-live="polite"><h3 id="tbTen"></h3><p id="tbChu"></p><button type="button" id="tbX">Đã hiểu</button></div>
 <div class="chu"><i style="background:#e31b23"></i>Tòa đang mở bán · <i style="background:#1d2023;border:1px solid #fff"></i>Tòa khác · <i style="background:none;border:2px dashed #e31b23;border-radius:2px"></i>Ranh dự án · Bấm tòa để xem thông tin.</div>
 <div class="bc-tom" id="tom" hidden role="dialog" aria-live="polite" aria-label="Tòa đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><button type="button" class="x" id="tomDi">Xem thông tin dự án</button></div>
 </div>
@@ -201,7 +217,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 (() => {
  const $ = id => document.getElementById(id), st = $('stage'), mb = $('mbg'), im = $('mbImg');
- const W = 4961, H = 2312;
+ let W = 4961, H = 2312;
  // Vị trí 5 tòa trên tổng mặt bằng chủ đầu tư (tỉ lệ theo chiều ngang, chiều dọc ảnh)
  const TOA = [
   { m: 'S5', ten: 'Sol Crystal', x: .153, y: .385, ban: 1 },
@@ -252,12 +268,27 @@ button{font:inherit;color:inherit;cursor:pointer}
   DUONG.forEach(([ten, p]) => L.marker(p, { interactive: false, icon: L.divIcon({ className: '', iconSize: null, html: `<span class="duong">${ten}</span>` }) }).addTo(map));
   TOA.forEach(t => { const m = L.marker(VT[t.m], { icon: L.divIcon({ className: '', iconSize: null, html: `<button type="button" class="toa${t.ban ? ' ban' : ''}" aria-pressed="false" aria-label="Tòa ${t.m} ${t.ten}"><b>${t.m}</b><span class="ten"> · ${t.ten}</span></button>` }) }).addTo(map);
    m.on('click', () => chon(t)); t.v = m.getElement() && m.getElement().querySelector('button') }) };
+ // Mặt bằng tầng gốc của chủ đầu tư (crystaltayho.noblex.vn): chỉ có các tầng tiện ích; tầng căn hộ chưa có bản vẽ
+ const G = 'https://crystaltayho.noblex.vn/wp-content/themes/theme-custom/asset/img/';
+ const MBT = { 0: ['Tổng mặt bằng', G + 'ground1new.png'], 4: ['Tầng 4 · Thương mại dịch vụ', G + 'ground2.jpg'], 5: ['Tầng 5 · Thương mại dịch vụ', G + 'ground3.jpg'],
+  20: ['Tầng 20 · Clubhouse', G + 'ground4.jpg'], 39: ['Tầng 39 · Tổ hợp nghỉ dưỡng', G + 'ground5.jpg'], 40: ['Tầng 40 · Sky bar, hồ bơi vô cực', G + 'ground6.jpg'] };
+ const loaiTang = n => n <= 5 ? 'Tầng thương mại dịch vụ (tầng 1–5)' : 'Tầng căn hộ';
+ let tangDang = 0;
+ const ds = $('tangDs');
+ [['TMB', 0]].concat(Array.from({ length: 40 }, (_, i) => [String(40 - i), 40 - i])).forEach(([nh, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = nh; b.dataset.n = n;
+  if (MBT[n]) b.className = 'co'; b.setAttribute('aria-pressed', n === 0); b.title = MBT[n] ? MBT[n][0] : 'Tầng ' + n; b.onclick = () => chonTang(n); ds.append(b) });
+ const chonTang = n => { if (!MBT[n]) { $('tbTen').textContent = 'Tầng ' + n; $('tbChu').textContent = loaiTang(n) + '. Chủ đầu tư chưa công bố mặt bằng tầng này; sẽ cập nhật khi có bản vẽ gốc. Các tầng có chấm đỏ đã có mặt bằng.'; $('tangTb').hidden = false; return }
+  $('tangTb').hidden = true; tangDang = n; ds.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));
+  $('tenTang').textContent = MBT[n][0]; TOA.forEach(t => t.b.style.display = n ? 'none' : '');
+  if (che !== 'mb') datChe('mb');
+  const a = new Image(); a.referrerPolicy = 'no-referrer'; a.onload = () => { W = a.naturalWidth; H = a.naturalHeight; im.width = W; im.height = H; im.src = a.src; im.alt = MBT[n][0] + ' Noble Crystal Tây Hồ'; vua() }; a.src = MBT[n][1] };
+ $('tbX').onclick = () => $('tangTb').hidden = true;
  $('bVe').onclick = () => { if (che === 've') vuaVe(); else datChe('ve') };
  $('bVua').onclick = () => { if (che === 'mb') vua(); else datChe('mb') };
- $('bS5').onclick = () => { const t = TOA[0]; if (che === 've') { if (map) { tuDi = true; map.flyTo(VT.S5, innerWidth < 700 ? 18 : 19, { duration: .8 }) } } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
+ $('bS5').onclick = () => { const t = TOA[0]; if (che === 'mb' && tangDang) chonTang(0); if (che === 've') { if (map) { tuDi = true; map.flyTo(VT.S5, innerWidth < 700 ? 18 : 19, { duration: .8 }) } } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
  // kéo, phóng
  const tro = new Map(); let d0 = 0, k0 = 1, dich = 0;
- st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
+ st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu,#tang,#tangTb')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
   if (tro.size === 2) { const [a, b] = [...tro.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = k } });
  st.addEventListener('pointermove', e => { if (!tro.has(e.pointerId)) return; const p = tro.get(e.pointerId), r = st.getBoundingClientRect();
   if (tro.size === 1) { tx += e.clientX - p[0]; ty += e.clientY - p[1]; dich += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); gioi(); ap() }
