@@ -102,7 +102,7 @@ function veMb() {
   const b = $('tangs').querySelector('.on'); if (b) b.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function apV() { const i = $('mbIn'); if (i) i.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.s})` }
-function vua() { const a = MB.anh[AM], box = $('mb'), W = box.clientWidth, H = box.clientHeight, tren = 64, duoi = 64;
+function vua() { const a = MB.anh[AM], box = $('mb'), W = box.clientWidth, H = box.clientHeight, tren = 96, duoi = 118;
   const s = Math.min((W - 16) / a.w, (H - tren - duoi) / a.h); V = { s, x: (W - a.w * s) / 2, y: tren + (H - tren - duoi - a.h * s) / 2 }; apV() }
 (() => { const box = $('mb'); const P = new Map(); let d0 = 0, keo = false;
   box.addEventListener('wheel', e => { e.preventDefault(); const r = box.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, k = Math.exp(-e.deltaY * .0015), s = Math.min(4, Math.max(.05, V.s * k)); V.x = mx - (mx - V.x) * s / V.s; V.y = my - (my - V.y) * s / V.s; V.s = s; apV() }, { passive: false });
