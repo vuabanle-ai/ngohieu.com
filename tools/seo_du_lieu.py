@@ -140,6 +140,6 @@ TRANG = {
   'Danh bạ tiện ích Ecopark và các khu Vinhomes Hà Nội: giặt là, siêu thị, nhà thuốc, spa, gym, ngân hàng, sửa chữa, giờ mở cửa, chỉ đường.'),
 '/am-thuc/dang-ky-quan/': ('Đăng ký quán ăn miễn phí ở Ecopark, Vinhomes | Ngô Hiếu',
   'Chủ quán ăn, cà phê, cửa hàng ở Ecopark và các khu Vinhomes đăng ký miễn phí: tên quán, menu, ảnh, giờ mở cửa, bản đồ chỉ đường.'),
-'/chinh-sach-bao-mat/': ('Chính sách bảo mật thông tin | ngohieu.com',
-  'Chính sách bảo mật của ngohieu.com: cách web đếm lượt truy cập, dùng Google Analytics vào việc gì và cách anh chị tắt, xoá dữ liệu.'),
+'/chinh-sach-bao-mat/': ('Chính sách bảo mật thông tin | choduan.com',
+  'Chính sách bảo mật của choduan.com: cách web đếm lượt truy cập, dùng Google Analytics vào việc gì và cách anh chị tắt, xoá dữ liệu.'),
 }

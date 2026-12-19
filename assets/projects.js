@@ -1,5 +1,5 @@
 import '/assets/tim-thong-minh.js?v=2';
-// Danh mục dự án hiển thị trên ngohieu.com. Sửa/thêm dự án tại đây.
+// Danh mục dự án hiển thị trên choduan.com. Sửa/thêm dự án tại đây.
 // type: 'thap' (thấp tầng) | 'cao' (cao tầng) | 'ca-hai'; tags: 'hot' | 'moi' | 'sap-mo-ban' | 'chuyen-nhuong'; saban: đường dẫn sa bàn 3D nếu có
 // Trang chủ: dự án có tag 'sap-mo-ban' nằm ở hàng "Dự án sắp mở bán"; nếu có quy (file quỹ hàng) và quỹ đã có căn thì tự chuyển sang "Dự án đang bán"; tag 'chuyen-nhuong' nằm ở hàng "Dự án hàng chuyển nhượng"
 // Dự án chưa có sa bàn và chưa có ảnh thì KHÔNG hiện trên web (anh Hiếu yêu cầu 16/12/2026). Thêm saban hoặc img vào dòng dự án là tự hiện lại.

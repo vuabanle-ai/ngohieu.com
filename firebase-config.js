@@ -1,4 +1,4 @@
-// Cấu hình Firebase cho ngohieu.com. Để trống apiKey = tắt đăng nhập (sa bàn mở tự do).
+// Cấu hình Firebase cho choduan.com. Để trống apiKey = tắt đăng nhập (sa bàn mở tự do).
 // Dán cấu hình lấy từ Firebase Console > Project settings > Your apps > Web app.
 export const FIREBASE = {
   apiKey: "AIzaSyDoNUk3G8_WT7LW-xkjq5GTgCvLpKH7gn4",
@@ -8,7 +8,7 @@ export const FIREBASE = {
   messagingSenderId: "347309988048",
   appId: "1:347309988048:web:8093bda391040d059ce6d5"
 };
-// Số điện thoại quản trị (xem báo cáo ở ngohieu.com/quan-tri/)
+// Số điện thoại quản trị (xem báo cáo ở choduan.com/quan-tri/)
 export const ADMIN_PHONE = "+84914669669";
 // Địa chỉ nhận ảnh nhà ký gửi (Google Apps Script, mã ở tools/anh-ky-gui.gs) — ảnh lưu vào Google Drive của Ngô Hiếu.
 export const ANH_UPLOAD = "";

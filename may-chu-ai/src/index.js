@@ -1,9 +1,9 @@
-// Máy chủ AI cho nhân viên AI trong Văn phòng ảo (ngohieu.com/van-phong-ao).
+// Máy chủ AI cho nhân viên AI trong Văn phòng ảo (choduan.com/van-phong-ao).
 // Trang gửi { prompt } -> máy chủ hỏi Google Gemini -> trả { text }.
 // Có ảnh hoặc PDF scan: trang gửi ?raw=1 với thân là yêu cầu Gemini dựng sẵn (contents kèm inlineData);
 // máy chủ chuyển nguyên, không phân tích để khỏi vượt giới hạn CPU của gói miễn phí.
 const RAW_MAX = 15 * 1024 * 1024;
-const ALLOW = ['https://ngohieu.com', 'https://www.ngohieu.com'];
+const ALLOW = ['https://choduan.com', 'https://www.choduan.com', 'https://ngohieu.com', 'https://www.ngohieu.com'];
 const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 
 function json(obj, status, cors) {

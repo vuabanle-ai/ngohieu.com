@@ -3,4 +3,4 @@ Allow: /
 Disallow: /quan-tri/
 Disallow: /du-an/bang-hang-tong-hop/
 
-Sitemap: https://ngohieu.com/sitemap.xml
+Sitemap: https://choduan.com/sitemap.xml

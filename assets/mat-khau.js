@@ -1,4 +1,4 @@
-/* ngohieu.com – thêm nút 👁 hiện mật khẩu và "Quên mật khẩu?" cho mọi ô mật khẩu trên trang */
+/* choduan.com – thêm nút 👁 hiện mật khẩu và "Quên mật khẩu?" cho mọi ô mật khẩu trên trang */
 (function () {
   var ZALO = '0914669669';
   var css = document.createElement('style');

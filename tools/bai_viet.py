@@ -6,7 +6,7 @@ import bang_gia as BG
 from bai_viet_them import BAI_THEM, NGAY_VIET
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-B = 'https://ngohieu.com'
+B = 'https://choduan.com'
 ZALO = 'https://zalo.me/0914669669'  # không hiện số điện thoại trên web, chỉ để nút Zalo
 GA = open(os.path.join(R, 'du-an/index.html'), encoding='utf-8').read()
 GA = GA[GA.index('<!-- GA4 -->'):GA.index('<!-- /GA4 -->') + len('<!-- /GA4 -->')]
@@ -51,7 +51,7 @@ dict(
 </ul>
 
 <h2>Bảng giá và quỹ căn Vinhomes Ocean Park 3</h2>
-<p>Giá mỗi căn phụ thuộc phân khu, vị trí (góc, mặt đại lộ, view hồ), diện tích và phương thức thanh toán, nên chênh lệch khá lớn giữa các căn. Thay vì một bảng giá chung dễ bị cũ, ngohieu.com cập nhật <b>quỹ căn còn hàng và giá thanh toán theo tiến độ</b> từ bảng hàng các đại lý F1 nhiều lần mỗi ngày ngay trên sa bàn. Căn vừa bán được đánh dấu ngay, nên anh chị luôn thấy đúng hàng đang có.</p>
+<p>Giá mỗi căn phụ thuộc phân khu, vị trí (góc, mặt đại lộ, view hồ), diện tích và phương thức thanh toán, nên chênh lệch khá lớn giữa các căn. Thay vì một bảng giá chung dễ bị cũ, choduan.com cập nhật <b>quỹ căn còn hàng và giá thanh toán theo tiến độ</b> từ bảng hàng các đại lý F1 nhiều lần mỗi ngày ngay trên sa bàn. Căn vừa bán được đánh dấu ngay, nên anh chị luôn thấy đúng hàng đang có.</p>
 <p>Muốn tìm nhanh căn giá tốt, anh chị dùng <a href="/tim-can-re/">trợ lý tìm căn rẻ</a> để lọc theo ngân sách và loại hình.</p>
 
 <h2>Pháp lý</h2>
@@ -60,7 +60,7 @@ dict(
  faq=[('Vinhomes Ocean Park 3 có phải là The Crown không?','Đúng. Vinhomes Ocean Park 3 có tên thương mại là The Crown, trước khi ra mắt thường được gọi là Vinhomes Đại An.'),
       ('Vinhomes Ocean Park 3 rộng bao nhiêu hecta?','Dự án rộng 294ha, gồm khoảng 8.500 căn thấp tầng và 10 tòa chung cư.'),
       ('Ocean Park 3 thuộc Hà Nội hay Hưng Yên?','Dự án thuộc tỉnh Hưng Yên, nằm trên xã Như Quỳnh và xã Nghĩa Trụ (trước sáp nhập là huyện Văn Lâm và Văn Giang), giáp ranh phía Đông Hà Nội.'),
-      ('Xem quỹ căn và giá Ocean Park 3 mới nhất ở đâu?','Trên sa bàn Vinhomes Ocean Park 3 tại ngohieu.com, quỹ căn và giá được cập nhật tự động từ bảng hàng đại lý nhiều lần mỗi ngày. Có thể nhắn Zalo để được tư vấn căn cụ thể.')]),
+      ('Xem quỹ căn và giá Ocean Park 3 mới nhất ở đâu?','Trên sa bàn Vinhomes Ocean Park 3 tại choduan.com, quỹ căn và giá được cập nhật tự động từ bảng hàng đại lý nhiều lần mỗi ngày. Có thể nhắn Zalo để được tư vấn căn cụ thể.')]),
 dict(
  dir='Vinhomes-Global-Gate-Co-Loa', dang='2026-12-09', name='Vinhomes Global Gate – Vin Cổ Loa', short='Vinhomes Cổ Loa',
  title='Vinhomes Global Gate Cổ Loa: vị trí, 3 phân khu, giá 2026',
@@ -101,7 +101,7 @@ dict(
 </ul>
 
 <h2>Bảng giá và quỹ căn Vinhomes Cổ Loa</h2>
-<p>Giá Vinhomes Cổ Loa chênh nhau nhiều theo phân khu, vị trí và loại hình (liền kề, biệt thự hay shophouse). ngohieu.com tổng hợp quỹ căn còn hàng từ bảng hàng các đại lý F1, lấy giá thanh toán theo tiến độ thấp nhất hiện có và đánh dấu ngay căn đã bán. Anh chị mở sa bàn là thấy căn nào còn, giá bao nhiêu.</p>
+<p>Giá Vinhomes Cổ Loa chênh nhau nhiều theo phân khu, vị trí và loại hình (liền kề, biệt thự hay shophouse). choduan.com tổng hợp quỹ căn còn hàng từ bảng hàng các đại lý F1, lấy giá thanh toán theo tiến độ thấp nhất hiện có và đánh dấu ngay căn đã bán. Anh chị mở sa bàn là thấy căn nào còn, giá bao nhiêu.</p>
 <p>Anh chị có ngân sách cố định thì dùng <a href="/tim-can-re/">trợ lý tìm căn rẻ</a> để lọc nhanh các căn phù hợp.</p>
 
 <h2>Pháp lý</h2>
@@ -110,7 +110,7 @@ dict(
  faq=[('Vinhomes Global Gate và Vinhomes Cổ Loa có phải là một?','Đúng. Vinhomes Global Gate là tên thương mại, còn Vinhomes Cổ Loa hay Vin Cổ Loa là tên thường gọi theo địa danh.'),
       ('Vinhomes Cổ Loa rộng bao nhiêu?','Khoảng 385ha, hơn 15.100 sản phẩm, trong đó khoảng 4.147 căn thấp tầng.'),
       ('Vinhomes Cổ Loa có mấy phân khu thấp tầng?','Ba phân khu: Tinh Hoa, Thịnh Vượng và Cát Tường, cùng các khu shophouse thương mại.'),
-      ('Xem quỹ căn Vinhomes Cổ Loa còn hàng ở đâu?','Trên sa bàn Vinhomes Global Gate Cổ Loa tại ngohieu.com, quỹ căn cập nhật tự động từ bảng hàng đại lý. Nhắn Zalo để được tư vấn.')]),
+      ('Xem quỹ căn Vinhomes Cổ Loa còn hàng ở đâu?','Trên sa bàn Vinhomes Global Gate Cổ Loa tại choduan.com, quỹ căn cập nhật tự động từ bảng hàng đại lý. Nhắn Zalo để được tư vấn.')]),
 dict(
  dir='Vinhomes-King-Park', dang='2026-12-09', name='Vinhomes King Park', short='Vinhomes King Park',
  title='Vinhomes King Park Bắc Ninh: vị trí, mặt bằng, thông tin mở bán',
@@ -150,7 +150,7 @@ dict(
 <li><b>Quỹ căn giãn xây 18 tháng</b>: trả tiền đất trước, tiền xây từ tháng thứ 16 (15% + 5%, rồi 15% các tháng 19, 22, 24, 26), 20% khi bàn giao.</li>
 <li><b>Vay ngân hàng</b> tối đa 70%, lãi suất 0% trong 18, 24 hoặc 36 tháng; giá cộng thêm lần lượt 3,5%, 8% hoặc 19,5%.</li>
 </ul>
-<p>Trên <a href="/du-an/Vinhomes-King-Park/#chinh-sach">trang sa bàn</a> có sơ đồ tiến độ từng phương án. Khi có bảng hàng, ngohieu.com cập nhật quỹ căn còn hàng và giá từng căn lên sa bàn. Anh chị muốn nhận bảng hàng và chọn căn sớm thì <a href="''' + ZALO + '''">nhắn Zalo</a>.</p>
+<p>Trên <a href="/du-an/Vinhomes-King-Park/#chinh-sach">trang sa bàn</a> có sơ đồ tiến độ từng phương án. Khi có bảng hàng, choduan.com cập nhật quỹ căn còn hàng và giá từng căn lên sa bàn. Anh chị muốn nhận bảng hàng và chọn căn sớm thì <a href="''' + ZALO + '''">nhắn Zalo</a>.</p>
 ''' + ZALO + '''">nhắn Zalo</a>.</p>
 ''',
  faq=[('Vinhomes King Park ở đâu?','Ở phía Bắc phường Kinh Bắc, tỉnh Bắc Ninh, giáp sông Cầu và bán đảo Hòa Long.'),
@@ -201,7 +201,7 @@ def page(b, others):
     ld = [
      {"@context":"https://schema.org","@type":"Article","headline":b['title'],"description":b['desc'],"image":B+b['img'],
       "datePublished":b.get("dang", "2026-12-16"),"dateModified":ngay,"inLanguage":"vi","mainEntityOfPage":B+url,
-      "author":{"@type":"Person","name":"Ngô Hiếu","url":B+"/"},"publisher":{"@type":"Organization","name":"ngohieu.com","logo":{"@type":"ImageObject","url":B+"/assets/hero.jpg"}},
+      "author":{"@type":"Person","name":"Ngô Hiếu","url":B+"/"},"publisher":{"@type":"Organization","name":"Chợ Dự Án","logo":{"@type":"ImageObject","url":B+"/assets/logo-cho-du-an.png"}},
       "about":{"@type":"Place","name":b['name'],"address":{"@type":"PostalAddress","addressLocality":b['area'],"addressCountry":"VN"}}},
      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq_ds]},
      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":B+u} for i,(n,u) in enumerate([('Trang chủ','/'),('Dự án','/du-an/'),(b['short'],sab),('Tổng quan',url)])]}]
@@ -218,7 +218,7 @@ def page(b, others):
 <title>{E(b['title'])}</title>
 <meta name="description" content="{E(b['desc'])}">
 <link rel="canonical" href="{B}{url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="{B}{url}"><meta property="og:title" content="{E(b['title'])}"><meta property="og:description" content="{E(b['desc'])}">
 <meta property="og:image" content="{B}{b['img']}"><meta name="twitter:card" content="summary_large_image">
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}
@@ -230,7 +230,7 @@ def page(b, others):
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="logo" href="/"><i>N</i><span>Ngô Hiếu<small>Có "hiếu" với nhà</small></span></a>
+ <a class="logo" href="/"><img src="/assets/logo-icon.png" width="34" height="34" alt="Chợ Dự Án" style="width:34px;height:34px;border-radius:10px;flex-shrink:0"><span>Chợ Dự Án<small>choduan.com</small></span></a>
  <nav class="menu" aria-label="Menu chính"><a class="on" href="/du-an/">Dự án</a><a href="/gui-ban-cho-thue/">Gửi bán/cho thuê</a></nav>
  <a class="btn red" href="{sab}">Mở sa bàn</a>
 </div></header>
@@ -256,7 +256,7 @@ def page(b, others):
  <div><h4>Ngô Hiếu – Có "hiếu" với nhà</h4><p style="margin:0;max-width:46ch">Thông tin dự án mang tính tham khảo, giá và chính sách chính thức theo chủ đầu tư.</p></div>
  <div><h4>Khám phá</h4><a href="/">Trang chủ</a><a href="/du-an/">Dự án</a><a href="/tim-can-re/">Trợ lý tìm căn rẻ</a></div>
  <div><h4>Thông tin</h4><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="{ZALO}" target="_blank" rel="noopener">Liên hệ qua Zalo</a></div>
- <p class="copy">© 2026 ngohieu.com</p>
+ <p class="copy">© 2026 choduan.com</p>
 </div></footer>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 </body>

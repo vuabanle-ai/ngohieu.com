@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tải mặt bằng The ParkLand (tổng thể, mặt bằng tầng từng tòa, ảnh layout từng căn) từ trang mặt bằng
-g-hub.vn/du-an/the-parkland-imperia-ocean-city/mat-bang về ngohieu.com (chạy trên GitHub Actions).
+g-hub.vn/du-an/the-parkland-imperia-ocean-city/mat-bang về choduan.com (chạy trên GitHub Actions).
 
 Ghi vào du-an/The-Parkland/mb/:
   tong-the.webp                 ảnh mặt bằng tổng thể (polygon từng tòa trong mb.json)
@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'The-Parkland', 'mb')
 CFG = 'https://g-hub.vn/showroom/parkland/config.json'
-UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ngohieu.com', 'Referer': 'https://g-hub.vn/'}
+UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) choduan.com', 'Referer': 'https://g-hub.vn/'}
 
 
 def get(u):

@@ -1,4 +1,4 @@
-// Bộ đếm truy cập ngohieu.com (ẩn danh, không thu thông tin cá nhân).
+// Bộ đếm truy cập choduan.com (ẩn danh, không thu thông tin cá nhân).
 // Mỗi ngày (giờ Việt Nam) một bản ghi stats/YYYY-MM-DD trên Firebase: lượt xem trang, người truy cập,
 // người mới / người quay lại, nguồn truy cập, lượt xem từng trang, số căn được bấm xem trên sa bàn.
 import { FIREBASE } from '/firebase-config.js?v=2';
@@ -16,7 +16,7 @@ import { FIREBASE } from '/firebase-config.js?v=2';
     const s = (q.get('utm_source') || q.get('fbclid') && 'facebook' || '').toLowerCase();
     const h = s || (r ? new URL(r).hostname : '');
     if (!h) return 'truc_tiep';
-    if (h.includes('ngohieu.com')) return null;                       // chuyển trang trong web, không tính nguồn
+    if (h.includes('choduan.com') || h.includes('ngohieu.com')) return null;                       // chuyển trang trong web, không tính nguồn
     for (const [k, re] of [['facebook', /facebook|fb\.|messenger/], ['tiktok', /tiktok/], ['zalo', /zalo/],
                            ['google', /google/], ['youtube', /youtube|youtu\.be/]]) if (re.test(h)) return k;
     return 'khac';

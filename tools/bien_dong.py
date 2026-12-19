@@ -24,40 +24,40 @@ VN = dt.timezone(dt.timedelta(hours=7))
 GIU_NGAY = 7
 # Tên + link sa bàn để báo Telegram (file quỹ hàng -> [(mẫu mã căn, tên, link)])
 DU_AN = {
-    'du-an/Happy-Home-Pho-Hien/quy-hang.json': [(None, 'Phố Hiến Heritage', 'https://ngohieu.com/du-an/Happy-Home-Pho-Hien/')],
-    'du-an/Ocean-City/quy-hang.json': [(r'^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)', 'Ocean Park 3', 'https://ngohieu.com/du-an/vinhomes-ocean-park-3/'),
-                                       (None, 'Ocean Park 2', 'https://ngohieu.com/du-an/vinhomes-ocean-park-2/')],
-    'du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json': [(None, 'Hạ Long Xanh', 'https://ngohieu.com/du-an/Vinhomes-Global-Gate-Ha-Long/')],
-    'du-an/Vinhomes-Hai-Van-Bay/quy-hang.json': [(None, 'Hải Vân Bay', 'https://ngohieu.com/du-an/Vinhomes-Hai-Van-Bay/')],
-    'du-an/Vinhomes-Hai-Van-Bay/quy-hang-vinh-may.json': [(None, 'Hải Vân Bay · Vịnh Mây', 'https://ngohieu.com/du-an/Vinhomes-Hai-Van-Bay/')],
-    'du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json': [(None, 'Hải Vân Bay · Bạch Vân', 'https://ngohieu.com/du-an/Vinhomes-Hai-Van-Bay/')],
-    'du-an/Vinhomes-King-Park/quy-hang.json': [(None, 'King Park', 'https://ngohieu.com/du-an/Vinhomes-King-Park/')],
-    'du-an/Vinhomes-Global-Gate-Co-Loa/quy-hang.json': [(None, 'Vin Cổ Loa', 'https://ngohieu.com/du-an/Vinhomes-Global-Gate-Co-Loa/')],
-    'du-an/Vinhomes-Wonder-City-Dan-Phuong/quy-hang.json': [(None, 'Vin Đan Phượng', 'https://ngohieu.com/du-an/Vinhomes-Wonder-City-Dan-Phuong/')],
-    'du-an/Vinhomes-Saigon-Park/quy-hang.json': [(None, 'Vinhomes Saigon Park', 'https://ngohieu.com/du-an/Vinhomes-Saigon-Park/')],
-    'du-an/Vinhomes-Green-Paradise-Can-Gio/quy-hang.json': [(None, 'Green Paradise Cần Giờ', 'https://ngohieu.com/du-an/Vinhomes-Green-Paradise-Can-Gio/')],
-    'du-an/Masteri-Sky-Quarter/quy-hang.json': [(r'^HH4-3', 'Masteri Sky Quarter · Sky Tower B', 'https://ngohieu.com/du-an/Masteri-Sky-Quarter/'), (None, 'Masteri Sky Quarter · thấp tầng', 'https://ngohieu.com/du-an/Masteri-Sky-Quarter/')],
-    'du-an/Lumiere-Orient-Pearl/quy-hang.json': [(None, 'Lumière Orient Pearl', 'https://ngohieu.com/du-an/Lumiere-Orient-Pearl/')],
-    'du-an/Lumiere-Essence-Peak/quy-hang.json': [(None, 'Lumière Essence Peak – Cổ Loa', 'https://ngohieu.com/du-an/Lumiere-Essence-Peak/')],
-    'du-an/Lumiere-Prime-Hills/quy-hang.json': [(None, 'Lumière Prime Hills – Cổ Loa', 'https://ngohieu.com/du-an/Lumiere-Prime-Hills/')],
-    'du-an/Masteri-Grand-Avenue/quy-hang.json': [(r'^A2', 'Masteri Grand Avenue · The Sunset S2', 'https://ngohieu.com/du-an/Masteri-Grand-Avenue/'), (None, 'Masteri Grand Avenue · The Sunrise S1', 'https://ngohieu.com/du-an/Masteri-Grand-Avenue/')],
-    'du-an/Lumiere-Ocean-Crest/quy-hang.json': [(None, 'Lumière Ocean Crest', 'https://ngohieu.com/du-an/Lumiere-Ocean-Crest/')],
-    'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json': [(None, 'Lumière Hanoi Seasons Garden', 'https://ngohieu.com/du-an/Lumiere-Hanoi-Seasons-Garden/')],
-    'du-an/Masteri-Grand-Coast/quy-hang.json': [(None, 'Masteri Grand Coast – Ocean Park 2', 'https://ngohieu.com/du-an/Masteri-Grand-Coast/')],
-    'du-an/The-Parkland/quy-hang.json': [(None, 'The Parkland – Imperia Ocean City', 'https://ngohieu.com/du-an/The-Parkland/')],
-    'du-an/vinhomes-ocean-park/quy-hang.json': [(r'^MLS:', 'Masteri Lakeside – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),
-                                                (r'^MWF:', 'Masteri Waterfront – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/'),
-                                                (None, 'The Pavilion – Ocean Park 1', 'https://ngohieu.com/du-an/vinhomes-ocean-park/')],
-    'du-an/Imperia-Holiday-Ha-Long/quy-hang.json': [(None, 'Imperia Holiday Hạ Long', 'https://ngohieu.com/du-an/Imperia-Holiday-Ha-Long/')],
-    'du-an/The-Magnolia/quy-hang.json': [(None, 'The Magnolia – Khai Sơn City', 'https://ngohieu.com/du-an/The-Magnolia/')],
-    'du-an/Sunshine-Legend-City/quy-hang.json': [(None, 'Sunshine Legend City', 'https://ngohieu.com/du-an/Sunshine-Legend-City/')],
-    'du-an/The-Matrix-One/quy-hang.json': [(None, 'The Matrix One Premium – Mễ Trì', 'https://ngohieu.com/du-an/The-Matrix-One/')],
-    'du-an/Imperia-Sky-Park/quy-hang.json': [(None, 'Imperia Sky Park – An Khánh', 'https://ngohieu.com/du-an/Imperia-Sky-Park/')],
-    'du-an/Imperia-The-Cityon/quy-hang.json': [(None, 'The CityOn - Imperia Ocean City', 'https://ngohieu.com/du-an/Imperia-The-Cityon/')],
-    'du-an/The-Fullton-Regal/quy-hang.json': [(None, 'The Fullton Regal', 'https://ngohieu.com/du-an/The-Fullton-Regal/')],
-    'du-an/Elegant-Park-Thach-Ban/quy-hang.json': [(None, 'Elegant Park – MIK Thạch Bàn', 'https://ngohieu.com/du-an/Elegant-Park-Thach-Ban/')],
-    'du-an/The-Windsor-Collection/quy-hang.json': [(None, 'The Windsor Collection', 'https://ngohieu.com/du-an/The-Windsor-Collection/')],
-    'du-an/Alluvia-City/quy-hang-alumi.json': [(None, 'Căn hộ Alumi – Alluvia City', 'https://ngohieu.com/du-an/Alluvia-City/')],
+    'du-an/Happy-Home-Pho-Hien/quy-hang.json': [(None, 'Phố Hiến Heritage', 'https://choduan.com/du-an/Happy-Home-Pho-Hien/')],
+    'du-an/Ocean-City/quy-hang.json': [(r'^(HĐ|TĐ|AD|PB|VTĐ|VT|ĐLHĐ|VX|ĐLBM|ĐN)', 'Ocean Park 3', 'https://choduan.com/du-an/vinhomes-ocean-park-3/'),
+                                       (None, 'Ocean Park 2', 'https://choduan.com/du-an/vinhomes-ocean-park-2/')],
+    'du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json': [(None, 'Hạ Long Xanh', 'https://choduan.com/du-an/Vinhomes-Global-Gate-Ha-Long/')],
+    'du-an/Vinhomes-Hai-Van-Bay/quy-hang.json': [(None, 'Hải Vân Bay', 'https://choduan.com/du-an/Vinhomes-Hai-Van-Bay/')],
+    'du-an/Vinhomes-Hai-Van-Bay/quy-hang-vinh-may.json': [(None, 'Hải Vân Bay · Vịnh Mây', 'https://choduan.com/du-an/Vinhomes-Hai-Van-Bay/')],
+    'du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json': [(None, 'Hải Vân Bay · Bạch Vân', 'https://choduan.com/du-an/Vinhomes-Hai-Van-Bay/')],
+    'du-an/Vinhomes-King-Park/quy-hang.json': [(None, 'King Park', 'https://choduan.com/du-an/Vinhomes-King-Park/')],
+    'du-an/Vinhomes-Global-Gate-Co-Loa/quy-hang.json': [(None, 'Vin Cổ Loa', 'https://choduan.com/du-an/Vinhomes-Global-Gate-Co-Loa/')],
+    'du-an/Vinhomes-Wonder-City-Dan-Phuong/quy-hang.json': [(None, 'Vin Đan Phượng', 'https://choduan.com/du-an/Vinhomes-Wonder-City-Dan-Phuong/')],
+    'du-an/Vinhomes-Saigon-Park/quy-hang.json': [(None, 'Vinhomes Saigon Park', 'https://choduan.com/du-an/Vinhomes-Saigon-Park/')],
+    'du-an/Vinhomes-Green-Paradise-Can-Gio/quy-hang.json': [(None, 'Green Paradise Cần Giờ', 'https://choduan.com/du-an/Vinhomes-Green-Paradise-Can-Gio/')],
+    'du-an/Masteri-Sky-Quarter/quy-hang.json': [(r'^HH4-3', 'Masteri Sky Quarter · Sky Tower B', 'https://choduan.com/du-an/Masteri-Sky-Quarter/'), (None, 'Masteri Sky Quarter · thấp tầng', 'https://choduan.com/du-an/Masteri-Sky-Quarter/')],
+    'du-an/Lumiere-Orient-Pearl/quy-hang.json': [(None, 'Lumière Orient Pearl', 'https://choduan.com/du-an/Lumiere-Orient-Pearl/')],
+    'du-an/Lumiere-Essence-Peak/quy-hang.json': [(None, 'Lumière Essence Peak – Cổ Loa', 'https://choduan.com/du-an/Lumiere-Essence-Peak/')],
+    'du-an/Lumiere-Prime-Hills/quy-hang.json': [(None, 'Lumière Prime Hills – Cổ Loa', 'https://choduan.com/du-an/Lumiere-Prime-Hills/')],
+    'du-an/Masteri-Grand-Avenue/quy-hang.json': [(r'^A2', 'Masteri Grand Avenue · The Sunset S2', 'https://choduan.com/du-an/Masteri-Grand-Avenue/'), (None, 'Masteri Grand Avenue · The Sunrise S1', 'https://choduan.com/du-an/Masteri-Grand-Avenue/')],
+    'du-an/Lumiere-Ocean-Crest/quy-hang.json': [(None, 'Lumière Ocean Crest', 'https://choduan.com/du-an/Lumiere-Ocean-Crest/')],
+    'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json': [(None, 'Lumière Hanoi Seasons Garden', 'https://choduan.com/du-an/Lumiere-Hanoi-Seasons-Garden/')],
+    'du-an/Masteri-Grand-Coast/quy-hang.json': [(None, 'Masteri Grand Coast – Ocean Park 2', 'https://choduan.com/du-an/Masteri-Grand-Coast/')],
+    'du-an/The-Parkland/quy-hang.json': [(None, 'The Parkland – Imperia Ocean City', 'https://choduan.com/du-an/The-Parkland/')],
+    'du-an/vinhomes-ocean-park/quy-hang.json': [(r'^MLS:', 'Masteri Lakeside – Ocean Park 1', 'https://choduan.com/du-an/vinhomes-ocean-park/'),
+                                                (r'^MWF:', 'Masteri Waterfront – Ocean Park 1', 'https://choduan.com/du-an/vinhomes-ocean-park/'),
+                                                (None, 'The Pavilion – Ocean Park 1', 'https://choduan.com/du-an/vinhomes-ocean-park/')],
+    'du-an/Imperia-Holiday-Ha-Long/quy-hang.json': [(None, 'Imperia Holiday Hạ Long', 'https://choduan.com/du-an/Imperia-Holiday-Ha-Long/')],
+    'du-an/The-Magnolia/quy-hang.json': [(None, 'The Magnolia – Khai Sơn City', 'https://choduan.com/du-an/The-Magnolia/')],
+    'du-an/Sunshine-Legend-City/quy-hang.json': [(None, 'Sunshine Legend City', 'https://choduan.com/du-an/Sunshine-Legend-City/')],
+    'du-an/The-Matrix-One/quy-hang.json': [(None, 'The Matrix One Premium – Mễ Trì', 'https://choduan.com/du-an/The-Matrix-One/')],
+    'du-an/Imperia-Sky-Park/quy-hang.json': [(None, 'Imperia Sky Park – An Khánh', 'https://choduan.com/du-an/Imperia-Sky-Park/')],
+    'du-an/Imperia-The-Cityon/quy-hang.json': [(None, 'The CityOn - Imperia Ocean City', 'https://choduan.com/du-an/Imperia-The-Cityon/')],
+    'du-an/The-Fullton-Regal/quy-hang.json': [(None, 'The Fullton Regal', 'https://choduan.com/du-an/The-Fullton-Regal/')],
+    'du-an/Elegant-Park-Thach-Ban/quy-hang.json': [(None, 'Elegant Park – MIK Thạch Bàn', 'https://choduan.com/du-an/Elegant-Park-Thach-Ban/')],
+    'du-an/The-Windsor-Collection/quy-hang.json': [(None, 'The Windsor Collection', 'https://choduan.com/du-an/The-Windsor-Collection/')],
+    'du-an/Alluvia-City/quy-hang-alumi.json': [(None, 'Căn hộ Alumi – Alluvia City', 'https://choduan.com/du-an/Alluvia-City/')],
 }
 
 
@@ -138,7 +138,7 @@ def bao_telegram(rel, vua_moi, vua_ban, gio, dl_moi, dl_ban):
     nhom = {}
     for loai, ds in (('moi', vua_moi), ('ban', vua_ban)):
         for m, v in ds.items():
-            for pat, ten, link in DU_AN.get(rel, [(None, rel, 'https://ngohieu.com/du-an/')]):
+            for pat, ten, link in DU_AN.get(rel, [(None, rel, 'https://choduan.com/du-an/')]):
                 if pat is None or re.match(pat, m): nhom.setdefault((ten, link), {'moi': [], 'ban': []})[loai].append((m, v)); break
     for (ten, link), g in nhom.items():
         dong = []

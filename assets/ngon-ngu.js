@@ -1,4 +1,4 @@
-/* Đa ngôn ngữ cho Ẩm thực & Tiện ích – ngohieu.com
+/* Đa ngôn ngữ cho Ẩm thực & Tiện ích – choduan.com
    Tiếng Việt · English · 한국어 · 中文 · 日本語
    Mỗi mục: [vi, en, ko, zh, ja]. Mặc định tiếng Việt mỗi lần mới vào; ngôn ngữ khách chọn chỉ giữ trong lượt xem hiện tại (sessionStorage). */
 window.NN = (function () {
@@ -49,7 +49,7 @@ window.NN = (function () {
     chuacham: ['Chưa có ai chấm — bạn là người đầu tiên!', 'No ratings yet — be the first!', '아직 평가가 없습니다. 첫 평가를 남겨 주세요!', '还没有评分，来做第一个吧！', 'まだ評価がありません。最初の評価をどうぞ！'],
     dacham: ['Bạn đã chấm {d} sao · bấm lại để đổi', 'You rated {d} ★ · tap to change', '{d}점을 주셨습니다 · 다시 눌러 변경', '您已评 {d} 星 · 再点可修改', '{d}つ星で評価済み · タップで変更'],
     bamcham: ['Bấm số sao để chấm', 'Tap a star to rate', '별을 눌러 평가하세요', '点击星星评分', '星をタップして評価'],
-    dncham: ['Đăng nhập tài khoản ngohieu.com để chấm sao', 'Log in to rate', '로그인 후 평가할 수 있습니다', '登录后即可评分', 'ログインして評価'],
+    dncham: ['Đăng nhập tài khoản choduan.com để chấm sao', 'Log in to rate', '로그인 후 평가할 수 있습니다', '登录后即可评分', 'ログインして評価'],
     danggui: ['Đang gửi…', 'Sending…', '보내는 중…', '发送中…', '送信中…'],
     loigui: ['Chưa gửi được đánh giá: ', 'Could not save: ', '평가를 저장하지 못했습니다: ', '评分未能提交：', '評価を保存できませんでした：'],
     dangxuat: ['Đăng xuất tài khoản?', 'Log out?', '로그아웃할까요?', '确定退出登录？', 'ログアウトしますか？'],
@@ -102,7 +102,7 @@ window.NN = (function () {
     nghi: ['nghỉ', 'closed', '휴무', '休息', '定休'],
     // ===== đăng nhập =====
     dn_tieude: ['Đăng nhập để chấm sao', 'Log in to rate', '로그인하고 평가하기', '登录后评分', 'ログインして評価'],
-    dn_mota: ['Dùng chung tài khoản ngohieu.com (số điện thoại + mật khẩu). Chưa có thì đăng ký ngay, 30 giây.', 'Uses your ngohieu.com account (Vietnamese phone number + password). No account yet? Sign up in 30 seconds.', 'ngohieu.com 계정(베트남 전화번호 + 비밀번호)을 사용합니다. 계정이 없으면 30초 만에 가입하세요.', '使用 ngohieu.com 账户（越南手机号 + 密码）。没有账户？30 秒即可注册。', 'ngohieu.com のアカウント（ベトナムの電話番号＋パスワード）を使います。未登録なら30秒で登録できます。'],
+    dn_mota: ['Dùng chung tài khoản choduan.com (số điện thoại + mật khẩu). Chưa có thì đăng ký ngay, 30 giây.', 'Uses your choduan.com account (Vietnamese phone number + password). No account yet? Sign up in 30 seconds.', 'choduan.com 계정(베트남 전화번호 + 비밀번호)을 사용합니다. 계정이 없으면 30초 만에 가입하세요.', '使用 choduan.com 账户（越南手机号 + 密码）。没有账户？30 秒即可注册。', 'choduan.com のアカウント（ベトナムの電話番号＋パスワード）を使います。未登録なら30秒で登録できます。'],
     dangky: ['Đăng ký', 'Sign up', '회원가입', '注册', '新規登録'],
     hoten: ['Họ tên', 'Full name', '이름', '姓名', '氏名'],
     sdt: ['Số điện thoại', 'Phone number', '전화번호', '手机号', '電話番号'],

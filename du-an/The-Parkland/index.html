@@ -161,13 +161,14 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
 <!-- SEO -->
-<link rel="canonical" href="https://ngohieu.com/du-an/The-Parkland/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
+<link rel="canonical" href="https://choduan.com/du-an/The-Parkland/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://ngohieu.com/du-an/The-Parkland/"><meta property="og:title" content="The Parkland Imperia Ocean City: bảng giá, quỹ căn, mặt bằng"><meta property="og:description" content="Bảng giá căn hộ The Parkland Imperia Ocean City (MIK, Ocean Park 2): quỹ căn Studio đến 3PN 8 tòa, bảng tầng, mặt bằng.">
-<meta property="og:image" content="https://ngohieu.com/du-an/The-Parkland/anh-the-parkland.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "The Parkland – Imperia Ocean City", "alternateName": ["Imperia Ocean City", "The Parkland"], "description": "Bảng giá căn hộ The Parkland Imperia Ocean City (MIK, Ocean Park 2): quỹ căn Studio đến 3PN 8 tòa, bảng tầng, mặt bằng.", "image": "https://ngohieu.com/du-an/The-Parkland/anh-the-parkland.jpg", "url": "https://ngohieu.com/du-an/The-Parkland/", "address": {"@type": "PostalAddress", "addressLocality": "Vinhomes Ocean Park 2, Hưng Yên", "addressCountry": "VN"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://ngohieu.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://ngohieu.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The Parkland", "item": "https://ngohieu.com/du-an/The-Parkland/"}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://choduan.com/du-an/The-Parkland/"><meta property="og:title" content="The Parkland Imperia Ocean City: bảng giá, quỹ căn, mặt bằng"><meta property="og:description" content="Bảng giá căn hộ The Parkland Imperia Ocean City (MIK, Ocean Park 2): quỹ căn Studio đến 3PN 8 tòa, bảng tầng, mặt bằng.">
+<meta property="og:image" content="https://choduan.com/du-an/The-Parkland/anh-the-parkland.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "The Parkland – Imperia Ocean City", "alternateName": ["Imperia Ocean City", "The Parkland"], "description": "Bảng giá căn hộ The Parkland Imperia Ocean City (MIK, Ocean Park 2): quỹ căn Studio đến 3PN 8 tòa, bảng tầng, mặt bằng.", "image": "https://choduan.com/du-an/The-Parkland/anh-the-parkland.jpg", "url": "https://choduan.com/du-an/The-Parkland/", "address": {"@type": "PostalAddress", "addressLocality": "Vinhomes Ocean Park 2, Hưng Yên", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The Parkland", "item": "https://choduan.com/du-an/The-Parkland/"}]}</script>
 <!-- /SEO -->
 </head>
 <body class="bc bc-e">
@@ -533,9 +534,9 @@ function ptgPng() {
  for (const [a, p, v] of r.td) line(`${a} · ${p}`, vnd(v), { s: 22 });
  y += 6; x.font = '500 19px "Be Vietnam Pro",sans-serif'; x.fillStyle = '#6b7077';
  x.fillText('Phiếu tạm tính, số liệu chính xác theo HĐMB và CSBH của chủ đầu tư tại thời điểm ký.', P, y); y += 30;
- x.fillText(`Lập ngày ${new Date().toLocaleDateString('vi-VN')} · ngohieu.com/du-an/The-Parkland`, P, y);
+ x.fillText(`Lập ngày ${new Date().toLocaleDateString('vi-VN')} · choduan.com/du-an/The-Parkland`, P, y);
  x.fillStyle = '#e31b23'; x.fillRect(0, H - 70, W, 70); x.fillStyle = '#fff'; x.font = '800 26px "Be Vietnam Pro",sans-serif';
- x.fillText('Ngô Hiếu – Có "hiếu" với nhà · ngohieu.com', P, H - 26);
+ x.fillText('Ngô Hiếu – Có "hiếu" với nhà · choduan.com', P, H - 26);
  return cv;
 }
 $('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ptgPA = +b.dataset.pa; drawPtg(); track('xem_ptg', { code: ptgCur && ptgCur.ma, pa: ptgPA }) };

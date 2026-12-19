@@ -109,3 +109,8 @@
 - The Sunset = tòa S2, mã căn A2-tầng-căn; The Sunrise = tòa S1, mã căn B2. Tầng 13 là tầng tiện ích; tầng 27 có 14 căn đánh số lại 01-14 (bảng quy đổi `t27` trong mat-bang.json).
 - `mat-bang.json` dựng bằng `python3 tools/build_grand_avenue.py <bảng hàng.xlsx>`: viền căn vẽ lại theo mặt bằng tầng điển hình tòa S2 của chủ đầu tư, S1 lật đối xứng. Loại căn, diện tích, hướng, view chép từ tab S1, S2 trong bảng hàng tổng hợp Cổ Loa của đại lý. Có bản vẽ gốc nét hơn của chủ đầu tư thì vẽ lại viền theo bản đó.
 - Quỹ căn: `tools/auto_sync_grand_avenue.py` (workflow sync-quy-hang-grand-avenue.yml, 5 phút/lần). Ô giá nền xanh đậm = đã bán, nền kem (') hoặc vàng (*) = còn hàng.
+
+## Tên miền chính choduan.com (anh Hiếu yêu cầu 19/12/2026)
+- Web đổi tên miền chính sang **choduan.com**, thương hiệu **Chợ Dự Án** (logo: assets/logo-cho-du-an.png, biểu tượng assets/logo-icon.png, favicon.ico). Mọi trang, SEO, sitemap dùng https://choduan.com. Không ghi "ngohieu.com" lên trang mới.
+- Giữ nguyên: email tài khoản `@u.ngohieu.com` (đăng nhập Firebase cũ), dự án Firebase ngohieu-ed4c5, thư mục Drive "ngohieu.com - Ảnh ký gửi", tệp google8378ec672fb92ec2.html.
+- DNS choduan.com ở Mắt Bão: @ A 185.199.108-111.153, www CNAME vuabanle-ai.github.io.

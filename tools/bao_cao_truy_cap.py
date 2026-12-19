@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Báo cáo truy cập ngohieu.com hằng tuần qua Telegram (bot "Ngô Hiếu quỹ hàng").
+"""Báo cáo truy cập choduan.com hằng tuần qua Telegram (bot "Ngô Hiếu quỹ hàng").
 
 Đọc bộ đếm riêng của web (Firestore stats/YYYY-MM-DD, xem assets/dem-truy-cap.js) cho 7 ngày gần nhất,
 so với 7 ngày trước đó: người truy cập, lượt xem, người mới / quay lại, nguồn khách, dự án được xem nhiều, số căn được bấm.
@@ -80,7 +80,7 @@ def bao_cao():
     a, b = cong(tuan), cong(truoc)
     thu = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
     dd = lambda s: dt.date.fromisoformat(s).strftime('%d/%m')
-    L = [f'<b>📊 Báo cáo truy cập ngohieu.com</b>', f'Tuần {dd(tuan[0])} – {dd(tuan[-1])}', '',
+    L = [f'<b>📊 Báo cáo truy cập choduan.com</b>', f'Tuần {dd(tuan[0])} – {dd(tuan[-1])}', '',
          f'👥 Người truy cập: <b>{so(a["visitors"])}</b>{doi(a["visitors"], b["visitors"])}',
          f'👀 Lượt xem trang: <b>{so(a["views"])}</b>{doi(a["views"], b["views"])}',
          f'🆕 Người mới: {so(a["newV"])} · 🔁 Quay lại: {so(a["returning"])}',
@@ -98,8 +98,8 @@ def bao_cao():
         L += ['', '<b>Trang / dự án được xem nhiều nhất</b>']
         for i, (k, v) in enumerate(sorted(a['pages'].items(), key=lambda x: -x[1])[:10], 1):
             L.append(f'{i}. {html.escape(ten.get(k, k.replace("du-an_", "").replace("-", " ")))}: {so(v)} lượt')
-    L += ['', 'Giới tính, độ tuổi, tỉnh thành, thiết bị: xem trong app Google Analytics → ngohieu.com.',
-          'Chi tiết từng ngày: ngohieu.com/quan-tri/']
+    L += ['', 'Giới tính, độ tuổi, tỉnh thành, thiết bị: xem trong app Google Analytics → choduan.com.',
+          'Chi tiết từng ngày: choduan.com/quan-tri/']
     return '\n'.join(L)
 
 
@@ -115,7 +115,7 @@ def bao_cao_ngay():
     def hq(k):
         x, y = g(a, k), g(b, k)
         return f' (hôm qua {so(y)})'
-    L = [f'<b>📊 Truy cập ngohieu.com hôm nay {thu[hom_nay.weekday()]} {hom_nay.strftime("%d/%m")}</b>', '(tính đến 22h)', '',
+    L = [f'<b>📊 Truy cập choduan.com hôm nay {thu[hom_nay.weekday()]} {hom_nay.strftime("%d/%m")}</b>', '(tính đến 22h)', '',
          f'👥 Người truy cập: <b>{so(g(a, "visitors"))}</b>{hq("visitors")}',
          f'👀 Lượt xem trang: <b>{so(g(a, "views"))}</b>{hq("views")}',
          f'🆕 Người mới: {so(g(a, "newV"))} · 🔁 Quay lại: {so(g(a, "returning"))}',

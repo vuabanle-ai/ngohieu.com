@@ -1,4 +1,4 @@
-/* Tiện ích khu đô thị – ngohieu.com/tien-ich */
+/* Tiện ích khu đô thị – choduan.com/tien-ich */
 (function () {
   const $ = s => document.querySelector(s);
   const KHU = document.body.dataset.khu || 'ecopark';

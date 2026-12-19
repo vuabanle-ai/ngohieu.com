@@ -220,7 +220,7 @@ dict(
 <h2>Vinhomes Ocean Park 2 ở đâu?</h2>
 <p>Vinhomes Ocean Park 2 – The Empire thuộc địa bàn Văn Giang – Văn Lâm, tỉnh Hưng Yên, phía Đông Hà Nội. Dự án cùng <a href="/du-an/vinhomes-ocean-park/tong-quan/">Vinhomes Ocean Park 1</a> và <a href="/du-an/vinhomes-ocean-park-3/tong-quan/">Vinhomes Ocean Park 3</a> tạo thành quần thể Ocean City, cư dân ba khu dùng chung hệ tiện ích biển hồ.</p>
 <h2>8 phân khu thấp tầng</h2>
-<p>Sa bàn trên ngohieu.com có mã của 12.260 căn thấp tầng, chia theo 8 phân khu:</p>
+<p>Sa bàn trên choduan.com có mã của 12.260 căn thấp tầng, chia theo 8 phân khu:</p>
 <ul>
 <li><b>Sao Biển</b>: 2.330 căn</li>
 <li><b>Cọ Xanh</b>: 2.326 căn</li>
@@ -311,7 +311,7 @@ dict(
      ('Tình trạng','Chủ đầu tư đã bán hết, giao dịch chuyển nhượng')],
  body='''
 <h2>Vinhomes Riverside và The Harmony khác nhau thế nào?</h2>
-<p>Hai khu nằm liền nhau và thường được gọi chung là Vinhomes Riverside. The Harmony là giai đoạn 2, nằm phía Tây giai đoạn 1 và dùng chung tiện ích. Sa bàn trên ngohieu.com gộp cả hai để anh chị so sánh vị trí:</p>
+<p>Hai khu nằm liền nhau và thường được gọi chung là Vinhomes Riverside. The Harmony là giai đoạn 2, nằm phía Tây giai đoạn 1 và dùng chung tiện ích. Sa bàn trên choduan.com gộp cả hai để anh chị so sánh vị trí:</p>
 <ul>
 <li><b>Vinhomes Riverside</b> (giai đoạn 1): 5 phân khu Bằng Lăng, Anh Đào, Hoa Sữa, Hoa Phượng, Hoa Lan.</li>
 <li><b>The Harmony</b> (giai đoạn 2): 4 phân khu Tulip, Nguyệt Quế, Hướng Dương, Phong Lan.</li>

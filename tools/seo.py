@@ -1,4 +1,4 @@
-"""Gắn SEO chuẩn cho TOÀN BỘ trang ngohieu.com. Chạy: python3 tools/seo.py   (chỉ kiểm tra: python3 tools/seo.py --kiem-tra)
+"""Gắn SEO chuẩn cho TOÀN BỘ trang choduan.com. Chạy: python3 tools/seo.py   (chỉ kiểm tra: python3 tools/seo.py --kiem-tra)
 - Dự án: tiêu đề, mô tả, canonical, OG, JSON-LD (Place, Breadcrumb), H1. Từ khoá khai ở tools/seo_du_lieu.py.
 - Bài tổng quan kèm bảng giá tự tính: tools/bai_viet.py (gọi tự động).
 - Ẩm thực, Tiện ích: tiêu đề, mô tả, danh sách chữ cho Google đọc, JSON-LD ItemList.
@@ -9,7 +9,7 @@ import re, json, os, html, sys, glob, hashlib, datetime, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path.insert(0, os.path.join(R, 'tools'))
 from seo_du_lieu import DU_AN, TRANG
 import bai_viet
-B = 'https://ngohieu.com'
+B = 'https://choduan.com'
 TRANG_THAI = 'tools/seo-trang-thai.json'
 CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du-an/Imperia-The-Parkland/', '/du-an/Alumi-City/', '/du-an/The-Continental/', '/du-an/The-Cosmopolitan/', '/du-an/The-Continental/tong-quan/', '/du-an/The-Cosmopolitan/tong-quan/', '/tien-ich/dang-ky/']   # trang cũ / chuyển hướng
 E = lambda s: html.escape(str(s), quote=True)
@@ -27,8 +27,8 @@ def du_an_js():
     return P
 
 def the_dau(url, title, desc, img, ld):
-    x = ['<!-- SEO -->', f'<link rel="canonical" href="{B}{url}">', '<meta name="robots" content="max-image-preview:large,max-snippet:-1">',
-         '<meta property="og:type" content="website"><meta property="og:site_name" content="Ngô Hiếu – ngohieu.com"><meta property="og:locale" content="vi_VN">',
+    x = ['<!-- SEO -->', '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">', f'<link rel="canonical" href="{B}{url}">', '<meta name="robots" content="max-image-preview:large,max-snippet:-1">',
+         '<meta property="og:type" content="website"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN">',
          f'<meta property="og:url" content="{B}{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">',
          f'<meta property="og:image" content="{B}{img}"><meta name="twitter:card" content="summary_large_image">']
     x += ['<script type="application/ld+json">' + json.dumps(i, ensure_ascii=False).replace('</', '<\\/') + '</script>' for i in ld]
@@ -52,10 +52,10 @@ def ld_cu(h, loai):
         if isinstance(j, dict) and j.get('@type') == loai: return j
     return {}
 
-ORG = {"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": B + "/#ngohieu", "name": "Ngô Hiếu – Có “hiếu” với nhà", "alternateName": "Ngô Hiếu BĐS", "url": B + "/", "image": B + "/assets/hero.jpg",
+ORG = {"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": B + "/#ngohieu", "name": "Chợ Dự Án", "alternateName": ["choduan.com", "Ngô Hiếu BĐS"], "url": B + "/", "logo": B + "/assets/logo-cho-du-an.png", "image": B + "/assets/hero.jpg",
        "areaServed": ["Hà Nội", "Hưng Yên", "Bắc Ninh", "Hải Phòng", "Quảng Ninh", "Đà Nẵng", "TP. Hồ Chí Minh"], "sameAs": ["https://www.tiktok.com/@cohieuvoinha"],
        "description": "Cố vấn bất động sản cao cấp: quỹ căn, bảng giá và sa bàn 3D các dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda."}
-WEB = {"@context": "https://schema.org", "@type": "WebSite", "@id": B + "/#web", "name": "ngohieu.com", "alternateName": "Ngô Hiếu BĐS", "url": B + "/", "inLanguage": "vi", "publisher": {"@id": B + "/#ngohieu"}}
+WEB = {"@context": "https://schema.org", "@type": "WebSite", "@id": B + "/#web", "name": "Chợ Dự Án", "alternateName": ["choduan.com", "ngohieu.com"], "url": B + "/", "inLanguage": "vi", "publisher": {"@id": B + "/#ngohieu"}}
 AN = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0'
 CSS_DS = '<style>.seo-ds{padding:14px 0 18px;border-top:1px solid var(--line,#e3e5e8)}.seo-ds h2{font-size:18px;margin:0 0 10px}.seo-ds .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.seo-ds article{border:1px solid var(--line,#e3e5e8);border-radius:14px;padding:10px 12px}.seo-ds h3{font-size:16px;margin:0 0 6px}.seo-ds h3 a{color:inherit}.seo-ds p{margin:0 0 4px;font-size:14px;color:var(--mut,#6b7077)}.seo-ds p a{color:var(--red,#e31b23)}.seo-lk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:10px}.seo-lk a{color:inherit;opacity:.8}footer .wrap .seo-lk{grid-column:1/-1;margin-top:0}footer .seo-lk a{display:inline-block;padding:3px 0}</style>'
 
@@ -81,7 +81,7 @@ def lam_du_an():
     return ds
 
 def trang_chung(ds, co_bai, khu):
-    muc = {"@context": "https://schema.org", "@type": "ItemList", "name": "Dự án bất động sản trên ngohieu.com", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d['k'], "url": B + d['url']} for i, d in enumerate(ds)]}
+    muc = {"@context": "https://schema.org", "@type": "ItemList", "name": "Dự án bất động sản trên choduan.com", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d['k'], "url": B + d['url']} for i, d in enumerate(ds)]}
     TEN = {'/du-an/': 'Dự án', '/tim-can-re/': 'Tìm căn rẻ', '/gui-ban-cho-thue/': 'Gửi bán, cho thuê', '/am-thuc/': 'Ẩm thực', '/tien-ich/': 'Tiện ích', '/chinh-sach-bao-mat/': 'Chính sách bảo mật'}
     for url, (title, desc) in TRANG.items():
         h = bo(doc(url))

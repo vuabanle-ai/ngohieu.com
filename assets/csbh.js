@@ -1,4 +1,4 @@
-// Mục "Chính sách bán hàng" dùng chung cho các sa bàn ngohieu.com
+// Mục "Chính sách bán hàng" dùng chung cho các sa bàn choduan.com
 // Cách gắn: <script src="/assets/csbh.js" data-json="csbh/csbh.json" defer></script>
 // csbh.json: {ngay, nguon, tom_tat:[[mục, giá trị]], ls:{tieu_de, cot:[...], dong:[[tên, ...giá trị]]}, file:[{ten, mo_ta, url}], ghi_chu}
 (function () {

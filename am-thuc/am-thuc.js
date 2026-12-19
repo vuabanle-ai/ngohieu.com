@@ -1,4 +1,4 @@
-// Danh bạ ẩm thực ngohieu.com/am-thuc – trang từng khu
+// Danh bạ ẩm thực choduan.com/am-thuc – trang từng khu
 (() => {
   const KHU = document.body.dataset.khu;
   const K = AT_KHU[KHU], L = AT_LOAI, DS = (AT_QUAN[KHU] || []).filter(x => !x.dong);
@@ -194,7 +194,7 @@
     if (/binh dan|re/.test(p)) return 1; if (/trung binh/.test(p)) return /cao/.test(p) ? 2.5 : 2; if (/cao/.test(p)) return 3; return 9;
   }
   const dongMuon = x => x.h ? Math.max(...x.h.map(g => g[1] < g[0] ? g[1] + 24 : g[1])) + 0.01 : 0;
-  // ===== Khách chấm sao: chỉ tài khoản đã đăng ký/đăng nhập ngohieu.com (SĐT + mật khẩu, dùng chung với sa bàn) =====
+  // ===== Khách chấm sao: chỉ tài khoản đã đăng ký/đăng nhập choduan.com (SĐT + mật khẩu, dùng chung với sa bàn) =====
   const SAO = {}, CUA_TOI = {}; let FB = null, USER = null;
   const diemSao = x => { const r = SAO[x.id]; return r && r.n ? (r.s + 3.5 * 2) / (r.n + 2) + r.n / 1000 : 0; };
   const tb = x => { const r = SAO[x.id]; return r && r.n ? (r.s / r.n).toFixed(1).replace('.', ',') : ''; };
@@ -245,7 +245,7 @@
     } catch (e) { alert(T('loigui') + (e.code || e.message)); }
     const x = DS.find(y => y.id === id); box.innerHTML = khoiCham(x); ve();
   }
-  // Hộp đăng nhập / đăng ký (SĐT + mật khẩu, tài khoản dùng chung toàn ngohieu.com)
+  // Hộp đăng nhập / đăng ký (SĐT + mật khẩu, tài khoản dùng chung toàn choduan.com)
   let SAU_DN = null;
   const toE164 = raw => { let d = String(raw || '').replace(/\D/g, ''); if (d.startsWith('84')) d = d.slice(2); if (d.startsWith('0')) d = d.slice(1); return /^\d{9}$/.test(d) ? '+84' + d : null; };
   const mailOf = e => e.slice(1) + '@u.ngohieu.com';
@@ -579,7 +579,7 @@
       });
       return;
     }
-    const bao = e.target.closest('[data-bao]'); if (bao) { const y = DS.find(z => z.id === bao.dataset.bao); try { navigator.clipboard.writeText('Thông tin về quán trên ngohieu.com: ' + (y ? y.n + ' – ' + y.a : '') + ' (' + location.href.split('#')[0] + '#' + bao.dataset.bao + '). Thông tin đúng là: '); } catch (er) {} }
+    const bao = e.target.closest('[data-bao]'); if (bao) { const y = DS.find(z => z.id === bao.dataset.bao); try { navigator.clipboard.writeText('Thông tin về quán trên choduan.com: ' + (y ? y.n + ' – ' + y.a : '') + ' (' + location.href.split('#')[0] + '#' + bao.dataset.bao + '). Thông tin đúng là: '); } catch (er) {} }
     const c = e.target.closest('[data-c]'); if (c) { st.c = c.dataset.c; if (st.c !== 'all') st.am = ''; veChip(); ve(); return; }
     const sp = e.target.closest('[data-ship]'); if (sp) { st.ship = !st.ship; veChip(); ve(); return; }
     if (e.target.closest('#btnGan')) { timQuanhDay(); return; }

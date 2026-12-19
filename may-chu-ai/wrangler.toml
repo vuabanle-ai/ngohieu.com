@@ -1,4 +1,4 @@
-# Máy chủ AI cho Văn phòng ảo ngohieu.com (Cloudflare Workers, gói miễn phí).
+# Máy chủ AI cho Văn phòng ảo choduan.com (Cloudflare Workers, gói miễn phí).
 # Khoá Gemini KHÔNG để ở đây: dán vào Cloudflare > Settings > Variables and Secrets, tên GEMINI_API_KEY.
 name = "ai-van-phong"
 main = "src/index.js"

@@ -1,5 +1,5 @@
-// Danh bạ ẩm thực ngohieu.com/am-thuc — dữ liệu quán.
-// Nguồn: thông tin công khai (Google Maps, fanpage quán, bài review). Mô tả do ngohieu.com tự viết.
+// Danh bạ ẩm thực choduan.com/am-thuc — dữ liệu quán.
+// Nguồn: thông tin công khai (Google Maps, fanpage quán, bài review). Mô tả do choduan.com tự viết.
 // Trường: id, n (tên), c (loại), a (địa chỉ), h (giờ mở cửa [[mở,đóng],...] theo giờ, null = chưa rõ),
 //         m (món nổi bật), p (mức giá), t (điện thoại), w (fanpage/web), x (ghi chú), u (ngày cập nhật), ok (đã xác minh tại chỗ)
 window.AT_KHU = {

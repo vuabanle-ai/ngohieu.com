@@ -1,4 +1,4 @@
-/* Tìm kiếm hiểu ý dùng chung cho ngohieu.com (trang chủ, dự án, tìm căn rẻ, ẩm thực, tiện ích).
+/* Tìm kiếm hiểu ý dùng chung cho choduan.com (trang chủ, dự án, tìm căn rẻ, ẩm thực, tiện ích).
    Không phân biệt dấu, chữ hoa, gõ liền hay gõ cách ("ha noi" = "Hanoi"); hiểu viết tắt (OCP2, HN, HCM, HSG),
    chữ Telex/VNI chưa ra dấu ("haf nooij"), gõ sai vài ký tự, gõ đảo thứ tự. Chạy ngay trên máy khách, không gọi máy chủ.
    TTM.tao(ds, x => [[chữ, trọng số], …]).tim(câu) -> { ds: [x, …] xếp hợp nhất trước, kieu: 'het'|'dung'|'gan' } */

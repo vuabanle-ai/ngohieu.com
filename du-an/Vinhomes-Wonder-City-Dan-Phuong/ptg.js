@@ -101,6 +101,6 @@ export function png(code, q, key) {
   p.pay.forEach(([d, w, c, v]) => line((d ? d + ' · ' : '') + w, c, v ? VN(v) : '–'));
   g.fillStyle = '#6b7077'; g.font = F(500, 15);
   g.fillText('Tạm tính, chưa trừ VinClub/voucher' + (p.est.length ? '; ước tính: ' + p.est.join(', ') : '') + '. Số chính thức theo PTG của CĐT.', 32, y + 10);
-  g.fillText('ngohieu.com/du-an/Vinhomes-Global-Gate-Ha-Long', 32, y + 36);
+  g.fillText('choduan.com/du-an/Vinhomes-Global-Gate-Ha-Long', 32, y + 36);
   return cn;
 }

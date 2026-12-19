@@ -1,4 +1,4 @@
-// Chống sao chép nội dung ngohieu.com: chặn bôi đen, chuột phải, kéo ảnh, phím tắt copy / lưu / in / xem mã nguồn / DevTools.
+// Chống sao chép nội dung choduan.com: chặn bôi đen, chuột phải, kéo ảnh, phím tắt copy / lưu / in / xem mã nguồn / DevTools.
 // Ô nhập liệu (form đăng ký, đăng nhập) vẫn gõ, dán bình thường.
 (() => {
   const isField = el => !!(el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]'));

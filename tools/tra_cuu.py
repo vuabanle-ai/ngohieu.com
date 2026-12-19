@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tra cứu 1 mã căn trong quỹ hàng các sa bàn ngohieu.com -> tin nhắn Telegram (HTML).
+"""Tra cứu 1 mã căn trong quỹ hàng các sa bàn choduan.com -> tin nhắn Telegram (HTML).
 Dùng cho bot "Ngô Hiếu quỹ hàng": người đã đăng ký nhắn mã căn (vd SH22-49, /gia AD10-14) -> bot trả lời.
 Thử:  python3 tools/tra_cuu.py SH22-49
 """
@@ -43,7 +43,7 @@ def tra(ma):
             k = next((k for k in ('check', 'available', 'sold') if isinstance(q.get(k), dict) and m in q[k]), None)
             if not k: continue
             v = q[k][m] if isinstance(q[k][m], dict) else {}
-            ten, link = next(((t, l) for pat, t, l in DU_AN.get(rel, [(None, rel, 'https://ngohieu.com/du-an/')]) if pat is None or re.match(pat, m)), (rel, ''))
+            ten, link = next(((t, l) for pat, t, l in DU_AN.get(rel, [(None, rel, 'https://choduan.com/du-an/')]) if pat is None or re.match(pat, m)), (rel, ''))
             i = {**_gia_cu(rel, m), **info(q, m)}
             if k == 'sold':
                 for x in ('loai', 'dt', 'dtxd', 'tcbg', 'gia'):
@@ -70,7 +70,7 @@ def tra(ma):
             d.append('<i>Giá tham khảo theo bảng hàng đại lý, cập nhật ' + html.escape(str(q.get('updated', ''))) + '. Phiếu tính giá chi tiết theo CSBH: liên hệ anh Hiếu.</i>')
             if link: d.append(f'👉 <a href="{link}">Xem trên sa bàn</a>')
             return '\n'.join(d)
-    return f'❓ Không tìm thấy mã <b>{html.escape(ma)}</b> trong quỹ hàng các sa bàn ngohieu.com.'
+    return f'❓ Không tìm thấy mã <b>{html.escape(ma)}</b> trong quỹ hàng các sa bàn choduan.com.'
 
 
 if __name__ == '__main__':

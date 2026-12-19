@@ -90,7 +90,7 @@ def dang_ky():
                 if cid not in da_co:
                     ds['nguoi_nhan'].append({'chat_id': int(cid)}); da_co.add(cid)
                     print('Đã thêm 1 người nhận mới')
-                _api(token, 'sendMessage', chat_id=cid, text='✅ Đã đăng ký. Từ giờ anh/chị sẽ nhận báo cáo quỹ hàng (căn mới lên quỹ, căn vừa bán, kèm đại lý) từ ngohieu.com.', reply_markup={'remove_keyboard': True})
+                _api(token, 'sendMessage', chat_id=cid, text='✅ Đã đăng ký. Từ giờ anh/chị sẽ nhận báo cáo quỹ hàng (căn mới lên quỹ, căn vừa bán, kèm đại lý) từ choduan.com.', reply_markup={'remove_keyboard': True})
             else:
                 print('Có 1 số không nằm trong danh sách cho phép')
                 _api(token, 'sendMessage', chat_id=cid, text='Số điện thoại này chưa được cấp quyền nhận báo cáo quỹ hàng. Vui lòng liên hệ anh Ngô Hiếu.', reply_markup={'remove_keyboard': True})
@@ -102,7 +102,7 @@ def dang_ky():
             for t in tl: _api(token, 'sendMessage', chat_id=cid, text=t, parse_mode='HTML', disable_web_page_preview='true', reply_to_message_id=m.get('message_id'))
             print('Đã trả lời tra cứu', len(mas), 'mã')
         elif cid not in da_co and (m.get('text') or '').startswith('/start'):
-            _api(token, 'sendMessage', chat_id=cid, text='Chào anh/chị! Để nhận báo cáo quỹ hàng ngohieu.com, vui lòng bấm nút "📱 Gửi số điện thoại" bên dưới.',
+            _api(token, 'sendMessage', chat_id=cid, text='Chào anh/chị! Để nhận báo cáo quỹ hàng choduan.com, vui lòng bấm nút "📱 Gửi số điện thoại" bên dưới.',
                  reply_markup={'keyboard': [[{'text': '📱 Gửi số điện thoại', 'request_contact': True}]], 'resize_keyboard': True, 'one_time_keyboard': True})
     ghi_ds(ds)
     print('Người nhận:', len(ds['nguoi_nhan']), '· tin đã đọc:', len(ups))
@@ -110,5 +110,5 @@ def dang_ky():
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['dang-ky']: dang_ky(); sys.exit(0)
-    ok = send(' '.join(sys.argv[1:]) or '✅ ngohieu.com đã kết nối Telegram. Có căn mới lên quỹ hoặc căn vừa bán, em sẽ báo anh ngay tại đây.')
+    ok = send(' '.join(sys.argv[1:]) or '✅ choduan.com đã kết nối Telegram. Có căn mới lên quỹ hoặc căn vừa bán, em sẽ báo anh ngay tại đây.')
     print('Đã gửi' if ok else 'CHƯA GỬI ĐƯỢC'); sys.exit(0 if ok else 1)

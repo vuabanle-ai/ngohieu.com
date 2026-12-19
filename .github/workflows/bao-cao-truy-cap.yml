@@ -1,5 +1,5 @@
 name: Báo cáo truy cập hằng tuần
-# Sáng thứ Hai 7h (giờ Việt Nam) gửi báo cáo truy cập ngohieu.com 7 ngày qua cho anh Hiếu qua Telegram.
+# Sáng thứ Hai 7h (giờ Việt Nam) gửi báo cáo truy cập choduan.com 7 ngày qua cho anh Hiếu qua Telegram.
 on:
   schedule:
     - cron: '0 0 * * 1'

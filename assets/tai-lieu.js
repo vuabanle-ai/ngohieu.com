@@ -1,4 +1,4 @@
-// Ô "Ảnh phối cảnh" + "Chính sách bán hàng" dùng chung cho mọi sa bàn trên ngohieu.com, có nút tải về.
+// Ô "Ảnh phối cảnh" + "Chính sách bán hàng" dùng chung cho mọi sa bàn trên choduan.com, có nút tải về.
 // Cách dùng: <script src="/assets/tai-lieu.js?v=1" data-src="tai-lieu.json" defer></script>
 // tai-lieu.json: { "phoi_canh": [{"ten": "...", "anh": "pc/a-nho.webp", "tai": "pc/a.jpg"}],
 // "het_hang": "câu ghi chú" – dự án chủ đầu tư đã bán hết: thay ô Chính sách bán hàng bằng ô Hàng chuyển nhượng (csbh trống mà csbh_note có chữ "chuyển nhượng" cũng vậy)
