@@ -1607,7 +1607,7 @@ dict(
  kv=[('Tên dự án','Sunshine Green Iconic (Vertical Garden 4.0)'),('Chủ đầu tư','Sunshine Group'),
      ('Vị trí','Phường Phúc Lợi (trước là phường Phúc Đồng), Long Biên, Hà Nội; đối diện sân golf Long Biên'),
      ('Diện tích đất','16.770 m², mật độ xây dựng 41,8%'),('Quy mô','4 tòa A, B, C, D cao 15 tầng, 2 tầng hầm; diện tích xây dựng 7.005 m², sàn xây dựng 72.405 m² (không gồm hầm, tầng kỹ thuật)'),
-     ('Sản phẩm','Căn hộ cao cấp, Duplex, Sky Villa'),('Tiện ích','Gym và spa, bể bơi, vườn thiền, nhà trẻ, siêu thị S-Mart, khu vui chơi trẻ em, phòng sinh hoạt cộng đồng'),
+     ('Sản phẩm','Căn hộ 1 – 3 phòng ngủ, Duplex 3 phòng ngủ, Sky Villa 4 – 5 phòng ngủ'),('Tiện ích','Gym và spa, bể bơi, vườn thiền, nhà trẻ, siêu thị S-Mart, khu vui chơi trẻ em, phòng sinh hoạt cộng đồng'),
      ('Pháp lý','Đã có giấy chứng nhận quyền sử dụng đất, đủ điều kiện bán cho người nước ngoài'),('Tình trạng','Đã đi vào vận hành, giao dịch hàng chuyển nhượng')],
  body='''
 <h2>Sunshine Green Iconic ở đâu?</h2>
@@ -1622,6 +1622,7 @@ dict(
 <li><b>Tầng 6, 8, 10, 12</b>: DL 98,5 m²; CH 51,6 – 108,1 m².</li>
 <li><b>Tầng 14</b>: SK 135,4 – 154,7 m². <b>Tầng 15</b>: SK 82,2 – 92,7 m².</li>
 </ul>
+<p>Theo chú thích trên mặt bằng bản 2021: CH-09 là căn 1 phòng ngủ; CH-02, CH-03, CH-04, CH-08A là căn 2 phòng ngủ; CH-08 là căn 3 phòng ngủ; các căn DL là Duplex 3 phòng ngủ, tầng 1 của căn ở tầng chẵn, tầng 2 ở tầng lẻ ngay trên; các căn SK là Sky Villa 4 phòng ngủ (SK-01, SK-03, SK-04, SK-06) và 5 phòng ngủ (SK-02, SK-05), gồm tầng 14 và 15.</p>
 <p>Tầng 6, 10, 14 có sân xanh chung. Mặt bằng tầng tòa A chưa được công bố trên trang dự án.</p>
 <h2>Tiện ích</h2>
 <p>Dự án theo giải pháp vườn đứng Vertical Garden 4.0, căn hộ có ban công trồng cây. Tiện ích nội khu gồm Gym Fitness Center và spa, siêu thị S-Mart, nhà trẻ, phòng sinh hoạt cộng đồng, khu vui chơi trẻ em, bể bơi điện phân đồng, vườn thiền và khuôn viên cảnh quan dạo bộ.</p>

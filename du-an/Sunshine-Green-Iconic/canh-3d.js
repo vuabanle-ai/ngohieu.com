@@ -92,11 +92,13 @@ export function taoCanh(box, K, { onToa }) {
     const nhanT = new THREE.Group(); g.add(nhanT);
     T[ma] = { g, tang, vuon, vien2, ten, nhanT, gx, gz, p };
   }
-  let chonMa = null, catT = null;
+  let chonMa = null, catT = null, locT = null;   // locT: { B: Set(tầng) } tầng có căn khớp bộ lọc
+  const matLoc = lam({ map: matTang.map, color: 0x18e06a, emissive: 0x0b5a2a });
   const ve2 = () => { for (const [ma, t] of Object.entries(T)) {
       const cat = ma === chonMa && catT ? catT : 0, on = ma === chonMa;
       t.tang.forEach((m, k) => { const i = k + 1; m.visible = !cat || i <= cat;
-        m.material = cat && i === cat ? [matSang, matSangMat] : on && !cat ? [matTop, i <= 3 ? matDeSang : matSangMat] : [matTop, i <= 3 ? matDe : matTang] });
+        const khop = locT && locT[ma] && locT[ma].has(i);
+        m.material = cat && i === cat ? [matSang, matSangMat] : khop ? [matTop, matLoc] : on && !cat ? [matTop, i <= 3 ? matDeSang : matSangMat] : [matTop, i <= 3 ? matDe : matTang] });
       t.vuon.visible = t.vien2.visible = !cat; t.ten.visible = !cat;
       t.nhanT.visible = !!cat;
     } can() };
@@ -124,5 +126,5 @@ export function taoCanh(box, K, { onToa }) {
   const doi = () => { cam.aspect = W() / H(); lech(lechOn); r.setSize(W(), H()); can() };
   new ResizeObserver(doi).observe(box);
   const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam) }; lap();
-  return { nhin: (...a) => { lech(false); nhin(...a) }, chon: ma => { lech(false); chon(ma); if (ma) nhin(ma) }, tang: (ma, i, ten) => { datTang(ma, i, ten); lech(true); nhin(ma, false, caoDo(i) + 4) }, r };
+  return { loc: m => { locT = m; ve2() }, nhin: (...a) => { lech(false); nhin(...a) }, chon: ma => { lech(false); chon(ma); if (ma) nhin(ma) }, tang: (ma, i, ten) => { datTang(ma, i, ten); lech(true); nhin(ma, false, caoDo(i) + 4) }, r };
 }

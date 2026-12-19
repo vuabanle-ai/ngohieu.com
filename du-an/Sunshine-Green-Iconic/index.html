@@ -66,7 +66,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}
 #xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
 #xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
-.dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
+#tangNav .tt{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;border-bottom:1px solid var(--line)}#tangNav .tt button{min-height:28px;font-size:13px}
+.dsc li.on{background:#ffe08a;border-radius:4px}
+.dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
 .dsc li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0}.dsc li b{font-weight:600}
 @media(max-width:700px){.dsc{grid-template-columns:repeat(2,1fr);max-height:16vh;overflow:auto}}
 .tq table.mb{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.mb th,.tq table.mb td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.tq table.mb th{font-size:13.5px;color:var(--mut);font-weight:600}
@@ -101,13 +103,13 @@ button{font:inherit;color:inherit;cursor:pointer}
  </nav>
 </header>
 <div class="chu"><i style="background:#f4f1ea;border:1px solid #6fae4f"></i>Khối tòa · <i style="background:none;border:2px dashed #e31b23"></i>Ranh dự án · Bấm tòa rồi chọn tầng ở cột bên phải để xem mặt bằng căn. Kéo để xoay, cuộn để phóng to. Vị trí 4 tòa theo OpenStreetMap, chiều cao tầng minh họa, ảnh vệ tinh © Esri.</div>
-<nav id="tangNav" hidden aria-label="Chọn tầng"><b id="tangTen">Tầng</b><div id="tangDs"></div></nav>
+<nav id="tangNav" aria-label="Chọn tòa, chọn tầng"><b id="tangTen">Chọn tầng</b><div class="tt" id="tangToa"></div><div id="tangDs"></div></nav>
 <div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen"></b><button type="button" id="mbtTo">Phóng to</button><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng">×</button></div><p id="mbtGhi"></p><img id="mbtImg" alt="" referrerpolicy="no-referrer"><ul class="dsc" id="mbtDs"></ul></div>
 <div class="bc-tom" id="tom" hidden role="dialog" aria-live="polite" aria-label="Tòa đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><button type="button" class="x" id="tomDi">Xem quỹ căn</button></div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div class="bc-tt">
-<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Sunshine Green Iconic</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Sunshine Green Iconic (Vertical Garden 4.0)</dd></div><div><dt>Chủ đầu tư</dt><dd>Sunshine Group</dd></div><div><dt>Vị trí</dt><dd>Phường Phúc Lợi (trước là phường Phúc Đồng), Long Biên, Hà Nội; đối diện sân golf Long Biên</dd></div><div><dt>Diện tích đất</dt><dd>16.770 m², mật độ xây dựng 41,8%</dd></div><div><dt>Quy mô</dt><dd>4 tòa A, B, C, D cao 15 tầng, 2 tầng hầm; diện tích xây dựng 7.005 m², sàn xây dựng 72.405 m² (không gồm hầm, tầng kỹ thuật)</dd></div><div><dt>Sản phẩm</dt><dd>Căn hộ cao cấp, Duplex, Sky Villa</dd></div><div><dt>Tiện ích</dt><dd>Gym và spa, bể bơi, vườn thiền, nhà trẻ, siêu thị S-Mart, khu vui chơi trẻ em, phòng sinh hoạt cộng đồng</dd></div><div><dt>Pháp lý</dt><dd>Đã có giấy chứng nhận quyền sử dụng đất, đủ điều kiện bán cho người nước ngoài</dd></div><div><dt>Tình trạng</dt><dd>Đã đi vào vận hành, giao dịch hàng chuyển nhượng</dd></div></dl><div class="cot"><div><h3>Sunshine Green Iconic ở đâu?</h3><p>Sunshine Green Iconic nằm ở phường Phúc Lợi (trước là phường Phúc Đồng), Long Biên, Hà Nội, đối diện sân golf Long Biên. Theo chủ đầu tư, từ dự án đi vài phút là tới cầu Chương Dương, cầu Vĩnh Tuy và cầu Long Biên. Cùng khu có hai dự án khác của Sunshine Group là <a href="/du-an/Noble-Crystal-Long-Bien/">Noble Crystal Long Biên</a> và <a href="/du-an/Noble-Palace-Long-Bien/">Noble Palace Long Biên</a>. Xem vị trí 4 tòa trên <a href="/du-an/Sunshine-Green-Iconic/">sa bàn 3D Sunshine Green Iconic</a>.</p></div><div><h3>Quy mô và bốn tòa</h3><p>Theo trang dự án của chủ đầu tư, khu đất rộng 16.770 m², mật độ xây dựng 41,8%, diện tích xây dựng 7.005 m², tổng sàn xây dựng 72.405 m² (không gồm hầm và tầng kỹ thuật), sàn tầng hầm 17.082 m². Dự án có 4 tòa căn hộ A, B, C, D cao 15 tầng nổi và 2 tầng hầm.</p></div><div><h3>Mặt bằng tầng tòa B, C, D</h3><p>Chủ đầu tư công bố mặt bằng điển hình của tòa B, C, D, ba tòa có cùng bố trí căn. Tầng 4 – 13 mỗi tầng 10 căn ký hiệu CH và DL; tầng 14 – 15 là 6 căn ký hiệu SK. Diện tích in trên sơ đồ:</p><ul>
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Sunshine Green Iconic</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Sunshine Green Iconic (Vertical Garden 4.0)</dd></div><div><dt>Chủ đầu tư</dt><dd>Sunshine Group</dd></div><div><dt>Vị trí</dt><dd>Phường Phúc Lợi (trước là phường Phúc Đồng), Long Biên, Hà Nội; đối diện sân golf Long Biên</dd></div><div><dt>Diện tích đất</dt><dd>16.770 m², mật độ xây dựng 41,8%</dd></div><div><dt>Quy mô</dt><dd>4 tòa A, B, C, D cao 15 tầng, 2 tầng hầm; diện tích xây dựng 7.005 m², sàn xây dựng 72.405 m² (không gồm hầm, tầng kỹ thuật)</dd></div><div><dt>Sản phẩm</dt><dd>Căn hộ 1 – 3 phòng ngủ, Duplex 3 phòng ngủ, Sky Villa 4 – 5 phòng ngủ</dd></div><div><dt>Tiện ích</dt><dd>Gym và spa, bể bơi, vườn thiền, nhà trẻ, siêu thị S-Mart, khu vui chơi trẻ em, phòng sinh hoạt cộng đồng</dd></div><div><dt>Pháp lý</dt><dd>Đã có giấy chứng nhận quyền sử dụng đất, đủ điều kiện bán cho người nước ngoài</dd></div><div><dt>Tình trạng</dt><dd>Đã đi vào vận hành, giao dịch hàng chuyển nhượng</dd></div></dl><div class="cot"><div><h3>Sunshine Green Iconic ở đâu?</h3><p>Sunshine Green Iconic nằm ở phường Phúc Lợi (trước là phường Phúc Đồng), Long Biên, Hà Nội, đối diện sân golf Long Biên. Theo chủ đầu tư, từ dự án đi vài phút là tới cầu Chương Dương, cầu Vĩnh Tuy và cầu Long Biên. Cùng khu có hai dự án khác của Sunshine Group là <a href="/du-an/Noble-Crystal-Long-Bien/">Noble Crystal Long Biên</a> và <a href="/du-an/Noble-Palace-Long-Bien/">Noble Palace Long Biên</a>. Xem vị trí 4 tòa trên <a href="/du-an/Sunshine-Green-Iconic/">sa bàn 3D Sunshine Green Iconic</a>.</p></div><div><h3>Quy mô và bốn tòa</h3><p>Theo trang dự án của chủ đầu tư, khu đất rộng 16.770 m², mật độ xây dựng 41,8%, diện tích xây dựng 7.005 m², tổng sàn xây dựng 72.405 m² (không gồm hầm và tầng kỹ thuật), sàn tầng hầm 17.082 m². Dự án có 4 tòa căn hộ A, B, C, D cao 15 tầng nổi và 2 tầng hầm.</p></div><div><h3>Mặt bằng tầng tòa B, C, D</h3><p>Chủ đầu tư công bố mặt bằng điển hình của tòa B, C, D, ba tòa có cùng bố trí căn. Tầng 4 – 13 mỗi tầng 10 căn ký hiệu CH và DL; tầng 14 – 15 là 6 căn ký hiệu SK. Diện tích in trên sơ đồ:</p><ul>
 <li><b>Tầng 4</b>: DL 99,1 m²; CH 52,5 – 108,4 m².</li>
 <li><b>Tầng 5, 7, 9, 11, 13</b>: DL 65,7 m²; CH 51,6 – 108,1 m².</li>
 <li><b>Tầng 6, 8, 10, 12</b>: DL 98,5 m²; CH 51,6 – 108,1 m².</li>
@@ -130,7 +132,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   <tr><td>Tầng 14</td><td>SK-01, SK-03, SK-04, SK-06: 154,7 m² · SK-02, SK-05: 135,4 m²</td></tr>
   <tr><td>Tầng 15</td><td>SK-01, SK-03, SK-04, SK-06: 92,7 m² · SK-02, SK-05: 82,2 m²</td></tr>
  </table></div>
- <p class="nhoc" style="margin-top:10px">Sân xanh chung ở tầng 6, 10, 14 (ghi trên sơ đồ). Sơ đồ không ghi diện tích là thông thủy hay tim tường. Bấm từng tầng trên sa bàn để xem ảnh mặt bằng gốc.</p>
+ <h3 style="margin-top:16px">Loại căn</h3>
+ <p>Theo chú thích trên mặt bằng tòa B, C, D bản 2021:</p>
+ <ul class="ds">
+  <li><b>CH-09:</b> căn hộ 1 phòng ngủ. <b>CH-02, CH-03, CH-04, CH-08A:</b> 2 phòng ngủ. <b>CH-08:</b> 3 phòng ngủ.</li>
+  <li><b>DL-01, DL-05, DL-06, DL-10:</b> Duplex 3 phòng ngủ; tầng 1 của căn ở tầng chẵn (4, 6, 8, 10, 12), tầng 2 ở tầng lẻ ngay trên.</li>
+  <li><b>SK-01, SK-03, SK-04, SK-06:</b> Sky Villa 4 phòng ngủ; <b>SK-02, SK-05:</b> Sky Villa 5 phòng ngủ; tầng 1 của căn ở tầng 14, tầng 2 ở tầng 15.</li>
+ </ul>
+ <p class="nhoc" style="margin-top:10px">Bản 2021 ghi hai diện tích mỗi căn và gọi tầng 13 là 12A, khác bản chủ đầu tư 2022, nên trang dùng diện tích bản 2022. Sân xanh chung ở tầng 6, 10, 14. Sơ đồ 2022 không ghi diện tích là thông thủy hay tim tường. Chọn tầng ở cột bên phải sa bàn để xem ảnh mặt bằng gốc; thanh "Lọc căn" trên sa bàn lọc theo mã căn, tầng, loại căn.</p>
 </section>
 <section class="mk" id="san-pham">
  <h2>Sản phẩm</h2>
@@ -183,6 +192,9 @@ const CAN = {
  le: CH('79,6', '108,1', '51,6', '65,7'), chan: CH('79,6', '108,1', '51,6', '98,5'),
  14: [['SK-01', '154,7'], ['SK-02', '135,4'], ['SK-03', '154,7'], ['SK-04', '154,7'], ['SK-05', '135,4'], ['SK-06', '154,7']],
  15: [['SK-01', '92,7'], ['SK-02', '82,2'], ['SK-03', '92,7'], ['SK-04', '92,7'], ['SK-05', '82,2'], ['SK-06', '92,7']] };
+// Loại căn theo chú thích màu trên mặt bằng tòa B, C, D bản 2021 (cùng mã, cùng vị trí căn với bản chủ đầu tư 2022).
+const LOAI = m => { m = m.replace(/^4\.|\*$/g, ''); return /^CH-09/.test(m) ? '1PN' : /^CH-08$/.test(m) ? '3PN' : /^CH/.test(m) ? '2PN' : /^DL/.test(m) ? 'Duplex 3PN' : /^SK-0[25]/.test(m) ? 'Sky Villa 5PN' : 'Sky Villa 4PN' };
+const GHEP = (k, i) => k === '14' ? 'Sky Villa: tầng 14 là tầng 1 của căn, tầng 2 ở tầng 15. ' : k === '15' ? 'Sky Villa: tầng 15 là tầng 2 của căn, tầng 1 ở tầng 14. ' : k === 'le' ? `Duplex (DL): tầng ${i} là tầng 2 của căn, tầng 1 ở tầng ${i - 1}. ` : `Duplex (DL): tầng ${i} là tầng 1 của căn, tầng 2 ở tầng ${i + 1}. `;
 const kieu = n => n === 4 ? '4' : n === 14 ? '14' : n === 15 ? '15' : n % 2 ? 'le' : 'chan';
 const AP = { 4: 'tầng 4', le: 'tầng 5, 7, 9, 11, 13', chan: 'tầng 6, 8, 10, 12', 14: 'tầng 14', 15: 'tầng 15' };
 const tom = ma => { const t = TOA[ma]; if (!t) { $('tom').hidden = true; return }
@@ -190,9 +202,12 @@ const tom = ma => { const t = TOA[ma]; if (!t) { $('tom').hidden = true; return 
  $('tomDl').innerHTML = t.dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
  $('tomDi').textContent = 'Chọn tầng xem mặt bằng'; $('tomDi').onclick = () => { $('tom').hidden = true; moTang(ma, ma === 'A' ? 0 : 5) }; $('tomDi').hidden = ma === 'A'; $('tom').hidden = false };
 let toaChon = null, tangChon = null;
-const veTang = () => { const ma = toaChon; $('tangNav').hidden = !ma; if (!ma) return; $('tangTen').textContent = 'Tòa ' + ma;
+let toaNav = 'B';
+const veTang = () => { const ma = toaChon || toaNav; toaNav = ma; $('tangTen').textContent = 'Tòa ' + ma;
+ $('tangToa').innerHTML = ['A', 'B', 'C', 'D'].map(t => `<button type="button" data-t="${t}" aria-pressed="${t === ma}">${t}</button>`).join('');
  $('tangDs').innerHTML = `<button type="button" data-i="0" aria-pressed="${!tangChon}">Cả tòa</button>` + Array.from({ length: 15 }, (_, k) => 15 - k).map(i => `<button type="button" data-i="${i}" class="${i <= 3 ? 'de' : ''}" aria-pressed="${tangChon === i}" aria-label="Tầng ${i}">${i}</button>`).join('') };
-$('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) moTang(toaChon, +b.dataset.i) };
+$('tangDs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (!toaChon) { S && S.chon(toaNav) } moTang(toaNav, +b.dataset.i) };
+$('tangToa').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t; if (tangChon && t !== 'A') { S && S.chon(t); moTang(t, tangChon) } else chonToa(t) };
 const moTang = (ma, i) => { toaChon = ma; tangChon = i || null;
  if (!i) { $('mbt').hidden = true; st.classList.remove('mt'); S && S.chon(ma); veTang(); return }
  S && S.tang(ma, i, `Tòa ${ma} · Tầng ${i}`); veTang(); $('tom').hidden = true; st.classList.add('mt'); $('mbt').hidden = false;
@@ -201,31 +216,45 @@ const moTang = (ma, i) => { toaChon = ma; tangChon = i || null;
  if (i <= 3) return an(`Tầng ${i} thuộc khối đế (tầng 1 – 3), không có căn hộ.`);
  if (ma === 'A') return an('Chủ đầu tư chưa công bố mặt bằng tầng tòa A trên trang dự án. Có bản vẽ gốc thì trang sẽ cập nhật, không vẽ đoán.');
  const k = kieu(i);
- $('mbtGhi').textContent = `Mặt bằng điển hình chủ đầu tư, áp dụng ${AP[k]}. Ký hiệu và diện tích in trên sơ đồ:`;
- $('mbtDs').innerHTML = CAN[k].map(([m, d]) => `<li><b>${ma} · ${i} · ${m}</b><span>${d} m²</span></li>`).join('');
+ $('mbtGhi').textContent = `${GHEP(k, i)}Mặt bằng điển hình chủ đầu tư, áp dụng ${AP[k]}. Ký hiệu và diện tích in trên sơ đồ:`;
+ $('mbtDs').innerHTML = CAN[k].map(([m, d]) => `<li data-ma="${maCan(ma, i, m)}" class="${maCan(ma, i, m) === canChon ? 'on' : ''}"><b>${ma} · ${i} · ${m}</b><span>${LOAI(m)} · ${d} m²</span></li>`).join('');
  im.hidden = false; $('mbtTo').hidden = false; im.src = U + ANH[ma][k] + '.jpg'; im.alt = `Mặt bằng tòa ${ma} ${AP[k]}, Sunshine Green Iconic`;
 };
 $('mbtImg').addEventListener('error', () => { $('mbtImg').hidden = true; $('mbtTo').hidden = true });
 $('mbtImg').onclick = $('mbtTo').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbtImg').src, ten: $('mbtImg').alt } }));
 $('mbtX').onclick = () => moTang(toaChon, 0);
-const chonToa = (ma, i) => { if (!ma) { toaChon = null; tangChon = null; $('tangNav').hidden = true; $('mbt').hidden = true; st.classList.remove('mt'); $('tom').hidden = true; S && S.chon(null); return }
+const chonToa = (ma, i) => { if (!ma) { toaChon = null; tangChon = null; veTang(); $('mbt').hidden = true; st.classList.remove('mt'); $('tom').hidden = true; S && S.chon(null); return }
  if (i && ma === toaChon) return moTang(ma, i); moTang(ma, 0); S && S.chon(ma); tom(ma) };
-const che = mb => { if (mb) { $('tangNav').hidden = true; $('mbt').hidden = true } st.classList.toggle('mb', mb); $('b3d').setAttribute('aria-pressed', !mb) };
+const che = mb => { if (mb) { $('mbt').hidden = true } st.classList.toggle('mb', mb); $('b3d').setAttribute('aria-pressed', !mb) };
 $('tomX').onclick = () => { $('tom').hidden = true };
 $('b3d').onclick = () => { che(false); chonToa(null); S && S.nhin(null) };
 for (const ma of ['A', 'B', 'C', 'D']) $('b' + ma).onclick = () => { che(false); chonToa(ma) };
 const goc = '/du-an/Sunshine-Green-Iconic/';
 const mo3d = async () => { try {
- const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=2'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=3'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
  S = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
 } catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
-$('loi3dNut').onclick = mo3d; await mo3d();
+$('loi3dNut').onclick = mo3d; veTang(); await mo3d();
+// Thanh lọc căn: mọi căn tòa B, C, D theo mặt bằng chủ đầu tư (chưa có bảng hàng chuyển nhượng nên chưa có giá, hướng).
+function maCan(t, i, m) { const k = m.replace(/^4\.|\*$/g, '').replace('-', ''); return `${t}-${String(/^DL/.test(k) && i % 2 ? i - 1 : i === 15 ? 14 : i).padStart(2, '0')}-${k}` }
+let canChon = null;
+const DSCAN = [];
+for (const t of ['B', 'C', 'D']) for (let i = 4; i <= 14; i++) for (const [m, d] of CAN[kieu(i)]) {
+ const k = m.replace(/^4\.|\*$/g, ''); if (/^DL/.test(k) && i % 2) continue;   // Duplex: một căn, tính ở tầng dưới
+ const hai = /^(DL|SK)/.test(k), tren = i === 14 ? 15 : i + 1;
+ DSCAN.push({ ma: maCan(t, i, m), ten: maCan(t, i, m) + (hai ? ` (tầng ${i} – ${tren})` : ''), tt: 'con', gia: null, dt: hai ? null : +d.replace(',', '.'), loai: LOAI(k), tang: String(i), huong: '', t, i, cao: hai ? [i, tren] : [i] }) }
+const TIMC = ma => DSCAN.find(u => u.ma === ma);
+if (window.LocCan) LocCan.tao({ khung: '#stage', can: () => DSCAN,
+ chon: ma => { const u = TIMC(ma); if (!u) return; canChon = ma; che(false); S && S.chon(u.t); moTang(u.t, u.i) },
+ loc: tap => { if (!S) return; if (!tap) { S.loc(null); return } const m = {}; for (const ma of tap) { const u = TIMC(ma); if (u) for (const f of u.cao) (m[u.t] = m[u.t] || new Set()).add(f) } S.loc(m) } });
 { const m = decodeURIComponent(location.hash.slice(1)).match(/^([ABCD])(?:-(\d+))?$/i); if (m) { const ma = m[1].toUpperCase(), i = m[2] ? +m[2] : 0; che(false); chonToa(ma); if (i >= 1 && i <= 15) moTang(ma, i) } }
 const xem = $('xem');
 addEventListener('xem-anh', e => { xem.querySelector('img').src = e.detail.src; xem.querySelector('img').alt = e.detail.ten; xem.querySelector('p').textContent = e.detail.ten; xem.hidden = false });
 xem.querySelector('button').onclick = () => xem.hidden = true; xem.onclick = e => { if (e.target === xem) xem.hidden = true };
 addEventListener('keydown', e => { if (e.key === 'Escape') xem.hidden = true });
 </script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=1"></script>
 <script src="/assets/thong-tin.js?v=2"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
