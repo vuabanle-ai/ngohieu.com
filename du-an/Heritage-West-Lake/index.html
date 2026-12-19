@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="bc-html" lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heritage West Lake Tây Hồ: sa bàn 3D, mặt bằng tầng</title>
+<meta name="description" content="Sa bàn 3D Heritage West Lake 677 Lạc Long Quân, Tây Hồ: tòa T1 căn hộ, tòa SOHO văn phòng lưu trú, mặt bằng từng tầng, diện tích căn, chuyển nhượng.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mr:#e31b23;--ink:#26282b;--mut:#5c6166;--line:#d9dbdd;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+#stage{background:linear-gradient(#e9b27a,#f3d9bd 30%,#dbe4ea 60%);touch-action:none;user-select:none;isolation:isolate}
+#stage canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
+#mbg{position:absolute;inset:0;z-index:2;background:#0d1a24;display:none;align-items:center;justify-content:center;padding:70px 12px 12px}
+#stage.mb #mbg{display:flex}
+#loi3d{position:absolute;left:12px;right:12px;bottom:12px;margin:0;background:rgba(255,255,255,.95);border-radius:10px;padding:8px 12px;font-size:13px;z-index:3}#loi3d button{border:0;background:#e31b23;color:#fff;border-radius:8px;padding:4px 10px;font-weight:600}
+#mbg img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{background:var(--mr);color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}
+.brand b{display:block;font-size:19px;font-weight:800}.brand span{font-size:12px;opacity:.9}
+.nut{display:flex;gap:6px;background:rgba(255,255,255,.94);border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.15);flex-wrap:wrap}
+.nut button{border:0;background:none;border-radius:10px;padding:0 12px;min-height:38px;font-weight:600;font-size:14px;white-space:nowrap;color:#1d2023}
+.nut button:hover{background:#eceef0}
+.nut button[aria-pressed=true]{background:#1d2023;color:#fff}
+.chu{position:absolute;left:12px;bottom:12px;z-index:5;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;font-size:13px;max-width:min(460px,calc(100% - 24px));box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.chu i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#stage.mb .chu{display:none}
+@media(max-width:700px){.brand b{font-size:16px}.brand span{display:none}.nut button{padding:0 9px;font-size:13px;min-height:34px}.chu{display:none}.nut .an{display:none}.nut{flex-wrap:nowrap}}
+.tq .nhan{display:inline-block;background:var(--mr);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;margin:0 0 6px}
+.tq .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 28px;list-style:none;margin:0;padding:0}
+.tq .luoi li{border-top:1px solid var(--line);padding:7px 0}
+.tq .luoi li b{color:var(--mr);margin-right:6px}
+.dsc li span{color:var(--mut)}.dsc li i{font-style:normal;color:var(--mut);font-size:12px;margin:0 4px}
+.tq .cho{border:1px dashed #b9bdc1;border-radius:10px;padding:12px 14px;background:#fafafa}
+.tq table.bg{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.bg td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}.tq table.bg td:first-child{font-weight:600;width:44%}
+#tangNav{position:absolute;right:12px;top:132px;bottom:64px;z-index:6;width:64px;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden}
+#tangNav[hidden]{display:none}
+#tangNav b{font-size:12px;text-align:center;padding:6px 2px 4px;border-bottom:1px solid var(--line)}
+#tangNav div{overflow-y:auto;display:flex;flex-direction:column;padding:4px;gap:2px}
+#tangNav button{border:0;background:none;border-radius:8px;min-height:30px;font-weight:600;font-size:14px;flex:none}
+#tangNav button:hover{background:#eceef0}
+#tangNav button[data-i="0"]{font-size:12px;white-space:nowrap}
+#tangNav button[aria-pressed=true]{background:var(--mr);color:#fff}
+#tangNav button.de{color:#8a8f94;font-weight:500}
+#mbt{position:absolute;left:12px;bottom:12px;z-index:6;width:min(480px,calc(100% - 100px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
+#mbt[hidden]{display:none}
+#mbt .d{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px}
+#mbt .d b{flex:1;font-size:15px}
+#mbt .d button{border:0;background:#eceef0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:13px}
+#mbt .d button.x{width:32px;padding:0;font-size:20px;line-height:1}
+#mbt p{margin:0 14px 6px;font-size:13px;color:var(--mut)}
+#mbt img{display:block;width:100%;height:auto;max-height:min(52vh,360px);object-fit:contain;background:#f4f5f6;cursor:zoom-in}
+#stage.mt .chu{display:none}
+@media(max-width:700px){#tangNav{top:118px;width:54px;bottom:auto;max-height:calc(100% - 132px - 46vh)}#mbt{left:6px;right:6px;width:auto;bottom:6px}#mbt img{max-height:30vh}}
+#xem{position:fixed;inset:0;z-index:2000;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+#xem[hidden]{display:none}
+#xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}
+#xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
+#xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
+.dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
+.dsc li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0}.dsc li b{font-weight:600}
+@media(max-width:700px){.dsc{grid-template-columns:1fr;max-height:16vh;overflow:auto}}
+.tq table.mb{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.mb th,.tq table.mb td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.tq table.mb th{font-size:13.5px;color:var(--mut);font-weight:600}
+.tq .cuon{overflow-x:auto}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="/assets/thong-tin.css?v=3">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<!-- SEO -->
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
+<link rel="canonical" href="https://choduan.com/du-an/Heritage-West-Lake/">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://choduan.com/du-an/Heritage-West-Lake/"><meta property="og:title" content="Heritage West Lake Tây Hồ: sa bàn 3D, mặt bằng tầng"><meta property="og:description" content="Sa bàn 3D Heritage West Lake 677 Lạc Long Quân, Tây Hồ: tòa T1 căn hộ, tòa SOHO văn phòng lưu trú, mặt bằng từng tầng, diện tích căn, chuyển nhượng.">
+<meta property="og:image" content="https://choduan.com/du-an/Heritage-West-Lake/anh-heritage-west-lake.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Heritage West Lake", "alternateName": ["Chung cư Heritage Westlake 677 Lạc Long Quân"], "description": "Sa bàn 3D Heritage West Lake 677 Lạc Long Quân, Tây Hồ: tòa T1 căn hộ, tòa SOHO văn phòng lưu trú, mặt bằng từng tầng, diện tích căn, chuyển nhượng.", "image": "https://choduan.com/du-an/Heritage-West-Lake/anh-heritage-west-lake.jpg", "url": "https://choduan.com/du-an/Heritage-West-Lake/", "address": {"@type": "PostalAddress", "addressLocality": "677 Lạc Long Quân, Phú Thượng, Tây Hồ, Hà Nội", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Heritage West Lake", "item": "https://choduan.com/du-an/Heritage-West-Lake/"}]}</script>
+<!-- /SEO -->
+</head>
+<body class="bc bc-a">
+<!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Heritage West Lake</h1><!-- /SEO -->
+<div class="bc-san" id="stage" aria-label="Sa bàn 3D Heritage West Lake trên ảnh vệ tinh">
+<div id="mbg"><p id="loi3d" hidden><span id="loi3dChu"></span> <button type="button" id="loi3dNut">Thử lại 3D</button></p></div>
+<header class="top">
+ <div class="brand"><b>HERITAGE WEST LAKE</b><span>677 Lạc Long Quân, Tây Hồ · 3 tòa 25 tầng</span></div>
+ <nav class="nut" aria-label="Công cụ sa bàn">
+  <button type="button" id="b3d" aria-pressed="true">Sa bàn 3D</button>
+  <button type="button" id="bT1">Tòa T1</button>
+  <button type="button" id="bSOHO">SOHO</button>
+  <button type="button" id="bVP" class="an">Văn phòng</button>
+ </nav>
+</header>
+<div class="chu"><i style="background:#4c6577;border:1px solid #b07a45"></i>Khối tòa · <i style="background:none;border:2px dashed #e31b23"></i>Khu đất (minh họa) · Bấm tòa rồi chọn tầng ở cột bên phải để xem mặt bằng căn. Kéo để xoay, cuộn để phóng to. Khối tòa dò theo ảnh vệ tinh, chiều cao tầng minh họa, ảnh vệ tinh © Esri.</div>
+<nav id="tangNav" hidden aria-label="Chọn tầng"><b id="tangTen">Tầng</b><div id="tangDs"></div></nav>
+<div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen"></b><button type="button" id="mbtTo">Phóng to</button><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng">×</button></div><p id="mbtGhi"></p><img id="mbtImg" alt="" referrerpolicy="no-referrer"><ul class="dsc" id="mbtDs"></ul></div>
+<div class="bc-tom" id="tom" hidden role="dialog" aria-live="polite" aria-label="Tòa đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><button type="button" class="x" id="tomDi">Xem quỹ căn</button></div>
+</div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Heritage West Lake</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Heritage West Lake</dd></div><div><dt>Chủ đầu tư</dt><dd>Liên doanh CapitaLand – Hiền Đức</dd></div><div><dt>Vị trí</dt><dd>677 – 679 Lạc Long Quân, phường Phú Thượng (quận Tây Hồ cũ), Hà Nội; cách Hồ Tây khoảng 300 m</dd></div><div><dt>Diện tích đất</dt><dd>8.971 m², mật độ xây dựng 47,5%</dd></div><div><dt>Quy mô</dt><dd>3 tòa cao 25 tầng: tòa T1 căn hộ, tòa SOHO văn phòng lưu trú, tòa văn phòng cho thuê</dd></div><div><dt>Sản phẩm</dt><dd>173 căn hộ sở hữu lâu dài (2 – 4 phòng ngủ, Duplex, Penthouse), 202 căn văn phòng lưu trú (Studio, 1 và 2 phòng ngủ)</dd></div><div><dt>Tiện ích</dt><dd>Hơn 40 tiện ích: bể bơi vô cực 50 m, bể bơi bốn mùa, Jacuzzi, quầy bar và phòng tiệc trên cao, gym, yoga, khu vui chơi trẻ em, vườn mê cung</dd></div><div><dt>Pháp lý</dt><dd>Tòa T1 sở hữu lâu dài; tòa SOHO là văn phòng lưu trú, được đăng ký kinh doanh và lưu trú; chứng nhận BCA Green Mark</dd></div><div><dt>Tình trạng</dt><dd>Đã có cư dân và căn cho thuê, giao dịch hàng chuyển nhượng</dd></div></dl><div class="cot"><div><h3>Heritage West Lake ở đâu?</h3><p>Heritage West Lake nằm ở 677 – 679 Lạc Long Quân, phường Phú Thượng (quận Tây Hồ cũ), Hà Nội, cách Hồ Tây khoảng 300 m và đối diện khu đô thị Ciputra. Gần đó có dự án <a href="/du-an/Noble-Crystal-Tay-Ho/">Noble Crystal Tây Hồ</a>. Xem vị trí 3 tòa trên <a href="/du-an/Heritage-West-Lake/">sa bàn 3D Heritage West Lake</a>.</p></div><div><h3>Quy mô và ba tòa</h3><p>Dự án do liên doanh CapitaLand – Hiền Đức phát triển trên khu đất 8.971 m², mật độ xây dựng 47,5%, gồm 3 tòa cao 25 tầng. Tòa T1 có 173 căn hộ sở hữu lâu dài; tòa SOHO có 202 căn văn phòng lưu trú ở tầng 7 – 24; tòa còn lại là văn phòng cho thuê. Đơn vị vận hành được giới thiệu là The Ascott Limited.</p></div><div><h3>Mặt bằng tòa T1</h3><p>Theo mặt bằng tầng, tòa T1 chạy dọc đường Lạc Long Quân. Diện tích sử dụng (DTSD) in trên sơ đồ:</p><ul>
+<li><b>Tầng 2 – 3</b>: 7 căn; 2PN+ 92,90 – 94,80 m², 3PN+ 144,50 – 149,35 m², 4PN 180,70 m².</li>
+<li><b>Tầng 4 – 12</b>: 8 căn; 2PN+ 92,90 – 94,80 m², 3PN+ 144,50 – 149,35 m², 4PN 180,70 m².</li>
+<li><b>Tầng 13</b>: 6 căn, có căn 4PN+ Duplex 267,10 m².</li>
+</ul></div><div><h3>Mặt bằng tòa SOHO</h3><p>Tòa SOHO có 66 căn Studio 45,12 – 45,62 m², 71 căn 1 phòng ngủ 58,00 – 59,70 m² và 65 căn 2 phòng ngủ 82,20 – 88,10 m² (diện tích NFA/DTSD in trên sơ đồ). Tầng 7 – 12 mỗi tầng 12 căn, tầng 13 có 9 căn, tầng 14 – 24 mỗi tầng 11 căn. Tầng 1 và tầng 25 là tầng tiện ích.</p></div><div><h3>Tiện ích</h3><p>Dự án giới thiệu hơn 40 tiện ích: bể bơi vô cực ngoài trời 50 m, bể bơi bốn mùa, bể sục Jacuzzi, quầy bar và phòng tiệc trên cao có quầy rượu và xì gà, phòng gym, yoga, khu vui chơi trẻ em trong nhà, vườn mê cung, vườn tượng thần thoại, phòng thư báo thông minh và sảnh thang máy riêng cho từng căn ở tòa T1.</p></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Heritage West Lake</a></p></section><!-- /TT-DA -->
+<div class="tq">
+<section class="mk" id="quy-can">
+ <h2>Quỹ căn chuyển nhượng Heritage West Lake</h2>
+ <div class="cho"><p><b>Dự án đã có cư dân ở và căn cho thuê, căn đang giao dịch là hàng chuyển nhượng.</b> Bảng hàng chuyển nhượng đang được cập nhật. Khi có bảng hàng, mã căn, giá và tình trạng từng căn sẽ hiện trên sa bàn. Trang không điền giá đoán.</p>
+ <p>Anh chị cần mua hoặc thuê căn cụ thể ở tòa T1 hay tòa SOHO thì nhắn Zalo. Chủ căn muốn bán, cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p></div>
+</section>
+<section class="mk xam" id="mat-bang-t1">
+ <h2>Mặt bằng tầng tòa T1 (căn hộ sở hữu lâu dài)</h2>
+ <p class="dan">Ký hiệu loại căn, diện tích sử dụng (DTSD) và diện tích xây dựng (DTXD) chép đúng số in trên mặt bằng tầng. Mặt bằng các tầng từ 14 trở lên (căn Duplex tầng trên, Penthouse) chưa có bản công bố, trang không vẽ đoán.</p>
+ <div class="cuon"><table class="mb">
+  <tr><th>Tầng</th><th>Căn, loại căn, DTSD / DTXD (m²)</th></tr>
+  <tr><td>Tầng 2 – 3 (7 căn)</td><td>01 2PN+/A2: 92,90 / 103,85 · 02 2PN+/A: 92,90 / 105,15 · 03 3PN+/A: 149,35 / 166,00 · 04 3PN+/B: 144,50 / 157,40 · 05 3PN+/B: 144,50 / 157,40 · 06 4PN: 180,70 / 198,55 · 07 2PN+/B: 94,80 / 106,30</td></tr>
+  <tr><td>Tầng 4 – 12 (8 căn)</td><td>01 2PN+/A2 (tầng 4 – 6): 92,90 / 103,85 · 01 2PN+/A1 (tầng 7 – 12): 92,90 / 105,60 · 02 2PN+/A: 92,90 / 105,15 · 03 3PN+/A: 149,35 / 166,00 · 04, 05 3PN+/B: 144,50 / 157,40 · 06 4PN: 180,70 / 198,55 · 07 2PN+/B: 94,80 / 106,30 · 08 2PN+/C: 93,70 / 104,85</td></tr>
+  <tr><td>Tầng 13 (6 căn)</td><td>01 2PN+/A: 92,90 / 105,15 · 02 4PN+ (Duplex): 267,10 / 297,60 · 03, 04 3PN+/B: 144,50 / 157,40 · 05 4PN: 180,70 / 198,55 · 06 2PN+/B: 94,80 / 106,30</td></tr>
+ </table></div>
+</section>
+<section class="mk" id="mat-bang-soho">
+ <h2>Mặt bằng tầng tòa SOHO (văn phòng lưu trú)</h2>
+ <p class="dan">Tòa SOHO có 202 căn ở tầng 7 – 24. Đếm theo mặt bằng chủ đầu tư: 66 Studio, 71 căn 1 phòng ngủ, 65 căn 2 phòng ngủ. Diện tích NFA/DTSD và GFA/DTXD chép đúng số in trên sơ đồ.</p>
+ <div class="cuon"><table class="mb">
+  <tr><th>Tầng</th><th>Căn, loại căn, DTSD / DTXD (m²)</th></tr>
+  <tr><td>Tầng 7 – 12 (12 căn)</td><td>01 2BR/A: 82,75 / 92,80 · 02 1BR/A: 58,41 / 65,10 · 03 1BR/B: 58,00 / 64,60 · 04 2BR/B: 82,20 / 91,75 · 05 Studio/A: 45,50 / 51,45 · 06 Studio/B: 45,22 / 49,85 · 07 1BR/C: 58,30 / 64,90 · 08 1BR/D: 58,20 / 64,70 · 09 2BR/D: 85,15 / 94,70 · 10 Studio/C: 45,12 / 51,10 · 11 Studio/D: 45,62 / 50,40 · 12 Studio/E: 45,62 / 51,20</td></tr>
+  <tr><td>Tầng 13 (9 căn)</td><td>01 1BR/Ba: 59,70 / 66,80 · 02 2BR/B: 82,20 / 91,75 · 03 2BR/C: 88,10 / 96,20 · 04 1BR/C: 58,30 / 64,90 · 05 1BR/D: 58,20 / 64,70 · 06 2BR/D: 85,15 / 94,70 · 07 Studio/C: 45,12 / 51,10 · 08 Studio/D: 45,62 / 50,40 · 09 Studio/E: 45,62 / 51,20 · có khu vực thoát hiểm (Refugee Garden)</td></tr>
+  <tr><td>Tầng 14 – 24 (11 căn)</td><td>01 2BR/A: 82,75 / 92,80 · 02 1BR/A: 58,41 / 65,10 · 03 1BR/B: 58,00 / 64,60 · 04 2BR/B: 82,20 / 91,75 · 05 2BR/C: 88,10 / 96,20 · 06 1BR/C: 58,30 / 64,90 · 07 1BR/D: 58,20 / 64,70 · 08 2BR/D: 85,15 / 94,70 · 09 Studio/C: 45,12 / 51,10 · 10 Studio/D: 45,62 / 50,40 · 11 Studio/E: 45,62 / 51,20</td></tr>
+ </table></div>
+ <p class="nhoc" style="margin-top:10px">Bấm từng tầng trên sa bàn để xem ảnh mặt bằng gốc. Tầng 1 và tầng 25 tòa SOHO là tầng tiện ích.</p>
+</section>
+<section class="mk xam" id="tien-ich">
+ <h2>Tiện ích</h2>
+ <p class="dan">Theo giới thiệu của chủ đầu tư, dự án có hơn 40 tiện ích nội khu, tập trung ở tầng 1 và tầng 25 tòa SOHO.</p>
+ <ul class="luoi">
+  <li><b>Bể bơi</b>Bể bơi vô cực ngoài trời 50 m, bể bơi bốn mùa, bể sục Jacuzzi</li>
+  <li><b>Trên cao</b>Quầy bar trên cao, phòng tiệc có quầy rượu và xì gà</li>
+  <li><b>Sức khỏe</b>Phòng gym, yoga</li>
+  <li><b>Trẻ em</b>Khu vui chơi trong nhà, lâu đài cho trẻ em, nhà trẻ</li>
+  <li><b>Cảnh quan</b>Vườn mê cung, vườn tượng thần thoại, cầu thang thần thoại</li>
+  <li><b>Tiện nghi</b>Sảnh cư dân, phòng thư báo thông minh, sảnh thang máy riêng từng căn (tòa T1)</li>
+ </ul>
+</section>
+<section class="mk" id="phap-ly">
+ <h2>Chủ đầu tư, pháp lý, tình trạng</h2>
+ <ul class="ds">
+  <li><b>Chủ đầu tư:</b> liên doanh CapitaLand – Hiền Đức; đơn vị vận hành giới thiệu là The Ascott Limited.</li>
+  <li><b>Tòa T1:</b> 173 căn hộ sở hữu lâu dài, 2 – 4 phòng ngủ, Duplex, Penthouse.</li>
+  <li><b>Tòa SOHO:</b> 202 căn văn phòng lưu trú, được đăng ký kinh doanh và lưu trú.</li>
+  <li><b>Chứng nhận:</b> công trình xanh BCA Green Mark (Singapore).</li>
+  <li><b>Tình trạng:</b> đã có cư dân ở và căn cho thuê; giao dịch hiện nay là hàng chuyển nhượng.</li>
+ </ul>
+ <p class="nhoc" style="margin-top:10px">Cùng khu Tây Hồ: <a href="/du-an/Noble-Crystal-Tay-Ho/">Noble Crystal Tây Hồ</a>.</p>
+</section>
+</div>
+</div>
+<div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>
+<script type="module">
+const $ = id => document.getElementById(id), st = $('stage'), NT = 25;
+// Mặt bằng tầng lấy thẳng từ nguồn, không lưu bản sao. Loại căn, DTSD, DTXD chép đúng số in trên sơ đồ.
+const UT1 = 'https://heritage-westlake.com.vn/wp-content/uploads/2021/12/', US = 'https://heritagewestlakes.vn/wp-content/uploads/2023/02/';
+const c = (m, l, sd, xd) => ({ m, l, sd, xd });
+const B3 = c('03', '3PN+/A', '149,35', '166,00'), B4 = c('04', '3PN+/B', '144,50', '157,40'), B5 = c('05', '3PN+/B', '144,50', '157,40'), B6 = c('06', '4PN', '180,70', '198,55');
+const S = { s2A: ['2BR/A', '82,75', '92,80'], s1A: ['1BR/A', '58,41', '65,10'], s1B: ['1BR/B', '58,00', '64,60'], s2B: ['2BR/B', '82,20', '91,75'], s2C: ['2BR/C', '88,10', '96,20'], stA: ['Studio/A', '45,50', '51,45'], stB: ['Studio/B', '45,22', '49,85'],
+ s1C: ['1BR/C', '58,30', '64,90'], s1D: ['1BR/D', '58,20', '64,70'], s2D: ['2BR/D', '85,15', '94,70'], stC: ['Studio/C', '45,12', '51,10'], stD: ['Studio/D', '45,62', '50,40'], stE: ['Studio/E', '45,62', '51,20'], s1Ba: ['1BR/Ba', '59,70', '66,80'] };
+const ds = a => a.map((k, i) => c(String(i + 1).padStart(2, '0'), ...S[k]));
+const TOA = {
+ T1: { ten: 'Tòa T1', loai: 'Căn hộ sở hữu lâu dài', dl: [['Quy mô', '25 tầng, 173 căn'], ['Loại căn', '2 – 4 phòng ngủ, Duplex, Penthouse'], ['Bảng hàng', 'Chuyển nhượng, đang cập nhật']],
+  kieu: i => i >= 2 && i <= 3 ? 'a' : i >= 4 && i <= 12 ? 'b' : i === 13 ? 'c' : null,
+  mb: { a: { anh: UT1 + 'C6E76A57-B6D1-42F7-BBC4-FA3C48151D79.jpeg', ap: 'tầng 2 – 3', can: [c('01', '2PN+/A2', '92,90', '103,85'), c('02', '2PN+/A', '92,90', '105,15'), B3, B4, B5, B6, c('07', '2PN+/B', '94,80', '106,30')] },
+   b: { anh: UT1 + '963EFAA3-9D21-4186-AE90-C746D266B931.jpeg', ap: 'tầng 4 – 12', can: i => [i <= 6 ? c('01', '2PN+/A2', '92,90', '103,85') : c('01', '2PN+/A1', '92,90', '105,60'), c('02', '2PN+/A', '92,90', '105,15'), B3, B4, B5, B6, c('07', '2PN+/B', '94,80', '106,30'), c('08', '2PN+/C', '93,70', '104,85')] },
+   c: { anh: UT1 + 'CB07803E-3BA8-485F-9D91-01B4E9A54082.jpeg', ap: 'tầng 13', can: [c('01', '2PN+/A', '92,90', '105,15'), c('02', '4PN+ (Duplex)', '267,10', '297,60'), c('03', '3PN+/B', '144,50', '157,40'), c('04', '3PN+/B', '144,50', '157,40'), c('05', '4PN', '180,70', '198,55'), c('06', '2PN+/B', '94,80', '106,30')] } },
+  khac: i => i === 1 ? 'Tầng 1 là sảnh, không có căn hộ.' : 'Mặt bằng tầng ' + i + ' tòa T1 (các tầng Duplex, Penthouse phía trên) chưa có bản công bố. Có bản vẽ gốc thì trang sẽ cập nhật, không vẽ đoán.' },
+ SOHO: { ten: 'Tòa SOHO', loai: 'Văn phòng lưu trú', dl: [['Quy mô', '25 tầng, 202 căn ở tầng 7 – 24'], ['Loại căn', '66 Studio, 71 căn 1PN, 65 căn 2PN'], ['Bảng hàng', 'Chuyển nhượng, đang cập nhật']],
+  kieu: i => i >= 7 && i <= 12 ? 'a' : i === 13 ? 'b' : i >= 14 && i <= 24 ? 'c' : null,
+  mb: { a: { anh: US + 'Mat-bang-tang-dien-hinh-tu-tang-7-den-tang-12-toa-SOHO-thuoc-du-an-Heritage-West-Lake.jpg', ap: 'tầng 7 – 12', can: ds(['s2A', 's1A', 's1B', 's2B', 'stA', 'stB', 's1C', 's1D', 's2D', 'stC', 'stD', 'stE']) },
+   b: { anh: US + 'Mat-bang-tang-dien-hinh-du-an-Soho-Heritage-West-Lake-tang-13.jpg', ap: 'tầng 13', can: ds(['s1Ba', 's2B', 's2C', 's1C', 's1D', 's2D', 'stC', 'stD', 'stE']) },
+   c: { anh: US + 'Mat-bang-tang-dien-hinh-du-an-Soho-Heritage-West-Lake-tu-tang-13-den-tang-24.jpg', ap: 'tầng 14 – 24', can: ds(['s2A', 's1A', 's1B', 's2B', 's2C', 's1C', 's1D', 's2D', 'stC', 'stD', 'stE']) } },
+  khac: i => i === 1 ? 'Tầng 1 tòa SOHO là sảnh và tiện ích nội khu.' : i === 25 ? 'Tầng 25 tòa SOHO là tầng tiện ích trên cao (bể bơi, quầy bar, phòng tiệc).' : 'Tầng ' + i + ' tòa SOHO chưa có mặt bằng công bố (căn hộ bắt đầu từ tầng 7). Trang không vẽ đoán.' },
+ VP: { ten: 'Tòa văn phòng', loai: 'Văn phòng cho thuê', dl: [['Quy mô', '25 tầng'], ['Sản phẩm', 'Văn phòng cho thuê'], ['Mặt bằng tầng', 'Chưa có bản công bố']], kieu: () => null, mb: {}, khac: () => 'Tòa văn phòng cho thuê, chưa có mặt bằng tầng công bố.' } };
+let S3 = null;
+const tom = ma => { const t = TOA[ma]; if (!t) { $('tom').hidden = true; return }
+ $('tomTen').textContent = t.ten; $('tomLoai').textContent = t.loai;
+ $('tomDl').innerHTML = t.dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+ $('tomDi').textContent = 'Chọn tầng xem mặt bằng'; $('tomDi').onclick = () => { $('tom').hidden = true; moTang(ma, ma === 'T1' ? 8 : 10) }; $('tomDi').hidden = ma === 'VP'; $('tom').hidden = false };
+let toaChon = null, tangChon = null;
+const veTang = () => { const ma = toaChon; $('tangNav').hidden = !ma || ma === 'VP'; if (!ma) return; $('tangTen').textContent = ma === 'T1' ? 'T1' : ma;
+ $('tangDs').innerHTML = `<button type="button" data-i="0" aria-pressed="${!tangChon}">Cả tòa</button>` + Array.from({ length: NT }, (_, k) => NT - k).map(i => `<button type="button" data-i="${i}" class="${TOA[ma].kieu(i) ? '' : 'de'}" aria-pressed="${tangChon === i}" aria-label="Tầng ${i}">${i}</button>`).join('') };
+$('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) moTang(toaChon, +b.dataset.i) };
+const ma3 = ma => ma === 'T1' ? 'T1' : ma === 'SOHO' ? 'SOHO' : 'VP';
+const moTang = (ma, i) => { toaChon = ma; tangChon = i || null;
+ if (!i) { $('mbt').hidden = true; st.classList.remove('mt'); S3 && S3.chon(ma); veTang(); return }
+ const t = TOA[ma]; S3 && S3.tang(ma, i, `${t.ten} · Tầng ${i}`); veTang(); $('tom').hidden = true; st.classList.add('mt'); $('mbt').hidden = false;
+ $('mbtTen').textContent = `${t.ten} · Tầng ${i}`; const im = $('mbtImg');
+ const k = t.kieu(i);
+ if (!k) { $('mbtGhi').textContent = t.khac(i); im.hidden = true; $('mbtTo').hidden = true; $('mbtDs').innerHTML = ''; return }
+ const m = t.mb[k], can = typeof m.can === 'function' ? m.can(i) : m.can, tt = String(i).padStart(2, '0');
+ $('mbtGhi').textContent = `Mặt bằng tầng chủ đầu tư, áp dụng ${m.ap}. Loại căn, DTSD / DTXD in trên sơ đồ:`;
+ $('mbtDs').innerHTML = can.map(x => `<li><b>${ma3(ma)}-${tt}-${x.m}</b><i>${x.l}</i><span>${x.sd} / ${x.xd} m²</span></li>`).join('');
+ im.hidden = false; $('mbtTo').hidden = false; im.src = m.anh; im.alt = `Mặt bằng ${t.ten} ${m.ap}, Heritage West Lake`;
+};
+$('mbtImg').addEventListener('error', () => { $('mbtImg').hidden = true; $('mbtTo').hidden = true });
+$('mbtImg').onclick = $('mbtTo').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbtImg').src, ten: $('mbtImg').alt } }));
+$('mbtX').onclick = () => moTang(toaChon, 0);
+const chonToa = (ma, i) => { if (!ma) { toaChon = null; tangChon = null; $('tangNav').hidden = true; $('mbt').hidden = true; st.classList.remove('mt'); $('tom').hidden = true; S3 && S3.chon(null); return }
+ if (i && ma === toaChon && ma !== 'VP') return moTang(ma, i); moTang(ma, 0); S3 && S3.chon(ma); tom(ma) };
+const che = mb => { if (mb) { $('tangNav').hidden = true; $('mbt').hidden = true } st.classList.toggle('mb', mb); $('b3d').setAttribute('aria-pressed', !mb) };
+$('tomX').onclick = () => { $('tom').hidden = true };
+$('b3d').onclick = () => { che(false); chonToa(null); S3 && S3.nhin(null) };
+for (const ma of ['T1', 'SOHO', 'VP']) $('b' + ma).onclick = () => { che(false); chonToa(ma) };
+const goc = '/du-an/Heritage-West-Lake/';
+const mo3d = async () => { try {
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=1'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
+ S3 = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
+} catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
+$('loi3dNut').onclick = mo3d; await mo3d();
+{ const m = decodeURIComponent(location.hash.slice(1)).match(/^(T1|SOHO|VP)(?:-(\d+))?$/i); if (m) { const ma = m[1].toUpperCase(), i = m[2] ? +m[2] : 0; che(false); chonToa(ma); if (i >= 1 && i <= NT && ma !== 'VP') moTang(ma, i) } }
+const xem = $('xem');
+addEventListener('xem-anh', e => { xem.querySelector('img').src = e.detail.src; xem.querySelector('img').alt = e.detail.ten; xem.querySelector('p').textContent = e.detail.ten; xem.hidden = false });
+xem.querySelector('button').onclick = () => xem.hidden = true; xem.onclick = e => { if (e.target === xem) xem.hidden = true };
+addEventListener('keydown', e => { if (e.key === 'Escape') xem.hidden = true });
+</script>
+<script src="/assets/thong-tin.js?v=2"></script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=6"></script>
+</body>
+</html>

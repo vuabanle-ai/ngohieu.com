@@ -132,6 +132,8 @@ DU_AN = {
   'Sa bàn 3D Capital Square Đà Nẵng trên ảnh vệ tinh sông Hàn: chọn tòa, chọn tầng, mặt bằng tầng, bảng hàng S3 Broadway Place, lọc căn.'),
 '/du-an/Noble-Crystal-Long-Bien/': ('Noble Crystal Long Biên: sa bàn 3D, 413 Sky Villa, chính sách', 'Noble Crystal Long Biên', 'Noble Crystal Long Bien WorldHotels Residences',
   'Sa bàn 3D Noble Crystal Long Biên trên ảnh vệ tinh: 2 tòa CT5 Emirates, CT6 Atlantis 17 tầng, 413 Sky Villa có bể bơi riêng, chính sách bán hàng.'),
+'/du-an/Heritage-West-Lake/': ('Heritage West Lake Tây Hồ: sa bàn 3D, mặt bằng tầng', 'Heritage West Lake', 'Chung cư Heritage Westlake 677 Lạc Long Quân',
+  'Sa bàn 3D Heritage West Lake 677 Lạc Long Quân, Tây Hồ: tòa T1 căn hộ, tòa SOHO văn phòng lưu trú, mặt bằng từng tầng, diện tích căn, chuyển nhượng.'),
 '/du-an/Sunshine-Green-Iconic/': ('Sunshine Green Iconic Long Biên: sa bàn 3D, mặt bằng tầng', 'Sunshine Green Iconic', 'Chung cư Sunshine Long Biên',
   'Sa bàn 3D Sunshine Green Iconic Phúc Lợi, Long Biên: 4 tòa A, B, C, D 15 tầng, mặt bằng từng tầng, diện tích căn hộ, Duplex, Sky Villa, căn chuyển nhượng.'),
 '/du-an/Le-Grand-Jardin-Sai-Dong/': ('Le Grand Jardin Sài Đồng: sa bàn 3D, mặt bằng 9 tòa, căn hộ', 'Le Grand Jardin Sài Đồng', 'BRG Le Grand Jardin',

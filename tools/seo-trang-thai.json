@@ -1,6 +1,6 @@
 {
 "/": [
-"8af61798c9fd",
+"6334b04ca376",
 "2026-12-20"
 ],
 "/am-thuc/": [
@@ -104,7 +104,7 @@
 "2026-12-19"
 ],
 "/du-an/": [
-"86497e75f24d",
+"5ec00782f6d1",
 "2026-12-20"
 ],
 "/du-an/Alluvia-City/": [
@@ -128,7 +128,7 @@
 "2026-12-19"
 ],
 "/du-an/Capital-Square-Da-Nang/tong-quan/": [
-"3afe1575115b",
+"4892df5e7ad0",
 "2026-12-20"
 ],
 "/du-an/Ecopark-Hung-Yen/": [
@@ -158,6 +158,14 @@
 "/du-an/Happy-Home-Pho-Hien/tong-quan/": [
 "8bfc1804dfd6",
 "2026-12-19"
+],
+"/du-an/Heritage-West-Lake/": [
+"e47fe5a1222f",
+"2026-12-20"
+],
+"/du-an/Heritage-West-Lake/tong-quan/": [
+"07fa8729abfd",
+"2026-12-20"
 ],
 "/du-an/Imperia-Holiday-Ha-Long/": [
 "92d4c1e92df8",
@@ -192,7 +200,7 @@
 "2026-12-20"
 ],
 "/du-an/Le-Grand-Jardin-Sai-Dong/tong-quan/": [
-"7fb4efab0acf",
+"f3dc2841a97a",
 "2026-12-20"
 ],
 "/du-an/Le-Phenix-Sapa/": [
@@ -236,7 +244,7 @@
 "2026-12-17"
 ],
 "/du-an/Lumiere-Prime-Hills/tong-quan/": [
-"65579ecd2847",
+"bff3c7eaafa5",
 "2026-12-20"
 ],
 "/du-an/Maison-Privee/": [
@@ -248,7 +256,7 @@
 "2026-12-19"
 ],
 "/du-an/Masteri-Grand-Avenue/tong-quan/": [
-"3b0e7416ea6f",
+"def13619f216",
 "2026-12-20"
 ],
 "/du-an/Masteri-Grand-Coast/": [
@@ -264,7 +272,7 @@
 "2026-12-19"
 ],
 "/du-an/Masteri-Lakeside/tong-quan/": [
-"141d63246041",
+"84d991ea7c4d",
 "2026-12-20"
 ],
 "/du-an/Masteri-Sky-Quarter/": [
@@ -276,7 +284,7 @@
 "2026-12-19"
 ],
 "/du-an/Noble-Crystal-Long-Bien/tong-quan/": [
-"50ca71d219f3",
+"040592470705",
 "2026-12-20"
 ],
 "/du-an/Noble-Crystal-Tay-Ho/": [
@@ -284,7 +292,7 @@
 "2026-12-19"
 ],
 "/du-an/Noble-Crystal-Tay-Ho/tong-quan/": [
-"30fd1ed84c7d",
+"2c66926415d3",
 "2026-12-20"
 ],
 "/du-an/Noble-Palace-Long-Bien/": [
@@ -300,7 +308,7 @@
 "2026-12-20"
 ],
 "/du-an/Sunshine-Green-Iconic/tong-quan/": [
-"ad6102cbc0ce",
+"d0de13d6a69f",
 "2026-12-20"
 ],
 "/du-an/Sunshine-Legend-City/": [
@@ -360,7 +368,7 @@
 "2026-12-17"
 ],
 "/du-an/Vincom-Shophouse-Royal-Park/tong-quan/": [
-"925454218ecc",
+"7a58fd39beb6",
 "2026-12-20"
 ],
 "/du-an/Vinhomes-Dragon-Bay/": [

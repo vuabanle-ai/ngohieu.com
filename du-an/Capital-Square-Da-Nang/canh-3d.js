@@ -4,7 +4,7 @@
 // Mỗi tầng là một khối riêng, tô màu theo tình trạng căn trên tầng đó; chọn tầng thì tòa cắt tại tầng đó.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
-import { toNuoc } from '/assets/mat-nuoc.js?v=13';
+import { toNuoc } from '/assets/mat-nuoc.js?v=14';
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
 const RR = 20037508.342789244, RAD = Math.PI / 180, HD = 4.5, FH = 3.3, DE = 4;
 

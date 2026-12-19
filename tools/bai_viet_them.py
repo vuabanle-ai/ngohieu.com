@@ -1631,4 +1631,38 @@ dict(
       ('Sunshine Green Iconic có mấy tòa?','4 tòa căn hộ A, B, C, D cao 15 tầng, 2 tầng hầm.'),
       ('Căn hộ Sunshine Green Iconic rộng bao nhiêu?','Theo mặt bằng tầng tòa B, C, D: căn CH 51,6 – 108,4 m², Duplex (DL) 65,7 – 99,1 m², Sky Villa (SK) tầng 14 là 135,4 – 154,7 m².'),
       ('Ai là chủ đầu tư Sunshine Green Iconic?','Sunshine Group.')]),
+dict(
+ dir='Heritage-West-Lake', name='Heritage West Lake', short='Heritage West Lake',
+ title='Heritage West Lake Tây Hồ: vị trí, tòa T1, tòa SOHO, mặt bằng',
+ desc='Tổng quan Heritage West Lake 677 Lạc Long Quân, Tây Hồ: 3 tòa 25 tầng, tòa T1 173 căn sở hữu lâu dài, tòa SOHO 202 căn, diện tích từng loại căn, tiện ích.',
+ img='/du-an/Heritage-West-Lake/anh-heritage-west-lake.jpg', alt='Sa bàn 3D Heritage West Lake, tòa T1, tòa SOHO, tòa văn phòng trên ảnh vệ tinh', area='677 Lạc Long Quân, Phú Thượng, Tây Hồ, Hà Nội',
+ kv=[('Tên dự án','Heritage West Lake'),('Chủ đầu tư','Liên doanh CapitaLand – Hiền Đức'),
+     ('Vị trí','677 – 679 Lạc Long Quân, phường Phú Thượng (quận Tây Hồ cũ), Hà Nội; cách Hồ Tây khoảng 300 m'),
+     ('Diện tích đất','8.971 m², mật độ xây dựng 47,5%'),('Quy mô','3 tòa cao 25 tầng: tòa T1 căn hộ, tòa SOHO văn phòng lưu trú, tòa văn phòng cho thuê'),
+     ('Sản phẩm','173 căn hộ sở hữu lâu dài (2 – 4 phòng ngủ, Duplex, Penthouse), 202 căn văn phòng lưu trú (Studio, 1 và 2 phòng ngủ)'),
+     ('Tiện ích','Hơn 40 tiện ích: bể bơi vô cực 50 m, bể bơi bốn mùa, Jacuzzi, quầy bar và phòng tiệc trên cao, gym, yoga, khu vui chơi trẻ em, vườn mê cung'),
+     ('Pháp lý','Tòa T1 sở hữu lâu dài; tòa SOHO là văn phòng lưu trú, được đăng ký kinh doanh và lưu trú; chứng nhận BCA Green Mark'),('Tình trạng','Đã có cư dân và căn cho thuê, giao dịch hàng chuyển nhượng')],
+ body='''
+<h2>Heritage West Lake ở đâu?</h2>
+<p>Heritage West Lake nằm ở 677 – 679 Lạc Long Quân, phường Phú Thượng (quận Tây Hồ cũ), Hà Nội, cách Hồ Tây khoảng 300 m và đối diện khu đô thị Ciputra. Gần đó có dự án <a href="/du-an/Noble-Crystal-Tay-Ho/">Noble Crystal Tây Hồ</a>. Xem vị trí 3 tòa trên <a href="/du-an/Heritage-West-Lake/">sa bàn 3D Heritage West Lake</a>.</p>
+<h2>Quy mô và ba tòa</h2>
+<p>Dự án do liên doanh CapitaLand – Hiền Đức phát triển trên khu đất 8.971 m², mật độ xây dựng 47,5%, gồm 3 tòa cao 25 tầng. Tòa T1 có 173 căn hộ sở hữu lâu dài; tòa SOHO có 202 căn văn phòng lưu trú ở tầng 7 – 24; tòa còn lại là văn phòng cho thuê. Đơn vị vận hành được giới thiệu là The Ascott Limited.</p>
+<h2>Mặt bằng tòa T1</h2>
+<p>Theo mặt bằng tầng, tòa T1 chạy dọc đường Lạc Long Quân. Diện tích sử dụng (DTSD) in trên sơ đồ:</p>
+<ul>
+<li><b>Tầng 2 – 3</b>: 7 căn; 2PN+ 92,90 – 94,80 m², 3PN+ 144,50 – 149,35 m², 4PN 180,70 m².</li>
+<li><b>Tầng 4 – 12</b>: 8 căn; 2PN+ 92,90 – 94,80 m², 3PN+ 144,50 – 149,35 m², 4PN 180,70 m².</li>
+<li><b>Tầng 13</b>: 6 căn, có căn 4PN+ Duplex 267,10 m².</li>
+</ul>
+<p>Mặt bằng các tầng từ 14 trở lên chưa có bản công bố.</p>
+<h2>Mặt bằng tòa SOHO</h2>
+<p>Tòa SOHO có 66 căn Studio 45,12 – 45,62 m², 71 căn 1 phòng ngủ 58,00 – 59,70 m² và 65 căn 2 phòng ngủ 82,20 – 88,10 m² (diện tích NFA/DTSD in trên sơ đồ). Tầng 7 – 12 mỗi tầng 12 căn, tầng 13 có 9 căn, tầng 14 – 24 mỗi tầng 11 căn. Tầng 1 và tầng 25 là tầng tiện ích.</p>
+<h2>Tiện ích</h2>
+<p>Dự án giới thiệu hơn 40 tiện ích: bể bơi vô cực ngoài trời 50 m, bể bơi bốn mùa, bể sục Jacuzzi, quầy bar và phòng tiệc trên cao có quầy rượu và xì gà, phòng gym, yoga, khu vui chơi trẻ em trong nhà, vườn mê cung, vườn tượng thần thoại, phòng thư báo thông minh và sảnh thang máy riêng cho từng căn ở tòa T1.</p>
+<h2>Pháp lý và tình trạng</h2>
+<p>Căn hộ tòa T1 sở hữu lâu dài; căn tòa SOHO là văn phòng lưu trú, được đăng ký kinh doanh và lưu trú. Dự án đạt chứng nhận công trình xanh BCA Green Mark của Singapore. Dự án đã có cư dân ở và căn cho thuê; giao dịch hiện nay là hàng chuyển nhượng. Chủ căn muốn bán hoặc cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>''',
+ faq=[('Heritage West Lake ở đâu?','Ở 677 – 679 Lạc Long Quân, phường Phú Thượng (quận Tây Hồ cũ), Hà Nội, cách Hồ Tây khoảng 300 m.'),
+      ('Heritage West Lake có mấy tòa?','3 tòa cao 25 tầng: tòa T1 căn hộ (173 căn), tòa SOHO văn phòng lưu trú (202 căn) và tòa văn phòng cho thuê.'),
+      ('Căn hộ Heritage West Lake rộng bao nhiêu?','Tòa T1: 2PN+ 92,90 – 94,80 m², 3PN+ 144,50 – 149,35 m², 4PN 180,70 m², Duplex 267,10 m² (DTSD). Tòa SOHO: Studio 45,12 – 45,62 m², 1PN 58,00 – 59,70 m², 2PN 82,20 – 88,10 m².'),
+      ('Ai là chủ đầu tư Heritage West Lake?','Liên doanh CapitaLand – Hiền Đức.')]),
 ]
