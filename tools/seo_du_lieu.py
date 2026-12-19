@@ -108,6 +108,8 @@ DU_AN = {
   'Căn hộ Imperia Signature Cổ Loa chuyển nhượng: sa bàn 3D 5 tòa The Continental, The Cosmopolitan, mặt bằng, diện tích, hướng và view từng căn.'),
 '/du-an/The-Senique/': ('The Senique Hanoi Ocean Park 1: căn hộ chuyển nhượng, mặt bằng', 'The Senique Hanoi', 'Chung cư CapitaLand Ocean Park',
   'Căn hộ The Senique Hanoi chuyển nhượng, Ocean Park 1 Gia Lâm: sa bàn 3D 3 tòa CapitaLand, 2.152 căn, mặt bằng, diện tích và hướng từng căn.'),
+'/du-an/Masteri-Lakeside/': ('Masteri Lakeside Ocean Park 1: bảng tầng, quỹ căn, giá', 'Masteri Lakeside Ocean Park 1', 'The Lake Ocean Park',
+  'Masteri Lakeside Ocean Park 1: bảng tầng 3 tòa The Liberty, The Harmony, The Majesty, diện tích, hướng, view từng căn, quỹ căn cập nhật.'),
 '/du-an/Masteri-Grand-Avenue/': ('Masteri Grand Avenue Cổ Loa: bảng giá, quỹ căn, mặt bằng', 'Masteri Grand Avenue Cổ Loa', 'Masteri Cổ Loa',
   'Bảng giá Masteri Grand Avenue Vinhomes Cổ Loa: quỹ căn tòa The Sunset S2, The Sunrise S1, sa bàn 3D, mặt bằng, diện tích, hướng từng căn.'),
 '/du-an/Lumiere-Prime-Hills/': ('Lumière Prime Hills Cổ Loa: căn hộ chuyển nhượng, mặt bằng', 'Lumière Prime Hills Cổ Loa', 'Chung cư Masterise Cổ Loa',

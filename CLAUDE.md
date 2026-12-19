@@ -114,3 +114,7 @@
 - Web đổi tên miền chính sang **choduan.com**, thương hiệu **Chợ Dự Án** (logo: assets/logo-cho-du-an.png, biểu tượng assets/logo-icon.png, favicon.ico). Mọi trang, SEO, sitemap dùng https://choduan.com. Không ghi "ngohieu.com" lên trang mới.
 - Giữ nguyên: email tài khoản `@u.ngohieu.com` (đăng nhập Firebase cũ), dự án Firebase ngohieu-ed4c5, thư mục Drive "ngohieu.com - Ảnh ký gửi", tệp google8378ec672fb92ec2.html.
 - DNS choduan.com ở Mắt Bão: @ A 185.199.108-111.153, www CNAME vuabanle-ai.github.io.
+## Masteri Lakeside Ocean Park 1 (19/12/2026)
+- Trang du-an/Masteri-Lakeside: sa bàn bảng tầng 3 tòa L1 The Liberty (mã Z34), L2 The Harmony (U38), L3 The Majesty (U38A). Chưa có mặt bằng tầng của chủ đầu tư nên KHÔNG vẽ viền căn; có bản vẽ gốc thì mới dựng mặt bằng.
+- `toa.json` dựng bằng `python3 tools/build_masteri_lakeside.py grid.json merges.json` (Sheets API của 3 tab "L1 (Z34)", "L2 (U38)", "L3 (U38A)" trong bảng hàng đại lý). Tầng 38 tòa L2, L3 có dãy căn riêng (3 Penthouse), bảng tầng không ghi hướng tầng này: không tự điền.
+- Quỹ căn dùng chung `du-an/vinhomes-ocean-park/quy-hang.json` (mục du_an "MLS", tools/auto_sync_ocp1.py). Link bảng hàng Joy Homes anh Hiếu gửi (bom.so/h8zjvF) đã thêm vào tools/nguon-ocp1.json.

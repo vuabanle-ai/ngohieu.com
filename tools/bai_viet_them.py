@@ -1400,4 +1400,47 @@ dict(
       ('Masteri Grand Avenue có bao nhiêu căn?','Dự án có 1.640 căn trong hai tòa The Sunset (S2) và The Sunrise (S1), mỗi tòa 820 căn, cao 45 tầng.'),
       ('Tòa nào là The Sunset, tòa nào là The Sunrise?','The Sunset là tòa S2, mã căn bắt đầu bằng A2. The Sunrise là tòa S1, mã căn bắt đầu bằng B2.'),
       ('Khi nào Masteri Grand Avenue bàn giao?','Dự kiến bàn giao quý 3/2027.')]),
+dict(
+ dir='Masteri-Lakeside', name='Masteri Lakeside', short='Masteri Lakeside',
+ title='Masteri Lakeside Ocean Park 1: vị trí, 3 tòa, diện tích, tiện ích',
+ desc='Tổng quan Masteri Lakeside (The Lake, Masterise Homes) tại Vinhomes Ocean Park 1 Gia Lâm: 3 tòa The Liberty, The Harmony, The Majesty, diện tích, tiện ích, bàn giao.',
+ img='/du-an/Masteri-Lakeside/anh-masteri-lakeside.jpg', alt='Bảng tầng 3 tòa Masteri Lakeside', area='Vinhomes Ocean Park 1, Gia Lâm, Hà Nội',
+ kv=[('Tên thương mại','Masteri Lakeside (The Lake), thuộc dòng Masteri Collection'),('Phát triển dự án','Masterise Homes'),('Vị trí','Nút giao đường Lý Thánh Tông và đại lộ Đại Tây Dương, khu đô thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội; lô đất B6-CT01'),
+     ('Tổng diện tích đất','17.930 m²'),('Giao thông nội bộ và cảnh quan','12.195 m²'),('Mật độ xây dựng','32%'),
+     ('Ba tòa căn hộ','L1 The Liberty (mã căn Z34), L2 The Harmony (U38), L3 The Majesty (U38A), cao 34 – 38 tầng'),
+     ('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, Penthouse'),('Bàn giao dự kiến','Quý 4/2026'),('Pháp lý','Sở hữu lâu dài với người Việt Nam')],
+ body='''
+<h2>Masteri Lakeside ở đâu?</h2>
+<p>Masteri Lakeside, còn gọi là The Lake, là phân khu căn hộ của Masterise Homes trong khu đô thị <a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a>, Gia Lâm, Hà Nội. Dự án nằm ở nút giao đường Lý Thánh Tông và đại lộ Đại Tây Dương, trên lô đất B6-CT01. Đây là dự án hoàn thiện bộ sưu tập Masteri tại Ocean Park 1, sau Masteri Waterfront.</p>
+<h2>Quy mô và ba tòa căn hộ</h2>
+<p>Tổng diện tích đất 17.930 m², trong đó 12.195 m² là giao thông nội bộ và cảnh quan, mật độ xây dựng 32%. Dự án có ba tòa cao 34 – 38 tầng:</p>
+<ul>
+<li><b>L1 The Liberty</b> (mã căn Z34): tòa đầu tiên, nằm ở lối vào dự án. Theo bảng tầng, tòa có căn từ tầng 2 đến tầng 33, mỗi tầng 17 căn.</li>
+<li><b>L2 The Harmony</b> (mã căn U38): căn từ tầng 2 đến tầng 38, tầng điển hình 27 căn.</li>
+<li><b>L3 The Majesty</b> (mã căn U38A): nằm trên đại lộ Đại Tây Dương, căn từ tầng 2 đến tầng 38, tầng điển hình 27 căn.</li>
+</ul>
+<p>Mã căn ghi theo tòa, tầng, căn: U38-28-08 là tòa L2, tầng 28, căn 08. Tầng 38 của tòa L2 và L3 có dãy căn riêng, gồm 3 căn Penthouse. Xem diện tích, hướng, view và tình trạng từng căn trên <a href="/du-an/Masteri-Lakeside/">bảng tầng Masteri Lakeside</a>.</p>
+<h2>Diện tích căn hộ</h2>
+<p>Diện tích thông thủy theo bảng tầng của đại lý:</p>
+<ul>
+<li><b>Studio</b>: 25,6 – 31 m².</li>
+<li><b>1 phòng ngủ, 1 phòng ngủ +</b>: 40,5 – 47 m².</li>
+<li><b>2 phòng ngủ, 2 phòng ngủ +</b>: 61,5 – 69,9 m².</li>
+<li><b>3 phòng ngủ</b>: 82 – 87,1 m².</li>
+<li><b>Penthouse</b>: 157,4 – 190 m².</li>
+</ul>
+<h2>Hướng và view</h2>
+<p>Theo bảng tầng, tòa L1 có các dãy nhìn tòa The Pavilion và dãy nhìn nội khu, trường học, hồ bơi. Tòa L2 có dãy nhìn công viên và hồ điều hòa, dãy nhìn biển hồ và nội khu. Tòa L3 có dãy nhìn khu biệt thự thấp tầng, công viên và hồ điều hòa, cùng dãy nhìn nội khu.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Ngoài trời</b>: khu café kết nối, sân bóng rổ bán phần, góc tập golf, khu leo núi, vườn thiền văn học, khu vui chơi trẻ em, vườn đọc sách trên cao, vườn kèn.</li>
+<li><b>Trong nhà</b>: Game Zone, Coworking Space.</li>
+</ul>
+<p>Cư dân dùng chung hệ tiện ích của Vinhomes Ocean Park 1 như hồ trung tâm 24,5 ha và biển hồ nước mặn 6,1 ha.</p>
+<h2>Pháp lý, bàn giao và quỹ căn</h2>
+<p>Căn hộ sở hữu lâu dài với người Việt Nam, dự kiến bàn giao quý 4/2026. Theo bảng tầng đại lý cập nhật 19/12/2026, quỹ căn chủ đầu tư của cả ba tòa đã bán hết; căn đang giao dịch là hàng chuyển nhượng. Anh chị là chủ căn muốn bán thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>''',
+ faq=[('Masteri Lakeside ở đâu?','Ở nút giao đường Lý Thánh Tông và đại lộ Đại Tây Dương, trong khu đô thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội.'),
+      ('Masteri Lakeside có mấy tòa?','Ba tòa: L1 The Liberty (mã Z34), L2 The Harmony (mã U38) và L3 The Majesty (mã U38A), cao 34 – 38 tầng.'),
+      ('Khi nào Masteri Lakeside bàn giao?','Dự kiến bàn giao quý 4/2026.'),
+      ('Masteri Lakeside còn hàng chủ đầu tư không?','Theo bảng tầng đại lý ngày 19/12/2026, quỹ chủ đầu tư đã bán hết. Anh chị nhắn Zalo để hỏi căn chuyển nhượng.')]),
 ]
