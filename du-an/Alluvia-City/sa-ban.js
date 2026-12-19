@@ -859,17 +859,55 @@ VIEWS.thucte = () => openGal('thucte');
 // thanh lọc căn Alumi: Mã căn, Khoảng tầng, Loại căn, Tài chính, Hướng ban công (assets/loc-can.js)
 if (MODE === 'alumi' && window.LocCan) {
   const HG = { 'tây-bắc': 'Tây Bắc', 'bắc-tây': 'Tây Bắc', 'bắc-đông': 'Đông Bắc', 'đông-bắc': 'Đông Bắc', 'đông-nam': 'Đông Nam', 'nam-đông': 'Đông Nam', 'nam-tây': 'Tây Nam', 'tây-nam': 'Tây Nam' };
-  // màn rộng: thanh lọc nằm hàng trên cùng, bên phải khối ALUMI (dải trống); màn hẹp: nút "Lọc căn" như các sa bàn khác
-  // màn rộng: thanh lọc nằm ngay dưới cụm nút trên cùng (không che chip, nút), né nút Toàn màn hình; màn hẹp: nút "Lọc căn" như các sa bàn khác
+  // màn rộng: thanh lọc dời lên hàng nút "Tổng quan dự án · Tìm căn · Mặt bằng", nằm sát bên trái cụm nút đó cho gọn (anh Hiếu yêu cầu 19/12/2026);
+  // hàng đó không đủ chỗ thì nằm ngay dưới cụm nút trên cùng, né nút Toàn màn hình; màn hẹp: nút "Lọc căn" như các sa bàn khác
   const san = $('sanKhau'), hd = document.querySelector('header.top'); let kh = san;
   if (san && hd && san.clientWidth >= 800) { kh = document.createElement('div'); kh.id = 'lcDai'; san.appendChild(kh);
-    const datDai = () => { const K = san.getBoundingClientRect(), top = Math.round(hd.getBoundingClientRect().bottom - K.top + 6), tm = $('tmh'); let r = 10;
+    const datDai = () => { const K = san.getBoundingClientRect(), cb = $('chips').getBoundingClientRect().bottom;
+      const tl = [...hd.querySelectorAll('.tools > *')].map(e => e.getBoundingClientRect()).filter(q => q.width && q.top > cb - 4);
+      if (tl.length) { const x0 = Math.min(...tl.map(q => q.left)), y0 = Math.min(...tl.map(q => q.top)), y1 = Math.max(...tl.map(q => q.bottom)), r = Math.round(K.right - x0 + 8);
+        if (K.width - r - 10 >= 600) { const top = Math.round((y0 + y1) / 2 - 22 - K.top); kh.style.cssText = `position:absolute;left:10px;right:${r}px;top:${top - 10}px;height:64px;z-index:8;pointer-events:none`; return } }
+      const top = Math.round(hd.getBoundingClientRect().bottom - K.top + 6), tm = $('tmh'); let r = 10;
       if (tm) { const q = tm.getBoundingClientRect(); if (q.width && q.top - K.top < top + 54 && q.bottom - K.top > top) r = Math.round(K.right - q.left + 8) }
       kh.style.cssText = `position:absolute;left:10px;right:${r}px;top:${top - 10}px;height:64px;z-index:8;pointer-events:none` };
-    datDai(); addEventListener('resize', () => setTimeout(datDai, 60)); setTimeout(datDai, 800); setTimeout(datDai, 2500) }
+    window.__datDai = datDai; datDai(); addEventListener('resize', () => setTimeout(datDai, 60)); setTimeout(datDai, 800); setTimeout(datDai, 2500) }
   window.__lcAlumi = LocCan.tao({ khung: kh, can: () => LocCan.tuQuy(ALM, (ma, q) => ({ ten: ma.replace('.', '-'), tang: q.tang, loai: q.loai, dt: q.dt ? parseFloat(String(q.dt).replace(',', '.')) : null, huong: q.huong ? HG[q.huong.toLowerCase()] || q.huong : '' })),
     chon: ma => { const q = ALM_AV[ma]; if (!q) return; const T = towers.find(t => t.toa === q.toa); select(null); $('card').classList.remove('show'); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = ma.split('.')[1]; openBH(q.toa, q.tang).then(() => { bhSelN = ma.split('.')[1]; bhRender(); bhTangScroll() }); window.__track && window.__track('xem_can', { ma }) },
-    loc: t => { LCtap = t; if ($('bh') && $('bh').classList.contains('show')) bhRender() } });
+    loc: t => { LCtap = t; if ($('bh') && $('bh').classList.contains('show')) bhRender(); window.__veTang && window.__veTang() } });
+}
+// thanh chọn tầng dọc bên trái sa bàn (anh Hiếu yêu cầu 19/12/2026): chọn tòa, bấm tầng là bay tới tòa và mở mặt bằng tầng đó; số nhỏ là căn còn hàng (hoặc căn khớp lọc)
+if (MODE === 'alumi') {
+  const san = $('sanKhau'), TT = ['A1', 'A2', 'A3', 'A4'].filter(t => towers.some(x => x.toa === t));
+  const st = document.createElement('style'); st.textContent = `#ctg{position:absolute;left:10px;z-index:7;width:70px;display:flex;flex-direction:column;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.22);font:600 13px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;overflow:hidden;touch-action:pan-y}
+#ctg[hidden]{display:none}#ctg>b{display:block;text-align:center;font-size:12px;font-weight:700;padding:7px 2px 5px;color:#5c6166}
+#ctg .tt{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0 5px 6px;border-bottom:1px solid #e2e4e6}#ctg .tt button{min-height:30px;border:1px solid #c9ccd0;border-radius:7px;background:#fff;font:700 12.5px/1 inherit;padding:0;cursor:pointer}#ctg .tt button.on{background:#d0121a;border-color:#d0121a;color:#fff}
+#ctg .ds{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 5px 6px;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin}
+#ctg .ds button{position:relative;min-height:34px;border:0;border-radius:7px;background:#f1f2f3;font:700 14.5px/1 inherit;cursor:pointer;padding:0 0 0 8px;text-align:left;display:flex;align-items:center;justify-content:space-between;flex:none}
+#ctg .ds button em{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#18a058;color:#fff;text-align:center;padding:0 4px;margin-right:5px}
+#ctg .ds button.het{color:#9a9fa4;background:#f7f7f8}#ctg .ds button.het em{display:none}#ctg .ds button.lk em{background:#d0121a}
+#ctg .ds button.on{background:#2f3439;color:#fff}#ctg .ds button.on em{background:#fff;color:#18a058}#ctg .ds button:focus-visible,#ctg .tt button:focus-visible{outline:3px solid #1d2023;outline-offset:1px}`;
+  document.head.appendChild(st);
+  const C = document.createElement('div'); C.id = 'ctg'; C.setAttribute('role', 'navigation'); C.setAttribute('aria-label', 'Chọn tầng'); san.appendChild(C);
+  let toa = TT[0] || 'A1';
+  const dsTang = () => { const g = bhToa; bhToa = toa; const F = bhFloors(); bhToa = g; return F };
+  const dem = f => Object.keys(ALM_AV).filter(c => c.startsWith(`${toa}-${f}.`) && (!LCtap || LCtap.has(c))).length;
+  const ve = () => { const on = $('bh') && $('bh').classList.contains('show') && bhToa === toa ? bhTang : null, F = dsTang().slice().reverse();
+    C.innerHTML = `<b>Chọn tầng</b><div class="tt">${TT.map(t => `<button type="button" data-ct="${t}" class="${t === toa ? 'on' : ''}" aria-pressed="${t === toa}" title="Alumi ${t.slice(1)}">${t}</button>`).join('')}</div><div class="ds">${F.map(f => { const k = dem(f); return `<button type="button" data-cf="${f}" class="${f === on ? 'on' : ''}${k ? (LCtap ? ' lk' : '') : ' het'}" aria-label="Tầng ${f}, ${k} căn ${LCtap ? 'khớp lọc' : 'còn hàng'}">${f}${k ? `<em>${k}</em>` : ''}</button>` }).join('')}</div>`;
+    const o = C.querySelector('.ds .on'); o && o.scrollIntoView({ block: 'nearest' }) };
+  const dat = () => { const K = san.getBoundingClientRect(); if (K.width < 700) { C.hidden = true; return } C.hidden = false;
+    const d = $('lcDai'), hd = document.querySelector('header.top'), lc = d && d.querySelector('.lc'); let top = (lc && lc.getBoundingClientRect().height ? lc.getBoundingClientRect().bottom : hd ? hd.getBoundingClientRect().bottom : K.top + 60) - K.top + 10;
+    const bt = $('bcThanh'), q = bt && bt.getBoundingClientRect(); let bot = q && q.height && q.top > K.top + top && q.top < K.bottom ? K.bottom - q.top + 10 : 14;
+    C.style.top = Math.round(top) + 'px'; C.style.maxHeight = Math.max(200, Math.round(K.height - top - bot)) + 'px' };
+  C.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ct) { toa = b.dataset.ct; ve(); const T = towers.find(t => t.toa === toa); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); if ($('bh') && $('bh').classList.contains('show')) { bhToa = toa; if (bhTang && !bhFloors().includes(bhTang)) bhTang = null; bhSel = null; bhSelN = null; $('bh').querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.t === toa)); bhRender() } return }
+    const f = b.dataset.cf; if (!f) return; const T = towers.find(t => t.toa === toa); select(null); $('card').classList.remove('show');
+    T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = null;
+    openBH(toa, f).then(() => { theoBh(); $('bh').querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.t === toa)); bhTangScroll(); ve() });
+    window.__track && window.__track('xem_tang', { toa, tang: f, tu: 'thanh-trai' }) });
+  ['pointerdown', 'mousedown', 'touchstart', 'touchmove', 'wheel', 'dblclick'].forEach(t => C.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  const r0 = bhRender; bhRender = (...a) => { const x = r0(...a); if (bhToa && TT.includes(bhToa) && bhToa !== toa) toa = bhToa; ve(); return x };
+  let moBh = null; const theoBh = () => { const b = $('bh'); if (!b || moBh) return; moBh = new MutationObserver(() => ve()); moBh.observe(b, { attributes: true, attributeFilter: ['class'] }) };
+  window.__veTang = ve; ve(); dat(); new ResizeObserver(() => setTimeout(dat, 60)).observe(san); [400, 1200, 3000].forEach(t => setTimeout(() => { theoBh(); ve(); dat() }, t));
 }
 VIEWS.tang = () => { VIEWS.alumi(false); bhSelN = null; openBH(null, bhTang || bhFloors().slice().sort((a, b) => Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${b}.`)).length - Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${a}.`)).length)[0]).then(bhTangScroll) };
 VIEWS.alumi = (mo = true) => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, innerWidth < 700 ? 1000 : 560); if (mo) openBH() };
