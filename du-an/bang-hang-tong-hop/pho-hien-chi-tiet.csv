@@ -236,9 +236,10 @@ TV-01,Còn hàng,THP,,Liền kề,Thô,191.6,557.6,Tây Bắc,23041402664,211750
 TV-01,Còn hàng,VHS,,LK,Thô,191.6,557.6,Đông Bắc,21301386469,21175667477,23740247901,Giá gồm vat và kpbt: 23.041.402.664; Giá thanh toán tiến độ: 22.924.245.038,https://drive.google.com/file/d/1q3U1_fy1yrMRvUuyDmPkP9WWd9UebJqm/view?usp=drivesdk
 TV-01,Còn hàng,VIC,Độc quyền,LK,,191.6,557.6,,21301386469,,23041402664,Ttc: 1.633.509.263,
 TV-01,Còn hàng,VSR,,Liền kề,Thô,191.6,557.6,Đông Bắc,23041000000,21176000000,23740000000,,https://drive.google.com/drive/folders/1unjQD-HOuSON-VEsSox2dbCLKQffCape
-TV-03,Check hàng,SSM,Độc quyền,LK góc,Thô,80.0,270.0,Tây Bắc,8684124163,7979343213,8639867902,Giá trước vat: 8.046.592.828; Giá 70% 18t: 8.948.112.757; Giá 70% 24t: 9.344.427.570; Giá 70% 36t: 10.357.232.090,https://drive.google.com/drive/folders/19t7Qn6V0I4X7mMwdo363sVBCk_QaEhel?hl=vi
-TV-03,Check hàng,THP,,Liền kề,Thô,80.0,270.0,Tây Bắc,8684124163,7979000000,8948000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.393.700.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.684.400.000,
-TV-03,Check hàng,VIC,Độc quyền,LK,,80.0,270.0,,8046592828,,8684124163,Ttc: 597.298.371,
+TV-03,Còn hàng,MD,Độc quyền,Liền kề,Thô,80.0,270.0,TB,8684124163,7979000000,8948000000,Giá trước vat + kpbt: 8.046.592.828; Tttđ tạm tính: 8.639.000.000; Ngày cập nhật giá: 20.261.209.000.000,https://drive.google.com/drive/folders/13FbpkkRWyrlb2-UhXYWBwOVpPDR17Faz?usp=drive_link
+TV-03,Còn hàng,SSM,Độc quyền,LK góc,Thô,80.0,270.0,Tây Bắc,8684124163,7979343213,8639867902,Giá trước vat: 8.046.592.828; Giá 70% 18t: 8.948.112.757; Giá 70% 24t: 9.344.427.570; Giá 70% 36t: 10.357.232.090,https://drive.google.com/drive/folders/19t7Qn6V0I4X7mMwdo363sVBCk_QaEhel?hl=vi
+TV-03,Còn hàng,THP,,Liền kề,Thô,80.0,270.0,Tây Bắc,8684124163,7979000000,8948000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.393.700.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.684.400.000,
+TV-03,Còn hàng,VIC,Độc quyền,LK,,80.0,270.0,,8046592828,,8684124163,Ttc: 597.298.371,
 TV-05,Còn hàng,DML,Độc quyền,LK,Thô,80.0,270.0,,8632028832,,,Giá trước vat: 7.999.447.732,
 TV-05,Còn hàng,DMLQC,,LK,Thô,80.0,270.0,,8632028832,,,Giá trước vat: 7.999.447.732,
 TV-05,Còn hàng,DV,Độc quyền,LK,,80.0,270.0,,8632000000,7931000000,8866000000,Tttđ: 8.588.000.000,
