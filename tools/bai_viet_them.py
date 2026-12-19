@@ -1285,6 +1285,29 @@ dict(
       ('Asia Vibe có bao nhiêu căn?','Mặt bằng chi tiết của chủ đầu tư có 746 mã căn, gồm liền kề, shophouse, shop villa, song lập và đơn lập.'),
       ('Vinhomes Golden Avenue có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
 dict(
+ dir='Noble-Palace-Long-Bien', ngay='2026-12-19', name='Noble Palace Long Biên', short='Noble Palace Long Biên', alt='Sa bàn 172 lô biệt thự song lập Noble Palace Long Biên, phân khu Venus và Artemis',
+ title='Noble Palace Long Biên ở đâu? Phân khu, diện tích, bàn giao',
+ desc='Tổng quan Noble Palace Long Biên của Sunshine Group: vị trí, 172 lô song lập phân khu Venus, Artemis, diện tích đất, tiến độ, bàn giao.',
+ img='/du-an/Noble-Palace-Long-Bien/anh-noble-palace.jpg', area='Long Biên, Hà Nội',
+ kv=[('Phát triển','Sunshine Group, dòng sản phẩm Noble'),('Vị trí','Giữa đường Đào Thế Tuấn, Đào Hinh, Nguyễn Minh Châu, Đào Đình Luyện và phố Việt Hưng, Long Biên, Hà Nội'),('Quy mô','Hơn 4 ha, 172 lô biệt thự song lập'),('Phân khu','Venus 80 lô, Artemis 92 lô'),('Diện tích đất','116,6 – 465,1 m² mỗi lô'),('Tổng diện tích xây dựng','216,8 – 690,5 m² mỗi lô'),('Đặc điểm','100% căn có bể bơi và vườn riêng'),('Tiến độ','Tháng 7/2026 đã cất nóc 100% căn'),('Bàn giao','Từ quý 3/2026, kèm thủ tục cấp sổ đỏ')],
+ body='''
+<h2>Noble Palace Long Biên ở đâu?</h2>
+<p>Dự án nằm giữa các đường Đào Thế Tuấn, Đào Hinh, Nguyễn Minh Châu, Đào Đình Luyện và phố Việt Hưng, Long Biên, Hà Nội. Bên cạnh là Noble Crystal Long Bien và Sunshine Green Iconic cùng Sunshine Group, gần khu đô thị Vinhomes Riverside.</p>
+<h2>Hai phân khu Venus và Artemis</h2>
+<ul>
+<li><b>Venus</b>: 80 lô, diện tích đất phân khu 12.197 m², tổng diện tích sàn 24.000 m², dãy V1 đến V7.</li>
+<li><b>Artemis</b>: 92 lô, diện tích đất phân khu 15.090 m², tổng diện tích sàn 28.200 m², dãy A1 đến A6 quanh vườn thượng uyển Verona Garden.</li>
+</ul>
+<p>Số lô và diện tích đếm theo mặt bằng phân khu của chủ đầu tư. Gõ mã lô trên <a href="/du-an/Noble-Palace-Long-Bien/">sa bàn Noble Palace Long Biên</a> để xem vị trí, diện tích đất và tổng diện tích xây dựng.</p>
+<h2>Sản phẩm</h2>
+<p>Toàn bộ là biệt thự song lập. Đất từ 116,6 m² đến 465,1 m², phần lớn lô có 148 – 166 m² đất. Tổng diện tích xây dựng mỗi lô từ 216,8 m² đến 690,5 m². Chủ đầu tư công bố 100% căn có bể bơi và vườn riêng.</p>
+<h2>Tiến độ và bàn giao</h2>
+<p>Tháng 7/2026, chủ đầu tư cho biết 100% căn đã cất nóc, đang hoàn thiện mặt ngoài, cảnh quan và vỉa hè, bàn giao từ quý 3/2026 kèm thủ tục cấp sổ đỏ. Trước khi đặt cọc nên xem hợp đồng mẫu, tiến độ thanh toán và giấy tờ pháp lý của đúng lô định mua.</p>
+''',
+ faq=[('Noble Palace Long Biên ở đâu?','Giữa các đường Đào Thế Tuấn, Đào Hinh, Nguyễn Minh Châu, Đào Đình Luyện và phố Việt Hưng, Long Biên, Hà Nội.'),
+      ('Noble Palace Long Biên có bao nhiêu căn?','172 lô biệt thự song lập: phân khu Venus 80 lô, phân khu Artemis 92 lô.'),
+      ('Khi nào bàn giao Noble Palace Long Biên?','Chủ đầu tư công bố bàn giao từ quý 3/2026, kèm thủ tục cấp sổ đỏ.')]),
+dict(
  dir='Vincom-Shophouse-Royal-Park', name='Vincom Shophouse Royal Park Quảng Trị', short='Vincom Shophouse Royal Park', alt='Phối cảnh Vincom Shophouse Royal Park và Vincom Plaza Đông Hà, Quảng Trị',
  title='Vincom Shophouse Royal Park ở đâu? Phân khu, diện tích, tiện ích',
  desc='Tổng quan Vincom Shophouse Royal Park Đông Hà, Quảng Trị: 13,2 ha, 3 phân khu The Park, The Central, The Avenue, diện tích, tiện ích, pháp lý.',
