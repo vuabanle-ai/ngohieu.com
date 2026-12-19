@@ -1359,4 +1359,45 @@ dict(
       ('Lumière Prime Hills có bao nhiêu căn hộ?','Theo mặt bằng tầng 3 đến 43, hai tòa A1 và B1 có 1.808 căn, mỗi tòa 904 căn.'),
       ('Khi nào Lumière Prime Hills bàn giao?','Chủ đầu tư dự kiến bàn giao vào quý 3/2027.'),
       ('Lumière Prime Hills còn hàng chủ đầu tư không?','Các căn đang giao dịch là hàng chuyển nhượng. Anh chị nhắn Zalo để hỏi giá theo từng căn.')]),
+dict(
+ dir='Masteri-Grand-Avenue', name='Masteri Grand Avenue', short='Masteri Grand Avenue',
+ title='Masteri Grand Avenue Cổ Loa: vị trí, mặt bằng, tiện ích, pháp lý',
+ desc='Tổng quan Masteri Grand Avenue (Masterise Homes) tại Vinhomes Global Gate Cổ Loa: 2 tòa The Sunset, The Sunrise 45 tầng, 1.640 căn, diện tích, tiện ích, tiến độ.',
+ img='/du-an/Masteri-Grand-Avenue/anh-masteri-grand-avenue.jpg', area='Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội',
+ kv=[('Tên thương mại','Masteri Grand Avenue, thuộc dòng Masteri Collection'),('Phát triển dự án','Masterise Homes'),('Vị trí','Phân khu Thịnh Vượng, khu đô thị Vinhomes Global Gate, Đông Anh, Hà Nội, gần đường Trường Sa'),
+     ('Quy mô','9.760 m², mật độ xây dựng 35%'),('Hai tòa căn hộ','The Sunset (S2, mã căn A2) và The Sunrise (S1, mã căn B2), mỗi tòa 820 căn'),('Chiều cao','45 tầng nổi, 3 tầng hầm'),
+     ('Tổng số căn','1.640 căn Studio, 1PN, 2PN, 3PN, Duplex và Penthouse'),('Khởi công','Quý 4/2024'),('Bàn giao dự kiến','Quý 3/2027'),('Pháp lý','Sở hữu lâu dài')],
+ body='''
+<h2>Masteri Grand Avenue ở đâu?</h2>
+<p>Masteri Grand Avenue nằm trong phân khu Thịnh Vượng của khu đô thị Vinhomes Global Gate (Vin Cổ Loa), Đông Anh, Hà Nội, gần đường Trường Sa. Từ đây sang Long Biên qua cầu Đông Trù, sang Tây Hồ qua cầu Tứ Liên. Đây là phân khu căn hộ đầu tiên mở bán tại Vinhomes Global Gate, đối diện <a href="/du-an/Lumiere-Prime-Hills/">Lumière Prime Hills</a> qua đường Trường Sa.</p>
+<h2>Hai tòa The Sunset và The Sunrise</h2>
+<p>Dự án có hai tòa căn hộ cao 45 tầng nổi và 3 tầng hầm, tổng 1.640 căn. Mỗi tòa có 820 căn.</p>
+<ul>
+<li><b>The Sunset – tòa S2</b>: mã căn bắt đầu bằng A2, ví dụ A2-19-14 là tòa S2, tầng 19, căn số 14.</li>
+<li><b>The Sunrise – tòa S1</b>: mã căn bắt đầu bằng B2.</li>
+</ul>
+<p>Mỗi tòa hình chữ L, tầng điển hình có 23 căn. Theo bảng tầng, tầng 13 là tầng tiện ích, tầng 27 có 14 căn, căn Duplex nằm ở các tầng trên cùng. Hai tòa đối xứng nhau. Xem vị trí, diện tích, hướng và giá từng căn trên <a href="/du-an/Masteri-Grand-Avenue/">sa bàn Masteri Grand Avenue</a>.</p>
+<h2>Diện tích căn hộ</h2>
+<ul>
+<li><b>Studio</b>: 26,9 – 27,3 m².</li>
+<li><b>1 phòng ngủ, 1 phòng ngủ +</b>: 34,2 – 56,6 m².</li>
+<li><b>2 phòng ngủ</b>: 56,4 – 63,2 m².</li>
+<li><b>3 phòng ngủ</b>: 74,2 – 75,7 m².</li>
+<li><b>Duplex</b>: 109,3 – 128,1 m².</li>
+</ul>
+<p>Đây là diện tích thông thủy theo giới thiệu dự án. Dự án còn có một số căn Penthouse.</p>
+<h2>Hướng và view</h2>
+<p>Ở tòa The Sunset, dãy căn hướng Tây Bắc nhìn đường lớn và cầu Nhật Tân, dãy Đông Bắc nhìn khu biệt thự thấp tầng, dãy Đông Nam và Tây Nam nhìn bể bơi, sân vườn nội khu. Ở tòa The Sunrise, dãy Đông Nam nhìn hồ và cầu Tứ Liên, dãy Tây Bắc nhìn bể bơi và cầu Nhật Tân, dãy Đông Bắc nhìn biệt thự.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Cảnh quan</b>: đường dạo thiền, suối spring, lounge nước, thềm nước, vườn sắc màu, vườn trampoline.</li>
+<li><b>Thể thao, vui chơi</b>: bể bơi vô cực, sân tập yoga, sân thể thao ngoài trời, sân chơi trẻ em.</li>
+</ul>
+<p>Cư dân dùng chung hệ tiện ích của đại đô thị Vinhomes Global Gate.</p>
+<h2>Pháp lý và tiến độ</h2>
+<p>Căn hộ sở hữu lâu dài. Dự án khởi công quý 4/2024, lễ khởi động ngày 14/10/2024, dự kiến bàn giao quý 3/2027.</p>''',
+ faq=[('Masteri Grand Avenue ở đâu?','Ở phân khu Thịnh Vượng, khu đô thị Vinhomes Global Gate Cổ Loa, Đông Anh, Hà Nội, gần đường Trường Sa.'),
+      ('Masteri Grand Avenue có bao nhiêu căn?','Dự án có 1.640 căn trong hai tòa The Sunset (S2) và The Sunrise (S1), mỗi tòa 820 căn, cao 45 tầng.'),
+      ('Tòa nào là The Sunset, tòa nào là The Sunrise?','The Sunset là tòa S2, mã căn bắt đầu bằng A2. The Sunrise là tòa S1, mã căn bắt đầu bằng B2.'),
+      ('Khi nào Masteri Grand Avenue bàn giao?','Dự kiến bàn giao quý 3/2027.')]),
 ]

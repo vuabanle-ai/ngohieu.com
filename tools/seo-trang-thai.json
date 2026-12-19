@@ -1,6 +1,6 @@
 {
 "/": [
-"c79ed258d5f3",
+"cb05bdf7b701",
 "2026-12-19"
 ],
 "/am-thuc/": [
@@ -104,8 +104,8 @@
 "2026-12-16"
 ],
 "/du-an/": [
-"c3468c79818b",
-"2026-12-18"
+"6bb4320c5809",
+"2026-12-19"
 ],
 "/du-an/Alluvia-City/": [
 "137f1c168164",
@@ -164,8 +164,8 @@
 "2026-12-17"
 ],
 "/du-an/Imperia-Signature-Co-Loa/tong-quan/": [
-"2265573f9beb",
-"2026-12-18"
+"c5fb1ee9150a",
+"2026-12-19"
 ],
 "/du-an/Imperia-Sky-Park/": [
 "02c07a406650",
@@ -220,12 +220,20 @@
 "2026-12-17"
 ],
 "/du-an/Lumiere-Prime-Hills/tong-quan/": [
-"f5543f306c10",
-"2026-12-17"
+"35a8e0e745a5",
+"2026-12-19"
 ],
 "/du-an/Maison-Privee/": [
 "18d0cfae7f2d",
 "2026-12-16"
+],
+"/du-an/Masteri-Grand-Avenue/": [
+"e09854464add",
+"2026-12-19"
+],
+"/du-an/Masteri-Grand-Avenue/tong-quan/": [
+"36ba998be6d4",
+"2026-12-19"
 ],
 "/du-an/Masteri-Grand-Coast/": [
 "5b5d264a541b",
@@ -244,8 +252,8 @@
 "2026-12-17"
 ],
 "/du-an/Sunshine-Legend-City/tong-quan/": [
-"d916e8b9b688",
-"2026-12-18"
+"f41ddc165c62",
+"2026-12-19"
 ],
 "/du-an/The-Fullton-Regal/": [
 "693c0f7eccf9",
@@ -260,16 +268,16 @@
 "2026-12-16"
 ],
 "/du-an/The-Magnolia/tong-quan/": [
-"dafc612a56c5",
-"2026-12-18"
+"d458727a9b83",
+"2026-12-19"
 ],
 "/du-an/The-Matrix-One/": [
 "6f4078cc5565",
 "2026-12-16"
 ],
 "/du-an/The-Matrix-One/tong-quan/": [
-"fe764771b682",
-"2026-12-18"
+"8aeb799be5cc",
+"2026-12-19"
 ],
 "/du-an/The-Parkland/": [
 "798c368d63a1",
@@ -280,8 +288,8 @@
 "2026-12-16"
 ],
 "/du-an/The-Senique/tong-quan/": [
-"220a51eaea26",
-"2026-12-18"
+"5db91f209e02",
+"2026-12-19"
 ],
 "/du-an/The-Windsor-Collection/": [
 "ec31af5dd8b4",
@@ -296,8 +304,8 @@
 "2026-12-17"
 ],
 "/du-an/Vincom-Shophouse-Royal-Park/tong-quan/": [
-"5711ef2f4243",
-"2026-12-17"
+"1fbbe9a7fe63",
+"2026-12-19"
 ],
 "/du-an/Vinhomes-Dragon-Bay/": [
 "d0024ccc9ab2",
@@ -332,8 +340,8 @@
 "2026-12-18"
 ],
 "/du-an/Vinhomes-Golden-Avenue/tong-quan/": [
-"c916a30e3441",
-"2026-12-18"
+"b3ca88f42ad5",
+"2026-12-19"
 ],
 "/du-an/Vinhomes-Grand-Park/": [
 "fd02ffa552c0",
@@ -404,8 +412,8 @@
 "2026-12-17"
 ],
 "/du-an/Vinhomes-Star-City/tong-quan/": [
-"49400dc95aa7",
-"2026-12-18"
+"276a7d33a298",
+"2026-12-19"
 ],
 "/du-an/Vinhomes-Thang-Long/": [
 "d164e486df6c",

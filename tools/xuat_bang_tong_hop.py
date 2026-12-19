@@ -31,6 +31,7 @@ DU_AN = [
     ('imperia-holiday', 'Imperia Holiday Hạ Long', 'du-an/Imperia-Holiday-Ha-Long/quy-hang.json'),
     ('hanoi-seasons-garden', 'Lumière Hanoi Seasons Garden – The Bloom', 'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json'),
     ('lumiere-prime-hills', 'Lumière Prime Hills – Cổ Loa', 'du-an/Lumiere-Prime-Hills/quy-hang.json'),
+    ('masteri-grand-avenue', 'Masteri Grand Avenue – Cổ Loa', 'du-an/Masteri-Grand-Avenue/quy-hang.json'),
     ('the-magnolia', 'The Magnolia – Khai Sơn City', 'du-an/The-Magnolia/quy-hang.json'),
     ('sunshine-legend', 'Sunshine Legend City', 'du-an/Sunshine-Legend-City/quy-hang.json'),
     ('matrix-one', 'The Matrix One Premium', 'du-an/The-Matrix-One/quy-hang.json'),

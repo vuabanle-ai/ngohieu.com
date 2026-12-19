@@ -40,6 +40,7 @@ DU_AN = {
     'du-an/Lumiere-Orient-Pearl/quy-hang.json': [(None, 'Lumière Orient Pearl', 'https://ngohieu.com/du-an/Lumiere-Orient-Pearl/')],
     'du-an/Lumiere-Essence-Peak/quy-hang.json': [(None, 'Lumière Essence Peak – Cổ Loa', 'https://ngohieu.com/du-an/Lumiere-Essence-Peak/')],
     'du-an/Lumiere-Prime-Hills/quy-hang.json': [(None, 'Lumière Prime Hills – Cổ Loa', 'https://ngohieu.com/du-an/Lumiere-Prime-Hills/')],
+    'du-an/Masteri-Grand-Avenue/quy-hang.json': [(r'^A2', 'Masteri Grand Avenue · The Sunset S2', 'https://ngohieu.com/du-an/Masteri-Grand-Avenue/'), (None, 'Masteri Grand Avenue · The Sunrise S1', 'https://ngohieu.com/du-an/Masteri-Grand-Avenue/')],
     'du-an/Lumiere-Ocean-Crest/quy-hang.json': [(None, 'Lumière Ocean Crest', 'https://ngohieu.com/du-an/Lumiere-Ocean-Crest/')],
     'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json': [(None, 'Lumière Hanoi Seasons Garden', 'https://ngohieu.com/du-an/Lumiere-Hanoi-Seasons-Garden/')],
     'du-an/Masteri-Grand-Coast/quy-hang.json': [(None, 'Masteri Grand Coast – Ocean Park 2', 'https://ngohieu.com/du-an/Masteri-Grand-Coast/')],
