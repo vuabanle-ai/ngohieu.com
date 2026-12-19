@@ -43,6 +43,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tangTb[hidden]{display:none}#tangTb h3{margin:0 0 6px;font-size:18px;color:#e31b23}#tangTb p{margin:0 0 10px}#tangTb button{border:0;border-radius:9px;background:#1d2023;color:#fff;padding:8px 14px;font-weight:600}
 .tenTang{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:5;background:rgba(29,32,35,.86);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;white-space:nowrap;display:none}
 #stage.mb .tenTang{display:block}
+.op{position:absolute;left:12px;top:150px;z-index:5;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border-radius:12px;padding:6px 10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:13px;font-weight:600}
+#stage.mb .op{display:none}
+.op label{display:flex;align-items:center;gap:6px;cursor:pointer}.op input[type=range]{width:110px;accent-color:#e31b23}
+.op-anh{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none!important;max-height:none!important}
+@media(max-width:700px){.op{top:auto;bottom:16px;left:12px}.op input[type=range]{width:80px}}
 @media(max-width:700px){#tang{top:190px;width:50px}.tenTang{top:auto;bottom:70px}}
 .toa{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;background:rgba(29,32,35,.82);color:#fff;font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:7px 11px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.45)}
 .toa.ban{background:var(--mr);animation:nhay 1.8s ease-in-out infinite}
@@ -99,6 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <a href="https://crystaltayho.noble.vn/vr-360/" target="_blank" rel="noopener">Tham quan 360°</a>
  </nav>
 </header>
+<div class="op" id="op"><label><input type="checkbox" id="opBat" checked> Ốp mặt bằng</label><input type="range" id="opDo" min="0" max="100" value="85" aria-label="Độ đậm mặt bằng ốp"></div>
 <div class="tenTang" id="tenTang">Tổng mặt bằng</div>
 <div id="tang" aria-label="Chọn tầng"><b>Tầng</b><div id="tangDs"></div></div>
 <div id="tangTb" hidden role="dialog" aria-live="polite"><h3 id="tbTen"></h3><p id="tbChu"></p><button type="button" id="tbX">Đã hiểu</button></div>
@@ -264,6 +270,20 @@ button{font:inherit;color:inherit;cursor:pointer}
   vuaVe(); map.on('zoomend', gon); map.on('dragstart', () => tuDi = true); map.on('zoomstart', e => { if (e.originalEvent || tuDi) tuDi = true });
   new ResizeObserver(() => { if (che === 've') { if (tuDi) map.invalidateSize(); else vuaVe() } }).observe($('ve')); setTimeout(vuaVe, 400);
   lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 20, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
+  // Ốp tổng mặt bằng chủ đầu tư lên ảnh vệ tinh: 4 góc khu đất trên ảnh gốc (px) khớp 4 góc VIEN (TB, ĐB, ĐN, TN)
+  const OP = { src: G + 'ground1new.png', goc: [[446, 558], [4754, 558], [4754, 1943], [446, 1943]] };
+  const giai = (A, b) => { const n = b.length; for (let i = 0; i < n; i++) { let m = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r; [A[i], A[m]] = [A[m], A[i]]; [b[i], b[m]] = [b[m], b[i]];
+    for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i] } }
+   const x = Array(n); for (let i = n - 1; i >= 0; i--) { let t = b[i]; for (let c = i + 1; c < n; c++) t -= A[i][c] * x[c]; x[i] = t / A[i][i] } return x };
+  const dongNhat = (S, D) => { const A = [], b = []; S.forEach(([x, y], i) => { const [u, v] = D[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v) }); return giai(A, b).concat(1) };
+  const LopOp = L.Layer.extend({ onAdd(m) { this.e = L.DomUtil.create('img', 'op-anh leaflet-zoom-hide', m.getPanes().overlayPane); this.e.referrerPolicy = 'no-referrer'; this.e.alt = '';
+    this.e.style.clipPath = 'polygon(' + OP.goc.map(([x, y]) => x + 'px ' + y + 'px').join(',') + ')'; this.e.onload = () => this.ve(); this.e.src = OP.src; m.on('zoomend viewreset', this.ve, this); this.ve() },
+   onRemove(m) { this.e.remove(); m.off('zoomend viewreset', this.ve, this) },
+   ve() { if (!this.e.naturalWidth) return; const D = VIEN.map(p => { const q = this._map.latLngToLayerPoint(p); return [q.x, q.y] }), h = dongNhat(OP.goc, D);
+    this.e.style.transform = `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})` },
+   doDam(o) { this.e.style.opacity = o } });
+  const op = new LopOp().addTo(map); const doOp = () => op.doDam($('opDo').value / 100); doOp();
+  $('opDo').oninput = doOp; $('opBat').onchange = e => { e.target.checked ? op.addTo(map) : op.remove(); if (e.target.checked) setTimeout(doOp, 0); $('opDo').disabled = !e.target.checked };
   L.polygon(VIEN, { color: '#e31b23', weight: 3, dashArray: '8 6', fillColor: '#e31b23', fillOpacity: .07, interactive: false }).addTo(map);
   DUONG.forEach(([ten, p]) => L.marker(p, { interactive: false, icon: L.divIcon({ className: '', iconSize: null, html: `<span class="duong">${ten}</span>` }) }).addTo(map));
   TOA.forEach(t => { const m = L.marker(VT[t.m], { icon: L.divIcon({ className: '', iconSize: null, html: `<button type="button" class="toa${t.ban ? ' ban' : ''}" aria-pressed="false" aria-label="Tòa ${t.m} ${t.ten}"><b>${t.m}</b><span class="ten"> · ${t.ten}</span></button>` }) }).addTo(map);
@@ -288,7 +308,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  $('bS5').onclick = () => { const t = TOA[0]; if (che === 'mb' && tangDang) chonTang(0); if (che === 've') { if (map) { tuDi = true; map.flyTo(VT.S5, innerWidth < 700 ? 18 : 19, { duration: .8 }) } } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
  // kéo, phóng
  const tro = new Map(); let d0 = 0, k0 = 1, dich = 0;
- st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu,#tang,#tangTb')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
+ st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu,#tang,#tangTb,.op')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
   if (tro.size === 2) { const [a, b] = [...tro.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = k } });
  st.addEventListener('pointermove', e => { if (!tro.has(e.pointerId)) return; const p = tro.get(e.pointerId), r = st.getBoundingClientRect();
   if (tro.size === 1) { tx += e.clientX - p[0]; ty += e.clientY - p[1]; dich += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); gioi(); ap() }
