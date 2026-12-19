@@ -1,10 +1,10 @@
-// Sa bàn 3D Heritage West Lake trên ảnh vệ tinh Esri.
+// Sa bàn 3D Heritage West Lake trên ảnh vệ tinh Esri. Góc nhìn mặc định từ tây bắc nhìn về Hồ Tây.
 // Khối 3 tòa (T1 căn hộ, SOHO, văn phòng) dò theo mái nhà trên ảnh vệ tinh Esri, đã bù độ nghiêng ảnh chụp (tổng 3 khối ≈ 47,5% của 8.971 m² đất, đúng mật độ xây dựng công bố).
 // Ranh khu đất là minh họa (bao quanh 3 khối cho đủ 8.971 m²). 25 tầng nổi: tầng 1 cao minh họa 5,4 m, tầng trên 3,3 m. Chủ đầu tư không công bố chiều cao tầng.
 // Nạp three qua bản +esm của jsDelivr: không cần importmap (iPhone iOS cũ chưa hỗ trợ importmap).
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
-import { toNuoc } from '/assets/mat-nuoc.js?v=14';
+import { toNuoc } from '/assets/mat-nuoc.js?v=15';
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
 const RAD = Math.PI / 180, RR = 20037508.342789244, FH = 3.3, NT = 25, DE1 = 5.4, SODE = 1;
 export const caoDo = n => n <= 1 ? 0 : DE1 + (n - 2) * FH;          // mặt sàn tầng n
@@ -43,7 +43,7 @@ function chuDat(t, goc, cao = 8) {   // tên đường nằm trên mặt đất
   const me = new THREE.Mesh(new THREE.PlaneGeometry(cao * c.width / c.height, cao), new THREE.MeshBasicMaterial({ map: m, transparent: true, depthWrite: false, toneMapped: false }));
   me.rotation.x = -Math.PI / 2; me.renderOrder = 3; let a = -goc * RAD;
   const len = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
-  if (len.x * .78 + len.z * -.5 > 0) a += Math.PI;   // đầu chữ quay xa camera mặc định để đọc xuôi
+  if (len.x * -.72 + len.z * -.58 > 0) a += Math.PI;   // đầu chữ quay xa camera mặc định để đọc xuôi
   const g = new THREE.Group(); g.rotation.y = a; g.add(me); return g;
 }
 
@@ -104,7 +104,7 @@ export function taoCanh(box, K, { onToa }) {
     const s = chu(ten, { cao: 7, nen: 'rgba(227,27,35,.95)' }); t.g.remove(t.nhanT); t.nhanT = s; s.position.set(t.gx, caoDo(i + 1) + 8, t.gz); t.g.add(s); can() };
   // ---- camera ----
   const nhin = (ma, nhanh, yT) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 30, d = (t ? 230 : 360) * Math.max(1, 1.7 / (W() / H()));
-    const toi = new THREE.Vector3(cx, yT ?? (t ? 40 : 30), cz), tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
+    const toi = new THREE.Vector3(cx, yT ?? (t ? 40 : 30), cz), tu = new THREE.Vector3(cx - d * .72, d * .6, cz - d * .58);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };

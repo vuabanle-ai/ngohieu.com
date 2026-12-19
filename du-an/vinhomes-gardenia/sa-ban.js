@@ -4,7 +4,7 @@
 // Căn thông tầng (duplex) lấy mã theo tầng dưới: A1-0412 gồm tầng 4 và 5.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=14';
+import { toNuoc } from '/assets/mat-nuoc.js?v=15';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const so = v => Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const MAU = { SH: '#f6ea8c', LK: '#f2b062', SL: '#a5ec8b', BT: '#62c777' }, MAI = { SH: '#4b7f96', LK: '#c4734a', SL: '#8c4a3d', BT: '#6f3a30' }, TANG = { SH: ['4,5 tầng', 15.4], LK: ['4 tầng', 13.2], SL: ['3 tầng', 10.2], BT: ['3 tầng', 10.2] };
