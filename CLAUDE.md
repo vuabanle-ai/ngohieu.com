@@ -165,3 +165,10 @@
 - Hàng chuyển nhượng, CHECK ĐL HUONG chưa có tab, chưa có quy-hang.json, không ghi giá (giá trên các trang môi giới không có ngày, không dùng).
 - Hồ Tây đã thêm vào mảng HO của assets/mat-nuoc.js (phần phía tây, dò ở z15 nên mép bờ lệch được khoảng 10–20 m; có thời gian thì dò lại mép bờ quanh Lạc Long Quân ở z17).
 - Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa có địa điểm, giờ mở cửa đã kiểm chứng trong dự án (Google Maps có Tiktak Coworking tầng 11, 12 tòa Heritage; vietnamhouse ghi gym King Fitness).
+
+## Le Grand Jardin Sài Đồng (20/12/2026)
+- Trang du-an/Le-Grand-Jardin-Sai-Dong: sa bàn 3D (canh-3d.js) trên ảnh vệ tinh Esri. Khối 9 tòa trong `toa.json` lấy theo nhà OpenStreetMap (G1 – G3 vát góc theo dáng elip trên mặt bằng chủ đầu tư; G4, G5 chia đôi khối nhà "G4&5" của OSM, G4 phía phố Nguyễn Lam). Ranh = vùng landuse "Le Grand Jardin" của OSM. Chiều cao tầng minh họa (tầng 1 4,5 m, tầng căn hộ 3,3 m).
+- Tầng: 1 (thương mại), 2 … 12, 12A, 14, 15 (bảng `TANG` trong index.html). Căn hộ tầng 2 – 15: L1, L2, G1 – G3 10 căn/tầng; L3, L4 9 căn; G4, G5 6 căn → 532 + 588 = 1.120 căn, khớp số chủ đầu tư.
+- `CAN` trong index.html: mã căn, loại, DT tim tường / thông thủy chép từ mặt bằng tầng điển hình (ảnh gốc 2482px trên datxanhmienbac.com.vn, lấy thẳng không lưu bản sao; L4 chỉ có bản 1214px trên chungcusaidong.net, số đọc ở mức phóng to 3x).
+- Chưa có nguồn bảng hàng (CHECK ĐL HUONG chưa có tab), dự án đã bàn giao từ 12/2020 → hàng chuyển nhượng, không điền giá. Hồ Trung Tâm (vườn hoa Sài Đồng) và kênh Vinhomes Riverside phía bắc đã thêm vào HO của mat-nuoc.js.
+- Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa xác minh được cửa hàng đang hoạt động trong khối đế các tòa.
