@@ -30,7 +30,47 @@ const TOA = [
 ];
 const KHAC = [['C5', 65.8, 22.6], ['C2', 31.1, 31.3], ['C3', 34.8, 43.9], ['S1', 34.5, 54.5], ['S2', 34.7, 65.2], ['S5', 74.7, 52.6], ['S6', 77.6, 62.6], ['S7', 81.5, 72.1]];
 
-let Q = { available: {}, check: {}, sold: {} }, CAN = {}, toa = 'S3', che = 'bt', tap = null, chon = null, LC = null;
+let Q = { available: {}, check: {}, sold: {} }, CAN = {}, toa = 'S3', che = '3d', tap = null, chon = null, LC = null;
+// ---- sa bàn 3D trên ảnh vệ tinh (canh-3d.js): chọn tòa, chọn tầng, mặt bằng tầng ----
+let S3D = null, dang3d = false, tang3d = null;
+const TIM = id => TOA.find(x => x.id === id);
+const mbTang = (t, f) => t.id === 'S4' ? t.mb[f === '12A' ? 1 : 0] : t.id === 'C7' ? t.mb[parseInt(f) <= 10 ? 0 : 1] : t.mb[0];
+function mau3d() {
+  if (!S3D) return; const m = {};
+  for (const t of TOA) { const o = m[t.id] = {};
+    for (const [f] of t.tang) { const ds = Object.values(CAN).filter(k => k.t === t && k.tang === f);
+      o[f] = tap ? (ds.some(k => tap.has(k.ma)) ? 'loc' : 'mo') : ds.some(k => k.st === 'con') ? 'con' : ds.some(k => k.st === 'check') ? 'check' : ds.length && ds.every(k => k.st === 'ban') ? 'ban' : '' } }
+  S3D.mau(m);
+}
+function nav3d() {
+  const t = TIM(toa), nav = $('tangNav'); if (che !== '3d' || !t) { nav.hidden = true; return }
+  $('tangTen').textContent = t.id; nav.hidden = false;
+  $('tangDs').innerHTML = [...t.tang].reverse().map(([f]) => { const n = Object.values(CAN).filter(k => k.t === t && k.tang === f && (k.st === 'con' || k.st === 'check') && (!tap || tap.has(k.ma))).length;
+    return `<button type="button" data-tang="${f}" aria-pressed="${tang3d === f}">${f.replace(/^0/, '')}${n ? `<i>${n}</i>` : ''}</button>` }).join('');
+  const b = $('tangDs').querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({ block: 'nearest' });
+}
+function mbt3d() {
+  const t = TIM(toa), f = tang3d, p = $('mbt'); if (che !== '3d' || !t || !f) { p.hidden = true; return }
+  const ds = t.tang.find(x => x[0] === f)[1], mb = mbTang(t, f);
+  $('mbtTen').textContent = `${t.id} ${t.ten} · Tầng ${f.replace(/^0/, '')}`;
+  $('mbtCan').innerHTML = ds.map(u => { const k = CAN[`${t.id}-${f}-${u[0]}`];
+    const cls = [k.st !== 'ngoai' ? k.st : '', chon === k.ma ? 'chon' : '', tap && !tap.has(k.ma) ? 'mo' : ''].join(' ').trim();
+    return `<button type="button" class="${cls}" data-ma="${k.ma}" aria-label="Căn ${k.ma}, ${TEN_TT[k.st]}">${k.ma}<small>${k.gia ? ty(k.gia) : (LOAI[k.loai] || k.loai) + ' · ' + m2(k.dt)}</small></button>` }).join('');
+  $('mbtHinh').innerHTML = mb ? `<a href="img/${mb[0]}" target="_blank" rel="noopener"><img src="img/${mb[0]}" alt="${esc(mb[1])} tòa ${t.id} ${t.ten}" draggable="false"></a><p>${esc(mb[1])} · bấm ảnh để phóng to</p>` : '<p>Tòa này chưa có ảnh mặt bằng tầng đủ nét của chủ đầu tư.</p>';
+  p.hidden = false;
+}
+function chonTang(f) { tang3d = f; if (S3D) { if (f) S3D.tang(toa, f); else S3D.chon(toa) } nav3d(); mbt3d() }
+function mo3d() {
+  if (S3D || dang3d) return; dang3d = true;
+  Promise.all([import('./canh-3d.js?v=1'), fetch('canh.json?v=1').then(r => r.json())]).then(([m, K]) => {
+    const DS = Object.fromEntries(TOA.map(t => [t.id, { ten: t.ten, tang: t.tang.map(x => x[0]) }]));
+    S3D = m.taoCanh($('v3d'), K, DS, {
+      onToa: id => { if (!id) return; if (!TIM(id)) { $('loi3d').textContent = `Tòa ${id} chưa có tài liệu bán hàng.`; $('loi3d').hidden = false; clearTimeout(mo3d.t); mo3d.t = setTimeout(() => $('loi3d').hidden = true, 2500); return }
+        toa = id; tang3d = null; S3D.chon(id); ve() },
+      onTang: (id, f) => { toa = id; chonTang(f); ve() } });
+    mau3d(); S3D.chay(che === '3d'); if (tang3d) S3D.tang(toa, tang3d); else if (toa && location.hash) S3D.chon(toa);
+  }).catch(e => { dang3d = false; $('loi3d').textContent = 'Máy chưa mở được sa bàn 3D. Anh chị xem Bảng tầng hoặc Tổng mặt bằng.'; $('loi3d').hidden = false; console.error(e) });
+}
 
 function dung() {
   CAN = {};
@@ -69,14 +109,16 @@ function veMb() {
 function ve() {
   document.querySelectorAll('#sV button').forEach(b => b.classList.toggle('on', b.dataset.v === che));
   document.querySelectorAll('#sT button').forEach(b => b.classList.toggle('on', b.dataset.toa === toa));
-  $('vBt').hidden = che !== 'bt'; $('vTm').hidden = che !== 'tm'; $('vMb').hidden = che !== 'mb'; $('cgiai').hidden = che !== 'bt';
-  if (che === 'bt') veBt(); else if (che === 'tm') veTm(); else veMb();
+  $('vBt').hidden = che !== 'bt'; $('vTm').hidden = che !== 'tm'; $('vMb').hidden = che !== 'mb'; $('v3d').hidden = che !== '3d'; $('cgiai').hidden = che !== 'bt' && che !== '3d';
+  $('g3').classList.toggle('la3d', che === '3d'); if (S3D) S3D.chay(che === '3d');
+  if (che === 'bt') veBt(); else if (che === 'tm') veTm(); else if (che === 'mb') veMb(); else { mo3d(); mau3d(); }
+  nav3d(); mbt3d();
 }
 
 // ---- thẻ căn ----
 function mo(ma, cuon) {
   const k = CAN[ma]; if (!k) return;
-  chon = ma; if (toa !== k.t.id || che !== 'bt') { toa = k.t.id; che = 'bt' } ve();
+  chon = ma; if (che === '3d') { toa = k.t.id; tang3d = k.tang; if (S3D) S3D.tang(toa, tang3d) } else if (toa !== k.t.id || che !== 'bt') { toa = k.t.id; che = 'bt' } ve();
   const b = $('vBt').querySelector(`[data-ma="${ma}"]`); if (b) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const tag = $('cTag'); tag.className = 'tag ' + k.st; tag.textContent = TEN_TT[k.st];
   $('cMa').textContent = ma;
@@ -99,8 +141,10 @@ function veDs() {
 $('sT').innerHTML = TOA.map(t => `<button type="button" data-toa="${t.id}">${t.id}</button>`).join('');
 document.addEventListener('click', e => {
   const v = e.target.closest('#sV button'); if (v) { che = v.dataset.v; return ve() }
-  const t = e.target.closest('[data-toa]'); if (t) { toa = t.dataset.toa; if (t.classList.contains('pin')) che = 'bt'; return ve() }
-  const c = e.target.closest('#vBt [data-ma]'); if (c) return mo(c.dataset.ma);
+  const t = e.target.closest('[data-toa]'); if (t) { toa = t.dataset.toa; tang3d = null; if (t.classList.contains('pin')) che = 'bt'; if (che === '3d' && S3D) S3D.chon(toa); return ve() }
+  const tg = e.target.closest('#tangDs [data-tang]'); if (tg) return chonTang(tg.dataset.tang === tang3d ? null : tg.dataset.tang);
+  if (e.target.closest('#mbtX')) return chonTang(null);
+  const c = e.target.closest('#vBt [data-ma], #mbtCan [data-ma]'); if (c) return mo(c.dataset.ma);
   const d = e.target.closest('#ds [data-ma]'); if (d) { mo(d.dataset.ma); scrollTo({ top: 0, behavior: 'smooth' }) }
 });
 $('srch').addEventListener('submit', e => {
@@ -113,8 +157,9 @@ fetch('quy-hang.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch((
   if (d) Q = { available: d.available || {}, check: d.check || {}, sold: d.sold || {} };
   dung(); ve(); veDs();
   if (window.LocCan) LC = LocCan.tao({ khung: '#g3', can: () => LocCan.tuQuy(Q, ma => { const k = CAN[ma]; return k ? { loai: k.loai, tang: k.tang, dt: k.dt } : {} }),
-    chon: ma => mo(ma), loc: s => { tap = s; if (s && s.size) { const m = [...s][0]; if (CAN[m] && CAN[m].t.id !== toa) toa = CAN[m].t.id; che = 'bt' } ve() } });
+    chon: ma => mo(ma), loc: s => { tap = s; if (s && s.size) { const m = [...s][0]; if (CAN[m] && CAN[m].t.id !== toa) { toa = CAN[m].t.id; tang3d = null; if (che === '3d' && S3D) S3D.chon(toa) } if (che !== '3d') che = 'bt' } ve() } });
   const h = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if (CAN[h]) mo(h); else if (TOA.some(t => t.id === h)) { toa = h; ve() }
+  else { const m = h.match(/^([CS]\d)-(\d{1,2}A?)$/); if (m && TIM(m[1])) { toa = m[1]; const f = m[2].padStart(m[2].length > 2 ? 3 : 2, '0'); if (TIM(toa).tang.some(x => x[0] === f)) chonTang(f); ve() } }
 });
 dung(); ve();
 })();

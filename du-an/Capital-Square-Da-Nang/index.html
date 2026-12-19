@@ -9,8 +9,8 @@
 </script><!-- /GA4 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capital Square Đà Nẵng: bảng hàng, mặt bằng tầng, quỹ căn</title>
-<meta name="description" content="Capital Square Đà Nẵng bên sông Hàn: bảng hàng tòa S3 Broadway Place, bảng tầng 6 tòa, mặt bằng căn hộ, chính sách bán hàng.">
+<title>Capital Square Đà Nẵng: sa bàn 3D, bảng hàng, mặt bằng tầng</title>
+<meta name="description" content="Sa bàn 3D Capital Square Đà Nẵng trên ảnh vệ tinh sông Hàn: chọn tòa, chọn tầng, mặt bằng tầng, bảng hàng S3 Broadway Place, lọc căn.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cgiai{position:absolute;z-index:2;left:10px;bottom:10px;display:flex;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.95);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;pointer-events:none;max-width:calc(100% - 20px)}
 .cgiai i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}
 .ngan{display:none}.bc-san{isolation:isolate}.cgiai[hidden]{display:none}
+/* 3D */
+#g3.la3d{background:linear-gradient(#6fa9d6,#dbe4ea 46%)}
+#v3d{padding:0;overflow:hidden;touch-action:none}#v3d canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;outline:0}
+#loi3d{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:4;margin:0;background:rgba(29,32,35,.92);color:#fff;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600}
+#tangNav{position:absolute;right:10px;top:64px;bottom:56px;z-index:4;width:62px;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}#tangNav[hidden]{display:none}
+#tangNav b{font-size:12.5px;text-align:center;padding:6px 2px 4px;border-bottom:1px solid var(--line)}#tangNav div{overflow-y:auto;display:flex;flex-direction:column;padding:4px;gap:2px;overscroll-behavior:contain}
+#tangNav button{position:relative;border:0;background:none;border-radius:8px;min-height:32px;font-weight:700;font-size:14px;flex:none;padding:0 14px 0 4px}#tangNav button:hover{background:#eceef0}#tangNav button[aria-pressed=true]{background:var(--mr);color:#fff}
+#tangNav button i{position:absolute;right:2px;top:7px;min-width:17px;height:17px;line-height:17px;border-radius:9px;background:var(--con);color:#fff;font-style:normal;font-size:10.5px;text-align:center}
+#mbt{position:absolute;left:10px;top:64px;bottom:56px;z-index:4;width:min(520px,calc(100% - 96px));background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden}#mbt[hidden]{display:none}
+#mbt .d{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line)}#mbt .d b{flex:1;font-size:15px}#mbt .x{width:40px;height:40px;border:0;border-radius:50%;background:#eceef0;font-size:22px;line-height:1}
+#mbt .th{overflow-y:auto;padding:10px 12px;overscroll-behavior:contain}
+#mbtCan{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px}
+#mbtCan button{min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13px;font-weight:700;line-height:1.15;padding:3px 4px;text-align:center}#mbtCan button small{display:block;font-size:11.5px;font-weight:500;color:var(--mut)}
+#mbtCan button.con{background:var(--con);border-color:var(--con);color:#fff}#mbtCan button.con small{color:#e4f4e9}#mbtCan button.check{background:var(--chk);border-color:var(--chk);color:#2b2100}#mbtCan button.check small{color:#4a3a00}
+#mbtCan button.ban{background:#b4b7bb;border-color:#b4b7bb}#mbtCan button.ban small{color:#3a3d40}#mbtCan button.chon{outline:3px solid var(--mr);outline-offset:1px}#mbtCan button.mo{opacity:.35}
+#mbtHinh img{display:block;width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}#mbtHinh p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:700px){#tangNav{top:174px;width:54px;bottom:auto;max-height:calc(53% - 180px)}#mbt{left:6px;right:6px;width:auto;top:auto;bottom:6px;height:46%}#mbtCan{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}#g3.la3d .cgiai{display:none}}
 @media(max-width:700px){.seg button{padding:0 9px;font-size:13.5px;min-width:40px}.top{padding:8px 10px}.brand b{font-size:14px;white-space:nowrap}.brand span,.upd{display:none}.zl{margin-left:auto;padding:0 12px}.dai{display:none}.ngan{display:inline}.vw{padding-top:112px}.bt th{top:-112px}.cgiai{gap:8px;font-size:12px}}
 /* thông tin */
 .bc-tt>section{max-width:1240px;margin:0 auto;padding:20px}
@@ -86,9 +103,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <link rel="canonical" href="https://choduan.com/du-an/Capital-Square-Da-Nang/">
 <meta name="robots" content="max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://choduan.com/du-an/Capital-Square-Da-Nang/"><meta property="og:title" content="Capital Square Đà Nẵng: bảng hàng, mặt bằng tầng, quỹ căn"><meta property="og:description" content="Capital Square Đà Nẵng bên sông Hàn: bảng hàng tòa S3 Broadway Place, bảng tầng 6 tòa, mặt bằng căn hộ, chính sách bán hàng.">
+<meta property="og:url" content="https://choduan.com/du-an/Capital-Square-Da-Nang/"><meta property="og:title" content="Capital Square Đà Nẵng: sa bàn 3D, bảng hàng, mặt bằng tầng"><meta property="og:description" content="Sa bàn 3D Capital Square Đà Nẵng trên ảnh vệ tinh sông Hàn: chọn tòa, chọn tầng, mặt bằng tầng, bảng hàng S3 Broadway Place, lọc căn.">
 <meta property="og:image" content="https://choduan.com/du-an/Capital-Square-Da-Nang/anh-capital-square.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Capital Square Đà Nẵng", "alternateName": ["Capital Square 3 Broadway Place"], "description": "Capital Square Đà Nẵng bên sông Hàn: bảng hàng tòa S3 Broadway Place, bảng tầng 6 tòa, mặt bằng căn hộ, chính sách bán hàng.", "image": "https://choduan.com/du-an/Capital-Square-Da-Nang/anh-capital-square.jpg", "url": "https://choduan.com/du-an/Capital-Square-Da-Nang/", "address": {"@type": "PostalAddress", "addressLocality": "Ngô Quyền, An Hải, Đà Nẵng", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Capital Square Đà Nẵng", "alternateName": ["Capital Square 3 Broadway Place"], "description": "Sa bàn 3D Capital Square Đà Nẵng trên ảnh vệ tinh sông Hàn: chọn tòa, chọn tầng, mặt bằng tầng, bảng hàng S3 Broadway Place, lọc căn.", "image": "https://choduan.com/du-an/Capital-Square-Da-Nang/anh-capital-square.jpg", "url": "https://choduan.com/du-an/Capital-Square-Da-Nang/", "address": {"@type": "PostalAddress", "addressLocality": "Ngô Quyền, An Hải, Đà Nẵng", "addressCountry": "VN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Capital Square Đà Nẵng", "item": "https://choduan.com/du-an/Capital-Square-Da-Nang/"}]}</script>
 <!-- /SEO -->
 </head>
@@ -101,13 +118,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <div class="bc-san" id="sanKhau">
  <div id="g3" aria-label="Sa bàn Capital Square Đà Nẵng">
-  <div class="vw" id="vBt"></div>
+  <div class="vw" id="v3d" aria-label="Sa bàn 3D trên ảnh vệ tinh: bấm tòa rồi chọn tầng"><p id="loi3d" hidden></p></div>
+  <div class="vw" id="vBt" hidden></div>
   <div class="vw" id="vTm" hidden><div class="tm" id="tm"><img src="tong-mat-bang.jpg" width="1700" height="1572" alt="Tổng mặt bằng Capital Square Đà Nẵng bên sông Hàn" draggable="false"></div></div>
   <div class="vw" id="vMb" hidden></div>
   <div class="dk">
-   <div class="seg" id="sV" role="group" aria-label="Kiểu xem"><button type="button" data-v="bt" class="on">Bảng tầng</button><button type="button" data-v="tm"><span class="dai">Tổng mặt bằng</span><span class="ngan">Tổng MB</span></button><button type="button" data-v="mb"><span class="dai">Mặt bằng tầng</span><span class="ngan">MB tầng</span></button></div>
+   <div class="seg" id="sV" role="group" aria-label="Kiểu xem"><button type="button" data-v="3d" class="on">3D</button><button type="button" data-v="bt">Bảng tầng</button><button type="button" data-v="tm"><span class="dai">Tổng mặt bằng</span><span class="ngan">Tổng MB</span></button><button type="button" data-v="mb"><span class="dai">Mặt bằng tầng</span><span class="ngan">MB tầng</span></button></div>
    <div class="seg" id="sT" role="group" aria-label="Chọn tòa"></div>
   </div>
+  <nav id="tangNav" hidden aria-label="Chọn tầng"><b id="tangTen">Tầng</b><div id="tangDs"></div></nav>
+  <div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen"></b><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng tầng">×</button></div><div class="th"><div id="mbtCan"></div><div id="mbtHinh"></div></div></div>
   <div class="cgiai" id="cgiai"><span><i style="background:var(--con)"></i>Còn hàng</span><span><i style="background:var(--chk)"></i>Check admin</span><span><i style="background:#b4b7bb"></i>Đã bán</span><span><i style="background:#fff"></i>Chưa có giá</span></div>
  </div>
 </div>
@@ -185,7 +205,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=1"></script>
-<script src="sa-ban.js?v=1"></script>
+<script src="sa-ban.js?v=2"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=6"></script>
