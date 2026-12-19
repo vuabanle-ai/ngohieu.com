@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tq .luoi li b{color:var(--mr);margin-right:6px}
 .tq .cho{border:1px dashed #b9bdc1;border-radius:10px;padding:12px 14px;background:#fafafa}
 .tq table.bg{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.bg td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}.tq table.bg td:first-child{font-weight:600;width:44%}
-#tangNav{position:absolute;right:12px;top:132px;bottom:64px;z-index:6;width:64px;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden}
+#tangNav{position:absolute;right:12px;top:150px;bottom:64px;z-index:6;width:64px;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden}
 #tangNav[hidden]{display:none}
 #tangNav b{font-size:12px;text-align:center;padding:6px 2px 4px;border-bottom:1px solid var(--line)}
 #tangNav div{overflow-y:auto;display:flex;flex-direction:column;padding:4px;gap:2px}
@@ -60,17 +60,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 #mbt p{margin:0 14px 6px;font-size:13px;color:var(--mut)}
 #mbt img{display:block;width:100%;height:auto;max-height:min(52vh,360px);object-fit:contain;background:#f4f5f6;cursor:zoom-in}
 #stage.mt .chu{display:none}
-@media(max-width:700px){#tangNav{top:118px;width:54px;bottom:auto;max-height:calc(100% - 132px - 46vh)}#mbt{left:6px;right:6px;width:auto;bottom:6px}#mbt img{max-height:30vh}}
+@media(max-width:700px){#tangNav{top:200px;width:66px;bottom:auto;max-height:calc(100% - 214px - 30vh)}#tangNav button[data-i="0"]{font-size:11px}#tangNav .tt button{min-height:26px;padding:0}#mbt{left:6px;right:6px;width:auto;bottom:6px}#mbt img{max-height:30vh}}
 #xem{position:fixed;inset:0;z-index:2000;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:16px}
 #xem[hidden]{display:none}
 #xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}
 #xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
 #xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
-#tangNav .tt{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;border-bottom:1px solid var(--line)}#tangNav .tt button{min-height:28px;font-size:13px}
+#tangNav .tt{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;border-bottom:1px solid var(--line);flex:none}#tangNav .tt button[aria-pressed=true]{background:#1d2023;color:#fff}#tangNav .tt button{min-height:28px;font-size:13px}
 .dsc li.on{background:#ffe08a;border-radius:4px}
 .dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
 .dsc li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0}.dsc li b{font-weight:600}
-@media(max-width:700px){.dsc{grid-template-columns:repeat(2,1fr);max-height:16vh;overflow:auto}}
+@media(max-width:700px){.dsc{grid-template-columns:1fr;max-height:18vh;overflow:auto;font-size:12.5px}}
 .tq table.mb{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.mb th,.tq table.mb td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.tq table.mb th{font-size:13.5px;color:var(--mut);font-weight:600}
 .tq .cuon{overflow-x:auto}
 </style>
