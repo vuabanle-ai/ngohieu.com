@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "16:26 19/12/2026",
+"updated": "16:31 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -21,6 +21,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "VSR",
 "Đất Việt"
 ],
@@ -494,7 +495,8 @@
 },
 "KĐ6-101": {
 "src": [
-"MD Land"
+"MD Land",
+"VSL"
 ],
 "loai": "BTSL - Shop",
 "dt": "150",
@@ -836,7 +838,8 @@
 },
 "KĐ7-98": {
 "src": [
-"MD Land"
+"MD Land",
+"VSL"
 ],
 "loai": "BTSL - Shop",
 "dt": "150",
@@ -2617,7 +2620,8 @@
 },
 "VTĐ-11": {
 "src": [
-"MD Land"
+"MD Land",
+"VSL"
 ],
 "loai": "Liền kề",
 "dt": "75",
@@ -3561,7 +3565,8 @@
 },
 "VX3-38": {
 "src": [
-"Mayhomes"
+"Mayhomes",
+"VSL"
 ],
 "loai": "Biệt thự song lập",
 "dt": "144.0",
@@ -3699,7 +3704,8 @@
 },
 "VX3-70": {
 "src": [
-"MD Land"
+"MD Land",
+"VSL"
 ],
 "loai": "BTSL",
 "dt": "144",
@@ -4144,7 +4150,8 @@
 "VX5-18": {
 "src": [
 "Queen Land",
-"VHS"
+"VHS",
+"VSL"
 ],
 "loai": "Biệt thự song lập",
 "dt": "144.0",
@@ -4181,7 +4188,8 @@
 },
 "VX5-24": {
 "src": [
-"Queen Land"
+"Queen Land",
+"VSL"
 ],
 "loai": "Biệt thự song lập",
 "dt": "144.0",
@@ -4212,7 +4220,8 @@
 },
 "VX5-54": {
 "src": [
-"Mayhomes"
+"Mayhomes",
+"VSL"
 ],
 "loai": "Biệt thự song lập",
 "dt": "144.0",
@@ -5335,6 +5344,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -5431,6 +5441,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -5527,6 +5538,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -5623,6 +5635,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -5719,6 +5732,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -5804,7 +5818,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Queen Land, Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Queen Land, Tân Thời Đại, VSL bôi đỏ"
 },
 "KĐ-272": {
 "src": [
@@ -5821,6 +5835,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -5922,6 +5937,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -6023,6 +6039,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -6124,6 +6141,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -6225,6 +6243,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -6321,6 +6340,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH Xẻ Khe",
@@ -6504,7 +6524,8 @@
 "Mayhomes",
 "SSM",
 "Tân Hương Phát",
-"VHS"
+"VHS",
+"VSL"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "153.0",
@@ -6621,7 +6642,8 @@
 },
 "NT1-51": {
 "src": [
-"Bighomes"
+"Bighomes",
+"VSL"
 ],
 "loai": "BTSL",
 "dt": "141.0",
@@ -6848,6 +6870,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -6948,6 +6971,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -7032,7 +7056,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land, Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng MD Land, Tân Thời Đại, VSL bôi đỏ"
 },
 "SB-25": {
 "src": [
@@ -7049,6 +7073,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -7150,6 +7175,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -7251,6 +7277,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -7594,6 +7621,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -7793,7 +7821,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Home Plus, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Home Plus, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL bôi đỏ"
 },
 "VX3-98": {
 "src": [
@@ -7821,6 +7849,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -8101,6 +8130,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8180,6 +8210,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8268,6 +8299,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8375,6 +8407,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8481,6 +8514,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8582,6 +8616,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8683,6 +8718,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8795,6 +8831,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -8908,6 +8945,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -9024,6 +9062,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -9119,6 +9158,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -9214,6 +9254,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -9309,6 +9350,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
+"VSL",
 "Đất Việt"
 ],
 "loai": "SH",
