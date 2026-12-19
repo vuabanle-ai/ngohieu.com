@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:51 19/12/2026",
+"updated": "11:56 19/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -4246,10 +4246,18 @@
 "src": [
 "VSR"
 ],
-"quy": "Độc quyền VSR",
 "loai": "Liền kề",
 "dt": "65,1",
-"tcbg": "Thô"
+"dtxd": "194.2",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 9244989106,
+"bg": {
+"tttd": 9199000000,
+"tts": 8507000000,
+"vay": 9521000000
+},
+"quy": "Độc quyền VSR"
 },
 "TL14-127": {
 "src": [
