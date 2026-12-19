@@ -224,13 +224,13 @@ def page(b, others):
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 {CSS}
 <script src="/assets/chong-copy.js?v=1"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="logo" href="/"><img src="/assets/logo-icon.png" width="34" height="34" alt="Chợ Dự Án" style="width:34px;height:34px;border-radius:10px;flex-shrink:0"><span>Chợ Dự Án<small>choduan.com</small></span></a>
+ <a class="logo" href="/"><img src="/assets/logo-icon.png" width="48" height="48" alt="Chợ Dự Án" style="width:48px;height:48px;border-radius:13px;flex-shrink:0"><span>Chợ Dự Án<small>choduan.com</small></span></a>
  <nav class="menu" aria-label="Menu chính"><a class="on" href="/du-an/">Dự án</a><a href="/gui-ban-cho-thue/">Gửi bán/cho thuê</a></nav>
  <a class="btn red" href="{sab}">Mở sa bàn</a>
 </div></header>
