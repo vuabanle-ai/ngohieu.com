@@ -26,6 +26,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stage.mb #ve{display:none}#stage:not(.mb) #mbg{display:none}#stage:not(.mb){cursor:default}
 #ve .leaflet-marker-icon{background:none;border:0}
 #ve .toa{position:absolute}
+#ve.gon .toa{font-size:11.5px;padding:5px 8px;border-width:1.5px}
+#ve.gon .toa:not(.ban) .ten{display:none}
+#ve.gon .duong{font-size:10.5px}
 .duong{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font:600 12px/1 "Be Vietnam Pro",system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
 .nut button[aria-pressed=true]{background:#1d2023;color:#fff}
 .toa{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;background:rgba(29,32,35,.82);color:#fff;font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:7px 11px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.45)}
@@ -232,21 +235,26 @@ button{font:inherit;color:inherit;cursor:pointer}
  $('tomX').onclick = () => { $('tom').hidden = true; TOA.forEach(o => { o.b.setAttribute('aria-pressed', 'false'); if (o.v) o.v.setAttribute('aria-pressed', 'false') }) };
  const datChe = c => { che = c; st.classList.toggle('mb', c === 'mb'); $('bVe').setAttribute('aria-pressed', c === 've'); $('bVua').setAttribute('aria-pressed', c === 'mb');
   if (c === 'mb') vua(); else moVe() };
- const vuaVe = () => map && map.fitBounds(VIEN, { padding: innerWidth < 700 ? [20, 20] : [90, 90], maxZoom: 18 });
+ let tuDi = false; // khách đã tự kéo, phóng thì không tự canh lại
+ const vuaVe = () => { if (!map) return; map.invalidateSize(); const r = $('ve').getBoundingClientRect(), hep = r.width < 700;
+  // điện thoại: chừa chỗ thanh tiêu đề phía trên và thẻ tòa phía dưới
+  map.fitBounds(VIEN, { paddingTopLeft: hep ? [14, 150] : [90, 110], paddingBottomRight: hep ? [14, 60] : [90, 90], maxZoom: 18 }); tuDi = false; gon() };
+ const gon = () => { if (map) $('ve').classList.toggle('gon', $('ve').getBoundingClientRect().width < 700 || map.getZoom() < 17.5) };
  const moVe = async () => { if (map) { map.invalidateSize(); return }
   if (!window.L) await new Promise((ok, loi) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = ok; sc.onerror = loi; document.head.append(sc) });
   const { lopVeTinh } = await import('/assets/mat-nuoc.js?v=12');
   map = L.map('ve', { zoomControl: false, attributionControl: true, minZoom: 13, maxZoom: 20, zoomSnap: .25 });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
-  vuaVe();
+  vuaVe(); map.on('zoomend', gon); map.on('dragstart', () => tuDi = true); map.on('zoomstart', e => { if (e.originalEvent || tuDi) tuDi = true });
+  new ResizeObserver(() => { if (che === 've') { if (tuDi) map.invalidateSize(); else vuaVe() } }).observe($('ve')); setTimeout(vuaVe, 400);
   lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 20, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
   L.polygon(VIEN, { color: '#e31b23', weight: 3, dashArray: '8 6', fillColor: '#e31b23', fillOpacity: .07, interactive: false }).addTo(map);
   DUONG.forEach(([ten, p]) => L.marker(p, { interactive: false, icon: L.divIcon({ className: '', iconSize: null, html: `<span class="duong">${ten}</span>` }) }).addTo(map));
-  TOA.forEach(t => { const m = L.marker(VT[t.m], { icon: L.divIcon({ className: '', iconSize: null, html: `<button type="button" class="toa${t.ban ? ' ban' : ''}" aria-pressed="false">${t.m} · ${t.ten}</button>` }) }).addTo(map);
+  TOA.forEach(t => { const m = L.marker(VT[t.m], { icon: L.divIcon({ className: '', iconSize: null, html: `<button type="button" class="toa${t.ban ? ' ban' : ''}" aria-pressed="false" aria-label="Tòa ${t.m} ${t.ten}"><b>${t.m}</b><span class="ten"> · ${t.ten}</span></button>` }) }).addTo(map);
    m.on('click', () => chon(t)); t.v = m.getElement() && m.getElement().querySelector('button') }) };
  $('bVe').onclick = () => { if (che === 've') vuaVe(); else datChe('ve') };
  $('bVua').onclick = () => { if (che === 'mb') vua(); else datChe('mb') };
- $('bS5').onclick = () => { const t = TOA[0]; if (che === 've') { map && map.flyTo(VT.S5, 19, { duration: .8 }) } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
+ $('bS5').onclick = () => { const t = TOA[0]; if (che === 've') { if (map) { tuDi = true; map.flyTo(VT.S5, innerWidth < 700 ? 18 : 19, { duration: .8 }) } } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
  // kéo, phóng
  const tro = new Map(); let d0 = 0, k0 = 1, dich = 0;
  st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
