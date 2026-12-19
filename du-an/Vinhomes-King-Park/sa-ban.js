@@ -204,7 +204,7 @@ const facade = (() => {
     archWin(x0 + 78, 260, 100, 600, '#f6f2ea', '#4f6272') }
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   // ảnh mặt đứng thật của CĐT, cắt TỪNG CĂN theo đúng thứ tự trên bản vẽ (2 hàng dưới của atlas, ô rộng 128px)
-  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=6';
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.webp?v=7';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -212,7 +212,39 @@ const lots = []; let vtx = 0;
 const byCode = new Map();
 const P_ = [], N_ = [], U_ = [], C_ = [];
 const SLOT = {"LKA": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "SHC": [10, 11, 12, 13, 14, 15], "LKE": [16, 17, 18, 19, 20, 21, 22, 23, 24], "SL1": [25, 26], "SHB": [27, 28, 29, 30], "LKB": [45, 46, 47, 48, 49, 50], "SHD": [39, 40, 41, 42, 43, 44]};   // mẫu → các ô ảnh mặt tiền từng căn, theo thứ tự trái → phải trên mặt đứng CĐT
-const IU = (sl, a, v) => { const r = Math.floor(sl / 30), c = sl % 30; return [(c * 128 + 2 + a * 124) / (CW_ * NCOL), (2 - r) / 3 - 1 / 3 + (.004 + v * .992) / 3, 1] };
+// mặt đứng trước 13 mẫu nhà điển hình trong booklet CĐT (12/2026): mẫu → [hàng, ô đầu, số ô 128px] trong mat-tien.webp
+const MS = {"LKA.11": [0, 0, 2], "LKB.6": [0, 2, 3], "LKA.10B": [0, 5, 3], "SHA.11": [0, 8, 2], "SHB.6": [0, 10, 3], "SHD.9": [0, 13, 3], "LKA.10": [0, 16, 2], "LKE.9": [0, 18, 2], "LKC.8": [0, 20, 3], "SHB.8": [0, 23, 3], "SHD.8A": [0, 26, 3], "SHC.6": [1, 0, 3], "SL1": [1, 3, 8]};
+const MAUINFO = {
+  'LKA.11': ['LKA.11 mẫu B', 'Liền kề 5×12 m · đất 60 m² · sàn 236,5 m²'], 'LKB.6': ['LKB.6 mẫu H', 'Liền kề 10×12 m · đất 120 m² · sàn 277,8 m²'],
+  'LKA.10B': ['LKA.10B mẫu G', 'Liền kề góc 4×12×8×8×5,7 m · đất 88,1 m² · sàn 315,2 m²'], 'SHA.11': ['SHA.11 mẫu B', 'Shophouse 5×12 m · đất 60 m² · sàn 242,5 m²'],
+  'SHB.6': ['SHB.6 mẫu HA', 'Shophouse 10×12 m · đất 120 m² · sàn 302,8 m²'], 'SHD.9': ['SHD.9 mẫu A', 'Shophouse 6×15,25 m · đất 91,5 m² · sàn 430,4 m²'],
+  'LKA.10': ['LKA.10 mẫu A', 'Liền kề 5×12 m · đất 60 m² · sàn 243,9 m²'], 'LKE.9': ['LKE.9 mẫu A', 'Liền kề 5×15 m · đất 75 m² · sàn 300,2 m²'],
+  'LKC.8': ['LKC.8 mẫu HA', 'Liền kề 9×16 m · đất 144 m² · sàn 387,1 m²'], 'SHB.8': ['SHB.8 mẫu A', 'Shophouse 6×12 m · đất 72 m² · sàn 290,7 m²'],
+  'SHD.8A': ['SHD.8A mẫu A', 'Shophouse 6×15,25 m · đất 91,5 m² · sàn 425,8 m²'], 'SHC.6': ['SHC.6 mẫu A', 'Shophouse 6×18 m · đất 108 m² · sàn 417,9 m²'],
+  'SL1': ['SL1 - SL1M', 'Biệt thự song lập 9×20,6 m · đất 184,9 m² · sàn 427,3 m²'] };
+// tỉ lệ chiều cao ảnh tới sàn tầng trên cùng (mặt đứng CĐT: vỉa hè -0,2; tầng 5 +14,3; đỉnh mái theo từng mẫu) → phần trên ảnh ốp lên mái
+const TOPM = { 'LKA.11': 18.8, 'LKB.6': 17.8, 'LKA.10B': 18.8 }, VBI = m => m === 'SL1' ? 11.3 / 14.8 : 14.5 / ((TOPM[m] || 17.5) + .2);
+const IU = (m, a, v) => { const [r, c0, k] = MS[m], g = m === 'SL1' ? ARCH.P.hb / (ARCH.P.hb + ARCH.P.man) : ARCH.Y.hb / (ARCH.Y.hb + ARCH.Y.man), vi = VBI(m);
+  const w = v <= g ? v / g * vi : vi + (v - g) / (1 - g) * (1 - vi);
+  return [(c0 * 128 + 2 + a * (k * 128 - 4)) / (CW_ * NCOL), (2 - r) / 3 - 1 / 3 + (.004 + w * .992) / 3, 1] };
+// chọn mẫu nhà cho từng lô theo phân khu, loại, mặt tiền và chiều sâu lô (theo các mẫu điển hình trong booklet CĐT)
+const MAUC = new Map();
+function mauOf(zone, t, code, poly) {
+  if (zone !== 'TD' && zone !== 'HT') return null;
+  if (t === 'P' || t === 'K') return 'SL1';
+  const a = lotAxis(poly), w = Math.min(a.wid, a.len), d = Math.max(a.wid, a.len), goc = PRE.has(code) || CORNER.has(code);
+  if (zone === 'TD') {
+    if (t === 'S') return w >= 7.5 ? 'SHB.6' : w >= 5.5 || goc ? 'SHD.9' : 'SHA.11';
+    return goc ? 'LKA.10B' : w >= 7.5 ? 'LKB.6' : 'LKA.11' }
+  if (t === 'S') return w >= 7.5 || d >= 16.5 ? 'SHC.6' : d >= 14 ? 'SHD.8A' : 'SHB.8';
+  return w >= 7.5 ? 'LKC.8' : d >= 14 ? 'LKE.9' : 'LKA.10' }
+// mặt sau: cạnh ngắn quay vào lô khác (hai dãy quay lưng) → không ốp mặt tiền
+const GRID = new Map(), GS = 40, gk = (x, z) => Math.floor(x / GS) + ',' + Math.floor(z / GS);
+for (const [c, , p] of data.lots) { let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1] }); const k = gk(x / p.length, z / p.length); if (!GRID.has(k)) GRID.set(k, []); GRID.get(k).push([c, p]) }
+const inPoly = (x, z, p) => { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, zi] = p[i], [xj, zj] = p[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) o = !o } return o };
+function quayLung(code, mx, mz) { const gx = Math.floor(mx / GS), gz = Math.floor(mz / GS);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const [c, p] of GRID.get((gx + i) + ',' + (gz + j)) || []) if (c !== code && inPoly(mx, mz, p)) return true;
+  return false }
 // thứ tự căn trong một dãy: cùng tiền tố + cùng chẵn/lẻ là một hàng nhà liền nhau
 const ROWN = new Map(); for (const [c] of data.lots) { const [p, n] = c.split('-'), k = p + '|' + (parseInt(n) % 2); ROWN.set(k, Math.max(ROWN.get(k) || 0, Math.floor((parseInt(n) - 1) / 2))) }
 function unitSlot(m, code) { const seq = SLOT[m]; if (!seq) return -1; const [p, ns] = code.split('-'), n = parseInt(ns) || 0, k = Math.floor((n - 1) / 2), last = ROWN.get(p + '|' + (n % 2)) || 0, N = seq.length;
@@ -270,7 +302,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     if (Math.max(...pr) - cut > .8) { const g0 = poly.map(([x, z]) => [X(x), Z(z)]), gd = clipHalf(g0, k.gx, k.gz, cut - .25, false), hs = clipHalf(base, k.gx, k.gz, cut, true);
       if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
       if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
-  let tower = null; const CC = zone === 'TD' && CORNER.has(code);
+  let tower = null; const CC = false;   // căn góc Thời Đại nay ốp mặt đứng mẫu LKA.10B / SHD.9 của booklet
   if (CORNER.has(code) && !PRE.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.dx + (p[1] - cz) * k.dz);
     const ci = sc.indexOf(Math.max(...sc)), nb2 = [], N = base.length;
     const eMin = Math.min(...base.map((p, i) => Math.hypot(base[(i + 1) % N][0] - p[0], base[(i + 1) % N][1] - p[1])).filter(v => v > 1.5)), c = Math.min(3.2, eMin * .38);
@@ -278,9 +310,10 @@ for (const [code, t, poly, zone, dt] of data.lots) {
       nb2.push([p[0] + (a[0] - p[0]) * c / la, p[1] + (a[1] - p[1]) * c / la], [p[0] + (b[0] - p[0]) * c / lb, p[1] + (b[1] - p[1]) * c / lb]) });
     base = nb2 }
   if (CORNER.has(code)) tower = { k: CORNER.get(code) };
-  const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = unitSlot(mk, code), ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
+  const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = mauOf(zone, t, code, poly), ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
     top = CC ? base.map(p => [...p]) : inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
-  const n = base.length;
+  const n = base.length; if (sl) MAUC.set(code, sl);
+  const bk = (p, q, nx, nz) => quayLung(code, (p[0] + q[0]) / 2 + nx * 1.6 + W / 2, (p[1] + q[1]) / 2 + nz * 1.6 + H / 2);
   if (tower && (zone !== 'TD' || (!PRE.has(code) && parseInt(code.split('-')[1]) % 2))) {   // căn góc: Hưng Thịnh tháp mái chóp đá xám đen; Thời Đại xen kẽ mái chóp tối / mái bằng như phối cảnh CĐT
     const k = tower.k, pr = top.map(p => p[0] * k.dx + p[1] * k.dz), tp = clipHalf(top, k.dx, k.dz, Math.max(...pr) - ax.wid * .95, false);
     if (tp.length >= 3) TOWERS.push({ p: tp, y: h, hh: Math.min(3, ax.wid * .32) }) }
@@ -288,7 +321,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
   for (let i = 0; i < n; i++) { const p = base[i], q = base[(i + 1) % n]; const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const fl = dx * nz - dz * nx < 0 ? 1 : 0;   // ảnh mặt tiền luôn đọc trái → phải khi nhìn từ ngoài phố
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, col = front ? AR.f : AR.s, img = front && sl >= 0, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : Math.max(1, Math.round(len / (front ? A.bay : 4))), ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, img = front && !!sl && !bk(p, q, nx, nz), col = front && !(sl && !img) ? AR.f : AR.s, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : Math.max(1, Math.round(len / (front ? A.bay : 4))), ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, x0 = p[0] + dx * a0, z0 = p[1] + dz * a0, x1 = p[0] + dx * a1, z1 = p[1] + dz * a1;
       quad([x0, 0, z0], [x1, 0, z1], [x1, hb, z1], [x0, hb, z0], [nx, 0, nz], CC ? [CUV(u0, 0), CUV(u1, 0), CUV(u1, vb), CUV(u0, vb)] : img ? [IU(sl, fl, 0), IU(sl, 1 - fl, 0), IU(sl, 1 - fl, vb), IU(sl, fl, vb)] : [[U(col, 0), 0], [U(col, 1), 0], [U(col, 1), 1], [U(col, 0), 1]]) } }
   // mái mansard: mặt nghiêng từ mép thân lên đỉnh lùi vào
@@ -296,7 +329,7 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz); if (len < .2) continue;
     let nx = dz / len, nz = -dx / len; if (((p[0] + q[0]) / 2 - cx) * nx + ((p[1] + q[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
     const fl = dx * nz - dz * nx < 0 ? 1 : 0;   // ảnh mặt tiền luôn đọc trái → phải khi nhìn từ ngoài phố
-    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front && !CC ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && sl >= 0, nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1, ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
+    const front = Math.abs((dx * ax.ux + dz * ax.uz) / len) < .5, ny = front && !CC ? MIN / (A.man || MAN) : 0, nl = Math.hypot(nx, ny, nz), img = front && !!sl && !bk(p, q, nx, nz), nb = CC ? Math.max(1, Math.round(len / 9)) : img ? 1 : front ? Math.max(1, Math.round(len / A.bay)) : 1, ua = len < 5 ? .32 : 0, ub = len < 5 ? .68 : 1, u0 = fl ? ub : ua, u1 = fl ? ua : ub;
     for (let k = 0; k < nb; k++) { const a0 = k / nb, a1 = (k + 1) / nb, L = (P, Q, a) => [P[0] + (Q[0] - P[0]) * a, P[1] + (Q[1] - P[1]) * a];
       const b0 = L(p, q, a0), b1 = L(p, q, a1), t1 = L(s2, r, a1), t0 = L(s2, r, a0), c = front ? AR.r : AR.s;
       quad([b0[0], hb, b0[1]], [b1[0], hb, b1[1]], [t1[0], h, t1[1]], [t0[0], h, t0[1]], [nx / nl, ny / nl, nz / nl], CC ? [CUV(u0, vb), CUV(u1, vb), CUV(u1, 1), CUV(u0, 1)] : img ? [IU(sl, fl, vb), IU(sl, 1 - fl, vb), IU(sl, 1 - fl, 1), IU(sl, fl, 1)] : [[U(c, 0), 0], [U(c, 1), 0], [U(c, 1), 1], [U(c, 0), 1]]) } }
@@ -663,7 +696,7 @@ function select(L, fly) {
   $('cText').textContent = AVL[L.code] ? 'Căn đang còn hàng.' : sd ? 'Căn đã bán.' : ck ? 'Cần check lại tình trạng căn với admin.' : 'Chưa thấy trên bảng hàng đại lý đang theo dõi.';
   const tn = TYPE[L.t].name, lo = q?.loai && q.loai.toLowerCase() !== tn.toLowerCase() ? q.loai + ' · ' + tn : tn;
   const rows = [['Dự án', duAn(L.zone)], ['Phân khu', ZNAME[L.zone] || L.zone], ['Dãy', L.pre], ['Loại hình', lo]];
-  if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · mẫu ${arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
+  if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · ${MAUC.has(L.code) ? MAUINFO[MAUC.get(L.code)][0] : 'mẫu ' + arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
@@ -701,16 +734,13 @@ const MAU = {   // m → [ảnh phối cảnh, ảnh mặt đứng, ghi chú]
   'ĐL': ['SL1', 'SL1-md', 'Biệt thự đơn lập · minh họa theo ngôn ngữ kiến trúc mẫu SL1']
 };
 function mauNha(L) {
-  const m = arch(L.zone, L.t, L.code).m, M = MAU[m], el = $('mn');
-  if (!M) { el.hidden = true; return }
-  el.hidden = false;
-  const shd = m === 'SHB/SHD' && L.pre === 'TD';   // dãy góc phía nam Thời Đại: mẫu SHD 2 mặt tiền
-  const p = M[0];
-  $('mnT').textContent = 'Kiến trúc mặt tiền · mẫu ' + (shd ? 'SHD' : m);
-  $('mnImg').src = 'mau-nha/' + p + '.jpg'; $('mnImg').alt = 'Phối cảnh mẫu nhà ' + p;
-  $('mnA').href = 'mau-nha/' + p + '.jpg';
-  $('mnMd').hidden = !M[1]; if (M[1]) { $('mnMd').src = 'mau-nha/' + M[1] + '.jpg'; $('mnB').href = 'mau-nha/' + M[1] + '.jpg' } $('mnB').hidden = !M[1];
-  $('mnNote').textContent = (shd ? 'Phân khu Thời Đại · mẫu SHD · căn góc 2 mặt tiền 6m' : M[2]) + ' · ảnh minh họa của CĐT';
+  const m = MAUC.get(L.code), el = $('mn');
+  if (!m) { el.hidden = true; return }
+  el.hidden = false; const [ten, tt] = MAUINFO[m], f = 'mau-nha/bk-' + m + '.jpg';
+  $('mnT').textContent = 'Mẫu nhà ' + ten;
+  $('mnImg').src = f; $('mnImg').alt = 'Mẫu nhà ' + ten + ': mặt cắt, mặt đứng, mặt bằng các tầng'; $('mnA').href = f;
+  $('mnMd').hidden = true; $('mnB').hidden = true;
+  $('mnNote').textContent = tt + ' · mẫu điển hình trong booklet CĐT, chọn theo kích thước lô; mẫu chính thức của từng căn theo hợp đồng mua bán';
 }
 
 // ---------- phiếu tính giá + ảnh chỉ căn ----------
