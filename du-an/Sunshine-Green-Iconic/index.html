@@ -216,7 +216,7 @@ $('b3d').onclick = () => { che(false); chonToa(null); S && S.nhin(null) };
 for (const ma of ['A', 'B', 'C', 'D']) $('b' + ma).onclick = () => { che(false); chonToa(ma) };
 const goc = '/du-an/Sunshine-Green-Iconic/';
 const mo3d = async () => { try {
- const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=1'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=2'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
  S = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
 } catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
 $('loi3dNut').onclick = mo3d; await mo3d();

@@ -44,7 +44,7 @@ function chuDat(t, goc, cao = 8) {   // tên đường nằm trên mặt đất
   const me = new THREE.Mesh(new THREE.PlaneGeometry(cao * c.width / c.height, cao), new THREE.MeshBasicMaterial({ map: m, transparent: true, depthWrite: false, toneMapped: false }));
   me.rotation.x = -Math.PI / 2; me.renderOrder = 3; let a = -goc * RAD;
   const len = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
-  if (len.x * .78 + len.z * -.5 > 0) a += Math.PI;   // đầu chữ quay xa camera mặc định để đọc xuôi
+  if (len.x * .62 + len.z * .66 > 0) a += Math.PI;   // đầu chữ quay xa camera mặc định để đọc xuôi
   const g = new THREE.Group(); g.rotation.y = a; g.add(me); return g;
 }
 
@@ -105,7 +105,7 @@ export function taoCanh(box, K, { onToa }) {
     const s = chu(ten, { cao: 7, nen: 'rgba(227,27,35,.95)' }); t.g.remove(t.nhanT); t.nhanT = s; s.position.set(t.gx, caoDo(i + 1) + 8, t.gz); t.g.add(s); can() };
   // ---- camera ----
   const nhin = (ma, nhanh, yT) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 0, d = (t ? 190 : 330) * Math.max(1, 1.7 / (W() / H()));
-    const toi = new THREE.Vector3(cx, yT ?? (t ? 24 : 14), cz), tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
+    const toi = new THREE.Vector3(cx, yT ?? (t ? 24 : 14), cz), tu = new THREE.Vector3(cx + d * .62, d * .6, cz + d * .66);   // nhìn vuông góc dãy 4 tòa, từ phía đông nam
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
