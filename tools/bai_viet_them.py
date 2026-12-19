@@ -1498,6 +1498,45 @@ dict(
       ('Khi nào Masteri Lakeside bàn giao?','Dự kiến bàn giao quý 4/2026.'),
       ('Masteri Lakeside còn hàng chủ đầu tư không?','Theo bảng tầng đại lý ngày 19/12/2026, quỹ chủ đầu tư đã bán hết. Anh chị nhắn Zalo để hỏi căn chuyển nhượng.')]),
 dict(
+ dir='Le-Grand-Jardin-Sai-Dong', name='Le Grand Jardin Sài Đồng', short='Le Grand Jardin',
+ title='Le Grand Jardin Sài Đồng: vị trí, 9 tòa, loại căn, pháp lý',
+ desc='Tổng quan chung cư Le Grand Jardin Sài Đồng, Long Biên: 9 tòa Lake View, Garden View 15 tầng, 1.120 căn hộ 2 – 3 phòng ngủ, tiện ích, pháp lý, bàn giao.',
+ img='/du-an/Le-Grand-Jardin-Sai-Dong/anh-le-grand-jardin.jpg', alt='Vị trí 9 tòa Le Grand Jardin Sài Đồng trên ảnh vệ tinh', area='Sài Đồng, Long Biên, Hà Nội',
+ kv=[('Tên dự án','Le Grand Jardin (còn gọi BRG Sài Đồng)'),('Chủ đầu tư','Công ty CP Phát triển nhà Hà Nội số 3 (Hanco 3)'),('Thương hiệu','BRGLand, Tập đoàn BRG'),('Tổng thầu','Tập đoàn Xây dựng Hòa Bình'),
+     ('Vị trí','Lô N015, N016 KĐT mới Sài Đồng, góc phố Nguyễn Lam – Huỳnh Văn Nghệ, Long Biên, Hà Nội; cạnh Vinhomes Riverside'),
+     ('Quy mô','26.745 m², mật độ xây dựng 39%, 9 tòa 15 tầng: Lake View L1 – L4, Garden View G1 – G5'),('Sản phẩm','1.120 căn hộ 2 – 3 phòng ngủ từ tầng 2 đến tầng 15; tầng 1 thương mại dịch vụ'),
+     ('Tiện ích','Cảnh quan West Green Design, 3 bể bơi ngoài trời, hồ cảnh quan, sân thể thao, vườn BBQ'),('Pháp lý','Sổ hồng lâu dài'),('Bàn giao','Từ tháng 12/2020 (tòa G1 đầu tiên)')],
+ body='''
+<h2>Le Grand Jardin ở đâu?</h2>
+<p>Le Grand Jardin nằm trên hai lô N015 và N016 của khu đô thị mới Sài Đồng, góc phố Nguyễn Lam và phố Huỳnh Văn Nghệ, quận Long Biên, Hà Nội, ngay cạnh Vinhomes Riverside và The Harmony. Phố Hoàng Thế Thiện chia dự án thành hai phân khu. Theo tài liệu dự án, từ đây đi cầu Vĩnh Tuy khoảng 3 – 5 phút, Aeon Mall Long Biên khoảng 5 phút. Xem vị trí từng tòa trên <a href="/du-an/Le-Grand-Jardin-Sai-Dong/">sa bàn 3D Le Grand Jardin</a>.</p>
+<h2>Quy mô và 9 tòa</h2>
+<p>Dự án rộng 26.745 m², mật độ xây dựng khoảng 39%, gồm 9 tòa cao 15 tầng. Tầng 1 là thương mại dịch vụ, căn hộ từ tầng 2 đến tầng 15; mỗi phân khu có một tầng hầm đỗ xe chung.</p>
+<ul>
+<li><b>Lake View (lô N015)</b>: 4 tòa L1, L2, L3, L4, 532 căn. L1, L2 mỗi tầng 10 căn; L3, L4 mỗi tầng 9 căn.</li>
+<li><b>Garden View (lô N016)</b>: 5 tòa G1, G2, G3, G4, G5, 588 căn. G1, G2, G3 mỗi tầng 10 căn; G4 và G5 chung một khối nhà, mỗi tòa 6 căn một tầng.</li>
+</ul>
+<h2>Loại căn và diện tích</h2>
+<p>Theo mặt bằng tầng điển hình của chủ đầu tư (diện tích tim tường, trong ngoặc là thông thủy):</p>
+<ul>
+<li><b>2 phòng ngủ</b>: 56,04 – 73,64 m² (49,87 – 66,85 m²) ở L3, L4, có căn góc; 80,29 – 85,79 m² (75,78 – 76,06 m²) ở L1, L2 và Garden View.</li>
+<li><b>2 phòng ngủ + 1</b>: 89,35 – 94,05 m² (81,24 – 83,41 m²).</li>
+<li><b>3 phòng ngủ</b>: 108,59 – 116,38 m² (97,00 – 107,10 m²).</li>
+</ul>
+<h2>Tiện ích</h2>
+<ul>
+<li><b>Cảnh quan</b> do West Green Design (Canada) thiết kế: quảng trường nghệ thuật, hồ cảnh quan và đài phun nước, vườn hoa chủ đề, vườn BBQ, đường dạo bộ, đường massage chân.</li>
+<li><b>Thể thao</b>: 3 bể bơi ngoài trời (Garden View 420 m², Lake View 313 m², bể trẻ em 60 m²), yoga, cầu lông, bóng rổ, sân dưỡng sinh, gym và spa.</li>
+<li><b>Dịch vụ</b>: khối thương mại tầng 1, sảnh lễ tân mỗi tòa, phòng sinh hoạt cộng đồng, khu vui chơi trẻ em.</li>
+</ul>
+<h2>Pháp lý và tiến độ</h2>
+<p>Chủ đầu tư là Công ty CP Phát triển nhà Hà Nội số 3 (Hanco 3); dự án mang thương hiệu BRGLand của Tập đoàn BRG, tổng thầu Tập đoàn Xây dựng Hòa Bình. Căn hộ có sổ hồng lâu dài. Dự án khởi công quý 3/2018, mở căn hộ mẫu tháng 11/2019; tòa G1 bàn giao đầu tiên vào tháng 12/2020.</p>
+<h2>Quỹ căn chuyển nhượng</h2>
+'''+CHUYEN_NHUONG,
+ faq=[('Le Grand Jardin Sài Đồng ở đâu?','Ở lô N015, N016 khu đô thị mới Sài Đồng, góc phố Nguyễn Lam – Huỳnh Văn Nghệ, Long Biên, Hà Nội, cạnh Vinhomes Riverside.'),
+      ('Le Grand Jardin có mấy tòa, bao nhiêu căn?','9 tòa 15 tầng: Lake View L1 – L4 (532 căn) và Garden View G1 – G5 (588 căn), tổng 1.120 căn hộ.'),
+      ('Căn hộ Le Grand Jardin rộng bao nhiêu?','Căn 2 phòng ngủ từ 56,04 m², căn 3 phòng ngủ tới 116,38 m² (diện tích tim tường theo mặt bằng chủ đầu tư).'),
+      ('Ai là chủ đầu tư Le Grand Jardin?','Công ty CP Phát triển nhà Hà Nội số 3 (Hanco 3), dự án mang thương hiệu BRGLand của Tập đoàn BRG; tổng thầu là Tập đoàn Xây dựng Hòa Bình.')]),
+dict(
  dir='Noble-Crystal-Long-Bien', name='Noble Crystal Long Biên', short='Noble Crystal Long Biên',
  title='Noble Crystal Long Biên: vị trí, 2 tòa, Sky Villa, chính sách, pháp lý',
  desc='Tổng quan Noble Crystal Long Bien WorldHotels Residences: 2 tòa Emirates, Atlantis 17 tầng, 413 Sky Villa có vườn và bể bơi riêng, tiện ích, chính sách 12/2026.',

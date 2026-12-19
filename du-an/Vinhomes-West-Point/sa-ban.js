@@ -3,7 +3,7 @@
 // mat-bang.json: ranh căn theo điểm ảnh bản vẽ, a = phép đổi sang điểm ảnh tổng mặt bằng (trên = Tây Bắc).
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"W31605":{"tt":"con|check|ban","gia":7200}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, không đưa tên đại lý.
 import * as T from 'three';
-import { toNuoc } from '/assets/mat-nuoc.js?v=12';
+import { toNuoc } from '/assets/mat-nuoc.js?v=13';
 const K=6.43,CX=800,CY=400,GOC=36.4; // K: số điểm ảnh tổng mặt bằng trên 1 m; GOC: Bắc lệch phải so với cạnh trên
 const V='?v=1',tai=(u,o)=>fetch(u,o).then(r=>r.json());
 const [DATA,MB,QF]=await Promise.all([tai('du-lieu.json'+V),tai('mat-bang.json'+V),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);

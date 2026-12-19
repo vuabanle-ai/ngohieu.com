@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html class="bc-html" lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Grand Jardin Sài Đồng: sa bàn 3D, mặt bằng 9 tòa, căn hộ</title>
+<meta name="description" content="Sa bàn 3D chung cư Le Grand Jardin Sài Đồng, Long Biên: 9 tòa Lake View, Garden View, 1.120 căn có mã, diện tích, mặt bằng từng tầng, căn chuyển nhượng.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mr:#e31b23;--ink:#26282b;--mut:#5c6166;--line:#d9dbdd;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+#stage{background:linear-gradient(#6fa9d6,#dbe4ea 46%);touch-action:none;user-select:none;isolation:isolate}
+#stage canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
+#mbg{position:absolute;inset:0;z-index:2;background:#0d1a24;display:none;align-items:center;justify-content:center;padding:70px 12px 12px}
+#stage.mb #mbg{display:flex}
+#loi3d{position:absolute;left:12px;right:12px;bottom:12px;margin:0;background:rgba(255,255,255,.95);border-radius:10px;padding:8px 12px;font-size:13px;z-index:3}#loi3d button{border:0;background:#e31b23;color:#fff;border-radius:8px;padding:4px 10px;font-weight:600}
+#mbg img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{background:var(--mr);color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}
+.brand b{display:block;font-size:19px;font-weight:800}.brand span{font-size:12px;opacity:.9}
+.nut{display:flex;gap:6px;background:rgba(255,255,255,.94);border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.15);flex-wrap:wrap}
+.nut button{border:0;background:none;border-radius:10px;padding:0 12px;min-height:38px;font-weight:600;font-size:14px;white-space:nowrap;color:#1d2023}
+.nut button:hover{background:#eceef0}
+.nut button[aria-pressed=true]{background:#1d2023;color:#fff}
+.nut select{border:0;background:#eceef0;border-radius:10px;padding:0 8px;min-height:38px;font:600 16px "Be Vietnam Pro",sans-serif;color:#1d2023}
+.chu{position:absolute;left:12px;bottom:12px;z-index:5;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;font-size:13px;max-width:min(470px,calc(100% - 24px));box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.chu i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#stage.mb .chu{display:none}
+@media(max-width:700px){.brand b{font-size:16px}.brand span{display:none}.nut button{padding:0 9px;font-size:13px;min-height:34px}.nut select{min-height:34px}.chu{display:none}.nut .an{display:none}.nut{flex-wrap:nowrap}}
+.tq .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 28px;list-style:none;margin:0;padding:0}
+.tq .luoi li{border-top:1px solid var(--line);padding:7px 0}
+.tq .luoi li b{color:var(--mr);margin-right:6px}
+.tq .cho{border:1px dashed #b9bdc1;border-radius:10px;padding:12px 14px;background:#fafafa}
+.tq table.bg{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.bg th,.tq table.bg td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top;text-align:left}.tq table.bg th{font-size:13.5px;color:var(--mut);font-weight:600}
+.tq .cuon{overflow-x:auto}
+#tangNav{position:absolute;right:12px;top:132px;bottom:64px;z-index:6;width:64px;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden}
+#tangNav[hidden]{display:none}
+#tangNav b{font-size:12px;text-align:center;padding:6px 2px 4px;border-bottom:1px solid var(--line)}
+#tangNav div{overflow-y:auto;display:flex;flex-direction:column;padding:4px;gap:2px}
+#tangNav button{border:0;background:none;border-radius:8px;min-height:30px;font-weight:600;font-size:14px;flex:none}
+#tangNav button:hover{background:#eceef0}
+#tangNav button[data-i="0"]{font-size:12px;white-space:nowrap}
+#tangNav button[aria-pressed=true]{background:var(--mr);color:#fff}
+#tangNav button.de{color:#8a8f94;font-weight:500}
+#mbt{position:absolute;left:12px;bottom:12px;top:88px;z-index:6;width:min(500px,calc(100% - 100px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+#mbt[hidden]{display:none}
+#mbt .d{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px;flex:none}
+#mbt .d b{flex:1;font-size:15px}
+#mbt .d button{border:0;background:#eceef0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:13px}
+#mbt .d button.x{width:32px;padding:0;font-size:20px;line-height:1}
+#mbt p{margin:0 14px 6px;font-size:13px;color:var(--mut);flex:none}
+#mbt img{display:block;width:100%;height:auto;max-height:min(40vh,300px);object-fit:contain;background:#f4f5f6;cursor:zoom-in;flex:none}
+#mbtDs{overflow-y:auto;padding:4px 10px 10px}
+#mbtDs table{width:100%;border-collapse:collapse;font-size:13.5px}
+#mbtDs th,#mbtDs td{padding:5px 6px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
+#mbtDs th{font-size:12.5px;color:var(--mut);font-weight:600;position:sticky;top:0;background:#fff}
+#mbtDs td:first-child{font-weight:700}
+#mbtDs i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#stage.mt .chu{display:none}
+@media(max-width:700px){#tangNav{top:118px;width:54px;bottom:auto;max-height:calc(100% - 132px - 50vh)}#mbt{left:6px;right:6px;width:auto;top:auto;bottom:6px;max-height:50vh}#mbt img{max-height:20vh}}
+#xem{position:fixed;inset:0;z-index:2000;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+#xem[hidden]{display:none}
+#xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}
+#xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
+#xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
+</style>
+<link rel="stylesheet" href="/assets/thong-tin.css?v=3">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<!-- SEO -->
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
+<link rel="canonical" href="https://choduan.com/du-an/Le-Grand-Jardin-Sai-Dong/">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://choduan.com/du-an/Le-Grand-Jardin-Sai-Dong/"><meta property="og:title" content="Le Grand Jardin Sài Đồng: sa bàn 3D, mặt bằng 9 tòa, căn hộ"><meta property="og:description" content="Sa bàn 3D chung cư Le Grand Jardin Sài Đồng, Long Biên: 9 tòa Lake View, Garden View, 1.120 căn có mã, diện tích, mặt bằng từng tầng, căn chuyển nhượng.">
+<meta property="og:image" content="https://choduan.com/du-an/Le-Grand-Jardin-Sai-Dong/anh-le-grand-jardin.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Le Grand Jardin Sài Đồng", "alternateName": ["BRG Le Grand Jardin"], "description": "Sa bàn 3D chung cư Le Grand Jardin Sài Đồng, Long Biên: 9 tòa Lake View, Garden View, 1.120 căn có mã, diện tích, mặt bằng từng tầng, căn chuyển nhượng.", "image": "https://choduan.com/du-an/Le-Grand-Jardin-Sai-Dong/anh-le-grand-jardin.jpg", "url": "https://choduan.com/du-an/Le-Grand-Jardin-Sai-Dong/", "address": {"@type": "PostalAddress", "addressLocality": "Sài Đồng, Long Biên, Hà Nội", "addressCountry": "VN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Le Grand Jardin Sài Đồng", "item": "https://choduan.com/du-an/Le-Grand-Jardin-Sai-Dong/"}]}</script>
+<!-- /SEO -->
+</head>
+<body class="bc bc-a">
+<!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Le Grand Jardin Sài Đồng</h1><!-- /SEO -->
+<div class="bc-san" id="stage" aria-label="Sa bàn 3D Le Grand Jardin Sài Đồng trên ảnh vệ tinh">
+<div id="mbg"><p id="loi3d" hidden><span id="loi3dChu"></span> <button type="button" id="loi3dNut">Thử lại 3D</button></p><img id="mbImg" src="https://datxanhmienbac.com.vn/public/uploads/source/du-an-bds/Chung%20cu%202020/Le%20Grand%20Jardin/Mat%20bang/To%20tu%20van%20A3-01.jpg" width="1861" height="1316" alt="Tổng mặt bằng Le Grand Jardin Sài Đồng, phân khu Garden View và Lake View" referrerpolicy="no-referrer" loading="lazy" draggable="false"></div>
+<header class="top">
+ <div class="brand"><b>LE GRAND JARDIN</b><span>Sài Đồng · 9 tòa · 1.120 căn hộ</span></div>
+ <nav class="nut" aria-label="Công cụ sa bàn">
+  <button type="button" id="b3d" aria-pressed="true">Sa bàn 3D</button>
+  <select id="chonToa" aria-label="Chọn tòa"><option value="">Chọn tòa</option><optgroup label="Garden View"><option>G1</option><option>G2</option><option>G3</option><option>G4</option><option>G5</option></optgroup><optgroup label="Lake View"><option>L1</option><option>L2</option><option>L3</option><option>L4</option></optgroup></select>
+  <button type="button" id="bMb" aria-pressed="false">Mặt bằng<span class="an"> tổng</span></button>
+ </nav>
+</header>
+<div class="chu"><i style="background:#f3eee4;border:1px solid #c98f5f"></i>Garden View G1 – G5 · <i style="background:#eef1f2;border:1px solid #7e95a6"></i>Lake View L1 – L4 · <i style="background:none;border:2px dashed #e31b23"></i>Ranh dự án<br>Bấm tòa rồi chọn tầng ở cột bên phải để xem mặt bằng và từng căn. Kéo để xoay, cuộn để phóng to. Khối tòa theo dữ liệu nhà © OpenStreetMap, chiều cao minh họa; ảnh vệ tinh © Esri.</div>
+<nav id="tangNav" hidden aria-label="Chọn tầng"><b id="tangTen">Tầng</b><div id="tangDs"></div></nav>
+<div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen"></b><button type="button" id="mbtTo">Phóng to</button><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng">×</button></div><p id="mbtGhi"></p><img id="mbtImg" alt="" referrerpolicy="no-referrer"><div id="mbtDs"></div></div>
+<div class="bc-tom" id="tom" hidden role="dialog" aria-live="polite" aria-label="Tòa đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><button type="button" class="x" id="tomDi">Chọn tầng xem mặt bằng</button></div>
+</div>
+<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<div class="bc-tt">
+<!-- TT-DA --><section class="bc-da" id="thong-tin-da"><h2>Thông tin dự án Le Grand Jardin</h2><dl class="kvd"><div><dt>Tên dự án</dt><dd>Le Grand Jardin (còn gọi BRG Sài Đồng)</dd></div><div><dt>Chủ đầu tư</dt><dd>Công ty CP Phát triển nhà Hà Nội số 3 (Hanco 3)</dd></div><div><dt>Thương hiệu</dt><dd>BRGLand, Tập đoàn BRG</dd></div><div><dt>Tổng thầu</dt><dd>Tập đoàn Xây dựng Hòa Bình</dd></div><div><dt>Vị trí</dt><dd>Lô N015, N016 KĐT mới Sài Đồng, góc phố Nguyễn Lam – Huỳnh Văn Nghệ, Long Biên, Hà Nội; cạnh Vinhomes Riverside</dd></div><div><dt>Quy mô</dt><dd>26.745 m², mật độ xây dựng 39%, 9 tòa 15 tầng: Lake View L1 – L4, Garden View G1 – G5</dd></div><div><dt>Sản phẩm</dt><dd>1.120 căn hộ 2 – 3 phòng ngủ từ tầng 2 đến tầng 15; tầng 1 thương mại dịch vụ</dd></div><div><dt>Tiện ích</dt><dd>Cảnh quan West Green Design, 3 bể bơi ngoài trời, hồ cảnh quan, sân thể thao, vườn BBQ</dd></div><div><dt>Pháp lý</dt><dd>Sổ hồng lâu dài</dd></div><div><dt>Bàn giao</dt><dd>Từ tháng 12/2020 (tòa G1 đầu tiên)</dd></div></dl><div class="cot"><div><h3>Le Grand Jardin ở đâu?</h3><p>Le Grand Jardin nằm trên hai lô N015 và N016 của khu đô thị mới Sài Đồng, góc phố Nguyễn Lam và phố Huỳnh Văn Nghệ, quận Long Biên, Hà Nội, ngay cạnh Vinhomes Riverside và The Harmony. Phố Hoàng Thế Thiện chia dự án thành hai phân khu. Theo tài liệu dự án, từ đây đi cầu Vĩnh Tuy khoảng 3 – 5 phút, Aeon Mall Long Biên khoảng 5 phút. Xem vị trí từng tòa trên <a href="/du-an/Le-Grand-Jardin-Sai-Dong/">sa bàn 3D Le Grand Jardin</a>.</p></div><div><h3>Quy mô và 9 tòa</h3><p>Dự án rộng 26.745 m², mật độ xây dựng khoảng 39%, gồm 9 tòa cao 15 tầng. Tầng 1 là thương mại dịch vụ, căn hộ từ tầng 2 đến tầng 15; mỗi phân khu có một tầng hầm đỗ xe chung.</p><ul>
+<li><b>Lake View (lô N015)</b>: 4 tòa L1, L2, L3, L4, 532 căn. L1, L2 mỗi tầng 10 căn; L3, L4 mỗi tầng 9 căn.</li>
+<li><b>Garden View (lô N016)</b>: 5 tòa G1, G2, G3, G4, G5, 588 căn. G1, G2, G3 mỗi tầng 10 căn; G4 và G5 chung một khối nhà, mỗi tòa 6 căn một tầng.</li>
+</ul></div><div><h3>Loại căn và diện tích</h3><p>Theo mặt bằng tầng điển hình của chủ đầu tư (diện tích tim tường, trong ngoặc là thông thủy):</p><ul>
+<li><b>2 phòng ngủ</b>: 56,04 – 73,64 m² (49,87 – 66,85 m²) ở L3, L4, có căn góc; 80,29 – 85,79 m² (75,78 – 76,06 m²) ở L1, L2 và Garden View.</li>
+<li><b>2 phòng ngủ + 1</b>: 89,35 – 94,05 m² (81,24 – 83,41 m²).</li>
+<li><b>3 phòng ngủ</b>: 108,59 – 116,38 m² (97,00 – 107,10 m²).</li>
+</ul></div><div><h3>Tiện ích</h3><ul>
+<li><b>Cảnh quan</b> do West Green Design (Canada) thiết kế: quảng trường nghệ thuật, hồ cảnh quan và đài phun nước, vườn hoa chủ đề, vườn BBQ, đường dạo bộ, đường massage chân.</li>
+<li><b>Thể thao</b>: 3 bể bơi ngoài trời (Garden View 420 m², Lake View 313 m², bể trẻ em 60 m²), yoga, cầu lông, bóng rổ, sân dưỡng sinh, gym và spa.</li>
+<li><b>Dịch vụ</b>: khối thương mại tầng 1, sảnh lễ tân mỗi tòa, phòng sinh hoạt cộng đồng, khu vui chơi trẻ em.</li>
+</ul></div></div><p><a href="tong-quan/">Đọc bài tổng quan đầy đủ Le Grand Jardin</a></p></section><!-- /TT-DA -->
+<div class="tq">
+<section class="mk" id="quy-can">
+ <h2>Quỹ căn Le Grand Jardin</h2>
+ <div class="cho"><p><b>Hàng chuyển nhượng.</b> Các tòa đã bàn giao từ tháng 12/2020, căn đang giao dịch là căn chủ nhà bán lại. Giá từng căn tùy tòa, tầng, hướng và nội thất nên cần hỏi theo căn cụ thể. Trang không điền giá đoán.</p>
+ <p>Anh chị cần tìm căn theo tòa, loại căn, tài chính thì <a href="https://zalo.me/0914669669" rel="nofollow">nhắn Zalo</a>. Anh chị là chủ căn muốn bán hoặc cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p></div>
+</section>
+<section class="mk xam" id="mat-bang">
+ <h2>Mặt bằng 9 tòa, số căn mỗi tầng</h2>
+ <p class="dan">Mỗi tòa 15 tầng: tầng 1 thương mại dịch vụ, căn hộ từ tầng 2 đến tầng 15 (14 tầng; tên tầng 2 – 12, 12A, 14, 15). Mã căn, diện tích chép đúng số in trên mặt bằng tầng điển hình của chủ đầu tư: số đầu là diện tích tim tường, số sau là diện tích thông thủy.</p>
+ <div class="cuon"><table class="bg" id="bangToa"><thead><tr><th>Tòa</th><th>Phân khu</th><th>Căn/tầng</th><th>Số căn (tầng 2 – 15)</th><th>Loại căn</th><th>DT thông thủy</th></tr></thead><tbody></tbody></table></div>
+ <p class="nhoc" style="margin-top:10px">Cộng 9 tòa: 1.120 căn (Lake View 532 căn, Garden View 588 căn), khớp số căn chủ đầu tư công bố. Bấm tên tòa để xem trên sa bàn.</p>
+</section>
+<section class="mk" id="loai-can">
+ <h2>Loại căn hộ</h2>
+ <div class="the3">
+  <div><h3>2 phòng ngủ</h3><p>Lake View L3, L4: 56,04 – 73,64 m² tim tường (49,87 – 66,85 m² thông thủy), có căn góc. Garden View, L1, L2: 80,29 – 85,79 m² tim tường (75,78 – 76,06 m² thông thủy).</p></div>
+  <div><h3>2 phòng ngủ + 1</h3><p>G1, G2, G3: 94,00 – 94,05 m² tim tường (83,40 m² thông thủy). L1, L2: 93,98 m² (83,41 m²). G4, G5: 89,35 – 91,17 m² (81,24 – 82,95 m²).</p></div>
+  <div><h3>3 phòng ngủ</h3><p>Căn góc G1, G2, G3: 108,59 – 108,94 m² (97,00 m² thông thủy). G4, G5: 110,13 m² (97,78 m²). L1, L2: 116,07 – 116,38 m² (104,52 m²). L3, L4: 116,10 m² (105,59 – 107,10 m² thông thủy).</p></div>
+ </div>
+</section>
+<section class="mk xam" id="tien-ich">
+ <h2>Tiện ích</h2>
+ <div class="the3">
+  <div><h3>Cảnh quan West Green Design</h3><p>Quảng trường nghệ thuật, hồ cảnh quan và đài phun nước giữa tòa G1 và G2, vườn hoa chủ đề, vườn BBQ, đường dạo bộ, đường massage chân, khu vui chơi trẻ em.</p></div>
+  <div><h3>Thể thao</h3><p>Ba bể bơi ngoài trời (bể Garden View 420 m², bể người lớn Lake View 313 m², bể trẻ em 60 m²), sân tập yoga, sân cầu lông, sân bóng rổ, sân tập dưỡng sinh, gym và spa.</p></div>
+  <div><h3>Thương mại, dịch vụ</h3><p>Tầng 1 các tòa là khối thương mại dịch vụ; sảnh lễ tân mỗi tòa, phòng sinh hoạt cộng đồng, trường mầm non nội khu theo tổng mặt bằng chủ đầu tư. Mỗi phân khu có một tầng hầm đỗ xe chung.</p></div>
+ </div>
+</section>
+<section class="mk" id="phap-ly">
+ <h2>Chủ đầu tư, pháp lý, tiến độ</h2>
+ <ul class="ds">
+  <li><b>Chủ đầu tư:</b> Công ty Cổ phần Phát triển nhà Hà Nội số 3 (Hanco 3); dự án mang thương hiệu BRGLand của Tập đoàn BRG, còn được gọi là BRG Sài Đồng.</li>
+  <li><b>Tổng thầu xây dựng:</b> Tập đoàn Xây dựng Hòa Bình. <b>Thiết kế cảnh quan:</b> West Green Design (Canada).</li>
+  <li><b>Sở hữu:</b> sổ hồng lâu dài.</li>
+  <li><b>Tiến độ:</b> khởi công quý 3/2018; mở bán căn hộ mẫu tháng 11/2019; tòa G1 bàn giao sớm nhất, tháng 12/2020.</li>
+ </ul>
+ <p class="nhoc" style="margin-top:10px">Nguồn: tài liệu dự án đăng trên datxanhmienbac.com.vn, dandautu.vn, chungcusaidong.net, vneconomy.vn; mặt bằng tầng điển hình của chủ đầu tư. Xem thêm dự án liền kề: <a href="/du-an/vinhomes-riverside/">Vinhomes Riverside &amp; The Harmony</a>, <a href="/du-an/vinhomes-symphony/">Vinhomes Symphony</a>.</p>
+</section>
+</div>
+</div>
+<div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>
+<script type="module">
+const $ = id => document.getElementById(id), st = $('stage');
+// Mặt bằng tầng điển hình của chủ đầu tư (ảnh lấy thẳng từ nguồn, không lưu bản sao). L4 chỉ có bản trên chungcusaidong.net.
+const D = 'https://datxanhmienbac.com.vn/public/uploads/source/du-an-bds/Chung%20cu%202020/Le%20Grand%20Jardin/Mat%20bang/';
+const ANH = { G1: D + 'G1.jpg', G2: D + 'G2.jpg', G3: D + 'G3.jpg', G4: D + 'G4%20-%20G5.jpg', G5: D + 'G4%20-%20G5.jpg', L1: D + 'L1.jpg', L2: D + 'L2.jpg', L3: D + 'L3.jpg', L4: 'https://chungcusaidong.net/wp-content/uploads/mat-bang-toa-L4-legrandjardin.jpg' };
+// Căn mỗi tầng: [số căn, loại, DT tim tường, DT thông thủy], chép đúng nhãn trên mặt bằng tầng điển hình.
+const CAN = {
+ G1: [['01','3PN',108.71,97.00],['02','2PN+1',94.00,83.40],['03','2PN+1',94.00,83.40],['04','3PN',108.94,97.00],['05','2PN',81.12,75.87],['06','3PN',108.94,97.00],['07','2PN+1',94.00,83.40],['08','2PN+1',94.00,83.40],['09','3PN',108.71,97.00],['10','2PN',80.64,75.78]],
+ G2: [['01','2PN',81.67,75.87],['02','3PN',108.83,97.00],['03','2PN+1',94.05,83.40],['04','2PN+1',94.05,83.40],['05','3PN',108.59,97.00],['06','2PN',81.09,75.78],['07','3PN',108.59,97.00],['08','2PN+1',94.05,83.40],['09','2PN+1',94.05,83.40],['10','3PN',108.83,97.00]],
+ G3: [['01','3PN',108.65,97.00],['02','2PN+1',94.04,83.40],['03','2PN+1',94.04,83.40],['04','3PN',108.86,97.00],['05','2PN',81.27,75.87],['06','3PN',108.87,97.00],['07','2PN+1',94.04,83.40],['08','2PN+1',94.04,83.40],['09','3PN',108.63,97.00],['10','2PN',80.80,75.78]],
+ G4: [['01','2PN',85.79,76.00],['02','2PN+1',89.35,81.24],['03','3PN',110.13,97.78],['04','3PN',110.13,97.78],['05','2PN+1',91.17,82.95],['06','2PN',85.79,76.00]],
+ G5: [['01','2PN',85.79,76.00],['02','2PN+1',91.17,82.95],['03','3PN',110.13,97.78],['04','3PN',110.13,97.78],['05','2PN+1',89.35,81.24],['06','2PN',85.79,76.00]],
+ L1: [['01','2PN',80.29,76.06],['02','3PN',116.38,104.52],['03','2PN+1',93.98,83.41],['04','2PN+1',93.98,83.41],['05','3PN',116.07,104.52],['06','2PN',80.67,76.00],['07','3PN',116.07,104.52],['08','2PN+1',93.98,83.41],['09','2PN+1',93.98,83.41],['10','3PN',116.29,104.52]],
+ L2: [['01','3PN',116.07,104.52],['02','2PN+1',93.98,83.41],['03','2PN+1',93.98,83.41],['04','3PN',116.38,104.52],['05','2PN',80.29,76.06],['06','3PN',116.29,104.52],['07','2PN+1',93.98,83.41],['08','2PN+1',93.98,83.41],['09','3PN',116.07,104.52],['10','2PN',80.67,76.00]],
+ L3: [['01','2PN',73.01,65.65],['02','2PN góc',71.40,63.43],['03','2PN góc',71.40,63.43],['04','2PN',73.64,65.45],['05','3PN',116.10,105.59],['06','2PN góc',60.09,53.18],['07','2PN góc',60.05,53.18],['08','2PN',56.04,50.04],['09','2PN',57.02,49.87]],
+ L4: [['01','2PN',57.02,50.89],['02','2PN',56.04,50.95],['03','2PN góc',60.05,54.07],['04','2PN góc',60.09,54.06],['05','3PN',116.10,107.10],['06','2PN',73.64,66.75],['07','2PN góc',71.40,64.53],['08','2PN góc',71.40,63.43],['09','2PN',73.01,66.85]] };
+const MAU = { '2PN': '#f6c9cf', '2PN góc': '#cfe5c4', '2PN+1': '#c3dcf0', '3PN': '#f5e7a1' };
+const PK = t => t[0] === 'G' ? 'Garden View' : 'Lake View';
+const TANG = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '12A', '14', '15'];
+const so = v => v.toFixed(2).replace('.', ',');
+const dai = ds => { const a = ds.map(c => c[3]); return so(Math.min(...a)) + (Math.min(...a) === Math.max(...a) ? '' : ' – ' + so(Math.max(...a))) + ' m²' };
+const loaiDs = ds => [...new Set(ds.map(c => c[1]))].join(', ');
+let S = null;
+const tom = ma => { const ds = CAN[ma]; if (!ds) { $('tom').hidden = true; return }
+ $('tomTen').textContent = `Tòa ${ma} · ${PK(ma)}`; $('tomLoai').textContent = loaiDs(ds);
+ $('tomDl').innerHTML = [['Chiều cao', '15 tầng, tầng 1 thương mại'], ['Căn mỗi tầng', ds.length + ' căn'], ['Số căn tầng 2 – 15', ds.length * 14 + ' căn'], ['DT thông thủy', dai(ds)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+ $('tomDi').onclick = () => { $('tom').hidden = true; moTang(ma, 2) }; $('tom').hidden = false };
+let toaChon = null, tangChon = null;
+const veTang = () => { $('tangNav').hidden = !toaChon; if (!toaChon) return; $('tangTen').textContent = toaChon;
+ $('tangDs').innerHTML = `<button type="button" data-i="0" aria-pressed="${!tangChon}">Cả tòa</button>` + TANG.map((n, k) => [n, k + 1]).reverse().map(([n, i]) => `<button type="button" data-i="${i}" class="${i === 1 ? 'de' : ''}" aria-pressed="${tangChon === i}" aria-label="Tầng ${n}">${n}</button>`).join('') };
+$('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) moTang(toaChon, +b.dataset.i) };
+const moTang = (ma, i) => { toaChon = ma; tangChon = i || null; $('chonToa').value = ma || '';
+ if (!i) { $('mbt').hidden = true; st.classList.remove('mt'); S && S.chon(ma); veTang(); return }
+ const n = TANG[i - 1]; S && S.tang(ma, i, `${ma} · Tầng ${n}`); veTang(); $('tom').hidden = true; st.classList.add('mt'); $('mbt').hidden = false;
+ $('mbtTen').textContent = `Tòa ${ma} · Tầng ${n}`; location.replace('#' + ma + '-' + n);
+ const im = $('mbtImg');
+ if (i === 1) { $('mbtGhi').textContent = 'Tầng 1 là khối thương mại dịch vụ, sảnh lễ tân của tòa, không có căn hộ.'; im.hidden = true; $('mbtTo').hidden = true; $('mbtDs').innerHTML = ''; return }
+ const ds = CAN[ma], gop = ma === 'G4' || ma === 'G5';
+ $('mbtGhi').textContent = `Mặt bằng tầng điển hình${gop ? ' tòa G4 – G5 (chung một khối nhà)' : ''} của chủ đầu tư, áp dụng tầng 2 – 15. ${ds.length} căn mỗi tầng. Diện tích: tim tường / thông thủy.`;
+ im.hidden = false; $('mbtTo').hidden = false; im.src = ANH[ma]; im.alt = `Mặt bằng tầng điển hình tòa ${gop ? 'G4 – G5' : ma}, Le Grand Jardin Sài Đồng`;
+ $('mbtDs').innerHTML = '<table><thead><tr><th>Mã căn</th><th>Loại</th><th>Tim tường</th><th>Thông thủy</th></tr></thead><tbody>' +
+  ds.map(([c, l, a, b]) => `<tr><td>${ma}-${n}-${c}</td><td><i style="background:${MAU[l]}"></i>${l}</td><td>${so(a)} m²</td><td>${so(b)} m²</td></tr>`).join('') + '</tbody></table>';
+};
+$('mbtImg').onclick = $('mbtTo').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbtImg').src, ten: $('mbtImg').alt } }));
+$('mbtX').onclick = () => moTang(toaChon, 0);
+const chonToa = (ma, i) => { if (!ma) { toaChon = null; tangChon = null; $('chonToa').value = ''; $('tangNav').hidden = true; $('mbt').hidden = true; st.classList.remove('mt'); $('tom').hidden = true; S && S.chon(null); return }
+ if (i && ma === toaChon) return moTang(ma, i); moTang(ma, 0); S && S.chon(ma); tom(ma) };
+const che = mb => { if (mb) { $('tangNav').hidden = true; $('mbt').hidden = true } st.classList.toggle('mb', mb); $('bMb').setAttribute('aria-pressed', mb); $('b3d').setAttribute('aria-pressed', !mb) };
+$('tomX').onclick = () => { $('tom').hidden = true };
+$('b3d').onclick = () => { che(false); chonToa(null); S && S.nhin(null) };
+$('bMb').onclick = () => che(true);
+$('chonToa').onchange = e => { che(false); chonToa(e.target.value || null) };
+$('mbImg').addEventListener('error', () => { $('bMb').hidden = true; che(false) });
+$('mbImg').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbImg').src, ten: $('mbImg').alt } }));
+// bảng 9 tòa ở phần thông tin
+$('bangToa').tBodies[0].innerHTML = Object.entries(CAN).map(([ma, ds]) => `<tr><td><a href="#${ma}" data-toa="${ma}"><b>${ma}</b></a></td><td>${PK(ma)}</td><td>${ds.length}</td><td>${ds.length * 14}</td><td>${loaiDs(ds)}</td><td>${dai(ds)}</td></tr>`).join('');
+$('bangToa').onclick = e => { const a = e.target.closest('[data-toa]'); if (!a) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); che(false); chonToa(a.dataset.toa) };
+const goc = '/du-an/Le-Grand-Jardin-Sai-Dong/';
+const mo3d = async () => { try {
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=1'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
+ S = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
+} catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Đang hiện tổng mặt bằng.'; console.error(e) } };
+$('loi3dNut').onclick = mo3d; await mo3d();
+{ const m = decodeURIComponent(location.hash.slice(1)).match(/^([GL][1-5])(?:-(\w+))?$/i); if (m && CAN[m[1].toUpperCase()]) { const ma = m[1].toUpperCase(), i = m[2] ? TANG.indexOf(m[2].toUpperCase()) + 1 : 0; che(false); chonToa(ma); if (i) moTang(ma, i) } }
+const xem = $('xem');
+addEventListener('xem-anh', e => { xem.querySelector('img').src = e.detail.src; xem.querySelector('img').alt = e.detail.ten; xem.querySelector('p').textContent = e.detail.ten; xem.hidden = false });
+xem.querySelector('button').onclick = () => xem.hidden = true; xem.onclick = e => { if (e.target === xem) xem.hidden = true };
+addEventListener('keydown', e => { if (e.key === 'Escape') xem.hidden = true });
+</script>
+<script src="/assets/thong-tin.js?v=2"></script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script src="/assets/bo-cuc.js?v=6"></script>
+</body>
+</html>
