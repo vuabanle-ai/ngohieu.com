@@ -238,12 +238,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   const { lopVeTinh } = await import('/assets/mat-nuoc.js?v=12');
   map = L.map('ve', { zoomControl: false, attributionControl: true, minZoom: 13, maxZoom: 20, zoomSnap: .25 });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
+  vuaVe();
   lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 18, maxZoom: 20, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
   L.polygon(VIEN, { color: '#e31b23', weight: 3, dashArray: '8 6', fillColor: '#e31b23', fillOpacity: .07, interactive: false }).addTo(map);
   DUONG.forEach(([ten, p]) => L.marker(p, { interactive: false, icon: L.divIcon({ className: '', iconSize: null, html: `<span class="duong">${ten}</span>` }) }).addTo(map));
   TOA.forEach(t => { const m = L.marker(VT[t.m], { icon: L.divIcon({ className: '', iconSize: null, html: `<button type="button" class="toa${t.ban ? ' ban' : ''}" aria-pressed="false">${t.m} · ${t.ten}</button>` }) }).addTo(map);
-   m.on('click', () => chon(t)); t.v = m.getElement().querySelector('button') });
-  vuaVe() };
+   m.on('click', () => chon(t)); t.v = m.getElement() && m.getElement().querySelector('button') }) };
  $('bVe').onclick = () => { if (che === 've') vuaVe(); else datChe('ve') };
  $('bVua').onclick = () => { if (che === 'mb') vua(); else datChe('mb') };
  $('bS5').onclick = () => { const t = TOA[0]; if (che === 've') { map && map.flyTo(VT.S5, 19, { duration: .8 }) } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
