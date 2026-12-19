@@ -40,7 +40,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tq .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 28px;list-style:none;margin:0;padding:0}
 .tq .luoi li{border-top:1px solid var(--line);padding:7px 0}
 .tq .luoi li b{color:var(--mr);margin-right:6px}
-.dsc li span{color:var(--mut)}.dsc li i{font-style:normal;color:var(--mut);font-size:12px;margin:0 4px}
+.dsc li span{color:var(--mut);white-space:nowrap}.dsc li i{font-style:normal;color:var(--mut);font-size:12px;margin:0 6px;white-space:nowrap}.dsc li b{white-space:nowrap}
+#mbt{max-height:calc(100% - 24px);display:flex;flex-direction:column}#mbt .dsc{overflow:auto;min-height:0;flex:1 1 auto}#mbt img{flex:0 1 auto;min-height:120px}
+.dsc li{display:grid!important;grid-template-columns:auto 1fr auto;align-items:baseline}
 .tq .cho{border:1px dashed #b9bdc1;border-radius:10px;padding:12px 14px;background:#fafafa}
 .tq table.bg{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.bg td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}.tq table.bg td:first-child{font-weight:600;width:44%}
 #tangNav{position:absolute;right:12px;top:132px;bottom:64px;z-index:6;width:64px;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden}
@@ -59,7 +61,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #mbt .d button{border:0;background:#eceef0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:13px}
 #mbt .d button.x{width:32px;padding:0;font-size:20px;line-height:1}
 #mbt p{margin:0 14px 6px;font-size:13px;color:var(--mut)}
-#mbt img{display:block;width:100%;height:auto;max-height:min(52vh,360px);object-fit:contain;background:#f4f5f6;cursor:zoom-in}
+#mbt img{display:block;width:100%;height:auto;max-height:min(42vh,320px);object-fit:contain;background:#f4f5f6;cursor:zoom-in}
 #stage.mt .chu{display:none}
 @media(max-width:700px){#tangNav{top:118px;width:54px;bottom:auto;max-height:calc(100% - 132px - 46vh)}#mbt{left:6px;right:6px;width:auto;bottom:6px}#mbt img{max-height:30vh}}
 #xem{position:fixed;inset:0;z-index:2000;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -67,7 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}
 #xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
 #xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
-.dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
+.dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
 .dsc li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0}.dsc li b{font-weight:600}
 @media(max-width:700px){.dsc{grid-template-columns:1fr;max-height:16vh;overflow:auto}}
 .tq table.mb{width:100%;border-collapse:collapse;font-size:14.5px}.tq table.mb th,.tq table.mb td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.tq table.mb th{font-size:13.5px;color:var(--mut);font-weight:600}
@@ -205,8 +207,8 @@ const moTang = (ma, i) => { toaChon = ma; tangChon = i || null;
  const k = t.kieu(i);
  if (!k) { $('mbtGhi').textContent = t.khac(i); im.hidden = true; $('mbtTo').hidden = true; $('mbtDs').innerHTML = ''; return }
  const m = t.mb[k], can = typeof m.can === 'function' ? m.can(i) : m.can, tt = String(i).padStart(2, '0');
- $('mbtGhi').textContent = `Mặt bằng tầng chủ đầu tư, áp dụng ${m.ap}. Loại căn, DTSD / DTXD in trên sơ đồ:`;
- $('mbtDs').innerHTML = can.map(x => `<li><b>${ma3(ma)}-${tt}-${x.m}</b><i>${x.l}</i><span>${x.sd} / ${x.xd} m²</span></li>`).join('');
+ $('mbtGhi').textContent = `Mặt bằng tầng chủ đầu tư, áp dụng ${m.ap}. Loại căn, DTSD / DTXD (m²) in trên sơ đồ:`;
+ $('mbtDs').innerHTML = can.map(x => `<li><b>${ma3(ma)}-${tt}-${x.m}</b><i>${x.l}</i><span>${x.sd} / ${x.xd}</span></li>`).join('');
  im.hidden = false; $('mbtTo').hidden = false; im.src = m.anh; im.alt = `Mặt bằng ${t.ten} ${m.ap}, Heritage West Lake`;
 };
 $('mbtImg').addEventListener('error', () => { $('mbtImg').hidden = true; $('mbtTo').hidden = true });
