@@ -1,4 +1,4 @@
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=15';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=16';
 // Sa bàn Vinhomes Green Villas trên ảnh vệ tinh (Leaflet + Esri World Imagery)
 // du-lieu.json: 98 lô {m mã, k mẫu DL, s diện tích đất, h hướng mặt tiền (độ), g lô góc, p ranh lô [lat,lng]}
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"GV7-12":{"tt":"con|check|ban","gia":60000}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, KHÔNG đưa tên đại lý.

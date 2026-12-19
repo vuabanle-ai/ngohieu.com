@@ -4,7 +4,7 @@
 // Nạp three qua bản +esm của jsDelivr: không cần importmap (iPhone iOS cũ chưa hỗ trợ importmap).
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
-import { toNuoc } from '/assets/mat-nuoc.js?v=15';
+import { toNuoc } from '/assets/mat-nuoc.js?v=16';
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
 const RAD = Math.PI / 180, RR = 20037508.342789244, FH = 3.3, NT = 15;
 const DE = [0, 4.5, 9, 13.5];                                        // mặt sàn tầng 1, 2, 3, 4

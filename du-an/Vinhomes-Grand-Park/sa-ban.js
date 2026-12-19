@@ -4,7 +4,7 @@
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"OS1-12.05":{"tt":"con|check|ban","gia":5200,"dt":54,"loai":"1PN+"}}} – mã căn = mã tòa + "-" + tầng.số căn; gia tính theo triệu. Không đưa tên đại lý.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=15';
+import { toNuoc } from '/assets/mat-nuoc.js?v=16';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => r.json());
 const [D, Q] = await Promise.all([tai('du-lieu.json?v=4'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);

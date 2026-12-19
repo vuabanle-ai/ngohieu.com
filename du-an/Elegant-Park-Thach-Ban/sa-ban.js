@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=15';
+import { toNuoc } from '/assets/mat-nuoc.js?v=16';
 const PTG = { ZC: {} };   // MIK: bảng hàng đã có sẵn 4 phương án giá, không dựng phiếu tính giá
 {
 // ===== Sa bàn 3D Elegant Park – MIK Thạch Bàn (Long Biên) – 52 căn LK1, LK2, LK3 =====

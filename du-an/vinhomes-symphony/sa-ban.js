@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {K,CX,CY,H1,H,layout,OFFICE,TREES} from './hinh-hoc.js?v=2';
-import { toNuoc } from '/assets/mat-nuoc.js?v=15';
+import { toNuoc } from '/assets/mat-nuoc.js?v=16';
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"S6A0812":{"tt":"con|check|ban","gia":4200}}} – gia tính theo triệu. Chỉ đưa căn chuyển nhượng, không đưa tên đại lý.
 const tai=(u,o)=>fetch(u,o).then(r=>r.json()),G='nen-symphony.webp?v=1';
 const [DATA,MB,QF]=await Promise.all([tai('du-lieu.json?v=2'),tai('mat-bang.json?v=2'),tai('quy-hang.json',{cache:'no-cache'}).catch(()=>({}))]);
