@@ -62,7 +62,7 @@ function mbt3d() {
 function chonTang(f) { tang3d = f; if (S3D) { if (f) S3D.tang(toa, f); else S3D.chon(toa) } nav3d(); mbt3d() }
 function mo3d() {
   if (S3D || dang3d) return; dang3d = true;
-  Promise.all([import('./canh-3d.js?v=1'), fetch('canh.json?v=1').then(r => r.json())]).then(([m, K]) => {
+  Promise.all([import('./canh-3d.js?v=2'), fetch('canh.json?v=2').then(r => r.json())]).then(([m, K]) => {
     const DS = Object.fromEntries(TOA.map(t => [t.id, { ten: t.ten, tang: t.tang.map(x => x[0]) }]));
     S3D = m.taoCanh($('v3d'), K, DS, {
       onToa: id => { if (!id) return; if (!TIM(id)) { $('loi3d').textContent = `Tòa ${id} chưa có tài liệu bán hàng.`; $('loi3d').hidden = false; clearTimeout(mo3d.t); mo3d.t = setTimeout(() => $('loi3d').hidden = true, 2500); return }

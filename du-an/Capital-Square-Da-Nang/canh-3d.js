@@ -2,6 +2,8 @@
 // Khối 14 tòa và TTTM đặt theo tổng mặt bằng chủ đầu tư, ốp lên ảnh vệ tinh bằng phép chiếu 4 góc ranh dự án (canh.json, toạ độ mét quanh `tam` web mercator).
 // Chiều cao minh họa: tầng 1 – 4 khối đế 4,5 m, tầng căn hộ 3,3 m. Tầng căn hộ của 6 tòa đang bán lấy đúng dãy tầng trên mặt bằng chủ đầu tư (có 12A, không có 13).
 // Mỗi tầng là một khối riêng, tô màu theo tình trạng căn trên tầng đó; chọn tầng thì tòa cắt tại tầng đó.
+// Mặt cắt ốp ảnh mặt bằng tầng chủ đầu tư (K.op: ảnh, khung tòa trên ảnh k, tầng áp dụng; r = đỉnh khối ứng với góc trên-trái ảnh).
+// Khối S4, C4, C6, C7 đã chỉnh dài × rộng theo tỉ lệ mặt bằng tầng (giữ tâm và hướng trên tổng mặt bằng).
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
 import { toNuoc } from '/assets/mat-nuoc.js?v=16';
@@ -89,9 +91,30 @@ export function taoCanh(box, K, DS, { onToa, onTang } = {}) {
   const tm = new THREE.Mesh(dung(K.tttm, 7 * 4.2), [M.mai, M.de]); tm.userData = {}; scene.add(tm);
   const tmTen = chu('TTTM 7 tầng', { cao: 5, nen: 'rgba(40,44,48,.85)' }); { const [x, z] = giua(K.tttm); tmTen.position.set(x, 7 * 4.2 + 3, z); scene.add(tmTen) }
 
+  // ---- mặt bằng tầng ốp lên mặt cắt ----
+  const anhOp = {}, matCat = new THREE.Mesh(new THREE.BufferGeometry(), phang({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); matCat.visible = false; matCat.renderOrder = 2; scene.add(matCat);
+  const opCua = (id, ten) => { const o = K.op && K.op[id]; if (!o) return null; const d = o.ds.find(x => !x.tang || x.tang.includes(ten)); return d ? { ...d, r: o.r } : null };
+  const huongOp = id => { const o = K.op && K.op[id], p = K.vien[id]; if (!o) return null; const tl = p[o.r % 4], bl = p[(o.r + 3) % 4]; return [tl[0] - bl[0], tl[1] - bl[1]] };   // hướng "lên" của ảnh mặt bằng
+  let opNay = null;
+  function opCat(id, ten, y) {
+    opNay = [id, ten, y]; const d = opCua(id, ten); if (!d) { matCat.visible = false; return }
+    const T = anhOp[d.anh] ||= tai.load(d.anh, t => { t.userData.ok = 1; if (opNay) opCat(...opNay) });
+    T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = r.capabilities.getMaxAnisotropy();
+    if (!T.userData.ok) { matCat.visible = false; return }
+    const p = K.vien[id], g = [0, 1, 2, 3].map(i => p[(d.r + i) % 4]), N = 6, pos = [], uv = [], ix = [];   // trên-trái, trên-phải, dưới-phải, dưới-trái của ảnh
+    const W0 = T.image.width, H0 = T.image.height, [x0, y0, x1, y1] = d.k;
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const u = i / N, v = j / N, q = k => g[0][k] * (1 - u) * (1 - v) + g[1][k] * u * (1 - v) + g[2][k] * u * v + g[3][k] * (1 - u) * v;
+      pos.push(q(0), y, q(1)); uv.push((x0 + (x1 - x0) * u) / W0, 1 - (y0 + (y1 - y0) * v) / H0) }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, e = c + 1; ix.push(a, c, b, b, c, e) }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ix);
+    matCat.geometry.dispose(); matCat.geometry = geo; matCat.material.map = T; matCat.material.needsUpdate = true; matCat.visible = !!(catTen && chonId === id); can();
+  }
+  const canhTren = id => { const o = K.op && K.op[id]; if (!o) return null; const p = K.vien[id], a = p[o.r % 4], b = p[(o.r + 1) % 4], h = huongOp(id), l = Math.hypot(h[0], h[1]);
+    return [(a[0] + b[0]) / 2 + h[0] / l * 5, (a[1] + b[1]) / 2 + h[1] / l * 5] };   // giữa cạnh trên của mặt bằng, lùi ra ngoài 5 m: đặt nhãn tầng không che mặt bằng
+
   // ---- màu theo tình trạng ----
   let MAU = {}, chonId = null, catTen = null;
-  const veLai = () => { const cat = !!(catTen && chonId); tm.material = cat ? M.ma : [M.mai, M.de]; tmTen.visible = !cat;
+  const veLai = () => { const cat = !!(catTen && chonId); if (!cat) { matCat.visible = false; opNay = null } tm.material = cat ? M.ma : [M.mai, M.de]; tmTen.visible = !cat;
     for (const [id, t] of Object.entries(T)) {
       if (cat && id !== chonId) { t.tang.forEach(m => { m.visible = true; m.material = M.ma }); t.mai.visible = false; t.nh.visible = false; if (t.nhanT) t.nhanT.visible = false; continue }
       if (!t.d) { t.tang.forEach(m => { m.material = [M.mai, M.xam] }); t.mai.visible = t.nh.visible = true; continue } const mau = MAU[id] || {}, ci = catTen && id === chonId ? t.tang.findIndex(m => m.userData.ten === catTen) : -1;
@@ -102,7 +125,9 @@ export function taoCanh(box, K, DS, { onToa, onTang } = {}) {
 
   // ---- camera ----
   const nhin = (id, nhanh, yNhin) => { const t = id ? T[id] : null, cx = t ? t.gx : -10, cz = t ? t.gz : -10, d = (t ? (yNhin != null ? 175 : 230) : 520) * Math.max(1, 1.6 / (W() / H()));
-    const k = yNhin != null ? 1.25 : 1, toi = new THREE.Vector3(cx, yNhin ?? (t ? 35 : 25), cz), tu = new THREE.Vector3(cx - d * .72 * k, (yNhin || 0) + d * .62 * k * (yNhin != null ? 1.3 : 1), cz + d * .55 * k);
+    const k = yNhin != null ? 1.25 : 1, toi = new THREE.Vector3(cx, yNhin ?? (t ? 35 : 25), cz), hu = yNhin != null && huongOp(id);
+    const tu = hu ? (() => { const l = Math.hypot(hu[0], hu[1]); return new THREE.Vector3(cx - hu[0] / l * d * .42, yNhin + d * .8, cz - hu[1] / l * d * .42) })()   // nhìn từ cạnh dưới ảnh mặt bằng, chữ trên mặt bằng đứng chiều
+      : new THREE.Vector3(cx - d * .72 * k, (yNhin || 0) + d * .62 * k * (yNhin != null ? 1.3 : 1), cz + d * .55 * k);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
@@ -129,7 +154,7 @@ export function taoCanh(box, K, DS, { onToa, onTang } = {}) {
     chon: id => { lech(false); chonId = id; catTen = null; veLai(); nhin(id) },
     tang: (id, ten) => { chonId = id; catTen = ten; const t = T[id];
       if (t) { if (t.nhanT) t.g.remove(t.nhanT); const i = t.tang.findIndex(m => m.userData.ten === ten), s = chu(`${id} · Tầng ${ten.replace(/^0/, '')}`, { cao: 6 });
-        s.position.set(t.gx, yT(i + 2) + 6, t.gz); t.g.add(s); t.nhanT = s; veLai(); lech(true); nhin(id, false, yT(i + 1)) } },
+        const ct = canhTren(id); if (ct) s.position.set(ct[0], yT(i + 1) + 3, ct[1]); else s.position.set(t.gx, yT(i + 2) + 6, t.gz); t.g.add(s); t.nhanT = s; veLai(); opCat(id, ten, yT(i + 1) + FH - .18 + .03); lech(true); nhin(id, false, yT(i + 1)) } },
     mau: m => { MAU = m || {}; veLai() },
     chay: on => { chay = on; if (on) { doi(); can() } },
   };
