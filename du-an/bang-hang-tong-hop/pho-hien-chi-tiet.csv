@@ -186,7 +186,7 @@ TP-28,Còn hàng,MD,Độc quyền,Liền kề,Thô,80.0,265.4,ĐN,8430477671,77
 TP-36,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,281.4,Đông Nam,8587922459,7890766910,8544145031,Giá trước vat: 7.959.532.463; Giá 70% 18t: 8.849.054.821; Giá 70% 24t: 9.241.081.693; Giá 70% 36t: 10.242.928.150,https://drive.google.com/drive/folders/1M78JWsl82VtnlwUOu8XTSheuIvVeptX8
 TP-38,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,278.0,Đông Nam,8554465442,7859961853,8510854541,Giá trước vat: 7.929.254.619; Giá 70% 18t: 8.814.604.463; Giá 70% 24t: 9.205.140.076; Giá 70% 36t: 10.203.175.530,https://drive.google.com/drive/folders/1OBac18LOZ7OwBPDQRI9RddSgEkRFMMbD?usp=drive_link
 TP-54,Còn hàng,FSQC,,,,,,,,,,,
-TP-58,Còn hàng,MD,Độc quyền,Liền kề,Thô,126.9,419.7,,15095502280,13872000000,15553000000,Giá trước vat + kpbt: 13.958.758.848; Tttđ tạm tính: 15.018.000.000; Ngày cập nhật giá: 20.261.220.000.000,
+TP-58,Còn hàng,MD,Độc quyền,Liền kề,Thô,126.9,419.7,TB-ĐN,15095502280,13872000000,15553000000,Giá trước vat + kpbt: 13.958.758.848; Tttđ tạm tính: 15.018.000.000; Ngày cập nhật giá: 20.261.220.000.000,
 TP-58,Còn hàng,RM,Độc quyền,LK góc,Thô,126.9,419.7,,15095502280,13872889490,15553454260,Giá trước vat: 13.958.758.848,https://drive.google.com/drive/folders/1V8qQlnQK6cvq3VVyf9yjZz9L9ILwvT88
 TP-58,Còn hàng,VSR,,Liền kề,Thô,126.9,419.7,Tây Nam,15096000000,13873000000,15553000000,,https://drive.google.com/drive/folders/1hpbYeh3kp6c3lTbVEo7NiitidZIYyFXJ
 TP-60,Còn hàng,DML,Độc quyền,LK,Thô,144.1,427.8,,16924216643,,,Giá trước vat: 15.654.050.213,
@@ -323,6 +323,7 @@ TV-45,Check hàng,THP,,Liền kề,Thô,172.5,541.3,Tây Bắc - Tây Nam,209737
 TV-45,Check hàng,VSR,,Liền kề,Thô,172.5,541.3,Tây bắc,20974000000,19276000000,21610000000,,https://drive.google.com/drive/folders/1Pfvq4AXrmoVX4UdRziHspJwpb-7fh7cC
 ĐLTC-12,Còn hàng,VIC,Độc quyền,Thô,,75.0,255.4,,8945181970,8342000000,9339000000,Ttc: 9.021.000.000; Vay 24t: 9.748.000.000; Vay 36t: 10.795.000.000,https://drive.google.com/drive/folders/1hJDoOSpFTwK8L6tyDkbdj1u36ZKz8rjd?usp=drive_link
 ĐLTC-26,Còn hàng,VIC,Độc quyền,Thô,,75.0,252.7,,8625577114,7967000000,8932000000,Ttc: 8.625.000.000; Vay 24t: 9.327.000.000; Vay 36t: 10.337.000.000,https://drive.google.com/drive/folders/1dAPQzexWuIUyKXoZI1ys4352T5UVd9QC?usp=drive_link
+ĐLTC-40,Còn hàng,RM,Độc quyền,LK,Thô,104.5,366.4,,13179808260,12113644580,13579159360,Giá trước vat: 12.172.555.159,
 ĐLTC-44,Còn hàng,MD,Độc quyền,Liền kề,Thô,75.0,261.4,ĐN,8515830725,7825000000,8775000000,Giá trước vat + kpbt: 7.882.562.515; Tttđ tạm tính: 8.472.000.000; Ngày cập nhật giá: 20.261.219.000.000,https://drive.google.com/drive/u/2/folders/12Mwr0kLJL_UqisCrQ07Pi6svAkNO-_Rn
 ĐLTC-46,Còn hàng,SSM,Độc quyền,LK,Thô,75.0,258.0,Đông Nam,8433534333,7749643588,8390589860,Giá trước vat: 7.808.086.143; Giá 70% 18t: 8.689.698.119; Giá 70% 24t: 9.074.265.882; Giá 70% 36t: 10.057.050.160,https://drive.google.com/drive/folders/1PVu1MKmL1hp85poZ8tL01nVBHLXsTBf3?usp=drive_link
 ĐLTC-48,Còn hàng,VIC,Độc quyền,Thô,,75.0,259.8,,8402407598,7760000000,8701000000,Ttc: 8.402.000.000; Vay 24t: 9.087.000.000; Vay 36t: 10.071.000.000,https://drive.google.com/drive/folders/1cy7gSOQrODUUQa94WlDPHZlLPSZKv1N3?usp=drive_link
