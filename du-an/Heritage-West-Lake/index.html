@@ -176,7 +176,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>
 <script type="module">
-import { taoSaBan } from '/assets/sa-ban-cc.js?v=6';
+import { taoSaBan, MAU_LOAI } from '/assets/sa-ban-cc.js?v=7';
 const $ = id => document.getElementById(id), st = $('stage'), goc = '/du-an/Heritage-West-Lake/', NT = 25;
 // Ảnh mặt bằng tầng lấy thẳng từ nguồn, không lưu bản sao. Loại căn, DTSD / DTXD chép đúng số in trên sơ đồ.
 const UT1 = 'https://heritage-westlake.com.vn/wp-content/uploads/2021/12/', US = 'https://heritagewestlakes.vn/wp-content/uploads/2023/02/';
@@ -232,7 +232,11 @@ function chonToa(t, f) { S.t = t || ''; S.f = null; S.ma = null; $('tom').hidden
 function moTang(t, f) { S.t = t; S.f = f || null; S.ma = null; $('tom').hidden = true; veTang(); veMb(); hash(); S3 && S3.tang(t, S.f); const b = $('tangDs').querySelector('[aria-pressed=true]'); b && b.scrollIntoView({ block: 'nearest' }) }
 function chonCan(ma) { const c = CAN[ma]; if (!c) return; S.t = c.t; S.f = c.f; S.ma = ma; veTang(); veMb(); veTom(); $('mbt').hidden = innerWidth < 700; hash(); S3 && S3.can(ma) }
 // ---- 3D ----
-const mo3d = async () => { try { S3 = taoSaBan(st, H, { ten: 'Sa bàn 3D Heritage West Lake: tòa T1, tòa SOHO, tòa văn phòng', tt, nhan,
+const coQuy = Object.keys(Q.available).length + Object.keys(Q.check).length + Object.keys(Q.sold).length > 0;
+// chưa có bảng hàng: mặt tòa tô theo loại căn, chú thích theo loại căn
+if (!coQuy) { const ds = [...new Set(Object.values(CAN).map(c => c.loai))].sort((a, b) => Object.keys(MAU_LOAI).indexOf(a) - Object.keys(MAU_LOAI).indexOf(b));
+  document.querySelector('#stage .chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${l.replace(/^(\d)PN(\+?)$/, (_, n, c) => n + ' ngủ' + (c ? ' +' : ''))}`).join('') + '<br><span style="color:#5c6166;font-size:12px">Màu theo loại căn (chưa có bảng hàng chuyển nhượng). Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.</span>' }
+const mo3d = async () => { try { S3 = taoSaBan(st, H, { ten: 'Sa bàn 3D Heritage West Lake: tòa T1, tòa SOHO, tòa văn phòng', tt, nhan, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: !coQuy,
     onToa: (t, f) => { if (!t) return chonToa(S.t, null); t === S.t && f ? moTang(t, (TANG[t] || {})[f] ? f : S.f || f) : chonToa(t, null) }, onCan: chonCan });
   $('loi3d').hidden = true; st.classList.remove('mb') } catch (e) { st.classList.add('mb'); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
 $('loi3dNut').onclick = mo3d; await mo3d();

@@ -18,6 +18,11 @@ import { toNuoc } from '/assets/mat-nuoc.js?v=16';
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
 const RAD = Math.PI / 180, RR = 20037508.342789244;
 export const MAU = { con: '#16874a', check: '#f2b705', ban: '#8f9499', loc: '#22c55e', on: '#e31b23' };
+// màu theo loại căn khi căn chưa có trong bảng hàng (như sa bàn Prime Hills, The Senique)
+export const MAU_LOAI = { 'Studio': '#9ec5e8', '1PN': '#b9dc8f', '1PN+': '#8fcf9a', '2PN': '#f2d27a', '2PN+': '#f0b36c', '3PN': '#e99a86', '3PN+': '#d97b8f', '4PN': '#b39ddb', '4PN+': '#9b8ad0', 'Duplex': '#c58fd6', 'Penthouse': '#7fb3a6', 'Shophouse': '#c9a27e' };
+export const loaiChung = l => { const x = String(l || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '');
+  if (/studio|^st/.test(x)) return 'Studio'; if (/penthouse|^ph/.test(x)) return 'Penthouse'; if (/duplex|dup/.test(x)) return 'Duplex'; if (/shop|tmdv/.test(x)) return 'Shophouse';
+  const m = x.match(/^(\d)(?:pn|br|n)(\+)?/); return m ? m[1] + 'PN' + (m[2] ? '+' : '') : '' };
 
 const hinh = p => new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));
 const dung = (p, h) => { const g = new THREE.ExtrudeGeometry(hinh(p), { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g };
@@ -29,6 +34,13 @@ function vanMat(r, fh) {   // mặt đứng một tầng: kính tối, khung đ�
   x.fillStyle = '#2c3640'; x.fillRect(0, 0, 256, 128);
   for (let a = 0; a < 256; a += 64) { x.fillStyle = '#5f7a8e'; x.fillRect(a + 6, 12, 52, 100); x.fillStyle = '#4c6577'; x.fillRect(a + 32, 12, 26, 100); x.fillStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.moveTo(a + 10, 110); x.lineTo(a + 30, 12); x.lineTo(a + 38, 12); x.lineTo(a + 18, 110); x.fill() }
   x.fillStyle = '#b07a45'; for (let a = 0; a < 256; a += 64) x.fillRect(a, 0, 5, 128); x.fillStyle = '#c99a63'; x.fillRect(0, 0, 256, 8); x.fillRect(0, 112, 256, 6);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 8, 1 / fh); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
+}
+function vanSang(r, fh) {  // mặt đứng sáng để tô màu theo loại căn: tường sáng, cửa kính, lan can
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = '#f4f4f2'; x.fillRect(0, 0, 256, 128);
+  for (let a = 0; a < 256; a += 64) { x.fillStyle = '#9fb3c2'; x.fillRect(a + 8, 16, 48, 88); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(a + 10, 18, 14, 84); x.fillStyle = '#ffffff'; x.fillRect(a + 6, 92, 52, 5) }
+  x.fillStyle = '#d8d8d4'; x.fillRect(0, 0, 256, 7); x.fillRect(0, 118, 256, 10);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 8, 1 / fh); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
 }
 function vanDe(h1) {       // tầng 1: sảnh kính cao
@@ -91,6 +103,8 @@ export function taoSaBan(box, H, o = {}) {
   const M = { de: lam({ map: texDe }), tang: lam({ map: texTang }), top: lam({ color: 0xe9e4d8 }), mai: lam({ color: 0xcfc8ba }), loi: lam({ color: 0xd9d4ca }) };
   const matMau = (c, tex) => lam({ map: tex === false ? null : texTang, color: new THREE.Color(c).lerp(new THREE.Color('#ffffff'), tex === false ? 0 : .18) });
   const MS = { con: matMau(MAU.con), check: matMau(MAU.check), ban: matMau(MAU.ban), loc: lam({ color: MAU.loc, emissive: 0x0b5d2a, emissiveIntensity: .35 }), on: lam({ color: MAU.on, emissive: 0x5a0b0e, emissiveIntensity: .4 }) };
+  const texSang = vanSang(r, FH), ML = {}, matLoai = l => l && MAU_LOAI[l] ? (ML[l] ||= lam({ map: texSang, color: MAU_LOAI[l] })) : null;
+  const loaiCua = o.loai || (() => '');   // loại căn chung (Studio, 1PN, 2PN+…) để tô màu khi căn chưa có trong bảng hàng; o.toMauLoai === false thì giữ kính
   const MT = { na: lam({ color: 0xf4efe4 }), con: lam({ color: 0x7fd19f }), check: lam({ color: 0xffe07a }), ban: lam({ color: 0xc3c6c9 }), loc: lam({ color: 0x4ade80 }), on: lam({ color: 0xff6b6b }) };
   const MDuoi = { mat: lam({ map: texTang, color: 0xfff1c4 }), de: lam({ map: texDe, color: 0xfff1c4 }) };   // tòa đang chọn
 
@@ -124,7 +138,7 @@ export function taoSaBan(box, H, o = {}) {
       for (const [f0, ds] of Object.entries(t.hop)) { const f = +f0;
         for (const c of ds) { const st = trangThai(c.ma), loc = S.tap && S.tap.has(c.ma), sel = c.ma === S.ma, hien = !cat || f <= cat;
           // mặt tòa: căn có trạng thái bảng hàng thì tô màu; khi lọc, căn khớp sáng xanh
-          const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : null;
+          const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : o.toMauLoai === false ? null : matLoai(loaiCua(c.ma));
           c.me.visible = hien && (!!mat || (f === cat && ma === S.toa));
           c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? MDuoi.mat : M.tang)];
           if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f) + cao(f) + .08, z))), matVen), { renderOrder: 4 }));
