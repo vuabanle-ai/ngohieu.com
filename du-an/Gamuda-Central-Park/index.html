@@ -16,6 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
+.k3o{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font:inherit;background:radial-gradient(circle at 50% 40%,#2f5d50,#0f1d19)}
+.k3o span,.vpo span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#e31b23;font-size:28px;box-shadow:0 6px 24px rgba(0,0,0,.35)}.k3o b{font-size:17px}.k3o small{opacity:.8;font-size:13px}
+.vpo{position:absolute;inset:0;z-index:2;width:100%;border:0;cursor:pointer;display:grid;place-items:center;background:#111 center/cover no-repeat;color:#fff}
+
 img{height:auto}
 :root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#141517);--pan:light-dark(#fff,#1d1f22);--ink:light-dark(#24262a,#eef0f2);--mut:light-dark(#6b7077,#a9aeb5);--line:light-dark(#e4e1dc,#34373c);--mr:#e31b23;--gr:#1f4a3c;--gold:#c9a46a;
 --stu:#dfe98f;--p1:#a9dcb5;--p2a:#a9c3ee;--p2b:#c7b6f0;--p3a:#f3dc8d;--p3b:#f6b98c;--het:light-dark(#e2e0dc,#2f3236);--dq:#b3121c}
@@ -231,7 +235,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 </section>
 <section class="info" style="padding-bottom:0" id="video-du-an"><div class="box" style="grid-column:1/-1">
  <div class="sec" style="margin-top:0">Video dự án <small>· bấm để xem ngay trên trang</small></div>
- <div class="vwrap"><div class="vplay" id="vplay"><iframe id="vfr" src="https://drive.google.com/file/d/19OuiEXAK5gU37TSgU-2hOqX_682EZi4k/preview" title="Video dự án Gamuda Central Park" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+ <div class="vwrap"><div class="vplay" id="vplay"><button type="button" class="vpo" id="vpo" aria-label="Phát video dự án" style="background-image:url(https://drive.google.com/thumbnail?id=19OuiEXAK5gU37TSgU-2hOqX_682EZi4k&amp;sz=w1280)"><span>▶</span></button><iframe id="vfr" src="about:blank" data-src="https://drive.google.com/file/d/19OuiEXAK5gU37TSgU-2hOqX_682EZi4k/preview" title="Video dự án Gamuda Central Park" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
  <div class="vgrid"><button class="vd on" type="button" data-gd="19OuiEXAK5gU37TSgU-2hOqX_682EZi4k" aria-label="Xem video: Teaser dự án Central Park"><span class="vth"><img src="https://drive.google.com/thumbnail?id=19OuiEXAK5gU37TSgU-2hOqX_682EZi4k&sz=w640" alt="" loading="lazy" onerror="this.style.display='none'" width="640" height="360"><i>▶</i></span><span class="vtx"><b>Teaser dự án Central Park</b><small>Video chủ đầu tư</small></span></button><button class="vd" type="button" data-gd="1zTAIqP0BICWh0lVDytQt6ELL37Xq6U51" aria-label="Xem video: Phim giới thiệu Gamuda Land 30 giây"><span class="vth"><img src="https://drive.google.com/thumbnail?id=1zTAIqP0BICWh0lVDytQt6ELL37Xq6U51&sz=w640" alt="" loading="lazy" onerror="this.style.display='none'" width="640" height="360"><i>▶</i></span><span class="vtx"><b>Phim giới thiệu Gamuda Land 30 giây</b><small>Video chủ đầu tư</small></span></button><button class="vd" type="button" data-gd="1-8MrTUfqorkZrNftN4oqqrAcYqyp5AEN" aria-label="Xem video: Tiến độ Gamuda Central Park (17/10/2026)"><span class="vth"><img src="https://drive.google.com/thumbnail?id=1-8MrTUfqorkZrNftN4oqqrAcYqyp5AEN&sz=w640" alt="" loading="lazy" onerror="this.style.display='none'" width="640" height="360"><i>▶</i></span><span class="vtx"><b>Tiến độ Gamuda Central Park (17/10/2026)</b><small>Tiến độ thi công</small></span></button><button class="vd" type="button" data-yt="Rhb88Epe4Ig" aria-label="Xem video: Central Park – Nghệ thuật sống tinh tuyển giữa miền xanh"><span class="vth"><img src="https://i.ytimg.com/vi/Rhb88Epe4Ig/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i>▶</i></span><span class="vtx"><b>Central Park – Nghệ thuật sống tinh tuyển giữa miền xanh</b><small>Phim giới thiệu chính thức · Gamuda Land VN</small></span></button></div></div>
 </div></section>
 <main class="wrap">
@@ -267,7 +271,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 
 <section class="info" style="padding-bottom:0" id="view-360"><div class="box" style="grid-column:1/-1">
  <div class="sec" style="margin-top:0">View 360° flycam thực tế <small>· kéo để xoay, chụm/cuộn để phóng to, bấm ⛶ để xem toàn màn hình</small></div>
- <div class="k360"><iframe src="https://kuula.co/share/collection/7dHpc?logo=1&amp;info=1&amp;fs=1&amp;vr=0&amp;zoom=1&amp;sd=1&amp;thumbs=1" title="View 360 flycam Gamuda Central Park" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen scrolling="no" loading="lazy"></iframe></div>
+ <div class="k360"><button type="button" class="k3o" id="k3o" data-src="https://kuula.co/share/collection/7dHpc?logo=1&amp;info=1&amp;fs=1&amp;vr=0&amp;zoom=1&amp;sd=1&amp;thumbs=1" aria-label="Mở View 360° flycam"><span>▶</span><b>Bấm để xem View 360° flycam</b><small>Kéo để xoay · chụm để phóng to</small></button></div>
 </div></section>
 <section class="info" style="padding-bottom:0" id="mat-bang-dien-hinh"><div class="box" style="grid-column:1/-1">
  <div class="sec" style="margin-top:0">Mặt bằng tầng điển hình 3 tòa <small>· chọn tòa và tầng, bấm ảnh để phóng to</small></div>
@@ -1006,5 +1010,11 @@ function openTower(name) {
 </script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/bo-cuc.js?v=6"></script>
+<script>
+// Iframe Kuula / Drive chỉ tải khi bấm: iframe tự tải có thể lấy focus làm iPhone/iPad giật trang về chỗ nó
+document.getElementById('k3o')?.addEventListener('click', e => { const b = e.currentTarget, f = document.createElement('iframe'); f.src = b.dataset.src; f.title = 'View 360 flycam Gamuda Central Park'; f.allow = 'xr-spatial-tracking; gyroscope; accelerometer; fullscreen'; f.allowFullscreen = true; f.setAttribute('scrolling', 'no'); b.replaceWith(f); });
+document.getElementById('vpo')?.addEventListener('click', e => { const v = document.getElementById('vfr'); if (!v.src || v.src === 'about:blank') v.src = v.dataset.src + (v.dataset.src.includes('youtube') ? '' : ''); e.currentTarget.hidden = true; });
+document.querySelectorAll('.vd').forEach(b => b.addEventListener('click', () => { const o = document.getElementById('vpo'); if (o) o.hidden = true; }));
+</script>
 </body>
 </html>
