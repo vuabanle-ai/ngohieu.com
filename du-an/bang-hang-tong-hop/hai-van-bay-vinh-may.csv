@@ -19,7 +19,6 @@ VM-52,Còn hàng,LK,,75.0,223.0,Giãn xây 24T,,6463499860,Trường Phát (CEN)
 VM-56,Còn hàng,LK xẻ khe,,119.6,233.3,Giãn xây 24T,,,Vietstarland,Độc quyền Vietstarland,
 VM-61,Còn hàng,LK,,105.0,222.3,Giãn xây 24T,,,Ann Home,,
 VM-68,Còn hàng,LK,,75.0,223.0,Giãn xây 24T,Tây Nam,6246839855,Trường Phát (CEN),,
-VM-71,Còn hàng,LK,,70.0,206.3,Giãn xây 24T,Đông Bắc,5680892586,"MICC, Trường Phát (CEN)",,
 VM-89,Còn hàng,LK,,70.0,203.0,Giãn xây 24T,Đông Bắc,5837210395,Trường Phát (CEN),,
 VM2-04,Còn hàng,ĐL,,286.6,547.5,Giãn xây 24T,,,Mayhomes,,
 VM3-04,Còn hàng,ĐL,,321.2,590.7,Giãn xây 24T,,,SSM,,
@@ -37,6 +36,7 @@ VM4-54,Còn hàng,ĐL Góc,,357.0,667.8,Giãn xây 24T,,,Vietstarland,Độc quy
 VM5-11,Còn hàng,ĐL,,275.8,509.1,Giãn xây 24T,,,VHS,Độc quyền VHS,
 VM5-13,Còn hàng,"566,7",,ĐB,22.819.403.698,Giãn xây 24T,328.0,5527901611,QTC,,
 VM6-01,Còn hàng,ĐL,,338.9,631.8,Giãn xây 24T,Đông Bắc,,SSM,,
+VM6-03,Còn hàng,Đơn lập,,350.2,679.6,Giãn xây 24T,ĐB,,Five Star,Độc quyền Five Star,
 VM6-06,Còn hàng,ĐL,,265.8,443.2,Giãn xây 24T,,37725721390,Vietstarland,Độc quyền Vietstarland,
 VM6-08,Còn hàng,ĐL,,266.8,443.2,Giãn xây 24T,Đông,37851438111,SSM,,
 VM6-12,Còn hàng,ĐL,,332.5,492.7,Giãn xây 24T,TÂY NAM,46076593723,Home Plus,,
@@ -79,6 +79,7 @@ VM-65,Đã bán,LK,,70.0,203.0,Giãn xây 24T,ĐB,5703864490,Five Star,không c�
 VM-66,Đã bán,LK,,75.0,226.3,Giãn xây 24T,,6120954093,Vietstarland,bôi đỏ/đã bán ở: Vietstarland,
 VM-69,Đã bán,LK,,70.0,203.0,Giãn xây 24T,Đông Bắc,5603855131,MICC,bôi đỏ/đã bán ở: MICC,
 VM-70,Đã bán,LK,,75.0,223.0,Giãn xây 24T,,6246611541,Mayhomes,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
+VM-71,Đã bán,LK,,70.0,206.3,Giãn xây 24T,Đông Bắc,5680892586,"MICC, Trường Phát (CEN)",đại lý bôi đỏ / ghi đã bán: MICC,20/12/2026
 VM-76,Đã bán,LK,,83.4,199.6,Giãn xây 24T,TN,7388957242,Five Star,bôi đỏ/đã bán ở: Five Star,
 VM-79,Đã bán,LK,,105.1,222.3,Giãn xây 24T,Bắc,7145000000,Vision Realty,bôi đỏ/đã bán ở: Vision Realty,
 VM-83,Đã bán,LK,,70.0,203.0,Giãn xây 24T,,5603855131,Minh Minh,bôi đỏ/đã bán ở: Minh Minh,
