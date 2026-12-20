@@ -153,10 +153,11 @@ export function taoSaBan(box, H, o = {}) {
   };
 
   // ---- nhãn căn ngoài mép tòa (nhan-ngoai.js) ----
-  const NN = window.NhanNgoai ? NhanNgoai.tao(box, { chon: m => o.onCan && o.onCan(m), xa: 24, le: 2, thuNho: 60 }) : null; let nhKhoa = null;
+  const NN = window.NhanNgoai ? NhanNgoai.tao(box, { chon: m => o.onCan && o.onCan(m), xa: 24, le: 2, thuNho: 60, boQua: '.op-mb' }) : null; let nhKhoa = null;
   const v3 = new THREE.Vector3();
   // ---- ốp ảnh mặt bằng chủ đầu tư lên sàn tầng đang cắt (thẻ img + CSS matrix3d, hoà màu multiply để nền trắng của bản vẽ trong suốt) ----
-  const OP = document.createElement('img'); OP.alt = ''; OP.referrerPolicy = 'no-referrer'; OP.decoding = 'async'; OP.draggable = false;
+  const OP = document.createElement('img'); OP.className = 'op-mb'; OP.alt = '';   // .op-mb: nhãn căn không né khung ảnh (lề trắng bản vẽ rất rộng), chỉ né sàn tòa
+  OP.referrerPolicy = 'no-referrer'; OP.decoding = 'async'; OP.draggable = false;
   Object.assign(OP.style, { position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', pointerEvents: 'none', mixBlendMode: 'multiply', opacity: .95, display: 'none', zIndex: 1, maxWidth: 'none' });
   r.domElement.after(OP); OP.onload = () => can(); OP.onerror = () => { OP.dataset.loi = OP.src; OP.style.display = 'none' };
   let opK = null;
