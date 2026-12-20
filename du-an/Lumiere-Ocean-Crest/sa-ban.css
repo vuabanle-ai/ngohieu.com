@@ -71,4 +71,4 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 header.top #nutKhu{margin-left:0}
 
 /* bản vẽ chủ đầu tư dưới mặt bằng tầng: căn trong suốt, chỉ tô nhẹ theo bảng hàng */
-#plan .bv .de,#plan .bv .loi{display:none}#plan .bv .can{fill-opacity:0;stroke:none}#plan .bv .can.con,#plan .bv .can.check{fill-opacity:.22;stroke-width:3}#plan .bv .can.con{stroke:#12b455}#plan .bv .can.check{stroke:#f2b705}#plan .bv .can.ban{fill-opacity:.35}#plan .bv .can.khop{stroke:#0f8a4a;stroke-width:6}#plan .bv .can.chon{stroke:#e31b23;stroke-width:5}
+.bv .de,.bv .loi{display:none}.bv .can{fill-opacity:0;stroke:none}.bv .can.con,.bv .can.check{fill-opacity:.22;stroke-width:3}.bv .can.con{stroke:#12b455}.bv .can.check{stroke:#f2b705}.bv .can.ban{fill-opacity:.35}.bv .can.khop{stroke:#0f8a4a;stroke-width:6}.bv .can.chon{stroke:#e31b23;stroke-width:5}

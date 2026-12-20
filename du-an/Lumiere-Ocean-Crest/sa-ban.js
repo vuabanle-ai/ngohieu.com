@@ -44,11 +44,14 @@ function veCan(k, t) {
   const c = chon && n.o.find(u => u.c && maCan(k, t, u.c) === chon); if (c) h += `<polygon class="can chon" style="fill:none;pointer-events:none" points="${pts(c.s)}"/>`;
   return h;
 }
+// bản vẽ chủ đầu tư của tầng đang xem, đặt trong toạ độ mat-bang.json, cắt theo viền tòa
+const anhBV = (k, t, id) => { const bv = banVe(k, +t); if (!bv) return ''; const [IW, IH] = k === 'R2' ? [2560, 1766] : [2000, 1500];
+  return `<clipPath id="${id}"><polygon points="${pts(MB[k].de)}"/></clipPath><image href="${BV_U + bv[1]}" referrerpolicy="no-referrer" x="${(-bv[3] / bv[2]).toFixed(2)}" y="${(-bv[4] / bv[2]).toFixed(2)}" width="${(IW / bv[2]).toFixed(2)}" height="${(IH / bv[2]).toFixed(2)}" clip-path="url(#${id})" preserveAspectRatio="none"/>` };
 const coToa = () => !!DAT[nhin];
 function veSan() {
   if (b3) { G.capNhat(); datNhan(); veTang(); return }
   let h = '';
-  for (const k in DAT) { const [a, b, x, y] = DAT[k], t = nhomT(k, tang) ? tang : '04'; h += `<g transform="matrix(${a} ${b} ${-b} ${a} ${x} ${y})">${veCan(k, t)}${nhin === k ? '' : `<polygon class="vung" data-vao="${k}" points="${pts(MB[k].de)}"><title>Xem từng căn ${MB[k].ten}</title></polygon>`}</g>` }
+  for (const k in DAT) { const [a, b, x, y] = DAT[k], t = nhomT(k, tang) ? tang : '04'; const bv = nhin === k ? anhBV(k, t, 'bvs') : ''; h += `<g${bv ? ' class="bv"' : ''} transform="matrix(${a} ${b} ${-b} ${a} ${x} ${y})">${bv}${veCan(k, t)}${nhin === k ? '' : `<polygon class="vung" data-vao="${k}" points="${pts(MB[k].de)}"><title>Xem từng căn ${MB[k].ten}</title></polygon>`}</g>` }
   $('ve').innerHTML = h + '<g id="nhan"></g>'; veNhan(); datNhan();
 }
 // nhãn tòa, tiện ích giữ cỡ chữ cố định trên màn hình
@@ -126,12 +129,12 @@ function sauVe() {
   $('laB').removeAttribute('transform'); $('laC').setAttribute('transform', `rotate(${G.gocBac()})`);
 }
 function kieu(b) {
-  b3 = b && !!G; if (!b3 && nhin === 'vin') nhin = 'all'; $('lop').hidden = b3; $('lop3').hidden = !b3; if (G) G.canvas.style.display = b3 ? '' : 'none'; $('k2').textContent = b3 ? '2D' : '3D'; $('k2').setAttribute('aria-label', b3 ? 'Chuyển sang 2D' : 'Chuyển sang 3D');
+  b3 = b && !!G; if (!b3 && nhin === 'vin') nhin = 'all'; $('lop').hidden = b3; $('lop3').hidden = !b3; if (G) { G.canvas.style.display = b3 ? '' : 'none'; if (!b3) G.anBanVe() } $('k2').textContent = b3 ? '2D' : '3D'; $('k2').setAttribute('aria-label', b3 ? 'Chuyển sang 2D' : 'Chuyển sang 3D');
   D.querySelectorAll('[data-r]').forEach(x => { x.hidden = !b3 }); if (N) N.dat('khong', []); if (b3) G.co(); else { $('laB').setAttribute('transform', 'rotate(22.6)'); $('laC').removeAttribute('transform') }
   D.querySelectorAll('[data-nhin]').forEach(x => { const o = x.dataset.nhin === nhin; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o) }); veSan(); nutTang(); toiKhung();
 }
 async function mo3D() {
-  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=2'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=3'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
   catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); if (G) G.canvas.remove(); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;
@@ -152,8 +155,8 @@ function doiToa(k) { toa = k; if (!nhomT(k, tang)) tang = '04'; if (chon && chon
 function doiTang(t) { tang = t; cat = b3 && coToa(); if (chon && chon.split('-')[1] !== t) dong(); else veSan(); veMB(); $('tSel').value = t; if (b3) { nutTang(); if (cat) toiKhung() } }
 function veMB() {
   const n = nhomT(toa, tang), [x, y, w, h] = MB[toa].khung, LE = 14; $('mbT').textContent = `Mặt bằng tầng ${tang} ${MB[toa].ten}`;
-  const bv = banVe(toa, +tang), [IW, IH] = toa === 'R2' ? [2560, 1766] : [2000, 1500];
-  $('plan').innerHTML = `<div class="plan-o"><svg${bv ? ' class="bv"' : ''} viewBox="${x - LE} ${y - LE} ${w + 2 * LE} ${h + 2 * LE}" role="group" aria-label="Mặt bằng tầng ${tang} ${MB[toa].ten}">${bv ? `<clipPath id="bvc"><polygon points="${pts(MB[toa].de)}"/></clipPath><image href="${BV_U + bv[1]}" referrerpolicy="no-referrer" x="${(-bv[3] / bv[2]).toFixed(2)}" y="${(-bv[4] / bv[2]).toFixed(2)}" width="${(IW / bv[2]).toFixed(2)}" height="${(IH / bv[2]).toFixed(2)}" clip-path="url(#bvc)" preserveAspectRatio="none"/>` : ''}${veCan(toa, tang)}${n.o.filter(u => u.c).map(u => { const [a, b] = tam(u.s), ma = maCan(toa, tang, u.c), gg = gt(ma); return `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}">${ma}</text><text x="${a.toFixed(1)}" y="${(b + 5).toFixed(1)}">${dt(u)}${gg ? ' · ' + gg : ''}</text>` }).join('')}</svg></div>`;
+  const bv = anhBV(toa, tang, 'bvp');
+  $('plan').innerHTML = `<div class="plan-o"><svg${bv ? ' class="bv"' : ''} viewBox="${x - LE} ${y - LE} ${w + 2 * LE} ${h + 2 * LE}" role="group" aria-label="Mặt bằng tầng ${tang} ${MB[toa].ten}">${bv}${veCan(toa, tang)}${n.o.filter(u => u.c).map(u => { const [a, b] = tam(u.s), ma = maCan(toa, tang, u.c), gg = gt(ma); return `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}">${ma}</text><text x="${a.toFixed(1)}" y="${(b + 5).toFixed(1)}">${dt(u)}${gg ? ' · ' + gg : ''}</text>` }).join('')}</svg></div>`;
   xepPlan();
 }
 // nhan-ngoai.js bỏ lỡ lần vẽ lại sát nhau, nên xếp nhãn lại khi bản vẽ chưa có nhãn ngoài

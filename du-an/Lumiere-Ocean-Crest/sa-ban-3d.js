@@ -148,7 +148,7 @@ export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, 
   function co() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, w < 700 ? -26 : 0, w, h); cam.updateProjectionMatrix(); ve() }
   co();
   const dinh = o => chieuM(o.c[0], (S().cat && S().nhin === o.k ? yS(+S().tang) : MAI) + 13, o.c[1]);
-  return { canvas: C, capNhat, nhin, co, ve, M, phong: k => den({ d: M.d / k }), xoay: r => den({ a: M.a + r * PI / 6 }),
+  return { anBanVe: () => { OP.style.display = 'none'; opK = '' }, canvas: C, capNhat, nhin, co, ve, M, phong: k => den({ d: M.d / k }), xoay: r => den({ a: M.a + r * PI / 6 }),
     chieu: p => { const q = g(p), s = S(); return chieuM(q[0], yS(+s.tang) + .1, q[1]) }, dinhToa: k => dinh(TOA[k] || VO[k]), diemDat: (x, y, h = 1) => { const q = g([x, y]); return chieuM(q[0], h, q[1]) },
     diemMet: (x, y, h = 2) => { const q = gm(x, y); return chieuM(q[0], h, q[1]) }, xa: () => M.d, gocBac: () => M.a * 180 / PI };
 }
