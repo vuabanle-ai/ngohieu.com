@@ -150,8 +150,8 @@ export function taoSaBan(box, H, o = {}) {
   const lech = on => { lechOn = on; if (on) { const w = W(), h = Hh(); w > 700 ? cam.setViewOffset(w, h, w * .2, 0, w, h) : cam.setViewOffset(w, h, 0, h * .16, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
   const tamAll = (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
   const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1];
-    const d = (gan && t ? Math.max(95, t.r * 3.1) : t ? 230 : 330) * Math.max(1, 1.6 / (W() / Hh())), toi = new THREE.Vector3(cx, yT ?? (t ? 38 : 30), cz);
-    const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .45, toi.y + d * .9, cz + GOC[2] * d * .45) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
+    const d = (gan && t ? Math.max(150, t.r * 4.6) : t ? 230 : 330) * Math.max(1, 1.6 / (W() / Hh())), toi = new THREE.Vector3(cx, yT ?? (t ? 38 : 30), cz);
+    const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .6, toi.y + d * .78, cz + GOC[2] * d * .6) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
