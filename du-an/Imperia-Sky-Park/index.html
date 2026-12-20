@@ -286,7 +286,7 @@ const so = v => v == null ? '' : Number(v).toLocaleString('vi-VN', { maximumFrac
 const code = (t, f) => { const x = H.toa[t]; return f < x.dau ? null : x.tg[f - x.dau] };
 const tenTang = (t, f) => { const c = code(t, f); return c ? c.replace(/^0+(?=\d)/, '') : String(f) };
 const TEN = { S1: 'Sky 1', S2: 'Sky 2', S3: 'Sky 3', E1: 'Sky Elite 1' };
-window.ISP = await moTrang({ hinh: H, quy: 'quy-hang.json', dau: 'S2', goc: [-.32, .62, -.9], tenTang,
+window.ISP = await moTrang({ hinh: H, quy: 'quy-hang.json', dau: 'S2', goc: [-.75, .62, -.68], tenTang,
  ten3d: 'Sa bàn 3D Imperia Sky Park: tòa Sky 1, Sky 2, Sky 3, Sky Elite 1 trên ảnh vệ tinh, Đại lộ Thăng Long', TEN,
  ghiChu: 'Khung căn và bản vẽ tầng theo mặt bằng chủ đầu tư; vị trí tòa theo tổng mặt bằng, ranh theo OpenStreetMap; chiều cao tầng minh họa; Sky 5, Sky Elite 2 chưa mở bán nên chưa dựng; ảnh vệ tinh © Esri.',
  ghiDs: 'Loại căn, diện tích thông thủy theo bảng hàng:',
