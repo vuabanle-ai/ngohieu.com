@@ -94,7 +94,9 @@ for t in ['G1', 'G2', 'G3', 'G4', 'G5', 'L1', 'L2', 'L3', 'L4']:
     if t not in LAT:   # ốp ảnh mặt bằng: ảnh gốc 2482 × 1755 px (L4 là ảnh khác khổ, không ốp)
         gi, cx, cy, tx, tz = next(v for k, v in THAM.items() if t in k); s = math.sqrt(SC[BV[t]]); co, si = math.cos(math.radians(gi)), math.sin(math.radians(gi))
         nh['op'] = {'w': 2482, 'h': 1755, 'm': [round(co / s, 6), round(-si / s, 6), round(-(co * cx - si * cy) + tx, 3), round(si / s, 6), round(co / s, 6), round(-(si * cx + co * cy) + tz, 3)]}
-    toa[t] = {'ten': [f'TÒA {t}', f'15 tầng · {pk}'], 'vien': r2(vo(U.values(), 6).simplify(.3)), 'nhom': [nh]}
+    # khối tòa: viền các căn + khối nhà OSM (L3, L4, G4, G5), để lõi thang, hành lang giữa tòa không bị khuyết thành vết chéo (anh Hiếu nhắc 20/12/2026)
+    ds = list(U.values()) + ([Polygon(K['toa'][t]['vien'])] if t in ('L3', 'L4', 'G4', 'G5') else [])
+    toa[t] = {'ten': [f'TÒA {t}', f'15 tầng · {pk}'], 'vien': r2(vo(ds, 6).simplify(.3)), 'nhom': [nh]}
     thieu = {r[0] for r in CAN[t]} - set(U)
     if thieu: print('THIẾU', t, thieu)
 H = {'nguon': K['nguon'] + ' Khung căn tách theo màu tô trên mặt bằng tầng điển hình chủ đầu tư, tỉ lệ theo DT tim tường in trên sơ đồ; đặt khớp khối nhà OpenStreetMap (minh họa, lệch vài mét).',
