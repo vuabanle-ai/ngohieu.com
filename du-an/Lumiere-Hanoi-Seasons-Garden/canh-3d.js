@@ -2,6 +2,10 @@
 // Mỗi vị trí căn là một InstancedMesh, mỗi tầng một bản sao, tô màu theo tình trạng căn.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { toNuoc } from '/assets/mat-nuoc.js?v=16';
+// Ảnh vệ tinh Esri quanh dự án. Tâm cảnh (gốc toạ độ, giữa tổng mặt bằng) theo web mercator; mặt bằng xoay 35,72° so với hướng bắc
+// (trục x chạy dọc đường Nguyễn Trãi về phía đông bắc). Căn theo đường Nguyễn Trãi, tuyến metro 2A và bãi đất dự án trên ảnh Esri 12/2026.
+const TAM = [11778750, 2391206], KM = 1 / Math.cos(20.9944 * Math.PI / 180), RR = 20037508.342789244, XOAY = -35.72 * Math.PI / 180;
 const FH = 3.4, Y2 = 5.2;                                   // chiều cao minh họa: tầng 1 cao 5,2m, các tầng trên 3,4m
 export const caoDo = f => f <= 1 ? 0 : Y2 + (f - 2) * FH;   // mặt sàn tầng f
 const MAU = { con: 0x24c871, check: 0xf2b51f, ban: 0x8b9096 };
@@ -66,7 +70,15 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
   const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .492; ctl.minDistance = 35; ctl.maxDistance = 900; ctl.zoomToCursor = true;
   let ve = true; const can = () => { ve = true }; ctl.addEventListener('change', can);
   // mặt đất
-  const dat = new THREE.Mesh(new THREE.CircleGeometry(1600, 48), new THREE.MeshBasicMaterial({ color: 0xc3cdc0 })); dat.rotation.x = -Math.PI / 2; dat.position.y = -.6; scene.add(dat);
+  const dat = new THREE.Mesh(new THREE.CircleGeometry(1600, 48), new THREE.MeshBasicMaterial({ color: 0xc3cdc0 })); dat.rotation.x = -Math.PI / 2; dat.position.y = -4; scene.add(dat);
+  const vt = new THREE.Group(); vt.rotation.y = XOAY; scene.add(vt);
+  const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
+  const o4 = (z, ban, y, lech) => { const T = 2 * RR / 2 ** z, i0 = Math.floor((TAM[0] + RR) / T), j0 = Math.floor((RR - TAM[1]) / T), k = T / KM;
+    for (let i = i0 - ban; i <= i0 + ban; i++) for (let j = j0 - ban; j <= j0 + ban; j++) {
+      const cx = ((i + .5) * T - RR - TAM[0]) / KM, cz = (TAM[1] - (RR - (j + .5) * T)) / KM; if (Math.hypot(cx, cz) > (ban + .75) * k) continue;
+      tai.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`, t => { toNuoc(t, z, i, j); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(k + .2, k + .2), new THREE.MeshBasicMaterial({ map: t, color: 0xf2efe8, toneMapped: false })); m.rotation.x = -Math.PI / 2; m.position.set(cx, y, cz); m.renderOrder = -lech; vt.add(m); can() }, undefined, () => {}) } };
+  o4(15, 2, -3, 6); o4(17, 2, -2, 4); if (!nhe) o4(18, 2, -1, 2);
   const tex = new THREE.TextureLoader(), nenM = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), nen = new THREE.Mesh(new THREE.PlaneGeometry(HK.nen.w, HK.nen.h), nenM); nen.rotation.x = -Math.PI / 2; scene.add(nen);
   const nap = (u, f) => tex.load(u, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); f(t); can() });
   nap('nen-tmb-nho.jpg', t => { nenM.map = t; nenM.needsUpdate = true; if (!nhe) nap('nen-tmb.jpg', t2 => { nenM.map = t2; nenM.needsUpdate = true; t.dispose() }) });
