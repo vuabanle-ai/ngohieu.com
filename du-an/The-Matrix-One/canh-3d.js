@@ -41,13 +41,13 @@ function vanMat(r) {       // mặt đứng một tầng: tường xám than, c�
   x.fillStyle = 'rgba(255,255,255,.3)'; x.beginPath(); x.moveTo(24, 98); x.lineTo(46, 30); x.lineTo(58, 30); x.lineTo(36, 98); x.fill(); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 9, 128); x.fillStyle = '#4e535a'; x.fillRect(9, 118, 119, 10);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 3.6, 1 / FH); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
 }
-function chu(t, o = {}) {   // nhãn chữ -> Sprite
-  const h = 64, pad = o.pad ?? 26, c = document.createElement('canvas'), x = c.getContext('2d'), f = `800 ${h * .62}px "Be Vietnam Pro",sans-serif`;
-  x.font = f; c.width = Math.ceil(x.measureText(t).width + pad * 2); c.height = h + 8; x.font = f;
+function chu(t, o = {}) {   // nhãn chữ -> Sprite; '\n' xuống dòng (dòng 2 chữ nhỏ hơn)
+  const D = String(t).split('\n'), h = 64, pad = o.pad ?? 26, c = document.createElement('canvas'), x = c.getContext('2d'), f = k => `${k ? 600 : 800} ${h * (k ? .5 : .62)}px "Be Vietnam Pro",sans-serif`;
+  c.width = Math.ceil(Math.max(...D.map((d, k) => (x.font = f(k), x.measureText(d).width))) + pad * 2); c.height = h * D.length + 8 - (D.length - 1) * 8;
   x.fillStyle = o.nen || 'rgba(17,40,34,.92)'; x.beginPath(); x.roundRect(2, 2, c.width - 4, c.height - 4, 18); x.fill();
-  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, c.width / 2, c.height / 2 + 3);
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; D.forEach((d, k) => { x.font = f(k); x.fillText(d, c.width / 2, (D.length > 1 ? 8 + k * (h - 8) + (h - 8) / 2 : c.height / 2) + 3) });
   const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: m, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); const H = o.cao || 7; s.scale.set(H * c.width / c.height, H, 1); s.renderOrder = 9; return s;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: m, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); const H = (o.cao || 7) * c.height / (h + 8); s.scale.set(H * c.width / c.height, H, 1); s.renderOrder = 9; return s;
 }
 function chuNam(t, w) {   // chữ nằm trên mặt đất
   const c = document.createElement('canvas'), x = c.getContext('2d'), f = '800 90px "Be Vietnam Pro",sans-serif'; x.font = f; c.width = x.measureText(t).width + 40; c.height = 130; x.font = f;
@@ -162,8 +162,9 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     for (const [c, ma] of [...t.can.map(x => [x[0], `${cat.k}.${t.f}${x[0]}`]), ...(t.tren || []).map(x => [x[0], `${cat.k}.${x[1]}${x[0]}`])]) { const tr = tt(ma), q = m2(g, c), a = Q.available[ma] || Q.check[ma], con = tr !== 'ban';
       const ge = new THREE.ShapeGeometry(hinh(lui(q, .15))); ge.rotateX(-Math.PI / 2);
       const ph = new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ color: tr === 'con' ? 0x18b862 : tr === 'check' ? 0xf2b51f : 0x30353a, transparent: true, opacity: tr === 'ban' ? .18 : .42, depthWrite: false, toneMapped: false })); ph.position.y = .12; ph.renderOrder = 3; ph.userData = { ma }; mb.add(ph); tam.push(ph);
-      const mep = o.o.find(u => u.c === c).mep, L = chu(con && a.gia ? `${ma} · ${gia(a.gia)}` : con ? `${ma} · hỏi giá` : ma, { cao: 1, pad: con ? 16 : 14, nen: tr === 'con' ? '#0f7a43' : tr === 'check' ? '#8a6300' : 'rgba(40,44,48,.86)' });
-      L.position.set(mep.p[0], .3, mep.p[1]); L.userData = { ma }; mb.add(L); nhan.push({ L, n: mep.n, con, tl: L.scale.x, px: con ? (hep ? 17 : 24) : (hep ? 14 : 19), met: con ? (hep ? 5.6 : 4.4) : hep ? 4.6 : 3.6 }) }
+      const dtm = String((g.tang.find(x => x.f === (ma.slice(cat.k.length + 1, -c.length))) || t).can.find(x => x[0] === c)?.[2] ?? '').replace('.', ','), dong2 = [dtm && `${dtm} m²`, con && (a.gia ? gia(a.gia) : 'hỏi giá')].filter(Boolean).join(' · ');
+      const mep = o.o.find(u => u.c === c).mep, L = chu(dong2 ? `${ma}\n${dong2}` : ma, { cao: 1, pad: con ? 16 : 14, nen: tr === 'con' ? '#0f7a43' : tr === 'check' ? '#8a6300' : 'rgba(40,44,48,.86)' });
+      L.position.set(mep.p[0], .3, mep.p[1]); L.userData = { ma }; mb.add(L); const hs = L.scale.y; nhan.push({ L, n: mep.n, con, tl: L.scale.x / hs, px: hs * (con ? (hep ? 17 : 24) : (hep ? 14 : 19)), met: hs * (con ? (hep ? 5.6 : 4.4) : hep ? 4.6 : 3.6) }) }
     nhan.sort((a, b) => b.con - a.con);
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nhan.length * 6), 3)); const dc = new Float32Array(nhan.length * 6);
     nhan.forEach((x, i) => { const c = new THREE.Color(x.con ? 0x8a6300 : 0x33383d); for (const k of [0, 3]) c.toArray(dc, i * 6 + k) }); dg.setAttribute('color', new THREE.BufferAttribute(dc, 3));
@@ -178,7 +179,7 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
       const ch = Math.min(x.px, x.met / mpp), cw = ch * x.tl; x.L.scale.set(cw * mpp, ch * mpp, 1);
       v2.set(v1.x + x.n[0], v1.y, v1.z + x.n[1]).project(cam); v1.project(cam); const ax = v1.x * w / 2, ay = v1.y * h / 2; let dx = v2.x * w / 2 - ax, dy = v2.y * h / 2 - ay; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
       const toi = Math.max(Math.abs(dx), Math.abs(dy)), kx = dx / toi * cw / 2, ky = dy / toi * ch / 2; let ox, oy, g = ch * .3;
-      for (let n = 0; n < 40; n++, g += 3) { ox = kx + dx * g; oy = ky + dy * g; const X = ax + ox, Y = ay + oy; if (!dat.some(d => Math.abs(d[0] - X) < (d[2] + cw) / 2 + 2 && Math.abs(d[1] - Y) < (d[3] + ch) / 2 + 2)) break }
+      for (let n = 0; n < 90; n++, g += 4) { ox = kx + dx * g; oy = ky + dy * g; const X = ax + ox, Y = ay + oy; if (!dat.some(d => Math.abs(d[0] - X) < (d[2] + cw) / 2 + 2 && Math.abs(d[1] - Y) < (d[3] + ch) / 2 + 2)) break }
       dat.push([ax + ox, ay + oy, cw, ch]); x.L.center.set(.5 - ox / cw, .5 - oy / ch);
       P.setXYZ(i * 2, x.L.position.x, x.L.position.y, x.L.position.z); v2.set((ax + ox) * 2 / w, (ay + oy) * 2 / h, v1.z).unproject(cam); mb.worldToLocal(v2); P.setXYZ(i * 2 + 1, v2.x, v2.y, v2.z);
     }); P.needsUpdate = true;
