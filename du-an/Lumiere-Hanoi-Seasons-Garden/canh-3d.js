@@ -2,7 +2,7 @@
 // Mỗi vị trí căn là một InstancedMesh, mỗi tầng một bản sao, tô màu theo tình trạng căn.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { toNuoc } from '/assets/mat-nuoc.js?v=16';
+import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 // Ảnh vệ tinh Esri quanh dự án. Tâm cảnh (gốc toạ độ, giữa tổng mặt bằng) theo web mercator; mặt bằng xoay 35,72° so với hướng bắc
 // (trục x chạy dọc đường Nguyễn Trãi về phía đông bắc). Căn theo đường Nguyễn Trãi, tuyến metro 2A và bãi đất dự án trên ảnh Esri 12/2026.
 const TAM = [11778750, 2391206], KM = 1 / Math.cos(20.9944 * Math.PI / 180), RR = 20037508.342789244, XOAY = -35.72 * Math.PI / 180;

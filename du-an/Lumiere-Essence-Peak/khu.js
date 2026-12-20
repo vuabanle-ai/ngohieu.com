@@ -3,7 +3,7 @@
 // Lô Essence Peak trên bản đồ khu (mặt đường Trường Sa, giữa đường TP4.2 và hồ trung tâm) đo ở ô chi tiết 8 px/m; tỉ lệ 1,04 lấy theo phép khớp 252 điểm của Prime Hills.
 // GEO: bản đồ khu -> ảnh vệ tinh, lấy từ sa bàn Cổ Loa.
 import * as THREE from 'three';
-import { toNuoc } from '/assets/mat-nuoc.js?v=16';
+import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 const THU = '/du-an/Vinhomes-Global-Gate-Co-Loa/', WK = 3975.4, HK = 3180.3;
 const MET = [0, -1.04, 1.04, 0, 121.9, -530.2];
 const GEO = { A: [[.169670588, .14496093], [-.14496093, .169670588]], b: [132.871, 114.0515], X0: 26017, Y0: 14419 };

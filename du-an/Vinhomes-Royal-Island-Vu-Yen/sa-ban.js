@@ -1,7 +1,7 @@
 // Sa bàn Vinhomes Royal Island (đảo Vũ Yên) trên ảnh vệ tinh: Leaflet + Esri World Imagery, lô nhà vẽ vector (lop-lo.js)
 // du-lieu.json: khu = 12 phân khu {id, ten, n số căn, sp [[loại, số căn, diện tích đất, [giá từ, đến] tỷ | null, vị trí]], p ranh}, tienIch
 // lo.json: từng lô [khu, mã căn, diện tích in trên sơ đồ, loại, viền], nền mặt bằng, dãy nhà của khu chưa có mã căn. KHÔNG đưa tên đại lý lên trang.
-import { lopVeTinh } from '/assets/mat-nuoc.js?v=16';
+import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 import { docLo, trongLo, LopLo } from './lop-lo.js?v=1';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tai = u => fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.json() });

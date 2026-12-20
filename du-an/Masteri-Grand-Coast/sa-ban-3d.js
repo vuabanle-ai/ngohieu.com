@@ -1,6 +1,10 @@
 // Lớp 3D của sa bàn Masteri Grand Coast: 7 tòa dựng đúng viền nhà trên tổng mặt bằng chủ đầu tư, cắt tầng xem mặt bằng.
 // hinh-3d.json dựng bằng tools/build_grand_coast_3d.py. Chiều cao tầng chỉ là minh họa. sa-ban.js gọi dung3D(), máy không có WebGL thì giữ bản 2D.
 import * as T from 'three';
+import { toNuoc } from '/assets/mat-nuoc.js?v=17';
+// đặt phối cảnh tong-the.webp lên ảnh vệ tinh Esri (anh Hiếu yêu cầu 20/12/2026): điểm ảnh (u, v) -> web mercator X = a·u + b·v + c, Y = d·u + e·v + f.
+// Khớp 4 ngã tư quanh khu đất (đường ven hồ Wonder Wave Park, đường dãy shophouse, 2 đường ngang đầu bắc, nam), lệch khoảng 3 m. Tính lại: python3 tools/phoi_canh_ve_tinh_grand_coast.py
+const VT = [0.0737185, -0.1817855, 11798185.16, -0.1727414, -0.0657494, 2386389.99];
 const H3 = 8.6, HT = 3.3, MAI = H3 + 25 * HT, yS = f => H3 + (f - 3) * HT, PI = Math.PI;
 const trong = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c } return c };
 const xa = (p, x, z) => { let m = 1e9; p.forEach((a, i) => { const b = p[(i + 1) % p.length], dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); m = Math.min(m, Math.hypot(x - a[0] - k * dx, z - a[1] - k * dz)) }); return m };
@@ -23,9 +27,19 @@ export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, 
   { const c = ve2(16, 512, (x, w, h) => { const q = x.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#7fb2d6'); q.addColorStop(.55, '#b9d6e6'); q.addColorStop(1, '#eaf0ee'); x.fillStyle = q; x.fillRect(0, 0, w, h) }), v = new T.Mesh(new T.SphereGeometry(5200, 24, 12, 0, PI * 2, 0, PI / 2 + .05), new T.MeshBasicMaterial({ map: c, side: T.BackSide, fog: false, depthWrite: false })); v.renderOrder = -20; v.onBeforeRender = (_, __, k) => { v.position.set(k.position.x, -60, k.position.z); v.updateMatrixWorld() }; v.frustumCulled = false; sc.add(v) }
   // nền: ảnh tổng mặt bằng, mép ảnh mờ dần ra màu đất và mặt hồ
   const phang = (x0, z0, x1, z1, m, y, o) => { const q = new T.Mesh(new T.PlaneGeometry(x1 - x0, z1 - z0), m); q.rotation.x = -PI / 2; q.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); q.renderOrder = o; sc.add(q); return q };
-  phang(-5000, -5000, 5000, 5000, new T.MeshBasicMaterial({ color: '#70885a', depthWrite: false }), 0, -9); phang(-5000, RZ - 20, 5000, 5000, new T.MeshBasicMaterial({ color: '#3f93ad', depthWrite: false }), 0, -8);
+  phang(-5000, -5000, 5000, 5000, new T.MeshBasicMaterial({ color: '#6f7a62', depthWrite: false }), -1, -12);
+  // ảnh vệ tinh Esri quanh dự án, đặt theo VT; hồ ao tô xanh (mat-nuoc.js)
+  { const RR = 20037508.342789244, det = VT[0] * VT[4] - VT[1] * VT[3], vao = (X, Y) => { X -= VT[2]; Y -= VT[5]; return g([(VT[4] * X - VT[1] * Y) / det, (-VT[3] * X + VT[0] * Y) / det]) };
+    const TAM = [VT[0] * AW / 2 + VT[1] * AH / 2 + VT[2], VT[3] * AW / 2 + VT[4] * AH / 2 + VT[5]], tai = new T.TextureLoader(); tai.setCrossOrigin('anonymous');
+    const o4 = (z, ban, y, o) => { const S = 2 * RR / 2 ** z, i0 = Math.floor((TAM[0] + RR) / S), j0 = Math.floor((RR - TAM[1]) / S);
+      for (let i = i0 - ban; i <= i0 + ban; i++) for (let j = j0 - ban; j <= j0 + ban; j++) { if (Math.hypot(i - i0, j - j0) > ban + .75) continue;
+        const x0 = i * S - RR, x1 = x0 + S, y1 = RR - j * S, y0 = y1 - S;
+        tai.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`, t => { toNuoc(t, z, i, j); t.colorSpace = T.SRGBColorSpace; t.anisotropy = AN;
+          const b = new T.BufferGeometry, q = [[x0, y1], [x1, y1], [x1, y0], [x0, y0]].map(p => vao(...p)); b.setAttribute('position', new T.Float32BufferAttribute(q.flatMap(p => [p[0], 0, p[1]]), 3)); b.setAttribute('uv', new T.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); b.setIndex([0, 3, 2, 0, 2, 1]);
+          const m = new T.Mesh(b, new T.MeshBasicMaterial({ map: t, color: '#f2efe8', side: T.DoubleSide, depthWrite: false })); m.position.y = y; m.renderOrder = o; sc.add(m); ve() }, undefined, () => {}) } };
+    o4(16, 3, -.6, -11); o4(18, 3, -.3, -10) }
   const anh = new T.TextureLoader().load('tong-the.webp', () => ve()); anh.colorSpace = T.SRGBColorSpace; anh.anisotropy = AN;
-  const mo = ve2(1024, 365, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); for (const [a, b, c, d] of [[0, 0, 60, 0], [w, 0, w - 60, 0], [0, 0, 0, 14], [0, h, 0, h - 40]]) { const q = x.createLinearGradient(a, b, c, d); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(0, 0, w, h) } }); mo.colorSpace = T.NoColorSpace;
+  const mo = ve2(1024, 365, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); for (const [a, b, c, d] of [[0, 0, 70, 0], [w, 0, w - 70, 0], [0, 0, 0, 16], [0, h, 0, h - 110]]) { const q = x.createLinearGradient(a, b, c, d); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(0, 0, w, h) } }); mo.colorSpace = T.NoColorSpace;
   phang(-RX, -RZ, RX, RZ, new T.MeshBasicMaterial({ map: anh, alphaMap: mo, transparent: true, depthWrite: false }), 0, -7); const bong = phang(-RX, -RZ, RX, RZ, new T.ShadowMaterial({ opacity: .34, depthWrite: false }), .03, -5); bong.receiveShadow = true;
   // mặt đứng 4 nhịp x 4 tầng theo phối cảnh: tường nâu xám, trụ sáng chạy dọc, ban công kính
   const MD = ve2(1024, 1024, (x, w, h) => { const c = w / 4, r = h / 4; x.fillStyle = '#4b4641'; x.fillRect(0, 0, w, h); for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {

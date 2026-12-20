@@ -264,7 +264,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  const gon = () => { if (map) $('ve').classList.toggle('gon', $('ve').getBoundingClientRect().width < 700 || map.getZoom() < 17.5) };
  const moVe = async () => { if (map) { map.invalidateSize(); return }
   if (!window.L) await new Promise((ok, loi) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = ok; sc.onerror = loi; document.head.append(sc) });
-  const { lopVeTinh } = await import('/assets/mat-nuoc.js?v=16');
+  const { lopVeTinh } = await import('/assets/mat-nuoc.js?v=17');
   map = L.map('ve', { zoomControl: false, attributionControl: true, minZoom: 13, maxZoom: 20, zoomSnap: .25 });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   vuaVe(); map.on('zoomend', gon); map.on('dragstart', () => tuDi = true); map.on('zoomstart', e => { if (e.originalEvent || tuDi) tuDi = true });

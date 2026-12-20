@@ -4,7 +4,7 @@
 // Nhãn mã lô + giá (chưa có giá thì diện tích đất) vẽ trên lớp canvas 2D, luôn nằm ngang, tự ẩn khi chồng nhau.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
-import { toNuoc } from '/assets/mat-nuoc.js?v=16';
+import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 const RAD = Math.PI / 180, RR = 20037508.342789244, TANG = 3.6, CAO = TANG * 3, TUM = 3;
 
 const hinh = p => new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));

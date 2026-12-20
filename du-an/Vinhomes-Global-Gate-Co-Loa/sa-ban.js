@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as PTG from './ptg.js?v=1795593815';
-import { toNuoc } from '/assets/mat-nuoc.js?v=16';
+import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 {
 // ===== Sa bàn 2D Vinhomes Global Gate (Vin Cổ Loa, Đông Anh) – Tinh Hoa, Thịnh Vượng, Cát Tường =====
 // lots-dao-ngoc.json: {meta:{w,h} (mét), lots:[[mã, loại Y|P|K, [[x,z]…] (mét, gốc góc trên-trái ảnh nền)]]}
