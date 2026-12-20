@@ -43,6 +43,7 @@ controls.enableDamping = true; controls.dampingFactor = .08;
 controls.maxPolarAngle = Math.PI * .46; controls.minDistance = 40; controls.maxDistance = 30000;
 controls.screenSpacePanning = false; controls.zoomToCursor = true;
 // chế độ xem: 'flat' = mặt bằng nhìn thẳng từ trên xuống (mặc định), '3d' = góc nghiêng xoay được
+const ONLY3D = [];   // 3D mới tô màu nhà, đường, cây; mặt bằng 2D giữ nguyên bản vẽ chủ đầu tư
 let FLAT = true; const FP = .0005, FOV_FLAT = 18, FOV_3D = 42;
 const KF = () => .82 * Math.tan(21 * Math.PI / 180) / Math.tan(FOV_FLAT * Math.PI / 360);
 function applyMode() {
@@ -349,27 +350,27 @@ if (GARDENS.length) { const gp = [], hp = [], tl = [];
     const ux = -G.gz, uz = G.gx; let lo = 1e9, hi = -1e9; p.forEach(q => { const t = (q[0] - mx) * ux + (q[1] - mz) * uz; lo = Math.min(lo, t); hi = Math.max(hi, t) });
     const nT = hi - lo > 11 ? 2 : 1; for (let k = 0; k < nT; k++) { const t = nT === 1 ? 0 : (k ? .25 : -.25) * (hi - lo); tl.push([mx + ux * t, mz + uz * t]) } }
   const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); gg.computeVertexNormals();
-  scene.add(new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ color: 0x74a94c, side: THREE.DoubleSide })));
+  { const gm = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ color: 0x74a94c, side: THREE.DoubleSide })); ONLY3D.push(gm); scene.add(gm) }
   const o = new THREE.Object3D(), hedge = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .9, .35), new THREE.MeshLambertMaterial({ color: 0x3f6f2f }), hp.length);
-  hp.forEach(([x, z, l, r], i) => { o.position.set(x, .45, z); o.rotation.set(0, -r, 0); o.scale.set(l, 1, 1); o.updateMatrix(); hedge.setMatrixAt(i, o.matrix) }); scene.add(hedge);
+  hp.forEach(([x, z, l, r], i) => { o.position.set(x, .45, z); o.rotation.set(0, -r, 0); o.scale.set(l, 1, 1); o.updateMatrix(); hedge.setMatrixAt(i, o.matrix) }); ONLY3D.push(hedge); scene.add(hedge);
   const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.25, 0), new THREE.MeshLambertMaterial({ color: 0x4f8a3a, flatShading: true }), tl.length),
     trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.14, .18, 2.6, 5), new THREE.MeshLambertMaterial({ color: 0x7a5a3c }), tl.length);
   tl.forEach(([x, z], i) => { o.scale.set(1, 1, 1); o.rotation.set(0, i, 0); o.position.set(x, 1.3, z); o.updateMatrix(); trunk.setMatrixAt(i, o.matrix); o.position.set(x, 3.4, z); o.scale.set(1, 1.15, 1); o.updateMatrix(); crown.setMatrixAt(i, o.matrix) });
-  scene.add(trunk, crown) }
+  ONLY3D.push(trunk, crown); scene.add(trunk, crown) }
 // mái chóp tháp góc (phối cảnh CĐT): chóp bát giác đá xám đen trên căn góc Hưng Thịnh
 if (TOWERS.length) { const tp = [];
   for (const T of TOWERS) { let mx = 0, mz = 0; T.p.forEach(q => { mx += q[0]; mz += q[1] }); mx /= T.p.length; mz /= T.p.length;
     const ap = [mx, T.y + T.hh, mz], eav = T.p.map(q => [q[0] + (q[0] - mx) * .08, T.y - .05, q[1] + (q[1] - mz) * .08]);
     for (let i = 0; i < eav.length; i++) tp.push(...eav[i], ...eav[(i + 1) % eav.length], ...ap) }
   const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(tp, 3)); tg.computeVertexNormals();
-  scene.add(new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ color: 0x3d434a, side: THREE.DoubleSide, flatShading: true }))) }
+  { const tm = new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ color: 0x3d434a, side: THREE.DoubleSide, flatShading: true })); ONLY3D.push(tm); scene.add(tm) } }
 const merged = new THREE.BufferGeometry();
 merged.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); merged.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3));
 merged.setAttribute('uv', new THREE.Float32BufferAttribute(U_, 2)); merged.setAttribute('color', new THREE.Float32BufferAttribute(C_, 3));
 const lotOf = new Int32Array(vtx); lots.forEach(L => lotOf.fill(L.i, L.start, L.start + L.n));
 const normals = merged.attributes.normal, colors = merged.attributes.color;
 const mesh = new THREE.Mesh(merged, new THREE.MeshLambertMaterial({ vertexColors: true, map: facade }));
-scene.add(mesh);
+ONLY3D.push(mesh); scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
 scene.add(edges);
 // ---------- phân khu sắp mở bán (Vinh Hoa, Phú Quý, Lâm Viên): khối nhà dựng theo phối cảnh tổng thể CĐT, chưa có mã căn ----------
@@ -388,8 +389,8 @@ if (data.meta.qh?.length) {
   qhGeo = new THREE.BufferGeometry();
   qhGeo.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); qhGeo.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3));
   qhGeo.setAttribute('uv', new THREE.Float32BufferAttribute(U_, 2)); qhGeo.setAttribute('color', new THREE.Float32BufferAttribute(C_, 3));
-  scene.add(new THREE.Mesh(qhGeo, new THREE.MeshLambertMaterial({ vertexColors: true, map: facade })));
-  scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(qhGeo, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .3 })));
+  { const qm = new THREE.Mesh(qhGeo, new THREE.MeshLambertMaterial({ vertexColors: true, map: facade })); ONLY3D.push(qm); scene.add(qm) }
+  scene.add(ONLY3D[ONLY3D.push(new THREE.LineSegments(new THREE.EdgesGeometry(qhGeo, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .3 }))) - 1]);
 }
 function paintQH() { if (!qhGeo) return; const cA = qhGeo.attributes.color, nA = qhGeo.attributes.normal;
   for (const q of QH) { const r = mode === 'mo-ban' ? DIM : new THREE.Color(TYPE[q.t].roof);
@@ -432,7 +433,7 @@ function lotAxis(poly) {
 // giá thanh toán theo tiến độ (TTTĐ): lấy cột TTTĐ của đại lý nếu có, không thì giá niêm yết gồm VAT & KPBT
 const tttd = q => q ? (q.bg?.tttd || q.gia) : null;
 const F = px => `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
-function atlas(list, CW, CH, linesOf) {
+function atlas(list, CW, CH, linesOf, cdt) {
   const COLS = Math.floor(2048 / CW), ROWS = Math.floor(2048 / CH), PER = COLS * ROWS;
   for (let p0 = 0; p0 < list.length; p0 += PER) {
     const part = list.slice(p0, p0 + PER), rows = Math.ceil(part.length / COLS);
@@ -459,7 +460,7 @@ function atlas(list, CW, CH, linesOf) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
     const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-    m.renderOrder = 2; scene.add(m); roofMeshes.push(m);
+    m.renderOrder = 2; m.userData.cdt = !!cdt; scene.add(m); roofMeshes.push(m);
   }
 }
 function drawRoofs() {
@@ -468,7 +469,11 @@ function drawRoofs() {
   const ps = new Set(priced);
   // mã căn + diện tích đất ngay bên dưới cho dễ nhìn
   const dtTxt = L => { const v = AVL[L.code]?.dt || L.dt; return v ? (+v).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' : '' };
-  atlas(lots.filter(L => !ps.has(L)), 128, 64, L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] });
+  const LB = L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] };
+  const CDT = L => L.zone === 'TD' || L.zone === 'HT';   // mặt bằng 2D: phân khu đã có bản vẽ CĐT ghi mã căn thì không in đè
+  atlas(lots.filter(L => !ps.has(L) && CDT(L)), 128, 64, LB, true);
+  atlas(lots.filter(L => !ps.has(L) && !CDT(L)), 128, 64, LB);
+  if (0) atlas([], 128, 64, L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] });
   // căn còn hàng: mã căn + ô đỏ giá TTTĐ
   atlas(priced, 256, 84, L => [[L.code + (dtTxt(L) ? ' · ' + dtTxt(L) : ''), '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]]);
 }
@@ -536,7 +541,7 @@ function inOther(r0, x, z, pad) {
       if (Math.abs(-dx * g.uz + dz * g.ux) < r.w / 2 - r.sw + pad) return true } }
   return false;
 }
-const roadGrp = new THREE.Group(); scene.add(roadGrp);
+const roadGrp = new THREE.Group(); scene.add(roadGrp); ONLY3D.push(roadGrp);
 { const walkM = new THREE.MeshLambertMaterial({ color: 0xd8d3c8 }), asphM = new THREE.MeshLambertMaterial({ color: 0x2b2e33 });
   ROADS.forEach(r => { const m = new THREE.Mesh(strip(r.pts, r.w, .12), walkM); m.renderOrder = 1; roadGrp.add(m) });
   ROADS.forEach(r => { const offs = r.div ? [-(r.med + r.cw) / 2, (r.med + r.cw) / 2] : [0];
@@ -604,7 +609,7 @@ updateCars(0);
 const lbBox = $('labels'); const labels = [];
 function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
   const el = document.createElement('div'); el.className = 'lb ' + cls; el.textContent = text; lbBox.appendChild(el);
-  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD }); return el;
+  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls) }); return el;
 }
 // nhãn dãy (tiền tố) tại tâm nhóm
 const groups = new Map();
@@ -625,7 +630,7 @@ function placeLabels() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
   for (const o of labels) {
     v.copy(o.p).project(camera);
-    const vis = v.z < 1 && d >= o.minD && d <= o.maxD && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+    const vis = !(FLAT && o.d3) && v.z < 1 && d >= o.minD && d <= o.maxD && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     o.el.style.display = vis ? '' : 'none';
     if (vis) o.el.style.transform = `translate(-50%,-50%) translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px)`;
   }
@@ -681,7 +686,12 @@ $('chips').addEventListener('click', e => {
 
 // ---------- card / selection ----------
 function fmtArea(a) { return a.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' }
+const selLine = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xe31b23, transparent: true, opacity: .9, depthTest: false, side: THREE.DoubleSide })); selLine.renderOrder = 9; selLine.visible = false; scene.add(selLine);
 function select(L, fly) {
+  if (L) { const p = L.poly.map(([x, z]) => [X(x), Z(z)]), n = p.length, w = 1.1, v = [];   // viền đỏ căn đang chọn trên mặt bằng 2D, không tô đè bản vẽ
+    for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * w / 2, nz = dx / l * w / 2;
+      v.push(a[0] - nx, .5, a[1] - nz, b[0] - nx, .5, b[1] - nz, b[0] + nx, .5, b[1] + nz, a[0] - nx, .5, a[1] - nz, b[0] + nx, .5, b[1] + nz, a[0] + nx, .5, a[1] + nz) }
+    selLine.geometry.dispose(); selLine.geometry = new THREE.BufferGeometry(); selLine.geometry.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)) }
   const prev = lots[sel]; sel = L ? L.i : -1; if (prev) paint(prev); if (L) paint(L); colors.needsUpdate = true;
   if (!L) { $('card').classList.remove('show'); return }
   window.__track && window.__track('xem_can', { code: L.code });
@@ -866,9 +876,9 @@ renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
   controls.update();
-  { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = edges.material.opacity > .01 }
-  { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on;
-    { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = showCode) }
+  { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = !FLAT && edges.material.opacity > .01 }
+  { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on && !FLAT;
+    { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
   placeBadges(); renderer.render(scene, camera); placeLabels();
 });
