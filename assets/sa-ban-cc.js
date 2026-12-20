@@ -108,7 +108,7 @@ export function taoSaBan(box, H, o = {}) {
     const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1) + .05; g.add(mai);
     const ven = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, yS(n + 1) + .3, z))), new THREE.LineBasicMaterial({ color: 0xb07a45, toneMapped: false })); g.add(ven);
     const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 }); ten.position.set(gx, yS(n + 1) + 14, gz); g.add(ten);
-    T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
+    T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
   }
   // viền căn trên mặt sàn tầng đang cắt
   const venCan = new THREE.Group(); scene.add(venCan); const matVen = new THREE.LineBasicMaterial({ color: 0x1d2023, toneMapped: false, transparent: true, opacity: .75 });
@@ -118,17 +118,18 @@ export function taoSaBan(box, H, o = {}) {
   const veLai = () => {
     venCan.clear();
     for (const [ma, t] of Object.entries(T)) {
-      const cat = ma === S.toa && S.f ? S.f : 0, on = ma === S.toa;
+      // đang cắt tầng: tòa chọn cắt tại tầng đó, các tòa khác cũng ẩn phần cao hơn mặt sàn để không che mặt bằng
+      const catY = S.toa && S.f ? yS(S.f) : null, cat = ma === S.toa && S.f ? S.f : catY == null ? 0 : Math.max(0, ...t.tang.map((m, k) => yS(k + 1) <= catY ? k + 1 : 0)), on = ma === S.toa;
       t.tang.forEach((m, k) => { const f = k + 1; m.visible = !cat || f <= cat; m.material = [M.top, on && !cat ? (f <= 1 ? MDuoi.de : MDuoi.mat) : f <= 1 ? M.de : M.tang] });
       for (const [f0, ds] of Object.entries(t.hop)) { const f = +f0;
         for (const c of ds) { const st = trangThai(c.ma), loc = S.tap && S.tap.has(c.ma), sel = c.ma === S.ma, hien = !cat || f <= cat;
           // mặt tòa: căn có trạng thái bảng hàng thì tô màu; khi lọc, căn khớp sáng xanh
           const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : null;
-          c.me.visible = hien && (!!mat || f === cat);
-          c.me.material = [f === cat ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? MDuoi.mat : M.tang)];
-          if (f === cat) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f) + cao(f) + .08, z))), matVen), { renderOrder: 4 }));
+          c.me.visible = hien && (!!mat || (f === cat && ma === S.toa));
+          c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? MDuoi.mat : M.tang)];
+          if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f) + cao(f) + .08, z))), matVen), { renderOrder: 4 }));
         } }
-      t.mai.visible = t.ven.visible = t.ten.visible = !cat; t.nhanT.visible = !!cat;
+      t.mai.visible = t.ven.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;
     }
     nhKhoa = null; can();
   };
@@ -149,8 +150,8 @@ export function taoSaBan(box, H, o = {}) {
   const lech = on => { lechOn = on; if (on) { const w = W(), h = Hh(); w > 700 ? cam.setViewOffset(w, h, -w * .2, 0, w, h) : cam.setViewOffset(w, h, 0, h * .16, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
   const tamAll = (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
   const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1];
-    const d = (gan ? 120 : t ? 230 : 330) * Math.max(1, 1.6 / (W() / Hh())), toi = new THREE.Vector3(cx, yT ?? (t ? 38 : 30), cz);
-    const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .55, toi.y + d * .95, cz + GOC[2] * d * .55) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
+    const d = (gan && t ? Math.max(95, t.r * 3.1) : t ? 230 : 330) * Math.max(1, 1.6 / (W() / Hh())), toi = new THREE.Vector3(cx, yT ?? (t ? 38 : 30), cz);
+    const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .45, toi.y + d * .9, cz + GOC[2] * d * .45) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
