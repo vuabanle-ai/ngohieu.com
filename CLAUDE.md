@@ -104,6 +104,7 @@
 ## Masteri Grand Coast: nút "Vin 2 & Vin 3" (18/12/2026)
 - Xem dự án trong toàn khu Ocean Park 2 và 3: `du-an/Masteri-Grand-Coast/khu/khu.js`, nền `khu/nen-khu.webp` tạo bằng `python3 tools/nen_khu_grand_coast.py` từ nen-ocp2, nen-ocp3. Phóng to thì dùng lại ô nét `tiles/` của sa bàn OCP2, OCP3 (khung theo `Ocean-City/lots-ocean-city.json`): đừng đổi khung các tệp đó.
 - Khung đỏ là dải cây xanh có 7 tòa phía đông Công viên Royal Wave Park (nay gọi Wonder Wave Park) trên mặt bằng OCP2.
+- Phối cảnh dự án đặt chồng lên đúng khu đất (anh Hiếu yêu cầu 20/12/2026): `khu/phoi-canh.webp` cắt từ tong-the.webp, phép đặt `PC` trong khu.js; cả hai tạo bằng `python3 tools/phoi_canh_khu_grand_coast.py` (khớp tâm 7 tòa với hình tòa trên mặt bằng OCP2, lệch dưới 5 m). Khung đỏ chỉ còn viền để không che phối cảnh.
 
 ## Masteri Grand Avenue Cổ Loa (19–20/12/2026)
 - The Sunset = tòa S2, mã căn A2-tầng-căn; The Sunrise = tòa S1, mã căn B2. Tầng 13 là tầng tiện ích; tầng 27 có 14 căn đánh số lại 01-14 (bảng quy đổi `t27` trong mat-bang.json).

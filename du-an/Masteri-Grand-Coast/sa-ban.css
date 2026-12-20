@@ -82,8 +82,9 @@ header.top #nutKhu{margin-left:0}
 .khu-v{position:absolute;inset:0;z-index:4;overflow:hidden;background:#fff;touch-action:none;cursor:grab}.khu-v[hidden]{display:none}
 .khu-l{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .khu-nen,.khu-g0,.khu-s{position:absolute;left:0;top:0}.khu-g0{transform-origin:0 0}.khu-o{position:absolute;left:0;top:0;transition:opacity .25s;-webkit-user-drag:none}
-.khu-mgc{fill:rgba(227,27,35,.3);stroke:#e31b23;stroke-linejoin:round;cursor:pointer;animation:khuNhay 1.6s ease-in-out infinite;vector-effect:non-scaling-stroke;stroke-width:5px}
-@keyframes khuNhay{50%{fill:rgba(227,27,35,.55)}}
+.khu-pc{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
+.khu-mgc{fill:rgba(227,27,35,0);stroke:#e31b23;stroke-linejoin:round;cursor:pointer;animation:khuNhay 1.6s ease-in-out infinite;vector-effect:non-scaling-stroke;stroke-width:5px}
+@keyframes khuNhay{50%{stroke-opacity:.35}}
 .khu-n{position:absolute;inset:0;pointer-events:none}
 .khu-t{position:absolute;left:0;top:0;border:0;border-radius:9px;padding:6px 11px;font:700 14px/1.2 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28)}
 .khu-t.mgc{background:#e31b23;color:#fff;pointer-events:auto;cursor:pointer;font-size:15px;padding:7px 13px}

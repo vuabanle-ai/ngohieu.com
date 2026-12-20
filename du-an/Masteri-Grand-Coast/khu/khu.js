@@ -5,6 +5,8 @@
   const D = document, box = D.getElementById('khung'), nut = D.querySelector('[data-khu]'); if (!box || !nut) return;
   // khu đất Masteri Grand Coast, dải cây xanh có 7 tòa phía đông Công viên Wonder Wave Park (Royal Wave Park) trên mặt bằng OCP2, toạ độ mét
   const MGC = [[2449, 3297], [2550, 3252], [2794, 3796], [2688, 3840]];
+  // phối cảnh dự án (khu/phoi-canh.webp, cắt từ tong-the.webp) đặt đúng chỗ trên mặt bằng, tools/phoi_canh_khu_grand_coast.py
+  const PC = { w: 3520, h: 1010, m: [0.069169, 0.16479, -0.149912, 0.049798, 2596.221, 3222.453] };
   const NHAN = [
     { t: 'Masteri Grand Coast', x: 2621, y: 3546, mgc: 1 },
     { t: 'Vinhomes Ocean Park 3 · The Crown', x: 2330, y: 1760, kd: 1 },
@@ -15,7 +17,7 @@
   const el = (t, c, p) => { const e = D.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e };
   const goc = el('div', 'khu-v', box); goc.hidden = true; goc.setAttribute('aria-label', 'Vị trí Masteri Grand Coast trong toàn khu Ocean Park 2 và Ocean Park 3');
   const lop = el('div', 'khu-l', goc), nhanL = el('div', 'khu-n', goc);
-  const chu = el('p', 'khu-g', goc); chu.textContent = 'Bấm khung đỏ để vào sa bàn Masteri Grand Coast. Chụm tay hoặc bấm + để phóng to, đọc tên đường và phân khu.';
+  const chu = el('p', 'khu-g', goc); chu.textContent = 'Phối cảnh 7 tòa đặt đúng vị trí trong Ocean Park 2. Bấm khung đỏ để vào sa bàn Masteri Grand Coast. Chụm tay hoặc bấm + để phóng to, đọc tên đường và phân khu.';
 
   function dungLop() {
     if (dung) return; dung = true;
@@ -29,6 +31,8 @@
       g.giua = { src: `${g.dir}${g.img}.webp?v=10`, ppm: (g.img === 'nen-ocp3' ? 3197 : 3585) / w * g.ppm };
       g.A = [(c[1][0] - c[0][0]) / w, (c[1][1] - c[0][1]) / w, (c[3][0] - c[0][0]) / h, (c[3][1] - c[0][1]) / h, c[0][0], c[0][1]];
     }
+    const pc = el('img', 'khu-pc', lop); pc.src = 'khu/phoi-canh.webp?v=1'; pc.alt = 'Phối cảnh Masteri Grand Coast đặt trên tổng mặt bằng Ocean Park 2'; pc.draggable = false; pc.decoding = 'async';
+    pc.style.width = PC.w + 'px'; pc.style.height = PC.h + 'px'; pc.style.transform = `matrix(${PC.m.join(',')})`;
     const s = D.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'khu-s'); s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.style.width = W + 'px'; s.style.height = H + 'px';
     s.innerHTML = `<polygon class="khu-mgc" points="${MGC.join(' ')}" role="button" tabindex="0" aria-label="Vào sa bàn Masteri Grand Coast"><title>Masteri Grand Coast: bấm để vào sa bàn 7 tòa</title></polygon>`;
     lop.appendChild(s);
