@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "10:51 20/12/2026",
+"updated": "17:51 20/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -6962,23 +6962,6 @@
 "why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ",
 "dt": "50"
 },
-"TL12-133": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "148.1",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 5933849046,
-"bg": {
-"tts": 5459000000,
-"vay": 6111000000
-},
-"quy": "Độc quyền MICC",
-"why": "quỹ độc quyền chưa bôi nhưng Đông Tây Land bôi đỏ"
-},
 "TL14-14": {
 "src": [
 "Minh Minh"
@@ -9458,6 +9441,15 @@
 "dtxd": "159.30",
 "tcbg": "Thô",
 "gia": 6047233004,
+"loai": "Liền kề",
+"dt": "50"
+},
+"TL12-133": {
+"since": "20/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MICC, Đông Tây Land",
+"dtxd": "148.10",
+"tcbg": "Thô",
+"gia": 5933849046,
 "loai": "Liền kề",
 "dt": "50"
 },
