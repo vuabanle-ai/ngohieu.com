@@ -70,7 +70,7 @@ function phong(f, cx, cy) { const r = khung2(), w = Math.min(9000, Math.max(220,
 /* ───────── 3D: mỗi trục căn là một khối theo đúng viền mặt bằng, xếp theo tầng thật ───────── */
 const S = .0476, CX = 2003.5, CZ = 640, FH = 3.3, Y5 = 18.5, MAU = { con: 0x16934a, check: 0xf5b301, ban: 0x85888d, ngoai: 0x9db0ba };
 const yT = n => Y5 + (n - 5) * FH;
-const MAU3 = { con: 0x63dc92, check: 0xffd04a, ban: 0xb9bec3, ngoai: 0xffffff };   // nhân lên ảnh mặt tiền: căn chưa có trong quỹ giữ màu thật của mặt tiền
+const MAU3 = { con: 0x46d27f, check: 0xffd04a, ban: 0xb9bec3, ngoai: 0xffffff };   // nhân lên ảnh mặt tiền: căn chưa có trong quỹ giữ màu thật của mặt tiền
 // Mặt tiền theo phối cảnh chủ đầu tư: kính xanh xám, lan can kính, khung trắng kem, nẹp đồng. 1 ảnh = 15 m ngang × 1 tầng (vẽ bằng canvas nên luôn nét)
 function matTien(THREE, r) {
   const W = 1024, H = 256, c = D.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), m = W / 15, h = H / (FH - .42);
@@ -189,7 +189,7 @@ function veMB(f) {
   const xs = ds.flatMap(o => o.u.p.map(p => p[0])), x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + 30;
   const loi = MB.loi.filter(p => { const x = p.reduce((a, q) => a + q[0], 0) / p.length; return x > x0 && x < x1 });
   const duong = (x, p) => { x.beginPath(); p.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.closePath() };
-  const TO = { con: ['rgba(22,163,74,.26)', '#0f8a4a', 7], check: ['rgba(245,179,1,.32)', '#c58a00', 7], ban: ['rgba(70,74,78,.34)', '#4b5055', 3], ngoai: ['rgba(255,255,255,0)', '#1d2023', 2] };
+  const TO = { con: ['rgba(22,163,74,.38)', '#0b7a3f', 13], check: ['rgba(245,179,1,.42)', '#c58a00', 13], ban: ['rgba(70,74,78,.46)', '#4b5055', 4], ngoai: ['rgba(255,255,255,0)', '#1d2023', 2] };
   for (const [i, o] of T.mbO.entries()) {
     const x = o.cv.getContext('2d'), k = o.kN; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, o.cv.width, o.cv.height);
     if (!o.im.complete || !o.im.naturalWidth || x1 < i * 1000 || x0 > i * 1000 + 1000) { o.tx.needsUpdate = true; continue }
