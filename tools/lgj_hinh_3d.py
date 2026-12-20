@@ -77,11 +77,12 @@ def khop(nhom, dich, bac):
     _, gi, dx, dz = best
     g = affinity.rotate(affinity.translate(tat, -c0.x, -c0.y), gi, origin=(0, 0)); tx = dich.centroid.x - g.centroid.x + dx; tz = dich.centroid.y - g.centroid.y + dz
     f = lambda p: affinity.translate(affinity.rotate(affinity.translate(p, -c0.x, -c0.y), gi, origin=(0, 0)), tx, tz)
+    THAM[tuple(nhom)] = (gi, c0.x, c0.y, tx, tz)
     print('  xoay', gi, 'IoU', round(best[0], 2), 'DT', round(tat.area), 'OSM', round(dich.area))
     return {t: {m: f(p) for m, p in U.items()} for t, U in nhom.items()}
 
 r2 = lambda g: [[round(x, 2), round(y, 2)] for x, y in list(g.exterior.coords)[:-1]]
-DAT = {}
+DAT = {}; THAM = {}
 for t in ['G1', 'G2', 'G3', 'L1', 'L2', 'L3', 'L4']:
     print(t); DAT.update(khop({t: can_toa(t)}, Polygon(K['toa'][t]['vien']), BAC[t]))
 print('G4+G5'); DAT.update(khop({'G4': can_toa('G4'), 'G5': can_toa('G5')}, unary_union([Polygon(K['toa']['G4']['vien']), Polygon(K['toa']['G5']['vien'])]).convex_hull, BAC['G45']))
@@ -89,8 +90,11 @@ TANG = list(range(2, 16))
 toa = {}
 for t in ['G1', 'G2', 'G3', 'G4', 'G5', 'L1', 'L2', 'L3', 'L4']:
     U = DAT[t]; pk = K['toa'][t].get('pk', 'Garden View' if t[0] == 'G' else 'Lake View')
-    toa[t] = {'ten': [f'TÒA {t}', f'15 tầng · {pk}'], 'vien': r2(vo(U.values(), 6).simplify(.3)),
-              'nhom': [{'t': TANG, 'mb': t, 'o': [{'c': m, 'p': r2(U[m].simplify(.15))} for m in sorted(U)]}]}
+    nh = {'t': TANG, 'mb': t, 'o': [{'c': m, 'p': r2(U[m].simplify(.15))} for m in sorted(U)]}
+    if t not in LAT:   # ốp ảnh mặt bằng: ảnh gốc 2482 × 1755 px (L4 là ảnh khác khổ, không ốp)
+        gi, cx, cy, tx, tz = next(v for k, v in THAM.items() if t in k); s = math.sqrt(SC[BV[t]]); co, si = math.cos(math.radians(gi)), math.sin(math.radians(gi))
+        nh['op'] = {'w': 2482, 'h': 1755, 'm': [round(co / s, 6), round(-si / s, 6), round(-(co * cx - si * cy) + tx, 3), round(si / s, 6), round(co / s, 6), round(-(si * cx + co * cy) + tz, 3)]}
+    toa[t] = {'ten': [f'TÒA {t}', f'15 tầng · {pk}'], 'vien': r2(vo(U.values(), 6).simplify(.3)), 'nhom': [nh]}
     thieu = {r[0] for r in CAN[t]} - set(U)
     if thieu: print('THIẾU', t, thieu)
 H = {'nguon': K['nguon'] + ' Khung căn tách theo màu tô trên mặt bằng tầng điển hình chủ đầu tư, tỉ lệ theo DT tim tường in trên sơ đồ; đặt khớp khối nhà OpenStreetMap (minh họa, lệch vài mét).',

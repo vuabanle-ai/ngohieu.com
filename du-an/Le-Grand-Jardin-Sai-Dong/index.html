@@ -100,7 +100,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 </div>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=2';
+import { moTrang } from '/assets/trang-cc.js?v=3';
 // Mặt bằng tầng điển hình của chủ đầu tư (ảnh lấy thẳng từ nguồn, không lưu bản sao). L4 chỉ có bản trên chungcusaidong.net.
 const D = 'https://datxanhmienbac.com.vn/public/uploads/source/du-an-bds/Chung%20cu%202020/Le%20Grand%20Jardin/Mat%20bang/';
 const ANH = { G1: D + 'G1.jpg', G2: D + 'G2.jpg', G3: D + 'G3.jpg', G4: D + 'G4%20-%20G5.jpg', G5: D + 'G4%20-%20G5.jpg', L1: D + 'L1.jpg', L2: D + 'L2.jpg', L3: D + 'L3.jpg', L4: 'https://chungcusaidong.net/wp-content/uploads/mat-bang-toa-L4-legrandjardin.jpg' };
@@ -120,7 +120,7 @@ const TANG = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '12
 const so = v => v.toFixed(2).replace('.', ',');
 const LOAI = l => l === '2PN+1' ? '2PN+' : l === '2PN góc' ? '2PN' : l;
 const tenTang = (t, f) => TANG[f - 1];
-const P = await moTrang({ hinh: 'hinh-3d.json?v=1', quy: null, dau: 'G1', ten3d: 'Sa bàn 3D Le Grand Jardin Sài Đồng: 9 tòa G1 – G5, L1 – L4 trên ảnh vệ tinh', tenTang,
+const P = await moTrang({ hinh: 'hinh-3d.json?v=2', quy: null, dau: 'G1', ten3d: 'Sa bàn 3D Le Grand Jardin Sài Đồng: 9 tòa G1 – G5, L1 – L4 trên ảnh vệ tinh', tenTang,
  TEN: Object.fromEntries(Object.keys(CAN).map(t => [t, 'Tòa ' + t])),
  ghiChu: 'Khối tòa theo OpenStreetMap; khung căn tách từ mặt bằng tầng điển hình chủ đầu tư; vị trí, hướng tòa và chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',

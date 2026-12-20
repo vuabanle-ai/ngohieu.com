@@ -5,7 +5,9 @@
 //   { tam: [mx, my], lat, ranh: [[x, z]…], duong: [{ ten, p: [x, z], g }],
 //     tang: { h1: 5.4, h: 3.3, n: 25 },                                   // cao tầng 1, cao tầng điển hình, số tầng (minh họa nếu chủ đầu tư không công bố)
 //     toa: { MA: { ten: ['TÒA T1', '25 tầng'], vien: [[x, z]…], n?: 25,     // vien: khối tòa trên mặt đất
-//                  nhom: [{ t: [4, 5, …], mb: 'khoa ảnh mặt bằng', o: [{ c: '01', l: '2PN', p: [[x, z]…] }] }] } } }
+//                  nhom: [{ t: [4, 5, …], mb: 'khoa ảnh mặt bằng', o: [{ c: '01', l: '2PN', p: [[x, z]…] }],
+//                           op?: { w, h, m: [a, b, c, d, e, f] } }] } } }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
+//   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
 //   import { taoSaBan } from '/assets/sa-ban-cc.js?v=1';
 //   const S3 = taoSaBan(khung, H, { ma: (toa, tang, c) => 'T1-08-03', tt: ma => 'con'|'check'|'ban'|'na', nhan: ma => ({ phu: '92,9 m²' }),
@@ -119,7 +121,7 @@ export function taoSaBan(box, H, o = {}) {
       const nh = (t.nhom || []).find(x => x.t.includes(f)); if (!nh) continue;
       hop[f] = nh.o.map(u => { const id = maCan(ma, f, u.c), pr = noRa(u.p, .12);
         const me = new THREE.Mesh(dung(pr, cao(f) + .04), [MT.na, M.tang]); me.position.y = yS(f) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
-        const c = CAN[id] = { ma: id, toa: ma, f, c: u.c, l: u.l, p: u.p, me, mb: nh.mb }; return c });
+        const c = CAN[id] = { ma: id, toa: ma, f, c: u.c, l: u.l, p: u.p, me, mb: nh.mb }; return c }); hop[f].nh = nh;
     }
     const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1) + .05; g.add(mai);
     const ven = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, yS(n + 1) + .3, z))), new THREE.LineBasicMaterial({ color: 0xb07a45, toneMapped: false })); g.add(ven);
@@ -153,6 +155,27 @@ export function taoSaBan(box, H, o = {}) {
   // ---- nhãn căn ngoài mép tòa (nhan-ngoai.js) ----
   const NN = window.NhanNgoai ? NhanNgoai.tao(box, { chon: m => o.onCan && o.onCan(m), xa: 24, le: 2, thuNho: 60 }) : null; let nhKhoa = null;
   const v3 = new THREE.Vector3();
+  // ---- ốp ảnh mặt bằng chủ đầu tư lên sàn tầng đang cắt (thẻ img + CSS matrix3d, hoà màu multiply để nền trắng của bản vẽ trong suốt) ----
+  const OP = document.createElement('img'); OP.alt = ''; OP.referrerPolicy = 'no-referrer'; OP.decoding = 'async'; OP.draggable = false;
+  Object.assign(OP.style, { position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', pointerEvents: 'none', mixBlendMode: 'multiply', opacity: .95, display: 'none', zIndex: 1, maxWidth: 'none' });
+  r.domElement.after(OP); OP.onload = () => can(); OP.onerror = () => { OP.dataset.loi = OP.src; OP.style.display = 'none' };
+  let opK = null;
+  const homo = (s, d) => { // 4 điểm nguồn -> 4 điểm đích: ma trận 3x3 (h33 = 1)
+    const A = [], b = []; for (let i = 0; i < 4; i++) { const [x, y] = s[i], [u, v] = d[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v) }
+    for (let c = 0; c < 8; c++) { let p = c; for (let r2 = c + 1; r2 < 8; r2++) if (Math.abs(A[r2][c]) > Math.abs(A[p][c])) p = r2; [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+      for (let r2 = 0; r2 < 8; r2++) if (r2 !== c) { const k = A[r2][c] / A[c][c]; for (let j = c; j < 8; j++) A[r2][j] -= k * A[c][j]; b[r2] -= k * b[c] } }
+    return b.map((v, i) => v / A[i][i]) };
+  const veOp = () => { const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f], nh = ds && ds.nh, op = nh && nh.op, u = op && o.anh && o.anh(S.toa, S.f, nh);
+    if (!u || OP.dataset.loi === u) { OP.style.display = 'none'; return }
+    if (OP.dataset.u !== u) { OP.dataset.u = u; OP.src = u; OP.style.width = op.w + 'px'; OP.style.height = op.h + 'px'; opK = null }
+    const [a, b, c, d, e, f] = op.m, y = yS(S.f) + cao(S.f) + .09, w = W(), h = Hh();
+    const goc = [[0, 0], [op.w, 0], [op.w, op.h], [0, op.h]], dich = [];
+    for (const [x0, y0] of goc) { v3.set(a * x0 + b * y0 + c, y, d * x0 + e * y0 + f).project(cam); if (v3.z > 1 || v3.z < -1) { OP.style.display = 'none'; return } dich.push([(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h]) }
+    const H8 = homo(goc, dich);
+    OP.style.transform = `matrix3d(${H8[0]},${H8[3]},0,${H8[6]},${H8[1]},${H8[4]},0,${H8[7]},0,0,1,0,${H8[2]},${H8[5]},0,1)`;
+    if (opK !== S.toa + S.f) { opK = S.toa + S.f; const det = a * e - b * d, ve = noRa(t.p, 2.5).map(([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det]);
+      OP.style.clipPath = `polygon(${ve.map(([x0, y0]) => `${x0.toFixed(1)}px ${y0.toFixed(1)}px`).join(',')})` }
+    OP.style.display = OP.complete && OP.naturalWidth ? '' : 'none' };
   const xepNhan = () => { if (!NN) return; const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f];
     if (!ds) { if (nhKhoa !== '') { NN.dat('', null); nhKhoa = '' } return }
     const k = [S.toa, S.f, S.ma, S.tap ? [...S.tap].join() : ''].join('|');
@@ -185,7 +208,7 @@ export function taoSaBan(box, H, o = {}) {
   r.domElement.addEventListener('pointermove', e => { if (e.buttons) return; r.domElement.style.cursor = trung(e) ? 'pointer' : '' });
   const doi = () => { cam.aspect = W() / Hh(); lech(lechOn); r.setSize(W(), Hh()); can() };
   new ResizeObserver(doi).observe(box);
-  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam); xepNhan() }; lap();
+  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam); xepNhan(); veOp() }; lap();
   veLai();
 
   return {

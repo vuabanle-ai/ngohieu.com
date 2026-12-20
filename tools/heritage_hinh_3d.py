@@ -21,8 +21,9 @@ def load(k):
     d = json.load(open(os.path.join(G, 'heritage-mb', k + '.json'))); s = math.sqrt(SC[k]); U = {}
     for m, cl, t in d['u']:
         v = list(map(float, t.split(','))); U[m] = Polygon([(x / s, y / s) for x, y in zip(v[::2], v[1::2])]).buffer(0)
-    a = unary_union([U[m] for m in ANC[k]]).centroid
+    a = unary_union([U[m] for m in ANC[k]]).centroid; A[k] = (s, a.x, a.y, d['W'], d['H'])
     return {m: affinity.translate(p, -a.x, -a.y) for m, p in U.items()}
+A = {}
 L = {k: load(k) for k in SC}
 def vien(keys):
     u = unary_union([p for k in keys for p in L[k].values()]).buffer(3.5, join_style=2).buffer(-3.5, join_style=2)
@@ -34,7 +35,9 @@ def nhom(k, t):
     o = []
     for m, p in sorted(L[k].items(), key=lambda a: str(a[0]).zfill(2)):
         c = str(m).zfill(2); o.append({'c': c, 'l': LO[k][c] if isinstance(LO[k], dict) else LO[k][int(m) - 1], 'p': r2(dat(p, t).simplify(.15))})
-    return {'t': TANG[k], 'mb': k, 'o': o}
+    s, ax, ay, w, h = A[k]; th, dx, dz = DAT[t]; co, si = math.cos(math.radians(th)), math.sin(math.radians(th))
+    op = {'w': w, 'h': h, 'm': [round(co / s, 6), round(-si / s, 6), round(-(co * ax - si * ay) + dx, 3), round(si / s, 6), round(co / s, 6), round(-(si * ax + co * ay) + dz, 3)]}   # ảnh -> mét
+    return {'t': TANG[k], 'mb': k, 'o': o, 'op': op}
 K = json.load(open(os.path.join(D, 'toa.json')))          # khối dò trên ảnh vệ tinh (đã bù nghiêng)
 PT, PS = dat(vien(['t1-a', 't1-b', 't1-c']), 'T1'), dat(vien(['soho-a', 'soho-b', 'soho-c']), 'SOHO')
 VP = Polygon(K['toa']['SOHO']['vien']).difference(PT.buffer(1.5)).difference(PS.buffer(1.5))   # khối chữ L phía tây (trong toa.json ghi nhầm là SOHO)
