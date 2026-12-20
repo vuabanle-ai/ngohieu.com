@@ -190,8 +190,9 @@ export function taoSaBan(box, H, o = {}) {
   const lech = on => { lechOn = on; if (on) { const w = W(), h = Hh(); w > 700 ? cam.setViewOffset(w, h, w * .2, 0, w, h) : cam.setViewOffset(w, h, 0, h * .16, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
   const tamAll = (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
   const tamR = Math.max(...Object.values(T).map(t => Math.hypot(t.gx - tamAll[0], t.gz - tamAll[1]) + (t.r || 20)));
-  const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1];
-    const d = (gan && t ? Math.max(150, t.r * 4.6) : t ? 230 : Math.max(330, tamR * 2.4)) * Math.max(1, 1.25 / (W() / Hh())), toi = new THREE.Vector3(cx, yT ?? (t ? 38 : 30), cz);
+  // tòa cao (trên 30 tầng): lùi xa và nhìn cao hơn theo chiều cao tòa để thấy trọn tòa
+  const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1], cT = yS((t ? t.n : Math.max(...Object.values(T).map(x => x.n))) + 1);
+    const d = Math.max(gan && t ? Math.max(150, t.r * 4.6) : t ? 230 : Math.max(330, tamR * 2.4), gan ? 0 : cT * (t ? 2.7 : 3.5)) * Math.max(1, 1.25 / (W() / Hh())), toi = new THREE.Vector3(cx, yT ?? Math.max(t ? 38 : 30, gan ? 0 : cT * .45), cz);
     const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .6, toi.y + d * .78, cz + GOC[2] * d * .6) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();

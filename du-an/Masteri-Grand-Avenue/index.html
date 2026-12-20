@@ -20,7 +20,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--pan);border-bottom:1px solid var(--line)}
+
 .brand{background:var(--mr);color:#fff;border-radius:10px;padding:6px 12px;line-height:1.2}
 .brand b{display:block;font-size:17px;font-weight:800}.brand span{font-size:12.5px}
 .upd{margin-left:auto;font-size:13px;color:var(--mut);text-align:right}
@@ -81,6 +81,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 .pa table{width:100%;border-collapse:collapse;font-size:14.5px}.pa td{border-top:1px solid var(--line);padding:6px 0;vertical-align:top}.pa td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
 .ti{columns:3 280px;column-gap:32px}.ti div{break-inside:avoid;padding-bottom:10px}.ti h3{margin:0 0 4px;font-size:17px}.ti p{margin:0}
 #taiLieu{max-width:1240px!important}
+#mbt img[hidden]{display:none}#stage .upd{margin-left:0;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;color:#1d2023;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);text-align:left}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -97,36 +98,16 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Masteri Grand Avenue Cổ Loa", "item": "https://choduan.com/du-an/Masteri-Grand-Avenue/"}]}</script>
 <!-- /SEO -->
 </head>
-<body class="bc bc-e">
+<body class="bc bc-a">
+<div class="bc-san" id="stage" aria-label="Sa bàn 3D Masteri Grand Avenue trên ảnh vệ tinh">
 <header class="top">
- <div class="brand"><b>Masteri Grand Avenue</b><span>Vinhomes Global Gate Cổ Loa · Masterise Homes</span></div>
+ <div class="brand"><b>MASTERI GRAND AVENUE</b><span>Vinhomes Global Gate Cổ Loa · 2 tòa 45 tầng</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
- <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
-
-<div class="bc-san" id="sanKhau">
- <div id="g3" aria-label="Sa bàn 2 tòa The Sunset S2 và The Sunrise S1 Masteri Grand Avenue">
-  <div id="v3"></div><div id="v2" hidden></div>
-  <div class="dk tr">
-   <div class="seg" id="sV" role="group" aria-label="Kiểu xem"><button type="button" data-v="3" class="on">3D</button><button type="button" data-v="2">Mặt bằng</button></div>
-   <div class="seg" id="sC"><button type="button" aria-pressed="false"><span class="dai">Chỉ căn còn hàng</span><span class="ngan">Còn hàng</span></button></div>
-   <div class="seg" id="sT" role="group" aria-label="Chọn tòa"><button type="button" data-t="" class="on">2 tòa</button><button type="button" data-t="A2">Sunset S2</button><button type="button" data-t="B2">Sunrise S1</button></div>
-  </div>
-  <div class="cgiai"><span><i style="background:var(--con)"></i>Còn hàng</span><span><i style="background:var(--chk)"></i>Check admin</span><span><i style="background:var(--ban)"></i>Đã bán</span></div>
-  <div class="duoi-sb" id="b3"><label for="cut">Cắt đến tầng</label><input type="range" id="cut" min="3" max="45" value="45"><b id="cutv">45</b></div>
-  <div class="duoi-sb" id="b2" hidden><span>Tầng</span><div class="tangs" id="tangs"></div></div>
-  <div class="tip" id="tip"></div>
- </div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 
 <main class="bc-tt">
-<section id="card" hidden aria-live="polite">
- <button type="button" class="x" aria-label="Đóng thẻ căn">×</button>
- <span class="tag" id="cTag"></span><h3 class="ma" id="cMa"></h3><div class="gia" id="cGia"></div>
- <dl id="cDl"></dl><p class="note" id="cNote"></p><div class="vt" id="cVt"></div>
- <a class="nut" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo hỏi căn này</a>
-</section>
 <section id="quy">
  <h1 class="sec">Quỹ căn Masteri Grand Avenue</h1>
  <form class="srch" id="srch"><input id="q" placeholder="Mã căn, ví dụ A2-19-14" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form>
@@ -173,10 +154,28 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 </main>
 <section id="taiLieu"></section>
 
-<script src="/assets/nhan-ngoai.js?v=6"></script>
+<script type="module">
+import { moTrang } from '/assets/trang-cc.js?v=5';
+// Khung căn: mặt bằng tầng điển hình tòa S2 chủ đầu tư (S1 đối xứng). Vị trí 2 tòa: tổng mặt bằng dự án trên bản đồ toàn khu Vinhomes Global Gate (tools/mga_hinh_3d.py).
+// Loại căn, diện tích, hướng, view: bảng tầng S1, S2 trong bảng hàng (mat-bang.json). Quỹ căn: quy-hang.json, tự cập nhật 5 phút/lần.
+const MB = await fetch('mat-bang.json?v=1').then(r => r.json());
+const so = v => v == null ? '' : v.toLocaleString('vi-VN');
+const HUONG = { 'ĐN': 'Đông Nam', 'ĐB': 'Đông Bắc', 'TN': 'Tây Nam', 'TB': 'Tây Bắc' }, tenHuong = h => String(h || '').split('-').map(x => HUONG[x] || x).join(' – ');
+const truc = (t, f, c) => t + '.' + (f === 27 ? MB.t27[t][c] : c);
+window.MGA = await moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'A2', goc: [-.7, .6, .55],
+ ten3d: 'Sa bàn 3D Masteri Grand Avenue: tòa The Sunset S2 và The Sunrise S1 trên ảnh vệ tinh',
+ TEN: { A2: 'The Sunset · S2', B2: 'The Sunrise · S1' },
+ ghiChu: 'Khung căn theo mặt bằng tầng điển hình chủ đầu tư; vị trí 2 tòa theo tổng mặt bằng dự án; chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
+ ghiDs: 'Loại căn, diện tích thông thủy (m²) theo bảng tầng:',
+ can: (t, f, u) => { const ff = String(f).padStart(2, '0'), x = (MB.thong_so[t][ff] || {})[u.c]; if (!x || !x.tt) return null; const k = MB.can[truc(t, f, u.c)] || {};
+  return { ma: `${t}-${ff}-${u.c}`, l: x.l, loai: x.l === '1PN+1' ? '1PN+' : x.l, sd: so(x.tt), dt: x.tt, dsc: so(x.tt) + ' m²', huong: k.h || '',
+   dl: [['DT thông thủy', so(x.tt) + ' m²'], ...(x.tim ? [['DT tim tường', so(x.tim) + ' m²']] : []), ...(k.h ? [['Hướng ban công', tenHuong(k.h)]] : []), ...(k.v ? [['View', k.v]] : []), ...(f === 27 ? [['Ghi chú', 'Tầng 27 có 14 căn, số căn đánh lại 01 – 14']] : [])] } },
+ khac: (t, f) => f <= 2 ? 'Tầng 1, 2 là khối đế: sảnh, thương mại, tiện ích.' : f === 13 ? 'Tầng 13 là tầng tiện ích, không có căn hộ.' : f >= 44 ? 'Tầng 44, 45 (Penthouse, mái) chưa có trong bảng hàng.' : 'Tầng này chưa có trong bảng hàng.' });
+</script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=1"></script>
-<script type="module" src="sa-ban.js?v=1"></script>
+<script src="/assets/nhan-ngoai.js?v=6"></script>
+<script type="module" src="bang.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Masteri Grand Avenue"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>

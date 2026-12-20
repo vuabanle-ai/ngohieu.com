@@ -105,10 +105,17 @@
 - Xem dự án trong toàn khu Ocean Park 2 và 3: `du-an/Masteri-Grand-Coast/khu/khu.js`, nền `khu/nen-khu.webp` tạo bằng `python3 tools/nen_khu_grand_coast.py` từ nen-ocp2, nen-ocp3. Phóng to thì dùng lại ô nét `tiles/` của sa bàn OCP2, OCP3 (khung theo `Ocean-City/lots-ocean-city.json`): đừng đổi khung các tệp đó.
 - Khung đỏ là dải cây xanh có 7 tòa phía đông Công viên Royal Wave Park (nay gọi Wonder Wave Park) trên mặt bằng OCP2.
 
-## Masteri Grand Avenue Cổ Loa (19/12/2026)
+## Masteri Grand Avenue Cổ Loa (19–20/12/2026)
 - The Sunset = tòa S2, mã căn A2-tầng-căn; The Sunrise = tòa S1, mã căn B2. Tầng 13 là tầng tiện ích; tầng 27 có 14 căn đánh số lại 01-14 (bảng quy đổi `t27` trong mat-bang.json).
 - `mat-bang.json` dựng bằng `python3 tools/build_grand_avenue.py <bảng hàng.xlsx>`: viền căn vẽ lại theo mặt bằng tầng điển hình tòa S2 của chủ đầu tư, S1 lật đối xứng. Loại căn, diện tích, hướng, view chép từ tab S1, S2 trong bảng hàng tổng hợp Cổ Loa của đại lý. Có bản vẽ gốc nét hơn của chủ đầu tư thì vẽ lại viền theo bản đó.
+- Từ 20/12/2026 sa bàn dùng bộ chung trang-cc.js + sa-ban-cc.js trên ảnh vệ tinh (anh Hiếu chê bản 3D cũ "nhìn chán"). `hinh-3d.json` dựng bằng `python3 tools/mga_hinh_3d.py`: vị trí 2 tòa khớp tổng mặt bằng dự án in trên bản đồ toàn khu Cổ Loa (nen-co-loa-a/b.jpg có số từng căn, đã đối chiếu đúng cách đánh số), đổi sang vệ tinh bằng GEO của sa bàn Cổ Loa; lệch dưới 1 m so với bản đồ đó. Danh sách căn, bảng tầng, ô tìm mã ở phần dưới trang: `bang.js`.
 - Quỹ căn: `tools/auto_sync_grand_avenue.py` (workflow sync-quy-hang-grand-avenue.yml, 5 phút/lần). Ô giá nền xanh đậm = đã bán, nền kem (') hoặc vàng (*) = còn hàng.
+
+## Chuẩn đẹp cho MỌI sa bàn mới, làm ngay từ đầu (anh Hiếu nhắc 20/12/2026: "dự án nào cũng phải nhắc, sau đừng để anh nhắc nữa")
+- Chung cư: LUÔN dùng `assets/trang-cc.js` + `sa-ban-cc.js` (mẫu Lumière), không tự viết sa bàn 3D riêng. Thấp tầng: theo mẫu King Park, Noble Palace (3D vệ tinh, nhà có mặt tiền).
+- Luôn đặt dự án lên ảnh vệ tinh Esri đúng vị trí thật (tổng mặt bằng chủ đầu tư, bản đồ khu đã có GEO, OpenStreetMap), có ranh đất, tên đường quanh dự án, hồ tô xanh (mat-nuoc.js). KHÔNG để tòa đứng giữa nền trơn.
+- Góc nhìn đầu tiên phải thấy trọn các tòa, chiếm phần lớn khung hình, nhìn từ phía đẹp nhất (như phối cảnh chủ đầu tư). Tòa trên 30 tầng: sa-ban-cc.js tự lùi xa theo chiều cao; chỉnh hướng bằng `goc` trong moTrang.
+- Trước khi đẩy: chụp ở cỡ iPad ngang (1104×829, màn 2x) và điện thoại, xem cả dự án, chọn tầng, chọn căn. Thấy trống trải, mờ, lệch, chữ chồng thì sửa xong mới đẩy.
 
 ## Tên miền chính choduan.com (anh Hiếu yêu cầu 19/12/2026)
 - Web đổi tên miền chính sang **choduan.com**, thương hiệu **Chợ Dự Án** (logo: assets/logo-cho-du-an.png, biểu tượng assets/logo-icon.png, favicon.ico). Mọi trang, SEO, sitemap dùng https://choduan.com. Không ghi "ngohieu.com" lên trang mới.
