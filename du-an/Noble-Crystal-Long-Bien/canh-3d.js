@@ -129,7 +129,7 @@ export function taoCanh(box, K, { onToa }) {
   // ---- camera ----
   const nhin = (ma, nhanh, yT, huong) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 0, d = (t ? 260 : 470) * Math.max(1, 1.7 / (W() / H()));
     const toi = new THREE.Vector3(cx, yT ?? (t ? 30 : 20), cz); let tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
-    if (huong) { const n = Math.hypot(huong[0], huong[1]) || 1, dd = 230 * Math.max(1, 1.2 / (W() / H())); tu = new THREE.Vector3(cx + huong[0] / n * dd * .42, (yT || 0) + dd * .95, cz + huong[1] / n * dd * .42) }
+    if (huong) { const n = Math.hypot(huong[0], huong[1]) || 1, dd = 400 * Math.max(1, 1.2 / (W() / H())); tu = new THREE.Vector3(cx + huong[0] / n * dd * .55, (yT || 0) + dd * .85, cz + huong[1] / n * dd * .55) }
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };

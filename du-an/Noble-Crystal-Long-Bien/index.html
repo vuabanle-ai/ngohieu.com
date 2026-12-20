@@ -58,6 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #mbt .d button{border:0;background:#eceef0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:13px}
 #mbt .d button.x{width:32px;padding:0;font-size:20px;line-height:1}
 #mbt p{margin:0 14px 6px;font-size:13px;color:var(--mut)}
+#mbt img[hidden]{display:none}
 #mbt img{display:block;width:100%;height:auto;max-height:min(52vh,360px);object-fit:contain;background:#f4f5f6;cursor:zoom-in}
 #stage.mt .chu{display:none}
 @media(max-width:700px){#tangNav{top:118px;width:54px;bottom:auto;max-height:calc(100% - 132px - 46vh)}#mbt{left:6px;right:6px;width:auto;bottom:6px}#mbt img{max-height:30vh}}
@@ -217,7 +218,7 @@ $('mbImg').addEventListener('error', () => { $('bMb').hidden = true; che(false) 
 $('mbImg').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbImg').src, ten: $('mbImg').alt } }));
 const goc = '/du-an/Noble-Crystal-Long-Bien/';
 const mo3d = async () => { try {
- const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=5'), fetch(goc + 'toa.json?v=2').then(r => r.json())]);
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=6'), fetch(goc + 'toa.json?v=2').then(r => r.json())]);
  S = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
 } catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Đang hiện tổng mặt bằng.'; console.error(e) } };
 $('loi3dNut').onclick = mo3d; await mo3d();
