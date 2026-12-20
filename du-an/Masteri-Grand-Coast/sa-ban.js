@@ -199,7 +199,7 @@ LocCan.tao({ khung: '#khung', can: () => MB ? LocCan.tuQuy(Q) : [], chon: ma => 
 const lay = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() });
 function nhanQ(q) { Q = { ...q, available: q.available || {}, check: q.check || {}, sold: q.sold || {} }; const n = Object.keys(Q.available).length, c = Object.keys(Q.check).length; window.SB_Q = n ? Q : undefined; $('upd').textContent = n + c ? `Còn ${n} căn, ${c} căn check admin, cập nhật ${q.updated || ''}` : '3.128 căn, 7 tòa' }
 const docQuy = () => lay('quy-hang.json?t=' + Math.floor(Date.now() / 60000)).then(nhanQ);
-Promise.all([lay('mat-bang.json?v=2'), docQuy().catch(() => { $('upd').textContent = '' })]).then(([m]) => {
+Promise.all([lay('mat-bang.json?v=3'), docQuy().catch(() => { $('upd').textContent = '' })]).then(([m]) => {
   MB = m; $('cg').innerHTML = LOAI.map(l => `<span><i style="background:var(${MAU[l]})"></i>${l}</span>`).join('');
   const p = new URLSearchParams(location.search), ma = (p.get('can') || '').toUpperCase(); rong = box.clientWidth;
   veQuy(); veDuoi(); chuyen(MB[p.get('toa')] ? p.get('toa') : 'all'); if (ma) moCan(ma); mo3D();
