@@ -180,7 +180,9 @@ TC3-69,Check hàng,VIC,Độc quyền,Thô,,70.0,241.4,,7147869172,6660000000,74
 TC3-71,Còn hàng,VIC,Độc quyền,Thô,,70.0,241.4,,7193452586,6608000000,7412000000,Ttc: 7.156.000.000; Vay 24t: 7.741.000.000; Vay 36t: 8.581.000.000,https://drive.google.com/drive/folders/1bVzKRGQ3h-P6YxAnGc-AkziimACU3Fpb?usp=drive_link
 TP-20,Còn hàng,RM,Độc quyền,LK,Thô,80.0,262.0,,8397020654,7714996880,8652485132,Giá trước vat: 7.786.770.648,https://drive.google.com/drive/folders/1l3MSlT6EZ9aHcetHTA2plCUCGT92unUA
 TP-22,Còn hàng,RM,Độc quyền,LK,Thô,80.0,263.8,,8414733193,7731305439,8670723557,Giá trước vat: 7.802.800.095,https://drive.google.com/drive/folders/1sPFeLdgimZZvH9u2A5U9-lRzfGh-Ajd5
-TP-28,Còn hàng,MD,Độc quyền,Liền kề,Thô,80.0,265.4,ĐN,8430477671,,,Giá trước vat + kpbt: 7.817.048.492; Ngày cập nhật giá: 20.261.220.000.000,
+TP-24,Còn hàng,VHS,,LK,Thô,80.0,262.0,Tây Nam,7786770648,7714996880,8652485132,Giá gồm vat và kpbt: 8.397.020.654; Giá thanh toán tiến độ: 8.354.193.415,
+TP-26,Còn hàng,VHS,,LK,Thô,80.0,265.4,Tây Nam,7817048492,7745801936,8686935489,Giá gồm vat và kpbt: 8.430.477.671; Giá thanh toán tiến độ: 8.387.483.904,
+TP-28,Còn hàng,MD,Độc quyền,Liền kề,Thô,80.0,265.4,ĐN,8430477671,7745000000,8686000000,Giá trước vat + kpbt: 7.817.048.492; Tttđ tạm tính: 8.387.000.000; Ngày cập nhật giá: 20.261.220.000.000,
 TP-54,Còn hàng,FSQC,,,,,,,,,,,
 TP-58,Còn hàng,MD,Độc quyền,Liền kề,Thô,126.9,419.7,,15095502280,13872000000,15553000000,Giá trước vat + kpbt: 13.958.758.848; Tttđ tạm tính: 15.018.000.000; Ngày cập nhật giá: 20.261.220.000.000,
 TP-58,Còn hàng,RM,Độc quyền,LK góc,Thô,126.9,419.7,,15095502280,13872889490,15553454260,Giá trước vat: 13.958.758.848,https://drive.google.com/drive/folders/1V8qQlnQK6cvq3VVyf9yjZz9L9ILwvT88
