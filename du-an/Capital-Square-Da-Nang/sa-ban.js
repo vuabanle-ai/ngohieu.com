@@ -50,7 +50,8 @@ function nav3d() {
   const b = $('tangDs').querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({ block: 'nearest' });
 }
 function mbt3d() {
-  const t = TIM(toa), f = tang3d, p = $('mbt'); if (che !== '3d' || !t || !f) { p.hidden = true; return }
+  const t = TIM(toa), f = tang3d, p = $('mbt'); if (S3D) S3D.capNhat();
+  if (che !== '3d' || !t || !f || (S3D && S3D.coOp(t.id, f))) { p.hidden = true; return }   // tầng có mặt bằng ốp lên tòa: xem và bấm căn ngay trên 3D, không mở bảng bên cạnh
   const ds = t.tang.find(x => x[0] === f)[1], mb = mbTang(t, f);
   $('mbtTen').textContent = `${t.id} ${t.ten} · Tầng ${f.replace(/^0/, '')}`;
   $('mbtCan').innerHTML = ds.map(u => { const k = CAN[`${t.id}-${f}-${u[0]}`];
@@ -62,12 +63,15 @@ function mbt3d() {
 function chonTang(f) { tang3d = f; if (S3D) { if (f) S3D.tang(toa, f); else S3D.chon(toa) } nav3d(); mbt3d() }
 function mo3d() {
   if (S3D || dang3d) return; dang3d = true;
-  Promise.all([import('./canh-3d.js?v=2'), fetch('canh.json?v=2').then(r => r.json())]).then(([m, K]) => {
+  Promise.all([import('./canh-3d.js?v=3'), fetch('canh.json?v=3').then(r => r.json())]).then(([m, K]) => {
     const DS = Object.fromEntries(TOA.map(t => [t.id, { ten: t.ten, tang: t.tang.map(x => x[0]) }]));
     S3D = m.taoCanh($('v3d'), K, DS, {
       onToa: id => { if (!id) return; if (!TIM(id)) { $('loi3d').textContent = `Tòa ${id} chưa có tài liệu bán hàng.`; $('loi3d').hidden = false; clearTimeout(mo3d.t); mo3d.t = setTimeout(() => $('loi3d').hidden = true, 2500); return }
         toa = id; tang3d = null; S3D.chon(id); ve() },
-      onTang: (id, f) => { toa = id; chonTang(f); ve() } });
+      onTang: (id, f) => { toa = id; chonTang(f); ve() },
+      onCan: ma => mo(ma, false),
+      canTang: (id, f) => { const t = TIM(id); if (!t) return []; const x = t.tang.find(z => z[0] === f); return x ? x[1].map(u => { const k = CAN[`${id}-${f}-${u[0]}`];
+        return { so: u[0], ma: k.ma, tt: k.st === 'ngoai' ? '' : k.st, on: chon === k.ma, mo: !!(tap && !tap.has(k.ma)), phu: k.gia ? ty(k.gia) : m2(k.dt) } }) : [] } });
     mau3d(); S3D.chay(che === '3d'); if (tang3d) S3D.tang(toa, tang3d); else if (toa && location.hash) S3D.chon(toa);
   }).catch(e => { console.error(e); $('sV').querySelector('[data-v="3d"]').hidden = true; if (che === '3d') { che = 'tm'; ve() } });   // máy không có WebGL: ẩn nút 3D, hiện tổng mặt bằng
 }
@@ -118,7 +122,7 @@ function ve() {
 // ---- thẻ căn ----
 function mo(ma, cuon) {
   const k = CAN[ma]; if (!k) return;
-  chon = ma; if (che === '3d') { toa = k.t.id; tang3d = k.tang; if (S3D) S3D.tang(toa, tang3d) } else if (toa !== k.t.id || che !== 'bt') { toa = k.t.id; che = 'bt' } ve();
+  const cung = che === '3d' && toa === k.t.id && tang3d === k.tang; chon = ma; if (che === '3d') { toa = k.t.id; tang3d = k.tang; if (S3D && !cung) S3D.tang(toa, tang3d) } else if (toa !== k.t.id || che !== 'bt') { toa = k.t.id; che = 'bt' } ve();
   const b = $('vBt').querySelector(`[data-ma="${ma}"]`); if (b) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const tag = $('cTag'); tag.className = 'tag ' + k.st; tag.textContent = TEN_TT[k.st];
   $('cMa').textContent = ma;
