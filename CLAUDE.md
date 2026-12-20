@@ -159,6 +159,7 @@
 - Mặt bằng tầng tòa B, C, D lấy thẳng từ greeniconic.sunshinegroup.vn/wp-content/uploads/2022/06/ (thap-b-01…thap-d-15, không lưu bản sao). Ba tòa cùng bố trí; ký hiệu, diện tích căn chép đúng số in trên sơ đồ vào `CAN` trong index.html (tầng 4 có dấu * như sơ đồ). Tòa A chủ đầu tư chưa công bố mặt bằng tầng: không vẽ đoán.
 - Dự án đã vận hành, chỉ có hàng chuyển nhượng; CHECK ĐL HUONG chưa có tab, chưa có bảng hàng nên chưa có quy-hang.json, không ghi giá. Ảnh thẻ/og `anh-sunshine-green-iconic.jpg` là ảnh tự vẽ.
 - Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa có địa điểm, giờ mở cửa đã kiểm chứng trong dự án.
+- Từ 20/12/2026 dùng giao diện chung `assets/trang-cc.js` + `sa-ban-cc.js`; `hinh-3d.json` dựng bằng `python3 tools/sgi_hinh_3d.py` (khung căn đo trên mặt bằng tòa B, ốp vào khối OSM tòa B, C, D; hướng mặt trước minh họa).
 - Cột chọn tầng luôn hiện (có nút tòa A – D ở đầu cột). Thanh lọc căn (loc-can.js) dùng danh sách `DSCAN` dựng từ mặt bằng tòa B, C, D: mã `B-07-CH02`, Duplex tính một căn ở tầng dưới (tầng chẵn) gồm cả tầng lẻ trên, Sky Villa ở tầng 14 gồm tầng 15. Loại căn (1PN, 2PN, 3PN, Duplex 3PN, Sky Villa 4PN/5PN) theo chú thích mặt bằng bản 2021 anh Hiếu gửi (vinhomesvincom.com); diện tích vẫn theo bản chủ đầu tư 2022. Chưa có giá, hướng: khi có bảng hàng thì điền vào DSCAN.
 
 ## Heritage West Lake Tây Hồ (20/12/2026)
@@ -172,6 +173,9 @@
 
 ## Bộ dựng sa bàn chung cư dùng chung assets/sa-ban-cc.js (anh Hiếu yêu cầu 20/12/2026)
 - Anh Hiếu muốn MỌI dự án chung cư làm theo mẫu sa bàn Lumière Essence Peak: không để tòa "đứng im" một khối; tòa ốp từng tầng, từng căn, tô màu theo bảng hàng, cắt tầng xem mặt bằng, đủ tiêu chí lọc căn.
+- Giao diện (cột tầng, nút tòa, chú thích, mặt bằng tầng, thẻ căn, lọc căn, link #tòa-tầng) dùng chung `assets/trang-cc.js` (`moTrang(cấu hình)`, xem Sunshine Green Iconic, Le Grand Jardin). Chuyển trang cũ dùng canh-3d.js: `python3 tools/chuyen_trang_cc.py du-an/<DA>/index.html cau-hinh.js`. Sửa trang-cc.js thì tăng `?v=` ở các trang nạp.
+- Tách khung căn tự động: mở ảnh mặt bằng gốc trong trình duyệt, `eval(await (await fetch('https://raw.githubusercontent.com/vuabanle-ai/ngohieu.com/main/tools/tach-can-mau.js')).text())`, rồi `TACH([[màu tô],...])`, `await VE()` kiểm tra, `XUAT({'mã':[chỉ số mảnh]})`.
+- West Point, Symphony, Skylake (động cơ riêng sa-ban.js): mặt ngoài tòa tô màu từng căn ở mọi tầng, theo bảng hàng hoặc theo loại căn khi chưa có bảng hàng.
 - Dự án mới hoặc chuyển đổi: chuẩn bị `hinh-3d.json` (cấu trúc ghi đầu tệp sa-ban-cc.js), khung căn tách theo màu từ mặt bằng chủ đầu tư như Heritage (tools/heritage_hinh_3d.py làm mẫu), rồi dùng trang Heritage làm mẫu giao diện. Sửa sa-ban-cc.js thì tăng `?v=` ở mọi trang nạp.
 
 ## Le Grand Jardin Sài Đồng (20/12/2026)
@@ -180,3 +184,4 @@
 - `CAN` trong index.html: mã căn, loại, DT tim tường / thông thủy chép từ mặt bằng tầng điển hình (ảnh gốc 2482px trên datxanhmienbac.com.vn, lấy thẳng không lưu bản sao; L4 chỉ có bản 1214px trên chungcusaidong.net, số đọc ở mức phóng to 3x).
 - Chưa có nguồn bảng hàng (CHECK ĐL HUONG chưa có tab), dự án đã bàn giao từ 12/2020 → hàng chuyển nhượng, không điền giá. Hồ Trung Tâm (vườn hoa Sài Đồng) và kênh Vinhomes Riverside phía bắc đã thêm vào HO của mat-nuoc.js.
 - Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa xác minh được cửa hàng đang hoạt động trong khối đế các tòa.
+- Từ 20/12/2026 sa bàn dùng giao diện chung `assets/trang-cc.js` + `sa-ban-cc.js` (mẫu Lumière): `hinh-3d.json` dựng bằng `python3 tools/lgj_hinh_3d.py`. Khung căn tách theo màu tô trên mặt bằng chủ đầu tư bằng `tools/tach-can-mau.js` (chạy trong trang ảnh gốc, nạp từ raw.githubusercontent.com), lưu ở `tools/lgj-mb/` (G1 dùng cho G1, G2, G3; L1 cho L1, L2; L3 cho L3, L4 lật trái phải; G45 cho G4, G5). Tòa đặt khớp khối OSM, góc xoay giới hạn ±25° quanh mũi tên Bắc trên từng sơ đồ (`BAC`): minh họa. Mã căn `G1-12A-05`; tầng thứ 13 hiển thị là 12A (`tenTang`).
