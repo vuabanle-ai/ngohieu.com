@@ -1,0 +1,129 @@
+// Giao diện sa bàn chung cư dùng chung (mẫu Lumière): cột tầng bên trái, nút tòa góc phải dưới, chú thích, mặt bằng tầng chủ đầu tư,
+// thẻ căn, thanh lọc căn (loc-can.js), link #toa-tang hoặc #mã-căn. Dựng 3D bằng assets/sa-ban-cc.js.
+// Trang chỉ cần: <div class="bc-san" id="stage">…<header class="top">…</header></div>, nạp tim-thong-minh.js, loc-can.js, nhan-ngoai.js, rồi:
+//   import { moTrang } from '/assets/trang-cc.js?v=1';
+//   moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json',           // quy: { available, check, sold } theo mã căn; null nếu chưa có
+//     ten3d: 'Sa bàn 3D …', TEN: { T1: 'Tòa T1' }, tenTang: (t, f) => 'tầng hiển thị',
+//     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
+//     mb: (t, f, nhom) => ({ anh, ap }),  khac: (t, f) => 'ghi chú tầng chưa có mặt bằng',
+//     dau: 'T1' (tòa mở khi bấm tầng lúc chưa chọn tòa), ghiChu: 'dòng nhỏ dưới chú thích', zalo: 'https://zalo.me/…' });
+import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=8';
+const CSS = `
+#stage .top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}#stage .top>*{pointer-events:auto}
+#stage .brand{background:#e31b23;color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}#stage .brand b{display:block;font-size:19px;font-weight:800}#stage .brand span{font-size:12px;opacity:.9}
+#stage canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
+#stage{touch-action:none;user-select:none;isolation:isolate;background:linear-gradient(#cfe0ea,#dbe4ea 60%)}
+#tangNav{position:absolute;left:12px;top:96px;bottom:64px;z-index:6;width:76px;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
+#tangNav>b{display:block;background:#e31b23;color:#fff;font-size:15px;text-align:center;padding:8px 2px}
+#tangDs{overflow-y:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
+#tangDs button{border:0;border-bottom:1px solid #eceef0;background:none;min-height:40px;font:700 16px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 4px;cursor:pointer}
+#tangDs button:hover{background:#f1f2f3}#tangDs button.ca{font-size:14px;background:#1d2023;color:#fff}#tangDs button[aria-pressed=true]{background:#e31b23;color:#fff}#tangDs button.de{color:#a3a8ad;font-weight:500}
+#tangDs button u{text-decoration:none;min-width:20px;height:20px;border-radius:10px;background:#16874a;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+#toaNut{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);overflow:hidden;max-width:calc(100% - 24px);overflow-x:auto}
+#toaNut button{border:0;border-left:1px solid #e2e4e6;background:none;min-height:44px;padding:0 14px;font:700 14.5px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;white-space:nowrap;cursor:pointer;flex:none}
+#toaNut button:first-child{border-left:0}#toaNut button:hover{background:#f1f2f3}#toaNut button[aria-pressed=true]{background:#1d2023;color:#fff}
+#stage .chu{position:absolute;left:100px;bottom:12px;z-index:5;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:13px;max-width:min(470px,calc(100% - 520px));min-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+#stage .chu i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 5px 0 8px}#stage .chu i:first-child{margin-left:0}#stage .chu span{color:#5c6166;font-size:12px}
+#mbt{position:absolute;right:12px;top:96px;bottom:68px;z-index:6;width:min(440px,calc(100% - 120px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+#mbt[hidden]{display:none}#mbt .d{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px}#mbt .d b{flex:1;font-size:15px}
+#mbt .d button{border:0;background:#eceef0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:13px;cursor:pointer}#mbt .d button.x{width:32px;padding:0;font-size:20px;line-height:1}
+#mbt p{margin:0 14px 6px;font-size:13px;color:#5c6166}
+#mbt img{display:block;width:100%;height:auto;max-height:38%;min-height:120px;flex:0 1 auto;object-fit:contain;background:#f4f5f6;cursor:zoom-in}
+#mbt .dsc{overflow:auto;min-height:0;flex:1 1 auto}
+.dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
+.dsc li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;cursor:pointer;border-bottom:1px solid #d9dbdd;padding:3px 0}.dsc li b{font-weight:600;white-space:nowrap}.dsc li.on b,.dsc li:hover b{color:#e31b23}
+.dsc li i{font-style:normal;color:#5c6166;font-size:12px;margin:0 6px;white-space:nowrap}.dsc li span{color:#5c6166;white-space:nowrap}
+#tom{position:absolute;left:100px;bottom:62px;z-index:7;width:min(320px,calc(100% - 112px));background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:10px 12px 12px}
+#tom[hidden]{display:none}#tom .d{display:flex;align-items:center;gap:8px}#tom .d b{flex:1;font-size:17px}#tom .d button{border:0;background:#eceef0;border-radius:8px;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer}
+#tom .t{display:inline-block;margin:2px 0 6px;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;background:#eceef0}
+#tom dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 10px;font-size:14px}#tom dt{color:#5c6166}#tom dd{margin:0;font-weight:600}
+#tom .nn2{display:flex;gap:6px}#tom .nn2 a,#tom .nn2 button{flex:1;min-height:40px;border:0;border-radius:9px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+#tom .nn2 a{background:#0068ff;color:#fff}#tom .nn2 button{background:#eceef0}
+#loi3d{position:absolute;left:100px;right:12px;bottom:70px;margin:0;background:rgba(255,255,255,.95);border-radius:10px;padding:8px 12px;font-size:13px;z-index:8}#loi3d button{border:0;background:#e31b23;color:#fff;border-radius:8px;padding:4px 10px;font-weight:600}
+#xem{position:fixed;inset:0;z-index:2000;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:16px}#xem[hidden]{display:none}
+#xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}#xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
+#xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
+@media(max-width:900px){#stage .chu{display:none}}
+@media(max-width:700px){#stage .brand b{font-size:16px}#stage .brand span{display:none}#tangNav{top:72px;width:58px;bottom:118px}#tangDs button{min-height:36px;font-size:15px}
+ #toaNut{left:6px;right:6px;bottom:6px}#toaNut button{flex:1 0 auto;padding:0 8px;font-size:13px}#mbt{left:70px;right:6px;width:auto;top:auto;bottom:56px;height:46%}#mbt img{max-height:40%}
+ #tom{left:70px;right:6px;width:auto;bottom:56px}.dsc{grid-template-columns:1fr}#loi3d{left:70px;bottom:60px}}`;
+const so = (x, n = 2) => Number(x).toLocaleString('vi-VN', { maximumFractionDigits: n });
+const tenLoai = l => l.replace(/^(\d)PN(\+?)$/, (_, n, c) => n + ' ngủ' + (c ? ' +' : ''));
+
+export async function moTrang(C) {
+  const $ = id => document.getElementById(id), st = $('stage');
+  document.head.insertAdjacentHTML('beforeend', `<style>${CSS}</style>`);
+  st.insertAdjacentHTML('beforeend', `<nav id="tangNav" aria-label="Chọn tầng"><b>Tầng</b><div id="tangDs"></div></nav><nav id="toaNut" aria-label="Chọn tòa"></nav><div class="chu"></div>
+<div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen"></b><button type="button" id="mbtTo">Phóng to</button><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng">×</button></div><p id="mbtGhi"></p><img id="mbtImg" alt="" referrerpolicy="no-referrer"><ul class="dsc" id="mbtDs"></ul></div>
+<div id="tom" hidden role="dialog" aria-live="polite" aria-label="Căn đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><div class="nn2"><button type="button" id="tomMb">Mặt bằng tầng</button><a id="tomZalo" href="${C.zalo || 'https://zalo.me/0914669669'}" target="_blank" rel="noopener">Hỏi căn qua Zalo</a></div></div>
+<p id="loi3d" hidden><span id="loi3dChu"></span> <button type="button" id="loi3dNut">Thử lại 3D</button></p>`);
+  if (!$('xem')) document.body.insertAdjacentHTML('beforeend', '<div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>');
+  let Q = { available: {}, check: {}, sold: {} };
+  if (C.quy) try { const r = await fetch(C.quy, { cache: 'no-cache' }); if (r.ok) { const q = await r.json(); Q = { available: q.available || {}, check: q.check || {}, sold: q.sold || {} } } } catch (e) {}
+  if (C.quyBu) Q = C.quyBu(Q) || Q;
+  const tt = ma => Q.available[ma] ? 'con' : Q.check[ma] ? 'check' : Q.sold[ma] ? 'ban' : 'na';
+  const H = typeof C.hinh === 'string' ? await fetch(C.hinh).then(r => r.json()) : C.hinh;
+  const TEN = C.TEN || Object.fromEntries(Object.keys(H.toa).map(k => [k, 'Tòa ' + k])), TK = Object.keys(H.toa);
+  const tenTang = C.tenTang || ((t, f) => String(f)), NT = Math.max(...TK.map(t => H.toa[t].n || (H.tang && (H.tang.n || (H.tang.cao || []).length)) || 25));
+  // ---- căn ----
+  const CAN = {}, TANG = {}, MA = {};
+  for (const t of TK) for (const n of H.toa[t].nhom || []) for (const f of n.t) for (const u of n.o) {
+    const c = C.can(t, f, u, n); if (!c) continue; c.t = t; c.f = f; c.nhom = n; c.loai = c.loai || loaiChung(c.l); c.dt = c.dt ?? (c.sd ? +String(c.sd).replace(',', '.') : null);
+    if (!CAN[c.ma]) CAN[c.ma] = c; ((TANG[t] = TANG[t] || {})[f] = TANG[t][f] || []).push(c.ma); MA[`${t}|${f}|${u.c}`] = c.ma }
+  const coQuy = Object.keys(Q.available).length + Object.keys(Q.check).length + Object.keys(Q.sold).length > 0;
+  const gia = ma => (Q.available[ma] || Q.check[ma] || {}).gia;
+  const nhan = ma => { const c = CAN[ma]; if (!c) return {}; const s = tt(ma), g = gia(ma);
+    return { phu: (c.sd ? `${c.sd} m²` : c.l || '') + (s === 'ban' ? '</i><i>Đã bán' : g ? `</i><i>${so(g > 1e6 ? g / 1e9 : g / 1e3)} tỷ` : s === 'con' ? '</i><i>Hỏi giá' : s === 'check' ? '</i><i>Check admin' : '') } };
+  // ---- chú thích ----
+  const ghi = C.ghiChu || 'Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.';
+  if (coQuy) st.querySelector('.chu').innerHTML = `<i style="background:#16874a"></i>Còn hàng<i style="background:#f2b705"></i>Check admin<i style="background:#8f9499"></i>Đã bán<i style="background:#fff;border:1px solid #b9bdc1"></i>Chưa có trong bảng hàng<br><span>${ghi}</span>`;
+  else { const ds = [...new Set(Object.values(CAN).map(c => c.loai))].filter(l => MAU_LOAI[l]).sort((a, b) => Object.keys(MAU_LOAI).indexOf(a) - Object.keys(MAU_LOAI).indexOf(b));
+    st.querySelector('.chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${tenLoai(l)}`).join('') + `<br><span>Màu theo loại căn (chưa có bảng hàng). ${ghi}</span>` }
+  $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t]}</button>`).join('');
+  const S = { t: '', f: null, ma: null }; let S3 = null;
+  // ---- cột tầng ----
+  const veTang = () => { const t = S.t, co = t ? TANG[t] || {} : {}, n = t ? (H.toa[t].n || NT) : NT, dem = f => (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => tt(m) === 'con').length, 0);
+    $('tangDs').innerHTML = `<button type="button" class="ca" data-f="0" aria-pressed="${!S.f}">${t ? 'Cả tòa' : 'Chọn tòa'}</button>` + Array.from({ length: n }, (_, k) => n - k).map(f => { const k = dem(f);
+      return `<button type="button" data-f="${f}" class="${t && co[f] ? '' : 'de'}" aria-pressed="${S.f === f}" aria-label="Tầng ${tenTang(t || C.dau || TK[0], f)}">${tenTang(t || C.dau || TK[0], f)}${k ? `<u>${k}</u>` : ''}</button>` }).join('');
+    document.querySelectorAll('#toaNut button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)) };
+  $('tangDs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = +b.dataset.f; if (!S.t) return chonToa(C.dau || TK.find(t => TANG[t]) || TK[0], f || null); moTang(S.t, f || null) };
+  $('toaNut').onclick = e => { const b = e.target.closest('button'); if (b) chonToa(b.dataset.t || '', S.f && b.dataset.t ? S.f : null) };
+  // ---- mặt bằng tầng ----
+  const veMb = () => { const t = S.t, f = S.f; if (!t || !f) { $('mbt').hidden = true; return } $('mbt').hidden = false; $('mbtTen').textContent = `${TEN[t]} · Tầng ${tenTang(t, f)}`;
+    const ds = (TANG[t] || {})[f], im = $('mbtImg'), m = ds && C.mb ? C.mb(t, f, CAN[ds[0]].nhom) : null;
+    if (!ds) { $('mbtGhi').textContent = C.khac ? C.khac(t, f) : `Tầng ${tenTang(t, f)} chưa có mặt bằng công bố.`; im.hidden = true; $('mbtTo').hidden = true; $('mbtDs').innerHTML = ''; return }
+    $('mbtGhi').textContent = m ? `Mặt bằng tầng chủ đầu tư${m.ap ? ', áp dụng ' + m.ap : ''}. ${C.ghiDs || 'Loại căn, diện tích theo sơ đồ:'}` : (C.ghiDs || 'Loại căn, diện tích theo sơ đồ:');
+    if (m && m.anh) { im.hidden = false; $('mbtTo').hidden = false; if (im.dataset.u !== m.anh) { im.dataset.u = m.anh; im.src = m.anh } im.alt = `Mặt bằng ${TEN[t]} ${m.ap || ''}`.trim() } else { im.hidden = true; $('mbtTo').hidden = true }
+    $('mbtDs').innerHTML = [...new Set(ds)].map(ma => { const c = CAN[ma], g = gia(ma), s = tt(ma); return `<li data-ma="${ma}" class="${ma === S.ma ? 'on' : ''}"><b>${ma}</b><i>${c.l || ''}</i><span>${c.dsc || (c.sd ? c.sd + (c.xd ? ' / ' + c.xd : '') : '')}${s === 'ban' ? ' · Đã bán' : g ? ' · ' + so(g > 1e6 ? g / 1e9 : g / 1e3) + ' tỷ' : ''}</span></li>` }).join('') };
+  $('mbtDs').onclick = e => { const li = e.target.closest('li'); if (li) chonCan(li.dataset.ma) };
+  $('mbtImg').addEventListener('error', () => { $('mbtImg').hidden = true; $('mbtTo').hidden = true });
+  $('mbtImg').onclick = $('mbtTo').onclick = () => { const x = $('xem'); x.querySelector('img').src = $('mbtImg').src; x.querySelector('p').textContent = $('mbtImg').alt; x.hidden = false };
+  $('mbtX').onclick = () => moTang(S.t, null);
+  { const x = $('xem'); x.querySelector('button').onclick = () => x.hidden = true; x.onclick = e => { if (e.target === x) x.hidden = true }; addEventListener('keydown', e => { if (e.key === 'Escape') x.hidden = true }) }
+  // ---- thẻ căn ----
+  const veTom = () => { const c = S.ma && CAN[S.ma]; if (!c) { $('tom').hidden = true; return } const s = tt(c.ma), g = gia(c.ma);
+    $('tomTen').textContent = c.ten || c.ma; $('tomLoai').textContent = { con: 'Còn hàng', check: 'Check admin', ban: 'Đã bán', na: coQuy ? 'Chưa có trong bảng hàng' : 'Chuyển nhượng · hỏi căn qua Zalo' }[s];
+    $('tomDl').innerHTML = [['Tòa', TEN[c.t]], ['Tầng', tenTang(c.t, c.f)], ['Loại căn', c.l], ...(c.dl || []), ...(g ? [['Giá', so(g > 1e6 ? g / 1e9 : g / 1e3) + ' tỷ']] : [])].filter(r => r[1] != null && r[1] !== '').map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    $('tom').hidden = false };
+  $('tomX').onclick = () => { S.ma = null; veTom(); S3 && S3.tang(S.t, S.f); veMb() };
+  $('tomMb').onclick = () => { $('tom').hidden = true; $('mbt').hidden = false };
+  // ---- điều khiển ----
+  const hash = () => history.replaceState(null, '', S.ma ? '#' + S.ma : S.t ? '#' + S.t + (S.f ? '-' + tenTang(S.t, S.f) : '') : location.pathname + location.search);
+  function chonToa(t, f) { S.t = t || ''; S.f = null; S.ma = null; $('tom').hidden = true; if (f && t) return moTang(t, f); veTang(); veMb(); hash(); if (!S3) return; t ? S3.chon(t) : (S3.chon(null), S3.nhin(null)) }
+  function moTang(t, f) { S.t = t; S.f = f || null; S.ma = null; $('tom').hidden = true; veTang(); veMb(); hash(); S3 && S3.tang(t, S.f); const b = $('tangDs').querySelector('[aria-pressed=true]'); b && b.scrollIntoView({ block: 'nearest' }) }
+  function chonCan(ma) { const c = CAN[ma]; if (!c) return; S.t = c.t; S.f = c.f; S.ma = ma; veTang(); veMb(); veTom(); $('mbt').hidden = innerWidth < 700; hash(); S3 && S3.can(ma) }
+  const mo3d = () => { try { S3 = taoSaBan(st, H, { ten: C.ten3d, tt, nhan, ma: (t, f, c) => MA[`${t}|${f}|${c}`] || `${t}-${f}-${c}`, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: !coQuy, goc: C.goc,
+      onToa: (t, f) => { if (!t) return chonToa(S.t, null); t === S.t && f ? moTang(t, f) : chonToa(t, null) }, onCan: chonCan });
+    $('loi3d').hidden = true } catch (e) { $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
+  $('loi3dNut').onclick = mo3d; mo3d();
+  // ---- thanh lọc căn: danh sách căn từ mặt bằng (và giá từ bảng hàng nếu có) ----
+  const DSCAN = Object.values(CAN).filter(c => !c.an).map(c => ({ ma: c.ma, ten: c.ten || c.ma, tt: tt(c.ma) === 'check' ? 'check' : 'con', gia: (g => g ? (g > 1e6 ? g : g * 1e6) : null)(gia(c.ma)), dt: c.dt, loai: c.loai, tang: tenTang(c.t, c.f), huong: c.huong || '' }))
+    .filter(u => !coQuy || tt(u.ma) !== 'ban');
+  if (window.LocCan) LocCan.tao({ khung: st, can: () => DSCAN, chon: chonCan, loc: tap => S3 && S3.loc(tap) });
+  veTang();
+  const theoHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return; if (CAN[h]) return chonCan(h);
+    const m = h.match(/^(.+?)(?:-([0-9]+[A-Z]?))?$/i); if (!m) return; const t = TK.find(k => k.toLowerCase() === m[1].toLowerCase()); if (!t) return;
+    if (!m[2]) return chonToa(t, null); const n = H.toa[t].n || NT, f = [...Array(n).keys()].map(i => i + 1).find(i => String(tenTang(t, i)).toLowerCase() === m[2].toLowerCase().replace(/^0+(?=\d)/, '')); if (f) moTang(t, f) };
+  theoHash(); addEventListener('hashchange', theoHash);
+  return { S3: () => S3, CAN, chonCan, chonToa, moTang };
+}

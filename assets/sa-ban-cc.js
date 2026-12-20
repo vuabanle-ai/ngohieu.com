@@ -19,7 +19,7 @@ if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prot
 const RAD = Math.PI / 180, RR = 20037508.342789244;
 export const MAU = { con: '#16874a', check: '#f2b705', ban: '#8f9499', loc: '#22c55e', on: '#e31b23' };
 // màu theo loại căn khi căn chưa có trong bảng hàng (như sa bàn Prime Hills, The Senique)
-export const MAU_LOAI = { 'Studio': '#9ec5e8', '1PN': '#b9dc8f', '1PN+': '#8fcf9a', '2PN': '#f2d27a', '2PN+': '#f0b36c', '3PN': '#e99a86', '3PN+': '#d97b8f', '4PN': '#b39ddb', '4PN+': '#9b8ad0', 'Duplex': '#c58fd6', 'Penthouse': '#7fb3a6', 'Shophouse': '#c9a27e' };
+export const MAU_LOAI = { 'Studio': '#9ec5e8', '1PN': '#b9dc8f', '1PN+': '#8fcf9a', '2PN': '#f2d27a', '2PN+': '#f0b36c', '3PN': '#e99a86', '3PN+': '#d97b8f', '4PN': '#b39ddb', '4PN+': '#9b8ad0', 'Duplex': '#c58fd6', 'Penthouse': '#7fb3a6', 'Shophouse': '#c9a27e', 'Sky Villa': '#6fb7a8' };
 export const loaiChung = l => { const x = String(l || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '');
   if (/studio|^st/.test(x)) return 'Studio'; if (/penthouse|^ph/.test(x)) return 'Penthouse'; if (/duplex|dup/.test(x)) return 'Duplex'; if (/shop|tmdv/.test(x)) return 'Shophouse';
   const m = x.match(/^(\d)(?:pn|br|n)(\+)?/); return m ? m[1] + 'PN' + (m[2] ? '+' : '') : '' };
@@ -71,8 +71,10 @@ function chuDat(t, goc, nhinX, nhinZ, cao = 8) {   // tên đường nằm trên
 
 export function taoSaBan(box, H, o = {}) {
   const W = () => box.clientWidth || 1, Hh = () => box.clientHeight || 1, TAM = H.tam, KM = 1 / Math.cos(H.lat * RAD);
-  const TG = H.tang || {}, H1 = TG.h1 || 5, FH = TG.h || 3.3, NT0 = TG.n || 25;
-  const yS = f => f <= 1 ? 0 : H1 + (f - 2) * FH, cao = f => (f <= 1 ? H1 : FH) - (f <= 1 ? 0 : .25);
+  // tang: { h1, h, n } hoặc { cao: [cao tầng 1, tầng 2, …] } (tầng đánh số thứ tự 1…n từ dưới lên; tên tầng như 12A do trang tự đặt); de: số tầng khối đế (mặc định 1)
+  const TG = H.tang || {}, H1 = TG.h1 || 5, FH = TG.h || 3.3, NT0 = TG.n || (TG.cao ? TG.cao.length : 25), DE = TG.de || 1;
+  const CAOT = f => TG.cao ? (TG.cao[f - 1] ?? FH) : f <= 1 ? H1 : FH, Y0 = [0]; for (let f = 1; f <= 200; f++) Y0[f] = Y0[f - 1] + CAOT(f);
+  const yS = f => Y0[Math.max(0, f - 1)], cao = f => CAOT(f) - (f <= DE ? 0 : .25);
   const GOC = o.goc || [-.72, .6, -.58];                // hướng camera mặc định so với tâm (x, y, z)
   const maCan = o.ma || ((t, f, c) => `${t}-${String(f).padStart(2, '0')}-${c}`), tt = o.tt || (() => 'na');
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -99,7 +101,7 @@ export function taoSaBan(box, H, o = {}) {
   const DUONG = []; for (const d of H.duong || []) { const m = chuDat(d.ten, d.g, GOC[0], GOC[2]); m.position.set(d.p[0], .6, d.p[1]); scene.add(m); DUONG.push(m) }
 
   // ---- vật liệu ----
-  const texTang = vanMat(r, FH), texDe = vanDe(H1);
+  const texTang = vanMat(r, FH), texDe = vanDe(TG.cao ? TG.cao[0] : H1);
   const M = { de: lam({ map: texDe }), tang: lam({ map: texTang }), top: lam({ color: 0xe9e4d8 }), mai: lam({ color: 0xcfc8ba }), loi: lam({ color: 0xd9d4ca }) };
   const matMau = (c, tex) => lam({ map: tex === false ? null : texTang, color: new THREE.Color(c).lerp(new THREE.Color('#ffffff'), tex === false ? 0 : .18) });
   const MS = { con: matMau(MAU.con), check: matMau(MAU.check), ban: matMau(MAU.ban), loc: lam({ color: MAU.loc, emissive: 0x0b5d2a, emissiveIntensity: .35 }), on: lam({ color: MAU.on, emissive: 0x5a0b0e, emissiveIntensity: .4 }) };
@@ -113,7 +115,7 @@ export function taoSaBan(box, H, o = {}) {
   for (const [ma, t] of Object.entries(H.toa)) {
     const g = new THREE.Group(); scene.add(g); const n = t.n || NT0, p = t.vien, tang = [], hop = {};
     for (let f = 1; f <= n; f++) {
-      const m = new THREE.Mesh(dung(p, cao(f)), [M.top, f <= 1 ? M.de : M.tang]); m.position.y = yS(f); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
+      const m = new THREE.Mesh(dung(p, cao(f)), [M.top, f <= DE ? M.de : M.tang]); m.position.y = yS(f); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
       const nh = (t.nhom || []).find(x => x.t.includes(f)); if (!nh) continue;
       hop[f] = nh.o.map(u => { const id = maCan(ma, f, u.c), pr = noRa(u.p, .12);
         const me = new THREE.Mesh(dung(pr, cao(f) + .04), [MT.na, M.tang]); me.position.y = yS(f) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
@@ -134,7 +136,7 @@ export function taoSaBan(box, H, o = {}) {
     for (const [ma, t] of Object.entries(T)) {
       // đang cắt tầng: tòa chọn cắt tại tầng đó, các tòa khác cũng ẩn phần cao hơn mặt sàn để không che mặt bằng
       const catY = S.toa && S.f ? yS(S.f) : null, cat = ma === S.toa && S.f ? S.f : catY == null ? 0 : Math.max(0, ...t.tang.map((m, k) => yS(k + 1) <= catY ? k + 1 : 0)), on = ma === S.toa;
-      t.tang.forEach((m, k) => { const f = k + 1; m.visible = !cat || f <= cat; m.material = [M.top, on && !cat ? (f <= 1 ? MDuoi.de : MDuoi.mat) : f <= 1 ? M.de : M.tang] });
+      t.tang.forEach((m, k) => { const f = k + 1; m.visible = !cat || f <= cat; m.material = [M.top, on && !cat ? (f <= DE ? MDuoi.de : MDuoi.mat) : f <= DE ? M.de : M.tang] });
       for (const [f0, ds] of Object.entries(t.hop)) { const f = +f0;
         for (const c of ds) { const st = trangThai(c.ma), loc = S.tap && S.tap.has(c.ma), sel = c.ma === S.ma, hien = !cat || f <= cat;
           // mặt tòa: căn có trạng thái bảng hàng thì tô màu; khi lọc, căn khớp sáng xanh
