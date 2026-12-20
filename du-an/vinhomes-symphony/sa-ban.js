@@ -94,7 +94,7 @@ function phu(t,f){const o=tamPhu(t);if(!f){o.m.visible=false;o.f=null;return}
 function to(){for(const t of TW){const fs=tangs(t),cut=S.t==t&&S.f?fs.indexOf(S.f):d2?fs.length-1:99;F[t].tum.visible=cut==99;if(!tinh)phu(t,cut==99?null:fs[cut]);
   fs.forEach((f,n)=>{const o=F[t][f],vis=n<=cut;o.m.visible=o.loi.visible=vis;o.san.visible=vis&&n!=cut;if(!vis)return;
     const c=o.m.geometry.attributes.color,own=o.m.geometry.userData;own.forEach((id,i)=>{const u=ID[id].u;let k;
-      if(id==S.u)k=DO;else if(loc())k=ok(u)?c0.set(mau(u)):W;else if(n==cut||coQH)k=c0.set(mau(u));else k=W;
+      if(id==S.u)k=DO;else if(loc())k=ok(u)?c0.set(mau(u)):W;else k=c0.set(mau(u));/* mọi tầng tô màu căn: theo bảng hàng, chưa có thì theo loại căn */
       for(let j=0;j<3;j++)c.setXYZ(i*3+j,k.r,k.g,k.b)});c.needsUpdate=true})}
   R.shadowMap.needsUpdate=true;ve()}
 // ---------- máy quay ----------
