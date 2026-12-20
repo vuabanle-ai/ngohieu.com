@@ -502,7 +502,6 @@ AS80-42,Check hàng,Liền kề xẻ khe,,80,150.4,Giãn xây,ĐÔNG BẮC,77797
 TL10-106,Check hàng,Liền kề,,112,,Thô,,,VNR,Độc quyền VNR; quỹ độc quyền chưa bôi nhưng Hợp Long bôi đỏ,
 TL10-83,Check hàng,Liền kề,,72,210.0,Thô,Tây,10498863867,"KHP, VSR",Độc quyền VSR; quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ,
 TL11-63,Check hàng,Liền kề,,50,159.3,Thô,,6783369390,Vietstarland,Độc quyền Vietstarland; quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ,
-TL12-133,Check hàng,Liền kề,,50,148.1,Thô,TN,5933849046,MICC,Độc quyền MICC; quỹ độc quyền chưa bôi nhưng Đông Tây Land bôi đỏ,
 TL14-14,Check hàng,Liền kề,,70,239.3,Thô,NAM,8216481608,Minh Minh,Độc quyền Minh Minh; bảng hàng ghi Check admin,
 TL2-45,Check hàng,Liền kề,,60,176.0,Thô,,6950871951,"KHP, Newstarland",Độc quyền Newstarland; quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ,
 TL3-71,Check hàng,Liền kề,,50,146.9,Thô,,8510434542,"KHP, VNR",Độc quyền VNR; quỹ độc quyền chưa bôi nhưng VSR bôi đỏ,
@@ -789,6 +788,7 @@ TL12-07,Đã bán,Liền kề,,50,159.3,Thô,,6406917991,,đại lý bôi đỏ 
 TL12-101,Đã bán,Liền kề,,50,159.3,Thô,,6030977602,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 TL12-103,Đã bán,Liền kề,,50,,Thô,,5971082009,,đại lý bôi đỏ / ghi đã bán: BAM Group,16/12/2026
 TL12-131,Đã bán,Liền kề,,50,159.30,Thô,,6047233004,,đại lý bôi đỏ / ghi đã bán: Đông Tây Land,16/12/2026
+TL12-133,Đã bán,Liền kề,,50,148.10,Thô,,5933849046,,"đại lý bôi đỏ / ghi đã bán: MICC, Đông Tây Land",20/12/2026
 TL12-15,Đã bán,Liền kề,,50,159.3,Thô,,6062735988,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 TL12-159,Đã bán,Liền kề,,50,148.1,Thô,,5860161026,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL12-161,Đã bán,Liền kề,,50,148.1,Thô,,5900169101,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
