@@ -81,7 +81,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 .pa table{width:100%;border-collapse:collapse;font-size:14.5px}.pa td{border-top:1px solid var(--line);padding:6px 0;vertical-align:top}.pa td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
 .ti{columns:3 280px;column-gap:32px}.ti div{break-inside:avoid;padding-bottom:10px}.ti h3{margin:0 0 4px;font-size:17px}.ti p{margin:0}
 #taiLieu{max-width:1240px!important}
-#mbt img[hidden]{display:none}#stage .upd{margin-left:0;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;color:#1d2023;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);text-align:left}
+#mbt img[hidden]{display:none}@media(max-width:700px){#stage .upd{display:none}}#stage .upd{margin-left:0;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;color:#1d2023;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);text-align:left}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -155,7 +155,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <section id="taiLieu"></section>
 
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=5';
+import { moTrang } from '/assets/trang-cc.js?v=6';
 // Khung căn: mặt bằng tầng điển hình tòa S2 chủ đầu tư (S1 đối xứng). Vị trí 2 tòa: tổng mặt bằng dự án trên bản đồ toàn khu Vinhomes Global Gate (tools/mga_hinh_3d.py).
 // Loại căn, diện tích, hướng, view: bảng tầng S1, S2 trong bảng hàng (mat-bang.json). Quỹ căn: quy-hang.json, tự cập nhật 5 phút/lần.
 const MB = await fetch('mat-bang.json?v=1').then(r => r.json());

@@ -7,7 +7,7 @@
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
 //     mb: (t, f, nhom) => ({ anh, ap }),  khac: (t, f) => 'ghi chú tầng chưa có mặt bằng',
 //     dau: 'T1' (tòa mở khi bấm tầng lúc chưa chọn tòa), ghiChu: 'dòng nhỏ dưới chú thích', zalo: 'https://zalo.me/…' });
-import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=12';
+import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=13';
 const CSS = `
 #stage .top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}#stage .top>*{pointer-events:auto}
 #stage .brand{background:#e31b23;color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}#stage .brand b{display:block;font-size:19px;font-weight:800}#stage .brand span{font-size:12px;opacity:.9}
@@ -44,7 +44,7 @@ const CSS = `
 #xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}#xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
 #xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
 @media(max-width:900px){#stage .chu{display:none}}
-@media(max-width:700px){#stage .brand b{font-size:16px}#stage .brand span{display:none}#tangNav{top:72px;width:58px;bottom:118px}#tangDs button{min-height:36px;font-size:15px}
+@media(max-width:700px){#stage .top{flex-wrap:nowrap}#stage .brand{min-width:0;padding:7px 12px}#stage .brand b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#stage .brand span{display:none}#tangNav{top:72px;width:58px;bottom:118px}#tangDs button{min-height:36px;font-size:15px}
  #toaNut{left:6px;right:6px;bottom:6px}#toaNut button{flex:1 0 auto;padding:0 8px;font-size:13px}#mbt{left:70px;right:6px;width:auto;top:auto;bottom:56px;height:46%}#mbt img{max-height:40%}
  #tom{left:70px;right:6px;width:auto;bottom:56px}.dsc{grid-template-columns:1fr}#loi3d{left:70px;bottom:60px}}`;
 const so = (x, n = 2) => Number(x).toLocaleString('vi-VN', { maximumFractionDigits: n });
