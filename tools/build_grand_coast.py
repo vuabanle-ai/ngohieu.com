@@ -132,7 +132,7 @@ def main():
     s2 = {'C3': (70.8, 64.3), 'B5': (142.0, 131.5), 'D1': (157.1, 145.8, 134.3, 125.5)}
     D = {'L1': dung(W, 'L1', 'L', 1, nhL('1', 'L3', '1', None)), 'Z1': dung(W, 'Z1', 'Z', 0, nhZ('Z1')), 'L2': dung(W, 'L2', 'L', 0, nhL('2', 'L2', '2', 'L2')),
          'Z2': dung(S, 'Z2', 'Z', 0, nhZ('Z2', s2)), 'L3': dung(S, 'L3', 'L', 1, nhL('1', 'L3', '3', 'L3')),
-         'Z3': dung(S, 'Z3', 'Z', 1, [(tt((4, 7)), Z3A, {}, None), (tt((8, 22)), Z3B, {}, None), (['23', '25'], Z3C, sz, None), (['24', '26'], Z3D, sz, None)]),
+         'Z3': dung(S, 'Z3', 'Z', 1, [(tt((4, 7)), Z3A, {}, 'Z3-a'), (tt((8, 22)), Z3B, {}, 'Z3-a8'), (['23', '25'], Z3C, sz, 'Z3-b'), (['24', '26'], Z3D, sz, 'Z3-c')]),
          'L4': dung(S, 'L4', 'L', 0, nhL('2', 'L4', '4', 'L4'))}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(D, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
