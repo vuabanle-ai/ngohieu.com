@@ -106,10 +106,10 @@ export function taoCanh(box, K, { onToa }) {
 
   // ---- ghép ảnh mặt bằng tầng của chủ đầu tư lên mặt sàn tầng đang chọn ----
   // Ảnh không cho WebGL đọc (không có CORS) nên đặt thẻ img trên canvas, biến dạng bằng matrix3d theo 4 góc ảnh chiếu từ 3D.
-  // K.mb[khóa].m: affine điểm ảnh (u, v) -> mét (x, z), đo từ góc tòa trên mặt bằng; cat: vùng cắt [x0, y0, x1, y1].
+  // K.mb[khóa].m: affine điểm ảnh (u, v) -> mét (x, z), đo từ góc tòa trên mặt bằng; vien: viền tòa theo điểm ảnh, chỉ giữ phần bản vẽ trong viền.
   const lop = document.createElement('div'); lop.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1';
   const anh = document.createElement('img'); anh.referrerPolicy = 'no-referrer'; anh.alt = ''; anh.draggable = false;
-  anh.style.cssText = 'position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))';
+  anh.style.cssText = 'position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:none;';
   lop.appendChild(anh); r.domElement.after(lop);
   let ghep = null;   // { k, y }
   anh.onload = () => { anh.dataset.ok = '1'; can() }; anh.onerror = () => { anh.dataset.ok = ''; anh.style.display = 'none' };
@@ -122,7 +122,7 @@ export function taoCanh(box, K, { onToa }) {
     const g = (dx3 * dy2 - dx2 * dy3) / dn, hh = (dx1 * dy3 - dx3 * dy1) / dn, a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
     anh.style.width = w + 'px'; anh.style.height = h + 'px';
     anh.style.transform = `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${x0},${y0},0,1)`;
-    const [c0, c1, c2, c3] = M.cat; anh.style.clipPath = `inset(${c1}px ${w - c2}px ${h - c3}px ${c0}px round 6px)`; anh.style.display = '' };
+    anh.style.clipPath = `polygon(${M.vien.map(([u, v]) => u + 'px ' + v + 'px').join(',')})`; anh.style.display = '' };
   const moAnh = (k, url, y) => { if (!k || !K.mb || !K.mb[k]) { ghep = null; anh.style.display = 'none'; return }
     ghep = { k, y }; if (anh.getAttribute('src') !== url) { anh.dataset.ok = ''; anh.src = url } can() };
 

@@ -218,7 +218,7 @@ $('mbImg').addEventListener('error', () => { $('bMb').hidden = true; che(false) 
 $('mbImg').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbImg').src, ten: $('mbImg').alt } }));
 const goc = '/du-an/Noble-Crystal-Long-Bien/';
 const mo3d = async () => { try {
- const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=6'), fetch(goc + 'toa.json?v=2').then(r => r.json())]);
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=7'), fetch(goc + 'toa.json?v=3').then(r => r.json())]);
  S = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
 } catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Đang hiện tổng mặt bằng.'; console.error(e) } };
 $('loi3dNut').onclick = mo3d; await mo3d();
