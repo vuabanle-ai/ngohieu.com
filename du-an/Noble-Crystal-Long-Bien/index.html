@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tangNav button[data-i="0"]{font-size:12px;white-space:nowrap}
 #tangNav button[aria-pressed=true]{background:var(--mr);color:#fff}
 #tangNav button.de{color:#8a8f94;font-weight:500}
-#mbt{position:absolute;left:12px;bottom:12px;z-index:6;width:min(480px,calc(100% - 100px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
+#mbt{position:absolute;left:12px;bottom:12px;z-index:6;width:min(400px,calc(100% - 100px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
 #mbt[hidden]{display:none}
 #mbt .d{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px}
 #mbt .d b{flex:1;font-size:15px}
@@ -196,13 +196,13 @@ const veTang = () => { const t = TANG[toaChon]; $('tangNav').hidden = !t; if (!t
 $('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) moTang(toaChon, +b.dataset.i) };
 const moTang = (ma, i) => { toaChon = ma; tangChon = i || null; const t = TANG[ma];
  if (!i) { $('mbt').hidden = true; st.classList.remove('mt'); S && S.chon(ma); veTang(); return }
- const n = t.ds[i - 1]; S && S.tang(ma, i, `${ma} · Tầng ${n}`); veTang(); $('tom').hidden = true; st.classList.add('mt'); $('mbt').hidden = false;
+ const n = t.ds[i - 1], lo = t.t1.includes(n) ? 1 : t.t2.includes(n) ? 2 : 0; S && S.tang(ma, i, `${ma} · Tầng ${n}`, lo ? `${ma}-${lo}` : null, lo ? t['a' + lo] : null); veTang(); $('tom').hidden = true; st.classList.add('mt'); $('mbt').hidden = false;
  const loai = t.t1.includes(n) ? 1 : t.t2.includes(n) ? 2 : 0;
  $('mbtTen').textContent = `Tòa ${ma} ${TOA[ma].ten} · Tầng ${n}`;
  if (!loai) { $('mbtGhi').textContent = 'Tầng ' + n + ' thuộc khối đế thương mại dịch vụ Crystal Plaza (tầng 1 – 3), không có căn hộ.'; $('mbtImg').hidden = true; $('mbtTo').hidden = true; return }
  const ghep = loai === 1 ? t.t2[t.t1.indexOf(n)] : t.t1[t.t2.indexOf(n)];
- $('mbtGhi').textContent = `Sky Villa thông tầng: tầng ${n} là tầng ${loai} của căn, cùng căn với tầng ${ghep}. Mặt bằng điển hình của chủ đầu tư, áp dụng các tầng ${(loai === 1 ? t.t1 : t.t2).join(', ')}.`;
- const im = $('mbtImg'); im.hidden = false; $('mbtTo').hidden = false; im.src = loai === 1 ? t.a1 : t.a2; im.alt = `Mặt bằng tầng ${loai} căn hộ tòa ${ma} ${TOA[ma].ten}, Noble Crystal Long Biên`;
+ $('mbtGhi').textContent = `Mặt bằng tầng ${loai} căn hộ đã ghép lên sàn tòa. Sky Villa thông tầng: tầng ${n} cùng căn với tầng ${ghep}. Mặt bằng điển hình của chủ đầu tư, áp dụng các tầng ${(loai === 1 ? t.t1 : t.t2).join(', ')}. Bấm “Phóng to” để xem nét mã căn, diện tích.`;
+ const im = $('mbtImg'); im.hidden = true; $('mbtTo').hidden = false; im.src = loai === 1 ? t.a1 : t.a2; im.alt = `Mặt bằng tầng ${loai} căn hộ tòa ${ma} ${TOA[ma].ten}, Noble Crystal Long Biên`;
 };
 $('mbtImg').onclick = $('mbtTo').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbtImg').src, ten: $('mbtImg').alt } }));
 $('mbtX').onclick = () => moTang(toaChon, 0);
@@ -217,7 +217,7 @@ $('mbImg').addEventListener('error', () => { $('bMb').hidden = true; che(false) 
 $('mbImg').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbImg').src, ten: $('mbImg').alt } }));
 const goc = '/du-an/Noble-Crystal-Long-Bien/';
 const mo3d = async () => { try {
- const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=4'), fetch(goc + 'toa.json?v=1').then(r => r.json())]);
+ const [M, K] = await Promise.all([import(goc + 'canh-3d.js?v=5'), fetch(goc + 'toa.json?v=2').then(r => r.json())]);
  S = M.taoCanh(st, K, { onToa: chonToa }); $('loi3d').hidden = true; che(false);
 } catch (e) { che(true); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Đang hiện tổng mặt bằng.'; console.error(e) } };
 $('loi3dNut').onclick = mo3d; await mo3d();

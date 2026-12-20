@@ -78,7 +78,7 @@ export function taoCanh(box, K, { onToa }) {
   // ---- 2 tòa ----
   const matDe = lam({ map: vanDe(r) }), matTang = lam({ map: vanMat(r) }), matMai = lam({ color: 0xd9d4c8 }), matVuon = lam({ color: 0x6f9a55 });
   // từng tầng một khối riêng để cắt tầng: tầng 1 – 3 khối đế, tầng 4 – 17 Sky Villa
-  const matTop = lam({ color: 0xe9e4d8 }), matSang = lam({ color: 0xffd23f }), matSangMat = lam({ map: matTang.map, color: 0xffe08a }), matDeSang = lam({ map: matDe.map, color: 0xffe8a3 });
+  const matTop = lam({ color: 0xe9e4d8 }), matSang = lam({ color: 0xffffff }), matSangMat = lam({ map: matTang.map, color: 0xffe08a }), matDeSang = lam({ map: matDe.map, color: 0xffe8a3 });
   const T = {}, bam = [];
   for (const [ma, t] of Object.entries(K.toa)) {
     const g = new THREE.Group(); g.userData.ma = ma; scene.add(g); const p = t.vien, tang = [];
@@ -103,9 +103,33 @@ export function taoCanh(box, K, { onToa }) {
   const chon = ma => { chonMa = ma; catT = null; ve2() };
   const datTang = (ma, i, ten) => { chonMa = ma; catT = i; ve2(); const t = T[ma]; if (!t || !i) return;
     const s = chu(ten, { cao: 7, nen: 'rgba(227,27,35,.95)' }); t.g.remove(t.nhanT); t.nhanT = s; s.position.set(t.gx, caoDo(i + 1) + 8, t.gz); t.g.add(s); can() };
+
+  // ---- ghép ảnh mặt bằng tầng của chủ đầu tư lên mặt sàn tầng đang chọn ----
+  // Ảnh không cho WebGL đọc (không có CORS) nên đặt thẻ img trên canvas, biến dạng bằng matrix3d theo 4 góc ảnh chiếu từ 3D.
+  // K.mb[khóa].m: affine điểm ảnh (u, v) -> mét (x, z), đo từ góc tòa trên mặt bằng; cat: vùng cắt [x0, y0, x1, y1].
+  const lop = document.createElement('div'); lop.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1';
+  const anh = document.createElement('img'); anh.referrerPolicy = 'no-referrer'; anh.alt = ''; anh.draggable = false;
+  anh.style.cssText = 'position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))';
+  lop.appendChild(anh); r.domElement.after(lop);
+  let ghep = null;   // { k, y }
+  anh.onload = () => { anh.dataset.ok = '1'; can() }; anh.onerror = () => { anh.dataset.ok = ''; anh.style.display = 'none' };
+  const v3 = new THREE.Vector3();
+  const chieu = (u, v, y) => { const [a, b, c, d, e, f] = K.mb[ghep.k].m; v3.set(a * u + b * v + c, y, d * u + e * v + f).project(cam); return v3.z < 1 ? [(v3.x + 1) / 2 * W(), (1 - v3.y) / 2 * H()] : null };
+  const datAnh = () => { if (!ghep || !anh.dataset.ok) { anh.style.display = 'none'; return }
+    const M = K.mb[ghep.k], w = M.w, h = M.h, P = [chieu(0, 0, ghep.y), chieu(w, 0, ghep.y), chieu(w, h, ghep.y), chieu(0, h, ghep.y)];
+    if (P.some(p => !p)) { anh.style.display = 'none'; return }
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = P, dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, dn = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / dn, hh = (dx1 * dy3 - dx3 * dy1) / dn, a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
+    anh.style.width = w + 'px'; anh.style.height = h + 'px';
+    anh.style.transform = `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${x0},${y0},0,1)`;
+    const [c0, c1, c2, c3] = M.cat; anh.style.clipPath = `inset(${c1}px ${w - c2}px ${h - c3}px ${c0}px round 6px)`; anh.style.display = '' };
+  const moAnh = (k, url, y) => { if (!k || !K.mb || !K.mb[k]) { ghep = null; anh.style.display = 'none'; return }
+    ghep = { k, y }; if (anh.getAttribute('src') !== url) { anh.dataset.ok = ''; anh.src = url } can() };
+
   // ---- camera ----
-  const nhin = (ma, nhanh, yT) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 0, d = (t ? 260 : 470) * Math.max(1, 1.7 / (W() / H()));
-    const toi = new THREE.Vector3(cx, yT ?? (t ? 30 : 20), cz), tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
+  const nhin = (ma, nhanh, yT, huong) => { const t = ma ? T[ma] : null, cx = t ? t.gx : 0, cz = t ? t.gz : 0, d = (t ? 260 : 470) * Math.max(1, 1.7 / (W() / H()));
+    const toi = new THREE.Vector3(cx, yT ?? (t ? 30 : 20), cz); let tu = new THREE.Vector3(cx + d * .78, d * .6, cz - d * .5);
+    if (huong) { const n = Math.hypot(huong[0], huong[1]) || 1, dd = 230 * Math.max(1, 1.2 / (W() / H())); tu = new THREE.Vector3(cx + huong[0] / n * dd * .42, (yT || 0) + dd * .95, cz + huong[1] / n * dd * .42) }
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
@@ -123,6 +147,7 @@ export function taoCanh(box, K, { onToa }) {
   const lech = on => { lechOn = on; if (on) { const w = W(), h = H(); w > 700 ? cam.setViewOffset(w, h, -w * .22, 0, w, h) : cam.setViewOffset(w, h, 0, h * .2, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
   const doi = () => { cam.aspect = W() / H(); lech(lechOn); r.setSize(W(), H()); can() };
   new ResizeObserver(doi).observe(box);
-  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam) }; lap();
-  return { nhin: (...a) => { lech(false); nhin(...a) }, chon: ma => { lech(false); chon(ma); if (ma) nhin(ma) }, tang: (ma, i, ten) => { datTang(ma, i, ten); lech(true); nhin(ma, false, caoDo(i) + 4) }, r };
+  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam); datAnh() }; lap();
+  return { nhin: (...a) => { lech(false); moAnh(null); nhin(...a) }, chon: ma => { lech(false); moAnh(null); chon(ma); if (ma) nhin(ma) },
+    tang: (ma, i, ten, k, url) => { datTang(ma, i, ten); moAnh(k, url, caoDo(i + 1) - (i > 3 ? .25 : 0) + .15); lech(true); const m = k && K.mb && K.mb[k] ? K.mb[k].m : null; nhin(ma, false, caoDo(i) + 4, m ? [m[1], m[4]] : null) }, r };
 }
