@@ -1,5 +1,13 @@
 // Sa bàn Lumière Ocean Crest: 3D (sa-ban-3d.js, đặt trong toàn khu Vin 2 và Vin 3) và 2D (phối cảnh chủ đầu tư, từng căn đặt đúng lên mái tòa The Rise 1, The Rise 2).
 // mat-bang.json (hình + thông số căn, tools/build_ocean_crest.py), hinh-3d.json (tools/build_ocean_crest_3d.py), bang-gia.json (giá dự kiến), quy-hang.json (quỹ căn tự cập nhật).
+// Bản vẽ mặt bằng tầng chủ đầu tư (anh Hiếu yêu cầu 20/12/2026): dán lên sàn tầng đang cắt ở 3D (sa-ban-3d.js) và nằm dưới mặt bằng tầng 2D. Ảnh lấy thẳng từ nguồn, không lưu bản sao.
+// Mỗi ảnh: [tầng bắt đầu, tệp, s, cx, cy], điểm ảnh = s·toạ độ mat-bang.json + (cx, cy), khớp viền tòa và vách căn trên bản vẽ (lệch khoảng 1 px ảnh). Tầng 23, 25 và 24, 26 có bản vẽ riêng.
+const BV_U = 'https://masterisevietnam.com/wp-content/uploads/2026/07/', BV = {
+  R1: [[3, 'mat-bang-tang-3-toa-the-rise-1-lumiere-ocean-crest.jpg', 1.2246, 22.5, 67.9], [4, 'mat-bang-tang-4-6-toa-the-rise-1-lumiere-ocean-crest.jpg', 1.2396, 7, 64.4],
+    [7, 'mat-bang-tang-7-22-toa-the-rise-1-lumiere-ocean-crest.jpg', 1.2436, 7, 64.4], [23, 'mat-bang-tang-23-25-toa-the-rise-1-lumiere-ocean-crest.jpg', 1.2426, 6, 65.9], [24, 'mat-bang-tang-24-26-toa-the-rise-1-lumiere-ocean-crest.jpg', 1.2356, 14.5, 64.9]],
+  R2: [[4, 'mat-bang-tang-4-the-rise-2-lumiere-ocean-crest.jpg', 1.595, 5.5, 3], [5, 'mat-bang-tang-5-7-the-rise-2-lumiere-ocean-crest.jpg', 1.599, -6, 6],
+    [8, 'mat-bang-tang-8-22-the-rise-2-lumiere-ocean-crest.jpg', 1.585, 13.5, 9], [23, 'mat-bang-tang-23-25-the-rise-2-lumiere-ocean-crest.jpg', 1.595, 4.5, 7.5], [24, 'mat-bang-tang-24-26-the-rise-2-lumiere-ocean-crest.jpg', 1.592, 3, 8]] };
+const banVe = (k, f) => { const L = BV[k]; if (!L) return null; if (f >= 23) return L.find(b => b[0] === (f % 2 ? 23 : 24)); let r = null; for (const b of L) if (b[0] <= f && b[0] < 23) r = b; return r };
 const $ = id => document.getElementById(id), D = document;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) { } };
@@ -123,7 +131,7 @@ function kieu(b) {
   D.querySelectorAll('[data-nhin]').forEach(x => { const o = x.dataset.nhin === nhin; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o) }); veSan(); nutTang(); toiKhung();
 }
 async function mo3D() {
-  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=1'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=2'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
   catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); if (G) G.canvas.remove(); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;
@@ -144,7 +152,8 @@ function doiToa(k) { toa = k; if (!nhomT(k, tang)) tang = '04'; if (chon && chon
 function doiTang(t) { tang = t; cat = b3 && coToa(); if (chon && chon.split('-')[1] !== t) dong(); else veSan(); veMB(); $('tSel').value = t; if (b3) { nutTang(); if (cat) toiKhung() } }
 function veMB() {
   const n = nhomT(toa, tang), [x, y, w, h] = MB[toa].khung, LE = 14; $('mbT').textContent = `Mặt bằng tầng ${tang} ${MB[toa].ten}`;
-  $('plan').innerHTML = `<div class="plan-o"><svg viewBox="${x - LE} ${y - LE} ${w + 2 * LE} ${h + 2 * LE}" role="group" aria-label="Mặt bằng tầng ${tang} ${MB[toa].ten}">${veCan(toa, tang)}${n.o.filter(u => u.c).map(u => { const [a, b] = tam(u.s), ma = maCan(toa, tang, u.c), gg = gt(ma); return `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}">${ma}</text><text x="${a.toFixed(1)}" y="${(b + 5).toFixed(1)}">${dt(u)}${gg ? ' · ' + gg : ''}</text>` }).join('')}</svg></div>`;
+  const bv = banVe(toa, +tang), [IW, IH] = toa === 'R2' ? [2560, 1766] : [2000, 1500];
+  $('plan').innerHTML = `<div class="plan-o"><svg${bv ? ' class="bv"' : ''} viewBox="${x - LE} ${y - LE} ${w + 2 * LE} ${h + 2 * LE}" role="group" aria-label="Mặt bằng tầng ${tang} ${MB[toa].ten}">${bv ? `<clipPath id="bvc"><polygon points="${pts(MB[toa].de)}"/></clipPath><image href="${BV_U + bv[1]}" referrerpolicy="no-referrer" x="${(-bv[3] / bv[2]).toFixed(2)}" y="${(-bv[4] / bv[2]).toFixed(2)}" width="${(IW / bv[2]).toFixed(2)}" height="${(IH / bv[2]).toFixed(2)}" clip-path="url(#bvc)" preserveAspectRatio="none"/>` : ''}${veCan(toa, tang)}${n.o.filter(u => u.c).map(u => { const [a, b] = tam(u.s), ma = maCan(toa, tang, u.c), gg = gt(ma); return `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}">${ma}</text><text x="${a.toFixed(1)}" y="${(b + 5).toFixed(1)}">${dt(u)}${gg ? ' · ' + gg : ''}</text>` }).join('')}</svg></div>`;
   xepPlan();
 }
 // nhan-ngoai.js bỏ lỡ lần vẽ lại sát nhau, nên xếp nhãn lại khi bản vẽ chưa có nhãn ngoài

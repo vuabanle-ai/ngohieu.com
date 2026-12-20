@@ -69,3 +69,6 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 #khung.b3 .tangdk{display:none}.tangdk #caToa{width:auto;font-size:14px;font-weight:700;padding:0 12px;border-left:1px solid var(--line)}.tangdk.ca #caToa{background:var(--ink);color:#fff;border-radius:0 10px 10px 0}.ph #k2{font-size:15px;font-weight:800}
 @media(max-width:700px),(max-height:560px){#khung.b3 .tg{display:none}#khung.b3 .tangdk:not([hidden]){display:flex}.ph [data-r]{display:none}.lb3{font-size:12px;padding:3px 7px}.lb3.t{font-size:13px;padding:3px 9px}.lb3.kd{font-size:12.5px}#khung.b3 #cg3:not([hidden]){display:flex}}
 header.top #nutKhu{margin-left:0}
+
+/* bản vẽ chủ đầu tư dưới mặt bằng tầng: căn trong suốt, chỉ tô nhẹ theo bảng hàng */
+#plan .bv .de,#plan .bv .loi{display:none}#plan .bv .can{fill-opacity:0;stroke:none}#plan .bv .can.con,#plan .bv .can.check{fill-opacity:.22;stroke-width:3}#plan .bv .can.con{stroke:#12b455}#plan .bv .can.check{stroke:#f2b705}#plan .bv .can.ban{fill-opacity:.35}#plan .bv .can.khop{stroke:#0f8a4a;stroke-width:6}#plan .bv .can.chon{stroke:#e31b23;stroke-width:5}
