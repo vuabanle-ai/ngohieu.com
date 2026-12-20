@@ -159,9 +159,10 @@ function fillOf(L) {
   if (L.i === sel) return [SEL, .55];
   if (L.i === hov) return [SEL, .25];
   if (loai !== 'all' && (loai === 'tm') !== (L.t === 'S')) return [MUTE, .78];   // lọc Lâu dài / TMDV: làm mờ loại còn lại
-  if (L.av) return [AV, .88];      // còn hàng: bôi xanh
-  if (L.ck) return [CK, .9];     // check admin: bôi vàng
-  if (L.sd) return [SD, .85];      // đã bán: bôi xám
+  // phủ vừa đủ để vẫn đọc được mã căn + diện tích in trên mặt bằng chủ đầu tư
+  if (L.av) return [AV, .5];       // còn hàng: bôi xanh
+  if (L.ck) return [CK, .55];      // check admin: bôi vàng
+  if (L.sd) return [SD, .5];       // đã bán: bôi xám
   if (loai === 'tm') return [TMC, .32];
   if (loai === 'ld') return [LDC, .22];
   return [SD, 0];                 // còn lại: giữ nguyên màu chủ đầu tư
@@ -240,9 +241,26 @@ const badges = [];
     badges.push({ sp, st, L, gia, chk });
   }
   badges.sort((a, b) => (b.chk - a.chk) || (a.gia - b.gia));
+  // biển giá đặt NGOÀI đầu lô (phía đường, nơi không có lô khác), có đường gióng vào căn: không che mã căn, diện tích
+  for (const b of badges) {
+    const { ux, uz, len, wid } = b.L.ax; let pos = 0, neg = 0, np = 1e9, nn = 1e9;
+    for (const M of lots) {
+      if (M === b.L) continue; const dx = M.cx - b.L.cx, dz = M.cz - b.L.cz;
+      if (Math.abs(dx) > len * 2 || Math.abs(dz) > len * 2) continue;
+      const p = dx * ux + dz * uz, q = -dx * uz + dz * ux;
+      if (Math.abs(q) > Math.max(wid, M.ax.wid) * .8 || Math.abs(p) < len * .3) continue;
+      if (p > 0) { pos++; np = Math.min(np, p) } else { neg++; nn = Math.min(nn, -p) }
+    }
+    const sg = pos === neg ? (np >= nn ? 1 : -1) : (pos < neg ? 1 : -1);
+    b.dir = [ux * sg, uz * sg]; b.end = [b.L.cx + ux * sg * len / 2, b.L.cz + uz * sg * len / 2];
+  }
 }
+const leadG = new THREE.BufferGeometry(); leadG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(badges.length * 6), 3));
+const leads = new THREE.LineSegments(leadG, new THREE.LineBasicMaterial({ color: 0xc8102e, depthTest: false, transparent: true, opacity: .9 }));
+leads.renderOrder = 5; leads.frustumCulled = false; scene.add(leads);
 // ---------- mã căn in trên lô (căn tô màu chưa có giá): chữ nhỏ nằm theo chiều lô, như mặt bằng chủ đầu tư ----------
-{ const need = lots.filter(L => (AVL[L.code] || CHK[L.code]) && !SOLD[L.code] && !(AVL[L.code] ? tttd(AVL[L.code]) : (CHK[L.code].bg?.tttd || CHK[L.code].gia)));
+// lớp phủ đã nhạt nên mã căn + diện tích in trên mặt bằng chủ đầu tư đọc được: không in chồng thêm mã lên lô
+{ const need = [] && lots.filter(L => (AVL[L.code] || CHK[L.code]) && !SOLD[L.code] && !(AVL[L.code] ? tttd(AVL[L.code]) : (CHK[L.code].bg?.tttd || CHK[L.code].gia)));
   const CW = 256, CH = 48, COLS = 8, ROWS = 42, PER = COLS * ROWS;
   for (let k = 0; k < need.length; k += PER) {
     const part = need.slice(k, k + PER), cn = document.createElement('canvas'); cn.width = CW * COLS; cn.height = CH * ROWS;
@@ -271,15 +289,19 @@ const badges = [];
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
-  const w = Math.max(14, Math.min(170, d * .045)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
+  const w = Math.max(9, Math.min(150, d * .036)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
+  const LP = leadG.attributes.position.array; let nl = 0;
   const show = d < 6500 && mode === 'mo-ban';
   // chống chồng biển: biển nào đè lên biển đã hiện thì ẩn (phóng gần sẽ hiện đủ)
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360));
   const bw = w * ppu + 4, bhh = h * ppu + 3, kept = [], pv = new THREE.Vector3();
   for (const b of badges) {
     let vis = show && !SOLD[b.L.code];
+    // mặt bằng: tâm biển lùi ra ngoài đầu lô một khoảng = nửa biển theo hướng đầu lô + khe hở
+    const gap = w * .12, ext = Math.abs(b.dir[0]) * w / 2 + Math.abs(b.dir[1]) * h / 2 + gap;
+    const bx = FLAT ? b.end[0] + b.dir[0] * ext : b.L.cx, bz = FLAT ? b.end[1] + b.dir[1] * ext : b.L.cz;
     if (vis) {
-      pv.set(b.L.cx, b.L.h + lift, b.L.cz).project(camera);
+      pv.set(bx, b.L.h + lift, bz).project(camera);
       const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh;
       if (x < -bw || x > cw + bw || y < -bhh || y > chh + bhh) vis = false;
       else if (kept.some(([kx, ky]) => Math.abs(kx - x) < bw && Math.abs(ky - y) < bhh)) vis = false;
@@ -288,9 +310,13 @@ function placeBadges() {
     if (b.sp.userData.hideF) vis = false;
     b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
+    b.sp.center.set(.5, FLAT ? .5 : 0);
+    b.sp.scale.set(w, h, 1); b.sp.position.set(bx, b.L.h + lift, bz);
+    if (FLAT) { const ex = b.end[0] - b.dir[0] * b.L.ax.len * .12, ez = b.end[1] - b.dir[1] * b.L.ax.len * .12;
+      LP.set([ex, b.L.h + 1, ez, bx - b.dir[0] * (ext - gap), b.L.h + 1, bz - b.dir[1] * (ext - gap)], nl * 6); nl++ }
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, b.L.h + lift / 2, b.L.cz);
   }
+  leadG.setDrawRange(0, nl * 2); leadG.attributes.position.needsUpdate = true; leads.visible = FLAT && nl > 0;
 }
 
 // ---------- labels ----------
