@@ -133,6 +133,8 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 .ptgdl{width:100%;border:0;border-radius:12px;min-height:46px;background:var(--gr);color:#fff;font-weight:800;margin-top:4px}
 
 /* riêng Imperia Sky Park */
+#stage .top{background:none;box-shadow:none;padding:0;position:absolute}#stage .top .upd{display:none}#stage .top a.zl{margin-left:auto;background:#0068ff}
+#tom .nn2{flex-wrap:wrap}#tom .nn2 .ct{flex-basis:100%;background:#e31b23;color:#fff}
 body.bc-e .bc-anh{background:#26312a}body.bc-e .bc-anh>.mapin{width:min(100%,calc((100svh - var(--bc-hd) - var(--bc-bar)) * 1380 / 1205));border-radius:0}
 .bc-tom{display:none!important}body:has(#card.show) #tmh,body:has(#zoom.show) #tmh{visibility:hidden}
 .top a.zl{display:inline-flex;align-items:center;gap:5px}#bang{scroll-margin-top:-12px}table.g{width:100%}
@@ -172,14 +174,15 @@ body.bc-e .bc-anh{background:#26312a}body.bc-e .bc-anh>.mapin{width:min(100%,cal
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Imperia Sky Park", "item": "https://choduan.com/du-an/Imperia-Sky-Park/"}]}</script>
 <!-- /SEO -->
 </head>
-<body class="bc bc-e">
+<body class="bc bc-a">
+
+<div class="bc-san" id="stage" aria-label="Sa bàn 3D Imperia Sky Park trên ảnh vệ tinh">
 <header class="top">
- <div class="brand"><b>IMPERIA SKY PARK</b><span>An Khánh, Hà Nội · MIK Group · Sa bàn cao tầng</span></div>
+ <div class="brand"><b>IMPERIA SKY PARK</b><span>An Khánh, Hà Nội · MIK Group · 4 tòa 31 – 40 tầng</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo<span class="zt"> tư vấn</span></a>
 </header>
-
-<div class="bc-san bc-anh" id="sanKhau"><div class="mapin" id="mapin"><img src="mat-bang-imperia-sky-park.jpg" width="1380" height="1205" alt="Tổng mặt bằng Imperia Sky Park: tòa Sky 1, Sky 2, Sky 3, Sky 5, Sky Elite 1, Sky Elite 2"></div></div>
+</div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 
 <main class="bc-tt">
@@ -275,6 +278,31 @@ body.bc-e .bc-anh{background:#26312a}body.bc-e .bc-anh>.mapin{width:min(100%,cal
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=5"></script>
 <script type="module">
+import { moTrang } from '/assets/trang-cc.js?v=9';
+// Sa bàn 3D trên ảnh vệ tinh: hinh-3d.json dựng bằng python3 tools/isp_hinh_3d.py (khung căn theo mặt bằng tầng chủ đầu tư mb/mb.json,
+// ranh dự án OpenStreetMap, vị trí tòa theo tổng mặt bằng). Loại căn, diện tích, hướng: bảng hàng (quy-hang.json, tự cập nhật).
+const QH = await fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), H = await fetch('hinh-3d.json?v=1').then(r => r.json());
+const so = v => v == null ? '' : Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+const code = (t, f) => { const x = H.toa[t]; return f < x.dau ? null : x.tg[f - x.dau] };
+const tenTang = (t, f) => { const c = code(t, f); return c ? c.replace(/^0+(?=\d)/, '') : String(f) };
+const TEN = { S1: 'Sky 1', S2: 'Sky 2', S3: 'Sky 3', E1: 'Sky Elite 1' };
+window.ISP = await moTrang({ hinh: H, quy: 'quy-hang.json', dau: 'S2', goc: [-.32, .62, -.9], tenTang,
+ ten3d: 'Sa bàn 3D Imperia Sky Park: tòa Sky 1, Sky 2, Sky 3, Sky Elite 1 trên ảnh vệ tinh, Đại lộ Thăng Long', TEN,
+ ghiChu: 'Khung căn và bản vẽ tầng theo mặt bằng chủ đầu tư; vị trí tòa theo tổng mặt bằng, ranh theo OpenStreetMap; chiều cao tầng minh họa; Sky 5, Sky Elite 2 chưa mở bán nên chưa dựng; ảnh vệ tinh © Esri.',
+ ghiDs: 'Loại căn, diện tích thông thủy theo bảng hàng:',
+ can: (t, f, u, n) => { const c = code(t, f); if (!c) return null; const qt = QH.toa[t], i = f - H.toa[t].dau, g = qt.k[i];
+  let ma = `${t}.${c}${u.c}`, x = (qt.khoi[g] || { x: {} }).x[u.c];
+  if (!x) { if (n.mb === 's2-31' && u.c === '06') { ma = 'S2.3006'; x = qt.khoi[3].x['06'] } else return null }
+  const q = QH.available[ma] || QH.check[ma] || {}, dt = q.dt || x.tt, col = qt.cot.find(z => z.c === u.c), villa = /-(30|31|39|40)$/.test(n.mb), h = q.huong || (villa ? '' : col && col.h) || '';
+  return { ma, l: q.loai || x.l, loai: (q.loai || x.l), sd: so(dt), dt, dsc: so(dt) + ' m²', huong: h,
+   dl: [['Căn số', u.c], ['DT thông thủy', so(dt) + ' m²'], ...(h ? [['Hướng ban công', h]] : []), ...(ma === 'S2.3006' ? [['Ghi chú', 'Căn thông tầng 30 – 31']] : []), ...(QH.dq && QH.dq[ma] ? [['Quỹ', 'Quỹ độc quyền']] : [])] } },
+ mb: (t, f, n) => ({ anh: `mb/tang/${n.mb}-net.webp`, ap: 'tầng ' + n.t.map(x => tenTang(t, x)).join(', ') }),
+ khac: (t, f) => f < H.toa[t].dau ? `Tầng ${f} là khối đế: sảnh, thương mại, tiện ích.` : 'Tầng lánh nạn hoặc tầng tiện ích, không bán căn.' });
+// nút mở thẻ đầy đủ (giá, phiếu tính giá 4 phương án, bản vẽ căn) ở phần dưới trang
+{ const nn = document.querySelector('#tom .nn2'), b = document.createElement('button'); b.type = 'button'; b.className = 'ct'; b.textContent = 'Chi tiết căn, phiếu tính giá';
+  nn.prepend(b); b.onclick = () => window.moCanISP && window.moCanISP(document.getElementById('tomTen').textContent) }
+</script>
+<script type="module">
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -317,6 +345,7 @@ function drawPlan() {
 const bestF = k => { const n = {}; for (const m of Object.keys(Q.available)) { const x = m.match(MA); if (x[1] === k) n[x[2]] = (n[x[2]] || 0) + 1 } return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || Q.toa[k].tang.find(f => nhom(k, f) >= 0) };
 
 function drawMap() {
+ if (!$('mapin')) return;
  const T = MB.tmb; let poly = '', lab = '';
  for (const [k, s] of Object.entries(T.b)) {
   const on = TOA[k], d = on ? dem(k) : null;
@@ -437,7 +466,7 @@ Promise.all([docQ(), fetch('mb/mb.json?v=2').then(r => r.json())]).then(([q, mb]
  show(TOA[k] ? k : cur); if (MA.test(c)) moCan(c);
  setInterval(() => { if (!document.hidden && !$('card').classList.contains('show') && !$('zoom').classList.contains('show')) docQ().then(q => { if (q.updated !== Q.updated) { apply(q); show(cur) } }).catch(() => {}) }, 3 * 60 * 1000);
 }).catch(e => { console.error(e); $('gw').innerHTML = $('lay').innerHTML = '<div class="load">Chưa tải được bảng hàng, anh chị tải lại trang giúp em.</div>' });
-LocCan.tao({ khung: '#sanKhau', can: () => Q && MB ? LocCan.tuQuy(Q) : [], chon: ma => { hit = ma; moCan(ma) } });
+window.moCanISP = ma => { if (Q && MA.test(ma)) { hit = ma; moCan(ma) } };
 </script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Imperia Sky Park"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
