@@ -89,7 +89,7 @@
   "ghi": "thêm giờ, thêm toạ độ"
  },
  "ep-bhai-bhai": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
@@ -114,7 +114,7 @@
   "khach": "khong-co-du-lieu"
  },
  "ep-an-nhien": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
@@ -1090,157 +1090,154 @@
   "khach": "khong-co-du-lieu"
  },
  "o1-pho-thin": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-kien-minh": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "khong khop ten"
+  "ghi": "không thấy quán trùng tên"
  },
  "o1-net-hue": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": ""
  },
  "o1-alfresco": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-dakgalbi": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-texas": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-atlas": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-dinh-3": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "Google tra ve dia diem ngoai khu"
+  "ghi": "Google ra quán ở TP.HCM"
  },
  "o1-pho-ga-vm17": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": ""
  },
  "o1-pho-ly-quoc-su": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-tinh-hoa": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": ""
  },
  "o1-huong-vi-viet": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "Google tra ve dia diem ngoai khu"
+  "ghi": "không thấy quán trùng tên"
  },
  "o1-oc-ba-dien": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-tane": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-noi-ca-phe": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-koffiiking": {
-  "ngay": "2026-12-12",
-  "kq": "khong-tim-thay",
-  "ghi": "khong khop ten"
+  "ngay": "2026-12-20",
+  "kq": "ok",
+  "ghi": ""
  },
  "o1-kafa": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-anh-coffee": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "khong khop ten"
+  "ghi": "ra Anh Coffe, chưa chắc"
  },
  "o1-laika": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-highlands": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "nhieu chi nhanh, khong chac chi nhanh nao"
+  "ghi": "ra Highlands SB22, chưa chắc là cùng quán"
  },
  "o1-cong": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-bep-2-co-tam": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "Google tra ve quan khac"
+  "ghi": "không thấy"
  },
  "o1-com-tho": {
-  "ngay": "2026-12-12",
-  "kq": "khong-tim-thay",
-  "ghi": "khong chac dung quan"
+  "ngay": "2026-12-20",
+  "kq": "ok",
+  "ghi": ""
  },
  "o1-haochi": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-king-bbq": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-thaiexpress": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "khong khop ten"
+  "ghi": "ra Thai Express Ocean Park 1 / Vincom (đã có g1-)"
  },
  "o1-sushimi-koto": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "khong khop ten"
+  "ghi": "không thấy"
  },
  "o1-sammy": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": ""
  },
  "o1-lang-chai": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "Google tra ve dia diem ngoai khu"
+  "ghi": "Google ra quán ở Bãi Cháy, Quảng Ninh"
  },
  "o1-ngan-cua-dong": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "khong khop ten"
+  "ghi": "không thấy"
  },
  "o1-ngan-pho": {
   "ngay": "2026-12-12",
@@ -1249,56 +1246,54 @@
   "khach": "khong-co-du-lieu"
  },
  "o1-the-hue": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "Google tra ve quan khac (Net Hue)"
+  "ghi": "ra Nét Huế, không khớp"
  },
  "o1-don-chicken": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-pizza-asahi": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-minori": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-oliver": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "khong khop ten"
+  "ghi": "không thấy"
  },
  "o1-le-path": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-shaballa": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "o1-tocotoco": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT"
+  "ghi": ""
  },
  "o1-nham-nhi": {
-  "ngay": "2026-12-12",
-  "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ngay": "2026-12-20",
+  "kq": "khong-tim-thay",
+  "ghi": "Google ghi 341 Trâu Quỳ, ngoài khu"
  },
  "o1-banh-canh-ca-loc": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "khong-tim-thay",
-  "ghi": "Google tra ve dia diem ngoai khu"
+  "ghi": "Google ghi đường Lý Thánh Tông, ngoài khu"
  },
  "o1-la-pizza": {
   "ngay": "2026-12-18",
@@ -1306,67 +1301,64 @@
   "ghi": "Thêm toạ độ, địa chỉ Nhà để xe Hải Đăng 2"
  },
  "o1-lotteria": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-bonchon": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-bun-oc-co-beo": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-family-ramen": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-chukkumi": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-com-ga-ba-ba": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-nuong-bbq-123": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-lanut": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-retro-pizza": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-ngon-mien-tay": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-born-fire": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "o1-la-rung": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "o1-ryu-sushi": {
   "ngay": "2026-12-18",
@@ -1374,40 +1366,39 @@
   "ghi": "Thêm toạ độ"
  },
  "o1-pho-ga-thinh-vu": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
   "ghi": ""
  },
  "g1-de-ngon-quan-by-chef-thai-rau-vinhomes-o": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "g1-tian-long-lau-bo-tuoi-trieu-chau-vincom-": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "g1-lau-rieu-cua-gia-truyen-quan-xua-cau-chi": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT",
-  "khach": "khong-co-du-lieu"
+  "ghi": ""
  },
  "g1-khrua-baan-thai-vinhomes-ocean-park-1": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "g1-lau-nam-thien-nhien-cs2-vinhome-ocean-pa": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "g1-am-thuc-ha-thanh": {
-  "ngay": "2026-12-12",
+  "ngay": "2026-12-20",
   "kq": "ok",
-  "ghi": "thêm giờ, thêm SĐT"
+  "ghi": ""
  },
  "g1-eatmor-restaurant-pub": {
   "ngay": "2026-12-12",
@@ -2973,7 +2964,7 @@
   "ghi": ""
  },
  "g2-kinh-do-ga": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
@@ -5440,7 +5431,7 @@
   "ghi": ""
  },
  "ep-banh-mi-hoi-an-ecopark-landmark2": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
@@ -5505,7 +5496,7 @@
   "ghi": ""
  },
  "ep-an-chay-buffet": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
@@ -6650,7 +6641,7 @@
   "ghi": ""
  },
  "sc-nha-hang-nhat-ban-maruk-vinhomes-smart-c": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
@@ -6920,9 +6911,9 @@
   "ghi": ""
  },
  "sk-bareumi-skylake": {
-  "ngay": "2026-12-19",
-  "kq": "khong-tim-thay",
-  "ghi": "Không thấy trên Google, giữ nhãn tạm nghỉ"
+  "ngay": "2026-12-20",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "sk-net-hue-skylake": {
   "ngay": "2026-12-16",
@@ -8370,7 +8361,7 @@
   "ghi": "không khớp chắc chắn trên Google"
  },
  "o1-gioia-cafe-restaurant": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
@@ -8490,7 +8481,7 @@
   "ghi": ""
  },
  "o1-buffet-chay-dieu-toan-co-so-2": {
-  "ngay": "2026-12-19",
+  "ngay": "2026-12-20",
   "kq": "tamnghi",
   "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },

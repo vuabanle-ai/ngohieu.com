@@ -1,5 +1,20 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 20/12/2026
+
+- **Dừng sớm:** sau khoảng 70 lượt tìm, Google Maps báo "Lỗi máy chủ" rồi chặn hẳn (trang "sorry", HTTP 429). Em dừng theo hướng dẫn, lưu tiến độ. 182 quán còn lại (chủ yếu Ocean Park 1 kiểm tra lần trước 12/12, và 5 quán Ocean Park 2) để lần chạy sau. Phần B (tìm quán mới) chưa làm được lần này.
+- **Số quán đã kiểm tra:** 68, theo khu: Ocean Park 1: 61 · Ecopark 4 · Ocean Park 2: 1 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 59 quán kiểm tra lần trước 12/12.
+- **Kết quả:** 45 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 0 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 14 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ / mở lại:** 9 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City, Bareumi Skylake, lần này Google đã có trang Bareumi và ghi tạm đóng cửa). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 1 quán (Lá Rừng Restaurant, Google ghi mở cả ngày) · **Thêm toạ độ:** 16 quán Ocean Park 1 (Nét Huế, Al Fresco's, Mr. Dakgalbi, Gà rán Atlas, Phở Lý Quốc Sư, Nơi Cà Phê, Kafa Café, Cơm Thố Anh Nguyễn, Don Chicken, Pizza Asahi, Minori, Le Path Coffee, Tocotoco R1.01, Bonchon, Family Ramen, Nướng BBQ 1-2-3) · **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có. **Quán mới thêm:** 0 (chưa chạy được phần B).
+- **Có thể trùng quán (anh xem giúp):** Nơi Cà Phê (o1-noi-ca-phe và g1-noi-ca-phe), Minori (o1-minori và g1-nha-hang-nhat-ban-minori), ThaiExpress (o1-thaiexpress và 2 quán Thai Express g1-) cùng một chỗ trên Google.
+
+### Không xác định được trên Google (giữ nguyên)
+- **Ocean Park 1:** Trâu tươi Kiến Minh; Hương Vị Việt; Anh Coffee & Foods (ra "Anh Coffe", chưa chắc); Highlands Coffee – Sao Biển (ra Highlands SB22, chưa chắc); Bếp 2 Cô Tấm; ThaiExpress; Sushimi Koto; Ngan Cửa Đông; Tiệm Bánh Oliver; Phở Định 3 (Google ra quán ở TP.HCM); Làng chài Hạ Long (ra quán ở Bãi Cháy); The Hue (ra Nét Huế); Nhâm Nhi quán (Google ghi 341 Trâu Quỳ, ngoài khu); Bánh canh cá lóc niêu đất (Google ghi đường Lý Thánh Tông, ngoài khu).
+
 ## Lần chạy 19/12/2026
 
 - **Số quán đã kiểm tra:** 210, theo khu: Ecopark 194 · Ocean Park 1: 13 · Ocean Park 2: 1 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 201 quán kiểm tra lần trước hôm 11/12 (đã quá 7 ngày). Các khu khác đã kiểm tra trong 7 ngày qua nên chưa đến hạn.
