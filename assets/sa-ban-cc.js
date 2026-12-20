@@ -84,7 +84,7 @@ export function taoSaBan(box, H, o = {}) {
   o4(16, 3, -3, 4); o4(18, 2, -.5, 2);
   if (H.ranh) { const sanG = new THREE.Mesh(new THREE.ShapeGeometry(hinh(H.ranh)), phang({ color: 0x8aa56c, transparent: true, opacity: .5, depthWrite: false })); sanG.rotation.x = -Math.PI / 2; sanG.position.y = .05; scene.add(sanG);
     const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(H.ranh.map(([x, z]) => new THREE.Vector3(x, .4, z))), new THREE.LineDashedMaterial({ color: 0xe31b23, dashSize: 5, gapSize: 3.5, toneMapped: false })); vien.computeLineDistances(); scene.add(vien) }
-  for (const d of H.duong || []) { const m = chuDat(d.ten, d.g, GOC[0], GOC[2]); m.position.set(d.p[0], .6, d.p[1]); scene.add(m) }
+  const DUONG = []; for (const d of H.duong || []) { const m = chuDat(d.ten, d.g, GOC[0], GOC[2]); m.position.set(d.p[0], .6, d.p[1]); scene.add(m); DUONG.push(m) }
 
   // ---- vật liệu ----
   const texTang = vanMat(r, FH), texDe = vanDe(H1);
@@ -131,7 +131,7 @@ export function taoSaBan(box, H, o = {}) {
         } }
       t.mai.visible = t.ven.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;
     }
-    nhKhoa = null; can();
+    DUONG.forEach(m => { m.visible = !S.f }); nhKhoa = null; can();
   };
 
   // ---- nhãn căn ngoài mép tòa (nhan-ngoai.js) ----
