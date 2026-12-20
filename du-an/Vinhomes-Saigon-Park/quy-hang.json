@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "03:48 21/12/2026",
+"updated": "03:51 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -14,6 +14,7 @@
 "MICC",
 "Mega Realty",
 "Minh Minh",
+"Newstarland",
 "Ngọc Phương Đông",
 "Novasky",
 "Saigon Group",
@@ -154,13 +155,30 @@
 },
 "AS50-18": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "150.2",
 "tcbg": "Giãn xây",
+"gia": 6248888413,
+"bg": {
+"tttd": 6224000000,
+"tts": 5861000000,
+"vay": 6393000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 6165474796
+},
+{
+"src": "Newstarland",
+"gia": 6248888413
+}
+]
 },
 "AS50-34": {
 "src": [
@@ -174,13 +192,30 @@
 },
 "AS50-42": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "80",
 "dtxd": "150.4",
 "tcbg": "Giãn xây",
+"gia": 8249187311,
+"bg": {
+"tttd": 8214000000,
+"tts": 7701000000,
+"vay": 8454000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 8119395038
+},
+{
+"src": "Newstarland",
+"gia": 8249187311
+}
+]
 },
 "AS50-51": {
 "src": [
@@ -467,8 +502,7 @@
 "vay": 9761000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "96",
-"giu": "21/12/2026"
+"dt": "96"
 },
 "AS52A-40": {
 "src": [
@@ -492,23 +526,57 @@
 },
 "AS54-35": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "188.3",
 "tcbg": "Giãn xây",
+"gia": 7858359343,
+"bg": {
+"tttd": 7827000000,
+"tts": 7371000000,
+"vay": 8040000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 7759613468
+},
+{
+"src": "Newstarland",
+"gia": 7858359343
+}
+]
 },
 "AS54-37": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "185.4",
 "tcbg": "Giãn xây",
+"gia": 7830599334,
+"bg": {
+"tttd": 7800000000,
+"tts": 7343000000,
+"vay": 8013000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 7731859833
+},
+{
+"src": "Newstarland",
+"gia": 7830599334
+}
+]
 },
 "AS54-45": {
 "src": [
@@ -936,23 +1004,57 @@
 },
 "AS66-32": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "157.0",
 "tcbg": "Giãn xây",
+"gia": 8733118724,
+"bg": {
+"tttd": 8696000000,
+"tts": 8154000000,
+"vay": 8949000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 8598552853
+},
+{
+"src": "Newstarland",
+"gia": 8733118724
+}
+]
 },
 "AS68-09": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
+"gia": 6510057374,
+"bg": {
+"tttd": 6486000000,
+"tts": 6136000000,
+"vay": 6649000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 6428773226
+},
+{
+"src": "Newstarland",
+"gia": 6510057374
+}
+]
 },
 "AS68-13": {
 "src": [
@@ -1203,13 +1305,30 @@
 },
 "AS72-32": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
-"loai": "Liền kề xẻ khe",
+"loai": "Liền kề",
 "dt": "80",
 "dtxd": "156.5",
 "tcbg": "Giãn xây",
+"gia": 7198876564,
+"bg": {
+"tttd": 7169000000,
+"tts": 6738000000,
+"vay": 7371000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 7104279799
+},
+{
+"src": "Newstarland",
+"gia": 7198876564
+}
+]
 },
 "AS72-44": {
 "src": [
@@ -1277,13 +1396,30 @@
 },
 "AS73-15": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
+"gia": 7804511774,
+"bg": {
+"tttd": 7774000000,
+"tts": 7328000000,
+"vay": 7982000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 7707493480
+},
+{
+"src": "Newstarland",
+"gia": 7804511774
+}
+]
 },
 "AS73-16": {
 "src": [
@@ -1308,13 +1444,30 @@
 },
 "AS73-21": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
+"gia": 7804511774,
+"bg": {
+"tttd": 7774000000,
+"tts": 7328000000,
+"vay": 7982000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 7707493480
+},
+{
+"src": "Newstarland",
+"gia": 7804511774
+}
+]
 },
 "AS73-22": {
 "src": [
@@ -2133,13 +2286,30 @@
 },
 "AS83-48": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "150.1",
 "tcbg": "Giãn xây",
+"gia": 6048169733,
+"bg": {
+"tttd": 6024000000,
+"tts": 5676000000,
+"vay": 6187000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 5967184444
+},
+{
+"src": "Newstarland",
+"gia": 6048169733
+}
+]
 },
 "AS84-13": {
 "src": [
@@ -2855,8 +3025,7 @@
 "vay": 9490000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "70",
-"giu": "21/12/2026"
+"dt": "70"
 },
 "TL11-160": {
 "src": [
@@ -2903,13 +3072,30 @@
 },
 "TL11-53": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "80",
 "dtxd": "149.6",
 "tcbg": "Thô",
+"gia": 8681876776,
+"bg": {
+"tttd": 8638000000,
+"tts": 7987000000,
+"vay": 8941000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 8531136202
+},
+{
+"src": "Newstarland",
+"gia": 8681876776
+}
+]
 },
 "TL11-71": {
 "src": [
@@ -3379,13 +3565,30 @@
 },
 "TL12-79": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề góc",
 "dt": "72",
 "dtxd": "198.1",
 "tcbg": "Thô",
+"gia": 10607591081,
+"bg": {
+"tttd": 10025000000,
+"tts": 9272000000,
+"vay": 10377000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 10380761751
+},
+{
+"src": "Newstarland",
+"gia": 10607591081
+}
+]
 },
 "TL12-87": {
 "src": [
@@ -3399,13 +3602,30 @@
 },
 "TL12-89": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "159.3",
 "tcbg": "Thô",
+"gia": 6129025966,
+"bg": {
+"tttd": 6098000000,
+"tts": 5639000000,
+"vay": 6312000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 6030977602
+},
+{
+"src": "Newstarland",
+"gia": 6129025966
+}
+]
 },
 "TL12-95": {
 "src": [
@@ -3419,13 +3639,30 @@
 },
 "TL12-97": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "159.3",
 "tcbg": "Thô",
+"gia": 6129025966,
+"bg": {
+"tttd": 6098000000,
+"tts": 5639000000,
+"vay": 6312000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 6030977602
+},
+{
+"src": "Newstarland",
+"gia": 6129025966
+}
+]
 },
 "TL12-99": {
 "src": [
@@ -3477,13 +3714,30 @@
 },
 "TL12A-111": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "166.7",
 "tcbg": "Thô",
+"gia": 6163043922,
+"bg": {
+"tttd": 6132000000,
+"tts": 5670000000,
+"vay": 6347000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 6064587722
+},
+{
+"src": "Newstarland",
+"gia": 6163043922
+}
+]
 },
 "TL12A-113": {
 "src": [
@@ -3791,13 +4045,30 @@
 },
 "TL12A-83": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề góc",
 "dt": "72",
 "dtxd": "221.7",
 "tcbg": "Thô",
+"gia": 10617309611,
+"bg": {
+"tttd": 10564000000,
+"tts": 9770000000,
+"vay": 10934000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 10410854556
+},
+{
+"src": "Newstarland",
+"gia": 10617309611
+}
+]
 },
 "TL12A-85": {
 "src": [
@@ -4135,8 +4406,7 @@
 "vay": 8037000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "70",
-"giu": "21/12/2026"
+"dt": "70"
 },
 "TL14-59": {
 "src": [
@@ -4863,8 +5133,7 @@
 "vay": 12570000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "70",
-"giu": "21/12/2026"
+"dt": "70"
 },
 "TL31-44": {
 "src": [
@@ -4915,13 +5184,30 @@
 },
 "TL32-19": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "225.3",
 "tcbg": "Hoàn thiện",
+"gia": 9467859345,
+"bg": {
+"tttd": 9420000000,
+"tts": 8712000000,
+"vay": 8712000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 9307027839
+},
+{
+"src": "Newstarland",
+"gia": 9467859345
+}
+]
 },
 "TL32-23": {
 "src": [
@@ -4937,8 +5223,7 @@
 "vay": 9750000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "70",
-"giu": "21/12/2026"
+"dt": "70"
 },
 "TL32-51": {
 "src": [
@@ -5055,23 +5340,57 @@
 },
 "TL36-34": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "112",
 "dtxd": "247.1",
 "tcbg": "Hoàn thiện",
+"gia": 12902636929,
+"bg": {
+"tttd": 12837000000,
+"tts": 11871000000,
+"vay": 13288000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 12667252829
+},
+{
+"src": "Newstarland",
+"gia": 12902636929
+}
+]
 },
 "TL36-36": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "246.7",
 "tcbg": "Hoàn thiện",
+"gia": 10268267921,
+"bg": {
+"tttd": 10216000000,
+"tts": 9449000000,
+"vay": 10574000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 10065173935
+},
+{
+"src": "Newstarland",
+"gia": 10268267921
+}
+]
 },
 "TL36-43": {
 "src": [
@@ -5257,8 +5576,7 @@
 "vay": 13200000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "112",
-"giu": "21/12/2026"
+"dt": "112"
 },
 "TL38-43": {
 "src": [
@@ -5504,13 +5822,30 @@
 },
 "TL6-106": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
-"loai": "Liền kề",
+"loai": "Liền kề góc",
 "dt": "108",
 "dtxd": "305.4",
 "tcbg": "Thô",
+"gia": 16494205552,
+"bg": {
+"tttd": 16411000000,
+"tts": 15178000000,
+"vay": 16986000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 16216873130
+},
+{
+"src": "Newstarland",
+"gia": 16494205552
+}
+]
 },
 "TL6-18": {
 "src": [
@@ -5661,8 +5996,7 @@
 "vay": 10979000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "84",
-"giu": "21/12/2026"
+"dt": "84"
 },
 "TL7-01": {
 "src": [
@@ -6242,14 +6576,31 @@
 },
 "TL9-59": {
 "src": [
-"KHP"
+"KHP",
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "145.3",
 "tcbg": "Thô",
 "huong": "Tây",
+"gia": 6028192463,
+"bg": {
+"tttd": 5997000000,
+"tts": 5546000000,
+"vay": 6208000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
 "gia": 5931352971
+},
+{
+"src": "Newstarland",
+"gia": 6028192463
+}
+]
 },
 "TL9-63": {
 "src": [
@@ -6285,8 +6636,7 @@
 "vay": 7932000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "80",
-"giu": "21/12/2026"
+"dt": "80"
 },
 "TL9-77": {
 "src": [
@@ -6444,8 +6794,7 @@
 "vay": 19864000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "128",
-"giu": "21/12/2026"
+"dt": "128"
 },
 "ĐLCV3-126": {
 "src": [
@@ -6461,8 +6810,7 @@
 "vay": 14184000000
 },
 "quy": "Độc quyền Newstarland",
-"dt": "80",
-"giu": "21/12/2026"
+"dt": "80"
 },
 "ĐLCV3-132": {
 "src": [
@@ -6487,6 +6835,62 @@
 }
 },
 "check": {
+"AS52A-34": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6086912944,
+"bg": {
+"tttd": 6063000000,
+"tts": 5709000000,
+"vay": 6228000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6004965862
+},
+{
+"src": "Newstarland",
+"gia": 6086912944
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
+"AS52A-48": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6246717831,
+"bg": {
+"tttd": 6222000000,
+"tts": 5856000000,
+"vay": 6392000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6162828262
+},
+{
+"src": "Newstarland",
+"gia": 6246717831
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
 "AS80-42": {
 "src": [
 "Minh Minh"
@@ -6575,6 +6979,34 @@
 "quy": "Độc quyền Minh Minh",
 "why": "bảng hàng ghi Check admin"
 },
+"TL2-45": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "176.0",
+"tcbg": "Thô",
+"gia": 6950871951,
+"bg": {
+"tttd": 6915000000,
+"tts": 6395000000,
+"vay": 7158000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 6842853857
+},
+{
+"src": "Newstarland",
+"gia": 6950871951
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
+},
 "TL3-71": {
 "src": [
 "KHP",
@@ -6656,6 +7088,51 @@
 },
 "quy": "Độc quyền VSR",
 "why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky bôi đỏ"
+},
+"TL8-26": {
+"src": [
+"KHP",
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 7994739180,
+"bg": {
+"tttd": 7555000000,
+"tts": 6986000000,
+"vay": 7820000000
+},
+"quy": "Độc quyền Newstarland",
+"offers": [
+{
+"src": "KHP",
+"gia": 7858460777
+},
+{
+"src": "Newstarland",
+"gia": 7994739180
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
+},
+"TL9-53": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề",
+"dtxd": "145.4",
+"tcbg": "Thô",
+"gia": 7635842521,
+"bg": {
+"tttd": 7597000000,
+"tts": 7024000000,
+"vay": 7864000000
+},
+"quy": "Độc quyền Newstarland",
+"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ",
+"dt": "80"
 },
 "ĐLCV2-02": {
 "src": [
@@ -7044,15 +7521,6 @@
 "dt": "80",
 "tcbg": "Giãn xây"
 },
-"AS52A-34": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
-"loai": "Liền kề",
-"dtxd": "145.8",
-"tcbg": "Giãn xây",
-"gia": 6437519441,
-"dt": "50"
-},
 "AS52A-36": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Đông Tây Land",
@@ -7060,15 +7528,6 @@
 "tcbg": "Giãn xây",
 "gia": 6188834036,
 "loai": "Liền kề",
-"dt": "50"
-},
-"AS52A-48": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
-"loai": "Liền kề",
-"dtxd": "145.7",
-"tcbg": "Giãn xây",
-"gia": 6610030793,
 "dt": "50"
 },
 "AS52A-52": {
@@ -9286,13 +9745,6 @@
 "gia": 8907207609,
 "dt": "70"
 },
-"TL2-45": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
-"loai": "Liền kề",
-"dt": "60",
-"tcbg": "Thô"
-},
 "TL2-49": {
 "since": "19/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: BAM Group, VSR",
@@ -9976,15 +10428,6 @@
 "dt": "50",
 "tcbg": "Thô"
 },
-"TL8-26": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: VSR",
-"loai": "Liền kề",
-"dt": "70",
-"dtxd": "225.3",
-"tcbg": "Thô",
-"gia": 8711015295
-},
 "TL8-28": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: VSR",
@@ -10158,15 +10601,6 @@
 "dtxd": "145.3",
 "tcbg": "Thô",
 "gia": 5931352971
-},
-"TL9-53": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: VSR",
-"loai": "Liền kề",
-"dt": "80",
-"dtxd": "145.4",
-"tcbg": "Thô",
-"gia": 7519378897
 },
 "TL9-79": {
 "since": "16/12/2026",
