@@ -167,15 +167,16 @@ export function taoSaBan(box, H, o = {}) {
     return b.map((v, i) => v / A[i][i]) };
   const veOp = () => { const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f], nh = ds && ds.nh, op = nh && nh.op, u = op && o.anh && o.anh(S.toa, S.f, nh);
     if (!u || OP.dataset.loi === u) { OP.style.display = 'none'; return }
-    if (OP.dataset.u !== u) { OP.dataset.u = u; OP.src = u; OP.style.width = op.w + 'px'; OP.style.height = op.h + 'px'; opK = null }
+    if (OP.dataset.u !== u) { OP.dataset.u = u; OP.src = u; OP.style.width = op.w + 'px'; OP.style.height = op.h + 'px'; opK = null; OP.style.display = 'none' }
     const [a, b, c, d, e, f] = op.m, y = yS(S.f) + cao(S.f) + .09, w = W(), h = Hh();
     const goc = [[0, 0], [op.w, 0], [op.w, op.h], [0, op.h]], dich = [];
     for (const [x0, y0] of goc) { v3.set(a * x0 + b * y0 + c, y, d * x0 + e * y0 + f).project(cam); if (v3.z > 1 || v3.z < -1) { OP.style.display = 'none'; return } dich.push([(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h]) }
     const H8 = homo(goc, dich);
     OP.style.transform = `matrix3d(${H8[0]},${H8[3]},0,${H8[6]},${H8[1]},${H8[4]},0,${H8[7]},0,0,1,0,${H8[2]},${H8[5]},0,1)`;
-    if (opK !== S.toa + S.f) { opK = S.toa + S.f; const det = a * e - b * d, ve = noRa(t.p, 2.5).map(([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det]);
-      OP.style.clipPath = `polygon(${ve.map(([x0, y0]) => `${x0.toFixed(1)}px ${y0.toFixed(1)}px`).join(',')})` }
-    OP.style.display = OP.complete && OP.naturalWidth ? '' : 'none' };
+    const xong = OP.complete && OP.naturalWidth > 0; if (!xong) { OP.style.display = 'none'; return }
+    // clip-path gán khi ảnh đã tải và đang hiện (Chrome không vẽ lại clip-path gán lúc phần tử còn ẩn)
+    const k = S.toa + '|' + S.f + '|' + u; if (opK !== k || OP.style.display === 'none') { OP.style.display = ''; opK = k; const det = a * e - b * d, ve = noRa(t.p, 2.5).map(([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det]);
+      OP.style.clipPath = 'none'; void OP.offsetWidth; OP.style.clipPath = `polygon(${ve.map(([x0, y0]) => `${x0.toFixed(1)}px ${y0.toFixed(1)}px`).join(',')})` } };
   const xepNhan = () => { if (!NN) return; const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f];
     if (!ds) { if (nhKhoa !== '') { NN.dat('', null); nhKhoa = '' } return }
     const k = [S.toa, S.f, S.ma, S.tap ? [...S.tap].join() : ''].join('|');
