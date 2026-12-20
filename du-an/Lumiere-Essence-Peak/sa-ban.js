@@ -1,7 +1,7 @@
 // Sa bàn 3D Lumière Essence Peak, đặt trên mặt bằng tổng thể của chủ đầu tư. Máy không có WebGL thì chạy bản 2D (sa-ban-2d.js).
 // hinh-3d.json (tools/essence_peak_hinh.py): đơn vị mét, gốc ở giữa lô, trục x sang phải, z xuống dưới theo mặt bằng tổng thể (Bắc lệch 45 độ về bên trái). mb/*.webp: mặt bằng tầng của chủ đầu tư.
 import * as T from 'three';
-import '/assets/nhan-ngoai.js?v=6';
+import '/assets/nhan-ngoai.js?v=7';
 import { taoKhu } from './khu.js?v=1';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}

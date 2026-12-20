@@ -60,7 +60,9 @@
               if (q[0] < 0 || q[1] < 0 || q[2] > w || q[3] > h || da.some(o => cham(q, o)) || (chat && (qua(B, X, Y) || vach.some(v => cat(v[0], v[1], q)) || da.some(o => cat(A, [X, Y], o)))) || che(q)) continue; tot = { d, X, Y, q, A } } } }
         if (tot) { u.r = [tot.X, tot.Y, gon, tot.A]; da.push(tot.q); vach.push([tot.A, [tot.X, tot.Y]]); break tim } } }
   }
-  const dung = u => { const e = document.createElement('span'); e.className = `nn ${u.tt || ''}${u.on ? ' on' : ''}${u.mo ? ' mo' : ''}`; e.innerHTML = `<b>${u.ten}</b>${u.phu ? `<i>${u.phu}</i>` : ''}`; return e };
+  // anh Hiếu yêu cầu 20/12/2026: nhãn căn luôn ghi đủ tòa, tầng, mã căn (VD M2.2501), không chỉ số căn
+  const ten = u => { const t = String(u.ten ?? ''), m = String(u.ma ?? ''), k = t.replace(/ tầng trên$/, ''), g = s => s.replace(/[^0-9A-Za-z]/g, '').toUpperCase(); return m && m !== t && /\d/.test(k) && g(m).endsWith(g(k)) && m.length > k.length ? m + t.slice(k.length) : t };
+  const dung = u => { const e = document.createElement('span'); e.className = `nn ${u.tt || ''}${u.on ? ' on' : ''}${u.mo ? ' mo' : ''}`; e.innerHTML = `<b>${ten(u)}</b>${u.phu ? `<i>${u.phu}</i>` : ''}`; return e };
   const do2 = u => { u.e.style.display = ''; u.e.classList.remove('gon'); u.w = u.e.offsetWidth; u.h = u.e.offsetHeight; u.e.classList.add('gon'); u.w2 = u.e.offsetWidth; u.h2 = u.e.offsetHeight };
   const dat1 = (u, ox = 0, oy = 0) => { const an = !u.r; u.e.style.display = u.v.style.display = an ? 'none' : ''; if (an) return; const [x, y, gon, A] = u.r; u.e.classList.toggle('gon', !!gon); u.e.style.transform = `translate(${Math.round(x - (gon ? u.w2 : u.w) / 2 - ox)}px,${Math.round(y - (gon ? u.h2 : u.h) / 2 - oy)}px)`; u.v.setAttribute('d', `M${(A[0] - ox).toFixed(1)} ${(A[1] - oy).toFixed(1)}L${(x - ox).toFixed(1)} ${(y - oy).toFixed(1)}`) };
 

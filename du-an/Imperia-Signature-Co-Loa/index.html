@@ -234,7 +234,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <section id="taiLieu"></section>
 </main>
 
-<script src="/assets/nhan-ngoai.js?v=6" data-phang="#plan .in"></script>
+<script src="/assets/nhan-ngoai.js?v=7" data-phang="#plan .in"></script>
 <script type="module">
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -257,7 +257,7 @@ function veTang() {
   $('fF').innerHTML = [...F(tB)].reverse().map(f => `<option value="${f}"${f === ff ? ' selected' : ''}>Tầng ${tg(f)}</option>`).join('');
   let p = '', l = ''; ds(tB, ff).forEach(([c, h, m]) => { const q = k.hinh[h], [x, y] = giua(q), s = tt(m), a = tin(m), o = CAN[m], mo = loc && o.nhom !== loc ? ' mo' : '';
     p += `<polygon points="${q.map(v => v.join()).join(' ')}" class="${s}${m === ma0 ? ' on' : ''}${mo}" data-m="${m}"><title>${m} · ${o.nhom} · ${so(o.nfa)} m²</title></polygon>`;
-    l += `<span class="lb ${s}${mo}" style="left:${x / k.w * 100}%;top:${y / k.h * 100}%">${c}<small>${s === 'con' && a.gia ? ty(a.gia) + ' tỷ' : so(o.nfa) + ' m²'}</small></span>` });
+    l += `<span class="lb ${s}${mo}" style="left:${x / k.w * 100}%;top:${y / k.h * 100}%">${m}<small>${s === 'con' && a.gia ? ty(a.gia) + ' tỷ' : so(o.nfa) + ' m²'}</small></span>` });
   const ten = `mat-bang/${tB}-${mbCua(tB, ff)}.webp`, cu = $('plan').scrollLeft; $('plan').innerHTML = `<div class="in"><img src="${ten}" width="${k.w}" height="${k.h}" alt="Mặt bằng tầng ${tg(ff)} tòa ${k.ten}, Imperia Signature Cổ Loa – ${TK[k.kh]}"><svg viewBox="0 0 ${k.w} ${k.h}" preserveAspectRatio="none">${p}</svg>${l}</div>`; $('plan').scrollLeft = cu;
   const n = {}; canTang(tB, ff).forEach(c => { const g = K.loai[c[2]].nhom; n[g] = (n[g] || 0) + 1 }); $('fN').textContent = `${canTang(tB, ff).length} căn: ` + NHOM.filter(g => n[g]).map(g => `${n[g]} căn ${g}`).join(', ');
 }

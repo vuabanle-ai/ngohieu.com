@@ -194,3 +194,7 @@
 - Chưa có nguồn bảng hàng (CHECK ĐL HUONG chưa có tab), dự án đã bàn giao từ 12/2020 → hàng chuyển nhượng, không điền giá. Hồ Trung Tâm (vườn hoa Sài Đồng) và kênh Vinhomes Riverside phía bắc đã thêm vào HO của mat-nuoc.js.
 - Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa xác minh được cửa hàng đang hoạt động trong khối đế các tòa.
 - Từ 20/12/2026 sa bàn dùng giao diện chung `assets/trang-cc.js` + `sa-ban-cc.js` (mẫu Lumière): `hinh-3d.json` dựng bằng `python3 tools/lgj_hinh_3d.py`. Khung căn tách theo màu tô trên mặt bằng chủ đầu tư bằng `tools/tach-can-mau.js` (chạy trong trang ảnh gốc, nạp từ raw.githubusercontent.com), lưu ở `tools/lgj-mb/` (G1 dùng cho G1, G2, G3; L1 cho L1, L2; L3 cho L3, L4 lật trái phải; G45 cho G4, G5). Tòa đặt khớp khối OSM, góc xoay giới hạn ±25° quanh mũi tên Bắc trên từng sơ đồ (`BAC`): minh họa. Mã căn `G1-12A-05`; tầng thứ 13 hiển thị là 12A (`tenTang`).
+
+## Nhãn căn ghi đủ Tòa – Tầng – Mã căn (anh Hiếu yêu cầu 20/12/2026)
+- Mọi sa bàn chung cư: khi chọn tầng, nhãn từng căn trên mặt bằng (3D và 2D) phải ghi đủ mã, VD `M2.2501`, `A1-28-19`, không chỉ ghi `01`.
+- assets/nhan-ngoai.js tự đổi `ten` thành mã đầy đủ khi `ten` chỉ là đuôi của `ma`. Sa bàn tự vẽ nhãn (sprite, canvas, `.lb`) thì truyền mã đầy đủ.

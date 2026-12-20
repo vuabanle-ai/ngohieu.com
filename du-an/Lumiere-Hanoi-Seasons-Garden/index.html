@@ -192,7 +192,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 0}.pt
 </main>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Ảnh phóng to"><button type="button" id="zX">Đóng</button><img id="zI" alt=""></div>
 
-<script src="/assets/nhan-ngoai.js?v=6" data-phang="#plan .in"></script>
+<script src="/assets/nhan-ngoai.js?v=7" data-phang="#plan .in"></script>
 <script type="module">
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -224,7 +224,7 @@ const hinhCan = (k, n, j) => { const g = HK.toa[k].can, c = Q.toa[k].cot[j]; ret
 function veTang() {
   const d = Q.toa[fk], i = d.tang.findIndex(t => +t[0] === ff), [f, g, o] = d.tang[i], n = d.nhom[g], G = HK.toa[fk]; $('fK').value = fk;
   $('fF').innerHTML = d.tang.map((t, x) => `<option value="${+t[0]}"${+t[0] === ff ? ' selected' : ''}>Tầng ${+t[0]}${demTang(fk, x) ? ` · còn ${demTang(fk, x)}` : ''}</option>`).reverse().join('');
-  let p = '', l = ''; n.c.forEach((c, j) => { if (!c) return; const h = hinhCan(fk, n, j), [x, y] = giua(h), t = tinh(o[j]), m = `${PRE[fk]}-${f}-${c}`; p += `<polygon points="${h.map(q => q.join()).join(' ')}" class="${t}${m === ma0 ? ' on' : ''}" data-m="${m}"><title>${m} · ${n.l[j]} · ${t === 'con' ? ty(o[j]) + ' tỷ' : TT[t]}</title></polygon>`; l += `<span class="lb ${t}" style="left:${x / G.w * 100}%;top:${y / G.h * 100}%">${c}${t === 'con' ? `<small>${ty(o[j])} tỷ</small>` : ''}</span>` });
+  let p = '', l = ''; n.c.forEach((c, j) => { if (!c) return; const h = hinhCan(fk, n, j), [x, y] = giua(h), t = tinh(o[j]), m = `${PRE[fk]}-${f}-${c}`; p += `<polygon points="${h.map(q => q.join()).join(' ')}" class="${t}${m === ma0 ? ' on' : ''}" data-m="${m}"><title>${m} · ${n.l[j]} · ${t === 'con' ? ty(o[j]) + ' tỷ' : TT[t]}</title></polygon>`; l += `<span class="lb ${t}" style="left:${x / G.w * 100}%;top:${y / G.h * 100}%">${m}${t === 'con' ? `<small>${ty(o[j])} tỷ</small>` : ''}</span>` });
   $('plan').innerHTML = `<div class="in"><img src="mb/${G.tang[ff]}.webp" width="${G.w}" height="${G.h}" alt="Mặt bằng tầng ${ff} tòa ${fk} Lumière Hanoi Seasons Garden"><svg viewBox="0 0 ${G.w} ${G.h}" preserveAspectRatio="none">${p}</svg>${l}</div>`;
   const s = n.c.filter(Boolean).length, z = demTang(fk, i); $('fN').textContent = `${s} căn, ${z ? 'còn ' + z : 'hết hàng'}`;
 }

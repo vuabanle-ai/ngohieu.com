@@ -162,7 +162,7 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     for (const [c, ma] of [...t.can.map(x => [x[0], `${cat.k}.${t.f}${x[0]}`]), ...(t.tren || []).map(x => [x[0], `${cat.k}.${x[1]}${x[0]}`])]) { const tr = tt(ma), q = m2(g, c), a = Q.available[ma] || Q.check[ma], con = tr !== 'ban';
       const ge = new THREE.ShapeGeometry(hinh(lui(q, .15))); ge.rotateX(-Math.PI / 2);
       const ph = new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ color: tr === 'con' ? 0x18b862 : tr === 'check' ? 0xf2b51f : 0x30353a, transparent: true, opacity: tr === 'ban' ? .18 : .42, depthWrite: false, toneMapped: false })); ph.position.y = .12; ph.renderOrder = 3; ph.userData = { ma }; mb.add(ph); tam.push(ph);
-      const mep = o.o.find(u => u.c === c).mep, L = chu(con && a.gia ? `${c} · ${gia(a.gia)}` : con ? `${c} · hỏi giá` : c, { cao: 1, pad: con ? 16 : 14, nen: tr === 'con' ? '#0f7a43' : tr === 'check' ? '#8a6300' : 'rgba(40,44,48,.86)' });
+      const mep = o.o.find(u => u.c === c).mep, L = chu(con && a.gia ? `${ma} · ${gia(a.gia)}` : con ? `${ma} · hỏi giá` : ma, { cao: 1, pad: con ? 16 : 14, nen: tr === 'con' ? '#0f7a43' : tr === 'check' ? '#8a6300' : 'rgba(40,44,48,.86)' });
       L.position.set(mep.p[0], .3, mep.p[1]); L.userData = { ma }; mb.add(L); nhan.push({ L, n: mep.n, con, tl: L.scale.x, px: con ? (hep ? 17 : 24) : (hep ? 14 : 19), met: con ? (hep ? 5.6 : 4.4) : hep ? 4.6 : 3.6 }) }
     nhan.sort((a, b) => b.con - a.con);
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nhan.length * 6), 3)); const dc = new Float32Array(nhan.length * 6);

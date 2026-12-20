@@ -42,12 +42,12 @@ function chu(dong, o = {}) {
 function vienMem() { const c = document.createElement('canvas'); c.width = 512; c.height = 394; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 512, 394); x.filter = 'blur(5px)'; x.fillStyle = '#fff'; x.fillRect(12, 12, 488, 370);
   if (x.filter === undefined) { x.fillStyle = '#fff'; for (let i = 0; i < 16; i++) { x.globalAlpha = .18; x.fillRect(i, i, 512 - 2 * i, 394 - 2 * i) } } return new THREE.CanvasTexture(c) }
 // nhãn căn dán xuống mặt bằng, đứng yên cạnh căn: mã căn và diện tích (dong 1: một hàng, 2: hai hàng)
-const NHAN = { 1: [12.4, 3.5], 2: [7.4, 5.4] };
+const NHAN = { 1: [16, 3.5], 2: [10, 5.4] };   // nhãn đủ mã tòa-tầng-căn
 function veNhan(ten, phu, dong, nen, ti) {
   const [w, h] = NHAN[dong], c = document.createElement('canvas'), x = c.getContext('2d'), k = ti; c.width = w * k; c.height = h * k; const F = (z, n) => `${n} ${z * k}px "Be Vietnam Pro",sans-serif`, vua = (t, z, n, r) => { x.font = F(z, n); const m = x.measureText(t).width; if (m > r * k) x.font = F(z * r * k / m, n) };
   x.beginPath(); x.roundRect(0, 0, c.width, c.height, .55 * k); x.clip(); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = nen; x.textAlign = 'center'; x.textBaseline = 'middle';
-  if (dong === 1) { x.fillRect(0, 0, 4 * k, c.height); x.fillStyle = '#fff'; vua(ten, 2.45, 800, 3.5); x.fillText(ten, 2 * k, h / 2 * k + .12 * k); x.fillStyle = '#15191b'; vua(phu, 2.2, 700, 7.9); x.fillText(phu, 8.2 * k, h / 2 * k + .12 * k) }
-  else { x.fillRect(0, 0, c.width, 2.7 * k); x.fillStyle = '#fff'; vua(ten, 2.3, 800, 6.8); x.fillText(ten, w / 2 * k, 1.44 * k); x.fillStyle = '#15191b'; vua(phu, 2.05, 700, 6.9); x.fillText(phu, w / 2 * k, 4.1 * k) }
+  if (dong === 1) { x.fillRect(0, 0, 7.6 * k, c.height); x.fillStyle = '#fff'; vua(ten, 2.3, 800, 7.1); x.fillText(ten, 3.8 * k, h / 2 * k + .12 * k); x.fillStyle = '#15191b'; vua(phu, 2.2, 700, 7.9); x.fillText(phu, 11.8 * k, h / 2 * k + .12 * k) }
+  else { x.fillRect(0, 0, c.width, 2.7 * k); x.fillStyle = '#fff'; vua(ten, 2.3, 800, 9.4); x.fillText(ten, w / 2 * k, 1.44 * k); x.fillStyle = '#15191b'; vua(phu, 2.05, 700, 9.4); x.fillText(phu, w / 2 * k, 4.1 * k) }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
 
 export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
@@ -121,8 +121,8 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
       // đường gióng từ mép nhãn vào căn
       const ex = Math.max(nx - w / 2, Math.min(nx + w / 2, ax)), ez = Math.max(nz - hh / 2, Math.min(nz + hh / 2, az)), L = Math.hypot(ax - ex, az - ez), dg = new THREE.PlaneGeometry(L, .2); dg.rotateX(-Math.PI / 2);
       const d = new THREE.Mesh(dg, new THREE.MeshBasicMaterial({ color: 0x1d2a26, toneMapped: false, fog: false, depthTest: false, transparent: true })); d.position.set((ax + ex) / 2, .2, (az + ez) / 2); d.rotation.y = -Math.atan2(az - ez, ax - ex); d.renderOrder = 7; t.mb.add(d);
-      const lg = new THREE.PlaneGeometry(w, hh); lg.rotateX(-Math.PI / 2); const l3 = new THREE.Mesh(lg, new THREE.MeshBasicMaterial({ map: veNhan(c, phu, dong, NEN[k], TI()), toneMapped: false, fog: false, depthTest: false, transparent: true })); l3.position.set(nx, .25, nz); l3.renderOrder = 8; l3.userData = { ma, nhan: 1 }; t.mb.add(l3); tam.push(l3);
-      NH[ma] = { m: l3, o: x, d, ten: c, phu, dong, k, mau: x.material.color.getHex(), mo: x.material.opacity } }
+      const lg = new THREE.PlaneGeometry(w, hh); lg.rotateX(-Math.PI / 2); const l3 = new THREE.Mesh(lg, new THREE.MeshBasicMaterial({ map: veNhan(ma, phu, dong, NEN[k], TI()), toneMapped: false, fog: false, depthTest: false, transparent: true })); l3.position.set(nx, .25, nz); l3.renderOrder = 8; l3.userData = { ma, nhan: 1 }; t.mb.add(l3); tam.push(l3);
+      NH[ma] = { m: l3, o: x, d, ten: ma, phu, dong, k, mau: x.material.color.getHex(), mo: x.material.opacity } }
     }
     if (maN) doiNhan(maN, true);
   }

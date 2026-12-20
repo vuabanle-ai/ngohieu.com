@@ -186,7 +186,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <section id="taiLieu"></section>
 </main>
 
-<script src="/assets/nhan-ngoai.js?v=6" data-phang="#plan .in"></script>
+<script src="/assets/nhan-ngoai.js?v=7" data-phang="#plan .in"></script>
 <script type="module">
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -226,7 +226,7 @@ function veGia() { const g = {}; Object.entries(K.ny).forEach(([m, v]) => { cons
 const dsTang = (k, t) => [...t.can.map(c => [c[0], `${k}.${t.f}${c[0]}`, 0]), ...(t.tren || []).map(c => [c[0], `${k}.${c[1]}${c[0]}`, 1])];
 function veTang() {
   const g = K.toa[kk], t = tangCo(kk, ff); $('fK').value = kk; $('fF').innerHTML = [...g.tang].reverse().map(x => { const n = hoi(kk, x); return `<option value="${x.f}"${x.f === ff ? ' selected' : ''}>Tầng ${tenT(x.f)}${n ? ` · ${n} căn cần xem` : ''}</option>` }).join('');
-  let p = '', l = ''; dsTang(kk, t).forEach(([c, m, tren]) => { const q = g.can[c], [x, y] = giua(q), s = tt(m), a = tin(m), d = CAN[m]; p += `<polygon points="${q.map(v => v.join()).join(' ')}" class="${s}${m === ma0 ? ' on' : ''}" data-m="${m}"><title>${m} · ${d[1]} · ${so(d[2])} m² · ${TT[s]}</title></polygon>`; l += `<span class="lb ${s}" style="left:${x / g.w * 100}%;top:${y / g.h * 100}%">${c}<small>${s !== 'ban' && a.gia ? ty(a.gia) + ' tỷ' : tren ? 'tầng trên' : so(d[2], 1) + ' m²'}</small></span>` });
+  let p = '', l = ''; dsTang(kk, t).forEach(([c, m, tren]) => { const q = g.can[c], [x, y] = giua(q), s = tt(m), a = tin(m), d = CAN[m]; p += `<polygon points="${q.map(v => v.join()).join(' ')}" class="${s}${m === ma0 ? ' on' : ''}" data-m="${m}"><title>${m} · ${d[1]} · ${so(d[2])} m² · ${TT[s]}</title></polygon>`; l += `<span class="lb ${s}" style="left:${x / g.w * 100}%;top:${y / g.h * 100}%">${m}<small>${s !== 'ban' && a.gia ? ty(a.gia) + ' tỷ' : tren ? 'tầng trên' : so(d[2], 1) + ' m²'}</small></span>` });
   $('plan').innerHTML = `<div class="in"><img src="mb/${t.mb}.webp" width="${g.w}" height="${g.h}" alt="Mặt bằng tầng ${tenT(ff)} tòa ${g.ten} The Matrix One Premium"><svg viewBox="0 0 ${g.w} ${g.h}" preserveAspectRatio="none">${p}</svg>${l}</div>`; $('plan').className = 'plan ' + kk;
   $('fN').textContent = `${t.can.length} căn · ${g.ten}`;
 }
