@@ -20,6 +20,9 @@ input,select,textarea{width:100%;min-height:44px;padding:9px 12px;font-size:16px
 button{min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--soft);font-weight:600;cursor:pointer}
 button.go{background:var(--pink);color:#fff}button.bare{background:none;padding-inline:10px}button:disabled{opacity:.5}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+/* iPad: giữ tay để dán không bôi đen cả trang */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,dd,.m,.dc,.cl article,.ma{-webkit-user-select:text;user-select:text}
+html:has(dialog[open]){overflow:hidden}body:has(dialog[open]) main *{-webkit-user-select:none;user-select:none}button,a,select{touch-action:manipulation}dialog{overscroll-behavior:contain}
 small,.mut{color:var(--mut)}small{font-size:14px}
 .tag{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:500;white-space:nowrap}.tag.hot{background:var(--pink);color:#fff}.late{color:var(--red);font-weight:600}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -119,6 +122,7 @@ label{display:grid;gap:4px;font-weight:500;font-size:15px;align-content:start}la
 textarea{min-height:84px;resize:vertical}.err{color:var(--red);font-weight:600}.act{display:flex;gap:10px;flex-wrap:wrap}.act .del{margin-left:auto}
 dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
 #toast:popover-open{display:flex}#toast{position:fixed;z-index:20;inset:auto auto 84px 50%;transform:translateX(-50%);background:#2f3337;color:#fff;border:1px solid #8a9097;border-radius:10px;padding:8px 8px 8px 16px;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 24px);margin:0}#toast button{background:#4a5056;color:#fff}
+.tep{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--pink);color:#fff;font-weight:600;cursor:pointer;overflow:hidden}.tep input{position:absolute;inset:0;opacity:0;min-height:0;cursor:pointer}.tep:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:104px minmax(0,1fr)}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button data-a="close">Đóng</button></div><div class="db" id="dbody"></div></dialog>
@@ -255,14 +259,14 @@ const F={
  done:()=>[['result','Kết quả trao đổi','area'],['ntype','Việc tiếp theo','sel',TT],['ndue','Hẹn lại ngày (bỏ trống nếu không cần)','date']],
  nv:v=>v.id==='chu'?[['ten','Họ tên *']]:[['ten','Họ tên *'],['vt','Vai trò','sel',[['nv','Nhân viên'],['gd','Giám đốc / trưởng nhóm']]],['nhom','Thuộc nhóm (với nhân viên)','sel',heads().filter(h=>h.id!==v.id).map(h=>[h.id,h.ten]),'Chưa có nhóm'],...(v.id?[['toi','Chuyển toàn bộ khách, việc sang','sel',NV.filter(n=>n.id!==v.id&&!n.khoa).map(n=>[n.id,n.ten]),'Không chuyển'],['khoa','Khoá: người này không vào CRM được nữa','ck']]:[])],
  settings:()=>[['projects','Danh sách dự án, mỗi dự án một dòng','area']],
- import:()=>[['paste','Dán các dòng từ Excel hoặc Google Sheet','area']]};
+ import:()=>[['paste','Danh sách khách, mỗi khách một dòng','area']]};
 const TITLE={customer:['Thêm khách hàng','Sửa khách hàng'],deal:['Thêm giao dịch','Chi tiết giao dịch'],task:['Thêm lịch chăm sóc','Sửa lịch chăm sóc'],done:['Ghi kết quả chăm sóc'],rac:['Đánh dấu khách rác'],nv:['Thêm nhân sự','Sửa nhân sự'],settings:['Cài đặt'],import:['Nhập khách từ Excel']};
 function field([k,l,t,o,first],v){const i=`id="f-${k}" name="${k}"`,x=v[k]??'';
  if(t==='ck')return`<label class="ck w"><input type="checkbox" ${i}${x?' checked':''}>${e(l)}</label>`;
  const c=t==='sel'?`<select ${i}>${opt(o,x,first)}</select>`:t==='area'?`<textarea ${i}>${e(x)}</textarea>`:t==='dec'?`<input ${i} inputmode="decimal" value="${e(typeof x==='number'?String(x).replace('.',','):x)}" autocomplete="off">`:t==='cust'?`<input ${i} list="cdl" placeholder="Gõ tên hoặc số điện thoại" value="${e(x)}" autocomplete="off"><datalist id="cdl">${C.map(z=>`<option value="${e(cl(z))}">`).join('')}</datalist>`:`<input ${i} type="${t||'text'}" value="${e(x)}" autocomplete="off">`;
  return`<label${t==='area'||t==='cust'?' class="w"':''}>${e(l)}${c}</label>`}
 function form(kind,v){cur={kind,v};$('dt').textContent=TITLE[kind][v.id&&TITLE[kind][1]?1:0];
- const pre=kind==='rac'?`<p>Khách <b>${e(v.name)}</b> sẽ chuyển sang mục Khách rác và các lịch hẹn đang mở được đóng lại. Vẫn khôi phục được sau này.</p>`:kind==='import'?'<p>Thứ tự cột: Họ tên, Số điện thoại, Nguồn, Dự án, Ngân sách tối đa (tỷ), Ghi chú. Số đã có trong CRM sẽ được bỏ qua.</p>':'';
+ const pre=kind==='rac'?`<p>Khách <b>${e(v.name)}</b> sẽ chuyển sang mục Khách rác và các lịch hẹn đang mở được đóng lại. Vẫn khôi phục được sau này.</p>`:kind==='import'?'<div class="act"><label class="tep">Chọn file Excel hoặc CSV<input type="file" id="tep" accept=".xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></label><button type="button" data-a="dan">Dán</button></div><p id="tepm">CRM tự nhận cột theo tiêu đề: họ tên, số điện thoại, nguồn, dự án, ngân sách, ghi chú. Số đã có trong CRM sẽ được bỏ qua.</p>':'';
  const demo=[...C,...D,...T].some(x=>x.demo);
  $('dbody').innerHTML=pre+`<form id="fm" novalidate>${F[kind](v).map(f=>field(f,v)).join('')}<p class="err" id="err" role="alert" hidden></p><div class="act"><button class="go" type="submit"${ro?' disabled':''}>${kind==='import'?'Nhập khách':kind==='rac'?'Chuyển vào khách rác':kind==='done'?'Lưu, đánh dấu xong':'Lưu'}</button>${v.id&&(kind==='task'||(admin()&&['customer','deal'].includes(kind)))?`<button class="del" type="button" data-a="del">Xoá</button>`:''}${kind==='settings'&&demo?'<button type="button" data-a="undemo">Xoá dữ liệu mẫu</button>':''}</div></form>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
@@ -279,6 +283,28 @@ const me=()=>(vai!=='nv'&&who.replace(/^nhom:/,''))||MEID;
 const N={customer:()=>form('customer',{sales:me(),heat:'am',status:'moi',auto:true}),
  deal:id=>{const c=CM.get(id);form('deal',{cl:c?cl(c):'',project:c?.project||'',stage:'tuvan',sales:c?.sales||me()})},
  task:(id,x)=>{const c=CM.get(id);form('task',{cl:c?cl(c):'',type:'Gọi điện',due:today(),sales:c?.sales||me(),...x})}};
+
+/* ---- đọc danh sách khách từ file hoặc nội dung dán ---- */
+function tach(t){t=String(t||'').replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');const d1=t.split('\n').find(x=>x.trim())||'',sep=['\t',';',','].find(c=>d1.includes(c))||'\t',R=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"'&&!c)q=true;else if(x===sep){r.push(c);c=''}else if(x==='\n'){r.push(c);R.push(r);r=[];c=''}else c+=x}
+ r.push(c);R.push(r);return R}
+const laSdt=x=>/^(0\d{9}|\+\d{8,15})$/.test(phone(x));
+const COT=[/ho ten|ten kh|^ten|^khach|name/,/dien thoai|sdt|so dt|phone|mobile|zalo|lien he/,/nguon|source|kenh/,/du an|project/,/ngan sach|tai chinh|budget/,/ghi chu|note|nhu cau|noi dung/];
+function chuan(R){R=R.map(r=>r.map(x=>String(x??'').replace(/\s+/g,' ').trim().replace(/^="?(.*?)"?$/,'$1'))).filter(r=>r.some(Boolean));if(!R.length)return[];
+ const h=R.slice(0,6).findIndex(r=>!r.some(laSdt)&&r.some(x=>COT[1].test(fold(x))));let m;
+ if(h>=0){const f=R[h].map(fold);m=COT.map(()=>-1);for(const k of[1,0,2,3,4,5])m[k]=f.findIndex((x,i)=>COT[k].test(x)&&!m.includes(i));R=R.slice(h+1)}
+ else{const w=Math.max(...R.map(r=>r.length)),dem=[...Array(w)].map((_,i)=>R.filter(r=>laSdt(r[i])).length),p=dem.indexOf(Math.max(...dem));m=p===1||!dem[p]?[0,1,2,3,4,5]:[[...Array(w).keys()].find(i=>i!==p&&R.some(r=>/\p{L}/u.test(r[i]||'')))??-1,p,-1,-1,-1,-1]}
+ return R.map(r=>m.map(i=>i<0?'':r[i]||''))}
+async function docXlsx(buf){const v=new DataView(buf),u=new Uint8Array(buf),F={};let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw{doc:'File này không phải Excel .xlsx. Mở bằng Excel rồi lưu lại dạng .xlsx.'};
+ let p=v.getUint32(e+16,true);for(let i=v.getUint16(e+10,true);i--;){const n=v.getUint16(p+28,true),ten=new TextDecoder().decode(u.subarray(p+46,p+46+n));F[ten]=[v.getUint16(p+10,true),v.getUint32(p+20,true),v.getUint32(p+42,true)];p+=46+n+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+ const xml=async t=>{if(!F[t])return null;const[k,len,o]=F[t],b=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),d=u.subarray(b,b+len);const s=k?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(d);return new DOMParser().parseFromString(s,'text/xml')};
+ const tag=(x,t)=>[...x.getElementsByTagNameNS('*',t)],chu=x=>tag(x,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const ss=await xml('xl/sharedStrings.xml'),S_=ss?tag(ss,'si').map(chu):[];let hay=[],diem=-1;
+ for(const t of Object.keys(F).filter(x=>/^xl\/worksheets\/[^/]+\.xml$/.test(x)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){const x=await xml(t),R=tag(x,'row').map(r=>{const o=[];let i=-1;for(const c of tag(r,'c')){const a=(c.getAttribute('r')||'').replace(/\d+/g,'');i=a?[...a].reduce((n,q)=>n*26+q.charCodeAt(0)-64,0)-1:i+1;const k=c.getAttribute('t'),g=tag(c,'v')[0]?.textContent??'';o[i]=k==='s'?S_[+g]??'':k==='inlineStr'?chu(c):/e\+/i.test(g)?String(Number(g)):g}return Array.from(o,q=>q??'')});
+  const d=R.filter(r=>r.some(laSdt)).length;if(d>diem){diem=d;hay=R}}
+ return hay}
+function xemTruoc(R,ten){const l=chuan(R),d=l.filter(a=>laSdt(a[1])).length;$('f-paste').value=l.map(a=>a.join('\t')).join('\n');$('tepm').innerHTML=`<b>${ten?e(ten)+': ':''}có ${d} khách đủ số điện thoại${l.length-d?', '+(l.length-d)+' dòng thiếu hoặc sai số':''}.</b> Xem lại bên dưới rồi bấm Nhập khách.`}
+async function chonTep(f){if(!f)return;$('tepm').textContent='Đang đọc '+f.name+'…';try{if(/\.xls$/i.test(f.name))throw{doc:'File .xls đời cũ chưa đọc được. Mở bằng Excel rồi lưu lại dạng .xlsx.'};const R=/\.xlsx$/i.test(f.name)?await docXlsx(await f.arrayBuffer()):tach(await f.text());if($('tepm'))xemTruoc(R,f.name)}catch(x){if($('tepm'))$('tepm').textContent=x?.doc||'Không đọc được file này. Thử lưu lại dạng .xlsx hoặc .csv.'}}
 
 /* ---- lưu ---- */
 async function entered(d,stage,first){// việc phát sinh khi giao dịch vào một bước mới
@@ -323,12 +349,14 @@ async function save(f){const k=cur.kind,o=vals(f),old=cur.v,now=new Date().toISO
   toast('Đã chuyển vào khách rác',()=>W([['up','customers/'+c.id,cu],...L.map(t=>['up','tasks/'+t.id,{done:false,doneAt:'',result:''}])]))}
  if(k==='settings'){const p=[...new Set(o.projects.split('\n').map(x=>x.trim()).filter(Boolean))];await put('crm_cai_dat',{projects:p},'chung');toast('Đã lưu cài đặt')}
  if(k==='nv')return saveNv(o,old,bad);
- if(k==='import'){const seen=new Set(C.map(x=>x.phone));let n=0,dup=0;const wrong=[];const rows=o.paste.split('\n').filter(x=>x.trim());if(!rows.length)return bad('Chưa có dòng nào.');
-  for(const r of rows){const a=r.split(r.includes('\t')?'\t':';').map(x=>x.trim()),p=phone(a[1]);
-   if(!a[0]||!/^\+?\d{8,15}$/.test(p)){if(!/dien thoai|sdt|phone/.test(fold(r)))wrong.push(r);continue}if(seen.has(p)||await coSdt(p)){dup++;continue}seen.add(p);
-   const b=num(a[4]);try{await newCust({name:a[0],phone:p,source:a[2]||'Khác',project:a[3]||'',bmax:Number.isNaN(b)?null:b,bmin:null,note:[Number.isNaN(b)?'Ngân sách: '+a[4]:'',a[5]].filter(Boolean).join('. '),sales:me(),heat:'am',status:'moi',at:now,day:today(),log:{}},[])}catch(x){$('f-paste').value=rows.slice(rows.indexOf(r)).join('\n');return bad(`Đã nhập ${n} khách rồi bị dừng. ${why(x)} Các dòng còn lại vẫn ở ô trên.`)}
-   n++;$('err').hidden=false;$('err').textContent='Đang nhập, đã xong '+n+' khách'}
-  if(wrong.length){$('f-paste').value=wrong.join('\n');return bad(`Đã nhập ${n} khách, bỏ qua ${dup} số trùng. ${wrong.length} dòng còn lại thiếu tên hoặc sai số điện thoại.`)}toast(`Đã nhập ${n} khách, bỏ qua ${dup} số trùng`)}
+ if(k==='import'){const rows=chuan(tach(o.paste)),seen=new Set(C.map(x=>x.phone)),wrong=[],con=[];let n=0,dup=0,loi=null;if(!rows.length)return bad('Chưa có dòng nào.');
+  const viec=[];for(const a of rows){const p=phone(a[1]);if(!/^\+?\d{8,15}$/.test(p)){wrong.push(a);continue}if(seen.has(p)){dup++;continue}seen.add(p);viec.push([a,p])}
+  const mot=async([a,p])=>{if(await coSdt(p)){dup++;return}const b=num(String(a[4]||'').replace(/\s*(tỷ|tỉ|ty)$/i,''));
+   await newCust({name:a[0]||'Khách '+p.slice(-4),phone:p,source:SRC.find(x=>fold(x)===fold(a[2]))||a[2]||'Khác',project:S.projects.find(x=>fold(x)===fold(a[3]))||a[3]||'',bmax:Number.isNaN(b)?null:b,bmin:null,note:[Number.isNaN(b)?'Ngân sách: '+a[4]:'',a[5]].filter(Boolean).join('. '),sales:me(),heat:'am',status:'moi',at:now,day:today(),log:{}},[]);n++};
+  for(let i=0;i<viec.length;i+=10){const l=viec.slice(i,i+10);(await Promise.allSettled(l.map(mot))).forEach((x,q)=>{if(x.status==='rejected'){loi=x.reason;con.push(l[q][0])}});
+   if($('err')){$('err').hidden=false;$('err').textContent=`Đang nhập, xong ${Math.min(i+10,viec.length)} trên ${viec.length} dòng`}if(loi){con.push(...viec.slice(i+10).map(x=>x[0]));break}}
+  const de=[...con,...wrong];if(de.length&&$('f-paste')){$('f-paste').value=de.map(a=>a.join('\t')).join('\n');return bad(`Đã nhập ${n} khách, bỏ qua ${dup} số trùng. `+(loi?why(loi)+' ':'')+(con.length?con.length+' khách chưa nhập còn ở ô trên, bấm Nhập khách để tiếp tục. ':'')+(wrong.length?wrong.length+' dòng thiếu hoặc sai số điện thoại, xem ở ô trên.':''))}
+  toast(`Đã nhập ${n} khách, bỏ qua ${dup} số trùng`)}
  return true}
 async function remove(){const{kind,v}=cur,m={customer:'customers',deal:'deals',task:'tasks'}[kind],bk=[[m,v.id,bare({customers:C,deals:D,tasks:T}[m].find(x=>x.id===v.id)||{})]];
  if(kind==='customer'){D.filter(d=>d.cid===v.id).forEach(d=>bk.push(['deals',d.id,bare(d)]));const F=FB.F;(await F.getDocs(F.query(F.collection(FB.fs,'crm_viec'),F.where('cid','==',v.id)))).docs.forEach(t=>bk.push(['tasks',t.id,t.data()]));bk.push(['crm_sdt',v.phone,{kh:v.id,sales:v.sales}])}
@@ -403,6 +431,7 @@ const A={add:()=>tab==='nhan-su'?NV.length?form('nv',{vt:'nv'}):toast('Lập dan
  demo:b=>run(b,demo),undemo:b=>run(b,undemo)};
 A.rac=b=>{const c=CM.get(b.dataset.id);if(!c)return;if(D.some(d=>d.cid===c.id&&d.stage!=='thua'))return toast('Khách đang có giao dịch. Chuyển giao dịch sang Không chốt trước.');form('rac',{id:c.id,name:c.name})};
 A.hetrac=b=>run(b,async()=>{await db.doc('customers/'+b.dataset.id).update({status:'tuvan',lydo:'',log:{[uid()]:{t:new Date().toISOString(),by:MEID,x:'Khôi phục từ khách rác'}}});toast('Đã khôi phục khách')});
+A.dan=()=>{const kq=()=>{$('tepm').textContent='Trình duyệt không cho dán bằng nút. Chạm vào ô trắng bên dưới rồi chọn Dán (Paste).';$('f-paste').focus()};if(!navigator.clipboard?.readText)return kq();navigator.clipboard.readText().then(t=>{if(!$('f-paste'))return;t.trim()?xemTruoc(tach(t)):$('tepm').textContent='Chưa có gì để dán. Sao chép các dòng trong Excel hoặc Google Sheet trước.'},kq)};
 const RO=new Set(['out','open','close','export','more','edit-customer','edit-deal','edit-task']);
 document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(!b)return;if(!RO.has(b.dataset.a)){if(!ready())return toast('Dữ liệu chưa tải xong');if(ro)return toast('Tài khoản này chỉ được xem')}A[b.dataset.a](b)});
 document.addEventListener('submit',x=>{x.preventDefault();const f=x.target,b=f.querySelector('[type=submit],button.go');
@@ -411,7 +440,7 @@ document.addEventListener('submit',x=>{x.preventDefault();const f=x.target,b=f.q
  if(f.id==='nf'){const t=$('f-new').value.trim();if(t)run(b,async()=>{await log(cur.id,t);$('f-new').value='';toast('Đã lưu ghi chú')});return}
  $('err').hidden=true;run(b,async()=>{let r;try{r=await save(f)}catch(z){$('err').textContent=why(z);$('err').hidden=false;return}if(r)$('dlg').close()})});
 $('dlg').addEventListener('close',()=>{cur=null});
-document.addEventListener('change',x=>{const t=x.target;if(t.dataset.mv){const s=t.value;t.blur();move(t.dataset.mv,s)}else if(t.id==='ky'){ky=t.value;t.blur();draw()}else if(t.id==='who'){who=t.value;t.blur();draw()}else if(['fs','fh','fn','dp','tt'].includes(t.id)){lim=60;draw()}});
+document.addEventListener('change',x=>{const t=x.target;if(t.id==='tep'){chonTep(t.files[0]);t.value='';return}if(t.dataset.mv){const s=t.value;t.blur();move(t.dataset.mv,s)}else if(t.id==='ky'){ky=t.value;t.blur();draw()}else if(t.id==='who'){who=t.value;t.blur();draw()}else if(['fs','fh','fn','dp','tt'].includes(t.id)){lim=60;draw()}});
 document.addEventListener('input',x=>{if(['q','dq','tq'].includes(x.target.id)){lim=60;draw()}});
 let drag=null;
 document.addEventListener('dragstart',x=>{const c=x.target.closest?.('.dc');if(c){drag=c.dataset.id;x.dataTransfer.setData('text/plain',drag)}});
