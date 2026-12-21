@@ -78,7 +78,7 @@ export async function moTrang(C) {
   const ghi = C.ghiChu || 'Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.';
   if (coQuy) st.querySelector('.chu').innerHTML = `<i style="background:#16874a"></i>Còn hàng<i style="background:#f2b705"></i>Check admin<i style="background:#8f9499"></i>Đã bán<i style="background:#fff;border:1px solid #b9bdc1"></i>Chưa có trong bảng hàng<br><span>${ghi}</span>`;
   else { const ds = [...new Set(Object.values(CAN).map(c => c.loai))].filter(l => MAU_LOAI[l]).sort((a, b) => Object.keys(MAU_LOAI).indexOf(a) - Object.keys(MAU_LOAI).indexOf(b));
-    st.querySelector('.chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${tenLoai(l)}`).join('') + `<br><span>Màu theo loại căn (chưa có bảng hàng). ${ghi}</span>` }
+    st.querySelector('.chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${tenLoai(l)}`).join('') + `<br><span>${C.matTien ? 'Mặt ngoài tòa ốp ảnh phối cảnh chủ đầu tư; màu theo loại căn hiện trên mặt bằng khi chọn tầng (chưa có bảng hàng).' : 'Màu theo loại căn (chưa có bảng hàng).'} ${ghi}</span>` }
   $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t]}</button>`).join('');
   const S = { t: '', f: null, ma: null }; let S3 = null;
   // ---- cột tầng ----
