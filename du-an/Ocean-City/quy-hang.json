@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "14:31 21/12/2026",
+"updated": "16:56 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -683,19 +683,21 @@
 },
 "KĐ7-102": {
 "src": [
-"SSM"
+"SSM",
+"Tân Thời Đại"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
 "dtxd": "355.9",
 "tcbg": "Thô",
+"huong": "Tây Nam",
 "gia": 23791563965,
 "bg": {
 "tttd": 21402834340,
 "tts": 19790034570,
 "vay": 22155474220
 },
-"quy": "Độc quyền SSM"
+"quy": "Độc quyền SSM, Tân Thời Đại"
 },
 "KĐ7-106": {
 "src": [
