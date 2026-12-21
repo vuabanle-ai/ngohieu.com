@@ -3,7 +3,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=2').then(r => r.json());
+const D = await fetch('du-lieu.json?v=3').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map); map.attributionControl.setPrefix(false);
@@ -12,11 +12,11 @@ map.createPane('qh').style.zIndex = 340; map.createPane('mb').style.zIndex = 350
 
 let dam = .9, nen = 'sb', chon = null, toa = null, dau = 0;
 for (const k of KHU) {
-  k.o = L.imageOverlay(k.lop + '?v=2', k.khung, { pane: 'mb', opacity: dam, alt: 'Mặt bằng phân lô ' + k.t });
+  k.o = L.imageOverlay(k.lop + '?v=3', k.khung, { pane: 'mb', opacity: dam, alt: 'Mặt bằng phân lô ' + k.t });
   k.p = L.polygon(k.vien.map(v => [v]), { color: '#ffd34d', weight: 1.6, opacity: .9, fillColor: '#fff', fillOpacity: .01 }).on('click', () => mo(k.id));
   k.n = L.tooltip({ permanent: true, direction: 'center', className: 'ku', interactive: true }).setLatLng(k.c).setContent(esc(k.t.replace(/^(Biệt thự|Nhà phố) (?!Đảo)/, ''))).on('click', () => mo(k.id, 1));
 }
-const QH = L.imageOverlay(D.qh.lop + '?v=2', D.qh.khung, { pane: 'qh', opacity: .85, alt: 'Bản vẽ quy hoạch của chủ đầu tư' });
+const QH = L.imageOverlay(D.qh.lop + '?v=3', D.qh.khung, { pane: 'qh', opacity: .85, alt: 'Bản vẽ quy hoạch của chủ đầu tư' });
 const nhan = (ds, cls, o = {}) => L.layerGroup(ds.map(t => { const x = L.tooltip({ permanent: true, direction: 'center', className: cls, interactive: !!o.bam }).setLatLng(t.c).setContent(esc(t.t)); if (o.bam) x.on('click', () => moT(t)); return x }));
 const bay = t => map.setView(t.c, t.mb ? (innerWidth < 600 ? 17.25 : 17.75) : Math.max(map.getZoom(), 18));
 const TOA = L.layerGroup(D.toa.flatMap(t => {
@@ -37,7 +37,7 @@ $('#br').onclick = toan; doi('sb');
 
 // ---------- thẻ khu
 const ten = a => ({ 'dao-jade': 'Đảo Jade', 'dao-sapphire': 'Đảo Sapphire', 'dao-topaz': 'Đảo Topaz', 'dao-asteria': 'Đảo Asteria', 'dao-emerald': 'Đảo Emerald', 'dao-starlight': 'Đảo Starlight' }[a]);
-const nutAnh = k => k.anh.map(a => `<button type="button" data-z="goc/${a}.jpg?v=2" data-t="Mặt bằng ${esc(ten(a) || k.t)}">Mặt bằng ${esc(ten(a) || 'phân lô')}</button>`).join('');
+const nutAnh = k => k.anh.map(a => `<button type="button" data-z="goc/${a}.jpg?v=3" data-t="Mặt bằng ${esc(ten(a) || k.t)}">Mặt bằng ${esc(ten(a) || 'phân lô')}</button>`).join('');
 const nutMB = (t, n) => t.mb.slice(0, n).map((m, i) => `<button type="button" data-mb="${t.id}" data-i="${i}">${esc(m[1])}</button>`).join('');
 function the() {
   const k = chon;
@@ -57,7 +57,7 @@ function luoiT(t) {
   $('#dsCH').innerHTML = t.mb.map((m, i) => `<button type="button" class="anh" data-mb="${t.id}" data-i="${i}"><img src="can-ho/nho/${m[0]}.webp" ${anhMB(m[0], m[2])} width="${m[2]}" height="${m[3]}" loading="lazy" alt="Mặt bằng căn hộ ${esc(t.t)} Ecopark, ${esc(m[1])}"><span>${esc(m[1])}</span></button>`).join('');
 }
 luoiT(D.toa.find(t => t.id === 'sky-oasis'));
-$('#dsMB').innerHTML = KHU.flatMap(k => k.anh.map(a => `<button type="button" class="anh" data-z="goc/${a}.jpg?v=2" data-t="Mặt bằng ${esc(ten(a) || k.t)}"><img src="goc/nho/${a}.webp?v=2" data-net="goc/${a}.jpg?v=2" loading="lazy" alt="Mặt bằng phân lô ${esc(ten(a) || k.t)} Ecopark"><span>${esc(ten(a) || k.t)}</span></button>`)).join('');
+$('#dsMB').innerHTML = KHU.flatMap(k => k.anh.map(a => `<button type="button" class="anh" data-z="goc/${a}.jpg?v=3" data-t="Mặt bằng ${esc(ten(a) || k.t)}"><img src="goc/nho/${a}.webp?v=3" data-net="goc/${a}.jpg?v=3" loading="lazy" alt="Mặt bằng phân lô ${esc(ten(a) || k.t)} Ecopark"><span>${esc(ten(a) || k.t)}</span></button>`)).join('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-khu]'); if (b) mo(b.dataset.khu, 1); const x = e.target.closest('[data-toa]'); if (x) luoiT(D.toa.find(t => t.id === x.dataset.toa)) });
 
 // ---------- phóng to bản vẽ
