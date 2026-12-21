@@ -297,13 +297,19 @@ const towers = []; let catTang = () => {};
     if (M) { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + M.cx) / M.w, 1 - (p.getZ(i) + M.cy) / M.h) } return g };
   // vẽ mặt bằng tầng: ốp mặt bằng bố trí nội thất từng căn của CĐT (mb-toa/lay-*.webp), căn còn hàng tô xanh, số căn in to để đọc được từ trên cao
   // dùng chung cho mái và cho mặt cắt tầng: B là bộ khung căn (mb-alumi.json), src là ảnh bố trí nội thất ốp lên, av là tập căn còn hàng, lk là tập căn khớp lọc
-  const veMB = (M, B, src, av, lk) => { const S = small ? 1500 : 2200, cn = document.createElement('canvas'); cn.width = S; cn.height = Math.round(S * M.h / M.w); const g = cn.getContext('2d'), CW = cn.width, CH = cn.height, pm = CW / M.w;
+  const veMB = (M, B, src, av, lk, pre) => { const S = small ? 1500 : 2200, cn = document.createElement('canvas'); cn.width = S; cn.height = Math.round(S * M.h / M.w); const g = cn.getContext('2d'), CW = cn.width, CH = cn.height, pm = CW / M.w;
     const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const draw = im => { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, CW, CH);
       for (const [n, u] of Object.entries(B.units)) { if (!u.p) continue; g.beginPath(); u.p.forEach(([x, y], i) => i ? g.lineTo(x * CW, y * CH) : g.moveTo(x * CW, y * CH)); g.closePath(); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#ffb4a8' : '#8fdcb0') : '#efe9dd'; g.fill() }
       if (im) { g.globalCompositeOperation = 'multiply'; g.drawImage(im, 0, 0, CW, CH); g.globalCompositeOperation = 'source-over' }
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(pm * 2.6)}px "Be Vietnam Pro",Arial,sans-serif`;
-      for (const [n, u] of Object.entries(B.units)) { g.lineWidth = pm * .5; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.85)'; g.strokeText(n, u.c[0] * CW, u.c[1] * CH); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#a3140c' : '#0b5a30') : '#3a3d42'; g.fillText(n, u.c[0] * CW, u.c[1] * CH) }
+      for (const [n, u] of Object.entries(B.units)) { const tx = pre ? pre + n : n, cx = u.c[0] * CW, cy = u.c[1] * CH; let fs = pm * 2.6, rot = 0;
+        if (pre && u.p) {   // mã đầy đủ tòa-tầng-căn in thẳng lên căn (anh Hiếu yêu cầu 21/12/2026): co chữ cho vừa căn, căn hẹp thì xoay dọc theo chiều dài căn
+          const xs = u.p.map(q => q[0] * CW), ys = u.p.map(q => q[1] * CH), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
+          fs = pm * 2.2; g.font = `800 ${fs}px "Be Vietnam Pro",Arial,sans-serif`; const tw = g.measureText(tx).width, a = fs * Math.min(1, bw * .9 / tw), b = fs * Math.min(1, bh * .9 / tw);
+          if (b > a * 1.15) { fs = b; rot = -Math.PI / 2 } else fs = a }
+        g.font = `800 ${Math.round(fs)}px "Be Vietnam Pro",Arial,sans-serif`; g.save(); g.translate(cx, cy); g.rotate(rot);
+        g.lineWidth = fs * .2; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText(tx, 0, 0); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#a3140c' : '#0b5a30') : '#3a3d42'; g.fillText(tx, 0, 0); g.restore() }
       t.needsUpdate = true };
     draw(); if (src) { const im = new Image(); im.onload = () => draw(im); im.src = src + '?v=2' } return t };
   const planTex = (M, toa) => veMB(M, MB0[M.pk], M.net, new Set(Object.entries(ALM_AV).filter(([c, q]) => c.startsWith(toa + '-') && (toa !== 'A3' || parseInt(q.tang) >= 18)).map(([c]) => c.split('.')[1])));
@@ -331,7 +337,7 @@ const towers = []; let catTang = () => {};
     const T = toa && f && towers.find(t => t.toa === toa); if (!T || !T.hasPlan) return; const M = T.M;
     const nT = tnum(f), yF = 6 + nT * FH, pk = toa === 'A3' ? (nT >= 18 ? 'A3c' : 'A3') : M.pk, B = MB0[pk]; if (!B) return;
     const av = new Set(Object.keys(ALM_AV).filter(c => c.startsWith(`${toa}-${f}.`)).map(c => c.split('.')[1])), lk = LCtap ? new Set([...av].filter(n => LCtap.has(`${toa}-${f}.${n}`))) : null;
-    const tk = key; if (!texCat[tk]) texCat[tk] = veMB(M, B, pk === M.pk ? M.net : B.img, av, lk);
+    const tk = key; if (!texCat[tk]) texCat[tk] = veMB(M, B, pk === M.pk ? M.net : B.img, av, lk, `${toa}-${f}-`);
     const g = new THREE.Group(), add = m => { m.userData.tower = towers.indexOf(T); g.add(m); return m };
     add(new THREE.Mesh(walls(M.o, 8, yF, (yF - 8) / (HT - 8) * FL / 32), GLASS));
     for (const r of [13, 26]) if (6 + r * FH + 1.2 < yF - 1) add(new THREE.Mesh(walls(T.big, 6 + r * FH - 1.2, 6 + r * FH + 1.2, 1), RED));
@@ -420,17 +426,18 @@ function bhRenderTang() {
   let h = bhTangBar();
   if (!P) { $('bhB').innerHTML = h + `<p class="mbn">Chưa có mặt bằng tầng tòa ${bhToa}.</p>`; return }
   const cans = Object.keys(P.units).sort((a, b) => cnum(a) - cnum(b)), nAv = cans.filter(n => avOf(t, n)).length;
-  h += `<div class="mbh"><b>Tầng ${t} · tòa ${bhToa}</b><span class="pt"><small>${nAv ? nAv + ' căn còn hàng' : 'Không còn căn trên bảng hàng'} · ${cans.length} căn/tầng</small></span></div>
+  const mb2 = innerWidth < 700;   // màn rộng: mặt bằng tầng đã cắt thẳng trên sa bàn 3D kèm mã căn, không vẽ lại trong bảng (anh Hiếu yêu cầu 21/12/2026)
+  h += `<div class="mbh"><b>Tầng ${t} · tòa ${bhToa}</b><span class="pt"><small>${nAv ? nAv + ' căn còn hàng' : 'Không còn căn trên bảng hàng'} · ${cans.length} căn/tầng</small></span></div>` + (mb2 ? `
   <div class="tgw"><img src="${P.img}" alt="Mặt bằng tầng ${t} tòa ${bhToa} Alumi" width="${P.w}" height="${P.h}"><svg viewBox="0 0 1 1" preserveAspectRatio="none">`
     + cans.map(n => { const u = P.units[n]; return u.p ? `<polygon data-u="${n}" class="${avOf(t, n) ? 'av' : 'kh'}${lk(`${bhToa}-${t}.${n}`) ? ' lk' : ''}${bhSelN === n ? ' on' : ''}" points="${u.p.map(q => q.join(',')).join(' ')}"><title>${maC(n)}</title></polygon>` : '' }).join('') + `</svg></div>
-  <p class="mbn">Khung xanh: căn còn trên bảng hàng (giá full). Căn khác: hiện không có trên bảng hàng đang theo dõi. Bấm căn để xem chi tiết.${P.note ? ' ' + P.note : ''}</p>`;
+  <p class="mbn">Khung xanh: căn còn trên bảng hàng (giá full). Căn khác: hiện không có trên bảng hàng đang theo dõi. Bấm căn để xem chi tiết.${P.note ? ' ' + P.note : ''}</p>` : `<p class="mbn">Mặt bằng tầng ${t} hiện trên sa bàn, mã căn in trên từng căn. Căn còn hàng tô xanh. Bấm căn trên sa bàn hoặc trong bảng dưới để xem chi tiết.${P.note ? ' ' + P.note : ''}</p>`);
   if (bhSelN) { const q = avOf(t, bhSelN), s = st(bhSelN), u = P.units[bhSelN], hd = u && u.hdmb ? `${bhToa}-${t}-${u.hdmb}` : '';
     h += `<div class="bhd${q ? '' : ' kh'}"><b>${maC(bhSelN)}</b><span>${[q ? q.loai : s.loai, (q && q.dt || s.dt) ? (q && q.dt || s.dt) + ' m²' : '', (q && q.huong || s.huong) ? 'hướng ' + (q && q.huong || s.huong) : '', (q && q.view || s.view) ? 'view ' + (q && q.view || s.view) : ''].filter(Boolean).join(' · ') || 'Bảng hàng chưa ghi thông số căn này'}</span>${q ? `<em>${ty(q.gia)}</em>` : '<em class="kh">Không có trên bảng hàng đang theo dõi</em>'}${hd ? `<small>Mã căn theo HĐMB: ${hd}</small>` : ''}</div>` }
   h += `<div class="grid tgt"><table><thead><tr><th>Căn</th><th>Loại</th><th>DT (m²)</th><th>Hướng</th><th>View</th><th>Giá full</th></tr></thead><tbody>`
     + cans.map(n => { const q = avOf(t, n), s = st(n); return `<tr data-u="${n}" class="${q ? 'av' : 'kh'}${lk(`${bhToa}-${t}.${n}`) ? ' lk' : ''}${bhSelN === n ? ' on' : ''}"><th>${maC(n)}</th><td>${q ? q.loai : s.loai || '–'}</td><td>${q && q.dt || s.dt || '–'}</td><td>${q && q.huong || s.huong || '–'}</td><td>${q && q.view || s.view || '–'}</td><td>${q ? `<b>${ty(q.gia)}</b>` : '<span>không có</span>'}</td></tr>` }).join('')
     + `</tbody></table></div><p class="mbn">Loại, diện tích, hướng, view của căn không còn hàng lấy theo cùng cột căn trên bảng hàng; ô "–" là bảng hàng chưa ghi. Giá full gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH. Danh sách tầng theo mã tầng trên bảng hàng.</p>`;
   $('bhB').innerHTML = h;
-  const wr = $('bhB').querySelector('.tgw'), img = wr.querySelector('img'); if (bhRO) bhRO.disconnect(); if (!window.NhanNgoai) return;
+  const wr = $('bhB').querySelector('.tgw'); if (bhRO) { bhRO.disconnect(); bhRO = null } if (!wr || !window.NhanNgoai) return; const img = wr.querySelector('img');
   const N = NhanNgoai.tao(wr, { chon: n => { bhSelN = n; bhRender() }, xa: 18, le: 2 });
   N.dat(bhToa + t + bhSelN + (LCtap ? [...LCtap].join() : ''), cans.filter(n => P.units[n].p).map(n => { const q = avOf(t, n), s = st(n), dt = q && q.dt || s.dt; return { ma: n, ten: maC(n), phu: [dt ? dt + ' m²' : '', q ? ty(q.gia) : ''].filter(Boolean).join(' · '), tt: q && (!LCtap || lk(`${bhToa}-${t}.${n}`)) ? 'con' : '', on: bhSelN === n, uu: bhSelN === n ? 5 : lk(`${bhToa}-${t}.${n}`) ? 4.5 : q ? 4 : 1, p: P.units[n].p.map(p => [p[0] * P.w, p[1] * P.h]) } }));
   const xep = () => { if (!img.clientWidth) return; const k = img.clientWidth / P.w; N.xep(p => [img.offsetLeft + p[0] * k, img.offsetTop + p[1] * k]) };
