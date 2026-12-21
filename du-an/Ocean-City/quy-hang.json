@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:01 21/12/2026",
+"updated": "10:16 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6917,54 +6917,6 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
-"SB-145": {
-"src": [
-"5S",
-"SSM",
-"Tân Hương Phát",
-"VHS",
-"Đất Việt"
-],
-"loai": "Shophouse",
-"dt": "163.8",
-"dtxd": "427.2",
-"tcbg": "Thô có thang",
-"huong": "ĐB-TN",
-"gia": 26013208481,
-"bg": {
-"tts": 20845000000,
-"vay": 23338000000
-},
-"quy": "Độc quyền Tân Hương Phát",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 25063858247,
-"tcbg": "Shophouse"
-},
-{
-"src": "SSM",
-"gia": 25063858247,
-"tcbg": "Shophouse"
-},
-{
-"src": "5S",
-"gia": 25063858247,
-"tcbg": "Shophouse"
-},
-{
-"src": "VHS",
-"gia": 25063858247,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Tân Hương Phát",
-"gia": 25063858247,
-"tcbg": "Thô có thang"
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MD Land, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Thời Đại, VSL bôi đỏ"
-},
 "SB-25": {
 "src": [
 "5S",
@@ -12141,6 +12093,15 @@
 "gia": 27633757184,
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"SB-145": {
+"since": "21/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Bighomes, Home Plus, MD Land, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VSL",
+"loai": "Shophouse",
+"dt": "163.8",
+"dtxd": "427.2",
+"tcbg": "Thô có thang",
+"gia": 25063858247
 },
 "SB-227": {
 "since": "17/12/2026",
