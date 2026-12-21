@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "08:56 21/12/2026",
+"updated": "13:41 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -192,30 +192,13 @@
 },
 "AS50-42": {
 "src": [
-"KHP",
-"Newstarland"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "80",
 "dtxd": "150.4",
 "tcbg": "Giãn xây",
-"gia": 8249187311,
-"bg": {
-"tttd": 8214000000,
-"tts": 7701000000,
-"vay": 8454000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 8119395038
-},
-{
-"src": "Newstarland",
-"gia": 8249187311
-}
-]
 },
 "AS50-51": {
 "src": [
@@ -526,57 +509,23 @@
 },
 "AS54-35": {
 "src": [
-"KHP",
-"Newstarland"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "188.3",
 "tcbg": "Giãn xây",
-"gia": 7858359343,
-"bg": {
-"tttd": 7827000000,
-"tts": 7371000000,
-"vay": 8040000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 7759613468
-},
-{
-"src": "Newstarland",
-"gia": 7858359343
-}
-]
 },
 "AS54-37": {
 "src": [
-"KHP",
-"Newstarland"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "185.4",
 "tcbg": "Giãn xây",
-"gia": 7830599334,
-"bg": {
-"tttd": 7800000000,
-"tts": 7343000000,
-"vay": 8013000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 7731859833
-},
-{
-"src": "Newstarland",
-"gia": 7830599334
-}
-]
 },
 "AS54-45": {
 "src": [
@@ -1396,30 +1345,13 @@
 },
 "AS73-15": {
 "src": [
-"KHP",
-"Newstarland"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
-"gia": 7804511774,
-"bg": {
-"tttd": 7774000000,
-"tts": 7328000000,
-"vay": 7982000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 7707493480
-},
-{
-"src": "Newstarland",
-"gia": 7804511774
-}
-]
 },
 "AS73-16": {
 "src": [
@@ -1444,30 +1376,13 @@
 },
 "AS73-21": {
 "src": [
-"KHP",
-"Newstarland"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
-"gia": 7804511774,
-"bg": {
-"tttd": 7774000000,
-"tts": 7328000000,
-"vay": 7982000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 7707493480
-},
-{
-"src": "Newstarland",
-"gia": 7804511774
-}
-]
 },
 "AS73-22": {
 "src": [
@@ -3511,30 +3426,13 @@
 },
 "TL12-79": {
 "src": [
-"KHP",
-"Newstarland"
+"KHP"
 ],
 "loai": "Liền kề góc",
 "dt": "72",
 "dtxd": "198.1",
 "tcbg": "Thô",
-"gia": 10607591081,
-"bg": {
-"tttd": 10025000000,
-"tts": 9272000000,
-"vay": 10377000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 10380761751
-},
-{
-"src": "Newstarland",
-"gia": 10607591081
-}
-]
 },
 "TL12-87": {
 "src": [
@@ -6962,34 +6860,6 @@
 "quy": "Độc quyền VSR",
 "why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky bôi đỏ"
 },
-"TL8-26": {
-"src": [
-"KHP",
-"Newstarland"
-],
-"loai": "Liền kề",
-"dt": "70",
-"dtxd": "225.3",
-"tcbg": "Thô",
-"gia": 7994739180,
-"bg": {
-"tttd": 7555000000,
-"tts": 6986000000,
-"vay": 7820000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "KHP",
-"gia": 7858460777
-},
-{
-"src": "Newstarland",
-"gia": 7994739180
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
-},
 "TL9-53": {
 "src": [
 "Newstarland"
@@ -10373,6 +10243,15 @@
 "loai": "Liền kề",
 "dt": "50",
 "tcbg": "Thô"
+},
+"TL8-26": {
+"since": "21/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8711015295
 },
 "TL8-28": {
 "since": "16/12/2026",
