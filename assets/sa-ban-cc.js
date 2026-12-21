@@ -4,7 +4,7 @@
 // Dữ liệu hinh-3d.json (mét, x sang đông, z sang nam, gốc ở `tam` web mercator):
 //   { tam: [mx, my], lat, ranh: [[x, z]…], duong: [{ ten, p: [x, z], g }],
 //     tang: { h1: 5.4, h: 3.3, n: 25 },                                   // cao tầng 1, cao tầng điển hình, số tầng (minh họa nếu chủ đầu tư không công bố)
-//     toa: { MA: { ten: ['TÒA T1', '25 tầng'], vien: [[x, z]…], n?: 25,     // vien: khối tòa trên mặt đất
+//     toa: { MA: { ten: ['TÒA T1', '25 tầng'], vien: [[x, z]…], n?: 25,     // vien: khối tòa (tầng trên cùng); vienT?: [{ t: [1, 2, …], p: [[x, z]…] }] khối riêng cho các tầng dưới khi tòa giật cấp
 //                  nhom: [{ t: [4, 5, …], mb: 'khoa ảnh mặt bằng', o: [{ c: '01', l: '2PN', p: [[x, z]…] }],
 //                           op?: { w, h, m: [a, b, c, d, e, f] } }] } } }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
@@ -117,7 +117,8 @@ export function taoSaBan(box, H, o = {}) {
   for (const [ma, t] of Object.entries(H.toa)) {
     const g = new THREE.Group(); scene.add(g); const n = t.n || NT0, p = t.vien, tang = [], hop = {};
     for (let f = 1; f <= n; f++) {
-      const m = new THREE.Mesh(dung(p, cao(f)), [M.top, f <= DE ? M.de : M.tang]); m.position.y = yS(f); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
+      const pf = ((t.vienT || []).find(x => x.t.includes(f)) || {}).p || p;   // vienT: khối tầng khác viền tòa (tòa giật cấp)
+      const m = new THREE.Mesh(dung(pf, cao(f)), [M.top, f <= DE ? M.de : M.tang]); m.position.y = yS(f); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
       const nh = (t.nhom || []).find(x => x.t.includes(f)); if (!nh) continue;
       hop[f] = nh.o.map(u => { const id = maCan(ma, f, u.c), pr = noRa(u.p, .12);
         const me = new THREE.Mesh(dung(pr, cao(f) + .04), [MT.na, M.tang]); me.position.y = yS(f) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);

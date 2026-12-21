@@ -217,3 +217,8 @@
 - KHÔNG ghi tên nhân sự, khách hàng vào mã nguồn (kho công khai). Danh sách đội sales nhập ở thẻ Nhân sự của CRM, nút "Xem thay đổi" đưa sang Văn phòng ảo.
 - Số điện thoại khách hiện trong CRM là ngoại lệ của mục "Không hiện số điện thoại": trang nội bộ, phải đăng nhập.
 - Khách rác (21/12/2026): `status: 'rac'` + `lydo` (mảng RAC). Đánh dấu thì đóng việc đang mở; danh sách khách mặc định không hiện rác; Tổng quan có tỷ lệ rác theo nguồn. Khách đang có giao dịch thì không đánh dấu rác được.
+
+## Ecopark Sky Forest: sa bàn 3D (21/12/2026)
+- Trang du-an/Ecopark-Hung-Yen/sky-forest/ dùng trang-cc.js + sa-ban-cc.js: 3 tòa SF1, SF2, SF3, mặt bằng từng tầng (can-ho/skyforest-sf*.webp) ốp lên sàn. Dựng bằng các script trong tools/ecopark-3d/ (xem DOC.md). Mã căn SF1-15A-08A; tên tầng đúng sơ đồ (05A, 08A, 12A, 15A, 18A; không có tầng 4, 7, 13, 14, 17).
+- sa-ban-cc.js có thêm `vienT` cho tòa giật cấp (SF1 tầng 22–29 chỉ còn cánh tây).
+- Haven Park H1, H2 chưa dựng 3D: mặt bằng "tầng điển hình" không ghi áp dụng cho tầng nào.

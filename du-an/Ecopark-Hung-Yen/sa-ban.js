@@ -3,7 +3,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=5').then(r => r.json());
+const D = await fetch('du-lieu.json?v=6').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map); map.attributionControl.setPrefix(false);
@@ -53,7 +53,7 @@ $('#dsKhu').innerHTML = KHU.map(k => `<article><h3>${esc(k.t)}</h3><p><b>${esc(k
 const anhMB = (u, w) => `srcset="can-ho/nho/${u}.webp ${Math.min(760, w)}w, can-ho/${u}.webp ${w}w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 400px"`;
 function luoiT(t) {
   $('#dsToa').innerHTML = D.toa.map(x => `<button type="button" data-toa="${x.id}" aria-pressed="${x === t}" class="${x === t ? 'on' : ''}">${esc(x.t)}</button>`).join('');
-  $('#toaG').textContent = t.g;
+  $('#toaG').innerHTML = esc(t.g) + (t.d3 ? ` <a href="${t.d3}"><b>Xem sa bàn 3D ${esc(t.t)} từng tầng, từng căn</b></a>` : '');
   $('#dsCH').innerHTML = t.mb.map((m, i) => `<button type="button" class="anh" data-mb="${t.id}" data-i="${i}"><img src="can-ho/nho/${m[0]}.webp" ${anhMB(m[0], m[2])} width="${m[2]}" height="${m[3]}" loading="lazy" alt="Mặt bằng căn hộ ${esc(t.t)} Ecopark, ${esc(m[1])}"><span>${esc(m[1])}</span></button>`).join('');
 }
 luoiT(D.toa.find(t => t.id === 'sky-oasis'));
