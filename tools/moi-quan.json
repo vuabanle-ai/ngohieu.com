@@ -11,7 +11,8 @@
   "khu": "ecopark",
   "n": "Nagomi – Nhà hàng Nhật",
   "w": "https://www.facebook.com/Nagomi.japanese168",
-  "tt": "da-gui 2026-12-11"
+  "tt": "da-gui 2026-12-11",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "ep-ab-sushi",
@@ -25,7 +26,8 @@
   "khu": "ecopark",
   "n": "Charming Hanoi",
   "w": "https://www.facebook.com/Charminghanoiecopark",
-  "tt": "da-gui 2026-12-11"
+  "tt": "da-gui 2026-12-11",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "ep-the-island",
@@ -67,7 +69,9 @@
   "khu": "ecopark",
   "n": "Bonchon Ecopark",
   "w": "https://www.facebook.com/Bonchon.ecopark/",
-  "tt": "da-gui 2026-12-11"
+  "tt": "da-gui 2026-12-11",
+  "tl": "cam-on 2026-12-21",
+  "cn": "can-anh: quán nhờ liên hệ qua số điện thoại quán để trong khung chat"
  },
  {
   "id": "ep-my-tuong-vien",
@@ -81,14 +85,16 @@
   "khu": "ecopark",
   "n": "Yi He Tang Ecopark",
   "w": "https://www.facebook.com/yihetangecopark",
-  "tt": "da-gui 2026-12-11"
+  "tt": "da-gui 2026-12-11",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "ep-hoang-beo",
   "khu": "ecopark",
   "n": "Bánh tráng Hoàng Bèo – Ecopark",
   "w": "https://www.facebook.com/banhtranghoangbeoecopark",
-  "tt": "da-gui 2026-12-11"
+  "tt": "da-gui 2026-12-11",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "ep-hai-san-bong-lau",
@@ -102,7 +108,8 @@
   "khu": "ecopark",
   "n": "The Garden Bistro",
   "w": "https://www.facebook.com/TheGarden.Bistro.Ecopark",
-  "tt": "da-gui 2026-12-16"
+  "tt": "da-gui 2026-12-16",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "ep-them-di",
@@ -137,14 +144,16 @@
   "khu": "ecopark",
   "n": "AMI COFFEE",
   "w": "https://www.facebook.com/amicoffee.eco",
-  "tt": "da-gui 2026-12-16"
+  "tt": "da-gui 2026-12-16",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-aftertaste-coffee-lab",
   "khu": "ecopark",
   "n": "Aftertaste Coffee Lab",
   "w": "https://www.facebook.com/aftertaste.coffeelab",
-  "tt": "da-gui 2026-12-16"
+  "tt": "da-gui 2026-12-16",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-bami-bread-ecopark",
@@ -210,7 +219,9 @@
   "n": "Cat’s Lounge",
   "w": "https://www.facebook.com/catslounge.ecopark",
   "tt": "da-gui 2026-12-18",
-  "ghi": "14/12: ghi da-gui nhung chua thay tin moi trong khung chat, gui lai"
+  "ghi": "14/12: ghi da-gui nhung chua thay tin moi trong khung chat, gui lai",
+  "tl": "cam-on 2026-12-21",
+  "cn": "2026-12-21: thêm 6 ảnh đồ uống, không gian"
  },
  {
   "id": "gm-chuon-chuon-bep",
@@ -238,7 +249,8 @@
   "khu": "ecopark",
   "n": "Cơm Gà Hội An - Chuẩn Vị Phố Cổ",
   "w": "https://www.facebook.com/comgahoianecopark",
-  "tt": "da-gui 2026-12-14"
+  "tt": "da-gui 2026-12-14",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-com-nieu-meat24-ecopark",
@@ -259,7 +271,8 @@
   "khu": "ecopark",
   "n": "De chiu café",
   "w": "https://www.facebook.com/dechiu.vn",
-  "tt": "da-gui 2026-12-14"
+  "tt": "da-gui 2026-12-14",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-eggyolk-coffee",
@@ -287,21 +300,25 @@
   "khu": "ecopark",
   "n": "GU Nướng Ecopark",
   "w": "https://www.facebook.com/profile.php?id=61595243112552",
-  "tt": "da-gui 2026-12-14"
+  "tt": "da-gui 2026-12-14",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-happy-eco-coffee",
   "khu": "ecopark",
   "n": "Happy Eco Coffee",
   "w": "https://www.facebook.com/happyeco.ecopark",
-  "tt": "da-gui 2026-12-14"
+  "tt": "da-gui 2026-12-14",
+  "tl": "cam-on 2026-12-21",
+  "cn": "2026-12-21: quán báo đã dừng hoạt động, web không còn mục quán này nên không phải sửa"
  },
  {
   "id": "gm-hilltop-cafe",
   "khu": "ecopark",
   "n": "Hilltop cafe",
   "w": "https://www.facebook.com/HillTopCafeEcopark",
-  "tt": "da-gui 2026-12-18"
+  "tt": "da-gui 2026-12-18",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-hai-san-da-bien",
@@ -315,21 +332,26 @@
   "khu": "ecopark",
   "n": "Lẩu Bò Hạnh Phúc Ecopark",
   "w": "https://www.facebook.com/laubohanhphucecopark",
-  "tt": "da-gui 2026-12-18"
+  "tt": "da-gui 2026-12-18",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-lau-gach-tom-song-eco",
   "khu": "ecopark",
   "n": "Lẩu Gạch Tôm Sông Eco",
   "w": "https://www.facebook.com/profile.php?id=100063700802727",
-  "tt": "da-gui 2026-12-18"
+  "tt": "da-gui 2026-12-18",
+  "tl": "cam-on 2026-12-21",
+  "cn": "2026-12-21: thêm 6 ảnh món, món nổi bật, giá theo ảnh quán gửi"
  },
  {
   "id": "gm-lau-nhung-te-cay-ecopark",
   "khu": "ecopark",
   "n": "Lẩu Nhúng Tê Cay - Ecopark",
   "w": "https://www.facebook.com/profile.php?id=100087156167494",
-  "tt": "da-gui 2026-12-18"
+  "tt": "da-gui 2026-12-18",
+  "tl": "cam-on 2026-12-21",
+  "cn": "2026-12-21: quán báo đã đóng cửa, đánh dấu đóng cửa trên web"
  },
  {
   "id": "gm-lau-coc-tokbokki-cha-ca-han-quoc",
@@ -350,21 +372,27 @@
   "khu": "ecopark",
   "n": "Món Ngon Vị Quảng Ecopark",
   "w": "https://www.facebook.com/Monngonviquang6.3",
-  "tt": "da-gui 2026-12-18"
+  "tt": "da-gui 2026-12-18",
+  "tl": "cam-on 2026-12-21",
+  "cn": "2026-12-21: giờ mở cửa 7h-14h, 17h-21h, có ship, thêm 6 ảnh món"
  },
  {
   "id": "gm-ngon-vi-nha-ecopark",
   "khu": "ecopark",
   "n": "Ngon Vị Nhà Ecopark",
   "w": "https://www.facebook.com/Ngonvinhaecopark",
-  "tt": "da-gui 2026-12-18"
+  "tt": "da-gui 2026-12-18",
+  "tl": "cam-on 2026-12-21",
+  "cn": "can-anh: quán hỏi trang web sẽ sử dụng với mục đích gì"
  },
  {
   "id": "gm-nha-duyen-cafe",
   "khu": "ecopark",
   "n": "Nhà Duyên Cafe",
   "w": "https://www.facebook.com/nhaduyencafehomestay",
-  "tt": "da-gui 2026-12-18"
+  "tt": "da-gui 2026-12-18",
+  "tl": "cam-on 2026-12-21",
+  "cn": "can-anh: quán đã gửi ảnh, thông tin qua form đăng ký, nhờ kiểm tra đã nhận được chưa"
  },
  {
   "id": "gm-nha-hang-chay-thien-truc",
@@ -413,7 +441,8 @@
   "khu": "ecopark",
   "n": "Oho Coffee & Camping BBQ Ecopark",
   "w": "https://www.facebook.com/ohocoffeeecopark",
-  "tt": "da-gui 2026-12-19"
+  "tt": "da-gui 2026-12-19",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-olive-cafe",
@@ -427,7 +456,9 @@
   "khu": "ecopark",
   "n": "PhayaThai - Đồ Ăn Thái Lan",
   "w": "https://www.facebook.com/PHAYATHAIECOPARK",
-  "tt": "da-gui 2026-12-19"
+  "tt": "da-gui 2026-12-19",
+  "tl": "cam-on 2026-12-21",
+  "cn": "2026-12-21: thêm 4 ảnh món, không gian; địa chỉ ghi rõ Tầng 2"
  },
  {
   "id": "gm-pho-gan-chay-ecopark",
@@ -441,7 +472,8 @@
   "khu": "ecopark",
   "n": "Phở Thìn 13 Lò Đúc - cơ sở: KĐT Ecopark",
   "w": "https://www.facebook.com/phothinkdtecopark",
-  "tt": "da-gui 2026-12-19"
+  "tt": "da-gui 2026-12-19",
+  "tl": "cam-on 2026-12-21"
  },
  {
   "id": "gm-pho-ga-nguyet",
@@ -476,14 +508,14 @@
   "khu": "ecopark",
   "n": "Smile Garden café",
   "w": "https://www.facebook.com/profile.php?id=61570879530162",
-  "tt": ""
+  "tt": "loi: Facebook bao Khong the gui (21/12)"
  },
  {
   "id": "gm-tokyo-tantan-ramen-ecopark",
   "khu": "ecopark",
   "n": "TOKYO TANTAN RAMEN ECOPARK",
   "w": "https://www.facebook.com/tokyotantanramenecopark",
-  "tt": ""
+  "tt": "loi: Facebook bao Khong the gui (21/12)"
  },
  {
   "id": "gm-the-whisky-library",

@@ -1788,6 +1788,16 @@ window.NN_ND = {
 "台湾火锅，酱料·蔬菜·甜品自助台",
 "台湾鍋、ソース・野菜・デザートバー"
 ],
+"Lẩu tôm bầu 399k – 799k · cơm mâm gia đình 160k – 420k · mực chiên bơ tỏi 250k · cá lăng trộn hành tím 159k · rang cháy cạnh 99k · nộm xoài tôm thịt 89k · cơm rang thập cẩm 69k – 119k · cuốn mùa xuân 18k/cái (12/2026)": [
+"Shrimp and bottle gourd hotpot 399k – 799k · family set meal 160k – 420k · fried squid with garlic butter 250k · hemibagrus catfish with shallots 159k · crispy-edged pan-fried pork 99k · mango salad with shrimp and pork 89k · mixed fried rice 69k – 119k · spring rolls 18k each (12/2026)",
+"새우 박 전골 399k – 799k · 가족 한상 160k – 420k · 갈릭버터 오징어튀김 250k · 샬롯 메기무침 159k · 바삭한 돼지고기볶음 99k · 새우 돼지고기 망고샐러드 89k · 모둠 볶음밥 69k – 119k · 봄 월남쌈 개당 18k (2026/12)",
+"鲜虾葫芦火锅 399k – 799k · 家庭套餐 160k – 420k · 蒜香黄油炸鱿鱼 250k · 红葱拌鲶鱼 159k · 焦香煎猪肉 99k · 鲜虾猪肉芒果沙拉 89k · 什锦炒饭 69k – 119k · 春卷 每个18k (2026/12)",
+"海老とユウガオの鍋 399k – 799k · 家庭料理セット 160k – 420k · イカのガーリックバター揚げ 250k · ナマズの赤玉ねぎ和え 159k · 豚肉のカリカリ炒め 99k · 海老と豚肉のマンゴーサラダ 89k · 五目チャーハン 69k – 119k · 生春巻き 1本18k (2026/12)"],
+"Lẩu tôm bầu, cơm mâm gia đình, cá lăng trộn hành tím, mực chiên bơ tỏi, nộm xoài tôm thịt, cuốn mùa xuân, cơm rang thập cẩm, rang cháy cạnh": [
+"Shrimp and bottle gourd hotpot, family set meals, hemibagrus catfish with shallots, fried squid with garlic butter, mango salad with shrimp and pork, spring rolls, mixed fried rice, crispy-edged pan-fried pork",
+"새우 박 전골, 가족 한상, 샬롯 메기무침, 갈릭버터 오징어튀김, 새우 돼지고기 망고샐러드, 봄 월남쌈, 모둠 볶음밥, 바삭한 돼지고기볶음",
+"鲜虾葫芦火锅、家庭套餐、红葱拌鲶鱼、蒜香黄油炸鱿鱼、鲜虾猪肉芒果沙拉、春卷、什锦炒饭、焦香煎猪肉",
+"海老とユウガオの鍋、家庭料理セット、ナマズの赤玉ねぎ和え、イカのガーリックバター揚げ、海老と豚肉のマンゴーサラダ、生春巻き、五目チャーハン、豚肉のカリカリ炒め"],
 "Lẩu ốc 299k – 499k (12/2026)": [
 "Snail hotpot 299k – 499k (12/2026)",
 "달팽이 전골 29.9만~49.9만 동 (2026.12)",
