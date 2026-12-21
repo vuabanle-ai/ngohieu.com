@@ -3,6 +3,7 @@ import json,re,html,sys
 R='/home/claude/ngohieu.com/du-an/Ecopark-Hung-Yen/'
 def so(v): return '' if v is None else str(v).replace('.',',')
 def sinh(P,H):
+    import hashlib;P=dict(P,v=hashlib.md5(json.dumps(H,sort_keys=True).encode()).hexdigest()[:8])
     tpl=open(R+'haven-park/index.html').read()
     head=tpl[:tpl.index('<body')]
     head=re.sub(r'<title>.*?</title>',f'<title>{html.escape(P["title"])}</title>',head)
@@ -53,8 +54,8 @@ def sinh(P,H):
 </div>
 </div>
 <script type="module">
-import {{ moVung }} from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=1';
-await moVung({{ hinh: 'hinh-3d.json?v=1', thuMuc: 'mb/', dau: '{P['dau']}', ten3d: 'Sa bàn 3D {html.escape(P['ten'])} trên ảnh vệ tinh', TEN: {json.dumps(P['TEN'],ensure_ascii=False)}, goc: {json.dumps(P['goc'])} }});
+import {{ moVung }} from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=2';
+await moVung({{ hinh: 'hinh-3d.json?v={P.get("v",1)}', thuMuc: 'mb/', dau: '{P['dau']}', ten3d: 'Sa bàn 3D {html.escape(P['ten'])} trên ảnh vệ tinh', TEN: {json.dumps(P['TEN'],ensure_ascii=False)}, goc: {json.dumps(P['goc'])} }});
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=2"></script>

@@ -42,7 +42,7 @@ def trich(pdf,page,toa,labre=LAB,SC=1,clip=None):
     F=fills(p)
     if clip:
         cb=box(*clip);F=[x for x in F if cb.contains(x[1].representative_point()) or x[1].area>cb.area*.5]
-    words=p.get_text('words')
+    words=[(w[0],w[1],w[2],w[3],w[4].replace('–','-').replace('—','-'),w[5],w[6],w[7]) for w in p.get_text('words')]
     # "S3 - 15A" -> một chữ "S3-15A"
     gop=[];i=0;ws=sorted(words,key=lambda w:(w[5],w[6],w[7]))
     while i<len(ws):
@@ -54,8 +54,8 @@ def trich(pdf,page,toa,labre=LAB,SC=1,clip=None):
     if clip: words=[w for w in words if clip[0]<=(w[0]+w[2])/2<=clip[2] and clip[1]<=(w[1]+w[3])/2<=clip[3]]
     # nhãn căn: chữ nằm trong vòng tròn trắng nhỏ
     circ=[P for f,P,o in F if f==(1.0,1.0,1.0) and 300<P.area<2500 and abs(P.bounds[2]-P.bounds[0]-(P.bounds[3]-P.bounds[1]))<3]
-    bg=max(F,key=lambda a:a[1].area)[0]
-    cand=[(f,P) for f,P,o in F if f!=bg and sat(f)>0.04 and f!=(1.0,1.0,1.0) and P.area>2000*SC]
+    PA=W*Hh
+    cand=[(f,P) for f,P,o in F if P.area<PA*.25 and sat(f)>0.04 and f!=(1.0,1.0,1.0) and P.area>2000*SC]
     labs={}
     for w in words:
         t=w[4].strip()
@@ -65,7 +65,7 @@ def trich(pdf,page,toa,labre=LAB,SC=1,clip=None):
         elif not circ and any(P.contains(c) for f,P in cand): labs[t]=(c.x,c.y)
     # ô thông số: "R1-xx"
     info={}
-    pre=re.compile(r'^'+re.escape(toa)+r'-(\S+)$')
+    pre=re.compile(r'^(?:'+(toa if any(c in toa for c in '[|') else re.escape(toa))+r')-(\S+)$')
     for w in words:
         m=pre.match(w[4])
         if not m: continue
@@ -76,7 +76,7 @@ def trich(pdf,page,toa,labre=LAB,SC=1,clip=None):
         for v in ls:
             if cy is None or abs(v[1]-cy)>3: lines.append([]);cy=v[1]
             lines[-1].append(v[4])
-        L=[' '.join(l) for l in lines];cut=next((i for i,x in enumerate(L) if x.startswith(toa+'-')),len(L))
+        L=[' '.join(l) for l in lines];cut=next((i for i,x in enumerate(L) if pre.match(x.split()[0])),len(L))
         info[m.group(1)]=L[:cut]
     # khung căn: vùng màu (không trắng, không xám, không nền) chứa nhãn
     unit={}

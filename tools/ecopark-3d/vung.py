@@ -34,6 +34,8 @@ def dung(Z):
                     r['unit'][b]=[list(x) for x in P.exterior.coords[:-1]];del r['unit'][a]
                     r['labs'].pop(a,None)
             for k in pg.get('bo',[]): r['unit'].pop(k,None)
+            r['info'].update(pg.get('them',{}))
+            if len(r['info'])>=3: r['unit']={k:v for k,v in r['unit'].items() if k in r['info']}
             pages[pg['key']]=(pg,r)
         # trang ảnh (bản vẽ raster): khung căn lấy từ trang vector cùng bố cục ('tu'), ảnh khớp qua vị trí nhãn căn
         for pg in T['trang']:
@@ -57,7 +59,7 @@ def dung(Z):
             W,Hh=_I.open(pg['img']).size
             pages[pg['key']]=(dict(pg,pdf=sp['pdf'],clip=sp.get('clip'),anhf=f),dict(W=W,H=Hh,unit=unit,info=info,labs={}))
         # khung của từng tệp PDF -> khung trang chuẩn
-        fk=lambda pg:pg['pdf']+str(pg.get('clip'))
+        bo_tr=[];fk=lambda pg:pg['pdf']+str(pg.get('clip'))
         ref=T['ref'];pr,rr=pages[ref];kh={fk(pr):(lambda P:np.asarray(P,float))}
         for pg,r in pages.values():
             if fk(pg) in kh: continue
@@ -66,7 +68,11 @@ def dung(Z):
             for k,p in r['unit'].items():
                 k2=gr.get(goc(k))
                 if k2: A.append(Polygon(p).centroid.coords[0]);B.append(Polygon(rr['unit'][k2]).centroid.coords[0])
-            f,s=umeyama(A,B);kh[fk(pg)]=f;print(t,pg['key'],'khớp',len(A),'tỉ lệ',round(s,4))
+            f,s=umeyama(A,B);kh[fk(pg)]=f
+            e=np.sqrt(((f(A)-np.asarray(B))**2).sum(1).mean()) if len(A) else 1e9
+            sc_=np.sqrt(sum(Polygon(p).area for p in rr['unit'].values())/len(rr['unit']))
+            print(t,pg['key'],'khớp',len(A),'tỉ lệ',round(s,4),'sai số',round(e/sc_,3))
+            if len(A)<4 or e/sc_>0.15: print('   BỎ trang',pg['key']);bo_tr.append(pg['key'])
         # đặt trang chuẩn: khớp mái tòa trên ảnh vệ tinh rồi dời theo độ nghiêng ảnh về chân tòa
         tt=sum(float(so(rr['info'][k][-1] if False else [x for x in rr['info'][k] if re.search(r'm2|m²',x)][1]) or 0) for k in rr['unit'] if k in rr['info'])
         ap=sum(Polygon(p).area for k,p in rr['unit'].items() if k in rr['info'])
@@ -94,6 +100,7 @@ def dung(Z):
         print(t,'mái',round(v,2),'góc',ag,'cao',round(cao,1),'nghiêng px',lean.round(1),'s0',round(s0,4))
         nhom=[];vien=None;ds_all={}
         for key,(pg,r) in pages.items():
+            if key in bo_tr: continue
             o=[];polys={}
             for k,p in r['unit'].items():
                 q=Polygon(g2m(p,fk(pg))).buffer(0)
@@ -103,8 +110,13 @@ def dung(Z):
             if out.geom_type!='Polygon': out=max(out.geoms,key=lambda g:g.area)
             for k,q in polys.items():
                 inf=r['info'].get(k) or []
-                nums=[so(x) for x in inf if re.search(r'm2|m²',x) and not x.lower().startswith('sv')]
-                sv=[so(x) for x in inf if x.lower().startswith('sv')]
+                nums=[];sv=[]
+                for i_,x in enumerate(inf):
+                    if not re.search(r'm2|m²',x): continue
+                    v_=(re.findall(r'(\d+(?:[.,]\d+)?)\s*m',x) or [None])[-1]
+                    v_=v_.replace(',','.') if v_ else None
+                    if re.match(r'^(sv|-?G\b)',x,re.I) or (i_>0 and inf[i_-1].strip() in ('-G','G')): sv.append(v_)
+                    else: nums.append(v_)
                 loai=next((x for x in inf if not re.search(r'\d+(?:[.,]\d+)?\s*m',x)),'')
                 hg,vw='',''
                 o.append({'c':k,'l':loai,'p':[[round(x,2),round(z,2)] for x,z in q.exterior.coords[:-1]],'tt':nums[0] if nums else None,'th':nums[1] if len(nums)>1 else None,'sv':sv[0] if sv else None,'h':hg,'v':vw})
