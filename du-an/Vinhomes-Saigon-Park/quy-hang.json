@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "08:51 21/12/2026",
+"updated": "08:56 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -4209,6 +4209,22 @@
 },
 "quy": "Độc quyền MICC"
 },
+"TL14-14": {
+"src": [
+"Minh Minh"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "239.3",
+"tcbg": "Thô",
+"huong": "NAM",
+"gia": 8216481608,
+"bg": {
+"tttd": 7396000000,
+"tts": 6852000000
+},
+"quy": "Độc quyền Minh Minh"
+},
 "TL14-153": {
 "src": [
 "KHP"
@@ -6835,23 +6851,6 @@
 "quy": "Độc quyền Vietstarland",
 "why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ",
 "dt": "50"
-},
-"TL14-14": {
-"src": [
-"Minh Minh"
-],
-"loai": "Liền kề",
-"dt": "70",
-"dtxd": "239.3",
-"tcbg": "Thô",
-"huong": "NAM",
-"gia": 8216481608,
-"bg": {
-"tttd": 7396000000,
-"tts": 6852000000
-},
-"quy": "Độc quyền Minh Minh",
-"why": "bảng hàng ghi Check admin"
 },
 "TL2-45": {
 "src": [
