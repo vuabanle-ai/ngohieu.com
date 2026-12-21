@@ -195,7 +195,7 @@ const facade = (() => {
   box(5 * CW_, 0, CW_ * 3, CH_, '#ffffff');
   const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
   // mặt tiền thật cắt từ ảnh phối cảnh CĐT theo từng mẫu nhà — hàng 2 của atlas
-  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=4';
+  const im = new Image(); im.onload = () => { g.drawImage(im, 0, CH_); t.needsUpdate = true }; im.src = 'mat-tien.jpg?v=5';
   return t;
 })();
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -231,6 +231,10 @@ for (const [code, t, poly, zone, dt] of data.lots) {
   let cx = 0, cz = 0; poly.forEach(([x, z]) => { cx += X(x); cz += Z(z) }); cx /= poly.length; cz /= poly.length;
   // co nhẹ để tách từng căn
   let base = poly.map(([x, z]) => [cx + (X(x) - cx) * .94, cz + (Z(z) - cz) * .94]);
+  if (ROW(t)) { // nhà liền kề: các căn dính liền thành dãy, chỉ chừa khoảng lùi trước/sau; nới chiều ngang để lấp khe giữa các lô
+    const a0 = lotAxis(poly.map(([x, z]) => [X(x), Z(z)]));
+    base = poly.map(([x, z]) => { const dx = X(x) - cx, dz = Z(z) - cz, pa = dx * a0.ux + dz * a0.uz, pb = -dx * a0.uz + dz * a0.ux, qb = pb + Math.sign(pb) * .3;
+      return [cx + a0.ux * pa * .94 - a0.uz * qb, cz + a0.uz * pa * .94 + a0.ux * qb] }) }
   if (THREE.ShapeUtils.area(base.map(p => new THREE.Vector2(p[0], p[1]))) < 0) base = base.reverse();
   const AR = arch(zone, t, code), A = ARCH[t] || ARCH.Y, mk = AR.m === 'SHB/SHD' ? (code.split('-')[0] === 'TD' ? 'SHD' : 'SHB') : AR.m === 'SHA' ? 'LKE' : AR.m === 'ĐL' ? 'SL1' : AR.m, sl = PH[t] ? 1 : -1, ax = lotAxis(base), hb = A.hb, isFront = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1; return Math.abs((dx * ax.ux + dz * ax.uz) / l) < .5 },
     top = inset(base, base.map((p, i) => ROW(t) ? (isFront(p, base[(i + 1) % base.length]) ? RF(ax) : 0) : RI(ax))), h = hb + (A.man || MAN), vb = hb / h;
