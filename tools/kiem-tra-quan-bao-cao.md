@@ -1,5 +1,30 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 21/12/2026
+
+- **Số quán đã kiểm tra:** 198 (hết phần đến hạn), theo khu: Ocean Park 1: 179 · Ocean Park 2: 13 · Ecopark 4 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 189 quán kiểm tra lần trước quá 7 ngày. Các khu khác đã kiểm tra trong 7 ngày qua nên chưa đến hạn. Google không chặn lần này (em để khoảng nghỉ 3–5 giây giữa các lượt tìm).
+- **Kết quả:** 176 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 0 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 13 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ / mở lại:** 9 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City, Bareumi Skylake). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 26 quán (24 Ocean Park 1, 2 Ocean Park 2), trong đó 15 quán Google ghi mở cả ngày · **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (30 quán)
+- **Imperia Hải Phòng (14):** Lách Ca Lách Cách; Nhà hàng chay Thiện Duyên; Linh Anh Quán; 술이 달다 (Korea Restaurant); Sweet & Snow Bingsu; Bánh cuốn Quyên; Kichi-Kichi; Highlands Coffee BH02-08; Harbour D'Coffee; URI Dessert; Gạo Choco; Tiệm Bánh Bảo Bao; Unnie Bakery; Trạm 89.
+- **Gardenia (4):** Trung Nguyên E-Coffee; Fanfan Coffee & Tea; Bánh Tráng Trảng Bàng; Bánh cuốn, Phở vịt Cao Bằng.
+- **Smart City (3):** Buka House; MIPUKA; Mát Trà.
+- **Dragon Bay (2):** Sora Coffee & Tea; Yoko Vinhomes. · **Marina (2):** PISTOLET; Tiệm Bánh Dear Flour. · **Ocean Park 3 (2):** Nhà Hàng Hùng Thuý; Hoa Hoa Kitchen.
+- **Star City (1):** Cơm Ngon SiBa. · **Riverside (1):** The 350F. · **Times City (1):** ToCoToCo Times City 2.
+- Đã tìm ở 12 khu: Dragon Bay, Star City, Riverside, Times City, Ocean Park 2, Ocean Park 3, Marina, Gardenia, Imperia Hải Phòng, Central Park, Royal City, Smart City.
+- **Để lần sau vì đã đủ 30 quán (cần mở trang quán kiểm tra trước khi thêm):** Central Park (khoảng 20 quán, ví dụ Ussina, Tenku, Miwaku, Oriental Pearl, S79, Don Chicken Park 4, Jin Seolleongtang, U Café, Buôn Cà Phê, Artisan Bakery, Blank Lounge); Smart City (Cocha Coffee, Rosier S4.03, Đảo Matcha, Chadee, Trung Nguyên TC2, Milano Masteri, Fresh Garden, Pha Coffee S4.03); Ocean Park 2 (Peach City, An Cà Phê 64 Phố Đông, Bingxue); Imperia (Phê Phin, Mr. Eatclean).
+- **Chưa thêm vì chưa chắc:** Cafe Đậm và KAFA Café (Google ghi cùng căn PG1-28 Dragon Bay); Phở Lý Quốc Sư cơ sở 268 Marina (có thể trùng quán đã có); Gardenai Chay (cùng ô SO10 tòa A3 với Hana bap); Nhà hàng Địa Trung Hải và Santorini Marina (cùng một chỗ).
+- **Không thêm vì Google ghi đóng cửa:** Bún cù kỳ Hải sản Móng Cái, Gong Cha Hạ Long (Dragon Bay); Yêu Bakery (Symphony); Gara Coffee (Smart City); Sữa Chua Trân Châu Hạ Long (Gardenia).
+
+### Không xác định được trên Google (giữ nguyên)
+- **Ocean Park 1:** LOLALAND Dining & Event; SÀI GÒN CAFE; Bếp Nhà Nem (S1.02); Phở Minh (S1.02) (Google chỉ ra tòa S1.02); Eatmor Restaurant & Pub, Cơm Niêu Đất Huế, ShiO Sushi R1.02 (tìm 2 lần không ra kết quả).
+- **Ocean Park 2:** Phở Minh (Google ra quán ở Ocean Park 1); Quán Ngon (ra Cơm Ngon, tên khác); Chà Là Quán (ra Chà Là Quán 164, cách 1,8 km); Damis Cafe; Yuki Food & Drink (ra quán ở Ô Diên); Nhà hàng Thủy Tạ.
+
 ## Lần chạy 20/12/2026
 
 - **Dừng sớm:** sau khoảng 70 lượt tìm, Google Maps báo "Lỗi máy chủ" rồi chặn hẳn (trang "sorry", HTTP 429). Em dừng theo hướng dẫn, lưu tiến độ. 182 quán còn lại (chủ yếu Ocean Park 1 kiểm tra lần trước 12/12, và 5 quán Ocean Park 2) để lần chạy sau. Phần B (tìm quán mới) chưa làm được lần này.

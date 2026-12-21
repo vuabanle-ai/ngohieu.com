@@ -4669,23 +4669,23 @@
   "vinhomes-green-bay": "2026-12-19",
   "vinhomes-metropolis": "2026-12-19",
   "vinhomes-dcapitale": "2026-12-19",
-  "vinhomes-royal-city": "2026-12-18",
-  "vinhomes-times-city": "2026-12-17",
-  "vinhomes-smart-city": "2026-12-18",
-  "vinhomes-riverside": "2026-12-17",
+  "vinhomes-royal-city": "2026-12-21",
+  "vinhomes-times-city": "2026-12-21",
+  "vinhomes-smart-city": "2026-12-21",
+  "vinhomes-riverside": "2026-12-21",
   "ecopark": "2026-12-18",
   "vinhomes-ocean-park-1": "2026-12-18",
-  "vinhomes-ocean-park-2": "2026-12-17",
-  "vinhomes-ocean-park-3": "2026-12-17",
-  "vinhomes-marina": "2026-12-18",
-  "vinhomes-dragon-bay": "2026-12-17",
+  "vinhomes-ocean-park-2": "2026-12-21",
+  "vinhomes-ocean-park-3": "2026-12-21",
+  "vinhomes-marina": "2026-12-21",
+  "vinhomes-dragon-bay": "2026-12-21",
   "vinhomes-west-point": "2026-12-19",
   "vinhomes-skylake": "2026-12-19",
   "vinhomes-golden-river": "2026-12-19",
-  "vinhomes-gardenia": "2026-12-18",
-  "vinhomes-imperia-hai-phong": "2026-12-18",
-  "vinhomes-central-park": "2026-12-18",
-  "vinhomes-star-city": "2026-12-17"
+  "vinhomes-gardenia": "2026-12-21",
+  "vinhomes-imperia-hai-phong": "2026-12-21",
+  "vinhomes-central-park": "2026-12-21",
+  "vinhomes-star-city": "2026-12-21"
  },
  "rv-trau-thuy-hang": {
   "ngay": "2026-12-14",
@@ -9288,6 +9288,126 @@
  },
  "gr-sakeya-omakase": {
   "ngay": "2026-12-19",
+  "kq": "moi-them"
+ },
+ "db-sora-coffee-tea": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "db-yoko-vinhomes": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "st-com-ngon-siba": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "rv-the-350f": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "tc-tocotoco-times-city-2": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "o3-nha-hang-hung-thuy": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "o3-hoa-hoa-kitchen": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "sc-buka-house": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "sc-mipuka": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "sc-mat-tra": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "mr-pistolet": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "mr-tiem-banh-dear-flour": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "gd-trung-nguyen-e-coffee": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "gd-fanfan-coffee-tea": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "gd-banh-trang-trang-bang": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "gd-banh-cuon-pho-vit-cao-bang": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-lach-ca-lach-cach": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-chay-thien-duyen": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-linh-anh-quan": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-korea-restaurant": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-sweet-snow-bingsu": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-banh-cuon-quyen": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-kichi-kichi": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-highlands-coffee-bh02": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-harbour-d-coffee": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-uri-dessert": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-gao-choco": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-tiem-banh-bao-bao": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-unnie-bakery": {
+  "ngay": "2026-12-21",
+  "kq": "moi-them"
+ },
+ "im-tram-89": {
+  "ngay": "2026-12-21",
   "kq": "moi-them"
  }
 }

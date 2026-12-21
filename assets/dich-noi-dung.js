@@ -1,6 +1,9 @@
 /* Bản dịch nội dung quán & tiện ích: "câu tiếng Việt": [English, 한국어, 中文, 日本語]
    Thêm quán/tiện ích mới thì bổ sung câu mô tả mới vào đây (chạy: node tools/kiem-dich.js để xem câu còn thiếu). */
 window.NN_ND = {
+"Bingsu": ["Bingsu", "빙수", "韩式刨冰", "ピンス（韓国かき氷）"],
+"Bánh cuốn, phở vịt": ["Steamed rice rolls, duck pho", "반꾸온, 오리 쌀국수", "越式肠粉、鸭肉河粉", "バインクオン、鴨肉のフォー"],
+"Bánh mì chảo, nem nướng, trà": ["Sizzling-pan banh mi, grilled pork rolls, tea", "반미 짜오, 넴느엉, 차", "铁板法棍、越式烤肉卷、茶饮", "鉄板バインミー、焼きネム、お茶"],
 "ATM": ["ATM", "ATM", "ATM", "ATM"],
 "Bia, món nhậu": ["Beer and drinking snacks", "맥주와 안주", "啤酒、下酒菜", "ビールとおつまみ"],
 "Món chay": ["Vegetarian dishes", "채식 요리", "素食", "精進・ベジタリアン料理"],
