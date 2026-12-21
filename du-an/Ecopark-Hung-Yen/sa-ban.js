@@ -92,3 +92,16 @@ $('#q').addEventListener('input', e => e.target.setCustomValidity(''));
 the(); chips();
 new MutationObserver(() => { const x = document.querySelector('.bc-tom .x'); const c = toa ? 'Xem mặt bằng căn hộ' : 'Xem thông tin khu'; if (x && x.textContent !== c) x.textContent = c }).observe($('#khung'), { childList: true, subtree: true });
 window.__ecopark = { map, mo, doi, moT, D };
+// Danh sách phân khu bên trái sa bàn: thấp tầng theo ABC rồi cao tầng theo ABC
+{ const so = (a, b) => a.t.localeCompare(b.t, 'vi'), c = L.control({ position: 'topleft' });
+  c.onAdd = () => { const d = L.DomUtil.create('div', 'dsk'); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+    d.innerHTML = `<button type="button" class="dsk-mo" aria-expanded="true">Phân khu</button><div class="dsk-ds"><b>Thấp tầng</b>${[...KHU].sort(so).map(k => `<button type="button" data-k="${k.id}">${esc(k.t)}</button>`).join('')}<b>Cao tầng</b>${[...D.toa].sort(so).map(t => `<button type="button" data-t="${esc(t.t)}">${esc(t.t)}</button>`).join('')}</div>`;
+    if (innerWidth < 700) d.classList.add('dong');
+    d.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('dsk-mo')) { d.classList.toggle('dong'); b.setAttribute('aria-expanded', !d.classList.contains('dong')); return }
+      d.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      if (b.dataset.k) { mo(b.dataset.k); const k = THEO.get(b.dataset.k); map.fitBounds(k.khung, { padding: [14, 14], maxZoom: 18 }) }
+      else { const t = D.toa.find(x => x.t === b.dataset.t); moT(t); if (t.h && t.h.length) map.fitBounds(t.h.flatMap(h => h[2]), { padding: [60, 60], maxZoom: 18 }) }
+      if (innerWidth < 700) d.classList.add('dong') };
+    return d };
+  c.addTo(map) }
