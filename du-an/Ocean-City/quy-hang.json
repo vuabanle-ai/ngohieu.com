@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "23:02 21/12/2026",
+"updated": "03:26 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -22,8 +22,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
-"VSR",
-"Đất Việt"
+"VSR"
 ],
 "available": {
 "AD12-36": {
@@ -237,31 +236,13 @@
 },
 "KĐ2-12": {
 "src": [
-"SSM",
-"Đất Việt"
+"SSM"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "209.5",
-"dtxd": "456",
+"dtxd": "455.9",
 "tcbg": "Thô có thang",
-"gia": 37260159646,
-"bg": {
-"tttd": 33522000000,
-"tts": 30992000000,
-"vay": 34858000000
-},
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 37260159646,
-"tcbg": "Thô có thang"
-},
-{
-"src": "SSM",
-"gia": 37260159646,
-"tcbg": "Thô có thang"
-}
-]
+"gia": 37260159646
 },
 "KĐ5-119": {
 "src": [
@@ -5272,8 +5253,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -5295,11 +5275,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 25096433644,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 25096433644,
 "tcbg": "Thô"
 },
@@ -5369,8 +5344,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -5387,11 +5361,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -5466,8 +5435,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -5484,11 +5452,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -5563,8 +5526,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -5581,11 +5543,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -5660,8 +5617,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "75",
@@ -5683,11 +5639,6 @@
 },
 {
 "src": "MD Land",
-"gia": 15930708915,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 15930708915,
 "tcbg": "Thô có thang"
 },
@@ -5763,8 +5714,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "75",
@@ -5781,11 +5731,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 15930708915,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 15930708915,
 "tcbg": "Thô có thang"
 },
@@ -5865,8 +5810,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -5883,11 +5827,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 24096814507,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Đất Việt",
 "gia": 24096814507,
 "tcbg": "Thô không thang"
 },
@@ -5967,8 +5906,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -5990,11 +5928,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 27498244586,
 "tcbg": "Thô"
 },
@@ -6069,8 +6002,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -6087,11 +6019,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 26339951576,
 "tcbg": "Thô"
 },
@@ -6171,8 +6098,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "BTSL Shop",
 "dt": "150",
@@ -6194,11 +6120,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 25096433644,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 25096433644,
 "tcbg": "Thô"
 },
@@ -6268,8 +6189,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH Xẻ Khe",
 "dt": "108",
@@ -6291,11 +6211,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 21618050259,
-"tcbg": "Hoàn thiện"
-},
-{
-"src": "Đất Việt",
 "gia": 21618050259,
 "tcbg": "Hoàn thiện"
 },
@@ -6810,8 +6725,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "Shophouse",
 "dt": "166.1",
@@ -6832,11 +6746,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 34096797925,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 34096797925,
 "tcbg": "Thô có thang"
 },
@@ -6911,8 +6820,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "159.3",
@@ -6934,11 +6842,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 25226333461,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 25226333461,
 "tcbg": "Thô có thang"
 },
@@ -7013,8 +6916,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "154.7",
@@ -7036,11 +6938,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 25007193634,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 25007193634,
 "tcbg": "Thô có thang"
 },
@@ -7115,8 +7012,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "145.6",
@@ -7138,11 +7034,6 @@
 },
 {
 "src": "MD Land",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 23445683980,
 "tcbg": "Thô có thang"
 },
@@ -7459,8 +7350,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "90",
@@ -7487,11 +7377,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 17976819453,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 17976819453,
 "tcbg": "Thô"
 },
@@ -7687,8 +7572,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "LK",
 "dt": "90",
@@ -7712,11 +7596,6 @@
 "src": "Mayhomes",
 "gia": 17075594386,
 "tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 17075594386,
-"tcbg": "Liền kề"
 },
 {
 "src": "Queen Land",
@@ -7968,8 +7847,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120",
@@ -7986,11 +7864,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -8048,8 +7921,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120.0",
@@ -8071,11 +7943,6 @@
 },
 {
 "src": "MD Land",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -8137,8 +8004,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120.0",
@@ -8165,11 +8031,6 @@
 },
 {
 "src": "MD Land",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -8245,8 +8106,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120",
@@ -8273,11 +8133,6 @@
 },
 {
 "src": "MD Land",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -8352,8 +8207,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "100",
@@ -8375,11 +8229,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 22520334188,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 22520334188,
 "tcbg": "Thô"
 },
@@ -8533,7 +8382,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Đất Việt bôi đỏ"
+"why": "bảng hàng ghi Check admin"
 },
 "ĐLSH-149": {
 "src": [
@@ -8550,8 +8399,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "100",
@@ -8573,11 +8421,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 22522390470,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 22522390470,
 "tcbg": "Thô"
 },
@@ -8663,8 +8506,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "100",
@@ -8686,11 +8528,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 22611233335,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 22611233335,
 "tcbg": "Thô"
 },
@@ -8777,8 +8614,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "100.0",
@@ -8805,11 +8641,6 @@
 },
 {
 "src": "MD Land",
-"gia": 22517259234,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 22517259234,
 "tcbg": "Thô"
 },
@@ -8894,8 +8725,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120",
@@ -8912,11 +8742,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
@@ -8990,8 +8815,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120",
@@ -9008,11 +8832,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
@@ -9086,8 +8905,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120",
@@ -9104,11 +8922,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
@@ -9182,8 +8995,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "120",
@@ -9200,11 +9012,6 @@
 "offers": [
 {
 "src": "Mayhomes",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
