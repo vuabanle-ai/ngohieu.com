@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "13:41 21/12/2026",
+"updated": "17:02 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -142,6 +142,27 @@
 "tcbg": "Giãn xây",
 "huong": "Đông Bắc",
 "gia": 7740514915
+},
+"AS48A-34": {
+"src": [
+"Novasky",
+"VSR"
+],
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6046960642,
+"offers": [
+{
+"src": "VSR",
+"gia": 6046960642
+},
+{
+"src": "Novasky",
+"gia": 6046960642
+}
+],
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS48A-50": {
 "src": [
@@ -4462,23 +4483,55 @@
 },
 "TL15-23": {
 "src": [
-"KHP"
+"KHP",
+"Novasky",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "156.8",
 "tcbg": "Thô",
+"gia": 6652470730,
+"offers": [
+{
+"src": "KHP",
 "gia": 6652470730
+},
+{
+"src": "VSR",
+"gia": 6758060470
+},
+{
+"src": "Novasky",
+"gia": 6758060470
+}
+]
 },
 "TL15-25": {
 "src": [
-"KHP"
+"KHP",
+"Novasky",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "159.3",
 "tcbg": "Thô",
+"gia": 6677476227,
+"offers": [
+{
+"src": "KHP",
 "gia": 6677476227
+},
+{
+"src": "VSR",
+"gia": 6783369390
+},
+{
+"src": "Novasky",
+"gia": 6783369390
+}
+]
 },
 "TL15-39": {
 "src": [
@@ -4538,13 +4591,29 @@
 },
 "TL15-57": {
 "src": [
-"KHP"
+"KHP",
+"Novasky",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "159.3",
 "tcbg": "Thô",
+"gia": 6677476227,
+"offers": [
+{
+"src": "KHP",
 "gia": 6677476227
+},
+{
+"src": "VSR",
+"gia": 6783369390
+},
+{
+"src": "Novasky",
+"gia": 6783369390
+}
+]
 },
 "TL15-61": {
 "src": [
@@ -4570,36 +4639,84 @@
 },
 "TL15-65": {
 "src": [
-"KHP"
+"KHP",
+"Novasky",
+"VSR"
 ],
 "loai": "Liền kề xẻ khe",
 "dt": "80",
 "dtxd": "156.8",
 "tcbg": "Thô",
 "huong": "Tây",
+"gia": 8667801866,
+"offers": [
+{
+"src": "KHP",
 "gia": 8667801866
+},
+{
+"src": "VSR",
+"gia": 8820200780
+},
+{
+"src": "Novasky",
+"gia": 8820200780
+}
+]
 },
 "TL15-67": {
 "src": [
-"KHP"
+"KHP",
+"Novasky",
+"VSR"
 ],
 "loai": "Liền kề xẻ khe",
 "dt": "80",
 "dtxd": "156.8",
 "tcbg": "Thô",
 "huong": "Tây",
+"gia": 8667801866,
+"offers": [
+{
+"src": "KHP",
 "gia": 8667801866
+},
+{
+"src": "VSR",
+"gia": 8820200780
+},
+{
+"src": "Novasky",
+"gia": 8820200780
+}
+]
 },
 "TL15-71": {
 "src": [
-"KHP"
+"KHP",
+"Novasky",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "159.3",
 "tcbg": "Thô",
 "huong": "TÂY",
+"gia": 6677476227,
+"offers": [
+{
+"src": "KHP",
 "gia": 6677476227
+},
+{
+"src": "VSR",
+"gia": 6783369390
+},
+{
+"src": "Novasky",
+"gia": 6783369390
+}
+]
 },
 "TL15-73": {
 "src": [
