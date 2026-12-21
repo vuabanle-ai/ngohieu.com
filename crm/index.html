@@ -31,6 +31,7 @@ header{background:#2f3337;color:#fff;border-bottom:1px solid var(--line)}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
 .top{display:flex;gap:10px;align-items:center;padding-block:12px;flex-wrap:wrap}
 .top h1{font-size:23px;margin-right:auto}
+.nha{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e31b23;color:#fff}
 .top select{width:auto;max-width:190px;background:#3b4045;border-color:#565c63;color:#fff}
 .top button:not(.go){background:#4a5056;color:#fff}
 nav{display:flex;gap:4px}
@@ -42,10 +43,10 @@ main{padding-block:22px 48px}
 @media(max-width:700px){
 nav{position:fixed;z-index:5;inset:auto 0 0;background:#2f3337;padding:0 4px env(safe-area-inset-bottom);gap:0}
 nav a{flex:1;text-align:center;padding:14px 2px;font-size:14px;border-bottom:0;border-top:4px solid transparent}
-main{padding-bottom:100px}.top{gap:8px}.top h1{font-size:20px;flex:1 1 50%}#bout{order:1}.top select{order:2;flex:1;max-width:none}#bset{order:3}#add{order:4}.top button{padding-inline:12px}nav a{font-size:13px;white-space:nowrap}}
+main{padding-bottom:100px}.top{gap:8px}.top h1{font-size:18px;white-space:nowrap;flex:1 1 calc(100% - 172px)}#bout{order:1}.top select{order:2;flex:1 1 105px;max-width:none}#bset{order:3}#add{order:4}.top button{padding-inline:12px}nav a{font-size:13px;white-space:nowrap}}
 </style>
 <header><div class="in">
-<div class="top"><h1>CRM khách hàng</h1>
+<div class="top"><a class="nha" href="/" title="Về trang chủ" aria-label="Về trang chủ"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></a><h1>CRM khách hàng</h1>
 <select id="who" aria-label="Xem theo nhân viên sales"></select>
 <button data-a="settings" id="bset" hidden>Cài đặt</button><button data-a="out" id="bout" hidden>Đăng xuất</button>
 <button class="go" id="add" data-a="add">Thêm khách</button></div>
