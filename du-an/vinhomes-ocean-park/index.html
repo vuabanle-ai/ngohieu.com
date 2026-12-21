@@ -25,6 +25,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #world{position:absolute;left:0;top:0;width:2576px;height:1814px;transform-origin:0 0;will-change:transform}
 #world img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #world svg{position:absolute;inset:0;width:100%;height:100%}
+#hd4{position:absolute;inset:0;pointer-events:none}#hd4 img{position:absolute;opacity:0;transition:opacity .25s;user-select:none;-webkit-user-drag:none}#hd4 img.ok{opacity:1}
 .z{fill:transparent;stroke:transparent;stroke-width:6;cursor:pointer;transition:fill .15s,stroke .15s}
 .z.thap:hover,.z.thap.act{fill:rgba(31,95,158,.18);stroke:#1f5f9e}
 .z.ti:hover,.z.ti.act{fill:rgba(47,125,50,.16);stroke:#2f7d32}
@@ -123,6 +124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div id="stage" aria-label="Sa bàn Vinhomes Ocean Park 1">
  <div id="world">
   <img id="nen" src="nen-ocp1-nho.webp" alt="Tổng mặt bằng tiện ích Vinhomes Ocean Park 1" width="2576" height="1814">
+  <div id="hd4" aria-hidden="true"></div>
   <svg id="zones" viewBox="0 0 2576 1814" aria-hidden="true"></svg>
   <div id="pins"></div>
  </div>
@@ -276,7 +278,7 @@ let s = 1, tx = 0, ty0 = 0, minS = .2, hdOn = false;
 function apply() {
   world.style.transform = `translate(${tx}px,${ty0}px) scale(${s})`;
   world.style.setProperty('--k', Math.min(1.7, Math.max(.5, .6 / s)));
-  hd();
+  hd(); hd4();
 }
 function clamp() {
   const vw = SW(), vh = SH(), w = W * s, h = H * s;
@@ -321,6 +323,21 @@ const big = new Image(); big.onload = () => { if (!hdOn) $('nen').src = big.src 
 // ảnh nét gấp đôi (AI phóng to) chỉ tải khi phóng to cần thêm chi tiết
 function hd() { if (hdOn || s * (devicePixelRatio || 1) < 1.05) return; hdOn = true;
   const h = new Image(); h.onload = () => { $('nen').src = h.src }; h.src = 'nen-ocp1-hd.webp' }
+// ảnh nét gấp 4 (AI phóng to) cắt 8×6 mảnh, chỉ tải mảnh đang nhìn khi phóng to sát
+var XS = [0,1288,2576,3864,5152,6440,7728,9016,10304], YS = [0,1209,2419,3628,4837,6047,7256], T4 = {};
+var t4Timer = 0;
+function hd4() { clearTimeout(t4Timer); t4Timer = setTimeout(hd4Now, 120) }
+function hd4Now() {
+  if (s * (devicePixelRatio || 1) < 2.05) return;
+  const m = 40, x0 = -tx / s - m, y0 = -ty0 / s - m, x1 = (SW() - tx) / s + m, y1 = (SH() - ty0) / s + m;
+  for (let j = 0; j < 6; j++) for (let i = 0; i < 8; i++) {
+    const L = XS[i] / 4, R = XS[i + 1] / 4, Tp = YS[j] / 4, B = YS[j + 1] / 4, k = j + '-' + i;
+    if (T4[k] || R < x0 || L > x1 || B < y0 || Tp > y1) continue;
+    const im = T4[k] = new Image(); im.decoding = 'async'; im.alt = '';
+    im.style.cssText = `left:${L}px;top:${Tp}px;width:${R - L + 1.5}px;height:${B - Tp + 1.5}px`;
+    im.onload = () => im.classList.add('ok'); im.src = 'hd4/' + k + '.webp'; $('hd4').appendChild(im);
+  }
+}
 $('nen').decode?.().catch(() => {}).finally(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 500) });
 
 // ---- thẻ thông tin ----
