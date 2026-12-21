@@ -216,3 +216,4 @@
 - 3 cấp: quản trị thấy hết, giám đốc (gd) thấy khách có `nhom` của mình, nhân viên (nv) thấy khách có `sales` của mình. Ghi khách, giao dịch, việc phải kèm đủ `sales` và `nhom` (hàm `du` tự điền). Sửa cấu trúc thì sửa luôn firestore.rules và đăng lại trên Firebase Console.
 - KHÔNG ghi tên nhân sự, khách hàng vào mã nguồn (kho công khai). Danh sách đội sales nhập ở thẻ Nhân sự của CRM, nút "Xem thay đổi" đưa sang Văn phòng ảo.
 - Số điện thoại khách hiện trong CRM là ngoại lệ của mục "Không hiện số điện thoại": trang nội bộ, phải đăng nhập.
+- Khách rác (21/12/2026): `status: 'rac'` + `lydo` (mảng RAC). Đánh dấu thì đóng việc đang mở; danh sách khách mặc định không hiện rác; Tổng quan có tỷ lệ rác theo nguồn. Khách đang có giao dịch thì không đánh dấu rác được.

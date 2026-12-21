@@ -67,6 +67,7 @@ main{padding-bottom:100px}.top{gap:8px}.top h1{font-size:18px;white-space:nowrap
 .two h2,.sec h2{margin-bottom:12px}
 .fun{display:grid;grid-template-columns:118px minmax(0,1fr) 88px;gap:8px 10px;align-items:center}
 .fun i{display:block;height:34px;background:var(--bar);border-radius:0 6px 6px 0;min-width:3px}.fun b{text-align:right;font-weight:600}.fun span.l{font-weight:500;font-size:15px}
+.ng{grid-template-columns:96px minmax(0,1fr) 104px}.th{display:flex;border-radius:0 6px 6px 0;overflow:hidden}.th i{border-radius:0;min-width:0}.fun i.r{background:#e31b23}
 .empty{background:var(--card);border-radius:12px;padding:26px;display:grid;gap:12px;justify-items:start}
 .li{list-style:none;margin:0;padding:0;background:var(--card);border-radius:12px;overflow:hidden}
 .li li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}.li li:first-child{border-top:0}
@@ -140,7 +141,9 @@ const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v)
 
 const STAGES=[['tuvan','Tư vấn'],['xem','Đi xem'],['giucho','Giữ chỗ'],['coc','Đặt cọc'],['hdmb','Ký HĐMB'],['xong','Hoàn tất'],['thua','Không chốt']];
 const SN=Object.fromEntries(STAGES),OPEN=['tuvan','xem','giucho','coc'],WON=['hdmb','xong'];
-const STATUS={moi:'Mới',tuvan:'Đang tư vấn',damua:'Đã mua',dung:'Tạm dừng'};
+const STATUS={moi:'Mới',tuvan:'Đang tư vấn',damua:'Đã mua',dung:'Tạm dừng',rac:'Khách rác'};
+const RAC=['Sai số, không liên lạc được','Môi giới','Không có nhu cầu','Điền nhầm, xem thử','Khác'];
+let ky='all';
 const HEAT={nong:'Nóng',am:'Ấm',lanh:'Lạnh'};
 const SRC=['Facebook','TikTok','Zalo','YouTube','Website','Giới thiệu','Gọi điện','Sự kiện','Khách cũ','Khác'];
 const NEED=['Mua để ở','Đầu tư','Thuê','Ký gửi bán','Ký gửi cho thuê'];
@@ -189,7 +192,7 @@ const log=(cid,x,by)=>CM.has(cid)?db.doc('customers/'+cid).update({log:{[uid()]:
 function nextOf(){const m=new Map();for(const t of T)if(!t.done&&(!m.has(t.cid)||t.due<m.get(t.cid).due))m.set(t.cid,t);return m}
 const dueTxt=t=>`<span class="${t.due<today()&&!t.done?'late':''}">${t.due===today()?'Hôm nay':dmy(t.due)}${t.time?' '+e(t.time):''}</span>`;
 const taskLi=t=>{const c=cust(t.cid,t.kh);return`<li><div class="m">${nameBtn(c)} <small>${e(c.phone)}</small><br>${e(t.type)}: ${e(t.text)}${t.result?`<br><small>Kết quả: ${e(t.result)}</small>`:''}<br><small>${dueTxt(t)} · ${e(nm(t.sales))}</small></div>${t.done?'':`<button class="bare" data-a="edit-task" data-id="${e(t.id)}">Sửa</button><button data-a="done" data-id="${e(t.id)}">Xong</button>`}</li>`};
-function birthdays(){const n=new Date();n.setHours(0,0,0,0);return C.filter(c=>c.bd&&mine(c)).map(c=>{const[,m,d]=c.bd.split('-').map(Number);let x=new Date(n.getFullYear(),m-1,d);if(x<n)x=new Date(n.getFullYear()+1,m-1,d);return{c,k:Math.round((x-n)/864e5),x}}).filter(b=>b.k<=30).sort((a,b)=>a.k-b.k)}
+function birthdays(){const n=new Date();n.setHours(0,0,0,0);return C.filter(c=>c.bd&&c.status!=='rac'&&mine(c)).map(c=>{const[,m,d]=c.bd.split('-').map(Number);let x=new Date(n.getFullYear(),m-1,d);if(x<n)x=new Date(n.getFullYear()+1,m-1,d);return{c,k:Math.round((x-n)/864e5),x}}).filter(b=>b.k<=30).sort((a,b)=>a.k-b.k)}
 const start=()=>`<div class="empty"><h2>Bắt đầu với khách hàng đầu tiên</h2><p>Nhập khách, tạo giao dịch khi khách quan tâm một căn, rồi theo lịch chăm sóc mà CRM nhắc.</p><div class="act"><button class="go" data-a="new-customer">Thêm khách</button><button data-a="import">Nhập từ Excel</button>${admin()?'<button data-a="demo">Nạp dữ liệu mẫu để thử</button>':''}</div></div>`;
 function home(){
  if(!C.length&&!D.length)return start();
@@ -200,20 +203,23 @@ function home(){
  const f=STAGES.map(([k,n])=>{const l=ds.filter(d=>d.stage===k);return[n,l.length,sum(l,d=>d.value)]}),mx=Math.max(1,...f.map(x=>x[1]));
  const due=T.filter(t=>!t.done&&mine(t)&&t.due<=today()).sort((a,b)=>(a.due+a.time).localeCompare(b.due+b.time));
  const won=new Set(D.filter(d=>WON.includes(d.stage)).map(d=>d.cid));
- const src=Object.entries(cs.reduce((o,c)=>{const s=c.source||'Khác';(o[s]??=[0,0])[0]++;if(won.has(c.id))o[s][1]++;return o},{})).sort((a,b)=>b[1][0]-a[1][0]),sm=Math.max(1,...src.map(x=>x[1][0]));
+ const kc=cs.filter(c=>ky==='all'||(c.day||'').startsWith(m)),rc=kc.filter(c=>c.status==='rac'),pt=(a,b)=>b?Math.round(a/b*100)+'%':'0%';
+ const src=Object.entries(kc.reduce((o,c)=>{const x=(o[c.source||'Khác']??={n:0,r:0,w:0});x.n++;if(c.status==='rac')x.r++;if(won.has(c.id))x.w++;return o},{})).sort((a,b)=>b[1].n-a[1].n),sm=Math.max(1,...src.map(x=>x[1].n));
+ const ld=Object.entries(rc.reduce((o,c)=>{const k=c.lydo||'Khác';o[k]=(o[k]||0)+1;return o},{})).sort((a,b)=>b[1]-a[1]);
+ const moi=cs.filter(c=>(c.day||'').startsWith(m)),mr=moi.filter(c=>c.status==='rac').length;
  const names=[...new Set([...team().map(n=>n.id),...D.map(d=>d.sales)])].filter(n=>n&&inWho(n));
  const sal=names.map(n=>[n,sum(D.filter(d=>d.sales===n&&WON.includes(d.stage)&&(d.signed||'').startsWith(m)),d=>d.value),D.filter(d=>d.sales===n&&OPEN.includes(d.stage)).length]).sort((a,b)=>b[1]-a[1]),lm=Math.max(1,...sal.map(x=>x[1]));
- return`<div class="kpi"><div><span class="num">${cs.filter(c=>(c.day||'').startsWith(m)).length}</span>khách mới tháng này</div><div><span class="num">${ty(sum(open,d=>d.value))}</span>${open.length} giao dịch đang theo</div><div><span class="num">${ty(sum(signed,d=>d.value))}</span>đã ký tháng này</div><div><span class="num">${nf(owe,0)} tr</span>hoa hồng chưa thu</div></div>
+ return`<div class="kpi"><div><span class="num">${moi.length}</span>khách mới tháng này${mr?`, ${mr} rác`:''}</div><div><span class="num">${ty(sum(open,d=>d.value))}</span>${open.length} giao dịch đang theo</div><div><span class="num">${ty(sum(signed,d=>d.value))}</span>đã ký tháng này</div><div><span class="num">${nf(owe,0)} tr</span>hoa hồng chưa thu</div></div>
 <div class="two"><div><h2>Phễu bán hàng</h2><div class="fun">${f.map(x=>`<span class="l">${x[0]}<br><small>${x[1]} giao dịch</small></span><i style="width:${x[1]/mx*100}%"></i><b>${ty(x[2])}</b>`).join('')}</div></div>
 <div><h2>Cần chăm sóc hôm nay${due.length?` (${due.length})`:''}</h2>${due.length?`<ul class="li">${due.slice(0,5).map(taskLi).join('')}</ul>${due.length>5?'<p style="margin-top:10px"><a href="#cham-soc" style="color:inherit">Xem tất cả</a></p>':''}`:'<p>Không còn việc nào đến hạn.</p>'}</div></div>
 <div class="two"><div><h2>Doanh số đã ký tháng này theo sales</h2><div class="fun">${sal.map(x=>`<span class="l">${e(nm(x[0]))}<br><small>${x[2]} đang theo</small></span><i style="width:${x[1]/lm*100}%"></i><b>${ty(x[1])}</b>`).join('')}</div></div>
-<div><h2>Nguồn khách</h2><div class="fun">${src.map(([n,x])=>`<span class="l">${e(n)}</span><i style="width:${x[0]/sm*100}%"></i><b>${x[0]}<br><small>${x[1]} đã mua</small></b>`).join('')}</div></div></div>`}
+<div><h2>Chất lượng nguồn khách</h2><select id="ky" aria-label="Khoảng thời gian" style="margin-bottom:12px">${opt([['all','Tất cả thời gian'],['thang','Khách nhập tháng này']],ky)}</select>${kc.length?`<div class="fun ng">${src.map(([n,x])=>`<span class="l">${e(n)}<br><small>${x.w} đã mua</small></span><span class="th" style="width:${x.n/sm*100}%"><i style="flex:${x.n-x.r}"></i><i class="r" style="flex:${x.r}"></i></span><b>${x.n} khách<br><small class="${x.r?'late':''}">${x.r} rác, ${pt(x.r,x.n)}</small></b>`).join('')}</div>${rc.length?`<p style="margin-top:14px"><b>${rc.length} khách rác, ${pt(rc.length,kc.length)} tổng số.</b> ${ld.map(([k,n])=>e(k)+': '+n).join(' · ')}</p>`:'<p style="margin-top:12px">Chưa có khách nào bị đánh dấu rác.</p>'}`:'<p>Chưa có khách trong khoảng này.</p>'}</div></div>`}
 function custs(){const q=fold($('q').value),qp=phone($('q').value),s=$('fs').value,h=$('fh').value,n=$('fn').value;
- return C.filter(c=>mine(c)&&(!s||c.status===s)&&(!h||c.heat===h)&&(!n||c.source===n)&&(!q||fold([c.name,c.project,c.note,c.email].join(' ')).includes(q)||(qp.length>2&&(c.phone||'').includes(qp)))).sort((a,b)=>(b.at||'').localeCompare(a.at||''))}
+ return C.filter(c=>mine(c)&&(s?c.status===s:q||c.status!=='rac')&&(!h||c.heat===h)&&(!n||c.source===n)&&(!q||fold([c.name,c.project,c.note,c.email].join(' ')).includes(q)||(qp.length>2&&(c.phone||'').includes(qp)))).sort((a,b)=>(b.at||'').localeCompare(a.at||''))}
 const bud=c=>c.bmin||c.bmax?(c.bmin&&c.bmax?nf(c.bmin)+' đến '+ty(c.bmax):c.bmax?'tối đa '+ty(c.bmax):'từ '+ty(c.bmin)):'';
 function people(){if(!C.length){$('cc').textContent='';return start()}
  const l=custs(),nx=nextOf();$('cc').textContent=l.length+' khách';
- return l.length?`<div class="cl">${l.slice(0,lim).map(c=>{const t=nx.get(c.id);return`<article><div>${nameBtn(c)}${c.demo?' <span class="tag">Mẫu</span>':''}<br><small>${e(c.phone)}${c.source?' · '+e(c.source):''}</small></div><div>${e(c.project||'Chưa chọn dự án')}<br><small>${e([c.need,bud(c)].filter(Boolean).join(' · '))}</small></div><div><small>${t?'Hẹn: '+dueTxt(t):'Chưa có lịch hẹn'}<br>${e(nm(c.sales))}</small></div><div><span class="tag${c.heat==='nong'?' hot':''}">${e(HEAT[c.heat]||'')}</span> <span class="tag">${e(STATUS[c.status]||'')}</span></div></article>`}).join('')}</div>${l.length>lim?`<p style="margin-top:12px"><button data-a="more">Xem thêm ${Math.min(60,l.length-lim)} khách</button></p>`:''}`:'<p>Không có khách nào khớp bộ lọc.</p>'}
+ return l.length?`<div class="cl">${l.slice(0,lim).map(c=>{const t=nx.get(c.id);return`<article><div>${nameBtn(c)}${c.demo?' <span class="tag">Mẫu</span>':''}<br><small>${e(c.phone)}${c.source?' · '+e(c.source):''}</small></div><div>${e(c.project||'Chưa chọn dự án')}<br><small>${e([c.need,bud(c)].filter(Boolean).join(' · '))}</small></div><div><small>${t?'Hẹn: '+dueTxt(t):'Chưa có lịch hẹn'}<br>${e(nm(c.sales))}</small></div><div><span class="tag${c.heat==='nong'?' hot':''}">${e(HEAT[c.heat]||'')}</span> <span class="tag">${e(STATUS[c.status]||'')}</span>${c.lydo?`<br><small>${e(c.lydo)}</small>`:''}</div></article>`}).join('')}</div>${l.length>lim?`<p style="margin-top:12px"><button data-a="more">Xem thêm ${Math.min(60,l.length-lim)} khách</button></p>`:''}`:'<p>Không có khách nào khớp bộ lọc.</p>'}
 function board(){if(!D.length)return`<div class="empty"><h2>Chưa có giao dịch nào</h2><p>Tạo giao dịch khi khách bắt đầu quan tâm một căn cụ thể.</p><button class="go" data-a="new-deal">Thêm giao dịch</button></div>`;
  const q=fold($('dq').value),p=$('dp').value,l=D.filter(d=>mine(d)&&(!p||d.project===p)&&(!q||fold([cust(d.cid,d.kh).name,cust(d.cid).phone,d.unit,d.project].join(' ')).includes(q))).sort((a,b)=>(b.moved||'').localeCompare(a.moved||''));
  return`<div class="kb" tabindex="0" aria-label="Bảng giao dịch theo bước">${STAGES.map(([k,n])=>{const x=l.filter(d=>d.stage===k);return`<div class="col" data-s="${k}"><header><h3>${n} (${x.length})</h3><small>${ty(x.reduce((a,d)=>a+(d.value||0),0))}</small></header>${x.slice(0,50).map(d=>{const c=cust(d.cid,d.kh);return`<div class="dc" draggable="true" data-id="${e(d.id)}"><div>${nameBtn(c)}${d.demo?' <span class="tag">Mẫu</span>':''}</div><div>${e([d.unit,d.project].filter(Boolean).join(' · '))}</div><div class="num">${ty(d.value)}</div><small>${d.pct?'Hoa hồng '+nf(d.value*d.pct*10,1)+' tr · ':''}${e(nm(d.sales))}</small><select data-mv="${e(d.id)}" id="mv-${e(d.id)}" aria-label="Chuyển bước">${opt(STAGES,d.stage)}</select><button data-a="edit-deal" data-id="${e(d.id)}">Chi tiết</button></div>`}).join('')}${x.length>50?`<small>Còn ${x.length-50} giao dịch cũ hơn, dùng ô tìm kiếm.</small>`:''}</div>`}).join('')}</div>`}
@@ -242,29 +248,30 @@ let rq;const draw=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(render)
 const cl=c=>c.name+' – '+c.phone;
 const keep=(l,v)=>v&&!l.includes(v)?[...l,v]:l;
 const F={
- customer:v=>[['name','Họ tên *'],['phone','Số điện thoại *','tel'],['source','Nguồn khách','sel',SRC,'Chọn nguồn'],['sales','Sales phụ trách','sel',staffSel(v.sales)],['project','Dự án quan tâm','sel',keep(S.projects,v.project),'Chưa chọn'],['ptype','Loại sản phẩm','sel',PTYPE,'Chưa chọn'],['need','Nhu cầu','sel',NEED,'Chưa rõ'],['heat','Mức độ quan tâm','sel',Object.entries(HEAT)],['bmin','Ngân sách từ (tỷ)','dec'],['bmax','Ngân sách đến (tỷ)','dec'],['status','Trạng thái','sel',Object.entries(STATUS)],['bd','Ngày sinh','date'],['email','Email','email'],['addr','Địa chỉ'],['note','Ghi chú','area'],...(v.id?[]:[['auto','Tạo sẵn 3 lịch chăm sóc: hôm nay, sau 3 ngày, sau 7 ngày','ck']])],
+ customer:v=>[['name','Họ tên *'],['phone','Số điện thoại *','tel'],['source','Nguồn khách','sel',SRC,'Chọn nguồn'],['sales','Sales phụ trách','sel',staffSel(v.sales)],['project','Dự án quan tâm','sel',keep(S.projects,v.project),'Chưa chọn'],['ptype','Loại sản phẩm','sel',PTYPE,'Chưa chọn'],['need','Nhu cầu','sel',NEED,'Chưa rõ'],['heat','Mức độ quan tâm','sel',Object.entries(HEAT)],['bmin','Ngân sách từ (tỷ)','dec'],['bmax','Ngân sách đến (tỷ)','dec'],['status','Trạng thái','sel',Object.entries(STATUS).filter(x=>x[0]!=='rac'||v.status==='rac')],['bd','Ngày sinh','date'],['email','Email','email'],['addr','Địa chỉ'],['note','Ghi chú','area'],...(v.id?[]:[['auto','Tạo sẵn 3 lịch chăm sóc: hôm nay, sau 3 ngày, sau 7 ngày','ck']])],
  deal:v=>[['cl','Khách hàng *','cust'],['project','Dự án','sel',keep(S.projects,v.project),'Chưa chọn'],['unit','Mã căn'],['value','Giá trị (tỷ) *','dec'],['pct','Hoa hồng (%)','dec'],['got','Hoa hồng đã nhận (triệu)','dec'],['stage','Bước hiện tại','sel',STAGES],['sales','Sales phụ trách','sel',staffSel(v.sales)],['close','Dự kiến chốt','date'],['signed','Ngày ký HĐMB','date'],['note','Ghi chú, lý do không chốt','area']],
  task:v=>[['cl','Khách hàng *','cust'],['type','Loại việc','sel',TT],['due','Ngày *','date'],['time','Giờ','time'],['sales','Người phụ trách','sel',staffSel(v.sales)],['text','Nội dung *','area']],
+ rac:()=>[['lydo','Lý do','sel',RAC],['ghi','Ghi thêm (nếu có)','area']],
  done:()=>[['result','Kết quả trao đổi','area'],['ntype','Việc tiếp theo','sel',TT],['ndue','Hẹn lại ngày (bỏ trống nếu không cần)','date']],
  nv:v=>v.id==='chu'?[['ten','Họ tên *']]:[['ten','Họ tên *'],['vt','Vai trò','sel',[['nv','Nhân viên'],['gd','Giám đốc / trưởng nhóm']]],['nhom','Thuộc nhóm (với nhân viên)','sel',heads().filter(h=>h.id!==v.id).map(h=>[h.id,h.ten]),'Chưa có nhóm'],...(v.id?[['toi','Chuyển toàn bộ khách, việc sang','sel',NV.filter(n=>n.id!==v.id&&!n.khoa).map(n=>[n.id,n.ten]),'Không chuyển'],['khoa','Khoá: người này không vào CRM được nữa','ck']]:[])],
  settings:()=>[['projects','Danh sách dự án, mỗi dự án một dòng','area']],
  import:()=>[['paste','Dán các dòng từ Excel hoặc Google Sheet','area']]};
-const TITLE={customer:['Thêm khách hàng','Sửa khách hàng'],deal:['Thêm giao dịch','Chi tiết giao dịch'],task:['Thêm lịch chăm sóc','Sửa lịch chăm sóc'],done:['Ghi kết quả chăm sóc'],nv:['Thêm nhân sự','Sửa nhân sự'],settings:['Cài đặt'],import:['Nhập khách từ Excel']};
+const TITLE={customer:['Thêm khách hàng','Sửa khách hàng'],deal:['Thêm giao dịch','Chi tiết giao dịch'],task:['Thêm lịch chăm sóc','Sửa lịch chăm sóc'],done:['Ghi kết quả chăm sóc'],rac:['Đánh dấu khách rác'],nv:['Thêm nhân sự','Sửa nhân sự'],settings:['Cài đặt'],import:['Nhập khách từ Excel']};
 function field([k,l,t,o,first],v){const i=`id="f-${k}" name="${k}"`,x=v[k]??'';
  if(t==='ck')return`<label class="ck w"><input type="checkbox" ${i}${x?' checked':''}>${e(l)}</label>`;
  const c=t==='sel'?`<select ${i}>${opt(o,x,first)}</select>`:t==='area'?`<textarea ${i}>${e(x)}</textarea>`:t==='dec'?`<input ${i} inputmode="decimal" value="${e(typeof x==='number'?String(x).replace('.',','):x)}" autocomplete="off">`:t==='cust'?`<input ${i} list="cdl" placeholder="Gõ tên hoặc số điện thoại" value="${e(x)}" autocomplete="off"><datalist id="cdl">${C.map(z=>`<option value="${e(cl(z))}">`).join('')}</datalist>`:`<input ${i} type="${t||'text'}" value="${e(x)}" autocomplete="off">`;
  return`<label${t==='area'||t==='cust'?' class="w"':''}>${e(l)}${c}</label>`}
 function form(kind,v){cur={kind,v};$('dt').textContent=TITLE[kind][v.id&&TITLE[kind][1]?1:0];
- const pre=kind==='import'?'<p>Thứ tự cột: Họ tên, Số điện thoại, Nguồn, Dự án, Ngân sách tối đa (tỷ), Ghi chú. Số đã có trong CRM sẽ được bỏ qua.</p>':'';
+ const pre=kind==='rac'?`<p>Khách <b>${e(v.name)}</b> sẽ chuyển sang mục Khách rác và các lịch hẹn đang mở được đóng lại. Vẫn khôi phục được sau này.</p>`:kind==='import'?'<p>Thứ tự cột: Họ tên, Số điện thoại, Nguồn, Dự án, Ngân sách tối đa (tỷ), Ghi chú. Số đã có trong CRM sẽ được bỏ qua.</p>':'';
  const demo=[...C,...D,...T].some(x=>x.demo);
- $('dbody').innerHTML=pre+`<form id="fm" novalidate>${F[kind](v).map(f=>field(f,v)).join('')}<p class="err" id="err" role="alert" hidden></p><div class="act"><button class="go" type="submit"${ro?' disabled':''}>${kind==='import'?'Nhập khách':kind==='done'?'Lưu, đánh dấu xong':'Lưu'}</button>${v.id&&(kind==='task'||(admin()&&['customer','deal'].includes(kind)))?`<button class="del" type="button" data-a="del">Xoá</button>`:''}${kind==='settings'&&demo?'<button type="button" data-a="undemo">Xoá dữ liệu mẫu</button>':''}</div></form>`;
+ $('dbody').innerHTML=pre+`<form id="fm" novalidate>${F[kind](v).map(f=>field(f,v)).join('')}<p class="err" id="err" role="alert" hidden></p><div class="act"><button class="go" type="submit"${ro?' disabled':''}>${kind==='import'?'Nhập khách':kind==='rac'?'Chuyển vào khách rác':kind==='done'?'Lưu, đánh dấu xong':'Lưu'}</button>${v.id&&(kind==='task'||(admin()&&['customer','deal'].includes(kind)))?`<button class="del" type="button" data-a="del">Xoá</button>`:''}${kind==='settings'&&demo?'<button type="button" data-a="undemo">Xoá dữ liệu mẫu</button>':''}</div></form>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function openView(id){cur={kind:'view',id};$('dbody').innerHTML=`<div id="vw"></div><form id="nf"><label class="w">Ghi chú trao đổi<textarea id="f-new" name="new"></textarea></label><div class="act"><button class="go"${ro?' disabled':''}>Lưu ghi chú</button></div></form><div id="vl"></div>`;view();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function view(){const c=CM.get(cur.id);if(!c)return $('dlg').close();$('dt').textContent=c.name;
  const ds=D.filter(d=>d.cid===c.id),ts=T.filter(t=>t.cid===c.id&&!t.done).sort((a,b)=>a.due.localeCompare(b.due));
  const z=/^0\d{9}$/.test(c.phone)?` · <a href="https://zalo.me/${c.phone}" target="_blank" rel="noopener" style="color:inherit">Mở Zalo</a>`:'';
- const r=[['Mức độ',HEAT[c.heat]],['Trạng thái',STATUS[c.status]],['Nguồn',c.source],['Nhu cầu',[c.need,c.ptype].filter(Boolean).join(', ')],['Dự án',c.project],['Ngân sách',bud(c)],['Sales',nm(c.sales)],['Ngày sinh',dmy(c.bd)],['Email',c.email],['Địa chỉ',c.addr],['Ghi chú',c.note],['Ngày nhập',dmy(c.day)]];
- $('vw').innerHTML=`<div style="display:grid;gap:16px"><dl><dt>Điện thoại</dt><dd><a href="tel:${e(c.phone)}" style="color:inherit;font-weight:600">${e(c.phone)}</a>${z}</dd>${r.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${e(x[1])}</dd>`).join('')}</dl><div class="act"><button data-a="edit-customer" data-id="${e(c.id)}">Sửa thông tin</button><button data-a="new-deal" data-id="${e(c.id)}">Thêm giao dịch</button><button data-a="new-task" data-id="${e(c.id)}">Đặt lịch hẹn</button></div>${ds.length?`<div><h3 style="margin-bottom:8px">Giao dịch</h3><ul class="li">${ds.map(d=>`<li><div class="m">${e([d.unit,d.project].filter(Boolean).join(' · ')||'Chưa chọn căn')}<br><small>${ty(d.value)} · ${SN[d.stage]||''}</small></div><button data-a="edit-deal" data-id="${e(d.id)}">Chi tiết</button></li>`).join('')}</ul></div>`:''}${ts.length?`<div><h3 style="margin-bottom:8px">Lịch chăm sóc</h3><ul class="li">${ts.map(taskLi).join('')}</ul></div>`:''}</div>`;
+ const r=[['Mức độ',HEAT[c.heat]],['Trạng thái',STATUS[c.status]+(c.lydo?': '+c.lydo:'')],['Nguồn',c.source],['Nhu cầu',[c.need,c.ptype].filter(Boolean).join(', ')],['Dự án',c.project],['Ngân sách',bud(c)],['Sales',nm(c.sales)],['Ngày sinh',dmy(c.bd)],['Email',c.email],['Địa chỉ',c.addr],['Ghi chú',c.note],['Ngày nhập',dmy(c.day)]];
+ $('vw').innerHTML=`<div style="display:grid;gap:16px"><dl><dt>Điện thoại</dt><dd><a href="tel:${e(c.phone)}" style="color:inherit;font-weight:600">${e(c.phone)}</a>${z}</dd>${r.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${e(x[1])}</dd>`).join('')}</dl><div class="act"><button data-a="edit-customer" data-id="${e(c.id)}">Sửa thông tin</button><button data-a="new-deal" data-id="${e(c.id)}">Thêm giao dịch</button><button data-a="new-task" data-id="${e(c.id)}">Đặt lịch hẹn</button>${c.status==='rac'?`<button data-a="hetrac" data-id="${e(c.id)}">Khôi phục khách</button>`:`<button data-a="rac" data-id="${e(c.id)}">Khách rác</button>`}</div>${ds.length?`<div><h3 style="margin-bottom:8px">Giao dịch</h3><ul class="li">${ds.map(d=>`<li><div class="m">${e([d.unit,d.project].filter(Boolean).join(' · ')||'Chưa chọn căn')}<br><small>${ty(d.value)} · ${SN[d.stage]||''}</small></div><button data-a="edit-deal" data-id="${e(d.id)}">Chi tiết</button></li>`).join('')}</ul></div>`:''}${ts.length?`<div><h3 style="margin-bottom:8px">Lịch chăm sóc</h3><ul class="li">${ts.map(taskLi).join('')}</ul></div>`:''}</div>`;
  const l=Object.values(c.log||{}).sort((a,b)=>b.t.localeCompare(a.t));
  $('vl').innerHTML=l.length?`<h3 style="margin-bottom:8px">Lịch sử</h3><ul class="li">${l.map(x=>{const d=new Date(x.t);return`<li><div class="m">${e(x.x)}<br><small>${dmy(iso(d))} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}${x.by?' · '+e(nm(x.by)):''}</small></div></li>`}).join('')}</ul>`:''}
 const vals=f=>Object.fromEntries([...f.elements].filter(x=>x.name).map(x=>[x.name,x.type==='checkbox'?x.checked:x.value.trim()]));
@@ -276,8 +283,8 @@ const N={customer:()=>form('customer',{sales:me(),heat:'am',status:'moi',auto:tr
 /* ---- lưu ---- */
 async function entered(d,stage,first){// việc phát sinh khi giao dịch vào một bước mới
  const c=CM.get(d.cid);if(!c)return 0;
- if(WON.includes(stage)&&c.status!=='damua')await db.doc('customers/'+c.id).update({status:'damua'});
- else if(c.status==='moi')await db.doc('customers/'+c.id).update({status:'tuvan'});
+ if(WON.includes(stage)&&c.status!=='damua')await db.doc('customers/'+c.id).update({status:'damua',lydo:''});
+ else if(c.status==='moi'||c.status==='rac')await db.doc('customers/'+c.id).update({status:'tuvan',lydo:''});
  await log(c.id,'Giao dịch '+([d.unit,d.project].filter(Boolean).join(' · ')||'')+' chuyển sang bước '+SN[stage],d.sales);
  if(!first||!AUTO[stage])return 0;
  for(const a of AUTO[stage])await addTask(c.id,a,d.sales);return AUTO[stage].length}
@@ -289,10 +296,11 @@ async function save(f){const k=cur.kind,o=vals(f),old=cur.v,now=new Date().toISO
  const dec=(...ks)=>{for(const x of ks){o[x]=num(o[x]);if(Number.isNaN(o[x]))return false}return true};
  let c;if('cl'in o){const t=fold(o.cl),p=phone(o.cl);c=C.find(x=>cl(x)===o.cl)||C.find(x=>p&&x.phone===p)||(l=>l.length===1?l[0]:null)(C.filter(x=>fold(x.name)===t));if(!c)return bad('Chọn khách từ danh sách gợi ý. Nếu là khách mới, thêm khách trước.');delete o.cl;o.cid=c.id}
  if(k==='customer'){o.phone=phone(o.phone);if(!o.name)return bad('Cần nhập họ tên.');if(!/^\+?\d{8,15}$/.test(o.phone))return bad('Số điện thoại chưa đúng.');
-  const dup=C.find(x=>x.phone===o.phone&&x.id!==old.id);if(dup)return bad(`Số này đã có trong CRM: ${dup.name}, phụ trách: ${nm(dup.sales)}.`);
+  const dup=C.find(x=>x.phone===o.phone&&x.id!==old.id);if(dup)return bad(`Số này đã có trong CRM: ${dup.name}, phụ trách: ${nm(dup.sales)}${dup.status==='rac'?', đang ở mục Khách rác':''}.`);
   if(o.phone!==old.phone){const x=await coSdt(o.phone);if(x)return bad(`Số này đã có trong CRM, người phụ trách: ${nm(x.sales)}.`)}
   if(!dec('bmin','bmax'))return bad('Ngân sách nhập bằng số, ví dụ 12,5.');if(o.bmin&&o.bmax&&o.bmin>o.bmax)return bad('Ngân sách từ đang lớn hơn ngân sách đến.');
   const auto=o.auto;delete o.auto;
+  if(old.status==='rac'&&o.status!=='rac')o.lydo='';
   if(old.id){const ops=[['up','customers/'+old.id,o]],doi=o.sales!==old.sales;
    if(o.phone!==old.phone)ops.push(['del','crm_sdt/'+old.phone],['set','crm_sdt/'+o.phone,{kh:old.id,sales:o.sales}]);
    else if(doi)ops.push(['up','crm_sdt/'+o.phone,{sales:o.sales}]);
@@ -310,6 +318,9 @@ async function save(f){const k=cur.kind,o=vals(f),old=cur.v,now=new Date().toISO
  if(k==='done'){const t=T.find(x=>x.id===old.id);if(!t)return bad('Lịch này đã bị xoá.');if(o.ndue&&o.ndue<today())return bad('Ngày hẹn lại phải từ hôm nay trở đi.');
   await db.doc('tasks/'+t.id).update({done:true,doneAt:now,result:o.result});await log(t.cid,t.type+': '+(o.result||t.text+' (đã xong)'),t.sales);
   if(o.ndue)await put('tasks',{cid:t.cid,type:o.ntype,text:'Tiếp theo: '+(o.result||t.text),due:o.ndue,time:'',sales:t.sales||'',done:false,at:now});toast(o.ndue?'Đã xong, hẹn lại '+dmy(o.ndue):'Đã xong',o.ndue?null:()=>db.doc('tasks/'+t.id).update({done:false,doneAt:''}))}
+ if(k==='rac'){const c=CM.get(old.id);if(!c)return bad('Khách này không còn.');const L=T.filter(t=>t.cid===c.id),cu={status:c.status,lydo:c.lydo||''};
+  await W([['up','customers/'+c.id,{status:'rac',lydo:o.lydo,log:{[uid()]:{t:now,by:MEID,x:'Đánh dấu khách rác: '+o.lydo+(o.ghi?'. '+o.ghi:'')}}}],...L.map(t=>['up','tasks/'+t.id,{done:true,doneAt:now,result:'Khách rác: '+o.lydo}])]);
+  toast('Đã chuyển vào khách rác',()=>W([['up','customers/'+c.id,cu],...L.map(t=>['up','tasks/'+t.id,{done:false,doneAt:'',result:''}])]))}
  if(k==='settings'){const p=[...new Set(o.projects.split('\n').map(x=>x.trim()).filter(Boolean))];await put('crm_cai_dat',{projects:p},'chung');toast('Đã lưu cài đặt')}
  if(k==='nv')return saveNv(o,old,bad);
  if(k==='import'){const seen=new Set(C.map(x=>x.phone));let n=0,dup=0;const wrong=[];const rows=o.paste.split('\n').filter(x=>x.trim());if(!rows.length)return bad('Chưa có dòng nào.');
@@ -328,7 +339,7 @@ async function demo(){const P=[['Trần Minh Anh','0900555001','Facebook','nong'
   if(await coSdt(p[1]))continue;await newCust({name:p[0],phone:p[1],source:p[2],heat:p[3],project:p[4],bmin:p[5],bmax:p[6],status:p[7]==='hdmb'?'damua':p[7]?'tuvan':'moi',need:i%2?'Đầu tư':'Mua để ở',sales,note:'',at:now,day:today(),log:{},demo:true},[(AUTO[p[7]]||AUTO.moi)[i%2]],p[7]?[id=>['set','deals/'+uid(),{cid:id,kh:p[0],project:p[4],unit:p[8],value:p[9],pct:2,got:null,stage:p[7],stageAt:{[p[7]]:today()},moved:now,sales,signed:p[7]==='hdmb'?today():'',at:now,day:today(),demo:true}]]:[])}
  toast('Đã nạp dữ liệu mẫu. Xoá trong Cài đặt khi dùng thật.')}
 async function undemo(){const c=C.filter(c=>c.demo),ids=new Set(c.map(x=>x.id));await W([...T.filter(x=>x.demo||ids.has(x.cid)).map(x=>['del','tasks/'+x.id]),...D.filter(x=>x.demo||ids.has(x.cid)).map(x=>['del','deals/'+x.id]),...c.flatMap(x=>[['del','customers/'+x.id],['del','crm_sdt/'+x.phone]])]);$('dlg').close();toast('Đã xoá dữ liệu mẫu')}
-const crow=c=>({'Họ tên':c.name,'Số điện thoại':c.phone,'Nguồn':c.source,'Dự án':c.project,'Loại':c.ptype,'Nhu cầu':c.need,'Ngân sách từ (tỷ)':c.bmin,'Ngân sách đến (tỷ)':c.bmax,'Mức độ':HEAT[c.heat],'Trạng thái':STATUS[c.status],'Sales':nm(c.sales),'Ngày sinh':dmy(c.bd),'Email':c.email,'Địa chỉ':c.addr,'Ghi chú':c.note,'Ngày nhập':dmy(c.day)});
+const crow=c=>({'Họ tên':c.name,'Số điện thoại':c.phone,'Nguồn':c.source,'Dự án':c.project,'Loại':c.ptype,'Nhu cầu':c.need,'Ngân sách từ (tỷ)':c.bmin,'Ngân sách đến (tỷ)':c.bmax,'Mức độ':HEAT[c.heat],'Trạng thái':STATUS[c.status],'Lý do rác':c.lydo,'Sales':nm(c.sales),'Ngày sinh':dmy(c.bd),'Email':c.email,'Địa chỉ':c.addr,'Ghi chú':c.note,'Ngày nhập':dmy(c.day)});
 async function exportCsv(){const r=custs().map(crow);if(!r.length)return toast('Không có khách để xuất');const q=s=>{s=String(s??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},h=Object.keys(r[0]);
  // giữ số 0 đầu của số điện thoại khi mở bằng Excel
  const cell=(k,v)=>k==='Số điện thoại'&&/^\d+$/.test(v)?'"=""'+v+'"""':q(typeof v==='number'?String(v).replace('.',','):v);
@@ -390,6 +401,8 @@ const A={add:()=>tab==='nhan-su'?NV.length?form('nv',{vt:'nv'}):toast('Lập dan
  more:()=>{lim+=60;draw()},close:()=>$('dlg').close(),undo:b=>{const u=undo;undo=null;if(u)run(null,async()=>{await u();toast('Đã khôi phục')})},
  del:b=>{if(!b.dataset.y){b.dataset.y=1;b.textContent=cur.kind==='customer'?'Bấm lần nữa để xoá cả giao dịch, lịch hẹn':'Bấm lần nữa để xoá';return}run(b,remove)},
  demo:b=>run(b,demo),undemo:b=>run(b,undemo)};
+A.rac=b=>{const c=CM.get(b.dataset.id);if(!c)return;if(D.some(d=>d.cid===c.id&&d.stage!=='thua'))return toast('Khách đang có giao dịch. Chuyển giao dịch sang Không chốt trước.');form('rac',{id:c.id,name:c.name})};
+A.hetrac=b=>run(b,async()=>{await db.doc('customers/'+b.dataset.id).update({status:'tuvan',lydo:'',log:{[uid()]:{t:new Date().toISOString(),by:MEID,x:'Khôi phục từ khách rác'}}});toast('Đã khôi phục khách')});
 const RO=new Set(['out','open','close','export','more','edit-customer','edit-deal','edit-task']);
 document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(!b)return;if(!RO.has(b.dataset.a)){if(!ready())return toast('Dữ liệu chưa tải xong');if(ro)return toast('Tài khoản này chỉ được xem')}A[b.dataset.a](b)});
 document.addEventListener('submit',x=>{x.preventDefault();const f=x.target,b=f.querySelector('[type=submit],button.go');
@@ -398,7 +411,7 @@ document.addEventListener('submit',x=>{x.preventDefault();const f=x.target,b=f.q
  if(f.id==='nf'){const t=$('f-new').value.trim();if(t)run(b,async()=>{await log(cur.id,t);$('f-new').value='';toast('Đã lưu ghi chú')});return}
  $('err').hidden=true;run(b,async()=>{let r;try{r=await save(f)}catch(z){$('err').textContent=why(z);$('err').hidden=false;return}if(r)$('dlg').close()})});
 $('dlg').addEventListener('close',()=>{cur=null});
-document.addEventListener('change',x=>{const t=x.target;if(t.dataset.mv){const s=t.value;t.blur();move(t.dataset.mv,s)}else if(t.id==='who'){who=t.value;t.blur();draw()}else if(['fs','fh','fn','dp','tt'].includes(t.id)){lim=60;draw()}});
+document.addEventListener('change',x=>{const t=x.target;if(t.dataset.mv){const s=t.value;t.blur();move(t.dataset.mv,s)}else if(t.id==='ky'){ky=t.value;t.blur();draw()}else if(t.id==='who'){who=t.value;t.blur();draw()}else if(['fs','fh','fn','dp','tt'].includes(t.id)){lim=60;draw()}});
 document.addEventListener('input',x=>{if(['q','dq','tq'].includes(x.target.id)){lim=60;draw()}});
 let drag=null;
 document.addEventListener('dragstart',x=>{const c=x.target.closest?.('.dc');if(c){drag=c.dataset.id;x.dataTransfer.setData('text/plain',drag)}});
@@ -407,7 +420,7 @@ document.addEventListener('drop',x=>{const c=x.target.closest?.('.col');if(c&&dr
 document.addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.col.over').forEach(o=>o.classList.remove('over'))});
 const route=()=>{const h=location.hash.slice(1);tab=V[h]?h:'tong-quan';draw()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-$('fs').innerHTML=opt(Object.entries(STATUS),'','Mọi trạng thái');$('fh').innerHTML=opt(Object.entries(HEAT),'','Mọi mức độ');$('fn').innerHTML=opt(SRC,'','Mọi nguồn');$('tt').innerHTML=opt(TT,'','Mọi loại việc');
+$('fs').innerHTML=opt(Object.entries(STATUS),'','Mọi trạng thái, trừ rác');$('fh').innerHTML=opt(Object.entries(HEAT),'','Mọi mức độ');$('fn').innerHTML=opt(SRC,'','Mọi nguồn');$('tt').innerHTML=opt(TT,'','Mọi loại việc');
 
 /* ---- đăng nhập và kết nối ---- */
 const cua=h=>{$('cuaW').hidden=!h;$('chinh').hidden=!!h;if(h)$('cua').innerHTML=h};
