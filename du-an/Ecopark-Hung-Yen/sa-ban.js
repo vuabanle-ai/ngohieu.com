@@ -3,7 +3,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=12').then(r => r.json());
+const D = await fetch('du-lieu.json?v=13').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map); map.attributionControl.setPrefix(false);
@@ -19,10 +19,19 @@ for (const k of KHU) {
 const QH = L.imageOverlay(D.qh.lop + '?v=3', D.qh.khung, { pane: 'qh', opacity: .85, alt: 'Bản vẽ quy hoạch của chủ đầu tư' });
 const nhan = (ds, cls, o = {}) => L.layerGroup(ds.map(t => { const x = L.tooltip({ permanent: true, direction: 'center', className: cls, interactive: !!o.bam }).setLatLng(t.c).setContent(esc(t.t)); if (o.bam) x.on('click', () => moT(t)); return x }));
 const bay = t => map.setView(t.c, t.mb ? (innerWidth < 600 ? 17.25 : 17.75) : Math.max(map.getZoom(), 18));
+D.toa.forEach(t => { if (!t.h || !t.h.length) return; const q = t.h.flatMap(h => h[2]), y = Math.min(...q.map(p => p[0])), x = q.reduce((s, p) => s + p[1], 0) / q.length; t.c = t.x = [y - .00028, x] });
 const TOA = L.layerGroup(D.toa.flatMap(t => {
   t.n = L.tooltip({ permanent: true, direction: 'center', className: 'to' + (t.x && !/Thủy Tiên/.test(t.t) ? '' : ' tg') + (t.vt.length ? ' co' : ''), interactive: true }).setLatLng(t.x || t.c).setContent(esc(t.t)).on('click', () => moT(t));
   return [t.n, ...t.vt.map(([n, c]) => L.tooltip({ permanent: true, direction: 'center', className: 'to thap', interactive: true }).setLatLng(c).setContent(`${esc(t.t)}<b>${esc(n)}</b>`).on('click', () => moT(t, n)))] })), TI = nhan(D.ti, 'ti'), RANH = L.layerGroup(KHU.map(k => k.p)), NH = L.layerGroup(KHU.map(k => k.n));
-RANH.addTo(map); NH.addTo(map); TOA.addTo(map); TI.addTo(map);
+// Khối tòa cao tầng nổi khối (chân tòa đúng vị trí, mái dời lên phía bắc theo chiều cao)
+map.createPane('khoi').style.zIndex = 380;
+const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => ({ t, ma, cao, p }))).sort((a, b) => Math.min(...b.p.map(q => q[0])) - Math.min(...a.p.map(q => q[0]))).flatMap(({ t, ma, cao, p }) => {
+  const d = cao * .45 / 111320, m = p.map(([y, x]) => [y + d, x]), n = p.length, mo = () => t.d3 ? location.href = t.d3 + '#' + ma : moT(t, ma);
+  let A = 0; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; A += a[1] * b[0] - b[1] * a[0] }
+  const mat = []; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], dx = b[1] - a[1], dy = b[0] - a[0], k = A > 0 ? 1 : -1, nx = dy * k, ny = -dx * k, l = Math.hypot(nx, ny) || 1; if (ny / l > .02) continue;
+    const sang = .62 + .3 * nx / l; mat.push(L.polygon([a, b, m[(i + 1) % n], m[i]], { pane: 'khoi', color: `rgb(${Math.round(190 * sang)},${Math.round(118 * sang)},${Math.round(86 * sang)})`, weight: .5, fillColor: `rgb(${Math.round(236 * sang)},${Math.round(156 * sang)},${Math.round(112 * sang)})`, fillOpacity: 1 }).on('click', mo)) }
+  return [...mat, L.polygon(m, { pane: 'khoi', color: '#8a5a3c', weight: .8, fillColor: '#f6ecdc', fillOpacity: 1 }).on('click', mo).bindTooltip(`${esc(t.t)} · ${esc(ma)}${t.d3 ? ' · bấm xem 3D từng tầng' : ''}`, { sticky: true })] }));
+RANH.addTo(map); NH.addTo(map); KHOI.addTo(map); TOA.addTo(map); TI.addTo(map);
 const toan = () => map.fitBounds(D.toan, { paddingTopLeft: [6, 10], paddingBottomRight: [6, innerWidth < 600 ? 120 : 76] });
 const muc = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('xa', z < 15.6); e.classList.toggle('gan', z >= 17.75); e.classList.toggle('thay', z >= 17.25); D.toa.forEach(t => t.n.setLatLng(z < 15.6 && t.x || t.c)) }; map.on('zoomend', muc); toan(); muc();
 new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
