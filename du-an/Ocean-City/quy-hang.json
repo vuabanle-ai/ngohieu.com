@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:56 21/12/2026",
+"updated": "11:11 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2142,6 +2142,9 @@
 "dtxd": "347.7",
 "tcbg": "Thô",
 "gia": 24088598384,
+"bg": {
+"tts": 20036000000
+},
 "quy": "Độc quyền Newstarland"
 },
 "PB19-60": {
