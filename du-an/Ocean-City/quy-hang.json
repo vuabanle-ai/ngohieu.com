@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "08:56 21/12/2026",
+"updated": "09:01 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6973,7 +6973,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6983,7 +6982,6 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
 "Đất Việt"
 ],
 "loai": "Thô có thang",
@@ -7046,11 +7044,6 @@
 "gia": 25063858247
 },
 {
-"src": "MICC",
-"gia": 25063858247,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VHS",
 "gia": 25063858247,
 "tcbg": "Thô có thang"
@@ -7066,7 +7059,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land, SSM, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng MD Land, MICC, SSM, Tân Thời Đại, VSL bôi đỏ"
 },
 "SB-25": {
 "src": [
