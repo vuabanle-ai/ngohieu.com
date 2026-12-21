@@ -58,6 +58,8 @@ DU_AN = {
   'Bảng giá Vinhomes Hải Vân Bay (Làng Vân, Đà Nẵng): quỹ căn Đảo Ngọc, Vịnh Mây, Bạch Vân, sa bàn mặt bằng từng căn.'),
 '/du-an/Vinhomes-Imperia-Hai-Phong/': ('Vinhomes Imperia Hải Phòng: mặt bằng, giá chuyển nhượng', 'Vinhomes Imperia Hải Phòng', 'Vinhomes Thượng Lý',
   'Biệt thự, liền kề Vinhomes Imperia Hải Phòng: sa bàn 1.513 căn Paris, Venice, Manhattan, Monaco, mặt bằng phân lô, giá rao.'),
+'/du-an/Ecopark-Hung-Yen/haven-park/': ('Haven Park Ecopark: sa bàn 3D tòa H1, H2, mặt bằng tầng', 'Haven Park Ecopark', 'Haven Park Residences',
+  'Sa bàn 3D Haven Park Ecopark: tòa H1, H2 41 tầng trên ảnh vệ tinh, mặt bằng tầng điển hình ốp lên tòa, mã căn, diện tích từng căn.'),
 '/du-an/Ecopark-Hung-Yen/sky-forest/': ('Sky Forest Ecopark: sa bàn 3D, mặt bằng từng tầng SF1, SF2, SF3', 'Sky Forest Ecopark', 'Sky Forest Residences',
   'Sa bàn 3D Sky Forest Ecopark: 3 tòa SF1, SF2, SF3 dựng từng tầng, từng căn, mặt bằng chủ đầu tư ốp lên sàn, mã căn, diện tích.'),
 '/du-an/Ecopark-Hung-Yen/': ('Ecopark Hưng Yên: sa bàn, mặt bằng phân lô, chuyển nhượng', 'Ecopark Hưng Yên', 'Ecopark Văn Giang',
