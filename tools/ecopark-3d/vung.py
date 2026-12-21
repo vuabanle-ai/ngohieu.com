@@ -27,7 +27,7 @@ def dung(Z):
         pages={}
         for pg in T['trang']:
             if pg.get('img'): continue
-            r=trich(pg['pdf'],pg['page'],T['ma'],pg.get('labre') or __import__('vec').LAB,SC=Z.get('SC',1),clip=pg.get('clip'))
+            r=trich(pg['pdf'],pg['page'],T['ma'],pg.get('labre') or __import__('vec').LAB,SC=Z.get('SC',1),clip=pg.get('clip'),xoay=Z.get('xoay',False))
             for a,b in pg.get('alias',{}).items():
                 if a in r['unit']:
                     P=unary_union([Polygon(r['unit'][a]),Polygon(r['unit'].get(b,r['unit'][a]))]).buffer(.5).buffer(-.5)
@@ -74,9 +74,9 @@ def dung(Z):
             print(t,pg['key'],'khớp',len(A),'tỉ lệ',round(s,4),'sai số',round(e/sc_,3))
             if len(A)<4 or e/sc_>0.15: print('   BỎ trang',pg['key']);bo_tr.append(pg['key'])
         # đặt trang chuẩn: khớp mái tòa trên ảnh vệ tinh rồi dời theo độ nghiêng ảnh về chân tòa
-        tt=sum(float(so(rr['info'][k][-1] if False else [x for x in rr['info'][k] if re.search(r'm2|m²',x)][1]) or 0) for k in rr['unit'] if k in rr['info'])
+        tt=sum(float(so(rr['info'][k][-1] if False else [x for x in rr['info'][k] if re.search(r'm\s?2|m²',x)][1]) or 0) for k in rr['unit'] if k in rr['info'])
         ap=sum(Polygon(p).area for k,p in rr['unit'].items() if k in rr['info'])
-        s0=math.sqrt(tt/ap);bb=3.5/s0
+        s0=math.sqrt(tt/ap);bb=Z.get('dong',3.5)/s0
         U=unary_union([Polygon(p).buffer(bb,join_style=2) for p in rr['unit'].values()]).buffer(-bb,join_style=2)
         if U.geom_type!='Polygon': U=max(U.geoms,key=lambda g:g.area)
         A=Z['anh'];img=A['img'];x0,y0=A['o']
@@ -90,7 +90,7 @@ def dung(Z):
             th=math.radians(ag);Rm0=np.array([[math.cos(th),-math.sin(th)],[math.sin(th),math.cos(th)]])
             q=(Pm/gm);mu0=q.mean(0);cen=np.array(Um.centroid.coords[0])/gm
             tl=pc-(cen-mu0)@Rm0.T;v=Fo['iou']
-        else: v,ag,tl=khop_mai(img,x0,y0,Pm,KM,(co[0],co[1],A.get('r',230)),T.get('goc'))
+        else: v,ag,tl=khop_mai(img,x0,y0,Pm,KM,(*(T.get('vt') or co),T.get('r',A.get('r',230))),T.get('goc'))
         cao=sum(T['cao']);lean=np.array(A['nghieng'])*cao
         mu=(Pm/gm).mean(0);th=math.radians(ag);Rm=np.array([[math.cos(th),-math.sin(th)],[math.sin(th),math.cos(th)]])
         def g2px(P,pdf,mu=mu,Rm=Rm,tl=tl,s0=s0,lean=lean):
@@ -112,7 +112,7 @@ def dung(Z):
                 inf=r['info'].get(k) or []
                 nums=[];sv=[]
                 for i_,x in enumerate(inf):
-                    if not re.search(r'm2|m²',x): continue
+                    if not re.search(r'm\s?2|m²',x): continue
                     v_=(re.findall(r'(\d+(?:[.,]\d+)?)\s*m',x) or [None])[-1]
                     v_=v_.replace(',','.') if v_ else None
                     if re.match(r'^(sv|-?G\b)',x,re.I) or (i_>0 and inf[i_-1].strip() in ('-G','G')): sv.append(v_)

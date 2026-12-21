@@ -37,7 +37,7 @@ def fills(p,minA=150):
             if P.area>=minA: res.append((f,P,x.get('fill_opacity',1)))
     return res
 LAB=re.compile(r'^(?:[A-Z]{1,2})?\d{2}[A-Z]?$')
-def trich(pdf,page,toa,labre=LAB,SC=1,clip=None):
+def trich(pdf,page,toa,labre=LAB,SC=1,clip=None,xoay=False):
     d=fitz.open(pdf);p=d[page];W=p.rect.width;Hh=p.rect.height
     F=fills(p)
     if clip:
@@ -78,6 +78,29 @@ def trich(pdf,page,toa,labre=LAB,SC=1,clip=None):
             lines[-1].append(v[4])
         L=[' '.join(l) for l in lines];cut=next((i for i,x in enumerate(L) if pre.match(x.split()[0])),len(L))
         info[m.group(1)]=L[:cut]
+    # ô thông số xoay chữ: đọc theo hướng dòng chữ (get_text dict)
+    if xoay:
+        D=p.get_text('dict');Ls=[]
+        for bl in D['blocks']:
+            for ln in bl.get('lines',[]):
+                t=' '.join(sp['text'] for sp in ln['spans']).strip().replace('–','-')
+                if not t: continue
+                x0,y0,x1,y1=ln['bbox'];Ls.append((t,((x0+x1)/2,(y0+y1)/2),ln['dir'],max(sp['size'] for sp in ln['spans'])))
+        for t,c,d,sz in Ls:
+            m=pre.match(t.replace(' ',''))
+            if not m: continue
+            if clip and not (clip[0]<=c[0]<=clip[2] and clip[1]<=c[1]<=clip[3]): continue
+            ux,uy=d;vx,vy=-uy,ux   # v: xuống dưới theo khung chữ
+            cand_=[]
+            for t2,c2,d2,sz2 in Ls:
+                if abs(d2[0]-ux)>.05 or abs(d2[1]-uy)>.05 or t2==t: continue
+                dx,dy=c2[0]-c[0],c2[1]-c[1];pa=dx*ux+dy*uy;pe=dx*vx+dy*vy
+                if 2<pe<sz*6 and abs(pa)<sz*4: cand_.append((pe,t2))
+            cand_.sort();L=[]
+            for pe,t2 in cand_:
+                if pre.match(t2.replace(' ','')): break
+                L.append(t2)
+            info[m.group(1)]=L
     # khung căn: vùng màu (không trắng, không xám, không nền) chứa nhãn
     unit={}
     used=set()
