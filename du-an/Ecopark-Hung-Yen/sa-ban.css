@@ -63,7 +63,7 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 .dsk button{flex:none;border:1px solid #ffffff40;border-radius:6px;background:#0000004d;color:#fff;font-weight:700;font-size:12.5px;line-height:1.2;padding:3px 7px;white-space:nowrap;cursor:pointer;text-shadow:0 1px 2px #000,0 0 5px #000c;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
 .dsk button i{font-style:normal;color:#ffd34d;font-weight:800;margin-left:2px;font-size:11px}
 .dsk button:hover,.dsk button.on{background:#e31b23e6;border-color:#e31b23}
-@media(max-width:700px){.dsk{right:8px;top:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dsk::-webkit-scrollbar{display:none}.dsk button{font-size:12px;padding:3px 6px}}
+@media(max-width:700px){.dsk{right:8px;top:54px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dsk::-webkit-scrollbar{display:none}.dsk button{font-size:12px;padding:3px 6px}}
 #pcMap{position:absolute;inset:0;z-index:500;background:#dfe6dc}#pcMap[hidden]{display:none}
 .leaflet-tooltip.pck,.leaflet-tooltip.pct{border:0;border-radius:7px;padding:4px 9px;font-weight:700;font-size:14px;box-shadow:0 2px 6px #0006;cursor:pointer}
 .leaflet-tooltip.pck{background:#e31b23;color:#fff}.leaflet-tooltip.pct{background:#222c;color:#fff}.leaflet-tooltip.pct b{color:#ffd34d;margin-left:4px}
