@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:11 21/12/2026",
+"updated": "09:21 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6968,8 +6968,6 @@
 "Mayhomes",
 "Newstarland",
 "Novasky",
-"Phúc Lộc",
-"Queen Land",
 "SSM",
 "Tân Hương Phát",
 "Tân Thời Đại",
@@ -6996,16 +6994,6 @@
 "src": "Đất Việt",
 "gia": 25063858247,
 "tcbg": "Shophouse"
-},
-{
-"src": "Queen Land",
-"gia": 25063858247,
-"tcbg": "Shophouse"
-},
-{
-"src": "Phúc Lộc",
-"gia": 25063858247,
-"tcbg": "Thô có thang"
 },
 {
 "src": "Tân Thời Đại",
@@ -7043,7 +7031,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MD Land, MICC, SSM, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MD Land, MICC, Queen Land, SSM, Tân Thời Đại, VSL bôi đỏ"
 },
 "SB-25": {
 "src": [
