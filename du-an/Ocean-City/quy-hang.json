@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "16:16 20/12/2026",
+"updated": "08:56 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6986,18 +6986,16 @@
 "VSL",
 "Đất Việt"
 ],
-"loai": "SH",
+"loai": "Thô có thang",
 "dt": "163.8",
 "dtxd": "427.2",
-"tcbg": "Thô",
+"tcbg": "Shophouse",
 "huong": "Tây-Nam Đông-Bắc",
 "gia": 25063858247,
 "bg": {
-"tttd": 22545594410,
-"tts": 20845336970,
-"vay": 23339047880
+"tts": 20759000000
 },
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
@@ -7031,7 +7029,7 @@
 {
 "src": "SSM",
 "gia": 25063858247,
-"tcbg": "Thô"
+"tcbg": "Shophouse"
 },
 {
 "src": "5S",
@@ -7068,7 +7066,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng MD Land, SSM, Tân Thời Đại, VSL bôi đỏ"
 },
 "SB-25": {
 "src": [
@@ -8628,8 +8626,7 @@
 "Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
-"VSL",
-"Đất Việt"
+"VSL"
 ],
 "loai": "SH",
 "dt": "100",
@@ -8651,11 +8648,6 @@
 },
 {
 "src": "Mayhomes",
-"gia": 22611233335,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
 "gia": 22611233335,
 "tcbg": "Thô"
 },
@@ -8713,7 +8705,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng Đất Việt bôi đỏ"
 },
 "ĐLSH-149": {
 "src": [
