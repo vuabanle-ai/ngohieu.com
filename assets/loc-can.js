@@ -135,7 +135,7 @@ window.LocCan = (() => {
     let cheO = '';
     function xep() { if (R.hidden) return; const K = khung.getBoundingClientRect(), W = K.width; if (!W) return; const bo2 = /^(lb|nhan|vach|lc|bc-tom|nn|nhan3|tip)/;
       const V = [], quet = e => { if (e === R || e.tagName === 'CANVAS' || e.tagName === 'svg' || bo2.test(e.className || '') || bo2.test(e.id || '') || (o.boQua && e.matches(o.boQua))) return; const q = e.getBoundingClientRect(), c = getComputedStyle(e); if (!q.width || !q.height || c.display === 'none' || c.visibility === 'hidden' || (c.position !== 'absolute' && c.position !== 'fixed')) return;
-        if (q.width > W * .97 && q.height > K.height * .6) return void [...e.children].forEach(quet); V.push([q.left - K.left, q.top - K.top, q.right - K.left, q.bottom - K.top]) };
+        if ((q.width > W * .97 && q.height > K.height * .6) || (q.width > W * .6 && e.children.length && q.height < 140)) return void [...e.children].forEach(quet); V.push([q.left - K.left, q.top - K.top, q.right - K.left, q.bottom - K.top]) };
       [...khung.children].forEach(quet); const tm = document.getElementById('tmh'); if (tm && tm.parentNode !== khung) { const q = tm.getBoundingClientRect(); V.push([q.left - K.left, q.top - K.top, q.right - K.left, q.bottom - K.top]) }
       const muon = dsMuc().length * 118, gonW = 118; let tot = null;
       for (const y of [10, 62, 114, 166]) { const can = V.filter(v => v[1] < y + 48 && v[3] > y - 4).sort((a, b) => a[0] - b[0]); let x = 10; const k = []; for (const v of can) { if (v[0] - 8 > x) k.push([x, v[0] - 8]); x = Math.max(x, v[2] + 8) } if (W - 10 > x) k.push([x, W - 10]);

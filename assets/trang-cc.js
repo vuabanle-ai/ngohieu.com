@@ -24,7 +24,7 @@ const CSS = `
 #toaNut button:first-child{border-left:0}#toaNut button:hover{background:#f1f2f3}#toaNut button[aria-pressed=true]{background:#1d2023;color:#fff}
 #stage .chu{position:absolute;left:100px;bottom:12px;z-index:5;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:13px;max-width:min(470px,calc(100% - 520px));min-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 #stage .chu i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 5px 0 8px}#stage .chu i:first-child{margin-left:0}#stage .chu span{color:#5c6166;font-size:12px}
-#mbt{position:absolute;right:12px;top:150px;max-height:calc(100% - 218px);z-index:6;width:min(440px,calc(100% - 120px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+#mbt{position:absolute;right:12px;top:128px;max-height:calc(100% - 196px);z-index:6;width:min(440px,calc(100% - 120px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
 #mbt[hidden]{display:none}#mbt img[hidden]{display:none}#mbt select{border:1px solid #d9dbdd;background:#f4f5f6;border-radius:8px;min-height:34px;padding:0 6px;font:700 16px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;max-width:46%}#mbt .d #mbtTo{margin-left:auto}#mbt .d{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px}#mbt .d b{flex:1;font-size:15px}
 #mbt .d button{border:0;background:#eceef0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:13px;cursor:pointer}#mbt .d button.x{width:32px;padding:0;font-size:20px;line-height:1}
 #mbt p{margin:0 14px 6px;font-size:13px;color:#5c6166}
