@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:27 21/12/2026",
+"updated": "09:47 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6968,7 +6968,6 @@
 "Newstarland",
 "SSM",
 "Tân Hương Phát",
-"Tân Thời Đại",
 "VHS",
 "Đất Việt"
 ],
@@ -6985,11 +6984,6 @@
 "offers": [
 {
 "src": "Đất Việt",
-"gia": 25063858247,
-"tcbg": "Shophouse"
-},
-{
-"src": "Tân Thời Đại",
 "gia": 25063858247,
 "tcbg": "Shophouse"
 },
