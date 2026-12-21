@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:06 21/12/2026",
+"updated": "09:11 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1546,23 +1546,17 @@
 "MICC",
 "SSM"
 ],
-"loai": "BT SL",
-"dt": "140",
+"loai": "Biệt thự song lập",
+"dt": "140.0",
 "dtxd": "338.4",
-"tcbg": "Thô có thang",
+"tcbg": "Thô",
 "huong": "ĐB",
 "gia": 32443806681,
-"bg": {
-"tttd": 29229422850,
-"tts": 27048207870,
-"vay": 30247323180
-},
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "SSM",
 "gia": 32443806681,
-"tcbg": "Thô có thang"
+"tcbg": "Thô"
 },
 {
 "src": "MICC",
@@ -6971,8 +6965,6 @@
 "SB-145": {
 "src": [
 "5S",
-"Bighomes",
-"Home Plus",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -7011,10 +7003,6 @@
 "tcbg": "Shophouse"
 },
 {
-"src": "Bighomes",
-"gia": 25063858247
-},
-{
 "src": "Phúc Lộc",
 "gia": 25063858247,
 "tcbg": "Thô có thang"
@@ -7040,11 +7028,6 @@
 "tcbg": "Shophouse"
 },
 {
-"src": "Home Plus",
-"gia": 25063858247,
-"tcbg": "Shophouse"
-},
-{
 "src": "VHS",
 "gia": 25063858247,
 "tcbg": "Thô có thang"
@@ -7060,7 +7043,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Home Plus, MD Land, MICC, SSM, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MD Land, MICC, SSM, Tân Thời Đại, VSL bôi đỏ"
 },
 "SB-25": {
 "src": [
