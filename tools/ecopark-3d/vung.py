@@ -88,7 +88,7 @@ def dung(Z):
         cao=sum(T['cao']);lean=np.array(A['nghieng'])*cao
         mu=(Pm/gm).mean(0);th=math.radians(ag);Rm=np.array([[math.cos(th),-math.sin(th)],[math.sin(th),math.cos(th)]])
         def g2px(P,pdf,mu=mu,Rm=Rm,tl=tl,s0=s0,lean=lean):
-            q=np.asarray(kh[pdf](P),float)*s0/gm-mu;return q@Rm.T+np.array(tl)-lean
+            q=np.asarray(kh[pdf](P),float)*s0/gm-mu;return q@Rm.T+np.array(tl)+lean
         def g2m(P,pdf,g2px=g2px):
             q=g2px(P,pdf);M=np.c_[(x0*256+q[:,0])*MPP-RR,RR-(y0*256+q[:,1])*MPP];return loc(M)
         print(t,'mái',round(v,2),'góc',ag,'cao',round(cao,1),'nghiêng px',lean.round(1),'s0',round(s0,4))
