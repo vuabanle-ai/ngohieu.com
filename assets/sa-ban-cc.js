@@ -76,7 +76,9 @@ export function taoSaBan(box, H, o = {}) {
   // tang: { h1, h, n } hoặc { cao: [cao tầng 1, tầng 2, …] } (tầng đánh số thứ tự 1…n từ dưới lên; tên tầng như 12A do trang tự đặt); de: số tầng khối đế (mặc định 1)
   const TG = H.tang || {}, H1 = TG.h1 || 5, FH = TG.h || 3.3, NT0 = TG.n || (TG.cao ? TG.cao.length : 25), DE = TG.de || 1;
   const CAOT = f => TG.cao ? (TG.cao[f - 1] ?? FH) : f <= 1 ? H1 : FH, Y0 = [0]; for (let f = 1; f <= 200; f++) Y0[f] = Y0[f - 1] + CAOT(f);
-  const yS = f => Y0[Math.max(0, f - 1)], cao = f => CAOT(f) - (f <= DE ? 0 : .25);
+  // toa[ma].cao: [cao tầng 1, 2, …] riêng từng tòa (tầng Penthouse, Sky Villa ở độ cao khác nhau giữa các tòa)
+  const YT = {}, CT = {}; for (const [ma, t] of Object.entries(H.toa)) if (t.cao) { const y = [0]; for (let f = 1; f <= 200; f++) y[f] = y[f - 1] + (t.cao[f - 1] ?? FH); YT[ma] = y; CT[ma] = f => t.cao[f - 1] ?? FH }
+  const yS = (f, ma) => (YT[ma] || Y0)[Math.max(0, f - 1)], cao = (f, ma) => (CT[ma] || CAOT)(f) - (f <= DE ? 0 : .25);
   const GOC = o.goc || [-.72, .6, -.58];                // hướng camera mặc định so với tâm (x, y, z)
   const maCan = o.ma || ((t, f, c) => `${t}-${String(f).padStart(2, '0')}-${c}`), tt = o.tt || (() => 'na');
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -118,15 +120,15 @@ export function taoSaBan(box, H, o = {}) {
     const g = new THREE.Group(); scene.add(g); const n = t.n || NT0, p = t.vien, tang = [], hop = {};
     for (let f = 1; f <= n; f++) {
       const pf = ((t.vienT || []).find(x => x.t.includes(f)) || {}).p || p;   // vienT: khối tầng khác viền tòa (tòa giật cấp)
-      const m = new THREE.Mesh(dung(pf, cao(f)), [M.top, f <= DE ? M.de : M.tang]); m.position.y = yS(f); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
+      const m = new THREE.Mesh(dung(pf, cao(f, ma)), [M.top, f <= DE ? M.de : M.tang]); m.position.y = yS(f, ma); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
       const nh = (t.nhom || []).find(x => x.t.includes(f)); if (!nh) continue;
       hop[f] = nh.o.map(u => { const id = maCan(ma, f, u.c), pr = noRa(u.p, .12);
-        const me = new THREE.Mesh(dung(pr, cao(f) + .04), [MT.na, M.tang]); me.position.y = yS(f) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
+        const me = new THREE.Mesh(dung(pr, cao(f, ma) + .04), [MT.na, M.tang]); me.position.y = yS(f, ma) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
         const c = CAN[id] = { ma: id, toa: ma, f, c: u.c, l: u.l, p: u.p, me, mb: nh.mb }; return c }); hop[f].nh = nh;
     }
-    const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1) + .05; g.add(mai);
-    const ven = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, yS(n + 1) + .3, z))), new THREE.LineBasicMaterial({ color: 0xb07a45, toneMapped: false })); g.add(ven);
-    const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 }); ten.position.set(gx, yS(n + 1) + 14, gz); g.add(ten);
+    const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1, ma) + .05; g.add(mai);
+    const ven = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, yS(n + 1, ma) + .3, z))), new THREE.LineBasicMaterial({ color: 0xb07a45, toneMapped: false })); g.add(ven);
+    const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 }); ten.position.set(gx, yS(n + 1, ma) + 14, gz); g.add(ten);
     T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
   }
   // viền căn trên mặt sàn tầng đang cắt
@@ -138,7 +140,7 @@ export function taoSaBan(box, H, o = {}) {
     venCan.clear();
     for (const [ma, t] of Object.entries(T)) {
       // đang cắt tầng: tòa chọn cắt tại tầng đó, các tòa khác cũng ẩn phần cao hơn mặt sàn để không che mặt bằng
-      const catY = S.toa && S.f ? yS(S.f) : null, cat = ma === S.toa && S.f ? S.f : catY == null ? 0 : Math.max(0, ...t.tang.map((m, k) => yS(k + 1) <= catY ? k + 1 : 0)), on = ma === S.toa;
+      const catY = S.toa && S.f ? yS(S.f, S.toa) : null, cat = ma === S.toa && S.f ? S.f : catY == null ? 0 : Math.max(0, ...t.tang.map((m, k) => yS(k + 1, ma) <= catY ? k + 1 : 0)), on = ma === S.toa;
       t.tang.forEach((m, k) => { const f = k + 1; m.visible = !cat || f <= cat; m.material = [M.top, on && !cat ? (f <= DE ? MDuoi.de : MDuoi.mat) : f <= DE ? M.de : M.tang] });
       for (const [f0, ds] of Object.entries(t.hop)) { const f = +f0;
         for (const c of ds) { const st = trangThai(c.ma), loc = S.tap && S.tap.has(c.ma), sel = c.ma === S.ma, hien = !cat || f <= cat;
@@ -146,7 +148,7 @@ export function taoSaBan(box, H, o = {}) {
           const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : o.toMauLoai === false ? null : matLoai(loaiCua(c.ma));
           c.me.visible = hien && (!!mat || (f === cat && ma === S.toa));
           c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? MDuoi.mat : M.tang)];
-          if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f) + cao(f) + .08, z))), matVen), { renderOrder: 4 }));
+          if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f, ma) + cao(f, ma) + .08, z))), matVen), { renderOrder: 4 }));
         } }
       t.mai.visible = t.ven.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;
     }
@@ -170,7 +172,7 @@ export function taoSaBan(box, H, o = {}) {
   const veOp = () => { const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f], nh = ds && ds.nh, op = nh && nh.op, u = op && o.anh && o.anh(S.toa, S.f, nh);
     if (!u || OP.dataset.loi === u) { OP.style.display = 'none'; return }
     if (OP.dataset.u !== u) { OP.dataset.u = u; OP.src = u; OP.style.width = op.w + 'px'; OP.style.height = op.h + 'px'; opK = null; OP.style.display = 'none' }
-    const [a, b, c, d, e, f] = op.m, y = yS(S.f) + cao(S.f) + .09, w = W(), h = Hh();
+    const [a, b, c, d, e, f] = op.m, y = yS(S.f, S.toa) + cao(S.f, S.toa) + .09, w = W(), h = Hh();
     const goc = [[0, 0], [op.w, 0], [op.w, op.h], [0, op.h]], dich = [];
     for (const [x0, y0] of goc) { v3.set(a * x0 + b * y0 + c, y, d * x0 + e * y0 + f).project(cam); if (v3.z > 1 || v3.z < -1) { OP.style.display = 'none'; return } dich.push([(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h]) }
     const H8 = homo(goc, dich);
@@ -184,7 +186,7 @@ export function taoSaBan(box, H, o = {}) {
     const k = [S.toa, S.f, S.ma, S.tap ? [...S.tap].join() : ''].join('|');
     if (k !== nhKhoa) { nhKhoa = k; NN.dat(k, ds.map(c => { const st = trangThai(c.ma), loc = !S.tap || S.tap.has(c.ma), x = (o.nhan && o.nhan(c.ma)) || {};
       return { ma: c.ma, ten: c.ma, phu: x.phu || c.l || '', tt: st === 'na' ? '' : st, on: c.ma === S.ma, mo: !!S.tap && !loc, uu: c.ma === S.ma ? 9 : loc && S.tap ? 6 : st === 'con' ? 5 : st === 'check' ? 4 : 2, p: c.p } }), [t.p]) }
-    const w = W(), h = Hh(), y = yS(S.f) + cao(S.f) + .1;
+    const w = W(), h = Hh(), y = yS(S.f, S.toa) + cao(S.f, S.toa) + .1;
     NN.xep(p => { v3.set(p[0], y, p[1]).project(cam); return v3.z > 1 ? null : [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h] }) };
 
   // ---- camera ----
@@ -193,7 +195,7 @@ export function taoSaBan(box, H, o = {}) {
   const tamAll = (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
   const tamR = Math.max(...Object.values(T).map(t => Math.hypot(t.gx - tamAll[0], t.gz - tamAll[1]) + (t.r || 20)));
   // tòa cao (trên 30 tầng): lùi xa và nhìn cao hơn theo chiều cao tòa để thấy trọn tòa
-  const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1], cT = yS((t ? t.n : Math.max(...Object.values(T).map(x => x.n))) + 1);
+  const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1], cT = t ? yS(t.n + 1, ma) : Math.max(...Object.entries(T).map(([k, x]) => yS(x.n + 1, k)));
     const d = Math.max((gan && t ? Math.max(150, t.r * 4.6, W() > 700 ? t.r * 9.7 / (W() / Hh()) : 0) : t ? 230 : Math.max(330, tamR * 2.4)) * Math.max(1, 1.25 / (W() / Hh())), gan ? 0 : cT * (t ? 2.7 : 3.5) * Math.max(1, .9 / (W() / Hh()))), toi = new THREE.Vector3(cx, yT ?? Math.max(t ? 38 : 30, gan ? 0 : cT * .45), cz);
     const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .6, toi.y + d * .78, cz + GOC[2] * d * .6) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
@@ -220,8 +222,8 @@ export function taoSaBan(box, H, o = {}) {
     dsCan: () => Object.values(CAN).map(({ ma, toa, f, c, l, mb }) => ({ ma, toa, tang: f, c, l, mb })),
     nhin: ma => { lech(false); nhin(ma) },
     chon: ma => { S.toa = ma; S.f = null; S.ma = null; lech(false); veLai(); nhin(ma) },
-    tang: (ma, f) => { S.toa = ma; S.f = f || null; if (!f) { lech(false); veLai(); return nhin(ma) } veLai(); lech(true); nhin(ma, false, yS(f) + 2, true) },
-    can: ma => { const c = CAN[ma]; S.ma = ma || null; if (!c) { veLai(); return } S.toa = c.toa; S.f = c.f; veLai(); lech(true); nhin(c.toa, false, yS(c.f) + 2, true) },
+    tang: (ma, f) => { S.toa = ma; S.f = f || null; if (!f) { lech(false); veLai(); return nhin(ma) } veLai(); lech(true); nhin(ma, false, yS(f, ma) + 2, true) },
+    can: ma => { const c = CAN[ma]; S.ma = ma || null; if (!c) { veLai(); return } S.toa = c.toa; S.f = c.f; veLai(); lech(true); nhin(c.toa, false, yS(c.f, c.toa) + 2, true) },
     loc: tap => { S.tap = tap && tap.size ? tap : null; veLai() },
     capNhat: veLai,
   };

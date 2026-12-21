@@ -7,7 +7,7 @@
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
 //     mb: (t, f, nhom) => ({ anh, ap }),  khac: (t, f) => 'ghi chú tầng chưa có mặt bằng',
 //     dau: 'T1' (tòa mở khi bấm tầng lúc chưa chọn tòa), ghiChu: 'dòng nhỏ dưới chú thích', zalo: 'https://zalo.me/…' });
-import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=15';
+import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=16';
 const CSS = `
 #stage .top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}#stage .top>*{pointer-events:auto}
 #stage .brand{background:#e31b23;color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}#stage .brand b{display:block;font-size:19px;font-weight:800}#stage .brand span{font-size:12px;opacity:.9}
@@ -121,7 +121,7 @@ export async function moTrang(C) {
     $('loi3d').hidden = true } catch (e) { $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
   $('loi3dNut').onclick = mo3d; mo3d();
   // ---- thanh lọc căn: danh sách căn từ mặt bằng (và giá từ bảng hàng nếu có) ----
-  const DSCAN = Object.values(CAN).filter(c => !c.an).map(c => ({ ma: c.ma, ten: c.ten || c.ma, tt: tt(c.ma) === 'check' ? 'check' : 'con', gia: (g => g ? (g > 1e6 ? g : g * 1e6) : null)(gia(c.ma)), dt: c.dt, loai: c.loai, tang: tenTang(c.t, c.f), huong: c.huong || '' }))
+  const DSCAN = Object.values(CAN).filter(c => !c.an).map(c => ({ ma: c.ma, ten: c.ten || c.ma, tt: tt(c.ma) === 'check' ? 'check' : 'con', gia: (g => g ? (g > 1e6 ? g : g * 1e6) : null)(gia(c.ma)), dt: c.dt, loai: c.loai, tang: tenTang(c.t, c.f), huong: c.huong || '', view: c.view || [] }))
     .filter(u => !coQuy || tt(u.ma) !== 'ban');
   if (window.LocCan) LocCan.tao({ khung: st, can: () => DSCAN, chon: chonCan, loc: tap => S3 && S3.loc(tap) });
   veTang();

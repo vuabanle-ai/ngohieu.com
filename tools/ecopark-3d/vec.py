@@ -1,0 +1,90 @@
+"""Trích khung căn, nhãn, thông số từ PDF vector mặt bằng tầng (Ecopark, Titan Luxury)."""
+import fitz,re,json,sys,math
+from shapely.geometry import Polygon,Point,MultiPolygon,box
+from shapely.ops import unary_union,voronoi_diagram
+from shapely.geometry import MultiPoint
+def subpaths(items):
+    out=[];cur=[]
+    for it in items:
+        if it[0] in('re','qu'):
+            if cur: out.append(cur);cur=[]
+            if it[0]=='re': r=it[1];out.append([(r.x0,r.y0),(r.x1,r.y0),(r.x1,r.y1),(r.x0,r.y1)])
+            else: q=it[1];out.append([(q.ul.x,q.ul.y),(q.ur.x,q.ur.y),(q.lr.x,q.lr.y),(q.ll.x,q.ll.y)])
+            continue
+        p0=it[1]
+        if cur and (abs(cur[-1][0]-p0.x)>0.01 or abs(cur[-1][1]-p0.y)>0.01): out.append(cur);cur=[]
+        if not cur: cur=[(p0.x,p0.y)]
+        if it[0]=='l': cur.append((it[2].x,it[2].y))
+        elif it[0]=='c':
+            a,b,c,d=it[1],it[2],it[3],it[4]
+            for k in range(1,9):
+                t=k/8;cur.append(((1-t)**3*a.x+3*(1-t)**2*t*b.x+3*(1-t)*t*t*c.x+t**3*d.x,(1-t)**3*a.y+3*(1-t)**2*t*b.y+3*(1-t)*t*t*c.y+t**3*d.y))
+    if cur: out.append(cur)
+    return out
+def sat(f): return max(f)-min(f)
+def fills(p,minA=150):
+    res=[]
+    for x in p.get_drawings():
+        f=x.get('fill')
+        if not f or x['type'] not in('f','fs'): continue
+        f=tuple(round(v,3) for v in f)
+        r=x['rect']
+        if r.width*r.height<minA: continue
+        for sp in subpaths(x['items']):
+            if len(sp)<3: continue
+            try: P=Polygon(sp).buffer(0)
+            except Exception: continue
+            if P.area>=minA: res.append((f,P,x.get('fill_opacity',1)))
+    return res
+LAB=re.compile(r'^(?:[A-Z]{1,2})?\d{2}[A-Z]?$')
+def trich(pdf,page,toa,labre=LAB):
+    d=fitz.open(pdf);p=d[page];W=p.rect.width;Hh=p.rect.height
+    F=fills(p)
+    words=p.get_text('words')
+    # nhãn căn: chữ nằm trong vòng tròn trắng nhỏ
+    circ=[P for f,P,o in F if f==(1.0,1.0,1.0) and 300<P.area<2500 and abs(P.bounds[2]-P.bounds[0]-(P.bounds[3]-P.bounds[1]))<3]
+    labs={}
+    for w in words:
+        t=w[4].strip()
+        if not labre.match(t): continue
+        c=Point((w[0]+w[2])/2,(w[1]+w[3])/2)
+        if any(C.contains(c) for C in circ): labs[t]=(c.x,c.y)
+    # ô thông số: "R1-xx"
+    info={}
+    pre=re.compile(r'^'+re.escape(toa)+r'-(\S+)$')
+    for w in words:
+        m=pre.match(w[4])
+        if not m: continue
+        x0,x1=w[0]-25,w[2]+25;y=w[1]+(w[3]-w[1])*0.6
+        ls=[v for v in words if x0<=(v[0]+v[2])/2<=x1 and y<v[1]<y+52 and v is not w]
+        ls.sort(key=lambda v:(round(v[1]),v[0]))
+        lines=[];cy=None
+        for v in ls:
+            if cy is None or abs(v[1]-cy)>3: lines.append([]);cy=v[1]
+            lines[-1].append(v[4])
+        info[m.group(1)]=[' '.join(l) for l in lines]
+    # khung căn: vùng màu (không trắng, không xám, không nền) chứa nhãn
+    bg=max(F,key=lambda a:a[1].area)[0]
+    cand=[(f,P) for f,P,o in F if f!=bg and sat(f)>0.04 and f!=(1.0,1.0,1.0) and P.area>2000]
+    unit={}
+    used=set()
+    for f,P in cand:
+        ins=[k for k,(x,y) in labs.items() if P.contains(Point(x,y))]
+        if not ins: continue
+        if len(ins)==1: unit.setdefault(ins[0],[]).append(P)
+        else:
+            vd=voronoi_diagram(MultiPoint([labs[k] for k in ins]),envelope=P.envelope.buffer(50))
+            for cell in vd.geoms:
+                for k in ins:
+                    if cell.contains(Point(labs[k])): unit.setdefault(k,[]).append(cell.intersection(P))
+    out={}
+    for k,ps in unit.items():
+        U=unary_union(ps)
+        if U.geom_type!='Polygon': U=max(U.geoms,key=lambda g:g.area)
+        U=U.simplify(0.6)
+        out[k]=[[round(x,2),round(y,2)] for x,y in U.exterior.coords[:-1]]
+    return dict(W=W,H=Hh,labs=labs,info=info,unit=out,miss=[k for k in labs if k not in out])
+if __name__=='__main__':
+    r=trich(sys.argv[1],int(sys.argv[2]),sys.argv[3])
+    print(len(r['unit']),'miss',r['miss'])
+    for k in sorted(r['unit']): print(k,len(r['unit'][k]),round(Polygon(r['unit'][k]).area),r['info'].get(k) or r['info'].get(sys.argv[4]+k if len(sys.argv)>4 else k))
