@@ -18,13 +18,39 @@ def op(t):
 r2=lambda g:[[round(x,2),round(y,2)] for x,y in list(g.exterior.coords)[:-1]]
 def poly(t,p): q=Polygon(loc(t,p)).buffer(0);q=max(q.geoms,key=lambda x:x.area) if q.geom_type=='MultiPolygon' else q;return q.simplify(.2)
 H={'nguon':'Khung căn tách từ mặt bằng tầng điển hình chủ đầu tư, đặt lên ảnh vệ tinh Esri khớp mái tòa; minh họa.','tam':[round(TAM[0],2),round(TAM[1],2)],'lat':round(LAT,7),'duong':[],'tang':{'h1':4.5,'h':3.3,'de':2},'toa':{}}
-TANG={'H1':list(range(6,17)),'H2':[]}   # H1: "Layout DH1 (T06-16)" in trên bản vẽ rev12a; H2 bản vẽ không ghi tầng áp dụng
+TANG={'H1':list(range(6,17)),'H2':[]}
+T2=json.load(open('hvthem.json'));PW=json.load(open('../hv/phW.json'))
+# ảnh 140,02 dpi của bản Mezza/Penthouse -> khung ảnh tầng điển hình (cùng bộ bản vẽ: H1 lệch 14,173 pt = 27,56 px; H2 khớp vòng tròn số căn)
+def mz2dh(t,P):
+    P=np.asarray(P,float)
+    return P+[27.56,0] if t=='H1' else P*1.0557+[-601.2,-0.2]
+def ph2dh(f,P):
+    M=np.array(PW['a-ph-'+('1' if f=='40' else '2')]);P=np.asarray(P,float);return mz2dh('H1',P@M[:,:2].T+M[:,2])
+def op2(t,fn,W,H,sc=1.5):   # ảnh 210 dpi
+    u=np.array([[0,0],[1000,0],[0,1000]],float);w=loc(t,fn(u/sc));a,d=(w[1]-w[0])/1000;b,e=(w[2]-w[0])/1000;c,f=w[0]
+    return {'w':int(W*sc),'h':int(H*sc),'m':[round(a,6),round(b,6),round(c,3),round(d,6),round(e,6),round(f,3)]}   # H1: "Layout DH1 (T06-16)" in trên bản vẽ rev12a; H2 bản vẽ không ghi tầng áp dụng
 for t in ['H1','H2']:
     G=NHOM[t]['a'];o=[];gs=[]
     for m in G['ma'].split():
         q=poly(t,K[t+'a']['u'][m]['p']);gs.append(q);o.append({'c':m,'l':G['dt'][m][0],'p':r2(q)})
     u=unary_union([x.buffer(2.6,join_style=2) for x in gs]).buffer(-2.6,join_style=2)
     if u.geom_type=='MultiPolygon': u=max(u.geoms,key=lambda x:x.area)
-    toa={'ten':['TÒA '+t,'41 tầng'],'vien':r2(Polygon(u.exterior).simplify(.3)),'n':41,'nhom':[{'t':TANG[t],'mb':'a','o':o,'op':op(t)}] if TANG[t] else [],'mau':{'mb':'a','o':o,'op':op(t)}}
+    vien=Polygon(u.exterior).simplify(.3)
+    nh=[{'t':TANG[t],'mb':'a','o':o,'op':op(t)}] if TANG[t] else []
+    # tầng Mezza (20): cắt theo khối tầng điển hình
+    g=T2[t+'m'];om=[]
+    for m,uu in g['u'].items():
+        q=Polygon(loc(t,mz2dh(t,uu['p']))).buffer(0).intersection(vien.buffer(.5))
+        if q.geom_type!='Polygon': q=max(q.geoms,key=lambda x:x.area)
+        om.append({'c':m,'l':g['dt'][m][0],'p':r2(q.simplify(.2))})
+    nh.append({'t':[20],'mb':'m','o':om,'op':op2(t,lambda P:mz2dh(t,P),g['W'],g['H'])})
+    if t=='H1':
+        for fl in ['40','41']:
+            g=T2['H1p'+fl];op_=[]
+            for m,uu in g['u'].items():
+                q=Polygon(loc(t,ph2dh(fl,uu['p']))).buffer(0);q=max(q.geoms,key=lambda x:x.area) if q.geom_type=='MultiPolygon' else q
+                op_.append({'c':m,'l':g['dt'][m][0],'p':r2(q.simplify(.2))})
+            nh.append({'t':[int(fl)],'mb':'p'+fl,'o':op_,'op':op2(t,lambda P,fl=fl:ph2dh(fl,P),g['W'],g['H'])})
+    toa={'ten':['TÒA '+t,'41 tầng'],'vien':r2(vien),'n':41,'nhom':nh}
     H['toa'][t]=toa;print(t,round(u.area))
 json.dump(H,open('hinh-hv.json','w'),ensure_ascii=False,separators=(',',':'))

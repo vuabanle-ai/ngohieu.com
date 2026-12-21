@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div><dt>Quy mô</dt><dd>2 tòa H1, H2 cao 41 tầng, 1.248 căn hộ</dd></div>
 <div><dt>Sản phẩm</dt><dd>Studio, căn 1 – 3 phòng ngủ; Garden Villas, căn Mezza, Penthouse tầng 40, 41</dd></div>
 <div><dt>Pháp lý</dt><dd>Sổ hồng lâu dài</dd></div>
-</dl><p class="nhoc">Nguồn: mặt bằng tầng chủ đầu tư (Layout DH1 tòa H1 tầng 06 – 16, bản 20/03/2021; layout H2 bản 07/04/2021); quy mô, pháp lý theo trang dự án trên batdongsan.com.vn.</p></section>
+</dl><p class="nhoc">Nguồn: mặt bằng tầng chủ đầu tư (Layout DH1 tòa H1 tầng 06 – 16, bản 20/03/2021; layout H2 bản 07/04/2021; Mezza rev6 20/04/2021; Penthouse 06/05/2021); quy mô, pháp lý theo trang dự án trên batdongsan.com.vn.</p></section>
 <div class="tq">
 <section class="mk" id="quy-can">
  <h2>Quỹ căn Haven Park</h2>
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <h2>Mặt bằng tầng điển hình</h2>
  <p class="dan">Mã căn, loại căn, diện tích chép đúng số in trên mặt bằng chủ đầu tư: số đầu là diện tích tim tường, số sau là diện tích thông thủy. Mỗi tầng điển hình 16 căn. Layout từng căn (phòng, kích thước) lấy từ bộ "Mặt bằng tầng điển hình & layout căn hộ" tòa H1 của chủ đầu tư; diện tích căn trên bảng theo bản layout tầng 20/03/2021.</p>
  <div class="cuon"><table class="bg" id="bangCan"><thead><tr><th>Căn</th><th>Loại</th><th>Tòa H1</th><th>Tòa H2</th><th>Layout căn</th></tr></thead><tbody></tbody></table></div>
- <p class="nhoc" style="margin-top:10px">Bản vẽ tòa H1 ghi áp dụng tầng 06 – 16, sa bàn ốp mặt bằng lên đúng các tầng này. Bản vẽ tòa H2 không ghi tầng áp dụng nên chưa ốp lên tòa; xem bản gốc và Garden Villas (tầng 03), Mezza (tầng 20), Penthouse (tầng 40, 41) ở mục <a href="/du-an/Ecopark-Hung-Yen/#can-ho">mặt bằng căn hộ Ecopark</a>.</p>
+ <p class="nhoc" style="margin-top:10px">Sa bàn ốp mặt bằng chủ đầu tư lên đúng tầng: tòa H1 tầng 06 – 16 (bản vẽ ghi "Layout DH1 (T06-16)"), tầng Mezza (tầng 20) của cả hai tòa, Penthouse tầng 40, 41 tòa H1. Bản vẽ tầng điển hình tòa H2 không ghi tầng áp dụng nên chưa ốp; Garden Villas (tầng 03) xem ở mục <a href="/du-an/Ecopark-Hung-Yen/#can-ho">mặt bằng căn hộ Ecopark</a>.</p>
 </section>
 <section class="mk" id="phap-ly">
  <h2>Về sa bàn này</h2>
@@ -73,22 +73,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script type="module">
 import { moTrang } from '/assets/trang-cc.js?v=10';
 // Căn tầng điển hình: mã -> [loại, DT tim tường, DT thông thủy], chép đúng nhãn trên mặt bằng chủ đầu tư.
-const DT = {"H1":{"11":["1PN 1VS","36.00","31.60"],"12":["2PN 2VS","63.16","57.95"],"12A":["2PN 2VS","63.16","57.95"],"15A":["2PN 2VS","63.16","57.61"],"15":["3PN 2VS","110.52","100.68"],"10":["3PN 2VS","94.43","86.35"],"09":["Studio","32.36","28.76"],"08":["2PN 2VS","69.74","63.12"],"16":["2PN 2VS","75.16","68.06"],"01":["3PN 2VS","121.73","112.57"],"08A":["3PN 2VS","86.88","78.61"],"06":["2PN 2VS","63.16","57.60"],"05":["Studio","33.22","29.31"],"05A":["2PN 2VS","63.16","57.94"],"03":["2PN 2VS","63.16","57.94"],"02":["Studio","33.22","29.15"]},"H2":{"11":["1PN 1VS","36.00","31.62"],"12":["2PN 2VS","63.16","58.01"],"12A":["2PN 2VS","63.16","58.01"],"15A":["2PN 2VS","63.16","57.62"],"15":["3PN 2VS","110.52","100.58"],"10":["3PN 2VS","94.43","86.38"],"09":["Studio","32.36","28.76"],"08":["2PN 2VS","69.83","63.17"],"16":["2PN 2VS","75.16","68.06"],"01":["3PN 2VS","121.73","112.57"],"08A":["3PN 2VS","86.88","78.61"],"06":["2PN 2VS","63.16","57.61"],"05":["Studio","33.22","29.31"],"05A":["2PN 2VS","63.16","58.00"],"03":["2PN 2VS","63.16","58.00"],"02":["Studio","33.22","29.17"]}};
-const ANH = { H1: 'haven-park-h1-dh', H2: 'haven-park-h2-dh' };
+const DT = {"H1":{"a":{"11":["1PN 1VS","36.00","31.60"],"12":["2PN 2VS","63.16","57.95"],"12A":["2PN 2VS","63.16","57.95"],"15A":["2PN 2VS","63.16","57.61"],"15":["3PN 2VS","110.52","100.68"],"10":["3PN 2VS","94.43","86.35"],"09":["Studio","32.36","28.76"],"08":["2PN 2VS","69.74","63.12"],"16":["2PN 2VS","75.16","68.06"],"01":["3PN 2VS","121.73","112.57"],"08A":["3PN 2VS","86.88","78.61"],"06":["2PN 2VS","63.16","57.60"],"05":["Studio","33.22","29.31"],"05A":["2PN 2VS","63.16","57.94"],"03":["2PN 2VS","63.16","57.94"],"02":["Studio","33.22","29.15"]},"m":{"11":["1PN 1VS","36.06","31.42"],"M10":["3PN 2VS","94.43","85.78"],"09":["Studio","32.36","28.57"],"M12":["2PN 2VS","63.16","57.75"],"M12A":["2PN 2VS","63.16","57.75"],"M15A":["2PN 2VS","63.16","57.30"],"M15":["3PN 2VS","110.52","99.73"],"08":["2PN 2VS","69.84","62.83"],"M16":["2PN 2VS","75.15","67.84"],"M08A":["3PN 2VS","86.88","77.90"],"M06":["2PN 2VS","63.16","57.29"],"M05":["Studio","33.22","29.15"],"M05A":["2PN 2VS","63.16","57.74"],"M03":["2PN 2VS","63.16","57.74"],"M01":["3PN 2VS","121.73","111.88"],"02":["Studio","33.22","28.91"]},"p40":{"PH05":["PENTHOUSE","122.00","113.68","48.52"],"PH06":["PENTHOUSE","98.52","93.57","25.20"],"PH05A":["PENTHOUSE","69.83","63.50"],"PH03":["PENTHOUSE","95.92","88.63","98.14"],"PH02":["PENTHOUSE","98.91","92.83","25.20"],"PH08A":["PENTHOUSE","135.22","126.00","47.68"],"PH08":["2PN 2VS","75.24","68.53"],"PH01":["PENTHOUSE","107.59","99.88","52.22"]},"p41":{"PH05":["PENTHOUSE","110.75","103.02"],"PH06":["PENTHOUSE","85.90","79.66"],"PH05A":["PENTHOUSE","56.18","51.72"],"PH08":["2PN 2VS","61.72","56.36"],"PH03":["PENTHOUSE","83.49","75.75"],"PH08A":["PENTHOUSE","121.44","112.11"],"PH02":["PENTHOUSE","86.29","79.78"],"PH01":["PENTHOUSE","88.22","81.12"]}},"H2":{"a":{"11":["1PN 1VS","36.00","31.62"],"12":["2PN 2VS","63.16","58.01"],"12A":["2PN 2VS","63.16","58.01"],"15A":["2PN 2VS","63.16","57.62"],"15":["3PN 2VS","110.52","100.58"],"10":["3PN 2VS","94.43","86.38"],"09":["Studio","32.36","28.76"],"08":["2PN 2VS","69.83","63.17"],"16":["2PN 2VS","75.16","68.06"],"01":["3PN 2VS","121.73","112.57"],"08A":["3PN 2VS","86.88","78.61"],"06":["2PN 2VS","63.16","57.61"],"05":["Studio","33.22","29.31"],"05A":["2PN 2VS","63.16","58.00"],"03":["2PN 2VS","63.16","58.00"],"02":["Studio","33.22","29.17"]},"m":{"11":["1PN 1VS","36.00","31.42"],"M10":["3PN 2VS","94.43","85.78"],"09":["Studio","32.36","28.57"],"08":["2PN 2VS","69.83","62.83"],"M08A":["3PN 2VS","86.88","77.90"],"M12":["2PN 2VS","63.16","57.75"],"M12A":["2PN 2VS","63.16","57.75"],"M15A":["2PN 2VS","63.16","57.30"],"M15":["3PN 2VS","110.52","99.73"],"M06":["2PN 2VS","63.16","57.29"],"M05":["Studio","33.22","29.15"],"M05A":["2PN 2VS","63.16","57.74"],"M03":["2PN 2VS","63.16","57.74"],"M16":["2PN 2VS","75.16","67.84"],"M01":["3PN 2VS","121.73","111.88"],"02":["Studio","33.22","28.91"]}}};
+const ANH = { a: t => 'haven-park-' + t.toLowerCase() + '-dh', m: t => 'haven-park-mezza-' + t.toLowerCase(), p40: () => 'haven-park-penthouse-40', p41: () => 'haven-park-penthouse-41' };
+const AP = { a: 'tầng 06 – 16', m: 'tầng Mezza (tầng 20)', p40: 'Penthouse tầng 40', p41: 'Penthouse tầng 41' };
 const LAY = c => '/du-an/Ecopark-Hung-Yen/can-ho/layout/haven-h1-can-' + c.toLowerCase() + '.webp';
 const so = v => String(v).replace('.', ',');
-const LOAI = l => l === 'Studio' ? 'Studio' : l.slice(0, 3);
-const KHAC = { 3: 'Tầng 03 là tầng Garden Villas', 20: 'Tầng 20 là tầng Mezza', 40: 'Tầng 40 là tầng Penthouse', 41: 'Tầng 41 là tầng Penthouse' };
-await moTrang({ hinh: 'hinh-3d.json?v=1', quy: null, dau: 'H1', ten3d: 'Sa bàn 3D Haven Park Ecopark: tòa H1, H2 trên ảnh vệ tinh',
+const LOAI = l => l === 'Studio' ? 'Studio' : l === 'PENTHOUSE' ? 'Penthouse' : l.slice(0, 3);
+await moTrang({ hinh: 'hinh-3d.json?v=2', quy: null, dau: 'H1', ten3d: 'Sa bàn 3D Haven Park Ecopark: tòa H1, H2 trên ảnh vệ tinh',
  TEN: { H1: 'Tòa H1', H2: 'Tòa H2' }, goc: [.75, .6, -.6],
  ghiChu: 'Khung căn tách từ mặt bằng tầng điển hình chủ đầu tư; vị trí tòa khớp ảnh vệ tinh, chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',
- can: (t, f, u) => { const r = DT[t][u.c]; if (!r) return null; const [l, a, b] = r;
-   return { ma: `${t}-${String(f).padStart(2, '0')}-${u.c}`, l, loai: LOAI(l), sd: so(b), xd: so(a), dt: +b, dsc: `${so(a)} / ${so(b)} m²`, dl: [['DT tim tường', so(a) + ' m²'], ['DT thông thủy', so(b) + ' m²'], ...(t === 'H1' ? [['Layout căn', `<a href="${LAY(u.c)}" target="_blank" rel="noopener">Xem layout căn ${u.c}</a>`]] : [])] } },
- mb: t => ({ anh: '/du-an/Ecopark-Hung-Yen/can-ho/' + ANH[t] + '.webp', ap: 'tầng 06 – 16' }),
- khac: (t, f) => (KHAC[f] ? KHAC[f] + ', bản vẽ xem ở trang Ecopark (mục Mặt bằng căn hộ).' : t === 'H2' ? 'Bản vẽ tầng điển hình tòa H2 không ghi tầng áp dụng nên chưa ốp lên tòa.' : `Chưa có mặt bằng tầng ${f} tòa H1.`) });
-const bc = document.getElementById('bangCan'), ds = Object.keys(DT.H1).sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b));
-bc.tBodies[0].innerHTML = ds.map(c => `<tr><td><b>${c}</b></td><td>${DT.H1[c][0]}</td><td>${so(DT.H1[c][1])} / ${so(DT.H1[c][2])} m²</td><td>${DT.H2[c] ? so(DT.H2[c][1]) + ' / ' + so(DT.H2[c][2]) + ' m²' : 'Sơ đồ không ghi'}</td><td><a href="${LAY(c)}" target="_blank" rel="noopener">Xem</a></td></tr>`).join('');
+ can: (t, f, u, n) => { const r = DT[t][n.mb][u.c]; if (!r) return null; const [l, a, b, c] = r;
+   return { ma: `${t}-${String(f).padStart(2, '0')}-${u.c}`, l, loai: LOAI(l), sd: so(b), xd: so(a), dt: +b, dsc: `${[a, b, c].filter(Boolean).map(so).join(' / ')} m²`,
+     dl: [['DT tim tường', so(a) + ' m²'], ['DT thông thủy', so(b) + ' m²'], ...(c ? [['Dòng thứ ba trên sơ đồ', so(c) + ' m²']] : []), ...(t === 'H1' && n.mb === 'a' ? [['Layout căn', `<a href="${LAY(u.c)}" target="_blank" rel="noopener">Xem layout căn ${u.c}</a>`]] : [])] } },
+ mb: (t, f, n) => n ? { anh: '/du-an/Ecopark-Hung-Yen/can-ho/' + ANH[n.mb](t) + '.webp', ap: AP[n.mb] } : null,
+ khac: (t, f) => f === 3 ? 'Tầng 03 là tầng Garden Villas, bản vẽ xem ở trang Ecopark (mục Mặt bằng căn hộ).' : f >= 40 ? `Chưa có bản vẽ Penthouse tầng ${f} tòa H2.` : t === 'H2' ? 'Bản vẽ tầng điển hình tòa H2 không ghi tầng áp dụng nên chưa ốp lên tòa.' : `Chưa có mặt bằng tầng ${f} tòa H1.` });
+const bc = document.getElementById('bangCan'), ds = Object.keys(DT.H1.a).sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b));
+bc.tBodies[0].innerHTML = ds.map(c => `<tr><td><b>${c}</b></td><td>${DT.H1.a[c][0]}</td><td>${so(DT.H1.a[c][1])} / ${so(DT.H1.a[c][2])} m²</td><td>${DT.H2.a[c] ? so(DT.H2.a[c][1]) + ' / ' + so(DT.H2.a[c][2]) + ' m²' : 'Sơ đồ không ghi'}</td><td><a href="${LAY(c)}" target="_blank" rel="noopener">Xem</a></td></tr>`).join('');
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=1"></script>

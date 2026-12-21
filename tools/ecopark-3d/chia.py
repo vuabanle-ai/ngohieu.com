@@ -8,6 +8,11 @@ def khoi(im,pts,k=15):
     for i in range(1,n):
         if st[i,4]>(im.shape[1]/3200)**2*60000: u[lab==i]=0
     for x,y,r in pts: cv2.circle(u,(x,y),r+4,1,-1)
+    # NEN: bỏ nền trang (màu nối với mép ảnh)
+    bl=cv2.medianBlur(im,5);h,w=u.shape;ff=np.zeros((h+2,w+2),np.uint8)
+    for sx,sy in [(5,5),(w-6,5),(5,h-6),(w-6,h-6),(w//2,5),(w//2,h-6),(w-6,h//2),(5,h//2)]:
+        cv2.floodFill(bl.copy(),ff,(sx,sy),0,(6,6,6),(6,6,6),4|cv2.FLOODFILL_MASK_ONLY|(255<<8))
+    u[ff[1:-1,1:-1]>0]=0
     u=cv2.morphologyEx(u,cv2.MORPH_CLOSE,np.ones((k,k),np.uint8))
     u=cv2.morphologyEx(u,cv2.MORPH_OPEN,np.ones((9,9),np.uint8))
     return u
