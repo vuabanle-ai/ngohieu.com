@@ -13,14 +13,16 @@ VM-24,Còn hàng,LK,,75.0,231.0,Giãn xây 24T,,6612703933,Trường Phát (CEN)
 VM-25,Còn hàng,LK,,70.0,213.0,Giãn xây 24T,,5745303036,Trường Phát (CEN),,
 VM-30,Còn hàng,LK,,75.0,231.0,Giãn xây 24T,,6612703933,"Ann Home, Trường Phát (CEN)",,
 VM-32,Còn hàng,LK,,75.0,231.0,,,,Ann Home,,
+VM-38,Còn hàng,LK,,138.4,298.3,Giãn xây 24T,Tây Nam,11530896186,Vietstarland,Độc quyền Vietstarland,
 VM-44,Còn hàng,LK,,75.0,226.3,Giãn xây 24T,,6495224410,"Ann Home, Trường Phát (CEN)",,
 VM-46,Còn hàng,LK,,75.0,223.0,Giãn xây 24T,,6463499860,"Ann Home, Trường Phát (CEN)",,
 VM-52,Còn hàng,LK,,75.0,223.0,Giãn xây 24T,,6463499860,Trường Phát (CEN),,
 VM-56,Còn hàng,LK xẻ khe,,119.6,233.3,Giãn xây 24T,,,Vietstarland,Độc quyền Vietstarland,
 VM-61,Còn hàng,LK,,105.0,222.3,Giãn xây 24T,,,Ann Home,,
-VM-68,Còn hàng,LK,,75.0,223.0,Giãn xây 24T,Tây Nam,6246839855,Trường Phát (CEN),,
+VM-68,Còn hàng,Liền Kề,,75.0,223.0,Giãn xây 24T,Tây Nam,,"Trường Phát (CEN), Tân Hương Phát",Độc quyền Tân Hương Phát,
 VM-89,Còn hàng,LK,,70.0,203.0,Giãn xây 24T,Đông Bắc,5837210395,Trường Phát (CEN),,
 VM2-04,Còn hàng,ĐL,,286.6,547.5,Giãn xây 24T,,,Mayhomes,,
+VM3-02,Còn hàng,ĐL,,365.9,686.7,Giãn xây 24T,Đông Bắc,,Vietstarland,Độc quyền Vietstarland,
 VM3-04,Còn hàng,ĐL,,321.2,590.7,Giãn xây 24T,,,SSM,,
 VM3-06,Còn hàng,Đơn lập,,374.9,722.7,Giãn xây 24T,Đông Bắc,,Vision Realty,Độc quyền Vision Realty,
 VM4-07,Còn hàng,ĐL,,270.7,492.3,Giãn xây 24T,Đông Bắc,19338022802,Đất Việt,Độc quyền Đất Việt,
@@ -52,6 +54,7 @@ VM6-24,Còn hàng,ĐL,,266.6,463.0,Giãn xây 24T,Tây Nam,,VHS,Độc quyền V
 ĐLHV-459,Còn hàng,LK,,80.0,245.0,Giãn xây 24T,,7769393011,Cali Homes,,
 ĐLHV-463,Còn hàng,LK,,80.0,248.3,Giãn xây 24T,,7801117561,"Ann Home, Trường Phát (CEN)",,
 ĐLHV-465,Còn hàng,LK,,80.0,245.0,Giãn xây 24T,,7769393011,Trường Phát (CEN),,
+VM-11,Check hàng,Xẻ khe,,105.0,233.3,Giãn xây 24T,Đông Bắc,,"Ann Home, Trường Phát (CEN), Tân Hương Phát",Độc quyền Tân Hương Phát; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
 VM-28,Check hàng,LK,,75.0,231.0,Giãn xây 24T,Tây Nam,6612703933,"Ann Home, QTC, Trường Phát (CEN)",bảng hàng ghi Check admin / CĐT thu hồi,
 VM-87,Check hàng,LK,,70.0,203.0,Giãn xây 24T,,5737200944,Cali Homes,cần check admin: Cali Homes,
 VM4-42,Check hàng,Đơn lập,,283.8,463.0,Giãn xây 24T,Tây Nam,,Vision Realty,Độc quyền Vision Realty; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
@@ -64,12 +67,10 @@ VM-05,Đã bán,LK,,70.0,213.0,Giãn xây 24T,,5766663038,Vietstarland,bôi đ�
 VM-06,Đã bán,LK,,75.0,231.0,Giãn xây 24T,,6721148041,Trường Phát (CEN),không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 VM-09,Đã bán,Giãn xây 24T,,,70.0,VM-09,,5733326585,VHS,quỹ đã bán: VHS,
 VM-10,Đã bán,LK,,75.0,231.0,Giãn xây 24T,Tây Nam,6559031554,MICC,bôi đỏ/đã bán ở: MICC,
-VM-11,Đã bán,Xẻ Khe,,105.0,233.3,Giãn xây 24T,Đông Bắc,,"Ann Home, Trường Phát (CEN)",đại lý bôi đỏ / ghi đã bán: MICC,19/12/2026
 VM-21,Đã bán,LK,,70.0,213.0,Giãn xây 24T,Đông Bắc,5699990131,Tân Hương Phát,bôi đỏ/đã bán ở: Tân Hương Phát,
 VM-26,Đã bán,LK,,75.0,234.3,Giãn xây 24T,,6590756104,Sao Vàng,bôi đỏ/đã bán ở: Sao Vàng,
 VM-34,Đã bán,LK,,75.0,223.0,Giãn xây 24T,TN,6482123554,Five Star,bôi đỏ/đã bán ở: Five Star,
 VM-36,Đã bán,LK,,75.0,222.2,Giãn xây 24T,,7070599089,TDV1,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
-VM-38,Đã bán,LK,,138.4,298.3,Giãn xây 24T,Tây Nam,11530896186,"Ann Home, Home Plus",không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 VM-50,Đã bán,LK,,75.0,223.0,Giãn xây 24T,TN,6410688298,Five Star,bôi đỏ/đã bán ở: Five Star,
 VM-58,Đã bán,LK,,75.1,213.0,Giãn xây 24T,Nam,5962524652,MICC,bôi đỏ/đã bán ở: MICC,
 VM-62,Đã bán,LK,,75.0,223.0,Giãn xây 24T,Tây Nam,6053511916,MDLand,bôi đỏ/đã bán ở: MDLand,
@@ -86,7 +87,6 @@ VM-83,Đã bán,LK,,70.0,203.0,Giãn xây 24T,,5603855131,Minh Minh,bôi đỏ/�
 VM-85,Đã bán,LK,,70.0,203.0,Giãn xây 24T,,5763545832,Ann Home,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 VM-91,Đã bán,LK,,70.0,203.0,Giãn xây 24T,,5870546848,Mai Việt Land,bôi đỏ/đã bán ở: Mai Việt Land,
 VM-93,Đã bán,LK,,130.5,315.4,Giãn xây 24T,Đông Bắc-Tây Bắc,11310535013,Home Plus,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
-VM3-02,Đã bán,ĐL,,365.9,686.7,Giãn xây 24T,Đông Bắc,26325886120,Roman,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 VM4-17,Đã bán,ĐL,,298.0,529.5,Giãn xây 24T,TN,19246659960,HD Homes,bôi đỏ/đã bán ở: HD Homes,
 VM4-19,Đã bán,ĐL,,304.0,558.8,Giãn xây 24T,,20980574965,Vietstarland,bôi đỏ/đã bán ở: Vietstarland,
 VM4-47,Đã bán,ĐL,,275.5,463.0,Giãn xây 24T,ĐÔNG BẮC,,Home Plus,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),20/12/2026
