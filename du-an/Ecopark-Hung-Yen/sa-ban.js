@@ -38,7 +38,7 @@ new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
 const kieu = () => KHU.forEach(k => k.p.setStyle(k === chon ? { color: '#e31b23', weight: 3.5 } : { color: '#ffd34d', weight: 1.6 }));
 
 // ---------- đổi nền: sa bàn phân lô | ảnh vệ tinh | quy hoạch 1/500
-const doi = v => { nen = v; KHU.forEach(k => v === 'sb' ? k.o.addTo(map) : k.o.remove()); v === 'qh' ? QH.addTo(map) : QH.remove(); for (const [id, x] of [['#bm', 'sb'], ['#bv', 'vt'], ['#bq', 'qh']]) { $(id).classList.toggle('on', x === v); $(id).setAttribute('aria-pressed', x === v) } $('#mo').hidden = v === 'vt' };
+const doi = v => { nen = v; pcTat(); KHU.forEach(k => v === 'sb' ? k.o.addTo(map) : k.o.remove()); v === 'qh' ? QH.addTo(map) : QH.remove(); for (const [id, x] of [['#bm', 'sb'], ['#bv', 'vt'], ['#bq', 'qh']]) { $(id).classList.toggle('on', x === v); $(id).setAttribute('aria-pressed', x === v) } $('#mo').hidden = v === 'vt' };
 $('#bm').onclick = () => doi('sb'); $('#bv').onclick = () => doi('vt'); $('#bq').onclick = () => doi('qh');
 $('#mo input').oninput = e => { const v = e.target.value / 100; KHU.forEach(k => k.o.setOpacity(v)); QH.setOpacity(v) };
 $('#bt').onclick = e => { const on = map.hasLayer(TI); [TI, TOA].forEach(x => on ? x.remove() : x.addTo(map)); e.target.classList.toggle('on', !on); e.target.setAttribute('aria-pressed', !on) };
@@ -105,3 +105,24 @@ window.__ecopark = { map, mo, doi, moT, D };
       if (innerWidth < 700) d.classList.add('dong') };
     return d };
   c.addTo(map) }
+
+// ---------- Phối cảnh tổng thể của chủ đầu tư: nhãn khu, tòa đặt lên ảnh, bấm mở như trên sa bàn
+let pcM = null; const pcK = $('#pcMap');
+function pcTat() { $('#pcMap').hidden = true; $('#bp').classList.remove('on'); $('#bp').setAttribute('aria-pressed', false); $('#mo').hidden = nen === 'vt' }
+function pcBat() {
+  for (const id of ['#bm', '#bv', '#bq']) { $(id).classList.remove('on'); $(id).setAttribute('aria-pressed', false) }
+  $('#bp').classList.add('on'); $('#bp').setAttribute('aria-pressed', true); $('#mo').hidden = true; pcK.hidden = false;
+  if (pcM) { pcM.invalidateSize(); return }
+  const P = D.pc, B = [[-P.h, 0], [0, P.w]], xy = ([x, y]) => [-y, x];
+  pcM = L.map(pcK, { crs: L.CRS.Simple, minZoom: -3, maxZoom: 1.5, zoomSnap: .25, zoomDelta: .5, zoomControl: false, attributionControl: true, maxBounds: B, maxBoundsViscosity: .8 });
+  L.control.zoom({ position: 'topleft' }).addTo(pcM); pcM.attributionControl.setPrefix('').addAttribution('Phối cảnh tổng thể © Ecopark');
+  L.imageOverlay(P.anh, B, { alt: 'Phối cảnh tổng thể khu đô thị Ecopark' }).addTo(pcM);
+  let net = null; const xem = () => { if (!net && pcM.getZoom() > -1.4) net = L.imageOverlay(P.net, B).addTo(pcM) }; pcM.on('zoomend', xem);
+  for (const k of KHU) { const p = P.k[k.id]; if (p) L.tooltip({ permanent: true, direction: 'center', className: 'pck', interactive: true }).setLatLng(xy(p)).setContent(esc(k.t.length > 14 ? k.t.replace(/^(Biệt thự|Nhà phố) /, '') : k.t)).on('click', () => { mo(k.id); window.__track?.('xem_can') }).addTo(pcM) }
+  for (const t of D.toa) { const ds = P.t[t.t]; if (!ds || /Boutique|Thủy Tiên/.test(t.t)) continue; const x = ds.reduce((s, d) => s + d[1], 0) / ds.length, y = t.t === 'Rừng Cọ' ? ds[0][2] - 260 : Math.max(...ds.map(d => d[2])) + 70;
+    const moTo = n => t.d3 ? location.href = t.d3 + (n ? '#' + n : '') : moT(t, n);
+    L.tooltip({ permanent: true, direction: 'center', className: 'pct', interactive: true }).setLatLng(xy([x, y])).setContent(esc(t.t) + (t.d3 ? ' <b>3D</b>' : '')).on('click', () => moTo()).addTo(pcM);
+    if (ds.length > 1 || ds[0][0]) ds.forEach(([n, a, b]) => n && L.circleMarker(xy([a, b]), { radius: 6, color: '#fff', weight: 2, fillColor: '#e31b23', fillOpacity: 1 }).bindTooltip(`${esc(t.t)} · ${esc(n)}`, { direction: 'top' }).on('click', () => moTo(n)).addTo(pcM)) }
+  pcM.fitBounds(B)
+}
+$('#bp').onclick = () => pcK.hidden ? pcBat() : doi(nen);
