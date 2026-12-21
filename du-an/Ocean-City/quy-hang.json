@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:47 21/12/2026",
+"updated": "10:01 21/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2245,20 +2245,6 @@
 "tts": 49788000000,
 "vay": 55731000000
 }
-},
-"SH17-31": {
-"src": [
-"Newstarland"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "299.5",
-"dtxd": "431.2",
-"tcbg": "Thô có thang",
-"gia": 56360840683,
-"bg": {
-"tts": 46983000000
-},
-"quy": "Độc quyền Newstarland"
 },
 "SH19-01": {
 "src": [
@@ -4516,20 +4502,6 @@
 "tts": 24667000000
 }
 },
-"ĐLBM-161": {
-"src": [
-"Newstarland"
-],
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "401.3",
-"tcbg": "Thô",
-"gia": 22970866780,
-"bg": {
-"tts": 19114000000
-},
-"quy": "Độc quyền Newstarland"
-},
 "ĐLBM-163": {
 "src": [
 "SSM",
@@ -4709,30 +4681,13 @@
 },
 "ĐLBM-209": {
 "src": [
-"Newstarland",
 "VHS"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.3",
 "tcbg": "Thô",
-"gia": 23487246950,
-"bg": {
-"tts": 19544000000
-},
-"quy": "Độc quyền Newstarland",
-"offers": [
-{
-"src": "Newstarland",
-"gia": 23487246950,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 23487246950,
-"tcbg": "Thô"
-}
-]
+"gia": 23487246950
 },
 "ĐLBM-215": {
 "src": [
@@ -6965,22 +6920,22 @@
 "SB-145": {
 "src": [
 "5S",
-"Newstarland",
 "SSM",
 "Tân Hương Phát",
 "VHS",
 "Đất Việt"
 ],
-"loai": "Thô có thang",
+"loai": "Shophouse",
 "dt": "163.8",
 "dtxd": "427.2",
-"tcbg": "Shophouse",
+"tcbg": "Thô có thang",
 "huong": "ĐB-TN",
-"gia": 25063858247,
+"gia": 26013208481,
 "bg": {
-"tts": 20759000000
+"tts": 20845000000,
+"vay": 23338000000
 },
-"quy": "Độc quyền Newstarland, Tân Hương Phát",
+"quy": "Độc quyền Tân Hương Phát",
 "offers": [
 {
 "src": "Đất Việt",
@@ -6998,11 +6953,6 @@
 "tcbg": "Shophouse"
 },
 {
-"src": "Newstarland",
-"gia": 25063858247,
-"tcbg": "Shophouse"
-},
-{
 "src": "VHS",
 "gia": 25063858247,
 "tcbg": "Thô có thang"
@@ -7013,7 +6963,7 @@
 "tcbg": "Thô có thang"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MD Land, MICC, Novasky, Queen Land, SSM, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Bighomes, Home Plus, MD Land, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Thời Đại, VSL bôi đỏ"
 },
 "SB-25": {
 "src": [
@@ -12841,6 +12791,13 @@
 "tcbg": "Thô có thang",
 "gia": 14473157474
 },
+"SH17-31": {
+"loai": "Biệt thự đơn lập",
+"dt": "299.5",
+"gia": 56360840683,
+"since": "21/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "SH17-53": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -16025,6 +15982,13 @@
 "dt": "120.0",
 "gia": 30419186586,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-161": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 22970866780,
+"since": "21/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-175": {
