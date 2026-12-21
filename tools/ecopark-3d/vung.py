@@ -26,7 +26,8 @@ def dung(Z):
     for t,T in Z['toa'].items():
         pages={}
         for pg in T['trang']:
-            r=trich(pg['pdf'],pg['page'],T['ma'],pg.get('labre') or __import__('vec').LAB)
+            if pg.get('img'): continue
+            r=trich(pg['pdf'],pg['page'],T['ma'],pg.get('labre') or __import__('vec').LAB,SC=Z.get('SC',1),clip=pg.get('clip'))
             for a,b in pg.get('alias',{}).items():
                 if a in r['unit']:
                     P=unary_union([Polygon(r['unit'][a]),Polygon(r['unit'].get(b,r['unit'][a]))]).buffer(.5).buffer(-.5)
@@ -34,15 +35,38 @@ def dung(Z):
                     r['labs'].pop(a,None)
             for k in pg.get('bo',[]): r['unit'].pop(k,None)
             pages[pg['key']]=(pg,r)
-        # khung của từng tệp PDF -> khung trang chuẩn
-        ref=T['ref'];pr,rr=pages[ref];kh={pr['pdf']:(lambda P:np.asarray(P,float))}
-        for pg,r in pages.values():
-            if pg['pdf'] in kh: continue
+        # trang ảnh (bản vẽ raster): khung căn lấy từ trang vector cùng bố cục ('tu'), ảnh khớp qua vị trí nhãn căn
+        for pg in T['trang']:
+            if not pg.get('img'): continue
+            if not pg.get('tu'):      # khung căn tách sẵn trên chính ảnh (px)
+                J=json.load(open(pg['khung']))
+                info={k:[l,tt+' m2',th+' m2'] for k,(l,tt,th) in pg['dt'].items()}
+                unit={k:v for k,v in J['unit'].items() if k in info}
+                pages[pg['key']]=(dict(pg,pdf=pg['img'],anhf=lambda P:np.asarray(P,float)),dict(W=J['W'],H=J['H'],unit=unit,info=info,labs={k:tuple(v) for k,v in J['labs'].items()}))
+                continue
+            sp,sr=pages[pg['tu']];unit={};info={}
+            for k,(l,tt,th) in pg['dt'].items():
+                src=next((c for c in sr['unit'] if goc(c)==k or c==k),None)
+                if src: unit[k]=sr['unit'][src];info[k]=[l,tt+' m2',th+' m2']
             A=[];B=[]
+            for k,(x,y) in pg['nhan'].items():
+                src=next((c for c in sr['labs'] if goc(c)==k or c==k),None)
+                if src: A.append((x,y));B.append(sr['labs'][src])
+            f,s_=umeyama(A,B);print(t,pg['key'],'ảnh->trang',pg['tu'],len(A),round(s_,5))
+            from PIL import Image as _I
+            W,Hh=_I.open(pg['img']).size
+            pages[pg['key']]=(dict(pg,pdf=sp['pdf'],clip=sp.get('clip'),anhf=f),dict(W=W,H=Hh,unit=unit,info=info,labs={}))
+        # khung của từng tệp PDF -> khung trang chuẩn
+        fk=lambda pg:pg['pdf']+str(pg.get('clip'))
+        ref=T['ref'];pr,rr=pages[ref];kh={fk(pr):(lambda P:np.asarray(P,float))}
+        for pg,r in pages.values():
+            if fk(pg) in kh: continue
+            A=[];B=[]
+            gr={goc(c):c for c in rr['unit']}
             for k,p in r['unit'].items():
-                k2=goc(k)
-                if k2 in rr['unit']: A.append(Polygon(p).centroid.coords[0]);B.append(Polygon(rr['unit'][k2]).centroid.coords[0])
-            f,s=umeyama(A,B);kh[pg['pdf']]=f;print(t,pg['pdf'],'khớp',len(A),'tỉ lệ',round(s,4))
+                k2=gr.get(goc(k))
+                if k2: A.append(Polygon(p).centroid.coords[0]);B.append(Polygon(rr['unit'][k2]).centroid.coords[0])
+            f,s=umeyama(A,B);kh[fk(pg)]=f;print(t,pg['key'],'khớp',len(A),'tỉ lệ',round(s,4))
         # đặt trang chuẩn: khớp mái tòa trên ảnh vệ tinh rồi dời theo độ nghiêng ảnh về chân tòa
         tt=sum(float(so(rr['info'][k][-1] if False else [x for x in rr['info'][k] if re.search(r'm2|m²',x)][1]) or 0) for k in rr['unit'] if k in rr['info'])
         ap=sum(Polygon(p).area for k,p in rr['unit'].items() if k in rr['info'])
@@ -52,7 +76,15 @@ def dung(Z):
         A=Z['anh'];img=A['img'];x0,y0=A['o']
         Pm=np.array(U.exterior.coords)*s0;gm=MPP/KM
         Mo=osm_poly(T['osm']);co=np.c_[(Mo[:,0]+RR)/MPP-x0*256,(RR-Mo[:,1])/MPP-y0*256].mean(0)
-        v,ag,tl=khop_mai(img,x0,y0,Pm,KM,(co[0],co[1],A.get('r',230)),T.get('goc'))
+        if T.get('dat')=='osm':     # khối OSM đúng mái tòa: khớp IoU, giữ tỉ lệ theo diện tích
+            O=Polygon(loc(Mo));Um=Polygon(np.c_[Pm[:,0],Pm[:,1]])
+            Fo=khop(Um,O,1.0,goc=T.get('goc'),co_s=False);print(t,'IoU OSM',round(Fo['iou'],3))
+            ag=math.degrees(Fo['th']);cm=tf(np.array(Um.centroid.coords),Fo['th'],1,Fo['t'])[0]
+            Mc=np.array([TAMm[0]+cm[0]*KM,TAMm[1]-cm[1]*KM]);pc=np.array([(Mc[0]+RR)/MPP-x0*256,(RR-Mc[1])/MPP-y0*256])
+            th=math.radians(ag);Rm0=np.array([[math.cos(th),-math.sin(th)],[math.sin(th),math.cos(th)]])
+            q=(Pm/gm);mu0=q.mean(0);cen=np.array(Um.centroid.coords[0])/gm
+            tl=pc-(cen-mu0)@Rm0.T;v=Fo['iou']
+        else: v,ag,tl=khop_mai(img,x0,y0,Pm,KM,(co[0],co[1],A.get('r',230)),T.get('goc'))
         cao=sum(T['cao']);lean=np.array(A['nghieng'])*cao
         mu=(Pm/gm).mean(0);th=math.radians(ag);Rm=np.array([[math.cos(th),-math.sin(th)],[math.sin(th),math.cos(th)]])
         def g2px(P,pdf,mu=mu,Rm=Rm,tl=tl,s0=s0,lean=lean):
@@ -64,10 +96,10 @@ def dung(Z):
         for key,(pg,r) in pages.items():
             o=[];polys={}
             for k,p in r['unit'].items():
-                q=Polygon(g2m(p,pg['pdf'])).buffer(0)
+                q=Polygon(g2m(p,fk(pg))).buffer(0)
                 if q.geom_type!='Polygon': q=max(q.geoms,key=lambda g:g.area)
                 polys[k]=q.simplify(.15)
-            out=unary_union([q.buffer(3.2,join_style=2) for q in polys.values()]).buffer(-3.2,join_style=2)
+            dg=Z.get('dong',3.2);out=unary_union([q.buffer(dg,join_style=2) for q in polys.values()]).buffer(-dg,join_style=2)
             if out.geom_type!='Polygon': out=max(out.geoms,key=lambda g:g.area)
             for k,q in polys.items():
                 inf=r['info'].get(k) or []
@@ -78,13 +110,15 @@ def dung(Z):
                 o.append({'c':k,'l':loai,'p':[[round(x,2),round(z,2)] for x,z in q.exterior.coords[:-1]],'tt':nums[0] if nums else None,'th':nums[1] if len(nums)>1 else None,'sv':sv[0] if sv else None,'h':hg,'v':vw})
             # op: điểm ảnh của ảnh xuất (dpi) -> mét
             dpi=pg.get('dpi',Z.get('dpi',200));sc=72/dpi
-            w=g2m(np.array([[0,0],[1000*sc,0],[0,1000*sc]]),pg['pdf']);a,d=(w[1]-w[0])/1000;b,e=(w[2]-w[0])/1000;c,f=w[0]
+            if pg.get('anhf'): sc=1;w=g2m(pg['anhf'](np.array([[0,0],[1000,0],[0,1000]],float)),fk(pg))
+            else: w=g2m(np.array([[0,0],[1000*sc,0],[0,1000*sc]]),fk(pg))
+            a,d=(w[1]-w[0])/1000;b,e=(w[2]-w[0])/1000;c,f=w[0]
             W=int(round(r['W']/sc));Hh=int(round(r['H']/sc))
             nh={'t':[T['tang'].index(x)+1 for x in pg['ts']],'mb':key,'o':o,'op':{'w':W,'h':Hh,'m':[round(a,6),round(b,6),round(c,3),round(d,6),round(e,6),round(f,3)]}}
             if pg.get('ghi'): nh['ghi']=pg['ghi']
             nhom.append(nh)
             if key==ref: vien=out
-            ket.setdefault(t,{})[key]=dict(pdf=pg['pdf'],page=pg['page'],dpi=dpi,anh=pg['anh'],ap=pg['ap'])
+            ket.setdefault(t,{})[key]=dict(pdf=pg['pdf'],page=pg.get('page',0),dpi=dpi,anh=pg['anh'],ap=pg['ap'],img=pg.get('img'))
         n=len(T['tang'])
         H['toa'][t]={'ten':[T['ten'],f'{n} tầng'],'vien':[[round(x,2),round(z,2)] for x,z in vien.exterior.coords[:-1]],'n':n,'nhom':nhom}
         if T.get('cao'): H['tang'].setdefault('caoT',{})[t]=T['cao']
@@ -93,7 +127,7 @@ def dung(Z):
     for t,T in H['toa'].items():
         for nh in T['nhom']:
             ps={u['c']:Polygon(u['p']) for u in nh['o']}
-            out=unary_union([q.buffer(3.2,join_style=2) for q in ps.values()]).buffer(-3.2,join_style=2)
+            dg=Z.get('dong',3.2);out=unary_union([q.buffer(dg,join_style=2) for q in ps.values()]).buffer(-dg,join_style=2)
             if out.geom_type!='Polygon': out=max(out.geoms,key=lambda g:g.area)
             for u in nh['o']: u['h'],u['v'],u['vt']=V.tinh(ps[u['c']],out,t)
     # dữ liệu cho trang

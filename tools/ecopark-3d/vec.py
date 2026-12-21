@@ -37,18 +37,32 @@ def fills(p,minA=150):
             if P.area>=minA: res.append((f,P,x.get('fill_opacity',1)))
     return res
 LAB=re.compile(r'^(?:[A-Z]{1,2})?\d{2}[A-Z]?$')
-def trich(pdf,page,toa,labre=LAB):
+def trich(pdf,page,toa,labre=LAB,SC=1,clip=None):
     d=fitz.open(pdf);p=d[page];W=p.rect.width;Hh=p.rect.height
     F=fills(p)
+    if clip:
+        cb=box(*clip);F=[x for x in F if cb.contains(x[1].representative_point()) or x[1].area>cb.area*.5]
     words=p.get_text('words')
+    # "S3 - 15A" -> một chữ "S3-15A"
+    gop=[];i=0;ws=sorted(words,key=lambda w:(w[5],w[6],w[7]))
+    while i<len(ws):
+        w=ws[i]
+        if i+2<len(ws) and w[4]==toa and ws[i+1][4]=='-' and abs(ws[i+2][1]-w[1])<2:
+            v=ws[i+2];gop.append((w[0],min(w[1],v[1]),v[2],max(w[3],v[3]),toa+'-'+v[4],w[5],w[6],w[7]));i+=3;continue
+        gop.append(w);i+=1
+    words=gop
+    if clip: words=[w for w in words if clip[0]<=(w[0]+w[2])/2<=clip[2] and clip[1]<=(w[1]+w[3])/2<=clip[3]]
     # nhãn căn: chữ nằm trong vòng tròn trắng nhỏ
     circ=[P for f,P,o in F if f==(1.0,1.0,1.0) and 300<P.area<2500 and abs(P.bounds[2]-P.bounds[0]-(P.bounds[3]-P.bounds[1]))<3]
+    bg=max(F,key=lambda a:a[1].area)[0]
+    cand=[(f,P) for f,P,o in F if f!=bg and sat(f)>0.04 and f!=(1.0,1.0,1.0) and P.area>2000*SC]
     labs={}
     for w in words:
         t=w[4].strip()
         if not labre.match(t): continue
         c=Point((w[0]+w[2])/2,(w[1]+w[3])/2)
-        if any(C.contains(c) for C in circ): labs[t]=(c.x,c.y)
+        if circ and any(C.contains(c) for C in circ): labs[t]=(c.x,c.y)
+        elif not circ and any(P.contains(c) for f,P in cand): labs[t]=(c.x,c.y)
     # ô thông số: "R1-xx"
     info={}
     pre=re.compile(r'^'+re.escape(toa)+r'-(\S+)$')
@@ -62,10 +76,9 @@ def trich(pdf,page,toa,labre=LAB):
         for v in ls:
             if cy is None or abs(v[1]-cy)>3: lines.append([]);cy=v[1]
             lines[-1].append(v[4])
-        info[m.group(1)]=[' '.join(l) for l in lines]
+        L=[' '.join(l) for l in lines];cut=next((i for i,x in enumerate(L) if x.startswith(toa+'-')),len(L))
+        info[m.group(1)]=L[:cut]
     # khung căn: vùng màu (không trắng, không xám, không nền) chứa nhãn
-    bg=max(F,key=lambda a:a[1].area)[0]
-    cand=[(f,P) for f,P,o in F if f!=bg and sat(f)>0.04 and f!=(1.0,1.0,1.0) and P.area>2000]
     unit={}
     used=set()
     for f,P in cand:
