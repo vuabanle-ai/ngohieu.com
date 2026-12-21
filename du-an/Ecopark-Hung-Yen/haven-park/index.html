@@ -79,7 +79,7 @@ const AP = { a: 'tầng 06 – 16', m: 'tầng Mezza (tầng 20)', p40: 'Penthou
 const LAY = c => '/du-an/Ecopark-Hung-Yen/can-ho/layout/haven-h1-can-' + c.toLowerCase() + '.webp';
 const so = v => String(v).replace('.', ',');
 const LOAI = l => l === 'Studio' ? 'Studio' : l === 'PENTHOUSE' ? 'Penthouse' : l.slice(0, 3);
-await moTrang({ hinh: 'hinh-3d.json?v=2', quy: null, dau: 'H1', ten3d: 'Sa bàn 3D Haven Park Ecopark: tòa H1, H2 trên ảnh vệ tinh',
+await moTrang({ matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/haven-park.webp?v=2', rong: 31.49, tang: 6 } }, hinh: 'hinh-3d.json?v=2', quy: null, dau: 'H1', ten3d: 'Sa bàn 3D Haven Park Ecopark: tòa H1, H2 trên ảnh vệ tinh',
  TEN: { H1: 'Tòa H1', H2: 'Tòa H2' }, goc: [.75, .6, -.6],
  ghiChu: 'Khung căn tách từ mặt bằng tầng điển hình chủ đầu tư; vị trí tòa khớp ảnh vệ tinh, chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',
