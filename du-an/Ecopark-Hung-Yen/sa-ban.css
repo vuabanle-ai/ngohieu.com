@@ -13,8 +13,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 #khung:fullscreen{width:100vw;height:100vh}
 #ct{position:absolute;left:10px;right:10px;bottom:24px;z-index:900;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;pointer-events:none}
 #ct>*{pointer-events:auto;box-shadow:0 2px 6px #0005}.nh{display:flex;gap:1px;background:var(--line)}
-#ct button{height:44px;border:0;background:#fff;font-weight:600;padding:0 13px;font-size:15px}#ct .on{background:var(--dark);color:#fff}
-#mo{display:flex;align-items:center;gap:8px;background:#fff;height:44px;padding:0 12px;font-size:14px;font-weight:600}#mo input{width:110px;accent-color:var(--red)}
+#ct button{height:34px;border:0;background:#fff;font-weight:600;padding:0 10px;font-size:13.5px}#ct .on{background:var(--dark);color:#fff}
+#mo{display:flex;align-items:center;gap:6px;background:#fff;height:34px;padding:0 10px;font-size:13px;font-weight:600}#mo input{width:90px;accent-color:var(--red)}
 .leaflet-container{font:inherit}.leaflet-control-attribution{font-size:10px!important}.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important}
 .ma{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#fff!important;font-weight:800;font-size:var(--cl,11px);line-height:1.15;text-align:center;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;pointer-events:none;white-space:nowrap}.ma:before{display:none!important}.ma small{display:block;font-size:.95em;font-weight:700;color:#ffe9a8}
 #map.z0 .ma{display:none}.ma i{display:none;font-style:normal;font-size:max(8.5px,calc(var(--cl)*1.75));color:#ffe9a8}#map.z1 .ma:not(.gia) :is(span,small){display:none}#map.z1 .ma i{display:block}#map .gia small{color:#1d2023}
@@ -58,13 +58,12 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 #phong select{height:44px;min-width:0;max-width:340px;flex:0 1 auto;border:1px solid #b9bdc1;background:#fff;padding:0 8px;font-size:16px;font-weight:600;text-overflow:ellipsis}#dsCH .anh{display:flex;flex-direction:column}#dsCH .anh img{padding:6px}#dsCH .anh span{flex:1;width:100%}
 @media(max-width:600px){#phong.tang2>div:first-child{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}#phong.tang2 select{order:5;flex:1 1 100%;max-width:none}}
 #map:not(.thay) .thap,#map.thay .co,#map.xa .tg{visibility:hidden;pointer-events:none!important}.thap{font-weight:600;font-size:11px;text-align:center;line-height:1.15;padding:4px 8px!important}.thap b{display:block;font-size:16px;color:#ffd34d}#mat-bang h3{font-size:18px;margin:18px 0 8px}#mat-bang h3:first-of-type{margin-top:0}
-.dsk{position:absolute;z-index:950;top:10px;left:10px;right:200px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:2px}
-.dsk::-webkit-scrollbar{display:none}
-.dsk b{flex:none;font-size:12.5px;color:#fff;background:#222c;border-radius:6px;padding:7px 8px;text-transform:uppercase;letter-spacing:.02em}
-.dsk button{flex:none;border:0;border-radius:8px;background:#fffffff0;color:#222;font-weight:600;font-size:14px;padding:6px 10px;box-shadow:0 2px 6px #0004;cursor:pointer;white-space:nowrap}
-.dsk button i{font-style:normal;color:#e31b23;font-weight:800;margin-left:3px}
-.dsk button:hover,.dsk button.on{background:#e31b23;color:#fff}.dsk button.on i{color:#ffd34d}
-@media(max-width:700px){.dsk{right:8px;top:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dsk button{padding:7px 10px}}
+.dsk{position:absolute;z-index:950;top:8px;left:8px;right:190px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;padding:0}
+.dsk b{flex:none;font-size:11px;font-weight:800;color:#ffd34d;text-transform:uppercase;letter-spacing:.03em;padding:3px 4px 3px 2px;text-shadow:0 1px 3px #000,0 0 6px #000}
+.dsk button{flex:none;border:1px solid #ffffff40;border-radius:6px;background:#0000004d;color:#fff;font-weight:700;font-size:12.5px;line-height:1.2;padding:3px 7px;white-space:nowrap;cursor:pointer;text-shadow:0 1px 2px #000,0 0 5px #000c;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+.dsk button i{font-style:normal;color:#ffd34d;font-weight:800;margin-left:2px;font-size:11px}
+.dsk button:hover,.dsk button.on{background:#e31b23e6;border-color:#e31b23}
+@media(max-width:700px){.dsk{right:8px;top:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dsk::-webkit-scrollbar{display:none}.dsk button{font-size:12px;padding:3px 6px}}
 #pcMap{position:absolute;inset:0;z-index:500;background:#dfe6dc}#pcMap[hidden]{display:none}
 .leaflet-tooltip.pck,.leaflet-tooltip.pct{border:0;border-radius:7px;padding:4px 9px;font-weight:700;font-size:14px;box-shadow:0 2px 6px #0006;cursor:pointer}
 .leaflet-tooltip.pck{background:#e31b23;color:#fff}.leaflet-tooltip.pct{background:#222c;color:#fff}.leaflet-tooltip.pct b{color:#ffd34d;margin-left:4px}

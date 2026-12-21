@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&
 const D = await fetch('du-lieu.json?v=13').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
-L.control.zoom({ position: 'topleft', zoomInTitle: 'Phóng to', zoomOutTitle: 'Thu nhỏ' }).addTo(map); map.attributionControl.setPrefix(false);
+map.attributionControl.setPrefix(false);
 lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('qh').style.zIndex = 340; map.createPane('mb').style.zIndex = 350;
 
@@ -95,7 +95,7 @@ window.__ecopark = { map, mo, doi, moT, D };
 // Thanh phân khu ngang trên sa bàn: thấp tầng theo ABC rồi cao tầng theo ABC; bấm là bay tới khu, thông tin khu hiện ở phần dưới
 { const so = (a, b) => a.t.localeCompare(b.t, 'vi'), d = document.createElement('div'); d.className = 'dsk'; d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', 'Các phân khu Ecopark');
   d.innerHTML = `<b>Thấp tầng</b>${[...KHU].sort(so).map(k => `<button type="button" data-k="${k.id}">${esc(k.t)}</button>`).join('')}<b>Cao tầng</b>${[...D.toa].sort(so).map(t => `<button type="button" data-t="${esc(t.t)}">${esc(t.t)}${t.d3 ? ' <i>3D</i>' : ''}</button>`).join('')}`;
-  $('#khung').append(d); const dem = () => { const z = document.querySelector('#map .leaflet-top.leaflet-left'); if (z) z.style.marginTop = d.offsetHeight + 4 + 'px' }; new ResizeObserver(dem).observe(d); dem(); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+  $('#khung').append(d); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
   d.onclick = e => { const b = e.target.closest('button'); if (!b) return;
     d.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
     if (!$('#pcMap').hidden) doi(nen);
@@ -112,7 +112,7 @@ function pcBat() {
   if (pcM) { pcM.invalidateSize(); return }
   const P = D.pc, B = [[-P.h, 0], [0, P.w]], xy = ([x, y]) => [-y, x];
   pcM = L.map(pcK, { crs: L.CRS.Simple, minZoom: -3, maxZoom: 1.5, zoomSnap: .25, zoomDelta: .5, zoomControl: false, attributionControl: true, maxBounds: B, maxBoundsViscosity: .8 });
-  L.control.zoom({ position: 'topleft' }).addTo(pcM); pcM.attributionControl.setPrefix('').addAttribution('Phối cảnh tổng thể © Ecopark');
+  pcM.attributionControl.setPrefix('').addAttribution('Phối cảnh tổng thể © Ecopark');
   L.imageOverlay(P.anh, B, { alt: 'Phối cảnh tổng thể khu đô thị Ecopark' }).addTo(pcM);
   let net = null; const xem = () => { if (!net && pcM.getZoom() > -1.4) net = L.imageOverlay(P.net, B).addTo(pcM) }; pcM.on('zoomend', xem);
   for (const k of KHU) { const p = P.k[k.id]; if (p) L.tooltip({ permanent: true, direction: 'center', className: 'pck', interactive: true }).setLatLng(xy(p)).setContent(esc(k.t.length > 14 ? k.t.replace(/^(Biệt thự|Nhà phố) /, '') : k.t)).on('click', () => { mo(k.id); window.__track?.('xem_can') }).addTo(pcM) }
