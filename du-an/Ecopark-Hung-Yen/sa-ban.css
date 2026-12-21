@@ -4,10 +4,10 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",sy
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #1d2023;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
-.top{position:sticky;top:0;z-index:1200;display:flex;gap:12px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line)}
-.brand{margin:0;flex:none;border-radius:10px;background:var(--red);color:#fff;font-size:16px;font-weight:800;line-height:1.1;padding:9px 12px}
-.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.top nav a{flex:none;padding:11px 10px;font-size:15px;font-weight:600;color:inherit;text-decoration:none}.top nav a:hover{color:var(--red)}
-#f{display:flex;flex:0 1 270px;margin-left:auto}#q{flex:1;width:100%;height:44px;padding:0 12px;border:1px solid #b9bdc1;background:#fff;font-size:16px;border-radius:0}#f button{height:44px;border:0;background:var(--dark);color:#fff;padding:0 14px;font-weight:600}
+.top{position:sticky;top:0;z-index:1200;display:flex;gap:10px;align-items:center;padding:4px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{margin:0;flex:none;border-radius:8px;background:var(--red);color:#fff;font-size:14px;font-weight:800;line-height:1.05;padding:5px 10px}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.top nav a{flex:none;padding:7px 9px;font-size:14.5px;font-weight:600;color:inherit;text-decoration:none}.top nav a:hover{color:var(--red)}
+#f{display:flex;flex:0 1 270px;margin-left:auto}#q{flex:1;width:100%;height:36px;padding:0 12px;border:1px solid #b9bdc1;background:#fff;font-size:16px;border-radius:0}#f button{height:36px;border:0;background:var(--dark);color:#fff;padding:0 14px;font-weight:600}
 .sb{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100vh - 62px);height:calc(100dvh - 62px);min-height:560px}
 #khung{position:relative;background:#26312a}#map{position:absolute;inset:0;background:#26312a;font-family:inherit;z-index:0}
 #khung:fullscreen{width:100vw;height:100vh}
@@ -59,8 +59,8 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 @media(max-width:600px){#phong.tang2>div:first-child{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}#phong.tang2 select{order:5;flex:1 1 100%;max-width:none}}
 #map:not(.thay) .thap,#map.thay .co,#map.xa .tg{visibility:hidden;pointer-events:none!important}.thap{font-weight:600;font-size:11px;text-align:center;line-height:1.15;padding:4px 8px!important}.thap b{display:block;font-size:16px;color:#ffd34d}#mat-bang h3{font-size:18px;margin:18px 0 8px}#mat-bang h3:first-of-type{margin-top:0}
 .dsk{position:absolute;z-index:950;top:8px;left:8px;right:190px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;padding:0}
-.dsk b{flex:none;font-size:11px;font-weight:800;color:#ffd34d;text-transform:uppercase;letter-spacing:.03em;padding:3px 4px 3px 2px;text-shadow:0 1px 3px #000,0 0 6px #000}
-.dsk button{flex:none;border:1px solid #ffffff40;border-radius:6px;background:#0000004d;color:#fff;font-weight:700;font-size:12.5px;line-height:1.2;padding:3px 7px;white-space:nowrap;cursor:pointer;text-shadow:0 1px 2px #000,0 0 5px #000c;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+.dsk i.xd{flex-basis:100%;height:0}.dsk b{flex:none;background:#00000099;border-radius:5px;font-size:11px;font-weight:800;color:#ffd34d;text-transform:uppercase;letter-spacing:.03em;padding:3px 4px 3px 2px;text-shadow:0 1px 3px #000,0 0 6px #000}
+.dsk button{flex:none;border:1px solid #ffffff40;border-radius:6px;background:#00000099;color:#fff;font-weight:700;font-size:12.5px;line-height:1.2;padding:3px 7px;white-space:nowrap;cursor:pointer;text-shadow:0 1px 2px #000,0 0 5px #000c;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
 .dsk button i{font-style:normal;color:#ffd34d;font-weight:800;margin-left:2px;font-size:11px}
 .dsk button:hover,.dsk button.on{background:#e31b23e6;border-color:#e31b23}
 @media(max-width:700px){.dsk{right:8px;top:54px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dsk::-webkit-scrollbar{display:none}.dsk button{font-size:12px;padding:3px 6px}}
@@ -68,3 +68,4 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 .leaflet-tooltip.pck,.leaflet-tooltip.pct{border:0;border-radius:7px;padding:4px 9px;font-weight:700;font-size:14px;box-shadow:0 2px 6px #0006;cursor:pointer}
 .leaflet-tooltip.pck{background:#e31b23;color:#fff}.leaflet-tooltip.pct{background:#222c;color:#fff}.leaflet-tooltip.pct b{color:#ffd34d;margin-left:4px}
 .leaflet-tooltip.pck::before,.leaflet-tooltip.pct::before{display:none}
+header.top #nutKhu a{height:36px;font-size:14px;padding:0 11px}header.top #nutKhu span{font-size:15px}

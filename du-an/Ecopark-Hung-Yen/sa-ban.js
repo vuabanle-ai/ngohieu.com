@@ -21,8 +21,8 @@ const nhan = (ds, cls, o = {}) => L.layerGroup(ds.map(t => { const x = L.tooltip
 const bay = t => map.setView(t.c, t.mb ? (innerWidth < 600 ? 17.25 : 17.75) : Math.max(map.getZoom(), 18));
 D.toa.forEach(t => { if (!t.h || !t.h.length) return; const q = t.h.flatMap(h => h[2]), y = Math.min(...q.map(p => p[0])), x = q.reduce((s, p) => s + p[1], 0) / q.length; t.c = t.x = [y - .00028, x] });
 const TOA = L.layerGroup(D.toa.flatMap(t => {
-  t.n = L.tooltip({ permanent: true, direction: 'center', className: 'to' + (t.x && !/Thủy Tiên/.test(t.t) ? '' : ' tg') + (t.vt.length ? ' co' : ''), interactive: true }).setLatLng(t.x || t.c).setContent(esc(t.t)).on('click', () => moT(t));
-  return [t.n, ...t.vt.map(([n, c]) => L.tooltip({ permanent: true, direction: 'center', className: 'to thap', interactive: true }).setLatLng(c).setContent(`${esc(t.t)}<b>${esc(n)}</b>`).on('click', () => moT(t, n)))] })), TI = nhan(D.ti, 'ti'), RANH = L.layerGroup(KHU.map(k => k.p)), NH = L.layerGroup(KHU.map(k => k.n));
+  t.n = L.tooltip({ permanent: true, direction: 'center', className: 'to' + (t.x && !/Thủy Tiên/.test(t.t) ? '' : ' tg') + (t.vt.length ? ' co' : ''), interactive: true }).setLatLng(t.x || t.c).setContent(esc(t.t)).on('click', () => t.d3 ? location.href = t.d3 : moT(t));
+  return [t.n, ...t.vt.map(([n, c]) => L.tooltip({ permanent: true, direction: 'center', className: 'to thap', interactive: true }).setLatLng(c).setContent(`${esc(t.t)}<b>${esc(n)}</b>`).on('click', () => t.d3 ? location.href = t.d3 + '#' + n : moT(t, n)))] })), TI = nhan(D.ti, 'ti'), RANH = L.layerGroup(KHU.map(k => k.p)), NH = L.layerGroup(KHU.map(k => k.n));
 // Khối tòa cao tầng nổi khối (chân tòa đúng vị trí, mái dời lên phía bắc theo chiều cao)
 map.createPane('khoi').style.zIndex = 380;
 const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => ({ t, ma, cao, p }))).sort((a, b) => Math.min(...b.p.map(q => q[0])) - Math.min(...a.p.map(q => q[0]))).flatMap(({ t, ma, cao, p }) => {
@@ -94,13 +94,13 @@ new MutationObserver(() => { const x = document.querySelector('.bc-tom .x'); con
 window.__ecopark = { map, mo, doi, moT, D };
 // Thanh phân khu ngang trên sa bàn: thấp tầng theo ABC rồi cao tầng theo ABC; bấm là bay tới khu, thông tin khu hiện ở phần dưới
 { const so = (a, b) => a.t.localeCompare(b.t, 'vi'), d = document.createElement('div'); d.className = 'dsk'; d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', 'Các phân khu Ecopark');
-  d.innerHTML = `<b>Thấp tầng</b>${[...KHU].sort(so).map(k => `<button type="button" data-k="${k.id}">${esc(k.t)}</button>`).join('')}<b>Cao tầng</b>${[...D.toa].sort(so).map(t => `<button type="button" data-t="${esc(t.t)}">${esc(t.t)}${t.d3 ? ' <i>3D</i>' : ''}</button>`).join('')}`;
+  d.innerHTML = `<b>Thấp tầng</b>${[...KHU].sort(so).map(k => `<button type="button" data-k="${k.id}">${esc(k.t)}</button>`).join('')}<i class="xd"></i><b>Cao tầng</b>${[...D.toa].sort(so).map(t => `<button type="button" data-t="${esc(t.t)}">${esc(t.t)}${t.d3 ? ' <i>3D</i>' : ''}</button>`).join('')}`;
   $('#khung').append(d); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
   d.onclick = e => { const b = e.target.closest('button'); if (!b) return;
     d.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
     if (!$('#pcMap').hidden) doi(nen);
     if (b.dataset.k) { mo(b.dataset.k); const k = THEO.get(b.dataset.k); map.fitBounds(k.khung, { padding: [40, 40], maxZoom: 18 }) }
-    else { const t = D.toa.find(x => x.t === b.dataset.t); moT(t); if (t.h && t.h.length) map.fitBounds(t.h.flatMap(h => h[2]), { padding: [90, 90], maxZoom: 18 }) } };
+    else { const t = D.toa.find(x => x.t === b.dataset.t); if (t.d3) { location.href = t.d3; return } moT(t); if (t.h && t.h.length) map.fitBounds(t.h.flatMap(h => h[2]), { padding: [90, 90], maxZoom: 18 }) } };
   new MutationObserver(() => { const n = (chon && `[data-k="${chon.id}"]`) || (toa && `[data-t="${toa.t}"]`), b = n && d.querySelector(n); d.querySelectorAll('.on').forEach(x => x !== b && x.classList.remove('on')); if (b && !b.classList.contains('on')) { b.classList.add('on'); b.scrollIntoView({ block: 'nearest', inline: 'center' }) } }).observe($('#card'), { childList: true }) }
 
 // ---------- Phối cảnh tổng thể của chủ đầu tư: nhãn khu, tòa đặt lên ảnh, bấm mở như trên sa bàn
