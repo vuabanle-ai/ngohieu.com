@@ -210,3 +210,9 @@
 ## Alumi: mã căn in thẳng trên mặt cắt 3D (anh Hiếu yêu cầu 21/12/2026)
 - Riêng sa bàn Alumi (du-an/Alluvia-City/sa-ban.js, `catTang`, `veMB`): khi chọn tầng, mã đầy đủ tòa-tầng-căn (A1-35-01) in thẳng lên từng căn của mặt cắt, chữ tự co và xoay theo căn. Đây là ngoại lệ của mục "Mã căn, diện tích không được che layout".
 - Màn rộng: bảng hàng KHÔNG vẽ lại mặt bằng 2D của tầng (anh Hiếu bỏ khung này), chỉ còn danh sách căn. Điện thoại vẫn giữ mặt bằng 2D vì bảng hàng che sa bàn.
+
+## CRM khách hàng (21/12/2026)
+- Trang crm/ (noindex), dùng chung Firebase và tài khoản số điện thoại của web. Dữ liệu: crm_khach, crm_gd, crm_viec, crm_sdt (chặn trùng số), crm_nv (nhân sự), crm_quyen/{uid} (quyền), crm_cho/{uid} (chờ duyệt), crm_cai_dat. Quyền gắn theo uid do quản trị duyệt bằng mã 4 số, không theo số điện thoại.
+- 3 cấp: quản trị thấy hết, giám đốc (gd) thấy khách có `nhom` của mình, nhân viên (nv) thấy khách có `sales` của mình. Ghi khách, giao dịch, việc phải kèm đủ `sales` và `nhom` (hàm `du` tự điền). Sửa cấu trúc thì sửa luôn firestore.rules và đăng lại trên Firebase Console.
+- KHÔNG ghi tên nhân sự, khách hàng vào mã nguồn (kho công khai). Danh sách đội sales nhập ở thẻ Nhân sự của CRM, nút "Xem thay đổi" đưa sang Văn phòng ảo.
+- Số điện thoại khách hiện trong CRM là ngoại lệ của mục "Không hiện số điện thoại": trang nội bộ, phải đăng nhập.

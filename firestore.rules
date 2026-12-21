@@ -52,6 +52,73 @@ service cloud.firestore {
     match /vp_tasks/{id} { allow read, write: if laNhanSuVP(); }
     match /vp_reports/{id} { allow read, write: if laNhanSuVP(); }
 
+    // CRM khách hàng (choduan.com/crm/). Quyền gắn với mã tài khoản (uid) do quản trị duyệt từng người, không theo số điện thoại.
+    // nv = nhân viên: chỉ khách của mình. gd = giám đốc: khách của nhóm mình. Quản trị: tất cả.
+    // Bản ghi khách, giao dịch, việc đều có: sales (mã nhân sự phụ trách), nhom (mã giám đốc của người đó).
+    function crmQ() { return get(/databases/$(database)/documents/crm_quyen/$(request.auth.uid)).data; }
+    function crmCo() {
+      return request.auth != null && exists(/databases/$(database)/documents/crm_quyen/$(request.auth.uid)) && crmQ().khoa == false;
+    }
+    function crmXem(d) {
+      return laAdmin() || (crmCo() && (d.sales == crmQ().nv || (crmQ().vt == 'gd' && d.nhom == crmQ().nv)));
+    }
+    function crmGhi(d) {
+      return laAdmin() || (crmCo() && (
+        (d.sales == crmQ().nv && d.nhom == crmQ().nhom)
+        || (crmQ().vt == 'gd' && d.nhom == crmQ().nv
+            && get(/databases/$(database)/documents/crm_nv/$(d.sales)).data.nhom == crmQ().nv)));
+    }
+    match /crm_quyen/{uid} {
+      allow get: if laAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow list, write: if laAdmin();
+    }
+    match /crm_cho/{uid} {
+      allow get: if laAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow list, delete: if laAdmin();
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email.matches('^84[0-9]{9}@u[.]ngohieu[.]com$')
+        && request.resource.data.keys().hasOnly(['email', 'ma', 't'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.ma is string && request.resource.data.ma.matches('^[0-9]{4}$')
+        && request.resource.data.t == request.time;
+    }
+    match /crm_nv/{id} { allow read: if laAdmin() || crmCo(); allow write: if laAdmin(); }
+    match /crm_cai_dat/{id} { allow read: if laAdmin() || crmCo(); allow write: if laAdmin(); }
+    // Mỗi số điện thoại một bản ghi để chặn nhập trùng khách trong cả công ty (chỉ cho biết ai đang phụ trách).
+    match /crm_sdt/{so} {
+      allow get: if laAdmin() || crmCo();
+      allow list: if laAdmin();
+      allow create, update: if (resource == null || resource.data.kh == request.resource.data.kh)
+        && getAfter(/databases/$(database)/documents/crm_khach/$(request.resource.data.kh)).data.phone == so
+        && getAfter(/databases/$(database)/documents/crm_khach/$(request.resource.data.kh)).data.sales == request.resource.data.sales
+        && crmGhi(getAfter(/databases/$(database)/documents/crm_khach/$(request.resource.data.kh)).data);
+      allow delete: if laAdmin()
+        || (crmXem(get(/databases/$(database)/documents/crm_khach/$(resource.data.kh)).data)
+            && getAfter(/databases/$(database)/documents/crm_khach/$(resource.data.kh)).data.phone != so);
+    }
+    match /crm_khach/{id} {
+      allow read: if crmXem(resource.data);
+      allow create: if crmGhi(request.resource.data) && crmSo(request.resource.data.phone, id);
+      allow update: if crmXem(resource.data) && crmGhi(request.resource.data) && crmSo(request.resource.data.phone, id);
+      allow delete: if laAdmin();
+    }
+    function crmSo(so, id) {
+      return so is string && so.matches('^[+]?[0-9]{8,15}$')
+        && getAfter(/databases/$(database)/documents/crm_sdt/$(so)).data.kh == id;
+    }
+    match /crm_gd/{id} {
+      allow read: if crmXem(resource.data);
+      allow create: if crmGhi(request.resource.data);
+      allow update: if crmXem(resource.data) && crmGhi(request.resource.data);
+      allow delete: if laAdmin();
+    }
+    match /crm_viec/{id} {
+      allow read: if crmXem(resource.data);
+      allow create: if crmGhi(request.resource.data);
+      allow update: if crmXem(resource.data) && crmGhi(request.resource.data);
+      allow delete: if crmXem(resource.data);
+    }
+
     // Form "Đăng ký quán miễn phí" (ngohieu.com/am-thuc/dang-ky-quan/): khách chỉ được GỬI.
     // Chỉ quản trị đọc phiếu và đổi trạng thái (trang ngohieu.com/quan-tri/duyet-quan/); không ai xoá qua web.
     match /quan_dk/{id} {
