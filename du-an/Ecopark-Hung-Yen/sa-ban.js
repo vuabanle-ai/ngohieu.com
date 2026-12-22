@@ -3,7 +3,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=14').then(r => r.json());
+const D = await fetch('du-lieu.json?v=15').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 map.attributionControl.setPrefix(false);
@@ -37,7 +37,21 @@ const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => (
   const mat = []; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], dx = b[1] - a[1], dy = b[0] - a[0], k = A > 0 ? 1 : -1, nx = dy * k, ny = -dx * k, l = Math.hypot(nx, ny) || 1; if ((ny * ln + nx * le) / l > .02) continue;
     const sang = .62 + .3 * nx / l; mat.push(L.polygon([a, b, m[(i + 1) % n], m[i]], { pane: 'khoi', color: `rgb(${Math.round(190 * sang)},${Math.round(118 * sang)},${Math.round(86 * sang)})`, weight: .5, fillColor: `rgb(${Math.round(236 * sang)},${Math.round(156 * sang)},${Math.round(112 * sang)})`, fillOpacity: 1 }).on('click', mo)) }
   return [...mat, L.polygon(m, { pane: 'khoi', color: '#8a5a3c', weight: .8, fillColor: '#f6ecdc', fillOpacity: 1 }).on('click', mo).bindTooltip(`${esc(t.t)} · ${esc(ma)}${t.d3 ? ' · bấm xem 3D từng tầng' : ''}`, { sticky: true })] }));
-RANH.addTo(map); NH.addTo(map); KHOI.addTo(map); TOA.addTo(map); TI.addTo(map);
+// Nhà thấp tầng nổi khối (nha-thap.json, tools/ecopark-3d/nha_thap.py): khung nhà OSM + lô nhà phố CĐT, cao minh họa; vẽ theo ô canvas từ zoom 15,5
+const NHA = L.gridLayer({ pane: 'khoi', minZoom: 15.5, attribution: 'Khung nhà thấp tầng © OpenStreetMap', maxNativeZoom: 21, tileSize: 256, updateWhenZooming: false });
+let NHD = null; fetch('nha-thap.json?v=1').then(r => r.json()).then(j => { NHD = j.nha.map(([h, ...d]) => { const p = []; let y = 0, x = 0; for (let i = 0; i < d.length; i += 2) { y += d[i]; x += d[i + 1]; p.push([20.9 + y / 1e6, 105.9 + x / 1e6]) } const ys = p.map(q => q[0]), xs = p.map(q => q[1]); return { h, p, b: [Math.min(...ys), Math.min(...xs), Math.max(...ys), Math.max(...xs)] } }).sort((a, b) => (b.p[0][0] * .3055 + b.p[0][1] * .216) - (a.p[0][0] * .3055 + a.p[0][1] * .216)); NHA.redraw() });
+NHA.createTile = function (c) {
+  const t = document.createElement('canvas'), r = devicePixelRatio > 1 ? 2 : 1; t.width = t.height = 256 * r; if (!NHD) return t;
+  const g = t.getContext('2d'), z = c.z, n = 256 * 2 ** z, X = c.x * 256, Y = c.y * 256, px = ([la, lo]) => { const s = Math.sin(la * Math.PI / 180); return [((lo + 180) / 360 * n - X) * r, ((.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n - Y) * r] };
+  const nw = map.unproject([X - 40, Y - 40], z), se = map.unproject([X + 296, Y + 296], z); g.lineJoin = 'round';
+  for (const o of NHD) { if (o.b[0] > nw.lat || o.b[2] < se.lat || o.b[1] > se.lng || o.b[3] < nw.lng) continue;
+    const [le, ln] = o.p[0][1] > 105.9272 ? [.2314, .3055] : [0, .2], d = o.h * ln / 111320, e = o.h * le / 111320 / .9338, A = o.p.map(px), M = o.p.map(([y, x]) => px([y + d, x + e])), k = A.length;
+    let S = 0; for (let i = 0; i < k; i++) { const a = A[i], b = A[(i + 1) % k]; S += a[0] * b[1] - b[0] * a[1] }
+    for (let i = 0; i < k; i++) { const a = A[i], b = A[(i + 1) % k], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = (S > 0 ? dy : -dy) / l, ny = (S > 0 ? -dx : dx) / l; if (ny * -ln + nx * le > .02) continue;
+      const sg = .62 + .3 * nx; g.fillStyle = `rgb(${236 * sg | 0},${214 * sg | 0},${188 * sg | 0})`; g.strokeStyle = `rgba(120,90,60,.6)`; g.lineWidth = .6 * r; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...M[(i + 1) % k]); g.lineTo(...M[i]); g.closePath(); g.fill(); g.stroke() }
+    g.fillStyle = '#c9634a'; g.strokeStyle = '#7d3a2a'; g.lineWidth = .7 * r; g.beginPath(); M.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); g.stroke() }
+  return t };
+NHA.addTo(map); RANH.addTo(map); NH.addTo(map); KHOI.addTo(map); TOA.addTo(map); TI.addTo(map);
 const toan = () => map.fitBounds(D.toan, { paddingTopLeft: [6, 10], paddingBottomRight: [6, innerWidth < 600 ? 120 : 76] });
 const muc = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('xa', z < 15.6); e.classList.toggle('gan', z >= 17.75); e.classList.toggle('thay', z >= 17.25); e.classList.toggle('lohien', z >= 18.25); D.toa.forEach(t => t.n.setLatLng(z < 15.6 && t.x || t.c)) }; map.on('zoomend', muc); toan(); muc();
 new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
@@ -121,6 +135,11 @@ function pcBat() {
   pcM.attributionControl.setPrefix('').addAttribution('Phối cảnh tổng thể © Ecopark');
   L.imageOverlay(P.anh, B, { alt: 'Phối cảnh tổng thể khu đô thị Ecopark' }).addTo(pcM);
   let net = null; const xem = () => { if (!net && pcM.getZoom() > -1.4) net = L.imageOverlay(P.net, B).addTo(pcM) }; pcM.on('zoomend', xem);
+  // viền phân khu, lô thấp tầng, chân tòa ốp lên phối cảnh (tools/ecopark-3d/pc_vung.py): bấm vùng mở thẻ khu, rê chuột sáng vùng
+  for (const k of KHU) for (const r of (P.v || {})[k.id] || []) L.polygon(r.map(xy), { color: '#ffd34d', weight: 2, opacity: .95, fillColor: '#ffd34d', fillOpacity: .08, dashArray: '6 4' })
+    .on('mouseover', e => e.target.setStyle({ fillOpacity: .28, weight: 3 })).on('mouseout', e => e.target.setStyle({ fillOpacity: .08, weight: 2 })).on('click', () => mo(k.id)).bindTooltip(esc(k.t), { sticky: true }).addTo(pcM);
+  for (const [id, ds] of Object.entries(P.lo || {})) ds.forEach(([m, dt, r]) => L.polygon(r.map(xy), { color: '#7a4a1c', weight: 1, fillColor: '#f6c78e', fillOpacity: .55 }).bindTooltip(`<b>${esc(m)}</b> · ${esc(dt)} m²`, { sticky: true }).on('click', () => mo(id)).addTo(pcM));
+  for (const t of D.toa) for (const [n, r] of (P.ct || {})[t.t] || []) L.polygon(r.map(xy), { color: '#e31b23', weight: 1.5, fillColor: '#e31b23', fillOpacity: .18 }).bindTooltip(`${esc(t.t)} · ${esc(n)}`, { sticky: true }).on('click', () => t.d3 ? location.href = t.d3 + '#' + n : moT(t, n)).addTo(pcM);
   for (const k of KHU) { const p = P.k[k.id]; if (p) L.tooltip({ permanent: true, direction: 'center', className: 'pck', interactive: true }).setLatLng(xy(p)).setContent(esc(k.t.length > 14 ? k.t.replace(/^(Biệt thự|Nhà phố) /, '') : k.t)).on('click', () => { mo(k.id); window.__track?.('xem_can') }).addTo(pcM) }
   for (const t of D.toa) { const ds = P.t[t.t]; if (!ds || /Boutique|Thủy Tiên/.test(t.t)) continue; const x = ds.reduce((s, d) => s + d[1], 0) / ds.length, y = t.t === 'Rừng Cọ' ? ds[0][2] - 260 : Math.max(...ds.map(d => d[2])) + 70;
     const moTo = n => t.d3 ? location.href = t.d3 + (n ? '#' + n : '') : moT(t, n);
