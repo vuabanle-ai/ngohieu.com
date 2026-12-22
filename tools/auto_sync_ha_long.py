@@ -6,6 +6,7 @@ Quy tắc (anh Hiếu 22/12/2026: "cập nhật những căn mới, đừng đ�
   * Căn bị bỏ vì đại lý hết F1 / bảng hàng cũ: gỡ khỏi quỹ, KHÔNG ghi "đã bán" vì không ai xác nhận đã bán.
   * Ô tô đỏ, gạch ngang, tình trạng ghi cọc / đã bán -> đã bán. Dòng ẩn, căn rút khỏi bảng hàng còn cập nhật -> đã bán.
   * Quỹ độc quyền chưa bôi mà đại lý khác bôi đỏ, hoặc ghi "check" -> check hàng.
+  * Căn chỉ có trong tab quỹ chung / lock chung (danh sách dùng chung, ít được bôi khi bán) -> check hàng. Tab không có giá -> bỏ.
   * Nguồn tải lỗi: giữ căn tối đa 2 ngày rồi gỡ.
 Dùng:  python3 tools/auto_sync_ha_long.py [thư_mục_xlsx_thử]
 """
@@ -155,8 +156,10 @@ def read_source(n, data):
             if not name: continue
         else:
             if ws.sheet_state != 'visible' or SKIP_TAB.search(t): continue
-            name = n['ten'] + (':dq' if re.search(r'ĐQ|ĐỘC QUYỀN|DOC QUYEN|\bDQ\b', t, re.I) else '')
+            name = n['ten'] + (':chung' if re.search(r'CHUNG|^QC$|LOCK', t, re.I) else ':dq' if re.search(r'ĐQ|QĐ|ĐỘC QUYỀN|DOC QUYEN|\bDQ\b', t, re.I) else '')
         rows = read_tab(ws)
+        if rows and not any(q.get(k) for _, _, _, q in rows for k in ('gia', 'tttd', 'tts', 'vay')):
+            print(f'  {n["ten"]} | {t}: {len(rows)} căn không có giá -> danh sách nội bộ, bỏ', file=sys.stderr); continue
         if re.search(r'ĐÃ BÁN|DA BAN|SOLD', t, re.I): rows = [(c, True, k, q) for c, m, k, q in rows]   # tab "căn đã bán"
         if not rows or len(rows) > 6000: continue            # bảng thông số toàn dự án -> bỏ
         print(f'  {n["ten"]} | {t} -> {name}: {len(rows)} căn', file=sys.stderr)
@@ -175,6 +178,7 @@ def main():
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))); today = now.strftime('%d/%m/%Y')
     try: state = json.load(open(STATE, encoding='utf-8'))
     except Exception: state = {}
+    rieng = set()                                     # căn có trên bảng hàng riêng của ít nhất một đại lý (không chỉ quỹ chung)
     loaded, failed, bo, listed, marked, dq_ok, chk_txt, info, ban_info = set(), set(), set(), {}, {}, set(), set(), {}, {}
     for n in CFG['nguon']:
         ten = n['ten']
@@ -200,11 +204,12 @@ def main():
         if (now - doi).days > MOI_NGAY:
             print('BỎ ĐẠI LÝ', ten, '- quỹ không đổi từ', state[n['id']]['doi'], file=sys.stderr); bo.add(ten); continue
         for name, rows in tabs:
-            dq = name.endswith(':dq')
+            dq = name.endswith(':dq'); chung = name.endswith(':chung')
             for code, m, ck, q in rows:
                 if m: marked.setdefault(code, set()).add(ten); ban_info.setdefault(code, q); continue
                 listed.setdefault(code, set()).add(ten)
                 if dq: dq_ok.add(code)
+                if not chung: rieng.add(code)
                 if ck: chk_txt.add(code)
                 info.setdefault(code, []).append((ten, dq, q))
     ok = loaded - failed
@@ -244,6 +249,7 @@ def main():
     for c, srcs in listed.items():
         if c in marked and c not in dq_ok: continue
         if c in chk_txt: check[c] = {**merge(c, srcs), 'why': 'bảng hàng ghi Check admin / CĐT thu hồi'}; continue
+        if c not in rieng: check[c] = {**merge(c, srcs), 'why': 'chỉ có trong quỹ chung, hỏi admin trước khi báo khách'}; continue
         avail[c] = merge(c, srcs)
     for c in dq_ok:
         if c in marked:
