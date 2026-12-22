@@ -318,3 +318,4 @@
 ## Lumière Orient Pearl: khối mọi tòa cao tầng Ocean Park 1 (anh Hiếu yêu cầu 23/12/2026)
 - Nút "Ocean Park 1" của sa bàn 3D thấy trọn 62 tòa chung cư khác (Zenpark, Pavilion, Masteri Lakeside, Masteri Waterfront, Sapphire 1, 2, London, Beverly, Paris, Zurich, The Senique), khối tối hơn, mặt tiền ảnh thật dùng chung du-an/The-Senique/vin1/mt-*.webp. Bấm tòa hiện thẻ `#theQ` (tên, số tầng, nút mở sa bàn nếu có trang).
 - Dữ liệu `du-an/Lumiere-Orient-Pearl/quanh.json` dựng bằng `python3 tools/lop_quanh.py` từ vin1.json + The-Senique/toa.json; chạy lại sau mỗi lần chạy tools/senique_vin1.py, tăng `?v=` của quanh.json trong sa-ban.js.
+- Thanh "Cắt đến tầng" / "Xem tầng" kiểu ngang dưới đáy (Imperia Holiday, Maison Privée, Gamuda) cũng đã dựng thành cột dọc bên trái; không đặt thanh tầng ở dưới đáy sa bàn.
