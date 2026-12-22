@@ -29,12 +29,12 @@ D.toa.forEach(t => { if (!t.h || !t.h.length) return; const q = t.h.flatMap(h =>
 const TOA = L.layerGroup(D.toa.flatMap(t => {
   t.n = L.tooltip({ permanent: true, direction: 'center', className: 'to' + (t.x && !/Thủy Tiên/.test(t.t) ? '' : ' tg') + (t.vt.length ? ' co' : ''), interactive: true }).setLatLng(t.x || t.c).setContent(esc(t.t)).on('click', () => t.d3 ? location.href = t.d3 : moT(t));
   return [t.n, ...t.vt.map(([n, c]) => L.tooltip({ permanent: true, direction: 'center', className: 'to thap', interactive: true }).setLatLng(c).setContent(`${esc(t.t)}<b>${esc(n)}</b>`).on('click', () => t.d3 ? location.href = t.d3 + '#' + n : moT(t, n)))] })), TI = nhan(D.ti, 'ti'), RANH = L.layerGroup(KHU.map(k => k.p)), NH = L.layerGroup(KHU.map(k => k.n));
-// Khối tòa cao tầng nổi khối (chân tòa đúng vị trí, mái dời lên phía bắc theo chiều cao)
+// Khối tòa cao tầng nổi khối: chân tòa đúng vị trí, mái dời theo đúng hướng nghiêng của ảnh vệ tinh Esri ở khu đó (đông Ecopark: mái lệch đông-bắc 0,23 / 0,31 m mỗi mét cao, khớp mái tòa thật trên ảnh; tây: lên bắc 0,2 m/m)
 map.createPane('khoi').style.zIndex = 380;
-const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => ({ t, ma, cao, p }))).sort((a, b) => Math.min(...b.p.map(q => q[0])) - Math.min(...a.p.map(q => q[0]))).flatMap(({ t, ma, cao, p }) => {
-  const d = cao * .45 / 111320, m = p.map(([y, x]) => [y + d, x]), n = p.length, mo = () => t.d3 ? location.href = t.d3 + '#' + ma : moT(t, ma);
+const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => ({ t, ma, cao, p }))).sort((a, b) => { const k = q => q.p.reduce((s, [y, x]) => s + y * .3055 + x * .216, 0) / q.p.length; return k(b) - k(a) }).flatMap(({ t, ma, cao, p }) => {
+  const [le, ln] = p[0][1] > 105.9272 ? [.2314, .3055] : [0, .2], d = cao * ln / 111320, e = cao * le / 111320 / Math.cos(p[0][0] * Math.PI / 180), m = p.map(([y, x]) => [y + d, x + e]), n = p.length, mo = () => t.d3 ? location.href = t.d3 + '#' + ma : moT(t, ma);
   let A = 0; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; A += a[1] * b[0] - b[1] * a[0] }
-  const mat = []; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], dx = b[1] - a[1], dy = b[0] - a[0], k = A > 0 ? 1 : -1, nx = dy * k, ny = -dx * k, l = Math.hypot(nx, ny) || 1; if (ny / l > .02) continue;
+  const mat = []; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], dx = b[1] - a[1], dy = b[0] - a[0], k = A > 0 ? 1 : -1, nx = dy * k, ny = -dx * k, l = Math.hypot(nx, ny) || 1; if ((ny * ln + nx * le) / l > .02) continue;
     const sang = .62 + .3 * nx / l; mat.push(L.polygon([a, b, m[(i + 1) % n], m[i]], { pane: 'khoi', color: `rgb(${Math.round(190 * sang)},${Math.round(118 * sang)},${Math.round(86 * sang)})`, weight: .5, fillColor: `rgb(${Math.round(236 * sang)},${Math.round(156 * sang)},${Math.round(112 * sang)})`, fillOpacity: 1 }).on('click', mo)) }
   return [...mat, L.polygon(m, { pane: 'khoi', color: '#8a5a3c', weight: .8, fillColor: '#f6ecdc', fillOpacity: 1 }).on('click', mo).bindTooltip(`${esc(t.t)} · ${esc(ma)}${t.d3 ? ' · bấm xem 3D từng tầng' : ''}`, { sticky: true })] }));
 RANH.addTo(map); NH.addTo(map); KHOI.addTo(map); TOA.addTo(map); TI.addTo(map);
