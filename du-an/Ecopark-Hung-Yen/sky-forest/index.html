@@ -80,7 +80,7 @@ const tenTang = (t, f) => (TANG[t] || TANG.SF3)[f - 1] || TANG.SF3[f - 1];
 const so = v => String(v).replace('.', ',');
 const LOAI = l => l === 'Studio' ? 'Studio' : l.slice(0, 3);
 const apDung = (t, n) => 'tầng ' + n.t.map(f => tenTang(t, f)).join(', ');
-const HV = 3;
+const HV = 4;
 const H0 = await fetch('hinh-3d.json?v=' + HV).then(r => r.json());
 const P = await moTrang({ matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/sky-forest.webp?v=2', rong: 45.59, tang: 6 } }, hinh: 'hinh-3d.json?v=' + HV, quy: null, dau: 'SF1', ten3d: 'Sa bàn 3D Sky Forest Ecopark: 3 tòa SF1, SF2, SF3 trên ảnh vệ tinh', tenTang,
  TEN: { SF1: 'Tòa SF1', SF2: 'Tòa SF2', SF3: 'Tòa SF3' }, goc: [.45, .6, -.8],
