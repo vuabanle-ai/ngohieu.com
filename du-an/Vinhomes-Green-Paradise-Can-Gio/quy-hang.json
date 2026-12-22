@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "18:53 22/12/2026",
+"updated": "22:58 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -84,6 +84,17 @@
 }
 ]
 },
+"AS23-14": {
+"src": [
+"BHS"
+],
+"loai": "LK",
+"dt": "165.8",
+"dtxd": "414.9",
+"tcbg": "Thô",
+"gia": 29228422944,
+"quy": "Độc quyền BHS"
+},
 "AS24-174": {
 "src": [
 "VHS"
@@ -157,7 +168,6 @@
 "Newgen",
 "QLG",
 "SVH",
-"THP",
 "VSL",
 "Đất Việt"
 ],
@@ -165,13 +175,8 @@
 "dt": "114.1",
 "dtxd": "353.1",
 "tcbg": "Thô",
-"gia": 17873055408,
+"gia": 18724780831,
 "offers": [
-{
-"src": "THP",
-"gia": 17873055408,
-"tcbg": "Thô"
-},
 {
 "src": "SVH",
 "gia": 18724780831,
@@ -5056,7 +5061,6 @@
 "Newgen",
 "QLG",
 "SVH",
-"THP",
 "VSL",
 "Đất Việt"
 ],
@@ -5099,11 +5103,6 @@
 {
 "src": "Newgen",
 "gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "THP",
-"gia": 19827167547,
 "tcbg": "Giãn xây"
 }
 ]
@@ -6072,31 +6071,22 @@
 "TL-953": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "245.4",
 "tcbg": "14/09/2026"
 },
 "TL-955": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "245.4",
 "tcbg": "14/09/2026"
 },
 "TL-957": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "219.0",
 "tcbg": "14/09/2026"
 },
 "TL-959": {
@@ -6109,71 +6099,50 @@
 "TL-961": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "TL-963": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "TL-965": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "249.1",
 "tcbg": "14/09/2026"
 },
 "TL-967": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "249.1",
 "tcbg": "14/09/2026"
 },
 "TL-969": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "TL-971": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "TL-973": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "224.4",
 "tcbg": "14/09/2026"
 },
 "TL-975": {
@@ -6620,26 +6589,13 @@
 },
 "VN48-65": {
 "src": [
-"Minh Minh",
-"THP"
+"Minh Minh"
 ],
 "loai": "SL",
 "dt": "237.2",
 "dtxd": "401.3",
 "tcbg": "Giãn xây",
-"gia": 25082263866,
-"offers": [
-{
-"src": "Minh Minh",
-"gia": 25082263866,
-"tcbg": "Giãn xây"
-},
-{
-"src": "THP",
-"gia": 25244162963,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 25082263866
 },
 "VN48-67": {
 "src": [
@@ -6704,14 +6660,8 @@
 },
 "VN59-79": {
 "src": [
-"THP",
 "Đất Việt"
-],
-"loai": "SL",
-"dt": "278.7",
-"dtxd": "400.3",
-"tcbg": "Giãn xây",
-"gia": 32348359590
+]
 },
 "VN59-87": {
 "src": [
@@ -6742,26 +6692,13 @@
 },
 "VN67-26": {
 "src": [
-"THP",
 "Đất Việt"
 ],
 "loai": "SL",
 "dt": "270.0",
 "dtxd": "444.4",
 "tcbg": "Giãn xây",
-"gia": 31457162784,
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 31457162784,
-"tcbg": "Giãn xây"
-},
-{
-"src": "THP",
-"gia": 31566452529,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 31457162784
 },
 "VN68-15": {
 "src": [
@@ -6988,26 +6925,13 @@
 },
 "VN78-12": {
 "src": [
-"SVH",
-"THP"
+"SVH"
 ],
 "loai": "SL",
 "dt": "210.8",
 "dtxd": "327.6",
 "tcbg": "Giãn xây",
-"gia": 23309138372,
-"offers": [
-{
-"src": "THP",
-"gia": 23309138372,
-"tcbg": "Giãn xây"
-},
-{
-"src": "SVH",
-"gia": 24266621370,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 24266621370
 },
 "VN79-14": {
 "src": [
@@ -7186,26 +7110,13 @@
 },
 "VN91-51": {
 "src": [
-"Minh Minh",
-"THP"
+"Minh Minh"
 ],
 "loai": "SL",
 "dt": "214.5",
 "dtxd": "301.3",
 "tcbg": "Giãn xây",
-"gia": 60340577202,
-"offers": [
-{
-"src": "THP",
-"gia": 60340577202,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Minh Minh",
-"gia": 60942451441,
-"tcbg": "Giãn xây"
-}
-]
+"gia": 60942451441
 },
 "VN91-90": {
 "src": [
@@ -12352,41 +12263,29 @@
 "VT47-132": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "224.4",
 "tcbg": "14/09/2026"
 },
 "VT47-134": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "VT47-136": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "VT47-138": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "249.1",
 "tcbg": "14/09/2026"
 },
 "VT47-14": {
@@ -12406,41 +12305,29 @@
 "VT47-140": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "249.1",
 "tcbg": "14/09/2026"
 },
 "VT47-142": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "VT47-144": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "251.4",
 "tcbg": "14/09/2026"
 },
 "VT47-146": {
 "src": [
 "HD Homes",
-"SVH",
-"THP"
+"SVH"
 ],
-"loai": "LK",
-"dtxd": "224.4",
 "tcbg": "14/09/2026"
 },
 "VT47-148": {
@@ -14949,18 +14836,6 @@
 }
 },
 "check": {
-"AS23-14": {
-"src": [
-"BHS"
-],
-"loai": "LK",
-"dt": "165.8",
-"dtxd": "414.9",
-"tcbg": "Thô",
-"gia": 29228422944,
-"quy": "Độc quyền BHS",
-"why": "quỹ độc quyền chưa bôi nhưng THP bôi đỏ"
-},
 "AS24-118": {
 "src": [
 "Minh Minh",
@@ -15166,26 +15041,13 @@
 },
 "VN91-37": {
 "src": [
-"Newgen",
-"THP"
+"Newgen"
 ],
 "loai": "SL",
 "dt": "214.5",
 "dtxd": "306.7",
-"tcbg": "Giãn xây",
-"gia": 86019288598,
-"offers": [
-{
-"src": "THP",
-"gia": 86019288598,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Newgen",
+"tcbg": "GIÃN XÂY",
 "gia": 88754441198,
-"tcbg": "GIÃN XÂY"
-}
-],
 "why": "bảng hàng ghi Check admin"
 },
 "VN91-38": {
