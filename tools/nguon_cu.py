@@ -32,7 +32,7 @@ def qua_cu(data, now=None):
 def giu_da_ban(prev_sold, ok, marked):
     for c, v in (prev_sold or {}).items():
         why = str((v or {}).get('why', ''))
-        if c in marked or not why.startswith('đại lý bôi đỏ'): continue
+        if c in marked or not why.startswith('đại lý bôi đỏ') or ':' not in why: continue
         srcs = {s.strip() for s in why.split(':', 1)[1].split(',') if s.strip()}
         lo = srcs - ok
         if lo: marked[c] = set(lo)
