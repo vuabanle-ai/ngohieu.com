@@ -4,7 +4,7 @@ import * as T from 'three';
 import '/assets/nhan-ngoai.js?v=7';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
-if(R)await chay();else await import('./sa-ban-2d.js?v=3');
+if(R)await chay();else await import('./sa-ban-2d.js?v=4');
 async function chay(){
 const [H,Q]=await Promise.all([tai('hinh-3d.json?v=2'),tai('quy-hang.json',{cache:'no-cache'})]);
 const map=$('map');$('ve').remove();R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Sa bàn 3D hai tòa Palma 1 và Palma 2 trên mặt bằng Vinhomes Ocean Park 1');map.prepend(R.domElement);map.classList.add('b3');
@@ -186,7 +186,7 @@ const LO=['Studio','1PN+','2PN+','3PN'];
 $('loc').innerHTML=[['toa','','Cả hai tòa'],['toa','L31-1','Palma 1'],['toa','L31M-1','Palma 2'],['loai','','Mọi loại'],...LO.map(l=>['loai',l,l])].map(([k,v,t])=>`<button type="button" data-k="${k}" data-v="${v}">${t}</button>`).join('');
 function veDs(){document.querySelectorAll('#loc button').forEach(b=>{const{k,v}=b.dataset,l=LC.tt.loai,on=k==='toa'?S.toa===v:v?l.includes(v):!l.length;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&hopL(m)).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||a[1][1].vay)-(b[1][1].gia||b[1][1].vay));
- $('kq').textContent=`${d.filter(x=>x[1][0]==='con').length} căn còn hàng, ${d.filter(x=>x[1][0]==='check').length} căn cần check admin. Giá gồm VAT và KPBT, theo bảng hàng ngày ${Q.updated}.`;
+ $('kq').textContent=!CO.length?'Hiện chưa có bảng hàng mới. Anh chị nhắn Zalo để hỏi căn còn bán.':`${d.filter(x=>x[1][0]==='con').length} căn còn hàng, ${d.filter(x=>x[1][0]==='check').length} căn cần check admin. Giá gồm VAT và KPBT, theo bảng hàng ngày ${Q.updated}.`;
  $('quy').innerHTML='<thead><tr><th>Mã căn</th><th>Tòa</th><th class="r">Tầng</th><th>Loại</th><th class="r">Thông thủy</th><th class="r">Giá</th></tr></thead><tbody>'+d.map(([m,[st,e]])=>`<tr><td><button type="button" data-m="${m}">${m}</button>${st==='check'?'<span class="c">Check admin</span>':''}</td><td>${TOA[CAN[m].t]}</td><td class="r">${CAN[m].f}</td><td>${CAN[m].loai}</td><td class="r">${so(CAN[m].dt)} m²</td><td class="r"><b>${e.gia?ty(e.gia):'Hỏi admin'}</b></td></tr>`).join('')+'</tbody>'}
 $('loc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;if(k==='loai')return LC.dat({loai:v?[v]:[]});S.toa=v;LC.capNhat();veDs();capNhat()};
 $('quy').onclick=e=>{const b=e.target.closest('button');if(b)chon(b.dataset.m,1)};

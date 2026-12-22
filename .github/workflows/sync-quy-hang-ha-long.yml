@@ -1,0 +1,56 @@
+name: Cập nhật quỹ hàng Vinhomes Hạ Long Xanh
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'In chi tiết cách đọc từng tab'
+        default: ''
+  push:
+    branches: [main]
+    paths: ['tools/nguon-ha-long.json', 'tools/auto_sync_ha_long.py']
+concurrency:
+  group: sync-quy-hang-ha-long
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Đọc bảng hàng các đại lý (CHECK ĐL HUONG, tab HLX) và cập nhật sa bàn
+        run: python3 tools/auto_sync_ha_long.py
+        env:
+          DEBUG_SYNC: ${{ inputs.debug }}
+      - name: Đẩy lên web nếu quỹ hàng thay đổi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          F=du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          T=tools/nguon-ha-long-trang-thai.json
+          if git cat-file -e HEAD:$F 2>/dev/null; then
+          python3 - <<'PY'
+          import json,subprocess
+          F='du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json'
+          old=json.loads(subprocess.check_output(['git','show','HEAD:'+F]))
+          new=json.load(open(F))
+          if {k:old.get(k) for k in ('available','sold','check')}=={k:new.get(k) for k in ('available','sold','check')}:
+              subprocess.run(['git','checkout','--',F])
+          PY
+          git diff --quiet -- $F && { echo "Quỹ không đổi"; git add $T; git diff --cached --quiet || { git commit -m "Hạ Long Xanh: trạng thái nguồn bảng hàng"; git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true; git push; }; exit 0; }
+          fi
+          python3 tools/bien_dong.py $F || true
+          git add $T; git add $F du-an/Vinhomes-Global-Gate-Ha-Long/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null) 2>/dev/null || git add $F
+          git commit -m "Quỹ hàng Hạ Long Xanh: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push

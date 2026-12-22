@@ -14,7 +14,7 @@ function veDs() {
   let ds = [...Object.keys(Q.available), ...Object.keys(Q.check)].map(can).filter(c => truc(c.ma) && (!t || c.ma.startsWith(t)) && (!L || loai(c) === L) && (!H || (MB.can[truc(c.ma)].h || '').split('-').includes(H)));
   const g = c => c.gia || 9e12; ds.sort((a, b) => (a.st === 'check') - (b.st === 'check') || (s === 'gia2' ? g(b) - g(a) : s === 'dg' ? g(a) / dt(a) - g(b) / dt(b) : s === 'tang' ? +b.tang - +a.tang || g(a) - g(b) : g(a) - g(b)));
   const n = moHet ? ds.length : 24;
-  $('ds').innerHTML = ds.length ? ds.slice(0, n).map(c => { const u = MB.can[truc(c.ma)]; return `<button type="button" data-ma="${c.ma}"><b>${c.ma}</b><span>${esc(loai(c))}, ${m2(dt(c))}<small>${u.h ? 'Hướng ' + esc(u.h) : ''} ${c.st === 'check' ? '<em>Check admin</em>' : ''}</small></span><span class="g">${c.gia ? ty(c.gia) + ' tỷ<small>' + Math.round(c.gia / dt(c) / 1e6) + ' tr/m²</small>' : 'Liên hệ'}</span></button>` }).join('') : '<div class="load">Không có căn nào khớp bộ lọc.</div>';
+  $('ds').innerHTML = ds.length ? ds.slice(0, n).map(c => { const u = MB.can[truc(c.ma)]; return `<button type="button" data-ma="${c.ma}"><b>${c.ma}</b><span>${esc(loai(c))}, ${m2(dt(c))}<small>${u.h ? 'Hướng ' + esc(u.h) : ''} ${c.st === 'check' ? '<em>Check admin</em>' : ''}</small></span><span class="g">${c.gia ? ty(c.gia) + ' tỷ<small>' + Math.round(c.gia / dt(c) / 1e6) + ' tr/m²</small>' : 'Liên hệ'}</span></button>` }).join('') : '<div class="load">' + (Object.keys(Q.available).length ? 'Không có căn nào khớp bộ lọc.' : 'Hiện chưa có bảng hàng mới. Anh chị nhắn Zalo để hỏi căn còn bán.') + '</div>';
   $('them').hidden = ds.length <= n; $('them').textContent = `Xem tất cả ${ds.length} căn`;
 }
 function veBang() {
@@ -27,7 +27,7 @@ $('them').onclick = () => { moHet = true; veDs() };
 document.addEventListener('click', e => { const b = e.target.closest('#ds [data-ma],#gw [data-ma]'); if (b) return mo(b.dataset.ma); const g = e.target.closest('[data-g]'); if (g) { gToa = g.dataset.g; veBang() } });
 $('srch').onsubmit = e => { e.preventDefault(); if (!Q) return; const s = $('q').value.toUpperCase().replace(/\s+/g, ''), m = /^(A2|B2|S2|S1)[-._]?(\d{1,2})[-._]?(\d{2})$/.exec(s), ma = m && `${{ S2: 'A2', S1: 'B2' }[m[1]] || m[1]}-${m[2].padStart(2, '0')}-${m[3]}`; $('qm').textContent = ma && mo(ma) ? '' : 'Không thấy mã căn này. Gõ tòa, tầng, số căn, ví dụ A2-19-14 hoặc B2-27-05.' };
 const doc = () => fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json());
-const nhan = q => { Q = q; $('upd').innerHTML = `Còn <b>${Object.keys(q.available).length}</b> căn · cập nhật ${esc(q.updated)}`; veDs(); veBang() };
+const nhan = q => { Q = q; $('upd').innerHTML = !Object.keys(q.available).length && !q.updated ? 'Chưa có bảng hàng mới, nhắn Zalo để hỏi căn còn bán' : `Còn <b>${Object.keys(q.available).length}</b> căn · cập nhật ${esc(q.updated)}`; veDs(); veBang() };
 Promise.all([fetch('mat-bang.json?v=1').then(r => r.json()), doc()]).then(([mb, q]) => {
   MB = mb; TANG = mb.tang; for (const k of TOA) { NGUOC[k] = {}; for (const [a, b] of Object.entries(mb.t27[k])) NGUOC[k][b] = a }
   nhan(q); setInterval(() => { if (!document.hidden) doc().then(x => { if (x.updated !== Q.updated) nhan(x) }).catch(() => { }) }, 3e5);

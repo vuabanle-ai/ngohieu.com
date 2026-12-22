@@ -22,6 +22,7 @@ OUT = os.path.join(DIR, 'quy-hang.json')
 MB = json.load(open(os.path.join(DIR, 'mat-bang.json'), encoding='utf-8'))
 SHEET = '1An3X9uGUES8Ia0Rc97vxNrZlFO2qg0vbsaxNX2hHg2A'
 NGUON = 'Elite Capital'                       # chỉ dùng trong tin Telegram, không hiện trên web
+NGUNG = 'Bảng hàng này sửa lần cuối 27/11/2025; tab MGA & LPH của CHECK ĐL HUONG ghi mọi đại lý hết quỹ (kiểm tra 22/12/2026). Có bảng hàng mới thì đổi SHEET và để NGUNG = \'\'.'
 TAB_TANG = {'S2': 'A2', 'S1': 'B2'}
 TAB_DS = ['ĐQ Cổ Loa mga', 'ĐQ MAS CỔ LOA']
 MA = re.compile(r'^(A2|B2)[-. ]?(\d{2})[-. ]?(\d{2})$')
@@ -128,6 +129,7 @@ def doc_ds(ws):
 
 
 def main():
+    if NGUNG and len(sys.argv) < 2: print('NGƯNG:', NGUNG); return
     data = open(sys.argv[1], 'rb').read() if len(sys.argv) > 1 else tai()
     wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
     bang = {}

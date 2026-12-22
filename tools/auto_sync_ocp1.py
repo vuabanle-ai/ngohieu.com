@@ -296,7 +296,7 @@ def main():
     ok, listed, marked, dq_ok, chk, info, binfo = set(), {}, {}, set(), set(), {}, {}
     for n in CFG['nguon']:
         ten = n['ten']
-        if n.get('bo'): ok.add(ten); continue
+        if n.get('bo'): ok.add(ten); nguon_cu.BO.add(ten); continue
         fid = n.get('id')
         if local:
             p = os.path.join(local, (fid or ten) + '.xlsx')
@@ -306,7 +306,7 @@ def main():
             data = fetch(fid) if fid else None
         if not data: print('BỎ QUA', ten, '(không tải được)', file=sys.stderr); continue
         if nguon_cu.qua_cu(data):
-            print('BỎ ĐẠI LÝ', ten, '- bảng hàng không cập nhật từ', nguon_cu.ngay_sua(data), file=sys.stderr); ok.add(ten); continue
+            print('BỎ ĐẠI LÝ', ten, '- bảng hàng không cập nhật từ', nguon_cu.ngay_sua(data), file=sys.stderr); ok.add(ten); nguon_cu.BO.add(ten); continue
         try: tabs = read_source(n, data)
         except Exception as e: print('BỎ QUA', ten, e, file=sys.stderr); continue
         ok.add(ten)
@@ -356,6 +356,7 @@ def main():
     for k, q in (prev.get('available') or {}).items():
         if k in avail or k in check or k in marked: continue
         srcs = set(q.get('src', []))
+        if srcs and srcs <= nguon_cu.BO: continue      # đại lý hết F1: gỡ căn, không ghi đã bán
         if srcs and not srcs <= ok: avail[k] = q; continue
         sold.setdefault(k, {**{f: q[f] for f in ('du_an', 'toa', 'ma', 'loai', 'dt', 'gia') if f in q}, 'since': today, 'why': 'không còn trên bảng hàng đại lý'})
     for k in list(sold):

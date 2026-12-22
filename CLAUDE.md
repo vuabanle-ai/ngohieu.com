@@ -292,3 +292,9 @@
 ## Sa bàn không được vẽ liên tục khi đứng yên (anh Hiếu yêu cầu 22/12/2026: "tránh trang web bị giật")
 - Mọi vòng vẽ 3D phải qua `assets/nhip-ve.js` (`NhipVe(renderer, camera)`, cách gọi ghi ở đầu tệp) hoặc chỉ vẽ khi có thay đổi như sa-ban-cc.js. KHÔNG gọi `render` mỗi khung hình khi khách không thao tác. Sửa tệp thì tăng `?v=` ở mọi nơi nạp.
 - Dung lượng (22/12/2026): web khoảng 1,2 GB, gần như mọi ảnh đều đang dùng (ô ảnh gọi theo tên ghép, đừng xoá vì "không thấy ai gọi"). Đổi jpg sang webp chỉ giảm khoảng 20% và mờ đi, không làm. Hướng giảm thật là chuyển ảnh sang kho riêng.
+
+## Chỉ giữ căn trên bảng hàng còn cập nhật (anh Hiếu nhắc 22/12/2026: "cập nhật những căn mới, đừng để những căn cũ")
+- Bảng hàng đại lý không sửa quá 2 tháng (`CU_NGAY` = 60 ở tools/nguon_cu.py; Hạ Long Xanh, Hải Vân Bay, Grand Coast là 30 ngày) thì bỏ cả đại lý: thêm `"bo": "lý do"` vào tools/nguon-<dự án>.json. File Google Sheets xuất ra KHÔNG mang ngày sửa nên script không tự biết: phải xem `modifiedTime` qua Google Drive, rà lại mỗi tháng. "Ngày cập nhật" in trong bảng thường là công thức =TODAY(), không tin.
+- Căn chỉ có ở đại lý bị bỏ thì gỡ khỏi quỹ, KHÔNG ghi "đã bán" (`nguon_cu.BO`). Dự án không còn bảng hàng nào mới thì để quỹ rỗng, trang ghi "Hiện chưa có bảng hàng mới". Trang /can/ của căn đã gỡ ghi "Hết hàng".
+- 22/12/2026 đã ngưng: Masteri Grand Avenue (bảng hàng từ 27/11/2025, biến `NGUNG`), Lumière Orient Pearl (từ 06/2026), Ocean Park 1 (Masteri Waterfront, từ 2024). Có bảng hàng mới thì nối lại.
+- Hạ Long Xanh: tools/auto_sync_ha_long.py + nguon-ha-long.json (tab HLX), 30 phút/lần. Bỏ hẳn quỹ Salepro. Căn chỉ có trong tab quỹ chung / lock chung thì để "check hàng".

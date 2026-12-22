@@ -411,8 +411,8 @@ Promise.all([lay('quy-hang.json'), lay('/du-an/Lumiere-Orient-Pearl/quy-hang.jso
   units = [...Object.entries(Q.available || {}).map(([k, v]) => ({ key: k, ...v })), ...Object.entries(Q.check || {}).map(([k, v]) => ({ key: k, ck: 1, ...v }))].filter(u => u.du_an && u.ma);
   if (lop) for (const [k, ck] of [['available', 0], ['check', 1]]) for (const [m, v] of Object.entries(lop[k] || {})) units.push({ key: m, ma: m, du_an: 'LOP', toa: m.startsWith('L31M') ? 'Palma 2' : 'Palma 1', loai: v.loai, dt: v.dt, gia: v.gia || v.vay, ck, link: '/du-an/Lumiere-Orient-Pearl/#' + m });
   const cnt = {}; units.forEach(u => cnt[u.du_an] = (cnt[u.du_an] || 0) + 1);
-  document.querySelectorAll('em[data-n]').forEach(e => e.textContent = (cnt[e.dataset.n] || 0) + ' căn');
-  $('upd').textContent = Q.updated ? 'Quỹ căn cập nhật lúc ' + Q.updated + ' từ bảng hàng đại lý F1.' : 'Quỹ căn đang được tổng hợp từ bảng hàng đại lý F1.';
+  document.querySelectorAll('em[data-n]').forEach(e => e.textContent = cnt[e.dataset.n] ? cnt[e.dataset.n] + ' căn' : 'chưa có');
+  $('upd').textContent = !units.length ? 'Hiện chưa có bảng hàng mới. Anh chị nhắn Zalo để hỏi căn còn bán.' : Q.updated ? 'Quỹ căn cập nhật lúc ' + Q.updated + ' từ bảng hàng đại lý F1.' : 'Quỹ căn đang được tổng hợp từ bảng hàng đại lý F1.';
   if (curZ) render();
   const p = new URLSearchParams(location.search).get('khu'); const z = p && Z.find(o => o.id === p); if (z) open(z, true);
 });

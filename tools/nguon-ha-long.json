@@ -1,0 +1,232 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Hạ Long Xanh = các link bảng hàng đại lý ở tab 'HLX' của sheet CHECK ĐL HUONG. Anh Hiếu 22/12/2026: chỉ giữ căn có trên bảng hàng còn cập nhật, bỏ căn cũ và đại lý không còn F1 (bỏ hẳn quỹ Salepro chép tay 26/11). 'sua_cuoi' = ngày file sửa cuối lúc khai báo; 'bo' = bỏ hẳn, kèm lý do.",
+ "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
+ "check_tab": "HLX",
+ "nguon": [
+  {
+   "ten": "Mayhomes",
+   "id": "1TCCyj4npP0VJjwLCN7i1Z7RSpsWdtDyi-lUp1GO-TvI",
+   "sua_cuoi": "2026-12-22"
+  },
+  {
+   "ten": "Fourhome",
+   "id": "1sV4qW4GtfKwzIksQhqIgjb_I6vY7JxDj",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Tiến Phát Sunrise",
+   "id": "14_pog9zgklJSLzpVvpU0Laww84hY8q-2rO0ofzvdpuo",
+   "sua_cuoi": "2026-12-11"
+  },
+  {
+   "ten": "Hoàng Gia",
+   "id": "1-YJAhPhg-mycWKhk-urFHzYz5X6EK8qp",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "MGLand",
+   "id": "1wlDcocTRC6fHaiChBUzpjXjqPfuStvDH",
+   "sua_cuoi": "2026-12-22"
+  },
+  {
+   "ten": "Cali Homes",
+   "id": "1Bl6XVgzXeQlGdj4XL7VNG7N9R1EoPdZ-FQwX0O6zUIU",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Cbest",
+   "id": "1iAjDGCzKCN1iDjN7soino17S6_JCDcxGnanhjRIwbRg",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Homesplus",
+   "id": "1zoqZjEsEXbWjmLarEQ8FMjdwyr_YzUJt1W1TZyw73Rw",
+   "sua_cuoi": "2026-07-27",
+   "bo": "bảng hàng không cập nhật từ 27/07/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Tân Long",
+   "id": "1mAVabKzwcRusXplslTcaKvrBCwoVglqb",
+   "sua_cuoi": "2026-12-22"
+  },
+  {
+   "ten": "Bhomes",
+   "id": "1X22IimjtzIKyAtqhatPenSWaiuR8bdm-GSqxUuFQIY0",
+   "sua_cuoi": "2026-11-20",
+   "bo": "bảng hàng không cập nhật từ 20/11/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "QTC",
+   "id": "1Ug-PXldGLw1LRkR_5Y_0WDqetgx9svlv",
+   "sua_cuoi": "2026-12-22"
+  },
+  {
+   "ten": "Trường Phát (link cũ)",
+   "id": "1WcRQs8DM-Erz2W90sodIXo19PIEtprtZByowbP-899I",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "VHS",
+   "id": "1J4266FAPcSNpEkbE2C2CRjWamrzheZkXctBqqO4LOUk",
+   "sua_cuoi": "2026-12-22"
+  },
+  {
+   "ten": "Thiên Phúc",
+   "id": "1CUHgrOQ4jME8DcuAvh3hgK15k2hF7cjP",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "KHP",
+   "id": "1N8NbAgxj_yXxu2dXFd8dqsgr9iaGoaLX_i9YGnvgeHc",
+   "sua_cuoi": "2026-05-04",
+   "bo": "bảng hàng không cập nhật từ 04/05/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Iholdings",
+   "id": "19FDj5zzl2ZwPftOdoXSMJGnlcVrHqE3zAfyAfn-JYsM",
+   "sua_cuoi": "2026-10-26",
+   "bo": "bảng hàng không cập nhật từ 26/10/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Gempire",
+   "id": "1g2h24A_HF9R-WtedD0QHhuSupXC22t_sE5zyiTFCkBk",
+   "sua_cuoi": "2026-12-21"
+  },
+  {
+   "ten": "MNL",
+   "id": "1DqKPTB-zHjnaGQWDqE6D0GdOCOaf5lHiRfkk9FSkQuU",
+   "sua_cuoi": "2026-05-18",
+   "bo": "bảng hàng không cập nhật từ 18/05/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Ngọc Phương Đông",
+   "id": "1MKfrkjm-HTuNFi3oiZjVkC65Bn4o60XhvB1zheosQ8I",
+   "sua_cuoi": "2026-07-25",
+   "bo": "bảng hàng không cập nhật từ 25/07/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "MICC",
+   "id": "1LckFlBpCEhPDEg3qPRgkIHiDDsLxEw4ckpvWujCyK1A",
+   "sua_cuoi": "2026-12-21"
+  },
+  {
+   "ten": "Tân Thời Đại",
+   "id": "1gKlLw9zzdXkmUPObC0T4TZTx5mQoVMN1achL_AuQNC8",
+   "sua_cuoi": "2026-12-19"
+  },
+  {
+   "ten": "Sao Vàng",
+   "id": "1-7W1y5WQpTaqQnDZ0vESPJHPl7DhVueWDcRl9D_qwbE",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Bhs Partners",
+   "id": "1nm4QGW836mv0Dm4iMG-zHr9KkrrPq2GtXJzEAaLjmOw",
+   "sua_cuoi": "2026-12-22"
+  },
+  {
+   "ten": "VSL",
+   "id": "10GyTEH439hI0nnU4pYSwOjQSVOERWTI1-rmXcGraUYQ",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Trường Phát",
+   "id": "1et1iWGw7-G4jCNPVXqAwmWwZn1dphbAhZrrLBqxQ9bI",
+   "sua_cuoi": "2026-12-21"
+  },
+  {
+   "ten": "Fivestar",
+   "id": "16TJiktr75fGci6uWmE3MOXi1qFJ4NotpU2sOBSiIe4U",
+   "sua_cuoi": "2026-12-22"
+  },
+  {
+   "ten": "QCBest",
+   "id": "1aFjohF749aXcoVMd7oD1H1ERq27vjBD866GujF-mWlY",
+   "sua_cuoi": "2026-12-18",
+   "tabs": {
+    "BH": "QCBest:dq",
+    "Bảng lock chung 112": "QCBest:chung"
+   }
+  },
+  {
+   "ten": "Queenland",
+   "id": "1aUxxwDIQXf23nS07idycvYpx9lFLnDm2BuphHoYz6f0",
+   "sua_cuoi": "2026-12-21"
+  },
+  {
+   "ten": "Mai Việt Land",
+   "id": "1jPk-DuPmdKXbBG891_tQwXcFLNn-hkre",
+   "sua_cuoi": "2026-12-15"
+  },
+  {
+   "ten": "SSM",
+   "id": "1Rv-5TjC8fn2vwMRQwVOldosNRGPNahTJ",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Roman Property",
+   "id": "1L8TbslXM_ByR8PUbmN-LH3cwBjAXnqEJ1WfhgODppbs",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Superland",
+   "id": "1sqp5ZJQ6zNYZ0d3MDUwruf-Vse0LLqea",
+   "sua_cuoi": "2026-07-13",
+   "bo": "bảng hàng không cập nhật từ 13/07/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Novasky",
+   "id": "1fPDhR13jq3uANbv35PKXjbUWlvSnw-vo",
+   "sua_cuoi": "2026-12-21"
+  },
+  {
+   "ten": "Cen Hà Nội",
+   "id": "15nncTnzejMD27ojp4INzM9FfgtjzwujbxIG9OsMb18U",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "MDLand",
+   "id": "1KIcOPA3jULXIWGsfnXaNotcflkkfKmJbZCZhp_hi6ng",
+   "sua_cuoi": "2026-12-19"
+  },
+  {
+   "ten": "Đông Phương",
+   "id": "1-cF3xNHotgAmH5E7Lpl17OWrZ58Ck9AW2RKK7Iw1bLc",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Tica Land",
+   "id": "1Ui8DI-BUJGcizv8rCgVJBUG-9eZ7H3vE",
+   "bo": "link không mở được (riêng tư hoặc đã xoá), kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Elite Capital - MGV",
+   "id": "1FzQ_BqZudp6Jn9QhkdXny3pnuY5NGE0_kuem3zSbs_g",
+   "sua_cuoi": "2026-09-14",
+   "bo": "bảng hàng không cập nhật từ 14/09/2026, kiểm tra 22/12/2026"
+  },
+  {
+   "ten": "Tân Hương Phát",
+   "id": "1rCKAkRiRMYo3WWx9hYrgEexRrrW6Kk6ER2yuSn4Q1yE",
+   "sua_cuoi": "2026-12-21",
+   "bo_cot": [
+    "tts",
+    "vay"
+   ],
+   "_ghi": "cột TTS, vay của đại lý này chỉ là tiền đất, không phải tổng giá"
+  },
+  {
+   "ten": "Đất Việt",
+   "id": "1mVPatqNC0N4psvzb62314cxQHUG-9eLeKjRGmudjEKw",
+   "sua_cuoi": "2026-12-21"
+  },
+  {
+   "ten": "Minh Minh",
+   "id": "1OpoFKk8RtCDSdukzwUK9ISZ385XovCnSKeZ8Bj1hWrA",
+   "sua_cuoi": "2026-12-08",
+   "tabs": {
+    "Trang tính1": "Minh Minh:dq"
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 Đọc quy-hang.json các dự án, tạo trang tĩnh nhẹ (chữ sẵn cho Google, Zalo, Facebook); /assets/trang-can.js bổ sung
 tình trạng mới nhất, phiếu tính giá, tính vay, đặt lịch. tools/seo.py tự gọi. Chạy riêng: python3 tools/trang_can.py
 - Chỉ tạo trang cho căn có giá và diện tích, đơn giá không lệch quá xa mức giữa của cùng loại trong dự án.
-- Quỹ hàng không cập nhật quá HAN ngày: không tạo trang. Căn hết hàng: trang chuyển "Đã bán", noindex, sau GIU ngày thì xoá.
+- Quỹ hàng không cập nhật quá HAN ngày: không tạo trang. Căn hết hàng: trang chuyển "Hết hàng", noindex, sau GIU ngày thì xoá.
 - KHÔNG ghi tên đại lý (src, offers, quy, why), KHÔNG ghi số điện thoại."""
 import json, os, re, html, shutil, datetime, statistics as st, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -119,7 +119,7 @@ def trang(u, da, ds, ban=False):
     if len(title) > 68: title = f'{u["ma"]} {da["k"]}, giá {ty(u["gia"])}'
     dg = u['gia'] / u['dt'] / 1e6; dgs = f'{dg:.1f}'.replace('.', ',') + (' triệu/m²' if cc else ' triệu/m² đất')
     co_pt = bool(u.get('bg') or (u.get('cs') and u.get('dtxd') and u.get('tcbg'))); pt = 'Phiếu tính giá, tính vay' if co_pt else 'Tính vay'
-    if ban: title = f'{u["ma"]} {da["k"]}: đã bán, xem căn tương tự'
+    if ban: title = f'{u["ma"]} {da["k"]}: hết hàng, xem căn tương tự'
     desc = f'{tl} {u["ma"]} {da["ten"]}: {m2(u["dt"])}' + (f', hướng {u["huong"]}' if u.get('huong') else '') + f', giá {ty(u["gia"])} ({dgs}). {pt}, vị trí trên sa bàn, đặt lịch xem nhà.'
     if len(desc) > 160: desc = f'{tl} {u["ma"]} {da["k"]}: {m2(u["dt"])}, giá {ty(u["gia"])} ({dgs}). {pt}, vị trí trên sa bàn, đặt lịch xem nhà.'
     ts = [('Dự án', da['ten']), ('Loại', tl), ('Diện tích' if cc else 'Diện tích đất', m2(u['dt']))]
@@ -135,7 +135,7 @@ def trang(u, da, ds, ban=False):
     if not ban: ld.append({"@context": "https://schema.org", "@type": "Product", "name": f'{tl} {u["ma"]} {da["ten"]}', "description": desc, "image": B + da['img'], "sku": u['ma'], "category": tl,
         "offers": {"@type": "Offer", "price": u['gia'], "priceCurrency": "VND", "availability": "https://schema.org/InStock" if u['tt'] == 'con' else "https://schema.org/LimitedAvailability", "url": B + url}})
     nhung = json.dumps({**{k: v for k, v in u.items() if k != 's'}, 'da': da['k'], 'quy': da['quy'], 'cs': u.get('cs', ''), 'cc': cc}, ensure_ascii=False, sort_keys=True).replace('</', '<\\/')
-    nhan = 'Đã bán' if ban else 'Còn hàng' if u['tt'] == 'con' else 'Cần kiểm tra lại'
+    nhan = 'Hết hàng' if ban else 'Còn hàng' if u['tt'] == 'con' else 'Cần kiểm tra lại'
     lop = 'ban' if ban else u['tt']
     sb = f'/du-an/{da["thu_muc"]}/#{E(u["k"].split(":")[-1])}'
     return dau(url, title, desc, da['img'], ld, not ban) + f'''<main class="wrap can">
@@ -207,7 +207,7 @@ def chay():
         if not v:
             u = json.loads(re.search(r'<script type="application/json" id="can">(.*?)</script>', open(f, encoding='utf-8').read(), re.S)[1]); u['s'] = a
             if d and d['ds']: doi += ghi(f'can/{s}/{a}/index.html', trang(u, {**d, 'quy': u['quy']}, d['ds'], ban=True))
-            else: h = open(f, encoding='utf-8').read(); ghi(f'can/{s}/{a}/index.html', re.sub(r'name="robots" content="[^"]*"', 'name="robots" content="noindex,follow"', h).replace('>Còn hàng<', '>Đã bán<'))
+            else: h = open(f, encoding='utf-8').read(); ghi(f'can/{s}/{a}/index.html', re.sub(r'name="robots" content="[^"]*"', 'name="robots" content="noindex,follow"', h).replace('>Còn hàng<', '>Hết hàng<'))
     for s in os.listdir(os.path.join(R, 'can')) if os.path.isdir(os.path.join(R, 'can')) else []:   # dự án hết căn: bỏ trang danh sách
         f = os.path.join(R, 'can', s)
         if os.path.isdir(f) and s not in du:

@@ -173,7 +173,7 @@ def main():
     ban_info = {}                                     # thông số + giá căn bị bôi đỏ (để tra cứu giá căn đã bán)
     for n in CFG['nguon']:
         ten = n['ten']
-        if n.get('bo'): ok.add(ten); continue          # đại lý không còn F1 (bảng hàng >3 tháng không cập nhật): bỏ hẳn
+        if n.get('bo'): ok.add(ten); nguon_cu.BO.add(ten); continue          # đại lý không còn F1 (bảng hàng >3 tháng không cập nhật): bỏ hẳn
         if local:
             p = os.path.join(local, n['id'] + '.xlsx')
             data = open(p, 'rb').read() if os.path.exists(p) else None
@@ -181,7 +181,7 @@ def main():
         if not data: print('BỎ QUA', ten, '(không tải được)', file=sys.stderr); continue
         cu = nguon_cu.qua_cu(data)
         if cu:                                        # >3 tháng không cập nhật: không còn là F1, bỏ hẳn
-            print('BỎ ĐẠI LÝ', ten, '- bảng hàng không cập nhật từ', nguon_cu.ngay_sua(data), file=sys.stderr); ok.add(ten); continue
+            print('BỎ ĐẠI LÝ', ten, '- bảng hàng không cập nhật từ', nguon_cu.ngay_sua(data), file=sys.stderr); ok.add(ten); nguon_cu.BO.add(ten); continue
         try: tabs = read_source(n, data)
         except Exception as e: print('BỎ QUA', ten, e, file=sys.stderr); continue
         ok.add(ten)
@@ -239,6 +239,7 @@ def main():
     for c, q in (prev.get('available') or {}).items():
         if c in avail or c in check or c in marked: continue
         srcs = set(q.get('src', []))
+        if srcs and srcs <= nguon_cu.BO: continue      # đại lý hết F1: gỡ căn, không ghi đã bán
         if srcs and not srcs <= ok:                  # nguồn cũ lỗi -> chưa kết luận
             avail[c] = q; continue
         sold.setdefault(c, {**{k: q[k] for k in ('loai', 'dt', 'gia') if k in q}, 'since': today, 'why': 'không còn trên bảng hàng đại lý'})

@@ -356,20 +356,6 @@
 "tcbg": "Giãn xây",
 "gia": 11074808585
 },
-"AS52-14": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề xẻ khe",
-"dt": "80",
-"dtxd": "150.4",
-"tcbg": "Giãn xây",
-"gia": 7288334490,
-"bg": {
-"tts": 6789661073,
-"vay": 7242215485
-}
-},
 "AS52-15": {
 "src": [
 "KHP"
@@ -950,16 +936,6 @@
 "gia": 7862905982
 }
 ]
-},
-"AS64-27": {
-"src": [
-"VNR"
-],
-"loai": "Liền kề",
-"dtxd": "184.2",
-"tcbg": "Giãn xây",
-"quy": "Độc quyền VNR",
-"dt": "60"
 },
 "AS66-30": {
 "src": [
@@ -2165,20 +2141,6 @@
 "tcbg": "Giãn xây",
 "gia": 7365446229
 },
-"AS83-34": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "144.2",
-"tcbg": "Giãn xây",
-"gia": 5695690554,
-"bg": {
-"tts": 5314895828,
-"vay": 5657350463
-}
-},
 "AS83-39": {
 "src": [
 "Golden Land",
@@ -2750,17 +2712,6 @@
 "vay": 8038000000
 },
 "quy": "Độc quyền VSR"
-},
-"TL10-66": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề xẻ khe",
-"bg": {
-"tts": 9106000000
-},
-"dt": "112",
-"tcbg": "Thô"
 },
 "TL10-70": {
 "src": [
@@ -4229,17 +4180,6 @@
 },
 "quy": "Độc quyền Minh Minh"
 },
-"TL14-29": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề",
-"bg": {
-"tts": 5320000000
-},
-"dt": "50",
-"tcbg": "Thô"
-},
 "TL14-40": {
 "src": [
 "BAM Group"
@@ -4303,20 +4243,6 @@
 },
 "quy": "Độc quyền Newstarland",
 "dt": "70"
-},
-"TL14-59": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "166.7",
-"tcbg": "Thô",
-"gia": 6136160572,
-"bg": {
-"tts": 5259211358,
-"vay": 5782736297
-}
 },
 "TL14-62": {
 "src": [
@@ -5363,20 +5289,6 @@
 }
 ]
 },
-"TL36-43": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "166.7",
-"tcbg": "Hoàn thiện",
-"gia": 7322144956,
-"bg": {
-"tts": 6612414318,
-"vay": 7268985483
-}
-},
 "TL36-50": {
 "src": [
 "Tân Thời Đại"
@@ -6324,17 +6236,6 @@
 },
 "quy": "Độc quyền MICC"
 },
-"TL8-49": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề",
-"bg": {
-"tts": 5101000000
-},
-"dt": "50",
-"tcbg": "Thô"
-},
 "TL8-56": {
 "src": [
 "KHP"
@@ -6345,20 +6246,6 @@
 "tcbg": "Thô",
 "huong": "ĐÔNG",
 "gia": 10402923307
-},
-"TL8-67": {
-"src": [
-"MDLand"
-],
-"loai": "Liền kề xẻ khe",
-"dt": "80",
-"dtxd": "145.4",
-"tcbg": "Thô",
-"gia": 7522972218,
-"bg": {
-"tts": 6449022214,
-"vay": 7092408761
-}
 },
 "TL8-70": {
 "src": [
@@ -6846,16 +6733,6 @@
 }
 ],
 "why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
-},
-"TL10-106": {
-"src": [
-"VNR"
-],
-"loai": "Liền kề",
-"tcbg": "Thô",
-"quy": "Độc quyền VNR",
-"why": "quỹ độc quyền chưa bôi nhưng Hợp Long bôi đỏ",
-"dt": "112"
 },
 "TL10-83": {
 "src": [
