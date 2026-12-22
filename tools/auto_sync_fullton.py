@@ -22,6 +22,7 @@ Dùng:  python3 tools/auto_sync_co_loa.py [thư_mục_xlsx_thử]   (in THAY Đ�
 import io, json, os, re, sys, datetime, urllib.request
 import openpyxl
 import nguon_cu   # bảng hàng cũ + giữ trạng thái đã bán
+import chot_gia   # chốt chặn giá, diện tích sai
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'du-an', 'The-Fullton-Regal', 'quy-hang.json')
@@ -107,7 +108,7 @@ def read_tab(ws):
     for row in ws.iter_rows():
         vals = ['' if c.value is None else str(c.value).strip() for c in row]
         low = [re.sub(r'\s+', ' ', v).lower() for v in vals]
-        if any(re.fullmatch(r'mã( c[ăǎa]n)?( được phân bổ| thương mại)?|mã sp|mã sản phẩm|ma can', x) for x in low):
+        if chot_gia.cot_ma(low):
             if any(SPEC_HDR.search(x) for x in low): col = {}; continue     # bảng thông số -> bỏ các dòng dưới
             col = {'_': -1}
             for k, pat in HDR:
@@ -115,6 +116,7 @@ def read_tab(ws):
                     if x and re.search(pat, x) and k not in col and i not in col.values(): col[k] = i
             if os.environ.get('DEBUG_SYNC'):
                 print('    cột:', {k: vals[i][:28].replace('\n', ' ') for k, i in col.items() if i >= 0}, file=sys.stderr)
+            if not chot_gia.du_cot(low, col): col = {}; continue        # danh sách nội bộ, không phải bảng hàng
             continue
         if not col: continue                     # chưa gặp dòng tiêu đề "Mã căn" -> không phải bảng hàng
         txt = ' '.join(vals).upper()
@@ -132,6 +134,7 @@ def read_tab(ws):
                 x = g(k)
                 if x not in (None, '', '-') and not isinstance(x, (datetime.date, datetime.datetime)):
                     q[k] = str(x).replace('\n', ' ').strip()[:40]
+            chot_gia.loc_dong(q)
             sanity(q)
             st = str(g('tt') or '').upper()
             marked = red_cell(c) or bool(c.font and c.font.strike) or bool(SOLD_TXT.search(txt)) or bool(SOLD_TXT.search(st))
@@ -193,6 +196,8 @@ def main():
     except Exception: prev = {}
     if prev.get('ver') != VER: prev = {}            # đổi nguồn / đổi cách đọc: làm lại từ đầu
     nguon_cu.giu_da_ban(prev.get('sold'), ok, marked)
+
+    chot_gia.chuan(info, prev, sanity)              # soát đơn giá, dọn số sai còn lưu
 
     def merge(code, srcs):
         rows = info.get(code, [])

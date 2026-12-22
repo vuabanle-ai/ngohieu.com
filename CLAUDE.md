@@ -261,3 +261,8 @@
 
 ## Ô "Chọn theo khu vực" (anh Hiếu yêu cầu 22/12/2026)
 - Trang chủ và trang Dự án lọc theo tỉnh, thành: Hà Nội, Hồ Chí Minh đứng đầu, sau đó các tỉnh theo vần ABC. `KHU_VUC` trong assets/projects.js tự lấy từ phần cuối của `area`, không khai tay; tỉnh cũ đã sáp nhập khai ở `SAP_NHAP`.
+
+## Chốt chặn giá, diện tích sai (22/12/2026)
+- Lỗi đã gặp: bảng hàng đại lý có nhiều bảng xếp chồng trong một tab, bảng dưới ghi "Mã căn mới" nên bị đọc theo cột của bảng trên: tiền VAT thành giá (VN77-03 ra 2,59 tỷ, đúng là 30,21 tỷ), mã căn thành diện tích.
+- `tools/chot_gia.py` dùng chung cho các auto_sync nhà thấp tầng: nhận tiêu đề "Mã căn mới", diện tích là chữ thì bỏ số của dòng đó, thiếu diện tích thì mượn nguồn khác để soát đơn giá. Khoảng đơn giá hợp lệ nằm ở `sanity` từng tệp. Thà không hiện giá còn hơn hiện giá sai.
+- Sửa cách đọc bảng hàng thì chạy thử trên nhánh nháp, so trước/sau từng căn, rồi mới đẩy lên main.
