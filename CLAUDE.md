@@ -315,3 +315,6 @@
 
 ## Cột chọn tầng luôn ở bên TRÁI sa bàn (anh Hiếu yêu cầu 23/12/2026)
 - Mọi sa bàn chung cư: thanh tầng (cột số tầng, nút tòa) đặt sát mép trái, các khung khác bên trái (tên tầng, chú thích, thẻ căn) dời sang phải cột. Trang cũ dùng khối `<style id="tang-trai">` trước `</head>`; trang mới làm bên trái ngay từ đầu (trang-cc.js đã bên trái).
+## Lumière Orient Pearl: khối mọi tòa cao tầng Ocean Park 1 (anh Hiếu yêu cầu 23/12/2026)
+- Nút "Ocean Park 1" của sa bàn 3D thấy trọn 62 tòa chung cư khác (Zenpark, Pavilion, Masteri Lakeside, Masteri Waterfront, Sapphire 1, 2, London, Beverly, Paris, Zurich, The Senique), khối tối hơn, mặt tiền ảnh thật dùng chung du-an/The-Senique/vin1/mt-*.webp. Bấm tòa hiện thẻ `#theQ` (tên, số tầng, nút mở sa bàn nếu có trang).
+- Dữ liệu `du-an/Lumiere-Orient-Pearl/quanh.json` dựng bằng `python3 tools/lop_quanh.py` từ vin1.json + The-Senique/toa.json; chạy lại sau mỗi lần chạy tools/senique_vin1.py, tăng `?v=` của quanh.json trong sa-ban.js.

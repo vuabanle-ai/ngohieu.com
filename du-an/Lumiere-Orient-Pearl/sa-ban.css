@@ -41,3 +41,8 @@ h1{margin:0;flex:none;border-radius:10px;background:var(--red);color:#fff;font-s
 .nn:not(.con):not(.check):not(.ban):not(.on) b{background:#fff;color:#1d2023}.nn b{padding-top:2px}.nn i:last-child{padding-bottom:2px}.nn i+i{font-weight:800;margin-top:-1px}.nn.con i,.nn.check i{font-weight:700}
 @media(min-width:821px){#map.mot .nn{font-size:12px}#map.mot .nn b{font-size:13px}}
 @media(min-width:821px){#map .nn.gon b,#map .nn.gon i:first-of-type{display:inline-block;vertical-align:middle;padding:1px 4px}}
+/* các tòa khác của Ocean Park 1: nhãn khu xám, thẻ khi bấm vào tòa */
+.lb.q{background:#4a5056e8;color:#fff;font-weight:700;font-size:12.5px}
+#theQ{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:#fff;box-shadow:0 4px 16px #0004;padding:10px 36px 10px 14px;display:flex;flex-direction:column;gap:3px;min-width:210px;max-width:calc(100% - 24px);font-size:14.5px}
+#theQ[hidden]{display:none}#theQ span,#theQ small{color:#555}#theQ a{margin-top:4px;background:#1d2023;color:#fff;text-decoration:none;font-weight:700;padding:7px 12px;text-align:center}
+#theQ .x{position:absolute;right:4px;top:2px;border:0;background:none;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer;color:#333}

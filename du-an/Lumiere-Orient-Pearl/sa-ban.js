@@ -25,7 +25,7 @@ const hopL=m=>!S.tap||S.tap.has(m);
 const H1=6.2,HT=3.3,F0=2,F1=29,yS=f=>H1+(f-F0)*HT,DINH=yS(30);
 const dtoi=matchMedia('(pointer:coarse)').matches;let net=Math.min(devicePixelRatio,2);R.setPixelRatio(net);
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.localClippingEnabled=true;
-const sc=new T.Scene,TR='#cfe0ea';sc.background=new T.Color(TR);sc.fog=new T.Fog(TR,1700,5200);const cam=new T.PerspectiveCamera(34,1,3,9000);
+const sc=new T.Scene,TR='#cfe0ea';sc.background=new T.Color(TR);sc.fog=new T.Fog(TR,2600,9000);const cam=new T.PerspectiveCamera(34,1,3,14000);
 sc.add(new T.HemisphereLight('#ffffff','#c9c3b2',1.75));const sun=new T.DirectionalLight('#fff0d8',2.5);sun.position.set(-190,270,170);sun.castShadow=true;
 sun.shadow.mapSize.set(dtoi?2048:4096,dtoi?2048:4096);Object.assign(sun.shadow.camera,{left:-210,right:330,top:260,bottom:-260,near:20,far:900});sun.shadow.bias=-.0006;sun.shadow.normalBias=.35;sc.add(sun,sun.target);sun.target.position.set(30,0,0);
 const AN=R.capabilities.getMaxAnisotropy(),LD=new T.TextureLoader,anh=u=>{const t=LD.load(u,()=>ve());t.colorSpace=T.SRGBColorSpace;t.anisotropy=AN;return t};
@@ -84,6 +84,20 @@ function toMat(){for(const k of tt3.children)k.geometry.dispose();tt3.clear();fo
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));
   tt3.add(new T.Mesh(g,new T.MeshBasicMaterial({color:k==='chon'?'#e31b23':k==='con'?'#1fb561':MC[k],transparent:true,opacity:k==='ban'?.8:.86,side:T.DoubleSide})))}}}
 
+// các tòa chung cư khác của Ocean Park 1 (quanh.json, dựng bằng tools/lop_quanh.py): khối tối hơn để Palma nổi lên, mặt tiền ảnh thật cắt từ phối cảnh chủ đầu tư
+const QK=[];let QL={};fetch('quanh.json?v=1').then(r=>r.json()).then(D=>{QL=D.link||{};const mai=new T.MeshLambertMaterial({color:'#9a9fa3'}),MAT={},anh={};
+ const mt=(k,n)=>{const id=k+n;if(MAT[id])return MAT[id];const[N,,day,dinh]=D.mt[k],t=new T.Texture;t.wrapS=T.MirroredRepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=AN;
+  (anh[k]=anh[k]||new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=D.anh+'mt-'+k+'.webp?v=1'})).then(i=>{const c=document.createElement('canvas'),x=c.getContext('2d'),O=40;c.width=i.naturalWidth;c.height=n*O;
+   for(let f=0;f<n;f++){const s=f>=n-dinh?N-(n-f):f<N-dinh?f:day+(f-day)%(N-dinh-day);x.drawImage(i,0,i.naturalHeight-(s+1)*O,c.width,O,0,c.height-(f+1)*O,c.width,O)}t.image=c;t.needsUpdate=true;ve()}).catch(()=>{});
+  return MAT[id]=new T.MeshLambertMaterial({map:t,color:new T.Color(.62,.64,.68)})};
+ const nhom={};for(const u of D.toa){const b=chieu(u.p),k=new T.Mesh(new Khoi().tuong(b,0,u.h,D.mt[u.m][1]).hinh(),mt(u.m,u.t)),r=new T.Mesh(new Khoi().mat(b,u.h).hinh(),mai);k.userData=r.userData={u};sc.add(k,r);QK.push(k,r);
+  const c=b.reduce((s,a)=>[s[0]+a[0]/b.length,s[1]+a[1]/b.length],[0,0]);(nhom[u.k]=nhom[u.k]||[]).push([...c,u.h])}
+ for(const[k,v]of Object.entries(nhom)){const tb=i=>v.reduce((a,b)=>a+b[i],0)/v.length,b=document.createElement('span');b.className='lb q';b.textContent=k;map.append(b);NH.push({b,p:[tb(0),tb(1)],y:()=>Math.max(...v.map(a=>a[2]))+16,t:'q'})}
+ ve()}).catch(()=>{});
+function theQ(rc){let el=$('theQ');const k=rc&&rc.intersectObjects(QK)[0];if(!k){if(el)el.hidden=true;return}
+ if(!el){el=document.createElement('div');el.id='theQ';map.append(el);el.onclick=e=>{if(e.target.closest('.x'))el.hidden=true}}
+ const u=k.object.userData.u,l=QL[u.k];el.innerHTML=`<button type="button" class="x" aria-label="Đóng">×</button><b>${u.k}</b><span>Tòa ${u.ma} · ${u.t} tầng</span>${l?`<a href="${l}">Mở sa bàn dự án này</a>`:'<small>Chưa có sa bàn riêng</small>'}`;el.hidden=false}
+
 // hai tòa còn lại (mờ), biệt thự, nhà liền kề, cây
 {const m=new T.MeshLambertMaterial({color:'#dfe9f1',transparent:true,opacity:.34,depthWrite:false}),e=new T.LineBasicMaterial({color:'#ffffff',transparent:true,opacity:.75});for(const q of H.mo){const b=chieu(q),k=new T.Mesh(new Khoi().tuong(b,0,DINH+3).mat(b,DINH+3).hinh(),m);k.renderOrder=3;sc.add(k);
   const P=[];for(const y of[.2,DINH+3])b.forEach((a,i)=>{const c=b[(i+1)%b.length];P.push(a[0],y,a[1],c[0],y,c[1])});b.forEach(a=>P.push(a[0],.2,a[1],a[0],DINH+3,a[1]));const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));const ls=new T.LineSegments(g,e);ls.renderOrder=4;sc.add(ls)}
@@ -116,16 +130,16 @@ function capNhat(){for(const t of TK){const o=toaM[t];o.cat.constant=S.f?yS(S.f)
 // ---------- máy quay ----------
 const oc={g:new T.Vector3,az:0,ph:.9,d:500,xoay(dx,dy){if(S.d2)return;const h=map.clientHeight;this.az-=dx*4.6/h;this.ph-=dy*3/h},
  keo(dx,dy){const k=2*this.d*Math.tan(cam.fov*Math.PI/360)/map.clientHeight,s=Math.sin(this.az),c=Math.cos(this.az),f=dy*k/Math.max(.35,Math.cos(this.ph));this.g.x-=c*dx*k+s*f;this.g.z-=-s*dx*k+c*f},
- up(){const A=S.d2?[260,21000]:[38,2600];this.ph=S.d2?.0001:Math.min(1.52,Math.max(.02,this.ph));this.d=Math.min(A[1],Math.max(A[0],this.d));this.g.x=Math.min(1700,Math.max(-1700,this.g.x));this.g.z=Math.min(1500,Math.max(-700,this.g.z));
+ up(){const A=S.d2?[260,21000]:[38,4600];this.ph=S.d2?.0001:Math.min(1.52,Math.max(.02,this.ph));this.d=Math.min(A[1],Math.max(A[0],this.d));this.g.x=Math.min(1700,Math.max(-1700,this.g.x));this.g.z=Math.min(1500,Math.max(-700,this.g.z));
   const s=Math.sin(this.ph)*this.d;cam.position.set(this.g.x+s*Math.sin(this.az),this.g.y+Math.cos(this.ph)*this.d,this.g.z+s*Math.cos(this.az));cam.lookAt(this.g);const n=Math.max(1,this.d*.02);if(cam.near!==n){cam.near=n;cam.far=this.d*4+6000;cam.updateProjectionMatrix()}ve()}};
 let bay=0;function den(x,z,y,d,az,ph,ngay){cancelAnimationFrame(bay);vt=null;const a=[oc.g.x,oc.g.z,oc.g.y,oc.d,oc.az,oc.ph];let da=(az-a[4])%(2*Math.PI);if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;const b=[x,z,y,d,a[4]+da,ph],t0=performance.now(),L=ngay||matchMedia('(prefers-reduced-motion:reduce)').matches?1:750;
  const di=()=>{const k=Math.min(1,(performance.now()-t0)/L),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2,v=a.map((p,i)=>p+(b[i]-p)*e);oc.g.set(v[0],v[2],v[1]);oc.d=v[3];oc.az=v[4];oc.ph=v[5];oc.up();if(k<1)bay=requestAnimationFrame(di)};di()}
 const vuaK=(w,h)=>{const a=Math.tan(cam.fov*Math.PI/360),W=map.clientWidth,tr=nho()?66:84;return Math.max(h/2/a,w/2/a/(W/map.clientHeight)/(1-tr/W))};
 function nhin(x=S.xem,ngay){S.xem=x;document.querySelectorAll('#ct [data-x]').forEach(b=>b.classList.toggle('on',b.dataset.x===x));const y=S.f?yS(S.f):0,D=S.d2,m=nho();
- if(x==='ocp')den(70,D?230:60,0,vuaK(m?620:980,D?1100:560),-.35,.95,ngay);
+ if(x==='ocp')den(-170,D?260:210,0,vuaK(m?1150:1950,D?1500:1150),-.35,.95,ngay); // thấy trọn mọi tòa cao tầng Ocean Park 1 (quanh.json)
  else if(x==='all')den(0,S.f?4:2,S.f?y:D?0:50,vuaK(m?S.f?158:170:S.f?152:190,S.f?118:m?170:182),S.f?0:-.42,S.f?.42:1.12,ngay);
  else{const c=toaM[x].c;den(c[0],c[1]+(S.f?1:0),S.f?y:D?0:52,vuaK(S.f?m?84:72:m?88:100,S.f?100:165),S.f?0:x==='L31-1'?-.75:.62,S.f?.32:1.15,ngay)}}
-function kieu(b){S.d2=b;cam.fov=b?5:34;sc.fog=b?null:new T.Fog(TR,1700,5200);cam.updateProjectionMatrix();$('k2').textContent=b?'3D':'2D';$('k2').setAttribute('aria-label',b?'Chuyển sang 3D':'Chuyển sang 2D');$('xo').classList.toggle('d2',b);nhin(S.xem,true)}
+function kieu(b){S.d2=b;cam.fov=b?5:34;sc.fog=b?null:new T.Fog(TR,2600,9000);cam.updateProjectionMatrix();$('k2').textContent=b?'3D':'2D';$('k2').setAttribute('aria-label',b?'Chuyển sang 3D':'Chuyển sang 2D');$('xo').classList.toggle('d2',b);nhin(S.xem,true)}
 const ng=new Map;let dn=null,vt=null,tr=0,chuot=false,xin=0;
 const dung=()=>{vt=null;cancelAnimationFrame(tr);cancelAnimationFrame(bay)},truot=()=>{if(!vt)return;vt[0]*=.92;vt[1]*=.92;if(Math.hypot(vt[0],vt[1])<.25){vt=null;return}oc[vt[2]](vt[0],vt[1]);oc.up();tr=requestAnimationFrame(truot)};
 const doi=()=>{const[a,b]=[...ng.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,l:Math.max(10,Math.hypot(b.x-a.x,b.y-a.y)),g:Math.atan2(b.y-a.y,b.x-a.x)}};
@@ -139,7 +153,7 @@ map.addEventListener('wheel',e=>{if(e.target.closest('#tg'))return;e.preventDefa
 C.addEventListener('contextmenu',e=>e.preventDefault());for(const k of['gesturestart','gesturechange'])map.addEventListener(k,e=>e.preventDefault(),{passive:false});C.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 function cham(e){const r=C.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,nb=S.f&&NN.tai(px,py);if(nb)return chon(nb,false);const rc=new T.Raycaster;rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);let h=null;
  for(const t of TK){const o=toaM[t];if(S.f){const k=rc.intersectObject(PH[t].n)[0];if(k&&(!h||k.distance<h.d))h={d:k.distance,t,f:S.f,x:k.point.x,z:k.point.z,g:.5}}const k=rc.intersectObject(o.tuong)[0];if(k&&(!S.f||k.point.y<yS(S.f))&&(!h||k.distance<h.d)){const n=k.face.normal;h={d:k.distance,t,f:Math.min(F1,Math.max(F0,Math.floor((k.point.y-H1)/HT)+F0)),x:k.point.x-n.x*.7,z:k.point.z-n.z*.7,g:2.5}}}
- if(!h)return;const i=oTai(h.t,h.f,h.x,h.z,h.g);if(i<0)return;const ma=maO(h.t,h.f,i);if(ma)chon(ma,S.f!==h.f)}
+ if(!h)return theQ(rc);theQ();const i=oTai(h.t,h.f,h.x,h.z,h.g);if(i<0)return;const ma=maO(h.t,h.f,i);if(ma)chon(ma,S.f!==h.f)}
 
 // ---------- nút trên sa bàn ----------
 $('ct').innerHTML='<button type="button" data-x="ocp">Ocean Park 1</button><button type="button" data-x="all">Cả hai</button><button type="button" data-x="L31-1">Palma 1</button><button type="button" data-x="L31M-1">Palma 2</button>';
@@ -162,7 +176,7 @@ function dungNhan(){const key=[S.f,S.toa,S.lan,S.ma,S.xem,Q.updated].join();if(k
  NN.dat(key,ds,nen)}
 function xepNhan(){dungNhan();if(!S.f)return;const w=map.clientWidth,h=map.clientHeight,y=yS(S.f)+.1;NN.xep(p=>{v3.set(p[0],y,p[1]).project(cam);return v3.z>1?null:[(v3.x+1)/2*w,(1-v3.y)/2*h]})}
 function ve(){if(!xin)xin=requestAnimationFrame(t=>{xin=0;const x=t-truoc;truoc=t;if((ng.size||vt)&&x>1&&x<250){giat=x>34?giat+1:Math.max(0,giat-1);if(giat>14&&net>1){giat=0;net=Math.max(1,net-.5);R.setPixelRatio(net)}}
- R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;xepNhan(w,h);for(const n of NH){v3.set(n.p[0],n.y(),n.p[1]).project(cam);const xa=oc.d>700,an=(n.t==='*')!==(xa&&!!n.t)||v3.z>1||Math.abs(v3.x)>.97||Math.abs(v3.y)>.97||(n.t&&S.f&&S.xem!=='ocp'&&oc.ph<.8)||(!n.t&&S.f&&oc.ph<.8);n.b.style.display=an?'none':'';if(!an)n.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`}
+ R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;xepNhan(w,h);for(const n of NH){v3.set(n.p[0],n.y(),n.p[1]).project(cam);const xa=oc.d>700,an=(n.t==='*'||n.t==='q')!==(xa&&!!n.t)||v3.z>1||Math.abs(v3.x)>.97||Math.abs(v3.y)>.97||(n.t&&S.f&&S.xem!=='ocp'&&oc.ph<.8)||(!n.t&&S.f&&oc.ph<.8);n.b.style.display=an?'none':'';if(!an)n.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`}
  $('bac').querySelector('g').setAttribute('transform',`rotate(${30+oc.az*180/Math.PI})`)})}
 let dau=true;new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const k=nho()?33:42;cam.setViewOffset(w,h,-k,0,w,h);cam.updateProjectionMatrix();if(dau){dau=false;nhin(S.xem,true)}ve()}).observe(map);
 const lai=()=>{if(document.hidden)return;ng.clear();cancelAnimationFrame(xin);xin=0;R.shadowMap.needsUpdate=true;ve()};document.addEventListener('visibilitychange',lai);addEventListener('pageshow',lai);C.addEventListener('webglcontextrestored',()=>setTimeout(lai,50));
