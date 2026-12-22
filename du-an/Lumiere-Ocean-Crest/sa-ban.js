@@ -134,7 +134,7 @@ function kieu(b) {
   D.querySelectorAll('[data-nhin]').forEach(x => { const o = x.dataset.nhin === nhin; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o) }); veSan(); nutTang(); toiKhung();
 }
 async function mo3D() {
-  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=3'), lay('hinh-3d.json?v=1')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=4'), lay('hinh-3d.json?v=2')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
   catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); if (G) G.canvas.remove(); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;
