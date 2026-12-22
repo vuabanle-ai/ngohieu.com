@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "14:37 22/12/2026",
+"updated": "15:26 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -14636,15 +14636,8 @@
 ],
 "loai": "SL",
 "dt": "270.3",
-"dtxd": "450",
-"tcbg": "Thô không thang",
-"gia": 35579180439,
-"bg": {
-"tttd": 35414180439,
-"tts": 32759920998,
-"vay": 36658609845
-},
-"quy": "Độc quyền Đất Việt"
+"dtxd": "450.0",
+"tcbg": "Thô (không thang)"
 },
 "VT48-13": {
 "src": [
