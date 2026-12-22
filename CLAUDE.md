@@ -266,3 +266,7 @@
 - Lỗi đã gặp: bảng hàng đại lý có nhiều bảng xếp chồng trong một tab, bảng dưới ghi "Mã căn mới" nên bị đọc theo cột của bảng trên: tiền VAT thành giá (VN77-03 ra 2,59 tỷ, đúng là 30,21 tỷ), mã căn thành diện tích.
 - `tools/chot_gia.py` dùng chung cho các auto_sync nhà thấp tầng: nhận tiêu đề "Mã căn mới", diện tích là chữ thì bỏ số của dòng đó, thiếu diện tích thì mượn nguồn khác để soát đơn giá. Khoảng đơn giá hợp lệ nằm ở `sanity` từng tệp. Thà không hiện giá còn hơn hiện giá sai.
 - Sửa cách đọc bảng hàng thì chạy thử trên nhánh nháp, so trước/sau từng căn, rồi mới đẩy lên main.
+## Imperia Sky Park An Khánh: sa bàn 3D trên ảnh vệ tinh (anh Hiếu yêu cầu 21/12/2026)
+- Màn đầu dùng bộ chung trang-cc.js + sa-ban-cc.js. `hinh-3d.json` dựng bằng `python3 tools/isp_hinh_3d.py`: khung căn từ mb/mb.json (mặt bằng tầng chủ đầu tư), tỉ lệ m/px tính từ DT thông thủy trong bảng hàng; ranh dự án = vùng OSM way 1503809106 (khớp khu đất trống trên ảnh Esri); tâm 4 tòa đặt theo tổng mặt bằng chủ đầu tư (khớp 2 góc khu đất với mép đường Đại lộ Thăng Long), Sky 1 xoay 90°. Vị trí minh họa, lệch vài mét.
+- Chọn tầng: bản vẽ mb/tang/<khoá>-net.webp ốp lên sàn (`op`). Tên tầng theo mã căn (5A, 8A, 12A, 15A), mã căn `S1.05A01`. Tầng dưới tầng căn hộ đầu (`dau`: Sky 4, Elite 3) là khối đế.
+- Sky 5, Sky Elite 2 chưa mở bán, chưa có số tầng: không dựng. Phần dưới trang (bảng hàng, thẻ căn, phiếu tính giá) giữ nguyên; nút "Chi tiết căn, phiếu tính giá" trên thẻ 3D gọi `window.moCanISP`.
