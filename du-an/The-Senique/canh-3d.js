@@ -30,6 +30,21 @@ function vanMat(r) {       // mặt đứng một tầng: băng sàn, cửa kín
   cua(22, 88); cua(156, 62); x.fillStyle = '#b98852'; x.fillRect(118, 0, 8, 128); x.fillRect(22, 4, 88, 11); x.fillStyle = 'rgba(50,56,62,.75)'; x.fillRect(22, 84, 88, 3);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 6.6, 1 / FH); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
 }
+// ---- mặt tiền thật: ảnh vin1/mt-<kiểu>.webp cắt từ phối cảnh chủ đầu tư, mỗi tầng 40 điểm ảnh (tools/senique_mat_tien.py) ----
+// Khối có tường ốp theo chiều dài từng cạnh (không méo theo góc xoay). nhom = [mái, tường dài, tường đầu hồi]
+function khoi(p, h, rong, hoi) {
+  const S = p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1] }, 0) > 0 ? 1 : -1, W = [[], []], g = new THREE.BufferGeometry(), P = [], N = [], U = [];
+  p.forEach((a, i) => { const b = p[(i + 1) % p.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < .05) return; const n = [(b[1] - a[1]) / d * S, -(b[0] - a[0]) / d * S]; W[hoi && Math.abs(n[0]) > .7 ? 1 : 0].push([a, b, d, n]) });
+  const cat = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(...q)), []);
+  for (const f of cat) { const [a, b, c] = f.map(i => p[i]), s = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); for (const q of s > 0 ? [a, c, b] : [a, b, c]) { P.push(q[0], h, q[1]); N.push(0, 1, 0); U.push(0, 0) } }
+  g.addGroup(0, P.length / 3, 0);
+  W.forEach((ds, j) => { const s = P.length / 3, R = j ? hoi : rong; for (const [a, b, d, n] of ds) { const u = d < R * .6 ? d / R : Math.max(1, Math.round(d / R)), q = [[...a, 0, 0], [...b, u, 0], [...b, u, 1], [...a, 0, 1]];
+      for (const i of S > 0 ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]) { const [x, z, uu, v] = q[i]; P.push(x, v * h, z); N.push(n[0], 0, n[1]); U.push(uu, v) } } g.addGroup(s, P.length / 3 - s, j + 1) });
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); return g }
+// ghép ảnh mặt tiền cho đúng số tầng T của tòa: giữ nguyên tầng chân và tầng đỉnh, lặp hoặc bớt các tầng giữa
+const O = 40, anhMt = {}; function matTien(r, k, T, [N, , day, dinh]) { const t = new THREE.Texture(); t.wrapS = THREE.MirroredRepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
+  (anhMt[k] = anhMt[k] || new Promise((ok, hong) => { const i = new Image(); i.onload = () => ok(i); i.onerror = hong; i.src = `vin1/mt-${k}.webp?v=1` })).then(i => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = i.naturalWidth; c.height = T * O;
+    for (let n = 0; n < T; n++) { const s = n >= T - dinh ? N - (T - n) : n < N - dinh ? n : day + (n - day) % (N - dinh - day); x.drawImage(i, 0, i.naturalHeight - (s + 1) * O, c.width, O, 0, c.height - (n + 1) * O, c.width, O) } t.image = c; t.needsUpdate = true; t.dispatchEvent({ type: 'xong' }) }).catch(() => {}); return t }
 function chu(dong, o = {}) {
   dong = [].concat(dong); const h = 64, pad = o.pad ?? 26, c = document.createElement('canvas'), x = c.getContext('2d'), f = i => `800 ${h * (i ? .48 : .62)}px "Be Vietnam Pro",sans-serif`;
   let w = 0; dong.forEach((t, i) => { x.font = f(i); w = Math.max(w, x.measureText(t).width) }); const lh = h * .66;
@@ -66,16 +81,18 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onKhu, gia, info }) {
   // mọi tòa chung cư trong Ocean Park 1, mỗi tòa một khối tối màu hơn để Senique nổi lên
   function dungVin1(D) { V1 = D; D.nen.forEach((n, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(n.g.flatMap(p => [p[0], 0, p[1]]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 2, 0, 2, 1]);
       tai.load('vin1/' + n.u, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); const m = new THREE.Mesh(g, phang({ map: t, transparent: true, depthWrite: false })); m.position.y = -1.4 + i * .6; m.renderOrder = -4 + i; nenV.add(m); can() }) });
-    const tuong = lam({ map: mat, color: 0xa9b2b8 }), mai = lam({ color: 0xb9bfc2 }), nhom = {};
-    for (const u of D.toa) { const m = new THREE.Mesh(dung(u.p, u.h), [mai, tuong]); m.userData = { kh: u }; nenV.add(m); bam.push(m); const c = giua(u.p); (nhom[u.k] = nhom[u.k] || []).push([...c, u.h]);
-      if (/^[RSP]/.test(u.ma)) { const s = chu(u.ma, { cao: 6, nen: 'rgba(58,68,76,.92)' }); s.position.set(c[0], u.h + 7, c[1]); s.userData.px = 17; s.userData.gan = 1; nenV.add(s); khuNhan.push(s) } }
+    const mai = lam({ color: 0xaeb3b5 }), nhom = {}, kieu = {}; const tuongCua = u => kieu[u.m + u.t] = kieu[u.m + u.t] || (() => { const m = matTien(r, u.m, u.t, D.mt[u.m]); m.addEventListener('xong', can); const v = lam({ map: m }); v.color.setRGB(1.34, 1.36, 1.38); return v })();
+    for (const u of D.toa) { const m = new THREE.Mesh(khoi(u.p, u.h, D.mt[u.m][1]), [mai, tuongCua(u), mai]); m.userData = { kh: u }; nenV.add(m); bam.push(m); const c = giua(u.p); (nhom[u.k] = nhom[u.k] || []).push([...c, u.h]);
+      if (u.ma) { const s = chu(`${u.ma} · ${u.t} tầng`, { cao: 6, nen: 'rgba(58,68,76,.92)' }); s.position.set(c[0], u.h + 7, c[1]); s.userData.px = 17; s.userData.gan = 1; nenV.add(s); khuNhan.push(s) } }
     for (const [k, v] of Object.entries(nhom)) { const s = chu(k, { cao: 9, nen: 'rgba(20,52,90,.94)' }), tb = i => v.reduce((a, b) => a + b[i], 0) / v.length; s.position.set(tb(0), Math.max(...v.map(a => a[2])) + 34, tb(1)); s.userData.px = W() < 820 ? 19 : 25; nenV.add(s); khuNhan.push(s) }
     const hop = new THREE.BoxGeometry(1, 1, 1); hop.translate(0, .5, 0); const non = new THREE.ConeGeometry(.7071, 1, 4); non.rotateY(Math.PI / 4); non.translate(0, .5, 0); const a = new THREE.InstancedMesh(hop, lam({ color: 0xefe9dd }), D.nha.length), b = new THREE.InstancedMesh(non, lam({ color: 0xa8705a }), D.nha.length), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -D.goc * RAD), p = new THREE.Vector3(), s = new THREE.Vector3();
     D.nha.forEach(([x, z, w, d, h], i) => { a.setMatrixAt(i, M.compose(p.set(x, -1, z), q, s.set(w, h + 1, d))); b.setMatrixAt(i, M.compose(p.set(x, h, z), q, s.set(w + 1, 2.8, d + 1))) }); nenV.add(a, b); can() }
   // nhãn giữ cỡ chữ trên màn hình: tên khu luôn hiện ở toàn cảnh, mã tòa chỉ hiện khi tới gần
   const vL = new THREE.Vector3(); function coNhan() { const f = 2 * Math.tan(cam.fov * Math.PI / 360) / H(), an = !!nhin || !!(cat && cat.t), xaT = cam.position.distanceTo(ctl.target);
     for (const s of khuNhan) { const d = s.getWorldPosition(vL).distanceTo(cam.position); s.visible = !an && (s.userData.gan ? d < 640 : d > 330); const h = s.userData.px * d * f; s.scale.set(h * s.userData.hs[0], h * s.userData.hs[1], 1) }
-    for (const x of Object.values(T)) for (const s of x.ten.children) { const h = Math.max(11 / s.userData.hs[1] * 1.6, 0, (khuRong ? 20 : 0) * xaT * f); s.scale.set(h * s.userData.hs[0], h * s.userData.hs[1], 1) } }
+    for (const x of Object.values(T)) for (const s of x.ten.children) { const h = Math.max(11 / s.userData.hs[1] * 1.6, 0, (khuRong ? 20 : 0) * xaT * f); s.scale.set(h * s.userData.hs[0], h * s.userData.hs[1], 1) }
+    // tên khu chồng nhau trên màn hình thì đẩy tên phía sau lên trên
+    cam.updateMatrixWorld(); const o = []; for (const s of [...Object.values(T).flatMap(x => x.ten.visible ? x.ten.children : []), ...khuNhan.filter(s => s.visible && !s.userData.gan)].map(s => [s, s.getWorldPosition(vL).distanceTo(cam.position)]).sort((a, b) => a[1] - b[1]).map(a => a[0])) { const d = s.getWorldPosition(vL).distanceTo(cam.position), k = 1 / (d * f); vL.project(cam); const w = s.scale.x * k + 6, h = s.scale.y * k + 4, x = vL.x * W() / 2; let y = vL.y * H() / 2, n = 0; const y0 = y; for (let i = 0; i < o.length && n < 8; i++) { const [a, b, c, e] = o[i]; if (Math.abs(a - x) < (c + w) / 2 && Math.abs(b - y) < (e + h) / 2) { y = b + (e + h) / 2 + .5; n++; i = -1 } } s.center.set(.5, .5 - (y - y0) / (s.scale.y * k)); o.push([x, y, w, h]) } }
 
   // ---- sân vườn minh họa: hai khoảnh đất quanh S1 – S2 và quanh Premier, hồ bơi 50 m giữa S1 và S2 ----
   const san = new THREE.Group(); scene.add(san);
@@ -94,8 +111,11 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onKhu, gia, info }) {
   cayVi.forEach(([x, z, s], i) => { la.setMatrixAt(i, M.makeScale(s, s * 1.15, s).setPosition(x, 3 + 1.9 * s, z)); la.setColorAt(i, mc.setHSL(.25 + r0() * .05, .36, .31 + r0() * .1)); than.setMatrixAt(i, M.makeTranslation(x, 1.6, z)) }); san.add(la, than);
   const nhanBoi = chu('Hồ bơi 50 m', { cao: 4.6, nen: 'rgba(21,94,125,.92)' }); nhanBoi.material.depthTest = true; nhanBoi.position.set(-10, 6, 0); k1.g.add(nhanBoi);
 
+  // khối một căn: toạ độ ngang của ảnh mặt tiền tính theo trục tòa để các căn liền nhau thành một mặt đứng
+  const khoiCan = (p, h) => { const g = khoi(p, h, 30, 13), P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv; for (let i = 0; i < U.count; i++) if (N.getY(i) < .5) { const doc = Math.abs(N.getX(i)) > .7; U.setX(i, doc ? P.getZ(i) / 13 : P.getX(i) / 30) } return g };
+
   // ---- ba tòa ----
-  const mat = vanMat(r), mTop = lam({ color: 0xffffff }), mSide = lam({ map: mat }), dongM = new THREE.MeshStandardMaterial({ color: 0xc99a55, metalness: .4, roughness: .45 }), T = {}, bam = [], vt = {}, CO = {};
+  const mat = vanMat(r), mTop = lam({ color: 0xffffff }), mSide = lam({ map: mat }), mtS = [['senique', [37, 30, 4, 1]], ['senique-hoi', [34, 13, 4, 1]]].map(([k, c]) => { const x = matTien(r, k, 37, c); x.addEventListener('xong', can); const m = lam({ map: x }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>\n#ifdef USE_INSTANCING\nvMapUv.y = (instanceMatrix[3].y - ${(Y0 - FH).toFixed(2)} + position.y) / ${(37 * FH).toFixed(2)};\n#endif`) }; return m }), mCu = [mTop, mSide, mSide], mThat = [mTop, ...mtS], dongM = new THREE.MeshStandardMaterial({ color: 0xc99a55, metalness: .4, roughness: .45 }), T = {}, bam = [], vt = {}, CO = {};
   for (const [t, k] of Object.entries(K.toa)) {
     const G = new THREE.Group(); G.position.set(k.x, 0, k.z); G.rotation.y = k.goc * RAD; scene.add(G);
     const m = p => p.map(([x, z]) => [x / P + k.x0, z / P + k.y0]), vien = m(k.vien), F = Object.fromEntries(k.tang), N2 = 37;
@@ -103,7 +123,7 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onKhu, gia, info }) {
     const loi = new THREE.InstancedMesh(dung(lui(vien, .9), FH), lam({ color: 0x6b625a }), N2 - 1); for (let n = 2; n <= N2; n++) loi.setMatrixAt(n - 2, M.makeTranslation(0, caoDo(n), 0)); loi.userData = { t }; G.add(loi); bam.push(loi);
     const nhom = {}; for (const [f, mb] of k.tang) for (const c of k.mau[mb]) { const ma = `${t}.${String(f).padStart(2, '0')}.${c[0]}`, l = K.loai[c[2]].nhom; CO[ma] = l; vt[ma] = [];
       const bo = (h, n) => { const u = nhom[h] = nhom[h] || { h, ds: [] }; vt[ma].push([u, u.ds.length, n]); u.ds.push({ ma, n, l }) }; bo(c[1], f); if (c[4] != null) bo(c[4], f + 1) }
-    const us = Object.values(nhom); for (const u of us) { u.p = m(k.hinh[u.h]); const im = u.im = new THREE.InstancedMesh(dung(lui(u.p, .08), FH - .1), [mTop, mSide], u.ds.length); u.ds.forEach((d, i) => im.setMatrixAt(i, M.makeTranslation(0, caoDo(d.n), 0))); im.userData = { u, t }; G.add(im); bam.push(im) }
+    const us = Object.values(nhom); for (const u of us) { u.p = m(k.hinh[u.h]); const im = u.im = new THREE.InstancedMesh(khoiCan(lui(u.p, .02), FH), mThat, u.ds.length); u.ds.forEach((d, i) => im.setMatrixAt(i, M.makeTranslation(0, caoDo(d.n), 0))); im.userData = { u, t }; G.add(im); bam.push(im) }
     // vương miện mái: khung kim loại màu đồng
     const ng = new THREE.Group(); G.add(ng); const yM = caoDo(38); ng.position.y = yM;
     const mai = new THREE.Mesh(dung(lui(vien, .4), .5), lam({ color: 0xa79c8e })); ng.add(mai);
@@ -118,7 +138,8 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onKhu, gia, info }) {
   const tt = ma => Q.available[ma] ? 'con' : Q.check[ma] ? 'check' : Q.sold[ma] ? 'ban' : 'na';
 
   function toMau() { const X = new THREE.Color(), mo = new THREE.Color(0xdad7d1);
-    for (const { us } of Object.values(T)) for (const u of us) { u.ds.forEach((d, i) => { const s = tt(d.ma); X.setHex(MAU[s] ?? MAU_LOAI[d.l]); if (s === 'na') X.offsetHSL(0, 0, ((d.n % 3) - 1) * .013); if (loc) { if (!loc.has(d.ma)) X.lerp(mo, .84); else if (s === 'na') X.setHex(0x2f78ee) } u.im.setColorAt(i, X) }); u.im.instanceColor.needsUpdate = true }
+    // chưa lọc: mặt tiền thật, căn có trong bảng hàng nhuộm màu; đang lọc: mặt đứng sáng để căn khớp nổi màu
+    for (const { us } of Object.values(T)) for (const u of us) { u.im.material = loc ? mCu : mThat; u.ds.forEach((d, i) => { const s = tt(d.ma); X.setHex(MAU[s] ?? MAU_LOAI[d.l]); if (!loc) { if (s === 'na') X.setRGB(1.7, 1.68, 1.66); else X.multiplyScalar(2.4) } else { if (!loc.has(d.ma)) X.lerp(mo, .84); else if (s === 'na') X.setHex(0x2f78ee) } u.im.setColorAt(i, X) }); u.im.instanceColor.needsUpdate = true }
     for (const x of Object.values(T)) { x.ten.children.forEach(s => { s.material.map.dispose(); s.material.dispose() }); x.ten.clear(); const ds = Object.keys(CO).filter(a => a.startsWith(x.t + '.')), n = loc ? ds.filter(a => loc.has(a)).length : ds.length, c = ds.filter(a => Q.available[a]).length;
       x.ten.add(chu([x.k.ten, c && !loc ? `còn ${c} căn` : `${n.toLocaleString('vi-VN')} căn${loc ? ' khớp' : ''}`], { cao: 11, nen: 'rgba(227,27,35,.95)' })) } can() }
   function apDung() { nhanBoi.visible = !(cat && cat.t); chonM.opacity = cat ? .34 : .68;
@@ -230,7 +251,7 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onKhu, gia, info }) {
   el.addEventListener('pointerup', e => { if (xuong && Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) < 7) { const a = bat(e); if (a && a.kh) onKhu(a.kh); else if (a && a.ma) onChon(a.ma); else if (a) onToa(a.t) } xuong = null });
   let treo = 0; el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; clearTimeout(treo); treo = setTimeout(() => { const a = bat(e); onRe(a && a.ma, e) }, 16) }); el.addEventListener('pointerleave', () => { clearTimeout(treo); onRe(null) });
   new ResizeObserver(() => { if (!box.clientWidth) return; r.setSize(W(), H()); cam.aspect = W() / H(); if (cat && !nhin) gocNhin(true); cam.updateProjectionMatrix(); can() }).observe(box);
-  toMau(); apDung(); canhNen(); gocNhin(true); fetch('vin1/vin1.json?v=1').then(q => q.json()).then(dungVin1).catch(() => nen('vt'));
+  toMau(); apDung(); canhNen(); gocNhin(true); fetch('vin1/vin1.json?v=2').then(q => q.json()).then(dungVin1).catch(() => nen('vt'));
   let thay = true; new IntersectionObserver(x => { thay = x[0].isIntersecting; can() }).observe(box);
   (function lap() { requestAnimationFrame(lap); if (!thay) return; ctl.update(); if (ve) { ve = false; xoayThe(); coNhan(); r.render(scene, cam); xepN() } })();
   return { cam, ctl, r, scene, danhDau, dung(v) { thay = !v; can() }, capNhat(q) { Q = q; toMau(); if (!nhin) { apDung(); matBang() } },

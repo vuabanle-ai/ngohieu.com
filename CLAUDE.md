@@ -257,7 +257,11 @@
 ## The Senique: bố cục sa bàn, nền phối cảnh Vin 1 (22/12/2026)
 - Thanh tầng bên TRÁI, thanh lọc căn hàng trên, thanh chọn tòa và thông tin tầng bên PHẢI (anh Hiếu vẽ mũi tên đổi chỗ).
 - Lọc căn chạy trên đủ 2.152 căn (chưa cần bảng hàng): Tòa, Mã căn, Khoảng tầng, Loại căn, Diện tích, Hướng. loc-can.js v5 có thêm mục Tòa, Diện tích, bật bằng `them: ['toa', 'dt']`. Căn khớp tô xanh dương, căn khác giữ đủ thông số; thanh tầng hiện số căn khớp từng tầng.
-- Nền và khối tòa dựng bằng `python3 tools/senique_vin1.py`: phép đặt `M` khớp hồ, kênh trên tổng mặt bằng với viền hồ dò trên ảnh Esri (mat-nuoc.js, mục senique), ranh lô B6-CT02 trùng ô đất 3 tòa. Tòa R1, R2, S1, S2, The River, Masteri Waterfront dò theo tổng mặt bằng; Lumière Orient Pearl lấy viền từ hinh-3d.json; Masteri Lakeside là khối minh họa trong lô B6-CT01. Chiều cao các tòa ngoài Senique là minh họa.
+- Nền và khối tòa dựng bằng `python3 tools/senique_vin1.py`: phép đặt `M` khớp hồ, kênh trên tổng mặt bằng với viền hồ dò trên ảnh Esri (mat-nuoc.js, mục senique), ranh lô B6-CT02 trùng ô đất 3 tòa. Viền tòa dò theo tổng mặt bằng; Lumière Orient Pearl lấy viền từ hinh-3d.json.
+- **Masteri Lakeside ở mũi BẮC khu đô thị, cạnh The Pavilion** (ô ghi R1.10, R1.11, R1.12 trên tổng mặt bằng cũ), KHÔNG phải phía đông Lumière Orient Pearl (anh Hiếu báo sai 22/12/2026). Viền L1, L2, L3 lấy từ khung căn mặt bằng tầng Masteri-Lakeside/mat-bang.json.
+- Tên trên tổng mặt bằng cũ đã đổi: R1.06 – R1.09 = The Pavilion P1 – P4; R2.xx và "The River" = The Metropolitan (The London LD, The Beverly BE, The Paris PR, The Zurich ZR).
+- Khối tòa đúng số tầng công bố (khai trong `NET`, `MLS`; nguồn: market.vinhomes.vn, masterisehomes.com, các báo) × 3,3 m. Còn lệch giữa các nguồn: P1 31 hoặc 32, LD1 26 hoặc 29, H1 và H3 26 hoặc 27, các tòa The Paris 30 hoặc 37 (đang lấy 30, riêng PR6 38). Có số chủ đầu tư thì sửa ở đó.
+- Mặt tiền thật (anh Hiếu yêu cầu 22/12/2026): `vin1/mt-<kiểu>.webp` cắt từ phối cảnh từng dự án, nắn phẳng, 40 px mỗi tầng, dựng bằng tools/senique_mat_tien.py; canh-3d.js (`matTien`) ghép đúng số tầng của tòa. Ba tòa Senique cũng ốp mặt tiền thật; khi lọc căn thì chuyển sang mặt đứng sáng để căn khớp nổi màu.
 
 ## Ô "Chọn theo khu vực" (anh Hiếu yêu cầu 22/12/2026)
 - Trang chủ và trang Dự án lọc theo tỉnh, thành: Hà Nội, Hồ Chí Minh đứng đầu, sau đó các tỉnh theo vần ABC. `KHU_VUC` trong assets/projects.js tự lấy từ phần cuối của `area`, không khai tay; tỉnh cũ đã sáp nhập khai ở `SAP_NHAP`.
