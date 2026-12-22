@@ -114,15 +114,16 @@ const NH = [];
 function taoNhan3() {
   for (const k in DAT) NH.push({ k, t: MB[k].ten, u: 9 }); for (const k of ['T1', 'T2']) NH.push({ v: k, t: 'Chưa mở bán', c: 'cho', u: 6 });
   NH.push({ t: 'Lumière Ocean Crest', m: G.HB.tam, vao: 'all', u: 8, xa0: 1 });
-  for (const [t, x, y, kd] of G.HB.nhan) NH.push({ t, m: [x, y], c: kd ? 'kd' : '', u: kd ? 7 : 3, xa: !kd });
-  for (const n of NH) { const e = D.createElement(n.k || n.vao ? 'button' : 'span'); e.className = 'lb3' + (n.k || n.vao ? ' t' : n.c ? ' ' + n.c : ''); e.textContent = n.t; if (n.k || n.vao) { e.type = 'button'; e.dataset.vao3 = n.k || n.vao } else e.setAttribute('aria-hidden', 'true'); $('lop3').append(e); n.e = e }
+  for (const q of G.nhanQ) NH.push({ t: q.t, w: q.q, url: q.url, c: q.da ? 'da' : 'cho', u: q.da ? 5 : 4, xaT: !q.da, xa: 1 });
+  for (const [t, x, y, kd] of G.HB.nhan) if (!G.nhanQ.some(q => q.da && q.t.startsWith(t))) NH.push({ t, m: [x, y], c: kd ? 'kd' : '', u: kd ? 7 : 3, xa: !kd });
+  for (const n of NH) { const e = D.createElement(n.k || n.vao ? 'button' : n.url ? 'a' : 'span'); e.className = 'lb3' + (n.k || n.vao ? ' t' : n.c ? ' ' + n.c : ''); e.textContent = n.t; if (n.k || n.vao) { e.type = 'button'; e.dataset.vao3 = n.k || n.vao } else if (n.url) { e.href = n.url; e.title = 'Mở sa bàn ' + n.t } else e.setAttribute('aria-hidden', 'true'); $('lop3').append(e); n.e = e }
   NH.sort((a, b) => b.u - a.u);
 }
 function sauVe() {
   if (N && cat) N.xep(G.chieu); const w = box.clientWidth, h = box.clientHeight, d = G.xa(), cho = [];
   for (const n of NH) {
-    const q = n.k ? G.dinhToa(n.k) : n.v ? G.dinhToa(n.v) : n.p ? G.diemDat(...n.p, 2) : G.diemMet(...n.m);
-    let an = !q || q[0] < 30 || q[1] < 14 || q[0] > w - 30 || q[1] > h - 14 || (cat && (!n.k || n.k === nhin)) || ((n.k || n.v) && d > 1500) || (n.xa0 && d <= 1500) || (n.xa && d > 3600);
+    const q = n.k ? G.dinhToa(n.k) : n.v ? G.dinhToa(n.v) : n.w ? G.chieuM(...n.w) : n.p ? G.diemDat(...n.p, 2) : G.diemMet(...n.m);
+    let an = !q || q[0] < 30 || q[1] < 14 || q[0] > w - 30 || q[1] > h - 14 || (cat && (!n.k || n.k === nhin)) || ((n.k || n.v || n.xaT) && d > 1500) || (n.xa0 && d <= 1500) || (n.xa && d > 3600);
     if (!an) { const bw = n.bw ||= n.e.offsetWidth || n.t.length * 7.5 + 20, bh = 28, r = [q[0] - bw / 2, q[1] - bh / 2, q[0] + bw / 2, q[1] + bh / 2]; if (cho.some(o => o[0] < r[2] + 4 && o[2] > r[0] - 4 && o[1] < r[3] + 3 && o[3] > r[1] - 3)) an = true; else cho.push(r) }
     n.e.style.display = an ? 'none' : ''; if (!an) n.e.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)`;
   }
@@ -134,7 +135,7 @@ function kieu(b) {
   D.querySelectorAll('[data-nhin]').forEach(x => { const o = x.dataset.nhin === nhin; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o) }); veSan(); nutTang(); toiKhung();
 }
 async function mo3D() {
-  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=4'), lay('hinh-3d.json?v=2')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  try { const [{ dung3D }, HB, QH] = await Promise.all([import('./sa-ban-3d.js?v=5'), lay('hinh-3d.json?v=2'), lay('quanh.json?v=1').catch(() => [])]); if (!b3 && !G) { G = dung3D({ box, MB, HB, QH, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
   catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); if (G) G.canvas.remove(); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;

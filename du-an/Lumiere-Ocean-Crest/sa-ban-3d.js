@@ -14,7 +14,7 @@ class Khoi {
   mat(p, y, len = 1, uv) { const v = p.map(a => new T.Vector2(a[0], a[1])); for (const t of T.ShapeUtils.triangulateShape(v, [])) for (const i of len > 0 ? [t[0], t[2], t[1]] : t) { this.p.push(v[i].x, y, v[i].y); this.n.push(0, len, 0); this.u.push(...(uv ? uv(v[i].x, v[i].y) : [0, 0])) } return this }
   hinh() { const g = new T.BufferGeometry; for (const [k, a, n] of [['position', this.p, 3], ['normal', this.n, 3], ['uv', this.u, 2]]) g.setAttribute(k, new T.Float32BufferAttribute(a, n)); return g }
 }
-export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, chonToa, sauVe, BV_U, banVe }) {
+export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, chonCan, chonToa, sauVe, BV_U, banVe }) {
   const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }), C = R.domElement, cham = matchMedia('(pointer:coarse)').matches; C.id = 'c3'; C.setAttribute('role', 'img'); C.setAttribute('aria-label', 'Sa bàn 3D Lumière Ocean Crest trong toàn khu Vinhomes Ocean Park 2 và Ocean Park 3'); box.prepend(C);
   let net = Math.min(devicePixelRatio, 2); R.setPixelRatio(net); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.localClippingEnabled = true;
   // phối cảnh px -> mét (khung Ocean City) -> thế giới 3D (mét, gốc ở tâm dự án, trục z hướng Nam)
@@ -60,8 +60,31 @@ export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, 
     for (const l of MB[k].loi.slice(0, 1)) { const z = xuoi(l.map(o.w)); them(new Khoi().tuong(z, MAI, MAI + 6.5).mat(z, MAI + 6.5).hinh(), mLoi, o.mai) }
     o.doan = []; bb.forEach((a0, i) => { const e0 = bb[(i + 1) % bb.length], n = Math.max(1, Math.ceil(Math.hypot(e0[0] - a0[0], e0[1] - a0[1]) / .9)), [x, z] = huong(a0, e0), t = j => [a0[0] + (e0[0] - a0[0]) * j / n, a0[1] + (e0[1] - a0[1]) * j / n]; for (let j = 0; j < n; j++) { const m = t(j + .5); o.doan.push({ p: [t(j), t(j + 1)], n: [z, -x], m: [m[0] - z * .8, m[1] + x * .8] }) } });
   }
+  // Masteri Grand Coast, Lumière SpringBay: phối cảnh chủ đầu tư ốp lên đất và mái, tòa dựng theo phối cảnh (quanh.json, tools/quanh_ocean_crest.py)
+  const nhanQ = [], phuQ = [];
+  // mặt đứng 4 nhịp x 4 tầng, màu theo từng dự án: tường, trụ, viền trụ, viền sàn
+  const veMD = (tuong, tru, tru2, san) => ve2(1024, 1024, (x, w, h) => { const c = w / 4, r = h / 4; x.fillStyle = tuong; x.fillRect(0, 0, w, h); for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+    const X = i * c, Y = j * r, k = x.createLinearGradient(0, Y, 0, Y + r); k.addColorStop(0, '#a9c2cd'); k.addColorStop(.5, '#6d8794'); k.addColorStop(1, '#465a66'); const am = (i * 3 + j * 5) % 7 === 0;
+    if (i % 2) { x.fillStyle = '#35322f'; x.fillRect(X + 18, Y + 16, c - 36, r - 26); x.fillStyle = k; x.fillRect(X + 34, Y + 30, c - 68, r - 74); if (am) { x.fillStyle = 'rgba(250,214,140,.6)'; x.fillRect(X + 34, Y + 30, c - 68, r - 74) } x.fillStyle = 'rgba(176,200,210,.72)'; x.fillRect(X + 12, Y + r - 92, c - 24, 68); x.fillStyle = '#c9c2b8'; x.fillRect(X + 10, Y + r - 97, c - 20, 6); x.fillRect(X + 8, Y + r - 24, c - 16, 14) }
+    else for (const [p, q] of [[40, 74], [142, 74]]) { x.fillStyle = '#2f2c2a'; x.fillRect(X + p - 5, Y + 29, q + 10, r - 66); x.fillStyle = k; x.fillRect(X + p, Y + 34, q, r - 76); if (am) { x.fillStyle = 'rgba(250,214,140,.5)'; x.fillRect(X + p, Y + 34, q, r - 76) } }
+    x.fillStyle = san; x.fillRect(X, Y + r - 8, c, 8) }
+    x.fillStyle = tru; for (const i of [0, 2]) x.fillRect(i * c, 0, 15, h); x.fillStyle = tru2; for (const i of [0, 2]) x.fillRect(i * c + 15, 0, 5, h) });
+  for (const d0 of QH) {
+    const m = d0.m, dq = m[0] * m[3] - m[1] * m[2], q = p => gm(m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]), uvQ = (x, z) => { x += cx - m[4]; z += cz - m[5]; return [(m[3] * x - m[2] * z) / dq / d0.w, 1 - (-m[1] * x + m[0] * z) / dq / d0.h] };
+    const tq = anhT(d0.anh + '?v=1'), o4 = [[0, 0], [d0.w, 0], [d0.w, d0.h], [0, d0.h]].map(q), sang = d0.ma === 'sb'; phuQ.push(o4); tu(o4, new T.MeshBasicMaterial({ map: tq, transparent: true, depthWrite: false }), -.04, sang ? -8 : -8.5);
+    const md = lam('#fff', { map: sang ? veMD('#d8d0c1', '#4d6847', '#36492f', '#a79f90') : veMD('#4b4641', '#b9aca0', '#8d8177', '#48443f'), side: T.DoubleSide }), mv = lam(sang ? '#5b7351' : '#8a7358', { side: T.DoubleSide }), mS = lam(sang ? '#ddd6c8' : '#a99d91'), mM = lam('#e6e6e6', { map: tq }), mG = lam('#8c5848');
+    const de = new Khoi, vt = new Khoi, vi = new Khoi, sn = new Khoi, mi = new Khoi, ng1 = new Khoi, th = new Khoi, kd = new Khoi;
+    for (const t of d0.toa) { const p = xuoi(t.p.map(q)); de.tuong(no(p, -.5), 0, H3 - .6, 6); vi.tuong(no(p, 1), H3 - 1, H3 - .2).mat(no(p, 1), H3 - .2).mat(no(p, 1), H3 - 1, -1); vt.tuong(p, H3 - .2, MAI, 14.4, 0, 25 / 4);
+      for (let f = 4; f <= 28; f++) sn.tuong(no(p, .3), yS(f) - .3, yS(f)); mi.mat(p, MAI + .05, 1, uvQ); vi.tuong(no(p, .35), MAI - .2, MAI + 1.7).tuong(no(p, -.05).reverse(), MAI - .2, MAI + 1.7);
+      for (const n of t.ngoi || []) { const z = xuoi(n.map(q)); ng1.tuong(z, MAI, MAI + 5, 4).mat(z, MAI + 5) }
+      const X = p.map(v => v[0]), Z = p.map(v => v[1]); nhanQ.push({ t: t.ten, q: [(Math.min(...X) + Math.max(...X)) / 2, MAI + 11, (Math.min(...Z) + Math.max(...Z)) / 2] }) }
+    for (const t of d0.thap) { const p = xuoi(t.p.map(q)); th.tuong(p, 0, t.cao, 14); kd.mat(p, t.cao, 1, uvQ) }
+    for (const [k, v] of [[de, mTe], [vi, mv], [vt, md], [sn, mS], [mi, mM], [ng1, mG], [th, lam('#dcd8d1')], [kd, mM]]) if (k.p.length) them(k.hinh(), v, sc, false);
+    const g0 = q([d0.w / 2, d0.h * (sang ? .55 : .42)]); nhanQ.push({ t: `${d0.ten} · ${d0.toa.length} tòa`, url: d0.url, da: 1, q: [g0[0], 4, g0[1]] });
+  }
+  const trongQ = p => { const v = p.map(q => gm(...q)), x = v.reduce((s, q) => s + q[0], 0) / v.length, z = v.reduce((s, q) => s + q[1], 0) / v.length; return phuQ.some(o => trong(o, x, z)) };
   // các tòa chung cư khác trong Vin 2, Vin 3 (Masteri Grand Coast 27 tầng; các tòa khác dò theo mặt bằng OCP2, chiều cao minh họa)
-  if (HB.khac?.length) { const vt = new Khoi, de = new Khoi, mai = new Khoi; for (const o of HB.khac) { const p = xuoi(o.p.map(q => gm(...q))); de.tuong(p, 0, H3 - .2, 6); vt.tuong(p, H3 - .2, MAI, 14.4, 0, 25 / 4); mai.mat(p, MAI).tuong(no(p, .3), MAI, MAI + 1.4).mat(no(p, .3), MAI + 1.4) }
+  if (HB.khac?.length) { const vt = new Khoi, de = new Khoi, mai = new Khoi; for (const o of HB.khac) { if (trongQ(o.p)) continue; const p = xuoi(o.p.map(q => gm(...q))); de.tuong(p, 0, H3 - .2, 6); vt.tuong(p, H3 - .2, MAI, 14.4, 0, 25 / 4); mai.mat(p, MAI).tuong(no(p, .3), MAI, MAI + 1.4).mat(no(p, .3), MAI + 1.4) }
     them(de.hinh(), mTe, sc); them(vt.hinh(), lam('#e4e6e8', { map: MD }), sc); them(mai.hinh(), lam('#cfcac1'), sc) }
   // căn (toạ độ mét) của một nhóm tầng, và đoạn tường ngoài thuộc căn nào
   const canNhom = (o, n) => { const id = n.t[0]; if (o.nhom[id]) return o.nhom[id]; const ds = n.o.map(u => ({ u, p: u.s.map(o.w) })), r = o.nhom[id] = { ds }; r.cua = o.doan.map(q => taiC(ds, ...q.m, 2.4)); return r };
@@ -151,7 +174,7 @@ export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, 
   function co() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, w < 700 ? -26 : 0, w, h); cam.updateProjectionMatrix(); ve() }
   co();
   const dinh = o => chieuM(o.c[0], (S().cat && S().nhin === o.k ? yS(+S().tang) : MAI) + 13, o.c[1]);
-  return { anBanVe: () => { OP.style.display = 'none'; opK = '' }, canvas: C, capNhat, nhin, co, ve, M, phong: k => den({ d: M.d / k }), xoay: r => den({ a: M.a + r * PI / 6 }),
+  return { nhanQ, chieuM, anBanVe: () => { OP.style.display = 'none'; opK = '' }, canvas: C, capNhat, nhin, co, ve, M, phong: k => den({ d: M.d / k }), xoay: r => den({ a: M.a + r * PI / 6 }),
     chieu: p => { const q = g(p), s = S(); return chieuM(q[0], yS(+s.tang) + .1, q[1]) }, dinhToa: k => dinh(TOA[k] || VO[k]), diemDat: (x, y, h = 1) => { const q = g([x, y]); return chieuM(q[0], h, q[1]) },
     diemMet: (x, y, h = 2) => { const q = gm(x, y); return chieuM(q[0], h, q[1]) }, xa: () => M.d, gocBac: () => M.a * 180 / PI };
 }
