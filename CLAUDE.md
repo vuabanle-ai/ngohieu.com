@@ -258,3 +258,6 @@
 - Thanh tầng bên TRÁI, thanh lọc căn hàng trên, thanh chọn tòa và thông tin tầng bên PHẢI (anh Hiếu vẽ mũi tên đổi chỗ).
 - Lọc căn chạy trên đủ 2.152 căn (chưa cần bảng hàng): Tòa, Mã căn, Khoảng tầng, Loại căn, Diện tích, Hướng. loc-can.js v5 có thêm mục Tòa, Diện tích, bật bằng `them: ['toa', 'dt']`. Căn khớp tô xanh dương, căn khác giữ đủ thông số; thanh tầng hiện số căn khớp từng tầng.
 - Nền và khối tòa dựng bằng `python3 tools/senique_vin1.py`: phép đặt `M` khớp hồ, kênh trên tổng mặt bằng với viền hồ dò trên ảnh Esri (mat-nuoc.js, mục senique), ranh lô B6-CT02 trùng ô đất 3 tòa. Tòa R1, R2, S1, S2, The River, Masteri Waterfront dò theo tổng mặt bằng; Lumière Orient Pearl lấy viền từ hinh-3d.json; Masteri Lakeside là khối minh họa trong lô B6-CT01. Chiều cao các tòa ngoài Senique là minh họa.
+
+## Ô "Chọn theo khu vực" (anh Hiếu yêu cầu 22/12/2026)
+- Trang chủ và trang Dự án lọc theo tỉnh, thành: Hà Nội, Hồ Chí Minh đứng đầu, sau đó các tỉnh theo vần ABC. `KHU_VUC` trong assets/projects.js tự lấy từ phần cuối của `area`, không khai tay; tỉnh cũ đã sáp nhập khai ở `SAP_NHAP`.

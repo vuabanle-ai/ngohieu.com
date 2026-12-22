@@ -111,13 +111,18 @@ function tim1(q,DS){const T=globalThis.TTM;if(!T)return{ds:DS,kieu:'het'};
  return{ds:r.kieu==='het'?[]:r.ds,kieu:'gan'}}
 export const TYPE={thap:'Thấp tầng',cao:'Cao tầng','ca-hai':'Thấp & cao tầng'};
 // Khu vực đầu tư: tự nhận theo tỉnh/thành trong area (Miền Bắc gồm cả Hà Nội, Miền Nam gồm cả TP. Hồ Chí Minh). Tỉnh mới thì thêm vào TINH_MIEN; area trống thì dự án không hiện khi lọc khu vực.
-export const KHU_VUC=[['ha-noi','Hà Nội'],['ho-chi-minh','Hồ Chí Minh'],['mien-bac','Miền Bắc'],['mien-trung','Miền Trung'],['mien-nam','Miền Nam']];
+// Ô "Chọn theo khu vực": theo tỉnh, thành (anh Hiếu yêu cầu 22/12/2026). Hà Nội, Hồ Chí Minh đứng đầu, các tỉnh còn lại xếp theo vần ABC. Tự lấy từ phần cuối của area, chỉ hiện tỉnh đang có dự án.
+const SAP_NHAP={'Long An':'Tây Ninh'};   // tên tỉnh cũ -> tỉnh mới
+export const tinhCua=p=>{const t=(p.area||'').replace(/\(.*?\)/g,'').split(',').pop().replace(/^\s*(TP\.?|Tỉnh|Thành phố)\s+/i,'').trim();return SAP_NHAP[t]||t};
+const maTinh=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z]+/g,'-');
+const VAN='aăâbcdđeêghiklmnoôơpqrstuưvxy',khoaVan=t=>[...t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'').normalize('NFC')].map(c=>String.fromCharCode(48+VAN.indexOf(c)+1)).join('');
+export const KHU_VUC=[...new Set(['Hà Nội','Hồ Chí Minh',...PROJECTS.map(tinhCua).filter(Boolean).sort((a,b)=>khoaVan(a)<khoaVan(b)?-1:khoaVan(a)>khoaVan(b)?1:0)])].map(t=>[maTinh(t),t]);
 const TINH_MIEN={
  'mien-bac':['Hà Nội','Hưng Yên','Bắc Ninh','Bắc Giang','Hải Phòng','Hải Dương','Quảng Ninh','Lào Cai','Yên Bái','Vĩnh Phúc','Phú Thọ','Hòa Bình','Hà Nam','Nam Định','Ninh Bình','Thái Bình','Thái Nguyên','Lạng Sơn','Sơn La','Tuyên Quang'],
  'mien-trung':['Thanh Hóa','Nghệ An','Hà Tĩnh','Quảng Bình','Quảng Trị','Huế','Đà Nẵng','Quảng Nam','Quảng Ngãi','Bình Định','Phú Yên','Khánh Hòa','Ninh Thuận','Bình Thuận','Lâm Đồng','Đắk Lắk','Gia Lai'],
  'mien-nam':['Hồ Chí Minh','Long An','Tây Ninh','Đồng Nai','Bình Dương','Bà Rịa','Vũng Tàu','Cần Thơ','Phú Quốc','Kiên Giang','An Giang','Cà Mau','Vĩnh Long','Đồng Tháp','Tiền Giang','Bến Tre']};
 export const thuocKhuVuc=(p,kv)=>{if(!kv)return true;const a=p.area||'';
- return kv==='ha-noi'?a.includes('Hà Nội'):kv==='ho-chi-minh'?a.includes('Hồ Chí Minh'):(TINH_MIEN[kv]||[]).some(t=>a.includes(t))};
+ return TINH_MIEN[kv]?TINH_MIEN[kv].some(t=>a.includes(t)):maTinh(tinhCua(p))===kv};
 export const TAG={hot:'HOT',moi:'Mới','sap-mo-ban':'Sắp mở bán','chuyen-nhuong':'Chuyển nhượng'};
 
 // Biến động quỹ hàng trong ngày (căn mới / đã bán) của các sa bàn có quỹ hàng — file do tools/bien_dong.py ghi.
