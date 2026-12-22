@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:32 22/12/2026",
+"updated": "15:41 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -5483,6 +5483,41 @@
 "vay": 15789000000
 },
 "quy": "Độc quyền HD Homes"
+},
+"TL-859": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"Newgen",
+"QCBest",
+"SVH",
+"Việt Á Land",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "244.7",
+"tcbg": "Thô không thang",
+"gia": 15330233774,
+"bg": {
+"tttd": 15247733774,
+"tts": 14106882264,
+"vay": 15783018645
+},
+"quy": "Độc quyền Đất Việt",
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 15039245314,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Đất Việt",
+"gia": 15330233774,
+"tcbg": "Thô không thang"
+}
+]
 },
 "TL-861": {
 "src": [
@@ -17409,15 +17444,6 @@
 "dtxd": "234.4",
 "tcbg": "Thô không thang",
 "gia": 15216626801
-},
-"TL-859": {
-"since": "22/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Đất Việt",
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "244.7",
-"tcbg": "Thô không thang",
-"gia": 15330233774
 },
 "TL-927": {
 "since": "30/11/2026",
