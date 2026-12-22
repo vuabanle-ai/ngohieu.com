@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "10:41 22/12/2026",
+"updated": "10:47 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2159,11 +2159,28 @@
 "KHP",
 "VSR"
 ],
-"loai": "Liền kề xẻ khe",
+"loai": "Liền kề",
 "dt": "80",
 "dtxd": "144.2",
 "tcbg": "Giãn xây",
-"quy": "Độc quyền VSR"
+"huong": "Tây Nam",
+"gia": 7464677933,
+"bg": {
+"tttd": 7434000000,
+"tts": 6974000000,
+"vay": 7648000000
+},
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
+"gia": 7365446229
+},
+{
+"src": "VSR",
+"gia": 7464677933
+}
+]
 },
 "AS83-30": {
 "src": [
@@ -2252,10 +2269,18 @@
 "src": [
 "VSR"
 ],
-"quy": "Độc quyền VSR",
 "loai": "Liền kề",
 "dt": "60",
-"tcbg": "Giãn xây"
+"dtxd": "184.2",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6620543475,
+"bg": {
+"tttd": 6596000000,
+"tts": 6228000000,
+"vay": 6767000000
+},
+"quy": "Độc quyền VSR"
 },
 "AS84-13": {
 "src": [
@@ -2355,10 +2380,18 @@
 "src": [
 "VSR"
 ],
-"quy": "Độc quyền VSR",
 "loai": "Liền kề",
 "dt": "60",
-"tcbg": "Giãn xây"
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 8616731037,
+"bg": {
+"tttd": 8582000000,
+"tts": 8071000000,
+"vay": 8821000000
+},
+"quy": "Độc quyền VSR"
 },
 "AS86-11": {
 "src": [
@@ -3708,6 +3741,11 @@
 "tcbg": "Thô",
 "huong": "Tây",
 "gia": 6081250893,
+"bg": {
+"tttd": 6051000000,
+"tts": 5596000000,
+"vay": 6263000000
+},
 "quy": "Độc quyền VSR",
 "offers": [
 {
