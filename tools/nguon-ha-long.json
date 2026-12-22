@@ -208,7 +208,12 @@
   {
    "ten": "Tân Hương Phát",
    "id": "1rCKAkRiRMYo3WWx9hYrgEexRrrW6Kk6ER2yuSn4Q1yE",
-   "sua_cuoi": "2026-12-21"
+   "sua_cuoi": "2026-12-21",
+   "bo_cot": [
+    "tts",
+    "vay"
+   ],
+   "_ghi": "cột TTS, vay của đại lý này chỉ là tiền đất, không phải tổng giá"
   },
   {
    "ten": "Đất Việt",
@@ -218,7 +223,10 @@
   {
    "ten": "Minh Minh",
    "id": "1OpoFKk8RtCDSdukzwUK9ISZ385XovCnSKeZ8Bj1hWrA",
-   "sua_cuoi": "2026-12-08"
+   "sua_cuoi": "2026-12-08",
+   "tabs": {
+    "Trang tính1": "Minh Minh:dq"
+   }
   }
  ]
 }

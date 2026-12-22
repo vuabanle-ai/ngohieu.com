@@ -20,8 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, 'du-an', 'Masteri-Grand-Avenue')
 OUT = os.path.join(DIR, 'quy-hang.json')
 MB = json.load(open(os.path.join(DIR, 'mat-bang.json'), encoding='utf-8'))
-SHEET = '1An3X9uGUES8Ia0Rc97vxNrZlFO2qg0vbsaxNX2hHg2A'
-NGUON = 'Elite Capital'                       # chỉ dùng trong tin Telegram, không hiện trên web
+SHEET = '1lTw7aoAQtibVVgLqCylpFH_fKO1fvAetREPiQM9PtCs'
+NGUON = 'Mayhomes (MH)'                       # chỉ dùng trong tin Telegram, không hiện trên web
 TAB_TANG = {'S2': 'A2', 'S1': 'B2'}
 TAB_DS = ['ĐQ Cổ Loa mga', 'ĐQ MAS CỔ LOA']
 MA = re.compile(r'^(A2|B2)[-. ]?(\d{2})[-. ]?(\d{2})$')

@@ -206,6 +206,7 @@ def main():
         for name, rows in tabs:
             dq = name.endswith(':dq'); chung = name.endswith(':chung')
             for code, m, ck, q in rows:
+                for k in n.get('bo_cot', ()): q.pop(k, None)
                 if m: marked.setdefault(code, set()).add(ten); ban_info.setdefault(code, q); continue
                 listed.setdefault(code, set()).add(ten)
                 if dq: dq_ok.add(code)

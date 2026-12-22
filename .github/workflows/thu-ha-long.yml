@@ -10,3 +10,10 @@ jobs:
       - run: pip install openpyxl==3.1.5
       - run: DEBUG_SYNC=1 python3 tools/auto_sync_ha_long.py 2>&1 | cut -c1-420
       - run: python3 -c "import json;q=json.load(open('du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json'));print('KETQUA '+json.dumps(q,ensure_ascii=False))"
+      - run: |
+          cp du-an/Masteri-Grand-Avenue/quy-hang.json /tmp/cu.json
+          python3 tools/auto_sync_grand_avenue.py || true
+          python3 -c "
+          import json;a=json.load(open('/tmp/cu.json'));b=json.load(open('du-an/Masteri-Grand-Avenue/quy-hang.json'))
+          print('MGACU',{k:len(a[k]) for k in ('available','check','sold')},'MOI',{k:len(b[k]) for k in ('available','check','sold')})
+          print('MGAJ '+json.dumps(b,ensure_ascii=False))"
