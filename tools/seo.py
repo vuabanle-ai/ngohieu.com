@@ -14,6 +14,17 @@ TRANG_THAI = 'tools/seo-trang-thai.json'
 CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du-an/Imperia-The-Parkland/', '/du-an/Alumi-City/', '/du-an/The-Continental/', '/du-an/The-Cosmopolitan/', '/du-an/The-Continental/tong-quan/', '/du-an/The-Cosmopolitan/tong-quan/', '/tien-ich/dang-ky/']   # trang cũ / chuyển hướng
 E = lambda s: html.escape(str(s), quote=True)
 T = lambda s: html.escape(str(s), quote=False)
+# Bot AI không được lấy nội dung (anh Hiếu yêu cầu 23/12/2026). Google, Bing, Cốc Cốc và bot xem trước link Facebook, Zalo vẫn vào bình thường.
+BOT_AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended', 'Google-CloudVertexBot',
+          'Applebot-Extended', 'PerplexityBot', 'Perplexity-User', 'CCBot', 'Bytespider', 'TikTokSpider', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'FacebookBot',
+          'Amazonbot', 'cohere-ai', 'cohere-training-data-crawler', 'MistralAI-User', 'DeepSeekBot', 'DuckAssistBot', 'YouBot', 'AI2Bot', 'Diffbot', 'Omgilibot',
+          'omgili', 'webzio-extended', 'ImagesiftBot', 'img2dataset', 'PetalBot', 'PanguBot', 'Timpibot', 'Kangaroo Bot', 'FirecrawlAgent', 'Scrapy', 'HTTrack']
+
+def robots_txt():
+    ai = '\n'.join(f'User-agent: {b}' for b in BOT_AI)
+    return (f'User-agent: *\nAllow: /\nDisallow: /quan-tri/\nDisallow: /du-an/bang-hang-tong-hop/\n\n'
+            f'# Không cho AI thu thập, huấn luyện hay chép dữ liệu của trang\n{ai}\nDisallow: /\n\nSitemap: {B}/sitemap.xml\n')
+
 F = lambda url: url.strip('/') + '/index.html' if url != '/' else 'index.html'
 doc = lambda url: open(F(url), encoding='utf-8').read()
 def ghi(url, h): open(F(url), 'w', encoding='utf-8').write(h)
@@ -152,7 +163,7 @@ def sitemap():
         dong.append((-float(ut), url, f'<url><loc>{B}{url}</loc><lastmod>{ngay}</lastmod><priority>{ut}</priority>' + (f'<image:image><image:loc>{E(img[1])}</image:loc></image:image>' if img and 'hero.jpg' not in img[1] else '') + '</url>\n'))
     open('sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(d[2] for d in sorted(dong)) + '</urlset>\n')
     json.dump(moi, open(TRANG_THAI, 'w'), indent=0, sort_keys=True)
-    open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /quan-tri/\nDisallow: /du-an/bang-hang-tong-hop/\n\nSitemap: {B}/sitemap.xml\n')
+    open('robots.txt', 'w').write(robots_txt())
     return len(dong)
 
 def kiem_tra():
