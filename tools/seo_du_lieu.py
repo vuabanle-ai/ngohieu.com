@@ -64,6 +64,8 @@ DU_AN = {
   'Sa bàn 3D Swanlake Onsen Ecopark: tòa R1, R2, R3 từng tầng, từng căn, mặt bằng chủ đầu tư ốp sàn, diện tích, hướng, tầm view.'),
 '/du-an/Ecopark-Hung-Yen/sky-oasis/': ('Sky Oasis Ecopark: sa bàn 3D S1, S2, S3, S-Premium, mặt bằng', 'Sky Oasis Ecopark', 'Sky Oasis Residences',
   'Sa bàn 3D Sky Oasis Ecopark: tòa S1, S2, S3, S-Premium từng tầng, từng căn, mặt bằng chủ đầu tư ốp sàn, diện tích, hướng, tầm view.'),
+'/du-an/Ecopark-Hung-Yen/boutique/': ('Swanlake Boutique Ecopark: sa bàn 3D tòa B1, B2, B3, mặt bằng căn', 'Swanlake Boutique Ecopark', 'Swanlake Boutique',
+  'Sa bàn 3D Swanlake Boutique Ecopark: tòa B1, B2, B3 từng tầng, từng căn, mặt bằng chủ đầu tư ốp sàn, diện tích tim tường, thông thủy, sân vườn riêng.'),
 '/du-an/Ecopark-Hung-Yen/thuy-tien/': ('Thủy Tiên Ecopark: sa bàn 3D tòa TT1, TT2, mặt bằng từng căn', 'Thủy Tiên Ecopark', 'Thủy Tiên Sky Villas',
   'Sa bàn 3D Thủy Tiên Sky Villas Ecopark: tòa TT1, TT2 từng tầng, từng căn, mặt bằng chủ đầu tư ốp sàn, loại căn, diện tích, hướng, tầm view.'),
 '/du-an/Ecopark-Hung-Yen/landmark/': ('The Landmark Ecopark: sa bàn 3D tòa L1, L2, mặt bằng từng tầng', 'The Landmark Ecopark', 'The Landmark Residences',

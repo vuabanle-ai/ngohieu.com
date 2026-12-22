@@ -8,7 +8,7 @@ from shapely.affinity import translate
 import os
 RR=20037508.342789244;MPP=2*RR/(256*2**19)
 TAT=[]
-KHU={'landmark':(-112/135.0,148/135.0),'onsen':(-112/135.0,148/135.0),'thuy-tien':(-112/135.0,148/135.0)}
+KHU={'landmark':(-112/135.0,148/135.0),'onsen':(-112/135.0,148/135.0),'thuy-tien':(-112/135.0,148/135.0),'boutique':(-112/135.0,148/135.0)}
 for k,ng in KHU.items():
   f=f'/home/claude/ngohieu.com/du-an/Ecopark-Hung-Yen/{k}/hinh-3d.json';H=json.load(open(f));KM=1/math.cos(math.radians(H['lat']))
   ct=H['tang'].get('caoT',{});xs=[]

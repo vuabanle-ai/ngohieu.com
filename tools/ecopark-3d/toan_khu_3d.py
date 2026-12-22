@@ -2,7 +2,7 @@
 # -> du-an/Ecopark-Hung-Yen/toan-khu-3d.json, định dạng hinh-3d.json của assets/sa-ban-cc.js. Mặt tiền ảnh thật theo khu (MT). Số tầng = cao / 3,3 m (minh họa).
 import json,math
 DA='/home/claude/ngohieu.com/du-an/Ecopark-Hung-Yen/';D=json.load(open(DA+'du-lieu.json'))
-MT={'landmark/':('landmark',25.5,4),'sky-forest/':('sky-forest',45.59,6),'haven-park/':('haven-park',31.49,6),'sky-oasis/':('sky-oasis',15.38,6),'sol-forest/':('sol-forest',75.71,6),'onsen/':('onsen',32.55,6),'thuy-tien/':('thuy-tien',8.67,3)}
+MT={'landmark/':('landmark',25.5,4),'sky-forest/':('sky-forest',45.59,6),'haven-park/':('haven-park',31.49,6),'sky-oasis/':('sky-oasis',15.38,6),'sol-forest/':('sol-forest',75.71,6),'onsen/':('onsen',32.55,6),'thuy-tien/':('thuy-tien',8.67,3),'boutique/':('boutique',10.4,2)}
 R=6378137
 def merc(lat,lng): return R*math.radians(lng),R*math.log(math.tan(math.pi/4+math.radians(lat)/2))
 P=[merc(*p) for t in D['toa'] for h in t.get('h',[]) for p in h[2]]
