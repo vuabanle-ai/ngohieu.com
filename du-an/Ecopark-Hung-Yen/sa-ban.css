@@ -69,3 +69,5 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 .leaflet-tooltip.pck{background:#e31b23;color:#fff}.leaflet-tooltip.pct{background:#222c;color:#fff}.leaflet-tooltip.pct b{color:#ffd34d;margin-left:4px}
 .leaflet-tooltip.pck::before,.leaflet-tooltip.pct::before{display:none}
 header.top #nutKhu a{height:36px;font-size:14px;padding:0 11px}header.top #nutKhu span{font-size:15px}
+
+.leaflet-tooltip.lo{background:transparent;border:0;box-shadow:none;padding:0;color:#3b2410;font:600 9.5px/1.15 "Be Vietnam Pro",system-ui,sans-serif;text-align:center;text-shadow:0 0 2px #fff,0 0 2px #fff;display:none}.leaflet-tooltip.lo span{display:inline-block;white-space:nowrap}.leaflet-tooltip.lo b{display:block;font-size:10px}.leaflet-tooltip.lo:before{display:none}#map.lohien .leaflet-tooltip.lo{display:block}

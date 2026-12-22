@@ -3,16 +3,22 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=13').then(r => r.json());
+const D = await fetch('du-lieu.json?v=14').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 map.attributionControl.setPrefix(false);
 lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 21, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
 map.createPane('qh').style.zIndex = 340; map.createPane('mb').style.zIndex = 350;
 
+// góc cạnh dài của lô trên màn hình (chữ nhãn chạy dọc lô như sơ đồ)
+const gocLo = p => { let b = 0, g = 0; for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], dx = (c[1] - a[1]) * Math.cos(a[0] * Math.PI / 180), dy = -(c[0] - a[0]), l = Math.hypot(dx, dy); if (l > b) { b = l; g = Math.atan2(dy, dx) * 180 / Math.PI } } g = ((g + 90) % 180 + 180) % 180 - 90; return Math.round(g) };
 let dam = .9, nen = 'sb', chon = null, toa = null, dau = 0;
 for (const k of KHU) {
-  k.o = L.imageOverlay(k.lop + '?v=3', k.khung, { pane: 'mb', opacity: dam, alt: 'Mặt bằng phân lô ' + k.t });
+  // khu có lô vector (k.lo: mã, DT chép đúng sơ đồ): vẽ từng lô, nhãn mã + DT hiện khi phóng gần; khu khác: ảnh phân lô đã nắn
+  k.o = k.lo ? Object.assign(L.layerGroup(k.lo.map(x => L.polygon(x.p, { pane: 'mb', color: '#7a4a1c', weight: 1, fillColor: '#f6c78e', fillOpacity: dam * .85 })
+      .bindTooltip(`<span style="transform:rotate(${gocLo(x.p)}deg)"><b>${esc(x.m)}</b>${esc(x.dt)} m²</span>`, { permanent: true, direction: 'center', className: 'lo' }).on('click', () => mo(k.id)))), { setOpacity(v) { this.eachLayer(l => l.setStyle({ fillOpacity: v * .85 })) } })
+    : L.imageOverlay(k.lop + '?v=3', k.khung, { pane: 'mb', opacity: dam, alt: 'Mặt bằng phân lô ' + k.t });
+  if (!k.khung) k.khung = L.polygon(k.vien.map(v => [v])).getBounds();
   k.p = L.polygon(k.vien.map(v => [v]), { color: '#ffd34d', weight: 1.6, opacity: .9, fillColor: '#fff', fillOpacity: .01 }).on('click', () => mo(k.id));
   k.n = L.tooltip({ permanent: true, direction: 'center', className: 'ku', interactive: true }).setLatLng(k.c).setContent(esc(k.t.replace(/^(Biệt thự|Nhà phố) (?!Đảo)/, ''))).on('click', () => mo(k.id, 1));
 }
@@ -33,7 +39,7 @@ const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => (
   return [...mat, L.polygon(m, { pane: 'khoi', color: '#8a5a3c', weight: .8, fillColor: '#f6ecdc', fillOpacity: 1 }).on('click', mo).bindTooltip(`${esc(t.t)} · ${esc(ma)}${t.d3 ? ' · bấm xem 3D từng tầng' : ''}`, { sticky: true })] }));
 RANH.addTo(map); NH.addTo(map); KHOI.addTo(map); TOA.addTo(map); TI.addTo(map);
 const toan = () => map.fitBounds(D.toan, { paddingTopLeft: [6, 10], paddingBottomRight: [6, innerWidth < 600 ? 120 : 76] });
-const muc = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('xa', z < 15.6); e.classList.toggle('gan', z >= 17.75); e.classList.toggle('thay', z >= 17.25); D.toa.forEach(t => t.n.setLatLng(z < 15.6 && t.x || t.c)) }; map.on('zoomend', muc); toan(); muc();
+const muc = () => { const z = map.getZoom(), e = $('#map'); e.classList.toggle('xa', z < 15.6); e.classList.toggle('gan', z >= 17.75); e.classList.toggle('thay', z >= 17.25); e.classList.toggle('lohien', z >= 18.25); D.toa.forEach(t => t.n.setLatLng(z < 15.6 && t.x || t.c)) }; map.on('zoomend', muc); toan(); muc();
 new ResizeObserver(() => map.invalidateSize()).observe($('#khung'));
 const kieu = () => KHU.forEach(k => k.p.setStyle(k === chon ? { color: '#e31b23', weight: 3.5 } : { color: '#ffd34d', weight: 1.6 }));
 
@@ -99,7 +105,7 @@ window.__ecopark = { map, mo, doi, moT, D };
   d.onclick = e => { const b = e.target.closest('button'); if (!b) return;
     d.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
     if (!$('#pcMap').hidden) doi(nen);
-    if (b.dataset.k) { mo(b.dataset.k); const k = THEO.get(b.dataset.k); map.fitBounds(k.khung, { padding: [40, 40], maxZoom: 18 }) }
+    if (b.dataset.k) { mo(b.dataset.k); const k = THEO.get(b.dataset.k); map.fitBounds(k.khung, { padding: [40, 40], maxZoom: k.lo ? 19.25 : 18 }) }
     else { const t = D.toa.find(x => x.t === b.dataset.t); if (t.d3) { location.href = t.d3; return } moT(t); if (t.h && t.h.length) map.fitBounds(t.h.flatMap(h => h[2]), { padding: [90, 90], maxZoom: 18 }) } };
   new MutationObserver(() => { const n = (chon && `[data-k="${chon.id}"]`) || (toa && `[data-t="${toa.t}"]`), b = n && d.querySelector(n); d.querySelectorAll('.on').forEach(x => x !== b && x.classList.remove('on')); if (b && !b.classList.contains('on')) { b.classList.add('on'); b.scrollIntoView({ block: 'nearest', inline: 'center' }) } }).observe($('#card'), { childList: true }) }
 
