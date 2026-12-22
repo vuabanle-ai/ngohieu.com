@@ -10,7 +10,7 @@ TAM=[sum(p[0] for p in P)/len(P),sum(p[1] for p in P)/len(P)];LAT=math.degrees(2
 toa={};kt={}
 for t in D['toa']:
   for ma,cao,p in t.get('h',[]):
-    k=f"{t['id'] if 'id' in t else t['t']}·{ma}";n=max(4,round(cao/3.3))
+    k=f"{t['d3'].strip('/') if t.get('d3') else t['id'] if 'id' in t else t['t']}·{ma}";n=max(4,round(cao/3.3))
     v=[[round((merc(*q)[0]-TAM[0])/KM,2),round((TAM[1]-merc(*q)[1])/KM,2)] for q in p]
     x={'ten':[t['t'],'Tòa '+ma if len(ma)<=4 else ma],'vien':v,'n':n}
     if t.get('d3') in MT: u,rg,tg=MT[t['d3']];x['mt']={'url':f'/du-an/Ecopark-Hung-Yen/mat-tien/{u}.webp?v=2','rong':rg,'tang':tg}
