@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "16:41 22/12/2026",
+"updated": "17:16 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1888,27 +1888,6 @@
 "tts": 7990000000
 },
 "quy": "Độc quyền Minh Minh"
-},
-"AS80-22": {
-"src": [
-"KHP",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "148.1",
-"tcbg": "Giãn xây",
-"gia": 5949120295,
-"offers": [
-{
-"src": "VSR",
-"gia": 5949120295
-},
-{
-"src": "KHP",
-"gia": 5949120295
-}
-]
 },
 "AS80-27": {
 "src": [
@@ -4775,27 +4754,6 @@
 {
 "src": "Novasky",
 "gia": 6783369390
-}
-]
-},
-"TL15-73": {
-"src": [
-"KHP",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "159.3",
-"tcbg": "Thô",
-"gia": 6717882441,
-"offers": [
-{
-"src": "KHP",
-"gia": 6717882441
-},
-{
-"src": "VSR",
-"gia": 6824265904
 }
 ]
 },
@@ -8606,6 +8564,15 @@
 "gia": 6264068766,
 "dt": "50"
 },
+"AS80-22": {
+"since": "22/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 5949120295,
+"loai": "Liền kề",
+"dt": "50"
+},
 "AS80-26": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -9667,6 +9634,15 @@
 "dtxd": "159.30",
 "tcbg": "Thô",
 "gia": 6865162351,
+"loai": "Liền kề",
+"dt": "50"
+},
+"TL15-73": {
+"since": "22/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6824265904,
 "loai": "Liền kề",
 "dt": "50"
 },
