@@ -195,7 +195,7 @@ const KHAC = (t, f) => t === 'VP' ? 'Tòa văn phòng cho thuê, chưa có mặt
 // Quỹ căn chuyển nhượng: chưa có bảng hàng (CHECK ĐL HUONG chưa có tab). Có quy-hang.json thì căn tự tô màu.
 let Q = { available: {}, check: {}, sold: {} }; try { const r = await fetch(goc + 'quy-hang.json', { cache: 'no-cache' }); if (r.ok) Q = await r.json() } catch (e) {}
 const tt = ma => Q.available[ma] ? 'con' : Q.check[ma] ? 'check' : Q.sold[ma] ? 'ban' : 'na';
-const H = await fetch(goc + 'hinh-3d.json?v=3').then(r => r.json());
+const H = await fetch(goc + 'hinh-3d.json?v=4').then(r => r.json());
 const CAN = {}, TANG = {};   // mã căn -> thông số; tòa -> tầng -> [mã]
 const loaiChung = l => /^Studio/.test(l) ? 'Studio' : /Duplex/.test(l) ? 'Duplex' : /^(\d)BR/.test(l) ? l[0] + 'PN' : l.replace(/\/.*/, '');
 for (const [t, o] of Object.entries(H.toa)) for (const n of o.nhom) for (const f of n.t) for (const u of n.o) {

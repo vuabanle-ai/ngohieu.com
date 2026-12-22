@@ -54,14 +54,14 @@ H = {'nguon': 'Khung căn tách theo màu tô trên mặt bằng tầng chủ đ
 U0 = '/du-an/Heritage-West-Lake/mt/'
 MT = {'T1': 't1', 'SOHO': 'soho', 'VP': 'vp'}
 for k, t in H['toa'].items():
-    t['mt'] = {'url': U0 + MT[k] + '.webp?v=1', 'rong': {'T1': 12, 'SOHO': 15, 'VP': 9}[k]}
-    t['mtDe'] = {'url': U0 + 'de.webp?v=1', 'rong': 9}
-    t['mtDinh'] = {'url': U0 + 'dinh.webp?v=1', 'rong': 9, 'n': 2}
+    t['mt'] = {'url': U0 + MT[k] + '.webp?v=2', 'rong': {'T1': 12, 'SOHO': 15, 'VP': 9}[k]}
+    t['mtDe'] = {'url': U0 + 'de.webp?v=2', 'rong': 9}
+    t['mtDinh'] = {'url': U0 + 'dinh.webp?v=2', 'rong': 9, 'n': 2}
     t['lanCan'] = {'url': U0 + 'gian.png?v=1', 'h': 3.2, 'rong': 4}
 H['tang']['de'] = 4
 DE = unary_union([PT, PS, VP]).buffer(8, join_style=2).buffer(-8.3, join_style=2)
 if DE.geom_type == 'MultiPolygon': DE = max(DE.geoms, key=lambda g: g.area)
-H['khoi'] = [{'kieu': 'de', 'vien': r2(Polygon(DE.exterior).simplify(.3)), 'n': 2, 'h': 4.5, 'mt': {'url': U0 + 'de.webp?v=1', 'rong': 9, 'cao': 4.5}, 'mauMai': 0x7f9070}]
+H['khoi'] = [{'kieu': 'de', 'vien': r2(Polygon(DE.exterior).simplify(.3)), 'n': 2, 'h': 4.5, 'mt': {'url': U0 + 'de.webp?v=2', 'rong': 9, 'cao': 4.5}, 'mauMai': 0x7f9070}]
 print('khối đế', round(DE.area))
 json.dump(H, open(os.path.join(D, 'hinh-3d.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('T1', round(PT.area), 'SOHO', round(PS.area), 'VP', round(VP.area))
