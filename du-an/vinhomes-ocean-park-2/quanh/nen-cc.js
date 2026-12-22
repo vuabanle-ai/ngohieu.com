@@ -1,0 +1,31 @@
+// Mặt bằng Vinhomes Ocean Park 2 ốp lên ảnh vệ tinh cho sa bàn chung cư assets/sa-ban-cc.js (tuỳ chọn `them`).
+// Dùng chung nen-ocp2(-nho).webp và ô nét tiles/nen-ocp2/ của sa bàn Ocean Park 2; góc ảnh ở nen-cc.json (tools/ocp2_toan_khu_3d.py).
+// Cách gọi: moTrang({ ..., them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=1').then(m => m.nenVin2(c)) })
+const THU = '/du-an/vinhomes-ocean-park-2/';
+export async function nenVin2({ THREE, scene, cam, r, can, met, H }) {
+  const D = await (await fetch(THU + 'quanh/nen-cc.json?v=1')).json(), T = D.t, goc = D.g.map(p => met(...p)), G = new THREE.Group(), tai = new THREE.TextureLoader(), an = Math.min(8, r.capabilities.getMaxAnisotropy()), nho = Math.min(innerWidth, innerHeight) < 700;
+  const P = (u, v) => [0, 1].map(k => goc[0][k] * (1 - u) * (1 - v) + goc[1][k] * u * (1 - v) + goc[2][k] * u * v + goc[3][k] * (1 - u) * v);
+  const tam = (cs, map, y, o) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(cs.flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 2, 0, 2, 1]);
+    map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = an; const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map, color: 0xf4f4f2, toneMapped: false, transparent: true, depthWrite: false, alphaTest: .02, side: THREE.DoubleSide })); m.position.y = y; m.renderOrder = o; G.add(m); return m };
+  scene.add(G); tai.load(THU + (nho ? 'nen-ocp2-nho.webp' : 'nen-ocp2.webp') + '?v=10', t => { tam(goc, t, -.2, -1.6); can() });
+  const O = []; for (let i = 0; i < T.ny; i++) for (let k = 0; k < T.nx; k++) { if (T.b[i * T.nx + k] !== '1') continue;
+    const u0 = k * T.ts / T.w, v0 = i * T.ts / T.h, u1 = Math.min(1, (k + 1) * T.ts / T.w), v1 = Math.min(1, (i + 1) * T.ts / T.h), cs = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)];
+    O.push({ i, k, cs, x: (cs[0][0] + cs[2][0]) / 2, z: (cs[0][1] + cs[2][1]) / 2, R: Math.hypot(cs[2][0] - cs[0][0], cs[2][1] - cs[0][1]) / 2, st: 0, m: null, dung: 0 }) }
+  // ô nét theo vùng đang xem: chỉ nạp khi nhìn gần hơn độ nét của ảnh cả khu
+  const FR = new THREE.Frustum(), PM = new THREE.Matrix4(), S = new THREE.Sphere(); let bat = true, luc = 0, hen = 0, dem = 0, n = 0;
+  const nap = t => { t.st = 1; n++; tai.load(`${THU}tiles/nen-ocp2/${t.i}_${t.k}.webp?v=9`, x => { n--; t.st = 2; t.m = tam(t.cs, x, -.15, -1.5); can() }, undefined, () => { n--; t.st = 3 }) };
+  function ve() { if (!bat) return; const bay = performance.now(); if (bay - luc < 200) { if (!hen) hen = setTimeout(() => { hen = 0; can() }, 220); return } luc = bay; dem++;
+    cam.updateMatrixWorld(); FR.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const px = H() * r.getPixelRatio() / (2 * Math.tan(cam.fov * Math.PI / 360)), xem = [];
+    for (const t of O) { const kc = Math.max(Math.hypot(cam.position.x - t.x, cam.position.y, cam.position.z - t.z) - t.R * .7, cam.position.y, 1); if (px / kc < 1.5) continue; S.center.set(t.x, 0, t.z); S.radius = t.R; if (FR.intersectsSphere(S)) xem.push([kc, t]) }
+    xem.sort((a, b) => a[0] - b[0]).slice(0, nho ? 40 : 90).forEach(([, t]) => { t.dung = dem; if (!t.st && n < 6) nap(t) });
+    const cu = []; for (const t of O) if (t.m) { t.m.visible = t.dung === dem; if (!t.m.visible) cu.push(t) }
+    if (cu.length > 40) cu.sort((a, b) => a.dung - b.dung).slice(0, cu.length - 40).forEach(t => { G.remove(t.m); t.m.geometry.dispose(); t.m.material.map.dispose(); t.m.material.dispose(); t.m = null; t.st = 0 }) }
+  // tên từng dự án, chỉ hiện khi nhìn xa (nút xem cả khu), cỡ chữ giữ nguyên trên màn hình
+  const NH = (D.nhan || []).map(([ten, soToa, mx, my]) => { const c = document.createElement('canvas'), x = c.getContext('2d'), F = '800 44px "Be Vietnam Pro",system-ui,sans-serif', F2 = '600 30px "Be Vietnam Pro",system-ui,sans-serif'; x.font = F; const w = Math.max(x.measureText(ten).width, 120) + 44; c.width = Math.ceil(w); c.height = 112;
+    x.fillStyle = ten === 'The Parkland' ? '#e31b23' : 'rgba(29,32,35,.92)'; x.beginPath(); x.roundRect(0, 0, c.width, 112, 18); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = F; x.fillText(ten, c.width / 2, 52); x.font = F2; x.fillText(soToa + ' tòa', c.width / 2, 94);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, toneMapped: false })), [gx, gz] = met(mx, my); s.position.set(gx, 190, gz); s.renderOrder = 30; s.visible = false; s.userData.r = c.width / 112; scene.add(s); return s });
+  const veNhan = () => { const xa = cam.position.length() > 2100; const cao = 38 / H() * 2 * Math.tan(cam.fov * Math.PI / 360); for (const s of NH) { const d = cam.position.distanceTo(s.position); s.visible = xa; s.scale.set(d * cao * s.userData.r, d * cao, 1) }
+    for (const s of scene.children) if (s.isSprite && !NH.includes(s)) s.visible = cam.position.distanceTo(s.position) > 240 };   // nhãn tòa bên cạnh ẩn khi nhìn sát, khỏi che mặt bằng
+  const veHet = () => { veNhan(); ve() };
+  return { ve: veHet, bat: () => bat, doi(on) { bat = !!on; G.visible = bat; can() } };
+}

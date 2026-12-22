@@ -160,6 +160,22 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<style>
+#canhThe a[hidden]{display:none}#stage #tangNav{top:12px}#stage #tom .nn2{flex-wrap:wrap}#stage #tom .nn2 .ct{flex:1 0 100%;background:#e31b23;color:#fff}
+#cDq[hidden]{display:none}#stage>#tmh{position:absolute!important;top:62px!important;right:12px!important;z-index:6!important}
+#nenBtn{position:absolute;right:12px;top:114px;z-index:6;border:0;background:#fff;border-radius:10px;min-height:38px;padding:0 14px;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}
+#stage #mbBg{top:160px}#stage div.chu{bottom:66px;max-width:none;min-width:0}#stage div.chu br,#stage div.chu span{display:none}#stage #tom,#stage #canhThe{bottom:112px}
+.tih{margin:0 0 6px;font-size:20px;font-weight:800;line-height:1.25}.tih small{font-size:14.5px;font-weight:500;color:var(--mut,#6b7077);white-space:nowrap}
+.tib{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:14px;align-items:start}.tim{position:relative;border-radius:12px;overflow:hidden;line-height:0}.tim img{width:100%;height:auto;display:block}
+.tim>button{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border:0;border-radius:50%;background:none;cursor:pointer;padding:0}.tim>button.on{box-shadow:0 0 0 4px #e31b23,0 0 0 9px rgba(227,27,35,.3)}.tim>button:focus-visible{outline:3px solid #1d2023}
+#tiTen{position:absolute;transform:translate(-50%,-100%);margin-top:-28px;background:#1d2023;color:#fff;font-size:14px;font-weight:600;line-height:1.3;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}#tiTen[hidden]{display:none}
+.til{list-style:none;margin:0!important;padding:0!important}.til li{margin:0!important}.til button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;border:0;border-bottom:1px solid var(--line);background:none;font:500 14.5px "Be Vietnam Pro",system-ui,sans-serif;color:inherit;text-align:left;cursor:pointer;padding:3px 4px}.til button b{flex:none;width:26px;height:26px;border-radius:50%;background:#c3dd7f;color:#1f3d17;display:grid;place-items:center;font-size:13px}.til button.on{color:#e31b23;font-weight:700}.til button.on b{background:#e31b23;color:#fff}
+.ti3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ti3 h3{margin:4px 0;font-size:15px}
+.lk button{border:0;background:#e31b23;color:#fff;border-radius:10px;min-height:42px;padding:0 14px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+@media(max-width:800px){.tib,.ti3{grid-template-columns:1fr}.til{columns:2;column-gap:12px}.til li{break-inside:avoid}}
+@media(max-width:900px){#stage #tom,#stage #canhThe{bottom:62px}}
+@media(max-width:700px){#nenBtn{font-size:12.5px;min-height:34px;padding:0 10px;top:108px;right:8px}#stage #mbBg{top:148px;right:8px}#stage>#tmh{top:58px!important;right:8px!important}}
+</style>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/The-Parkland/">
@@ -173,27 +189,28 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 </head>
 <body class="bc bc-e">
 <header class="top">
- <div class="brand"><b>THE PARKLAND – IMPERIA OCEAN CITY</b><span>Ocean Park 2 · MIK Group · Sa bàn cao tầng</span></div>
+ <div class="brand"><b>THE PARKLAND – IMPERIA OCEAN CITY</b><span>Ocean Park 2 · MIK Group · Sa bàn 3D</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo<span class="zt"> tư vấn</span></a>
 </header>
 <nav class="vnav" id="vnav" aria-label="Mục">
- <a href="#sa-ban" data-v="sa-ban" class="on">Sa bàn quỹ căn</a>
+ <a href="#sa-ban" data-v="sa-ban" class="on">Sa bàn 3D, quỹ căn</a>
  <a href="#thong-tin" data-v="thong-tin">Thông tin dự án</a>
+ <a href="#tien-ich" data-v="tien-ich">Tiện ích</a>
  <a href="#csbh" data-v="csbh">Chính sách bán hàng</a>
- <a href="#3d" data-v="3d">Sa bàn 3D</a>
+ <a href="#3d" data-v="3d">Nhà mẫu 360°</a>
  <a href="#hinh-anh" data-v="hinh-anh">Hình ảnh dự án</a>
 </nav>
 
-<div class="bc-san bc-anh" id="sanKhau">
-<div class="mapin" id="mapin">
-   <img src="mat-bang-the-parkland.jpg" width="2000" height="1769" alt="Mặt bằng tổng thể The Parkland: tòa P1, P2, P3, P5, P6, P8, M1, M3">
-  </div>
-</div>
+<div class="bc-san" id="stage"></div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <main class="bc-tt wrap view" id="v-sa-ban">
  <section class="box map" aria-label="Mặt bằng tổng thể The Parkland">
-  
+  <p class="note" style="margin:0 0 10px">Sa bàn 3D: khung căn theo mặt bằng tầng chủ đầu tư; vị trí tòa theo tổng mặt bằng chủ đầu tư ghép lên mặt bằng Ocean Park 2 và ảnh vệ tinh © Esri, lệch vài mét; chiều cao tầng, mặt tiền các dự án khác là minh họa. Căn đã bán trên mặt tòa giữ ảnh mặt tiền, căn còn hàng tô xanh.</p>
+  <div class="sec" style="margin-top:0">Mặt bằng tổng thể</div>
+  <div class="mapin" id="mapin">
+   <img src="mat-bang-the-parkland.jpg" width="2000" height="1769" loading="lazy" alt="Mặt bằng tổng thể The Parkland: tòa P1, P2, P3, P5, P6, P8, M1, M3">
+  </div>
   <div class="lg"><span><i style="background:var(--stu)"></i>Studio</span><span><i style="background:var(--p1)"></i>1PN+</span><span><i style="background:var(--p2)"></i>2PN</span><span><i style="background:var(--p2p)"></i>2PN+</span><span><i style="background:var(--p3)"></i>3PN</span><span>Bấm vào tòa để xem bảng tầng</span></div>
  </section>
 
@@ -281,6 +298,38 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
  </div>
 </section>
 
+<section class="view" id="v-tien-ich" hidden>
+ <div class="vin">
+  <div class="box">
+   <h2 class="tih">Tiện ích Spring Garden <small>tòa P1, P2, P3, P5</small></h2>
+   <p class="sub">Bấm số trên mặt bằng hoặc tên trong danh sách để xem vị trí từng tiện ích.</p>
+   <div class="tib"><div class="tim" id="tiMap"><img src="tien-ich-spring-garden.webp?v=1" width="1639" height="1511" loading="lazy" data-ph="1" alt="Mặt bằng tiện ích Spring Garden, The Parkland: 14 tiện ích quanh tòa P1, P2, P3, P5"><button type="button" data-ti="1" style="left:67.96%;top:28.44%" aria-label="Đường dạo bộ"></button><button type="button" data-ti="2" style="left:86.03%;top:32.01%" aria-label="Sân tập gym ngoài trời"></button><button type="button" data-ti="3" style="left:81.40%;top:28.93%" aria-label="Tổ hợp thể thao ngoài trời"></button><button type="button" data-ti="4" style="left:80.36%;top:36.22%" aria-label="Công viên chủ đề"></button><button type="button" data-ti="5" style="left:45.03%;top:40.92%" aria-label="Bể bơi ngoài trời"></button><button type="button" data-ti="6" style="left:49.51%;top:48.30%" aria-label="Suối nhiệt đới"></button><button type="button" data-ti="7" style="left:37.86%;top:53.48%" aria-label="Khu vui chơi trẻ em"></button><button type="button" data-ti="8" style="left:37.34%;top:60.78%" aria-label="Vườn BBQ"></button><button type="button" data-ti="9" style="left:52.28%;top:67.26%" aria-label="Bãi cỏ sự kiện"></button><button type="button" data-ti="10" style="left:17.33%;top:87.76%" aria-label="Cổng chào"></button><button type="button" data-ti="11" style="left:75.21%;top:46.03%" aria-label="Vườn cảnh quan"></button><button type="button" data-ti="12" style="left:50.56%;top:18.40%" aria-label="Sảnh căn hộ"></button><button type="button" data-ti="12" style="left:21.73%;top:49.84%" aria-label="Sảnh căn hộ"></button><button type="button" data-ti="12" style="left:69.45%;top:56.08%" aria-label="Sảnh căn hộ"></button><button type="button" data-ti="12" style="left:37.57%;top:89.47%" aria-label="Sảnh căn hộ"></button><button type="button" data-ti="13" style="left:28.53%;top:31.12%" aria-label="Lối xuống hầm gửi xe"></button><button type="button" data-ti="13" style="left:60.34%;top:71.31%" aria-label="Lối xuống hầm gửi xe"></button><button type="button" data-ti="14" style="left:44.44%;top:53.32%" aria-label="Trục cảnh quan mặt nước"></button><output id="tiTen" hidden></output></div>
+   <ol class="til" id="tiDs"><li><button type="button" data-ti="1"><b>1</b>Đường dạo bộ</button></li><li><button type="button" data-ti="2"><b>2</b>Sân tập gym ngoài trời</button></li><li><button type="button" data-ti="3"><b>3</b>Tổ hợp thể thao ngoài trời</button></li><li><button type="button" data-ti="4"><b>4</b>Công viên chủ đề</button></li><li><button type="button" data-ti="5"><b>5</b>Bể bơi ngoài trời</button></li><li><button type="button" data-ti="6"><b>6</b>Suối nhiệt đới</button></li><li><button type="button" data-ti="7"><b>7</b>Khu vui chơi trẻ em</button></li><li><button type="button" data-ti="8"><b>8</b>Vườn BBQ</button></li><li><button type="button" data-ti="9"><b>9</b>Bãi cỏ sự kiện</button></li><li><button type="button" data-ti="10"><b>10</b>Cổng chào</button></li><li><button type="button" data-ti="11"><b>11</b>Vườn cảnh quan</button></li><li><button type="button" data-ti="12"><b>12</b>Sảnh căn hộ</button></li><li><button type="button" data-ti="13"><b>13</b>Lối xuống hầm gửi xe</button></li><li><button type="button" data-ti="14"><b>14</b>Trục cảnh quan mặt nước</button></li></ol></div>
+   <p class="note">Mặt bằng tiện ích của chủ đầu tư MIK Group.</p>
+  </div>
+  <div class="cols" style="margin-top:14px">
+   <div class="box"><h2 class="tih">Forest Garden <small>tòa P6, P8</small></h2>
+    <ul><li>Bể bơi, đài phun nước, suối nhiệt đới</li><li>Sân gym ngoài trời, tổ hợp thể thao, vườn yoga</li><li>Khoảng 7.000 m² công viên tiện ích</li></ul></div>
+   <div class="box"><h2 class="tih">Prime Garden <small>tòa M1, M3</small></h2>
+    <ul><li>Hơn 20 tiện ích ngoài trời: bể bơi, sân thể thao, sân chơi trẻ em, vườn BBQ</li><li>Clubhouse, lounge, phòng golf mô phỏng</li><li>Không gian học tập sáng tạo, phòng đa năng</li></ul></div>
+  </div>
+  <div class="box" style="margin-top:14px">
+   <h2 class="tih">Tiện ích chung The Parkland</h2>
+   <div class="ti3"><div><h3>Vận động</h3><ul><li>Bể bơi ngoài trời nhiều phân khu, bể bơi bốn mùa</li><li>Phòng gym, cụm sân thể thao đa năng</li><li>Đường tập luyện ngoài trời, đường dạo 5 km</li><li>Khu vui chơi trẻ em</li></ul></div>
+   <div><h3>Thư giãn</h3><ul><li>Công viên trung tâm 3,6 ha</li><li>17 ha cây xanh, mặt nước, hơn 100 loài cây</li><li>Vườn chủ đề, cảnh quan mặt nước</li><li>Công viên thú cưng</li></ul></div>
+   <div><h3>Gặp gỡ, làm việc</h3><ul><li>Co-working, sảnh lounge</li><li>Kid's club, game room</li><li>Yoga và dance studio</li><li>Phòng sinh hoạt cộng đồng</li></ul></div></div>
+   <p class="note">Theo tài liệu giới thiệu dự án của chủ đầu tư. Quy mô, vị trí từng tiện ích có thể điều chỉnh khi bàn giao.</p>
+  </div>
+  <div class="box" style="margin-top:14px">
+   <h2 class="tih">Tiện ích Ocean Park 2 ngay cạnh</h2>
+   <ul><li>Công viên hồ tạo sóng Wonder Wave Park (trước đây là Royal Wave Park)</li><li>Công viên trung tâm Empire Park</li><li>Vincom Mega Mall, trường học, bệnh viện Vinmec</li></ul>
+   <div class="lk"><button type="button" id="tiKhu">Xem trên sa bàn 3D cả khu Ocean Park 2</button><a href="/du-an/vinhomes-ocean-park-2/">Mở sa bàn Ocean Park 2</a></div>
+  </div>
+  <div class="gsec">Phối cảnh tiện ích</div>
+  <div class="gg"><figure><img src="https://lh3.googleusercontent.com/d/1nBIdTmUB4lDrNvGEAhMercho30SixqqE=w900" data-z="https://lh3.googleusercontent.com/d/1nBIdTmUB4lDrNvGEAhMercho30SixqqE=w2400" alt="Bể bơi ngoài trời, The Parkland" loading="lazy"><figcaption>Bể bơi ngoài trời</figcaption></figure><figure><img src="https://lh3.googleusercontent.com/d/1PfPgZuYS1g4l91bdP1ZiEUh4JNeASfrK=w900" data-z="https://lh3.googleusercontent.com/d/1PfPgZuYS1g4l91bdP1ZiEUh4JNeASfrK=w2400" alt="Khu thể thao ngoài trời, The Parkland" loading="lazy"><figcaption>Khu thể thao ngoài trời</figcaption></figure><figure><img src="https://lh3.googleusercontent.com/d/12Fo4LMWtw2vFkaoVbDKhiE8gKb7T-lKq=w900" data-z="https://lh3.googleusercontent.com/d/12Fo4LMWtw2vFkaoVbDKhiE8gKb7T-lKq=w2400" alt="Góc nhìn công viên trung tâm, The Parkland" loading="lazy"><figcaption>Góc nhìn công viên trung tâm</figcaption></figure><figure><img src="https://lh3.googleusercontent.com/d/1jqkWYsfYDNWAXE4T2j5KsE31vOs0YGnL=w900" data-z="https://lh3.googleusercontent.com/d/1jqkWYsfYDNWAXE4T2j5KsE31vOs0YGnL=w2400" alt="Góc nhìn từ tiện ích Spring Garden, The Parkland" loading="lazy"><figcaption>Góc nhìn từ tiện ích Spring Garden</figcaption></figure><figure><img src="https://lh3.googleusercontent.com/d/14FmeKg2q9NhQHzKo3v8ssnFzOQDcIiIf=w900" data-z="https://lh3.googleusercontent.com/d/14FmeKg2q9NhQHzKo3v8ssnFzOQDcIiIf=w2400" alt="Prime Garden, tổng thể, The Parkland" loading="lazy"><figcaption>Prime Garden, tổng thể</figcaption></figure><figure><img src="https://lh3.googleusercontent.com/d/1aG-PhUvKbiQhAlDfUjSQgkkMDQs2P1hd=w900" data-z="https://lh3.googleusercontent.com/d/1aG-PhUvKbiQhAlDfUjSQgkkMDQs2P1hd=w2400" alt="Tiện ích nội khu, The Parkland" loading="lazy"><figcaption>Tiện ích nội khu</figcaption></figure></div>
+ </div>
+</section>
+
 <section class="view" id="v-csbh" hidden>
  <div class="vin cols">
   <div class="box">
@@ -320,10 +369,10 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 <section class="view" id="v-3d" hidden>
  <div class="vin">
   <div class="box">
-   <div class="sec" style="margin-top:0">Sa bàn 3D The Parkland</div>
+   <div class="sec" style="margin-top:0">Tham quan toàn khu 360°</div>
    <p class="sub">Xoay, phóng to toàn khu và từng tòa. Trên điện thoại nên bấm "Mở toàn màn hình".</p>
-   <div class="fr"><iframe data-src="https://vr360.theparkland.vistax.vn/tong-quan" title="Sa bàn 3D The Parkland" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe></div>
-   <div class="lk"><a href="https://vr360.theparkland.vistax.vn/tong-quan" target="_blank" rel="noopener">Mở sa bàn 3D toàn màn hình</a></div>
+   <div class="fr"><iframe data-src="https://vr360.theparkland.vistax.vn/tong-quan" title="Tham quan 360° The Parkland" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe></div>
+   <div class="lk"><a href="https://vr360.theparkland.vistax.vn/tong-quan" target="_blank" rel="noopener">Mở toàn màn hình</a></div>
   </div>
   <div class="box" style="margin-top:14px">
    <div class="sec" style="margin-top:0">Tham quan nhà mẫu 360°</div>
@@ -361,6 +410,45 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=5"></script>
+<script src="/assets/nhan-ngoai.js?v=7" data-phang=".plan"></script>
+<script type="module">
+import { moTrang } from '/assets/trang-cc.js?v=27';
+// Sa bàn 3D: hinh-3d.json (tools/parkland_hinh_3d.py) đặt trên mặt bằng Vinhomes Ocean Park 2 (vinhomes-ocean-park-2/quanh/nen-cc.js)
+// cùng các tòa chung cư khác trong khu (quanh/toan-khu-3d.json, tools/ocp2_toan_khu_3d.py).
+const [Q0, MB] = await Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json?v=2').then(r => r.json())]);
+const so = v => v == null ? '' : Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+const TYPE = { studio: 'Studio', '1br1': '1PN+', '2br': '2PN', '2br1': '2PN+', '3br': '3PN' };
+const ff = f => f === 13 ? '12A' : f === 14 ? '15A' : String(f).padStart(2, '0'), tenTang = (t, f) => ff(f).replace(/^0/, '');
+const tenView = v => (v = v.replace(/^View\s+/i, '').replace(/^(Nội|Ngoại) Khu$/i, '$1 khu'), v[0].toUpperCase() + v.slice(1));
+const quy = { available: Q0.available || {}, check: Q0.check || {}, sold: Q0.sold || {} };
+const stage = document.getElementById('stage');
+if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });
+const P3 = window.PKL3D = await moTrang({ hinh: 'hinh-3d.json?v=1', quyBu: () => quy, dau: 'P5', goc: [-.5, .98, 1.12], tenTang, TEN: Object.fromEntries(['P1', 'P2', 'P3', 'P5', 'P6', 'P8', 'M1', 'M3'].map(k => [k, 'Tòa ' + k])),
+ them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=1').then(m => m.nenVin2(c)),
+ canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=1', bo: 'The Parkland', goc: '/du-an/', khu: 'Cả khu Ocean Park 2', the: true }, xa: 2.2, coChu: 1.4, vt: [[15, 2, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
+ matTien: { '*': { url: 'mat-tien.webp?v=1', rong: 26.6, tang: 5 } },
+ ten3d: 'Sa bàn 3D The Parkland: 8 tòa P1, P2, P3, P5, P6, P8, M1, M3 trong Vinhomes Ocean Park 2',
+ ghiChu: 'Căn đã bán giữ ảnh mặt tiền. Khung căn theo mặt bằng tầng chủ đầu tư; vị trí tòa theo tổng mặt bằng, chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
+ ghiDs: 'Loại căn, diện tích thông thủy:',
+ can: (t, f, u, n) => { const cot = Q0.toa[t].cot.find(x => x.c === u.c) || {}, k = MB.catalog[`${n.mb}-${u.c}`] || {}, dt = k.n ?? cot.tt, l = TYPE[k.t] || u.l || cot.l; if (dt == null && !l) return null;
+  return { ma: `${t}.${ff(f)}${u.c}`, l, loai: l, sd: so(dt), dt, dsc: so(dt) + ' m²', huong: cot.h || '', view: cot.v ? [tenView(cot.v)] : [],
+   dl: [['DT thông thủy', so(dt) + ' m²'], ...(k.g ?? cot.tim ? [['DT tim tường', so(k.g ?? cot.tim) + ' m²']] : []), ...(cot.h ? [['Hướng ban công', cot.h]] : []), ...(cot.v ? [['View', tenView(cot.v)]] : [])] } },
+ mb: (t, f, n) => ({ anh: 'mb/tang/' + n.mb + '.webp', ap: 'tầng ' + (n.t.length > 3 ? tenTang(t, n.t[0]) + ' – ' + tenTang(t, n.t[n.t.length - 1]) : n.t.map(x => tenTang(t, x)).join(', ')) }),
+ khac: (t, f) => f === 1 ? 'Tầng 1 là khối đế: sảnh, thương mại dịch vụ.' : 'Tầng này không có căn hộ trên mặt bằng chủ đầu tư.' });
+const S3 = P3.S3();
+// căn có trạng thái bảng hàng vẫn thấy mặt tiền thật: ảnh mặt tiền làm vân, màu trạng thái phủ lên
+if (S3) { const tx = S3.T.P5.tang[5].material[1].map, xong = new Set();
+ for (const t of Object.values(S3.T)) for (const ds of Object.values(t.hop)) for (const c of ds) { const m = [].concat(c.me.material)[1], s = quy.available[c.ma] ? 'con' : quy.check[c.ma] ? 'check' : quy.sold[c.ma] ? 'ban' : ''; if (!s || xong.has(s) || !m || !m.color) continue; xong.add(s); m.map = tx; m.color.set({ con: 0x5dff9e, check: 0xffe14d, ban: 0xffffff }[s]); if (s === 'con' && m.emissive) m.emissive.set(0x0a4a24); m.needsUpdate = true }
+ S3.capNhat() }
+{ const b = document.createElement('button'); b.type = 'button'; b.id = 'nenBtn'; b.textContent = 'Xem ảnh vệ tinh'; stage.append(b);
+ b.onclick = () => { const k = S3 && S3.them(); if (!k) return; const on = !k.bat(); k.doi(on); b.textContent = on ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' } }
+{ const b = document.createElement('button'); b.type = 'button'; b.className = 'ct'; b.textContent = 'Chi tiết căn, phiếu tính giá'; document.querySelector('#tom .nn2').prepend(b); b.onclick = () => window.moCanPKL && window.moCanPKL(document.getElementById('tomTen').textContent) }
+// bảng hàng trực tiếp ở phần dưới trang đọc xong thì sa bàn đổi màu theo
+window.capQuyPKL = q => { const a = q.available || {}; if (JSON.stringify(Object.keys(a).sort()) === JSON.stringify(Object.keys(quy.available).sort())) { quy.available = a; return }
+ const ban = {}; for (const [k, d] of Object.entries(q.toa)) for (const f of d.tang) for (const c of d.cot) { const m = `${k}.${f}${c.c}`; if (!a[m]) ban[m] = {} } quy.available = a; quy.sold = ban; S3 && S3.capNhat() };
+for (const k of ['toaNut', 'tangNav']) document.getElementById(k).addEventListener('click', () => { document.getElementById('canhThe').hidden = true });
+if (window.SB_Q) window.capQuyPKL(window.SB_Q);
+</script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -663,26 +751,31 @@ async function liveQ() {
  return { live: 1, updated: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + now.toLocaleDateString('vi-VN'), toa, available };
 }
 function apply(q) {
- Q = q; window.SB_Q = q; const tong = Object.keys(q.available || {}).length;
+ Q = q; window.SB_Q = q; window.capQuyPKL && window.capQuyPKL(q); const tong = Object.keys(q.available || {}).length;
  $('upd').innerHTML = `Còn <b>${tong}</b> căn · ${q.live ? '<span style="color:#25b768">●</span> trực tiếp' : 'cập nhật'} ${esc(q.updated)}`;
  const tc = Object.values(q.toa).reduce((a, d) => a + d.tang.length * d.cot.length, 0);
  $('sCan').textContent = `≈ ${tc.toLocaleString('vi-VN')} căn`; $('sCon').textContent = `${tong.toLocaleString('vi-VN')} căn`;
 }
 let first = true;
-Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([q, mb]) => {
+Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json?v=2').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([q, mb]) => {
  MB = mb; apply(q); first = false;
  const k0 = new URLSearchParams(location.search).get('toa'); show(TOA[k0] ? k0 : cur);
 }).catch(() => { $('gw').innerHTML = '<div class="load">Đang tải bảng hàng…</div>' }).finally(() => {
  const lay = () => liveQ().then(q => { apply(q); show(cur) }).catch(e => console.warn('Bảng hàng trực tiếp chưa đọc được, dùng bản lưu', e));
  lay(); setInterval(() => { if (!document.hidden) lay() }, 5 * 60 * 1000);
 });
-LocCan.tao({ khung: '#sanKhau', can: () => Q ? LocCan.tuQuy(Q) : [], chon: ma => { hit = ma; show(ma.split('.')[0]); const f = ma.match(/^[PM]\d\.(\d{1,2}[A-Z]?)\d{2}A?$/); if (f && MB) { curF = f[1]; drawPlan() } open(ma) } });
+window.moCanPKL = ma => { if (!Q) return; hit = ma; show(ma.split('.')[0]); const f = ma.match(/^[PM]\d\.(\d{1,2}[A-Z]?)\d{2}A?$/); if (f && MB) { curF = f[1]; drawPlan() } open(ma) };
+// ----- tiện ích: bấm số trên mặt bằng hoặc tên trong danh sách -----
+{ const m = $('tiMap'), ds = $('tiDs'), ten = $('tiTen');
+ const chon = n => { document.querySelectorAll('[data-ti]').forEach(b => b.classList.toggle('on', b.dataset.ti === n)); const b = m.querySelector(`button[data-ti="${n}"]`); ten.textContent = b.getAttribute('aria-label'); ten.hidden = false; const x = parseFloat(b.style.left); ten.style.left = Math.min(82, Math.max(18, x)) + '%'; ten.style.top = b.style.top };
+ m.onclick = ds.onclick = e => { const b = e.target.closest('[data-ti]'); if (!b) return; chon(b.dataset.ti); if (ds.contains(b) && innerWidth <= 800) m.scrollIntoView({ block: 'center', behavior: 'smooth' }) };
+ $('tiKhu').onclick = () => { history.replaceState(null, '', '#sa-ban'); view('sa-ban'); const k = document.querySelector('#toaNut [data-t="*"]'); k ? k.click() : setTimeout(() => { const k2 = document.querySelector('#toaNut [data-t="*"]'); k2 && k2.click() }, 3000) } }
 </script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="The ParkLand"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<script>addEventListener('load', () => { const b = document.getElementById('tmh'); b && document.getElementById('stage').append(b) })</script>
 <script src="/assets/bo-cuc.js?v=7"></script>
-<script src="/assets/nhan-ngoai.js?v=7" data-phang=".plan"></script>
 </body>
 </html>
