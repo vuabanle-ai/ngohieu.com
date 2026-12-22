@@ -278,17 +278,17 @@ body.bc-e .bc-anh{background:#26312a}body.bc-e .bc-anh>.mapin{width:min(100%,cal
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=5"></script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=23';
+import { moTrang } from '/assets/trang-cc.js?v=24';
 // Sa bàn 3D trên ảnh vệ tinh: hinh-3d.json dựng bằng python3 tools/isp_hinh_3d.py (khung căn theo mặt bằng tầng chủ đầu tư mb/mb.json,
 // ranh dự án OpenStreetMap, vị trí tòa theo tổng mặt bằng). Loại căn, diện tích, hướng: bảng hàng (quy-hang.json, tự cập nhật).
-const QH = await fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), H = await fetch('hinh-3d.json?v=1').then(r => r.json());
+const QH = await fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), H = await fetch('hinh-3d.json?v=2').then(r => r.json());
 const so = v => v == null ? '' : Number(v).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
 const code = (t, f) => { const x = H.toa[t]; return f < x.dau ? null : x.tg[f - x.dau] };
 const tenTang = (t, f) => { const c = code(t, f); return c ? c.replace(/^0+(?=\d)/, '') : String(f) };
 const TEN = { S1: 'Sky 1', S2: 'Sky 2', S3: 'Sky 3', E1: 'Sky Elite 1' };
-window.ISP = await moTrang({ hinh: H, quy: 'quy-hang.json', dau: 'S2', goc: [-.75, .62, -.68], tenTang,
+window.ISP = await moTrang({ hinh: H, quy: 'quy-hang.json', dau: 'S2', goc: [-.55, 1.05, -.75], tenTang,
  ten3d: 'Sa bàn 3D Imperia Sky Park: tòa Sky 1, Sky 2, Sky 3, Sky Elite 1 trên ảnh vệ tinh, Đại lộ Thăng Long', TEN,
- ghiChu: 'Khung căn và bản vẽ tầng theo mặt bằng chủ đầu tư; vị trí tòa theo tổng mặt bằng, ranh theo OpenStreetMap; chiều cao tầng minh họa; Sky 5, Sky Elite 2 chưa mở bán nên chưa dựng; ảnh vệ tinh © Esri.',
+ ghiChu: 'Khung căn và bản vẽ tầng theo mặt bằng chủ đầu tư; vị trí tòa, cảnh quan và tiện ích trên mái nhà xe nổi 7 tầng theo tổng mặt bằng chủ đầu tư; ranh theo OpenStreetMap; chiều cao tầng minh họa; Sky 5, Sky Elite 2 chưa mở bán dựng khối kính minh họa; ảnh vệ tinh © Esri.',
  ghiDs: 'Loại căn, diện tích thông thủy theo bảng hàng:',
  can: (t, f, u, n) => { const c = code(t, f); if (!c) return null; const qt = QH.toa[t], i = f - H.toa[t].dau, g = qt.k[i];
   let ma = `${t}.${c}${u.c}`, x = (qt.khoi[g] || { x: {} }).x[u.c];
