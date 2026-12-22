@@ -13,7 +13,7 @@
 <meta name="description" content="Ecopark Hưng Yên (Văn Giang): sa bàn trên ảnh vệ tinh, mặt bằng phân lô biệt thự, nhà phố, mặt bằng căn hộ Sky Oasis, Haven Park, Onsen, Landmark.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="sa-ban.css?v=9">
+<link rel="stylesheet" href="sa-ban.css?v=10">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
@@ -32,9 +32,9 @@
 <form id="f"><input id="q" placeholder="Tìm khu, ví dụ Marina" aria-label="Tìm khu, tòa, tiện ích" autocomplete="off"><button>Tìm</button></form></header>
 <main>
 <section class="sb" id="sa-ban" aria-label="Sa bàn trên ảnh vệ tinh">
-<div id="khung"><div id="map"></div><div id="pcMap" hidden></div>
+<div id="khung"><div id="map"></div><div id="pcMap" hidden></div><div id="g3" hidden></div>
 <div id="ct"><label id="mo">Độ đậm<input type="range" min="20" max="100" value="90" aria-label="Độ đậm của mặt bằng"></label>
-<div class="nh"><button type="button" id="bm" class="on">Phân lô</button><button type="button" id="bv">Vệ tinh</button><button type="button" id="bq">Quy hoạch</button><button type="button" id="bp">Phối cảnh</button></div>
+<div class="nh"><button type="button" id="bm" class="on">Phân lô</button><button type="button" id="bv">Vệ tinh</button><button type="button" id="bq">Quy hoạch</button><button type="button" id="bp">Phối cảnh</button><button type="button" id="b3">3D xoay</button></div>
 <div class="nh"><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button><button type="button" id="br">Toàn cảnh</button></div></div></div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div id="panel" class="bc-tt">
@@ -67,7 +67,7 @@
 <div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ"><div><b></b><select aria-label="Chọn tầng, tòa" hidden></select><button type="button" data-k="0.8" aria-label="Thu nhỏ">−</button><button type="button" data-k="1.25" aria-label="Phóng to">+</button><button type="button" data-d>Đóng</button></div><div class="cu"><img alt=""></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
-<script type="module" src="sa-ban.js?v=20"></script>
+<script type="module" src="sa-ban.js?v=21"></script>
 <script src="/assets/net-anh.js?v=1" defer></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>

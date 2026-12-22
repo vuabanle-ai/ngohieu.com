@@ -84,22 +84,23 @@ export function taoSaBan(box, H, o = {}) {
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
   r.domElement.setAttribute('role', 'img'); r.domElement.setAttribute('aria-label', o.ten || 'Sa bàn 3D các tòa căn hộ');
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, W() / Hh(), 5, 5200);
-  scene.fog = new THREE.Fog(0xdbe4ea, 900, 2400);
+  const XA = o.xa || 1;   // xa: hệ số cho sa bàn rộng (toàn khu đô thị): tầm nhìn, sương mù, nền
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, W() / Hh(), 5, 5200 * XA);
+  scene.fog = new THREE.Fog(0xdbe4ea, 900 * XA, 2400 * XA);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xa59f90, 1.9)); const sun = new THREE.DirectionalLight(0xffeccb, 2.3); sun.position.set(220, 300, 160); scene.add(sun);
-  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 25; ctl.maxDistance = 1200; ctl.zoomToCursor = true;
+  const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 25; ctl.maxDistance = 1200 * XA; ctl.zoomToCursor = true;
   let ve = true; const can = () => { ve = true }; ctl.addEventListener('change', can);
   const lam = p => new THREE.MeshLambertMaterial(p), phang = p => new THREE.MeshBasicMaterial({ toneMapped: false, ...p });
 
   // ---- nền: ảnh vệ tinh Esri, hồ ao tô xanh (mat-nuoc.js) ----
-  const dat = new THREE.Mesh(new THREE.CircleGeometry(2600, 48), phang({ color: 0x77806a })); dat.rotation.x = -Math.PI / 2; dat.position.y = -12; scene.add(dat);
+  const dat = new THREE.Mesh(new THREE.CircleGeometry(2600 * XA, 48), phang({ color: 0x77806a })); dat.rotation.x = -Math.PI / 2; dat.position.y = -12; scene.add(dat);
   const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
   const o4 = (z, ban, y, lech) => { const T = 2 * RR / 2 ** z, i0 = Math.floor((TAM[0] + RR) / T), j0 = Math.floor((RR - TAM[1]) / T), k = T / KM;
     for (let i = i0 - ban; i <= i0 + ban; i++) for (let j = j0 - ban; j <= j0 + ban; j++) {
       const cx = ((i + .5) * T - RR - TAM[0]) / KM, cz = (TAM[1] - (RR - (j + .5) * T)) / KM; if (Math.hypot(cx, cz) > (ban + .75) * k) continue;
       tai.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`, t => { toNuoc(t, z, i, j); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
         const m = new THREE.Mesh(new THREE.PlaneGeometry(k + .2, k + .2), phang({ map: t, color: 0xf2efe8 })); m.rotation.x = -Math.PI / 2; m.position.set(cx, y, cz); m.renderOrder = -lech; scene.add(m); can() }, undefined, () => {}) } };
-  o4(16, 3, -3, 4); o4(18, 2, -.5, 2);
+  (o.vt || [[16, 3, -3, 4], [18, 2, -.5, 2]]).forEach(a => o4(...a));
   if (H.ranh) { const sanG = new THREE.Mesh(new THREE.ShapeGeometry(hinh(H.ranh)), phang({ color: 0x8aa56c, transparent: true, opacity: .5, depthWrite: false })); sanG.rotation.x = -Math.PI / 2; sanG.position.y = .05; scene.add(sanG);
     const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(H.ranh.map(([x, z]) => new THREE.Vector3(x, .4, z))), new THREE.LineDashedMaterial({ color: 0xe31b23, dashSize: 5, gapSize: 3.5, toneMapped: false })); vien.computeLineDistances(); scene.add(vien) }
   const DUONG = []; for (const d of H.duong || []) { const m = chuDat(d.ten, d.g, GOC[0], GOC[2]); m.position.set(d.p[0], .6, d.p[1]); scene.add(m); DUONG.push(m) }
@@ -133,7 +134,7 @@ export function taoSaBan(box, H, o = {}) {
     }
     const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1, ma) + .05; g.add(mai);
     const ven = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, yS(n + 1, ma) + .3, z))), new THREE.LineBasicMaterial({ color: 0xb07a45, toneMapped: false })); g.add(ven);
-    const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 }); ten.position.set(gx, yS(n + 1, ma) + 14, gz); g.add(ten);
+    const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 * (o.coChu || 1) }); ten.position.set(gx, yS(n + 1, ma) + 14, gz); g.add(ten);
     T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
   }
   const pTang = (ma, f) => ((H.toa[ma].vienT || []).find(x => x.t.includes(f)) || {}).p || T[ma].p;   // viền khối tầng f (khối đế rộng hơn tòa)
