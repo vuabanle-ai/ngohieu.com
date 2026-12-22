@@ -6,7 +6,8 @@
 //     tang: { h1: 5.4, h: 3.3, n: 25 },                                   // cao tầng 1, cao tầng điển hình, số tầng (minh họa nếu chủ đầu tư không công bố)
 //     toa: { MA: { ten: ['TÒA T1', '25 tầng'], vien: [[x, z]…], n?: 25,     // vien: khối tòa (tầng trên cùng); vienT?: [{ t: [1, 2, …], p: [[x, z]…] }] khối riêng cho các tầng dưới khi tòa giật cấp
 //                  nhom: [{ t: [4, 5, …], mb: 'khoa ảnh mặt bằng', o: [{ c: '01', l: '2PN', p: [[x, z]…] }],
-//                           op?: { w, h, m: [a, b, c, d, e, f] } }] } } }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
+//                           op?: { w, h, m: [a, b, c, d, e, f] } }] } },
+//     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
 //   import { taoSaBan } from '/assets/sa-ban-cc.js?v=1';
@@ -90,7 +91,7 @@ export function taoSaBan(box, H, o = {}) {
   scene.add(new THREE.HemisphereLight(0xffffff, 0xa59f90, 1.9)); const sun = new THREE.DirectionalLight(0xffeccb, 2.3); sun.position.set(220, 300, 160); scene.add(sun);
   const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 25; ctl.maxDistance = 1200 * XA; ctl.zoomToCursor = true;
   let ve = true; const can = () => { ve = true }; ctl.addEventListener('change', can);
-  const lam = p => new THREE.MeshLambertMaterial(p), phang = p => new THREE.MeshBasicMaterial({ toneMapped: false, ...p });
+  const lam = p => new THREE.MeshLambertMaterial(p), phang = p => new THREE.MeshBasicMaterial({ toneMapped: false, ...p }); const M0mai = lam({ color: 0xcfc8ba });
 
   // ---- nền: ảnh vệ tinh Esri, hồ ao tô xanh (mat-nuoc.js) ----
   const dat = new THREE.Mesh(new THREE.CircleGeometry(2600 * XA, 48), phang({ color: 0x77806a })); dat.rotation.x = -Math.PI / 2; dat.position.y = -12; scene.add(dat);
@@ -117,6 +118,37 @@ export function taoSaBan(box, H, o = {}) {
   if (H.ranh) { const sanG = new THREE.Mesh(new THREE.ShapeGeometry(hinh(H.ranh)), phang({ color: 0x8aa56c, transparent: true, opacity: .5, depthWrite: false })); sanG.rotation.x = -Math.PI / 2; sanG.position.y = .05; scene.add(sanG);
     const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(H.ranh.map(([x, z]) => new THREE.Vector3(x, .4, z))), new THREE.LineDashedMaterial({ color: 0xe31b23, dashSize: 5, gapSize: 3.5, toneMapped: false })); vien.computeLineDistances(); scene.add(vien) }
   const DUONG = []; for (const d of H.duong || []) { const m = chuDat(d.ten, d.g, GOC[0], GOC[2]); m.position.set(d.p[0], .6, d.p[1]); scene.add(m); DUONG.push(m) }
+
+  // ---- ảnh tổng mặt bằng chủ đầu tư (cảnh quan, tiện ích) trải lên nền trong ranh, và khối phụ ----
+  // H.nen = { anh, w, h, m: [a, b, c, d, e, f], cat?: [[x, z]…] }: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh); cắt theo `cat` hoặc ranh
+  // H.khoi = [{ kieu: 'xe' | 'kinh', vien, n, h, ten?, mai?: true }]: 'xe' khối nhà xe nổi từng tầng (mai: true thì ốp H.nen lên mái),
+  //          'kinh' tòa chưa mở bán dựng khối kính trong suốt, kẻ vạch từng tầng (n, h minh họa)
+  const anhNen = H.nen && (() => { const t = tai.load(H.nen.anh, () => can()); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t })();
+  const traiAnh = (p, y) => { const N = H.nen, [a, b, c, d, e, f] = N.m, det = a * e - b * d, g = new THREE.ShapeGeometry(hinh(p)), P = g.attributes.position, uv = [];
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = -P.getY(i), u = (e * (x - c) - b * (z - f)) / det, v = (-d * (x - c) + a * (z - f)) / det; uv.push(u / N.w, 1 - v / N.h) }
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); const m = new THREE.Mesh(g, phang({ map: anhNen, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.x = -Math.PI / 2; m.position.y = y; scene.add(m); return m };
+  if (H.nen) traiAnh(H.nen.cat || H.ranh, .12);
+  const KHOI = [];
+  for (const k of H.khoi || []) { const n = k.n || 1, h = k.h || 3, p = k.vien, [gx, gz] = giua(p);
+    if (k.kieu === 'kinh') {
+      const kinh = new THREE.MeshPhysicalMaterial({ color: 0x9cc9ec, transparent: true, opacity: .26, roughness: .08, metalness: .1, depthWrite: false, side: THREE.DoubleSide });
+      const m = new THREE.Mesh(dung(p, n * h), kinh); m.renderOrder = 4; scene.add(m);
+      const vach = [], q = p.concat([p[0]]);
+      for (let f = 0; f <= n; f++) for (let i = 0; i < p.length; i++) vach.push(q[i][0], f * h, q[i][1], q[i + 1][0], f * h, q[i + 1][1]);
+      for (const [x, z] of p) vach.push(x, 0, z, x, n * h, z);
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(vach, 3));
+      scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xdff1ff, transparent: true, opacity: .55, toneMapped: false })));
+      const nh = chu([].concat(k.ten || 'TÒA'), { cao: 6 * (o.coChu || 1), nen: 'rgba(52,110,160,.85)' }); nh.position.set(gx, n * h + 12, gz); scene.add(nh); KHOI.push(m);
+    } else {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
+      x.fillStyle = '#d9d6cf'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#3d4148'; x.fillRect(0, 22, 256, 34);
+      for (let i = 0; i < 256; i += 32) { x.fillStyle = '#c9c5bc'; x.fillRect(i, 22, 5, 34); x.fillStyle = 'rgba(120,170,90,.85)'; x.fillRect(i + 6, 14, 26, 8) }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 16, 1 / h);
+      const tuong = lam({ map: t }), san = lam({ color: 0xcfcac0 });
+      for (let f = 0; f < n; f++) { const m = new THREE.Mesh(dung(p, h), [san, tuong]); m.position.y = f * h; scene.add(m); KHOI.push(m) }
+      if (k.mai && H.nen) traiAnh(p, n * h + .05); else { const m = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M0mai); m.rotation.x = -Math.PI / 2; m.position.y = n * h + .05; scene.add(m) }
+      if (k.ten) { const nh = chu([].concat(k.ten), { cao: 5 * (o.coChu || 1), nen: 'rgba(60,64,72,.82)' }); nh.position.set(gx, n * h + 8, gz); scene.add(nh) }
+    } }
 
   // ---- vật liệu ----
   const texTang = vanMat(r, FH), texDe = vanDe(TG.cao ? TG.cao[0] : H1);

@@ -25,7 +25,11 @@ LOT = [[105.7227874, 21.0103856], [105.7226654, 21.008803], [105.724564, 21.0085
 # góc khu đất trên tổng mặt bằng (điểm ảnh) <-> góc ranh OSM
 MOC = [((105, 275), LOT[0]), ((1240, 275), LOT[4])]
 TOA = {'S1': ('SKY 1', 35, 4, 1j), 'S2': ('SKY 2', 31, 4, 1), 'S3': ('SKY 3', 31, 4, 1), 'E1': ('SKY ELITE 1', 40, 3, 1)}   # tên, số tầng, tầng căn hộ đầu, xoay bản vẽ
-NET = 5200   # ảnh ốp: mb/tang/<khoá>-net.webp
+NET = 5200
+# nhà xe nổi 7 tầng ở giữa dự án (vùng vườn, bể bơi trên tổng mặt bằng; điểm ảnh); 7 tầng theo chủ đầu tư, cao tầng 3,0 m minh họa
+XE = [(343, 610), (378, 573), (965, 573), (1000, 610), (1000, 950), (965, 985), (378, 985), (343, 950)]
+# tòa chưa mở bán: khối kính, số tầng minh họa theo tòa cùng loại (Sky 2, 3: 31; Sky Elite 1: 40)
+KINH = [('S5', 'SKY 5', 31), ('E2', 'SKY ELITE 2', 40)]   # ảnh ốp: mb/tang/<khoá>-net.webp
 
 
 def merc(lo, la):
@@ -102,6 +106,11 @@ def main():
             print('khoảng cách', kiem[i][0], kiem[j][0], round(a.distance(b), 1), 'm', 'CHỒNG' if a.intersects(b) else '')
     lot = Polygon([(w.real, w.imag) for w in (met(*p) for p in LOT)])
     for t, p in kiem: print(t, 'trong ranh' if lot.contains(p) else 'RA NGOÀI RANH', round(p.difference(lot).area, 1))
+    xe = Polygon([((A * complex(u, v) + B).real, (A * complex(u, v) + B).imag) for u, v in XE])
+    print('nhà xe m²', round(xe.area), [(t, round(p.distance(xe), 1)) for t, p in kiem])
+
+    def px(u, v):
+        z = A * complex(u, v) + B; return [round(z.real, 2), round(z.imag, 2)]
 
     def diem(lo, la):
         z = met(lo, la); return [round(z.real, 1), round(z.imag, 1)]
@@ -112,7 +121,11 @@ def main():
            'tam': [round(tam[0], 2), round(tam[1], 2)], 'lat': round(lat, 6), 'ranh': [diem(*p) for p in LOT],
            'duong': [{'ten': 'Đại lộ Thăng Long', 'p': diem(105.7238, 21.010482), 'g': g_dl},
                      {'ten': 'Đường An Thọ 1', 'p': diem(105.7235, 21.008092), 'g': g_at}],
-           'tang': {'cao': [5.4, 4.5, 4.5] + [3.3] * 40, 'de': 3}, 'toa': toa}
+           'tang': {'cao': [5.4, 4.5, 4.5] + [3.3] * 40, 'de': 3}, 'toa': toa,
+           # tổng mặt bằng chủ đầu tư (đã xoá các biển tên tòa) trải lên nền trong ranh và lên mái nhà xe
+           'nen': {'anh': 'nen-tien-ich.webp?v=1', 'w': 1380, 'h': 1205, 'm': [round(A.real, 6), round(-A.imag, 6), round(B.real, 3), round(A.imag, 6), round(A.real, 6), round(B.imag, 3)]},
+           'khoi': [{'kieu': 'xe', 'n': 7, 'h': 3.0, 'mai': True, 'ten': ['NHÀ XE NỔI 7 TẦNG', 'Bể bơi, vườn trên mái'], 'vien': [px(*q) for q in XE]}] +
+                   [{'kieu': 'kinh', 'n': n, 'h': 3.3, 'ten': [ten, 'Chưa mở bán'], 'vien': [px(*map(float, q.split(','))) for q in MB['tmb']['b'][k].split()]} for k, ten, n in KINH]}
     json.dump(out, open(os.path.join(D, 'hinh-3d.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('tam', out['tam'], 'lat', out['lat'])
 
