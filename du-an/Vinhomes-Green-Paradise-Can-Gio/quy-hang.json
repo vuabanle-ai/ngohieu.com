@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "03:51 20/12/2026",
+"updated": "10:52 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -656,19 +656,21 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH"
+"SVH",
+"VSL"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "249.2",
 "tcbg": "Thô có thang",
-"gia": 13314402816,
-"bg": {
-"tttd": 13165856209,
-"tts": 12180110595,
-"vay": 13628743891
-},
+"gia": 12917889149,
+"quy": "Độc quyền VSL",
 "offers": [
+{
+"src": "VSL",
+"gia": 12917889149,
+"tcbg": "Thô có thang"
+},
 {
 "src": "Mayhomes",
 "gia": 13314402816,
@@ -3052,6 +3054,7 @@
 "QCBest",
 "QLG",
 "SVH",
+"VSL",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -3059,8 +3062,14 @@
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
 "huong": "TN",
-"gia": 14326445442,
+"gia": 13908079378,
+"quy": "Độc quyền VSL",
 "offers": [
+{
+"src": "VSL",
+"gia": 13908079378,
+"tcbg": "Thô có thang"
+},
 {
 "src": "QLG",
 "gia": 14326445442,
@@ -3924,9 +3933,15 @@
 "TL-1029": {
 "src": [
 "HD Homes",
-"SVH"
+"SVH",
+"VSL"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK có CKTT",
+"dt": "100.0",
+"dtxd": "325.3",
+"tcbg": "Thô không thang",
+"gia": 24533373625,
+"quy": "Độc quyền VSL"
 },
 "TL-1031": {
 "src": [
@@ -5654,13 +5669,27 @@
 "Newgen",
 "QCBest",
 "SVH",
+"VSL",
 "Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.5",
 "tcbg": "Thô không thang",
-"gia": 15006668907
+"gia": 15006668907,
+"quy": "Độc quyền VSL",
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 15006668907,
+"tcbg": "Thô không thang"
+},
+{
+"src": "VSL",
+"gia": 15006668907,
+"tcbg": "Thô không thang"
+}
+]
 },
 "TL-879": {
 "src": [
@@ -8605,8 +8634,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"VSL"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "261.8",
+"tcbg": "Thô có thang",
+"gia": 14245200367,
+"quy": "Độc quyền VSL"
 },
 "VT-130": {
 "src": [
@@ -12109,8 +12145,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"VSL"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "260.7",
+"tcbg": "Thô có thang",
+"gia": 13017796924,
+"quy": "Độc quyền VSL"
 },
 "VT41-38": {
 "src": [
@@ -13441,12 +13484,15 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH"
+"SVH",
+"VSL"
 ],
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "244.7",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 13251745588,
+"quy": "Độc quyền VSL"
 },
 "VT47-29": {
 "src": [
@@ -14210,12 +14256,15 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH"
+"SVH",
+"VSL"
 ],
 "loai": "SL",
 "dt": "291.9",
 "dtxd": "484.4",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 37452147422,
+"quy": "Độc quyền VSL"
 },
 "VT47A-34": {
 "src": [
@@ -15590,8 +15639,15 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
-]
+"SVH",
+"VSL"
+],
+"loai": "ĐL",
+"dt": "402.9",
+"dtxd": "567.2",
+"tcbg": "Thô có thang",
+"gia": 59314819737,
+"quy": "Độc quyền VSL"
 },
 "VT57-12": {
 "src": [
