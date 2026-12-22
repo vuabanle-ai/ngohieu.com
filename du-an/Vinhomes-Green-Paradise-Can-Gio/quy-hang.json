@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:52 22/12/2026",
+"updated": "14:31 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -10,7 +10,6 @@
 "HD Homes",
 "LM BH - HG",
 "MDLand",
-"MICC",
 "Mayhomes",
 "Minh Minh",
 "Newgen",
@@ -353,7 +352,6 @@
 "SX10-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -373,7 +371,6 @@
 "SX10-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -382,7 +379,6 @@
 "SX10-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -392,7 +388,6 @@
 "SX10-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -407,7 +402,6 @@
 "SX10-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -427,7 +421,6 @@
 "SX10-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -436,7 +429,6 @@
 "SX11-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -445,7 +437,6 @@
 "SX11-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -454,7 +445,6 @@
 "SX11-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -463,7 +453,6 @@
 "SX11-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -478,7 +467,6 @@
 "SX11-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -487,7 +475,6 @@
 "SX2-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -508,7 +495,6 @@
 "SX2-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -517,7 +503,6 @@
 "SX2-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -526,7 +511,6 @@
 "SX2-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -541,7 +525,6 @@
 "SX2-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -550,7 +533,6 @@
 "SX2-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -589,7 +571,14 @@
 "SX2-08": {
 "src": [
 "HD Homes",
-"MICC",
+"Mayhomes",
+"QCBest",
+"SVH"
+]
+},
+"SX2-09": {
+"src": [
+"HD Homes",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -598,7 +587,6 @@
 "SX2-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -607,7 +595,6 @@
 "SX2-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -616,7 +603,6 @@
 "SX2-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -625,7 +611,6 @@
 "SX2-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -634,7 +619,6 @@
 "SX2-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -643,7 +627,6 @@
 "SX2-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -652,7 +635,6 @@
 "SX2-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -687,7 +669,6 @@
 "src": [
 "FS",
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -698,7 +679,6 @@
 "SX2-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -730,7 +710,6 @@
 "SX2-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -739,7 +718,6 @@
 "SX2-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -748,7 +726,6 @@
 "SX2-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -793,7 +770,6 @@
 "SX2-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -834,7 +810,6 @@
 "SX28-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -843,7 +818,6 @@
 "SX28-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -858,7 +832,6 @@
 "SX28-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -867,7 +840,6 @@
 "SX28-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -876,7 +848,6 @@
 "SX28-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -885,7 +856,6 @@
 "SX28-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -894,7 +864,6 @@
 "SX28-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -903,7 +872,6 @@
 "SX28-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -912,7 +880,6 @@
 "SX28-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -921,7 +888,6 @@
 "SX28-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -930,7 +896,6 @@
 "SX28-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -939,7 +904,6 @@
 "SX28-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -948,7 +912,6 @@
 "SX28-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -957,7 +920,6 @@
 "SX28-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -966,7 +928,6 @@
 "SX28-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -981,7 +942,6 @@
 "SX28-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -990,7 +950,6 @@
 "SX28A-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -999,7 +958,6 @@
 "SX28A-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1008,7 +966,6 @@
 "SX28A-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1017,7 +974,6 @@
 "SX28A-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1026,7 +982,6 @@
 "SX28A-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1035,7 +990,6 @@
 "SX28A-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1044,7 +998,6 @@
 "SX28A-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1053,7 +1006,6 @@
 "SX28A-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1062,7 +1014,6 @@
 "SX29-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1071,7 +1022,6 @@
 "SX29-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1080,7 +1030,6 @@
 "SX29-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1089,7 +1038,6 @@
 "SX29-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1098,7 +1046,6 @@
 "SX29-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1107,7 +1054,6 @@
 "SX29-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1116,7 +1062,6 @@
 "SX29-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1125,7 +1070,6 @@
 "SX29-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1134,7 +1078,6 @@
 "SX29-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1143,7 +1086,6 @@
 "SX29-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1152,7 +1094,6 @@
 "SX29-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1161,7 +1102,6 @@
 "SX29-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1170,7 +1110,6 @@
 "SX29-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1179,7 +1118,6 @@
 "SX29-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1188,7 +1126,6 @@
 "SX29-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1197,7 +1134,6 @@
 "SX29-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1206,7 +1142,6 @@
 "SX29-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1215,7 +1150,6 @@
 "SX29-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1224,7 +1158,6 @@
 "SX29-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1233,7 +1166,6 @@
 "SX29-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1242,7 +1174,6 @@
 "SX29-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1251,7 +1182,6 @@
 "SX29-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1260,7 +1190,6 @@
 "SX29-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1269,7 +1198,6 @@
 "SX3-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1278,7 +1206,6 @@
 "SX3-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1287,16 +1214,23 @@
 "SX3-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
 ]
 },
+"SX3-08": {
+"src": [
+"HD Homes",
+"Mayhomes",
+"QCBest",
+"SVH",
+"Đất Việt"
+]
+},
 "SX3-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -1311,7 +1245,6 @@
 "SX3-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1330,7 +1263,6 @@
 "SX3-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1339,7 +1271,6 @@
 "SX3-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1348,7 +1279,6 @@
 "SX3-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1357,7 +1287,6 @@
 "SX3-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -1389,7 +1318,6 @@
 "SX3-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1398,7 +1326,6 @@
 "SX3-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1407,7 +1334,6 @@
 "SX3-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1416,7 +1342,6 @@
 "SX3-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1425,7 +1350,6 @@
 "SX3-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1434,7 +1358,6 @@
 "SX3-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1443,7 +1366,6 @@
 "SX3-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1452,7 +1374,6 @@
 "SX3-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1461,7 +1382,6 @@
 "SX3-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1470,7 +1390,6 @@
 "SX3-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1479,7 +1398,6 @@
 "SX3-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1488,7 +1406,6 @@
 "SX3-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -1522,7 +1439,6 @@
 "SX3-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1544,7 +1460,6 @@
 "SX30-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1553,7 +1468,6 @@
 "SX30-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1562,7 +1476,6 @@
 "SX30-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1571,7 +1484,6 @@
 "SX30-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1580,7 +1492,6 @@
 "SX30-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1589,7 +1500,6 @@
 "SX30-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1598,7 +1508,6 @@
 "SX30-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1607,7 +1516,6 @@
 "SX30-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1616,7 +1524,6 @@
 "SX30-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1625,7 +1532,6 @@
 "SX30-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1634,7 +1540,6 @@
 "SX30-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1643,7 +1548,6 @@
 "SX30-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1652,7 +1556,6 @@
 "SX30-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1661,7 +1564,6 @@
 "SX30-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1670,7 +1572,6 @@
 "SX30-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1679,7 +1580,6 @@
 "SX30-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1688,7 +1588,6 @@
 "SX30-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1697,7 +1596,6 @@
 "SX30-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1706,7 +1604,6 @@
 "SX30-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1715,7 +1612,6 @@
 "SX30-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1724,7 +1620,6 @@
 "SX30-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1733,7 +1628,6 @@
 "SX30-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -1748,7 +1642,6 @@
 "SX30-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1757,7 +1650,6 @@
 "SX30-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1766,7 +1658,6 @@
 "SX30-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1775,7 +1666,6 @@
 "SX31-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1784,7 +1674,6 @@
 "SX31-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1793,7 +1682,6 @@
 "SX31-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1802,7 +1690,6 @@
 "SX31-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1811,7 +1698,6 @@
 "SX31-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1820,7 +1706,6 @@
 "SX31-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1829,7 +1714,6 @@
 "SX31-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1838,7 +1722,6 @@
 "SX31-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -1858,7 +1741,6 @@
 "SX31-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1867,7 +1749,6 @@
 "SX31-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -1877,29 +1758,11 @@
 "dt": "90.0",
 "dtxd": "308.9",
 "tcbg": "Thô có thang",
-"huong": "Newland-VPB",
-"gia": 16366303756,
-"bg": {
-"tts": 14989518664,
-"vay": 16786623408
-},
-"quy": "Độc quyền MICC",
-"offers": [
-{
-"src": "MICC",
 "gia": 16366303756
-},
-{
-"src": "Việt Á Land",
-"gia": 16366303756,
-"tcbg": "Thô có thang"
-}
-]
 },
 "SX31-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1908,7 +1771,6 @@
 "SX31-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1917,7 +1779,6 @@
 "SX31-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1927,7 +1788,6 @@
 "src": [
 "FS",
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1938,7 +1798,6 @@
 "SX31-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1948,7 +1807,6 @@
 "src": [
 "FS",
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1959,7 +1817,6 @@
 "SX31-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1968,7 +1825,6 @@
 "SX31-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1977,7 +1833,6 @@
 "SX31-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1986,7 +1841,6 @@
 "SX31-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -1995,7 +1849,6 @@
 "SX31-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2015,7 +1868,6 @@
 "SX31-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2024,7 +1876,6 @@
 "SX31-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2033,7 +1884,6 @@
 "SX31-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2042,7 +1892,6 @@
 "SX31-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2051,7 +1900,6 @@
 "SX31-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2060,7 +1908,6 @@
 "SX31-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2075,7 +1922,6 @@
 "SX31-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2084,7 +1930,6 @@
 "SX31-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2093,7 +1938,6 @@
 "SX31-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2102,7 +1946,6 @@
 "SX31-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2111,7 +1954,6 @@
 "SX31-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2120,7 +1962,6 @@
 "SX32-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2129,7 +1970,6 @@
 "SX32-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2138,7 +1978,6 @@
 "SX32-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2147,7 +1986,6 @@
 "SX32-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2156,7 +1994,6 @@
 "SX32-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2165,7 +2002,6 @@
 "SX32-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2174,7 +2010,6 @@
 "SX32-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2183,7 +2018,6 @@
 "SX32-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2192,7 +2026,6 @@
 "SX32-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2201,7 +2034,6 @@
 "SX32-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2210,7 +2042,6 @@
 "SX32-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2219,7 +2050,6 @@
 "SX32-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2228,7 +2058,6 @@
 "SX32-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2237,7 +2066,6 @@
 "SX32-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2246,7 +2074,6 @@
 "SX32-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2255,7 +2082,6 @@
 "SX32-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2264,7 +2090,6 @@
 "SX32-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2273,7 +2098,6 @@
 "SX32-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2282,7 +2106,6 @@
 "SX4-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2310,7 +2133,6 @@
 "SX4-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2319,7 +2141,6 @@
 "SX4-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2328,7 +2149,6 @@
 "SX4-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -2362,7 +2182,6 @@
 "SX4-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2371,7 +2190,6 @@
 "SX4-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2392,7 +2210,6 @@
 "SX4-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -2402,18 +2219,13 @@
 "dt": "75.0",
 "dtxd": "246.0",
 "tcbg": "Thô có thang",
-"huong": "Danh Thủ-TPB",
 "gia": 13467090278,
 "bg": {
+"tttd": 13317784260,
 "tts": 12320704444,
-"vay": 13799748389
+"vay": 13785961237
 },
-"quy": "Độc quyền MICC",
 "offers": [
-{
-"src": "MICC",
-"gia": 13467090278
-},
 {
 "src": "Mayhomes",
 "gia": 13467090278,
@@ -2429,7 +2241,6 @@
 "SX4-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2438,7 +2249,6 @@
 "SX4-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2447,7 +2257,6 @@
 "SX4-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2475,7 +2284,6 @@
 "SX4-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2484,7 +2292,6 @@
 "SX4-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2493,7 +2300,6 @@
 "SX4-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2521,7 +2327,6 @@
 "SX4-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2530,7 +2335,6 @@
 "SX4-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2539,7 +2343,6 @@
 "SX4-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2548,7 +2351,6 @@
 "SX4-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2557,7 +2359,6 @@
 "SX4-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2575,7 +2376,6 @@
 "SX4-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2584,7 +2384,6 @@
 "SX4-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2593,7 +2392,6 @@
 "SX4-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2602,7 +2400,6 @@
 "SX4-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2611,7 +2408,6 @@
 "SX4-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2620,7 +2416,6 @@
 "SX4-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2629,7 +2424,6 @@
 "SX4-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2638,7 +2432,6 @@
 "SX4-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2647,7 +2440,6 @@
 "SX4-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2656,7 +2448,6 @@
 "SX4-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2665,7 +2456,6 @@
 "SX4-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2674,7 +2464,6 @@
 "SX4-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2683,7 +2472,6 @@
 "SX5-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2692,7 +2480,6 @@
 "SX5-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2701,7 +2488,6 @@
 "SX5-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2710,7 +2496,6 @@
 "SX5-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -2742,7 +2527,6 @@
 "SX5-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2751,7 +2535,6 @@
 "SX5-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2760,7 +2543,6 @@
 "SX5-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2769,7 +2551,6 @@
 "SX5-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2784,7 +2565,6 @@
 "SX5-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -2805,7 +2585,6 @@
 "SX5-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2814,7 +2593,6 @@
 "SX5-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2823,7 +2601,6 @@
 "SX5-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2832,7 +2609,6 @@
 "SX5-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2841,7 +2617,6 @@
 "SX5-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2850,7 +2625,6 @@
 "SX5-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -2882,7 +2656,6 @@
 "SX5-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2891,7 +2664,6 @@
 "SX5-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2900,7 +2672,6 @@
 "SX5-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2909,7 +2680,6 @@
 "SX5-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2918,7 +2688,6 @@
 "SX5-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2927,7 +2696,6 @@
 "SX5-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2936,7 +2704,6 @@
 "SX5-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -2970,7 +2737,6 @@
 "SX5-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2979,7 +2745,6 @@
 "SX5-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2988,7 +2753,6 @@
 "SX5-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -2997,7 +2761,6 @@
 "SX5-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -3031,7 +2794,6 @@
 "SX5-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3040,7 +2802,6 @@
 "SX5-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3049,7 +2810,6 @@
 "SX5-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -3090,7 +2850,6 @@
 "SX5-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3099,7 +2858,6 @@
 "SX5-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3108,7 +2866,6 @@
 "SX6-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3117,7 +2874,6 @@
 "SX6-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3126,7 +2882,6 @@
 "SX6-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3135,7 +2890,6 @@
 "SX6-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3144,7 +2898,6 @@
 "SX6-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3153,7 +2906,6 @@
 "SX6-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3162,7 +2914,6 @@
 "SX6-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3171,7 +2922,6 @@
 "SX6-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3180,7 +2930,6 @@
 "SX6-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3189,7 +2938,6 @@
 "SX6-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3198,7 +2946,6 @@
 "SX6-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3207,7 +2954,6 @@
 "SX6-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3216,7 +2962,6 @@
 "SX6-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3225,7 +2970,6 @@
 "SX6-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3234,7 +2978,6 @@
 "SX6-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3243,7 +2986,6 @@
 "SX6-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3252,7 +2994,6 @@
 "SX8-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3261,7 +3002,6 @@
 "SX8-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3295,7 +3035,6 @@
 "SX8-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3310,7 +3049,6 @@
 "SX8-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3331,7 +3069,6 @@
 "SX8-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3346,7 +3083,6 @@
 "SX8-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3355,7 +3091,6 @@
 "SX8-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3364,7 +3099,6 @@
 "SX8-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3373,7 +3107,6 @@
 "SX8-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3393,7 +3126,6 @@
 "SX8-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3403,7 +3135,6 @@
 "SX8-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3412,7 +3143,6 @@
 "SX8-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3421,7 +3151,6 @@
 "SX8-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3430,7 +3159,6 @@
 "SX8-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3445,7 +3173,6 @@
 "SX8-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3464,7 +3191,6 @@
 "SX8-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3473,7 +3199,6 @@
 "SX8-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3483,7 +3208,6 @@
 "SX8-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3498,7 +3222,6 @@
 "SX8-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3507,7 +3230,6 @@
 "SX8-39": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3522,7 +3244,6 @@
 "SX8-41": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3531,7 +3252,6 @@
 "SX8-43": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3540,7 +3260,6 @@
 "SX8-45": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3560,7 +3279,6 @@
 "SX9-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3569,7 +3287,6 @@
 "SX9-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3584,7 +3301,6 @@
 "SX9-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3603,7 +3319,6 @@
 "SX9-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3612,7 +3327,6 @@
 "SX9-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3621,7 +3335,6 @@
 "SX9-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3631,7 +3344,6 @@
 "SX9-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3640,7 +3352,6 @@
 "SX9-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3660,7 +3371,6 @@
 "SX9-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3669,7 +3379,6 @@
 "SX9-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3678,7 +3387,6 @@
 "SX9-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3693,7 +3401,6 @@
 "SX9-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3702,7 +3409,6 @@
 "SX9-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3711,7 +3417,6 @@
 "SX9-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3720,7 +3425,6 @@
 "SX9-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3729,7 +3433,6 @@
 "SX9-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3738,7 +3441,6 @@
 "SX9-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3758,7 +3460,6 @@
 "SX9-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3767,7 +3468,6 @@
 "SX9-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3776,7 +3476,6 @@
 "SX9-42": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3785,7 +3484,6 @@
 "SX9-44": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -3800,7 +3498,6 @@
 "SX9-46": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -3809,7 +3506,6 @@
 "SX9-48": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4174,7 +3870,6 @@
 "TL-1084": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4191,7 +3886,6 @@
 "TL-1086": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4208,7 +3902,6 @@
 "TL-1088": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4225,7 +3918,6 @@
 "TL-1090": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4250,7 +3942,6 @@
 "TL-1092": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4267,7 +3958,6 @@
 "TL-1094": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4284,7 +3974,6 @@
 "TL-1096": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -4722,18 +4411,9 @@
 "TL-1208": {
 "src": [
 "HD Homes",
-"MICC",
 "SVH"
 ],
-"loai": "LK",
-"dtxd": "360.9",
-"tcbg": "14/09/2026",
-"gia": 25183819196,
-"bg": {
-"tts": 23221823441,
-"vay": 25981304715
-},
-"quy": "Độc quyền MICC"
+"tcbg": "14/09/2026"
 },
 "TL-1210": {
 "src": [
@@ -5319,7 +4999,6 @@
 "TL-837": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5333,7 +5012,6 @@
 "TL-841": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5342,18 +5020,11 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "234.4",
-"tcbg": "Thô (không thang)",
-"gia": 15223587665,
-"bg": {
-"tts": 14008201082,
-"vay": 15672655570
-},
-"quy": "Độc quyền MICC"
+"tcbg": "Thô (không thang)"
 },
 "TL-843": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5367,7 +5038,6 @@
 "TL-845": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5376,18 +5046,11 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "234.4",
-"tcbg": "Thô (không thang)",
-"gia": 15223587665,
-"bg": {
-"tts": 14008201082,
-"vay": 15672655570
-},
-"quy": "Độc quyền MICC"
+"tcbg": "Thô (không thang)"
 },
 "TL-847": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5402,7 +5065,6 @@
 "TL-849": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5423,7 +5085,6 @@
 "TL-851": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5437,7 +5098,6 @@
 "TL-853": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5451,7 +5111,6 @@
 "TL-855": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5465,7 +5124,6 @@
 "TL-857": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5487,7 +5145,6 @@
 "TL-859": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5522,7 +5179,6 @@
 "TL-861": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5544,7 +5200,6 @@
 "TL-863": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5558,7 +5213,6 @@
 "TL-865": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5572,7 +5226,6 @@
 "TL-867": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5594,7 +5247,6 @@
 "TL-869": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5615,7 +5267,6 @@
 "TL-871": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5629,7 +5280,6 @@
 "TL-873": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5643,7 +5293,6 @@
 "TL-875": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5664,7 +5313,6 @@
 "TL-877": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5701,7 +5349,6 @@
 "TL-881": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5716,7 +5363,6 @@
 "TL-883": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5738,7 +5384,6 @@
 "TL-885": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5753,7 +5398,6 @@
 "TL-887": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5767,7 +5411,6 @@
 "TL-889": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5782,7 +5425,6 @@
 "TL-891": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5796,7 +5438,6 @@
 "TL-893": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5810,7 +5451,6 @@
 "TL-895": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5824,7 +5464,6 @@
 "TL-897": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5838,7 +5477,6 @@
 "TL-899": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5854,7 +5492,6 @@
 "TL-901": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5868,7 +5505,6 @@
 "TL-903": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5896,7 +5532,6 @@
 "TL-909": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5910,7 +5545,6 @@
 "TL-911": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5924,7 +5558,6 @@
 "TL-913": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5938,7 +5571,6 @@
 "TL-915": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5958,7 +5590,6 @@
 "TL-917": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -5972,7 +5603,6 @@
 "TL-919": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -6000,7 +5630,6 @@
 "TL-925": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -8278,7 +7907,6 @@
 "VT-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8299,7 +7927,6 @@
 "VT-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8309,7 +7936,6 @@
 "VT-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8324,7 +7950,6 @@
 "VT-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8334,7 +7959,6 @@
 "VT-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8343,7 +7967,6 @@
 "VT-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8353,7 +7976,6 @@
 "VT-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8362,7 +7984,6 @@
 "VT-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8372,7 +7993,6 @@
 "VT-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8381,7 +8001,6 @@
 "VT-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8400,7 +8019,6 @@
 "VT-100": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8410,7 +8028,6 @@
 "VT-102": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -8444,7 +8061,6 @@
 "VT-104": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8464,7 +8080,6 @@
 "VT-106": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8474,7 +8089,6 @@
 "VT-108": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8494,7 +8108,6 @@
 "VT-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8503,7 +8116,6 @@
 "VT-110": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8513,7 +8125,6 @@
 "VT-114": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8524,7 +8135,6 @@
 "VT-116": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8534,7 +8144,6 @@
 "VT-118": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8545,7 +8154,6 @@
 "VT-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8565,7 +8173,6 @@
 "VT-120": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8593,7 +8200,6 @@
 "VT-122": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8603,7 +8209,6 @@
 "VT-126": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8621,7 +8226,6 @@
 "VT-128": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8631,7 +8235,6 @@
 "VT-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8647,7 +8250,6 @@
 "VT-130": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8658,7 +8260,6 @@
 "VT-132": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8677,7 +8278,6 @@
 "VT-134": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8687,7 +8287,6 @@
 "VT-136": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8697,7 +8296,6 @@
 "VT-138": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8707,7 +8305,6 @@
 "VT-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8727,7 +8324,6 @@
 "VT-140": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8737,7 +8333,6 @@
 "VT-142": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8747,7 +8342,6 @@
 "VT-144": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8757,7 +8351,6 @@
 "VT-146": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8767,7 +8360,6 @@
 "VT-148": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8777,7 +8369,6 @@
 "VT-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8786,7 +8377,6 @@
 "VT-150": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8796,7 +8386,6 @@
 "VT-152": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8806,7 +8395,6 @@
 "VT-154": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8816,7 +8404,6 @@
 "VT-156": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8826,7 +8413,6 @@
 "VT-158": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -8841,7 +8427,6 @@
 "VT-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8851,7 +8436,6 @@
 "VT-160": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8861,7 +8445,6 @@
 "VT-162": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8871,7 +8454,6 @@
 "VT-164": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8881,7 +8463,6 @@
 "VT-166": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8891,7 +8472,6 @@
 "VT-168": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8901,7 +8481,6 @@
 "VT-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8910,7 +8489,6 @@
 "VT-170": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8920,7 +8498,6 @@
 "VT-172": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8930,7 +8507,6 @@
 "VT-174": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8940,7 +8516,6 @@
 "VT-176": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8950,7 +8525,6 @@
 "VT-178": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8960,7 +8534,6 @@
 "VT-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8970,7 +8543,6 @@
 "VT-180": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8980,7 +8552,6 @@
 "VT-182": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -8990,7 +8561,6 @@
 "VT-184": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9000,7 +8570,6 @@
 "VT-186": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9010,7 +8579,6 @@
 "VT-190": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9020,7 +8588,6 @@
 "VT-192": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9030,7 +8597,6 @@
 "VT-194": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9040,7 +8606,6 @@
 "VT-196": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9050,7 +8615,6 @@
 "VT-198": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9060,7 +8624,6 @@
 "VT-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9070,7 +8633,6 @@
 "VT-200": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9080,7 +8642,6 @@
 "VT-202": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9090,7 +8651,6 @@
 "VT-204": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9100,7 +8660,6 @@
 "VT-206": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9110,7 +8669,6 @@
 "VT-208": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9120,7 +8678,6 @@
 "VT-210": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9129,7 +8686,6 @@
 "VT-212": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -9163,7 +8719,6 @@
 "VT-214": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9172,7 +8727,6 @@
 "VT-216": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9191,7 +8745,6 @@
 "VT-218": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9200,7 +8753,6 @@
 "VT-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9210,7 +8762,6 @@
 "VT-220": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9219,7 +8770,6 @@
 "VT-222": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9228,7 +8778,6 @@
 "VT-224": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9237,7 +8786,6 @@
 "VT-226": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9246,7 +8794,6 @@
 "VT-228": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9255,7 +8802,6 @@
 "VT-230": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9264,7 +8810,6 @@
 "VT-232": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9274,7 +8819,6 @@
 "src": [
 "FS",
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -9295,7 +8839,6 @@
 "VT-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9306,7 +8849,6 @@
 "src": [
 "FS",
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9317,7 +8859,6 @@
 "VT-244": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -9332,7 +8873,6 @@
 "VT-246": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9341,7 +8881,6 @@
 "VT-248": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9350,7 +8889,6 @@
 "VT-250": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9359,7 +8897,6 @@
 "VT-252": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9368,7 +8905,6 @@
 "VT-254": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9377,7 +8913,6 @@
 "VT-256": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9386,7 +8921,6 @@
 "VT-258": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9395,7 +8929,6 @@
 "VT-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9405,7 +8938,6 @@
 "VT-260": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9414,7 +8946,6 @@
 "VT-262": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9423,7 +8954,6 @@
 "VT-264": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9432,7 +8962,6 @@
 "VT-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9442,7 +8971,6 @@
 "VT-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9452,7 +8980,6 @@
 "VT-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9462,7 +8989,6 @@
 "VT-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9472,7 +8998,6 @@
 "VT-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9482,7 +9007,6 @@
 "VT-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9492,7 +9016,6 @@
 "VT-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9502,7 +9025,6 @@
 "VT-42": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9512,7 +9034,6 @@
 "VT-44": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9522,7 +9043,6 @@
 "VT-46": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9532,7 +9052,6 @@
 "VT-48": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9542,7 +9061,6 @@
 "VT-50": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9552,7 +9070,6 @@
 "VT-52": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9562,7 +9079,6 @@
 "VT-54": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9572,7 +9088,6 @@
 "VT-56": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9582,7 +9097,6 @@
 "VT-58": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9592,7 +9106,6 @@
 "VT-60": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9602,7 +9115,6 @@
 "VT-62": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9612,7 +9124,6 @@
 "VT-64": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9622,7 +9133,6 @@
 "VT-66": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9632,7 +9142,6 @@
 "VT-68": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9642,7 +9151,6 @@
 "VT-70": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9652,7 +9160,6 @@
 "VT-72": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9662,7 +9169,6 @@
 "VT-74": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9681,7 +9187,6 @@
 "VT-76": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9691,7 +9196,6 @@
 "VT-78": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9701,7 +9205,6 @@
 "VT-80": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9711,7 +9214,6 @@
 "VT-82": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9721,7 +9223,6 @@
 "VT-84": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9731,7 +9232,6 @@
 "VT-86": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9741,7 +9241,6 @@
 "VT-88": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -9769,7 +9268,6 @@
 "VT-90": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -9784,7 +9282,6 @@
 "VT-92": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9794,7 +9291,6 @@
 "VT-94": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -9804,7 +9300,6 @@
 "VT-96": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -9838,7 +9333,6 @@
 "VT-98": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "QLG",
@@ -10075,7 +9569,6 @@
 "VT39-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10102,7 +9595,6 @@
 "VT39-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10129,7 +9621,6 @@
 "VT39-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10145,7 +9636,6 @@
 "VT39-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10172,7 +9662,6 @@
 "VT39-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10200,7 +9689,6 @@
 "VT39-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10227,7 +9715,6 @@
 "VT39-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10254,7 +9741,6 @@
 "VT39-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10270,7 +9756,6 @@
 "VT39-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10286,7 +9771,6 @@
 "VT39-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10302,7 +9786,6 @@
 "VT39-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10324,7 +9807,6 @@
 "VT39-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10346,7 +9828,6 @@
 "VT39-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10362,7 +9843,6 @@
 "VT39-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10378,7 +9858,6 @@
 "VT39-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10394,7 +9873,6 @@
 "VT39-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10410,7 +9888,6 @@
 "VT39-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10426,7 +9903,6 @@
 "VT39-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10442,7 +9918,6 @@
 "VT39-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10458,7 +9933,6 @@
 "VT39-39": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -10485,7 +9959,6 @@
 "VT39-41": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10571,7 +10044,6 @@
 "VT40-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10580,7 +10052,6 @@
 "VT40-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10589,7 +10060,6 @@
 "VT40-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10598,7 +10068,6 @@
 "VT40-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10607,7 +10076,6 @@
 "VT40-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10616,7 +10084,6 @@
 "VT40-110": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10625,7 +10092,6 @@
 "VT40-112": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10634,7 +10100,6 @@
 "VT40-114": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10643,7 +10108,6 @@
 "VT40-116": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10652,7 +10116,6 @@
 "VT40-118": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10661,7 +10124,6 @@
 "VT40-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10670,7 +10132,6 @@
 "VT40-120": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10679,7 +10140,6 @@
 "VT40-122": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10688,7 +10148,6 @@
 "VT40-124": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10697,7 +10156,6 @@
 "VT40-126": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10706,7 +10164,6 @@
 "VT40-128": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10715,7 +10172,6 @@
 "VT40-130": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10724,7 +10180,6 @@
 "VT40-132": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10733,7 +10188,6 @@
 "VT40-134": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10742,7 +10196,6 @@
 "VT40-136": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10751,7 +10204,6 @@
 "VT40-138": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10760,7 +10212,6 @@
 "VT40-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10769,7 +10220,6 @@
 "VT40-140": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10778,7 +10228,6 @@
 "VT40-142": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10787,7 +10236,6 @@
 "VT40-144": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10796,7 +10244,6 @@
 "VT40-146": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10805,7 +10252,6 @@
 "VT40-148": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10814,7 +10260,6 @@
 "VT40-150": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10823,7 +10268,6 @@
 "VT40-152": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10832,7 +10276,6 @@
 "VT40-154": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10841,7 +10284,6 @@
 "VT40-156": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10850,7 +10292,6 @@
 "VT40-158": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10859,7 +10300,6 @@
 "VT40-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10868,7 +10308,6 @@
 "VT40-160": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10877,7 +10316,6 @@
 "VT40-162": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10886,7 +10324,6 @@
 "VT40-164": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10895,7 +10332,6 @@
 "VT40-166": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10904,7 +10340,6 @@
 "VT40-168": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10913,7 +10348,6 @@
 "VT40-170": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10922,7 +10356,6 @@
 "VT40-172": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10931,7 +10364,6 @@
 "VT40-174": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10940,7 +10372,6 @@
 "VT40-176": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10949,7 +10380,6 @@
 "VT40-178": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10958,7 +10388,6 @@
 "VT40-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10967,7 +10396,6 @@
 "VT40-180": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10976,7 +10404,6 @@
 "VT40-182": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10985,7 +10412,6 @@
 "VT40-184": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -10994,7 +10420,6 @@
 "VT40-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11003,7 +10428,6 @@
 "VT40-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11012,7 +10436,6 @@
 "VT40-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11022,7 +10445,6 @@
 "src": [
 "FS",
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11033,7 +10455,6 @@
 "VT40-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11042,7 +10463,6 @@
 "VT40-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11051,7 +10471,6 @@
 "VT40-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11060,7 +10479,6 @@
 "VT40-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11069,7 +10487,6 @@
 "VT40-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11078,7 +10495,6 @@
 "VT40-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11087,7 +10503,6 @@
 "VT40-42": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11096,7 +10511,6 @@
 "VT40-44": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11105,7 +10519,6 @@
 "VT40-46": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11114,7 +10527,6 @@
 "VT40-48": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11123,7 +10535,6 @@
 "VT40-50": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11132,7 +10543,6 @@
 "VT40-52": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11141,7 +10551,6 @@
 "VT40-54": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11150,7 +10559,6 @@
 "VT40-56": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11159,7 +10567,6 @@
 "VT40-58": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11168,7 +10575,6 @@
 "VT40-60": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11177,7 +10583,6 @@
 "VT40-62": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11186,7 +10591,6 @@
 "VT40-64": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11195,7 +10599,6 @@
 "VT40-66": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11204,7 +10607,6 @@
 "VT40-68": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11213,7 +10615,6 @@
 "VT40-70": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11222,7 +10623,6 @@
 "VT40-72": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11231,7 +10631,6 @@
 "VT40-74": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11240,7 +10639,6 @@
 "VT40-76": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11249,7 +10647,6 @@
 "VT40-78": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11258,7 +10655,6 @@
 "VT40-80": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11267,7 +10663,6 @@
 "VT40-82": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11276,7 +10671,6 @@
 "VT40-84": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11285,7 +10679,6 @@
 "VT40-86": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11294,7 +10687,6 @@
 "VT40-88": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11303,7 +10695,6 @@
 "VT40-90": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11312,7 +10703,6 @@
 "VT40-92": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11321,7 +10711,6 @@
 "VT40-94": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11330,7 +10719,6 @@
 "VT40-96": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11339,7 +10727,6 @@
 "VT41-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11348,7 +10735,6 @@
 "VT41-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11357,7 +10743,6 @@
 "VT41-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11378,7 +10763,6 @@
 "VT41-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11387,7 +10771,6 @@
 "VT41-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11396,7 +10779,6 @@
 "VT41-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11406,7 +10788,6 @@
 "VT41-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11426,7 +10807,6 @@
 "VT41-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11435,7 +10815,6 @@
 "VT41-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11444,7 +10823,6 @@
 "VT41-100": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11453,7 +10831,6 @@
 "VT41-102": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11463,7 +10840,6 @@
 "VT41-104": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11482,7 +10858,6 @@
 "VT41-106": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11491,7 +10866,6 @@
 "VT41-108": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11511,7 +10885,6 @@
 "VT41-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11520,7 +10893,6 @@
 "VT41-110": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11540,7 +10912,6 @@
 "VT41-111": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11549,7 +10920,6 @@
 "VT41-113": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11558,7 +10928,6 @@
 "VT41-114": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11567,7 +10936,6 @@
 "VT41-115": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11577,7 +10945,6 @@
 "VT41-116": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11586,7 +10953,6 @@
 "VT41-117": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11595,7 +10961,6 @@
 "VT41-119": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11604,7 +10969,6 @@
 "VT41-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11613,7 +10977,6 @@
 "VT41-120": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11622,7 +10985,6 @@
 "VT41-121": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11631,7 +10993,6 @@
 "VT41-122": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11640,7 +11001,6 @@
 "VT41-123": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11649,7 +11009,6 @@
 "VT41-124": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11658,7 +11017,6 @@
 "VT41-125": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11667,7 +11025,6 @@
 "VT41-127": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11676,7 +11033,6 @@
 "VT41-129": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11685,7 +11041,6 @@
 "VT41-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11694,7 +11049,6 @@
 "VT41-131": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11703,7 +11057,6 @@
 "VT41-133": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11712,7 +11065,6 @@
 "VT41-135": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11721,7 +11073,6 @@
 "VT41-137": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11730,7 +11081,6 @@
 "VT41-139": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11739,7 +11089,6 @@
 "VT41-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11748,7 +11097,6 @@
 "VT41-141": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11757,7 +11105,6 @@
 "VT41-143": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11766,7 +11113,6 @@
 "VT41-145": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11775,7 +11121,6 @@
 "VT41-147": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11784,7 +11129,6 @@
 "VT41-149": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11793,7 +11137,6 @@
 "VT41-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11802,7 +11145,6 @@
 "VT41-151": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11811,7 +11153,6 @@
 "VT41-153": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11820,7 +11161,6 @@
 "VT41-155": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11829,7 +11169,6 @@
 "VT41-157": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11838,7 +11177,6 @@
 "VT41-159": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11847,7 +11185,6 @@
 "VT41-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11856,7 +11193,6 @@
 "VT41-161": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11865,7 +11201,6 @@
 "VT41-163": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11874,7 +11209,6 @@
 "VT41-165": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11883,7 +11217,6 @@
 "VT41-167": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11892,7 +11225,6 @@
 "VT41-169": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11901,7 +11233,6 @@
 "VT41-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11910,7 +11241,6 @@
 "VT41-171": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11919,7 +11249,6 @@
 "VT41-173": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11928,7 +11257,6 @@
 "VT41-175": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11937,7 +11265,6 @@
 "VT41-177": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11946,7 +11273,6 @@
 "VT41-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11955,7 +11281,6 @@
 "VT41-181": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -11965,7 +11290,6 @@
 "VT41-183": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11974,7 +11298,6 @@
 "VT41-185": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11983,7 +11306,6 @@
 "VT41-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -11992,7 +11314,6 @@
 "VT41-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12001,7 +11322,6 @@
 "VT41-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12010,7 +11330,6 @@
 "VT41-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12019,7 +11338,6 @@
 "VT41-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12028,7 +11346,6 @@
 "VT41-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12037,7 +11354,6 @@
 "VT41-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12046,7 +11362,6 @@
 "VT41-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12055,7 +11370,6 @@
 "VT41-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12064,7 +11378,6 @@
 "VT41-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12073,7 +11386,6 @@
 "VT41-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12082,7 +11394,6 @@
 "VT41-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12091,7 +11402,6 @@
 "VT41-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12106,7 +11416,6 @@
 "VT41-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12115,7 +11424,6 @@
 "VT41-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12124,7 +11432,6 @@
 "VT41-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12133,7 +11440,6 @@
 "VT41-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12142,7 +11448,6 @@
 "VT41-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12158,7 +11463,6 @@
 "VT41-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12167,7 +11471,6 @@
 "VT41-39": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12176,7 +11479,6 @@
 "VT41-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12185,7 +11487,6 @@
 "VT41-41": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12194,7 +11495,6 @@
 "VT41-42": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12203,7 +11503,6 @@
 "VT41-43": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12212,7 +11511,6 @@
 "VT41-44": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12221,7 +11519,6 @@
 "VT41-45": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12230,7 +11527,6 @@
 "VT41-46": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12239,7 +11535,6 @@
 "VT41-47": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12248,7 +11543,6 @@
 "VT41-48": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12263,7 +11557,6 @@
 "VT41-49": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12272,7 +11565,6 @@
 "VT41-50": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12281,7 +11573,6 @@
 "VT41-51": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12290,7 +11581,6 @@
 "VT41-52": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12299,7 +11589,6 @@
 "VT41-53": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12308,7 +11597,6 @@
 "VT41-55": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12317,7 +11605,6 @@
 "VT41-56": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12335,7 +11622,6 @@
 "VT41-57": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12344,7 +11630,6 @@
 "VT41-59": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12353,7 +11638,6 @@
 "VT41-60": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12362,7 +11646,6 @@
 "VT41-61": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12371,7 +11654,6 @@
 "VT41-62": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12380,7 +11662,6 @@
 "VT41-63": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12389,7 +11670,6 @@
 "VT41-64": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12398,7 +11678,6 @@
 "VT41-65": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12407,7 +11686,6 @@
 "VT41-66": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12416,7 +11694,6 @@
 "VT41-67": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12425,7 +11702,6 @@
 "VT41-68": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12434,7 +11710,6 @@
 "VT41-69": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12443,7 +11718,6 @@
 "VT41-70": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12452,7 +11726,6 @@
 "VT41-71": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12461,7 +11734,6 @@
 "VT41-72": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12470,7 +11742,6 @@
 "VT41-73": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12479,7 +11750,6 @@
 "VT41-74": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12488,7 +11758,6 @@
 "VT41-75": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12497,7 +11766,6 @@
 "VT41-76": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12506,7 +11774,6 @@
 "VT41-77": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12515,7 +11782,6 @@
 "VT41-78": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12524,7 +11790,6 @@
 "VT41-79": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12533,7 +11798,6 @@
 "VT41-81": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12542,7 +11806,6 @@
 "VT41-83": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12551,7 +11814,6 @@
 "VT41-84": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12566,7 +11828,6 @@
 "VT41-85": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12575,7 +11836,6 @@
 "VT41-86": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12584,7 +11844,6 @@
 "VT41-87": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12594,7 +11853,6 @@
 "VT41-88": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12622,7 +11880,6 @@
 "VT41-89": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12631,7 +11888,6 @@
 "VT41-90": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12646,7 +11902,6 @@
 "VT41-91": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12655,7 +11910,6 @@
 "VT41-92": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12664,7 +11918,6 @@
 "VT41-93": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12673,7 +11926,6 @@
 "VT41-94": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12683,7 +11935,6 @@
 "VT41-95": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12692,7 +11943,6 @@
 "VT41-96": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12701,7 +11951,6 @@
 "VT41-98": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12710,7 +11959,6 @@
 "VT44-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12719,7 +11967,6 @@
 "VT44-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12728,7 +11975,6 @@
 "VT44-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12737,7 +11983,6 @@
 "VT44-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12746,7 +11991,6 @@
 "VT44-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12755,7 +11999,6 @@
 "VT44-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12764,7 +12007,6 @@
 "VT44-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12773,7 +12015,6 @@
 "VT44-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12782,7 +12023,6 @@
 "VT44-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12791,7 +12031,6 @@
 "VT44-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12800,7 +12039,6 @@
 "VT44-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12809,7 +12047,6 @@
 "VT44-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12818,7 +12055,6 @@
 "VT44-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12827,7 +12063,6 @@
 "VT44-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12836,7 +12071,6 @@
 "VT44-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12845,7 +12079,6 @@
 "VT44-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12854,7 +12087,6 @@
 "VT44-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12863,7 +12095,6 @@
 "VT44-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12872,7 +12103,6 @@
 "VT45-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12881,7 +12111,6 @@
 "VT45-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12890,7 +12119,6 @@
 "VT45-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12899,7 +12127,6 @@
 "VT45-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12908,7 +12135,6 @@
 "VT45-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12917,7 +12143,6 @@
 "VT45-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12926,7 +12151,6 @@
 "VT45-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12935,7 +12159,6 @@
 "VT45-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12944,7 +12167,6 @@
 "VT45-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12953,7 +12175,6 @@
 "VT45-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12962,7 +12183,6 @@
 "VT45-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12971,7 +12191,6 @@
 "VT45-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -12981,7 +12200,6 @@
 "VT45-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12990,7 +12208,6 @@
 "VT45-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -12999,7 +12216,6 @@
 "VT45-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -13008,7 +12224,6 @@
 "VT45-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -13017,7 +12232,6 @@
 "VT45-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -13026,7 +12240,6 @@
 "VT47-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13040,7 +12253,6 @@
 "VT47-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13054,7 +12266,6 @@
 "VT47-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13068,7 +12279,6 @@
 "VT47-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13077,18 +12287,11 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "234.4",
-"tcbg": "Thô (không thang)",
-"gia": 14557200975,
-"bg": {
-"tts": 13391528103,
-"vay": 14983069148
-},
-"quy": "Độc quyền MICC"
+"tcbg": "Thô (không thang)"
 },
 "VT47-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13256,7 +12459,6 @@
 "VT47-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13352,7 +12554,6 @@
 "VT47-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13387,7 +12588,6 @@
 "VT47-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13408,7 +12608,6 @@
 "VT47-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13429,7 +12628,6 @@
 "VT47-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13458,7 +12656,6 @@
 "VT47-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13480,7 +12677,6 @@
 "VT47-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13505,7 +12701,6 @@
 "VT47-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13527,7 +12722,6 @@
 "VT47-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13555,7 +12749,6 @@
 "VT47-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13577,7 +12770,6 @@
 "VT47-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13599,7 +12791,6 @@
 "VT47-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13613,7 +12804,6 @@
 "VT47-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13634,7 +12824,6 @@
 "VT47-42": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13662,7 +12851,6 @@
 "VT47-48": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13686,7 +12874,6 @@
 "VT47-52": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13695,13 +12882,7 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "241.4",
-"tcbg": "Thô (không thang)",
-"gia": 14248886533,
-"bg": {
-"tts": 13106208438,
-"vay": 14664023810
-},
-"quy": "Độc quyền MICC"
+"tcbg": "Thô (không thang)"
 },
 "VT47-54": {
 "src": [
@@ -13713,7 +12894,6 @@
 "VT47-56": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13749,7 +12929,6 @@
 "VT47-60": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13763,7 +12942,6 @@
 "VT47-62": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13777,7 +12955,6 @@
 "VT47-64": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13791,7 +12968,6 @@
 "VT47-66": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13811,7 +12987,6 @@
 "VT47-68": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13825,7 +13000,6 @@
 "VT47-70": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13839,7 +13013,6 @@
 "VT47-72": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13853,7 +13026,6 @@
 "VT47-74": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13867,7 +13039,6 @@
 "VT47-76": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13881,7 +13052,6 @@
 "VT47-78": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13895,7 +13065,6 @@
 "VT47-80": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13909,7 +13078,6 @@
 "VT47-82": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13923,7 +13091,6 @@
 "VT47-84": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13937,7 +13104,6 @@
 "VT47-86": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13951,7 +13117,6 @@
 "VT47-88": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13967,7 +13132,6 @@
 "VT47-90": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -13976,13 +13140,7 @@
 "loai": "LK",
 "dt": "75.0",
 "dtxd": "226.4",
-"tcbg": "Thô (không thang)",
-"gia": 14283972813,
-"bg": {
-"tts": 13138690213,
-"vay": 14700325527
-},
-"quy": "Độc quyền MICC"
+"tcbg": "Thô (không thang)"
 },
 "VT47-92": {
 "src": [
@@ -14001,7 +13159,6 @@
 "VT47-96": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14022,7 +13179,6 @@
 "VT47A-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14044,7 +13200,6 @@
 "VT47A-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14073,7 +13228,6 @@
 "VT47A-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14087,7 +13241,6 @@
 "VT47A-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14101,7 +13254,6 @@
 "VT47A-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14115,7 +13267,6 @@
 "VT47A-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14129,7 +13280,6 @@
 "VT47A-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14143,7 +13293,6 @@
 "VT47A-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14157,7 +13306,6 @@
 "VT47A-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14179,7 +13327,6 @@
 "VT47A-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14193,7 +13340,6 @@
 "VT47A-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14208,7 +13354,6 @@
 "VT47A-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14222,7 +13367,6 @@
 "VT47A-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14237,7 +13381,6 @@
 "VT47A-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14252,7 +13395,6 @@
 "VT47A-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14269,7 +13411,6 @@
 "VT47A-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14284,7 +13425,6 @@
 "VT47A-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14298,7 +13438,6 @@
 "VT47A-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14319,7 +13458,6 @@
 "VT47A-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14341,7 +13479,6 @@
 "VT47A-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14363,7 +13500,6 @@
 "VT47A-39": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14379,7 +13515,6 @@
 "VT47A-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14400,7 +13535,6 @@
 "VT47A-42": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14421,7 +13555,6 @@
 "VT47A-43": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14435,7 +13568,6 @@
 "VT47A-44": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14455,7 +13587,6 @@
 "VT48-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14485,7 +13616,6 @@
 "VT48-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14499,7 +13629,6 @@
 "VT48-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14513,7 +13642,6 @@
 "VT48-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14527,7 +13655,6 @@
 "VT48-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14541,7 +13668,6 @@
 "VT48-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14555,7 +13681,6 @@
 "VT48-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14569,7 +13694,6 @@
 "VT48-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14583,7 +13707,6 @@
 "VT48-09": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14599,7 +13722,6 @@
 "VT48-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14613,7 +13735,6 @@
 "VT48-11": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14627,7 +13748,6 @@
 "VT48-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14649,7 +13769,6 @@
 "VT48-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14663,7 +13782,6 @@
 "VT48-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14685,7 +13803,6 @@
 "VT48-15": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14699,7 +13816,6 @@
 "VT48-16": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14713,7 +13829,6 @@
 "VT48-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14722,18 +13837,11 @@
 "loai": "SL",
 "dt": "239.3",
 "dtxd": "389.8",
-"tcbg": "Thô (không thang)",
-"gia": 32313252057,
-"bg": {
-"tts": 29590467921,
-"vay": 33112063010
-},
-"quy": "Độc quyền MICC"
+"tcbg": "Thô (không thang)"
 },
 "VT48-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14747,7 +13855,6 @@
 "VT48-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14762,7 +13869,6 @@
 "VT48-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14776,7 +13882,6 @@
 "VT48-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14790,7 +13895,6 @@
 "VT48-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14804,7 +13908,6 @@
 "VT48-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14818,7 +13921,6 @@
 "VT48-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14835,7 +13937,6 @@
 "VT48-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14857,7 +13958,6 @@
 "VT48-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14871,7 +13971,6 @@
 "VT48-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14885,7 +13984,6 @@
 "VT48-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14899,7 +13997,6 @@
 "VT48-39": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14913,7 +14010,6 @@
 "VT48-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14927,7 +14023,6 @@
 "VT48-41": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "Newgen",
 "QCBest",
@@ -14973,7 +14068,6 @@
 "VT52-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -14983,7 +14077,6 @@
 "VT52-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -14992,7 +14085,6 @@
 "VT52-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15001,7 +14093,6 @@
 "VT52-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15262,7 +14353,6 @@
 "VT56-18": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15271,7 +14361,6 @@
 "VT56-19": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15280,7 +14369,6 @@
 "VT56-20": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15289,7 +14377,6 @@
 "VT56-21": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15304,7 +14391,6 @@
 "VT56-22": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15313,7 +14399,6 @@
 "VT56-23": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15322,7 +14407,6 @@
 "VT56-24": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15331,7 +14415,6 @@
 "VT56-25": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15340,7 +14423,6 @@
 "VT56-26": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15355,7 +14437,6 @@
 "VT56-27": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15376,7 +14457,6 @@
 "VT56-28": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15397,7 +14477,6 @@
 "VT56-29": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15417,7 +14496,6 @@
 "VT56-30": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15426,7 +14504,6 @@
 "VT56-31": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15446,7 +14523,6 @@
 "VT56-32": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15461,7 +14537,6 @@
 "VT56-33": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15470,7 +14545,6 @@
 "VT56-34": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15490,7 +14564,6 @@
 "VT56-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15499,7 +14572,6 @@
 "VT56-36": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15508,7 +14580,6 @@
 "VT56-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15517,7 +14588,6 @@
 "VT56-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15526,7 +14596,6 @@
 "VT56-39": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15535,7 +14604,6 @@
 "VT56-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15544,7 +14612,6 @@
 "VT56-41": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15553,7 +14620,6 @@
 "VT57-01": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15562,7 +14628,6 @@
 "VT57-02": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15571,7 +14636,6 @@
 "VT57-03": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15580,7 +14644,6 @@
 "VT57-04": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15600,7 +14663,6 @@
 "VT57-05": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15609,7 +14671,6 @@
 "VT57-06": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15618,7 +14679,6 @@
 "VT57-07": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15627,7 +14687,6 @@
 "VT57-08": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15636,7 +14695,6 @@
 "VT57-10": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15652,7 +14710,6 @@
 "VT57-12": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15667,7 +14724,6 @@
 "VT57-13": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15682,7 +14738,6 @@
 "VT57-14": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15691,7 +14746,6 @@
 "VT57-35": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15700,7 +14754,6 @@
 "VT57-37": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15709,7 +14762,6 @@
 "VT57-38": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15727,7 +14779,6 @@
 "VT57-39": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15736,7 +14787,6 @@
 "VT57-40": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15745,7 +14795,6 @@
 "VT57-41": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15754,7 +14803,6 @@
 "VT57-42": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH",
@@ -15774,7 +14822,6 @@
 "VT57-43": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15783,7 +14830,6 @@
 "VT57-44": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15792,7 +14838,6 @@
 "VT57-45": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15801,7 +14846,6 @@
 "VT57-46": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15810,7 +14854,6 @@
 "VT57-47": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -15851,47 +14894,9 @@
 "gia": 24022984752,
 "why": "bảng hàng ghi Check admin"
 },
-"SX2-09": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH"
-],
-"loai": "LK",
-"dtxd": "242.4",
-"gia": 13615542266,
-"bg": {
-"tts": 12457398695,
-"vay": 13952673921
-},
-"quy": "Độc quyền MICC",
-"why": "bảng hàng ghi Check admin"
-},
-"SX3-08": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "LK",
-"dtxd": "241.5",
-"gia": 13606012279,
-"bg": {
-"tts": 12448624441,
-"vay": 13942856395
-},
-"quy": "Độc quyền MICC",
-"why": "bảng hàng ghi Check admin"
-},
 "SX3-17": {
 "src": [
 "HD Homes",
-"MICC",
 "Mayhomes",
 "QCBest",
 "SVH"
@@ -16041,24 +15046,6 @@
 "tcbg": "GIÃN XÂY",
 "gia": 86873441198,
 "why": "bảng hàng ghi Check admin"
-},
-"VT-234": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH"
-],
-"loai": "LK",
-"dtxd": "254.0",
-"gia": 14811987227,
-"bg": {
-"tts": 13558508302,
-"vay": 15185391760
-},
-"quy": "Độc quyền MICC",
-"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
 }
 },
 "sold": {
@@ -19938,6 +18925,14 @@
 "dtxd": "341.1",
 "tcbg": "Thô ko thang",
 "gia": 16778803536
+},
+"VT-234": {
+"since": "22/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "87.2",
+"dtxd": "254.0",
+"tcbg": "Thô có thang",
+"gia": 14526485848
 },
 "VT-236": {
 "since": "30/11/2026",
