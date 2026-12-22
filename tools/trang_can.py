@@ -164,7 +164,7 @@ def trang_ds(da, ds):
     ld = [bc(('Trang chủ', '/'), ('Căn đang bán', '/can/'), (da['k'], url))]
     return dau(url, title, desc, da['img'], ld) + f'''<main class="wrap can"><p class="dd"><a href="/can/">Căn đang bán</a> › {E(da['k'])}</p>
 <h1 class="h">Căn đang bán {E(da['k'])}</h1><p class="nho">{len(xs)} căn có giá, từ {a} đến {b}. Giá theo bảng hàng, có thể thay đổi. <a href="/du-an/{da['thu_muc']}/">Mở sa bàn {E(da['k'])}</a></p>
-''' + ''.join(f'<section><h2>{E(l)} ({len(v)})</h2><div class="ds">{"".join(the(u, s) for u in v)}</div></section>' for l, v in sorted(nh.items(), key=lambda i: -len(i[1]))) + f'</main>\n{CHAN}<script type="module" src="/assets/dem-truy-cap.js?v=1"></script></body></html>\n'
+''' + ''.join(f'<section><h2>{E(l)} ({len(v)})</h2><div class="ds">{"".join(the(u, s) for u in v)}</div></section>' for l, v in sorted(nh.items(), key=lambda i: -len(i[1]))) + f'</main>\n{CHAN}<script src="/assets/chong-copy.js?v=1"></script><script type="module" src="/assets/dem-truy-cap.js?v=1"></script></body></html>\n'
 
 
 def ghi(p, t):
@@ -217,7 +217,7 @@ def chay():
     ld = [bc(('Trang chủ', '/'), ('Căn đang bán', '/can/'))]
     ghi('can/index.html', dau('/can/', 'Căn đang bán: giá từng căn dự án Vinhomes, Masterise, MIK', f'Danh sách căn đang bán có giá của {len(L)} dự án Vinhomes, Masterise, MIK, CapitaLand: mã căn, diện tích, hướng, tính vay, đặt lịch xem nhà.', '/assets/hero.jpg', ld)
         + '<main class="wrap can"><h1 class="h">Căn đang bán theo dự án</h1><p class="nho">Mỗi căn có trang riêng: giá, tính vay và đặt lịch xem nhà.</p><div class="ds da">'
-        + ''.join(f'<a class="cc" href="/can/{d["slug"]}/"><b>{E(d["k"])}</b><span>{len(d["ds"])} căn có giá</span><strong>từ {ty(min(u["gia"] for u in d["ds"]))}</strong></a>' for d in L) + f'</div></main>\n{CHAN}<script type="module" src="/assets/dem-truy-cap.js?v=1"></script></body></html>\n')
+        + ''.join(f'<a class="cc" href="/can/{d["slug"]}/"><b>{E(d["k"])}</b><span>{len(d["ds"])} căn có giá</span><strong>từ {ty(min(u["gia"] for u in d["ds"]))}</strong></a>' for d in L) + f'</div></main>\n{CHAN}<script src="/assets/chong-copy.js?v=1"></script><script type="module" src="/assets/dem-truy-cap.js?v=1"></script></body></html>\n')
     json.dump(moi, open(TRANG_THAI, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     print(n, 'trang căn,', len(L), 'dự án,', doi, 'trang đổi'); return n
 
