@@ -107,7 +107,7 @@ VU-114,Còn hàng,LK,,75.0,230.8,Giãn xây 18T,,6700000170,Trường Phát (CEN
 VU-116,Còn hàng,LK,,75.0,230.8,Giãn xây 18T,75.0,6700000170,"QTC, Trường Phát (CEN)",,
 VU-118,Còn hàng,Liền Kề,,75.0,232.9,Giãn xây 18T,,6720597744,QTC,,
 VU-129,Còn hàng,Liền Kề,,63.0,188.3,Giãn xây 18T,Đông Bắc,,"Ann Home, Trường Phát (CEN), Tân Hương Phát",Độc quyền Tân Hương Phát,
-VU-133,Còn hàng,LK,,63.0,186.5,Giãn xây 18T,,5619953966,"Ann Home, Trường Phát (CEN)",,
+VU-133,Còn hàng,Giãn xây 18T,,63.0,186.5,LK,,5619953966,"Ann Home, QTC, Trường Phát (CEN)",,
 VU-16,Còn hàng,LK,,75.0,226.9,Giãn xây 18T,,7113000000,Trường Phát (CEN),,
 VU-36,Còn hàng,LK,,75.0,224.8,Giãn xây 18T,Đông Bắc,7093133747,QTC,,
 VU-39,Còn hàng,LK,,63.0,190.1,Giãn xây,,5731197420,"SSM, Trường Phát (CEN)",,
@@ -315,6 +315,7 @@ VU7-67,Check hàng,Liền Kề,,72.0,224.0,Giãn xây 18T,TN,6635989446,"Five St
 ĐLHV-203,Check hàng,LK,,80.0,244.9,Thô,Tây Nam,8876209605,"360Land, Five Star, HD Homes, MGLand, MICC, Mai Việt Land, Newstarland, QTC, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 ĐLHV-210,Check hàng,LK,,80.0,242.8,Thô,TÂY BẮC,8854466686,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 ĐLHV-224,Check hàng,LK,,80.0,244.9,Thô,TÂY BẮC,9452995781,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
+ĐLHV-359,Check hàng,Liền Kề,,80.0,242.8,Thô,Đông Nam,,Tân Hương Phát,Độc quyền Tân Hương Phát; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
 ĐLHV-369,Check hàng,LK,,80.0,244.9,Thô,Đông Nam,9164602693,"360Land, Five Star, HD Homes, MGLand, MICC, Mai Việt Land, Newstarland, QTC, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS, Đất Việt; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 ĐLHV-84,Check hàng,Liền kề,,75.2,212.9,Thô,Đông Bắc,8626101197,Newstarland,Độc quyền Newstarland; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
 BV1-09,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,12803008928,BHS Partners,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
@@ -559,7 +560,6 @@ VU8-77,Đã bán,LK,,98.0,206.8,Giãn xây 18T,,,Cali Homes,quỹ đã bán: Cal
 ĐLHV-283,Đã bán,Thô,,80.0,244.9,LK,,8828144055,,đại lý bôi đỏ / ghi đã bán: VNX,18/12/2026
 ĐLHV-301,Đã bán,LK,,80.0,242.8,Thô,Tây Nam,8806401137,Home Plus,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 ĐLHV-33,Đã bán,LK,,120.3,265.8,Thô,,10700701505,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
-ĐLHV-359,Đã bán,LK,,80.0,242.8,Thô,Đông Nam,8998663230,MICC,đại lý bôi đỏ / ghi đã bán: MICC,18/12/2026
 ĐLHV-36,Đã bán,LK,,80.0,242.8,Thô,,8095943798,Hợp Long Land (L2),bôi đỏ/đã bán ở: Hợp Long Land (L2),
 ĐLHV-38,Đã bán,LK,,120.0,265.8,Thô,,10816912408,Hợp Long Land (L2),bôi đỏ/đã bán ở: Hợp Long Land (L2),
 ĐLHV-58,Đã bán,LK,,120.0,257.0,Thô,,10733084821,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
