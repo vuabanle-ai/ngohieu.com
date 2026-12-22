@@ -82,7 +82,7 @@ export async function moTrang(C) {
   const ghi = C.ghiChu || 'Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.';
   if (coQuy) st.querySelector('.chu').innerHTML = `<i style="background:#16874a"></i>Còn hàng<i style="background:#f2b705"></i>Check admin<i style="background:#8f9499"></i>Đã bán<i style="background:#fff;border:1px solid #b9bdc1"></i>Chưa có trong bảng hàng<br><span>${ghi}</span>`;
   else { const ds = [...new Set(Object.values(CAN).map(c => c.loai))].filter(l => MAU_LOAI[l]).sort((a, b) => Object.keys(MAU_LOAI).indexOf(a) - Object.keys(MAU_LOAI).indexOf(b));
-    st.querySelector('.chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${tenLoai(l)}`).join('') + `<br><span>${C.matTien ? 'Mặt ngoài tòa ốp ảnh phối cảnh chủ đầu tư; màu theo loại căn hiện trên mặt bằng khi chọn tầng (chưa có bảng hàng).' : 'Màu theo loại căn (chưa có bảng hàng).'} ${ghi}</span>` }
+    st.querySelector('.chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${tenLoai(l)}`).join('') + `<br><span>${C.matTien || Object.values(H.toa).some(x => x.mt) ? 'Mặt ngoài tòa theo phối cảnh, ảnh chụp chủ đầu tư; màu theo loại căn hiện trên mặt bằng khi chọn tầng (chưa có bảng hàng).' : 'Màu theo loại căn (chưa có bảng hàng).'} ${ghi}</span>` }
   $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t]}</button>`).join('') + (C.canh && C.canh.khu ? `<button type="button" data-t="*">${C.canh.khu}</button>` : '');
   const S = { t: '', f: null, ma: null }; let S3 = null;
   // ---- cột tầng ----
@@ -101,6 +101,8 @@ export async function moTrang(C) {
     $('mbtToa').innerHTML = TK.map(k => `<option value="${k}"${k === t ? ' selected' : ''}>${TEN[k]}</option>`).join('');
     { const n = H.toa[t].n || NT; $('mbtTang').innerHTML = Array.from({ length: n }, (_, k) => n - k).map(i => `<option value="${i}"${i === f ? ' selected' : ''}>Tầng ${tenTang(t, i)}</option>`).join('') }
     const ds = (TANG[t] || {})[f], im = $('mbtImg'), m = ds && C.mb ? C.mb(t, f, CAN[ds[0]].nhom) : null;
+    const ka = !ds && C.khacAnh && C.khacAnh(t, f);   // tầng không có căn nhưng có bản vẽ (sảnh, tiện ích): { anh, ghi }
+    if (ka) { $('mbtGhi').textContent = ka.ghi || ''; im.hidden = false; $('mbtTo').hidden = false; if (im.dataset.u !== ka.anh) { im.dataset.u = ka.anh; im.src = ka.anh } im.alt = `Mặt bằng ${TEN[t]} tầng ${tenTang(t, f)}`; $('mbtDs').innerHTML = ''; return }
     if (!ds) { $('mbtGhi').textContent = C.khac ? C.khac(t, f) : `Tầng ${tenTang(t, f)} chưa có mặt bằng công bố.`; im.hidden = true; $('mbtTo').hidden = true; $('mbtDs').innerHTML = ''; return }
     $('mbtGhi').textContent = m ? `Mặt bằng tầng chủ đầu tư${m.anh && CAN[ds[0]].nhom.op ? ' ốp trên sàn tòa' : ''}${m.ap ? ', áp dụng ' + m.ap : ''}. ${(typeof C.ghiDs === 'function' ? C.ghiDs(t, f) : C.ghiDs) || 'Loại căn, diện tích theo sơ đồ:'}` : ((typeof C.ghiDs === 'function' ? C.ghiDs(t, f) : C.ghiDs) || 'Loại căn, diện tích theo sơ đồ:');
     if (m && m.anh) { const op = !!CAN[ds[0]].nhom.op; im.hidden = op; $('mbtTo').hidden = false; if (im.dataset.u !== m.anh) { im.dataset.u = m.anh; im.src = m.anh } im.alt = `Mặt bằng ${TEN[t]} ${m.ap || ''}`.trim() } else { im.hidden = true; $('mbtTo').hidden = true }
