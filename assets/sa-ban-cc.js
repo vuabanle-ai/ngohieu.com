@@ -197,6 +197,7 @@ export function taoSaBan(box, H, o = {}) {
 
   // ---- camera ----
   let lechOn = false;
+  const coOp = (ma, f) => { const d = T[ma] && T[ma].hop[f]; return !!(d && d.nh.op && o.anh) };   // tầng ốp bản vẽ lên sàn: trang không mở bảng bên phải, không cần lệch khung nhìn
   const lech = on => { lechOn = on; if (on) { const w = W(), h = Hh(); w > 700 ? cam.setViewOffset(w, h, w * .14, 0, w, h) : cam.setViewOffset(w, h, 0, h * .16, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
   const tamAll = (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
   const tamR = Math.max(...Object.values(T).map(t => Math.hypot(t.gx - tamAll[0], t.gz - tamAll[1]) + (t.r || 20)));
@@ -228,8 +229,8 @@ export function taoSaBan(box, H, o = {}) {
     dsCan: () => Object.values(CAN).map(({ ma, toa, f, c, l, mb }) => ({ ma, toa, tang: f, c, l, mb })),
     nhin: ma => { lech(false); nhin(ma) },
     chon: ma => { S.toa = ma; S.f = null; S.ma = null; lech(false); veLai(); nhin(ma) },
-    tang: (ma, f) => { S.toa = ma; S.f = f || null; if (!f) { lech(false); veLai(); return nhin(ma) } veLai(); lech(true); nhin(ma, false, yS(f, ma) + 2, true) },
-    can: ma => { const c = CAN[ma]; S.ma = ma || null; if (!c) { veLai(); return } S.toa = c.toa; S.f = c.f; veLai(); lech(true); nhin(c.toa, false, yS(c.f, c.toa) + 2, true) },
+    tang: (ma, f) => { S.toa = ma; S.f = f || null; if (!f) { lech(false); veLai(); return nhin(ma) } veLai(); lech(!coOp(ma, f)); nhin(ma, false, yS(f, ma) + 2, true) },
+    can: ma => { const c = CAN[ma]; S.ma = ma || null; if (!c) { veLai(); return } S.toa = c.toa; S.f = c.f; veLai(); lech(!coOp(c.toa, c.f)); nhin(c.toa, false, yS(c.f, c.toa) + 2, true) },
     loc: tap => { S.tap = tap && tap.size ? tap : null; veLai() },
     capNhat: veLai,
   };

@@ -7,7 +7,7 @@
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
 //     mb: (t, f, nhom) => ({ anh, ap }),  khac: (t, f) => 'ghi chú tầng chưa có mặt bằng',
 //     dau: 'T1' (tòa mở khi bấm tầng lúc chưa chọn tòa), ghiChu: 'dòng nhỏ dưới chú thích', zalo: 'https://zalo.me/…' });
-import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=18';
+import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=19';
 const CSS = `
 #stage .top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}#stage .top>*{pointer-events:auto}
 #stage .brand{background:#e31b23;color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}#stage .brand b{display:block;font-size:19px;font-weight:800}#stage .brand span{font-size:12px;opacity:.9}
@@ -28,6 +28,7 @@ const CSS = `
 #mbt[hidden]{display:none}#mbt img[hidden]{display:none}#mbt select{border:1px solid #d9dbdd;background:#f4f5f6;border-radius:8px;min-height:34px;padding:0 6px;font:700 16px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;max-width:46%}#mbt .d #mbtTo{margin-left:auto}#mbt .d{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px}#mbt .d b{flex:1;font-size:15px}
 #mbt .d button{border:0;background:#eceef0;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:13px;cursor:pointer}#mbt .d button.x{width:32px;padding:0;font-size:20px;line-height:1}
 #mbt p{margin:0 14px 6px;font-size:13px;color:#5c6166}
+#mbBg{position:absolute;right:12px;top:128px;z-index:6;border:0;background:#fff;border-radius:10px;min-height:38px;padding:0 14px;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}#mbBg[hidden]{display:none}
 #mbt img{display:block;width:100%;height:auto;max-height:38%;min-height:120px;flex:0 1 auto;object-fit:contain;background:#f4f5f6;cursor:zoom-in}
 #mbt .dsc{overflow:auto;min-height:0;flex:1 1 auto}
 .dsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 10px;margin:0 14px 8px;padding:0;list-style:none;font-size:13px}
@@ -56,6 +57,7 @@ export async function moTrang(C) {
   st.insertAdjacentHTML('beforeend', `<nav id="tangNav" aria-label="Chọn tầng"><b>Tầng</b><div id="tangDs"></div></nav><nav id="toaNut" aria-label="Chọn tòa"></nav><div class="chu"></div>
 <div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen" hidden></b><select id="mbtToa" aria-label="Chọn tòa"></select><select id="mbtTang" aria-label="Chọn tầng"></select><button type="button" id="mbtTo">Xem bản gốc</button><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng">×</button></div><p id="mbtGhi"></p><img id="mbtImg" alt="" referrerpolicy="no-referrer"><ul class="dsc" id="mbtDs"></ul></div>
 <div id="tom" hidden role="dialog" aria-live="polite" aria-label="Căn đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><div class="nn2"><button type="button" id="tomMb">Mặt bằng tầng</button><a id="tomZalo" href="${C.zalo || 'https://zalo.me/0914669669'}" target="_blank" rel="noopener">Hỏi căn qua Zalo</a></div></div>
+<button type="button" id="mbBg" hidden>Bản vẽ gốc</button>
 <p id="loi3d" hidden><span id="loi3dChu"></span> <button type="button" id="loi3dNut">Thử lại 3D</button></p>`);
   if (!$('xem')) document.body.insertAdjacentHTML('beforeend', '<div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>');
   let Q = { available: {}, check: {}, sold: {} };
@@ -73,7 +75,7 @@ export async function moTrang(C) {
   const coQuy = Object.keys(Q.available).length + Object.keys(Q.check).length + Object.keys(Q.sold).length > 0;
   const gia = ma => (Q.available[ma] || Q.check[ma] || {}).gia;
   const nhan = ma => { const c = CAN[ma]; if (!c) return {}; const s = tt(ma), g = gia(ma);
-    return { phu: (C.phu ? C.phu(c) : c.sd ? `${c.sd} m²` : c.l || '') + (s === 'ban' ? '</i><i>Đã bán' : g ? `</i><i>${so(g > 1e6 ? g / 1e9 : g / 1e3)} tỷ` : s === 'con' ? '</i><i>Hỏi giá' : s === 'check' ? '</i><i>Check admin' : '') } };
+    return { phu: (C.phu ? C.phu(c) : [c.l, c.dsc || (c.sd ? `${c.xd ? c.xd + ' / ' : ''}${c.sd} m²` : '')].filter(Boolean).join('</i><i>')) + (s === 'ban' ? '</i><i>Đã bán' : g ? `</i><i>${so(g > 1e6 ? g / 1e9 : g / 1e3)} tỷ` : s === 'con' ? '</i><i>Hỏi giá' : s === 'check' ? '</i><i>Check admin' : '') } };
   // ---- chú thích ----
   const ghi = C.ghiChu || 'Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.';
   if (coQuy) st.querySelector('.chu').innerHTML = `<i style="background:#16874a"></i>Còn hàng<i style="background:#f2b705"></i>Check admin<i style="background:#8f9499"></i>Đã bán<i style="background:#fff;border:1px solid #b9bdc1"></i>Chưa có trong bảng hàng<br><span>${ghi}</span>`;
@@ -89,19 +91,21 @@ export async function moTrang(C) {
   $('tangDs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = +b.dataset.f; if (!S.t) return chonToa(C.dau || TK.find(t => TANG[t]) || TK[0], f || null); moTang(S.t, f || null) };
   $('toaNut').onclick = e => { const b = e.target.closest('button'); if (b) chonToa(b.dataset.t || '', S.f && b.dataset.t ? S.f : null) };
   // ---- mặt bằng tầng ----
-  const veMb = () => { const t = S.t, f = S.f; if (!t || !f || C.khongBang) { $('mbt').hidden = true; return } $('mbt').hidden = false; $('mbtTen').textContent = `${TEN[t]} · Tầng ${tenTang(t, f)}`;
+  const coOp = () => { const ds = S.t && S.f && (TANG[S.t] || {})[S.f]; return !!(ds && CAN[ds[0]].nhom.op && C.mb && (C.mb(S.t, S.f, CAN[ds[0]].nhom) || {}).anh) };
+  const veMb = () => { const t = S.t, f = S.f; $('mbBg').hidden = true; if (!t || !f || C.khongBang) { $('mbt').hidden = true; return } $('mbt').hidden = false; $('mbtTen').textContent = `${TEN[t]} · Tầng ${tenTang(t, f)}`;
     $('mbtToa').innerHTML = TK.map(k => `<option value="${k}"${k === t ? ' selected' : ''}>${TEN[k]}</option>`).join('');
     { const n = H.toa[t].n || NT; $('mbtTang').innerHTML = Array.from({ length: n }, (_, k) => n - k).map(i => `<option value="${i}"${i === f ? ' selected' : ''}>Tầng ${tenTang(t, i)}</option>`).join('') }
     const ds = (TANG[t] || {})[f], im = $('mbtImg'), m = ds && C.mb ? C.mb(t, f, CAN[ds[0]].nhom) : null;
     if (!ds) { $('mbtGhi').textContent = C.khac ? C.khac(t, f) : `Tầng ${tenTang(t, f)} chưa có mặt bằng công bố.`; im.hidden = true; $('mbtTo').hidden = true; $('mbtDs').innerHTML = ''; return }
     $('mbtGhi').textContent = m ? `Mặt bằng tầng chủ đầu tư${m.anh && CAN[ds[0]].nhom.op ? ' ốp trên sàn tòa' : ''}${m.ap ? ', áp dụng ' + m.ap : ''}. ${(typeof C.ghiDs === 'function' ? C.ghiDs(t, f) : C.ghiDs) || 'Loại căn, diện tích theo sơ đồ:'}` : ((typeof C.ghiDs === 'function' ? C.ghiDs(t, f) : C.ghiDs) || 'Loại căn, diện tích theo sơ đồ:');
     if (m && m.anh) { const op = !!CAN[ds[0]].nhom.op; im.hidden = op; $('mbtTo').hidden = false; if (im.dataset.u !== m.anh) { im.dataset.u = m.anh; im.src = m.anh } im.alt = `Mặt bằng ${TEN[t]} ${m.ap || ''}`.trim() } else { im.hidden = true; $('mbtTo').hidden = true }
+    if (coOp()) { $('mbt').hidden = true; $('mbBg').hidden = false }   // tầng đã ốp bản vẽ lên sàn 3D: không mở bảng bên phải, thông tin căn ghi trên nhãn
     $('mbtDs').innerHTML = [...new Set(ds)].map(ma => { const c = CAN[ma], g = gia(ma), s = tt(ma); return `<li data-ma="${ma}" class="${ma === S.ma ? 'on' : ''}"><b>${ma}</b><i>${c.l || ''}</i><span>${c.dsc || (c.sd ? c.sd + (c.xd ? ' / ' + c.xd : '') : '')}${s === 'ban' ? ' · Đã bán' : g ? ' · ' + so(g > 1e6 ? g / 1e9 : g / 1e3) + ' tỷ' : ''}</span></li>` }).join('') };
   $('mbtToa').onchange = e => chonToa(e.target.value, S.f);
   $('mbtTang').onchange = e => moTang(S.t, +e.target.value);
   $('mbtDs').onclick = e => { const li = e.target.closest('li'); if (li) chonCan(li.dataset.ma) };
   $('mbtImg').addEventListener('error', () => { $('mbtImg').hidden = true; $('mbtTo').hidden = true });
-  $('mbtImg').onclick = $('mbtTo').onclick = () => { const x = $('xem'); x.querySelector('img').src = $('mbtImg').src; x.querySelector('p').textContent = $('mbtImg').alt; x.hidden = false };
+  $('mbBg').onclick = $('mbtImg').onclick = $('mbtTo').onclick = () => { const x = $('xem'); x.querySelector('img').src = $('mbtImg').src; x.querySelector('p').textContent = $('mbtImg').alt; x.hidden = false };
   $('mbtX').onclick = () => moTang(S.t, null);
   { const x = $('xem'); x.querySelector('button').onclick = () => x.hidden = true; x.onclick = e => { if (e.target === x) x.hidden = true }; addEventListener('keydown', e => { if (e.key === 'Escape') x.hidden = true }) }
   // ---- thẻ căn ----
@@ -110,13 +114,13 @@ export async function moTrang(C) {
     $('tomDl').innerHTML = [['Tòa', TEN[c.t]], ['Tầng', tenTang(c.t, c.f)], ['Loại căn', c.l], ...(c.dl || []), ...(g ? [['Giá', so(g > 1e6 ? g / 1e9 : g / 1e3) + ' tỷ']] : [])].filter(r => r[1] != null && r[1] !== '').map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
     $('tom').hidden = false };
   $('tomX').onclick = () => { S.ma = null; veTom(); S3 && S3.tang(S.t, S.f); veMb() };
-  $('tomMb').onclick = () => { $('tom').hidden = true; $('mbt').hidden = !!C.khongBang };
+  $('tomMb').onclick = () => { $('tom').hidden = true; if (coOp()) { $('mbBg').click(); return } $('mbt').hidden = !!C.khongBang };
   if (C.khongBang) $('tomMb').hidden = true;
   // ---- điều khiển ----
   const hash = () => history.replaceState(null, '', S.ma ? '#' + S.ma : S.t ? '#' + S.t + (S.f ? '-' + tenTang(S.t, S.f) : '') : location.pathname + location.search);
   function chonToa(t, f) { S.t = t || ''; S.f = null; S.ma = null; $('tom').hidden = true; if (f && t) return moTang(t, f); veTang(); veMb(); hash(); if (!S3) return; t ? S3.chon(t) : (S3.chon(null), S3.nhin(null)) }
   function moTang(t, f) { S.t = t; S.f = f || null; S.ma = null; $('tom').hidden = true; veTang(); veMb(); hash(); S3 && S3.tang(t, S.f); const b = $('tangDs').querySelector('[aria-pressed=true]'); b && b.scrollIntoView({ block: 'nearest' }) }
-  function chonCan(ma) { const c = CAN[ma]; if (!c) return; S.t = c.t; S.f = c.f; S.ma = ma; veTang(); veMb(); veTom(); $('mbt').hidden = C.khongBang || innerWidth < 700; hash(); S3 && S3.can(ma) }
+  function chonCan(ma) { const c = CAN[ma]; if (!c) return; S.t = c.t; S.f = c.f; S.ma = ma; veTang(); veMb(); veTom(); $('mbt').hidden = C.khongBang || innerWidth < 700 || coOp(); hash(); S3 && S3.can(ma) }
   const mo3d = () => { try { S3 = taoSaBan(st, H, { anh: C.anh || (C.mb ? (t, f, n) => (C.mb(t, f, n) || {}).anh : null), ten: C.ten3d, tt, nhan, ma: (t, f, c) => MA[`${t}|${f}|${c}`] || `${t}-${f}-${c}`, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: !coQuy, goc: C.goc, matTien: C.matTien,
       onToa: (t, f) => { if (!t) return chonToa(S.t, null); t === S.t && f ? moTang(t, f) : chonToa(t, S.f && S.t ? S.f : null) }, onCan: chonCan });
     $('loi3d').hidden = true } catch (e) { $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
