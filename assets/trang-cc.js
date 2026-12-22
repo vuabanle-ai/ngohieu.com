@@ -15,6 +15,7 @@ const CSS = `
 #stage{touch-action:none;user-select:none;isolation:isolate;background:linear-gradient(#cfe0ea,#dbe4ea 60%)}
 #tangNav{position:absolute;left:12px;top:96px;bottom:64px;z-index:6;width:76px;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
 #tangNav>b{display:block;background:#e31b23;color:#fff;font-size:15px;text-align:center;padding:8px 2px}
+#tangToa{border:0;border-bottom:1px solid #d9dbdd;background:#1d2023 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right 6px center;color:#fff;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;min-height:38px;padding:0 16px 0 6px;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;cursor:pointer;flex:none;width:100%}#tangToa option{color:#1d2023;background:#fff}
 #tangDs{overflow-y:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
 #tangDs button{border:0;border-bottom:1px solid #eceef0;background:none;min-height:40px;font:700 16px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 4px;cursor:pointer}
 #tangDs button:hover{background:#f1f2f3}#tangDs button.ca{font-size:14px;background:#1d2023;color:#fff}#tangDs button[aria-pressed=true]{background:#e31b23;color:#fff}#tangDs button.de{color:#a3a8ad;font-weight:500}
@@ -45,7 +46,7 @@ const CSS = `
 #xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}#xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
 #xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
 @media(max-width:900px){#stage .chu{display:none}}
-@media(max-width:700px){#stage .top{flex-wrap:nowrap}#stage .brand{min-width:0;padding:7px 12px}#stage .brand b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#stage .brand span{display:none}#tangNav{top:72px;width:58px;bottom:118px}#tangDs button{min-height:36px;font-size:15px}
+@media(max-width:700px){#stage .top{flex-wrap:nowrap}#stage .brand{min-width:0;padding:7px 12px}#stage .brand b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#stage .brand span{display:none}#tangNav{top:72px;width:58px;bottom:118px}#tangDs button{min-height:36px;font-size:15px}#tangToa{font-size:11px;padding:0 12px 0 2px;background-position:right 3px center}
  #toaNut{left:6px;right:6px;bottom:6px}#toaNut button{flex:1 0 auto;padding:0 8px;font-size:13px}#mbt{left:70px;right:6px;width:auto;top:auto;bottom:56px;height:46%}#mbt img{max-height:40%}
  #tom{left:70px;right:6px;width:auto;bottom:56px}.dsc{grid-template-columns:1fr}#loi3d{left:70px;bottom:60px}}`;
 const so = (x, n = 2) => Number(x).toLocaleString('vi-VN', { maximumFractionDigits: n });
@@ -54,7 +55,7 @@ const tenLoai = l => l.replace(/^(\d)PN(\+?)$/, (_, n, c) => n + ' ngủ' + (c ?
 export async function moTrang(C) {
   const $ = id => document.getElementById(id), st = $('stage');
   document.head.insertAdjacentHTML('beforeend', `<style>${CSS}</style>`);
-  st.insertAdjacentHTML('beforeend', `<nav id="tangNav" aria-label="Chọn tầng"><b>Tầng</b><div id="tangDs"></div></nav><nav id="toaNut" aria-label="Chọn tòa"></nav><div class="chu"></div>
+  st.insertAdjacentHTML('beforeend', `<nav id="tangNav" aria-label="Chọn tầng"><b>Tầng</b><select id="tangToa" aria-label="Chọn tòa"></select><div id="tangDs"></div></nav><nav id="toaNut" aria-label="Chọn tòa"></nav><div class="chu"></div>
 <div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen" hidden></b><select id="mbtToa" aria-label="Chọn tòa"></select><select id="mbtTang" aria-label="Chọn tầng"></select><button type="button" id="mbtTo">Xem bản gốc</button><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng">×</button></div><p id="mbtGhi"></p><img id="mbtImg" alt="" referrerpolicy="no-referrer"><ul class="dsc" id="mbtDs"></ul></div>
 <div id="tom" hidden role="dialog" aria-live="polite" aria-label="Căn đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><div class="nn2"><button type="button" id="tomMb">Mặt bằng tầng</button><a id="tomZalo" href="${C.zalo || 'https://zalo.me/0914669669'}" target="_blank" rel="noopener">Hỏi căn qua Zalo</a></div></div>
 <button type="button" id="mbBg" hidden>Bản vẽ gốc</button>
@@ -84,10 +85,12 @@ export async function moTrang(C) {
   $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t]}</button>`).join('');
   const S = { t: '', f: null, ma: null }; let S3 = null;
   // ---- cột tầng ----
-  const veTang = () => { const t = S.t, co = t ? TANG[t] || {} : {}, n = t ? (H.toa[t].n || NT) : NT, dem = f => (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => tt(m) === 'con').length, 0);
-    $('tangDs').innerHTML = `<button type="button" class="ca" data-f="0" aria-pressed="${!S.f}">${t ? 'Cả tòa' : 'Chọn tòa'}</button>` + Array.from({ length: n }, (_, k) => n - k).map(f => { const k = dem(f);
+  const veToaChon = () => { const e = $('tangToa'); if (!e.options.length) e.innerHTML = `<option value="">${TK.length > 1 ? 'Cả ' + TK.length + ' tòa' : 'Cả dự án'}</option>` + TK.map(k => `<option value="${k}">${TEN[k]}</option>`).join(''); e.value = S.t || '' };
+  const veTang = () => { veToaChon(); const t = S.t, co = t ? TANG[t] || {} : {}, n = t ? (H.toa[t].n || NT) : NT, dem = f => (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => tt(m) === 'con').length, 0);
+    $('tangDs').innerHTML = (t ? `<button type="button" class="ca" data-f="0" aria-pressed="${!S.f}">Cả tòa</button>` : '') + Array.from({ length: n }, (_, k) => n - k).map(f => { const k = dem(f);
       return `<button type="button" data-f="${f}" class="${t && co[f] ? '' : 'de'}" aria-pressed="${S.f === f}" aria-label="Tầng ${tenTang(t || C.dau || TK[0], f)}">${tenTang(t || C.dau || TK[0], f)}${k ? `<u>${k}</u>` : ''}</button>` }).join('');
     document.querySelectorAll('#toaNut button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)) };
+  $('tangToa').onchange = e => chonToa(e.target.value || '', S.f && e.target.value ? S.f : null);
   $('tangDs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = +b.dataset.f; if (!S.t) return chonToa(C.dau || TK.find(t => TANG[t]) || TK[0], f || null); moTang(S.t, f || null) };
   $('toaNut').onclick = e => { const b = e.target.closest('button'); if (b) chonToa(b.dataset.t || '', S.f && b.dataset.t ? S.f : null) };
   // ---- mặt bằng tầng ----
