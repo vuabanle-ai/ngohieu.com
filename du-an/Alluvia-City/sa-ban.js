@@ -837,7 +837,7 @@ function centerMark(name, x, z, dist, cls = '', sub = '', st = 'Đang mở bán'
   el.innerHTML = `<i>${st}</i><b>${name}</b><span>${sub ? sub + ' · ' : ''}<u>Xem 3D ⟳</u></span>`;
   const gk = /Bến du thuyền/.test(name) ? 'ben' : zk === 'TK4' ? 'onsen' : null;
   if (gk) el.querySelector('span').insertAdjacentHTML('beforeend', ' · <u class="al">Xem ảnh ▸</u>');
-  el.onclick = e => { e.stopPropagation(); if (gk && e.target.closest('.al')) { openGal(gk); return } setFocus(zk); orbitAt(x, z, dist); if (cls.includes('alm')) openBH(); if (gk) openGal(gk) };
+  el.onclick = e => { e.stopPropagation(); if (gk && e.target.closest('.al')) { openGal(gk); return } if (cls.includes('alm') && MODE !== 'alumi') { location.href = '/du-an/Alumi/'; return } setFocus(zk); orbitAt(x, z, dist); if (cls.includes('alm')) openBH(); if (gk) openGal(gk) };
 }
 for (const [i, [t, x, z]] of (data.meta.zones || []).entries()) {
   const zk = ['TK1', 'TK2', 'TK4', 'TK5'][i], zl = lots.filter(l => l.zone === zk); let d = 420;
@@ -954,6 +954,7 @@ if (MODE === 'alumi') {
   window.__dongBoCat = dongBo; setInterval(() => { const b = $('bh'), m = !!(b && b.classList.contains('show')); if (m !== mo0) { mo0 = m; dongBo() } }, 400) }
 VIEWS.tang = () => { VIEWS.alumi(false); bhSelN = null; openBH(null, bhTang || bhFloors().slice().sort((a, b) => Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${b}.`)).length - Object.keys(ALM_AV).filter(c => c.startsWith(`${bhToa || 'A1'}-${a}.`)).length)[0]).then(bhTangScroll) };
 VIEWS.alumi = (mo = true) => { let ax = 0, az = 0; towers.forEach(t => { ax += X(t.x); az += Z(t.z) }); orbitAt(ax / towers.length, az / towers.length, innerWidth < 700 ? 1000 : 560); if (mo) openBH() };
+if (MODE !== 'alumi') VIEWS.alumi = VIEWS.tang = () => { location.href = '/du-an/Alumi/' };   // trang Alluvia: bấm Alumi mở thẳng trang riêng
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
   const RZ = data.meta.rzones || [];
@@ -1099,7 +1100,7 @@ function pick(e) {
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; stopRot() });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower) { if (p.can) { select(null); $('card').classList.remove('show'); if (p.can.tang) { const n = p.can.n; openBH(p.tower.toa, p.can.tang).then(() => { bhSelN = n; bhRender() }) } else { openBH(p.tower.toa); bhSelN = p.can.n; bhRender(p.can.pk) } } else selectTower(p.tower) } else select(p, false) } down = null });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower && MODE !== 'alumi') { location.href = '/du-an/Alumi/'; return } if (p && p.tower) { if (p.can) { select(null); $('card').classList.remove('show'); if (p.can.tang) { const n = p.can.n; openBH(p.tower.toa, p.can.tang).then(() => { bhSelN = n; bhRender() }) } else { openBH(p.tower.toa); bhSelN = p.can.n; bhRender(p.can.pk) } } else selectTower(p.tower) } else select(p, false) } down = null });
 const tip = $('tip');
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
