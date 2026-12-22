@@ -65,7 +65,7 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, onQuanh, gia, tenLoai 
 
   const KHU = taoKhu({ scene, cam, r, can, H, chu });
   // các tòa chung cư, khách sạn, văn phòng khác trong Vin Cổ Loa: khối 3D dùng chung (du-an/Vinhomes-Global-Gate-Co-Loa/quanh/), có nhãn tên dự án
-  let QT = null; import('/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=3').then(m => m.taoQuanh({ scene, r, can, ve: KHU.ve, nang: sun.position, bo: ['ph'] })).then(q => { QT = q;
+  let QT = null; import('/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=4').then(m => m.taoQuanh({ scene, r, can, ve: KHU.ve, nang: sun.position, bo: ['ph'] })).then(q => { QT = q;
     for (const d of Object.values(q.da)) { const s = chu([d.ten, d.toa.map(t => t.ten).filter(Boolean).join(' · ')].filter(Boolean), { cao: 14, nen: 'rgba(20,33,61,.86)' }); s.position.set(d.x, d.h + 30, d.z); q.G.add(s) } can() }).catch(e => console.warn('các tòa quanh dự án', e));
 
   const tCan = van(r, veCan, 3.8, FH), tKinh = van(r, veKinh, 3.2, 4.1), lam = o => new THREE.MeshLambertMaterial(o), dong = new THREE.MeshStandardMaterial({ color: 0xb98d55, metalness: .45, roughness: .42 });

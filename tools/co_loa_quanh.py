@@ -4,9 +4,11 @@
 Toạ độ: mét trên bản đồ toàn khu (nen-co-loa, 3975,4 x 3180,3 m, gốc giữa), dùng chung cho khu.js của mọi dự án trong khu.
 * Viền tòa lấy từ dữ liệu từng dự án: Lumière Prime Hills (toa.json), Imperia Signature (toa.json), Masteri Grand Avenue (hinh-3d.json).
   Imperia Signature đặt theo hình tòa in trên bản đồ khu (DAT). Prime Hills dùng MET trong khu.js của dự án; Grand Avenue đổi từ web mercator bằng GEO.
-* Khách sạn 42 tầng (baodautu.vn), văn phòng 24 tầng (vec.global): chủ đầu tư chưa công bố mặt bằng, khối và vị trí minh họa theo phối cảnh in trên bản đồ khu.
+* Khách sạn 42 tầng (baodautu.vn), văn phòng 24 tầng (vec.global): chưa có mặt bằng công bố, khối dựng theo phối cảnh nhìn từ hồ, vị trí minh họa.
 * Mặt tiền mt-*.webp cắt từ phối cảnh chủ đầu tư, nắn phẳng, phủ trọn chiều cao tòa.
-Chạy: python3 tools/co_loa_quanh.py [--xem anh.png]"""
+* Ảnh tải từ web (đặt trong thư mục ANH): mga-kv.png (KV The Sunrise, masterisehomes.com), khach-san-can.png (cận cảnh sky lounge khách sạn, phối cảnh chủ đầu tư đăng trên duanvinhomecoloa.com).
+  Thiếu ANH thì giữ nguyên các mt-mga, mt-ks, mt-ks-vang đã có.
+Chạy: ANH=<thư mục> python3 tools/co_loa_quanh.py [--xem anh.png]"""
 import json, math, os, sys
 import cv2, numpy as np
 R0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = R0 + '/du-an/'; RA = D + 'Vinhomes-Global-Gate-Co-Loa/quanh/'
@@ -45,12 +47,17 @@ for ma, t in E['toa'].items(): them(ma, 'ep', 'Peak I' if ma == 'Y2' else 'Peak 
 
 # Tổ hợp khách sạn, văn phòng (minh họa theo phối cảnh in trên lô đất của bản đồ khu)
 hop = lambda x, z, w, s: [(x - w / 2, z - s / 2), (x + w / 2, z - s / 2), (x + w / 2, z + s / 2), (x - w / 2, z + s / 2)]
-KX, KZ = 66, 6                                            # tâm lô trên bản đồ khu
-them('VP1', 'ks', 'Văn phòng 24 tầng', 24, 112, hop(KX + 62, KZ - 9, 46, 24), 'kinh', dai=[.66])
-them('VP2', 'ks', '', 24, 122, hop(KX + 40, KZ + 14, 48, 24), 'kinh')
-them('KS1', 'ks', 'Khách sạn 5 sao 42 tầng', 42, 172, hop(KX - 52, KZ + 4, 30, 26), 'kinh', dai=[.12, .82])
-them('KS2', 'ks', '', 42, 160, hop(KX - 64, KZ - 4, 28, 26), 'kinh', dai=[.55])
-them('DE', 'ks', '', 4, 18, hop(KX - 8, KZ + 6, 150, 52), 'de')
+# Phối cảnh chủ đầu tư nhìn từ hồ trung tâm: văn phòng sát đường Trường Sa (X lớn), khách sạn phía trong; mặt kính quay ra hồ (-Z), hông vàng quay về phía -X.
+# mỗi tòa gồm 3 phiến lệch nhau; dai: cao độ (tỉ lệ) tầng sky lounge có mái loe; de: chân loe
+KS = lambda ma, ten, tang, h, x, w, zt, d, **k: them(ma, 'ks', ten, tang, h, hop(x, zt + d / 2, w, d), 'ks', **k)
+KS('VP1', '', 24, 107, 128, 25, -34, 32, dai=[.64], de=1)
+KS('VP2', 'Văn phòng 24 tầng', 24, 118, 102, 26, -41, 36, de=1)
+KS('VP3', '', 24, 112, 91, 20, -5, 20)
+KS('KS1', '', 42, 157, 35, 13, -31, 28, dai=[.46], de=1)
+KS('KS2', 'Khách sạn 5 sao 42 tầng', 42, 165, 19, 20, -39, 32, dai=[.85], de=1)
+KS('KS3', '', 42, 145, 9, 18, -7, 22)
+for i, (x, zt, d, h) in enumerate([(115.3, -39, 40, 121), (28.8, -37, 36, 169)]): them(f'BT{i}', 'ks', '', 0, h, hop(x, zt + d / 2, 1.4, d), 'be')
+them('DE1', 'ks', '', 2, 9, hop(61, -10, 44, 40), 'de'); them('DE2', 'ks', '', 3, 14, hop(66, 2, 38, 34), 'de')
 
 # mặt tiền: (ảnh, [(tứ giác TL TR BR BL, rộng mét)...])
 o3 = lambda p: [(1150 + (x - 1435) / .5895, 300 + y / .5895) for x, y in p]; o1 = lambda p: [(740 + x, 130 + y) for x, y in p]; o2 = lambda p: [(400 + x, 120 + y) for x, y in p]
@@ -61,20 +68,30 @@ MT = {
  'prime-vp': ('Lumiere-Prime-Hills/pc/toan-canh.jpg', [(o3([(1549, 58), (1658, 34), (1655, 618), (1547, 583)]), 34), (o3([(1674, 32), (1734, 34), (1734, 606), (1674, 622)]), 20)]),
 }
 os.makedirs(RA, exist_ok=True); RONG = {}
+ANH = os.environ.get('ANH', '')     # thư mục ảnh tải từ web, không lưu trong kho
+MT['mga'] = (ANH + '/mga-kv.png', [([(77, 243), (240, 270), (240, 1074), (78, 1082)], 26), ([(292, 270), (400, 250), (400, 1074), (292, 1077)], 18), ([(441, 246), (474, 246), (474, 1084), (441, 1078)], 9)])   # masterisehomes.com/masteri-grand-avenue, KV The Sunrise, tòa bên trái
+O = {'ks': [8.5, 11.4], 'ks-vang': [8.5, 11.4]}              # ô lặp: mét ngang x mét cao (3 tầng)
+if ANH:
+    k = cv2.imread(ANH + '/khach-san-can.png')[665:1175, 465:845].astype(np.float32); m = k.mean((0, 1)); k = (k - m) * 1.7 + m * [.98, .84, .72]; k[[0, 1, 2, 3, 168, 169, 170, 171, 172, 338, 339, 340, 341, 342, 507, 508, 509]] *= .5; k = np.clip(k, 0, 255)      # cận cảnh khách sạn: 1 nan vàng + 2 ô kính, 3 tầng
+    cv2.imwrite(RA + 'mt-ks.webp', cv2.resize(k.astype(np.uint8), (256, 384), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 86])
+    g = cv2.cvtColor(k.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None] / 255; v = np.clip((g * 1.15 + .2) * np.float32([112, 178, 226]), 0, 255)      # hông tòa nhuộm nắng vàng như phối cảnh
+    cv2.imwrite(RA + 'mt-ks-vang.webp', cv2.resize(v.astype(np.uint8), (256, 384), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 86])
 for k, (f, q) in MT.items():
-    im = cv2.imread(D + f); L = []
+    RONG[k] = sum(w for _, w in q)
+    if f[0] == '/' and not ANH: continue
+    im = cv2.imread(f if ANH and f.startswith(ANH) else D + f); L = []
     for p, w in q:
         W, H = w * 12, 1536; L.append(cv2.warpPerspective(im, cv2.getPerspectiveTransform(np.float32(p), np.float32([(0, 0), (W, 0), (W, H), (0, H)])), (W, H), flags=cv2.INTER_CUBIC))
-    cv2.imwrite(RA + f'mt-{k}.webp', np.hstack(L), [cv2.IMWRITE_WEBP_QUALITY, 82]); RONG[k] = sum(w for _, w in q)
+    cv2.imwrite(RA + f'mt-{k}.webp', np.hstack(L), [cv2.IMWRITE_WEBP_QUALITY, 82])
 DA = {
  'ph': ['Lumière Prime Hills', '/du-an/Lumiere-Prime-Hills/', '2 tòa căn hộ và 1 tòa văn phòng 45 tầng'],
  'conti': ['The Continental', '/du-an/The-Continental/', 'Imperia Signature Cổ Loa, 2 tòa 45 tầng: Atlantic, Pacific'],
  'cosmo': ['The Cosmopolitan', '/du-an/The-Cosmopolitan/', 'Imperia Signature Cổ Loa, 3 tòa 45 tầng: Mayfair, Monaco, Madison'],
  'ep': ['Lumière Essence Peak', '/du-an/Lumiere-Essence-Peak/', '2 tòa 45 tầng: Peak I (Y2), Peak II (Y3)'],
  'mga': ['Masteri Grand Avenue', '/du-an/Masteri-Grand-Avenue/', '2 tòa 45 tầng: The Sunset, The Sunrise'],
- 'ks': ['Khách sạn 5 sao và văn phòng hạng A', '', 'Khách sạn 42 tầng, văn phòng 24 tầng. Khối và vị trí minh họa theo phối cảnh'],
+ 'ks': ['Khách sạn 5 sao và văn phòng hạng A', '', 'Khách sạn 42 tầng, văn phòng 24 tầng. Khối dựng theo phối cảnh, vị trí minh họa'],
 }
-json.dump({'da': DA, 'rong': RONG, 'san': [-45, -94, 170, 101], 'toa': TOA}, open(RA + 'quanh.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'da': DA, 'rong': RONG, 'o': O, 'san': [-45, -94, 170, 101], 'toa': TOA}, open(RA + 'quanh.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(TOA), 'khối', os.path.getsize(RA + 'quanh.json'))
 if '--xem' in sys.argv:
     im = np.hstack([cv2.imread(D + f'Vinhomes-Global-Gate-Co-Loa/nen-co-loa-{x}.jpg') for x in 'ab']); s = 8192 / WK

@@ -3,7 +3,7 @@
 import * as T from 'three';
 import '/assets/nhan-ngoai.js?v=7';
 import { taoKhu } from './khu.js?v=2';
-import { taoQuanh } from '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=3';
+import { taoQuanh } from '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=4';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(R)await chay();else await import('./sa-ban-2d.js?v=6');

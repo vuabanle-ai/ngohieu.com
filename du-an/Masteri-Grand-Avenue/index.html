@@ -163,7 +163,7 @@ const MB = await fetch('mat-bang.json?v=1').then(r => r.json());
 const so = v => v == null ? '' : v.toLocaleString('vi-VN');
 const HUONG = { 'ĐN': 'Đông Nam', 'ĐB': 'Đông Bắc', 'TN': 'Tây Nam', 'TB': 'Tây Bắc' }, tenHuong = h => String(h || '').split('-').map(x => HUONG[x] || x).join(' – ');
 const truc = (t, f, c) => t + '.' + (f === 27 ? MB.t27[t][c] : c);
-window.MGA = await moTrang({ them: c => import('/du-an/Vinhomes-Global-Gate-Co-Loa/nen-khu-cc.js?v=1').then(m => m.nenKhu(c)), canh: { url: '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/toan-khu-3d.json?v=1', bo: 'mga', goc: '/du-an/', khu: 'Cả khu Cổ Loa', the: true }, xa: 2, coChu: 1.6, vt: [[16, 3, -3, 4], [17, 3, -1.5, 3], [18, 2, -.5, 2]], hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'A2', goc: [.62, .6, -.68],
+window.MGA = await moTrang({ them: c => import('/du-an/Vinhomes-Global-Gate-Co-Loa/nen-khu-cc.js?v=1').then(m => m.nenKhu(c)), canh: { url: '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/toan-khu-3d.json?v=2', bo: 'mga', goc: '/du-an/', khu: 'Cả khu Cổ Loa', the: true }, xa: 2, coChu: 1.6, vt: [[16, 3, -3, 4], [17, 3, -1.5, 3], [18, 2, -.5, 2]], hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'A2', goc: [.62, .6, -.68],
  ten3d: 'Sa bàn 3D Masteri Grand Avenue: tòa The Sunset S2 và The Sunrise S1 trên ảnh vệ tinh',
  TEN: { A2: 'The Sunset · S2', B2: 'The Sunrise · S1' },
  ghiChu: 'Khung căn theo mặt bằng tầng điển hình chủ đầu tư; vị trí 2 tòa theo tổng mặt bằng dự án; chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
