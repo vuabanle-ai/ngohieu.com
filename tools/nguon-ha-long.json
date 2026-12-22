@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Nguồn quỹ hàng sa bàn Hạ Long Xanh = các link bảng hàng đại lý ở tab 'HLX' của sheet CHECK ĐL HUONG. Anh Hiếu 22/12/2026: chỉ giữ căn có trên bảng hàng còn cập nhật, bỏ căn cũ và đại lý không còn F1 (bỏ hẳn quỹ Salepro chép tay 26/11). 'sua_cuoi' = ngày file sửa cuối lúc khai báo; 'bo' = bỏ hẳn, kèm lý do.",
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Hạ Long Xanh = các link bảng hàng đại lý ở tab 'HLX' của sheet CHECK ĐL HUONG. Anh Hiếu 22/12/2026: chỉ giữ căn có trên bảng hàng còn cập nhật, bỏ căn cũ và đại lý không còn F1 (gỡ quỹ Salepro chép tay 26/11 vì cũ; vẫn phải theo sát Salepro, chờ số liệu mới). 'sua_cuoi' = ngày file sửa cuối lúc khai báo; 'bo' = bỏ hẳn, kèm lý do.",
  "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
  "check_tab": "HLX",
  "nguon": [
