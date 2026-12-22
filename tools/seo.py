@@ -148,7 +148,7 @@ def sitemap():
         chu = re.sub(r'\s+', ' ', re.sub(r'<(script|style)\b.*?</\1>|<[^>]+>', ' ', h, flags=re.S)) + ''.join(re.findall(r'<title>.*?</title>|name="description" content="[^"]*"', dau))
         m = hashlib.md5(chu.encode()).hexdigest()[:12]; ngay = cu[url][1] if url in cu and cu[url][0] == m else nay
         moi[url] = [m, ngay]; img = re.search(r'og:image" content="([^"]+)"', dau)
-        ut = '1.0' if url == '/' else '0.9' if url.startswith('/du-an/') else '0.2' if 'chinh-sach' in url or 'dang-ky' in url else '0.6'
+        ut = '1.0' if url == '/' else '0.9' if url.startswith('/du-an/') else '0.5' if url.startswith('/can/') else '0.2' if 'chinh-sach' in url or 'dang-ky' in url else '0.6'
         dong.append((-float(ut), url, f'<url><loc>{B}{url}</loc><lastmod>{ngay}</lastmod><priority>{ut}</priority>' + (f'<image:image><image:loc>{E(img[1])}</image:loc></image:image>' if img and 'hero.jpg' not in img[1] else '') + '</url>\n'))
     open('sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(d[2] for d in sorted(dong)) + '</urlset>\n')
     json.dump(moi, open(TRANG_THAI, 'w'), indent=0, sort_keys=True)
@@ -189,4 +189,5 @@ if __name__ == '__main__':
     import anh_the; anh_the.chay()
     subprocess.run(['node', 'tools/the_trang_chu.js'], check=True)   # ghi sẵn thẻ dự án vào trang chủ
     co_bai = bai_viet.chay(); ds = lam_du_an(); khu = danh_ba(); trang_chung(ds, co_bai, khu)
+    import trang_can; trang_can.chay()   # trang riêng từng căn còn hàng: /can/...
     print(len(ds), 'dự án,', len(co_bai), 'bài tổng quan, sitemap', sitemap(), 'trang'); kiem_tra()

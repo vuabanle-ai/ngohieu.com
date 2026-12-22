@@ -119,6 +119,27 @@ service cloud.firestore {
       allow delete: if crmXem(resource.data);
     }
 
+    // Form "Đặt lịch xem nhà" ở trang từng căn (choduan.com/can/...): khách chỉ được GỬI, không đọc được.
+    // Chỉ quản trị đọc, đổi trạng thái (thẻ Tổng quan của CRM); không ai xoá qua web.
+    match /lich_hen/{id} {
+      allow read: if laAdmin();
+      allow update: if laAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tt'])
+        && request.resource.data.tt in ['moi','xong','bo'];
+      allow delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['ten','sdt','da','ma','ngay','gio','gc','link','tt','t'])
+        && request.resource.data.keys().hasAll(['ten','sdt','da','ma','ngay','gio','gc','link','tt','t'])
+        && request.resource.data.ten is string && request.resource.data.ten.size() >= 2 && request.resource.data.ten.size() <= 80
+        && request.resource.data.sdt is string && request.resource.data.sdt.matches('^0[0-9]{9}$')
+        && request.resource.data.da is string && request.resource.data.da.size() <= 80
+        && request.resource.data.ma is string && request.resource.data.ma.size() <= 40
+        && request.resource.data.ngay is string && request.resource.data.ngay.size() <= 10
+        && request.resource.data.gio is string && request.resource.data.gio.size() <= 40
+        && request.resource.data.gc is string && request.resource.data.gc.size() <= 500
+        && request.resource.data.link is string && request.resource.data.link.matches('^/can/[a-z0-9/-]{1,120}$')
+        && request.resource.data.tt == 'moi'
+        && request.resource.data.t == request.time;
+    }
+
     // Form "Đăng ký quán miễn phí" (ngohieu.com/am-thuc/dang-ky-quan/): khách chỉ được GỬI.
     // Chỉ quản trị đọc phiếu và đổi trạng thái (trang ngohieu.com/quan-tri/duyet-quan/); không ai xoá qua web.
     match /quan_dk/{id} {

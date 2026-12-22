@@ -274,3 +274,10 @@
 - Màn đầu dùng bộ chung trang-cc.js + sa-ban-cc.js. `hinh-3d.json` dựng bằng `python3 tools/isp_hinh_3d.py`: khung căn từ mb/mb.json (mặt bằng tầng chủ đầu tư), tỉ lệ m/px tính từ DT thông thủy trong bảng hàng; ranh dự án = vùng OSM way 1503809106 (khớp khu đất trống trên ảnh Esri); tâm 4 tòa đặt theo tổng mặt bằng chủ đầu tư (khớp 2 góc khu đất với mép đường Đại lộ Thăng Long), Sky 1 xoay 90°. Vị trí minh họa, lệch vài mét.
 - Chọn tầng: bản vẽ mb/tang/<khoá>-net.webp ốp lên sàn (`op`). Tên tầng theo mã căn (5A, 8A, 12A, 15A), mã căn `S1.05A01`. Tầng dưới tầng căn hộ đầu (`dau`: Sky 4, Elite 3) là khối đế.
 - Sky 5, Sky Elite 2 chưa mở bán, chưa có số tầng: không dựng. Phần dưới trang (bảng hàng, thẻ căn, phiếu tính giá) giữ nguyên; nút "Chi tiết căn, phiếu tính giá" trên thẻ 3D gọi `window.moCanISP`.
+
+## Trang riêng từng căn /can/ (22/12/2026, học Vinhomes Market và Rever)
+- `tools/trang_can.py` (tools/seo.py tự gọi, máy chủ chạy 4 lần mỗi ngày) tạo `/can/<dự án>/<mã>/` cho căn có giá và diện tích. KHÔNG sửa tay thư mục can/. Dự án mới có quy-hang.json thì thêm một dòng vào `NGUON`; tên khác thư mục thì thêm vào `TC` trong assets/bo-cuc.js.
+- Quỹ hàng không cập nhật quá 45 ngày thì không tạo trang; căn hết hàng chuyển "Đã bán" + noindex, 30 ngày sau xoá. Tình trạng, giá mới nhất do assets/trang-can.js đọc trực tiếp quy-hang.json.
+- Phiếu tính giá: assets/tinh-gia.js (`CS`). Có CSBH mới thì sửa số và ngày ở đây, đối chiếu một căn với phiếu chủ đầu tư. Dự án chưa có chính sách đủ số thì chỉ hiện giá theo phương án trong bảng hàng, không tự đặt tỷ lệ.
+- Form đặt lịch ghi vào Firestore `lich_hen` (luật trong firestore.rules, phải đăng trên Firebase Console). Khách hiện ở thẻ Tổng quan của CRM, chỉ quản trị thấy. Chưa đăng luật thì form báo chưa gửi được và mời nhắn Zalo.
+- Sửa trang-can.css/js thì tăng `V` trong tools/trang_can.py; sửa tinh-gia.js thì tăng `?v=` trong trang-can.js.

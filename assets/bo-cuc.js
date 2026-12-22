@@ -95,6 +95,16 @@
     const tag = card.querySelector('#cTag, .bg, .badge, .tt, .tag');
     return { ten: t.textContent.trim(), tag: hien(tag) ? tag.textContent.trim() : '', ds: [...gia, ...ds.filter(x => !gia.includes(x))].slice(0, innerWidth < 700 ? 4 : 6) };
   };
+  // căn có trang riêng (/can/...): thêm nút mở trang, tiện gửi khách. Danh sách mã: /can/<dự án>/ds.json do tools/trang_can.py tạo
+  const TC = { 'Vinhomes-Green-Paradise-Can-Gio': 'vinhomes-can-gio', 'Vinhomes-Hai-Van-Bay': 'vinhomes-hai-van-bay', 'Vinhomes-Saigon-Park': 'vinhomes-saigon-park', 'Vinhomes-Global-Gate-Ha-Long': 'vinhomes-ha-long-xanh', 'Vinhomes-Global-Gate-Co-Loa': 'vinhomes-co-loa', 'Happy-Home-Pho-Hien': 'pho-hien', 'Elegant-Park-Thach-Ban': 'elegant-park' };
+  const thu = location.pathname.split('/')[2] || ''; let dsCan;
+  const trangCan = async t => {
+    try {
+      const s = TC[thu] || thu.toLowerCase(); dsCan = dsCan || fetch(`/can/${s}/ds.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+      const m = await dsCan, k = [t, t.replace(/^(căn|mã căn)\s+/i, ''), t.split(/\s/)[0]].find(x => m[x]); if (!k || ten !== t || tom.querySelector('.tc')) return;
+      const a = D.createElement('a'); a.className = 'x tc'; a.href = `/can/${s}/${m[k]}/`; a.textContent = 'Tính giá, đặt lịch, gửi khách'; a.style.cssText = 'display:grid;place-items:center;box-sizing:border-box;margin-top:8px;background:#fff;color:#b5121a;border:1px solid #e31b23;text-decoration:none'; tom.append(a);
+    } catch (_) { }
+  };
   const ve = () => {
     const d = doc(); if (!d) { ten = dong = ''; tom.hidden = true; return }
     const moi = d.ten !== ten; ten = d.ten; if (moi) dong = '';
@@ -105,6 +115,7 @@
     tom.querySelector('.d button').onclick = () => { dong = ten; tom.hidden = true; const x = card.querySelector('.x'); if (x) x.click() };
     tom.querySelector('.x').onclick = async () => { if (D.fullscreenElement) try { await D.exitFullscreen() } catch (_) { } if (R.classList.contains('tmh-bat')) { const b = $('tmh'); if (b) b.click(); await new Promise(r => setTimeout(r, 350)) } toi(card) };
     tom.hidden = false;
+    trangCan(d.ten);
     // chọn căn từ danh sách bên dưới: đưa người xem về sa bàn, trừ khi thẻ căn đang ở ngay trước mắt
     if (moi && Date.now() - tuDuoi < 2500) dau()
   };

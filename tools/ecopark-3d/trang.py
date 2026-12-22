@@ -65,7 +65,7 @@ await moVung({{ hinh: 'hinh-3d.json?v={P.get("v",1)}', thuMuc: 'mb/', dau: '{P['
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
-<script src="/assets/bo-cuc.js?v=6"></script>
+<script src="/assets/bo-cuc.js?v=7"></script>
 </body>
 </html>
 '''
