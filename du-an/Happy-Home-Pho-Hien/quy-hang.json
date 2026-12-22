@@ -1,5 +1,5 @@
 {
- "updated": "21:16 22/12/2026",
+ "updated": "22:32 22/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -272,13 +272,8 @@
   "TP-18": [
    "MH"
   ],
-  "TP-20": [
-   "RM"
-  ],
-  "TP-22": [
-   "RM"
-  ],
   "TP-36": [
+   "RM",
    "SSM"
   ],
   "TP-38": [
@@ -850,6 +845,14 @@
   },
   "TC3-65": {
    "since": "30/11/2026",
+   "why": "không còn trên bảng hàng"
+  },
+  "TP-20": {
+   "since": "22/12/2026",
+   "why": "không còn trên bảng hàng"
+  },
+  "TP-22": {
+   "since": "22/12/2026",
    "why": "không còn trên bảng hàng"
   },
   "TP-24": {
