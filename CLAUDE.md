@@ -312,3 +312,6 @@
 ## Chống sao chép, chống AI (anh Hiếu yêu cầu 23/12/2026)
 - robots.txt chặn bot AI: danh sách `BOT_AI` trong tools/seo.py. KHÔNG chặn Googlebot, bingbot, coccocbot, facebookexternalhit, zalo.
 - assets/chong-copy.js nạp ở mọi trang công khai (trang /can/ nạp qua trang-can.js): chặn bôi đen, copy, chuột phải; chạy trên tên miền lạ thì ghi `stats/{ngày}.src.web_la_<tên miền>` và chuyển về choduan.com. Báo cáo Telegram 22h có mục cảnh báo. Thêm tên miền của mình thì thêm vào `nha`.
+
+## Cột chọn tầng luôn ở bên TRÁI sa bàn (anh Hiếu yêu cầu 23/12/2026)
+- Mọi sa bàn chung cư: thanh tầng (cột số tầng, nút tòa) đặt sát mép trái, các khung khác bên trái (tên tầng, chú thích, thẻ căn) dời sang phải cột. Trang cũ dùng khối `<style id="tang-trai">` trước `</head>`; trang mới làm bên trái ngay từ đầu (trang-cc.js đã bên trái).
