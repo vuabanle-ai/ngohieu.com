@@ -23,3 +23,4 @@ h=trang.sinh(P,H)
 h=h.replace('số đầu là diện tích tim tường, số sau là diện tích thông thủy (m²)','diện tích (m²) đúng như số in trên sơ đồ')
 h=re.sub(r"import \{ moVung \} from '/du-an/Ecopark-Hung-Yen/vung-3d.js\?v=\d+';\nawait moVung\(\{ ","import { moVung } from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=14';\nawait moVung({ canh: { url: '/du-an/Ecopark-Hung-Yen/toan-khu-3d.json?v=4', bo: 'thuy-tien' }, nha: '/du-an/Ecopark-Hung-Yen/nha-thap.json?v=1', matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/thuy-tien.webp?v=1', rong: 8.67, tang: 3 } }, ",h)
 open(D+'index.html','w').write(h)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'thuytien','ph.py')).read())   # tầng Sky Villas
