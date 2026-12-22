@@ -5,6 +5,7 @@
        can: () => LocCan.tuQuy(Q, ma => ({ huong, loai, tang, dt })),   // danh sách căn còn hàng và check; hàm bù điền thông số bảng hàng thiếu
        chon: ma => mo(ma),                                       // mở một căn
        loc: tap => S3 && S3.loc(tap) });                         // tap: Set mã căn khớp, null là bỏ lọc (không bắt buộc)
+     Thêm mục: them: ['toa', 'dt'] bật lọc theo Tòa (trường toa của căn) và Diện tích (trường dt); ô hẹp nhất mỗi mục: hep (px, mặc định 118).
    LC.dat({ loai: ['2PN'] }), LC.xoa(), LC.capNhat(), LC.tt. Mục nào bảng hàng không có số liệu thì tự ẩn. Không hiện tên đại lý. */
 window.LocCan = (() => {
   const bo = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
@@ -65,9 +66,9 @@ window.LocCan = (() => {
     const khung = typeof o.khung === 'string' ? document.querySelector(o.khung) : o.khung; if (!khung) return null;
     if (!document.getElementById('lcCss')) { const s = document.createElement('style'); s.id = 'lcCss'; s.textContent = CSS; document.head.append(s) }
     const R = document.createElement('div'); R.className = 'lc'; R.hidden = true; R.setAttribute('role', 'search'); R.setAttribute('aria-label', 'Lọc căn trên bảng hàng');
-    const S = { ma: '', t0: null, t1: null, loai: [], g0: null, g1: null, huong: [], view: [] }, RONG = JSON.stringify(S);
-    let DS = [], T = [], L = [], H = [], VW = [], GM = 0, mo = '', kq = [], gon = false, dau = '', TIM = null, choTT = 0;
-    const du = f => DS.filter(f).length >= DS.length * .6, co = () => JSON.stringify(S) !== RONG, dsMuc = () => [['ma', 'Mã căn'], T.length > 1 && ['tang', 'Khoảng tầng'], L.length > 1 && ['loai', 'Loại căn'], GM && ['gia', 'Tài chính'], H.length > 1 && ['huong', 'Hướng ban công'], VW.length > 1 && ['view', 'Tầm view']].filter(Boolean);
+    const S = { ma: '', t0: null, t1: null, loai: [], g0: null, g1: null, huong: [], view: [], toa: [], d0: null, d1: null }, RONG = JSON.stringify(S);
+    let DS = [], T = [], L = [], H = [], VW = [], TO = [], DT = [], GM = 0, mo = '', kq = [], gon = false, dau = '', TIM = null, choTT = 0;
+    const du = f => DS.filter(f).length >= DS.length * .6, co = () => JSON.stringify(S) !== RONG, dsMuc = () => [TO.length > 1 && ['toa', 'Tòa'], ['ma', 'Mã căn'], T.length > 1 && ['tang', 'Khoảng tầng'], L.length > 1 && ['loai', 'Loại căn'], DT.length > 2 && ['dt', 'Diện tích'], GM && ['gia', 'Tài chính'], H.length > 1 && ['huong', 'Hướng ban công'], VW.length > 1 && ['view', 'Tầm view']].filter(Boolean);
 
     function nap() {
       const d = o.can() || [], k = d.length + '|' + d.reduce((s, u) => s + (u.gia || 0) % 9999991 + u.ma.length, 0) + (d[0] ? d[0].ma : ''); if (k === dau) return false; dau = k;
@@ -76,21 +77,24 @@ window.LocCan = (() => {
       L = !du(u => u.l) ? [] : [...new Set(DS.map(u => u.l).filter(Boolean))].sort((a, b) => thu(a) - thu(b) || a.localeCompare(b)); H = du(u => u.h.length) ? TH.filter(h => DS.some(u => u.h.includes(h))) : [];
       GM = Math.ceil(Math.max(0, ...DS.map(u => u.gia || 0)) / 1e8) / 10; S.loai = S.loai.filter(l => L.includes(l)); S.huong = S.huong.filter(h => H.includes(h));
       { const dem = {}; DS.forEach(u => (u.view || []).forEach(v => dem[v] = (dem[v] || 0) + 1)); VW = Object.keys(dem).filter(v => dem[v] >= 2).sort((a, b) => dem[b] - dem[a]).slice(0, 12); S.view = S.view.filter(v => VW.includes(v)) }
+      const bat = k => (o.them || []).includes(k); TO = bat('toa') ? [...new Set(DS.map(u => u.toa).filter(Boolean))] : []; S.toa = S.toa.filter(t => TO.includes(t)); DT = bat('dt') && du(u => u.dt) ? [...new Set(DS.map(u => +u.dt).filter(Boolean))].sort((a, b) => a - b) : [];
       TIM = window.TTM ? TTM.tao(DS, u => [[u.ten, 5], [u.ma, 5]]) : null; return true;
     }
     // mã căn: gõ liền, gõ cách, thiếu dấu gạch đều ra; gõ đủ mã thì chỉ ra căn đó
     function theoMa(q) { const g = s => bo(s).replace(/[^a-z0-9]/g, ''), x = g(q); if (!x) return null; const dung = DS.filter(u => g(u.ma) === x || g(u.ten) === x); if (dung.length) return new Set(dung);
       const trong = DS.filter(u => g(u.ma).includes(x) || g(u.ten).includes(x)); if (trong.length) return new Set(trong); return new Set(TIM ? TIM.tim(q).ds : []) }
-    const khop = (u, bo1) => (bo1 === 'tang' || (S.t0 == null && S.t1 == null) || (u.n != null && (S.t0 == null || u.n >= S.t0) && (S.t1 == null || u.n <= S.t1))) && (bo1 === 'loai' || !S.loai.length || S.loai.includes(u.l))
+    const khop = (u, bo1) => (bo1 === 'tang' || (S.t0 == null && S.t1 == null) || (u.n != null && (S.t0 == null || u.n >= S.t0) && (S.t1 == null || u.n <= S.t1))) && (bo1 === 'loai' || !S.loai.length || S.loai.includes(u.l)) && (bo1 === 'toa' || !S.toa.length || S.toa.includes(u.toa)) && (bo1 === 'dt' || (S.d0 == null && S.d1 == null) || (u.dt && (S.d0 == null || u.dt >= S.d0) && (S.d1 == null || u.dt <= S.d1)))
       && (bo1 === 'gia' || (S.g0 == null && S.g1 == null) || (u.gia && (S.g0 == null || u.gia >= S.g0 * 1e9) && (S.g1 == null || u.gia <= S.g1 * 1e9))) && (bo1 === 'huong' || !S.huong.length || u.h.some(h => S.huong.includes(h))) && (bo1 === 'view' || !S.view.length || (u.view || []).some(v => S.view.includes(v)));
     const loc1 = bo1 => { const m = bo1 === 'ma' ? null : theoMa(S.ma); return DS.filter(u => (!m || m.has(u)) && khop(u, bo1)) };
 
-    const chu = { ma: () => S.ma || 'Nhập mã', tang: () => S.t0 == null && S.t1 == null ? 'Tất cả' : `${tenS(S.t0 ?? T[0][0])} – ${tenS(S.t1 ?? T[T.length - 1][0])}`, loai: () => S.loai.length ? S.loai.map(tenLoai).join(', ') : 'Tất cả',
+    const chu = { toa: () => S.toa.length ? S.toa.join(', ') : 'Tất cả', dt: () => `${so(S.d0 ?? DT[0])} – ${so(S.d1 ?? DT[DT.length - 1])} m²`, ma: () => S.ma || 'Nhập mã', tang: () => S.t0 == null && S.t1 == null ? 'Tất cả' : `${tenS(S.t0 ?? T[0][0])} – ${tenS(S.t1 ?? T[T.length - 1][0])}`, loai: () => S.loai.length ? S.loai.map(tenLoai).join(', ') : 'Tất cả',
       gia: () => S.g0 == null && S.g1 == null ? `0 – ${so(GM)} tỷ` : `${so(S.g0 || 0)} – ${so(S.g1 ?? GM)} tỷ`, huong: () => S.huong.length ? S.huong.map(h => HUONG[h]).join(', ') : 'Tất cả', view: () => S.view.length ? S.view.join(', ') : 'Tất cả' };
-    const tenS = n => (T.find(t => t[0] === n) || [0, n])[1], dung = k => ({ ma: !!S.ma, tang: S.t0 != null || S.t1 != null, loai: !!S.loai.length, gia: S.g0 != null || S.g1 != null, huong: !!S.huong.length, view: !!S.view.length }[k]);
+    const tenS = n => (T.find(t => t[0] === n) || [0, n])[1], dung = k => ({ toa: !!S.toa.length, dt: S.d0 != null || S.d1 != null, ma: !!S.ma, tang: S.t0 != null || S.t1 != null, loai: !!S.loai.length, gia: S.g0 != null || S.g1 != null, huong: !!S.huong.length, view: !!S.view.length }[k]);
 
     function keo(k, a, b, buoc, v0, v1, nh) { return `<div class="lc-k" data-k="${k}"><u></u><input type="range" min="${a}" max="${b}" step="${buoc}" value="${v0}" data-d="0" aria-label="${nh} từ"><input type="range" min="${a}" max="${b}" step="${buoc}" value="${v1}" data-d="1" aria-label="${nh} đến"></div>` }
-    const than = { ma: () => `<input class="tim" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="Ví dụ ${esc(DS[0] ? DS[0].ten : '')}" aria-label="Mã căn" value="${esc(S.ma)}">`,
+    const than = { toa: () => chip('toa', TO, t => t, (u, t) => u.toa === t),
+      dt: () => { const i = v => DT.indexOf(v), n = DT.length - 1; return keo('dt', 0, n, 1, S.d0 == null ? 0 : i(S.d0), S.d1 == null ? n : i(S.d1), 'Diện tích') + `<div class="lc-h"><span>${so(DT[0])} m²</span><span>${so(DT[n])} m²</span></div>` },
+      ma: () => `<input class="tim" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="Ví dụ ${esc(DS[0] ? DS[0].ten : '')}" aria-label="Mã căn" value="${esc(S.ma)}">`,
       tang: () => { const i = n => T.findIndex(t => t[0] === n); return keo('tang', 0, T.length - 1, 1, S.t0 == null ? 0 : i(S.t0), S.t1 == null ? T.length - 1 : i(S.t1), 'Tầng') + `<div class="lc-h"><span>Tầng ${T[0][1]}</span><span>Tầng ${T[T.length - 1][1]}</span></div>` },
       loai: () => chip('loai', L, tenLoai, (u, l) => u.l === l), huong: () => chip('huong', H, h => HUONG[h], (u, h) => u.h.includes(h)) + '<p class="lc-g">Căn góc hai hướng hiện ở cả hai hướng.</p>',
       view: () => chip('view', VW, v => v, (u, v) => (u.view || []).includes(v)) + '<p class="lc-g">Tầm nhìn ước tính theo hướng mặt ngoài căn và bản đồ quanh tòa.</p>',
@@ -101,20 +105,20 @@ window.LocCan = (() => {
       R.querySelector('.lc-t').innerHTML = m.map(([k, t]) => `<button type="button" class="lc-o ${k === 'gia' ? 'g' : k}${dung(k) ? ' co' : ''}" data-mo="${k}" aria-expanded="${mo === k}"><small>${t}</small><b>${esc(chu[k]())}</b></button>`).join('');
       const n = m.filter(([k]) => dung(k)).length; R.querySelector('.lc-n').innerHTML = `${KINH}Lọc căn${n ? `<i>${n}</i>` : ''}`; R.querySelector('.lc-n').setAttribute('aria-expanded', !!mo);
       const q = R.querySelector('.lc-kq'); q.hidden = !co(); if (co()) q.innerHTML = `<button type="button" data-mo="ds">${kq.length ? `${kq.length} căn khớp` : 'Không có căn khớp'}</button><button type="button" data-xoa>Xóa lọc</button>` }
-    const mucO = (k, t) => `<div class="lc-m" data-m="${k}"><h5>${t}<span>${k === 'ma' || !dung(k) && k !== 'gia' ? '' : esc(k === 'loai' || k === 'huong' || k === 'view' ? '' : chu[k]())}</span></h5>${than[k]()}</div>`;
+    const mucO = (k, t) => `<div class="lc-m" data-m="${k}"><h5>${t}<span>${k === 'ma' || !dung(k) && k !== 'gia' && k !== 'dt' ? '' : esc(k === 'loai' || k === 'toa' || k === 'huong' || k === 'view' ? '' : chu[k]())}</span></h5>${than[k]()}</div>`;
     function veP() { const P = R.querySelector('.lc-p'); P.hidden = !mo; R.classList.toggle('mo', !!mo); if (!mo) { P.innerHTML = ''; return }
       const ds = mo === 'ds', th = P.querySelector('.th'), y = th ? th.scrollTop : 0, cu = P.dataset.mo; P.dataset.mo = mo; P.setAttribute('aria-label', ds ? 'Danh sách căn khớp' : 'Chọn điều kiện lọc');
       P.innerHTML = `<div class="th">${ds ? veDs() : mo === 'het' ? dsMuc().map(([k, t]) => mucO(k, t)).join('') : mucO(mo, (dsMuc().find(m => m[0] === mo) || [])[1])}${mo === 'ma' ? `<div style="margin-top:8px" data-goi>${S.ma ? veDs(8) : ''}</div>` : ''}</div><div class="lc-f"><button type="button" class="xoa" data-xoa>Xóa lọc</button><button type="button" class="xem" ${ds ? 'data-dong' : 'data-mo="ds"'}></button></div>`;
       if (cu === mo) P.querySelector('.th').scrollTop = y; veNut(); datKeo(); datP() }
     function veNut() { const b = R.querySelector('.lc-f .xem'); if (!b) return; const ds = mo === 'ds'; b.textContent = ds ? 'Xem trên sa bàn' : kq.length ? `Xem ${kq.length} căn` : 'Không có căn khớp'; b.disabled = !ds && !kq.length; R.querySelector('.lc-f .xoa').hidden = !co() }
     function veDs(n = 400) { const d = kq.slice(0, n); if (!d.length) return '<p class="lc-g">Không có căn khớp. Nới khoảng tầng, khoảng giá hoặc bỏ bớt điều kiện.</p>';
-      return `<ul class="lc-d">${d.map(u => `<li><button type="button" data-can="${esc(u.ma)}"><span><b>${esc(u.ten)}</b>${u.tt === 'check' ? '<em>Check admin</em>' : ''}</span><strong>${u.gia ? so(u.gia / 1e9, 2) + ' tỷ' : 'Hỏi giá'}</strong><small>${[u.l && tenLoai(u.l), u.dt && so(u.dt, 2) + ' m²', u.n != null && 'Tầng ' + tenTang(u.tang), u.h.map(h => HUONG[h]).join(' – ')].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>${kq.length > n ? `<p class="lc-g">Còn ${kq.length - n} căn nữa, bấm "Xem ${kq.length} căn".</p>` : ''}` }
+      return `<ul class="lc-d">${d.map(u => `<li><button type="button" data-can="${esc(u.ma)}"><span><b>${esc(u.ten)}</b>${u.tt === 'check' ? '<em>Check admin</em>' : ''}</span><strong>${u.gia ? so(u.gia / 1e9, 2) + ' tỷ' : 'Hỏi giá'}</strong><small>${[u.l && tenLoai(u.l), u.dt && so(u.dt, 2) + ' m²', u.n != null && 'Tầng ' + tenTang(u.tang), u.h.map(h => HUONG[h]).join(' – ')].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>${kq.length > n ? `<p class="lc-g">Còn ${kq.length - n} căn nữa. ${mo === 'ds' ? 'Chọn thêm điều kiện để thu gọn danh sách.' : `Bấm "Xem ${kq.length} căn".`}</p>` : ''}` }
     const datKeo = () => R.querySelectorAll('.lc-k').forEach(k => { const [a, b] = k.querySelectorAll('input'), M = +a.max - +a.min || 1, p = v => (v - a.min) / M * 100; const u = k.querySelector('u'); u.style.left = p(+a.value) + '%'; u.style.right = 100 - p(+b.value) + '%'; a.style.zIndex = +a.value > +a.min + M * .6 ? 2 : 1; b.style.zIndex = 1 });
 
     function apDung() { kq = loc1().sort((a, b) => (a.tt === 'con' ? 0 : 1) - (b.tt === 'con' ? 0 : 1) || (a.gia || 1e15) - (b.gia || 1e15) || a.ma.localeCompare(b.ma)); veThanh(); veNut(); clearTimeout(choTT); choTT = setTimeout(() => o.loc && o.loc(co() ? new Set(kq.map(u => u.ma)) : null, S, kq), 90) }
     // đổi điều kiện mà không dựng lại ô đang thao tác
-    function soLai() { R.querySelectorAll('.lc-c').forEach(c => { const k = c.dataset.k, d = loc1(k); c.querySelectorAll('button').forEach(b => { const v = b.dataset.v; b.setAttribute('aria-pressed', S[k].includes(v)); b.lastChild.textContent = d.filter(u => k === 'loai' ? u.l === v : k === 'view' ? (u.view || []).includes(v) : u.h.includes(v)).length }) });
-      R.querySelectorAll('.lc-m').forEach(m => { const k = m.dataset.m; if (k === 'tang' || k === 'gia') m.querySelector('h5 span').textContent = dung(k) || k === 'gia' ? chu[k]() : '' }); const g = R.querySelector('[data-goi]'); if (g) g.innerHTML = S.ma ? veDs(8) : '' }
+    function soLai() { R.querySelectorAll('.lc-c').forEach(c => { const k = c.dataset.k, d = loc1(k); c.querySelectorAll('button').forEach(b => { const v = b.dataset.v; b.setAttribute('aria-pressed', S[k].includes(v)); b.lastChild.textContent = d.filter(u => k === 'loai' ? u.l === v : k === 'toa' ? u.toa === v : k === 'view' ? (u.view || []).includes(v) : u.h.includes(v)).length }) });
+      R.querySelectorAll('.lc-m').forEach(m => { const k = m.dataset.m; if (k === 'tang' || k === 'gia' || k === 'dt') m.querySelector('h5 span').textContent = dung(k) || k !== 'tang' ? chu[k]() : '' }); const g = R.querySelector('[data-goi]'); if (g) g.innerHTML = S.ma ? veDs(8) : '' }
     function doiMo(k) { nap(); mo = mo === k ? '' : k; kq = loc1(); apDung(); veP(); if (mo === 'ma') { const i = R.querySelector('.tim'); i && i.focus({ preventScroll: true }) } }
     function xoa() { Object.assign(S, JSON.parse(RONG)); if (mo === 'ds') mo = ''; apDung(); veP() }
 
@@ -122,10 +126,10 @@ window.LocCan = (() => {
     R.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
       if (b.classList.contains('lc-n')) return doiMo('het'); if ('xoa' in d) return xoa(); if ('dong' in d) { mo = ''; veThanh(); return veP() }
       if (d.can) { mo = ''; veThanh(); veP(); clearTimeout(choTT); o.loc && o.loc(co() ? new Set(kq.map(u => u.ma)) : null, S, kq); return o.chon(d.can) } if (d.mo) return doiMo(d.mo);
-      const c = b.closest('.lc-c'); if (c) { const a = S[c.dataset.k], i = a.indexOf(d.v); i < 0 ? a.push(d.v) : a.splice(i, 1); const tt = c.dataset.k === 'loai' ? L : c.dataset.k === 'view' ? VW : H; a.sort((x, y) => tt.indexOf(x) - tt.indexOf(y)); apDung(); soLai() } });
+      const c = b.closest('.lc-c'); if (c) { const a = S[c.dataset.k], i = a.indexOf(d.v); i < 0 ? a.push(d.v) : a.splice(i, 1); const tt = c.dataset.k === 'loai' ? L : c.dataset.k === 'toa' ? TO : c.dataset.k === 'view' ? VW : H; a.sort((x, y) => tt.indexOf(x) - tt.indexOf(y)); apDung(); soLai() } });
     R.addEventListener('input', e => { const i = e.target; if (i.classList.contains('tim')) { S.ma = i.value.trim().toUpperCase(); apDung(); return soLai() }
       const k = i.closest('.lc-k'); if (!k) return; const [a, b] = k.querySelectorAll('input'); if (+a.value > +b.value) i === a ? a.value = b.value : b.value = a.value; const x = +a.value, y = +b.value;
-      if (k.dataset.k === 'tang') { S.t0 = x <= 0 ? null : T[x][0]; S.t1 = y >= T.length - 1 ? null : T[y][0] } else { S.g0 = x <= 0 ? null : x; S.g1 = y >= GM - .001 ? null : y } datKeo(); apDung(); soLai() });
+      if (k.dataset.k === 'tang') { S.t0 = x <= 0 ? null : T[x][0]; S.t1 = y >= T.length - 1 ? null : T[y][0] } else if (k.dataset.k === 'dt') { S.d0 = x <= 0 ? null : DT[x]; S.d1 = y >= DT.length - 1 ? null : DT[y] } else { S.g0 = x <= 0 ? null : x; S.g1 = y >= GM - .001 ? null : y } datKeo(); apDung(); soLai() });
     R.addEventListener('keydown', e => { if (e.key === 'Escape' && mo) { const k = mo; mo = ''; veThanh(); veP(); const b = R.querySelector(`.lc-t [data-mo="${k}"]`); b && b.focus() } if (e.key === 'Enter' && e.target.classList.contains('tim') && kq.length) { e.preventDefault(); e.target.blur(); if (kq.length === 1) { mo = ''; veThanh(); veP(); o.chon(kq[0].ma) } else doiMo('ds') } e.stopPropagation() });
     // thao tác trên thanh lọc không lọt xuống sa bàn; bấm ra ngoài thì đóng ô đang mở
     ['pointerdown', 'mousedown', 'touchstart', 'touchmove', 'wheel', 'dblclick', 'contextmenu', 'gesturestart'].forEach(t => R.addEventListener(t, e => e.stopPropagation(), { passive: true }));
@@ -137,7 +141,7 @@ window.LocCan = (() => {
       const V = [], quet = (e, trong) => { if (e === R || e.tagName === 'CANVAS' || e.tagName === 'svg' || bo2.test(e.className || '') || bo2.test(e.id || '') || (o.boQua && e.matches(o.boQua))) return; const q = e.getBoundingClientRect(), c = getComputedStyle(e); if (!q.width || !q.height || c.display === 'none' || c.visibility === 'hidden' || (!trong && c.position !== 'absolute' && c.position !== 'fixed')) return;
         if ((q.width > W * .97 && q.height > K.height * .6) || (q.width > W * .6 && e.children.length && q.height < 140)) return void [...e.children].forEach(x => quet(x, q.height < 140)); V.push([q.left - K.left, q.top - K.top, q.right - K.left, q.bottom - K.top]) };
       [...khung.children].forEach(quet); const tm = document.getElementById('tmh'); if (tm && tm.parentNode !== khung) { const q = tm.getBoundingClientRect(); V.push([q.left - K.left, q.top - K.top, q.right - K.left, q.bottom - K.top]) }
-      const muon = dsMuc().length * 118, gonW = 118; let tot = null;
+      const muon = dsMuc().length * (o.hep || 118), gonW = 118; let tot = null;
       for (const y of [10, 62, 114, 166]) { const can = V.filter(v => v[1] < y + 48 && v[3] > y - 4).sort((a, b) => a[0] - b[0]); let x = 10; const k = []; for (const v of can) { if (v[0] - 8 > x) k.push([x, v[0] - 8]); x = Math.max(x, v[2] + 8) } if (W - 10 > x) k.push([x, W - 10]);
         k.sort((a, b) => b[1] - b[0] - a[1] + a[0]); const r = k[0]; if (!r) continue; const w = r[1] - r[0]; if (w >= muon && W >= 760 && y < 115) { tot = { y, r, w, day: true }; break } if (!tot && w >= gonW + 4) tot = { y, r, w } }
       if (!tot) tot = { y: 62, r: [10, W - 10], w: W - 20 }; gon = !tot.day; const rong = Math.min(tot.w, dsMuc().length * 168), key = [gon, tot.y, Math.round(tot.r[1]), Math.round(rong), Math.round(W)].join(); if (key === cheO) return; cheO = key;

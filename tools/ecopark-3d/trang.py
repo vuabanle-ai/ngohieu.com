@@ -58,7 +58,7 @@ import {{ moVung }} from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=2';
 await moVung({{ hinh: 'hinh-3d.json?v={P.get("v",1)}', thuMuc: 'mb/', dau: '{P['dau']}', ten3d: 'Sa bàn 3D {html.escape(P['ten'])} trên ảnh vệ tinh', TEN: {json.dumps(P['TEN'],ensure_ascii=False)}, goc: {json.dumps(P['goc'])} }});
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
-<script src="/assets/loc-can.js?v=2"></script>
+<script src="/assets/loc-can.js?v=5"></script>
 <script src="/assets/nhan-ngoai.js?v=7"></script>
 <script src="/assets/thong-tin.js?v=2"></script>
 <script src="/assets/chong-copy.js?v=1"></script>

@@ -8,11 +8,11 @@ export function taoMatBang(hop, K, { ds, tin, mau, onChon }) {
   const cv = document.createElement('canvas'), x = cv.getContext('2d'), cho = document.createElement('div'), nut = document.createElement('div');
   cv.setAttribute('role', 'img'); cho.className = 'cho'; cho.textContent = 'Đang tải mặt bằng…'; nut.className = 'nutZ';
   nut.innerHTML = '<span>Số đậm: m² thông thủy · XD: m² xây dựng</span><button type="button" data-z="1.5" aria-label="Phóng to">+</button><button type="button" data-z=".667" aria-label="Thu nhỏ">−</button><button type="button" data-z="0">Vừa màn hình</button>'; hop.append(cv, cho, nut);
-  let W = 1, H = 1, D = 1, k = null, t = '', f = 0, U = [], anh = null, nho = null, phong = [], chon = '', loc = '', s = 1, s0 = 1, px = 0, py = 0, xoay = false, the = [], lan = 0, cho1 = 0, bay = 0;
+  let W = 1, H = 1, D = 1, k = null, t = '', f = 0, U = [], anh = null, nho = null, phong = [], chon = '', loc = null, s = 1, s0 = 1, px = 0, py = 0, xoay = false, the = [], lan = 0, cho1 = 0, bay = 0;
   const kho = new Map();
   const ra = (a, b) => xoay ? [px - (b - k.h / 2) * s, py + (a - k.w / 2) * s] : [px + (a - k.w / 2) * s, py + (b - k.h / 2) * s];
   const vao = (a, b) => xoay ? [(b - py) / s + k.w / 2, k.h / 2 - (a - px) / s] : [(a - px) / s + k.w / 2, (b - py) / s + k.h / 2];
-  const le = () => hop.classList.contains('hep') ? { l: 8, r: 66, t: 104, b: 52 } : { l: 12, r: 78, t: 70, b: 54 };
+  const le = () => hop.classList.contains('hep') ? { l: 70, r: 8, t: 168, b: 52 } : { l: 84, r: 12, t: W < 1000 ? 174 : 122, b: 54 };
   const coThe = () => s <= s0 * 1.12;
 
   function tai(u) { if (kho.has(u)) { const v = kho.get(u); kho.delete(u); kho.set(u, v); return v }
@@ -43,21 +43,21 @@ export function taoMatBang(hop, K, { ds, tin, mau, onChon }) {
   const can = () => { if (!cho1) cho1 = requestAnimationFrame(ve) };
   const hinh = p => { x.beginPath(); p.forEach((a, i) => { const [c, d] = ra(...a); i ? x.lineTo(c, d) : x.moveTo(c, d) }); x.closePath() };
   const oNen = (a, b, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h) };
-  function ve() { cho1 = 0; if (!k) return; hop.classList.toggle('to', !coThe()); x.setTransform(D, 0, 0, D, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); const moT = u => loc && tin(u.m).nhom !== loc;
+  function ve() { cho1 = 0; if (!k) return; hop.classList.toggle('to', !coThe()); x.setTransform(D, 0, 0, D, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); const khop = u => loc && loc.has(u.m);
     if (anh) { x.save(); x.translate(px, py); if (xoay) x.rotate(Math.PI / 2); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(s * D * k.w < nho.width * 1.1 ? nho : anh, -k.w / 2 * s, -k.h / 2 * s, k.w * s, k.h * s); x.restore() }
     else U.forEach(u => { hinh(u.p); x.fillStyle = mau[tin(u.m).nhom]; x.globalAlpha = .5; x.fill(); x.globalAlpha = 1 });
-    U.forEach(u => { const a = tin(u.m), c = u.m === chon; if (!c && a.tt === 'na' && !moT(u)) return; hinh(u.p);
-      if (moT(u)) { x.fillStyle = 'rgba(255,255,255,.8)'; x.fill() } else if (a.tt !== 'na') { x.fillStyle = { con: 'rgba(24,184,98,.3)', check: 'rgba(242,181,31,.35)', ban: 'rgba(45,50,55,.4)' }[a.tt]; x.fill() }
+    U.forEach(u => { const a = tin(u.m), c = u.m === chon; if (!c && a.tt === 'na' && !khop(u)) return; hinh(u.p);
+      if (khop(u)) { x.fillStyle = 'rgba(37,110,235,.26)'; x.fill(); x.lineWidth = 2; x.strokeStyle = '#1d5fd1'; x.stroke() } else if (a.tt !== 'na') { x.fillStyle = { con: 'rgba(24,184,98,.3)', check: 'rgba(242,181,31,.35)', ban: 'rgba(45,50,55,.4)' }[a.tt]; x.fill() }
       if (c) { x.fillStyle = 'rgba(227,27,35,.2)'; x.fill(); x.lineWidth = 2.5; x.strokeStyle = '#e31b23'; x.stroke() } });
-    x.textAlign = 'center'; x.textBaseline = 'middle'; coThe() ? veThe(moT) : veTrong(moT) }
-  function veThe(moT) {
-    the.forEach(v => { const c = v.u.m === chon, a = tin(v.u.m); x.globalAlpha = moT(v.u) ? .2 : 1; const [gx, gy] = ra(...v.u.mep);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; coThe() ? veThe(khop) : veTrong() }
+  function veThe(khop) {
+    the.forEach(v => { const c = v.u.m === chon, a = tin(v.u.m); const kh = khop(v.u), nhat = loc && !kh && !c; const [gx, gy] = ra(...v.u.mep);
       x.strokeStyle = c ? '#e31b23' : '#9aa19d'; x.lineWidth = c ? 1.6 : 1; x.setLineDash(c ? [] : [2, 3]); x.beginPath(); x.moveTo(...v.n); x.lineTo(gx, gy); x.stroke(); x.setLineDash([]);
-      const hd = xoay ? 1 : 2, hc = v.d.slice(0, hd).reduce((q, l) => q + l[2] * 1.32, 0) + 2; oNen(v.x - 2, v.y - 3, v.w + 4, v.cao + 6, 5); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 1; x.strokeStyle = '#c9cecb'; x.stroke(); oNen(v.x - .5, v.y - 1.5, v.w + 1, hc + 1, 4); x.fillStyle = c ? '#e31b23' : a.tt === 'con' ? '#0f9d4f' : '#1f7a63'; x.fill(); let y = v.y; v.d.forEach(([tx, dam, co, m], i) => { y += co * .66; x.font = `${dam} ${co}px ${FONT}`; x.fillStyle = i < hd ? '#fff' : m; x.fillText(tx, v.x + v.w / 2, y); y += co * .66 }) });
+      const hd = xoay ? 1 : 2, hc = v.d.slice(0, hd).reduce((q, l) => q + l[2] * 1.32, 0) + 2; oNen(v.x - 2, v.y - 3, v.w + 4, v.cao + 6, 5); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 1; x.strokeStyle = '#c9cecb'; x.stroke(); oNen(v.x - .5, v.y - 1.5, v.w + 1, hc + 1, 4); x.fillStyle = c ? '#e31b23' : kh ? '#1d5fd1' : nhat ? '#eef0ee' : a.tt === 'con' ? '#0f9d4f' : '#1f7a63'; x.fill(); let y = v.y; v.d.forEach(([tx, dam, co, m], i) => { y += co * .66; x.font = `${dam} ${co}px ${FONT}`; x.fillStyle = i < hd && !nhat ? '#fff' : i < hd ? '#1d2023' : m; x.fillText(tx, v.x + v.w / 2, y); y += co * .66 }) });
     x.globalAlpha = 1;
     if (W >= 820) phong.forEach(([a, b, tx]) => { if (tx !== 'Gian lánh nạn') return; x.font = `600 12px ${FONT}`; x.fillStyle = '#5c6166'; x.fillText(tx, ...ra(a, b)) }) }
-  function veTrong(moT) { const m1 = s * PPM, o = [], cham = (a, b, w, h) => o.some(r => a < r[2] && a + w > r[0] && b < r[3] && b + h > r[1]), lay = (a, b, w, h) => o.push([a, b, a + w, b + h]);
-    const ds2 = U.filter(u => !moT(u)).sort((a, b) => (b.m === chon) - (a.m === chon));
+  function veTrong() { const m1 = s * PPM, o = [], cham = (a, b, w, h) => o.some(r => a < r[2] && a + w > r[0] && b < r[3] && b + h > r[1]), lay = (a, b, w, h) => o.push([a, b, a + w, b + h]);
+    const ds2 = [...U].sort((a, b) => (b.m === chon) - (a.m === chon));
     ds2.forEach(u => { const a = tin(u.m), c = u.m === chon, [gx, gy] = ra(...u.c), rong = (xoay ? u.b[3] - u.b[1] : u.b[2] - u.b[0]) * s; if (gx < -120 || gx > W + 120 || gy < -60 || gy > H + 60) return;
       const co = Math.min(14, Math.max(10.5, m1 * .95)), L = [[u.m, 800, co - .5], [`${u.dt} m²${u.phan ? ' ' + u.phan.toLowerCase() : ''}`, 600, co - 1.5]]; if (a.gia) L.push([a.gia, 800, co]);
       let w = 0, h = 5; L.forEach(([tx, d, z]) => { x.font = `${d} ${z}px ${FONT}`; w = Math.max(w, x.measureText(tx).width); h += z * 1.3 }); w += 10; const ax = gx - w / 2, ay = gy - h / 2; if (cham(ax, ay, w, h)) return; lay(ax - 2, ay - 2, w + 4, h + 4);
