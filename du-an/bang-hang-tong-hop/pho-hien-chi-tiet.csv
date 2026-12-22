@@ -173,13 +173,13 @@ TC3-67,Check hàng,VIC,Độc quyền,Thô,,70.0,238.0,,7068828831,,,,
 TC3-69,Check hàng,VIC,Độc quyền,Thô,,70.0,241.4,,7147869172,6660000000,7403000000,Ttc: 7.147.000.000; Vay 24t: 7.731.000.000; Vay 36t: 8.570.000.000,https://drive.google.com/drive/folders/1Vj17HeMLAU_lsnEM8ltFlXpQSemuQNqT?usp=drive_link
 TC3-71,Còn hàng,VIC,Độc quyền,Thô,,70.0,241.4,,7193452586,6608000000,7412000000,Ttc: 7.156.000.000; Vay 24t: 7.741.000.000; Vay 36t: 8.581.000.000,https://drive.google.com/drive/folders/1bVzKRGQ3h-P6YxAnGc-AkziimACU3Fpb?usp=drive_link
 TP-02,Còn hàng,DV,Độc quyền,LK,,178.8,551.0,,21396000000,19663000000,22045000000,Tttđ: 21.287.000.000,
-TP-02,Còn hàng,RM,Độc quyền,LK,Thô,178.8,551.0,,21396201433,,,Giá trước vat: 19.782.491.468,
-TP-04,Còn hàng,RM,Độc quyền,LK,Thô,80.0,270.0,,8423647821,,,Giá trước vat: 7.810.867.632,
-TP-06,Còn hàng,RM,Độc quyền,LK,Thô,80.0,270.0,,8527838275,,,Giá trước vat: 7.905.157.635,
+TP-02,Còn hàng,RM,Độc quyền,LK,Thô,178.8,551.0,,21396201433,19663502460,22045215520,Giá trước vat: 19.782.491.468,
+TP-04,Còn hàng,RM,Độc quyền,LK,Thô,80.0,270.0,,8423647821,7739513452,8679902861,Giá trước vat: 7.810.867.632,
+TP-06,Còn hàng,RM,Độc quyền,LK,Thô,80.0,270.0,,8527838275,7835445280,8787186734,Giá trước vat: 7.905.157.635,
 TP-06,Còn hàng,THP,,Liền kề,Thô,80.0,270.0,Đông Nam,8527838275,7835000000,8787000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.350.500.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.636.100.000,https://drive.google.com/drive/folders/127g-95wGGhHgLS8Hfvm5La0XAEweIG8p
 TP-10,Còn hàng,DML,Độc quyền,LK,Thô,80.0,273.4,,8509200065,,8767000000,Giá trước vat: 7.888.290.477; Giá tttđ tạm tính: 8.465.000.000,https://drive.google.com/drive/folders/1T4FuDSOk8HlFoRfsFuwTp-suJWtIgvNz
 TP-18,Còn hàng,MH,,LK,Thô,80.1,265.4,,8437751250,7752000000,8694000000,Giá tttđ tạm tính: 8.395.000.000,https://docs.google.com/spreadsheets/d/1-_KE3OAHCheNgBxIPzBV5IEgOXAZUag7aa-rb_Un8bU/edit?usp=drivesdk
-TP-36,Còn hàng,RM,Độc quyền,LK,Thô,80.0,281.4,,8587922459,7890766910,8849054821,Giá trước vat: 7.959.532.463,
+TP-36,Còn hàng,RM,Độc quyền,LK,Thô,80.0,281.4,,8587922459,7890766910,8849054821,Giá trước vat: 7.959.532.463,https://drive.google.com/drive/folders/1wf-Dc1TPERpaFLGPGorCEdPB_bfAopDc
 TP-36,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,281.4,Đông Nam,8587922459,7890766910,8544145031,Giá trước vat: 7.959.532.463; Giá 70% 18t: 8.849.054.821; Giá 70% 24t: 9.241.081.693; Giá 70% 36t: 10.242.928.150,https://drive.google.com/drive/folders/1M78JWsl82VtnlwUOu8XTSheuIvVeptX8
 TP-38,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,278.0,Đông Nam,8554465442,7859961853,8510854541,Giá trước vat: 7.929.254.619; Giá 70% 18t: 8.814.604.463; Giá 70% 24t: 9.205.140.076; Giá 70% 36t: 10.203.175.530,https://drive.google.com/drive/folders/1OBac18LOZ7OwBPDQRI9RddSgEkRFMMbD?usp=drive_link
 TP-54,Còn hàng,FSQC,,,,,,,,,,,
