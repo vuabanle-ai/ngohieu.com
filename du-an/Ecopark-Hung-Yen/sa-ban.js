@@ -155,12 +155,12 @@ function g3Tat() { $('#g3').hidden = true; $('#b3').classList.remove('on'); $('#
 async function g3Bat() {
   pcTat(); $('#g3').hidden = false; $('#b3').classList.add('on'); $('#b3').setAttribute('aria-pressed', true); $('#mo').hidden = true;
   if (G3) return;
-  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=21'), fetch('toan-khu-3d.json?v=3').then(r => r.json())]);
+  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=22'), fetch('toan-khu-3d.json?v=3').then(r => r.json())]);
   try {
-    G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng trên ảnh vệ tinh', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
+    G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng và nhà thấp tầng trên ảnh vệ tinh', nha: 'nha-thap.json?v=1', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
       vt: [[15, 3, -4, 6], [17, 5, -2, 4]],
       onToa: k => { const x = k && H.kt[k]; if (x && x.d3) location.href = x.d3; else if (k) G3.chon(k) } });
-    $('#g3').insertAdjacentHTML('beforeend', '<p class="g3g">Kéo để xoay, chụm hoặc cuộn để phóng to. Bấm vào tòa để mở sa bàn 3D từng tầng. Khối tòa, chiều cao minh họa; ảnh vệ tinh © Esri.</p>');
+    $('#g3').insertAdjacentHTML('beforeend', '<p class="g3g">Kéo để xoay, chụm hoặc cuộn để phóng to. Bấm vào tòa để mở sa bàn 3D từng tầng. Khối tòa, nhà thấp tầng (khung nhà © OpenStreetMap), chiều cao minh họa; ảnh vệ tinh © Esri.</p>');
   } catch (e) { $('#g3').innerHTML = '<p class="g3g">Máy này không chạy được 3D.</p>' }
 }
 $('#b3').onclick = () => $('#g3').hidden ? g3Bat() : doi(nen);

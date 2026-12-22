@@ -150,6 +150,25 @@ export function taoSaBan(box, H, o = {}) {
     const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 * (o.coChu || 1) }); ten.position.set(gx, yS(n + 1, ma) + 14, gz); g.add(ten);
     T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
   }
+  // ---- cảnh quanh: o.canh = { url: toan-khu-3d.json, bo: khóa khu này, goc: thư mục } dựng tòa các khu khác thành khối tối màu (tòa của khu đang xem sáng hơn),
+  //      bấm mở sa bàn 3D khu đó; o.nha = url nha-thap.json: nhà thấp tầng (khung OSM + lô) gộp một khối, cao minh họa ----
+  const veLocal = (mx, my) => [(mx - TAM[0]) / KM, (TAM[1] - my) / KM];
+  if (o.canh) fetch(o.canh.url).then(x => x.json()).then(C => { const KC = 1 / Math.cos(C.lat * RAD), cg = C.tang || { h1: 4.5, h: 3.3 }, mtC = {};
+    const top = lam({ color: 0xa9a397 }), toi = 0x8b8b8b;
+    for (const [k, t] of Object.entries(C.toa)) { if (o.canh.bo && k.startsWith(o.canh.bo + '·')) continue;
+      const p = t.vien.map(([x, z]) => veLocal(C.tam[0] + x * KC, C.tam[1] - z * KC)), [gx, gz] = giua(p); if (Math.hypot(gx, gz) > 4000 * (o.xa || 1)) continue;
+      const h = cg.h1 + ((+t.n || 20) - 1) * cg.h; let mat = lam({ color: 0x9a978f });
+      if (t.mt) { const tx = mtC[t.mt.url] ||= (() => { const a = tai.load(t.mt.url, () => can()); a.wrapS = a.wrapT = THREE.RepeatWrapping; a.repeat.set(1 / t.mt.rong, 1 / (FH * (t.mt.tang || 1))); a.colorSpace = THREE.SRGBColorSpace; return a })(); mat = lam({ map: tx, color: toi }) }
+      const m = new THREE.Mesh(dung(p, h), [top, mat]); m.userData = { canh: (C.kt || {})[k] || {} }; scene.add(m); bamT.push(m);
+      const ten = [].concat(t.ten || k), nh = chu(ten, { cao: 5 * (o.coChu || 1), nen: 'rgba(60,64,72,.78)' }); nh.position.set(gx, h + 10, gz); scene.add(nh) }
+    can() }).catch(() => {});
+  if (o.nha) fetch(o.nha).then(x => x.json()).then(N => { const R0 = RR / Math.PI, tuong = [], mai = [];
+    for (const [h, ...d] of N.nha) { const p = []; let y = 0, x = 0; for (let i = 0; i < d.length; i += 2) { y += d[i]; x += d[i + 1]; const la = N.goc[0] + y * N.s, lo = N.goc[1] + x * N.s; p.push(veLocal(R0 * lo * RAD, R0 * Math.log(Math.tan(Math.PI / 4 + la * RAD / 2)))) }
+      if (p.length < 3 || Math.hypot(p[0][0], p[0][1]) > 4000 * (o.xa || 1)) continue;
+      for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; tuong.push(a[0], 0, a[1], b[0], 0, b[1], b[0], h, b[1], a[0], 0, a[1], b[0], h, b[1], a[0], h, a[1]) }
+      const v = p.map(q => new THREE.Vector2(q[0], q[1])); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(v, [])) mai.push(p[i][0], h, p[i][1], p[j][0], h, p[j][1], p[k][0], h, p[k][1]) }
+    const gop = (a, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, lam({ color: c, side: THREE.DoubleSide })); scene.add(m) };
+    gop(tuong, 0xe6dccb); gop(mai, 0xb5553f); can() }).catch(() => {});
   const pTang = (ma, f) => ((H.toa[ma].vienT || []).find(x => x.t.includes(f)) || {}).p || T[ma].p;   // viền khối tầng f (khối đế rộng hơn tòa)
   // viền căn trên mặt sàn tầng đang cắt
   const venCan = new THREE.Group(); scene.add(venCan); const matVen = new THREE.LineBasicMaterial({ color: 0x1d2023, toneMapped: false, transparent: true, opacity: .75 });
@@ -231,6 +250,7 @@ export function taoSaBan(box, H, o = {}) {
   let xuong = null;
   r.domElement.addEventListener('pointerdown', e => { xuong = [e.clientX, e.clientY] });
   r.domElement.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 6) return; const h = trung(e);
+    if (h && h.canh) { if (h.canh.d3) location.href = (o.canh && o.canh.goc || '/du-an/Ecopark-Hung-Yen/') + h.canh.d3; return }
     if (h && h.ma) return o.onCan && o.onCan(h.ma); o.onToa && o.onToa(h ? h.toa : null, h ? h.f : null) });
   r.domElement.addEventListener('pointermove', e => { if (e.buttons) return; r.domElement.style.cursor = trung(e) ? 'pointer' : '' });
   const doi = () => { cam.aspect = W() / Hh(); lech(lechOn); r.setSize(W(), Hh()); can() };
