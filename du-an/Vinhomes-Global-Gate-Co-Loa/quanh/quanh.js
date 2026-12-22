@@ -1,7 +1,7 @@
 // Các tòa chung cư, khách sạn, văn phòng quanh dự án trong Vinhomes Global Gate Cổ Loa, dựng khối 3D (quanh.json, mt-*.webp: tools/co_loa_quanh.py).
 // Dùng chung cho mọi sa bàn three.js trong khu: taoQuanh({ scene, r, can, ve, nang, bo }). ve(x, z): mét trên bản đồ khu -> cảnh; nang: véc-tơ hướng nắng; bo: mảng dự án không dựng.
 import * as THREE from 'three';
-const GOC = '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/', V = '1';
+const GOC = '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/', V = '2';
 const anh2 = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return new THREE.CanvasTexture(c) };
 const VE = {
   // kính xanh, nan đứng (khách sạn, văn phòng): 12 m x 6 tầng
@@ -36,7 +36,7 @@ export async function taoQuanh({ scene, r, can, ve, nang, bo = [] }) {
     // diềm mái loe theo phối cảnh khách sạn, văn phòng
     for (const k of t.dai || []) for (const [y, a, b, c] of [[h * k, .3, 2.6, -3], [h * k - 6.5, 2.6, .3, -2.4]]) them(khoi().tuong(no(p, b), y + c, no(p, a), y, 9, 9).mat(no(p, Math.max(a, b)), a > b ? y : y + c).hinh(), mVang, t.da);
     if (t.mt === 'kinh') { const q = no(p, .25); them(khoi().tuong(no(p, 2.6), 14, q, 18, 9, 9).tuong(q, 0, q, 13, 9, 9).hinh(), mVang, t.da) }
-    if (nang) { const kx = -nang.x / nang.y * h, kz = -nang.z / nang.y * h, b = loiBao([...p, ...p.map(q => [q[0] + kx, q[1] + kz])]), m = new THREE.Mesh(khoi().mat(dt(b) < 0 ? b.reverse() : b, .03).hinh(), mBong); m.renderOrder = -6; G.add(m) }
+    if (nang) { const kx = -nang.x / nang.y * h, kz = -nang.z / nang.y * h, b = loiBao([...p, ...p.map(q => [q[0] + kx, q[1] + kz])]), m = new THREE.Mesh(khoi().mat(dt(b) < 0 ? b.reverse() : b, .03).hinh(), mBong); m.renderOrder = -6; m.userData.bong = t.da; G.add(m) }
     const x = p.reduce((s, q) => s + q[0], 0) / p.length, z = p.reduce((s, q) => s + q[1], 0) / p.length; if (t.mt !== 'de') { d.x += x; d.z += z; d.n++; d.h = Math.max(d.h, h) } if (t.ten && t.mt !== 'de') d.toa.push({ ten: t.ten, x, y: h + 9, z }) }
   // sân trước tổ hợp khách sạn, văn phòng: che ảnh phối cảnh in phẳng trên bản đồ khu, vẽ sân lát, thảm cỏ và cây minh họa
   if (!bo.includes('ks')) { const [x0, z0, x1, z1] = D.san, t = anh2(1024, 1024 * (z1 - z0) / (x1 - x0) | 0, (x, w, h) => { x.fillStyle = '#d9d3c6'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9c2b3'; x.lineWidth = 2; for (let i = 0; i < w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke() } for (let i = 0; i < h; i += 32) { x.beginPath(); x.moveTo(0, i); x.lineTo(w, i); x.stroke() }

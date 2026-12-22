@@ -2,7 +2,7 @@
 // Mỗi hình căn của mỗi tòa là một InstancedMesh, mỗi tầng một bản sao. Màu theo loại căn (bảng màu của chủ đầu tư), căn có tình trạng thì tô theo tình trạng.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { taoKhu } from './khu.js?v=1';
+import { taoKhu } from './khu.js?v=2';
 const FH = 3.35, Y0 = 5.4, N1 = 3, N2 = 43, NT = 45;             // chiều cao minh họa
 export const caoDo = n => n <= 1 ? 0 : Y0 + (n - 2) * FH;
 const MAU = { con: 0x1fc56c, check: 0xffb000, ban: 0x8b9097 };
@@ -50,7 +50,7 @@ function veNhan(ten, phu, dong, nen, ti) {
   else { x.fillRect(0, 0, c.width, 2.7 * k); x.fillStyle = '#fff'; vua(ten, 2.3, 800, 9.4); x.fillText(ten, w / 2 * k, 1.44 * k); x.fillStyle = '#15191b'; vua(phu, 2.05, 700, 9.4); x.fillText(phu, w / 2 * k, 4.1 * k) }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
 
-export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
+export function taoCanh(box, K, Q, { onChon, onRe, onToa, onQuanh, gia, tenLoai }) {
   const W = () => box.clientWidth || 1, H = () => box.clientHeight || 1, M = new THREE.Matrix4(), hep = () => W() < 700;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
@@ -64,6 +64,9 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
   nap('nen-tmb-nho.jpg', t => { nenM.map = t; nenM.needsUpdate = true; nap('nen-tmb.webp', t2 => { nenM.map = t2; nenM.needsUpdate = true; t.dispose() }) });
 
   const KHU = taoKhu({ scene, cam, r, can, H, chu });
+  // các tòa chung cư, khách sạn, văn phòng khác trong Vin Cổ Loa: khối 3D dùng chung (du-an/Vinhomes-Global-Gate-Co-Loa/quanh/), có nhãn tên dự án
+  let QT = null; import('/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=3').then(m => m.taoQuanh({ scene, r, can, ve: KHU.ve, nang: sun.position, bo: ['ph'] })).then(q => { QT = q;
+    for (const d of Object.values(q.da)) { const s = chu([d.ten, d.toa.map(t => t.ten).filter(Boolean).join(' · ')].filter(Boolean), { cao: 14, nen: 'rgba(20,33,61,.86)' }); s.position.set(d.x, d.h + 30, d.z); q.G.add(s) } can() }).catch(e => console.warn('các tòa quanh dự án', e));
 
   const tCan = van(r, veCan, 3.8, FH), tKinh = van(r, veKinh, 3.2, 4.1), lam = o => new THREE.MeshLambertMaterial(o), dong = new THREE.MeshStandardMaterial({ color: 0xb98d55, metalness: .45, roughness: .42 });
   const nan = (p, L) => { const a = []; p.forEach((s, i) => { const e = p[(i + 1) % p.length], d = Math.hypot(e[0] - s[0], e[1] - s[1]), n = Math.max(1, Math.round(d / L)); for (let t = 0; t < n; t++) a.push([s[0] + (e[0] - s[0]) * t / n, s[1] + (e[1] - s[1]) * t / n]) }); return a };
@@ -151,7 +154,7 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, gia, tenLoai }) {
   const el = r.domElement;
   el.addEventListener('pointerdown', e => { cancelAnimationFrame(bay); xuong = [e.clientX, e.clientY] });
   el.addEventListener('wheel', () => cancelAnimationFrame(bay), { passive: true });
-  el.addEventListener('pointerup', e => { if (xuong && Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) < 7) { const a = bat(e); if (a.ma) onChon(a.ma); else if (a.toa) onToa(a.toa) } xuong = null });
+  el.addEventListener('pointerup', e => { if (xuong && Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) < 7) { const a = bat(e); if (a.ma) onChon(a.ma); else if (a.toa) onToa(a.toa); else if (QT && onQuanh && !cat) { const q = QT.bam(ray); if (q) onQuanh(q.da) } } xuong = null });
   let treo = 0; el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; clearTimeout(treo); treo = setTimeout(() => onRe(bat(e).ma, e), 16) }); el.addEventListener('pointerleave', () => { clearTimeout(treo); onRe(null) });
   new ResizeObserver(() => { if (!box.clientWidth) return; r.setSize(W(), H()); cam.aspect = W() / H(); (khuOn ? toanKhu : gocNhin)(true); cam.updateProjectionMatrix(); can() }).observe(box);
   toMau(); apDung(); gocNhin(true);

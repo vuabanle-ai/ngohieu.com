@@ -39,6 +39,10 @@ def mga(x, z):
     u = I @ (np.array([(mx + RR) / (2 * RR) * N, (RR - my) / (2 * RR) * N]) - B); return u[0] - WK / 2, u[1] - HK / 2
 for ma, t in G['toa'].items(): them(ma, 'mga', 'The Sunset' if ma == 'A2' else 'The Sunrise', 45, sum(G['tang']['cao']), [mga(*q) for q in t['vien']], 'mga')
 
+# Lumière Essence Peak: hinh-3d.json của dự án, cảnh -> bản đồ khu theo MET trong khu.js; 45 tầng (chủ đầu tư), mặt tiền minh họa
+E = doc('Lumiere-Essence-Peak/hinh-3d.json'); ea, eb, ec, ed, ee, ef = 0, -1.04, 1.04, 0, 121.9, -530.2
+for ma, t in E['toa'].items(): them(ma, 'ep', 'Peak I' if ma == 'Y2' else 'Peak II', 45, 5.4 + 44 * 3.35, [(ea * x + eb * z + ee, ec * x + ed * z + ef) for x, z in t['bao']], 'mga')
+
 # Tổ hợp khách sạn, văn phòng (minh họa theo phối cảnh in trên lô đất của bản đồ khu)
 hop = lambda x, z, w, s: [(x - w / 2, z - s / 2), (x + w / 2, z - s / 2), (x + w / 2, z + s / 2), (x - w / 2, z + s / 2)]
 KX, KZ = 66, 6                                            # tâm lô trên bản đồ khu
@@ -66,6 +70,7 @@ DA = {
  'ph': ['Lumière Prime Hills', '/du-an/Lumiere-Prime-Hills/', '2 tòa căn hộ và 1 tòa văn phòng 45 tầng'],
  'conti': ['The Continental', '/du-an/The-Continental/', 'Imperia Signature Cổ Loa, 2 tòa 45 tầng: Atlantic, Pacific'],
  'cosmo': ['The Cosmopolitan', '/du-an/The-Cosmopolitan/', 'Imperia Signature Cổ Loa, 3 tòa 45 tầng: Mayfair, Monaco, Madison'],
+ 'ep': ['Lumière Essence Peak', '/du-an/Lumiere-Essence-Peak/', '2 tòa 45 tầng: Peak I (Y2), Peak II (Y3)'],
  'mga': ['Masteri Grand Avenue', '/du-an/Masteri-Grand-Avenue/', '2 tòa 45 tầng: The Sunset, The Sunrise'],
  'ks': ['Khách sạn 5 sao và văn phòng hạng A', '', 'Khách sạn 42 tầng, văn phòng 24 tầng. Khối và vị trí minh họa theo phối cảnh'],
 }
@@ -74,7 +79,7 @@ print(len(TOA), 'khối', os.path.getsize(RA + 'quanh.json'))
 if '--xem' in sys.argv:
     im = np.hstack([cv2.imread(D + f'Vinhomes-Global-Gate-Co-Loa/nen-co-loa-{x}.jpg') for x in 'ab']); s = 8192 / WK
     out = []
-    for da in ('ph', 'mga', 'conti', 'cosmo', 'ks'):
+    for da in ('ph', 'mga', 'ep', 'conti', 'cosmo', 'ks'):
         T = [t for t in TOA if t['da'] == da]; al = np.array([q for t in T for q in t['p']]); x0, z0 = al.min(0) - 25; x1, z1 = al.max(0) + 25
         px = lambda x, z: ((x + WK / 2) * s, (z + HK / 2) * s); u0, v0 = map(int, px(x0, z0)); u1, v1 = map(int, px(x1, z1)); c = cv2.resize(im[v0:v1, u0:u1], None, fx=2.4, fy=2.4, interpolation=cv2.INTER_CUBIC)
         for t in T: cv2.polylines(c, [np.int32([((px(*q)[0] - u0) * 2.4, (px(*q)[1] - v0) * 2.4) for q in t['p']])], True, (0, 0, 255), 2)

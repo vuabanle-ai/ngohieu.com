@@ -47,7 +47,7 @@ function chu(dong, o = {}) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: m, depthTest: false, depthWrite: false, toneMapped: false, fog: false })), H = (o.cao || 7) * c.height / (h + 8); s.scale.set(H * c.width / c.height, H, 1); s.renderOrder = 9; s.userData.hs = [c.width / (h + 8), c.height / (h + 8)]; return s;
 }
 
-export function taoCanh(box, K, Q, { onChon, onToa, onRe, onGoc, gia, info }) {
+export function taoCanh(box, K, Q, { onChon, onToa, onRe, onGoc, onQuanh, gia, info }) {
   const W = () => box.clientWidth || 1, H = () => box.clientHeight || 1, M = new THREE.Matrix4(), O0 = M.clone().makeScale(0, 0, 0), P = K.ppm;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
@@ -71,6 +71,11 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onGoc, gia, info }) {
   const dinh = lam({ color: 0xd9dee0 }), nhanKhu = new THREE.Group(), xaHo = []; scene.add(nhanKhu);   // xaHo: tòa bên kia đường Trường Sa, che dự án nên chỉ hiện khi nhìn từ căn
   const ghi = (t, x, y, z) => { const l = chu(t, { cao: 10, nen: 'rgba(40,52,64,.82)' }); l.position.set(x, y, z); nhanKhu.add(l) };
   for (const [x, z, w, d, h, g, ten] of K.cao) { const van = d1 => { const t = vanMat(r); t.repeat.set(Math.round(d1 / 6.6), Math.round(h / FH)); return lam({ map: t, color: 0xc9d6df }) }, A = van(d), B = van(w), m = new THREE.Mesh(hop, [A, A, dinh, dinh, B, B]); m.scale.set(w, h, d); m.rotation.y = g * RAD; m.position.set(x, -1, z); scene.add(m); const chan = z > 150; if (chan) { m.visible = false; xaHo.push(m) } if (ten && !chan) ghi(ten, x, h + 14, z) }
+  // các tòa chung cư, khách sạn, văn phòng khác của Vin Cổ Loa (khối 3D dùng chung du-an/Vinhomes-Global-Gate-Co-Loa/quanh/): thay khối giả K.cao.
+  // Bản đồ khu -> cảnh: nghịch đảo phép đặt The Continental trong tools/co_loa_quanh.py (khu x = -1,04 z + 335, khu z = 1,04 x - 531)
+  let QT = null; import('/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=3').then(m => m.taoQuanh({ scene, r, can, ve: (x, z) => [(z + 531) / 1.04, (335 - x) / 1.04], nang: sun.position, bo: ['conti', 'cosmo'] })).then(q => { QT = q;
+    for (const m of xaHo) scene.remove(m); xaHo.length = 0; nhanKhu.clear();
+    for (const d of Object.values(q.da)) { const l = chu([d.ten, d.toa.map(t => t.ten).filter(Boolean).join(' · ')].filter(Boolean), { cao: 11, nen: 'rgba(40,52,64,.86)' }); l.position.set(d.x, d.h + 24, d.z); l.userData.da = d.ma; nhanKhu.add(l) } can() }).catch(e => console.warn('các tòa quanh dự án', e));
   { const [x, z, a, b] = K.expo, m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), lam({ color: 0xe6dcc3 })); m.scale.set(a, 46, b); m.position.set(x, -1, z); scene.add(m); }
   ghi('Hồ trung tâm 32 ha', 290, 14, -60); ghi('Đường Trường Sa', 180, 14, 137);
 
@@ -169,12 +174,18 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onGoc, gia, info }) {
   const el = r.domElement;
   el.addEventListener('pointerdown', e => { cancelAnimationFrame(bay); xuong = [e.clientX, e.clientY] });
   el.addEventListener('wheel', () => cancelAnimationFrame(bay), { passive: true });
-  el.addEventListener('pointerup', e => { if (xuong && Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) < 7) { const a = bat(e); if (a && a.ma) onChon(a.ma); else if (a) onToa(a.t) } xuong = null });
+  el.addEventListener('pointerup', e => { if (xuong && Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) < 7) { const a = bat(e); if (a && a.ma) onChon(a.ma); else if (a) onToa(a.t); else if (QT && onQuanh && !cat && !nhin) { const q = QT.bam(ray); if (q) onQuanh(q.da) } } xuong = null });
   let treo = 0; el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; clearTimeout(treo); treo = setTimeout(() => { const a = bat(e); onRe(a && a.ma, e) }, 16) }); el.addEventListener('pointerleave', () => { clearTimeout(treo); onRe(null) });
   new ResizeObserver(() => { if (!box.clientWidth) return; r.setSize(W(), H()); cam.aspect = W() / H(); if (cat && !nhin) gocNhin(true); cam.updateProjectionMatrix(); can() }).observe(box);
   toMau(); apDung(); gocNhin(true);
   let thay = true; new IntersectionObserver(x => { thay = x[0].isIntersecting; can() }).observe(box);
-  (function lap() { requestAnimationFrame(lap); if (!thay) return; ctl.update(); if (ve) { ve = false; r.render(scene, cam); xepN(); if (onGoc) onGoc(Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z)) } })();
+  // tòa quanh nằm giữa camera và dự án thì ẩn (như khối bên kia Trường Sa trước đây), để không che dự án; nhìn từ căn thì hiện hết
+  const V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), cheQ = () => { if (!QT) return; const an = new Set(), c = cam.position, t = ctl.target, L = c.distanceTo(t);
+    for (const m of QT.G.children) { if (!m.userData.da || !m.geometry) continue; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); const b = m.geometry.boundingSphere;
+      if (nhin) { m.visible = true; continue } V3.copy(b.center).sub(c); const k = V3.dot(V4.copy(t).sub(c).normalize()); const ch = k > 0 && k < L - 40 && V3.addScaledVector(V4, -k).length() < b.radius + 60; m.visible = !ch; if (ch) an.add(m.userData.da) }
+    for (const m of QT.G.children) { const d = m.userData.da || m.userData.bong; if (d) m.visible = !!nhin || !an.has(d) }
+    for (const l of nhanKhu.children) if (l.userData.da && !nhin) l.visible = !an.has(l.userData.da) };
+  (function lap() { requestAnimationFrame(lap); if (!thay) return; ctl.update(); if (ve) { ve = false; cheQ(); r.render(scene, cam); xepN(); if (onGoc) onGoc(Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z)) } })();
   return { cam, ctl, r, scene, danhDau, dung(v) { thay = !v; can() }, capNhat(q) { Q = q; toMau(); if (!nhin) { apDung(); matBang() } },
     xemView, goc: () => Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z), toa(t, kh, ngay) { thoiNhin(); dung1 = t || ''; khu = kh || ''; cat = null; matBang(); apDung(); gocNhin(ngay); danhDau(dangMa) },
     catTang(t, kh, n, ngay) { thoiNhin(); dung1 = t || ''; khu = kh || ''; cat = { t: t || '', k: khu, n }; matBang(); apDung(); gocNhin(ngay); danhDau(dangMa) },

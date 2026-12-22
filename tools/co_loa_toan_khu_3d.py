@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Khối các tòa cao tầng Vinhomes Global Gate Cổ Loa cho sa bàn chung (assets/sa-ban-cc.js, tuỳ chọn `canh`).
 
-Đổi du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.json (mét trên bản đồ khu, do tools/co_loa_quanh.py dựng) và
-khối 2 tòa Lumière Essence Peak (hinh-3d.json của dự án, phép MET trong khu.js) sang mét quanh tâm web mercator,
+Đổi du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.json (mét trên bản đồ khu, do tools/co_loa_quanh.py dựng) sang mét quanh tâm web mercator,
 cùng định dạng du-an/Ecopark-Hung-Yen/toan-khu-3d.json:
   {tam, lat, tang{h1,h}, toa{'da·TOA':{ten,vien,n,mt?}}, kt{'da·TOA':{d3,khu}}}
 Bản đồ khu -> ảnh vệ tinh bằng GEO của sa bàn Cổ Loa (kiểm với khung tòa OpenStreetMap: Sunset, Sunrise, Skyline,
@@ -29,12 +28,6 @@ for t in Q['toa']:
     if t['mt'] in MT: o['mt'] = dict(MT[t['mt']], **({} if t['mt'] == 'kinh' else {'tang': n}))
     if t['mt'] == 'de': o['ten'] = []
     TOA[k] = o; KT[k] = {'d3': da[1].replace('/du-an/', ''), 'khu': da[0], 'ghi': da[2]}
-# Lumière Essence Peak: cảnh của dự án -> bản đồ khu theo MET trong khu.js
-E = json.load(open(D + 'Lumiere-Essence-Peak/hinh-3d.json')); a, b, c, d, e, f = 0, -1.04, 1.04, 0, 121.9, -530.2
-for ma, t in E['toa'].items():
-    k = 'ep·' + ma; TOA[k] = {'ten': ['Lumière Essence Peak', 'Peak I' if ma == 'Y2' else 'Peak II'], 'n': 45,
-                             'vien': [met(a * x + b * z + e, c * x + d * z + f) for x, z in t['bao']]}
-    KT[k] = {'d3': 'Lumiere-Essence-Peak/', 'khu': 'Lumière Essence Peak', 'ghi': '2 tòa 45 tầng: Peak I (Y2), Peak II (Y3)'}
 json.dump({'nguon': 'Khối tòa theo dữ liệu từng dự án và bản đồ toàn khu Cổ Loa; khách sạn, văn phòng minh họa; chiều cao minh họa.',
            'tam': TAM, 'lat': LAT, 'tang': {'h1': H1, 'h': HT}, 'toa': TOA, 'kt': KT},
           open(RA + 'toan-khu-3d.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

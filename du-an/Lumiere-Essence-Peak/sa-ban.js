@@ -3,7 +3,7 @@
 import * as T from 'three';
 import '/assets/nhan-ngoai.js?v=7';
 import { taoKhu } from './khu.js?v=2';
-import { taoQuanh } from '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=1';
+import { taoQuanh } from '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=3';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(R)await chay();else await import('./sa-ban-2d.js?v=6');
@@ -40,7 +40,7 @@ const[nx0,nz0,nx1,nz1]=H.nen,qua=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]
  const m=new T.Mesh(g,new T.MeshBasicMaterial({map:anh('nen.webp?v=1'),alphaMap:am,side:T.DoubleSide,transparent:true,depthWrite:false,toneMapped:false}));m.renderOrder=-7;sc.add(m)}
 const KHU=taoKhu({scene:sc,cam,r:R,can:()=>ve(),H:()=>map.clientHeight});
 // các tòa chung cư, khách sạn, văn phòng quanh dự án: khối 3D có nhãn, bấm vào hiện tên và lối mở sa bàn của tòa đó
-let QT=null;const NQ=[];taoQuanh({scene:sc,r:R,can:()=>ve(),ve:KHU.ve,nang:sun.position}).then(q=>{QT=q;for(const d of Object.values(q.da)){const b=document.createElement('button');b.type='button';b.className='lb qn';b.textContent=d.ten;b.onclick=()=>moQ(d);map.append(b);NQ.push({b,d,p:[d.x,d.h+20,d.z]});for(const t of d.toa){const e=document.createElement('span');e.className='lb qt';e.textContent=t.ten;map.append(e);NQ.push({b:e,d,t,p:[t.x,t.y,t.z]})}}ve()}).catch(e=>console.warn('các tòa quanh dự án',e));
+let QT=null;const NQ=[];taoQuanh({scene:sc,r:R,can:()=>ve(),ve:KHU.ve,nang:sun.position,bo:['ep']}).then(q=>{QT=q;for(const d of Object.values(q.da)){const b=document.createElement('button');b.type='button';b.className='lb qn';b.textContent=d.ten;b.onclick=()=>moQ(d);map.append(b);NQ.push({b,d,p:[d.x,d.h+20,d.z]});for(const t of d.toa){const e=document.createElement('span');e.className='lb qt';e.textContent=t.ten;map.append(e);NQ.push({b:e,d,t,p:[t.x,t.y,t.z]})}}ve()}).catch(e=>console.warn('các tòa quanh dự án',e));
 const theQ=document.createElement('div');theQ.id='tq';theQ.hidden=true;map.append(theQ);theQ.onclick=e=>{if(e.target.closest('button'))theQ.hidden=true};
 function moQ(d){theQ.innerHTML=`<b>${d.ten}</b><p>${d.mo}</p>${d.url?`<a class="nut" href="${d.url}">Mở sa bàn</a>`:''}<button type="button" aria-label="Đóng">×</button>`;theQ.hidden=false;const m=nho();den(d.x,d.z,S.d2?0:70,vuaK(m?230:330,m?300:270),d.ma==='ks'&&!S.d2?-1.15:oc.az,S.d2?.0001:Math.min(1.2,Math.max(.95,oc.ph)))}
 {const b=new T.Mesh(new T.PlaneGeometry(420,330),new T.ShadowMaterial({opacity:.3,depthWrite:false}));b.rotation.x=-Math.PI/2;b.position.set(0,.02,0);b.receiveShadow=true;b.renderOrder=-5;sc.add(b)}
