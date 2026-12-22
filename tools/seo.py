@@ -15,7 +15,7 @@ CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du
 E = lambda s: html.escape(str(s), quote=True)
 T = lambda s: html.escape(str(s), quote=False)
 # Bot AI không được lấy nội dung (anh Hiếu yêu cầu 23/12/2026). Google, Bing, Cốc Cốc và bot xem trước link Facebook, Zalo vẫn vào bình thường.
-BOT_AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended', 'Google-CloudVertexBot',
+BOT_AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'Claude-Web', 'anthropic-ai', 'Google-Extended', 'Google-CloudVertexBot',
           'Applebot-Extended', 'PerplexityBot', 'Perplexity-User', 'CCBot', 'Bytespider', 'TikTokSpider', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'FacebookBot',
           'Amazonbot', 'cohere-ai', 'cohere-training-data-crawler', 'MistralAI-User', 'DeepSeekBot', 'DuckAssistBot', 'YouBot', 'AI2Bot', 'Diffbot', 'Omgilibot',
           'omgili', 'webzio-extended', 'ImagesiftBot', 'img2dataset', 'PetalBot', 'PanguBot', 'Timpibot', 'Kangaroo Bot', 'FirecrawlAgent', 'Scrapy', 'HTTrack']
