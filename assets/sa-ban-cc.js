@@ -288,12 +288,15 @@ export function taoSaBan(box, H, o = {}) {
   r.domElement.addEventListener('pointermove', e => { if (e.buttons) return; r.domElement.style.cursor = trung(e) ? 'pointer' : '' });
   const doi = () => { cam.aspect = W() / Hh(); lech(lechOn); r.setSize(W(), Hh()); can() };
   new ResizeObserver(doi).observe(box);
-  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam); xepNhan(); veOp() }; lap();
+  // o.them(ctx): lớp thêm của từng khu (vd nền bản đồ khu Cổ Loa); trả { ve() } được gọi trước mỗi lần vẽ
+  let THEM = null; if (o.them) Promise.resolve(o.them({ THREE, scene, cam, r, can, met: veLocal, W, H: Hh })).then(x => { THEM = x; can() }).catch(e => console.warn('lớp thêm', e));
+  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; if (THEM && THEM.ve) THEM.ve(); r.render(scene, cam); xepNhan(); veOp() }; lap();
   veLai();
 
   return {
     r, T,
     dsCan: () => Object.values(CAN).map(({ ma, toa, f, c, l, mb }) => ({ ma, toa, tang: f, c, l, mb })),
+    them: () => THEM,
     nhin: ma => { lech(false); nhin(ma) },
     // nhìn cả khu: khung trọn các tòa của dự án và cảnh quanh
     khu: () => { if (!KHU.length) return nhin(null); lech(false); S.toa = null; S.f = null; S.ma = null; veLai(); const ds = [...KHU, ...Object.values(T).map(t => [t.gx, t.gz, 150])], x0 = Math.min(...ds.map(q => q[0])), x1 = Math.max(...ds.map(q => q[0])), z0 = Math.min(...ds.map(q => q[1])), z1 = Math.max(...ds.map(q => q[1]));

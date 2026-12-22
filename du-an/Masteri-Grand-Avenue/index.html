@@ -82,6 +82,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 .ti{columns:3 280px;column-gap:32px}.ti div{break-inside:avoid;padding-bottom:10px}.ti h3{margin:0 0 4px;font-size:17px}.ti p{margin:0}
 #taiLieu{max-width:1240px!important}
 #mbt img[hidden]{display:none}@media(max-width:700px){#stage .upd{display:none}}#stage .upd{margin-left:0;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;color:#1d2023;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);text-align:left}
+#nenBtn{position:absolute;right:12px;bottom:70px;z-index:6;border:0;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);min-height:40px;padding:0 14px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;cursor:pointer}@media(max-width:700px){#nenBtn{bottom:62px;min-height:36px;font-size:13px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -155,14 +156,14 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <section id="taiLieu"></section>
 
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=25';
+import { moTrang } from '/assets/trang-cc.js?v=26';
 // Khung căn: mặt bằng tầng điển hình tòa S2 chủ đầu tư (S1 đối xứng). Vị trí 2 tòa: tổng mặt bằng dự án trên bản đồ toàn khu Vinhomes Global Gate (tools/mga_hinh_3d.py).
 // Loại căn, diện tích, hướng, view: bảng tầng S1, S2 trong bảng hàng (mat-bang.json). Quỹ căn: quy-hang.json, tự cập nhật 5 phút/lần.
 const MB = await fetch('mat-bang.json?v=1').then(r => r.json());
 const so = v => v == null ? '' : v.toLocaleString('vi-VN');
 const HUONG = { 'ĐN': 'Đông Nam', 'ĐB': 'Đông Bắc', 'TN': 'Tây Nam', 'TB': 'Tây Bắc' }, tenHuong = h => String(h || '').split('-').map(x => HUONG[x] || x).join(' – ');
 const truc = (t, f, c) => t + '.' + (f === 27 ? MB.t27[t][c] : c);
-window.MGA = await moTrang({ canh: { url: '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/toan-khu-3d.json?v=1', bo: 'mga', goc: '/du-an/', khu: 'Cả khu Cổ Loa', the: true }, xa: 2, coChu: 1.6, vt: [[16, 3, -3, 4], [17, 3, -1.5, 3], [18, 2, -.5, 2]], hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'A2', goc: [.62, .6, -.68],
+window.MGA = await moTrang({ them: c => import('/du-an/Vinhomes-Global-Gate-Co-Loa/nen-khu-cc.js?v=1').then(m => m.nenKhu(c)), canh: { url: '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/toan-khu-3d.json?v=1', bo: 'mga', goc: '/du-an/', khu: 'Cả khu Cổ Loa', the: true }, xa: 2, coChu: 1.6, vt: [[16, 3, -3, 4], [17, 3, -1.5, 3], [18, 2, -.5, 2]], hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'A2', goc: [.62, .6, -.68],
  ten3d: 'Sa bàn 3D Masteri Grand Avenue: tòa The Sunset S2 và The Sunrise S1 trên ảnh vệ tinh',
  TEN: { A2: 'The Sunset · S2', B2: 'The Sunrise · S1' },
  ghiChu: 'Khung căn theo mặt bằng tầng điển hình chủ đầu tư; vị trí 2 tòa theo tổng mặt bằng dự án; chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
@@ -171,6 +172,8 @@ window.MGA = await moTrang({ canh: { url: '/du-an/Vinhomes-Global-Gate-Co-Loa/qu
   return { ma: `${t}-${ff}-${u.c}`, l: x.l, loai: x.l === '1PN+1' ? '1PN+' : x.l, sd: so(x.tt), dt: x.tt, dsc: so(x.tt) + ' m²', huong: k.h || '',
    dl: [['DT thông thủy', so(x.tt) + ' m²'], ...(x.tim ? [['DT tim tường', so(x.tim) + ' m²']] : []), ...(k.h ? [['Hướng ban công', tenHuong(k.h)]] : []), ...(k.v ? [['View', k.v]] : []), ...(f === 27 ? [['Ghi chú', 'Tầng 27 có 14 căn, số căn đánh lại 01 – 14']] : [])] } },
  khac: (t, f) => f <= 2 ? 'Tầng 1, 2 là khối đế: sảnh, thương mại, tiện ích.' : f === 13 ? 'Tầng 13 là tầng tiện ích, không có căn hộ.' : f >= 44 ? 'Tầng 44, 45 (Penthouse, mái) chưa có trong bảng hàng.' : 'Tầng này chưa có trong bảng hàng.' });
+{ const b = document.createElement('button'); b.type = 'button'; b.id = 'nenBtn'; b.textContent = 'Xem ảnh vệ tinh'; document.getElementById('stage').append(b);
+  b.onclick = () => { const k = window.MGA.S3() && window.MGA.S3().them(); if (!k) return; const on = !k.bat(); k.doi(on); b.textContent = on ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' } }
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=5"></script>
