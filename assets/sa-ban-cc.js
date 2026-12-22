@@ -7,6 +7,7 @@
 //     toa: { MA: { ten: ['TÒA T1', '25 tầng'], vien: [[x, z]…], n?: 25,     // vien: khối tòa (tầng trên cùng); vienT?: [{ t: [1, 2, …], p: [[x, z]…] }] khối riêng cho các tầng dưới khi tòa giật cấp
 //                  nhom: [{ t: [4, 5, …], mb: 'khoa ảnh mặt bằng', o: [{ c: '01', l: '2PN', p: [[x, z]…] }],
 //                           op?: { w, h, m: [a, b, c, d, e, f] } }] } },
+//     toa[MA].mt / mtDe / mtDinh: { url, rong (m ngang một ảnh), n? (mtDinh: số tầng trên cùng) }: ảnh mặt đứng thân tòa, khối đế (tầng ≤ tang.de), tầng đỉnh; toa[MA].lanCan: { url, h }: lan can, giàn mái quanh mép mái
 //     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
@@ -96,6 +97,7 @@ export function taoSaBan(box, H, o = {}) {
   // ---- nền: ảnh vệ tinh Esri, hồ ao tô xanh (mat-nuoc.js) ----
   const dat = new THREE.Mesh(new THREE.CircleGeometry(2600 * XA, 48), phang({ color: 0x77806a })); dat.rotation.x = -Math.PI / 2; dat.position.y = -12; scene.add(dat);
   const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
+  const anhMat = mt => { const tx = tai.load(mt.url, () => can()); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1 / mt.rong, 1 / (mt.cao || FH)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = r.capabilities.getMaxAnisotropy(); return lam({ map: tx }) };
   // xoá hình tòa thật trên ảnh vệ tinh (chụp nghiêng nên mái, mặt đứng lệch khỏi chân tòa) ở chỗ đã dựng tòa 3D: H.xoa = [[[x, z]…]] mét,
   // tô lấp bằng màu trung bình của dải nền quanh vùng xoá (tools/ecopark-3d/xoa_mai.py)
   const XOA = (H.xoa || []).map(p => { const m = p.map(([x, zz]) => [TAM[0] + x * KM, TAM[1] - zz * KM]), cx = m.reduce((a, q) => a + q[0], 0) / m.length, cy = m.reduce((a, q) => a + q[1], 0) / m.length;
@@ -130,6 +132,8 @@ export function taoSaBan(box, H, o = {}) {
   if (H.nen) traiAnh(H.nen.cat || H.ranh, .12);
   const KHOI = [];
   for (const k of H.khoi || []) { const n = k.n || 1, h = k.h || 3, p = k.vien, [gx, gz] = giua(p);
+    if (k.kieu === 'de' && k.mt) { const mt = anhMat(k.mt), top = lam({ color: k.mauMai || 0x8c9a7a });
+      for (let f = 0; f < n; f++) { const m = new THREE.Mesh(dung(p, h), [top, mt]); m.position.y = f * h; scene.add(m); KHOI.push(m) } continue }
     if (k.kieu === 'kinh') {
       const kinh = new THREE.MeshPhysicalMaterial({ color: 0x9cc9ec, transparent: true, opacity: .26, roughness: .08, metalness: .1, depthWrite: false, side: THREE.DoubleSide });
       const m = new THREE.Mesh(dung(p, n * h), kinh); m.renderOrder = 4; scene.add(m);
@@ -164,6 +168,9 @@ export function taoSaBan(box, H, o = {}) {
     const tx = tai.load(mt.url, () => can()); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1 / mt.rong, 1 / (FH * (mt.tang || 1))); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = r.capabilities.getMaxAnisotropy();
     MTien[ma] = { mat: lam({ map: tx }), duoi: lam({ map: tx, color: 0xfff1c4 }) } }
   const mT = ma => MTien[ma] ? MTien[ma].mat : M.tang, mD = ma => MTien[ma] ? MTien[ma].duoi : MDuoi.mat;
+  // ảnh mặt đứng khối đế, tầng đỉnh riêng từng tòa (theo phối cảnh, ảnh chụp chủ đầu tư)
+  const MDe = {}, MDinh = {}; for (const [ma, t] of Object.entries(H.toa)) { if (t.mtDe) MDe[ma] = anhMat({ cao: TG.cao ? null : FH, ...t.mtDe }); if (t.mtDinh) MDinh[ma] = anhMat(t.mtDinh) }
+  const mF = (ma, f) => f <= DE ? (MDe[ma] || M.de) : MDinh[ma] && f > (H.toa[ma].n || NT0) - (H.toa[ma].mtDinh.n || 2) ? MDinh[ma] : mT(ma);
 
   // ---- tòa: từng tầng một khối, tầng có mặt bằng thì thêm từng căn ----
   const T = {}, CAN = {}, bamT = [], bamC = [];
@@ -171,14 +178,18 @@ export function taoSaBan(box, H, o = {}) {
     const g = new THREE.Group(); scene.add(g); const n = t.n || NT0, p = t.vien, tang = [], hop = {};
     for (let f = 1; f <= n; f++) {
       const pf = ((t.vienT || []).find(x => x.t.includes(f)) || {}).p || p;   // vienT: khối tầng khác viền tòa (tòa giật cấp)
-      const m = new THREE.Mesh(dung(pf, cao(f, ma)), [M.top, f <= DE ? M.de : mT(ma)]); m.position.y = yS(f, ma); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
+      const m = new THREE.Mesh(dung(pf, cao(f, ma)), [M.top, mF(ma, f)]); m.position.y = yS(f, ma); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
       const nh = (t.nhom || []).find(x => x.t.includes(f)); if (!nh) continue;
       hop[f] = nh.o.map(u => { const id = maCan(ma, f, u.c), pr = noRa(u.p, .12);
-        const me = new THREE.Mesh(dung(pr, cao(f, ma) + .04), [MT.na, mT(ma)]); me.position.y = yS(f, ma) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
+        const me = new THREE.Mesh(dung(pr, cao(f, ma) + .04), [MT.na, mF(ma, f)]); me.position.y = yS(f, ma) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
         const c = CAN[id] = { ma: id, toa: ma, f, c: u.c, l: u.l, p: u.p, me, mb: nh.mb }; return c }); hop[f].nh = nh;
     }
     const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1, ma) + .05; g.add(mai);
     const ven = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, yS(n + 1, ma) + .3, z))), new THREE.LineBasicMaterial({ color: 0xb07a45, toneMapped: false })); g.add(ven);
+    if (t.lanCan) { const tx = tai.load(t.lanCan.url, () => can()); tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(1 / (t.lanCan.rong || 4), 1); tx.colorSpace = THREE.SRGBColorSpace;
+      const ml = lam({ map: tx, transparent: true, alphaTest: .35, side: THREE.DoubleSide }), y0 = yS(n + 1, ma), hl = t.lanCan.h || 3, q = p.concat([p[0]]), P = [], U = [], I = []; let d = 0;
+      for (let i = 0; i < p.length; i++) { const [x1, z1] = q[i], [x2, z2] = q[i + 1], l = Math.hypot(x2 - x1, z2 - z1), b = P.length / 3; P.push(x1, y0, z1, x2, y0, z2, x2, y0 + hl, z2, x1, y0 + hl, z1); U.push(d, 0, d + l, 0, d + l, 1, d, 1); I.push(b, b + 1, b + 2, b, b + 2, b + 3); d += l }
+      const gl = new THREE.BufferGeometry(); gl.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); gl.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); gl.setIndex(I); gl.computeVertexNormals(); g.add(new THREE.Mesh(gl, ml)) }
     const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 * (o.coChu || 1) }); ten.position.set(gx, yS(n + 1, ma) + 14, gz); g.add(ten);
     T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
   }
@@ -213,13 +224,13 @@ export function taoSaBan(box, H, o = {}) {
     for (const [ma, t] of Object.entries(T)) {
       // đang cắt tầng: tòa chọn cắt tại tầng đó, các tòa khác cũng ẩn phần cao hơn mặt sàn để không che mặt bằng
       const catY = S.toa && S.f ? yS(S.f, S.toa) : null, cat = ma === S.toa && S.f ? S.f : catY == null ? 0 : Math.max(0, ...t.tang.map((m, k) => yS(k + 1, ma) <= catY ? k + 1 : 0)), on = ma === S.toa;
-      t.tang.forEach((m, k) => { const f = k + 1; m.visible = !cat || f <= cat; m.material = [M.top, on && !cat ? (f <= DE ? MDuoi.de : mD(ma)) : f <= DE ? M.de : mT(ma)] });
+      t.tang.forEach((m, k) => { const f = k + 1; m.visible = !cat || f <= cat; m.material = [M.top, on && !cat ? (f <= DE ? MDuoi.de : mD(ma)) : mF(ma, f)] });
       for (const [f0, ds] of Object.entries(t.hop)) { const f = +f0;
         for (const c of ds) { const st = trangThai(c.ma), loc = S.tap && S.tap.has(c.ma), sel = c.ma === S.ma, hien = !cat || f <= cat;
           // mặt tòa: căn có trạng thái bảng hàng thì tô màu; khi lọc, căn khớp sáng xanh
           const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : o.toMauLoai === false || MTien[ma] ? null : matLoai(loaiCua(c.ma));
           c.me.visible = hien && (!!mat || (f === cat && ma === S.toa));
-          c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mT(ma))];
+          c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mF(ma, f))];
           if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f, ma) + cao(f, ma) + .08, z))), matVen), { renderOrder: 4 }));
         } }
       t.mai.visible = t.ven.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;

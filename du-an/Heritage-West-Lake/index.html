@@ -176,7 +176,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>
 <script type="module">
-import { taoSaBan, MAU_LOAI } from '/assets/sa-ban-cc.js?v=25';
+import { taoSaBan, MAU_LOAI } from '/assets/sa-ban-cc.js?v=26';
 const $ = id => document.getElementById(id), st = $('stage'), goc = '/du-an/Heritage-West-Lake/', NT = 25;
 // Ảnh mặt bằng tầng lấy thẳng từ nguồn, không lưu bản sao. Loại căn, DTSD / DTXD chép đúng số in trên sơ đồ.
 const UT1 = 'https://heritage-westlake.com.vn/wp-content/uploads/2021/12/', US = 'https://heritagewestlakes.vn/wp-content/uploads/2023/02/';
@@ -186,13 +186,16 @@ const MB = {
 const DT = { // [loại, DTSD, DTXD] theo sơ đồ
  'T1': { '2PN+/A2': ['92,90', '103,85'], '2PN+/A1': ['92,90', '105,60'], '2PN+/A': ['92,90', '105,15'], '3PN+/A': ['149,35', '166,00'], '3PN+/B': ['144,50', '157,40'], '4PN': ['180,70', '198,55'], '2PN+/B': ['94,80', '106,30'], '2PN+/C': ['93,70', '104,85'], '4PN+ (Duplex)': ['267,10', '297,60'] },
  'SOHO': { '2BR/A': ['82,75', '92,80'], '1BR/A': ['58,41', '65,10'], '1BR/B': ['58,00', '64,60'], '2BR/B': ['82,20', '91,75'], '2BR/C': ['88,10', '96,20'], 'Studio/A': ['45,50', '51,45'], 'Studio/B': ['45,22', '49,85'], '1BR/C': ['58,30', '64,90'], '1BR/D': ['58,20', '64,70'], '2BR/D': ['85,15', '94,70'], 'Studio/C': ['45,12', '51,10'], 'Studio/D': ['45,62', '50,40'], 'Studio/E': ['45,62', '51,20'], '1BR/Ba': ['59,70', '66,80'] } };
+// mặt bằng tiện ích tòa SOHO tầng 1 và tầng 25 (heritagewestlakes.vn, lấy thẳng từ nguồn, không lưu bản sao)
+const TIEN_ICH = { SOHO: { 1: { anh: US + 'He-thong-tien-ich-noi-khu-Tang-1-thap-Soho-du-an-Heritage-West-Lake.jpg', ghi: 'Tầng 1: sảnh, cảnh quan và tiện ích nội khu (mặt bằng chủ đầu tư; số trên sơ đồ là số tiện ích).' },
+  25: { anh: US + 'He-thong-tien-ich-noi-khu-tang-25-thap-Soho-du-an-Heritage-West-Lake.jpg', ghi: 'Tầng 25: bể bơi vô cực, quầy bar, phòng tiệc trên cao (mặt bằng tiện ích chủ đầu tư).' } } };
 const TEN = { T1: 'Tòa T1', SOHO: 'Tòa SOHO', VP: 'Tòa văn phòng' };
 const KHAC = (t, f) => t === 'VP' ? 'Tòa văn phòng cho thuê, chưa có mặt bằng tầng công bố.' : t === 'T1' ? (f === 1 ? 'Tầng 1 tòa T1 là sảnh, không có căn hộ.' : `Mặt bằng tầng ${f} tòa T1 (các tầng Duplex, Penthouse phía trên) chưa có bản công bố. Trang không vẽ đoán.`)
  : f === 1 ? 'Tầng 1 tòa SOHO là sảnh và tiện ích nội khu.' : f === 25 ? 'Tầng 25 tòa SOHO là tầng tiện ích trên cao (bể bơi, quầy bar, phòng tiệc).' : `Tầng ${f} tòa SOHO chưa có mặt bằng công bố (căn hộ bắt đầu từ tầng 7). Trang không vẽ đoán.`;
 // Quỹ căn chuyển nhượng: chưa có bảng hàng (CHECK ĐL HUONG chưa có tab). Có quy-hang.json thì căn tự tô màu.
 let Q = { available: {}, check: {}, sold: {} }; try { const r = await fetch(goc + 'quy-hang.json', { cache: 'no-cache' }); if (r.ok) Q = await r.json() } catch (e) {}
 const tt = ma => Q.available[ma] ? 'con' : Q.check[ma] ? 'check' : Q.sold[ma] ? 'ban' : 'na';
-const H = await fetch(goc + 'hinh-3d.json?v=2').then(r => r.json());
+const H = await fetch(goc + 'hinh-3d.json?v=3').then(r => r.json());
 const CAN = {}, TANG = {};   // mã căn -> thông số; tòa -> tầng -> [mã]
 const loaiChung = l => /^Studio/.test(l) ? 'Studio' : /Duplex/.test(l) ? 'Duplex' : /^(\d)BR/.test(l) ? l[0] + 'PN' : l.replace(/\/.*/, '');
 for (const [t, o] of Object.entries(H.toa)) for (const n of o.nhom) for (const f of n.t) for (const u of n.o) {
@@ -211,6 +214,8 @@ document.querySelectorAll('#toaNut button').forEach(b => b.onclick = () => chonT
 // ---- mặt bằng tầng ----
 const veMb = () => { const t = S.t, f = S.f; if (!t || !f) { $('mbt').hidden = true; return } $('mbt').hidden = false; $('mbtTen').textContent = `${TEN[t]} · Tầng ${f}`;
   const ds = (TANG[t] || {})[f], im = $('mbtImg');
+  const ti = !ds && (TIEN_ICH[t] || {})[f];
+  if (ti) { $('mbtGhi').textContent = ti.ghi; im.hidden = false; $('mbtTo').hidden = false; if (im.dataset.u !== ti.anh) { im.dataset.u = ti.anh; im.src = ti.anh } im.alt = `Mặt bằng tiện ích tầng ${f} tòa SOHO, Heritage West Lake`; $('mbtDs').innerHTML = ''; return }
   if (!ds) { $('mbtGhi').textContent = KHAC(t, f); im.hidden = true; $('mbtTo').hidden = true; $('mbtDs').innerHTML = ''; return }
   const m = MB[CAN[ds[0]].mb]; $('mbtGhi').textContent = `Mặt bằng tầng chủ đầu tư, áp dụng ${m.ap}. Loại căn, DTSD / DTXD (m²) in trên sơ đồ:`;
   im.hidden = false; $('mbtTo').hidden = false; if (im.dataset.u !== m.anh) { im.dataset.u = m.anh; im.src = m.anh } im.alt = `Mặt bằng ${TEN[t]} ${m.ap}, Heritage West Lake`;
@@ -233,10 +238,9 @@ function moTang(t, f) { S.t = t; S.f = f || null; S.ma = null; $('tom').hidden =
 function chonCan(ma) { const c = CAN[ma]; if (!c) return; S.t = c.t; S.f = c.f; S.ma = ma; veTang(); veMb(); veTom(); $('mbt').hidden = innerWidth < 700; hash(); S3 && S3.can(ma) }
 // ---- 3D ----
 const coQuy = Object.keys(Q.available).length + Object.keys(Q.check).length + Object.keys(Q.sold).length > 0;
-// chưa có bảng hàng: mặt tòa tô theo loại căn, chú thích theo loại căn
-if (!coQuy) { const ds = [...new Set(Object.values(CAN).map(c => c.loai))].sort((a, b) => Object.keys(MAU_LOAI).indexOf(a) - Object.keys(MAU_LOAI).indexOf(b));
-  document.querySelector('#stage .chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${l.replace(/^(\d)PN(\+?)$/, (_, n, c) => n + ' ngủ' + (c ? ' +' : ''))}`).join('') + '<br><span style="color:#5c6166;font-size:12px">Màu theo loại căn (chưa có bảng hàng chuyển nhượng). Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.</span>' }
-const mo3d = async () => { try { S3 = taoSaBan(st, H, { anh: (t, f, n) => MB[n.mb] && MB[n.mb].anh, ten: 'Sa bàn 3D Heritage West Lake: tòa T1, tòa SOHO, tòa văn phòng', tt, nhan, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: !coQuy,
+// mặt ngoài tòa theo phối cảnh, ảnh chụp chủ đầu tư; có bảng hàng thì căn tô màu còn hàng / đã bán
+if (!coQuy) document.querySelector('#stage .chu').innerHTML = '<i style="background:#22c55e"></i>Căn khớp bộ lọc<i style="background:#e31b23"></i>Căn đang chọn<br><span style="color:#5c6166;font-size:12px">Mặt ngoài, khối đế, giàn mái vàng theo phối cảnh và ảnh chụp chủ đầu tư (minh họa). Khung căn theo mặt bằng chủ đầu tư; chiều cao tầng minh họa; ảnh vệ tinh © Esri. Chưa có bảng hàng chuyển nhượng.</span>';
+const mo3d = async () => { try { S3 = taoSaBan(st, H, { anh: (t, f, n) => MB[n.mb] && MB[n.mb].anh, ten: 'Sa bàn 3D Heritage West Lake: tòa T1, tòa SOHO, tòa văn phòng', tt, nhan, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: false,
     onToa: (t, f) => { if (!t) return chonToa(S.t, null); t === S.t && f ? moTang(t, (TANG[t] || {})[f] ? f : S.f || f) : chonToa(t, null) }, onCan: chonCan });
   $('loi3d').hidden = true; st.classList.remove('mb') } catch (e) { st.classList.add('mb'); $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
 $('loi3dNut').onclick = mo3d; await mo3d();
