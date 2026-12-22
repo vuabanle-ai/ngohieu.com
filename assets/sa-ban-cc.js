@@ -184,6 +184,7 @@ export function taoSaBan(box, H, o = {}) {
   }
   // ---- cảnh quanh: o.canh = { url: toan-khu-3d.json, bo: khóa khu này, goc: thư mục } dựng tòa các khu khác thành khối tối màu (tòa của khu đang xem sáng hơn),
   //      bấm mở sa bàn 3D khu đó; o.nha = url nha-thap.json: nhà thấp tầng (khung OSM + lô) gộp một khối, cao minh họa ----
+  const KHU = [];   // [x, z, cao] các tòa cảnh quanh: khung nhìn "cả khu"
   const veLocal = (mx, my) => [(mx - TAM[0]) / KM, (TAM[1] - my) / KM];
   if (o.canh) fetch(o.canh.url).then(x => x.json()).then(C => { const KC = 1 / Math.cos(C.lat * RAD), cg = C.tang || { h1: 4.5, h: 3.3 }, mtC = {};
     const top = lam({ color: 0xa9a397 }), toi = 0x8b8b8b;
@@ -192,7 +193,7 @@ export function taoSaBan(box, H, o = {}) {
       const h = cg.h1 + ((+t.n || 20) - 1) * cg.h; let mat = lam({ color: 0x9a978f });
       if (t.mt) { const tx = mtC[t.mt.url] ||= (() => { const a = tai.load(t.mt.url, () => can()); a.wrapS = a.wrapT = THREE.RepeatWrapping; a.repeat.set(1 / t.mt.rong, 1 / (FH * (t.mt.tang || 1))); a.colorSpace = THREE.SRGBColorSpace; return a })(); mat = lam({ map: tx, color: toi }) }
       const m = new THREE.Mesh(dung(p, h), [top, mat]); m.userData = { canh: (C.kt || {})[k] || {} }; scene.add(m); bamT.push(m);
-      const ten = [].concat(t.ten || k), nh = chu(ten, { cao: 5 * (o.coChu || 1), nen: 'rgba(60,64,72,.78)' }); nh.position.set(gx, h + 10, gz); scene.add(nh) }
+      KHU.push([gx, gz, h]); const ten = [].concat(t.ten || k); if (!ten.length) continue; const nh = chu(ten, { cao: 5 * (o.coChu || 1), nen: 'rgba(60,64,72,.78)' }); nh.position.set(gx, h + 10, gz); scene.add(nh) }
     can() }).catch(() => {});
   if (o.nha) fetch(o.nha).then(x => x.json()).then(N => { const R0 = RR / Math.PI, tuong = [], mai = [];
     for (const [h, ...d] of N.nha) { const p = []; let y = 0, x = 0; for (let i = 0; i < d.length; i += 2) { y += d[i]; x += d[i + 1]; const la = N.goc[0] + y * N.s, lo = N.goc[1] + x * N.s; p.push(veLocal(R0 * lo * RAD, R0 * Math.log(Math.tan(Math.PI / 4 + la * RAD / 2)))) }
@@ -282,7 +283,7 @@ export function taoSaBan(box, H, o = {}) {
   let xuong = null;
   r.domElement.addEventListener('pointerdown', e => { xuong = [e.clientX, e.clientY] });
   r.domElement.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 6) return; const h = trung(e);
-    if (h && h.canh) { if (h.canh.d3) location.href = (o.canh && o.canh.goc || '/du-an/Ecopark-Hung-Yen/') + h.canh.d3; return }
+    if (h && h.canh) { if (o.onCanh) return o.onCanh(h.canh, (o.canh && o.canh.goc || '/du-an/Ecopark-Hung-Yen/') + (h.canh.d3 || '')); if (h.canh.d3) location.href = (o.canh && o.canh.goc || '/du-an/Ecopark-Hung-Yen/') + h.canh.d3; return }
     if (h && h.ma) return o.onCan && o.onCan(h.ma); o.onToa && o.onToa(h ? h.toa : null, h ? h.f : null) });
   r.domElement.addEventListener('pointermove', e => { if (e.buttons) return; r.domElement.style.cursor = trung(e) ? 'pointer' : '' });
   const doi = () => { cam.aspect = W() / Hh(); lech(lechOn); r.setSize(W(), Hh()); can() };
@@ -294,6 +295,10 @@ export function taoSaBan(box, H, o = {}) {
     r, T,
     dsCan: () => Object.values(CAN).map(({ ma, toa, f, c, l, mb }) => ({ ma, toa, tang: f, c, l, mb })),
     nhin: ma => { lech(false); nhin(ma) },
+    // nhìn cả khu: khung trọn các tòa của dự án và cảnh quanh
+    khu: () => { if (!KHU.length) return nhin(null); lech(false); S.toa = null; S.f = null; S.ma = null; veLai(); const ds = [...KHU, ...Object.values(T).map(t => [t.gx, t.gz, 150])], x0 = Math.min(...ds.map(q => q[0])), x1 = Math.max(...ds.map(q => q[0])), z0 = Math.min(...ds.map(q => q[1])), z1 = Math.max(...ds.map(q => q[1]));
+      const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, d = Math.min(ctl.maxDistance * .95, Math.max(x1 - x0, z1 - z0) * 1.12 * Math.max(1, 1.25 / (W() / Hh())) + 260), toi = new THREE.Vector3(cx, 20, cz), tu = new THREE.Vector3(cx + GOC[0] * d, d * Math.max(GOC[1], .75), cz + GOC[2] * d);
+      const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now(), buoc = () => { const k = Math.min(1, (performance.now() - t0) / 900), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() },
     chon: ma => { S.toa = ma; S.f = null; S.ma = null; lech(false); veLai(); nhin(ma) },
     tang: (ma, f) => { S.toa = ma; S.f = f || null; if (!f) { lech(false); veLai(); return nhin(ma) } veLai(); lech(!coOp(ma, f)); nhin(ma, false, yS(f, ma) + 2, true) },
     can: ma => { const c = CAN[ma]; S.ma = ma || null; if (!c) { veLai(); return } S.toa = c.toa; S.f = c.f; veLai(); lech(!coOp(c.toa, c.f)); nhin(c.toa, false, yS(c.f, c.toa) + 2, true) },

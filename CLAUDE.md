@@ -304,6 +304,8 @@
 - Viền tòa Lumière Prime Hills, Imperia Signature (The Continental, The Cosmopolitan), Masteri Grand Avenue lấy từ dữ liệu từng dự án, khớp hình tòa in trên bản đồ khu (lệch dưới 3 m). Mặt tiền cắt từ phối cảnh chủ đầu tư; Masteri Grand Avenue chưa có phối cảnh đủ nét nên mặt tiền vẽ minh họa.
 - Khách sạn 42 tầng (baodautu.vn), văn phòng 24 tầng (vec.global): chưa có mặt bằng, khối, kích thước, vị trí trong lô là minh họa theo phối cảnh in trên bản đồ khu. Có tổng mặt bằng thì sửa ở cuối phần TOA của tools/co_loa_quanh.py.
 - Đổi quanh.js thì tăng `?v=` ở trang nạp; đổi quanh.json hay mt-*.webp thì tăng `V` trong quanh.js.
+- Trang dùng sa-ban-cc.js (Masteri Grand Avenue, 23/12/2026): cùng các khối đó ở dạng `toan-khu-3d.json` (mét quanh tâm MGA, thêm 2 tòa Lumière Essence Peak) do `python3 tools/co_loa_toan_khu_3d.py` dựng từ quanh.json; chạy lại sau mỗi lần chạy co_loa_quanh.py. Trang truyền `canh: { url, bo: '<mã dự án>', goc: '/du-an/', khu: 'Cả khu Cổ Loa', the: true }`, `xa: 2`: nút "Cả khu Cổ Loa" (S3.khu()), bấm tòa khác hiện thẻ tên + nút "Mở sa bàn dự án này" (trang-cc `#canhThe`).
+- Vị trí MGA đã đối chiếu (23/12/2026): khung tòa "Toà Sunset", "Toà Sunrise" trên OpenStreetMap và ảnh Google mới (2 tòa đã lên cao) trùng vị trí sa bàn (lệch 5 – 20 m), phía đông bắc Đường Trường Sa; khu công trường bên kia Trường Sa là Lumière Prime Hills. Ảnh Esri còn cũ, chỉ thấy hố móng.
 
 ## Chống sao chép, chống AI (anh Hiếu yêu cầu 23/12/2026)
 - robots.txt chặn bot AI: danh sách `BOT_AI` trong tools/seo.py. KHÔNG chặn Googlebot, bingbot, coccocbot, facebookexternalhit, zalo.

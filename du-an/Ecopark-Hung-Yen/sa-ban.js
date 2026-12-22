@@ -156,7 +156,7 @@ function g3Tat() { $('#g3').hidden = true; $('#b3').classList.remove('on'); $('#
 async function g3Bat() {
   pcTat(); $('#g3').hidden = false; $('#b3').classList.add('on'); $('#b3').setAttribute('aria-pressed', true); $('#mo').hidden = true;
   if (G3) return;
-  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=23'), fetch('toan-khu-3d.json?v=5').then(r => r.json())]);
+  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=24'), fetch('toan-khu-3d.json?v=5').then(r => r.json())]);
   try {
     G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng và nhà thấp tầng trên ảnh vệ tinh', nha: 'nha-thap.json?v=2', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
       vt: [[15, 3, -4, 6], [17, 5, -2, 4]],

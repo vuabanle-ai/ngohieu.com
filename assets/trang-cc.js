@@ -7,7 +7,7 @@
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
 //     mb: (t, f, nhom) => ({ anh, ap }),  khac: (t, f) => 'ghi chú tầng chưa có mặt bằng',
 //     dau: 'T1' (tòa mở khi bấm tầng lúc chưa chọn tòa), ghiChu: 'dòng nhỏ dưới chú thích', zalo: 'https://zalo.me/…' });
-import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=23';
+import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=24';
 const CSS = `
 #stage .top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}#stage .top>*{pointer-events:auto}
 #stage .brand{background:#e31b23;color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}#stage .brand b{display:block;font-size:19px;font-weight:800}#stage .brand span{font-size:12px;opacity:.9}
@@ -37,6 +37,7 @@ const CSS = `
 .dsc li i{font-style:normal;color:#5c6166;font-size:12px;margin:0 6px;white-space:nowrap}.dsc li span{color:#5c6166;white-space:nowrap}
 #tom{position:absolute;left:100px;bottom:62px;z-index:7;width:min(320px,calc(100% - 112px));background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:10px 12px 12px}
 #tom[hidden]{display:none}#tom .d{display:flex;align-items:center;gap:8px}#tom .d b{flex:1;font-size:17px}#tom .d button{border:0;background:#eceef0;border-radius:8px;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer}
+#canhThe{position:absolute;left:100px;bottom:62px;z-index:7;width:min(300px,calc(100% - 112px));background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:10px 12px 12px;font-size:14px}#canhThe[hidden]{display:none}#canhThe .d{display:flex;align-items:center;gap:8px}#canhThe .d b{flex:1;font-size:16.5px}#canhThe .d button{border:0;background:#eceef0;border-radius:8px;width:32px;height:32px;font-size:20px;cursor:pointer}#canhThe p{margin:4px 0 10px;color:#5c6166}#canhThe a{display:block;text-align:center;background:#e31b23;color:#fff;border-radius:9px;padding:10px;font-weight:700;text-decoration:none}
 #tom .t{display:inline-block;margin:2px 0 6px;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;background:#eceef0}
 #tom dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 10px;font-size:14px}#tom dt{color:#5c6166}#tom dd{margin:0;font-weight:600}
 #tom .nn2{display:flex;gap:6px}#tom .nn2 a,#tom .nn2 button{flex:1;min-height:40px;border:0;border-radius:9px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
@@ -57,7 +58,7 @@ export async function moTrang(C) {
   document.head.insertAdjacentHTML('beforeend', `<style>${CSS}</style>`);
   st.insertAdjacentHTML('beforeend', `<nav id="tangNav" aria-label="Chọn tầng"><b>Tầng</b><select id="tangToa" aria-label="Chọn tòa"></select><div id="tangDs"></div></nav><nav id="toaNut" aria-label="Chọn tòa"></nav><div class="chu"></div>
 <div id="mbt" hidden role="region" aria-label="Mặt bằng tầng"><div class="d"><b id="mbtTen" hidden></b><select id="mbtToa" aria-label="Chọn tòa"></select><select id="mbtTang" aria-label="Chọn tầng"></select><button type="button" id="mbtTo">Xem bản gốc</button><button type="button" class="x" id="mbtX" aria-label="Đóng mặt bằng">×</button></div><p id="mbtGhi"></p><img id="mbtImg" alt="" referrerpolicy="no-referrer"><ul class="dsc" id="mbtDs"></ul></div>
-<div id="tom" hidden role="dialog" aria-live="polite" aria-label="Căn đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><div class="nn2"><button type="button" id="tomMb">Mặt bằng tầng</button><a id="tomZalo" href="${C.zalo || 'https://zalo.me/0914669669'}" target="_blank" rel="noopener">Hỏi căn qua Zalo</a></div></div>
+<div id="canhThe" hidden role="dialog" aria-live="polite"><div class="d"><b id="canhTen"></b><button type="button" id="canhX" aria-label="Đóng">×</button></div><p id="canhGhi"></p><a id="canhMo" href="#">Mở sa bàn dự án này</a></div><div id="tom" hidden role="dialog" aria-live="polite" aria-label="Căn đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><div class="nn2"><button type="button" id="tomMb">Mặt bằng tầng</button><a id="tomZalo" href="${C.zalo || 'https://zalo.me/0914669669'}" target="_blank" rel="noopener">Hỏi căn qua Zalo</a></div></div>
 <button type="button" id="mbBg" hidden>Bản vẽ gốc</button>
 <p id="loi3d" hidden><span id="loi3dChu"></span> <button type="button" id="loi3dNut">Thử lại 3D</button></p>`);
   if (!$('xem')) document.body.insertAdjacentHTML('beforeend', '<div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>');
@@ -82,7 +83,7 @@ export async function moTrang(C) {
   if (coQuy) st.querySelector('.chu').innerHTML = `<i style="background:#16874a"></i>Còn hàng<i style="background:#f2b705"></i>Check admin<i style="background:#8f9499"></i>Đã bán<i style="background:#fff;border:1px solid #b9bdc1"></i>Chưa có trong bảng hàng<br><span>${ghi}</span>`;
   else { const ds = [...new Set(Object.values(CAN).map(c => c.loai))].filter(l => MAU_LOAI[l]).sort((a, b) => Object.keys(MAU_LOAI).indexOf(a) - Object.keys(MAU_LOAI).indexOf(b));
     st.querySelector('.chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${tenLoai(l)}`).join('') + `<br><span>${C.matTien ? 'Mặt ngoài tòa ốp ảnh phối cảnh chủ đầu tư; màu theo loại căn hiện trên mặt bằng khi chọn tầng (chưa có bảng hàng).' : 'Màu theo loại căn (chưa có bảng hàng).'} ${ghi}</span>` }
-  $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t]}</button>`).join('');
+  $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t]}</button>`).join('') + (C.canh && C.canh.khu ? `<button type="button" data-t="*">${C.canh.khu}</button>` : '');
   const S = { t: '', f: null, ma: null }; let S3 = null;
   // ---- cột tầng ----
   const veToaChon = () => { const e = $('tangToa'); if (!e.options.length) e.innerHTML = `<option value="">${TK.length > 1 ? 'Cả ' + TK.length + ' tòa' : 'Cả dự án'}</option>` + TK.map(k => `<option value="${k}">${TEN[k]}</option>`).join(''); e.value = S.t || '' };
@@ -92,7 +93,8 @@ export async function moTrang(C) {
     document.querySelectorAll('#toaNut button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)) };
   $('tangToa').onchange = e => chonToa(e.target.value || '', S.f && e.target.value ? S.f : null);
   $('tangDs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = +b.dataset.f; if (!S.t) return chonToa(C.dau || TK.find(t => TANG[t]) || TK[0], f || null); moTang(S.t, f || null) };
-  $('toaNut').onclick = e => { const b = e.target.closest('button'); if (b) chonToa(b.dataset.t || '', S.f && b.dataset.t ? S.f : null) };
+  $('toaNut').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === '*') { S.t = ''; S.f = null; S.ma = null; $('tom').hidden = true; veTang(); veMb(); hash(); document.querySelectorAll('#toaNut button').forEach(x => x.setAttribute('aria-pressed', x === b)); return S3 && S3.khu() } chonToa(b.dataset.t || '', S.f && b.dataset.t ? S.f : null) };
+  $('canhX').onclick = () => { $('canhThe').hidden = true };
   // ---- mặt bằng tầng ----
   const coOp = () => { const ds = S.t && S.f && (TANG[S.t] || {})[S.f]; return !!(ds && CAN[ds[0]].nhom.op && C.mb && (C.mb(S.t, S.f, CAN[ds[0]].nhom) || {}).anh) };
   const veMb = () => { const t = S.t, f = S.f; $('mbBg').hidden = true; if (!t || !f || C.khongBang) { $('mbt').hidden = true; return } $('mbt').hidden = false; $('mbtTen').textContent = `${TEN[t]} · Tầng ${tenTang(t, f)}`;
@@ -124,7 +126,7 @@ export async function moTrang(C) {
   function chonToa(t, f) { S.t = t || ''; S.f = null; S.ma = null; $('tom').hidden = true; if (f && t) return moTang(t, f); veTang(); veMb(); hash(); if (!S3) return; t ? S3.chon(t) : (S3.chon(null), S3.nhin(null)) }
   function moTang(t, f) { S.t = t; S.f = f || null; S.ma = null; $('tom').hidden = true; veTang(); veMb(); hash(); S3 && S3.tang(t, S.f); const b = $('tangDs').querySelector('[aria-pressed=true]'); b && b.scrollIntoView({ block: 'nearest' }) }
   function chonCan(ma) { const c = CAN[ma]; if (!c) return; S.t = c.t; S.f = c.f; S.ma = ma; veTang(); veMb(); veTom(); $('mbt').hidden = C.khongBang || innerWidth < 700 || coOp(); hash(); S3 && S3.can(ma) }
-  const mo3d = () => { try { S3 = taoSaBan(st, H, { anh: C.anh || (C.mb ? (t, f, n) => (C.mb(t, f, n) || {}).anh : null), ten: C.ten3d, tt, nhan, ma: (t, f, c) => MA[`${t}|${f}|${c}`] || `${t}-${f}-${c}`, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: !coQuy, goc: C.goc, matTien: C.matTien, canh: C.canh, nha: C.nha,
+  const mo3d = () => { try { S3 = taoSaBan(st, H, { anh: C.anh || (C.mb ? (t, f, n) => (C.mb(t, f, n) || {}).anh : null), ten: C.ten3d, tt, nhan, ma: (t, f, c) => MA[`${t}|${f}|${c}`] || `${t}-${f}-${c}`, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: !coQuy, goc: C.goc, matTien: C.matTien, canh: C.canh, nha: C.nha, xa: C.xa, vt: C.vt, coChu: C.coChu, onCanh: C.canh && C.canh.the ? (k, url) => { $('tom').hidden = true; $('canhTen').textContent = k.khu || ''; $('canhGhi').textContent = k.ghi || ''; $('canhMo').hidden = !k.d3; $('canhMo').href = url; $('canhThe').hidden = false } : null,
       onToa: (t, f) => { if (!t) return chonToa(S.t, null); t === S.t && f ? moTang(t, f) : chonToa(t, S.f && S.t ? S.f : null) }, onCan: chonCan });
     $('loi3d').hidden = true } catch (e) { $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
   $('loi3dNut').onclick = mo3d; mo3d();
