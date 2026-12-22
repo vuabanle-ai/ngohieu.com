@@ -152,7 +152,7 @@ dict(
 <p>Vinhomes King Park tập trung vào nhà thấp tầng: liền kề, nhà phố thương mại (shophouse), biệt thự song lập và đơn lập, sở hữu lâu dài, bàn giao thô móng cọc; ngoài ra có căn hộ cao tầng. Ngoài ra có các lô thương mại dịch vụ, giáo dục và y tế; dự án không có nhà ở xã hội và tái định cư. Xem thêm <a href="/du-an/Vinhomes-King-Park/#hoi-dap">hỏi đáp chi tiết của chủ đầu tư</a>.</p>
 
 <h2>Giá khảo sát và chính sách bán hàng</h2>
-<p>Tại sự kiện ra mắt tháng 12/2026, chủ đầu tư công bố giá khảo sát phân khu Thời Đại và Hưng Thịnh: căn 60m² chỉ từ 6,8 tỷ đồng, căn 72–74m² chỉ từ 7,9 tỷ đồng. Giá đã gồm VAT, chính sách bán hàng và chi phí xây dựng, chưa gồm kinh phí bảo trì, và không áp dụng cho căn góc, áp góc, xẻ khe.</p>
+<p>Dự án kick-off chiều 16/12/2026 tại Quảng trường Kinh Bắc. Tại sự kiện ra mắt này, chủ đầu tư công bố giá khảo sát phân khu Thời Đại và Hưng Thịnh: căn 60m² chỉ từ 6,8 tỷ đồng, căn 72–74m² chỉ từ 7,9 tỷ đồng. Giá đã gồm VAT, chính sách bán hàng và chi phí xây dựng, chưa gồm kinh phí bảo trì, và không áp dụng cho căn góc, áp góc, xẻ khe.</p>
 <ul>
 <li><b>Quà tặng Early Bird</b> 100 triệu đồng.</li>
 <li><b>Thanh toán sớm</b>: quỹ căn xây thô chiết khấu 8%; quỹ căn giãn xây chiết khấu 8% giá trị đất.</li>
