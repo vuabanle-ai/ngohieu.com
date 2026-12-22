@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "15:16 22/12/2026",
+"updated": "16:16 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3657,6 +3657,38 @@
 "vay": 24192000000
 }
 },
+"VX2-04": {
+"src": [
+"Mayhomes"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "269.54",
+"dtxd": "431.6",
+"tcbg": "Thô",
+"huong": "Tây Nam",
+"gia": 59547296765,
+"bg": {
+"tttd": 53577000000,
+"tts": 49546000000,
+"vay": 55458000000
+}
+},
+"VX2-06": {
+"src": [
+"Mayhomes"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "277.13",
+"dtxd": "431.6",
+"tcbg": "Thô",
+"huong": "Tây Nam",
+"gia": 60435441072,
+"bg": {
+"tttd": 54376000000,
+"tts": 50284000000,
+"vay": 56285000000
+}
+},
 "VX2-119": {
 "src": [
 "5S",
@@ -3704,19 +3736,33 @@
 },
 "VX2-19": {
 "src": [
+"Mayhomes",
 "SSM"
 ],
 "loai": "LK xẻ khe",
 "dt": "126",
 "dtxd": "340.4",
 "tcbg": "Thô",
+"huong": "Tây Bắc",
 "gia": 21144749709,
 "bg": {
 "tttd": 19020077190,
 "tts": 17585560990,
 "vay": 19689518080
 },
-"quy": "Độc quyền SSM"
+"quy": "Độc quyền SSM",
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 21144749709,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
+"gia": 21144749709,
+"tcbg": "Thô"
+}
+]
 },
 "VX2-24": {
 "src": [
@@ -3817,7 +3863,8 @@
 },
 "VX2-37": {
 "src": [
-"MD Land"
+"MD Land",
+"Mayhomes"
 ],
 "loai": "Liền kề",
 "dt": "126",
@@ -3829,7 +3876,19 @@
 "tts": 18702000000,
 "vay": 19684000000
 },
-"quy": "Độc quyền MD Land"
+"quy": "Độc quyền MD Land",
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 21144749709,
+"tcbg": "Thô"
+},
+{
+"src": "MD Land",
+"gia": 21144749709,
+"tcbg": "Thô"
+}
+]
 },
 "VX2-42": {
 "src": [
@@ -3875,6 +3934,22 @@
 "tttd": 21555000000,
 "tts": 19930000000,
 "vay": 22314000000
+}
+},
+"VX2-57": {
+"src": [
+"Mayhomes"
+],
+"loai": "Liền kề",
+"dt": "144.0",
+"dtxd": "405.5",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 25215322369,
+"bg": {
+"tttd": 22682000000,
+"tts": 20972000000,
+"vay": 23480000000
 }
 },
 "VX2-58": {
@@ -14825,13 +14900,6 @@
 "since": "07/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"VX2-06": {
-"loai": "BTĐL",
-"dt": "277.13",
-"gia": 52054000000,
-"since": "16/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VX2-08": {
 "loai": "BTĐL",
 "dt": "277.13",
@@ -15021,13 +15089,6 @@
 "gia": 20633000000,
 "since": "16/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"VX2-57": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX2-57",
-"dtxd": "405.5",
-"tcbg": "Liền kề"
 },
 "VX2-60": {
 "loai": "Biệt thự song lập",
