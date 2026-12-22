@@ -255,7 +255,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=4"></script>
 <script type="module">
-import { toNuocKhung } from '/assets/mat-nuoc.js?v=17';
+import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -472,24 +472,29 @@ async function init3d() {
  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, W() / H(), 1, 30000);
  cam.position.set(185, 150, 265);
- const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 5000; ctl.target.set(0, 52, 0);
+ const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 3600; ctl.target.set(0, 52, 0);
  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.5));
  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-80, 180, 120); scene.add(sun);
  // mặt đất: tổng mặt bằng cảnh quan của CĐT
  const tex = new THREE.TextureLoader().load('nen-3d.webp'); tex.colorSpace = THREE.SRGBColorSpace;
  const g = new THREE.Mesh(new THREE.PlaneGeometry(GW * SC, GH * SC), new THREE.MeshLambertMaterial({ map: tex })); g.rotation.x = -Math.PI / 2; scene.add(g);
- // bối cảnh thật khu đô thị Ciputra: ảnh vệ tinh 1,4 km × 1,4 km quanh lô CT07-CT1 (tâm dự án ở giữa)
- const SAT = 1400, sat = new THREE.MeshLambertMaterial({ color: 0xa9c79a });
- const out = new THREE.Mesh(new THREE.PlaneGeometry(SAT, SAT), sat); out.rotation.x = -Math.PI / 2; out.position.y = -.08; scene.add(out);
+ // Bối cảnh thật quanh dự án: ô vệ tinh Esri 3 lớp (z14 toàn vùng, z16 khu Ciputra – sông Hồng, z18 sát dự án).
+ // Các lớp đất gần như cùng cao độ: vẽ theo renderOrder, KHÔNG ghi chiều sâu, nên nhìn xa không bị chớp sọc.
+ const TX = 11777808.1, TY = 2401292.6, TL = .93333, R0 = 20037508.342789244;
+ const dat = (m, o) => { m.material.depthWrite = false; m.rotation.x = -Math.PI / 2; m.renderOrder = o; scene.add(m); return m };
+ dat(new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), new THREE.MeshLambertMaterial({ color: 0x74866b })), -50);
+ g.material.depthWrite = false; g.renderOrder = -10;
  const ld = new THREE.TextureLoader(); ld.setCrossOrigin('anonymous');
- ld.load('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11777058.1,2400542.6,11778558.1,2402042.6&bboxSR=3857&imageSR=3857&size=2048,2048&format=jpg&f=image',
-  tx => { toNuocKhung(tx, [11777058.1,2400542.6,11778558.1,2402042.6]); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; sat.map = tx; sat.color.setHex(0xffffff); sat.needsUpdate = true }, undefined, () => {});
- // vùng rộng 9 × 9 km: Ciputra, sông Hồng, cầu Nhật Tân, Hồ Tây (tâm lệch 1,8 km Đông, 0,8 km Bắc so với dự án)
- const BIG = 8400, big = new THREE.MeshLambertMaterial({ color: 0x9db58f });
- const bg = new THREE.Mesh(new THREE.PlaneGeometry(BIG, BIG), big); bg.rotation.x = -Math.PI / 2; bg.position.set(1680, -.2, -747); scene.add(bg);
- ld.load('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11775108.1,2397592.6,11784108.1,2406592.6&bboxSR=3857&imageSR=3857&size=4096,4096&format=jpg&f=image',
-  tx => { toNuocKhung(tx, [11775108.1,2397592.6,11784108.1,2406592.6]); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; big.map = tx; big.color.setHex(0xffffff); big.needsUpdate = true }, undefined, () => {});
- const fog = new THREE.Mesh(new THREE.RingGeometry(BIG * .74, 30000, 64), new THREE.MeshLambertMaterial({ color: 0x8fa786 })); fog.rotation.x = -Math.PI / 2; fog.position.set(1680, -.3, -747); scene.add(fog);
+ const oVT = (z, n, o) => { const m = 2 * R0 / 2 ** z, tx = Math.floor((TX + R0) / m), ty = Math.floor((R0 - TY) / m), ds = [];
+  for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) ds.push([tx + i, ty + j, Math.hypot(i, j)]);
+  for (const [x, y] of ds.sort((a, b) => a[2] - b[2])) {
+   const e = dat(new THREE.Mesh(new THREE.PlaneGeometry(m * TL, m * TL), new THREE.MeshLambertMaterial({ color: 0xffffff })), o); e.visible = false;
+   e.position.set(((x + .5) * m - R0 - TX) * TL, 0, -(R0 - (y + .5) * m - TY) * TL);
+   const nap = lan => ld.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
+    t => { toNuoc(t, z, x, y); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; e.material.map = t; e.material.needsUpdate = true; e.visible = true }, undefined, () => { if (lan < 3) setTimeout(nap, 1500 * lan, lan + 1) });
+   nap(1);
+  } };
+ oVT(14, 3, -40); oVT(16, 4, -30); oVT(18, 3, -20);
  scene.fog = new THREE.Fog(0xcfe0ee, 2500, 11000);
  // nhãn định hướng (vị trí theo tọa độ thật)
  for (const [t, x, z, sc] of [['Sông Hồng', 1210, -1870, 7], ['Cầu Nhật Tân', 2150, -1030, 5], ['Hồ Tây', 1960, 2330, 7], ['Vành đai 2.5', -500, 660, 2.5], ['Khu đô thị Ciputra', -300, 350, 2.5], ['Maison Privée', 0, 0, 0]]) {
@@ -513,7 +518,7 @@ async function init3d() {
   t.style.left = (e.clientX - b.left) + 'px'; t.style.top = (e.clientY - b.top) + 'px'; t.style.display = 'block'; r.domElement.style.cursor = 'pointer' });
  r.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
  r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (o) open(o.userData.u.ma) });
- (function loop() { requestAnimationFrame(loop); if (vw === '3d') { ctl.update(); r.render(scene, cam) } })();
+ (function loop() { requestAnimationFrame(loop); if (vw === '3d') { ctl.update(); const n = Math.min(40, Math.max(1, cam.position.distanceTo(ctl.target) * .02)); if (Math.abs(n - cam.near) > .05 * cam.near) { cam.near = n; cam.updateProjectionMatrix() } r.render(scene, cam) } })();
  return T3;
 }
 const X = x => (x - GW / 2) * SC, Z = z => (z - GH / 2) * SC, Y = f => f * FH;
