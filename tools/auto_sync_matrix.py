@@ -20,7 +20,7 @@ OUT = os.path.join(DIR, 'quy-hang.json')
 CFG = json.load(open(os.path.join(ROOT, 'tools', 'nguon-matrix.json'), encoding='utf-8'))
 CACHE = os.path.join(ROOT, 'tools', 'bien-dong-trang-thai', 'matrix-nguon.json')
 MA = re.compile(r'^(M[12])\.(\d{2}[AB]?)(\d{2}[AB]?)$')
-DB = re.compile(r'^(M[12]\.P\d{2}|SAPM[12]\.\d{2})$')         # penthouse, shop khối đế
+DB = re.compile(r'^(M[12]\.P\d{2}|SAPM[12]\.\d{2}[AB]?)$')         # penthouse, shop khối đế
 
 
 def so(v):
