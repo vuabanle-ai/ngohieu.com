@@ -1,0 +1,44 @@
+name: Thử bộ đọc giá (nháp)
+on:
+  push:
+    branches: [thu-gia]
+permissions:
+  contents: read
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        da: [can_gio, co_loa, dan_phuong, fullton, hai_van_bay, saigon_park, ocean_city]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install openpyxl==3.1.5
+      - run: |
+          python3 - <<'PY'
+          import subprocess,json,glob,os
+          da='${{ matrix.da }}'
+          env={**os.environ,'TELEGRAM_BOT_TOKEN':''}
+          def chay(ten):
+              subprocess.run(['git','checkout','--','du-an'])
+              r=subprocess.run(['python3',f'tools/{ten}.py'],capture_output=True,text=True,env=env);print(ten,r.stdout[-300:],r.stderr[-1500:] if r.returncode else '\n'.join(x for x in r.stderr.splitlines() if 'BỎ' in x))
+              fs=subprocess.check_output(['git','diff','--name-only','-z','--','du-an'],text=True).split('\0')
+              return {f:json.load(open(f)) for f in fs if f.endswith('.json')}
+          open('tools/cu.py','wb').write(subprocess.check_output(['git','show',f'HEAD~1:tools/auto_sync_{da}.py']))
+          a=chay('cu');b=chay('auto_sync_'+da)
+          for f in b:
+              A,B=a.get(f,{}),b[f]
+              for k in('available','check','sold'):
+                  x,y=A.get(k,{}),B.get(k,{})
+                  print('##',f[6:],k,len(x),'->',len(y),'thêm',sorted(set(y)-set(x))[:15],'bớt',sorted(set(x)-set(y))[:15])
+                  if k=='sold':continue
+                  g=[(c,(x[c].get('dt'),x[c].get('gia')),(y[c].get('dt'),y[c].get('gia'))) for c in y if c in x and (x[c].get('gia'),x[c].get('dt'))!=(y[c].get('gia'),y[c].get('dt'))]
+                  print('   đổi giá/DT',len(g),'| mất giá',sum(1 for t in g if t[1][1] and not t[2][1]),'| có giá trước/sau',sum(1 for v in x.values() if v.get('gia')),sum(1 for v in y.values() if v.get('gia')))
+                  for t in g[:14]:print('    ',t)
+                  mat=[t for t in g if t[1][1] and not t[2][1]]
+                  for t in mat[:12]:print('     MẤT',t,y[t[0]].get('src'))
+          PY
