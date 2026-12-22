@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "17:26 22/12/2026",
+"updated": "17:31 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -928,7 +928,11 @@
 "loai": "VBCN",
 "dt": "153.0",
 "dtxd": "351.1",
-"tcbg": "Thô có thang"
+"tcbg": "Thô có thang",
+"bg": {
+"tts": 26526958178,
+"vay": 29811320477
+}
 },
 "KĐ6-99": {
 "src": [
