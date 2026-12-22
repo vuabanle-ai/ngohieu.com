@@ -7,7 +7,14 @@
   const MGC = [[2449, 3297], [2550, 3252], [2794, 3796], [2688, 3840]];
   // phối cảnh dự án (khu/phoi-canh.webp, cắt từ tong-the.webp) đặt đúng chỗ trên mặt bằng, tools/phoi_canh_khu_grand_coast.py
   const PC = { w: 3520, h: 1010, m: [0.069169, 0.16479, -0.149912, 0.049798, 2596.221, 3222.453] };
+  // 8 tòa còn lại quanh hồ: Lumière SpringBay, Lumière Ocean Crest (tools/quanh_grand_coast.py)
+  const QH = [
+    { src: 'quanh/springbay.webp?v=1', alt: 'Tổng mặt bằng Lumière SpringBay', w: 2880, h: 1280, m: [0.106515, -0.045061, 0.045061, 0.106515, 2088.778586, 3289.194163] },
+    { src: 'quanh/ocean-crest.webp?v=1', alt: 'Tổng mặt bằng Lumière Ocean Crest', w: 2400, h: 1346, m: [0.136205, -0.056833, 0.056848, 0.136175, 2368.198586, 3985.63367] }
+  ];
   const NHAN = [
+    { t: 'Lumière SpringBay · 4 tòa', x: 2150, y: 3330, gan: 1 },
+    { t: 'Lumière Ocean Crest · 4 tòa', x: 2574, y: 4007, gan: 1 },
     { t: 'Masteri Grand Coast', x: 2621, y: 3546, mgc: 1 },
     { t: 'Vinhomes Ocean Park 3 · The Crown', x: 2330, y: 1760, kd: 1 },
     { t: 'Vinhomes Ocean Park 2 · The Empire', x: 1240, y: 3380, kd: 1 }
@@ -17,7 +24,7 @@
   const el = (t, c, p) => { const e = D.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e };
   const goc = el('div', 'khu-v', box); goc.hidden = true; goc.setAttribute('aria-label', 'Vị trí Masteri Grand Coast trong toàn khu Ocean Park 2 và Ocean Park 3');
   const lop = el('div', 'khu-l', goc), nhanL = el('div', 'khu-n', goc);
-  const chu = el('p', 'khu-g', goc); chu.textContent = 'Phối cảnh 7 tòa đặt đúng vị trí trong Ocean Park 2. Bấm khung đỏ để vào sa bàn Masteri Grand Coast. Chụm tay hoặc bấm + để phóng to, đọc tên đường và phân khu.';
+  const chu = el('p', 'khu-g', goc); chu.textContent = 'Phối cảnh 15 tòa quanh hồ Wonder Wave Park, đặt đúng vị trí trong Ocean Park 2. Bấm khung đỏ để vào sa bàn Masteri Grand Coast. Chụm tay hoặc bấm + để phóng to, đọc tên đường và phân khu.';
 
   function dungLop() {
     if (dung) return; dung = true;
@@ -33,6 +40,7 @@
     }
     const pc = el('img', 'khu-pc', lop); pc.src = 'khu/phoi-canh.webp?v=1'; pc.alt = 'Phối cảnh Masteri Grand Coast đặt trên tổng mặt bằng Ocean Park 2'; pc.draggable = false; pc.decoding = 'async';
     pc.style.width = PC.w + 'px'; pc.style.height = PC.h + 'px'; pc.style.transform = `matrix(${PC.m.join(',')})`;
+    for (const q of QH) { const i = el('img', 'khu-pc', lop); i.src = q.src; i.alt = q.alt; i.draggable = false; i.decoding = 'async'; i.style.width = q.w + 'px'; i.style.height = q.h + 'px'; i.style.transform = `matrix(${q.m.join(',')})` }
     const s = D.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'khu-s'); s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.style.width = W + 'px'; s.style.height = H + 'px';
     s.innerHTML = `<polygon class="khu-mgc" points="${MGC.join(' ')}" role="button" tabindex="0" aria-label="Vào sa bàn Masteri Grand Coast"><title>Masteri Grand Coast: bấm để vào sa bàn 7 tòa</title></polygon>`;
     lop.appendChild(s);
@@ -43,7 +51,7 @@
     raf = 0; if (!bat) return;
     lop.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.k})`;
     const bw = box.clientWidth, bh = box.clientHeight, spm = V.k * pr();
-    for (const n of NHAN) { const x = n.x * V.k + V.x, y = n.y * V.k + V.y; n.e.style.transform = `translate(${x}px,${y}px) translate(-50%,${n.mgc ? '-260%' : '-50%'})`; n.e.hidden = x < -200 || y < -60 || x > bw + 200 || y > bh + 60 }
+    for (const n of NHAN) { const x = n.x * V.k + V.x, y = n.y * V.k + V.y; n.e.style.transform = `translate(${x}px,${y}px) translate(-50%,${n.mgc ? '-260%' : '-50%'})`; n.e.hidden = (n.gan && V.k < .45) || x < -200 || y < -60 || x > bw + 200 || y > bh + 60 }
     // vùng đang nhìn, toạ độ mét
     const x0 = -V.x / V.k, y0 = -V.y / V.k, x1 = (bw - V.x) / V.k, y1 = (bh - V.y) / V.k;
     for (const g of G) {

@@ -93,3 +93,7 @@ header.top #nutKhu{margin-left:0}
 .khu-g{position:absolute;left:10px;bottom:10px;margin:0;max-width:min(440px,calc(100% - 20px));background:#fff;border-radius:10px;padding:7px 11px;font-size:13.5px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
 #khung.khu-on .lc,#khung.khu-on .tangdk,#khung.khu-on .tg,#khung.khu-on .cg,#khung.khu-on #k2,#khung.khu-on [data-r],#khung.khu-on .labc{display:none!important}
 @media(max-width:700px){.khu-t{font-size:12.5px;padding:5px 9px}.khu-t.mgc{font-size:13.5px}.khu-g{font-size:12.5px}}
+
+/* 8 tòa Lumière SpringBay, Lumière Ocean Crest quanh hồ (quanh/quanh.json) */
+.lb3.q{background:#1d2023d9;color:#fff;font-size:12px;padding:3px 8px}.lb3.t{z-index:2}.lb3.da{z-index:1;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;text-decoration:none}a.lb3.da{pointer-events:auto}a.lb3.da::after{content:' ›';color:var(--mr)}
+@media(max-width:700px){.lb3.q{display:none!important}.lb3.da{font-size:12px;padding:4px 8px}}
