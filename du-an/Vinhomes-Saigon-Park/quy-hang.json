@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "10:36 22/12/2026",
+"updated": "10:41 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2156,13 +2156,14 @@
 },
 "AS83-28": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề xẻ khe",
 "dt": "80",
 "dtxd": "144.2",
 "tcbg": "Giãn xây",
-"gia": 7365446229
+"quy": "Độc quyền VSR"
 },
 "AS83-30": {
 "src": [
@@ -2246,6 +2247,15 @@
 "gia": 6048169733
 }
 ]
+},
+"AS84-11": {
+"src": [
+"VSR"
+],
+"quy": "Độc quyền VSR",
+"loai": "Liền kề",
+"dt": "60",
+"tcbg": "Giãn xây"
 },
 "AS84-13": {
 "src": [
@@ -2340,6 +2350,15 @@
 },
 "quy": "Độc quyền Novasky",
 "dt": "88,5"
+},
+"AS86-09": {
+"src": [
+"VSR"
+],
+"quy": "Độc quyền VSR",
+"loai": "Liền kề",
+"dt": "60",
+"tcbg": "Giãn xây"
 },
 "AS86-11": {
 "src": [
@@ -3688,7 +3707,18 @@
 "dtxd": "166.7",
 "tcbg": "Thô",
 "huong": "Tây",
-"quy": "Độc quyền VSR"
+"gia": 6081250893,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "Golden Land",
+"gia": 6072389475
+},
+{
+"src": "VSR",
+"gia": 6081250893
+}
+]
 },
 "TL12A-135": {
 "src": [
