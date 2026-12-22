@@ -95,10 +95,23 @@ export function taoSaBan(box, H, o = {}) {
   // ---- nền: ảnh vệ tinh Esri, hồ ao tô xanh (mat-nuoc.js) ----
   const dat = new THREE.Mesh(new THREE.CircleGeometry(2600 * XA, 48), phang({ color: 0x77806a })); dat.rotation.x = -Math.PI / 2; dat.position.y = -12; scene.add(dat);
   const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
+  // xoá hình tòa thật trên ảnh vệ tinh (chụp nghiêng nên mái, mặt đứng lệch khỏi chân tòa) ở chỗ đã dựng tòa 3D: H.xoa = [[[x, z]…]] mét,
+  // tô lấp bằng màu trung bình của dải nền quanh vùng xoá (tools/ecopark-3d/xoa_mai.py)
+  const XOA = (H.xoa || []).map(p => { const m = p.map(([x, zz]) => [TAM[0] + x * KM, TAM[1] - zz * KM]), cx = m.reduce((a, q) => a + q[0], 0) / m.length, cy = m.reduce((a, q) => a + q[1], 0) / m.length;
+    return { m, ra: m.map(([x, y]) => { const dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1; return [x + dx / l * 5 * KM, y + dy / l * 5 * KM] }), b: [Math.min(...m.map(q => q[0])), Math.max(...m.map(q => q[0])), Math.min(...m.map(q => q[1])), Math.max(...m.map(q => q[1]))] } });
+  const xoaMai = (t, z, i, j) => { if (!XOA.length) return; const T = 2 * RR / 2 ** z, x0 = i * T - RR, y1 = RR - j * T, ds = XOA.filter(q => q.b[1] > x0 && q.b[0] < x0 + T && q.b[3] > y1 - T && q.b[2] < y1); if (!ds.length) return;
+    const im = t.image, w = im.width, h = im.height, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const px = ([mx, my]) => [(mx - x0) / T * w, (y1 - my) / T * h];
+    let d; try { d = x.getImageData(0, 0, w, h).data } catch (e) { return }
+    for (const q of ds) { let r = 0, g = 0, b = 0, n = 0;
+      for (let k = 0; k < q.ra.length; k++) { const [a1, b1] = px(q.ra[k]), [a2, b2] = px(q.ra[(k + 1) % q.ra.length]); for (let s = 0; s < 1; s += .1) { const u = Math.round(a1 + (a2 - a1) * s), v = Math.round(b1 + (b2 - b1) * s); if (u < 0 || v < 0 || u >= w || v >= h) continue; const o = (v * w + u) * 4; r += d[o]; g += d[o + 1]; b += d[o + 2]; n++ } }
+      if (!n) { r = 96; g = 104; b = 84; n = 1 }
+      x.save(); x.filter = `blur(${Math.max(1, w / 256 * 2)}px)`; x.fillStyle = `rgb(${r / n | 0},${g / n | 0},${b / n | 0})`; x.beginPath(); q.m.forEach((p, k) => { const [u, v] = px(p); k ? x.lineTo(u, v) : x.moveTo(u, v) }); x.closePath(); x.fill(); x.restore() }
+    t.image = c; t.needsUpdate = true };
   const o4 = (z, ban, y, lech) => { const T = 2 * RR / 2 ** z, i0 = Math.floor((TAM[0] + RR) / T), j0 = Math.floor((RR - TAM[1]) / T), k = T / KM;
     for (let i = i0 - ban; i <= i0 + ban; i++) for (let j = j0 - ban; j <= j0 + ban; j++) {
       const cx = ((i + .5) * T - RR - TAM[0]) / KM, cz = (TAM[1] - (RR - (j + .5) * T)) / KM; if (Math.hypot(cx, cz) > (ban + .75) * k) continue;
-      tai.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`, t => { toNuoc(t, z, i, j); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
+      tai.load(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`, t => { toNuoc(t, z, i, j); xoaMai(t, z, i, j); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
         const m = new THREE.Mesh(new THREE.PlaneGeometry(k + .2, k + .2), phang({ map: t, color: 0xf2efe8 })); m.rotation.x = -Math.PI / 2; m.position.set(cx, y, cz); m.renderOrder = -lech; scene.add(m); can() }, undefined, () => {}) } };
   (o.vt || [[16, 3, -3, 4], [18, 2, -.5, 2]]).forEach(a => o4(...a));
   if (H.ranh) { const sanG = new THREE.Mesh(new THREE.ShapeGeometry(hinh(H.ranh)), phang({ color: 0x8aa56c, transparent: true, opacity: .5, depthWrite: false })); sanG.rotation.x = -Math.PI / 2; sanG.position.y = .05; scene.add(sanG);

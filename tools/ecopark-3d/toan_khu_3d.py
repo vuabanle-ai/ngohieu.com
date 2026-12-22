@@ -15,6 +15,12 @@ for t in D['toa']:
     x={'ten':[t['t'],'Tòa '+ma if len(ma)<=4 else ma],'vien':v,'n':n}
     if t.get('d3') in MT: u,rg,tg=MT[t['d3']];x['mt']={'url':f'/du-an/Ecopark-Hung-Yen/mat-tien/{u}.webp?v=2','rong':rg,'tang':tg}
     toa[k]=x;kt[k]={'d3':(t.get('d3') or '')+('#'+ma if t.get('d3') else ''),'khu':t['t']}
-H={'nguon':'Khối tòa theo sa bàn 3D từng khu và nhà OpenStreetMap; số tầng, chiều cao minh họa.','tam':[round(TAM[0],2),round(TAM[1],2)],'lat':round(LAT,7),'duong':[],'tang':{'h1':4.5,'h':3.3,'de':1},'toa':toa,'kt':kt}
+xoa=[]   # vùng xoá hình tòa thật trên ảnh vệ tinh của từng khu (xoa_mai.py), đổi về gốc chung
+for d3 in MT:
+  try: Hk=json.load(open(DA+d3+'hinh-3d.json'))
+  except Exception: continue
+  km=1/math.cos(math.radians(Hk['lat']))
+  for p in Hk.get('xoa',[]): xoa.append([[round((Hk['tam'][0]+x*km-TAM[0])/KM,2),round((TAM[1]-(Hk['tam'][1]-z*km))/KM,2)] for x,z in p])
+H={'xoa':xoa,'nguon':'Khối tòa theo sa bàn 3D từng khu và nhà OpenStreetMap; số tầng, chiều cao minh họa.','tam':[round(TAM[0],2),round(TAM[1],2)],'lat':round(LAT,7),'duong':[],'tang':{'h1':4.5,'h':3.3,'de':1},'toa':toa,'kt':kt}
 json.dump(H,open(DA+'toan-khu-3d.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(toa),'toa',[k for k in toa][:6])
