@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "12:16 22/12/2026",
+"updated": "12:21 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1468,7 +1468,7 @@
 ],
 "loai": "Biệt thự song lập",
 "dt": "169.0",
-"dtxd": "377.0",
+"dtxd": "377",
 "tcbg": "Thô",
 "gia": 37993612505
 },
@@ -1905,7 +1905,7 @@
 ],
 "loai": "Biệt thự đơn lập",
 "dt": "335.0",
-"dtxd": "464.0",
+"dtxd": "464",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 79265996088
 },
@@ -1915,7 +1915,7 @@
 ],
 "loai": "Biệt thự đơn lập",
 "dt": "348.0",
-"dtxd": "472.0",
+"dtxd": "472",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 87817532493
 },
@@ -4860,7 +4860,7 @@
 ],
 "loai": "Shophouse",
 "dt": "120.0",
-"dtxd": "455.0",
+"dtxd": "455",
 "tcbg": "Thô",
 "gia": 27610353381
 },
@@ -4898,7 +4898,7 @@
 ],
 "loai": "Shophouse",
 "dt": "120.0",
-"dtxd": "455.0",
+"dtxd": "455",
 "tcbg": "Thô",
 "gia": 30939623944
 },
@@ -5103,7 +5103,7 @@
 ],
 "loai": "Shophouse",
 "dt": "120.0",
-"dtxd": "455.0",
+"dtxd": "455",
 "tcbg": "Thô",
 "gia": 29517311329
 },
@@ -5156,7 +5156,7 @@
 ],
 "loai": "Shophouse",
 "dt": "120.0",
-"dtxd": "455.0",
+"dtxd": "455",
 "tcbg": "Thô",
 "gia": 29516704251
 },
@@ -5277,7 +5277,7 @@
 ],
 "loai": "Shophouse",
 "dt": "110.0",
-"dtxd": "403.0",
+"dtxd": "403",
 "tcbg": "Thô",
 "gia": 25767819514
 },
@@ -5287,7 +5287,7 @@
 ],
 "loai": "Shophouse",
 "dt": "110.0",
-"dtxd": "401.0",
+"dtxd": "401",
 "tcbg": "Thô",
 "gia": 28534558095
 },
