@@ -1,0 +1,12 @@
+name: thu ha long
+on: {push: {branches: [thu-ha-long]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl==3.1.5
+      - run: DEBUG_SYNC=1 python3 tools/auto_sync_ha_long.py 2>&1 | cut -c1-420
+      - run: python3 -c "import json;q=json.load(open('du-an/Vinhomes-Global-Gate-Ha-Long/quy-hang.json'));print('KETQUA '+json.dumps(q,ensure_ascii=False))"

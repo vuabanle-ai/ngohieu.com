@@ -1,0 +1,163 @@
+{
+ "_ghi_chu": "Nguồn quỹ hàng sa bàn Hạ Long Xanh = các link bảng hàng đại lý ở tab 'HLX' của sheet CHECK ĐL HUONG. Anh Hiếu 22/12/2026: chỉ giữ căn có trên bảng hàng còn cập nhật, bỏ căn cũ và đại lý không còn F1 (bỏ hẳn quỹ Salepro chép tay 26/11). 'sua_cuoi' = ngày file sửa cuối lúc khai báo; 'bo' = bỏ hẳn, kèm lý do.",
+ "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
+ "check_tab": "HLX",
+ "nguon": [
+  {
+   "ten": "Mayhomes",
+   "id": "1TCCyj4npP0VJjwLCN7i1Z7RSpsWdtDyi-lUp1GO-TvI"
+  },
+  {
+   "ten": "Fourhome",
+   "id": "1sV4qW4GtfKwzIksQhqIgjb_I6vY7JxDj"
+  },
+  {
+   "ten": "Tiến Phát Sunrise",
+   "id": "14_pog9zgklJSLzpVvpU0Laww84hY8q-2rO0ofzvdpuo"
+  },
+  {
+   "ten": "Hoàng Gia",
+   "id": "1-YJAhPhg-mycWKhk-urFHzYz5X6EK8qp"
+  },
+  {
+   "ten": "Mgland",
+   "id": "1wlDcocTRC6fHaiChBUzpjXjqPfuStvDH"
+  },
+  {
+   "ten": "Cali Homes",
+   "id": "1Bl6XVgzXeQlGdj4XL7VNG7N9R1EoPdZ-FQwX0O6zUIU"
+  },
+  {
+   "ten": "Cbest",
+   "id": "1iAjDGCzKCN1iDjN7soino17S6_JCDcxGnanhjRIwbRg"
+  },
+  {
+   "ten": "Homesplus",
+   "id": "1zoqZjEsEXbWjmLarEQ8FMjdwyr_YzUJt1W1TZyw73Rw"
+  },
+  {
+   "ten": "Tân Long",
+   "id": "1mAVabKzwcRusXplslTcaKvrBCwoVglqb"
+  },
+  {
+   "ten": "Bhomes",
+   "id": "1X22IimjtzIKyAtqhatPenSWaiuR8bdm-GSqxUuFQIY0"
+  },
+  {
+   "ten": "QTC",
+   "id": "1Ug-PXldGLw1LRkR_5Y_0WDqetgx9svlv"
+  },
+  {
+   "ten": "Trường Phát",
+   "id": "1WcRQs8DM-Erz2W90sodIXo19PIEtprtZByowbP-899I"
+  },
+  {
+   "ten": "VHS",
+   "id": "1J4266FAPcSNpEkbE2C2CRjWamrzheZkXctBqqO4LOUk"
+  },
+  {
+   "ten": "Thiên Phúc",
+   "id": "1CUHgrOQ4jME8DcuAvh3hgK15k2hF7cjP"
+  },
+  {
+   "ten": "KHP",
+   "id": "1N8NbAgxj_yXxu2dXFd8dqsgr9iaGoaLX_i9YGnvgeHc"
+  },
+  {
+   "ten": "Iholdings",
+   "id": "19FDj5zzl2ZwPftOdoXSMJGnlcVrHqE3zAfyAfn-JYsM"
+  },
+  {
+   "ten": "Gempire",
+   "id": "1g2h24A_HF9R-WtedD0QHhuSupXC22t_sE5zyiTFCkBk"
+  },
+  {
+   "ten": "MNL",
+   "id": "1DqKPTB-zHjnaGQWDqE6D0GdOCOaf5lHiRfkk9FSkQuU"
+  },
+  {
+   "ten": "Ngọc Phương Đông",
+   "id": "1MKfrkjm-HTuNFi3oiZjVkC65Bn4o60XhvB1zheosQ8I"
+  },
+  {
+   "ten": "MICC",
+   "id": "1LckFlBpCEhPDEg3qPRgkIHiDDsLxEw4ckpvWujCyK1A"
+  },
+  {
+   "ten": "Tân Thời Đại",
+   "id": "1gKlLw9zzdXkmUPObC0T4TZTx5mQoVMN1achL_AuQNC8"
+  },
+  {
+   "ten": "Sao Vàng",
+   "id": "1-7W1y5WQpTaqQnDZ0vESPJHPl7DhVueWDcRl9D_qwbE"
+  },
+  {
+   "ten": "Bhs Partners",
+   "id": "1nm4QGW836mv0Dm4iMG-zHr9KkrrPq2GtXJzEAaLjmOw"
+  },
+  {
+   "ten": "VSL",
+   "id": "10GyTEH439hI0nnU4pYSwOjQSVOERWTI1-rmXcGraUYQ"
+  },
+  {
+   "ten": "Hdhomes",
+   "id": "1et1iWGw7-G4jCNPVXqAwmWwZn1dphbAhZrrLBqxQ9bI"
+  },
+  {
+   "ten": "Fivestar",
+   "id": "16TJiktr75fGci6uWmE3MOXi1qFJ4NotpU2sOBSiIe4U"
+  },
+  {
+   "ten": "Fivestar 2",
+   "id": "1aFjohF749aXcoVMd7oD1H1ERq27vjBD866GujF-mWlY"
+  },
+  {
+   "ten": "Queenland",
+   "id": "1aUxxwDIQXf23nS07idycvYpx9lFLnDm2BuphHoYz6f0"
+  },
+  {
+   "ten": "Mai Việt Land",
+   "id": "1jPk-DuPmdKXbBG891_tQwXcFLNn-hkre"
+  },
+  {
+   "ten": "SSM",
+   "id": "1Rv-5TjC8fn2vwMRQwVOldosNRGPNahTJ"
+  },
+  {
+   "ten": "Roman Property",
+   "id": "1L8TbslXM_ByR8PUbmN-LH3cwBjAXnqEJ1WfhgODppbs"
+  },
+  {
+   "ten": "Supperland",
+   "id": "1sqp5ZJQ6zNYZ0d3MDUwruf-Vse0LLqea"
+  },
+  {
+   "ten": "Novasky",
+   "id": "1fPDhR13jq3uANbv35PKXjbUWlvSnw-vo"
+  },
+  {
+   "ten": "Cen Hà Nội",
+   "id": "15nncTnzejMD27ojp4INzM9FfgtjzwujbxIG9OsMb18U"
+  },
+  {
+   "ten": "Md Land",
+   "id": "1KIcOPA3jULXIWGsfnXaNotcflkkfKmJbZCZhp_hi6ng"
+  },
+  {
+   "ten": "Đông Phương",
+   "id": "1-cF3xNHotgAmH5E7Lpl17OWrZ58Ck9AW2RKK7Iw1bLc"
+  },
+  {
+   "ten": "Tica Land",
+   "id": "1Ui8DI-BUJGcizv8rCgVJBUG-9eZ7H3vE"
+  },
+  {
+   "ten": "Lm Elite Capital - Mgv",
+   "id": "1FzQ_BqZudp6Jn9QhkdXny3pnuY5NGE0_kuem3zSbs_g"
+  },
+  {
+   "ten": "Mdland Đq",
+   "id": "1rCKAkRiRMYo3WWx9hYrgEexRrrW6Kk6ER2yuSn4Q1yE"
+  }
+ ]
+}
