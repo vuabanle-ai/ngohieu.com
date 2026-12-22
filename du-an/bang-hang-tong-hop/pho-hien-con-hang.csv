@@ -57,13 +57,12 @@ TC3-67,Check hàng,Thô,,70.0,238.0,,7068828831,,,,
 TC3-69,Check hàng,Thô,,70.0,241.4,,7147869172,6660000000,7403000000,https://drive.google.com/drive/folders/1Vj17HeMLAU_lsnEM8ltFlXpQSemuQNqT?usp=drive_link,
 TC3-71,Còn hàng,Thô,,70.0,241.4,,7193452586,6608000000,7412000000,https://drive.google.com/drive/folders/1bVzKRGQ3h-P6YxAnGc-AkziimACU3Fpb?usp=drive_link,
 TP-02,Còn hàng,LK,,178.8,551.0,,21396000000,19663000000,22045000000,,
-TP-06,Còn hàng,Liền kề,Thô,80.0,270.0,Đông Nam,8527838275,7835000000,8787000000,https://drive.google.com/drive/folders/127g-95wGGhHgLS8Hfvm5La0XAEweIG8p,
+TP-04,Còn hàng,LK,Thô,80.0,270.0,,8423647821,,,,Mới
+TP-06,Còn hàng,LK,Thô,80.0,270.0,,8527838275,,,,
 TP-10,Còn hàng,LK,Thô,80.0,273.4,,8509200065,,8767000000,https://drive.google.com/drive/folders/1T4FuDSOk8HlFoRfsFuwTp-suJWtIgvNz,
-TP-18,Còn hàng,LK,Thô,80.1,265.4,,8437751250,7752000000,8694000000,https://docs.google.com/spreadsheets/d/1-_KE3OAHCheNgBxIPzBV5IEgOXAZUag7aa-rb_Un8bU/edit?usp=drivesdk,Mới
+TP-18,Còn hàng,LK,Thô,80.1,265.4,,8437751250,7752000000,8694000000,https://docs.google.com/spreadsheets/d/1-_KE3OAHCheNgBxIPzBV5IEgOXAZUag7aa-rb_Un8bU/edit?usp=drivesdk,
 TP-20,Đã bán,,,,,,,,,,Vừa bán
 TP-22,Đã bán,,,,,,,,,,Vừa bán
-TP-24,Đã bán,LK,Thô,80.0,262.0,Tây Nam,7786770648,7714996880,8652485132,https://drive.google.com/file/d/1AMVYgu8DEhrteQVifaRxRzW6ecpsDAm2/view?usp=drivesdk,Vừa bán
-TP-26,Đã bán,LK,Thô,80.0,265.4,Tây Nam,7817048492,7745801936,8686935489,https://drive.google.com/file/d/1WGG3jqs5GjcGW3sycoaG0XhqgI42Hi4o/view?usp=drivesdk,Vừa bán
 TP-28,Đã bán,Liền kề,Thô,80.0,265.4,ĐN,8430477671,7745000000,8686000000,https://drive.google.com/drive/u/2/folders/1b8PSwhatVqildD6UBL3VEIJgPl7QPwIN,Vừa bán
 TP-36,Còn hàng,LK,Thô,80.0,281.4,Đông Nam,8587922459,7890766910,8544145031,https://drive.google.com/drive/folders/1M78JWsl82VtnlwUOu8XTSheuIvVeptX8,
 TP-38,Còn hàng,LK,Thô,80.0,278.0,Đông Nam,8554465442,7859961853,8510854541,https://drive.google.com/drive/folders/1OBac18LOZ7OwBPDQRI9RddSgEkRFMMbD?usp=drive_link,
@@ -86,7 +85,6 @@ TV-45,Check hàng,LK góc,Thô,172.5,541.3,Tây bắc,20973795269,19275872560,20
 ĐLTC-26,Còn hàng,Thô,,75.0,252.7,,8625577114,7967000000,8932000000,https://drive.google.com/drive/folders/1dAPQzexWuIUyKXoZI1ys4352T5UVd9QC?usp=drive_link,
 ĐLTC-40,Còn hàng,LK góc,Thô,104.5,366.4,,13179808260,12113644580,13579159360,https://drive.google.com/drive/folders/1istj3GNVbh-F-cPu5-wvSb2DxWIKMmrd,
 ĐLTC-44,Còn hàng,Liền kề,Thô,75.0,261.4,ĐN,8515830725,7825000000,8775000000,https://drive.google.com/drive/u/2/folders/12Mwr0kLJL_UqisCrQ07Pi6svAkNO-_Rn,
-ĐLTC-46,Đã bán,,,,,,,,,,Vừa bán
 ĐLTC-48,Còn hàng,Thô,,75.0,259.8,,8402407598,7760000000,8701000000,https://drive.google.com/drive/folders/1cy7gSOQrODUUQa94WlDPHZlLPSZKv1N3?usp=drive_link,
 ĐLTC-50,Còn hàng,,,75.0,,,,,,https://drive.google.com/drive/folders/1ue65a-lMQaTckBksOYY8fK_8uGes0jap?usp=drive_link,
 ĐLTC-66,Còn hàng,,,75.0,,,,,,https://drive.google.com/drive/folders/11i4kmNUqILNm7B7Wb09rabWPrxHmQHxw?usp=drive_link,
