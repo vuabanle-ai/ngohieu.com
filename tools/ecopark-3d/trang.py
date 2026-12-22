@@ -19,7 +19,7 @@ def sinh(P,H):
             ts=[tg[i-1] for i in nh['t']]
             for u in sorted(nh['o'],key=lambda u:(re.sub(r'\D','',u['c']).zfill(3),u['c'])):
                 tr=u.get('tren')
-                dt=f"{so(u['tt'])} / {so(u['th'])}"+(f" + tầng trên {so(tr['tt'])} / {so(tr['th'])}" if tr else '')
+                dt=so(u['d']) if u.get('d') else f"{so(u['tt'])} / {so(u['th'])}"+(f" + tầng trên {so(tr['tt'])} / {so(tr['th'])}" if tr else '')
                 rows.append(f"<tr><td><b>{t}</b></td><td>{html.escape(nh['ap'])}</td><td><a href=\"#{t}-{(ts[0] if not re.fullmatch(r'\d',ts[0]) else '0'+ts[0])}-{u['c']}\">{u['c']}</a></td><td>{html.escape(u['l'] or '')}</td><td>{dt}{(' · sân vườn '+so(u['sv'])) if u.get('sv') else ''}</td><td>{html.escape(u['h'].replace('-',' – '))}</td><td>{html.escape(u['v'])}</td></tr>")
     body=f'''<body class="bc bc-a">
 <!-- SEO --><!-- /SEO -->

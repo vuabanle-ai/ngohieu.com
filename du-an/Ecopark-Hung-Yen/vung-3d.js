@@ -9,18 +9,19 @@ export async function moVung(o) {
   const tenTang = (t, f) => (V.toa[t || o.dau] || V.toa[o.dau]).tang[f - 1] ?? String(f);
   const pad = s => /^\d$/.test(s) ? '0' + s : s;
   return moTrang({
-    hinh: H, quy: o.quy || null, khongBang: true, phu: c => c.xd ? `${c.xd} / ${c.sd} m²` : (c.l || ''), dau: o.dau, ten3d: o.ten3d, TEN: o.TEN, goc: o.goc, tenTang, matTien: o.matTien, canh: o.canh, nha: o.nha,
+    hinh: H, quy: o.quy || null, khongBang: true, phu: c => c.d1 ? `${c.l} · ${c.d1} m²` : c.xd ? `${c.xd} / ${c.sd} m²` : (c.l || ''), dau: o.dau, ten3d: o.ten3d, TEN: o.TEN, goc: o.goc, tenTang, matTien: o.matTien, canh: o.canh, nha: o.nha,
     ghiChu: o.ghiChu || 'Khung căn lấy từ bản vẽ mặt bằng tầng chủ đầu tư; vị trí tòa khớp ảnh vệ tinh, chiều cao tầng minh họa; hướng, tầm view ước tính theo bản đồ; ảnh vệ tinh © Esri.',
     ghiDs: 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',
     can: (t, f, u, n) => {
       const ft = tenTang(t, f), ma = `${t}-${pad(ft)}-${u.c}`, l = u.l || 'Sơ đồ không ghi', tr = u.tren;
-      const dl = [['DT tim tường', u.tt ? so(u.tt) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi'], ['DT thông thủy', u.th ? so(u.th) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi']];
+      const dl = u.d ? [['Diện tích', so(u.d) + ' m² (sơ đồ ghi một số, không nói tim tường hay thông thủy)']] : [['DT tim tường', u.tt ? so(u.tt) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi'], ['DT thông thủy', u.th ? so(u.th) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi']];
       if (u.sv) dl.push(['Sân vườn', so(u.sv) + ' m²']);
       if (tr) dl.push(['Tầng trên (' + tr.f + ')', `${so(tr.tt)} / ${so(tr.th)} m²${tr.sv ? ', sân vườn ' + so(tr.sv) + ' m²' : ''}`], ['Kiểu căn', `Căn 2 tầng ${ft} – ${tr.f}`]);
       if (u.f0) dl.push(['Kiểu căn', `Tầng trên của căn 2 tầng ${t}-${pad(u.f0)}-${u.c}`]);
       if (n.ghi) dl.push(['Ghi chú', n.ghi]);
       if (u.h) dl.push(['Hướng mặt ngoài', u.h.split('-').map(x => DAI[x] || x).join(' – ')]);
       if (u.v) dl.push(['Tầm view', u.v]);
+      if (u.d) return { ma, ten: ma, l, loai: LOAI(l), d1: so(u.d), sd: so(u.d), xd: null, dt: +u.d, dsc: so(u.d) + ' m²', dl, huong: u.h || '', view: u.vt || [], an: false };
       return { ma, ten: ma, l, loai: LOAI(l), sd: u.th ? so(u.th) : null, xd: u.tt ? so(u.tt) : null, dt: u.th ? +u.th : null,
         dsc: u.tt ? `${so(u.tt)} / ${so(u.th)} m²` : '', dl, huong: u.h || '', view: u.vt || [], an: !!u.f0 };
     },

@@ -1,0 +1,770 @@
+[
+ {
+  "id": "rung-co",
+  "t": "Rừng Cọ",
+  "g": "5 cụm A, B, C, D, E. Mỗi tầng điển hình 6 căn, 3 mẫu A, B, C. Sơ đồ không ghi diện tích.",
+  "mb": [
+   [
+    "rung-co-01",
+    "Tầng điển hình, 6 căn"
+   ],
+   [
+    "rung-co-e",
+    "Vị trí các cụm A đến E",
+    "rung-co-vi-tri"
+   ]
+  ]
+ },
+ {
+  "id": "west-bay",
+  "t": "West Bay",
+  "g": "4 tháp A, B, C, D. Mẫu căn 45, 50, 55, 60, 65 m².",
+  "mb": [
+   [
+    "west-bay-ab",
+    "Tầng điển hình tháp A, B"
+   ],
+   [
+    "west-bay-cd",
+    "Tầng điển hình tháp C, D"
+   ],
+   [
+    "west-bay-01",
+    "Mặt bằng tổng 4 tháp"
+   ]
+  ]
+ },
+ {
+  "id": "aqua-bay",
+  "t": "Aqua Bay",
+  "g": "Các tháp Lake 1, Lake 2, Sky 1, Sky 2, Sky 3.",
+  "mb": [
+   [
+    "aqua-bay-02",
+    "Tháp Lake 1, tầng điển hình"
+   ],
+   [
+    "aqua-bay-03",
+    "Tháp Lake 2, tầng điển hình"
+   ],
+   [
+    "aqua-bay-04",
+    "Tháp Sky 1, tầng điển hình"
+   ],
+   [
+    "aqua-bay-05",
+    "Tháp Sky 2 và Sky 3, tầng điển hình"
+   ],
+   [
+    "aqua-bay-01",
+    "Mặt bằng tổng Aqua Bay"
+   ]
+  ]
+ },
+ {
+  "id": "grand-park",
+  "t": "Grand Park",
+  "g": "Tháp Park 1 và Park 2 thuộc khu Aqua Bay.",
+  "mb": [
+   [
+    "aqua-bay-06",
+    "Tháp Park 1, tầng điển hình",
+    "grand-park-1"
+   ],
+   [
+    "aqua-bay-07",
+    "Tháp Park 2, tầng 3–7 và 8–36",
+    "grand-park-2"
+   ]
+  ]
+ },
+ {
+  "id": "sky-oasis",
+  "t": "Sky Oasis",
+  "g": "4 tòa S1, S2, S3, SP (S-Premium).",
+  "mb": [
+   [
+    "sky-oasis-e-s1",
+    "S1, tầng điển hình",
+    "sky-oasis-s1"
+   ],
+   [
+    "sky-oasis-dh-s2",
+    "S2, tầng 4–19 và 22–39",
+    "sky-oasis-s2"
+   ],
+   [
+    "skyoasis-s3-1",
+    "S3, tầng 05A–19 và 24–39",
+    "sky-oasis-s3-dh"
+   ],
+   [
+    "sky-oasis-e-sp",
+    "SP, tầng 05A–19 và 24–39",
+    "sky-oasis-sp"
+   ],
+   [
+    "sky-oasis-01",
+    "S1, Pool Villa tầng 3"
+   ],
+   [
+    "sky-oasis-02",
+    "S2, Pool Villa tầng 3"
+   ],
+   [
+    "sky-oasis-03",
+    "S3, Garden Villa tầng 3"
+   ],
+   [
+    "sky-oasis-04",
+    "SP, Garden Villa tầng 3"
+   ],
+   [
+    "sky-oasis-05",
+    "S3, Mezza tầng 20"
+   ],
+   [
+    "sky-oasis-06",
+    "SP, Mezza tầng 20"
+   ],
+   [
+    "sky-oasis-07",
+    "S3, Duplex tầng 22–23"
+   ],
+   [
+    "sky-oasis-08",
+    "SP, Duplex tầng 22"
+   ],
+   [
+    "sky-oasis-09",
+    "SP, Duplex tầng 23"
+   ],
+   [
+    "sky-oasis-10",
+    "S1, Penthouse tầng 40–41"
+   ],
+   [
+    "sky-oasis-11",
+    "S2, Sky Villa tầng 40–41"
+   ],
+   [
+    "sky-oasis-12",
+    "S3, Penthouse tầng 40–41"
+   ],
+   [
+    "sky-oasis-13",
+    "SP, Duplex tầng 40"
+   ],
+   [
+    "sky-oasis-14",
+    "SP, Duplex tầng 41"
+   ],
+   [
+    "sky-oasis-15",
+    "Tiện ích S3 và SP"
+   ]
+  ],
+  "d3": "sky-oasis/"
+ },
+ {
+  "id": "sol-forest",
+  "t": "Sol Forest",
+  "g": "2 tháp SO1 và SO2.",
+  "mb": [
+   [
+    "sol-forest-02",
+    "SO1, điển hình A: tầng 5A, 8, 12, 16, 25, 29, 33, 37"
+   ],
+   [
+    "sol-forest-03",
+    "SO1, điển hình B: tầng 5, 9, 12A, 18A, 26, 30, 34, 38"
+   ],
+   [
+    "sol-forest-04",
+    "SO1, điển hình C: tầng 6, 10, 15A, 18, 27, 31, 35, 39"
+   ],
+   [
+    "sol-forest-05",
+    "SO1, điển hình D: tầng 8A, 11, 15, 19, 24, 28, 32, 36"
+   ],
+   [
+    "sol-so2-a",
+    "SO2, điển hình A: tầng 5A, 8, 12, 16, 25, 29, 33, 37"
+   ],
+   [
+    "sol-so2-b",
+    "SO2, điển hình B: tầng 5, 9, 12A, 18A, 26, 30, 34, 38"
+   ],
+   [
+    "sol-so2-c",
+    "SO2, điển hình C: tầng 6, 10, 15A, 18, 27, 31, 35, 39"
+   ],
+   [
+    "sol-so2-d",
+    "SO2, điển hình D: tầng 8A, 11, 15, 19, 24, 28, 32, 36"
+   ],
+   [
+    "sol-forest-06",
+    "SO1, Garden Villa tầng 3"
+   ],
+   [
+    "sol-forest-07",
+    "SO2, Garden Villa tầng 3"
+   ],
+   [
+    "sol-forest-08",
+    "SO1, Duplex tầng 22"
+   ],
+   [
+    "sol-forest-09",
+    "SO1, Duplex tầng 23"
+   ],
+   [
+    "sol-forest-10",
+    "SO2, Duplex tầng 22"
+   ],
+   [
+    "sol-forest-11",
+    "SO2, Duplex tầng 23"
+   ],
+   [
+    "sol-forest-01",
+    "Mặt bằng tổng Sol Forest"
+   ]
+  ],
+  "d3": "sol-forest/"
+ },
+ {
+  "id": "haven-park",
+  "t": "Haven Park",
+  "g": "2 tòa H1 và H2.",
+  "mb": [
+   [
+    "haven-dh-1",
+    "H1, tầng điển hình",
+    "haven-park-h1-dh"
+   ],
+   [
+    "haven-h2-dh",
+    "H2, tầng điển hình",
+    "haven-park-h2-dh"
+   ],
+   [
+    "haven-park-01",
+    "H1, Garden Villa"
+   ],
+   [
+    "haven-park-02",
+    "H2, Garden Villa"
+   ],
+   [
+    "haven-mezza-h1",
+    "H1, tầng Mezza (tầng 20)",
+    "haven-park-mezza-h1"
+   ],
+   [
+    "haven-mezza-h2",
+    "H2, tầng Mezza (tầng 20)",
+    "haven-park-mezza-h2"
+   ],
+   [
+    "haven-penthouse-40",
+    "H1, Penthouse tầng 40",
+    "haven-park-penthouse-40"
+   ],
+   [
+    "haven-penthouse-41",
+    "H1, Penthouse tầng 41",
+    "haven-park-penthouse-41"
+   ],
+   [
+    "haven-park-07",
+    "Mặt bằng tổng và tiện ích"
+   ]
+  ],
+  "d3": "haven-park/"
+ },
+ {
+  "id": "sky-forest",
+  "t": "Sky Forest",
+  "g": "3 tòa SF1, SF2, SF3.",
+  "mb": [
+   [
+    "skyforest-sf1-01",
+    "SF1, tầng 05A–05"
+   ],
+   [
+    "skyforest-sf1-02",
+    "SF1, tầng 06"
+   ],
+   [
+    "skyforest-sf1-03",
+    "SF1, tầng 08A–08"
+   ],
+   [
+    "skyforest-sf1-04",
+    "SF1, tầng 09"
+   ],
+   [
+    "skyforest-sf1-05",
+    "SF1, tầng 10–11"
+   ],
+   [
+    "skyforest-sf1-06",
+    "SF1, tầng 12A, Vườn Chân Mây"
+   ],
+   [
+    "skyforest-sf1-07",
+    "SF1, tầng 15A"
+   ],
+   [
+    "skyforest-sf1-08",
+    "SF1, tầng 15"
+   ],
+   [
+    "skyforest-sf1-09",
+    "SF1, tầng 16"
+   ],
+   [
+    "skyforest-sf1-10",
+    "SF1, tầng 18A"
+   ],
+   [
+    "skyforest-sf1-11",
+    "SF1, tầng 18"
+   ],
+   [
+    "skyforest-sf1-12",
+    "SF1, tầng 19"
+   ],
+   [
+    "skyforest-sf1-13",
+    "SF1, tầng 22, Vườn Chân Mây"
+   ],
+   [
+    "skyforest-sf1-14",
+    "SF1, tầng 23–24"
+   ],
+   [
+    "skyforest-sf1-15",
+    "SF1, tầng 25"
+   ],
+   [
+    "skyforest-sf1-16",
+    "SF1, tầng 26–27"
+   ],
+   [
+    "skyforest-sf1-17",
+    "SF1, tầng 28"
+   ],
+   [
+    "skyforest-sf1-18",
+    "SF1, tầng 29"
+   ],
+   [
+    "skyforest-sf2-01",
+    "SF2, tầng 05A–05"
+   ],
+   [
+    "skyforest-sf2-02",
+    "SF2, tầng 06"
+   ],
+   [
+    "skyforest-sf2-03",
+    "SF2, tầng 08A–08"
+   ],
+   [
+    "skyforest-sf2-04",
+    "SF2, tầng 09"
+   ],
+   [
+    "skyforest-sf2-05",
+    "SF2, tầng 10–11"
+   ],
+   [
+    "skyforest-sf2-06",
+    "SF2, tầng 12A, Vườn Chân Mây"
+   ],
+   [
+    "skyforest-sf2-07",
+    "SF2, tầng 15A"
+   ],
+   [
+    "skyforest-sf2-08",
+    "SF2, tầng 15"
+   ],
+   [
+    "skyforest-sf2-09",
+    "SF2, tầng 16"
+   ],
+   [
+    "skyforest-sf2-10",
+    "SF2, tầng 18A"
+   ],
+   [
+    "skyforest-sf2-11",
+    "SF2, tầng 18"
+   ],
+   [
+    "skyforest-sf2-12",
+    "SF2, tầng 19"
+   ],
+   [
+    "skyforest-sf2-13",
+    "SF2, tầng 22, Vườn Chân Mây"
+   ],
+   [
+    "skyforest-sf2-14",
+    "SF2, tầng 23–24"
+   ],
+   [
+    "skyforest-sf2-15",
+    "SF2, tầng 25"
+   ],
+   [
+    "skyforest-sf2-16",
+    "SF2, tầng 26–27"
+   ],
+   [
+    "skyforest-sf2-17",
+    "SF2, tầng 28"
+   ],
+   [
+    "skyforest-sf2-18",
+    "SF2, tầng 29"
+   ],
+   [
+    "skyforest-sf2-19",
+    "SF2, tầng 31, Vườn Chân Mây"
+   ],
+   [
+    "skyforest-sf2-20",
+    "SF2, tầng 32"
+   ],
+   [
+    "skyforest-sf2-21",
+    "SF2, tầng 33"
+   ],
+   [
+    "skyforest-sf2-22",
+    "SF2, tầng 34"
+   ],
+   [
+    "skyforest-sf2-23",
+    "SF2, tầng 35"
+   ],
+   [
+    "skyforest-sf2-24",
+    "SF2, tầng 36"
+   ],
+   [
+    "skyforest-sf2-25",
+    "SF2, tầng 37"
+   ],
+   [
+    "skyforest-sf3-01",
+    "SF3, tầng 05A–11"
+   ],
+   [
+    "skyforest-sf3-02",
+    "SF3, tầng 12A"
+   ],
+   [
+    "skyforest-sf3-03",
+    "SF3, tầng 15A"
+   ],
+   [
+    "skyforest-sf3-04",
+    "SF3, tầng 15"
+   ],
+   [
+    "skyforest-sf3-05",
+    "SF3, tầng 16"
+   ],
+   [
+    "skyforest-sf3-06",
+    "SF3, tầng 18A"
+   ],
+   [
+    "skyforest-sf3-07",
+    "SF3, tầng 18"
+   ],
+   [
+    "skyforest-sf3-08",
+    "SF3, tầng 19"
+   ],
+   [
+    "skyforest-sf3-09",
+    "SF3, tầng 22, Vườn Chân Mây"
+   ],
+   [
+    "skyforest-sf3-10",
+    "SF3, tầng 23–29"
+   ],
+   [
+    "skyforest-sf3-11",
+    "SF3, tầng 31"
+   ],
+   [
+    "skyforest-sf3-12",
+    "SF3, tầng 32"
+   ],
+   [
+    "skyforest-sf3-13",
+    "SF3, tầng 33"
+   ],
+   [
+    "skyforest-sf3-14",
+    "SF3, tầng 34"
+   ],
+   [
+    "skyforest-sf3-15",
+    "SF3, tầng 35"
+   ],
+   [
+    "skyforest-sf3-16",
+    "SF3, tầng 36"
+   ],
+   [
+    "skyforest-sf3-17",
+    "SF3, tầng 37"
+   ],
+   [
+    "skyforest-sf3-18",
+    "SF3, tầng 39, Vườn Chân Mây"
+   ],
+   [
+    "sky-forest-08",
+    "SF3, Sky Villa tầng 40"
+   ],
+   [
+    "sky-forest-09",
+    "SF3, Sky Villa tầng 41"
+   ]
+  ],
+  "d3": "sky-forest/"
+ },
+ {
+  "id": "landmark",
+  "t": "The Landmark",
+  "g": "2 tòa L1 và L2, mặt bằng theo từng nhóm tầng.",
+  "mb": [
+   [
+    "landmark-l1-01",
+    "L1, tầng 05A"
+   ],
+   [
+    "landmark-l1-02",
+    "L1, tầng 05–10"
+   ],
+   [
+    "landmark-l1-03",
+    "L1, tầng 11–18A"
+   ],
+   [
+    "landmark-l1-04",
+    "L1, tầng 18"
+   ],
+   [
+    "landmark-l1-05",
+    "L1, tầng 22"
+   ],
+   [
+    "landmark-l1-06",
+    "L1, tầng 23–28"
+   ],
+   [
+    "landmark-l1-07",
+    "L1, tầng 29"
+   ],
+   [
+    "landmark-l1-08",
+    "L1, tầng 30–33"
+   ],
+   [
+    "landmark-l1-09",
+    "L1, tầng 34"
+   ],
+   [
+    "landmark-l1-10",
+    "L1, tầng 35–38"
+   ],
+   [
+    "landmark-11",
+    "L1, Garden Villa tầng 3"
+   ],
+   [
+    "landmark-12",
+    "L1, Mezza tầng 19"
+   ],
+   [
+    "landmark-13",
+    "L1, Sky Villa tầng 21"
+   ],
+   [
+    "landmark-14",
+    "L1, Penthouse tầng 39"
+   ],
+   [
+    "landmark-15",
+    "L1, Penthouse tầng 40"
+   ],
+   [
+    "landmark-l2-01",
+    "L2, tầng 05A"
+   ],
+   [
+    "landmark-l2-02",
+    "L2, tầng 05–10"
+   ],
+   [
+    "landmark-l2-03",
+    "L2, tầng 11–18A"
+   ],
+   [
+    "landmark-l2-04",
+    "L2, tầng 18"
+   ],
+   [
+    "landmark-l2-05",
+    "L2, tầng 22"
+   ],
+   [
+    "landmark-l2-06",
+    "L2, tầng 23–28"
+   ],
+   [
+    "landmark-l2-07",
+    "L2, tầng 29"
+   ],
+   [
+    "landmark-l2-08",
+    "L2, tầng 30–33"
+   ],
+   [
+    "landmark-l2-09",
+    "L2, tầng 34"
+   ],
+   [
+    "landmark-l2-10",
+    "L2, tầng 35–38"
+   ]
+  ],
+  "d3": "landmark/"
+ },
+ {
+  "id": "onsen",
+  "t": "Swanlake Onsen",
+  "g": "3 tòa R1, R2, R3.",
+  "mb": [
+   [
+    "onsen-r1-2",
+    "R1, tầng 08A–18 và 22–37"
+   ],
+   [
+    "onsen-r1-1",
+    "R1, tầng 05A–06"
+   ],
+   [
+    "onsen-03",
+    "R1, Garden Villa tầng 3"
+   ],
+   [
+    "onsen-04",
+    "R1, Mezza tầng 19"
+   ],
+   [
+    "onsen-05",
+    "R1, Sky Villa tầng 21"
+   ],
+   [
+    "onsen-06",
+    "R1, Penthouse tầng 38"
+   ],
+   [
+    "onsen-07",
+    "R1, Penthouse tầng 39"
+   ],
+   [
+    "onsen-r2-2",
+    "R2, tầng 08A–18 và 22–34"
+   ],
+   [
+    "onsen-r2-1",
+    "R2, tầng 05A–06"
+   ],
+   [
+    "onsen-r3-2",
+    "R3, tầng 08A–18 và 22–31"
+   ],
+   [
+    "onsen-r3-1",
+    "R3, tầng 05A–06"
+   ]
+  ],
+  "d3": "onsen/"
+ },
+ {
+  "id": "boutique",
+  "t": "Swanlake Boutique",
+  "g": "Căn hộ trung tầng xen giữa các tòa Onsen, mỗi tầng 3 đến 5 căn có sân vườn riêng.",
+  "mb": [
+   [
+    "boutique-01",
+    "Tầng 3"
+   ],
+   [
+    "boutique-03",
+    "Tầng 5"
+   ],
+   [
+    "boutique-02",
+    "Tầng 05A"
+   ],
+   [
+    "boutique-04",
+    "Tầng 6"
+   ]
+  ]
+ },
+ {
+  "id": "thuy-tien-1",
+  "t": "Thủy Tiên 1",
+  "g": "Căn hộ trung tầng Thủy Tiên Sky Villas, 3 sảnh A, B, C.",
+  "mb": [
+   [
+    "thuy-tien-01",
+    "Tầng 2, 05A, 6"
+   ],
+   [
+    "thuy-tien-02",
+    "Tầng 3, 5, 08A"
+   ],
+   [
+    "thuy-tien-05",
+    "Tầng Sky Villas"
+   ]
+  ],
+  "d3": "thuy-tien/"
+ },
+ {
+  "id": "thuy-tien-2",
+  "t": "Thủy Tiên 2",
+  "g": "Căn hộ trung tầng Thủy Tiên Sky Villas, 4 sảnh A, B, C, D.",
+  "mb": [
+   [
+    "thuy-tien-03",
+    "Tầng 2, 05A, 6"
+   ],
+   [
+    "thuy-tien-04",
+    "Tầng 3, 5, 08A"
+   ],
+   [
+    "thuy-tien-06",
+    "Tầng Sky Villas"
+   ]
+  ],
+  "d3": "thuy-tien/"
+ }
+]

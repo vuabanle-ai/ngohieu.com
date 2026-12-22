@@ -82,7 +82,7 @@ const so = v => String(v).replace('.', ',');
 const LOAI = l => l === 'Studio' ? 'Studio' : l === 'PENTHOUSE' ? 'Penthouse' : l.slice(0, 3);
 const HV = 6;
 const H0 = await fetch('hinh-3d.json?v=' + HV).then(r => r.json());
-await moTrang({ canh: { url: '/du-an/Ecopark-Hung-Yen/toan-khu-3d.json?v=3', bo: 'haven-park' }, nha: '/du-an/Ecopark-Hung-Yen/nha-thap.json?v=1', matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/haven-park.webp?v=2', rong: 31.49, tang: 6 } }, hinh: 'hinh-3d.json?v=' + HV, quy: null, dau: 'H1', ten3d: 'Sa bàn 3D Haven Park Ecopark: tòa H1, H2 trên ảnh vệ tinh',
+await moTrang({ canh: { url: '/du-an/Ecopark-Hung-Yen/toan-khu-3d.json?v=5', bo: 'haven-park' }, nha: '/du-an/Ecopark-Hung-Yen/nha-thap.json?v=2', matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/haven-park.webp?v=2', rong: 31.49, tang: 6 } }, hinh: 'hinh-3d.json?v=' + HV, quy: null, dau: 'H1', ten3d: 'Sa bàn 3D Haven Park Ecopark: tòa H1, H2 trên ảnh vệ tinh',
  TEN: { H1: 'Tòa H1', H2: 'Tòa H2' }, goc: [.75, .6, -.6],
  ghiChu: 'Khung căn tách từ mặt bằng tầng điển hình chủ đầu tư; vị trí tòa khớp ảnh vệ tinh, chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: (t, f) => f <= 3 && (H0.toa[t].nhom || []).some(n => n.mb === 'kd' + f) ? 'Mã shop, diện tích (m²) chép đúng layout TMKD:' : 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',

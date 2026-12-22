@@ -9,13 +9,15 @@ def gon(pts,tol):
     return list(p.exterior.coords)[:-1]
 D=json.load(open(DA+'du-lieu.json'));O=json.load(open('eco/osm.json'))
 OSM={'aqua-bay':'Aqua Bay','west-bay':'West Bay','rung-co':'Rừng Cọ'}
-ID={'Rừng Cọ':'rung-co','West Bay':'west-bay','Aqua Bay':'aqua-bay','Grand Park':'grand-park','Sky Oasis':'sky-oasis','Sol Forest':'sol-forest','Haven Park':'haven-park','Sky Forest':'sky-forest','The Landmark':'landmark','Swanlake Onsen':'onsen'}
+ID={'Rừng Cọ':'rung-co','West Bay':'west-bay','Aqua Bay':'aqua-bay','Grand Park':'grand-park','Sky Oasis':'sky-oasis','Sol Forest':'sol-forest','Haven Park':'haven-park','Sky Forest':'sky-forest','The Landmark':'landmark','Swanlake Onsen':'onsen','Thủy Tiên 1':'thuy-tien-1','Thủy Tiên 2':'thuy-tien-2'}
+CHI={'thuy-tien-1':'TT1','thuy-tien-2':'TT2'}   # một hinh-3d chung 2 tòa, mỗi mục chỉ lấy tòa của mình
 for t in D['toa']:
     i=ID.get(t['t']);t['h']=[]
     d3=json.load(open('toa.json'));d3={x['id']:x.get('d3') for x in d3}.get(i)
     if d3:
         H=json.load(open(DA+d3+'hinh-3d.json'));KM=1/math.cos(math.radians(H['lat']));tx,ty=H['tam']
         for ma,T in H['toa'].items():
+            if CHI.get(i) and ma!=CHI[i]: continue
             c=T.get('cao') or H['tang'].get('caoT',{}).get(ma)
             cao=round(sum(c) if c else T['n']*3.3+2.4,1)
             # khối 2.5D = hợp mọi kiểu tầng của tòa (vien + vienT, bỏ khối đế kd): tòa đổi kiểu tầng như Sky Forest SF2, tòa giật cấp như SF1

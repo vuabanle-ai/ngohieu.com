@@ -3,7 +3,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=17').then(r => r.json());
+const D = await fetch('du-lieu.json?v=18').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 map.attributionControl.setPrefix(false);
@@ -40,7 +40,7 @@ const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => (
   return [...mat, L.polygon(m, { pane: 'khoi', color: '#8a5a3c', weight: .8, fillColor: '#f6ecdc', fillOpacity: 1 }).on('click', mo).bindTooltip(`${esc(t.t)} · ${esc(ma)}${t.d3 ? ' · bấm xem 3D từng tầng' : ''}`, { sticky: true })] }));
 // Nhà thấp tầng nổi khối (nha-thap.json, tools/ecopark-3d/nha_thap.py): khung nhà OSM + lô nhà phố CĐT, cao minh họa; vẽ theo ô canvas từ zoom 15,5
 const NHA = L.gridLayer({ pane: 'khoi', minZoom: 15.5, attribution: 'Khung nhà thấp tầng © OpenStreetMap', maxNativeZoom: 21, tileSize: 256, updateWhenZooming: false });
-let NHD = null; fetch('nha-thap.json?v=1').then(r => r.json()).then(j => { NHD = j.nha.map(([h, ...d]) => { const p = []; let y = 0, x = 0; for (let i = 0; i < d.length; i += 2) { y += d[i]; x += d[i + 1]; p.push([20.9 + y / 1e6, 105.9 + x / 1e6]) } const ys = p.map(q => q[0]), xs = p.map(q => q[1]); return { h, p, b: [Math.min(...ys), Math.min(...xs), Math.max(...ys), Math.max(...xs)] } }).sort((a, b) => (b.p[0][0] * .3055 + b.p[0][1] * .216) - (a.p[0][0] * .3055 + a.p[0][1] * .216)); NHA.redraw() });
+let NHD = null; fetch('nha-thap.json?v=2').then(r => r.json()).then(j => { NHD = j.nha.map(([h, ...d]) => { const p = []; let y = 0, x = 0; for (let i = 0; i < d.length; i += 2) { y += d[i]; x += d[i + 1]; p.push([20.9 + y / 1e6, 105.9 + x / 1e6]) } const ys = p.map(q => q[0]), xs = p.map(q => q[1]); return { h, p, b: [Math.min(...ys), Math.min(...xs), Math.max(...ys), Math.max(...xs)] } }).sort((a, b) => (b.p[0][0] * .3055 + b.p[0][1] * .216) - (a.p[0][0] * .3055 + a.p[0][1] * .216)); NHA.redraw() });
 NHA.createTile = function (c) {
   const t = document.createElement('canvas'), r = devicePixelRatio > 1 ? 2 : 1; t.width = t.height = 256 * r; if (!NHD) return t;
   const g = t.getContext('2d'), z = c.z, n = 256 * 2 ** z, X = c.x * 256, Y = c.y * 256, px = ([la, lo]) => { const s = Math.sin(la * Math.PI / 180); return [((lo + 180) / 360 * n - X) * r, ((.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n - Y) * r] };
@@ -156,9 +156,9 @@ function g3Tat() { $('#g3').hidden = true; $('#b3').classList.remove('on'); $('#
 async function g3Bat() {
   pcTat(); $('#g3').hidden = false; $('#b3').classList.add('on'); $('#b3').setAttribute('aria-pressed', true); $('#mo').hidden = true;
   if (G3) return;
-  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=22'), fetch('toan-khu-3d.json?v=4').then(r => r.json())]);
+  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=22'), fetch('toan-khu-3d.json?v=5').then(r => r.json())]);
   try {
-    G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng và nhà thấp tầng trên ảnh vệ tinh', nha: 'nha-thap.json?v=1', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
+    G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng và nhà thấp tầng trên ảnh vệ tinh', nha: 'nha-thap.json?v=2', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
       vt: [[15, 3, -4, 6], [17, 5, -2, 4]],
       onToa: k => { const x = k && H.kt[k]; if (x && x.d3) location.href = x.d3; else if (k) G3.chon(k) } });
     $('#g3').insertAdjacentHTML('beforeend', '<p class="g3g">Kéo để xoay, chụm hoặc cuộn để phóng to. Bấm vào tòa để mở sa bàn 3D từng tầng. Khối tòa, nhà thấp tầng (khung nhà © OpenStreetMap), chiều cao minh họa; ảnh vệ tinh © Esri.</p>');
