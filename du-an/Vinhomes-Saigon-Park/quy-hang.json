@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "17:02 21/12/2026",
+"updated": "10:26 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -5271,6 +5271,7 @@
 "TL36-32": {
 "src": [
 "KHP",
+"MICC",
 "Vietstarland"
 ],
 "loai": "Liền kề",
@@ -5281,7 +5282,7 @@
 "bg": {
 "tts": 11871000000
 },
-"quy": "Độc quyền Vietstarland",
+"quy": "Độc quyền MICC, Vietstarland",
 "offers": [
 {
 "src": "KHP",
@@ -5289,6 +5290,10 @@
 },
 {
 "src": "Vietstarland",
+"gia": 12902636929
+},
+{
+"src": "MICC",
 "gia": 12902636929
 }
 ]
@@ -5495,6 +5500,7 @@
 "TL38-32": {
 "src": [
 "KHP",
+"MICC",
 "Vietstarland"
 ],
 "loai": "Liền kề",
@@ -5505,7 +5511,7 @@
 "bg": {
 "tts": 11792000000
 },
-"quy": "Độc quyền Vietstarland",
+"quy": "Độc quyền MICC, Vietstarland",
 "offers": [
 {
 "src": "KHP",
@@ -5513,6 +5519,10 @@
 },
 {
 "src": "Vietstarland",
+"gia": 12816919907
+},
+{
+"src": "MICC",
 "gia": 12816919907
 }
 ]
