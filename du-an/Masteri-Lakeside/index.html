@@ -84,7 +84,10 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 .pa table{width:100%;border-collapse:collapse;font-size:14.5px}.pa td{border-top:1px solid var(--line);padding:6px 0;vertical-align:top}.pa td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
 .ti{columns:3 280px;column-gap:32px}.ti div{break-inside:avoid;padding-bottom:10px}.ti h3{margin:0 0 4px;font-size:17px}.ti p{margin:0}
 #taiLieu{max-width:1240px!important}
+#sanKhau[hidden]{display:none}#stage .top{background:none;border-bottom:0}#mbt img[hidden]{display:none}@media(max-width:700px){#stage .upd{display:none}}#stage .upd{margin-left:0;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;color:#1d2023;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);text-align:left}
+#nenBtn{position:absolute;right:12px;bottom:70px;z-index:6;border:0;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);min-height:40px;padding:0 14px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;cursor:pointer}@media(max-width:700px){#nenBtn{bottom:62px;min-height:36px;font-size:13px}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
@@ -99,14 +102,14 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Masteri Lakeside Ocean Park 1", "item": "https://choduan.com/du-an/Masteri-Lakeside/"}]}</script>
 <!-- /SEO -->
 </head>
-<body class="bc bc-e">
+<body class="bc bc-a">
+<div class="bc-san" id="stage" aria-label="Sa bàn 3D Masteri Lakeside trên tổng mặt bằng Vinhomes Ocean Park 1">
 <header class="top">
- <div class="brand"><b>Masteri Lakeside</b><span>Vinhomes Ocean Park 1 · Masterise Homes</span></div>
+ <div class="brand"><b>MASTERI LAKESIDE</b><span>Vinhomes Ocean Park 1 · 3 tòa L1, L2, L3</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
- <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
-
-<div class="bc-san" id="sanKhau">
+</div>
+<div id="sanKhau" hidden>
  <div id="g3" aria-label="Sa bàn bảng tầng 3 tòa Masteri Lakeside">
   <div id="mb"><div class="load">Đang tải mặt bằng tầng…</div></div>
   <div id="sb" hidden></div>
@@ -169,9 +172,31 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 </section>
 </main>
 
+<script type="module">
+import { moTrang } from '/assets/trang-cc.js?v=26';
+// 3 tòa dựng từng căn từng tầng theo khung căn trên mặt bằng tầng chủ đầu tư (mat-bang.json), đặt trong tổng mặt bằng Ocean Park 1 (tools/ocp1_cc.py).
+// Loại căn, diện tích, hướng, view: bảng tầng đại lý (toa.json). Quỹ căn: mục MLS trong quỹ Ocean Park 1.
+const [TO, MB] = await Promise.all([fetch('toa.json?v=3').then(r => r.json()), fetch('mat-bang.json?v=3').then(r => r.json())]);
+const T = Object.fromEntries(TO.toa.map(t => [t.id, t])), so = v => v == null ? '' : Number(v).toLocaleString('vi-VN');
+window.MLS3D = await moTrang({ them: c => import('/du-an/The-Senique/vin1/nen-cc.js?v=1').then(m => m.nenVin1(c)), canh: { url: '/du-an/The-Senique/vin1/toan-khu-3d.json?v=1', bo: 'Masteri Lakeside', goc: '/du-an/', khu: 'Cả khu Ocean Park 1', the: true }, xa: 2.2, coChu: 1.6, vt: [[16, 3, -3, 4], [17, 3, -1.5, 3], [18, 2, -.5, 2]],
+ hinh: 'hinh-3d.json?v=1', quy: '/du-an/vinhomes-ocean-park/quy-hang.json', quyBu: Q => { const o = {}; for (const k of ['available', 'check', 'sold']) o[k] = Object.fromEntries(Object.entries(Q[k]).filter(([m]) => m.startsWith('MLS:')).map(([m, v]) => [m.slice(4), v])); return o },
+ dau: 'L2', goc: [.72, .78, .92],
+ ten3d: 'Sa bàn 3D Masteri Lakeside: 3 tòa The Liberty, The Harmony, The Majesty trong Vinhomes Ocean Park 1',
+ TEN: { L1: 'L1 The Liberty', L2: 'L2 The Harmony', L3: 'L3 The Majesty' },
+ ghiChu: 'Khung căn theo mặt bằng tầng chủ đầu tư; vị trí 3 tòa theo tổng mặt bằng Ocean Park 1; chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
+ ghiDs: 'Loại căn, diện tích thông thủy (m²) theo bảng tầng:',
+ mb: (t, f, n) => ({ anh: (MB.anh[n.mb] || {}).url }),
+ can: (t, f, u) => { const o = T[t], ff = String(f).padStart(2, '0'), c = ((o.dac || {})[String(f)] || o.can).find(x => x.so === u.c); if (!c) return null;
+  return { ma: `${o.ma}-${ff}-${u.c}`, l: c.loai, loai: c.loai, sd: so(c.dt), dt: c.dt, dsc: so(c.dt) + ' m²', huong: c.huong || '',
+   dl: [['DT thông thủy', c.dt != null ? so(c.dt) + ' m²' : 'Bảng hàng không ghi'], ...(c.huong ? [['Hướng ban công', c.huong]] : []), ...(c.view ? [['View', c.view]] : [])] } },
+ khac: (t, f) => f < 2 ? 'Tầng 1 là sảnh, thương mại.' : 'Tầng này chưa có trong bảng tầng.' });
+{ const b = document.createElement('button'); b.type = 'button'; b.id = 'nenBtn'; b.textContent = 'Xem ảnh vệ tinh'; document.getElementById('stage').append(b);
+  b.onclick = () => { const k = window.MLS3D.S3() && window.MLS3D.S3().them(); if (!k) return; const on = !k.bat(); k.doi(on); b.textContent = on ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' } }
+</script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/nhan-ngoai.js?v=7"></script>
 <script src="/assets/loc-can.js?v=5"></script>
-<script src="sa-ban.js?v=3"></script>
+<script src="sa-ban.js?v=4"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="/du-an/vinhomes-ocean-park/quy-hang.json" data-ma="^MLS:" data-ten="Masteri Lakeside"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>

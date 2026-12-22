@@ -158,7 +158,7 @@ Promise.all([fetch('toa.json?v=1').then(r => r.json()), fetch('/du-an/vinhomes-o
   if (q) for (const nh of ['available', 'check', 'sold']) for (const [k, o] of Object.entries(q[nh] || {})) if (o.du_an === 'MLS' && o.ma) Q[nh][o.ma] = o;
   if (q) Q.updated = q.updated;
   dung(); dsCan(); doiChe('mb');
-  if (window.LocCan) LocCan.tao({ khung: '#g3', can: () => LocCan.tuQuy(Q, ma => { const k = CAN[ma]; return k ? { huong: k.huong, loai: k.loai, tang: k.tang, dt: k.dt } : {} }), chon: ma => mo(ma, 1), loc: t => { tap = t; veLai() } });
+  if (window.LocCan && !document.getElementById('stage')) LocCan.tao({ khung: '#g3', can: () => LocCan.tuQuy(Q, ma => { const k = CAN[ma]; return k ? { huong: k.huong, loai: k.loai, tang: k.tang, dt: k.dt } : {} }), chon: ma => mo(ma, 1), loc: t => { tap = t; veLai() } });
   const h = decodeURIComponent(location.hash.slice(1)); if (CAN[h]) mo(h);
 }).catch(() => { $('sb').innerHTML = '<div class="load">Không tải được bảng tầng, anh chị tải lại trang giúp.</div>' });
 
@@ -171,7 +171,7 @@ $('sT').addEventListener('click', e => { const b = e.target.closest('button'); i
 $('sV').addEventListener('click', e => { const b = e.target.closest('button'); if (b) doiChe(b.dataset.v) });
 $('tangs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = +b.dataset.f, cu = tenAnh(); tangMb = f; if (tenAnh() !== cu) AM = null; veMb() });
 $('sC').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; chiCon = !chiCon; b.classList.toggle('on', chiCon); b.setAttribute('aria-pressed', chiCon); veLai() });
-$('ds').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) { const k = CAN[b.dataset.m]; toaChon = k.toa.id; [...$('sT').children].forEach(x => x.classList.toggle('on', x.dataset.t === toaChon)); mo(k.ma, 1) } });
+$('ds').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) { const k = CAN[b.dataset.m]; toaChon = k.toa.id; [...$('sT').children].forEach(x => x.classList.toggle('on', x.dataset.t === toaChon)); mo(k.ma, 1); if (window.MLS3D) window.MLS3D.chonCan(k.ma) } });
 document.querySelector('#card .x').addEventListener('click', () => { $('card').hidden = true; chon = null; veLai() });
 $('srch').addEventListener('submit', e => { e.preventDefault(); const v = $('q').value.trim().toUpperCase().replace(/^MLS:/, '').replace(/\s+/g, '').replace(/[._]/g, '-');
   const m = v.match(/^(Z34|U38A|U38|L1|L2|L3)-?(\d{1,2})-?(\d{2}A?)$/); let ma = null;

@@ -136,6 +136,7 @@
 - Trang du-an/Masteri-Lakeside: sa bàn bảng tầng 3 tòa L1 The Liberty (mã Z34), L2 The Harmony (U38), L3 The Majesty (U38A). Chưa có mặt bằng tầng của chủ đầu tư nên KHÔNG vẽ viền căn; có bản vẽ gốc thì mới dựng mặt bằng.
 - `toa.json` dựng bằng `python3 tools/build_masteri_lakeside.py grid.json merges.json` (Sheets API của 3 tab "L1 (Z34)", "L2 (U38)", "L3 (U38A)" trong bảng hàng đại lý). Tầng 38 tòa L2, L3 có dãy căn riêng (3 Penthouse), bảng tầng không ghi hướng tầng này: không tự điền.
 - Quỹ căn dùng chung `du-an/vinhomes-ocean-park/quy-hang.json` (mục du_an "MLS", tools/auto_sync_ocp1.py). Link bảng hàng Joy Homes anh Hiếu gửi (bom.so/h8zjvF) đã thêm vào tools/nguon-ocp1.json.
+- Từ 23/12/2026 (anh Hiếu: "áp dụng với tất cả các dự án") màn đầu là sa bàn 3D chung (trang-cc.js + sa-ban-cc.js): `hinh-3d.json` dựng bằng `python3 tools/ocp1_cc.py` (khung căn mat-bang.json, mỗi nhóm tầng khớp ảnh tham chiếu của tòa rồi đặt vào khu như senique_vin1.py; ốp ảnh mặt bằng gốc lên sàn qua `op`). Cảnh quanh: `du-an/The-Senique/vin1/toan-khu-3d.json` (cùng script, đủ 66 khối chung cư Ocean Park 1, kể cả The Senique), nền tổng mặt bằng `vin1/nen-cc.js` (`nenVin1`, tuỳ chọn `them`), nút "Cả khu Ocean Park 1", nút đổi vệ tinh. Sa bàn 2D cũ (sa-ban.js) vẫn chạy ẩn trong `#sanKhau` để dựng danh sách căn, bảng tầng, thẻ căn phía dưới; bấm căn ở danh sách thì 3D chọn căn đó.
 - Sa bàn mặc định là "Mặt bằng tầng": ảnh mặt bằng gốc lấy thẳng từ masterisehomes.com (không lưu bản sao), khung từng căn trong `mat-bang.json` dựng bằng `python3 tools/build_mb_masteri_lakeside.py` (khung đo tay, DT TT chép đúng nhãn trên từng ảnh). Tòa L3 dùng chung mặt bằng L2 như trang chủ đầu tư. Tầng 20 chủ đầu tư không có ảnh riêng: hiện ảnh tầng 5–19, DT theo bảng hàng.
 
 ## Noble Crystal Tây Hồ (19/12/2026)
@@ -258,7 +259,7 @@
 
 ## Chung cư nằm trong khu đô thị thấp tầng: dựng hết các tòa vào một sa bàn (anh Hiếu yêu cầu 22/12/2026)
 - Dự án chung cư nằm trong một khu đô thị (Ocean Park 1, 2, 3, Cổ Loa, Royal Island…): sa bàn đặt trên phối cảnh, tổng mặt bằng của cả khu (như Lumière Orient Pearl) và dựng ĐỦ mọi tòa chung cư khác trong khu, tối màu hơn để tòa của dự án nổi lên. Có nút xem cả khu; bấm tòa khác hiện tên và nút mở sa bàn của tòa đó. Vẫn giữ nút Vệ tinh.
-- Đã làm: Ecopark, The Senique (Ocean Park 1). Dữ liệu Ocean Park 1 dùng lại được: `du-an/The-Senique/vin1/vin1.json` (viền tòa, nhà thấp tầng, phép đặt nền).
+- Đã làm: Ecopark, The Senique, Lumière Orient Pearl, Masteri Lakeside (Ocean Park 1), Cổ Loa (Masteri Grand Avenue, Prime Hills, Essence Peak, Imperia Signature). Trang sa-ban-cc.js mới trong Ocean Park 1 dùng lại `canh` + `them` như Masteri Lakeside. Dữ liệu Ocean Park 1 dùng lại được: `du-an/The-Senique/vin1/vin1.json` (viền tòa, nhà thấp tầng, phép đặt nền).
 
 ## The Senique: bố cục sa bàn, nền phối cảnh Vin 1 (22/12/2026)
 - Thanh tầng bên TRÁI, thanh lọc căn hàng trên, thanh chọn tòa và thông tin tầng bên PHẢI (anh Hiếu vẽ mũi tên đổi chỗ).
