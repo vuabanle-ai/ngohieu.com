@@ -217,6 +217,8 @@
 - KHÔNG ghi tên nhân sự, khách hàng vào mã nguồn (kho công khai). Danh sách đội sales nhập ở thẻ Nhân sự của CRM, nút "Xem thay đổi" đưa sang Văn phòng ảo.
 - Số điện thoại khách hiện trong CRM là ngoại lệ của mục "Không hiện số điện thoại": trang nội bộ, phải đăng nhập.
 - Khách rác (21/12/2026): `status: 'rac'` + `lydo` (mảng RAC). Đánh dấu thì đóng việc đang mở; danh sách khách mặc định không hiện rác; Tổng quan có tỷ lệ rác theo nguồn. Khách đang có giao dịch thì không đánh dấu rác được.
+- Tự chia khách (22/12/2026, anh Hiếu chốt: 15 phút chưa gọi thì nhắc, 30 phút thì đảo người, chỉ tính trong giờ làm việc): quản trị thêm khách chọn "Tự chia cho đội" → xoay vòng theo `crm_nv.giaoCuoi`, khách có `cho: true` tới khi bấm "Đã gọi" (`goiLuc`, `goiPhut`, `goiBoi`). Mốc giờ `p1`, `p2`, `g1`, `g2` ở crm_cai_dat/chung. Khách sales tự nhập, khách nhập từ Excel không bị đảo.
+- Báo Telegram, nhắc, đảo người do tools/crm-chia-khach.gs (Google Apps Script chạy mỗi phút, bot Telegram RIÊNG cho CRM; cách cài ghi đầu tệp) lo; tín hiệu còn chạy ở crm_cai_dat/may. Nối Telegram bằng mã `tm` trong crm_quyen (chỉ người đó và quản trị đọc được), chat lưu ở `tg`. `phutLam` có ở cả hai tệp, sửa thì sửa cả hai. Tin Telegram không ghi số điện thoại khách.
 
 ## Ecopark Sky Forest: sa bàn 3D (21/12/2026)
 - Trang du-an/Ecopark-Hung-Yen/sky-forest/ dùng trang-cc.js + sa-ban-cc.js: 3 tòa SF1, SF2, SF3, mặt bằng từng tầng (can-ho/skyforest-sf*.webp) ốp lên sàn. Dựng bằng các script trong tools/ecopark-3d/ (xem DOC.md). Mã căn SF1-15A-08A; tên tầng đúng sơ đồ (05A, 08A, 12A, 15A, 18A; không có tầng 4, 7, 13, 14, 17).
