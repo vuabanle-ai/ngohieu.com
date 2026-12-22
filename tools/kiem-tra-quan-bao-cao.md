@@ -1,5 +1,26 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 22/12/2026
+
+- **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Ecopark 47 · Ocean Park 1: 35 · Ocean Park 3: 28 · Smart City 26 · Times City 23 · Royal City 23 · D'Capitale 23 · Metropolis 19 · Green Bay 16 · Cổ Loa 4 · Nguyễn Chí Thanh 4 · Ocean Park 2: 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 14/12 (ưu tiên các khu ít quán). Còn khoảng 390 quán đến hạn (chủ yếu Ocean Park 2, 3, Riverside) để lần sau. Google không chặn lần này.
+- **Kết quả:** 228 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 0 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 14 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ / mở lại:** 8 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City). Bareumi Skylake lần này Google không ra trang quán, vẫn để tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 3 quán (Bún chả & bánh cuốn Mr Hói – OP1, Trạm Xông Nguyên Xuân – Ecopark, HoLii Café & Bistro – D'Capitale) · **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (21 quán)
+- **Central Park (11):** Ussina Aging Beef & Bar; Tenku Kaiseki & Bar; Miwaku Premium; Oriental Pearl; S79 Teppanyaki (đều trong Landmark 81); Don Chicken Park 4; Jin Seolleongtang (Landmark 4); U Café; Buôn Cà Phê (Landmark 3); Artisan Bakery Park 2; Blank Lounge (tầng 75–76 Landmark 81).
+- **Smart City (5):** Cocha Coffee (I4 Imperia Smart City); Rosier Coffee (S4.03); Đảo Matcha; Chadee (S2.05); Trung Nguyên E-Coffee TC2 The Canopy.
+- **Ocean Park 3 (2):** An Cà Phê (64 Phố Đông, K-Town); Bingxue Vincom Ocean Park. · **Ocean Park 2 (1):** Peach City (Chà Là 15-38). · **Imperia Hải Phòng (2):** Phê Phin (Manhattan 4); Mr. Eatclean (Manhattan 09-06).
+- Đã tìm ở 10 khu: Central Park, Smart City, Ocean Park 2, Ocean Park 3, Imperia Hải Phòng, Ecopark, West Point, Golden River, Times City, Thăng Long. Ecopark, West Point, Golden River: các quán Google hiện đều đã có trên web. Thăng Long: Google vẫn không ra quán nào trong khu.
+- **Không thêm:** Fresh Garden Smart City (đã có); Milano Coffee và Pha Coffee (Google ra quán ở quận khác, không phải Smart City).
+
+### Không xác định được trên Google (giữ nguyên)
+- **Ocean Park 3 (12, quán chưa có toạ độ hoặc Google ra quán nơi khác):** Nhà hàng Bà Chìa, Yukichi Ramen, Naruto Ramen, Kai BBQ, Vịt quay Hoàng Ký, Phở Vinh Gia, Cơm gà Hội An, VNA Vua Ốc, Kem Tràng Tiền, Gió Beer Club (Google chỉ ra quán cùng tên ở Hà Nội / Ocean Park 1 / Ocean Park 2); Bánh tráng Hoàng Bèo (ra quán ở OP1, cách 5,3 km); Trung Nguyên Legend (ra quán cách hơn 6 km). Anh xem giúp các quán này có còn ở Ocean Park 3 không.
+- **Metropolis:** WOW Yakiniku (Google ghi cùng tên nhưng ghim cách 305 m). · **Skylake:** Bareumi.
+
 ## Lần chạy 21/12/2026
 
 - **Số quán đã kiểm tra:** 198 (hết phần đến hạn), theo khu: Ocean Park 1: 179 · Ocean Park 2: 13 · Ecopark 4 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 189 quán kiểm tra lần trước quá 7 ngày. Các khu khác đã kiểm tra trong 7 ngày qua nên chưa đến hạn. Google không chặn lần này (em để khoảng nghỉ 3–5 giây giữa các lượt tìm).
