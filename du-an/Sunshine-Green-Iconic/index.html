@@ -132,7 +132,9 @@ const AP = { 4: 'tầng 4', le: 'tầng 5, 7, 9, 11, 13', chan: 'tầng 6, 8, 10
 // Mã căn giữ như cũ: Duplex tính ở tầng dưới (tầng chẵn), Sky Villa ở tầng 14
 const maCan = (t, i, m) => { const k = m.replace(/^4\.|\*$/g, '').replace('-', ''); return `${t}-${String(/^DL/.test(k) && i % 2 ? i - 1 : i === 15 ? 14 : i).padStart(2, '0')}-${k}` };
 const GHEP = (k, i) => /^SK/.test(k) ? (i === 14 ? 'Tầng 1 của căn (tầng 2 ở tầng 15)' : 'Tầng 2 của căn (tầng 1 ở tầng 14)') : /^DL/.test(k) ? (i % 2 ? `Tầng 2 của căn (tầng 1 ở tầng ${i - 1})` : `Tầng 1 của căn (tầng 2 ở tầng ${i + 1})`) : '';
-moTrang({ hinh: 'hinh-3d.json?v=1', quy: null, dau: 'B', ten3d: 'Sa bàn 3D Sunshine Green Iconic: tòa A, B, C, D trên ảnh vệ tinh',
+moTrang({ hinh: 'hinh-3d.json?v=1', quy: null, dau: 'B',
+ // Mặt ngoài tòa: ảnh cắt từ phối cảnh chủ đầu tư (tuyet-tac-xanh.jpg trên greeniconic.sunshinegroup.vn), nắn thẳng, 8 tầng × 15,8 m, ốp lặp
+ matTien: { '*': { url: 'mat-tien.webp?v=1', rong: 15.8, tang: 8 } }, ten3d: 'Sa bàn 3D Sunshine Green Iconic: tòa A, B, C, D trên ảnh vệ tinh',
  TEN: { A: 'Tòa A', B: 'Tòa B', C: 'Tòa C', D: 'Tòa D' },
  ghiChu: 'Khối tòa theo OpenStreetMap; khung căn theo mặt bằng tầng điển hình chủ đầu tư, hướng mặt trước minh họa; chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: 'Ký hiệu, diện tích (m²) theo sơ đồ:',

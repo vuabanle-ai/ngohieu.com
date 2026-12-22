@@ -173,6 +173,7 @@
 - Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa có địa điểm, giờ mở cửa đã kiểm chứng trong dự án.
 - Từ 20/12/2026 dùng giao diện chung `assets/trang-cc.js` + `sa-ban-cc.js`; `hinh-3d.json` dựng bằng `python3 tools/sgi_hinh_3d.py` (khung căn đo trên mặt bằng tòa B, ốp vào khối OSM tòa B, C, D; hướng mặt trước minh họa).
 - Cột chọn tầng luôn hiện (có nút tòa A – D ở đầu cột). Thanh lọc căn (loc-can.js) dùng danh sách `DSCAN` dựng từ mặt bằng tòa B, C, D: mã `B-07-CH02`, Duplex tính một căn ở tầng dưới (tầng chẵn) gồm cả tầng lẻ trên, Sky Villa ở tầng 14 gồm tầng 15. Loại căn (1PN, 2PN, 3PN, Duplex 3PN, Sky Villa 4PN/5PN) theo chú thích mặt bằng bản 2021 anh Hiếu gửi (vinhomesvincom.com); diện tích vẫn theo bản chủ đầu tư 2022. Chưa có giá, hướng: khi có bảng hàng thì điền vào DSCAN.
+- Mặt ngoài tòa (anh Hiếu yêu cầu 22/12/2026): `mat-tien.webp` cắt từ phối cảnh chủ đầu tư tuyet-tac-xanh.jpg (greeniconic.sunshinegroup.vn/wp-content/uploads/2023/04/, vùng x 1225–1500, y 110–710 ảnh gốc 1920×960, mặt tòa nhìn thẳng có ban công kính, cây xanh), nắn nghiêng 19 px, bước tầng 56,1 px, 8 tầng × 15,8 m; khai `matTien` trong moTrang.
 
 ## Heritage West Lake Tây Hồ (20/12/2026)
 - Trang du-an/Heritage-West-Lake dùng bộ dựng chung `assets/sa-ban-cc.js` (mẫu sa bàn Lumière: tòa dựng từng căn từng tầng, cột tầng bên trái, nút tòa góc phải dưới, thanh lọc căn, nhãn căn ngoài mép tòa, thẻ căn, mặt bằng tầng CĐT bên phải). Dữ liệu `hinh-3d.json` dựng bằng `python3 tools/heritage_hinh_3d.py` từ `tools/heritage-mb/*.json`.
