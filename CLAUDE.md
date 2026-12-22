@@ -304,3 +304,7 @@
 - Viền tòa Lumière Prime Hills, Imperia Signature (The Continental, The Cosmopolitan), Masteri Grand Avenue lấy từ dữ liệu từng dự án, khớp hình tòa in trên bản đồ khu (lệch dưới 3 m). Mặt tiền cắt từ phối cảnh chủ đầu tư; Masteri Grand Avenue chưa có phối cảnh đủ nét nên mặt tiền vẽ minh họa.
 - Khách sạn 42 tầng (baodautu.vn), văn phòng 24 tầng (vec.global): chưa có mặt bằng, khối, kích thước, vị trí trong lô là minh họa theo phối cảnh in trên bản đồ khu. Có tổng mặt bằng thì sửa ở cuối phần TOA của tools/co_loa_quanh.py.
 - Đổi quanh.js thì tăng `?v=` ở trang nạp; đổi quanh.json hay mt-*.webp thì tăng `V` trong quanh.js.
+
+## Chống sao chép, chống AI (anh Hiếu yêu cầu 23/12/2026)
+- robots.txt chặn bot AI: danh sách `BOT_AI` trong tools/seo.py. KHÔNG chặn Googlebot, bingbot, coccocbot, facebookexternalhit, zalo.
+- assets/chong-copy.js nạp ở mọi trang công khai (trang /can/ nạp qua trang-can.js): chặn bôi đen, copy, chuột phải; chạy trên tên miền lạ thì ghi `stats/{ngày}.src.web_la_<tên miền>` và chuyển về choduan.com. Báo cáo Telegram 22h có mục cảnh báo. Thêm tên miền của mình thì thêm vào `nha`.

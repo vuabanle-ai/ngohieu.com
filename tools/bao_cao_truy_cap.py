@@ -64,6 +64,19 @@ def cong(ngays):
     return t
 
 
+def tach_web_la(src):
+    """Tách nguồn khách thật và tên miền lạ đang chạy bản chép của web (assets/chong-copy.js ghi khoá web_la_<tên miền>)."""
+    src = src or {}
+    la = {k[7:]: v for k, v in src.items() if k.startswith('web_la_') and v}
+    return {k: v for k, v in src.items() if not k.startswith('web_la_')}, la
+
+
+def canh_bao(la):
+    if not la: return []
+    return ['', '<b>⚠️ Có tên miền lạ đang chạy bản chép của web</b>'] + [
+        f'• {html.escape(k.replace("_", " . "))}: {so(v)} lượt' for k, v in sorted(la.items(), key=lambda x: -x[1])[:10]]
+
+
 def so(n): return f'{n:,}'.replace(',', '.')
 
 
@@ -88,6 +101,8 @@ def bao_cao():
     if a['visitors']:
         dinh = max(tuan, key=lambda n: a['ngay'][n])
         L.append(f'📅 Ngày đông nhất: {thu[dt.date.fromisoformat(dinh).weekday()]} {dd(dinh)} ({so(a["ngay"][dinh])} người)')
+    a['src'], la = tach_web_la(a['src'])
+    L += canh_bao(la)
     if a['src']:
         L += ['', '<b>Khách đến từ</b>']
         tong = sum(a['src'].values()) or 1
@@ -120,7 +135,8 @@ def bao_cao_ngay():
          f'👀 Lượt xem trang: <b>{so(g(a, "views"))}</b>{hq("views")}',
          f'🆕 Người mới: {so(g(a, "newV"))} · 🔁 Quay lại: {so(g(a, "returning"))}',
          f'🏠 Căn được bấm xem: <b>{so(g(a, "units"))}</b>{hq("units")}']
-    src = a.get('src') or {}
+    src, la = tach_web_la(a.get('src'))
+    L += canh_bao(la)
     if src:
         tong = sum(src.values()) or 1
         L += ['', '<b>Khách đến từ</b>'] + [f'• {html.escape(NGUON.get(k, k))}: {so(v)} ({round(v * 100 / tong)}%)'

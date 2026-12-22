@@ -1,4 +1,5 @@
 // Trang từng căn /can/<dự án>/<mã>/ : tình trạng mới nhất, phiếu tính giá, tính vay, đặt lịch.
+import '/assets/chong-copy.js?v=1';   // chặn sao chép như các trang khác
 import { phieu, vay } from '/assets/tinh-gia.js?v=1';
 const $ = id => document.getElementById(id), u = JSON.parse($('can').textContent), ZALO = 'https://zalo.me/0914669669';
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ', tr = n => (n / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' triệu';
