@@ -1,1 +1,3 @@
 tools/.chi-tiet-cache.json
+__pycache__/
+*.pyc

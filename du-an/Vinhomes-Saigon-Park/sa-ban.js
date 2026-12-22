@@ -1,3 +1,4 @@
+import { NhipVe } from '/assets/nhip-ve.js?v=1';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -565,7 +566,9 @@ paintAll(); VIEWS['toan-canh']();
 let loaded = false;
 function hideLoad() { if (loaded) return; loaded = true; const l = $('load'); l.style.opacity = 0; setTimeout(() => l.remove(), 700) }
 setTimeout(hideLoad, 6000);
+const nhip = NhipVe(renderer, camera);
 renderer.setAnimationLoop(t => {
+  if (!nhip(t, anim || rot, false)) return;
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
   controls.update(); updateSat(t); placeBadges(); placeCodes(); renderer.render(scene, camera); placeLabels();

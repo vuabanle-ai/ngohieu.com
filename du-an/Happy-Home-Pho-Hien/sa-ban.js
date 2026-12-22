@@ -1,3 +1,4 @@
+import { NhipVe } from '/assets/nhip-ve.js?v=1';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -742,7 +743,8 @@ cam.position.set(300,2600,1400);ctl.target.copy(TVC);
 const h0=location.hash.slice(1);go(VIEWS[h0]?h0:'toan-canh');
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 let lastT=0;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function loop(now){requestAnimationFrame(loop);{const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;if(!RM)updateCars(dt)}
+const nhip=NhipVe(R,cam);
+function loop(now){requestAnimationFrame(loop);if(!nhip(now,!!fly,!RM))return;{const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;if(!RM)updateCars(dt)}
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.d),e=ease(k);cam.position.lerpVectors(fly.fp,fly.tp,e);ctl.target.lerpVectors(fly.ft,fly.tt,e);if(k>=1)fly=null}
  ctl.update();if(!fly&&(curView==='toan-canh'||curView==='thinh-vuong')){const t=ctl.target,cx=Math.min(Math.max(t.x,TVC.x-140),TVC.x+140),cz=Math.min(Math.max(t.z,TVC.z-160),TVC.z+160);if(cx!==t.x||cz!==t.z){const dx=cx-t.x,dz=cz-t.z;t.x=cx;t.z=cz;cam.position.x+=dx;cam.position.z+=dz}}
  {const d=cam.position.distanceTo(ctl.target);S.fog.near=Math.max(1700,d*.9);S.fog.far=Math.max(3800,d*2.6)}orientRoadTags();R.render(S,cam);placeLabels();rose()}
