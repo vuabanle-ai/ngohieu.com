@@ -136,6 +136,7 @@ export function taoSaBan(box, H, o = {}) {
     const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 }); ten.position.set(gx, yS(n + 1, ma) + 14, gz); g.add(ten);
     T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
   }
+  const pTang = (ma, f) => ((H.toa[ma].vienT || []).find(x => x.t.includes(f)) || {}).p || T[ma].p;   // viền khối tầng f (khối đế rộng hơn tòa)
   // viền căn trên mặt sàn tầng đang cắt
   const venCan = new THREE.Group(); scene.add(venCan); const matVen = new THREE.LineBasicMaterial({ color: 0x1d2023, toneMapped: false, transparent: true, opacity: .75 });
 
@@ -184,13 +185,13 @@ export function taoSaBan(box, H, o = {}) {
     OP.style.transform = `matrix3d(${H8[0]},${H8[3]},0,${H8[6]},${H8[1]},${H8[4]},0,${H8[7]},0,0,1,0,${H8[2]},${H8[5]},0,1)`;
     const xong = OP.complete && OP.naturalWidth > 0; if (!xong) { OP.style.display = 'none'; return }
     // clip-path gán khi ảnh đã tải và đang hiện (Chrome không vẽ lại clip-path gán lúc phần tử còn ẩn)
-    const k = S.toa + '|' + S.f + '|' + u; if (opK !== k || OP.style.display === 'none') { OP.style.display = ''; opK = k; const det = a * e - b * d, ve = noRa(t.p, 2.5).map(([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det]);
+    const k = S.toa + '|' + S.f + '|' + u; if (opK !== k || OP.style.display === 'none') { OP.style.display = ''; opK = k; const det = a * e - b * d, ve = noRa(pTang(S.toa, S.f), 2.5).map(([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det]);
       OP.style.clipPath = 'none'; void OP.offsetWidth; OP.style.clipPath = `polygon(${ve.map(([x0, y0]) => `${x0.toFixed(1)}px ${y0.toFixed(1)}px`).join(',')})` } };
   const xepNhan = () => { if (!NN) return; const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f];
     if (!ds) { if (nhKhoa !== '') { NN.dat('', null); nhKhoa = '' } return }
     const k = [S.toa, S.f, S.ma, S.tap ? [...S.tap].join() : ''].join('|');
     if (k !== nhKhoa) { nhKhoa = k; NN.dat(k, ds.map(c => { const st = trangThai(c.ma), loc = !S.tap || S.tap.has(c.ma), x = (o.nhan && o.nhan(c.ma)) || {};
-      return { ma: c.ma, ten: c.ma, phu: x.phu || c.l || '', tt: st === 'na' ? '' : st, on: c.ma === S.ma, mo: !!S.tap && !loc, uu: c.ma === S.ma ? 9 : loc && S.tap ? 6 : st === 'con' ? 5 : st === 'check' ? 4 : 2, p: c.p } }), [t.p]) }
+      return { ma: c.ma, ten: c.ma, phu: x.phu || c.l || '', tt: st === 'na' ? '' : st, on: c.ma === S.ma, mo: !!S.tap && !loc, uu: c.ma === S.ma ? 9 : loc && S.tap ? 6 : st === 'con' ? 5 : st === 'check' ? 4 : 2, p: c.p } }), [pTang(S.toa, S.f)]) }
     const w = W(), h = Hh(), y = yS(S.f, S.toa) + cao(S.f, S.toa) + .1;
     NN.xep(p => { v3.set(p[0], y, p[1]).project(cam); return v3.z > 1 ? null : [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h] }) };
 

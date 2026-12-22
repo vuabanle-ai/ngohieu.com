@@ -1,6 +1,6 @@
 // Sa bàn 3D các khu chung cư Ecopark dựng từ bản vẽ vector chủ đầu tư (tools/ecopark-3d/vung.py): Onsen, Landmark, Sky Oasis, Sol Forest…
 // hinh-3d.json mang sẵn: tên tầng từng tòa (vung.toa[t].tang), mỗi căn { c, l, tt, th, sv, h, v, vt, tren?, f0? }, ảnh mặt bằng từng nhóm tầng (anh, ap).
-import { moTrang } from '/assets/trang-cc.js?v=15';
+import { moTrang } from '/assets/trang-cc.js?v=16';
 const so = v => v == null ? '' : String(v).replace('.', ',');
 const DAI = { B: 'Bắc', 'ĐB': 'Đông Bắc', 'Đ': 'Đông', 'ĐN': 'Đông Nam', N: 'Nam', TN: 'Tây Nam', T: 'Tây', TB: 'Tây Bắc' };
 const LOAI = l => /studio/i.test(l) ? 'Studio' : /penthouse/i.test(l) ? 'Penthouse' : (l.match(/^\d\s*PN/i) || [''])[0].replace(/\s/g, '').toUpperCase();
