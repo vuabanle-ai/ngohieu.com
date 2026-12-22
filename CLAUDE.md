@@ -1,5 +1,11 @@
 # ngohieu.com – ghi chú cho Claude
 
+## QUY TRÌNH BẮT BUỘC cho MỌI dự án (anh Hiếu nhắc 22/12/2026: "đọc kỹ link anh gửi, làm giống nhau, chỉn chu, không để anh phải góp ý sửa")
+1. Đọc HẾT tài liệu anh gửi trước khi dựng: mở mọi thư mục con trong link Drive (duyệt từng cấp bằng parentId, không tin truy vấn ancestors), xem mọi trang PDF, mọi ảnh; ghi danh sách tệp đã xem vào tools/<dự án>-nguon.json. Thiếu gì (mặt bằng tầng, tổng mặt bằng, mặt tiền, bảng hàng) thì tìm thêm trên web chính thức trước, rồi mới báo anh đúng thứ còn thiếu.
+2. Đối chiếu số liệu với tài liệu: số tòa, số tầng, tên tầng (12A, 15A…), mã căn, diện tích, vị trí tòa (tổng mặt bằng, OSM, ảnh vệ tinh), kiểu tầng thay đổi theo tầng (như Sky Forest SF2), khối đế, shop. Không có trong tài liệu thì không đoán.
+3. Làm ĐÚNG một mẫu chung: chung cư = trang-cc.js + sa-ban-cc.js (mẫu Lumière: vệ tinh, ranh đất, hồ xanh, mặt tiền ảnh thật, cắt tầng ốp mặt bằng CĐT, nhãn mã đủ tòa-tầng-căn + DT, thanh lọc căn, cột tầng có ô chọn tòa, tòa xung quanh tối màu, nút Toàn màn hình); thấp tầng = mẫu King Park / Noble Palace (3D vệ tinh, lô có mã + DT, nhà có mặt tiền). Trang khu nằm trong khu đô thị thì dựng đủ các tòa khác của khu. Thông tin dự án, SEO, tiện ích, ẩm thực như các dự án đã làm.
+4. Tự kiểm tra trước khi đẩy, không chờ anh: chụp iPad ngang 1104×829 và điện thoại; xem toàn cảnh, so với phối cảnh/ảnh thực tế của CĐT (hình dáng tòa, số tầng, vị trí), chọn từng tòa, chọn tầng đầu, tầng điển hình, tầng đặc biệt, chọn căn, lọc căn; không chồng chữ, không lệch, không trắng trơn. Sau khi đẩy, mở web thật kiểm tra lần nữa.
+
 ## Đa ngôn ngữ (Ẩm thực & Tiện ích)
 - Trang /am-thuc/ và /tien-ich/ có 5 thứ tiếng: Việt, English, 한국어, 中文, 日本語 (assets/ngon-ngu.js).
 - Khi chọn tiếng nước ngoài, mọi chữ phải ra đúng tiếng đó (anh Hiếu không muốn nửa Việt nửa ngoại). Chỉ tên quán và địa chỉ giữ tiếng Việt.
