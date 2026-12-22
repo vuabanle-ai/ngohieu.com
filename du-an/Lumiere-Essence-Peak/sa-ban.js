@@ -2,7 +2,8 @@
 // hinh-3d.json (tools/essence_peak_hinh.py): đơn vị mét, gốc ở giữa lô, trục x sang phải, z xuống dưới theo mặt bằng tổng thể (Bắc lệch 45 độ về bên trái). mb/*.webp: mặt bằng tầng của chủ đầu tư.
 import * as T from 'three';
 import '/assets/nhan-ngoai.js?v=7';
-import { taoKhu } from './khu.js?v=1';
+import { taoKhu } from './khu.js?v=2';
+import { taoQuanh } from '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=1';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(R)await chay();else await import('./sa-ban-2d.js?v=6');
@@ -38,6 +39,10 @@ const[nx0,nz0,nx1,nz1]=H.nen,qua=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]
  const c=document.createElement('canvas');c.width=512;c.height=232;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,232);x.filter='blur(6px)';x.fillStyle='#fff';x.fillRect(14,14,484,204);const am=new T.CanvasTexture(c);am.repeat.set(1/(u1-u0),1);am.offset.set(-u0/(u1-u0),0);
  const m=new T.Mesh(g,new T.MeshBasicMaterial({map:anh('nen.webp?v=1'),alphaMap:am,side:T.DoubleSide,transparent:true,depthWrite:false,toneMapped:false}));m.renderOrder=-7;sc.add(m)}
 const KHU=taoKhu({scene:sc,cam,r:R,can:()=>ve(),H:()=>map.clientHeight});
+// các tòa chung cư, khách sạn, văn phòng quanh dự án: khối 3D có nhãn, bấm vào hiện tên và lối mở sa bàn của tòa đó
+let QT=null;const NQ=[];taoQuanh({scene:sc,r:R,can:()=>ve(),ve:KHU.ve,nang:sun.position}).then(q=>{QT=q;for(const d of Object.values(q.da)){const b=document.createElement('button');b.type='button';b.className='lb qn';b.textContent=d.ten;b.onclick=()=>moQ(d);map.append(b);NQ.push({b,d,p:[d.x,d.h+20,d.z]});for(const t of d.toa){const e=document.createElement('span');e.className='lb qt';e.textContent=t.ten;map.append(e);NQ.push({b:e,d,t,p:[t.x,t.y,t.z]})}}ve()}).catch(e=>console.warn('các tòa quanh dự án',e));
+const theQ=document.createElement('div');theQ.id='tq';theQ.hidden=true;map.append(theQ);theQ.onclick=e=>{if(e.target.closest('button'))theQ.hidden=true};
+function moQ(d){theQ.innerHTML=`<b>${d.ten}</b><p>${d.mo}</p>${d.url?`<a class="nut" href="${d.url}">Mở sa bàn</a>`:''}<button type="button" aria-label="Đóng">×</button>`;theQ.hidden=false;const m=nho();den(d.x,d.z,S.d2?0:70,vuaK(m?230:330,m?300:270),d.ma==='ks'&&!S.d2?-1.15:oc.az,S.d2?.0001:Math.min(1.2,Math.max(.95,oc.ph)))}
 {const b=new T.Mesh(new T.PlaneGeometry(420,330),new T.ShadowMaterial({opacity:.3,depthWrite:false}));b.rotation.x=-Math.PI/2;b.position.set(0,.02,0);b.receiveShadow=true;b.renderOrder=-5;sc.add(b)}
 
 // ---------- dựng khối ----------
@@ -115,6 +120,7 @@ let bay=0;function den(x,z,y,d,az,ph,ngay){cancelAnimationFrame(bay);vt=null;con
 const vuaK=(w,h)=>{const a=Math.tan(cam.fov*Math.PI/360),W=map.clientWidth,tr=nho()?66:84;return Math.max(h/2/a,w/2/a/(W/map.clientHeight)/(1-tr/W))};
 function nhin(x=S.xem,ngay){S.xem=x;document.querySelectorAll('#ct [data-x]').forEach(b=>b.classList.toggle('on',b.dataset.x===x));const y=S.f?yS(S.f):0,D=S.d2,m=nho();
  if(x==='cl'){const v=KHU.khung,a=Math.tan(cam.fov*Math.PI/360),W=map.clientWidth/map.clientHeight,d=Math.max(v.h/2/a,v.w/2/a/W)*(D?1:1.08);den(v.x,v.z,0,d,Math.PI/2,D?.0001:.45,ngay)}
+ else if(x==='tq'){const D2=D;m?den(-165,40,D2?0:40,vuaK(620,1480),Math.PI/2,D2?.0001:.72,ngay):den(D2?-70:-45,D2?-60:-190,D2?0:40,vuaK(D2?1420:1480,D2?640:560),D2?0:.06,D2?.0001:1.12,ngay)}
  else if(x==='khu')den(D?0:8,0,0,vuaK(m?330:460,D?170:250),-.3,.85,ngay);
  else if(x==='all')den(0,S.f?-1:2,S.f?y:D?0:72,vuaK(m?S.f?200:228:S.f?222:215,S.f?118:m?196:232),S.f?0:-.36,S.f?.36:1.14,ngay);
  else{const c=toaM[x].c,L=S.ma&&S.f;den(c[0]+(L&&!m?17:0),c[1]+(L&&m?24:0),S.f?y:D?0:74,vuaK(S.f?m?92:106:m?92:105,S.f?m?88:98:190),S.f?0:x==='Y2'?-.5:.45,S.f?.26:1.16,ngay)}}
@@ -132,18 +138,19 @@ map.addEventListener('wheel',e=>{if(e.target.closest('#tg'))return;e.preventDefa
 C.addEventListener('contextmenu',e=>e.preventDefault());for(const k of['gesturestart','gesturechange'])map.addEventListener(k,e=>e.preventDefault(),{passive:false});C.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 function cham(e){const r=C.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,nb=S.f&&NN.tai(px,py);if(nb)return chon(nb,false);const rc=new T.Raycaster;rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);let h=null;
  for(const t of TK){const o=toaM[t];if(S.f){const k=rc.intersectObject(PH[t].n)[0];if(k&&(!h||k.distance<h.d))h={d:k.distance,t,f:S.f,x:k.point.x,z:k.point.z,g:.5}}const k=rc.intersectObject(o.tuong)[0];if(k&&(!S.f||k.point.y<yS(S.f))&&(!h||k.distance<h.d)){const n=k.face.normal;h={d:k.distance,t,f:Math.min(F1,Math.max(F0,Math.floor((k.point.y-H1)/HT)+F0)),x:k.point.x-n.x*.7,z:k.point.z-n.z*.7,g:2.5}}}
+ const q=QT&&QT.bam(rc);if(q&&(!h||q.d<h.d))return moQ(q.da);theQ.hidden=true;
  if(!h)return;const i=oTai(h.t,h.f,h.x,h.z,h.g);if(i<0)return;const ma=maO(h.t,h.f,i);if(ma)chon(ma,S.f!==h.f)}
 
 // ---------- nút trên sa bàn ----------
-$('ct').innerHTML='<button type="button" data-x="cl">Toàn khu Cổ Loa</button><button type="button" data-x="khu">Cả dự án</button><button type="button" data-x="all">Cả hai</button><button type="button" data-x="Y2">Peak I</button><button type="button" data-x="Y3">Peak II</button>';
+$('ct').innerHTML='<button type="button" data-x="cl">Toàn khu<span class="an"> Cổ Loa</span></button><button type="button" data-x="tq">Các tòa 3D</button><button type="button" data-x="khu" class="an">Cả dự án</button><button type="button" data-x="all">Cả hai</button><button type="button" data-x="Y2">Peak I</button><button type="button" data-x="Y3">Peak II</button>';
 const sv=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 {const x=document.createElement('div');x.id='xo';x.setAttribute('role','group');x.setAttribute('aria-label','Điều khiển góc nhìn');x.innerHTML=`<button type="button" id="k2" aria-label="Chuyển sang 2D">2D</button><button type="button" data-z=".74" aria-label="Phóng to">${sv('<path d="M12 5v14M5 12h14"/>')}</button><button type="button" data-z="1.35" aria-label="Thu nhỏ">${sv('<path d="M5 12h14"/>')}</button><button type="button" data-r="-1" class="r" aria-label="Xoay trái">${sv('<path d="M4 4v6h6"/><path d="M4.6 10A8 8 0 1 1 4 14"/>')}</button><button type="button" data-r="1" class="r" aria-label="Xoay phải">${sv('<path d="M20 4v6h-6"/><path d="M19.4 10A8 8 0 1 0 20 14"/>')}</button>`;map.append(x);
  x.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='k2')return kieu(!S.d2);const d=b.dataset;den(oc.g.x,oc.g.z,oc.g.y,oc.d*(+d.z||1),oc.az+(+d.r||0)*Math.PI/6,oc.ph)}}
-$('ct').onclick=e=>{const b=e.target.closest('button');if(!b)return;if((b.dataset.x==='khu'||b.dataset.x==='cl')&&S.f){S.f=S.ma=null;$('card').hidden=true;capNhat()}nhin(b.dataset.x);if(S.f)capNhat()};
+$('ct').onclick=e=>{const b=e.target.closest('button');if(!b)return;theQ.hidden=true;if(['khu','cl','tq'].includes(b.dataset.x)&&S.f){S.f=S.ma=null;$('card').hidden=true;capNhat()}nhin(b.dataset.x);if(S.f)capNhat()};
 const NH=[['Peak I',toaM.Y2.c,()=>S.f?yS(S.f)+5:DINH+14,'Y2'],['Peak II',toaM.Y3.c,()=>S.f?yS(S.f)+5:DINH+14,'Y3'],['Hồ trung tâm 32 ha',[192,79],()=>2],['Bể bơi ngoài trời',[(1735-1700)/H.kt,0],()=>2]].map(([s,p,y,t])=>{const b=document.createElement('span');b.className='lb'+(t?' t':'');b.textContent=s;map.append(b);return{b,p,y,t}});
 const DS=[];for(let f=F1;f>=F0;f--)if(f!==13)DS.push(f);
 const veTg=()=>{$('tg').innerHTML='<b>Tầng</b><button type="button" data-f="" class="ca">Cả tòa</button>'+DS.map(f=>{const c=Object.keys(Q.available).filter(m=>CAN[m]?.f===f&&hopL(m)).length,k=Object.keys(Q.check).filter(m=>CAN[m]?.f===f&&hopL(m)).length;return`<button type="button" data-f="${f}" aria-label="Tầng ${f}, ${c+k} căn">${f}${c+k?`<i${c?'':' class="c"'}>${c+k}</i>`:''}</button>`}).join('');};veTg();
-$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const cu=S.f;S.f=+b.dataset.f||null;S.ma=null;$('card').hidden=true;if(S.xem==='khu'||S.xem==='cl')S.xem='all';if(!cu||!S.f)nhin(S.xem);else den(oc.g.x,oc.g.z,yS(S.f),oc.d,oc.az,oc.ph);capNhat()};
+$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const cu=S.f;S.f=+b.dataset.f||null;S.ma=null;$('card').hidden=true;if(['khu','cl','tq'].includes(S.xem))S.xem='all';if(!cu||!S.f)nhin(S.xem);else den(oc.g.x,oc.g.z,yS(S.f),oc.d,oc.az,oc.ph);capNhat()};
 const v3=new T.Vector3;let truoc=0,giat=0;
 // mọi căn của tầng đều có nhãn ngoài mép tòa: mã đủ tòa-tầng-căn, diện tích, giá. Đang lọc thì chỉ căn khớp được tô màu, căn khác vẫn giữ nhãn nền trắng
 const NN=NhanNgoai.tao(map,{boQua:'.lb',xa:30,le:1,thuNho:70});let nhKey='';
@@ -156,7 +163,12 @@ function dungNhan(){const key=[S.f,S.toa,S.lan,S.ma,S.xem,Q.updated].join();if(k
 function xepNhan(){dungNhan();if(!S.f)return;const w=map.clientWidth,h=map.clientHeight,y=yS(S.f)+.1;NN.xep(p=>{v3.set(p[0],y,p[1]).project(cam);return v3.z>1?null:[(v3.x+1)/2*w,(1-v3.y)/2*h]})}
 function ve(){if(!xin)xin=requestAnimationFrame(t=>{xin=0;const x=t-truoc;truoc=t;if((ng.size||vt)&&x>1&&x<250){giat=x>34?giat+1:Math.max(0,giat-1);if(giat>14&&net>1){giat=0;net=Math.max(1,net-.5);R.setPixelRatio(net)}}
  const dq=oc.d*Math.tan(cam.fov*Math.PI/360)/Math.tan(17*Math.PI/180);KHU.cap(dq,dq>1150);R.render(sc,cam);const w=map.clientWidth,h=map.clientHeight;xepNhan(w,h);for(const n of NH){v3.set(n.p[0],n.y(),n.p[1]).project(cam);const an=dq>1150||v3.z>1||Math.abs(v3.x)>.97||Math.abs(v3.y)>.97||(n.t&&S.f&&S.xem!=='khu'&&oc.ph<.8)||(!n.t&&S.f&&oc.ph<.8);n.b.style.display=an?'none':'';if(!an)n.b.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-50%)`}
+ xepQ(dq,w,h);
  $('bac').querySelector('g').setAttribute('transform',`rotate(${-45+oc.az*180/Math.PI})`)})}
+// nhãn tòa quanh dự án: xa thì ghi tên dự án, gần thì ghi tên từng tòa; nhãn chạm nhau hay đè nút thì nhường nhãn gần hơn
+function xepQ(dq,w,h){const da=[];for(const n of NH)if(n.b.style.display!=='none'){const a=n.b.getBoundingClientRect(),k=map.getBoundingClientRect();da.push([a.left-k.left,a.top-k.top,a.right-k.left,a.bottom-k.top])}
+ const ds=[];for(const n of NQ){v3.set(...n.p);const kc=v3.distanceTo(cam.position)*(S.d2?dq/oc.d:1);v3.project(cam);const an=S.f||v3.z>1||Math.abs(v3.x)>1||Math.abs(v3.y)>1||(n.t?kc>620:kc<=560||kc>4200);n.b.style.display=an?'none':'';if(!an)ds.push([kc,n,(v3.x+1)/2*w,(1-v3.y)/2*h])}
+ ds.sort((a,b)=>a[0]-b[0]);for(let[,n,x,y]of ds){n.w=n.w||n.b.offsetWidth;const tr=78+n.w/2,ph=w-(y<310?66:8)-n.w/2;if(!n.t&&x>60&&x<w-20&&tr<ph)x=Math.min(ph,Math.max(tr,x));const o=[x-n.w/2,y-15,x+n.w/2,y+15];if(o[0]<76||o[2]>w-(y<310?62:6)||da.some(q=>q[0]<o[2]+4&&q[2]>o[0]-4&&q[1]<o[3]+3&&q[3]>o[1]-3)){n.b.style.display='none';continue}da.push(o);n.b.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}}
 let dau=true;new ResizeObserver(()=>{const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const k=nho()?33:42;cam.setViewOffset(w,h,-k,0,w,h);cam.updateProjectionMatrix();if(dau){dau=false;nhin(S.xem,true)}ve()}).observe(map);
 const lai=()=>{if(document.hidden)return;ng.clear();cancelAnimationFrame(xin);xin=0;R.shadowMap.needsUpdate=true;ve()};document.addEventListener('visibilitychange',lai);addEventListener('pageshow',lai);C.addEventListener('webglcontextrestored',()=>setTimeout(lai,50));
 document.fonts?.ready.then(()=>{nhKey='';ve()});

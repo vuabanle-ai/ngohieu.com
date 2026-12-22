@@ -11,7 +11,7 @@ const [[ga, gb], [gc, gd]] = GEO.A, det = ga * gd - gb * gc;
 const veKhu = (px, py) => { const u = px - GEO.b[0], v = py - GEO.b[1]; return [(gd * u - gb * v) / det - WK / 2, (-gc * u + ga * v) / det - HK / 2] };   // điểm ảnh z15 -> bản đồ khu
 const raAnh = (x, z) => { x += WK / 2; z += HK / 2; return [ga * x + gb * z + GEO.b[0] + GEO.X0 * 256, gc * x + gd * z + GEO.b[1] + GEO.Y0 * 256] };
 const m16 = (x, y) => [x / 1600 * WK - WK / 2, y / 1280 * HK - HK / 2];
-const DIEM = [['Lumière Essence Peak', 851, 426, 1], ['Lumière Prime Hills', 850, 143], ['Hồ trung tâm 32 ha', 675, 536], ['Trung tâm Triển lãm Quốc gia', 715, 835], ['Vincom Mega Mall', 960, 893], ['Đi sân bay Nội Bài', 1130, 70], ['Đi cầu Tứ Liên, Hồ Tây', 120, 1040], ['Phân khu Tinh Hoa', 700, 330], ['Phân khu Thịnh Vượng', 985, 300], ['Phân khu Cát Tường', 1180, 890]];
+const DIEM = [['Lumière Essence Peak', 851, 426, 1], ['Hồ trung tâm 32 ha', 675, 536], ['Trung tâm Triển lãm Quốc gia', 715, 835], ['Vincom Mega Mall', 960, 893], ['Đi sân bay Nội Bài', 1130, 70], ['Đi cầu Tứ Liên, Hồ Tây', 120, 1040], ['Phân khu Tinh Hoa', 700, 330], ['Phân khu Thịnh Vượng', 985, 300], ['Phân khu Cát Tường', 1180, 890]];
 
 function chuMacDinh(dong, o = {}) {
   dong = [].concat(dong); const h = 64, c = document.createElement('canvas'), x = c.getContext('2d'), f = `800 ${h * .6}px "Be Vietnam Pro",sans-serif`;
@@ -69,5 +69,5 @@ export function taoKhu({ scene, cam, r, can, H, chu = chuMacDinh }) {
   // ---- tên địa điểm, chỉ hiện khi nhìn từ xa; cỡ chữ cố định trên màn hình ----
   const TEN = DIEM.map(([t, x, y, chinh]) => { const s = chu([t], { cao: 1, nen: chinh ? 'rgba(227,27,35,.96)' : 'rgba(20,33,61,.86)' }), [i, j] = ve(...m16(x, y)); s.material.sizeAttenuation = false; s.userData = { ti: s.scale.x / s.scale.y, chinh }; s.position.set(i, chinh ? 190 : 4, j); if (chinh) { s.center.set(.5, 0); s.renderOrder = 12 } scene.add(s); s.visible = false; return s });
   const khung = (() => { const p = [m16(140, 80), m16(1380, 1120)].map(q => ve(...q)); return { x: (p[0][0] + p[1][0]) / 2, z: (p[0][1] + p[1][1]) / 2, w: Math.abs(p[0][1] - p[1][1]), h: Math.abs(p[0][0] - p[1][0]) } })();
-  return { khung, O, cap(kc, xa) { const h = H(), w = h * cam.aspect, z = 2 * Math.tan(cam.fov * Math.PI / 360) / h; for (const s of TEN) { s.visible = s.userData.chinh ? xa : kc > 1500 && (w >= 700 || kc < 4200); const y = (s.userData.chinh ? 34 : 25) * z; s.scale.set(y * s.userData.ti, y, 1) } veTinh() } };
+  return { khung, O, ve, cap(kc, xa) { const h = H(), w = h * cam.aspect, z = 2 * Math.tan(cam.fov * Math.PI / 360) / h; for (const s of TEN) { s.visible = s.userData.chinh ? xa : kc > 1500 && (w >= 700 || kc < 4200); const y = (s.userData.chinh ? 34 : 25) * z; s.scale.set(y * s.userData.ti, y, 1) } veTinh() } };
 }
