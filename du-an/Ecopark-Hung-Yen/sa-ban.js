@@ -3,7 +3,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=16').then(r => r.json());
+const D = await fetch('du-lieu.json?v=17').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 map.attributionControl.setPrefix(false);
@@ -29,10 +29,11 @@ D.toa.forEach(t => { if (!t.h || !t.h.length) return; const q = t.h.flatMap(h =>
 const TOA = L.layerGroup(D.toa.flatMap(t => {
   t.n = L.tooltip({ permanent: true, direction: 'center', className: 'to' + (t.x && !/Thủy Tiên/.test(t.t) ? '' : ' tg') + (t.vt.length ? ' co' : ''), interactive: true }).setLatLng(t.x || t.c).setContent(esc(t.t)).on('click', () => t.d3 ? location.href = t.d3 : moT(t));
   return [t.n, ...t.vt.map(([n, c]) => L.tooltip({ permanent: true, direction: 'center', className: 'to thap', interactive: true }).setLatLng(c).setContent(`${esc(t.t)}<b>${esc(n)}</b>`).on('click', () => t.d3 ? location.href = t.d3 + '#' + n : moT(t, n)))] })), TI = nhan(D.ti, 'ti'), RANH = L.layerGroup(KHU.map(k => k.p)), NH = L.layerGroup(KHU.map(k => k.n));
-// Khối tòa cao tầng nổi khối: chân tòa đúng vị trí, mái dời theo đúng hướng nghiêng của ảnh vệ tinh Esri ở khu đó (đông Ecopark: mái lệch đông-bắc 0,23 / 0,31 m mỗi mét cao, khớp mái tòa thật trên ảnh; tây: lên bắc 0,2 m/m)
+// Khối tòa cao tầng nổi khối: chân tòa đúng vị trí, mái dời theo đúng hướng nghiêng của ảnh vệ tinh Esri ở khu đó (đông Ecopark: mái lệch đông-bắc 0,23 / 0,31 m mỗi mét cao, khớp mái tòa thật trên ảnh; tây: ảnh gần thẳng đứng, tòa đặt theo mái nên mái giữ nguyên chỗ, chân dời xuống nam 0,07 m/m để thấy tường)
 map.createPane('khoi').style.zIndex = 380;
 const KHOI = L.layerGroup(D.toa.flatMap(t => (t.h || []).map(([ma, cao, p]) => ({ t, ma, cao, p }))).sort((a, b) => { const k = q => q.p.reduce((s, [y, x]) => s + y * .3055 + x * .216, 0) / q.p.length; return k(b) - k(a) }).flatMap(({ t, ma, cao, p }) => {
-  const [le, ln] = p[0][1] > 105.9272 ? [.2314, .3055] : [0, .2], d = cao * ln / 111320, e = cao * le / 111320 / Math.cos(p[0][0] * Math.PI / 180), m = p.map(([y, x]) => [y + d, x + e]), n = p.length, mo = () => t.d3 ? location.href = t.d3 + '#' + ma : moT(t, ma);
+  const T0 = p[0][1] > 105.9272, [le, ln] = T0 ? [.2314, .3055] : [0, .07], d = cao * ln / 111320, e = cao * le / 111320 / Math.cos(p[0][0] * Math.PI / 180), m = T0 ? p.map(([y, x]) => [y + d, x + e]) : p, n = p.length, mo = () => t.d3 ? location.href = t.d3 + '#' + ma : moT(t, ma);
+  if (!T0) p = p.map(([y, x]) => [y - d, x - e]);
   let A = 0; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; A += a[1] * b[0] - b[1] * a[0] }
   const mat = []; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], dx = b[1] - a[1], dy = b[0] - a[0], k = A > 0 ? 1 : -1, nx = dy * k, ny = -dx * k, l = Math.hypot(nx, ny) || 1; if ((ny * ln + nx * le) / l > .02) continue;
     const sang = .62 + .3 * nx / l; mat.push(L.polygon([a, b, m[(i + 1) % n], m[i]], { pane: 'khoi', color: `rgb(${Math.round(190 * sang)},${Math.round(118 * sang)},${Math.round(86 * sang)})`, weight: .5, fillColor: `rgb(${Math.round(236 * sang)},${Math.round(156 * sang)},${Math.round(112 * sang)})`, fillOpacity: 1 }).on('click', mo)) }
@@ -45,7 +46,7 @@ NHA.createTile = function (c) {
   const g = t.getContext('2d'), z = c.z, n = 256 * 2 ** z, X = c.x * 256, Y = c.y * 256, px = ([la, lo]) => { const s = Math.sin(la * Math.PI / 180); return [((lo + 180) / 360 * n - X) * r, ((.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n - Y) * r] };
   const nw = map.unproject([X - 40, Y - 40], z), se = map.unproject([X + 296, Y + 296], z); g.lineJoin = 'round';
   for (const o of NHD) { if (o.b[0] > nw.lat || o.b[2] < se.lat || o.b[1] > se.lng || o.b[3] < nw.lng) continue;
-    const [le, ln] = o.p[0][1] > 105.9272 ? [.2314, .3055] : [0, .2], d = o.h * ln / 111320, e = o.h * le / 111320 / .9338, A = o.p.map(px), M = o.p.map(([y, x]) => px([y + d, x + e])), k = A.length;
+    const T0 = o.p[0][1] > 105.9272, [le, ln] = T0 ? [.2314, .3055] : [0, .07], d = o.h * ln / 111320, e = o.h * le / 111320 / .9338, A = T0 ? o.p.map(px) : o.p.map(([y, x]) => px([y - d, x - e])), M = T0 ? o.p.map(([y, x]) => px([y + d, x + e])) : o.p.map(px), k = A.length;
     let S = 0; for (let i = 0; i < k; i++) { const a = A[i], b = A[(i + 1) % k]; S += a[0] * b[1] - b[0] * a[1] }
     for (let i = 0; i < k; i++) { const a = A[i], b = A[(i + 1) % k], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = (S > 0 ? dy : -dy) / l, ny = (S > 0 ? -dx : dx) / l; if (ny * -ln + nx * le > .02) continue;
       const sg = .62 + .3 * nx; g.fillStyle = `rgb(${236 * sg | 0},${214 * sg | 0},${188 * sg | 0})`; g.strokeStyle = `rgba(120,90,60,.6)`; g.lineWidth = .6 * r; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...M[(i + 1) % k]); g.lineTo(...M[i]); g.closePath(); g.fill(); g.stroke() }
@@ -155,7 +156,7 @@ function g3Tat() { $('#g3').hidden = true; $('#b3').classList.remove('on'); $('#
 async function g3Bat() {
   pcTat(); $('#g3').hidden = false; $('#b3').classList.add('on'); $('#b3').setAttribute('aria-pressed', true); $('#mo').hidden = true;
   if (G3) return;
-  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=22'), fetch('toan-khu-3d.json?v=3').then(r => r.json())]);
+  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=22'), fetch('toan-khu-3d.json?v=4').then(r => r.json())]);
   try {
     G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng và nhà thấp tầng trên ảnh vệ tinh', nha: 'nha-thap.json?v=1', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
       vt: [[15, 3, -4, 6], [17, 5, -2, 4]],

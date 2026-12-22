@@ -18,7 +18,12 @@ for t in D['toa']:
         for ma,T in H['toa'].items():
             c=T.get('cao') or H['tang'].get('caoT',{}).get(ma)
             cao=round(sum(c) if c else T['n']*3.3+2.4,1)
-            P=gon(T['vien'],.6)
+            # khối 2.5D = hợp mọi kiểu tầng của tòa (vien + vienT, bỏ khối đế kd): tòa đổi kiểu tầng như Sky Forest SF2, tòa giật cấp như SF1
+            from shapely.geometry import Polygon as _P
+            from shapely.ops import unary_union as _U
+            _u=_U([_P(T['vien']).buffer(0)]+[_P(v['p']).buffer(0) for v in T.get('vienT',[]) if not v.get('kd')]).buffer(1.5,join_style=2).buffer(-1.5,join_style=2)
+            if _u.geom_type!='Polygon': _u=max(_u.geoms,key=lambda g:g.area)
+            P=gon([list(c) for c in _u.simplify(.4).exterior.coords[:-1]],.6)
             t['h'].append([ma,cao,[[round(lat(ty-y*KM),7),round(lng(tx+x*KM),7)] for x,y in P]])
         t['d3']=d3
     elif i in OSM:
