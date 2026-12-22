@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:06 22/12/2026",
+"updated": "16:41 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1892,7 +1892,6 @@
 "AS80-22": {
 "src": [
 "KHP",
-"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -1907,10 +1906,6 @@
 },
 {
 "src": "KHP",
-"gia": 5949120295
-},
-{
-"src": "Novasky",
 "gia": 5949120295
 }
 ]
@@ -4786,7 +4781,6 @@
 "TL15-73": {
 "src": [
 "KHP",
-"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -4801,10 +4795,6 @@
 },
 {
 "src": "VSR",
-"gia": 6824265904
-},
-{
-"src": "Novasky",
 "gia": 6824265904
 }
 ]
