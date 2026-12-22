@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:16 22/12/2026",
+"updated": "09:36 22/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -5123,21 +5123,6 @@
 "tts": 21357000000,
 "vay": 24000000000
 }
-},
-"ĐLBM-267": {
-"src": [
-"Tân Thời Đại"
-],
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "401,30",
-"tcbg": "Thô",
-"huong": "Đông Bắc",
-"bg": {
-"tts": 21086000000,
-"vay": 22799000000
-},
-"quy": "Độc quyền Tân Thời Đại"
 },
 "ĐLBM-275": {
 "src": [
@@ -16062,6 +16047,12 @@
 "dt": "110.0",
 "gia": 27472474092,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-267": {
+"loai": "Shophouse",
+"dt": "110.0",
+"since": "22/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-29": {
