@@ -138,7 +138,7 @@ const KHAC = (t, f) => t === 'VP' ? 'Tòa văn phòng cho thuê, chưa có mặt
  : f === 1 ? 'Tầng 1 tòa SOHO là sảnh và tiện ích nội khu.' : f === 25 ? 'Tầng 25 tòa SOHO là tầng tiện ích trên cao (bể bơi, quầy bar, phòng tiệc).' : `Tầng ${f} tòa SOHO chưa có mặt bằng công bố (căn hộ bắt đầu từ tầng 7). Trang không vẽ đoán.`;
 // Quỹ căn chuyển nhượng: chưa có bảng hàng (CHECK ĐL HUONG chưa có tab). Có quy-hang.json (mã T1-08-03) thì căn tự tô màu.
 moTrang({ hinh: 'hinh-3d.json?v=4', quy: 'quy-hang.json', dau: 'T1', TEN, ten3d: 'Sa bàn 3D Heritage West Lake: tòa T1, tòa SOHO, tòa văn phòng trên ảnh vệ tinh',
- ghiChu: 'Mặt ngoài, khối đế, giàn mái vàng theo phối cảnh và ảnh chụp chủ đầu tư (minh họa). Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
+ ghiChu: 'Khung căn theo mặt bằng chủ đầu tư; vị trí tòa, chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: 'Loại căn, DTSD / DTXD (m²) in trên sơ đồ:',
  can: (t, f, u, n) => { const l = t === 'T1' && n.mb === 't1-b' && u.c === '01' && f <= 6 ? '2PN+/A2' : u.l, [sd, xd] = DT[t][l] || [];
    return { ma: `${t}-${String(f).padStart(2, '0')}-${u.c}`, l, sd, xd, dsc: sd ? `${sd} / ${xd} m²` : '', dl: [['DTSD (thông thủy)', sd ? sd + ' m²' : 'Sơ đồ không ghi'], ['DTXD (tim tường)', xd ? xd + ' m²' : 'Sơ đồ không ghi']] } },
