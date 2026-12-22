@@ -83,7 +83,21 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
   const nap = (u, f) => tex.load(u, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); f(t); can() });
   nap('nen-tmb-nho.jpg', t => { nenM.map = t; nenM.needsUpdate = true; if (!nhe) nap('nen-tmb.jpg', t2 => { nenM.map = t2; nenM.needsUpdate = true; t.dispose() }) });
   const dn = chuNam('ĐƯỜNG NGUYỄN TRÃI', 120); dn.position.set(0, .4, -HK.nen.h / 2 + 26); scene.add(dn); const nam = [dn];
-  [[-110, 4], [92, 2]].forEach(([x, z]) => { const t = chuNam('TRƯỜNG HỌC', 46); t.position.set(x, .5, z + 24); scene.add(t); nam.push(t) });
+  [[-109.8, -19.9], [94.4, -22.2]].forEach(([x, z]) => { const t = chuNam('TRƯỜNG HỌC', 46); t.position.set(x, .5, z); scene.add(t); nam.push(t) });   // hai khối mái trắng giữa vườn cây
+
+  // 8 tòa giai đoạn sau, chưa xây: khối kính trong suốt để khách thấy tầm nhìn từ L1, L2. Viền mái dò trên tổng mặt bằng (pixel ảnh 4096 × 3311);
+  // chiều cao minh họa 36 tầng (dự án 35 – 46 tầng), chưa có số tầng từng tòa.
+  const KINH = [[[520,530],[700,530],[700,980],[1280,980],[1280,1150],[520,1150]], [[1080,525],[1690,525],[1690,1180],[1500,1180],[1500,700],[1080,700]],
+    [[510,1810],[1220,1810],[1220,1965],[700,1965],[700,2215],[510,2215]], [[510,2405],[700,2405],[700,2650],[1195,2650],[1195,2810],[510,2810]], [[1410,2190],[1600,2190],[1600,2875],[1410,2875]],
+    [[2355,1855],[2885,1855],[2885,2050],[2355,2050]], [[2220,2340],[2420,2340],[2420,2880],[2220,2880]],
+    [[3150,1875],[3315,1875],[3315,2715],[3115,2715],[3115,2810],[2640,2810],[2640,2555],[3005,2555],[3005,2470],[3150,2470]]];
+  const kinhM = new THREE.MeshLambertMaterial({ color: 0xa9d8ec, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide }),
+    vienM = new THREE.LineBasicMaterial({ color: 0xeaf7ff, transparent: true, opacity: .75, depthWrite: false }), sanM = new THREE.LineBasicMaterial({ color: 0xd7eef8, transparent: true, opacity: .3, depthWrite: false });
+  const kinh = new THREE.Group(); scene.add(kinh); const CK = caoDo(37);
+  for (const q of KINH) { const p = q.map(([u, v]) => [u / 4096 * HK.nen.w - HK.nen.w / 2, v / 3311 * HK.nen.h - HK.nen.h / 2]), g = dung(p, CK);
+    const m = new THREE.Mesh(g, kinhM); m.renderOrder = 5; kinh.add(m); const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), vienM); e.renderOrder = 6; kinh.add(e);
+    const vong = new THREE.BufferGeometry().setFromPoints([...p, p[0]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
+    for (let f = 6; f < 37; f += 5) { const l = new THREE.Line(vong, sanM); l.position.y = caoDo(f); l.renderOrder = 6; kinh.add(l) } }
 
   const mat = vanMat(r), T = {}, tam = [], nhan = []; let day = null;
   const mTop = new THREE.MeshLambertMaterial({ color: 0xffffff }), mSide = new THREE.MeshLambertMaterial({ map: mat });
