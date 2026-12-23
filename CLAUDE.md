@@ -346,6 +346,7 @@
 - Đang dùng: The CityOn (nút "Cả khu Vin 2, Vin 3"), Masteri Grand Coast, Lumière Ocean Crest, The Parkland, sa bàn Ocean Park 2 và Ocean Park 3 (`chung-cu.js` dùng chung). Dự án chung cư mới ở Vin 2, Vin 3 thì thêm vào tool này.
 - Masteri Era Landmark: viền dò theo hình in trên mặt bằng Ocean Park 3 (10 hình, khớp số tòa công bố); chưa có tổng mặt bằng chủ đầu tư nên chỉ ghi số thứ tự, không ghi tòa nào thuộc The Spark, The Vision, The Flow. Trang này chưa có sa bàn riêng.
 - The CityOn: căn đã bán và 3 tòa sắp mở bán ốp mặt tiền minh họa của The Parkland (cùng MIK Group); có phối cảnh tòa thì thay.
+- Phối cảnh tổng mặt bằng từng dự án chung cư ốp đúng khu đất trong nen-cc.js (anh Hiếu yêu cầu 23/12/2026 "cập nhật sa bàn các dự án chung cư vào"): `quanh/phoi-canh-cc.json` dựng bằng `python3 tools/phoi_canh_cc.py` (The CityOn, The Parkland cắt theo `nen.cat`, Masteri Grand Coast cắt khối 7 tòa, Lumière SpringBay, Ocean Crest ảnh đã tách nền; phép đặt lấy từ trang từng dự án). Trang đã tự vẽ nền dự án mình thì truyền `bo: [tên]` cho nenVin2. Masteri Trinity Square, Masteri Era Landmark chưa có phối cảnh chủ đầu tư nên chưa ốp.
 
 ## Mặt bằng khu phải cắt sát ranh, ngoài ranh là ảnh vệ tinh (anh Hiếu yêu cầu 23/12/2026: "cắt các phần thừa đi, gắn với ảnh vệ tinh")
 - Tổng mặt bằng ốp lên sa bàn không để lộ lề giấy trắng: ngoài ranh khu là trong suốt để thấy ảnh vệ tinh. Dự án mới làm vậy ngay từ đầu.
