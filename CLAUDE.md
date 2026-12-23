@@ -356,3 +356,9 @@
 
 ## Lumière Ocean Crest: thanh lọc căn như Masteri Grand Coast (anh Hiếu yêu cầu 23/12/2026: "cập nhật tiện ích giống nhau")
 - Chưa có bảng hàng từng căn nên thanh lọc chạy trên đủ 979 căn của mat-bang.json (R1 500, R2 479; `tatCa` trong sa-ban.js), có thêm mục Tòa, Diện tích (`them: ['toa','dt']`); căn chưa có giá ghi "Hỏi giá". Khi quy-hang.json có từ 5 căn còn hàng/check trở lên thì tự chuyển sang lọc theo bảng hàng như Grand Coast.
+
+## Vinhomes Grand Park: mã căn thấp tầng (anh Hiếu yêu cầu 23/12/2026: "mã căn của anh đâu, thông tin căn")
+- Sa bàn thấp tầng nào cũng phải có mã căn + diện tích trên từng lô, bấm lô ra thẻ thông tin, tìm được theo mã. Không đăng lô trống mã.
+- `lo.json` (873 lô: đủ 849 căn The Manhattan Glory, 24 căn The Manhattan ven sông M1-02…06, V3-59…99) dựng bằng `python3 tools/grand-park/build.py` từ các tệp chép tay cùng thư mục. Nguồn: tổng mặt bằng chủ đầu tư "TMB-fullsize.pdf" (12.521 × 7.468 px) trên grandpark-vinhomes.com/mat-bang-layout-manhattan-glory/; đã kiểm: 480 shophouse khớp số công bố, số nhà từng đường liên tục, không trùng.
+- Mẫu nhà shophouse ghi mẫu gốc (M-04-LK), không ghi hậu tố G, L, M. Phần còn lại của The Manhattan (khoảng 520 căn) CHƯA có bản vẽ nét: mới tìm được bản 1.140 px không đọc được số, không điền đoán.
+- Có bảng hàng thì ghi quy-hang.json theo mã (`"M4-33": {tt, gia}`): lô tự tô màu, hiện giá.

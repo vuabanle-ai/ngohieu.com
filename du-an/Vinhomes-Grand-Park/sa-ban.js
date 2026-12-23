@@ -1,5 +1,6 @@
 // Sa bàn Vinhomes Grand Park (Quận 9): 71 tòa căn hộ và 3 phân khu thấp tầng trên tổng mặt bằng CĐT ghép ảnh vệ tinh.
 // du-lieu.json: khu[] (phân khu căn hộ), thap[] (phân khu thấp tầng, p = các ranh), toa[] (m = mã, k = phân khu, f = số tầng hoặc 0 nếu chưa rõ, p = đường bao), nen = 4 góc ảnh nen-tmb.webp, moc = nhãn.
+// lo.json: từng lô thấp tầng [mã căn, loại S|B|D|L|P, diện tích đất m², mẫu nhà, 8 số khung], dựng bằng tools/grand-park/build.py; lô nào quy-hang.json có mã thì tô màu và hiện giá.
 // Đơn vị mét quanh gốc 10,84 B / 106,84 Đ; x hướng Đông, y hướng Nam.
 // quy-hang.json: {"cap_nhat":"dd/mm/yyyy","can":{"OS1-12.05":{"tt":"con|check|ban","gia":5200,"dt":54,"loai":"1PN+"}}} – mã căn = mã tòa + "-" + tầng.số căn; gia tính theo triệu. Không đưa tên đại lý.
 import * as THREE from 'three';
@@ -7,11 +8,17 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tai = (u, o) => fetch(u, o).then(r => r.json());
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=4'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
+const [D, LM, Q] = await Promise.all([tai('du-lieu.json?v=4'), tai('lo.json?v=1'), tai('quy-hang.json', { cache: 'no-cache' }).catch(() => ({}))]);
 const quy = Q.can || {}, ST = { con: ['Còn hàng', '#16a34a'], check: ['Check admin', '#eab308'], ban: ['Đã bán', '#9ca3af'] };
 const gia = v => !v ? 'Liên hệ' : v >= 1000 ? (v / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ' : v + ' tr';
 const KHU = Object.fromEntries([...D.khu, ...D.thap].map(k => [k.id, k])), HT = 3.2, MD = { rainbow: 28, origami: 26, beverly: 28 };
-const S = { toa: null, khu: null, d2: false, vt: false };
+const LOAI = { S: ['Shophouse', '#8cc0ea'], B: ['Boutique villa', '#6fc0b0'], D: ['Biệt thự đơn lập', '#e98787'], L: ['Biệt thự song lập', '#c9dc8c'], P: ['Biệt thự độc bản ven sông', '#f0a469'] };
+const CAN = LM.map(([ma, l, dt, mau, p]) => { const q = [0, 2, 4, 6].map(i => [p[i], p[i + 1]]), d = (a, b) => [b[0] - a[0], b[1] - a[1]]; let u = d(q[0], q[1]), v = d(q[0], q[3]); if (l === 'S' || Math.hypot(...u) < Math.hypot(...v)) [u, v] = [v, u];
+  return { ma, l, dt, mau, p: q, c: [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2], dai: Math.hypot(...u), rong: Math.hypot(...v), u, v, k: /^M1-|^V3-[5-9][13579]$/.test(ma) ? 'manhattan' : 'glorytt', q: quy[ma] } }), MACAN = new Map(CAN.map(c => [c.ma.replace(/[^A-Z0-9]/gi, '').toUpperCase(), c]));
+{ // lô cũ chưa có mã nằm trong vùng đã có mã thì bỏ
+  const gan = (x, y) => y > 335 || (x > 640 && y > 255) || CAN.some(c => c.k === 'manhattan' && Math.hypot(c.c[0] - x, c.c[1] - y) < 12);
+  for (const k in D.lo) D.lo[k] = D.lo[k].filter(p => !gan((p[0] + p[4]) / 2, (p[1] + p[5]) / 2)); D.vach = D.vach.filter(p => !gan((p[0] + p[2]) / 2, (p[1] + p[3]) / 2)) }
+const S = { can: null, toa: null, khu: null, d2: false, vt: false };
 
 /* ---------- cảnh ---------- */
 const view = $('#view'), cv = $('#cv'), nhe = matchMedia('(max-width:820px)').matches;
@@ -43,8 +50,11 @@ TMB = tam4(D.nen, bd, -50, true); sc.add(TMB);
 const NET = new THREE.Group(), LO = new THREE.Group(); sc.add(NET, LO); LO.visible = false;
 D.manh.forEach((e, i) => new THREE.TextureLoader().load(e.f + '?v=1', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; NET.add(tam4(e.q, t, -49 + i * .1, true)); ve() }));
 { const net = []; for (const [k, c] of [['xanh', '#8cc0ea'], ['ngoc', '#6fc0b0'], ['do', '#e98787'], ['luc', '#c9dc8c']]) { const v = [], n = []; D.lo[k].forEach(p => { const i = v.length / 3; for (let j = 0; j < 8; j += 2) { v.push(p[j], 0, p[j + 1]); net.push(p[j], 0, p[j + 1], p[(j + 2) % 8], 0, p[(j + 3) % 8]) } n.push(i, i + 1, i + 2, i, i + 2, i + 3) }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(n); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = -47; LO.add(m) }
+  for (const l in LOAI) for (const tt of ['', 'con', 'check', 'ban']) { const v = [], n = []; CAN.filter(c => c.l === l && (c.q ? ST[c.q.tt] ? c.q.tt : 'check' : '') === tt).forEach(c => { const i = v.length / 3; c.p.forEach((a, j) => { const b = c.p[(j + 1) % 4]; v.push(a[0], 0, a[1]); net.push(a[0], 0, a[1], b[0], 0, b[1]) }); n.push(i, i + 1, i + 2, i, i + 2, i + 3) }); if (!n.length) continue;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(n); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: tt ? ST[tt][1] : LOAI[l][1], side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = -47; LO.add(m) }
   D.vach.forEach(p => net.push(p[0], 0, p[1], p[2], 0, p[3])); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(net, 3)); const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#4d6377', transparent: true, opacity: .8, depthWrite: false })); l.renderOrder = -46; LO.add(l) }
-function nenNet(d) { NET.visible = !S.vt; LO.visible = !S.vt && d < 1700; ctl.minDistance = S.vt ? 150 : 380 } // bản vẽ chỉ nét tới mức này, gần hơn thì xem vệ tinh
+function nenNet(d) { NET.visible = !S.vt; LO.visible = !S.vt && d < 1700; ctl.minDistance = S.vt ? 150 : 90 }
+const VCH = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#c8101a', depthTest: false })); VCH.visible = false; VCH.renderOrder = 5; const NCH = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#ffe14d', side: THREE.DoubleSide, transparent: true, depthWrite: false })); NCH.visible = false; NCH.renderOrder = -45; sc.add(NCH, VCH);
 const bong = new THREE.Mesh(new THREE.PlaneGeometry(3200, 2600), new THREE.ShadowMaterial({ opacity: .3, depthWrite: false })); bong.rotation.x = -Math.PI / 2; bong.position.set(150, .1, 0); bong.receiveShadow = true; bong.renderOrder = -40; sc.add(bong);
 
 /* ---------- tòa ---------- */
@@ -76,6 +86,16 @@ function datNhan() { const W = view.clientWidth, H = view.clientHeight, d = cam.
     if (hien) { l.w ||= l.b.offsetWidth || 60; const a = [x - l.w / 2 - 3, y - 14, x + l.w / 2 + 3, y + 14]; if (!chon && o.some(q => a[0] < q[2] && a[2] > q[0] && a[1] < q[3] && a[3] > q[1])) hien = false; else o.push(a) }
     l.b.style.visibility = hien ? '' : 'hidden'; if (hien) l.b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)` } }
 
+/* mã căn, diện tích in nằm trên từng lô, to nhỏ theo bản đồ */
+const chu = document.createElement('canvas'), cg = chu.getContext('2d'); chu.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; nhan.before(chu);
+function datChu() { const W = view.clientWidth, H = view.clientHeight, r = ren.getPixelRatio(); if (chu.width !== Math.round(W * r)) chu.width = Math.round(W * r); if (chu.height !== Math.round(H * r)) chu.height = Math.round(H * r); cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, chu.width, chu.height); if (S.vt || !LO.visible) return;
+  const cx = (x, z) => { v3.set(x, .2, z).project(cam); return [(v3.x + 1) * W / 2 * r, (1 - v3.y) * H / 2 * r, v3.z] }; cg.textAlign = 'center'; cg.textBaseline = 'middle';
+  for (const c of CAN) { const o = cx(...c.c); if (o[2] > 1 || o[0] < -60 || o[1] < -60 || o[0] > chu.width + 60 || o[1] > chu.height + 60) continue;
+    const a = cx(c.c[0] + c.u[0] / c.dai, c.c[1] + c.u[1] / c.dai), b = cx(c.c[0] + c.v[0] / c.rong, c.c[1] + c.v[1] / c.rong); let A = [a[0] - o[0], a[1] - o[1]], B = [b[0] - o[0], b[1] - o[1]];
+    const co = Math.min(c.dai * .9 / (c.ma.length * .64), c.rong * (c.q ? .26 : .34), 3.4), cao = co * Math.min(Math.hypot(...A), Math.hypot(...B)); if (cao < 3.8 * r) continue;
+    if (A[0] < -Math.abs(A[1]) * .2 || (Math.abs(A[0]) <= Math.abs(A[1]) * .2 && A[1] > 0)) A = [-A[0], -A[1]]; if (A[0] * B[1] - A[1] * B[0] < 0) B = [-B[0], -B[1]];
+    const f = co / 20; cg.setTransform(A[0] * f, A[1] * f, B[0] * f, B[1] * f, o[0], o[1]); cg.fillStyle = c.q && c.q.tt !== 'check' && c !== S.can ? '#fff' : '#16202c'; cg.font = '800 20px "Be Vietnam Pro",system-ui,sans-serif'; const g3 = c.q && c.q.tt !== 'ban'; cg.fillText(c.ma, 0, g3 ? -20 : -11); cg.font = '600 17px "Be Vietnam Pro",system-ui,sans-serif'; cg.fillText(c.dt + ' m²', 0, g3 ? 1 : 12); if (g3) cg.fillText(gia(c.q.gia), 0, 21) } }
+
 /* ---------- máy quay ---------- */
 let can = true, bay = null; function ve() { can = true }
 function co() { const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ve() }
@@ -86,11 +106,14 @@ function toi(x, z, r, nhanh) { const a = Math.min(1, cam.aspect), d = Math.min(5
   bay = { t0: ctl.target.clone(), p0: cam.position.clone(), t1, p1, s: performance.now() } }
 const toanCanh = n => toi(150, 10, cam.aspect < 1 ? 1080 : 830, n);
 ctl.addEventListener('change', ve); ctl.addEventListener('start', () => bay = null);
-function lap() { requestAnimationFrame(lap); if (document.hidden) return; if (bay) { const k = Math.min(1, (performance.now() - bay.s) / 700), e = 1 - (1 - k) ** 3; ctl.target.lerpVectors(bay.t0, bay.t1, e); cam.position.lerpVectors(bay.p0, bay.p1, e); if (k === 1) bay = null; can = true } ctl.update(); if (can) { can = false; ren.render(sc, cam); datNhan() } }
+function lap() { requestAnimationFrame(lap); if (document.hidden) return; if (bay) { const k = Math.min(1, (performance.now() - bay.s) / 700), e = 1 - (1 - k) ** 3; ctl.target.lerpVectors(bay.t0, bay.t1, e); cam.position.lerpVectors(bay.p0, bay.p1, e); if (k === 1) bay = null; can = true } ctl.update(); if (can) { can = false; ren.render(sc, cam); datNhan(); datChu() } }
 
 /* ---------- chọn ---------- */
-const card = $('#card'), dong = () => { card.style.display = 'none'; if (S.toa) { S.toa.mT.color.copy(S.toa.c1); S.toa.mB.color.copy(S.toa.c2); S.toa.n.b.classList.remove('on') } S.toa = null; veToa(); ve() };
+const card = $('#card'), dong = () => { card.style.display = 'none'; S.can = null; VCH.visible = NCH.visible = false; if (S.toa) { S.toa.mT.color.copy(S.toa.c1); S.toa.mB.color.copy(S.toa.c2); S.toa.n.b.classList.remove('on') } S.toa = null; veToa(); ve() };
 const the = (ten, phu, hang, them = '') => { card.innerHTML = `<div class="hd"><div><h2>${esc(ten)}</h2><div>${esc(phu)}</div></div><button class="x" type="button" aria-label="Đóng">×</button></div><div class="bd"><dl>${hang.filter(h => h[1]).map(h => `<dt>${esc(h[0])}</dt><dd>${esc(h[1])}</dd>`).join('')}</dl>${them}<a class="tv" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi quỹ căn qua Zalo</a></div>`; card.style.display = 'block'; card.querySelector('.x').onclick = dong };
+function chonCan(c, bayToi) { dong(); S.can = c; S.khu = c.k; const v = c.p.flatMap(p => [p[0], .6, p[1]]); VCH.geometry.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); NCH.geometry.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); NCH.geometry.setIndex([0, 1, 2, 0, 2, 3]); VCH.geometry.computeBoundingSphere(); NCH.geometry.computeBoundingSphere(); VCH.visible = NCH.visible = true;
+  the('Căn ' + c.ma, LOAI[c.l][0] + ' · ' + KHU[c.k].ten, [['Mã căn', c.ma], ['Diện tích đất', c.dt + ' m²'], ['Loại hình', LOAI[c.l][0]], ['Mẫu nhà', c.mau], ['Phân khu', KHU[c.k].ten], ['Tình trạng', c.q ? (ST[c.q.tt] || ST.check)[0] : 'Hàng chuyển nhượng, chưa có trong bảng hàng'], ['Giá', c.q && c.q.tt !== 'ban' ? gia(c.q.gia) : '']]); if (bayToi) toi(c.c[0], c.c[1], 60); ve() }
+const dat0 = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), loTai = () => { if (!LO.visible || !ray.ray.intersectPlane(dat0, v3)) return null; const x = v3.x, y = v3.z; return CAN.find(c => Math.hypot(c.c[0] - x, c.c[1] - y) < 26 && c.p.reduce((t, a, i) => { const b = c.p[(i + 3) % 4]; return (a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0] ? !t : t }, false)) || null };
 const canToa = m => Object.entries(quy).filter(([c]) => c.startsWith(m + '-'));
 const bangCan = m => { const r = canToa(m); return r.length ? `<table class="tbl" style="margin-top:12px"><tbody>${r.map(([c, q]) => `<tr><td><b>${esc(c)}</b><br>${esc([q.loai, q.dt && q.dt + ' m²'].filter(Boolean).join(', '))}</td><td>${esc((ST[q.tt] || ST.check)[0])}<br>${q.tt === 'ban' ? '' : esc(gia(q.gia))}</td></tr>`).join('')}</tbody></table>` : '' };
 function chonToa(t, dung) { if (S.toa) dong(); const k = KHU[t.k]; S.toa = t; t.c1 = t.mT.color.clone(); t.c2 = t.mB.color.clone(); t.mT.color.set('#e31b23'); t.mB.color.set('#ff9a94'); t.n.b.classList.add('on'); if (S.khu !== t.k) { S.khu = t.k; veCao() } the(t.ten, k.ten, [['Số tầng', t.f ? t.f + ' tầng' : k.tang + ' (cả phân khu)'], ['Diện tích căn', k.dt], ['Giá tham khảo', k.gia], ['Bàn giao', k.bg], ['Tình trạng', k.tt]], bangCan(t.m)); veToa(); if (!dung) toi(t.c[0], t.c[1], 290); ve() }
@@ -98,7 +121,7 @@ function chonKhu(id) { const k = KHU[id], thap = !!k.p; dong(); S.khu = id; D.th
   if (thap) { const q = k.p.flat(), x = q.map(p => p[0]), y = q.map(p => p[1]), m = a => (Math.min(...a) + Math.max(...a)) / 2; toi(m(x), m(y), Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * .55); the(k.ten, 'Phân khu thấp tầng', [['Loại hình', k.loai], ['Kiến trúc', k.kt], ['Diện tích', k.dt]]) } else toi(k.c[0], k.c[1], k.r); ve() }
 const ray = new THREE.Raycaster(); let xuong = null;
 cv.addEventListener('pointerdown', e => xuong = [e.clientX, e.clientY]);
-cv.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 7) return; const r = cv.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); const a = ray.intersectObjects(TOA)[0]; if (a) return chonToa(a.object.userData.t, true); const b = ray.intersectObjects(VUNG)[0]; b ? chonKhu(b.object.userData.k.id) : dong() });
+cv.addEventListener('pointerup', e => { if (!xuong || Math.hypot(e.clientX - xuong[0], e.clientY - xuong[1]) > 7) return; const r = cv.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); const a = ray.intersectObjects(TOA)[0]; if (a) return chonToa(a.object.userData.t, true); const lo = loTai(); if (lo) return chonCan(lo); if (LO.visible && cam.position.distanceTo(ctl.target) < 900) return dong(); const b = ray.intersectObjects(VUNG)[0]; b ? chonKhu(b.object.userData.k.id) : dong() });
 
 /* ---------- bảng bên ---------- */
 const pC = $('#pCao'), pT = $('#pThap');
@@ -119,7 +142,11 @@ $('#vt').onclick = () => { S.vt = !S.vt; $('#vt').setAttribute('aria-pressed', S
 const zoom = k => { const d = cam.position.clone().sub(ctl.target); d.setLength(Math.max(ctl.minDistance, Math.min(ctl.maxDistance, d.length() * k))); bay = { t0: ctl.target.clone(), p0: cam.position.clone(), t1: ctl.target.clone(), p1: ctl.target.clone().add(d), s: performance.now() } };
 $('#zin').onclick = () => zoom(.65); $('#zout').onclick = () => zoom(1.5); $('#zfit').onclick = () => { dong(); toanCanh() };
 $('#q').addEventListener('input', e => { const s = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TOA/, ''); if (s.length < 2) return; const ma = t => t.m.toUpperCase().replace(/[^A-Z0-9]/g, ''), r = D.toa.find(t => ma(t) === s); if (r && r !== S.toa) { the_tab('cao'); chonToa(r) } });
-$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const s = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), k = [...D.khu, ...D.thap].find(k => k.ten.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(s)); if (s.length > 2 && k) chonKhu(k.id); e.target.blur() } });
+// gợi ý mã căn, tòa, phân khu
+const toiCan = c => { the_tab('thap'); chonCan(c, true); scrollTo({ top: 0 }) }, maCan = v => MACAN.get(v.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^CAN/, '')) || MACAN.get(v.toUpperCase().replace(/^(.*[^A-Z0-9])(\d)$/, '$10$2').replace(/[^A-Z0-9]/g, ''));
+if (window.TTM) { const kho = TTM.tao([...D.khu, ...D.thap].map(k => ({ ten: k.ten, phu: 'Phân khu', go: () => chonKhu(k.id) })).concat(D.toa.map(t => ({ ten: t.ten, phu: KHU[t.k].ten, go: () => { the_tab('cao'); chonToa(t) } }))), x => [[x.ten, 6], [x.phu, 1]]);
+  TTM.goiY($('#q'), { chon: x => { $('#q').blur(); x.go() }, lay: v => { const u = v.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^CAN/, ''), dung = maCan(v), ds = u.length < 2 ? [] : CAN.filter(c => c === dung || c.ma.toUpperCase().replace(/[^A-Z0-9]/g, '').startsWith(u)).sort((a, b) => (b === dung) - (a === dung) || a.ma.localeCompare(b.ma, 'vi', { numeric: true })).slice(0, 12).map(c => ({ ten: c.ma, phu: LOAI[c.l][0] + ' · ' + c.dt + ' m² · ' + KHU[c.k].ten, go: () => toiCan(c) })); return ds.length ? { ds, kieu: 'dung' } : (q => ({ ds: q.ds.slice(0, 8), kieu: q.kieu }))(kho.tim(v)) } }) }
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const lo = maCan(e.target.value); if (lo) { e.target.blur(); toiCan(lo); return } const s = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), k = [...D.khu, ...D.thap].find(k => k.ten.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(s)); if (s.length > 2 && k) chonKhu(k.id); e.target.blur() } });
 addEventListener('keydown', e => { if (e.key === 'Escape') { $('#phong').hidden = true; dong() } });
 const ph = $('#phong'); $('#tmb').onclick = () => { ph.querySelector('.hinh').innerHTML = '<img src="mat-bang-net.webp?v=1" alt="Tổng mặt bằng Vinhomes Grand Park">'; ph.hidden = false }; ph.querySelector('button').onclick = () => ph.hidden = true;
 ren.shadowMap.needsUpdate = true; toanCanh('dau'); lap(); $('#tai').remove();
