@@ -128,6 +128,8 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 .vsw button.on{background:var(--gr);color:#fff}
 #g3{position:relative;height:74vh;min-height:460px;border-radius:12px;overflow:hidden;background:linear-gradient(#cfe3f3,#eef3ea);touch-action:none}
 #g3 canvas{display:block;width:100%;height:100%}
+#theKhu{position:absolute;right:12px;bottom:12px;z-index:9;width:min(310px,calc(100% - 24px));background:#fff;color:#1d2023;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:10px 12px 12px;font-size:14px}#theKhu[hidden]{display:none}#theKhu div{display:flex;align-items:center;gap:8px}#theKhu b{flex:1;font-size:16.5px}#theKhu button{border:0;background:#eceef0;border-radius:8px;width:34px;height:34px;font-size:20px;cursor:pointer}#theKhu p{margin:4px 0 10px;color:#5c6166}#theKhu a{display:block;text-align:center;background:#e31b23;color:#fff;border-radius:9px;padding:11px;font-weight:700;text-decoration:none}
+.kv{position:absolute;right:12px;bottom:12px;z-index:5;display:flex;gap:1px;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.22)}.kv button{border:0;background:#fff;color:#1d2023;min-height:40px;padding:0 14px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}.kv button.on{background:#1d2023;color:#fff}#theKhu:not([hidden])~.kv{display:none}
 .tip{position:absolute;pointer-events:none;background:rgba(20,22,26,.9);color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-115%);display:none;z-index:2}
 .tip b{font-size:14px}.tip .r{color:#ffd34d}
 .c3{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
@@ -504,14 +506,14 @@ async function init3d() {
  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
  const scene = new THREE.Scene();
- const cam = new THREE.PerspectiveCamera(38, W() / Hh(), 1, 5000);
+ const cam = new THREE.PerspectiveCamera(38, W() / Hh(), 3, 24000);
  cam.position.set(-275, 185, 215);   // nhìn từ phía Tây Nam (đường Phố Biển 1) để tòa A2 ở trước, các tòa khác phía sau
  const ctl = new OrbitControls(cam, r.domElement);
- ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 30; ctl.maxDistance = 900;
+ ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 30; ctl.maxDistance = 7000; ctl.zoomToCursor = true;
  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.6));
  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(80, 160, 60); scene.add(sun);
- const g = new THREE.Mesh(new THREE.CircleGeometry(1200, 64), new THREE.MeshLambertMaterial({ color: 0x8fb57e }));
- g.rotation.x = -Math.PI / 2; g.position.y = -.3; scene.add(g);
+ const g = new THREE.Mesh(new THREE.CircleGeometry(9000, 64), new THREE.MeshBasicMaterial({ color: 0x77806a, depthWrite: false }));
+ g.rotation.x = -Math.PI / 2; g.position.y = -4; g.renderOrder = -60; scene.add(g);
  const pos = ([x0, x1, z0, z1]) => [((x0 + x1) / 2 - CX) * S, ((z0 + z1) / 2 - CZ) * S, (x1 - x0) * S, (z1 - z0) * S];
  const geo = new THREE.BoxGeometry(1, 1, 1), edg = new THREE.EdgesGeometry(geo);
  const lineMat = new THREE.LineBasicMaterial({ color: 0x3a3f45, transparent: true, opacity: .35 });
@@ -521,7 +523,7 @@ async function init3d() {
  // hover / bấm căn
  const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;
  const pick = e => { const b = r.domElement.getBoundingClientRect(); p.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(p, cam);
-  const h = ray.intersectObjects(units.filter(u => u.visible && u.material.opacity > .5), false)[0]; return h && h.object };
+  const h = ray.intersectObjects(units.filter(u => u.visible && u.userData.mat.opacity > .5), false)[0]; T3.quanh = !h && T3.khoi ? T3.khoi.bam(ray) : null; return h && h.object };
  r.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
  r.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const u = pick(e), t = $('tip');
   if (!u) { t.style.display = 'none'; r.domElement.style.cursor = ''; return }
@@ -529,8 +531,8 @@ async function init3d() {
   t.innerHTML = `<b>${d.ma}</b> · ${esc(d.l)} · ${m2(d.tt)}<br>${d.g ? `<span class="${d.g < 0 ? 'r' : ''}">${d.g < 0 ? '★ Độc quyền · ' : ''}${tyFull(Math.abs(d.g))}</span>` : 'Đã bán / chưa mở bán'}`;
   t.style.left = (e.clientX - b.left) + 'px'; t.style.top = (e.clientY - b.top) + 'px'; t.style.display = 'block'; r.domElement.style.cursor = d.g ? 'pointer' : '' });
  r.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
- r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const u = pick(e); if (u && u.userData.g) open(u.userData.ma) });
- const nhip = NhipVe(r, cam); (function loop(t) { requestAnimationFrame(loop); if (vw === '3d' && nhip(t, ctl.autoRotate)) { ctl.update(); r.render(scene, cam) } })();
+ r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const u = pick(e); if (u && u.userData.g) open(u.userData.ma); else { const q = T3.quanh, x = $('theKhu'); x.hidden = !q || q.da.ten === 'The CityOn'; if (!x.hidden) x.innerHTML = `<div><b>${q.da.ten}</b><button type="button" aria-label="Đóng">×</button></div><p>${q.da.ghi}</p>${q.da.url ? `<a href="${q.da.url}">Mở sa bàn dự án này</a>` : ''}` } });
+ const nhip = NhipVe(r, cam); (function loop(t) { requestAnimationFrame(loop); if (vw === '3d' && nhip(t, ctl.autoRotate)) { ctl.update(); const d = cam.position.distanceTo(ctl.target), n = Math.max(3, d * .03); if (Math.abs(cam.near - n) > n * .05) { cam.near = n; cam.updateProjectionMatrix() } if (T3 && T3.nen) T3.nen.ve(); if (T3 && T3.khoi) { T3.khoi.nhan(cam, Hh()); for (const s of T3.khoi.nh) s.visible = d > 700 } r.render(scene, cam) } })();
  return T3;
 }
 
@@ -581,12 +583,18 @@ async function canhQuan(t) {   // nền phối cảnh, các tòa lân cận, tr�
   const tex = tl.load(gr.img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.position.y = .05; m.renderOrder = -1; scene.add(m);
  }
+ // mặt bằng Vin 2, Vin 3, ảnh vệ tinh và mọi tòa chung cư trong khu (anh Hiếu yêu cầu 23/12/2026), dùng chung du-an/vinhomes-ocean-park-2/quanh/
+ { const RR = 20037508.342789244, met = (X, Y) => { const [x, y] = toM([X / RR * 180, (2 * Math.atan(Math.exp(Y / RR * Math.PI)) - Math.PI / 2) * 180 / Math.PI]); return [x, -y] }, tam = [C.center[0] / 180 * RR, Math.log(Math.tan(Math.PI / 4 + C.center[1] * Math.PI / 360)) / Math.PI * RR], U = '/du-an/vinhomes-ocean-park-2/quanh/';
+  const loi = e => console.warn('Vin 2, Vin 3', e);
+  import(U + 'nen-cc.js?v=2').then(m => m.nenVin2({ THREE, scene, cam: t.cam, r: t.r, can: () => {}, met, H: () => t.box.clientHeight, y: -.6, thu: -10, nhan: false })).then(n => { t.nen = n }).catch(loi);
+  import(U + 'khoi-cc.js?v=1').then(m => { m.veTinh({ THREE, scene, met, tam, lop: [[15, 4, -3, -40], [17, 3, -2.5, -39]] }).catch(loi); return m.taoKhoi({ THREE, scene, met, nhan: true, bo1: ['Tòa A2'] }) }).then(k => { t.khoi = k }).catch(loi) }
  const vien = new THREE.LineBasicMaterial({ color: 0x6b7178, transparent: true, opacity: .45 });
  let school = null;
  for (const b of C.blocks || []) {
   const pts = b.ring.map(toM), soon = b.kind === 'soon';
+  if (!soon) {
   const m = khoi(THREE, pts, b.h, new THREE.MeshLambertMaterial({ color: soon ? 0xe9ecef : 0xf3e7cf, transparent: true, opacity: soon ? .62 : .95, depthWrite: !soon }), vien);
-  scene.add(m);
+  scene.add(m) }   // tòa sắp mở bán: khối có mặt tiền do khoi-cc.js dựng
   if (soon) { const [x, y] = tamCua(pts), s = label(THREE, 'Sắp mở bán', 124, 28, 'rgba(75,80,88,.92)', 2); s.position.set(x, b.h + 14, -y); scene.add(s) }
   else if (!school || b.ring.length > school.ring.length) school = b;
  }
@@ -601,6 +609,7 @@ async function build3d() {
  const t = await init3d(), { THREE, scene, units, cores, lineMat } = t, d = Q.toa.A2;
  if (!MB || !MB.canh) return;
  geoInit(); await canhQuan(t);
+ const mt = t.mt ||= (() => { const x = new THREE.TextureLoader().load('/du-an/The-Parkland/mat-tien.webp?v=1'); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(1 / 26.6, 1 / 16.5); x.colorSpace = THREE.SRGBColorSpace; return [new THREE.MeshLambertMaterial({ color: 0xe3e0da }), new THREE.MeshLambertMaterial({ map: x })] })();   // căn đã bán: mặt tiền minh họa như The Parkland (cùng MIK Group)
  units.splice(0).forEach(u => scene.remove(u)); cores.splice(0).forEach(u => scene.remove(u));
  const nT = d.tang.length, top = yTang(d.tang[nT - 1]) + FH;
  const tam = planToM('f4-31', 49, 44), tay = planToM('f4-31', 2, 40);
@@ -610,7 +619,7 @@ async function build3d() {
    if (g == null) return; const c = info('A2', i, j), pts = sh[c.c]; if (!pts) return;
    const m = khoi(THREE, pts.map(([x, z]) => planToM(k, x, z)), FH * .9, new THREE.MeshLambertMaterial({ transparent: true }), lineMat);
    m.position.y = y;
-   m.userData = { ma: `A2.${f}${c.c}`, l: c.l, tt: c.tt, g, cls: lcls(c.l), fi: i };
+   m.userData = { ma: `A2.${f}${c.c}`, l: c.l, tt: c.tt, g, cls: lcls(c.l), fi: i, mat: m.material, mt };
    scene.add(m); units.push(m);
   });
   if (i % 5 === 0 || i === nT - 1) { const s = label(THREE, f); s.position.set(tay[0] - 4, y + FH / 2, -tay[1]); s.userData.fi = i; scene.add(s); cores.push(s) }
@@ -621,6 +630,7 @@ async function build3d() {
  if (MB.canh.podium) { const pod = khoi(THREE, MB.canh.podium.map(toM), 9.9, new THREE.MeshLambertMaterial({ color: 0xc9c2b6 }), lineMat); scene.add(pod); cores.push(pod) }
  const tg = label(THREE, 'Tòa A2 · đang mở bán', 240, 34, 'rgba(227,27,35,.95)', 1.6); tg.position.set(tam[0], top + 14, -tam[1]); tg.userData.top = 1; scene.add(tg); cores.push(tg);
  t.ctl.target.set(tam[0] + 25, top * .35, -tam[1] + 10);
+ if (!t.goc) t.goc = [t.ctl.target.clone(), t.cam.position.clone()];
  $('cut').max = nT; $('cut').value = nT; $('cutv').textContent = d.tang[nT - 1];
  paint3d();
 }
@@ -628,7 +638,7 @@ async function build3d() {
 function paint3d() {
  if (!T3 || !Q) return; const cut = +$('cut').value;
  for (const u of T3.units) {
-  const d = u.userData, m = u.material, sold = !d.g, dq = d.g < 0;
+  const d = u.userData, m = d.mat, sold = !d.g, dq = d.g < 0;
   u.visible = d.fi < cut;
   const match = loc === 'all' ? true : loc === 'dq' ? dq : d.l === loc;
   let col = sold ? 0xe3e0da : dq ? 0xb3121c : HEX[d.cls] || 0xc2a9f2, op = 1;
@@ -638,7 +648,8 @@ function paint3d() {
   if (tap) op = sold ? .05 : tap.has(d.ma) ? 1 : .1;
   m.color.setHex(col); m.opacity = op; m.depthWrite = op > .5;
   m.emissive && m.emissive.setHex(dq ? 0x5a0006 : 0x000000);
-  u.children[0].visible = op > .3;
+  u.material = sold && mode === 'all' && !tap ? d.mt : m;
+  u.children[0].visible = op > .3 && u.material === m;
  }
  for (const c of T3.cores) {
   if (c.userData.fi != null) c.visible = c.userData.fi < cut;
@@ -658,6 +669,10 @@ document.addEventListener('click', e => {
  const m = e.target.closest('#c3 button'); if (m) { mode = m.dataset.m; document.querySelectorAll('#c3 button').forEach(x => x.classList.toggle('on', x === m)); paint3d() }
  if (e.target.closest('#chips button')) setTimeout(paint3d);
 });
+// nút xem tòa A2 / toàn khu Vin 2, Vin 3
+{ const h = document.createElement('div'); h.id = 'theKhu'; h.hidden = true; h.onclick = e => { if (e.target.closest('button')) h.hidden = true }; const k = document.createElement('div'); k.className = 'kv'; k.innerHTML = '<button type="button" class="on" data-k="a2">Tòa A2</button><button type="button" data-k="khu">Cả khu Vin 2, Vin 3</button>'; $('g3').append(h, k);
+ k.onclick = e => { const b = e.target.closest('button'); if (!b || !T3 || !T3.goc) return; k.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); const { ctl, cam, THREE } = T3, ca = b.dataset.k === 'khu', g = ca ? [new THREE.Vector3(-500, 0, 1100), new THREE.Vector3(-900, 2500 * Math.max(1, 1.25 / cam.aspect), 1100 + 2700 * Math.max(1, 1.25 / cam.aspect))] : T3.goc, a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
+  (function s() { const q = Math.min(1, (performance.now() - t0) / 800), x = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2; ctl.target.lerpVectors(a0, g[0], x); cam.position.lerpVectors(b0, g[1], x); if (q < 1) requestAnimationFrame(s) })(); track('xem_khu', { v: b.dataset.k }) } }
 $('cut').oninput = () => { $('cutv').textContent = Q.toa.A2.tang[$('cut').value - 1]; paint3d() };
 
 drawMap();

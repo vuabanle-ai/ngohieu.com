@@ -1,4 +1,4 @@
-"""Khối mọi tòa chung cư Vinhomes Ocean Park 2 cho sa bàn chung cư (tuỳ chọn `canh` của assets/sa-ban-cc.js) và sa bàn Ocean Park 2.
+"""Khối mọi tòa chung cư Vinhomes Ocean Park 2 và Ocean Park 3 cho sa bàn chung cư (tuỳ chọn `canh` của assets/sa-ban-cc.js) và sa bàn Ocean Park 2.
 Ghi du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json (mét quanh `tam`, trục z hướng nam), quanh/nen-cc.json (ô nét của nền mặt bằng cho nen-cc.js).
 Nguồn viền tòa:
  - The Parkland: du-an/The-Parkland/hinh-3d.json (tools/parkland_hinh_3d.py)
@@ -48,12 +48,35 @@ T.sort(key=lambda t:t[0]);assert len(T)==9,len(T)
 for i,(_,p) in enumerate(T):
     s=['Northern','Central','Southern'][i//3]
     them('Masteri Trinity Square',f'{s} Square {i%3+1}',p,27,'coast','','Masterise Homes, 9 tòa cao 27 tầng, 3 phân khu Northern, Central, Southern Square, cạnh Công viên trung tâm Empire Park. Mặt tiền minh họa.',['Masteri Trinity',f'{s} Square'])
+# ---- Ocean Park 3 (anh Hiếu yêu cầu 23/12/2026: hiện hết các dự án chung cư ở Vin 2, Vin 3) ----
+# Masteri Era Landmark: 10 tòa 28 tầng (cafeland.vn, thuviennhadat.vn), viền dò theo hình in trên mặt bằng Ocean Park 3 (màu nâu trên nền cây xanh). Nguồn không ghi ô đất nào là phân khu nào nên không ghi tên phân khu.
+g3=json.load(open(G+'Ocean-City/lots-ocean-city.json'))['meta']['grounds'][0]
+b3=cv2.imread(G+'vinhomes-ocean-park-3/nen-ocp3.webp');h3,w3=b3.shape[:2];c3=np.array(g3['corners']);U3=(c3[1]-c3[0])/w3;V3=(c3[3]-c3[0])/h3
+hs=cv2.cvtColor(b3,cv2.COLOR_BGR2HSV);nau=cv2.inRange(hs,(6,60,130),(20,170,240));xanh=cv2.inRange(hs,(36,90,90),(56,255,220))
+xanh=cv2.morphologyEx(xanh,cv2.MORPH_CLOSE,np.ones((61,61)));nau=cv2.morphologyEx(nau,cv2.MORPH_OPEN,np.ones((5,5)));E=[]
+for k in cv2.findContours(nau,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]:
+    if not 600<cv2.contourArea(k)<9000: continue
+    x,y,w1,h1=cv2.boundingRect(k)
+    if not(780<x<1400 and 2700<y<3750) or min(w1,h1)<25: continue
+    E.append((y,[xz(*oc2m(*(c3[0]+U3*u+V3*v))) for u,v in cv2.approxPolyDP(k,2.2,True)[:,0,:]],k))
+E.sort(key=lambda t:t[0])
+if '--xem3' in sys.argv:
+    q=b3[2650:3800,700:1500].copy();[cv2.drawContours(q,[k-[700,2650]],-1,(255,0,0),3) for _,_,k in E];cv2.imwrite(sys.argv[sys.argv.index('--xem3')+1],q)
+    print([(t[0],cv2.contourArea(t[2])) for t in E])
+assert len(E)==10,len(E)
+for i,(_,p,_k) in enumerate(E):
+    them('Masteri Era Landmark',f'Tòa {i+1}',p,28,'coast','','Masterise Homes, Ocean Park 3, 10 tòa cao 28 tầng, 3 phân khu The Spark, The Vision, The Flow. Mặt tiền minh họa.',['Masteri Era Landmark'])
+# The CityOn: 4 tòa trong Imperia-The-Cityon/mat-bang.json (kinh, vĩ độ): A2 đang bán, 3 tòa sắp mở bán
+CO=json.load(open(G+'Imperia-The-Cityon/mat-bang.json'));mer=lambda lo,la:(lo/180*RR,math.log(math.tan(math.pi/4+math.radians(la)/2))/math.pi*RR)
+them('The CityOn','Tòa A2',[xz(*mer(*q)) for q in CO['canh']['podium']],35,'park','Imperia-The-Cityon/','MIK Group, Ocean Park 3. Tòa A2 đang mở bán, có bảng giá từng căn.')
+for i,q in enumerate([b for b in CO['canh']['blocks'] if b['kind']=='soon']):
+    them('The CityOn',f'Sắp mở bán {i+1}',[xz(*mer(*v)) for v in q['ring']],35,'park','Imperia-The-Cityon/','MIK Group, Ocean Park 3. Tòa sắp mở bán, khối minh họa.',['The CityOn','Sắp mở bán'])
 D=G+'vinhomes-ocean-park-2/quanh/'
 json.dump({'nguon':'Các tòa chung cư Vinhomes Ocean Park 2 (tools/ocp2_toan_khu_3d.py); chiều cao theo số tầng công bố, minh họa.','tam':TAM,'lat':LAT,'tang':{'h1':5.5,'h':3.3},'toa':toa,'kt':kt},open(D+'toan-khu-3d.json','w'),ensure_ascii=False,separators=(',',':'))
 da={}
 for k,t in toa.items(): da.setdefault(k.split('·')[0],[]).append(np.mean(t['vien'],0))
 nh=[[k,len(v),*[round(q,1) for q in (TAM[0]+np.mean(v,0)[0]*K,TAM[1]-np.mean(v,0)[1]*K)]] for k,v in da.items()]
-json.dump({'nhan':nh,'g':[[round(v,2) for v in oc2m(*p)] for p in g['corners']],'t':g['tiles']},open(D+'nen-cc.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'nhan':nh,'g':[[round(v,2) for v in oc2m(*p)] for p in g['corners']],'t':g['tiles'],'g3':[[round(v,2) for v in oc2m(*p)] for p in g3['corners']],'t3':g3['tiles']},open(D+'nen-cc.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(toa),'tòa',{k.split('·')[0]:sum(x.startswith(k.split('·')[0]+'·') for x in toa) for k in toa})
 if '--xem' in sys.argv:
     q=cv2.resize(a,None,fx=.5,fy=.5);iv=np.linalg.inv(np.c_[U,V])

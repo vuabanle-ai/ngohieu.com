@@ -2,7 +2,7 @@ import { NhipVe } from '/assets/nhip-ve.js?v=1';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { chungCu } from './chung-cu.js?v=1';
+import { chungCu } from './chung-cu.js?v=2';
 import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 {
 // ===== Sa bàn 3D Vinhomes Ocean City – Ocean Park 2 & Ocean Park 3 trên một bản đồ =====

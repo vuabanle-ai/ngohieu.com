@@ -1,4 +1,5 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
+import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=2';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -555,6 +556,12 @@ function chiCan(L, size = 900) {
   return cn;
 }
 
+// ---------- các tòa chung cư (chung-cu.js) ----------
+let CC = null;
+chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabel, flyTo, vin3: true, track: (a, b) => window.__track && window.__track(a, b) }).then(c => { CC = c;
+  const cho = $('daySel'); c.ds.forEach((d, i) => { VIEWS['cc-' + i] = () => c.xem(d); const b = document.createElement('button'); b.dataset.v = 'cc-' + i; b.className = 'ccn'; b.textContent = d; cho.before(b) });
+  scene.dispatchEvent({ type: 'change' }); controls.dispatchEvent({ type: 'change' }) }).catch(e => console.warn('chung cư', e));
+const matDat = e => { const r = canvas.getBoundingClientRect(), p = new THREE.Vector3(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mp, camera); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) };
 // ---------- picking ----------
 const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let down = null;
 function pick(e) {
@@ -565,7 +572,7 @@ function pick(e) {
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; stopRot() });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) select(pick(e), false); down = null });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = CC && matDat(e), t = $('toaThe'); if (!(p && CC.bam(p.x, p.z))) { if (t) t.hidden = true; select(pick(e), false) } } down = null });
 const tip = $('tip');
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;

@@ -1,8 +1,9 @@
+// Dùng chung cho sa bàn Ocean Park 2 và Ocean Park 3 (vin3: dự án ở Vin 3 đứng trước). Thêm Masteri Era Landmark, The CityOn (Ocean Park 3).
 // Các tòa chung cư trên sa bàn Ocean Park 2: The Parkland (ốp phối cảnh chủ đầu tư đúng khu đất), Masteri Trinity Square, Masteri Grand Coast, Lumière SpringBay, Lumière Ocean Crest.
 // Viền tòa: quanh/toan-khu-3d.json (python3 tools/ocp2_toan_khu_3d.py). Bấm tòa hoặc tên dự án hiện thẻ tên, nút mở sa bàn dự án.
 const RR = 20037508.342789244, N15 = 256 * 2 ** 15;
-export async function chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabel, flyTo, track }) {
-  const [C, P] = await Promise.all(['quanh/toan-khu-3d.json?v=1', '/du-an/The-Parkland/hinh-3d.json?v=1'].map(u => fetch(u).then(r => r.json())));
+export async function chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabel, flyTo, track, vin3 }) {
+  const [C, P] = await Promise.all(['/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=2', '/du-an/The-Parkland/hinh-3d.json?v=1'].map(u => fetch(u).then(r => r.json())));
   const S = GEO.A[0][0], tu = (mx, my) => [((mx + RR) / 2 / RR * N15 - GEO.X0 * 256 - GEO.b[0]) / S - W / 2, ((RR - my) / 2 / RR * N15 - GEO.Y0 * 256 - GEO.b[1]) / S - H / 2];
   const doi = q => { const K = 1 / Math.cos(q.lat * Math.PI / 180); return ([x, z]) => tu(q.tam[0] + x * K, q.tam[1] - z * K) }, vC = doi(C), vP = doi(P);
   const hinh = p => new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));
@@ -26,5 +27,5 @@ export async function chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabe
   const xem = da => { const L = DA[da], x0 = Math.min(...L.map(t => t.x)), x1 = Math.max(...L.map(t => t.x)), z0 = Math.min(...L.map(t => t.z)), z1 = Math.max(...L.map(t => t.z)); flyTo((x0 + x1) / 2, (z0 + z1) / 2, Math.max(z1 - z0 + 260, (x1 - x0 + 260) / camera.aspect) * 1.25); the({ da, kt: { ...L[0].kt }, n: 0 }) };
   for (const [da, L] of Object.entries(DA)) { const e = addLabel('zone cc' + (da === 'The Parkland' ? ' pk' : ''), da + ' · ' + L.length + ' tòa', L.reduce((s, t) => s + t.x, 0) / L.length, 1, Math.min(...L.map(t => t.z)) - 40, 500, 7500); e.onclick = () => xem(da) }
   const trong = (x, z, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c };
-  return { ds: Object.keys(DA), xem, bam(x, z) { const t = T.find(t => trong(x, z, t.p)); if (t) the(t); return !!t } };
+  const O3 = ['The CityOn', 'Masteri Era Landmark'], ds = Object.keys(DA).filter(d => !O3.includes(d)); return { ds: vin3 ? [...O3, ...ds] : [...ds, ...O3], xem, bam(x, z) { const t = T.find(t => trong(x, z, t.p)); if (t) the(t); return !!t } };
 }

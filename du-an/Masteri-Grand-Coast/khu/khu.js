@@ -87,6 +87,9 @@
   // bấm nút; khi đang xem toàn khu thì +/− phóng ảnh này, bấm tòa, căn, phân khu thì về sa bàn
   D.addEventListener('click', e => {
     const b = e.target.closest('button,[data-ma],polygon'); if (!b) return;
+    // có 3D thì xem toàn khu ngay trên sa bàn 3D (đủ mọi dự án chung cư), máy không có WebGL mới dùng bản đồ phẳng này
+    if (b === nut && !bat && window.KHU3 && window.KHU3()) { e.stopPropagation(); D.querySelectorAll('.dk [data-nhin]').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false') }); nut.classList.add('on'); nut.setAttribute('aria-pressed', 'true'); return }
+    if (b.dataset.nhin || b.dataset.toa) { nut.classList.remove('on'); nut.setAttribute('aria-pressed', 'false') }
     if (b === nut) { e.stopPropagation(); return bat ? vaoMgc() : mo() }
     if (!bat) return;
     if (b.dataset.vaoMgc || b.classList.contains('khu-mgc')) { e.stopPropagation(); return vaoMgc() }

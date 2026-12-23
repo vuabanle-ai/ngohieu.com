@@ -14,12 +14,14 @@ class Khoi {
   mat(p, y, len = 1, uv) { const v = p.map(a => new T.Vector2(a[0], a[1])); for (const t of T.ShapeUtils.triangulateShape(v, [])) for (const i of len > 0 ? [t[0], t[2], t[1]] : t) { this.p.push(v[i].x, y, v[i].y); this.n.push(0, len, 0); this.u.push(...(uv ? uv(v[i].x, v[i].y) : [0, 0])) } return this }
   hinh() { const g = new T.BufferGeometry; for (const [k, a, n] of [['position', this.p, 3], ['normal', this.n, 3], ['uv', this.u, 2]]) g.setAttribute(k, new T.Float32BufferAttribute(a, n)); return g }
 }
-export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, chonToa, sauVe, BV_U, banVe }) {
+export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, chonToa, sauVe, BV_U, banVe, themNhan }) {
   const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }), C = R.domElement, cham = matchMedia('(pointer:coarse)').matches; C.id = 'c3'; C.setAttribute('role', 'img'); C.setAttribute('aria-label', 'Sa bàn 3D Lumière Ocean Crest trong toàn khu Vinhomes Ocean Park 2 và Ocean Park 3'); box.prepend(C);
   let net = Math.min(devicePixelRatio, 2); R.setPixelRatio(net); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.localClippingEnabled = true;
   // phối cảnh px -> mét (khung Ocean City) -> thế giới 3D (mét, gốc ở tâm dự án, trục z hướng Nam)
   const [a, b, e, c, d, f] = HB.A, [cx, cz] = HB.tam, [AW, AH] = HB.anh, det = a * d - b * c;
   const g = p => [a * p[0] + b * p[1] + e - cx, c * p[0] + d * p[1] + f - cz], gm = (x, y) => [x - cx, y - cz];
+  // mọi tòa chung cư khác ở Vin 2, Vin 3 (anh Hiếu yêu cầu 23/12/2026): du-an/vinhomes-ocean-park-2/quanh/khoi-cc.js; web mercator -> mét Ocean City -> cảnh
+  let KH = null; setTimeout(() => import('/du-an/vinhomes-ocean-park-2/quanh/khoi-cc.js?v=1').then(m => { const RR = 20037508.342789244, N = 256 * 2 ** 15, S = .224147382; return m.taoKhoi({ THREE: T, scene: sc, can: () => ve(), bo: ['Lumière Ocean Crest'], met: (X, Y) => gm(((X + RR) / 2 / RR * N - 26026 * 256 - 699.4158) / S, ((RR - Y) / 2 / RR * N - 14428 * 256 - 510.7424) / S) }) }).then(k => { KH = k; themNhan && themNhan(Object.values(k.da).map(q => ({ t: `${q.ten} · ${q.n} tòa`, m: [q.x + cx, q.z + cz, q.h + 30], url: q.url }))); ve() }).catch(q => console.warn('Vin 2, Vin 3', q)), 0);
   const veAnh = (x, z) => { x += cx - e; z += cz - f; return [(d * x - b * z) / det, (-c * x + a * z) / det] }, uvA = (x, z) => { const [u, v] = veAnh(x, z); return [u / AW, 1 - v / AH] };
   const [FW, FH] = HB.khung, BX = [-cx + 150, FW - cx - 150], BZ = [-cz + 150, FH - cz - 150];
   const sc = new T.Scene, TR = '#d6e3ea'; sc.fog = new T.Fog(TR, 900, 2600); const cam = new T.PerspectiveCamera(32, 1, 3, 9000), AN = R.capabilities.getMaxAnisotropy(), D = document;

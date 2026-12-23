@@ -339,3 +339,9 @@
 - "Cùng 1 khu vực Vin Cổ Loa" thì nền, mặt ngoài tòa, các tòa xung quanh phải giống nhau. Mặt ngoài MỌI tòa lấy từ `quanh/quanh.js` (ảnh thật, viền đồng, sàn; Essence Peak vẽ mặt đứng `ep` đúng như trang dự án). `vo: ['<mã>']` dựng vỏ mặt ngoài cho tòa của chính trang: hiện khi xem cả tòa, tự tắt khi cắt tầng, lọc loại căn, nhìn từ căn; căn đang bán vẫn nổi màu.
 - Masteri Grand Avenue: `canh.dung` trong moTrang (khối của sa-ban-cc.js ẩn, chỉ giữ nhãn và chỗ bấm), `matTien` có `lien: true` = một ảnh phủ liền cả tòa (`uvLien`).
 - Imperia Signature: nền bỏ khối vẽ tay, dùng bản đồ khu + vệ tinh của Prime Hills (`khu.js`, tham số `met`, `diem`); The Cosmopolitan dời 23 m về đúng hình in trên bản đồ khu. Nhà thấp tầng dạng khối chỉ hiện khi nhìn ra từ căn.
+
+## Vin 2, Vin 3: mọi sa bàn hiện đủ các dự án chung cư (anh Hiếu yêu cầu 23/12/2026: "hiện hết các dự án chung cư ở vin 2, vin 3 lên")
+- Bộ dùng chung `du-an/vinhomes-ocean-park-2/quanh/`: `toan-khu-3d.json` nay có 47 tòa (thêm Masteri Era Landmark 10 tòa, The CityOn 4 tòa ở Ocean Park 3), `nen-cc.js` ốp cả hai mặt bằng Vin 2 và Vin 3, `khoi-cc.js` (`taoKhoi`, `veTinh`) cho sa bàn three.js tự viết. Dựng lại: `python3 tools/ocp2_toan_khu_3d.py` (`--xem3 anh.png` soi viền Era Landmark). Đổi thì tăng `?v=` ở trang nạp, chung-cu.js, khoi-cc.js, nen-cc.js.
+- Đang dùng: The CityOn (nút "Cả khu Vin 2, Vin 3"), Masteri Grand Coast, Lumière Ocean Crest, The Parkland, sa bàn Ocean Park 2 và Ocean Park 3 (`chung-cu.js` dùng chung). Dự án chung cư mới ở Vin 2, Vin 3 thì thêm vào tool này.
+- Masteri Era Landmark: viền dò theo hình in trên mặt bằng Ocean Park 3 (10 hình, khớp số tòa công bố); chưa có tổng mặt bằng chủ đầu tư nên chỉ ghi số thứ tự, không ghi tòa nào thuộc The Spark, The Vision, The Flow. Trang này chưa có sa bàn riêng.
+- The CityOn: căn đã bán và 3 tòa sắp mở bán ốp mặt tiền minh họa của The Parkland (cùng MIK Group); có phối cảnh tòa thì thay.

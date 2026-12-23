@@ -17,7 +17,7 @@ class Khoi {
   mat(p, y, len = 1, uv) { const v = p.map(a => new T.Vector2(a[0], a[1])); for (const t of T.ShapeUtils.triangulateShape(v, [])) for (const i of len > 0 ? [t[0], t[2], t[1]] : t) { this.p.push(v[i].x, y, v[i].y); this.n.push(0, len, 0); this.u.push(...(uv ? uv(v[i].x, v[i].y) : [0, 0])) } return this }
   hinh() { const g = new T.BufferGeometry; for (const [k, a, n] of [['position', this.p, 3], ['normal', this.n, 3], ['uv', this.u, 2]]) g.setAttribute(k, new T.Float32BufferAttribute(a, n)); return g }
 }
-export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, chonCan, chonToa, sauVe }) {
+export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, chonCan, chonToa, sauVe, themNhan }) {
   const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }), C = R.domElement, cham = matchMedia('(pointer:coarse)').matches; C.id = 'c3'; C.setAttribute('role', 'img'); C.setAttribute('aria-label', 'Sa bàn 3D 7 tòa Masteri Grand Coast'); box.prepend(C);
   let net = Math.min(devicePixelRatio, 2); R.setPixelRatio(net); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.localClippingEnabled = true;
   const K = HB.ty_le, [AW, AH] = HB.anh, g = p => [(p[0] - AW / 2) * K, (p[1] - AH / 2) * K], uvA = (x, z) => [x / K / AW + .5, .5 - z / K / AH], RX = AW * K / 2, RZ = AH * K / 2;
@@ -83,6 +83,10 @@ export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, 
     }
     const g0 = q([d.w / 2, d.h / 2]); nhanQ.push({ t: `${d.ten} · ${n} tòa`, url: d.url, da: 1, x: g0[0], y: 2, z: g0[1] });
   }
+  // mặt bằng Vin 2, Vin 3 và mọi tòa chung cư khác trong khu (anh Hiếu yêu cầu 23/12/2026), dùng chung du-an/vinhomes-ocean-park-2/quanh/
+  let NEN = null, KH = null; if (QH.length) { const U = '/du-an/vinhomes-ocean-park-2/quanh/', loi = e => console.warn('Vin 2, Vin 3', e);
+    import(U + 'nen-cc.js?v=2').then(m => m.nenVin2({ THREE: T, scene: sc, cam, r: R, can: () => ve(), met: vao, H: () => box.clientHeight, y: -.25, thu: -8, nhan: false })).then(n => { NEN = n; ve() }).catch(loi);
+    import(U + 'khoi-cc.js?v=1').then(m => m.taoKhoi({ THREE: T, scene: sc, met: vao, can: () => ve(), bo: ['Masteri Grand Coast', 'Lumière SpringBay', 'Lumière Ocean Crest'] })).then(k => { KH = k; themNhan && themNhan(Object.values(k.da).map(d => ({ t: `${d.ten} · ${d.n} tòa`, url: d.url, da: 1, x: d.x, y: d.h + 30, z: d.z }))); ve() }).catch(loi) }
   // căn (toạ độ mét) của một nhóm tầng, và đoạn tường ngoài thuộc căn nào
   const canNhom = (o, n) => { const id = n.t[0]; if (o.nhom[id]) return o.nhom[id]; const ds = n.o.map(u => ({ u, p: u.s.map(o.w) })), r = o.nhom[id] = { ds }; r.cua = o.doan.map(d => tai(ds, ...d.m, 2.4)); return r };
   const tai = (ds, x, z, gan) => { let i = ds.findIndex(c => trong(c.p, x, z)); if (i < 0 && gan) { let m = gan; ds.forEach((c, k) => { const d = xa(c.p, x, z); if (d < m) { m = d; i = k } }) } return i };
@@ -109,7 +113,7 @@ export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, 
 
   /* máy quay */
   const M = { x: 0, y: 0, z: 0, d: 700, a: 0, p: .9 };
-  const up = () => { M.p = Math.min(1.5, Math.max(.02, M.p)); M.d = Math.min(QH.length ? 2600 : 1600, Math.max(26, M.d)); { const r = QH.length ? 1.5 : 1; M.x = Math.max(-RX * r, Math.min(RX * r, M.x)); M.z = Math.max(-RZ * r, Math.min(RZ * r * r, M.z)) } const s = Math.sin(M.p) * M.d; cam.position.set(M.x + s * Math.sin(M.a), M.y + Math.cos(M.p) * M.d, M.z + s * Math.cos(M.a)); cam.lookAt(M.x, M.y, M.z); const n = Math.max(1, M.d * .03); if (cam.near !== n) { cam.near = n; cam.far = M.d * 4 + 5000; cam.updateProjectionMatrix() } sc.fog.near = Math.max(750, M.d * 1.25); sc.fog.far = sc.fog.near + 1700; ve() };
+  const up = () => { M.p = Math.min(1.5, Math.max(.02, M.p)); M.d = Math.min(QH.length ? 7000 : 1600, Math.max(26, M.d)); { const X = QH.length ? 4200 : RX, Z = QH.length ? 4200 : RZ; M.x = Math.max(-X, Math.min(X, M.x)); M.z = Math.max(-Z, Math.min(Z, M.z)) } const s = Math.sin(M.p) * M.d; cam.position.set(M.x + s * Math.sin(M.a), M.y + Math.cos(M.p) * M.d, M.z + s * Math.cos(M.a)); cam.lookAt(M.x, M.y, M.z); const n = Math.max(1, M.d * .03); if (cam.near !== n) { cam.near = n; cam.far = M.d * 4 + 5000; cam.updateProjectionMatrix() } sc.fog.near = Math.max(750, M.d * 1.25); sc.fog.far = sc.fog.near + 1700 + (QH.length ? M.d * 1.5 : 0); ve() };
   let bay = 0, tr = 0, vt = null; const dung = () => { vt = null; cancelAnimationFrame(bay); cancelAnimationFrame(tr) };
   function den(b, ngay) { dung(); const a = { ...M }; b = { ...a, ...b }; let da = (b.a - a.a) % (2 * PI); if (da > PI) da -= 2 * PI; if (da < -PI) da += 2 * PI; b.a = a.a + da; const t0 = performance.now(), L = ngay || matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 800; const di = () => { const t = Math.min(1, (performance.now() - t0) / L), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; for (const k in a) M[k] = a[k] + (b[k] - a[k]) * e; up(); if (t < 1) bay = requestAnimationFrame(di) }; di() }
   const vua = (w, h) => { const a = Math.tan(cam.fov * PI / 360); return Math.max(h / 2 / a, w / 2 / a / (box.clientWidth / box.clientHeight)) };
@@ -140,9 +144,9 @@ export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, 
   }
   /* vẽ */
   let xin = 0, truoc = 0, giat = 0; const v3 = new T.Vector3, chieuM = (x, y, z) => { v3.set(x, y, z).project(cam); return v3.z > 1 ? null : [(v3.x + 1) / 2 * box.clientWidth, (1 - v3.y) / 2 * box.clientHeight] };
-  const ve = () => { if (!xin) xin = requestAnimationFrame(t => { xin = 0; if (!bat()) return; const x = t - truoc; truoc = t; if ((ng.size || vt) && x > 1 && x < 250) { giat = x > 34 ? giat + 1 : Math.max(0, giat - 1); if (giat > 14 && net > 1) { giat = 0; net = Math.max(1, net - .5); R.setPixelRatio(net) } } R.render(sc, cam); sauVe() }) };
+  const ve = () => { if (!xin) xin = requestAnimationFrame(t => { xin = 0; if (!bat()) return; const x = t - truoc; truoc = t; if ((ng.size || vt) && x > 1 && x < 250) { giat = x > 34 ? giat + 1 : Math.max(0, giat - 1); if (giat > 14 && net > 1) { giat = 0; net = Math.max(1, net - .5); R.setPixelRatio(net) } } if (NEN) NEN.ve(); R.render(sc, cam); sauVe() }) };
   function co() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, w < 700 ? 0 : -30, w < 700 ? -26 : 0, w, h); cam.updateProjectionMatrix(); ve() }
   co();
-  return { nhanQ, chieuM, canvas: C, capNhat, nhin, co, ve, M, phong: f => den({ d: M.d / f }), xoay: r => den({ a: M.a + r * PI / 6 }),
+  return { nen: () => NEN, xa: () => M.d, toanKhu: () => { const D = KH ? Object.values(KH.da) : [], X = [0, ...D.map(d => d.x)], Z = [0, ...D.map(d => d.z)]; den({ x: (Math.min(...X) + Math.max(...X)) / 2, y: 0, z: (Math.min(...Z) + Math.max(...Z)) / 2, d: vua(3300, 3500), a: PI - 1.12, p: .62 }) }, nhanQ, chieuM, canvas: C, capNhat, nhin, co, ve, M, phong: f => den({ d: M.d / f }), xoay: r => den({ a: M.a + r * PI / 6 }),
     chieu: p => { const q = g(p), s = S(); return chieuM(q[0], yS(+s.tang) + .1, q[1]) }, dinhToa: k => chieuM(TOA[k].c[0], (S().cat && S().nhin === k ? yS(+S().tang) : MAI) + 13, TOA[k].c[1]), diemDat: (x, y, c = 1) => { const q = g([x, y]); return chieuM(q[0], c, q[1]) }, gocBac: () => M.a * 180 / PI };
 }
