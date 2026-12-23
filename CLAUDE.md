@@ -353,3 +353,6 @@
 
 ## Alluvia City, Alumi: khách sạn Onsen dựng theo phối cảnh chủ đầu tư (anh Hiếu yêu cầu 23/12/2026)
 - Khối trong du-an/Alluvia-City/sa-ban.js (dùng chung cho trang Alumi) theo brochure Onsen Villas trang 20 (gal/onsen/20.jpg): đế 3 tầng, 3 tháp 12 tầng tách từ tầng 7, mái Nhật. Đặt theo cụm mái 3 cánh ôm vườn khoáng trên mặt bằng; vị trí, kích thước là minh họa. Số liệu (22.144,7 m², 15 tầng, 221 phòng) theo markettimes.vn 14/05/2026. Bấm nhãn mở album `khachsan` trong gal/gal.json (sửa thì tăng `?v=`).
+
+## Lumière Ocean Crest: thanh lọc căn như Masteri Grand Coast (anh Hiếu yêu cầu 23/12/2026: "cập nhật tiện ích giống nhau")
+- Chưa có bảng hàng từng căn nên thanh lọc chạy trên đủ 979 căn của mat-bang.json (R1 500, R2 479; `tatCa` trong sa-ban.js), có thêm mục Tòa, Diện tích (`them: ['toa','dt']`); căn chưa có giá ghi "Hỏi giá". Khi quy-hang.json có từ 5 căn còn hàng/check trở lên thì tự chuyển sang lọc theo bảng hàng như Grand Coast.

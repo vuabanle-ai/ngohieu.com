@@ -229,7 +229,11 @@ $('srch').onsubmit = e => {
 let rong = 0; new ResizeObserver(() => { if (!MB) return; const f = D.documentElement.classList.contains('tmh-bat'); if (Math.abs(box.clientWidth - rong) > 40 || f !== !!box.dataset.full) { rong = box.clientWidth; box.dataset.full = f ? '1' : ''; if (G) G.co(); toiKhung() } else { if (G) G.co(); ap() } }).observe(box);
 
 // thanh lọc căn: bảng hàng chỉ có mã và giá, loại căn, tầng, diện tích, hướng lấy từ mặt bằng chủ đầu tư
-if (window.LocCan) LocCan.tao({ khung: '#khung', can: () => MB ? LocCan.tuQuy(Q, ma => { const u = canMa(ma); return u ? { loai: u.l, tang: ma.split('-')[1], dt: u.tt, huong: u.h } : {} }) : [], chon: ma => moCan(ma), loc: t => { tap = t; lanL++; veSan(); if (MB) veMB() } });
+// chưa có bảng hàng từng căn: lọc trên đủ mọi căn của mặt bằng (như Masteri Grand Coast, The Senique), có bảng hàng thì lọc căn còn hàng và check
+const tatCa = () => Object.entries(MB).flatMap(([k, T]) => T.nhom.flatMap(n => n.t.flatMap(t => n.o.map(u => { const ma = maCan(k, t, u.c), s = tinh(ma), g = Q.available[ma];
+  return { ma, ten: ma, tt: s || 'con', toa: T.ten, tang: t, loai: u.l, dt: u.tt, huong: u.h, gia: g && g.gia ? +g.gia : null } })))).filter(u => !(u.ma in Q.sold));
+const coQuy = () => Object.keys(Q.available || {}).length + Object.keys(Q.check || {}).length >= 5;
+if (window.LocCan) LocCan.tao({ khung: '#khung', them: ['toa', 'dt'], can: () => !MB ? [] : coQuy() ? LocCan.tuQuy(Q, ma => { const u = canMa(ma); return u ? { loai: u.l, tang: ma.split('-')[1], dt: u.tt, huong: u.h, toa: (MB[ma.split('-')[0]] || {}).ten } : {} }) : tatCa(), chon: ma => moCan(ma), loc: t => { tap = t; lanL++; veSan(); if (MB) veMB() } });
 
 /* ---------- dữ liệu ---------- */
 const lay = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() });
