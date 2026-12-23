@@ -29,7 +29,8 @@ for i, gr in enumerate(MB['canh']['ground'][:1]):
     w, h = Image.open(G + 'Imperia-The-Cityon/' + gr['img']).size
     c = [merc(*p) for p in gr['corners']]
     A = [(c[1][0] - c[0][0]) / w, (c[3][0] - c[0][0]) / h, c[0][0], (c[1][1] - c[0][1]) / w, (c[3][1] - c[0][1]) / h, c[0][1]]
-    them('The CityOn', '/du-an/Imperia-The-Cityon/' + gr['img'], w, h, A)
+    RANH = json.load(open(G + 'Imperia-The-Cityon/ranh.json'))['ranh']   # cắt sát ranh lô đất, phần ảnh ngoài ranh che mặt bằng Vin 3
+    them('The CityOn', '/du-an/Imperia-The-Cityon/' + gr['img'], w, h, A, [merc(*p) for p in RANH])
 
 # The Parkland: ảnh -> mét (x Đông, z Nam) quanh tam -> mercator
 H = json.load(open(G + 'The-Parkland/hinh-3d.json')); K = 1 / math.cos(math.radians(H['lat'])); T0, T1 = H['tam']; n = H['nen']; m = n['m']
