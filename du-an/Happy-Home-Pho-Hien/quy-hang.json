@@ -1,5 +1,5 @@
 {
- "updated": "09:51 23/12/2026",
+ "updated": "10:11 23/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -29,12 +29,14 @@
    "DVQC",
    "EC",
    "MD",
+   "MG",
    "MH",
    "NSL",
    "NSLQC",
    "RM",
    "SSM",
    "THP",
+   "VHS",
    "VSR"
   ],
   "HK-47": [
@@ -207,12 +209,14 @@
    "DVQC",
    "EC",
    "MD",
+   "MG",
    "MH",
    "NSL",
    "NSLQC",
    "RM",
    "SSM",
    "THP",
+   "VHS",
    "VSR"
   ],
   "TC2-44": [
@@ -276,6 +280,7 @@
    "RM",
    "SSM",
    "THP",
+   "VHS",
    "VSR"
   ],
   "TP-04": [
@@ -291,6 +296,7 @@
    "RM",
    "SSM",
    "THP",
+   "VHS",
    "VSR"
   ],
   "TP-06": [
@@ -306,6 +312,7 @@
    "RM",
    "SSM",
    "THP",
+   "VHS",
    "VSR"
   ],
   "TP-10": [
@@ -313,6 +320,12 @@
   ],
   "TP-18": [
    "MH"
+  ],
+  "TP-20": [
+   "VHS"
+  ],
+  "TP-22": [
+   "VHS"
   ],
   "TP-36": [
    "RM"
@@ -491,6 +504,7 @@
    "RM",
    "SSM",
    "THP",
+   "VHS",
    "VSR"
   ],
   "ĐLTC-12": [
@@ -898,14 +912,6 @@
   },
   "TC3-65": {
    "since": "30/11/2026",
-   "why": "không còn trên bảng hàng"
-  },
-  "TP-20": {
-   "since": "22/12/2026",
-   "why": "không còn trên bảng hàng"
-  },
-  "TP-22": {
-   "since": "22/12/2026",
    "why": "không còn trên bảng hàng"
   },
   "TP-24": {
