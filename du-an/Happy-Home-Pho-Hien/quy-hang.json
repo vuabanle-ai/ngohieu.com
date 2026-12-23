@@ -1,5 +1,5 @@
 {
- "updated": "09:36 23/12/2026",
+ "updated": "09:42 23/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -27,6 +27,7 @@
   ],
   "HK-39": [
    "DVQC",
+   "EC",
    "NSLQC",
    "RM",
    "SSM",
@@ -201,10 +202,12 @@
   ],
   "TC2-43": [
    "DVQC",
+   "EC",
    "NSLQC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VSR"
   ],
   "TC2-44": [
    "MD",
