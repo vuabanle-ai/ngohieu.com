@@ -1,5 +1,5 @@
 {
- "updated": "16:21 23/12/2026",
+ "updated": "16:26 23/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -206,8 +206,7 @@
    "MG",
    "NSLQC",
    "RM",
-   "THP",
-   "VIC"
+   "THP"
   ],
   "TC2-44": [
    "MD",
@@ -1248,14 +1247,14 @@
   "TC2-43": {
    "dq": [
     "MG",
-    "RM",
-    "VIC"
+    "RM"
    ],
    "boi_do": [
     "DML",
     "DVQC",
     "MD",
-    "VHS"
+    "VHS",
+    "VIC"
    ]
   },
   "TC2-44": {
