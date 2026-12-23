@@ -1,4 +1,5 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
+import { EDITION, veEdition } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=2';
 import { toNuoc } from '/assets/mat-nuoc.js?v=18';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -140,9 +141,12 @@ scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.backgro
 // ---------- mặt bằng Vin 2, Vin 3 quanh dự án (dùng chung nen-cc.js) ----------
 let VIN = null;
 { const n15 = 128 * 2 ** 15 / 20037508.342789244, r = 20037508.342789244, met = (X, Y) => sat2w((X + r) * n15 - GEO.X0 * 256, (r - Y) * n15 - GEO.Y0 * 256);
-  import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=8').then(m => m.nenVin2({ THREE, scene, cam: camera, r: renderer, can: () => {}, met, H: () => canvas.clientHeight, y: -.6, thu: -5, nhan: false, bo: ['The Fullton Regal'] }))
+  import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=9').then(m => m.nenVin2({ THREE, scene, cam: camera, r: renderer, can: () => {}, met, H: () => canvas.clientHeight, y: -.6, thu: -5, nhan: false, bo: ['The Fullton Regal', 'The Fullton Edition'] }))
     .then(n => { VIN = n; if (!SAT_ON) n.doi(false) }).catch(e => console.warn('nền Vin 2, Vin 3', e)) }
 $('bSat')?.addEventListener('click', () => VIN && VIN.doi(SAT_ON));
+// ---------- The Fullton Edition (giai đoạn 1): luôn hiện cạnh Regal ----------
+const metF = (X, Y) => { const r = 20037508.342789244, k = 128 * 2 ** 15 / r; return sat2w((X + r) * k - GEO.X0 * 256, (r - Y) * k - GEO.Y0 * 256) };
+const EDI = veEdition({ THREE, scene, met: metF, y: -.3, o: -4 }), ERF = EDITION.ranh.map(q => metF(...q)), EHOP = [0, 1].map(i => [Math.min(...ERF.map(q => q[i])), Math.max(...ERF.map(q => q[i]))]);
 
 // ---------- lots ----------
 const X = x => x - W / 2, Z = z => z - H / 2;
@@ -346,6 +350,7 @@ for (const [t, x, z] of data.meta.road || []) addLabel('road', t, X(x), 20, Z(z)
 // nhãn thay cho phần chữ nằm ngoài ranh trên tổng mặt bằng: phân khu bán hàng, hướng đường, hướng Bắc
 for (const [t, x, z] of [['Zone D · 110 căn', 62, 50], ['Zone C · 96 căn', 556, 56], ['Zone B · 76 căn', 82, 305], ['Zone A · 66 căn', 585, 262]]) addLabel('zone tv', t, X(x), 20, Z(z), 250, 2200);
 addLabel('zone', 'The Fullton Regal', X(330), 20, Z(200), 2200, 99999);
+addLabel('zone', 'The Fullton Edition', (EHOP[0][0] + EHOP[0][1]) / 2, 20, (EHOP[1][0] + EHOP[1][1]) / 2 - 30, 250, 99999);
 addLabel('road', '← The Fullton Edition', X(44), 20, Z(201.5), 0, 2200); addLabel('road', 'Quốc lộ 5A →', X(622), 20, Z(201.5), 0, 2200);
 { const [ax, ay] = [-GEO.A[1][0], -GEO.A[1][1]], el = addLabel('bac', '', X(622), 20, Z(125), 0, 2200);   // hướng Bắc trên màn hình = chiều giảm y của ảnh vệ tinh
   el.innerHTML = `<i style="transform:rotate(${(Math.atan2(ay, ax) * 180 / Math.PI + 90).toFixed(1)}deg)"></i><b>B</b>`; el.title = 'Hướng Bắc' }
@@ -389,13 +394,14 @@ const zoneView = z => boxView(lots.filter(l => l.zone === z), 1.05, 0);
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const VIEWS = {
   'toan-canh': () => FLAT ? boxView(lots, 1, 0, 1.36) : flyTo(0, 0, 700, .8, 0),
+  'edition': () => boxView([{ cx: EHOP[0][0], cz: EHOP[1][0] }, { cx: EHOP[0][1], cz: EHOP[1][1] }], 1, 0, 1.2),
   'vin23': () => { const g = [[11795660, 2389700], [11798890, 2384075]].map(([X, Y]) => { const r = 20037508.342789244, k = 128 * 2 ** 15 / r; return sat2w((X + r) * k - GEO.X0 * 256, (r - Y) * k - GEO.Y0 * 256) }), h = 2 * Math.tan(camera.fov * Math.PI / 360);
     flyTo((g[0][0] + g[1][0]) / 2, (g[0][1] + g[1][1]) / 2, Math.max(4400, 6400 / camera.aspect) / h / (FLAT ? KF() : 1)) },
   'z-W': () => zoneView('W'), 'z-E': () => zoneView('E')
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
-  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-W">Regal West</button><button data-v="z-E">Regal East</button><button data-v="vin23">Cả Vin 2, 3</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
+  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-W">Regal West</button><button data-v="z-E">Regal East</button><button data-v="edition">Edition</button><button data-v="vin23">Vin 2, 3</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
   document.querySelector('.brand span').textContent = 'CapitaLand · Ocean Park 3 · Sa bàn 2D';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = 'West · East';
@@ -582,7 +588,7 @@ renderer.setAnimationLoop(t => {
   if (!nhip(t, anim || rot, false)) return;
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
-  controls.update(); updateSat(t); VIN && VIN.ve(); placeBadges(); renderer.render(scene, camera); placeLabels();
+  controls.update(); updateSat(t); VIN && VIN.ve(); { const d = camera.position.distanceTo(controls.target), hh = d * Math.tan(camera.fov * Math.PI / 360); EDI.ve(canvas.clientHeight * renderer.getPixelRatio() / (2 * hh), controls.target.x, controls.target.z, hh * camera.aspect * 1.1, hh * 1.1) } placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
