@@ -4580,5 +4580,8 @@ window.NN_ND = {
 "Quán cà phê, lounge": ["Café, lounge", "카페, 라운지", "咖啡馆、酒廊", "カフェ、ラウンジ"],
 "Ramen": ["Ramen", "라멘", "拉面", "ラーメン"],
 "Ramen, udon": ["Ramen, udon", "라멘, 우동", "拉面、乌冬面", "ラーメン、うどん"],
+"Bia hơi, đồ nhậu": ["Draft beer, drinking snacks", "생맥주, 안주", "鲜啤酒、下酒菜", "生ビール、おつまみ"],
+"Bánh sinh nhật, bánh ngọt": ["Birthday cakes, pastries", "생일 케이크, 디저트 빵", "生日蛋糕、甜点", "バースデーケーキ、洋菓子"],
+"Cà phê, tráng miệng, brunch": ["Coffee, desserts, brunch", "커피, 디저트, 브런치", "咖啡、甜点、早午餐", "コーヒー、デザート、ブランチ"],
 "Đồ ăn Hàn nấu sẵn": ["Ready-made Korean food", "한국식 반찬·즉석 음식", "韩式熟食", "韓国のお惣菜"]
 };

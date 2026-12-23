@@ -1,5 +1,27 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 23/12/2026
+
+- **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Ocean Park 2: 165 · Ocean Park 3: 77 · Ecopark 4 · Ocean Park 1: 2 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 14/12. Còn khoảng 430 quán đến hạn (Ocean Park 1, Riverside, Times City, Smart City…) để lần sau. Google không chặn lần này.
+- **Cách làm mới:** khung trình duyệt bị ẩn nên Google Maps vẽ chậm, trang quán hiện lệch quán trước; em chuyển sang đọc thẳng kết quả tìm kiếm của Maps (cùng dữ liệu trang hiển thị) và chỉ nhận quán khớp tên, cách vị trí cũ dưới 150 m.
+- **Kết quả:** 215 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 0 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 26 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn:** không có.
+- **Tạm nghỉ / mở lại:** 9 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City, Bareumi Skylake — lần này Google đã ra trang Bareumi, vẫn tạm đóng). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 16 quán (Ocean Park 2: INDIAN BAKER'S, MONA cafe, Sành coffe, Bún chả Hà Nội Cọ Xanh, Bếp nhà Pozi, Nhà hàng Hoang Phố, Quán cơm gia đình, London Coffee, Bảo Sơn Coffee - Food; Ocean Park 3: Yuki, Mộc Quán Vin 3, Mộc Quán Phố Tây, Quán Ngon 123, Ẩm thực Hoàng Dung, Chốt Cafe Bốn Mùa, APC Coffee) · **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (17 quán)
+- **Ocean Park 1 (7):** Kafebean Coffee Roastery (R1-03); SLOTEA (S2.11); Yihetang (S1); Bánh cuốn Mão Điền (Hải Đăng 9); Trendy Musttry (Hải Đăng 1); MyMy Bakery – The Zurich; Vietgangz Beach Club (Sao Biển 18).
+- **Marina (3):** Landzone Coffee; Stay in (Takara) HA1.50; Bigcity coffee&cake HD08. · **Gardenia (2):** Bia Hơi Volume (BT08); Houjicha (Violet 4). · **Dragon Bay (2):** Cafe Đậm (PG1-28); Gong Cha Hạ Long (HG01-09).
+- **Metropolis (1):** LAB Cafe.Dessert.Brunch (tầng 1 Vincom Metropolis). · **Riverside (1):** 1996 Cafe & Restaurant. · **Star City (1):** Highlands Coffee HH09.
+- Đã tìm ở 13 khu: Ocean Park 1, Cổ Loa, Green Bay, D'Capitale, Metropolis, Nguyễn Chí Thanh, Skylake, Royal City, Riverside, Gardenia, Star City, Marina, Dragon Bay. Cổ Loa, Green Bay, D'Capitale, Nguyễn Chí Thanh, Skylake, Royal City: các quán Google hiện đều đã có trên web hoặc nằm ngoài khu.
+- **Không thêm:** Highlands SB22 (đã có Highlands Sao Biển 22-32), BowThai và Le Bistro Rouge Riverside (đã có), Phở Lý Quốc Sư Marina CS 268 (gần trùng quán đã có), Bún phở Tâm Hùng (chợ Sa, ngoài Cổ Loa), Karaoke Titanic (karaoke, phố Giáp Nhất), Princess Beer Garden, Santorini, BbMarina, VICESCO (địa chỉ không ghi rõ trong Marina), Tiệm Sen Đá (phố Trần Danh Tuyên), Geofoods Gardenia (không rõ là quán ăn), Paris Of Dragon Bay (khách sạn).
+
+### Không xác định được trên Google (giữ nguyên)
+- **Ocean Park 2 (16):** Dookki, Highlands Coffee Vincom OP2, Cơm nhà, Phở gà phố cổ, Nhà Hàng Green, Zone Việt Coffee, Caffe Verra, Fresh Garden, Quán Ăn Vặt (Google chỉ ra quán cùng tên ở OP1/nơi khác); Bánh Sinh Nhật Lee Bakery (trùng một quán Lee Bakery khác trên web); Lẩu nướng Hằng Kim (Google ra cơ sở ở Như Phượng Hạ, ngoài khu); Nhà hàng Sơn Dương (Google không ghi rõ trong khu); Bếp Nhà 89, Cơm Văn Phòng Chà Là, Quán nhậu hạo nam, Nướng Trung Hoa (Google ra quán khác ở gần).
+- **Ocean Park 3 (10):** Ketot Café, Zozo BBQ K-Town, Quán ăn vặt Việt - Hàn, Mông Quán Grand World, Chè Dừa Hoàng Gia, Quán Cơm Ngon Phố Đông 2, Lẩu gà lá é Quân Kun (ghim cách 961 m), Nhà Hàng Hasa-Tasa, Cà phê Ecoffee Trung Nguyên Vịnh Thiên Đường, Rohome Coffee & Restaurant.
+
 ## Lần chạy 22/12/2026
 
 - **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Ecopark 47 · Ocean Park 1: 35 · Ocean Park 3: 28 · Smart City 26 · Times City 23 · Royal City 23 · D'Capitale 23 · Metropolis 19 · Green Bay 16 · Cổ Loa 4 · Nguyễn Chí Thanh 4 · Ocean Park 2: 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 14/12 (ưu tiên các khu ít quán). Còn khoảng 390 quán đến hạn (chủ yếu Ocean Park 2, 3, Riverside) để lần sau. Google không chặn lần này.
