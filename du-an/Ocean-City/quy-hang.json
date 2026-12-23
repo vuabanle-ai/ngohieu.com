@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "08:46 23/12/2026",
+"updated": "10:11 23/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -235,208 +235,6 @@
 "tts": 24892000000,
 "vay": 27837000000
 }
-},
-"KĐ-83": {
-"src": [
-"5S",
-"Bighomes",
-"Home Plus",
-"MICC",
-"Mayhomes",
-"Newstarland",
-"Novasky",
-"Phúc Lộc",
-"Queen Land",
-"SSM",
-"Tân Hương Phát",
-"Tân Thời Đại",
-"VHS",
-"VSL",
-"Đất Việt"
-],
-"loai": "BTSL Shop",
-"dt": "150",
-"dtxd": "355.9",
-"tcbg": "Thô",
-"huong": "Tây-Nam",
-"gia": 27498244586,
-"bg": {
-"tttd": 24774066250,
-"tts": 22925494670,
-"vay": 25636732990
-},
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
-"offers": [
-{
-"src": "Novasky",
-"gia": 27498000000,
-"tcbg": "Thô"
-},
-{
-"src": "Mayhomes",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "Queen Land",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 27498244586
-},
-{
-"src": "Phúc Lộc",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "SSM",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "5S",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 27498244586
-},
-{
-"src": "MICC",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 27498244586,
-"tcbg": "Bàn giao thô"
-},
-{
-"src": "Tân Hương Phát",
-"gia": 27498244586,
-"tcbg": "Thô"
-}
-]
-},
-"KĐ-85": {
-"src": [
-"5S",
-"Bighomes",
-"Home Plus",
-"MICC",
-"Mayhomes",
-"Newstarland",
-"Novasky",
-"Phúc Lộc",
-"Queen Land",
-"SSM",
-"Tân Hương Phát",
-"Tân Thời Đại",
-"VHS",
-"VSL",
-"Đất Việt"
-],
-"loai": "BTSL Shop",
-"dt": "150",
-"dtxd": "355.9",
-"tcbg": "Thô",
-"huong": "Tây-Nam",
-"gia": 26339951576,
-"bg": {
-"tttd": 23730411750,
-"tts": 21959631510,
-"vay": 24556775860
-},
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Queen Land",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Bighomes",
-"gia": 26339951576
-},
-{
-"src": "Phúc Lộc",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "SSM",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "5S",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Newstarland",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 26339951576
-},
-{
-"src": "MICC",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 26339951576,
-"tcbg": "Bàn giao thô"
-},
-{
-"src": "Tân Hương Phát",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
-"src": "Novasky",
-"gia": 26340000000,
-"tcbg": "Thô"
-}
-]
 },
 "KĐ2-06": {
 "src": [
@@ -4464,6 +4262,20 @@
 },
 "quy": "Độc quyền 5S"
 },
+"VX3-80": {
+"src": [
+"Phúc Lộc"
+],
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23498484902,
+"bg": {
+"tts": 19543000000,
+"vay": 21881000000
+}
+},
 "VX3-83": {
 "src": [
 "Tân Hương Phát"
@@ -5341,6 +5153,20 @@
 "tts": 24667000000
 }
 },
+"ĐLBM-161": {
+"src": [
+"Phúc Lộc"
+],
+"loai": "Shophouse",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"gia": 22970866780,
+"bg": {
+"tts": 19114000000,
+"vay": 21393000000
+}
+},
 "ĐLBM-163": {
 "src": [
 "SSM",
@@ -6179,7 +6005,6 @@
 "check": {
 "KĐ-101": {
 "src": [
-"5S",
 "Bighomes",
 "Home Plus",
 "MICC",
@@ -6243,11 +6068,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 25096433644,
-"tcbg": "Thô"
-},
-{
 "src": "Newstarland",
 "gia": 25096433644,
 "tcbg": "Thô"
@@ -6272,11 +6092,10 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ"
 },
 "KĐ-107": {
 "src": [
-"5S",
 "Bighomes",
 "Home Plus",
 "MICC",
@@ -6335,11 +6154,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
-{
 "src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
@@ -6369,11 +6183,10 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng MD Land, Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, MD Land, Tân Thời Đại bôi đỏ"
 },
 "KĐ-109": {
 "src": [
-"5S",
 "Bighomes",
 "Home Plus",
 "MICC",
@@ -6432,11 +6245,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
-{
 "src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
@@ -6466,11 +6274,10 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ"
 },
 "KĐ-111": {
 "src": [
-"5S",
 "Bighomes",
 "Home Plus",
 "MICC",
@@ -6529,11 +6336,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
-{
 "src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
@@ -6563,7 +6365,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ"
 },
 "KĐ-270": {
 "src": [
@@ -6872,9 +6674,200 @@
 ],
 "why": "bảng hàng ghi Check admin"
 },
+"KĐ-83": {
+"src": [
+"Bighomes",
+"Home Plus",
+"MICC",
+"Mayhomes",
+"Newstarland",
+"Novasky",
+"Phúc Lộc",
+"Queen Land",
+"SSM",
+"Tân Hương Phát",
+"Tân Thời Đại",
+"VHS",
+"VSL",
+"Đất Việt"
+],
+"loai": "BTSL Shop",
+"dt": "150",
+"dtxd": "355.9",
+"tcbg": "Thô",
+"huong": "Tây-Nam",
+"gia": 27498244586,
+"bg": {
+"tttd": 24774066250,
+"tts": 22925494670,
+"vay": 25636732990
+},
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
+"offers": [
+{
+"src": "Novasky",
+"gia": 27498000000,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "Queen Land",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 27498244586
+},
+{
+"src": "Phúc Lộc",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "Home Plus",
+"gia": 27498244586
+},
+{
+"src": "MICC",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 27498244586,
+"tcbg": "Bàn giao thô"
+},
+{
+"src": "Tân Hương Phát",
+"gia": 27498244586,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
+"KĐ-85": {
+"src": [
+"Bighomes",
+"Home Plus",
+"MICC",
+"Mayhomes",
+"Newstarland",
+"Novasky",
+"Phúc Lộc",
+"Queen Land",
+"SSM",
+"Tân Hương Phát",
+"Tân Thời Đại",
+"VHS",
+"VSL",
+"Đất Việt"
+],
+"loai": "BTSL Shop",
+"dt": "150",
+"dtxd": "355.9",
+"tcbg": "Thô",
+"huong": "Tây-Nam",
+"gia": 26339951576,
+"bg": {
+"tttd": 23730411750,
+"tts": 21959631510,
+"vay": 24556775860
+},
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
+"offers": [
+{
+"src": "Mayhomes",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "Queen Land",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 26339951576
+},
+{
+"src": "Phúc Lộc",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "Home Plus",
+"gia": 26339951576
+},
+{
+"src": "MICC",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
+"gia": 26339951576,
+"tcbg": "Bàn giao thô"
+},
+{
+"src": "Tân Hương Phát",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "Novasky",
+"gia": 26340000000,
+"tcbg": "Thô"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "KĐ-99": {
 "src": [
-"5S",
 "Bighomes",
 "Home Plus",
 "MICC",
@@ -6938,11 +6931,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "5S",
-"gia": 25096433644,
-"tcbg": "Thô"
-},
-{
 "src": "Newstarland",
 "gia": 25096433644,
 "tcbg": "Thô"
@@ -6967,7 +6955,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Tân Thời Đại bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ"
 },
 "KĐ5-118": {
 "src": [
@@ -15388,13 +15376,6 @@
 "since": "16/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"VX3-80": {
-"loai": "Song lập",
-"dt": "144.0",
-"gia": 23498484902,
-"since": "09/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
 "VX3-82": {
 "loai": "Song lập",
 "dt": "144.0",
@@ -16303,13 +16284,6 @@
 "loai": "ĐLBM-149",
 "dtxd": "402.9",
 "tcbg": "Shophouse"
-},
-"ĐLBM-161": {
-"loai": "Shophouse",
-"dt": "110.0",
-"gia": 22970866780,
-"since": "21/12/2026",
-"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-175": {
 "since": "07/12/2026",
