@@ -1,7 +1,7 @@
 // Sa bàn 3D Lumière Orient Pearl, đặt trên mặt bằng Vinhomes Ocean Park 1. Máy không có WebGL thì chạy bản 2D (sa-ban-2d.js).
 // hinh-3d.json: đơn vị mét, gốc ở giữa lô The Palma, trục x sang phải, z xuống dưới theo mặt bằng tổng thể (Bắc lệch 30 độ theo chiều kim đồng hồ). mb/*.webp: mặt bằng tầng của chủ đầu tư.
 import * as T from 'three';
-import '/assets/nhan-ngoai.js?v=7';
+import '/assets/nhan-ngoai.js?v=8';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(R)await chay();else await import('./sa-ban-2d.js?v=4');

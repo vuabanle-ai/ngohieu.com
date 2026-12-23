@@ -2,14 +2,14 @@
 // 1) Sa bàn 3D:  const N = NhanNgoai.tao(khung, { chon: ma => … });
 //      N.dat(khoa, [{ ma, ten, phu, tt, uu, mo, p: [[x, y], …] }]);   // p: viền căn trên mặt sàn; khoa đổi mới dựng lại
 //      N.xep(p => [xManHinh, yManHinh]);                              // gọi sau mỗi lần vẽ
-//      tao(khung, { thuNho: 70 }): tòa thu nhỏ trên màn hình thì nhãn nhỏ theo (đủ cỡ khi một căn rộng từ 70px, nhỏ nhất 55%); CSS trang dùng calc(…*var(--nn,1))
+//      tao(khung, { thuNho: 70 }): tòa thu nhỏ trên màn hình thì nhãn nhỏ theo (đủ cỡ khi một căn rộng từ 70px, nhỏ nhất 55%, đổi bằng nhoNhat); khoảng cách tới tòa, đường gióng cũng thu theo. CSS trang dùng calc(…*var(--nn,1))
 // 2) Mặt bằng 2D: <script src="/assets/nhan-ngoai.js" data-phang="#plan"></script>
 //      tự nhận khối có svg (polygon/path) và nhãn .lb hoặc <text> nằm giữa căn, rồi đẩy nhãn ra ngoài.
 (() => {
   if (window.NhanNgoai) return;
   const css = document.createElement('style');
   css.textContent = `.nn-lop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.nn-lop svg,.nn-vach{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.nn-v{fill:none!important;stroke:#1d2023!important;stroke-width:1.3!important;pointer-events:none}.nn-v.con{stroke:#0f8a4a!important;stroke-width:2!important}.nn-v.check{stroke:#c58a00!important;stroke-width:2!important}.nn-v.on{stroke:#e31b23!important;stroke-width:2.4!important}
+.nn-v{fill:none!important;stroke:#1d2023!important;stroke-width:calc(1.3px*var(--nn,1))!important;pointer-events:none}.nn-v.con{stroke:#0f8a4a!important;stroke-width:calc(2px*var(--nn,1))!important}.nn-v.check{stroke:#c58a00!important;stroke-width:calc(2px*var(--nn,1))!important}.nn-v.on{stroke:#e31b23!important;stroke-width:calc(2.4px*var(--nn,1))!important}
 .nn{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;background:#fff;color:#1d2023;box-shadow:0 1px 4px #0005;border-radius:calc(4px*var(--nn,1));overflow:hidden;font:600 calc(11px*var(--nn,1))/1.25 "Be Vietnam Pro",system-ui,sans-serif;will-change:transform}
 .nn b{display:block;background:#1f4a3c;color:#fff;font-weight:800;font-size:calc(12px*var(--nn,1));padding:1px calc(6px*var(--nn,1))}.nn i{display:block;font-style:normal;padding:1px calc(5px*var(--nn,1))}.nn.gon i{display:none}
 .nn.con b{background:#0f8a4a}.nn.check b{background:#c58a00}.nn.ban b{background:#6d7378}.nn.on b{background:#e31b23}.nn.mo,.nn-v.mo{opacity:.35}
@@ -48,7 +48,7 @@
     return (x, y) => { const k = m[6] * x + m[7] * y + m[8]; return [b[0] + (m[0] * x + m[1] * y + m[2]) / k * w, b[1] + (m[3] * x + m[4] * y + m[5]) / k * z] };
   }
   // Xếp nhãn: ds đã có .neo, .w/.h (đủ) và .w2/.h2 (gọn); trả về .r = [x, y, gọn?, A] hoặc null
-  function xepNhan(ds, S, chieu, { w, h, vat = [], le = 3, xa = 14, gonDuoc = true }) {
+  function xepNhan(ds, S, chieu, { w, h, vat = [], le = 3, xa = 14, gonDuoc = true, co = 1 }) {
     const ng = nguoc(chieu, S.b), da = [...vat], vach = []; for (const u of ds) u.r = null; if (!ng) return;
     const che = q => { const nx = Math.max(2, Math.ceil((q[2] - q[0]) / 9)), ny = Math.max(2, Math.ceil((q[3] - q[1]) / 9)); for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) { const [x, y] = ng(q[0] + (q[2] - q[0]) * i / nx, q[1] + (q[3] - q[1]) * j / ny); if (S.co(x, y)) return true } return false };
     const qua = (B, X, Y) => { const n = Math.ceil(Math.hypot(X - B[0], Y - B[1]) / 8); for (let i = 1; i < n; i++) { const t = i / n, [x, y] = ng(B[0] + (X - B[0]) * t, B[1] + (Y - B[1]) * t); if (i * 8 > 10 && S.co(x, y)) return true } return false }; // đường gióng không cắt qua căn khác
@@ -56,7 +56,7 @@
       tim: for (const gon of gonDuoc ? [0, 1] : [0]) { const W = gon ? u.w2 : u.w, H = gon ? u.h2 : u.h; let tot = null;
         for (const N of u.neo) { const g = N.g || [N.p[0] - N.n[0] * u.sau, N.p[1] - N.n[1] * u.sau], A = chieu(g), B = chieu(N.p), C = chieu([N.p[0] + N.n[0] * S.c * .3, N.p[1] + N.n[1] * S.c * .3]); if (!A || !B || !C || B[0] < 0 || B[1] < 0 || B[0] > w || B[1] > h) continue;
           let dx = C[0] - B[0], dy = C[1] - B[1], l = Math.hypot(dx, dy); if (l < .01) continue; dx /= l; dy /= l; const nua = Math.min(W / 2 / Math.max(.01, Math.abs(dx)), H / 2 / Math.max(.01, Math.abs(dy)));
-          for (let k = 0; k < xa; k++) { const D = 7 + nua + k * 9; if (tot && D + 0 >= tot.d) break; for (const e of k ? [0, 1, -1, 2, -2, 3, -3] : [0, .5, -.5]) { const d = D + Math.abs(e) * 9; if (tot && d >= tot.d) continue; const X = B[0] + dx * D - dy * e * 14, Y = B[1] + dy * D + dx * e * 14, q = [X - W / 2 - le, Y - H / 2 - le, X + W / 2 + le, Y + H / 2 + le];
+          for (let k = 0; k < xa; k++) { const D = (7 + k * 9) * co + nua; if (tot && D + 0 >= tot.d) break; for (const e of k ? [0, 1, -1, 2, -2, 3, -3] : [0, .5, -.5]) { const d = D + Math.abs(e) * 9 * co; if (tot && d >= tot.d) continue; const X = B[0] + dx * D - dy * e * 14 * co, Y = B[1] + dy * D + dx * e * 14 * co, q = [X - W / 2 - le, Y - H / 2 - le, X + W / 2 + le, Y + H / 2 + le];
               if (q[0] < 0 || q[1] < 0 || q[2] > w || q[3] > h || da.some(o => cham(q, o)) || (chat && (qua(B, X, Y) || vach.some(v => cat(v[0], v[1], q)) || da.some(o => cat(A, [X, Y], o)))) || che(q)) continue; tot = { d, X, Y, q, A } } } }
         if (tot) { u.r = [tot.X, tot.Y, gon, tot.A]; da.push(tot.q); vach.push([tot.A, [tot.X, tot.Y]]); break tim } } }
   }
@@ -66,7 +66,7 @@
   const do2 = u => { u.e.style.display = ''; u.e.classList.remove('gon'); u.w = u.e.offsetWidth; u.h = u.e.offsetHeight; u.e.classList.add('gon'); u.w2 = u.e.offsetWidth; u.h2 = u.e.offsetHeight };
   const dat1 = (u, ox = 0, oy = 0) => { const an = !u.r; u.e.style.display = u.v.style.display = an ? 'none' : ''; if (an) return; const [x, y, gon, A] = u.r; u.e.classList.toggle('gon', !!gon); u.e.style.transform = `translate(${Math.round(x - (gon ? u.w2 : u.w) / 2 - ox)}px,${Math.round(y - (gon ? u.h2 : u.h) / 2 - oy)}px)`; u.v.setAttribute('d', `M${(A[0] - ox).toFixed(1)} ${(A[1] - oy).toFixed(1)}L${(x - ox).toFixed(1)} ${(y - oy).toFixed(1)}`) };
 
-  function tao(khung, { chon, boQua = '', xa = 14, le = 3, thuNho = 0 } = {}) {   // xa: số nấc được đẩy nhãn ra xa; le: khe hở giữa hai nhãn. Tầng nhiều căn nhỏ thì tăng xa, giảm le
+  function tao(khung, { chon, boQua = '', xa = 14, le = 3, thuNho = 0, nhoNhat = .55 } = {}) {   // xa: số nấc được đẩy nhãn ra xa; le: khe hở giữa hai nhãn. Tầng nhiều căn nhỏ thì tăng xa, giảm le
     const lop = document.createElement('div'), svg = document.createElementNS(NS, 'svg'); lop.className = 'nn-lop'; lop.setAttribute('aria-hidden', 'true'); lop.append(svg); khung.append(lop);
     let khoa = null, T = [], vat = [], vatT = -1e9, dn = null, chuaDo = false, cu = null, kCo = 1;
     document.fonts?.ready.then(() => { chuaDo = true; if (cu && T.length) api.xep(cu) });
@@ -81,8 +81,8 @@
       chon(ma) { for (const t of T) for (const u of t.ds) { const o = u.ma === ma; u.e.classList.toggle('on', o); u.v.classList.toggle('on', o) } },
       doLai() { for (const t of T) t.ds.forEach(do2) },
       xep(chieu) { if (!T.length || !khung.clientWidth) return; if (thuNho) { const S = T[0].S, c0 = typeof chieu === 'function' ? chieu : chieu[0], m = [(S.b[0] + S.b[2]) / 2, (S.b[1] + S.b[3]) / 2], a = c0(m), b = c0([m[0] + S.c, m[1]]), d = c0([m[0], m[1] + S.c]);
-        if (a && b && d) { const k = Math.round(Math.min(1, Math.max(.55, (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(d[0] - a[0], d[1] - a[1])) / 2 / thuNho)) * 20) / 20; if (k !== kCo) { kCo = k; khung.style.setProperty('--nn', k); chuaDo = true } } }
-        if (!T[0].ds[0].w || chuaDo) { chuaDo = false; for (const t of T) t.ds.forEach(do2) } cu = chieu; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v, xa, le }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - le, u.r[1] - H / 2 - le, u.r[0] + W / 2 + le, u.r[1] + H / 2 + le]) } dat1(u) } } },
+        if (a && b && d) { const k = Math.round(Math.min(1, Math.max(nhoNhat, (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(d[0] - a[0], d[1] - a[1])) / 2 / thuNho)) * 20) / 20; if (k !== kCo) { kCo = k; khung.style.setProperty('--nn', k); chuaDo = true } } }
+        if (!T[0].ds[0].w || chuaDo) { chuaDo = false; for (const t of T) t.ds.forEach(do2) } cu = chieu; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v, xa, le, co: kCo }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - le, u.r[1] - H / 2 - le, u.r[0] + W / 2 + le, u.r[1] + H / 2 + le]) } dat1(u) } } },
       tai(x, y) { for (const t of T) for (const u of t.ds) if (u.r && Math.abs(x - u.r[0]) < (u.r[2] ? u.w2 : u.w) / 2 + 4 && Math.abs(y - u.r[1]) < (u.r[2] ? u.h2 : u.h) / 2 + 4) return u.ma; return null },   // mã căn của nhãn tại điểm bấm
       get thieu() { return T.flatMap(t => t.ds.filter(u => !u.r).map(u => u.ten)) }
     };

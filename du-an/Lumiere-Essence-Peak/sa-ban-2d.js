@@ -1,5 +1,5 @@
 // Sa bàn 2D Lumière Essence Peak cho máy không có WebGL: mặt bằng tầng của chủ đầu tư trên nền mặt bằng tổng thể, nhãn căn nằm ngoài mép tòa (assets/nhan-ngoai.js).
-import '/assets/nhan-ngoai.js?v=7';
+import '/assets/nhan-ngoai.js?v=8';
 const $=i=>document.getElementById(i),tai=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json());
 const [H,Q]=await Promise.all([tai('hinh-3d.json?v=1'),tai('quy-hang.json')]);
 const TOA={Y2:'Peak I',Y3:'Peak II'},TK=Object.keys(TOA),TT={con:'Còn hàng',check:'Check admin',ban:'Đã bán',na:'Không có trong bảng hàng'};

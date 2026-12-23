@@ -331,3 +331,6 @@
 - Khu Vin 2 dùng chung cho mọi trang chung cư Ocean Park 2: `du-an/vinhomes-ocean-park-2/quanh/` gồm nen-cc.js (`nenVin2`, mặt bằng khu + ô nét + tên dự án khi nhìn xa) và toan-khu-3d.json (33 tòa: The Parkland 9, Masteri Trinity Square 9, Masteri Grand Coast 7, Lumière SpringBay 4, Lumière Ocean Crest 4), dựng bằng `python3 tools/ocp2_toan_khu_3d.py`. Đổi thì tăng `?v=` ở trang nạp và chung-cu.js.
 - Masteri Trinity Square: vị trí theo hình in trên mặt bằng Ocean Park 2, chưa có tổng mặt bằng chủ đầu tư nên chỉ ghi tên phân khu, không ghi mã tòa. The CityOn, Masteri Era Landmark nằm ở Ocean Park 3, không ghép vào đây.
 - Sa bàn Ocean Park 2 (sa-ban.js + `chung-cu.js`): phối cảnh The Parkland ốp đúng khu đất, 33 tòa có nhãn, bấm hiện thẻ và nút mở sa bàn dự án; hàng nút phân khu có thêm 5 dự án chung cư.
+
+## Nhãn căn thu nhỏ theo bản đồ (anh Hiếu yêu cầu 23/12/2026: "thu nhỏ bản đồ thì bảng tên, giá cũng thu nhỏ cho đỡ che màn hình")
+- nhan-ngoai.js: `tao(khung, { thuNho, nhoNhat })`. `thuNho` = bề rộng (px) của một căn ở góc nhìn mặc định khi chọn tầng, nên mở ra nhãn đủ cỡ, thu nhỏ thì nhãn, đường gióng, khoảng cách cùng nhỏ theo. Seasons Garden: 50 (iPad ngang), 36 (dọc), 16 (điện thoại), nhỏ nhất 35%.

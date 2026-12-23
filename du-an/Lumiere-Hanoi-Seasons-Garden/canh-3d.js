@@ -157,7 +157,7 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     } can();
   }
   // nhãn căn ngoài mép tòa (assets/nhan-ngoai.js): mã đủ tòa-tầng-căn, diện tích, giá. Đang lọc thì chỉ căn khớp được tô màu, căn khác giữ nhãn nền trắng
-  const NN = NhanNgoai.tao(box, { xa: 30, le: 1 }), vN = new THREE.Vector3(); let lanN = 0, maN = null;
+  const NN = NhanNgoai.tao(box, { xa: 30, le: 1, thuNho: W() < 700 ? 16 : W() < 1000 ? 36 : 50, nhoNhat: .35 }), vN = new THREE.Vector3(); let lanN = 0, maN = null;
   const xepN = () => { if (!cat) return; const y = caoDo(cat.f) + FH + .2; NN.xep(p => { vN.set(p[0], y, p[1]).project(cam); return vN.z > 1 ? null : [(vN.x + 1) / 2 * W(), (1 - vN.y) / 2 * H()] }) };
   const so2 = x => x.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
   function matBang() {      // cắt tòa tại một tầng: phủ mặt bằng gốc và giá lên mặt cắt
