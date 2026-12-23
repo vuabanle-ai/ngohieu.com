@@ -22,7 +22,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#dfeaf0}
 #stage.drag{cursor:grabbing}
-#world{position:absolute;left:0;top:0;width:2576px;height:1814px;transform-origin:0 0;will-change:transform}
+#world{position:absolute;left:0;top:0;width:2576px;height:1814px;transform-origin:0 0}
+#world.dong{will-change:transform}
+#loVec{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}#loVec.on{opacity:1}#loVec svg{position:absolute;inset:0;width:100%;height:100%}#loVec path{stroke-width:var(--sw,.4px)}
 #world img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #world svg{position:absolute;inset:0;width:100%;height:100%}
 #hd4{position:absolute;inset:0;pointer-events:none}#hd4 img{position:absolute;opacity:0;transition:opacity .25s;user-select:none;-webkit-user-drag:none}#hd4 img.ok{opacity:1}
@@ -125,6 +127,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  <div id="world">
   <img id="nen" src="nen-ocp1-nho.webp" alt="Tổng mặt bằng tiện ích Vinhomes Ocean Park 1" width="2576" height="1814">
   <div id="hd4" aria-hidden="true"></div>
+  <div id="loVec" aria-hidden="true"></div>
   <svg id="zones" viewBox="0 0 2576 1814" aria-hidden="true"></svg>
   <div id="pins"></div>
  </div>
@@ -277,8 +280,9 @@ const stage = $('stage'), world = $('world');
 let s = 1, tx = 0, ty0 = 0, minS = .2, hdOn = false;
 function apply() {
   world.style.transform = `translate(${tx}px,${ty0}px) scale(${s})`;
+  world.style.setProperty('--sw', (0.75 / s).toFixed(3) + 'px');
   world.style.setProperty('--k', Math.min(1.7, Math.max(.5, .6 / s)));
-  hd(); hd4();
+  hd(); hd4(); loVec(); dong();
 }
 function clamp() {
   const vw = SW(), vh = SH(), w = W * s, h = H * s;
@@ -323,6 +327,16 @@ const big = new Image(); big.onload = () => { if (!hdOn) $('nen').src = big.src 
 // ảnh nét gấp đôi (AI phóng to) chỉ tải khi phóng to cần thêm chi tiết
 function hd() { if (hdOn || s * (devicePixelRatio || 1) < 1.05) return; hdOn = true;
   const h = new Image(); h.onload = () => { $('nen').src = h.src }; h.src = 'nen-ocp1-hd.webp' }
+// Đang kéo/phóng thì để trình duyệt giữ lớp ảnh (mượt); dừng tay 250 ms thì bỏ will-change để iPad vẽ lại đúng độ nét ở mức phóng mới
+var dongT = 0;
+function dong() { world.classList.add('dong'); clearTimeout(dongT); dongT = setTimeout(() => world.classList.remove('dong'), 250) }
+// Ô lô biệt thự vẽ lại bằng vector (lo-vector.svg), hiện khi phóng to để viền lô luôn sắc
+var loNap = false;
+function loVec() {
+  const on = s * (devicePixelRatio || 1) >= 1.15, el = $('loVec');
+  if (on && !loNap) { loNap = true; fetch('lo-vector.svg?v=1').then(r => r.ok ? r.text() : '').then(t => { el.innerHTML = t; loVec() }).catch(() => {}) }
+  el.classList.toggle('on', on && !!el.firstElementChild);
+}
 // ảnh nét gấp 4 (AI phóng to) cắt 8×6 mảnh, chỉ tải mảnh đang nhìn khi phóng to sát
 var XS = [0,1288,2576,3864,5152,6440,7728,9016,10304], YS = [0,1209,2419,3628,4837,6047,7256], T4 = {};
 var t4Timer = 0;
