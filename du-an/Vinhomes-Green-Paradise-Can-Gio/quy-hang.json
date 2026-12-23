@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "22:58 22/12/2026",
+"updated": "11:41 23/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -8796,9 +8796,20 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"VSL"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.1",
+"dtxd": "333.3",
+"tcbg": "Thô không thang",
+"gia": 19805505497,
+"bg": {
+"tttd": 19723000000,
+"tts": 18247000000,
+"vay": 20415000000
+},
+"quy": "Độc quyền VSL"
 },
 "VT-96": {
 "src": [
