@@ -108,7 +108,7 @@ def main():
            'tam': [round(tam[0], 2), round(tam[1], 2)], 'lat': round(lat, 6), 'ranh': met(RANH),
            'duong': [nhan('Đường Đảo Dừa 9', (283, 520), (300, 446)), nhan('Đường Chà Là 15', (1285, 395), (1335, 338)), nhan('Công viên trung tâm 3,6 ha', (735, 640), (835, 640)), nhan('Đại lộ Ngọc Trai', (1440, 62), (1500, 105))],
            'tang': {'cao': [5.4] + [3.3] * 40, 'de': 1}, 'toa': toa,
-           'nen': {'anh': 'nen-phoi-canh.webp?v=1', 'w': W0, 'h': 3000, 'm': [round(A.real, 6), round(-A.imag, 6), round(B.real, 3), round(A.imag, 6), round(A.real, 6), round(B.imag, 3)], 'cat': met(CAT)},
+           'nen': {'anh': 'nen-phoi-canh.webp?v=2', 'w': W0, 'h': 3000, 'm': [round(A.real, 6), round(-A.imag, 6), round(B.real, 3), round(A.imag, 6), round(A.real, 6), round(B.imag, 3)], 'cat': met(CAT)},
            'khoi': khoi}
     json.dump(out, open(os.path.join(D, 'hinh-3d.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('tam', out['tam'], out['lat'], os.path.getsize(os.path.join(D, 'hinh-3d.json')) // 1024, 'KB')

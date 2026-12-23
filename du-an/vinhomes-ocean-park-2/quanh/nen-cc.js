@@ -15,7 +15,7 @@ export async function nenVin2({ THREE, scene, cam, r, can, met, H, thu = 0, y: Y
     const [a, b, c, d, e, f] = l.A, det = a * e - b * d, uv = ([X, Y]) => { const u = (e * (X - c) - b * (Y - f)) / det, v = (-d * (X - c) + a * (Y - f)) / det; return [u / l.w, 1 - v / l.h] };
     const xz = l.cat.map(q => met(...q)), tg = THREE.ShapeUtils.triangulateShape(xz.map(([x, z]) => new THREE.Vector2(x, z)), []), g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(xz.flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(l.cat.flatMap(uv), 2)); g.setIndex(tg.flat());
-    tai.load(l.url + '?v=1', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = an; const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: true, depthWrite: false, alphaTest: .02, side: THREE.DoubleSide }));
+    tai.load(l.url + '?v=2', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = an; const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: true, depthWrite: false, alphaTest: .02, side: THREE.DoubleSide }));
       m.position.y = Y + .12; m.renderOrder = -1.3 + thu; m.userData.pc = l.ten; G.add(m); can() }) } }).catch(e => console.warn('phối cảnh dự án', e));
   scene.add(G); for (const l of LOP) tai.load(l.dir + l.anh + (nho ? '-nho.webp' : '.webp') + '?v=11', t => { tam(l.goc, t, Y, -1.6 + l.o); can() });
   const O = []; for (const l of LOP) { const T = l.T; for (let i = 0; i < T.ny; i++) for (let k = 0; k < T.nx; k++) { if (T.b[i * T.nx + k] !== '1') continue;
@@ -36,6 +36,8 @@ export async function nenVin2({ THREE, scene, cam, r, can, met, H, thu = 0, y: Y
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, toneMapped: false })), [gx, gz] = met(mx, my); s.position.set(gx, 190, gz); s.renderOrder = 30; s.visible = false; s.userData.r = c.width / 112; scene.add(s); return s });
   const veNhan = () => { const xa = cam.position.length() > 2100; const cao = 38 / H() * 2 * Math.tan(cam.fov * Math.PI / 360); for (const s of NH) { const d = cam.position.distanceTo(s.position); s.visible = xa; s.scale.set(d * cao * s.userData.r, d * cao, 1) }
     for (const s of scene.children) if (s.isSprite && !NH.includes(s)) s.visible = cam.position.distanceTo(s.position) > 240 };   // nhãn tòa bên cạnh ẩn khi nhìn sát, khỏi che mặt bằng
-  const veHet = () => { if (nhan) veNhan(); ve() };
+  // cả khu phải sáng, rõ: bỏ sương mù phủ xám khi nhìn xa, nâng sáng ảnh vệ tinh ngoài ranh
+  const sang = () => { if (scene.fog) { scene.fog.near = 9000; scene.fog.far = 24000 } for (const m of scene.children) if (m.isMesh && !m.userData.sang && m.material.map && m.material.color && m.material.color.getHex() === 0xf2efe8) { m.userData.sang = 1; m.material.color.setScalar(1.4) } };
+  const veHet = () => { if (nhan) { sang(); veNhan() } ve() };
   return { ve: veHet, bat: () => bat, doi(on) { bat = !!on; G.visible = bat; can() } };
 }

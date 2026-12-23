@@ -423,8 +423,8 @@ const tenView = v => (v = v.replace(/^View\s+/i, '').replace(/^(Nội|Ngoại) K
 const quy = { available: Q0.available || {}, check: Q0.check || {}, sold: Q0.sold || {} };
 const stage = document.getElementById('stage');
 if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });
-const P3 = window.PKL3D = await moTrang({ hinh: 'hinh-3d.json?v=1', quyBu: () => quy, dau: 'P5', goc: [-.5, .98, 1.12], tenTang, TEN: Object.fromEntries(['P1', 'P2', 'P3', 'P5', 'P6', 'P8', 'M1', 'M3'].map(k => [k, 'Tòa ' + k])),
- them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=4').then(m => m.nenVin2(c)),
+const P3 = window.PKL3D = await moTrang({ hinh: 'hinh-3d.json?v=2', quyBu: () => quy, dau: 'P5', goc: [-.5, .98, 1.12], tenTang, TEN: Object.fromEntries(['P1', 'P2', 'P3', 'P5', 'P6', 'P8', 'M1', 'M3'].map(k => [k, 'Tòa ' + k])),
+ them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=5').then(m => m.nenVin2(c)),
  canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=2', bo: 'The Parkland', goc: '/du-an/', khu: 'Cả khu Vin 2, Vin 3', the: true }, xa: 3, coChu: 1.4, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
  matTien: { '*': { url: 'mat-tien.webp?v=1', rong: 26.6, tang: 5 } },
  ten3d: 'Sa bàn 3D The Parkland: 8 tòa P1, P2, P3, P5, P6, P8, M1, M3 trong Vinhomes Ocean Park 2',
@@ -441,7 +441,9 @@ if (S3) { const tx = S3.T.P5.tang[5].material[1].map, xong = new Set();
  for (const t of Object.values(S3.T)) for (const ds of Object.values(t.hop)) for (const c of ds) { const m = [].concat(c.me.material)[1], s = quy.available[c.ma] ? 'con' : quy.check[c.ma] ? 'check' : quy.sold[c.ma] ? 'ban' : ''; if (!s || xong.has(s) || !m || !m.color) continue; xong.add(s); m.map = tx; m.color.set({ con: 0x5dff9e, check: 0xffe14d, ban: 0xffffff }[s]); if (s === 'con' && m.emissive) m.emissive.set(0x0a4a24); m.needsUpdate = true }
  S3.capNhat() }
 { const b = document.createElement('button'); b.type = 'button'; b.id = 'nenBtn'; b.textContent = 'Xem ảnh vệ tinh'; stage.append(b);
- b.onclick = () => { const k = S3 && S3.them(); if (!k) return; const on = !k.bat(); k.doi(on); b.textContent = on ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' } }
+ const dat = on => { const k = S3 && S3.them(); if (!k) return; k.doi(on); b.textContent = on ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' }; b.onclick = () => dat(!S3.them().bat());
+ // "Cả dự án", "Cả khu Vin 2, Vin 3" luôn về nền mặt bằng sáng (anh Hiếu yêu cầu 23/12/2026)
+ document.getElementById('toaNut').addEventListener('click', e => { const n = e.target.closest('button'); if (n && (n.dataset.t === '*' || n.dataset.t === '')) dat(true) }) }
 { const b = document.createElement('button'); b.type = 'button'; b.className = 'ct'; b.textContent = 'Chi tiết căn, phiếu tính giá'; document.querySelector('#tom .nn2').prepend(b); b.onclick = () => window.moCanPKL && window.moCanPKL(document.getElementById('tomTen').textContent) }
 // bảng hàng trực tiếp ở phần dưới trang đọc xong thì sa bàn đổi màu theo
 window.capQuyPKL = q => { const a = q.available || {}; if (JSON.stringify(Object.keys(a).sort()) === JSON.stringify(Object.keys(quy.available).sort())) { quy.available = a; return }
