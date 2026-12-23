@@ -132,7 +132,7 @@ const AP = { 4: 'tầng 4', le: 'tầng 5, 7, 9, 11, 13', chan: 'tầng 6, 8, 10
 // Mã căn giữ như cũ: Duplex tính ở tầng dưới (tầng chẵn), Sky Villa ở tầng 14
 const maCan = (t, i, m) => { const k = m.replace(/^4\.|\*$/g, '').replace('-', ''); return `${t}-${String(/^DL/.test(k) && i % 2 ? i - 1 : i === 15 ? 14 : i).padStart(2, '0')}-${k}` };
 const GHEP = (k, i) => /^SK/.test(k) ? (i === 14 ? 'Tầng 1 của căn (tầng 2 ở tầng 15)' : 'Tầng 2 của căn (tầng 1 ở tầng 14)') : /^DL/.test(k) ? (i % 2 ? `Tầng 2 của căn (tầng 1 ở tầng ${i - 1})` : `Tầng 1 của căn (tầng 2 ở tầng ${i + 1})`) : '';
-moTrang({ hinh: 'hinh-3d.json?v=1', quy: null, dau: 'B',
+moTrang({ hinh: 'hinh-3d.json?v=2', quy: null, dau: 'B',
  // Mặt ngoài tòa: ảnh cắt từ banner phối cảnh chủ đầu tư (banner-pc.jpg trên greeniconic.sunshinegroup.vn), 8 tầng × 10,7 m, ốp lặp
  matTien: { '*': { url: 'mat-tien.webp?v=2', rong: 10.7, tang: 8 } }, ten3d: 'Sa bàn 3D Sunshine Green Iconic: tòa A, B, C, D trên ảnh vệ tinh',
  TEN: { A: 'Tòa A', B: 'Tòa B', C: 'Tòa C', D: 'Tòa D' },

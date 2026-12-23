@@ -20,17 +20,23 @@ def khung(vien):
     e = [math.dist(r[i], r[(i + 1) % 4]) for i in range(4)]; i = 0 if e[0] >= e[1] else 1
     a, b, d = r[i], r[(i + 1) % 4], r[(i + 3) % 4]          # a→b cạnh dài, a→d cạnh ngắn
     return a, [(b[0] - a[0]) / (X1 - X0), (b[1] - a[1]) / (X1 - X0)], [(d[0] - a[0]) / (Y1 - Y0), (d[1] - a[1]) / (Y1 - Y0)]
+# Ảnh gốc 1150×838 (cả 15 ảnh thap-b/c/d cùng khổ, cùng khung bản vẽ, lệch ±3 px): hiện rộng 1211 px nên tỉ lệ S, lề trên OY.
+S, OY, WI, HI = 1211 / 1150, (908 - 838 * 1211 / 1150) / 2, 1150, 838
+def op(k):   # phép biến đổi điểm ảnh gốc -> mét cho assets/sa-ban-cc.js (ốp ảnh mặt bằng lên sàn tầng)
+    a, u, v = k
+    return {'w': WI, 'h': HI, 'm': [round(S * u[0], 6), round(S * v[0], 6), round(a[0] - X0 * u[0] + (OY - Y0) * v[0], 3),
+                                    round(S * u[1], 6), round(S * v[1], 6), round(a[1] - X0 * u[1] + (OY - Y0) * v[1], 3)]}
 def dat(p, k):
     a, u, v = k; return [[round(a[0] + (x - X0) * u[0] + (y - Y0) * v[0], 2), round(a[1] + (x - X0) * u[1] + (y - Y0) * v[1], 2)] for x, y in p]
 toa = {'A': {'ten': ['TÒA A', '15 tầng'], 'vien': K['toa']['A']['vien'], 'nhom': []}}
 for t in 'BCD':
     k = khung(K['toa'][t]['vien'])
     toa[t] = {'ten': [f'TÒA {t}', '15 tầng · căn hộ, Duplex, Sky Villa'], 'vien': K['toa'][t]['vien'], 'nhom': [
-        {'t': [4], 'mb': '4', 'o': [{'c': c, 'p': dat(p, k)} for c, p in LE.items()]},
-        {'t': [5, 7, 9, 11, 13], 'mb': 'le', 'o': [{'c': c, 'p': dat(p, k)} for c, p in LE.items()]},
-        {'t': [6, 8, 10, 12], 'mb': 'chan', 'o': [{'c': c, 'p': dat(p, k)} for c, p in LE.items()]},
-        {'t': [14], 'mb': '14', 'o': [{'c': c, 'p': dat(p, k)} for c, p in SK.items()]},
-        {'t': [15], 'mb': '15', 'o': [{'c': c, 'p': dat(p, k)} for c, p in SK.items()]}]}
+        {'t': [4], 'mb': '4', 'o': [{'c': c, 'p': dat(p, k)} for c, p in LE.items()], 'op': op(k)},
+        {'t': [5, 7, 9, 11, 13], 'mb': 'le', 'o': [{'c': c, 'p': dat(p, k)} for c, p in LE.items()], 'op': op(k)},
+        {'t': [6, 8, 10, 12], 'mb': 'chan', 'o': [{'c': c, 'p': dat(p, k)} for c, p in LE.items()], 'op': op(k)},
+        {'t': [14], 'mb': '14', 'o': [{'c': c, 'p': dat(p, k)} for c, p in SK.items()], 'op': op(k)},
+        {'t': [15], 'mb': '15', 'o': [{'c': c, 'p': dat(p, k)} for c, p in SK.items()], 'op': op(k)}]}
 H = {'nguon': K['nguon'] + '; khung căn đo trên mặt bằng tầng điển hình chủ đầu tư, ốp vào khối tòa (minh họa).', 'tam': K['tam'], 'lat': K['lat'], 'ranh': K['ranh'], 'duong': K['duong'],
      'tang': {'cao': [4.5, 4.5, 4.5] + [3.3] * 12, 'de': 3}, 'toa': toa}
 json.dump(H, open(os.path.join(D, 'hinh-3d.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
