@@ -332,5 +332,10 @@
 - Masteri Trinity Square: vị trí theo hình in trên mặt bằng Ocean Park 2, chưa có tổng mặt bằng chủ đầu tư nên chỉ ghi tên phân khu, không ghi mã tòa. The CityOn, Masteri Era Landmark nằm ở Ocean Park 3, không ghép vào đây.
 - Sa bàn Ocean Park 2 (sa-ban.js + `chung-cu.js`): phối cảnh The Parkland ốp đúng khu đất, 33 tòa có nhãn, bấm hiện thẻ và nút mở sa bàn dự án; hàng nút phân khu có thêm 5 dự án chung cư.
 
-## Nhãn căn thu nhỏ theo bản đồ (anh Hiếu yêu cầu 23/12/2026: "thu nhỏ bản đồ thì bảng tên, giá cũng thu nhỏ cho đỡ che màn hình")
-- nhan-ngoai.js: `tao(khung, { thuNho, nhoNhat })`. `thuNho` = bề rộng (px) của một căn ở góc nhìn mặc định khi chọn tầng, nên mở ra nhãn đủ cỡ, thu nhỏ thì nhãn, đường gióng, khoảng cách cùng nhỏ theo. Seasons Garden: 50 (iPad ngang), 36 (dọc), 16 (điện thoại), nhỏ nhất 35%.
+## Nhãn căn thu nhỏ theo bản đồ, MỌI dự án (anh Hiếu yêu cầu 23/12/2026: "tất cả các dự án khi zoom nhỏ lại thì cỡ chữ tên căn, diện tích cũng nhỏ lại")
+- nhan-ngoai.js tự làm: mở tầng ra nhãn đủ cỡ, thu nhỏ bản đồ thì nhãn, đường gióng, khoảng cách cùng nhỏ theo, nhỏ nhất 20%. CSS riêng của trang cho `.nn` phải dùng `calc(…px*var(--nn,1))`, không ghi px cứng. Sa bàn tự vẽ nhãn cũng phải co theo, không giữ cỡ chữ cố định trên màn hình.
+
+## Vin Cổ Loa: mọi sa bàn chung cư cùng một kiểu như Lumière Essence Peak (anh Hiếu yêu cầu 23/12/2026)
+- "Cùng 1 khu vực Vin Cổ Loa" thì nền, mặt ngoài tòa, các tòa xung quanh phải giống nhau. Mặt ngoài MỌI tòa lấy từ `quanh/quanh.js` (ảnh thật, viền đồng, sàn; Essence Peak vẽ mặt đứng `ep` đúng như trang dự án). `vo: ['<mã>']` dựng vỏ mặt ngoài cho tòa của chính trang: hiện khi xem cả tòa, tự tắt khi cắt tầng, lọc loại căn, nhìn từ căn; căn đang bán vẫn nổi màu.
+- Masteri Grand Avenue: `canh.dung` trong moTrang (khối của sa-ban-cc.js ẩn, chỉ giữ nhãn và chỗ bấm), `matTien` có `lien: true` = một ảnh phủ liền cả tòa (`uvLien`).
+- Imperia Signature: nền bỏ khối vẽ tay, dùng bản đồ khu + vệ tinh của Prime Hills (`khu.js`, tham số `met`, `diem`); The Cosmopolitan dời 23 m về đúng hình in trên bản đồ khu. Nhà thấp tầng dạng khối chỉ hiện khi nhìn ra từ căn.

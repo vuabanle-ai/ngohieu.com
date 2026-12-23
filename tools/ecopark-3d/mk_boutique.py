@@ -12,5 +12,5 @@ P=dict(title='Swanlake Boutique Ecopark: sa bàn 3D tòa B1, B2, B3, mặt bằn
  lien=', <a href="/du-an/Ecopark-Hung-Yen/onsen/">Swanlake Onsen</a>, <a href="/du-an/Ecopark-Hung-Yen/landmark/">The Landmark</a>')
 h=trang.sinh(P,H)
 h=h.replace('số đầu là diện tích tim tường, số sau là diện tích thông thủy (m²)','số đầu là diện tích tim tường, số sau là diện tích thông thủy (m²), kèm sân vườn riêng')
-h=re.sub(r"import \{ moVung \} from '/du-an/Ecopark-Hung-Yen/vung-3d.js\?v=\d+';\nawait moVung\(\{ ","import { moVung } from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=15';\nawait moVung({ canh: { url: '/du-an/Ecopark-Hung-Yen/toan-khu-3d.json?v=7', bo: 'boutique' }, nha: '/du-an/Ecopark-Hung-Yen/nha-thap.json?v=2', matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/boutique.webp?v=1', rong: 10.4, tang: 2 } }, ",h)
+h=re.sub(r"import \{ moVung \} from '/du-an/Ecopark-Hung-Yen/vung-3d.js\?v=\d+';\nawait moVung\(\{ ","import { moVung } from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=16';\nawait moVung({ canh: { url: '/du-an/Ecopark-Hung-Yen/toan-khu-3d.json?v=7', bo: 'boutique' }, nha: '/du-an/Ecopark-Hung-Yen/nha-thap.json?v=2', matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/boutique.webp?v=1', rong: 10.4, tang: 2 } }, ",h)
 open(R+'index.html','w').write(h);print('ok',len(h))

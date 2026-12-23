@@ -236,7 +236,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <section id="taiLieu"></section>
 </main>
 
-<script src="/assets/nhan-ngoai.js?v=8" data-phang="#plan .in"></script>
+<script src="/assets/nhan-ngoai.js?v=9" data-phang="#plan .in"></script>
 <script type="module">
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -329,7 +329,7 @@ function tomTat() { const n = Object.keys(Q.available).length; window.SB_Q = Q; 
 const doc = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(u); return r.json() });
 Promise.all([doc('quy-hang.json'), doc('toa.json')]).then(([q, k]) => { Q = q; K = k; V = dsTang;
   for (const t in K.toa) K.toa[t].tang.forEach(([f, mb]) => K.toa[t].mau[mb].forEach(c => { const l = K.loai[c[2]]; CAN[`${t}.${tg(f)}${c[0]}`] = { t, f, so: c[0], h: c[1], g: c[2], nhom: l.nhom, nfa: l.nfa, gfa: l.gfa } }));
-  tomTat(); veLoc(); veTang(); veBang(); veLoai(); veThanh(); tieuDe(); const x = decodeURIComponent(location.hash.slice(1)); const kx = { 'the-continental': 'C', 'the-cosmopolitan': 'S' }[x], tx = Object.keys(TEN3).find(t => TEN3[t].toLowerCase() === x); if (CAN[x]) mo(x); else if (kx) chon('', 0, kx); else if (tx) chon(tx, 0); import('./canh-3d.js?v=5').then(dung3d).catch(() => dung3d({}));
+  tomTat(); veLoc(); veTang(); veBang(); veLoai(); veThanh(); tieuDe(); const x = decodeURIComponent(location.hash.slice(1)); const kx = { 'the-continental': 'C', 'the-cosmopolitan': 'S' }[x], tx = Object.keys(TEN3).find(t => TEN3[t].toLowerCase() === x); if (CAN[x]) mo(x); else if (kx) chon('', 0, kx); else if (tx) chon(tx, 0); import('./canh-3d.js?v=6').then(dung3d).catch(() => dung3d({}));
   setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n; tomTat(); veBang(); veTang(); tieuDe(); if (S3) S3.capNhat(n) }).catch(() => {}) }, 300000);
 }).catch(e => { console.error(e); $('lo3').textContent = 'Chưa tải được dữ liệu. Anh chị tải lại trang giúp.' });
 </script>

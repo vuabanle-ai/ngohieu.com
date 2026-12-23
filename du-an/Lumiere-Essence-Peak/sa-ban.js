@@ -1,9 +1,9 @@
 // Sa bàn 3D Lumière Essence Peak, đặt trên mặt bằng tổng thể của chủ đầu tư. Máy không có WebGL thì chạy bản 2D (sa-ban-2d.js).
 // hinh-3d.json (tools/essence_peak_hinh.py): đơn vị mét, gốc ở giữa lô, trục x sang phải, z xuống dưới theo mặt bằng tổng thể (Bắc lệch 45 độ về bên trái). mb/*.webp: mặt bằng tầng của chủ đầu tư.
 import * as T from 'three';
-import '/assets/nhan-ngoai.js?v=8';
+import '/assets/nhan-ngoai.js?v=9';
 import { taoKhu } from './khu.js?v=2';
-import { taoQuanh } from '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=4';
+import { taoQuanh } from '/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=5';
 const $=i=>document.getElementById(i),tai=(u,o)=>fetch(u,o).then(r=>r.json());
 let R=null;try{R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(R)await chay();else await import('./sa-ban-2d.js?v=6');
@@ -153,7 +153,7 @@ const veTg=()=>{$('tg').innerHTML='<b>Tầng</b><button type="button" data-f="" 
 $('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const cu=S.f;S.f=+b.dataset.f||null;S.ma=null;$('card').hidden=true;if(['khu','cl','tq'].includes(S.xem))S.xem='all';if(!cu||!S.f)nhin(S.xem);else den(oc.g.x,oc.g.z,yS(S.f),oc.d,oc.az,oc.ph);capNhat()};
 const v3=new T.Vector3;let truoc=0,giat=0;
 // mọi căn của tầng đều có nhãn ngoài mép tòa: mã đủ tòa-tầng-căn, diện tích, giá. Đang lọc thì chỉ căn khớp được tô màu, căn khác vẫn giữ nhãn nền trắng
-const NN=NhanNgoai.tao(map,{boQua:'.lb',xa:30,le:1,thuNho:70});let nhKey='';
+const NN=NhanNgoai.tao(map,{boQua:'.lb',xa:30,le:1});let nhKey='';
 function dungNhan(){const key=[S.f,S.toa,S.lan,S.ma,S.xem,Q.updated].join();if(key===nhKey)return;nhKey=key;map.classList.toggle('mot',!!TOA[S.xem]);if(!S.f)return NN.dat('',null);const ds=[],nen=[];
  for(const t of[...TK].sort((a,b)=>(b===S.xem)-(a===S.xem))){const N=nhom(t,S.f);if(!N)continue;nen.push(toaM[t].b);ds.push(N.o.map((b,i)=>{if(!b)return null;const ma=maO(t,S.f,i);
   if(!ma){const j=oTai(t,S.f-1,b.x[0],b.x[1]),d=maO(t,S.f-1,j);return d&&/Duplex/.test(CAN[d].loai)?{ma:d,ten:d,phu:'Duplex, tầng trên',tt:'',uu:1,p:b.p}:null}

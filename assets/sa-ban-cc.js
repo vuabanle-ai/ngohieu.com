@@ -73,6 +73,12 @@ function chuDat(t, goc, nhinX, nhinZ, cao = 8) {   // tên đường nằm trên
   const g = new THREE.Group(); g.rotation.y = a; g.add(me); return g;
 }
 
+// mặt đứng liền mạch cả tòa (matTien.lien): u theo chu vi viền tòa, v theo chiều cao cả tòa; p: viền, y0: cao độ chân khối, cao: chiều cao tòa
+const uvLien = (g, p, y0, rong, cao) => { const P = g.attributes.position, U = g.attributes.uv, N = g.attributes.normal, d = [0]; p.forEach((a, i) => { const b = p[(i + 1) % p.length]; d.push(d[i] + Math.hypot(b[0] - a[0], b[1] - a[1])) });
+  const gan = (x, z, q) => Math.abs(q[0] - x) + Math.abs(q[1] - z) < .01;
+  for (let i = 0; i < P.count; i += 3) { if (Math.abs(N.getY(i)) > .5) continue; const v = [0, 1, 2].map(k => [P.getX(i + k), P.getZ(i + k)]); let e = p.findIndex((a, k) => { const b = p[(k + 1) % p.length]; return v.every(q => gan(...q, a) || gan(...q, b)) });
+    for (let k = 0; k < 3; k++) U.setXY(i + k, (e < 0 ? v[k][0] + v[k][1] : gan(...v[k], p[e]) ? d[e] : d[e + 1]) / rong, (y0 + P.getY(i + k)) / cao) } return g };
+
 export function taoSaBan(box, H, o = {}) {
   const W = () => box.clientWidth || 1, Hh = () => box.clientHeight || 1, TAM = H.tam, KM = 1 / Math.cos(H.lat * RAD);
   // tang: { h1, h, n } hoặc { cao: [cao tầng 1, tầng 2, …] } (tầng đánh số thứ tự 1…n từ dưới lên; tên tầng như 12A do trang tự đặt); de: số tầng khối đế (mặc định 1)
@@ -165,8 +171,8 @@ export function taoSaBan(box, H, o = {}) {
   const MDuoi = { mat: lam({ map: texTang, color: 0xfff1c4 }), de: lam({ map: texDe, color: 0xfff1c4 }) };   // tòa đang chọn
   // ảnh mặt tiền thật cắt từ phối cảnh chủ đầu tư (o.matTien[ma] hoặc ['*'] = { url, rong: mét ngang một ảnh, tang: số tầng trong ảnh }): ốp lặp lên mặt ngoài tòa thay mặt kính vẽ sẵn
   const MTien = {}; for (const ma of Object.keys(H.toa)) { const mt = (o.matTien || {})[ma] || (o.matTien || {})['*'] || H.toa[ma].mt; if (!mt) continue;
-    const tx = tai.load(mt.url, () => can()); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1 / mt.rong, 1 / (FH * (mt.tang || 1))); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = r.capabilities.getMaxAnisotropy();
-    MTien[ma] = { mat: lam({ map: tx }), duoi: lam({ map: tx, color: 0xfff1c4 }) } }
+    const tx = tai.load(mt.url, () => can()); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; if (mt.lien) { tx.wrapS = THREE.MirroredRepeatWrapping; tx.wrapT = THREE.ClampToEdgeWrapping } else tx.repeat.set(1 / mt.rong, 1 / (FH * (mt.tang || 1))); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = r.capabilities.getMaxAnisotropy();
+    MTien[ma] = { lien: mt.lien && mt.rong, mat: lam({ map: tx }), duoi: lam({ map: tx, color: 0xfff1c4 }) } }
   const mT = ma => MTien[ma] ? MTien[ma].mat : M.tang, mD = ma => MTien[ma] ? MTien[ma].duoi : MDuoi.mat;
   // ảnh mặt đứng khối đế, tầng đỉnh riêng từng tòa (theo phối cảnh, ảnh chụp chủ đầu tư)
   const MDe = {}, MDinh = {}; for (const [ma, t] of Object.entries(H.toa)) { if (t.mtDe) MDe[ma] = anhMat({ cao: TG.cao ? null : FH, ...t.mtDe }); if (t.mtDinh) MDinh[ma] = anhMat(t.mtDinh) }
@@ -175,13 +181,13 @@ export function taoSaBan(box, H, o = {}) {
   // ---- tòa: từng tầng một khối, tầng có mặt bằng thì thêm từng căn ----
   const T = {}, CAN = {}, bamT = [], bamC = [];
   for (const [ma, t] of Object.entries(H.toa)) {
-    const g = new THREE.Group(); scene.add(g); const n = t.n || NT0, p = t.vien, tang = [], hop = {};
+    const g = new THREE.Group(); scene.add(g); const n = t.n || NT0, p = t.vien, tang = [], hop = {}, li = MTien[ma] && MTien[ma].lien, uvL = (g, p, f, y) => li && mF(ma, f) === mT(ma) ? uvLien(g, p, y, li, yS(n + 1, ma)) : g;
     for (let f = 1; f <= n; f++) {
       const pf = ((t.vienT || []).find(x => x.t.includes(f)) || {}).p || p;   // vienT: khối tầng khác viền tòa (tòa giật cấp)
-      const m = new THREE.Mesh(dung(pf, cao(f, ma)), [M.top, mF(ma, f)]); m.position.y = yS(f, ma); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
+      const m = new THREE.Mesh(uvL(dung(pf, cao(f, ma)), pf, f, yS(f, ma)), [M.top, mF(ma, f)]); m.position.y = yS(f, ma); m.userData = { toa: ma, f }; g.add(m); tang.push(m); bamT.push(m);
       const nh = (t.nhom || []).find(x => x.t.includes(f)); if (!nh) continue;
       hop[f] = nh.o.map(u => { const id = maCan(ma, f, u.c), pr = noRa(u.p, .12);
-        const me = new THREE.Mesh(dung(pr, cao(f, ma) + .04), [MT.na, mF(ma, f)]); me.position.y = yS(f, ma) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
+        const me = new THREE.Mesh(uvL(dung(pr, cao(f, ma) + .04), pr, f, yS(f, ma)), [MT.na, mF(ma, f)]); me.position.y = yS(f, ma) - .01; me.userData = { toa: ma, f, ma: id }; me.visible = false; g.add(me); bamC.push(me);
         const c = CAN[id] = { ma: id, toa: ma, f, c: u.c, l: u.l, p: u.p, me, mb: nh.mb }; return c }); hop[f].nh = nh;
     }
     const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1, ma) + .05; g.add(mai);
@@ -195,15 +201,17 @@ export function taoSaBan(box, H, o = {}) {
   }
   // ---- cảnh quanh: o.canh = { url: toan-khu-3d.json, bo: khóa khu này, goc: thư mục } dựng tòa các khu khác thành khối tối màu (tòa của khu đang xem sáng hơn),
   //      bấm mở sa bàn 3D khu đó; o.nha = url nha-thap.json: nhà thấp tầng (khung OSM + lô) gộp một khối, cao minh họa ----
-  const KHU = [];   // [x, z, cao] các tòa cảnh quanh: khung nhìn "cả khu"
+  const KHUAN = [], AN = new THREE.MeshBasicMaterial({ visible: false }), KHU = [];   // [x, z, cao] các tòa cảnh quanh: khung nhìn "cả khu"
   const veLocal = (mx, my) => [(mx - TAM[0]) / KM, (TAM[1] - my) / KM];
+  // o.canh.dung(ctx): hàm dựng mặt ngoài riêng cho các tòa quanh (VD Cổ Loa: quanh.js); khi đó khối ở đây ẩn, chỉ giữ nhãn và chỗ bấm
+  if (o.canh && o.canh.dung) Promise.resolve(o.canh.dung({ scene, r, can, met: veLocal, nang: sun.position })).catch(e => { console.warn('tòa quanh', e); KHUAN.forEach(m => { m.material = m.userData.vl }); can() });
   if (o.canh) fetch(o.canh.url).then(x => x.json()).then(C => { const KC = 1 / Math.cos(C.lat * RAD), cg = C.tang || { h1: 4.5, h: 3.3 }, mtC = {};
     const top = lam({ color: 0xa9a397 }), toi = 0x8b8b8b;
     for (const [k, t] of Object.entries(C.toa)) { if (o.canh.bo && k.startsWith(o.canh.bo + '·')) continue;
       const p = t.vien.map(([x, z]) => veLocal(C.tam[0] + x * KC, C.tam[1] - z * KC)), [gx, gz] = giua(p); if (Math.hypot(gx, gz) > 4000 * (o.xa || 1)) continue;
       const h = cg.h1 + ((+t.n || 20) - 1) * cg.h; let mat = lam({ color: 0x9a978f });
       if (t.mt) { const tx = mtC[t.mt.url] ||= (() => { const a = tai.load(t.mt.url, () => can()); a.wrapS = a.wrapT = THREE.RepeatWrapping; a.repeat.set(1 / t.mt.rong, 1 / (FH * (t.mt.tang || 1))); a.colorSpace = THREE.SRGBColorSpace; return a })(); mat = lam({ map: tx, color: toi }) }
-      const m = new THREE.Mesh(dung(p, h), [top, mat]); m.userData = { canh: (C.kt || {})[k] || {} }; scene.add(m); bamT.push(m);
+      const m = new THREE.Mesh(dung(p, h), [top, mat]); m.userData = { canh: (C.kt || {})[k] || {} }; scene.add(m); bamT.push(m); if (o.canh.dung) { m.userData.vl = m.material; m.material = AN; KHUAN.push(m) }
       KHU.push([gx, gz, h]); const ten = [].concat(t.ten || k); if (!ten.length) continue; const nh = chu(ten, { cao: 5 * (o.coChu || 1), nen: 'rgba(60,64,72,.78)' }); nh.position.set(gx, h + 10, gz); scene.add(nh) }
     can() }).catch(() => {});
   if (o.nha) fetch(o.nha).then(x => x.json()).then(N => { const R0 = RR / Math.PI, tuong = [], mai = [];
@@ -239,7 +247,7 @@ export function taoSaBan(box, H, o = {}) {
   };
 
   // ---- nhãn căn ngoài mép tòa (nhan-ngoai.js) ----
-  const NN = window.NhanNgoai ? NhanNgoai.tao(box, { chon: m => o.onCan && o.onCan(m), xa: 24, le: 2, thuNho: 60, boQua: '.op-mb' }) : null; let nhKhoa = null;
+  const NN = window.NhanNgoai ? NhanNgoai.tao(box, { chon: m => o.onCan && o.onCan(m), xa: 24, le: 2, boQua: '.op-mb' }) : null; let nhKhoa = null;
   const v3 = new THREE.Vector3();
   // ---- ốp ảnh mặt bằng chủ đầu tư lên sàn tầng đang cắt (thẻ img + CSS matrix3d, hoà màu multiply để nền trắng của bản vẽ trong suốt) ----
   const OP = document.createElement('img'); OP.className = 'op-mb'; OP.alt = '';   // .op-mb: nhãn căn không né khung ảnh (lề trắng bản vẽ rất rộng), chỉ né sàn tòa

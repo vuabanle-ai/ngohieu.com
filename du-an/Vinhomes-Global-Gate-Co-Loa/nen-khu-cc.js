@@ -6,6 +6,9 @@ const THU = '/du-an/Vinhomes-Global-Gate-Co-Loa/', WK = 3975.4, HK = 3180.3, RR 
 const GEO = { A: [[.169670588, .14496093], [-.14496093, .169670588]], b: [132.871, 114.0515], X0: 26017, Y0: 14419 };
 const raMer = (x, z) => { x += WK / 2; z += HK / 2; const [[a, b], [c, d]] = GEO.A, px = a * x + b * z + GEO.b[0] + GEO.X0 * 256, py = c * x + d * z + GEO.b[1] + GEO.Y0 * 256; return [px / N15 * 2 * RR - RR, RR - py / N15 * 2 * RR] };
 
+// bản đồ khu (mét) -> cảnh, cho các tòa quanh dự án (quanh/quanh.js)
+export const phepVe = met => (x, z) => met(...raMer(x, z));
+
 export function nenKhu({ THREE, scene, cam, r, can, met, H }) {
   // bản đồ khu -> cảnh: phép affine qua 3 điểm (vùng 4 km, sai số chiếu mercator dưới 1 cm)
   const P = [[0, 0], [1000, 0], [0, 1000]].map(([x, z]) => met(...raMer(x, z))), [o, ux, uz] = [P[0], [(P[1][0] - P[0][0]) / 1000, (P[1][1] - P[0][1]) / 1000], [(P[2][0] - P[0][0]) / 1000, (P[2][1] - P[0][1]) / 1000]];

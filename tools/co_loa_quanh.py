@@ -43,7 +43,7 @@ for ma, t in G['toa'].items(): them(ma, 'mga', 'The Sunset' if ma == 'A2' else '
 
 # Lumière Essence Peak: hinh-3d.json của dự án, cảnh -> bản đồ khu theo MET trong khu.js; 45 tầng (chủ đầu tư), mặt tiền minh họa
 E = doc('Lumiere-Essence-Peak/hinh-3d.json'); ea, eb, ec, ed, ee, ef = 0, -1.04, 1.04, 0, 121.9, -530.2
-for ma, t in E['toa'].items(): them(ma, 'ep', 'Peak I' if ma == 'Y2' else 'Peak II', 45, 5.4 + 44 * 3.35, [(ea * x + eb * z + ee, ec * x + ed * z + ef) for x, z in t['bao']], 'mga')
+for ma, t in E['toa'].items(): them(ma, 'ep', 'Peak I' if ma == 'Y2' else 'Peak II', 45, 5.4 + 44 * 3.35, [(ea * x + eb * z + ee, ec * x + ed * z + ef) for x, z in t['bao']], 'ep')
 
 # Tổ hợp khách sạn, văn phòng (minh họa theo phối cảnh in trên lô đất của bản đồ khu)
 hop = lambda x, z, w, s: [(x - w / 2, z - s / 2), (x + w / 2, z - s / 2), (x + w / 2, z + s / 2), (x - w / 2, z + s / 2)]

@@ -23,6 +23,7 @@ TOA, KT = {}, {}
 MT = {k: {'url': f'/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/mt-{k}.webp?{V}', 'rong': w} for k, w in Q['rong'].items()}
 MT['ks'] = {'url': f'/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/mt-ks.webp?{V}', 'rong': 8.5, 'tang': 11.4 / HT}
 for t in Q['toa']:
+    if t['mt'] == 'ep': t['mt'] = 'mga'     # mặt đứng ep vẽ bằng canvas trong quanh.js, ở đây chỉ là bản dự phòng
     da = Q['da'][t['da']]; n = max(1, round((t['h'] - H1) / HT) + 1); k = f"{t['da']}·{t['ma']}"
     o = {'ten': [da[0], t['ten']] if t['ten'] else [da[0]], 'vien': [met(*p) for p in t['p']], 'n': n}
     if t['mt'] in MT: o['mt'] = dict(MT[t['mt']], **({} if t['mt'] == 'ks' else {'tang': n}))

@@ -166,7 +166,7 @@ function vua3() {                                                   // góc nhì
 // Nhãn mã căn, diện tích, giá ở tầng cắt: đặt NGOÀI mép tòa có đường gióng (assets/nhan-ngoai.js), đủ mọi căn
 let NN3 = null, nh3 = false; const v3 = { v: null };
 function nhan3() {
-  if (!window.NhanNgoai || !T) return; NN3 ||= NhanNgoai.tao($('v3'), { chon: ma => mo(ma), thuNho: 70 });
+  if (!window.NhanNgoai || !T) return; NN3 ||= NhanNgoai.tao($('v3'), { chon: ma => mo(ma) });
   const n = +$('cut').value, f = TANG.find(x => so(x) === n); nh3 = !!f && n < 29 && vw === '3';
   if (!nh3) { NN3.dat('rong', []); return }
   const ds = Object.entries(MB.can).filter(([t]) => !toa || t.startsWith(toa));

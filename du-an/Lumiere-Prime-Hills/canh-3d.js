@@ -2,7 +2,7 @@
 // Mỗi hình căn của mỗi tòa là một InstancedMesh, mỗi tầng một bản sao. Màu theo loại căn (bảng màu của chủ đầu tư), căn có tình trạng thì tô theo tình trạng.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { taoKhu } from './khu.js?v=2';
+import { taoKhu } from './khu.js?v=3';
 const FH = 3.35, Y0 = 5.4, N1 = 3, N2 = 43, NT = 45;             // chiều cao minh họa
 export const caoDo = n => n <= 1 ? 0 : Y0 + (n - 2) * FH;
 const MAU = { con: 0x1fc56c, check: 0xffb000, ban: 0x8b9097 };
@@ -65,8 +65,8 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, onQuanh, gia, tenLoai 
 
   const KHU = taoKhu({ scene, cam, r, can, H, chu });
   // các tòa chung cư, khách sạn, văn phòng khác trong Vin Cổ Loa: khối 3D dùng chung (du-an/Vinhomes-Global-Gate-Co-Loa/quanh/), có nhãn tên dự án
-  let QT = null; import('/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=4').then(m => m.taoQuanh({ scene, r, can, ve: KHU.ve, nang: sun.position, bo: ['ph'] })).then(q => { QT = q;
-    for (const d of Object.values(q.da)) { const s = chu([d.ten, d.toa.map(t => t.ten).filter(Boolean).join(' · ')].filter(Boolean), { cao: 14, nen: 'rgba(20,33,61,.86)' }); s.position.set(d.x, d.h + 30, d.z); q.G.add(s) } can() }).catch(e => console.warn('các tòa quanh dự án', e));
+  let QT = null; import('/du-an/Vinhomes-Global-Gate-Co-Loa/quanh/quanh.js?v=5').then(m => m.taoQuanh({ scene, r, can, ve: KHU.ve, nang: sun.position, vo: ['ph'] })).then(q => { QT = q;
+    for (const d of Object.values(q.da)) { const s = chu([d.ten, d.toa.map(t => t.ten).filter(Boolean).join(' · ')].filter(Boolean), { cao: 14, nen: 'rgba(20,33,61,.86)' }); s.position.set(d.x, d.h + 30, d.z); q.G.add(s) } voNgoai(); can() }).catch(e => console.warn('các tòa quanh dự án', e));
 
   const tCan = van(r, veCan, 3.8, FH), tKinh = van(r, veKinh, 3.2, 4.1), lam = o => new THREE.MeshLambertMaterial(o), dong = new THREE.MeshStandardMaterial({ color: 0xb98d55, metalness: .45, roughness: .42 });
   const nan = (p, L) => { const a = []; p.forEach((s, i) => { const e = p[(i + 1) % p.length], d = Math.hypot(e[0] - s[0], e[1] - s[1]), n = Math.max(1, Math.round(d / L)); for (let t = 0; t < n; t++) a.push([s[0] + (e[0] - s[0]) * t / n, s[1] + (e[1] - s[1]) * t / n]) }); return a };
@@ -101,12 +101,16 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, onQuanh, gia, tenLoai 
     for (const t of Object.values(T)) { t.ten.children.forEach(x => { x.material.map.dispose(); x.material.dispose() }); t.ten.clear(); const c = Object.keys(Q.available).filter(m => m.startsWith(t.ma)).length, k = 0;
       const s = chu([`${t.k.ten} – ${t.ma}`, c ? `${c} căn chuyển nhượng` : '45 tầng'], { cao: 10, nen: 'rgba(227,27,35,.95)' }); s.position.set(t.tam[0], yM + 22, t.tam[1]); t.ten.add(s) } can();
   }
+  // mặt ngoài ảnh thật như sa bàn Essence Peak (vỏ `vo` của quanh.js): bật khi xem cả tòa, tắt khi cắt tầng, lọc căn; căn đang bán vẫn nổi màu trên vỏ
+  function voNgoai() { const on = !!QT && !cat && !lc && !tap && loc === 'all'; if (QT) QT.vo.visible = on; GV.children.forEach(x => { x.visible = !on || x === nV }); mSide.polygonOffset = mTop.polygonOffset = on; mSide.polygonOffsetFactor = mTop.polygonOffsetFactor = 6; mSide.polygonOffsetUnits = mTop.polygonOffsetUnits = 12;
+    for (const t of Object.values(T)) { t.chan.visible = !on; t.loi.visible = !on; t.t13.visible = !on && (!cat || cat.n >= 13); t.ng.visible = !on && !cat }
+    for (const u of o) { const co = u.ds.some(d => d.t === 'con' || d.t === 'check'); u.im.visible = !on || co; if (on && co) { u.ds.forEach((d, i) => u.im.setMatrixAt(i, d.t === 'con' || d.t === 'check' ? (M.makeScale(1.02, 1, 1.02), M.setPosition(0, caoDo(d.n), 0), M) : M.makeTranslation(0, caoDo(d.n), 0))); u.im.instanceMatrix.needsUpdate = true } } can() }
   function apDung() {
     GV.visible = !cat; 
     for (const t of Object.values(T)) { const c = cat && (!cat.toa || cat.toa === t.ma); t.G.visible = !cat || c; t.ng.visible = t.ten.visible = !cat; t.t13.visible = !cat || cat.n >= 13; t.loi.count = c ? cat.n - N1 + 1 : N2 - N1 + 1 }
     for (const u of o) { u.ds.forEach((d, i) => { const an = cat ? d.n > cat.n : loc === 'con' && d.t !== 'con' && d.t !== 'check', cut = cat && u.dup && d.n === cat.n;
       u.im.setMatrixAt(i, an ? M.makeScale(0, 0, 0) : (M.makeScale(1, cut ? .49 : 1, 1), M.setPosition(0, caoDo(d.n), 0), M)) }); u.im.instanceMatrix.needsUpdate = true; u.im.boundingSphere = null }
-    can();
+    voNgoai(); can();
   }
   const NEN = { con: '#0c8f47', check: '#b57900', ban: '#6b7178', na: '#1d4a3c' }, TI = () => hep() ? 40 : 56; let NH = {};
   const doiNhan = (ma, chon) => { const n = NH[ma]; if (!n) return; n.m.material.map.dispose(); n.m.material.map = veNhan(n.ten, n.phu, n.dong, chon ? '#e31b23' : NEN[n.k], TI()); n.o.material.color.setHex(chon ? 0xe31b23 : n.mau); n.o.material.opacity = chon ? .26 : n.mo; n.d.material.color.setHex(chon ? 0xe31b23 : 0x1d2a26) };
@@ -164,6 +168,6 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, onQuanh, gia, tenLoai 
     cam, ctl, r, danhDau, toanKhu() { this.xem('', '', true, true); khuOn = true; toanKhu() }, KHU,
     capNhat(q) { Q = q; toMau(); apDung(); matBang() },
     xem(ma, f, ngay, giu) { khuOn = false; toa = ma || ''; const t = f && K.toa[toa || 'B1'].tang.find(x => x.f === f); cat = t ? { toa, f, n: t.lv } : null; if (chonO) chonO.visible = !cat; matBang(); apDung(); if (!giu) gocNhin(ngay) },
-    loc(v) { if (typeof v === 'string') { loc = v; apDung() } else { tap = v; toMau() } }, loaiCan(l) { lc = l; toMau(); apDung() }, get cat() { return cat }, get toa() { return toa }
+    loc(v) { if (typeof v === 'string') { loc = v; apDung() } else { tap = v; toMau(); apDung() } }, loaiCan(l) { lc = l; toMau(); apDung() }, get cat() { return cat }, get toa() { return toa }
   };
 }
