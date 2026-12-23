@@ -1,5 +1,5 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
-import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=5';
+import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=6';
 import { HANG, VB, doiBac, sapNhanhBac } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=2';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -448,7 +448,7 @@ const zoneView = z => boxView(lots.filter(l => (Array.isArray(z) ? z : [z]).incl
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const ZORD2 = ['CX', 'HA', 'ĐD', 'SB', 'KĐ', 'SH', 'NT', 'CL'], ZORD3 = ['TĐ', 'VT', 'ĐN', 'BM', 'VTĐ', 'AD', 'VX', 'PB', 'HĐ'];
 const VIEWS = {
-  'toan-canh': () => boxView([...lots.filter(l => ZORD3.includes(l.zone)), { cx: 1950 - W / 2, cz: 330 - H / 2 }], 1.05, 0), 'ca-hai': () => boxView(lots, 1, 0),
+  'toan-canh': () => boxView([...lots.filter(l => ZORD3.includes(l.zone)), { cx: 1950 - W / 2, cz: 330 - H / 2 }], 1.05, 0), 'ca-hai': () => boxView([...lots, { cx: 1950 - W / 2, cz: -150 - H / 2 }], 1, 0),
   ocp2: () => zoneView(ZORD2), ocp3: () => zoneView(ZORD3)
 };
 for (const z of [...ZORD2, ...ZORD3]) VIEWS['z-' + z] = () => zoneView(z);
