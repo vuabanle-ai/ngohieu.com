@@ -273,7 +273,7 @@ TV-01,Còn hàng,RM,Độc quyền,LK GÓC,Thô,191.6,557.6,,23041402664,2117566
 TV-01,Còn hàng,SSM,Độc quyền,LK góc,Thô,191.6,557.6,Đông Bắc,23041402664,21175667480,22924245040,Giá trước vat: 21.301.386.469; Giá 70% 18t: 23.740.247.900; Giá 70% 24t: 24.789.394.440; Giá 70% 36t: 27.470.546.700,https://drive.google.com/drive/folders/1VVC7ezvHd2C0f23OsaoEEovmYva4hVjI?usp=drive_link
 TV-01,Còn hàng,THP,,Liền kề,Thô,191.6,557.6,Tây Bắc,23041402664,21175000000,23740000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 6.352.500.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 7.122.000.000,
 TV-01,Còn hàng,VHS,,LK,Thô,191.6,557.6,Đông Bắc,21301386469,21175667477,23740247901,Giá gồm vat và kpbt: 23.041.402.664; Giá thanh toán tiến độ: 22.924.245.038,https://drive.google.com/file/d/1q3U1_fy1yrMRvUuyDmPkP9WWd9UebJqm/view?usp=drivesdk
-TV-01,Còn hàng,VIC,Độc quyền,LK,,191.6,557.6,,23041402664,,,,
+TV-01,Còn hàng,VIC,Độc quyền,LK,,191.6,557.6,,23041402664,21175000000,23740000000,Ttc: 22.924.000.000,
 TV-01,Còn hàng,VSR,,Liền kề,Thô,191.6,557.6,Đông Bắc,23041000000,21176000000,23740000000,,https://drive.google.com/drive/folders/1unjQD-HOuSON-VEsSox2dbCLKQffCape
 TV-03,Còn hàng,DML,Độc quyền,LK,Thô,80.0,270.0,,8684124163,,,Giá trước vat: 8.046.592.828,
 TV-03,Còn hàng,DVQC,,,,,,,,,,,
@@ -304,7 +304,7 @@ TV-05,Còn hàng,RM,Độc quyền,LK,Thô,80.0,270.0,,8632028832,7931377204,889
 TV-05,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,270.0,Tây Bắc,8632028832,7931377204,8588031870,Giá trước vat: 7.999.447.732; Giá 70% 18t: 8.894.470.714; Giá 70% 24t: 9.288.463.513; Giá 70% 36t: 10.295.334.000,https://drive.google.com/drive/folders/10D4rwDaX6x-q9G220p-FguPr1GWji1cc?usp=drive_link
 TV-05,Còn hàng,THP,,Liền kề,Thô,80.0,270.0,Tây Bắc,8632028832,7931000000,8894000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.379.300.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.668.200.000,
 TV-05,Còn hàng,VHS,,LK,Thô,80.0,270.0,Đông Bắc,7999447732,7931377204,8894470713,Giá gồm vat và kpbt: 8.632.028.832; Giá thanh toán tiến độ: 8.588.031.869,https://drive.google.com/file/d/1GGwTYpu9iHyawuqmgtWGt28RDGs3Wzd-/view?usp=drivesdk
-TV-05,Còn hàng,VIC,Độc quyền,LK,,80.0,270.0,,8632028832,,,,
+TV-05,Còn hàng,VIC,Độc quyền,LK,,80.0,270.0,,8632028832,7931000000,8894000000,Ttc: 8.588.000.000,
 TV-05,Còn hàng,VSR,,Liền kề,Thô,80.0,270.0,Tây Bắc,8632000000,7931000000,8894000000,,https://drive.google.com/drive/folders/19gG3cF5I6dCAkm7fjn7Glp-m5ZjJobtc
 TV-07,Còn hàng,DML,Độc quyền,LK,Thô,80.0,273.4,,8613390624,,,Giá trước vat: 7.982.580.575,
 TV-07,Còn hàng,DMLQC,,LK,Thô,80.0,273.4,,8613390624,,,Giá trước vat: 7.982.580.575,
@@ -320,7 +320,7 @@ TV-07,Còn hàng,RM,Độc quyền,LK,Thô,80.0,273.4,,8613390624,7914216347,887
 TV-07,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,273.4,Tây Bắc,8613390624,7914216347,8569486430,Giá trước vat: 7.982.580.575; Giá 70% 18t: 8.875.279.136; Giá 70% 24t: 9.268.441.185; Giá 70% 36t: 10.273.188.650,https://drive.google.com/drive/folders/1Kajmc365RgbDSs-0oN8JGZT-XmWBBjsa?usp=drive_link
 TV-07,Còn hàng,THP,,Liền kề,Thô,80.0,273.4,Tây Bắc,8613390624,7914000000,8875000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.374.200.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.662.500.000,
 TV-07,Còn hàng,VHS,,LK,Thô,80.0,273.4,Đông Bắc,7982580575,7914216348,8875279136,Giá gồm vat và kpbt: 8.613.390.624; Giá thanh toán tiến độ: 8.569.486.431,https://drive.google.com/file/d/136rwracHTME9FDx9KeGTxk-4H3RO7dT_/view?usp=drivesdk
-TV-07,Còn hàng,VIC,Độc quyền,LK,,80.0,273.4,,8613390624,,,,
+TV-07,Còn hàng,VIC,Độc quyền,LK,,80.0,273.4,,8613390624,7914000000,8875000000,Ttc: 8.569.000.000,
 TV-07,Còn hàng,VSR,,Liền kề,Thô,80.0,273.4,Tây Bắc,8613000000,7914000000,8875000000,,https://drive.google.com/drive/folders/10lKKxD2JENsYoUOO6UkDQ_ETSrll3_Hg
 TV-13,Còn hàng,DML,Độc quyền,LK,Thô,141.9,319.9,,12083058920,,,Giá trước vat: 11.267.751.437,
 TV-13,Còn hàng,DMLQC,,LK,Thô,141.9,319.9,,12083058920,,,Giá trước vat: 11.267.751.437,
