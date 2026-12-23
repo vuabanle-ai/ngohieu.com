@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:11 23/12/2026",
+"updated": "10:16 23/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -4263,6 +4263,20 @@
 "quy": "Độc quyền 5S"
 },
 "VX3-80": {
+"src": [
+"Phúc Lộc"
+],
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23498484902,
+"bg": {
+"tts": 19543000000,
+"vay": 21881000000
+}
+},
+"VX3-82": {
 "src": [
 "Phúc Lộc"
 ],
@@ -15374,13 +15388,6 @@
 "dt": "90.0",
 "gia": 19626000000,
 "since": "16/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"VX3-82": {
-"loai": "Song lập",
-"dt": "144.0",
-"gia": 23498484902,
-"since": "09/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VX3-91": {
