@@ -350,3 +350,6 @@
 ## Mặt bằng khu phải cắt sát ranh, ngoài ranh là ảnh vệ tinh (anh Hiếu yêu cầu 23/12/2026: "cắt các phần thừa đi, gắn với ảnh vệ tinh")
 - Tổng mặt bằng ốp lên sa bàn không để lộ lề giấy trắng: ngoài ranh khu là trong suốt để thấy ảnh vệ tinh. Dự án mới làm vậy ngay từ đầu.
 - Ocean Park 2, 3: `tools/cat_ranh_vin23.py` (ranh `RANH`, biển tên chừa thêm ở `THEM`; `--xem` soi ranh, `--cat` cắt nền, ô nét, sửa chuỗi `b`; `--gan` cắt nền gần của Lumière Ocean Crest, chạy sau build_ocean_crest_3d.py), rồi `python3 tools/nen_khu_grand_coast.py`. Bản chưa cắt nằm trong lịch sử git trước 23/12/2026.
+
+## Alluvia City, Alumi: khách sạn Onsen dựng theo phối cảnh chủ đầu tư (anh Hiếu yêu cầu 23/12/2026)
+- Khối trong du-an/Alluvia-City/sa-ban.js (dùng chung cho trang Alumi) theo brochure Onsen Villas trang 20 (gal/onsen/20.jpg): đế 3 tầng, 3 tháp 12 tầng tách từ tầng 7, mái Nhật. Đặt theo cụm mái 3 cánh ôm vườn khoáng trên mặt bằng; vị trí, kích thước là minh họa. Số liệu (22.144,7 m², 15 tầng, 221 phòng) theo markettimes.vn 14/05/2026. Bấm nhãn mở album `khachsan` trong gal/gal.json (sửa thì tăng `?v=`).

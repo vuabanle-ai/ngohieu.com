@@ -379,15 +379,46 @@ const towers = []; let catTang = () => {};
     scene.add(g);
   }
   lbl('Tòa thương mại dịch vụ cao cấp', ...P(640, 945).slice(0, 1), 190, P(640, 945)[1]);
-  // khách sạn Onsen: khối trắng ~15 tầng, mái Nhật 2 tầng ngói xám
-  { const [hx, hz] = [X(-101.5 + 585 * .9), Z(.7 + 872 * .9)], g = new THREE.Group(); g.position.set(hx, 0, hz); g.rotation.y = -.35;
-    const HW = winTex('#e9e6df', '#fff3cf', '#c8ccd2', 48, 16), H = 54;
-    const b = new THREE.Mesh(new THREE.BoxGeometry(46, H, 18), [lm(HW, 1, 1, .35), lm(HW, 1, 1, .35), ROOFC, ROOFC, lm(HW, 3, 1, .35), lm(HW, 3, 1, .35)]); b.position.y = H / 2; g.add(b);
-    const RF = new THREE.MeshLambertMaterial({ color: 0x3d4047 });
-    for (const [y, sx, sz, h] of [[H, 58, 28, 7], [H + 9, 40, 20, 6], [H + 16.5, 22, 11, 7]]) { const r = new THREE.Mesh(new THREE.ConeGeometry(.7071, 1, 4, 1), RF); r.rotation.y = Math.PI / 4; r.scale.set(sx, h, sz); r.position.y = y + h / 2; g.add(r);
-      if (y > H) { const w = new THREE.Mesh(new THREE.BoxGeometry(sx * .62, 3.5, sz * .62), new THREE.MeshLambertMaterial({ color: 0xf3efe6, emissive: 0x3a2a10 })); w.position.y = y - 1.2; g.add(w) } }
-    const base = new THREE.Mesh(new THREE.BoxGeometry(70, 9, 34), new THREE.MeshLambertMaterial({ color: 0xeee9df })); base.position.y = 4.5; g.add(base);
-    scene.add(g); lbl('Khách sạn Onsen', hx, H + 34, hz) }
+  // khách sạn Onsen theo phối cảnh CĐT (brochure Onsen Villas trang 20): đế 3 tầng, 3 khối tháp 12 tầng tách nhau từ tầng 7, mái Nhật thấp; đặt theo cụm mái 3 cánh ôm vườn khoáng trên mặt bằng (vị trí, kích thước minh họa)
+  { const Q = (u, v) => [X(-101.5 + (880 + u / 2) * .41674), Z(.7 + (1560 + v / 2) * .41674)], G0 = [600, 430];
+    const L = 30, D = 17, F = 3.4, Y0 = 13.5, Y1 = 23.7, YT = Y0 + 12 * F, KH = [[1000, 520, .447, .894], [905, 705, -.64, .768], [735, 815, 1, 0]];
+    const ve = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t };
+    let sd = 7; const rd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+    const kinh = (g, x, y, w, h) => { const m = rd(), gr = g.createLinearGradient(0, y, 0, y + h); m < .6 ? (gr.addColorStop(0, '#f3c987'), gr.addColorStop(1, '#b9803f')) : m < .82 ? (gr.addColorStop(0, '#c79a63'), gr.addColorStop(1, '#6f5236')) : (gr.addColorStop(0, '#6b665d'), gr.addColorStop(1, '#3c3a37'));
+      g.fillStyle = gr; g.fillRect(x, y, w, h); if (rd() < .6) { g.fillStyle = 'rgba(255,240,210,.34)'; g.fillRect(rd() < .5 ? x : x + w * .76, y, w * .24, h) } };
+    const TRUOC = ve(1280, 1536, (g, w, h) => { g.fillStyle = '#5a4433'; g.fillRect(0, 0, w, h); const bw = w / 5, fh = h / 12;
+      for (let r = 0; r < 12; r++) for (let k = 0; k < 5; k++) { const x = k * bw, y = r * fh; g.fillStyle = '#3a2c22'; g.fillRect(x + 22, y + 14, bw - 44, fh - 14);
+        for (let i = 0; i < 4; i++) kinh(g, x + 28 + i * (bw - 56) / 4, y + 20, (bw - 56) / 4 - 6, fh - 22);
+        g.fillStyle = 'rgba(222,230,230,.8)'; g.fillRect(x + 22, y + fh * .62, bw - 44, fh * .3); g.fillStyle = '#e9ecea'; g.fillRect(x + 22, y + fh * .6, bw - 44, 5); g.fillStyle = '#a98a69'; g.fillRect(x, y + fh * .92, bw, fh * .08 + 14) } });
+    const HONG = ve(512, 1536, (g, w, h) => { g.fillStyle = '#d9d2c0'; g.fillRect(0, 0, w, h); g.fillStyle = '#a9ab98'; g.fillRect(w * .3, 0, w * .4, h); const fh = h / 12;
+      for (let r = 0; r < 12; r++) { g.fillStyle = 'rgba(90,80,65,.28)'; g.fillRect(0, r * fh, w, 4); g.fillStyle = '#4c3d30'; g.fillRect(w * .4, r * fh + 30, w * .2, fh - 56); kinh(g, w * .4 + 8, r * fh + 38, w * .1 - 12, fh - 72); kinh(g, w * .5 + 4, r * fh + 38, w * .1 - 12, fh - 72) } });
+    const DE = ve(1024, 512, (g, w, h) => { g.fillStyle = '#4a382b'; g.fillRect(0, 0, w, h); const fh = h / 3;
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 16; k++) kinh(g, k * 64 + 7, r * fh + 12, 50, fh - 22);
+      g.fillStyle = '#7d5b3e'; for (let k = 0; k < 8; k++) g.fillRect(k * 128 - 9, 0, 18, h); for (let r = 1; r < 3; r++) g.fillRect(0, r * fh - 6, w, 12) });
+    const M = (t, rx = 1, ry = 1) => { const m = t.clone(); m.needsUpdate = true; m.repeat.set(rx, ry); return new THREE.MeshLambertMaterial({ map: m, emissiveMap: m, emissive: 0xffffff, emissiveIntensity: .3 }) };
+    const NGOI = new THREE.MeshLambertMaterial({ color: 0x74757a, side: THREE.DoubleSide }), GO = new THREE.MeshLambertMaterial({ color: 0xa07c5c }), GOD = new THREE.MeshLambertMaterial({ color: 0x6b5341 }), ROI = new THREE.MeshLambertMaterial({ color: 0x8b8c90 });
+    const hop = (g, w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y + h / 2, z); g.add(o); return o };
+    // mái dốc bốn phía: chân mái w × d, thu vào k mét khi lên cao h, mép mái dày .7 m, sống ngói
+    const mai = (g, w, d, h, k, x, y, z, song = true) => { hop(g, w, .7, d, x, y - .7, z, GOD);
+      const a = w / 2, b = d / 2, p = [[-a, 0, -b], [a, 0, -b], [a, 0, b], [-a, 0, b], [-a + k, h, -b + k], [a - k, h, -b + k], [a - k, h, b - k], [-a + k, h, b - k]], v = [];
+      for (const [i, j, m, n] of [[3, 2, 6, 7], [1, 0, 4, 5], [2, 1, 5, 6], [0, 3, 7, 4], [7, 6, 5, 4]]) v.push(...p[i], ...p[j], ...p[m], ...p[i], ...p[m], ...p[n]);
+      const t = new THREE.BufferGeometry(); t.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); t.computeVertexNormals(); const o = new THREE.Mesh(t, NGOI); o.position.set(x, y, z); g.add(o);
+      if (song) { const n = Math.floor(w / 1.5), I = new THREE.InstancedMesh(new THREE.BoxGeometry(.22, .22, Math.hypot(k, h)), ROI, n * 2), q = new THREE.Object3D(); let c = 0;
+        for (let i = 0; i < n; i++) for (const s of [1, -1]) { const u = -a + (i + .5) * w / n; if (Math.abs(u) > a - k) continue; q.position.set(x + u, y + h / 2 + .1, z + s * (b - k / 2)); q.rotation.set(s * Math.atan2(h, k), 0, 0); q.updateMatrix(); I.setMatrixAt(c++, q.matrix) } I.count = c; g.add(I) } };
+    const tam = KH.map(([u, v]) => Q(u, v)), nhom = new THREE.Group();
+    KH.forEach(([u, v, ax, az], i) => { let nx = -az, nz = ax; if (nx * (G0[0] - u) + nz * (G0[1] - v) < 0) { nx = -nx; nz = -nz }
+      const g = new THREE.Group(); g.position.set(tam[i][0], 0, tam[i][1]); g.rotation.y = Math.atan2(nx, nz);
+      hop(g, L + 9, Y0, D + 11, 0, 0, 1.5, [M(DE), M(DE), ROI, ROI, M(DE, 1.5), M(DE, 1.5)]); mai(g, L + 16, D + 18, 3, 7.5, 0, Y0 + .7, 1.5);
+      hop(g, L, YT - Y0, D, 0, Y0, 0, [M(HONG), M(HONG), ROI, ROI, M(TRUOC), M(TRUOC)]);
+      // cột gỗ và sàn ban công nổi khối ở hai mặt dài
+      const C = new THREE.InstancedMesh(new THREE.BoxGeometry(.9, YT - Y0, 1.5), GO, 12), S = new THREE.InstancedMesh(new THREE.BoxGeometry(L, .35, 1.3), GO, 26), q = new THREE.Object3D(); let c = 0, e = 0;
+      for (const s of [1, -1]) { for (let k = 0; k < 6; k++) { q.position.set(-L / 2 + .45 + k * (L - .9) / 5, (Y0 + YT) / 2, s * (D / 2 + .7)); q.updateMatrix(); C.setMatrixAt(c++, q.matrix) } for (let r = 0; r < 13; r++) { q.position.set(0, Y0 + r * F, s * (D / 2 + .6)); q.updateMatrix(); S.setMatrixAt(e++, q.matrix) } } g.add(C, S);
+      hop(g, L - 2, 2.6, D - 1.5, 0, YT, 0, GOD); mai(g, L + 8, D + 8, 2.4, 5, 0, YT + 3.3, 0); hop(g, L - 5, 1.3, D - 5, 0, YT + 5.4, 0, GOD); mai(g, L, D - 1, 2.2, 6, 0, YT + 7.4, 0);
+      nhom.add(g) });
+    // khối nối giữa các tháp: đế 3 tầng và thân tới hết tầng 6
+    for (let i = 0; i < 2; i++) { const [x0, z0] = tam[i], [x1, z1] = tam[i + 1], g = new THREE.Group(), l = Math.hypot(x1 - x0, z1 - z0); g.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); g.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
+      hop(g, l, Y0 - .2, 21, 0, 0, 0, [M(DE), M(DE), ROI, ROI, M(DE, 1.5), M(DE, 1.5)]); hop(g, l * .8, Y1 - Y0, 11, 0, Y0, 0, [M(DE, .5), M(DE, .5), ROI, ROI, M(DE), M(DE)]); mai(g, l * .8, 16, 2, 5, 0, Y1 + .6, 0, false); nhom.add(g) }
+    scene.add(nhom); setTimeout(() => { const el = addLabel('day tw lm', '', tam[1][0], YT + 20, tam[1][1], 0, 2600); el.innerHTML = 'Khách sạn Onsen · <u>Xem ảnh ▸</u>'; el.style.cursor = 'pointer'; el.style.pointerEvents = 'auto'; el.onclick = e => { e.stopPropagation(); openGal('khachsan') } }, 0) }
   // các cụm chung cư Sunshine Marina (phân khu chưa mở bán), màu đèn theo mô hình: hồng đào, xanh lá, trắng
   const CL = [['#f2d2bd', '#ffe1c8', '#d9b9a6', [[-110, 1030], [-60, 1012], [-10, 1030], [35, 1018]]], ['#cfe8c4', '#d9ffc2', '#a9cf9c', [[-150, 1118], [-122, 1092], [-90, 1130]]],
     ['#eef0f2', '#ffffff', '#cfd4da', [[-285, 1320], [-245, 1345], [-210, 1315], [-385, 1410], [-335, 1432]]]];
@@ -817,7 +848,7 @@ for (const [n, t, d, p] of TI) { const [x, z] = PX(p), el = addLabel('ti', '', x
 // ---------- album tiện ích / mẫu nhà: bến du thuyền, clubhouse, biệt thự đảo BT300 ----------
 let GAL = null;
 async function openGal(k) {
-  if (!GAL) GAL = await fetch('gal/gal.json?v=5').then(r => r.json()).catch(() => ({})); const g = GAL[k]; if (!g) return;
+  if (!GAL) GAL = await fetch('gal/gal.json?v=6').then(r => r.json()).catch(() => ({})); const g = GAL[k]; if (!g) return;
   let el = $('gal'); if (!el) { el = document.createElement('div'); el.id = 'gal'; document.body.appendChild(el);
     el.addEventListener('click', e => { if (e.target === el || e.target.closest('.x')) el.classList.remove('show'); const t = e.target.closest('[data-i]'); if (t) show(+t.dataset.i); const r = e.target.closest('[data-g]'); if (r) openGal(r.dataset.g) });
     addEventListener('keydown', e => { if (!el.classList.contains('show')) return; if (e.key === 'Escape') el.classList.remove('show'); if (e.key === 'ArrowRight') show(el._i + 1); if (e.key === 'ArrowLeft') show(el._i - 1) }) }
