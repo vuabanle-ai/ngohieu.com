@@ -51,7 +51,8 @@ const Chu = L.Layer.extend({
     for (const c of CAN) {
       const q = QH[c.m], cg = q && q.gia && q.tt !== 'ban'; if (!hop(c) && c !== chon) continue;
       const a = m.latLngToLayerPoint(c.c), x = a.x - o.x, y = a.y - o.y; if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
-      if (cg) { const t = gia(q.gia); g.font = '700 12px "Be Vietnam Pro",sans-serif'; const w = g.measureText(t).width + 10; if (z < 17.5) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); continue } g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - 9, w, 18); g.strokeRect(x - w / 2, y - 9, w, 18); g.fillStyle = '#1d2023'; g.fillText(t, x, y + .5); continue }
+      if (cg) { const t = gia(q.gia), n = Math.max(6, Math.min(12, 12 * 2 ** ((z - 18.75) * .75)));   // thu nhỏ bản đồ thì ô giá nhỏ theo (anh Hiếu 23/12/2026)
+        g.font = `700 ${n}px "Be Vietnam Pro",sans-serif`; const w = g.measureText(t).width + n * .84; if (z < 17.5) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); continue } g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = n / 6; g.fillRect(x - w / 2, y - n * .75, w, n * 1.5); g.strokeRect(x - w / 2, y - n * .75, w, n * 1.5); g.fillStyle = '#1d2023'; g.fillText(t, x, y + .5); continue }
       const [goc, dai, rong] = c.t, w = c.m.length * .62, f1 = Math.min(rong * k * .62, dai * k * .9 / w, 22), f2 = Math.min(f1, rong * k * .3), f3 = Math.min(f1, rong * k * .42), so = z >= 19.5 && f2 >= 8 ? 3 : f3 >= 7 ? 2 : 1, f = so === 3 ? f2 : so === 2 ? f3 : f1; if (f < 5.6) continue;
       const dong = so === 3 ? [c.m, 'Đất ' + m2(c.d), 'Sàn ' + m2(c.x)] : so === 2 ? [c.m, m2(c.d)] : [c.m];
       g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180); g.lineWidth = Math.max(2, f * .26); g.strokeStyle = 'rgba(0,0,0,.78)'; g.fillStyle = xemMB && !q ? '#14181c' : '#fff';

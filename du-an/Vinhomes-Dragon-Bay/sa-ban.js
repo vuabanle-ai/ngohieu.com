@@ -43,7 +43,7 @@ const nhan = (x, cl) => L.tooltip({ permanent: true, direction: 'center', classN
 D.day.forEach(x => nhan(x, 'day').addTo(map));
 const TI = L.layerGroup(D.tienIch.map(x => nhan(x, 'ti'))).addTo(map);
 const khungLo = L.latLngBounds(CAN.flatMap(c => c.p)), toan = () => map.fitBounds(khungLo, { padding: [14, 14] });
-const chu = () => { const z = map.getZoom(), px = 9.5 * 2 ** (z - 19), e = $('#map'); e.style.setProperty('--cl', (px >= 9 ? Math.min(px, 19) : Math.max(px * 1.5, 8)) + 'px'); e.classList.toggle('z0', z < 18 || xemMB); e.classList.toggle('z2', px >= 9); e.classList.toggle('gan', z >= 18); e.classList.toggle('mb', xemMB); e.classList.toggle('kt', z < 17.4); CAN.forEach(c => c.o.getTooltip().update()) };
+const chu = () => { const z = map.getZoom(), px = 9.5 * 2 ** (z - 19), e = $('#map'); e.style.setProperty('--cl', (px >= 9 ? Math.min(px, 19) : Math.max(px * 1.5, 4.5)) + 'px'); e.classList.toggle('z0', z < 18 || xemMB); e.classList.toggle('z2', px >= 9); e.classList.toggle('gan', z >= 18); e.classList.toggle('mb', xemMB); e.classList.toggle('kt', z < 17.4); CAN.forEach(c => c.o.getTooltip().update()) };
 map.on('zoomend', chu); toan(); chu();
 new ResizeObserver(() => { map.invalidateSize() }).observe($('#khung'));
 const ve = () => CAN.forEach(c => c.o.setStyle(kieu(c)));

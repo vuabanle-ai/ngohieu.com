@@ -57,7 +57,7 @@ function veChu() {
     const q = QH[c.m], co = q && q.gia && q.tt !== 'ban', rong = c.w * met, dai = c.l * met;
     let f = Math.min(rong * .62, dai / (c.m.length * .8), 13); const f2 = Math.min(rong * .36, dai / 6.6, 16), hai = f2 >= 9; if (hai) f = f2;
     if (co) { // giá trên căn còn hàng / check
-      const t = gia(q.gia), n = Math.max(11, Math.min(f, 15)); g.font = font(n); const w = g.measureText(t).width + 10; g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.beginPath(); g.roundRect(p.x - w / 2, p.y - n * .8, w, n * 1.6, 5); g.fill(); g.stroke(); g.fillStyle = '#1d2023'; g.fillText(t, p.x, p.y + .5); continue
+      const t = gia(q.gia), n = Math.max(5.5, Math.min(f, 15)); g.font = font(n); const w = g.measureText(t).width + 10; g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.beginPath(); g.roundRect(p.x - w / 2, p.y - n * .8, w, n * 1.6, 5); g.fill(); g.stroke(); g.fillStyle = '#1d2023'; g.fillText(t, p.x, p.y + .5); continue
     }
     if (f < 7 || xemMB && z < 18.5) continue;
     g.save(); g.translate(p.x, p.y); g.rotate(c.a * Math.PI / 180); g.fillStyle = '#10181c'; g.strokeStyle = '#ffffffd9'; g.lineJoin = 'round';

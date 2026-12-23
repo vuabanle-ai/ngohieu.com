@@ -78,8 +78,8 @@ function veChu(g, T, k, W, H, chiSo) {
   // căn có giá hoặc đang chọn
   for (const c of CAN) {
     const q = QH[c.m]; if (!(q && q.gia && q.tt !== 'ban') || !hop(c)) continue; const [x, y] = T(c.c), t = gia(q.gia);
-    g.font = `700 13px ${FONT}`; const w = g.measureText(t).width + 12; if (z < 17 || !cho(x, y, w, 20, 0)) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); continue }
-    g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - 10, w, 20); g.strokeRect(x - w / 2, y - 10, w, 20); chu(t, x, y + .5, 0, 13, 700, '#1d2023');
+    const n = Math.max(6, Math.min(13, 13 * 2 ** ((z - 18.75) * .75))); g.font = `700 ${n}px ${FONT}`; const w = g.measureText(t).width + n * .9; if (z < 17 || !cho(x, y, w, 20, 0)) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); continue }
+    g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - n * .77, w, n * 1.54); g.strokeRect(x - w / 2, y - n * .77, w, n * 1.54); chu(t, x, y + .5, 0, n, 700, '#1d2023');
   }
   // tên đường chạy theo tim đường
   const fd = Math.max(12.5, Math.min(d0(k), 19)); g.font = `800 ${fd}px ${FONT}`;
@@ -97,13 +97,13 @@ function veChu(g, T, k, W, H, chiSo) {
       if (duoc) break;
     }
   }
-  // số nhà: đủ chỗ thì ghi mọi lô, chưa đủ thì ghi thưa nhưng chữ không bao giờ nhỏ hơn 11,5px
+  // số nhà: đủ chỗ thì ghi mọi lô, chưa đủ thì ghi thưa, chữ nhỏ dần theo bản đồ (anh Hiếu 23/12/2026)
   const mau = xemMB ? '#1d2023' : '#fff';
   for (const c of chon ? [chon, ...THU] : THU) {
     if (!hop(c) && c !== chon) continue; const q = QH[c.m]; if (q && q.gia && q.tt !== 'ban') continue; const [x, y] = T(c.c); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
     const a = c.t[0] * Math.PI / 180, doc = chiSo ? 0 : Math.min(c.rg * .66, c.dg) * k, to = Math.min(c.rg * k * .78, 17);
     if (doc >= 13) { const f = Math.min(doc, 21); if (cho(x, y, c.m.length * f * .62, f, a, 1)) chu(c.m, x, y, a, f, 700, mau, xemMB ? 0 : f * .26); continue }
-    const f = Math.max(11.5, to), w = c.so.length * f * .64; if (to >= 10.9) { if (cho(x, y, w, f, a, 1)) chu(c.so, x, y, a, f, 700, mau, xemMB ? 0 : 3); continue }
+    const f = to >= 10.9 ? Math.max(11.5, to) : Math.max(5.5, to * 1.05), w = c.so.length * f * .64; if (to >= 10.9) { if (cho(x, y, w, f, a, 1)) chu(c.so, x, y, a, f, 700, mau, xemMB ? 0 : 3); continue }
     if (cho(x, y, w + 3, f + 1.5, 0)) chu(c.so, x, y, 0, f, 700, mau, 3);
   }
 }
