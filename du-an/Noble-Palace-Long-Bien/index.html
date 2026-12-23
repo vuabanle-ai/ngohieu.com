@@ -92,7 +92,7 @@
 <section class="sec" style="padding-top:0"><p class="mut" style="margin:0;max-width:85ch">Mã lô, diện tích đất và tổng diện tích xây dựng chép từ mặt bằng phân khu Venus và Artemis của chủ đầu tư, giữ nguyên số in trên sơ đồ. Sơ đồ Venus in trùng mã ở 5 lô đầu dãy giáp đường Venus 5 (in V4-06, V4-08, V4-08A, V4-09, V4-10 như dãy đối diện), sa bàn đánh lại thành V5-06, V5-08, V5-08A, V5-09, V5-10 theo thứ tự dãy. Đường, kênh, vườn trên sa bàn vẽ giản lược. Sa bàn 3D đặt mặt bằng lên ảnh vệ tinh Esri (ảnh chụp lúc dự án đang xây), khối nhà 3 tầng + tum là minh họa, sai lệch vị trí khoảng 2 – 3 m. Thông số chính thức theo hợp đồng và sổ của từng căn.</p></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script type="module" src="sa-ban.js?v=4"></script>
+<script type="module" src="sa-ban.js?v=5"></script>
 <script type="module">
 const D = await fetch('du-lieu.json?v=1').then(r => r.json()), f = s => parseFloat(s.replace(',', '.')), v = x => x.toLocaleString('vi-VN');
 const nhom = [['Venus · lô thường', c => c.pk === 'v' && f(c.d) < 170], ['Venus · lô góc, lô lớn', c => c.pk === 'v' && f(c.d) >= 170], ['Artemis · lô thường', c => c.pk === 'a' && f(c.d) < 170], ['Artemis · lô góc, lô lớn', c => c.pk === 'a' && f(c.d) >= 170]];
