@@ -4,18 +4,18 @@
 const THU = '/du-an/vinhomes-ocean-park-2/';
 // thu: cộng vào thứ tự vẽ, y: độ cao nền (sa bàn tự viết có lớp nền riêng); nhan: false khi trang tự ghi tên dự án; chinh: dự án của trang (nhãn đỏ)
 export async function nenVin2({ THREE, scene, cam, r, can, met, H, thu = 0, y: Y = -.2, nhan = true, chinh = 'The Parkland' }) {
-  const D = await (await fetch(THU + 'quanh/nen-cc.json?v=2')).json(), G = new THREE.Group(), tai = new THREE.TextureLoader(), an = Math.min(8, r.capabilities.getMaxAnisotropy()), nho = Math.min(innerWidth, innerHeight) < 700;
+  const D = await (await fetch(THU + 'quanh/nen-cc.json?v=3')).json(), G = new THREE.Group(), tai = new THREE.TextureLoader(), an = Math.min(8, r.capabilities.getMaxAnisotropy()), nho = Math.min(innerWidth, innerHeight) < 700;
   const LOP = [{ T: D.t, g: D.g, dir: THU, anh: 'nen-ocp2', o: 0 }, { T: D.t3, g: D.g3, dir: '/du-an/vinhomes-ocean-park-3/', anh: 'nen-ocp3', o: -.2 }].map(l => ({ ...l, goc: l.g.map(p => met(...p)) }));   // Vin 3 vẽ trước, Vin 2 đè lên chỗ giáp ranh
   const P = (goc, u, v) => [0, 1].map(k => goc[0][k] * (1 - u) * (1 - v) + goc[1][k] * u * (1 - v) + goc[2][k] * u * v + goc[3][k] * (1 - u) * v);
   const tam = (cs, map, y, o) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(cs.flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 2, 0, 2, 1]);
     map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = an; const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map, color: 0xf4f4f2, toneMapped: false, transparent: true, depthWrite: false, alphaTest: .02, side: THREE.DoubleSide })); m.position.y = y; m.renderOrder = o + thu; G.add(m); return m };
-  scene.add(G); for (const l of LOP) tai.load(l.dir + l.anh + (nho ? '-nho.webp' : '.webp') + '?v=10', t => { tam(l.goc, t, Y, -1.6 + l.o); can() });
+  scene.add(G); for (const l of LOP) tai.load(l.dir + l.anh + (nho ? '-nho.webp' : '.webp') + '?v=11', t => { tam(l.goc, t, Y, -1.6 + l.o); can() });
   const O = []; for (const l of LOP) { const T = l.T; for (let i = 0; i < T.ny; i++) for (let k = 0; k < T.nx; k++) { if (T.b[i * T.nx + k] !== '1') continue;
     const u0 = k * T.ts / T.w, v0 = i * T.ts / T.h, u1 = Math.min(1, (k + 1) * T.ts / T.w), v1 = Math.min(1, (i + 1) * T.ts / T.h), cs = [P(l.goc, u0, v0), P(l.goc, u1, v0), P(l.goc, u1, v1), P(l.goc, u0, v1)];
     O.push({ l, i, k, cs, x: (cs[0][0] + cs[2][0]) / 2, z: (cs[0][1] + cs[2][1]) / 2, R: Math.hypot(cs[2][0] - cs[0][0], cs[2][1] - cs[0][1]) / 2, st: 0, m: null, dung: 0 }) } }
   // ô nét theo vùng đang xem: chỉ nạp khi nhìn gần hơn độ nét của ảnh cả khu
   const FR = new THREE.Frustum(), PM = new THREE.Matrix4(), S = new THREE.Sphere(); let bat = true, luc = 0, hen = 0, dem = 0, n = 0;
-  const nap = t => { t.st = 1; n++; tai.load(`${t.l.dir}tiles/${t.l.anh}/${t.i}_${t.k}.webp?v=9`, x => { n--; t.st = 2; t.m = tam(t.cs, x, Y + .05, -1.5 + t.l.o * .5); can() }, undefined, () => { n--; t.st = 3 }) };
+  const nap = t => { t.st = 1; n++; tai.load(`${t.l.dir}tiles/${t.l.anh}/${t.i}_${t.k}.webp?v=10`, x => { n--; t.st = 2; t.m = tam(t.cs, x, Y + .05, -1.5 + t.l.o * .5); can() }, undefined, () => { n--; t.st = 3 }) };
   function ve() { if (!bat) return; const bay = performance.now(); if (bay - luc < 200) { if (!hen) hen = setTimeout(() => { hen = 0; can() }, 220); return } luc = bay; dem++;
     cam.updateMatrixWorld(); FR.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const px = H() * r.getPixelRatio() / (2 * Math.tan(cam.fov * Math.PI / 360)), xem = [];
     for (const t of O) { const kc = Math.max(Math.hypot(cam.position.x - t.x, cam.position.y, cam.position.z - t.z) - t.R * .7, cam.position.y, 1); if (px / kc < 1.5) continue; S.center.set(t.x, 0, t.z); S.radius = t.R; if (FR.intersectsSphere(S)) xem.push([kc, t]) }

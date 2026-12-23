@@ -29,13 +29,13 @@
   function dungLop() {
     if (dung) return; dung = true;
     lop.style.width = W + 'px'; lop.style.height = H + 'px';
-    const n = el('img', 'khu-nen', lop); n.src = 'khu/nen-khu.webp?v=1'; n.alt = 'Tổng mặt bằng Vinhomes Ocean Park 2 và Ocean Park 3'; n.draggable = false; n.style.width = W + 'px'; n.style.height = H + 'px';
+    const n = el('img', 'khu-nen', lop); n.src = 'khu/nen-khu.webp?v=2'; n.alt = 'Tổng mặt bằng Vinhomes Ocean Park 2 và Ocean Park 3'; n.draggable = false; n.style.width = W + 'px'; n.style.height = H + 'px';
     for (const g of G) { // mặt bằng gốc từng dự án, đặt theo 3 góc
       const c = g.corners, T = g.tiles, w = T.w, h = T.h, d = el('div', 'khu-g0', lop);
       d.style.width = w + 'px'; d.style.height = h + 'px';
       d.style.transform = `matrix(${(c[1][0] - c[0][0]) / w},${(c[1][1] - c[0][1]) / w},${(c[3][0] - c[0][0]) / h},${(c[3][1] - c[0][1]) / h},${c[0][0]},${c[0][1]})`;
       g.el = d; g.ppm = w / Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]); g.o = new Map();
-      g.giua = { src: `${g.dir}${g.img}.webp?v=10`, ppm: (g.img === 'nen-ocp3' ? 3197 : 3585) / w * g.ppm };
+      g.giua = { src: `${g.dir}${g.img}.webp?v=11`, ppm: (g.img === 'nen-ocp3' ? 3197 : 3585) / w * g.ppm };
       g.A = [(c[1][0] - c[0][0]) / w, (c[1][1] - c[0][1]) / w, (c[3][0] - c[0][0]) / h, (c[3][1] - c[0][1]) / h, c[0][0], c[0][1]];
     }
     const pc = el('img', 'khu-pc', lop); pc.src = 'khu/phoi-canh.webp?v=1'; pc.alt = 'Phối cảnh Masteri Grand Coast đặt trên tổng mặt bằng Ocean Park 2'; pc.draggable = false; pc.decoding = 'async';
@@ -65,7 +65,7 @@
         if (T.b[r * T.nx + q] !== '1') continue; const k = r + '_' + q; can0.add(k); if (g.o.has(k)) continue;
         const i = el('img', 'khu-o', g.el); i.alt = ''; i.draggable = false; i.decoding = 'async';
         Object.assign(i.style, { left: q * T.ts + 'px', top: r * T.ts + 'px', width: Math.min(T.ts, T.w - q * T.ts) + 'px', height: Math.min(T.ts, T.h - r * T.ts) + 'px', opacity: 0 });
-        i.onload = () => { i.style.opacity = 1 }; i.src = `${g.dir}tiles/${g.img}/${k}.webp?v=9`; g.o.set(k, i);
+        i.onload = () => { i.style.opacity = 1 }; i.src = `${g.dir}tiles/${g.img}/${k}.webp?v=10`; g.o.set(k, i);
       }
       if (g.o.size > 90) for (const [k, i] of g.o) if (!can0.has(k)) { i.remove(); g.o.delete(k) }
       for (const [k, i] of g.o) i.hidden = !can0.has(k);
@@ -76,7 +76,7 @@
   function phong(f, cx = box.clientWidth / 2, cy = box.clientHeight / 2) { const k = Math.max(kMin(), Math.min(14 / pr(), V.k * f)), r = k / V.k; V.x = cx - (cx - V.x) * r; V.y = cy - (cy - V.y) * r; V.k = k; gioi(); ap() }
   function toanKhu() { V.k = kMin(); V.x = (box.clientWidth - W * V.k) / 2; V.y = (box.clientHeight - H * V.k) / 2; ap() } // thấy trọn cả Vin 2 và Vin 3
   async function mo() {
-    if (!G.length) { try { const d = await fetch('/du-an/Ocean-City/lots-ocean-city.json?v=3').then(r => r.json()); W = d.meta.w; H = d.meta.h; G = d.meta.grounds.filter(g => g.tiles) } catch (_) { } }
+    if (!G.length) { try { const d = await fetch('/du-an/Ocean-City/lots-ocean-city.json?v=4').then(r => r.json()); W = d.meta.w; H = d.meta.h; G = d.meta.grounds.filter(g => g.tiles) } catch (_) { } }
     dungLop(); bat = true; goc.hidden = false; box.classList.add('khu-on');
     D.querySelectorAll('.dk [data-nhin]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false') });
     nut.classList.add('on'); nut.setAttribute('aria-pressed', 'true'); toanKhu();

@@ -8,7 +8,7 @@ R = os.path.join(os.path.dirname(__file__), '..')
 PPM = 0.6  # px trên mét của ảnh nền; phóng to thì khu.js tự lấy ảnh mặt bằng gốc và ô nét
 d = json.load(open(f'{R}/du-an/Ocean-City/lots-ocean-city.json'))
 W, H = d['meta']['w'], d['meta']['h']
-out = Image.new('RGBA', (round(W * PPM), round(H * PPM)), (255, 255, 255, 255))
+out = Image.new('RGBA', (round(W * PPM), round(H * PPM)), (255, 255, 255, 0))
 for g in d['meta']['grounds']:
     im = Image.open(f"{R}{g['dir']}{g['img']}.webp").convert('RGBA')
     w, h = im.size; c = g['corners']
@@ -22,5 +22,5 @@ for g in d['meta']['grounds']:
     lay = im.transform(out.size, Image.AFFINE, A, resample=Image.BICUBIC)
     out.alpha_composite(lay)
 os.makedirs(f'{R}/du-an/Masteri-Grand-Coast/khu', exist_ok=True)
-out.convert('RGB').save(f'{R}/du-an/Masteri-Grand-Coast/khu/nen-khu.webp', quality=82, method=5)
+out.save(f'{R}/du-an/Masteri-Grand-Coast/khu/nen-khu.webp', quality=82, method=5)
 print(out.size)

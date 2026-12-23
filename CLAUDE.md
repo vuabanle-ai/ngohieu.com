@@ -346,3 +346,7 @@
 - Đang dùng: The CityOn (nút "Cả khu Vin 2, Vin 3"), Masteri Grand Coast, Lumière Ocean Crest, The Parkland, sa bàn Ocean Park 2 và Ocean Park 3 (`chung-cu.js` dùng chung). Dự án chung cư mới ở Vin 2, Vin 3 thì thêm vào tool này.
 - Masteri Era Landmark: viền dò theo hình in trên mặt bằng Ocean Park 3 (10 hình, khớp số tòa công bố); chưa có tổng mặt bằng chủ đầu tư nên chỉ ghi số thứ tự, không ghi tòa nào thuộc The Spark, The Vision, The Flow. Trang này chưa có sa bàn riêng.
 - The CityOn: căn đã bán và 3 tòa sắp mở bán ốp mặt tiền minh họa của The Parkland (cùng MIK Group); có phối cảnh tòa thì thay.
+
+## Mặt bằng khu phải cắt sát ranh, ngoài ranh là ảnh vệ tinh (anh Hiếu yêu cầu 23/12/2026: "cắt các phần thừa đi, gắn với ảnh vệ tinh")
+- Tổng mặt bằng ốp lên sa bàn không để lộ lề giấy trắng: ngoài ranh khu là trong suốt để thấy ảnh vệ tinh. Dự án mới làm vậy ngay từ đầu.
+- Ocean Park 2, 3: `tools/cat_ranh_vin23.py` (ranh `RANH`, biển tên chừa thêm ở `THEM`; `--xem` soi ranh, `--cat` cắt nền, ô nét, sửa chuỗi `b`; `--gan` cắt nền gần của Lumière Ocean Crest, chạy sau build_ocean_crest_3d.py), rồi `python3 tools/nen_khu_grand_coast.py`. Bản chưa cắt nằm trong lịch sử git trước 23/12/2026.

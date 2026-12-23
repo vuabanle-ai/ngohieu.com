@@ -586,8 +586,8 @@ async function canhQuan(t) {   // nền phối cảnh, các tòa lân cận, tr�
  // mặt bằng Vin 2, Vin 3, ảnh vệ tinh và mọi tòa chung cư trong khu (anh Hiếu yêu cầu 23/12/2026), dùng chung du-an/vinhomes-ocean-park-2/quanh/
  { const RR = 20037508.342789244, met = (X, Y) => { const [x, y] = toM([X / RR * 180, (2 * Math.atan(Math.exp(Y / RR * Math.PI)) - Math.PI / 2) * 180 / Math.PI]); return [x, -y] }, tam = [C.center[0] / 180 * RR, Math.log(Math.tan(Math.PI / 4 + C.center[1] * Math.PI / 360)) / Math.PI * RR], U = '/du-an/vinhomes-ocean-park-2/quanh/';
   const loi = e => console.warn('Vin 2, Vin 3', e);
-  import(U + 'nen-cc.js?v=2').then(m => m.nenVin2({ THREE, scene, cam: t.cam, r: t.r, can: () => {}, met, H: () => t.box.clientHeight, y: -.6, thu: -10, nhan: false })).then(n => { t.nen = n }).catch(loi);
-  import(U + 'khoi-cc.js?v=1').then(m => { m.veTinh({ THREE, scene, met, tam, lop: [[15, 4, -3, -40], [17, 3, -2.5, -39]] }).catch(loi); return m.taoKhoi({ THREE, scene, met, nhan: true, bo1: ['Tòa A2'] }) }).then(k => { t.khoi = k }).catch(loi) }
+  import(U + 'nen-cc.js?v=3').then(m => m.nenVin2({ THREE, scene, cam: t.cam, r: t.r, can: () => {}, met, H: () => t.box.clientHeight, y: -.6, thu: -10, nhan: false })).then(n => { t.nen = n }).catch(loi);
+  import(U + 'khoi-cc.js?v=2').then(m => { m.veTinh({ THREE, scene, met, tam, lop: [[15, 4, -3, -40], [17, 3, -2.5, -39]] }).catch(loi); return m.taoKhoi({ THREE, scene, met, nhan: true, bo1: ['Tòa A2'] }) }).then(k => { t.khoi = k }).catch(loi) }
  const vien = new THREE.LineBasicMaterial({ color: 0x6b7178, transparent: true, opacity: .45 });
  let school = null;
  for (const b of C.blocks || []) {
