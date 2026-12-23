@@ -1,12 +1,11 @@
 {
 "ver": 8,
-"updated": "19:56 23/12/2026",
+"updated": "23:21 23/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
 "ATD",
 "Bighomes",
-"Home Plus",
 "Hoàng Sơn",
 "MD Land",
 "MICC",
@@ -764,7 +763,6 @@
 },
 "KĐ7-106": {
 "src": [
-"Home Plus",
 "Tân Thời Đại"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -1751,7 +1749,6 @@
 },
 "NT2-71": {
 "src": [
-"Home Plus",
 "Novasky",
 "VHS"
 ],
@@ -1770,10 +1767,6 @@
 "src": "Novasky",
 "gia": 32475000000,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 32475157915
 },
 {
 "src": "VHS",
@@ -2289,31 +2282,18 @@
 },
 "SB-172": {
 "src": [
-"Home Plus",
 "VHS"
 ],
 "loai": "Biệt thự đơn lập - Shop",
-"dt": "378.0",
-"dtxd": "477.0",
-"tcbg": "Thô",
-"huong": "Đông Bắc",
+"dt": "378",
+"dtxd": "477.4",
+"tcbg": "Bàn giao thô",
 "gia": 79145540272,
 "bg": {
-"tttd": 71211000000,
-"tts": 65980000000,
-"vay": 73711000000
-},
-"offers": [
-{
-"src": "Home Plus",
-"gia": 79145540272
-},
-{
-"src": "VHS",
-"gia": 79145540272,
-"tcbg": "Bàn giao thô"
+"tttd": 71478973691,
+"tts": 66143650045,
+"vay": 73968791393
 }
-]
 },
 "SB-174": {
 "src": [
@@ -4280,7 +4260,6 @@
 },
 "VX3-84": {
 "src": [
-"Home Plus",
 "MD Land"
 ],
 "loai": "BTSL",
@@ -4293,18 +4272,7 @@
 "tts": 19438000000,
 "vay": 20458000000
 },
-"quy": "Độc quyền MD Land",
-"offers": [
-{
-"src": "MD Land",
-"gia": 23498484902,
-"tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 23498484902
-}
-]
+"quy": "Độc quyền MD Land"
 },
 "VX3-85": {
 "src": [
@@ -5604,7 +5572,6 @@
 },
 "ĐLBM-83": {
 "src": [
-"Home Plus",
 "SSM",
 "VHS"
 ],
@@ -5612,17 +5579,12 @@
 "dt": "110.0",
 "dtxd": "402.9",
 "tcbg": "Thô",
-"huong": "Đông Bắc - Tây Nam",
 "gia": 23717892324,
 "offers": [
 {
 "src": "SSM",
 "gia": 23717892324,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 23717892324
 },
 {
 "src": "VHS",
@@ -5966,7 +5928,6 @@
 "KĐ-101": {
 "src": [
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6033,10 +5994,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 25096433644
-},
-{
 "src": "MICC",
 "gia": 25096433644,
 "tcbg": "Thô"
@@ -6057,7 +6014,6 @@
 "KĐ-107": {
 "src": [
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6117,10 +6073,6 @@
 "src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 24143897077
 },
 {
 "src": "MICC",
@@ -6148,7 +6100,6 @@
 "KĐ-109": {
 "src": [
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6208,10 +6159,6 @@
 "src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 24143897077
 },
 {
 "src": "MICC",
@@ -6239,7 +6186,6 @@
 "KĐ-111": {
 "src": [
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6299,10 +6245,6 @@
 "src": "Newstarland",
 "gia": 24143897077,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 24143897077
 },
 {
 "src": "MICC",
@@ -6434,7 +6376,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6506,10 +6447,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Home Plus",
-"gia": 15930708915
-},
-{
 "src": "MICC",
 "gia": 15930708915,
 "tcbg": "Thô có thang"
@@ -6536,7 +6473,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6608,10 +6544,6 @@
 "tcbg": "Thô không thang"
 },
 {
-"src": "Home Plus",
-"gia": 24096814507
-},
-{
 "src": "MICC",
 "gia": 24096814507,
 "tcbg": "Thô không thang"
@@ -6637,7 +6569,6 @@
 "KĐ-83": {
 "src": [
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6709,10 +6640,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 27498244586
-},
-{
 "src": "MICC",
 "gia": 27498244586,
 "tcbg": "Thô"
@@ -6733,7 +6660,6 @@
 "KĐ-85": {
 "src": [
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6800,10 +6726,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 26339951576
-},
-{
 "src": "MICC",
 "gia": 26339951576,
 "tcbg": "Thô"
@@ -6829,7 +6751,6 @@
 "KĐ-99": {
 "src": [
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6896,10 +6817,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 25096433644
-},
-{
 "src": "MICC",
 "gia": 25096433644,
 "tcbg": "Thô"
@@ -6921,7 +6838,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -6996,10 +6912,6 @@
 "src": "Newstarland",
 "gia": 21618050259,
 "tcbg": "Hoàn thiện"
-},
-{
-"src": "Home Plus",
-"gia": 21618050259
 },
 {
 "src": "MICC",
@@ -7330,7 +7242,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -7406,10 +7317,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Home Plus",
-"gia": 34096797925
-},
-{
 "src": "MICC",
 "gia": 34096797925,
 "tcbg": "Thô có thang"
@@ -7431,7 +7338,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -7508,10 +7414,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Home Plus",
-"gia": 25226333461
-},
-{
 "src": "MICC",
 "gia": 25226333461,
 "tcbg": "Thô"
@@ -7533,7 +7435,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -7610,10 +7511,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Home Plus",
-"gia": 25007193634
-},
-{
 "src": "MICC",
 "gia": 25007193634,
 "tcbg": "Thô có thang"
@@ -7635,7 +7532,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MD Land",
 "MICC",
 "Mayhomes",
@@ -7705,10 +7601,6 @@
 "src": "Newstarland",
 "gia": 23445683980,
 "tcbg": "Thô có thang"
-},
-{
-"src": "Home Plus",
-"gia": 23445683980
 },
 {
 "src": "MICC",
@@ -7846,7 +7738,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MD Land",
 "MICC",
 "Mayhomes",
@@ -7924,10 +7815,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 17976819453
-},
-{
 "src": "MICC",
 "gia": 17976819453,
 "tcbg": "Thô"
@@ -7978,7 +7865,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Home Plus, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL bôi đỏ"
 },
 "VX3-98": {
 "src": [
@@ -7995,7 +7882,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -8070,10 +7956,6 @@
 "src": "Newstarland",
 "gia": 17075594386,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 17075594386
 },
 {
 "src": "MICC",
@@ -8296,7 +8178,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MD Land",
 "MICC",
 "Mayhomes",
@@ -8379,10 +8260,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 28954237694
-},
-{
 "src": "MICC",
 "gia": 28954237694,
 "tcbg": "Thô"
@@ -8404,7 +8281,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MD Land",
 "MICC",
 "Mayhomes",
@@ -8487,10 +8363,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 28954237694
-},
-{
 "src": "MICC",
 "gia": 28954237694,
 "tcbg": "Thô"
@@ -8512,7 +8384,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -8589,10 +8460,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 22520334188
-},
-{
 "src": "MICC",
 "gia": 22520334188,
 "tcbg": "Thô"
@@ -8614,7 +8481,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -8691,10 +8557,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 22611233335
-},
-{
 "src": "MICC",
 "gia": 22611233335,
 "tcbg": "Thô"
@@ -8716,7 +8578,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -8793,10 +8654,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 22522390470
-},
-{
 "src": "MICC",
 "gia": 22522390470,
 "tcbg": "Thô"
@@ -8829,7 +8686,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -8906,10 +8762,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 22611233335
-},
-{
 "src": "MICC",
 "gia": 22611233335,
 "tcbg": "Thô"
@@ -8942,7 +8794,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MD Land",
 "MICC",
 "Mayhomes",
@@ -9025,10 +8876,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 22517259234
-},
-{
 "src": "MICC",
 "gia": 22517259234,
 "tcbg": "Thô"
@@ -9061,7 +8908,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -9130,10 +8976,6 @@
 "src": "Newstarland",
 "gia": 26013208481,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 26013208481
 },
 {
 "src": "MICC",
@@ -9157,7 +8999,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -9226,10 +9067,6 @@
 "src": "Newstarland",
 "gia": 26013208481,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 26013208481
 },
 {
 "src": "MICC",
@@ -9253,7 +9090,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -9322,10 +9158,6 @@
 "src": "Newstarland",
 "gia": 26013208481,
 "tcbg": "Thô"
-},
-{
-"src": "Home Plus",
-"gia": 26013208481
 },
 {
 "src": "MICC",
@@ -9349,7 +9181,6 @@
 "src": [
 "5S",
 "Bighomes",
-"Home Plus",
 "MICC",
 "Mayhomes",
 "Newstarland",
@@ -9420,10 +9251,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Home Plus",
-"gia": 26013208481
-},
-{
 "src": "MICC",
 "gia": 26013208481,
 "tcbg": "Thô"
@@ -9443,7 +9270,6 @@
 },
 "ĐĐD-68": {
 "src": [
-"Home Plus",
 "Newstarland",
 "SSM",
 "VHS"
@@ -9470,10 +9296,6 @@
 "src": "Newstarland",
 "gia": 20110081021,
 "tcbg": "Thô có thang"
-},
-{
-"src": "Home Plus",
-"gia": 20110081021
 },
 {
 "src": "VHS",
