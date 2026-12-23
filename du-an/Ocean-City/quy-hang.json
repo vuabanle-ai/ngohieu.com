@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "19:02 22/12/2026",
+"updated": "08:46 23/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -795,6 +795,7 @@
 },
 "KĐ6-113": {
 "src": [
+"Mayhomes",
 "Tân Thời Đại"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -2287,14 +2288,18 @@
 },
 "PB-160": {
 "src": [
+"Mayhomes",
 "VSL"
 ],
-"loai": "VBCN",
+"loai": "Shophouse",
 "dt": "155.0",
 "dtxd": "466.1",
 "tcbg": "Thô",
+"huong": "Tây Nam",
+"gia": 39897092305,
 "bg": {
-"tts": 39131000000,
+"tttd": 39699000000,
+"tts": 36735000000,
 "vay": 41081000000
 }
 },
