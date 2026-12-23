@@ -7,7 +7,8 @@ from shapely.geometry import Polygon
 D=os.path.dirname(os.path.abspath(__file__))+'/';R='/home/claude/ngohieu.com/du-an/Ecopark-Hung-Yen/'
 PDF='/home/claude/work/bq/src/tmb.pdf'
 L=json.load(open(D+'loc.json'));DAT=json.load(open(D+'dat.json'));K=json.load(open(D+'khung.json'));N=json.load(open(D+'nhan.json'))
-KH=json.load(open(R+'toan-khu-3d.json'));T0=KH['tam'];LAT=20.9535847;k=1/math.cos(math.radians(LAT))
+# lo.json, dat.json tính trong khung toan-khu-3d có tâm này (toan_khu_3d.py đổi tâm khi thêm tòa, nên ghi cố định)
+T0=[11791837.96, 2386673.13];LAT=20.9563381;k=1/math.cos(math.radians(LAT))
 TANG=['01','02','03','05A','05','06'];CAO=[7.0,7.0,3.5,3.5,3.5,3.5]
 TR={'0':('03','boutique-3','tầng 3'),'1':('05A','boutique-5a','tầng 05A'),'2':('05','boutique-5','tầng 5'),'3':('06','boutique-6','tầng 6')}
 W6=6000;W2=K['0']['W']
