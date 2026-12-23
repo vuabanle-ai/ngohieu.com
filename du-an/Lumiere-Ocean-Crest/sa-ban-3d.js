@@ -21,7 +21,7 @@ export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, 
   const [a, b, e, c, d, f] = HB.A, [cx, cz] = HB.tam, [AW, AH] = HB.anh, det = a * d - b * c;
   const g = p => [a * p[0] + b * p[1] + e - cx, c * p[0] + d * p[1] + f - cz], gm = (x, y) => [x - cx, y - cz];
   // mọi tòa chung cư khác ở Vin 2, Vin 3 (anh Hiếu yêu cầu 23/12/2026): du-an/vinhomes-ocean-park-2/quanh/khoi-cc.js; web mercator -> mét Ocean City -> cảnh
-  let KH = null; setTimeout(() => import('/du-an/vinhomes-ocean-park-2/quanh/khoi-cc.js?v=2').then(m => { const RR = 20037508.342789244, N = 256 * 2 ** 15, S = .224147382, met = (X, Y) => gm(((X + RR) / 2 / RR * N - 26026 * 256 - 699.4158) / S, ((RR - Y) / 2 / RR * N - 14428 * 256 - 510.7424) / S);
+  let KH = null; setTimeout(() => import('/du-an/vinhomes-ocean-park-2/quanh/khoi-cc.js?v=3').then(m => { const RR = 20037508.342789244, N = 256 * 2 ** 15, S = .224147382, met = (X, Y) => gm(((X + RR) / 2 / RR * N - 26026 * 256 - 699.4158) / S, ((RR - Y) / 2 / RR * N - 14428 * 256 - 510.7424) / S);
     m.veTinh({ THREE: T, scene: sc, met, can: () => ve(), tam: [11797600, 2386000], lop: [[15, 5, -.28, -11.8], [17, 3, -.26, -11.6]] }).catch(() => {});   // ảnh vệ tinh dưới mặt bằng đã cắt theo ranh khu
     return m.taoKhoi({ THREE: T, scene: sc, can: () => ve(), bo: ['Lumière Ocean Crest'], met }) }).then(k => { KH = k; themNhan && themNhan(Object.values(k.da).map(q => ({ t: `${q.ten} · ${q.n} tòa`, m: [q.x + cx, q.z + cz, q.h + 30], url: q.url }))); ve() }).catch(q => console.warn('Vin 2, Vin 3', q)), 0);
   const veAnh = (x, z) => { x += cx - e; z += cz - f; return [(d * x - b * z) / det, (-c * x + a * z) / det] }, uvA = (x, z) => { const [u, v] = veAnh(x, z); return [u / AW, 1 - v / AH] };

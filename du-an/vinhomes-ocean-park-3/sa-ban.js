@@ -1,5 +1,5 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
-import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=2';
+import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=3';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

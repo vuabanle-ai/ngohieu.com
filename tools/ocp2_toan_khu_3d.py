@@ -49,7 +49,9 @@ for i,(_,p) in enumerate(T):
     s=['Northern','Central','Southern'][i//3]
     them('Masteri Trinity Square',f'{s} Square {i%3+1}',p,27,'coast','','Masterise Homes, 9 tòa cao 27 tầng, 3 phân khu Northern, Central, Southern Square, cạnh Công viên trung tâm Empire Park. Mặt tiền minh họa.',['Masteri Trinity',f'{s} Square'])
 # ---- Ocean Park 3 (anh Hiếu yêu cầu 23/12/2026: hiện hết các dự án chung cư ở Vin 2, Vin 3) ----
-# Masteri Era Landmark: 10 tòa 28 tầng (cafeland.vn, thuviennhadat.vn), viền dò theo hình in trên mặt bằng Ocean Park 3 (màu nâu trên nền cây xanh). Nguồn không ghi ô đất nào là phân khu nào nên không ghi tên phân khu.
+# Masteri Era Landmark: 10 tòa 28 tầng (cafeland.vn, thuviennhadat.vn), viền dò theo hình in trên mặt bằng Ocean Park 3 (màu nâu trên nền cây xanh).
+# Phân khu theo mặt bằng tổng thể chủ đầu tư (mel-ldp.masterisehomes.com/uploads/img_floor_1a3dc30db3.webp, in tên The SPARK, The VISION, The FLOW):
+# 10 tòa xếp bắc -> nam = 3 tòa The Spark, 4 tòa The Vision, 3 tòa The Flow (khớp dáng và hướng từng tòa, lệch dưới 7 m). Chủ đầu tư không ghi mã từng tòa nên chỉ đánh số thứ tự trong phân khu.
 g3=json.load(open(G+'Ocean-City/lots-ocean-city.json'))['meta']['grounds'][0]
 b3=cv2.imread(G+'vinhomes-ocean-park-3/nen-ocp3.webp');h3,w3=b3.shape[:2];c3=np.array(g3['corners']);U3=(c3[1]-c3[0])/w3;V3=(c3[3]-c3[0])/h3
 hs=cv2.cvtColor(b3,cv2.COLOR_BGR2HSV);nau=cv2.inRange(hs,(6,60,130),(20,170,240));xanh=cv2.inRange(hs,(36,90,90),(56,255,220))
@@ -64,8 +66,10 @@ if '--xem3' in sys.argv:
     q=b3[2650:3800,700:1500].copy();[cv2.drawContours(q,[k-[700,2650]],-1,(255,0,0),3) for _,_,k in E];cv2.imwrite(sys.argv[sys.argv.index('--xem3')+1],q)
     print([(t[0],cv2.contourArea(t[2])) for t in E])
 assert len(E)==10,len(E)
+PK=[('The Spark',3),('The Vision',4),('The Flow',3)];PKE=[(t,j+1) for t,n in PK for j in range(n)]
 for i,(_,p,_k) in enumerate(E):
-    them('Masteri Era Landmark',f'Tòa {i+1}',p,28,'coast','','Masterise Homes, Ocean Park 3, 10 tòa cao 28 tầng, 3 phân khu The Spark, The Vision, The Flow. Mặt tiền minh họa.',['Masteri Era Landmark'])
+    t,j=PKE[i]
+    them('Masteri Era Landmark',f'{t} {j}',p,28,'coast','',f'Masterise Homes, Ocean Park 3, 10 tòa cao 28 tầng. Phân khu {t} ({dict(PK)[t]} tòa) theo mặt bằng tổng thể chủ đầu tư. Mặt tiền minh họa.',['Masteri Era Landmark','Phân khu '+t])
 # The CityOn: 4 tòa trong Imperia-The-Cityon/mat-bang.json (kinh, vĩ độ): A2 đang bán, 3 tòa sắp mở bán
 CO=json.load(open(G+'Imperia-The-Cityon/mat-bang.json'));mer=lambda lo,la:(lo/180*RR,math.log(math.tan(math.pi/4+math.radians(la)/2))/math.pi*RR)
 them('The CityOn','Tòa A2',[xz(*mer(*q)) for q in CO['canh']['podium']],35,'park','Imperia-The-Cityon/','MIK Group, Ocean Park 3. Tòa A2 đang mở bán, có bảng giá từng căn.')

@@ -7,6 +7,8 @@ Nguồn phép đặt (đã khớp ảnh vệ tinh ở từng trang dự án):
  - The Parkland: hinh-3d.json `nen` (ảnh -> mét quanh `tam`), vùng cắt `nen.cat`
  - Masteri Grand Coast: VT trong Masteri-Grand-Coast/sa-ban-3d.js, cắt theo khối tòa (giữa dãy shophouse và đường ven hồ)
  - Lumière SpringBay, Lumière Ocean Crest: Masteri-Grand-Coast/quanh/quanh.json `m` (ảnh đã tách nền)
+ - Masteri Era Landmark: mặt bằng tổng thể chủ đầu tư lấy thẳng từ mel-ldp.masterisehomes.com (cho phép CORS, không lưu bản sao),
+   phép đặt khớp tâm 10 tòa trên ảnh với 10 tòa của toan-khu-3d.json (lệch 0,6 – 7 m), cắt theo 3 ô đất The Spark, The Vision, The Flow
 Ghi du-an/vinhomes-ocean-park-2/quanh/phoi-canh-cc.json.  Chạy: python3 tools/phoi_canh_cc.py"""
 import json, math, os
 G = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')) + '/du-an/'
@@ -42,6 +44,12 @@ them('Masteri Grand Coast', '/du-an/Masteri-Grand-Coast/tong-the.webp', 4289, 15
 # Lumière SpringBay, Lumière Ocean Crest: ảnh đã tách nền
 for x in json.load(open(G + 'Masteri-Grand-Coast/quanh/quanh.json')):
     them(x['ten'], '/du-an/Masteri-Grand-Coast/quanh/' + x['anh'], x['w'], x['h'], x['m'])
+
+# Masteri Era Landmark (ảnh 1808 x 598)
+EL = [0.20196275597288416, -0.48856871950556524, 11796433.53108116, -0.48379196745676456, -0.20803115647504455, 2387272.243867916]
+q = lambda u, v: [EL[0] * u + EL[1] * v + EL[2], EL[3] * u + EL[4] * v + EL[5]]
+them('Masteri Era Landmark', 'https://mel-ldp.masterisehomes.com/uploads/img_floor_1a3dc30db3.webp', 1808, 598, EL,
+     [q(u, v) for u, v in [(102, 51), (1702, 51), (1702, 352), (1164, 352), (1164, 534), (648, 534), (648, 343), (102, 343)]])
 
 json.dump({'nguon': 'Phối cảnh tổng mặt bằng chủ đầu tư của từng dự án chung cư, đặt theo phép khớp ảnh vệ tinh ở trang dự án (tools/phoi_canh_cc.py).', 'lop': lop},
           open(G + 'vinhomes-ocean-park-2/quanh/phoi-canh-cc.json', 'w'), ensure_ascii=False, separators=(',', ':'))

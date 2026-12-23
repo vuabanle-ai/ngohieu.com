@@ -4,7 +4,7 @@
 //   K.da: { tên: { ten, x, z, h, n, url, ghi } };  K.bam(ray) -> { d, da, toa } | null;  K.nhan(cam, cao): nhãn tên dự án cỡ cố định, gọi trước mỗi lần vẽ (bật bằng nhan: true)
 const GOC = '/du-an/vinhomes-ocean-park-2/quanh/';
 export async function taoKhoi({ THREE, scene, met, can = () => {}, bo = [], bo1 = [], nhan = false, mau = 0xffffff }) {
-  const C = await (await fetch(GOC + 'toan-khu-3d.json?v=2')).json(), K = 1 / Math.cos(C.lat * Math.PI / 180), G = new THREE.Group(), tai = new THREE.TextureLoader(), VL = {}, bam = [], DA = {}, THEM = {}; scene.add(G);
+  const C = await (await fetch(GOC + 'toan-khu-3d.json?v=3')).json(), K = 1 / Math.cos(C.lat * Math.PI / 180), G = new THREE.Group(), tai = new THREE.TextureLoader(), VL = {}, bam = [], DA = {}, THEM = {}; scene.add(G);
   const lam = o => new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, ...o }), mMai = lam({ color: 0xb9b2a5 }), mVien = lam({ color: 0xa88455 });
   const tuong = mt => VL[mt.url] ||= (() => { const t = tai.load(mt.url, () => can()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return lam({ map: t, color: mau }) })();
   for (const [k, t] of Object.entries(C.toa)) { const [da, ten] = k.split('·'); if (bo.includes(da) || (bo1.includes(ten) && da === 'The CityOn')) { if (!bo.includes(da)) THEM[da] = (THEM[da] || 0) + 1; continue }
