@@ -55,6 +55,9 @@ them('Masteri Era Landmark', 'https://mel-ldp.masterisehomes.com/uploads/img_flo
 # The Fullton Regal: tổng mặt bằng 4096 px, phép đặt và ranh lấy từ quanh/nhanh-bac.js (tính từ GEO, RANH trong The-Fullton-Regal/sa-ban.js)
 import re
 _f = open(G + 'vinhomes-ocean-park-2/quanh/nhanh-bac.js', encoding='utf-8').read()
+_e = _f[_f.index('export const EDITION'):]; _w = int(re.search(r"w: (\d+)", _e)[1]); _h = int(re.search(r"h: (\d+)", _e)[1]); _k = _w / 2048; _a = json.loads(re.search(r"A: (\[.*?\])", _e)[1])
+them('The Fullton Edition', '/du-an/The-Fullton-Regal/edition/nen-edition.webp', 2048, round(_h / _k), [_a[0] * _k, _a[1] * _k, _a[2], _a[3] * _k, _a[4] * _k, _a[5]], json.loads(re.search(r"ranh: (\[\[.*?\]\])", _e)[1]))
+lop[-1]['o'] = -.05   # nằm dưới Fullton Regal
 them('The Fullton Regal', '/du-an/The-Fullton-Regal/nen-fullton-nho.jpg', 4096, 2371, json.loads(re.search(r"A: (\[.*?\])", _f)[1]), json.loads(re.search(r"ranh: (\[\[.*?\]\])", _f)[1]))
 
 json.dump({'nguon': 'Phối cảnh tổng mặt bằng chủ đầu tư của từng dự án chung cư, đặt theo phép khớp ảnh vệ tinh ở trang dự án (tools/phoi_canh_cc.py).', 'lop': lop},

@@ -1,6 +1,6 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
-import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=4';
-import { HANG, VB, doiBac, sapNhanhBac } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=1';
+import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=5';
+import { HANG, VB, doiBac, sapNhanhBac } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=2';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -40,7 +40,7 @@ const [data, quy] = await Promise.all([
 ]);
 const W = data.meta.w, H = data.meta.h;
 const GEO = {"A": [[0.224147382, 0], [0, 0.224147382]], "b": [699.4158, 510.7424], "X0": 26026, "Y0": 14428};
-sapNhanhBac(data, (X, Y) => { const n = 128 * 2 ** 15 / 20037508.342789244, r = 20037508.342789244; return [((X + r) * n - GEO.X0 * 256 - GEO.b[0]) / GEO.A[0][0], ((r - Y) * n - GEO.Y0 * 256 - GEO.b[1]) / GEO.A[1][1]] });
+sapNhanhBac(data);
 let TS = {}; for (const u of ['/du-an/vinhomes-ocean-park-2/thong-so.json?v=3', '/du-an/vinhomes-ocean-park-3/thong-so.json?v=3']) fetch(u).then(r => r.ok ? r.json() : null).then(j => { if (j) Object.assign(TS, j.d) }).catch(() => {});
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
 
@@ -137,6 +137,7 @@ function updateTiles(now) {
     if (t.m) t.m.visible = inView;
     if (inView) { t.used = ++tUse; if (!t.st) want.push(t) }
   }
+  if (CC && FLAT) CC.veNet(spm, tx, tz, mx, mz);
   want.sort((a, b) => Math.hypot((a.bb[0] + a.bb[2]) / 2 - tx, (a.bb[1] + a.bb[3]) / 2 - tz) - Math.hypot((b.bb[0] + b.bb[2]) / 2 - tx, (b.bb[1] + b.bb[3]) / 2 - tz));
   for (const t of want) { if (tLoading >= 6) break; loadTile(t) }
   const live = TILES.filter(t => t.st === 2), MAX = small ? 60 : 140;
