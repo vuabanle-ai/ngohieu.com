@@ -173,7 +173,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 </main>
 
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=29';
+import { moTrang } from '/assets/trang-cc.js?v=30';
 // 3 tòa dựng từng căn từng tầng theo khung căn trên mặt bằng tầng chủ đầu tư (mat-bang.json), đặt trong tổng mặt bằng Ocean Park 1 (tools/ocp1_cc.py).
 // Loại căn, diện tích, hướng, view: bảng tầng đại lý (toa.json). Quỹ căn: mục MLS trong quỹ Ocean Park 1.
 const [TO, MB] = await Promise.all([fetch('toa.json?v=3').then(r => r.json()), fetch('mat-bang.json?v=3').then(r => r.json())]);

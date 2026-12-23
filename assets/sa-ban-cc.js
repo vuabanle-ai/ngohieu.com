@@ -192,12 +192,13 @@ export function taoSaBan(box, H, o = {}) {
     }
     const mai = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p)), M.mai); mai.rotation.x = -Math.PI / 2; mai.position.y = yS(n + 1, ma) + .05; g.add(mai);
     const ven = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map(([x, z]) => new THREE.Vector3(x, yS(n + 1, ma) + .3, z))), new THREE.LineBasicMaterial({ color: 0xb07a45, toneMapped: false })); g.add(ven);
+    let lanCanM = null;
     if (t.lanCan) { const tx = tai.load(t.lanCan.url, () => can()); tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(1 / (t.lanCan.rong || 4), 1); tx.colorSpace = THREE.SRGBColorSpace;
       const ml = lam({ map: tx, transparent: true, alphaTest: .35, side: THREE.DoubleSide }), y0 = yS(n + 1, ma), hl = t.lanCan.h || 3, q = p.concat([p[0]]), P = [], U = [], I = []; let d = 0;
       for (let i = 0; i < p.length; i++) { const [x1, z1] = q[i], [x2, z2] = q[i + 1], l = Math.hypot(x2 - x1, z2 - z1), b = P.length / 3; P.push(x1, y0, z1, x2, y0, z2, x2, y0 + hl, z2, x1, y0 + hl, z1); U.push(d, 0, d + l, 0, d + l, 1, d, 1); I.push(b, b + 1, b + 2, b, b + 2, b + 3); d += l }
-      const gl = new THREE.BufferGeometry(); gl.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); gl.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); gl.setIndex(I); gl.computeVertexNormals(); g.add(new THREE.Mesh(gl, ml)) }
+      const gl = new THREE.BufferGeometry(); gl.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); gl.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); gl.setIndex(I); gl.computeVertexNormals(); lanCanM = new THREE.Mesh(gl, ml); g.add(lanCanM) }
     const [gx, gz] = giua(p), ten = chu(t.ten || [`TÒA ${ma}`, `${n} tầng`], { cao: 7 * (o.coChu || 1) }); ten.position.set(gx, yS(n + 1, ma) + 14, gz); g.add(ten);
-    T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
+    T[ma] = { g, n, tang, hop, mai, ven, ten, gx, gz, p, lanCan: lanCanM, r: Math.max(...p.map(([x, z]) => Math.hypot(x - gx, z - gz))), nhanT: new THREE.Group() }; g.add(T[ma].nhanT);
   }
   // ---- cảnh quanh: o.canh = { url: toan-khu-3d.json, bo: khóa khu này, goc: thư mục } dựng tòa các khu khác thành khối tối màu (tòa của khu đang xem sáng hơn),
   //      bấm mở sa bàn 3D khu đó; o.nha = url nha-thap.json: nhà thấp tầng (khung OSM + lô) gộp một khối, cao minh họa ----
@@ -241,7 +242,7 @@ export function taoSaBan(box, H, o = {}) {
           c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mF(ma, f))];
           if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f, ma) + cao(f, ma) + .08, z))), matVen), { renderOrder: 4 }));
         } }
-      t.mai.visible = t.ven.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;
+      t.mai.visible = t.ven.visible = !cat; if (t.lanCan) t.lanCan.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;
     }
     DUONG.forEach(m => { m.visible = !S.f }); nhKhoa = null; can();
   };
