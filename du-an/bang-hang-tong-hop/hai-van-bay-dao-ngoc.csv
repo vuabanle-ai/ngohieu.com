@@ -1,6 +1,7 @@
 Mã căn,Tình trạng,Loại căn,Phân khu / Tòa,Diện tích (m²),DTXD (m²),TCBG,Hướng,Giá (đ),Quỹ hàng đại lý,Ghi chú,Đã bán từ ngày
 AN13-02,Còn hàng,Liền kề góc,,150.6,354.0,Giãn xây 18T,ĐB,19774151301,Five Star,Độc quyền Five Star,
 AN13-08,Còn hàng,LK,,80.0,252.8,Giãn xây 18T,,8611588991,Hợp Long Land,,
+AN2-03,Còn hàng,LK,,80.0,252.8,Hoàn thiện,Tây Nam,14545986888,MDLand,,
 AN3-22,Còn hàng,"212,9",,70.0,12.306.270.285,Hoàn thiện,70.0,,QTC,,
 AN3-29,Còn hàng,LK,,70.0,205.09999999999997,Hoàn thiện,TÂY NAM,12808924059,Home Plus,,
 AN3-31,Còn hàng,Liền kề,,70.0,212.9,Hoàn thiện,Tây Nam,13043776083,Newstarland,Độc quyền Newstarland,
@@ -24,6 +25,7 @@ AN6-20,Còn hàng,Liền kề,,80.0,239.1,HTNT,Đông Bắc,14864000000,Vision R
 AN6-22,Còn hàng,Liền kề,,80.0,246.8,Hoàn Thiện,ĐB,15260482280,Five Star,Độc quyền Five Star,
 AN6-24,Còn hàng,LK,,80.0,246.8,Hoàn thiện,Đông Bắc,15260482280,Vietstarland,Độc quyền Vietstarland,
 AN6-26,Còn hàng,Liền kề,,80.0,239.1,HTNT,Đông Bắc,15554000000,Vision Realty,Độc quyền Vision Realty,
+AN6-28,Còn hàng,LK,,80.0,246.8,Hoàn thiện,Đông Bắc,15796875036,360Land,Độc quyền 360Land,
 AN7-01,Còn hàng,LK Góc,,141.6,344.8,Giãn xây 18T,,18690512132,Vietstarland,Độc quyền Vietstarland,
 AN9-01,Còn hàng,LK GÓC,,159.2,396.0,Giãn xây 18th,Bắc- Tây Bắc,21319920417,"MDLand, QTC",,
 HC2-05,Còn hàng,LK,,80.0,247.6,Giãn xây,,9740939423,SSM,,
@@ -31,9 +33,9 @@ HC2-13,Còn hàng,LK xẻ khe,,120.0,273.7,Giãn xây 18T,Tây Nam,13664702331,M
 HC2-17,Còn hàng,247.0,,80.0,10.362.738.172,Giãn xây 18T,80.0,,QTC,,
 HC2-25,Còn hàng,Liền kề,,80.0,247.6,Giãn xây 18T,Tây Nam,10180000000,Vision Realty,Độc quyền Vision Realty,
 HC2-27,Còn hàng,LK áp góc,,80.0,248.4,Giãn xây,Tây Nam,10250933099,SSM,,
+HC4-02,Còn hàng,LK Góc,,111.6,246.1,Giãn xây 18T,,15412678374,Vietstarland,Độc quyền Vietstarland,
 HC4-28,Còn hàng,LK,,80.0,236.9,Giãn xây 18T,Đông Bắc,10263673591,MICC,,
 HC4-30,Còn hàng,LK áp góc,,80.0,241.6,Giãn xây,,10309772951,SSM,,
-HC5-03,Còn hàng,LK,,70.0,208.4,Hoàn thiện,Tây Nam,12410597127,Vietstarland,Độc quyền Vietstarland,
 HC5-06,Còn hàng,LK,,70.0,207.0,Hoàn thiện,,12964973649,Hợp Long Land (L2),,
 HC5-07,Còn hàng,Liền Kề,,70.0,202.8,Hoàn thiện,,12088983001,QTC,,
 HC5-10,Còn hàng,LK,,70.0,202.8,Hoàn thiện,Đông Bắc,11834395390,MICC,,
@@ -66,7 +68,7 @@ LV5-26,Còn hàng,Liền Kề,,70.0,214.0,Giãn xây 18T,,9672470988,QTC,,
 LV5-28,Còn hàng,LK,,70,214,Giãn xây 18T,Tây Nam,9672470988,"QTC, Roman",Độc quyền Roman,
 LV5-29,Còn hàng,LK,,70.0,211.5,Giãn xây 18T,Đông Bắc,9922576951,Vietstarland,Độc quyền Vietstarland,
 LV5-30,Còn hàng,LK,,70.0,211.5,Giãn xây 18T,,9977503068,Mayhomes,,
-LV5-31,Còn hàng,,,,,,,,QTC,,
+LV5-31,Còn hàng,LK,,70.0,214.0,Giãn xây 18T,,10002027592,"Mayhomes, QTC",,
 LV5-32,Còn hàng,LK,,70.0,214.0,Giãn xây 18T,,10056953708,Vietstarland,Độc quyền Vietstarland,
 LV5-33,Còn hàng,LK,,146.2,378.7,Giãn xây 18T,,24594310788,BHS Partners,,
 LV5-34,Còn hàng,LK,,141.4,360.3,Giãn xây 18T,,23811410161,BHS Partners,,
@@ -81,7 +83,7 @@ LV6-19,Còn hàng,LK xẻ khe,,120.0,272.7,Giãn xây 18T,ĐB,15351060583,Mayhom
 LV6-21,Còn hàng,LK,,120.0,272.7,Giãn xây 18T,Đông Bắc,15351060583,Mayhomes,,
 LV6-24,Còn hàng,LK,,120.0,272.7,Giãn xây 18T,,15445219640,QTC,,
 LV6-25,Còn hàng,"248,0",,80.0,11.440.855.007,Giãn xây 18T,80.0,,QTC,,
-LV6-27,Còn hàng,Liền Kề,,80.0,248.0,Giãn xây 18T,Đông Bắc,,Tân Hương Phát,Độc quyền Tân Hương Phát,
+LV6-27,Còn hàng,Liền Kề,,80.0,248.0,Giãn xây 18T,Đông Bắc,,"MICC, Tân Hương Phát",Độc quyền Tân Hương Phát,
 LV6-36,Còn hàng,LK,,80.0,248.0,Giãn xây,TN,12068581834,SSM,,
 LV6-40,Còn hàng,LK,,,304.7,Giãn xây 18T,,20343406089,Đất Việt,Độc quyền Đất Việt,
 LV7-17,Còn hàng,LK,,70.0,214.0,Giãn xây 18T,,9743318486,Minh Minh,,
@@ -216,7 +218,6 @@ AN6-15,Đã bán,LK,,120.0,270.4,Giãn xây 18T,,13185394610,"Cali Homes, VHS","
 AN6-17,Đã bán,Đã bán,,,,,,13185394610,Cali Homes,quỹ đã bán: Cali Homes,
 AN6-18,Đã bán,LK,,80.0,246.8,Hoàn thiện,,15030599747,Sao Vàng,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 AN6-21,Đã bán,LK,,80.0,242.8,Giãn xây 18T,,10010868577,VHS,quỹ đã bán: VHS,
-AN6-28,Đã bán,LK,,80.0,246.8,Hoàn thiện,Đông Bắc,15550000000,"Ann Home, Vision Realty",không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 AN7-02,Đã bán,Giãn xây 18T,,120.2,120.2,Giãn xây 18T,,14794165742,"Cali Homes, RBS","bôi đỏ/đã bán ở: Cali Homes, RBS",
 AN7-03,Đã bán,Đã bán,,,,AN7-03,,8906117704,Cali Homes,quỹ đã bán: Cali Homes,
 AN7-11,Đã bán,Giãn xây 18T,,,80.0,Check giá mới,,8600873445,Cali Homes,quỹ đã bán: Cali Homes,
@@ -261,6 +262,7 @@ HC4-14,Đã bán,LK,,80.0,241.6,Giãn xây 18T,,9634652354,Minh Minh,không còn
 HC4-20,Đã bán,LK,,120.0,267.0,Giãn xây 18T,ĐB,,Tân Hương Phát,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 HC4-22,Đã bán,LK,,80.0,241.6,Giãn xây 18T,ĐB,,Tân Hương Phát,bôi đỏ/đã bán ở: Tân Hương Phát,
 HC4-26,Đã bán,Đã bán,,,,,,9589473604,Cali Homes,quỹ đã bán: Cali Homes,
+HC5-03,Đã bán,LK,,70.0,208.4,Hoàn thiện,Tây Nam,12410597127,Vietstarland,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),23/12/2026
 HC5-04,Đã bán,LK,,70.0,208.4,Hoàn thiện,Đông Bắc,12276505121,MICC,bôi đỏ/đã bán ở: MICC,
 HC5-05,Đã bán,LK,,70.0,207.0,Hoàn thiện,,12745415816,VNX,bôi đỏ/đã bán ở: VNX,
 HC5-08,Đã bán,LK,,70.0,202.8,Hoàn thiện,Đông Bắc,12088983001,Roman,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
