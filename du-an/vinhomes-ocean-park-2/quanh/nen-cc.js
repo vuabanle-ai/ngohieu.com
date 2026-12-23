@@ -11,7 +11,7 @@ export async function nenVin2({ THREE, scene, cam, r, can, met, H, thu = 0, y: Y
   const tam = (cs, map, y, o) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(cs.flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 3, 2, 0, 2, 1]);
     map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = an; const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map, color: 0xf4f4f2, toneMapped: false, transparent: true, depthWrite: false, alphaTest: .02, side: THREE.DoubleSide })); m.position.y = y; m.renderOrder = o + thu; G.add(m); return m };
   // phối cảnh tổng mặt bằng của từng dự án chung cư ốp đúng khu đất (quanh/phoi-canh-cc.json, tools/phoi_canh_cc.py), cắt theo ranh dự án
-  fetch(THU + 'quanh/phoi-canh-cc.json?v=2').then(x => x.json()).then(PC => { for (const l of PC.lop) { if (bo.includes(l.ten)) continue;
+  fetch(THU + 'quanh/phoi-canh-cc.json?v=3').then(x => x.json()).then(PC => { for (const l of PC.lop) { if (bo.includes(l.ten)) continue;
     const [a, b, c, d, e, f] = l.A, det = a * e - b * d, uv = ([X, Y]) => { const u = (e * (X - c) - b * (Y - f)) / det, v = (-d * (X - c) + a * (Y - f)) / det; return [u / l.w, 1 - v / l.h] };
     const xz = l.cat.map(q => met(...q)), tg = THREE.ShapeUtils.triangulateShape(xz.map(([x, z]) => new THREE.Vector2(x, z)), []), g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(xz.flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(l.cat.flatMap(uv), 2)); g.setIndex(tg.flat());
