@@ -1,5 +1,6 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
-import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=3';
+import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=4';
+import { HANG, VB, doiBac, sapNhanhBac } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=1';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -38,6 +39,8 @@ const [data, quy] = await Promise.all([
   fetch('../Ocean-City/quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
+const GEO = {"A": [[0.224147382, 0], [0, 0.224147382]], "b": [699.4158, 510.7424], "X0": 26026, "Y0": 14428};
+sapNhanhBac(data, (X, Y) => { const n = 128 * 2 ** 15 / 20037508.342789244, r = 20037508.342789244; return [((X + r) * n - GEO.X0 * 256 - GEO.b[0]) / GEO.A[0][0], ((r - Y) * n - GEO.Y0 * 256 - GEO.b[1]) / GEO.A[1][1]] });
 let TS = {}; for (const u of ['/du-an/vinhomes-ocean-park-2/thong-so.json?v=3', '/du-an/vinhomes-ocean-park-3/thong-so.json?v=3']) fetch(u).then(r => r.ok ? r.json() : null).then(j => { if (j) Object.assign(TS, j.d) }).catch(() => {});
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
 
@@ -83,11 +86,14 @@ land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
   const t = new THREE.TextureLoader().load(`${g.dir || ''}${g.img}${small ? '-nho' : ''}.webp?v=11`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
-  const c = g.corners, geo = new THREE.BufferGeometry();
+  const G4 = g.corners, vt = (v, k) => [0, 1].map(j => G4[k ? 1 : 0][j] * (1 - v) + G4[k ? 2 : 3][j] * v);
+  // Vin 3: nhánh Hải Đăng bên kia sông đặt riêng cho khớp vệ tinh (nhanh-bac.js)
+  for (const [v0, v1, bac] of g.img === 'nen-ocp3' ? [[0, VB, 1], [VB, 1, 0]] : [[0, 1, 0]]) {
+  const c = [vt(v0, 0), vt(v0, 1), vt(v1, 1), vt(v1, 0)].map(p => bac ? doiBac(p) : p), geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1 - v0, 1, 1 - v0, 1, 1 - v1, 0, 1 - v1], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: .02 }));
-  m.position.y = gi * .02; m.renderOrder = -10 + gi * 2; scene.add(m);
+  m.position.y = gi * .02; m.renderOrder = -10 + gi * 2; scene.add(m) }
 }
 
 // ---------- ảnh nét cao: tải từng ô 1024px khi phóng to (chỉ vùng đang xem) ----------
@@ -101,7 +107,8 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   for (let r = 0; r < T.ny; r++) for (let q = 0; q < T.nx; q++) {
     if (T.b[r * T.nx + q] !== '1') continue;
     const u0 = q * T.ts / T.w, v0 = r * T.ts / T.h, u1 = Math.min(1, (q + 1) * T.ts / T.w), v1 = Math.min(1, (r + 1) * T.ts / T.h);
-    const cs = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)];
+    const dat = g.img === 'nen-ocp3' && r < HANG ? p => { const [x, z] = doiBac([p[0] + W / 2, p[1] + H / 2]); return [x - W / 2, z - H / 2] } : p => p;
+    const cs = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(dat);
     const xs = cs.map(p => p[0]), zs = cs.map(p => p[1]);
     TILES.push({ url: `${g.dir || ''}tiles/${g.img}/${r}_${q}.webp`, cs, gi, basePpm, bb: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)], m: null, st: 0, used: 0 });
   }
@@ -137,7 +144,7 @@ function updateTiles(now) {
 }
 
 // ---------- ảnh vệ tinh (Esri World Imagery) ghép dưới mặt bằng ----------
-const GEO = {"A": [[0.224147382, 0], [0, 0.224147382]], "b": [699.4158, 510.7424], "X0": 26026, "Y0": 14428};
+// GEO khai ở đầu tệp (dùng cả cho nhánh bắc)
 const GI = (() => { const [[a, b], [c, d]] = GEO.A, det = a * d - b * c; return [[d / det, -b / det], [-c / det, a / det]] })();
 const sat2w = (px, py) => { const u = px - GEO.b[0], v = py - GEO.b[1]; return [GI[0][0] * u + GI[0][1] * v - W / 2, GI[1][0] * u + GI[1][1] * v - H / 2] };
 const w2sat = (x, z) => { x += W / 2; z += H / 2; return [GEO.A[0][0] * x + GEO.A[0][1] * z + GEO.b[0], GEO.A[1][0] * x + GEO.A[1][1] * z + GEO.b[1]] };
@@ -440,7 +447,7 @@ const zoneView = z => boxView(lots.filter(l => (Array.isArray(z) ? z : [z]).incl
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const ZORD2 = ['CX', 'HA', 'ĐD', 'SB', 'KĐ', 'SH', 'NT', 'CL'], ZORD3 = ['TĐ', 'VT', 'ĐN', 'BM', 'VTĐ', 'AD', 'VX', 'PB', 'HĐ'];
 const VIEWS = {
-  'toan-canh': () => zoneView(ZORD3), 'ca-hai': () => boxView(lots, 1, 0),
+  'toan-canh': () => boxView([...lots.filter(l => ZORD3.includes(l.zone)), { cx: 1950 - W / 2, cz: 330 - H / 2 }], 1.05, 0), 'ca-hai': () => boxView(lots, 1, 0),
   ocp2: () => zoneView(ZORD2), ocp3: () => zoneView(ZORD3)
 };
 for (const z of [...ZORD2, ...ZORD3]) VIEWS['z-' + z] = () => zoneView(z);

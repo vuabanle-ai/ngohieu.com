@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:#b6bfa8;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+body{background:#6f7a5e;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
@@ -88,6 +88,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .lb{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
 .lb.zone{font-weight:800;font-size:15px;color:#fff;background:var(--mr);padding:3px 12px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .lb.zone.tv{background:#4a4f56}
+@media(max-width:600px){.tools{gap:5px;max-width:100%}.tools>button,.tools>a{padding:0 8px!important;font-size:12px}}
+.lb.bac{display:flex;align-items:center;gap:5px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 4px #000}.lb.bac i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(30,30,34,.55);position:relative}.lb.bac i::before{content:"";position:absolute;left:50%;top:2px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom:15px solid #fff}
 .lb.sub{font-weight:700;font-size:12px;color:#fff;background:var(--or);padding:2px 9px;border-radius:6px}
 .lb.road{font-size:11px;font-weight:600;color:#fff;background:rgba(30,30,34,.72);padding:2px 8px;border-radius:5px}
 .lb.tw{font-size:11px;font-weight:800;color:var(--mr);background:#fff;padding:1px 6px;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -104,7 +106,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 .gal .nav button.dl{background:var(--mr);color:#fff}
 .gal .nav button{border:0;border-radius:12px;min-height:44px;padding:0 20px;background:#fff;color:#26282b;font-weight:700}
 .gal .x{top:12px;right:12px;width:44px;height:44px}
-.load{position:fixed;inset:0;display:grid;place-items:center;background:#b6bfa8;color:var(--mr);font-weight:800;font-size:18px;z-index:30;transition:opacity .6s}
+.load{position:fixed;inset:0;display:grid;place-items:center;background:#6f7a5e;color:var(--mr);font-weight:800;font-size:18px;z-index:30;transition:opacity .6s}
 @media(max-width:1180px){
  .side{top:auto;bottom:0;left:0;right:0;width:auto;max-height:42vh;border-radius:18px 18px 0 0;display:none}
  .side.open{display:block;z-index:15}
@@ -220,10 +222,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  <div class="tools">
   <button id="bCsbh" class="two">Chính sách<br>Bán hàng</button>
   <!-- TQ --><a href="tong-quan/" style="display:inline-flex;align-items:center;text-decoration:none;border:0;background:var(--pan);border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.12);white-space:nowrap;color:inherit">Tổng quan dự án</a><!-- /TQ --><button id="bInfo">Thông tin</button>
+  <button id="bSat" class="on" aria-pressed="true" title="Bật, tắt ảnh vệ tinh quanh dự án">Vệ tinh</button>
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div></div>
+<div class="legend" id="legend"><div class="lgt">Chú thích</div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · bấm căn hoặc biển giá để xem bảng giá</div><div style="font-size:10px;color:var(--mut);margin-top:4px">Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics</div></div>
 <div class="load" id="load">Đang vào sa bàn…</div>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -287,7 +290,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <li><b>DV</b>Biệt thự đơn lập Courtyard Villa · 98 căn · đất 254–291 m², 4 tầng, DTXD 368 m²</li>
   <li><b>DV</b>Biệt thự công viên Park Mansion · 42 căn · đất 288–324 m², 4 tầng, DTXD 467 m² (dãy DV51, DV52, DV57, DV58)</li>
  </ul>
- <p class="note">Nền là tổng mặt bằng The Fullton Regal của chủ đầu tư (bản 18/10/2026). Mã căn đọc từ tổng mặt bằng; mã trên tổng mặt bằng là mã thương mại, số nhà chính thức do cơ quan có thẩm quyền cấp. Thông tin chính thức theo chủ đầu tư.</p>
+ <p class="note">Nền là tổng mặt bằng The Fullton Regal của chủ đầu tư (bản 18/10/2026), đặt lên ảnh vệ tinh Esri theo tường rào khu đất và đại lộ Hưng Đông, có thể lệch vài mét; ảnh vệ tinh chụp trước khi xây dựng nên có thể khác hiện trạng. Mã căn đọc từ tổng mặt bằng; mã trên tổng mặt bằng là mã thương mại, số nhà chính thức do cơ quan có thẩm quyền cấp. Thông tin chính thức theo chủ đầu tư.</p>
 </aside>
 </div>
 
@@ -330,7 +333,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  addEventListener('keydown',ev=>{ if(ev.key==='Escape') $('csm').hidden=true });
 })();
 </script>
-<script type="module" src="sa-ban.js?v=5"></script>
+<script type="module" src="sa-ban.js?v=6"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/csbh.js?v=1" data-json="csbh/csbh.json"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="The Fullton Regal"></script>
