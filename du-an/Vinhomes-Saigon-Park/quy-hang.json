@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "08:34 23/12/2026",
+"updated": "11:31 23/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -4769,14 +4769,31 @@
 },
 "TL3-45": {
 "src": [
-"KHP"
+"KHP",
+"Novasky"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "148.4",
 "tcbg": "Thô",
 "huong": "Tây",
+"gia": 7818123558,
+"bg": {
+"tttd": 7778000000,
+"tts": 7194000000,
+"vay": 8051000000
+},
+"quy": "Độc quyền Novasky",
+"offers": [
+{
+"src": "KHP",
 "gia": 7699824926
+},
+{
+"src": "Novasky",
+"gia": 7818123558
+}
+]
 },
 "TL3-53": {
 "src": [
