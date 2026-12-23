@@ -42,6 +42,7 @@ json.dump({'nguon': 'Khối tòa theo tổng mặt bằng Vinhomes Ocean Park 1 
           open(D + 'The-Senique/vin1/toan-khu-3d.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # ---------- 2. Masteri Lakeside hinh-3d.json ----------
+VIEN = json.load(open(R0 + '/tools/masteri-lakeside-vien.json', encoding='utf-8'))['vien']
 MB = json.load(open(D + 'Masteri-Lakeside/mat-bang.json', encoding='utf-8')); TO = json.load(open(D + 'Masteri-Lakeside/toa.json', encoding='utf-8'))
 tamK = lambda k: np.array([(k[0] + k[2]) / 2, (k[1] + k[3]) / 2], float)
 def dongDang(A, B):   # B ≈ s·R·A + t (bình phương nhỏ nhất), trả ma trận 2x3
@@ -93,6 +94,11 @@ for ma, (t, can, nh) in ds.items():
         aa, dd = (m3[1] - m3[0]) / a['w'], (m3[2] - m3[0]) / a['h']
         nhom.append({'t': fs, 'mb': anh, 'o': o, 'op': {'w': a['w'], 'h': a['h'], 'm': [round(aa[0], 6), round(dd[0], 6), round(m3[0][0], 3), round(aa[1], 6), round(dd[1], 6), round(m3[0][1], 3)]}})
     v = unary_union([q.buffer(.4, join_style=2) for q in khoi]).buffer(1.5, join_style=2).buffer(-1.9, join_style=2)
+    ref = MLS[ma][1]
+    if ref in VIEN:   # viền sàn đủ hành lang, lõi thang theo nét vẽ ảnh mặt bằng chủ đầu tư (tools/masteri-lakeside-vien.json)
+        san = Polygon(loc(moi[(ma, ref)](VIEN[ref])))
+        if not san.is_valid: san = san.buffer(0)
+        v = unary_union([v, san]).buffer(.3, join_style=2).buffer(-.3, join_style=2)
     v = max(getattr(v, 'geoms', [v]), key=lambda q: q.area).simplify(.3); vienAll.append(v)
     H['toa'][ma] = {'ten': [TEN[ma], f'{MLS[ma][0]} tầng'], 'n': MLS[ma][0], 'vien': tron(v.exterior.coords[:-1]), 'nhom': nhom}
 r = MultiPoint([p for v in vienAll for p in v.exterior.coords]).convex_hull.buffer(16, join_style=2)
