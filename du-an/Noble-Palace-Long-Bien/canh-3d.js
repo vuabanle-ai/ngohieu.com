@@ -1,11 +1,13 @@
 // Sa bàn 3D Noble Palace Long Biên trên ảnh vệ tinh Esri.
 // vt.json dựng bằng tools/build_noble_palace_3d.py: 172 lô Venus, Artemis chép từ mặt bằng phân khu của chủ đầu tư, đặt khớp móng, khung nhà đang xây trên ảnh vệ tinh.
-// Khối nhà là minh họa (3 tầng + tum, đặt giữa lô, chừa sân trước, sân sau); mái tô theo tình trạng bảng hàng: xanh còn hàng, xám đã bán, vàng check admin.
+// Khối nhà 4 tầng + mái mansard theo mẫu song lập điển hình của chủ đầu tư (tầng hầm, tầng 1 – 4, tầng mái), đặt giữa lô, chừa sân trước, sân sau.
+// Mặt tiền, mái mansard ốp ảnh mat-tien.webp cắt thẳng từ phối cảnh biệt thự của chủ đầu tư (ảnh "Biệt thự Noble Palace Long Biên"), ốp lên 2 mặt ngắn (trước, sau) của mỗi căn;
+// 2 mặt dài (tường chung song lập, tường hông) ốp đá kem có cửa sổ. Nóc mái tô theo tình trạng bảng hàng: xanh còn hàng, xám đã bán, vàng check admin.
 // Nhãn mã lô + giá (chưa có giá thì diện tích đất) vẽ trên lớp canvas 2D, luôn nằm ngang, tự ẩn khi chồng nhau.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
 import { toNuoc } from '/assets/mat-nuoc.js?v=17';
-const RAD = Math.PI / 180, RR = 20037508.342789244, TANG = 3.6, CAO = TANG * 3, TUM = 3;
+const RAD = Math.PI / 180, RR = 20037508.342789244, TANG = 3.5, CAO = TANG * 4, TUM = 5, VMT = .734;  // VMT: phần mặt tiền trong ảnh (dưới gờ mái), phần trên là mái mansard
 
 const hinh = p => new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));
 const dung = (p, h) => { const g = new THREE.ExtrudeGeometry(hinh(p), { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g };
@@ -14,10 +16,10 @@ const coLai = (p, c, k) => p.map(([x, z]) => [c[0] + (x - c[0]) * k, c[1] + (z -
 
 function matDung(r) {        // mặt đứng biệt thự: tường kem, cửa kính sàn – trần, viền đồng
   const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d');
-  x.fillStyle = '#f3eee3'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#d8ceb8'; x.fillRect(0, 0, 128, 7);
-  x.fillStyle = '#34414b'; x.fillRect(22, 26, 84, 92); x.fillStyle = '#7f9db0'; x.fillRect(26, 30, 36, 84); x.fillStyle = '#6c8ba0'; x.fillRect(66, 30, 36, 84);
-  x.fillStyle = '#c9a46a'; x.fillRect(18, 22, 92, 4); x.fillRect(62, 26, 4, 92);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 4.2, 1 / TANG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
+  x.fillStyle = '#e7dfd0'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#d3c8b4'; x.fillRect(0, 0, 128, 9); x.fillRect(0, 0, 10, 128);
+  x.fillStyle = '#3b444c'; x.beginPath(); x.moveTo(36, 118); x.lineTo(36, 44); x.arc(64, 44, 28, Math.PI, 0); x.lineTo(92, 118); x.fill();
+  x.fillStyle = '#6f8797'; x.fillRect(40, 46, 20, 70); x.fillRect(68, 46, 20, 70); x.fillStyle = '#cfc4ae'; x.fillRect(32, 112, 64, 6);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 3.6, 1 / TANG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t;
 }
 
 function chuDat(t, goc, cao, mau) {   // tên đường nằm trên mặt đất
@@ -59,31 +61,48 @@ export function taoCanh(box, K, o) {
   lop(K.khoi, 0xe6e2d8, .08, .95); lop(K.xanh, 0x86b35c, .1); lop(K.nuoc, 0x3f97cf, .1, .95);
   for (const d of K.duong) { const m = chuDat(d.t.replace(/^Đường /, ''), d.g, d.k ? 4.5 : 5, d.k === 2 ? '#d9f1ff' : '#fff'); m.position.set(d.p[0], .4, d.p[1]); scene.add(m) }
 
-  // ---- 172 lô: sân vườn, nhà 3 tầng + tum, mái tô màu ----
-  const matTuong = lam({ map: matDung(r) }), matNoc = lam({ color: 0xe4ddcd }), matSan = lam({ color: 0xa9c58a }), matTum = lam({ color: 0xf3eee3 });
+  // ---- 172 lô: sân vườn, nhà 4 tầng + mái mansard ốp phối cảnh chủ đầu tư, nóc tô màu ----
+  const anh = new THREE.TextureLoader().load('mat-tien.webp?v=1', can); anh.colorSpace = THREE.SRGBColorSpace; anh.anisotropy = r.capabilities.getMaxAnisotropy();
+  const tuongMat = op => lam({ map: anh, side: THREE.DoubleSide, transparent: op < 1, opacity: op });
+  const M = op => ({ mt: tuongMat(op), hong: lam({ map: matTuong0, side: THREE.DoubleSide, transparent: op < 1, opacity: op }), da: lam({ color: 0x4b5058, side: THREE.DoubleSide, transparent: op < 1, opacity: op }) });
+  const matTuong0 = matDung(r), MT = M(1), MO = M(.35), matSan = lam({ color: 0xa9c58a }), matSanMo = lam({ color: 0xa9c58a, transparent: true, opacity: .4 });
+  // mỗi cạnh nền nhà: tường (nhóm 0 mặt tiền ảnh, nhóm 1 tường hông) + mái mansard (nhóm 0 ảnh, nhóm 2 ngói đá)
+  const khoiNha = (n, cn) => {
+    const p = [], uv = [], gr = [[], [], []], top = coLai(n, cn, .7), dai = n.map((a, i) => Math.hypot(n[(i + 1) % n.length][0] - a[0], n[(i + 1) % n.length][1] - a[1])), max = Math.max(...dai);
+    let k = 0; const quad = (v, t, nhom) => { p.push(...v[0], ...v[1], ...v[2], ...v[0], ...v[2], ...v[3]); uv.push(...t[0], ...t[1], ...t[2], ...t[0], ...t[2], ...t[3]); gr[nhom].push(k); k += 6 };
+    n.forEach((a, i) => {
+      let b = n[(i + 1) % n.length], a2 = top[i], b2 = top[(i + 1) % n.length];
+      const ex = b[0] - a[0], ez = b[1] - a[1], mx = (a[0] + b[0]) / 2 - cn[0], mz = (a[1] + b[1]) / 2 - cn[1];
+      if (ex * mz - ez * mx < 0) { [a, b] = [b, a]; [a2, b2] = [b2, a2] }   // u tăng sang phải khi nhìn từ ngoài vào
+      const ngan = dai[i] < max * .75;
+      quad([[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], CAO, b[1]], [a[0], CAO, a[1]]], ngan ? [[0, 0], [1, 0], [1, VMT], [0, VMT]] : [[0, 0], [dai[i], 0], [dai[i], CAO], [0, CAO]], ngan ? 0 : 1);
+      quad([[a[0], CAO, a[1]], [b[0], CAO, b[1]], [b2[0], CAO + TUM, b2[1]], [a2[0], CAO + TUM, a2[1]]], ngan ? [[0, VMT], [1, VMT], [.89, 1], [.11, 1]] : [[0, 0], [1, 0], [1, 1], [0, 1]], ngan ? 0 : 2);
+    });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    // gom tam giác theo nhóm vật liệu
+    const idx = []; gr.forEach((ds, m) => { const b0 = idx.length; ds.forEach(v0 => { for (let j = 0; j < 6; j++) idx.push(v0 + j) }); g.addGroup(b0, idx.length - b0, m) });
+    g.setIndex(idx); g.computeVertexNormals(); return { g, top };
+  };
   const L = new Map(), bam = [];
   for (const l of K.lo) {
     const g = new THREE.Group(); scene.add(g);
     const san = new THREE.Mesh(phang(l.p, .15), matSan); san.userData.ma = l.m; g.add(san); bam.push(san);
-    const than = new THREE.Mesh(dung(l.n, CAO), [matNoc, matTuong]); than.userData.ma = l.m; g.add(than); bam.push(than);
     const cn = l.n.reduce((a, q) => [a[0] + q[0] / l.n.length, a[1] + q[1] / l.n.length], [0, 0]);
-    const tum = new THREE.Mesh(dung(coLai(l.n, cn, .5), TUM), [matNoc, matTum]); tum.position.y = CAO; tum.userData.ma = l.m; g.add(tum); bam.push(tum);
-    const mai = new THREE.Mesh(phang(coLai(l.n, cn, .97), CAO + .06), bas({ color: 0xcfc6b2 })); g.add(mai);
+    const k = khoiNha(l.n, cn);
+    const than = new THREE.Mesh(k.g, [MT.mt, MT.hong, MT.da]); than.userData.ma = l.m; g.add(than); bam.push(than);
+    const mai = new THREE.Mesh(phang(k.top, CAO + TUM + .02), bas({ color: 0xcfc6b2 })); mai.userData.ma = l.m; g.add(mai); bam.push(mai);
     const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(l.p.map(([x, z]) => new THREE.Vector3(x, .25, z))), new THREE.LineBasicMaterial({ color: 0x6b6f73, transparent: true, opacity: .7 }));
     g.add(vien);
-    L.set(l.m, { l, g, san, than, tum, mai, vien, cn, d: new THREE.Vector3(cn[0], CAO + TUM + 1.5, cn[1]) });
+    L.set(l.m, { l, g, san, than, mai, vien, cn, d: new THREE.Vector3(cn[0], CAO + TUM + 1.5, cn[1]) });
   }
   let chonMa = null;
   const SANG = new THREE.Color(0xe31b23);
   const toMau = () => { for (const [ma, x] of L) {
-      const m = o.mau(ma), on = ma === chonMa;
-      x.mai.material.color.set(on ? SANG : m.mai || '#d9d1bf'); x.mai.material.needsUpdate = true;
-      const mo = !m.mo && !on;
-      x.than.material = mo ? [matNocMo, matTuongMo] : [matNoc, matTuong]; x.tum.material = mo ? [matNocMo, matTuongMo] : [matNoc, matTum];
-      x.san.material = mo ? matSanMo : matSan; x.mai.material.opacity = mo ? .35 : 1; x.mai.material.transparent = mo;
+      const m = o.mau(ma), on = ma === chonMa, mo = !m.mo && !on, V = mo ? MO : MT;
+      x.mai.material.color.set(on ? SANG : m.mai || '#5d636b'); x.mai.material.opacity = mo ? .35 : 1; x.mai.material.transparent = mo;
+      x.than.material = [V.mt, V.hong, V.da]; x.san.material = mo ? matSanMo : matSan;
       x.vien.material.color.set(on ? SANG : 0x6b6f73); x.vien.material.opacity = on ? 1 : .7;
     } can() };
-  const matNocMo = lam({ color: 0xe4ddcd, transparent: true, opacity: .35 }), matTuongMo = lam({ map: matTuong.map, transparent: true, opacity: .35 }), matSanMo = lam({ color: 0xa9c58a, transparent: true, opacity: .4 });
 
   // ---- camera ----
   const KH = { v: K.khung.v, a: K.khung.a, t: [Math.min(K.khung.v[0], K.khung.a[0]), Math.min(K.khung.v[1], K.khung.a[1]), Math.max(K.khung.v[2], K.khung.a[2]), Math.max(K.khung.v[3], K.khung.a[3])] };
@@ -108,7 +127,7 @@ export function taoCanh(box, K, o) {
       const m = o.mau(ma); if (!m.mo && ma !== chonMa) continue;
       v.copy(x.d).project(cam); if (v.z > 1 || v.x < -1.1 || v.x > 1.1 || v.y < -1.1 || v.y > 1.1) continue;
       const kc = cam.position.distanceTo(x.d), px = (v.x + 1) / 2 * w, py = (1 - v.y) / 2 * h;
-      const co = Math.min(13, 1900 / kc); if (co < 9 && ma !== chonMa) continue;
+      const co = Math.min(11.5, 1500 / kc); if (co < 8.5 && ma !== chonMa) continue;   // chữ nhỏ dần khi lùi xa, quá nhỏ thì ẩn
       ds.push({ ma, px, py, kc, co: ma === chonMa ? Math.max(co, 12) : co, m });
     }
     ds.sort((a, b) => (b.ma === chonMa) - (a.ma === chonMa) || a.kc - b.kc);
