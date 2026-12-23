@@ -333,6 +333,7 @@
 - Sa bàn Ocean Park 2 (sa-ban.js + `chung-cu.js`): phối cảnh The Parkland ốp đúng khu đất, 33 tòa có nhãn, bấm hiện thẻ và nút mở sa bàn dự án; hàng nút phân khu có thêm 5 dự án chung cư.
 
 ## Nhãn căn thu nhỏ theo bản đồ, MỌI dự án (anh Hiếu yêu cầu 23/12/2026: "tất cả các dự án khi zoom nhỏ lại thì cỡ chữ tên căn, diện tích cũng nhỏ lại")
+- Sa bàn thấp tầng: ô giá nổi (`placeBadges`) xa hơn 700 m thì nhỏ dần theo căn bậc hai khoảng cách.
 - nhan-ngoai.js tự làm: mở tầng ra nhãn đủ cỡ, thu nhỏ bản đồ thì nhãn, đường gióng, khoảng cách cùng nhỏ theo, nhỏ nhất 20%. CSS riêng của trang cho `.nn` phải dùng `calc(…px*var(--nn,1))`, không ghi px cứng. Sa bàn tự vẽ nhãn cũng phải co theo, không giữ cỡ chữ cố định trên màn hình.
 
 ## Vin Cổ Loa: mọi sa bàn chung cư cùng một kiểu như Lumière Essence Peak (anh Hiếu yêu cầu 23/12/2026)

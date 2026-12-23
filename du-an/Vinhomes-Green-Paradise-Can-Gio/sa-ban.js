@@ -290,7 +290,7 @@ leads.renderOrder = 5; leads.frustumCulled = false; scene.add(leads);
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
-  const w = Math.max(9, Math.min(150, d * .036)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
+  const w = Math.max(9, Math.min(150, (d < 700 ? d : Math.sqrt(700 * d)) * .036)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
   const LP = leadG.attributes.position.array; let nl = 0;
   const show = d < 6500 && mode === 'mo-ban';
   // chống chồng biển: biển nào đè lên biển đã hiện thì ẩn (phóng gần sẽ hiện đủ)

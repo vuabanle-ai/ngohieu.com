@@ -237,7 +237,7 @@ const badges = [];
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
-  const w = Math.max(9, Math.min(60, d * .045)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
+  const w = Math.max(9, Math.min(60, (d < 700 ? d : Math.sqrt(700 * d)) * .045)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
   const show = d < 2500 && mode === 'mo-ban';
   // chống chồng biển: biển nào đè lên biển đã hiện thì ẩn (phóng gần sẽ hiện đủ)
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360));

@@ -264,7 +264,7 @@ const badges = [];
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
-  const w = Math.max(14, Math.min(170, d * .036)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
+  const w = Math.max(14, Math.min(170, (d < 700 ? d : Math.sqrt(700 * d)) * .036)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
   // ô liền kề 5 m cao từ ~21 điểm trên màn hình trở lên: hiện mã căn + giá trong ô, ẩn biển giá nổi
   const near = FLAT && canvas.clientHeight / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360)) > 4.2;
   for (const m of roofMeshes) m.visible = near; edges.visible = near;
