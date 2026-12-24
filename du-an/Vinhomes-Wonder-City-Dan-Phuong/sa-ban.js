@@ -17,7 +17,9 @@ const TYPE = {
   K: { name: 'Biệt thự đơn lập', short: 'ĐL', h: 11.5, roof: 0xf07fb5 },
   B: { name: 'Biệt thự tam lập – tứ lập', short: 'TL', h: 12, roof: 0x8dd9f9 },
   S: { name: 'Shophouse TMDV', short: 'TMDV', h: 15, roof: 0x6e83e7 },
-  M: { name: 'Masteri Sky Quarter – TMDV & chung cư', short: 'MSQ', h: 15, roof: 0x7b3fe4 }
+  M: { name: 'Masteri Sky Quarter – TMDV & chung cư', short: 'MSQ', h: 15, roof: 0x7b3fe4 },
+  Q: { name: 'Masteri Sky Quarter – shop TMDV + căn ở', short: 'MSQ', h: 15, roof: 0x7b3fe4 },
+  T: { name: 'Masteri Sky Quarter – tòa căn hộ', short: 'MSQ', h: 15, roof: 0x7b3fe4 }
 };
 const MSQ_URL = '/du-an/Masteri-Sky-Quarter/';
 const WALL = new THREE.Color(0xfbf8f2), AV = new THREE.Color(0x12b336), SD = new THREE.Color(0x7d8085), CK = new THREE.Color(0xffd000), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
@@ -31,6 +33,37 @@ const [data, quy] = await Promise.all([
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
+
+// ---------- ghép Masteri Sky Quarter vào sa bàn (anh Hiếu yêu cầu 24/12/2026) ----------
+// Lô thấp tầng HH5 (River Quarter), HH6 (Park Quarter) chia đều theo dãy nhà in trên mặt bằng chủ đầu tư (thứ tự lô là minh họa),
+// Sky Tower A, B đặt trên 2 ô "TMDV kết hợp VP" của mặt bằng. Tình trạng, giá lấy từ quỹ hàng của trang Masteri Sky Quarter.
+const MSQ = { lo: {}, toa: {} };
+{
+  const [mq, ma] = await Promise.all([fetch(MSQ_URL + 'quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch(MSQ_URL + 'toa-a.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
+  data.lots = data.lots.filter(l => l[1] !== 'M');
+  if (mq && mq.khoi) {
+    const stOf = m => (mq.can[m] || {}).st || (ma && (ma.ban || []).includes(m) ? 'ban' : ''), av = mq.available || {};
+    const gom = (ds, loai) => { const u = ds.map(([m, l]) => ({ m, l, st: stOf(m), a: av[m] })); const con = u.filter(x => x.st === 'con'), ck = u.filter(x => x.st === 'check');
+      const best = (con.length ? con : ck).filter(x => x.a && x.a.gia && !x.a.gia_la_vay).sort((a, b) => a.a.gia - b.a.gia)[0] || (con.length ? con : ck)[0];
+      return { u, con, ck, best, sd: u.length && u.every(x => x.st === 'ban') } };
+    const ghi = (code, g) => { if (!g.best) { if (g.sd) SOLD[code] = { loai: g.u.map(x => x.l).join(' + ') }; return } const a = g.best.a || {}, e = { loai: g.best.l, dt: a.dt, gia: a.gia_la_vay ? 0 : a.gia, bg: { tts: a.tts, vay: a.vay }, huong: a.huong };
+      (g.con.length ? AVL : CHK)[code] = e };
+    // dãy: [mã dãy, thân (x0,x1,z0,z1, trục 'x'|'z', chiều +1|-1), chân chữ L (cùng dạng)]
+    const DAY = [['HH5-2', [1079, 1211, 375, 395.6, 'x', 1], [1211, 1229, 376, 411, 'z', 1]], ['HH5-3', [1079, 1211, 447, 467.7, 'x', 1], [1211, 1229, 432, 466, 'z', -1]],
+      ['HH6-2', [1014, 1042, 578, 726, 'z', 1], [1014, 1062.6, 726, 746.5, 'x', 1]], ['HH6-3', [1117, 1145, 578, 726, 'z', 1], [1096.8, 1145, 726, 746.6, 'x', -1]]];
+    const cat = ([x0, x1, z0, z1, tr, c], n) => { const o = []; for (let i = 0; i < n; i++) { let a = i / n, b = (i + 1) / n; if (c < 0) [a, b] = [1 - b, 1 - a];
+      o.push(tr === 'x' ? [[x0 + a * (x1 - x0), z0], [x0 + b * (x1 - x0), z0], [x0 + b * (x1 - x0), z1], [x0 + a * (x1 - x0), z1]] : [[x0, z0 + a * (z1 - z0)], [x1, z0 + a * (z1 - z0)], [x1, z0 + b * (z1 - z0)], [x0, z0 + b * (z1 - z0)]]) } if (c < 0) o.reverse(); return o };
+    for (const [k, than, chan] of DAY) { const los = mq.khoi[k]; if (!los) continue; const dai = t => t[4] === 'x' ? t[1] - t[0] : t[3] - t[2], nl = Math.round(los.length * dai(chan) / (dai(than) + dai(chan))), P = [...cat(than, los.length - nl), ...cat(chan, nl)];
+      los.forEach((u, i) => { const ds = [[u.tm, 'Shop TMDV']]; if (u.k === 'sd') ds.push([u.c3, 'Simplex'], [u.c4, 'Duplex']); else ds.push([u.c3, 'Triplex']);
+        const code = u.c3, g = gom(ds); MSQ.lo[code] = { k, lo: u.lo, g, ma: ds.map(d => d[0]) }; ghi(code, g); data.lots.push([code, 'Q', P[i], 'MSQ']) }) }
+    // hai tòa: viền tòa (mét trên mặt bằng), mã căn tòa B HH4-3-, tòa A HH2E-2-
+    const TOA = [['Sky Tower A', [[1015, 389], [1035.8, 389], [1035.8, 451], [1015, 451]], 'HH2E-2-', 16], ['Sky Tower B', [[1049, 506], [1111, 506], [1111, 531.9], [1049, 531.9]], 'HH4-3-', 21]];
+    for (const [ten, poly, tien, tang] of TOA) { const ds = Object.keys(mq.can).filter(m => m.startsWith(tien)).map(m => [m, (av[m] || {}).loai || 'Căn hộ']); if (tien === 'HH2E-2-' && ma) for (const m of ma.ban || []) if (!mq.can[m]) ds.push([m, 'Căn hộ']);
+      const g = gom(ds), gia = g.con.map(x => x.a && !x.a.gia_la_vay && x.a.gia).filter(Boolean); MSQ.toa[ten] = { g, tang, tien, giaTu: gia.length ? Math.min(...gia) : 0, ma: ten.slice(-1) }; data.lots.push([ten, 'T', poly, 'MSQ']) }
+  }
+}
+
 
 // ---------- scene ----------
 const canvas = $('c');
@@ -192,6 +225,12 @@ for (const [code, t, poly, zone, dtmb, tcmb] of data.lots) {
   const L = { dtmb, tcmb, zone: zone || 'HD', poly, ax: lotAxis(poly.map(([x, z]) => [X(x), Z(z)])), code, t, i: lots.length, start: vtx, n, cx, cz: -cz, h, area, pre: code.split('-')[0], av: !!AVL[code], sd: !!SOLD[code], ck: !!CHK[code] };
   lots.push(L); byCode.set(code, L); vtx += n;
 }
+// MSQ: tòa tô theo căn còn hàng trong tòa; mã shop, căn Duplex cùng lô tìm ra lô đó
+for (const L of lots) { const T = MSQ.toa[L.code], Lo = MSQ.lo[L.code];
+  if (T) { L.av = T.g.con.length > 0; L.ck = !L.av && T.g.ck.length > 0 }
+  if (Lo) Lo.ma.forEach(m => m && !byCode.has(m) && byCode.set(m, L)) }
+{ const p = []; for (const L of lots) if (L.t === 'Q' || L.t === 'T') L.poly.forEach((a, i) => { const b = L.poly[(i + 1) % L.poly.length]; p.push(X(a[0]), .4, Z(a[1]), X(b[0]), .4, Z(b[1])) });
+  if (p.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); const ln = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x3d2a86, transparent: true, opacity: .6 })); ln.renderOrder = 2; scene.add(ln) } }
 const merged = mergeGeometries(geos, false); geos.forEach(g => g.dispose());
 const lotOf = new Int32Array(vtx); lots.forEach(L => lotOf.fill(L.i, L.start, L.start + L.n));
 const normals = merged.attributes.normal, colors = merged.attributes.color;
@@ -199,7 +238,7 @@ const mesh = new THREE.Mesh(merged, new THREE.MeshBasicMaterial({ vertexColors: 
 mesh.renderOrder = 1; scene.add(mesh);
 const edges = new THREE.LineSegments(new THREE.EdgesGeometry(merged, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .35 }));
 edges.visible = false;
-$('nLots').textContent = VN(lots.filter(l => l.t !== 'M').length) + ' căn';
+$('nLots').textContent = VN(lots.filter(l => l.zone !== 'MSQ').length) + ' căn';
 // viền căn còn hàng (xanh) / check hàng (cam): co đều từng cạnh vào trong
 function inset(pts, d) {
   const n = pts.length, A = THREE.ShapeUtils.area(pts) > 0 ? 1 : -1, L = [];
@@ -217,12 +256,14 @@ const TMC = new THREE.Color(0x7b3fe4), LDC = new THREE.Color(0xff8a00), MUTE = n
 // 2D giữ màu gốc bản đồ: chỉ phủ mờ căn đã bán / căn đang chọn, căn còn hàng & check hàng có viền
 function fillOf(L) {
   if (L.t === 'M') return [TMC, L.i === hov ? .42 : .2];   // khối Masteri Sky Quarter: bấm vào mở trang riêng
+  if (L.t === 'T' && L.i !== sel && L.i !== hov) return L.av ? [AV, .55] : L.ck ? [CK, .6] : [TMC, .32];   // tòa Sky Tower: màu nhạt để vẫn thấy hình tòa trên mặt bằng
   if (L.i === sel) return [SEL, .55];
   if (L.i === hov) return [SEL, .25];
   if (loai !== 'all' && (loai === 'tm') !== (L.t === 'S')) return [MUTE, .78];   // lọc Lâu dài / TMDV: làm mờ loại còn lại
   if (L.av) return [AV, .88];      // còn hàng: bôi xanh
   if (L.ck) return [CK, .9];     // check admin: bôi vàng
   if (L.sd) return [SD, .85];      // đã bán: bôi xám
+  if (L.t === 'Q') return [TMC, .14];   // lô Masteri chưa có trên bảng hàng: tím nhạt cho thấy từng lô
   if (loai === 'tm') return [TMC, .32];
   if (loai === 'ld') return [LDC, .22];
   return [SD, 0];                 // còn lại: giữ nguyên màu chủ đầu tư
@@ -302,10 +343,10 @@ const badges = [];
   }
   badges.sort((a, b) => (b.chk - a.chk) || (a.gia - b.gia));
   // biển tên khối Masteri Sky Quarter (bấm mở trang dự án)
-  for (const L of lots.filter(l => l.t === 'M')) {
+  for (const L of lots.filter(l => l.t === 'T')) {
     const cn = document.createElement('canvas'); cn.width = 1024; cn.height = 200; const g = cn.getContext('2d');
-    g.fillStyle = '#7b3fe4'; g.strokeStyle = '#fff'; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, 1004, 180, 90); g.fill(); g.stroke();
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = 'MASTERI · ' + L.code.split(' (')[0].toUpperCase() + ' ›'; let fp = 74; g.font = F(fp); while (g.measureText(tx).width > 900) { fp -= 3; g.font = F(fp) } g.fillText(tx, 512, 104);
+    g.fillStyle = MSQ.toa[L.code]?.g.con.length ? '#12893a' : '#7b3fe4'; g.strokeStyle = '#fff'; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, 1004, 180, 90); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; const T = MSQ.toa[L.code], tx = L.code.toUpperCase() + (T && T.g.con.length ? ' · CÒN ' + T.g.con.length + ' CĂN' : ''); let fp = 74; g.font = F(fp); while (g.measureText(tx).width > 900) { fp -= 3; g.font = F(fp) } g.fillText(tx, 512, 104);
     const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
     sp.center.set(.5, .5); sp.renderOrder = 7; sp.userData.lot = L.i; sp.userData.msq = 1; scene.add(sp);
@@ -321,7 +362,7 @@ function placeBadges() {
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360));
   const bw = w * ppu + 4, bhh = h * ppu + 3, kept = [], pv = new THREE.Vector3();
   for (const b of badges) {
-    if (b.msq) { const ww = Math.max(40, Math.min(420, d * .11)); b.sp.visible = d < 9000; b.sp.scale.set(ww, ww * 200 / 1024, 1); b.sp.position.set(b.L.cx, b.L.h + 1, b.L.cz); b.st.visible = false; continue }
+    if (b.msq) { const ww = Math.max(34, Math.min(260, d * .1)); b.sp.visible = d < 9000; b.sp.scale.set(ww, ww * 200 / 1024, 1); b.sp.position.set(b.L.cx, b.L.h + 1, b.L.cz); b.st.visible = false; continue }
     let vis = show && !SOLD[b.L.code];
     if (vis) {
       pv.set(b.L.cx, b.L.h + lift, b.L.cz).project(camera);
@@ -353,6 +394,7 @@ const AMEN0 = [];
 const k2m = W / 2048;
 for (const [t, x, z] of data.meta.amen || []) addLabel('zone tv', t, X(x), 30, Z(z), 0, 3400);
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', 'Khu ' + t, X(x), 40, Z(z), 900, 9000);
+if (Object.keys(MSQ.lo).length) for (const [t, x, z] of [['River Quarter · HH5', 1154, 421], ['Park Quarter · HH6', 1080, 662]]) addLabel('zone', t, X(x), 30, Z(z), 0, 3400);
 
 const v = new THREE.Vector3();
 function placeLabels() {
@@ -388,15 +430,15 @@ function boxView(L, k, minD) {
 }
 const groupView = prefixes => boxView(lots.filter(l => prefixes.some(p => l.pre.startsWith(p))), 1.15, 260);
 const zoneView = z => boxView(lots.filter(l => l.zone === z), 1.05, 0);
-const lotsKV = () => lots.filter(l => l.t !== 'M');
+const lotsKV = () => lots.filter(l => l.t !== 'M');   // gồm cả Masteri Sky Quarter
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const VIEWS = {
   'toan-canh': () => FLAT ? boxView(lotsKV(), 1, 0) : flyTo(-500, -150, 4100, .8, 0),
-  'z-HD': () => zoneView('HD'), 'z-BM': () => zoneView('BM'), 'msq': () => { location.href = MSQ_URL }
+  'z-HD': () => zoneView('HD'), 'z-BM': () => zoneView('BM'), 'msq': () => boxView(lots.filter(l => l.zone === 'MSQ'), 1.05, 0)
 };
 { const ps = [...new Set(lots.map(l => l.pre))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
   ps.forEach(p => VIEWS['d-' + p] = exactView(p));
-  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-HD">Hừng Đông</button><button data-v="z-BM">Bình Minh</button><button data-v="msq">Masteri Sky Quarter ›</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
+  $('chips').innerHTML = `<button data-v="toan-canh" class="on">Toàn dự án</button><button data-v="z-HD">Hừng Đông</button><button data-v="z-BM">Bình Minh</button><button data-v="msq">Masteri Sky Quarter</button><i class="zs"></i><select id="daySel" aria-label="Chọn dãy"><option value="">Chọn dãy…</option>${ps.map(p => `<option value="${p}">Dãy ${p}</option>`).join('')}</select>`;
   $('daySel').onchange = e => { if (e.target.value) VIEWS['d-' + e.target.value]() };
   document.querySelector('.brand span').textContent = 'Đan Phượng · Hà Nội · Sa bàn 2D';
   const kv = $('side').querySelectorAll('.kv strong'); kv[0].textContent = '2 phân khu';
@@ -414,6 +456,7 @@ $('chips').addEventListener('click', e => {
 function fmtArea(a) { return a.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' }
 function select(L, fly) {
   if (L && L.t === 'M') { window.__track && window.__track('mo_msq', {}); location.href = MSQ_URL; return }
+  if (L && (L.t === 'Q' || L.t === 'T')) return chonMSQ(L, fly);
   const prev = lots[sel]; sel = L ? L.i : -1; if (prev) paint(prev); if (L) paint(L); colors.needsUpdate = true;
   if (!L) { $('card').classList.remove('show'); return }
   window.__track && window.__track('xem_can', { code: L.code });
@@ -444,6 +487,30 @@ function select(L, fly) {
   $('cRows').innerHTML = html;
   extras(L, q);
   $('card').classList.add('show');
+  if (fly) flyTo(L.cx, L.cz, 260, .9, controls.getAzimuthalAngle());
+}
+// thẻ lô / tòa Masteri Sky Quarter: liệt kê từng căn trong lô (shop, căn ở), hoặc tóm tắt quỹ căn của tòa
+const TTM = { con: 'Còn hàng', check: 'Check hàng', ban: 'Đã bán', '': 'Chưa có trên bảng hàng' };
+function chonMSQ(L, fly) {
+  const prev = lots[sel]; sel = L.i; if (prev) paint(prev); paint(L); colors.needsUpdate = true;
+  window.__track && window.__track('xem_can', { code: L.code });
+  const Lo = MSQ.lo[L.code], T = MSQ.toa[L.code], g = (Lo || T).g, con = g.con.length, ck = g.ck.length;
+  $('cTag').textContent = con ? 'Còn hàng' : ck ? 'Check hàng' : g.sd ? 'Đã bán' : 'Masteri Sky Quarter';
+  $('card').classList.toggle('open', !!con); $('card').classList.toggle('chk', !con && !!ck); $('card').classList.toggle('sold', !con && !ck && g.sd);
+  const gi = x => x.a && x.a.gia ? (x.a.gia_la_vay ? 'giá vay ' : '') + ty(x.a.gia) : '';
+  let rows, link;
+  if (Lo) { const pk = Lo.k.startsWith('HH5') ? 'River Quarter (HH5)' : 'Park Quarter (HH6)';
+    $('cTitle').textContent = `Lô ${Lo.lo} · Dãy ${Lo.k}`;
+    $('cText').textContent = 'Lô gồm shop TMDV tầng 1–2 và căn ở phía trên. Thứ tự lô trong dãy là minh họa theo mặt bằng chủ đầu tư.';
+    rows = [['Dự án', 'Masteri Sky Quarter'], ['Phân khu', pk], ...g.u.map(x => [x.m, `${x.l} · ${TTM[x.st]}${x.a && x.a.dt ? ' · ' + x.a.dt + ' m²' : ''}${gi(x) ? ' · <b>' + gi(x) + '</b>' : ''}`])];
+    link = MSQ_URL + '#' + encodeURIComponent((g.best || g.u[1] || g.u[0]).m) }
+  else { const loai = {}; g.con.forEach(x => { const l = String(x.l).replace(/^Căn hộ\s*/, '') || 'căn hộ'; loai[l] = (loai[l] || 0) + 1 });
+    $('cTitle').textContent = L.code; $('cText').textContent = `${T.tang} tầng căn hộ. Bấm nút dưới để chọn tầng, xem mặt bằng và giá từng căn.`;
+    rows = [['Dự án', 'Masteri Sky Quarter'], ['Căn còn hàng', con ? VN(con) + ' căn' : 'Chưa có căn trong quỹ'], ...(ck ? [['Check hàng', VN(ck) + ' căn']] : []), ...(T.giaTu ? [['Giá từ', ty(T.giaTu) + ' (gồm VAT + KPBT)']] : []),
+      ...Object.entries(loai).sort((a, b) => b[1] - a[1]).map(([l, n]) => ['Loại ' + l, VN(n) + ' căn còn'])];
+    link = MSQ_URL + '#toa-' + T.ma }
+  $('cRows').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('') + `<dt class="h">Xem chi tiết</dt><dd class="h"><a class="msqBtn" href="${link}">${Lo ? 'Xem căn trên sa bàn Masteri Sky Quarter ›' : 'Chọn tầng ' + L.code + ' ›'}</a></dd>`;
+  extras(L, null); $('card').classList.add('show');
   if (fly) flyTo(L.cx, L.cz, 260, .9, controls.getAzimuthalAngle());
 }
 $('cardX').onclick = () => select(null);
@@ -535,6 +602,7 @@ const norm = s => s.toUpperCase().replace(/\s+/g, '').replace(/^HD(?=[\d-])/, 'H
 $('srch').onsubmit = e => {
   e.preventDefault(); const q = norm($('q').value); if (!q) return;
   const L = byCode.get(q) || lots.find(l => l.code.replace('-', '') === q.replace('-', ''));
+  if (!L && /^HH-?(2E|4)/.test(q)) { location.href = MSQ_URL + '#' + q; return }   // căn hộ Sky Tower: mở thẳng trên sa bàn Masteri Sky Quarter
   $('qm').textContent = L ? '' : `Chưa tìm thấy căn ${q} trên sa bàn.`;
   if (L) { select(L, true); window.__track && window.__track('tim_can', { code: L.code }) }
 };
@@ -555,8 +623,8 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 
 // ---------- legend ----------
 function legend() {
-  const items = [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check admin', lots.filter(l => l.ck && !l.av).length],
-    [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd && !l.av && !l.ck).length]];
+  const LL = lots.filter(l => l.t !== 'T'), items = [[AV.getStyle(), 'Còn hàng', LL.filter(l => l.av).length], [CK.getStyle(), 'Check admin', LL.filter(l => l.ck && !l.av).length],
+    [SD.getStyle(), 'Đã bán', LL.filter(l => l.sd && !l.av && !l.ck).length]];
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c};opacity:.85"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
 // ---------- tools ----------
@@ -587,5 +655,5 @@ renderer.setAnimationLoop(t => {
   controls.update(); updateSat(t); updateCT(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
-const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
+const hc = decodeURIComponent(location.hash.slice(1)); if (hc === 'msq') setTimeout(() => { document.querySelectorAll('#chips button[data-v]').forEach(x => x.classList.toggle('on', x.dataset.v === 'msq')); VIEWS.msq() }, 900); else if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
 }

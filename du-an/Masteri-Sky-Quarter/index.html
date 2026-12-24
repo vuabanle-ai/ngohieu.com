@@ -88,6 +88,7 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
 #tangDs button[data-t="0"]{font-size:12px;font-weight:700}#tangDs button b{margin-right:14px}
 #tangDs i{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-width:17px;height:17px;line-height:17px;border-radius:9px;background:#18a85c;color:#fff;font-style:normal;font-size:11px;font-weight:700;text-align:center}
 #tangDs button[aria-pressed=true]{background:var(--gr);color:#fff}
+#toaSw{display:flex;flex-direction:column;gap:3px;padding:6px 5px 2px}#toaSw button{min-height:30px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:800;font-size:12px;padding:0;color:inherit}#toaSw button[aria-pressed=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
 #tangTt{position:absolute;left:10px;top:10px;max-width:calc(100% - 90px);background:rgba(255,255,255,.93);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 2px 10px rgba(20,40,50,.18);z-index:2}
 #day{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:2}
 #day>div{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(20,40,50,.22);pointer-events:auto}
@@ -121,13 +122,13 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
 </head>
 <body class="bc bc-e">
 <header class="top">
- <div class="brand"><b>Masteri Sky Quarter</b><span>Vinhomes Wonder City · Thấp tầng & Sky Tower</span></div><a class="vdp" href="/du-an/Vinhomes-Wonder-City-Dan-Phuong/">‹ Sa bàn Vin Đan Phượng</a>
+ <div class="brand"><b>Masteri Sky Quarter</b><span>Vinhomes Wonder City · Thấp tầng & Sky Tower</span></div><a class="vdp" href="/du-an/Vinhomes-Wonder-City-Dan-Phuong/#msq">‹ Sa bàn Vin Đan Phượng</a>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Zalo tư vấn</a>
 </header>
 
 <div class="bc-san" id="sanKhau">
-<div id="g3"><div id="tip"></div><div id="tangTt" aria-live="polite" hidden></div><nav id="tang" aria-label="Chọn tầng Sky Tower B" hidden><span>Tầng</span><div id="tangDs"></div></nav><nav id="day" aria-label="Chọn dãy thấp tầng" hidden><div id="dayNav" hidden><button type="button" data-n="-1" aria-label="Lô bên trái">‹</button><b id="dayLo"></b><button type="button" data-n="1" aria-label="Lô bên phải">›</button></div><div id="dayDs"><button type="button" data-d="HH5-2" aria-pressed="false">HH5-2</button><button type="button" data-d="HH5-3" aria-pressed="false">HH5-3</button><button type="button" data-d="HH6-2" aria-pressed="false">HH6-2</button><button type="button" data-d="HH6-3" aria-pressed="false">HH6-3</button></div></nav></div>
+<div id="g3"><div id="tip"></div><div id="tangTt" aria-live="polite" hidden></div><nav id="tang" aria-label="Chọn tòa, chọn tầng Sky Tower A, B" hidden><div id="toaSw"><button type="button" data-toa="B" aria-pressed="true">Tòa B</button><button type="button" data-toa="A" aria-pressed="false">Tòa A</button></div><span>Tầng</span><div id="tangDs"></div></nav><nav id="day" aria-label="Chọn dãy thấp tầng" hidden><div id="dayNav" hidden><button type="button" data-n="-1" aria-label="Lô bên trái">‹</button><b id="dayLo"></b><button type="button" data-n="1" aria-label="Lô bên phải">›</button></div><div id="dayDs"><button type="button" data-d="HH5-2" aria-pressed="false">HH5-2</button><button type="button" data-d="HH5-3" aria-pressed="false">HH5-3</button><button type="button" data-d="HH6-2" aria-pressed="false">HH6-2</button><button type="button" data-d="HH6-3" aria-pressed="false">HH6-3</button></div></nav></div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <main class="bc-tt shell">
@@ -137,10 +138,10 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
 <div><h3>Sky Tower A</h3><p>Tầng 3 đến 13 mỗi tầng có 10 đến 14 căn từ Studio đến 3PN. Tầng 14 và 15 là Duplex, tầng 16 là Penthouse.</p></div>
 <div><h3>Sky Tower B</h3><p>Căn hộ từ tầng 3 đến 21, mỗi tầng 11 hoặc 12 căn từ Studio đến 3PN. Tầng 18 đến 21 có thêm Duplex.</p></div></div></section>
 <section class="box" id="v3d">
-  <div class="g3bar"><button type="button" data-f="all" aria-pressed="true">Tất cả</button><button type="button" data-f="con" aria-pressed="false">Chỉ căn còn hàng</button><button type="button" data-f="B" aria-pressed="false">Sky Tower B</button><button type="button" data-f="th" aria-pressed="false">Thấp tầng</button><button type="button" data-f="pc" aria-pressed="false">Phối cảnh</button><span class="g3hint">Kéo để xoay · cuộn / chụm 2 ngón để phóng to · bấm vào căn để xem giá</span></div>
+  <div class="g3bar"><button type="button" data-f="all" aria-pressed="true">Tất cả</button><button type="button" data-f="con" aria-pressed="false">Chỉ căn còn hàng</button><button type="button" data-f="cc" aria-pressed="false">Sky Tower A, B</button><button type="button" data-f="th" aria-pressed="false">Thấp tầng</button><button type="button" data-f="pc" aria-pressed="false">Phối cảnh</button><span class="g3hint">Kéo để xoay · cuộn / chụm 2 ngón để phóng to · bấm vào căn để xem giá</span></div>
   
   <div class="lg"><span><i style="background:#27b36a"></i>Còn hàng</span><span><i style="background:#f0b92b"></i>Check admin / đang lock</span><span><i style="background:#4b4f58"></i>Màu thật của toà nhà: đã bán hoặc chưa có trong quỹ đại lý</span></div>
-  <p class="note" style="margin:10px 0 0">Sa bàn 3D minh hoạ theo phối cảnh của chủ đầu tư: Sky Tower B dựng theo mặt bằng từng tầng (tầng 3–21), mỗi lô thấp tầng gồm shop TMDV tầng 1–2 và căn ở tầng 3–5. Vị trí các khối và cảnh quan được sắp xếp để dễ xem, không đúng tỷ lệ mặt bằng tổng thể. Màu căn tự cập nhật theo bảng hàng đại lý; bấm "Phối cảnh" để xem toà nhà không tô màu. Cột Tầng bên phải: bấm số tầng để cắt toà Sky Tower B tại tầng đó và xem mặt bằng kèm giá, số trong ô xanh là số căn còn hàng. Thấp tầng: mỗi căn có biển mã căn kèm giá trên mặt nhà, bấm "Thấp tầng" rồi chọn dãy để xem gần.</p>
+  <p class="note" style="margin:10px 0 0">Sa bàn 3D minh hoạ theo phối cảnh của chủ đầu tư: Sky Tower B dựng theo mặt bằng từng tầng (tầng 3–21), Sky Tower A theo mặt bằng tầng 4–8, 9–12, mỗi lô thấp tầng gồm shop TMDV tầng 1–2 và căn ở tầng 3–5. Vị trí các khối và cảnh quan được sắp xếp để dễ xem, không đúng tỷ lệ mặt bằng tổng thể. Màu căn tự cập nhật theo bảng hàng đại lý; bấm "Phối cảnh" để xem toà nhà không tô màu. Cột Tầng bên trái: bấm Tòa B hoặc Tòa A rồi bấm số tầng để cắt tòa tại tầng đó, mặt bằng tầng nằm ngay trên sàn tòa kèm mã căn, giá; hai tòa luôn hiện cùng một cảnh, số trong ô xanh là số căn còn hàng. Sky Tower A có bản vẽ tầng 4–12, các tầng khác vẽ khung căn theo bảng hàng. Thấp tầng: mỗi căn có biển mã căn kèm giá trên mặt nhà, bấm "Thấp tầng" rồi chọn dãy để xem gần.</p>
  </section>
 
  <section class="box">
@@ -285,6 +286,8 @@ function setV(v) {
 document.querySelector('.tabs').onclick = ev => { const b = ev.target.closest('button'); if (b) setV(b.dataset.v) };
 function tim(ma) {
   ma = ma.toUpperCase().replace(/\s+/g, '');
+  const mT = ma.match(/^TOA-?([AB])(?:-(\d{1,2}))?$/);      // #toa-B, #toa-A-9: mở 3D, chọn tòa, chọn tầng
+  if (mT) { setV('3d'); (async () => { while (!T3 || !T3.built || !$('tangDs').children.length) await new Promise(r => setTimeout(r, 150)); chonToa(mT[1], +(mT[2] || 0)) })(); return true }
   let m = ma.match(/^HH(\d)-?(\d)-?(03|04|TMDV)-?(\d{1,2}A?)$/);
   if (m) { const lo = m[4].padStart(m[4].endsWith('A') ? 3 : 2, '0'), code = `HH${m[1]}-${m[2]}-${m[3]}${m[3] === 'TMDV' ? '' : '-'}${lo}`; setV(m[1] === '5' ? 'river' : 'park');
     const b = document.querySelector(`.u[data-ma="${code}"]`); if (b) { b.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); b.click(); return true } }
@@ -313,9 +316,10 @@ function poly(d) {
   }
   return pts;
 }
-async function init3d() {
+let P3 = null; const init3d = () => P3 ||= init3dX();      // chỉ dựng một lần dù được gọi nhiều lần cùng lúc
+async function init3dX() {
   if (T3) return T3;
-  CANH = await import('./canh-3d.js?v=5');
+  CANH = await import('./canh-3d.js?v=6');
   const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const box = $('g3'), W = () => box.clientWidth, Hh = () => box.clientHeight;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
@@ -323,7 +327,7 @@ async function init3d() {
   CANH.dungTroi(r, scene, cam);
   const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .495; ctl.minDistance = 30; ctl.maxDistance = 700;
   const units = [];
-  T3 = { THREE, r, scene, cam, ctl, units, box, built: false, ve: true, onNhan: d => open3d(d) }; gocNhin();
+  T3 = { THREE, r, scene, cam, ctl, units, box, built: false, ve: true, toa: 'B', xemCa: true, onNhan: d => open3d(d) }; gocNhin();
   ctl.addEventListener('change', () => T3.ve = true);
   new ResizeObserver(() => { r.setSize(W(), Hh()); if (!W()) return; if (cam.view && cam.view.enabled) cam.setViewOffset(W(), Hh(), 28, 0, W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix(); T3.ve = true }).observe(box);
   const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;
@@ -357,22 +361,31 @@ async function build3d() {
 }
 function loc3d() { if (T3 && T3.built) { CANH.locCanh(T3, f3); T3.ve = true } }
 // góc nhìn giống phối cảnh chủ đầu tư; màn dọc (điện thoại) lùi ra cho vừa toà
-const GOC = { all: [[4, 42, 0], [-128, 2, 158]], pc: [[4, 42, 0], [-128, 2, 158]], con: [[4, 42, 0], [-128, 2, 158]], B: [[0, 46, 0], [-104, 12, 132]], th: [[110, 5, 0], [-110, 150, 250]] };
-function bangTang() {       // bảng chọn tầng Sky Tower B, kèm số căn còn hàng từng tầng
-  let h = '<button type="button" data-t="0" aria-pressed="true">Cả toà</button>';
-  for (let f = 21; f >= 3; f--) { const n = CANH.canTang(T3, f).filter(d => d.st === 'con').length; h += `<button type="button" data-t="${f}" aria-pressed="false" aria-label="Tầng ${f}, còn ${n} căn"><b>${f}</b>${n ? `<i>${n}</i>` : ''}</button>` }
+const GOC = { all: [[4, 42, 0], [-128, 2, 158]], pc: [[4, 42, 0], [-128, 2, 158]], con: [[4, 42, 0], [-128, 2, 158]], B: [[0, 46, 0], [-104, 12, 132]], cc: [[85, 36, 0], [-70, 45, 285]], A: [[190, 34, 0], [-104, 12, 132]], th: [[110, 5, 0], [-110, 150, 250]] };
+function bangTang() {       // bảng chọn tầng của tòa đang chọn (A hoặc B), kèm số căn còn hàng từng tầng
+  let h = `<button type="button" data-t="0" aria-pressed="${!tang}">Cả toà</button>`;
+  for (let f = T3.toa === 'A' ? 16 : 21; f >= 3; f--) { const n = CANH.canTang(T3, f).filter(d => d.st === 'con').length; h += `<button type="button" data-t="${f}" aria-pressed="${f === tang}" aria-label="Tòa ${T3.toa}, tầng ${f}, còn ${n} căn"><b>${f}</b>${n ? `<i>${n}</i>` : ''}</button>` }
   $('tangDs').innerHTML = h; $('tang').hidden = false;
 }
 function chonTang(f) {
-  tang = f; if (f && f3 !== 'B') { f3 = 'B'; document.querySelectorAll('.g3bar button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'B')) }
+  tang = f; if (f && f3 !== 'cc') { f3 = 'cc'; document.querySelectorAll('.g3bar button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'cc')) }
   $('tip').style.display = 'none';
   CANH.catTang(T3, f, gia3); loc3d(); gocNhin();
   document.querySelectorAll('#tangDs button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === f));
   const n = $('tangTt'); n.hidden = !f; if (!f) return;
   const ds = CANH.canTang(T3, f), con = ds.filter(d => d.st === 'con'), g = con.map(d => Q.available[d.ma]).filter(a => a && a.gia && !a.gia_la_vay).map(a => a.gia);
-  n.innerHTML = `<b>Tầng ${f}</b> · ${ds.length} căn · ${con.length ? `còn <b>${con.length}</b>${g.length ? ' · từ ' + ty(Math.min(...g)) : ''}` : 'chưa có căn trong quỹ'}`;
+  n.innerHTML = `<b>Sky Tower ${T3.toa} · Tầng ${f}</b> · ${ds.length} căn · ${con.length ? `còn <b>${con.length}</b>${g.length ? ' · từ ' + ty(Math.min(...g)) : ''}` : 'chưa có căn trong quỹ'}`;
+  if (T3.toa === 'A' && (f < 4 || f > 12)) n.insertAdjacentHTML('beforeend', ' · <i>chủ đầu tư chưa công bố bản vẽ tầng này, khung căn theo bảng hàng</i>');
 }
 $('tangDs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b && T3 && T3.built) chonTang(+b.dataset.t) });
+// chọn tòa: hai tòa cùng một cảnh, cột tầng đổi theo tòa; đang xem tầng nào thì giữ tầng đó nếu tòa kia có
+function chonToa(toa, f) {
+  T3.toa = toa; T3.xemCa = false; document.querySelectorAll('#toaSw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.toa === toa));
+  const max = toa === 'A' ? 16 : 21; f = f ?? tang; if (f > max) f = max;
+  if (f3 !== 'cc') { f3 = 'cc'; document.querySelectorAll('.g3bar button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'cc')) }
+  chonTang(f || 0); bangTang();
+}
+$('toaSw').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b && T3 && T3.built) chonToa(b.dataset.toa) });
 // chọn dãy thấp tầng: đưa máy tới sát mặt nhà, bấm ‹ › để đi dọc dãy
 const soLo = () => Math.max(3, Math.min(8, Math.round(T3.cam.aspect * 6)));
 function chonDay(k, lo) {
@@ -384,19 +397,19 @@ $('day').addEventListener('click', ev => { const b = ev.target.closest('button')
   if (b.dataset.d) chonDay(b.dataset.d, 0); else chonDay(day3, lo3 + soLo() * b.dataset.n * T3.day[day3].quay) });
 function gocNhin() {
   $('day').hidden = f3 !== 'th' || !T3.built; $('tang').hidden = f3 === 'th' || !T3.built;
-  if (T3.lbTh) T3.lbTh.forEach(o => o.visible = !day3 && f3 !== 'B' && f3 !== 'pc');
+  if (T3.lbTh) T3.lbTh.forEach(o => o.visible = !day3 && f3 !== 'B' && f3 !== 'cc' && f3 !== 'pc');
   if (f3 === 'th' && day3) { const d = T3.day[day3], c = T3.cam, n = soLo(), D = Math.max((n * d.LW + 3) / 2 / (Math.tan(c.fov * Math.PI / 360) * c.aspect), 34), x = d.x0 + (lo3 + n / 2 - d.n / 2) * d.LW, z = d.z + d.quay * 7;
     c.clearViewOffset(); T3.ctl.target.set(x, 8, z); c.position.set(x, 8 + D * .42, z + d.quay * D * .907); T3.ctl.update(); T3.ve = true; return }
   if (tang) { const c = T3.cam, vg = Math.tan(c.fov * Math.PI / 360), D = Math.max(40 / (vg * c.aspect * Math.max(.6, 1 - 64 / T3.box.clientWidth)), 29 / vg), y = tang * 4;
-    T3.ctl.target.set(0, y, 0);
-    if (c.aspect < .95) { const d = Math.max(39 / vg, 18 / (vg * c.aspect * (1 - 64 / T3.box.clientWidth))); T3.cam.position.set(-d * .3, y + d * .954, 0) }   // màn dọc: xoay toà theo chiều dài màn hình
-    else T3.cam.position.set(0, y + D * .88, D * .475);
+    const ox = T3.toa === 'A' ? CANH.XA : 0; T3.ctl.target.set(ox, y, 0);
+    if (c.aspect < .95) { const d = Math.max(39 / vg, 18 / (vg * c.aspect * (1 - 64 / T3.box.clientWidth))); T3.cam.position.set(ox - d * .3, y + d * .954, 0) }   // màn dọc: xoay toà theo chiều dài màn hình
+    else T3.cam.position.set(ox, y + D * .88, D * .475);
     c.setViewOffset(T3.box.clientWidth, T3.box.clientHeight, 28, 0, T3.box.clientWidth, T3.box.clientHeight); T3.ctl.update(); T3.ve = true; return }
   T3.cam.clearViewOffset();
-  const [g, v] = GOC[f3], k = Math.min(1.9, Math.max(1, (f3 === 'th' ? 1.5 : .78) / T3.cam.aspect));
+  const [g, v] = f3 === 'cc' && !T3.xemCa ? GOC[T3.toa === 'A' ? 'A' : 'B'] : GOC[f3], k = Math.min(1.9, Math.max(1, (f3 === 'th' ? 1.5 : .78) / T3.cam.aspect));
   T3.ctl.target.set(...g); T3.cam.position.set(g[0] + v[0] * k, g[1] + v[1] * k, g[2] + v[2] * k); T3.ctl.update(); T3.ve = true;
 }
-document.querySelector('.g3bar').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; f3 = b.dataset.f; day3 = ''; $('dayNav').hidden = true; document.querySelectorAll('#dayDs button').forEach(x => x.setAttribute('aria-pressed', false));
+document.querySelector('.g3bar').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; f3 = b.dataset.f; if (T3) T3.xemCa = true; day3 = ''; $('dayNav').hidden = true; document.querySelectorAll('#dayDs button').forEach(x => x.setAttribute('aria-pressed', false));
   document.querySelectorAll('.g3bar button').forEach(x => x.setAttribute('aria-pressed', x === b)); loc3d();
   if (T3 && T3.built) { if (tang) chonTang(0); else gocNhin() } });
 

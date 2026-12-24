@@ -5,6 +5,7 @@ import * as THREE from 'three';
 export const FH = 4;                       // chiều cao tầng Sky Tower (đúng tỷ lệ với bề ngang mặt bằng)
 const THAN = { T: 0x666b75, N: 0x6a707c, S: 0xb7b1a6 };
 const LEN = 62, MAU = { con: 0x18a85c, check: 0xf0b010 };
+export const XA = 190;                     // tâm Sky Tower A theo trục x của cảnh
 const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(20261215);
 const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t };
 
@@ -201,11 +202,14 @@ export function dungCanh(t, Q, H) {
   t.gB = matDung(cans, zG, TB, MB, 21, 21, 'B'); khoiDe(TB, M); t.TB = TB; t.ZH = ZH; t.plans = P; t.khungPl = khungPl; t.groupOf = groupOf;
   const lb = nhan(THREE, 'Sky Tower B', 112, 26); lb.position.set(0, 21 * FH + 16, 0); TB.add(lb); t.lbB = lb;
   // --- Sky Tower A: dựng từng căn theo mặt bằng tầng của chủ đầu tư (tầng 4–8, 9–12), tô theo tình trạng
-  const TA = new THREE.Group(); TA.position.set(190, 0, 0); scene.add(TA); const cA = [], A2 = Q.towerA2;
+  const TA = new THREE.Group(); TA.position.set(XA, 0, 0); scene.add(TA); const cA = [], A2 = Q.towerA2;
   const stA = ma => (Q.can[ma] || {}).st || ((A2 && A2.ban || []).includes(ma) ? 'ban' : 'na');
+  // tòa A có mặt cắt riêng (chọn tầng tòa A), vật liệu riêng để cắt không ảnh hưởng thấp tầng
+  t.catA = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4); const MA = vatLieu(); Object.values(MA).forEach(m => { m.clippingPlanes = [t.catA]; m.clipShadows = true });
+  const matA = s => vl[s + 'aT'] || Object.assign(mat(s, 'aT'), { clippingPlanes: [t.catA], clipShadows: true });
   if (A2) {
     const kA = pl => { const u = pl.units; return [Math.min(...u.map(x => x.r[0])), Math.max(...u.map(x => x.r[1])), Math.min(...u.map(x => x.r[2])), Math.max(...u.map(x => x.r[3]))] };
-    const pr = A2.plans.a912, br = kA(pr), ZA = LEN * (br[3] - br[2]) * pr.h / ((br[1] - br[0]) * pr.w) / 2;
+    const pr = A2.plans.a912, br = kA(pr), ZA = LEN * (br[3] - br[2]) * pr.h / ((br[1] - br[0]) * pr.w) / 2; t.ZA = ZA; t.kA = kA; t.A2 = A2;
     const veA = (pl, u) => { const b = kA(pl), [x0, x1, y0, y1] = u.r, X = v => ((v - b[0]) / (b[1] - b[0]) - .5) * LEN, Z = v => ((v - b[2]) / (b[3] - b[2]) - .5) * 2 * ZA;
       return [[X(x0) + .1, Z(y0) + .1], [X(x1) - .1, Z(y0) + .1], [X(x1) - .1, Z(y1) - .1], [X(x0) + .1, Z(y1) - .1]] };
     const da = {};
@@ -214,13 +218,13 @@ export function dungCanh(t, Q, H) {
       gr.cot.forEach((c, i) => { if (da[c] === f) return; const u = pl.units.find(x => x.c === c); if (!u) return;
         const l = ((gr.loai || [])[i] || '').replace('(góc)', '').trim(), h = /DUPLEX/i.test(l) ? 2 : 1; if (h === 2) da[c] = f + 1;
         let pts = veA(pl, u); if (f >= 14) pts = pts.map(([x, z]) => [x * .965, z * .93]);
-        const ma = `HH2E-2-${pad}-${c}`, s0 = stA(ma), m = new THREE.Mesh(hinh(pts, h * FH - .16), mat(s0, 'T'));
-        m.position.y = (f - 1) * FH; m.castShadow = m.receiveShadow = true; m.userData = { ma, st: s0, l: l || 'Căn hộ', A: 1, f, c, h, pts }; TA.add(m); units.push(m); cA.push({ f, h, pts, st: s0 }) }) }
+        const ma = `HH2E-2-${pad}-${c}`, s0 = stA(ma), m = new THREE.Mesh(hinh(pts, h * FH - .16), matA(s0));
+        m.position.y = (f - 1) * FH; m.castShadow = m.receiveShadow = true; m.userData = { ma, st: s0, l: l || 'Căn hộ', net: (gr.dt || [])[i] || '', A: 1, f, c, h, pts }; TA.add(m); units.push(m); cA.push({ f, h, pts, st: s0 }) }) }
     const zyA = v => ((v - br[2]) / (br[3] - br[2]) - .5) * 2 * ZA, top = pr.units.find(x => x.c === '05A'), bot = pr.units.find(x => x.c === '03');
-    matDung(cA, [-ZA, ZA, zyA(top.r[3]), zyA(bot.r[2])], TA, M, 16, 16, 'A');
+    matDung(cA, [-ZA, ZA, zyA(top.r[3]), zyA(bot.r[2])], TA, MA, 16, 16, 'A');
   }
   khoiDe(TA, M);
-  const la = nhan(THREE, 'Sky Tower A', 112, 26); la.position.set(0, 16 * FH + 16, 0); TA.add(la); t.TA = [TA];
+  const la = nhan(THREE, 'Sky Tower A', 112, 26); la.position.set(0, 16 * FH + 16, 0); TA.add(la); t.TA = [TA]; t.gA = TA; t.lbA = la;
   // --- Thấp tầng: mỗi dãy một hàng lô, đế sáng có shop, thân xám, viền đồng
   const LW = 6.4, DEP = 14, HT = 3.6, F2 = 3.3; t.lbTh = []; t.thL = []; t.thN = []; t.bmN = []; t.bmL = []; t.day = {};
   const day = (k, z, x0) => { const los = Q.khoi[k], G = new THREE.Group(); G.position.set(x0, 0, z); scene.add(G); const kn = Gom(), kl = Gom(), L = los.length * LW;
@@ -246,13 +250,14 @@ export function dungCanh(t, Q, H) {
   cayCoi(scene, (x, z) => O(x, z, -62, -45, -200, 40) || O(x, z, -300, 400, 24, 85) || O(x, z, -50, 47, -24, 30) || O(x, z, -160, -90, -48, 4) || O(x, z, -78, 205, -145, -78) || O(x, z, 52, 400, 78, 145) || O(x, z, -300, 400, -118, -104) || O(x, z, -62, 400, -78, -64) || O(x, z, 90, 105, -90, 40), [TB, TA]);
   t.r.shadowMap.needsUpdate = true;
 }
-export function locCanh(t, f) {            // f: all | con | B | th | pc (phối cảnh, không tô màu)
+export function locCanh(t, f) {            // f: all | con | B | cc (hai tòa A, B) | th | pc (phối cảnh, không tô màu)
   for (const k in t.vl) { const m = t.vl[k], hot = /^(con|check)/.test(k), s = k.startsWith('con') ? 'con' : 'check'; const mo = f === 'con' && !hot;
     if (m.transparent !== mo) { m.transparent = mo; m.needsUpdate = true } m.opacity = mo ? .13 : 1; m.depthWrite = !mo;
     if (hot) { const pc = f === 'pc'; m.color.set(pc ? THAN[k.at(-1)] : MAU[s]); m.emissive.set(pc ? 0 : MAU[s]) } }
-  t.units.forEach(u => { const d = u.userData; u.visible = f === 'B' ? !!d.B : f === 'th' ? !!d.th : true; u.castShadow = !(f === 'con' && d.st !== 'con' && d.st !== 'check') });
-  t.gB.nong.parent.visible = f !== 'th'; t.gB.lanh.visible = t.gB.khung.visible = f !== 'con'; t.TA.forEach(o => o.visible = f === 'all' || f === 'pc' || f === 'con');
-  t.thL.forEach(o => o.visible = f !== 'con' && f !== 'B'); t.thN.forEach(o => o.visible = f !== 'B'); t.lbTh.forEach(o => o.visible = f !== 'B' && f !== 'pc'); t.bmN.forEach(o => o.visible = f !== 'B' && f !== 'pc'); t.bmL.forEach(o => o.visible = f === 'all' || f === 'th');
+  const cc = f === 'B' || f === 'cc';
+  t.units.forEach(u => { const d = u.userData; u.visible = f === 'B' ? !!d.B : f === 'cc' ? !!(d.B || d.A) : f === 'th' ? !!d.th : true; u.castShadow = !(f === 'con' && d.st !== 'con' && d.st !== 'check') });
+  t.gB.nong.parent.visible = f !== 'th'; t.gB.lanh.visible = t.gB.khung.visible = f !== 'con'; t.TA.forEach(o => o.visible = f === 'all' || f === 'pc' || f === 'con' || f === 'cc');
+  t.thL.forEach(o => o.visible = f !== 'con' && !cc); t.thN.forEach(o => o.visible = !cc); t.lbTh.forEach(o => o.visible = !cc && f !== 'pc'); t.bmN.forEach(o => o.visible = !cc && f !== 'pc'); t.bmL.forEach(o => o.visible = f === 'all' || f === 'th');
   t.r.shadowMap.needsUpdate = true;
 }
 
@@ -265,19 +270,32 @@ function anhXam(src, t) {                  // mặt bằng chuyển xám nhạt 
     for (let i = 0; i < a.length; i += 4) { const v = Math.max(a[i], a[i + 1], a[i + 2]), g = v > 150 ? 205 + (v - 150) * .476 : v * 1.36; a[i] = a[i + 1] = a[i + 2] = g } x.putImageData(d, 0, 0); tx.dispose(); tx.needsUpdate = true; t.ve = true };
   im.src = src; return tx;
 }
-export const canTang = (t, f) => t.units.map(u => u.userData).filter(d => d.B && d.f <= f && f < d.f + d.h);
-export function catTang(t, f, gia) {       // f = 0: bỏ cắt
-  if (t.mc) { t.mc.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.isSprite) o.material.map.dispose(); o.material.dispose() } }); t.TB.remove(t.mc); t.mc = null } t.tam = null;
-  t.cat.constant = f ? f * FH - .3 : 1e4; t.lbB.visible = !f; t.r.shadowMap.needsUpdate = true; t.NN ||= NhanNgoai.tao(t.box, { chon: ma => { const d = canTang(t, t.fN).find(d => d.ma === ma); if (d) t.onNhan(d) } }); t.fN = f; if (!f) { t.NN.dat('', null); return } const nc = [];
-  const G = t.mc = new THREE.Group(), pl = t.plans[t.groupOf(f).plan], b = t.khungPl(pl), kx = f >= 20 ? .965 : 1, kz = f >= 20 ? .93 : 1, y = f * FH - .2; t.yN = y + .1; t.TB.add(G); t.tam = [];
-  const tex = anh[pl.img] ||= anhXam(pl.img, t);
-  const uv = (x, z) => [(b[0] + (x / kx / LEN + .5) * (b[1] - b[0])) / 100, 1 - (b[2] + (z / kz / (2 * t.ZH) + .5) * (b[3] - b[2])) / 100];
-  const tam = (pts, yy, mau) => { const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))), p = g.attributes.position, q = g.attributes.uv; for (let i = 0; i < p.count; i++) q.setXY(i, ...uv(p.getX(i), -p.getY(i))); g.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, color: mau, toneMapped: false, fog: false })); m.position.y = yy; G.add(m); return m };
-  const X = LEN / 2 * kx, Z = t.ZH * kz; tam([[-X, -Z], [X, -Z], [X, Z], [-X, Z]], y, 0xffffff);
-  for (const d of canTang(t, f)) { const m = tam(d.pts, y + .06, { con: 0x7fe0a6, check: 0xffd566 }[d.st] ?? 0xe6e4df); m.userData = d; t.tam.push(m);
+export const canTang = (t, f, toa = t.toa || 'B') => t.units.map(u => u.userData).filter(d => d[toa] && d.f <= f && f < d.f + d.h);
+// thông số cắt tầng từng tòa: nhóm, mặt cắt, ảnh mặt bằng, phép đổi toạ độ -> ảnh, co tầng trên
+function khungCat(t, toa, f) {
+  if (toa === 'A') { const A2 = t.A2, g = A2 && A2.groups.find(g => f >= g.from && f <= g.to), pl = g && A2.plans[g.plan], k = f >= 14 ? [.965, .93] : [1, 1];
+    const b = pl && t.kA(pl), uv = b && ((x, z) => [b[0] + (x / k[0] / LEN + .5) * (b[1] - b[0]), 1 - (b[2] + (z / k[1] / (2 * t.ZA) + .5) * (b[3] - b[2]))]);
+    return { G: t.gA, cat: t.catA, lb: t.lbA, img: pl && pl.img, uv, k, Z: t.ZA } }
+  const pl = t.plans[t.groupOf(f).plan], b = t.khungPl(pl), k = f >= 20 ? [.965, .93] : [1, 1];
+  return { G: t.TB, cat: t.cat, lb: t.lbB, img: pl.img, uv: (x, z) => [(b[0] + (x / k[0] / LEN + .5) * (b[1] - b[0])) / 100, 1 - (b[2] + (z / k[1] / (2 * t.ZH) + .5) * (b[3] - b[2])) / 100], k, Z: t.ZH };
+}
+export function catTang(t, f, gia) {       // f = 0: bỏ cắt; tòa đang chọn: t.toa ('B' | 'A')
+  if (t.mc) { t.mc.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.isSprite) o.material.map.dispose(); o.material.dispose() } }); t.mc.parent.remove(t.mc); t.mc = null } t.tam = null;
+  const toa = t.toa || 'B'; t.cat.constant = t.catA.constant = 1e4; t.lbB.visible = t.lbA.visible = true;
+  t.r.shadowMap.needsUpdate = true; t.NN ||= NhanNgoai.tao(t.box, { chon: ma => { const d = canTang(t, t.fN).find(d => d.ma === ma); if (d) t.onNhan(d) } }); t.fN = f; if (!f) { t.NN.dat('', null); return } const nc = [];
+  const K = khungCat(t, toa, f); K.cat.constant = f * FH - .3; K.lb.visible = false;
+  const G = t.mc = new THREE.Group(), y = f * FH - .2; t.yN = y + .1; K.G.add(G); t.tam = [];
+  const tex = K.img ? (anh[K.img] ||= anhXam(K.img, t)) : null;
+  const tam = (pts, yy, mau, op = 1) => { const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))), p = g.attributes.position, q = g.attributes.uv; if (tex) for (let i = 0; i < p.count; i++) q.setXY(i, ...K.uv(p.getX(i), -p.getY(i))); g.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, color: mau, toneMapped: false, fog: false, transparent: op < 1, opacity: op })); m.position.y = yy; G.add(m); return m };
+  const X = LEN / 2 * K.k[0], Z = K.Z * K.k[1];
+  // sàn cắt phủ kín mép khung đồng, lan can, ban công (chỗ thân tòa bị cắt), để mặt bằng nằm khít trong thân tòa
+  const san = new THREE.Mesh(new THREE.BoxGeometry(LEN + 3.6, .5, 2 * K.Z + 3.4), new THREE.MeshStandardMaterial({ color: 0x86624e, roughness: .5, metalness: .15, envMapIntensity: .8 })); san.position.y = y - .27; san.receiveShadow = true; G.add(san);
+  const vien = new THREE.Mesh(new THREE.BoxGeometry(LEN + 3.7, .14, 2 * K.Z + 3.5), new THREE.MeshStandardMaterial({ color: 0x5a4034, roughness: .6 })); vien.position.y = y - .58; G.add(vien);
+  tam([[-X, -Z], [X, -Z], [X, Z], [-X, Z]], y, tex ? 0xffffff : 0xeeebe4);
+  for (const d of canTang(t, f, toa)) { const m = tam(d.pts, y + .06, { con: 0x7fe0a6, check: 0xffd566 }[d.st] ?? (tex ? 0xe6e4df : 0xf7f5f0)); m.userData = d; t.tam.push(m);
     const v = [...d.pts, d.pts[0]].map(([x, z]) => new THREE.Vector3(x, y + .14, z)), hot = d.st === 'con' || d.st === 'check'; G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(v), new THREE.LineBasicMaterial({ color: hot ? 0x0b6b39 : 0x5a5148, toneMapped: false })));
-    const g = hot && gia(d.ma), n = d.net ? String(d.net).replace('.', ',') + ' m²</i><i>' : ''; nc.push({ ma: d.ma, ten: d.ma.slice(9), phu: n + (g || (d.st === 'ban' ? 'Đã bán' : d.l.split(' ')[0])), tt: d.st === 'na' ? '' : d.st, uu: { con: 5, check: 4 }[d.st] || 1, p: d.pts }) }
+    const g = hot && gia(d.ma), n = d.net ? String(d.net).replace('.', ',') + ' m²</i><i>' : ''; nc.push({ ma: d.ma, ten: d.ma.split('-').pop(), phu: n + (g || (d.st === 'ban' ? 'Đã bán' : d.l === 'Căn hộ' ? '' : String(d.l).split(' ')[0])), tt: d.st === 'na' ? '' : d.st, uu: { con: 5, check: 4 }[d.st] || 1, p: d.pts }) }
   t.NN.dat(++lanN, nc, [[[-X, -Z], [X, -Z], [X, Z], [-X, Z]]]);
 }
 // mã căn, giá nằm ngoài mép tòa, có đường gióng vào căn
