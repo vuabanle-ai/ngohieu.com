@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "15:11 24/12/2026",
+"updated": "15:16 24/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2124,8 +2124,7 @@
 "PB-160": {
 "src": [
 "5S",
-"Mayhomes",
-"VSL"
+"Mayhomes"
 ],
 "loai": "Shophouse",
 "dt": "155.0",
@@ -8336,8 +8335,8 @@
 "tcbg": "Thô",
 "huong": "View vườn hoa",
 "bg": {
-"tts": 21357000000,
-"vay": 24000000000
+"tts": 26246001271,
+"vay": 29372494641
 },
 "why": "bảng hàng ghi Check admin"
 },
