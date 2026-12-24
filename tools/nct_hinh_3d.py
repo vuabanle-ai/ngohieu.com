@@ -90,7 +90,7 @@ M828b = M828[:2] + [round(M828[2] - M828[0] * DX, 6)] + M828[3:5] + [round(M828[
 LOAI = {'CH02': '1PN', 'CH03': '1PN', 'CH06': '1PN', 'CH08A': '1PN', 'CH12': '1PN', 'CH12A': '1PN', 'CH01': '2PN', 'CH05': '2PN', 'CH05A': '2PN',
         'CH08': '3PN', 'CH11': '3PN', 'CH15': '3PN', 'CH15A': '3PN'}
 dat = lambda P, m: {k: [ap(m, *q) for q in p] for k, p in P.items()}
-U67, U828a, U828b = dat(P67, M67), dat(P828, M828), dat(P828, M828b)
+U67, U828a = dat(P67, M67), dat(P828, M828); U828b = U828a   # tầng trên căn thông tầng: cùng vị trí, chỉ ảnh lệch DX (M828b)
 o67 = [{'c': k, 'l': LOAI[k], 'p': p} for k, p in U67.items() if k != 'vien']
 oDL = lambda U, ch=None: [{'c': k, 'l': 'Duplex', 'p': p} for k, p in U.items() if k != 'vien' and (ch is None or k in ch)]
 op = lambda m: {'w': 1530, 'h': 1077, 'm': m}
