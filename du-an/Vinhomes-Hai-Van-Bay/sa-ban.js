@@ -400,6 +400,7 @@ function select(L, fly) {
   }
   $('cRows').innerHTML = html;
   extras(L, q);
+  window.anhCan && window.anhCan(L);
   $('card').classList.add('show');
   if (fly) flyTo(L.cx, L.cz, 260, .9, controls.getAzimuthalAngle());
 }

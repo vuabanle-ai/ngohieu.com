@@ -1,6 +1,61 @@
 {
  "phoi_canh": [
   {
+   "ten": "Tổng thể Vinhomes Hải Vân Bay",
+   "anh": "pc/tong-the-nho.webp",
+   "tai": "pc/tong-the.jpg"
+  },
+  {
+   "ten": "Vịnh Mây và bờ biển Đảo Ngọc",
+   "anh": "pc/dao-ngoc-vinh-may-nho.webp",
+   "tai": "pc/dao-ngoc-vinh-may.jpg"
+  },
+  {
+   "ten": "Vịnh Mây hướng về Đảo Ngọc",
+   "anh": "pc/vinh-may-dao-ngoc-nho.webp",
+   "tai": "pc/vinh-may-dao-ngoc.jpg"
+  },
+  {
+   "ten": "Tổng thể khu Bạch Vân",
+   "anh": "pc/tong-the-bach-van-nho.webp",
+   "tai": "pc/tong-the-bach-van.jpg"
+  },
+  {
+   "ten": "Bạch Vân nhìn ra biển",
+   "anh": "pc/bach-van-view-bien-nho.webp",
+   "tai": "pc/bach-van-view-bien.jpg"
+  },
+  {
+   "ten": "Bạch Vân · kiến trúc Đông Dương",
+   "anh": "pc/bv-dong-duong-nho.webp",
+   "tai": "pc/bv-dong-duong.jpg"
+  },
+  {
+   "ten": "Bạch Vân · kiến trúc Nhật",
+   "anh": "pc/bv-nhat-nho.webp",
+   "tai": "pc/bv-nhat.jpg"
+  },
+  {
+   "ten": "Bạch Vân · dãy nhà view suối",
+   "anh": "pc/bv-view-suoi-nho.webp",
+   "tai": "pc/bv-view-suoi.jpg"
+  },
+  {
+   "ten": "Bạch Vân · hồ cảnh quan và cầu",
+   "anh": "pc/bv-view-suoi-2-nho.webp",
+   "tai": "pc/bv-view-suoi-2.jpg"
+  },
+  {
+   "ten": "Nội thất phòng ngủ view biển",
+   "anh": "pc/noi-that-1-nho.webp",
+   "tai": "pc/noi-that-1.jpg"
+  },
+  {
+   "ten": "Nội thất phòng khách view biển",
+   "anh": "pc/noi-that-2-nho.webp",
+   "tai": "pc/noi-that-2.jpg"
+  },
+  {
    "ten": "Phối cảnh dự án",
    "anh": "anh-dao-ngoc.jpg",
    "tai": "anh-dao-ngoc.jpg"
