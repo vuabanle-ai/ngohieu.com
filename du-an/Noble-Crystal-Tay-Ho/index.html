@@ -18,76 +18,24 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
-#stage{background:#0d1a24;touch-action:none;cursor:grab;user-select:none}
-#stage.keo{cursor:grabbing}
-#mbg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-#mbg img{display:block;width:100%;height:auto;pointer-events:none}
-#ve{position:absolute;inset:0;z-index:1;background:#0d1a24}
-#stage.mb #ve{display:none}#stage:not(.mb) #mbg{display:none}#stage:not(.mb){cursor:default}
-#ve .leaflet-marker-icon{background:none;border:0}
-#ve .toa{position:absolute}
-#ve.gon .toa{font-size:11.5px;padding:5px 8px;border-width:1.5px}
-#ve.gon .toa:not(.ban) .ten{display:none}
-#ve.gon .duong{font-size:10.5px}
-.duong{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font:600 12px/1 "Be Vietnam Pro",system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
-.nut button[aria-pressed=true]{background:#1d2023;color:#fff}
-#tang{position:absolute;right:12px;top:150px;bottom:64px;z-index:5;width:58px;display:none;flex-direction:column;background:rgba(255,255,255,.95);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);overflow:hidden}
-#stage.mb #tang{display:flex}
-#tang b{font-size:11px;text-align:center;padding:6px 2px 4px;color:#5c6166;border-bottom:1px solid #e3e5e7}
-#tang div{overflow-y:auto;flex:1;display:flex;flex-direction:column;padding:3px}
-#tang button{border:0;background:none;border-radius:7px;min-height:26px;font-size:12.5px;font-weight:600;color:#9aa0a6;flex:none}
-#tang button.co{color:#1d2023;background:#f1f2f3}
-#tang button.co::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e31b23;margin-left:3px;vertical-align:2px}
-#tang button[aria-pressed=true]{background:#e31b23;color:#fff}#tang button[aria-pressed=true]::after{background:#fff}
-#tangTb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:#fff;border-radius:14px;padding:14px 16px;max-width:min(360px,calc(100% - 100px));box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14.5px}
-#canDs{position:absolute;left:12px;right:84px;bottom:12px;z-index:6;display:none;gap:6px;overflow-x:auto;padding:6px;background:rgba(255,255,255,.95);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);scrollbar-width:thin}
-#stage.mb.co-can #canDs{display:flex}#stage.mb.co-can .chu{display:none}
-#canDs button{flex:none;border:1px solid #d9dbdd;background:#fff;border-radius:9px;padding:5px 9px;text-align:left;line-height:1.25;font-size:12.5px}
-#canDs button b{display:block;color:#e31b23;font-size:13px}#canDs button:hover{border-color:#e31b23}
-.bcan{width:100%;border-collapse:collapse;font-size:14px}.bcan th,.bcan td{border-bottom:1px solid #e3e5e7;padding:6px 8px;text-align:left;vertical-align:top}.bcan th{background:#f4f5f6;font-weight:600}
-.bcan td:nth-child(n+3){white-space:nowrap}.bcan button{border:0;background:none;color:#e31b23;font-weight:600;padding:0;text-decoration:underline}
-.cuon{overflow-x:auto}
-@media(max-width:700px){#canDs{right:66px;bottom:64px}}
-#tangTb[hidden]{display:none}#tangTb h3{margin:0 0 6px;font-size:18px;color:#e31b23}#tangTb p{margin:0 0 10px}#tangTb button{border:0;border-radius:9px;background:#1d2023;color:#fff;padding:8px 14px;font-weight:600}
-.tenTang{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:5;background:rgba(29,32,35,.86);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;white-space:nowrap;display:none}
-#stage.mb .tenTang{display:block}
-.op{position:absolute;left:12px;top:150px;z-index:5;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border-radius:12px;padding:6px 10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:13px;font-weight:600}
-#stage.mb .op{display:none}
-.op label{display:flex;align-items:center;gap:6px;cursor:pointer}.op input[type=range]{width:110px;accent-color:#e31b23}
-.op-anh{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none!important;max-height:none!important}
-@media(max-width:700px){.op{top:auto;bottom:16px;left:12px}.op input[type=range]{width:80px}}
-@media(max-width:700px){#tang{top:190px;width:50px}.tenTang{top:auto;bottom:70px}}
-.toa{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:999px;background:rgba(29,32,35,.82);color:#fff;font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:7px 11px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.45)}
-.toa.ban{background:var(--mr);animation:nhay 1.8s ease-in-out infinite}
-.toa[aria-pressed=true]{outline:3px solid #ffd23f;outline-offset:2px}
-@keyframes nhay{50%{box-shadow:0 0 0 8px rgba(227,27,35,.25),0 3px 12px rgba(0,0,0,.45)}}
-@media(prefers-reduced-motion:reduce){.toa.ban{animation:none}}
-.top{position:absolute;left:12px;right:12px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}
-.top>*{pointer-events:auto}
-.brand{background:var(--mr);color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}
-.brand b{display:block;font-size:19px;font-weight:800}.brand span{font-size:12px;opacity:.9}
-.nut{display:flex;gap:6px;background:rgba(255,255,255,.94);border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
-.nut button,.nut a{border:0;background:none;border-radius:10px;padding:0 12px;min-height:38px;font-weight:600;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;color:#1d2023;text-decoration:none}
-.nut button:hover,.nut a:hover{background:#eceef0}
-.chu{position:absolute;left:12px;bottom:12px;z-index:5;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;font-size:13px;max-width:min(430px,calc(100% - 24px));box-shadow:0 6px 20px rgba(0,0,0,.15)}
-.chu i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
-@media(max-width:700px){.brand b{font-size:16px}.nut button,.nut a{padding:0 9px;font-size:13px}.chu{display:none}}
 .tq .mk h2{color:#1d2023}
 .tq .nhan{display:inline-block;background:var(--mr);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;margin:0 0 6px}
 .tq .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 28px;list-style:none;margin:0;padding:0}
 .tq .luoi li{border-top:1px solid var(--line);padding:7px 0}
 .tq .luoi li b{color:var(--mr);margin-right:6px}
 .tq .cho{border:1px dashed #b9bdc1;border-radius:10px;padding:12px 14px;background:#fafafa}
+.bcan{width:100%;border-collapse:collapse;font-size:14px}.bcan th,.bcan td{border-bottom:1px solid #e3e5e7;padding:6px 8px;text-align:left;vertical-align:top}.bcan th{background:#f4f5f6;font-weight:600}
+.bcan td:nth-child(n+3){white-space:nowrap}.bcan button{border:0;background:none;color:#e31b23;font-weight:600;padding:0;text-decoration:underline}
+.cuon{overflow-x:auto}
 #xem{position:fixed;inset:0;z-index:2000;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:16px}
 #xem[hidden]{display:none}
 #xem img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain}
 #xem button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1}
 #xem p{position:absolute;left:16px;bottom:10px;right:16px;margin:0;color:#fff;font-size:14px;text-align:center}
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="/assets/thong-tin.css?v=3">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
-<style id="tang-trai">/* cột tầng bên trái (anh Hiếu yêu cầu 23/12/2026) */#tang{left:12px!important;right:auto!important}.op,.chu{left:80px!important}@media(max-width:700px){.op,.chu{left:70px!important}}</style>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/Noble-Crystal-Tay-Ho/">
@@ -101,25 +49,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body class="bc bc-a">
 <!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Noble Crystal Tây Hồ</h1><!-- /SEO -->
-<div class="bc-san" id="stage" data-che="ve" aria-label="Tổng mặt bằng Noble Crystal Tây Hồ">
-<div id="ve" aria-label="Ảnh vệ tinh vị trí dự án"></div>
-<div id="mbg"><img id="mbImg" src="https://crystaltayho.noblex.vn/wp-content/themes/theme-custom/asset/img/ground1new.png" width="4961" height="2312" alt="Tổng mặt bằng kiến trúc cảnh quan Noble Crystal Tay Ho WorldHotels Residences, 5 tòa S1 đến S5" referrerpolicy="no-referrer" draggable="false"></div>
+<div class="bc-san" id="stage" aria-label="Sa bàn 3D Noble Crystal Tây Hồ trên ảnh vệ tinh">
 <header class="top">
- <div class="brand"><b>NOBLE CRYSTAL TÂY HỒ</b><span>WorldHotels Residences · Ciputra, Tây Hồ Tây</span></div>
- <nav class="nut" aria-label="Công cụ sa bàn">
-  <button type="button" id="bVe" aria-pressed="true">Vệ tinh</button>
-  <button type="button" id="bVua" aria-pressed="false">Mặt bằng</button>
-  <button type="button" id="bS5">Tòa S5 đang bán</button>
-  <a href="https://crystaltayho.noble.vn/vr-360/" target="_blank" rel="noopener">Tham quan 360°</a>
- </nav>
+ <div class="brand"><b>NOBLE CRYSTAL TÂY HỒ</b><span>WorldHotels Residences · Ciputra · 5 tòa 40 tầng</span></div>
 </header>
-<div class="op" id="op"><label><input type="checkbox" id="opBat" checked> Ốp mặt bằng</label><input type="range" id="opDo" min="0" max="100" value="85" aria-label="Độ đậm mặt bằng ốp"></div>
-<div class="tenTang" id="tenTang">Tổng mặt bằng</div>
-<div id="tang" aria-label="Chọn tầng"><b>Tầng</b><div id="tangDs"></div></div>
-<div id="canDs" aria-label="Mẫu căn của tầng đang xem"></div>
-<div id="tangTb" hidden role="dialog" aria-live="polite"><h3 id="tbTen"></h3><p id="tbChu"></p><button type="button" id="tbX">Đã hiểu</button></div>
-<div class="chu"><i style="background:#e31b23"></i>Tòa đang mở bán · <i style="background:#1d2023;border:1px solid #fff"></i>Tòa khác · <i style="background:none;border:2px dashed #e31b23;border-radius:2px"></i>Ranh dự án · Bấm tòa để xem thông tin.</div>
-<div class="bc-tom" id="tom" hidden role="dialog" aria-live="polite" aria-label="Tòa đang chọn"><div class="d"><b id="tomTen"></b><button type="button" id="tomX" aria-label="Đóng">×</button></div><span class="t" id="tomLoai"></span><dl id="tomDl"></dl><button type="button" class="x" id="tomDi">Xem thông tin dự án</button></div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div class="bc-tt">
@@ -232,131 +165,49 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 </div>
 <div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>
-<script>
-(() => {
- const $ = id => document.getElementById(id), st = $('stage'), mb = $('mbg'), im = $('mbImg');
- let W = 4961, H = 2312;
- // Vị trí 5 tòa trên tổng mặt bằng chủ đầu tư (tỉ lệ theo chiều ngang, chiều dọc ảnh)
- const TOA = [
-  { m: 'S5', ten: 'Sol Crystal', x: .153, y: .385, ban: 1 },
-  { m: 'S4', ten: 'Stella', x: .321, y: .385 },
-  { m: 'S3', ten: 'Aura', x: .517, y: .385 },
-  { m: 'S2', ten: 'Lumina', x: .733, y: .385 },
-  { m: 'S1', ten: 'Luna', x: .917, y: .385 } ];
- const TD = { S1: 'Đã cất nóc', S2: 'Đã cất nóc', S3: 'Đã cất nóc', S4: 'Tới tầng 38 (9/2026)', S5: 'Đã cất nóc' };
- // Toạ độ dò trên ảnh vệ tinh Esri (z18): ranh dự án, 5 tòa theo thứ tự trên tổng mặt bằng chủ đầu tư, tên đường theo tổng mặt bằng
- const VIEN = [[21.0852929, 105.8011445], [21.0849137, 105.8051511], [21.0836856, 105.8051269], [21.0838571, 105.8011445]];
- const VT = { S5: [21.0850085, 105.8017397], S4: [21.085031, 105.8024171], S3: [21.0849769, 105.8032881], S2: [21.0849317, 105.804135], S1: [21.0848053, 105.804885] };
- const DUONG = [['Đại lộ 40m', [21.0848414, 105.8054415]], ['Đường Nguyễn Văn Huyên kéo dài', [21.0845344, 105.8009896]]];
- let k = 1, tx = 0, ty = 0, kMin = 1, che = 've', map = null;
- const ap = () => { mb.style.transform = `translate(${tx}px,${ty}px) scale(${k})` };
- const gioi = () => { const r = st.getBoundingClientRect(), w = W / W * r.width; // ảnh dựng theo bề rộng khung
-  const iw = r.width * k, ih = r.width * H / W * k;
-  tx = iw <= r.width ? (r.width - iw) / 2 : Math.min(0, Math.max(r.width - iw, tx));
-  ty = ih <= r.height ? (r.height - ih) / 2 : Math.min(0, Math.max(r.height - ih, ty)) };
- const vua = () => { const r = st.getBoundingClientRect(); mb.style.width = r.width + 'px';
-  const ih = r.width * H / W; kMin = Math.min(1, r.height / ih) ; k = Math.max(kMin, Math.min(r.height * 0.98 / ih, 1)); if (r.width < 700) k = Math.max(k, r.height / ih * .9); tx = ty = 0; gioi(); ap() };
- const phong = (f, cx, cy) => { const k2 = Math.min(8, Math.max(kMin, k * f)); tx = cx - (cx - tx) * k2 / k; ty = cy - (cy - ty) * k2 / k; k = k2; gioi(); ap() };
- const toi = (x, y, kk) => { const r = st.getBoundingClientRect(); k = kk; tx = r.width / 2 - x * r.width * k; ty = r.height / 2 - y * r.width * H / W * k; gioi(); ap() };
- // nút tòa
- TOA.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'toa' + (t.ban ? ' ban' : ''); b.style.left = t.x * 100 + '%'; b.style.top = t.y * 100 + '%';
-  b.textContent = t.m + ' · ' + t.ten; b.setAttribute('aria-pressed', 'false'); b.onclick = e => { e.stopPropagation(); chon(t, b) }; t.b = b; mb.append(b) });
- const chon = (t, b) => { TOA.forEach(o => { o.b.setAttribute('aria-pressed', o === t); if (o.v) o.v.setAttribute('aria-pressed', o === t) }); $('tomTen').textContent = 'Tòa ' + t.m + ' – ' + t.ten;
-  $('tomLoai').textContent = t.ban ? 'Đang mở bán' : 'Noble Crystal Tây Hồ';
-  $('tomDl').innerHTML = `<dt>Chiều cao</dt><dd>40 tầng</dd><dt>Tiến độ</dt><dd>${TD[t.m]}</dd><dt>Bảng hàng</dt><dd>${t.ban ? 'Đang cập nhật' : 'Chưa mở bán'}</dd>`;
-  $('tomDi').textContent = t.ban ? 'Xem quỹ căn tòa S5' : 'Xem thông tin dự án'; $('tomDi').onclick = () => document.getElementById(t.ban ? 'quy-can' : 'mat-bang').scrollIntoView({ block: 'start' });
-  $('tom').hidden = false };
- $('tomX').onclick = () => { $('tom').hidden = true; TOA.forEach(o => { o.b.setAttribute('aria-pressed', 'false'); if (o.v) o.v.setAttribute('aria-pressed', 'false') }) };
- const datChe = c => { che = c; st.classList.toggle('mb', c === 'mb'); $('bVe').setAttribute('aria-pressed', c === 've'); $('bVua').setAttribute('aria-pressed', c === 'mb');
-  if (c === 'mb') vua(); else moVe() };
- let tuDi = false; // khách đã tự kéo, phóng thì không tự canh lại
- const vuaVe = () => { if (!map) return; map.invalidateSize(); const r = $('ve').getBoundingClientRect(), hep = r.width < 700;
-  // điện thoại: chừa chỗ thanh tiêu đề phía trên và thẻ tòa phía dưới
-  map.fitBounds(VIEN, { paddingTopLeft: hep ? [14, 150] : [90, 110], paddingBottomRight: hep ? [14, 60] : [90, 90], maxZoom: 18 }); tuDi = false; gon() };
- const gon = () => { if (map) $('ve').classList.toggle('gon', $('ve').getBoundingClientRect().width < 700 || map.getZoom() < 17.5) };
- const moVe = async () => { if (map) { map.invalidateSize(); return }
-  if (!window.L) await new Promise((ok, loi) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = ok; sc.onerror = loi; document.head.append(sc) });
-  const { lopVeTinh } = await import('/assets/mat-nuoc.js?v=17');
-  map = L.map('ve', { zoomControl: false, attributionControl: true, minZoom: 13, maxZoom: 20, zoomSnap: .25 });
-  L.control.zoom({ position: 'bottomright' }).addTo(map);
-  vuaVe(); map.on('zoomend', gon); map.on('dragstart', () => tuDi = true); map.on('zoomstart', e => { if (e.originalEvent || tuDi) tuDi = true });
-  new ResizeObserver(() => { if (che === 've') { if (tuDi) map.invalidateSize(); else vuaVe() } }).observe($('ve')); setTimeout(vuaVe, 400);
-  lopVeTinh(L, 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, maxZoom: 20, attribution: 'Ảnh vệ tinh © Esri, Maxar, Earthstar Geographics' }).addTo(map);
-  // Ốp tổng mặt bằng chủ đầu tư lên ảnh vệ tinh: 4 góc khu đất trên ảnh gốc (px) khớp 4 góc VIEN (TB, ĐB, ĐN, TN)
-  const OP = { src: G + 'ground1new.png', goc: [[446, 558], [4754, 558], [4754, 1943], [446, 1943]] };
-  const giai = (A, b) => { const n = b.length; for (let i = 0; i < n; i++) { let m = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r; [A[i], A[m]] = [A[m], A[i]]; [b[i], b[m]] = [b[m], b[i]];
-    for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i] } }
-   const x = Array(n); for (let i = n - 1; i >= 0; i--) { let t = b[i]; for (let c = i + 1; c < n; c++) t -= A[i][c] * x[c]; x[i] = t / A[i][i] } return x };
-  const dongNhat = (S, D) => { const A = [], b = []; S.forEach(([x, y], i) => { const [u, v] = D[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v) }); return giai(A, b).concat(1) };
-  const LopOp = L.Layer.extend({ onAdd(m) { this.e = L.DomUtil.create('img', 'op-anh leaflet-zoom-hide', m.getPanes().overlayPane); this.e.referrerPolicy = 'no-referrer'; this.e.alt = '';
-    this.e.style.clipPath = 'polygon(' + OP.goc.map(([x, y]) => x + 'px ' + y + 'px').join(',') + ')'; this.e.onload = () => this.ve(); this.e.src = OP.src; m.on('zoomend viewreset', this.ve, this); this.ve() },
-   onRemove(m) { this.e.remove(); m.off('zoomend viewreset', this.ve, this) },
-   ve() { if (!this.e.naturalWidth) return; const D = VIEN.map(p => { const q = this._map.latLngToLayerPoint(p); return [q.x, q.y] }), h = dongNhat(OP.goc, D);
-    this.e.style.transform = `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})` },
-   doDam(o) { this.e.style.opacity = o } });
-  const op = new LopOp().addTo(map); const doOp = () => op.doDam($('opDo').value / 100); doOp();
-  $('opDo').oninput = doOp; $('opBat').onchange = e => { e.target.checked ? op.addTo(map) : op.remove(); if (e.target.checked) setTimeout(doOp, 0); $('opDo').disabled = !e.target.checked };
-  L.polygon(VIEN, { color: '#e31b23', weight: 3, dashArray: '8 6', fillColor: '#e31b23', fillOpacity: .07, interactive: false }).addTo(map);
-  DUONG.forEach(([ten, p]) => L.marker(p, { interactive: false, icon: L.divIcon({ className: '', iconSize: null, html: `<span class="duong">${ten}</span>` }) }).addTo(map));
-  TOA.forEach(t => { const m = L.marker(VT[t.m], { icon: L.divIcon({ className: '', iconSize: null, html: `<button type="button" class="toa${t.ban ? ' ban' : ''}" aria-pressed="false" aria-label="Tòa ${t.m} ${t.ten}"><b>${t.m}</b><span class="ten"> · ${t.ten}</span></button>` }) }).addTo(map);
-   m.on('click', () => chon(t)); t.v = m.getElement() && m.getElement().querySelector('button') }) };
- // Mặt bằng tầng gốc của chủ đầu tư (crystaltayho.noblex.vn): chỉ có các tầng tiện ích; tầng căn hộ chưa có bản vẽ
- const G = 'https://crystaltayho.noblex.vn/wp-content/themes/theme-custom/asset/img/';
- const MBT = { 0: ['Tổng mặt bằng', G + 'ground1new.png'], 4: ['Tầng 4 · Thương mại dịch vụ', G + 'ground2.jpg'], 5: ['Tầng 5 · Thương mại dịch vụ', G + 'ground3.jpg'],
-  20: ['Tầng 20 · Clubhouse', G + 'ground4.jpg'], 39: ['Tầng 39 · Tổ hợp nghỉ dưỡng', G + 'ground5.jpg'], 40: ['Tầng 40 · Sky bar, hồ bơi vô cực', G + 'ground6.jpg'] };
- // Mặt bằng tầng căn hộ tòa S5 (bản vẽ chủ đầu tư, đăng trên trang phân phối dự án) theo nhóm tầng
- const MS = 'https://noblecrystaltayhociputra.com/wp-content/uploads/2024/07/mat-bang-du-an-noble-crystal-tay-ho-toa-sol-tang-';
- const NHOM = { '67': ['Tầng 6 – 7 · Căn hộ 1 mặt sàn', MS + '6-7.jpg'], '828': ['Tầng 8 – 28 · Sky villa thông tầng', MS + '8-28.jpg'], '2936': ['Tầng 29 – 36 · Sky villa thông tầng', MS + '29-36.jpg'], '3738': ['Tầng 37 – 38 · Sky villa, penthouse', MS + '37-38.jpg'] };
- const nhomTang = n => n === 6 || n === 7 ? '67' : n >= 8 && n <= 28 && n !== 20 ? '828' : n >= 29 && n <= 36 ? '2936' : n === 37 || n === 38 ? '3738' : null;
- // Thông số từng mẫu căn tòa S5: chép đúng bảng thông số chủ đầu tư (DT tim tường tt, thông thủy th; căn thông tầng ghi tầng 1, tầng 2; so = tổng số căn của mẫu)
- const CAN = [{"v":"67","m":"S5-CH02","l":"1 ngủ","tt":[82.9],"th":[75.8],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch02-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH03","l":"1 ngủ","tt":[82.9],"th":[76.3],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch03-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH06","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch06-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH08A","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch08a-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH12","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch12-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH12A","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch12a-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH01","l":"2 ngủ","tt":[104.2],"th":[93.5],"tong":null,"so":2,"a":"2025/12/layout-can-ho-2pn-ch01-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH05","l":"2 ngủ","tt":[93.0],"th":[81.7],"tong":null,"so":2,"a":"2025/12/layout-can-ho-2pn-ch05-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH05A","l":"2 ngủ","tt":[116.8],"th":[106.3],"tong":null,"so":2,"a":"2025/12/layout-can-ho-2pn-ch05a-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH08","l":"3 ngủ","tt":[163.8],"th":[148.5],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch08-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH11","l":"3 ngủ","tt":[163.8],"th":[148.5],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch11-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH15","l":"3 ngủ, bể bơi","tt":[200.5],"th":[186.1],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch15-tang-6-7-toa-s5-noble-crystal-tay-ho-co-be-boi-1.jpg"},{"v":"67","m":"S5-CH15A","l":"3 ngủ, bể bơi","tt":[190.7],"th":[176.9],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch15a-tang-6-7-toa-s5-noble-crystal-tay-ho-co-be-boi.jpg"},{"v":"828","m":"S5-DL01","l":"Duplex 3 ngủ","tt":[104.2,80.5],"th":[93.5,68.0],"tong":161.5,"so":10,"a":"2025/12/layout-duplex-3pn-dl01-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL02","l":"Duplex 3 ngủ","tt":[82.9,63.8],"th":[75.8,55.8],"tong":131.6,"so":10,"a":"2025/12/layout-duplex-3pn-dl02-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL03","l":"Duplex 3 ngủ","tt":[82.9,63.6],"th":[76.3,55.9],"tong":132.2,"so":10,"a":"2025/12/layout-duplex-3pn-dl03-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL05","l":"Duplex 3 ngủ","tt":[92.9,81.1],"th":[81.9,68.9],"tong":150.8,"so":10,"a":"2025/12/layout-duplex-3pn-dl05-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL06","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl06-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL08A","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl08a-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL08","l":"Duplex 3 ngủ","tt":[82.8,76.9],"th":[76.6,67.2],"tong":143.8,"so":10,"a":"2025/12/layout-duplex-3pn-dl08-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL09","l":"Duplex 3 ngủ","tt":[80.3,105.6],"th":[72.1,91.4],"tong":163.5,"so":10,"a":"2025/12/layout-duplex-3pn-dl09-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL10","l":"Duplex 3 ngủ","tt":[80.3,100.3],"th":[72.1,85.5],"tong":157.6,"so":10,"a":"2025/12/phoi-canh-boc-mai-3d-tang-1-duplex-3pn-dl10-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL11","l":"Duplex 3 ngủ","tt":[82.8,76.9],"th":[76.6,67.2],"tong":143.8,"so":10,"a":"2025/12/phoi-canh-boc-mai-3d-tang-1-duplex-3pn-dl11-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL12","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl12-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL12A","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl12a-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL05A","l":"Duplex 4 ngủ","tt":[116.8,103.7],"th":[106.7,90.4],"tong":197.1,"so":10,"a":"2025/12/layout-duplex-4pn-dl05a-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL15A","l":"Duplex 4 ngủ, bể bơi","tt":[190.7,125.6],"th":[177.1,111.5],"tong":288.6,"so":10,"a":"2025/12/layout-duplex-4pn-dl15a-tang-8-28-toa-s5-noble-crystal-tay-ho-co-be-boi.jpg"},{"v":"828","m":"S5-DL15","l":"Duplex 4 ngủ, bể bơi","tt":[199.9,112.6],"th":[186.1,98.9],"tong":285.0,"so":10,"a":"2025/12/layout-duplex-4pn-dl15-tang-8-28-toa-s5-noble-crystal-tay-ho-co-be-boi.jpg"},{"v":"2936","m":"S5-DL01","l":"Duplex 3 ngủ","tt":[104.2,80.5],"th":[93.8,68.3],"tong":162.1,"so":4,"a":"2025/12/layout-duplex-3pn-dl01-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL02","l":"Duplex 3 ngủ","tt":[82.9,63.8],"th":[75.9,55.8],"tong":131.7,"so":4,"a":"2025/12/layout-duplex-3pn-dl02-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL03","l":"Duplex 3 ngủ","tt":[82.8,63.4],"th":[76.4,56.0],"tong":132.4,"so":4,"a":"2025/12/layout-duplex-3pn-dl03-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL05","l":"Duplex 3 ngủ","tt":[92.9,80.1],"th":[82.0,68.2],"tong":150.2,"so":4,"a":"2025/12/layout-duplex-3pn-dl05-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL06","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":4,"a":"2025/12/layout-duplex-3pn-dl06-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL08A","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":10,"a":"2025/12/layout-duplex-3pn-dl08a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL08","l":"Duplex 3 ngủ","tt":[82.8,75.6],"th":[76.8,67.6],"tong":144.4,"so":4,"a":"2025/12/layout-duplex-3pn-dl08-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL09","l":"Duplex 3 ngủ","tt":[80.2,105.3],"th":[72.3,91.4],"tong":163.7,"so":4,"a":"2025/12/layout-duplex-3pn-dl09-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL10","l":"Duplex 3 ngủ","tt":[80.2,100.1],"th":[72.3,85.5],"tong":157.8,"so":4,"a":"2025/12/layout-duplex-3pn-dl10-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL11","l":"Duplex 3 ngủ","tt":[82.8,75.6],"th":[76.8,67.6],"tong":144.4,"so":4,"a":"2025/12/layout-duplex-3pn-dl11-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL12","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":4,"a":"2025/12/layout-duplex-3pn-dl12-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL12A","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":4,"a":"2025/12/layout-duplex-3pn-dl12a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL05A","l":"Duplex 4 ngủ","tt":[116.9,103.8],"th":[107.1,90.8],"tong":197.9,"so":4,"a":"2025/12/layout-duplex-4pn-dl05a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL15A","l":"Duplex 4 ngủ, bể bơi","tt":[190.2,124.8],"th":[177.3,111.1],"tong":288.4,"so":4,"a":"2025/12/layout-duplex-4pn-co-be-boi-dl15a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL15","l":"Duplex 4 ngủ, bể bơi","tt":[200.3,112.8],"th":[186.6,99.4],"tong":286.0,"so":4,"a":"2025/12/layout-duplex-4pn-co-be-boi-dl15-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"3738","m":"S5-DL15","l":"Penthouse","tt":[415.4,238.0],"th":[392.2,217.3],"tong":609.5,"so":1,"a":"2025/12/mat-bang-penthouse-dl15-toa-s5-noble-crystal-tay-ho.jpg"}];
- const AC = 'https://noblecrystal.com.vn/wp-content/uploads/';
- const so1 = v => String(v.toFixed(1)).replace('.', ',');
- const dt = a => a.length > 1 ? 'T1 ' + so1(a[0]) + ' + T2 ' + so1(a[1]) + ' m²' : so1(a[0]) + ' m²';
- const xemCan = c => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: AC + c.a, ten: c.m + ' · ' + c.l + ' · thông thủy ' + (c.tong ? so1(c.tong) + ' m²' : dt(c.th)) } }));
- const veCan = v => { const d = $('canDs'); d.innerHTML = ''; st.classList.toggle('co-can', !!v); if (!v) return;
-  CAN.filter(c => c.v === v).forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${c.m}</b>${c.l}<br>TT ${c.tong ? so1(c.tong) + ' m²' : dt(c.th)}`; b.title = 'Xem mặt bằng căn ' + c.m; b.onclick = () => xemCan(c); d.append(b) }) };
- for (let n = 6; n <= 38; n++) { const g = nhomTang(n); if (g) MBT[n] = NHOM[g] }
- const loaiTang = n => n <= 5 ? 'Tầng thương mại dịch vụ (tầng 1–5)' : 'Tầng căn hộ';
- let tangDang = 0;
- const ds = $('tangDs');
- [['TMB', 0]].concat(Array.from({ length: 40 }, (_, i) => [String(40 - i), 40 - i])).forEach(([nh, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = nh; b.dataset.n = n;
-  if (MBT[n]) b.className = 'co'; b.setAttribute('aria-pressed', n === 0); b.title = MBT[n] ? MBT[n][0] : 'Tầng ' + n; b.onclick = () => chonTang(n); ds.append(b) });
- const chonTang = n => { if (!MBT[n]) { $('tbTen').textContent = 'Tầng ' + n; $('tbChu').textContent = loaiTang(n) + '. Chưa có bản vẽ gốc tầng này; sẽ cập nhật khi có. Các tầng có chấm đỏ đã có mặt bằng.'; $('tangTb').hidden = false; return }
-  $('tangTb').hidden = true; tangDang = n; ds.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));
-  $('tenTang').textContent = (nhomTang(n) ? 'Tòa S5 · Tầng ' + n + ' · ' : '') + (nhomTang(n) ? MBT[n][0].split(' · ')[1] : MBT[n][0]); veCan(nhomTang(n)); TOA.forEach(t => t.b.style.display = n ? 'none' : '');
-  if (che !== 'mb') datChe('mb');
-  const a = new Image(); a.referrerPolicy = 'no-referrer'; a.onload = () => { W = a.naturalWidth; H = a.naturalHeight; im.width = W; im.height = H; im.src = a.src; im.alt = MBT[n][0] + ' Noble Crystal Tây Hồ'; vua() }; a.src = MBT[n][1] };
- $('tbX').onclick = () => $('tangTb').hidden = true;
- $('bVe').onclick = () => { if (che === 've') vuaVe(); else datChe('ve') };
- $('bVua').onclick = () => { if (che === 'mb') vua(); else datChe('mb') };
- $('bS5').onclick = () => { const t = TOA[0]; if (che === 'mb' && tangDang) chonTang(0); if (che === 've') { if (map) { tuDi = true; map.flyTo(VT.S5, innerWidth < 700 ? 18 : 19, { duration: .8 }) } } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
- // kéo, phóng
- const tro = new Map(); let d0 = 0, k0 = 1, dich = 0;
- st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu,#tang,#tangTb,.op,#canDs')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
-  if (tro.size === 2) { const [a, b] = [...tro.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = k } });
- st.addEventListener('pointermove', e => { if (!tro.has(e.pointerId)) return; const p = tro.get(e.pointerId), r = st.getBoundingClientRect();
-  if (tro.size === 1) { tx += e.clientX - p[0]; ty += e.clientY - p[1]; dich += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); gioi(); ap() }
-  tro.set(e.pointerId, [e.clientX, e.clientY]);
-  if (tro.size === 2) { const [a, b] = [...tro.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); phong(k0 * d / d0 / k, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top) } });
- const tha = e => { tro.delete(e.pointerId); if (!tro.size) st.classList.remove('keo') };
- st.addEventListener('pointerup', tha); st.addEventListener('pointercancel', tha);
- st.addEventListener('wheel', e => { if (che !== 'mb' || !e.ctrlKey && !st.matches(':fullscreen') && Math.abs(e.deltaY) < 4) return; e.preventDefault(); const r = st.getBoundingClientRect(); phong(Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top) }, { passive: false });
- st.addEventListener('dblclick', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa')) return; const r = st.getBoundingClientRect(); phong(1.8, e.clientX - r.left, e.clientY - r.top) });
- if (im.complete) vua(); else im.addEventListener('load', vua); vua();
- addEventListener('resize', () => che === 'mb' ? vua() : map && map.invalidateSize()); document.addEventListener('fullscreenchange', () => setTimeout(() => { if (che === 'mb') vua(); else if (map) { map.invalidateSize(); vuaVe() } }, 80));
- moVe();
- // xem ảnh lớn
- const xem = $('xem');
- addEventListener('xem-anh', e => { (document.fullscreenElement || document.body).append(xem); xem.querySelector('img').src = e.detail.src; xem.querySelector('img').alt = e.detail.ten; xem.querySelector('p').textContent = e.detail.ten; xem.hidden = false });
- xem.querySelector('button').onclick = () => xem.hidden = true; xem.onclick = e => { if (e.target === xem) xem.hidden = true };
- addEventListener('keydown', e => { if (e.key === 'Escape') xem.hidden = true });
- document.querySelectorAll('.tq img').forEach(i => i.referrerPolicy = 'no-referrer');
- { const tb = $('bangCan').tBodies[0], TEN = { '67': 'Tầng 6 – 7', '828': 'Tầng 8 – 28', '2936': 'Tầng 29 – 36', '3738': 'Tầng 37 – 38' }; let v0 = '';
-  CAN.forEach(c => { if (c.v !== v0) { v0 = c.v; tb.insertAdjacentHTML('beforeend', `<tr><th colspan="6">${TEN[c.v]}</th></tr>`) }
-   const r = tb.insertRow(); r.innerHTML = `<td><b>${c.m}</b></td><td>${c.l}</td><td>${dt(c.tt)}</td><td>${c.tong ? dt(c.th) + '<br>Tổng ' + so1(c.tong) + ' m²' : dt(c.th)}</td><td>${c.so}</td><td><button type="button">Xem</button></td>`; r.querySelector('button').onclick = () => xemCan(c) }) }
-})();
+<script type="module">
+import { moTrang } from '/assets/trang-cc.js?v=30';
+// Mặt bằng tầng tòa S5 (bản vẽ chủ đầu tư đăng trên trang phân phối), tiện ích tầng 4, 5, 20, 39, 40 (crystaltayho.noblex.vn): lấy thẳng từ nguồn, không lưu bản sao.
+const MS = 'https://noblecrystaltayhociputra.com/wp-content/uploads/2024/07/mat-bang-du-an-noble-crystal-tay-ho-toa-sol-tang-', G = 'https://crystaltayho.noblex.vn/wp-content/themes/theme-custom/asset/img/';
+const MB = { '67': { anh: MS + '6-7.jpg', ap: 'tầng 6 – 7' }, '828a': { anh: MS + '8-28.jpg', ap: 'tầng 8 – 28, tầng dưới căn thông tầng (nửa trái bản vẽ)' }, '828b': { anh: MS + '8-28.jpg', ap: 'tầng 8 – 28, tầng trên căn thông tầng (nửa phải bản vẽ)' },
+ '2936a': { anh: MS + '29-36.jpg', ap: 'tầng 29 – 36, tầng dưới căn thông tầng' }, '2936b': { anh: MS + '29-36.jpg', ap: 'tầng 29 – 36, tầng trên căn thông tầng' },
+ '3738a': { anh: MS + '37-38.jpg', ap: 'tầng 37 – 38, tầng dưới' }, '3738b': { anh: MS + '37-38.jpg', ap: 'tầng 37 – 38, tầng trên' } };
+// Thông số từng mẫu căn tòa S5: chép đúng bảng thông số chủ đầu tư (noblecrystal.com.vn); tt tim tường, th thông thủy (căn thông tầng: tầng 1, tầng 2); so = tổng số căn của mẫu
+const CAN = [{"v":"67","m":"S5-CH02","l":"1 ngủ","tt":[82.9],"th":[75.8],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch02-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH03","l":"1 ngủ","tt":[82.9],"th":[76.3],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch03-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH06","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch06-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH08A","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch08a-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH12","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch12-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH12A","l":"1 ngủ","tt":[83.4],"th":[76.0],"tong":null,"so":2,"a":"2025/12/layout-can-ho-1pn-ch12a-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH01","l":"2 ngủ","tt":[104.2],"th":[93.5],"tong":null,"so":2,"a":"2025/12/layout-can-ho-2pn-ch01-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH05","l":"2 ngủ","tt":[93.0],"th":[81.7],"tong":null,"so":2,"a":"2025/12/layout-can-ho-2pn-ch05-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH05A","l":"2 ngủ","tt":[116.8],"th":[106.3],"tong":null,"so":2,"a":"2025/12/layout-can-ho-2pn-ch05a-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH08","l":"3 ngủ","tt":[163.8],"th":[148.5],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch08-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH11","l":"3 ngủ","tt":[163.8],"th":[148.5],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch11-tang-6-7-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"67","m":"S5-CH15","l":"3 ngủ, bể bơi","tt":[200.5],"th":[186.1],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch15-tang-6-7-toa-s5-noble-crystal-tay-ho-co-be-boi-1.jpg"},{"v":"67","m":"S5-CH15A","l":"3 ngủ, bể bơi","tt":[190.7],"th":[176.9],"tong":null,"so":2,"a":"2025/12/layout-can-ho-3pn-ch15a-tang-6-7-toa-s5-noble-crystal-tay-ho-co-be-boi.jpg"},{"v":"828","m":"S5-DL01","l":"Duplex 3 ngủ","tt":[104.2,80.5],"th":[93.5,68.0],"tong":161.5,"so":10,"a":"2025/12/layout-duplex-3pn-dl01-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL02","l":"Duplex 3 ngủ","tt":[82.9,63.8],"th":[75.8,55.8],"tong":131.6,"so":10,"a":"2025/12/layout-duplex-3pn-dl02-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL03","l":"Duplex 3 ngủ","tt":[82.9,63.6],"th":[76.3,55.9],"tong":132.2,"so":10,"a":"2025/12/layout-duplex-3pn-dl03-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL05","l":"Duplex 3 ngủ","tt":[92.9,81.1],"th":[81.9,68.9],"tong":150.8,"so":10,"a":"2025/12/layout-duplex-3pn-dl05-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL06","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl06-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL08A","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl08a-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL08","l":"Duplex 3 ngủ","tt":[82.8,76.9],"th":[76.6,67.2],"tong":143.8,"so":10,"a":"2025/12/layout-duplex-3pn-dl08-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL09","l":"Duplex 3 ngủ","tt":[80.3,105.6],"th":[72.1,91.4],"tong":163.5,"so":10,"a":"2025/12/layout-duplex-3pn-dl09-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL10","l":"Duplex 3 ngủ","tt":[80.3,100.3],"th":[72.1,85.5],"tong":157.6,"so":10,"a":"2025/12/phoi-canh-boc-mai-3d-tang-1-duplex-3pn-dl10-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL11","l":"Duplex 3 ngủ","tt":[82.8,76.9],"th":[76.6,67.2],"tong":143.8,"so":10,"a":"2025/12/phoi-canh-boc-mai-3d-tang-1-duplex-3pn-dl11-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL12","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl12-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL12A","l":"Duplex 3 ngủ","tt":[83.4,78.6],"th":[76.9,70.8],"tong":147.7,"so":10,"a":"2025/12/layout-duplex-3pn-dl12a-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL05A","l":"Duplex 4 ngủ","tt":[116.8,103.7],"th":[106.7,90.4],"tong":197.1,"so":10,"a":"2025/12/layout-duplex-4pn-dl05a-tang-8-28-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"828","m":"S5-DL15A","l":"Duplex 4 ngủ, bể bơi","tt":[190.7,125.6],"th":[177.1,111.5],"tong":288.6,"so":10,"a":"2025/12/layout-duplex-4pn-dl15a-tang-8-28-toa-s5-noble-crystal-tay-ho-co-be-boi.jpg"},{"v":"828","m":"S5-DL15","l":"Duplex 4 ngủ, bể bơi","tt":[199.9,112.6],"th":[186.1,98.9],"tong":285.0,"so":10,"a":"2025/12/layout-duplex-4pn-dl15-tang-8-28-toa-s5-noble-crystal-tay-ho-co-be-boi.jpg"},{"v":"2936","m":"S5-DL01","l":"Duplex 3 ngủ","tt":[104.2,80.5],"th":[93.8,68.3],"tong":162.1,"so":4,"a":"2025/12/layout-duplex-3pn-dl01-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL02","l":"Duplex 3 ngủ","tt":[82.9,63.8],"th":[75.9,55.8],"tong":131.7,"so":4,"a":"2025/12/layout-duplex-3pn-dl02-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL03","l":"Duplex 3 ngủ","tt":[82.8,63.4],"th":[76.4,56.0],"tong":132.4,"so":4,"a":"2025/12/layout-duplex-3pn-dl03-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL05","l":"Duplex 3 ngủ","tt":[92.9,80.1],"th":[82.0,68.2],"tong":150.2,"so":4,"a":"2025/12/layout-duplex-3pn-dl05-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL06","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":4,"a":"2025/12/layout-duplex-3pn-dl06-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL08A","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":10,"a":"2025/12/layout-duplex-3pn-dl08a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL08","l":"Duplex 3 ngủ","tt":[82.8,75.6],"th":[76.8,67.6],"tong":144.4,"so":4,"a":"2025/12/layout-duplex-3pn-dl08-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL09","l":"Duplex 3 ngủ","tt":[80.2,105.3],"th":[72.3,91.4],"tong":163.7,"so":4,"a":"2025/12/layout-duplex-3pn-dl09-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL10","l":"Duplex 3 ngủ","tt":[80.2,100.1],"th":[72.3,85.5],"tong":157.8,"so":4,"a":"2025/12/layout-duplex-3pn-dl10-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL11","l":"Duplex 3 ngủ","tt":[82.8,75.6],"th":[76.8,67.6],"tong":144.4,"so":4,"a":"2025/12/layout-duplex-3pn-dl11-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL12","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":4,"a":"2025/12/layout-duplex-3pn-dl12-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL12A","l":"Duplex 3 ngủ","tt":[83.5,78.8],"th":[77.3,71.2],"tong":148.5,"so":4,"a":"2025/12/layout-duplex-3pn-dl12a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL05A","l":"Duplex 4 ngủ","tt":[116.9,103.8],"th":[107.1,90.8],"tong":197.9,"so":4,"a":"2025/12/layout-duplex-4pn-dl05a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL15A","l":"Duplex 4 ngủ, bể bơi","tt":[190.2,124.8],"th":[177.3,111.1],"tong":288.4,"so":4,"a":"2025/12/layout-duplex-4pn-co-be-boi-dl15a-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"2936","m":"S5-DL15","l":"Duplex 4 ngủ, bể bơi","tt":[200.3,112.8],"th":[186.6,99.4],"tong":286.0,"so":4,"a":"2025/12/layout-duplex-4pn-co-be-boi-dl15-tang-29-36-toa-s5-noble-crystal-tay-ho.jpg"},{"v":"3738","m":"S5-DL15","l":"Penthouse","tt":[415.4,238.0],"th":[392.2,217.3],"tong":609.5,"so":1,"a":"2025/12/mat-bang-penthouse-dl15-toa-s5-noble-crystal-tay-ho.jpg"}];
+const AC = 'https://noblecrystal.com.vn/wp-content/uploads/';
+const so1 = v => v.toFixed(1).replace('.', ','), dt = a => a.length > 1 ? so1(a[0]) + ' + ' + so1(a[1]) + ' m²' : so1(a[0]) + ' m²';
+const vung = f => f <= 7 ? '67' : f <= 28 ? '828' : f <= 36 ? '2936' : '3738';
+const duoi = f => f >= 8 && f <= 19 ? f - (f % 2) : f >= 21 && f <= 36 ? f - 1 + (f % 2) : f >= 37 ? 37 : f;   // tầng dưới của căn thông tầng
+const tim = (f, c) => CAN.find(x => x.v === vung(f) && x.m === 'S5-' + c);
+const TI = { 4: [G + 'ground2.jpg', 'Tầng 4: tổ hợp thương mại dịch vụ, thông tầng tầng 4 – 5 chạy qua 5 tòa.'], 5: [G + 'ground3.jpg', 'Tầng 5: tổ hợp thương mại dịch vụ.'],
+ 20: [G + 'ground4.jpg', 'Tầng 20: clubhouse riêng từng tòa.'], 39: [G + 'ground5.jpg', 'Tầng 39: tổ hợp nghỉ dưỡng trên cao nối các tòa.'], 40: [G + 'ground6.jpg', 'Tầng 40: sky bar, vườn dạo, bể bơi trên cao.'] };
+moTrang({ hinh: 'hinh-3d.json?v=1', quy: null, dau: 'S5', TEN: { S5: 'Tòa S5 Sol Crystal' },
+ ten3d: 'Sa bàn 3D Noble Crystal Tây Hồ: tòa S5 Sol Crystal và 4 tòa S1 – S4 trên ảnh vệ tinh Ciputra',
+ ghiChu: 'Khung căn minh họa theo mặt bằng tầng chủ đầu tư; chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
+ ghiDs: 'Mẫu căn, DT thông thủy (m²) theo bảng thông số chủ đầu tư:',
+ vt: [[16, 3, -3, 4], [18, 3, -.5, 2], [19, 3, -.2, 1]],
+ can: (t, f, u, n) => { const c = tim(f, u.c), d = duoi(f);
+  return { ma: `S5-${String(d).padStart(2, '0')}-${u.c}`, l: c ? c.l : u.l, loai: u.l, sd: c ? (c.tong ? so1(c.tong) : so1(c.th[0])) : '', xd: c ? (c.tt.length > 1 ? so1(c.tt[0] + c.tt[1]) : so1(c.tt[0])) : '',
+   dsc: c ? (c.tong ? so1(c.tong) : so1(c.th[0])) + ' m²' : '',
+   dl: [['Mẫu căn', 'S5-' + u.c], ['Loại', c ? c.l : u.l], ['DT tim tường', c ? dt(c.tt) : 'Chưa có số liệu'], ['DT thông thủy', c ? (c.tong ? dt(c.th) + ' (tổng ' + so1(c.tong) + ' m²)' : dt(c.th)) : 'Chưa có số liệu'], ...(d !== f || (f >= 8 && f <= 38) ? [['Căn thông tầng', `tầng ${d} – ${d + 1}`]] : [])] } },
+ phu: c => [c.l, c.sd ? c.sd + ' m²' : ''].filter(Boolean).join('</i><i>'),
+ mb: (t, f, n) => MB[n.mb],
+ khac: (t, f) => f <= 5 ? `Tầng ${f}: tổ hợp thương mại dịch vụ (tầng 1 – 5), không có căn hộ.` : f === 20 ? 'Tầng 20: clubhouse riêng của tòa.' : f >= 39 ? `Tầng ${f}: tiện ích tầng thượng.` : `Tầng ${f} chưa có mặt bằng công bố. Trang không vẽ đoán.`,
+ khacAnh: (t, f) => TI[f] ? { anh: TI[f][0], ghi: TI[f][1] } : null });
+// bảng mẫu căn phía dưới, bấm "Xem" mở bản vẽ từng căn
+const $ = id => document.getElementById(id), xem = $('xem');
+const moXem = (src, ten) => { (document.fullscreenElement || document.body).append(xem); xem.querySelector('img').src = src; xem.querySelector('img').alt = ten; xem.querySelector('p').textContent = ten; xem.hidden = false };
+xem.querySelector('button').onclick = () => xem.hidden = true; xem.onclick = e => { if (e.target === xem) xem.hidden = true };
+addEventListener('keydown', e => { if (e.key === 'Escape') xem.hidden = true });
+{ const tb = $('bangCan').tBodies[0], TENV = { '67': 'Tầng 6 – 7', '828': 'Tầng 8 – 28', '2936': 'Tầng 29 – 36', '3738': 'Tầng 37 – 38' }; let v0 = '';
+ CAN.forEach(c => { if (c.v !== v0) { v0 = c.v; tb.insertAdjacentHTML('beforeend', `<tr><th colspan="6">${TENV[c.v]}</th></tr>`) }
+  const r = tb.insertRow(); r.innerHTML = `<td><b>${c.m}</b></td><td>${c.l}</td><td>${dt(c.tt)}</td><td>${c.tong ? dt(c.th) + '<br>Tổng ' + so1(c.tong) + ' m²' : dt(c.th)}</td><td>${c.so}</td><td><button type="button">Xem</button></td>`;
+  r.querySelector('button').onclick = () => moXem(AC + c.a, c.m + ' · ' + c.l) }) }
+document.querySelectorAll('.tq img').forEach(i => i.referrerPolicy = 'no-referrer');
 </script>
+<script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="/assets/loc-can.js?v=5"></script>
+<script src="/assets/nhan-ngoai.js?v=9"></script>
 <script src="/assets/thong-tin.js?v=2"></script>
 <script>document.querySelectorAll('.tq img').forEach(i => i.referrerPolicy = 'no-referrer')</script>
 <script src="/assets/chong-copy.js?v=1"></script>
