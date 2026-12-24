@@ -129,6 +129,7 @@ export function taoSaBan(box, H, o = {}) {
 
   // ---- ảnh tổng mặt bằng chủ đầu tư (cảnh quan, tiện ích) trải lên nền trong ranh, và khối phụ ----
   // H.nen = { anh, w, h, m: [a, b, c, d, e, f], cat?: [[x, z]…] }: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh); cắt theo `cat` hoặc ranh
+  // H.nhin = { tam: [x, z], r }: tâm và bán kính khung nhìn "Cả dự án" khi khối phụ (H.khoi) nằm ngoài các tòa có căn
   // H.khoi = [{ kieu: 'xe' | 'kinh', vien, n, h, ten?, mai?: true }]: 'xe' khối nhà xe nổi từng tầng (mai: true thì ốp H.nen lên mái),
   //          'kinh' tòa chưa mở bán dựng khối kính trong suốt, kẻ vạch từng tầng (n, h minh họa)
   const anhNen = H.nen && (() => { const t = tai.load(H.nen.anh, () => can()); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t })();
@@ -286,8 +287,8 @@ export function taoSaBan(box, H, o = {}) {
   let lechOn = false;
   const coOp = (ma, f) => { const d = T[ma] && T[ma].hop[f]; return !!(d && d.nh.op && o.anh) };   // tầng ốp bản vẽ lên sàn: trang không mở bảng bên phải, không cần lệch khung nhìn
   const lech = on => { lechOn = on; if (on) { const w = W(), h = Hh(); w > 700 ? cam.setViewOffset(w, h, w * .14, 0, w, h) : cam.setViewOffset(w, h, 0, h * .16, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
-  const tamAll = (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
-  const tamR = Math.max(...Object.values(T).map(t => Math.hypot(t.gx - tamAll[0], t.gz - tamAll[1]) + (t.r || 20)));
+  const tamAll = H.nhin ? H.nhin.tam : (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
+  const tamR = H.nhin ? H.nhin.r : Math.max(...Object.values(T).map(t => Math.hypot(t.gx - tamAll[0], t.gz - tamAll[1]) + (t.r || 20)));
   // tòa cao (trên 30 tầng): lùi xa và nhìn cao hơn theo chiều cao tòa để thấy trọn tòa
   const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1], cT = t ? yS(t.n + 1, ma) : Math.max(...Object.entries(T).map(([k, x]) => yS(x.n + 1, k)));
     const d = Math.max((gan && t ? Math.max(150, t.r * 4.6, W() > 700 ? t.r * 9.7 / (W() / Hh()) : 0) : t ? 230 : Math.max(330, tamR * 2.4)) * Math.max(1, 1.25 / (W() / Hh())), gan ? 0 : cT * (t ? 2.7 : 3.5) * Math.max(1, .9 / (W() / Hh()))), toi = new THREE.Vector3(cx, yT ?? Math.max(t ? 38 : 30, gan ? 0 : cT * .45), cz);

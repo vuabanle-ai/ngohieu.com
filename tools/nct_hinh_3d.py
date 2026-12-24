@@ -116,12 +116,14 @@ khoi = [{'kieu': 'de', 'mt': MT, 'mauMai': 0xd9d4ca, 'vien': v, 'n': 40, 'h': ro
         for ma, ten, v in (('S4', 'STELLA', hcn(640, 1143)), ('S3', 'AURA', hcn(1143, 1773)), ('S2', 'LUMINA', hcn(1773, 2290)), ('S1', 'LUNA', S1V))]
 khoi += [{'kieu': 'xe', 'mai': True, 'vien': hcn(x0, x1), 'n': 5, 'h': 5.0} for x0, x1 in ((490, 640), (2290, 2425))]
 
+_x = [q[0] for k in khoi for q in k['vien']] + [q[0] for q in U67['vien']]; _z = [q[1] for k in khoi for q in k['vien']] + [q[1] for q in U67['vien']]
+NHIN = {'tam': [round((min(_x) + max(_x)) / 2, 1), round((min(_z) + max(_z)) / 2, 1)], 'r': round(max(max(_x) - min(_x), max(_z) - min(_z)) / 2, 1)}
 H = {'tam': TAM, 'lat': round(LAT, 6), 'ranh': RANH,
      'duong': [{'ten': 'Đại lộ 40m', 'p': ap(MNEN, 1500, 40), 'g': 87}, {'ten': 'Nguyễn Văn Huyên kéo dài', 'p': ap(MNEN, 30, 600), 'g': 0}],
      'tang': {'cao': [5.0] * 5 + [3.9] * 35, 'de': 5},
      'nen': {'anh': 'nen-tong-mat-bang.webp', 'w': NW, 'h': NH, 'm': MNEN},
      'toa': {'S5': {'ten': ['TÒA S5 · SOL CRYSTAL', '40 tầng · đang mở bán'], 'n': 40, 'vien': U67['vien'], 'nhom': nhom}},
-     'khoi': khoi}
+     'khoi': khoi, 'nhin': NHIN}
 ra = os.path.join(os.path.dirname(__file__), '..', 'du-an', 'Noble-Crystal-Tay-Ho', 'hinh-3d.json')
 json.dump(H, open(ra, 'w'), ensure_ascii=False, separators=(',', ':'))
 xs = [p[0] for p in U67['vien']]; zs = [p[1] for p in U67['vien']]
