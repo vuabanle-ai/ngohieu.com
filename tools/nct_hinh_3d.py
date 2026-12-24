@@ -104,15 +104,17 @@ nhom = [
     {'t': [37], 'mb': '3738a', 'o': [{'c': 'DL15', 'l': 'Penthouse', 'p': U828a['DL15']}], 'op': op(M828)},
     {'t': [38], 'mb': '3738b', 'o': [{'c': 'DL15', 'l': 'Penthouse', 'p': U828b['DL15']}], 'op': op(M828b)}]
 
-# ---- S1–S4: viền dò trên ảnh vệ tinh z19 (điểm ảnh màn hình 1211 px, ô z19 gốc X0, Y0) ----
-Z19, X0, Y0, S19 = 19, 416228, 230718, 1.1826 * 170
-N19 = 2 ** Z19
-def vt(px, py):
-    tx, ty = X0 + px / S19, Y0 + py / S19
-    return met((tx / N19 * 2 * R - R, R - ty / N19 * 2 * R))
-KHOI = {'S4': ('STELLA', [(272, 208), (492, 214), (490, 290), (270, 282)]), 'S3': ('AURA', [(527, 208), (765, 215), (763, 290), (525, 282)]),
-        'S2': ('LUMINA', [(780, 220), (1020, 228), (1018, 302), (778, 295)]), 'S1': ('LUNA', [(1010, 268), (1185, 290), (1180, 440), (1115, 440), (1118, 330), (1010, 322)])}
-khoi = [{'kieu': 'kinh', 'vien': [vt(*q) for q in p], 'n': 40, 'h': 4.1, 'ten': [f'TÒA {ma} · {ten}', '40 tầng · chưa mở bán']} for ma, (ten, p) in KHOI.items()]
+# ---- S1–S4 theo tổng mặt bằng chủ đầu tư (điểm ảnh nền 3000 px; anh Hiếu 24/12/2026: "các tòa liền nhau") ----
+# Tổng mặt bằng: S4 Stella, S3 Aura, S2 Lumina là một dải nhà liền dọc Đại lộ 40m (mép bắc y 200, mép nam y 355, x 640 – 2290);
+# S1 Luna chữ L đối xứng S5 (x' = 2915 − x); giữa S5 – S4 và S2 – S1 là sân vườn trên mái khối đế 5 tầng (bể bơi nhỏ).
+a_, b_, c_, d_, e_, f_ = MNEN; DET = a_ * e_ - b_ * d_
+veNen = lambda x, z: ((e_ * (x - c_) - b_ * (z - f_)) / DET, (-d_ * (x - c_) + a_ * (z - f_)) / DET)
+S1V = [ap(MNEN, 2915 - u, v) for u, v in (veNen(x, z) for x, z in reversed(U67['vien']))]
+CAO = 5 * 5 + 35 * 3.9; MT = {'url': 'mat-tien.webp', 'rong': 21.5, 'cao': 6 * CAO / 40}
+hcn = lambda x0, x1, y0=200, y1=355: [ap(MNEN, x0, y0), ap(MNEN, x1, y0), ap(MNEN, x1, y1), ap(MNEN, x0, y1)]
+khoi = [{'kieu': 'de', 'mt': MT, 'mauMai': 0xd9d4ca, 'vien': v, 'n': 40, 'h': round(CAO / 40, 4), 'ten': [f'TÒA {ma} · {ten}', '40 tầng · chưa mở bán']}
+        for ma, ten, v in (('S4', 'STELLA', hcn(640, 1143)), ('S3', 'AURA', hcn(1143, 1773)), ('S2', 'LUMINA', hcn(1773, 2290)), ('S1', 'LUNA', S1V))]
+khoi += [{'kieu': 'xe', 'mai': True, 'vien': hcn(x0, x1), 'n': 5, 'h': 5.0} for x0, x1 in ((490, 640), (2290, 2425))]
 
 H = {'tam': TAM, 'lat': round(LAT, 6), 'ranh': RANH,
      'duong': [{'ten': 'Đại lộ 40m', 'p': ap(MNEN, 1500, 40), 'g': 87}, {'ten': 'Nguyễn Văn Huyên kéo dài', 'p': ap(MNEN, 30, 600), 'g': 0}],

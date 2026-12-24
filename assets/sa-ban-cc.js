@@ -139,7 +139,8 @@ export function taoSaBan(box, H, o = {}) {
   const KHOI = [];
   for (const k of H.khoi || []) { const n = k.n || 1, h = k.h || 3, p = k.vien, [gx, gz] = giua(p);
     if (k.kieu === 'de' && k.mt) { const mt = anhMat(k.mt), top = lam({ color: k.mauMai || 0x8c9a7a });
-      for (let f = 0; f < n; f++) { const m = new THREE.Mesh(dung(p, h), [top, mt]); m.position.y = f * h; scene.add(m); KHOI.push(m) } continue }
+      for (let f = 0; f < n; f++) { const m = new THREE.Mesh(dung(p, h), [top, mt]); m.position.y = f * h; scene.add(m); KHOI.push(m) }
+      if (k.ten) { const nh = chu([].concat(k.ten), { cao: 6 * (o.coChu || 1), nen: 'rgba(60,64,72,.82)' }); nh.position.set(gx, n * h + 12, gz); scene.add(nh) } continue }
     if (k.kieu === 'kinh') {
       const kinh = new THREE.MeshPhysicalMaterial({ color: 0x9cc9ec, transparent: true, opacity: .26, roughness: .08, metalness: .1, depthWrite: false, side: THREE.DoubleSide });
       const m = new THREE.Mesh(dung(p, n * h), kinh); m.renderOrder = 4; scene.add(m);
