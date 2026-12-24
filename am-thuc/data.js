@@ -451,7 +451,11 @@ window.AT_QUAN = {
     { id:"ep-kem-trang-tien-ecopark",n:"KEM TRÀNG TIỀN ECOPARK",c:"trang-mieng",a:"Sp01S21, Khu đô thị Ecopark, Phụng Công, Hưng Yên",h:null,m:"Cửa hàng kem",ll:[20.9643211,105.923104],t:"0967 077 298" },
     { id:"ep-oola-thuy-tien",ll:[20.94785,105.93498],n:"Oola – Trà ô long đậm vị",c:"tra-tc",a:"TT101 S02, khu Thủy Tiên (Sky Villa), Ecopark",h:[[7,23]],m:"Trà ô long đậm vị",p:"",x:"Có bàn, ô dù ngoài hiên · ảnh anh Hiếu chụp 17/12/2026",img:["/am-thuc/anh/ep-oola-0.jpg"] },
     { id:"ep-eagle-cafe",n:"Eagle Cafe",c:"ca-phe",a:"A03 Phố Trúc, Ecopark",h:[[0,24]],m:"Quán cà phê",p:"",ll:[20.9742246,105.9223987] },
-    { id:"ep-uu-dam-tra-hoa",n:"Ưu Đàm Trà Hoa",c:"ca-phe",a:"33 Thủy Nguyên, Ecopark",h:[[7,22.5]],m:"Trà, cà phê",p:"",ll:[20.9483078,105.9369616] }
+    { id:"ep-uu-dam-tra-hoa",n:"Ưu Đàm Trà Hoa",c:"ca-phe",a:"33 Thủy Nguyên, Ecopark",h:[[7,22.5]],m:"Trà, cà phê",p:"",ll:[20.9483078,105.9369616] },
+    { id:"ep-hungry-kat-croissant",n:"Hungry Kat Croissant & Milkbread",c:"banh",a:"Tòa S3 Sky Oasis, Ecopark",ll:[20.9636519,105.9222975],h:[[10,17]],nghi:[1,2,3],m:"Tiệm bánh",p:"" },
+    { id:"ep-bake-and-co",n:"Bake & Co",c:"banh",a:"TT201S08 Thủy Tiên 2, Ecopark",ll:[20.9477413,105.9383819],h:[[8,20]],m:"Tiệm bánh",p:"" },
+    { id:"ep-banh-cuon-nong-park-river",n:"Bánh cuốn nóng Park River",c:"an-vat",a:"Park River, Ecopark",ll:[20.96766,105.9229732],m:"Bánh cuốn",p:"" },
+    { id:"ep-banh-cuon-cao-bang-sky-oasis",n:"Bánh cuốn Cao Bằng",c:"an-vat",a:"26 Sky Oasis, Ecopark",ll:[20.9626541,105.9205493],h:[[6,14],[17,20.5]],m:"Bánh cuốn",p:"" }
   ],
   'vinhomes-ocean-park-1': [
     { id:"o1-pho-thin",ll:[20.9912582,105.9466035],n:"Phở Thìn 13 Lò Đúc – cơ sở Ocean Park",c:"pho",a:"Căn SH06-108, đường San Hô 6, Vinhomes Ocean Park 1",h:[[6,22]],m:"Phở bò tái lăn trứ danh 13 Lò Đúc, quẩy giòn, nước mía",p:"",t:"0339 682 692",x:"Biệt thự góc 3 tầng, có chỗ ngồi ngoài hiên và tầng trên",img:["/am-thuc/anh/o1-pho-thin-1.jpg","/am-thuc/anh/o1-pho-thin-0.jpg","/am-thuc/anh/o1-pho-thin-2.jpg"] },
@@ -746,7 +750,7 @@ window.AT_QUAN = {
     { id:"o1-1972cafe",n:"1972CAFE",c:"ca-phe",a:"San Hô 09/02 1, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[7,22.5]],m:"Quán cà phê",ll:[20.9922042,105.948006],t:"0968 679 003" },
     { id:"o1-phe-la-vinhomes-ocean-park",n:"Phê La - Vinhomes Ocean Park",c:"ca-phe",a:"Tầng 01 Tòa H1 Masteri Waterfront, Hải Đăng 8/đường KĐT, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[7,22]],m:"Quán cà phê",ll:[20.9952712,105.94471],t:"1900 3013",w:"https://phela.vn/" },
     { id:"o1-nuoc-ep-chay-pho-fresh-fruit-juice",n:"Nước Ép Cháy Phố - Fresh Fruit Juice",c:"ca-phe",a:"Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[0,24]],m:"Quán cà phê",ll:[20.9916768,105.9442044],t:"0904 563 929" },
-    { id:"o1-june-cafe",n:"June cafe",c:"ca-phe",a:"S1-10, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[0,24]],m:"Quán cà phê",ll:[20.9956825,105.9438544],t:"0982 382 882" },
+    { id:"o1-june-cafe",n:"June cafe",c:"ca-phe",a:"S1-10, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[0,24]],m:"Quán cà phê",ll:[20.9956825,105.9438544],t:"0982 382 882",dong:1 },
     { id:"o1-che-chang-hi-vinhomes-ocean-park",n:"Chè Chang Hi Vinhomes Ocean Park",c:"ca-phe",a:"06, 134 Ngọc Trai, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[9,22]],m:"Quán cà phê",ll:[20.9947166,105.9471591],t:"0989 313 666",w:"https://www.facebook.com/changhivinhomesoceanpark" },
     { id:"o1-tieu-minh-coffee-and-restaurant",n:"Tiểu Minh Coffee and Restaurant",c:"ca-phe",a:"29 San Hô 2B, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:null,m:"Quán cà phê",ll:[20.9902203,105.9487612],t:"0395 128 128" },
     { id:"o1-gau-coffee-vin-ocp1",n:"Gấu Coffee Vin OCP1",c:"ca-phe",a:"1 Hải Đăng 2, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:null,m:"Quán cà phê",ll:[20.9944145,105.945116] },
@@ -759,9 +763,9 @@ window.AT_QUAN = {
     { id:"o1-lau-ga-hoa-lo",n:"Lẩu Gà Hoả Lò",c:"lau",a:"Hải Âu 2/273 1, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[0,24]],m:"Khu ăn uống",ll:[20.9887869,105.9509877],t:"0965 723 580",w:"https://www.facebook.com/share/1BQTpKdmfW/?mibextid=wwXIfr" },
     { id:"o1-love-share-lau-xien-que",n:"LOVE SHARE LẨU XIÊN QUE 串串火锅",c:"lau",a:"Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:null,m:"Khu ăn uống",ll:[20.9917872,105.9408849],t:"0889 406 193" },
     { id:"o1-lau-tu-xuyen",n:"Lẩu Tứ Xuyên",c:"lau",a:"08 Sao Biển 22, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[10,23.98]],m:"Nhà hàng Trung Quốc",ll:[20.9952308,105.95874] },
-    { id:"o1-lau-ga-than-hoa-77",n:"Lẩu Gà Than Hoa 77 炭火鸡煲",c:"lau",a:"06, Đường San Hô/82 KDT, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:null,m:"Nhà hàng Trung Quốc",ll:[20.9905839,105.9475513],t:"0566 654 888" },
+    { id:"o1-lau-ga-than-hoa-77",n:"Lẩu Gà Than Hoa 77 炭火鸡煲",c:"lau",a:"06, Đường San Hô/82 KDT, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:null,m:"Nhà hàng Trung Quốc",ll:[20.9905839,105.9475513],t:"0566 654 888",dong:1 },
     { id:"o1-lau-nuong-trung-hoa",n:"lẩu nướng trung hoa",c:"lau",a:"Căn SH06-84, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:null,m:"Nhà hàng Trung Quốc",ll:[20.9948063,105.9464883] },
-    { id:"o1-bo-nam-nuong-chat-vinhomes-ocp",n:"Bò Nầm Nướng CHẤT_ VINHOMES OCP",c:"lau",a:"Đường San Hô, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[18,22]],m:"Nhà hàng món nướng",ll:[20.9905866,105.9474683],t:"0366 090 944" },
+    { id:"o1-bo-nam-nuong-chat-vinhomes-ocp",n:"Bò Nầm Nướng CHẤT_ VINHOMES OCP",c:"lau",a:"Đường San Hô, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[18,22]],m:"Nhà hàng món nướng",ll:[20.9905866,105.9474683],t:"0366 090 944",dong:1 },
     { id:"o1-banh-trang-hoang-beo-vin1",n:"Bánh Tráng Hoàng Bèo Vin1",c:"an-vat",a:"104, 06 Đường San Hô, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[10,22]],m:"Nhà hàng",ll:[20.9910465,105.9467319],t:"0967 896 157" },
     { id:"o1-bun-rieu-co-bong",n:"Bún riêu cô Bống",c:"bun",a:"Căn 10+11, Toà S2.17, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[7.5,22]],m:"Quán ăn nhỏ",ll:[20.9901918,105.9428626],t:"0936 107 997" },
     { id:"o1-mot-noi-lau",n:"Một Nồi Lẩu",c:"lau",a:"khu phố Malibu Walk, Vinhomes Ocean Park, Gia Lâm, Hà Nội",h:[[10,14],[17.5,23]],m:"Nhà hàng món lẩu",ll:[20.9948063,105.9464883],t:"0938 647 986" },
@@ -1185,17 +1189,17 @@ window.AT_QUAN = {
     { id:"g3-panda-coffee-grand-world-little-shanghai",ll:[20.943432,105.979879],n:"Panda Coffee",c:"ca-phe",a:"22, 8A ĐL San Hô, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
     { id:"g3-time-coffee-grand-world-ktown",ll:[20.951507,105.977555],n:"Time Coffee",c:"ca-phe",a:"K-Town, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
     { id:"g3-little-panda-coffee-grand-world-little-h",ll:[20.949187,105.98168],n:"Little Panda Coffee",c:"ca-phe",a:"San Hô 8A, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
-    { id:"g3-quan-ca-phe-va-homestay-grand-world-veni",ll:[20.956434,105.981331],n:"Quán Cà Phê và Homestay",c:"ca-phe",a:"Mega Grand World, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
+    { id:"g3-quan-ca-phe-va-homestay-grand-world-veni",ll:[20.956434,105.981331],n:"Quán Cà Phê và Homestay",c:"ca-phe",a:"Mega Grand World, Grand World, Vinhomes Ocean Park 3",h:[[14,21.5]],m:"",p:"" },
     { id:"g3-seoul-coffee-grand-world-ktown",ll:[20.95266,105.97924],n:"Seoul Coffee",c:"ca-phe",a:"K-Town, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
     { id:"g3-coffee-phuong-trang-k-town",ll:[20.952801,105.975493],n:"Coffee Phương Trang (K-Town)",c:"ca-phe",a:"ĐLSH KT16, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
     { id:"g3-mum-mim-coffee-grand-world-ktown",ll:[20.950525,105.977369],n:"Mũm Mĩm Coffee",c:"ca-phe",a:"K-Town, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
-    { id:"g3-tocotoco-sh1-kt12-k-town",ll:[20.951917,105.97877],n:"ToCoToCo SH1-KT12 K-Town",c:"tra-sua",a:"SH1-KT12 K-Town, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"",t:"0865 777 370" },
+    { id:"g3-tocotoco-sh1-kt12-k-town",ll:[20.951917,105.97877],n:"ToCoToCo SH1-KT12 K-Town",c:"tra-sua",a:"SH1-KT12 K-Town, Grand World, Vinhomes Ocean Park 3",h:[[9.5,22]],m:"",p:"",t:"0865 777 370" },
     { id:"g3-ca-phe-dai-lam-moc",ll:[20.95559,105.977176],n:"Cà phê Đại Lâm Mộc",c:"ca-phe",a:"43 Vịnh Thiên Đường 7, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
     { id:"g3-lau-bo-tu-do-mega-grand-world",ll:[20.956657,105.982576],n:"Lẩu Bò Tự Do",c:"lau",a:"Mega Grand World, Grand World, Vinhomes Ocean Park 3",h:[[14,23.5]],m:"",p:"",t:"0889 861 986" },
-    { id:"g3-corner-grill-hotpot-grand-world-venice",ll:[20.957284,105.983152],n:"Corner Grill & Hotpot",c:"nuong",a:"PT.TV-10 Mega Grand World, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"",t:"0936 500 655" },
+    { id:"g3-corner-grill-hotpot-grand-world-venice",ll:[20.957284,105.983152],n:"Corner Grill & Hotpot",c:"nuong",a:"PT.TV-10 Mega Grand World, Grand World, Vinhomes Ocean Park 3",h:[[0,24]],m:"",p:"",t:"0936 500 655" },
     { id:"g3-ninety-two-coffee-eatery-grand-world-ven",ll:[20.954586,105.978881],n:"Ninety-Two Coffee & Eatery",c:"ca-phe",a:"The Venice, Grand World, Vinhomes Ocean Park 3",h:[[0,24]],m:"",p:"",t:"0936 239 292" },
     { id:"g3-diamond-bbq-grand-world-venice",ll:[20.954524,105.978413],n:"Diamond BBQ",c:"nuong",a:"The Venice, Grand World, Vinhomes Ocean Park 3",h:[[9.5,14],[17.5,23.5]],m:"",p:"" },
-    { id:"g3-mr-k-kangpoohhouse",ll:[20.956765,105.981219],n:"Mr.K Kangpoohhouse",c:"nha-hang",a:"Grand World, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"",t:"0383 912 621" },
+    { id:"g3-mr-k-kangpoohhouse",ll:[20.956765,105.981219],n:"Mr.K Kangpoohhouse",c:"nha-hang",a:"Grand World, Grand World, Vinhomes Ocean Park 3",h:[[10,21]],m:"",p:"",t:"0383 912 621",nghi:[0] },
     { id:"g3-lau-cua-dong-grand-world",ll:[20.955899,105.98077],n:"Lẩu Cua Đồng",c:"lau",a:"PT.TV 42-44 Grand World, Grand World, Vinhomes Ocean Park 3",h:null,m:"",p:"" },
     { id:"g3-ngon-lanh-de-tuoi-nui-da-mega-grand-worl",ll:[20.956849,105.981501],n:"Ngon & Lành - Dê tươi Núi đá",c:"nha-hang",a:"Mega Grand World, Grand World, Vinhomes Ocean Park 3",h:[[9,23]],m:"",p:"",t:"0856 698 989" },
     { id:"g3-com-ngon-2000",ll:[20.958678,105.973639],n:"Cơm Ngon 2000",c:"com",a:"145 Vịnh Thiên Đường 2, Grand World, Vinhomes Ocean Park 3",h:[[0,24]],m:"",p:"",sh:1,t:"0878 999 456" },
@@ -1321,7 +1325,7 @@ window.AT_QUAN = {
     { id:"rv-pizza-4p-s-vincom-long-bien",n:"Pizza 4P's Vincom Long Biên",c:"pizza",a:"Tầng 1 Vincom Plaza Long Biên, Chu Huy Mân",h:[[10,22]],m:"Pizza",ll:[21.050596,105.9164512],t:"1900 6043" },
     { id:"rv-al-fresco-s-vincom-long-bien",n:"Al Fresco's Vincom Long Biên",c:"nha-hang",a:"Tầng 4 Vincom Plaza Long Biên",h:[[10,22]],m:"Món Âu, sườn nướng",ll:[21.050596,105.9164512],t:"024 3657 4576" },
     { id:"rv-el-gaucho-argentinian-steakhouse",n:"El Gaucho Argentinian Steakhouse",c:"nha-hang",a:"Vincom Plaza Long Biên, Chu Huy Mân",h:null,m:"Steak Argentina",ll:[21.050596,105.9164512],t:"0961 925 553" },
-    { id:"rv-quan-bac-vincom-long-bien",n:"Quán Bắc Vincom Long Biên",c:"nha-hang",a:"Tầng 4 lô 408 Vincom Plaza Long Biên",h:null,m:"Món Bắc",ll:[21.050596,105.9164512] },
+    { id:"rv-quan-bac-vincom-long-bien",n:"Quán Bắc Vincom Long Biên",c:"nha-hang",a:"Tầng 4 lô 408 Vincom Plaza Long Biên",h:[[9.5,21]],m:"Món Bắc",ll:[21.050596,105.9164512] },
     { id:"rv-lau-de-tuan-hang",n:"Lẩu Dê Tuấn Hằng",c:"lau",a:"69 Tân Thụy, Long Biên",h:[[7.5,21.5]],m:"Lẩu dê",t:"024 3674 0335",ll:[21.043828,105.898414] },
     { id:"rv-le-champ",n:"Le Champ",c:"pizza",a:"C11-BT06 Bùi Thiện Ngộ, Giang Biên, Long Biên",h:[[7,22]],m:"Pizza, pasta, steak",t:"024 3652 7057" },
     { id:"rv-banh-mi-chao-xeo-xeo",n:"Bánh mì chảo Xèo Xèo",c:"banh-mi",a:"12 ngõ 42 Sài Đồng, Long Biên",h:null,m:"Bánh mì chảo" },
@@ -1385,12 +1389,12 @@ window.AT_QUAN = {
     { id:"rv-bun-ca-bien-a35",n:"Bún Cá Biển (A35 BT7 Nguyễn Cao Luyện)",c:"bun",a:"A35 BT7 Nguyễn Cao Luyện, KĐT Việt Hưng, Long Biên",ll:[21.059631,105.906901],h:[[6,13.5],[18,21]],t:"0985 634 386",m:"Bún cá biển",p:"" },
     { id:"rv-xuan-chu-vuon",n:"Xuân Chu vườn",c:"nha-hang",a:"Ngõ 58 Lệ Mật, Việt Hưng, Long Biên",ll:[21.056007,105.901081],h:[[8,23]],t:"0988 450 799",m:"Món Việt",p:"" },
     { id:"rv-kfc-sai-dong",n:"KFC Sài Đồng",c:"ga",a:"Tòa G3 Le Grand Jardin, Sài Đồng, Long Biên",ll:[21.038577,105.908068],h:[[9,22]],m:"Gà rán",p:"" },
-    { id:"rv-chinh-bo-quan",n:"Chinh Bò Quán",c:"nha-hang",a:"82 Hoàng Thế Thiện, Sài Đồng, Long Biên",ll:[21.03675,105.909315],h:null,t:"0833 411 111",m:"Món bò",p:"" },
+    { id:"rv-chinh-bo-quan",n:"Chinh Bò Quán",c:"nha-hang",a:"82 Hoàng Thế Thiện, Sài Đồng, Long Biên",ll:[21.03675,105.909315],h:[[6,22]],t:"0833 411 111",m:"Món bò",p:"" },
     { id:"rv-hong-khrua-am-thuc-thai-lan",n:"Hong Khrua Ẩm thực Thái Lan",c:"nha-hang",a:"24 ngõ 82 Hoàng Thế Thiện, Sài Đồng, Long Biên",ll:[21.038555,105.904655],h:[[10.5,23]],t:"0986 962 696",m:"Món Thái",p:"" },
     { id:"rv-xuan-chu-goc",n:"Nhà hàng Xuân Chu Gốc",c:"nha-hang",a:"103 Kim Quan Thượng, Việt Hưng, Long Biên",ll:[21.053879,105.904457],h:[[8,22.5]],t:"0937 391 989",m:"Món Việt",p:"" },
     { id:"rv-ca-lang-viet-tri-viet-hung",n:"Nhà Hàng Cá Lăng Việt Trì Việt Hưng",c:"nha-hang",a:"A22 HH04 Lưu Khánh Đàm, KĐT Việt Hưng, Long Biên",ll:[21.060214,105.911166],h:null,t:"0986 555 458",m:"Món cá lăng",p:"" },
     { id:"rv-bia-hoi-lau-nuong-phui-111",n:"Quán bia hơi - lẩu nướng phủi 111 Việt Hưng",c:"nhau",a:"111 phố Việt Hưng, Long Biên",ll:[21.053033,105.900775],h:[[9,23]],t:"0915 636 969",m:"Bia hơi, lẩu nướng",p:"" },
-    { id:"rv-che-ngoc-thach-sai-dong",n:"Chè Ngọc Thạch - Sài Đồng",c:"trang-mieng",a:"Sài Đồng, Long Biên",ll:[21.032854,105.911638],h:null,t:"0962 766 116",m:"Chè",p:"" },
+    { id:"rv-che-ngoc-thach-sai-dong",n:"Chè Ngọc Thạch - Sài Đồng",c:"trang-mieng",a:"Sài Đồng, Long Biên",ll:[21.032854,105.911638],h:[[9,21.5]],t:"0962 766 116",m:"Chè",p:"" },
     { id:"rv-xuan-chu-co-so-3",n:"Nhà Hàng Xuân Chu (cơ sở 3)",c:"hai-san",a:"Ngõ 1 phố Việt Hưng, Long Biên",ll:[21.054755,105.904747],h:[[7.5,23]],t:"0988 450 799",m:"Hải sản",p:"" },
     { id:"rv-quan-an-ba-mau-beo",n:"Quán ăn Bà Mậu Béo",c:"nha-hang",a:"10 Ô Cách, Việt Hưng, Long Biên",ll:[21.060906,105.894809],h:[[8,21.5]],t:"0968 061 504",m:"Món Việt",p:"" },
     { id:"rv-de-minh-phuong",n:"Nhà hàng Dê Minh Phương",c:"nha-hang",a:"A26 HH04 Lưu Khánh Đàm, KĐT Việt Hưng, Long Biên",ll:[21.060263,105.910735],h:[[8.5,22]],t:"0912 345 083",m:"Món dê",p:"" },
@@ -1429,7 +1433,7 @@ window.AT_QUAN = {
     { id:"rv-do-nha-que",n:"Đồ Nhà Quê",c:"nhau",a:"22 phố Việt Hưng, Long Biên",ll:[21.054347,105.903312],h:[[0,24]],t:"0973 055 622",m:"Món nhậu",p:"" },
     { id:"rv-quan-tien-luong",n:"Quán Tiến Lượng",c:"nha-hang",a:"BT4 KĐT Việt Hưng, Long Biên",ll:[21.068099,105.909923],h:[[0,24]],t:"0945 111 768",m:"Món Việt",p:"" },
     { id:"rv-bun-dau-123",n:"Bún đậu 123",c:"bun",a:"123A Sài Đồng, Long Biên",ll:[21.036524,105.911233],h:[[10,14.5],[15.5,21]],t:"0834 687 588",m:"Bún đậu",p:"" },
-    { id:"rv-net-viet-2-sam-cam-quan",n:"Nhà Hàng Nét Việt 2 - Sâm Cầm Quán",c:"nhau",a:"Kiot 10 CC3 Mai Chí Thọ, KĐT Việt Hưng, Long Biên",ll:[21.060183,105.911149],h:null,m:"Món nhậu",p:"" },
+    { id:"rv-net-viet-2-sam-cam-quan",n:"Nhà Hàng Nét Việt 2 - Sâm Cầm Quán",c:"nhau",a:"Kiot 10 CC3 Mai Chí Thọ, KĐT Việt Hưng, Long Biên",ll:[21.060183,105.911149],h:[[0,24]],m:"Món nhậu",p:"" },
     { id:"rv-bun-cha-chien-chieu",n:"Quán bún chả Chiển Chiêu",c:"bun",a:"Phúc Lợi, Long Biên",ll:[21.042587,105.925859],h:[[5.5,13.5]],t:"0973 378 838",m:"Bún chả",p:"" },
     { id:"rv-canh-ca-thai-binh",n:"Canh Cá Thái Bình",c:"bun",a:"C5 BT05 KĐT Việt Hưng, Long Biên",ll:[21.061376,105.909874],h:null,t:"0795 004 690",m:"Canh cá",p:"" },
     { id:"rv-lau-cua-dong-thanh-vu-79",n:"Lẩu Cua Đồng Thanh Vũ 79",c:"lau",a:"285 Phúc Lợi, Long Biên",ll:[21.039406,105.928986],h:[[0,24]],t:"0965 119 179",m:"Lẩu cua đồng",p:"" },
@@ -1631,7 +1635,8 @@ window.AT_QUAN = {
     { id:"tc-karong-vincom-times-city",n:"Karong Vincom Times City",c:"tra-sua",a:"Vincom Mega Mall Times City",ll:[20.993622,105.869263],h:[[8.5,22]],m:"Trà sữa",p:"",t:"0985 896 072" },
     { id:"tc-breadhill-park-5",n:"BreadHill",c:"banh",a:"S06 tòa Park 5, Times City Park Hill",ll:[20.990588,105.869389],h:[[6.5,22]],m:"Bánh mì, bánh ngọt",p:"",t:"0961 300 189" },
     { id:"tc-k-coffee-century-tower",n:"K-Coffee",c:"ca-phe",a:"Tầng 3 Century Tower, Times City, 458 Minh Khai",h:[[7.5,18]],m:"Quán cà phê",p:"",ll:[20.9971669,105.8680589],nghi:[0] },
-    { id:"tc-tocotoco-times-city-2",n:"ToCoToCo Times City 2",c:"tra-sua",a:"TL-K9 hầm B1, Vinhomes Times City, 458 Minh Khai",h:[[10,22]],m:"Trà sữa",p:"",ll:[20.996433,105.86852] }
+    { id:"tc-tocotoco-times-city-2",n:"ToCoToCo Times City 2",c:"tra-sua",a:"TL-K9 hầm B1, Vinhomes Times City, 458 Minh Khai",h:[[10,22]],m:"Trà sữa",p:"",ll:[20.996433,105.86852] },
+    { id:"tc-meitea-park-hill",n:"Meitea Park Hill",c:"tra-sua",a:"Tòa Park Hill, Vinhomes Times City, 458 Minh Khai, Hà Nội",ll:[20.9953333,105.8685574],h:[[8,22.5]],m:"Trà sữa",p:"" }
   ],
   'vinhomes-royal-city': [
     { id:"rc-mala-vincom-mega-mall-royal-city",n:"Mala Vincom Mega Mall Royal City",c:"lau",a:"B2/R6-30B Vincom Mega Mall Royal City, 72A Nguyễn Trãi",h:null,m:"Buffet lẩu Mala",ll:[21.00165,105.8166519] },
@@ -1874,7 +1879,13 @@ window.AT_QUAN = {
     { id:"sc-rosier-coffee",n:"Rosier Coffee",c:"ca-phe",a:"01SH17 tòa S4.03, Vinhomes Smart City",ll:[21.003796,105.740065],h:null,m:"Quán cà phê",p:"" },
     { id:"sc-dao-matcha",n:"Đảo Matcha",c:"ca-phe",a:"Vinhomes Smart City",ll:[20.998563,105.7392],h:[[7.5,22.5]],m:"Trà, cà phê",p:"" },
     { id:"sc-chadee",n:"Chadee",c:"tra-sua",a:"Tòa S2.05, Vinhomes Smart City",ll:[21.00628,105.737024],h:[[9,23]],m:"Trà sữa",p:"" },
-    { id:"sc-trung-nguyen-e-coffee-tc2",n:"Trung Nguyên E-Coffee TC2 The Canopy",c:"ca-phe",a:"TC201S06 tòa TC2 The Canopy Residences, Vinhomes Smart City",ll:[20.996321,105.739843],h:[[7,23]],m:"Quán cà phê",p:"" }
+    { id:"sc-trung-nguyen-e-coffee-tc2",n:"Trung Nguyên E-Coffee TC2 The Canopy",c:"ca-phe",a:"TC201S06 tòa TC2 The Canopy Residences, Vinhomes Smart City",ll:[20.996321,105.739843],h:[[7,23]],m:"Quán cà phê",p:"" },
+    { id:"sc-milano-coffee-smartcity",n:"Milano Coffee Smartcity",c:"ca-phe",a:"Tòa Masteri B, Vinhomes Smart City, Tây Mỗ, Hà Nội",ll:[20.9965833,105.7407519],h:[[7,23]],m:"Quán cà phê",p:"" },
+    { id:"sc-rose-cafe-pub-vuon-nhat",n:"Rosé Café & Pub – Vườn Nhật",c:"ca-phe",a:"Khu vườn Nhật, Vinhomes Smart City, Tây Mỗ, Hà Nội",ll:[21.0031005,105.7558715],h:[[7.5,22.5]],m:"Quán cà phê",p:"" },
+    { id:"sc-mo-coffee-tea",n:"Mỡ Coffee & Tea",c:"ca-phe",a:"Tòa SA5, Vinhomes Smart City, Tây Mỗ, Hà Nội",ll:[21.0032538,105.7354663],h:[[8,19]],m:"Quán cà phê",p:"" },
+    { id:"sc-harmony-coffee",n:"Harmony Coffee",c:"ca-phe",a:"Tòa A Masteri West Heights, Vinhomes Smart City, Tây Mỗ, Hà Nội",ll:[20.9986892,105.7402958],h:[[7,23]],m:"Quán cà phê",p:"" },
+    { id:"sc-laboong-s105",n:"LaBoong S105 – Trà ô long làng La Boong",c:"tra-sua",a:"Shophouse S105, Vinhomes Smart City, Tây Mỗ, Hà Nội",ll:[21.0077439,105.7380599],h:[[7,23]],m:"Trà sữa",p:"" },
+    { id:"sc-ngoc-lan-bakery",n:"Bánh Sinh Nhật Ngọc Lan Bakery",c:"banh",a:"Tòa S4.02, Vinhomes Smart City, Tây Mỗ, Hà Nội",ll:[21.0045728,105.740039],h:[[0,24]],m:"Tiệm bánh",p:"" }
   ],
   'vinhomes-thang-long': [
 
@@ -2044,7 +2055,8 @@ window.AT_QUAN = {
     { id:"gr-nang-tam-ba-son",n:"Nàng Tấm Ba Son",c:"com",a:"A1-SH06, Aqua 1, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh",h:[[6.5,22]],m:"Cơm tấm",p:"",ll:[10.786607,106.710525] },
     { id:"gr-la-trattoria",n:"La Trattoria",c:"nha-hang",a:"Tòa Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh",h:null,m:"Món Ý",p:"",ll:[10.786849,106.711239] },
     { id:"gr-de-anh-cafe-bistro",n:"de Anh Cafe & Bistro",c:"nha-hang",a:"Biệt thự VIC6 66, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh",h:[[7.5,21]],m:"Món miền Tây",p:"",ll:[10.786016,106.710707] },
-    { id:"gr-sakeya-omakase",n:"SAKEYA Omakase",c:"nha-hang",a:"Tòa Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh",h:[[17,24]],m:"Món Nhật",p:"",ll:[10.786721,106.711333] }
+    { id:"gr-sakeya-omakase",n:"SAKEYA Omakase",c:"nha-hang",a:"Tòa Aqua 2, Vinhomes Golden River, 2 Tôn Đức Thắng, Sài Gòn, TP. Hồ Chí Minh",h:[[17,24]],m:"Món Nhật",p:"",ll:[10.786721,106.711333] },
+    { id:"gr-maison-k",n:"Maison K",c:"nha-hang",a:"Tòa Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, TP. Hồ Chí Minh",ll:[10.7869208,106.7112712],m:"Nhà hàng ăn nhanh",p:"" }
   ],
   'vinhomes-central-park': [
     { id:"cp-artisan-bakery",n:"Artisan Bakery",c:"banh",a:"L4.SH02, tòa Landmark 4, Vinhomes Central Park, 720A Điện Biên Phủ, Thạnh Mỹ Tây, TP. Hồ Chí Minh",m:"Tiệm bánh",ll:[10.795334,106.72025],h:[[6.5,21]] },
@@ -2121,7 +2133,15 @@ window.AT_QUAN = {
     { id:"cp-u-cafe",n:"U Café",c:"ca-phe",a:"Shophouse 06, Vinhomes Central Park, 720A Điện Biên Phủ, Thạnh Mỹ Tây, TP. Hồ Chí Minh",ll:[10.793892,106.722272],h:[[7,22]],m:"Quán cà phê",p:"" },
     { id:"cp-buon-ca-phe",n:"Buôn Cà Phê",c:"ca-phe",a:"L3.SH04, tòa Landmark 3, Vinhomes Central Park, 720A Điện Biên Phủ, Thạnh Mỹ Tây, TP. Hồ Chí Minh",ll:[10.794711,106.720917],h:[[7,22]],m:"Quán cà phê",p:"" },
     { id:"cp-artisan-bakery-park-2",n:"Artisan Bakery Park 2",c:"banh",a:"SH02, tòa Park 2, Vinhomes Central Park, 720A Điện Biên Phủ, Thạnh Mỹ Tây, TP. Hồ Chí Minh",ll:[10.791824,106.722305],h:[[6.5,22]],m:"Tiệm bánh",p:"" },
-    { id:"cp-blank-lounge",n:"Blank Lounge",c:"ca-phe",a:"Tầng 75–76 tòa Landmark 81, Vinhomes Central Park, 720A Điện Biên Phủ, Thạnh Mỹ Tây, TP. Hồ Chí Minh",ll:[10.79491,106.721924],h:[[9.5,23.5]],m:"Quán cà phê",p:"" }
+    { id:"cp-blank-lounge",n:"Blank Lounge",c:"ca-phe",a:"Tầng 75–76 tòa Landmark 81, Vinhomes Central Park, 720A Điện Biên Phủ, Thạnh Mỹ Tây, TP. Hồ Chí Minh",ll:[10.79491,106.721924],h:[[9.5,23.5]],m:"Quán cà phê",p:"" },
+    { id:"cp-kohaku-sashimi-yakiniku",n:"Kohaku Sashimi & Yakiniku",c:"nha-hang",a:"B1-29.30 Vincom Center Landmark 81, Vinhomes Central Park, TP. Hồ Chí Minh",ll:[10.7948272,106.722037],h:[[10,22]],m:"Nhà hàng Nhật Bản",p:"" },
+    { id:"cp-highlands-park-1-09",n:"Highlands Coffee Park 1.09",c:"ca-phe",a:"Shophouse P1.09, Vinhomes Central Park, TP. Hồ Chí Minh",ll:[10.7908046,106.7224803],h:[[7,22]],m:"Quán cà phê",p:"" },
+    { id:"cp-togocafe-park-3",n:"TOGOcafe Park 3",c:"ca-phe",a:"SH.02 tòa Park 3, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh",ll:[10.7920216,106.7220692],h:[[7,21]],m:"Quán cà phê",p:"" },
+    { id:"cp-hd-coffee-and-music",n:"HD Coffee and Music",c:"ca-phe",a:"Tòa Park 5, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh",ll:[10.793013,106.722157],h:[[7,22]],m:"Quán cà phê",p:"" },
+    { id:"cp-highlands-landmark-4",n:"Highlands Coffee Landmark 4",c:"ca-phe",a:"L4-01 tòa Landmark 4, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh",ll:[10.7954673,106.7201168],h:[[7,22]],m:"Quán cà phê",p:"" },
+    { id:"cp-trung-nguyen-e-coffee-park-1",n:"Trung Nguyên E-Coffee Park 1",c:"ca-phe",a:"SH.07 tòa Park 1, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh",ll:[10.7909643,106.722518],h:[[6,22]],m:"Quán cà phê",p:"" },
+    { id:"cp-banh-mi-1975",n:"Bánh Mì 1975",c:"banh-mi",a:"Tầng B1 Vincom Center Landmark 81, Vinhomes Central Park, TP. Hồ Chí Minh",ll:[10.7946734,106.7208717],h:[[6.5,22]],m:"Bánh mì",p:"" },
+    { id:"cp-banh-bao-bong",n:"Bánh bao tươi Hà Nội – Bánh bao Bống",c:"banh",a:"Tòa Park 3, Vinhomes Central Park, 208 Nguyễn Hữu Cảnh, TP. Hồ Chí Minh",ll:[10.7919752,106.7226656],h:[[6.5,20]],m:"Tiệm bánh",p:"" }
   ],
   'vinhomes-imperia-hai-phong': [
     { id:"im-texgrill",n:"Texgrill",c:"nha-hang",a:"BH03-23 Boutique House, Vinhomes Imperia, Hồng Bàng, Hải Phòng",m:"Món Âu",ll:[20.8640076,106.6647215],h:[[8,22.5]] },
@@ -2164,7 +2184,12 @@ window.AT_QUAN = {
     { id:"im-unnie-bakery",n:"Unnie Bakery",c:"banh",a:"BH04-03, Manhattan 11, Vinhomes Imperia, Hồng Bàng, Hải Phòng",h:[[7,22]],m:"Tiệm bánh",p:"",ll:[20.864037,106.66243] },
     { id:"im-tram-89",n:"Trạm 89: Bít tết & Bánh Mì",c:"banh-mi",a:"BH04-30, Vinhomes Imperia, Hồng Bàng, Hải Phòng",h:null,m:"Bít tết, bánh mì",p:"",ll:[20.865684,106.664366] },
     { id:"im-phe-phin",n:"Phê Phin",c:"ca-phe",a:"12B Manhattan 4, Vinhomes Imperia Hải Phòng",ll:[20.863215,106.663585],h:[[7,23]],m:"Quán cà phê",p:"" },
-    { id:"im-mr-eatclean",n:"Mr. Eatclean",c:"nha-hang",a:"Manhattan 09-06, Vinhomes Imperia Hải Phòng",ll:[20.862712,106.665723],h:null,m:"Nhà hàng",p:"" }
+    { id:"im-mr-eatclean",n:"Mr. Eatclean",c:"nha-hang",a:"Manhattan 09-06, Vinhomes Imperia Hải Phòng",ll:[20.862712,106.665723],h:null,m:"Nhà hàng",p:"" },
+    { id:"im-hang-cuon-pho-37",n:"Hàng Cuốn Phố 37",c:"nha-hang",a:"Căn BH01-06, Vinhomes Imperia, Hồng Bàng, Hải Phòng",ll:[20.8620627,106.6635181],h:[[11,15],[17,22]],m:"Nhà hàng Việt Nam",p:"" },
+    { id:"im-dinh-am-thuc-dan-da",n:"Dinh Ẩm thực dân dã vùng miền",c:"nha-hang",a:"Căn BH01-55A, Vinhomes Imperia, Hồng Bàng, Hải Phòng",ll:[20.8618863,106.6672818],h:[[10,22]],m:"Nhà hàng Việt Nam",p:"" },
+    { id:"im-lau-be-xay",n:"Lẩu Bề Xay",c:"lau",a:"Shophouse B01-48, Vinhomes Imperia, Hồng Bàng, Hải Phòng",ll:[20.8619567,106.6668575],h:[[0,24]],m:"Lẩu",p:"" },
+    { id:"im-highlands-vincom-imperia",n:"Highlands Coffee Vincom Imperia",c:"ca-phe",a:"Vincom Plaza Imperia, Vinhomes Imperia, Hồng Bàng, Hải Phòng",ll:[20.8681483,106.6660009],h:[[9.5,22]],m:"Quán cà phê",p:"" },
+    { id:"im-highlands-bh02-08",n:"Highlands Coffee SH Imperia",c:"ca-phe",a:"Căn BH02-08, Vinhomes Imperia, Hồng Bàng, Hải Phòng",ll:[20.8625278,106.6631152],h:[[7,23]],m:"Quán cà phê",p:"" }
   ],
   'vinhomes-marina': [
     { id:"mr-pho-ly-quoc-su-vinhomes-marina",n:"Phở Lý Quốc Sư Vinhomes Marina",c:"pho",a:"HD74 đường Hải Đăng, Vinhomes Marina, An Biên, Hải Phòng",m:"Phở, bún",ll:[20.8199848,106.6890498],h:[[6,14],[16,22]] },

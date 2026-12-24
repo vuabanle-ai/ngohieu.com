@@ -89,8 +89,9 @@
   "ghi": "thêm giờ, thêm toạ độ"
  },
  "ep-bhai-bhai": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-kaigoshi": {
   "ngay": "2026-12-17",
@@ -113,8 +114,9 @@
   "khach": "khong-co-du-lieu"
  },
  "ep-an-nhien": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-bun-ca-linh-dam": {
   "ngay": "2026-12-19",
@@ -2718,8 +2720,9 @@
   "kq": "ok"
  },
  "g2-kinh-do-ga": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "g2-com-ga-nha-trang": {
   "ngay": "2026-12-23",
@@ -3367,24 +3370,24 @@
   "kq": "ok"
  },
  "o3-cake-heaven": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "thêm quán mới từ Google Maps"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "o3-may-bistro": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "thêm quán mới từ Google Maps"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "o3-chungglass-cafe-art": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "thêm quán mới từ Google Maps"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "o3-bamichan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "thêm quán mới từ Google Maps"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "ep-quan-long-thuy-tien": {
   "ngay": "2026-12-22",
@@ -3460,8 +3463,9 @@
   "kq": "ok"
  },
  "rv-tam-ca-phe": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-haidilao-vincom-times-city": {
   "ngay": "2026-12-22",
@@ -3523,8 +3527,9 @@
   "kq": "ok"
  },
  "rv-cherry-cafe": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-thai-market-restaurant-vincom-mega-mall-": {
   "ngay": "2026-12-22",
@@ -3587,9 +3592,9 @@
   "ghi": "Google ra: Trung Nguyên E Coffee Ocean Park 2 740m; Trung Nguyên E-Coffee SH3-01 897m"
  },
  "rv-huong-vi-xua-dac-san-3-mien": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay",
-  "ghi": "Google ra Nhà hàng Hương Vị Xưa cách 67 m, tên khác"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-king-bbq-times-city": {
   "ngay": "2026-12-22",
@@ -3646,8 +3651,9 @@
   "kq": "ok"
  },
  "g3-panda-coffee-grand-world-little-shanghai": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-tunglok-heen": {
   "ngay": "2026-12-14",
@@ -3709,13 +3715,14 @@
   "kq": "ok"
  },
  "g3-time-coffee-grand-world-ktown": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "khong-tim-thay",
-  "ghi": "Google ra quán khác ở OCP1"
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-le-bistro-rouge": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-thai-express-vincom-times-city": {
   "ngay": "2026-12-22",
@@ -3762,8 +3769,9 @@
   "kq": "ok"
  },
  "g3-little-panda-coffee-grand-world-little-h": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-qua-pho": {
   "ngay": "2026-12-14",
@@ -3815,12 +3823,14 @@
   "kq": "ok"
  },
  "g3-quan-ca-phe-va-homestay-grand-world-veni": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "rv-tiem-banh-boulangerie-almaz": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-buffet-poseidon-times-city": {
   "ngay": "2026-12-22",
@@ -3867,12 +3877,14 @@
   "kq": "ok"
  },
  "g3-seoul-coffee-grand-world-ktown": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-topaz-beer-club": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-every-half-coffee-roasters-times-city": {
   "ngay": "2026-12-22",
@@ -3919,12 +3931,14 @@
   "kq": "ok"
  },
  "g3-coffee-phuong-trang-k-town": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bowthai": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-the-coffee-house-times-city": {
   "ngay": "2026-12-22",
@@ -3971,13 +3985,14 @@
   "kq": "ok"
  },
  "g3-mum-mim-coffee-grand-world-ktown": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-hai-san-bien-dong": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Thêm toạ độ"
+  "ghi": ""
  },
  "tc-green-coffee-house": {
   "ngay": "2026-12-22",
@@ -4024,12 +4039,14 @@
   "kq": "ok"
  },
  "g3-tocotoco-sh1-kt12-k-town": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "rv-goong-bbq": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "tc-ting-ting-coffee-eatery": {
   "ngay": "2026-12-22",
@@ -4076,12 +4093,14 @@
   "kq": "ok"
  },
  "g3-ca-phe-dai-lam-moc": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-com-chay-thanh-tam": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "tc-terminal-cafe": {
   "ngay": "2026-12-22",
@@ -4129,12 +4148,14 @@
   "ghi": "Google ra: Lẩu Nướng LY VŨ Grand World 28m (tên khác)"
  },
  "g3-lau-bo-tu-do-mega-grand-world": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-pizza-4p-s-vincom-long-bien": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-matcha-vibe-times-city": {
   "ngay": "2026-12-22",
@@ -4181,12 +4202,14 @@
   "kq": "ok"
  },
  "g3-corner-grill-hotpot-grand-world-venice": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "rv-al-fresco-s-vincom-long-bien": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "tc-phe-la-vincom-times-city": {
   "ngay": "2026-12-22",
@@ -4233,13 +4256,14 @@
   "kq": "ok"
  },
  "g3-ninety-two-coffee-eatery-grand-world-ven": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-el-gaucho-argentinian-steakhouse": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "khong-tim-thay",
-  "ghi": "Google chỉ ra chi nhánh Metropolis"
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "tc-pho-cao-gia": {
   "ngay": "2026-12-22",
@@ -4286,13 +4310,14 @@
   "kq": "ok"
  },
  "g3-diamond-bbq-grand-world-venice": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-bac-vincom-long-bien": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay",
-  "ghi": "Google chỉ ra TTTM Vincom"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "tc-pho-lanh-times-city": {
   "ngay": "2026-12-22",
@@ -4339,13 +4364,14 @@
   "kq": "ok"
  },
  "g3-mr-k-kangpoohhouse": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "rv-lau-de-tuan-hang": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Quán quanh Riverside, thêm toạ độ"
+  "ghi": ""
  },
  "tc-pho-cao-gia-t6": {
   "ngay": "2026-12-22",
@@ -4387,13 +4413,14 @@
   "kq": "ok"
  },
  "g3-lau-cua-dong-grand-world": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-le-champ": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "khong-tim-thay",
-  "ghi": "Google ra Le Champ ở A26 HH04 Lưu Khánh Đàm, khác địa chỉ đang ghi"
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "tc-pho-hai": {
   "ngay": "2026-12-22",
@@ -4435,12 +4462,14 @@
   "kq": "ok"
  },
  "g3-ngon-lanh-de-tuoi-nui-da-mega-grand-worl": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-banh-mi-chao-xeo-xeo": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "tc-pho-ga-dong-tao": {
   "ngay": "2026-12-22",
@@ -4482,13 +4511,14 @@
   "kq": "ok"
  },
  "g3-com-ngon-2000": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-papa-s-pizza-bbq": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "khong-tim-thay",
-  "ghi": "Google ra Papa's ở 36 Nông Vụ, khác địa chỉ đang ghi"
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "tc-pho-t7-times-city": {
   "ngay": "2026-12-22",
@@ -4526,12 +4556,14 @@
   "ghi": "Google ra: Fresh Garden 5611m"
  },
  "g3-nem-nuong-hoa-beo": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-thom-buffet-hai-san": {
-  "ngay": "2026-12-14",
-  "kq": "khong-tim-thay"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "tc-koi-the-vincom-times-city": {
   "ngay": "2026-12-22",
@@ -4568,13 +4600,14 @@
   "kq": "ok"
  },
  "g3-ngan-que": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-com-tho-anh-nguyen-sai-dong": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Quán quanh Riverside, thêm toạ độ"
+  "ghi": ""
  },
  "tc-quan-bun-ca-cham-an-vien": {
   "ngay": "2026-12-22",
@@ -4611,13 +4644,14 @@
   "kq": "ok"
  },
  "g3-banh-mi-thu-tuong": {
-  "ngay": "2026-12-14",
-  "kq": "ok"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-be-thui-ha-noi": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Quán quanh Riverside, thêm toạ độ"
+  "ghi": ""
  },
  "tc-meat-plus-times-city": {
   "ngay": "2026-12-22",
@@ -4655,720 +4689,722 @@
   "ghi": ""
  },
  "_tim_khu": {
-  "vinhomes-thang-long": "2026-12-22",
+  "vinhomes-thang-long": "2026-12-24",
   "vinhomes-co-loa": "2026-12-23",
   "vinhomes-nguyen-chi-thanh": "2026-12-23",
   "vinhomes-green-bay": "2026-12-23",
   "vinhomes-metropolis": "2026-12-23",
   "vinhomes-dcapitale": "2026-12-23",
   "vinhomes-royal-city": "2026-12-23",
-  "vinhomes-times-city": "2026-12-22",
-  "vinhomes-smart-city": "2026-12-22",
+  "vinhomes-times-city": "2026-12-24",
+  "vinhomes-smart-city": "2026-12-24",
   "vinhomes-riverside": "2026-12-23",
-  "ecopark": "2026-12-22",
+  "ecopark": "2026-12-24",
   "vinhomes-ocean-park-1": "2026-12-23",
-  "vinhomes-ocean-park-2": "2026-12-22",
-  "vinhomes-ocean-park-3": "2026-12-22",
+  "vinhomes-ocean-park-2": "2026-12-24",
+  "vinhomes-ocean-park-3": "2026-12-24",
   "vinhomes-marina": "2026-12-23",
   "vinhomes-dragon-bay": "2026-12-23",
-  "vinhomes-west-point": "2026-12-22",
+  "vinhomes-west-point": "2026-12-24",
   "vinhomes-skylake": "2026-12-23",
-  "vinhomes-golden-river": "2026-12-22",
+  "vinhomes-golden-river": "2026-12-24",
   "vinhomes-gardenia": "2026-12-23",
-  "vinhomes-imperia-hai-phong": "2026-12-22",
-  "vinhomes-central-park": "2026-12-22",
+  "vinhomes-imperia-hai-phong": "2026-12-24",
+  "vinhomes-central-park": "2026-12-24",
   "vinhomes-star-city": "2026-12-23"
  },
  "rv-trau-thuy-hang": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-the-hung-snake-restaurant": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quoc-phuong-trai": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-vuon-am-thuc-huong-que": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-de-dong-giang-viet-hung": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-nha-hang-nguyen-van-duc-2": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-hai-san-ben-cang": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-nha-hang-trong-khach": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-ca-hai-san-b17": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-nuong-minzi-dao-hinh": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-ca-bien-a35": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-xuan-chu-vuon": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-kfc-sai-dong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-chinh-bo-quan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "rv-hong-khrua-am-thuc-thai-lan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-xuan-chu-goc": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ca-lang-viet-tri-viet-hung": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-bia-hoi-lau-nuong-phui-111": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-che-ngoc-thach-sai-dong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "rv-xuan-chu-co-so-3": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-an-ba-mau-beo": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-de-minh-phuong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-mm-food-long-bien": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-dau-mo": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-ngan-viet-hoa": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pha-lau-phu": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-huong-viet-banh-trang-cuon": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-com-dot-tho-hoi-an-sai-dong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-nha-hang-nho-que": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-vua-ga-ri-89": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bingxue-nguyen-lam": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-thu-huong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-ca-long-ninh": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-ca-bien-6": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ca-hoi-h69": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-canh-ca-ro-dong-ngoc-nhan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-omely-bbq": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bong-oc-hai-phong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-phuc-loc-quan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-thuy-nga-ga-manh-hoach": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-tam-xuan-quan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-com-ba-hai": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-truong-xuan-thuan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-hung-long-quan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ga-manh-hoach-kieu-anh": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-banh-my-ong-dung-89": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-hoa-beo-nem-nuong-nha-trang": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-cha-co-kym": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-rieu-moc-suon": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-nha-hang-bon-mua": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bo-phu-quy": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-ca-nhuan-nhung": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-xu-thai": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-lau-nuong-29-viet-hung": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-do-nha-que": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-tien-luong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-dau-123": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-net-viet-2-sam-cam-quan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": "Thêm giờ mở cửa"
  },
  "rv-bun-cha-chien-chieu": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-canh-ca-thai-binh": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-lau-cua-dong-thanh-vu-79": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-quyen": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-lau-cua-song-2t": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-ly-quoc-su-chu-huy-man": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-oc-pho-1993": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-ha-noi-xua": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-ech-viet-hung": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-chien-ga": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-bo-hue-o-tuyet": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-ga-anh-beo": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-hai-san-ha-phuong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-pho-27-sai-dong": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-duong-nun": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ha-be-rieu-cua-top-mo": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-ga-phong-beo": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ha-linh-quan-8": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-trau-lim": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-bo-hue-hung-coi": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-dau-ngon-viet-hung": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ga-tre-nhung-lau-rieu-cua": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-lau-cua-dong-huong-xua": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ctf-pho-ga-com-vp": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bun-rieu-ngon-bui-tung": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Quanh Riverside (anh Hiếu yêu cầu thêm Việt Hưng, Phúc Đồng, Sài Đồng, Phúc Lợi, Giang Biên)"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-oc-ba-dang": {
-  "ngay": "2026-12-14",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Quán quanh Riverside, thêm toạ độ"
+  "ghi": ""
  },
  "rv-pho-ha-noi-viet-hung": {
-  "ngay": "2026-12-14",
-  "kq": "ok",
-  "ghi": "Quán quanh Riverside, thêm toạ độ"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-trung-nguyen-legend-almaz": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-trung-nguyen-legend-symphony": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-an-cafe-phong-lan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-aha-cafe-phong-lan": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-highlands-nguyen-lam": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-quan-bia-cay-xoai": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ciao-cafe": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-chiubebrew-coffee": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-viet-phuong-nq-2-19": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-bat-dan-vinhomes": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bep-nho-man-phuc": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-bep-cuon-kinh-do": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-gon-tram-bua-an": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-pho-chi-chuyen-bo": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-jollibee-chu-huy-man": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-happy-vegan-loving-hut": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-nha-minh-coffee-kitchen": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-muong-pi-cafe": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-hanh-maison-coffee": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-highlands-50-chu-huy-man": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-moka-coffee-house": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-an-s-house-cafe": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-banh-ngon-long-bien": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-coffee-28": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-linh-cafe-cherrygau": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "rv-may-coffee-tea": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-ca-phe-hai-dang": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "rv-kaizen-kafe": {
-  "ngay": "2026-12-14",
-  "kq": "moi-them",
-  "ghi": "Almaz, Harmony (Phong Lan, Nguyệt Quế, Hướng Dương) và Sài Đồng – anh Hiếu yêu cầu"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "ep-bun-ca-sua-tinh-hoa": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-bun-rieu-pho-co": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-bun-dau-dan-chu-dan-chu-quan": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-hoi-an-bread-banh-my-hoi-an": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-highlands-coffee": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-banh-mi-hoi-an-ecopark-landmark2": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-quan-nha-ta-97-marina-ecopark": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-tram-an-vat-ecopark-2": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-tiem-banh-trang-tron": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-banh-sinh-nhat-ecopark-mymy-bakery": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-daisy-ecopark": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ"
+  "ghi": ""
  },
  "ep-a-thuy-chuyen-hat-de-cac-loai-banh-tu-ha": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ"
+  "ghi": ""
  },
  "ep-banh-sinh-nhat-ngon-lee-bakery-ecopark": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-lim-enchantee-tiem-banh-ban-niem-vui": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-pizz": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-pizza-hut": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-com-tay-cam-solforest": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-ga-ham-sam-dodohan": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-an-chay-buffet": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "ep-kem-trang-tien-chi-nhanh-75-thao-nguyen": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-moc-quynh-ecopark": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "ep-kem-trang-tien-ecopark": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o2-kem-nuoc-giai-khat-xuc-xich-ca-vien-hang": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o2-nau": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o2-cafe-minh-hy": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o2-chao-dinh-duong-sao-mai-bep-be-hoa-ocean": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
@@ -6053,299 +6089,299 @@
   "ghi": "Bổ sung giờ"
  },
  "o1-lofi-ocean-park-ca-phe-o-long-lau-phai-d": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-bavia-coffee": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-katie-tea-and-coffee": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-an-coffee-54-malibu-walk-vhop1": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-1972cafe": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-phe-la-vinhomes-ocean-park": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-nuoc-ep-chay-pho-fresh-fruit-juice": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ"
+  "ghi": ""
  },
  "o1-june-cafe": {
-  "ngay": "2026-12-15",
-  "kq": "ok",
-  "ghi": "Bổ sung giờ"
+  "ngay": "2026-12-24",
+  "kq": "dong",
+  "ghi": "Google ghi Bị đóng vĩnh viễn"
  },
  "o1-che-chang-hi-vinhomes-ocean-park": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-tieu-minh-coffee-and-restaurant": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-gau-coffee-vin-ocp1": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-dao-matcha-vin-ocp1": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-cafe-kinh-bac-legend": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-heaven-tra-ngon-biet-noi": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-tocotoco-toa-s209-vin-ocean-park-gia-lam": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-mam-tra-ocean-park": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-bingxue-ocean-park": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-lau-ga-hoa-lo": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ"
+  "ghi": ""
  },
  "o1-love-share-lau-xien-que": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-lau-tu-xuyen": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-lau-ga-than-hoa-77": {
-  "ngay": "2026-12-15",
-  "kq": "ok",
-  "ghi": ""
+  "ngay": "2026-12-24",
+  "kq": "dong",
+  "ghi": "Google ghi Bị đóng vĩnh viễn"
  },
  "o1-lau-nuong-trung-hoa": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-bo-nam-nuong-chat-vinhomes-ocp": {
-  "ngay": "2026-12-15",
-  "kq": "ok",
-  "ghi": ""
+  "ngay": "2026-12-24",
+  "kq": "dong",
+  "ghi": "Google ghi Bị đóng vĩnh viễn"
  },
  "o1-banh-trang-hoang-beo-vin1": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-bun-rieu-co-bong": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-mot-noi-lau": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-thit-nuong-trung-hoa": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-kkul-bbq-hotpot": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-nuong-bbq-ocean-park-1-2-3": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-ho-kinh-doanh-bo-nam-nuong": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-xien-nuong-trung-hoa": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-quan-thit-nuong": {
-  "ngay": "2026-12-15",
-  "kq": "khong-tim-thay",
-  "ghi": "Tên quá chung chung"
+  "ngay": "2026-12-24",
+  "kq": "ok",
+  "ghi": ""
  },
  "o1-chan-ga-nuong-nadi-ocean-park-1": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-ganh-ocean-park": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-chang": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-bo-tung-hoi": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-bo-nhu-y-vinhomes-ocean-park": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-dac": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-ga-phuong": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-an-gia": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-quyen": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-ga-oanh": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-pho-ga-phuong-vinhomes-ocean-park": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "o1-bit-tet-nhu-y": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
+ },
+ "g3-quan-canh-dieu-vang-70": {
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
- "g3-quan-canh-dieu-vang-70": {
-  "ngay": "2026-12-15",
-  "kq": "ok",
-  "ghi": "Bổ sung điện thoại"
- },
  "g3-il-divo-restaurant-grand-world-the-venic": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "g3-ga-81-ga-9-cua-mega-grand-world": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ, điện thoại"
+  "ghi": ""
  },
  "g3-lau-ca-keo-sau-ngan": {
-  "ngay": "2026-12-15",
-  "kq": "ok",
-  "ghi": "Bổ sung giờ, điện thoại"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "g3-oc-to-he-thong-sai-gon-cs10": {
-  "ngay": "2026-12-15",
-  "kq": "ok",
-  "ghi": "Bổ sung giờ, điện thoại"
+  "ngay": "2026-12-24",
+  "kq": "khong-tim-thay",
+  "ghi": "Google không ra quán khớp tên và vị trí"
  },
  "g3-ga-ran-singchickie": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "g3-nha-hang-tu-vi-giang-grand-world-the-ven": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ, điện thoại"
+  "ghi": ""
  },
  "g3-madame-linh-coffee-art-space": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung điện thoại"
+  "ghi": ""
  },
  "g3-cafe-pb14-44": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ, điện thoại"
+  "ghi": ""
  },
  "g3-ocean-city-coffee": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
   "ghi": ""
  },
  "g3-t-breeze-tea-coffee-grand-world": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ, điện thoại"
+  "ghi": ""
  },
  "g3-coffee-tea-goc-ban": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung điện thoại"
+  "ghi": ""
  },
  "g3-fuin-coffee-and-tea-grand-world-ktown": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung giờ, điện thoại"
+  "ghi": ""
  },
  "g3-an-nhien-coffee": {
-  "ngay": "2026-12-15",
+  "ngay": "2026-12-24",
   "kq": "ok",
-  "ghi": "Bổ sung điện thoại"
+  "ghi": ""
  },
  "g3-d-ami-cafe-restaurant-grand-world-venice": {
   "ngay": "2026-12-15",
@@ -6478,8 +6514,9 @@
   "ghi": ""
  },
  "sc-nha-hang-nhat-ban-maruk-vinhomes-smart-c": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "gb-pho-thien": {
   "ngay": "2026-12-15",
@@ -6747,8 +6784,9 @@
   "ghi": ""
  },
  "sk-bareumi-skylake": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "sk-net-hue-skylake": {
   "ngay": "2026-12-16",
@@ -8196,8 +8234,9 @@
   "ghi": "không khớp chắc chắn trên Google"
  },
  "o1-gioia-cafe-restaurant": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "o1-com-nieu-doi-quang-ganh": {
   "ngay": "2026-12-17",
@@ -8315,8 +8354,9 @@
   "ghi": ""
  },
  "o1-buffet-chay-dieu-toan-co-so-2": {
-  "ngay": "2026-12-23",
-  "kq": "tamnghi"
+  "ngay": "2026-12-24",
+  "kq": "tamnghi",
+  "ghi": "Google vẫn ghi Tạm thời đóng cửa"
  },
  "o1-gelato-italia-ocean-park": {
   "ngay": "2026-12-17",
@@ -9591,5 +9631,130 @@
   "ngay": "2026-12-23",
   "kq": "moi-them",
   "ghi": "Thêm từ Google Maps"
+ },
+ "tc-meitea-park-hill": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa Park Hill, Vinhomes Times City, 458 Minh Khai, Hà Nội"
+ },
+ "sc-milano-coffee-smartcity": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa Masteri B, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+ },
+ "sc-rose-cafe-pub-vuon-nhat": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Khu vườn Nhật, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+ },
+ "sc-mo-coffee-tea": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa SA5, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+ },
+ "sc-harmony-coffee": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa A Masteri West Heights, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+ },
+ "sc-laboong-s105": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Shophouse S105, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+ },
+ "sc-ngoc-lan-bakery": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa S4.02, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+ },
+ "gr-maison-k": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, TP. Hồ Chí Minh"
+ },
+ "im-hang-cuon-pho-37": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Căn BH01-06, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+ },
+ "im-dinh-am-thuc-dan-da": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Căn BH01-55A, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+ },
+ "im-lau-be-xay": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Shophouse B01-48, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+ },
+ "im-highlands-vincom-imperia": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Vincom Plaza Imperia, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+ },
+ "im-highlands-bh02-08": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Căn BH02-08, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+ },
+ "cp-kohaku-sashimi-yakiniku": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "B1-29.30 Vincom Center Landmark 81, Vinhomes Central Park, TP. Hồ Chí Minh"
+ },
+ "cp-highlands-park-1-09": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Shophouse P1.09, Vinhomes Central Park, TP. Hồ Chí Minh"
+ },
+ "cp-togocafe-park-3": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "SH.02 tòa Park 3, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+ },
+ "cp-hd-coffee-and-music": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa Park 5, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+ },
+ "cp-highlands-landmark-4": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "L4-01 tòa Landmark 4, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+ },
+ "cp-trung-nguyen-e-coffee-park-1": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "SH.07 tòa Park 1, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+ },
+ "cp-banh-mi-1975": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tầng B1 Vincom Center Landmark 81, Vinhomes Central Park, TP. Hồ Chí Minh"
+ },
+ "cp-banh-bao-bong": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa Park 3, Vinhomes Central Park, 208 Nguyễn Hữu Cảnh, TP. Hồ Chí Minh"
+ },
+ "ep-hungry-kat-croissant": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Tòa S3 Sky Oasis, Ecopark"
+ },
+ "ep-bake-and-co": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "TT201S08 Thủy Tiên 2, Ecopark"
+ },
+ "ep-banh-cuon-nong-park-river": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "Park River, Ecopark"
+ },
+ "ep-banh-cuon-cao-bang-sky-oasis": {
+  "ngay": "2026-12-24",
+  "kq": "moi-them",
+  "ghi": "26 Sky Oasis, Ecopark"
  }
 }

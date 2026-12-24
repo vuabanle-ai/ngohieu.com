@@ -1,5 +1,29 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 24/12/2026
+
+- **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Riverside 134 · Ocean Park 1: 47 · Ocean Park 3: 38 · Ecopark 24 · Ocean Park 2: 5 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 14–15/12. Còn khoảng 450 quán đến hạn (Times City, Smart City, Royal City, Central Park…) để lần sau. Google không chặn lần này.
+- **Cách làm:** đọc kết quả tìm kiếm của Google Maps (cùng dữ liệu trang hiển thị), nhận quán khớp tên và cách vị trí cũ dưới 150 m; trạng thái đóng cửa vĩnh viễn đã đối chiếu lại trên trang quán (June cafe: "Bị đóng vĩnh viễn").
+- **Kết quả:** 219 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 3 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 19 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (3, Ocean Park 1):** June cafe (S1-10); Lẩu Gà Than Hoa 77; Bò Nầm Nướng CHẤT.
+- **Tạm nghỉ / mở lại:** 9 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City, Bareumi Skylake). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 8 quán (Ocean Park 3: Quán Cà Phê và Homestay Grand World, ToCoToCo SH1-KT12 K-Town, Corner Grill & Hotpot, Mr.K Kangpoohhouse; Riverside: Quán Bắc Vincom Long Biên, Chinh Bò Quán, Chè Ngọc Thạch Sài Đồng, Nét Việt 2 – Sâm Cầm Quán) · **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có (2 câu "khai trương" chỉ nằm trong bài đánh giá, không tính).
+
+### Quán mới thêm (25 quán)
+- **Central Park (8):** Kohaku Sashimi & Yakiniku, Bánh Mì 1975 (B1 Vincom Landmark 81); Highlands Coffee Park 1.09; Highlands Coffee Landmark 4; TOGOcafe Park 3; HD Coffee and Music (Park 5); Trung Nguyên E-Coffee Park 1; Bánh bao Bống (Park 3).
+- **Smart City (6):** Milano Coffee (Masteri B); Harmony Coffee (Masteri West Heights); Rosé Café & Pub (Vườn Nhật); Mỡ Coffee & Tea (SA5); LaBoong S105; Bánh Sinh Nhật Ngọc Lan (S4.02).
+- **Imperia Hải Phòng (5):** Hàng Cuốn Phố 37 (BH01-06); Dinh Ẩm thực dân dã (BH01-55A); Lẩu Bề Xay (B01-48); Highlands Coffee Vincom Imperia; Highlands Coffee BH02-08.
+- **Ecopark (4):** Hungry Kat Croissant & Milkbread (S3 Sky Oasis); Bake & Co (Thủy Tiên 2); Bánh cuốn Cao Bằng (Sky Oasis); Bánh cuốn nóng Park River.
+- **Times City (1):** Meitea Park Hill. · **Golden River (1):** Maison K (Aqua 3).
+- Đã tìm ở 10 khu: Thăng Long, Times City, Smart City, West Point, Golden River, Imperia Hải Phòng, Central Park, Ocean Park 2, Ocean Park 3, Ecopark. Thăng Long vẫn không ra quán nào trong khu (kết quả là Nam An Khánh, Thăng Long Number One); West Point, Ocean Park 2, 3: không có quán mới trong khu.
+- **Không thêm:** Fresh Garden Masteri West Heights (có thể trùng Fresh Garden Smart City đã có); Trà sữa La Boong SA5 (Google ghi địa chỉ Đông Lao, ngoài khu); Bánh Hilô, Thạch Thảo (xưởng bánh, không rõ vị trí); Highlands Park 1 (mã cộng, có thể trùng P1.09); Phố Hàng Ngan 722 Điện Biên Phủ, 7 Kafe, Butter In Bake (hẻm Nguyễn Hữu Cảnh, ngoài Central Park); An Nam Quán (Galleria Residence, không phải Golden River); quán phố Lạc Trung, Minh Khai (ngoài Times City); Funny Cake, Bánh cuốn Thu Thảo Ecopark (địa chỉ không rõ).
+
+### Không xác định được trên Google (giữ nguyên, 19)
+- **Riverside (11):** Goong BBQ, Cơm chay Thành Tâm, El Gaucho, Le Champ, Bánh mì chảo Xèo Xèo, Papa's Pizza & BBQ, Cá Lăng Việt Trì Việt Hưng, Phở Hà Nội Việt Hưng, Trung Nguyên Legend Café, Linh café (CherryGau), Quán Thơm – Buffet hải sản (Google ra quán cùng tên ở Ocean Park, không nhận).
+- **Ocean Park 3 (7):** Cake Heaven (cách 193 m), Time Coffee, Lẩu Bò Tự Do, Lẩu Cua Đồng, Ngon & Lành – Dê tươi Núi đá, Lẩu cá kèo Sáu Ngân, Ốc Tô Hệ Thống Sài Gòn CS10. · **Ocean Park 1 (1):** Bít tết Như Ý (ghim cách 811 m).
+
 ## Lần chạy 23/12/2026
 
 - **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Ocean Park 2: 165 · Ocean Park 3: 77 · Ecopark 4 · Ocean Park 1: 2 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 14/12. Còn khoảng 430 quán đến hạn (Ocean Park 1, Riverside, Times City, Smart City…) để lần sau. Google không chặn lần này.
