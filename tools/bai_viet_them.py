@@ -1428,15 +1428,16 @@ dict(
  title='Noble Crystal Tây Hồ: vị trí, 5 tòa, tiện ích, chính sách, bàn giao',
  desc='Tổng quan Noble Crystal Tay Ho WorldHotels Residences tại Ciputra: 5 tòa 40 tầng, tòa S5 Sol Crystal đang bán, tiện ích, chính sách, tiến độ, bàn giao 2027.',
  img='/du-an/Noble-Crystal-Tay-Ho/anh-noble-crystal-tay-ho.jpg', alt='Noble Crystal Tây Hồ, 5 tòa S1 đến S5', area='KĐT Nam Thăng Long (Ciputra), phường Phú Thượng, Hà Nội',
- kv=[('Tên thương mại','Noble Crystal Tay Ho WorldHotels Residences'),('Phát triển dự án','Sunshine Group, thương hiệu Noble (NobleX)'),('Quản lý vận hành','Tiêu chuẩn WorldHotels của BWH Hotels'),
+ kv=[('Tên thương mại','Noble Crystal Tay Ho WorldHotels Residences'),('Chủ đầu tư','Công ty CP Bất động sản Wonderland (thành viên Sunshine Group)'),('Phát triển dự án','Noble (NobleX)'),('Quản lý vận hành','Tiêu chuẩn WorldHotels của BWH Hotels'),
      ('Vị trí','Giao lộ đại lộ 40m và trục Nguyễn Văn Huyên kéo dài, KĐT Nam Thăng Long (Ciputra), phường Phú Thượng, Hà Nội'),
-     ('Quy mô','5 tòa tháp 40 tầng: S1 Luna, S2 Lumina, S3 Aura, S4 Stella, S5 Sol Crystal'),('Sản phẩm','Căn hộ hàng hiệu, gần 90% là căn thông tầng (duplex)'),
+     ('Diện tích đất','50.850 m², mật độ xây dựng 30%'),('Quy mô','5 tòa tháp 40 tầng: S1 Luna, S2 Lumina, S3 Aura, S4 Stella, S5 Sol Crystal; 955 căn hộ và 60 biệt thự'),('Sản phẩm','Căn hộ hàng hiệu, gần 90% là căn thông tầng (duplex)'),
      ('Đang mở bán','Tòa S5 Sol Crystal'),('Tiện ích','Hơn 50 tiện ích, biển hồ Crystal Lagoon 7.200 m²'),('Pháp lý','Sở hữu lâu dài'),('Bàn giao dự kiến','Năm 2027')],
  body='''
 <h2>Noble Crystal Tây Hồ ở đâu?</h2>
 <p>Noble Crystal Tay Ho WorldHotels Residences nằm trong khu đô thị Nam Thăng Long (Ciputra), phường Phú Thượng, Hà Nội, ở giao lộ của đại lộ 40m và trục Nguyễn Văn Huyên kéo dài nối Cầu Giấy, Tây Hồ, Bắc Từ Liêm. Theo chủ đầu tư, dự án có 4 mặt tiền, nhìn sông Hồng và Hồ Tây, liền kề công viên 65 ha, gần cầu Nhật Tân và cầu Thăng Long.</p>
 <h2>Quy mô và 5 tòa tháp</h2>
-<p>Dự án có 5 tòa cao 40 tầng xếp dọc đại lộ 40m: S1 Luna, S2 Lumina, S3 Aura, S4 Stella và S5 Sol Crystal. Gần 90% sản phẩm là căn hộ thông tầng, bàn giao nội thất hàng hiệu theo phong cách Modern hoặc Indochine. Tòa đang mở bán là <b>S5 Sol Crystal</b>. Xem vị trí từng tòa trên <a href="/du-an/Noble-Crystal-Tay-Ho/">tổng mặt bằng Noble Crystal Tây Hồ</a>.</p>
+<p>Chủ đầu tư là Công ty CP Bất động sản Wonderland, thành viên Sunshine Group; Noble là đơn vị phát triển. Dự án rộng 50.850 m² trên ô đất CT01-CT và CT01-TT khu đô thị Ciputra, gồm 955 căn hộ và 60 biệt thự.</p>
+<p>Dự án có 5 tòa cao 40 tầng xếp dọc đại lộ 40m: S1 Luna, S2 Lumina, S3 Aura, S4 Stella và S5 Sol Crystal. Gần 90% sản phẩm là căn hộ thông tầng, bàn giao nội thất hàng hiệu theo phong cách Modern hoặc Indochine. Tòa đang mở bán là <b>S5 Sol Crystal</b>. Tòa S5: tầng 1 – 5 thương mại dịch vụ, tầng 6 – 7 căn hộ 1 mặt sàn 1 – 3 phòng ngủ, tầng 8 – 38 sky villa thông tầng 3 – 4 phòng ngủ (tầng 20 tiện ích), penthouse DL15 tầng 37 – 38 thông thủy 609,5 m². Xem vị trí từng tòa trên <a href="/du-an/Noble-Crystal-Tay-Ho/">tổng mặt bằng Noble Crystal Tây Hồ</a>.</p>
 <h2>Tiện ích</h2>
 <ul>
 <li><b>Mặt đất</b>: biển hồ Crystal Lagoon rộng 7.200 m², dài gần 500 m, hồ bơi trung tâm, bãi cát, bóng chuyền bãi biển, khu vui chơi trẻ em, khu cắm trại, vườn hoa bốn mùa.</li>
