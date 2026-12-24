@@ -261,7 +261,16 @@ function datVw(v) { vw = v; D.querySelectorAll('#sV button').forEach(b => b.clas
   if (v === '2') { ve2(); vua2(toa || (innerWidth < 700 ? 'A2' : '')); giuaTang() } else if (T) T.can = true; nhan3() }
 $('sV').onclick = e => { const b = e.target.closest('button'); if (b && Q) { datVw(b.dataset.v); track('xem_3d', { v: b.dataset.v }) } };
 $('tangs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const x = $('tangs').scrollLeft; tang = b.dataset.f; ve2(); $('tangs').scrollLeft = x };
-const doCut = () => { const n = +$('cut').value, f = TANG.find(x => so(x) === n); $('cutv').textContent = f || (n === 15 ? '15 (tiện ích)' : n) };
+// Cột tầng bên trái: bấm số tầng để cắt sa bàn tới tầng đó (thay thanh kéo, anh Hiếu yêu cầu 24/12/2026)
+const CUT = [[30, 'Tất cả'], ...TANG.slice().reverse().flatMap(f => so(f) === 14 ? [[15, '15', 'TI'], [14, f]] : [[so(f), f]])];
+const doCut = () => { const n = +$('cut').value, f = TANG.find(x => so(x) === n); $('cutv').textContent = f || (n === 15 ? '15 (tiện ích)' : n); veCut() };
+function veCut() {
+  const l = $('cutl'); if (!l) return; const n = +$('cut').value;
+  l.innerHTML = CUT.map(([k, ten, ghi]) => { const sl = Q && !ghi && k < 30 ? Object.keys(Q.available).filter(m => so(tach(m).tang) === k).length : 0;
+    return `<button type="button" data-k="${k}" class="${k === n ? 'on' : ''}${sl || k === 30 ? '' : ' k'}" aria-label="${k === 30 ? 'Xem cả tòa' : 'Tầng ' + ten + (ghi ? ' tiện ích' : ', còn ' + sl + ' căn')}">${ten}<small>${k === 30 ? '' : ghi || sl || '–'}</small></button>` }).join('');
+  const b = l.querySelector('.on'); if (b) { const r = b.offsetTop - l.clientHeight / 2 + b.offsetHeight / 2; if (r < l.scrollTop || r > l.scrollTop + l.clientHeight - b.offsetHeight) l.scrollTop = r }
+}
+$('cutl').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('cut').value = b.dataset.k; $('cut').oninput() };
 $('cut').oninput = () => { doCut(); to3(); const c = +$('cut').value >= 29; if (c !== cao) { cao = c; vua3() } };
 let rw = innerWidth; addEventListener('resize', () => { if (!Q) return; if (vw === '2') vua2(toa || (innerWidth < 700 ? 'A2' : '')); else if (Math.abs(innerWidth - rw) > 80) vua3(); rw = innerWidth });
 
@@ -270,7 +279,7 @@ LocCan.tao({ khung: '#g3', can: () => Q && MB ? LocCan.tuQuy(Q) : [], chon: ma =
 /* ───────── Nạp dữ liệu, tự đọc lại mỗi 5 phút ───────── */
 const doc = () => fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json());
 function nhan(q) {
-  Q = q; const n = Object.keys(q.available).length; $('upd').innerHTML = `Còn <b>${n}</b> căn, cập nhật ${esc(q.updated)}`;
+  Q = q; veCut(); const n = Object.keys(q.available).length; $('upd').innerHTML = `Còn <b>${n}</b> căn, cập nhật ${esc(q.updated)}`;
   ve2(); veDs(); veBang(); to3();
 }
 Promise.all([fetch('mat-bang.json').then(r => r.json()), doc()]).then(([mb, q]) => {
