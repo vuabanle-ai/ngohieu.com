@@ -142,11 +142,11 @@
 - Sa bàn mặc định là "Mặt bằng tầng": ảnh mặt bằng gốc lấy thẳng từ masterisehomes.com (không lưu bản sao), khung từng căn trong `mat-bang.json` dựng bằng `python3 tools/build_mb_masteri_lakeside.py` (khung đo tay, DT TT chép đúng nhãn trên từng ảnh). Tòa L3 dùng chung mặt bằng L2 như trang chủ đầu tư. Tầng 20 chủ đầu tư không có ảnh riêng: hiện ảnh tầng 5–19, DT theo bảng hàng.
 
 ## Noble Crystal Tây Hồ (19/12/2026)
-- Trang du-an/Noble-Crystal-Tay-Ho: sa bàn là tổng mặt bằng gốc lấy thẳng từ crystaltayho.noblex.vn (không lưu bản sao), 5 nút tòa S1 Luna … S5 Sol Crystal đặt theo tỉ lệ ảnh (mảng `TOA` trong index.html). Ảnh thẻ/og `anh-noble-crystal-tay-ho.jpg` là ảnh tự vẽ.
-- CHƯA có bảng hàng, mặt bằng tầng S5: các link bom.so của đại lý không mở được từ máy chủ lẫn trình duyệt; sheet CHECK ĐL HUONG chưa có tab. Có bảng hàng thì dựng mặt bằng tầng tòa S5 như Masteri Lakeside, không điền số đoán.
-- Chế độ Vệ tinh (mặc định): ranh `VIEN`, 5 tòa `VT` dò trên ảnh Esri z18; tổng mặt bằng chủ đầu tư ốp lên bằng phép chiếu 4 góc (`OP.goc` trên ảnh gốc ↔ 4 góc `VIEN`, CSS matrix3d), có nút tắt và chỉnh độ đậm. Đổi ranh thì sửa cả hai cho khớp.
-- Chế độ Mặt bằng: thanh tầng 1–40. Tầng 4, 5, 20, 39, 40: mặt bằng tiện ích từ crystaltayho.noblex.vn. Tầng 6–7, 8–28 (trừ 20), 29–36, 37–38: mặt bằng tầng tòa S5 lấy thẳng từ noblecrystaltayhociputra.com (`NHOM`, 1530px, bản nét nhất tìm được).
-- `CAN` (44 mẫu căn S5): mã, loại, DT tim tường/thông thủy (căn thông tầng ghi T1, T2), số căn, chép đúng từng bảng thông số chủ đầu tư trên noblecrystal.com.vn (ảnh 2000px lấy thẳng, không lưu); tổng thông thủy đã kiểm bằng T1 + T2. Bảng 37–38 chỉ có penthouse DL15. Mẫu DL08A tầng 29–36 bảng in "10 căn" (các mẫu cùng nhóm in 04), giữ đúng như in.
+- Trang du-an/Noble-Crystal-Tay-Ho: từ 24/12/2026 (anh Hiếu hỏi "ko làm sa bàn 3D dc à") màn đầu là sa bàn 3D chung trang-cc.js + sa-ban-cc.js trên ảnh vệ tinh. `hinh-3d.json` dựng bằng `python3 tools/nct_hinh_3d.py`: tổng mặt bằng chủ đầu tư (crystaltayho.noblex.vn ground1new.png, cắt thành `nen-tong-mat-bang.webp`) trải nền theo ranh dự án; tòa S5 đặt vào khối S5 trên tổng mặt bằng (`S5_NEN`), khung căn đo tay trên mặt bằng tầng S5 (P67, P828) nên hình căn minh họa. S1 – S4 chưa mở bán: khối kính 40 tầng.
+- Căn thông tầng: một mã cho 2 tầng (S5-10-DL01 gồm tầng 10, 11); tầng trên ốp nửa phải bản vẽ (lệch `DX` = 777 px), căn giữ cùng vị trí. Tầng 8 – 19 cặp chẵn-lẻ, 21 – 36 cặp lẻ-chẵn, 37 – 38 penthouse DL15.
+- Mặt bằng tầng S5 lấy thẳng từ noblecrystaltayhociputra.com (`MB`, 1530px), tiện ích tầng 4, 5, 20, 39, 40 từ crystaltayho.noblex.vn (`TI`); không lưu bản sao.
+- `CAN` (44 mẫu căn S5): mã, loại, DT tim tường/thông thủy (căn thông tầng ghi T1, T2), số căn, chép đúng từng bảng thông số chủ đầu tư trên noblecrystal.com.vn; tổng thông thủy đã kiểm bằng T1 + T2. Mẫu DL08A tầng 29–36 bảng in "10 căn" (các mẫu cùng nhóm in 04), giữ đúng như in.
+- CHƯA có bảng hàng (bom.so không mở được; anh Hiếu sẽ gửi quỹ căn sau): `quy: null`, không ghi giá. Có bảng hàng thì thêm quy-hang.json theo mã S5-tầng dưới-mã căn.
 - KHÔNG đưa số tài khoản booking/cọc lên web.
 
 ## Noble Crystal Long Biên (19/12/2026)
