@@ -56,12 +56,16 @@ def datToa(ma):
     h = unary_union([box(*k) for k in kh.values()]).buffer(5 * ppm, join_style='mitre').buffer(-5 * ppm, join_style='mitre')
     x0, y0, x1, y1 = h.bounds; c = np.array([(x0 + x1) / 2, (y0 + y1) / 2]); r = np.array(phai, float) / math.hypot(*phai); Rm = np.array([[r[0], r[1]], [-r[1], r[0]]])
     return lambda pts: met((np.asarray(pts, float) - c) / ppm * PM @ Rm + tam)
+# Tầng 38 tòa L2, L3 đánh số lại căn: căn 11…22 nằm đúng chỗ căn 16…27 tầng điển hình; 08, 09, 10 là Penthouse gộp nhiều căn (bỏ khi khớp ảnh)
+DOI = {'L2-38': dict(zip(['11','12','12A','15A','15','16','17','18','19','20','21','22'], ['16','17','18','19','20','21','22','23','24','25','26','27']))}
+BO_38 = {'08', '09', '10'}
 moi = {}   # điểm ảnh của ảnh bất kỳ -> mét cảnh Senique
 for ma in MLS:
     ref = MLS[ma][1]; f = datToa(ma)
     for anh in set(MB['tang'][ma].values()):
-        A = MB['anh'][anh]['khung']; R = MB['anh'][ref]['khung']; chung = [c for c in A if c in R]
-        T = dongDang([tamK(A[c]) for c in chung], [tamK(R[c]) for c in chung])
+        A = MB['anh'][anh]['khung']; R = MB['anh'][ref]['khung']
+        doi = DOI.get(anh, {}); cap = [(c, doi.get(c, c)) for c in A if doi.get(c, c) in R and not (anh in DOI and c in BO_38)]
+        T = dongDang([tamK(A[a]) for a, _ in cap], [tamK(R[b]) for _, b in cap])
         moi[(ma, anh)] = (lambda T, f: lambda pts: f(np.asarray(pts, float) @ T[:, :2].T + T[:, 2]))(T, f)
 # toạ độ cảnh Senique -> mercator -> mét quanh tâm mới (giữa 3 tòa)
 mer = lambda p: np.array([TAM_S[0] + p[0] * KS, TAM_S[1] - p[1] * KS])

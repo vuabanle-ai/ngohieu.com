@@ -179,7 +179,7 @@ import { moTrang } from '/assets/trang-cc.js?v=30';
 const [TO, MB] = await Promise.all([fetch('toa.json?v=3').then(r => r.json()), fetch('mat-bang.json?v=4').then(r => r.json())]);
 const T = Object.fromEntries(TO.toa.map(t => [t.id, t])), so = v => v == null ? '' : Number(v).toLocaleString('vi-VN');
 window.MLS3D = await moTrang({ them: c => import('/du-an/The-Senique/vin1/nen-cc.js?v=1').then(m => m.nenVin1(c)), canh: { url: '/du-an/The-Senique/vin1/toan-khu-3d.json?v=1', bo: 'Masteri Lakeside', goc: '/du-an/', khu: 'Cả khu Ocean Park 1', the: true }, xa: 2.2, coChu: 1.6, vt: [[16, 3, -3, 4], [17, 3, -1.5, 3], [18, 2, -.5, 2]],
- hinh: 'hinh-3d.json?v=3', matTien: { '*': { url: '/du-an/The-Senique/vin1/mt-lakeside.webp?v=1', rong: 46, tang: 36 } }, quy: '/du-an/vinhomes-ocean-park/quy-hang.json', quyBu: Q => { const o = {}; for (const k of ['available', 'check', 'sold']) o[k] = Object.fromEntries(Object.entries(Q[k]).filter(([m]) => m.startsWith('MLS:')).map(([m, v]) => [m.slice(4), v])); return o },
+ hinh: 'hinh-3d.json?v=4', matTien: { '*': { url: '/du-an/The-Senique/vin1/mt-lakeside.webp?v=1', rong: 46, tang: 36 } }, quy: '/du-an/vinhomes-ocean-park/quy-hang.json', quyBu: Q => { const o = {}; for (const k of ['available', 'check', 'sold']) o[k] = Object.fromEntries(Object.entries(Q[k]).filter(([m]) => m.startsWith('MLS:')).map(([m, v]) => [m.slice(4), v])); return o },
  dau: 'L2', goc: [.72, .78, .92],
  ten3d: 'Sa bàn 3D Masteri Lakeside: 3 tòa The Liberty, The Harmony, The Majesty trong Vinhomes Ocean Park 1',
  TEN: { L1: 'L1 The Liberty', L2: 'L2 The Harmony', L3: 'L3 The Majesty' },
