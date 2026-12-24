@@ -86,6 +86,8 @@ def main():
         gia_rieng = d.get('price') if isinstance(d.get('price'), dict) else {}
         for k in ('available', 'check', 'sold'):
             m = d.get(k) or {}
+            if k == 'available':          # Phố Hiến: căn cần check nằm cả trong available, chỉ tính là Check hàng
+                m = {ma: v for ma, v in m.items() if ma not in (d.get('check') or {})}
             dem[k] = len(m)
             for ma in sorted(m):
                 v = m[ma]
