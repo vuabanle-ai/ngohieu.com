@@ -46,6 +46,11 @@ ANH = {
  'L1-25-33': dict(url=U + '25-33-1.png', w=1627, h=1862, ten='Tầng 25 – 33', khung=t1(R1, 61, -15, 1.024),
    dt=dt('47.3 47.3 26.7 67.1 66.6 64.5 62.0 62.0 64.1 63.0 25.8 83.0 82.7 46.0 46.0 46.1 67.3', K1)),
 }
+# Loại căn in trên từng ảnh (CH-xx …): khác bảng hàng ở L1 căn 01, 02, 15, 15A, 16 (sơ đồ ghi 1PN, bảng ghi 1PN+) và tầng 38 căn 15 (sơ đồ 2PN+).
+L1L = dict(zip(K1, '1PN 1PN Studio 2PN+ 2PN+ 2PN 2PN 2PN 2PN+ 2PN Studio 3PN 3PN 1PN 1PN 1PN 2PN+'.split()))
+L2L = dict(zip(K2, '3PN Studio 2PN 2PN 2PN Studio 3PN 2PN Studio 3PN 2PN+ 2PN 2PN 1PN 2PN+ 1PN 1PN 1PN 1PN 2PN+ 1PN 2PN 2PN 2PN+ 3PN Studio 2PN'.split()))
+L38 = dict(zip(['01','02','03','05A','05','06','08A','08','09','10','11','12','12A','15A','15','16','17','18','19','20','21','22'], '3PN Studio 2PN 2PN 2PN Studio 3PN Penthouse Penthouse Penthouse 1PN 1PN 1PN 1PN 2PN+ 1PN 2PN 2PN 2PN+ 3PN Studio 2PN'.split()))
+for k, a in ANH.items(): a['loai'] = L38 if k == 'L2-38' else L1L if k.startswith('L1') else L2L
 def tang(toa, f):
     if toa == 'L1': return 'L1-02-04' if f <= 4 else 'L1-25-33' if f >= 25 else 'L1-05-24'
     return 'L2-02-04' if f <= 4 else 'L2-05-19' if f <= 20 else 'L2-38' if f == 38 else 'L2-21-37'

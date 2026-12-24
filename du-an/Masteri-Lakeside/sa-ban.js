@@ -27,7 +27,8 @@ function dung() {
         const st = qa ? 'con' : qc ? 'check' : (qs || ban.has(ma)) ? 'ban' : 'ngoai';
         const q = qa || qc || qs || {};
         const am = MB && MB.anh[MB.tang[t.id][f]], dtMb = am && !MB.khong_anh_rieng.includes(String(f)) ? am.dt[c.so] : null;
-        CAN[ma] = { ma, toa: t, tang: f, so: c.so, x: c.x, w: c.w, dt: dtMb ?? c.dt ?? q.dt ?? null, dtNguon: dtMb != null ? 'mặt bằng chủ đầu tư' : 'bảng hàng', loai: c.loai || q.loai || '', huong: c.huong || '', view: c.view || '',
+        const loaiMb = am && !MB.khong_anh_rieng.includes(String(f)) && am.loai ? am.loai[c.so] : null;
+        CAN[ma] = { ma, toa: t, tang: f, so: c.so, x: c.x, w: c.w, dt: dtMb ?? c.dt ?? q.dt ?? null, dtNguon: dtMb != null ? 'mặt bằng chủ đầu tư' : 'bảng hàng', loai: loaiMb || c.loai || q.loai || '', huong: c.huong || '', view: c.view || '',
           st, gia: (qa || qc) ? (q.gia || q.vay || null) : null, tts: q.tts || null, vay: q.vay || null, tttd: q.tttd || null, dq: q.quy === 'Độc quyền', nguon: (q.offers || []).length };
       }
     }
@@ -153,7 +154,7 @@ function dsCan() {
 }
 
 // ---- nạp ----
-Promise.all([fetch('toa.json?v=1').then(r => r.json()), fetch('/du-an/vinhomes-ocean-park/quy-hang.json?t=' + Date.now()).then(r => r.json()).catch(() => null), fetch('mat-bang.json?v=1').then(r => r.json())]).then(([d, q, mb]) => {
+Promise.all([fetch('toa.json?v=1').then(r => r.json()), fetch('/du-an/vinhomes-ocean-park/quy-hang.json?t=' + Date.now()).then(r => r.json()).catch(() => null), fetch('mat-bang.json?v=4').then(r => r.json())]).then(([d, q, mb]) => {
   D = d; MB = mb; D.ngay = (d.nguon.match(/\d{2}\/\d{2}\/\d{4}/) || [''])[0];
   if (q) for (const nh of ['available', 'check', 'sold']) for (const [k, o] of Object.entries(q[nh] || {})) if (o.du_an === 'MLS' && o.ma) Q[nh][o.ma] = o;
   if (q) Q.updated = q.updated;
