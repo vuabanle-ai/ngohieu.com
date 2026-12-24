@@ -470,7 +470,7 @@ function drawRoofs() {
   const ps = new Set(priced);
   // mã căn + diện tích đất ngay bên dưới cho dễ nhìn
   const dtTxt = L => { const v = AVL[L.code]?.dt || L.dt; return v ? (+v).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' : '' };
-  const LB = L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] };
+  const LB = L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L), g = GIA_LO.get(L.code); if (g) return [[L.code, c, .2, .3], [d, '#5a4a36', .48, .22], [ty2(g[3]) + '–' + ty2(g[4]) + ' tỷ', '#b3261e', .78, .26]]; return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] };
   const CDT = L => L.zone === 'TD' || L.zone === 'HT';   // mặt bằng 2D: phân khu đã có bản vẽ CĐT ghi mã căn thì không in đè
   atlas(lots.filter(L => !ps.has(L) && CDT(L)), 128, 64, LB, true);
   atlas(lots.filter(L => !ps.has(L) && !CDT(L)), 128, 64, LB);
@@ -606,11 +606,25 @@ function updateCars(dt) {
 }
 updateCars(0);
 
+// ---------- giá dự kiến theo dãy (bảng giá dự kiến 12/2026: gồm VAT, chưa KPBT, tiến độ chuẩn; không gồm căn góc, áp góc, xẻ khe) ----------
+const GIA_DK = [[['TD5', 'TD6', 'TD7'], 'Y', 60, 6.57, 6.75, 'Giãn xây', '5×12 m'], [['TD7'], 'Y', 72, 7.92, 7.99, 'Giãn xây', '6×12 m'],
+  [['TD9'], 'S', 60, 7.03, 7.10, 'Giãn xây', '5×12 m'], [['TD10'], 'S', 60, 7.48, 7.55, 'Giãn xây', '5×12 m'], [['DLTH'], 'S', 72, 9.64, 9.74, 'Giãn xây', '6×12 m'],
+  [['TD4'], 'S', 74, 8.96, 9.06, 'Giãn xây', '5×14,8 m'], [['HT1', 'HT2', 'HT3'], 'Y', 60, 6.89, 7.32, 'Xây thô', '5×12 m'], [['HT4'], 'Y', 60, 7.57, 7.94, 'Xây thô', '5×12 m'],
+  [['HT6'], 'Y', 72, 8.61, 8.73, 'Xây thô', '6×12 m'], [['HT5'], 'S', 72, 9.00, 9.12, 'Xây thô', '6×12 m'], [['HT6'], 'Y', 96, 11.21, 11.34, 'Xây thô', '6×16 m'],
+  [['HT7'], 'Y', 108, 12.32, 12.46, 'Xây thô', '9×12 m'], [['HT'], 'S', 91.5, 12.28, 12.53, 'Xây thô', '6×12,25 m'], [['DLTH'], 'S', 108, 14.56, 15.12, 'Xây thô', '6×18 m']];
+const ty2 = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const GIA_LO = new Map(), GIA_NHOM = new Map();
+for (const L of lots) { if (CORNER.has(L.code) || KHE.has(L.code) || PRE.has(L.code)) continue;
+  const g = GIA_DK.find(([ds, t, dt]) => ds.includes(L.pre) && t === L.t && +L.dt === dt); if (!g) continue;
+  GIA_LO.set(L.code, g); const k = L.pre + '|' + g[2]; if (!GIA_NHOM.has(k)) GIA_NHOM.set(k, { g, ds: [] }); GIA_NHOM.get(k).ds.push(L) }
+// đặt thẻ giá ở 3/4 dãy (lệch khỏi tên đường in giữa bản vẽ)
+let gi = 0; for (const o of GIA_NHOM.values()) { const q = [.2, .55, .85][gi++ % 3], ds = o.ds.sort((a, b) => +a.code.split('-')[1] - +b.code.split('-')[1]), n = ds.length, p = ds.slice(Math.floor(n * (q - .05)), Math.max(Math.floor(n * (q - .05)) + 1, Math.ceil(n * (q + .05))));
+  o.x = p.reduce((s, L) => s + L.cx, 0); o.z = p.reduce((s, L) => s + L.cz, 0); o.n = p.length }
 // ---------- labels ----------
 const lbBox = $('labels'); const labels = [];
 function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
   const el = document.createElement('div'); el.className = 'lb ' + cls; el.textContent = text; lbBox.appendChild(el);
-  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls) }); return el;
+  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls), d2: cls === 'gia' }); return el;
 }
 // nhãn dãy (tiền tố) tại tâm nhóm
 const groups = new Map();
@@ -624,6 +638,7 @@ for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n,
   el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
+for (const { g, x, z, n } of GIA_NHOM.values()) addLabel('gia', `${g[2].toLocaleString('vi-VN')} m² · ${ty2(g[3])} – ${ty2(g[4])} tỷ`, x / n, 30, z / n, 0, 1100);
 for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · sắp mở bán', X(x), 40, Z(z), 300, 30000);
 
 const v = new THREE.Vector3();
@@ -631,7 +646,7 @@ function placeLabels() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
   for (const o of labels) {
     v.copy(o.p).project(camera);
-    const vis = !(FLAT && o.d3) && v.z < 1 && d >= o.minD && d <= o.maxD && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+    const vis = !(FLAT && o.d3) && !(!FLAT && o.d2) && v.z < 1 && d >= o.minD && d <= o.maxD && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     o.el.style.display = vis ? '' : 'none';
     if (vis) o.el.style.transform = `translate(-50%,-50%) translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px)`;
   }
@@ -707,6 +722,8 @@ function select(L, fly) {
   if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · ${MAUC.has(L.code) ? MAUINFO[MAUC.get(L.code)][0] : 'mẫu ' + arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
+  { const g = GIA_LO.get(L.code); if (g && !AVL[L.code]) rows.push(['Giá dự kiến', `<b style="color:var(--mr)">${ty2(g[3])} – ${ty2(g[4])} tỷ</b>`], ['Bàn giao · mặt tiền', `${g[5]} · ${g[6]}`], ['Ghi chú giá', '<small style="font-weight:400">Giá dự kiến tham khảo, gồm VAT, chưa KPBT, tiến độ thanh toán chuẩn; giá chính thức theo bảng giá CĐT</small>']);
+    else if (!AVL[L.code] && (CORNER.has(L.code) || KHE.has(L.code) || PRE.has(L.code)) && (L.zone === 'TD' || L.zone === 'HT')) rows.push(['Giá dự kiến', '<small style="font-weight:400">Căn đặc biệt (góc, áp góc, xẻ khe): giá riêng theo bảng giá CĐT</small>']) }
   if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
   if (q?.so_tang) rows.push(['Số tầng', q.so_tang]);
   if (q?.mat_tien) rows.push(['Mặt tiền', q.mat_tien + ' m']);
