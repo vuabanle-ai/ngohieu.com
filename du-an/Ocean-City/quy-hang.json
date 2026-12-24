@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "14:26 24/12/2026",
+"updated": "14:36 24/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -311,7 +311,8 @@
 },
 "KĐ5-131": {
 "src": [
-"5S"
+"5S",
+"VSL"
 ],
 "loai": "Shophouse",
 "dt": "84.0",
@@ -816,6 +817,19 @@
 "vay": 27372464108
 }
 },
+"KĐ7-115": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "153.0",
+"dtxd": "351.1",
+"tcbg": "Thô không thang",
+"bg": {
+"tts": 24379009563,
+"vay": 27372464108
+}
+},
 "KĐ7-63": {
 "src": [
 "Bighomes"
@@ -938,7 +952,8 @@
 },
 "KĐ8-146": {
 "src": [
-"Tân Thời Đại"
+"Tân Thời Đại",
+"VSL"
 ],
 "loai": "Shophouse",
 "dt": "84.0",
