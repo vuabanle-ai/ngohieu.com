@@ -14,7 +14,7 @@ export async function moVung(o) {
     ghiDs: 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',
     can: (t, f, u, n) => {
       const ft = tenTang(t, f), ma = u.ma || `${t}-${pad(ft)}-${u.c}`, l = u.l || 'Sơ đồ không ghi', tr = u.tren;
-      const dl = u.d ? [['Diện tích', so(u.d) + ' m² (sơ đồ ghi một số, không nói tim tường hay thông thủy)']] : [['DT tim tường', u.tt ? so(u.tt) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi'], ['DT thông thủy', u.th ? so(u.th) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi']];
+      const dl = u.dg ? [['Diện tích', u.dg]] : u.d ? [['Diện tích', so(u.d) + ' m² (sơ đồ ghi một số, không nói tim tường hay thông thủy)']] : [['DT tim tường', u.tt ? so(u.tt) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi'], ['DT thông thủy', u.th ? so(u.th) + ' m²' + (tr ? ` (tầng ${ft})` : '') : 'Sơ đồ không ghi']];
       if (u.sv) dl.push(['Sân vườn', so(u.sv) + ' m²']);
       if (tr) dl.push(['Tầng trên (' + tr.f + ')', `${so(tr.tt)} / ${so(tr.th)} m²${tr.sv ? ', sân vườn ' + so(tr.sv) + ' m²' : ''}`], ['Kiểu căn', `Căn 2 tầng ${ft} – ${tr.f}`]);
       if (u.f0) dl.push(['Kiểu căn', `Tầng trên của căn 2 tầng ${t}-${pad(u.f0)}-${u.c}`]);
