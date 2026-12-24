@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:16 24/12/2026",
+"updated": "14:26 24/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -143,7 +143,8 @@
 "AD9-36": {
 "src": [
 "5S",
-"Novasky"
+"Novasky",
+"VSL"
 ],
 "loai": "Biệt thự đơn lập",
 "dt": "182.56",
@@ -5112,6 +5113,19 @@
 }
 ]
 },
+"ĐLBM-213": {
+"src": [
+"VSL"
+],
+"loai": "VBCN",
+"dt": "110.0",
+"dtxd": "402.9",
+"tcbg": "KPTM",
+"bg": {
+"tts": 19750000000,
+"vay": 23063206576
+}
+},
 "ĐLBM-215": {
 "src": [
 "Mayhomes"
@@ -8081,6 +8095,7 @@
 "ĐLBM-186": {
 "src": [
 "5S",
+"VSL",
 "Đất Việt"
 ],
 "loai": "Shophouse",
