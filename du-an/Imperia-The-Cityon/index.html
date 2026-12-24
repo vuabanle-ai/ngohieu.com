@@ -136,7 +136,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 .c3 button{border:0;border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.92);color:#24262a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .c3 button.on{background:var(--gr);color:#fff}
 .c3r{position:absolute;right:8px;top:64px;bottom:12px;width:58px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;background:rgba(255,255,255,.92);color:#24262a;border-radius:14px;padding:8px 4px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.15;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.c3r input{flex:1;min-height:0;width:32px;margin:0;accent-color:var(--gr);writing-mode:vertical-lr;direction:rtl;touch-action:none;cursor:grab}
+.c3r #tl{flex:1;min-height:0;width:100%;overflow-y:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:none}.c3r #tl::-webkit-scrollbar{display:none}.c3r #tl button{flex:none;border:0;border-radius:7px;background:#eef1ef;color:#24262a;font:700 12.5px/1 inherit;padding:6px 0;cursor:pointer}.c3r #tl button.on{background:var(--gr);color:#fff}
 .c3r #cutv{font-size:17px;font-weight:800;color:var(--gr)}
 .c3 {right:76px}
 .h3{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.85);color:#555;border-radius:10px;padding:4px 8px;font-size:11.5px}
@@ -168,7 +168,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 </header>
 
 <div class="bc-san" id="sanKhau">
-<div id="g3" aria-label="Sa bàn 3D tòa A2"><div class="c3" id="c3"><button data-m="all" class="on">Tất cả căn</button><button data-m="con">Chỉ căn còn hàng</button><button data-m="dq" style="color:#b3121c">★ Độc quyền</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem giá</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến<br>tầng</span><span id="cutv">35</span><input type="range" id="cut" min="1" max="1" value="1" aria-label="Cắt tòa đến tầng" orient="vertical"></div></div>
+<div id="g3" aria-label="Sa bàn 3D tòa A2"><div class="c3" id="c3"><button data-m="all" class="on">Tất cả căn</button><button data-m="con">Chỉ căn còn hàng</button><button data-m="dq" style="color:#b3121c">★ Độc quyền</button></div><div class="h3">Kéo để xoay · cuộn / chụm để phóng to · bấm căn xem giá</div><div class="tip" id="tip"></div><div class="c3r"><span>Tầng</span><span id="cutv">35</span><input type="hidden" id="cut" value="1"><div id="tl" role="listbox" aria-label="Chọn tầng xem"></div></div></div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <main class="bc-tt wrap">
@@ -638,6 +638,7 @@ async function build3d() {
  t.ctl.target.set(tam[0] + 25, top * .35, -tam[1] + 10);
  if (!t.goc) t.goc = [t.ctl.target.clone(), t.cam.position.clone()];
  $('cut').max = nT; $('cut').value = nT; $('cutv').textContent = d.tang[nT - 1];
+ $('tl').innerHTML = d.tang.map((t, i) => `<button data-i="${i + 1}"${i + 1 === nT ? ' class="on"' : ''}>${t}</button>`).reverse().join('');
  paint3d();
 }
 
@@ -680,6 +681,8 @@ document.addEventListener('click', e => {
  k.onclick = e => { const b = e.target.closest('button'); if (!b || !T3 || !T3.goc) return; k.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); const { ctl, cam, THREE } = T3, ca = b.dataset.k === 'khu', g = ca ? [new THREE.Vector3(-500, 0, 1100), new THREE.Vector3(-900, 2500 * Math.max(1, 1.25 / cam.aspect), 1100 + 2700 * Math.max(1, 1.25 / cam.aspect))] : T3.goc, a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
   (function s() { const q = Math.min(1, (performance.now() - t0) / 800), x = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2; ctl.target.lerpVectors(a0, g[0], x); cam.position.lerpVectors(b0, g[1], x); if (q < 1) requestAnimationFrame(s) })(); track('xem_khu', { v: b.dataset.k }) } }
 $('cut').oninput = () => { $('cutv').textContent = Q.toa.A2.tang[$('cut').value - 1]; paint3d() };
+// cột số tầng thay thanh kéo (anh Hiếu yêu cầu 24/12/2026): bấm tầng nào thì tòa cắt tới tầng đó
+$('tl').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('cut').value = b.dataset.i; for (const x of $('tl').children) x.classList.toggle('on', x === b); $('cut').oninput() };
 
 drawMap();
 // ----- Đọc bảng hàng trực tiếp từ Google Sheets mỗi lần mở trang (cùng cách đọc với tools/auto_sync_cityon.py) -----
