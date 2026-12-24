@@ -142,7 +142,7 @@ async function dung3() {
   const g0 = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), lam(0xaab6a4)); g0.rotation.x = -Math.PI / 2; g0.position.y = -.9; g0.renderOrder = -100; g0.material.depthWrite = false; sc.add(g0);   // vẽ trước ảnh vệ tinh, không che ảnh
   veTinh(THREE, sc, r, () => T.can = true);
   const CQ = canhQuan(THREE, r); hop(-104, 104, -33, 46, 0, .3, 0xffffff, { map: CQ.san }); { const m = hop(-97, 97, -29, 37, .3, 13.6, 0xffffff); m.material = CQ.de(lam) } hop(-97.5, 97.5, -29.5, 37.5, 5.2, 5.9, 0x8a5c3c); hop(-97.5, 97.5, -29.5, 37.5, 12.9, 13.8, 0x8a5c3c); hop(-96.5, 96.5, -28.5, 36.5, 13.8, 13.9, 0xffffff, { map: CQ.tang4 });
-  hop(-52, 52, 26.5, 36.8, 13.9, 14.1, 0xc49a6c); hop(60, 70, 28.5, 34, 13.9, 14.05, 0x7fd6ea); hop(-97.6, 97.6, 37, 38.1, 12.3, 12.9, 0x4f7f3a); hop(-97.6, 97.6, 37, 37.9, 4.6, 5.2, 0x5a8a42);   // bể bơi trẻ em, dải cây rủ mép khối đế hop(-50, 50, 29.5, 36.5, 14.1, 14.3, 0x3fb4d0);
+  hop(-52, 52, 26.5, 36.8, 13.9, 14.1, 0xc49a6c); hop(60, 70, 28.5, 34, 13.9, 14.05, 0x7fd6ea); hop(-97.6, 97.6, 37, 38.1, 12.3, 12.9, 0x4f7f3a); hop(-97.6, 97.6, 37, 37.9, 4.6, 5.2, 0x5a8a42); hop(-50, 50, 29.5, 36.5, 14.1, 14.3, 0x3fb4d0);   // bể bơi trẻ em, dải cây rủ mép khối đế
   // tòa nhà
   const N = TANG.length, trucs = Object.keys(MB.can), tatTang = [...TANG.map(so), 15, 29, 30], khoi = [];
   const mt = matTien(THREE, r), kinh = lam(0xffffff, { map: mt }); for (const t of trucs) { const im = new THREE.InstancedMesh(day(MB.can[t].p, FH - .42, .985), kinh, N); im.userData.t = t; im.frustumCulled = false; sc.add(im); khoi.push(im) }
