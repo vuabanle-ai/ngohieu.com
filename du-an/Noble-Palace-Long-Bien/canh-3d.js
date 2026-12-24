@@ -59,13 +59,16 @@ export function taoCanh(box, K, o) {
   // ---- mặt đất dự án theo mặt bằng chủ đầu tư: vỉa hè quanh khối, vườn Verona, kênh cảnh quan ----
   const lop = (ds, mau, y, op = 1) => { for (const p of ds) { const m = new THREE.Mesh(phang(p, y), bas({ color: mau, transparent: op < 1, opacity: op, depthWrite: false })); m.renderOrder = 1; scene.add(m) } };
   lop(K.khoi, 0xe6e2d8, .08, .95); lop(K.xanh, 0x86b35c, .1); lop(K.nuoc, 0x3f97cf, .1, .95);
+  // ---- phối cảnh tổng mặt bằng của chủ đầu tư ốp lên đúng khu đất (tools: /home/claude/nclb/pc_ortho.py), khung [x0,z0,x1,z1] mét ----
+  if (K.phoi) { const [x0, z0, x1, z1] = K.phoi.khung, t = new THREE.TextureLoader().load(K.phoi.anh, can); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy();
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), bas({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, .12, (z0 + z1) / 2); m.renderOrder = 2; scene.add(m) }
   for (const d of K.duong) { const m = chuDat(d.t.replace(/^Đường /, ''), d.g, d.k ? 4.5 : 5, d.k === 2 ? '#d9f1ff' : '#fff'); m.position.set(d.p[0], .4, d.p[1]); scene.add(m) }
 
   // ---- 172 lô: sân vườn, nhà 4 tầng + mái mansard ốp phối cảnh chủ đầu tư, nóc tô màu ----
   const anh = new THREE.TextureLoader().load('mat-tien.webp?v=1', can); anh.colorSpace = THREE.SRGBColorSpace; anh.anisotropy = r.capabilities.getMaxAnisotropy();
   const tuongMat = op => lam({ map: anh, side: THREE.DoubleSide, transparent: op < 1, opacity: op });
   const M = op => ({ mt: tuongMat(op), hong: lam({ map: matTuong0, side: THREE.DoubleSide, transparent: op < 1, opacity: op }), da: lam({ color: 0x4b5058, side: THREE.DoubleSide, transparent: op < 1, opacity: op }) });
-  const matTuong0 = matDung(r), MT = M(1), MO = M(.35), matSan = lam({ color: 0xa9c58a }), matSanMo = lam({ color: 0xa9c58a, transparent: true, opacity: .4 });
+  const matTuong0 = matDung(r), MT = M(1), MO = M(.35), matSan = K.phoi ? bas({ transparent: true, opacity: 0, depthWrite: false }) : lam({ color: 0xa9c58a }), matSanMo = K.phoi ? bas({ color: 0x23282c, transparent: true, opacity: .45, depthWrite: false }) : lam({ color: 0xa9c58a, transparent: true, opacity: .4 });
   // mỗi cạnh nền nhà: tường (nhóm 0 mặt tiền ảnh, nhóm 1 tường hông) + mái mansard (nhóm 0 ảnh, nhóm 2 ngói đá)
   const khoiNha = (n, cn) => {
     const p = [], uv = [], gr = [[], [], []], top = coLai(n, cn, .7), dai = n.map((a, i) => Math.hypot(n[(i + 1) % n.length][0] - a[0], n[(i + 1) % n.length][1] - a[1])), max = Math.max(...dai);
