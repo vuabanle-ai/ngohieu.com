@@ -72,6 +72,43 @@ const S = .0476, CX = 2003.5, CZ = 640, FH = 3.3, Y5 = 18.5, MAU = { con: 0x1693
 const yT = n => Y5 + (n - 5) * FH;
 const MAU3 = { con: 0x46d27f, check: 0xffd04a, ban: 0xb9bec3, ngoai: 0xffffff };   // nhân lên ảnh mặt tiền: căn chưa có trong quỹ giữ màu thật của mặt tiền
 // Mặt tiền theo phối cảnh chủ đầu tư: kính xanh xám, lan can kính, khung trắng kem, nẹp đồng. 1 ảnh = 15 m ngang × 1 tầng (vẽ bằng canvas nên luôn nét)
+// Cảnh quan chân đế theo phối cảnh chủ đầu tư: sân tầng 4 (bể vô cực 100 m, bể trẻ em, sân thể thao đa năng, sân vườn Alfresco, lối dạo, bồn cây), quảng trường tầng 1 với lối dạo vàng, mặt khối đế thương mại.
+function canhQuan(THREE, r) {
+  const K = 10, tx = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); return t };
+  let sd = 11; const ng = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const ve = (x0, z0, x1, z1, f) => { const c = D.createElement('canvas'); c.width = (x1 - x0) * K; c.height = (z1 - z0) * K; const x = c.getContext('2d'); x.setTransform(K, 0, 0, K, -x0 * K, -z0 * K); f(x); return tx(c) };
+  const co = (x, x0, z0, x1, z1, a, b, n) => { x.fillStyle = a; x.fillRect(x0, z0, x1 - x0, z1 - z0); for (let i = 0; i < n; i++) { x.fillStyle = b[i % b.length]; x.globalAlpha = .35 + ng() * .4; x.beginPath(); x.arc(x0 + ng() * (x1 - x0), z0 + ng() * (z1 - z0), .3 + ng() * .9, 0, 7); x.fill() } x.globalAlpha = 1 };
+  const bon = (x, cx, cz, rx, rz) => { x.fillStyle = '#c9bea6'; x.beginPath(); x.ellipse(cx, cz, rx + .4, rz + .4, 0, 0, 7); x.fill(); x.save(); x.beginPath(); x.ellipse(cx, cz, rx, rz, 0, 0, 7); x.clip(); co(x, cx - rx, cz - rz, cx + rx, cz + rz, '#4f7d3b', ['#3d6a2e', '#6c9a4a', '#e07aa0', '#f2d36b', '#ffffff'], rx * rz * 3); x.restore() };
+  const loi = (x, pts, w, mau) => { x.strokeStyle = mau; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke() };
+  const song = (x0, x1, z, a, buoc = 2) => { const p = []; for (let x = x0; x <= x1; x += buoc) p.push([x, z + Math.sin(x / 11) * a]); return p };
+  const tang4 = ve(-96.5, -28.5, 96.5, 36.5, x => {
+    co(x, -96.5, -28.5, 96.5, 36.5, '#8fb468', ['#7ea65a', '#a3c47b', '#6f9a4e'], 2600);
+    loi(x, song(-94, 94, 19, 2.2), 3.2, '#e6d4a2'); loi(x, song(-94, 94, -14, 1.6), 2.6, '#e6d4a2');
+    for (const xx of [-74, -38, 0, 38, 74]) loi(x, [[xx, 19], [xx + 3, 4], [xx - 2, -14]], 2.4, '#e6d4a2');
+    x.fillStyle = '#b98d62'; x.fillRect(-56, 24.5, 112, 12); x.strokeStyle = 'rgba(90,60,35,.35)'; x.lineWidth = .08; for (let u = -56; u < 56; u += .6) { x.beginPath(); x.moveTo(u, 24.5); x.lineTo(u, 36.5); x.stroke() }
+    x.fillStyle = '#e9e1cf'; x.fillRect(57, 26.5, 16, 9.5);                                                                      // sàn quanh bể trẻ em
+    x.fillStyle = '#c86f4b'; x.fillRect(-91, 17.5, 28, 17.5); x.fillStyle = '#4f8f69'; x.fillRect(-89.5, 19, 25, 14.5);           // sân thể thao đa năng
+    x.strokeStyle = '#fff'; x.lineWidth = .18; x.strokeRect(-88.5, 20, 23, 12.5); x.beginPath(); x.moveTo(-77, 20); x.lineTo(-77, 32.5); x.stroke(); x.beginPath(); x.arc(-77, 26.25, 2, 0, 7); x.stroke();
+    x.fillStyle = '#eadfc6'; x.fillRect(75, 22, 19, 13.5); for (let i = 0; i < 12; i++) { const a = 77.5 + (i % 4) * 4.6, b = 24.5 + Math.floor(i / 4) * 4; x.fillStyle = '#f8f6f0'; x.beginPath(); x.arc(a, b, 1, 0, 7); x.fill(); x.fillStyle = '#8a6a4a'; x.beginPath(); x.arc(a, b, .35, 0, 7); x.fill() }   // sân vườn Alfresco
+    for (let i = 0; i < 40; i++) { const cx = -92 + ng() * 184, cz = -26 + ng() * 42; if (Math.abs(cz - 19) < 4 || Math.abs(cz + 14) < 3.5 || (cz > 16 && (cx < -60 || cx > 72))) continue; bon(x, cx, cz, 1.5 + ng() * 3, 1 + ng() * 1.8) }
+    x.fillStyle = '#4d7a39'; x.fillRect(-96.5, -28.5, 193, 1.4); x.fillRect(-96.5, 35.6, 193, .9); x.fillRect(-96.5, -28.5, 1.4, 65); x.fillRect(95.1, -28.5, 1.4, 65);
+  });
+  const san = ve(-104, -33, 104, 46, x => {
+    co(x, -104, -33, 104, 46, '#d9cfbb', ['#cfc4ad', '#e4dbc9'], 3000);
+    x.fillStyle = '#5f8a46'; x.fillRect(-104, 39, 208, 5.5); loi(x, song(-103, 103, 41.5, 1.6, 1.5), 2.6, '#e8c45e');           // dải cây + lối dạo vàng dọc Hoàng Quốc Việt
+    for (let i = 0; i < 26; i++) bon(x, -100 + i * 8, 43.5 + (i % 2) * .6, 2.2, .9); for (let i = 0; i < 22; i++) bon(x, -98 + i * 9.3, -31, 2.4, 1);
+    for (const cx of [-101, 101]) for (let i = 0; i < 7; i++) bon(x, cx, -24 + i * 9.5, 1.6, 2.6);
+  });
+  // mặt khối đế: tầng 1–2 kính cửa hàng sáng đèn, tầng 3–4 kính tối với lam gỗ đồng đứng; 1 ảnh = 24 m ngang × 13,3 m cao
+  const c = D.createElement('canvas'); c.width = 1024; c.height = 576; const x = c.getContext('2d'), m = 1024 / 24, h = 576 / 13.3, y = v => 576 - v * h;
+  const g1 = x.createLinearGradient(0, y(5.2), 0, y(0)); g1.addColorStop(0, '#d9c29a'); g1.addColorStop(1, '#f1e2c2'); x.fillStyle = g1; x.fillRect(0, y(5.2), 1024, 5.2 * h);
+  x.fillStyle = 'rgba(70,95,108,.35)'; x.fillRect(0, y(5.2), 1024, 5.2 * h); x.fillStyle = '#7a5434'; for (let u = 0; u < 1024; u += 3 * m) x.fillRect(u - 3, y(5.2), 6, 5.2 * h); x.fillRect(0, y(2.6) - 2, 1024, 4);
+  const g2 = x.createLinearGradient(0, 0, 0, y(5.6)); g2.addColorStop(0, '#2f3f48'); g2.addColorStop(1, '#4b6370'); x.fillStyle = g2; x.fillRect(0, 0, 1024, y(5.6));
+  x.fillStyle = '#a5723f'; for (let u = 0; u < 1024; u += .6 * m) x.fillRect(u, 0, 5, y(5.6)); x.fillStyle = '#e9e2d4'; x.fillRect(0, y(9.4) - 4, 1024, 8);
+  x.fillStyle = '#4f7f3a'; for (let u = 0; u < 1024; u += 9) { x.fillRect(u, y(9.4) + 4, 7, 6 + (u * 13 % 17)); x.fillRect(u + 3, 0, 6, 5 + (u * 7 % 15)) }
+  const dt = tx(c), de = lam => [66, 66, 1, 1, 194, 194].map((w, i) => { if (i === 2 || i === 3) return lam(0xcdbfa8); const t = dt.clone(); t.wrapS = THREE.RepeatWrapping; t.repeat.set(w / 24, 1); t.needsUpdate = true; return lam(0xffffff, { map: t }) });
+  return { tang4, san, de };
+}
 function matTien(THREE, r) {
   const W = 1024, H = 256, c = D.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), m = W / 15, h = H / (FH - .42);
   let sd = 7; const ng = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
@@ -104,8 +141,8 @@ async function dung3() {
   // nền, đường Hoàng Quốc Việt phía Nam, mặt nước, khối đế, bể bơi vô cực tầng 4
   const g0 = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), lam(0xaab6a4)); g0.rotation.x = -Math.PI / 2; g0.position.y = -.9; g0.renderOrder = -100; g0.material.depthWrite = false; sc.add(g0);   // vẽ trước ảnh vệ tinh, không che ảnh
   veTinh(THREE, sc, r, () => T.can = true);
-  hop(-104, 104, -33, 46, 0, .3, 0xd9d4c8); hop(-97, 97, -29, 37, .3, 13.6, 0xcdbfa8); hop(-97.5, 97.5, -29.5, 37.5, 5.2, 5.9, 0x8a5c3c); hop(-97.5, 97.5, -29.5, 37.5, 12.9, 13.8, 0x8a5c3c); hop(-96.5, 96.5, -28.5, 36.5, 13.8, 13.9, 0xa9bd8b);
-  hop(-95, 95, 37, 37.4, 1, 5, 0x6f8894); hop(-95, 95, 37, 37.4, 6.4, 12.4, 0x7f9aa6); hop(-52, 52, 26.5, 36.8, 13.9, 14.1, 0xe7dfcf); hop(-50, 50, 29.5, 36.5, 14.1, 14.3, 0x3fb4d0);
+  const CQ = canhQuan(THREE, r); hop(-104, 104, -33, 46, 0, .3, 0xffffff, { map: CQ.san }); { const m = hop(-97, 97, -29, 37, .3, 13.6, 0xffffff); m.material = CQ.de(lam) } hop(-97.5, 97.5, -29.5, 37.5, 5.2, 5.9, 0x8a5c3c); hop(-97.5, 97.5, -29.5, 37.5, 12.9, 13.8, 0x8a5c3c); hop(-96.5, 96.5, -28.5, 36.5, 13.8, 13.9, 0xffffff, { map: CQ.tang4 });
+  hop(-52, 52, 26.5, 36.8, 13.9, 14.1, 0xc49a6c); hop(60, 70, 28.5, 34, 13.9, 14.05, 0x7fd6ea); hop(-97.6, 97.6, 37, 38.1, 12.3, 12.9, 0x4f7f3a); hop(-97.6, 97.6, 37, 37.9, 4.6, 5.2, 0x5a8a42);   // bể bơi trẻ em, dải cây rủ mép khối đế hop(-50, 50, 29.5, 36.5, 14.1, 14.3, 0x3fb4d0);
   // tòa nhà
   const N = TANG.length, trucs = Object.keys(MB.can), tatTang = [...TANG.map(so), 15, 29, 30], khoi = [];
   const mt = matTien(THREE, r), kinh = lam(0xffffff, { map: mt }); for (const t of trucs) { const im = new THREE.InstancedMesh(day(MB.can[t].p, FH - .42, .985), kinh, N); im.userData.t = t; im.frustumCulled = false; sc.add(im); khoi.push(im) }
@@ -117,6 +154,16 @@ async function dung3() {
   const vanh = new THREE.Group(); for (const ds of [['A1.05', 'A1.05A'], ['A2.08A', 'A2.06'], ['B1.06', 'B1.05'], ['B2.05', 'B2.05A']]) { const ps = ds.flatMap(t => MB.can[t].p), x = (ps.reduce((a, p) => a + p[0], 0) / ps.length - CX) * S, z = (ps.reduce((a, p) => a + p[1], 0) / ps.length - CZ) * S; for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(new THREE.TorusGeometry(5.2 + i * .35, .32, 6, 40), lam(0xa9673a)); o.rotation.x = Math.PI / 2; o.scale.y = .72; o.position.set(x, yT(31) + 2.6 + i * 1.1, z - 1); vanh.add(o) } } sc.add(vanh);
   const cay = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.4, 1), lam(0x5f8a4b), 150); let ic = 0; const trong = (x, y, z, k) => { if (ic < 150) cay.setMatrixAt(ic++, M.makeScale(k, k * 1.15, k).setPosition(x, y, z)) };
   for (let i = 0; i < 44; i++) { const x = -104 + i * 4.85; trong(x, 2.4, 43 + (i % 3) * 1.6, .8 + (i * 7 % 5) * .09); trong(x, 2.4, -38 - (i % 4) * 1.5, 1) } for (let i = 0; i < 18; i++) trong(-64 + i * 1.6 + (i > 8 ? 100 : 0), 15.4, 14 + (i % 3) * 3.4, .6); cay.count = ic; sc.add(cay);
+  // cây dừa trên sân tầng 4 và quảng trường, ghế tắm nắng bên bể vô cực, chòi Trạm bình minh / Trạm hoàng hôn ở hai đầu (theo phối cảnh, danh mục tiện ích tầng 4)
+  { const la = [], than = new THREE.CylinderGeometry(.16, .26, 7, 6); than.translate(0, 3.5, 0);
+    for (let i = 0; i < 8; i++) { const f = new THREE.BoxGeometry(3.4, .07, .7); f.translate(1.7, 0, 0); f.rotateZ(-.42); f.rotateY(i * Math.PI / 4 + .2); f.translate(0, 7, 0); la.push(f) }
+    const dua = [[-82, 14, 10], [-70, 14, 12], [-58, 14, 22], [-40, 14, 20], [-26, 14, 23], [-8, 14, 21], [8, 14, 22], [24, 14, 20], [40, 14, 23], [56, 14, 21], [72, 14, 12], [86, 14, 18], [-90, 14, -20], [-60, 14, -22], [-20, 14, -24], [20, 14, -22], [60, 14, -24], [90, 14, -20], [-100, .3, 41], [-78, .3, 42], [-30, .3, 41], [10, .3, 42], [52, .3, 41], [96, .3, 42]];
+    const tm = new THREE.InstancedMesh(than, lam(0x8a6a4a), dua.length), lm = new THREE.InstancedMesh(mergeGeometries(la), lam(0x4f8a3a, { side: THREE.DoubleSide }), dua.length);
+    dua.forEach(([x, y, z], i) => { const k = .85 + (i * 37 % 7) * .05; M.makeRotationY(i * 1.7).scale(new THREE.Vector3(k, k, k)).setPosition(x, y, z); tm.setMatrixAt(i, M); lm.setMatrixAt(i, M) }); sc.add(tm, lm);
+    const ghe = new THREE.InstancedMesh(new THREE.BoxGeometry(.75, .3, 1.9), lam(0xf4f1ea), 30); for (let i = 0; i < 30; i++) ghe.setMatrixAt(i, M.makeTranslation(-46 + i * 3.15, 14.25, 27.6)); sc.add(ghe);
+    const du = new THREE.InstancedMesh(new THREE.ConeGeometry(1.6, .7, 10), lam(0xf7f3ea), 10), cot = new THREE.InstancedMesh(new THREE.CylinderGeometry(.05, .05, 2.4, 4), lam(0x8a6a4a), 10);
+    for (let i = 0; i < 10; i++) { du.setMatrixAt(i, M.makeTranslation(-44 + i * 9.6, 16.5, 27.2)); cot.setMatrixAt(i, M.makeTranslation(-44 + i * 9.6, 15.1, 27.2)) } sc.add(du, cot);
+    for (const x of [-93, 93]) { hop(x - 3, x + 3, 6, 12, 16.6, 16.9, 0xa9673a); for (const [a, b] of [[-2.7, 6.3], [2.7, 6.3], [-2.7, 11.7], [2.7, 11.7]]) hop(x + a - .12, x + a + .12, b - .12, b + .12, 13.9, 16.6, 0x8a5c3c) } }
   // nhãn
   const nhan = (txt, nen, chu, w = 18, dt = false) => { const c = D.createElement('canvas'); const x = c.getContext('2d'), ft = '800 60px "Be Vietnam Pro",sans-serif'; x.font = ft; c.width = Math.ceil(x.measureText(txt).width) + 44; c.height = 88; x.font = ft; x.fillStyle = nen; x.beginPath(); x.roundRect ? x.roundRect(0, 0, c.width, 88, 18) : x.rect(0, 0, c.width, 88); x.fill(); x.fillStyle = chu; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, c.width / 2, 47);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: dt, transparent: true, fog: false })); s.scale.set(w, w * 88 / c.width, 1); s.renderOrder = 5; return s };
