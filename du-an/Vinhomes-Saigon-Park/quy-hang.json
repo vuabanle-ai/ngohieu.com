@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:31 23/12/2026",
+"updated": "09:11 24/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -6145,22 +6145,6 @@
 "dt": "109,4",
 "tcbg": "Thô"
 },
-"TL8-89": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "145.3",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 5987296017,
-"bg": {
-"tts": 5509000000,
-"vay": 6166000000
-},
-"quy": "Độc quyền MICC"
-},
 "TL8-92": {
 "src": [
 "Ngọc Phương Đông"
@@ -10266,6 +10250,14 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
 "loai": "Liền kề",
 "dt": "50",
+"tcbg": "Thô"
+},
+"TL8-89": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 5987296017,
+"since": "24/12/2026",
+"why": "không còn trên bảng hàng đại lý",
 "tcbg": "Thô"
 },
 "TL9-02": {
