@@ -119,8 +119,11 @@ def bao_cao():
 
 
 def bao_cao_ngay():
-    """Báo cáo trong ngày (gửi 22h): số liệu hôm nay so với hôm qua, kèm 7 ngày gần nhất."""
-    hom_nay = (dt.datetime.utcnow() + dt.timedelta(hours=7)).date()
+    """Báo cáo trong ngày (gửi 22h): số liệu hôm nay so với hôm qua, kèm 7 ngày gần nhất.
+    Chạy trễ qua nửa đêm (trước 12h trưa) thì báo trọn ngày hôm trước, không báo ngày mới vừa bắt đầu."""
+    luc = dt.datetime.utcnow() + dt.timedelta(hours=7)        # giờ Việt Nam
+    tre = luc.hour < 12
+    hom_nay = luc.date() - dt.timedelta(days=1 if tre else 0)
     ngays = [(hom_nay - dt.timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
     D = {n: doc_ngay(n) for n in ngays}
     a, b = D[ngays[-1]], D[ngays[-2]]
@@ -129,8 +132,9 @@ def bao_cao_ngay():
     dd = lambda s: dt.date.fromisoformat(s).strftime('%d/%m')
     def hq(k):
         x, y = g(a, k), g(b, k)
-        return f' (hôm qua {so(y)})'
-    L = [f'<b>📊 Truy cập choduan.com hôm nay {thu[hom_nay.weekday()]} {hom_nay.strftime("%d/%m")}</b>', '(tính đến 22h)', '',
+        return f' (hôm trước {so(y)})'
+    L = [f'<b>📊 Truy cập choduan.com {"ngày" if tre else "hôm nay"} {thu[hom_nay.weekday()]} {hom_nay.strftime("%d/%m")}</b>',
+         '(trọn ngày)' if tre else f'(tính đến {luc.strftime("%H:%M")})', '',
          f'👥 Người truy cập: <b>{so(g(a, "visitors"))}</b>{hq("visitors")}',
          f'👀 Lượt xem trang: <b>{so(g(a, "views"))}</b>{hq("views")}',
          f'🆕 Người mới: {so(g(a, "newV"))} · 🔁 Quay lại: {so(g(a, "returning"))}',

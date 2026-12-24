@@ -1,18 +1,35 @@
 name: Báo cáo truy cập hằng ngày
 # 22h mỗi tối (giờ Việt Nam) gửi số liệu truy cập choduan.com trong ngày cho anh Hiếu qua Telegram.
+# Người gọi chính: cap-nhat-tat-ca.yml (cron-job.org gọi 5 phút/lần, đúng giờ) gọi workflow này từ 22h.
+# Lịch schedule dưới đây chỉ dự phòng vì GitHub hay chạy trễ 4–7 tiếng: tối đó đã gửi rồi thì bỏ qua.
 on:
   schedule:
     - cron: '0 15 * * *'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: bao-cao-truy-cap-ngay
 jobs:
   bao-cao:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Lượt dự phòng - tối nay đã gửi chưa
+        id: kt
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tu=$(TZ=Asia/Ho_Chi_Minh date -d '12 hours ago' +%F)T15:00:00Z      # 22h giờ VN của ngày báo cáo
+          n=$(gh run list -w bao-cao-truy-cap-ngay.yml -L 20 --json event,conclusion,createdAt --jq "[.[]|select(.event==\"workflow_dispatch\" and .conclusion==\"success\" and .createdAt>=\"$tu\")]|length" || echo 0)
+          echo "Đã gửi từ $tu: ${n:-0} lượt"
+          if [ "${n:-0}" != "0" ]; then echo "da_gui=1" >> "$GITHUB_OUTPUT"; fi
       - name: Tổng hợp và gửi Telegram
+        if: steps.kt.outputs.da_gui != '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

@@ -17,6 +17,15 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - name: Từ 22h gọi báo cáo truy cập hằng ngày (mỗi tối một lần)
+        run: |
+          gio=$(TZ=Asia/Ho_Chi_Minh date +%H)
+          if [ "$gio" -ge 22 ]; then
+            tu=$(TZ=Asia/Ho_Chi_Minh date +%F)T15:00:00Z      # 22h giờ VN
+            # Không đọc được danh sách lượt chạy thì coi như đã gửi, tránh gửi trùng; lượt sau thử lại
+            n=$(gh run list -w bao-cao-truy-cap-ngay.yml -L 20 --json conclusion,status,createdAt --jq "[.[]|select(.createdAt>=\"$tu\" and (.status!=\"completed\" or .conclusion==\"success\"))]|length" || echo 1)
+            if [ "${n:-1}" = "0" ]; then gh workflow run bao-cao-truy-cap-ngay.yml --ref main && echo "▶ báo cáo truy cập ngày" || true; fi
+          fi
       - name: Gọi cập nhật từng dự án
         run: |
           for w in telegram-dang-ky.yml sync-quy-hang-ocean-city.yml sync-quy-hang-hai-van-bay.yml sync-quy-hang-co-loa.yml sync-quy-hang-dan-phuong.yml sync-quy-hang-saigon-park.yml sync-quy-hang-can-gio.yml sync-quy-hang-ha-long.yml sync-quy-hang-pho-hien.yml sync-quy-hang-parkland.yml sync-quy-hang-ocean-crest.yml sync-quy-hang-cityon.yml sync-quy-hang-sky-park.yml sync-quy-hang-imperia-holiday.yml sync-quy-hang-elegant-park.yml sync-quy-hang-windsor.yml sync-quy-hang-msq.yml sync-quy-hang-hsg.yml sync-quy-hang-magnolia.yml sync-quy-hang-prime-hills.yml sync-quy-hang-grand-avenue.yml sync-quy-hang-matrix.yml sync-quy-hang-essence-peak.yml sync-quy-hang-grand-coast.yml; do

@@ -383,3 +383,6 @@
 ## Masteri Sky Quarter: ghép vào sa bàn Vin Đan Phượng, chọn tầng 2 tòa (anh Hiếu yêu cầu 24/12/2026)
 - Sa bàn Vinhomes Wonder City (sa-ban.js, khối `MSQ`) đọc quy-hang.json, toa-a.json của trang Masteri Sky Quarter: 144 lô HH5-2/3, HH6-2/3 chia đều theo 4 dãy chữ L in trên mặt bằng (`DAY`, mét ảnh nền; thứ tự lô trong dãy là minh họa, có sơ đồ phân lô thì sửa `DAY`), Sky Tower A, B đặt trên 2 ô "TMDV kết hợp VP" (`TOA`). Bấm lô ra thẻ liệt kê shop + căn ở; bấm tòa ra tóm tắt quỹ căn, nút mở `/du-an/Masteri-Sky-Quarter/#toa-B`. Link `#msq` bay tới khu MSQ.
 - Trang MSQ (canh-3d.js): cột tầng có nút Tòa B / Tòa A, hai tòa cùng một cảnh (lọc `cc`). Tòa A cắt tầng bằng mặt cắt riêng `catA`, ốp bản vẽ tầng 4–8, 9–12; tầng 3, 13–16 chưa có bản vẽ nên chỉ vẽ khung căn. Khi cắt tầng có sàn viền đồng phủ mép khung để mặt bằng khít thân tòa. Link `#toa-A-9`.
+
+## Báo cáo truy cập 22h (24/12/2026)
+- cap-nhat-tat-ca.yml (cron-job.org gọi 5 phút/lần) gọi bao-cao-truy-cap-ngay.yml từ 22h, mỗi tối một lần. KHÔNG dựa vào `schedule` của GitHub cho việc cần đúng giờ: thường trễ 4–7 tiếng. Lịch `schedule` chỉ dự phòng, tối đó đã gửi thì bỏ qua; chạy sau nửa đêm thì báo trọn ngày hôm trước.
