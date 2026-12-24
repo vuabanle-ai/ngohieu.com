@@ -117,7 +117,7 @@ khoi = [{'kieu': 'de', 'mt': MT, 'mauMai': 0xd9d4ca, 'vien': v, 'n': 40, 'h': ro
 khoi += [{'kieu': 'xe', 'mai': True, 'vien': hcn(x0, x1), 'n': 5, 'h': 5.0} for x0, x1 in ((490, 640), (2290, 2425))]
 
 _x = [q[0] for k in khoi for q in k['vien']] + [q[0] for q in U67['vien']]; _z = [q[1] for k in khoi for q in k['vien']] + [q[1] for q in U67['vien']]
-NHIN = {'tam': [round((min(_x) + max(_x)) / 2, 1), round((min(_z) + max(_z)) / 2, 1)], 'r': round(max(max(_x) - min(_x), max(_z) - min(_z)) / 2 * 1.45, 1)}   # nới khung để thấy trọn 5 tòa trên màn ngang
+NHIN = {'tam': [round((min(_x) + max(_x)) / 2 - 12, 1), round((min(_z) + max(_z)) / 2, 1)], 'r': round(max(max(_x) - min(_x), max(_z) - min(_z)) / 2 * 1.7, 1)}   # nới khung để thấy trọn 5 tòa trên màn ngang
 H = {'tam': TAM, 'lat': round(LAT, 6), 'ranh': RANH,
      'duong': [{'ten': 'Đại lộ 40m', 'p': ap(MNEN, 1500, 40), 'g': 87}, {'ten': 'Nguyễn Văn Huyên kéo dài', 'p': ap(MNEN, 30, 600), 'g': 0}],
      'tang': {'cao': [5.0] * 5 + [3.9] * 35, 'de': 5},
