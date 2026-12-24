@@ -333,7 +333,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  $('bS5').onclick = () => { const t = TOA[0]; if (che === 'mb' && tangDang) chonTang(0); if (che === 've') { if (map) { tuDi = true; map.flyTo(VT.S5, innerWidth < 700 ? 18 : 19, { duration: .8 }) } } else toi(t.x, t.y + .12, Math.max(kMin, 2.4)); chon(t, t.b) };
  // kéo, phóng
  const tro = new Map(); let d0 = 0, k0 = 1, dich = 0;
- st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu,#tang,#tangTb,.op')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
+ st.addEventListener('pointerdown', e => { if (che !== 'mb' || e.target.closest('.top,.bc-tom,.toa,.chu,#tang,#tangTb,.op,#canDs')) return; st.setPointerCapture(e.pointerId); tro.set(e.pointerId, [e.clientX, e.clientY]); dich = 0; st.classList.add('keo');
   if (tro.size === 2) { const [a, b] = [...tro.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = k } });
  st.addEventListener('pointermove', e => { if (!tro.has(e.pointerId)) return; const p = tro.get(e.pointerId), r = st.getBoundingClientRect();
   if (tro.size === 1) { tx += e.clientX - p[0]; ty += e.clientY - p[1]; dich += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); gioi(); ap() }
