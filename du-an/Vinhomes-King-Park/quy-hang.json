@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "19:17 25/12/2026",
+ "updated": "19:57 25/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-123": {
@@ -141,6 +141,34 @@
     "tttd": 7697338126,
     "chua_vat": 7135546264,
     "vat": 561791862
+   }
+  },
+  "TD10-46": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 242.5,
+   "gia": 7682026126,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7682026126,
+    "chua_vat": 7121626264,
+    "vat": 560399862
+   }
+  },
+  "TD10-48": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 242.5,
+   "gia": 7473276336,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7473276336,
+    "chua_vat": 6931853727,
+    "vat": 541422609
    }
   },
   "TD4-34": {
