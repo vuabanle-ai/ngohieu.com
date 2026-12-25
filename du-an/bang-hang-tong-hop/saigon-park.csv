@@ -268,7 +268,6 @@ TL12A-108,Còn hàng,Liền kề xẻ khe,,112,247.1,Thô,Đông,10534488929,KHP
 TL12A-11,Còn hàng,Liền kề,,50,166.7,Thô,,6244836815,QTC,,
 TL12A-111,Còn hàng,Liền kề,,50,166.7,Thô,,6163043922,"KHP, Newstarland",Độc quyền Newstarland,
 TL12A-113,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6163043922,VSR,Độc quyền VSR,
-TL12A-115,Còn hàng,Liền kề,,50,169.5,Thô,Tây,6232286358,VSR,Độc quyền VSR,
 TL12A-117,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6244836815,VSR,Độc quyền VSR,
 TL12A-125,Còn hàng,Liền kề,,50,166.7,Thô,,6104993869,KHP,,
 TL12A-127,Còn hàng,Liền kề,,50,166.7,Thô,,6064587722,KHP,,
@@ -507,7 +506,6 @@ TL38-23,Check hàng,Liền kề,,60,186.7,Hoàn thiện,Tây,8647366217,VSR,Đ�
 TL5-29,Check hàng,Liền kề,,50,146.9,Thô,Tây,6085286619,VSR,Độc quyền VSR; quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ,
 TL7-25,Check hàng,Liền kề,,60,178.6,Thô,Tây,7102967372,VSR,"Độc quyền VSR; quỹ độc quyền chưa bôi nhưng KHP, Novasky, QTC bôi đỏ",
 TL9-53,Check hàng,Liền kề,,80,145.4,Thô,,7635842521,Newstarland,Độc quyền Newstarland; quỹ độc quyền chưa bôi nhưng VSR bôi đỏ,
-ĐLCV2-02,Check hàng,Song lập,,172,235.9,Thô,Đông,31968233121,"KHP, VSR",Độc quyền VSR; quỹ độc quyền chưa bôi nhưng VSR bôi đỏ,
 AS47-04,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 AS47-08,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Minh Minh,16/12/2026
 AS47-18,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
@@ -818,6 +816,7 @@ TL12-76,Đã bán,Liền kề,,70,249.5,Thô,,8377607963,,đại lý bôi đỏ 
 TL12A-01,Đã bán,Liền kề,,57,,Thô,,11536864208,,đại lý bôi đỏ / ghi đã bán: BAM Group,16/12/2026
 TL12A-07,Đã bán,Liền kề,,50,,Thô,,6531112079,,không còn trên bảng hàng đại lý,21/12/2026
 TL12A-101,Đã bán,Liền kề,,50,,Thô,,6191389912,,không còn trên bảng hàng đại lý,21/12/2026
+TL12A-115,Đã bán,Liền kề,,50,169.5,Thô,,6232286358,,đại lý bôi đỏ / ghi đã bán: VSR,25/12/2026
 TL12A-126,Đã bán,Liền kề,,70,,Thô,,8313483884,,đại lý bôi đỏ / ghi đã bán: BAM Group,16/12/2026
 TL12A-85,Đã bán,Liền kề,,50,166.7,Thô,,6285733261,,đại lý bôi đỏ / ghi đã bán: QTC,24/12/2026
 TL14-05,Đã bán,Liền kề,,50,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
@@ -966,6 +965,7 @@ TL9-88,Đã bán,Liền kề,,70,225.30,Thô,,8686645124,,đại lý bôi đỏ 
 TL9-98,Đã bán,Liền kề,,70,225.3,Thô,,8500155916,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 ĐLCV1-35,Đã bán,Song lập,,112.1,150.3,Hoàn thiện,,22164769112,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 ĐLCV1-37,Đã bán,Song lập,,112,150.3,Hoàn thiện,,22147805909,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
+ĐLCV2-02,Đã bán,Song lập,,172,235.9,Thô,,,,đại lý bôi đỏ / ghi đã bán: VSR,25/12/2026
 ĐLCV2-38,Đã bán,Song lập,,112,167.6,Hoàn thiện,,17801755590,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 ĐLCV2-54,Đã bán,Song lập,,112,167.6,Hoàn thiện,,20604923337,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 ĐLCV2-64,Đã bán,Song lập,,112,167.6,Hoàn thiện,,20811126202,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
