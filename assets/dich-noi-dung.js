@@ -4583,5 +4583,6 @@ window.NN_ND = {
 "Bia hơi, đồ nhậu": ["Draft beer, drinking snacks", "생맥주, 안주", "鲜啤酒、下酒菜", "生ビール、おつまみ"],
 "Bánh sinh nhật, bánh ngọt": ["Birthday cakes, pastries", "생일 케이크, 디저트 빵", "生日蛋糕、甜点", "バースデーケーキ、洋菓子"],
 "Cà phê, tráng miệng, brunch": ["Coffee, desserts, brunch", "커피, 디저트, 브런치", "咖啡、甜点、早午餐", "コーヒー、デザート、ブランチ"],
-"Đồ ăn Hàn nấu sẵn": ["Ready-made Korean food", "한국식 반찬·즉석 음식", "韩式熟食", "韓国のお惣菜"]
+"Đồ ăn Hàn nấu sẵn": ["Ready-made Korean food", "한국식 반찬·즉석 음식", "韩式熟食", "韓国のお惣菜"],
+"Hủ tiếu Nam Vang khô, cơm tấm, bún bò, bánh xèo, bún thịt nướng": ["Dry Nam Vang noodles, broken rice, bun bo (beef noodle soup), banh xeo (sizzling pancake), grilled pork vermicelli", "후띠유 남방 비빔, 껌떰, 분보, 반쎄오, 분팃느엉", "金边干粿条、碎米饭、牛肉米粉、越式煎饼、烤肉米线", "フーティウ・ナムヴァン（汁なし）、コムタム、ブンボー、バインセオ、ブンティットヌオン"]
 };

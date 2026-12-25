@@ -644,7 +644,9 @@
   "khu": "ecopark",
   "n": "Nam Phố Ecopark – Ẩm thực miền Nam",
   "w": "https://www.facebook.com/nampho.ecopark",
-  "tt": "da-gui 2026-12-24"
+  "tt": "da-gui 2026-12-24",
+  "tl": "cam-on 2026-12-25",
+  "cn": "2026-12-25: thêm 6 ảnh món quán gửi, món nổi bật theo chữ trên ảnh (hủ tiếu Nam Vang khô, cơm tấm, bún bò, bánh xèo, bún thịt nướng), đánh dấu quán đã xác nhận"
  },
  {
   "id": "gm-canh-banh-da-ca-ro-dong-phu-ly-madame-tr",
@@ -686,7 +688,9 @@
   "khu": "vinhomes-ocean-park-1",
   "n": "Haidilao",
   "w": "https://www.facebook.com/HAIDILAOHANOI",
-  "tt": "da-gui 2026-12-24"
+  "tt": "da-gui 2026-12-24",
+  "tl": "cam-on 2026-12-25",
+  "cn": "2026-12-25: quán chỉ báo sẽ chuyển thông tin cho quản lý nhà hàng, chưa có dữ liệu để cập nhật"
  },
  {
   "id": "o1-kien-minh",
@@ -707,83 +711,83 @@
   "khu": "vinhomes-ocean-park-1",
   "n": "Nhà hàng Tinh Hoa Ẩm Thực",
   "w": "https://www.facebook.com/nhahangtinhhoaamthuc",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o1-tane",
   "khu": "vinhomes-ocean-park-1",
   "n": "Tane Cafe",
   "w": "https://www.facebook.com/tane.kafe",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o1-koffiiking",
   "khu": "vinhomes-ocean-park-1",
   "n": "Koffiiking Cafe",
   "w": "https://www.facebook.com/KoffiikingVinhomeOceanPark",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o1-laika",
   "khu": "vinhomes-ocean-park-1",
   "n": "Laika Cafe",
   "w": "https://www.facebook.com/profile.php?id=61587883792042",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o2-manh-hoach",
   "khu": "vinhomes-ocean-park-2",
   "n": "Gà tươi Mạnh Hoạch – Mơ Quán",
   "w": "https://www.facebook.com/gamanhhoachvn",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o2-lau-nuong-tuoi",
   "khu": "vinhomes-ocean-park-2",
   "n": "Lẩu Nướng Tươi BBQ",
   "w": "https://www.facebook.com/profile.php?id=61596308219123",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o3-bo-to-moc",
   "khu": "vinhomes-ocean-park-3",
   "n": "Bò Tơ Quán Mộc",
   "w": "https://www.facebook.com/profile.php?id=61554470312214",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o3-lau-viet",
   "khu": "vinhomes-ocean-park-3",
   "n": "Nhà hàng Lẩu Việt",
   "w": "https://www.facebook.com/profile.php?id=100091547220703",
-  "tt": ""
+  "tt": "loi: ten trang khong khop (trang la Nha hang Lau Oc Co Beo-Ecopark)"
  },
  {
   "id": "o3-net-hue",
   "khu": "vinhomes-ocean-park-3",
   "n": "Nét Huế Grand World",
   "w": "https://www.facebook.com/profile.php?id=61554510554407",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o3-kem-trang-tien",
   "khu": "vinhomes-ocean-park-3",
   "n": "Kem Tràng Tiền",
   "w": "https://www.facebook.com/profile.php?id=61554006462455",
-  "tt": ""
+  "tt": "da-gui 2026-12-25"
  },
  {
   "id": "o3-baratie",
   "khu": "vinhomes-ocean-park-3",
   "n": "Baratie Beer 881",
   "w": "https://www.facebook.com/baratiebeer881",
-  "tt": ""
+  "tt": "loi: Messenger bao Khong the gui"
  },
  {
   "id": "o3-mang-den",
   "khu": "vinhomes-ocean-park-3",
   "n": "Cafe Măng Đen",
   "w": "https://www.facebook.com/profile.php?id=61575860187570",
-  "tt": ""
+  "tt": "loi: Messenger bao Khong the gui"
  }
 ]
