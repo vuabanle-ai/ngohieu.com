@@ -70,6 +70,34 @@
     "chua_vat": 7304601547,
     "vat": 578697390
    }
+  },
+  "TD10-46": {
+   "src": "JH",
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 60,
+   "dtxd": 242.5,
+   "gia": 7682026126,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7682026126,
+    "chua_vat": 7121626264,
+    "vat": 560399862
+   }
+  },
+  "TD10-48": {
+   "src": "JH",
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 60,
+   "dtxd": 242.5,
+   "gia": 7473276336,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7473276336,
+    "chua_vat": 6931853727,
+    "vat": 541422609
+   }
   }
  }
 }
