@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:06 25/12/2026",
+"updated": "17:21 25/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -3711,23 +3711,6 @@
 },
 "quy": "Độc quyền VSR"
 },
-"TL12A-115": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "169.5",
-"tcbg": "Thô",
-"huong": "Tây",
-"gia": 6232286358,
-"bg": {
-"tttd": 6201000000,
-"tts": 5735000000,
-"vay": 6419000000
-},
-"quy": "Độc quyền VSR"
-},
 "TL12A-117": {
 "src": [
 "VSR"
@@ -7043,35 +7026,6 @@
 "quy": "Độc quyền Newstarland",
 "why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ",
 "dt": "80"
-},
-"ĐLCV2-02": {
-"src": [
-"KHP",
-"VSR"
-],
-"loai": "Song lập",
-"dt": "172",
-"dtxd": "235.9",
-"tcbg": "Thô",
-"huong": "Đông",
-"gia": 31968233121,
-"bg": {
-"tttd": 31808000000,
-"tts": 29422000000,
-"vay": 32922000000
-},
-"quy": "Độc quyền VSR",
-"offers": [
-{
-"src": "KHP",
-"gia": 31504638198
-},
-{
-"src": "VSR",
-"gia": 31968233121
-}
-],
-"why": "quỹ độc quyền chưa bôi nhưng VSR bôi đỏ"
 }
 },
 "sold": {
@@ -9644,6 +9598,15 @@
 "why": "không còn trên bảng hàng đại lý",
 "tcbg": "Thô"
 },
+"TL12A-115": {
+"since": "25/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "169.5",
+"tcbg": "Thô",
+"gia": 6232286358
+},
 "TL12A-126": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: BAM Group",
@@ -10890,6 +10853,14 @@
 "dtxd": "150.3",
 "tcbg": "Hoàn thiện",
 "gia": 22147805909
+},
+"ĐLCV2-02": {
+"since": "25/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Song lập",
+"dt": "172",
+"dtxd": "235.9",
+"tcbg": "Thô"
 },
 "ĐLCV2-38": {
 "since": "16/12/2026",
