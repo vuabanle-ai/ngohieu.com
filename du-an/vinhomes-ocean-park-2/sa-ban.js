@@ -1,9 +1,9 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
-import { HANG, VB, doiBac, sapNhanhBac } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=2';
+import { HANG, VB, doiBac, sapNhanhBac } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=3';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { chungCu } from './chung-cu.js?v=6';
+import { chungCu } from './chung-cu.js?v=7';
 import { toNuoc } from '/assets/mat-nuoc.js?v=17';
 {
 // ===== Sa bàn 3D Vinhomes Ocean City – Ocean Park 2 & Ocean Park 3 trên một bản đồ =====
@@ -84,7 +84,7 @@ const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.dir || ''}${g.img}${small ? '-nho' : ''}.webp?v=11`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.dir || ''}${g.img}${small ? '-nho' : ''}.webp?v=12`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const G4 = g.corners, vt = (v, k) => [0, 1].map(j => G4[k ? 1 : 0][j] * (1 - v) + G4[k ? 2 : 3][j] * v);
   // Vin 3: nhánh Hải Đăng bên kia sông đặt riêng cho khớp vệ tinh (nhanh-bac.js)
@@ -117,7 +117,7 @@ let tLoading = 0, tLast = 0, tUse = 0;
 const tLoader = new THREE.TextureLoader();
 function loadTile(t) {
   t.st = 1; tLoading++;
-  tLoader.load(t.url + '?v=10', tex => {
+  tLoader.load(t.url + '?v=11', tex => {
     tLoading--; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(t.cs.flatMap(([x, z]) => [x, 0, z]), 3));

@@ -1,7 +1,7 @@
 // Mặt bằng Vinhomes Ocean Park 2 và Ocean Park 3 ốp lên ảnh vệ tinh cho sa bàn chung cư assets/sa-ban-cc.js (tuỳ chọn `them`).
 // Dùng chung nen-ocp2(-nho).webp và ô nét tiles/nen-ocp2/ của sa bàn Ocean Park 2; góc ảnh ở nen-cc.json (tools/ocp2_toan_khu_3d.py).
 // Cách gọi: moTrang({ ..., them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=1').then(m => m.nenVin2(c)) })
-import { HANG, VB, GOC_MET } from './nhanh-bac.js?v=2';
+import { HANG, VB, GOC_MET, veCau } from './nhanh-bac.js?v=3';
 const THU = '/du-an/vinhomes-ocean-park-2/';
 // thu: cộng vào thứ tự vẽ, y: độ cao nền (sa bàn tự viết có lớp nền riêng); nhan: false khi trang tự ghi tên dự án; chinh: dự án của trang (nhãn đỏ)
 // bo: tên dự án KHÔNG ốp phối cảnh (trang đã tự vẽ nền dự án đó), mặc định là dự án của trang
@@ -18,14 +18,15 @@ export async function nenVin2({ THREE, scene, cam, r, can, met, H, thu = 0, y: Y
     g.setAttribute('position', new THREE.Float32BufferAttribute(xz.flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(l.cat.flatMap(uv), 2)); g.setIndex(tg.flat());
     tai.load(l.url + '?v=2', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = an; const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: true, depthWrite: false, alphaTest: .02, side: THREE.DoubleSide }));
       m.position.y = Y + .12; m.renderOrder = -1.3 + (l.o || 0) + thu; m.userData.pc = l.ten; G.add(m); can() }) } }).catch(e => console.warn('phối cảnh dự án', e));
-  scene.add(G); for (const l of LOP) tai.load(l.dir + l.anh + (nho ? '-nho.webp' : '.webp') + '?v=11', t => { if (l.anh !== 'nen-ocp3') tam(l.goc, t, Y, -1.6 + l.o); else {   // Vin 3: nhánh Hải Đăng bên kia sông đặt riêng (nhanh-bac.js)
+  veCau({ THREE, scene: G, met, y: Y + .06, o: -1.4 + thu, xong: can });
+  scene.add(G); for (const l of LOP) tai.load(l.dir + l.anh + (nho ? '-nho.webp' : '.webp') + '?v=12', t => { if (l.anh !== 'nen-ocp3') tam(l.goc, t, Y, -1.6 + l.o); else {   // Vin 3: nhánh Hải Đăng bên kia sông đặt riêng (nhanh-bac.js)
     const o = (g, a, b) => tam([P(g, 0, a), P(g, 1, a), P(g, 1, b), P(g, 0, b)], t, Y, -1.6 + l.o, a, b); o(BAC, 0, VB); o(l.goc, VB, 1) } can() });
   const O = []; for (const l of LOP) { const T = l.T; for (let i = 0; i < T.ny; i++) for (let k = 0; k < T.nx; k++) { if (T.b[i * T.nx + k] !== '1') continue; const goc = l.anh === 'nen-ocp3' && i < HANG ? BAC : l.goc;
     const u0 = k * T.ts / T.w, v0 = i * T.ts / T.h, u1 = Math.min(1, (k + 1) * T.ts / T.w), v1 = Math.min(1, (i + 1) * T.ts / T.h), cs = [P(goc, u0, v0), P(goc, u1, v0), P(goc, u1, v1), P(goc, u0, v1)];
     O.push({ l, i, k, cs, x: (cs[0][0] + cs[2][0]) / 2, z: (cs[0][1] + cs[2][1]) / 2, R: Math.hypot(cs[2][0] - cs[0][0], cs[2][1] - cs[0][1]) / 2, st: 0, m: null, dung: 0 }) } }
   // ô nét theo vùng đang xem: chỉ nạp khi nhìn gần hơn độ nét của ảnh cả khu
   const FR = new THREE.Frustum(), PM = new THREE.Matrix4(), S = new THREE.Sphere(); let bat = true, luc = 0, hen = 0, dem = 0, n = 0;
-  const nap = t => { t.st = 1; n++; tai.load(`${t.l.dir}tiles/${t.l.anh}/${t.i}_${t.k}.webp?v=10`, x => { n--; t.st = 2; t.m = tam(t.cs, x, Y + .05, -1.5 + t.l.o * .5); can() }, undefined, () => { n--; t.st = 3 }) };
+  const nap = t => { t.st = 1; n++; tai.load(`${t.l.dir}tiles/${t.l.anh}/${t.i}_${t.k}.webp?v=11`, x => { n--; t.st = 2; t.m = tam(t.cs, x, Y + .05, -1.5 + t.l.o * .5); can() }, undefined, () => { n--; t.st = 3 }) };
   function ve() { if (!bat) return; const bay = performance.now(); if (bay - luc < 200) { if (!hen) hen = setTimeout(() => { hen = 0; can() }, 220); return } luc = bay; dem++;
     cam.updateMatrixWorld(); FR.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const px = H() * r.getPixelRatio() / (2 * Math.tan(cam.fov * Math.PI / 360)), xem = [];
     for (const t of O) { const kc = Math.max(Math.hypot(cam.position.x - t.x, cam.position.y, cam.position.z - t.z) - t.R * .7, cam.position.y, 1); if (px / kc < 1.5) continue; S.center.set(t.x, 0, t.z); S.radius = t.R; if (FR.intersectsSphere(S)) xem.push([kc, t]) }
