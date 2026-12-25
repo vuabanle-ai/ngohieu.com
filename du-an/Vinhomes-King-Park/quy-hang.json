@@ -1,56 +1,28 @@
 {
  "ver": 1,
- "updated": "12:14 25/12/2026",
- "nguon": "Bảng hàng đại lý (ảnh anh Hiếu gửi 25/12/2026)",
+ "updated": "18:25 25/12/2026",
+ "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
-  "TD9-43": {
-   "src": "JH",
+  "DLTH-123": {
+   "src": "PHUGIA",
+   "loai": "Shophouse",
+   "dt": 114.0,
+   "dtxd": 302.8,
    "tcbg": "Giãn xây",
-   "loai": "Shophouse",
-   "dt": 60,
-   "dtxd": 244.1,
-   "gia": 7258963566,
+   "gia": 13269872939,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7258963566,
-    "chua_vat": 6737023937,
-    "vat": 521939629
+    "tttd": 13269872939,
+    "chua_vat": 12325656537,
+    "vat": 944216402
    }
   },
-  "TD10-44": {
-   "src": "JH",
-   "tcbg": "Giãn xây",
+  "DLTH-41": {
+   "src": "HDHOMES",
    "loai": "Shophouse",
-   "dt": 60,
-   "dtxd": 244.1,
-   "gia": 7697338126,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7697338126,
-    "chua_vat": 7135546264,
-    "vat": 561791862
-   }
-  },
-  "HT5-51": {
-   "src": "JH",
-   "tcbg": "Xây thô",
-   "loai": "Shophouse",
-   "dt": 108,
-   "dtxd": 289.9,
-   "gia": 11970060515,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 11970060515,
-    "chua_vat": 11130212264,
-    "vat": 839848251
-   }
-  },
-  "DLTH-67": {
-   "src": "JH",
-   "tcbg": "Xây thô",
-   "loai": "Shophouse",
-   "dt": 108,
+   "dt": 108.0,
    "dtxd": 417.9,
+   "tcbg": "Xây thô",
    "gia": 14622869082,
    "chua_kpbt": true,
    "bg": {
@@ -59,12 +31,54 @@
     "vat": 1081012667
    }
   },
+  "DLTH-67": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 417.9,
+   "tcbg": "Xây thô",
+   "gia": 14622869082,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14622869082,
+    "chua_vat": 13541856415,
+    "vat": 1081012667
+   }
+  },
+  "HT2-87": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7019074805,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019074805,
+    "chua_vat": 6518943245,
+    "vat": 500131560
+   }
+  },
+  "HT2-89": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7019074805,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019074805,
+    "chua_vat": 6518943245,
+    "vat": 500131560
+   }
+  },
   "HT4-23": {
    "src": "JH",
-   "tcbg": "Xây thô",
    "loai": "Liền kề",
-   "dt": 60,
+   "dt": 60.0,
    "dtxd": 243.9,
+   "tcbg": "Xây thô",
    "gia": 7883298937,
    "chua_kpbt": true,
    "bg": {
@@ -72,8 +86,277 @@
     "chua_vat": 7304601547,
     "vat": 578697390
    }
+  },
+  "HT4-81": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7653674168,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7653674168,
+    "chua_vat": 7095851756,
+    "vat": 557822412
+   }
+  },
+  "HT5-51": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 289.9,
+   "tcbg": "Xây thô",
+   "gia": 11970060515,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11970060515,
+    "chua_vat": 11130212264,
+    "vat": 839848251
+   }
+  },
+  "TD10-44": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 244.1,
+   "tcbg": "Giãn xây",
+   "gia": 7697338126,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7697338126,
+    "chua_vat": 7135546264,
+    "vat": 561791862
+   }
+  },
+  "TD4-34": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 74.0,
+   "dtxd": 295.0,
+   "tcbg": "Giãn xây",
+   "gia": 8940473983,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8940473983,
+    "chua_vat": 8297861871,
+    "vat": 642612112
+   }
+  },
+  "TD4-36": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 74.0,
+   "dtxd": 298.5,
+   "tcbg": "Giãn xây",
+   "gia": 8973968983,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8973968983,
+    "chua_vat": 8328311871,
+    "vat": 645657112
+   }
+  },
+  "TD5-58": {
+   "src": "MINHMINH",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Nam",
+   "gia": 6949000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6949000000
+   }
+  },
+  "TD6-18": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 102.0,
+   "dtxd": 234.7,
+   "tcbg": "Giãn xây",
+   "gia": 9568204689,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9568204689,
+    "chua_vat": 8932910352,
+    "vat": 635294337
+   }
+  },
+  "TD6-44": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6695000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6695000000
+   }
+  },
+  "TD6-46": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6740000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6740000000
+   }
+  },
+  "TD6-48": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6739507015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739507015,
+    "chua_vat": 6264790708,
+    "vat": 474716307
+   }
+  },
+  "TD6-50": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6694528015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694528015,
+    "chua_vat": 6223900708,
+    "vat": 470627307
+   }
+  },
+  "TD6-52": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6694528015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694528015,
+    "chua_vat": 6223900708,
+    "vat": 470627307
+   }
+  },
+  "TD6-58": {
+   "src": "MINHMINH",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Nam",
+   "gia": 6949000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6949000000
+   }
+  },
+  "TD7-39": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 90.0,
+   "dtxd": 234.7,
+   "tcbg": "Giãn xây",
+   "gia": 8523000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8523000000
+   }
+  },
+  "TD7-45": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6572507183,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6572507183,
+    "chua_vat": 6112972679,
+    "vat": 459534504
+   }
+  },
+  "TD9-15": {
+   "src": "PHUGIA",
+   "loai": "Shophouse",
+   "dt": 96.0,
+   "dtxd": 254.0,
+   "tcbg": "Giãn xây",
+   "gia": 9703000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9703000000
+   }
+  },
+  "TD9-35": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 61.5,
+   "dtxd": 246.4,
+   "tcbg": "Giãn xây",
+   "gia": 7489635145,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7489635145,
+    "chua_vat": 6950174525,
+    "vat": 539460620
+   }
+  },
+  "TD9-37": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 242.5,
+   "tcbg": "Giãn xây",
+   "gia": 7034901776,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7034901776,
+    "chua_vat": 6533331400,
+    "vat": 501570376
+   }
+  },
+  "TD9-43": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 244.1,
+   "tcbg": "Giãn xây",
+   "gia": 7258963566,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7258963566,
+    "chua_vat": 6737023937,
+    "vat": 521939629
+   }
   }
  },
- "sold": {},
- "check": {}
+ "check": {
+  "HT3-88": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7103000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7103000000
+   }
+  }
+ },
+ "sold": {}
 }

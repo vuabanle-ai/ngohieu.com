@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Tự cập nhật quỹ hàng sa bàn Vinhomes King Park từ link bảng hàng đại lý (GitHub Actions 5 phút/lần).
+
+Nguồn: tools/nguon-king-park.json (tab "King Park" của CHECK ĐL HUONG) + căn nhập tay tools/nguon-thu-cong/king-park.json.
+Mỗi tab: tìm dòng tiêu đề có "MÃ CĂN", đọc từng dòng có mã căn ĐẦY ĐỦ đúng với lots-king-park.json
+(mã có thể nằm ở cột mã căn hoặc cột PTG / chỉ căn; "TĐ5-58" = "TD5-58"). Mã giấu số (HT2-0x lẻ, TD6-5x) bỏ qua.
+Tình trạng: "đã bán", "đã cọc", ô mã nền đỏ / gạch ngang -> sold; "lock", "check" -> check; còn lại -> available.
+Giá = cột "gồm VAT, chưa KPBT" / "GIÁ FULL"; số nhỏ hơn 1.000 hiểu là tỷ. Đơn giá ngoài 40 - 400 tr/m² đất thì bỏ giá.
+Dùng: python3 tools/auto_sync_king_park.py   (--tu-thu-muc DIR: đọc DIR/<TÊN>.xlsx thay vì tải)
+"""
+import datetime as dt, io, json, os, re, sys, urllib.request
+import openpyxl
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DA = os.path.join(ROOT, 'du-an', 'Vinhomes-King-Park')
+OUT = os.path.join(DA, 'quy-hang.json')
+CFG = json.load(open(os.path.join(ROOT, 'tools', 'nguon-king-park.json'), encoding='utf-8'))
+TAY = os.path.join(ROOT, 'tools', 'nguon-thu-cong', 'king-park.json')
+LOTS = {l[0]: l for l in json.load(open(os.path.join(DA, 'lots-king-park.json')))['lots']}
+TS = json.load(open(os.path.join(DA, 'thong-so.json'), encoding='utf-8')) if os.path.exists(os.path.join(DA, 'thong-so.json')) else {}
+UA = {'User-Agent': 'Mozilla/5.0 choduan-sync'}
+MA = re.compile(r'(?<![A-Z0-9Đ])((?:ĐLTH|DLTH|ĐLTV|DLTV|ĐLLV|DLLV|ĐLDS|DLDS|TĐ|TD|HT|VHO|PQ|LV|CT)\d*-\d{1,3}[A-Z]?)(?![0-9]|[.,]\d|\s*M[²2]|M)')
+VN = dt.timezone(dt.timedelta(hours=7))
+
+
+def chuan(m):
+    m = m.upper().replace('Đ', 'D').strip()
+    a, b = m.rsplit('-', 1)
+    b2 = re.sub(r'^(\d+)', lambda x: x.group(1).zfill(2), b)
+    for k in (f'{a}-{b2}', f'{a}-{b}'):
+        if k in LOTS: return k
+    return None
+
+
+def so(v, tien=False):
+    """'13.541.856.415' / '8,401,595,356' / '6.694.528.015,00' / '60,00' / '7.103' / số -> float"""
+    if v is None: return None
+    if isinstance(v, (int, float)):
+        x = float(v)
+    else:
+        s = str(v).strip().replace(' ', '').replace('\xa0', '')
+        if not s or '#' in s: return None
+        s = re.sub(r'[^\d.,-]', '', s)
+        if not re.search(r'\d', s): return None
+        if '.' in s and ',' in s:
+            dec = '.' if s.rfind('.') > s.rfind(',') else ','
+            s = s.replace(',' if dec == '.' else '.', '').replace(dec, '.')
+        elif s.count('.') > 1 or s.count(',') > 1:
+            s = s.replace('.', '').replace(',', '')
+        elif ',' in s:
+            s = s.replace(',', '.')                    # một dấu phân cách = dấu thập phân (60,00 / 7.103 tỷ)
+        try: x = float(s)
+        except ValueError: return None
+    if tien and x and x < 1000: x *= 1e9          # ghi theo tỷ (7.103 = 7,103 tỷ)
+    return x
+
+
+def tai(fid):
+    for u in (f'https://docs.google.com/spreadsheets/d/{fid}/export?format=xlsx',
+              f'https://drive.google.com/uc?export=download&id={fid}'):
+        try:
+            d = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+            if d[:2] == b'PK': return d
+        except Exception as e:
+            print('  lỗi tải', u.split('/')[2], e, file=sys.stderr)
+    return None
+
+
+def do_(c):
+    try:
+        f = c.fill
+        if f is None or f.fill_type != 'solid': return False
+        v = f.fgColor
+        if v.type == 'rgb' and v.rgb and len(v.rgb) == 8:
+            r, g, b = (int(v.rgb[i:i + 2], 16) / 255 for i in (2, 4, 6))
+            return r > .55 and g < .45 and b < .45
+    except Exception: pass
+    return False
+
+
+def cot(head, *mau, tru=()):
+    for i, h in enumerate(head):
+        H = re.sub(r'\s+', ' ', h.upper())
+        if any(re.search(m, H) for m in mau) and not any(re.search(t, H) for t in tru): return i
+    return None
+
+
+def doc_bang(rows):
+    """rows: [[(giá trị, ô nền đỏ hoặc gạch)]] -> {mã: thông tin}"""
+    out = {}; head = None
+    for r in rows:
+        txt = [('' if v is None else str(v)) for v, _ in r]
+        if head is None or re.search(r'M[ÃA] CĂN', ' '.join(txt).upper()) and not any(MA.search(t.upper()) for t in txt):
+            if any(re.fullmatch(r'\s*M[ÃA] (CĂN|SẢN PHẨM)\s*', t.upper()) for t in txt):
+                head = txt
+                C = dict(ma=cot(head, r'^M[ÃA] (CĂN|SẢN PHẨM)$'), tt=cot(head, r'TÌNH TRẠNG', r'TRẠNG THÁI'),
+                         gia=cot(head, r'GỒM VAT', r'GIÁ FULL', r'GÍA FULL', r'NIÊM YẾT', tru=(r'CHƯA GỒM', r'TTS', r'TIẾN ĐỘ', r'VAY')),
+                         cv=cot(head, r'TRƯỚC VAT', r'CHƯA VAT', r'CHƯA GỒM VAT', tru=(r'GỒM VAT, CHƯA KPBT$',)),
+                         dt=cot(head, r'D(IỆN )?T(ÍCH)? ĐẤT'), xd=cot(head, r'D(IỆN )?T(ÍCH)? ?X(ÂY )?D', r'^DTXD'),
+                         tc=cot(head, r'BÀN GIAO', r'^TCBG$', r'HÌNH THỨC'), huong=cot(head, r'^HƯỚNG'),
+                         note=cot(head, r'GHI CHÚ', r'^NOTE'))
+            continue
+        if head is None: continue
+        ma = None
+        for v, _ in ([r[C['ma']]] if C['ma'] is not None and C['ma'] < len(r) else []) + r:
+            if v is None: continue
+            m = MA.search(str(v).upper())
+            if m and (k := chuan(m.group(1))): ma = k; break
+        if not ma: continue
+        g = lambda k: r[C[k]][0] if C[k] is not None and C[k] < len(r) else None
+        full = ' '.join(txt).upper()
+        tt = (str(g('tt') or '') + ' ' + str(g('note') or '')).upper()
+        do_ma = C['ma'] is not None and C['ma'] < len(r) and r[C['ma']][1]
+        if re.search(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b|HẾT HÀNG', tt or full) or do_ma: st = 'sold'
+        elif re.search(r'LOCK|CHECK|GIỮ', tt): st = 'check'
+        else: st = 'available'
+        o = {'st': st}
+        gia, cv = so(g('gia'), True), so(g('cv'), True)
+        dtd = so(g('dt')) or LOTS[ma][4]
+        if gia and dtd and not (40e6 <= gia / dtd <= 400e6): gia = None
+        if cv and (not gia or not (.85 <= cv / gia <= 1)): cv = None
+        if gia: o['gia'] = round(gia)
+        if cv: o['chua_vat'] = round(cv)
+        if g('tc'): o['tcbg'] = re.sub(r'(?i)giän', 'Giãn', str(g('tc')).strip()).replace('thô', 'Xây thô').replace('Thô', 'Xây thô').replace('Xây Xây', 'Xây')
+        if g('huong'): o['huong'] = str(g('huong')).strip()
+        x = so(g('xd'))
+        if x: o['dtxd'] = x
+        out[ma] = o
+    return out
+
+
+def doc_xlsx(data, tabs=None):
+    wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
+    kq = {}
+    for ws in wb.worksheets:
+        if tabs and ws.title.strip() not in [t.strip() for t in tabs]: continue
+        rows = [[(c.value, do_(c) or bool(c.font and c.font.strike)) for c in row] for row in ws.iter_rows()]
+        for k, v in doc_bang(rows).items(): kq.setdefault(k, v)
+    return kq
+
+
+def main():
+    tu = sys.argv[sys.argv.index('--tu-thu-muc') + 1] if '--tu-thu-muc' in sys.argv else None
+    gom = {}                                   # mã -> [(nguồn, thông tin)]
+    for n in CFG['nguon']:
+        if n.get('bo'): continue
+        if tu:
+            p = os.path.join(tu, n['ten'] + '.xlsx'); data = open(p, 'rb').read() if os.path.exists(p) else None
+        else: data = tai(n['id'])
+        if not data: print(f"{n['ten']}: không tải được"); continue
+        try: kq = doc_xlsx(data, n.get('tabs'))
+        except Exception as e: print(f"{n['ten']}: lỗi đọc {e}"); continue
+        print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
+        for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
+    for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
+        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), dtxd=v.get('dtxd'))))
+    av, ck, sd = {}, {}, {}
+    for k, ds in sorted(gom.items()):
+        L = LOTS[k]; t = TS.get(k)
+        st = 'available' if any(v['st'] == 'available' for _, v in ds) else 'check' if any(v['st'] == 'check' for _, v in ds) else 'sold'
+        co = [(s, v) for s, v in ds if v['st'] == st]
+        gi = [v for _, v in co if v.get('gia')]
+        o = {'src': co[0][0], 'loai': {'S': 'Shophouse', 'Y': 'Liền kề', 'D': 'Đơn lập', 'L': 'Song lập'}.get(L[1], L[1]), 'dt': L[4]}
+        if t: o['dtxd'] = float(t[3].replace(',', '.')); o['tcbg'] = t[1]
+        for v in co:
+            for f in ('tcbg', 'huong', 'dtxd'):
+                if v[1].get(f) and f not in o: o[f] = v[1][f]
+        if gi:
+            best = min(gi, key=lambda v: v['gia'])
+            o['gia'] = best['gia']; o['chua_kpbt'] = True; o['bg'] = {'tttd': best['gia']}
+            if best.get('chua_vat'): o['bg']['chua_vat'] = best['chua_vat']; o['bg']['vat'] = best['gia'] - best['chua_vat']
+        if len(co) > 1: o['offers'] = [{'src': s, 'gia': v.get('gia')} for s, v in co]
+        (av if st == 'available' else ck if st == 'check' else sd)[k] = o
+    q = {'ver': 1, 'updated': dt.datetime.now(VN).strftime('%H:%M %d/%m/%Y'),
+         'nguon': 'Bảng hàng các đại lý phân phối', 'available': av, 'check': ck, 'sold': sd}
+    cu = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
+    if {k: cu.get(k) for k in ('available', 'check', 'sold')} == {k: q[k] for k in ('available', 'check', 'sold')}:
+        print('KHÔNG ĐỔI', len(av), len(ck), len(sd)); return
+    json.dump(q, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('THAY ĐỔI: còn hàng', len(av), '· check', len(ck), '· đã bán', len(sd))
+
+
+if __name__ == '__main__':
+    main()

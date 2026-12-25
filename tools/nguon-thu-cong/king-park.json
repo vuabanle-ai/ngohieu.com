@@ -1,0 +1,75 @@
+{
+ "_ghi_chu": "Căn anh Hiếu gửi ảnh bảng hàng (25/12/2026), nhập tay. Giá gồm VAT, chưa KPBT.",
+ "available": {
+  "TD9-43": {
+   "src": "JH",
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 60,
+   "dtxd": 244.1,
+   "gia": 7258963566,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7258963566,
+    "chua_vat": 6737023937,
+    "vat": 521939629
+   }
+  },
+  "TD10-44": {
+   "src": "JH",
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 60,
+   "dtxd": 244.1,
+   "gia": 7697338126,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7697338126,
+    "chua_vat": 7135546264,
+    "vat": 561791862
+   }
+  },
+  "HT5-51": {
+   "src": "JH",
+   "tcbg": "Xây thô",
+   "loai": "Shophouse",
+   "dt": 108,
+   "dtxd": 289.9,
+   "gia": 11970060515,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11970060515,
+    "chua_vat": 11130212264,
+    "vat": 839848251
+   }
+  },
+  "DLTH-67": {
+   "src": "JH",
+   "tcbg": "Xây thô",
+   "loai": "Shophouse",
+   "dt": 108,
+   "dtxd": 417.9,
+   "gia": 14622869082,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14622869082,
+    "chua_vat": 13541856415,
+    "vat": 1081012667
+   }
+  },
+  "HT4-23": {
+   "src": "JH",
+   "tcbg": "Xây thô",
+   "loai": "Liền kề",
+   "dt": 60,
+   "dtxd": 243.9,
+   "gia": 7883298937,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7883298937,
+    "chua_vat": 7304601547,
+    "vat": 578697390
+   }
+  }
+ }
+}

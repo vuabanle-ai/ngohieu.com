@@ -1,0 +1,18 @@
+{
+ "_ghi_chu": "Nguồn bảng hàng đại lý King Park, lấy từ tab 'King Park' của sheet CHECK ĐL HUONG (25/12/2026). Nhiều đại lý giấu mã căn (HT2-0x lẻ, TD6-5x): không gắn được vào lô nên bỏ qua, chỉ đọc dòng có mã căn đầy đủ (có khi nằm ở cột PTG / chỉ căn). Tên đại lý chỉ dùng cho Telegram.",
+ "nguon": [
+  {"ten": "MAYHOMES", "id": "1FHQOkRl_GB7cbIB1iDRYudSCBBIhk1i3YcTQddzdd38"},
+  {"ten": "VIETSTARLAND", "id": "18HkRSa81vx0tDCwXbewnNS_pH_08abvUfHp_tirNlSE"},
+  {"ten": "VISION", "id": "1dH4eg5XEQnLQWOLWxDkdL50c44ahR9DKVqd1J8b0Luo"},
+  {"ten": "RETI", "id": "1hEJcrpeOz0Fayp7KL45LoACWPGVktNKfj3V4EGqbsfE"},
+  {"ten": "HDHOMES", "id": "1EsaXrCbaoLhdcgSkFllLQdJpe5AWpvWW9k6qrO0urrw"},
+  {"ten": "DATVIET", "id": "1IFRgLe6aHCsWq_q0kJ5gAZfLr2hgtQbDmMWilvJnm4Y"},
+  {"ten": "FUTUREHOMES", "id": "1yupdOVxLIOHW8-DMcnLx-0-Jir6j9jpUMfEvosvH-go", "tabs": ["VKP"]},
+  {"ten": "METRO", "id": "1w3qG4tVPYyXktvYCI4RlYjrLFOYC-Ana19Du4HO7wGs"},
+  {"ten": "VICTORY", "id": "1Af-wJkERjra-HUgjTXjLh5TtSjJ9F8-D"},
+  {"ten": "MINHMINH", "id": "1KTefifwQJrajmdrwfVdzuwWHYfPI1Flbkqjc7EhhIRo", "tabs": ["Trang tính1"]},
+  {"ten": "QCBEST", "id": "1HmbbiIIxsL8O0gsnkQV-3cfQ3EJbxKVM30_7CmZcFtg"},
+  {"ten": "ELITE", "id": "11_XgA_g1fhA-Pf9yuKYSRqo2TGA0FOwomDJ5V7t1nuY"},
+  {"ten": "PHUGIA", "id": "1xAwR87T56bjo0SUCT52PGVvl_hr9hCPQlQ5TGBY8bUg"}
+ ]
+}

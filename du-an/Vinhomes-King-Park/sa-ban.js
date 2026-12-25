@@ -541,6 +541,12 @@ function placeBadges() {
     if (FLAT) { const f = matTruoc(b.L), k = f.sau + h / 2 + .6; b.sp.position.set(b.L.cx + f.x * k, b.L.h + lift, b.L.cz + f.z * k) } else b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, b.L.h + lift / 2, b.L.cz);
   }
+  // ô giá không được chồng nhau: chiếu lên màn hình, ô nào đè ô đã đặt thì ẩn (phóng gần sẽ hiện lại)
+  const ph = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), v = new THREE.Vector3(), da = [];
+  for (const b of badges) { if (!b.sp.visible) continue;
+    v.copy(b.sp.position).project(camera); const x = v.x, y = v.y;
+    v.copy(b.sp.position).addScaledVector(ph, w / 2).addScaledVector(up, h / 2).project(camera); const hw = Math.abs(v.x - x) * 1.08, hh = Math.abs(v.y - y) * 1.1;
+    if (da.some(q => Math.abs(q[0] - x) < q[2] + hw && Math.abs(q[1] - y) < q[3] + hh)) { b.sp.visible = false; b.st.visible = false } else da.push([x, y, hw, hh]) }
 }
 
 
