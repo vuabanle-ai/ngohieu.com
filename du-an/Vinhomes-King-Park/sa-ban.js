@@ -535,7 +535,8 @@ function placeBadges() {
   for (const b of badges) {
     const vis = show && !SOLD[b.L.code]; b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
+    b.sp.scale.set(w, h, 1);
+    if (FLAT) { const f = matTruoc(b.L), k = f.sau + h / 2 + .6; b.sp.position.set(b.L.cx + f.x * k, b.L.h + lift, b.L.cz + f.z * k) } else b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, b.L.h + lift / 2, b.L.cz);
   }
 }
@@ -642,13 +643,21 @@ const GIA_DK = [[['TD5', 'TD6', 'TD7'], 'Y', 60, 6.57, 6.75, 'Giãn xây', '5×1
   [['HT6'], 'Y', 72, 8.61, 8.73, 'Xây thô', '6×12 m'], [['HT5'], 'S', 72, 9.00, 9.12, 'Xây thô', '6×12 m'], [['HT6'], 'Y', 96, 11.21, 11.34, 'Xây thô', '6×16 m'],
   [['HT7'], 'Y', 108, 12.32, 12.46, 'Xây thô', '9×12 m'], [['HT'], 'S', 91.5, 12.28, 12.53, 'Xây thô', '6×12,25 m'], [['DLTH'], 'S', 108, 14.56, 15.12, 'Xây thô', '6×18 m']];
 const ty2 = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// hướng mặt trước của lô (phía lòng đường): ngược phía dãy lưng; sau = nửa chiều sâu lô
+function matTruoc(c) { if (c._mt) return c._mt; const ax = c.ax, nb = lots.filter(L => L.pre !== c.pre && Math.abs(L.cx - c.cx) < 25 && Math.abs(L.cz - c.cz) < 25 && Math.hypot(L.cx - c.cx, L.cz - c.cz) < 25);
+  let sg = 1; if (nb.length) { const mx = nb.reduce((s, L) => s + L.cx, 0) / nb.length, mz = nb.reduce((s, L) => s + L.cz, 0) / nb.length; sg = (c.cx - mx) * ax.ux + (c.cz - mz) * ax.uz >= 0 ? 1 : -1 }
+  const pr = c.poly.map(([x, z]) => (X(x) - c.cx) * ax.ux + (Z(z) - c.cz) * ax.uz);
+  return c._mt = { x: ax.ux * sg, z: ax.uz * sg, sau: sg > 0 ? Math.max(...pr) : -Math.min(...pr) } }
 const GIA_LO = new Map(), GIA_NHOM = new Map();
 for (const L of lots) { if (CORNER.has(L.code) || KHE.has(L.code) || PRE.has(L.code)) continue;
   const g = GIA_DK.find(([ds, t, dt]) => ds.includes(L.pre) && t === L.t && +L.dt === dt); if (!g) continue;
   GIA_LO.set(L.code, g); const k = L.pre + '|' + g[2]; if (!GIA_NHOM.has(k)) GIA_NHOM.set(k, { g, ds: [] }); GIA_NHOM.get(k).ds.push(L) }
 // đặt thẻ giá ở 3/4 dãy (lệch khỏi tên đường in giữa bản vẽ)
 let gi = 0; for (const o of GIA_NHOM.values()) { const q = [.2, .55, .85][gi++ % 3], ds = o.ds.sort((a, b) => +a.code.split('-')[1] - +b.code.split('-')[1]), n = ds.length, p = ds.slice(Math.floor(n * (q - .05)), Math.max(Math.floor(n * (q - .05)) + 1, Math.ceil(n * (q + .05))));
-  o.x = p.reduce((s, L) => s + L.cx, 0); o.z = p.reduce((s, L) => s + L.cz, 0); o.n = p.length }
+  // dời thẻ ra mép trước dãy (giữa lòng đường), không đè lên mã căn in trên bản vẽ
+  const c = p[Math.floor(p.length / 2)], f = matTruoc(c);
+  const xx = p.reduce((s, L) => s + L.cx, 0) / p.length, zz = p.reduce((s, L) => s + L.cz, 0) / p.length;
+  o.x = xx + f.x * (f.sau + 3.2); o.z = zz + f.z * (f.sau + 3.2); o.n = 1 }
 // ---------- labels ----------
 const lbBox = $('labels'); const labels = [];
 function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
@@ -678,7 +687,17 @@ function placeLabels() {
     const vis = !(FLAT && o.d3) && !(!FLAT && o.d2) && v.z < 1 && d >= o.minD && d <= o.maxD && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     o.el.style.display = vis ? '' : 'none';
     if (vis) o.el.style.transform = `translate(-50%,-50%) translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px)`;
+    o.sx = (v.x + 1) / 2 * w; o.sy = (1 - v.y) / 2 * h; o.vis = vis;
   }
+  // thẻ giá dãy không được đè lên ô giá căn, tên đường hay thẻ giá khác: chồng thì ẩn bớt
+  const vat = [];
+  for (const b of badges) if (b.sp.visible) { v.copy(b.sp.position).project(camera); const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
+    v.copy(b.sp.position).add(new THREE.Vector3(b.sp.scale.x / 2, 0, b.sp.scale.y / 2)).project(camera); const hw = Math.abs((v.x + 1) / 2 * w - x) + 4, hh = Math.abs((1 - v.y) / 2 * h - y) + 4;
+    vat.push([x - hw, y - hh, x + hw, y + hh]) }
+  for (const o of labels) if (o.vis && !o.d2 && /road|sign/.test(o.el.className)) { const r = o.el.getBoundingClientRect(); vat.push([o.sx - r.width / 2, o.sy - r.height / 2, o.sx + r.width / 2, o.sy + r.height / 2]) }
+  const cham = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  for (const o of labels) if (o.vis && o.d2) { const r = o.el.getBoundingClientRect(), q = [o.sx - r.width / 2 - 3, o.sy - r.height / 2 - 3, o.sx + r.width / 2 + 3, o.sy + r.height / 2 + 3];
+    if (vat.some(b => cham(q, b))) o.el.style.display = 'none'; else vat.push(q) }
 
 }
 
