@@ -101,7 +101,7 @@ function netCapNhat(now) {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (!NET.o.has(k)) { tx.dispose(); return }
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tx, depthWrite: false }));
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }));
       m.position.set((x0 + x1) / 2 - W / 2, l.gi * .02 + .01, (z0 + z1) / 2 - H / 2); m.renderOrder = -9.5 + l.gi; scene.add(m); o.m = m; nhip.ve && nhip.ve();
     }, undefined, () => { NET.dang--; o.loi = 1 });
   }
