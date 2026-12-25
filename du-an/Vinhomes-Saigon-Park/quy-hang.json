@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:06 24/12/2026",
+"updated": "08:36 25/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1368,8 +1368,7 @@
 "AS72-32": {
 "src": [
 "KHP",
-"Newstarland",
-"QTC"
+"Newstarland"
 ],
 "loai": "Liền kề",
 "dt": "80",
@@ -1389,10 +1388,6 @@
 },
 {
 "src": "Newstarland",
-"gia": 7198876564
-},
-{
-"src": "QTC",
 "gia": 7198876564
 }
 ]
@@ -3330,6 +3325,16 @@
 "vay": 6312000000
 },
 "quy": "Độc quyền MICC"
+},
+"TL12-113": {
+"src": [
+"QTC"
+],
+"loai": "Liền kề",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6169922413,
+"dt": "50"
 },
 "TL12-125": {
 "src": [
