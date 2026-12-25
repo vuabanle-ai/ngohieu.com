@@ -43,10 +43,11 @@ def _xa(f):
         if f(l[3]): cv2.fillPoly(a, [np.int32(np.array(l[2]) * MS)], 0)
     return cv2.distanceTransform(a, cv2.DIST_L2, 5) / MS
 _k, _h = _xa(lambda z: z not in ('TD', 'HT')), _xa(lambda z: z in ('TD', 'HT'))
-GIU = np.where((_h > 2) & ((_k <= 4) | (_k < _h - 20)), 0, 255).astype(np.uint8); del _k, _h
+GIU = np.where((_h > 2) & ((_k <= 4) | (_k < _h - 20)), 0, 255).astype(np.uint8)
+_r = np.s_[int(2110 * MS):, int(2370 * MS):]   # đoạn Đại lộ Tinh Hoa cạnh Hưng Thịnh 10 – 16: lòng đường lấy trọn theo lớp tmb để chữ tên đường không bị cắt
+GIU[_r][(_h[_r] > 5) & (_k[_r] < _h[_r] + 45)] = 0; del _k, _h
 def _o(x0, z0, x1, z1, v): GIU[int(z0 * MS):int(z1 * MS), int(x0 * MS):int(x1 * MS)] = v
 _o(2211, 2065, 2296, 2085, 255)                      # giữ trọn biển "Vườn Tân Hội"
-cv2.fillPoly(GIU, [np.int32(np.array([[2422, 2160], [2470, 2160], [2470, 2220], [2447, 2198]]) * MS)], 0)   # chữ "ĐẠI LỘ" bị cắt ở mép ranh
 _o(X0 - 5, 2273, 1722, Z0 + MH + 5, 0)               # bỏ la bàn, sơ đồ vị trí in ở góc dưới bản vẽ
 def giu(mx, mz, ex, ez, pw, ph):
     m = np.float32([[pw / ex / MS, 0, -mx * pw / ex], [0, ph / ez / MS, -mz * ph / ez]])
