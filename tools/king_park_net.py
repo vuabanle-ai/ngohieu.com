@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cắt ô nét (tiles) cho sa bàn Vinhomes King Park từ PDF vector của chủ đầu tư.
 
-  python3 tools/king_park_net.py <pk.pdf> <TMB_VHKP_261212.pdf> [--chi-tmb]
+  python3 tools/king_park_net.py <pk.pdf> <TMB_VHKP_261212.pdf> [--chi-tmb] [--bu]
 pk.pdf  = "2. Mặt bằng PK Thời Đại & Hưng Thịnh_Vinhomes King Park.pdf" (Drive MIK KING PARK / 1. MẶT BẰNG + LAY OUT / 1. TMB)
 tmb.pdf = "TMB_VHKP_261212.pdf" (tổng mặt bằng bản 12/12/2026, đủ lô 6 phân khu, anh Hiếu gửi 25/12/2026).
 Cũng vẽ lại nen-king-park.webp / -nho.webp (ảnh nền toàn dự án) từ bản 12/12.
@@ -33,7 +33,26 @@ LOP = [  # tên, pdf, hàm, px/m, khung mét [x0, z0, x1, z1]
     ('mb', sys.argv[1], mb_pt, 16, [X0, Z0, X0 + MW, Z0 + MH]),
     ('tmb', sys.argv[2], tmb_pt, 10, [0, 0, W, H]),
 ]
-CHI = '--chi-tmb' in sys.argv
+CHI = '--chi-tmb' in sys.argv; BU = '--bu' in sys.argv   # --bu: chỉ vẽ ô còn thiếu
+# lớp mb (bản vẽ Thời Đại, Hưng Thịnh) chỉ giữ trong hai phân khu đó; phía lô phân khu khác để trong suốt cho lớp tmb hiện
+# (anh Hiếu 25/12/2026: vùng Phú Quý, Lam Viên trong khung mb hiện phối cảnh cũ không mã căn). MS px/m.
+MS = 4; LO = json.load(open(os.path.join(DA, 'lots-king-park.json')))['lots']
+def _xa(f):
+    a = np.full((int(H * MS), int(W * MS)), 255, np.uint8)
+    for l in LO:
+        if f(l[3]): cv2.fillPoly(a, [np.int32(np.array(l[2]) * MS)], 0)
+    return cv2.distanceTransform(a, cv2.DIST_L2, 5) / MS
+_k, _h = _xa(lambda z: z not in ('TD', 'HT')), _xa(lambda z: z in ('TD', 'HT'))
+GIU = np.where((_h > 2) & ((_k <= 4) | (_k < _h - 20)), 0, 255).astype(np.uint8); del _k, _h
+def _o(x0, z0, x1, z1, v): GIU[int(z0 * MS):int(z1 * MS), int(x0 * MS):int(x1 * MS)] = v
+_o(2211, 2065, 2296, 2085, 255)                      # giữ trọn biển "Vườn Tân Hội"
+cv2.fillPoly(GIU, [np.int32(np.array([[2422, 2160], [2470, 2160], [2470, 2220], [2447, 2198]]) * MS)], 0)   # chữ "ĐẠI LỘ" bị cắt ở mép ranh
+_o(X0 - 5, 2273, 1722, Z0 + MH + 5, 0)               # bỏ la bàn, sơ đồ vị trí in ở góc dưới bản vẽ
+def giu(mx, mz, ex, ez, pw, ph):
+    m = np.float32([[pw / ex / MS, 0, -mx * pw / ex], [0, ph / ez / MS, -mz * ph / ez]])
+    return cv2.warpAffine(GIU, m, (pw, ph), flags=cv2.INTER_LINEAR)
+def luu(f, rgb, al, q):
+    b = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR); cv2.imwrite(f, b if al is None or al.min() == 255 else np.dstack([b, al]), [cv2.IMWRITE_WEBP_QUALITY, q])
 out = json.load(open(os.path.join(DA, 'net', 'net.json'))) if CHI else []
 if CHI: out = [o for o in out if o['n'] != 'tmb']; LOP = LOP[1:]
 # ảnh nền toàn dự án (khung [0, 0, W, H] mét)
@@ -46,6 +65,10 @@ for ten, rw in (('nen-king-park', 6145), ('nen-king-park-nho', 2560)):
     M = cv2.getAffineTransform(np.float32([(p - lo) * zz for p in P]), np.float32([[0, 0], [rw, 0], [0, rh]]))
     t = cv2.warpAffine(img, M, (rw, rh), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     cv2.imwrite(os.path.join(DA, ten + '.webp'), cv2.cvtColor(t, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_WEBP_QUALITY, 85]); print(ten, rw, rh)
+if not CHI:   # nền nhẹ của lớp mb, cùng mặt nạ
+    for ten in ('nen-mo-ban', 'nen-mo-ban-nho'):   # giữ ảnh nền sẵn có, chỉ đặt lại độ trong suốt
+        b = cv2.imread(os.path.join(DA, ten + '.webp'))[..., :3]; rh, rw = b.shape[:2]
+        luu(os.path.join(DA, ten + '.webp'), cv2.cvtColor(b, cv2.COLOR_BGR2RGB), giu(X0, Z0, MW, MH, rw, rh), 88)
 for ten, pdf, f, ppm, (bx0, bz0, bx1, bz1) in LOP:
     page = fitz.open(pdf)[0].get_displaylist(); tm = TS / ppm
     nx, ny = int(np.ceil((bx1 - bx0) / tm)), int(np.ceil((bz1 - bz0) / tm))
@@ -54,8 +77,9 @@ for ten, pdf, f, ppm, (bx0, bz0, bx1, bz1) in LOP:
         for i in range(nx):
             mx, mz = bx0 + i * tm, bz0 + j * tm
             ex, ez = min(tm, bx1 - mx), min(tm, bz1 - mz)   # ô rìa ngắn hơn
-            if ten == 'tmb' and mx >= X0 and mz >= Z0 and mx + ex <= X0 + MW and mz + ez <= Z0 + MH: bo.append([i, j]); continue  # lớp mb phủ kín
-            pw, ph = int(round(ex * ppm)), int(round(ez * ppm))
+            pw, ph = int(round(ex * ppm)), int(round(ez * ppm)); al = giu(mx, mz, ex, ez, pw, ph) if ten == 'mb' else None
+            if al is not None and al.max() == 0: bo.append([i, j]); continue
+            if BU and os.path.exists(os.path.join(d, f'{i}_{j}.webp')): continue
             P = np.array([f(mx, mz), f(mx + ex, mz), f(mx, mz + ez)])
             lo, hi = P.min(0) - 4, P.max(0) + 4
             for q in [f(mx + ex, mz + ez)]: lo, hi = np.minimum(lo, np.array(q) - 4), np.maximum(hi, np.array(q) + 4)
@@ -66,7 +90,7 @@ for ten, pdf, f, ppm, (bx0, bz0, bx1, bz1) in LOP:
             src = np.float32([(p - lo) * zz for p in P]); dst = np.float32([[0, 0], [pw, 0], [0, ph]])
             t = cv2.warpAffine(img, cv2.getAffineTransform(src, dst), (pw, ph), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
             if t.std() < 1.5: bo.append([i, j]); continue   # ô trơn một màu
-            cv2.imwrite(os.path.join(d, f'{i}_{j}.webp'), cv2.cvtColor(t, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_WEBP_QUALITY, 80])
+            luu(os.path.join(d, f'{i}_{j}.webp'), t, al, 80)
         print(ten, j + 1, '/', ny, flush=True)
     out.append(dict(n=ten, ppm=ppm, tm=tm, x0=bx0, z0=bz0, x1=bx1, z1=bz1, nx=nx, ny=ny, bo=bo))
 out.sort(key=lambda o: o['n'] != 'mb')
