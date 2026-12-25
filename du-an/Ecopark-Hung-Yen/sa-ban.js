@@ -3,7 +3,7 @@ import { lopVeTinh } from '/assets/mat-nuoc.js?v=17';
 // du-lieu.json: khu {id, lop: ảnh phân lô đã nắn theo mái nhà, khung [[lat,lng],[lat,lng]], vien, t tên, so, sp, dt, g, c tâm nhãn, anh: bản gốc trong goc/}, toa {id, t, g, c tâm cụm tòa, x chỗ đặt nhãn khi nhìn xa (null: chỉ hiện khi phóng gần), vt: [[tên tháp, [lat,lng]]], mb: [[tệp trong can-ho/, tên tầng, rộng, cao]]}, ti, qh: bản vẽ quy hoạch chủ đầu tư công bố (QĐ 547/QĐ-UBND ngày 12/8/2025)
 // Thông số chép đúng số in trên sơ đồ chủ đầu tư, không tự đo. KHÔNG đưa tên đại lý, số điện thoại.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const D = await fetch('du-lieu.json?v=22').then(r => r.json());
+const D = await fetch('du-lieu.json?v=23').then(r => r.json());
 const KHU = D.khu, THEO = new Map(KHU.map(k => [k.id, k]));
 const map = L.map('map', { zoomSnap: .25, zoomDelta: .5, wheelPxPerZoomLevel: 90, minZoom: 13, maxZoom: 21, zoomControl: false, tap: false });
 map.attributionControl.setPrefix(false);
@@ -156,7 +156,7 @@ function g3Tat() { $('#g3').hidden = true; $('#b3').classList.remove('on'); $('#
 async function g3Bat() {
   pcTat(); $('#g3').hidden = false; $('#b3').classList.add('on'); $('#b3').setAttribute('aria-pressed', true); $('#mo').hidden = true;
   if (G3) return;
-  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=31'), fetch('toan-khu-3d.json?v=12').then(r => r.json())]);
+  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=32'), fetch('toan-khu-3d.json?v=13').then(r => r.json())]);
   try {
     G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng và nhà thấp tầng trên ảnh vệ tinh', nha: 'nha-thap.json?v=2', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
       vt: [[15, 3, -4, 6], [17, 5, -2, 4]],

@@ -243,7 +243,7 @@ export function taoSaBan(box, H, o = {}) {
           // mặt tòa: căn có trạng thái bảng hàng thì tô màu; khi lọc, căn khớp sáng xanh
           const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : o.toMauLoai === false || MTien[ma] ? null : matLoai(loaiCua(c.ma));
           c.me.visible = hien && (!!mat || (f === cat && ma === S.toa));
-          c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mF(ma, f))];
+          c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : st === 'na' && o.sanLoai ? matLoai(loaiCua(c.ma)) || MT[st] : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mF(ma, f))];
           if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f, ma) + cao(f, ma) + .08, z))), matVen), { renderOrder: 4 }));
         } }
       t.mai.visible = t.ven.visible = !cat; if (t.lanCan) t.lanCan.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;
