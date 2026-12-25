@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "18:57 25/12/2026",
+ "updated": "19:17 25/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-123": {
@@ -120,7 +120,14 @@
    "loai": "Liền kề",
    "dt": 98.9,
    "dtxd": 346.3,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "gia": 12629616187,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12629616187,
+    "chua_vat": 11708883464,
+    "vat": 920732723
+   }
   },
   "TD10-44": {
    "src": "JH",
@@ -276,7 +283,14 @@
    "loai": "Shophouse",
    "dt": 88.0,
    "dtxd": 315.2,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 10947642713,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10947642713,
+    "chua_vat": 10154752818,
+    "vat": 792889895
+   }
   },
   "TD9-15": {
    "src": "PHUGIA",
