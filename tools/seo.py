@@ -96,7 +96,7 @@ def trang_chung(ds, co_bai, khu):
     TEN = {'/du-an/': 'Dự án', '/tim-can-re/': 'Tìm căn rẻ', '/gui-ban-cho-thue/': 'Gửi bán, cho thuê', '/am-thuc/': 'Ẩm thực', '/tien-ich/': 'Tiện ích', '/chinh-sach-bao-mat/': 'Chính sách bảo mật'}
     for url, (title, desc) in TRANG.items():
         h = bo(doc(url))
-        ld = [ORG, WEB] if url == '/' else [duong_dan(('Trang chủ', '/'), ('Ẩm thực', '/am-thuc/'), ('Đăng ký quán', url))] if 'dang-ky' in url else [duong_dan(('Trang chủ', '/'), (TEN[url], url))]
+        ld = [ORG, WEB] if url == '/' else [duong_dan(('Trang chủ', '/'), ('Ẩm thực', '/am-thuc/'), ('Đăng ký quán', url))] if 'dang-ky' in url else ([duong_dan(('Trang chủ', '/'), ('Tiện ích', '/tien-ich/'), ('Ecopark', '/tien-ich/ecopark/'), ('Sổ tay cư dân', url))] if url == '/tien-ich/ecopark/so-tay/' else [duong_dan(('Trang chủ', '/'), (TEN[url], url))])
         if url == '/du-an/': ld.append(muc)
         h = gan(h, url, title, desc, '/assets/hero.jpg', ld)
         if url == '/du-an/':

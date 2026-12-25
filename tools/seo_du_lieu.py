@@ -172,6 +172,8 @@ TRANG = {
   'Danh bạ tiện ích Ecopark và các khu Vinhomes Hà Nội: giặt là, siêu thị, nhà thuốc, spa, gym, ngân hàng, sửa chữa, giờ mở cửa, chỉ đường.'),
 '/am-thuc/dang-ky-quan/': ('Đăng ký quán ăn miễn phí ở Ecopark, Vinhomes | Chợ Dự Án',
   'Chủ quán ăn, cà phê, cửa hàng ở Ecopark và các khu Vinhomes đăng ký miễn phí: tên quán, menu, ảnh, giờ mở cửa, bản đồ chỉ đường.'),
+'/tien-ich/ecopark/so-tay/': ('Sổ tay cư dân Ecopark: thẻ cư dân, phí, quy định thi công',
+  'Tóm tắt Sổ tay cư dân, quy định quản lý thi công Ecopark: thẻ cư dân, Ecobus, gửi xe, phí quản lý, rác thải, ký quỹ, giờ thi công căn hộ, biệt thự.'),
 '/chinh-sach-bao-mat/': ('Chính sách bảo mật thông tin | choduan.com',
   'Chính sách bảo mật của choduan.com: cách web đếm lượt truy cập, dùng Google Analytics vào việc gì và cách anh chị tắt, xoá dữ liệu.'),
 }
