@@ -54,7 +54,6 @@ BM21-02,Còn hàng,LK Góc,,93.6,243.7,Hoàn thiện,ĐN,14348008167,MICC,Độc
 BM21-12,Còn hàng,Liền kề,,97.8,177.0,Hoàn thiện cơ bản,,10704113504,VHS,,
 BM21-13,Còn hàng,Liền kề,,97,177.0,Hoàn thiện cơ bản,,10123771200,VHS,,
 BM21-14,Còn hàng,Liền kề,,113.6,211.7,Hoàn thiện cơ bản,,11929645879,VHS,,
-BM21-15,Còn hàng,Liền kề,,101.3,169.9,Hoàn thiện,,10377625484,Mayhomes,,
 BM21-24,Còn hàng,Liền kề,,97.6,177.0,HOÀN THIỆN,,10390268314,Fivestar,,
 BM21-27,Còn hàng,Liền kề,,96.9,177.0,Hoàn thiện cơ bản,,10264902573,VHS,,
 BM21-34,Còn hàng,Liền kề,,93.5,243.7,Hoàn thiện,,14044238378,Mayhomes,,
@@ -531,12 +530,11 @@ TĐ9-58,Còn hàng,Liền kề,,96,182.3,Giãn xây,,8780563762,Mayhomes,,
 ĐLTĐ-94,Còn hàng,Liền kề,,60,186.0,Giãn xây,,8011973514,Novasky,Độc quyền Novasky,
 BM1-30,Check hàng,Liền kề,,121.7,337.6,Thô,,21987841629,Tân Thời Đại,"chỉ có trong quỹ chung, hỏi admin trước khi báo khách",
 BM15-56,Check hàng,Liền kề,,70,235.8,THÔ,,9599398785,Gempire,Độc quyền Gempire; quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ,
-BM20-25,Check hàng,Liền kề,,60,181.7,Hoàn thiện,,10300059745,"QCBest, Queenland, Trường Phát","Độc quyền Trường Phát; quỹ độc quyền chưa bôi nhưng Gempire, MDLand, Novasky bôi đỏ",
-BM20-27,Check hàng,Liền kề,,60,177.0,Hoàn thiện,,10214864464,"QCBest, Queenland, Trường Phát","Độc quyền Trường Phát; quỹ độc quyền chưa bôi nhưng Gempire, MDLand, Novasky bôi đỏ",
-BM20-31,Check hàng,Liền kề,,60,181.7,Hoàn thiện,,10300059745,"MGLand, Queenland, Trường Phát","Độc quyền Trường Phát; quỹ độc quyền chưa bôi nhưng Gempire, MDLand, MICC, Novasky, QCBest, Tân Hương Phát, Tân Thời Đại bôi đỏ",
+BM20-25,Check hàng,Liền kề,,60,181.7,Hoàn thiện,,10300059745,"QCBest, Trường Phát","Độc quyền Trường Phát; quỹ độc quyền chưa bôi nhưng Gempire, MDLand, Novasky bôi đỏ",
+BM20-27,Check hàng,Liền kề,,60,177.0,Hoàn thiện,,10214864464,"QCBest, Trường Phát","Độc quyền Trường Phát; quỹ độc quyền chưa bôi nhưng Gempire, MDLand, Novasky bôi đỏ",
+BM20-31,Check hàng,Liền kề,,60,181.7,Hoàn thiện,,10300059745,Trường Phát,"Độc quyền Trường Phát; quỹ độc quyền chưa bôi nhưng Gempire, MDLand, MGLand, MICC, Novasky, QCBest, Tân Hương Phát, Tân Thời Đại bôi đỏ",
 BM24-53,Check hàng,Liền Kề,,70,228.6,Hoàn Thiện,DB,10749000000,Tân Thời Đại,bảng hàng ghi Check admin / CĐT thu hồi,
 BM3-27,Check hàng,Liền kề,,60,174.9,Thô,,8299734252,"Bhs Partners, Gempire, MGLand, MICC, Mayhomes, Novasky, QCBest, QTC, Queenland, Trường Phát, Tân Hương Phát, Tân Thời Đại, VHS, Đất Việt","Độc quyền Novasky, Trường Phát, Đất Việt; quỹ độc quyền chưa bôi nhưng MDLand bôi đỏ",
-BM32-33,Check hàng,Liền kề,,60,193.0,Hoàn thiện,,,"Bhs Partners, MGLand, Novasky, QTC, Queenland","Độc quyền Novasky; quỹ độc quyền chưa bôi nhưng MDLand, Novasky, Tân Hương Phát bôi đỏ",
 BM34-25,Check hàng,Liền kề,,80.5,212.8,Thô,,12700748553,Tân Thời Đại,"chỉ có trong quỹ chung, hỏi admin trước khi báo khách",
 BM37-13,Check hàng,Song lập,,162,364.4,Thô,,14342857508,"Bhs Partners, Gempire, MGLand, MICC, Mayhomes, Novasky, QCBest, QTC, Queenland, Trường Phát, Tân Hương Phát, Tân Thời Đại, VHS, Đất Việt","Độc quyền Novasky, Trường Phát, Đất Việt; quỹ độc quyền chưa bôi nhưng MDLand bôi đỏ",
 BM38-10,Check hàng,Song lập,,162,360.6,Thô,,14306260150,"Bhs Partners, Gempire, MGLand, MICC, Mayhomes, Novasky, QCBest, QTC, Queenland, Trường Phát, Tân Hương Phát, VHS, Đất Việt","Độc quyền Novasky, Trường Phát, Đất Việt; quỹ độc quyền chưa bôi nhưng MDLand bôi đỏ",
@@ -589,7 +587,6 @@ TĐ45-07,Check hàng,Song lập,,162,362.0,Giãn xây,,11980756127,"Bhs Partners
 TĐ45-09,Check hàng,Song lập,,162,346.2,Giãn xây,,12066466420,"Bhs Partners, Gempire, MGLand, MICC, Mayhomes, Novasky, QCBest, QTC, Queenland, Trường Phát, Tân Hương Phát, VHS, Đất Việt","Độc quyền Novasky, Trường Phát, Đất Việt; quỹ độc quyền chưa bôi nhưng MDLand bôi đỏ",
 TĐ45-13,Check hàng,Song lập,,162,323.1,Giãn xây,,11696519286,"Bhs Partners, Gempire, MGLand, MICC, Mayhomes, Novasky, QCBest, QTC, Queenland, Trường Phát, Tân Hương Phát, VHS, Đất Việt","Độc quyền Novasky, Trường Phát, Đất Việt; quỹ độc quyền chưa bôi nhưng MDLand bôi đỏ",
 TĐ47-11,Check hàng,Song lập,,162,363.4,Giãn xây,,12042866466,"Bhs Partners, Gempire, MGLand, MICC, Mayhomes, Novasky, QCBest, QTC, Queenland, Trường Phát, Tân Hương Phát, VHS, Đất Việt","Độc quyền Novasky, Trường Phát, Đất Việt; quỹ độc quyền chưa bôi nhưng MDLand bôi đỏ",
-TĐ47-13,Check hàng,Song lập,,162,322.2,Giãn xây,,,"Novasky, QTC, Queenland, Tân Thời Đại","Độc quyền Novasky; quỹ độc quyền chưa bôi nhưng Gempire, MDLand, MGLand, MICC, Novasky, QCBest, Queenland, Trường Phát, Tân Hương Phát bôi đỏ",
 TĐ5-18,Check hàng,Liền kề,,112,229.3,Giãn xây,,9823513302,Tân Thời Đại,"chỉ có trong quỹ chung, hỏi admin trước khi báo khách",
 TĐ5-28,Check hàng,Liền kề,,70,227.9,Giãn xây,ĐN,7631553352,MICC,Độc quyền MICC; quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ,
 TĐ5-52,Check hàng,Liền kề,,60,181.9,Giãn xây,,6424963747,Tân Thời Đại,"chỉ có trong quỹ chung, hỏi admin trước khi báo khách",
@@ -623,6 +620,7 @@ BM20-09,Đã bán,Liền kề,,60,182.0,Hoàn thiện,,10300059745,,"đại lý 
 BM20-15,Đã bán,Liền kề,,60,181.7,Hoàn thiện,,10176313966,,"đại lý bôi đỏ / ghi đã bán: MDLand, MICC, Novasky, QTC, Tân Hương Phát, Tân Thời Đại",22/12/2026
 BM20-19,Đã bán,Liền kề,,60,181.2,Hoàn thiện,,10167358608,,"đại lý bôi đỏ / ghi đã bán: MDLand, MICC, Novasky, QTC, Tân Hương Phát, Tân Thời Đại",22/12/2026
 BM21-07,Đã bán,Liền kề,,60,177.0,Hoàn thiện,,8568080530,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
+BM21-15,Đã bán,Liền kề,,101.3,169.9,Hoàn thiện,,10377625484,Mayhomes,đại lý bôi đỏ / ghi đã bán: Mayhomes,25/12/2026
 BM21-19,Đã bán,Liền kề,,60,177.5,Hoàn thiện,,8104473026,,"đại lý bôi đỏ / ghi đã bán: MDLand, MICC, Novasky, QTC, Tân Hương Phát, Tân Thời Đại",22/12/2026
 BM21-23,Đã bán,Liền kề,,60,177.0,Hoàn thiện,,8194176442,,"đại lý bôi đỏ / ghi đã bán: Gempire, MDLand, MGLand, QTC, Queenland, Tân Hương Phát, Đất Việt",22/12/2026
 BM21-25,Đã bán,Liền kề,,60,181.7,Hoàn thiện,,8279371723,,"đại lý bôi đỏ / ghi đã bán: Gempire, MDLand, MGLand, QTC, Queenland, Tân Hương Phát, Tân Thời Đại, Đất Việt",22/12/2026
@@ -679,6 +677,7 @@ BM31-53,Đã bán,Liền kề,,60,181.8,Hoàn thiện,,8635265466,,"đại lý b
 BM31-54,Đã bán,Liền kề,,60,174.5,Hoàn thiện,,8853449072,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 BM31-56,Đã bán,Hoàn thiện,,60,,Liền kề,,8923133294,,đại lý bôi đỏ / ghi đã bán: Tân Long,22/12/2026
 BM32-15,Đã bán,LK xẻ khe,,96,193.0,Hoàn thiện,,12829659048,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
+BM32-33,Đã bán,Liền kề,,60,193.0,Hoàn thiện,,10045643662,"Bhs Partners, Novasky, QTC","đại lý bôi đỏ / ghi đã bán: MDLand, MGLand, Novasky, Queenland, Tân Hương Phát",25/12/2026
 BM32-43,Đã bán,Liền kề,,60,182.9,Hoàn thiện,,10312336464,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 BM34-01,Đã bán,Liền kề,,104.8,272.1,THÔ CÓ THANG,,19805046753,Fivestar,không còn hiện trên bảng hàng đại lý,23/12/2026
 BM34-29,Đã bán,Liền kề,,60,187.3,Thô,,8042908731,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
@@ -885,6 +884,7 @@ TĐ45-05,Đã bán,Song lập,,162,346.2,Giãn xây,,11955657070,,đại lý bô
 TĐ45-15,Đã bán,Song lập,,162,323.1,Giãn xây,,11469301766,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 TĐ45-17,Đã bán,Song lập,,162,323.1,Giãn xây,,12349999306,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
 TĐ47-05,Đã bán,SL,,162,367.0,Giãn xây,,12049703526,,đại lý bôi đỏ / ghi đã bán: MDLand,22/12/2026
+TĐ47-13,Đã bán,Song lập,,162,322.2,Giãn xây,,11603073975,"Novasky, QTC, Queenland, Tân Thời Đại","đại lý bôi đỏ / ghi đã bán: Gempire, MDLand, MGLand, MICC, Novasky, QCBest, Queenland, Trường Phát, Tân Hương Phát",25/12/2026
 TĐ47-16,Đã bán,Song lập,,162,322.2,Giãn xây,,11793916169,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
 TĐ48-13,Đã bán,Song lập,,162,322.2,Giãn xây,,11495343743,,"đại lý bôi đỏ / ghi đã bán: MICC, Novasky, QTC, Tân Hương Phát, Tân Thời Đại",22/12/2026
 TĐ48-22,Đã bán,Song lập,,162,322.2,Giãn xây,,14967722363,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
