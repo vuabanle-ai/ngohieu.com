@@ -79,6 +79,35 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: .02 }));
   m.position.y = gi * .02; m.renderOrder = -10 + gi; scene.add(m);
 }
+// ô nét cắt từ PDF vector CĐT (tools/king_park_net.py): chỉ nạp ô đang nhìn khi phóng to quá độ nét của ảnh nền
+const NET = { lop: [], o: new Map(), dang: 0, t: 0 };
+fetch('net/net.json?v=1').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
+const NBASE = { tmb: (small ? 2560 : 6145) / W, mb: (small ? 2048 : 4097) / (data.meta.grounds[1].corners[1][0] - data.meta.grounds[1].corners[0][0]) };
+const nFr = new THREE.Frustum(), nM = new THREE.Matrix4(), nB = new THREE.Box3(), nV = new THREE.Vector3();
+function netCapNhat(now) {
+  if (!NET.lop.length || now - NET.t < 200) return; NET.t = now;
+  nM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); nFr.setFromProjectionMatrix(nM);
+  const kpx = canvas.clientHeight * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360)), can = new Set();
+  for (const l of NET.lop) for (let j = 0; j < l.ny; j++) for (let i = 0; i < l.nx; i++) {
+    const k = l.n + '/' + i + '_' + j; if (l.bo.has(i + '_' + j)) continue;
+    const x0 = l.x0 + i * l.tm, z0 = l.z0 + j * l.tm, x1 = Math.min(l.x1, x0 + l.tm), z1 = Math.min(l.z1, z0 + l.tm);
+    nB.min.set(x0 - W / 2, -1, z0 - H / 2); nB.max.set(x1 - W / 2, 1, z1 - H / 2); if (!nFr.intersectsBox(nB)) continue;
+    nB.clampPoint(camera.position, nV); const ppm = kpx / Math.max(1, nV.distanceTo(camera.position));
+    if (ppm < NBASE[l.n] * 1.25) continue; can.add(k);
+    let o = NET.o.get(k); if (o) { o.t = now; continue }
+    if (NET.dang >= 6) continue; NET.dang++;
+    o = { t: now }; NET.o.set(k, o);
+    new THREE.TextureLoader().load(`net/${k}.webp`, tx => {
+      NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      if (!NET.o.has(k)) { tx.dispose(); return }
+      const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tx, depthWrite: false }));
+      m.position.set((x0 + x1) / 2 - W / 2, l.gi * .02 + .01, (z0 + z1) / 2 - H / 2); m.renderOrder = -9.5 + l.gi; scene.add(m); o.m = m; nhip.ve && nhip.ve();
+    }, undefined, () => { NET.dang--; o.loi = 1 });
+  }
+  if (NET.o.size > 90) [...NET.o].filter(([k]) => !can.has(k)).sort((a, b) => a[1].t - b[1].t).slice(0, NET.o.size - 70).forEach(([k, o]) => {
+    if (o.m) { scene.remove(o.m); o.m.geometry.dispose(); o.m.material.map.dispose(); o.m.material.dispose() } NET.o.delete(k) });
+}
 // ---------- lots: nhà theo kiến trúc tân cổ điển (theo phối cảnh CĐT) ----------
 // mặt đứng vẽ bằng canvas: mỗi cột atlas = 1 bước cột (bay); thân nhà + mái mansard xám đá có cửa sổ áp mái
 const ARCH = {   // số tầng thân (chưa tính tầng áp mái), chiều cao thân (m), cột atlas mặt tiền, bước cột (m)
@@ -900,7 +929,7 @@ renderer.setAnimationLoop(t => {
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on && !FLAT;
     { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
-  placeBadges(); renderer.render(scene, camera); placeLabels();
+  netCapNhat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
