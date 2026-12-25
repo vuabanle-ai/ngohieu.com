@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "21:03 25/12/2026",
+ "updated": "22:37 25/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-123": {
@@ -170,14 +170,6 @@
     "chua_vat": 8328311871,
     "vat": 645657112
    }
-  },
-  "TD5-58": {
-   "src": "MINHMINH",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "huong": "Tây Nam"
   },
   "TD6-18": {
    "src": "HDHOMES",
@@ -383,6 +375,14 @@
    },
    "since": "25/12/2026",
    "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD5-58": {
+   "src": "MINHMINH",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Nam"
   }
  }
 }
