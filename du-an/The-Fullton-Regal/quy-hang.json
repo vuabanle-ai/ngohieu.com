@@ -1,9 +1,10 @@
 {
 "ver": 1,
-"updated": "12:29 24/12/2026",
+"updated": "15:42 25/12/2026",
 "nguon": "Bảng hàng đại lý – tab Funton, sheet CHECK ĐL HUONG",
 "doc_duoc": [
-"NSL"
+"NSL",
+"Ảnh anh Hiếu gửi 25/12"
 ],
 "available": {
 "DV51-1": {
@@ -20,7 +21,11 @@
 "vay": 77580861574,
 "lh": 69466404574,
 "db": 71089295974
-}
+},
+"anh": [
+"can/dv51-1-gia.webp",
+"can/dv51-1-layout.webp"
+]
 },
 "DV53-15": {
 "src": [
@@ -69,6 +74,17 @@
 "lh": 38804005529,
 "db": 39720227329
 }
+},
+"DV55-2": {
+"src": [
+"Ảnh anh Hiếu gửi 25/12"
+],
+"loai": "Đơn lập",
+"dt": "255.0",
+"dtxd": "367.81",
+"huong": "TÂY BẮC",
+"gia": 46200000000,
+"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 },
 "DV55-9": {
 "src": [
@@ -150,6 +166,17 @@
 "db": 25501975716
 }
 },
+"TV45-3": {
+"src": [
+"Ảnh anh Hiếu gửi 25/12"
+],
+"loai": "Song lập",
+"dt": "180.0",
+"dtxd": "300.0",
+"huong": "TÂY BẮC",
+"gia": 29600000000,
+"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
+},
 "TV47-17": {
 "src": [
 "NSL"
@@ -208,11 +235,27 @@
 "huong": "ĐÔNG NAM",
 "gia": 32906000000,
 "bg": {
-"tttd": 28333373576,
-"vay": 33787543076,
-"lh": 30151430076,
-"db": 30878652676
-}
+"tttd": 28878790526,
+"vay": 34332960026,
+"lh": 30696847026,
+"db": 31424069626
+},
+"anh": [
+"can/tv47-28-gia.webp",
+"can/tv47-28-layout.webp",
+"can/tv47-28-thanh-toan.webp"
+]
+},
+"TV47-31": {
+"src": [
+"Ảnh anh Hiếu gửi 25/12"
+],
+"loai": "Song lập",
+"dt": "187.5",
+"dtxd": "300.0",
+"huong": "ĐÔNG NAM",
+"gia": 33800000000,
+"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 },
 "TV47-8": {
 "src": [
@@ -246,6 +289,17 @@
 "db": 24551911519
 }
 },
+"TV49-17": {
+"src": [
+"Ảnh anh Hiếu gửi 25/12"
+],
+"loai": "Song lập",
+"dt": "180.0",
+"dtxd": "300.0",
+"huong": "ĐÔNG NAM",
+"gia": 32500000000,
+"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
+},
 "TV53-3": {
 "src": [
 "NSL"
@@ -261,6 +315,17 @@
 "lh": 29137537326,
 "db": 29828913726
 }
+},
+"TV53-6": {
+"src": [
+"Ảnh anh Hiếu gửi 25/12"
+],
+"loai": "Song lập",
+"dt": "180.0",
+"dtxd": "300.0",
+"huong": "ĐÔNG NAM",
+"gia": 31400000000,
+"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 }
 },
 "check": {},
