@@ -1,5 +1,5 @@
 {
- "updated": "06:33 26/12/2026",
+ "updated": "06:36 26/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -35,6 +35,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -54,6 +55,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -72,6 +74,7 @@
    "THP"
   ],
   "HK-65": [
+   "SSM",
    "THP"
   ],
   "HK-73": [
@@ -122,6 +125,7 @@
    "MV",
    "NSL",
    "RM",
+   "SSM",
    "THP",
    "VSR"
   ],
@@ -149,6 +153,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -255,6 +260,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -270,6 +276,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -285,6 +292,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -321,6 +329,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VSR"
   ],
@@ -337,6 +346,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -353,6 +363,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -369,6 +380,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -384,6 +396,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VSR"
   ],
@@ -400,6 +413,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -416,6 +430,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -432,6 +447,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -456,6 +472,7 @@
    "NSL",
    "NSLQC",
    "RM",
+   "SSM",
    "THP",
    "VHS",
    "VSR"
@@ -1103,7 +1120,8 @@
     "MG",
     "MV",
     "NSL",
-    "RM"
+    "RM",
+    "SSM"
    ],
    "boi_do": [
     "VHS"
@@ -1135,7 +1153,8 @@
     "MD",
     "MG",
     "NSL",
-    "RM"
+    "RM",
+    "SSM"
    ],
    "boi_do": [
     "MV"
@@ -1291,7 +1310,8 @@
     "MD",
     "MG",
     "NSL",
-    "RM"
+    "RM",
+    "SSM"
    ],
    "boi_do": [
     "DMLQC",
