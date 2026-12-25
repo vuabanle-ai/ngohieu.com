@@ -425,7 +425,7 @@ if (data.meta.qh?.length) {
   scene.add(ONLY3D[ONLY3D.push(new THREE.LineSegments(new THREE.EdgesGeometry(qhGeo, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .3 }))) - 1]);
 }
 function paintQH() { if (!qhGeo) return; const cA = qhGeo.attributes.color, nA = qhGeo.attributes.normal;
-  for (const q of QH) { const r = mode === 'mo-ban' ? DIM : new THREE.Color(TYPE[q.t].roof);
+  for (const q of QH) { const r = new THREE.Color(TYPE[q.t].roof);
     for (let k = q.s; k < q.s + q.n; k++) { const c = nA.getY(k) > .99 ? r : WHITE; cA.setXYZ(k, c.r, c.g, c.b) } }
   cA.needsUpdate = true }
 $('nLots').textContent = VN(lots.length) + ' căn';
@@ -435,13 +435,13 @@ let mode = (Object.keys(AVL).length + Object.keys(SOLD).length) ? 'mo-ban' : 'kt
 const ROOF_TD = new THREE.Color(0xd8cdbb), ROOF_HT = new THREE.Color(0xc9bba6);
 function roofCol(L) {
   if (L.i === sel) return SEL;
-  if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : DIM;
+  if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : new THREE.Color(TYPE[L.t].roof);   // căn chưa lên bảng hàng giữ màu loại căn của CĐT
   if (mode === 'kt') return new THREE.Color(TYPE[L.t].roof);   // giữ mặt tiền kiến trúc, mái tô màu loại căn theo mặt bằng CĐT (liền kề vàng · shop xanh · song lập tím · đơn lập hồng)
   if (L.sd) return SD;
   return new THREE.Color(TYPE[L.t].roof);
 }
 function paint(L) {
-  const r = roofCol(L), w = L.i === sel ? SEL : (mode === 'mo-ban' && !L.av && !L.ck ? DIM : WHITE);
+  const r = roofCol(L), w = L.i === sel ? SEL : WHITE;
   const hv = L.i === hov ? 1.12 : 1;
   for (let k = L.start; k < L.start + L.n; k++) {
     const c = normals.getY(k) > .99 ? r : w;
@@ -666,6 +666,28 @@ let gi = 0; for (const o of GIA_NHOM.values()) { const q = [.2, .55, .85][gi++ %
   const c = p[Math.floor(p.length / 2)], f = matTruoc(c);
   const xx = p.reduce((s, L) => s + L.cx, 0) / p.length, zz = p.reduce((s, L) => s + L.cz, 0) / p.length;
   o.x = xx + f.x * (f.sau + 3.2); o.z = zz + f.z * (f.sau + 3.2); o.n = 1 }
+// ---------- 8 tòa chung cư hai bên Đại lộ Di Sản: khối kính 3D (anh Hiếu yêu cầu 25/12/2026) ----------
+// Viền dò theo hình tòa in trên tổng mặt bằng CĐT (mét sa bàn). CĐT chưa công bố số tầng: cao 25 tầng × 3,3 m là MINH HỌA.
+const CC_TOA = [[[1713.3,1580.0],[1713.3,1608.7],[1713.3,1608.7],[1713.3,1625.7],[1689.3,1625.7],[1689.3,1645.0],[1713.3,1645.0],[1713.3,1662.0],[1713.3,1662.0],[1713.3,1673.0],[1717.0,1673.0],[1717.0,1690.0],[1694.3,1690.0],[1694.3,1673.0],[1693.3,1673.0],[1693.3,1662.0],[1680.0,1662.0],[1680.0,1645.0],[1680.0,1645.0],[1680.0,1625.7],[1680.0,1625.7],[1680.0,1608.7],[1692.0,1608.7],[1692.0,1580.0]],[[1810.3,1580.0],[1810.3,1589.0],[1807.7,1589.0],[1807.7,1608.3],[1821.3,1608.3],[1821.3,1624.3],[1817.7,1624.3],[1817.7,1635.0],[1821.3,1635.0],[1821.3,1647.3],[1821.3,1647.3],[1821.3,1655.7],[1817.7,1655.7],[1817.7,1661.7],[1808.0,1661.7],[1808.0,1681.0],[1811.7,1681.0],[1811.7,1686.0],[1806.7,1686.0],[1806.7,1690.0],[1798.7,1690.0],[1798.7,1686.0],[1784.3,1686.0],[1784.3,1681.0],[1784.3,1681.0],[1784.3,1661.7],[1784.3,1661.7],[1784.3,1655.7],[1784.3,1655.7],[1784.3,1647.3],[1797.3,1647.3],[1797.3,1635.0],[1797.3,1635.0],[1797.3,1624.3],[1784.3,1624.3],[1784.3,1608.3],[1784.3,1608.3],[1784.3,1589.0],[1784.3,1589.0],[1784.3,1580.0]],[[1702.7,1732.7],[1702.7,1738.3],[1717.0,1738.3],[1717.0,1761.3],[1717.0,1761.3],[1717.0,1778.3],[1688.3,1778.3],[1688.3,1790.3],[1706.7,1790.3],[1706.7,1801.3],[1717.0,1801.3],[1717.0,1814.7],[1717.0,1814.7],[1717.0,1842.7],[1692.3,1842.7],[1692.3,1814.7],[1680.0,1814.7],[1680.0,1801.3],[1680.0,1801.3],[1680.0,1790.3],[1680.0,1790.3],[1680.0,1778.3],[1680.0,1778.3],[1680.0,1761.3],[1692.3,1761.3],[1692.3,1738.3],[1689.7,1738.3],[1689.7,1732.7]],[[1810.7,1732.7],[1810.7,1738.0],[1808.3,1738.0],[1808.3,1759.7],[1821.3,1759.7],[1821.3,1767.3],[1821.3,1767.3],[1821.3,1777.0],[1821.3,1777.0],[1821.3,1802.3],[1821.3,1802.3],[1821.3,1814.3],[1809.7,1814.3],[1809.7,1837.3],[1810.7,1837.3],[1810.7,1842.7],[1788.0,1842.7],[1788.0,1837.3],[1784.3,1837.3],[1784.3,1814.3],[1784.3,1814.3],[1784.3,1802.3],[1797.7,1802.3],[1797.7,1777.0],[1788.0,1777.0],[1788.0,1767.3],[1784.3,1767.3],[1784.3,1759.7],[1784.3,1759.7],[1784.3,1738.0],[1791.7,1738.0],[1791.7,1732.7]],[[1702.0,1908.0],[1702.0,1914.0],[1717.0,1914.0],[1717.0,1937.0],[1717.0,1937.0],[1717.0,1952.7],[1688.7,1952.7],[1688.7,1961.3],[1703.3,1961.3],[1703.3,1977.0],[1717.0,1977.0],[1717.0,1990.3],[1717.0,1990.3],[1717.0,2003.7],[1717.0,2003.7],[1717.0,2018.0],[1695.3,2018.0],[1695.3,2003.7],[1692.7,2003.7],[1692.7,1990.3],[1680.0,1990.3],[1680.0,1977.0],[1680.0,1977.0],[1680.0,1961.3],[1680.0,1961.3],[1680.0,1952.7],[1680.0,1952.7],[1680.0,1937.0],[1692.7,1937.0],[1692.7,1914.0],[1690.3,1914.0],[1690.3,1908.0]],[[1809.7,1908.0],[1809.7,1912.7],[1809.7,1912.7],[1809.7,1938.0],[1821.3,1938.0],[1821.3,1944.0],[1821.3,1944.0],[1821.3,1952.3],[1821.3,1952.3],[1821.3,1976.7],[1821.3,1976.7],[1821.3,1990.0],[1808.7,1990.0],[1808.7,1997.3],[1808.7,1997.3],[1808.7,2007.0],[1811.3,2007.0],[1811.3,2018.0],[1784.3,2018.0],[1784.3,2007.0],[1784.3,2007.0],[1784.3,1997.3],[1788.3,1997.3],[1788.3,1990.0],[1788.3,1990.0],[1788.3,1976.7],[1798.0,1976.7],[1798.0,1952.3],[1784.3,1952.3],[1784.3,1944.0],[1788.3,1944.0],[1788.3,1938.0],[1784.3,1938.0],[1784.3,1912.7],[1798.0,1912.7],[1798.0,1908.0]],[[1710.7,2062.0],[1710.7,2069.0],[1717.0,2069.0],[1717.0,2090.7],[1717.0,2090.7],[1717.0,2106.3],[1707.3,2106.3],[1707.3,2111.3],[1689.0,2111.3],[1689.0,2128.3],[1717.0,2128.3],[1717.0,2144.0],[1717.0,2144.0],[1717.0,2158.7],[1713.3,2158.7],[1713.3,2172.0],[1694.3,2172.0],[1694.3,2158.7],[1693.3,2158.7],[1693.3,2144.0],[1680.0,2144.0],[1680.0,2128.3],[1680.0,2128.3],[1680.0,2111.3],[1680.0,2111.3],[1680.0,2106.3],[1680.0,2106.3],[1680.0,2090.7],[1693.0,2090.7],[1693.0,2069.0],[1693.0,2069.0],[1693.0,2062.0]],[[1810.0,2062.0],[1810.0,2067.7],[1810.3,2067.7],[1810.3,2096.7],[1821.3,2096.7],[1821.3,2106.3],[1821.3,2106.3],[1821.3,2130.7],[1821.3,2130.7],[1821.3,2139.0],[1821.3,2139.0],[1821.3,2143.7],[1809.0,2143.7],[1809.0,2172.0],[1789.0,2172.0],[1789.0,2143.7],[1789.0,2143.7],[1789.0,2139.0],[1784.3,2139.0],[1784.3,2130.7],[1797.3,2130.7],[1797.3,2106.3],[1784.3,2106.3],[1784.3,2096.7],[1784.3,2096.7],[1784.3,2067.7],[1791.0,2067.7],[1791.0,2062.0]]];
+{ const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const g = cv.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#6f9fc4'); gr.addColorStop(.55, '#33658d'); gr.addColorStop(1, '#1f4565'); g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, 256, 44);                       // phản chiếu trời
+  g.fillStyle = '#e9eef2'; g.fillRect(0, 116, 256, 12);                                    // viền sàn mỗi tầng
+  for (let x = 0; x < 256; x += 32) { g.fillStyle = 'rgba(20,35,50,.55)'; g.fillRect(x, 0, 3, 116) }   // đố kính
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1 / 8, 1 / 3.3); tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const kinh = new THREE.MeshLambertMaterial({ map: tx }), mai = new THREE.MeshLambertMaterial({ color: 0xdfe3e6 }), vien = new THREE.LineBasicMaterial({ color: 0xf4f6f8 });
+  const HT = 25 * 3.3 + 2;
+  CC_TOA.forEach(pg => { const P = pg.map(([x, z]) => [X(x), Z(z)]), pos = [], uv = [], idx = [];
+    P.forEach((a, i) => { const b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = pos.length / 3;
+      pos.push(a[0], 0, a[1], b[0], 0, b[1], b[0], HT, b[1], a[0], HT, a[1]); uv.push(0, 0, L / 8, 0, L / 8, HT / 3.3, 0, HT / 3.3); idx.push(n, n + 1, n + 2, n, n + 2, n + 3) });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, kinh); kinh.side = THREE.DoubleSide;
+    const sh = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, -z))), rg = new THREE.ShapeGeometry(sh); rg.rotateX(-Math.PI / 2); rg.translate(0, HT, 0);
+    const r = new THREE.Mesh(rg, mai); mai.side = THREE.DoubleSide; ONLY3D.push(m, r); scene.add(m, r);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ExtrudeGeometry(sh, { depth: HT, bevelEnabled: false }).rotateX(-Math.PI / 2), 30), vien); ONLY3D.push(e); scene.add(e);
+    m.visible = r.visible = e.visible = !FLAT });
+}
+
 // ---------- labels ----------
 const lbBox = $('labels'); const labels = [];
 function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
@@ -684,7 +706,7 @@ for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n,
   el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
-for (const { g, x, z, n } of GIA_NHOM.values()) addLabel('gia', `${g[2].toLocaleString('vi-VN')} m² · ${ty2(g[3])} – ${ty2(g[4])} tỷ`, x / n, 30, z / n, 0, 1100);
+for (const { g, x, z, n } of GIA_NHOM.values()) addLabel('gia', `${g[2].toLocaleString('vi-VN')} m² · ${ty2(g[3])} – ${ty2(g[4])} tỷ`, x / n, 30, z / n, 330, 1100);
 for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · sắp mở bán', X(x), 40, Z(z), 300, 30000);
 
 const v = new THREE.Vector3();
@@ -926,7 +948,7 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(by
 // ---------- legend ----------
 function legend() {
   const items = mode === 'mo-ban'
-    ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], [DIM.getStyle(), 'Chưa có trên bảng hàng', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
+    ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], ['linear-gradient(90deg,' + new THREE.Color(TYPE.Y.roof).getStyle() + ' 50%,' + new THREE.Color(TYPE.S.roof).getStyle() + ' 50%)', 'Chưa có trên bảng hàng (màu loại căn CĐT)', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
