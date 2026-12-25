@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "15:21 25/12/2026",
+"updated": "18:02 25/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -221,20 +221,6 @@
 "tts": 27359000000,
 "vay": 30597000000
 }
-},
-"KĐ-310": {
-"src": [
-"Newstarland"
-],
-"loai": "Biệt thự đơn lập - Shop",
-"dt": "268.0",
-"dtxd": "477.4",
-"tcbg": "Thô",
-"gia": 50182180547,
-"bg": {
-"tts": 41834000000
-},
-"quy": "Độc quyền Newstarland"
 },
 "KĐ-75": {
 "src": [
@@ -2154,20 +2140,6 @@
 "vay": 36762000000
 }
 },
-"PB-42": {
-"src": [
-"Newstarland"
-],
-"loai": "Shophouse",
-"dt": "155.0",
-"dtxd": "466.1",
-"tcbg": "Thô",
-"gia": 39466836694,
-"bg": {
-"tts": 32851000000
-},
-"quy": "Độc quyền Newstarland"
-},
 "PB-80": {
 "src": [
 "VHS"
@@ -3153,20 +3125,6 @@
 "dtxd": "237.4",
 "huong": "Đông Nam",
 "gia": 20000000000
-},
-"VTĐ8-04": {
-"src": [
-"Newstarland"
-],
-"loai": "Shophouse",
-"dt": "96.0",
-"dtxd": "383.4",
-"tcbg": "Thô",
-"gia": 25287656070,
-"bg": {
-"tts": 21022000000
-},
-"quy": "Độc quyền Newstarland"
 },
 "VTĐ8-09": {
 "src": [
@@ -4947,20 +4905,6 @@
 "tts": 23280000000,
 "vay": 26055000000
 }
-},
-"ĐLBM-107": {
-"src": [
-"Newstarland"
-],
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "402.9",
-"tcbg": "Thô",
-"gia": 23877171749,
-"bg": {
-"tts": 19869000000
-},
-"quy": "Độc quyền Newstarland"
 },
 "ĐLBM-116": {
 "src": [
@@ -11733,6 +11677,13 @@
 "tcbg": "Thô có thang",
 "gia": 22291157975
 },
+"KĐ-310": {
+"loai": "Biệt thự đơn lập - Shop",
+"dt": "268.0",
+"gia": 50182180547,
+"since": "25/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ-35": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MD Land",
@@ -12406,6 +12357,13 @@
 "dt": "100.0",
 "gia": 24044340627,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"PB-42": {
+"loai": "Shophouse",
+"dt": "155.0",
+"gia": 39466836694,
+"since": "25/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "PB-48": {
@@ -15090,6 +15048,13 @@
 "since": "16/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"VTĐ8-04": {
+"loai": "Shophouse",
+"dt": "96.0",
+"gia": 25287656070,
+"since": "25/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX1-03": {
 "since": "07/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -16494,6 +16459,13 @@
 "loai": "Shophouse trục chính",
 "dtxd": "462.6",
 "gia": 25378872681
+},
+"ĐLBM-107": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 23877171749,
+"since": "25/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-111": {
 "since": "24/12/2026",
