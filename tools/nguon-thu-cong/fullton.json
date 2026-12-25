@@ -1,0 +1,16 @@
+{
+ "_ghi_chu": "Căn anh Hiếu gửi ảnh, chưa có hoặc khác bảng hàng NSL. can = căn thêm vào quỹ (giá = 'Est. Listed Price' trong bảng in, làm tròn 0,1 tỷ, chưa có giá theo phương án); đại lý bôi đỏ thì tự chuyển đã bán, bán rồi mà không có trên bảng hàng thì xoá dòng ở đây. bo_sung = thêm ảnh / sửa giá cho căn đang có trên bảng hàng, chỉ áp dụng khi giá tiến độ của đại lý còn đúng khi_tttd (đại lý đổi giá thì tự bỏ).",
+ "ten": "Ảnh anh Hiếu gửi 25/12",
+ "cap_nhat": "25/12/2026",
+ "can": {
+  "DV55-2": {"loai": "Đơn lập", "dt": "255.0", "dtxd": "367.81", "huong": "TÂY BẮC", "gia": 46200000000},
+  "TV45-3": {"loai": "Song lập", "dt": "180.0", "dtxd": "300.0", "huong": "TÂY BẮC", "gia": 29600000000},
+  "TV47-31": {"loai": "Song lập", "dt": "187.5", "dtxd": "300.0", "huong": "ĐÔNG NAM", "gia": 33800000000},
+  "TV49-17": {"loai": "Song lập", "dt": "180.0", "dtxd": "300.0", "huong": "ĐÔNG NAM", "gia": 32500000000},
+  "TV53-6": {"loai": "Song lập", "dt": "180.0", "dtxd": "300.0", "huong": "ĐÔNG NAM", "gia": 31400000000}
+ },
+ "bo_sung": {
+  "DV51-1": {"khi_tttd": 65409176074, "anh": ["can/dv51-1-gia.webp", "can/dv51-1-layout.webp"]},
+  "TV47-28": {"khi_tttd": 28333373576, "bg": {"tttd": 28878790526, "vay": 34332960026, "lh": 30696847026, "db": 31424069626}, "anh": ["can/tv47-28-gia.webp", "can/tv47-28-layout.webp", "can/tv47-28-thanh-toan.webp"]}
+ }
+}
