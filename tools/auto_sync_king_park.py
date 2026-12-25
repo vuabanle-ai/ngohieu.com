@@ -5,6 +5,9 @@ Nguồn: tools/nguon-king-park.json (tab "King Park" của CHECK ĐL HUONG) + c�
 Mỗi tab: tìm dòng tiêu đề có "MÃ CĂN", đọc từng dòng có mã căn ĐẦY ĐỦ đúng với lots-king-park.json
 (mã có thể nằm ở cột mã căn hoặc cột PTG / chỉ căn; "TĐ5-58" = "TD5-58"). Mã giấu số (HT2-0x lẻ, TD6-5x) bỏ qua.
 Tình trạng: "đã bán", "đã cọc", ô mã nền đỏ / gạch ngang -> sold; "lock", "check" -> check; còn lại -> available.
+Luật như các dự án khác: dòng bị ẩn = đại lý đã rút, không tính còn hàng; ô mã nền vàng đậm = check admin; căn từng còn hàng/check nay
+mất khỏi bảng hàng của chính đại lý đó = đã bán (giữ xám); đại lý lỗi tải thì giữ nguyên căn cũ của họ, không lật thành đã bán.
+Một đại lý ghi đã bán thì là đã bán, ghi check thì là check, kể cả căn nhập tay.
 Giá = cột "gồm VAT, chưa KPBT" / "GIÁ FULL"; số nhỏ hơn 1.000 hiểu là tỷ. Đơn giá ngoài 40 - 400 tr/m² đất thì bỏ giá.
 Dùng: python3 tools/auto_sync_king_park.py   (--tu-thu-muc DIR: đọc DIR/<TÊN>.xlsx thay vì tải)
 """
@@ -78,6 +81,15 @@ def do_(c):
     return False
 
 
+def vang(c):
+    try:
+        f = c.fill
+        if f is None or f.fill_type != 'solid' or f.fgColor.type != 'rgb': return False
+        v = f.fgColor.rgb; a, b, d = (int(v[i:i + 2], 16) for i in (2, 4, 6))
+        return a > 235 and b > 225 and d < 90
+    except Exception: return False
+
+
 def cot(head, *mau, tru=()):
     for i, h in enumerate(head):
         H = re.sub(r'\s+', ' ', h.upper())
@@ -86,9 +98,9 @@ def cot(head, *mau, tru=()):
 
 
 def doc_bang(rows):
-    """rows: [[(giá trị, ô nền đỏ hoặc gạch)]] -> {mã: thông tin}"""
+    """rows: [(dòng ẩn?, [(giá trị, 'do' nền đỏ/gạch | 'vang' | '')])] -> {mã: thông tin}"""
     out = {}; head = None
-    for r in rows:
+    for an, r in rows:
         txt = [('' if v is None else str(v)) for v, _ in r]
         if head is None or re.search(r'M[ÃA] CĂN', ' '.join(txt).upper()) and not any(MA.search(t.upper()) for t in txt):
             if any(re.fullmatch(r'\s*M[ÃA] (CĂN|SẢN PHẨM)\s*', t.upper()) for t in txt):
@@ -102,17 +114,18 @@ def doc_bang(rows):
             continue
         if head is None: continue
         ma = None
-        for v, _ in ([r[C['ma']]] if C['ma'] is not None and C['ma'] < len(r) else []) + r:
+        for v, mau in ([r[C['ma']]] if C['ma'] is not None and C['ma'] < len(r) else []) + r:
             if v is None: continue
             m = MA.search(str(v).upper())
-            if m and (k := chuan(m.group(1))): ma = k; break
+            if m and (k := chuan(m.group(1))): ma = k; mau_ma = mau; break
         if not ma: continue
         g = lambda k: r[C[k]][0] if C[k] is not None and C[k] < len(r) else None
         full = ' '.join(txt).upper()
         tt = (str(g('tt') or '') + ' ' + str(g('note') or '')).upper()
-        do_ma = C['ma'] is not None and C['ma'] < len(r) and r[C['ma']][1]
+        mc = r[C['ma']][1] if C['ma'] is not None and C['ma'] < len(r) else ''; do_ma = 'do' in (mc, mau_ma)
         if re.search(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b|HẾT HÀNG', tt or full) or do_ma: st = 'sold'
-        elif re.search(r'LOCK|CHECK|GIỮ', tt): st = 'check'
+        elif an: continue                             # dòng ẩn / lọc đi: đại lý đã rút khỏi quỹ
+        elif re.search(r'LOCK|CHECK|GIỮ', tt) or 'vang' in (mc, mau_ma): st = 'check'
         else: st = 'available'
         o = {'st': st}
         gia, cv = so(g('gia'), True), so(g('cv'), True)
@@ -125,7 +138,7 @@ def doc_bang(rows):
         if g('huong'): o['huong'] = str(g('huong')).strip()
         x = so(g('xd'))
         if x: o['dtxd'] = x
-        out[ma] = o
+        if ma not in out or out[ma]['st'] == 'sold': out[ma] = o   # căn ghi đã bán ở trên, ghi lại còn hàng ở dưới: lấy dòng sau
     return out
 
 
@@ -134,30 +147,31 @@ def doc_xlsx(data, tabs=None):
     kq = {}
     for ws in wb.worksheets:
         if tabs and ws.title.strip() not in [t.strip() for t in tabs]: continue
-        rows = [[(c.value, do_(c) or bool(c.font and c.font.strike)) for c in row] for row in ws.iter_rows()]
+        rows = [(ws.row_dimensions[i].hidden, [(c.value, 'do' if do_(c) or bool(c.font and c.font.strike) else 'vang' if vang(c) else '') for c in row])
+                for i, row in enumerate(ws.iter_rows(), ws.min_row)]
         for k, v in doc_bang(rows).items(): kq.setdefault(k, v)
     return kq
 
 
 def main():
     tu = sys.argv[sys.argv.index('--tu-thu-muc') + 1] if '--tu-thu-muc' in sys.argv else None
-    gom = {}                                   # mã -> [(nguồn, thông tin)]
+    gom = {}; ok = set(); bo = set()           # mã -> [(nguồn, thông tin)]
     for n in CFG['nguon']:
-        if n.get('bo'): continue
+        if n.get('bo'): bo.add(n['ten']); continue
         if tu:
             p = os.path.join(tu, n['ten'] + '.xlsx'); data = open(p, 'rb').read() if os.path.exists(p) else None
         else: data = tai(n['id'])
         if not data: print(f"{n['ten']}: không tải được"); continue
         try: kq = doc_xlsx(data, n.get('tabs'))
         except Exception as e: print(f"{n['ten']}: lỗi đọc {e}"); continue
-        print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
+        ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
         gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), dtxd=v.get('dtxd'))))
     av, ck, sd = {}, {}, {}
     for k, ds in sorted(gom.items()):
         L = LOTS[k]; t = TS.get(k)
-        st = 'available' if any(v['st'] == 'available' for _, v in ds) else 'check' if any(v['st'] == 'check' for _, v in ds) else 'sold'
+        ct = {v['st'] for _, v in ds}; st = 'sold' if 'sold' in ct else 'check' if 'check' in ct else 'available'
         co = [(s, v) for s, v in ds if v['st'] == st]
         gi = [v for _, v in co if v.get('gia')]
         o = {'src': co[0][0], 'loai': {'S': 'Shophouse', 'Y': 'Liền kề', 'D': 'Đơn lập', 'L': 'Song lập'}.get(L[1], L[1]), 'dt': L[4]}
@@ -171,9 +185,20 @@ def main():
             if best.get('chua_vat'): o['bg']['chua_vat'] = best['chua_vat']; o['bg']['vat'] = best['gia'] - best['chua_vat']
         if len(co) > 1: o['offers'] = [{'src': s, 'gia': v.get('gia')} for s, v in co]
         (av if st == 'available' else ck if st == 'check' else sd)[k] = o
+    cu = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
+    nay = dt.datetime.now(VN).strftime('%d/%m/%Y')
+    for loai, dich in (('available', av), ('check', ck)):
+        for k, v in (cu.get(loai) or {}).items():
+            if k in av or k in ck or k in sd: continue
+            srcs = {v.get('src')} | {o.get('src') for o in v.get('offers', [])}
+            if srcs <= bo: continue                    # đại lý bị bỏ: gỡ căn, không ghi đã bán
+            if srcs - ok - bo and not srcs & {'JH', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
+            sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
+    for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
+        if k not in av and k not in ck: sd[k] = {**sd.get(k, {}), **v}
+    av, ck, sd = (dict(sorted(d.items())) for d in (av, ck, sd))
     q = {'ver': 1, 'updated': dt.datetime.now(VN).strftime('%H:%M %d/%m/%Y'),
          'nguon': 'Bảng hàng các đại lý phân phối', 'available': av, 'check': ck, 'sold': sd}
-    cu = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     if {k: cu.get(k) for k in ('available', 'check', 'sold')} == {k: q[k] for k in ('available', 'check', 'sold')}:
         print('KHÔNG ĐỔI', len(av), len(ck), len(sd)); return
     json.dump(q, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -495,11 +495,11 @@ function atlas(list, CW, CH, linesOf, cdt) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
     const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-    m.renderOrder = 2; m.userData.cdt = !!cdt; scene.add(m); roofMeshes.push(m);
+    m.renderOrder = 2; m.userData.cdt = cdt === true; m.userData.mb2 = cdt === 'mb2'; scene.add(m); roofMeshes.push(m);
   }
 }
 function drawRoofs() {
-  roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); roofMeshes.length = 0;
+  roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose() }); roofMeshes.length = 0;
   const priced = mode === 'mo-ban' ? lots.filter(L => L.av && tttd(AVL[L.code])) : [];
   const ps = new Set(priced);
   // mã căn + diện tích đất ngay bên dưới cho dễ nhìn
@@ -509,6 +509,15 @@ function drawRoofs() {
   atlas(lots.filter(L => !ps.has(L) && CDT(L)), 128, 64, LB, true);
   atlas(lots.filter(L => !ps.has(L) && !CDT(L)), 128, 64, LB);
   if (0) atlas([], 128, 64, L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] });
+  // mặt bằng 2D: căn trên bảng hàng tô kín xanh (còn) / vàng (check) / xám (đã bán), in lại mã căn + DT đất (anh Hiếu 25/12/2026); căn khác giữ bản vẽ CĐT
+  const tt = mode === 'mo-ban' ? lots.filter(L => L.av || L.ck || L.sd) : [];
+  if (tt.length) { const pos = [], col = [];
+    for (const L of tt) { const c = L.sd ? SD : L.ck ? CK : AV, v2 = L.poly.map(([x, z]) => new THREE.Vector2(X(x), Z(z)));
+      for (const f of THREE.ShapeUtils.triangulateShape(v2, [])) for (const k of f) { pos.push(v2[k].x, .3, v2[k].y); col.push(c.r, c.g, c.b) } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    m.renderOrder = 1; m.userData.mb2 = true; scene.add(m); roofMeshes.push(m);
+    atlas(tt, 256, 128, L => { const d = dtTxt(L); return d ? [[L.code, '#14161a', .32, .4], [d, '#14161a', .74, .34]] : [[L.code, '#14161a', .5, .42]] }, 'mb2') }
   // căn còn hàng: mã căn + ô đỏ giá TTTĐ
   atlas(priced, 256, 84, L => [[L.code + (dtTxt(L) ? ' · ' + dtTxt(L) : ''), '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]], true);
 }
@@ -984,7 +993,7 @@ renderer.setAnimationLoop(t => {
   controls.update();
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = !FLAT && edges.material.opacity > .01 }
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on && !FLAT;
-    { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
+    { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = m.userData.mb2 ? FLAT : showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
   netCapNhat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
