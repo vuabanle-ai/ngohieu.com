@@ -175,6 +175,7 @@
 
 - Ô nét mặt bằng (25/12/2026, anh Hiếu báo "mặt bằng mờ"): ảnh nền một tấm chỉ 4.097 px cho cả Thời Đại, Hưng Thịnh (khoảng 3,7 px/m, điện thoại 1,9 px/m) nên phóng to là nhòe chữ. `net/mb` (16 px/m, từ PDF vector "2. Mặt bằng PK Thời Đại & Hưng Thịnh") và `net/tmb` (5 px/m, tổng mặt bằng) cắt bằng `python3 tools/king_park_net.py <pk.pdf> <tmb.pdf>`; sa-ban.js (`netCapNhat`) chỉ nạp ô đang nhìn khi phóng quá độ nét ảnh nền. Phân khu mới (nen-phan-khu-moi.webp chỉ 1.322 px) vẫn mờ: cần PDF "MAP_VHKP_261212" để cắt ô như trên.
 
+- Thông số diện tích CĐT (anh Hiếu gửi 25/12/2026): "25122026_VHKP_HT_A_Thông số kĩ thuật.pdf" (477 căn Hưng Thịnh A, Xây thô) và "25122026_VHKP_TĐ_GĐ 1_Thông số diện tích.pdf" (282 căn Thời Đại đợt 1, Giãn xây) chép vào `thong-so.json` (mã: [đợt, hình thức, DT đất, tổng DT sàn, DTXD tầng 1–5, tổng DTXD], chữ số giữ nguyên dấu phẩy như in). DT đất cả 759 căn khớp lots-king-park.json. DLTH-35: cột Tổng DT sàn in 530,8 nhưng cột Tổng DTXD (= cộng 5 tầng) in 531,6, thẻ căn hiện cả hai. Thẻ căn (`select`) hiện hình thức, tổng DT sàn, DT từng tầng.
 - Số không được đè nhau (anh Hiếu nhắc 25/12/2026): mặt bằng 2D, ô giá căn còn hàng và thẻ giá dãy đặt ở mép trước lô, giữa lòng đường (`matTruoc` trong sa-ban.js), không đặt giữa lô che mã căn CĐT in sẵn. Thẻ giá dãy chồng lên ô giá căn, tên đường hay thẻ khác thì tự ẩn (cuối `placeLabels`). Sa bàn mới cũng phải làm vậy.
 
 ## Noble Palace Long Biên (19/12/2026)

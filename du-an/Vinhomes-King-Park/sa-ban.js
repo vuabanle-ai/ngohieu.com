@@ -23,9 +23,11 @@ const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
-const [data, quy] = await Promise.all([
+const [data, quy, TSO] = await Promise.all([
   fetch(`lots-${KHU}.json?v=17`).then(r => r.json()),
-  fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  // thông số diện tích CĐT 25/12/2026 (HT A, Thời Đại đợt 1): [đợt, hình thức, DT đất, tổng DT sàn, DTXD tầng 1..5, tổng DTXD], chép đúng số in
+  fetch('thong-so.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
@@ -772,7 +774,12 @@ function select(L, fly) {
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   { const g = GIA_LO.get(L.code); if (g && !AVL[L.code]) rows.push(['Giá dự kiến', `<b style="color:var(--mr)">${ty2(g[3])} – ${ty2(g[4])} tỷ</b>`], ['Bàn giao · mặt tiền', `${g[5]} · ${g[6]}`], ['Ghi chú giá', '<small style="font-weight:400">Giá dự kiến tham khảo, gồm VAT, chưa KPBT, tiến độ thanh toán chuẩn; giá chính thức theo bảng giá CĐT</small>']);
     else if (!AVL[L.code] && (CORNER.has(L.code) || KHE.has(L.code) || PRE.has(L.code)) && (L.zone === 'TD' || L.zone === 'HT')) rows.push(['Giá dự kiến', '<small style="font-weight:400">Căn đặc biệt (góc, áp góc, xẻ khe): giá riêng theo bảng giá CĐT</small>']) }
-  if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
+  const ts = TSO[L.code];
+  if (ts) { rows.push(['Hình thức sản phẩm', ts[1]], ['Tổng DT sàn XD', ts[3] + ' m²']);
+    rows.push(['DT xây dựng từng tầng', ts.slice(4, 9).map((v, i) => `T${i + 1}: ${v}`).join(' · ') + ' m²']);
+    if (ts[9] !== ts[3]) rows.push(['Tổng DT xây dựng', ts[9] + ' m² <small style="font-weight:400">(bảng CĐT ghi khác cột Tổng DT sàn)</small>']);
+    rows.push(['Nguồn thông số', `<small style="font-weight:400">Bảng thông số diện tích CĐT 25/12/2026 (${ts[0] === 'HT-A' ? 'Hưng Thịnh A' : 'Thời Đại đợt 1'})</small>`]) }
+  else if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
   if (q?.so_tang) rows.push(['Số tầng', q.so_tang]);
   if (q?.mat_tien) rows.push(['Mặt tiền', q.mat_tien + ' m']);
   if (q?.tcbg) rows.push(['Tiêu chuẩn bàn giao', q.tcbg]);
