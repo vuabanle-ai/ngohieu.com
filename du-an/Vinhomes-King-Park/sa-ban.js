@@ -72,8 +72,9 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
+data.meta.grounds = data.meta.grounds.filter(g => g.img !== 'nen-phan-khu-moi');   // nền phân khu mới (ảnh mờ) bỏ: nen-king-park nay vẽ từ TMB 12/12 đủ 6 phân khu
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=1`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=${g.img === 'nen-king-park' ? 2 : 1}`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -83,7 +84,7 @@ for (const [gi, g] of data.meta.grounds.entries()) {
 }
 // ô nét cắt từ PDF vector CĐT (tools/king_park_net.py): chỉ nạp ô đang nhìn khi phóng to quá độ nét của ảnh nền
 const NET = { lop: [], o: new Map(), dang: 0, t: 0 };
-fetch('net/net.json?v=1').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
+fetch('net/net.json?v=2').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
 const NBASE = { tmb: (small ? 2560 : 6145) / W, mb: (small ? 2048 : 4097) / (data.meta.grounds[1].corners[1][0] - data.meta.grounds[1].corners[0][0]) };
 const nFr = new THREE.Frustum(), nM = new THREE.Matrix4(), nB = new THREE.Box3(), nV = new THREE.Vector3();
 function netCapNhat(now) {
@@ -99,7 +100,7 @@ function netCapNhat(now) {
     let o = NET.o.get(k); if (o) { o.t = now; continue }
     if (NET.dang >= 8) continue; NET.dang++;
     o = { t: now }; NET.o.set(k, o);
-    new THREE.TextureLoader().load(`net/${k}.webp`, tx => {
+    new THREE.TextureLoader().load(`net/${k}.webp?v=${l.n === 'tmb' ? 2 : 1}`, tx => {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (!NET.o.has(k)) { tx.dispose(); return }
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
@@ -502,12 +503,12 @@ function drawRoofs() {
   // mã căn + diện tích đất ngay bên dưới cho dễ nhìn
   const dtTxt = L => { const v = AVL[L.code]?.dt || L.dt; return v ? (+v).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' : '' };
   const LB = L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L), g = GIA_LO.get(L.code); if (g) return [[L.code, c, .2, .3], [d, '#5a4a36', .48, .22], [ty2(g[3]) + '–' + ty2(g[4]) + ' tỷ', '#b3261e', .78, .26]]; return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] };
-  const CDT = L => L.zone === 'TD' || L.zone === 'HT';   // mặt bằng 2D: phân khu đã có bản vẽ CĐT ghi mã căn thì không in đè
+  const CDT = L => true;   // mặt bằng 2D: TMB 12/12 của CĐT in sẵn mã căn, diện tích cả 6 phân khu nên không in đè
   atlas(lots.filter(L => !ps.has(L) && CDT(L)), 128, 64, LB, true);
   atlas(lots.filter(L => !ps.has(L) && !CDT(L)), 128, 64, LB);
   if (0) atlas([], 128, 64, L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] });
   // căn còn hàng: mã căn + ô đỏ giá TTTĐ
-  atlas(priced, 256, 84, L => [[L.code + (dtTxt(L) ? ' · ' + dtTxt(L) : ''), '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]]);
+  atlas(priced, 256, 84, L => [[L.code + (dtTxt(L) ? ' · ' + dtTxt(L) : ''), '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]], true);
 }
 // ---------- biển giá nổi trên căn (như sa bàn Phố Hiến): nền trắng, viền đỏ, số giá to ----------
 const badges = [];
@@ -671,11 +672,11 @@ let gi = 0; for (const o of GIA_NHOM.values()) { const q = [.2, .55, .85][gi++ %
 const CC_TOA = [[[1713.3,1580.0],[1713.3,1608.7],[1713.3,1608.7],[1713.3,1625.7],[1689.3,1625.7],[1689.3,1645.0],[1713.3,1645.0],[1713.3,1662.0],[1713.3,1662.0],[1713.3,1673.0],[1717.0,1673.0],[1717.0,1690.0],[1694.3,1690.0],[1694.3,1673.0],[1693.3,1673.0],[1693.3,1662.0],[1680.0,1662.0],[1680.0,1645.0],[1680.0,1645.0],[1680.0,1625.7],[1680.0,1625.7],[1680.0,1608.7],[1692.0,1608.7],[1692.0,1580.0]],[[1810.3,1580.0],[1810.3,1589.0],[1807.7,1589.0],[1807.7,1608.3],[1821.3,1608.3],[1821.3,1624.3],[1817.7,1624.3],[1817.7,1635.0],[1821.3,1635.0],[1821.3,1647.3],[1821.3,1647.3],[1821.3,1655.7],[1817.7,1655.7],[1817.7,1661.7],[1808.0,1661.7],[1808.0,1681.0],[1811.7,1681.0],[1811.7,1686.0],[1806.7,1686.0],[1806.7,1690.0],[1798.7,1690.0],[1798.7,1686.0],[1784.3,1686.0],[1784.3,1681.0],[1784.3,1681.0],[1784.3,1661.7],[1784.3,1661.7],[1784.3,1655.7],[1784.3,1655.7],[1784.3,1647.3],[1797.3,1647.3],[1797.3,1635.0],[1797.3,1635.0],[1797.3,1624.3],[1784.3,1624.3],[1784.3,1608.3],[1784.3,1608.3],[1784.3,1589.0],[1784.3,1589.0],[1784.3,1580.0]],[[1702.7,1732.7],[1702.7,1738.3],[1717.0,1738.3],[1717.0,1761.3],[1717.0,1761.3],[1717.0,1778.3],[1688.3,1778.3],[1688.3,1790.3],[1706.7,1790.3],[1706.7,1801.3],[1717.0,1801.3],[1717.0,1814.7],[1717.0,1814.7],[1717.0,1842.7],[1692.3,1842.7],[1692.3,1814.7],[1680.0,1814.7],[1680.0,1801.3],[1680.0,1801.3],[1680.0,1790.3],[1680.0,1790.3],[1680.0,1778.3],[1680.0,1778.3],[1680.0,1761.3],[1692.3,1761.3],[1692.3,1738.3],[1689.7,1738.3],[1689.7,1732.7]],[[1810.7,1732.7],[1810.7,1738.0],[1808.3,1738.0],[1808.3,1759.7],[1821.3,1759.7],[1821.3,1767.3],[1821.3,1767.3],[1821.3,1777.0],[1821.3,1777.0],[1821.3,1802.3],[1821.3,1802.3],[1821.3,1814.3],[1809.7,1814.3],[1809.7,1837.3],[1810.7,1837.3],[1810.7,1842.7],[1788.0,1842.7],[1788.0,1837.3],[1784.3,1837.3],[1784.3,1814.3],[1784.3,1814.3],[1784.3,1802.3],[1797.7,1802.3],[1797.7,1777.0],[1788.0,1777.0],[1788.0,1767.3],[1784.3,1767.3],[1784.3,1759.7],[1784.3,1759.7],[1784.3,1738.0],[1791.7,1738.0],[1791.7,1732.7]],[[1702.0,1908.0],[1702.0,1914.0],[1717.0,1914.0],[1717.0,1937.0],[1717.0,1937.0],[1717.0,1952.7],[1688.7,1952.7],[1688.7,1961.3],[1703.3,1961.3],[1703.3,1977.0],[1717.0,1977.0],[1717.0,1990.3],[1717.0,1990.3],[1717.0,2003.7],[1717.0,2003.7],[1717.0,2018.0],[1695.3,2018.0],[1695.3,2003.7],[1692.7,2003.7],[1692.7,1990.3],[1680.0,1990.3],[1680.0,1977.0],[1680.0,1977.0],[1680.0,1961.3],[1680.0,1961.3],[1680.0,1952.7],[1680.0,1952.7],[1680.0,1937.0],[1692.7,1937.0],[1692.7,1914.0],[1690.3,1914.0],[1690.3,1908.0]],[[1809.7,1908.0],[1809.7,1912.7],[1809.7,1912.7],[1809.7,1938.0],[1821.3,1938.0],[1821.3,1944.0],[1821.3,1944.0],[1821.3,1952.3],[1821.3,1952.3],[1821.3,1976.7],[1821.3,1976.7],[1821.3,1990.0],[1808.7,1990.0],[1808.7,1997.3],[1808.7,1997.3],[1808.7,2007.0],[1811.3,2007.0],[1811.3,2018.0],[1784.3,2018.0],[1784.3,2007.0],[1784.3,2007.0],[1784.3,1997.3],[1788.3,1997.3],[1788.3,1990.0],[1788.3,1990.0],[1788.3,1976.7],[1798.0,1976.7],[1798.0,1952.3],[1784.3,1952.3],[1784.3,1944.0],[1788.3,1944.0],[1788.3,1938.0],[1784.3,1938.0],[1784.3,1912.7],[1798.0,1912.7],[1798.0,1908.0]],[[1710.7,2062.0],[1710.7,2069.0],[1717.0,2069.0],[1717.0,2090.7],[1717.0,2090.7],[1717.0,2106.3],[1707.3,2106.3],[1707.3,2111.3],[1689.0,2111.3],[1689.0,2128.3],[1717.0,2128.3],[1717.0,2144.0],[1717.0,2144.0],[1717.0,2158.7],[1713.3,2158.7],[1713.3,2172.0],[1694.3,2172.0],[1694.3,2158.7],[1693.3,2158.7],[1693.3,2144.0],[1680.0,2144.0],[1680.0,2128.3],[1680.0,2128.3],[1680.0,2111.3],[1680.0,2111.3],[1680.0,2106.3],[1680.0,2106.3],[1680.0,2090.7],[1693.0,2090.7],[1693.0,2069.0],[1693.0,2069.0],[1693.0,2062.0]],[[1810.0,2062.0],[1810.0,2067.7],[1810.3,2067.7],[1810.3,2096.7],[1821.3,2096.7],[1821.3,2106.3],[1821.3,2106.3],[1821.3,2130.7],[1821.3,2130.7],[1821.3,2139.0],[1821.3,2139.0],[1821.3,2143.7],[1809.0,2143.7],[1809.0,2172.0],[1789.0,2172.0],[1789.0,2143.7],[1789.0,2143.7],[1789.0,2139.0],[1784.3,2139.0],[1784.3,2130.7],[1797.3,2130.7],[1797.3,2106.3],[1784.3,2106.3],[1784.3,2096.7],[1784.3,2096.7],[1784.3,2067.7],[1791.0,2067.7],[1791.0,2062.0]]];
 { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const g = cv.getContext('2d');
   g.clearRect(0, 0, 256, 128);                                                             // kính trong suốt: chỉ còn đố kính, viền sàn
-  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(200,230,250,.30)'); gr.addColorStop(1, 'rgba(120,175,215,.42)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 116);
-  g.fillStyle = 'rgba(240,246,250,.95)'; g.fillRect(0, 114, 256, 14);                     // viền sàn mỗi tầng
-  for (let x = 0; x < 256; x += 32) { g.fillStyle = 'rgba(60,90,115,.75)'; g.fillRect(x, 0, 3, 114) }   // đố kính
+  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(210,235,250,.10)'); gr.addColorStop(1, 'rgba(150,195,225,.18)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 116);
+  g.fillStyle = 'rgba(240,246,250,.75)'; g.fillRect(0, 116, 256, 12);                     // viền sàn mỗi tầng
+  for (let x = 0; x < 256; x += 32) { g.fillStyle = 'rgba(70,100,125,.45)'; g.fillRect(x, 0, 2, 116) }   // đố kính
   const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1 / 8, 1 / 3.3); tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const kinh = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }), mai = new THREE.MeshBasicMaterial({ color: 0xcfe6f5, transparent: true, opacity: .35, depthWrite: false }), vien = new THREE.LineBasicMaterial({ color: 0xf4f6f8 });
+  const kinh = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }), mai = new THREE.MeshBasicMaterial({ color: 0xcfe6f5, transparent: true, opacity: .15, depthWrite: false }), vien = new THREE.LineBasicMaterial({ color: 0xf4f6f8 });
   const HT = 25 * 3.3 + 2;
   CC_TOA.forEach(pg => { const P = pg.map(([x, z]) => [X(x), Z(z)]), pos = [], uv = [], idx = [];
     P.forEach((a, i) => { const b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = pos.length / 3;
