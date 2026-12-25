@@ -30,6 +30,7 @@ NGUON = [
  ('elegant-park', 'Elegant-Park-Thach-Ban', 'quy-hang.json', None, ''),
  ('the-windsor-collection', 'The-Windsor-Collection', 'quy-hang.json', None, ''),
  ('alumi', 'Alumi', '../Alluvia-City/quy-hang-alumi.json', None, ''),
+ ('vinhomes-king-park', 'Vinhomes-King-Park', 'quy-hang.json', None, ''),
 ] + [(d.lower(), d, 'quy-hang.json', None, '') for d in (
  'Capital-Square-Da-Nang', 'Imperia-Holiday-Ha-Long', 'Imperia-Sky-Park', 'Imperia-The-Cityon', 'Lumiere-Essence-Peak',
  'Lumiere-Hanoi-Seasons-Garden', 'Lumiere-Orient-Pearl', 'Maison-Privee', 'Masteri-Grand-Avenue', 'Masteri-Grand-Coast',
