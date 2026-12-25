@@ -93,9 +93,9 @@ function netCapNhat(now) {
     const x0 = l.x0 + i * l.tm, z0 = l.z0 + j * l.tm, x1 = Math.min(l.x1, x0 + l.tm), z1 = Math.min(l.z1, z0 + l.tm);
     nB.min.set(x0 - W / 2, -1, z0 - H / 2); nB.max.set(x1 - W / 2, 1, z1 - H / 2); if (!nFr.intersectsBox(nB)) continue;
     nB.clampPoint(camera.position, nV); const ppm = kpx / Math.max(1, nV.distanceTo(camera.position));
-    if (ppm < NBASE[l.n] * 1.25) continue; can.add(k);
+    if (ppm < NBASE[l.n] * .7) continue; can.add(k);
     let o = NET.o.get(k); if (o) { o.t = now; continue }
-    if (NET.dang >= 6) continue; NET.dang++;
+    if (NET.dang >= 8) continue; NET.dang++;
     o = { t: now }; NET.o.set(k, o);
     new THREE.TextureLoader().load(`net/${k}.webp`, tx => {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -105,7 +105,7 @@ function netCapNhat(now) {
       m.position.set((x0 + x1) / 2 - W / 2, l.gi * .02 + .01, (z0 + z1) / 2 - H / 2); m.renderOrder = -9.5 + l.gi; scene.add(m); o.m = m; nhip.ve && nhip.ve();
     }, undefined, () => { NET.dang--; o.loi = 1 });
   }
-  if (NET.o.size > 90) [...NET.o].filter(([k]) => !can.has(k)).sort((a, b) => a[1].t - b[1].t).slice(0, NET.o.size - 70).forEach(([k, o]) => {
+  if (NET.o.size > 150) [...NET.o].filter(([k]) => !can.has(k)).sort((a, b) => a[1].t - b[1].t).slice(0, NET.o.size - 120).forEach(([k, o]) => {
     if (o.m) { scene.remove(o.m); o.m.geometry.dispose(); o.m.material.map.dispose(); o.m.material.dispose() } NET.o.delete(k) });
 }
 // ---------- lots: nhà theo kiến trúc tân cổ điển (theo phối cảnh CĐT) ----------
