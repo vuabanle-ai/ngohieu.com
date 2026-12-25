@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "19:57 25/12/2026",
+ "updated": "21:03 25/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-123": {
@@ -43,34 +43,6 @@
     "tttd": 14622869082,
     "chua_vat": 13541856415,
     "vat": 1081012667
-   }
-  },
-  "HT2-87": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7019074805,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7019074805,
-    "chua_vat": 6518943245,
-    "vat": 500131560
-   }
-  },
-  "HT2-89": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7019074805,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7019074805,
-    "chua_vat": 6518943245,
-    "vat": 500131560
    }
   },
   "HT4-23": {
@@ -379,5 +351,38 @@
    "tcbg": "Xây thô"
   }
  },
- "sold": {}
+ "sold": {
+  "HT2-87": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7019074805,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019074805,
+    "chua_vat": 6518943245,
+    "vat": 500131560
+   },
+   "since": "25/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT2-89": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7019074805,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019074805,
+    "chua_vat": 6518943245,
+    "vat": 500131560
+   },
+   "since": "25/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  }
+ }
 }
