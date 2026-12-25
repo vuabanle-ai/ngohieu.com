@@ -100,7 +100,7 @@
 "2026-12-16"
 ],
 "/can/": [
-"9e650776280a",
+"3a54389c7b27",
 "2026-12-25"
 ],
 "/can/alumi/": [
@@ -8708,72 +8708,92 @@
 "2026-12-22"
 ],
 "/can/the-fullton-regal/": [
-"a38eeaca2bbe",
-"2026-12-24"
+"b16fa788b520",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/dv51-1/": [
-"15631ab077bd",
-"2026-12-24"
+"6e6584032160",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/dv53-15/": [
-"d95f7f3f6b20",
-"2026-12-24"
+"518056d71c09",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/dv55-15/": [
-"0b0ff839d1dd",
-"2026-12-24"
+"628a05939487",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/dv55-16/": [
-"732941c9984d",
-"2026-12-24"
+"9517b0ced5ae",
+"2026-12-25"
+],
+"/can/the-fullton-regal/dv55-2/": [
+"cb5ced82c507",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/dv55-9/": [
-"d845bfe0be26",
-"2026-12-24"
+"19ca04567ee2",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/sh5-5/": [
-"1401db752ad5",
-"2026-12-24"
+"b6958610bfeb",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv45-10/": [
-"7234e4af1362",
-"2026-12-24"
+"5a3dc5abadd8",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv45-11/": [
-"e363381ad19c",
-"2026-12-24"
+"eb24c01d3ba8",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv45-14/": [
-"5c8861da94a7",
-"2026-12-24"
+"9409964d6996",
+"2026-12-25"
+],
+"/can/the-fullton-regal/tv45-3/": [
+"3f4de5954f0e",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv47-17/": [
-"be34f7a0702d",
-"2026-12-24"
+"a18d6007bc37",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv47-18/": [
-"5edd56bca9c1",
-"2026-12-24"
+"847ae592984f",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv47-26/": [
-"dce404d6dc99",
-"2026-12-24"
+"81f5ff146d02",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv47-28/": [
-"73500e3d67b3",
-"2026-12-24"
+"b5266ceecd48",
+"2026-12-25"
+],
+"/can/the-fullton-regal/tv47-31/": [
+"647138b1c583",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv47-8/": [
-"bcdb17896f12",
-"2026-12-24"
+"0dc66eecc075",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv49-12/": [
-"5925d44dd9f8",
-"2026-12-24"
+"ad79a0a61dbe",
+"2026-12-25"
+],
+"/can/the-fullton-regal/tv49-17/": [
+"379543b19909",
+"2026-12-25"
 ],
 "/can/the-fullton-regal/tv53-3/": [
-"e59649f1302c",
-"2026-12-24"
+"eabb71c11cfb",
+"2026-12-25"
+],
+"/can/the-fullton-regal/tv53-6/": [
+"408637338642",
+"2026-12-25"
 ],
 "/can/the-magnolia/": [
 "41f163a3d867",
@@ -21088,7 +21108,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-2/kd5-45/": [
-"329bf8106fc3",
+"5fb447619383",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-2/kd5-70/": [
@@ -21156,7 +21176,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-2/kd7-70/": [
-"43ec8e872d09",
+"6815c870cf0c",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-2/kd7-71/": [
@@ -21184,11 +21204,11 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-2/nt1-02/": [
-"def0d270d342",
+"4b5fd9b4b78a",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-2/nt1-03/": [
-"c44027b7d82b",
+"f12864ba1e7c",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-2/nt1-06/": [
@@ -21216,7 +21236,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-2/nt1-52/": [
-"01550e45c421",
+"92f622c90a33",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-2/nt1-54/": [
@@ -21336,7 +21356,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-2/nt2-68/": [
-"b6ae3e5e028a",
+"b5aa312e3aa1",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-2/nt2-71/": [
@@ -21388,7 +21408,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-2/sb-172/": [
-"642370de3081",
+"ec8b83c30135",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-2/sb-174/": [
@@ -21496,7 +21516,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-106/": [
-"ec0678e33f70",
+"b74a67723d7a",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-107/": [
@@ -21524,7 +21544,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-135/": [
-"f213c974f0c4",
+"30164d28c7c2",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-151/": [
@@ -21600,7 +21620,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-277/": [
-"4a9db75e61ec",
+"f30e5422476a",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-40/": [
@@ -21636,7 +21656,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-3/dlhd-215/": [
-"4157aecb61fd",
+"60ea691315cc",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/dlhd-231/": [
@@ -21724,11 +21744,11 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-3/vtd-12/": [
-"3686c616c8fa",
+"41952b44319e",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/vtd-16/": [
-"860963b6b99f",
+"e838664241c0",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/vtd-19/": [
@@ -21760,7 +21780,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-3/vtd-74/": [
-"58a311104590",
+"67f8e9a35655",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/vtd5-33/": [
@@ -21776,7 +21796,7 @@
 "2026-12-24"
 ],
 "/can/vinhomes-ocean-park-3/vtd8-16/": [
-"40b6f2329441",
+"198a009c9e09",
 "2026-12-25"
 ],
 "/can/vinhomes-ocean-park-3/vtd8-30/": [
@@ -24380,12 +24400,12 @@
 "2026-12-19"
 ],
 "/du-an/The-Fullton-Regal/": [
-"f9e56fd040b9",
-"2026-12-23"
+"7b71e6f057f0",
+"2026-12-25"
 ],
 "/du-an/The-Fullton-Regal/tong-quan/": [
-"33fb4fac93db",
-"2026-12-24"
+"a9d4dc3db6ee",
+"2026-12-25"
 ],
 "/du-an/The-Magnolia/": [
 "4a13ec72670a",
