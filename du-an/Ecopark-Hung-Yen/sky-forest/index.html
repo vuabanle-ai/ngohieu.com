@@ -80,9 +80,9 @@ const tenTang = (t, f) => (TANG[t] || TANG.SF3)[f - 1] || TANG.SF3[f - 1];
 const so = v => String(v).replace('.', ',');
 const LOAI = l => l === 'Studio' ? 'Studio' : l.slice(0, 3);
 const apDung = (t, n) => 'tầng ' + n.t.map(f => tenTang(t, f)).join(', ');
-const HV = 4;
+const HV = 5;
 const H0 = await fetch('hinh-3d.json?v=' + HV).then(r => r.json());
-const P = await moTrang({ canh: { url: '/du-an/Ecopark-Hung-Yen/toan-khu-3d.json?v=10', bo: 'sky-forest' }, nha: '/du-an/Ecopark-Hung-Yen/nha-thap.json?v=2', matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/sky-forest.webp?v=2', rong: 45.59, tang: 6 } }, hinh: 'hinh-3d.json?v=' + HV, quy: null, dau: 'SF1', ten3d: 'Sa bàn 3D Sky Forest Ecopark: 3 tòa SF1, SF2, SF3 trên ảnh vệ tinh', tenTang,
+const P = await moTrang({ canh: { url: '/du-an/Ecopark-Hung-Yen/toan-khu-3d.json?v=11', bo: 'sky-forest' }, nha: '/du-an/Ecopark-Hung-Yen/nha-thap.json?v=2', matTien: { '*': { url: '/du-an/Ecopark-Hung-Yen/mat-tien/sky-forest.webp?v=2', rong: 45.59, tang: 6 } }, hinh: 'hinh-3d.json?v=' + HV, quy: null, dau: 'SF1', ten3d: 'Sa bàn 3D Sky Forest Ecopark: 3 tòa SF1, SF2, SF3 trên ảnh vệ tinh', tenTang,
  TEN: { SF1: 'Tòa SF1', SF2: 'Tòa SF2', SF3: 'Tòa SF3' }, goc: [.45, .6, -.8],
  ghiChu: 'Khung căn tách từ mặt bằng tầng chủ đầu tư; vị trí tòa khớp ảnh vệ tinh, chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: (t, f) => f <= 3 && (H0.toa[t].nhom || []).some(n => n.mb === 'kd' + f) ? 'Mã shop, diện tích (m²) chép đúng layout TMKD:' : 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',
