@@ -4584,5 +4584,7 @@ window.NN_ND = {
 "Bánh sinh nhật, bánh ngọt": ["Birthday cakes, pastries", "생일 케이크, 디저트 빵", "生日蛋糕、甜点", "バースデーケーキ、洋菓子"],
 "Cà phê, tráng miệng, brunch": ["Coffee, desserts, brunch", "커피, 디저트, 브런치", "咖啡、甜点、早午餐", "コーヒー、デザート、ブランチ"],
 "Đồ ăn Hàn nấu sẵn": ["Ready-made Korean food", "한국식 반찬·즉석 음식", "韩式熟食", "韓国のお惣菜"],
-"Hủ tiếu Nam Vang khô, cơm tấm, bún bò, bánh xèo, bún thịt nướng": ["Dry Nam Vang noodles, broken rice, bun bo (beef noodle soup), banh xeo (sizzling pancake), grilled pork vermicelli", "후띠유 남방 비빔, 껌떰, 분보, 반쎄오, 분팃느엉", "金边干粿条、碎米饭、牛肉米粉、越式煎饼、烤肉米线", "フーティウ・ナムヴァン（汁なし）、コムタム、ブンボー、バインセオ、ブンティットヌオン"]
+"Hủ tiếu Nam Vang khô, cơm tấm, bún bò, bánh xèo, bún thịt nướng": ["Dry Nam Vang noodles, broken rice, bun bo (beef noodle soup), banh xeo (sizzling pancake), grilled pork vermicelli", "후띠유 남방 비빔, 껌떰, 분보, 반쎄오, 분팃느엉", "金边干粿条、碎米饭、牛肉米粉、越式煎饼、烤肉米线", "フーティウ・ナムヴァン（汁なし）、コムタム、ブンボー、バインセオ、ブンティットヌオン"],
+"Bia, hải sản": ["Beer, seafood", "맥주, 해산물", "啤酒、海鲜", "ビール、シーフード"],
+"Bánh pía": ["Pia cakes (Vietnamese mooncake-style pastries)", "베트남 피아 케이크", "越南榴莲饼（pía饼）", "バインピア（ベトナムの焼き菓子）"],
 };

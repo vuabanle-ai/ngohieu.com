@@ -1,5 +1,27 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 25/12/2026
+
+- **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Times City 51 · Smart City 50 · Ocean Park 3: 49 · Royal City 40 · Ocean Park 1: 25 · Riverside 23 · D'Capitale 5 · Ecopark 4 · Ocean Park 2: 1 · Skylake 1 · Green Bay 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 15–16/12. Còn khoảng 470 quán đến hạn để lần sau. Google không chặn lần này.
+- **Cách làm:** đọc kết quả tìm kiếm của Google Maps (cùng dữ liệu trang hiển thị), nhận quán khớp tên và cách vị trí cũ dưới 150 m; quán đóng cửa vĩnh viễn đã mở trang quán đối chiếu ("Bị đóng vĩnh viễn").
+- **Kết quả:** 232 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 1 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 8 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (1, Ocean Park 3):** Kaisushi Grand World - Venice.
+- **Tạm nghỉ / mở lại:** 9 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City, Bareumi Skylake). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có. Thêm toạ độ cho Highlands Coffee – Sao Biển (Ocean Park 1).
+- **Thêm giờ mở cửa:** 0 (38 quán còn thiếu giờ thì Google cũng chưa ghi giờ) · **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (9 quán)
+- **Ocean Park 1 (3):** Oola (HD09 Hải Đăng); Caffee Trịnh (S2.12); Bánh mì Danica (S203).
+- **Marina (2):** Princess Beer Garden (cạnh cổng Vinmec); Nhà hàng Santorini Vinhomes Marina.
+- **Royal City (1):** Bonchon (B2-R6 Vincom Mega Mall). · **Riverside (1):** Bánh Pía Hải Sơn. · **Dragon Bay (1):** Bánh mì ngon (Quảng trường). · **Gardenia (1):** Gardenai Chay (SO10 A3).
+- Đã tìm ở 14 khu: Thăng Long, Cổ Loa, Nguyễn Chí Thanh, Green Bay, Metropolis, D'Capitale, Royal City, Riverside, Ocean Park 1, Marina, Dragon Bay, Skylake, Gardenia, Star City. Thăng Long: 3 quán trong khu (Bunny Cafe, Tiny Patio Cafe, MaiEcolife Bakery) Google đều ghi đóng cửa vĩnh viễn nên không thêm; quán ở Thăng Long Victory, Nam An Khánh là dự án khác.
+- **Không thêm:** Highlands SB22 Ocean Park, Boulangerie Riverside, Buffet Poseidon Skylake (đã có); KAFA Café PG1-28 Dragon Bay (cùng địa chỉ Cafe Đậm đã có); Tiệm Sen Đá Cafe Nhà Lá (66 Trần Danh Tuyên, không chắc trong khu); Highlands "Star City" (địa chỉ ở Trần Duy Hưng, Hà Nội, không phải Star City Thanh Hóa); PIECE BRICK, VICESCO, Geofoods, Vinamilk (không rõ là quán ăn).
+
+### Không xác định được trên Google (giữ nguyên, 8)
+- **Ocean Park 3 (4):** Highlands Coffee Bốn Mùa - The Venice (Google ra Highlands Vincom OCP2 cách 235 m), Kyoto Coffee & Tea, Lanute, Trà Vợt Chu Du.
+- **Riverside (2):** KaffirLime; SUMO Yakiniku Aeon Long Biên (Google ra SUMOGOYA Aeon Mall, ngoài khu). · **Royal City (1):** Nhà Hàng Quà Ngon (Google ra Quán Ăn Ngon cách 199 m). · **D'Capitale (1):** "Nhà hàng" (tên chung).
+
 ## Lần chạy 24/12/2026
 
 - **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Riverside 134 · Ocean Park 1: 47 · Ocean Park 3: 38 · Ecopark 24 · Ocean Park 2: 5 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 14–15/12. Còn khoảng 450 quán đến hạn (Times City, Smart City, Royal City, Central Park…) để lần sau. Google không chặn lần này.
