@@ -334,7 +334,8 @@ for (const [code, t, poly, zone, dt] of data.lots) {
       if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
       if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
   let tower = null; const CC = zone === 'TD' && CORNER.has(code);
-  if (CORNER.has(code) && !PRE.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.dx + (p[1] - cz) * k.dz);
+  // căn góc lô chữ nhật trên mặt bằng CĐT thì giữ nguyên chữ nhật, không vát thêm (lô CĐT vẽ vát đã có sẵn hình vát)
+  if (0 && CORNER.has(code) && !PRE.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.dx + (p[1] - cz) * k.dz);
     const ci = sc.indexOf(Math.max(...sc)), nb2 = [], N = base.length;
     const eMin = Math.min(...base.map((p, i) => Math.hypot(base[(i + 1) % N][0] - p[0], base[(i + 1) % N][1] - p[1])).filter(v => v > 1.5)), c = Math.min(3.2, eMin * .38);
     base.forEach((p, i) => { if (i !== ci) { nb2.push(p); return } const a = base[(i + N - 1) % N], b = base[(i + 1) % N], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
@@ -345,7 +346,8 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     top = CC ? base.map(p => [...p]) : inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
   const n = base.length; if (mau) MAUC.set(code, mau);
   const bk = (p, q, nx, nz) => quayLung(code, (p[0] + q[0]) / 2 + nx * 1.6 + W / 2, (p[1] + q[1]) / 2 + nz * 1.6 + H / 2);
-  if (tower && (zone !== 'TD' || (!PRE.has(code) && parseInt(code.split('-')[1]) % 2))) {   // căn góc: Hưng Thịnh tháp mái chóp đá xám đen; Thời Đại xen kẽ mái chóp tối / mái bằng như phối cảnh CĐT
+  // chóp mái căn góc đã tắt (anh Hiếu 25/12/2026: "mái khuyết"): chóp che mã căn, trên căn hẹp trông như mái bị cắt
+  if (0 && tower && (zone !== 'TD' || (!PRE.has(code) && parseInt(code.split('-')[1]) % 2))) {   // căn góc: Hưng Thịnh tháp mái chóp đá xám đen; Thời Đại xen kẽ mái chóp tối / mái bằng như phối cảnh CĐT
     const k = tower.k, pr = top.map(p => p[0] * k.dx + p[1] * k.dz), tp = clipHalf(top, k.dx, k.dz, Math.max(...pr) - ax.wid * .95, false);
     if (tp.length >= 3) TOWERS.push({ p: tp, y: h, hh: Math.min(3, ax.wid * .32) }) }
   // tường thân: chia theo bước cột; cạnh ngang lô (mặt tiền/mặt hậu) dùng mặt đứng, cạnh dọc dùng tường hồi
