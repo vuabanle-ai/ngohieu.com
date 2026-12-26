@@ -18,26 +18,16 @@ const TYPE = {
   P: { name: 'Biệt thự song lập', short: 'SL', h: 12.5, roof: 0xa59fd0 },
   K: { name: 'Biệt thự đơn lập', short: 'ĐL', h: 11.5, roof: 0xf07f9f }
 };
-<<<<<<< HEAD
 const WALL = new THREE.Color(0xfbf8f2), WHITE = new THREE.Color(0xffffff), AV = new THREE.Color(0x25b768), SD = new THREE.Color(0x8a8c90), CK = new THREE.Color(0xffe100), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
-=======
-const WALL = new THREE.Color(0xfbf8f2), WHITE = new THREE.Color(0xffffff), AV = new THREE.Color(0x25b768), SD = new THREE.Color(0x8a8c90), CK = new THREE.Color(0xf5a623), DIM = new THREE.Color(0xe4e2dc), SEL = new THREE.Color(0xe31b23);
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
-<<<<<<< HEAD
 const [data, quy, TSO] = await Promise.all([
   fetch(`lots-${KHU}.json?v=17`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   // thông số diện tích CĐT 25/12/2026 (HT A, Thời Đại đợt 1): [đợt, hình thức, DT đất, tổng DT sàn, DTXD tầng 1..5, tổng DTXD], chép đúng số in
   fetch('thong-so.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({}))
-=======
-const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=17`).then(r => r.json()),
-  fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
@@ -82,14 +72,9 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 const texs = []; let nTex = 0;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
-<<<<<<< HEAD
 data.meta.grounds = data.meta.grounds.filter(g => g.img !== 'nen-phan-khu-moi');   // nền phân khu mới (ảnh mờ) bỏ: nen-king-park nay vẽ từ TMB 12/12 đủ 6 phân khu
 for (const [gi, g] of data.meta.grounds.entries()) {
   const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=4`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
-=======
-for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=1`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -97,7 +82,6 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: .02 }));
   m.position.y = gi * .02; m.renderOrder = -10 + gi; scene.add(m);
 }
-<<<<<<< HEAD
 // ô nét cắt từ PDF vector CĐT (tools/king_park_net.py): chỉ nạp ô đang nhìn khi phóng to quá độ nét của ảnh nền
 const NET = { lop: [], o: new Map(), dang: 0, t: 0 };
 fetch('net/net.json?v=4').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
@@ -127,8 +111,6 @@ function netCapNhat(now) {
   if (NET.o.size > 150) [...NET.o].filter(([k]) => !can.has(k)).sort((a, b) => a[1].t - b[1].t).slice(0, NET.o.size - 120).forEach(([k, o]) => {
     if (o.m) { scene.remove(o.m); o.m.geometry.dispose(); o.m.material.map.dispose(); o.m.material.dispose() } NET.o.delete(k) });
 }
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 // ---------- lots: nhà theo kiến trúc tân cổ điển (theo phối cảnh CĐT) ----------
 // mặt đứng vẽ bằng canvas: mỗi cột atlas = 1 bước cột (bay); thân nhà + mái mansard xám đá có cửa sổ áp mái
 const ARCH = {   // số tầng thân (chưa tính tầng áp mái), chiều cao thân (m), cột atlas mặt tiền, bước cột (m)
@@ -352,12 +334,8 @@ for (const [code, t, poly, zone, dt] of data.lots) {
       if (hs.length >= 3) { base = hs; cx = 0; cz = 0; base.forEach(p => { cx += p[0]; cz += p[1] }); cx /= base.length; cz /= base.length }
       if (gd.length >= 3) GARDENS.push({ p: gd, gx: k.gx, gz: k.gz, cut: cut - .25 }) } }
   let tower = null; const CC = zone === 'TD' && CORNER.has(code);
-<<<<<<< HEAD
   // căn góc lô chữ nhật trên mặt bằng CĐT thì giữ nguyên chữ nhật, không vát thêm (lô CĐT vẽ vát đã có sẵn hình vát)
   if (0 && CORNER.has(code) && !PRE.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.dx + (p[1] - cz) * k.dz);
-=======
-  if (CORNER.has(code) && !PRE.has(code) && base.length >= 4 && base.length <= 8) { const k = CORNER.get(code), sc = base.map(p => (p[0] - cx) * k.dx + (p[1] - cz) * k.dz);
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     const ci = sc.indexOf(Math.max(...sc)), nb2 = [], N = base.length;
     const eMin = Math.min(...base.map((p, i) => Math.hypot(base[(i + 1) % N][0] - p[0], base[(i + 1) % N][1] - p[1])).filter(v => v > 1.5)), c = Math.min(3.2, eMin * .38);
     base.forEach((p, i) => { if (i !== ci) { nb2.push(p); return } const a = base[(i + N - 1) % N], b = base[(i + 1) % N], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
@@ -368,12 +346,8 @@ for (const [code, t, poly, zone, dt] of data.lots) {
     top = CC ? base.map(p => [...p]) : inset(base, base.map((p, i) => isFront(p, base[(i + 1) % base.length]) ? MIN : 0)), h = hb + (A.man || MAN), vb = hb / h;
   const n = base.length; if (mau) MAUC.set(code, mau);
   const bk = (p, q, nx, nz) => quayLung(code, (p[0] + q[0]) / 2 + nx * 1.6 + W / 2, (p[1] + q[1]) / 2 + nz * 1.6 + H / 2);
-<<<<<<< HEAD
   // chóp mái căn góc đã tắt (anh Hiếu 25/12/2026: "mái khuyết"): chóp che mã căn, trên căn hẹp trông như mái bị cắt
   if (0 && tower && (zone !== 'TD' || (!PRE.has(code) && parseInt(code.split('-')[1]) % 2))) {   // căn góc: Hưng Thịnh tháp mái chóp đá xám đen; Thời Đại xen kẽ mái chóp tối / mái bằng như phối cảnh CĐT
-=======
-  if (tower && (zone !== 'TD' || (!PRE.has(code) && parseInt(code.split('-')[1]) % 2))) {   // căn góc: Hưng Thịnh tháp mái chóp đá xám đen; Thời Đại xen kẽ mái chóp tối / mái bằng như phối cảnh CĐT
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     const k = tower.k, pr = top.map(p => p[0] * k.dx + p[1] * k.dz), tp = clipHalf(top, k.dx, k.dz, Math.max(...pr) - ax.wid * .95, false);
     if (tp.length >= 3) TOWERS.push({ p: tp, y: h, hh: Math.min(3, ax.wid * .32) }) }
   // tường thân: chia theo bước cột; cạnh ngang lô (mặt tiền/mặt hậu) dùng mặt đứng, cạnh dọc dùng tường hồi
@@ -454,11 +428,7 @@ if (data.meta.qh?.length) {
   scene.add(ONLY3D[ONLY3D.push(new THREE.LineSegments(new THREE.EdgesGeometry(qhGeo, 30), new THREE.LineBasicMaterial({ color: 0x5b5146, transparent: true, opacity: .3 }))) - 1]);
 }
 function paintQH() { if (!qhGeo) return; const cA = qhGeo.attributes.color, nA = qhGeo.attributes.normal;
-<<<<<<< HEAD
   for (const q of QH) { const r = new THREE.Color(TYPE[q.t].roof);
-=======
-  for (const q of QH) { const r = mode === 'mo-ban' ? DIM : new THREE.Color(TYPE[q.t].roof);
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     for (let k = q.s; k < q.s + q.n; k++) { const c = nA.getY(k) > .99 ? r : WHITE; cA.setXYZ(k, c.r, c.g, c.b) } }
   cA.needsUpdate = true }
 $('nLots').textContent = VN(lots.length) + ' căn';
@@ -468,21 +438,13 @@ let mode = (Object.keys(AVL).length + Object.keys(SOLD).length) ? 'mo-ban' : 'kt
 const ROOF_TD = new THREE.Color(0xd8cdbb), ROOF_HT = new THREE.Color(0xc9bba6);
 function roofCol(L) {
   if (L.i === sel) return SEL;
-<<<<<<< HEAD
   if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : new THREE.Color(TYPE[L.t].roof);   // căn chưa lên bảng hàng giữ màu loại căn của CĐT
-=======
-  if (mode === 'mo-ban') return L.av ? AV : L.sd ? SD : L.ck ? CK : DIM;
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   if (mode === 'kt') return new THREE.Color(TYPE[L.t].roof);   // giữ mặt tiền kiến trúc, mái tô màu loại căn theo mặt bằng CĐT (liền kề vàng · shop xanh · song lập tím · đơn lập hồng)
   if (L.sd) return SD;
   return new THREE.Color(TYPE[L.t].roof);
 }
 function paint(L) {
-<<<<<<< HEAD
   const r = roofCol(L), w = L.i === sel ? SEL : WHITE;
-=======
-  const r = roofCol(L), w = L.i === sel ? SEL : (mode === 'mo-ban' && !L.av && !L.ck ? DIM : WHITE);
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   const hv = L.i === hov ? 1.12 : 1;
   for (let k = L.start; k < L.start + L.n; k++) {
     const c = normals.getY(k) > .99 ? r : w;
@@ -533,24 +495,15 @@ function atlas(list, CW, CH, linesOf, cdt) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
     const t = new THREE.CanvasTexture(cn); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-<<<<<<< HEAD
     m.renderOrder = 2; m.userData.cdt = cdt === true; m.userData.mb2 = cdt === 'mb2'; scene.add(m); roofMeshes.push(m);
   }
 }
 function drawRoofs() {
   roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose() }); roofMeshes.length = 0;
-=======
-    m.renderOrder = 2; m.userData.cdt = !!cdt; scene.add(m); roofMeshes.push(m);
-  }
-}
-function drawRoofs() {
-  roofMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose() }); roofMeshes.length = 0;
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   const priced = mode === 'mo-ban' ? lots.filter(L => L.av && tttd(AVL[L.code])) : [];
   const ps = new Set(priced);
   // mã căn + diện tích đất ngay bên dưới cho dễ nhìn
   const dtTxt = L => { const v = AVL[L.code]?.dt || L.dt; return v ? (+v).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' : '' };
-<<<<<<< HEAD
   const LB = L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] };
   const CDT = L => true;   // mặt bằng 2D: TMB 12/12 của CĐT in sẵn mã căn, diện tích cả 6 phân khu nên không in đè
   atlas(lots.filter(L => !ps.has(L) && CDT(L)), 128, 64, LB, true);
@@ -595,33 +548,15 @@ const AN = (quy.an || []).map(a => ({ n: 1, ...a, ds: a.lo.map(c => byCode.get(c
     a.m = D[Math.max(0, Math.min(D.length - 1, Math.round(t)))]; a.o = { cx: A.cx + (B.cx - A.cx) * f, cz: A.cz + (B.cz - A.cz) * f } });
   for (const [v, phang, mo] of [[n2, true, .38], [n3, false, .5], [v2, true, 1], [v3, false, 1]]) { if (!v.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: mo < 1 ? 0x22c55e : 0x0b9f4a, opacity: mo, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = mo < 1 ? 2 : 3; m.userData.phang = phang; m.visible = false; scene.add(m); anVien.push(m) } }
-=======
-  const LB = L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L), g = GIA_LO.get(L.code); if (g) return [[L.code, c, .2, .3], [d, '#5a4a36', .48, .22], [ty2(g[3]) + '–' + ty2(g[4]) + ' tỷ', '#b3261e', .78, .26]]; return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] };
-  const CDT = L => L.zone === 'TD' || L.zone === 'HT';   // mặt bằng 2D: phân khu đã có bản vẽ CĐT ghi mã căn thì không in đè
-  atlas(lots.filter(L => !ps.has(L) && CDT(L)), 128, 64, LB, true);
-  atlas(lots.filter(L => !ps.has(L) && !CDT(L)), 128, 64, LB);
-  if (0) atlas([], 128, 64, L => { const c = L.sd ? '#3d3f44' : '#1c1d21', d = dtTxt(L); return d ? [[L.code, c, .32, .4], [d, '#5a4a36', .74, .32]] : [[L.code, c, .5, .42]] });
-  // căn còn hàng: mã căn + ô đỏ giá TTTĐ
-  atlas(priced, 256, 84, L => [[L.code + (dtTxt(L) ? ' · ' + dtTxt(L) : ''), '#1c1d21', .28, .44], [ty(tttd(AVL[L.code])), '#fff', .74, .4]]);
-}
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 // ---------- biển giá nổi trên căn (như sa bàn Phố Hiến): nền trắng, viền đỏ, số giá to ----------
 const badges = [];
 { const stickR = new THREE.MeshBasicMaterial({ color: 0xd7261e }), stickY = new THREE.MeshBasicMaterial({ color: 0xf2b705 });
   const stickG = new THREE.CylinderGeometry(.35, .35, 1, 6);
-<<<<<<< HEAD
   for (const { L, a } of [...lots.map(L => ({ L })), ...AN.filter(a => a.m).map(a => ({ L: a.m, a }))]) {
     const q = a ? null : AVL[L.code] || CHK[L.code], gia = a ? a.gia : q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
     if (!gia || (!a && SOLD[L.code])) continue;
     const chk = !a && !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
     const t = (gia / 1e9).toFixed(2).replace('.', ',') + (a?.n > 1 ? ' ×' + a.n : '');
-=======
-  for (const L of lots) {
-    const q = AVL[L.code] || CHK[L.code], gia = q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
-    if (!gia || SOLD[L.code]) continue;
-    const chk = !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
-    const t = (gia / 1e9).toFixed(2).replace('.', ',');
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 22;
     g.beginPath(); g.roundRect(14, 14, 484, 172, 86); g.fill(); g.stroke();
     let px = 118; g.font = `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
@@ -631,17 +566,12 @@ const badges = [];
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
     sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
-<<<<<<< HEAD
     badges.push({ sp, st, L, a, o: a?.o || L });
-=======
-    badges.push({ sp, st, L });
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   }
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
   const w = Math.max(14, Math.min(170, (d < 700 ? d : Math.sqrt(700 * d)) * .045)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
-<<<<<<< HEAD
   const show = d < 6500;
   for (const m of anVien) m.visible = m.userData.phang === FLAT;
   for (const b of badges) {
@@ -657,15 +587,6 @@ function placeBadges() {
     v.copy(b.sp.position).project(camera); const x = v.x, y = v.y;
     v.copy(b.sp.position).addScaledVector(ph, w / 2).addScaledVector(up, h / 2).project(camera); const hw = Math.abs(v.x - x) * 1.08, hh = Math.abs(v.y - y) * 1.1;
     if (da.some(q => Math.abs(q[0] - x) < q[2] + hw && Math.abs(q[1] - y) < q[3] + hh)) { b.sp.visible = false; b.st.visible = false } else da.push([x, y, hw, hh]) }
-=======
-  const show = d < 6500 && mode === 'mo-ban';
-  for (const b of badges) {
-    const vis = show && !SOLD[b.L.code]; b.sp.visible = vis; b.st.visible = vis && !FLAT;
-    if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
-    b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, b.L.h + lift / 2, b.L.cz);
-  }
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 }
 
 
@@ -763,7 +684,6 @@ function updateCars(dt) {
 }
 updateCars(0);
 
-<<<<<<< HEAD
 // Giá dự kiến theo dãy đã gỡ hết (anh Hiếu yêu cầu 26/12/2026): chỉ hiện giá căn có trên bảng hàng.
 // hướng mặt trước của lô (phía lòng đường): ngược phía dãy lưng; sau = nửa chiều sâu lô
 function matTruoc(c) { if (c._mt) return c._mt; const ax = c.ax, nb = lots.filter(L => L.pre !== c.pre && Math.abs(L.cx - c.cx) < 25 && Math.abs(L.cz - c.cz) < 25 && Math.hypot(L.cx - c.cx, L.cz - c.cz) < 25);
@@ -793,31 +713,11 @@ const CC_TOA = [[[1713.3,1580.0],[1713.3,1608.7],[1713.3,1608.7],[1713.3,1625.7]
     m.visible = r.visible = e.visible = !FLAT });
 }
 
-=======
-// ---------- giá dự kiến theo dãy (bảng giá dự kiến 12/2026: gồm VAT, chưa KPBT, tiến độ chuẩn; không gồm căn góc, áp góc, xẻ khe) ----------
-const GIA_DK = [[['TD5', 'TD6', 'TD7'], 'Y', 60, 6.57, 6.75, 'Giãn xây', '5×12 m'], [['TD7'], 'Y', 72, 7.92, 7.99, 'Giãn xây', '6×12 m'],
-  [['TD9'], 'S', 60, 7.03, 7.10, 'Giãn xây', '5×12 m'], [['TD10'], 'S', 60, 7.48, 7.55, 'Giãn xây', '5×12 m'], [['DLTH'], 'S', 72, 9.64, 9.74, 'Giãn xây', '6×12 m'],
-  [['TD4'], 'S', 74, 8.96, 9.06, 'Giãn xây', '5×14,8 m'], [['HT1', 'HT2', 'HT3'], 'Y', 60, 6.89, 7.32, 'Xây thô', '5×12 m'], [['HT4'], 'Y', 60, 7.57, 7.94, 'Xây thô', '5×12 m'],
-  [['HT6'], 'Y', 72, 8.61, 8.73, 'Xây thô', '6×12 m'], [['HT5'], 'S', 72, 9.00, 9.12, 'Xây thô', '6×12 m'], [['HT6'], 'Y', 96, 11.21, 11.34, 'Xây thô', '6×16 m'],
-  [['HT7'], 'Y', 108, 12.32, 12.46, 'Xây thô', '9×12 m'], [['HT'], 'S', 91.5, 12.28, 12.53, 'Xây thô', '6×12,25 m'], [['DLTH'], 'S', 108, 14.56, 15.12, 'Xây thô', '6×18 m']];
-const ty2 = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const GIA_LO = new Map(), GIA_NHOM = new Map();
-for (const L of lots) { if (CORNER.has(L.code) || KHE.has(L.code) || PRE.has(L.code)) continue;
-  const g = GIA_DK.find(([ds, t, dt]) => ds.includes(L.pre) && t === L.t && +L.dt === dt); if (!g) continue;
-  GIA_LO.set(L.code, g); const k = L.pre + '|' + g[2]; if (!GIA_NHOM.has(k)) GIA_NHOM.set(k, { g, ds: [] }); GIA_NHOM.get(k).ds.push(L) }
-// đặt thẻ giá ở 3/4 dãy (lệch khỏi tên đường in giữa bản vẽ)
-let gi = 0; for (const o of GIA_NHOM.values()) { const q = [.2, .55, .85][gi++ % 3], ds = o.ds.sort((a, b) => +a.code.split('-')[1] - +b.code.split('-')[1]), n = ds.length, p = ds.slice(Math.floor(n * (q - .05)), Math.max(Math.floor(n * (q - .05)) + 1, Math.ceil(n * (q + .05))));
-  o.x = p.reduce((s, L) => s + L.cx, 0); o.z = p.reduce((s, L) => s + L.cz, 0); o.n = p.length }
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 // ---------- labels ----------
 const lbBox = $('labels'); const labels = [];
 function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
   const el = document.createElement('div'); el.className = 'lb ' + cls; el.textContent = text; lbBox.appendChild(el);
-<<<<<<< HEAD
   labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls), d2: cls === 'gia', ti: cls === 'ti' }); return el;
-=======
-  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls), d2: cls === 'gia' }); return el;
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 }
 // nhãn dãy (tiền tố) tại tâm nhóm
 const groups = new Map();
@@ -826,35 +726,22 @@ for (const [pre, g] of groups) if (g.n >= 3) addLabel('day', pre, g.x / g.n, 22,
 const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138], ['Pearl Park', 642, 980], ['Emerald Boulevard', 1392, 937], ['Vinpearl Legend Lux Làng Vân', 1658, 875], ['Hệ thống trường học', 1755, 790], ['Sunlight Park', 1850, 600]];
 // toạ độ tiện ích theo ảnh nền 2048px -> mét
 const k2m = W / 2048;
-<<<<<<< HEAD
 // tiện ích: chỉ ghi tên chữ nhỏ, KHÔNG dùng ô số đỏ (anh Hiếu yêu cầu 26/12/2026); tên riêng xếp trước, tên chung (thương mại, vườn nội khu) xếp sau để nhường chỗ
 { const uu = t => /^(Sân Golf|Công viên|Phòng khám|Nhà dân ca)/i.test(t) ? 0 : /^Vườn (?!chủ đề)/.test(t) ? 1 : /^(Trường|Trung tâm)/.test(t) ? 2 : 3;
   for (const [, t, x, z] of (data.meta.pins || []).filter(p => !(p[2] > 1900 && p[2] < 2300 && p[3] > 1980)).sort((a, b) => uu(a[1]) - uu(b[1]))) addLabel('ti', t, X(x), 6, Z(z) + (/^Sân Golf/.test(t) ? 78 : 25), 0, uu(t) ? uu(t) > 2 ? 1500 : 3200 : 9000) }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
-=======
-for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n, X(x), 26, Z(z), 0, 9000); el.dataset.t = t; el.title = t;
-  if (/^(Vườn (?!chủ đề)|Phòng khám|Nhà dân ca|Công viên)/.test(t)) addLabel('sign', t, X(x), 30, Z(z) - 14, 0, 1400);
-  el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
-for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
-for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
-for (const { g, x, z, n } of GIA_NHOM.values()) addLabel('gia', `${g[2].toLocaleString('vi-VN')} m² · ${ty2(g[3])} – ${ty2(g[4])} tỷ`, x / n, 30, z / n, 0, 1100);
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · sắp mở bán', X(x), 40, Z(z), 300, 30000);
 
 const v = new THREE.Vector3();
 function placeLabels() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
-<<<<<<< HEAD
   lbBox.style.setProperty('--ti', Math.max(8, Math.min(11.5, 11.5 - (d - 700) / 700)).toFixed(1) + 'px');   // nhìn xa thì chữ nhỏ lại
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   for (const o of labels) {
     v.copy(o.p).project(camera);
     const vis = !(FLAT && o.d3) && !(!FLAT && o.d2) && v.z < 1 && d >= o.minD && d <= o.maxD && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     o.el.style.display = vis ? '' : 'none';
     if (vis) o.el.style.transform = `translate(-50%,-50%) translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px)`;
-<<<<<<< HEAD
     o.sx = (v.x + 1) / 2 * w; o.sy = (1 - v.y) / 2 * h; o.vis = vis;
   }
   // thẻ giá dãy không được đè lên ô giá căn, tên đường hay thẻ giá khác: chồng thì ẩn bớt
@@ -866,9 +753,6 @@ function placeLabels() {
   const cham = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   for (const o of labels) if (o.vis && (o.d2 || o.ti)) { const r = o.el.getBoundingClientRect(), q = [o.sx - r.width / 2 - 3, o.sy - r.height / 2 - 3, o.sx + r.width / 2 + 3, o.sy + r.height / 2 + 3];
     if (vat.some(b => cham(q, b))) o.el.style.display = 'none'; else vat.push(q) }
-=======
-  }
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 
 }
 
@@ -940,7 +824,6 @@ function select(L, fly) {
   const rows = [['Dự án', duAn(L.zone)], ['Phân khu', ZNAME[L.zone] || L.zone], ['Dãy', L.pre], ['Loại hình', lo]];
   if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · ${MAUC.has(L.code) ? MAUINFO[MAUC.get(L.code)][0] : 'mẫu ' + arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
-<<<<<<< HEAD
   for (const a of AN) if (a.lo.includes(L.code)) rows.push(['Đang có trong cụm này', `<b style="color:var(--mr)">${a.ten} · ${a.gia_tron ? ty3(a.gia) : VN(a.gia)}</b><br><small style="font-weight:400">Gồm VAT, chưa KPBT · ${a.tcbg} · ${a.dt} m²${a.dtxd ? ' · sàn ' + a.dtxd + ' m²' : ''}. Là ${a.n} trong ${a.ds.length} căn ${a.lo.join(', ')}; hỏi admin để biết đúng số căn</small>`]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   const ts = TSO[L.code];
@@ -949,12 +832,6 @@ function select(L, fly) {
     if (ts[9] !== ts[3]) rows.push(['Tổng DT xây dựng', ts[9] + ' m² <small style="font-weight:400">(bảng CĐT ghi khác cột Tổng DT sàn)</small>']);
     rows.push(['Nguồn thông số', `<small style="font-weight:400">Bảng thông số diện tích CĐT 25/12/2026 (${ts[0] === 'HT-A' ? 'Hưng Thịnh A' : 'Thời Đại đợt 1'})</small>`]) }
   else if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
-=======
-  if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
-  { const g = GIA_LO.get(L.code); if (g && !AVL[L.code]) rows.push(['Giá dự kiến', `<b style="color:var(--mr)">${ty2(g[3])} – ${ty2(g[4])} tỷ</b>`], ['Bàn giao · mặt tiền', `${g[5]} · ${g[6]}`], ['Ghi chú giá', '<small style="font-weight:400">Giá dự kiến tham khảo, gồm VAT, chưa KPBT, tiến độ thanh toán chuẩn; giá chính thức theo bảng giá CĐT</small>']);
-    else if (!AVL[L.code] && (CORNER.has(L.code) || KHE.has(L.code) || PRE.has(L.code)) && (L.zone === 'TD' || L.zone === 'HT')) rows.push(['Giá dự kiến', '<small style="font-weight:400">Căn đặc biệt (góc, áp góc, xẻ khe): giá riêng theo bảng giá CĐT</small>']) }
-  if (q?.dtxd) rows.push(['DT xây dựng', q.dtxd + ' m²']);
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   if (q?.so_tang) rows.push(['Số tầng', q.so_tang]);
   if (q?.mat_tien) rows.push(['Mặt tiền', q.mat_tien + ' m']);
   if (q?.tcbg) rows.push(['Tiêu chuẩn bàn giao', q.tcbg]);
@@ -963,11 +840,7 @@ function select(L, fly) {
   const bg = q?.bg || {}, d = n => n ? VN(n) : '–';
   if (q?.gia || Object.keys(bg).length) {
     html += `<dt class="h">Bảng giá</dt><dd class="h">${sd ? 'giá lúc mở bán' : 'đ, tạm tính'}</dd>`;
-<<<<<<< HEAD
     const P = [[q.gia_tron ? 'Tổng giá gồm VAT, chưa KPBT (làm tròn)' : q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Thanh toán theo tiến độ', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], [q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Giá gồm VAT & KPBT (niêm yết)', q.chua_kpbt && tttd(q) === q.gia ? 0 : q.gia], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
-=======
-    const P = [[q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Thanh toán theo tiến độ', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], [q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Giá gồm VAT & KPBT (niêm yết)', q.chua_kpbt && tttd(q) === q.gia ? 0 : q.gia], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
       ['Đơn giá / m² đất', bg.don_gia], ['Tổng tiền xây', bg.tong_xay], ['Tổng tiền đất', bg.tong_dat],
       ['Thanh toán sớm', bg.tts], ['Giá vay', bg.vay]];
     for (const [a, v, c] of P) if (v) html += `<dt>${a}</dt><dd${c ? ' class="big"' : ''}>${d(v)}</dd>`;
@@ -1083,13 +956,8 @@ $('srch').onsubmit = e => {
 };
 const avl = Object.entries(AVL).sort((a, b) => (tttd(a[1]) || 9e15) - (tttd(b[1]) || 9e15));
 const onMap = avl.filter(([c]) => byCode.has(c)), off = [...Object.keys(AVL), ...Object.keys(CHK), ...Object.keys(SOLD)].filter(c => !byCode.has(c)).map(c => [c]);
-<<<<<<< HEAD
 $('quyN').textContent = onMap.length + AN.reduce((s, a) => s + a.n, 0); $('quyD').textContent = quy.updated || '';
 $('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('') + AN.map(a => `<li><button data-c="${a.m?.code || ''}"><b>${a.ten}${a.n > 1 ? ' ×' + a.n : ''}</b><span>${a.loai || 'Biệt thự'} · ${a.dt} m²</span><em>${ty(a.gia)}</em></button></li>`).join('');
-=======
-$('quyN').textContent = onMap.length; $('quyD').textContent = quy.updated || '';
-$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('');
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 const ckl = Object.entries(CHK).filter(([c]) => byCode.has(c));
 $('ckN').textContent = ckl.length;
 $('chk').innerHTML = ckl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="o">${q.gia ? ty(q.gia) : 'check'}</em></button></li>`).join('');
@@ -1099,20 +967,12 @@ $('sdN').textContent = sdl.length;
 $('sold').innerHTML = sdl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="g">Đã bán</em></button></li>`).join('');
 $('sold').onclick = e => { const b = e.target.closest('button'); if (b) select(byCode.get(b.dataset.c), true) };
 if (off.length) { $('nopos').hidden = false; $('nopos').textContent = 'Chưa định vị trên sa bàn: ' + off.map(x => x[0]).join(', ') + '.' }
-<<<<<<< HEAD
 $('quy').onclick = e => { const b = e.target.closest('button'); if (b?.dataset.c) select(byCode.get(b.dataset.c), true) };
-=======
-$('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(byCode.get(b.dataset.c), true) };
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 
 // ---------- legend ----------
 function legend() {
   const items = mode === 'mo-ban'
-<<<<<<< HEAD
     ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], ...(AN.length ? [['#fff;box-shadow:inset 0 0 0 3px #0b9f4a', 'Còn hàng, chưa rõ mã (bôi cả đoạn)', AN.reduce((s, a) => s + a.n, 0)]] : []), ['linear-gradient(90deg,' + new THREE.Color(TYPE.Y.roof).getStyle() + ' 50%,' + new THREE.Color(TYPE.S.roof).getStyle() + ' 50%)', 'Chưa có trên bảng hàng (màu loại căn CĐT)', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
-=======
-    ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], [DIM.getStyle(), 'Chưa có trên bảng hàng', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
@@ -1145,15 +1005,9 @@ renderer.setAnimationLoop(t => {
   controls.update();
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = !FLAT && edges.material.opacity > .01 }
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on && !FLAT;
-<<<<<<< HEAD
     { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = m.userData.mb2 ? FLAT : showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
   netCapNhat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
-=======
-    { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
-    const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
-  placeBadges(); renderer.render(scene, camera); placeLabels();
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);

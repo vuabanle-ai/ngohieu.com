@@ -2,10 +2,7 @@ import '/assets/tim-thong-minh.js?v=2';
 // Danh mục dự án hiển thị trên choduan.com. Sửa/thêm dự án tại đây.
 // type: 'thap' (thấp tầng) | 'cao' (cao tầng) | 'ca-hai'; tags: 'hot' | 'moi' | 'sap-mo-ban' | 'chuyen-nhuong'; saban: đường dẫn sa bàn 3D nếu có
 // Trang chủ: dự án có tag 'sap-mo-ban' nằm ở hàng "Dự án sắp mở bán"; nếu có quy (file quỹ hàng) và quỹ đã có căn thì tự chuyển sang "Dự án đang bán"; tag 'chuyen-nhuong' nằm ở hàng "Dự án hàng chuyển nhượng"
-<<<<<<< HEAD
 // mb:'2026-12-25' = ngày mở bán = ngày đầu tiên có quỹ căn (tools/the_trang_chu.js tự ghi): trong 1 tháng kể từ ngày này dự án nằm ở khung nổi bật "Dự án mới mở bán", hết hạn tự về "Dự án đang bán"
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 // Dự án chưa có sa bàn và chưa có ảnh thì KHÔNG hiện trên web (anh Hiếu yêu cầu 16/12/2026). Thêm saban hoặc img vào dòng dự án là tự hiện lại.
 // goi: tên gọi quen thuộc khác của dự án (nhiều tên thì cách nhau dấu phẩy), hiện dưới tên dự án và gõ vào ô tìm kiếm là ra
 export const TAT_CA = [
@@ -36,11 +33,7 @@ export const TAT_CA = [
  {id:'green-paradise',name:'Vinhomes Green Paradise Cần Giờ',dev:'Vinhomes',area:'Cần Giờ, TP. Hồ Chí Minh',tk:'VHCG, VHGP',type:'thap',tags:['hot','moi'],img:'/du-an/Vinhomes-Green-Paradise-Can-Gio/anh-can-gio.jpg',saban:'/du-an/Vinhomes-Green-Paradise-Can-Gio/',note:'Khu A Vịnh Tiên và Khu B Vịnh Ngọc trên một sa bàn · mã từng căn · quỹ căn đại lý tự cập nhật'},
  {id:'global-centre',name:'Vinhomes Global Centre',dev:'Vinhomes',area:'Ngọc Hồi, Thường Tín, Thanh Oai, Hà Nội',type:'ca-hai',tags:['hot','sap-mo-ban'],quy:'/du-an/Vinhomes-Global-Centre/quy-hang.json',img:'/du-an/Vinhomes-Global-Centre/anh-global-centre.jpg',saban:'/du-an/Vinhomes-Global-Centre/',note:'Vinhomes Olympic cũ · 9.139 ha phía Nam Hà Nội · sa bàn 4 phân khu A, B, C, D trên ảnh vệ tinh · sân vận động 135.000 chỗ'},
  {id:'saigon-park',name:'Vinhomes Saigon Park',dev:'Vinhomes',area:'Xuân Thới Sơn, Hóc Môn, TP. Hồ Chí Minh',type:'thap',tags:['hot','moi'],quy:'/du-an/Vinhomes-Saigon-Park/quy-hang.json',img:'/du-an/Vinhomes-Saigon-Park/anh-saigon-park.jpg',saban:'/du-an/Vinhomes-Saigon-Park/',note:'Đang mở bán · 5.347 căn Khu 1 Ivy Park & Khu 2 Global Park có mã, diện tích, bàn giao từng căn · quỹ căn tự cập nhật'},
-<<<<<<< HEAD
  {id:'king-park',mb:'2026-12-25',name:'Vinhomes King Park',dev:'Vinhomes',area:'Kinh Bắc, Bắc Ninh',tk:'VHKP, Vin Bắc Ninh',type:'thap',tags:['hot','moi'],quy:'/du-an/Vinhomes-King-Park/quy-hang.json',img:'/du-an/Vinhomes-King-Park/anh-king-park.jpg',saban:'/du-an/Vinhomes-King-Park/',note:'268,8ha, sân golf 90ha · 1.210 căn Thời Đại & Hưng Thịnh có mã từng căn trên sa bàn'},
-=======
- {id:'king-park',name:'Vinhomes King Park',dev:'Vinhomes',area:'Kinh Bắc, Bắc Ninh',tk:'VHKP, Vin Bắc Ninh',type:'thap',tags:['hot','moi'],quy:'/du-an/Vinhomes-King-Park/quy-hang.json',img:'/du-an/Vinhomes-King-Park/anh-king-park.jpg',saban:'/du-an/Vinhomes-King-Park/',note:'268,8ha, sân golf 90ha · 1.210 căn Thời Đại & Hưng Thịnh có mã từng căn trên sa bàn'},
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
  {id:'alumi-city',name:'Alumi – Căn hộ Alluvia City',dev:'Xuân Cầu Holding',area:'Văn Giang, Hưng Yên',type:'cao',tags:['hot','moi'],quy:'/du-an/Alluvia-City/quy-hang-alumi.json',img:'/du-an/Alluvia-City/pc/alumi-toan-canh.jpg',saban:'/du-an/Alumi/',note:'Đang mở bán · sa bàn 3D 7 tòa 39 tầng, bảng hàng tầng × căn và mặt bằng tầng từng tòa, quỹ căn tự cập nhật'},
  {id:'alluvia-city',name:'Alluvia City – Alluvia Onsen',dev:'Xuân Cầu Holding',area:'Văn Giang, Hưng Yên',type:'thap',tags:['hot','moi'],quy:'/du-an/Alluvia-City/quy-hang.json',img:'/du-an/Alluvia-City/anh-alluvia.jpg',saban:'/du-an/Alluvia-City/',note:'Đang mở bán · sa bàn 3D phân khu Onsen 50ha (719 căn thấp tầng) + 7 tòa căn hộ Alumi, quỹ căn hộ tự cập nhật'},
  {id:'hai-van-bay',name:'Vinhomes Hải Vân Bay',dev:'Vinhomes',area:'Đà Nẵng',tk:'HVB, Làng Vân',type:'thap',tags:['moi'],img:'/du-an/Vinhomes-Hai-Van-Bay/anh-dao-ngoc.jpg',saban:'/du-an/Vinhomes-Hai-Van-Bay/',note:'Đảo Ngọc (2.303 căn), Vịnh Mây (457 căn) và Bạch Vân (2.518 căn) có mã từng căn trên sa bàn'},
@@ -72,11 +65,7 @@ export const TAT_CA = [
  {id:'harbor-skyline',name:'The Harbor Skyline Vũ Yên',dev:'MIK Group',area:'Vũ Yên, Hải Phòng',type:'cao',tags:[]},
  {id:'imperia-ocean-city',name:'The Parkland – Imperia Ocean City',dev:'MIK Group',area:'Vinhomes Ocean Park 2, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/The-Parkland/anh-the-parkland.jpg',saban:'/du-an/The-Parkland/',note:'8 tòa P1, P2, P3, P5, P6, P8, M1, M3 · bảng tầng từng căn, giá, hướng, view · layout tầng điển hình · quỹ căn tự cập nhật'},
  {id:'le-phenix-sapa',name:'Le Phénix Sapa',dev:'Eco Holdings',area:'Đèo Ô Quý Hồ, P. Sa Pa, Lào Cai',type:'thap',tags:['hot','sap-mo-ban'],img:'/du-an/Le-Phenix-Sapa/anh-le-phenix-sapa.jpg',saban:'/du-an/Le-Phenix-Sapa/',note:'29,39 ha · 294 Villa, 152 TownVilla, sở hữu lâu dài · sa bàn phân khu La Porte 91 căn từng mã · vận hành Eco Signature'},
-<<<<<<< HEAD
  {id:'gamuda-central-park',mb:'2026-12-25',name:'Gamuda Central Park – Gamuda City',dev:'Gamuda Land',area:'Gamuda City, P. Yên Sở, Hà Nội',type:'cao',tags:['hot','moi'],img:'/du-an/Gamuda-Central-Park/anh-gamuda-central-park.jpg',saban:'/du-an/Gamuda-Central-Park/',note:'Đang bán tháp Brighton, đã nhập quỹ căn – 928 căn Studio đến 3PN, 3 cánh B1·B2·B3 · sa bàn 3D, bảng tầng từng căn · giá từ 92 tr/m² · CSBH 5 phương án'},
-=======
- {id:'gamuda-central-park',name:'Gamuda Central Park – Gamuda City',dev:'Gamuda Land',area:'Gamuda City, P. Yên Sở, Hà Nội',type:'cao',tags:['hot','sap-mo-ban'],img:'/du-an/Gamuda-Central-Park/anh-gamuda-central-park.jpg',saban:'/du-an/Gamuda-Central-Park/',note:'Tháp Brighton – 928 căn Studio đến 3PN, 3 cánh B1·B2·B3 · sa bàn 3D, bảng tầng từng căn · giá từ 92 tr/m² · CSBH 5 phương án'},
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
  {id:'maison-privee',name:'Maison Privée',dev:'CapitaLand',area:'Tây Hồ Tây, Hà Nội',type:'cao',tags:['hot','moi'],img:'/du-an/Maison-Privee/anh-maison-privee.jpg',saban:'/du-an/Maison-Privee/',quy:'/du-an/Maison-Privee/quy-hang.json',note:'Tòa M & tòa P – 490 căn 2PN+ đến Duplex, Penthouse · bảng tầng từng căn, GFA/NFA, layout căn · bảng tính giá 4 phương án thanh toán'},
  {id:'imperia-holiday',name:'Imperia Holiday Hạ Long – The Bayside',dev:'MIK Group',area:'Hoàng Quốc Việt, Bãi Cháy, Hạ Long, Quảng Ninh',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-Holiday-Ha-Long/anh-imperia-holiday.jpg',saban:'/du-an/Imperia-Holiday-Ha-Long/',note:'4 tòa A1, A2, B1, B2, 1.994 căn Studio đến Duplex, sở hữu lâu dài · sa bàn 3D và mặt bằng từng tầng, giá từng căn · quỹ căn tự cập nhật'},
  {id:'the-cityon',name:'The CityOn - Imperia Ocean City',dev:'MIK Group',area:'Vinhomes Ocean Park 3, Văn Giang, Hưng Yên',type:'cao',tags:['hot','moi'],img:'/du-an/Imperia-The-Cityon/anh-the-cityon.jpg',saban:'/du-an/Imperia-The-Cityon/',note:'Tòa A2 – 601 căn Studio đến Penthouse · bảng tầng từng căn, giá, hướng, view · quỹ độc quyền · quỹ căn tự cập nhật'},
@@ -135,11 +124,7 @@ const TINH_MIEN={
  'mien-nam':['Hồ Chí Minh','Long An','Tây Ninh','Đồng Nai','Bình Dương','Bà Rịa','Vũng Tàu','Cần Thơ','Phú Quốc','Kiên Giang','An Giang','Cà Mau','Vĩnh Long','Đồng Tháp','Tiền Giang','Bến Tre']};
 export const thuocKhuVuc=(p,kv)=>{if(!kv)return true;const a=p.area||'';
  return TINH_MIEN[kv]?TINH_MIEN[kv].some(t=>a.includes(t)):maTinh(tinhCua(p))===kv};
-<<<<<<< HEAD
 export const TAG={hot:'HOT',moi:'Mới','sap-mo-ban':'Sắp mở bán','moi-mo-ban':'Mới mở bán','chuyen-nhuong':'Chuyển nhượng'};
-=======
-export const TAG={hot:'HOT',moi:'Mới','sap-mo-ban':'Sắp mở bán','chuyen-nhuong':'Chuyển nhượng'};
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 
 // Biến động quỹ hàng trong ngày (căn mới / đã bán) của các sa bàn có quỹ hàng — file do tools/bien_dong.py ghi.
 export const BIEN_DONG = {

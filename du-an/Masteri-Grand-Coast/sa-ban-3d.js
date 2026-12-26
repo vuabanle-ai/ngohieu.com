@@ -85,11 +85,7 @@ export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, 
   }
   // mặt bằng Vin 2, Vin 3 và mọi tòa chung cư khác trong khu (anh Hiếu yêu cầu 23/12/2026), dùng chung du-an/vinhomes-ocean-park-2/quanh/
   let NEN = null, KH = null; if (QH.length) { const U = '/du-an/vinhomes-ocean-park-2/quanh/', loi = e => console.warn('Vin 2, Vin 3', e);
-<<<<<<< HEAD
     import(U + 'nen-cc.js?v=10').then(m => m.nenVin2({ THREE: T, scene: sc, cam, r: R, can: () => ve(), met: vao, H: () => box.clientHeight, y: -.25, thu: -8, nhan: false, bo: ['Masteri Grand Coast', 'Lumière SpringBay', 'Lumière Ocean Crest'] })).then(n => { NEN = n; ve() }).catch(loi);
-=======
-    import(U + 'nen-cc.js?v=9').then(m => m.nenVin2({ THREE: T, scene: sc, cam, r: R, can: () => ve(), met: vao, H: () => box.clientHeight, y: -.25, thu: -8, nhan: false, bo: ['Masteri Grand Coast', 'Lumière SpringBay', 'Lumière Ocean Crest'] })).then(n => { NEN = n; ve() }).catch(loi);
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     import(U + 'khoi-cc.js?v=3').then(m => (m.veTinh({ THREE: T, scene: sc, met: vao, can: () => ve(), tam: [11797600, 2386000], lop: [[15, 5, -.8, -11.5]] }).catch(() => {}), m).taoKhoi({ THREE: T, scene: sc, met: vao, can: () => ve(), bo: ['Masteri Grand Coast', 'Lumière SpringBay', 'Lumière Ocean Crest'] })).then(k => { KH = k; themNhan && themNhan(Object.values(k.da).map(d => ({ t: `${d.ten} · ${d.n} tòa`, url: d.url, da: 1, x: d.x, y: d.h + 30, z: d.z }))); ve() }).catch(loi) }
   // căn (toạ độ mét) của một nhóm tầng, và đoạn tường ngoài thuộc căn nào
   const canNhom = (o, n) => { const id = n.t[0]; if (o.nhom[id]) return o.nhom[id]; const ds = n.o.map(u => ({ u, p: u.s.map(o.w) })), r = o.nhom[id] = { ds }; r.cua = o.doan.map(d => tai(ds, ...d.m, 2.4)); return r };

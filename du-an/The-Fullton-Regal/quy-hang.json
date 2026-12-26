@@ -1,17 +1,10 @@
 {
 "ver": 1,
-<<<<<<< HEAD
 "updated": "15:42 25/12/2026",
 "nguon": "Bảng hàng đại lý – tab Funton, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "NSL",
 "Ảnh anh Hiếu gửi 25/12"
-=======
-"updated": "12:29 24/12/2026",
-"nguon": "Bảng hàng đại lý – tab Funton, sheet CHECK ĐL HUONG",
-"doc_duoc": [
-"NSL"
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 ],
 "available": {
 "DV51-1": {
@@ -28,15 +21,11 @@
 "vay": 77580861574,
 "lh": 69466404574,
 "db": 71089295974
-<<<<<<< HEAD
 },
 "anh": [
 "can/dv51-1-gia.webp",
 "can/dv51-1-layout.webp"
 ]
-=======
-}
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 },
 "DV53-15": {
 "src": [
@@ -86,7 +75,6 @@
 "db": 39720227329
 }
 },
-<<<<<<< HEAD
 "DV55-2": {
 "src": [
 "Ảnh anh Hiếu gửi 25/12"
@@ -98,8 +86,6 @@
 "gia": 46200000000,
 "why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 },
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 "DV55-9": {
 "src": [
 "NSL"
@@ -180,7 +166,6 @@
 "db": 25501975716
 }
 },
-<<<<<<< HEAD
 "TV45-3": {
 "src": [
 "Ảnh anh Hiếu gửi 25/12"
@@ -192,8 +177,6 @@
 "gia": 29600000000,
 "why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 },
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 "TV47-17": {
 "src": [
 "NSL"
@@ -252,7 +235,6 @@
 "huong": "ĐÔNG NAM",
 "gia": 32906000000,
 "bg": {
-<<<<<<< HEAD
 "tttd": 28878790526,
 "vay": 34332960026,
 "lh": 30696847026,
@@ -274,13 +256,6 @@
 "huong": "ĐÔNG NAM",
 "gia": 33800000000,
 "why": "giá niêm yết dự kiến, chưa có giá theo phương án"
-=======
-"tttd": 28333373576,
-"vay": 33787543076,
-"lh": 30151430076,
-"db": 30878652676
-}
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 },
 "TV47-8": {
 "src": [
@@ -314,7 +289,6 @@
 "db": 24551911519
 }
 },
-<<<<<<< HEAD
 "TV49-17": {
 "src": [
 "Ảnh anh Hiếu gửi 25/12"
@@ -326,8 +300,6 @@
 "gia": 32500000000,
 "why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 },
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 "TV53-3": {
 "src": [
 "NSL"
@@ -343,7 +315,6 @@
 "lh": 29137537326,
 "db": 29828913726
 }
-<<<<<<< HEAD
 },
 "TV53-6": {
 "src": [
@@ -355,8 +326,6 @@
 "huong": "ĐÔNG NAM",
 "gia": 31400000000,
 "why": "giá niêm yết dự kiến, chưa có giá theo phương án"
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 }
 },
 "check": {},

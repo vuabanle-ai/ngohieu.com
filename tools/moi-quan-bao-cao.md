@@ -9,7 +9,4 @@
 - 2026-12-23 09:19: Đã cảm ơn 1 quán trả lời (NOURI Coffee, báo sẽ tự cập nhật thông tin qua form, anh kiểm tra giúp form). Phần mời: Messenger báo "Không thể gửi" ở 2 quán đầu liên tiếp (Chè Sầu Hương Lan, Chè Ngon Ít Ngọt), lần thứ 5 trong tuần; tin cảm ơn trong khung chat cũ vẫn gửi được. Em dừng, chưa mời được quán nào. 2 quán này đánh dấu lỗi, cần gửi lại sau. Anh nên xem Cài đặt > Trạng thái tài khoản Facebook, có thể cần giảm số tin mời mỗi ngày.
 - 2026-12-24 09:24: Không có quán trả lời mới cần cảm ơn. Đã mời 10 quán (xác nhận thấy tin). Messenger báo "Không thể gửi" ở Chay Nhất Khởi, rồi 2 quán liên tiếp Trâu Tươi Kiến Minh, Mr. Dakgalbi nên em dừng lượt. 3 quán này đánh dấu lỗi, cần gửi lại sau.
 - 2026-12-25 09:30: Đã cảm ơn 2 quán trả lời (Nam Phố Ecopark gửi 6 ảnh, đã lên web; Haidilao báo chuyển thông tin cho quản lý). Đã mời 9 quán (xác nhận thấy tin). Lỗi: Nhà hàng Lẩu Việt (link w mở ra trang Lẩu Ốc Cô Béo-Ecopark, cần anh kiểm tra link), Baratie Beer 881 và Cafe Măng Đen (Messenger báo "Không thể gửi" 2 quán liên tiếp). Đã hết danh sách mời.
-<<<<<<< HEAD
 - 2026-12-26 09:20: Đã cảm ơn 3 quán trả lời (Bò Tơ Quán Mộc "Dạ vâng ạ", Tane Cafe báo đã nhận thông tin, Koffiiking báo đã dừng hoạt động: đã đánh dấu đóng cửa trên web). Gà Tươi Mạnh Hoạch chỉ có tin tự động. Danh sách mời đã hết, không gửi lời mời mới.
-=======
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)

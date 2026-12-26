@@ -412,11 +412,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 <script src="/assets/loc-can.js?v=5"></script>
 <script src="/assets/nhan-ngoai.js?v=9" data-phang=".plan"></script>
 <script type="module">
-<<<<<<< HEAD
 import { moTrang } from '/assets/trang-cc.js?v=34';
-=======
-import { moTrang } from '/assets/trang-cc.js?v=32';
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 // Sa bàn 3D: hinh-3d.json (tools/parkland_hinh_3d.py) đặt trên mặt bằng Vinhomes Ocean Park 2 (vinhomes-ocean-park-2/quanh/nen-cc.js)
 // cùng các tòa chung cư khác trong khu (quanh/toan-khu-3d.json, tools/ocp2_toan_khu_3d.py).
 const [Q0, MB] = await Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json?v=2').then(r => r.json())]);
@@ -428,11 +424,7 @@ const quy = { available: Q0.available || {}, check: Q0.check || {}, sold: Q0.sol
 const stage = document.getElementById('stage');
 if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });
 const P3 = window.PKL3D = await moTrang({ hinh: 'hinh-3d.json?v=2', quyBu: () => quy, dau: 'P5', goc: [-.5, .98, 1.12], tenTang, TEN: Object.fromEntries(['P1', 'P2', 'P3', 'P5', 'P6', 'P8', 'M1', 'M3'].map(k => [k, 'Tòa ' + k])),
-<<<<<<< HEAD
  them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=10').then(m => m.nenVin2(c)),
-=======
- them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=9').then(m => m.nenVin2(c)),
->>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
  canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=3', bo: 'The Parkland', goc: '/du-an/', khu: 'Cả khu Vin 2, Vin 3', the: true }, xa: 3, coChu: 1.4, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
  matTien: { '*': { url: 'mat-tien.webp?v=1', rong: 26.6, tang: 5 } },
  ten3d: 'Sa bàn 3D The Parkland: 8 tòa P1, P2, P3, P5, P6, P8, M1, M3 trong Vinhomes Ocean Park 2',
