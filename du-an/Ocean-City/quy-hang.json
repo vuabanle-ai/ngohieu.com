@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:02 26/12/2026",
+"updated": "10:16 26/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -9239,8 +9239,6 @@
 "5S",
 "Bighomes",
 "Mayhomes",
-"Newstarland",
-"Novasky",
 "SSM",
 "Tân Hương Phát",
 "VHS",
@@ -9250,12 +9248,12 @@
 "dt": "120.0",
 "dtxd": "448.5",
 "tcbg": "Thô",
-"huong": "Tây - Nam Đông - Bắc",
-"gia": 26013208481,
+"huong": "ĐB-TN",
 "bg": {
-"tts": 21686000000
+"tts": 21686000000,
+"vay": 24251000000
 },
-"quy": "Độc quyền Newstarland, Tân Hương Phát",
+"quy": "Độc quyền Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
@@ -9282,11 +9280,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Newstarland",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 26013208481,
 "tcbg": "Shophouse"
@@ -9297,7 +9290,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng Home Plus, MICC, Queen Land, SSM, Tân Thời Đại, VHS, VSL bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Thời Đại, VHS, VSL bôi đỏ"
 },
 "ĐLSH-57": {
 "src": [
@@ -9330,6 +9323,11 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
+{
+"src": "Novasky",
+"gia": 26013000000,
+"tcbg": "Thô"
+},
 {
 "src": "Mayhomes",
 "gia": 26013208481,
@@ -9428,6 +9426,11 @@
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
+"src": "Novasky",
+"gia": 26013000000,
+"tcbg": "Thô"
+},
+{
 "src": "Mayhomes",
 "gia": 26013208481,
 "tcbg": "Thô"
@@ -9524,6 +9527,11 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
+{
+"src": "Novasky",
+"gia": 26013000000,
+"tcbg": "Thô"
+},
 {
 "src": "Mayhomes",
 "gia": 26013208481,
