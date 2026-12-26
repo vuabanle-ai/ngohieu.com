@@ -12,7 +12,7 @@ sp=''.join(f'''<article id="{i}"><div class="hd" style="--k:{m}"><h3>{t}</h3><b>
 <div class="n2"><button type="button" data-loai="{k}">Xem trên sa bàn</button><button type="button" data-xem="mau/{i}-mat-bang.webp" data-t="Mặt bằng từng tầng {t}">Mặt bằng 4 tầng</button></div></article>''' for (k,i,t,d,mo,v),m in zip(SP,['#e0416a','#f2b632','#4f86d6','#ee7a2f','#2fae74','#8fd62e']))
 TI=[(1,'The Central Rock Park','Công viên nghệ thuật giữa hồ, vòm trắng, bãi cỏ sự kiện','cong-vien-rock-park'),(2,'Lifestyle Shopping Complex','Trung tâm thương mại điểm đến','trung-tam-thuong-mai'),(3,'Premium Residences & Suites','Forest In The Sky, căn hộ dịch vụ cao cấp','trung-tam-trien-lam'),(4,'Forest In The Sky – Flamingo Cổ Loa','Căn hộ cao cấp mặt đường Cao Lỗ','can-ho-forest-in-the-sky'),(5,'Integrated K-12 School','Trường liên cấp quốc tế','truong-lien-cap'),(6,'Lạc Việt Heritage','Trung tâm văn hóa nghệ thuật',None),(7,'Bệnh viện An Tuệ','Bệnh viện đa khoa công nghệ cao','benh-vien-an-tue'),(8,'Flamingo Social Housing','Nhà ở xã hội xanh và thông minh',None)]
 ti=''.join(f'<li><b>{n}</b><div><strong>{t}</strong><span>{m}</span><button type="button" data-ti="{n}">Xem vị trí</button></div></li>' for n,t,m,_ in TI)
-AN=[('toan-canh-tu-tren-cao','Toàn cảnh dự án nhìn từ trên cao'),('day-biet-thu-ven-ho','Dãy biệt thự ven hồ'),('biet-thu-dao','Biệt thự đảo bên hồ'),('can-ho-forest-in-the-sky','Căn hộ Forest In The Sky'),('rung-duoi-nuoc','Vườn ven hồ và rừng dưới nước'),('pho-hoa','Phố hoa nội khu'),('dai-lo-shophouse','Dãy shophouse mặt đại lộ'),('cong-vien-anh-sang','Công viên Rock Park về đêm'),('biet-thu-ven-ho','Biệt thự có sân vườn sát nước'),('khu-dao-ban-dem','Khu đảo về đêm'),('toan-canh-biet-thu','Mái nhà có bể bơi, pin mặt trời'),('mai-nang-luong','Dãy nhà mái năng lượng mặt trời'),('aviary-phong-khach','Phòng khách nhìn ra vườn chim'),('be-boi-tren-mai','Bể bơi, bàn tiệc trên tầng mái'),('trung-tam-thuong-mai','Trung tâm thương mại điểm đến'),('truong-lien-cap','Trường liên cấp quốc tế'),('benh-vien-an-tue','Bệnh viện đa khoa công nghệ cao')]
+AN=[('toan-canh-tu-tren-cao', 'Toàn cảnh dự án nhìn từ trên cao'), ('cong-du-an', 'Cổng dự án The Forest Resort'), ('day-biet-thu-ven-ho', 'Dãy biệt thự ven hồ'), ('rung-duoi-nuoc', 'Vườn ven hồ và rừng dưới nước'), ('be-boi-tren-mai', 'Bể bơi, bàn tiệc trên tầng mái'), ('vuon-tren-mai', 'Vườn và khu nướng trên mái'), ('phong-khach-view-ho', 'Phòng khách nhìn ra hồ'), ('day-green-townhouse', 'Dãy nhà phố Green Townhouse'), ('mat-tien-shophouse', 'Mặt tiền shophouse'), ('pho-noi-khu-buoi-toi', 'Phố nội khu buổi tối'), ('pho-duoi-tan-cay', 'Phố thương mại dưới tán cây'), ('pho-hoa', 'Phố hoa nội khu'), ('dai-lo-noi-khu', 'Đại lộ nội khu'), ('truc-canh-quan', 'Trục đường cảnh quan'), ('can-ho-forest-in-the-sky', 'Căn hộ Forest In The Sky'), ('trung-tam-trien-lam', 'Trung tâm triển lãm và khách sạn quốc tế'), ('truong-lien-cap', 'Trường liên cấp quốc tế'), ('benh-vien-an-tue', 'Bệnh viện đa khoa công nghệ cao'), ('nha-o-xa-hoi', 'Nhà ở xã hội xanh và thông minh'), ('phan-khu-chu-thich', 'Khu phía nam và khu đảo, có chú thích')]
 ga=''.join(f'<figure>{an(f"pc/{a}.webp",f"{t}, The Forest Resort Flamingo Cổ Loa City",t)}<figcaption>{t}</figcaption></figure>' for a,t in AN)
 GA='''<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
@@ -86,7 +86,7 @@ H=f'''<!DOCTYPE html>
 <li><b>Hyundai HT, StarX</b>: thỏa thuận phát triển nhà thông minh.</li>
 <li><b>Nexwise, TCL, XIOLIFT, XPENG</b>: nghiên cứu giải pháp đô thị thông minh.</li></ul></section>
 
-<section class="sec" id="thu-vien"><h2>Phối cảnh The Forest Resort</h2><div class="gal">{ga}<figure>{an("pc/phoi-canh-tong-the.webp","Phối cảnh tổng thể The Forest Resort Flamingo Cổ Loa City","Phối cảnh tổng thể")}<figcaption>Phối cảnh tổng thể có chú thích</figcaption></figure></div></section>
+<section class="sec" id="thu-vien"><h2>Phối cảnh The Forest Resort</h2><div class="gal">{ga}</div></section>
 
 <section class="sec x" id="vi-tri"><h2>Flamingo Cổ Loa City ở đâu?</h2>
 <div class="hai"><div><p>Dự án nằm trên đường Cao Lỗ, xã Đông Anh, Hà Nội. Phía tây giáp làng Uy Nỗ, phía đông chạy dọc đường sắt, đường Cao Lỗ đi xuyên qua khu. Theo quy hoạch, cạnh dự án có đường nối Vành đai 2 với Vành đai 3 và hai tuyến đường sắt đô thị số 9, số 16.</p>
@@ -111,7 +111,7 @@ H=f'''<!DOCTYPE html>
 <article><h3>Trung tâm thương mại do ai vận hành?</h3><p>Chưa chốt. Flamingo và Central Retail Việt Nam mới ký biên bản ghi nhớ để cùng nghiên cứu.</p></article>
 <article><h3>Diện tích nhà nhỏ nhất, lớn nhất?</h3><p>Green Townhouse từ 70 m² đất. Grand Island Villa rộng 192 m² đất, sàn xây dựng dự kiến 549,12 m².</p></article>
 </div></section>
-<section class="sec" style="padding-top:12px"><p class="mut" style="margin:0;max-width:95ch">Sa bàn dựng từ tổng mặt bằng trong brochure chủ đầu tư, đặt lên ảnh vệ tinh Esri theo đường Cao Lỗ, đường làng Uy Nỗ và đường sắt. Vị trí có thể lệch vài mét tới hơn chục mét. Hình khối nhà, cây, chiều cao tòa là minh họa. Ảnh phối cảnh do chủ đầu tư phát hành, có thể thay đổi theo hồ sơ được duyệt.</p></section>
+<section class="sec" style="padding-top:12px"><p class="mut" style="margin:0;max-width:95ch">Sa bàn dựng từ tổng mặt bằng trong brochure chủ đầu tư, đặt lên ảnh vệ tinh Esri theo đường Cao Lỗ, đường làng Uy Nỗ và đường sắt. Vị trí có thể lệch vài mét tới hơn chục mét. Hình khối nhà, cây, chiều cao tòa là minh họa. Ảnh phối cảnh là hình minh họa, một số ảnh có xử lý bằng AI, có thể khác thực tế xây dựng và hồ sơ được duyệt.</p></section>
 </main>
 <div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh lớn"><div><b></b><button type="button" data-z="-1" aria-label="Thu nhỏ">−</button><button type="button" data-z="1" aria-label="Phóng to">+</button><button type="button" data-dong>Đóng</button></div><div class="cu"><img alt=""></div></div>
 <script>
@@ -121,7 +121,7 @@ if(P.hidden)return;if(e.target.closest('[data-dong]')||e.target.classList.contai
 function dong(){{P.hidden=true;document.documentElement.style.overflow='';truoc&&truoc.focus({{preventScroll:true}})}}
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!P.hidden)dong()}})}})();
 </script>
-<script type="module" src="sa-ban.js?v=3"></script>
+<script type="module" src="sa-ban.js?v=4"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
