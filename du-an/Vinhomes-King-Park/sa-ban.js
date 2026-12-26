@@ -717,7 +717,7 @@ const CC_TOA = [[[1713.3,1580.0],[1713.3,1608.7],[1713.3,1608.7],[1713.3,1625.7]
 const lbBox = $('labels'); const labels = [];
 function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
   const el = document.createElement('div'); el.className = 'lb ' + cls; el.textContent = text; lbBox.appendChild(el);
-  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls), d2: cls === 'gia' }); return el;
+  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls), d2: cls === 'gia', ti: cls === 'ti' }); return el;
 }
 // nhãn dãy (tiền tố) tại tâm nhóm
 const groups = new Map();
@@ -726,9 +726,9 @@ for (const [pre, g] of groups) if (g.n >= 3) addLabel('day', pre, g.x / g.n, 22,
 const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138], ['Pearl Park', 642, 980], ['Emerald Boulevard', 1392, 937], ['Vinpearl Legend Lux Làng Vân', 1658, 875], ['Hệ thống trường học', 1755, 790], ['Sunlight Park', 1850, 600]];
 // toạ độ tiện ích theo ảnh nền 2048px -> mét
 const k2m = W / 2048;
-for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n, X(x), 26, Z(z), 0, 9000); el.dataset.t = t; el.title = t;
-  if (/^(Vườn (?!chủ đề)|Phòng khám|Nhà dân ca|Công viên)/.test(t)) addLabel('sign', t, X(x), 30, Z(z) - 14, 0, 1400);
-  el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
+// tiện ích: chỉ ghi tên chữ nhỏ, KHÔNG dùng ô số đỏ (anh Hiếu yêu cầu 26/12/2026); tên riêng xếp trước, tên chung (thương mại, vườn nội khu) xếp sau để nhường chỗ
+{ const uu = t => /^(Sân Golf|Công viên|Phòng khám|Nhà dân ca)/i.test(t) ? 0 : /^Vườn (?!chủ đề)/.test(t) ? 1 : /^(Trường|Trung tâm)/.test(t) ? 2 : 3;
+  for (const [, t, x, z] of [...(data.meta.pins || [])].sort((a, b) => uu(a[1]) - uu(b[1]))) addLabel('ti', t, X(x), 6, Z(z) + (/^Sân Golf/.test(t) ? 78 : 25), 0, uu(t) ? uu(t) > 2 ? 1500 : 3200 : 9000) }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
 for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · sắp mở bán', X(x), 40, Z(z), 300, 30000);
@@ -736,6 +736,7 @@ for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · s�
 const v = new THREE.Vector3();
 function placeLabels() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
+  lbBox.style.setProperty('--ti', Math.max(8, Math.min(11.5, 11.5 - (d - 700) / 700)).toFixed(1) + 'px');   // nhìn xa thì chữ nhỏ lại
   for (const o of labels) {
     v.copy(o.p).project(camera);
     const vis = !(FLAT && o.d3) && !(!FLAT && o.d2) && v.z < 1 && d >= o.minD && d <= o.maxD && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
@@ -748,9 +749,9 @@ function placeLabels() {
   for (const b of badges) if (b.sp.visible) { v.copy(b.sp.position).project(camera); const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
     v.copy(b.sp.position).add(new THREE.Vector3(b.sp.scale.x / 2, 0, b.sp.scale.y / 2)).project(camera); const hw = Math.abs((v.x + 1) / 2 * w - x) + 4, hh = Math.abs((1 - v.y) / 2 * h - y) + 4;
     vat.push([x - hw, y - hh, x + hw, y + hh]) }
-  for (const o of labels) if (o.vis && !o.d2 && /road|sign/.test(o.el.className)) { const r = o.el.getBoundingClientRect(); vat.push([o.sx - r.width / 2, o.sy - r.height / 2, o.sx + r.width / 2, o.sy + r.height / 2]) }
+  for (const o of labels) if (o.vis && !o.d2 && /road|sign|zone/.test(o.el.className)) { const r = o.el.getBoundingClientRect(); vat.push([o.sx - r.width / 2, o.sy - r.height / 2, o.sx + r.width / 2, o.sy + r.height / 2]) }
   const cham = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-  for (const o of labels) if (o.vis && o.d2) { const r = o.el.getBoundingClientRect(), q = [o.sx - r.width / 2 - 3, o.sy - r.height / 2 - 3, o.sx + r.width / 2 + 3, o.sy + r.height / 2 + 3];
+  for (const o of labels) if (o.vis && (o.d2 || o.ti)) { const r = o.el.getBoundingClientRect(), q = [o.sx - r.width / 2 - 3, o.sy - r.height / 2 - 3, o.sx + r.width / 2 + 3, o.sy + r.height / 2 + 3];
     if (vat.some(b => cham(q, b))) o.el.style.display = 'none'; else vat.push(q) }
 
 }
