@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:59 26/12/2026",
+ "updated": "12:12 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-115": {
@@ -788,6 +788,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Tây Bắc",
    "gia": 7007000000,
    "chua_kpbt": true,
    "bg": {
@@ -805,6 +806,30 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9689000000
+   }
+  },
+  "HT3-54": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 243.5,
+   "tcbg": "Xây thô",
+   "gia": 10037000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10037000000
+   }
+  },
+  "HT4-73": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 243.4,
+   "tcbg": "Xây thô",
+   "gia": 10037000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10037000000
    }
   },
   "TD6-13": {
