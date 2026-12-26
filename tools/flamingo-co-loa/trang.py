@@ -13,7 +13,7 @@ sp=''.join(f'''<article id="{i}"><div class="hd" style="--k:{m}"><h3>{t}</h3><b>
 TI=[(1,'The Central Rock Park','Công viên nghệ thuật giữa hồ, vòm trắng, bãi cỏ sự kiện','cong-vien-rock-park'),(2,'Lifestyle Shopping Complex','Trung tâm thương mại điểm đến','trung-tam-thuong-mai'),(3,'Premium Residences & Suites','Forest In The Sky, căn hộ dịch vụ cao cấp','trung-tam-trien-lam'),(4,'Forest In The Sky – Flamingo Cổ Loa','Căn hộ cao cấp mặt đường Cao Lỗ','can-ho-forest-in-the-sky'),(5,'Integrated K-12 School','Trường liên cấp quốc tế','truong-lien-cap'),(6,'Lạc Việt Heritage','Trung tâm văn hóa nghệ thuật',None),(7,'Bệnh viện An Tuệ','Bệnh viện đa khoa công nghệ cao','benh-vien-an-tue'),(8,'Flamingo Social Housing','Nhà ở xã hội xanh và thông minh',None)]
 ti=''.join(f'<li><b>{n}</b><div><strong>{t}</strong><span>{m}</span><button type="button" data-ti="{n}">Xem vị trí</button></div></li>' for n,t,m,_ in TI)
 AN=[('toan-canh-tu-tren-cao', 'Toàn cảnh dự án nhìn từ trên cao'), ('cong-du-an', 'Cổng dự án The Forest Resort'), ('day-biet-thu-ven-ho', 'Dãy biệt thự ven hồ'), ('rung-duoi-nuoc', 'Vườn ven hồ và rừng dưới nước'), ('be-boi-tren-mai', 'Bể bơi, bàn tiệc trên tầng mái'), ('vuon-tren-mai', 'Vườn và khu nướng trên mái'), ('phong-khach-view-ho', 'Phòng khách nhìn ra hồ'), ('day-green-townhouse', 'Dãy nhà phố Green Townhouse'), ('mat-tien-shophouse', 'Mặt tiền shophouse'), ('pho-noi-khu-buoi-toi', 'Phố nội khu buổi tối'), ('pho-duoi-tan-cay', 'Phố thương mại dưới tán cây'), ('pho-hoa', 'Phố hoa nội khu'), ('dai-lo-noi-khu', 'Đại lộ nội khu'), ('truc-canh-quan', 'Trục đường cảnh quan'), ('can-ho-forest-in-the-sky', 'Căn hộ Forest In The Sky'), ('trung-tam-trien-lam', 'Trung tâm triển lãm và khách sạn quốc tế'), ('truong-lien-cap', 'Trường liên cấp quốc tế'), ('benh-vien-an-tue', 'Bệnh viện đa khoa công nghệ cao'), ('nha-o-xa-hoi', 'Nhà ở xã hội xanh và thông minh'), ('phan-khu-chu-thich', 'Khu phía nam và khu đảo, có chú thích')]
-ga=''.join(f'<figure>{an(f"pc/{a}.webp",f"{t}, The Forest Resort Flamingo Cổ Loa City",t)}<figcaption>{t}</figcaption></figure>' for a,t in AN)
+ga=''.join(f'<figure>{an(f"pc/{a}.webp?v=2",f"{t}, The Forest Resort Flamingo Cổ Loa City",t)}<figcaption>{t}</figcaption></figure>' for a,t in AN)
 GA='''<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -63,14 +63,14 @@ H=f'''<!DOCTYPE html>
 <tr><th scope="row">Hoàn thành</th><td>Dự kiến năm 2032</td></tr>
 <tr><th scope="row">Giá bán</th><td>Chưa công bố bảng hàng, bảng giá</td></tr>
 </tbody></table>
-<div>{an("pc/day-biet-thu-ven-ho.webp","Dãy biệt thự ven hồ The Forest Resort Flamingo Cổ Loa City","Dãy biệt thự ven hồ","anh")}<p style="margin:10px 0 0"><a href="tong-quan/">Đọc bài tổng quan Flamingo Cổ Loa City</a></p></div></div></section>
+<div>{an("pc/day-biet-thu-ven-ho.webp?v=2","Dãy biệt thự ven hồ The Forest Resort Flamingo Cổ Loa City","Dãy biệt thự ven hồ","anh")}<p style="margin:10px 0 0"><a href="tong-quan/">Đọc bài tổng quan Flamingo Cổ Loa City</a></p></div></div></section>
 
 <section class="sec x" id="san-pham"><h2>6 dòng nhà thấp tầng và căn hộ Forest In The Sky</h2>
 <div class="sp6">{sp}</div>
 <p class="mut" style="margin:14px 0 0;max-width:95ch">Mọi mẫu cao 4 tầng, có tầng mái. Thông số là căn điển hình trong brochure chủ đầu tư, diện tích xây dựng và tổng sàn là số dự kiến. Ngoài nhà thấp tầng, dự án có căn hộ cao cấp Forest In The Sky – Flamingo Cổ Loa, căn hộ dịch vụ Premium Residences & Suites và nhà ở xã hội Flamingo Social Housing.</p></section>
 
 <section class="sec" id="mat-bang"><h2>Tổng mặt bằng Flamingo Cổ Loa City</h2>
-<div class="hai l mbh"><div>{an("tong-mat-bang.webp","Tổng mặt bằng The Forest Resort Flamingo Cổ Loa City, chú thích 6 dòng sản phẩm và 8 tiện ích","Tổng mặt bằng Flamingo Cổ Loa City","anh")}</div>
+<div class="hai l mbh"><div>{an("tong-mat-bang.webp?v=2","Tổng mặt bằng The Forest Resort Flamingo Cổ Loa City, chú thích 6 dòng sản phẩm và 8 tiện ích","Tổng mặt bằng Flamingo Cổ Loa City","anh")}</div>
 <div><h3>Số lô đếm trên bản vẽ</h3><table><thead><tr><th>Dòng sản phẩm</th><th class="n">Lô</th><th class="n">Diện tích</th></tr></thead><tbody>{''.join(f'<tr><td>{t}</td><td class="n" data-dem="{k}">{n}</td><td class="n">{d}</td></tr>' for (k,_,t,d,_,_),n in zip(SP,[92,115,124,71,96,16]))}<tr><td><b>Cộng</b></td><td class="n"><b>514</b></td><td></td></tr></tbody></table>
 <p class="mut" style="margin:10px 0">Số lô do choduan.com đếm trên tổng mặt bằng trong brochure, để tham khảo. Chủ đầu tư chưa công bố số căn chính thức từng dòng.</p>
 <ul class="ds"><li><b>Phía bắc</b>: hồ và công viên thành phố, Forest Shophouse, Green Townhouse.</li><li><b>Ở giữa</b>: khu đảo Island Villa, Grand Island Villa, Floating Townhouse, công viên Rock Park.</li><li><b>Hai bên đường Cao Lỗ</b>: Boulevard Shophouse, trung tâm thương mại, căn hộ.</li><li><b>Phía nam</b>: trường liên cấp, bệnh viện, trung tâm văn hóa, nhà ở xã hội.</li></ul></div></div></section>
@@ -93,7 +93,7 @@ H=f'''<!DOCTYPE html>
 <table><thead><tr><th>Nơi đến</th><th class="n">Thời gian</th></tr></thead><tbody><tr><td>Trục đại lộ cảnh quan sông Hồng</td><td class="n">5 phút</td></tr><tr><td>Trung tâm Hồ Tây</td><td class="n">10 phút</td></tr><tr><td>Sân bay Nội Bài</td><td class="n">15 phút</td></tr><tr><td>Sân bay Gia Bình</td><td class="n">30 phút</td></tr></tbody></table>
 <p class="mut" style="margin:10px 0">Thời gian theo brochure, tính cả hạ tầng đang quy hoạch. Trong vùng còn có Trung tâm Triển lãm Quốc gia, thành Cổ Loa và <a href="/du-an/Vinhomes-Global-Gate-Co-Loa/">Vinhomes Global Gate Cổ Loa</a>.</p>
 <a class="nut r" href="https://www.google.com/maps/search/?api=1&query=21.1389,105.8636" target="_blank" rel="noopener">Xem trên Google Maps</a></div>
-<div>{an("pc/vi-tri-lien-ket.webp","Vị trí Flamingo Cổ Loa City: đường Cao Lỗ, Vành đai 3, cầu Tứ Liên, thành Cổ Loa","Vị trí và liên kết vùng","anh")}</div></div></section>
+<div>{an("pc/vi-tri-lien-ket.webp?v=2","Vị trí Flamingo Cổ Loa City: đường Cao Lỗ, Vành đai 3, cầu Tứ Liên, thành Cổ Loa","Vị trí và liên kết vùng","anh")}</div></div></section>
 
 <section class="sec" id="phap-ly"><h2>Pháp lý và tiến độ</h2>
 <ul class="ds">
@@ -121,7 +121,7 @@ if(P.hidden)return;if(e.target.closest('[data-dong]')||e.target.classList.contai
 function dong(){{P.hidden=true;document.documentElement.style.overflow='';truoc&&truoc.focus({{preventScroll:true}})}}
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!P.hidden)dong()}})}})();
 </script>
-<script type="module" src="sa-ban.js?v=4"></script>
+<script type="module" src="sa-ban.js?v=5"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
