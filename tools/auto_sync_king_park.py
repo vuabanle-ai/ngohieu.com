@@ -194,7 +194,7 @@ def main():
             if k in av or k in ck or k in sd: continue
             srcs = {v.get('src')} | {o.get('src') for o in v.get('offers', [])}
             if srcs <= bo: continue                    # đại lý bị bỏ: gỡ căn, không ghi đã bán
-            if srcs - ok - bo and not srcs & {'JH', 'VHS', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
+            if srcs - ok - bo and not srcs & {'JH', 'VHS', 'SSM', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
             sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'gia_tron', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
         if v.get('why') == 'báo thủ công' and k not in BAN: continue   # anh Hiếu rút lại lời báo đã bán
