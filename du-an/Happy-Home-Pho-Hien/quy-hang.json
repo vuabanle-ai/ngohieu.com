@@ -1,5 +1,5 @@
 {
- "updated": "18:56 26/12/2026",
+ "updated": "19:02 26/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -440,14 +440,12 @@
    "DMLQC",
    "DVQC",
    "EC",
-   "MD",
    "MG",
    "MH",
    "MVQC",
    "NSL",
    "NSLQC",
    "RM",
-   "SSM",
    "THP",
    "VHS"
   ],
@@ -1288,6 +1286,17 @@
   "TC3-69": {
    "dq": [
     "VIC"
+   ],
+   "boi_do": [
+    "MD"
+   ]
+  },
+  "TV-13": {
+   "dq": [
+    "DML",
+    "MG",
+    "NSL",
+    "RM"
    ],
    "boi_do": [
     "MD"
