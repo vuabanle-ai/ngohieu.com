@@ -409,6 +409,21 @@
    },
    "ma_an": "DLTH-7x",
    "ngay": "26/12/2026"
+  },
+  "TD10-82": {
+   "src": "JH",
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 60,
+   "dtxd": 242.7,
+   "gia": 7676000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7676000000,
+    "chua_vat": 7116147967,
+    "vat": 559852033
+   },
+   "ngay": "26/12/2026"
   }
  },
  "sold": {
