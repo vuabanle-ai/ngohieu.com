@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "22:37 25/12/2026",
+ "updated": "09:20 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-123": {
@@ -375,6 +375,14 @@
    },
    "since": "25/12/2026",
    "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT4-25": {
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "since": "26/12/2026",
+   "why": "báo thủ công"
   },
   "TD5-58": {
    "src": "MINHMINH",
