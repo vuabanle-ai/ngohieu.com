@@ -527,18 +527,27 @@ const AN = (quy.an || []).map(a => ({ n: 1, ...a, ds: a.lo.map(c => byCode.get(c
 { const ve = L => L.poly.map(([x, z]) => [X(x), Z(z)]);
   const ke = (a, b) => (+a.code.split('-')[1] - +b.code.split('-')[1]) % 2 === 0 && ve(a).filter(p => ve(b).some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1.2)).length >= 2;   // chung vách, cùng một dãy
   const bao = P => { P = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const c = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), nua = Q => { const h = []; for (const p of Q) { while (h.length > 1 && c(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p) } h.pop(); return h }; return [...nua(P), ...nua(P.reverse())] };
-  const v2 = [], v3 = [];
+  const v2 = [], v3 = [], n2 = [], n3 = [], da = new Map(), so = L => +L.code.split('-')[1];
   for (const a of AN) { if (!a.ds.length) continue;
-    const con = [...a.ds], doan = [];
+    // bôi cả đoạn cùng chục cùng diện tích (6x: 61, 63 … 69), chọn phía đường có nhiều căn khớp hơn
+    const L0 = a.ds[0], ch = Math.floor(so(L0) / 10), le = a.ds.filter(L => so(L) % 2).length, ph = le * 2 >= a.ds.length ? 1 : 0;
+    const cum = lots.filter(L => L.pre === L0.pre && Math.floor(so(L) / 10) === ch && so(L) % 2 === ph && +L.dt === +L0.dt && !SOLD[L.code]);
+    const con = [...cum], doan = [];
     while (con.length) { const d = [con.shift()]; for (let k = 0; k < d.length; k++) for (let i = con.length - 1; i >= 0; i--) if (ke(d[k], con[i])) d.push(con.splice(i, 1)[0]); doan.push(d) }
     doan.sort((x, y) => y.length - x.length); const D = doan[0].sort((x, y) => +x.code.split('-')[1] - +y.code.split('-')[1]);
-    a.m = D[D.length >> 1]; a.loai ||= TYPE[a.m.t].name; a.o = { cx: D.reduce((t, L) => t + L.cx, 0) / D.length, cz: D.reduce((t, L) => t + L.cz, 0) / D.length };
+    const kh = L0.pre + ch + ph + L0.dt, moi = !da.has(kh); if (moi) da.set(kh, []); da.get(kh).push(a); a.D = D; a.ds = [...new Set([...cum, ...a.ds])];
+    a.m = D[D.length >> 1]; a.loai ||= TYPE[a.m.t].name;
+    if (!moi) continue;
     for (const d of doan) { const p = bao(d.flatMap(ve)), y3 = Math.max(...d.map(L => L.h)) + .5, w = 1.3;
+      for (const [v, y] of [[n2, .55], [n3, y3 - .1]]) for (let i = 1; i < p.length - 1; i++) for (const q of [p[0], p[i], p[i + 1]]) v.push(q[0], y, q[1]);
       for (const [v, y] of [[v2, .6], [v3, y3]]) for (let i = 0; i < p.length; i++) { const A = p[i], B = p[(i + 1) % p.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, ux = (B[0] - A[0]) / l * w / 2, uz = (B[1] - A[1]) / l * w / 2, nx = -uz, nz = ux;
         const a0 = [A[0] - ux, A[1] - uz], b0 = [B[0] + ux, B[1] + uz];   // kéo dài nửa nét để góc khít
         v.push(a0[0] - nx, y, a0[1] - nz, b0[0] - nx, y, b0[1] - nz, b0[0] + nx, y, b0[1] + nz, a0[0] - nx, y, a0[1] - nz, b0[0] + nx, y, b0[1] + nz, a0[0] + nx, y, a0[1] + nz) } } }
-  for (const [v, phang] of [[v2, true], [v3, false]]) { if (!v.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x0b9f4a, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = 3; m.userData.phang = phang; m.visible = false; scene.add(m); anVien.push(m) } }
+  // nhiều căn cùng một đoạn: chia ô giá đều dọc đoạn cho khỏi đè nhau
+  for (const ds of da.values()) ds.forEach((a, i) => { const D = a.D, t = (i + .5) / ds.length * D.length - .5, k = Math.max(0, Math.min(D.length - 1, Math.floor(t))), A = D[k], B = D[Math.min(D.length - 1, k + 1)], f = Math.max(0, t - k);
+    a.m = D[Math.max(0, Math.min(D.length - 1, Math.round(t)))]; a.o = { cx: A.cx + (B.cx - A.cx) * f, cz: A.cz + (B.cz - A.cz) * f } });
+  for (const [v, phang, mo] of [[n2, true, .38], [n3, false, .5], [v2, true, 1], [v3, false, 1]]) { if (!v.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: mo < 1 ? 0x22c55e : 0x0b9f4a, opacity: mo, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = mo < 1 ? 2 : 3; m.userData.phang = phang; m.visible = false; scene.add(m); anVien.push(m) } }
 // ---------- biển giá nổi trên căn (như sa bàn Phố Hiến): nền trắng, viền đỏ, số giá to ----------
 const badges = [];
 { const stickR = new THREE.MeshBasicMaterial({ color: 0xd7261e }), stickY = new THREE.MeshBasicMaterial({ color: 0xf2b705 });
@@ -563,13 +572,13 @@ const badges = [];
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
   const w = Math.max(14, Math.min(170, (d < 700 ? d : Math.sqrt(700 * d)) * .045)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
-  const show = d < 6500 && mode === 'mo-ban';
-  for (const m of anVien) m.visible = mode === 'mo-ban' && m.userData.phang === FLAT;
+  const show = d < 6500;
+  for (const m of anVien) m.visible = m.userData.phang === FLAT;
   for (const b of badges) {
     const vis = show && (b.a || !SOLD[b.L.code]); b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
     b.sp.scale.set(w, h, 1);
-    if (FLAT) { const f = matTruoc(b.L), k = f.sau + h / 2 + .6; b.sp.position.set(b.o.cx + f.x * k, b.L.h + lift, b.o.cz + f.z * k) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
+    if (FLAT) { const f = matTruoc(b.L), k = f.sau + (b.a ? h * .3 : h / 2 + .6); b.sp.position.set(b.o.cx + f.x * k, b.L.h + lift, b.o.cz + f.z * k) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.o.cx, b.L.h + lift / 2, b.o.cz);
   }
   // ô giá không được chồng nhau: chiếu lên màn hình, ô nào đè ô đã đặt thì ẩn (phóng gần sẽ hiện lại)
@@ -962,7 +971,7 @@ $('quy').onclick = e => { const b = e.target.closest('button'); if (b?.dataset.c
 // ---------- legend ----------
 function legend() {
   const items = mode === 'mo-ban'
-    ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], ...(AN.length ? [['#fff;box-shadow:inset 0 0 0 3px #0b9f4a', 'Còn hàng, chưa rõ mã (khoanh đoạn)', AN.reduce((s, a) => s + a.n, 0)]] : []), ['linear-gradient(90deg,' + new THREE.Color(TYPE.Y.roof).getStyle() + ' 50%,' + new THREE.Color(TYPE.S.roof).getStyle() + ' 50%)', 'Chưa có trên bảng hàng (màu loại căn CĐT)', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
+    ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], ...(AN.length ? [['#fff;box-shadow:inset 0 0 0 3px #0b9f4a', 'Còn hàng, chưa rõ mã (bôi cả đoạn)', AN.reduce((s, a) => s + a.n, 0)]] : []), ['linear-gradient(90deg,' + new THREE.Color(TYPE.Y.roof).getStyle() + ' 50%,' + new THREE.Color(TYPE.S.roof).getStyle() + ' 50%)', 'Chưa có trên bảng hàng (màu loại căn CĐT)', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
   $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
 }
