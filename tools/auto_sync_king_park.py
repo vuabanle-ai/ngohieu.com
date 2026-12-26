@@ -196,6 +196,11 @@ def main():
             sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
         if k not in av and k not in ck: sd[k] = {**sd.get(k, {}), **v}
+    for k, ngay in json.load(open(TAY, encoding='utf-8')).get('sold', {}).items():   # anh Hiếu báo đã bán: thắng mọi nguồn
+        L = LOTS[k]; t = TS.get(k); o = av.pop(k, None) or ck.pop(k, None) or sd.get(k) or {}
+        g = {'loai': {'S': 'Shophouse', 'Y': 'Liền kề', 'D': 'Đơn lập', 'L': 'Song lập'}.get(L[1], L[1]), 'dt': L[4]}
+        if t: g['dtxd'] = float(t[3].replace(',', '.')); g['tcbg'] = t[1]
+        sd[k] = {**g, **{x: y for x, y in o.items() if x not in ('since', 'why', 'offers')}, 'since': ngay, 'why': 'báo thủ công'}
     av, ck, sd = (dict(sorted(d.items())) for d in (av, ck, sd))
     q = {'ver': 1, 'updated': dt.datetime.now(VN).strftime('%H:%M %d/%m/%Y'),
          'nguon': 'Bảng hàng các đại lý phân phối', 'available': av, 'check': ck, 'sold': sd}

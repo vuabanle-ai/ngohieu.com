@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Căn anh Hiếu gửi ảnh bảng hàng (25/12/2026), nhập tay. Giá gồm VAT, chưa KPBT.",
+ "_ghi_chu": "Căn anh Hiếu gửi ảnh bảng hàng (25/12/2026), nhập tay. Giá gồm VAT, chưa KPBT. Mục \"sold\": căn anh Hiếu báo đã bán (mã: ngày báo), thắng mọi bảng hàng đại lý; muốn mở bán lại thì xoá dòng.",
  "available": {
   "TD9-43": {
    "src": "JH",
@@ -99,5 +99,8 @@
     "vat": 541422609
    }
   }
+ },
+ "sold": {
+  "HT4-25": "26/12/2026"
  }
 }
