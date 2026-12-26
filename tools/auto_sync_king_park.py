@@ -167,7 +167,7 @@ def main():
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
-        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'))))
+        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'), sau_ud=v.get('sau_ud'), tts=v.get('bg', {}).get('tts'), vay18=v.get('bg', {}).get('vay18'))))
     av, ck, sd = {}, {}, {}
     for k, ds in sorted(gom.items()):
         L = LOTS[k]; t = TS.get(k)
@@ -183,6 +183,10 @@ def main():
             best = min(gi, key=lambda v: v['gia'])
             if best.get('gia_tron'): o['gia_tron'] = True     # bảng hàng chỉ ghi giá làm tròn (9.058 tỷ)
             o['gia'] = best['gia']; o['chua_kpbt'] = True; o['bg'] = {'tttd': best['gia']}
+            if best.get('sau_ud'):                            # giá TTTĐ sau ưu đãi, đã gồm VAT + KPBT (bảng SSM 26/12/2026)
+                o['sau_ud'] = True; o['chua_kpbt'] = False
+                for f in ('tts', 'vay18'):
+                    if best.get(f): o['bg'][f] = best[f]
             if best.get('chua_vat'): o['bg']['chua_vat'] = best['chua_vat']; o['bg']['vat'] = best['gia'] - best['chua_vat']
         if len(co) > 1: o['offers'] = [{'src': s, 'gia': v.get('gia')} for s, v in co]
         (av if st == 'available' else ck if st == 'check' else sd)[k] = o
@@ -195,7 +199,7 @@ def main():
             srcs = {v.get('src')} | {o.get('src') for o in v.get('offers', [])}
             if srcs <= bo: continue                    # đại lý bị bỏ: gỡ căn, không ghi đã bán
             if srcs - ok - bo and not srcs & {'JH', 'VHS', 'SSM', 'ĐẤT VIỆT', 'MICC', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
-            sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'gia_tron', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
+            sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'gia_tron', 'sau_ud', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
         if v.get('why') == 'báo thủ công' and k not in BAN: continue   # anh Hiếu rút lại lời báo đã bán
         if k not in av and k not in ck: sd[k] = {**sd.get(k, {}), **v}

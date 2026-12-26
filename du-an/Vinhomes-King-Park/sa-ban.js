@@ -531,11 +531,12 @@ const AN = (quy.an || []).map(a => ({ n: 1, ...a, ds: a.lo.map(c => byCode.get(c
   for (const a of AN) { if (!a.ds.length) continue;
     // bôi cả đoạn cùng chục cùng diện tích (6x: 61, 63 … 69), chọn phía đường có nhiều căn khớp hơn
     const L0 = a.ds[0], ch = Math.floor(so(L0) / 10), le = a.ds.filter(L => so(L) % 2).length, ph = le * 2 >= a.ds.length ? 1 : 0;
-    const cum = lots.filter(L => L.pre === L0.pre && Math.floor(so(L) / 10) === ch && so(L) % 2 === ph && +L.dt === +L0.dt && !SOLD[L.code]);
+    const kh0 = L0.pre + ch + ph + L0.dt, hep = a.ma_an && !da.has(kh0), s0 = Math.min(...a.ds.map(so)), s1 = Math.max(...a.ds.map(so));   // bảng hàng ghi sẵn khoảng số (1-5): chỉ bôi đúng khoảng đó
+    const cum = lots.filter(L => (!hep || (so(L) >= s0 && so(L) <= s1)) && L.pre === L0.pre && Math.floor(so(L) / 10) === ch && so(L) % 2 === ph && +L.dt === +L0.dt && !SOLD[L.code]);
     const con = [...cum], doan = [];
     while (con.length) { const d = [con.shift()]; for (let k = 0; k < d.length; k++) for (let i = con.length - 1; i >= 0; i--) if (ke(d[k], con[i])) d.push(con.splice(i, 1)[0]); doan.push(d) }
     doan.sort((x, y) => y.length - x.length); const D = doan[0].sort((x, y) => +x.code.split('-')[1] - +y.code.split('-')[1]);
-    const kh = L0.pre + ch + ph + L0.dt, moi = !da.has(kh); if (moi) da.set(kh, []); da.get(kh).push(a); a.D = D; a.ds = [...new Set([...cum, ...a.ds])];
+    const kh = kh0 + (hep ? '|' + a.ma_an : ''), moi = !da.has(kh); if (moi) da.set(kh, []); da.get(kh).push(a); a.D = D; a.ds = [...new Set([...cum, ...a.ds])];
     a.m = D[D.length >> 1]; a.loai ||= TYPE[a.m.t].name;
     if (!moi) continue;
     for (const d of doan) { const p = bao(d.flatMap(ve)), y3 = Math.max(...d.map(L => L.h)) + .5, w = 1.3;
@@ -824,7 +825,7 @@ function select(L, fly) {
   const rows = [['Dự án', duAn(L.zone)], ['Phân khu', ZNAME[L.zone] || L.zone], ['Dãy', L.pre], ['Loại hình', lo]];
   if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · ${MAUC.has(L.code) ? MAUINFO[MAUC.get(L.code)][0] : 'mẫu ' + arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
-  for (const a of AN) if (a.lo.includes(L.code)) rows.push(['Đang có trong cụm này', `<b style="color:var(--mr)">${a.ten} · ${a.gia_tron ? ty3(a.gia) : VN(a.gia)}</b><br><small style="font-weight:400">Gồm VAT, chưa KPBT · ${a.tcbg} · ${a.dt} m²${a.dtxd ? ' · sàn ' + a.dtxd + ' m²' : ''}. Là ${a.n} trong ${a.ds.length} căn ${a.lo.join(', ')}; hỏi admin để biết đúng số căn</small>`]);
+  for (const a of AN) if (a.lo.includes(L.code)) rows.push(['Đang có trong cụm này', `<b style="color:var(--mr)">${a.ten} · ${a.gia_tron ? ty3(a.gia) : VN(a.gia)}</b><br><small style="font-weight:400">${a.sau_ud ? 'Giá theo tiến độ, sau ưu đãi, gồm VAT và KPBT · thanh toán sớm ' + ty3(a.tts) + ' · vay 70% 18 tháng ' + ty3(a.vay18) : 'Gồm VAT, chưa KPBT'} · ${a.tcbg} · ${a.dt} m²${a.dtxd ? ' · sàn ' + a.dtxd + ' m²' : ''}. Là ${a.n} trong ${a.ds.length} căn ${a.lo.join(', ')}; hỏi admin để biết đúng số căn</small>`]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   const ts = TSO[L.code];
   if (ts) { rows.push(['Hình thức sản phẩm', ts[1]], ['Tổng DT sàn XD', ts[3] + ' m²']);
@@ -840,9 +841,9 @@ function select(L, fly) {
   const bg = q?.bg || {}, d = n => n ? VN(n) : '–';
   if (q?.gia || Object.keys(bg).length) {
     html += `<dt class="h">Bảng giá</dt><dd class="h">${sd ? 'giá lúc mở bán' : 'đ, tạm tính'}</dd>`;
-    const P = [[q.gia_tron ? 'Tổng giá gồm VAT, chưa KPBT (làm tròn)' : q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Thanh toán theo tiến độ', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], [q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Giá gồm VAT & KPBT (niêm yết)', q.chua_kpbt && tttd(q) === q.gia ? 0 : q.gia], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
+    const P = [[q.sau_ud ? 'Thanh toán theo tiến độ, sau ưu đãi, gồm VAT và KPBT (làm tròn)' : q.gia_tron ? 'Tổng giá gồm VAT, chưa KPBT (làm tròn)' : q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Thanh toán theo tiến độ', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], [q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Giá gồm VAT & KPBT (niêm yết)', (q.sau_ud || q.chua_kpbt) && tttd(q) === q.gia ? 0 : q.gia], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
       ['Đơn giá / m² đất', bg.don_gia], ['Tổng tiền xây', bg.tong_xay], ['Tổng tiền đất', bg.tong_dat],
-      ['Thanh toán sớm', bg.tts], ['Giá vay', bg.vay]];
+      ['Thanh toán sớm', bg.tts], ['Vay 70%, 18 tháng', bg.vay18], ['Giá vay', bg.vay]];
     for (const [a, v, c] of P) if (v) html += `<dt>${a}</dt><dd${c ? ' class="big"' : ''}>${d(v)}</dd>`;
     if (q.offers?.length > 1) html += `<dt class="h">Giá theo từng nguồn</dt><dd class="h"></dd>` + q.offers.map((o, i) => `<dt>Nguồn ${i + 1}</dt><dd>${ty(o.gia)}${o.tcbg ? ' · ' + o.tcbg : ''}</dd>`).join('');
   }
