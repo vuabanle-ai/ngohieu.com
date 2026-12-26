@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "16:02 26/12/2026",
+ "updated": "16:17 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-101": {
@@ -919,6 +919,19 @@
     "tttd": 6908935818,
     "chua_vat": 6418816893,
     "vat": 490118925
+   }
+  },
+  "HT2-77": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "Tây Bắc",
+   "gia": 6922000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6922000000
    }
   },
   "HT3-12": {
