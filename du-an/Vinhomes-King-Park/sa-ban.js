@@ -74,7 +74,7 @@ const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.Mes
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 data.meta.grounds = data.meta.grounds.filter(g => g.img !== 'nen-phan-khu-moi');   // nền phân khu mới (ảnh mờ) bỏ: nen-king-park nay vẽ từ TMB 12/12 đủ 6 phân khu
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=3`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=4`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -100,7 +100,7 @@ function netCapNhat(now) {
     let o = NET.o.get(k); if (o) { o.t = now; continue }
     if (NET.dang >= 8) continue; NET.dang++;
     o = { t: now }; NET.o.set(k, o);
-    new THREE.TextureLoader().load(`net/${k}.webp?v=3`, tx => {
+    new THREE.TextureLoader().load(`net/${k}.webp?v=4`, tx => {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (!NET.o.has(k)) { tx.dispose(); return }
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
@@ -728,7 +728,7 @@ const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138]
 const k2m = W / 2048;
 // tiện ích: chỉ ghi tên chữ nhỏ, KHÔNG dùng ô số đỏ (anh Hiếu yêu cầu 26/12/2026); tên riêng xếp trước, tên chung (thương mại, vườn nội khu) xếp sau để nhường chỗ
 { const uu = t => /^(Sân Golf|Công viên|Phòng khám|Nhà dân ca)/i.test(t) ? 0 : /^Vườn (?!chủ đề)/.test(t) ? 1 : /^(Trường|Trung tâm)/.test(t) ? 2 : 3;
-  for (const [, t, x, z] of [...(data.meta.pins || [])].sort((a, b) => uu(a[1]) - uu(b[1]))) addLabel('ti', t, X(x), 6, Z(z) + (/^Sân Golf/.test(t) ? 78 : 25), 0, uu(t) ? uu(t) > 2 ? 1500 : 3200 : 9000) }
+  for (const [, t, x, z] of (data.meta.pins || []).filter(p => !(p[2] > 1900 && p[2] < 2300 && p[3] > 1980)).sort((a, b) => uu(a[1]) - uu(b[1]))) addLabel('ti', t, X(x), 6, Z(z) + (/^Sân Golf/.test(t) ? 78 : 25), 0, uu(t) ? uu(t) > 2 ? 1500 : 3200 : 9000) }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
 for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · sắp mở bán', X(x), 40, Z(z), 300, 30000);

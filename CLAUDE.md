@@ -180,6 +180,7 @@
 - 8 tòa chung cư hai bên Đại lộ Di Sản (anh Hiếu yêu cầu 25/12/2026): khối kính 3D `CC_TOA` trong sa-ban.js, viền dò theo hình tòa in trên tổng mặt bằng (tmb.pdf). Số tầng CĐT chưa công bố: 25 tầng minh họa. Chỉ hiện ở 3D. Kính trong suốt, càng trong càng tốt (anh Hiếu nhắc 2 lần).
 - Mái căn góc (anh Hiếu nhắc 25/12/2026: "mái khuyết thế này"): KHÔNG dựng chóp mái đá xám và KHÔNG tự vát góc; mái phẳng phủ kín đúng hình lô CĐT, tô màu và ghi mã căn đủ như căn giữa.
 - Tiện ích trên sa bàn King Park ghi tên bằng chữ nhỏ (`.lb.ti`), KHÔNG dùng ô tròn số đỏ 1–8 vì che sa bàn (anh Hiếu yêu cầu 26/12/2026); tên chồng nhau thì tự ẩn, phóng gần hiện lại. Thẻ phân khu cũng giữ nhỏ.
+- Đường ranh phân khu màu cam (liền, đứt) in trong PDF mặt bằng đã bỏ cho đỡ rối (anh Hiếu yêu cầu 26/12/2026): hàm `mo` trong tools/king_park_net.py gỡ khỏi PDF trước khi vẽ. Biển tên phân khu và ranh dự án nét đứt trắng giữ nguyên. pk.pdf tải lại từ Drive (id 1PUpBvoC1i_3rQEvjmLVShj9EJUeFc8iL).
 - KHÔNG hiện giá dự kiến theo dãy ở bất kỳ đâu trên trang King Park (anh Hiếu yêu cầu bỏ hết 26/12/2026): chỉ hiện giá căn có trên bảng hàng.
 - Số không được đè nhau (anh Hiếu nhắc 25/12/2026): mặt bằng 2D, ô giá căn còn hàng và thẻ giá dãy đặt ở mép trước lô, giữa lòng đường (`matTruoc` trong sa-ban.js), không đặt giữa lô che mã căn CĐT in sẵn. Thẻ giá dãy chồng lên ô giá căn, tên đường hay thẻ khác thì tự ẩn (cuối `placeLabels`). Sa bàn mới cũng phải làm vậy.
 
