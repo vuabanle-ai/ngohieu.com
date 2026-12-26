@@ -6,6 +6,7 @@
        chon: ma => mo(ma),                                       // mở một căn
        loc: tap => S3 && S3.loc(tap) });                         // tap: Set mã căn khớp, null là bỏ lọc (không bắt buộc)
      Thêm mục: them: ['toa', 'dt'] bật lọc theo Tòa (trường toa của căn) và Diện tích (trường dt); ô hẹp nhất mỗi mục: hep (px, mặc định 118).
+   Căn chỉ biết dải tầng: truyền thêm tangTen ('10–19') để danh sách ghi đúng dải.
    LC.dat({ loai: ['2PN'] }), LC.xoa(), LC.capNhat(), LC.tt. Mục nào bảng hàng không có số liệu thì tự ẩn. Không hiện tên đại lý. */
 window.LocCan = (() => {
   const bo = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
@@ -112,7 +113,7 @@ window.LocCan = (() => {
       if (cu === mo) P.querySelector('.th').scrollTop = y; veNut(); datKeo(); datP() }
     function veNut() { const b = R.querySelector('.lc-f .xem'); if (!b) return; const ds = mo === 'ds'; b.textContent = ds ? 'Xem trên sa bàn' : kq.length ? `Xem ${kq.length} căn` : 'Không có căn khớp'; b.disabled = !ds && !kq.length; R.querySelector('.lc-f .xoa').hidden = !co() }
     function veDs(n = 400) { const d = kq.slice(0, n); if (!d.length) return '<p class="lc-g">Không có căn khớp. Nới khoảng tầng, khoảng giá hoặc bỏ bớt điều kiện.</p>';
-      return `<ul class="lc-d">${d.map(u => `<li><button type="button" data-can="${esc(u.ma)}"><span><b>${esc(u.ten)}</b>${u.tt === 'check' ? '<em>Check admin</em>' : ''}</span><strong>${u.gia ? so(u.gia / 1e9, 2) + ' tỷ' : 'Hỏi giá'}</strong><small>${[u.l && tenLoai(u.l), u.dt && so(u.dt, 2) + ' m²', u.n != null && 'Tầng ' + tenTang(u.tang), u.h.map(h => HUONG[h]).join(' – ')].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>${kq.length > n ? `<p class="lc-g">Còn ${kq.length - n} căn nữa. ${mo === 'ds' ? 'Chọn thêm điều kiện để thu gọn danh sách.' : `Bấm "Xem ${kq.length} căn".`}</p>` : ''}` }
+      return `<ul class="lc-d">${d.map(u => `<li><button type="button" data-can="${esc(u.ma)}"><span><b>${esc(u.ten)}</b>${u.tt === 'check' ? '<em>Check admin</em>' : ''}</span><strong>${u.gia ? so(u.gia / 1e9, 2) + ' tỷ' : 'Hỏi giá'}</strong><small>${[u.l && tenLoai(u.l), u.dt && so(u.dt, 2) + ' m²', u.n != null && 'Tầng ' + (u.tangTen || tenTang(u.tang)), u.h.map(h => HUONG[h]).join(' – ')].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>${kq.length > n ? `<p class="lc-g">Còn ${kq.length - n} căn nữa. ${mo === 'ds' ? 'Chọn thêm điều kiện để thu gọn danh sách.' : `Bấm "Xem ${kq.length} căn".`}</p>` : ''}` }
     const datKeo = () => R.querySelectorAll('.lc-k').forEach(k => { const [a, b] = k.querySelectorAll('input'), M = +a.max - +a.min || 1, p = v => (v - a.min) / M * 100; const u = k.querySelector('u'); u.style.left = p(+a.value) + '%'; u.style.right = 100 - p(+b.value) + '%'; a.style.zIndex = +a.value > +a.min + M * .6 ? 2 : 1; b.style.zIndex = 1 });
 
     function apDung() { kq = loc1().sort((a, b) => (a.tt === 'con' ? 0 : 1) - (b.tt === 'con' ? 0 : 1) || (a.gia || 1e15) - (b.gia || 1e15) || a.ma.localeCompare(b.ma)); veThanh(); veNut(); clearTimeout(choTT); choTT = setTimeout(() => o.loc && o.loc(co() ? new Set(kq.map(u => u.ma)) : null, S, kq), 90) }

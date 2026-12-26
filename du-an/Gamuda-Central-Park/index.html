@@ -130,7 +130,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 .g th.t{z-index:4}
 .g td{padding:0}.g td.gap{min-width:6px;background:none}
 .g td button{width:100%;min-width:42px;height:30px;border:0;border-radius:6px;font-weight:700;font-size:11px;color:#1f2328;position:relative;padding:0 2px}
-.g td button.ban{background:var(--het)!important;color:transparent}button.dai{background:#bbf7d0!important;color:#14532d!important;font-weight:700}button.co{background:#16a34a!important;color:#fff!important;font-weight:800;box-shadow:0 0 0 2px #0b6b2e inset}
+.g td button.ban{background:var(--het)!important;color:transparent}button.dai:not(.lc-o){background:#bbf7d0!important;color:#14532d!important;font-weight:700}button.co:not(.lc-o){background:#16a34a!important;color:#fff!important;font-weight:800;box-shadow:0 0 0 2px #0b6b2e inset}
 .g td button.dq{background:var(--dq)!important;color:#fff;box-shadow:inset 0 0 0 2px #ffd34d}
 .g td button.dim{opacity:.18}
 .g td button.hit{outline:3px solid var(--mr);outline-offset:1px;z-index:1}
@@ -474,7 +474,8 @@ const DAI = u => (Q.dai || []).filter(d => d.w === u.w && d.c === u.c && d.dai =
 const tenCan = u => st(u) === 'dai' ? `${u.w}-${daiOf(u.f)}X-${u.c}` : u.id; // căn chỉ rõ dải tầng: ghi đúng mã bảng hàng (B3-1X-09)
 const st = u => (Q.can[u.id] || {}).tt || (DAI(u).length ? 'dai' : 'sap'); const STT = { sap: 'Sắp mở bán', dai: 'Có hàng trong dải tầng (chưa rõ tầng)', con: 'Còn hàng', ban: 'Đã bán', dq: 'Quỹ độc quyền', giu: 'Đang giữ chỗ' };
 const ty = s => (s / 1e9).toFixed(2).replace('.', ',');
-const shown = u => (!TF || u.t === TF) && (!WF || u.w === WF);
+let LOCSET = null; // tập căn khớp thanh lọc (null = không lọc)
+const shown = u => (!TF || u.t === TF) && (!WF || u.w === WF) && (!LOCSET || LOCSET.has(u.id));
 
 // ===== bộ lọc loại căn =====
 const cnt = t => UNITS.filter(u => u[2] === t).length * FLOORS.length;
@@ -646,7 +647,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  Q = j; Q.can = Q.can || {}; const n = Object.keys(Q.can).length;
  $('upd').innerHTML = `${esc(j.trang_thai || '')}<br>Cập nhật ${esc(j.updated || '')}`;
  if (n) $('hl').hidden = true;
- window.SB_Q = Q; refresh(); window.veTang && window.veTang();
+ window.SB_Q = Q; refresh(); window.veTang && window.veTang(); window.LCG && window.LCG.capNhat();
 }).catch(() => { $('upd').textContent = 'Sắp mở bán'; });
 
 // ===== Sa bàn 3D chi tiết: 3 tòa Arden · Brighton · Claremont, dựng theo sa bàn nhà mẫu =====
@@ -1062,6 +1063,20 @@ function openTower(name) {
  $('cPl').innerHTML = '<img src="' + (name === 'Arden' ? 'mb-toa-a-arden.jpg' : 'mb-toa-c-claremont.jpg') + '" data-old="anh/sa-ban-1.jpg" alt="Sa bàn nhà mẫu Gamuda Central Park với 3 tòa Arden, Brighton, Claremont" style="width:100%;display:block">';
  $('card').classList.add('show');
 }
+// Thanh tìm căn (anh Hiếu yêu cầu 26/12/2026): Mã căn, Khoảng tầng, Loại căn, Tài chính, Hướng; căn chỉ rõ dải tầng ghi đúng mã bảng hàng (B3-1X-09)
+window.addEventListener('DOMContentLoaded', () => { if (!window.LocCan) return;
+ const dsLoc = () => { const r = [];
+  for (const u of ALL) { const s = st(u); if (!['con', 'dq', 'giu'].includes(s)) continue; const q = Q.can[u.id] || {}, a = (AREA[planOf(u.f)] || {})[u.w + '-' + u.c];
+   r.push({ ma: u.id, ten: `${u.w}-${u.f.padStart(2, '0')}-${u.c}`, tt: 'con', gia: q.gia || null, dt: q.dt || (a && a[0]) || null, loai: TYPES[u.t].pn || u.t, tang: u.f, huong: q.huong || '' }); }
+  (Q.dai || []).forEach((d, i) => { const f = LEVELS.find(l => daiOf(l) === d.dai && !REFUGE.has(l)); if (!f) return;
+   r.push({ ma: `${d.w}.${f.padStart(2, '0')}${d.c}|${i}`, ten: `${d.w}-${d.dai}X-${d.c}`, tt: 'con', gia: d.gia || null, dt: d.dt_tt || null, loai: d.loai || '', tang: f, tangTen: d.dai === '0' ? '7–9' : d.dai === '4' ? '40' : d.dai + '0–' + d.dai + '9', huong: d.huong || '' }); });
+  return r; };
+ window.LCG = LocCan.tao({ khung: '#g3', can: dsLoc,
+  chon: ma => window.openCardQ(ma.split('|')[0]),
+  loc: tap => { if (!tap) LOCSET = null; else { LOCSET = new Set();
+    for (const m of tap) { const [id, i] = m.split('|'); if (i == null) { LOCSET.add(id); continue; } const d = (Q.dai || [])[+i]; if (d) ALL.forEach(u => { if (u.w === d.w && u.c === d.c && daiOf(u.f) === d.dai) LOCSET.add(u.id); }); } }
+   refresh(); } });
+});
 </script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/bo-cuc.js?v=7"></script>
@@ -1072,5 +1087,7 @@ document.getElementById('vpo')?.addEventListener('click', e => { const v = docum
 document.querySelectorAll('.vd').forEach(b => b.addEventListener('click', () => { const o = document.getElementById('vpo'); if (o) o.hidden = true; }));
 </script>
 <script>document.getElementById('quyCan').addEventListener('click', e => { const b = e.target.closest('button[data-ma]'); if (b && window.openCardQ) window.openCardQ(b.dataset.ma); });</script>
+<script src="/assets/tim-thong-minh.js?v=2" defer></script>
+<script src="/assets/loc-can.js?v=6" defer></script>
 </body>
 </html>
