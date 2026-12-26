@@ -9,7 +9,11 @@ def gon(pts,tol):
     return list(p.exterior.coords)[:-1]
 D=json.load(open(DA+'du-lieu.json'));O=json.load(open('eco/osm.json'))
 OSM={'aqua-bay':'Aqua Bay','west-bay':'West Bay','rung-co':'Rừng Cọ'}
+<<<<<<< HEAD
 ID={'Rừng Cọ':'rung-co','West Bay':'west-bay','Aqua Bay':'aqua-bay','Grand Park':'grand-park','Sky Oasis':'sky-oasis','Sol Forest':'sol-forest','Haven Park':'haven-park','Sky Forest':'sky-forest','The Landmark':'landmark','Swanlake Onsen':'onsen','Thủy Tiên 1':'thuy-tien-1','Thủy Tiên 2':'thuy-tien-2','Swanlake Boutique':'boutique','Meraki Residences':'meraki'}
+=======
+ID={'Rừng Cọ':'rung-co','West Bay':'west-bay','Aqua Bay':'aqua-bay','Grand Park':'grand-park','Sky Oasis':'sky-oasis','Sol Forest':'sol-forest','Haven Park':'haven-park','Sky Forest':'sky-forest','The Landmark':'landmark','Swanlake Onsen':'onsen','Thủy Tiên 1':'thuy-tien-1','Thủy Tiên 2':'thuy-tien-2','Swanlake Boutique':'boutique'}
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 CHI={'thuy-tien-1':'TT1','thuy-tien-2':'TT2'}   # một hinh-3d chung 2 tòa, mỗi mục chỉ lấy tòa của mình
 for t in D['toa']:
     i=ID.get(t['t']);t['h']=[]

@@ -25,6 +25,7 @@ export function veEdition({ THREE, scene, met, y = .05, o = .4, dv = 1 }) {
   return { G, ve(ppm, x, z, hw, hh) { const gan = ppm > nen * 1.1; for (const t of O) { const xem = gan && t.x1 > x - hw && t.x0 < x + hw && t.z1 > z - hh && t.z0 < z + hh; if (t.m) t.m.visible = xem;
     if (xem && !t.st) { t.st = 1; tai.load(`${E.dir}${t.r}_${t.q}.webp?v=1`, m => { t.m = tam(...t.u, m, .004, .02); t.st = 2 }, undefined, () => { t.st = 0 }) } } } };
 }
+<<<<<<< HEAD
 // đoạn đường nối cầu đại lộ Hưng Đông giữa hai phần đặt riêng (tools/noi_cau_fullton.py), minh hoạ. goc: 4 góc ảnh, web mercator
 export const CAU = { url: '/du-an/vinhomes-ocean-park-2/quanh/cau-hung-dong.webp?v=1', goc: [[11797498.08, 2388134.2], [11797585.04, 2388134.2], [11797585.04, 2387956.14], [11797498.08, 2387956.14]] };
 export function veCau({ THREE, scene, met, y = .05, o = .3, mau = 0xf4f4f2, xong = () => {} }) {
@@ -32,6 +33,8 @@ export function veCau({ THREE, scene, met, y = .05, o = .3, mau = 0xf4f4f2, xong
     g.setAttribute('position', new THREE.Float32BufferAttribute(CAU.goc.map(p => met(...p)).flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 2, 1, 0, 3, 2]);
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, color: mau, toneMapped: false, transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.position.y = y; m.renderOrder = o; scene.add(m); xong() });
 }
+=======
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 // dữ liệu lots-ocean-city.json: bỏ các lô Hải Đăng cũ ở nhánh bắc (1.582 lô), nay là The Fullton Edition và The Fullton Regal
 export function sapNhanhBac(data) {
   data.lots = data.lots.filter(L => L[3] !== 'HĐ' || L[2][0][1] > ZB);

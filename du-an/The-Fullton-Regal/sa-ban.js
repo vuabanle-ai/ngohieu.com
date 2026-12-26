@@ -1,5 +1,9 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
+<<<<<<< HEAD
 import { EDITION, veEdition } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=3';
+=======
+import { EDITION, veEdition } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=2';
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 import { toNuoc } from '/assets/mat-nuoc.js?v=18';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -141,7 +145,11 @@ scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.backgro
 // ---------- mặt bằng Vin 2, Vin 3 quanh dự án (dùng chung nen-cc.js) ----------
 let VIN = null;
 { const n15 = 128 * 2 ** 15 / 20037508.342789244, r = 20037508.342789244, met = (X, Y) => sat2w((X + r) * n15 - GEO.X0 * 256, (r - Y) * n15 - GEO.Y0 * 256);
+<<<<<<< HEAD
   import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=10').then(m => m.nenVin2({ THREE, scene, cam: camera, r: renderer, can: () => {}, met, H: () => canvas.clientHeight, y: -.6, thu: -5, nhan: false, bo: ['The Fullton Regal', 'The Fullton Edition'] }))
+=======
+  import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=9').then(m => m.nenVin2({ THREE, scene, cam: camera, r: renderer, can: () => {}, met, H: () => canvas.clientHeight, y: -.6, thu: -5, nhan: false, bo: ['The Fullton Regal', 'The Fullton Edition'] }))
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     .then(n => { VIN = n; if (!SAT_ON) n.doi(false) }).catch(e => console.warn('nền Vin 2, Vin 3', e)) }
 $('bSat')?.addEventListener('click', () => VIN && VIN.doi(SAT_ON));
 // ---------- The Fullton Edition (giai đoạn 1): luôn hiện cạnh Regal ----------
@@ -264,7 +272,11 @@ const badges = [];
     const q = AVL[L.code] || CHK[L.code], gia = q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
     if (!gia || SOLD[L.code]) continue;   // biển chỉ dành cho giá; căn chưa có giá in mã căn lên lô (bên dưới)
     const chk = !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
+<<<<<<< HEAD
     const t = (q.bg?.tttd ? '' : 'NY ') + (gia / 1e9).toFixed(2).replace('.', ',');   // NY: mới có giá niêm yết
+=======
+    const t = (gia / 1e9).toFixed(2).replace('.', ',');
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 22;
     g.beginPath(); g.roundRect(14, 14, 484, 172, 86); g.fill(); g.stroke();
     let px = 118; g.font = `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
@@ -439,7 +451,11 @@ function select(L, fly) {
   const bg = q?.bg || {}, d = n => n ? VN(n) : '–';
   if (q?.gia || Object.keys(bg).length) {
     html += `<dt class="h">Bảng giá</dt><dd class="h">${sd ? 'giá lúc mở bán' : 'đ, tạm tính'}</dd>`;
+<<<<<<< HEAD
     const P = [['Thanh toán theo tiến độ', bg.tttd, 'big'], [bg.tttd ? 'Giá niêm yết' : 'Giá niêm yết dự kiến', q.gia, bg.tttd ? '' : 'big'], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
+=======
+    const P = [['Thanh toán theo tiến độ', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], ['Giá niêm yết', q.gia], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
       ['Đơn giá / m² đất', bg.don_gia], ['Tổng tiền xây', bg.tong_xay], ['Tổng tiền đất', bg.tong_dat],
       ['Thanh toán sớm', bg.tts], ['Linh hoạt', bg.lh], ['Đặc biệt', bg.db], ['Hỗ trợ lãi suất', bg.vay]];
     for (const [a, v, c] of P) if (v) html += `<dt>${a}</dt><dd${c ? ' class="big"' : ''}>${d(v)}</dd>`;
@@ -529,7 +545,11 @@ canvas.addEventListener('pointermove', e => {
   if (old !== L) { if (old) paint(old); if (L) paint(L); colors.needsUpdate = true }
   if (!L) { tip.style.display = 'none'; canvas.style.cursor = 'grab'; return }
   canvas.style.cursor = 'pointer'; const q = AVL[L.code] || SOLD[L.code] || CHK[L.code];
+<<<<<<< HEAD
   tip.innerHTML = `<b>${L.code}</b>${AVL[L.code] ? '<i>Còn hàng</i>' : SOLD[L.code] ? '<i class="sold">Đã bán</i>' : CHK[L.code] ? '<i class="chk">Check hàng</i>' : ''}<span class="s">${TYPE[L.t].name}${AVL[L.code] && tttd(q) ? (q.bg?.tttd ? ' · TTTĐ ' : ' · Niêm yết ') + ty(tttd(q)) : ''}</span>`;
+=======
+  tip.innerHTML = `<b>${L.code}</b>${AVL[L.code] ? '<i>Còn hàng</i>' : SOLD[L.code] ? '<i class="sold">Đã bán</i>' : CHK[L.code] ? '<i class="chk">Check hàng</i>' : ''}<span class="s">${TYPE[L.t].name}${AVL[L.code] && tttd(q) ? ' · TTTĐ ' + ty(tttd(q)) : ''}</span>`;
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
 canvas.addEventListener('pointerleave', () => tip.style.display = 'none');
@@ -545,7 +565,11 @@ $('srch').onsubmit = e => {
 const avl = Object.entries(AVL).sort((a, b) => (tttd(a[1]) || 9e15) - (tttd(b[1]) || 9e15));
 const onMap = avl.filter(([c]) => byCode.has(c)), off = [...Object.keys(AVL), ...Object.keys(CHK), ...Object.keys(SOLD)].filter(c => !byCode.has(c)).map(c => [c]);
 $('quyN').textContent = onMap.length; $('quyD').textContent = quy.updated || '';
+<<<<<<< HEAD
 $('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? (q.bg?.tttd ? '' : 'NY ') + ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('');
+=======
+$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('');
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 const ckl = Object.entries(CHK).filter(([c]) => byCode.has(c));
 $('ckN').textContent = ckl.length;
 $('chk').innerHTML = ckl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="o">${q.gia ? ty(q.gia) : 'check'}</em></button></li>`).join('');

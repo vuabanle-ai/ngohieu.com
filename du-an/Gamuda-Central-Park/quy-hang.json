@@ -1,7 +1,12 @@
 {
  "ver": 1,
+<<<<<<< HEAD
  "updated": "11:20 26/12/2026",
  "trang_thai": "Đang bán – có bảng hàng theo dải tầng",
+=======
+ "updated": "12:25 25/12/2026",
+ "trang_thai": "Đã nhập quỹ căn – chưa có giá chính thức",
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
  "nguon": "Chưa có bảng hàng đại lý. Khi có bảng hàng, điền mỗi căn vào \"can\" theo mã, VD \"B1.1204\": {\"tt\":\"con|ban|dq|giu\",\"gia\":5200000000,\"dt\":72.5}",
  "can": {
   "B3.3101": {
@@ -12,6 +17,7 @@
   },
   "B2.0805": {
    "tt": "con"
+<<<<<<< HEAD
   },
   "B2.2905": {
    "tt": "con",
@@ -1121,4 +1127,8 @@
   }
  ],
  "ghi_dai": "Đại lý chỉ ghi dải tầng (1X = tầng 10–19…), chưa rõ tầng cụ thể"
+=======
+  }
+ }
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 }

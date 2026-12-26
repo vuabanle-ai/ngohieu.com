@@ -212,12 +212,19 @@ export function taoSaBan(box, H, o = {}) {
     const top = lam({ color: 0xa9a397 }), toi = 0x8b8b8b;
     for (const [k, t] of Object.entries(C.toa)) { if (o.canh.bo && k.startsWith(o.canh.bo + '·')) continue;
       const p = t.vien.map(([x, z]) => veLocal(C.tam[0] + x * KC, C.tam[1] - z * KC)), [gx, gz] = giua(p); if (Math.hypot(gx, gz) > 4000 * (o.xa || 1)) continue;
+<<<<<<< HEAD
       const h = t.cao || cg.h1 + ((+t.n || 20) - 1) * cg.h; let mat = lam({ color: 0x9a978f });
       if (t.mt) { const tx = mtC[t.mt.url] ||= (() => { const a = tai.load(t.mt.url, () => can()); a.wrapS = a.wrapT = THREE.RepeatWrapping; a.repeat.set(1 / t.mt.rong, 1 / (FH * (t.mt.tang || 1))); a.colorSpace = THREE.SRGBColorSpace; return a })(); mat = lam({ map: tx, color: toi }) }
       const m = new THREE.Mesh(dung(p, h), [top, mat]); m.userData = { canh: (C.kt || {})[k] || {} }; scene.add(m); bamT.push(m); if (o.canh.dung) { m.userData.vl = m.material; m.material = AN; KHUAN.push(m) }
       let hm = h; for (const [vb, y0, y1] of t.bac || []) {   // khối giật cấp (bậc thang) đặt chồng: [viền, cao chân, cao đỉnh]
         const pb = vb.map(([x, z]) => veLocal(C.tam[0] + x * KC, C.tam[1] - z * KC)), mb = new THREE.Mesh(dung(pb, y1 - y0), [top, mat]); mb.position.y = y0; mb.userData = m.userData; scene.add(mb); bamT.push(mb); hm = Math.max(hm, y1); if (o.canh.dung) { mb.userData = { ...m.userData, vl: mb.material }; mb.material = AN; KHUAN.push(mb) } }
       KHU.push([gx, gz, hm]); const ten = [].concat(t.ten || k); if (!ten.length) continue; const nh = chu(ten, { cao: 5 * (o.coChu || 1), nen: 'rgba(60,64,72,.78)' }); nh.position.set(gx, hm + 10, gz); scene.add(nh) }
+=======
+      const h = cg.h1 + ((+t.n || 20) - 1) * cg.h; let mat = lam({ color: 0x9a978f });
+      if (t.mt) { const tx = mtC[t.mt.url] ||= (() => { const a = tai.load(t.mt.url, () => can()); a.wrapS = a.wrapT = THREE.RepeatWrapping; a.repeat.set(1 / t.mt.rong, 1 / (FH * (t.mt.tang || 1))); a.colorSpace = THREE.SRGBColorSpace; return a })(); mat = lam({ map: tx, color: toi }) }
+      const m = new THREE.Mesh(dung(p, h), [top, mat]); m.userData = { canh: (C.kt || {})[k] || {} }; scene.add(m); bamT.push(m); if (o.canh.dung) { m.userData.vl = m.material; m.material = AN; KHUAN.push(m) }
+      KHU.push([gx, gz, h]); const ten = [].concat(t.ten || k); if (!ten.length) continue; const nh = chu(ten, { cao: 5 * (o.coChu || 1), nen: 'rgba(60,64,72,.78)' }); nh.position.set(gx, h + 10, gz); scene.add(nh) }
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     can() }).catch(() => {});
   if (o.nha) fetch(o.nha).then(x => x.json()).then(N => { const R0 = RR / Math.PI, tuong = [], mai = [];
     for (const [h, ...d] of N.nha) { const p = []; let y = 0, x = 0; for (let i = 0; i < d.length; i += 2) { y += d[i]; x += d[i + 1]; const la = N.goc[0] + y * N.s, lo = N.goc[1] + x * N.s; p.push(veLocal(R0 * lo * RAD, R0 * Math.log(Math.tan(Math.PI / 4 + la * RAD / 2)))) }
@@ -243,7 +250,11 @@ export function taoSaBan(box, H, o = {}) {
           // mặt tòa: căn có trạng thái bảng hàng thì tô màu; khi lọc, căn khớp sáng xanh
           const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : o.toMauLoai === false || MTien[ma] ? null : matLoai(loaiCua(c.ma));
           c.me.visible = hien && (!!mat || (f === cat && ma === S.toa));
+<<<<<<< HEAD
           c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : st === 'na' && o.sanLoai ? matLoai(loaiCua(c.ma)) || MT[st] : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mF(ma, f))];
+=======
+          c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mF(ma, f))];
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
           if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f, ma) + cao(f, ma) + .08, z))), matVen), { renderOrder: 4 }));
         } }
       t.mai.visible = t.ven.visible = !cat; if (t.lanCan) t.lanCan.visible = !cat; t.ten.visible = catY == null; t.nhanT.visible = !!cat;

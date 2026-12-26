@@ -485,7 +485,11 @@ window.AT_QUAN = {
     { id:"o1-lagoon",n:"Tổ hợp ẩm thực Lagoon",c:"khu",a:"SB11-61 Sao Biển 11, Vinhomes Ocean Park",h:null,m:"Nhiều tầng: đồ ăn Âu, Á, cà phê",p:"Đủ mức",ll:[20.994604,105.954699] },
     { id:"o1-tane",ll:[20.99238,105.953651],n:"Tane Cafe",c:"ca-phe",a:"Số 91 Hải Âu 01, Vinhomes Ocean Park",h:[[8,22]],m:"Cà phê, trà, đồ uống",p:"35.000 – 65.000đ",t:"097 694 97 50",w:"https://www.facebook.com/tane.kafe" },
     { id:"o1-noi-ca-phe",n:"Nơi Cà Phê – Ocean Park",c:"ca-phe",a:"Biệt thự HA01-87 đường Hải Âu 01, Vinhomes Ocean Park",h:[[8,23]],m:"Cà phê, trà, đồ uống",p:"35.000 – 65.000đ",t:"0352 305 123",x:"Không gian biệt thự",ll:[20.992496,105.953927] },
+<<<<<<< HEAD
     { id:"o1-koffiiking",ll:[20.991054,105.939948],n:"Koffiiking Cafe",c:"ca-phe",a:"Tòa S2.12, Vinhomes Ocean Park",h:[[7,23]],m:"Cà phê, nước ép, sinh tố, bánh ngọt",p:"Bình dân",w:"https://www.facebook.com/KoffiikingVinhomeOceanPark",dong:1,u:"26/12/2026",ok:1 },
+=======
+    { id:"o1-koffiiking",ll:[20.991054,105.939948],n:"Koffiiking Cafe",c:"ca-phe",a:"Tòa S2.12, Vinhomes Ocean Park",h:[[7,23]],m:"Cà phê, nước ép, sinh tố, bánh ngọt",p:"Bình dân",w:"https://www.facebook.com/KoffiikingVinhomeOceanPark" },
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     { id:"o1-kafa",n:"Kafa Café",c:"ca-phe",a:"Tòa S2.05, Vinhomes Ocean Park",h:null,m:"Cà phê, đồ uống",p:"Bình dân",t:"0834 678 998",ll:[20.99194,105.939338] },
     { id:"o1-anh-coffee",n:"Anh Coffee & Foods",c:"ca-phe",a:"01S06 tòa S2.05, Vinhomes Ocean Park",h:[[7,22]],m:"Cà phê, sinh tố, nước ép",p:"Bình dân" },
     { id:"o1-laika",ll:[20.994477,105.954648],n:"Laika Cafe",c:"ca-phe",a:"Sao Biển SB11.63, Vinhomes Ocean Park",h:null,m:"Cà phê; không gian rộng, hợp làm việc nhóm",p:"Trung bình",w:"https://www.facebook.com/profile.php?id=61587883792042",t:"0969 665 589" },

@@ -7,7 +7,11 @@
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
 //     mb: (t, f, nhom) => ({ anh, ap }),  khac: (t, f) => 'ghi chú tầng chưa có mặt bằng',
 //     dau: 'T1' (tòa mở khi bấm tầng lúc chưa chọn tòa), ghiChu: 'dòng nhỏ dưới chú thích', zalo: 'https://zalo.me/…' });
+<<<<<<< HEAD
 import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=32';
+=======
+import { taoSaBan, MAU_LOAI, loaiChung } from '/assets/sa-ban-cc.js?v=30';
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 const CSS = `
 #stage .top{position:absolute;left:12px;right:68px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}#stage .top>*{pointer-events:auto}
 #stage .brand{background:#e31b23;color:#fff;border-radius:14px;padding:8px 16px;line-height:1.1;box-shadow:0 6px 20px rgba(227,27,35,.3)}#stage .brand b{display:block;font-size:19px;font-weight:800}#stage .brand span{font-size:12px;opacity:.9}
@@ -128,7 +132,11 @@ export async function moTrang(C) {
   function chonToa(t, f) { S.t = t || ''; S.f = null; S.ma = null; $('tom').hidden = true; if (f && t) return moTang(t, f); veTang(); veMb(); hash(); if (!S3) return; t ? S3.chon(t) : (S3.chon(null), S3.nhin(null)) }
   function moTang(t, f) { S.t = t; S.f = f || null; S.ma = null; $('tom').hidden = true; veTang(); veMb(); hash(); S3 && S3.tang(t, S.f); const b = $('tangDs').querySelector('[aria-pressed=true]'); b && b.scrollIntoView({ block: 'nearest' }) }
   function chonCan(ma) { const c = CAN[ma]; if (!c) return; S.t = c.t; S.f = c.f; S.ma = ma; veTang(); veMb(); veTom(); $('mbt').hidden = C.khongBang || innerWidth < 700 || coOp(); hash(); S3 && S3.can(ma) }
+<<<<<<< HEAD
   const mo3d = () => { try { S3 = taoSaBan(st, H, { anh: C.anh || (C.mb ? (t, f, n) => (C.mb(t, f, n) || {}).anh : null), ten: C.ten3d, tt, nhan, ma: (t, f, c) => MA[`${t}|${f}|${c}`] || `${t}-${f}-${c}`, loai: ma => CAN[ma] && CAN[ma].loai, sanLoai: C.sanLoai, toMauLoai: !coQuy, goc: C.goc, matTien: C.matTien, canh: C.canh, nha: C.nha, them: C.them, xa: C.xa, vt: C.vt, coChu: C.coChu, onCanh: C.canh && C.canh.the ? (k, url) => { $('tom').hidden = true; $('canhTen').textContent = k.khu || ''; $('canhGhi').textContent = k.ghi || ''; $('canhMo').hidden = !k.d3; $('canhMo').href = url; $('canhThe').hidden = false } : null,
+=======
+  const mo3d = () => { try { S3 = taoSaBan(st, H, { anh: C.anh || (C.mb ? (t, f, n) => (C.mb(t, f, n) || {}).anh : null), ten: C.ten3d, tt, nhan, ma: (t, f, c) => MA[`${t}|${f}|${c}`] || `${t}-${f}-${c}`, loai: ma => CAN[ma] && CAN[ma].loai, toMauLoai: !coQuy, goc: C.goc, matTien: C.matTien, canh: C.canh, nha: C.nha, them: C.them, xa: C.xa, vt: C.vt, coChu: C.coChu, onCanh: C.canh && C.canh.the ? (k, url) => { $('tom').hidden = true; $('canhTen').textContent = k.khu || ''; $('canhGhi').textContent = k.ghi || ''; $('canhMo').hidden = !k.d3; $('canhMo').href = url; $('canhThe').hidden = false } : null,
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
       onToa: (t, f) => { if (!t) return chonToa(S.t, null); t === S.t && f ? moTang(t, f) : chonToa(t, S.f && S.t ? S.f : null) }, onCan: chonCan });
     $('loi3d').hidden = true } catch (e) { $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
   $('loi3dNut').onclick = mo3d; mo3d();

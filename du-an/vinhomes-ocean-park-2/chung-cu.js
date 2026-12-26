@@ -1,7 +1,11 @@
 // Dùng chung cho sa bàn Ocean Park 2 và Ocean Park 3 (vin3: dự án ở Vin 3 đứng trước). Thêm Masteri Era Landmark, The CityOn (Ocean Park 3).
 // Các tòa chung cư trên sa bàn Ocean Park 2: The Parkland (ốp phối cảnh chủ đầu tư đúng khu đất), Masteri Trinity Square, Masteri Grand Coast, Lumière SpringBay, Lumière Ocean Crest.
 // Viền tòa: quanh/toan-khu-3d.json (python3 tools/ocp2_toan_khu_3d.py). Bấm tòa hoặc tên dự án hiện thẻ tên, nút mở sa bàn dự án.
+<<<<<<< HEAD
 import { FULLTON, EDITION, veEdition, veCau } from './quanh/nhanh-bac.js?v=3';
+=======
+import { FULLTON, EDITION, veEdition } from './quanh/nhanh-bac.js?v=2';
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 const RR = 20037508.342789244, N15 = 256 * 2 ** 15;
 export async function chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabel, flyTo, track, vin3 }) {
   const [C, P] = await Promise.all(['/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=3', '/du-an/The-Parkland/hinh-3d.json?v=1'].map(u => fetch(u).then(r => r.json())));
@@ -24,7 +28,11 @@ export async function chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabe
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.position.y = .06; m.renderOrder = .5; scene.add(m) }
   // The Fullton Edition (giai đoạn 1)
   const ER = EDITION.ranh.map(q => tu(...q)), ET = { da: 'The Fullton Edition', n: 0, kt: { ghi: 'Giai đoạn 1 của The Fullton, chủ đầu tư CapitaLand, liền kề The Fullton Regal.', d3: 'The-Fullton-Regal/' } };
+<<<<<<< HEAD
   const VE = veEdition({ THREE, scene, met: tu }); veCau({ THREE, scene, met: tu, mau: 0xffffff });
+=======
+  const VE = veEdition({ THREE, scene, met: tu });
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   // tòa: bóng đổ, mái, viền
   const T = Object.entries(C.toa).map(([k, t]) => { const p = t.vien.map(vC), xs = p.map(q => q[0]), zs = p.map(q => q[1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, z = (Math.min(...zs) + Math.max(...zs)) / 2;
     const tam = (dx, dz, mau, op, y, o) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(hinh(p.map(([a, b]) => [a + dx, b + dz]))), new THREE.MeshBasicMaterial({ color: mau, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = o; scene.add(m); return m };

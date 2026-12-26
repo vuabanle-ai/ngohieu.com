@@ -98,7 +98,11 @@ SV1-14,Còn hàng,LK,,80.0,232.3,Giãn xây 18T,TN,11004363882,BHS Partners,,
 SV1-18,Còn hàng,LK,,120.0,256.5,Giãn xây 18T,,14203471982,Mayhomes,,
 SV1-24,Còn hàng,LK,,80.0,232.3,Giãn xây 18T,,10627727764,Mayhomes,,
 SV1-26,Còn hàng,LK,,80.0,234.4,Giãn xây 18T,,10648328364,Vietstarland,Độc quyền Vietstarland,
+<<<<<<< HEAD
 SV1-30,Còn hàng,Liền kề,,80.0,232.3,Giãn xây 18T,TN,10816045877,Five Star,Độc quyền Five Star,
+=======
+SV1-30,Còn hàng,Liền kề,,80.0,232.3,Giãn xây 18T,,10816045877,Five Star,Độc quyền Five Star,
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 SV1-32,Còn hàng,LK,,,232.3,Giãn xây 18T,,10816045877,Đất Việt,Độc quyền Đất Việt,
 SV1-34,Còn hàng,LK,,80.0,234.4,Giãn xây 18T,TÂY NAM,11213282596,Home Plus,,
 SV1-38,Còn hàng,LK Góc,,108.4,238.1,Giãn xây 18T,,18004131834,Vietstarland,Độc quyền Vietstarland,
@@ -178,7 +182,11 @@ AN5-22,Check hàng,LK,,70.0,205.1,Hoàn thiện,Đông Bắc,12139032022,"360Lan
 AN5-25,Check hàng,LK,,70.0,212.9,Hoàn thiện,Tây Nam,12575361307,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 AN5-26,Check hàng,LK,,70.0,212.9,Hoàn thiện,Đông Bắc,12508312311,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 HC2-07,Check hàng,LK,,80.0,247.6,Giãn xây 18T,,10368623198,VHS,Độc quyền VHS; quỹ độc quyền chưa bôi nhưng BHS Partners bôi đỏ,
+<<<<<<< HEAD
 HC2-09,Check hàng,Liền kề,,80.0,242.9,Giãn xây 18T,TN,10385292236,Five Star,Độc quyền Five Star; quỹ độc quyền chưa bôi nhưng Five Star bôi đỏ,
+=======
+HC2-09,Check hàng,Liền kề,,80.0,242.9,Giãn xây 18T,Tây Nam,10385292236,Five Star,Độc quyền Five Star; quỹ độc quyền chưa bôi nhưng Five Star bôi đỏ,
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 HC2-11,Check hàng,LK,,80.0,242.9,Giãn xây 18T,TN,10322523838,Vietstarland,Độc quyền Vietstarland; quỹ độc quyền chưa bôi nhưng Five Star bôi đỏ,
 HC5-14,Check hàng,LK,,70.0,207.6,Hoàn thiện,Đông Bắc,12125202244,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 HC5-24,Check hàng,LK,,70.0,207.0,Hoàn thiện,Đông Bắc,12112294087,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",

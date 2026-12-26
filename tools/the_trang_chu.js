@@ -2,8 +2,13 @@
 // Mẫu thẻ và cách chia nhóm lấy thẳng từ đoạn giữa "// <THE>" và "// </THE>" trong index.html, chỉ sửa ở đó.
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(R, f), 'utf8');
 (async () => {
+<<<<<<< HEAD
   const nap = () => import('data:text/javascript;base64,' + Buffer.from(doc('assets/projects.js').replace(/^import [^\n]*\n/gm, '')).toString('base64'));
   let { PROJECTS, TYPE, TAG } = await nap();
+=======
+  const js = doc('assets/projects.js').replace(/^import [^\n]*\n/gm, '');
+  const { PROJECTS, TYPE, TAG } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   let h = doc('index.html');
   // ảnh nhẹ do tools/anh_the.py tạo, chỉ dùng khi đúng mã của ảnh gốc hiện tại
   const nhe = {};
@@ -15,6 +20,7 @@ const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..')
   h = h.replace(/^const NHE=.*$/m, () => 'const NHE=' + JSON.stringify(nhe) + ';');
   const doan = h.match(/\/\/ <THE>[^\n]*\n([\s\S]*?)\/\/ <\/THE>/);
   if (!doan) throw Error('index.html thiếu đoạn // <THE> … // </THE>');
+<<<<<<< HEAD
   const { card, coHang, quyCua, chiaNhom } = new Function('TYPE', 'TAG', doan[1] + ';return{card,coHang,quyCua,chiaNhom}')(TYPE, TAG);
   const coCan = p => { try { return coHang(JSON.parse(doc(quyCua(p)))) } catch (e) { return false } };
   // Ngày đầu tiên có quỹ căn = ngày mở bán (anh Hiếu, 26/12/2026): tự ghi mb vào projects.js, bỏ tag sap-mo-ban.
@@ -35,6 +41,10 @@ const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..')
     ({ PROJECTS } = await nap());
   }
   const moBan = new Set(PROJECTS.filter(p => p.tags.includes('sap-mo-ban') && coCan(p)).map(p => p.id));
+=======
+  const { card, coHang, chiaNhom } = new Function('TYPE', 'TAG', doan[1] + ';return{card,coHang,chiaNhom}')(TYPE, TAG);
+  const moBan = new Set(PROJECTS.filter(p => p.tags.includes('sap-mo-ban') && p.quy).filter(p => { try { return coHang(JSON.parse(doc(p.quy))) } catch (e) { return false } }).map(p => p.id));
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
   const nhom = chiaNhom(PROJECTS, moBan);
   for (const id in nhom) {
     const re = new RegExp(`<div class="frow" id="(\\w+)"(?: hidden)?>(<h3 class="fh">[^<]*</h3><div class="grid fgrid" id="${id}">)[\\s\\S]*?</div><!-- /${id} --></div>`);

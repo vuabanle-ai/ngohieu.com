@@ -1,5 +1,6 @@
 {
  "ver": 1,
+<<<<<<< HEAD
  "updated": "11:59 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
@@ -415,14 +416,38 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 37228000000
+=======
+ "updated": "12:14 25/12/2026",
+ "nguon": "Bảng hàng đại lý (ảnh anh Hiếu gửi 25/12/2026)",
+ "available": {
+  "TD9-43": {
+   "src": "JH",
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 60,
+   "dtxd": 244.1,
+   "gia": 7258963566,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7258963566,
+    "chua_vat": 6737023937,
+    "vat": 521939629
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
    }
   },
   "TD10-44": {
    "src": "JH",
+<<<<<<< HEAD
    "loai": "Shophouse",
    "dt": 60.0,
    "dtxd": 244.1,
    "tcbg": "Giãn xây",
+=======
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 60,
+   "dtxd": 244.1,
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
    "gia": 7697338126,
    "chua_kpbt": true,
    "bg": {
@@ -431,6 +456,7 @@
     "vat": 561791862
    }
   },
+<<<<<<< HEAD
   "TD10-46": {
    "src": "JH",
    "loai": "Shophouse",
@@ -860,12 +886,49 @@
    "dtxd": 243.9,
    "tcbg": "Xây thô",
    "src": "JH",
+=======
+  "HT5-51": {
+   "src": "JH",
+   "tcbg": "Xây thô",
+   "loai": "Shophouse",
+   "dt": 108,
+   "dtxd": 289.9,
+   "gia": 11970060515,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11970060515,
+    "chua_vat": 11130212264,
+    "vat": 839848251
+   }
+  },
+  "DLTH-67": {
+   "src": "JH",
+   "tcbg": "Xây thô",
+   "loai": "Shophouse",
+   "dt": 108,
+   "dtxd": 417.9,
+   "gia": 14622869082,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14622869082,
+    "chua_vat": 13541856415,
+    "vat": 1081012667
+   }
+  },
+  "HT4-23": {
+   "src": "JH",
+   "tcbg": "Xây thô",
+   "loai": "Liền kề",
+   "dt": 60,
+   "dtxd": 243.9,
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
    "gia": 7883298937,
    "chua_kpbt": true,
    "bg": {
     "tttd": 7883298937,
     "chua_vat": 7304601547,
     "vat": 578697390
+<<<<<<< HEAD
    },
    "since": "26/12/2026",
    "why": "báo thủ công"
@@ -1196,4 +1259,11 @@
    "n": 1
   }
  ]
+=======
+   }
+  }
+ },
+ "sold": {},
+ "check": {}
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 }

@@ -165,6 +165,7 @@ def read_source(n, data):
     return res
 
 
+<<<<<<< HEAD
 def doc_tay(now):
     """Căn nhập tay -> (tên nguồn, dữ liệu). Quá CU_NGAY ngày không cập nhật thì gỡ như bảng hàng cũ."""
     p = os.path.join(ROOT, 'tools', 'nguon-thu-cong', 'fullton.json')
@@ -175,6 +176,8 @@ def doc_tay(now):
     return d['ten'], d
 
 
+=======
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 def main():
     local = sys.argv[1] if len(sys.argv) > 1 else None
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))); today = now.strftime('%d/%m/%Y')
@@ -202,11 +205,14 @@ def main():
                 if dq: dq_ok.add(code)
                 if ck: chk_txt.add(code)
                 info.setdefault(code, []).append((ten, dq, q))
+<<<<<<< HEAD
     tc, tay = doc_tay(now)                           # căn anh Hiếu gửi ảnh (tools/nguon-thu-cong/fullton.json)
     if tc: ok.add(tc)
     for code, q in tay.get('can', {}).items():
         if code in listed: continue                   # đã lên bảng hàng đại lý: theo bảng hàng
         listed[code] = {tc}; info[code] = [(tc, False, dict(q))]
+=======
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     try: prev = json.load(open(OUT, encoding='utf-8'))
     except Exception: prev = {}
     if prev.get('ver') != VER: prev = {}            # đổi nguồn / đổi cách đọc: làm lại từ đầu
@@ -242,6 +248,7 @@ def main():
         if c in marked and c not in dq_ok: continue
         if c in chk_txt: check[c] = {**merge(c, srcs), 'why': 'bảng hàng ghi Check admin'}; continue
         avail[c] = merge(c, srcs)
+<<<<<<< HEAD
     for c in tay.get('can', {}):                     # ghi chú cho bảng hàng tổng hợp
         if avail.get(c, {}).get('src') == [tc]: avail[c]['why'] = 'giá niêm yết dự kiến, chưa có giá theo phương án'
     for c, b in tay.get('bo_sung', {}).items():      # ảnh, giá sửa theo phiếu anh Hiếu gửi; đại lý đổi giá thì thôi
@@ -249,6 +256,8 @@ def main():
         if not q or (q.get('bg') or {}).get('tttd') != b.get('khi_tttd'): continue
         if b.get('bg'): q['bg'] = {**q['bg'], **b['bg']}
         if b.get('anh'): q['anh'] = b['anh']
+=======
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
     for c in dq_ok:
         if c in marked:
             q = avail.pop(c, None) or merge(c, listed.get(c, []))

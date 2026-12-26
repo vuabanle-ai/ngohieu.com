@@ -66,8 +66,11 @@ DU_AN = {
   'Sa bàn 3D Sky Oasis Ecopark: tòa S1, S2, S3, S-Premium từng tầng, từng căn, mặt bằng chủ đầu tư ốp sàn, diện tích, hướng, tầm view.'),
 '/du-an/Ecopark-Hung-Yen/boutique/': ('Swanlake Boutique Ecopark: sa bàn 3D tòa B1, B2, B3, mặt bằng căn', 'Swanlake Boutique Ecopark', 'Swanlake Boutique',
   'Sa bàn 3D Swanlake Boutique Ecopark: tòa B1, B2, B3 từng tầng, từng căn, mặt bằng chủ đầu tư ốp sàn, diện tích tim tường, thông thủy, sân vườn riêng.'),
+<<<<<<< HEAD
 '/du-an/Ecopark-Hung-Yen/meraki/': ('Meraki Residences Ecopark: sa bàn 3D tháp M1, M2, mặt bằng căn', 'Meraki Residences Ecopark', 'Meraki Ecopark',
   'Sa bàn 3D Meraki Residences Ecopark: 2 tháp M1, M2 30 tầng từng tầng, từng căn theo mặt bằng điển hình, loại căn, diện tích, hướng.'),
+=======
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 '/du-an/Ecopark-Hung-Yen/thuy-tien/': ('Thủy Tiên Ecopark: sa bàn 3D tòa TT1, TT2, mặt bằng từng căn', 'Thủy Tiên Ecopark', 'Thủy Tiên Sky Villas',
   'Sa bàn 3D Thủy Tiên Sky Villas Ecopark: tòa TT1, TT2 từng tầng, từng căn, mặt bằng chủ đầu tư ốp sàn, loại căn, diện tích, hướng, tầm view.'),
 '/du-an/Ecopark-Hung-Yen/landmark/': ('The Landmark Ecopark: sa bàn 3D tòa L1, L2, mặt bằng từng tầng', 'The Landmark Ecopark', 'The Landmark Residences',
@@ -174,8 +177,11 @@ TRANG = {
   'Danh bạ tiện ích Ecopark và các khu Vinhomes Hà Nội: giặt là, siêu thị, nhà thuốc, spa, gym, ngân hàng, sửa chữa, giờ mở cửa, chỉ đường.'),
 '/am-thuc/dang-ky-quan/': ('Đăng ký quán ăn miễn phí ở Ecopark, Vinhomes | Chợ Dự Án',
   'Chủ quán ăn, cà phê, cửa hàng ở Ecopark và các khu Vinhomes đăng ký miễn phí: tên quán, menu, ảnh, giờ mở cửa, bản đồ chỉ đường.'),
+<<<<<<< HEAD
 '/tien-ich/ecopark/so-tay/': ('Sổ tay cư dân Ecopark: thẻ cư dân, phí, quy định thi công',
   'Tóm tắt Sổ tay cư dân, quy định quản lý thi công Ecopark: thẻ cư dân, Ecobus, gửi xe, phí quản lý, rác thải, ký quỹ, giờ thi công căn hộ, biệt thự.'),
+=======
+>>>>>>> 8988e7d27 (SEO: cập nhật tự động 12:26 25/12/2026)
 '/chinh-sach-bao-mat/': ('Chính sách bảo mật thông tin | choduan.com',
   'Chính sách bảo mật của choduan.com: cách web đếm lượt truy cập, dùng Google Analytics vào việc gì và cách anh chị tắt, xoá dữ liệu.'),
 }
