@@ -393,6 +393,22 @@
     "vat": 1176163641
    },
    "ngay": "26/12/2026"
+  },
+  "DLTH-75": {
+   "src": "MICC",
+   "tcbg": "Xây thô",
+   "loai": "Shophouse",
+   "dt": 179.5,
+   "dtxd": 595.5,
+   "gia": 23887235505,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 23887235505,
+    "chua_vat": 21715668641,
+    "vat": 2171566864
+   },
+   "ma_an": "DLTH-7x",
+   "ngay": "26/12/2026"
   }
  },
  "sold": {
