@@ -471,6 +471,7 @@ const WCOLS = { B1: UNITS.filter(u => u[0] === 'B1'), B2: UNITS.filter(u => u[0]
 let Q = { can: {} }, TF = '', WF = '', V3 = null;
 const daiOf = f => { const n = parseInt(f, 10); return n < 10 ? '0' : String(Math.floor(n / 10)); };
 const DAI = u => (Q.dai || []).filter(d => d.w === u.w && d.c === u.c && d.dai === daiOf(u.f));
+const tenCan = u => st(u) === 'dai' ? `${u.w}-${daiOf(u.f)}X-${u.c}` : u.id; // căn chỉ rõ dải tầng: ghi đúng mã bảng hàng (B3-1X-09)
 const st = u => (Q.can[u.id] || {}).tt || (DAI(u).length ? 'dai' : 'sap'); const STT = { sap: 'Sắp mở bán', dai: 'Có hàng trong dải tầng (chưa rõ tầng)', con: 'Còn hàng', ban: 'Đã bán', dq: 'Quỹ độc quyền', giu: 'Đang giữ chỗ' };
 const ty = s => (s / 1e9).toFixed(2).replace('.', ',');
 const shown = u => (!TF || u.t === TF) && (!WF || u.w === WF);
@@ -530,10 +531,10 @@ window.openCardQ = id => openCard(id);
 function openCard(id) {
  const u = BYID[id]; if (!u) return; const s = st(u), q = Q.can[id] || {}, T = TYPES[u.t];
  $('cTag').textContent = STT[s]; $('cTag').className = 'tag ' + s;
- $('cTitle').textContent = `Căn ${id}`;
+ $('cTitle').textContent = `Căn ${tenCan(u)}`;
  const DS0 = DAI(u), dmin = DS0.length ? Math.min(...DS0.map(d => d.gia)) : 0;
  $('cPrice').innerHTML = !q.gia && DS0.length ? `${DS0.length > 1 ? 'Từ ' : ''}${ty(dmin)} tỷ<small>Căn ${u.w}-${daiOf(u.f)}X-${u.c} trên bảng hàng chỉ ghi dải tầng ${daiOf(u.f) === '0' ? '7–9' : daiOf(u.f) === '4' ? '40' : daiOf(u.f) + '0–' + daiOf(u.f) + '9'}, chưa rõ tầng cụ thể · ${DS0.map(d => d.ghi + (d.huong ? ', BC ' + d.huong : '') + ' (Nguồn ' + d.nguon + ')').join(' · ')} · nhắn Zalo để biết tầng</small>` : q.gia ? `${ty(q.gia)} tỷ<small>${q.ghi ? q.ghi + (q.nguon ? ' (Nguồn ' + q.nguon + ')' : '') : 'Giá gồm VAT, chưa KPBT'}${q.dt ? ` · ${q.dt.toLocaleString('vi-VN')} m² · ~${Math.round(q.gia / q.dt / 1e6)} tr/m²` : ''}</small>` : `Giá từ 92 tr/m²<small>Đơn giá sau CK, TT tiêu chuẩn, gồm VAT, chưa KPBT · giá từng căn cập nhật khi có bảng hàng</small>`;
- $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], (() => { const a = AREA[planOf(u.f)][u.w + '-' + u.c]; return a ? ['Diện tích', `${a[0].toLocaleString('vi-VN')} m² thông thủy · ${a[1].toLocaleString('vi-VN')} m² tim tường${exact(u.f) ? '' : ' (tham khảo tầng 8–12)'}`] : null; })(), ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', s === 'dai' ? `${daiOf(u.f)}X (bảng hàng chỉ ghi dải tầng ${daiOf(u.f) === '0' ? '7–9' : daiOf(u.f) === '4' ? '40' : daiOf(u.f) + '0–' + daiOf(u.f) + '9'})` : u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], (() => { const a = AREA[planOf(u.f)][u.w + '-' + u.c]; return a ? ['Diện tích', `${a[0].toLocaleString('vi-VN')} m² thông thủy · ${a[1].toLocaleString('vi-VN')} m² tim tường${exact(u.f) ? '' : ' (tham khảo tầng 8–12)'}`] : null; })(), ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
  $('cGift').innerHTML = '<b>Ưu đãi đặt chỗ sớm:</b> chiết khấu 1% vào giá bán chưa VAT + miễn phí 2 năm phí quản lý. 5 phương án thanh toán: chuẩn, thảnh thơi, nhanh, hỗ trợ lãi suất, đặc biệt (1%/tháng).';
  $('cPl').innerHTML = planSVG(u.f, id);
  $('cLay').src = LAYOUT[u.t]; $('cL3').dataset.l3 = u.t; $('cLay').dataset.z = LAYOUT[u.t];
@@ -1031,7 +1032,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
   if (e.buttons) return; const o = pick(e), u = o && o.userData.id ? o : null; if (u !== HOV) { HOV = u; paint(); }
   const tp = $('tip'); if (!o) { tp.style.display = 'none'; return; }
   if (o.userData.tower) tp.innerHTML = `<b>Tòa ${o.userData.tower}</b><br>Chưa mở bán – cập nhật sau`;
-  else { const x = BYID[o.userData.id], q = Q.can[x.id] || {}; tp.innerHTML = `<b>${x.id}</b> · ${TYPES[x.t].pn}<br>${STT[st(x)]}${q.gia ? ' · ' + ty(q.gia) + ' tỷ' : ''}`; }
+  else { const x = BYID[o.userData.id], q = Q.can[x.id] || {}; tp.innerHTML = `<b>${tenCan(x)}</b> · ${TYPES[x.t].pn}<br>${STT[st(x)]}${q.gia ? ' · ' + ty(q.gia) + ' tỷ' : ''}`; }
   const r = box.getBoundingClientRect(); tp.style.left = (e.clientX - r.left) + 'px'; tp.style.top = (e.clientY - r.top) + 'px'; tp.style.display = 'block';
  });
  renderer.domElement.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; if (HOV) { HOV = null; paint(); } });
