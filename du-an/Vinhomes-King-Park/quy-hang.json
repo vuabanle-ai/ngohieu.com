@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:12 26/12/2026",
+ "updated": "15:45 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-101": {
@@ -487,6 +487,20 @@
     "tttd": 12629616187,
     "chua_vat": 11708883464,
     "vat": 920732723
+   }
+  },
+  "HT8-08": {
+   "src": "JH",
+   "loai": "Liền kề",
+   "dt": 83.2,
+   "dtxd": 279.3,
+   "tcbg": "Xây thô",
+   "gia": 10733034734,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10733034734,
+    "chua_vat": 9948617364,
+    "vat": 784417370
    }
   },
   "LV17-18": {
