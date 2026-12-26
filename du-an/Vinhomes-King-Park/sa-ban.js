@@ -666,6 +666,7 @@ const ty2 = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFr
 // hướng mặt trước của lô (phía lòng đường): ngược phía dãy lưng; sau = nửa chiều sâu lô
 function matTruoc(c) { if (c._mt) return c._mt; const ax = c.ax, nb = lots.filter(L => L.pre !== c.pre && Math.abs(L.cx - c.cx) < 25 && Math.abs(L.cz - c.cz) < 25 && Math.hypot(L.cx - c.cx, L.cz - c.cz) < 25);
   let sg = 1; if (nb.length) { const mx = nb.reduce((s, L) => s + L.cx, 0) / nb.length, mz = nb.reduce((s, L) => s + L.cz, 0) / nb.length; sg = (c.cx - mx) * ax.ux + (c.cz - mz) * ax.uz >= 0 ? 1 : -1 }
+  if (!nb.length && c.pre === 'LV17') sg = -1;   // dãy một mặt đường: mặt trước quay ra đường Lam Viên 17, không phải phía vườn
   const pr = c.poly.map(([x, z]) => (X(x) - c.cx) * ax.ux + (Z(z) - c.cz) * ax.uz);
   return c._mt = { x: ax.ux * sg, z: ax.uz * sg, sau: sg > 0 ? Math.max(...pr) : -Math.min(...pr) } }
 const GIA_LO = new Map(), GIA_NHOM = new Map();
