@@ -57,6 +57,8 @@ H=f'''<!DOCTYPE html>
 <tr><th scope="row">Chủ đầu tư</th><td>Liên danh CTCP Tập đoàn Flamingo, CTCP Hồng Hạc Đại Lải và Tổng công ty 319 Bộ Quốc phòng</td></tr>
 <tr><th scope="row">Vị trí</th><td>Đường Cao Lỗ, xã Đông Anh, Hà Nội, trong Vành đai 3</td></tr>
 <tr><th scope="row">Vốn đầu tư</th><td>Khoảng 5.363 tỷ đồng</td></tr>
+<tr><th scope="row">Cây xanh</th><td>Tỷ lệ che phủ trên 60%</td></tr>
+<tr><th scope="row">Nhà ở xã hội</th><td>Khoảng 2,4 ha; 9 tầng và 1 hầm, mật độ xây dựng 40%</td></tr>
 <tr><th scope="row">Dân số dự kiến</th><td>Khoảng 5.600 người</td></tr>
 <tr><th scope="row">Hoàn thành</th><td>Dự kiến năm 2032</td></tr>
 <tr><th scope="row">Giá bán</th><td>Chưa công bố bảng hàng, bảng giá</td></tr>
@@ -75,8 +77,14 @@ H=f'''<!DOCTYPE html>
 
 <section class="sec x" id="tien-ich"><h2>8 công trình tiện ích trong dự án</h2>
 <ul class="ct11">{ti}</ul>
-<div class="hai" style="margin-top:20px"><div><h3>Rừng trên mặt đất, trên mái và dưới nước</h3><p>Theo chủ đầu tư, nhà nào cũng trồng cây ở sân vườn, từng tầng, mảng tường và mái. Hồ, kênh trong khu dùng nước tuần hoàn, lọc sinh học và 6 lớp thực vật thủy sinh.</p><p>Tầng mái có bể bơi, bàn tiệc, vườn rau và pin mặt trời. Brochure ghi mái năng lượng giúp tiết kiệm 40% chi phí điện.</p></div>
-<div><h3>Đô thị thông minh, chuẩn EDGE</h3><p>Dự án dự kiến có trung tâm điều hành (IOC), mạng thiết bị kết nối (IoT), robot tuần tra và nhà thông minh trong từng căn.</p><p>Chủ đầu tư đã ký với SGS Việt Nam để theo đuổi chứng nhận công trình xanh EDGE. Đây là cam kết, chưa phải chứng nhận đã cấp.</p></div></div></section>
+<div class="hai" style="margin-top:20px"><div><h3>Rừng trên mặt đất, trên mái và dưới nước</h3><p>Theo chủ đầu tư, nhà nào cũng trồng cây ở sân vườn, từng tầng, mảng tường và mái. Hồ, kênh trong khu dùng nước tuần hoàn, lọc sinh học và 6 lớp thực vật thủy sinh.</p><p>Tầng mái có bể bơi, bàn tiệc, vườn rau và pin mặt trời. Brochure ghi mái năng lượng giúp tiết kiệm 40% chi phí điện.</p><p>Tại lễ khởi công, chủ đầu tư giới thiệu thêm onsen trên mái và Farm Sky: vườn rau, vườn hoa, cây ăn quả ngay trên nhà.</p></div>
+<div><h3>Đô thị thông minh, chuẩn EDGE</h3><p>Dự án dự kiến có trung tâm điều hành (IOC), mạng thiết bị kết nối (IoT), robot tuần tra và nhà thông minh trong từng căn.</p><p>Chủ đầu tư đã ký với SGS Việt Nam để theo đuổi chứng nhận công trình xanh EDGE. Đây là cam kết, chưa phải chứng nhận đã cấp.</p></div></div>
+<h3 style="margin-top:20px">Đơn vị hợp tác đã công bố</h3>
+<ul class="ds">
+<li><b>GK Archi</b>: tư vấn quy hoạch, kiến trúc (công bố 30/6/2026).</li>
+<li><b>Central Retail Việt Nam</b>: biên bản ghi nhớ ngày 30/7/2026, cùng nghiên cứu trung tâm thương mại. Chưa phải hợp đồng thuê hay vận hành.</li>
+<li><b>Hyundai HT, StarX</b>: thỏa thuận phát triển nhà thông minh.</li>
+<li><b>Nexwise, TCL, XIOLIFT, XPENG</b>: nghiên cứu giải pháp đô thị thông minh.</li></ul></section>
 
 <section class="sec" id="thu-vien"><h2>Phối cảnh The Forest Resort</h2><div class="gal">{ga}<figure>{an("pc/phoi-canh-tong-the.webp","Phối cảnh tổng thể The Forest Resort Flamingo Cổ Loa City","Phối cảnh tổng thể")}<figcaption>Phối cảnh tổng thể có chú thích</figcaption></figure></div></section>
 
@@ -99,6 +107,8 @@ H=f'''<!DOCTYPE html>
 <article><h3>Flamingo Cổ Loa City có phải Flamingo Forest City Đông Anh?</h3><p>Phải. Flamingo Forest City là tên cũ, từ tháng 10/2026 dự án mang tên The Forest Resort – Flamingo Cổ Loa City.</p></article>
 <article><h3>Giá bán Flamingo Cổ Loa City bao nhiêu?</h3><p>Chủ đầu tư chưa công bố bảng giá. Sa bàn sẽ hiện mã căn, giá và tình trạng khi có bảng hàng.</p></article>
 <article><h3>Dự án có những loại nhà nào?</h3><p>Boulevard Shophouse, Forest Shophouse, Green Townhouse, Floating Townhouse, Island Villa, Grand Island Villa, căn hộ Forest In The Sky, căn hộ dịch vụ và nhà ở xã hội.</p></article>
+<article><h3>Dự án có nhà ở xã hội không?</h3><p>Có, khoảng 2,4 ha ở phía nam. Tài liệu giới thiệu năm 2026 ghi 9 tầng và 1 hầm. Chưa có giá và thời gian nhận hồ sơ.</p></article>
+<article><h3>Trung tâm thương mại do ai vận hành?</h3><p>Chưa chốt. Flamingo và Central Retail Việt Nam mới ký biên bản ghi nhớ để cùng nghiên cứu.</p></article>
 <article><h3>Diện tích nhà nhỏ nhất, lớn nhất?</h3><p>Green Townhouse từ 70 m² đất. Grand Island Villa rộng 192 m² đất, sàn xây dựng dự kiến 549,12 m².</p></article>
 </div></section>
 <section class="sec" style="padding-top:12px"><p class="mut" style="margin:0;max-width:95ch">Sa bàn dựng từ tổng mặt bằng trong brochure chủ đầu tư, đặt lên ảnh vệ tinh Esri theo đường Cao Lỗ, đường làng Uy Nỗ và đường sắt. Vị trí có thể lệch vài mét tới hơn chục mét. Hình khối nhà, cây, chiều cao tòa là minh họa. Ảnh phối cảnh do chủ đầu tư phát hành, có thể thay đổi theo hồ sơ được duyệt.</p></section>
@@ -111,7 +121,7 @@ if(P.hidden)return;if(e.target.closest('[data-dong]')||e.target.classList.contai
 function dong(){{P.hidden=true;document.documentElement.style.overflow='';truoc&&truoc.focus({{preventScroll:true}})}}
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!P.hidden)dong()}})}})();
 </script>
-<script type="module" src="sa-ban.js?v=2"></script>
+<script type="module" src="sa-ban.js?v=3"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>

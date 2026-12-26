@@ -1305,7 +1305,7 @@ dict(
 </ul>
 <p>Các mẫu cao 4 tầng, có tầng mái bố trí bể bơi, sân vườn và pin mặt trời.</p>
 <h2>Căn hộ và nhà ở xã hội</h2>
-<p>Căn hộ cao cấp Forest In The Sky – Flamingo Cổ Loa nằm mặt đường Cao Lỗ. Căn hộ dịch vụ Premium Residences & Suites ở cạnh công viên Rock Park. Nhà ở xã hội Flamingo Social Housing ở phía nam dự án. Chủ đầu tư chưa công bố số tầng, số căn và diện tích từng loại.</p>
+<p>Căn hộ cao cấp Forest In The Sky – Flamingo Cổ Loa nằm mặt đường Cao Lỗ. Căn hộ dịch vụ Premium Residences & Suites ở cạnh công viên Rock Park. Nhà ở xã hội Flamingo Social Housing ở phía nam, khoảng 2,4 ha, 9 tầng và 1 hầm theo tài liệu giới thiệu năm 2026. Chủ đầu tư chưa công bố số căn, số tầng của khối căn hộ thương mại.</p>
 <h2>Tiện ích</h2>
 <ul>
 <li>Công viên nghệ thuật Rock Park và hồ trung tâm; hồ, công viên thành phố phía bắc.</li>
@@ -1313,6 +1313,8 @@ dict(
 <li>Trường liên cấp quốc tế K-12, bệnh viện đa khoa công nghệ cao An Tuệ.</li>
 <li>Trung tâm văn hóa nghệ thuật Lạc Việt Heritage.</li>
 </ul>
+<h2>Đơn vị hợp tác</h2>
+<p>GK Archi tư vấn quy hoạch, kiến trúc. Ngày 30/7/2026, Flamingo và Central Retail Việt Nam ký biên bản ghi nhớ nghiên cứu trung tâm thương mại trong dự án. Hyundai HT và StarX tham gia phần nhà thông minh; Nexwise, TCL, XIOLIFT, XPENG tham gia nghiên cứu giải pháp đô thị thông minh. Các biên bản ghi nhớ là bước đầu, chưa phải hợp đồng vận hành.</p>
 <h2>Pháp lý và tiến độ</h2>
 <p>Cuối tháng 12/2025, Hà Nội phê duyệt kết quả chọn liên danh nhà đầu tư. Dự án động thổ ngày 18/5/2026, được triển khai theo Quyết định 5649/QĐ-UBND ngày 9/10/2026 và khởi công ngày 24/12/2026. Hoàn thành toàn khu dự kiến năm 2032.</p>
 <p>Tính đến ngày 26/12/2026 chưa có bảng hàng, giá bán và chính sách chính thức. Trước khi giữ chỗ hoặc đặt cọc nên xem văn bản đủ điều kiện bán, đơn vị nhận tiền và thời hạn sử dụng đất của từng loại sản phẩm.</p>
@@ -1321,6 +1323,7 @@ dict(
       ('Chủ đầu tư Flamingo Cổ Loa City là ai?','Liên danh CTCP Tập đoàn Flamingo, CTCP Hồng Hạc Đại Lải và Tổng công ty 319 Bộ Quốc phòng.'),
       ('Flamingo Cổ Loa City có phải Flamingo Forest City không?','Phải. Flamingo Forest City Đông Anh là tên cũ của dự án.'),
       ('Giá bán Flamingo Cổ Loa City bao nhiêu?','Chủ đầu tư chưa công bố bảng giá. Trang sẽ cập nhật khi có bảng hàng.'),
+      ('Flamingo Cổ Loa City có nhà ở xã hội không?','Có, khoảng 2,4 ha ở phía nam dự án. Chưa có giá và thời gian nhận hồ sơ.'),
       ('Khi nào Flamingo Cổ Loa City hoàn thành?','Toàn dự án dự kiến hoàn thành năm 2032. Mốc bàn giao từng loại nhà chưa công bố.')]),
 dict(
  dir='Noble-Palace-Long-Bien', ngay='2026-12-19', name='Noble Palace Long Biên', short='Noble Palace Long Biên', alt='Sa bàn 172 lô biệt thự song lập Noble Palace Long Biên, phân khu Venus và Artemis',

@@ -6,3 +6,4 @@ Chỉnh 26/12/2026 (anh Hiếu vẽ: mép đông phải ra sát đường sắt)
 Số lô đếm theo ô "cửa" trên bản vẽ: BS 92, FS 115, GT 124, FT 71, IV 96, GV 16 = 514.
 
 Ảnh 26/12/2026: pc/day-biet-thu-ven-ho.webp, pc/toan-canh-tu-tren-cao.webp và anh-flamingo-co-loa.jpg là 2 ảnh nét anh Hiếu gửi (1200 × 683), thay ảnh chụp brochure ở đầu trang và ảnh thẻ. Ảnh trên forestdonganh.com in chìm tên web đó nên không đăng.
+Nhà ở xã hội 9 tầng + 1 hầm, 2,4 ha (tài liệu giới thiệu 2026; 2,4 ha có trên vtcnews.vn). Giá 250 – 300 triệu/m² trên web môi giới KHÔNG đăng vì không phải số chủ đầu tư.
