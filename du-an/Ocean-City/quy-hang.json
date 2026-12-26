@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "06:26 26/12/2026",
+"updated": "09:56 26/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -9239,30 +9239,24 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
-"Phúc Lộc",
-"Queen Land",
+"Novasky",
 "SSM",
 "Tân Hương Phát",
-"Tân Thời Đại",
 "VHS",
-"VSL",
 "Đất Việt"
 ],
-"loai": "SH",
-"dt": "120",
+"loai": "Shophouse",
+"dt": "120.0",
 "dtxd": "448.5",
 "tcbg": "Thô",
 "huong": "Tây - Nam Đông - Bắc",
 "gia": 26013208481,
 "bg": {
-"tttd": 23435865660,
-"tts": 21686933650,
-"vay": 24252033930
+"tts": 21686000000
 },
-"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
+"quy": "Độc quyền Newstarland, Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
@@ -9275,23 +9269,8 @@
 "tcbg": "Thô"
 },
 {
-"src": "Queen Land",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
 "src": "Bighomes",
 "gia": 26013208481
-},
-{
-"src": "Phúc Lộc",
-"gia": 26013208481,
-"tcbg": "Thô"
-},
-{
-"src": "Tân Thời Đại",
-"gia": 26013208481,
-"tcbg": "Thô"
 },
 {
 "src": "SSM",
@@ -9310,17 +9289,13 @@
 },
 {
 "src": "Home Plus",
-"gia": 26013208481
-},
-{
-"src": "MICC",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
 {
 "src": "VHS",
 "gia": 26013208481,
-"tcbg": "Bàn giao thô"
+"tcbg": "Shophouse"
 },
 {
 "src": "Tân Hương Phát",
@@ -9328,7 +9303,7 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "quỹ độc quyền chưa bôi nhưng Home Plus, MICC, Queen Land, SSM, Tân Thời Đại, VHS, VSL bôi đỏ"
 },
 "ĐLSH-57": {
 "src": [
@@ -9338,6 +9313,7 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
+"Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
@@ -9434,6 +9410,7 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
+"Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
@@ -9530,6 +9507,7 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
+"Novasky",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
