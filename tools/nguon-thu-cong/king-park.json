@@ -440,6 +440,20 @@
    },
    "ma_an": "HT8-0X",
    "ngay": "26/12/2026"
+  },
+  "LV16-21": {
+   "src": "MICC",
+   "tcbg": "Giãn xây",
+   "loai": "Biệt thự song lập",
+   "dt": 166.6,
+   "dtxd": 350.0,
+   "gia": 21730000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 21730000000
+   },
+   "ma_an": "LV16-2x",
+   "ngay": "26/12/2026"
   }
  },
  "sold": {

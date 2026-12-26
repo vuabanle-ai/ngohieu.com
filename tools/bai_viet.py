@@ -156,6 +156,7 @@ dict(
 <ul>
 <li><b>Quà tặng Early Bird</b> 100 triệu đồng.</li>
 <li><b>Thanh toán sớm</b>: quỹ căn xây thô chiết khấu 8%; quỹ căn giãn xây chiết khấu 8% giá trị đất.</li>
+<li><b>Đặc quyền Tri ân Kinh Bắc</b>: ưu đãi 2% dành riêng cho khách hàng đang sinh sống và làm việc tại Bắc Ninh.</li>
 <li><b>Đặt cọc</b>: liền kề 100 triệu/căn, biệt thự 200 triệu/căn. Ký thỏa thuận (TTKQ) 01/2027 đóng 10%, ký HĐMB dự kiến 03/2027 đóng 10% và 5% đảm bảo nghĩa vụ hợp đồng.</li>
 <li><b>Quỹ căn xây thô</b>, tiến độ chuẩn: 15% sau 2, 4, 6 tháng; 30% khi bàn giao dự kiến 12/2027. Thanh toán sớm: 70% sau 30 ngày, 5% khi bàn giao.</li>
 <li><b>Quỹ căn giãn xây 18 tháng</b>: trả tiền đất trước, tiền xây từ tháng thứ 16 (15% + 5%, rồi 15% các tháng 19, 22, 24, 26), 20% khi bàn giao.</li>
