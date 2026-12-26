@@ -198,7 +198,6 @@ BM61-13,Còn hàng,Song lập,,162,360.6,Thô,,14847621410,Đất Việt,Độc 
 BM61-39,Còn hàng,Song lập,,162,360.6,Thô,,21019138122,Mai Việt Land,,
 BM61-42,Còn hàng,Song lập,,162,360.6,Thô,,36390545930,Đất Việt,Độc quyền Đất Việt,
 BM62-17,Còn hàng,Biệt thự Song lập,,162,360.6,Bàn giao thô - có thang,,19016526169,VHS,,
-BM63-02,Còn hàng,Song lập,,162,373.2,Thô,,18703902254,Mayhomes,,
 BM64-03,Còn hàng,Đơn lập,,279,428.0,Thô,,116809087151,Trường Phát,Độc quyền Trường Phát,
 BM65-04,Còn hàng,Song lập,,162,364.4,Thô,,14667674278,Trường Phát,Độc quyền Trường Phát,
 BM65-11,Còn hàng,Song lập,,162,356.7,Thô,,14593516418,Mayhomes,,
@@ -413,7 +412,6 @@ TĐ19-51,Còn hàng,Liền kề,,70,225.9,Giãn xây,,7486690451,QTC,,
 TĐ19-53,Còn hàng,Liền kề,,70,187.3,Giãn xây,,6893524041,QTC,,
 TĐ2-10,Còn hàng,Liền Kề,,88.9,246.2,Giãn xây,Tây Tắc - Tây Nam,14178917817,Tân Hương Phát,,
 TĐ2-126,Còn hàng,Liền kề,,96,187.2,Giãn xây - có thang,,9591843436,VHS,,
-TĐ2-36,Còn hàng,Liền kề,,70,230.5,Giãn xây,,9783997485,Mayhomes,,
 TĐ2-46,Còn hàng,LK Góc,,97.6,300.3,Giãn xây,TN,15767930665,MICC,Độc quyền MICC,
 TĐ2-48,Còn hàng,Liền kề,,88.5,261.4,Giãn xây,,14436116644,Novasky,Độc quyền Novasky,
 TĐ20-15,Còn hàng,Liền kề,,80,146.6,Giãn xây,,6825328354,"Tân Thời Đại, VHS",,
@@ -470,7 +468,8 @@ TĐ51-13,Còn hàng,Biệt thự Song lập,,162,323.1,Giãn xây - có thang,,1
 TĐ52-06,Còn hàng,Biệt thự Song lập,,216.5,465.5,Giãn xây - có thang,,31085470034,VHS,,
 TĐ54-04,Còn hàng,Liền kề,,70,209.4,Giãn xây - có thang,,8652092255,VHS,,
 TĐ54-06,Còn hàng,Liền kề,,70,248.3,Giãn xây - có thang,,9340487311,VHS,,
-TĐ54-12,Còn hàng,Liền kề,,112,248.4,Giãn xây - có thang,,,VHS,,
+TĐ54-10,Còn hàng,Liền kề,,70,248.3,Giãn xây - có thang,,9289909030,VHS,,
+TĐ54-12,Còn hàng,Liền kề,,112,248.4,Giãn xây - có thang,,12671125847,VHS,,
 TĐ54-14,Còn hàng,Liền kề,,112,226.1,Giãn xây - có thang,,12479456431,VHS,,
 TĐ54-44,Còn hàng,Liền kề,,82,289.8,Giãn xây,,10600136259,Tiến Phát Sunrise,Độc quyền Tiến Phát Sunrise,
 TĐ54-60,Còn hàng,Liền kề,,112,237.6,Giãn xây - có thang,,10150541677,VHS,,
@@ -481,6 +480,7 @@ TĐ55-65,Còn hàng,LK xẻ khe,,80,157.6,Giãn xây,TB,11319049161,MICC,Độc 
 TĐ56-04,Còn hàng,Liền kề,,70,243.1,Giãn xây - có thang,,8081914291,VHS,,
 TĐ56-06,Còn hàng,Liền kề,,70,237.7,Giãn xây - có thang,,8086079349,VHS,,
 TĐ56-16,Còn hàng,Liền kề,,70,238.4,Giãn xây - có thang,,7990939319,VHS,,
+TĐ56-23,Còn hàng,Liền kề,,80,150.8,Giãn xây - có thang,,7387751539,VHS,,
 TĐ56-24,Còn hàng,Liền kề,,112,238.6,Giãn xây,,10644688354,QTC,,
 TĐ56-37,Còn hàng,Liền kề,,82,289.8,Giãn xây,,10985253786,QTC,,
 TĐ56-38,Còn hàng,Liền kề,,82,289.8,Giãn xây,,11192624788,QTC,,
@@ -721,6 +721,7 @@ BM61-10,Đã bán,Song lập,,162,360.8,Thô,,14524730875,Mayhomes,không còn h
 BM61-32,Đã bán,Song lập,,162,360.8,Thô,,13932328688,,đại lý bôi đỏ / ghi đã bán: Tân Thời Đại,22/12/2026
 BM61-43,Đã bán,Đơn lập,,279,434.1,Thô,TN,61265070644,MICC,không còn hiện trên bảng hàng đại lý,23/12/2026
 BM62-09,Đã bán,Song lập,,162,360.8,Thô,,18475561263,Mayhomes,không còn hiện trên bảng hàng đại lý,24/12/2026
+BM63-02,Đã bán,Song lập,,162,373.2,Thô,,18703902254,Mayhomes,không còn hiện trên bảng hàng đại lý,26/12/2026
 BM63-08,Đã bán,Song lập,,162,373.2,Thô,,17393958546,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 BM65-03,Đã bán,Song lập,,162,373.2,Thô,,14198871182,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
 BM65-14,Đã bán,Song lập,,162,373.1,Thô,,14643190743,Trường Phát,không còn hiện trên bảng hàng đại lý,26/12/2026
@@ -849,6 +850,7 @@ TĐ2-132,Đã bán,Liền kề,,60,179.2,Giãn xây,,6683872775,,đại lý bôi
 TĐ2-16,Đã bán,Liền kề,,64.8,166.6,Giãn xây,,9428315903,,đại lý bôi đỏ / ghi đã bán: MDLand,22/12/2026
 TĐ2-18,Đã bán,Liền kề,,73.8,196.6,Giãn xây,,11512256018,,đại lý bôi đỏ / ghi đã bán: MDLand,22/12/2026
 TĐ2-30,Đã bán,Liền kề,,70,226.4,Giãn xây,,8801653669,,đại lý bôi đỏ / ghi đã bán: MDLand,22/12/2026
+TĐ2-36,Đã bán,Liền kề,,70,230.5,Giãn xây,,9783997485,Mayhomes,không còn hiện trên bảng hàng đại lý,26/12/2026
 TĐ2-54,Đã bán,Liền kề,,70,229.9,Giãn xây,,8831930358,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 TĐ20-11,Đã bán,Liền kề,,50,145.7,Giãn xây,,5113908572,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
 TĐ20-14,Đã bán,Liền kề,,50,145.9,Giãn xây,,5150095313,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
@@ -893,7 +895,6 @@ TĐ48-22,Đã bán,Song lập,,162,322.2,Giãn xây,,14967722363,,đại lý bô
 TĐ5-19,Đã bán,Liền kề,,60,194.7,Giãn xây,,6067896493,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
 TĐ5-21,Đã bán,Liền kề,,60,183.3,Giãn xây,,6271835912,,"đại lý bôi đỏ / ghi đã bán: MDLand, MICC, Novasky, QTC, Tân Hương Phát, Tân Thời Đại",22/12/2026
 TĐ5-30,Đã bán,Liền kề,,70,233.1,Giãn xây,,7677157067,,đại lý bôi đỏ / ghi đã bán: Novasky,22/12/2026
-TĐ54-10,Đã bán,Liền kề,,70,248.3,Giãn xây,,9289909030,Mayhomes,không còn hiện trên bảng hàng đại lý,23/12/2026
 TĐ55-02,Đã bán,Liền kề,,60,208.3,Giãn xây,,6869692813,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 TĐ55-12,Đã bán,Liền kề,,112,248.4,GIÃN XÂY,,10243368121,Fivestar,không còn hiện trên bảng hàng đại lý,23/12/2026
 TĐ55-15,Đã bán,Liền kề,,50,145.7,giãn xây,,5255018350,,đại lý bôi đỏ / ghi đã bán: Queenland,22/12/2026
@@ -903,6 +904,7 @@ TĐ55-25,Đã bán,Liền kề,,80,150.8,Giãn xây,,6916785305,,đại lý bôi
 TĐ55-43,Đã bán,Liền kề,,50,158.1,Giãn xây,,5465564506,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 TĐ55-44,Đã bán,Liền Kề,,70,237.1,Giãn xây,,7777452647,,đại lý bôi đỏ / ghi đã bán: Tân Hương Phát,22/12/2026
 TĐ55-45,Đã bán,Liền kề,,50,157.0,Giãn xây,,5421191571,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
+TĐ56-11,Đã bán,Liền kề,,80,146.1,Giãn xây - có thang,,7347354846,VHS,không còn hiện trên bảng hàng đại lý,26/12/2026
 TĐ56-14,Đã bán,Liền kề,,70,229.4,Giãn xây,,7913583949,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 TĐ56-21,Đã bán,LK xẻ khe,,80,146.1,Giãn xây,,7347354846,,đại lý bôi đỏ / ghi đã bán: MICC,22/12/2026
 TĐ56-25,Đã bán,Liền kề,,50,150.8,Giãn xây,,5508493214,,đại lý bôi đỏ / ghi đã bán: MDLand,22/12/2026
