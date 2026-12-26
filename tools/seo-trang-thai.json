@@ -100,7 +100,7 @@
 "2026-12-16"
 ],
 "/can/": [
-"d62c0c025aa3",
+"dceba22d369d",
 "2026-12-26"
 ],
 "/can/alumi/": [
@@ -20924,123 +20924,147 @@
 "2026-12-25"
 ],
 "/can/vinhomes-king-park/": [
-"f3801bd4c7e4",
+"b7375f789613",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/dlth-115/": [
-"e133f55814ff",
+"9244b28db988",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/dlth-123/": [
-"49e28a1e4c7c",
+"dfafaf35a3c6",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/dlth-33/": [
-"d1feeaaaf127",
+"838b6b4d2bdb",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/dlth-41/": [
-"eb27d959a04e",
+"d23d9ffb435f",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/dlth-67/": [
-"cbf012a1429c",
+"117c1d57839a",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/dlth-73/": [
-"06c9e796b728",
+"9df798b75f97",
+"2026-12-26"
+],
+"/can/vinhomes-king-park/ht-54/": [
+"78d3392f505f",
+"2026-12-26"
+],
+"/can/vinhomes-king-park/ht-56/": [
+"df222e37f6d6",
+"2026-12-26"
+],
+"/can/vinhomes-king-park/ht2-47/": [
+"7c0e28fe970d",
+"2026-12-26"
+],
+"/can/vinhomes-king-park/ht3-56/": [
+"3228a605c74d",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/ht3-90/": [
-"3ca13be82b14",
+"be62deee0472",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/ht4-81/": [
-"a9cbe8796e2d",
+"295fe8eb8029",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/ht5-47/": [
-"6a12d55f32ac",
+"25a3f3ef4ac5",
+"2026-12-26"
+],
+"/can/vinhomes-king-park/ht5-49/": [
+"9eba95fae93b",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/ht5-51/": [
-"65d60a5629c7",
+"e67219bce16d",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/ht6-12/": [
-"0c56457fca4a",
+"735a339b2c3e",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/ht6-39/": [
-"a1a6a5d27f7f",
+"4f4316f41797",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/ht8-03/": [
-"9ae55229ab95",
+"7ee0e044618b",
+"2026-12-26"
+],
+"/can/vinhomes-king-park/lv17-18/": [
+"7243d8a7720e",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td10-44/": [
-"00016346ed63",
+"ca3587eaa1e5",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td10-46/": [
-"9bcc5ddc8ddb",
+"ade8d54e16a3",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td10-48/": [
-"d96cdec0ea3b",
+"f0b8257dff8f",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td4-01/": [
-"5d402619b803",
+"18c1c28c5cfb",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td4-08/": [
-"5094173bad9b",
+"14b0b5e813bc",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td4-34/": [
-"2abf5fc8625a",
+"6bcb05f0b539",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td4-36/": [
-"22d448bbafd7",
+"123645cfa36d",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td6-18/": [
-"9b677fcfdd80",
+"a28e35a10696",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td6-48/": [
-"c6ed7fca0772",
+"a2ab37da187f",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td6-50/": [
-"68042a9a7445",
+"40cc1d6e37f3",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td6-52/": [
-"c158743ae9ae",
+"fb776abef56b",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td7-45/": [
-"ddeac8a458e7",
+"69accc6f0227",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td8-09/": [
-"cb3eda9e2a3f",
+"984d71f0d19c",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td9-35/": [
-"2cd444d2b629",
+"29f5dc733241",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td9-37/": [
-"a0ab3e6e210a",
+"981d574263bd",
 "2026-12-26"
 ],
 "/can/vinhomes-king-park/td9-43/": [
-"3a694c68ee5a",
+"58615ff0388a",
 "2026-12-26"
 ],
 "/can/vinhomes-ocean-park-2/": [
@@ -24616,7 +24640,7 @@
 "2026-12-25"
 ],
 "/du-an/Vinhomes-King-Park/tong-quan/": [
-"df2ca45a8a59",
+"e40540964142",
 "2026-12-26"
 ],
 "/du-an/Vinhomes-Pearl-Bay/": [
