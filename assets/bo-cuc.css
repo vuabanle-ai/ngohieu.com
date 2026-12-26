@@ -23,7 +23,7 @@ html.bc-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bc-top) + var(
 .bc-muc button+button:before{content:"";position:absolute;left:0;top:13px;bottom:13px;border-left:1px solid #d3d5d8}
 .bc-muc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:#e31b23}
 .bc-thanh :focus-visible{outline:3px solid #1d2023;outline-offset:2px}
-@media(min-width:1081px){.bc-c .bc-thanh{position:relative;top:auto}}
+@media(min-width:1081px){.bc-c .bc-thanh{position:relative;top:auto}html.bc-html:has(body.bc-c){scroll-padding-top:calc(var(--bc-top) + 10px)}}
 
 /* ── Thẻ tóm tắt căn đang chọn, nổi trên sa bàn ── */
 .bc-tom{position:absolute;right:12px;bottom:12px;z-index:950;width:320px;max-width:calc(100% - 24px);background:#fff;color:#1d2023;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:12px 14px 14px;font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;text-align:left;cursor:default;touch-action:manipulation}
@@ -122,7 +122,7 @@ html.bc-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bc-top) + var(
 .bc-a .bc-can .card>img{max-height:420px;object-fit:cover}
 .bc-e .bc-san{transform:none}.bc-e #g3:not(.full) .fsb{display:none}
 .bc-e .f3w,.bc-e .sb{grid-template-columns:minmax(0,1fr)}.bc-e .f3i{max-height:none}.bc-e .sb .side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}.bc-e .rows{max-height:none}
-@media(min-width:1081px){.bc-c .bc-muc{display:none}}
+
 @media(max-width:700px){.bc-e #g3 .h3{display:none}}
 .bc-d #nutKhu a{color:#fff!important}
 .bc-d #sa-ban.bc-san{height:calc(100vh - 56px - var(--bc-bar));height:calc(100svh - 56px - var(--bc-bar));min-height:380px}
@@ -148,4 +148,4 @@ body.bc-e:has(#v-sa-ban[hidden]) .bc-san,body.bc-e:has(#v-sa-ban[hidden]) .bc-th
 .bc-thanh #bcNut{height:28px;padding:0 6px;gap:3px;font-size:11px;border-radius:8px;justify-content:center;min-width:0}.bc-thanh #bcNut svg{width:12px;height:12px}.bc-thanh #bcNut span{white-space:normal;line-height:1.05;text-align:center}
 .bc-muc{display:contents}
 .bc-muc button{height:28px;padding:0 2px;font-size:11px;line-height:1.05;justify-content:center;min-width:0}.bc-muc button span{max-width:none;white-space:nowrap}.bc-muc button.d2 span{white-space:normal;max-width:6em;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bc-muc button+button:before{display:none}}
+.bc-muc button+button:before,.bc-muc button:nth-child(n+10){display:none}}

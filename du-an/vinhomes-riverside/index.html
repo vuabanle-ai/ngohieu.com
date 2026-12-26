@@ -63,7 +63,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}dt{c
 #note{position:fixed;left:12px;top:68px;z-index:6;background:rgba(255,255,255,.95);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mute);max-width:420px}
 @media(max-width:760px){#view{right:0;bottom:40vh}#side{top:auto;height:40vh;width:auto;left:0}#card{left:8px;right:8px;width:auto;top:64px;max-height:calc(60vh - 80px)}#zoom{right:8px;bottom:calc(40vh + 8px)}#top h1,#top a.logo{display:none}#note{display:none}}
 </style>
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8">
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/vinhomes-riverside/">
@@ -82,7 +82,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}dt{c
 <div id="note">Kéo để di chuyển · cuộn / chụm 2 ngón để phóng to · bấm vào căn để xem thông tin</div>
 <div id="zoom"><button type="button" id="zin" aria-label="Phóng to">+</button><button type="button" id="zout" aria-label="Thu nhỏ">−</button><button type="button" id="zfit" aria-label="Toàn cảnh" style="font-size:14px">⤢</button></div>
 </div>
-<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<nav class="bc-thanh" id="bcThanh" data-hd="1" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div class="bc-tt">
 <section class="bc-can" aria-label="Căn đang chọn">
 <section id="card" aria-live="polite"></section>
@@ -262,6 +262,6 @@ if(ADMIN){$('#admin').style.display='block';$('#copyRows').onclick=async()=>{try
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
-<script src="/assets/bo-cuc.js?v=7"></script>
+<script src="/assets/bo-cuc.js?v=8"></script>
 </body>
 </html>

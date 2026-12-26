@@ -35,12 +35,21 @@
     tl: '<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3"/><path d="M20 5v13h-7"/>',
     hd: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
     tt: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' };
-  const NHOM = [[/thông tin dự án|tổng quan/i, 'Tổng quan', 'tq'], [/vị trí|liên kết vùng/i, 'Vị trí', 'vt'], [/phân khu/i, 'Phân khu', 'pk'],
+  const NHOM = [[/theo số trên mặt bằng/i, 'Mặt bằng', 'mb'], [/thông tin dự án|tổng quan/i, 'Tổng quan', 'tq'], [/^tiện ích/i, 'Tiện ích', 'ti'], [/vị trí(?! từng lô)|vị thế|liên kết vùng/i, 'Vị trí', 'vt'], [/phân khu/i, 'Phân khu', 'pk'],
     [/mặt bằng|sơ đồ/i, 'Mặt bằng', 'mb'], [/biến động/i, 'Biến động quỹ hàng', 'bd'], [/check/i, 'Check hàng', 'ck'], [/đã bán/i, 'Đã bán', 'db'],
-    [/quỹ căn|còn hàng|bảng hàng|bảng giá|giỏ hàng/i, 'Quỹ căn', 'qc'], [/tiện ích/i, 'Tiện ích', 'ti'], [/ảnh|phối cảnh|360|video|hình/i, 'Hình ảnh', 'an'],
-    [/tiến độ/i, 'Tiến độ', 'td'], [/chính sách|giá khảo sát|thanh toán/i, 'CSBH', 'cs'], [/tài liệu|brochure/i, 'Tài liệu', 'tl'],
+    [/quỹ căn|còn hàng|bảng hàng|bảng giá|giỏ hàng/i, 'Quỹ căn', 'qc'], [/tiện ích/i, 'Tiện ích', 'ti'], [/(^|\s)ảnh|phối cảnh|360|video/i, 'Hình ảnh', 'an'],
+    [/tiến độ(?! thanh toán)/i, 'Tiến độ', 'td'], [/chính sách|giá khảo sát|thanh toán/i, 'CSBH', 'cs'], [/tài liệu|brochure/i, 'Tài liệu', 'tl'],
     [/hỏi đáp|câu hỏi|thắc mắc|faq/i, 'Hỏi đáp', 'hd'], [/tin tức|bài viết|tin mới/i, 'Tin tức', 'tt']];
-  const phan = t => { const g = NHOM.find(([r]) => r.test(t)); return g ? [g[1], g[2]] : [t, ''] };
+  // mục ngoài nhóm quen thuộc: rút tên cho gọn, vẫn có biểu tượng
+  const PHU = [[/pháp lý/i, 'Pháp lý', 'cs'], [/^[\d.]+ (căn|lô)$|^danh sách căn/i, 'Danh sách căn', 'tt'], [/^sản phẩm/i, 'Sản phẩm', 'pk'], [/^giá( bán)?$/i, 'Giá bán', 'db'],
+    [/chuyển nhượng/i, 'Chuyển nhượng', 'db'], [/^mẫu nhà/i, 'Mẫu nhà', 'qc'], [/^kết nối/i, '', 'vt'], [/giá|đóng tiền/i, '', 'db'], [/bảng|lọc|tìm/i, '', 'tt'], [/^/, '', 'pk']];
+  const phan = t => { const g = NHOM.find(([r]) => r.test(t)); if (g) return [g[1], g[2]]; const p = PHU.find(([r]) => r.test(t)); return [p[1] || t, p[2]] };
+  // mục quen thuộc còn thiếu: tìm thêm ở mọi tiêu đề trên trang, rồi ở dòng "Vị trí", "Tiện ích" trong bảng thông tin; bỏ câu hỏi, thẻ căn, phần nằm trên sa bàn
+  const buThieu = () => { const co = t => TD.some(x => x[0] === t), duoc = h => h.offsetParent && !h.closest('#card, .bc-san, .bc-thanh, header, footer, dialog, .bdg') && !(san && san.contains(h));
+    const nav = D.querySelector('header nav[aria-label="Các phần trên trang"]');
+    if (nav) nav.querySelectorAll('a[href^="#"]').forEach((a, i) => { const e = D.querySelector(a.getAttribute('href')), [n, ic] = phan(a.textContent.trim()); if (i && e && e.offsetParent && !co(n)) TD.push([n, e, ic]) });
+    ['h2', 'h3'].forEach(q => D.querySelectorAll(q).forEach(h => { const t = h.textContent.trim(); if (/\?$/.test(t) || !duoc(h)) return; if (TD.some(([, e]) => e === h || (e.querySelector && e.querySelector('h2') === h))) return; const g = NHOM.find(([r]) => r.test(t)); if (g && g[1] !== 'Đã bán' && !co(g[1])) TD.push([g[1], h, g[2]]) }));
+    [['Vị trí', 'vt', /^vị trí/i], ['Tiện ích', 'ti', /^tiện ích/i]].forEach(([n, ic, r]) => { if (co(n)) return; const e = [...D.querySelectorAll('.bc-tt th, .bc-tt dt, .bc-tt b, .bc-tt h4, .bc-tt td:first-child, main th, main dt')].find(x => r.test(x.textContent.trim()) && duoc(x)); if (e) TD.push([n, e, ic]) }) };
 
   // mục lục: lấy từ các tiêu đề đang hiện (nhóm C có sẵn mục lục trên đầu trang thì dùng lại)
   let cu = '', TD = [];
@@ -52,9 +61,14 @@
     const tenTrang = (tenDA || (D.querySelector('.top .brand b, header .brand b') || {}).textContent || '').trim();
     TD = TD.map(([t, e]) => { if (tenTrang && t.length > tenTrang.length && t.includes(tenTrang)) t = t.replace(tenTrang, '').replace(/\s+/g, ' ').replace(/^[\s·–-]+|[\s·–-]+$/g, ''); const [n, ic] = phan(t); return [n, e, ic] }).filter(([t, e]) => e && t && t !== tenDA && t !== 'Đã bán' && t.length < 34);
     if (tt) D.querySelectorAll('.bc-da h3').forEach(h => { const t = h.textContent; if (/ở đâu|vị trí/i.test(t)) TD.push(['Vị trí', h, 'vt']); else if (/tiện ích/i.test(t)) TD.push(['Tiện ích', h, 'ti']) });
-    const tq = D.querySelector('.bc-da a[href="tong-quan/"]'); if (tq) TD.push(['Hỏi đáp', 'tong-quan/#hoi-dap', 'hd']);
-    const THU = ['Tổng quan', 'Vị trí', 'Phân khu', 'Mặt bằng', 'Quỹ căn', 'Biến động quỹ hàng', 'Check hàng', 'Đã bán', 'Tiện ích', 'Hình ảnh', 'Tiến độ', 'CSBH', 'Tài liệu', 'Hỏi đáp', 'Tin tức'], thu = t => { const i = THU.indexOf(t); return i < 0 ? 50 : i };
-    TD = TD.filter(([t], i) => TD.findIndex(x => x[0] === t) === i).sort((a, b) => thu(a[0]) - thu(b[0])).slice(0, 14);
+    buThieu();
+    // không có mục Tổng quan, Vị trí đúng tên: lấy mục mang tên dự án, mục kết nối
+    const thay = (n, ic, r) => { if (TD.some(x => x[0] === n)) return; const x = TD.find(x => r(x[0])); if (x) { x[0] = n; x[2] = ic } };
+    thay('Tổng quan', 'tq', t => D.title.startsWith(t)); thay('Vị trí', 'vt', t => /kết nối/i.test(t));
+    if (thanh.dataset.hd || D.querySelector('a[href="tong-quan/"]')) TD.push(['Hỏi đáp', 'tong-quan/#hoi-dap', 'hd']);
+    TD = TD.filter(x => x[0] !== 'Về sa bàn này');
+    const THU = ['Tổng quan', 'Vị trí', 'Phân khu', 'Sản phẩm', 'Mẫu nhà', 'Mặt bằng', 'Danh sách căn', 'Quỹ căn', 'Biến động quỹ hàng', 'Check hàng', 'Đã bán', 'Tiện ích', 'Hình ảnh', 'Tiến độ', 'Giá bán', 'CSBH', 'Pháp lý', 'Tài liệu', 'Hỏi đáp', 'Tin tức'], thu = t => { const i = THU.indexOf(t); return i < 0 ? 50 : i };
+    TD = TD.filter(([t], i) => TD.findIndex(x => x[0] === t) === i).sort((a, b) => thu(a[0]) - thu(b[0])).slice(0, 11);
     const m = TD.map(x => x[0]).join('|'); if (m === cu) return; cu = m; muc.textContent = '';
     TD.forEach(([t, , ic], i) => { const b = D.createElement('button'); b.type = 'button'; b.innerHTML = (IC[ic] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>` : '') + '<span></span>'; b.lastChild.textContent = t; if (t.split(' ').length >= 4) b.classList.add('d2'); b.onclick = () => typeof TD[i][1] === 'string' ? (location.href = TD[i][1]) : toi(TD[i][1]); muc.append(b) });
   };

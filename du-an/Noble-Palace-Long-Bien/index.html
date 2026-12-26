@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="sa-ban.css?v=1">
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8">
 <style>#khung,#map{background:#e3e7e2}#g3{position:absolute;inset:0;z-index:0;background:#dbe4ea;touch-action:none}#g3 canvas{display:block}#g3[hidden]{display:none}</style>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
@@ -36,7 +36,7 @@
 <div id="khung"><div id="map" hidden></div><div id="g3" aria-label="Sa bàn 3D trên ảnh vệ tinh"></div>
 <div id="ct"><div class="nh"><button type="button" id="b3" class="on" aria-pressed="true">3D vệ tinh</button><button type="button" id="b2" aria-pressed="false">Mặt bằng</button></div><div class="nh"><button type="button" id="bV">Venus</button><button type="button" id="bA">Artemis</button><button type="button" id="bTk" class="on">Cả hai khu</button></div>
 <div class="nh"><button type="button" id="bf">Phóng to</button></div></div></div>
-<nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
+<nav class="bc-thanh" id="bcThanh" data-hd="1" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div id="panel" class="bc-tt">
 <div id="card" aria-live="polite"></div>
 <div><h3>Lọc lô</h3><div class="chips" id="pk" role="group" aria-label="Phân khu"></div><div class="chips" id="dt" role="group" aria-label="Diện tích đất"></div><div class="chips" id="tt" role="group" aria-label="Tình trạng"></div><p id="kq" class="mut" aria-live="polite" style="margin:0"></p><p id="capNhat" class="mut" style="margin:4px 0 0"></p></div>
@@ -103,6 +103,6 @@ document.getElementById('nhomLo').innerHTML = nhom.map(([t, k]) => { const ds = 
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
-<script src="/assets/bo-cuc.js?v=7"></script>
+<script src="/assets/bo-cuc.js?v=8"></script>
 </body>
 </html>

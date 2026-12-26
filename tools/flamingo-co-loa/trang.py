@@ -33,7 +33,7 @@ H=f'''<!DOCTYPE html>
 <meta name="description" content="x">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/du-an/Vinhomes-Golden-Avenue/sa-ban.css?v=1">
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=7">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8">
 <link rel="stylesheet" href="trang.css?v=1">
 <!-- SEO -->
 <!-- /SEO -->
@@ -126,7 +126,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!P.hidden)
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
-<script src="/assets/bo-cuc.js?v=7"></script>
+<script src="/assets/bo-cuc.js?v=8"></script>
 </body>
 </html>
 '''
