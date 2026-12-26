@@ -670,6 +670,21 @@
    },
    "ma_an": "LV21-1X (2-6)",
    "ngay": "26/12/2026"
+  },
+  "HT4-77": {
+   "src": "JH",
+   "tcbg": "Xây thô",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "gia": 7557000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7557000000
+   },
+   "ghi_chu": "Lock trước khi cọc",
+   "ngay": "26/12/2026"
   }
  },
  "sold": {
