@@ -781,7 +781,9 @@ const zoneView = z => boxView(lots.filter(l => (Array.isArray(z) ? z : [z]).incl
 const exactView = p => () => boxView(lots.filter(l => l.pre === p), 1.2, 240);
 const ZORD = ['TD', 'HT'];
 const VIEWS = {
-  'toan-canh': () => { if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360); flyTo(0, 0, Math.max(H * 1.02, W * 1.02 / camera.aspect) / (2 * t) / KF()) } else flyTo(0, 0, Math.hypot(W, H) * .75, .85) },
+  'toan-canh': () => { if (FLAT) { const t = Math.tan(camera.fov * Math.PI / 360);
+    if (camera.aspect < 1) { const d = Math.max(2250, 3130 / camera.aspect) / (2 * t), h = canvas.clientHeight; return flyTo(X(1830), Z(1320) - (innerWidth <= 700 ? 45 : 60) / h * 2 * d * t, d / KF()) }   // màn dọc: ôm sát ranh dự án, giữa khoảng trống của các hàng nút
+    flyTo(0, 0, Math.max(H * 1.02, W * 1.02 / camera.aspect) / (2 * t) / KF()) } else flyTo(0, 0, Math.hypot(W, H) * .75, .85) },
   'mo-ban': () => zoneView(ZORD)
 };
 for (const z of ZORD) VIEWS['z-' + z] = () => zoneView(z);
@@ -974,8 +976,11 @@ function legend() {
   const items = mode === 'mo-ban'
     ? [[AV.getStyle(), 'Còn hàng', lots.filter(l => l.av).length], [CK.getStyle(), 'Check hàng', lots.filter(l => l.ck).length], [SD.getStyle(), 'Đã bán', lots.filter(l => l.sd).length], ...(AN.length ? [['#fff;box-shadow:inset 0 0 0 3px #0b9f4a', 'Còn hàng, chưa rõ mã (bôi cả đoạn)', AN.reduce((s, a) => s + a.n, 0)]] : []), ['linear-gradient(90deg,' + new THREE.Color(TYPE.Y.roof).getStyle() + ' 50%,' + new THREE.Color(TYPE.S.roof).getStyle() + ' 50%)', 'Chưa có trên bảng hàng (màu loại căn CĐT)', lots.filter(l => !l.av && !l.sd && !l.ck).length]]
     : Object.entries(TYPE).map(([k, t]) => ['#' + new THREE.Color(t.roof).getHexString(), t.name, lots.filter(l => l.t === k).length]);
-  $('lgItems').innerHTML = items.map(([c, t, n]) => `<li><i style="background:${c}"></i>${t}<b>${VN(n)}</b></li>`).join('');
+  // màn hẹp: chữ ngắn, một dòng; mục "phu" chỉ hiện khi mở rộng
+  const gon = t => ({ 'Còn hàng': 'Còn', 'Check hàng': 'Check' })[t] || (/^Còn hàng, chưa rõ mã/.test(t) ? 'Chưa rõ mã' : t.replace(/^(Nhà|Biệt thự) /, '').replace(/^./, c => c.toUpperCase()));
+  $('lgItems').innerHTML = items.map(([c, t, n]) => `<li${/^Chưa có trên/.test(t) ? ' class="phu"' : ''}><i style="background:${c}"></i><span class="dai">${t}</span><span class="ng">${gon(t)}</span><b>${VN(n)}</b></li>`).join('');
 }
+$('lgMo').onclick = () => { const m = $('legend').classList.toggle('mo'); $('lgMo').textContent = m ? 'Thu gọn' : 'Đổi màu'; $('lgMo').setAttribute('aria-expanded', m) };
 $('lgModes').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m;
   $('lgModes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); paintAll() };
 

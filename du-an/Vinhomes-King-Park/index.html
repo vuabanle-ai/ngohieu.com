@@ -117,6 +117,23 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
  .card{bottom:8px;z-index:16;max-height:calc(100% - 150px)}
  .contact{left:8px;right:8px;justify-content:space-between}
 }
+#lgMo,#lgItems .ng{display:none}
+/* điện thoại, iPad dọc: chú thích màu gọn một dòng, bấm "Đổi màu" mới mở đủ (anh Hiếu yêu cầu 26/12/2026) */
+@media(max-width:1180px){
+ #legend{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:4px 5px 4px 10px;border-radius:12px}
+ #legend .lgt{display:none}#legend #lgItems{order:1;flex:1;min-width:0;margin:0;display:flex;flex-wrap:wrap;gap:1px 14px;line-height:1.3}
+ #legend #lgItems li{gap:4px;white-space:nowrap}#legend #lgItems li b{margin-left:1px}#legend #lgItems i{width:11px;height:11px;border-radius:3px}
+ #lgMo{display:block;order:2;flex:none;border:0;border-radius:8px;min-height:32px;padding:0 9px;background:light-dark(#eceef0,#2c2f33);font-weight:700;font-size:12px}
+ #legend:not(.mo) .modes,#legend:not(.mo) .phu{display:none!important}
+ #legend:not(.mo) .ng{display:inline}#legend:not(.mo) .dai{display:none}
+ #legend.mo .modes{order:0;flex:0 0 100%;margin:3px 0 5px}#legend.mo .modes button{min-height:32px}
+}
+@media(max-width:700px){
+ .top{top:8px;left:8px;right:8px;gap:5px}.brand{padding:5px 12px;border-radius:12px}.brand b{font-size:15px}.brand span{font-size:11px}
+ .chips{padding:3px;border-radius:11px}.chips button,.chips a.z,#daySel{min-height:32px;font-size:13px;padding:0 11px;border-radius:9px}
+ .tools{gap:5px}.tools button,.tools a{min-height:34px!important;padding:0 11px!important;font-size:13px;border-radius:10px!important}
+ #legend{left:6px;right:6px;bottom:6px;gap:0 6px;padding:3px 4px 3px 8px}#legend #lgItems{font-size:11px;gap:1px 7px}#legend #lgItems li{gap:3px}#legend #lgItems i{width:10px;height:10px}#lgMo{font-size:11px;padding:0 6px}
+}
 @media(min-width:1181px){.side.open{display:none}}
 @media(prefers-reduced-motion:reduce){.load{transition:none}}
 
@@ -198,7 +215,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
   <button id="bRot" aria-pressed="false">Tự xoay</button>
  </div>
 </header>
-<div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><div class="modes" id="lgModes"><button data-m="kt">Kiến trúc</button><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
+<div class="legend" id="legend"><div class="lgt">Tô màu sa bàn</div><button id="lgMo" type="button" aria-expanded="false" aria-controls="lgModes">Đổi màu</button><div class="modes" id="lgModes"><button data-m="kt">Kiến trúc</button><button data-m="mo-ban" class="on">Còn / đã bán</button><button data-m="loai">Loại căn</button></div><ul id="lgItems"></ul><div class="tip">Kéo để di chuyển · cuộn/chụm để phóng · nút “Xem 3D” để xem nghiêng · mã căn ghi trên mái · bấm căn để xem bảng giá</div></div>
 <div class="load" id="load">Đang vào sa bàn…</div>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -483,7 +500,7 @@ K.addEventListener('click',async e=>{const b=e.target.closest('.cop');if(!b)retu
 
 
 
-<script type="module" src="sa-ban.js?v=72"></script>
+<script type="module" src="sa-ban.js?v=73"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="King Park"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
