@@ -346,6 +346,8 @@ tab('kpQ',b=>q=b.dataset.q);tab('kpP',b=>p=b.dataset.p);show()})();
 .kpqa th,.kpqa td{border-bottom:1px solid #eee3dc;padding:6px 8px;text-align:left}
 .kpqa th{background:#fbf3ef}.kpqa tr.nh td{background:#fff8f5}
 .kpqa td:last-child,.kpqa th:last-child{text-align:right}
+.kpqa .cop{display:inline-flex;align-items:center;gap:7px;min-height:40px;margin-top:4px;padding:0 14px;border:1px solid #b3261e;border-radius:10px;background:#fff;color:#b3261e;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.kpqa .cop svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kpqa .cop.ok{background:#14853f;border-color:#14853f;color:#fff}
 </style>
 <h2>Hỏi đáp Vinhomes King Park</h2>
 <p class="nguon">Theo tài liệu Q&amp;A dự án của chủ đầu tư và MIK Group, tháng 12/2026. Thông tin chính thức theo chủ đầu tư và hợp đồng mua bán.</p>
@@ -420,6 +422,20 @@ tab('kpQ',b=>q=b.dataset.q);tab('kpP',b=>p=b.dataset.p);show()})();
 <details><summary>Logo có ý nghĩa gì?</summary><div class="tl"><p>Lấy cảm hứng từ sân đình làng Kinh Bắc: hình tròn giữa là sân đình, công viên lõi; bốn mảng khối là mái đình; bốn đường dẫn vào tâm là kết nối giao thông, kinh tế, xã hội và tinh thần cộng đồng; hình tròn lồng hình vuông theo quan niệm "trời tròn đất vuông", cân bằng Âm – Dương.</p></div></details>
 <details><summary>&quot;Thời Đại Hưng Thịnh&quot; là gì?</summary><div class="tl"><p>Tên chung của hai phân khu khởi đầu: Thời Đại (nhịp sống năng động của Bắc Ninh) và Hưng Thịnh (ước vọng thịnh vượng), mở chương đầu cho tinh thần "Di sản thời đại".</p></div></details>
 <details><summary>Tên các đại lộ có ý nghĩa gì?</summary><div class="tl"><ul><li>Thịnh Vượng (35m): ven sông Cầu (sông Như Nguyệt).</li><li>Tinh Hoa (32m): qua các phân khu thương mại, giao Đại lộ Di Sản thành "tinh hoa di sản".</li><li>Di Sản (40m): nối các phân khu cao cấp.</li><li>Lam Viên (32m): đại lộ xanh dẫn vào phân khu Lam Viên.</li></ul></div></details>
+<script>
+// nút Copy câu trả lời (anh Hiếu yêu cầu 26/12/2026): ngoại lệ của chong-copy.js, chỉ chép chữ trong câu trả lời
+(()=>{
+const K=document.getElementById('hoi-dap'),I='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg>';
+const g=e=>e.textContent.replace(/\s+/g,' ').trim();
+const chu=tl=>{const o=[];const di=e=>{for(const c of e.children){if(c.matches('button'))continue;
+ if(c.matches('ul,ol'))[...c.children].forEach((l,i)=>o.push((c.matches('ol')?i+1+'. ':'- ')+g(l)));
+ else if(c.matches('table'))c.querySelectorAll('tr').forEach(r=>o.push([...r.cells].map(g).filter(Boolean).join(' | ')));
+ else if(c.matches('p')||!c.children.length||!c.querySelector('p,ul,ol,table')){const t=g(c);if(t)o.push(t)}else di(c)}};di(tl);return o.join('\n')};
+const chep=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();return k};
+K.querySelectorAll('details>.tl').forEach(tl=>{const b=document.createElement('button');b.type='button';b.className='cop';b.innerHTML=I+'<span aria-live="polite">Copy câu trả lời</span>';tl.append(b)});
+K.addEventListener('click',async e=>{const b=e.target.closest('.cop');if(!b)return;const k=await chep(chu(b.parentNode)),s=b.querySelector('span');s.textContent=k?'Đã copy':'Chưa copy được, bấm lại giúp em';b.classList.toggle('ok',k);clearTimeout(b._h);b._h=setTimeout(()=>{s.textContent='Copy câu trả lời';b.classList.remove('ok')},2000)})})();
+</script>
 </section><!-- /QA -->
 
 <aside class="side" id="side">
