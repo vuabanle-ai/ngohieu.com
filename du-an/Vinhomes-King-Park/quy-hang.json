@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:24 26/12/2026",
+ "updated": "11:57 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-115": {
@@ -209,6 +209,13 @@
    "bg": {
     "tttd": 7153000000
    }
+  },
+  "HT2-69": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô"
   },
   "HT3-56": {
    "src": "QCBEST",
