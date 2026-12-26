@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:41 26/12/2026",
+ "updated": "10:47 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-115": {
@@ -84,6 +84,62 @@
     "tttd": 14900000000
    }
   },
+  "HT-54": {
+   "src": "QCBEST",
+   "loai": "Shophouse",
+   "dt": 91.5,
+   "dtxd": 425.8,
+   "tcbg": "Xây thô",
+   "gia": 12175091343,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12175091343,
+    "chua_vat": 11278663235,
+    "vat": 896428108
+   }
+  },
+  "HT-56": {
+   "src": "QCBEST",
+   "loai": "Shophouse",
+   "dt": 91.5,
+   "dtxd": 425.8,
+   "tcbg": "Xây thô",
+   "gia": 12175091343,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12175091343,
+    "chua_vat": 11278663235,
+    "vat": 896428108
+   }
+  },
+  "HT2-47": {
+   "src": "QCBEST",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 6929810797,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6929810797,
+    "chua_vat": 6437794146,
+    "vat": 492016651
+   }
+  },
+  "HT3-56": {
+   "src": "QCBEST",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 243.4,
+   "tcbg": "Xây thô",
+   "gia": 10002309628,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10002309628,
+    "chua_vat": 9313754591,
+    "vat": 688555037
+   }
+  },
   "HT3-88": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -129,6 +185,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9058000000
+   }
+  },
+  "HT5-49": {
+   "src": "QCBEST",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 290.7,
+   "tcbg": "Xây thô",
+   "gia": 9059639575,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9059639575,
+    "chua_vat": 8401595356,
+    "vat": 658044219
    }
   },
   "HT5-51": {
