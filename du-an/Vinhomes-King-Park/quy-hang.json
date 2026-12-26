@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:29 26/12/2026",
+ "updated": "09:37 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-115": {
@@ -83,6 +83,13 @@
    "bg": {
     "tttd": 14900000000
    }
+  },
+  "HT3-88": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô"
   },
   "HT3-90": {
    "src": "VHS",
@@ -438,15 +445,7 @@
    }
   }
  },
- "check": {
-  "HT3-88": {
-   "src": "PHUGIA",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô"
-  }
- },
+ "check": {},
  "sold": {
   "HT2-87": {
    "src": "HDHOMES",
