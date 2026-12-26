@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:23 26/12/2026",
+ "updated": "11:24 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-115": {
@@ -110,6 +110,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 14900000000
+   }
+  },
+  "DLTH-75": {
+   "src": "MICC",
+   "loai": "Shophouse",
+   "dt": 179.5,
+   "dtxd": 595.5,
+   "tcbg": "Xây thô",
+   "gia": 23887235505,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 23887235505,
+    "chua_vat": 21715668641,
+    "vat": 2171566864
    }
   },
   "DLTH-79": {
