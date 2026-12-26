@@ -64,7 +64,7 @@ LV5-08,Còn hàng,LK,,70.0,214.0,Giãn xây 18T,,13180706240,Vietstarland,Độc
 LV5-14,Còn hàng,LK,,70.0,214.0,Giãn xây 18T,Tây Nam,9782323221,Vietstarland,Độc quyền Vietstarland,
 LV5-19,Còn hàng,LK xẻ khe,,105.0,235.1,Giãn xây 18T,Đông bắc,12512149308,"MDLand, QTC",,
 LV5-21,Còn hàng,LK,,105.0,235.1,Giãn xây 18T,Đông Bắc,12388138226,MICC,,
-LV5-22,Còn hàng,LK,,105.0,235.1,Giãn xây 18T,,12594538484,VHS,Độc quyền VHS,
+LV5-22,Còn hàng,LK,,105.0,235.1,Giãn xây 18T,,12594538484,"VHS, Đất Việt","Độc quyền VHS, Đất Việt",
 LV5-26,Còn hàng,Liền Kề,,70.0,214.0,Giãn xây 18T,Tây Nam,9672470988,"MICC, QTC",,
 LV5-28,Còn hàng,LK,,70,214,Giãn xây 18T,Tây Nam,9672470988,"QTC, Roman",Độc quyền Roman,
 LV5-29,Còn hàng,LK,,70.0,211.5,Giãn xây 18T,Đông Bắc,9922576951,Vietstarland,Độc quyền Vietstarland,
@@ -166,6 +166,7 @@ SV9-02,Còn hàng,ĐL,,252.4,451.4,Giãn xây 18T,,,Đất Việt,Độc quyền
 SV9-05,Còn hàng,LK,,95.0,307.8,Giãn xây 18T,,25802274527,Phú Gia (Hưng Phát),,
 SV9-07,Còn hàng,LK,,95.0,328.5,Giãn xây 18T,,19832293298,"Hợp Long Land (L2), VHS",Độc quyền VHS,
 SV9-23,Còn hàng,LK,,95.0,307.4,Giãn xây 18T,Đông Bắc,14899907774,MICC,,
+ĐLMC-16,Còn hàng,ĐL,,264.1,472.3,Hoàn thiện: CKTT,,41830398364,Roman,Độc quyền Roman,
 ĐLMC-21,Còn hàng,ĐL,,240.0,434.4,Hoàn thiện,,39084723181,QTC,,
 ĐLMC-23,Còn hàng,ĐL,,240.2,434.4,Hoàn thiện,,42080137674,Vietstarland,Độc quyền Vietstarland,
 ĐLMC-27,Còn hàng,ĐL,,240.1,434.4,Hoàn thiện,TB-ĐN,39097016471,MICC,,
@@ -186,6 +187,7 @@ LP-108,Check hàng,ĐL,,230.0,382.7,Giãn xây 18T,,33570693170,Cali Homes,cần
 LP-24,Check hàng,ĐL,,264.0,450.1,Giãn xây 18T,,20652047572,Cali Homes,cần check admin: Cali Homes,
 LV3-03,Check hàng,LK,,105.0,235.1,Giãn xây 18T,,34879174897,Cali Homes,cần check admin: Cali Homes,
 LV4-16,Check hàng,LK,,80,254,Giãn xây 18T,Tây Nam,11185850450,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, Roman, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Roman, Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
+LV4-20,Check hàng,LK,,120.0,279.1,Giãn xây 18T,TN,14472253122,Đất Việt,Độc quyền Đất Việt; quỹ độc quyền chưa bôi nhưng Five Star bôi đỏ,
 LV4-29,Check hàng,LK,,80.0,252.0,Giãn xây 18T,Đông Bắc,11423609739,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 SV10-18,Check hàng,LK,,80.0,246.6,Giãn xây 18T,,10712509611,Cali Homes,cần check admin: Cali Homes,
 SV12-07,Check hàng,LK,,80.0,257.2,Giãn xây 18T,,14677105825,Cali Homes,cần check admin: Cali Homes,
@@ -344,7 +346,6 @@ LV3-34,Đã bán,"201,4",,88.9,15.042.959.337,Giãn xây 18T,89.0,14885226079,QT
 LV4-07,Đã bán,Liền kề,,80.0,254.0,Giãn xây 18T,ĐB,14931121712,Five Star,đại lý bôi đỏ / ghi đã bán: Five Star,23/12/2026
 LV4-08,Đã bán,Liền kề,,80.0,254.0,Giãn xây 18T,Tây Nam,15048284826,Newstarland,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),19/12/2026
 LV4-19,Đã bán,LK,,120.0,279.1,Giãn xây 18T,,13869396750,RBS,bỏ nguồn RBS (bảng hàng không cập nhật từ 28/06/2026) – coi như đã bán,
-LV4-20,Đã bán,Liền kề,,120.0,279.1,Giãn xây 18T,TN,14472253122,Five Star,đại lý bôi đỏ / ghi đã bán: Five Star,23/12/2026
 LV4-21,Đã bán,,,120.0,279.1,Giãn xây 18T,,13869396750,RBS,bỏ nguồn RBS (bảng hàng không cập nhật từ 28/06/2026) – coi như đã bán,
 LV4-25,Đã bán,Đã bán,,,,,,10540830742,Cali Homes,quỹ đã bán: Cali Homes,
 LV4-26,Đã bán,LK,,80.0,254.0,Giãn xây 18T,,10745042056,Mai Việt Land,bôi đỏ/đã bán ở: Mai Việt Land,
