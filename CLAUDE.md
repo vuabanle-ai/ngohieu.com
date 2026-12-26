@@ -424,3 +424,9 @@
 - Vị trí (anh Hiếu sửa 26/12/2026): mép đông dự án áp sát, song song đường sắt Hà Nội – Lào Cai (`tools/flamingo-co-loa/chinh.py`, chạy một lần sau xuat.py). Dựng lại từ đầu thì phải chạy lại bước này.
 - Mặt tiền, mái nhà 3D ốp `op-nha.webp` cắt từ mẫu nhà brochure. Số tầng căn hộ, trường, bệnh viện là minh họa (chủ đầu tư chưa công bố), có số thì sửa `kh` trong sa-ban.json.
 - Dự án mới khởi công 24/12/2026, chưa có quán, tiện ích hoạt động nên chưa thêm vào /tien-ich/, /am-thuc/.
+
+## Điện thoại: sa bàn vệ tinh là giao diện chính, các ô khác nhỏ gọn dạt hai bên (anh Hiếu yêu cầu 26/12/2026)
+- MỌI trang dự án, kể cả dự án mới, nạp `assets/gon-dt.css` (ngay sau bo-cuc.css) và `assets/gon-dt.js` (cuối trang, defer). Chỉ chạy ở màn ≤ 700px và điện thoại xoay ngang; iPad, máy tính giữ nguyên.
+- Mép trái: ô chọn khu / tòa / kiểu xem (bấm mới xổ danh sách), cột tầng 44px. Mép phải: Toàn màn hình, Lọc căn, Tìm căn, 3D, Vệ tinh, Ẩm thực, Tiện ích… Góc dưới trái: nút "Chú thích" bấm mới mở bảng màu. Đầu trang một hàng 44px. KHÔNG đặt hàng nút ngang hay bảng chú thích mở sẵn đè lên sa bàn trên điện thoại.
+- Nút gốc của trang vẫn còn (đẩy ra ngoài màn bằng lớp `gd-an`), nút nhỏ chỉ bấm hộ. Khung mới đặt tên khác thì thêm vào `CHON`, `NUT`, `BANG` đầu gon-dt.js. Sửa hai tệp này thì tăng `?v=` ở mọi trang nạp.
+- Kiểm tra: chụp 393×700, phần bị ô nổi che nên dưới 25% (thấp tầng dưới 10%).

@@ -106,7 +106,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=8">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=1">
 <style id="tang-trai">/* cột tầng bên trái (anh Hiếu yêu cầu 23/12/2026) */#tang{left:10px!important;right:auto!important}#tangTt,#goi,#locBar,#theQ,#kim{left:80px!important}#tangTt,#goi,#locBar{max-width:calc(100% - 92px)!important}#theQ{width:min(300px,calc(100% - 92px))!important}@media(max-width:700px){#tang{left:8px!important}#tangTt,#goi,#locBar,#theQ,#kim{left:72px!important}#tangTt,#goi,#locBar{max-width:calc(100% - 82px)!important}#theQ{width:calc(100% - 82px)!important}}</style>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
@@ -313,7 +313,7 @@ function view(m, h) { const c = CAN[m]; if (!S3) return; const ds = huong(c).spl
   $('tangTt').innerHTML = `<span><b>${m} nhìn ra ${xv}</b>, tầng ${tg(c.f)}<small>Minh họa hướng và độ cao, nhà xung quanh dựng khối theo tổng mặt bằng. Kéo để nhìn quanh.</small></span>` + ds.filter(x => x !== xv).map(x => `<button type="button" data-h="${x}">${x}</button>`).join('') + '<button type="button" data-ve="1" class="dong">Đóng view</button>'; track('xem_view', { code: m, huong: xv }) }
 $('tangTt').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.h) return view(ma0, b.dataset.h); if (b.dataset.ve) return chon(tA, tF); if (b.dataset.v) return view(ma0) };
 function veThanh() { const cu = $('tangDs').scrollTop; $('tangDs').innerHTML = `<button type="button" class="ca" data-f="" aria-pressed="${!tF}">Cả tòa</button>` + [...(tA ? F(tA) : Fk(kA))].reverse().map(x => `<button type="button" data-f="${x}" aria-pressed="${x === tF}" aria-label="Tầng ${tg(x)}">${tg(x)}</button>`).join(''); const b = $('tangDs').querySelector('[aria-pressed=true]'), o = $('tangDs'); if (tF && (b.offsetTop < cu + 10 || b.offsetTop > cu + o.clientHeight - 50)) o.scrollTop = b.offsetTop - o.clientHeight / 2; else o.scrollTop = cu }
-function tieuDe() { const x = $('tangTt'), t = tA, f = tF; x.hidden = false; if (!t) { x.innerHTML = f ? `<span><b>Tầng ${tg(f)}, ${kA ? TK[kA] : 'cả 5 tòa'}</b> · bấm vào một tòa để xem từng căn</span>` : kA ? `<span><b>${TK[kA]}</b> · ${Object.values(K.toa).filter(y => y.kh === kA).map(y => y.ten).join(', ')}</span>` : '<span>Bấm vào tòa, hoặc chọn tầng ở thanh bên phải</span>'; return } const k = K.toa[t], co = Object.keys(Q.available).filter(m => m.startsWith(f ? `${t}.${tg(f)}` : t + '.') && (!f || CAN[m]?.f === f)).length;
+function tieuDe() { const x = $('tangTt'), t = tA, f = tF; x.hidden = false; if (!t) { x.innerHTML = f ? `<span><b>Tầng ${tg(f)}, ${kA ? TK[kA] : 'cả 5 tòa'}</b> · bấm vào một tòa để xem từng căn</span>` : kA ? `<span><b>${TK[kA]}</b> · ${Object.values(K.toa).filter(y => y.kh === kA).map(y => y.ten).join(', ')}</span>` : '<span>Bấm vào tòa, hoặc chọn tầng ở thanh bên trái</span>'; return } const k = K.toa[t], co = Object.keys(Q.available).filter(m => m.startsWith(f ? `${t}.${tg(f)}` : t + '.') && (!f || CAN[m]?.f === f)).length;
   if (!f) { x.innerHTML = `<span><b>${k.ten}</b> · ${TK[k.kh]}, ${(k.mau.c || k.mau.t).length} căn mỗi tầng điển hình. Chọn tầng bên phải</span>`; return }
   const n = {}; canTang(t, f).forEach(c => { const g = K.loai[c[2]].nhom; n[g] = (n[g] || 0) + 1 });
   x.innerHTML = `<span><b>${k.ten}, tầng ${tg(f)}</b> · ${canTang(t, f).length} căn${co ? `, đang bán ${co}` : ''}<span class="cl">: ${NHOM.filter(g => n[g]).map(g => `${g} (${n[g]})`).join(', ')}</span></span>${!hong3d && ma0 && CAN[ma0].t === t ? `<button type="button" data-v="1">Xem view căn ${CAN[ma0].so}</button>` : ''}` }
@@ -339,5 +339,6 @@ Promise.all([doc('quy-hang.json'), doc('toa.json')]).then(([q, k]) => { Q = q; K
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/nut-tien-ich.js?v=14" defer></script>
 <script src="/assets/bo-cuc.js?v=8"></script>
+<script src="/assets/gon-dt.js?v=1" defer></script>
 </body>
 </html>

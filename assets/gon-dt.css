@@ -1,0 +1,115 @@
+/* Điện thoại: sa bàn là chính, mọi khung nổi thu nhỏ và dạt sang hai mép (anh Hiếu yêu cầu 26/12/2026).
+   Đi cùng gon-dt.js. Chỉ có tác dụng khi <html> mang lớp gon-dt (màn hẹp ≤ 700px hoặc điện thoại xoay ngang). */
+.gd-an{position:absolute!important;left:-9999px!important;right:auto!important;top:0!important;bottom:auto!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
+.gd-an *{visibility:hidden!important;pointer-events:none!important}
+.gd,.gd *{box-sizing:border-box}
+.gd{position:absolute;z-index:8;display:flex;flex-direction:column;gap:5px;font:600 11.5px/1.15 "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;touch-action:manipulation;-webkit-user-select:none;user-select:none;pointer-events:none}
+.gd[hidden],.gd [hidden]{display:none!important}
+.gd>*{pointer-events:auto}
+.leaflet-container>.gd{z-index:1000}.leaflet-container>.gd-m{z-index:1002}
+.gd-t{left:6px;top:var(--gd-dau,6px);align-items:flex-start;max-width:58%}
+.gd-p{right:6px;top:calc(var(--gd-phai,6px) + 40px);align-items:flex-end}
+.gd-d{left:6px;bottom:6px;align-items:flex-start;max-width:calc(100% - 64px)}
+.gd button,.gd a{margin:0;border:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:rgba(255,255,255,.93);box-shadow:0 1px 5px rgba(0,0,0,.28);border-radius:9px;-webkit-tap-highlight-color:transparent}
+.gd :focus-visible{outline:2px solid #e31b23;outline-offset:1px}
+.gd-p>button,.gd-p>a{position:relative;width:46px;min-height:34px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10.5px;overflow:hidden}
+.gd-p em{font-style:normal;font-size:13px;line-height:1}.gd-p>a{font-size:9.5px;white-space:nowrap}
+.gd-p svg{width:18px;height:18px}
+.gd-p>.co{background:#2f3439;color:#fff}
+.gd-t>button,.gd-d>button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 9px;max-width:100%;white-space:nowrap}
+.gd-t>button span,.gd-d>button span{overflow:hidden;text-overflow:ellipsis}
+.gd-t>button:after{content:"";flex:none;width:5px;height:5px;margin:-3px 1px 0 0;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.gd-t>button[aria-expanded=true]:after{transform:rotate(225deg);margin-top:3px}
+.gd-t>button.chinh{background:#e31b23;color:#fff}
+.gd-d>button{height:28px;font-size:11px;padding:0 8px}
+.gd-d i{width:9px;height:9px;border-radius:3px;flex:none;margin-right:-3px;border:1px solid rgba(0,0,0,.15)}
+/* danh sách xổ xuống */
+.gd-m{position:absolute;z-index:960;left:6px;width:max-content;min-width:150px;max-width:min(250px,calc(100% - 66px));overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#1d2023;border-radius:11px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:4px;font:600 13px/1.2 "Be Vietnam Pro",system-ui,sans-serif;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.gd-m[hidden]{display:none}
+.gd-m button{display:block;width:100%;min-height:38px;margin:0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;padding:6px 10px;cursor:pointer}
+.gd-m button small{font-weight:500;color:#5c6166;font-size:11px;margin-left:6px}
+.gd-m button.co{background:#e31b23;color:#fff}.gd-m button.co small{color:#ffdcde}
+.gd-m b{display:block;padding:8px 10px 3px;font-size:11px;font-weight:700;color:#5c6166}
+.gd-m hr{border:0;border-top:1px solid #e2e4e6;margin:4px 6px}
+.gd-m select{width:100%;height:38px;font:600 16px "Be Vietnam Pro",system-ui,sans-serif;border:1px solid #c9ccd0;border-radius:8px;background:#fff;color:#1d2023;padding:0 6px;margin:3px 0}
+
+@media not print{
+/* đầu trang: một hàng thấp */
+.gon-dt header.top,.gon-dt header#top{min-height:0!important}
+.gon-dt body:not(.bc-a) header.top,.gon-dt header#top{height:44px!important;padding:5px 8px!important;gap:7px!important;flex-wrap:nowrap!important}
+.gon-dt body.bc-a header.top{left:6px!important;right:48px!important;top:6px!important;padding:0!important;gap:6px!important;flex-wrap:nowrap!important;justify-content:flex-start!important;pointer-events:none}
+.gon-dt #nutTrangChu,.gon-dt header .hm{width:32px!important;height:32px!important;border-radius:9px!important;box-shadow:none!important}
+.gon-dt #nutTrangChu svg,.gon-dt header .hm svg{width:17px!important;height:17px!important}
+.gon-dt header .brand{min-width:0!important;margin:0!important;padding:0 10px!important;min-height:32px;max-height:32px;border-radius:9px!important;box-shadow:none!important;display:flex!important;flex-direction:column;justify-content:center;flex:0 1 auto!important;width:auto!important}
+.gon-dt header .brand b{font-size:13px!important;line-height:1.15!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block!important}
+.gon-dt header h1.brand{font-size:11px!important;line-height:1.12!important;white-space:nowrap}
+.gon-dt header .brand span,.gon-dt header .upd,.gon-dt header .vdp{display:none!important}
+.gon-dt header .zl{height:32px!important;min-height:0!important;padding:0 11px!important;font-size:12px!important;border-radius:9px!important;margin-left:auto!important;white-space:nowrap;display:inline-flex!important;align-items:center;flex:none}
+.gon-dt body.bc-a header .zl{margin-left:0!important}
+.gon-dt header #f{flex:1 1 0!important;min-width:0;margin:0!important;height:32px}
+.gon-dt header #f input,.gon-dt header #f button,.gon-dt header>#q,.gon-dt header>#sel{height:32px!important;min-height:0!important}
+.gon-dt header #f button{padding:0 10px!important;font-size:12.5px!important}
+.gon-dt header .logo{height:32px!important;padding:0 8px!important;font-size:12px!important}
+.gon-dt header>#q{flex:1 1 0!important;width:auto!important;min-width:0!important}
+.gon-dt #vnav{top:44px!important;padding:4px 8px!important;height:38px!important}.gon-dt #vnav>*{border-width:1px!important;min-height:30px!important;height:30px!important;font-size:12px!important;padding:0 11px!important}
+
+/* nút toàn màn hình, lọc căn */
+.gon-dt body #tmh#tmh,.gon-dt #fs{position:absolute!important;top:var(--gd-phai,6px)!important;right:6px!important;left:auto!important;bottom:auto!important;width:34px!important;min-width:0!important;height:34px!important;min-height:0!important;padding:0!important;border-radius:9px!important;box-shadow:0 1px 5px rgba(0,0,0,.28)!important}
+.gon-dt.tmh-bat body #tmh#tmh{top:calc(6px + env(safe-area-inset-top,0px))!important}
+.gon-dt #tmh span{display:none!important}.gon-dt #tmh{justify-content:center!important}
+.gon-dt #tmh svg{width:17px;height:17px}
+.gon-dt .lc{top:calc(var(--gd-phai,6px) + 40px)!important;right:6px!important;left:auto!important;width:auto!important}
+.gon-dt .lc-n{width:46px;height:34px;padding:0 2px!important;gap:0;justify-content:center;font-size:10.5px!important;line-height:1.1!important;border-radius:9px;background:rgba(255,255,255,.93);box-shadow:0 1px 5px rgba(0,0,0,.28);white-space:normal;text-align:center;position:relative}
+.gon-dt .lc-n svg{display:none}.gon-dt .lc-n i{position:absolute;right:-4px;top:-5px;min-width:16px;height:16px;line-height:16px;font-size:10px}
+.gon-dt .lc .lc-kq{position:absolute;right:52px;top:0;margin:0!important;height:34px!important;font-size:12px}.gon-dt .lc .lc-kq button{height:34px;padding:0 9px;white-space:nowrap}
+.gon-dt .lc .lc-p{top:40px!important}
+.gon-dt .co-lc .gd-p{top:calc(var(--gd-phai,6px) + 80px)}
+
+/* cột tầng: hẹp, sát mép trái, dưới các nút */
+.gon-dt #tangNav,.gon-dt nav#tang,.gon-dt #g3 #tang,.gon-dt .c3r,.gon-dt #tg,.gon-dt #b3.duoi-sb{left:6px!important;right:auto!important;top:var(--gd-tang,44px)!important;bottom:var(--gd-day,8px)!important;width:44px!important;min-width:0!important;height:auto!important;max-height:440px!important;border-radius:9px!important;box-shadow:0 1px 5px rgba(0,0,0,.28)!important;padding:0!important;background:rgba(255,255,255,.88)!important}
+.gon-dt #tangNav>b,.gon-dt nav#tang>span,.gon-dt #tg>b,.gon-dt .c3r>span:first-child{font-size:11px!important;line-height:1.2!important;padding:4px 1px!important;min-height:0!important;height:auto!important;text-align:center}
+.gon-dt #tangNav>b,.gon-dt #tg>b,.gon-dt nav#tang>span{flex:none!important}
+.gon-dt #tangNav #tangToa{display:none!important}
+.gon-dt #tangNav,.gon-dt nav#tang,.gon-dt #tg{bottom:auto!important;max-height:min(440px,calc(100% - var(--gd-tang,44px) - var(--gd-day,8px)))!important}
+.gon-dt .c3r .t3hd{padding:4px 0!important;justify-content:center!important;font-size:11px!important}.gon-dt .c3r .t3hd span+span{display:none!important}
+.gon-dt #tangDs button,.gon-dt #tg button,.gon-dt .c3r #tl button,.gon-dt .c3r #t3ds button{display:flex!important;align-items:center;justify-content:center;gap:2px!important;width:100%!important;min-width:0!important;min-height:30px!important;height:auto!important;padding:2px 1px!important;margin:0!important;font-size:12px!important;line-height:1.1!important;letter-spacing:-.2px;border-radius:0!important;flex:none}
+.gon-dt #tangDs button b,.gon-dt #tangDs button span{margin:0!important;font-size:inherit}
+.gon-dt #tangDs button i,.gon-dt #tangDs button u,.gon-dt #tg button i,.gon-dt .c3r #t3ds button i{position:static!important;transform:none!important;flex:none;min-width:15px!important;height:15px!important;line-height:15px!important;font-size:9px!important;padding:0 2px!important;margin:0!important;border-radius:8px!important;letter-spacing:-.3px}
+.gon-dt .c3r #t3ds button i:not(.c){display:none}
+.gon-dt #tangDs,.gon-dt #tl,.gon-dt #t3ds{scrollbar-width:none;gap:0!important;padding:0!important}
+.gon-dt #cutl{gap:1px!important;padding:2px!important;scrollbar-width:none}.gon-dt #cutl button{width:auto!important;min-width:0!important;min-height:30px!important;height:auto!important;padding:2px 0!important;font-size:12px!important;border:0!important;flex:none}.gon-dt #cutl button small{font-size:9px!important}
+.gon-dt .c3r .call{height:auto!important;min-height:30px;padding:2px!important;font-size:11px!important;white-space:normal!important;width:100%;border:0!important;border-top:1px solid #d9dbdd!important;border-radius:0!important}.gon-dt .c3r #cutv{font-size:13px!important}.gon-dt .c3r .t3hd{padding:4px 0!important;justify-content:center!important;font-size:11px!important}.gon-dt .c3r .t3hd span+span{display:none!important}
+.gon-dt #tangNav,.gon-dt nav#tang,.gon-dt .c3r,.gon-dt #tg,.gon-dt #b3.duoi-sb{overflow:hidden auto;gap:0!important}
+
+.gon-dt #tg:not(.mo) button.tm,.gon-dt #tg button[hidden],.gon-dt #tangDs button[hidden]{display:none!important}
+.gon-dt.tmh-bat body:not(.bc-a) header.top,.gon-dt.tmh-bat header#top,.gon-dt.tmh-bat #vnav{visibility:hidden!important}.gon-dt.tmh-bat body:not(.bc-a) header *{visibility:hidden!important}
+
+.gon-dt #tg button.tt{font-size:10.5px!important}.gon-dt #tg button.tt i{min-width:0!important}
+
+/* khung chữ nhắc, tên tầng, la bàn, ghi công */
+.gon-dt #tieu,.gon-dt #tangTt{left:54px!important;right:auto!important;top:auto!important;bottom:var(--gd-day,6px)!important;width:auto!important;max-width:calc(100% - 116px)!important;font-size:11px!important;line-height:1.3!important;padding:4px 8px!important;border-radius:9px!important;background:rgba(255,255,255,.9)!important;min-height:0!important}
+.gon-dt #tieu b,.gon-dt #tieu small,.gon-dt #tangTt b,.gon-dt #tangTt small{font-size:11px!important}
+.gon-dt #tieu.gd-tat,.gon-dt #tangTt.gd-tat{display:none!important}
+.gon-dt .leaflet-control-zoom,.gon-dt #zin,.gon-dt #zout,.gon-dt #zIn,.gon-dt #zOut,.gon-dt .zb3{display:none!important}
+.gon-dt .leaflet-control-attribution,.gon-dt #ng{font-size:8.5px!important;line-height:1.3!important;padding:0 4px!important;background:rgba(255,255,255,.55)!important;color:#333!important;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gon-dt #ng{left:auto!important;right:0!important;bottom:0!important}
+
+.gon-dt .bc-b #bac,.gon-dt.gon-dt #laBan,.gon-dt .bc-d #bac{left:auto!important;right:8px!important;top:auto!important;bottom:20px!important;width:32px!important;height:32px!important}
+.gon-dt .bc-b #bac svg,.gon-dt #laBan svg,.gon-dt .bc-d #bac svg{width:100%!important;height:100%!important}
+.gon-dt #view{top:44px!important}.gon-dt .bc-d #sa-ban{height:calc(100vh - 44px - var(--bc-bar))!important;height:calc(100svh - 44px - var(--bc-bar))!important}.gon-dt .bc-d #sa-ban #view{top:0!important}
+.gon-dt header#top h1,.gon-dt header#top .sp,.gon-dt header#top .tq{display:none!important}
+
+/* bảng chú thích khi mở */
+.gon-dt .gd-bang{position:absolute!important;left:6px!important;right:auto!important;top:auto!important;bottom:40px!important;z-index:959!important;width:max-content!important;max-width:min(290px,calc(100% - 64px))!important;max-height:52%!important;overflow-y:auto!important;margin:0!important;padding:8px 10px!important;border-radius:11px!important;font-size:12px!important;box-shadow:0 8px 28px rgba(0,0,0,.35)!important}
+.gon-dt .gd-bang.sang{background:#fff!important;color:#1d2023!important}
+.gon-dt #legend.gd-bang{display:block!important}.gon-dt .gd-bang #lgMo{margin:7px 0 0!important}
+.gon-dt .gd-bang #lgItems{display:grid!important;grid-template-columns:1fr!important;gap:3px!important;font-size:12px!important;margin:6px 0 0!important}
+.gon-dt .gd-bang .modes button{min-height:32px!important;font-size:12px!important;padding:0 10px!important;white-space:nowrap}
+.gon-dt .gd-bang .tip,.gon-dt .gd-bang .keo{display:none!important}
+
+/* nhãn trên sa bàn thấp tầng */
+.gon-dt #labels .lb.zone,.gon-dt #labels .lb.edu{font-size:11px!important;padding:2px 7px!important;border-radius:6px}
+.gon-dt #labels .lb.zone.ctr{padding:5px 9px!important;min-width:0!important;width:auto!important}.gon-dt #labels .lb.zone.ctr b{font-size:12.5px!important;line-height:1.2!important;margin:0!important}.gon-dt #labels .lb.zone.ctr span{font-size:9.5px!important;line-height:1.25!important}.gon-dt #labels .lb.zone.ctr i{font-size:8.5px!important;line-height:1.2!important}
+.gon-dt #labels .lb.zone.cc{font-size:10px!important;padding:2px 6px!important;opacity:.92}
+}
+@media(max-width:600px){.gon-dt .bc-thanh .bc-muc{display:contents!important}}
