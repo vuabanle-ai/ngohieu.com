@@ -103,7 +103,7 @@
 - Zen Harmony, Grand Europa chưa có sơ đồ phân lô. Chưa có nguồn bảng hàng: tab "MGC" trong CHECK ĐL HUONG là Masteri Grand Coast, KHÔNG phải Móng Cái.
 
 ## Trang chủ không được nhảy bố cục (18/12/2026)
-- Thẻ dự án ở trang chủ được ghi sẵn trong index.html bằng `tools/the_trang_chu.js` (tools/seo.py tự gọi). KHÔNG sửa tay các thẻ trong `#featSap`, `#featBan`, `#featCN`, `#featKhac`. Đổi mẫu thẻ hay cách chia nhóm thì sửa đoạn `// <THE>` trong index.html rồi chạy `python3 tools/seo.py`.
+- Thẻ dự án ở trang chủ được ghi sẵn trong index.html bằng `tools/the_trang_chu.js` (tools/seo.py tự gọi). KHÔNG sửa tay các thẻ trong `#featSap`, `#featMoi`, `#featBan`, `#featCN`, `#featKhac`. Đổi mẫu thẻ hay cách chia nhóm thì sửa đoạn `// <THE>` trong index.html rồi chạy `python3 tools/seo.py`.
 - Ảnh thẻ trang chủ dùng bản nhẹ trong `assets/the/`, do `tools/anh_the.py` tự tạo từ `img` trong projects.js (cần Pillow; máy chủ GitHub không có thì thẻ dùng ảnh gốc, nên chạy `python3 tools/seo.py` ở máy có Pillow khi thêm dự án hoặc đổi ảnh).
 - Khối mới nào vẽ bằng JavaScript phải có sẵn nội dung hoặc chừa sẵn chiều cao, để chỉ số CLS dưới 0,1.
 
@@ -402,3 +402,8 @@
 
 ## Báo cáo truy cập 22h (24/12/2026)
 - cap-nhat-tat-ca.yml (cron-job.org gọi 5 phút/lần) gọi bao-cao-truy-cap-ngay.yml từ 22h, mỗi tối một lần. KHÔNG dựa vào `schedule` của GitHub cho việc cần đúng giờ: thường trễ 4–7 tiếng. Lịch `schedule` chỉ dự phòng, tối đó đã gửi thì bỏ qua; chạy sau nửa đêm thì báo trọn ngày hôm trước.
+
+## Trang chủ: khung nổi bật "Dự án mới mở bán" (anh Hiếu yêu cầu 26/12/2026)
+- Nằm giữa "Sắp mở bán" và "Đang bán", nền đỏ, thẻ lớn để gây chú ý. Giữ đúng 1 tháng rồi tự về "Dự án đang bán"; không có dự án nào thì khung tự ẩn.
+- Ngày mở bán = NGÀY ĐẦU TIÊN CÓ QUỸ CĂN, áp dụng mọi dự án sau này (anh Hiếu chốt 26/12/2026). `tools/the_trang_chu.js` (seo.py gọi, máy chủ chạy 4 lần/ngày) tự ghi `mb:'NĂM-THÁNG-NGÀY'` vào assets/projects.js, bỏ tag `sap-mo-ban` khi quy-hang.json có căn lần đầu, và lưu vào `tools/ngay-mo-ban.json` ("cu" = đã bán từ trước, không tính mới). Không cần khai tay.
+- Hàng chuyển nhượng không vào khung này. Dự án thêm mới mà thật ra đã bán từ lâu thì ghi `"<id>": "cu"` vào tools/ngay-mo-ban.json trước khi chạy seo.py.
