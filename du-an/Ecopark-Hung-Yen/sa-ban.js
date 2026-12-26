@@ -67,13 +67,16 @@ $('#br').onclick = toan; doi('sb');
 
 // ---------- thẻ khu
 const ten = a => ({ 'dao-jade': 'Đảo Jade', 'dao-sapphire': 'Đảo Sapphire', 'dao-topaz': 'Đảo Topaz', 'dao-asteria': 'Đảo Asteria', 'dao-emerald': 'Đảo Emerald', 'dao-starlight': 'Đảo Starlight' }[a]);
+// ảnh phối cảnh chủ đầu tư theo khu (Drive "1. ECOPARK HƯNG YÊN / THẤP TẦNG / BIỆT THỰ ĐẢO", 26/12/2026)
+const PHOI = { dao: [['dao-tong-quan', 'Toàn cảnh Biệt thự Đảo'], ['dao-ven-ho', 'Biệt thự ven mặt nước'], ['dao-du-thuyen', 'Nhìn từ du thuyền'], ['dao-ban-cong', 'Ban công nhìn ra hồ'], ['dao-loi-vao', 'Lối vào biệt thự'], ['dao-pho-noi-khu', 'Đường nội khu'], ['dao-tieu-canh', 'Tiểu cảnh nội khu']] };
+const nutPhoi = k => (PHOI[k.id] || []).map(([a, t]) => `<button type="button" data-z="phoi-canh/${a}.webp?v=1" data-t="${esc(t)} (phối cảnh chủ đầu tư)">${esc(t)}</button>`).join('');
 const nutAnh = k => k.anh.map(a => `<button type="button" data-z="goc/${a}.jpg?v=3" data-t="Mặt bằng ${esc(ten(a) || k.t)}">Mặt bằng ${esc(ten(a) || 'phân lô')}</button>`).join('');
 const nutMB = (t, n) => t.mb.slice(0, n).map((m, i) => `<button type="button" data-mb="${t.id}" data-i="${i}">${esc(m[1])}</button>`).join('');
 function the() {
   const k = chon;
   if (toa) { $('#card').innerHTML = `<b class="m">${esc(toa.t)}</b><dl><div><dt>Loại hình</dt><dd>Chung cư</dd></div><div><dt>Mặt bằng</dt><dd>${toa.mb.length} bản vẽ</dd></div><div style="grid-column:1/-1"><dt>Ghi chú</dt><dd>${esc(toa.g)}</dd></div></dl><div class="mbg">${nutMB(toa)}</div>${toa.d3 ? `<p style="margin:12px 0 0"><a class="nut r" href="${toa.d3}">Xem sa bàn 3D ${esc(toa.t)}: từng tầng, từng căn</a></p>` : ''}<p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi căn hộ ${esc(toa.t)} qua Zalo</a></p>`; return }
   $('#card').innerHTML = !k ? '<h3>Bấm vào một khu trên sa bàn</h3><p class="mut" style="margin:0">Phóng to để đọc mã căn, hướng và diện tích in trên mặt bằng phân lô. Bấm tên khu để xem thông số và mở bản gốc.</p>'
-    : `<b class="m">${esc(k.t)}</b><dl><div><dt>Quy mô</dt><dd>${esc(k.so)}</dd></div><div><dt>Sản phẩm</dt><dd>${esc(k.sp)}</dd></div><div><dt>Diện tích đất</dt><dd>${esc(k.dt)}</dd></div><div><dt>Ghi chú</dt><dd>${esc(k.g)}</dd></div></dl><div class="mbg">${nutAnh(k)}</div><p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi căn ${esc(k.t)} qua Zalo</a></p>`;
+    : `<b class="m">${esc(k.t)}</b><dl><div><dt>Quy mô</dt><dd>${esc(k.so)}</dd></div><div><dt>Sản phẩm</dt><dd>${esc(k.sp)}</dd></div><div><dt>Diện tích đất</dt><dd>${esc(k.dt)}</dd></div><div><dt>Ghi chú</dt><dd>${esc(k.g)}</dd></div></dl><div class="mbg">${nutAnh(k)}</div>${PHOI[k.id] ? `<p class="mut" style="margin:10px 0 4px">Ảnh phối cảnh</p><div class="mbg">${nutPhoi(k)}</div>` : ''}<p style="margin:12px 0 0"><a class="nut r" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Hỏi căn ${esc(k.t)} qua Zalo</a></p>`;
 }
 // chọn tòa chung cư: bay tới, hiện thẻ có nút mở mặt bằng tầng
 function moT(t, thap) { dau = Math.max(0, t.mb.findIndex(m => thap && new RegExp('^(Tháp |Tầng điển hình tháp .*)?' + thap + '\\b').test(m[1]))); toa = t; chon = null; kieu(); the(); chips(); luoiT(t); window.__track?.('xem_can'); if (t.c) bay(t) }
