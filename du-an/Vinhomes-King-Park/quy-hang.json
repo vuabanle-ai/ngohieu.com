@@ -1,8 +1,22 @@
 {
  "ver": 1,
- "updated": "12:18 26/12/2026",
+ "updated": "14:03 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
+  "DLTH-101": {
+   "src": "DATVIET",
+   "loai": "Shophouse",
+   "dt": 114.0,
+   "dtxd": 302.8,
+   "tcbg": "Giãn xây",
+   "gia": 13269872939,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 13269872939,
+    "chua_vat": 12325656537,
+    "vat": 944216402
+   }
+  },
   "DLTH-115": {
    "src": "VHS",
    "loai": "Shophouse",
@@ -168,6 +182,20 @@
     "vat": 896428108
    }
   },
+  "HT-80": {
+   "src": "DATVIET",
+   "loai": "Shophouse",
+   "dt": 91.5,
+   "dtxd": 425.8,
+   "tcbg": "Xây thô",
+   "gia": 12512535379,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12512535379,
+    "chua_vat": 11585430540,
+    "vat": 927104839
+   }
+  },
   "HT1-16": {
    "src": "METRO",
    "loai": "Liền kề",
@@ -193,6 +221,20 @@
     "tttd": 12937800050,
     "chua_vat": 11761636409,
     "vat": 1176163641
+   }
+  },
+  "HT2-05": {
+   "src": "DATVIET",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7019074805,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019074805,
+    "chua_vat": 6518943245,
+    "vat": 500131560
    }
   },
   "HT2-47": {
@@ -352,6 +394,20 @@
     "vat": 839848251
    }
   },
+  "HT5-57": {
+   "src": "DATVIET",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 290.7,
+   "tcbg": "Xây thô",
+   "gia": 9074669560,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9074669560,
+    "chua_vat": 8415258979,
+    "vat": 659410581
+   }
+  },
   "HT6-12": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -390,6 +446,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 10130000000
+   }
+  },
+  "HT6-68": {
+   "src": "DATVIET",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "tcbg": "Xây thô",
+   "gia": 8847977686,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8847977686,
+    "chua_vat": 8209175457,
+    "vat": 638802229
    }
   },
   "HT8-03": {
@@ -606,6 +676,20 @@
     "vat": 635294337
    }
   },
+  "TD6-27": {
+   "src": "DATVIET",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6556753153,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6556753153,
+    "chua_vat": 6098650834,
+    "vat": 458102319
+   }
+  },
   "TD6-44": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -683,6 +767,20 @@
    "tcbg": "Giãn xây",
    "huong": "Tây Nam"
   },
+  "TD7-33": {
+   "src": "DATVIET",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6559982195,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6559982195,
+    "chua_vat": 6101586327,
+    "vat": 458395868
+   }
+  },
   "TD7-39": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -716,6 +814,20 @@
     "tttd": 10947642713,
     "chua_vat": 10154752818,
     "vat": 792889895
+   }
+  },
+  "TD8-13": {
+   "src": "DATVIET",
+   "loai": "Shophouse",
+   "dt": 100.5,
+   "dtxd": 405.3,
+   "tcbg": "Giãn xây",
+   "gia": 12890399690,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12890399690,
+    "chua_vat": 11949638427,
+    "vat": 940761263
    }
   },
   "TD9-15": {
@@ -795,6 +907,20 @@
     "tttd": 7007000000
    }
   },
+  "HT2-71": {
+   "src": "DATVIET",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 6908935818,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6908935818,
+    "chua_vat": 6418816893,
+    "vat": 490118925
+   }
+  },
   "HT3-12": {
    "src": "METRO",
    "loai": "Liền kề",
@@ -845,6 +971,34 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6602000000
+   }
+  },
+  "TD6-25": {
+   "src": "DATVIET",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6601732153,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6601732153,
+    "chua_vat": 6139540834,
+    "vat": 462191319
+   }
+  },
+  "TD9-07": {
+   "src": "DATVIET",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 245.9,
+   "tcbg": "Giãn xây",
+   "gia": 7067439776,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7067439776,
+    "chua_vat": 6562911400,
+    "vat": 504528376
    }
   }
  },
@@ -897,6 +1051,34 @@
    "since": "26/12/2026",
    "why": "báo thủ công"
   },
+  "TD10-32": {
+   "src": "DATVIET",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 247.4,
+   "tcbg": "Giãn xây",
+   "gia": 7499294357,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7499294357,
+    "chua_vat": 6955506473,
+    "vat": 543787884
+   }
+  },
+  "TD10-34": {
+   "src": "DATVIET",
+   "loai": "Shophouse",
+   "dt": 96.0,
+   "dtxd": 254.0,
+   "tcbg": "Giãn xây",
+   "gia": 10370951360,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10370951360,
+    "chua_vat": 9648883438,
+    "vat": 722067922
+   }
+  },
   "TD5-58": {
    "src": "MINHMINH",
    "loai": "Liền kề",
@@ -904,6 +1086,20 @@
    "dtxd": 236.5,
    "tcbg": "Giãn xây",
    "huong": "Tây Nam"
+  },
+  "TD7-07": {
+   "src": "DATVIET",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6527528183,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6527528183,
+    "chua_vat": 6072082679,
+    "vat": 455445504
+   }
   }
  },
  "an": [
