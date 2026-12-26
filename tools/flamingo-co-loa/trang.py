@@ -111,7 +111,7 @@ if(P.hidden)return;if(e.target.closest('[data-dong]')||e.target.classList.contai
 function dong(){{P.hidden=true;document.documentElement.style.overflow='';truoc&&truoc.focus({{preventScroll:true}})}}
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!P.hidden)dong()}})}})();
 </script>
-<script type="module" src="sa-ban.js?v=1"></script>
+<script type="module" src="sa-ban.js?v=2"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>

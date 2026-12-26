@@ -6,7 +6,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
 import { toNuoc } from '/assets/mat-nuoc.js?v=19';
 const $ = s => document.querySelector(s), RR = 20037508.342789244, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-const K = await fetch('sa-ban.json?v=1').then(r => r.json());
+const K = await fetch('sa-ban.json?v=2').then(r => r.json());
 export const LOAI = {
   FS: { ten: 'Forest Shophouse', mau: '#f2b632', id: 'forest-shophouse', dt: '84 – 168 m²', mt: [0, 1], mai: 0, tt: [['Diện tích điển hình', '84 m²'], ['Mật độ xây dựng', '100%'], ['Diện tích xây dựng (dự kiến)', '84 m²'], ['Tổng diện tích sàn (dự kiến)', '336 m²']] },
   GT: { ten: 'Green Townhouse', mau: '#4f86d6', id: 'green-townhouse', dt: '70 – 112 m²', mt: [6, 7], mai: 3, tt: [['Diện tích điển hình', '70 m²'], ['Mật độ xây dựng', '100%'], ['Diện tích xây dựng (dự kiến)', '70 m²'], ['Tổng diện tích sàn (dự kiến)', '280 m²']] },
@@ -17,7 +17,7 @@ export const LOAI = {
 };
 const DEM = {}; for (const l of K.lo) DEM[l.t] = (DEM[l.t] || 0) + 1;
 export const TIEN_ICH = [
-  { n: 1, ten: 'The Central Rock Park', mo: 'Công viên nghệ thuật Rock Park giữa hồ, công trình vòm trắng, bãi cỏ sự kiện và đường dạo ven nước.', p: [35, 28, -22], anh: 'cong-vien-anh-sang' },
+  { n: 1, ten: 'The Central Rock Park', mo: 'Công viên nghệ thuật Rock Park giữa hồ, công trình vòm trắng, bãi cỏ sự kiện và đường dạo ven nước.', p: [41, 28, -29], anh: 'cong-vien-anh-sang' },
   { n: 2, ten: 'Lifestyle Shopping Complex', mo: 'Trung tâm thương mại điểm đến, mái xanh nhiều tầng.', anh: 'trung-tam-thuong-mai' },
   { n: 3, ten: 'Premium Residences & Suites', mo: 'Forest In The Sky, căn hộ dịch vụ cao cấp cạnh Rock Park.', anh: 'trung-tam-trien-lam' },
   { n: 4, ten: 'Forest In The Sky – Flamingo Cổ Loa', mo: 'Căn hộ cao cấp mặt đường Cao Lỗ.', anh: 'can-ho-forest-in-the-sky' },
@@ -53,10 +53,10 @@ oVT(15, 3000, -6, -3); oVT(17, 1050, -.6, -2);
 
 // ---------- tổng mặt bằng chủ đầu tư, cắt sát ranh
 const [x0, z0, x1, z1] = K.khung, uvN = (x, z) => [(x - x0) / (x1 - x0), 1 - (z - z0) / (z1 - z0)];
-const nenM = bas({ map: tai('nen-tmb-nho.webp?v=1'), transparent: true, depthWrite: false }), nen = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), nenM);
+const nenM = bas({ map: tai('nen-tmb-nho.webp?v=2'), transparent: true, depthWrite: false }), nen = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), nenM);
 nen.rotation.x = -Math.PI / 2; nen.position.set((x0 + x1) / 2, .1, (z0 + z1) / 2); nen.renderOrder = 1; scene.add(nen);
 const maiKhu = bas({ map: nenM.map });
-new THREE.TextureLoader().load('nen-tmb.webp?v=1', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = AN; nenM.map = maiKhu.map = t; can() });
+new THREE.TextureLoader().load('nen-tmb.webp?v=2', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = AN; nenM.map = maiKhu.map = t; can() });
 const ranh = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(K.ranh.map(([x, z]) => V3(x, .6, z))), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9 })); ranh.renderOrder = 2; scene.add(ranh);
 
 // ---------- nhà thấp tầng: gộp một khối, mỗi căn nhớ khoảng đỉnh để đổi màu
@@ -137,7 +137,7 @@ const toMau = () => { for (const [o, i0] of [[mOp, 0], [mTr, 2]]) { const c = o.
 const giua = (t, f = () => true) => trungBinh(K.lo.filter(l => l.t === t).filter(f).map(l => l.c));
 const NH = [...['IV', 'FT', 'BS'].map(t => [t, giua(t)]), ['FS', giua('FS', l => l.d < 8)], ['GT', giua('GT', l => l.d < 20)], ['GV', K.lo.filter(l => l.t === 'GV').sort((a, b) => b.c[0] - a.c[0])[0].c]].map(([t, c]) => ({ k: 'l', t, x: c[0], y: 24, z: c[1], c1: LOAI[t].ten, c2: LOAI[t].dt }));
 const NT = TIEN_ICH.map(t => ({ k: 't', n: t.n, x: t.p[0], y: t.p[1], z: t.p[2], c1: t.ten.replace('Trung tâm Văn hóa Nghệ thuật ', '').replace('Bệnh viện Đa khoa Công nghệ cao', 'Bệnh viện').replace('Forest In The Sky – ', 'Căn hộ '), t }));
-const NK = [[-330, -450, 'Hồ và công viên thành phố'], [115, 128, 'Đường Cao Lỗ'], [-190, -40, 'Làng Uy Nỗ'], [115, -330, 'Tuyến đường sắt đô thị 09 (quy hoạch)']].map(([x, z, c]) => ({ k: 'k', x, y: 3, z, c1: c }));
+const NK = [[-317, -460, 'Hồ và công viên thành phố'], [115, 128, 'Đường Cao Lỗ'], [-190, -40, 'Làng Uy Nỗ'], [150, -224, 'Đường sắt Hà Nội – Lào Cai']].map(([x, z, c]) => ({ k: 'k', x, y: 3, z, c1: c }));
 let vung = [];
 const ve2d = () => { const w = W(), h = H(), dp = Math.min(devicePixelRatio || 1, 2); if (nhanC.width !== Math.round(w * dp) || nhanC.height !== Math.round(h * dp)) { nhanC.width = Math.round(w * dp); nhanC.height = Math.round(h * dp); nhanC.style.width = w + 'px'; nhanC.style.height = h + 'px' }
   const g = nhanC.getContext('2d'), v = V3(), da = []; g.setTransform(dp, 0, 0, dp, 0, 0); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; vung = [];
