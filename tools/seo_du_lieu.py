@@ -82,6 +82,8 @@ DU_AN = {
   'Vinhomes Marina Cầu Rào 2, Hải Phòng: sa bàn 1.153 căn San Hô, Hải Âu, Ngọc Trai, Sao Biển, mặt bằng, giá rao tham khảo.'),
 '/du-an/Vinhomes-Golden-Avenue/': ('Vinhomes Golden Avenue Móng Cái: sa bàn, mặt bằng, giá bán', 'Vinhomes Golden Avenue', 'Vinhomes Móng Cái',
   'Sa bàn Vinhomes Golden Avenue Móng Cái: 746 căn Asia Vibe, mã căn, diện tích, hướng, mặt bằng, giá rao liền kề, shophouse.'),
+'/du-an/Flamingo-Co-Loa-City/': ('Flamingo Cổ Loa City Đông Anh: sa bàn 3D, mặt bằng, giá bán', 'Flamingo Cổ Loa City', 'Flamingo Đông Anh',
+  'Flamingo Cổ Loa City (The Forest Resort) Đông Anh 38,45 ha: sa bàn 3D, mặt bằng, mẫu biệt thự đảo, shophouse, liền kề, tiến độ, pháp lý, giá bán.'),
 '/du-an/Noble-Palace-Long-Bien/': ('Noble Palace Long Biên: sa bàn 172 lô, mặt bằng Venus, Artemis', 'Noble Palace Long Biên', 'Noble Long Biên',
   'Sa bàn Noble Palace Long Biên của Sunshine Group: 172 lô biệt thự song lập phân khu Venus, Artemis, mã lô, diện tích đất, diện tích xây dựng từng lô.'),
 '/du-an/Vincom-Shophouse-Royal-Park/': ('Vincom Shophouse Royal Park Quảng Trị: mặt bằng, giá bán', 'Vincom Shophouse Royal Park', 'Vincom Shophouse Đông Hà',

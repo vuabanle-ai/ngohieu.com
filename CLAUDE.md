@@ -410,3 +410,9 @@
 - Nằm giữa "Sắp mở bán" và "Đang bán", nền đỏ, thẻ lớn để gây chú ý. Giữ đúng 1 tháng rồi tự về "Dự án đang bán"; không có dự án nào thì khung tự ẩn.
 - Ngày mở bán = NGÀY ĐẦU TIÊN CÓ QUỸ CĂN, áp dụng mọi dự án sau này (anh Hiếu chốt 26/12/2026). `tools/the_trang_chu.js` (seo.py gọi, máy chủ chạy 4 lần/ngày) tự ghi `mb:'NĂM-THÁNG-NGÀY'` vào assets/projects.js, bỏ tag `sap-mo-ban` khi quy-hang.json có căn lần đầu, và lưu vào `tools/ngay-mo-ban.json` ("cu" = đã bán từ trước, không tính mới). Không cần khai tay.
 - Hàng chuyển nhượng không vào khung này. Dự án thêm mới mà thật ra đã bán từ lâu thì ghi `"<id>": "cu"` vào tools/ngay-mo-ban.json trước khi chạy seo.py.
+
+## Flamingo Cổ Loa City (The Forest Resort, 26/12/2026)
+- Trang du-an/Flamingo-Co-Loa-City: sa bàn 3D riêng (sa-ban.js) trên ảnh vệ tinh, dữ liệu `sa-ban.json`. Mọi thứ dựng từ ảnh anh Hiếu chụp brochure, cách dựng ghi ở `tools/flamingo-co-loa/DOC.md`.
+- Brochure KHÔNG in mã căn, diện tích từng lô: 514 lô chỉ có dòng sản phẩm và dải diện tích, số lô là đếm trên bản vẽ. Có sơ đồ phân lô hoặc bảng hàng thì thêm mã vào `lo[]` (trường `m`), hiện mã + diện tích, tô màu còn / đã bán như King Park; thêm quy-hang.json và bỏ tag `sap-mo-ban`. KHÔNG tự đặt mã.
+- Mặt tiền, mái nhà 3D ốp `op-nha.webp` cắt từ mẫu nhà brochure. Số tầng căn hộ, trường, bệnh viện là minh họa (chủ đầu tư chưa công bố), có số thì sửa `kh` trong sa-ban.json.
+- Dự án mới khởi công 24/12/2026, chưa có quán, tiện ích hoạt động nên chưa thêm vào /tien-ich/, /am-thuc/.

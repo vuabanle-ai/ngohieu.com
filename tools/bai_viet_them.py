@@ -1285,6 +1285,44 @@ dict(
       ('Asia Vibe có bao nhiêu căn?','Mặt bằng chi tiết của chủ đầu tư có 746 mã căn, gồm liền kề, shophouse, shop villa, song lập và đơn lập.'),
       ('Vinhomes Golden Avenue có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
 dict(
+ dir='Flamingo-Co-Loa-City', ngay='2026-12-26', name='The Forest Resort – Flamingo Cổ Loa City', short='Flamingo Cổ Loa City', alt='Biệt thự đảo The Forest Resort Flamingo Cổ Loa City, Đông Anh',
+ title='Flamingo Cổ Loa City ở đâu? Chủ đầu tư, sản phẩm, pháp lý',
+ desc='Tổng quan Flamingo Cổ Loa City (Flamingo Forest City Đông Anh): vị trí đường Cao Lỗ, chủ đầu tư, biệt thự đảo, shophouse, căn hộ, tiến độ, pháp lý.',
+ img='/du-an/Flamingo-Co-Loa-City/anh-flamingo-co-loa.jpg', area='Đường Cao Lỗ, xã Đông Anh, Hà Nội',
+ kv=[('Tên thương mại','The Forest Resort – Flamingo Cổ Loa City; tên cũ Flamingo Forest City Đông Anh'),('Tên pháp lý','Dự án đầu tư xây dựng nhà ở Uy Nỗ – Việt Hùng'),('Chủ đầu tư','Liên danh CTCP Tập đoàn Flamingo, CTCP Hồng Hạc Đại Lải, Tổng công ty 319 Bộ Quốc phòng'),('Vị trí','Đường Cao Lỗ, xã Đông Anh, Hà Nội, trong Vành đai 3'),('Quy mô','38,45 ha, mật độ xây dựng 23,9%, dân số dự kiến khoảng 5.600 người'),('Vốn đầu tư','Khoảng 5.363 tỷ đồng'),('Sản phẩm','Biệt thự đảo, liền kề, shophouse 4 tầng; căn hộ cao cấp, căn hộ dịch vụ; nhà ở xã hội'),('Diện tích đất','70 – 192 m² mỗi căn thấp tầng'),('Tiến độ','Động thổ 18/5/2026, khởi công 24/12/2026, dự kiến hoàn thành năm 2032'),('Pháp lý','Quyết định 5649/QĐ-UBND ngày 9/10/2026 của UBND TP. Hà Nội'),('Giá bán','Chưa công bố')],
+ body='''
+<h2>Flamingo Cổ Loa City ở đâu?</h2>
+<p>Dự án nằm trên đường Cao Lỗ, xã Đông Anh, Hà Nội, trước đây thuộc xã Uy Nỗ và Việt Hùng, huyện Đông Anh. Phía tây giáp làng Uy Nỗ, phía đông chạy dọc đường sắt. Theo brochure chủ đầu tư, từ dự án đi trục đại lộ sông Hồng 5 phút, trung tâm Hồ Tây 10 phút, sân bay Nội Bài 15 phút, sân bay Gia Bình 30 phút. Các mốc này tính cả hạ tầng đang quy hoạch.</p>
+<p>Cùng khu vực có Trung tâm Triển lãm Quốc gia, thành Cổ Loa và <a href="/du-an/Vinhomes-Global-Gate-Co-Loa/">Vinhomes Global Gate Cổ Loa</a>. Xem vị trí từng dãy nhà trên <a href="/du-an/Flamingo-Co-Loa-City/">sa bàn 3D Flamingo Cổ Loa City</a>.</p>
+<h2>Các dòng nhà thấp tầng</h2>
+<ul>
+<li><b>Boulevard Shophouse</b>: 84 – 108 m², hai bên đường Cao Lỗ.</li>
+<li><b>Forest Shophouse</b>: 84 – 168 m², dãy chính nhìn ra hồ và công viên phía bắc.</li>
+<li><b>Green Townhouse</b>: 70 – 112 m², nhà liền kề trong khu bắc.</li>
+<li><b>Floating Townhouse</b>: 96 – 108 m², trên khu đảo có kênh nước bao quanh.</li>
+<li><b>Island Villa</b>: 144 m² đất, tổng sàn xây dựng dự kiến 466,56 m².</li>
+<li><b>Grand Island Villa</b>: 192 m² đất, tổng sàn xây dựng dự kiến 549,12 m².</li>
+</ul>
+<p>Các mẫu cao 4 tầng, có tầng mái bố trí bể bơi, sân vườn và pin mặt trời.</p>
+<h2>Căn hộ và nhà ở xã hội</h2>
+<p>Căn hộ cao cấp Forest In The Sky – Flamingo Cổ Loa nằm mặt đường Cao Lỗ. Căn hộ dịch vụ Premium Residences & Suites ở cạnh công viên Rock Park. Nhà ở xã hội Flamingo Social Housing ở phía nam dự án. Chủ đầu tư chưa công bố số tầng, số căn và diện tích từng loại.</p>
+<h2>Tiện ích</h2>
+<ul>
+<li>Công viên nghệ thuật Rock Park và hồ trung tâm; hồ, công viên thành phố phía bắc.</li>
+<li>Trung tâm thương mại Lifestyle Shopping Complex.</li>
+<li>Trường liên cấp quốc tế K-12, bệnh viện đa khoa công nghệ cao An Tuệ.</li>
+<li>Trung tâm văn hóa nghệ thuật Lạc Việt Heritage.</li>
+</ul>
+<h2>Pháp lý và tiến độ</h2>
+<p>Cuối tháng 12/2025, Hà Nội phê duyệt kết quả chọn liên danh nhà đầu tư. Dự án động thổ ngày 18/5/2026, được triển khai theo Quyết định 5649/QĐ-UBND ngày 9/10/2026 và khởi công ngày 24/12/2026. Hoàn thành toàn khu dự kiến năm 2032.</p>
+<p>Tính đến ngày 26/12/2026 chưa có bảng hàng, giá bán và chính sách chính thức. Trước khi giữ chỗ hoặc đặt cọc nên xem văn bản đủ điều kiện bán, đơn vị nhận tiền và thời hạn sử dụng đất của từng loại sản phẩm.</p>
+''',
+ faq=[('Flamingo Cổ Loa City ở đâu?','Trên đường Cao Lỗ, xã Đông Anh, Hà Nội, thuộc địa bàn Uy Nỗ và Việt Hùng cũ, trong Vành đai 3.'),
+      ('Chủ đầu tư Flamingo Cổ Loa City là ai?','Liên danh CTCP Tập đoàn Flamingo, CTCP Hồng Hạc Đại Lải và Tổng công ty 319 Bộ Quốc phòng.'),
+      ('Flamingo Cổ Loa City có phải Flamingo Forest City không?','Phải. Flamingo Forest City Đông Anh là tên cũ của dự án.'),
+      ('Giá bán Flamingo Cổ Loa City bao nhiêu?','Chủ đầu tư chưa công bố bảng giá. Trang sẽ cập nhật khi có bảng hàng.'),
+      ('Khi nào Flamingo Cổ Loa City hoàn thành?','Toàn dự án dự kiến hoàn thành năm 2032. Mốc bàn giao từng loại nhà chưa công bố.')]),
+dict(
  dir='Noble-Palace-Long-Bien', ngay='2026-12-19', name='Noble Palace Long Biên', short='Noble Palace Long Biên', alt='Sa bàn 172 lô biệt thự song lập Noble Palace Long Biên, phân khu Venus và Artemis',
  title='Noble Palace Long Biên ở đâu? Phân khu, diện tích, bàn giao',
  desc='Tổng quan Noble Palace Long Biên của Sunshine Group: vị trí, 172 lô song lập phân khu Venus, Artemis, diện tích đất, tiến độ, bàn giao.',
