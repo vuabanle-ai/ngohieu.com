@@ -4587,4 +4587,7 @@ window.NN_ND = {
 "Hủ tiếu Nam Vang khô, cơm tấm, bún bò, bánh xèo, bún thịt nướng": ["Dry Nam Vang noodles, broken rice, bun bo (beef noodle soup), banh xeo (sizzling pancake), grilled pork vermicelli", "후띠유 남방 비빔, 껌떰, 분보, 반쎄오, 분팃느엉", "金边干粿条、碎米饭、牛肉米粉、越式煎饼、烤肉米线", "フーティウ・ナムヴァン（汁なし）、コムタム、ブンボー、バインセオ、ブンティットヌオン"],
 "Bia, hải sản": ["Beer, seafood", "맥주, 해산물", "啤酒、海鲜", "ビール、シーフード"],
 "Bánh pía": ["Pia cakes (Vietnamese mooncake-style pastries)", "베트남 피아 케이크", "越南榴莲饼（pía饼）", "バインピア（ベトナムの焼き菓子）"],
+"Bánh quy": ["Cookies", "쿠키", "饼干", "クッキー"],
+"Lẩu gà lá é": ["Chicken hotpot with la e herb", "라에 잎 닭고기 전골", "罗勒叶鸡肉火锅", "ラーエー（ハーブ）入り鶏鍋"],
+"Món Trung Quốc": ["Chinese cuisine", "중국 요리", "中国菜", "中華料理"],
 };

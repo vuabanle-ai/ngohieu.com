@@ -1,5 +1,27 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 26/12/2026
+
+- **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Central Park 49 · Ecopark 35 · Smart City 23 · Times City 23 · Royal City 22 · Riverside 17 · Skylake 16 · Gardenia 15 · Imperia Hải Phòng 15 · Golden River 11 · Dragon Bay 9 · Marina 7 · West Point 5 · Ocean Park 1: 2 · Ocean Park 2: 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 16–17/12. Còn khoảng 266 quán đến hạn để lần sau. Google không chặn lần này.
+- **Kết quả:** 204 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 1 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 36 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (1, Golden River):** Thố Đất Restaurant (Aqua 1 SH08, Google: "Bị đóng vĩnh viễn").
+- **Tạm nghỉ / mở lại:** 9 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City, Bareumi Skylake). Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 1 quán (Royce Chocolate Landmark 81: 9:30–21:30) · **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (6 quán)
+- **Ocean Park 2 (3):** Solace coffee Lab (CL5-01 khu Chà Là); Lẩu gà lá é Oshi.Toriniku (PĐ 5 - KT 26); ToCoToCo Vinhomes Ocean Park 2 (274 Đ. Kinh Đô).
+- **Central Park (3):** Nhà hàng Ăn Zì Cũng Được (SH05 Park 3); Rosie's Cookies (SH08 Park 4); Da Shifu – Đại Sư Phụ (Landmark 81).
+- Đã tìm ở 10 khu: West Point, Golden River, Times City, Smart City, Imperia Hải Phòng, Ocean Park 2, Ocean Park 3, Cổ Loa, Nguyễn Chí Thanh, Central Park. West Point, Golden River, Times City, Imperia, Ocean Park 3, Cổ Loa, Nguyễn Chí Thanh: không thấy quán mới nằm trong khu (kết quả mới đều ở phố ngoài: Nguyễn Hữu Cảnh, Minh Khai, Dương Văn Bé, Geleximco, Nam An Khánh, Cầu Cốc…).
+- **Không thêm:** Phố Hàng Ngan (722 Điện Biên Phủ), Thiều Hoa Trà (720 Điện Biên Phủ): không chắc nằm trong Central Park; Sushi Sachi Landmark 81 (có thể là Hokkaido Sachi đã có); Trung Nguyên E-Coffee tòa I1 và Fresh Garden Masteri West Heights (Smart City): không mở được trang quán để xác nhận; Highland Coffee TNR Tower (56 Nguyễn Chí Thanh, không phải Vinhomes Nguyễn Chí Thanh); Tiệm Trà Baope (Đ. Tô Quyền, Nghĩa Trụ); Mwine & Coffee (nhà phân phối đồ uống).
+
+### Không xác định được trên Google (giữ nguyên, 36)
+- **Central Park (11):** Artisan Bakery (Google ra Park 2, cách 450 m), Saigon Kitchen & Cafe (Park 1, cách 527 m), Sushi Ko, Hokkaido Sachi, Kohaku, Texas Roadhouse, New Zealand Natural, Su Sheng Cake, Bingxue, Yakiniku Like, Genki Sushi Landmark 81 (Google chỉ có Genki ở nơi khác).
+- **Ecopark (12):** Vạn An, Bún Bò Ngon, Phở Hiếu, Ava Cafeteria, Crazy Horse, KaiGoshi, Broadway Grill, Ngon Nướng, Thúy Béo (Google ra Cơm A Thuý), Moonlight (cùng tên ở Bắc Ninh), Mỹ Tường Viên, Chicken By Lotteria (Công Luận, không chắc trong khu).
+- **Riverside (4):** Tiểu Hà Khẩu cơ sở 5, Cơm – Xôi – Bún – Phở Sốt Vang, The No.1 Coffee, Since Tea Vincom Long Biên.
+- **Gardenia (4):** The Coffee House Hàm Nghi, Bún Cá Cay, Cafe Pavilion, The Yogurt House. · **Golden River (2):** Atelier Premium Bakery, Vier Lounge. · **Times City (1):** Bếp Nhật Lộc Lucy (Google ghi Park 10, cách 641 m). · **West Point (1):** Neca Fresh Yogurt. · **Imperia (1):** ThaChang.
+
 ## Lần chạy 25/12/2026
 
 - **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Times City 51 · Smart City 50 · Ocean Park 3: 49 · Royal City 40 · Ocean Park 1: 25 · Riverside 23 · D'Capitale 5 · Ecopark 4 · Ocean Park 2: 1 · Skylake 1 · Green Bay 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 15–16/12. Còn khoảng 470 quán đến hạn để lần sau. Google không chặn lần này.
