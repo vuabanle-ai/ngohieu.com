@@ -1285,7 +1285,7 @@ dict(
       ('Asia Vibe có bao nhiêu căn?','Mặt bằng chi tiết của chủ đầu tư có 746 mã căn, gồm liền kề, shophouse, shop villa, song lập và đơn lập.'),
       ('Vinhomes Golden Avenue có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
 dict(
- dir='Flamingo-Co-Loa-City', ngay='2026-12-26', name='The Forest Resort – Flamingo Cổ Loa City', short='Flamingo Cổ Loa City', alt='Biệt thự đảo The Forest Resort Flamingo Cổ Loa City, Đông Anh',
+ dir='Flamingo-Co-Loa-City', ngay='2026-12-26', name='The Forest Resort – Flamingo Cổ Loa City', short='Flamingo Cổ Loa City', alt='Dãy biệt thự ven hồ The Forest Resort Flamingo Cổ Loa City, Đông Anh',
  title='Flamingo Cổ Loa City ở đâu? Chủ đầu tư, sản phẩm, pháp lý',
  desc='Tổng quan Flamingo Cổ Loa City (Flamingo Forest City Đông Anh): vị trí đường Cao Lỗ, chủ đầu tư, biệt thự đảo, shophouse, căn hộ, tiến độ, pháp lý.',
  img='/du-an/Flamingo-Co-Loa-City/anh-flamingo-co-loa.jpg', area='Đường Cao Lỗ, xã Đông Anh, Hà Nội',

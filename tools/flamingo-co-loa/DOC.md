@@ -4,3 +4,5 @@ Thứ tự chạy (đường dẫn trong script trỏ /home/claude/w): geo.py (g
 Khớp vị trí: đường Cao Lỗ, đường làng Uy Nỗ, bờ kênh phía nam, đường sắt. Lệch vài mét tới hơn chục mét.
 Chỉnh 26/12/2026 (anh Hiếu vẽ: mép đông phải ra sát đường sắt): bản đầu mép đông hở đường sắt 33 – 57 m, diện tích chỉ 36,1 ha. `chinh.py` (chạy một lần, sau xuat.py) uốn mềm để mép đường phía đông chạy song song, cách tim đường sắt 13 m (tim đường sắt theo OpenStreetMap way 263053635), giữ nguyên đường Cao Lỗ; ranh còn lại gần 39 ha so với 38,45 ha công bố. Chưa có bản đồ ranh giới có toạ độ nên vẫn là minh họa.
 Số lô đếm theo ô "cửa" trên bản vẽ: BS 92, FS 115, GT 124, FT 71, IV 96, GV 16 = 514.
+
+Ảnh 26/12/2026: pc/day-biet-thu-ven-ho.webp, pc/toan-canh-tu-tren-cao.webp và anh-flamingo-co-loa.jpg là 2 ảnh nét anh Hiếu gửi (1200 × 683), thay ảnh chụp brochure ở đầu trang và ảnh thẻ. Ảnh trên forestdonganh.com in chìm tên web đó nên không đăng.
