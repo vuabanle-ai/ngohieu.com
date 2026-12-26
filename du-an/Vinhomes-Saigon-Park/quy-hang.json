@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "17:21 25/12/2026",
+"updated": "10:01 26/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -4220,16 +4220,6 @@
 "dtxd": "166.7",
 "tcbg": "Thô",
 "gia": 6104993869
-},
-"TL14-133": {
-"src": [
-"QTC"
-],
-"loai": "Liền kề",
-"dtxd": "167.1",
-"tcbg": "Thô",
-"gia": 7724655313,
-"dt": "80"
 },
 "TL14-135": {
 "src": [
@@ -9664,6 +9654,14 @@
 "gia": 6122147407,
 "loai": "Liền kề",
 "dt": "50"
+},
+"TL14-133": {
+"loai": "Liền kề",
+"dt": "80",
+"gia": 7724655313,
+"since": "26/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Thô"
 },
 "TL14-141": {
 "loai": "Liền kề",
