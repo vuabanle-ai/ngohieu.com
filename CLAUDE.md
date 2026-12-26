@@ -1,5 +1,9 @@
 # ngohieu.com – ghi chú cho Claude
 
+## Đẩy lên main an toàn (26/12/2026, sau sự cố)
+- Rebase hay am báo xung đột thì DỪNG: không chạy seo.py, không `git add -A`, không commit, không push khi rebase/am còn dở (`git status` phải sạch, không "rebase in progress"). 26/12/2026 đã lỡ đẩy commit "SEO" chứa dấu xung đột vào 2.580 tệp, phải revert (c12285384).
+- Trước mỗi lần push chạy `git grep -l '^<<<<<<< \|^>>>>>>> ' HEAD` phải ra 0 tệp.
+
 ## QUY TRÌNH BẮT BUỘC cho MỌI dự án (anh Hiếu nhắc 22/12/2026: "đọc kỹ link anh gửi, làm giống nhau, chỉn chu, không để anh phải góp ý sửa")
 1. Đọc HẾT tài liệu anh gửi trước khi dựng: mở mọi thư mục con trong link Drive (duyệt từng cấp bằng parentId, không tin truy vấn ancestors), xem mọi trang PDF, mọi ảnh; ghi danh sách tệp đã xem vào tools/<dự án>-nguon.json. Thiếu gì (mặt bằng tầng, tổng mặt bằng, mặt tiền, bảng hàng) thì tìm thêm trên web chính thức trước, rồi mới báo anh đúng thứ còn thiếu.
 2. Đối chiếu số liệu với tài liệu: số tòa, số tầng, tên tầng (12A, 15A…), mã căn, diện tích, vị trí tòa (tổng mặt bằng, OSM, ảnh vệ tinh), kiểu tầng thay đổi theo tầng (như Sky Forest SF2), khối đế, shop. Không có trong tài liệu thì không đoán.
