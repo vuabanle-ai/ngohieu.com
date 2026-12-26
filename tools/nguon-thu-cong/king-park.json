@@ -235,6 +235,164 @@
    "bg": {
     "tttd": 37228000000
    }
+  },
+  "DLTH-131": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 72,
+   "gia": 9693000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9693000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "DLTH-133": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 72,
+   "gia": 9911000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9911000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "TD5-21": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60,
+   "gia": 6557000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6557000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "TD4-11": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60,
+   "gia": 7237000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7237000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "TD10-58": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 60,
+   "gia": 7453000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7453000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "TD10-60": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 60,
+   "gia": 7453000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7453000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "TD5-19": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 90.1,
+   "gia": 8592000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8592000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "DLTH-79": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Tây",
+   "dt": 153.9,
+   "gia": 20600000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 20600000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "HT6-30": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 72,
+   "gia": 8607000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8607000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "HT3-80": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60,
+   "gia": 7103000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7103000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "HT2-50": {
+   "src": "ĐẤT VIỆT",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60,
+   "gia": 7153000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7153000000
+   },
+   "ngay": "26/12/2026"
+  },
+  "HT2-02": {
+   "src": "MICC",
+   "tcbg": "Xây thô",
+   "loai": "Liền kề",
+   "dt": 101.2,
+   "dtxd": 346.3,
+   "gia": 12937800050,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12937800050,
+    "chua_vat": 11761636409,
+    "vat": 1176163641
+   },
+   "ngay": "26/12/2026"
   }
  },
  "sold": {

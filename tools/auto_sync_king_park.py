@@ -167,7 +167,7 @@ def main():
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
-        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'))))
+        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'))))
     av, ck, sd = {}, {}, {}
     for k, ds in sorted(gom.items()):
         L = LOTS[k]; t = TS.get(k)
@@ -194,7 +194,7 @@ def main():
             if k in av or k in ck or k in sd: continue
             srcs = {v.get('src')} | {o.get('src') for o in v.get('offers', [])}
             if srcs <= bo: continue                    # đại lý bị bỏ: gỡ căn, không ghi đã bán
-            if srcs - ok - bo and not srcs & {'JH', 'VHS', 'SSM', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
+            if srcs - ok - bo and not srcs & {'JH', 'VHS', 'SSM', 'ĐẤT VIỆT', 'MICC', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
             sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'gia_tron', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
         if v.get('why') == 'báo thủ công' and k not in BAN: continue   # anh Hiếu rút lại lời báo đã bán
