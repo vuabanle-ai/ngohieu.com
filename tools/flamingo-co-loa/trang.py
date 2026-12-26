@@ -63,7 +63,7 @@ H=f'''<!DOCTYPE html>
 <tr><th scope="row">Hoàn thành</th><td>Dự kiến năm 2032</td></tr>
 <tr><th scope="row">Giá bán</th><td>Chưa công bố bảng hàng, bảng giá</td></tr>
 </tbody></table>
-<div>{an("pc/day-biet-thu-ven-ho.webp?v=2","Dãy biệt thự ven hồ The Forest Resort Flamingo Cổ Loa City","Dãy biệt thự ven hồ","anh")}<p style="margin:10px 0 0"><a href="tong-quan/">Đọc bài tổng quan Flamingo Cổ Loa City</a></p></div></div></section>
+<div>{an("pc/cong-du-an.webp?v=2","Cổng dự án The Forest Resort Flamingo Cổ Loa City","Cổng dự án The Forest Resort","anh")}<p style="margin:10px 0 0"><a href="tong-quan/">Đọc bài tổng quan Flamingo Cổ Loa City</a></p></div></div></section>
 
 <section class="sec x" id="san-pham"><h2>6 dòng nhà thấp tầng và căn hộ Forest In The Sky</h2>
 <div class="sp6">{sp}</div>

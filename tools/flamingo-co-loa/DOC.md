@@ -9,3 +9,5 @@ Số lô đếm theo ô "cửa" trên bản vẽ: BS 92, FS 115, GT 124, FT 71, 
 Nhà ở xã hội 9 tầng + 1 hầm, 2,4 ha (tài liệu giới thiệu 2026; 2,4 ha có trên vtcnews.vn). Giá 250 – 300 triệu/m² trên web môi giới KHÔNG đăng vì không phải số chủ đầu tư.
 
 Ảnh 26/12/2026 (lần 2): 20 phối cảnh 1600 px và tổng mặt bằng 1808 × 2560 anh Hiếu gửi, thay ảnh chụp brochure ở mục Phối cảnh, thẻ tiện ích, tổng mặt bằng và nền sa bàn (nen_moi.py, lệch dưới 1 m so với lô). Tổng mặt bằng này CÓ in mã lô và diện tích nhưng bản 1808 px nhòe, không đọc chắc: KHÔNG nhập. Cần bản gốc (PDF hoặc ảnh từ 8.000 px).
+
+Ảnh đầu trang và ảnh thẻ, og (anh Hiếu chọn 26/12/2026): cổng dự án, pc/cong-du-an.webp và cong-flamingo-co-loa-city.jpg.

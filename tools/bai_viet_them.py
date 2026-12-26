@@ -1285,10 +1285,10 @@ dict(
       ('Asia Vibe có bao nhiêu căn?','Mặt bằng chi tiết của chủ đầu tư có 746 mã căn, gồm liền kề, shophouse, shop villa, song lập và đơn lập.'),
       ('Vinhomes Golden Avenue có sổ đỏ không?','Nhà thấp tầng sở hữu lâu dài. Từng căn đã ra sổ hay đang thế chấp cần kiểm tra trên bản gốc.')]),
 dict(
- dir='Flamingo-Co-Loa-City', ngay='2026-12-26', name='The Forest Resort – Flamingo Cổ Loa City', short='Flamingo Cổ Loa City', alt='Dãy biệt thự ven hồ The Forest Resort Flamingo Cổ Loa City, Đông Anh',
+ dir='Flamingo-Co-Loa-City', ngay='2026-12-26', name='The Forest Resort – Flamingo Cổ Loa City', short='Flamingo Cổ Loa City', alt='Cổng dự án The Forest Resort Flamingo Cổ Loa City, Đông Anh',
  title='Flamingo Cổ Loa City ở đâu? Chủ đầu tư, sản phẩm, pháp lý',
  desc='Tổng quan Flamingo Cổ Loa City (Flamingo Forest City Đông Anh): vị trí đường Cao Lỗ, chủ đầu tư, biệt thự đảo, shophouse, căn hộ, tiến độ, pháp lý.',
- img='/du-an/Flamingo-Co-Loa-City/anh-flamingo-co-loa.jpg', area='Đường Cao Lỗ, xã Đông Anh, Hà Nội',
+ img='/du-an/Flamingo-Co-Loa-City/cong-flamingo-co-loa-city.jpg', area='Đường Cao Lỗ, xã Đông Anh, Hà Nội',
  kv=[('Tên thương mại','The Forest Resort – Flamingo Cổ Loa City; tên cũ Flamingo Forest City Đông Anh'),('Tên pháp lý','Dự án đầu tư xây dựng nhà ở Uy Nỗ – Việt Hùng'),('Chủ đầu tư','Liên danh CTCP Tập đoàn Flamingo, CTCP Hồng Hạc Đại Lải, Tổng công ty 319 Bộ Quốc phòng'),('Vị trí','Đường Cao Lỗ, xã Đông Anh, Hà Nội, trong Vành đai 3'),('Quy mô','38,45 ha, mật độ xây dựng 23,9%, dân số dự kiến khoảng 5.600 người'),('Vốn đầu tư','Khoảng 5.363 tỷ đồng'),('Sản phẩm','Biệt thự đảo, liền kề, shophouse 4 tầng; căn hộ cao cấp, căn hộ dịch vụ; nhà ở xã hội'),('Diện tích đất','70 – 192 m² mỗi căn thấp tầng'),('Tiến độ','Động thổ 18/5/2026, khởi công 24/12/2026, dự kiến hoàn thành năm 2032'),('Pháp lý','Quyết định 5649/QĐ-UBND ngày 9/10/2026 của UBND TP. Hà Nội'),('Giá bán','Chưa công bố')],
  body='''
 <h2>Flamingo Cổ Loa City ở đâu?</h2>
