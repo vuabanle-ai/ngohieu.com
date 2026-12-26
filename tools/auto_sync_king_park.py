@@ -187,6 +187,7 @@ def main():
         (av if st == 'available' else ck if st == 'check' else sd)[k] = o
     cu = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     nay = dt.datetime.now(VN).strftime('%d/%m/%Y')
+    BAN = json.load(open(TAY, encoding='utf-8')).get('sold', {})
     for loai, dich in (('available', av), ('check', ck)):
         for k, v in (cu.get(loai) or {}).items():
             if k in av or k in ck or k in sd: continue
@@ -195,8 +196,9 @@ def main():
             if srcs - ok - bo and not srcs & {'JH', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
             sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
+        if v.get('why') == 'báo thủ công' and k not in BAN: continue   # anh Hiếu rút lại lời báo đã bán
         if k not in av and k not in ck: sd[k] = {**sd.get(k, {}), **v}
-    for k, ngay in json.load(open(TAY, encoding='utf-8')).get('sold', {}).items():   # anh Hiếu báo đã bán: thắng mọi nguồn
+    for k, ngay in BAN.items():   # anh Hiếu báo đã bán: thắng mọi nguồn
         L = LOTS[k]; t = TS.get(k); o = av.pop(k, None) or ck.pop(k, None) or sd.get(k) or {}
         g = {'loai': {'S': 'Shophouse', 'Y': 'Liền kề', 'D': 'Đơn lập', 'L': 'Song lập'}.get(L[1], L[1]), 'dt': L[4]}
         if t: g['dtxd'] = float(t[3].replace(',', '.')); g['tcbg'] = t[1]
