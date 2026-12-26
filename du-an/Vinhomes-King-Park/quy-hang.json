@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "16:35 26/12/2026",
+ "updated": "17:11 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -419,6 +419,19 @@
     "vay18": 7278000000
    },
    "sau_ud": true
+  },
+  "HT4-77": {
+   "src": "JH",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 7557000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7557000000
+   }
   },
   "HT4-81": {
    "src": "HDHOMES",
