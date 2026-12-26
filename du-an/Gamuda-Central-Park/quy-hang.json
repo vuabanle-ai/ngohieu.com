@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:10 26/12/2026",
+ "updated": "11:20 26/12/2026",
  "trang_thai": "Đang bán – có bảng hàng theo dải tầng",
  "nguon": "Chưa có bảng hàng đại lý. Khi có bảng hàng, điền mỗi căn vào \"can\" theo mã, VD \"B1.1204\": {\"tt\":\"con|ban|dq|giu\",\"gia\":5200000000,\"dt\":72.5}",
  "can": {
@@ -12,6 +12,306 @@
   },
   "B2.0805": {
    "tt": "con"
+  },
+  "B2.2905": {
+   "tt": "con",
+   "gia": 9233768113,
+   "dt": 89.6,
+   "loai": "3BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 8460370079,
+    "Đơn giá chưa GTGT (đ/m²)": 94423773,
+    "Tiền SD đất": 726389743,
+    "Thuế GTGT": 773398034,
+    "Giá bán gồm VAT": 9233768113
+   }
+  },
+  "B1.3804": {
+   "tt": "con",
+   "gia": 10805674026,
+   "dt": 99.1,
+   "loai": "3BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 9896376979,
+    "Đơn giá chưa GTGT (đ/m²)": 99862533,
+    "Tiền SD đất": 803406512,
+    "Thuế GTGT": 909297047,
+    "Giá bán gồm VAT": 10805674026
+   }
+  },
+  "B1.2805": {
+   "tt": "con",
+   "gia": 9640652888,
+   "dt": 89.6,
+   "loai": "3BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 8830265329,
+    "Đơn giá chưa GTGT (đ/m²)": 98552068,
+    "Tiền SD đất": 726389743,
+    "Thuế GTGT": 810387559,
+    "Giá bán gồm VAT": 9640652888
+   }
+  },
+  "B3.3401": {
+   "tt": "con",
+   "gia": 4557267871,
+   "dt": 42.8,
+   "loai": "1BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 4174514502,
+    "Đơn giá chưa GTGT (đ/m²)": 97535386,
+    "Tiền SD đất": 346980815,
+    "Thuế GTGT": 382753369,
+    "Giá bán gồm VAT": 4557267871
+   }
+  },
+  "B2.1410": {
+   "tt": "con",
+   "gia": 4288352861,
+   "dt": 42.4,
+   "loai": "1BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 3929751510,
+    "Đơn giá chưa GTGT (đ/m²)": 92682819,
+    "Tiền SD đất": 343738003,
+    "Thuế GTGT": 358601351,
+    "Giá bán gồm VAT": 4288352861
+   }
+  },
+  "B1.3106": {
+   "tt": "con",
+   "gia": 4266333681,
+   "dt": 39.3,
+   "loai": "ST",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 3907449366,
+    "Đơn giá chưa GTGT (đ/m²)": 99426193,
+    "Tiền SD đất": 318606215,
+    "Thuế GTGT": 358884315,
+    "Giá bán gồm VAT": 4266333681
+   }
+  },
+  "B2.2202": {
+   "tt": "con",
+   "gia": 5764284795,
+   "dt": 61.6,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5285658263,
+    "Đơn giá chưa GTGT (đ/m²)": 85806141,
+    "Tiền SD đất": 499392948,
+    "Thuế GTGT": 478626532,
+    "Giá bán gồm VAT": 5764284795
+   }
+  },
+  "B2.1802": {
+   "tt": "con",
+   "gia": 5801945110,
+   "dt": 61.6,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5319894913,
+    "Đơn giá chưa GTGT (đ/m²)": 86361930,
+    "Tiền SD đất": 499392948,
+    "Thuế GTGT": 482050197,
+    "Giá bán gồm VAT": 5801945110
+   }
+  },
+  "B2.2507": {
+   "tt": "con",
+   "gia": 5936672995,
+   "dt": 61.6,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5442374809,
+    "Đơn giá chưa GTGT (đ/m²)": 88350240,
+    "Tiền SD đất": 499392948,
+    "Thuế GTGT": 494298186,
+    "Giá bán gồm VAT": 5936672995
+   }
+  },
+  "B3.1403": {
+   "tt": "con",
+   "gia": 5846627633,
+   "dt": 60.9,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5359999487,
+    "Đơn giá chưa GTGT (đ/m²)": 88013128,
+    "Tiền SD đất": 493718028,
+    "Thuế GTGT": 486628146,
+    "Giá bán gồm VAT": 5846627633
+   }
+  },
+  "B3.1908": {
+   "tt": "con",
+   "gia": 7364797615,
+   "dt": 72.5,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 6748703246,
+    "Đơn giá chưa GTGT (đ/m²)": 93085562,
+    "Tiền SD đất": 587759557,
+    "Thuế GTGT": 616094369,
+    "Giá bán gồm VAT": 7364797615
+   }
+  },
+  "B1.2407": {
+   "tt": "con",
+   "gia": 5945576428,
+   "dt": 61.6,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5450468839,
+    "Đơn giá chưa GTGT (đ/m²)": 88481637,
+    "Tiền SD đất": 499392948,
+    "Thuế GTGT": 495107589,
+    "Giá bán gồm VAT": 5945576428
+   }
+  },
+  "B3.1004": {
+   "tt": "con",
+   "gia": 5823143072,
+   "dt": 61.5,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5339092088,
+    "Đơn giá chưa GTGT (đ/m²)": 86814505,
+    "Tiền SD đất": 498582245,
+    "Thuế GTGT": 484050984,
+    "Giá bán gồm VAT": 5823143072
+   }
+  },
+  "B3.2607": {
+   "tt": "con",
+   "gia": 7469057720,
+   "dt": 72.5,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 6843485160,
+    "Đơn giá chưa GTGT (đ/m²)": 94392899,
+    "Tiền SD đất": 587759557,
+    "Thuế GTGT": 625572560,
+    "Giá bán gồm VAT": 7469057720
+   }
+  },
+  "B2.2208": {
+   "tt": "con",
+   "gia": 5877733070,
+   "dt": 61.6,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5388793059,
+    "Đơn giá chưa GTGT (đ/m²)": 87480407,
+    "Tiền SD đất": 499392948,
+    "Thuế GTGT": 488940011,
+    "Giá bán gồm VAT": 5877733070
+   }
+  },
+  "B3.3208": {
+   "tt": "con",
+   "gia": 7462485324,
+   "dt": 72.3,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 6837362854,
+    "Đơn giá chưa GTGT (đ/m²)": 94569334,
+    "Tiền SD đất": 586138152,
+    "Thuế GTGT": 625122470,
+    "Giá bán gồm VAT": 7462485324
+   }
+  },
+  "B2.2802": {
+   "tt": "con",
+   "gia": 5998505526,
+   "dt": 61.6,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5498586201,
+    "Đơn giá chưa GTGT (đ/m²)": 89262763,
+    "Tiền SD đất": 499392948,
+    "Thuế GTGT": 499919325,
+    "Giá bán gồm VAT": 5998505526
+   }
+  },
+  "B1.1601": {
+   "tt": "con",
+   "gia": 7416706246,
+   "dt": 72.3,
+   "loai": "2BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 6795745510,
+    "Đơn giá chưa GTGT (đ/m²)": 93993714,
+    "Tiền SD đất": 586138152,
+    "Thuế GTGT": 620960736,
+    "Giá bán gồm VAT": 7416706246
+   }
+  },
+  "B3.2406": {
+   "tt": "con",
+   "gia": 10362782239,
+   "dt": 99.2,
+   "loai": "3BR",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 9493821782,
+    "Đơn giá chưa GTGT (đ/m²)": 95703849,
+    "Tiền SD đất": 804217215,
+    "Thuế GTGT": 868960457,
+    "Giá bán gồm VAT": 10362782239
+   }
+  },
+  "B1.1506": {
+   "tt": "con",
+   "gia": 4050541178,
+   "dt": 39.3,
+   "loai": "ST",
+   "ghi": "Giá gồm VAT",
+   "nguon": 4,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 3711274363,
+    "Đơn giá chưa GTGT (đ/m²)": 94434462,
+    "Tiền SD đất": 318606215,
+    "Thuế GTGT": 339266815,
+    "Giá bán gồm VAT": 4050541178
+   }
   }
  },
  "dai": [
@@ -514,6 +814,310 @@
     "TT nhanh": 5434326192
    },
    "nguon": 2
+  },
+  {
+   "ma": "B3-2X-04",
+   "w": "B3",
+   "dai": "2",
+   "c": "04",
+   "loai": "2BR-A",
+   "dt_tt": 62.2,
+   "gia": 6176456845,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5660802329,
+    "Đơn giá chưa GTGT (đ/m²)": 91009684,
+    "Tiền SD đất": 504257165,
+    "Thuế GTGT": 515654516,
+    "Giá bán gồm VAT": 6176456845
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B2-2X-03",
+   "w": "B2",
+   "dai": "2",
+   "c": "03",
+   "loai": "2BR-A",
+   "dt_tt": 64.1,
+   "gia": 5998224925,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5500173615,
+    "Đơn giá chưa GTGT (đ/m²)": 85806141,
+    "Tiền SD đất": 519660519,
+    "Thuế GTGT": 498051310,
+    "Giá bán gồm VAT": 5998224925
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-2X-02",
+   "w": "B3",
+   "dai": "2",
+   "c": "02",
+   "loai": "2BR-A",
+   "dt_tt": 62.3,
+   "gia": 6247993034,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5725908928,
+    "Đơn giá chưa GTGT (đ/m²)": 91908651,
+    "Tiền SD đất": 505067868,
+    "Thuế GTGT": 522084106,
+    "Giá bán gồm VAT": 6247993034
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-2X-07",
+   "w": "B3",
+   "dai": "2",
+   "c": "07",
+   "loai": "2BR-B",
+   "dt_tt": 72.5,
+   "gia": 7444433965,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 6821099928,
+    "Đơn giá chưa GTGT (đ/m²)": 94084137,
+    "Tiền SD đất": 587759557,
+    "Thuế GTGT": 623334037,
+    "Giá bán gồm VAT": 7444433965
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B1-3X-04",
+   "w": "B1",
+   "dai": "3",
+   "c": "04",
+   "loai": "3BR-A",
+   "dt_tt": 99.1,
+   "gia": 10852641490,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 9939074674,
+    "Đơn giá chưa GTGT (đ/m²)": 100293387,
+    "Tiền SD đất": 803406512,
+    "Thuế GTGT": 913566816,
+    "Giá bán gồm VAT": 10852641490
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B2-0X-05",
+   "w": "B2",
+   "dai": "0",
+   "c": "05",
+   "loai": "3BR-B",
+   "dt_tt": 87.9,
+   "gia": 8799823088,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 8064621698,
+    "Đơn giá chưa GTGT (đ/m²)": 91747687,
+    "Tiền SD đất": 712607795,
+    "Thuế GTGT": 735201390,
+    "Giá bán gồm VAT": 8799823088
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B2-3X-06",
+   "w": "B2",
+   "dai": "3",
+   "c": "06",
+   "loai": "3BR-A",
+   "dt_tt": 99.1,
+   "gia": 10389387996,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 9517935134,
+    "Đơn giá chưa GTGT (đ/m²)": 96043745,
+    "Tiền SD đất": 803406512,
+    "Thuế GTGT": 871452862,
+    "Giá bán gồm VAT": 10389387996
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-3X-09",
+   "w": "B3",
+   "dai": "3",
+   "c": "09",
+   "loai": "2BR-B",
+   "dt_tt": 73.1,
+   "gia": 7508079194,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 6879401429,
+    "Đơn giá chưa GTGT (đ/m²)": 94109459,
+    "Tiền SD đất": 592623775,
+    "Thuế GTGT": 628677765,
+    "Giá bán gồm VAT": 7508079194
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B1-1X-05",
+   "w": "B1",
+   "dai": "1",
+   "c": "05",
+   "loai": "3BR-B",
+   "dt_tt": 87.9,
+   "gia": 8894552795,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 8150739613,
+    "Đơn giá chưa GTGT (đ/m²)": 92727413,
+    "Tiền SD đất": 712607795,
+    "Thuế GTGT": 743813182,
+    "Giá bán gồm VAT": 8894552795
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-2X-04",
+   "w": "B3",
+   "dai": "2",
+   "c": "04",
+   "loai": "2BR-A",
+   "dt_tt": 62.2,
+   "gia": 6243821992,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5722043371,
+    "Đơn giá chưa GTGT (đ/m²)": 91994266,
+    "Tiền SD đất": 504257165,
+    "Thuế GTGT": 521778621,
+    "Giá bán gồm VAT": 6243821992
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-3X-08",
+   "w": "B3",
+   "dai": "3",
+   "c": "08",
+   "loai": "2BR-B",
+   "dt_tt": 72.5,
+   "gia": 7428702122,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 6806798252,
+    "Đơn giá chưa GTGT (đ/m²)": 93886872,
+    "Tiền SD đất": 587759557,
+    "Thuế GTGT": 621903870,
+    "Giá bán gồm VAT": 7428702122
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-3X-01",
+   "w": "B3",
+   "dai": "3",
+   "c": "01",
+   "loai": "1BR",
+   "dt_tt": 42.9,
+   "gia": 4612457901,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 4224760957,
+    "Đơn giá chưa GTGT (đ/m²)": 98479276,
+    "Tiền SD đất": 347791517,
+    "Thuế GTGT": 387696944,
+    "Giá bán gồm VAT": 4612457901
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-2X-04",
+   "w": "B3",
+   "dai": "2",
+   "c": "04",
+   "loai": "2BR-A",
+   "dt_tt": 62.2,
+   "gia": 6196959281,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 5679440907,
+    "Đơn giá chưa GTGT (đ/m²)": 91309339,
+    "Tiền SD đất": 504257165,
+    "Thuế GTGT": 517518374,
+    "Giá bán gồm VAT": 6196959281
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B2-1X-05",
+   "w": "B2",
+   "dai": "1",
+   "c": "05",
+   "loai": "3BR-B",
+   "dt_tt": 89.6,
+   "gia": 9149966343,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 8384186652,
+    "Đơn giá chưa GTGT (đ/m²)": 93573512,
+    "Tiền SD đất": 726389743,
+    "Thuế GTGT": 765779691,
+    "Giá bán gồm VAT": 9149966343
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B1-2X-05",
+   "w": "B1",
+   "dai": "2",
+   "c": "05",
+   "loai": "3BR-B",
+   "dt_tt": 89.6,
+   "gia": 9314800424,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 8534035817,
+    "Đơn giá chưa GTGT (đ/m²)": 95245935,
+    "Tiền SD đất": 726389743,
+    "Thuế GTGT": 780764607,
+    "Giá bán gồm VAT": 9314800424
+   },
+   "nguon": 3
+  },
+  {
+   "ma": "B3-2X-06",
+   "w": "B3",
+   "dai": "2",
+   "c": "06",
+   "loai": "3BR-A",
+   "dt_tt": 99.2,
+   "gia": 10508142189,
+   "ghi": "Giá bán đã gồm VAT · quỹ độc quyền",
+   "dq": true,
+   "pt": {
+    "Giá niêm yết chưa GTGT": 9625967191,
+    "Đơn giá chưa GTGT (đ/m²)": 97035960,
+    "Tiền SD đất": 804217215,
+    "Thuế GTGT": 882174998,
+    "Giá bán gồm VAT": 10508142189
+   },
+   "nguon": 3
   }
  ],
  "ghi_dai": "Đại lý chỉ ghi dải tầng (1X = tầng 10–19…), chưa rõ tầng cụ thể"
