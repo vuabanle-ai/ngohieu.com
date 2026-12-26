@@ -167,7 +167,7 @@ def main():
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
-        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), dtxd=v.get('dtxd'))))
+        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'))))
     av, ck, sd = {}, {}, {}
     for k, ds in sorted(gom.items()):
         L = LOTS[k]; t = TS.get(k)
@@ -181,6 +181,7 @@ def main():
                 if v[1].get(f) and f not in o: o[f] = v[1][f]
         if gi:
             best = min(gi, key=lambda v: v['gia'])
+            if best.get('gia_tron'): o['gia_tron'] = True     # bảng hàng chỉ ghi giá làm tròn (9.058 tỷ)
             o['gia'] = best['gia']; o['chua_kpbt'] = True; o['bg'] = {'tttd': best['gia']}
             if best.get('chua_vat'): o['bg']['chua_vat'] = best['chua_vat']; o['bg']['vat'] = best['gia'] - best['chua_vat']
         if len(co) > 1: o['offers'] = [{'src': s, 'gia': v.get('gia')} for s, v in co]
@@ -193,8 +194,8 @@ def main():
             if k in av or k in ck or k in sd: continue
             srcs = {v.get('src')} | {o.get('src') for o in v.get('offers', [])}
             if srcs <= bo: continue                    # đại lý bị bỏ: gỡ căn, không ghi đã bán
-            if srcs - ok - bo and not srcs & {'JH', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
-            sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
+            if srcs - ok - bo and not srcs & {'JH', 'VHS', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
+            sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'gia_tron', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
         if v.get('why') == 'báo thủ công' and k not in BAN: continue   # anh Hiếu rút lại lời báo đã bán
         if k not in av and k not in ck: sd[k] = {**sd.get(k, {}), **v}
@@ -205,8 +206,9 @@ def main():
         sd[k] = {**g, **{x: y for x, y in o.items() if x not in ('since', 'why', 'offers')}, 'since': ngay, 'why': 'báo thủ công'}
     av, ck, sd = (dict(sorted(d.items())) for d in (av, ck, sd))
     q = {'ver': 1, 'updated': dt.datetime.now(VN).strftime('%H:%M %d/%m/%Y'),
-         'nguon': 'Bảng hàng các đại lý phân phối', 'available': av, 'check': ck, 'sold': sd}
-    if {k: cu.get(k) for k in ('available', 'check', 'sold')} == {k: q[k] for k in ('available', 'check', 'sold')}:
+         'nguon': 'Bảng hàng các đại lý phân phối', 'available': av, 'check': ck, 'sold': sd,
+         'an': json.load(open(TAY, encoding='utf-8')).get('an', [])}
+    if {k: cu.get(k) for k in ('available', 'check', 'sold', 'an')} == {k: q[k] for k in ('available', 'check', 'sold', 'an')}:
         print('KHÔNG ĐỔI', len(av), len(ck), len(sd)); return
     json.dump(q, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('THAY ĐỔI: còn hàng', len(av), '· check', len(ck), '· đã bán', len(sd))

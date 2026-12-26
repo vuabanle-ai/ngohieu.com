@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Căn anh Hiếu gửi ảnh bảng hàng (25/12/2026), nhập tay. Giá gồm VAT, chưa KPBT. Mục \"sold\": căn anh Hiếu báo đã bán (mã: ngày báo), thắng mọi bảng hàng đại lý; muốn mở bán lại thì xoá dòng.",
+ "_ghi_chu": "Căn anh Hiếu gửi ảnh bảng hàng (25/12/2026), nhập tay. Giá gồm VAT, chưa KPBT. Mục \"sold\": căn anh Hiếu báo đã bán (mã: ngày báo), thắng mọi bảng hàng đại lý; muốn mở bán lại thì xoá dòng. Mục \"an\": căn bảng hàng giấu số, chỉ biết nằm trong cụm lô \"lo\"; web gắn thẻ giá vào cụm, KHÔNG tô xanh lô nào. Biết mã thật thì chuyển sang \"available\".",
  "available": {
   "TD9-43": {
    "src": "JH",
@@ -98,9 +98,465 @@
     "chua_vat": 6931853727,
     "vat": 541422609
    }
+  },
+  "TD4-01": {
+   "src": "JH",
+   "tcbg": "Giãn xây",
+   "loai": "Shophouse",
+   "dt": 115,
+   "dtxd": 449.5,
+   "gia": 15645003353,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15645003353,
+    "chua_vat": 14222730321,
+    "vat": 1422273032
+   }
+  },
+  "HT5-47": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 72.0,
+   "dtxd": 290.6,
+   "gia": 9058000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9058000000
+   },
+   "ma_an": "HT5-4x"
+  },
+  "DLTH-33": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 108.1,
+   "dtxd": 392.8,
+   "gia": 15180000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15180000000
+   },
+   "ma_an": "DLTH-3x"
+  },
+  "DLTH-73": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 108.1,
+   "dtxd": 407.3,
+   "gia": 14900000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14900000000
+   },
+   "ma_an": "DLTH-7x"
+  },
+  "TD4-08": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "dt": 74.0,
+   "dtxd": 294.2,
+   "gia": 9216000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9216000000
+   },
+   "ma_an": "TD4-0x"
+  },
+  "HT6-12": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 108.0,
+   "dtxd": 289.8,
+   "gia": 11400000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11400000000
+   },
+   "ma_an": "HT6-1x"
+  },
+  "HT6-39": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 83.8,
+   "dtxd": 279.2,
+   "gia": 10130000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10130000000
+   },
+   "ma_an": "HT6-3x"
+  },
+  "DLTH-115": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "dt": 72.0,
+   "dtxd": 293.2,
+   "gia": 9609000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9609000000
+   },
+   "ma_an": "DLTH-11x"
+  },
+  "HT3-90": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 7102000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7102000000
+   },
+   "ma_an": "HT3-9x"
   }
  },
  "sold": {
   "HT4-23": "26/12/2026"
- }
+ },
+ "an": [
+  {
+   "ten": "LV17-1x",
+   "lo": [
+    "LV17-14",
+    "LV17-16",
+    "LV17-18"
+   ],
+   "loai": "Biệt thự đơn lập",
+   "tcbg": "Giãn xây",
+   "dt": "311",
+   "gia": 37228000000,
+   "ngay": "25/12/2026"
+  },
+  {
+   "ten": "HT4-6x",
+   "lo": [
+    "HT4-61",
+    "HT4-67",
+    "HT4-69"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7632000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 2
+  },
+  {
+   "ten": "TD9-0x",
+   "lo": [
+    "TD9-04",
+    "TD9-06",
+    "TD9-08"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "88",
+   "dtxd": "315,2",
+   "gia": 10730000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "HT2-5x",
+   "lo": [
+    "HT2-50",
+    "HT2-51",
+    "HT2-58",
+    "HT2-59"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7215000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "TD6-1x",
+   "lo": [
+    "TD6-10",
+    "TD6-15",
+    "TD6-16"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "231,8",
+   "gia": 6556000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "LV16-2x",
+   "lo": [
+    "LV16-23",
+    "LV16-25",
+    "LV16-27",
+    "LV16-29"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "166,5",
+   "dtxd": "351,4",
+   "gia": 21150000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "LV5-0x",
+   "lo": [
+    "LV5-01",
+    "LV5-03",
+    "LV5-05",
+    "LV5-07"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "198",
+   "dtxd": "405,5",
+   "gia": 19780000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "LV4-0x",
+   "lo": [
+    "LV4-01",
+    "LV4-03",
+    "LV4-05",
+    "LV4-07",
+    "LV4-09"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "162",
+   "dtxd": "351,4",
+   "gia": 16390000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "LV14-0x",
+   "lo": [],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "227,6",
+   "dtxd": "436,8",
+   "gia": 28460000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "TD5-1x",
+   "lo": [
+    "TD5-10",
+    "TD5-15",
+    "TD5-16"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "231,8",
+   "gia": 6694000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "TD5-1x",
+   "lo": [
+    "TD5-11",
+    "TD5-12",
+    "TD5-13",
+    "TD5-14"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "gia": 6739000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 2
+  },
+  {
+   "ten": "DLTH-11x",
+   "lo": [
+    "DLTH-117",
+    "DLTH-119"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "72",
+   "dtxd": "291,5",
+   "gia": 9593000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "HT2-0x",
+   "lo": [
+    "HT2-03",
+    "HT2-04",
+    "HT2-09"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 7255000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 2
+  },
+  {
+   "ten": "HT-0x",
+   "lo": [
+    "HT-04",
+    "HT-06",
+    "HT-08"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "91,5",
+   "dtxd": "425,3",
+   "gia": 12200000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 2
+  },
+  {
+   "ten": "HT2-7x",
+   "lo": [
+    "HT2-70",
+    "HT2-76",
+    "HT2-78",
+    "HT2-79"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7144000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "HT2-6x",
+   "lo": [
+    "HT2-60",
+    "HT2-61",
+    "HT2-67",
+    "HT2-68",
+    "HT2-69"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7144000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "HT2-3x",
+   "lo": [
+    "HT2-33",
+    "HT2-34",
+    "HT2-35",
+    "HT2-36"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7152000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "HT2-3x",
+   "lo": [
+    "HT2-31",
+    "HT2-32",
+    "HT2-37",
+    "HT2-38",
+    "HT2-39"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 7055000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "HT3-4x",
+   "lo": [
+    "HT3-40",
+    "HT3-43",
+    "HT3-45",
+    "HT3-46",
+    "HT3-48"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 6888000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "HT3-4x",
+   "lo": [
+    "HT3-41",
+    "HT3-42",
+    "HT3-44",
+    "HT3-47",
+    "HT3-49"
+   ],
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 6985000000,
+   "gia_tron": true,
+   "ngay": "26/12/2026",
+   "n": 1
+  }
+ ]
 }

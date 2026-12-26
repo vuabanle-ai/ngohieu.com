@@ -704,7 +704,7 @@ const CC_TOA = [[[1713.3,1580.0],[1713.3,1608.7],[1713.3,1608.7],[1713.3,1625.7]
 const lbBox = $('labels'); const labels = [];
 function addLabel(cls, text, x, y, z, minD = 0, maxD = 1e9) {
   const el = document.createElement('div'); el.className = 'lb ' + cls; el.textContent = text; lbBox.appendChild(el);
-  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls), d2: cls === 'gia' }); return el;
+  labels.push({ el, p: new THREE.Vector3(x, y, z), minD, maxD, d3: /^(road|day)/.test(cls), d2: cls === 'gia', an: cls === 'an' }); return el;
 }
 // nhãn dãy (tiền tố) tại tâm nhóm
 const groups = new Map();
@@ -718,6 +718,11 @@ for (const [n, t, x, z] of data.meta.pins || []) { const el = addLabel('pin', n,
   el.onclick = () => { document.querySelectorAll('.lb.pin.act').forEach(e => e.classList.remove('act')); el.classList.add('act') } }
 for (const [t, x, z] of data.meta.zones || []) addLabel('zone', t, X(x), 40, Z(z), 500, 7500);
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
+// căn bảng hàng giấu số (VD LV17-1x): chỉ biết cụm lô, gắn thẻ giá vào cụm, không tô xanh lô nào
+const ty3 = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 3 }) + ' tỷ';
+const AN = (quy.an || []).map(a => ({ n: 1, ...a, ds: a.lo.map(c => byCode.get(c)).filter(Boolean) }));
+for (const a of AN) { if (!a.ds.length) continue; const m = a.ds[a.ds.length >> 1], f = matTruoc(m), k = f.sau + 3.5; a.m = m; a.loai ||= TYPE[m.t].name;
+  const el = addLabel('an', `${a.ten}${a.n > 1 ? ' (' + a.n + ' căn)' : ''} · ${ty(a.gia)}`, m.cx + f.x * k, FLAT ? 1 : 6, m.cz + f.z * k, 0, 700); el.title = `${a.n} trong ${a.ds.length} căn: ${a.lo.join(', ')}`; el.onclick = () => select(m, true) }
 for (const { g, x, z, n } of GIA_NHOM.values()) addLabel('gia', `${g[2].toLocaleString('vi-VN')} m² · ${ty2(g[3])} – ${ty2(g[4])} tỷ`, x / n, 30, z / n, 330, 1100);
 for (const [t, x, z] of data.meta.rzones || []) addLabel('zone tv', t + ' · sắp mở bán', X(x), 40, Z(z), 300, 30000);
 
@@ -738,6 +743,8 @@ function placeLabels() {
     vat.push([x - hw, y - hh, x + hw, y + hh]) }
   for (const o of labels) if (o.vis && !o.d2 && /road|sign/.test(o.el.className)) { const r = o.el.getBoundingClientRect(); vat.push([o.sx - r.width / 2, o.sy - r.height / 2, o.sx + r.width / 2, o.sy + r.height / 2]) }
   const cham = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  for (const o of labels) if (o.vis && o.an) { const z = Math.max(.55, Math.min(1, Math.sqrt(260 / d))), r = o.el, a = r.offsetWidth * z / 2 + 2, b = r.offsetHeight * z / 2 + 2, q = [o.sx - a, o.sy - b, o.sx + a, o.sy + b];
+    if (vat.some(b => cham(q, b))) r.style.display = 'none'; else { vat.push(q); r.style.transform += ` scale(${z.toFixed(2)})` } }
   for (const o of labels) if (o.vis && o.d2) { const r = o.el.getBoundingClientRect(), q = [o.sx - r.width / 2 - 3, o.sy - r.height / 2 - 3, o.sx + r.width / 2 + 3, o.sy + r.height / 2 + 3];
     if (vat.some(b => cham(q, b))) o.el.style.display = 'none'; else vat.push(q) }
 
@@ -811,6 +818,7 @@ function select(L, fly) {
   const rows = [['Dự án', duAn(L.zone)], ['Phân khu', ZNAME[L.zone] || L.zone], ['Dãy', L.pre], ['Loại hình', lo]];
   if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · ${MAUC.has(L.code) ? MAUINFO[MAUC.get(L.code)][0] : 'mẫu ' + arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
+  for (const a of AN) if (a.lo.includes(L.code)) rows.push(['Đang có trong cụm này', `<b style="color:var(--mr)">${a.ten} · ${a.gia_tron ? ty3(a.gia) : VN(a.gia)}</b><br><small style="font-weight:400">Gồm VAT, chưa KPBT · ${a.tcbg} · ${a.dt} m²${a.dtxd ? ' · sàn ' + a.dtxd + ' m²' : ''}. Là ${a.n} trong ${a.ds.length} căn ${a.lo.join(', ')}; hỏi admin để biết đúng số căn</small>`]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   { const g = GIA_LO.get(L.code); if (g && !AVL[L.code]) rows.push(['Giá dự kiến', `<b style="color:var(--mr)">${ty2(g[3])} – ${ty2(g[4])} tỷ</b>`], ['Bàn giao · mặt tiền', `${g[5]} · ${g[6]}`], ['Ghi chú giá', '<small style="font-weight:400">Giá dự kiến tham khảo, gồm VAT, chưa KPBT, tiến độ thanh toán chuẩn; giá chính thức theo bảng giá CĐT</small>']);
     else if (!AVL[L.code] && (CORNER.has(L.code) || KHE.has(L.code) || PRE.has(L.code)) && (L.zone === 'TD' || L.zone === 'HT')) rows.push(['Giá dự kiến', '<small style="font-weight:400">Căn đặc biệt (góc, áp góc, xẻ khe): giá riêng theo bảng giá CĐT</small>']) }
@@ -828,7 +836,7 @@ function select(L, fly) {
   const bg = q?.bg || {}, d = n => n ? VN(n) : '–';
   if (q?.gia || Object.keys(bg).length) {
     html += `<dt class="h">Bảng giá</dt><dd class="h">${sd ? 'giá lúc mở bán' : 'đ, tạm tính'}</dd>`;
-    const P = [[q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Thanh toán theo tiến độ', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], [q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Giá gồm VAT & KPBT (niêm yết)', q.chua_kpbt && tttd(q) === q.gia ? 0 : q.gia], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
+    const P = [[q.gia_tron ? 'Tổng giá gồm VAT, chưa KPBT (làm tròn)' : q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Thanh toán theo tiến độ', AVL[L.code] || ck ? tttd(q) : bg.tttd, 'big'], [q.chua_kpbt ? 'Tổng giá gồm VAT, chưa KPBT' : 'Giá gồm VAT & KPBT (niêm yết)', q.chua_kpbt && tttd(q) === q.gia ? 0 : q.gia], ['Giá chưa VAT', bg.chua_vat], ['VAT', bg.vat], ['Kinh phí bảo trì', bg.kpbt],
       ['Đơn giá / m² đất', bg.don_gia], ['Tổng tiền xây', bg.tong_xay], ['Tổng tiền đất', bg.tong_dat],
       ['Thanh toán sớm', bg.tts], ['Giá vay', bg.vay]];
     for (const [a, v, c] of P) if (v) html += `<dt>${a}</dt><dd${c ? ' class="big"' : ''}>${d(v)}</dd>`;
@@ -944,8 +952,8 @@ $('srch').onsubmit = e => {
 };
 const avl = Object.entries(AVL).sort((a, b) => (tttd(a[1]) || 9e15) - (tttd(b[1]) || 9e15));
 const onMap = avl.filter(([c]) => byCode.has(c)), off = [...Object.keys(AVL), ...Object.keys(CHK), ...Object.keys(SOLD)].filter(c => !byCode.has(c)).map(c => [c]);
-$('quyN').textContent = onMap.length; $('quyD').textContent = quy.updated || '';
-$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('');
+$('quyN').textContent = onMap.length + AN.reduce((s, a) => s + a.n, 0); $('quyD').textContent = quy.updated || '';
+$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('') + AN.map(a => `<li><button data-c="${a.m?.code || ''}"><b>${a.ten}${a.n > 1 ? ' ×' + a.n : ''}</b><span>${a.loai || 'Biệt thự'} · ${a.dt} m²</span><em>${ty(a.gia)}</em></button></li>`).join('');
 const ckl = Object.entries(CHK).filter(([c]) => byCode.has(c));
 $('ckN').textContent = ckl.length;
 $('chk').innerHTML = ckl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="o">${q.gia ? ty(q.gia) : 'check'}</em></button></li>`).join('');
@@ -955,7 +963,7 @@ $('sdN').textContent = sdl.length;
 $('sold').innerHTML = sdl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="g">Đã bán</em></button></li>`).join('');
 $('sold').onclick = e => { const b = e.target.closest('button'); if (b) select(byCode.get(b.dataset.c), true) };
 if (off.length) { $('nopos').hidden = false; $('nopos').textContent = 'Chưa định vị trên sa bàn: ' + off.map(x => x[0]).join(', ') + '.' }
-$('quy').onclick = e => { const b = e.target.closest('button'); if (b) select(byCode.get(b.dataset.c), true) };
+$('quy').onclick = e => { const b = e.target.closest('button'); if (b?.dataset.c) select(byCode.get(b.dataset.c), true) };
 
 // ---------- legend ----------
 function legend() {
