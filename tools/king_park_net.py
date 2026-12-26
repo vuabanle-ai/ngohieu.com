@@ -22,6 +22,24 @@ def mo(pdf):
             if k and len(re.findall(rb' [lc]\n', s[m.end():k.start() + 1])) > 12 and b'BT' not in s[m.end():k.start()]:
                 ra.append(s[cu:k.start()] + b'\nn'); cu = k.end(); n += 1
         if ra: d.update_stream(x, b''.join(ra) + s[cu:])
+    # tổng mặt bằng TMB: bỏ ô tròn đánh số tiện ích 01 – 08 và bảng chú thích số (anh Hiếu yêu cầu 26/12/2026), tên tiện ích do sa-ban.js ghi
+    so = 0; TO = rb'\n(?:f\*?|B\*?|b\*?)(?=\s)'
+    for x in range(1, d.xref_length()):
+        if not d.xref_is_stream(x) or d.xref_get_key(x, 'Subtype')[1] != '/Form': continue
+        s = d.xref_stream(x); c = s.find(b'5486.000000 1582.171875 cm'); bo = []
+        mau = [m for m in re.finditer(rb'[\d.]+ [\d.]+ [\d.]+ scn\n', s)]
+        for i, m in enumerate(mau):
+            xanh = lambda q: q.group().startswith(b'0.247059 0.470588 0.333333')
+            k = re.compile(TO).search(s, m.end())
+            if not k: continue
+            v = s[m.end():k.start()]
+            tron = m.group().startswith(b'1.000000 1.000000 1.000000') and i + 1 < len(mau) and xanh(mau[i + 1]) and v.count(b' c\n') == 4 and b' l\n' not in v
+            if 0 <= c < m.start() or xanh(m) or tron: bo.append(k.span())
+        if bo:
+            ra, cu = [], 0
+            for a, b in bo: ra.append(s[cu:a] + b'\nn'); cu = b
+            d.update_stream(x, b''.join(ra) + s[cu:]); so += len(bo)
+    print(os.path.basename(pdf), 'bỏ', so, 'nét ô số, chú thích')
     print(os.path.basename(pdf), 'bỏ', n, 'đường ranh'); return d
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DA = os.path.join(ROOT, 'du-an', 'Vinhomes-King-Park')
