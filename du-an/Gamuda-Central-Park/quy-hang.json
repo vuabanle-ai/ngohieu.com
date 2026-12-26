@@ -1,7 +1,7 @@
 {
  "ver": 1,
- "updated": "12:25 25/12/2026",
- "trang_thai": "Đã nhập quỹ căn – chưa có giá chính thức",
+ "updated": "11:10 26/12/2026",
+ "trang_thai": "Đang bán – có bảng hàng theo dải tầng",
  "nguon": "Chưa có bảng hàng đại lý. Khi có bảng hàng, điền mỗi căn vào \"can\" theo mã, VD \"B1.1204\": {\"tt\":\"con|ban|dq|giu\",\"gia\":5200000000,\"dt\":72.5}",
  "can": {
   "B3.3101": {
@@ -13,5 +13,508 @@
   "B2.0805": {
    "tt": "con"
   }
- }
+ },
+ "dai": [
+  {
+   "ma": "B2-2X-10",
+   "w": "B2",
+   "dai": "2",
+   "c": "10",
+   "loai": "1BR",
+   "dt_tt": 42.9,
+   "gia": 4528900471,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B2-4X-07",
+   "w": "B2",
+   "dai": "4",
+   "c": "07",
+   "loai": "2BR",
+   "dt_tt": 61.6,
+   "gia": 5855279765,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B2-2X-06",
+   "w": "B2",
+   "dai": "2",
+   "c": "06",
+   "loai": "3BR",
+   "dt_tt": 99.1,
+   "gia": 10379449954,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B1-3X-09",
+   "w": "B1",
+   "dai": "3",
+   "c": "09",
+   "loai": "2BR",
+   "dt_tt": 62.1,
+   "gia": 5958799604,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B3-1X-07",
+   "w": "B3",
+   "dai": "1",
+   "c": "07",
+   "loai": "2BR",
+   "dt_tt": 72.5,
+   "gia": 7418684554,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B2-1X-03",
+   "w": "B2",
+   "dai": "1",
+   "c": "03",
+   "loai": "2BR",
+   "dt_tt": 63.3,
+   "gia": 5705537150,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B1-3X-03",
+   "w": "B1",
+   "dai": "3",
+   "c": "03",
+   "loai": "2BR",
+   "dt_tt": 72.5,
+   "gia": 7569051010,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B2-3X-10",
+   "w": "B2",
+   "dai": "3",
+   "c": "10",
+   "loai": "1BR",
+   "dt_tt": 42.9,
+   "gia": 4664891438,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B1-1X-08",
+   "w": "B1",
+   "dai": "1",
+   "c": "08",
+   "loai": "2BR",
+   "dt_tt": 61.6,
+   "gia": 5767910627,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B2-3X-08",
+   "w": "B2",
+   "dai": "3",
+   "c": "08",
+   "loai": "2BR",
+   "dt_tt": 61.6,
+   "gia": 5897379710,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B2-1X-01",
+   "w": "B2",
+   "dai": "1",
+   "c": "01",
+   "loai": "2BR",
+   "dt_tt": 61.7,
+   "gia": 5506576564,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B2-1X-04",
+   "w": "B2",
+   "dai": "1",
+   "c": "04",
+   "loai": "ST",
+   "dt_tt": 36.7,
+   "gia": 3815479005,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B1-3X-07",
+   "w": "B1",
+   "dai": "3",
+   "c": "07",
+   "loai": "2BR",
+   "dt_tt": 61.6,
+   "gia": 5954036704,
+   "ghi": "Giá bán đã gồm VAT",
+   "nguon": 1
+  },
+  {
+   "ma": "B1-0X-05",
+   "w": "B1",
+   "dai": "0",
+   "c": "05",
+   "loai": "3PN",
+   "dt_tim": 98.3,
+   "dt_tt": 87.9,
+   "huong": "Đông Bắc",
+   "gia": 9108154207,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 8627269723,
+    "TT HTLS": 9301405049,
+    "TT thảnh thơi": 9301405049,
+    "TT chuẩn": 9108154207,
+    "TT đặc biệt": 9011528786,
+    "TT nhanh": 8335150840
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B1-0X-08",
+   "w": "B1",
+   "dai": "0",
+   "c": "08",
+   "loai": "2PN",
+   "dt_tim": 67.4,
+   "dt_tt": 60.9,
+   "huong": "Đông Nam",
+   "gia": 5859943602,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 5553867863,
+    "TT HTLS": 5984350243,
+    "TT thảnh thơi": 5984350243,
+    "TT chuẩn": 5859943602,
+    "TT đặc biệt": 5797740282,
+    "TT nhanh": 5362317042
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B1-1X-05",
+   "w": "B1",
+   "dai": "1",
+   "c": "05",
+   "loai": "3PN",
+   "dt_tim": 98.3,
+   "dt_tt": 88.7,
+   "huong": "Đông Bắc",
+   "gia": 8744231748,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 8285846889,
+    "TT HTLS": 8929834719,
+    "TT thảnh thơi": 8929834719,
+    "TT chuẩn": 8744231748,
+    "TT đặc biệt": 8651430263,
+    "TT nhanh": 8001819867
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B1-1X-03",
+   "w": "B1",
+   "dai": "1",
+   "c": "03",
+   "loai": "2PN",
+   "dt_tim": 79.4,
+   "dt_tt": 72.5,
+   "huong": "Tây Bắc",
+   "gia": 7090685712,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 6719418862,
+    "TT HTLS": 7241200695,
+    "TT thảnh thơi": 7241200695,
+    "TT chuẩn": 7090685712,
+    "TT đặc biệt": 7015428221,
+    "TT nhanh": 6488625782
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B1-2X-01",
+   "w": "B1",
+   "dai": "2",
+   "c": "01",
+   "loai": "2PN",
+   "dt_tim": 79.4,
+   "dt_tt": 72.3,
+   "huong": "Tây Nam",
+   "gia": 7222058381,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 6842737026,
+    "TT HTLS": 7375335690,
+    "TT thảnh thơi": 7375335690,
+    "TT chuẩn": 7222058381,
+    "TT đặc biệt": 7145419726,
+    "TT nhanh": 6608949143
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B1-3X-05",
+   "w": "B1",
+   "dai": "3",
+   "c": "05",
+   "loai": "3PN",
+   "dt_tim": 98.5,
+   "dt_tt": 89.6,
+   "huong": "Đông Bắc",
+   "gia": 9125443297,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 8644814166,
+    "TT HTLS": 9319087135,
+    "TT thảnh thơi": 9319087135,
+    "TT chuẩn": 9125443297,
+    "TT đặc biệt": 9028621378,
+    "TT nhanh": 8350867947
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B1-3X-03",
+   "w": "B1",
+   "dai": "3",
+   "c": "03",
+   "loai": "2PN",
+   "dt_tim": 79.4,
+   "dt_tt": 72.5,
+   "huong": "Tây Nam",
+   "gia": 7302085209,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 6918102599,
+    "TT HTLS": 7457050707,
+    "TT thảnh thơi": 7457050707,
+    "TT chuẩn": 7302085209,
+    "TT đặc biệt": 7224602461,
+    "TT nhanh": 6682223216
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B2-3X-06",
+   "w": "B2",
+   "dai": "3",
+   "c": "06",
+   "loai": "3PN",
+   "dt_tim": 108.3,
+   "dt_tt": 99.1,
+   "huong": "Tây Nam",
+   "gia": 10022820072,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 9495451807,
+    "TT HTLS": 10235518192,
+    "TT thảnh thơi": 10235518192,
+    "TT chuẩn": 10022820072,
+    "TT đặc biệt": 9916471012,
+    "TT nhanh": 9172027589
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-1X-09",
+   "w": "B3",
+   "dai": "1",
+   "c": "09",
+   "loai": "2PN",
+   "dt_tim": 79.4,
+   "dt_tt": 72.3,
+   "huong": "Tây Bắc",
+   "gia": 6870237034,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 6512077867,
+    "TT HTLS": 7016107579,
+    "TT thảnh thơi": 7016107579,
+    "TT chuẩn": 6870237034,
+    "TT đặc biệt": 6797301762,
+    "TT nhanh": 6286754857
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-1X-04",
+   "w": "B3",
+   "dai": "1",
+   "c": "04",
+   "loai": "2PN",
+   "dt_tim": 68.1,
+   "dt_tt": 61.5,
+   "huong": "Tây Nam",
+   "gia": 5709368808,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 5412807362,
+    "TT HTLS": 5830615693,
+    "TT thảnh thơi": 5830615693,
+    "TT chuẩn": 5709368808,
+    "TT đặc biệt": 5648745364,
+    "TT nhanh": 5224381268
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-1X-05",
+   "w": "B3",
+   "dai": "1",
+   "c": "05",
+   "loai": "3PN",
+   "dt_tim": 99.8,
+   "dt_tt": 90.8,
+   "huong": "Tây Nam",
+   "gia": 9017613452,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 8544384654,
+    "TT HTLS": 9209007669,
+    "TT thảnh thơi": 9209007669,
+    "TT chuẩn": 9017613452,
+    "TT đặc biệt": 8921916344,
+    "TT nhanh": 8252036588
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-2X-01",
+   "w": "B3",
+   "dai": "2",
+   "c": "01",
+   "loai": "1PN",
+   "dt_tim": 47.3,
+   "dt_tt": 42.9,
+   "huong": "Tây Nam",
+   "gia": 4382404144,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 4151488061,
+    "TT HTLS": 4475397476,
+    "TT thảnh thơi": 4475397476,
+    "TT chuẩn": 4382404144,
+    "TT đặc biệt": 4335907478,
+    "TT nhanh": 4010430814
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-2X-07",
+   "w": "B3",
+   "dai": "2",
+   "c": "07",
+   "loai": "2PN",
+   "dt_tim": 79.4,
+   "dt_tt": 72.5,
+   "huong": "Tây Bắc",
+   "gia": 7151238594,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 6776329465,
+    "TT HTLS": 7303028374,
+    "TT thảnh thơi": 7303028374,
+    "TT chuẩn": 7151238594,
+    "TT đặc biệt": 7075343704,
+    "TT nhanh": 6544079474
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-2X-08",
+   "w": "B3",
+   "dai": "2",
+   "c": "08",
+   "loai": "2PN",
+   "dt_tim": 79.4,
+   "dt_tt": 72.5,
+   "huong": "Tây Bắc",
+   "gia": 7246510139,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 6865870391,
+    "TT HTLS": 7400305637,
+    "TT thảnh thơi": 7400305637,
+    "TT chuẩn": 7246510139,
+    "TT đặc biệt": 7169612391,
+    "TT nhanh": 6631328153
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-3X-06",
+   "w": "B3",
+   "dai": "3",
+   "c": "06",
+   "loai": "3PN",
+   "dt_tim": 108.3,
+   "dt_tt": 99.2,
+   "huong": "Tây Bắc",
+   "gia": 10117669020,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 9584671751,
+    "TT HTLS": 10332365667,
+    "TT thảnh thơi": 10332365667,
+    "TT chuẩn": 10117669020,
+    "TT đặc biệt": 10010320696,
+    "TT nhanh": 9258882431
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-3X-06",
+   "w": "B3",
+   "dai": "3",
+   "c": "06",
+   "loai": "3PN",
+   "dt_tim": 108.3,
+   "dt_tt": 99.2,
+   "huong": "Tây Bắc",
+   "gia": 10016171434,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 9489279283,
+    "TT HTLS": 10228731291,
+    "TT thảnh thơi": 10228731291,
+    "TT chuẩn": 10016171434,
+    "TT đặc biệt": 9909891508,
+    "TT nhanh": 9165932012
+   },
+   "nguon": 2
+  },
+  {
+   "ma": "B3-3X-04",
+   "w": "B3",
+   "dai": "3",
+   "c": "04",
+   "loai": "2PN",
+   "dt_tim": 68.6,
+   "dt_tt": 62.2,
+   "huong": "Tây Nam",
+   "gia": 5938671195,
+   "ghi": "TT chuẩn, đã gồm VAT + KPBT",
+   "pt": {
+    "Giá niêm yết (chưa VAT)": 5628850482,
+    "TT HTLS": 6064757446,
+    "TT thảnh thơi": 6064757446,
+    "TT chuẩn": 5938671195,
+    "TT đặc biệt": 5875628071,
+    "TT nhanh": 5434326192
+   },
+   "nguon": 2
+  }
+ ],
+ "ghi_dai": "Đại lý chỉ ghi dải tầng (1X = tầng 10–19…), chưa rõ tầng cụ thể"
 }
