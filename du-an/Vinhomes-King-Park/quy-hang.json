@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:57 26/12/2026",
+ "updated": "11:59 26/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-115": {
@@ -168,6 +168,19 @@
     "vat": 896428108
    }
   },
+  "HT1-16": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "huong": "Đông Nam",
+   "gia": 7013310713,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7013310713
+   }
+  },
   "HT2-02": {
    "src": "MICC",
    "loai": "Liền kề",
@@ -210,12 +223,31 @@
     "tttd": 7153000000
    }
   },
-  "HT2-69": {
+  "HT2-52": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 243.5,
+   "tcbg": "Xây thô",
+   "huong": "Đông Nam",
+   "gia": 10771465857,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10771465857
+   }
+  },
+  "HT3-32": {
    "src": "METRO",
    "loai": "Liền kề",
    "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô"
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "Đông Nam",
+   "gia": 7131799692,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7131799692
+   }
   },
   "HT3-56": {
    "src": "QCBEST",
@@ -451,6 +483,20 @@
     "tttd": 7453000000
    }
   },
+  "TD10-82": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 242.7,
+   "gia": 7676000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7676000000,
+    "chua_vat": 7116147967,
+    "vat": 559852033
+   }
+  },
   "TD4-01": {
    "src": "JH",
    "loai": "Shophouse",
@@ -616,6 +662,19 @@
     "vat": 470627307
    }
   },
+  "TD6-57": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Bắc",
+   "gia": 6823006931,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6823006931
+   }
+  },
   "TD6-58": {
    "src": "MINHMINH",
    "loai": "Liền kề",
@@ -709,7 +768,59 @@
    }
   }
  },
- "check": {},
+ "check": {
+  "HT-72": {
+   "src": "METRO",
+   "loai": "Shophouse",
+   "dt": 91.5,
+   "dtxd": 425.8,
+   "tcbg": "Xây thô",
+   "huong": "2 mặt tiền \nĐN - TB",
+   "gia": 12194191949,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12194191949
+   }
+  },
+  "HT2-69": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7007000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7007000000
+   }
+  },
+  "HT3-12": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 243.4,
+   "tcbg": "Xây thô",
+   "huong": "Đông Nam",
+   "gia": 9689000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9689000000
+   }
+  },
+  "TD6-13": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Nam",
+   "gia": 6602000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6602000000
+   }
+  }
+ },
  "sold": {
   "HT2-87": {
    "src": "HDHOMES",
