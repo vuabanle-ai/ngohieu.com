@@ -68,6 +68,11 @@ const tex = new THREE.TextureLoader().load(small ? `nen-${KHU}-nho.jpg` : `nen-$
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex }));
 ground.rotation.x = -Math.PI / 2; ground.renderOrder = -3; scene.add(ground);
+// phần tổng mặt bằng chủ đầu tư nằm ngoài khung nền (cột tiện ích hai bên, đỉnh Đảo Ngọc, Tinh Vân): ảnh thô hơn, nằm dưới nền chính
+// cắt từ "TMB NÉT MÃ CĂN" x 250–44890, y 4440–31560 px (bỏ dải tiêu đề có logo); nền chính = x 9351, y 12999, 0,235 m/px
+{ const tn = new THREE.TextureLoader().load(small ? 'nen-ngoai-nho.jpg?v=1' : 'nen-ngoai.jpg?v=1'); tn.colorSpace = THREE.SRGBColorSpace; tn.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const ng = new THREE.Mesh(new THREE.PlaneGeometry(10490.5, 6373.26), new THREE.MeshBasicMaterial({ map: tn }));
+  ng.rotation.x = -Math.PI / 2; ng.position.set(3106.49 - W / 2, -0.15, 1175.25 - H / 2); ng.renderOrder = -4; scene.add(ng); }
 // ---------- mặt bằng nét (bản gốc chủ đầu tư 23450 px) – tải từng ô 1024 px theo độ phóng ----------
 const NET = { W: 23450, H: 18000, T: 1024, L: [[3, 4], [4, 2], [5, 1]] };   // [cấp, hệ số thu nhỏ so với bản gốc]
 const BASE_PPM = (small ? 4096 : 8192) / W;   // độ nét ảnh nền hiện có (px / mét)
@@ -108,7 +113,7 @@ function updateNet(now) {
   const live = [...NT.values()].filter(T => T.st === 2);
   if (live.length > 160) live.sort((a, b) => a.used - b.used).slice(0, live.length - 160).forEach(T => { if (T.m.visible) return; scene.remove(T.m); T.m.geometry.dispose(); T.m.material.map.dispose(); T.m.material.dispose(); T.m = null; T.st = 0 });
 }
-const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 4, H * 4), new THREE.MeshBasicMaterial({ color: 0x8ec3cf }));
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 6, H * 6), new THREE.MeshBasicMaterial({ color: 0x7db4c9 }));
 sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; scene.add(sea);
 
 // ---------- lots ----------
