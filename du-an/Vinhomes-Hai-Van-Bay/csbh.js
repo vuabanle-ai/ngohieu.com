@@ -1,6 +1,6 @@
 // Tóm tắt chính sách bán hàng Vinhomes Hải Vân Bay theo từng phân khu (nút "Chính sách Bán hàng").
 // Số liệu lấy từ cùng tham số CSBH của phiếu tính giá (ptg.js, bảng CSBH đại lý), đổi ở ptg.js là ảnh này tự đổi theo.
-import { ZC } from './ptg.js?v=1795593815';
+import { ZC } from './ptg.js?v=1795593816';
 const pc = r => (r * 100).toLocaleString('vi-VN') + '%';
 const vay = z => Object.entries(ZC[z].loan).map(([m, r]) => `${m}T +${pc(r)}`).join(' · ');
 const tts = z => ZC[z].ckTTS ? `Chiết khấu ${pc(ZC[z].ckTTS)} giá trị đất & TM` : 'Chiết khấu 11%/năm trên số tiền trả trước hạn (theo bảng hàng)';

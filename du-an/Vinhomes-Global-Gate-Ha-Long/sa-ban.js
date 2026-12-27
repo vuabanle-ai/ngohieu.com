@@ -2,7 +2,7 @@ import { NhipVe } from '/assets/nhip-ve.js?v=1';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as PTG from './ptg.js?v=1795593815';
+import * as PTG from './ptg.js?v=1795593816';
 {
 // ===== Sa bàn 2D Vinhomes Global Gate Hạ Long (Hạ Long Xanh) – Vịnh Bình Minh 1 + Thiên Đường Nhiệt Đới 1 =====
 // lots-dao-ngoc.json: {meta:{w,h} (mét), lots:[[mã, loại Y|P|K, [[x,z]…] (mét, gốc góc trên-trái ảnh nền)]]}

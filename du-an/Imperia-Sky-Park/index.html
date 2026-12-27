@@ -416,7 +416,7 @@ function ptgPng() {
  y += 10; line(r.ten, null, { b: 1 }); for (const [a, v, c] of r.rows) line(a, v < 0 ? '−' + vnd(-v) : vnd(v), c === 'tot' ? { b: 1, s: 28, c: '#c8102e' } : c === 'ck' ? { vc: '#14853f' } : c === 'h' ? { b: 1 } : {});
  y += 10; line('Tiến độ thanh toán', 'Số tiền (đ)', { b: 1 }); for (const [a, p, v] of r.td) line(`${a} · ${p}`, vnd(v), { s: 22 });
  x.font = '500 18px ' + F; x.fillStyle = '#5c6166'; y += 6; x.fillText('Phiếu tạm tính, chưa trừ quà tặng và ưu đãi riêng của từng đợt.', P, y); y += 27; x.fillText('Số chính thức theo HĐMB và chính sách của chủ đầu tư tại thời điểm ký.', P, y);
- x.fillStyle = '#4b5157'; x.fillRect(0, H - 70, W, 70); x.fillStyle = '#fff'; x.font = '700 24px ' + F; x.fillText(`choduan.com · lập ngày ${new Date().toLocaleDateString('vi-VN')}`, P, H - 27);
+ x.fillStyle = '#4b5157'; x.fillRect(0, H - 70, W, 70); x.fillStyle = '#fff'; x.font = '700 24px ' + F; x.fillText(`Lập ngày ${new Date().toLocaleDateString('vi-VN')}`, P, H - 27);
  return cv;
 }
 $('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; pa = +b.dataset.pa; drawPtg(); track('xem_ptg', { code: C && C.ma, pa }) };

@@ -440,3 +440,6 @@
 ## Chọn một căn: căn đó sáng, căn khác tối (anh Hiếu yêu cầu 27/12/2026)
 - Masteri Grand Coast: bấm một căn thì căn đó giữ sáng, viền đỏ; mặt sàn và nhãn các căn khác tối đi nhưng vẫn đọc được mã, diện tích, giá. Đóng thẻ căn thì sáng lại hết. Chỉ khi CHỌN một căn, không áp dụng khi lọc nhiều căn.
 - loc-can.js v7 (mọi dự án): lọc còn đúng một căn thì nút ghi "Mở căn <mã>" và mở thẳng căn đó trên sa bàn, không qua danh sách.
+
+## Phiếu tính giá tải về không ghi tên Ngô Hiếu, choduan.com (anh Hiếu yêu cầu 27/12/2026)
+- Mọi ảnh phiếu tính giá (hàm taiPtg, ptgPng, ptg.js) chỉ ghi ngày lập, không ghi tên người, tên web. Dự án mới làm vậy ngay từ đầu.

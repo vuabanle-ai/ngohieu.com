@@ -610,7 +610,7 @@ function drawPtg() {
 }
 function ptgPng() {
  const { ma, g, l, k, f, c } = ptgCur, r = ptg(g, l, ptgPA), W = 1080, P = 48, lh = 40;
- const H = 205 + (4 + r.rows.length + r.td.length) * lh + 20 + 70 + 90;
+ const H = 205 + (4 + r.rows.length + r.td.length) * lh + 20 + 80;
  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#115544'; x.fillRect(0, 0, W, 150);
  x.fillStyle = '#fff'; x.font = '800 40px "Be Vietnam Pro",sans-serif'; x.fillText('PHIẾU TÍNH GIÁ TẠM TÍNH', P, 66);
@@ -624,9 +624,7 @@ function ptgPng() {
  for (const [a, p, v] of r.td) line(`${a} · ${p}`, vnd(v), { s: 22 });
  y += 6; x.font = '500 19px "Be Vietnam Pro",sans-serif'; x.fillStyle = '#6b7077';
  x.fillText('Phiếu tạm tính, số liệu chính xác theo HĐMB và CSBH của chủ đầu tư tại thời điểm ký.', P, y); y += 30;
- x.fillText(`Lập ngày ${new Date().toLocaleDateString('vi-VN')} · choduan.com/du-an/The-Parkland`, P, y);
- x.fillStyle = '#e31b23'; x.fillRect(0, H - 70, W, 70); x.fillStyle = '#fff'; x.font = '800 26px "Be Vietnam Pro",sans-serif';
- x.fillText('Ngô Hiếu – Có "hiếu" với nhà · choduan.com', P, H - 26);
+ x.fillText(`Lập ngày ${new Date().toLocaleDateString('vi-VN')}`, P, y);
  return cv;
 }
 $('ptgTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ptgPA = +b.dataset.pa; drawPtg(); track('xem_ptg', { code: ptgCur && ptgCur.ma, pa: ptgPA }) };
