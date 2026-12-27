@@ -556,37 +556,38 @@ const badges = [];
   for (const { L, a } of [...lots.map(L => ({ L })), ...AN.filter(a => a.m).map(a => ({ L: a.m, a }))]) {
     const q = a ? null : AVL[L.code] || CHK[L.code], gia = a ? a.gia : q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
     if (!gia || (!a && SOLD[L.code])) continue;
-    const chk = !a && !AVL[L.code], cn = document.createElement('canvas'); cn.width = 512; cn.height = 200; const g = cn.getContext('2d');
+    const chk = !a && !AVL[L.code], cn = document.createElement('canvas'); const g = cn.getContext('2d');
     const t = (gia / 1e9).toFixed(2).replace('.', ',') + (a?.n > 1 ? ' ×' + a.n : '');
-    g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 22;
-    g.beginPath(); g.roundRect(14, 14, 484, 172, 86); g.fill(); g.stroke();
-    let px = 118; g.font = `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
-    while (g.measureText(t).width > 420 && px > 60) { px -= 4; g.font = `800 ${px}px "Be Vietnam Pro",Arial,sans-serif` }
-    g.fillStyle = chk ? '#8a6a00' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, 104);
+    // khung ôm sát chữ số, không chừa khoảng trống hai đầu (anh Hiếu yêu cầu 27/12/2026)
+    const F = '800 118px "Be Vietnam Pro",Arial,sans-serif'; g.font = F; cn.width = Math.ceil(g.measureText(t).width) + 60; cn.height = 136; g.font = F;
+    g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 12;
+    g.beginPath(); g.roundRect(7, 7, cn.width - 14, 122, 44); g.fill(); g.stroke();
+    g.fillStyle = chk ? '#8a6a00' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, cn.width / 2, 74);
     const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
     sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
-    badges.push({ sp, st, L, a, o: a?.o || L });
+    badges.push({ sp, st, L, a, o: a?.o || L, kw: cn.width / 512 });
   }
 }
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
-  const w = Math.max(14, Math.min(170, (d < 700 ? d : Math.sqrt(700 * d)) * .045)), h = w * 200 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
+  const w = Math.max(14, Math.min(170, (d < 700 ? d : Math.sqrt(700 * d)) * .045)), h = w * 136 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
   const show = d < 6500;
   for (const m of anVien) m.visible = m.userData.phang === FLAT;
   for (const b of badges) {
     const vis = show && (b.a || !SOLD[b.L.code]); b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    b.sp.scale.set(w, h, 1);
-    if (FLAT) { const f = matTruoc(b.L), k = f.sau + (b.a ? h * .3 : h / 2 + .6); b.sp.position.set(b.o.cx + f.x * k, b.L.h + lift, b.o.cz + f.z * k) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
+    const bw = w * b.kw; b.sp.scale.set(bw, h, 1); b.sp.center.set(.5, FLAT ? .5 : 0);
+    if (FLAT) { const f = matTruoc(b.L), k = f.sau + (Math.abs(f.x) * bw + Math.abs(f.z) * h) / 2;   // ô giá áp sát mép trước lô
+      b.sp.position.set(b.o.cx + f.x * k, b.L.h + lift, b.o.cz + f.z * k) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.o.cx, b.L.h + lift / 2, b.o.cz);
   }
   // ô giá không được chồng nhau: chiếu lên màn hình, ô nào đè ô đã đặt thì ẩn (phóng gần sẽ hiện lại)
   const ph = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), v = new THREE.Vector3(), da = [];
   for (const b of badges) { if (!b.sp.visible) continue;
     v.copy(b.sp.position).project(camera); const x = v.x, y = v.y;
-    v.copy(b.sp.position).addScaledVector(ph, w / 2).addScaledVector(up, h / 2).project(camera); const hw = Math.abs(v.x - x) * 1.08, hh = Math.abs(v.y - y) * 1.1;
+    v.copy(b.sp.position).addScaledVector(ph, b.sp.scale.x / 2).addScaledVector(up, h / 2).project(camera); const hw = Math.abs(v.x - x) * 1.08, hh = Math.abs(v.y - y) * 1.1;
     if (da.some(q => Math.abs(q[0] - x) < q[2] + hw && Math.abs(q[1] - y) < q[3] + hh)) { b.sp.visible = false; b.st.visible = false } else da.push([x, y, hw, hh]) }
 }
 
