@@ -45,6 +45,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
 .pcard .tags .tag.bd{background:#1a9f4b;color:#fff}
 @media(max-width:900px){.lay{grid-template-columns:1fr}.rail{position:static}}
 </style>
+<link rel="stylesheet" href="/assets/the-deu.css?v=1">
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <style>/* đầu trang đủ chỗ cho nút CRM */
@@ -108,7 +109,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ini=n=>n.split(/\s+/).filter(w=>/^[A-ZÀ-Ỹ]/.test(w)).slice(0,3).map(w=>w[0]).join('');
 const tags=p=>p.tags.map(t=>`<span class="tag ${t}">${TAG[t]}</span>`).join('')+(p.saban?'<span class="tag sb">Sa bàn 3D</span>':'');
-const card=p=>`<a class="pcard" href="${p.saban||'#'+p.id}" data-id="${p.id}"><div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">`:`<b>${esc(ini(p.name))}</b>`}<span class="tags">${tags(p)}${(window.__bd||{})[p.id]||''}</span></div><div class="bd"><span class="meta">${TYPE[p.type]}${p.dev?' · '+esc(p.dev):''}</span><h3>${esc(p.name)}</h3>${p.goi?`<span class="meta">Tên gọi khác: <b>${esc(p.goi)}</b></span>`:''}<span class="meta">${esc(p.area)}</span><span class="go">${p.saban?'Mở sa bàn 3D ›':'Xem thông tin ›'}</span></div></a>`;
+const card=p=>`<a class="pcard" href="${p.saban||'#'+p.id}" data-id="${p.id}"><div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">`:`<b>${esc(ini(p.name))}</b>`}<span class="tags">${tags(p)}${(window.__bd||{})[p.id]||''}</span></div><div class="bd"><span class="meta">${TYPE[p.type]}${p.dev?' · '+esc(p.dev):''}</span><h3>${esc(p.name)}</h3>${p.goi?`<span class="meta">Tên khác: <b>${esc(p.goi)}</b></span>`:''}<span class="meta">${esc(p.area)}</span><span class="go">${p.saban?'Mở sa bàn 3D ›':'Xem thông tin ›'}</span></div></a>`;
 const DEVORD=d=>{const i=['Vinhomes','MIK Group'].indexOf(d);return i<0?9:i};[...new Set(PROJECTS.map(p=>p.dev).filter(Boolean))].sort((a,b)=>DEVORD(a)-DEVORD(b)||a.localeCompare(b,'vi')).forEach(d=>$('dev').insertAdjacentHTML('beforeend',`<option>${esc(d)}</option>`));
 KHU_VUC.forEach(([k,t])=>$('kv').insertAdjacentHTML('beforeend',`<option value="${k}">${t}</option>`));
 // Xếp A–Z theo tên: so từ thứ nhất, trùng thì so từ thứ hai…; khi gõ tìm thì kết quả khớp nhất lên trước
@@ -157,5 +158,6 @@ render();if(location.hash.length>1)open(location.hash.slice(1));
 }
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
+<script src="/assets/the-deu.js?v=1" defer></script>
 </body>
 </html>

@@ -432,3 +432,6 @@
 - Kiểm tra: chụp 393×700, phần bị ô nổi che nên dưới 25% (thấp tầng dưới 10%).
 
 - Ảnh thực tế khu đô thị Ecopark (27/12/2026): 9 ảnh từ Drive "1. ECOPARK HƯNG YÊN / ẢNH THỰC TẾ KĐT" (ảnh ≤ 10 MB) ở phoi-canh/tt-*.webp + -nho.webp, mục #anh-thuc-te trang Ecopark. Bỏ ảnh có người nhìn rõ mặt (trẻ em), ảnh có chữ ký nhiếp ảnh gia. Ảnh flycam 14–30 MB (1 (1), 2 (1), 3, 4, 5, DJI_0290) connector chưa tải được.
+
+## Thẻ dự án cao bằng nhau (anh Hiếu yêu cầu 27/12/2026: "các dự án kích thước giống nhau, thu gọn lại, đừng để khoảng trống")
+- Trang chủ và trang Dự án nạp `assets/the-deu.css` + `assets/the-deu.js`: khối chữ mọi thẻ cao cố định, thẻ nhiều chữ (chủ đầu tư, tên gọi khác, địa chỉ dài) tự thu nhỏ chữ cho vừa. KHÔNG để thẻ dài kéo cao cả hàng. Dự án mới nên khai `dev`, `goi`, `area` ngắn gọn. Sửa hai tệp này thì tăng `?v=` ở hai trang.
