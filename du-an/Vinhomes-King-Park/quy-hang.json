@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "20:07 27/12/2026",
+ "updated": "21:32 27/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1150,6 +1150,32 @@
   }
  },
  "check": {
+  "HT-58": {
+   "src": "VICTORY",
+   "loai": "Shophouse",
+   "dt": 91.5,
+   "dtxd": 404.6,
+   "tcbg": "Xây thô",
+   "huong": "Nam",
+   "gia": 11973000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11973000000
+   }
+  },
+  "HT-60": {
+   "src": "VICTORY",
+   "loai": "Shophouse",
+   "dt": 91.5,
+   "dtxd": 404.6,
+   "tcbg": "Xây thô",
+   "huong": "Nam",
+   "gia": 11973000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11973000000
+   }
+  },
   "HT-72": {
    "src": "METRO",
    "loai": "Shophouse",
@@ -1253,6 +1279,45 @@
     "tttd": 10037000000
    }
   },
+  "HT4-01": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 100.3,
+   "dtxd": 346.3,
+   "tcbg": "Xây thô",
+   "huong": "Bắc - Đông",
+   "gia": 13913052306,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 13913052306
+   }
+  },
+  "HT4-03": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "gia": 8015309707,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8015309707
+   }
+  },
+  "HT4-19": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "gia": 7785684937,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7785684937
+   }
+  },
   "HT4-73": {
    "src": "METRO",
    "loai": "Liền kề",
@@ -1314,6 +1379,54 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9075000000
+   }
+  },
+  "LV3-05": {
+   "src": "VICTORY",
+   "loai": "Biệt thự song lập",
+   "dt": 162.0,
+   "huong": "Tây Bắc",
+   "dtxd": 380.0,
+   "gia": 16394000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16394000000
+   }
+  },
+  "LV3-07": {
+   "src": "VICTORY",
+   "loai": "Biệt thự song lập",
+   "dt": 162.0,
+   "huong": "Tây Bắc",
+   "dtxd": 380.0,
+   "gia": 16394000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16394000000
+   }
+  },
+  "LV3-09": {
+   "src": "VICTORY",
+   "loai": "Biệt thự song lập",
+   "dt": 162.0,
+   "huong": "Tây Bắc",
+   "dtxd": 380.0,
+   "gia": 16394000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16394000000
+   }
+  },
+  "LV3-11": {
+   "src": "VICTORY",
+   "loai": "Biệt thự song lập",
+   "dt": 162.0,
+   "huong": "Tây Bắc",
+   "dtxd": 380.0,
+   "gia": 16394000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16394000000
    }
   },
   "TD10-42": {
