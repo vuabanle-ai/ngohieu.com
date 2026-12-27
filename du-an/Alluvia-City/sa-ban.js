@@ -354,7 +354,7 @@ const towers = []; let catTang = () => {};
     T.tren.forEach(m => m.visible = false); T.grp.add(g);
     const bayT = () => { const az = controls.getAzimuthalAngle(), dist = innerWidth < 700 ? 300 : 230, b = $('bh'), C = $('c'), W = (C && C.clientWidth) || innerWidth;
       // bảng hàng che bên phải (màn rộng) thì dịch tâm nhìn để tòa nằm giữa phần sa bàn còn trống
-      const pw = b && b.classList.contains('show') && innerWidth >= 700 ? b.getBoundingClientRect().width + 14 : 0, lw = $('ctg') && !$('ctg').hidden ? 84 : 0;
+      const pw = b && b.classList.contains('show') && !b.matches('.gon,.mot') && innerWidth >= 700 ? b.getBoundingClientRect().width + 14 : 0, lw = $('ctg') && !$('ctg').hidden ? 84 : 0;
       const vis = 2 * dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect, d = (pw - lw) / 2 / W * vis;
       flyTo(X(T.x) + Math.cos(az) * d, Z(T.z) - Math.sin(az) * d, dist, .42, az, yF) };
     cat = { key, T, g, bay: bayT }; if (bay !== false) bayT() };
@@ -436,6 +436,8 @@ let MB = MB0, bhToa = null, bhSel = null, bhTang = null, bhRO = null, LCtap = nu
 const lk = c => !!(LCtap && LCtap.has(c));   // căn khớp thanh lọc (assets/loc-can.js): chỉ tô sáng, không ẩn căn khác
 const tnum = t => { const m = /^(\d+)([A-Z]?)$/.exec(t) || [0, 0, '']; return +m[1] + (m[2] ? (m[2].charCodeAt(0) - 64) / 10 : 0) };
 const cnum = c => { const m = /^(\d+)([A-Z]?)$/.exec(c) || [0, 0, '']; return +m[1] + (m[2] ? .5 : 0) };
+const dangTang = () => { const b = $('bh'); return !!(b && b.matches('.show.gon,.show.mot') && bhTang) };   // đang xem mặt bằng tầng: bấm tòa khác thì ra luôn tầng đó của tòa kia
+const bhMot = () => { const b = $('bh'); b.classList.remove('gon', 'lon'); b.classList.add('mot') };
 async function openBH(toa, tang) {
   let el = $('bh'); if (!el) { el = document.createElement('aside'); el.id = 'bh'; ($('sanKhau') || document.body).appendChild(el);
     el.addEventListener('click', bhClick); }
@@ -443,6 +445,8 @@ async function openBH(toa, tang) {
   bhToa = toa || bhToa || 'A1'; bhSel = null; if (tang !== undefined) bhTang = tang; if (bhTang && !bhFloors().includes(bhTang)) bhTang = null;
   el.innerHTML = `<header><div><i>Đang mở bán</i><b>Bảng hàng căn hộ Alumi</b><small>${Object.keys(ALM_AV).length} căn còn${ALM.updated ? ' · cập nhật ' + ALM.updated : ''} · tự cập nhật theo bảng hàng</small></div><span class="hb"><button class="lon" data-a="lon" aria-label="Phóng to bảng" title="Phóng to">⤢</button><button class="x" data-a="x" aria-label="Đóng">×</button></span></header>
   <nav>${T4.map(t => `<button data-t="${t}" class="${t === bhToa ? 'on' : ''}">Tòa ${t}<em>${cnt(t)}</em></button>`).join('')}<button class="soon" disabled>A5–A7<em>chưa mở</em></button></nav><div id="bhB"></div>`;
+  // chọn tầng: ra thẳng mặt bằng trên tòa, KHÔNG mở bảng ('gon'); bấm một căn: chỉ hiện thẻ căn đó ('mot') (anh Hiếu nhắc nhiều lần, 27/12/2026)
+  el.classList.remove('gon', 'mot'); if (tang || (toa && innerWidth < 700)) el.classList.add('gon');
   el.classList.add('show'); bhRender();
   window.__track && window.__track('bang_hang_alumi', { toa: bhToa });
 }
@@ -508,9 +512,10 @@ let bhSelN = null;
 function bhTangScroll() { const o = $('bhB').querySelector('.tgs .on'); o && o.scrollIntoView({ block: 'nearest', inline: 'center' }) }
 function bhClick(e) {
   const b = e.target.closest('[data-a],[data-t],[data-p],[data-c],[data-tf],[data-tg],[data-u],polygon[data-n]'); if (!b) return;
+  if (b.dataset.a === 'x' && $('bh').classList.contains('mot')) { bhSelN = null; $('bh').classList.replace('mot', 'gon'); bhRender(); return }
   if (b.dataset.a === 'x') { $('bh').classList.remove('show', 'lon'); return }
   if (b.dataset.a === 'lon') { $('bh').classList.toggle('lon'); return }
-  if (b.dataset.tf !== undefined) { bhTang = b.dataset.tf || null; bhSel = null; bhSelN = null; bhRender(); bhTangScroll(); bhTang && window.__track && window.__track('xem_tang', { toa: bhToa, tang: bhTang }); return }
+  if (b.dataset.tf !== undefined) { bhTang = b.dataset.tf || null; bhSel = null; bhSelN = null; if (bhTang && innerWidth < 700) $('bh').classList.add('gon'); bhRender(); bhTangScroll(); bhTang && window.__track && window.__track('xem_tang', { toa: bhToa, tang: bhTang }); return }
   if (b.dataset.tg) { const F = bhFloors(), i = F.indexOf(bhTang), j = bhTang ? i + +b.dataset.tg : 0; if (F[j]) { bhTang = F[j]; bhSel = null; bhSelN = null; bhRender(); bhTangScroll() } return }
   if (b.dataset.u) { bhSelN = bhSelN === b.dataset.u ? null : b.dataset.u; bhRender(); return }
   if (b.dataset.t) { bhToa = b.dataset.t; bhSel = null; bhSelN = null; if (bhTang && !bhFloors().includes(bhTang)) bhTang = null; $('bh').querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b)); bhRender(); const T = towers.find(t => t.toa === bhToa); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
@@ -519,7 +524,7 @@ function bhClick(e) {
   if (b.dataset.n) { bhSel = null; bhSelN = b.dataset.n; const pk = $('bh').querySelector('.pt button.on'); bhRender(pk ? pk.dataset.p : undefined) }
 }
 function selectTower(T) {
-  bhSelN = null; if (T.toa) { select(null); $('card').classList.remove('show'); openBH(T.toa); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
+  bhSelN = null; if (T.toa) { select(null); $('card').classList.remove('show'); openBH(T.toa, dangTang() ? bhTang : undefined); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
   select(null); const L = T.toa ? Object.entries(ALM_AV).filter(([c]) => c.startsWith(T.toa + '-')).sort((a, b) => a[1].gia - b[1].gia) : [];
   window.__track && window.__track('xem_toa', { toa: T.name });
   $('cTag').textContent = 'Căn hộ cao tầng · Alumi'; $('cTitle').textContent = T.name + (T.toa ? ` (tòa ${T.toa})` : '');
@@ -535,7 +540,7 @@ function selectTower(T) {
   const sec = document.createElement('div'); sec.className = 'sec'; sec.textContent = `Căn hộ Alumi còn hàng · ${all.length} căn`;
   const ul = document.createElement('ul'); ul.className = 'quy';
   ul.innerHTML = all.map(([c, q]) => `<li><button data-t="${q.toa}"><b>${c}</b><span>${q.loai} · ${q.dt || '?'} m²</span><em>${ty(q.gia)}</em></button></li>`).join('');
-  ul.onclick = e => { const b = e.target.closest('button'); if (b) { const T = towers.find(t => t.toa === b.dataset.t), c = b.querySelector('b').textContent; if (!T) return; select(null); $('card').classList.remove('show'); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); openBH(T.toa).then(() => { const q = ALM_AV[c]; if (q) { bhSel = { c, q, t: q.tang, n: c.split('.')[1] }; bhRender() } }) } };
+  ul.onclick = e => { const b = e.target.closest('button'); if (b) { const T = towers.find(t => t.toa === b.dataset.t), c = b.querySelector('b').textContent; if (!T) return; select(null); $('card').classList.remove('show'); flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); openBH(T.toa).then(() => { const q = ALM_AV[c]; if (q) { bhSel = { c, q, t: q.tang, n: c.split('.')[1] }; $('bh').classList.remove('gon'); bhRender() } }) } };
   const anchorEl = $('quy').previousElementSibling.previousElementSibling; $('side').insertBefore(sec, anchorEl); $('side').insertBefore(ul, anchorEl); }
 
 
@@ -941,7 +946,7 @@ if (MODE === 'alumi' && window.LocCan) {
       kh.style.cssText = `position:absolute;left:10px;right:${r}px;top:${top - 10}px;height:64px;z-index:8;pointer-events:none` };
     window.__datDai = datDai; datDai(); addEventListener('resize', () => setTimeout(datDai, 60)); setTimeout(datDai, 800); setTimeout(datDai, 2500) }
   window.__lcAlumi = LocCan.tao({ khung: kh, can: () => LocCan.tuQuy(ALM, (ma, q) => ({ ten: ma.replace('.', '-'), tang: q.tang, loai: q.loai, dt: q.dt ? parseFloat(String(q.dt).replace(',', '.')) : null, huong: q.huong ? HG[q.huong.toLowerCase()] || q.huong : '' })),
-    chon: ma => { const q = ALM_AV[ma]; if (!q) return; const T = towers.find(t => t.toa === q.toa); select(null); $('card').classList.remove('show'); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = ma.split('.')[1]; openBH(q.toa, q.tang).then(() => { bhSelN = ma.split('.')[1]; bhRender(); bhTangScroll() }); window.__track && window.__track('xem_can', { ma }) },
+    chon: ma => { const q = ALM_AV[ma]; if (!q) return; const T = towers.find(t => t.toa === q.toa); select(null); $('card').classList.remove('show'); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = ma.split('.')[1]; openBH(q.toa, q.tang).then(() => { bhSelN = ma.split('.')[1]; bhMot(); bhRender() }); window.__track && window.__track('xem_can', { ma }) },
     loc: t => { LCtap = t; if ($('bh') && $('bh').classList.contains('show')) bhRender(); window.__veTang && window.__veTang(); window.__dongBoCat && window.__dongBoCat() } });
 }
 // thanh chọn tầng dọc bên trái sa bàn (anh Hiếu yêu cầu 19/12/2026): chọn tòa, bấm tầng là bay tới tòa và mở mặt bằng tầng đó; số nhỏ là căn còn hàng (hoặc căn khớp lọc)
@@ -954,21 +959,26 @@ if (MODE === 'alumi') {
 #ctg .ds button{position:relative;min-height:34px;border:0;border-radius:7px;background:#f1f2f3;font:700 14.5px/1 inherit;cursor:pointer;padding:0 0 0 8px;text-align:left;display:flex;align-items:center;justify-content:space-between;flex:none}
 #ctg .ds button em{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#18a058;color:#fff;text-align:center;padding:0 4px;margin-right:5px}
 #ctg .ds button.het{color:#9a9fa4;background:#f7f7f8}#ctg .ds button.het em{display:none}#ctg .ds button.lk em{background:#d0121a}
-#ctg .ds button.on{background:#2f3439;color:#fff}#ctg .ds button.on em{background:#fff;color:#18a058}#ctg .ds button:focus-visible,#ctg .tt button:focus-visible{outline:3px solid #1d2023;outline-offset:1px}`;
+#ctg .ds button.on{background:#2f3439;color:#fff}#ctg .ds button.on em{background:#fff;color:#18a058}#ctg .ds button:focus-visible,#ctg .tt button:focus-visible{outline:3px solid #1d2023;outline-offset:1px}
+#ctg .ds .ca{background:#1d2023;color:#fff;font-size:12px;justify-content:center;padding:0}
+#bh.gon{display:none!important}
+#bh.mot{top:auto;bottom:70px;right:12px;width:min(340px,calc(100vw - 24px));height:auto;max-height:46%}#bh.mot header{position:absolute;right:0;top:0;padding:8px;z-index:4}#bh.mot header>div,#bh.mot .hb .lon,#bh.mot nav,#bh.mot #bhB>*:not(.bhd){display:none!important}#bh.mot #bhB{padding:8px 10px}#bh.mot .hb .x{background:#e2e4e6!important;color:#1d2023!important}#bh.mot .bhd{margin:0;padding-right:44px}
+@media(max-width:700px){#ctg{left:6px!important;width:46px!important;border-radius:9px!important}#ctg>b{font-size:9.5px!important;padding:4px 1px!important}#ctg .tt{grid-template-columns:1fr 1fr;gap:2px;padding:0 2px 3px}#ctg .tt button{min-height:26px;font-size:10.5px;border-radius:5px}#ctg .ds{padding:2px;gap:2px}#ctg .ds button{min-height:30px;font-size:12px;padding:0 1px 0 3px}#ctg .ds button em{min-width:14px;height:14px;line-height:14px;font-size:9px;padding:0 2px;margin:0}#ctg .ds .ca{font-size:10.5px;padding:0}#bh.mot{left:auto;right:6px;bottom:52px;border-radius:14px;width:min(290px,calc(100vw - 66px))}}`;
   document.head.appendChild(st);
   const C = document.createElement('div'); C.id = 'ctg'; C.setAttribute('role', 'navigation'); C.setAttribute('aria-label', 'Chọn tầng'); san.appendChild(C);
   let toa = TT[0] || 'A1';
   const dsTang = () => { const g = bhToa; bhToa = toa; const F = bhFloors(); bhToa = g; return F };
   const dem = f => Object.keys(ALM_AV).filter(c => c.startsWith(`${toa}-${f}.`) && (!LCtap || LCtap.has(c))).length;
   const ve = () => { const on = $('bh') && $('bh').classList.contains('show') && bhToa === toa ? bhTang : null, F = dsTang().slice().reverse();
-    C.innerHTML = `<b>Chọn tầng</b><div class="tt">${TT.map(t => `<button type="button" data-ct="${t}" class="${t === toa ? 'on' : ''}" aria-pressed="${t === toa}" title="Alumi ${t.slice(1)}">${t}</button>`).join('')}</div><div class="ds">${F.map(f => { const k = dem(f); return `<button type="button" data-cf="${f}" class="${f === on ? 'on' : ''}${k ? (LCtap ? ' lk' : '') : ' het'}" aria-label="Tầng ${f}, ${k} căn ${LCtap ? 'khớp lọc' : 'còn hàng'}">${f}${k ? `<em>${k}</em>` : ''}</button>` }).join('')}</div>`;
+    C.innerHTML = `<b>Chọn tầng</b><div class="tt">${TT.map(t => `<button type="button" data-ct="${t}" class="${t === toa ? 'on' : ''}" aria-pressed="${t === toa}" title="Alumi ${t.slice(1)}">${t}</button>`).join('')}</div><div class="ds">${on ? '<button type="button" class="ca" data-ca="1">Cả tòa</button>' : ''}${F.map(f => { const k = dem(f); return `<button type="button" data-cf="${f}" class="${f === on ? 'on' : ''}${k ? (LCtap ? ' lk' : '') : ' het'}" aria-label="Tầng ${f}, ${k} căn ${LCtap ? 'khớp lọc' : 'còn hàng'}">${f}${k ? `<em>${k}</em>` : ''}</button>` }).join('')}</div>`;
     const o = C.querySelector('.ds .on'); o && o.scrollIntoView({ block: 'nearest' }) };
-  const dat = () => { const K = san.getBoundingClientRect(); if (K.width < 700) { C.hidden = true; return } C.hidden = false;
+  const dat = () => { const K = san.getBoundingClientRect(); C.hidden = false; if (K.width < 700) { const g = document.querySelector('.gd-t'), q = g && g.getBoundingClientRect(), t = (q && q.height ? q.bottom : K.top + 80) - K.top + 6; C.style.top = Math.round(t) + 'px'; C.style.maxHeight = Math.max(180, Math.min(440, Math.round(K.height - t - 44))) + 'px'; return }
     const d = $('lcDai'), hd = document.querySelector('header.top'), lc = d && d.querySelector('.lc'); let top = (lc && lc.getBoundingClientRect().height ? lc.getBoundingClientRect().bottom : hd ? hd.getBoundingClientRect().bottom : K.top + 60) - K.top + 10;
     const bt = $('bcThanh'), q = bt && bt.getBoundingClientRect(); let bot = q && q.height && q.top > K.top + top && q.top < K.bottom ? K.bottom - q.top + 10 : 14;
     C.style.top = Math.round(top) + 'px'; C.style.maxHeight = Math.max(200, Math.round(K.height - top - bot)) + 'px' };
   C.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ct) { toa = b.dataset.ct; ve(); const T = towers.find(t => t.toa === toa); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); if ($('bh') && $('bh').classList.contains('show')) { bhToa = toa; if (bhTang && !bhFloors().includes(bhTang)) bhTang = null; bhSel = null; bhSelN = null; $('bh').querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.t === toa)); bhRender() } return }
+    if (b.dataset.ca) { bhTang = null; bhSel = null; bhSelN = null; $('bh').classList.remove('mot'); $('bh').classList.add('gon'); bhRender(); const T = towers.find(t => t.toa === toa); T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); return }
     const f = b.dataset.cf; if (!f) return; const T = towers.find(t => t.toa === toa); select(null); $('card').classList.remove('show');
     T && flyTo(X(T.x), Z(T.z), 420, .9, controls.getAzimuthalAngle()); bhSelN = null;
     openBH(toa, f).then(() => { theoBh(); $('bh').querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.t === toa)); bhTangScroll(); ve() });
@@ -1126,12 +1136,12 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mp, camera);
   const bh = ray.intersectObjects(badges.filter(b => b.sp.visible).map(b => b.sp))[0]; if (bh) return lots[bh.object.userData.lot];
-  const th = ray.intersectObjects(towers.map(t => t.grp), true)[0], hit = ray.intersectObject(mesh)[0];
+  const th = ray.intersectObjects(towers.map(t => t.grp), true).find(h => h.object.visible), hit = ray.intersectObject(mesh)[0];
   if (th && (!hit || th.distance < hit.distance)) return { tower: towers[th.object.userData.tower], can: canMai(th) };
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; stopRot() });
-canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower && MODE !== 'alumi') { location.href = '/du-an/Alumi/'; return } if (p && p.tower) { if (p.can) { select(null); $('card').classList.remove('show'); if (p.can.tang) { const n = p.can.n; openBH(p.tower.toa, p.can.tang).then(() => { bhSelN = n; bhRender() }) } else { openBH(p.tower.toa); bhSelN = p.can.n; bhRender(p.can.pk) } } else selectTower(p.tower) } else select(p, false) } down = null });
+canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const p = pick(e); if (p && p.tower && MODE !== 'alumi') { location.href = '/du-an/Alumi/'; return } if (p && p.tower) { if (p.can) { select(null); $('card').classList.remove('show'); if (p.can.tang) { const n = p.can.n; openBH(p.tower.toa, p.can.tang).then(() => { bhSelN = n; bhMot(); bhRender() }) } else if (dangTang()) openBH(p.tower.toa, bhTang); else { openBH(p.tower.toa); $('bh').classList.remove('gon'); bhSelN = p.can.n; bhRender(p.can.pk) } } else selectTower(p.tower) } else select(p, false) } down = null });
 const tip = $('tip');
 canvas.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;

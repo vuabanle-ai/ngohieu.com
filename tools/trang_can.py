@@ -219,6 +219,8 @@ def chay():
     ghi('can/index.html', dau('/can/', 'Căn đang bán: giá từng căn dự án Vinhomes, Masterise, MIK', f'Danh sách căn đang bán có giá của {len(L)} dự án Vinhomes, Masterise, MIK, CapitaLand: mã căn, diện tích, hướng, tính vay, đặt lịch xem nhà.', '/assets/hero.jpg', ld)
         + '<main class="wrap can"><h1 class="h">Căn đang bán theo dự án</h1><p class="nho">Mỗi căn có trang riêng: giá, tính vay và đặt lịch xem nhà.</p><div class="ds da">'
         + ''.join(f'<a class="cc" href="/can/{d["slug"]}/"><b>{E(d["k"])}</b><span>{len(d["ds"])} căn có giá</span><strong>từ {ty(min(u["gia"] for u in d["ds"]))}</strong></a>' for d in L) + f'</div></main>\n{CHAN}<script src="/assets/chong-copy.js?v=1"></script><script type="module" src="/assets/dem-truy-cap.js?v=1"></script></body></html>\n')
+    # Quỹ căn gộp cho trợ lý tìm căn của CRM (crm/index.html): [dự án, mã, loại, DT, giá, hướng, tt, đường dẫn trang căn]
+    ghi('crm/quy-can.json', json.dumps({'t': NAY().strftime('%Y-%m-%d %H:%M'), 'ds': [[d['k'], u['ma'], u['loai'], u['dt'], u['gia'], u.get('huong', ''), u['tt'], f"/can/{d['slug']}/{u['s']}/"] for d in L for u in sorted(d['ds'], key=lambda u: u['gia'])]}, ensure_ascii=False, separators=(',', ':')))
     json.dump(moi, open(TRANG_THAI, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     print(n, 'trang căn,', len(L), 'dự án,', doi, 'trang đổi'); return n
 
