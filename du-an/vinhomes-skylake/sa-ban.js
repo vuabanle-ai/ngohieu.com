@@ -168,7 +168,7 @@ function cap(){to();document.querySelectorAll('#toa>div').forEach(e=>e.hidden=e.
   const f=S.f||fs[0],us=D[f],L=LAY[S.t][f];
   $('ten').textContent=`Toà ${S.t}, tầng ${tang(f)}`;$('mo').textContent=`${us.length} căn trên tầng này, cả toà ${dem(all)} căn. Tầng 1 đến 3 là trung tâm thương mại và dịch vụ. Bấm một căn để xem thông số.`;
   const tg=$('tg');if(tg.dataset.k!=S.t+(S.f||'')){tg.dataset.k=S.t+(S.f||'');
-    tg.innerHTML=`<b>${S.t}</b><button data-f="" class="${S.f?'':'on'}">Cả toà</button>`+fs.slice().reverse().map(x=>`<button data-f="${x}" class="${x==S.f?'on':''}" aria-label="Tầng ${tang(x)}">${tang(x)}</button>`).join('');
+    tg.innerHTML=`<b>${S.t}</b><button data-f="" class="${S.f?'':'on'}">Cả toà</button>`+fs.slice().reverse().map(x=>`<button data-f="${x}" class="${x==S.f?'on':''}" aria-label="Tầng ${tang(x)}">${tang(x)}<small class="sl">${D[x].length}</small></button>`).join('');
     const o=tg.querySelector('.on');if(o)tg.scrollTop=o.offsetTop-tg.clientHeight/2}
   tg.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f=b.dataset.f||null;S.u=null;gan(S.t);cap()};
   chip('tang',fs.map(x=>[x,tang(x)]),x=>x==S.f,x=>{S.f=x;S.u=null;gan(S.t)});
@@ -195,3 +195,5 @@ $('q').oninput=()=>$('q').setCustomValidity('');
 $('phong').querySelector('button').onclick=()=>$('phong').hidden=true;addEventListener('keydown',e=>{if(e.key=='Escape')$('phong').hidden=true});
 cap();
 {const c=location.hash.slice(1).toUpperCase();if(ID[c])chonCan(c)}
+// thanh tiêu chí tìm căn trên cùng (điện thoại): chưa có bảng hàng nên lọc trên đủ căn theo mặt bằng, giá ghi "Hỏi giá"; đang bán thì tt, giá lấy ở quy-hang.json
+if(window.LocCan)LocCan.tao({khung:map,lop:'thap',them:['toa','dt'],can:()=>Object.entries(ID).map(([ma,{u,t,f}])=>{const q=QH[u[1]]||{};return{ma,ten:u[1],toaMa:t,toa:t,tang:String(f).slice(0,3).replace(/[-–].*/,''),tt:q.tt==='ban'?'na':'con',gia:q.gia?(q.gia>1e6?q.gia:q.gia*1e6):null,loai:u[2].split(' ')[0],dt:u[5],huong:u[3]}}),chon:m=>chonCan(m)});

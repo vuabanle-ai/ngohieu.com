@@ -103,10 +103,11 @@ function chuyen(n, c) {
   if (coToa() && n !== toa) doiToa(n); veSan(); nutTang(); toiKhung();
 }
 // nút chọn tầng: cột tầng trên màn hình rộng, thanh cộng trừ trên điện thoại
-function nutTang() { $('tangdk').hidden = !coToa(); $('cg').hidden = !coToa() || (b3 && !cat); $('cg3').hidden = !b3 || cat; $('tg').hidden = !b3 || !coToa(); $('caToa').hidden = !b3; $('tangdk').classList.toggle('ca', b3 && !cat); box.classList.toggle('b3', b3); veTang() }
+function nutTang() { $('tangdk').hidden = !coToa(); $('cg').hidden = !coToa() || (b3 && !cat); $('cg3').hidden = !b3 || cat; $('tg').hidden = !coToa(); $('caToa').hidden = !b3; $('tangdk').classList.toggle('ca', b3 && !cat); box.classList.toggle('b3', b3); veTang() }
+const soTang = t => MB[toa].nhom.filter(n => n.t.includes(t)).reduce((s, n) => s + n.o.length, 0);
 function veTang() {
-  if (!b3 || !coToa()) return; const dem = {}; for (const m in Q.available) { const [k, t] = m.split('-'), u = canMa(m); if (k === toa && u && (loc === 'all' || u.l === loc)) dem[t] = (dem[t] || 0) + 1 }
-  $('tg').innerHTML = `<button type="button" data-cat="" class="ca${cat ? '' : ' on'}" aria-pressed="${!cat}">Cả tòa</button>` + dsT(toa).slice().reverse().map(t => { const a = dem[t] || 0, on = cat && t === tang; return `<button type="button" data-cat="${t}" class="${on ? 'on' : ''}" aria-pressed="${on}" aria-label="Tầng ${+t}${a ? `, ${a} căn còn hàng` : ''}">${+t}${a ? `<i>${a}</i>` : ''}</button>` }).join('');
+  if (!coToa()) return; const dem = {}; for (const m in Q.available) { const [k, t] = m.split('-'), u = canMa(m); if (k === toa && u && (loc === 'all' || u.l === loc)) dem[t] = (dem[t] || 0) + 1 }
+  $('tg').innerHTML = `<b class="sl">Tầng</b>${b3 ? `<button type="button" data-cat="" class="ca${cat ? '' : ' on'}" aria-pressed="${!cat}">Cả tòa</button>` : ''}` + dsT(toa).slice().reverse().map(t => { const a = dem[t] || 0, on = (cat || !b3) && t === tang; return `<button type="button" data-cat="${t}" class="${on ? 'on' : ''}" aria-pressed="${on}" aria-label="Tầng ${+t}${a ? `, ${a} căn còn hàng` : ''}">${+t}${a ? `<i>${a}</i>` : !coQuy() ? `<small class="sl">${soTang(t)}</small>` : ''}</button>` }).join('');
 }
 function xemCat(t) { if (t) doiTang(t); else { cat = false; if (chon) dong(); else veSan(); nutTang(); toiKhung() } }
 // nhãn tòa, tiện ích, khu vực trên sa bàn 3D
@@ -134,7 +135,7 @@ function kieu(b) {
   D.querySelectorAll('[data-nhin]').forEach(x => { const o = x.dataset.nhin === nhin; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o) }); veSan(); nutTang(); toiKhung();
 }
 async function mo3D() {
-  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=6'), lay('hinh-3d.json?v=2')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe, themNhan: ds => { for (const q of ds) { const cu = NH.find(n => n.m && !n.vao && q.t.startsWith(n.t.split(' · ')[0])); if (cu) { cu.e.remove(); NH.splice(NH.indexOf(cu), 1) } const e = D.createElement(q.url ? 'a' : 'span'); e.className = 'lb3 kd'; if (q.url) { e.href = q.url; e.style.pointerEvents = 'auto'; e.style.textDecoration = 'none' } e.textContent = q.t; $('lop3').append(e); NH.push({ ...q, u: 7.5, e }) } NH.sort((a, b) => b.u - a.u) } }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  try { const [{ dung3D }, HB] = await Promise.all([import('./sa-ban-3d.js?v=7'), lay('hinh-3d.json?v=2')]); if (!b3 && !G) { G = dung3D({ box, MB, HB, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, BV_U, banVe, themNhan: ds => { for (const q of ds) { const cu = NH.find(n => n.m && !n.vao && q.t.startsWith(n.t.split(' · ')[0])); if (cu) { cu.e.remove(); NH.splice(NH.indexOf(cu), 1) } const e = D.createElement(q.url ? 'a' : 'span'); e.className = 'lb3 kd'; if (q.url) { e.href = q.url; e.style.pointerEvents = 'auto'; e.style.textDecoration = 'none' } e.textContent = q.t; $('lop3').append(e); NH.push({ ...q, u: 7.5, e }) } NH.sort((a, b) => b.u - a.u) } }); G.HB = HB; taoNhan3(); $('k2').hidden = false; $('vin').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
   catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); if (G) G.canvas.remove(); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;
@@ -152,7 +153,7 @@ function bam(el) { const v = el.closest && el.closest('[data-vao]'); if (v) retu
 
 /* ---------- phần dưới ---------- */
 function doiToa(k) { toa = k; if (!nhomT(k, tang)) tang = '04'; if (chon && chon.split('-')[0] !== k) dong(); veDuoi() }
-function doiTang(t) { tang = t; cat = b3 && coToa(); if (chon && chon.split('-')[1] !== t) dong(); else veSan(); veMB(); $('tSel').value = t; if (b3) { nutTang(); if (cat) toiKhung() } }
+function doiTang(t) { tang = t; cat = b3 && coToa(); if (chon && chon.split('-')[1] !== t) dong(); else veSan(); veMB(); $('tSel').value = t; if (b3) { nutTang(); if (cat) toiKhung() } else veTang() }
 function veMB() {
   const n = nhomT(toa, tang), [x, y, w, h] = MB[toa].khung, LE = 14; $('mbT').textContent = `Mặt bằng tầng ${tang} ${MB[toa].ten}`;
   const bv = anhBV(toa, tang, 'bvp');

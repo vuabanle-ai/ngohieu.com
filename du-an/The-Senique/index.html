@@ -113,7 +113,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=1">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
 <style id="tang-trai">/* cột tầng bên trái (anh Hiếu yêu cầu 23/12/2026) */#tang{left:10px!important;right:auto!important}#tangTt,#goi,#locBar,#theQ,#kim{left:80px!important}#tangTt,#goi,#locBar{max-width:calc(100% - 92px)!important}#theQ{width:min(300px,calc(100% - 92px))!important}@media(max-width:700px){#tang{left:8px!important}#tangTt,#goi,#locBar,#theQ,#kim{left:72px!important}#tangTt,#goi,#locBar{max-width:calc(100% - 82px)!important}#theQ{width:calc(100% - 82px)!important}}</style>
 <script src="/assets/sang-can.js?v=1" defer></script>
 <!-- SEO -->
@@ -220,7 +220,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 
 <script src="/assets/nhan-ngoai.js?v=10" data-phang="#plan .in"></script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
-<script src="/assets/loc-can.js?v=7"></script>
+<script src="/assets/loc-can.js?v=8"></script>
 <script type="module">
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const track = (e, d) => { try { window.__track && window.__track(e, d) } catch (_) {} };
@@ -311,7 +311,7 @@ function view(m, h) { const c = CAN[m]; if (!S3) return; const ds = huong(c).spl
   $('tangTt').innerHTML = `<span><b>${m} nhìn ra ${xv}</b>, tầng ${c.f}<small>Minh họa hướng và độ cao, tòa xung quanh theo quy hoạch Vin 1. Kéo để nhìn quanh.</small></span>` + ds.filter(x => x !== xv).map(x => `<button type="button" data-h="${x}">${x}</button>`).join('') + '<button type="button" data-ve="1" class="dong">Đóng view</button>'; track('xem_view', { code: m, huong: xv }) }
 function xem2d() { $('g3').classList.toggle('coMb', ph2); $('g3').style.setProperty('--tb', $('toaBar').offsetWidth + 'px'); if (ph2) { MB.mo(tA, tF); MB.loc(tap) } else MB.dong(); if (S3) S3.dung(ph2) }
 $('tangTt').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.h) return view(ma0, b.dataset.h); if (b.dataset.ve) return chon(tA, tF); if (b.dataset.v) return view(ma0); ph2 = !ph2; xem2d(); tieuDe() };
-function veThanh() { const t = tA || 'S1', dem = {}; if (tap) for (const m of tap) { const c = CAN[m]; if (!tA || c.t === tA) dem[c.f] = (dem[c.f] || 0) + 1 } const cu = $('tangDs').scrollTop; $('tangDs').innerHTML = `<button type="button" class="ca" data-f="" aria-pressed="${!tF}">Cả tòa</button>` + [...F(t)].reverse().map(x => `<button type="button" data-f="${x}" aria-pressed="${x === tF}" aria-label="Tầng ${x}${dem[x] ? `, ${dem[x]} căn khớp` : ''}">${x}${dem[x] ? `<i class="k">${dem[x]}</i>` : ''}</button>`).join(''); const b = $('tangDs').querySelector('[aria-pressed=true]'), o = $('tangDs'); if (tF && (b.offsetTop < cu + 10 || b.offsetTop > cu + o.clientHeight - 50)) o.scrollTop = b.offsetTop - o.clientHeight / 2; else o.scrollTop = cu }
+function veThanh() { const t = tA || 'S1', dem = {}; if (tap) for (const m of tap) { const c = CAN[m]; if (!tA || c.t === tA) dem[c.f] = (dem[c.f] || 0) + 1 } const cu = $('tangDs').scrollTop; $('tangDs').innerHTML = `<button type="button" class="ca" data-f="" aria-pressed="${!tF}">Cả tòa</button>` + [...F(t)].reverse().map(x => `<button type="button" data-f="${x}" aria-pressed="${x === tF}" aria-label="Tầng ${x}${dem[x] ? `, ${dem[x]} căn khớp` : ''}">${x}${dem[x] ? `<i class="k">${dem[x]}</i>` : tap ? '' : `<small class="sl">${Object.values(CAN).filter(c => c.f === x && c.t === t).length}</small>`}</button>`).join(''); const b = $('tangDs').querySelector('[aria-pressed=true]'), o = $('tangDs'); if (tF && (b.offsetTop < cu + 10 || b.offsetTop > cu + o.clientHeight - 50)) o.scrollTop = b.offsetTop - o.clientHeight / 2; else o.scrollTop = cu }
 function tieuDe() { const x = $('tangTt'), t = tA, f = tF; x.hidden = false; if (khu) { x.innerHTML = '<span><b>Vinhomes Ocean Park 1</b><small>Bấm vào tòa để xem tên và mở sa bàn của tòa đó</small></span>'; return } if (!t) { x.innerHTML = f ? `<span><b>Tầng ${f}, cả ba tòa</b> · ${innerWidth < 820 ? 'bấm một tòa để xem mã căn' : 'bấm vào một tòa để xem từng căn'}</span>` : '<span>Chọn tầng ở thanh bên trái để xem mặt bằng tầng đó</span>'; return } const k = K.toa[t], co = Object.keys(Q.available).filter(m => m.startsWith(f ? `${t}.${hai(f)}.` : t + '.')).length;
   if (!f) { x.innerHTML = `<span><b>${k.ten}</b> · ${k.tang.reduce((s, y) => s + k.mau[y[1]].length, 0)} căn, chọn tầng bên trái để xem mặt bằng</span>`; return }
   const n = {}; canTang(t, f).forEach(c => { const g = K.loai[c[2]].nhom; n[g] = (n[g] || 0) + 1 });
@@ -338,6 +338,6 @@ Promise.all([doc('quy-hang.json'), doc('toa.json'), import('./mat-bang.js?v=4')]
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/nut-tien-ich.js?v=14" defer></script>
 <script src="/assets/bo-cuc.js?v=8"></script>
-<script src="/assets/gon-dt.js?v=1" defer></script>
+<script src="/assets/gon-dt.js?v=2" defer></script>
 </body>
 </html>
