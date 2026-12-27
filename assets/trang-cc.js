@@ -1,7 +1,7 @@
 // Giao diện sa bàn chung cư dùng chung (mẫu Lumière): cột tầng bên trái, nút tòa góc phải dưới, chú thích, mặt bằng tầng chủ đầu tư,
 // thẻ căn, thanh lọc căn (loc-can.js), link #toa-tang hoặc #mã-căn. Dựng 3D bằng assets/sa-ban-cc.js.
 // Trang chỉ cần: <div class="bc-san" id="stage">…<header class="top">…</header></div>, nạp tim-thong-minh.js, loc-can.js, nhan-ngoai.js, rồi:
-//   import { moTrang } from '/assets/trang-cc.js?v=1';
+//   import { moTrang } from '/assets/trang-cc.js?v=35';
 //   moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json',           // quy: { available, check, sold } theo mã căn; null nếu chưa có
 //     ten3d: 'Sa bàn 3D …', TEN: { T1: 'Tòa T1' }, tenTang: (t, f) => 'tầng hiển thị',
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
@@ -87,9 +87,9 @@ export async function moTrang(C) {
   const S = { t: '', f: null, ma: null }; let S3 = null;
   // ---- cột tầng ----
   const veToaChon = () => { const e = $('tangToa'); if (!e.options.length) e.innerHTML = `<option value="">${TK.length > 1 ? 'Cả ' + TK.length + ' tòa' : 'Cả dự án'}</option>` + TK.map(k => `<option value="${k}">${TEN[k]}</option>`).join(''); e.value = S.t || '' };
-  const veTang = () => { veToaChon(); const t = S.t, co = t ? TANG[t] || {} : {}, n = t ? (H.toa[t].n || NT) : NT, dem = f => (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => tt(m) === 'con').length, 0);
+  const veTang = () => { veToaChon(); const t = S.t, co = t ? TANG[t] || {} : {}, n = t ? (H.toa[t].n || NT) : NT, dem = f => (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => tt(m) === 'con').length, 0), tong = f => coQuy ? 0 : (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).length, 0);
     $('tangDs').innerHTML = (t ? `<button type="button" class="ca" data-f="0" aria-pressed="${!S.f}">Cả tòa</button>` : '') + Array.from({ length: n }, (_, k) => n - k).map(f => { const k = dem(f);
-      return `<button type="button" data-f="${f}" class="${t && co[f] ? '' : 'de'}" aria-pressed="${S.f === f}" aria-label="Tầng ${tenTang(t || C.dau || TK[0], f)}">${tenTang(t || C.dau || TK[0], f)}${k ? `<u>${k}</u>` : ''}</button>` }).join('');
+      return `<button type="button" data-f="${f}" class="${t && co[f] ? '' : 'de'}" aria-pressed="${S.f === f}" aria-label="Tầng ${tenTang(t || C.dau || TK[0], f)}">${tenTang(t || C.dau || TK[0], f)}${k && coQuy ? `<u>${k}</u>` : tong(f) ? `<small class="sl">${tong(f)}</small>` : ''}</button>` }).join('');
     document.querySelectorAll('#toaNut button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)) };
   $('tangToa').onchange = e => chonToa(e.target.value || '', S.f && e.target.value ? S.f : null);
   $('tangDs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = +b.dataset.f; if (!S.t) return chonToa(C.dau || TK.find(t => TANG[t]) || TK[0], f || null); moTang(S.t, f || null) };
@@ -133,7 +133,7 @@ export async function moTrang(C) {
     $('loi3d').hidden = true } catch (e) { $('loi3d').hidden = false; $('loi3dChu').textContent = 'Máy này chưa mở được sa bàn 3D (' + (e && e.message || e) + '). Mặt bằng từng tầng xem ở phần dưới trang.'; console.error(e) } };
   $('loi3dNut').onclick = mo3d; mo3d();
   // ---- thanh lọc căn: danh sách căn từ mặt bằng (và giá từ bảng hàng nếu có) ----
-  const DSCAN = Object.values(CAN).filter(c => !c.an).map(c => ({ ma: c.ma, ten: c.ten || c.ma, tt: tt(c.ma) === 'check' ? 'check' : 'con', gia: (g => g ? (g > 1e6 ? g : g * 1e6) : null)(gia(c.ma)), dt: c.dt, loai: c.loai, tang: tenTang(c.t, c.f), huong: c.huong || '', view: c.view || [] }))
+  const DSCAN = Object.values(CAN).filter(c => !c.an).map(c => ({ ma: c.ma, ten: c.ten || c.ma, tt: tt(c.ma) === 'check' ? 'check' : coQuy && tt(c.ma) !== 'con' ? 'na' : 'con', gia: (g => g ? (g > 1e6 ? g : g * 1e6) : null)(gia(c.ma)), dt: c.dt, loai: c.loai, tang: tenTang(c.t, c.f), huong: c.huong || '', view: c.view || [] }))
     .filter(u => !coQuy || tt(u.ma) !== 'ban');
   if (window.LocCan) LocCan.tao({ khung: st, can: () => DSCAN, chon: chonCan, loc: tap => S3 && S3.loc(tap) });
   veTang();

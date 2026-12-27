@@ -189,7 +189,7 @@ function cap(){to();const D=DATA.u[S.t],fs=tangs(S.t),all=fs.flatMap(f=>D[f]);
   $('ten').textContent=`West ${S.t[1]}, tầng ${tang(f)}`;$('mo').textContent=f=='38'?`${us.length} căn duplex thông tầng 38–39. Bấm một căn để xem thông số.`:`${us.length} căn${S.t=='W1'?' officetel':''} trên tầng này${S.t=='W1'&&THU.indexOf(f)<3?', phần còn lại là trung tâm thương mại':''}. Bấm một căn để xem thông số.`;
   document.querySelectorAll('#tinToa tr[data-t]').forEach(r=>r.classList.toggle('on',r.dataset.t==S.t));
   const tg=$('tg');if(tg.dataset.k!=S.t+(S.f||'')){tg.dataset.k=S.t+(S.f||'');
-    tg.classList.remove('mo');tg.innerHTML=`<button class="tt" data-m="1" aria-expanded="false" aria-label="Đổi toà, đang xem West ${S.t[1]}">West ${S.t[1]}<i>▾</i></button>`+TW.map(t=>`<button class="tm${t==S.t?' cur':''}" data-t="${t}">West ${t[1]}</button>`).join('')+`<button data-f="" class="${S.f?'':'on'}">Cả toà</button>`+fs.slice().reverse().map(x=>`<button data-f="${x}" class="${x==S.f?'on':''}" aria-label="Tầng ${tang(x)}">${tang(x)}</button>`).join('');
+    tg.classList.remove('mo');tg.innerHTML=`<button class="tt" data-m="1" aria-expanded="false" aria-label="Đổi toà, đang xem West ${S.t[1]}">West ${S.t[1]}<i>▾</i></button>`+TW.map(t=>`<button class="tm${t==S.t?' cur':''}" data-t="${t}">West ${t[1]}</button>`).join('')+`<button data-f="" class="${S.f?'':'on'}">Cả toà</button>`+fs.slice().reverse().map(x=>`<button data-f="${x}" class="${x==S.f?'on':''}" aria-label="Tầng ${tang(x)}">${tang(x)}<small class="sl">${D[x].length}</small></button>`).join('');
     const o=tg.querySelector('.on');if(o)tg.scrollTop=o.offsetTop-tg.clientHeight/2}
   tg.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){const m=tg.classList.toggle('mo');b.setAttribute('aria-expanded',m);tg.scrollTop=0;return}if(b.dataset.t){tg.classList.remove('mo');if(b.dataset.t!=S.t)chonToa(b.dataset.t);return}S.f=b.dataset.f||null;S.u=null;gan(S.t);cap()};
   chip('tang',fs.map(x=>[x,tang(x)]),x=>x==S.f,x=>{S.f=x;S.u=null;gan(S.t)});
@@ -215,3 +215,5 @@ $('tmb').onclick=()=>{const p=$('phong');p.querySelector('.cu').innerHTML='<img 
 $('phong').querySelector('button').onclick=()=>$('phong').hidden=true;addEventListener('keydown',e=>{if(e.key=='Escape')$('phong').hidden=true});
 cap();
 {const c=location.hash.slice(1).toUpperCase().replace(/[^0-9A-Z]/g,'');if(ID[c])chonCan(c)}
+// thanh tiêu chí tìm căn trên cùng (điện thoại): chưa có bảng hàng nên lọc trên đủ căn theo mặt bằng, giá ghi "Hỏi giá"; đang bán thì tt, giá lấy ở quy-hang.json
+if(window.LocCan)LocCan.tao({khung:map,lop:'thap',them:['toa','dt'],can:()=>Object.entries(ID).map(([ma,{u,t,f}])=>{const q=QH[u[1]]||{};return{ma,ten:`${u[1].slice(0,2)}-${u[1].slice(2)}`,toaMa:t,toa:t,tang:String(f).slice(0,3).replace(/[-–].*/,''),tt:q.tt==='ban'?'na':'con',gia:q.gia?(q.gia>1e6?q.gia:q.gia*1e6):null,loai:u[2].split(' ')[0],dt:u[5],huong:u[3]}}),chon:m=>chonCan(m)});

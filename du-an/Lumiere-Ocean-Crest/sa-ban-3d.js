@@ -126,7 +126,7 @@ export function dung3D({ box, MB, HB, DAT, MAU, S, tinh, maCan, nhomT, chonCan, 
     if (!o) return den(hep ? { x: -10, y: 30, z: 10, d: vua(250, 470), a: A0 + PI / 2 - .25, p: .98 } : { x: 0, y: 46, z: 12, d: vua(470, 250), a: A0, p: 1.08 }, ngay);
     const [w, h] = o.rong; if (!s.cat) return den({ x: o.c[0], y: 45, z: o.c[1], d: vua(hep ? 92 : 125, hep ? 160 : 128), a: s.nhin === 'R1' ? A0 + .55 : A0 - .2, p: 1.12 }, ngay);
     // cắt tầng: nhìn gần như thẳng xuống, quay cho tòa nằm ngang trên màn rộng
-    const aa = A0, d0 = vua(w * (hep ? 1.55 : 1.6), h * (hep ? 2.1 : 1.6)), px = 2 * d0 * Math.tan(cam.fov * PI / 360) / box.clientHeight, sx = !hep && s.chon ? 150 * px : 0, sy = (hep ? s.chon ? 66 : -44 : 0) * px;
+    const aa = A0, d0 = vua(w * (hep ? 1.8 : 1.6), h * (hep ? 2.1 : 1.6)), px = 2 * d0 * Math.tan(cam.fov * PI / 360) / box.clientHeight, sx = !hep && s.chon ? 150 * px : hep ? -8 * px : 0, sy = (hep ? s.chon ? 66 : -44 : 0) * px;
     den({ x: o.c[0] + Math.cos(aa) * sx + Math.sin(aa) * sy, y: yS(+s.tang), z: o.c[1] - Math.sin(aa) * sx + Math.cos(aa) * sy, d: d0, a: aa, p: .24 }, ngay);
   }
   const ng = new Map; let dn = null, keo = false; const bat = () => S().b3;

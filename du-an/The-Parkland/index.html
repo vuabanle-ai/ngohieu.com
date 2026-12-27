@@ -159,7 +159,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 </style>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=1">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
 <style>
 #canhThe a[hidden]{display:none}#stage #tangNav{top:12px}#stage #tom .nn2{flex-wrap:wrap}#stage #tom .nn2 .ct{flex:1 0 100%;background:#e31b23;color:#fff}
 #cDq[hidden]{display:none}#stage>#tmh{position:absolute!important;top:62px!important;right:12px!important;z-index:6!important}
@@ -409,10 +409,10 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.pt
 <div id="zoom" class="one"><button id="zoomX" type="button">Đóng</button><button class="nv" id="zPrev" aria-label="Ảnh trước">‹</button><button class="nv" id="zNext" aria-label="Ảnh sau">›</button><img id="zoomImg" alt="Ảnh phóng to"></div>
 
 <script src="/assets/tim-thong-minh.js?v=2"></script>
-<script src="/assets/loc-can.js?v=7"></script>
+<script src="/assets/loc-can.js?v=8"></script>
 <script src="/assets/nhan-ngoai.js?v=10" data-phang=".plan"></script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=34';
+import { moTrang } from '/assets/trang-cc.js?v=35';
 // Sa bàn 3D: hinh-3d.json (tools/parkland_hinh_3d.py) đặt trên mặt bằng Vinhomes Ocean Park 2 (vinhomes-ocean-park-2/quanh/nen-cc.js)
 // cùng các tòa chung cư khác trong khu (quanh/toan-khu-3d.json, tools/ocp2_toan_khu_3d.py).
 const [Q0, MB] = await Promise.all([fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), fetch('mb/mb.json?v=2').then(r => r.json())]);
@@ -777,6 +777,6 @@ window.moCanPKL = ma => { if (!Q) return; hit = ma; show(ma.split('.')[0]); cons
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script>addEventListener('load', () => { const b = document.getElementById('tmh'); b && document.getElementById('stage').append(b) })</script>
 <script src="/assets/bo-cuc.js?v=8"></script>
-<script src="/assets/gon-dt.js?v=1" defer></script>
+<script src="/assets/gon-dt.js?v=2" defer></script>
 </body>
 </html>

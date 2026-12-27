@@ -87,7 +87,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=1">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/Masteri-Grand-Avenue/">
@@ -157,7 +157,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/+esm"}}</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=34';
+import { moTrang } from '/assets/trang-cc.js?v=35';
 // Khung căn: mặt bằng tầng điển hình tòa S2 chủ đầu tư (S1 đối xứng). Vị trí 2 tòa: tổng mặt bằng dự án trên bản đồ toàn khu Vinhomes Global Gate (tools/mga_hinh_3d.py).
 // Loại căn, diện tích, hướng, view: bảng tầng S1, S2 trong bảng hàng (mat-bang.json). Quỹ căn: quy-hang.json, tự cập nhật 5 phút/lần.
 const MB = await fetch('mat-bang.json?v=1').then(r => r.json());
@@ -178,7 +178,7 @@ window.MGA = await moTrang({ them: c => import('/du-an/Vinhomes-Global-Gate-Co-L
   b.onclick = () => { const k = window.MGA.S3() && window.MGA.S3().them(); if (!k) return; const on = !k.bat(); k.doi(on); b.textContent = on ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' } }
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
-<script src="/assets/loc-can.js?v=7"></script>
+<script src="/assets/loc-can.js?v=8"></script>
 <script src="/assets/nhan-ngoai.js?v=10"></script>
 <script type="module" src="bang.js?v=2"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="Masteri Grand Avenue"></script>
@@ -186,6 +186,6 @@ window.MGA = await moTrang({ them: c => import('/du-an/Vinhomes-Global-Gate-Co-L
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=8"></script>
-<script src="/assets/gon-dt.js?v=1" defer></script>
+<script src="/assets/gon-dt.js?v=2" defer></script>
 </body>
 </html>

@@ -95,7 +95,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
-<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=1">
+<link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
 <style id="tang-trai">/* cột tầng bên trái (anh Hiếu yêu cầu 23/12/2026) */#tang{left:10px!important;right:auto!important}#tangTt,#goi,#locBar,#theQ,#kim{left:80px!important}#tangTt,#goi,#locBar{max-width:calc(100% - 92px)!important}#theQ{width:min(300px,calc(100% - 92px))!important}@media(max-width:700px){#tang{left:8px!important}#tangTt,#goi,#locBar,#theQ,#kim{left:72px!important}#tangTt,#goi,#locBar{max-width:calc(100% - 82px)!important}#theQ{width:calc(100% - 82px)!important}}</style>
 <script src="/assets/sang-can.js?v=1" defer></script>
 <!-- SEO -->
@@ -290,7 +290,7 @@ function veGia() { const g = {}; for (const [m, v] of Object.entries(Q.cu)) if (
   $('giaTb').innerHTML = LOAI.filter(l => g[l[0]]).map(l => { const a = g[l[0]], p = a.map(x => x[0]), d = a.map(x => x[1]); return `<tr><th>${l[1]}</th><td>${a.length}</td><td>${tyF(Math.min(...p)).replace(' tỷ', '')} – ${tyF(Math.max(...p))}</td><td>${Math.round(Math.min(...d))} – ${Math.round(Math.max(...d))} triệu/m²</td></tr>` }).join('') }
 
 // ---- sa bàn 3D ----
-function veCotTang() { const ds = S3.toa ? [S3.toa] : Object.keys(K.toa); $('tang').hidden = false; const c = S3.cat && S3.cat.f; $('tangDs').innerHTML = `<button type="button" data-f="" aria-pressed="${!c}" style="font-size:12px">Cả tòa</button>` + [...K.toa[ds[0]].tang].reverse().map(t => { const n = ds.reduce((s, T) => s + dem(T, tangCo(T, t.f)) + dem(T, tangCo(T, t.f), 'check'), 0); return `<button type="button" data-f="${t.f}" aria-pressed="${c === t.f}" aria-label="Tầng ${s0(t.f)}${n ? `, ${n} căn còn hoặc cần check` : ''}">${s0(t.f)}${n ? `<i>${n}</i>` : ''}</button>` }).join('') }
+function veCotTang() { const ds = S3.toa ? [S3.toa] : Object.keys(K.toa); $('tang').hidden = false; const c = S3.cat && S3.cat.f; $('tangDs').innerHTML = `<button type="button" data-f="" aria-pressed="${!c}" style="font-size:12px">Cả tòa</button>` + [...K.toa[ds[0]].tang].reverse().map(t => { const n = ds.reduce((s, T) => s + dem(T, tangCo(T, t.f)) + dem(T, tangCo(T, t.f), 'check'), 0); return `<button type="button" data-f="${t.f}" aria-pressed="${c === t.f}" aria-label="Tầng ${s0(t.f)}${n ? `, ${n} căn còn hoặc cần check` : ''}">${s0(t.f)}${n ? `<i>${n}</i>` : Object.keys(Q.available).length ? '' : `<small class="sl">${ds.reduce((s, T) => s + ((tangCo(T, t.f) || {}).can || []).length, 0)}</small>`}</button>` }).join('') }
 function chon(T, f) { const cu = S3.toa; S3.xem(T, f); veCotTang(); $('bKhu').setAttribute('aria-pressed', false); document.querySelectorAll('#toaBar [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === (T || ''))); const x = $('tangTt'); x.hidden = !T && !f; $('goi').hidden = !!f; $('tip').style.display = 'none'; const cuon = () => { const b = document.querySelector('#tangDs [aria-pressed=true]'); if (b) $('tangDs').scrollTop = b.offsetTop - $('tangDs').clientHeight / 2 };
   if (!T) { if (f) { const n = t => dem(t, tangCo(t, f)), k = t => dem(t, tangCo(t, f), 'check'), a = n('A1') + n('B1'), b = k('A1') + k('B1'); x.innerHTML = `<b>Tầng ${s0(f)}</b> · B1 ${tangCo('B1', f).can.length} căn, A1 ${tangCo('A1', f).can.length} căn${a ? `, còn <b>${a}</b>` : ''}${b ? `, ${b} căn cần check` : ''}<span class="hd">. Chụm tay phóng to, hoặc chọn B1, A1</span>`; cuon(); track('xem_tang', { toa: 'B1-A1', tang: f }) } return }
   if (!f) { x.innerHTML = `<b>${toaTen(T)}</b> · 904 căn tầng 3 – 43. Chọn tầng bên phải để xem mặt bằng.`; return }
@@ -309,15 +309,15 @@ const doc = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Er
 Promise.all([doc('quy-hang.json'), doc('toa.json?v=2')]).then(([q, k]) => { Q = chuanQ(q); K = k; for (const T in K.toa) K.toa[T].tang.forEach(t => t.can.forEach(c => { CAN[`${T}-${t.f}-${c[0]}`] = Object.assign([...c], { f: t.f, T }) })); tomTat(); veLoai(); veBang(); veTang(); veGia(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); dung3d();
   setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n = chuanQ(n); tomTat(); veLoai(); veBang(); veTang(); veGia(); if (S3) { S3.capNhat(n); veCotTang() } }).catch(() => {}) }, 300000);
 }).catch(e => { console.error(e); $('gw').innerHTML = '<p class="note" style="padding:0 12px 10px">Chưa tải được quỹ căn. Anh chị tải lại trang giúp.</p>'; if ($('lo3')) $('lo3').textContent = 'Chưa tải được quỹ căn. Anh chị tải lại trang giúp.' });
-LocCan.tao({ khung: '#g3', can: () => Q ? LocCan.tuQuy(Q, m => CAN[m] ? { huong: K.toa[CAN[m].T].huong[CAN[m][1]] } : {}) : [], chon: m => mo(m), loc: t => S3 && S3.loc(t) });
+LocCan.tao({ khung: '#g3', can: () => Q && !Object.keys(Q.available).length && !Object.keys(Q.check).length ? Object.entries(CAN).map(([ma, c]) => ({ ma, ten: ma, tt: 'con', gia: null, dt: c[3], loai: c[2], tang: c.f, huong: K.toa[c.T].huong[c[1]] })) : Q ? LocCan.tuQuy(Q, m => CAN[m] ? { huong: K.toa[CAN[m].T].huong[CAN[m][1]] } : {}) : [], chon: m => mo(m), loc: t => S3 && S3.loc(t) });
 </script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tai-lieu.js?v=4" data-src="tai-lieu.json" defer></script>
 <script src="/assets/nut-tien-ich.js?v=14" defer></script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
-<script src="/assets/loc-can.js?v=7"></script>
+<script src="/assets/loc-can.js?v=8"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=8"></script>
-<script src="/assets/gon-dt.js?v=1" defer></script>
+<script src="/assets/gon-dt.js?v=2" defer></script>
 </body>
 </html>

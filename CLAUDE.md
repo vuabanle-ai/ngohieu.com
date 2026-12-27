@@ -444,3 +444,9 @@
 
 ## Phiếu tính giá tải về không ghi tên Ngô Hiếu, choduan.com (anh Hiếu yêu cầu 27/12/2026)
 - Mọi ảnh phiếu tính giá (hàm taiPtg, ptgPng, ptg.js) chỉ ghi ngày lập, không ghi tên người, tên web. Dự án mới làm vậy ngay từ đầu.
+
+## Điện thoại: thanh trái = tòa, tầng, số căn còn; thanh trên cùng = tiêu chí tìm căn (anh Hiếu yêu cầu 27/12/2026: "lưu ý cho anh với tất cả các dự án")
+- MỌI dự án, kể cả dự án mới. Hàng trên cùng sa bàn: các tiêu chí (Tòa, Mã căn, Tầng, Loại căn, Diện tích, Tài chính, Hướng) của `loc-can.js`, vuốt ngang, bấm mục nào mở mục đó; KHÔNG thu thành nút "Lọc căn". Mép trái: ô chọn tòa, dưới là cột tầng có số căn còn từng tầng ("Tầng·Còn"). Chưa chọn tòa mà trang không có cột tầng thì cột trái liệt kê tòa kèm số căn (`.gd-c`). KHÔNG đặt thanh cộng trừ tầng (− Tầng +) trên sa bàn.
+- Số "Còn" chỉ đếm căn đang bán trên bảng hàng. Chưa có bảng hàng thì ghi tổng số căn của tầng, đầu cột ghi "Căn" (thẻ `<small class="sl">`, chỉ hiện trên điện thoại), không gọi là "còn".
+- Dự án chưa có bảng hàng: `can` của LocCan.tao trả đủ căn theo mặt bằng, giá để null ("Hỏi giá"). Nhà thấp tầng có `form#srch` + quy-hang.json: gon-dt.js tự dựng thanh (`locThap`), nguồn khai ở data-quy, data-ma của tim-3-can-re.js.
+- Vị trí tính bằng biến CSS `--gd-loc`, `--gd-dau`, `--gd-tang` do gon-dt.js đặt; trang không ghi top cứng cho các khung này.

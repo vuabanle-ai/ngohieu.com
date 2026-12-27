@@ -7,6 +7,7 @@
        loc: tap => S3 && S3.loc(tap) });                         // tap: Set mã căn khớp, null là bỏ lọc (không bắt buộc)
      Thêm mục: them: ['toa', 'dt'] bật lọc theo Tòa (trường toa của căn) và Diện tích (trường dt); ô hẹp nhất mỗi mục: hep (px, mặc định 118).
    Căn chỉ biết dải tầng: truyền thêm tangTen ('10–19') để danh sách ghi đúng dải.
+   Điện thoại (html.gon-dt): không thu thành nút "Lọc căn" mà hiện một hàng tiêu chí trên cùng sa bàn, vuốt ngang; bấm mục nào mở đúng mục đó. LocCan.ds() trả danh sách căn đang nạp (gon-dt.js dùng đếm căn từng tòa).
    LC.dat({ loai: ['2PN'] }), LC.xoa(), LC.capNhat(), LC.tt. Mục nào bảng hàng không có số liệu thì tự ẩn. Không hiện tên đại lý. */
 window.LocCan = (() => {
   const bo = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
@@ -60,7 +61,13 @@ window.LocCan = (() => {
 .lc-kq{display:flex;align-items:center;gap:2px;margin:6px 0 0 auto;width:max-content;max-width:100%;height:38px;background:#1d2023;color:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.3);overflow:hidden}.lc-kq button{height:38px;min-height:0!important;border:0;background:none;color:#fff;font-weight:700;padding:0 12px}.lc-kq button+button{border-left:1px solid #555b61;font-weight:600;border-radius:0}.lc.mo .lc-kq{display:none}
 .lc.gon .lc-t{display:none}.lc:not(.gon) .lc-n{display:none}.lc.gon .lc-kq{height:38px}.lc.gon{display:flex;flex-direction:column;align-items:flex-end}.lc.trai.gon{align-items:flex-start}.lc.trai.gon .lc-kq{margin-left:0}
 .lc.mo{z-index:1002}
+.lc .ng{display:none}.lc.lc-hang .da{display:none}.lc.lc-hang .ng{display:inline}
+.lc.lc-hang .lc-n{display:none}.lc.lc-hang .lc-t{display:flex;gap:4px;width:100%;height:34px;background:none;box-shadow:none;border-radius:9px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}.lc.lc-hang .lc-t::-webkit-scrollbar{display:none}
+.lc.lc-hang .lc-o{flex:1 0 auto;height:34px;padding:0 15px 0 8px!important;background:rgba(255,255,255,.94);border-radius:9px;box-shadow:0 1px 4px rgba(0,0,0,.22)}.lc.lc-hang .lc-o+.lc-o:before{display:none}.lc.lc-hang .lc-o small{font-size:12px;font-weight:700;color:#1d2023}.lc.lc-hang .lc-o b{display:none}.lc.lc-hang .lc-o:after{right:6px;width:4px;height:4px;border-width:0 1.5px 1.5px 0}
+.lc.lc-hang .lc-o.co{background:#d0121a}.lc.lc-hang .lc-o.co small{display:none}.lc.lc-hang .lc-o.co b{display:block;font-size:12px;color:#fff;max-width:130px}.lc.lc-hang .lc-o.co:after{border-color:#fff}
+.lc.lc-hang .lc-kq{height:32px;margin:5px calc(54px - var(--gd-lp,46px)) 0 auto;font-size:12px}.lc.lc-hang .lc-kq button{height:32px;padding:0 9px;white-space:nowrap}html:not(.gon-dt) .lc.thap{display:none!important}
 @media(prefers-reduced-motion:no-preference){.lc-p{animation:lcm .14s ease-out}@keyframes lcm{from{opacity:0;transform:translateY(-4px)}}}`;
+  const NG = { tang: 'Tầng', huong: 'Hướng', view: 'View' }; let dsMoi = () => [];
   const KINH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
 
   function tao(o) {
@@ -103,7 +110,7 @@ window.LocCan = (() => {
     const chip = (k, ds, ten, f) => { const c = loc1(k); return `<div class="lc-c" data-k="${k}">${ds.map(x => `<button type="button" data-v="${esc(x)}" aria-pressed="${S[k].includes(x)}">${esc(ten(x))}<small>${c.filter(u => f(u, x)).length}</small></button>`).join('')}</div>` };
 
     function veThanh() { const m = dsMuc();
-      R.querySelector('.lc-t').innerHTML = m.map(([k, t]) => `<button type="button" class="lc-o ${k === 'gia' ? 'g' : k}${dung(k) ? ' co' : ''}" data-mo="${k}" aria-expanded="${mo === k}"><small>${t}</small><b>${esc(chu[k]())}</b></button>`).join('');
+      R.querySelector('.lc-t').innerHTML = m.map(([k, t]) => `<button type="button" class="lc-o ${k === 'gia' ? 'g' : k}${dung(k) ? ' co' : ''}" data-mo="${k}" aria-expanded="${mo === k}"><small><span class="da">${t}</span><span class="ng">${NG[k] || t}</span></small><b>${esc(chu[k]())}</b></button>`).join('');
       const n = m.filter(([k]) => dung(k)).length; R.querySelector('.lc-n').innerHTML = `${KINH}Lọc căn${n ? `<i>${n}</i>` : ''}`; R.querySelector('.lc-n').setAttribute('aria-expanded', !!mo);
       const q = R.querySelector('.lc-kq'); q.hidden = !co(); if (co()) q.innerHTML = `<button type="button" data-mo="ds">${kq.length ? `${kq.length} căn khớp` : 'Không có căn khớp'}</button><button type="button" data-xoa>Xóa lọc</button>` }
     const mucO = (k, t) => `<div class="lc-m" data-m="${k}"><h5>${t}<span>${k === 'ma' || !dung(k) && k !== 'gia' && k !== 'dt' ? '' : esc(k === 'loai' || k === 'toa' || k === 'huong' || k === 'view' ? '' : chu[k]())}</span></h5>${than[k]()}</div>`;
@@ -139,7 +146,8 @@ window.LocCan = (() => {
 
     /* ---- tìm chỗ trống phía trên sa bàn, né các nút đang có ---- */
     let cheO = '';
-    function xep() { if (R.hidden) return; const K = khung.getBoundingClientRect(), W = K.width; if (!W) return; const bo2 = /^(lb|nhan|vach|lc|bc-tom|nn|nhan3|tip)/;
+    function xep() { if (R.hidden) return; const hg = document.documentElement.classList.contains('gon-dt'); R.classList.toggle('lc-hang', hg);
+      if (hg) { gon = true; R.classList.add('gon'); if (cheO !== 'hang') { cheO = 'hang'; R.style.top = R.style.right = R.style.width = ''; if (mo) veP() } return } const K = khung.getBoundingClientRect(), W = K.width; if (!W) return; const bo2 = /^(lb|nhan|vach|lc|bc-tom|nn|nhan3|tip)/;
       const V = [], quet = (e, trong) => { if (e === R || e.tagName === 'CANVAS' || e.tagName === 'svg' || bo2.test(e.className || '') || bo2.test(e.id || '') || (o.boQua && e.matches(o.boQua))) return; const q = e.getBoundingClientRect(), c = getComputedStyle(e); if (!q.width || !q.height || c.display === 'none' || c.visibility === 'hidden' || (!trong && c.position !== 'absolute' && c.position !== 'fixed')) return;
         if ((q.width > W * .97 && q.height > K.height * .6) || (q.width > W * .6 && e.children.length && q.height < 140)) return void [...e.children].forEach(x => quet(x, q.height < 140)); V.push([q.left - K.left, q.top - K.top, q.right - K.left, q.bottom - K.top]) };
       [...khung.children].forEach(quet); const tm = document.getElementById('tmh'); if (tm && tm.parentNode !== khung) { const q = tm.getBoundingClientRect(); V.push([q.left - K.left, q.top - K.top, q.right - K.left, q.bottom - K.top]) }
@@ -153,12 +161,13 @@ window.LocCan = (() => {
       const b = mo === 'ds' ? null : R.querySelector(`.lc-t [data-mo="${mo}"]`); if (b) { const w = 340, x = Math.min(b.offsetLeft, q.width - w); P.style.right = ''; P.style.left = Math.max(x, 10 - (q.left - K.left)) + 'px' } }
     let hen = 0; const henXep = () => { clearTimeout(hen); hen = setTimeout(xep, 60) };
 
-    function capNhat() { const doi = nap(); const it = DS.length < (o.it || 5); if (R.hidden !== it) { R.hidden = it; cheO = '' } if (it) return; if (doi && !mo) { apDung() } henXep() }
+    function capNhat() { const doi = nap(); const it = DS.length < (document.documentElement.classList.contains('gon-dt') ? 1 : o.it || 5); if (R.hidden !== it) { R.hidden = it; cheO = '' } if (it) return; if (doi && !mo) { apDung() } henXep() }
+    dsMoi = () => DS; if (o.lop) R.classList.add(o.lop); addEventListener('resize', () => { capNhat(); henXep() });
     khung.append(R); new ResizeObserver(henXep).observe(khung); [0, 400, 1500, 4000].forEach(t => setTimeout(capNhat, t)); setInterval(() => { if (!document.hidden && !mo) capNhat() }, 60000);
     new MutationObserver(m => { if (m.some(x => !R.contains(x.target) && [...x.addedNodes, ...x.removedNodes].some(n => n.nodeType === 1 && n !== R && !bo3.test(n.className || '')))) henXep() }).observe(khung, { childList: true }); document.addEventListener('fullscreenchange', henXep); addEventListener('click', () => setTimeout(henXep, 320));
     const bo3 = /^(lb|nhan|nh\b|nn)/;
     document.fonts && document.fonts.ready.then(henXep);
     return { el: R, tt: S, capNhat, xoa, get kq() { return kq }, get co() { return co() }, dat(x) { nap(); Object.assign(S, x); apDung(); veP() } };
   }
-  return { tao, tuQuy, loaiChuan, huongMa, tangSo, tenLoai };
+  return { tao, ds: () => dsMoi(), tuQuy, loaiChuan, huongMa, tangSo, tenLoai };
 })();

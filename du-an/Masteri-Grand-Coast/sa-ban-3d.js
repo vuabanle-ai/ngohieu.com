@@ -121,7 +121,7 @@ export function dung3D({ box, MB, HB, QH = [], DAT, MAU, S, tinh, maCan, nhomT, 
     const s = S(), o = TOA[s.nhin], hep = box.clientWidth < 700; if (!o) return den(s.nhin === 'all' ? QH.length ? hep ? { x: 90, y: 20, z: 120, d: vua(700, 1000), a: -1.12, p: .86 } : { x: 62, y: 40, z: 100, d: vua(1180, 500), a: 0, p: .98 } : hep ? { x: -20, y: 30, z: 0, d: vua(330, 540), a: -1.12, p: .96 } : { x: 14, y: 62, z: 20, d: vua(640, 260), a: -.12, p: 1.19 } : { x: s.nhin === 'W' ? -140 : 185, y: hep ? 32 : 52, z: 10, d: vua(hep ? 270 : 370, 205), a: s.nhin === 'W' ? -.3 : .3, p: 1.17 }, ngay);
     const [w, h] = o.rong; if (!s.cat) return den({ x: o.c[0], y: 45, z: o.c[1], d: vua(hep ? 92 : 130, hep ? 165 : 132), a: o.k[0] === 'L' ? .42 : -.55, p: 1.12 }, ngay);
     // điện thoại: tòa Z nằm ngang cho vừa; dời tâm để mặt bằng không nằm dưới nút và thẻ căn
-    const ngang = hep && o.k[0] === 'Z', a = ngang ? PI / 2 : 0, [rx, ry] = ngang ? [h, w] : [w, h], d = vua(rx * (hep ? 1.42 : 1.5), ry * (hep ? 1.9 : o.k[0] === 'L' ? 1.75 : 1.42)), px = 2 * d * Math.tan(cam.fov * PI / 360) / box.clientHeight, sx = !hep && s.chon ? 150 * px : 0, sy = (hep ? s.chon ? 66 : -44 : 0) * px;
+    const ngang = hep && o.k[0] === 'Z', a = ngang ? PI / 2 : 0, [rx, ry] = ngang ? [h, w] : [w, h], d = vua(rx * (hep ? 1.65 : 1.5), ry * (hep ? 1.9 : o.k[0] === 'L' ? 1.75 : 1.42)), px = 2 * d * Math.tan(cam.fov * PI / 360) / box.clientHeight, sx = !hep && s.chon ? 150 * px : hep ? -8 * px : 0, sy = (hep ? s.chon ? 66 : -44 : 0) * px;
     den({ x: o.c[0] + Math.cos(a) * sx + Math.sin(a) * sy, y: yS(+s.tang), z: o.c[1] - Math.sin(a) * sx + Math.cos(a) * sy, d, a, p: .24 }, ngay);
   }
   const ng = new Map; let dn = null, keo = false; const bat = () => S().b3;
