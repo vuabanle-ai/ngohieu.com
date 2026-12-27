@@ -436,3 +436,7 @@
 
 ## Thẻ dự án cao bằng nhau (anh Hiếu yêu cầu 27/12/2026: "các dự án kích thước giống nhau, thu gọn lại, đừng để khoảng trống")
 - Trang chủ và trang Dự án nạp `assets/the-deu.css` + `assets/the-deu.js`: khối chữ mọi thẻ cao cố định, thẻ nhiều chữ (chủ đầu tư, tên gọi khác, địa chỉ dài) tự thu nhỏ chữ cho vừa. KHÔNG để thẻ dài kéo cao cả hàng. Dự án mới nên khai `dev`, `goi`, `area` ngắn gọn. Sửa hai tệp này thì tăng `?v=` ở hai trang.
+
+## Chọn một căn: căn đó sáng, căn khác tối (anh Hiếu yêu cầu 27/12/2026)
+- Masteri Grand Coast: bấm một căn thì căn đó giữ sáng, viền đỏ; mặt sàn và nhãn các căn khác tối đi nhưng vẫn đọc được mã, diện tích, giá. Đóng thẻ căn thì sáng lại hết. Chỉ khi CHỌN một căn, không áp dụng khi lọc nhiều căn.
+- loc-can.js v7 (mọi dự án): lọc còn đúng một căn thì nút ghi "Mở căn <mã>" và mở thẳng căn đó trên sa bàn, không qua danh sách.
