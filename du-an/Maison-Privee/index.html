@@ -115,6 +115,13 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 .vsw button.on{background:var(--mr);color:#fff}
 #g3{position:relative;height:84vh;min-height:520px;border-radius:12px;overflow:hidden;background:linear-gradient(#bcd6ee,#eef3ea);touch-action:none}
 #g3 canvas{display:block;width:100%;height:100%}
+/* Phối cảnh dự án giữa khu Ciputra: phủ kín sa bàn, luôn giữ hai tòa trong khung */
+.pcC{position:absolute;inset:0;z-index:2;overflow:hidden;background:#d9c7ae;container-type:size}.pcC[hidden]{display:none!important}
+.pcB{--w:max(100cqw,160cqh);position:absolute;width:var(--w);aspect-ratio:1.6;left:clamp(100cqw - var(--w),50cqw - var(--w)*.645,0px);top:calc((100cqh - var(--w)/1.6)*.6)}
+.pcB img{display:block;width:100%;height:100%;background:url(pc/02-toan-canh-ciputra-nho.webp?v=20261216) center/cover}
+.pcB b{position:absolute;transform:translate(-50%,-50%);background:rgba(20,22,26,.72);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}.pcB b.chinh{background:var(--mr);font-size:15px;font-weight:800;padding:6px 14px}
+.pcX{position:absolute;right:12px;bottom:12px;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--mr);color:#fff;font-weight:800;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
+#g3.pc .c3r,#g3.pc .lc,#g3.pc .h3,#g3.pc .gd-c{display:none!important}@container (max-aspect-ratio:1/1){.pcB b:not(.chinh){display:none}}@media(max-width:700px){.pcB b{font-size:11px;padding:3px 8px}.pcB b.chinh{font-size:13px}}
 .tip{position:absolute;pointer-events:none;background:rgba(20,22,26,.9);color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-115%);display:none;z-index:2}
 .tip b{font-size:14px}
 #g3 .c3{background:none;position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}
@@ -163,7 +170,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 </header>
 
 <div class="bc-san" id="sanKhau">
-<div id="g3" aria-label="Sa bàn 3D Maison Privée"><div class="c3" id="c3"><button data-m="all" class="on">Cả 2 tòa</button><button data-m="M">Tòa M</button><button data-m="P">Tòa P</button><button data-m="con">Chỉ căn còn hàng</button><button type="button" id="gocTI" style="background:#115544;color:#fff">Chân đế & tiện ích</button><button type="button" id="gocAll">Toàn cảnh</button><button type="button" id="gocSong" style="background:#1d6fa5;color:#fff">View sông Hồng</button><button type="button" id="gocRong">Toàn vùng Ciputra</button></div><div class="g3top"><a class="home" href="/" title="Về trang chủ choduan.com" aria-label="Về trang chủ"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></a><span class="bd"><b>Maison Privée</b><span>Ciputra · Sa bàn 3D</span></span><button type="button" data-go="tabs">Bảng tầng & giá</button><button type="button" data-go="mapin">Mặt bằng</button><button type="button" data-go="taiLieu">Hình ảnh</button><button type="button" data-go="taiLieu" data-cs="1">Chính sách BH</button><span class="sp"></span></div><button type="button" class="fsb" id="fsb">⛶ Xem sa bàn 3D toàn màn hình</button><div class="h3">Đặt trên ảnh vệ tinh khu đô thị Ciputra · kéo để xoay, cuộn / chụm để phóng to · bấm căn xem chi tiết</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="2" max="35" value="35" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
+<div id="g3" aria-label="Sa bàn 3D Maison Privée"><div class="c3" id="c3"><button data-m="all" class="on">Cả 2 tòa</button><button data-m="M">Tòa M</button><button data-m="P">Tòa P</button><button data-m="con">Chỉ căn còn hàng</button><button type="button" id="gocTI" style="background:#115544;color:#fff">Chân đế & tiện ích</button><button type="button" id="pcNut" style="background:#8a5a2b;color:#fff">Phối cảnh Ciputra</button><button type="button" id="gocAll">Toàn cảnh</button><button type="button" id="gocSong" style="background:#1d6fa5;color:#fff">View sông Hồng</button><button type="button" id="gocRong">Toàn vùng Ciputra</button></div><div class="g3top"><a class="home" href="/" title="Về trang chủ choduan.com" aria-label="Về trang chủ"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></a><span class="bd"><b>Maison Privée</b><span>Ciputra · Sa bàn 3D</span></span><button type="button" data-go="tabs">Bảng tầng & giá</button><button type="button" data-go="mapin">Mặt bằng</button><button type="button" data-go="taiLieu">Hình ảnh</button><button type="button" data-go="taiLieu" data-cs="1">Chính sách BH</button><span class="sp"></span></div><div class="pcC" id="pcC" hidden role="img" aria-label="Phối cảnh Maison Privée giữa khu đô thị Ciputra, nhìn ra sông Hồng"><div class="pcB"><img alt="Phối cảnh hai tòa Maison Privée giữa khu đô thị Ciputra, phía sau là sông Hồng" data-src="pc/02-toan-canh-ciputra.jpg?v=20261216"><b class="chinh" style="left:64.5%;top:21%">Maison Privée</b><b style="left:29%;top:36%">Sông Hồng</b><b style="left:45%;top:60%">Hồ và công viên Ciputra</b><b style="left:47%;top:81%">Nguyễn Văn Huyên · Vành đai 2.5</b></div><button type="button" class="pcX">Mở sa bàn 3D ›</button></div><button type="button" class="fsb" id="fsb">⛶ Xem sa bàn 3D toàn màn hình</button><div class="h3">Đặt trên ảnh vệ tinh khu đô thị Ciputra · kéo để xoay, cuộn / chụm để phóng to · bấm căn xem chi tiết</div><div class="tip" id="tip"></div><div class="c3r"><span>Cắt đến tầng</span><input type="range" id="cut" min="2" max="35" value="35" aria-label="Cắt tòa đến tầng"><span id="cutv">35</span></div></div>
 </div>
 <nav class="bc-thanh" id="bcThanh" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <main class="bc-tt wrap">
@@ -466,6 +473,8 @@ const RM = { 1: [412, 836, 498, 916], 2: [330, 836, 412, 916], 3: [245, 836, 330
 const RP = { 1: [362, 262, 508, 368], 2: [220, 262, 362, 368], 3: [275, 145, 420, 248], 4: [420, 145, 565, 248], 5: [583, 145, 685, 308], 6: [583, 308, 685, 470] };
 const CORE = { M: [452, 742, 532, 836], P: [508, 248, 583, 368] };
 const GW = 760, GH = 1061, SC = 0.085, FH = 3.3, HEX = { '2': 0xf4f1ea, '3': 0xcdbfcb, '4': 0xc9d3cf, dp: 0xd39a5f, ph: 0xe2d58c };
+// góc nhìn đầu như phối cảnh chủ đầu tư: từ Vành đai 2.5 nhìn qua hai tòa ra sông Hồng
+const GOC0 = [[-275, 112, 122], [0, 50, 0]];
 let T3 = null, vw = '3d', mode3 = 'all';
 const rectOf = u => { const R = u.toa === 'M' ? RM : RP; let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9;
  for (let k = u.p; k < u.p + u.w; k++) { const r = R[k]; if (!r) continue; x0 = Math.min(x0, r[0]); z0 = Math.min(z0, r[1]); x1 = Math.max(x1, r[2]); z1 = Math.max(z1, r[3]) } return [x0, z0, x1, z1] };
@@ -475,8 +484,8 @@ async function init3d() {
  const box = $('g3'), W = () => box.clientWidth, H = () => box.clientHeight;
  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); box.prepend(r.domElement);
  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, W() / H(), 1, 30000);
- cam.position.set(185, 150, 265);
- const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 3600; ctl.target.set(0, 52, 0);
+ cam.position.set(...GOC0[0]);
+ const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .49; ctl.minDistance = 30; ctl.maxDistance = 3600; ctl.target.set(...GOC0[1]);
  scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 1.5));
  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-80, 180, 120); scene.add(sun);
  // mặt đất: tổng mặt bằng cảnh quan của CĐT
@@ -688,10 +697,14 @@ document.addEventListener('click', e => {
  if (e.target.closest('#chips button') || e.target.closest('#tabs button') || e.target.closest('button.hs')) setTimeout(paint3d);
 });
 const goc = (cut, p, t) => { if (!T3) return; $('cut').value = cut; $('cutv').textContent = String(cut).padStart(2, '0'); T3.cam.position.set(...p); T3.ctl.target.set(...t); paint3d() };
+// Phối cảnh dự án giữa Ciputra: bấm nút xem nào khác thì tự về 3D
+const pcMo = on => { const p = $('pcC'), i = p.querySelector('img'); if (on && !i.src) i.src = i.dataset.src; p.hidden = !on; $('g3').classList.toggle('pc', on); $('pcNut').textContent = on ? 'Về sa bàn 3D' : 'Phối cảnh Ciputra' };
+$('c3').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'pcNut') { e.stopPropagation(); const on = $('pcC').hidden; pcMo(on); if (on) track('xem_phoi_canh', {}) } else pcMo(false) }, true);
+$('pcC').onclick = e => { if (e.target.closest('.pcX')) { e.stopPropagation(); pcMo(false) } };
 $('gocTI').onclick = e => { e.stopPropagation(); goc(3, [55, 38, 75], [0, 2, 6]); track('xem_tien_ich', {}) };
 $('gocSong').onclick = e => { e.stopPropagation(); goc(35, [-230, 200, 380], [250, 75, -520]); track('xem_song_hong', {}) };
 $('gocRong').onclick = e => { e.stopPropagation(); goc(35, [-900, 1500, 1900], [900, 0, -300]) };
-$('gocAll').onclick = e => { e.stopPropagation(); goc(35, [185, 150, 265], [0, 52, 0]) };
+$('gocAll').onclick = e => { e.stopPropagation(); goc(35, ...GOC0) };
 // Phóng to sa bàn 3D: toàn màn hình (Esc để thoát); trên máy tính thêm chế độ khung rộng hết trang
 const fsSet = on => { const g = $('g3'); g.classList.toggle('full', on); $('fsb').textContent = on ? '☰ Bảng tầng & thông tin' : '⛶ Xem sa bàn 3D toàn màn hình'; document.body.style.overflow = on ? 'hidden' : ''; if (T3) setTimeout(() => window.dispatchEvent(new Event('resize')), 50) };
 $('fsb').onclick = e => { e.stopPropagation(); const on = !$('g3').classList.contains('full');

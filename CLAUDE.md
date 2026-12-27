@@ -457,3 +457,8 @@
 - trang-cc.js (v35) đã bỏ hẳn việc mở `#mbt` (khung chỉ còn giữ ảnh cho nút "Bản vẽ gốc"); tầng không có căn chỉ hiện một dòng `#tangTin` rồi tự tắt sau 5 giây. Đừng mở lại. Mục này thay mọi câu cũ trong tệp nói "tầng chưa ốp vẫn hiện bảng", "bảng bên trái/phải hiện từng căn".
 - Trang tự viết sa bàn cũng theo mục này: Noble Crystal Long Biên (nút "Bản vẽ gốc"), Alumi (du-an/Alluvia-City/sa-ban.js: cột tầng có cả trên điện thoại; `#bh.gon` = chọn tầng, bảng ẩn; `#bh.mot` = chỉ thẻ một căn; bảng đủ chỉ mở bằng nút "Bảng hàng Alumi"). Còn lại: Capital Square tòa C1 chưa có mặt bằng chủ đầu tư nên tạm giữ bảng, có bản vẽ thì ốp lên sàn rồi bỏ.
 - three.js: raycaster KHÔNG tự bỏ khối `visible = false`, phải lọc `h.object.visible`, nếu không tầng đã ẩn chặn ngón tay bấm căn.
+
+## Maison Privée: phối cảnh giữa khu Ciputra (anh Hiếu yêu cầu 27/12/2026)
+- Sa bàn có nút "Phối cảnh Ciputra" (`#pcC`, `pcMo`): ảnh pc/02-toan-canh-ciputra.jpg phủ kín, luôn giữ hai tòa trong khung; bấm nút xem khác thì về 3D. Góc 3D đầu tiên `GOC0` lấy theo đúng ảnh này (P bên trái, M bên phải). Nền vệ tinh vẽ theo renderOrder, không ghi chiều sâu (tránh chớp sọc).
+- Drive "DHD - MAISON PRIVÉE" có 2 ảnh toàn khu rất đẹp: "Map 26.8.png" (mục 7) và "Tiện ích Ngoại Khu" (mục 10, mặt bằng toàn Ciputra nhìn thẳng từ trên, trải nền sa bàn được) nhưng in chìm logo Diamond Holdings, NEXME khắp ảnh nên CHƯA đăng. Có bản gốc không logo thì trải "Tiện ích Ngoại Khu" làm nền 3D.
+- Quỹ căn lấy từ phiếu tính giá trong mục 12. PTG của thư mục này, đọc bằng tay (chưa có bảng hàng đại lý).
