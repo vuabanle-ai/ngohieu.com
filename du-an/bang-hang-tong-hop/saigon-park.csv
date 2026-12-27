@@ -240,7 +240,7 @@ TL12-129,Còn hàng,Liền kề,,50,159.3,Thô,,5950165239,KHP,,
 TL12-135,Còn hàng,Liền kề xẻ khe,,80,149.6,Thô,TÂY BẮC,7547492876,Minh Minh,Độc quyền Minh Minh,
 TL12-136,Còn hàng,Liền kề,,70,246.7,Thô,,8283742480,KHP,,
 TL12-147,Còn hàng,Liền kề,,50,159.3,Thô,,5950165239,KHP,,
-TL12-158,Còn hàng,Liền kề,,70,246.7,Thô,,8283742480,KHP,,
+TL12-158,Còn hàng,Liền kề,,70,246.7,Thô,,8283742480,"KHP, QTC",,
 TL12-160,Còn hàng,Liền kề,,70,246.7,Thô,,8340311088,KHP,,
 TL12-162,Còn hàng,Liền kề,,70,246.7,Thô,,8396879692,KHP,,
 TL12-24,Còn hàng,Liền kề,,70,246.7,Thô,,8129584299,KHP,,
@@ -260,7 +260,6 @@ TL12-66,Còn hàng,Liền kề,,70,246.7,Thô,,8186259050,KHP,,
 TL12-79,Còn hàng,Liền kề góc,,72,198.1,Thô,,10380761751,KHP,,
 TL12-87,Còn hàng,Liền kề,,50,159.30,Thô,,6169922413,Đông Tây Land,,
 TL12-89,Còn hàng,Liền kề,,50,159.3,Thô,,6129025966,"KHP, Newstarland",Độc quyền Newstarland,
-TL12-91,Còn hàng,Liền kề,,80,149.6,Thô,,7678361507,QTC,,
 TL12-95,Còn hàng,Liền kề,,50,159.3,Thô,,6030977602,KHP,,
 TL12-97,Còn hàng,Liền kề,,50,159.3,Thô,,6129025966,"KHP, Newstarland",Độc quyền Newstarland,
 TL12-99,Còn hàng,Liền kề,,50,148.1,Thô,,5918952980,KHP,,
@@ -470,7 +469,6 @@ TL9-05,Còn hàng,Liền kề,,50,145.3,Thô,,6437157137,"KHP, Ngọc Phương �
 TL9-105,Còn hàng,Liền kề,,50,145.3,Thô,,5850540675,KHP,,
 TL9-108,Còn hàng,Liền kề xẻ khe,,112,225.4,Thô,Đông,10406415548,KHP,,
 TL9-111,Còn hàng,Liền kề,,50,145.3,Thô,,5850540675,KHP,,
-TL9-13,Còn hàng,Liền kề,,50,145.3,Thô,Tây,5987296017,VSR,Độc quyền VSR,
 TL9-21,Còn hàng,Liền kề xẻ khe,,80,145.4,Thô,Tây,7584028735,KHP,,
 TL9-41,Còn hàng,Liền kề góc,,57,174.3,Thô,,8147144647,KHP,,
 TL9-47,Còn hàng,Liền kề,,50,145.3,Thô,,6012165266,KHP,,
@@ -812,6 +810,7 @@ TL12-38,Đã bán,Liền kề,,70,246.7,Thô,,8406627030,,đại lý bôi đỏ 
 TL12-48,Đã bán,Liền kề,,70,246.7,Thô,,8406627030,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 TL12-49,Đã bán,Liền kề,,50,159.3,Thô,,6194061884,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 TL12-76,Đã bán,Liền kề,,70,249.5,Thô,,8377607963,,đại lý bôi đỏ / ghi đã bán: VSR,25/12/2026
+TL12-91,Đã bán,Liền kề,,80,,Thô,,7678361507,,không còn trên bảng hàng đại lý,27/12/2026
 TL12A-01,Đã bán,Liền kề,,57,,Thô,,11536864208,,đại lý bôi đỏ / ghi đã bán: BAM Group,16/12/2026
 TL12A-07,Đã bán,Liền kề,,50,,Thô,,6531112079,,không còn trên bảng hàng đại lý,21/12/2026
 TL12A-101,Đã bán,Liền kề,,50,,Thô,,6191389912,,không còn trên bảng hàng đại lý,21/12/2026
@@ -955,6 +954,7 @@ TL9-106,Đã bán,Liền kề,,70,225.3,Thô,,8500155916,,đại lý bôi đỏ 
 TL9-107,Đã bán,Liền kề,,80,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL9-118,Đã bán,Liền kề,,70,225.30,Thô,,8935297369,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL9-120,Đã bán,Liền kề,,70,225.30,Thô,,8997460404,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
+TL9-13,Đã bán,Liền kề,,50,145.3,Thô,,5987296017,,đại lý bôi đỏ / ghi đã bán: VSR,27/12/2026
 TL9-17,Đã bán,Liền kề,,50,145.30,Thô,,6028192463,,đại lý bôi đỏ / ghi đã bán: Đông Tây Land,16/12/2026
 TL9-45,Đã bán,Liền kề,,50,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL9-51,Đã bán,Liền kề,,50,145.3,Thô,,5931352971,,đại lý bôi đỏ / ghi đã bán: VSR,17/12/2026
