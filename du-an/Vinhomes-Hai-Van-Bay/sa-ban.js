@@ -22,7 +22,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=14`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=15`).then(r => r.json()),
   Promise.all(['quy-hang.json', 'quy-hang-vinh-may.json', 'quy-hang-bach-van.json'].map(f => fetch(f + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})))).then(([a, b, c]) => ({ updated: a.updated, available: { ...a.available, ...b.available, ...c.available }, check: { ...a.check, ...b.check, ...c.check }, sold: { ...a.sold, ...b.sold, ...c.sold } }))
 ]);
 const W = data.meta.w, H = data.meta.h;
@@ -244,7 +244,7 @@ for (const L of lots) {
   for (let i = 0; i < P.length; i++) { const [x1, z1] = P[i], [x2, z2] = P[(i + 1) % P.length]; if ((x1 - ax) * (x2 - ax) <= 0 && x1 !== x2) tz = Math.min(tz, z1 + (z2 - z1) * (ax - x1) / (x2 - x1)) }
   if (!isFinite(tz)) tz = L.ax.cz;
   tz = Math.min(L.ax.cz, tz + .6);   // lùi vào trong lô một chút
-  badges.push({ sp, L, gia, x: ax, top: tz, bw: Math.max(3.2, Math.min(9, Math.min(L.ax.wid, L.ax.len) * .96)) });   // biển rộng bằng mặt tiền căn
+  badges.push({ sp, L, gia, x: ax, top: tz, bw: Math.max(3.2, Math.min(9, Math.min(L.ax.wid, L.ax.len) * .86)) });   // biển rộng bằng mặt tiền căn
 }
 badges.sort((a, b) => a.gia - b.gia);
 function placeBadges() {
@@ -259,7 +259,7 @@ function placeBadges() {
       pv.set(b.x, .6, b.top).project(camera);
       const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh - hpx / 2;
       if (x < -wpx || x > cw + wpx || y < -hpx || y > chh + hpx) vis = false;
-      else if (kept.some(([kx, ky, kw, kh]) => Math.abs(kx - x) < (wpx + kw) / 2 + 1 && Math.abs(ky - y) < (hpx + kh) / 2 + 1)) vis = false;
+      else if (kept.some(([kx, ky, kw, kh]) => Math.abs(kx - x) < (wpx + kw) / 2 - 1 && Math.abs(ky - y) < (hpx + kh) / 2 - 1)) vis = false;
       else kept.push([x, y, wpx, hpx]);
     }
     b.sp.visible = vis; if (!vis) continue;
