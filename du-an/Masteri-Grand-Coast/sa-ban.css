@@ -97,6 +97,3 @@ header.top #nutKhu{margin-left:0}
 /* 8 tòa Lumière SpringBay, Lumière Ocean Crest quanh hồ (quanh/quanh.json) */
 .lb3.q{background:#1d2023d9;color:#fff;font-size:12px;padding:3px 8px}.lb3.t{z-index:2}.lb3.da{z-index:1;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;text-decoration:none}a.lb3.da{pointer-events:auto}a.lb3.da::after{content:' ›';color:var(--mr)}
 @media(max-width:700px){.lb3.q{display:none!important}.lb3.da{font-size:12px;padding:4px 8px}}
-/* đang chọn một căn: căn đó sáng, căn khác tối; nhãn căn khác vẫn đọc được */
-.can.toi,.can.anh.toi{fill:rgba(14,18,24,.62)!important}.can.anh.toi:hover{fill:rgba(14,18,24,.4)!important}.can.anh.chon{fill:transparent!important}
-#khung.co-chon .nn:not(.on){filter:brightness(.62)}#khung.co-chon .nn.on{box-shadow:0 0 0 3px #fff,0 3px 14px #000a}

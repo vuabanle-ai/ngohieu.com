@@ -233,6 +233,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Gamuda Central Park", "alternateName": ["Gamuda City Yên Sở"], "description": "Căn hộ Gamuda Central Park tháp Brighton, Yên Sở: 928 căn Studio đến 3PN, bảng giá tham khảo, mặt bằng tầng, chính sách.", "image": "https://choduan.com/assets/hero.jpg", "url": "https://choduan.com/du-an/Gamuda-Central-Park/", "address": {"@type": "PostalAddress", "addressLocality": "Gamuda City, P. Yên Sở, Hà Nội", "addressCountry": "VN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Gamuda Central Park", "item": "https://choduan.com/du-an/Gamuda-Central-Park/"}]}</script>
 <!-- /SEO -->
+<script src="/assets/sang-can.js?v=1" defer></script>
 </head>
 <body class="bc bc-e">
 <header class="top">
@@ -568,7 +569,7 @@ function openCard(id) {
  $('cZalo').href = 'https://zalo.me/0914669669';
  $('card').classList.add('show'); V3 && V3.mark(id);
 }
-const closeCard = () => { $('card').classList.remove('show'); V3 && V3.mark(null); };
+const closeCard = () => { $('card').classList.remove('show') };
 $('cardX').onclick = $('cClose').onclick = closeCard;
 $('card').onclick = e => { if (e.target.id === 'card') closeCard(); };
 $('cPl').onclick = e => { const p = e.target.closest('polygon[data-ma]'); if (p) openCard(p.dataset.ma); };
@@ -989,6 +990,7 @@ fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()
  const meshes = [];
  ALL.forEach((u, i) => { const m = sh(new THREE.Mesh(geo[u.w + u.c], [capM, FAC[(i * 7 + u.c.charCodeAt(1)) % FAC.length]])); m.position.y = yOf(u.f); m.userData = { id: u.id, lv: LEVELS.indexOf(u.f), fac: m.material }; scene.add(m); meshes.push(m); });
  let CUT = LEVELS.length - 1, MARK = null, HOV = null, MODE = 'pc';
+ window.SangCan?.ba(renderer.domElement, cam, () => { const m = MARK && meshes.find(x => x.userData.id === MARK); return m && m.userData.lv <= CUT ? [m] : null }, { bo: () => V3.mark(null) });
  // tô căn có hàng ngay trên bản vẽ mặt bằng khi cắt tầng
  const OV = new THREE.Group(); scene.add(OV); window.SB_OV = OV;
  const ovMat = { con: new THREE.MeshBasicMaterial({ color: 0x16a34a, transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide }), dai: new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide }), giu: new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide }), dq: new THREE.MeshBasicMaterial({ color: 0xb3121c, transparent: true, opacity: .45, depthWrite: false, side: THREE.DoubleSide }) };

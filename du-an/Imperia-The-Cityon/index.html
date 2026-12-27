@@ -159,6 +159,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "The CityOn - Imperia Ocean City", "alternateName": ["Imperia The CityOn", "The CityOn"], "description": "Bảng giá căn hộ The CityOn Imperia Ocean City (MIK, Ocean Park 3): tòa A2 601 căn Studio đến Penthouse, bảng tầng, mặt bằng.", "image": "https://choduan.com/du-an/Imperia-The-Cityon/anh-the-cityon.jpg", "url": "https://choduan.com/du-an/Imperia-The-Cityon/", "address": {"@type": "PostalAddress", "addressLocality": "Vinhomes Ocean Park 3, Văn Giang, Hưng Yên", "addressCountry": "VN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The CityOn", "item": "https://choduan.com/du-an/Imperia-The-Cityon/"}]}</script>
 <!-- /SEO -->
+<script src="/assets/sang-can.js?v=1" defer></script>
 </head>
 <body class="bc bc-e">
 <header class="top">
@@ -433,7 +434,8 @@ function show(k) {
  drawMap(); drawDq(); drawChips(); drawGrid();
 }
 
-function open(ma) {
+let sangMa = null;   // căn đang chọn trên sa bàn 3D
+function open(ma) { sangMa = ma;
  const m = ma.match(/^(A\d)\.(\d{2}A?)(\d{2}A?)$/); if (!m) return;
  const [, k, f, cn] = m, d = Q.toa[k]; if (!d) return;
  const j = d.cot.findIndex(c => c.c === cn), i = d.tang.indexOf(f);
@@ -498,7 +500,8 @@ const HEX = { 'c-stu': 0xdfe98f, 'c-1pn': 0x9fd8ad, 'c-2pn': 0x9dbcf0, 'c-2pnp':
 const S = 0.1, FH = 3.3, CX = 323, CZ = 260, PODIUM = 2;
 let T3 = null, mode = 'all', vw = '3d';
 
-async function init3d() {
+let dang3D = null; const init3d = () => dang3D ||= tao3D();   // gọi hai lần sát nhau vẫn chỉ dựng một sa bàn
+async function tao3D() {
  if (T3) return T3;
  const THREE = await import('three');
  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
@@ -519,6 +522,7 @@ async function init3d() {
  const lineMat = new THREE.LineBasicMaterial({ color: 0x3a3f45, transparent: true, opacity: .35 });
  const units = [], cores = [];
  T3 = { THREE, r, scene, cam, ctl, units, cores, geo, edg, lineMat, box, pos };
+ window.SangCan?.ba(r.domElement, cam, () => { const m = sangMa && units.filter(x => x.userData.ma === sangMa && x.visible); return m && m.length ? m : null }, { bo: () => { sangMa = null } });
  const ro = new ResizeObserver(() => { r.setSize(W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix() }); ro.observe(box);
  // hover / bấm căn
  const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;

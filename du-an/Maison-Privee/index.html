@@ -154,6 +154,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Maison Privée", "alternateName": ["Maison Privee"], "description": "Căn hộ Maison Privée CapitaLand, Hà Nội: 490 căn 2PN+ đến Duplex, Penthouse tòa M và P, bảng tính giá, mặt bằng tầng.", "image": "https://choduan.com/du-an/Maison-Privee/anh-maison-privee.jpg", "url": "https://choduan.com/du-an/Maison-Privee/", "address": {"@type": "PostalAddress", "addressLocality": "Tây Hồ Tây, Hà Nội", "addressCountry": "VN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Maison Privée", "item": "https://choduan.com/du-an/Maison-Privee/"}]}</script>
 <!-- /SEO -->
+<script src="/assets/sang-can.js?v=1" defer></script>
 </head>
 <body class="bc bc-e">
 <header class="top">
@@ -406,8 +407,9 @@ function drawCalc() {
   <tr class="tot"><td>Tổng</td><td>100%</td><td>${vnd(r.tong)}</td></tr></table><p class="note">(*) Ngân hàng giải ngân. Bảng tính tham khảo theo file báo giá CĐT, số liệu chính thức theo TTKQ/HĐMB.</p>`;
 }
 
+let sangMa = null;   // căn đang chọn trên sa bàn 3D
 function open(ma) {
- const u = BY[ma]; if (!u) return; curU = u; pt = /^2BR/.test(u.l) ? 4 : 1;
+ const u = BY[ma]; if (!u) return; curU = u; sangMa = ma; setTimeout(paint3d); pt = /^2BR/.test(u.l) ? 4 : 1;
  const s = st(ma), g = giaQ(ma);
  $('cTag').textContent = s === 'con' ? 'Còn hàng' : s === 'chk' ? 'Check admin' : s === 'ban' ? 'Đã bán / chưa có trên bảng hàng' : 'Chờ bảng hàng';
  $('cTag').className = 'tag' + (s ? ' ' + s : '');
@@ -508,6 +510,7 @@ async function init3d() {
 
  const lineMat = new THREE.LineBasicMaterial({ color: 0x2f3338, transparent: true, opacity: .35 }), units = [], extra = [];
  T3 = { THREE, r, scene, cam, ctl, units, extra, lineMat, box };
+ window.SangCan?.ba(r.domElement, cam, () => { const m = sangMa && units.filter(x => x.userData.u.ma === sangMa && x.visible); return m && m.length ? m : null }, { bo: () => { sangMa = hit = null; paint3d() } });
  new ResizeObserver(() => { r.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix() }).observe(box);
  const ray = new THREE.Raycaster(), pv = new THREE.Vector2(); let down = null;
  const pick = e => { const b = r.domElement.getBoundingClientRect(); pv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(pv, cam);
@@ -663,7 +666,7 @@ function paint3d() {
   if (!s && loc !== 'all') col = 0xffffff;
   if (mode3 === 'con' && s !== 'con' && s !== 'chk') op = .07;
   if (loc !== 'all' && loc !== n) op = Math.min(op, .12);
-  if (hit === u.ma) { col = 0xff8a8a; em = 0xa00000 }
+  if (hit === u.ma || sangMa === u.ma) { col = 0xff8a8a; em = 0xa00000 }
   for (const mt of o.userData.mats) { mt.opacity = op; mt.depthWrite = op > .5; o.children.forEach(c => c.visible = op > .5); if (mt.map) { mt.color.setHex(col); mt.emissive.setHex(em) } }
  }
  for (const e of T3.extra) {

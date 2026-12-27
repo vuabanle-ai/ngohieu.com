@@ -122,3 +122,5 @@ const tach = s => { const r = s.toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^
 $('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), r = tach(q.value); if (THEO.has(r)) { q.setCustomValidity(''); q.blur(); mo(r, 1) } else { q.setCustomValidity('Chưa thấy mã này. Mã có dạng HG01-05, PG02-12A hoặc MG04-20.'); q.reportValidity() } };
 $('#q').oninput = e => e.target.setCustomValidity('');
 the(); dem(); veBang(); veMau();
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.phang(map, () => chon?.p || null);

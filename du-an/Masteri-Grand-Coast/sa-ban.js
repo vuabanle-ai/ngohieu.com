@@ -28,13 +28,12 @@ function veCan(k, t) {
   let h = n.a ? `<image href="mb/${n.a}.webp" x="${x - LE}" y="${y - LE}" width="${w + 2 * LE}" height="${h0 + 2 * LE}"/>` : `<polygon class="hanh" points="${pts(T.nen)}"/>` + T.loi.map(s => `<polygon class="loi" points="${pts(s)}"/>`).join('');
   for (const u of n.o) {
     const ma = u.c ? maCan(k, t, u.c) : '', s = ma ? tinh(ma) : '', la = ma ? `${ma}, ${u.l}, ${so(u.tt)} m² thông thủy` : 'Tầng trên của căn Duplex';
-    h += `<polygon class="can ${n.a ? 'anh' : 've'}${ma ? '' : ' tren'}${s ? ' ' + s : ''}${loc !== 'all' && u.l !== loc ? ' mo' : ''}${ma && ma === chon ? ' chon' : chon && chon.startsWith(`${k}-${t}-`) ? ' toi' : ''}" ${ma ? `data-ma="${ma}" role="button" aria-label="${esc(la)}"` : ''} style="fill:var(${MAU[u.l]})" points="${pts(u.s)}"><title>${esc(la)}${gt(ma) ? ' · ' + gt(ma) : ''}${s ? ' · ' + TT[s] : ''}</title></polygon>`;
+    h += `<polygon class="can ${n.a ? 'anh' : 've'}${ma ? '' : ' tren'}${s ? ' ' + s : ''}${loc !== 'all' && u.l !== loc ? ' mo' : ''}${ma && ma === chon ? ' chon' : ''}" ${ma ? `data-ma="${ma}" role="button" aria-label="${esc(la)}"` : ''} style="fill:var(${MAU[u.l]})" points="${pts(u.s)}"><title>${esc(la)}${gt(ma) ? ' · ' + gt(ma) : ''}${s ? ' · ' + TT[s] : ''}</title></polygon>`;
   }
   return h;
 }
 const coToa = () => !!DAT[nhin];
 function veSan() {
-  box.classList.toggle('co-chon', !!chon);
   if (b3) { G.capNhat(); datNhan(); veTang(); return }
   let h = '';
   for (const k in DAT) { const [a, x, y] = DAT[k]; h += `<g transform="matrix(${a} 0 0 ${a} ${x} ${y})">${nhin === k ? veCan(k, tang) : `<polygon class="vung" data-vao="${k}" points="${vien(k)}"><title>Xem từng căn ${MB[k].ten}</title></polygon>`}</g>` }
@@ -107,7 +106,7 @@ function sauVe() { if (N && cat) N.xep(G.chieu); const w = box.clientWidth, h = 
 function kieu(b) { b3 = b && !!G; $('lop').hidden = b3; $('lop3').hidden = !b3; G.canvas.style.display = b3 ? '' : 'none'; $('k2').textContent = b3 ? '2D' : '3D'; $('k2').setAttribute('aria-label', b3 ? 'Chuyển sang 2D' : 'Chuyển sang 3D'); D.querySelectorAll('[data-r]').forEach(x => { x.hidden = !b3 }); if (N) N.dat('khong', []); if (b3) G.co(); else { $('laB').setAttribute('transform', 'rotate(-64)'); $('laC').removeAttribute('transform') } veSan(); nutTang(); toiKhung() }
 window.KHU3 = () => { if (!b3 || !G) return false; if (nhin !== 'all' || cat) chuyen('all'); G.toanKhu(); return true };
 async function mo3D() {
-  try { const [{ dung3D }, HB, QH] = await Promise.all([import('./sa-ban-3d.js?v=10'), lay('hinh-3d.json?v=1'), lay('quanh/quanh.json?v=1').catch(() => [])]); if (!b3 && !G) { G = dung3D({ box, MB, HB, QH, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, themNhan: ds => { for (const q of ds) themNhan3({ q, t: q.t }) } }); taoNhan3(); $('k2').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
+  try { const [{ dung3D }, HB, QH] = await Promise.all([import('./sa-ban-3d.js?v=11'), lay('hinh-3d.json?v=1'), lay('quanh/quanh.json?v=1').catch(() => [])]); if (!b3 && !G) { G = dung3D({ box, MB, HB, QH, DAT, MAU, S: () => ({ b3, nhin, toa, tang, cat, chon, loc, tap }), tinh, maCan, nhomT, chonCan: moCan, chonToa: k => { if (chon && chon.split('-')[0] !== k) dong(); chuyen(k) }, sauVe, themNhan: ds => { for (const q of ds) themNhan3({ q, t: q.t }) } }); taoNhan3(); $('k2').hidden = false; b3 = true; cat = !!chon; kieu(true); G.nhin(true) } }
   catch (e) { console.warn('Không mở được 3D, dùng bản 2D', e); G = null; b3 = false }
 }
 const tro = new Map(); let di = 0, dau = null, kc = 0;

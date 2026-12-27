@@ -127,3 +127,5 @@ const chuan = s => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), MA = new Map(CAN.m
 $('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), v = chuan(q.value), r = MA.get(v) || MA.get('GV' + v); if (r) { q.setCustomValidity(''); q.blur(); mo(r, 1) } else { q.setCustomValidity('Chưa thấy mã này. Mã có dạng GV7-12 hoặc GV-25.'); q.reportValidity() } };
 $('#q').oninput = e => e.target.setCustomValidity('');
 the(); dem(); veBang(); veMau();
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.phang(map, () => chon?.p || null);

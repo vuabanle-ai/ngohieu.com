@@ -131,7 +131,7 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     G.add(o.roof); o.ten = new THREE.Group(); G.add(o.ten); o.giua = giua(vien);
   }
   // khối tô nổi căn đang chọn
-  const chonM = new THREE.MeshBasicMaterial({ color: 0xe31b23, transparent: true, opacity: .62, depthWrite: false }); let chonO = null;
+  const chonM = new THREE.MeshBasicMaterial({ color: 0xe31b23, transparent: true, opacity: .62, depthWrite: false }); let chonO = null, maCh = null;
   const mb = new THREE.Group(); scene.add(mb); const pool = {};
   let cat = null, loc = 'all', xem = '';
 
@@ -164,11 +164,11 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
       const ph = new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ color: tr === 'con' ? 0x18b862 : tr === 'check' ? 0xf2b51f : 0x30353a, transparent: true, opacity: tr === 'ban' ? .18 : .42, depthWrite: false, toneMapped: false })); ph.position.y = .12; ph.renderOrder = 3; ph.userData = { ma }; mb.add(ph); tam.push(ph);
       const dtm = String((g.tang.find(x => x.f === (ma.slice(cat.k.length + 1, -c.length))) || t).can.find(x => x[0] === c)?.[2] ?? '').replace('.', ','), dong2 = [dtm && `${dtm} m²`, con && (a.gia ? gia(a.gia) : 'hỏi giá')].filter(Boolean).join(' · ');
       const mep = o.o.find(u => u.c === c).mep, L = chu(dong2 ? `${ma}\n${dong2}` : ma, { cao: 1, pad: con ? 16 : 14, nen: tr === 'con' ? '#0f7a43' : tr === 'check' ? '#8a6300' : 'rgba(40,44,48,.86)' });
-      L.position.set(mep.p[0], .3, mep.p[1]); L.userData = { ma }; mb.add(L); const hs = L.scale.y; nhan.push({ L, n: mep.n, con, tl: L.scale.x / hs, px: hs * (con ? (hep ? 17 : 24) : (hep ? 14 : 19)), met: hs * (con ? (hep ? 5.6 : 4.4) : hep ? 4.6 : 3.6) }) }
+      L.position.set(mep.p[0], .3, mep.p[1]); L.userData = { ma }; mb.add(L); tam.push(L); const hs = L.scale.y; nhan.push({ L, n: mep.n, con, tl: L.scale.x / hs, px: hs * (con ? (hep ? 17 : 24) : (hep ? 14 : 19)), met: hs * (con ? (hep ? 5.6 : 4.4) : hep ? 4.6 : 3.6) }) }
     nhan.sort((a, b) => b.con - a.con);
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nhan.length * 6), 3)); const dc = new Float32Array(nhan.length * 6);
     nhan.forEach((x, i) => { const c = new THREE.Color(x.con ? 0x8a6300 : 0x33383d); for (const k of [0, 3]) c.toArray(dc, i * 6 + k) }); dg.setAttribute('color', new THREE.BufferAttribute(dc, 3));
-    day = new THREE.LineSegments(dg, new THREE.LineBasicMaterial({ vertexColors: true, depthTest: false, toneMapped: false })); day.frustumCulled = false; day.renderOrder = 8; mb.add(day);
+    day = new THREE.LineSegments(dg, new THREE.LineBasicMaterial({ vertexColors: true, depthTest: false, toneMapped: false })); day.frustumCulled = false; day.renderOrder = 8; mb.add(day); window.SangCan?.tam(tam, maCh);
   }
   // xếp nhãn quanh mép ngoài tòa theo góc nhìn hiện tại: cỡ chữ cố định trên màn hình, chạm nhau thì đẩy ra xa thêm
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
@@ -185,7 +185,7 @@ export function taoCanh(box, HK, Q, { onChon, onRe, gia, nhe }) {
     }); P.needsUpdate = true;
   }
   function tim(ma) { for (const o of Object.values(T)) for (const u of o.o) { const d = u.ds.find(d => d.ma === ma); if (d) return { k: o.k, u, n: d.n } } return null }
-  function danhDau(ma) {
+  function danhDau(ma) { maCh = ma; if (cat) window.SangCan?.tam(tam, ma);
     if (chonO) { chonO.parent.remove(chonO); chonO.geometry.dispose(); chonO = null }
     const t = ma && tim(ma); if (t) { chonO = new THREE.Mesh(dung(lui(t.u.p, -.18), FH * (t.u.dup && !cat ? 2 : 1) + .1), chonM); chonO.position.y = caoDo(t.n) - .05; chonO.renderOrder = 2; chonO.visible = !cat; T[t.k].G.add(chonO) } can();
   }

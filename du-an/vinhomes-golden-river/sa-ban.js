@@ -277,3 +277,5 @@ co(); ctl.target.set(5, 0, 5); cam.position.copy(GOC).multiplyScalar(1000); loc(
 const c0 = new URLSearchParams(location.search).get('can'); if (c0) setTimeout(() => tim(c0), 250);
 $('#phong').onclick = e => { if (!e.target.closest('a,img,svg')) $('#phong').hidden = true }; addEventListener('keydown', e => { if (e.key === 'Escape') $('#phong').hidden = true });
 window.__gr = { NV, doiNen, TOA, LO, doi, moToa, tim, bay, cam, ctl, ren };
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+{ const MA_LO = new Map(LO.map(l => [l.ma, l])); window.SangCan?.ba(cv, cam, () => { const l = chon && MA_LO.get(chon); return !l ? null : vet ? [vet] : [l.p.flatMap(([x, z]) => [[x, .3, z], [x, kieu === '2d' ? .3 : HB[4] + 2, z]])] }) }

@@ -151,3 +151,5 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { $('#phong').hidden 
 const ph = $('#phong'); $('#tmb').onclick = () => { ph.querySelector('.hinh').innerHTML = '<img src="mat-bang-net.webp?v=1" alt="Tổng mặt bằng Vinhomes Grand Park">'; ph.hidden = false }; ph.querySelector('button').onclick = () => ph.hidden = true;
 ren.shadowMap.needsUpdate = true; toanCanh('dau'); lap(); $('#tai').remove();
 document.fonts?.ready.then(() => { NH.forEach(n => n.w = 0); ve() });
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.ba(cv, cam, () => S.can ? [S.can.p.map(([x, z]) => [x, .3, z])] : S.toa ? [S.toa.o] : null);

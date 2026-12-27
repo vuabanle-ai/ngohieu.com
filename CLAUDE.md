@@ -438,7 +438,8 @@
 - Trang chủ và trang Dự án nạp `assets/the-deu.css` + `assets/the-deu.js`: khối chữ mọi thẻ cao cố định, thẻ nhiều chữ (chủ đầu tư, tên gọi khác, địa chỉ dài) tự thu nhỏ chữ cho vừa. KHÔNG để thẻ dài kéo cao cả hàng. Dự án mới nên khai `dev`, `goi`, `area` ngắn gọn. Sửa hai tệp này thì tăng `?v=` ở hai trang.
 
 ## Chọn một căn: căn đó sáng, căn khác tối (anh Hiếu yêu cầu 27/12/2026)
-- Masteri Grand Coast: bấm một căn thì căn đó giữ sáng, viền đỏ; mặt sàn và nhãn các căn khác tối đi nhưng vẫn đọc được mã, diện tích, giá. Đóng thẻ căn thì sáng lại hết. Chỉ khi CHỌN một căn, không áp dụng khi lọc nhiều căn.
+- Áp dụng MỌI dự án, kể cả dự án mới (anh Hiếu: "áp dụng hết với tất cả các dự án"): chọn một căn thì căn đó giữ sáng, viền đỏ; căn khác tối đi nhưng vẫn đọc được mã, diện tích, giá. Bấm × ở thẻ căn thì sáng lại hết. Chỉ khi CHỌN một căn, không áp dụng khi lọc nhiều căn.
+- Sa bàn có nhãn ngoài mép tòa: `assets/nhan-ngoai.js` tự làm, chỉ cần truyền `on: true` cho căn đang chọn hoặc gọi `NN.chon(ma)`. Sa bàn khác: `assets/sang-can.js` (cách gọi ghi đầu tệp): `SangCan.ba` cho three.js, `SangCan.phang` cho Leaflet, `SangCan.tam` cho tấm phủ căn trong cảnh. Sửa hai tệp này thì tăng `?v=` ở mọi trang nạp. Vinhomes Riverside vẽ canvas riêng (`toiKhac`). Thẻ căn che kín màn hình (Gamuda, The CityOn, Maison Privée): đóng thẻ vẫn giữ căn sáng, có nút "Bỏ chọn căn".
 - loc-can.js v7 (mọi dự án): lọc còn đúng một căn thì nút ghi "Mở căn <mã>" và mở thẳng căn đó trên sa bàn, không qua danh sách.
 
 ## Phiếu tính giá tải về không ghi tên Ngô Hiếu, choduan.com (anh Hiếu yêu cầu 27/12/2026)

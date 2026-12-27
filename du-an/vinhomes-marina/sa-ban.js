@@ -144,3 +144,5 @@ $('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), v = chuan(q.val
 $('#q').oninput = e => e.target.setCustomValidity('');
 the(); dem(); veBang();
 window.__marina = { map, mo, doiNen };
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.phang(map, () => chon?.p || null);

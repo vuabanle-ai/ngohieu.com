@@ -656,4 +656,6 @@ renderer.setAnimationLoop(t => {
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc === 'msq') setTimeout(() => { document.querySelectorAll('#chips button[data-v]').forEach(x => x.classList.toggle('on', x.dataset.v === 'msq')); VIEWS.msq() }, 900); else if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.ba(canvas, camera, () => { const L = lots[sel]; if (!L?.poly) return null; const h = FLAT ? 0 : L.h || TYPE[L.t]?.h || 12; return [L.poly.flatMap(([x, z]) => h ? [[X(x), .3, Z(z)], [X(x), h, Z(z)]] : [[X(x), .3, Z(z)]])] });
 }

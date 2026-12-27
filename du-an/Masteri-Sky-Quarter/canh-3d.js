@@ -296,7 +296,7 @@ export function catTang(t, f, gia) {       // f = 0: bỏ cắt; tòa đang ch�
   for (const d of canTang(t, f, toa)) { const m = tam(d.pts, y + .06, { con: 0x7fe0a6, check: 0xffd566 }[d.st] ?? (tex ? 0xe6e4df : 0xf7f5f0)); m.userData = d; t.tam.push(m);
     const v = [...d.pts, d.pts[0]].map(([x, z]) => new THREE.Vector3(x, y + .14, z)), hot = d.st === 'con' || d.st === 'check'; G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(v), new THREE.LineBasicMaterial({ color: hot ? 0x0b6b39 : 0x5a5148, toneMapped: false })));
     const g = hot && gia(d.ma), n = d.net ? String(d.net).replace('.', ',') + ' m²</i><i>' : ''; nc.push({ ma: d.ma, ten: d.ma.split('-').pop(), phu: n + (g || (d.st === 'ban' ? 'Đã bán' : d.l === 'Căn hộ' ? '' : String(d.l).split(' ')[0])), tt: d.st === 'na' ? '' : d.st, uu: { con: 5, check: 4 }[d.st] || 1, p: d.pts }) }
-  t.NN.dat(++lanN, nc, [[[-X, -Z], [X, -Z], [X, Z], [-X, Z]]]);
+  t.NN.dat(++lanN, nc, [[[-X, -Z], [X, -Z], [X, Z], [-X, Z]]]); t.NN.chon(t.maChon);
 }
 // mã căn, giá nằm ngoài mép tòa, có đường gióng vào căn
 let lanN = 0; const vN = new THREE.Vector3();

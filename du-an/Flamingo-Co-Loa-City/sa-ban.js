@@ -183,3 +183,5 @@ document.fonts?.ready.then(can); macDinh(); datLoai(null, false);
 (function lap() { requestAnimationFrame(lap); if (document.hidden) return; if (ctl.update()) ve = true; if (!ve) return; ve = false; r.render(scene, cam); ve2d() })();
 for (const [k, L] of Object.entries(LOAI)) document.querySelectorAll(`[data-dem="${k}"]`).forEach(e => { e.textContent = DEM[k] });
 window.__flamingo = { K, DEM, datLoai, chonLo, chonTI, cheDo, toanCanh, toiDiem, cam, ctl, r, scene };
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.ba(r.domElement, cam, () => chon ? [chon.p.flatMap(([x, z]) => tren ? [[x, .5, z]] : [[x, .3, z], [x, CAO + 1.2, z]])] : null);

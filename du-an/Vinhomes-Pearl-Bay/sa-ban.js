@@ -145,3 +145,5 @@ $('#f').onsubmit = e => { e.preventDefault(); const q = $('#q'), r = MA.get(chua
 $('#q').oninput = e => e.target.setCustomValidity('');
 the(); dem(); veBang();
 const h = decodeURIComponent(location.hash.slice(1)); if (THEO.has(h)) mo(h, 1);
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.phang(map, () => chon?.p || null);

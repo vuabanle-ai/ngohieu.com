@@ -131,9 +131,9 @@ export function taoCanh(box, K, Q, { onChon, onRe, onToa, onQuanh, gia, tenLoai 
       const lg = new THREE.PlaneGeometry(w, hh); lg.rotateX(-Math.PI / 2); const l3 = new THREE.Mesh(lg, new THREE.MeshBasicMaterial({ map: veNhan(ma, phu, dong, NEN[k], TI()), toneMapped: false, fog: false, depthTest: false, transparent: true })); l3.position.set(nx, .25, nz); l3.renderOrder = 8; l3.userData = { ma, nhan: 1 }; t.mb.add(l3); tam.push(l3);
       NH[ma] = { m: l3, o: x, d, ten: ma, phu, dong, k, mau: x.material.color.getHex(), mo: x.material.opacity } }
     }
-    if (maN) doiNhan(maN, true);
+    window.SangCan?.tam(tam, null); if (maN) doiNhan(maN, true); window.SangCan?.tam(tam, maN);
   }
-  function danhDau(ma) { if (maN && maN !== ma) doiNhan(maN, false); maN = ma; if (ma) doiNhan(ma, true);
+  function danhDau(ma) { if (maN && maN !== ma) doiNhan(maN, false); maN = ma; if (ma) doiNhan(ma, true); if (cat) window.SangCan?.tam(tam, ma);
     if (chonO) { chonO.parent.remove(chonO); chonO.geometry.dispose(); chonO = null }
     const t = ma && vt[ma]; if (t) { chonO = new THREE.Mesh(dung(lui(t.u.p, -.3), FH * (t.u.dup && !cat ? 2 : 1) + .1), chonM); chonO.position.y = caoDo(t.n) - .05; chonO.renderOrder = 2; chonO.visible = !cat; t.u.toa.G.add(chonO) } can();
   }

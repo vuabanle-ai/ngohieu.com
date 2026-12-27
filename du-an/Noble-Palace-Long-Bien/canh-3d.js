@@ -86,7 +86,7 @@ export function taoCanh(box, K, o) {
     const idx = []; gr.forEach((ds, m) => { const b0 = idx.length; ds.forEach(v0 => { for (let j = 0; j < 6; j++) idx.push(v0 + j) }); g.addGroup(b0, idx.length - b0, m) });
     g.setIndex(idx); g.computeVertexNormals(); return { g, top };
   };
-  const L = new Map(), bam = [];
+  const L = new Map(), bam = []; window.SangCan?.ba(r.domElement, cam, () => { const x = chonMa && L.get(chonMa); return x ? [x.l.n.flatMap(([a, b]) => [[a, .2, b], [a, CAO + TUM + .1, b]]).concat(x.l.p.map(([a, b]) => [a, .2, b]))] : null });
   for (const l of K.lo) {
     const g = new THREE.Group(); scene.add(g);
     const san = new THREE.Mesh(phang(l.p, .15), matSan); san.userData.ma = l.m; g.add(san); bam.push(san);
@@ -167,7 +167,7 @@ export function taoCanh(box, K, o) {
   toMau();
   return {
     nhin: k => nhin(k), capNhat: toMau,
-    chon: (ma, bayToi) => { chonMa = ma; toMau(); if (bayToi) toiLo(ma) },
+    chon: (ma, bayToi) => { chonMa = ma;  toMau(); if (bayToi) toiLo(ma) },
     bat: on => { chay = on; nhanC.style.display = on ? '' : 'none'; if (on) { doi() } }, r, cam, ctl,
   };
 }

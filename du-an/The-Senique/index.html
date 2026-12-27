@@ -125,6 +125,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "The Senique Hanoi", "alternateName": ["Chung cư CapitaLand Ocean Park"], "description": "Căn hộ The Senique Hanoi chuyển nhượng, Ocean Park 1 Gia Lâm: sa bàn 3D 3 tòa CapitaLand, 2.152 căn, mặt bằng, diện tích và hướng từng căn.", "image": "https://choduan.com/du-an/The-Senique/anh-the-senique.jpg", "url": "https://choduan.com/du-an/The-Senique/", "address": {"@type": "PostalAddress", "addressLocality": "Vinhomes Ocean Park 1, Gia Lâm, Hà Nội", "addressCountry": "VN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "The Senique Hanoi", "item": "https://choduan.com/du-an/The-Senique/"}]}</script>
 <!-- /SEO -->
+<script src="/assets/sang-can.js?v=1" defer></script>
 </head>
 <body class="bc bc-e">
 <header class="top">
@@ -217,7 +218,7 @@ details.ph{border-top:1px solid var(--line);padding:10px 0}details.ph summary{cu
 <section id="taiLieu"></section>
 </main>
 
-<script src="/assets/nhan-ngoai.js?v=9" data-phang="#plan .in"></script>
+<script src="/assets/nhan-ngoai.js?v=10" data-phang="#plan .in"></script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=7"></script>
 <script type="module">
@@ -328,7 +329,7 @@ const doc = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Er
 Promise.all([doc('quy-hang.json'), doc('toa.json'), import('./mat-bang.js?v=4')]).then(([q, k, N]) => { Q = q; K = k; V = dsTang;
   for (const t in K.toa) K.toa[t].tang.forEach(([f, mb]) => K.toa[t].mau[mb].forEach(c => { const l = K.loai[c[2]]; CAN[`${t}.${hai(f)}.${c[0]}`] = { t, f, h: c[1], g: c[2], dx: c[3], nhom: l.nhom, nfa: l.nfa, gfa: l.gfa, l1: l.l1, l2: l.l2 } }));
   MB = N.taoMatBang($('mbNet'), K, { ds, mau: MAU, onChon: m => mo(m, true), tin: m => { const c = CAN[m], a = tin(m), v = tt(m); return { nhom: c.nhom, nfa: so(c.nfa), gfa: so(c.gfa), l1: c.l2 ? so(c.l1) : '', l2: c.l2 ? so(c.l2) : '', huong: huong(c), tt: v, gia: v === 'con' && a.gia ? ty(a.gia) + ' tỷ' : '' } } }); window.__MB = MB;
-  dungLoc(); tomTat(); veLoc(); veTang(); veBang(); veLoai(); new ResizeObserver(() => $('g3').style.setProperty('--tb', $('toaBar').offsetWidth + 'px')).observe($('toaBar')); new ResizeObserver(() => $('g3').style.setProperty('--h3', $('g3').clientHeight + 'px')).observe($('g3')); veThanh(); tieuDe(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); import('./canh-3d.js?v=12').then(dung3d).catch(() => dung3d({}));
+  dungLoc(); tomTat(); veLoc(); veTang(); veBang(); veLoai(); new ResizeObserver(() => $('g3').style.setProperty('--tb', $('toaBar').offsetWidth + 'px')).observe($('toaBar')); new ResizeObserver(() => $('g3').style.setProperty('--h3', $('g3').clientHeight + 'px')).observe($('g3')); veThanh(); tieuDe(); const x = decodeURIComponent(location.hash.slice(1)); if (CAN[x]) mo(x); import('./canh-3d.js?v=13').then(dung3d).catch(() => dung3d({}));
   setInterval(() => { if (document.hidden) return; doc('quy-hang.json').then(n => { if (n.updated === Q.updated) return; Q = n; tomTat(); veBang(); veTang(); MB.capNhat(); tieuDe(); if (S3) S3.capNhat(n); if (LC) LC.capNhat() }).catch(() => {}) }, 300000);
 }).catch(e => { console.error(e); $('lo3').textContent = 'Chưa tải được dữ liệu. Anh chị tải lại trang giúp.' });
 </script>

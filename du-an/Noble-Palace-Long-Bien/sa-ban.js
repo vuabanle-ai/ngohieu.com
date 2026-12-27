@@ -120,7 +120,7 @@ const cheDo = ba => { che3 = ba; g3.hidden = !ba; $('#map').hidden = ba; S3?.bat
 $('#b3').onclick = () => cheDo(true); $('#b2').onclick = () => cheDo(false);
 const moi3 = () => cheDo(false);
 try {
-  const [M, K] = await Promise.all([import('./canh-3d.js?v=5'), tai('vt.json?v=2')]);
+  const [M, K] = await Promise.all([import('./canh-3d.js?v=6'), tai('vt.json?v=2')]);
   S3 = M.taoCanh(g3, K, {
     dau: 't',
     mau: ma => { const c = THEO.get(ma), q = QH[ma], t = q && TT[q.tt]; return { mai: t ? t[1] : null, mo: hop(c), gia: !!(q && q.gia && q.tt !== 'ban') } },
@@ -130,3 +130,5 @@ try {
   if (chon) S3.chon(chon.m);
 } catch (e) { console.warn('3D', e); $('#b3').hidden = true; moi3() }
 window.__noblepalace = { map, mo, xem, cheDo, get S3() { return S3 } };
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.phang(map, () => chon ? chon.p.map(ll) : null);

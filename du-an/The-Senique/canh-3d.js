@@ -208,6 +208,7 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onKhu, gia, info }) {
         if (cat.t && !chinh) continue; const a = Q.available[ma], i = info(ma, tren), g1 = giua(p), xs = p.map(v => v[0]), zs = p.map(v => v[1]), gi = Math.abs((Math.min(...xs) + Math.max(...xs)) / 2) < 28.6;
         x.nhan.push({ ma, p, g: g1, tr: (Math.min(...zs) + Math.max(...zs)) / 2 < k.hl[gi ? 1 : 0] / P + k.y0, tren, loai: tren ? i.nhom + ' tầng trên' : i.nhom, tt1: i.dt + ' m²', tt2: i.gfa ? i.gfa + ' m²' : '', tt: s, gia: s === 'con' && a.gia ? gia(a.gia) + ' tỷ' : '', khop, nhat: !!loc && !khop }) }
       if (x.nhan.length) { x.the = new THREE.Group(); mb.add(x.the) } }
+    window.SangCan?.tam(tam, dangMa);
     donAnh(dungA) }
   // đứng ở ban công căn, đúng cao độ tầng, nhìn ra theo hướng mặt thoáng
   let xa = null, nhin = null;
@@ -221,7 +222,7 @@ export function taoCanh(box, K, Q, { onChon, onToa, onRe, onKhu, gia, info }) {
     ctl.minDistance = .5; ctl.maxDistance = 3; ctl.minPolarAngle = Math.PI * .3; ctl.maxPolarAngle = Math.PI * .56; ctl.enableZoom = ctl.enablePan = false; ctl.rotateSpeed = -.35;
     cam.position.copy(mat1); ctl.target.copy(mat1).add(new THREE.Vector3(dx, -.13, dz)); ctl.update(); can() }
   function thoiNhin() { if (!nhin) return; nhin = null; cam.fov = 34; cam.near = 8; cam.far = 9000; cam.updateProjectionMatrix(); nhanBoi.visible = true; ctl.minDistance = 30; canhNen(); ctl.minPolarAngle = 0; ctl.maxPolarAngle = Math.PI * .49; ctl.enableZoom = ctl.enablePan = true; ctl.rotateSpeed = 1; for (const t of Object.values(T)) t.mb.visible = true }
-  function danhDau(ma) { dangMa = ma; if (cat) for (const x of Object.values(T)) if (x.the && x.q != null) xepThe(x); if (chonO) { chonO.parent.remove(chonO); chonO.children.forEach(c => c.geometry.dispose()); chonO = null } const v = ma && vt[ma];
+  function danhDau(ma) { dangMa = ma; if (cat) window.SangCan?.tam(tam, ma); if (cat) for (const x of Object.values(T)) if (x.the && x.q != null) xepThe(x); if (chonO) { chonO.parent.remove(chonO); chonO.children.forEach(c => c.geometry.dispose()); chonO = null } const v = ma && vt[ma];
     if (v) { const x = T[ma.slice(0, 2)]; chonO = new THREE.Group(); for (const [u, , n] of v) { if (cat && n !== cat.n) continue; const o = new THREE.Mesh(dung(lui(u.p, cat ? .12 : -.2), cat ? .05 : FH + .1), chonM); o.position.y = cat ? caoDo(n) + FH + .16 : caoDo(n) - .05; o.renderOrder = 4; chonO.add(o) } x.G.add(chonO) } can() }
   let bay = 0;
   function bayToi(a1, v, ngay) { cancelAnimationFrame(bay); const a = ctl.target.clone(), b = cam.position.clone(), c = new THREE.Vector3(...a1), d = new THREE.Vector3(...v), t0 = performance.now();

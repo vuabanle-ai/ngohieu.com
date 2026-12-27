@@ -791,4 +791,6 @@ function applyQuy(q){if(!q||!q.sold)return;
  badges.forEach(sp=>{const L=lots[sp.userData.lot];const hide=L&&L.sold;sp.visible=!hide;if(sp.userData.st)sp.userData.st.visible=!hide;sp.userData.setChk&&sp.userData.setChk(!!(L&&L.check))});
  lots.forEach((L,i)=>paint(i,lotCol(i)));window.__quy=q}
 fetch('quy-hang.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(applyQuy).catch(()=>{});
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.ba(cv,cam,()=>{const L=lots[sel];if(!L)return null;const a=L.ew?L.rot+Math.PI/2:0,c=Math.cos(a),s=Math.sin(a),w=(L.ew?L.l:L.w)/2,l=(L.ew?L.w:L.l)/2;return[[[-w,-l],[w,-l],[w,l],[-w,l]].flatMap(([x,z])=>[.3,L.h+2].map(y=>[L.x+x*c+z*s,y,L.z-x*s+z*c]))]});
 }

@@ -119,6 +119,7 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Place", "name": "Masteri Sky Quarter", "alternateName": ["Masteri Wonder City"], "description": "Bảng giá Masteri Sky Quarter, Vinhomes Wonder City Đan Phượng: Simplex, Duplex, Triplex, shop TMDV, Sky Tower, quỹ căn.", "image": "https://choduan.com/du-an/Masteri-Sky-Quarter/anh-msq.jpg", "url": "https://choduan.com/du-an/Masteri-Sky-Quarter/", "address": {"@type": "PostalAddress", "addressLocality": "Vinhomes Wonder City, Đan Phượng, Hà Nội", "addressCountry": "VN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Masteri Sky Quarter", "item": "https://choduan.com/du-an/Masteri-Sky-Quarter/"}]}</script>
 <!-- /SEO -->
+<script src="/assets/sang-can.js?v=1" defer></script>
 </head>
 <body class="bc bc-e">
 <header class="top">
@@ -199,7 +200,7 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
  <div class="cact"><a id="cZalo" href="https://zalo.me/0914669669" target="_blank" rel="noopener">Nhắn Zalo hỏi căn này</a><button id="cClose" type="button">Đóng</button></div>
 </aside>
 
-<script src="/assets/nhan-ngoai.js?v=9" data-phang="#planA,#planB"></script>
+<script src="/assets/nhan-ngoai.js?v=10" data-phang="#planA,#planB"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -232,7 +233,7 @@ function showCard(ma, k, extra) {
   $('cZalo').href = 'https://zalo.me/0914669669';
   $('card').classList.add('show');
 }
-$('cClose').onclick = () => { $('card').classList.remove('show'); document.querySelectorAll('.on,.hit').forEach(x => x.classList.remove('on', 'hit')) };
+$('cClose').onclick = () => { sang3d(null); $('card').classList.remove('show'); document.querySelectorAll('.on,.hit').forEach(x => x.classList.remove('on', 'hit')) };
 $('grid').addEventListener('click', ev => { const b = ev.target.closest('.u'); if (!b) return; document.querySelectorAll('.u.hit').forEach(x => x.classList.remove('hit')); b.classList.add('hit'); showCard(b.dataset.ma, b.dataset.k) });
 
 function groupOf(f) { return Q.towerB.groups.find(g => f >= g.from && f <= g.to) }
@@ -319,7 +320,7 @@ function poly(d) {
 let P3 = null; const init3d = () => P3 ||= init3dX();      // chỉ dựng một lần dù được gọi nhiều lần cùng lúc
 async function init3dX() {
   if (T3) return T3;
-  CANH = await import('./canh-3d.js?v=6');
+  CANH = await import('./canh-3d.js?v=7');
   const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const box = $('g3'), W = () => box.clientWidth, Hh = () => box.clientHeight;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);
@@ -328,6 +329,7 @@ async function init3dX() {
   const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .495; ctl.minDistance = 30; ctl.maxDistance = 700;
   const units = [];
   T3 = { THREE, r, scene, cam, ctl, units, box, built: false, ve: true, toa: 'B', xemCa: true, onNhan: d => open3d(d) }; gocNhin();
+  window.SangCan?.ba(r.domElement, cam, () => { const m = T3.maChon && !T3.mc && units.find(u => u.userData.ma === T3.maChon); return m && m.isMesh && m.visible ? [m] : null });
   ctl.addEventListener('change', () => T3.ve = true);
   new ResizeObserver(() => { r.setSize(W(), Hh()); if (!W()) return; if (cam.view && cam.view.enabled) cam.setViewOffset(W(), Hh(), 28, 0, W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix(); T3.ve = true }).observe(box);
   const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;
@@ -350,7 +352,8 @@ function nhan(THREE, txt, w = 150, h = 34) {
   x.fillStyle = '#fff'; x.font = `800 ${h * 2.2}px "Be Vietnam Pro",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, c.width / 2, c.height / 2 + 4);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, toneMapped: false, fog: false })); s.scale.set(w / 4.2, h / 4.2, 1); s.renderOrder = 9; return s;
 }
-function open3d(d) {
+const sang3d = ma => { if (T3) { T3.maChon = ma; if (T3.NN) T3.NN.chon(ma) } };   // căn đang chọn sáng, căn khác tối
+function open3d(d) { sang3d(d.ma);
   if (d.A) return cardA(d.f, d.c);
   if (d.ma.startsWith('HH4')) { const f = +d.ma.slice(6, 8), ax = d.ma.slice(9), e = Q.can[d.ma], a = Q.available[d.ma] || {};
     showCard(d.ma, '', { tag: e ? TT[e.st] : TT.na, cls: e ? e.st : 'na', img: d.img, rows: [['Tòa', 'Sky Tower B'], ['Tầng', String(f)], ['Trục căn', ax], ['Loại', (e && e.lp) || d.l], ['DT thông thủy', m2((e && e.dt) || d.net)], ['Hướng', e && e.huong], ['Giá gồm VAT + KPBT', a.gia_la_vay ? '' : ty(a.gia)], ['Giá TTS tạm tính', ty(a.tts)], ['Giá vay tạm tính', ty(a.vay)]] }) }

@@ -152,11 +152,13 @@ function paint(){dirty=false;
     if(t.ok)g.drawImage(t,x*span,y*span,t.naturalWidth/f,t.naturalHeight/f);
     else if(L>1){const pL=L-1,pf=f/2,pspan=TS/pf,px=Math.floor(x*span/pspan),py=Math.floor(y*span/pspan),p=tiles.get(pL+'_'+px+'_'+py);
       if(p&&p.ok){const sx=(x*span-px*pspan)*pf,sy=(y*span-py*pspan)*pf,sw=Math.min(TS/2,p.naturalWidth-sx),sh=Math.min(TS/2,p.naturalHeight-sy);if(sw>0&&sh>0)g.drawImage(p,sx,sy,sw,sh,x*span,y*span,sw/pf,sh/pf)}}}
-  drawUnits();
+  drawUnits();toiKhac();
 }
 function fit(){size();const x0=0,y0=700,x1=W,y1=8560;s=Math.min(vw/(x1-x0),vh/(y1-y0))*0.98;tx=(vw-(x1-x0)*s)/2-x0*s;ty=(vh-(y1-y0)*s)/2-y0*s;apply()}
 function zoomAt(f,cx,cy){const ns=Math.max(0.03,Math.min(2,s*f));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;apply()}
 let anim=null;
+/* căn đang chọn sáng, căn khác tối */
+function toiKhac(){const u=sel&&units.find(x=>x.code===sel);if(!u||u.slot<0)return;const [k,cx,cy,w,h,a]=M.slots[u.slot],r=a*Math.PI/180,c=Math.cos(r),d=Math.sin(r);g.save();g.beginPath();g.rect(-W,-H,W*3,H*3);[[-w,-h],[w,-h],[w,h],[-w,h]].forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](cx+(x*c-y*d)/2,cy+(x*d+y*c)/2));g.closePath();g.fillStyle='rgba(10,14,20,.58)';g.fill('evenodd');g.restore()}
 function flyTo(px,py,ns){ns=ns||Math.max(s,0.45);const s0=s,tx0=tx,ty0=ty,t0=performance.now();cancelAnimationFrame(anim);
   const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-(1-k)**3;s=s0+(ns-s0)*e;const cx=vw/2-px*ns,cy=vh/2-py*ns;tx=tx0+(cx-tx0)*e;ty=ty0+(cy-ty0)*e;apply();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 view.addEventListener('wheel',e=>{e.preventDefault();const r=view.getBoundingClientRect();zoomAt(Math.exp(-(e.deltaMode?e.deltaY*33:e.deltaY)*0.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});

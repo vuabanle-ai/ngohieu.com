@@ -110,3 +110,5 @@ P.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.d
 addEventListener('keydown', e => { if (e.key === 'Escape' && !P.hidden) dong() });
 document.addEventListener('click', e => { const a = e.target.closest('[data-anh]'); if (a) return moAnh(a.dataset.anh, a.dataset.t, a); const b = e.target.closest('[data-k]'); if (b) mo(b.dataset.k, 1) });
 the(); ds();
+// căn đang chọn sáng, căn khác tối (assets/sang-can.js)
+window.SangCan?.phang(map, () => { if (!chonLo) return null; const r = chonLo.r, o = []; for (let i = 0; i < r.length; i += 2) { const q = map.unproject([r[i], r[i + 1]], 0); o.push([q.lat, q.lng]) } return o }, 430);
