@@ -11,7 +11,7 @@
 //     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
-//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=1';
+//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=33';
 //   const S3 = taoSaBan(khung, H, { ma: (toa, tang, c) => 'T1-08-03', tt: ma => 'con'|'check'|'ban'|'na', nhan: ma => ({ phu: '92,9 m²' }),
 //                                   onToa: (toa, tang) => …, onCan: ma => … });
 //   S3.nhin(toa?)  S3.chon(toa)  S3.tang(toa, tang)  S3.can(ma)  S3.loc(Set mã | null)  S3.capNhat()  S3.dsCan() -> [{ ma, toa, tang, c, l }]
@@ -287,7 +287,6 @@ export function taoSaBan(box, H, o = {}) {
 
   // ---- camera ----
   let lechOn = false;
-  const coOp = (ma, f) => { const d = T[ma] && T[ma].hop[f]; return !!(d && d.nh.op && o.anh) };   // tầng ốp bản vẽ lên sàn: trang không mở bảng bên phải, không cần lệch khung nhìn
   const lech = on => { lechOn = on; if (on) { const w = W(), h = Hh(); w > 700 ? cam.setViewOffset(w, h, w * .14, 0, w, h) : cam.setViewOffset(w, h, 0, h * .16, w, h) } else cam.clearViewOffset(); cam.updateProjectionMatrix(); can() };
   const tamAll = H.nhin ? H.nhin.tam : (() => { const v = Object.values(T); return [v.reduce((s, t) => s + t.gx, 0) / v.length, v.reduce((s, t) => s + t.gz, 0) / v.length] })();
   const tamR = H.nhin ? H.nhin.r : Math.max(...Object.values(T).map(t => Math.hypot(t.gx - tamAll[0], t.gz - tamAll[1]) + (t.r || 20)));
@@ -327,8 +326,8 @@ export function taoSaBan(box, H, o = {}) {
       const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, d = Math.min(ctl.maxDistance * .95, Math.max(x1 - x0, z1 - z0) * 1.12 * Math.max(1, 1.25 / (W() / Hh())) + 260), toi = new THREE.Vector3(cx, 20, cz), tu = new THREE.Vector3(cx + GOC[0] * d, d * Math.max(GOC[1], .75), cz + GOC[2] * d);
       const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now(), buoc = () => { const k = Math.min(1, (performance.now() - t0) / 900), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() },
     chon: ma => { S.toa = ma; S.f = null; S.ma = null; lech(false); veLai(); nhin(ma) },
-    tang: (ma, f) => { S.toa = ma; S.f = f || null; if (!f) { lech(false); veLai(); return nhin(ma) } veLai(); lech(!coOp(ma, f)); nhin(ma, false, yS(f, ma) + 2, true) },
-    can: ma => { const c = CAN[ma]; S.ma = ma || null; if (!c) { veLai(); return } S.toa = c.toa; S.f = c.f; veLai(); lech(!coOp(c.toa, c.f)); nhin(c.toa, false, yS(c.f, c.toa) + 2, true) },
+    tang: (ma, f) => { S.toa = ma; S.f = f || null; if (!f) { lech(false); veLai(); return nhin(ma) } veLai(); lech(false); nhin(ma, false, yS(f, ma) + 2, true) },
+    can: ma => { const c = CAN[ma]; S.ma = ma || null; if (!c) { veLai(); return } S.toa = c.toa; S.f = c.f; veLai(); lech(false); nhin(c.toa, false, yS(c.f, c.toa) + 2, true) },
     loc: tap => { S.tap = tap && tap.size ? tap : null; veLai() },
     capNhat: veLai,
   };

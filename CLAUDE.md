@@ -445,3 +445,7 @@
 
 ## Phiếu tính giá tải về không ghi tên Ngô Hiếu, choduan.com (anh Hiếu yêu cầu 27/12/2026)
 - Mọi ảnh phiếu tính giá (hàm taiPtg, ptgPng, ptg.js) chỉ ghi ngày lập, không ghi tên người, tên web. Dự án mới làm vậy ngay từ đầu.
+
+## Chọn tầng là ra thẳng mặt bằng tầng, KHÔNG mở ô danh sách căn (anh Hiếu nhắc NHIỀU LẦN, 27/12/2026)
+- MỌI sa bàn chung cư, mọi cỡ màn hình, kể cả dự án mới và tầng chưa có bản vẽ ốp sàn: bấm tầng thì tòa cắt tại tầng, mặt bằng + nhãn mã căn, loại, diện tích hiện ngay trên sàn. KHÔNG bật bảng "Loại căn, diện tích…" hay bất kỳ ô thông tin nào đè lên sa bàn. Chỉ khi bấm vào MỘT căn mới hiện thẻ căn đó.
+- trang-cc.js (v35) đã bỏ hẳn việc mở `#mbt` (khung chỉ còn giữ ảnh cho nút "Bản vẽ gốc"); tầng không có căn chỉ hiện một dòng `#tangTin` rồi tự tắt sau 5 giây. Đừng mở lại. Mục này thay mọi câu cũ trong tệp nói "tầng chưa ốp vẫn hiện bảng", "bảng bên trái/phải hiện từng căn".
