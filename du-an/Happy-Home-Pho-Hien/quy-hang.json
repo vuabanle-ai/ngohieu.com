@@ -1,5 +1,5 @@
 {
- "updated": "11:12 27/12/2026",
+ "updated": "11:16 27/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -37,7 +37,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "HK-47": [
    "MV"
@@ -56,7 +57,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "HK-55": [
    "MDQC",
@@ -116,7 +118,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TC1-31": [
    "VIC"
@@ -136,7 +139,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TC1-37": [
    "DMLQC",
@@ -164,7 +168,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TC1-52": [
    "DMLQC",
@@ -212,14 +217,16 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TC2-23": [
    "MD",
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TC2-42": [
    "VIC"
@@ -287,7 +294,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TP-04": [
    "DML",
@@ -302,7 +310,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TP-06": [
    "DML",
@@ -317,7 +326,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TP-10": [
    "DML"
@@ -348,7 +358,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TP-58": [
    "DML",
@@ -363,7 +374,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TP-60": [
    "DML",
@@ -380,7 +392,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TP-62": [
    "DML",
@@ -396,7 +409,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TV-01": [
    "DML",
@@ -412,7 +426,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TV-03": [
    "DML",
@@ -427,7 +442,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TV-05": [
    "DML",
@@ -444,7 +460,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TV-07": [
    "DML",
@@ -460,7 +477,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TV-13": [
    "DML",
@@ -484,7 +502,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "TV-35": [
    "THP"
@@ -502,7 +521,8 @@
    "RM",
    "SSM",
    "THP",
-   "VHS"
+   "VHS",
+   "VSR"
   ],
   "ĐLTC-12": [
    "VIC"
