@@ -570,6 +570,7 @@ const badges = [];
     badges.push({ sp, st, L, a, o: a?.o || L, kw: cn.width / 512 });
   }
 }
+let locTap = null; const locVien = [], maO = b => b.a ? b.a.ma : b.L.code, khopO = b => locTap && locTap.has(maO(b)) ? 1 : 0;
 function placeBadges() {
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
   const w = Math.max(14, Math.min(170, (d < 700 ? d : Math.sqrt(700 * d)) * .045)), h = w * 136 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
@@ -578,16 +579,18 @@ function placeBadges() {
   for (const b of badges) {
     const vis = show && (b.a || !SOLD[b.L.code]); b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    const bw = w * b.kw; b.sp.scale.set(bw, h, 1); b.sp.center.set(.5, FLAT ? .5 : 0);
-    if (FLAT) { const f = matTruoc(b.L), k = f.sau + (Math.abs(f.x) * bw + Math.abs(f.z) * h) / 2;   // ô giá áp sát mép trước lô
+    const to = khopO(b) ? 1.3 : 1, bw = w * b.kw * to, bh = h * to; b.sp.scale.set(bw, bh, 1); b.sp.center.set(.5, FLAT ? .5 : 0);
+    if (FLAT) { const f = matTruoc(b.L), k = f.sau + (Math.abs(f.x) * bw + Math.abs(f.z) * bh) / 2;   // ô giá áp sát mép trước lô
       b.sp.position.set(b.o.cx + f.x * k, b.L.h + lift, b.o.cz + f.z * k) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.o.cx, b.L.h + lift / 2, b.o.cz);
   }
+  if (locTap) badges.sort((a, b) => khopO(b) - khopO(a));   // căn khớp lọc: ô giá to hơn, được giữ chỗ trước
+  for (const m of locVien) m.visible = m.userData.phang === FLAT;
   // ô giá không được chồng nhau: chiếu lên màn hình, ô nào đè ô đã đặt thì ẩn (phóng gần sẽ hiện lại)
   const ph = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), v = new THREE.Vector3(), da = [];
   for (const b of badges) { if (!b.sp.visible) continue;
     v.copy(b.sp.position).project(camera); const x = v.x, y = v.y;
-    v.copy(b.sp.position).addScaledVector(ph, b.sp.scale.x / 2).addScaledVector(up, h / 2).project(camera); const hw = Math.abs(v.x - x) * 1.08, hh = Math.abs(v.y - y) * 1.1;
+    v.copy(b.sp.position).addScaledVector(ph, b.sp.scale.x / 2).addScaledVector(up, b.sp.scale.y / 2).project(camera); const hw = Math.abs(v.x - x) * 1.08, hh = Math.abs(v.y - y) * 1.1;
     if (da.some(q => Math.abs(q[0] - x) < q[2] + hw && Math.abs(q[1] - y) < q[3] + hh)) { b.sp.visible = false; b.st.visible = false } else da.push([x, y, hw, hh]) }
 }
 
@@ -996,4 +999,27 @@ renderer.setAnimationLoop(t => {
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
 // căn đang chọn sáng, căn khác tối (assets/sang-can.js)
 window.SangCan?.ba(canvas, camera, () => { const L = lots[sel]; if (!L?.poly) return null; const h = FLAT ? 0 : L.h || TYPE[L.t]?.h || 12; return [L.poly.flatMap(([x, z]) => h ? [[X(x), .3, Z(z)], [X(x), h, Z(z)]] : [[X(x), .3, Z(z)]])] });
+// ---------- thanh chọn căn trên sa bàn (anh Hiếu yêu cầu 26/12/2026): ô đầu "Quỹ hàng cập nhật", rồi tên căn, diện tích, hướng, loại hình, khoảng tài chính ----------
+{ const HG = window.LocCan, TH = { P: 'Song lập', K: 'Đơn lập', Y: 'Liền kề', S: 'Shophouse' };
+  AN.forEach((a, i) => { a.ma = 'AN' + i });
+  // Hướng: lấy đúng bảng hàng. Căn bảng hàng không ghi hướng thì theo căn đã ghi hướng ở CÙNG dãy, CÙNG phía đường; dãy chưa căn nào ghi thì để trống.
+  const phia = L => L.pre + '|' + (+L.code.split('-')[1] % 2), hd = {}, tho = L => HG.huongMa(String((AVL[L.code] || CHK[L.code] || {}).huong || '').replace(/2 mặt tiền/i, ''));
+  if (HG) for (const L of lots) { if (L.pre === 'DLTH') continue; const h = tho(L); if (h.length === 1) (hd[phia(L)] ||= new Set()).add(h[0]) }   // DLTH là dãy cong, không suy theo dãy
+  const V8 = ['B', 'DB', 'D', 'DN', 'N', 'TN', 'T', 'TB'], ke = d => { const a = [...d].map(x => V8.indexOf(x)); return a.every(x => a.every(y => { const k = Math.abs(x - y); return Math.min(k, 8 - k) <= 1 })) };   // hai bảng hàng ghi trái nhau (lệch quá 45°) thì không suy
+  const huong = L => { const h = tho(L), d = hd[phia(L)]; return h.length ? h.join(', ') : d && ke(d) ? [...d].join(', ') : '' };
+  const can = () => [...lots.filter(L => L.av || L.ck).map(L => { const q = AVL[L.code] || CHK[L.code]; return { ma: L.code, ten: L.code, tt: L.av ? 'con' : 'check', gia: tttd(q) || q.gia || null, dt: q.dt || L.dt, loai: TH[L.t], huong: huong(L) } }),
+    ...AN.map(a => ({ ma: a.ma, ten: a.ten + (a.n > 1 ? ' (' + a.n + ' căn)' : ''), tt: 'con', gia: a.gia, dt: +String(a.dt).replace(',', '.') || null, loai: a.m ? TH[a.m.t] : '', huong: a.m ? huong(a.m) : '' }))];
+  const vien = ds => { for (const m of locVien.splice(0)) { scene.remove(m); m.geometry.dispose(); m.material.dispose() } if (!ds.length) return;
+    for (const phang of [true, false]) { const v = [];
+      for (const L of ds) { const p = L.poly.map(([x, z]) => [X(x), Z(z)]), y = phang ? .7 : L.h + .7, w = 1.1;
+        p.forEach((A, i) => { const B = p[(i + 1) % p.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, ux = (B[0] - A[0]) / l * w / 2, uz = (B[1] - A[1]) / l * w / 2, a = [A[0] - ux, A[1] - uz], b = [B[0] + ux, B[1] + uz];
+          v.push(a[0] + uz, y, a[1] - ux, b[0] + uz, y, b[1] - ux, b[0] - uz, y, b[1] + ux, a[0] + uz, y, a[1] - ux, b[0] - uz, y, b[1] + ux, a[0] - uz, y, a[1] + ux) }) }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x0a3cff, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = 4; m.userData.phang = phang; m.visible = phang === FLAT; scene.add(m); locVien.push(m) } };
+  if (HG) HG.tao({ khung: '#sanKhau', can, them: ['dt'], thuTu: ['ma', 'dt', 'huong', 'loai', 'gia'], nhan: { ma: 'Tìm căn theo tên', huong: 'Hướng', loai: 'Loại hình', gia: 'Khoảng tài chính' }, loaiDu: ['Đơn lập', 'Song lập', 'Liền kề', 'Shophouse'],
+    dau: { nhan: 'Quỹ hàng cập nhật', ngan: 'Quỹ', chu: () => (quy.updated || '').replace(/\/\d{4}$/, '') },
+    hang: [10, 74, 126, 184], trong: '.top', ghiHuong: 'Theo bảng hàng. Căn bảng hàng chưa ghi hướng thì lấy theo căn cùng dãy, cùng phía đường.',
+    chon: ma => { const a = AN.find(x => x.ma === ma), L = a ? a.m : byCode.get(ma); if (L) select(L, true) },
+    loc: tap => { locTap = tap; vien(tap ? [...lots.filter(L => tap.has(L.code)), ...AN.filter(a => a.D && tap.has(a.ma)).flatMap(a => a.D)] : []); nhip.danhThuc?.() } });
+ }
 }
