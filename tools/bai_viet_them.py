@@ -1708,4 +1708,47 @@ dict(
       ('Heritage West Lake có mấy tòa?','3 tòa cao 25 tầng: tòa T1 căn hộ (173 căn), tòa SOHO văn phòng lưu trú (202 căn) và tòa văn phòng cho thuê.'),
       ('Căn hộ Heritage West Lake rộng bao nhiêu?','Tòa T1: 2PN+ 92,90 – 94,80 m², 3PN+ 144,50 – 149,35 m², 4PN 180,70 m², Duplex 267,10 m² (DTSD). Tòa SOHO: Studio 45,12 – 45,62 m², 1PN 58,00 – 59,70 m², 2PN 82,20 – 88,10 m².'),
       ('Ai là chủ đầu tư Heritage West Lake?','Liên doanh CapitaLand – Hiền Đức.')]),
+dict(
+ dir='Le-Phenix-Sapa', ngay='2026-12-27', dang='2026-12-27', name='Le Phénix Sapa', short='Le Phénix Sapa', alt='Phối cảnh tổng thể Le Phénix Sapa trên đồi chè Ô Quý Hồ',
+ title='Le Phénix Sapa ở đâu? Vị trí, phân khu, giá bán, pháp lý',
+ desc='Tổng quan Le Phénix Sapa (Le Phenix Sa Pa) trên đồi chè Ô Quý Hồ: 29,39 ha, 294 villa, 152 TownVilla, 6 phân khu, pháp lý, tiến độ, giá bán.',
+ img='/du-an/Le-Phenix-Sapa/anh-le-phenix-sapa.jpg', area='Phường Sa Pa, Lào Cai',
+ kv=[('Tên thương mại','Le Phénix Sapa (còn viết Le Phenix Sa Pa)'),('Tên dự án','Khu đô thị sinh thái Đồi chè Ô Quý Hồ, còn gọi EcoSapa'),('Phát triển','Eco Holdings; Eco Signature vận hành'),('Vị trí','Tổ dân phố Ô Quý Hồ 1 và 3, phường Sa Pa, tỉnh Lào Cai'),('Quy mô','29,39 ha, 29,2% quỹ đất cho cây xanh, mặt nước, thể thao'),('Sản phẩm','294 villa, 152 TownVilla, khoảng 300 phòng khách sạn 5 sao, khoảng 200 căn hộ dịch vụ'),('Tổng vốn đầu tư','Hơn 2.400 tỷ đồng (theo báo chí)'),('Khởi công','29/04/2026'),('Dự kiến hoàn thành','Quý III/2030 (theo báo chí)'),('Sở hữu','Villa, TownVilla lâu dài; căn hộ dịch vụ 50 năm'),('Tình trạng','Sắp mở bán, chưa công bố giá')],
+ body='''
+<h2>Le Phénix Sapa ở đâu?</h2>
+<p>Le Phénix Sapa nằm trên đồi chè Ô Quý Hồ, thuộc phường Sa Pa, tỉnh Lào Cai, cạnh Quốc lộ 4D. Từ đây nhìn về đỉnh Fansipan và thung lũng Mường Hoa.</p>
+<ul>
+<li><b>Quanh dự án</b>: Đồi chè Ô Quý Hồ 5 phút, Thác Bạc 10 phút, ga Mường Hoa 15 phút, trung tâm Sa Pa và đèo Ô Quý Hồ 20 phút.</li>
+<li><b>Đi xa hơn, tính từ Sa Pa</b>: cửa khẩu Lào Cai khoảng 35 km, sân bay Sa Pa (đang quy hoạch) khoảng 105 km, sân bay Nội Bài khoảng 285 km.</li>
+</ul>
+<h2>Sáu phân khu Le Phénix Sapa</h2>
+<ul>
+<li><b>P1 – Le Manoir</b>: 43 villa ở vị trí cao nhất dự án, 11 mẫu thiết kế.</li>
+<li><b>P2 – Signature Villa</b>: biệt thự ở trung tâm, đi thẳng ra Chợ Tình.</li>
+<li><b>P3 – La Porte</b>: 91 căn, 42 mẫu thiết kế, có Arrival Pavilion và Convention Center.</li>
+<li><b>P5 – Le Pont</b>: khách sạn The Hill Hotel và 51 căn villa, TownVilla.</li>
+<li><b>P6 – Le Jardin</b>: 75 villa trong khu khép kín.</li>
+<li><b>P8 – Le Parc</b>: căn hộ dịch vụ và Hotel du Parc quanh công viên, hồ cảnh quan.</li>
+</ul>
+<p>La Porte đã có mặt bằng từng căn. Bấm vào căn trên <a href="/du-an/Le-Phenix-Sapa/">sa bàn Le Phénix Sapa</a> để xem mã, loại căn và vị trí.</p>
+<h2>Villa và TownVilla khác nhau thế nào?</h2>
+<p>TownVilla là nhà liền kề theo dãy. Villa có ba kiểu: song lập, đơn lập và căn góc. Các dãy nhà giật cấp theo sườn đồi, kiến trúc kiểu Pháp. Nhà bàn giao kèm nội thất phong cách Indochine.</p>
+<h2>Tiện ích Le Phénix Sapa</h2>
+<ul>
+<li><b>Arrival Pavilion</b>: show gallery, hội nghị, sự kiện, khu tắm lá thuốc người Dao.</li>
+<li><b>Convention Center</b>: sảnh tiệc, nhà hàng, bể bơi bốn mùa, phòng gym, khu vui chơi.</li>
+<li><b>Chợ Tình</b>: sân khấu thực cảnh, nghệ nhân bản địa, ẩm thực vùng cao.</li>
+<li><b>Ngoài trời</b>: Vườn Mây, Vườn Phượng Hoàng, Cầu Phượng Hoàng, Vườn đá Ô Quý Hồ, đồi hoa oải hương, đường dạo trong rừng.</li>
+</ul>
+<h2>Tiến độ Le Phénix Sapa tháng 12/2026</h2>
+<p>Dự án khởi công ngày 29/04/2026. Ảnh chụp tháng 12/2026 cho thấy ba dãy nhà đang lên khung bê tông, một dãy khác đang làm phần chân công trình, các khu còn lại đang san nền. Xem ảnh ở <a href="/du-an/Le-Phenix-Sapa/#tien-do">mục Tiến độ thi công</a>.</p>
+<h2>Giá bán Le Phénix Sapa</h2>
+<p>Đến ngày 27/12/2026, giá bán, tiến độ thanh toán và chiết khấu chưa công bố. Khi có bảng hàng, giá từng căn sẽ được cập nhật trên sa bàn.</p>
+<h2>Pháp lý</h2>
+<p>Theo tài liệu dự án và báo chí, Le Phénix Sapa đã được duyệt quy hoạch và có 73 giấy chứng nhận quyền sử dụng đất, cấp ngày 31/12/2025. Villa và TownVilla sở hữu lâu dài, căn hộ dịch vụ có thời hạn 50 năm. Trước khi đặt cọc, anh chị nên xem giấy chứng nhận của đúng lô, giấy phép xây dựng và văn bản đủ điều kiện mở bán.</p>
+''',
+ faq=[('Le Phénix Sapa có phải là EcoSapa không?','Phải. EcoSapa là tên gọi của Khu đô thị sinh thái Đồi chè Ô Quý Hồ lúc khởi công, Le Phénix Sapa là tên thương mại.'),
+      ('Giá Le Phénix Sapa bao nhiêu?','Đến ngày 27/12/2026 chưa công bố giá bán. Giá từng căn sẽ hiện trên sa bàn khi có bảng hàng.'),
+      ('Le Phénix Sapa có sở hữu lâu dài không?','Villa và TownVilla sở hữu lâu dài. Căn hộ dịch vụ có thời hạn 50 năm.'),
+      ('Khi nào Le Phénix Sapa hoàn thành?','Theo báo chí, dự án dự kiến hoàn thành quý III/2030.')]),
 ]
