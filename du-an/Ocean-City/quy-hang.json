@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "18:36 27/12/2026",
+"updated": "00:46 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -9,7 +9,6 @@
 "Home Plus",
 "Hoàng Sơn",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -1650,27 +1649,13 @@
 },
 "NT2-64": {
 "src": [
-"MICC",
 "SSM"
 ],
 "loai": "Biệt thự song lập",
 "dt": "140.0",
 "dtxd": "338.4",
 "tcbg": "Thô",
-"huong": "ĐB",
-"gia": 32443806681,
-"offers": [
-{
-"src": "SSM",
-"gia": 32443806681,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 32443806681,
-"tcbg": "Thô"
-}
-]
+"gia": 32443806681
 },
 "NT2-66": {
 "src": [
@@ -1690,7 +1675,6 @@
 },
 "NT2-67": {
 "src": [
-"MICC",
 "Mayhomes"
 ],
 "loai": "Biệt thự song lập",
@@ -1703,19 +1687,7 @@
 "tttd": 29257000000,
 "tts": 27074000000,
 "vay": 30276000000
-},
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 32475157915,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 32475157915,
-"tcbg": "Thô"
 }
-]
 },
 "NT2-68": {
 "src": [
@@ -2389,31 +2361,18 @@
 },
 "SH14-01": {
 "src": [
-"MICC",
 "Novasky"
 ],
-"loai": "LK Góc",
+"loai": "Liền kề",
 "dt": "132.0",
 "dtxd": "486.5",
 "tcbg": "Thô có thang",
-"huong": "ĐN",
-"gia": 26203960266,
-"bg": {
-"tttd": 23577000000,
-"tts": 21804000000
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 26203960266,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Novasky",
+"huong": "ĐN-TN",
 "gia": 26204000000,
-"tcbg": "Thô có thang"
+"bg": {
+"tts": 22903000000,
+"vay": 25635000000
 }
-]
 },
 "SH17-01": {
 "src": [
@@ -2754,59 +2713,29 @@
 },
 "VTĐ-09": {
 "src": [
-"MICC",
 "VHS"
 ],
 "loai": "Liền kề",
 "dt": "75",
 "dtxd": "279.6",
-"tcbg": "Thô",
-"huong": "ĐB",
+"tcbg": "Bàn giao thô",
+"huong": "Đông Bắc",
 "gia": 18288878037,
 "bg": {
-"tttd": 16457000000,
-"tts": 15220000000
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 18288878037,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 18288878037,
-"tcbg": "Bàn giao thô"
+"tttd": 16462016816,
+"tts": 15225282108,
+"vay": 17039159680
 }
-]
 },
 "VTĐ-10": {
 "src": [
-"MICC",
 "VHS"
 ],
 "loai": "Liền kề",
 "dt": "75.0",
 "dtxd": "279.6",
 "tcbg": "Thô",
-"huong": "ĐB",
-"gia": 18245882267,
-"bg": {
-"tttd": 16418000000,
-"tts": 15184000000
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 18245882267,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 18247506429,
-"tcbg": "Thô"
-}
-]
+"gia": 18247506429
 },
 "VTĐ-11": {
 "src": [
@@ -4934,31 +4863,13 @@
 },
 "ĐLBM-151": {
 "src": [
-"MICC",
 "VHS"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "401.3",
 "tcbg": "Thô",
-"huong": "ĐB",
-"gia": 22970866780,
-"bg": {
-"tttd": 20668000000,
-"tts": 19114000000
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 22970866780,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 22970866780,
-"tcbg": "Thô"
-}
-]
+"gia": 22970866780
 },
 "ĐLBM-153": {
 "src": [
@@ -5652,31 +5563,13 @@
 },
 "ĐLSH-53": {
 "src": [
-"MICC",
 "VHS"
 ],
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "448.5",
 "tcbg": "Thô",
-"huong": "ĐB-TN",
-"gia": 25939682548,
-"bg": {
-"tttd": 23369000000,
-"tts": 23017000000
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 25939682548,
-"tcbg": "Thô"
-},
-{
-"src": "VHS",
-"gia": 25939682548,
-"tcbg": "Thô"
-}
-]
+"gia": 25939682548
 },
 "ĐĐD-112": {
 "src": [
@@ -5724,7 +5617,6 @@
 "src": [
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -5794,11 +5686,6 @@
 "gia": 25096433644
 },
 {
-"src": "MICC",
-"gia": 25096433644,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 25096433644,
 "tcbg": "Bàn giao thô"
@@ -5815,7 +5702,6 @@
 "src": [
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -5878,11 +5764,6 @@
 {
 "src": "Home Plus",
 "gia": 24143897077
-},
-{
-"src": "MICC",
-"gia": 24143897077,
-"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -5906,7 +5787,6 @@
 "src": [
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -5969,11 +5849,6 @@
 {
 "src": "Home Plus",
 "gia": 24143897077
-},
-{
-"src": "MICC",
-"gia": 24143897077,
-"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -5997,7 +5872,6 @@
 "src": [
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6060,11 +5934,6 @@
 {
 "src": "Home Plus",
 "gia": 24143897077
-},
-{
-"src": "MICC",
-"gia": 24143897077,
-"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -6089,7 +5958,6 @@
 "5S",
 "Bighomes",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6164,11 +6032,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "MICC",
-"gia": 15930708915,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 15930708915,
 "tcbg": "Thô có thang"
@@ -6191,7 +6054,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6266,11 +6128,6 @@
 "gia": 15930708915
 },
 {
-"src": "MICC",
-"gia": 15930708915,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VHS",
 "gia": 15930708915,
 "tcbg": "Bàn giao thô - có thang"
@@ -6293,7 +6150,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6368,11 +6224,6 @@
 "gia": 24096814507
 },
 {
-"src": "MICC",
-"gia": 24096814507,
-"tcbg": "Thô không thang"
-},
-{
 "src": "VHS",
 "gia": 24096814507,
 "tcbg": "Bàn giao thô - không thang"
@@ -6394,7 +6245,6 @@
 "src": [
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6469,11 +6319,6 @@
 "gia": 27498244586
 },
 {
-"src": "MICC",
-"gia": 27498244586,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 27498244586,
 "tcbg": "Bàn giao thô"
@@ -6490,7 +6335,6 @@
 "src": [
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6560,11 +6404,6 @@
 "gia": 26339951576
 },
 {
-"src": "MICC",
-"gia": 26339951576,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 26339951576,
 "tcbg": "Bàn giao thô"
@@ -6586,7 +6425,6 @@
 "src": [
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6656,11 +6494,6 @@
 "gia": 25096433644
 },
 {
-"src": "MICC",
-"gia": 25096433644,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 25096433644,
 "tcbg": "Bàn giao thô"
@@ -6678,7 +6511,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -6756,11 +6588,6 @@
 {
 "src": "Home Plus",
 "gia": 21618050259
-},
-{
-"src": "MICC",
-"gia": 21618050259,
-"tcbg": "Hoàn thiện"
 },
 {
 "src": "VHS",
@@ -7012,27 +6839,13 @@
 },
 "NT1-58": {
 "src": [
-"Bighomes",
-"MICC"
+"Bighomes"
 ],
 "loai": "BTSL",
 "dt": "142.8",
 "dtxd": "322.6",
 "tcbg": "Thô",
-"huong": "ĐB",
 "gia": 32608730491,
-"offers": [
-{
-"src": "Bighomes",
-"gia": 32608730491,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 32608730491,
-"tcbg": "Thô"
-}
-],
 "why": "bảng hàng ghi Check admin"
 },
 "NT1-62": {
@@ -7166,7 +6979,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -7245,11 +7057,6 @@
 "gia": 34096797925
 },
 {
-"src": "MICC",
-"gia": 34096797925,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VHS",
 "gia": 34096797925,
 "tcbg": "Bàn giao thô - có thang"
@@ -7267,7 +7074,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -7347,11 +7153,6 @@
 "gia": 25226333461
 },
 {
-"src": "MICC",
-"gia": 25226333461,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 25226333461,
 "tcbg": "Bàn giao thô - có thang"
@@ -7369,7 +7170,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -7449,11 +7249,6 @@
 "gia": 25007193634
 },
 {
-"src": "MICC",
-"gia": 25007193634,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VHS",
 "gia": 25007193634,
 "tcbg": "Bàn giao thô - có thang"
@@ -7472,7 +7267,6 @@
 "Bighomes",
 "Home Plus",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -7544,11 +7338,6 @@
 {
 "src": "Home Plus",
 "gia": 23445683980
-},
-{
-"src": "MICC",
-"gia": 23445683980,
-"tcbg": "Thô có thang"
 },
 {
 "src": "VHS",
@@ -7716,7 +7505,6 @@
 "Bighomes",
 "Home Plus",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -7796,11 +7584,6 @@
 "gia": 17976819453
 },
 {
-"src": "MICC",
-"gia": 17976819453,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 17976819453,
 "tcbg": "Bàn giao thô"
@@ -7864,7 +7647,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -7942,11 +7724,6 @@
 {
 "src": "Home Plus",
 "gia": 17075594386
-},
-{
-"src": "MICC",
-"gia": 17075594386,
-"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -8278,7 +8055,6 @@
 "ĐLSH-109": {
 "src": [
 "Bighomes",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -8343,11 +8119,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "MICC",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 28954237694,
 "tcbg": "Bàn giao thô"
@@ -8364,7 +8135,6 @@
 "src": [
 "Bighomes",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -8430,11 +8200,6 @@
 },
 {
 "src": "Newstarland",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -8457,7 +8222,6 @@
 "Bighomes",
 "Home Plus",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -8542,11 +8306,6 @@
 "gia": 28954237694
 },
 {
-"src": "MICC",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 28954237694,
 "tcbg": "Bàn giao thô"
@@ -8565,7 +8324,6 @@
 "Bighomes",
 "Home Plus",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -8650,11 +8408,6 @@
 "gia": 28954237694
 },
 {
-"src": "MICC",
-"gia": 28954237694,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 28954237694,
 "tcbg": "Bàn giao thô"
@@ -8672,7 +8425,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -8752,11 +8504,6 @@
 "gia": 22520334188
 },
 {
-"src": "MICC",
-"gia": 22520334188,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 22520334188,
 "tcbg": "Bàn giao thô"
@@ -8774,7 +8521,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -8854,11 +8600,6 @@
 "gia": 22611233335
 },
 {
-"src": "MICC",
-"gia": 22611233335,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 22611233335,
 "tcbg": "Bàn giao thô"
@@ -8876,7 +8617,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -8956,11 +8696,6 @@
 "gia": 22522390470
 },
 {
-"src": "MICC",
-"gia": 22522390470,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 22522390470,
 "tcbg": "Bàn giao thô"
@@ -8989,7 +8724,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -9069,11 +8803,6 @@
 "gia": 22611233335
 },
 {
-"src": "MICC",
-"gia": 22611233335,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 22611233335,
 "tcbg": "Bàn giao thô"
@@ -9103,7 +8832,6 @@
 "Bighomes",
 "Home Plus",
 "MD Land",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -9188,11 +8916,6 @@
 "gia": 22517259234
 },
 {
-"src": "MICC",
-"gia": 22517259234,
-"tcbg": "Thô"
-},
-{
 "src": "VHS",
 "gia": 22517259234,
 "tcbg": "Bàn giao thô"
@@ -9255,14 +8978,13 @@
 "tcbg": "Thô"
 }
 ],
-"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Thời Đại, VHS, VSL, Đất Việt bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng 5S, Bighomes, Home Plus, Newstarland, Novasky, Queen Land, SSM, Tân Thời Đại, VHS, VSL, Đất Việt bôi đỏ"
 },
 "ĐLSH-57": {
 "src": [
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -9340,11 +9062,6 @@
 {
 "src": "Home Plus",
 "gia": 26013208481
-},
-{
-"src": "MICC",
-"gia": 26013208481,
-"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -9364,7 +9081,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -9442,11 +9158,6 @@
 {
 "src": "Home Plus",
 "gia": 26013208481
-},
-{
-"src": "MICC",
-"gia": 26013208481,
-"tcbg": "Thô"
 },
 {
 "src": "VHS",
@@ -9466,7 +9177,6 @@
 "5S",
 "Bighomes",
 "Home Plus",
-"MICC",
 "Mayhomes",
 "Newstarland",
 "Novasky",
@@ -9544,11 +9254,6 @@
 {
 "src": "Home Plus",
 "gia": 26013208481
-},
-{
-"src": "MICC",
-"gia": 26013208481,
-"tcbg": "Thô"
 },
 {
 "src": "VHS",
