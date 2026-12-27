@@ -239,25 +239,31 @@ for (const L of lots) {
   const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
   sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; sp.visible = false; scene.add(sp);
-  badges.push({ sp, L, gia, top: Math.min(...L.poly.map(([, z]) => Z(z))) });   // mép trên (phía bắc) của căn
+  // mũi nhọn chỉ đúng vào mép trên CỦA CHÍNH CĂN: giao cạnh lô với đường dọc qua tâm căn (căn xoay chéo không chỉ nhầm sang căn bên cạnh)
+  const P = L.ax.poly, ax = L.ax.cx; let tz = Infinity;
+  for (let i = 0; i < P.length; i++) { const [x1, z1] = P[i], [x2, z2] = P[(i + 1) % P.length]; if ((x1 - ax) * (x2 - ax) <= 0 && x1 !== x2) tz = Math.min(tz, z1 + (z2 - z1) * (ax - x1) / (x2 - x1)) }
+  if (!isFinite(tz)) tz = L.ax.cz;
+  tz = Math.min(L.ax.cz, tz + .6);   // lùi vào trong lô một chút
+  badges.push({ sp, L, gia, x: ax, top: tz, bw: Math.max(3.2, Math.min(9, Math.min(L.ax.wid, L.ax.len) * .96)) });   // biển rộng bằng mặt tiền căn
 }
 badges.sort((a, b) => a.gia - b.gia);
 function placeBadges() {
   const D = camera.position.distanceTo(controls.target), hh = D * Math.tan(camera.fov * Math.PI / 360);
   const cw = canvas.clientWidth, chh = canvas.clientHeight, ppu = chh / (2 * hh);   // điểm ảnh / mét
-  const wpx = Math.min(170, Math.max(30, 9 * ppu)), hpx = wpx * 150 / 360, w = wpx / ppu, h = hpx / ppu;   // biển giá rộng ~9 m: phóng to thì to theo (tối thiểu 30 px, tối đa 170 px)
   const show = ppu > .35, kept = [], pv = new THREE.Vector3();
   for (const b of badges) {
+    // biển rộng theo mặt tiền căn (tối đa 9 m): các căn liền nhau đều hiện đủ giá khi phóng gần
+    const wpx = Math.min(170, Math.max(30, b.bw * ppu)), hpx = wpx * 150 / 360, w = wpx / ppu, h = hpx / ppu;
     let vis = show;
     if (vis) {
-      pv.set(b.L.cx, .6, b.top).project(camera);
+      pv.set(b.x, .6, b.top).project(camera);
       const x = (pv.x + 1) / 2 * cw, y = (1 - pv.y) / 2 * chh - hpx / 2;
       if (x < -wpx || x > cw + wpx || y < -hpx || y > chh + hpx) vis = false;
-      else if (kept.some(([kx, ky]) => Math.abs(kx - x) < wpx + 2 && Math.abs(ky - y) < hpx + 2)) vis = false;
-      else kept.push([x, y]);
+      else if (kept.some(([kx, ky, kw, kh]) => Math.abs(kx - x) < (wpx + kw) / 2 + 1 && Math.abs(ky - y) < (hpx + kh) / 2 + 1)) vis = false;
+      else kept.push([x, y, wpx, hpx]);
     }
     b.sp.visible = vis; if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, .6, b.top);
+    b.sp.scale.set(w, h, 1); b.sp.position.set(b.x, .6, b.top);
   }
 }
 // ---------- labels ----------
