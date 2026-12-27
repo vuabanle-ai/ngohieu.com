@@ -459,6 +459,6 @@
 - three.js: raycaster KHÔNG tự bỏ khối `visible = false`, phải lọc `h.object.visible`, nếu không tầng đã ẩn chặn ngón tay bấm căn.
 
 ## Maison Privée: phối cảnh giữa khu Ciputra (anh Hiếu yêu cầu 27/12/2026)
-- Sa bàn có nút "Phối cảnh" (`#pcC`, `pcMo`): ảnh pc/02-toan-canh-ciputra.jpg phủ kín, luôn giữ hai tòa trong khung; bấm nút xem khác thì về 3D. Góc 3D đầu tiên `GOC0` lấy theo đúng ảnh này (P bên trái, M bên phải). Nền vệ tinh vẽ theo renderOrder, không ghi chiều sâu (tránh chớp sọc).
+- Sa bàn có nút "Vị trí Ciputra" (`#pcC`, `pcMo`): bản đồ vị trí cắt từ brochure chủ đầu tư (trang 10–11), pc/09-vi-tri-ciputra.jpg. Ảnh toàn cảnh Ciputra và ảnh mặt tiền nhìn từ đường (02, 04 cũ) in chìm logo đại lý nên đã gỡ khỏi web; không tẩy dấu, có bản gốc không logo thì đưa lại. Góc 3D đầu tiên `GOC0`: P bên trái, M bên phải. Nền vệ tinh vẽ theo renderOrder, không ghi chiều sâu (tránh chớp sọc).
 - Drive "DHD - MAISON PRIVÉE" có 2 ảnh toàn khu rất đẹp: "Map 26.8.png" (mục 7) và "Tiện ích Ngoại Khu" (mục 10, mặt bằng toàn Ciputra nhìn thẳng từ trên, trải nền sa bàn được) nhưng in chìm logo Diamond Holdings, NEXME khắp ảnh nên CHƯA đăng. Có bản gốc không logo thì trải "Tiện ích Ngoại Khu" làm nền 3D.
 - Quỹ căn lấy từ phiếu tính giá trong mục 12. PTG của thư mục này, đọc bằng tay (chưa có bảng hàng đại lý).
