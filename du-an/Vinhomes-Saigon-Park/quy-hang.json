@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "03:46 28/12/2026",
+"updated": "03:51 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -11,6 +11,7 @@
 "KHP",
 "MDLand",
 "MGLand",
+"MICC",
 "Mega Realty",
 "Minh Minh",
 "Newstarland",
@@ -778,8 +779,7 @@
 "tts": 7150000000,
 "vay": 7845000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "AS61-42": {
 "src": [
@@ -858,8 +858,7 @@
 "tts": 7326000000,
 "vay": 8042000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "AS63-19": {
 "src": [
@@ -1155,14 +1154,30 @@
 },
 "AS70-33": {
 "src": [
-"KHP"
+"KHP",
+"MICC"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
-"huong": "Tây Nam",
+"huong": "TN",
+"gia": 6605942896,
+"bg": {
+"tts": 6255000000,
+"vay": 6748000000
+},
+"quy": "Độc quyền MICC",
+"offers": [
+{
+"src": "KHP",
 "gia": 6523493256
+},
+{
+"src": "MICC",
+"gia": 6605942896
+}
+]
 },
 "AS70-42": {
 "src": [
@@ -1658,8 +1673,7 @@
 "tts": 7707000000,
 "vay": 8418000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "AS77-01": {
 "src": [
@@ -1675,8 +1689,7 @@
 "tts": 10991000000,
 "vay": 12023000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "AS77-07": {
 "src": [
@@ -2602,8 +2615,7 @@
 "tts": 7255000000,
 "vay": 8121000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL10-104": {
 "src": [
@@ -2655,8 +2667,7 @@
 "tts": 6774000000,
 "vay": 7583000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL10-121": {
 "src": [
@@ -2986,8 +2997,7 @@
 "tts": 11352000000,
 "vay": 12704000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL11-158": {
 "src": [
@@ -3263,8 +3273,7 @@
 "tts": 5639000000,
 "vay": 6312000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL12-113": {
 "src": [
@@ -3459,8 +3468,7 @@
 "tts": 7077000000,
 "vay": 7922000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL12-52": {
 "src": [
@@ -4118,8 +4126,7 @@
 "tts": 5708000000,
 "vay": 6389000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL14-107": {
 "src": [
@@ -4229,8 +4236,7 @@
 "tts": 7106000000,
 "vay": 7956000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL14-14": {
 "src": [
@@ -4331,8 +4337,7 @@
 "tts": 6848000000,
 "vay": 7666000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL14-55": {
 "src": [
@@ -5309,8 +5314,7 @@
 "tts": 8340000000,
 "vay": 9335000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL35-51": {
 "src": [
@@ -5325,17 +5329,19 @@
 "TL36-32": {
 "src": [
 "KHP",
+"MICC",
 "Vietstarland"
 ],
 "loai": "Liền kề",
 "dt": "112",
 "dtxd": "247.1",
 "tcbg": "Hoàn thiện",
+"huong": "TN",
 "gia": 12902636929,
 "bg": {
 "tts": 11871000000
 },
-"quy": "Độc quyền Vietstarland",
+"quy": "Độc quyền MICC, Vietstarland",
 "offers": [
 {
 "src": "KHP",
@@ -5343,6 +5349,10 @@
 },
 {
 "src": "Vietstarland",
+"gia": 12902636929
+},
+{
+"src": "MICC",
 "gia": 12902636929
 }
 ]
@@ -5540,17 +5550,19 @@
 "TL38-32": {
 "src": [
 "KHP",
+"MICC",
 "Vietstarland"
 ],
 "loai": "Liền kề",
 "dt": "112",
 "dtxd": "247.1",
 "tcbg": "Hoàn thiện",
+"huong": "TN",
 "gia": 12816919907,
 "bg": {
 "tts": 11792000000
 },
-"quy": "Độc quyền Vietstarland",
+"quy": "Độc quyền MICC, Vietstarland",
 "offers": [
 {
 "src": "KHP",
@@ -5558,6 +5570,10 @@
 },
 {
 "src": "Vietstarland",
+"gia": 12816919907
+},
+{
+"src": "MICC",
 "gia": 12816919907
 }
 ]
@@ -6275,8 +6291,7 @@
 "tts": 7184000000,
 "vay": 8041000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL8-102": {
 "src": [
@@ -6349,8 +6364,7 @@
 "tts": 6847000000,
 "vay": 7664000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL8-42": {
 "src": [
@@ -6366,8 +6380,7 @@
 "tts": 9713000000,
 "vay": 10871000000
 },
-"quy": "Độc quyền MICC",
-"giu": "28/12/2026"
+"quy": "Độc quyền MICC"
 },
 "TL8-56": {
 "src": [
