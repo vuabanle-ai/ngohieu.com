@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "23:26 26/12/2026",
+"updated": "09:31 27/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -110,21 +110,6 @@
 "bg": {
 "tts": 16671000000,
 "vay": 18667000000
-}
-},
-"AD6-90": {
-"src": [
-"Novasky"
-],
-"loai": "Shophouse",
-"dt": "140.0",
-"dtxd": "378.4",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 19837000000,
-"bg": {
-"tts": 17330000000,
-"vay": 19405000000
 }
 },
 "AD7-36": {
@@ -1628,21 +1613,6 @@
 "vay": 62865830790
 },
 "quy": "Độc quyền SSM"
-},
-"NT2-49": {
-"src": [
-"Novasky"
-],
-"loai": "BTSL",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Thô ko thang",
-"huong": "TN",
-"gia": 32026000000,
-"bg": {
-"tts": 29473000000,
-"vay": 32982000000
-}
 },
 "NT2-56": {
 "src": [
@@ -9924,6 +9894,13 @@
 "tcbg": "Thô",
 "gia": 19741980641
 },
+"AD6-90": {
+"loai": "Shophouse",
+"dt": "140.0",
+"gia": 19837000000,
+"since": "27/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "AD7-06": {
 "loai": "Tứ lập",
 "dt": "120.0",
@@ -12177,6 +12154,13 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
 "loai": "Song lập",
 "dtxd": "319.3"
+},
+"NT2-49": {
+"loai": "BTSL",
+"dt": "140.0",
+"gia": 32026000000,
+"since": "27/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "NT2-58": {
 "loai": "BT Song lập",
