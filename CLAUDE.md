@@ -32,6 +32,9 @@
 - **Thêm/sửa bất kỳ trang nào**: chạy `python3 tools/seo.py` trước khi đẩy. Kết quả phải là "0 trang còn lỗi". Chỉ kiểm tra: `python3 tools/seo.py --kiem-tra`.
 - KHÔNG sửa tay phần giữa `<!-- SEO -->` và `<!-- /SEO -->`, sitemap.xml, robots.txt, du-an/*/tong-quan/index.html: công cụ sẽ ghi đè. Sửa ở tools/seo_du_lieu.py, tools/bai_viet.py, tools/bai_viet_them.py.
 - Bảng giá trong bài tổng quan tự tính từ quy-hang.json (tools/bang_gia.py), không gõ giá tay. Số liệu dự án phải có nguồn, không tự đặt.
+- Mọi dự án đều phải có bài tổng quan (anh Hiếu nhắc 27/12/2026: "tất cả các dự án đều phải seo"). Bài thêm sau nằm ở tools/bai_viet_2.py (hàm `bai`). Khối "Xem thêm dự án" cuối mỗi trang dự án do `lien_quan` trong tools/seo.py tự chèn (link bài tổng quan + 8 dự án gần), không sửa tay.
+- Le Phénix Sapa: chủ đầu tư ghi Eco Holdings (anh Hiếu chốt 27/12/2026).
+- Kho vuabanle-ai.github.io (ngohieu.com) có sẵn trang chuyển hướng riêng cho từng đường dẫn cũ (28/12/2026), vì 404.html trả mã lỗi 404 nên Google không nối thứ hạng. Đừng xoá.
 - Workflow seo.yml tự chạy lại hằng ngày và khi có trang, dự án mới. Không xoá google8378ec672fb92ec2.html (xác minh Search Console).
 
 ## Nút "Toàn màn hình" trên sa bàn

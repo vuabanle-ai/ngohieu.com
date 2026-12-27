@@ -91,6 +91,23 @@ def lam_du_an():
         ghi(url, h); ds.append(dict(url=url, k=k1, title=title, **{**dict(name=k1, dev='', area='', note='', tags=[], img=img), **p}))
     return ds
 
+CSS_LQ = '<style>.seo-lq{box-sizing:border-box;max-width:1240px;margin:14px auto;padding:14px 16px;border:1px solid #e3e5e8;border-radius:16px;background:#fff;color:#24262a;font-size:14.5px;line-height:1.5}.seo-lq b{display:block;font-size:16px;margin:0 0 8px}.seo-lq div{display:flex;flex-wrap:wrap;gap:8px}.seo-lq a{color:#24262a;background:#f3f4f6;border-radius:10px;padding:7px 12px;text-decoration:none}.seo-lq a.c{background:#e31b23;color:#fff}@media(max-width:1280px){.seo-lq{margin:12px}}</style>'
+def lien_quan(ds, co_bai):
+    """Cuối mỗi trang dự án: link bài tổng quan + dự án gần đó (cùng quận, rồi cùng tỉnh) để Google và khách đi tiếp. Không dùng thẻ h2 vì bo-cuc.js gom h2 vào thanh mục."""
+    tach = lambda a: [x.strip().lower().replace('tp. ', '') for x in re.split(r'[,–]', a) if x.strip()]
+    for i, d in enumerate(ds):
+        bv = d['url'].strip('/').split('/'); con = len(bv) > 2; a = tach(d['area'])
+        def diem(e):
+            b = tach(e['area']); s = 0
+            if a and b and a[-1] == b[-1]: s = 2 + 2 * len(set(a[:-1]) & set(b[:-1]))
+            if con and e['url'].startswith('/' + '/'.join(bv[:2]) + '/'): s += 9
+            return s
+        gan_ = sorted((e for e in ds if e is not d and (con or e['url'].count('/') == 3)), key=lambda e: (-diem(e), (ds.index(e) - i) % len(ds)))[:8]
+        o = f'<a class="c" href="tong-quan/">Tổng quan {T(d["k"])}: vị trí, giá, pháp lý</a>' if not con and bv[-1] in co_bai else ''
+        o += ''.join(f'<a href="{e["url"]}">{T(e["k"])}</a>' for e in gan_)
+        h = doc(d['url']); j = h.rindex('</body>')
+        ghi(d['url'], h[:j] + f'<!-- SEO -->{CSS_LQ}<nav class="seo-lq" aria-label="Dự án liên quan"><b>Xem thêm dự án</b><div>{o}</div></nav><!-- /SEO -->' + h[j:])
+
 def trang_chung(ds, co_bai, khu):
     muc = {"@context": "https://schema.org", "@type": "ItemList", "name": "Dự án bất động sản trên choduan.com", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": d['k'], "url": B + d['url']} for i, d in enumerate(ds)]}
     TEN = {'/du-an/': 'Dự án', '/tim-can-re/': 'Tìm căn rẻ', '/gui-ban-cho-thue/': 'Gửi bán, cho thuê', '/am-thuc/': 'Ẩm thực', '/tien-ich/': 'Tiện ích', '/chinh-sach-bao-mat/': 'Chính sách bảo mật'}
@@ -199,6 +216,6 @@ if __name__ == '__main__':
             ghi(url, bo(doc(url)).replace('</head>', '<!-- SEO --><meta name="robots" content="noindex,follow"><!-- /SEO -->\n</head>', 1))
     import anh_the; anh_the.chay()
     subprocess.run(['node', 'tools/the_trang_chu.js'], check=True)   # ghi sẵn thẻ dự án vào trang chủ
-    co_bai = bai_viet.chay(); ds = lam_du_an(); khu = danh_ba(); trang_chung(ds, co_bai, khu)
+    co_bai = bai_viet.chay(); ds = lam_du_an(); lien_quan(ds, co_bai); khu = danh_ba(); trang_chung(ds, co_bai, khu)
     import trang_can; trang_can.chay()   # trang riêng từng căn còn hàng: /can/...
     print(len(ds), 'dự án,', len(co_bai), 'bài tổng quan, sitemap', sitemap(), 'trang'); kiem_tra()

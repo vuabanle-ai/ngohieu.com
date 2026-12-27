@@ -177,6 +177,8 @@ dict(
 for b in BAI: b.setdefault('ngay', '2026-12-16')
 for b in BAI_THEM: b.setdefault('ngay', NGAY_VIET)
 BAI += BAI_THEM
+from bai_viet_2 import BAI_2
+BAI += BAI_2
 
 E = lambda s: html.escape(s, quote=True)
 
