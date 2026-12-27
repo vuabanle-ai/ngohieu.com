@@ -1,5 +1,5 @@
 {
- "updated": "19:37 27/12/2026",
+ "updated": "19:41 27/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -36,6 +36,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -55,6 +56,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -72,7 +74,8 @@
    "THP"
   ],
   "HK-65": [
-   "SSM"
+   "SSM",
+   "THP"
   ],
   "HK-73": [
    "MDQC",
@@ -112,6 +115,7 @@
   ],
   "TC1-30": [
    "RM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -119,7 +123,8 @@
    "VIC"
   ],
   "TC1-32": [
-   "SSM"
+   "SSM",
+   "THP"
   ],
   "TC1-35": [
    "DMLQC",
@@ -131,6 +136,7 @@
    "NSL",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -159,6 +165,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -209,6 +216,7 @@
    "MH",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -218,6 +226,7 @@
    "MH",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -286,6 +295,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -301,6 +311,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -316,6 +327,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -349,6 +361,7 @@
    "MH",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -364,6 +377,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -381,6 +395,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -397,6 +412,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -413,6 +429,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -428,6 +445,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -445,6 +463,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -461,6 +480,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -486,6 +506,7 @@
    "MH",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -504,6 +525,7 @@
    "NSLQC",
    "RM",
    "SSM",
+   "THP",
    "VHS",
    "VSR"
   ],
@@ -1054,6 +1076,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1063,6 +1086,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1110,6 +1134,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1128,6 +1153,7 @@
     "MD"
    ],
    "boi_do": [
+    "THP",
     "VHS"
    ]
   },
@@ -1136,6 +1162,7 @@
     "MD"
    ],
    "boi_do": [
+    "THP",
     "VHS"
    ]
   },
@@ -1164,6 +1191,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1206,6 +1234,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1261,6 +1290,7 @@
     "MD"
    ],
    "boi_do": [
+    "THP",
     "VHS"
    ]
   },
@@ -1270,6 +1300,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1279,6 +1310,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1298,6 +1330,7 @@
    ],
    "boi_do": [
     "MD",
+    "THP",
     "VHS"
    ]
   },
@@ -1326,7 +1359,8 @@
     "NSL"
    ],
    "boi_do": [
-    "MD"
+    "MD",
+    "THP"
    ]
   },
   "TV-15": {
