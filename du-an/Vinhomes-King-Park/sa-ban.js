@@ -38,8 +38,8 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicD
 renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xdfe7da);
-scene.fog = new THREE.Fog(0xdfe7da, 9000, 16000);
+scene.background = new THREE.Color(0xf2efe9);
+scene.fog = new THREE.Fog(0xf2efe9, 9000, 16000);
 const camera = new THREE.PerspectiveCamera(42, 1, 2, 60000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = .08;
@@ -70,11 +70,11 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 90
 
 // nền: mặt bằng từng nguồn (OCP3 tổng, OCP2 từng phân khu) đặt đúng vị trí trên bản đồ chung
 const texs = []; let nTex = 0;
-const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xe6ece0 }));
+const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.MeshBasicMaterial({ color: 0xf2efe9 }));
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 data.meta.grounds = data.meta.grounds.filter(g => g.img !== 'nen-phan-khu-moi');   // nền phân khu mới (ảnh mờ) bỏ: nen-king-park nay vẽ từ TMB 12/12 đủ 6 phân khu
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=7`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=8`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -84,9 +84,36 @@ for (const [gi, g] of data.meta.grounds.entries()) {
 }
 // ô nét cắt từ PDF vector CĐT (tools/king_park_net.py): chỉ nạp ô đang nhìn khi phóng to quá độ nét của ảnh nền
 const NET = { lop: [], o: new Map(), dang: 0, t: 0 };
-fetch('net/net.json?v=7').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
+fetch('net/net.json?v=8').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
 const NBASE = { tmb: (small ? 2560 : 6145) / W, mb: (small ? 2048 : 4097) / (data.meta.grounds[1].corners[1][0] - data.meta.grounds[1].corners[0][0]) };
 const nFr = new THREE.Frustum(), nM = new THREE.Matrix4(), nB = new THREE.Box3(), nV = new THREE.Vector3();
+// bản đồ đường phố quanh dự án (OpenStreetMap), đặt theo tên đường của dự án trên OSM: Lạc Long Quân = Đại lộ Di Sản, Tinh Hoa, Thời Đại 8, Đường Thời Đại (lệch < 4 m; anh Hiếu yêu cầu 28/12/2026)
+const BD = { a: .8592099171713761, c: -.16102608925757522, tx: 26660755.771907326, ty: 14751932.347214535, o: new Map(), dang: 0, t: 0 };   // mét mặt bằng -> px web mercator z17
+{ const e = document.createElement('a'); e.href = 'https://www.openstreetmap.org/copyright'; e.target = '_blank'; e.rel = 'noopener'; e.id = 'osmGhi'; e.textContent = '© OpenStreetMap'; canvas.parentNode.append(e) }
+const bdMet = (px, py) => { const x = px - BD.tx, y = py - BD.ty, q = BD.a ** 2 + BD.c ** 2; return [(BD.a * x + BD.c * y) / q - W / 2, (BD.a * y - BD.c * x) / q - H / 2] };
+const bdPx = (X, Z) => { const x = X + W / 2, y = Z + H / 2; return [BD.a * x - BD.c * y + BD.tx, BD.c * x + BD.a * y + BD.ty] };
+const bdRay = new THREE.Raycaster(), bdMp = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function bdCapNhat(now) {
+  if (now - BD.t < 250) return; BD.t = now;
+  const c = controls.target, R = FLAT ? 1e5 : 2600, P = [];
+  for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, 0]]) { bdRay.setFromCamera({ x: u, y: v }, camera); const q = bdRay.ray.intersectPlane(bdMp, new THREE.Vector3()), k = q ? Math.min(1, R / Math.max(1, q.distanceTo(c))) : 0;
+    P.push(q ? bdPx(c.x + (q.x - c.x) * k, c.z + (q.z - c.z) * k) : bdPx(c.x + u * R, c.z - R)) }
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]), ppm = canvas.clientHeight / (2 * Math.tan(camera.fov * Math.PI / 360)) / camera.position.distanceTo(c);
+  let z = Math.max(13, Math.min(18, Math.round(17 + Math.log2(ppm / Math.hypot(BD.a, BD.c)) + (FLAT ? .25 : -.4)))), ds;
+  for (; ; z--) { const s = 256 * 2 ** (17 - z), a = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(v => Math.floor(v / s)); ds = []; if ((a[2] - a[0] + 1) * (a[3] - a[1] + 1) > 48 && z > 13) continue;
+    for (let i = a[0]; i <= a[2]; i++) for (let j = a[1]; j <= a[3]; j++) ds.push([i, j, s]); break }
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2; ds.sort((p, q) => Math.hypot((p[0] + .5) * p[2] - mx, (p[1] + .5) * p[2] - my) - Math.hypot((q[0] + .5) * q[2] - mx, (q[1] + .5) * q[2] - my));
+  const can = new Set();
+  for (const [i, j, s] of ds) { const k = z + '/' + i + '/' + j; can.add(k); let o = BD.o.get(k); if (o) { o.t = now; continue } if (BD.dang >= 6) continue; BD.dang++; o = { t: now, z }; BD.o.set(k, o);
+    new THREE.TextureLoader().load(`https://tile.openstreetmap.org/${k}.png`, tx => { BD.dang--; if (!BD.o.has(k)) return tx.dispose(); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+      const g = new THREE.BufferGeometry(), p = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].flatMap(([u, v]) => { const m = bdMet(u * s, v * s); return [m[0], 0, m[1]] });
+      g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 2, 1, 0, 3, 2]);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tx, depthWrite: false, transparent: true })); m.position.y = -.3; m.renderOrder = -30 + z; scene.add(m); o.m = m; nhip.ve && nhip.ve() }, undefined, () => { BD.dang--; o.loi = 1 }) }
+  // mức phóng cũ giữ lại làm nền tới khi mức mới nạp đủ
+  const du = [...can].every(k => { const o = BD.o.get(k); return o && (o.m || o.loi) });
+  for (const [k, o] of BD.o) if (o.m) o.m.visible = can.has(k) || (!du && o.z <= z + 1);
+  if (BD.o.size > 160) [...BD.o].filter(([k]) => !can.has(k)).sort((p, q) => p[1].t - q[1].t).slice(0, BD.o.size - 120).forEach(([k, o]) => { if (o.m) { scene.remove(o.m); o.m.geometry.dispose(); o.m.material.map.dispose(); o.m.material.dispose() } BD.o.delete(k) });
+}
 function netCapNhat(now) {
   if (!NET.lop.length || now - NET.t < 200) return; NET.t = now;
   nM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); nFr.setFromProjectionMatrix(nM);
@@ -100,7 +127,7 @@ function netCapNhat(now) {
     let o = NET.o.get(k); if (o) { o.t = now; continue }
     if (NET.dang >= 8) continue; NET.dang++;
     o = { t: now }; NET.o.set(k, o);
-    new THREE.TextureLoader().load(`net/${k}.webp?v=7`, tx => {
+    new THREE.TextureLoader().load(`net/${k}.webp?v=8`, tx => {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (!NET.o.has(k)) { tx.dispose(); return }
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
@@ -596,8 +623,16 @@ function placeBadges() {
 
 
 // ---------- đường: thảm nhựa, vỉa hè, dải phân cách, vạch kẻ làn, xe chạy ----------
+// ranh dự án (mét mặt bằng, cùng RANH trong tools/king_park_duong.py): cây, dải phân cách, xe chỉ dựng phần đường nằm trong ranh
+const RANH = [[293.4,2134.1],[296.8,1967.4],[316.8,1800.7],[350.1,1650.6],[391.8,1500.6],[446.8,1367.2],[516.9,1217.1],[608.6,1100.4],[733.6,1008.7],[817.0,908.7],[883.7,800.3],[908.7,741.9],[950.4,666.9],[1067.1,541.9],[1167.1,441.8],[1258.8,350.1],[1350.5,280.1],[1433.9,253.4],[1500.6,246.8],[1592.3,258.4],[1717.3,308.4],[1817.3,383.5],[1917.4,463.5],[2009.1,511.9],[2100.8,550.2],[2234.2,591.9],[2334.2,641.9],[2467.6,716.9],[2601.0,800.3],[2669.3,847.0],[2530.9,1022.0],[2484.3,1000.4],[2425.9,1043.7],[2294.2,1007.0],[2172.5,1230.5],[2367.6,1358.8],[2551.0,1508.9],[2601.0,1553.9],[2801.0,1483.9],[2947.8,1809.0],[3112.8,1725.6],[3251.2,1859.0],[3369.6,1975.7],[3034.5,2230.8],[2964.4,2120.8],[2842.7,1930.7],[2792.7,1967.4],[2817.7,2067.4],[2826.1,2192.5],[2721.0,2269.2],[2662.7,2150.8],[2671.0,2047.4],[2559.3,2134.1],[2614.3,2209.2],[2517.6,2277.5],[2359.2,2402.6],[2209.2,2199.2],[1425.5,2202.5],[1425.5,1567.3],[1392.2,1417.2],[1408.9,1292.1],[1358.8,1333.8],[1208.8,1133.8],[1162.1,1152.1],[1133.8,1120.4],[958.7,1167.1],[800.3,1250.5],[716.9,1333.8],[675.3,1333.8],[616.9,1433.9],[558.5,1550.6],[508.5,1667.3],[473.5,1742.3],[533.5,1752.3],[628.6,1725.6],[648.6,1777.3],[575.2,1810.7],[591.9,1844.0],[500.2,1909.0],[416.8,1984.1],[375.1,2067.4],[363.5,2135.8]];
+const trongRanh = (x, z) => { let v = false; for (let i = 0, j = RANH.length - 1; i < RANH.length; j = i++) { const [a, b] = RANH[i], [c, d] = RANH[j]; if (b > z !== d > z && x < (c - a) * (z - b) / (d - b) + a) v = !v } return v };
+function catRanh(p) {   // đoạn dài nhất nằm trong ranh
+  let nhat = [], nay = []; const day = q => { if (trongRanh(q[0], q[1])) nay.push(q); else { if (nay.length > nhat.length) nhat = nay; nay = [] } };
+  for (let i = 0; i < p.length - 1; i++) { const [a, b] = p[i], [c, d] = p[i + 1], n = Math.max(1, Math.ceil(Math.hypot(c - a, d - b) / 4)); for (let k = 0; k < n; k++) day([a + (c - a) * k / n, b + (d - b) * k / n]) }
+  day(p[p.length - 1]); if (nay.length > nhat.length) nhat = nay;
+  return p.every(q => trongRanh(q[0], q[1])) ? p : nhat }
 const ROADS = (data.meta.roads || []).map(r => {
-  const pts = r.p.map(([x, z]) => new THREE.Vector2(X(x), Z(z))), w = r.w;
+  const pts = catRanh(r.p).map(([x, z]) => new THREE.Vector2(X(x), Z(z))), w = r.w;
   const div = w >= 32, med = div ? (w >= 40 ? 4 : 3) : 0;
   const sw = w <= 10 ? 1.8 : w * (div ? .16 : .22);
   const cw = div ? (w - 2 * sw - med) / 2 : w - 2 * sw;
@@ -606,7 +641,7 @@ const ROADS = (data.meta.roads || []).map(r => {
   for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], l = a.distanceTo(b); if (l < .1) continue;
     segs.push({ a, l, s0: L, ux: (b.x - a.x) / l, uz: (b.y - a.y) / l }); L += l }
   return { ...r, pts, w, div, med, sw, cw, n, segs, L };
-});
+}).filter(r => r.segs.length);
 const dm = new THREE.Object3D();
 function strip(pts, w, y) {   // dải phẳng rộng w dọc polyline, nối góc bằng pháp tuyến trung bình
   const pos = [], idx = [];
@@ -993,7 +1028,7 @@ renderer.setAnimationLoop(t => {
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on && !FLAT;
     { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = m.userData.mb2 ? FLAT : showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
-  netCapNhat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
+  bdCapNhat(t); netCapNhat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);

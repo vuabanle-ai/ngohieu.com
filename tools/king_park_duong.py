@@ -7,7 +7,7 @@ import json, os, numpy as np, cv2
 DA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'du-an', 'Vinhomes-King-Park')
 D = json.load(open(os.path.join(DA, 'lots-king-park.json'))); W, H = D['meta']['w'], D['meta']['h']; LO = D['lots']
 S = 4   # px/m của mặt nạ
-NEN, LE, VIEN, CHU, XANH = (247, 230, 214), (252, 243, 234), (178, 160, 146), (70, 58, 54), (0, 110, 200)   # RGB: lòng đường, vỉa hè, bó vỉa, chữ tên đường, nhãn kích thước
+NEN, LE, VIEN, CHU, XANH, DO = (247, 230, 214), (252, 243, 234), (178, 160, 146), (70, 58, 54), (0, 110, 200), (205, 22, 28)   # RGB: lòng đường, vỉa hè, bó vỉa, chữ tên đường, nhãn kích thước
 # tim đường (toạ độ - (1250, 1000) m, rộng m, có bám ảnh không)
 TIM = [
  ([(508, 392), (504, 700), (504, 1000), (502, 1400), (501, 1652)], 40, 0),
@@ -88,6 +88,19 @@ def mat_na(xam, f):
     return a, via, ria, lo, tim
 
 cheo = lambda a, b: a[0] * b[1] - a[1] * b[0]
+# ranh dự án (nét đứt trắng CĐT in) + sân golf + biển tên phân khu, điểm ảnh trên bản xem 2.250 px; ngoài ranh trong suốt để hiện bản đồ đường phố (anh Hiếu yêu cầu 28/12/2026)
+RANH = [
+ [(176,1280),(178,1180),(190,1080),(210,990),(235,900),(268,820),(310,730),(365,660),(440,605),(490,545),(530,480),(545,445),(570,400),(640,325),(700,265),(755,210),(810,168),(860,152),(900,148),(955,155),(1030,185),(1090,230),(1150,278),(1205,307),(1260,330),(1340,355),(1400,385),(1480,430),(1560,480),(1601,508),(1518,613),(1490,600),(1455,626),(1376,604),(1303,738),(1420,815),(1530,905),(1560,932),(1680,890),(1768,1085),(1867,1035),(1950,1115),(2021,1185),(1820,1338),(1778,1272),(1705,1158),(1675,1180),(1690,1240),(1695,1315),(1632,1361),(1597,1290),(1602,1228),(1535,1280),(1568,1325),(1510,1366),(1415,1441),(1325,1319),(855,1321),(855,940),(835,850),(845,775),(815,800),(725,680),(697,691),(680,672),(575,700),(480,750),(430,800),(405,800),(370,860),(335,930),(305,1000),(284,1045),(320,1051),(377,1035),(389,1066),(345,1086),(355,1106),(300,1145),(250,1190),(225,1240),(218,1281)],
+ [(575,694),(674,668),(684,712),(586,738)], [(870,1310),(969,1310),(969,1356),(870,1356)], [(1177,1310),(1304,1310),(1304,1355),(1177,1355)],
+ [(1431,788),(1540,866),(1516,908),(1405,838)], [(1885,1268),(1976,1210),(1998,1250),(1907,1312)]]
+_RM = {}
+def ranh(mx, mz, ex, ez, pw, ph):
+    if not _RM:
+        k = 2.; a = np.zeros((int(H * k), int(W * k)), np.uint8); f = W / 2250 * k
+        for i, p in enumerate(RANH): cv2.fillPoly(a, [np.int32(np.array(p) * f * 16)], 255, cv2.LINE_8, 4)
+        _RM['a'] = cv2.GaussianBlur(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))), (0, 0), 3); _RM['k'] = k
+    k = _RM['k']; M = np.float32([[pw / ex / k, 0, -mx * pw / ex], [0, ph / ez / k, -mz * ph / ez]])
+    return cv2.warpAffine(_RM['a'], M, (pw, ph), flags=cv2.INTER_AREA if pw / ex < k else cv2.INTER_LINEAR)
 def goc_lo(p):
     """bỏ điểm thừa nằm trên cạnh thẳng"""
     q = [p[i] for i in range(len(p)) if np.hypot(*(p[i] - p[i - 1])) > .25]
@@ -166,10 +179,10 @@ def kich_thuoc(a, lo):
     return nh, len(ra), hut
 class Ve:
     """Ghép đường kem + kích thước lô dưới lớp nét vẽ của CĐT. to_px: mét -> px phối cảnh để bám lòng đường."""
-    def __init__(self, phoi_canh, to_px):
+    def __init__(self, phoi_canh, to_px, dai_lo=None):
         self.a, self.via, self.ria, self.lo, self.tim = mat_na(nen_xam(phoi_canh), to_px)
         self.nhan, self.khop, self.hut = kich_thuoc(self.a, self.lo)
-        from PIL import ImageFont
+        from PIL import ImageFont; self.dai_lo = dai_lo or []
         self.f = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 72); self.the = {}
     def pill(self, t):
         from PIL import Image, ImageDraw
@@ -191,6 +204,10 @@ class Ve:
         bien = cv2.morphologyEx(cv2.copyMakeBorder(bien.astype(np.uint8), k, k, k, k, cv2.BORDER_REPLICATE), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))[k:-k, k:-k] > 0
         trang = (trang & ~bien & (q(self.lo)[..., 0] < .5))[..., None]
         A = np.where(trang, np.float32(CHU) * al, A)
+        # chữ đại lộ (nét chữ to) màu đỏ cho dễ nhìn
+        dl = np.zeros((ph, pw), np.uint8)
+        for q4 in self.dai_lo: cv2.fillPoly(dl, [np.int32((np.array(q4) - [mx, mz]) * [pw / ex, ph / ez])], 1)
+        A = np.where(trang & (dl[..., None] > 0), np.float32(DO) * al, A)
         ra = N * (1 - a) + (A + nen * tr) * a
         s = pw / ex
         for t, x, y, g in self.nhan:   # nhãn cao 2,2 m trên vỉa hè

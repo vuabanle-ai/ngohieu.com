@@ -82,7 +82,16 @@ class Trang:
         return VE.ghep(*ra, mx, mz, ex, ez)
 _d = fitz.open(sys.argv[2]); _q = fitz.Pixmap(_d, 40); _q = np.frombuffer(_q.samples, np.uint8).reshape(_q.h, _q.w, _q.n)[..., 2::-1].copy()   # phối cảnh gốc 4096 px
 def _tp(X, Y): x, y = tmb_pt(X, Y); return np.array([int((x - 1045) / 6004 * 4096), int((y + 132) / 4287 * 2925)])
-VE = KD.Ve(_q, _tp); print('kích thước lô: khớp', VE.khop, 'lô,', len(VE.nhan), 'nhãn, bỏ trống', len(VE.hut)); del _d, _q
+# khung 4 góc chữ "ĐẠI LỘ …" trong PDF, đổi ra mét
+_R2 = np.array([tmb_pt(0, 0), tmb_pt(W, 0), tmb_pt(0, H)]); _dl = []
+_iv = np.linalg.inv(np.array([(_R2[1] - _R2[0]) / W, (_R2[2] - _R2[0]) / H]).T)
+for _b in _d[0].get_text('dict')['blocks']:
+    for _l in _b.get('lines', []):
+        _t = ''.join(s['text'] for s in _l['spans'])
+        if _l['spans'][0]['size'] < 16 or _l['spans'][0]['size'] > 20: continue
+        u = np.array(_l['dir']); v = np.array([-u[1], u[0]]); r = _l['bbox']; g4 = np.array([[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]]); m = g4.mean(0); hs = _l['spans'][0]['size'] * .95
+        L4 = (max((g4 - m) @ u) - hs * abs(u[0] * u[1])) * 1.06; _dl.append([(_iv @ (m + u * a * L4 + v * b * hs - _R2[0])).tolist() for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+VE = KD.Ve(_q, _tp, _dl); print('đại lộ', len(_dl)); print('kích thước lô: khớp', VE.khop, 'lô,', len(VE.nhan), 'nhãn, bỏ trống', len(VE.hut)); del _d, _q
 LOP = [  # tên, pdf, hàm, px/m, khung mét [x0, z0, x1, z1]
     ('mb', sys.argv[1], mb_pt, 16, [X0, Z0, X0 + MW, Z0 + MH]),
     ('tmb', sys.argv[2], tmb_pt, 10, [0, 0, W, H]),
@@ -117,7 +126,7 @@ for ten, rw in () if THU else (('nen-king-park', 6145), ('nen-king-park-nho', 25
     lo = P.min(0) - 4; hi = np.maximum(P.max(0), tmb_pt(W, H)) + 4; lo, hi = kep(lo, hi)
     M = cv2.getAffineTransform(np.float32([(p - lo) * zz for p in P]), np.float32([[0, 0], [rw, 0], [0, rh]]))
     t = pg.anh(zz, lo, hi, M, (rw, rh), 0, 0, W, H)
-    cv2.imwrite(os.path.join(DA, ten + '.webp'), cv2.cvtColor(t, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_WEBP_QUALITY, 85]); print(ten, rw, rh)
+    luu(os.path.join(DA, ten + '.webp'), t, KD.ranh(0, 0, W, H, rw, rh), 85); print(ten, rw, rh)
 if not CHI and not THU:   # nền nhẹ của lớp mb, vẽ lại từ PDF, cùng mặt nạ
     pg = Trang(sys.argv[1])
     for ten in ('nen-mo-ban', 'nen-mo-ban-nho'):
@@ -126,7 +135,7 @@ if not CHI and not THU:   # nền nhẹ của lớp mb, vẽ lại từ PDF, cù
         lo = P.min(0) - 4; hi = np.maximum(P.max(0), mb_pt(X0 + MW, Z0 + MH)) + 4
         M = cv2.getAffineTransform(np.float32([(p - lo) * zz for p in P]), np.float32([[0, 0], [rw, 0], [0, rh]]))
         t = pg.anh(zz, lo, hi, M, (rw, rh), X0, Z0, MW, MH)
-        luu(os.path.join(DA, ten + '.webp'), t, giu(X0, Z0, MW, MH, rw, rh), 88)
+        luu(os.path.join(DA, ten + '.webp'), t, np.minimum(giu(X0, Z0, MW, MH, rw, rh), KD.ranh(X0, Z0, MW, MH, rw, rh)), 88)
 for ten, pdf, f, ppm, (bx0, bz0, bx1, bz1) in LOP:
     if THU and ten != THU[0]: continue
     page = Trang(pdf); tm = TS / ppm
@@ -138,7 +147,8 @@ for ten, pdf, f, ppm, (bx0, bz0, bx1, bz1) in LOP:
             if THU and (str(i), str(j)) != tuple(THU[1:3]): continue
             mx, mz = bx0 + i * tm, bz0 + j * tm
             ex, ez = min(tm, bx1 - mx), min(tm, bz1 - mz)   # ô rìa ngắn hơn
-            pw, ph = int(round(ex * ppm)), int(round(ez * ppm)); al = giu(mx, mz, ex, ez, pw, ph) if ten == 'mb' else None
+            pw, ph = int(round(ex * ppm)), int(round(ez * ppm)); al = KD.ranh(mx, mz, ex, ez, pw, ph)
+            if ten == 'mb': al = np.minimum(al, giu(mx, mz, ex, ez, pw, ph))
             if al is not None and al.max() == 0: bo.append([i, j]); continue
             if BU and os.path.exists(os.path.join(d, f'{i}_{j}.webp')): continue
             P = np.array([f(mx, mz), f(mx + ex, mz), f(mx, mz + ez)])
