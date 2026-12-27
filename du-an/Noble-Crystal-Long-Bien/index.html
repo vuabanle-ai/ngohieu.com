@@ -197,20 +197,22 @@ const veTang = () => { const t = TANG[toaChon]; $('tangNav').hidden = !t; if (!t
  $('tangDs').innerHTML = `<button type="button" data-i="0" aria-pressed="${!tangChon}">Cả tòa</button>` + t.ds.map((n, k) => [n, k + 1]).reverse().map(([n, i]) => `<button type="button" data-i="${i}" class="${i <= 3 ? 'de' : ''}" aria-pressed="${tangChon === i}" aria-label="Tầng ${n}">${n}</button>`).join('') };
 $('tangDs').onclick = e => { const b = e.target.closest('button'); if (b) moTang(toaChon, +b.dataset.i) };
 const moTang = (ma, i) => { toaChon = ma; tangChon = i || null; const t = TANG[ma];
- if (!i) { $('mbt').hidden = true; st.classList.remove('mt'); S && S.chon(ma); veTang(); return }
- const n = t.ds[i - 1], lo = t.t1.includes(n) ? 1 : t.t2.includes(n) ? 2 : 0; S && S.tang(ma, i, `${ma} · Tầng ${n}`, lo ? `${ma}-${lo}` : null, lo ? t['a' + lo] : null); veTang(); $('tom').hidden = true; st.classList.add('mt'); $('mbt').hidden = false;
+ $('mbGoc').hidden = true; if (!i) { $('mbt').hidden = true; st.classList.remove('mt'); S && S.chon(ma); veTang(); return }
+ const n = t.ds[i - 1], lo = t.t1.includes(n) ? 1 : t.t2.includes(n) ? 2 : 0; S && S.tang(ma, i, `${ma} · Tầng ${n}`, lo ? `${ma}-${lo}` : null, lo ? t['a' + lo] : null); veTang(); $('tom').hidden = true; $('mbt').hidden = true;
  const loai = t.t1.includes(n) ? 1 : t.t2.includes(n) ? 2 : 0;
  $('mbtTen').textContent = `Tòa ${ma} ${TOA[ma].ten} · Tầng ${n}`;
  if (!loai) { $('mbtGhi').textContent = 'Tầng ' + n + ' thuộc khối đế thương mại dịch vụ Crystal Plaza (tầng 1 – 3), không có căn hộ.'; $('mbtImg').hidden = true; $('mbtTo').hidden = true; return }
  const ghep = loai === 1 ? t.t2[t.t1.indexOf(n)] : t.t1[t.t2.indexOf(n)];
  $('mbtGhi').textContent = `Mặt bằng tầng ${loai} căn hộ đã ghép lên sàn tòa. Sky Villa thông tầng: tầng ${n} cùng căn với tầng ${ghep}. Mặt bằng điển hình của chủ đầu tư, áp dụng các tầng ${(loai === 1 ? t.t1 : t.t2).join(', ')}. Bấm “Phóng to” để xem nét mã căn, diện tích.`;
- const im = $('mbtImg'); im.hidden = true; $('mbtTo').hidden = false; im.src = loai === 1 ? t.a1 : t.a2; im.alt = `Mặt bằng tầng ${loai} căn hộ tòa ${ma} ${TOA[ma].ten}, Noble Crystal Long Biên`;
+ const im = $('mbtImg'); im.hidden = true; $('mbGoc').hidden = false; im.src = loai === 1 ? t.a1 : t.a2; im.alt = `Mặt bằng tầng ${loai} căn hộ tòa ${ma} ${TOA[ma].ten}, Noble Crystal Long Biên`;
 };
-$('mbtImg').onclick = $('mbtTo').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbtImg').src, ten: $('mbtImg').alt } }));
+// Chọn tầng ra thẳng mặt bằng trên tòa, không mở ô thông tin (anh Hiếu yêu cầu 27/12/2026); bản vẽ to mở bằng nút nhỏ này.
+{ const b = document.createElement('button'); b.type = 'button'; b.id = 'mbGoc'; b.hidden = true; b.textContent = 'Bản vẽ gốc'; b.style.cssText = 'position:absolute;right:8px;bottom:12px;z-index:6;border:0;background:#fff;border-radius:9px;min-height:34px;padding:0 12px;font:600 12.5px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;box-shadow:0 1px 5px rgba(0,0,0,.28);cursor:pointer'; st.append(b) }
+$('mbGoc').onclick = $('mbtImg').onclick = $('mbtTo').onclick = () => dispatchEvent(new CustomEvent('xem-anh', { detail: { src: $('mbtImg').src, ten: $('mbtImg').alt } }));
 $('mbtX').onclick = () => moTang(toaChon, 0);
-const chonToa = (ma, i) => { if (!ma) { toaChon = null; tangChon = null; $('tangNav').hidden = true; $('mbt').hidden = true; st.classList.remove('mt'); $('tom').hidden = true; S && S.chon(null); return }
+const chonToa = (ma, i) => { if (!ma) { $('mbGoc').hidden = true; toaChon = null; tangChon = null; $('tangNav').hidden = true; $('mbt').hidden = true; st.classList.remove('mt'); $('tom').hidden = true; S && S.chon(null); return }
  if (i && ma === toaChon) return moTang(ma, i); moTang(ma, 0); S && S.chon(ma); tom(ma) };
-const che = mb => { if (mb) { $('tangNav').hidden = true; $('mbt').hidden = true } st.classList.toggle('mb', mb); $('bMb').setAttribute('aria-pressed', mb); $('b3d').setAttribute('aria-pressed', !mb) };
+const che = mb => { if (mb) { $('mbGoc').hidden = true; $('tangNav').hidden = true; $('mbt').hidden = true } st.classList.toggle('mb', mb); $('bMb').setAttribute('aria-pressed', mb); $('b3d').setAttribute('aria-pressed', !mb) };
 $('tomX').onclick = () => { $('tom').hidden = true };
 $('b3d').onclick = () => { che(false); chonToa(null); S && S.nhin(null) };
 $('bMb').onclick = () => che(true);
