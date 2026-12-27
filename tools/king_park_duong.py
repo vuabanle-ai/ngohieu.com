@@ -87,6 +87,14 @@ def mat_na(xam, f):
     ria = cv2.GaussianBlur(cv2.max(cv2.morphologyEx(via, cv2.MORPH_GRADIENT, np.ones((2, 2), np.uint8)), 0), (0, 0), .5)
     return a, via, ria, lo, tim
 
+cheo = lambda a, b: a[0] * b[1] - a[1] * b[0]
+def goc_lo(p):
+    """bỏ điểm thừa nằm trên cạnh thẳng"""
+    q = [p[i] for i in range(len(p)) if np.hypot(*(p[i] - p[i - 1])) > .25]
+    while True:
+        n = len(q); k = [i for i in range(n) if n > 4 and abs(cheo(q[i] - q[i - 1], q[(i + 1) % n] - q[i])) < .07 * np.hypot(*(q[i] - q[i - 1])) * np.hypot(*(q[(i + 1) % n] - q[i]))]
+        if not k: return np.array(q)
+        q.pop(k[0])
 def kich_thuoc(a, lo):
     """[(chữ, x, y, góc độ)], số lô khớp, danh sách không khớp"""
     TRU = {'TD', 'HT'}; P = [np.array(l[2]) for l in LO]; tam = np.array([p.mean(0) for p in P]); ra, hut = [], []
@@ -106,16 +114,34 @@ def kich_thuoc(a, lo):
             for s in range(8, 41):   # chiều sâu chẵn mét; lô cong, lô lẻ không suy ra được thì bỏ trống
                 if abs(s - dai) > .6: continue
                 for ct in (0, 2, 3.125, 4.5, 8, 12.5, 16):
-                    if abs(ct - cat) > (2.6 if ct == 0 else 1.3): continue
+                    if abs(ct - cat) > (4.3 if ct == 0 else 1.3): continue
                     if abs(t * s - ct - l[4]) > .12: continue
                     d = abs(s - dai) + abs(t - ngan) + abs(ct - cat) * .05
                     if best is None or d < best[0]: best = (d, t, s)
+        lech = 0
+        if not best and ho:   # vòng 2 (27/12/2026): lô lẻ, lô cong, lô góc. Lấy số đo trên viền CĐT tới 0,1 m, vẫn phải ra đúng DT đất in
+            pv = goc_lo(P[i]); bu = 0 if l[3] in TRU else .5; g2 = None
+            if len(pv) == 4:   # tứ giác: bề ngang trung bình của hai cạnh ngắn, sâu = khoảng cách vuông góc
+                e4 = np.roll(pv, -1, 0) - pv; d4 = np.hypot(*e4.T); k4 = 0 if d4[0] + d4[2] < d4[1] + d4[3] else 1
+                m = (d4[k4] + d4[k4 + 2]) / 2; f4 = e4[k4] / d4[k4]; h4 = -e4[k4 + 2] / d4[k4 + 2]
+                if f4 @ h4 > .97: g2 = (m + bu, dtv / m, 0)
+            else:              # lô vát góc: khung chữ nhật trừ phần vát
+                e5 = np.roll(pv, -1, 0) - pv; d5 = np.hypot(*e5.T); th = np.abs(e5 @ u) / d5; xien = (th > .08) & (th < .992)
+                if not (xien & (d5 > 7) & ~((th > .55) & (th < .85) & (d5 < 10.5))).any(): g2 = (ngan + bu, dai, cat)
+            if g2:
+                n5 = lambda q, b: abs(q / b - round(q / b)) < .01
+                for t in np.arange(np.ceil((g2[0] - .45) * 2) / 2, g2[0] + .46, .5):      # mặt tiền tròn nửa mét, chiều sâu suy từ đúng DT in
+                    s = (l[4] + g2[2]) / t; s0 = round(s) if abs(t * round(s) - g2[2] - l[4]) <= (.9 if g2[2] else .35) else round(s * 2) / 2 if abs(t * round(s * 2) / 2 - g2[2] - l[4]) <= (.6 if g2[2] else .2) else round(s, 2) if not g2[2] and n5(s, .05) and abs(s * 20 - round(s * 20)) < 1e-6 else round(s, 1)
+                    if g2[2] and not n5(s0, .5) or abs(s0 - g2[1]) > (.3 if g2[2] else .55) or (g2[2] and abs(t - g2[0]) > .2): continue
+                    d = abs(t - g2[0]) + abs(s0 - g2[1]) * .5 + (0 if n5(s0, 1) else .05 if n5(s0, .5) else .12)
+                    if best is None or d < best[0]: best = (d, t, s0); lech = 1
+                if not best and abs(g2[0] * g2[1] - g2[2] * 1.0 - l[4]) < .05 * l[4]: best = (9, round(g2[0], 1), 0); lech = 1                     # chỉ chắc mặt tiền: ghi "MT 9,3m"
         if not best or not ho: hut.append((l[0], l[4], round(ngan, 2), round(dai, 2), round(cat, 2), len(ho))); continue
-        so = lambda q: ('%.1f' % q).rstrip('0').rstrip('.').replace('.', ',')
-        ten = f'{so(best[1])}x{so(best[2])}m'
+        so = lambda q: ('%.2f' % q).rstrip('0').rstrip('.').replace('.', ',')
+        ten = f'{so(best[1])}x{so(best[2])}m' if best[2] else f'MT {so(best[1])}m'
         goc4 = cat > 3 and len(ho) > 1
         ho.sort(key=lambda q: (-q[2] if goc4 else abs(q[2] - ngan)) - (.6 if co(a, c + q[0] * (q[1] / 2 + 9)) else 0)); n, ng, r = ho[0]
-        ra.append([ten, c + n * ng / 2, n, r, l[0].rsplit('-', 1)[0], l[0]])
+        ra.append([ten, c + n * ng / 2, n, r, l[0].rsplit('-', 1)[0], l[0], best[1], best[2], lech])
     # gộp các lô liền nhau cùng kích thước, cùng mép đường
     dung, nhom = set(), []
     for i, q in enumerate(ra):
@@ -124,7 +150,7 @@ def kich_thuoc(a, lo):
         while hang:
             j = hang.pop()
             for k, t in enumerate(ra):
-                if k in dung or t[0] != q[0] or t[2] @ ra[j][2] < .97: continue
+                if k in dung or not (t[0] == q[0] or (t[8] and q[8] and abs(t[6] - q[6]) < .05 and abs(t[7] - ra[j][7]) < .6)) or t[2] @ ra[j][2] < .97: continue
                 e = t[1] - ra[j][1]
                 if np.hypot(*e) < (t[3] + ra[j][3]) / 2 + 1.6 and abs(e @ ra[j][2]) < 2.2: dung.add(k); g.append(k); hang.append(k)
         nhom.append(g)
@@ -136,7 +162,7 @@ def kich_thuoc(a, lo):
             f = (k + .5) / m * (len(g) - 1); a0 = o[int(np.floor(f))]; a1 = o[int(np.ceil(f))]; p = (q[a0] + q[a1]) / 2; n = ra[g[a0]][2]
             goc = np.degrees(np.arctan2(n[0], -n[1])); goc = (goc + 90) % 180 - 90
             if goc <= -89: goc += 180
-            nh.append((ra[g[0]][0], *(p + n * 1.75), goc))
+            nh.append((ra[g[a0]][0], *((q[a0] if ra[g[0]][8] else p) + n * 1.75), goc))
     return nh, len(ra), hut
 class Ve:
     """Ghép đường kem + kích thước lô dưới lớp nét vẽ của CĐT. to_px: mét -> px phối cảnh để bám lòng đường."""
