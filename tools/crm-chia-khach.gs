@@ -7,6 +7,8 @@
  *      vì bot đó đang được đọc tin bằng tools/telegram.py); rồi chạy hàm caiDat một lần.
  * Tắt: chạy hàm tat. KHÔNG ghi mã bot, tên nhân sự, tên khách vào tệp này (kho công khai).
  *
+ * Mỗi sáng 7h30: trợ lý AI tìm lại căn cho các việc "Giao việc cho AI" (quỹ đại lý crm/quy-can.json + tin chợ hang_cho),
+ * rồi nhắn từng người đã nối Telegram danh sách việc trong ngày, việc quá hạn, căn mới trợ lý tìm được.
  * Trường trên crm_khach: cho (đợi gọi lần đầu), giaoLuc, bao (mã người đã báo), baoLuc (mốc tính giờ), nhac, luot (những người đã được giao).
  */
 var DB = 'projects/ngohieu-ed4c5/databases/(default)/documents';
@@ -30,6 +32,7 @@ function chay() {
     noiTele();
     if (now.getMinutes() % 10 === 0) ghi([sua('crm_cai_dat/may', { t: iso(now) })]);
     xuLy(now);
+    try { sang(now); } catch (e) { console.error('Báo sáng: ' + e.message); }
   } finally { khoa.releaseLock(); }
 }
 
@@ -94,6 +97,65 @@ function xuLy(now) {
     chu(ai ? '↪️ Khách ' + h(c.name) + ': ' + h(ten(cu)) + ' chưa gọi, đã chuyển sang ' + h(ai.ten) + '.' : '🚨 Khách ' + h(c.name) + ' đã về kho chung, chưa ai gọi. Anh giao lại giúp.', moi);
   }
 }
+
+/* ---- báo việc buổi sáng ---- */
+function sang(now) {
+  var vn = new Date(+now + 252e5), ngay = vn.toISOString().slice(0, 10), P = PropertiesService.getScriptProperties();
+  if (vn.getUTCHours() * 60 + vn.getUTCMinutes() < 450 || P.getProperty('SANG') === ngay) return;
+  P.setProperty('SANG', ngay);
+  var V = tim('crm_viec', 'done', false), NV = {}, TG = {};
+  tatCa('crm_nv').forEach(function (n) { NV[n._id] = n; });
+  tatCa('crm_quyen').forEach(function (q) { if (q.tg && !q.khoa) TG[q.nv] = q.tg; });
+  var ai = V.filter(function (v) { return v.ai && v.ai.lap !== false; });
+  if (ai.length) {
+    var nguon = napNguon(), luc = iso(now);
+    ai.forEach(function (v) { try { v.kq = chayAI(v.ai, nguon, v.kq, luc); ghi([sua(v._p, { kq: v.kq })]); } catch (e) { console.error('AI ' + v._id + ': ' + e.message); } });
+  }
+  var dong = function (v) { return '• ' + (v.time ? v.time + ' ' : '') + h(v.type) + ': ' + h(v.text) + (v.kh ? ' – ' + h(v.kh) : ''); };
+  Object.keys(TG).forEach(function (id) {
+    var l = V.filter(function (v) { return v.sales === id && !v.ai && v.due <= ngay; }).sort(function (a, b) { return (a.due + (a.time || '99')).localeCompare(b.due + (b.time || '99')); });
+    var qh = l.filter(function (v) { return v.due < ngay; }), hn = l.filter(function (v) { return v.due === ngay; });
+    var am = V.filter(function (v) { return v.sales === id && v.ai && v.kq && v.kq.moi && v.kq.moi.length; });
+    var t = '☀️ <b>Việc hôm nay ' + ngay.split('-').reverse().join('/') + '</b>\n';
+    t += hn.length ? hn.slice(0, 12).map(dong).join('\n') + (hn.length > 12 ? '\n… và ' + (hn.length - 12) + ' việc nữa' : '') : 'Hôm nay chưa có việc nào trong CRM.';
+    if (qh.length) t += '\n\n⚠️ <b>Quá hạn ' + qh.length + ' việc</b>\n' + qh.slice(0, 6).map(dong).join('\n');
+    if (am.length) t += '\n\n🤖 <b>Trợ lý tìm được căn mới</b>\n' + am.map(function (v) { return '• ' + v.kq.moi.length + ' căn' + (v.kh ? ' cho ' + h(v.kh) : '') + ': ' + h(v.text.replace(/^[^:]*: /, '')); }).join('\n');
+    if (id === 'chu') {
+      var ds = Object.keys(NV).filter(function (k) { return k !== 'chu' && !NV[k].khoa; }).map(function (k) {
+        var n = V.filter(function (v) { return v.sales === k && !v.ai && v.due < ngay; }).length; return n ? '• ' + h(NV[k].ten) + ': ' + n + ' việc quá hạn' : '';
+      }).filter(String);
+      if (ds.length) t += '\n\n👥 <b>Cả đội</b>\n' + ds.join('\n');
+    }
+    if (!hn.length && !qh.length && !am.length && id !== 'chu') return;
+    tele('sendMessage', { chat_id: TG[id], text: t, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'Mở Việc hôm nay', url: WEB + '#viec' }]] } });
+  });
+}
+function napNguon() {
+  var q = JSON.parse(UrlFetchApp.fetch('https://choduan.com/crm/quy-can.json?t=' + Date.now(), { muteHttpExceptions: true }).getContentText() || '{"ds":[]}');
+  var l = q.ds.map(function (x) { return { k: 'q:' + x[0] + ':' + x[1], src: 'quy', p: x[0], ma: x[1], loai: x[2], dt: x[3], gia: x[4], huong: x[5], gd: 'ban' }; });
+  hoi({ from: [{ collectionId: 'hang_cho' }], orderBy: [{ field: { fieldPath: 't' }, direction: 'DESCENDING' }], limit: 800 }).forEach(function (o) {
+    if (!o.ban) l.push({ k: 'c:' + o._id, src: 'cho', p: o.du_an || '', ma: o.ma || '', loai: [o.loai, o.pn].filter(Boolean).join(' '), dt: Number(o.dt) || 0, gia: Number(o.gia) || 0, huong: o.huong || '', gd: o.gd || 'ban' });
+  });
+  return l;
+}
+/* ---- trợ lý tìm căn: giống hệt khối cùng tên trong crm/index.html, sửa thì sửa cả hai ---- */
+function fo(s){return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+var LOAI_RX={'Căn hộ':/\dpn|\dbr|studio|duplex|penthouse|can ho|simplex|triplex|chung cu/,'Liền kề':/lien ke|nha pho|townhouse/,'Song lập':/song lap/,'Đơn lập':/don lap/,'Shophouse':/shop/,'Đất nền':/dat nen|^dat/};
+function daGon(s){return fo(s).replace(/\b(vinhomes|vin|du an|khu do thi|kdt)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()}
+function khopCan(x,a){
+ if(a.k==='chu'&&x.src==='quy')return false;
+ if((a.gd||'ban')!==(x.gd||'ban'))return false;
+ if(a.da){var p=daGon(x.p),q=daGon(a.da);if(!p||!q||!(p===q||(' '+p+' ').indexOf(' '+q+' ')>=0||(' '+q+' ').indexOf(' '+p+' ')>=0))return false}
+ var l=fo(x.loai);
+ if(a.loai&&LOAI_RX[a.loai]&&(!LOAI_RX[a.loai].test(l)||(a.loai==='Liền kề'&&/shop/.test(l))))return false;
+ if(a.pn&&!(a.pn==='Studio'?/studio/:new RegExp(a.pn[0]+' ?(pn|br|n\\b|ngu)')).test(l))return false;
+ var g=(x.gia||0)/1e9;if(a.bmin&&!(g>=a.bmin))return false;if(a.bmax&&!(g>0&&g<=a.bmax))return false;
+ if(a.dmin&&!(x.dt>=a.dmin))return false;if(a.dmax&&!(x.dt>0&&x.dt<=a.dmax))return false;
+ if(a.huong&&String(x.huong||'').split(/\s*[–,\/-]\s*/).map(fo).indexOf(fo(a.huong))<0)return false;
+ return true}
+function chayAI(a,nguon,kq,luc){kq=kq||{};var l=nguon.filter(function(x){return khopCan(x,a)}).sort(function(x,y){return(x.gia||9e15)-(y.gia||9e15)}),k=l.map(function(x){return x.k}),cu=kq.seen,mo=kq.moi||[];
+ var moi=cu?k.filter(function(x){return cu.indexOf(x)<0||mo.indexOf(x)>=0}).slice(0,50):[],seen=k.slice(0,300);(cu||[]).forEach(function(x){if(seen.length<400&&seen.indexOf(x)<0)seen.push(x)});
+ return{t:luc,n:l.length,seen:seen,moi:moi}}
 
 /* ---- giờ làm việc (giờ Việt Nam), giống phutLam trong crm/index.html ---- */
 function phutLam(a, b, g1, g2) {
