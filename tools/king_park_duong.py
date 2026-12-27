@@ -8,16 +8,20 @@ DA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '
 D = json.load(open(os.path.join(DA, 'lots-king-park.json'))); W, H = D['meta']['w'], D['meta']['h']; LO = D['lots']
 # Cát Tường phía bắc, phía đông: PDF CĐT chưa có, dựng lại từ ảnh sơ đồ anh Hiếu gửi (28/12/2026): lô, nhãn kích thước, mã đọc được
 CT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'king_park_cat_tuong.json')))
-_moi = set(D['meta'].get('anh', [])); LO_CU = [l for l in LO if l[0] not in _moi]; LO = LO_CU + [[l['m'], l['t'], l['p'], 'CT', l['d']] for l in CT['lo']]
+# Văn Hiến: cùng cách, có thêm tim đường, tên đường (tools/king_park_van_hien.json)
+VHI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'king_park_van_hien.json')))
+CT['lo'] += [dict(l, z='VH') for l in VHI['lo']]; CT['nhan'] += VHI['nhan']
+_moi = set(D['meta'].get('anh', [])); LO_CU = [l for l in LO if l[0] not in _moi]; LO = LO_CU + [[l['m'], l['t'], l['p'], l.get('z', 'CT'), l['d']] for l in CT['lo']]
 TEN = [("CÁT TƯỜNG 18 - 13m", 2433, 870, -60, 4.2), ("CÁT TƯỜNG 18 - 13m", 2383, 968, -60, 4.2), ("CÁT TƯỜNG 17 - 13m", 2466.5, 899, -60, 4.2), ("CÁT TƯỜNG 16 - 13m", 2500.2, 920.2, -60, 4.2), ("CÁT TƯỜNG 15 - 13m", 2538, 942, -60, 4.2),
- ("CÁT TƯỜNG 12 - 13m", 2580, 974, -51.7, 4.2), ("CÁT TƯỜNG 21 - 13m", 2502, 872, 30, 4.2), ("CÁT TƯỜNG 20 - 15m", 2462, 949, 30, 4.2), ("CÁT TƯỜNG 19 - 13m", 2386, 1035, 15, 4.2),
+ ("CÁT TƯỜNG 21 - 13m", 2502, 872, 30, 4.2), ("CÁT TƯỜNG 20 - 15m", 2462, 949, 30, 4.2), ("CÁT TƯỜNG 19 - 13m", 2386, 1035, 15, 4.2),
  ("CÁT TƯỜNG 5 - 15m", 3046, 1902, -36, 4.2), ("CÁT TƯỜNG 6 - 13m", 3021, 1986, 54, 4.2), ("CÁT TƯỜNG 7 - 13m", 3060.4, 1959, 54, 4.2), ("CÁT TƯỜNG 8 - 15m", 3097, 1932, 54, 4.2), ("CÁT TƯỜNG 9 - 13m", 3136.6, 1903, 54, 4.2),
  ("CÁT TƯỜNG 1 - 13m", 3158, 2068, -35.5, 4.2), ("CÁT TƯỜNG 1 - 13m", 3238, 2010, -35.5, 4.2), ("CÁT TƯỜNG 2 - 13m", 3105, 2106, 54, 4.2), ("CÁT TƯỜNG 3 - 15m", 3202, 2038, 38, 4.2), ("CÁT TƯỜNG 4 - 13m", 3274, 1980, 54, 4.2),
  ("CÁT TƯỜNG - 22m", 3199, 2106, -35.5, 4.2), ("CÁT TƯỜNG - 15m", 3279, 2046, -35.5, 4.2),
  ("ĐẠI LỘ THỊNH VƯỢNG - 35m", 2362, 846, -58.5, 9), ("ĐẠI LỘ CÁT TƯỜNG - 48,5m", 3152, 1990, -35.5, 9)]
-BIEN_CU = [[(2366, 806), (2404, 750), (2556, 834), (2524, 894)], [(3124, 2126), (3302, 2003), (3348, 2084), (3174, 2204)],
+TEN += [tuple(t) for t in VHI['ten']]
+BIEN_CU = [[(950, 1172), (1128, 1112), (1148, 1180), (974, 1238)], [(2366, 806), (2404, 750), (2556, 834), (2524, 894)], [(3124, 2126), (3302, 2003), (3348, 2084), (3174, 2204)],
  [(2316, 1008), (2326, 1042), (2440, 1070), (2482, 1012), (2535, 1050), (2700, 845), (2660, 838), (2585, 928), (2520, 1022), (2470, 988), (2420, 1040), (2350, 1010)]]   # biển "Phân khu CÁT TƯỜNG" in trong PDF đè lên lô: gỡ, vẽ lại chỗ khác
-BIEN = [(2512, 806, 30), (3262, 2110, -35.5)]
+BIEN = [(2512, 806, 30, 'CÁT TƯỜNG'), (3262, 2110, -35.5, 'CÁT TƯỜNG'), (1062, 1206, -16, 'VĂN HIẾN')]
 S = 4   # px/m của mặt nạ
 NEN, LE, VIEN, CHU, XANH, DO = (247, 230, 214), (252, 243, 234), (178, 160, 146), (70, 58, 54), (0, 110, 200), (205, 22, 28)   # RGB: lòng đường, vỉa hè, bó vỉa, chữ tên đường, nhãn kích thước
 # tim đường (toạ độ - (1250, 1000) m, rộng m, có bám ảnh không)
@@ -64,6 +68,7 @@ TIM = [
  ([(1156, -73), (1102, 22)], 15, 0), ([(1745, 950), (1793, 1030)], 17, 0), ([(1148, -88), (1297, -9), (1345, 20)], 15.5, 0), ([(1159, -189), (1088, -73), (1045, -5)], 18, 0), ([(1925, 1012), (1990, 1062)], 24, 0), ([(2003, 962), (2052, 1025)], 24, 0), ([(1960, 1087), (2015, 1050)], 22, 0),
  ([(1800, 1035), (1870, 990), (1945, 935), (2010, 893)], 28, 0), ([(1740, 938), (1790, 905), (1880, 845)], 16, 0),
 ]
+TIM += [([(x - 1250, y - 1000) for x, y in p], w, k) for p, w, k in VHI['tim']]
 # meta.roads mang cờ `tim` là chính các tim này (chép sang cho cây, xe 3D), không vẽ hai lần
 def nen_xam(im):   # phối cảnh BGR -> độ "nhựa đường"
     b = cv2.blur(im, (5, 5)).astype(np.int16); B, G, R = b[..., 0], b[..., 1], b[..., 2]; v = b.max(2)
@@ -109,7 +114,7 @@ cheo = lambda a, b: a[0] * b[1] - a[1] * b[0]
 RANH = [
  [(176,1280),(178,1180),(190,1080),(210,990),(235,900),(268,820),(310,730),(365,660),(440,605),(490,545),(530,480),(545,445),(570,400),(640,325),(700,265),(755,210),(810,168),(860,152),(900,148),(955,155),(1030,185),(1090,230),(1150,278),(1205,307),(1260,330),(1340,355),(1400,385),(1480,430),(1560,480),(1601,508),(1518,613),(1490,600),(1455,626),(1376,604),(1303,738),(1420,815),(1530,905),(1560,932),(1680,890),(1768,1085),(1867,1035),(1950,1115),(2021,1185),(1820,1338),(1778,1272),(1705,1158),(1675,1180),(1690,1240),(1695,1315),(1632,1361),(1597,1290),(1602,1228),(1535,1280),(1568,1325),(1510,1366),(1415,1441),(1325,1319),(855,1321),(855,940),(835,850),(845,775),(815,800),(725,680),(697,691),(680,672),(575,700),(480,750),(430,800),(405,800),(370,860),(335,930),(305,1000),(284,1045),(320,1051),(377,1035),(389,1066),(345,1086),(355,1106),(300,1145),(250,1190),(225,1240),(218,1281)],
  [(1385,612),(1392,628),(1459,632),(1484,602),(1518,622),(1606,506),(1590,500),(1510,600),(1482,585),(1450,612)],
- [(575,694),(674,668),(684,712),(586,738)], [(870,1310),(969,1310),(969,1356),(870,1356)], [(1177,1310),(1304,1310),(1304,1355),(1177,1355)],
+ [(870,1310),(969,1310),(969,1356),(870,1356)], [(1177,1310),(1304,1310),(1304,1355),(1177,1355)],
  [(1431,788),(1540,866),(1516,908),(1405,838)]]
 _RM = {}
 def ranh(mx, mz, ex, ez, pw, ph):
@@ -117,7 +122,10 @@ def ranh(mx, mz, ex, ez, pw, ph):
         k = 2.; a = np.zeros((int(H * k), int(W * k)), np.uint8); f = W / 2250 * k
         for i, p in enumerate(RANH): cv2.fillPoly(a, [np.int32(np.array(p) * f * 16)], 255, cv2.LINE_8, 4)
         _RM['a'] = cv2.GaussianBlur(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))), (0, 0), 3); a = _RM['a']
-        for x, y, g in BIEN:
+        for l in CT['lo']:   # lô và đường sát lô Văn Hiến luôn giữ
+            if l.get('z') == 'VH' and l['m']: cv2.polylines(a, [np.int32(np.array(l['p']) * k * 16)], True, 255, int(13 * k), cv2.LINE_8, 4)
+        for p, w, _ in VHI['tim']: cv2.polylines(a, [np.int32(np.array(p) * k * 16)], False, 255, int((w + 7) * k), cv2.LINE_8, 4)
+        for x, y, g, _ in BIEN:
             c, s = np.cos(np.radians(g)), np.sin(np.radians(g)); cv2.fillPoly(a, [np.int32((np.array([(-46, -15), (46, -15), (46, 15), (-46, 15)]) @ np.array([[c, s], [-s, c]]) + [x, y]) * k * 16)], 255, cv2.LINE_8, 4)
         _RM['k'] = k
     k = _RM['k']; M = np.float32([[pw / ex / k, 0, -mx * pw / ex], [0, ph / ez / k, -mz * ph / ez]])
@@ -202,6 +210,11 @@ class Ve:
     """Ghép đường kem + kích thước lô dưới lớp nét vẽ của CĐT. to_px: mét -> px phối cảnh để bám lòng đường."""
     def __init__(self, phoi_canh, to_px, dai_lo=None):
         self.a, self.via, self.ria, self.lo, self.tim = mat_na(nen_xam(phoi_canh), to_px)
+        m = np.zeros_like(self.lo)
+        for l in CT['lo']: cv2.polylines(m, [np.int32(np.array(l['p']) * S * 16)], True, 255, int(64 * S), cv2.LINE_8, 4)
+        for p, w, _ in VHI['tim']: cv2.polylines(m, [np.int32(np.array(p) * S * 16)], False, 255, int(60 * S), cv2.LINE_8, 4)
+        for l in LO_CU: cv2.polylines(m, [np.int32(np.array(l[2]) * S * 16)], True, 0, int(50 * S), cv2.LINE_8, 4)
+        self.tron = m
         self.nhan, self.khop, self.hut = kich_thuoc(self.a, self.lo); self.nhan += [tuple(n) for n in CT['nhan']]; self.pc = phoi_canh; self.to_px = to_px; self.chu = {}
         from PIL import ImageFont; self.dai_lo = dai_lo or []
         self.f = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 72); self.the = {}
@@ -228,7 +241,6 @@ class Ve:
     def cat_tuong(self, ra, mx, mz, ex, ez):
         """vẽ hai cụm Cát Tường (lô, mã, DT, tên đường) và biển phân khu lên ảnh đã ghép"""
         ph, pw = ra.shape[:2]; s = pw / ex; q = lambda P: np.int32((np.array(P) - [mx, mz]) * s * 16)
-        if mx > 3420 or mx + ex < 2250 or mz > 2260 or mz + ez < 700: return ra
         ra = ra.astype(np.float32)
         for P in BIEN_CU:
             m = np.zeros((ph, pw), np.uint8); cv2.fillPoly(m, [q(P)], 255, cv2.LINE_AA, 4)
@@ -249,10 +261,10 @@ class Ve:
             if l['d']: self.dan(ra, self.tam_chu(f"{l['d']:.1f}m²", (40, 36, 34)), *(np.array([x, y]) + n * k), l['g'], 1.8, mx, mz, s)
         for t, x, y, g, cao in TEN: self.dan(ra, self.tam_chu(t, DO if cao > 6 else CHU), x, y, g, cao, mx, mz, s)
         for t, x, y, g in CT['nhan']: self.dan(ra, self.pill(t), x, y, g, 2.2, mx, mz, s)
-        for x, y, g in BIEN:
+        for x, y, g, chu in BIEN:
             co, si = np.cos(np.radians(g)), np.sin(np.radians(g)); R = np.array([[co, -si], [si, co]])
             cv2.fillPoly(ra, [q(np.array([(-46, -15), (46, -15), (46, 15), (-46, 15)]) @ R.T + [x, y])], (221, 79, 40), cv2.LINE_AA, 4)
-            self.dan(ra, self.tam_chu('Phân khu', (255, 255, 255)), *(R @ [0, -7.5] + [x, y]), g, 7, mx, mz, s); self.dan(ra, self.tam_chu('CÁT TƯỜNG', (255, 255, 255), 1), *(R @ [0, 4] + [x, y]), g, 14, mx, mz, s)
+            self.dan(ra, self.tam_chu('Phân khu', (255, 255, 255)), *(R @ [0, -7.5] + [x, y]), g, 7, mx, mz, s); self.dan(ra, self.tam_chu(chu, (255, 255, 255), 1), *(R @ [0, 4] + [x, y]), g, 14, mx, mz, s)
         return ra.clip(0, 255).astype(np.uint8)
     def lay(self, m, mx, mz, ex, ez, pw, ph):
         M = np.float32([[pw / ex / S, 0, -mx * pw / ex], [0, ph / ez / S, -mz * ph / ez]])
@@ -261,7 +273,8 @@ class Ve:
         """N ảnh thường, A nền phối cảnh đen, B nền trắng (RGB, cùng khung)"""
         ph, pw = N.shape[:2]; q = lambda m: self.lay(m, mx, mz, ex, ez, pw, ph); a = q(self.a)
         if a.max() == 0: return N
-        A = A.astype(np.float32); tr = (B.astype(np.float32) - A).mean(2, keepdims=True).clip(0, 255) / 255; al = 1 - tr   # al: độ phủ nét vẽ CĐT
+        A = A.astype(np.float32); tr = (B.astype(np.float32) - A).mean(2, keepdims=True).clip(0, 255) / 255
+        kv = q(self.tron); A = A * (1 - kv); tr = tr * (1 - kv) + kv; al = 1 - tr   # quanh Văn Hiến, Cát Tường mới: bỏ nét ranh CĐT in đè lên đường   # al: độ phủ nét vẽ CĐT
         nen = np.float32(NEN) * np.ones_like(A); v = q(self.via); nen = nen * (1 - v) + np.float32(LE) * v; r = q(self.ria); nen = nen * (1 - r) + np.float32(VIEN) * r
         c = A / np.maximum(al, .02); trang = ((c.min(2) > 205) & (al[..., 0] > .04))
         k = max(3, int(9 * pw / ex) | 1); bien = ((c[..., 0] > 190) & (c[..., 1] > 60) & (c[..., 1] < 100) & (c[..., 2] < 65) & (al[..., 0] > .9)) | ((c[..., 1] > c[..., 0] + 40) & (c[..., 0] < 90) & (al[..., 0] > .9))

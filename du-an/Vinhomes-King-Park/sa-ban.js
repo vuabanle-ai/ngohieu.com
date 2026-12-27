@@ -8,8 +8,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // quy-hang.json: {updated, available:{mã:{src,tcbg,loai,dt,dtxd,gia,huong}}, sold:{}}
 const $ = id => document.getElementById(id);
 const KHU = 'king-park';
-const ZNAME = { TD: 'Thời Đại', HT: 'Hưng Thịnh', VHO: 'Vinh Hoa', PQ: 'Phú Quý', LV: 'Lam Viên', CT: 'Cát Tường' };
-const ZMOI = new Set(['VHO', 'PQ', 'LV', 'CT']);   // phân khu chưa mở bán: mã căn, diện tích theo mặt bằng tổng CĐT 12/12/2026, chưa có mẫu nhà chi tiết
+const ZNAME = { TD: 'Thời Đại', HT: 'Hưng Thịnh', VHO: 'Vinh Hoa', PQ: 'Phú Quý', LV: 'Lam Viên', CT: 'Cát Tường', VH: 'Văn Hiến' };
+const ZMOI = new Set(['VHO', 'PQ', 'LV', 'CT', 'VH']);   // phân khu chưa mở bán: mã căn, diện tích theo mặt bằng tổng CĐT 12/12/2026, chưa có mẫu nhà chi tiết
 const duAn = () => 'Vinhomes King Park';
 const small = matchMedia('(max-width:900px)').matches;
 const TYPE = {
@@ -24,7 +24,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy, TSO] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=21`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=22`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   // thông số diện tích CĐT 25/12/2026 (HT A, Thời Đại đợt 1): [đợt, hình thức, DT đất, tổng DT sàn, DTXD tầng 1..5, tổng DTXD], chép đúng số in
   fetch('thong-so.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({}))
@@ -74,7 +74,7 @@ const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.Mes
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 data.meta.grounds = data.meta.grounds.filter(g => g.img !== 'nen-phan-khu-moi');   // nền phân khu mới (ảnh mờ) bỏ: nen-king-park nay vẽ từ TMB 12/12 đủ 6 phân khu
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=10`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=11`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -84,7 +84,7 @@ for (const [gi, g] of data.meta.grounds.entries()) {
 }
 // ô nét cắt từ PDF vector CĐT (tools/king_park_net.py): chỉ nạp ô đang nhìn khi phóng to quá độ nét của ảnh nền
 const NET = { lop: [], o: new Map(), dang: 0, t: 0 };
-fetch('net/net.json?v=10').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
+fetch('net/net.json?v=11').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
 const NBASE = { tmb: (small ? 2560 : 6145) / W, mb: (small ? 2048 : 4097) / (data.meta.grounds[1].corners[1][0] - data.meta.grounds[1].corners[0][0]) };
 const nFr = new THREE.Frustum(), nM = new THREE.Matrix4(), nB = new THREE.Box3(), nV = new THREE.Vector3();
 // bản đồ đường phố quanh dự án (OpenStreetMap), đặt theo tên đường của dự án trên OSM: Lạc Long Quân = Đại lộ Di Sản, Tinh Hoa, Thời Đại 8, Đường Thời Đại (lệch < 4 m; anh Hiếu yêu cầu 28/12/2026)
@@ -127,7 +127,7 @@ function netCapNhat(now) {
     let o = NET.o.get(k); if (o) { o.t = now; continue }
     if (NET.dang >= 8) continue; NET.dang++;
     o = { t: now }; NET.o.set(k, o);
-    new THREE.TextureLoader().load(`net/${k}.webp?v=10`, tx => {
+    new THREE.TextureLoader().load(`net/${k}.webp?v=11`, tx => {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (!NET.o.has(k)) { tx.dispose(); return }
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
@@ -146,7 +146,7 @@ const ARCH = {   // số tầng thân (chưa tính tầng áp mái), chiều cao
   P: { fl: 3, hb: 11.55, col: 2, bay: 7.5, man: 3.7 },   // SL1: 0,45 + 4,1 + 3,5 + 3,5; áp mái 3,5 → 15,25m
   K: { fl: 3, hb: 11.55, col: 2, bay: 7.5, man: 3.7 }
 };
-const ZARCH = { TD: 'Hiện đại', HT: 'Tân cổ điển', VHO: 'Light Neo-classic', PQ: 'Elegant Tonkin', LV: 'Prestige Classic', CT: 'Future Heritage' };   // PK3–PK7 theo Q&A CĐT   // theo tài liệu CĐT: PK1 Thời Đại kiến trúc hiện đại, PK2 Hưng Thịnh kiến trúc tân cổ điển
+const ZARCH = { TD: 'Hiện đại', HT: 'Tân cổ điển', VHO: 'Light Neo-classic', PQ: 'Elegant Tonkin', LV: 'Prestige Classic', CT: 'Future Heritage', VH: 'Refined Contemporary' };   // PK3–PK7 theo Q&A CĐT   // theo tài liệu CĐT: PK1 Thời Đại kiến trúc hiện đại, PK2 Hưng Thịnh kiến trúc tân cổ điển
 const MODERN = z => z === 'TD';
 const HTB = new Set(['HT', 'HT10', 'HT11', 'HT12', 'HT15', 'HT16', 'HT17']);   // khu 3B (Hưng Thịnh - B): LKE, SHA, SL1, ĐL
 // chọn cột mặt đứng / tường hồi / mái theo mẫu nhà từng dãy
@@ -822,7 +822,7 @@ $('chips').addEventListener('click', e => {
 });
 
 // ---------- card / selection ----------
-const DOC_ANH = new Set(data.meta.anh || []);   // căn Cát Tường phía bắc, phía đông: mã, DT đọc từ ảnh sơ đồ (28/12/2026)
+const DOC_ANH = new Set(data.meta.anh || []);   // căn Văn Hiến, Cát Tường phía bắc, phía đông: mã, DT đọc từ ảnh sơ đồ (28/12/2026)
 function fmtArea(a) { return a.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' }
 const selLine = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xe31b23, transparent: true, opacity: .9, depthTest: false, side: THREE.DoubleSide })); selLine.renderOrder = 9; selLine.visible = false; scene.add(selLine);
 function select(L, fly) {
