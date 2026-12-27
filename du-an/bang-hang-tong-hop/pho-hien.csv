@@ -7,7 +7,6 @@ HK-63,Còn hàng,,,,,,,,THP,,
 HK-65,Còn hàng,,,,,,,,"SSM, THP",,
 HK-77,Còn hàng,,,67.9,219.8,,,7234000000,MICC,,
 TC1-14,Còn hàng,,,70.0,232.9,,,7247000000,MICC,,
-TC1-30,Còn hàng,,,,,,,,"MD, RM, SSM, THP, VHS, VSR",,
 TC1-31,Còn hàng,,,70.0,241.4,,,7056702526,VIC,,
 TC1-35,Còn hàng,,,,,,,,"DMLQC, DVQC, MD, MG, MH, MV, NSL, RM, SSM, THP, VHS, VSR",,
 TC1-41,Còn hàng,,,,,,,,THP,,
@@ -15,8 +14,8 @@ TC1-86,Còn hàng,,,70.0,238.0,,,7479000000,VHS,,
 TC2-10,Còn hàng,,,70.0,232.9,,,7155393367,VIC,,
 TC2-12,Còn hàng,,,,,,,,VIC,,
 TC2-14,Còn hàng,,,70.0,232.9,,,7155393367,VIC,,
-TC2-21,Còn hàng,,,,,,,,"MD, RM, SSM, THP, VHS, VSR",,
-TC2-23,Còn hàng,,,,,,,,"MD, RM, SSM, THP, VHS, VSR",,
+TC2-21,Còn hàng,,,,,,,,"DVQC, MD, MH, RM, SSM, THP, VHS, VSR",,
+TC2-23,Còn hàng,,,,,,,,"DVQC, MD, MH, RM, SSM, THP, VHS, VSR",,
 TC3-23,Còn hàng,,,70,232.7,,,6788758446,FS,,
 TC3-27,Còn hàng,,,70.0,232.9,,,8112643884,VIC,,
 TC3-37,Còn hàng,,,,,,,,VSR,,
@@ -34,7 +33,7 @@ TP-36,Còn hàng,,,,,,,,RM,,
 TP-38,Còn hàng,,,,,,,,SSM,,
 TP-42,Còn hàng,,,,,,,,VSR,,
 TP-54,Còn hàng,,,,,,,,FSQC,,
-TP-56,Còn hàng,,,,,,,,"MD, RM, SSM, THP, VHS, VSR",,
+TP-56,Còn hàng,,,,,,,,"DVQC, MD, MH, RM, SSM, THP, VHS, VSR",,
 TP-58,Còn hàng,,,,,,,,"DML, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS, VSR",,
 TP-60,Còn hàng,,,144.1,427.8,,,16924216643,"DML, DMLQC, DV, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS, VSR",,
 TP-62,Còn hàng,,,134.5,447.6,,,16026768599,"DML, DMLQC, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS, VSR",,
@@ -43,7 +42,7 @@ TV-03,Còn hàng,,,,,,,,"DML, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, T
 TV-05,Còn hàng,,,,,,,,"DML, DMLQC, DV, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS, VSR",,
 TV-07,Còn hàng,,,,,,,,"DML, DMLQC, DVQC, EC, MD, MG, MH, MVQC, NSL, NSLQC, RM, SSM, THP, VHS, VSR",,
 TV-25,Còn hàng,,,,,,,,VHS,,
-TV-31,Còn hàng,,,,,,,,"MD, RM, SSM, THP, VHS, VSR",,
+TV-31,Còn hàng,,,,,,,,"DVQC, MD, MH, RM, SSM, THP, VHS, VSR",,
 TV-35,Còn hàng,,,,,,,,THP,,
 ĐLTC-12,Còn hàng,,,75.0,255.4,,,8945181970,VIC,,
 ĐLTC-26,Còn hàng,,,75.0,252.7,,,8625577114,VIC,,
@@ -67,7 +66,7 @@ TC1-17,Check hàng,,,70.0,232.7,,,7107841983,MV,"Đại lý khác bôi đỏ: MD
 TC1-22,Check hàng,,,,,,,,VIC,"Đại lý khác bôi đỏ: MD, THP, VHS",
 TC1-27,Check hàng,,,70.0,239.8,,,7177000000,MD,"Đại lý khác bôi đỏ: THP, VHS",
 TC1-29,Check hàng,,,70.0,238.0,,,7023245509,MD,"Đại lý khác bôi đỏ: THP, VHS",
-TC1-32,Check hàng,,,,,,,,SSM,"Đại lý khác bôi đỏ: MD, VHS",
+TC1-32,Check hàng,,,,,,,,SSM,"Đại lý khác bôi đỏ: DVQC, MD, THP, VHS",
 TC1-37,Check hàng,,,112.0,259.5,,,9095430664,MD,"Đại lý khác bôi đỏ: MD, THP, VHS",
 TC1-47,Check hàng,,,70.0,241.4,,,7147869172,MICC,"Đại lý khác bôi đỏ: DMLQC, MD",
 TC1-49,Check hàng,,,70.0,241.4,,,7147869172,"DML, DV, MD, MG, NSL, RM, SSM",Đại lý khác bôi đỏ: MV,
@@ -114,6 +113,7 @@ TC1-24,Đã bán,,,,,,,,,bôi đỏ,25/11/2026
 TC1-25,Đã bán,,,,,,,,,không còn trên bảng hàng,29/11/2026
 TC1-26,Đã bán,,,70.0,232.7,,,7153425306,,bôi đỏ,05/12/2026
 TC1-28,Đã bán,,,,,,,,,bôi đỏ,22/12/2026
+TC1-30,Đã bán,,,,,,,,,bôi đỏ,27/12/2026
 TC1-33,Đã bán,,,70.0,241.4,,,7056702526,,bôi đỏ,30/11/2026
 TC1-34,Đã bán,,,,232.7,,,8475342684,,bôi đỏ,24/11/2026
 TC1-36,Đã bán,,,,,,,,,bôi đỏ,24/11/2026
