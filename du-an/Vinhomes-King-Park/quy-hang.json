@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "20:02 27/12/2026",
+ "updated": "20:07 27/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -114,6 +114,30 @@
     "tttd": 14622869082,
     "chua_vat": 13541856415,
     "vat": 1081012667
+   }
+  },
+  "DLTH-43": {
+   "src": "VICTORY",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 417.9,
+   "tcbg": "Xây thô",
+   "gia": 14522000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14522000000
+   }
+  },
+  "DLTH-45": {
+   "src": "VICTORY",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 407.3,
+   "tcbg": "Xây thô",
+   "gia": 14623000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14623000000
    }
   },
   "DLTH-51": {
@@ -1126,30 +1150,6 @@
   }
  },
  "check": {
-  "DLTH-43": {
-   "src": "VICTORY",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 417.9,
-   "tcbg": "Xây thô",
-   "gia": 14522000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 14522000000
-   }
-  },
-  "DLTH-45": {
-   "src": "VICTORY",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 407.3,
-   "tcbg": "Xây thô",
-   "gia": 14623000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 14623000000
-   }
-  },
   "HT-72": {
    "src": "METRO",
    "loai": "Shophouse",
