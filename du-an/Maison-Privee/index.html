@@ -510,11 +510,12 @@ async function init3d() {
  oVT(14, 3, -40); oVT(16, 4, -30); oVT(18, 3, -20);
  scene.fog = new THREE.Fog(0xcfe0ee, 2500, 11000);
  // nhãn định hướng (vị trí theo tọa độ thật)
+ const xaNhan = []; // nhãn vùng xa: nhìn gần thì ẩn để không đè nhãn tòa
  for (const [t, x, z, sc] of [['Sông Hồng', 1210, -1870, 7], ['Cầu Nhật Tân', 2150, -1030, 5], ['Hồ Tây', 1960, 2330, 7], ['Vành đai 2.5', -500, 660, 2.5], ['Khu đô thị Ciputra', -300, 350, 2.5], ['Maison Privée', 0, 0, 0]]) {
   if (!sc) continue;
   const c = document.createElement('canvas'); c.width = 512; c.height = 96; const g2 = c.getContext('2d'); g2.font = '800 54px "Be Vietnam Pro",sans-serif';
   const w = Math.min(500, g2.measureText(t).width + 40); g2.fillStyle = 'rgba(20,22,26,.8)'; g2.beginPath(); g2.roundRect((512 - w) / 2, 4, w, 88, 24); g2.fill(); g2.fillStyle = '#fff'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(t, 256, 50);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, fog: false })); sp.scale.set(64 * sc, 12 * sc, 1); sp.position.set(x, 18 * sc, z); scene.add(sp);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, fog: false })); sp.scale.set(64 * sc, 12 * sc, 1); sp.position.set(x, 18 * sc, z); scene.add(sp); xaNhan.push(sp);
  }
 
  const lineMat = new THREE.LineBasicMaterial({ color: 0x2f3338, transparent: true, opacity: .35 }), units = [], extra = [];
@@ -532,7 +533,7 @@ async function init3d() {
   t.style.left = (e.clientX - b.left) + 'px'; t.style.top = (e.clientY - b.top) + 'px'; t.style.display = 'block'; r.domElement.style.cursor = 'pointer' });
  r.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
  r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const o = pick(e); if (o) open(o.userData.u.ma) });
- const nhip = NhipVe(r, cam); (function loop(t) { requestAnimationFrame(loop); if (vw === '3d' && nhip(t, ctl.autoRotate)) { ctl.update(); const n = Math.min(40, Math.max(1, cam.position.distanceTo(ctl.target) * .02)); if (Math.abs(n - cam.near) > .05 * cam.near) { cam.near = n; cam.updateProjectionMatrix() } r.render(scene, cam) } })();
+ const nhip = NhipVe(r, cam); (function loop(t) { requestAnimationFrame(loop); if (vw === '3d' && nhip(t, ctl.autoRotate)) { ctl.update(); const gan = cam.position.length() < 420; xaNhan.forEach(o => o.visible = !gan); const n = Math.min(40, Math.max(1, cam.position.distanceTo(ctl.target) * .02)); if (Math.abs(n - cam.near) > .05 * cam.near) { cam.near = n; cam.updateProjectionMatrix() } r.render(scene, cam) } })();
  return T3;
 }
 const X = x => (x - GW / 2) * SC, Z = z => (z - GH / 2) * SC, Y = f => f * FH;
