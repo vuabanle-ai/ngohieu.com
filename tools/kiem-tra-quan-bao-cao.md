@@ -1,5 +1,25 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 27/12/2026
+
+- **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Ocean Park 1: 70 · Times City 46 · Ocean Park 3: 33 · Smart City 24 · Ecopark 20 · Royal City 15 · Star City 15 · Gardenia 10 · Imperia Hải Phòng 6 · Marina 4 · Green Bay 2 · Dragon Bay 2 · Ocean Park 2: 1 · Skylake 1 · D'Capitale 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 17–19/12. Còn khoảng 230 quán đến hạn để lần sau. Google không chặn lần này.
+- **Kết quả:** 236 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 1 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 5 quán không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (1, Ocean Park 1):** Cơm Sườn Đào Duy Từ Vinhome Ocean Park (Google: "Bị đóng vĩnh viễn").
+- **Tạm nghỉ / mở lại:** 8 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City). Bareumi Skylake không tìm thấy trên Google, vẫn để tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có. Thêm toạ độ cho Lẩu mang về - lẩu chợ Viềng (Ecopark).
+- **Thêm giờ mở cửa:** 4 quán (GU Nướng Ecopark 10:30–14:00, 17:30–22:00; Lẩu mang về chợ Viềng 8:00–22:30; Iatalia Gelato Grand World 6:00–01:00; Cafe F5 Star City 6:30–21:30). Bánh trứng tươi Joki: giờ trên Google không thống nhất nên chưa ghi. **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số).
+- **Gắn nhãn Mới khai trương:** không có.
+
+### Quán mới thêm (3 quán)
+- **Ecopark (1):** Angelica's Bakery (H1 Haven Park).
+- **Metropolis (1):** Al Fresco's Vincom Center Metropolis (L2-11).
+- **Gardenia (1):** Geofoods (B1-20 Vinhomes Gardenia).
+- Đã tìm ở 12 khu (quán ăn, nhà hàng, cà phê, trà sữa, bánh, mới khai trương): Ecopark, Green Bay, Metropolis, D'Capitale, Skylake, Star City, Riverside, Dragon Bay, Royal City, Marina, Gardenia, Ocean Park 1. Khoảng 180 kết quả ăn uống trong khu, gần hết đã có trong danh bạ.
+- **Không thêm:** Mymy riverside (S5 Symphony, không chắc thuộc khu Riverside – The Harmony); BbMarina Coffee (chỉ có mã vị trí trên đường Võ Nguyên Giáp, không chắc trong Marina); KAFA Café Dragon Bay (cùng địa chỉ PG1-28 với Cafe Đậm đã có).
+
+### Không xác định được trên Google (giữ nguyên, 5)
+- Bareumi Skylake (Skylake), Tiệm Bánh Bồng Bềnh (Smart City), Oola – Trà ô long đậm vị (Ecopark), Sảnh phụ T2 và kings pizza (Ocean Park 1).
+
 ## Lần chạy 26/12/2026
 
 - **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Central Park 49 · Ecopark 35 · Smart City 23 · Times City 23 · Royal City 22 · Riverside 17 · Skylake 16 · Gardenia 15 · Imperia Hải Phòng 15 · Golden River 11 · Dragon Bay 9 · Marina 7 · West Point 5 · Ocean Park 1: 2 · Ocean Park 2: 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 16–17/12. Còn khoảng 266 quán đến hạn để lần sau. Google không chặn lần này.
