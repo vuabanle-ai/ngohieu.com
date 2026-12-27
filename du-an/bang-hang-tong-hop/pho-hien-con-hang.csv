@@ -23,7 +23,7 @@ TC1-27,Check hàng,Liền kề,Thô,70.0,239.8,TB,7177708107,,,https://drive.goo
 TC1-29,Check hàng,Liền kề,Thô,70.0,238.0,TB,7023245509,,,https://drive.google.com/drive/folders/1b2hZOcfYnNWADVBrwKShBv_FPEU1Aozd?usp=drive_link,
 TC1-30,Đã bán,Liền kề,Thô,70.0,232.9,ĐN,8386144006,7707000000,8640000000,,Vừa bán
 TC1-31,Còn hàng,,,,,,,,,,
-TC1-32,Check hàng,LK,Thô,70.0,232.7,Đông Nam,8429759361,7747195113,8386898184,https://drive.google.com/drive/folders/16yDum8-jG0Jo-GoZMlAC5uhdwleEGrDv,Mới
+TC1-32,Check hàng,LK,Thô,70.0,232.7,Đông Nam,8429759361,7747195113,8386898184,https://drive.google.com/drive/folders/16yDum8-jG0Jo-GoZMlAC5uhdwleEGrDv,
 TC1-35,Còn hàng,LK góc,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9048714331,https://drive.google.com/drive/folders/1aM4lDo-uqEaIwZfCq731PJOACJQLfGf2?usp=drive_link,
 TC1-37,Check hàng,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,https://drive.google.com/drive/folders/1dyb4nCoRLV-_36fI8Qr0ZC5usqnOUFBy?usp=drive_link,
 TC1-41,Còn hàng,Liền kề,Thô,70.0,241.1,Tây Bắc,7056702526,6483000000,7271000000,https://drive.google.com/drive/folders/1ro_Yro2oJ5p2KS4jWL_49t2I9evbnEio,
@@ -39,8 +39,8 @@ TC1-86,Còn hàng,LK,Thô,70.0,238.0,Đông,6932597115,6871870165,7706520195,htt
 TC2-10,Còn hàng,,,,,,,,,,
 TC2-12,Còn hàng,,,,,,,,,,
 TC2-14,Còn hàng,,,,,,,,,,
-TC2-21,Còn hàng,LK góc,Thô,97.0,303.9,Tây Nam,12572457808,11555976500,12508628530,https://drive.google.com/drive/folders/1CJB6WcW41XfO2XlKLvRfLcZNEBjb6XEp,Mới
-TC2-23,Còn hàng,LK góc,Thô,97.0,335.1,Tây Bắc,12835259230,11797947040,12770121890,https://drive.google.com/drive/folders/10PK3MrFc_vFDVAE6Tnw0FftdjAsW1mOh,Mới
+TC2-21,Còn hàng,LK góc,Thô,97.0,303.9,Tây Nam,12572457808,11555976500,12508628530,https://drive.google.com/drive/folders/1CJB6WcW41XfO2XlKLvRfLcZNEBjb6XEp,
+TC2-23,Còn hàng,LK góc,Thô,97.0,335.1,Tây Bắc,12835259230,11797947040,12770121890,https://drive.google.com/drive/folders/10PK3MrFc_vFDVAE6Tnw0FftdjAsW1mOh,
 TC2-42,Check hàng,,,,,,,,,,
 TC2-44,Check hàng,Liền kề,Thô,70.0,238.0,ĐN,7205578891,6620000000,7424000000,https://drive.google.com/drive/folders/1mkDvzNa6Kwuzao-PAfKgPAHmjcHNcQZN?usp=drive_link,
 TC2-48,Check hàng,LK,Thô,70.0,238.0,,6808841403,,,https://drive.google.com/drive/folders/1TVn2v9MQa3IAOk6u_lvsPf9SYIUckEsr?usp=drive_link,
@@ -49,7 +49,7 @@ TC3-23,Còn hàng,,,,,,,,,,
 TC3-25,Check hàng,,,,,,,,,,
 TC3-27,Còn hàng,,,,,,,,,,
 TC3-35,Check hàng,Liền kề,Thô,70.0,232.9,TB,8249393946,7581000000,8499000000,https://drive.google.com/drive/u/2/folders/1sWC96Y2OXoDrmYocp_yY1COfDFJZ5ont,
-TC3-37,Còn hàng,Liền kề,Thô,97.0,303.9,Tây Nam,12762000000,11730000000,13148000000,https://drive.google.com/drive/folders/1tUNFrFtILu8MB9DgQTpjOugFF01tG81s,Mới
+TC3-37,Còn hàng,Liền kề,Thô,97.0,303.9,Tây Nam,12762000000,11730000000,13148000000,https://drive.google.com/drive/folders/1tUNFrFtILu8MB9DgQTpjOugFF01tG81s,
 TC3-47,Còn hàng,,,,,,,,,,
 TC3-61,Còn hàng,,,,,,,,,,
 TC3-67,Check hàng,LK,Thô,70.0,238.0,,7068828831,6528000000,7321000000,https://drive.google.com/drive/folders/1FXQyAjY0uExqfP_g0I4GrnkkzD93TSY6?usp=drive_link,
@@ -64,9 +64,9 @@ TP-20,Còn hàng,LK,Thô,80.0,262.0,Tây Nam,7786770648,7714996880,8652485132,ht
 TP-22,Còn hàng,LK,Thô,80.0,263.8,Tây Nam,7802800095,7731305440,8670723557,https://drive.google.com/file/d/1d--xyRpai5RblqGrRs6tnfaxXd-QDde1/view?usp=drivesdk,
 TP-36,Còn hàng,LK,Thô,80.0,281.4,,8587922459,7890766910,8849054821,https://drive.google.com/drive/folders/1wf-Dc1TPERpaFLGPGorCEdPB_bfAopDc,
 TP-38,Còn hàng,LK,Thô,80.0,278.0,Đông Nam,8554465442,7859961853,8510854541,https://drive.google.com/drive/folders/1OBac18LOZ7OwBPDQRI9RddSgEkRFMMbD?usp=drive_link,
-TP-42,Còn hàng,Liền kề,Thô,80.0,281.4,Đông Nam,8588000000,7891000000,8849000000,https://drive.google.com/drive/folders/1W6I01B4YJzpi7-X7y5k575nN9kkV3bJX,Mới
+TP-42,Còn hàng,Liền kề,Thô,80.0,281.4,Đông Nam,8588000000,7891000000,8849000000,https://drive.google.com/drive/folders/1W6I01B4YJzpi7-X7y5k575nN9kkV3bJX,
 TP-54,Còn hàng,,,,,,,,,,
-TP-56,Còn hàng,LK góc,Thô,124.2,386.6,Đông Nam,14762937334,13567239930,14687854290,https://drive.google.com/drive/folders/1VNlM-lDpaVYm4dbd-FFMZZAXPGR8uaTS,Mới
+TP-56,Còn hàng,LK góc,Thô,124.2,386.6,Đông Nam,14762937334,13567239930,14687854290,https://drive.google.com/drive/folders/1VNlM-lDpaVYm4dbd-FFMZZAXPGR8uaTS,
 TP-58,Còn hàng,LK góc,Thô,126.9,419.7,Tây Nam,15095502280,13872889490,15018729110,https://drive.google.com/drive/folders/12N33Zz1gmWdeLk19LW8nvvRShNku4vi4?usp=drive_link,
 TP-60,Còn hàng,LK góc,Thô,144.1,427.8,Đông Nam,16924216643,15553117520,16838119370,https://drive.google.com/drive/folders/1NxpwMLrGpqFvXC0UpH8Y_jD6mnicaP3w?usp=drive_link,
 TP-62,Còn hàng,LK góc,Thô,134.5,447.6,Tây Nam,16026768599,14728777800,15945262110,https://drive.google.com/drive/folders/1m4EksA3kln-xwGu1N4qCkQ5SQ5sQ4C-b?usp=drive_link,
@@ -77,7 +77,7 @@ TV-07,Còn hàng,LK,Thô,80.0,273.4,Tây Bắc,8613390624,7914216347,8569486430,
 TV-13,Check hàng,LK-Xẻ Khe,Thô,141.9,319.9,Tây Bắc,12083058920,11096144741,12452725675,https://drive.google.com/file/d/1CaeoGpJcdfXAwlaeVpgHomRWl8oihy2x/view?usp=drive_link,
 TV-15,Check hàng,LK,Thô,80.0,265.4,Tây Bắc,8482572897,7793767850,8439319833,https://drive.google.com/drive/folders/1CtAADoCftlfIH2AJ9JjdxUXkZfhEFFxQ,
 TV-25,Còn hàng,LK,Thô,80.0,265.4,Đông Bắc,7157018000,7074278664,7935947846,https://drive.google.com/file/d/1_qOT2sM5eEKwKo0fVNZ1eI2hAVURpkLS/view?usp=drivesdk,
-TV-31,Còn hàng,LK xẻ khe,Thô,128.0,303.0,Tây bắc,10041274822,9219057884,9989644245,https://drive.google.com/drive/folders/1QHYHcZrhTj-6KHD3zxrljWvkJgY9KBeD,Mới
+TV-31,Còn hàng,LK xẻ khe,Thô,128.0,303.0,Tây bắc,10041274822,9219057884,9989644245,https://drive.google.com/drive/folders/1QHYHcZrhTj-6KHD3zxrljWvkJgY9KBeD,
 TV-35,Còn hàng,Liền kề,Thô,80.0,281.4,Tây Bắc,7858588766,7219000000,8098000000,https://drive.google.com/drive/folders/1VqdkKDqnjfwfLld1bHpWwarlFWiA1WsK,
 TV-45,Check hàng,LK góc,Thô,172.5,541.3,Tây bắc,20973795269,19275872560,20867175320,https://drive.google.com/drive/folders/1Egp6S_v1eDphw_HgZaHFXKAzS2xq0Tt4?hl=vi,
 ĐLTC-12,Còn hàng,,,,,,,,,,
