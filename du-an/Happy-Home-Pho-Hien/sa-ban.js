@@ -55,7 +55,8 @@ const S=new THREE.Scene();S.background=new THREE.Color('#d6e6ec');S.fog=new THRE
 const cam=new THREE.PerspectiveCamera(38,1,3,30000);
 const TVC=W(100,140);   // tâm khu Thịnh Vượng
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.38;ctl.minDistance=18;ctl.maxDistance=9500;ctl.autoRotate=false;ctl.autoRotateSpeed=.35;
-ctl.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_ROTATE};ctl.zoomToCursor=false;
+ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};ctl.screenSpacePanning=false;ctl.panSpeed=1.1;// 1 ngón/chuột trái: di chuyển; 2 ngón/chuột phải: xoay
+ctl.zoomToCursor=false;
 S.add(new THREE.HemisphereLight('#f4f8ff','#6f8a4a',1.2));
 const sun=new THREE.DirectionalLight('#fff1da',2.4);sun.position.set(-600,900,500);sun.castShadow=true;
 sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-900,right:900,top:900,bottom:-900,near:10,far:3000});sun.shadow.bias=-.0004;
@@ -746,7 +747,7 @@ let lastT=0;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nhip=NhipVe(R,cam);
 function loop(now){requestAnimationFrame(loop);if(!nhip(now,!!fly,!RM))return;{const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;if(!RM)updateCars(dt)}
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.d),e=ease(k);cam.position.lerpVectors(fly.fp,fly.tp,e);ctl.target.lerpVectors(fly.ft,fly.tt,e);if(k>=1)fly=null}
- ctl.update();if(!fly&&(curView==='toan-canh'||curView==='thinh-vuong')){const t=ctl.target,cx=Math.min(Math.max(t.x,TVC.x-140),TVC.x+140),cz=Math.min(Math.max(t.z,TVC.z-160),TVC.z+160);if(cx!==t.x||cz!==t.z){const dx=cx-t.x,dz=cz-t.z;t.x=cx;t.z=cz;cam.position.x+=dx;cam.position.z+=dz}}
+ ctl.update();if(!fly&&(curView==='toan-canh'||curView==='thinh-vuong')){if(!window.__BB&&lots.length){let a=1e9,b=-1e9,c=1e9,d=-1e9;lots.forEach(L=>{a=Math.min(a,L.x);b=Math.max(b,L.x);c=Math.min(c,L.z);d=Math.max(d,L.z)});window.__BB=[a-260,b+260,c-260,d+260]}const B=window.__BB||[TVC.x-400,TVC.x+400,TVC.z-400,TVC.z+400],t=ctl.target,cx=Math.min(Math.max(t.x,B[0]),B[1]),cz=Math.min(Math.max(t.z,B[2]),B[3]);if(cx!==t.x||cz!==t.z){const dx=cx-t.x,dz=cz-t.z;t.x=cx;t.z=cz;cam.position.x+=dx;cam.position.z+=dz}}
  {const d=cam.position.distanceTo(ctl.target);S.fog.near=Math.max(1700,d*.9);S.fog.far=Math.max(3800,d*2.6)}orientRoadTags();R.render(S,cam);placeLabels();rose()}
 // ---- hoa gió chỉ hướng (Bắc theo hướng căn trong bảng hàng: mặt tiền -x = Tây Bắc, -z = Đông Bắc)
 const NORTH=new THREE.Vector3(-Math.SQRT1_2,0,-Math.SQRT1_2);
