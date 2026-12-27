@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "00:51 28/12/2026",
+"updated": "06:56 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2493,23 +2493,6 @@
 "vay": 25653000000
 }
 },
-"SH24-19": {
-"src": [
-"5S"
-],
-"loai": "Shophouse",
-"dt": "120.0",
-"dtxd": "448.5",
-"tcbg": "Thô",
-"huong": "TB",
-"gia": 28363679875,
-"bg": {
-"tttd": 28222000000,
-"tts": 26115000000,
-"vay": 29205000000
-},
-"quy": "Độc quyền 5S"
-},
 "SH24-21": {
 "src": [
 "VSL"
@@ -4181,23 +4164,6 @@
 "vay": 19499747174
 }
 },
-"VX3-72": {
-"src": [
-"5S"
-],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "TB",
-"gia": 23777347927,
-"bg": {
-"tttd": 21350000000,
-"tts": 19741000000,
-"vay": 22101000000
-},
-"quy": "Độc quyền 5S"
-},
 "VX3-78": {
 "src": [
 "VSL"
@@ -4428,23 +4394,6 @@
 "tcbg": "Bàn giao thô"
 }
 ]
-},
-"VX4-56": {
-"src": [
-"5S"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "180.0",
-"dtxd": "290.1",
-"tcbg": "Thô",
-"huong": "ĐN",
-"gia": 34929751172,
-"bg": {
-"tttd": 31365000000,
-"tts": 29004000000,
-"vay": 32468000000
-},
-"quy": "Độc quyền 5S"
 },
 "VX4-66": {
 "src": [
@@ -5522,23 +5471,6 @@
 "vay": 32429000000
 },
 "quy": "Độc quyền MD Land"
-},
-"ĐLSH-119": {
-"src": [
-"5S"
-],
-"loai": "Shophouse",
-"dt": "160.0",
-"dtxd": "417.5",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 34783854092,
-"bg": {
-"tttd": 31416000000,
-"tts": 29072000000,
-"vay": 32509000000
-},
-"quy": "Độc quyền 5S"
 },
 "ĐLSH-123": {
 "src": [
@@ -8058,16 +7990,6 @@
 },
 "why": "bảng hàng ghi Check admin"
 },
-"ĐLBM-166": {
-"src": [
-"5S"
-],
-"loai": "ĐLBM-166",
-"dtxd": "454.5",
-"tcbg": "LK",
-"huong": "Căn có mái, gần công viên",
-"why": "bảng hàng ghi Check admin"
-},
 "ĐLBM-173": {
 "src": [
 "5S",
@@ -8131,16 +8053,6 @@
 "tttd": 24554000000,
 "tts": 22708000000
 },
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-187": {
-"src": [
-"5S"
-],
-"loai": "ĐLBM-187",
-"dtxd": "402.8",
-"tcbg": "LK",
-"huong": "Căn giá rẻ",
 "why": "bảng hàng ghi Check admin"
 },
 "ĐLBM-193": {
@@ -13587,6 +13499,13 @@
 "dtxd": "192.3",
 "tcbg": "Hoàn thiện"
 },
+"SH24-19": {
+"since": "28/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "SH24-19",
+"dtxd": "448.5",
+"tcbg": "Shophouse"
+},
 "SH24-24": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -14633,6 +14552,13 @@
 "since": "17/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
+"VX3-72": {
+"since": "28/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "VX3-72",
+"dtxd": "294.5",
+"tcbg": "Biệt thự song lập"
+},
 "VX3-91": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -14842,6 +14768,13 @@
 "gia": 21881309894,
 "since": "04/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"VX4-56": {
+"since": "28/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "VX4-56",
+"dtxd": "290.1",
+"tcbg": "Biệt thự đơn lập"
 },
 "VX4-60": {
 "loai": "BT SL",
@@ -15698,6 +15631,13 @@
 "loai": "Shophouse trục chính đối diện Quảng trườ",
 "dtxd": "448.5",
 "gia": 28954237694
+},
+"ĐLSH-119": {
+"since": "28/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "ĐLSH-119",
+"dtxd": "417.5",
+"tcbg": "Shophouse"
 },
 "ĐLSH-125": {
 "loai": "Shophouse",
