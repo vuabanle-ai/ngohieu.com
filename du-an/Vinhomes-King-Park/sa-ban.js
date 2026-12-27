@@ -24,7 +24,7 @@ const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) 
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
 const [data, quy, TSO] = await Promise.all([
-  fetch(`lots-${KHU}.json?v=19`).then(r => r.json()),
+  fetch(`lots-${KHU}.json?v=20`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   // thông số diện tích CĐT 25/12/2026 (HT A, Thời Đại đợt 1): [đợt, hình thức, DT đất, tổng DT sàn, DTXD tầng 1..5, tổng DTXD], chép đúng số in
   fetch('thong-so.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({}))
@@ -74,7 +74,7 @@ const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.Mes
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 data.meta.grounds = data.meta.grounds.filter(g => g.img !== 'nen-phan-khu-moi');   // nền phân khu mới (ảnh mờ) bỏ: nen-king-park nay vẽ từ TMB 12/12 đủ 6 phân khu
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=8`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=9`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -84,7 +84,7 @@ for (const [gi, g] of data.meta.grounds.entries()) {
 }
 // ô nét cắt từ PDF vector CĐT (tools/king_park_net.py): chỉ nạp ô đang nhìn khi phóng to quá độ nét của ảnh nền
 const NET = { lop: [], o: new Map(), dang: 0, t: 0 };
-fetch('net/net.json?v=8').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
+fetch('net/net.json?v=9').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
 const NBASE = { tmb: (small ? 2560 : 6145) / W, mb: (small ? 2048 : 4097) / (data.meta.grounds[1].corners[1][0] - data.meta.grounds[1].corners[0][0]) };
 const nFr = new THREE.Frustum(), nM = new THREE.Matrix4(), nB = new THREE.Box3(), nV = new THREE.Vector3();
 // bản đồ đường phố quanh dự án (OpenStreetMap), đặt theo tên đường của dự án trên OSM: Lạc Long Quân = Đại lộ Di Sản, Tinh Hoa, Thời Đại 8, Đường Thời Đại (lệch < 4 m; anh Hiếu yêu cầu 28/12/2026)
@@ -127,7 +127,7 @@ function netCapNhat(now) {
     let o = NET.o.get(k); if (o) { o.t = now; continue }
     if (NET.dang >= 8) continue; NET.dang++;
     o = { t: now }; NET.o.set(k, o);
-    new THREE.TextureLoader().load(`net/${k}.webp?v=8`, tx => {
+    new THREE.TextureLoader().load(`net/${k}.webp?v=9`, tx => {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (!NET.o.has(k)) { tx.dispose(); return }
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
@@ -822,6 +822,7 @@ $('chips').addEventListener('click', e => {
 });
 
 // ---------- card / selection ----------
+const DOC_ANH = new Set(data.meta.anh || []);   // căn Cát Tường phía bắc, phía đông: mã, DT đọc từ ảnh sơ đồ (28/12/2026)
 function fmtArea(a) { return a.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' m²' }
 const selLine = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xe31b23, transparent: true, opacity: .9, depthTest: false, side: THREE.DoubleSide })); selLine.renderOrder = 9; selLine.visible = false; scene.add(selLine);
 function select(L, fly) {
@@ -843,7 +844,8 @@ function select(L, fly) {
   if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · ${MAUC.has(L.code) ? MAUINFO[MAUC.get(L.code)][0] : 'mẫu ' + arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
   for (const a of AN) if (a.lo.includes(L.code)) rows.push(['Đang có trong cụm này', `<b style="color:var(--mr)">${a.ten} · ${a.gia_tron ? ty3(a.gia) : VN(a.gia)}</b><br><small style="font-weight:400">${a.sau_ud ? 'Giá theo tiến độ, sau ưu đãi, gồm VAT và KPBT · thanh toán sớm ' + ty3(a.tts) + ' · vay 70% 18 tháng ' + ty3(a.vay18) : 'Gồm VAT, chưa KPBT'} · ${a.tcbg} · ${a.dt} m²${a.dtxd ? ' · sàn ' + a.dtxd + ' m²' : ''}. Là ${a.n} trong ${a.ds.length} căn ${a.lo.join(', ')}; hỏi admin để biết đúng số căn</small>`]);
-  if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
+  if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất', 'Chờ bản vẽ CĐT']);
+  if (DOC_ANH.has(L.code)) rows.push(['Nguồn số liệu', '<small style="color:var(--mut);font-weight:400">Đọc từ ảnh sơ đồ, đang chờ đối chiếu bản vẽ CĐT</small>']);
   const ts = TSO[L.code];
   if (ts) { rows.push(['Hình thức sản phẩm', ts[1]], ['Tổng DT sàn XD', ts[3] + ' m²']);
     rows.push(['DT xây dựng từng tầng', ts.slice(4, 9).map((v, i) => `T${i + 1}: ${v}`).join(' · ') + ' m²']);

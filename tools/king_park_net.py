@@ -73,7 +73,8 @@ class Trang:
                 x = max(pg.get_image_info(xrefs=True), key=lambda i: i['width'] * i['height'])['xref']
                 q = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 8, 8), False); q.clear_with(mau); pg.replace_image(x, pixmap=q)
             self.p.append(pg.get_displaylist())
-    def anh(self, zz, lo, hi, M, cd, mx, mz, ex, ez):
+    def anh(self, zz, lo, hi, M, cd, *k): return VE.cat_tuong(self.anh0(zz, lo, hi, M, cd, *k), *k)
+    def anh0(self, zz, lo, hi, M, cd, mx, mz, ex, ez):
         ra = []
         for p in self.p:
             if ra and VE.lay(VE.a, mx, mz, ex, ez, *cd).max() == 0: return ra[0]   # ô không có đường
