@@ -430,3 +430,5 @@
 - Mép trái: ô chọn khu / tòa / kiểu xem (bấm mới xổ danh sách), cột tầng 44px. Mép phải: Toàn màn hình, Lọc căn, Tìm căn, 3D, Vệ tinh, Ẩm thực, Tiện ích… Góc dưới trái: nút "Chú thích" bấm mới mở bảng màu. Đầu trang một hàng 44px. KHÔNG đặt hàng nút ngang hay bảng chú thích mở sẵn đè lên sa bàn trên điện thoại.
 - Nút gốc của trang vẫn còn (đẩy ra ngoài màn bằng lớp `gd-an`), nút nhỏ chỉ bấm hộ. Khung mới đặt tên khác thì thêm vào `CHON`, `NUT`, `BANG` đầu gon-dt.js. Sửa hai tệp này thì tăng `?v=` ở mọi trang nạp.
 - Kiểm tra: chụp 393×700, phần bị ô nổi che nên dưới 25% (thấp tầng dưới 10%).
+
+- Ảnh thực tế khu đô thị Ecopark (27/12/2026): 9 ảnh từ Drive "1. ECOPARK HƯNG YÊN / ẢNH THỰC TẾ KĐT" (ảnh ≤ 10 MB) ở phoi-canh/tt-*.webp + -nho.webp, mục #anh-thuc-te trang Ecopark. Bỏ ảnh có người nhìn rõ mặt (trẻ em), ảnh có chữ ký nhiếp ảnh gia. Ảnh flycam 14–30 MB (1 (1), 2 (1), 3, 4, 5, DJI_0290) connector chưa tải được.
