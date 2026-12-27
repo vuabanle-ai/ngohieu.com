@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "03:51 28/12/2026",
+"updated": "05:31 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -15,7 +15,6 @@
 "Mega Realty",
 "Minh Minh",
 "Newstarland",
-"Ngọc Phương Đông",
 "Novasky",
 "QTC",
 "Saigon Group",
@@ -694,25 +693,13 @@
 },
 "AS60-30": {
 "src": [
-"KHP",
-"Ngọc Phương Đông"
+"KHP"
 ],
-"loai": "Liền kề",
+"loai": "Liền kề xẻ khe",
 "dt": "80",
 "dtxd": "144.2",
 "tcbg": "Giãn xây",
-"gia": 7720372553,
-"quy": "Độc quyền Ngọc Phương Đông",
-"offers": [
-{
-"src": "KHP",
 "gia": 7618032870
-},
-{
-"src": "Ngọc Phương Đông",
-"gia": 7720372553
-}
-]
 },
 "AS60-42": {
 "src": [
@@ -1268,7 +1255,8 @@
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
 "gia": 6845656623,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "AS71-51": {
 "src": [
@@ -1367,7 +1355,8 @@
 "dtxd": "156.5",
 "tcbg": "Giãn xây",
 "gia": 7454571293,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "AS73-02": {
 "src": [
@@ -1456,7 +1445,8 @@
 "dtxd": "197.7",
 "tcbg": "Giãn xây",
 "gia": 7804511774,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "AS73-21": {
 "src": [
@@ -1929,7 +1919,8 @@
 "dtxd": "185.4",
 "tcbg": "Giãn xây",
 "gia": 6775858661,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "AS80-07": {
 "src": [
@@ -2032,7 +2023,8 @@
 "dtxd": "184.2",
 "tcbg": "Giãn xây",
 "gia": 6812314521,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "AS82-16": {
 "src": [
@@ -2174,7 +2166,8 @@
 "dtxd": "190.1",
 "tcbg": "Giãn xây",
 "gia": 7060562827,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "AS83-18": {
 "src": [
@@ -2513,7 +2506,8 @@
 "dtxd": "184.2",
 "tcbg": "Giãn xây",
 "gia": 8991738632,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "AS86-51": {
 "src": [
@@ -2550,7 +2544,8 @@
 "dtxd": "272.0",
 "tcbg": "Thô",
 "gia": 14088827676,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "TL1-08": {
 "src": [
@@ -2964,7 +2959,8 @@
 "dtxd": "267.2",
 "tcbg": "Thô",
 "gia": 12195610473,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "TL11-146": {
 "src": [
@@ -3967,7 +3963,8 @@
 "dtxd": "166.7",
 "tcbg": "Thô",
 "gia": 6326629710,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "TL12A-53": {
 "src": [
@@ -5472,7 +5469,8 @@
 "dtxd": "246.7",
 "tcbg": "Hoàn thiện",
 "gia": 10241481303,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "TL37-44": {
 "src": [
@@ -6118,25 +6116,13 @@
 },
 "TL7-30": {
 "src": [
-"KHP",
-"Ngọc Phương Đông"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "225.3",
 "tcbg": "Thô",
-"gia": 8074212220,
-"quy": "Độc quyền Ngọc Phương Đông",
-"offers": [
-{
-"src": "KHP",
 "gia": 7915135623
-},
-{
-"src": "Ngọc Phương Đông",
-"gia": 8074212220
-}
-]
 },
 "TL7-32": {
 "src": [
@@ -6420,7 +6406,8 @@
 "dtxd": "225.3",
 "tcbg": "Thô",
 "gia": 7849188220,
-"quy": "Độc quyền Ngọc Phương Đông"
+"quy": "Độc quyền Ngọc Phương Đông",
+"giu": "28/12/2026"
 },
 "TL8-94": {
 "src": [
@@ -6434,25 +6421,13 @@
 },
 "TL9-05": {
 "src": [
-"KHP",
-"Ngọc Phương Đông"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "145.3",
 "tcbg": "Thô",
-"gia": 6437157137,
-"quy": "Độc quyền Ngọc Phương Đông",
-"offers": [
-{
-"src": "KHP",
 "gia": 6335414646
-},
-{
-"src": "Ngọc Phương Đông",
-"gia": 6437157137
-}
-]
 },
 "TL9-105": {
 "src": [
