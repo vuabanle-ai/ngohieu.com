@@ -197,13 +197,14 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/+esm"}}</script>
 <script type="module">
 import { moTrang } from '/assets/trang-cc.js?v=38';
+import { taoDinh } from './dinh.js?v=1';
 // Khung căn, vị trí, bảng hàng, mặt đứng: tools/hanoi_signature.py. Diện tích: thong-so.json (chép mặt bằng chủ đầu tư). Mặt bằng lấy thẳng từ nguồn, không lưu bản sao.
-const [TS, H, TB] = await Promise.all(['thong-so.json?v=1', 'hinh-3d.json?v=2', 'tt-bang-hang.json?v=1'].map(u => fetch(u).then(r => r.json())));
+const [TS, H, TB] = await Promise.all(['thong-so.json?v=1', 'hinh-3d.json?v=3', 'tt-bang-hang.json?v=1'].map(u => fetch(u).then(r => r.json())));
 const so = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2 }), TT = { 7: '6A', 13: '12A', 14: '12B' }, tang = f => TT[f] || String(f);
 window.HS = await moTrang({ hinh: H, quy: 'quy-hang.json', dau: 'HS', goc: [-.86, .42, .34], xa: 1.2, tenTang: (t, f) => tang(f), vt: [[15, 2, -4, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
- matTien: { '*': { url: 'mt/than.webp?v=1', rong: H.rongMt, lien: true } },
+ matTien: { '*': { url: 'mt/than.webp?v=2', rong: H.rongMt, lien: true } }, them: taoDinh(H),
  ten3d: 'Sa bàn 3D Hanoi Signature, số 6 Nguyễn Văn Huyên', TEN: { HS: 'Tòa nhà' },
- ghiChu: 'Khung căn theo mặt bằng chủ đầu tư; mặt ngoài vẽ theo ảnh chụp, chiều cao từng tầng minh họa; vị trí © OpenStreetMap; ảnh vệ tinh © Esri.',
+ ghiChu: 'Khung căn theo mặt bằng chủ đầu tư; mặt ngoài theo ảnh chụp thực tế, chiều cao từng tầng minh họa; vị trí © OpenStreetMap; ảnh vệ tinh © Esri.',
  mb: (t, f, n) => ({ anh: 'https://hanoi-signature.com.vn/wp-content/uploads/2024/03/' + TS.nhom[n.mb].anh, ap: TS.nhom[n.mb].ap }),
  can: (t, f, u, n) => { const N = TS.nhom[n.mb], [l, tt, tim] = N.can[u.c], h = TS.huong[u.c], ma = `HS-${tang(f).padStart(2, '0')}-${u.c}`;
   return { ma, l, loai: l, dt: tim, dsc: so(tim) + ' m² tim tường', huong: h, dl: [['DT tim tường', so(tim) + ' m²'], ['DT thông thủy', tt + ' m²'], ['Thông thủy theo bảng hàng', so(TB[ma]) + ' m²'], ['Hướng', h], ['Bàn giao', N.bg]] } },
