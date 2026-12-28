@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "16:52 28/12/2026",
+ "updated": "16:57 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -433,7 +433,7 @@
    }
   },
   "HT2-40": {
-   "src": "VICTORY",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -444,6 +444,10 @@
     "tttd": 7361424462
    },
    "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
     {
      "src": "VICTORY",
      "gia": 7361424462
@@ -536,7 +540,7 @@
    }
   },
   "HT2-56": {
-   "src": "VICTORY",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -547,6 +551,10 @@
     "tttd": 7034185692
    },
    "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
     {
      "src": "VICTORY",
      "gia": 7034185692
@@ -626,20 +634,54 @@
    }
   },
   "HT2-87": {
-   "src": "MINHMINH",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
-   "huong": "Tây Nam"
+   "huong": "Tây Nam",
+   "gia": 7019074805,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019074805,
+    "chua_vat": 6518943245,
+    "vat": 500131560
+   },
+   "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": 7019074805
+    },
+    {
+     "src": "MINHMINH",
+     "gia": null
+    }
+   ]
   },
   "HT2-89": {
-   "src": "MINHMINH",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
-   "huong": "Tây Nam"
+   "huong": "Tây Nam",
+   "gia": 7019074805,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019074805,
+    "chua_vat": 6518943245,
+    "vat": 500131560
+   },
+   "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": 7019074805
+    },
+    {
+     "src": "MINHMINH",
+     "gia": null
+    }
+   ]
   },
   "HT3-04": {
    "src": "DHD",
@@ -718,7 +760,7 @@
    }
   },
   "HT3-18": {
-   "src": "VICTORY",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -729,6 +771,10 @@
     "tttd": 7090049734
    },
    "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
     {
      "src": "VICTORY",
      "gia": 7090049734
@@ -779,7 +825,7 @@
    }
   },
   "HT3-40": {
-   "src": "VICTORY",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -788,7 +834,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7222060503
-   }
+   },
+   "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7222060503
+    }
+   ]
   },
   "HT3-41": {
    "src": "VHS",
@@ -805,7 +861,7 @@
    }
   },
   "HT3-42": {
-   "src": "VICTORY",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -816,6 +872,10 @@
     "tttd": 7110924713
    },
    "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
     {
      "src": "VICTORY",
      "gia": 7110924713
@@ -980,6 +1040,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 10570109058
+   }
+  },
+  "HT4-81": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7653674168,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7653674168,
+    "chua_vat": 7095851756,
+    "vat": 557822412
    }
   },
   "HT4-83": {
@@ -1601,7 +1675,7 @@
    }
   },
   "TD6-05": {
-   "src": "VICTORY",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
@@ -1612,6 +1686,10 @@
     "tttd": 6601732153
    },
    "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
     {
      "src": "VICTORY",
      "gia": 6601732153
@@ -1623,7 +1701,7 @@
    ]
   },
   "TD6-13": {
-   "src": "METRO",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
@@ -1635,6 +1713,10 @@
     "tttd": 6601732153
    },
    "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
     {
      "src": "METRO",
      "gia": 6602000000
@@ -1783,7 +1865,7 @@
    "huong": "Tây Nam"
   },
   "TD7-13": {
-   "src": "VICTORY",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
@@ -1794,6 +1876,10 @@
     "tttd": 6572507183
    },
    "offers": [
+    {
+     "src": "HDHOMES",
+     "gia": null
+    },
     {
      "src": "VICTORY",
      "gia": 6572507183
@@ -2398,22 +2484,6 @@
     "vat": 571721116
    }
   },
-  "HT4-81": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7653674168,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7653674168,
-    "chua_vat": 7095851756,
-    "vat": 557822412
-   },
-   "since": "27/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
   "HT4-89": {
    "src": "MAYHOMES",
    "loai": "Liền kề",
@@ -2816,6 +2886,21 @@
    "n": 1
   },
   {
+   "ten": "TD6-1x",
+   "lo": [
+    "TD6-11"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6601732153,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1
+  },
+  {
    "ten": "TD6-3x",
    "lo": [
     "TD6-33",
@@ -2843,6 +2928,21 @@
    "dtxd": "236,5",
    "huong": "Đông Nam",
    "gia": 6726982028,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "TD7-1x",
+   "lo": [
+    "TD7-11"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6572507183,
    "gia_tron": false,
    "ngay": "11:33 28/12/2026",
    "n": 1
