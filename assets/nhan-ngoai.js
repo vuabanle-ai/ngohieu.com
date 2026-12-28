@@ -16,7 +16,7 @@
 .nn.con b{background:#0f8a4a}.nn.check b{background:#c58a00}.nn.ban b{background:#6d7378}.nn.on b{background:#e31b23}.nn.mo,.nn-v.mo{opacity:.35}
 @media(max-width:820px){.nn{font-size:calc(9.5px*var(--nn,1))}.nn b{font-size:calc(10.5px*var(--nn,1));padding:0 calc(4px*var(--nn,1))}.nn i{padding:0 calc(3px*var(--nn,1))}}
 .nn,.nn-vach{grid-area:auto!important}.nn-goc{display:none!important}.nn-phang{position:relative;overflow:visible!important}.nn-phang .nn{z-index:2;cursor:pointer}
-.nn-toi{fill:rgba(10,14,20,.62)!important;stroke:none!important;pointer-events:none}.nn-sang{fill:none!important;stroke:#ff2a34!important;stroke-width:2.6px!important;stroke-linejoin:round;pointer-events:none}.nn-co .nn:not(.on){filter:brightness(.62)}.nn-co .nn-v:not(.on){opacity:.45}.nn-co .nn.on{box-shadow:0 0 0 2px #fff,0 2px 10px #000a}`;
+.nn-toi{fill:rgba(10,14,20,.2)!important;stroke:none!important;pointer-events:none}.nn-sang{fill:none!important;stroke:#ff2a34!important;stroke-width:2.6px!important;stroke-linejoin:round;pointer-events:none}.nn-co .nn:not(.on){filter:brightness(.9)}.nn-co .nn-v:not(.on){opacity:.7}.nn-co .nn.on{box-shadow:0 0 0 2px #fff,0 2px 10px #000a}`;
   document.head.append(css);
   const NS = 'http://www.w3.org/2000/svg';
   const trong = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c };

@@ -504,3 +504,4 @@
 - Claude đọc sheet CHECK ĐL qua Google Sheets của anh Hiếu, lưu ra tệp ngoài kho, chạy `python3 tools/link_moi.py <tệp>`. Không có link mới thì dừng. Link đã xét ghi bằng `--ghi <id>`.
 - Kho này công khai: sổ `tools/link-da-xet.txt` chỉ chứa mã băm. KHÔNG đưa tên admin, số điện thoại, số tài khoản trong bảng hàng lên kho.
 - File bị đại lý khóa tải xuống thì không tìm đường khác để lấy: báo anh Hiếu nhờ đại lý mở, hoặc anh gửi ảnh.
+- 28/12/2026 (anh Hiếu: "sao mặt bằng lỗi thế này"): G4 và G5 dựng thành MỘT tòa `G45` ("Tòa G4 – G5", 12 căn/tầng, mã căn vẫn G4-12-01, G5-12-04; link cũ #G4-12, #G5-12 tự đổi sang #G45-12), ốp nguyên bản vẽ G4 – G5. L4 có ốp ảnh riêng 1214 × 818 px: đổi điểm ảnh L4 → L3 bằng `KX, KY, A0, B0` trong tools/lgj_hinh_3d.py (đo khung ngoài tòa trên hai ảnh), đã kiểm 9/9 căn rơi đúng khung. Lớp tối khi chọn căn (`.nn-toi` trong nhan-ngoai.js) giảm từ 62% xuống 20%: 62% làm bản vẽ ốp sàn xám xịt như lỗi.
