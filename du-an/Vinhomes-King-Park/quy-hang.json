@@ -1,22 +1,8 @@
 {
  "ver": 1,
- "updated": "12:28 28/12/2026",
+ "updated": "12:34 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
-  "DLTH-101": {
-   "src": "DATVIET",
-   "loai": "Shophouse",
-   "dt": 114.0,
-   "dtxd": 302.8,
-   "tcbg": "Giãn xây",
-   "gia": 13269872939,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 13269872939,
-    "chua_vat": 12325656537,
-    "vat": 944216402
-   }
-  },
   "DLTH-117": {
    "src": "JOYHOMES",
    "loai": "Shophouse",
@@ -184,20 +170,6 @@
     "tttd": 12175091343,
     "chua_vat": 11278663235,
     "vat": 896428108
-   }
-  },
-  "HT-80": {
-   "src": "DATVIET",
-   "loai": "Shophouse",
-   "dt": 91.5,
-   "dtxd": 425.8,
-   "tcbg": "Xây thô",
-   "gia": 12512535379,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12512535379,
-    "chua_vat": 11585430540,
-    "vat": 927104839
    }
   },
   "HT-82": {
@@ -551,20 +523,6 @@
     "vat": 548948412
    }
   },
-  "HT5-57": {
-   "src": "DATVIET",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 290.7,
-   "tcbg": "Xây thô",
-   "gia": 9074669560,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9074669560,
-    "chua_vat": 8415258979,
-    "vat": 659410581
-   }
-  },
   "HT5-61": {
    "src": "TANLONG",
    "loai": "Shophouse",
@@ -617,20 +575,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 10201159381
-   }
-  },
-  "HT6-68": {
-   "src": "DATVIET",
-   "loai": "Liền kề",
-   "dt": 72.0,
-   "dtxd": 280.1,
-   "tcbg": "Xây thô",
-   "gia": 8847977686,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8847977686,
-    "chua_vat": 8209175457,
-    "vat": 638802229
    }
   },
   "HT7-18": {
@@ -807,20 +751,6 @@
     "vat": 635294337
    }
   },
-  "TD6-27": {
-   "src": "DATVIET",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "gia": 6556753153,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6556753153,
-    "chua_vat": 6098650834,
-    "vat": 458102319
-   }
-  },
   "TD6-32": {
    "src": "FIVESTAR",
    "loai": "Liền kề",
@@ -926,20 +856,6 @@
    "tcbg": "Giãn xây",
    "huong": "Tây Nam"
   },
-  "TD7-07": {
-   "src": "DATVIET",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "gia": 6527528183,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6527528183,
-    "chua_vat": 6072082679,
-    "vat": 455445504
-   }
-  },
   "TD7-32": {
    "src": "FIVESTAR",
    "loai": "Liền kề",
@@ -952,20 +868,6 @@
     "tttd": 7912965607,
     "chua_vat": 7359164476,
     "vat": 553801131
-   }
-  },
-  "TD7-33": {
-   "src": "DATVIET",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6559982195,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6559982195,
-    "chua_vat": 6101586327,
-    "vat": 458395868
    }
   },
   "TD7-39": {
@@ -1001,20 +903,6 @@
     "tttd": 10947642713,
     "chua_vat": 10154752818,
     "vat": 792889895
-   }
-  },
-  "TD8-13": {
-   "src": "DATVIET",
-   "loai": "Shophouse",
-   "dt": 100.5,
-   "dtxd": 405.3,
-   "tcbg": "Giãn xây",
-   "gia": 12890399690,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12890399690,
-    "chua_vat": 11949638427,
-    "vat": 940761263
    }
   },
   "TD9-11": {
@@ -1143,20 +1031,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7034000000
-   }
-  },
-  "HT2-71": {
-   "src": "DATVIET",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia": 6908935818,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6908935818,
-    "chua_vat": 6418816893,
-    "vat": 490118925
    }
   },
   "HT2-77": {
@@ -1410,20 +1284,6 @@
     "tttd": 6602000000
    }
   },
-  "TD6-25": {
-   "src": "DATVIET",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6601732153,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6601732153,
-    "chua_vat": 6139540834,
-    "vat": 462191319
-   }
-  },
   "TD6-31": {
    "src": "VICTORY",
    "loai": "Liền kề",
@@ -1446,20 +1306,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6560000000
-   }
-  },
-  "TD9-07": {
-   "src": "DATVIET",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 245.9,
-   "tcbg": "Giãn xây",
-   "gia": 7067439776,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7067439776,
-    "chua_vat": 6562911400,
-    "vat": 504528376
    }
   },
   "TD9-69": {
@@ -1544,20 +1390,6 @@
    },
    "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
-  },
-  "HT2-05": {
-   "src": "DATVIET",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7019074805,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7019074805,
-    "chua_vat": 6518943245,
-    "vat": 500131560
-   }
   },
   "HT2-08": {
    "src": "MAYHOMES",
@@ -1736,34 +1568,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 8706068927
-   }
-  },
-  "TD10-32": {
-   "src": "DATVIET",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 247.4,
-   "tcbg": "Giãn xây",
-   "gia": 7499294357,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7499294357,
-    "chua_vat": 6955506473,
-    "vat": 543787884
-   }
-  },
-  "TD10-34": {
-   "src": "DATVIET",
-   "loai": "Shophouse",
-   "dt": 96.0,
-   "dtxd": 254.0,
-   "tcbg": "Giãn xây",
-   "gia": 10370951360,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 10370951360,
-    "chua_vat": 9648883438,
-    "vat": 722067922
    }
   },
   "TD10-54": {
@@ -2045,6 +1849,219 @@
    "gia_tron": false,
    "n": 1,
    "tu": 1
+  },
+  {
+   "ten": "DLTH-10x",
+   "lo": [
+    "DLTH-101"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "114",
+   "dtxd": "302,8",
+   "gia": 13269872939,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "TD7-0x",
+   "lo": [
+    "TD7-07",
+    "TD7-09"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "231,8",
+   "gia": 6527528183,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "TD6-2x",
+   "lo": [
+    "TD6-21",
+    "TD6-22",
+    "TD6-27",
+    "TD6-28"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "231,8",
+   "gia": 6556753153,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "HT5-5x",
+   "lo": [
+    "HT5-55",
+    "HT5-57"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Xây thô",
+   "dt": "72",
+   "dtxd": "290,7",
+   "gia": 9074669560,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "HT6-6x",
+   "lo": [
+    "HT6-60",
+    "HT6-62",
+    "HT6-68"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Xây thô",
+   "dt": "72",
+   "dtxd": "280,1",
+   "gia": 8847977686,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "HT-8x",
+   "lo": [
+    "HT-80"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Xây thô",
+   "dt": "91,5",
+   "dtxd": "425,8",
+   "gia": 12512535379,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "TD8-1x",
+   "lo": [
+    "TD8-13"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "100,5",
+   "dtxd": "405,3",
+   "gia": 12890399690,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "LV3-1x",
+   "lo": [
+    "LV3-10",
+    "LV3-11",
+    "LV3-12",
+    "LV3-13",
+    "LV3-14",
+    "LV3-15",
+    "LV3-16",
+    "LV3-17",
+    "LV3-18",
+    "LV3-19"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "162",
+   "dtxd": "351,4",
+   "gia": 16958000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD10-6x",
+   "lo": [
+    "TD10-64",
+    "TD10-66"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "96",
+   "dtxd": "254",
+   "gia": 10371000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD6-2x",
+   "lo": [
+    "TD6-21",
+    "TD6-22",
+    "TD6-23",
+    "TD6-24",
+    "TD6-25",
+    "TD6-26",
+    "TD6-27",
+    "TD6-28",
+    "TD6-29"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 6601732153,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD9-0x",
+   "lo": [
+    "TD9-07"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "245,9",
+   "gia": 7067439776,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT2-7x",
+   "lo": [
+    "HT2-71",
+    "HT2-72",
+    "HT2-74",
+    "HT2-77"
+   ],
+   "src": "DATVIET",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 6908935818,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
   },
   {
    "ten": "TD5-2x",
