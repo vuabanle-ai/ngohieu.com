@@ -81,7 +81,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 .pa table{width:100%;border-collapse:collapse;font-size:14.5px}.pa td{border-top:1px solid var(--line);padding:6px 0;vertical-align:top}.pa td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
 .ti{columns:3 280px;column-gap:32px}.ti div{break-inside:avoid;padding-bottom:10px}.ti h3{margin:0 0 4px;font-size:17px}.ti p{margin:0}
 #taiLieu{max-width:1240px!important}
-#mbt img[hidden]{display:none}@media(max-width:700px){#stage .upd{display:none}}#stage .upd{margin-left:0;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;color:#1d2023;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);text-align:left}
+#mbt img[hidden]{display:none}@media(max-width:1180px){#stage .upd{display:none}}#stage .upd{margin-left:0;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 12px;color:#1d2023;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.15);text-align:left}
 #nenBtn{position:absolute;right:12px;bottom:70px;z-index:6;border:0;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);min-height:40px;padding:0 14px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;cursor:pointer}@media(max-width:700px){#nenBtn{bottom:62px;min-height:36px;font-size:13px}}
 .kq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}.kq figure{margin:0;border-top:1px solid var(--line);padding-top:10px}.kq img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in;background:#eceef0}.kq.mb img{aspect-ratio:2000/2410;object-fit:contain;background:#fff}.kq b{display:block;font-size:16px;margin-top:8px}.kq span{display:block;font-size:14px;color:var(--mut)}
 .cs{width:100%;border-collapse:collapse;font-size:14.5px}.cs th,.cs td{border-top:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top}.cs th{font-weight:700}.csw{overflow-x:auto}.ud{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;margin:0 0 14px}.ud div{border-top:1px solid var(--line);padding:8px 0}.ud b{display:block;font-size:22px;color:var(--mr);line-height:1.2}.ud span{font-size:14px;color:var(--mut)}
@@ -198,7 +198,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <script type="module">
 import { moTrang } from '/assets/trang-cc.js?v=38';
 // Khung căn, vị trí, bảng hàng, mặt đứng: tools/hanoi_signature.py. Diện tích: thong-so.json (chép mặt bằng chủ đầu tư). Mặt bằng lấy thẳng từ nguồn, không lưu bản sao.
-const [TS, H, TB] = await Promise.all(['thong-so.json?v=1', 'hinh-3d.json?v=1', 'tt-bang-hang.json?v=1'].map(u => fetch(u).then(r => r.json())));
+const [TS, H, TB] = await Promise.all(['thong-so.json?v=1', 'hinh-3d.json?v=2', 'tt-bang-hang.json?v=1'].map(u => fetch(u).then(r => r.json())));
 const so = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2 }), TT = { 7: '6A', 13: '12A', 14: '12B' }, tang = f => TT[f] || String(f);
 window.HS = await moTrang({ hinh: H, quy: 'quy-hang.json', dau: 'HS', goc: [-.86, .42, .34], xa: 1.2, tenTang: (t, f) => tang(f), vt: [[15, 2, -4, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
  matTien: { '*': { url: 'mt/than.webp?v=1', rong: H.rongMt, lien: true } },

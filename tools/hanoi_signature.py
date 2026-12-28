@@ -74,7 +74,7 @@ H = {'nguon': 'Khung căn theo mặt bằng tầng chủ đầu tư; vị trí t
  'duong': [{'ten': 'Đường Nguyễn Văn Huyên', 'p': met(105.797717, 21.0410), 'g': 90}, {'ten': 'Đường Nguyễn Văn Huyên', 'p': met(105.797717, 21.0426), 'g': 90}, {'ten': 'Hồ Nghĩa Tân', 'p': met(105.7958, 21.0407), 'g': 90}, {'ten': 'Công viên Nghĩa Đô', 'p': met(105.7970, 21.0402), 'g': 90}, {'ten': 'Bảo tàng Dân tộc học', 'p': met(105.79884, 21.04045), 'g': 90}],
  'toa': {'HS': {'ten': ['HANOI SIGNATURE', '32 tầng'], 'vien': ho(vien(A - 62, B - 62, False)), 'vienT': [{'t': list(range(1, 31)), 'p': ho(NG)}], 'n': n, 'dau': 5, 'nhom': nhom,
   'mtDe': {'url': '/du-an/Hanoi-Signature/mt/de.webp?v=1', 'rong': 5.4, 'cao': 6.2}, 'mtDinh': {'url': '/du-an/Hanoi-Signature/mt/dinh.webp?v=1', 'rong': 3.2, 'cao': 3.4, 'n': 2}}},
- 'rongMt': round(chu_vi, 3)}
+ 'nhin': {'tam': [-8, 0], 'r': 52}, 'rongMt': round(chu_vi, 3)}
 W = lambda f, o: json.dump(o, open(os.path.join(D, f), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 W('hinh-3d.json', H); W('thong-so.json', {'nguon': 'Số phòng ngủ, diện tích chép đúng số in trên mặt bằng tầng của chủ đầu tư (thông thủy, tim tường, m²)', 'huong': HUONG, 'nhom': tst})
 # ---- bảng hàng ----
