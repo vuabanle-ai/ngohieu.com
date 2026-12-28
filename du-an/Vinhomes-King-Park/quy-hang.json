@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "20:12 28/12/2026",
+ "updated": "20:53 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1798,6 +1798,18 @@
     }
    ]
   },
+  "TD6-14": {
+   "src": "TANLONG",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6740000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6740000000
+   }
+  },
   "TD6-15": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -2846,20 +2858,6 @@
    "dtxd": 236.5,
    "tcbg": "Giãn xây",
    "huong": "Tây Nam"
-  },
-  "TD6-14": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6739507015,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6739507015
-   },
-   "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
   },
   "TD9-03": {
    "src": "MAYHOMES",
