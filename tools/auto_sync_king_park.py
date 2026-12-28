@@ -11,7 +11,7 @@ Một đại lý ghi đã bán thì là đã bán, ghi check thì là check, k�
 Giá = cột "gồm VAT, chưa KPBT" / "GIÁ FULL"; số nhỏ hơn 1.000 hiểu là tỷ. Đơn giá ngoài 40 - 400 tr/m² đất thì bỏ giá.
 Dùng: python3 tools/auto_sync_king_park.py   (--tu-thu-muc DIR: đọc DIR/<TÊN>.xlsx thay vì tải)
 """
-import datetime as dt, io, json, os, re, sys, urllib.request
+import csv, datetime as dt, io, json, os, re, sys, urllib.request
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +23,8 @@ LOTS = {l[0]: l for l in json.load(open(os.path.join(DA, 'lots-king-park.json'))
 TS = json.load(open(os.path.join(DA, 'thong-so.json'), encoding='utf-8')) if os.path.exists(os.path.join(DA, 'thong-so.json')) else {}
 UA = {'User-Agent': 'Mozilla/5.0 choduan-sync'}
 MA = re.compile(r'(?<![A-Z0-9Đ])((?:ĐLTH|DLTH|ĐLTV|DLTV|ĐLLV|DLLV|ĐLDS|DLDS|TĐ|TD|HT|VHO|PQ|LV|CT)\d*-\d{1,3}[A-Z]?)(?![0-9]|[.,]\d|\s*M[²2]|M)')
+MA_AN = re.compile(r'(?<![A-Z0-9Đ])((?:ĐLTH|DLTH|ĐLTV|DLTV|ĐLLV|DLLV|ĐLDS|DLDS|TĐ|TD|HT|VHO|PQ|LV|CT)\d*-\d{1,2})[XY]')   # HT3-6X: giấu số cuối
+BIET = {'JH': 'JOYHOMES', 'VHS': 'VHS GROUP', 'SSM': 'SSM GROUP'}   # tên ghi ở căn nhập tay -> tên nguồn có link
 VN = dt.timezone(dt.timedelta(hours=7))
 
 
@@ -97,7 +99,7 @@ def cot(head, *mau, tru=()):
     return None
 
 
-def doc_bang(rows):
+def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True):
     """rows: [(dòng ẩn?, [(giá trị, 'do' nền đỏ/gạch | 'vang' | '')])] -> {mã: thông tin}"""
     out = {}; head = None
     for an, r in rows:
@@ -106,7 +108,7 @@ def doc_bang(rows):
             if any(re.fullmatch(r'\s*M[ÃA] (CĂN|SẢN PHẨM)\s*', t.upper()) for t in txt):
                 head = txt
                 C = dict(ma=cot(head, r'^M[ÃA] (CĂN|SẢN PHẨM)$'), tt=cot(head, r'TÌNH TRẠNG', r'TRẠNG THÁI'),
-                         gia=cot(head, r'GỒM VAT', r'GIÁ FULL', r'GÍA FULL', r'NIÊM YẾT', tru=(r'CHƯA GỒM', r'TTS', r'TIẾN ĐỘ', r'VAY')),
+                         gia=cot(head, r'GỒM VAT', r'GIÁ FULL', r'GÍA FULL', r'NIÊM YẾT', tru=(r'CHƯA GỒM VAT', r'CHƯA VAT', r'TRƯỚC VAT', r'TTS', r'TIẾN ĐỘ', r'VAY')),
                          cv=cot(head, r'TRƯỚC VAT', r'CHƯA VAT', r'CHƯA GỒM VAT', tru=(r'GỒM VAT, CHƯA KPBT$',)),
                          dt=cot(head, r'D(IỆN )?T(ÍCH)? ĐẤT'), xd=cot(head, r'D(IỆN )?T(ÍCH)? ?X(ÂY )?D', r'^DTXD'),
                          tc=cot(head, r'BÀN GIAO', r'^TCBG$', r'HÌNH THỨC'), huong=cot(head, r'^HƯỚNG'),
@@ -117,14 +119,20 @@ def doc_bang(rows):
         for v, mau in ([r[C['ma']]] if C['ma'] is not None and C['ma'] < len(r) else []) + r:
             if v is None: continue
             m = MA.search(str(v).upper())
-            if m and (k := chuan(m.group(1))): ma = k; mau_ma = mau; break
-        if not ma: continue
+            if m and (k := chuan(m.group(1))): ma = k; mau_ma = mau if mau_phu else ''; break
         g = lambda k: r[C[k]][0] if C[k] is not None and C[k] < len(r) else None
+        if can_gia and C['gia'] is None and C['cv'] is None: continue   # bảng thông số, bảng giá dự kiến: không phải quỹ hàng
+        if not ma:
+            m = MA_AN.search(str(g('ma') or '').upper()) if an_ds is not None and not an else None
+            mc = r[C['ma']][1] if m else ''; gia, xd, dd = so(g('gia'), True), so(g('xd')), so(g('dt'))
+            if m and mc != 'do' and gia and xd and dd and 40e6 <= gia / dd <= 400e6 and not re.search(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b|HẾT HÀNG|THU CĂN', ' '.join(txt).upper()):
+                an_ds.append(dict(ma=m.group(1).replace('Đ', 'D'), dt=dd, dtxd=xd, gia=round(gia), tron=bool(so(g('gia')) < 1000)))
+            continue
         full = ' '.join(txt).upper()
         tt = (str(g('tt') or '') + ' ' + str(g('note') or '')).upper()
         mc = r[C['ma']][1] if C['ma'] is not None and C['ma'] < len(r) else ''; do_ma = 'do' in (mc, mau_ma)
         if re.search(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b|HẾT HÀNG', tt or full) or do_ma: st = 'sold'
-        elif an: continue                             # dòng ẩn / lọc đi: đại lý đã rút khỏi quỹ
+        elif an or re.search(r'THU CĂN', full): continue   # dòng ẩn / lọc đi: đại lý đã rút khỏi quỹ
         elif re.search(r'LOCK|CHECK|GIỮ', tt) or 'vang' in (mc, mau_ma): st = 'check'
         else: st = 'available'
         o = {'st': st}
@@ -142,33 +150,81 @@ def doc_bang(rows):
     return out
 
 
-def doc_xlsx(data, tabs=None):
+def doc_xlsx(data, tabs=None, an_ds=None, moi=False, mau_phu=True):
     wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
     kq = {}
     for ws in wb.worksheets:
         if tabs and ws.title.strip() not in [t.strip() for t in tabs]: continue
+        if moi and (ws.sheet_state != 'visible' or re.search(r'THÔNG SỐ|DỰ KIẾN|CSBH', ws.title.upper())): continue
         rows = [(ws.row_dimensions[i].hidden, [(c.value, 'do' if do_(c) or bool(c.font and c.font.strike) else 'vang' if vang(c) else '') for c in row])
                 for i, row in enumerate(ws.iter_rows(), ws.min_row)]
-        for k, v in doc_bang(rows).items(): kq.setdefault(k, v)
+        for k, v in doc_bang(rows, an_ds, moi, mau_phu).items(): kq.setdefault(k, v)
     return kq
+
+
+def do_link(nguon):
+    """Link mới đại lý vừa thêm vào tab King Park của CHECK ĐL HUONG mà chưa khai trong nguon-king-park.json."""
+    try:
+        u = f"https://docs.google.com/spreadsheets/d/{CFG['check_sheet']}/export?format=csv&gid={CFG['check_gid']}"
+        t = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode('utf-8')
+        if '<html' in t[:300].lower(): raise ValueError('không phải CSV')
+    except Exception as e: print('Dò link mới: không đọc được CHECK ĐL HUONG', e); return []
+    co = {n['id'] for n in nguon}; ra = []
+    for r in csv.reader(io.StringIO(t)):
+        for c in r:
+            for i in re.findall(r'/d/([\w-]{25,})', c):
+                if i in co: continue
+                co.add(i); ten = next((x.strip() for x in r if x.strip() and not x.strip().isdigit() and 'http' not in x), i[:8]).upper()
+                ra.append({'ten': ten, 'id': i, 'moi': True}); print('Link mới:', ten, i)
+    return ra
+
+
+def gan_cum(ds, av, sd, cum):
+    """Căn giấu số: khớp DT đất + tổng DT sàn với bảng thông số CĐT. ds: [(nguồn, dòng)] -> thêm cụm vào `cum`, trả về căn khớp đúng một lô."""
+    f = lambda s: float(str(s).replace(',', '.')); mot = []
+    gan = lambda a, b: a and b and abs(a - b) <= .006 * b
+    for src, r in ds:
+        lo = [k for k, t in TS.items() if re.fullmatch(re.escape(r['ma']) + r'\d', k) and abs(f(t[2]) - r['dt']) < .06 and abs(f(t[3]) - r['dtxd']) < .06 and k not in sd]
+        if not lo: print('  giấu số, không khớp lô nào:', src, r['ma'] + 'x', r['dt'], r['dtxd']); continue
+        if any(k in av and gan(av[k].get('gia'), r['gia']) for k in lo): continue            # chính là căn đã rõ mã
+        lo = [k for k in lo if k not in av]
+        if len(lo) == 1: mot.append((lo[0], src, r)); continue
+        if not lo: continue
+        c = next((c for c in cum if c['ten'].upper() == (r['ma'] + 'X') and abs(f(c['dt']) - r['dt']) < .06 and abs(f(c.get('dtxd') or 0) - r['dtxd']) < .06 and (c.get('sau_ud') or gan(c['gia'], r['gia']))), None)
+        if c:
+            if c['src'] == src and c.get('tu') : c['n'] = min(c['n'] + 1, len(c['lo']))
+            continue
+        s = lambda x: f'{x:g}'.replace('.', ',')
+        cum.append({'ten': r['ma'] + 'x', 'lo': sorted(lo), 'src': src, 'tcbg': TS[lo[0]][1], 'dt': s(r['dt']), 'dtxd': s(r['dtxd']), 'gia': r['gia'], 'gia_tron': r['tron'], 'n': 1, 'tu': 1})
+    return mot
 
 
 def main():
     tu = sys.argv[sys.argv.index('--tu-thu-muc') + 1] if '--tu-thu-muc' in sys.argv else None
     gom = {}; ok = set(); bo = set()           # mã -> [(nguồn, thông tin)]
-    for n in CFG['nguon']:
+    an_all = []
+    for n in CFG['nguon'] + ([] if tu else do_link(CFG['nguon'])):
         if n.get('bo'): bo.add(n['ten']); continue
         if tu:
             p = os.path.join(tu, n['ten'] + '.xlsx'); data = open(p, 'rb').read() if os.path.exists(p) else None
         else: data = tai(n['id'])
         if not data: print(f"{n['ten']}: không tải được"); continue
-        try: kq = doc_xlsx(data, n.get('tabs'))
+        an_ds = [] if n.get('moi') else None
+        try: kq = doc_xlsx(data, n.get('tabs'), an_ds, bool(n.get('moi')), n.get('mau_phu', True))
         except Exception as e: print(f"{n['ten']}: lỗi đọc {e}"); continue
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
+        an_all += [(n['ten'], a) for a in an_ds or []]
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
+        if BIET.get(v.get('src')) in [s for s, _ in gom.get(k, [])]: continue   # đã có trên link của chính đại lý đó
         gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'), sau_ud=v.get('sau_ud'), tts=v.get('bg', {}).get('tts'), vay18=v.get('bg', {}).get('vay18'))))
     av, ck, sd = {}, {}, {}
+    cum = json.load(open(TAY, encoding='utf-8')).get('an', [])
+    cu0 = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
+    f0 = {k: v[0][1] for k, v in gom.items() if all(x['st'] != 'sold' for _, x in v)}
+    for k, src, r in gan_cum(an_all, f0, {**(cu0.get('sold') or {}), **{k: 1 for k, v in gom.items() if k not in f0}}, cum):
+        gom.setdefault(k, []).append((src, dict(st='available', gia=r['gia'], gia_tron=r['tron'])))
+    cum += [c for c in cu0.get('an', []) if c.get('tu') and c['src'] not in ok | bo]      # đại lý lỗi tải: giữ cụm cũ
     for k, ds in sorted(gom.items()):
         L = LOTS[k]; t = TS.get(k)
         ct = {v['st'] for _, v in ds}; st = 'sold' if 'sold' in ct else 'check' if 'check' in ct else 'available'
@@ -211,7 +267,7 @@ def main():
     av, ck, sd = (dict(sorted(d.items())) for d in (av, ck, sd))
     q = {'ver': 1, 'updated': dt.datetime.now(VN).strftime('%H:%M %d/%m/%Y'),
          'nguon': 'Bảng hàng các đại lý phân phối', 'available': av, 'check': ck, 'sold': sd,
-         'an': json.load(open(TAY, encoding='utf-8')).get('an', [])}
+         'an': cum}
     if {k: cu.get(k) for k in ('available', 'check', 'sold', 'an')} == {k: q[k] for k in ('available', 'check', 'sold', 'an')}:
         print('KHÔNG ĐỔI', len(av), len(ck), len(sd)); return
     json.dump(q, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
