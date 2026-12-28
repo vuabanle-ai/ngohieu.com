@@ -36,7 +36,7 @@ H=f'''<!DOCTYPE html>
 <title>{T}</title>
 <meta name="description" content="{M}">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sa-ban.css?v=2">
+<link rel="stylesheet" href="sa-ban.css?v=3">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
 <script src="/assets/sang-can.js?v=1" defer></script>
 {seo}

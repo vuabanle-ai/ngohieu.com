@@ -90,4 +90,6 @@ td.n b{white-space:nowrap}#gia td.n{white-space:nowrap}
 #dong button{min-height:30px;font-size:13.5px}
 .anhK{display:block;width:100%;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#eef1ee}.anhK img{display:block;width:100%;max-height:190px;object-fit:cover}
 .pk button{margin-top:8px;min-height:38px;border:0;border-radius:8px;background:#244b38;color:#fff;font-weight:600;padding:0 12px;font-size:14px}
-@media(max-height:760px) and (min-width:701px){#chips button{min-height:27px}#dong button{min-height:27px}}
+@media(max-height:900px) and (min-width:701px){#chips button{min-height:27px}#dong button{min-height:27px}}
+@media(max-height:720px) and (min-width:701px){#chips button,#dong button{min-height:24px;font-size:12.5px}#chips{top:58px}#dong{bottom:14px}}
+@media(max-height:660px) and (min-width:701px){#dong{left:176px;top:58px;bottom:auto}}
