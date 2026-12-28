@@ -498,3 +498,8 @@
 - Quỹ căn NHẬP TAY: sửa tools/hanoi-signature/bang-hang.txt (kèm dòng ngày) rồi chạy lại tool + seo.py. CHƯA tự cập nhật: nguồn không cho máy đọc tự động, CHECK ĐL HUONG chưa có tab. Ô không hiện giá thì để trống, KHÔNG ghi đã bán. HS-22-08 bảng ghi 53,11 tỷ (cùng trục khoảng 37 – 44 tỷ) nên để check.
 - Bảng hàng không ghi giá đã gồm VAT, KPBT hay chưa; chính sách trên trang là bản 2024: có bản mới thì thay. Tờ layout căn B2206 in DT thông thủy 181,85 m², không khớp mặt bằng tầng, không dùng. Penthouse tầng 29 – 30 chưa có mặt bằng.
 - Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa có giờ mở cửa đã kiểm chứng của cửa hàng trong tòa.
+
+## Rà link bảng hàng mới (anh Hiếu đồng ý 28/12/2026: mỗi giờ, 6h – 23h)
+- Claude đọc sheet CHECK ĐL qua Google Sheets của anh Hiếu, lưu ra tệp ngoài kho, chạy `python3 tools/link_moi.py <tệp>`. Không có link mới thì dừng. Link đã xét ghi bằng `--ghi <id>`.
+- Kho này công khai: sổ `tools/link-da-xet.txt` chỉ chứa mã băm. KHÔNG đưa tên admin, số điện thoại, số tài khoản trong bảng hàng lên kho.
+- File bị đại lý khóa tải xuống thì không tìm đường khác để lấy: báo anh Hiếu nhờ đại lý mở, hoặc anh gửi ảnh.
