@@ -167,6 +167,8 @@ export function taoSaBan(box, H, o = {}) {
   const M = { de: lam({ map: texDe }), tang: lam({ map: texTang }), top: lam({ color: 0xe9e4d8 }), mai: lam({ color: 0xcfc8ba }), loi: lam({ color: 0xd9d4ca }) };
   const matMau = (c, tex) => lam({ map: tex === false ? null : texTang, color: new THREE.Color(c).lerp(new THREE.Color('#ffffff'), tex === false ? 0 : .18) });
   const MS = { con: matMau(MAU.con), check: matMau(MAU.check), ban: matMau(MAU.ban), loc: lam({ color: MAU.loc, emissive: 0x0b5d2a, emissiveIntensity: .35 }), on: lam({ color: MAU.on, emissive: 0x5a0b0e, emissiveIntensity: .4 }) };
+  // tòa ốp một ảnh mặt đứng liền (matTien.lien): uv chạy theo cả tòa nên kính vẽ sẵn bị lệch màu, căn trong bảng hàng dùng màu phẳng cho đúng màu chú thích
+  const MSP = Object.fromEntries(['con', 'check', 'ban'].map(k => [k, lam({ color: MAU[k], emissive: MAU[k], emissiveIntensity: .22 })]));
   const texSang = vanSang(r, FH), ML = {}, matLoai = l => l && MAU_LOAI[l] ? (ML[l] ||= lam({ map: texSang, color: MAU_LOAI[l] })) : null;
   const loaiCua = o.loai || (() => '');   // loại căn chung (Studio, 1PN, 2PN+…) để tô màu khi căn chưa có trong bảng hàng; o.toMauLoai === false thì giữ kính
   const MT = { na: lam({ color: 0xf4efe4 }), con: lam({ color: 0x7fd19f }), check: lam({ color: 0xffe07a }), ban: lam({ color: 0xc3c6c9 }), loc: lam({ color: 0x4ade80 }), on: lam({ color: 0xff6b6b }) };
@@ -241,7 +243,7 @@ export function taoSaBan(box, H, o = {}) {
       for (const [f0, ds] of Object.entries(t.hop)) { const f = +f0;
         for (const c of ds) { const st = trangThai(c.ma), loc = S.tap && S.tap.has(c.ma), sel = c.ma === S.ma, hien = !cat || f <= cat;
           // mặt tòa: căn có trạng thái bảng hàng thì tô màu; khi lọc, căn khớp sáng xanh
-          const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? MS[st] : o.toMauLoai === false || MTien[ma] ? null : matLoai(loaiCua(c.ma));
+          const mat = sel ? MS.on : loc ? MS.loc : st !== 'na' ? (MTien[ma] && MTien[ma].lien ? MSP : MS)[st] : o.toMauLoai === false || MTien[ma] ? null : matLoai(loaiCua(c.ma));
           c.me.visible = hien && (!!mat || (f === cat && ma === S.toa));
           c.me.material = [f === cat && ma === S.toa ? (sel ? MT.on : loc ? MT.loc : st === 'na' && o.sanLoai ? matLoai(loaiCua(c.ma)) || MT[st] : MT[st]) : M.top, mat || (on && !cat ? mD(ma) : mF(ma, f))];
           if (f === cat && ma === S.toa) venCan.add(Object.assign(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(([x, z]) => new THREE.Vector3(x, yS(f, ma) + cao(f, ma) + .08, z))), matVen), { renderOrder: 4 }));

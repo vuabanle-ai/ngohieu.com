@@ -34,7 +34,7 @@ NGUON = [
 ] + [(d.lower(), d, 'quy-hang.json', None, '') for d in (
  'Capital-Square-Da-Nang', 'Imperia-Holiday-Ha-Long', 'Imperia-Sky-Park', 'Imperia-The-Cityon', 'Lumiere-Essence-Peak',
  'Lumiere-Hanoi-Seasons-Garden', 'Lumiere-Orient-Pearl', 'Maison-Privee', 'Masteri-Grand-Avenue', 'Masteri-Grand-Coast',
- 'Masteri-Sky-Quarter', 'Sunshine-Legend-City', 'The-Magnolia', 'The-Matrix-One', 'The-Parkland')]
+ 'Masteri-Sky-Quarter', 'Sunshine-Legend-City', 'The-Magnolia', 'The-Matrix-One', 'The-Parkland', 'The-Harbor-Skyline-Vu-Yen')]
 HUONG = {'Đ': 'Đông', 'T': 'Tây', 'N': 'Nam', 'B': 'Bắc', 'ĐN': 'Đông Nam', 'ĐB': 'Đông Bắc', 'TN': 'Tây Nam', 'TB': 'Tây Bắc'}
 TCBG = {'thô': 'Xây thô', 'giãn xây': 'Thô, giãn tiến độ xây'}
 

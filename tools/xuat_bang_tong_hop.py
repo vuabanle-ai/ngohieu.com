@@ -29,6 +29,7 @@ DU_AN = [
     ('sky-park', 'Imperia Sky Park – An Khánh', 'du-an/Imperia-Sky-Park/quy-hang.json'),
     ('cityon', 'The CityOn – Imperia Ocean City', 'du-an/Imperia-The-Cityon/quy-hang.json'),
     ('imperia-holiday', 'Imperia Holiday Hạ Long', 'du-an/Imperia-Holiday-Ha-Long/quy-hang.json'),
+    ('harbor-skyline', 'The Harbor Skyline Vũ Yên', 'du-an/The-Harbor-Skyline-Vu-Yen/quy-hang.json'),
     ('hanoi-seasons-garden', 'Lumière Hanoi Seasons Garden – The Bloom', 'du-an/Lumiere-Hanoi-Seasons-Garden/quy-hang.json'),
     ('lumiere-prime-hills', 'Lumière Prime Hills – Cổ Loa', 'du-an/Lumiere-Prime-Hills/quy-hang.json'),
     ('masteri-grand-avenue', 'Masteri Grand Avenue – Cổ Loa', 'du-an/Masteri-Grand-Avenue/quy-hang.json'),

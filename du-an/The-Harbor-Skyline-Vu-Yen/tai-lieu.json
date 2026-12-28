@@ -1,0 +1,37 @@
+{
+ "phoi_canh": [
+  {
+   "ten": "Toàn cảnh The Harbor Skyline bên sông Bạch Đằng",
+   "anh": "pc/toan-canh-nho.webp",
+   "tai": "pc/toan-canh.jpg"
+  },
+  {
+   "ten": "Bể bơi The Lagoon",
+   "anh": "pc/be-boi-nho.webp",
+   "tai": "pc/be-boi.jpg"
+  },
+  {
+   "ten": "Nhìn từ căn hộ ra bến du thuyền, VinWonders",
+   "anh": "pc/ben-du-thuyen-nho.webp",
+   "tai": "pc/ben-du-thuyen.jpg"
+  },
+  {
+   "ten": "Mặt đứng tòa căn hộ",
+   "anh": "pc/mat-dung-nho.webp",
+   "tai": "pc/mat-dung.jpg"
+  },
+  {
+   "ten": "Bản đồ liên kết vùng",
+   "anh": "pc/ban-do-lien-ket.jpg",
+   "tai": "pc/ban-do-lien-ket.jpg"
+  }
+ ],
+ "csbh": [
+  {
+   "ten": "Chính sách Golden Season",
+   "anh": "csbh-golden-season.jpg",
+   "tai": "csbh-golden-season.jpg"
+  }
+ ],
+ "csbh_note": "Chính sách áp dụng có điều kiện, có thể đổi theo từng đợt mở bán."
+}
