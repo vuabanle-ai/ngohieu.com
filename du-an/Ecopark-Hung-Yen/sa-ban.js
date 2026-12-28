@@ -149,7 +149,17 @@ function pcBat() {
     const moTo = n => t.d3 ? location.href = t.d3 + (n ? '#' + n : '') : moT(t, n);
     L.tooltip({ permanent: true, direction: 'center', className: 'pct', interactive: true }).setLatLng(xy([x, y])).setContent(esc(t.t) + (t.d3 ? ' <b>3D</b>' : '')).on('click', () => moTo()).addTo(pcM);
     if (ds.length > 1 || ds[0][0]) ds.forEach(([n, a, b]) => n && L.circleMarker(xy([a, b]), { radius: 6, color: '#fff', weight: 2, fillColor: '#e31b23', fillOpacity: 1 }).bindTooltip(`${esc(t.t)} · ${esc(n)}`, { direction: 'top' }).on('click', () => moTo(n)).addTo(pcM)) }
-  pcM.fitBounds(B)
+  // phủ kín màn hình (không để mảng trắng), tâm đặt ở vùng xây dựng phía trên, không rơi vào rừng dưới
+  const pcVe = () => pcM.setView([-(P.h * 0.42), P.w * 0.5], pcM.getBoundsZoom(B, true));
+  pcVe();
+  // bàn phím kéo / phóng cho phối cảnh
+  const NUT = [['＋', () => pcM.setZoom(pcM.getZoom() + .6)], ['▲', () => pcM.panBy([0, -140])], ['－', () => pcM.setZoom(pcM.getZoom() - .6)],
+    ['◀', () => pcM.panBy([-170, 0])], ['⌂', pcVe], ['▶', () => pcM.panBy([170, 0])], ['', 0], ['▼', () => pcM.panBy([0, 140])], ['', 0]];
+  const pad = document.createElement('div'); pad.id = 'pcPad';
+  pad.innerHTML = NUT.map(([c, f]) => f === 0 ? '<span></span>' : `<button type="button" aria-label="${c}">${c}</button>`).join('');
+  pcK.appendChild(pad); L.DomEvent.disableClickPropagation(pad); L.DomEvent.disableScrollPropagation(pad);
+  const bam = NUT.filter(n => n[1] !== 0);
+  [...pad.querySelectorAll('button')].forEach((b, i) => { b.onclick = bam[i][1] });
 }
 $('#bp').onclick = () => pcK.hidden ? pcBat() : doi(nen);
 

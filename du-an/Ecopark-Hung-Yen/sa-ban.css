@@ -65,9 +65,13 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 .dsk button:hover,.dsk button.on{background:#e31b23e6;border-color:#e31b23}
 @media(max-width:700px){.dsk{right:8px;top:54px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dsk::-webkit-scrollbar{display:none}.dsk button{font-size:12px;padding:3px 6px}}
 #pcMap{position:absolute;inset:0;z-index:500;background:#dfe6dc}#pcMap[hidden]{display:none}
-.leaflet-tooltip.pck,.leaflet-tooltip.pct{border:0;border-radius:7px;padding:4px 9px;font-weight:700;font-size:14px;box-shadow:0 2px 6px #0006;cursor:pointer}
-.leaflet-tooltip.pck{background:#e31b23;color:#fff}.leaflet-tooltip.pct{background:#222c;color:#fff}.leaflet-tooltip.pct b{color:#ffd34d;margin-left:4px}
+.leaflet-tooltip.pck,.leaflet-tooltip.pct{border:0;border-radius:9px;padding:5px 11px;font-weight:700;font-size:14.5px;box-shadow:0 3px 10px #0007;cursor:pointer;white-space:nowrap}
+.leaflet-tooltip.pck{background:#c0531e;color:#fff}.leaflet-tooltip.pct{background:#1f2630f2;color:#fff}.leaflet-tooltip.pct b{color:#ffd34d;margin-left:4px}
 .leaflet-tooltip.pck::before,.leaflet-tooltip.pct::before{display:none}
+#pcPad{position:absolute;left:14px;bottom:16px;z-index:600;display:grid;grid-template-columns:repeat(3,40px);gap:6px}
+#pcPad button{width:40px;height:40px;border:0;border-radius:11px;background:#fffffff2;color:#1d2023;font-size:19px;font-weight:700;box-shadow:0 3px 10px #0003;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#pcPad button:active{background:#e31b23;color:#fff}#pcPad span{width:40px;height:40px}
+@media(max-width:700px){#pcPad{left:auto;right:12px;bottom:84px;grid-template-columns:repeat(3,34px);gap:5px}#pcPad button,#pcPad span{width:34px;height:34px}#pcPad button{font-size:16px}}
 header.top #nutKhu a{height:36px;font-size:14px;padding:0 11px}header.top #nutKhu span{font-size:15px}
 
 .leaflet-tooltip.lo{background:transparent;border:0;box-shadow:none;padding:0;color:#3b2410;font:600 9.5px/1.15 "Be Vietnam Pro",system-ui,sans-serif;text-align:center;text-shadow:0 0 2px #fff,0 0 2px #fff;display:none}.leaflet-tooltip.lo span{display:inline-block;white-space:nowrap}.leaflet-tooltip.lo b{display:block;font-size:10px}.leaflet-tooltip.lo:before{display:none}#map.lohien .leaflet-tooltip.lo{display:block}
