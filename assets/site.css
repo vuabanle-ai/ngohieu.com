@@ -37,3 +37,7 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer h4{c
 footer .copy{grid-column:1/-1;border-top:1px solid #454a50;padding-top:10px;color:#9aa0a6;font-size:13px}
 @media(max-width:760px){.menu a.hide-s{display:none}footer .wrap{grid-template-columns:1fr}.top .btn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pcard{transition:none}}
+/* Menu đầu trang (28/12/2026): mục menu không được co lại đè chữ lên nhau, không hiện thanh cuộn */
+.menu{scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{flex:none}
+@media(min-width:761px){.top .wrap{gap:10px}.top .logo,.top .btn{flex-shrink:0}.top .btn{padding-inline:11px;font-size:13.5px;margin-left:0!important}.top .menu{gap:2px}.top .menu a{padding-inline:7px}}
+@media(max-width:600px){.top .wrap{gap:8px}.top .menu{gap:0}.top .menu a{padding:8px 5px;font-size:13px}}
