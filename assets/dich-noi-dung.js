@@ -4590,4 +4590,8 @@ window.NN_ND = {
 "Bánh quy": ["Cookies", "쿠키", "饼干", "クッキー"],
 "Lẩu gà lá é": ["Chicken hotpot with la e herb", "라에 잎 닭고기 전골", "罗勒叶鸡肉火锅", "ラーエー（ハーブ）入り鶏鍋"],
 "Món Trung Quốc": ["Chinese cuisine", "중국 요리", "中国菜", "中華料理"],
+"Bia thủ công": ["Craft beer", "수제 맥주", "精酿啤酒", "クラフトビール"],
+"Cà phê sô cô la": ["Coffee and chocolate", "커피와 초콜릿", "咖啡与巧克力", "コーヒーとチョコレート"],
+"Cà phê, tráng miệng": ["Coffee, desserts", "커피, 디저트", "咖啡、甜点", "コーヒー、デザート"],
+"Đồ uống, rau má": ["Drinks, pennywort juice", "음료, 병풀 주스", "饮品、雷公根汁", "ドリンク、ツボクサジュース"],
 };

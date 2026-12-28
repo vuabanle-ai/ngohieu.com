@@ -1,5 +1,17 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 28/12/2026
+
+- **Số quán đã kiểm tra:** 250, theo khu: Ecopark 194 · Ocean Park 1: 27 · Central Park 10 · Smart City 5 · Skylake 4 · Golden River 3 · Gardenia 2 · Imperia Hải Phòng 2 · Ocean Park 2: 1 · Royal City 1 · Marina 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 19–20/12. Còn khoảng 50 quán đến hạn để lần sau. Google không chặn.
+- **Kết quả:** 225 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 2 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 17 không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (2):** Onsen Coffee (Ecopark), Phở Lý Quốc Sư – Ocean Park 1 (Google: "Bị đóng vĩnh viễn").
+- **Tạm nghỉ / mở lại:** 8 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City). Bareumi Skylake vẫn không tìm thấy trên Google, giữ tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm số điện thoại:** 23 quán (Smart City 4, Central Park 6, Skylake 3, Golden River 2, Imperia Hải Phòng 2, Gardenia 2, Ocean Park 1: 1, Ecopark 2…). Thêm giờ mở cửa: 0 (các quán còn thiếu giờ thì Google cũng không ghi).
+- **Gắn Mới khai trương:** không có.
+- **Quán mới thêm (11):** Times City 1 (Tiệm rau má MAXH) · Smart City 2 (Trung Nguyên E-Coffee tòa I1, Phớ Đeee) · Royal City 1 (Cà phê cô Mai) · Ocean Park 3: 1 (Chà Là Quán 164) · Central Park 4 (#TOGO Cafe & Dessert Park 5, CHAGEE, Maison Marou Café Landmark, TOUS les JOURS) · Imperia Hải Phòng 2 (1 Manhattan 7 – món Hàn, T-Pub Craft Beer). Đã tìm thêm ở Thăng Long, Cổ Loa, Nguyễn Chí Thanh, West Point, Golden River, Riverside, Ocean Park 2, Green Bay, Metropolis, D'Capitale: không có quán mới chắc chắn nằm trong khu (bỏ quán đã đóng / tạm đóng như Vpresso, BAOYU, VIP Coffee No.100, No:ti Coffee Bar, River Garden BBQ).
+- **Không xác định được (17):** Family Ramen Ruby, Cơm Bao Cấp 1993s, Phở gà S2.09, Quán Bún ốc Ngon, Gà chiên Hee Mang, Trâu tươi Kiến Minh, Phở Định 3 (Ocean Park 1); AB Sushi, Ciao Cafe, Bún Bò Huế, Lẩu cua đồng, Nhà Hàng Độ Tươi, Phúc Long (Vạn Tuế), Chè Ngọc Thạch, Tiệm Cháo BaBuu, Nướng Lẩu Eco (Ecopark); Bareumi Skylake.
+
 ## Lần chạy 27/12/2026
 
 - **Số quán đã kiểm tra:** 250 (giới hạn mỗi lần), theo khu: Ocean Park 1: 70 · Times City 46 · Ocean Park 3: 33 · Smart City 24 · Ecopark 20 · Royal City 15 · Star City 15 · Gardenia 10 · Imperia Hải Phòng 6 · Marina 4 · Green Bay 2 · Dragon Bay 2 · Ocean Park 2: 1 · Skylake 1 · D'Capitale 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 17–19/12. Còn khoảng 230 quán đến hạn để lần sau. Google không chặn lần này.
