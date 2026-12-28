@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "20:07 28/12/2026",
+ "updated": "20:12 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -992,32 +992,6 @@
     "vat": 555924686
    }
   },
-  "HT4-65": {
-   "src": "VISION",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "huong": "Bắc",
-   "gia": 7535185189,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7535185189
-   }
-  },
-  "HT4-67": {
-   "src": "VISION",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "huong": "Bắc",
-   "gia": 7632799189,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7632799189
-   }
-  },
   "HT4-69": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -1095,32 +1069,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 8983247550
-   }
-  },
-  "HT5-21": {
-   "src": "VISION",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 290.7,
-   "tcbg": "Xây thô",
-   "huong": "Tây",
-   "gia": 9059639575,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9059639575
-   }
-  },
-  "HT5-33": {
-   "src": "VISION",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 290.7,
-   "tcbg": "Xây thô",
-   "huong": "Tây",
-   "gia": 9084689550,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9084689550
    }
   },
   "HT5-47": {
@@ -2649,6 +2597,36 @@
     "vat": 571721116
    }
   },
+  "HT4-65": {
+   "src": "VISION",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "gia": 7535185189,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7535185189
+   },
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT4-67": {
+   "src": "VISION",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "gia": 7632799189,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7632799189
+   },
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
   "HT4-81": {
    "src": "HDHOMES",
    "loai": "Liền kề",
@@ -2706,6 +2684,36 @@
     "chua_vat": 8424368061,
     "vat": 660321489
    }
+  },
+  "HT5-21": {
+   "src": "VISION",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 290.7,
+   "tcbg": "Xây thô",
+   "huong": "Tây",
+   "gia": 9059639575,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9059639575
+   },
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT5-33": {
+   "src": "VISION",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 290.7,
+   "tcbg": "Xây thô",
+   "huong": "Tây",
+   "gia": 9084689550,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9084689550
+   },
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
   },
   "HT5-59": {
    "src": "MAYHOMES",
