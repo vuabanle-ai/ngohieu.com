@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:47 28/12/2026",
+ "updated": "11:25 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -273,6 +273,19 @@
     "tttd": 20600000000
    }
   },
+  "HT-06": {
+   "src": "VHS",
+   "loai": "Shophouse",
+   "dt": 91.5,
+   "dtxd": 425.3,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 12200000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12200000000
+   }
+  },
   "HT-30": {
    "src": "TANLONG",
    "loai": "Shophouse",
@@ -394,6 +407,19 @@
     "vat": 1176163641
    }
   },
+  "HT2-04": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 7255000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7255000000
+   }
+  },
   "HT2-15": {
    "src": "JOYHOMES",
    "loai": "Liền kề",
@@ -427,6 +453,32 @@
    "dtxd": 243.9,
    "tcbg": "Xây thô",
    "huong": "Tây Nam"
+  },
+  "HT2-32": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 7055000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7055000000
+   }
+  },
+  "HT2-34": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 7152000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7152000000
+   }
   },
   "HT2-39": {
    "src": "TANLONG",
@@ -617,6 +669,32 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6985674839
+   }
+  },
+  "HT3-41": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 6985000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6985000000
+   }
+  },
+  "HT3-43": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 6888000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6888000000
    }
   },
   "HT3-80": {
@@ -1242,6 +1320,45 @@
     "vat": 645657112
    }
   },
+  "TD5-12": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia_tron": true,
+   "gia": 6739000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739000000
+   }
+  },
+  "TD5-14": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia_tron": true,
+   "gia": 6739000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739000000
+   }
+  },
+  "TD5-16": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia_tron": true,
+   "gia": 6694000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694000000
+   }
+  },
   "TD5-19": {
    "src": "ĐẤT VIỆT",
    "loai": "Liền kề",
@@ -1280,6 +1397,19 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6614257141
+   }
+  },
+  "TD6-15": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia_tron": true,
+   "gia": 6556000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6556000000
    }
   },
   "TD6-18": {
@@ -1462,6 +1592,19 @@
     "tttd": 12890399690,
     "chua_vat": 11949638427,
     "vat": 940761263
+   }
+  },
+  "TD9-04": {
+   "src": "VHS",
+   "loai": "Liền kề",
+   "dt": 88.0,
+   "dtxd": 315.2,
+   "tcbg": "Giãn xây",
+   "gia_tron": true,
+   "gia": 10730000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10730000000
    }
   },
   "TD9-11": {
@@ -2362,22 +2505,6 @@
    "n": 2
   },
   {
-   "ten": "TD9-0x",
-   "lo": [
-    "TD9-04",
-    "TD9-06",
-    "TD9-08"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "88",
-   "dtxd": "315,2",
-   "gia": 10730000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
    "ten": "HT2-5x",
    "lo": [
     "HT2-50",
@@ -2390,22 +2517,6 @@
    "dt": "60",
    "dtxd": "243,9",
    "gia": 7215000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "TD6-1x",
-   "lo": [
-    "TD6-10",
-    "TD6-15",
-    "TD6-16"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "231,8",
-   "gia": 6556000000,
    "gia_tron": true,
    "ngay": "26/12/2026",
    "n": 1
@@ -2475,39 +2586,6 @@
    "n": 1
   },
   {
-   "ten": "TD5-1x",
-   "lo": [
-    "TD5-10",
-    "TD5-15",
-    "TD5-16"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "231,8",
-   "gia": 6694000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "TD5-1x",
-   "lo": [
-    "TD5-11",
-    "TD5-12",
-    "TD5-13",
-    "TD5-14"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "236,5",
-   "gia": 6739000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 2
-  },
-  {
    "ten": "DLTH-11x",
    "lo": [
     "DLTH-117",
@@ -2526,7 +2604,6 @@
    "ten": "HT2-0x",
    "lo": [
     "HT2-03",
-    "HT2-04",
     "HT2-09"
    ],
    "src": "VHS",
@@ -2536,13 +2613,12 @@
    "gia": 7255000000,
    "gia_tron": true,
    "ngay": "26/12/2026",
-   "n": 2
+   "n": 1
   },
   {
    "ten": "HT-0x",
    "lo": [
     "HT-04",
-    "HT-06",
     "HT-08"
    ],
    "src": "VHS",
@@ -2552,7 +2628,7 @@
    "gia": 12200000000,
    "gia_tron": true,
    "ngay": "26/12/2026",
-   "n": 2
+   "n": 1
   },
   {
    "ten": "HT2-7x",
@@ -2585,77 +2661,6 @@
    "dt": "60",
    "dtxd": "243,9",
    "gia": 7144000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT2-3x",
-   "lo": [
-    "HT2-33",
-    "HT2-34",
-    "HT2-35",
-    "HT2-36"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "243,9",
-   "gia": 7152000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT2-3x",
-   "lo": [
-    "HT2-31",
-    "HT2-32",
-    "HT2-37",
-    "HT2-38",
-    "HT2-39"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "233,7",
-   "gia": 7055000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT3-4x",
-   "lo": [
-    "HT3-40",
-    "HT3-43",
-    "HT3-45",
-    "HT3-46",
-    "HT3-48"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "233,7",
-   "gia": 6888000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT3-4x",
-   "lo": [
-    "HT3-41",
-    "HT3-42",
-    "HT3-44",
-    "HT3-47",
-    "HT3-49"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "243,9",
-   "gia": 6985000000,
    "gia_tron": true,
    "ngay": "26/12/2026",
    "n": 1
