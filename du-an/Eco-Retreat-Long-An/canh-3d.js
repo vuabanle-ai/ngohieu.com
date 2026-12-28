@@ -100,9 +100,9 @@ export function taoCanh(box, K, o) {
     if (phang) { const D = Math.max(ngang / 2 / (tv * asp), cao / 2 / tv) * 1.12 + 6; return bay(new THREE.Vector3(cx, 0, cz), new THREE.Vector3(cx + (doc ? 0 : D * .002), D, cz + (doc ? D * .002 : 0)), nhanh) }
     const D = Math.max(ngang / 2 / (tv * asp) * (doc ? 1.18 : 1.02), cao * .62 / tv, 90) + (doc ? 0 : cao * .12), g = doc ? 80 * RAD : 14 * RAD, e = (doc ? 50 : 36) * RAD;
     bay(new THREE.Vector3(cx, 0, cz), new THREE.Vector3(cx + D * Math.cos(e) * Math.cos(g), D * Math.sin(e), cz + D * Math.cos(e) * Math.sin(g)), nhanh) };
-  const toiLo = ma => { const x = L.get(ma); if (!x) return; const v = new THREE.Vector3(x.d.x, phang ? 0 : 4, x.d.z); if (phang) { const D = Math.min(cam.position.distanceTo(ctl.target), 130), h = cam.position.clone().sub(ctl.target).setLength(D); return bay(v, v.clone().add(h)) }
+  const toiLo = ma => { const x = L.get(ma); if (!x) return; const v = new THREE.Vector3(x.d.x, phang ? 0 : 4, x.d.z); if (phang) { const D = Math.min(cam.position.distanceTo(ctl.target), 130), h = cam.position.clone().sub(ctl.target).setLength(D); if (W() < 700) v.z += D * .15; return bay(v, v.clone().add(h)) }
     // đứng trước mặt tiền căn, nhìn chếch xuống
-    const [a, b] = x.dai, n = Math.hypot(a[0] - b[0], a[1] - b[1]), dx = (a[0] - b[0]) / n, dz = (a[1] - b[1]) / n, D = W() < 700 ? 85 : 70; bay(v, new THREE.Vector3(x.d.x + (dx * .86 - dz * .3) * D, D * .62, x.d.z + (dz * .86 + dx * .3) * D)) };
+    const [a, b] = x.dai, n = Math.hypot(a[0] - b[0], a[1] - b[1]), dx = (a[0] - b[0]) / n, dz = (a[1] - b[1]) / n, D = W() < 700 ? 85 : 70; if (W() < 700) { v.x += dx * 20; v.z += dz * 20 } bay(v, new THREE.Vector3(x.d.x + (dx * .86 - dz * .3) * D, D * .62, x.d.z + (dz * .86 + dx * .3) * D)) };
 
   // ---- nhãn ----
   const v = new THREE.Vector3(), chieu = (x, y, z, w, h) => { v.set(x, y, z).project(cam); return v.z > 1 ? null : [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h] };

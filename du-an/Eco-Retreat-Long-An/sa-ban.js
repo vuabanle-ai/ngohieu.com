@@ -1,6 +1,6 @@
 // Trang Eco Retreat: sa bàn 304 căn Rừng Hồng (canh-3d.js), toàn cảnh kiểu 360, thẻ căn, lọc, danh sách, ảnh.
 const $ = s => document.querySelector(s), tai = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(u));
-const LOAI = { tt: ['Nhà phố trung tâm', '#e87a90'], dl: ['Nhà phố đại lộ', '#a98adf'], v: ['Nhà phố vườn', '#8cc573'], bp: ['Biệt thự phố', '#52b3a4'], sl: ['Biệt thự quảng trường song lập', '#f2a154'], dn: ['Biệt thự quảng trường đơn lập', '#e6782e'] };
+const LOAI = { tt: ['Nhà phố trung tâm', '#e87a90'], dl: ['Nhà phố đại lộ', '#f2a154'], v: ['Nhà phố vườn', '#52b3a4'], bp: ['Biệt thự phố', '#8cc573'], sl: ['Biệt thự quảng trường song lập', '#a98adf'], dn: ['Biệt thự quảng trường đơn lập', '#8763cc'] };
 const KT = { tt: ['7,2 × 18 m và 7,2 × 20 m', '284,9 – 331 m²'], dl: ['7,2 × 20 m và 11,2 × 20 m', '280,1 – 335,2 m²'], v: ['6 × 13,5 m và 6 × 14,5 m', '190,6 – 214 m²'], bp: ['9 × 13,5 m', '222,1 – 238,3 m²'], sl: ['9,5 × 20 m', '310,4 m²'], dn: ['12 × 20 m và 15,5 × 20 m', '312,3 – 403,9 m²'] };
 const TT = { con: ['Còn hàng', '#17a34a'], check: ['Check admin', '#f2b705'], ban: ['Đã bán', '#9aa0a6'] };
 const [D, Q] = await Promise.all([tai('du-lieu.json?v=1'), tai('quy-hang.json?v=' + Math.floor(Date.now() / 3e5)).catch(() => ({}))]);
