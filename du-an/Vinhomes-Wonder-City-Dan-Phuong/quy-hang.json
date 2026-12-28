@@ -1,16 +1,469 @@
 {
 "ver": 2,
-"updated": "09:42 11/12/2026",
+"updated": "10:38 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab ĐAN PHƯỢNG, sheet CHECK ĐL HUONG + quỹ chung Joy Homes",
 "doc_duoc": [
 "MICC",
 "Mayhomes",
+"Newstarland",
+"Novasky",
 "Tân Long",
 "Tân Thời Đại",
 "VHS Land",
 "VSR"
 ],
-"available": {},
+"available": {
+"BM-03": {
+"src": [
+"Newstarland"
+],
+"loai": "Song lập - Shop",
+"dt": "228.0",
+"dtxd": "490.1",
+"tcbg": "Thô",
+"gia": 69779865431,
+"bg": {
+"tttd": 65928629197,
+"tts": 60941805841,
+"vay": 68255813430
+}
+},
+"BM-65": {
+"src": [
+"Newstarland"
+],
+"loai": "Song lập - Shop",
+"dt": "228.0",
+"dtxd": "490.1",
+"tcbg": "Thô",
+"gia": 55060237814,
+"bg": {
+"tttd": 52010953513,
+"tts": 48062548054,
+"vay": 53853542727
+}
+},
+"BM-73": {
+"src": [
+"Newstarland"
+],
+"loai": "Song lập - Shop",
+"dt": "228.0",
+"dtxd": "490.1",
+"tcbg": "Thô",
+"gia": 55060237814,
+"bg": {
+"tttd": 52010953513,
+"tts": 48062548054,
+"vay": 53853542727
+}
+},
+"BM01-24": {
+"src": [
+"Newstarland"
+],
+"loai": "Song lập - Shop",
+"dt": "228.0",
+"dtxd": "472.2",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 43090823241,
+"bg": {
+"tttd": 42892756111,
+"tts": 39936604192,
+"vay": 44272293673
+}
+},
+"BM01-46": {
+"src": [
+"Newstarland"
+],
+"loai": "Đơn lập - Shop",
+"dt": "330.1",
+"dtxd": "699.4",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 56400000000,
+"bg": {
+"tttd": 56064685657,
+"tts": 52247616907,
+"vay": 57845984407
+}
+},
+"BM06-05": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "120.0",
+"dtxd": "345.1",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 31628886152,
+"bg": {
+"tttd": 31484260871,
+"tts": 29325728534,
+"vay": 32491575960
+}
+},
+"BM07-17": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "120.0",
+"dtxd": "345.1",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 32567021064,
+"bg": {
+"tttd": 32420132273,
+"tts": 30227817070,
+"vay": 33443212702
+}
+},
+"BM12-14": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "120.0",
+"dtxd": "361.1",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 22742952937,
+"bg": {
+"tttd": 22645678226,
+"tts": 21193853166,
+"vay": 23323196587
+}
+},
+"BM25-53": {
+"src": [
+"Newstarland"
+],
+"loai": "Song lập",
+"dt": "228.0",
+"dtxd": "490.1",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 45861716174,
+"bg": {
+"tttd": 45650569855,
+"tts": 42499211040,
+"vay": 47121203968
+}
+},
+"BM28-36": {
+"src": [
+"Newstarland"
+],
+"loai": "Song lập - Shop",
+"dt": "228.0",
+"dtxd": "490.1",
+"tcbg": "Thô",
+"gia": 44711832657,
+"bg": {
+"tttd": 42226348184,
+"tts": 39007986270,
+"vay": 43728250411
+}
+},
+"HĐ-72": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "136.0",
+"dtxd": "430.0",
+"tcbg": "Thô",
+"gia": 30119304729,
+"bg": {
+"tttd": 28449226018,
+"tts": 26286702865,
+"vay": 29458403489
+}
+},
+"HĐ-80": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "122.5",
+"dtxd": "339.5",
+"tcbg": "Thô",
+"gia": 32374875637,
+"bg": {
+"tttd": 30584947004,
+"tts": 28267234620,
+"vay": 31666546116
+}
+},
+"HĐ-83": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "128.0",
+"dtxd": "342.6",
+"tcbg": "Thô",
+"gia": 28458115287,
+"bg": {
+"tttd": 26880293522,
+"tts": 24837230476,
+"vay": 27833722943
+}
+},
+"HĐ-95": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "128.0",
+"dtxd": "374.6",
+"tcbg": "Thô",
+"gia": 28258570832,
+"bg": {
+"tttd": 26691575472,
+"tts": 24662531139,
+"vay": 27638462828
+}
+},
+"HĐ12-06": {
+"src": [
+"Newstarland"
+],
+"loai": "Đơn lập",
+"dt": "285.0",
+"dtxd": "560.9",
+"tcbg": "Thô",
+"gia": 69686799394,
+"bg": {
+"tttd": 65829401044,
+"tts": 60834598592,
+"vay": 68160308855
+}
+},
+"HĐ20-03": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "135.0",
+"dtxd": "401.4",
+"tcbg": "Thô",
+"gia": 32530720793,
+"bg": {
+"tttd": 30729315991,
+"tts": 28396743539,
+"vay": 31817849801
+}
+},
+"HĐ23-06": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "120.0",
+"dtxd": "351.3",
+"tcbg": "Thô",
+"gia": 24665383105,
+"bg": {
+"tttd": 23295722130,
+"tts": 21522198792,
+"vay": 24123366355
+}
+},
+"HĐ23-18": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "96.59",
+"dtxd": "231.9",
+"tcbg": "Thô",
+"gia": 26607871238,
+"bg": {
+"tttd": 25137455004,
+"tts": 24842652571,
+"vay": 25887574761
+}
+},
+"HĐ36-33": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "119.6",
+"dtxd": "339.2",
+"tcbg": "Thô",
+"gia": 19908308081,
+"bg": {
+"tttd": 18797919366,
+"tts": 17360118086,
+"vay": 19468893296
+}
+},
+"HĐ37-21": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "123.6",
+"dtxd": "370.4",
+"tcbg": "Thô",
+"gia": 27892524763,
+"bg": {
+"tttd": 26346158802,
+"tts": 24343826716,
+"vay": 27280580443
+}
+},
+"HĐ48-55": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề",
+"dt": "120.0",
+"dtxd": "358.6",
+"tcbg": "Thô",
+"gia": 21046480699,
+"bg": {
+"tttd": 19874005813,
+"tts": 18355811450,
+"vay": 20582496516
+}
+},
+"HĐ50-32": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "120.0",
+"dtxd": "342.8",
+"tcbg": "Thô",
+"gia": 26987600869,
+"bg": {
+"tttd": 25491319899,
+"tts": 23553841014,
+"vay": 26395476713
+}
+},
+"TD-05": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "115.9",
+"dtxd": "309.2",
+"tcbg": "Thô",
+"gia": 32351651968,
+"bg": {
+"tttd": 30589796902,
+"tts": 28308435944,
+"vay": 31654432016
+}
+},
+"ĐLBM-01": {
+"src": [
+"Newstarland"
+],
+"loai": "Đơn lập - Shop",
+"dt": "315.6",
+"dtxd": "618.0",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 82600000000,
+"bg": {
+"tttd": 82127093506,
+"tts": 76315298506,
+"vay": 84839264506
+}
+},
+"ĐLBM-101": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "136.0",
+"dtxd": "422.8",
+"tcbg": "Thô",
+"gia": 29974589633,
+"bg": {
+"tttd": 28342213422,
+"tts": 26228509842,
+"vay": 29328608426
+}
+},
+"ĐLBM-15": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "120.0",
+"dtxd": "361.1",
+"tcbg": "Thô xây sau 2 năm",
+"gia": 28157438681,
+"bg": {
+"tttd": 28033218641,
+"tts": 26179234542,
+"vay": 28898411220
+}
+},
+"ĐLBM-85": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "136.0",
+"dtxd": "394.3",
+"tcbg": "Thô",
+"gia": 29396320492,
+"bg": {
+"tttd": 27795437749,
+"tts": 25722513897,
+"vay": 28762802214
+}
+},
+"ĐLBM-92": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "136.0",
+"dtxd": "422.8",
+"tcbg": "Thô",
+"gia": 30486108272,
+"bg": {
+"tttd": 28825873933,
+"tts": 26676097893,
+"vay": 29829102751
+}
+},
+"ĐLBM-94": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "136.0",
+"dtxd": "422.8",
+"tcbg": "Thô",
+"gia": 30662305926,
+"bg": {
+"tttd": 28992519997,
+"tts": 26830375957,
+"vay": 30001520549
+}
+},
+"ĐLBM-99": {
+"src": [
+"Newstarland"
+],
+"loai": "Liền kề - Shop",
+"dt": "136.0",
+"dtxd": "422.8",
+"tcbg": "Thô",
+"gia": 29650634676,
+"bg": {
+"tttd": 28035901574,
+"tts": 25945043402,
+"vay": 29011635387
+}
+}
+},
 "check": {},
 "sold": {}
 }
