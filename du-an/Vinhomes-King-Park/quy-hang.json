@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "21:52 28/12/2026",
+ "updated": "21:57 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -3610,22 +3610,6 @@
    "dt": "60",
    "dtxd": "236,5",
    "gia": 6739507015,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1,
-   "doan": 1,
-   "ck": 1
-  },
-  {
-   "ten": "TD8-0x",
-   "lo": [
-    "TD8-01"
-   ],
-   "src": "METALAND",
-   "tcbg": "Giãn xây",
-   "dt": "106",
-   "dtxd": "388,1",
-   "gia": 13167341350,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
