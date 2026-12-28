@@ -255,13 +255,16 @@ def main():
         an_ds = [] if n.get('moi') and n.get('cot_an', True) else None; doan = None if n.get('cot_an', True) else []
         try: kq = doc_xlsx(data, n.get('tabs'), an_ds, bool(n.get('moi')), n.get('mau_phu', True), n.get('cot_an', True), doan)
         except Exception as e: print(f"{n['ten']}: lỗi đọc {e}"); continue
+        if n.get('xanh'):                        # anh Hiếu yêu cầu 28/12/2026: căn đại lý này ghi check vẫn là còn hàng (xanh)
+            for v in kq.values():
+                if v['st'] == 'check': v['st'] = 'available'
         if not n.get('cot_an', True): kin[n['ten']] = ma_bi_an(data, n.get('tabs'))
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
         an_all += [(n['ten'], a) for a in an_ds or []]; doan_all += [(n['ten'], a) for a in doan or []]
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
         if BIET.get(v.get('src')) in ok: continue        # link của chính đại lý đó đã đọc được: bỏ căn nhập từ ảnh
-        if v.get('check') and gom.get(k): continue        # căn theo ảnh: đại lý khác có link ghi căn này thì theo link
+        if (v.get('anh') or v.get('check')) and gom.get(k): continue        # căn theo ảnh: đại lý khác có link ghi căn này thì theo link
         gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='check' if v.get('check') else 'available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'), sau_ud=v.get('sau_ud'), tts=v.get('bg', {}).get('tts'), vay18=v.get('bg', {}).get('vay18'))))
     av, ck, sd = {}, {}, {}
     cum = []

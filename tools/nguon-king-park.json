@@ -10,7 +10,7 @@
   {"ten": "HDHOMES", "id": "1EsaXrCbaoLhdcgSkFllLQdJpe5AWpvWW9k6qrO0urrw"},
   {"ten": "DATVIET", "id": "1IFRgLe6aHCsWq_q0kJ5gAZfLr2hgtQbDmMWilvJnm4Y", "tabs": ["Trang tính1"], "cot_an": false},
   {"ten": "FUTUREHOMES", "id": "1yupdOVxLIOHW8-DMcnLx-0-Jir6j9jpUMfEvosvH-go", "tabs": ["VKP"]},
-  {"ten": "METRO", "id": "1w3qG4tVPYyXktvYCI4RlYjrLFOYC-Ana19Du4HO7wGs"},
+  {"ten": "METRO", "id": "1w3qG4tVPYyXktvYCI4RlYjrLFOYC-Ana19Du4HO7wGs", "xanh": true},
   {"ten": "VICTORY", "id": "1Af-wJkERjra-HUgjTXjLh5TtSjJ9F8-D"},
   {"ten": "MINHMINH", "id": "1KTefifwQJrajmdrwfVdzuwWHYfPI1Flbkqjc7EhhIRo", "tabs": ["Trang tính1"]},
   {"ten": "QCBEST", "id": "1HmbbiIIxsL8O0gsnkQV-3cfQ3EJbxKVM30_7CmZcFtg"},
