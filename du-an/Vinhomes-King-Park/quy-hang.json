@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:33 28/12/2026",
+ "updated": "17:47 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -329,6 +329,13 @@
     "chua_vat": 6632806767,
     "vat": 511517913
    }
+  },
+  "HT11-12": {
+   "src": "METALAND",
+   "loai": "Liền kề",
+   "dt": 75.0,
+   "tcbg": "Xây thô",
+   "dtxd": 300.2
   },
   "HT2-02": {
    "src": "DHD",
