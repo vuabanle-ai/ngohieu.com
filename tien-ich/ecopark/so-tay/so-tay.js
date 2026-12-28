@@ -5,7 +5,7 @@
   const L = { vi: 0, en: 1, ko: 2, zh: 3, ja: 4 };
   const SO_TAY = 'https://ecopark.com.vn/so-tay-khach-hang-c7.html', QLTC = 'https://ecopark.com.vn/QLTC/mobile/index.html?v=1.2', QLTC_CT = 'https://ecopark.com.vn/QLTC%20CT/mobile/index.html?v=1.3';
   const U = {
-    h1: ['Sổ tay cư dân Ecopark', 'Ecopark Resident Handbook', '에코파크 입주민 안내서', 'Ecopark 居民手册', 'エコパーク住民ハンドブック'],
+    h1: ['Sổ tay dự án Ecopark', 'Ecopark Project Handbook', '에코파크 프로젝트 안내서', 'Ecopark 项目手册', 'エコパーク プロジェクトハンドブック'],
     tag: ['Thủ tục, quy định, thi công sửa chữa', 'Procedures, rules, renovation', '절차·규정·인테리어 공사', '手续、规定、装修施工', '手続き・規則・改修工事'],
     intro: ['Tóm tắt Sổ tay cư dân và Quy định quản lý thi công của Ecopark: làm thẻ, vận chuyển đồ, đóng phí, xử lý rác, tình huống khẩn cấp, xin phép sửa nhà. Bản đầy đủ xem ở link chính thức cuối mỗi mục.',
       'A summary of Ecopark’s Resident Handbook and Construction Management Rules: cards, moving goods, fees, waste, emergencies and renovation permits. See the official link at the end of each section for the full text.',

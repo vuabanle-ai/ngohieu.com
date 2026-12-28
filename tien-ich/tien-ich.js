@@ -64,6 +64,8 @@
     const dem = {}; DS.forEach(x => dem[x.c] = (dem[x.c] || 0) + 1);
     const soQuan = (window.TI_SO_QUAN || {})[KHU];
     let s = soQuan ? '<a class="am-link" href="/am-thuc/' + KHU + '/">🍜 ' + T('nav_at') + ' <em>' + soQuan + '</em> →</a>' : '';
+    const li = Math.max(0, ['vi', 'en', 'ko', 'zh', 'ja'].indexOf((window.NN && NN.lang) || 'vi'));
+    ((window.TI_THEM || {})[KHU] || []).forEach(o => { s += '<a class="am-link" href="' + o.href + '">' + o.ic + ' ' + (o.t[li] || o.t[0]) + ' →</a>'; });
     s += '<button data-c="all" class="' + (st.c === 'all' ? 'on' : '') + '">✨ ' + T('tatca') + '<em>' + DS.length + '</em></button>';
     Object.keys(L).forEach(k => { if (dem[k]) s += '<button data-c="' + k + '" class="' + (st.c === k ? 'on' : '') + '">' + L[k].ic + ' ' + tenL(k) + '<em>' + dem[k] + '</em></button>'; });
     $('#loai').innerHTML = '<div class="hang"><div class="hang-c">' + s + '</div></div>';

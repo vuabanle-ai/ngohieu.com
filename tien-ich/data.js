@@ -4144,3 +4144,7 @@ window.TI = {
     {"id":"rp-san-tennis-royal-park","n":"Sân tennis công viên thể thao","c":"the-thao","a":"Công viên thể thao, đường Hoàng Gia 1, Vincom Shophouse Royal Park, Nam Đông Hà, Quảng Trị","m":"Sân tennis, cầu lông, bóng rổ","ll":[16.7979297,107.1123628]}
   ]
 };
+// Ô tiện ích dạng trang riêng, hiện đầu hàng chọn nhóm của từng khu (tên: vi, en, ko, zh, ja).
+window.TI_THEM = {
+  ecopark: [{ href: '/tien-ich/ecopark/so-tay/', ic: '📘', t: ['Sổ tay dự án', 'Project handbook', '프로젝트 안내서', '项目手册', 'プロジェクトハンドブック'] }]
+};
