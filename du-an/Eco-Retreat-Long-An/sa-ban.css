@@ -65,7 +65,7 @@ td.n b{white-space:nowrap}#gia td.n{white-space:nowrap}
 @media(max-width:1080px){.khu7{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.khu7{grid-template-columns:minmax(0,1fr)}}
 #khung{background:#cfe0ea}#g3{position:absolute;inset:0;z-index:0;touch-action:none}#g3 canvas{display:block}
 #ct .nh{border-radius:10px;overflow:hidden}
-#dong{position:absolute;left:10px;top:64px;z-index:5;display:flex;flex-direction:column;gap:1px;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px #0005;background:var(--line)}
+#dong{position:absolute;left:10px;bottom:24px;z-index:5;display:flex;flex-direction:column;gap:1px;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px #0005;background:var(--line)}
 #dong button{border:0;background:#fffffff2;min-height:38px;padding:0 12px;text-align:left;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}#dong i{width:12px;height:12px;border-radius:3px;flex:none}#dong small{margin-left:auto;padding-left:10px;color:var(--mut);font-size:13px}#dong .on{background:#244b38;color:#fff}#dong .on small{color:#d6e6dc}
 /* toàn cảnh kiểu trang 360 của chủ đầu tư: ảnh phủ kín, điểm bấm, dải ảnh các phân khu */
 #tc{position:absolute;inset:0;z-index:1100;background:#0f1d16;overflow:hidden;color:#fff}
@@ -85,3 +85,9 @@ td.n b{white-space:nowrap}#gia td.n{white-space:nowrap}
 .cs3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}.cs3 ul{margin:0 0 8px;padding-left:19px}.cs3 li{margin-bottom:4px}
 @media(max-width:900px){#luoi,.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.cs3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#tcT{font-size:13.5px;padding:9px 11px;top:64px;max-width:calc(100% - 24px)}#tcD{justify-content:flex-start}#tcD button{flex-basis:112px}#tcD img{height:48px}.dg span{font-size:13px;padding:6px 11px}.pk{gap:10px}.pk div{padding:8px 9px}}
+#chips{position:absolute;left:10px;top:64px;z-index:5;display:flex;flex-direction:column;gap:1px;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px #0005;background:var(--line)}
+#chips button{border:0;background:#fffffff2;min-height:31px;padding:0 11px;text-align:left;font-weight:600;font-size:13.5px;display:flex;gap:8px;align-items:center}#chips small{margin-left:auto;padding-left:12px;color:var(--mut);font-size:12.5px}#chips .on{background:#e31b23;color:#fff}#chips .on small{color:#ffe1e1}
+#dong button{min-height:30px;font-size:13.5px}
+.anhK{display:block;width:100%;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#eef1ee}.anhK img{display:block;width:100%;max-height:190px;object-fit:cover}
+.pk button{margin-top:8px;min-height:38px;border:0;border-radius:8px;background:#244b38;color:#fff;font-weight:600;padding:0 12px;font-size:14px}
+@media(max-height:760px) and (min-width:701px){#chips button{min-height:27px}#dong button{min-height:27px}}
