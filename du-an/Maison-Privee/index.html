@@ -768,7 +768,9 @@ function veSan() {
 }
 // nhìn cả tòa: ô mã + giá của căn đang có giá, bấm là mở đúng tầng
 function veQuy() {
- const ds = tang ? [] : U.filter(u => toaXem().includes(u.toa) && (!tap || tap.has(u.ma)) && +u.f <= catDen && ['con', 'chk'].includes(st(u.ma))), k = ds.map(u => u.ma).join();
+ let ds = tang ? [] : U.filter(u => toaXem().includes(u.toa) && (!tap || tap.has(u.ma)) && +u.f <= catDen && ['con', 'chk'].includes(st(u.ma)));
+ if (ds.length > 24) ds = [];   // quỹ nhiều căn: nhãn che kín tòa; đã có số căn còn ở cột tầng, chọn tầng hoặc lọc căn thì hiện
+ const k = ds.map(u => u.ma).join();
  if (T3.khoaQ === k) return; T3.khoaQ = k; $('qhl').innerHTML = ds.map(u => `<button type="button" data-ma="${u.ma}" class="${st(u.ma) === 'chk' ? 'v' : ''}">${u.ma} · ${ty(giaQ(u.ma))}</button>`).join('');
  T3.oq = [...$('qhl').children].map((e, i) => { const v = T3.units.find(o => o.userData.u === ds[i]).userData.v; return { e, p: [v.reduce((a, q) => a + q[0], 0) / v.length, Y(+ds[i].f + .5), v.reduce((a, q) => a + q[1], 0) / v.length] } });
 }
