@@ -39,6 +39,12 @@ def mo(pdf):
             ra, cu = [], 0
             for a, b in bo: ra.append(s[cu:a] + b'\nn'); cu = b
             d.update_stream(x, b''.join(ra) + s[cu:]); so += len(bo)
+    # chữ "PHÚ QUÝ 9 - 22m" CĐT in hai lần lệch nhau trong TMB (anh Hiếu báo 28/12/2026): bỏ một bản
+    for x in range(1, d.xref_length()):
+        if not d.xref_is_stream(x): continue
+        s = d.xref_stream(x); c = s.find(b'0.751202 0.660072 -0.660072 0.751202 4519.762695 1158.801514 cm')
+        k = c >= 0 and re.compile(TO).search(s, c)
+        if k: d.update_stream(x, s[:k.start()] + b'\nn' + s[k.end():]); print('bỏ chữ PHÚ QUÝ 9 in trùng'); break
     print(os.path.basename(pdf), 'bỏ', so, 'nét ô số, chú thích')
     print(os.path.basename(pdf), 'bỏ', n, 'đường ranh'); return d
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import king_park_duong as KD

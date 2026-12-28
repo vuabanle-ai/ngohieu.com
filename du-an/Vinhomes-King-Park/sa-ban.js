@@ -75,7 +75,7 @@ const land = new THREE.Mesh(new THREE.PlaneGeometry(W * 3, H * 3), new THREE.Mes
 land.rotation.x = -Math.PI / 2; land.position.y = -0.6; scene.add(land);
 data.meta.grounds = data.meta.grounds.filter(g => g.img !== 'nen-phan-khu-moi');   // nền phân khu mới (ảnh mờ) bỏ: nen-king-park nay vẽ từ TMB 12/12 đủ 6 phân khu
 for (const [gi, g] of data.meta.grounds.entries()) {
-  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=12`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
+  const t = new THREE.TextureLoader().load(`${g.img}${small ? '-nho' : ''}.webp?v=13`, () => { if (++nTex === data.meta.grounds.length) hideLoad() });
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texs.push(t);
   const c = g.corners, geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
@@ -85,7 +85,7 @@ for (const [gi, g] of data.meta.grounds.entries()) {
 }
 // ô nét cắt từ PDF vector CĐT (tools/king_park_net.py): chỉ nạp ô đang nhìn khi phóng to quá độ nét của ảnh nền
 const NET = { lop: [], o: new Map(), dang: 0, t: 0 };
-fetch('net/net.json?v=12').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
+fetch('net/net.json?v=13').then(r => r.json()).then(L => { NET.lop = L.map(l => ({ ...l, bo: new Set(l.bo.map(([i, j]) => i + '_' + j)), gi: l.n === 'mb' ? 1 : 0 })) }).catch(() => { });
 const NBASE = { tmb: (small ? 2560 : 6145) / W, mb: (small ? 2048 : 4097) / (data.meta.grounds[1].corners[1][0] - data.meta.grounds[1].corners[0][0]) };
 const nFr = new THREE.Frustum(), nM = new THREE.Matrix4(), nB = new THREE.Box3(), nV = new THREE.Vector3();
 // bản đồ đường phố quanh dự án (OpenStreetMap), đặt theo tên đường của dự án trên OSM: Lạc Long Quân = Đại lộ Di Sản, Tinh Hoa, Thời Đại 8, Đường Thời Đại (lệch < 4 m; anh Hiếu yêu cầu 28/12/2026)
@@ -128,7 +128,7 @@ function netCapNhat(now) {
     let o = NET.o.get(k); if (o) { o.t = now; continue }
     if (NET.dang >= 8) continue; NET.dang++;
     o = { t: now }; NET.o.set(k, o);
-    new THREE.TextureLoader().load(`net/${k}.webp?v=12`, tx => {
+    new THREE.TextureLoader().load(`net/${k}.webp?v=13`, tx => {
       NET.dang--; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (!NET.o.has(k)) { tx.dispose(); return }
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
