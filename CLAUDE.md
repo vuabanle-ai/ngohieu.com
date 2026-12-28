@@ -527,3 +527,9 @@
 - CHƯA có bảng hàng Rừng Hồng (bảng Joy Homes 28/12 chỉ có 2 căn Forest Onsen). Có thì ghi quy-hang.json (`available` / `check` / `sold` theo mã căn, `gia` tính bằng triệu), mái tự tô màu, nhãn tự hiện giá; khai thêm `quy` trong projects.js. Giá đồn "từ 5,65 tỷ" không chính thức nên không đăng.
 - Ảnh trong thư mục đại lý có logo Joy Homes, TDLAND thì không dùng. Không đưa số tài khoản cọc, số điện thoại ngân hàng lên web.
 - Tiếp theo: Rừng Phượng 325 căn, Retreat Forest 604 căn (Drive đã có phối cảnh, leaflet).
+
+## Ecopark: Phối cảnh 3D trên nền Google 3D Tiles (28/12/2026)
+- Trang du-an/Ecopark-Hung-Yen/phoi-canh-3d/ (pc3d.js): nền thành phố 3D chụp thật của Google (Photorealistic 3D Tiles) qua CesiumJS 1.124 (jsdelivr). Nhãn phân khu/tòa từ pc3d-diem.json (tam + 27 điểm: 16 khu, 11 tòa; khu có `id` → về sa bàn #id, tòa có `d3` → mở trang 3D khu). Bàn phím điều khiển góc trái (xoay, nghiêng, phóng, rê, về giữa), bấm giữ chạy liên tục.
+- **Token-gated**: khóa ở pc3d-khoa.js (window.PC3D_ION / PC3D_GOOGLE, mặc định rỗng). Rỗng → trang hiện lớp hướng dẫn, KHÔNG vỡ; nút "Phối cảnh 3D" (#bp3) trên sa bàn chính ẩn tới khi có token (script inline cuối index.html). Có token Cesium ion thì dán vào PC3D_ION, đẩy lại là hiện. Google 3D cần người dùng tự đăng ký ion (miễn phí, không thẻ) + thêm asset "Google Photorealistic 3D Tiles" (2275207); Claude không tạo tài khoản hộ.
+- Không kiểm hình được từ container (CDN jsdelivr/Cesium + choduan.com đều bị chặn mạng ở đây); lớp token-gate giữ trang an toàn khi chưa có token. Khi có token thì phải mở trên web thật xem trước.
+- Bàn phím điều khiển cho "3D xoay" (nút #b3, g3Bat) của sa bàn chính: g3Pad() trong sa-ban.js gọi G3.dk(xoay, nghiêng, zoom, rêNgang, rêDoc) và G3.khu(); `dk` thêm trong assets/sa-ban-cc.js (xoay quanh ctl.target). Sửa sa-ban-cc.js thì tăng ?v= (đang v=36).
