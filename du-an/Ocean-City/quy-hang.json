@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "12:21 28/12/2026",
+"updated": "14:41 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -317,7 +317,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
-"dt": "210.0",
+"dt": "209.5",
 "dtxd": "456",
 "tcbg": "Thô có thang",
 "gia": 37260159646,
@@ -1402,7 +1402,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
-"dt": "169.0",
 "dtxd": "377",
 "tcbg": "Thô",
 "gia": 37993612505,
@@ -1899,7 +1898,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
-"dt": "335.0",
 "dtxd": "464",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 79265996088,
@@ -1914,7 +1912,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
-"dt": "348.0",
 "dtxd": "472",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 87817532493,
@@ -4794,7 +4791,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 27610353381,
@@ -4825,7 +4821,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 30939623944,
@@ -5032,7 +5027,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 29516704251,
@@ -5840,8 +5834,7 @@
 "Newstarland",
 "SSM",
 "Tân Hương Phát",
-"VHS",
-"Đất Việt"
+"VHS"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
@@ -5853,11 +5846,6 @@
 },
 "quy": "Độc quyền Newstarland",
 "offers": [
-{
-"src": "Đất Việt",
-"gia": 24143897077,
-"tcbg": "Thô"
-},
 {
 "src": "SSM",
 "gia": 24143897077,
@@ -8200,8 +8188,7 @@
 "Newstarland",
 "SSM",
 "Tân Hương Phát",
-"VHS",
-"Đất Việt"
+"VHS"
 ],
 "loai": "Biệt thự song lập",
 "dt": "160.0",
@@ -8213,11 +8200,6 @@
 },
 "quy": "Độc quyền Newstarland",
 "offers": [
-{
-"src": "Đất Việt",
-"gia": 28798971175,
-"tcbg": "Thô"
-},
 {
 "src": "SSM",
 "gia": 28798971175,
@@ -9106,7 +9088,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "110.0",
 "dtxd": "401",
 "tcbg": "Thô",
 "huong": "View vườn hoa",
@@ -10172,8 +10153,7 @@
 "src": [
 "Newstarland",
 "SSM",
-"VHS",
-"Đất Việt"
+"VHS"
 ],
 "loai": "Shophouse",
 "dt": "120.0",
@@ -10189,11 +10169,6 @@
 "src": "Newstarland",
 "gia": 25502002089,
 "tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 26013208481,
-"tcbg": "Thô"
 },
 {
 "src": "SSM",
@@ -10252,8 +10227,7 @@
 "Newstarland",
 "SSM",
 "Tân Hương Phát",
-"VHS",
-"Đất Việt"
+"VHS"
 ],
 "loai": "Shophouse",
 "dt": "120.0",
@@ -10269,11 +10243,6 @@
 "src": "Newstarland",
 "gia": 25502002089,
 "tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 26013208481,
-"tcbg": "Thô"
 },
 {
 "src": "SSM",
@@ -10618,8 +10587,7 @@
 "src": [
 "Newstarland",
 "SSM",
-"VHS",
-"Đất Việt"
+"VHS"
 ],
 "loai": "Shophouse",
 "dt": "112.0",
@@ -10632,11 +10600,6 @@
 },
 "quy": "Độc quyền Newstarland",
 "offers": [
-{
-"src": "Đất Việt",
-"gia": 19930418031,
-"tcbg": "Thô"
-},
 {
 "src": "SSM",
 "gia": 19930418031,
