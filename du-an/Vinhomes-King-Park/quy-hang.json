@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "02:03 29/12/2026",
+ "updated": "02:07 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -3091,22 +3091,6 @@
    "huong": "Đông Nam",
    "gia": 6726982028,
    "gia_tron": false,
-   "ngay": "11:33 28/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "TD7-4x",
-   "lo": [
-    "TD7-45",
-    "TD7-47"
-   ],
-   "src": "DHD",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "236,5",
-   "huong": "Tây Bắc",
-   "gia": 6573000000,
-   "gia_tron": true,
    "ngay": "11:33 28/12/2026",
    "n": 1
   },
