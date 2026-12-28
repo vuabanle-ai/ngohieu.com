@@ -172,6 +172,7 @@ def doc_tay(now):
     except FileNotFoundError: return None, {}
     ngay = datetime.datetime.strptime(d['cap_nhat'], '%d/%m/%Y').date()
     if (now.date() - ngay).days > nguon_cu.CU_NGAY: nguon_cu.BO.add(d['ten']); return d['ten'], {}
+    if not d.get('can'): nguon_cu.BO.add(d['ten'])   # không còn căn nhập tay: gỡ khỏi quỹ, không ghi đã bán
     return d['ten'], d
 
 
