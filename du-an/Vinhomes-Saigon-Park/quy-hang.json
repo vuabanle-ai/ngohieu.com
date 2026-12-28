@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "05:36 28/12/2026",
+"updated": "09:26 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2593,13 +2593,26 @@
 },
 "TL10-04": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "228.1",
 "tcbg": "Thô",
+"huong": "Đông",
+"gia": 8677395823,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
 "gia": 8509942111
+},
+{
+"src": "VSR",
+"gia": 8677395823
+}
+]
 },
 "TL10-08": {
 "src": [
@@ -4859,24 +4872,49 @@
 },
 "TL2-05": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "176.0",
 "tcbg": "Thô",
 "huong": "Tây",
+"gia": 7539781112,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
 "gia": 7424702699
+},
+{
+"src": "VSR",
+"gia": 7539781112
+}
+]
 },
 "TL2-07": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "60",
 "dtxd": "177.8",
 "tcbg": "Thô",
+"huong": "Tây",
+"gia": 7410776242,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
 "gia": 7297244445
+},
+{
+"src": "VSR",
+"gia": 7410776242
+}
+]
 },
 "TL2-11": {
 "src": [
@@ -5130,13 +5168,26 @@
 },
 "TL3-77": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "148.4",
 "tcbg": "Thô",
+"huong": "Tây",
+"gia": 7961261223,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
 "gia": 7841246542
+},
+{
+"src": "VSR",
+"gia": 7961261223
+}
+]
 },
 "TL30-21": {
 "src": [
