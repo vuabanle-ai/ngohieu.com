@@ -4,6 +4,7 @@
   {"ten": "THP",  "id": "1YSrs03ahNWQfiOtoab-QP-0mjRtj_sIp46Cj_fI4YrM", "tabs": {"THẤP TẦNG": "THP"}},
   {"ten": "FS",   "id": "1nfRk4Iv4ZcqDoaWZbC6PuWIMb61cqbde", "tabs": {"QUỸ ĐỘC QUYỀN": "FS:dq", "Bảng hàng": "FS", "GH Chung": "FSQC"}},
   {"ten": "NSL",  "id": "1Sb_N3gIW2DhPVnI16UIguAGLXdai6ZNw", "tabs": {"ĐQ": "NSL:dq", "re:^Quỹ \\d": "NSLQC"}},
+  {"ten": "MICC", "id": "1iWVfpA57_n40qdWEonOUCAOAqiJSSWnRt_6SPVqVq-8", "tabs": {"BangHang": "MICC"}},
   {"ten": "EC",   "id": "1w7AWO3rgK1HmcUBCWxNo73mrQZL6RYnLVv46trRT9AE", "tabs": {"Bảng hàng": "EC"}},
   {"ten": "VIC",  "id": "1kZYL82I1OyYExGe821iIBXMRi2y1UsjR", "tabs": {"Bảng hàng độc quyền": "VIC:dq"}},
   {"ten": "MV",   "id": "1WnTsF8Q82Zy-pttWgtx0QIo45mG3AgBy", "tabs": {"ĐQ": "MV:dq", "Quỹ chung": "MVQC"}},
@@ -20,5 +21,5 @@
   {"ten": "VSR",  "id": "1mFEi-9o8Eo5e8n7XvOU0juF7aXGvS7lfy0lWbYobryA", "tabs": {"BẢNG HÀNG": "VSR"}},
   {"ten": "MG",   "id": "1OmT92M72wOyj_u1Gd3MFtwxGb1_Rylcq", "tabs": {"Bảng Hàng": "MG:dq", "Quỹ lock chung": "MGQC"}}
  ],
- "thu_cong": {"MICC": "nguon-thu-cong/MICC.json"}
+ "thu_cong": {}
 }
