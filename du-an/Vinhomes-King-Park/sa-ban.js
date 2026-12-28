@@ -744,7 +744,7 @@ const AMEN0 = [['VinWonders Hải Vân', 760, 330], ['Botanica Park', 430, 1138]
 // toạ độ tiện ích theo ảnh nền 2048px -> mét
 const k2m = W / 2048;
 // tiện ích: chỉ ghi tên chữ nhỏ, KHÔNG dùng ô số đỏ (anh Hiếu yêu cầu 26/12/2026); tên riêng xếp trước, tên chung (thương mại, vườn nội khu) xếp sau để nhường chỗ
-{ const uu = t => /^(Sân Golf|Công viên|Phòng khám|Nhà dân ca)/i.test(t) ? 0 : /^Vườn (?!chủ đề)/.test(t) ? 1 : /^(Trường|Trung tâm)/.test(t) ? 2 : 3;
+{ const uu = t => /^(Sân Golf|Công viên|Phòng khám|Nhà hát|Đền Cùng)/i.test(t) ? 0 : /^Vườn (?!chủ đề)/.test(t) ? 1 : /^(Trường|Trung tâm)/.test(t) ? 2 : 3;
   for (const [, t, x, z] of (data.meta.pins || []).filter(p => !(p[2] > 1900 && p[2] < 2300 && p[3] > 1980)).sort((a, b) => uu(a[1]) - uu(b[1]))) addLabel('ti', t, X(x), 6, Z(z), 0, uu(t) ? 3200 : 9000) }
 // tên phân khu: mặt bằng CĐT đã in sẵn biển cam, KHÔNG đặt thêm nhãn trùng (anh Hiếu yêu cầu 26/12/2026)
 for (const r of ROADS) if (!r.dup && !/nối dài|cổng chào|khu dân cư|nhánh|phía nam/.test(r.name)) addLabel('road', r.name, X(r.at[0]), 4, Z(r.at[1]), 0, r.w >= 30 ? 1600 : 650);
