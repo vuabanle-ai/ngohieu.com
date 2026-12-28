@@ -106,7 +106,7 @@ TC1-68,Check hàng,RMQC,,,,,,,,,,,
 TC1-72,Check hàng,MDQC,,,,,,,,,,,
 TC1-72,Check hàng,MGQC,,LK,Thô,70.0,241.4,,7330202647,6769000000,7592000000,Tttđ: 7.330.000.000,https://drive.google.com/drive/folders/1P0vv821Ibbloa0DhR9zaAqwSnWHyh_Th?usp=drive_link
 TC1-72,Check hàng,RMQC,,,,,,,,,,,
-TC1-72,Check hàng,VHS,,LK,Thô,70.0,241.4,Đông,6797867371,6734794439,7553223681,Giá gồm vat và kpbt: 7.330.202.647; Giá thanh toán tiến độ: 7.292.814.376,https://drive.google.com/file/d/1jyS9pIvoiXZBmRI8vqfWUjCT1V9NyDg2/view?usp=drivesdk
+TC1-72,Check hàng,VHS,,LK,Thô,70.0,241.4,Đông,6797867371,,,Giá gồm vat và kpbt: 7.330.202.647; Giá thanh toán tiến độ: 5.441.813.991,https://drive.google.com/file/d/154FaReP9epQsWJbWYsWj1Gc48CpUFDXd/view
 TC1-76,Check hàng,DMLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Đã bán,DMLQC,,LK,Thô,70.0,238.0,,7296745630,,,Giá trước vat: 6.767.589.527,
 TC1-78,Đã bán,VSR,,Liền kề,Thô,70.0,238.0,Đông Nam,7297000000,6704000000,7519000000,,https://drive.google.com/drive/folders/1XcUMiAsl4DlGNBlOf4kPMtjJSHf27PvR
@@ -116,7 +116,7 @@ TC1-84,Đã bán,MDQC,,,,,,,,,,,
 TC1-84,Đã bán,MGQC,,LK,Thô,70.0,238.0,,7387912368,6823000000,7652000000,Tttđ: 7.388.000.000,https://drive.google.com/drive/folders/1QVuNLHQe8QMMp2bCHBFOzWsJYXmQycZB?usp=drive_link
 TC1-84,Đã bán,RMQC,,,,,,,,,,,
 TC1-84,Đã bán,VHS,,LK,Thô,70.0,238.0,Đông,6850093363,,,Giá gồm vat và kpbt: 7.387.912.368; Giá thanh toán tiến độ: 5.484.660.326,https://drive.google.com/file/d/1n1MqZzOxdwmpoxRHCrAVjtoFSTUP14br/view?usp=drivesdk
-TC1-86,Còn hàng,VHS,,LK,Thô,70.0,238.0,Đông,6932597115,6871870165,7706520195,Giá gồm vat và kpbt: 7.479.079.015; Giá thanh toán tiến độ: 7.440.949.731,https://drive.google.com/file/d/15AETBLqG-Pb-QFUPzDGKt1TKIrpncrqy/view?usp=drivesdk
+TC1-86,Còn hàng,VHS,,LK,Thô,70.0,238.0,Đông,6932597115,,,Giá gồm vat và kpbt: 7.479.079.015; Giá thanh toán tiến độ: 5.552.346.611,https://drive.google.com/file/d/1vTToiyMwW2PVHMEm4k2u_drhsLYSd6NR/view
 TC2-10,Còn hàng,VIC,,,,70.0,232.9,,7155393367,,,,
 TC2-12,Còn hàng,VIC,,,,,,,,,,,
 TC2-14,Còn hàng,VIC,,,,70.0,232.9,,7155393367,,,,
