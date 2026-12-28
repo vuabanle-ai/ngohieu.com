@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "09:41 28/12/2026",
+"updated": "13:41 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1959,28 +1959,13 @@
 },
 "AS80-27": {
 "src": [
-"KHP",
-"Vietstarland"
+"KHP"
 ],
 "loai": "Liền kề",
 "dt": "96",
 "dtxd": "190.9",
 "tcbg": "Giãn xây",
-"gia": 9068751461,
-"bg": {
-"tts": 8484000000
-},
-"quy": "Độc quyền Vietstarland",
-"offers": [
-{
-"src": "KHP",
 "gia": 8933431216
-},
-{
-"src": "Vietstarland",
-"gia": 9068751461
-}
-]
 },
 "AS80-32": {
 "src": [
