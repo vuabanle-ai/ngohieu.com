@@ -495,6 +495,12 @@ function lotAxis(poly) {
 // giá thanh toán theo tiến độ (TTTĐ): lấy cột TTTĐ của đại lý nếu có, không thì giá niêm yết gồm VAT & KPBT
 const tttd = q => q ? (q.bg?.tttd || q.gia) : null;
 const F = px => `800 ${px}px "Be Vietnam Pro",Arial,sans-serif`;
+// mặt bằng 2D: trục lô theo cạnh dài nhất (căn góc vát không bị xoay chéo chữ), tâm = trọng tâm hình lô
+function truc2(L) { if (L._t2) return L._t2; const P = L.poly.map(([x, z]) => [X(x), Z(z)]); let S = 0, cx = 0, cz = 0, m = 0, ux = L.ax.ux, uz = L.ax.uz;
+  P.forEach((a, i) => { const b = P[(i + 1) % P.length], k = a[0] * b[1] - b[0] * a[1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); S += k; cx += (a[0] + b[0]) * k; cz += (a[1] + b[1]) * k; if (l > m) { m = l; ux = (b[0] - a[0]) / l; uz = (b[1] - a[1]) / l } });
+  cx /= 3 * S; cz /= 3 * S; let c = ux * L.ax.ux + uz * L.ax.uz; if (Math.abs(c) < .707) { [ux, uz] = [-uz, ux]; c = ux * L.ax.ux + uz * L.ax.uz } if (c < 0) { ux = -ux; uz = -uz }
+  const d = (a, b) => { const v = P.map(p => p[0] * a + p[1] * b); return Math.max(...v) - Math.min(...v) };
+  return L._t2 = { cx, cz, ux, uz, len: d(ux, uz), wid: d(-uz, ux) } }
 function atlas(list, CW, CH, linesOf, cdt) {
   const COLS = Math.floor(2048 / CW), ROWS = Math.floor(2048 / CH), PER = COLS * ROWS;
   for (let p0 = 0; p0 < list.length; p0 += PER) {
@@ -512,8 +518,10 @@ function atlas(list, CW, CH, linesOf, cdt) {
         else { g.lineWidth = Math.max(3, px * .2); g.strokeStyle = 'rgba(255,255,255,.95)'; g.strokeText(t, x0 + CW / 2, y) }
         g.fillStyle = color; g.fillText(t, x0 + CW / 2, y);
       });
-      const A = L.ax, w = Math.min(A.len * .9, A.wid * .92 * CW / CH), h = w * CH / CW;
-      const vx = -A.uz, vz = A.ux, y = L.h + .1, cx = L.cx, cz = L.cz, base = pos.length / 3;
+      const m2 = cdt === 'mb2', A = m2 ? truc2(L) : L.ax, tam = m2 ? A : L, vx = -A.uz, vz = A.ux; let w = Math.min(A.len * .9, A.wid * .92 * CW / CH), h = w * CH / CW;
+      if (cdt === 'mb2') { const P = L.poly.map(([x, z]) => [X(x), Z(z)]), trong = (x, z) => { let k = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > z !== P[j][1] > z && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) k = !k; return k };   // căn góc vát: thu chữ cho nằm gọn trong lô
+        for (let n = 0; n < 9 && ![[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([s, t]) => trong(tam.cx + (A.ux * s * w * .84 + vx * t * h * .84) / 2, tam.cz + (A.uz * s * w * .84 + vz * t * h * .84) / 2)); n++) { w *= .93; h *= .93 } }
+      const y = m2 ? .4 : L.h + .1, cx = tam.cx, cz = tam.cz, base = pos.length / 3;
       for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pos.push(cx + A.ux * s * w / 2 + vx * t * h / 2, y, cz + A.uz * s * w / 2 + vz * t * h / 2);
       const u0 = x0 / cn.width, u1 = (x0 + CW) / cn.width, v0 = 1 - (y0 + CH) / cn.height, v1 = 1 - y0 / cn.height;
       uv.push(u0, v1, u1, v1, u1, v0, u0, v0); idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
@@ -607,9 +615,11 @@ function placeBadges() {
   for (const b of badges) {
     const vis = show && (b.a || !SOLD[b.L.code]); b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    const to = khopO(b) ? 1.3 : 1, bw = w * b.kw * to, bh = h * to; b.sp.scale.set(bw, bh, 1); b.sp.center.set(.5, FLAT ? .5 : 0);
-    if (FLAT) { const f = matTruoc(b.L), k = f.sau + (Math.abs(f.x) * bw + Math.abs(f.z) * bh) / 2;   // ô giá áp sát mép trước lô
-      b.sp.position.set(b.o.cx + f.x * k, b.L.h + lift, b.o.cz + f.z * k) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
+    let to = khopO(b) ? 1.3 : 1, bw = w * b.kw * to, bh = h * to, mt = null;
+    if (FLAT) { mt = matTien(b.L); const s = Math.min(1, mt.rong * .94 / (Math.abs(mt.f.z) * bw + Math.abs(mt.f.x) * bh), Math.max(5.4, mt.rong * .6) / (Math.abs(mt.f.x) * bw + Math.abs(mt.f.z) * bh)); bw *= s; bh *= s }   // ô giá nằm gọn trong bề rộng mặt tiền căn, không lấn sang căn bên (anh Hiếu 28/12/2026)
+    b.sp.scale.set(bw, bh, 1); b.sp.center.set(.5, FLAT ? .5 : 0);
+    if (FLAT) { const f = mt.f, k = f.sau + 3 + (Math.abs(f.x) * bw + Math.abs(f.z) * bh) / 2, l = b.a ? 0 : mt.lech, cx = b.a ? b.o.cx : mt.cx, cz = b.a ? b.o.cz : mt.cz;   // ngay trước lô, sau ô kích thước in trên vỉa hè
+      b.sp.position.set(cx + f.x * k - f.z * l, .8, cz + f.z * k + f.x * l) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.o.cx, b.L.h + lift / 2, b.o.cz);
   }
   if (locTap) badges.sort((a, b) => khopO(b) - khopO(a));   // căn khớp lọc: ô giá to hơn, được giữ chỗ trước
@@ -618,7 +628,7 @@ function placeBadges() {
   const ph = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), v = new THREE.Vector3(), da = [];
   for (const b of badges) { if (!b.sp.visible) continue;
     v.copy(b.sp.position).project(camera); const x = v.x, y = v.y;
-    v.copy(b.sp.position).addScaledVector(ph, b.sp.scale.x / 2).addScaledVector(up, b.sp.scale.y / 2).project(camera); const hw = Math.abs(v.x - x) * 1.08, hh = Math.abs(v.y - y) * 1.1;
+    v.copy(b.sp.position).addScaledVector(ph, b.sp.scale.x / 2).addScaledVector(up, b.sp.scale.y / 2).project(camera); const hw = Math.abs(v.x - x) * (FLAT ? 1 : 1.08), hh = Math.abs(v.y - y) * (FLAT ? 1 : 1.1);
     if (da.some(q => Math.abs(q[0] - x) < q[2] + hw && Math.abs(q[1] - y) < q[3] + hh)) { b.sp.visible = false; b.st.visible = false } else da.push([x, y, hw, hh]) }
 }
 
@@ -704,6 +714,13 @@ updateCars(0);
 
 // Giá dự kiến theo dãy đã gỡ hết (anh Hiếu yêu cầu 26/12/2026): chỉ hiện giá căn có trên bảng hàng.
 // hướng mặt trước của lô (phía lòng đường): ngược phía dãy lưng; sau = nửa chiều sâu lô
+// bề rộng mép trước của lô (căn góc vát chỉ tính đoạn còn lại) và độ lệch tâm đoạn đó so với tâm lô
+const trongLo = (P, x, z) => { let k = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > z !== P[j][1] > z && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) k = !k; return k };
+function matTien(c) { if (c._tien) return c._tien; const g = matTruoc(c), T = truc2(c), sg = g.x * T.ux + g.z * T.uz >= 0 ? 1 : -1, f = { x: T.ux * sg, z: T.uz * sg }, P = c.poly.map(([x, z]) => [X(x) - T.cx, Z(z) - T.cz]), t = p => -p[0] * f.z + p[1] * f.x, s = p => p[0] * f.x + p[1] * f.z;
+  const gan = lots.filter(L => L !== c && Math.abs(L.cx - c.cx) < 40 && Math.abs(L.cz - c.cz) < 40).map(L => L.poly.map(([x, z]) => [X(x), Z(z)]));   // phía đó là lô khác thì quay sang phía có đường
+  for (const [a, b] of [[f.x, f.z], [-f.x, -f.z], [-f.z, f.x], [f.z, -f.x]]) { const k = Math.max(...P.map(p => p[0] * a + p[1] * b)) + 4; if (!gan.some(q => trongLo(q, T.cx + a * k, T.cz + b * k))) { f.x = a; f.z = b; break } }
+  f.sau = Math.max(...P.map(s)); let e = P.filter(p => s(p) > f.sau - 1).map(t), a = Math.min(...e), b = Math.max(...e); if (b - a < 4) { e = P.map(t); a = Math.min(...e); b = Math.max(...e) }
+  return c._tien = { f, cx: T.cx, cz: T.cz, rong: b - a, lech: (a + b) / 2 } }
 function matTruoc(c) { if (c._mt) return c._mt; const ax = c.ax, nb = lots.filter(L => L.pre !== c.pre && Math.abs(L.cx - c.cx) < 25 && Math.abs(L.cz - c.cz) < 25 && Math.hypot(L.cx - c.cx, L.cz - c.cz) < 25);
   let sg = 1; if (nb.length) { const mx = nb.reduce((s, L) => s + L.cx, 0) / nb.length, mz = nb.reduce((s, L) => s + L.cz, 0) / nb.length; sg = (c.cx - mx) * ax.ux + (c.cz - mz) * ax.uz >= 0 ? 1 : -1 }
   if (!nb.length && c.pre === 'LV17') sg = -1;   // dãy một mặt đường: mặt trước quay ra đường Lam Viên 17, không phải phía vườn
