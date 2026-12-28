@@ -124,6 +124,8 @@ DU_AN = {
   'Bảng giá chung cư Cao Xà Lá, Lumière Hanoi Seasons Garden 233 Nguyễn Trãi: quỹ căn tòa L1, L2 The Bloom, sa bàn 3D, mặt bằng tầng.'),
 '/du-an/Masteri-Sky-Quarter/': ('Masteri Sky Quarter Wonder City: bảng giá, quỹ căn, mặt bằng', 'Masteri Sky Quarter', 'Masteri Wonder City',
   'Bảng giá Masteri Sky Quarter, Vinhomes Wonder City Đan Phượng: Simplex, Duplex, Triplex, shop TMDV, Sky Tower, quỹ căn.'),
+'/du-an/Hanoi-Signature/': ('Hanoi Signature Nguyễn Văn Huyên: bảng giá, quỹ căn, mặt bằng', 'Hanoi Signature', 'Hanoi Signature Tân Hoàng Minh',
+  'Bảng giá Hanoi Signature Tân Hoàng Minh, 6 Nguyễn Văn Huyên (D\'. Palais de Louis): quỹ căn, sa bàn 3D, mặt bằng từng tầng, diện tích, hướng.'),
 '/du-an/The-Harbor-Skyline-Vu-Yen/': ('The Harbor Skyline Vũ Yên: bảng giá, quỹ căn, mặt bằng tòa L1', 'The Harbor Skyline', 'MIK Vũ Yên Hải Phòng',
   'Bảng giá The Harbor Skyline đảo Vũ Yên, Hải Phòng của MIK Group: quỹ căn tòa L1, sa bàn 3D, mặt bằng, diện tích, hướng, chính sách từng căn.'),
 '/du-an/Imperia-Holiday-Ha-Long/': ('Imperia Holiday Hạ Long: bảng giá, quỹ căn, mặt bằng The Bayside', 'Imperia Holiday Hạ Long', 'The Bayside Hạ Long',

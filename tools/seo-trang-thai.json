@@ -1,6 +1,6 @@
 {
 "/": [
-"9334a9500e70",
+"8341499baef7",
 "2026-12-28"
 ],
 "/am-thuc/": [
@@ -100,7 +100,7 @@
 "2026-12-16"
 ],
 "/can/": [
-"db5ab04cde53",
+"dd0b99abafdf",
 "2026-12-28"
 ],
 "/can/alumi/": [
@@ -846,6 +846,138 @@
 "/can/elegant-park/lk3-10/": [
 "9db9185b897b",
 "2026-12-22"
+],
+"/can/hanoi-signature/": [
+"4d78e771f56a",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-05-03/": [
+"52fb9dc99a62",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-05-06/": [
+"63c4d6239316",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-06-01/": [
+"b52524db334f",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-06-02/": [
+"749e8341970c",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-06-08/": [
+"97a746a23863",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-06-09/": [
+"8f4430ca95e6",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-06-10/": [
+"88fdbe8ab097",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-10-01/": [
+"c9641f2ba719",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-10-08/": [
+"ccedfb5bedc6",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-10-10/": [
+"b1593dc0cfce",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-12-01/": [
+"56b96754f9b2",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-12-02/": [
+"450df591cb75",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-12-03/": [
+"ae73620475c7",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-12-08/": [
+"d4594b85a6b4",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-12-10/": [
+"678e92b31127",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-15-01/": [
+"f044a9d0aacc",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-15-02/": [
+"0c477a8dc187",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-15-08/": [
+"02f2eb37ef8e",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-15-10/": [
+"f387fe53ca3a",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-19-01/": [
+"53541df214e3",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-19-08/": [
+"d2558838bca6",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-20-01/": [
+"37e876da7ac5",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-20-02/": [
+"439863bef8a5",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-21-01/": [
+"9c9f1e7f7b3f",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-21-02/": [
+"21bcd7020f02",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-21-09/": [
+"72a169ff90ee",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-21-10/": [
+"855f94181ee4",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-22-01/": [
+"cb1564217b5a",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-23-01/": [
+"1d4ad8533b74",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-23-02/": [
+"9e379fbc4854",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-26-01/": [
+"18b4dbd16f70",
+"2026-12-28"
+],
+"/can/hanoi-signature/hs-26-03/": [
+"ff425c2634a0",
+"2026-12-28"
 ],
 "/can/imperia-holiday-ha-long/": [
 "78a8dad96982",
@@ -23016,7 +23148,7 @@
 "2026-12-28"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-87/": [
-"f9412aa7ba52",
+"91fec02d285b",
 "2026-12-28"
 ],
 "/can/vinhomes-ocean-park-3/dlbm-92/": [
@@ -23168,7 +23300,7 @@
 "2026-12-28"
 ],
 "/can/vinhomes-ocean-park-3/vtd8-04/": [
-"d3189dad9a25",
+"e2bb9d2375dc",
 "2026-12-28"
 ],
 "/can/vinhomes-ocean-park-3/vtd8-09/": [
@@ -23308,7 +23440,7 @@
 "2026-12-28"
 ],
 "/can/vinhomes-ocean-park-3/vx2-64/": [
-"a37d2fc00bff",
+"1efbd809327b",
 "2026-12-28"
 ],
 "/can/vinhomes-ocean-park-3/vx2-70/": [
@@ -25520,7 +25652,7 @@
 "2026-12-22"
 ],
 "/du-an/": [
-"a7494b9cef29",
+"5dced4d8903f",
 "2026-12-28"
 ],
 "/du-an/Alluvia-City/": [
@@ -25608,11 +25740,19 @@
 "2026-12-26"
 ],
 "/du-an/Gamuda-Central-Park/": [
-"9302b9125456",
+"e83fd7b1f449",
 "2026-12-28"
 ],
 "/du-an/Gamuda-Central-Park/tong-quan/": [
 "e336fa0bc574",
+"2026-12-28"
+],
+"/du-an/Hanoi-Signature/": [
+"fa7c47871c21",
+"2026-12-28"
+],
+"/du-an/Hanoi-Signature/tong-quan/": [
+"d7015d84f5de",
 "2026-12-28"
 ],
 "/du-an/Happy-Home-Pho-Hien/": [
@@ -25672,7 +25812,7 @@
 "2026-12-28"
 ],
 "/du-an/Le-Phenix-Sapa/": [
-"84cf57da5ac0",
+"98e73270153e",
 "2026-12-28"
 ],
 "/du-an/Le-Phenix-Sapa/tong-quan/": [
@@ -25680,7 +25820,7 @@
 "2026-12-28"
 ],
 "/du-an/Lumiere-Essence-Peak/": [
-"67095c141fce",
+"66b77eb476a6",
 "2026-12-28"
 ],
 "/du-an/Lumiere-Essence-Peak/tong-quan/": [
@@ -25688,7 +25828,7 @@
 "2026-12-25"
 ],
 "/du-an/Lumiere-Hanoi-Seasons-Garden/": [
-"2ce7b8b1b87b",
+"e5a452412321",
 "2026-12-28"
 ],
 "/du-an/Lumiere-Hanoi-Seasons-Garden/tong-quan/": [
@@ -25704,7 +25844,7 @@
 "2026-12-19"
 ],
 "/du-an/Lumiere-Orient-Pearl/": [
-"33d116745795",
+"9ab7731784c2",
 "2026-12-28"
 ],
 "/du-an/Lumiere-Orient-Pearl/tong-quan/": [
@@ -25720,7 +25860,7 @@
 "2026-12-27"
 ],
 "/du-an/Maison-Privee/": [
-"ad517fae7fae",
+"d17759be8ee5",
 "2026-12-28"
 ],
 "/du-an/Maison-Privee/tong-quan/": [
@@ -25752,7 +25892,7 @@
 "2026-12-28"
 ],
 "/du-an/Masteri-Sky-Quarter/": [
-"373f497d7826",
+"88a2acddc801",
 "2026-12-28"
 ],
 "/du-an/Masteri-Sky-Quarter/tong-quan/": [
@@ -25956,7 +26096,7 @@
 "2026-12-28"
 ],
 "/du-an/Vinhomes-Pearl-Bay/tong-quan/": [
-"55991fae6423",
+"9016f6728996",
 "2026-12-28"
 ],
 "/du-an/Vinhomes-Royal-Island-Vu-Yen/": [
@@ -25964,7 +26104,7 @@
 "2026-12-28"
 ],
 "/du-an/Vinhomes-Royal-Island-Vu-Yen/tong-quan/": [
-"2f6648bd2764",
+"c333c5a47206",
 "2026-12-28"
 ],
 "/du-an/Vinhomes-Saigon-Park/": [
@@ -25992,7 +26132,7 @@
 "2026-12-19"
 ],
 "/du-an/Vinhomes-The-Gallery-Giang-Vo/": [
-"9747061a6f76",
+"8946dd328889",
 "2026-12-28"
 ],
 "/du-an/Vinhomes-The-Gallery-Giang-Vo/tong-quan/": [
@@ -26004,7 +26144,7 @@
 "2026-12-28"
 ],
 "/du-an/Vinhomes-West-Point/tong-quan/": [
-"4e1fcd60917b",
+"f25155863827",
 "2026-12-28"
 ],
 "/du-an/Vinhomes-Wonder-City-Dan-Phuong/": [
@@ -26028,7 +26168,7 @@
 "2026-12-28"
 ],
 "/du-an/vinhomes-gardenia/tong-quan/": [
-"e5c2af595544",
+"a06a025a6ab8",
 "2026-12-28"
 ],
 "/du-an/vinhomes-golden-river/": [
@@ -26036,7 +26176,7 @@
 "2026-12-28"
 ],
 "/du-an/vinhomes-golden-river/tong-quan/": [
-"c61858e85187",
+"667e98383716",
 "2026-12-28"
 ],
 "/du-an/vinhomes-green-bay/": [
@@ -26044,7 +26184,7 @@
 "2026-12-28"
 ],
 "/du-an/vinhomes-green-bay/tong-quan/": [
-"a6069450f126",
+"a059c9c9d13e",
 "2026-12-28"
 ],
 "/du-an/vinhomes-green-villas/": [
@@ -26052,7 +26192,7 @@
 "2026-12-28"
 ],
 "/du-an/vinhomes-green-villas/tong-quan/": [
-"b8e9d33002f8",
+"977ea7a23c60",
 "2026-12-28"
 ],
 "/du-an/vinhomes-marina/": [
@@ -26060,7 +26200,7 @@
 "2026-12-28"
 ],
 "/du-an/vinhomes-marina/tong-quan/": [
-"bdee06395a61",
+"e2bc5b39cf38",
 "2026-12-28"
 ],
 "/du-an/vinhomes-ocean-park-2/": [
@@ -26100,7 +26240,7 @@
 "2026-12-28"
 ],
 "/du-an/vinhomes-skylake/tong-quan/": [
-"71afc173df3d",
+"c02035f43183",
 "2026-12-28"
 ],
 "/du-an/vinhomes-symphony/": [

@@ -11,14 +11,14 @@
 //     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
-//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=33';
+//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=35';
 //   const S3 = taoSaBan(khung, H, { ma: (toa, tang, c) => 'T1-08-03', tt: ma => 'con'|'check'|'ban'|'na', nhan: ma => ({ phu: '92,9 m²' }),
 //                                   onToa: (toa, tang) => …, onCan: ma => … });
 //   S3.nhin(toa?)  S3.chon(toa)  S3.tang(toa, tang)  S3.can(ma)  S3.loc(Set mã | null)  S3.capNhat()  S3.dsCan() -> [{ ma, toa, tang, c, l }]
 // Máy không có WebGL: taoSaBan ném lỗi, trang tự hiện bản mặt bằng 2D.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
-import { toNuoc } from '/assets/mat-nuoc.js?v=17';
+import { toNuoc } from '/assets/mat-nuoc.js?v=20';
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h) };
 const RAD = Math.PI / 180, RR = 20037508.342789244;
 export const MAU = { con: '#16874a', check: '#f2b705', ban: '#8f9499', loc: '#22c55e', on: '#e31b23' };

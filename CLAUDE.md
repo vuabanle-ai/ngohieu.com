@@ -481,3 +481,12 @@
 - Quỹ căn nhập tay: sửa `tools/harbor-skyline/bang-L1.txt` (kèm dòng ngày) rồi chạy `python3 tools/harbor_skyline_quy.py`. CHƯA tự cập nhật: CHECK ĐL HUONG chưa có tab. Bảng hàng không ghi giá theo phương án nào nên web không ghi, không tự tính giá vay, giá sớm. Căn không hiện giá thì để trống, KHÔNG ghi đã bán. L1-05-08 bảng ghi 3,32 tỷ (cùng trục khoảng 2,4 tỷ) nên để check.
 - sa-ban-cc.js v34: tòa ốp ảnh mặt đứng liền (`lien`) thì căn trong bảng hàng tô màu phẳng (`MSP`), vì uv chạy theo cả tòa làm lệch màu.
 - Ảnh trong Drive đại lý có bản dán logo đại lý: chỉ dùng phần không có logo hoặc bản trong thư mục KHÔNG LOGO.
+
+## Hanoi Signature, 6 Nguyễn Văn Huyên (28/12/2026)
+- Trang du-an/Hanoi-Signature (Tân Hoàng Minh, tên cũ D'. Palais de Louis): trang-cc.js + sa-ban-cc.js. `python3 tools/hanoi_signature.py` dựng hinh-3d.json, thong-so.json, quy-hang.json, tt-bang-hang.json, mt/*.webp. Nguồn đã xem: tools/hanoi-signature/nguon.json.
+- Khung 10 căn đo trên 7 tờ mặt bằng tầng chủ đầu tư (đủ 24 tầng 5 – 28), DT khung lệch DT tim tường in dưới 3%, riêng căn 03, 08 tầng 23 – 28 khoảng 5,5%. Ảnh mặt bằng, tiện ích lấy thẳng từ hanoi-signature.com.vn, hanoisignatures.vn, không lưu bản sao. Vị trí, ranh: OpenStreetMap. Mặt đứng tự vẽ theo ảnh chụp thực tế.
+- Một tòa: mã căn web `HS-tầng-căn` (HS-21-01); chủ đầu tư viết B2206. Tên tầng theo mặt bằng 6A, 12A, 12B (bảng hàng ghi 13, 14).
+- DT thông thủy trên mặt bằng (2024) khác bảng hàng (VD tầng 23 căn 02: 232,28 và 227,49 m²): thẻ căn hiện cả hai; danh sách, trang /can/ dùng số bảng hàng.
+- Quỹ căn NHẬP TAY: sửa tools/hanoi-signature/bang-hang.txt (kèm dòng ngày) rồi chạy lại tool + seo.py. CHƯA tự cập nhật: nguồn không cho máy đọc tự động, CHECK ĐL HUONG chưa có tab. Ô không hiện giá thì để trống, KHÔNG ghi đã bán. HS-22-08 bảng ghi 53,11 tỷ (cùng trục khoảng 37 – 44 tỷ) nên để check.
+- Bảng hàng không ghi giá đã gồm VAT, KPBT hay chưa; chính sách trên trang là bản 2024: có bản mới thì thay. Tờ layout căn B2206 in DT thông thủy 181,85 m², không khớp mặt bằng tầng, không dùng. Penthouse tầng 29 – 30 chưa có mặt bằng.
+- Chưa thêm khu vào /tien-ich/, /am-thuc/: chưa có giờ mở cửa đã kiểm chứng của cửa hàng trong tòa.
