@@ -159,12 +159,31 @@ function g3Tat() { $('#g3').hidden = true; $('#b3').classList.remove('on'); $('#
 async function g3Bat() {
   pcTat(); $('#g3').hidden = false; $('#b3').classList.add('on'); $('#b3').setAttribute('aria-pressed', true); $('#mo').hidden = true;
   if (G3) return;
-  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=35'), fetch('toan-khu-3d.json?v=13').then(r => r.json())]);
+  const [{ taoSaBan }, H] = await Promise.all([import('/assets/sa-ban-cc.js?v=36'), fetch('toan-khu-3d.json?v=13').then(r => r.json())]);
   try {
     G3 = taoSaBan($('#g3'), H, { ten: 'Sa bàn 3D toàn khu Ecopark: các tòa cao tầng và nhà thấp tầng trên ảnh vệ tinh', nha: 'nha-thap.json?v=2', xa: 2.6, coChu: 4, toMauLoai: false, goc: [.55, .62, -.7],
       vt: [[15, 3, -4, 6], [17, 5, -2, 4]],
       onToa: k => { const x = k && H.kt[k]; if (x && x.d3) location.href = x.d3; else if (k) G3.chon(k) } });
     $('#g3').insertAdjacentHTML('beforeend', '<p class="g3g">Kéo để xoay, chụm hoặc cuộn để phóng to. Bấm vào tòa để mở sa bàn 3D từng tầng. Khối tòa, nhà thấp tầng (khung nhà © OpenStreetMap), chiều cao minh họa; ảnh vệ tinh © Esri.</p>');
+    g3Pad();
   } catch (e) { $('#g3').innerHTML = '<p class="g3g">Máy này không chạy được 3D.</p>' }
+}
+// Bàn phím điều khiển trên sa bàn 3D (cho người không quen kéo chuột): gọi G3.dk(xoay, nghiêng, zoom, rê ngang, rê dọc). Bấm giữ thì lặp.
+function g3Pad() {
+  if ($('#g3dk')) return;
+  const nut = [['xoay trái', '↺', [.16, 0, 1, 0, 0]], ['nghiêng lên', '▲', [0, -.12, 1, 0, 0]], ['xoay phải', '↻', [-.16, 0, 1, 0, 0]],
+    ['sang trái', '◀', [0, 0, 1, -70, 0]], ['về giữa', '⟳', 'reset'], ['sang phải', '▶', [0, 0, 1, 70, 0]],
+    ['phóng to', '＋', [0, 0, .86, 0, 0]], ['nghiêng xuống', '▼', [0, .12, 1, 0, 0]], ['thu nhỏ', '－', [0, 0, 1.16, 0, 0]]];
+  const pad = document.createElement('div'); pad.id = 'g3dk';
+  pad.innerHTML = '<style>#g3dk{position:absolute;left:14px;bottom:16px;z-index:9;display:grid;grid-template-columns:repeat(3,38px);gap:6px}#g3dk button{width:38px;height:38px;border:0;border-radius:9px;background:rgba(255,255,255,.95);color:#1d2023;font-size:18px;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center}#g3dk button:active{background:#e31b23;color:#fff}@media(max-width:700px){#g3dk{left:auto;right:12px;bottom:84px;grid-template-columns:repeat(3,34px);gap:5px}#g3dk button{width:34px;height:34px;font-size:16px}}</style>'
+    + nut.map(([t, c]) => `<button type="button" aria-label="${t}">${c}</button>`).join('');
+  $('#g3').appendChild(pad);
+  pad.querySelectorAll('button').forEach((b, i) => {
+    const a = nut[i][2]; let tm = 0, rp = 0;
+    const lam = () => a === 'reset' ? G3.khu() : G3.dk(...a);
+    const batDau = e => { e.preventDefault(); lam(); if (a === 'reset') return; clearTimeout(tm); tm = setTimeout(() => rp = setInterval(lam, 80), 320); };
+    const dung = () => { clearTimeout(tm); clearInterval(rp); };
+    b.addEventListener('pointerdown', batDau); b.addEventListener('pointerup', dung); b.addEventListener('pointerleave', dung); b.addEventListener('pointercancel', dung);
+  });
 }
 $('#b3').onclick = () => $('#g3').hidden ? g3Bat() : doi(nen);

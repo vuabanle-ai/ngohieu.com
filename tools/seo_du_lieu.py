@@ -184,6 +184,8 @@ TRANG = {
   'Chủ quán ăn, cà phê, cửa hàng ở Ecopark và các khu Vinhomes đăng ký miễn phí: tên quán, menu, ảnh, giờ mở cửa, bản đồ chỉ đường.'),
 '/tien-ich/ecopark/so-tay/': ('Sổ tay cư dân Ecopark: thẻ cư dân, phí, quy định thi công',
   'Tóm tắt Sổ tay cư dân, quy định quản lý thi công Ecopark: thẻ cư dân, Ecobus, gửi xe, phí quản lý, rác thải, ký quỹ, giờ thi công căn hộ, biệt thự.'),
+'/du-an/Ecopark-Hung-Yen/phoi-canh-3d/': ('Phối cảnh 3D Ecopark Hưng Yên: xem khu đô thị trên nền 3D',
+  'Xem phối cảnh 3D khu đô thị Ecopark Hưng Yên trên nền thành phố 3D chụp thật: bấm từng phân khu, từng tòa để mở sa bàn và quỹ căn.'),
 '/chinh-sach-bao-mat/': ('Chính sách bảo mật thông tin | choduan.com',
   'Chính sách bảo mật của choduan.com: cách web đếm lượt truy cập, dùng Google Analytics vào việc gì và cách anh chị tắt, xoá dữ liệu.'),
 }

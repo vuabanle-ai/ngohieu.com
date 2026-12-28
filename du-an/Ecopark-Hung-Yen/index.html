@@ -34,7 +34,7 @@
 <section class="sb" id="sa-ban" aria-label="Sa bàn trên ảnh vệ tinh">
 <div id="khung"><div id="map"></div><div id="pcMap" hidden></div><div id="g3" hidden></div>
 <div id="ct"><label id="mo">Độ đậm<input type="range" min="20" max="100" value="90" aria-label="Độ đậm của mặt bằng"></label>
-<div class="nh"><button type="button" id="bm" class="on">Phân lô</button><button type="button" id="bv">Vệ tinh</button><button type="button" id="bq">Quy hoạch</button><button type="button" id="bp">Phối cảnh</button><button type="button" id="b3">3D xoay</button></div>
+<div class="nh"><button type="button" id="bm" class="on">Phân lô</button><button type="button" id="bv">Vệ tinh</button><button type="button" id="bq">Quy hoạch</button><button type="button" id="bp">Phối cảnh</button><button type="button" id="b3">3D xoay</button><a id="bp3" href="phoi-canh-3d/" hidden style="display:none;align-items:center">Phối cảnh 3D</a></div>
 <div class="nh"><button type="button" id="bt" class="on" aria-pressed="true">Tiện ích</button><button type="button" id="br">Toàn cảnh</button></div></div></div>
 <nav class="bc-thanh" id="bcThanh" data-hd="1" aria-label="Thông tin dự án"><button type="button" id="bcNut"><span>Thông tin dự án</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bc-muc" id="bcMuc"></div></nav>
 <div id="panel" class="bc-tt">
@@ -69,6 +69,8 @@
 <div id="phong" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ"><div><b></b><select aria-label="Chọn tầng, tòa" hidden></select><button type="button" data-k="0.8" aria-label="Thu nhỏ">−</button><button type="button" data-k="1.25" aria-label="Phóng to">+</button><button type="button" data-d>Đóng</button></div><div class="cu"><img alt=""></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
+<script src="pc3d-khoa.js?v=1"></script>
+<script>if((window.PC3D_ION||window.PC3D_GOOGLE||'').trim()){var _b3=document.getElementById('bp3');if(_b3){_b3.hidden=false;_b3.style.display='inline-flex'}}</script>
 <script type="module" src="sa-ban.js?v=39"></script>
 <script src="/assets/net-anh.js?v=1" defer></script>
 <script src="/assets/chong-copy.js?v=1"></script>

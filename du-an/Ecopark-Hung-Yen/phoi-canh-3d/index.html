@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<!-- GA4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT2SF4JR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><!-- /GA4 -->
+<meta charset="utf-8">
+<meta name="theme-color" content="#2b7a4b">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.124/Build/Cesium/Widgets/widgets.css">
+<script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.124/Build/Cesium/';</script>
+<script src="/assets/chong-copy.js?v=1"></script>
+<title>Phối cảnh 3D Ecopark Hưng Yên: xem khu đô thị trên nền 3D</title>
+<meta name="description" content="Xem phối cảnh 3D khu đô thị Ecopark Hưng Yên trên nền thành phố 3D chụp thật: bấm từng phân khu, từng tòa để mở sa bàn và quỹ căn.">
+<style>
+  :root{--xanh:#2b7a4b}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0d1512;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#1b1b1b;overflow:hidden}
+  #cesiumContainer{position:fixed;inset:0}
+  .cesium-widget-credits{font-size:11px!important}
+  header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(#000a,transparent);color:#fff;pointer-events:none}
+  header a,header .ttl{pointer-events:auto}
+  header .ve{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1b1b1b;border-radius:10px;padding:8px 13px;font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 2px 10px #0004}
+  header .ttl{margin:0;font-weight:700;font-size:16px;text-shadow:0 1px 6px #000a;line-height:1.2}
+  header .ttl small{display:block;font-weight:500;font-size:12.5px;opacity:.85}
+  header .zl{margin-left:auto;background:#2962ff;color:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 2px 10px #0004}
+  #dieuKhien{position:fixed;left:14px;bottom:20px;z-index:5;display:grid;grid-template-columns:repeat(3,44px);gap:7px;touch-action:none}
+  #dieuKhien button{width:44px;height:44px;border:0;border-radius:11px;background:#fffffff2;color:#1b1b1b;font-size:19px;font-weight:700;box-shadow:0 2px 10px #0003;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none}
+  #dieuKhien button:active{background:var(--xanh);color:#fff}
+  #dieuKhien button.rong{background:transparent;box-shadow:none;pointer-events:none}
+  #veTam{grid-column:2}
+  .huong{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;background:#000000a6;color:#fff;font-size:12.5px;padding:7px 12px;border-radius:9px;max-width:88vw;text-align:center}
+  @media(max-width:700px){.huong{display:none}}
+  #huongDan{position:fixed;inset:0;z-index:20;background:#0d1512;display:flex;align-items:center;justify-content:center;padding:22px}
+  #huongDan[hidden]{display:none}
+  #huongDan .hop{max-width:460px;background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 10px 40px #0007}
+  #huongDan h2{margin:0 0 6px;font-size:20px}
+  #huongDan p{margin:0 0 12px;font-size:14.5px;color:#444;line-height:1.5}
+  #huongDan ol{margin:0 0 14px;padding-left:20px;font-size:14.5px;line-height:1.7}
+  #huongDan a.btn{display:inline-block;background:var(--xanh);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 16px;font-size:14.5px}
+  #huongDan .loi{background:#fdecec;color:#b02a2a;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+  #huongDan .ve2{display:block;margin-top:12px;color:#2b7a4b;font-weight:600;text-decoration:none;font-size:14px}
+</style>
+<!-- SEO -->
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
+<link rel="canonical" href="https://choduan.com/du-an/Ecopark-Hung-Yen/phoi-canh-3d/">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://choduan.com/du-an/Ecopark-Hung-Yen/phoi-canh-3d/"><meta property="og:title" content="Phối cảnh 3D Ecopark Hưng Yên: xem khu đô thị trên nền 3D"><meta property="og:description" content="Xem phối cảnh 3D khu đô thị Ecopark Hưng Yên trên nền thành phố 3D chụp thật: bấm từng phân khu, từng tòa để mở sa bàn và quỹ căn.">
+<meta property="og:image" content="https://choduan.com/assets/hero.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://choduan.com/"}, {"@type": "ListItem", "position": 2, "name": "Dự án", "item": "https://choduan.com/du-an/"}, {"@type": "ListItem", "position": 3, "name": "Ecopark Hưng Yên", "item": "https://choduan.com/du-an/Ecopark-Hung-Yen/"}, {"@type": "ListItem", "position": 4, "name": "Phối cảnh 3D", "item": "https://choduan.com/du-an/Ecopark-Hung-Yen/phoi-canh-3d/"}]}</script>
+<!-- /SEO -->
+</head>
+<body>
+<div id="cesiumContainer"></div>
+<div id="ghiNguon" style="position:fixed;right:8px;bottom:6px;z-index:4;color:#fff;opacity:.85"></div>
+
+<header>
+  <a class="ve" href="/du-an/Ecopark-Hung-Yen/">← Sa bàn Ecopark</a>
+  <h1 class="ttl">Phối cảnh 3D Ecopark<small>Thành phố 3D chụp thật · bấm phân khu để xem căn</small></h1>
+  <a class="zl" href="https://zalo.me/0914669669" target="_blank" rel="noopener">💬 Zalo</a>
+</header>
+
+<div id="dieuKhien" aria-label="Bàn phím điều khiển">
+  <button type="button" data-act="xoayT" title="Xoay trái" aria-label="Xoay trái">⟲</button>
+  <button type="button" data-act="lenT" title="Đi tới" aria-label="Đi tới">▲</button>
+  <button type="button" data-act="xoayP" title="Xoay phải" aria-label="Xoay phải">⟳</button>
+  <button type="button" data-act="traiT" title="Sang trái" aria-label="Sang trái">◀</button>
+  <button type="button" id="veTam" title="Về giữa khu" aria-label="Về giữa khu">⌂</button>
+  <button type="button" data-act="phaiT" title="Sang phải" aria-label="Sang phải">▶</button>
+  <button type="button" data-act="phongTo" title="Phóng to" aria-label="Phóng to">＋</button>
+  <button type="button" data-act="xuongT" title="Lùi lại" aria-label="Lùi lại">▼</button>
+  <button type="button" data-act="phongNho" title="Thu nhỏ" aria-label="Thu nhỏ">－</button>
+  <button type="button" data-act="nghiengL" title="Nghiêng lên" aria-label="Nghiêng lên">⤒</button>
+  <button type="button" class="rong"></button>
+  <button type="button" data-act="nghiengX" title="Nghiêng xuống" aria-label="Nghiêng xuống">⤓</button>
+</div>
+<div class="huong">Kéo chuột để xoay, chụm hoặc cuộn để phóng to. Bấm vào tên phân khu để xem căn. Dùng bàn phím góc trái nếu khó thao tác.</div>
+
+<div id="huongDan" hidden>
+  <div class="hop">
+    <h2>Phối cảnh 3D đang chờ bật</h2>
+    <p data-loi class="loi" hidden></p>
+    <p>Phần này hiện <b>thành phố Ecopark 3D chụp thật của Google</b>. Để bật miễn phí (không cần thẻ ngân hàng), lấy một mã Cesium ion:</p>
+    <ol>
+      <li>Vào <b>ion.cesium.com</b> → đăng ký tài khoản miễn phí.</li>
+      <li>Mục <b>My Assets</b> → <b>Add from Asset Depot</b> → thêm <b>Google Photorealistic 3D Tiles</b>.</li>
+      <li>Mục <b>Access Tokens</b> → copy <b>Default token</b>.</li>
+      <li>Gửi token đó cho Chợ Dự Án, bọn mình gắn vào là hiện ngay.</li>
+    </ol>
+    <a class="btn" href="https://ion.cesium.com/signup/" target="_blank" rel="noopener">Mở trang đăng ký Cesium ion</a>
+    <a class="ve2" href="/du-an/Ecopark-Hung-Yen/">← Về sa bàn Ecopark</a>
+  </div>
+</div>
+
+<script src="/assets/nut-trang-chu.js?v=2" defer></script>
+<script src="../pc3d-khoa.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.124/Build/Cesium/Cesium.js"></script>
+<script src="pc3d.js?v=1"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 //     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
-//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=35';
+//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=36';
 //   const S3 = taoSaBan(khung, H, { ma: (toa, tang, c) => 'T1-08-03', tt: ma => 'con'|'check'|'ban'|'na', nhan: ma => ({ phu: '92,9 m²' }),
 //                                   onToa: (toa, tang) => …, onCan: ma => … });
 //   S3.nhin(toa?)  S3.chon(toa)  S3.tang(toa, tang)  S3.can(ma)  S3.loc(Set mã | null)  S3.capNhat()  S3.dsCan() -> [{ ma, toa, tang, c, l }]
@@ -318,8 +318,17 @@ export function taoSaBan(box, H, o = {}) {
   const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; if (THEM && THEM.ve) THEM.ve(); r.render(scene, cam); xepNhan(); veOp() }; lap();
   veLai();
 
+  // bàn phím điều khiển (phối cảnh): xoay quanh tâm, nghiêng, phóng, rê — tính bằng toạ độ cầu quanh ctl.target
+  const dk = (xoay = 0, nghieng = 0, zoom = 1, reNgang = 0, reDoc = 0) => {
+    const off = cam.position.clone().sub(ctl.target), sph = new THREE.Spherical().setFromVector3(off);
+    sph.theta += xoay; sph.phi = Math.max(.08, Math.min(ctl.maxPolarAngle, sph.phi + nghieng));
+    sph.radius = Math.max(ctl.minDistance, Math.min(ctl.maxDistance, sph.radius * zoom));
+    if (reNgang || reDoc) { const s = Math.sin(sph.theta), c = Math.cos(sph.theta), b = sph.radius * .0016, dx = (reNgang * c - reDoc * s) * b, dz = (reNgang * s + reDoc * c) * b; ctl.target.x += dx; ctl.target.z += dz; }
+    off.setFromSpherical(sph); cam.position.copy(ctl.target).add(off); ctl.update(); can();
+  };
+
   return {
-    r, T,
+    r, T, dk,
     dsCan: () => Object.values(CAN).map(({ ma, toa, f, c, l, mb }) => ({ ma, toa, tang: f, c, l, mb })),
     them: () => THEM,
     nhin: ma => { lech(false); nhin(ma) },
