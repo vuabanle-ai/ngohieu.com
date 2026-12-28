@@ -1,10 +1,11 @@
 # Dựng du-an/Eco-Retreat-Long-An/index.html (phần ngoài khối SEO) từ du-lieu.json. Chạy: python3 tools/eco-retreat/trang.py rồi python3 tools/seo.py
 import json
 D='du-an/Eco-Retreat-Long-An/'
-T='Eco Retreat Long An: sa bàn 3D toàn dự án, 1.019 căn có mã'
-M='Sa bàn 3D toàn dự án Eco Retreat Bến Lức của nhà sáng lập Ecopark: 10 phân khu, mã và diện tích 1.019 căn Rừng Hồng, Retreat Forest, chính sách 12/2026.'
+C=json.load(open(D+'du-lieu.json'))['can']; rf=[c for c in C if c['k']=='rf']; hre=[c for c in C if c['k'] in('xuan','ha','thu')]; assert len(C)>=2219
+NC=f'{len(C):,}'.replace(',','.')
+T=f'Eco Retreat Long An: sa bàn 3D toàn dự án, {NC} căn có mã'
+M=f'Sa bàn 3D toàn dự án Eco Retreat Bến Lức: 10 phân khu, mã và diện tích {NC} căn Rừng Hồng, Retreat Forest, Home Retreat, chính sách tháng 12/2026.'
 assert len(T)<=65 and len(M)<=160,(len(T),len(M))
-C=json.load(open(D+'du-lieu.json'))['can']; rf=[c for c in C if c['k']=='rf']; assert len(C)==1019
 so=lambda s:float(s.replace(',','.')); vn=lambda v:('%.1f'%v).replace('.',',')
 src=open('du-an/Noble-Palace-Long-Bien/index.html').read()
 ga=src[src.index('<!-- GA4 -->'):src.index('<!-- /GA4 -->')+len('<!-- /GA4 -->')]
@@ -20,12 +21,23 @@ for k,t in TEN.items():
     ds=[so(c['d']) for c in rf if c['l']==k]; rows.append([t,str(len(ds)),f'{vn(min(ds))} – {vn(max(ds))} m²'])
 rows.append(['<b>Cả Retreat Forest</b>',f'<b>{len(rf)}</b>',''])
 sprf=tb(['Retreat Forest','Số căn','Diện tích đất'],rows)
+# Home Retreat: mã, diện tích đọc từ mặt bằng chủ đầu tư (tools/eco-retreat/lo_tu_chu.py), gom theo đường
+import re,collections
+nh=collections.OrderedDict()
+for c in sorted(hre,key=lambda c:(['xuan','ha','thu'].index(c['k']),c['r']!='Đại lộ Vịnh Đảo',not c['r'].startswith('Đại lộ'),int(re.sub(r'\D','',c['r']) or 0))): nh.setdefault(({'xuan':'Mùa Xuân','ha':'Mùa Hạ','thu':'Mùa Thu'}[c['k']],c['r']),[]).append(so(c['d']))
+rows=[]
+for kk in('Mùa Xuân','Mùa Hạ','Mùa Thu'):
+    ds=[(r,v) for (k2,r),v in nh.items() if k2==kk]; tat=[x for _,v in ds for x in v]
+    rows.append([f'<b>{kk}</b>',f'<b>{len(tat)}</b>',f'{vn(min(tat))} – {vn(max(tat))} m²'])
+    rows+=[[r,str(len(v)),f'{vn(min(v))} – {vn(max(v))} m²'] for r,v in ds]
+rows.append(['<b>Cả Home Retreat</b>',f'<b>{len(hre)}</b>',''])
+sphr=tb(['Home Retreat','Số căn','Diện tích đất'],rows)
 rh=tb(['Rừng Hồng, thanh toán theo tiến độ','Tỷ lệ'],[['Thỏa thuận đặt cọc','200 triệu đồng'],['Ký hợp đồng mua bán (trong 7 ngày)','10%, gồm tiền đã cọc'],['20/03, 20/06, 20/09, 20/12/2027 và 20/03/2028','mỗi đợt 10%'],['20/06/2028 và 20/09/2028','mỗi đợt 5%'],['Bàn giao, dự kiến 12/2028','25% + phí bảo trì + VAT của 5%'],['Nhận giấy chứng nhận','5%']])
 hr=tb(['Home Retreat, Sky Retreat thấp tầng','Tỷ lệ'],[['Ký hợp đồng mua bán, tháng 12/2026','25%'],['20/02/2027','5%'],['20/04, 20/06, 20/08, 20/10/2027','mỗi đợt 10%'],['Bàn giao, dự kiến 12/2027','25% + phí bảo trì + VAT của 5%'],['Nhận giấy chứng nhận','5%']])
 pk=[('rh','rung-hong-va-ho-thien-nga','Rừng Hồng','304 căn nhà phố, biệt thự quanh ba quảng trường. Đã có mã từng căn.'),('rf','retreat-forest-ven-ho','Retreat Forest',f'{len(rf)} căn villa rừng, villa đại lộ, dinh thự rẻ quạt bên hồ Thiên Nga. Đã có mã từng căn.'),
  ('fo','pho-di-bo-forest-onsen','Forest Onsen','4 tòa tháp F1, F2, R1, R2, tổng 662 căn hộ.'),('rp','rung-phuong-toan-canh','Rừng Phượng','325 căn, có trường Edison cạnh sông.'),
  ('ri','mb-retreat-island','Retreat Island','483 căn trên các đảo giữa dự án.'),('rm','mb-rung-mai','Rừng Mai','Shophouse, shop villa, townhouse, park villa dọc Đại lộ Công Viên.'),
- ('thu','mb-home-retreat','Home Retreat','Ba khu Mùa Xuân, Mùa Hạ, Mùa Thu. Bàn giao dự kiến 12/2027.'),('sky','toan-du-an','Sky Retreat','2 tòa căn hộ 41 tầng và khu thấp tầng phía tây nam.')]
+ ('thu','mb-home-retreat','Home Retreat','Ba khu Mùa Xuân, Mùa Hạ, Mùa Thu, '+f'{len(hre):,}'.replace(',','.')+' căn đã có mã. Bàn giao dự kiến 12/2027.'),('sky','toan-du-an','Sky Retreat','2 tòa căn hộ 41 tầng và khu thấp tầng phía tây nam.')]
 cu=open(D+'index.html').read(); seo=cu[cu.index('<!-- SEO -->'):cu.index('<!-- /SEO -->')+13] if '<!-- /SEO -->' in cu else '<!-- SEO --><!-- /SEO -->'
 H=f'''<!DOCTYPE html>
 <html class="bc-html" lang="vi">
@@ -56,7 +68,7 @@ H=f'''<!DOCTYPE html>
 <div id="panel" class="bc-tt"><div id="card" aria-live="polite"></div></div></section>
 
 <section class="sec" id="tong-quan"><h2>Tổng quan Eco Retreat</h2>
-<div class="so"><div><b>220 ha</b><span>quy mô toàn dự án</span></div><div><b>12 ha</b><span>hồ Thiên Nga</span></div><div><b>10 phân khu</b><span>trên sa bàn</span></div><div><b>1.019 căn</b><span>đã có mã, diện tích từng căn</span></div></div>
+<div class="so"><div><b>220 ha</b><span>quy mô toàn dự án</span></div><div><b>12 ha</b><span>hồ Thiên Nga</span></div><div><b>10 phân khu</b><span>trên sa bàn</span></div><div><b>{NC} căn</b><span>đã có mã, diện tích từng căn</span></div></div>
 <div class="hai"><table><tbody>
 <tr><th scope="row">Tên dự án</th><td>Eco Retreat (Eco Retreat Long An, Ecopark Long An)</td></tr>
 <tr><th scope="row">Chủ đầu tư</th><td>Công ty TNHH Đầu tư và Phát triển DB, thuộc nhà sáng lập Ecopark</td></tr>
@@ -69,10 +81,11 @@ H=f'''<!DOCTYPE html>
 <div><h3>Tiện ích chính</h3><ul style="margin:0 0 10px;padding-left:19px"><li>Hồ Thiên Nga 12 ha, cầu gỗ và công viên ven hồ.</li><li>Forest Clubhouse 4.026 m², Tropical Clubhouse, Island Clubhouse, Zen Clubhouse.</li><li>Trường Edison, trường mầm non, phòng khám.</li></ul><h3>Riêng Rừng Hồng</h3><ul style="margin:0;padding-left:19px"><li>Quảng trường Lễ Hội 16.700 m², Sự Kiện 8.500 m², Sáng Tạo 3.500 m².</li><li>Hầm để xe 14.400 m², trường mầm non Hoa Hồng 4.300 m², phòng khám gia đình 1.560 m².</li></ul></div></div></section>
 
 <section class="sec x" id="phan-khu"><h2>Các phân khu</h2><div class="pk">{''.join(f'<article><img src="pc/{a}-nho.webp" alt="{t}, Eco Retreat" loading="lazy" width="720" height="405"><div><h3>{t}</h3><p>{m}</p><button type="button" data-khu="{k}">Xem trên sa bàn</button></div></article>' for k,a,t,m in pk)}</div>
-<p class="mut" style="margin:12px 0 0">Rừng Phượng, Retreat Island, Rừng Mai, Home Retreat và Sky Retreat mới có vị trí và thông tin trên sa bàn. Mã từng căn sẽ bổ sung khi có bản vẽ nét của chủ đầu tư.</p></section>
+<p class="mut" style="margin:12px 0 0">Rừng Phượng, Retreat Island, Rừng Mai và Sky Retreat mới có vị trí và thông tin trên sa bàn. Mã từng căn sẽ bổ sung khi có bản vẽ nét của chủ đầu tư.</p></section>
 
 <section class="sec" id="san-pham"><h2>Sản phẩm đã có mã từng căn</h2><div class="cs3"><div>{sp}<p style="margin:10px 0 0">Nhà cao 3 tầng và tum. Bàn giao thô bên trong, hoàn thiện mặt ngoài: sơn tường, mái, cửa, lan can và thảm cỏ. Chủ đầu tư không làm tường ngăn phòng, trát tường trong nhà, bể nước và bể phốt.</p></div>
-<div>{sprf}<p style="margin:10px 0 0">Retreat Forest gồm Rừng Thông và Rừng Bách, cùng các dãy villa trên Đại lộ Mùa Thu, Đại lộ Vịnh Đảo và đường Rừng Cọ. Đường nội khu rộng 13 m, các đại lộ rộng 30 m.</p></div></div></section>
+<div>{sprf}<p style="margin:10px 0 0">Retreat Forest gồm Rừng Thông và Rừng Bách, cùng các dãy villa trên Đại lộ Mùa Thu, Đại lộ Vịnh Đảo và đường Rừng Cọ. Đường nội khu rộng 13 m, các đại lộ rộng 30 m.</p></div>
+<div>{sphr}<p style="margin:10px 0 0">Home Retreat gồm ba khu Mùa Xuân, Mùa Hạ, Mùa Thu. Mã căn và diện tích chép đúng mặt bằng tổng thể của chủ đầu tư; hình lô trên sa bàn dựng lại theo vị trí nhãn nên lệch 1 – 2 m. Chú thích mặt bằng chia các dòng: Shop Villas, Park Villas (đơn lập, song lập), Shophouse Đại lộ 7,5 × 18 – 20 m, Shophouse Mùa Hạ 6 × 30 m, Town Villas Mùa Xuân 6,5 × 20 m và 6,5 × 18 – 22 m, Town Villas Mùa Thu 7,5 × 16 – 18 m, Townhouse Mùa Xuân 6 × 15 – 23 m, Townhouse Mùa Hạ 6 × 20 – 22 m, Townhouse Mùa Thu 5 × 18 m.</p></div></div></section>
 
 <section class="sec x" id="hinh-anh"><h2>Hình ảnh phối cảnh và thực tế</h2><div class="tab" id="tabA" role="group" aria-label="Nhóm ảnh"></div><div id="luoi"></div></section>
 
@@ -97,7 +110,7 @@ H=f'''<!DOCTYPE html>
 </main>
 <div id="xem" hidden role="dialog" aria-label="Xem ảnh"><img alt=""><p></p><button type="button" id="xT" aria-label="Ảnh trước">‹</button><button type="button" id="xS" aria-label="Ảnh sau">›</button><button type="button" id="xDong" aria-label="Đóng">×</button></div>
 <script src="/assets/tim-thong-minh.js?v=2"></script><script src="/assets/loc-can.js?v=9"></script>
-<script type="module" src="sa-ban.js?v=5"></script>
+<script type="module" src="sa-ban.js?v=6"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
