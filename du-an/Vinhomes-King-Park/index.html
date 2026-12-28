@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 #lgItems i{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.2);flex:none}
 .tip{color:var(--mut);font-size:11.5px;margin-top:6px}
 .card #mn img{aspect-ratio:auto;object-fit:contain;border-radius:10px;margin-top:6px}.card #mn img.md{background:#fff}.mnn{font-size:12px!important;margin:4px 0 10px!important}
-.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0;font-size:13.5px}.card dt{color:var(--mut)}.card dd{margin:0;font-weight:600}
+.card dl{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);overflow-wrap:break-word;gap:3px 10px;margin:10px 0 0;font-size:13.5px}.card dt{color:var(--mut)}.card dd{margin:0;font-weight:600}
 .card.open .tag{background:#25b768}#cFront{display:none}.card.lot #cFront{display:grid}
 .card{max-height:calc(100% - 170px);overflow:auto}
 .lb.edu{font-weight:800;font-size:13px;color:#fff;background:#1f5f9e;padding:4px 10px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:normal;max-width:220px;text-align:center;line-height:1.25}.lb.edu.zone-edu{background:#2f7d32}
@@ -160,6 +160,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 #who{position:fixed;right:12px;bottom:12px;z-index:5;display:flex;gap:8px;align-items:center;background:var(--pan);border-radius:999px;padding:4px 4px 4px 14px;box-shadow:0 6px 20px rgba(0,0,0,.14);font-size:13px}#who button{border:0;border-radius:999px;background:light-dark(#eceef0,#2c2f33);min-height:36px;padding:0 12px;font-weight:600}
 #who[hidden]{display:none!important}@media(max-width:1180px){#who{display:none!important}}
 
+@media (max-width:700px){.bc-a .bc-can .card dl{gap:0 14px;font-size:14.5px;line-height:1.4}.card dl dt,.card dl dd{padding:7px 0;border-top:1px solid var(--line)}.card dl dt.h,.card dl dd.h{padding-top:14px}}
 @media (min-width:701px){.card{max-height:calc(100% - 136px)}.card.lot img{aspect-ratio:4/1}.card.lot dl{gap:0 10px;margin-top:6px}.card.lot p#cText{display:none}.card.lot .in{padding-top:10px}}
 #ptg{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ptgh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ptgh b{font-size:15px}.ptgh span{font-weight:800;color:var(--mr);white-space:nowrap}
 .ptgtabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.ptgtabs button{border:1px solid var(--line);background:none;border-radius:999px;font-size:12.5px;font-weight:600;min-height:32px;padding:0 10px}.ptgtabs button.on{background:var(--mr);border-color:var(--mr);color:#fff}
@@ -504,7 +505,7 @@ K.addEventListener('click',async e=>{const b=e.target.closest('.cop');if(!b)retu
 
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=9"></script>
-<script type="module" src="sa-ban.js?v=83"></script>
+<script type="module" src="sa-ban.js?v=84"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="King Park"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
