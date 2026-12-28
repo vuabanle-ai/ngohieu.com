@@ -8,7 +8,7 @@
   {"ten": "VISION", "id": "1dH4eg5XEQnLQWOLWxDkdL50c44ahR9DKVqd1J8b0Luo"},
   {"ten": "RETI", "id": "1hEJcrpeOz0Fayp7KL45LoACWPGVktNKfj3V4EGqbsfE"},
   {"ten": "HDHOMES", "id": "1EsaXrCbaoLhdcgSkFllLQdJpe5AWpvWW9k6qrO0urrw"},
-  {"ten": "DATVIET", "id": "1IFRgLe6aHCsWq_q0kJ5gAZfLr2hgtQbDmMWilvJnm4Y"},
+  {"ten": "DATVIET", "id": "1IFRgLe6aHCsWq_q0kJ5gAZfLr2hgtQbDmMWilvJnm4Y", "tabs": ["Trang tính1"], "cot_an": false},
   {"ten": "FUTUREHOMES", "id": "1yupdOVxLIOHW8-DMcnLx-0-Jir6j9jpUMfEvosvH-go", "tabs": ["VKP"]},
   {"ten": "METRO", "id": "1w3qG4tVPYyXktvYCI4RlYjrLFOYC-Ana19Du4HO7wGs"},
   {"ten": "VICTORY", "id": "1Af-wJkERjra-HUgjTXjLh5TtSjJ9F8-D"},

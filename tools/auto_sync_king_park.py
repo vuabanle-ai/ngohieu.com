@@ -173,6 +173,19 @@ def doc_xlsx(data, tabs=None, an_ds=None, moi=False, mau_phu=True, cot_an=True, 
     return kq
 
 
+def ma_bi_an(data, tabs):
+    """Mã căn chỉ nằm ở cột ẩn / tab ẩn (không hiện ở đâu cho người xem): để gỡ căn đã lỡ lấy từ đó, không ghi nhầm thành đã bán."""
+    wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True); kin, ho = set(), set()
+    for ws in wb.worksheets:
+        tab_an = ws.sheet_state != 'visible' or bool(tabs) and ws.title.strip() not in [t.strip() for t in tabs]
+        che = {i for d in ws.column_dimensions.values() if d.hidden for i in range(d.min, d.max + 1)}
+        for row in ws.iter_rows():
+            for c in row:
+                for m in MA.finditer(str(c.value or '').upper()):
+                    if k := chuan(m.group(1)): (kin if tab_an or c.column in che else ho).add(k)
+    return kin - ho
+
+
 def do_link(nguon):
     """Link mới đại lý vừa thêm vào tab King Park của CHECK ĐL HUONG mà chưa khai trong nguon-king-park.json."""
     try:
@@ -232,7 +245,7 @@ def gan_doan(ds, co, ban, cum):
 def main():
     tu = sys.argv[sys.argv.index('--tu-thu-muc') + 1] if '--tu-thu-muc' in sys.argv else None
     gom = {}; ok = set(); bo = set()           # mã -> [(nguồn, thông tin)]
-    an_all = []; doan_all = []
+    an_all = []; doan_all = []; kin = {}       # kin: nguồn ẩn cột mã -> mã không được hiện
     for n in CFG['nguon'] + ([] if tu else do_link(CFG['nguon'])):
         if n.get('bo'): bo.add(n['ten']); continue
         if tu:
@@ -242,6 +255,7 @@ def main():
         an_ds = [] if n.get('moi') and n.get('cot_an', True) else None; doan = None if n.get('cot_an', True) else []
         try: kq = doc_xlsx(data, n.get('tabs'), an_ds, bool(n.get('moi')), n.get('mau_phu', True), n.get('cot_an', True), doan)
         except Exception as e: print(f"{n['ten']}: lỗi đọc {e}"); continue
+        if not n.get('cot_an', True): kin[n['ten']] = ma_bi_an(data, n.get('tabs'))
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
         an_all += [(n['ten'], a) for a in an_ds or []]; doan_all += [(n['ten'], a) for a in doan or []]
@@ -288,10 +302,12 @@ def main():
             if srcs <= bo: continue                    # đại lý bị bỏ: gỡ căn, không ghi đã bán
             if srcs <= bo | ANH: continue              # căn chỉ có trên ảnh (không lấy nữa từ 28/12/2026): gỡ khỏi quỹ, không ghi đã bán
             srcs -= ANH
+            if all(k in kin.get(s, ()) for s in srcs): continue   # mã đại lý đã ẩn: gỡ khỏi quỹ, không ghi đã bán
             if srcs - ok - bo: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
             sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'gia_tron', 'sau_ud', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
         if v.get('why') == 'báo thủ công' and k not in BAN: continue   # anh Hiếu rút lại lời báo đã bán
+        if k not in sd and k not in BAN and k in kin.get(v.get('src'), ()): continue   # mã đại lý đã ẩn
         if k not in av and k not in ck: sd[k] = {**sd.get(k, {}), **v}
     for k, ngay in BAN.items():   # anh Hiếu báo đã bán: thắng mọi nguồn
         L = LOTS[k]; t = TS.get(k); o = av.pop(k, None) or ck.pop(k, None) or sd.get(k) or {}
