@@ -27,10 +27,20 @@ export function taoCanh(box, K, o) {
   let ve = true, phang = false; const can = () => { ve = true }; ctl.addEventListener('change', can);
   const bas = x => new THREE.MeshBasicMaterial({ toneMapped: false, ...x }), lam = x => new THREE.MeshLambertMaterial(x), aniso = r.capabilities.getMaxAnisotropy();
   const tai = new THREE.TextureLoader(); tai.setCrossOrigin('anonymous');
-  const anh = u => { const t = tai.load(u, can); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t };
+  // Ảnh nền, mặt tiền: giải mã xong, vẽ ra canvas và soi thử rồi mới đưa lên GPU; hỏng thì tải lại, vẫn hỏng thì giữ bản nhỏ.
+  // (28/12/2026: iPad Safari có lúc đưa ảnh lớn lên GPU ra trong suốt, lớp mặt bằng tổng thể biến mất.) Ảnh lớn tải lần lượt từng tấm.
+  const napAnh = (u, lan = 0) => new Promise(ok => { const im = new Image(), lai = () => lan < 2 ? setTimeout(() => napAnh(u, lan + 1).then(ok), 900 * (lan + 1)) : ok(null);
+    im.onload = async () => { try { await im.decode() } catch (e) { } const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); let co = false;
+      if (g && w && h) { g.drawImage(im, 0, 0); try { const d = g.getImageData(0, h >> 1, w, 1).data; for (let i = 3; i < d.length && !co; i += 16) co = d[i] > 0 } catch (e) { co = true } }
+      co ? ok(c) : lai() };
+    im.onerror = lai; im.src = u + (lan ? (u.includes('?') ? '&' : '?') + 'l=' + lan : '') });
+  let xep = Promise.resolve();
+  const anh = (u, nho) => { const t = new THREE.Texture(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; const gan = c => { if (!c) return; if (t.image && (t.image.width !== c.width || t.image.height !== c.height)) t.dispose();   // đổi cỡ ảnh phải bỏ vùng nhớ cũ trên GPU (texStorage cố định cỡ)
+      t.image = c; t.needsUpdate = true; can() };
+    (nho ? napAnh(nho).then(gan) : Promise.resolve()).then(() => xep = xep.then(() => napAnh(u)).then(gan)); return t };
 
   // ---- ảnh vệ tinh ----
-  const dat = new THREE.Mesh(new THREE.CircleGeometry(12000, 48), bas({ color: 0x71805f })); dat.rotation.x = -Math.PI / 2; dat.position.y = -14; scene.add(dat);
+  const dat = new THREE.Mesh(new THREE.CircleGeometry(12000, 48), bas({ color: 0x71805f, depthWrite: false })); dat.rotation.x = -Math.PI / 2; dat.position.y = -14; dat.renderOrder = -20; scene.add(dat);   // vẽ TRƯỚC ô vệ tinh: ô vệ tinh không ghi chiều sâu, nền vẽ sau sẽ đè mất ảnh vệ tinh
   const GIUA = [-1050, 330];   // giữa dự án (mét quanh tâm Rừng Hồng)
   const oVe = (z, ban, y, lop, g = [0, 0]) => { const T = 2 * RR / 2 ** z, i0 = Math.floor((TAM[0] + g[0] * KM + RR) / T), j0 = Math.floor((RR - TAM[1] + g[1] * KM) / T), k = T / KM;
     for (let i = i0 - ban; i <= i0 + ban; i++) for (let j = j0 - ban; j <= j0 + ban; j++) {
@@ -41,11 +51,11 @@ export function taoCanh(box, K, o) {
 
   // ---- mặt bằng Rừng Hồng của chủ đầu tư, đặt đúng khu đất ----
   // góc ảnh theo thứ tự [trên trái, trên phải, dưới phải, dưới trái]
-  const lop = (u, [a, b, c, d], y, thu) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([d, c, b, a].flatMap(p => [p[0], y, p[1]]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 2, 1, 0, 3, 2]);
-    const m = new THREE.Mesh(g, bas({ map: anh(u), transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = thu; scene.add(m); return m };
-  const nho = innerWidth < 700, mT = lop(nho ? 'nen-tong-nho.webp?v=1' : 'nen-tong.webp?v=1', K.nenTong, -.9, -7); lop('nen-rf.webp?v=1', K.nenRF, -.6, -6);
-  const mN = lop(nho ? 'nen-tmb-nho.webp?v=1' : 'nen-tmb.webp?v=1', K.nen, 0, -5);
-  if (nho) setTimeout(() => { mN.material.map = anh('nen-tmb.webp?v=1'); mT.material.map = anh('nen-tong.webp?v=1'); can() }, 2500);
+  const lop = (u, [a, b, c, d], y, thu, nho) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([d, c, b, a].flatMap(p => [p[0], y, p[1]]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 2, 1, 0, 3, 2]);
+    const m = new THREE.Mesh(g, bas({ map: anh(u, nho), transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = thu; scene.add(m); return m };
+  lop('nen-tong-nho.webp?v=1', K.nenTong, -.9, -7);   // nền tổng thể vốn mờ, bản 1.500 px là đủ
+  lop('nen-rf.webp?v=1', K.nenRF, -.6, -6, 'nen-rf-nho.webp?v=1');
+  lop('nen-tmb.webp?v=1', K.nen, 0, -5, 'nen-tmb-nho.webp?v=1');
 
   // ---- các căn có mã ----
   const nen = { p: [], c: [], lo: [] }, tg = { p: [], uv: [] }, mai = { p: [], uv: [], c: [], lo: [] }, L = new Map(), dem = {};

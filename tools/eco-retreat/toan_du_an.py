@@ -102,6 +102,7 @@ x0,y0=np.floor(((np.array([[R.x0,R.y0]])*0)+0)[0]).astype(int)
 allpt=np.vstack([np.array(P) for s,P,l in polys]); a0=((allpt.min(0)-[R.x0,R.y0])*PT2PX-90).astype(int); a1=((allpt.max(0)-[R.x0,R.y0])*PT2PX+90).astype(int)
 a1[0]=min(a1[0]+420,Wi); a1[1]=min(a1[1]+260,H)                      # lấy thêm hồ Thiên Nga ở phía đông nam
 V['nenRF']=ghi('nen-rf.webp',(max(a0[0],0),max(a0[1],0),a1[0],a1[1]),min(2400,a1[0]-max(a0[0],0)),82)
+ghi('nen-rf-nho.webp',(max(a0[0],0),max(a0[1],0),a1[0],a1[1]),1200,76)   # bản nhỏ hiện trước, canh-3d.js nạp bản lớn sau
 V['khungTong']=[[round(float(x)),round(float(z))] for x,z in metpx(RANH)]
 json.dump(V,open(D+'vt.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(DL,open(D+'du-lieu.json','w'),ensure_ascii=False,separators=(',',':'))
 print('khu',[(k['id'],k['c']) for k in V['khu']]); print('đường',len(duong),'điểm',[x['t'] for x in diem if x.get('k')])

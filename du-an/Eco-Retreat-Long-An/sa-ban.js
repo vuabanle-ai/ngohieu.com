@@ -100,7 +100,7 @@ let thap = true; $('#bTh').onclick = () => { thap = !thap; S3?.thap(thap); $('#b
 $('#bDu').onclick = () => datKhu(''); $('#bDu').hidden = true;
 const h0 = decodeURIComponent(location.hash.slice(1)); if (KHU[h0]) khu = h0;
 the(); veBang(); veDong();
-try { const [M, K] = await Promise.all([import('./canh-3d.js?v=3'), tai('vt.json?v=2')]);
+try { const [M, K] = await Promise.all([import('./canh-3d.js?v=4'), tai('vt.json?v=2')]);
   S3 = M.taoCanh($('#g3'), K, { mau, gia: ma => !!(QH[ma]?.gia && QH[ma].tt !== 'ban'), nhan: ma => { const q = QH[ma]; return [ma, q?.gia && q.tt !== 'ban' ? gia(q.gia) : THEO.get(ma).d + ' m²'] }, onLo: ma => mo(ma),
     khu: id => CO_LO.has(id) ? demKhu(id) + ' căn · có mã từng căn' : KHU[id][3] || 'Bấm để xem', khuOn: () => khu, onKhu: id => datKhu(id) });
   if (khu) datKhu(khu);
