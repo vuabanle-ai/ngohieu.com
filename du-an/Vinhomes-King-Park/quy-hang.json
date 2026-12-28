@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:25 28/12/2026",
+ "updated": "11:32 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -551,6 +551,20 @@
     "vat": 492016651
    }
   },
+  "HT2-48": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7152674671,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7152674671,
+    "chua_vat": 6640397668,
+    "vat": 512277003
+   }
+  },
   "HT2-50": {
    "src": "ĐẤT VIỆT",
    "loai": "Liền kề",
@@ -671,6 +685,20 @@
     "tttd": 6985674839
    }
   },
+  "HT3-38": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 7222060503,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7222060503,
+    "chua_vat": 6703475698,
+    "vat": 518584805
+   }
+  },
   "HT3-41": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -695,6 +723,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6888000000
+   }
+  },
+  "HT3-48": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 7013310713,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7013310713,
+    "chua_vat": 6513703161,
+    "vat": 499607552
    }
   },
   "HT3-80": {
@@ -765,6 +807,20 @@
    },
    "sau_ud": true
   },
+  "HT4-59": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7632799189,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7632799189,
+    "chua_vat": 7076874503,
+    "vat": 555924686
+   }
+  },
   "HT4-75": {
    "src": "ATDHOMES",
    "loai": "Liền kề",
@@ -788,6 +844,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7557000000
+   }
+  },
+  "HT4-83": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 7556060168,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7556060168,
+    "chua_vat": 7007111756,
+    "vat": 548948412
    }
   },
   "HT4-95": {
@@ -1320,6 +1390,20 @@
     "vat": 645657112
    }
   },
+  "TD5-06": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6739507015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739507015,
+    "chua_vat": 6264790708,
+    "vat": 474716307
+   }
+  },
   "TD5-12": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -1440,6 +1524,34 @@
     "vat": 458102319
    }
   },
+  "TD6-32": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6682003028,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6682003028,
+    "chua_vat": 6212514356,
+    "vat": 469488672
+   }
+  },
+  "TD6-38": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6682003028,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6682003028,
+    "chua_vat": 6212514356,
+    "vat": 469488672
+   }
+  },
   "TD6-44": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -1529,6 +1641,20 @@
     "tttd": 6527528183,
     "chua_vat": 6072082679,
     "vat": 455445504
+   }
+  },
+  "TD7-32": {
+   "src": "FIVESTAR",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 278.2,
+   "tcbg": "Giãn xây",
+   "gia": 7912965607,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7912965607,
+    "chua_vat": 7359164476,
+    "vat": 553801131
    }
   },
   "TD7-33": {
@@ -2209,6 +2335,13 @@
    },
    "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT4-17": {
+   "src": "METALAND",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô"
   },
   "HT4-23": {
    "loai": "Liền kề",
