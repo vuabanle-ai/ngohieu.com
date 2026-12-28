@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:37 28/12/2026",
+ "updated": "10:47 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -569,6 +569,18 @@
    "tcbg": "Xây thô",
    "huong": "Tây Nam"
   },
+  "HT3-05": {
+   "src": "QCBEST",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 6978000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6978000000
+   }
+  },
   "HT3-08": {
    "src": "TANLONG",
    "loai": "Liền kề",
@@ -581,6 +593,18 @@
     "tttd": 7102574721,
     "chua_vat": 6594852260,
     "vat": 507722461
+   }
+  },
+  "HT3-14": {
+   "src": "QCBEST",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 243.5,
+   "tcbg": "Xây thô",
+   "gia": 9670000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9670000000
    }
   },
   "HT3-33": {
@@ -2009,20 +2033,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7144324680
-   },
-   "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
-  "HT3-05": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 6977324847,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6977324847
    },
    "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
