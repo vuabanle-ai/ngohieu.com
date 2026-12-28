@@ -1,25 +1,8 @@
 {
  "ver": 1,
- "updated": "11:38 28/12/2026",
+ "updated": "12:15 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
-  "DLTH-03": {
-   "src": "SSM",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 407.3,
-   "tcbg": "Xây thô",
-   "huong": "Đông",
-   "gia_tron": true,
-   "gia": 15038000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 15038000000,
-    "tts": 13930000000,
-    "vay18": 15574000000
-   },
-   "sau_ud": true
-  },
   "DLTH-101": {
    "src": "DATVIET",
    "loai": "Shophouse",
@@ -32,19 +15,6 @@
     "tttd": 13269872939,
     "chua_vat": 12325656537,
     "vat": 944216402
-   }
-  },
-  "DLTH-115": {
-   "src": "VHS",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 293.2,
-   "tcbg": "Giãn xây",
-   "gia_tron": true,
-   "gia": 9609000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9609000000
    }
   },
   "DLTH-117": {
@@ -75,34 +45,6 @@
     "vat": 944216402
    }
   },
-  "DLTH-131": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 296.7,
-   "tcbg": "Giãn xây",
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 9693000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9693000000
-   }
-  },
-  "DLTH-133": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 293.3,
-   "tcbg": "Giãn xây",
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 9911000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9911000000
-   }
-  },
   "DLTH-19": {
    "src": "TANLONG",
    "loai": "Shophouse",
@@ -115,19 +57,6 @@
     "tttd": 14998618704,
     "chua_vat": 13883446981,
     "vat": 1115171723
-   }
-  },
-  "DLTH-33": {
-   "src": "VHS",
-   "loai": "Shophouse",
-   "dt": 108.1,
-   "dtxd": 392.8,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 15180000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 15180000000
    }
   },
   "DLTH-41": {
@@ -167,23 +96,6 @@
    "bg": {
     "tttd": 14623000000
    }
-  },
-  "DLTH-51": {
-   "src": "SSM",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 407.3,
-   "tcbg": "Xây thô",
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 14220000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 14220000000,
-    "tts": 13171000000,
-    "vay18": 14727000000
-   },
-   "sau_ud": true
   },
   "DLTH-59": {
    "src": "VICTORY",
@@ -230,60 +142,6 @@
     "tttd": 14622869082,
     "chua_vat": 13541856415,
     "vat": 1081012667
-   }
-  },
-  "DLTH-73": {
-   "src": "VHS",
-   "loai": "Shophouse",
-   "dt": 108.1,
-   "dtxd": 407.3,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 14900000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 14900000000
-   }
-  },
-  "DLTH-75": {
-   "src": "MICC",
-   "loai": "Shophouse",
-   "dt": 179.5,
-   "dtxd": 595.5,
-   "tcbg": "Xây thô",
-   "gia": 23887235505,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 23887235505,
-    "chua_vat": 21715668641,
-    "vat": 2171566864
-   }
-  },
-  "DLTH-79": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Shophouse",
-   "dt": 153.9,
-   "dtxd": 532.3,
-   "tcbg": "Xây thô",
-   "huong": "Tây",
-   "gia_tron": true,
-   "gia": 20600000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 20600000000
-   }
-  },
-  "HT-06": {
-   "src": "VHS",
-   "loai": "Shophouse",
-   "dt": 91.5,
-   "dtxd": 425.3,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 12200000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12200000000
    }
   },
   "HT-30": {
@@ -393,33 +251,6 @@
     "vat": 511517913
    }
   },
-  "HT2-02": {
-   "src": "MICC",
-   "loai": "Liền kề",
-   "dt": 101.2,
-   "dtxd": 346.3,
-   "tcbg": "Xây thô",
-   "gia": 12937800050,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12937800050,
-    "chua_vat": 11761636409,
-    "vat": 1176163641
-   }
-  },
-  "HT2-04": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 7255000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7255000000
-   }
-  },
   "HT2-15": {
    "src": "JOYHOMES",
    "loai": "Liền kề",
@@ -454,32 +285,6 @@
    "tcbg": "Xây thô",
    "huong": "Tây Nam"
   },
-  "HT2-32": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 7055000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7055000000
-   }
-  },
-  "HT2-34": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 7152000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7152000000
-   }
-  },
   "HT2-39": {
    "src": "TANLONG",
    "loai": "Liền kề",
@@ -507,23 +312,6 @@
     "chua_vat": 6526534146,
     "vat": 500890651
    }
-  },
-  "HT2-43": {
-   "src": "SSM",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 6843000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 6843000000,
-    "tts": 6337000000,
-    "vay18": 7088000000
-   },
-   "sau_ud": true
   },
   "HT2-46": {
    "src": "FUTUREHOMES",
@@ -563,20 +351,6 @@
     "tttd": 7152674671,
     "chua_vat": 6640397668,
     "vat": 512277003
-   }
-  },
-  "HT2-50": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "huong": "Nam",
-   "gia_tron": true,
-   "gia": 7153000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7153000000
    }
   },
   "HT2-52": {
@@ -699,32 +473,6 @@
     "vat": 518584805
    }
   },
-  "HT3-41": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 6985000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6985000000
-   }
-  },
-  "HT3-43": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 6888000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6888000000
-   }
-  },
   "HT3-48": {
    "src": "FIVESTAR",
    "loai": "Liền kề",
@@ -737,20 +485,6 @@
     "tttd": 7013310713,
     "chua_vat": 6513703161,
     "vat": 499607552
-   }
-  },
-  "HT3-80": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "huong": "Nam",
-   "gia_tron": true,
-   "gia": 7103000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7103000000
    }
   },
   "HT3-88": {
@@ -776,36 +510,6 @@
      "gia": 7103000000
     }
    ]
-  },
-  "HT3-90": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 7102000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7102000000
-   }
-  },
-  "HT3-92": {
-   "src": "SSM",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "huong": "Nam",
-   "gia_tron": true,
-   "gia": 7027000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 7027000000,
-    "tts": 6507000000,
-    "vay18": 7278000000
-   },
-   "sau_ud": true
   },
   "HT4-59": {
    "src": "FIVESTAR",
@@ -845,53 +549,6 @@
     "tttd": 7556060168,
     "chua_vat": 7007111756,
     "vat": 548948412
-   }
-  },
-  "HT4-95": {
-   "src": "SSM",
-   "loai": "Liền kề",
-   "dt": 102.6,
-   "dtxd": 360.6,
-   "tcbg": "Xây thô",
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 12760000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 12760000000,
-    "tts": 11817000000,
-    "vay18": 13215000000
-   },
-   "sau_ud": true
-  },
-  "HT5-01": {
-   "src": "SSM",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 280.1,
-   "tcbg": "Xây thô",
-   "huong": "Tây",
-   "gia_tron": true,
-   "gia": 9026000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 9026000000,
-    "tts": 8359000000,
-    "vay18": 9348000000
-   },
-   "sau_ud": true
-  },
-  "HT5-47": {
-   "src": "VHS",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 290.6,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 9058000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9058000000
    }
   },
   "HT5-57": {
@@ -936,67 +593,6 @@
     "vat": 659440621
    }
   },
-  "HT5-67": {
-   "src": "SSM",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 280.1,
-   "tcbg": "Xây thô",
-   "huong": "Tây",
-   "gia_tron": true,
-   "gia": 9016000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 9016000000,
-    "tts": 8350000000,
-    "vay18": 9338000000
-   },
-   "sau_ud": true
-  },
-  "HT6-01": {
-   "src": "SSM",
-   "loai": "Liền kề",
-   "dt": 96.0,
-   "dtxd": 377.3,
-   "tcbg": "Xây thô",
-   "huong": "Tây",
-   "gia_tron": true,
-   "gia": 11318000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 11318000000,
-    "tts": 10481000000,
-    "vay18": 11723000000
-   },
-   "sau_ud": true
-  },
-  "HT6-12": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 108.0,
-   "dtxd": 289.8,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 11400000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 11400000000
-   }
-  },
-  "HT6-30": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Liền kề",
-   "dt": 72.0,
-   "dtxd": 280.1,
-   "tcbg": "Xây thô",
-   "huong": "Đông",
-   "gia_tron": true,
-   "gia": 8607000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8607000000
-   }
-  },
   "HT6-37": {
    "src": "TANLONG",
    "loai": "Liền kề",
@@ -1009,19 +605,6 @@
     "tttd": 12202945533,
     "chua_vat": 11321001050,
     "vat": 881944483
-   }
-  },
-  "HT6-39": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 83.8,
-   "dtxd": 279.2,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 10130000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 10130000000
    }
   },
   "HT6-41": {
@@ -1064,23 +647,6 @@
     "vat": 869212855
    }
   },
-  "HT7-36": {
-   "src": "SSM",
-   "loai": "Liền kề",
-   "dt": 108.0,
-   "dtxd": 390.4,
-   "tcbg": "Xây thô",
-   "huong": "Đông",
-   "gia_tron": true,
-   "gia": 12446000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 12446000000,
-    "tts": 11525000000,
-    "vay18": 12891000000
-   },
-   "sau_ud": true
-  },
   "HT8-03": {
    "src": "HDHOMES",
    "loai": "Liền kề",
@@ -1109,29 +675,6 @@
     "vat": 784417370
    }
   },
-  "LV16-21": {
-   "src": "MICC",
-   "loai": "Biệt thự song lập",
-   "dt": 166.6,
-   "tcbg": "Giãn xây",
-   "dtxd": 350.0,
-   "gia": 21730000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 21730000000
-   }
-  },
-  "LV17-18": {
-   "src": "SSM",
-   "loai": "Biệt thự đơn lập",
-   "dt": 311.1,
-   "tcbg": "Giãn xây",
-   "gia": 37228000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 37228000000
-   }
-  },
   "LV2-01": {
    "src": "TANLONG",
    "loai": "Biệt thự song lập",
@@ -1142,23 +685,6 @@
    "bg": {
     "tttd": 17000000000
    }
-  },
-  "LV21-16": {
-   "src": "SSM",
-   "loai": "Biệt thự đơn lập",
-   "dt": 294.6,
-   "tcbg": "Giãn xây",
-   "huong": "Tây Nam",
-   "dtxd": 551.7,
-   "gia_tron": true,
-   "gia": 31846000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 31846000000,
-    "tts": 29870000000,
-    "vay18": 32801000000
-   },
-   "sau_ud": true
   },
   "TD10-20": {
    "src": "TANLONG",
@@ -1200,30 +726,6 @@
     "tttd": 7473276336
    }
   },
-  "TD10-58": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "huong": "Đông",
-   "gia_tron": true,
-   "gia": 7453000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7453000000
-   }
-  },
-  "TD10-60": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "huong": "Đông",
-   "gia_tron": true,
-   "gia": 7453000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7453000000
-   }
-  },
   "TD10-82": {
    "src": "JOYHOMES",
    "loai": "Shophouse",
@@ -1235,48 +737,6 @@
     "tttd": 7675590134,
     "chua_vat": 7115775362,
     "vat": 559814772
-   }
-  },
-  "TD4-07": {
-   "src": "SSM",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "tcbg": "Giãn xây",
-   "huong": "Bắc",
-   "dtxd": 242.7,
-   "gia_tron": true,
-   "gia": 7279000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 7279000000,
-    "tts": 6910000000,
-    "vay18": 7458000000
-   },
-   "sau_ud": true
-  },
-  "TD4-08": {
-   "src": "VHS",
-   "loai": "Shophouse",
-   "dt": 74.0,
-   "dtxd": 294.2,
-   "tcbg": "Giãn xây",
-   "gia_tron": true,
-   "gia": 9216000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9216000000
-   }
-  },
-  "TD4-11": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 7237000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7237000000
    }
   },
   "TD4-34": {
@@ -1321,73 +781,6 @@
     "vat": 474716307
    }
   },
-  "TD5-12": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia_tron": true,
-   "gia": 6739000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6739000000
-   }
-  },
-  "TD5-14": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia_tron": true,
-   "gia": 6739000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6739000000
-   }
-  },
-  "TD5-16": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "gia_tron": true,
-   "gia": 6694000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6694000000
-   }
-  },
-  "TD5-19": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Liền kề",
-   "dt": 90.1,
-   "dtxd": 234.7,
-   "tcbg": "Giãn xây",
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 8592000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8592000000
-   }
-  },
-  "TD5-21": {
-   "src": "ĐẤT VIỆT",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "huong": "Bắc",
-   "gia_tron": true,
-   "gia": 6557000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6557000000
-   }
-  },
   "TD5-55": {
    "src": "FUTUREHOMES",
    "loai": "Liền kề",
@@ -1398,19 +791,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6614257141
-   }
-  },
-  "TD6-15": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "gia_tron": true,
-   "gia": 6556000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6556000000
    }
   },
   "TD6-18": {
@@ -1637,19 +1017,6 @@
     "vat": 940761263
    }
   },
-  "TD9-04": {
-   "src": "VHS",
-   "loai": "Liền kề",
-   "dt": 88.0,
-   "dtxd": 315.2,
-   "tcbg": "Giãn xây",
-   "gia_tron": true,
-   "gia": 10730000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 10730000000
-   }
-  },
   "TD9-11": {
    "src": "JOYHOMES",
    "loai": "Shophouse",
@@ -1663,23 +1030,6 @@
     "chua_vat": 6547057058,
     "vat": 502942942
    }
-  },
-  "TD9-13": {
-   "src": "SSM",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 247.4,
-   "tcbg": "Giãn xây",
-   "huong": "Tây",
-   "gia_tron": true,
-   "gia": 6932000000,
-   "chua_kpbt": false,
-   "bg": {
-    "tttd": 6932000000,
-    "tts": 6592000000,
-    "vay18": 7097000000
-   },
-   "sau_ud": true
   },
   "TD9-15": {
    "src": "PHUGIA",
@@ -1926,19 +1276,6 @@
     "tttd": 10037000000
    }
   },
-  "HT4-77": {
-   "src": "JH",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 7557000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7557000000
-   }
-  },
   "HT5-37": {
    "src": "VICTORY",
    "loai": "Shophouse",
@@ -1974,20 +1311,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9060000000
-   }
-  },
-  "HT5-51": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 289.9,
-   "tcbg": "Xây thô",
-   "gia": 11970060515,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 11970060515,
-    "chua_vat": 11130212264,
-    "vat": 839848251
    }
   },
   "HT5-65": {
@@ -2063,48 +1386,6 @@
     "tttd": 7520000000
    }
   },
-  "TD10-44": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 244.1,
-   "tcbg": "Giãn xây",
-   "gia": 7697338126,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7697338126,
-    "chua_vat": 7135546264,
-    "vat": 561791862
-   }
-  },
-  "TD10-46": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "tcbg": "Giãn xây",
-   "dtxd": 242.5,
-   "gia": 7682026126,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7682026126,
-    "chua_vat": 7121626264,
-    "vat": 560399862
-   }
-  },
-  "TD10-48": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "tcbg": "Giãn xây",
-   "dtxd": 242.5,
-   "gia": 7473276336,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7473276336,
-    "chua_vat": 6931853727,
-    "vat": 541422609
-   }
-  },
   "TD10-76": {
    "src": "VICTORY",
    "loai": "Shophouse",
@@ -2114,20 +1395,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7542000000
-   }
-  },
-  "TD4-01": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 115.0,
-   "tcbg": "Giãn xây",
-   "dtxd": 449.5,
-   "gia": 15645003353,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 15645003353,
-    "chua_vat": 14222730321,
-    "vat": 1422273032
    }
   },
   "TD6-13": {
@@ -2621,406 +1888,6 @@
   }
  },
  "an": [
-  {
-   "ten": "HT4-6x",
-   "lo": [
-    "HT4-61",
-    "HT4-67",
-    "HT4-69"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "243,9",
-   "gia": 7632000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 2
-  },
-  {
-   "ten": "HT2-5x",
-   "lo": [
-    "HT2-50",
-    "HT2-51",
-    "HT2-58",
-    "HT2-59"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "243,9",
-   "gia": 7215000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "LV16-2x",
-   "lo": [
-    "LV16-23",
-    "LV16-25",
-    "LV16-27",
-    "LV16-29"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "166,5",
-   "dtxd": "351,4",
-   "gia": 21150000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "LV5-0x",
-   "lo": [
-    "LV5-01",
-    "LV5-03",
-    "LV5-05",
-    "LV5-07"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "198",
-   "dtxd": "405,5",
-   "gia": 19780000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "LV4-0x",
-   "lo": [
-    "LV4-01",
-    "LV4-03",
-    "LV4-05",
-    "LV4-07",
-    "LV4-09"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "162",
-   "dtxd": "351,4",
-   "gia": 16390000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "LV14-0x",
-   "lo": [],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "227,6",
-   "dtxd": "436,8",
-   "gia": 28460000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "DLTH-11x",
-   "lo": [
-    "DLTH-117",
-    "DLTH-119"
-   ],
-   "src": "VHS",
-   "tcbg": "Giãn xây",
-   "dt": "72",
-   "dtxd": "291,5",
-   "gia": 9593000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT2-0x",
-   "lo": [
-    "HT2-03",
-    "HT2-09"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "233,7",
-   "gia": 7255000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT-0x",
-   "lo": [
-    "HT-04",
-    "HT-08"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "91,5",
-   "dtxd": "425,3",
-   "gia": 12200000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT2-7x",
-   "lo": [
-    "HT2-70",
-    "HT2-76",
-    "HT2-78",
-    "HT2-79"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "243,9",
-   "gia": 7144000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "HT2-6x",
-   "lo": [
-    "HT2-60",
-    "HT2-61",
-    "HT2-67",
-    "HT2-68",
-    "HT2-69"
-   ],
-   "src": "VHS",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "243,9",
-   "gia": 7144000000,
-   "gia_tron": true,
-   "ngay": "26/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "TD5-1x",
-   "lo": [
-    "TD5-10",
-    "TD5-16"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "231,8",
-   "huong": "Nam",
-   "gia": 6547000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 6223000000,
-   "vay18": 6703000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "6-0"
-  },
-  {
-   "ten": "TD6-1x",
-   "lo": [
-    "TD6-10",
-    "TD6-16"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "231,8",
-   "huong": "Nam",
-   "gia": 6547000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 6223000000,
-   "vay18": 6703000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "6-0"
-  },
-  {
-   "ten": "TD10-4x",
-   "lo": [
-    "TD10-40",
-    "TD10-46"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "244",
-   "huong": "Đông",
-   "gia": 7333000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 6961000000,
-   "vay18": 7513000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "6-0"
-  },
-  {
-   "ten": "TD10-1x",
-   "lo": [
-    "TD10-16",
-    "TD10-18"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "96",
-   "dtxd": "254",
-   "huong": "Đông",
-   "gia": 10187000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 9609000000,
-   "vay18": 10466000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "4-8"
-  },
-  {
-   "ten": "TD6-2x",
-   "lo": [
-    "TD6-24",
-    "TD6-26"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "236,5",
-   "huong": "Nam",
-   "gia": 6580000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 6257000000,
-   "vay18": 6736000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "2-6"
-  },
-  {
-   "ten": "HT6-3x",
-   "lo": [
-    "HT6-34",
-    "HT6-38"
-   ],
-   "src": "SSM",
-   "tcbg": "Xây thô",
-   "dt": "72",
-   "dtxd": "290,4",
-   "huong": "Đông",
-   "gia": 8751000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 8105000000,
-   "vay18": 9064000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "4-8"
-  },
-  {
-   "ten": "HT5-1x",
-   "lo": [
-    "HT5-17",
-    "HT5-19"
-   ],
-   "src": "SSM",
-   "tcbg": "Xây thô",
-   "dt": "72",
-   "dtxd": "280,1",
-   "huong": "Tây",
-   "gia": 8753000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 8106000000,
-   "vay18": 9066000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "5-9"
-  },
-  {
-   "ten": "HT3-2x",
-   "lo": [
-    "HT3-23",
-    "HT3-25"
-   ],
-   "src": "SSM",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "243,9",
-   "huong": "Bắc",
-   "gia": 6781000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 6279000000,
-   "vay18": 7024000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "1-5"
-  },
-  {
-   "ten": "HT10-0x",
-   "lo": [
-    "HT10-03",
-    "HT10-05",
-    "HT10-07"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "75",
-   "dtxd": "298,3",
-   "huong": "Tây Bắc",
-   "gia": 8468000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 8049000000,
-   "vay18": 8671000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "7-3"
-  },
-  {
-   "ten": "LV3-0x",
-   "lo": [
-    "LV3-01",
-    "LV3-03",
-    "LV3-05"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "162",
-   "dtxd": "351,4",
-   "huong": "Tây Bắc",
-   "gia": 16159000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 15204000000,
-   "vay18": 16621000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "1-5"
-  },
-  {
-   "ten": "LV3-0x",
-   "lo": [
-    "LV3-02",
-    "LV3-04",
-    "LV3-06"
-   ],
-   "src": "SSM",
-   "tcbg": "Giãn xây",
-   "dt": "162",
-   "dtxd": "351,4",
-   "huong": "Đông Nam",
-   "gia": 16717000000,
-   "gia_tron": true,
-   "sau_ud": true,
-   "tts": 15722000000,
-   "vay18": 17198000000,
-   "ngay": "26/12/2026",
-   "n": 1,
-   "ma_an": "2-6"
-  },
   {
    "ten": "HT3-6x",
    "lo": [
