@@ -23,11 +23,12 @@ const VN = n => n.toLocaleString('vi-VN');
 const ty = n => (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ';
 
 try { await Promise.race([document.fonts.load('800 25px "Be Vietnam Pro"'), new Promise(r => setTimeout(r, 2500))]) } catch (_) {}
-const [data, quy, TSO] = await Promise.all([
+const [data, quy, TSO, KTHUOC] = await Promise.all([
   fetch(`lots-${KHU}.json?v=23`).then(r => r.json()),
   fetch('quy-hang.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   // thông số diện tích CĐT 25/12/2026 (HT A, Thời Đại đợt 1): [đợt, hình thức, DT đất, tổng DT sàn, DTXD tầng 1..5, tổng DTXD], chép đúng số in
-  fetch('thong-so.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  fetch('thong-so.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch('kich-thuoc.json?v=1').then(r => r.ok ? r.json() : []).catch(() => [])
 ]);
 const W = data.meta.w, H = data.meta.h;
 const AVL = quy.available || {}, SOLD = quy.sold || {}, CHK = quy.check || {};
@@ -586,7 +587,7 @@ const AN = (quy.an || []).map(a => ({ n: 1, ...a, ds: a.lo.map(c => byCode.get(c
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: mo < 1 ? 0x22c55e : 0x0b9f4a, opacity: mo, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = mo < 1 ? 2 : 3; m.userData.phang = phang; m.visible = false; scene.add(m); anVien.push(m) } }
 // ---------- biển giá nổi trên căn (như sa bàn Phố Hiến): nền trắng, viền đỏ, số giá to ----------
 const JH = new Set(['JH', 'JOYHOMES']), laJH = q => !!q && [q, ...(q.offers || [])].some(o => JH.has(o.src));   // quỹ F1 của anh Hiếu: ô giá nền đỏ, chữ trắng (28/12/2026); không ghi tên ra trang
-const badges = [];
+const badges = [], GW = 350, BR = 4.7, BC = BR * 136 / GW;   // ô giá ở mặt bằng 2D: 4,7 m × 1,8 m, vừa căn 5 m
 { const stickR = new THREE.MeshBasicMaterial({ color: 0xd7261e }), stickY = new THREE.MeshBasicMaterial({ color: 0xf2b705 });
   const stickG = new THREE.CylinderGeometry(.35, .35, 1, 6);
   for (const { L, a } of [...lots.map(L => ({ L })), ...AN.filter(a => a.m).map(a => ({ L: a.m, a }))]) {
@@ -594,8 +595,8 @@ const badges = [];
     if (!gia || (!a && SOLD[L.code])) continue;
     const chk = !a && !AVL[L.code], jh = !chk && laJH(a || q), cn = document.createElement('canvas'); const g = cn.getContext('2d');
     const t = (gia / 1e9).toFixed(2).replace('.', ',') + (a?.n > 1 ? ' ×' + a.n : '');
-    // khung ôm sát chữ số, không chừa khoảng trống hai đầu (anh Hiếu yêu cầu 27/12/2026)
-    const F = '800 118px "Be Vietnam Pro",Arial,sans-serif'; g.font = F; cn.width = Math.ceil(g.measureText(t).width) + 60; cn.height = 136; g.font = F;
+    // mọi ô giá cùng một cỡ khung, cỡ chữ (anh Hiếu yêu cầu 28/12/2026)
+    cn.width = GW; cn.height = 136; let px = 112; const F = () => '800 ' + px + 'px "Be Vietnam Pro",Arial,sans-serif'; g.font = F(); while (g.measureText(t).width > GW - 44 && px > 40) { px -= 2; g.font = F() }
     g.fillStyle = chk ? '#fff6cc' : jh ? '#d7261e' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 12;
     g.beginPath(); g.roundRect(7, 7, cn.width - 14, 122, 44); g.fill(); g.stroke();
     g.fillStyle = chk ? '#8a6a00' : jh ? '#fff' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, cn.width / 2, 74);
@@ -607,7 +608,31 @@ const badges = [];
   }
 }
 let locTap = null; const locVien = [], maO = b => b.a ? b.a.ma : b.L.code, khopO = b => locTap && locTap.has(maO(b)) ? 1 : 0;
+// ô giá dán sát mép trước căn, không chừa khoảng trống; cụm căn giấu số thì sát viền xanh
+function viTriGia(b) { if (b.p2) return b.p2; const mt = matTien(b.L), f = mt.f, nua = (Math.abs(f.x) * BR + Math.abs(f.z) * BC) / 2, k = f.sau + (b.a ? .75 : .12) + nua, ng = (Math.abs(f.z) * BR + Math.abs(f.x) * BC) / 2;
+  const l = b.a ? -(b.o.cx - mt.cx) * f.z + (b.o.cz - mt.cz) * f.x : mt.t1 - mt.t0 > 2 * ng ? Math.max(mt.t0 + ng, Math.min(mt.t1 - ng, mt.lech)) : mt.lech;
+  return b.p2 = { x: mt.cx + f.x * k - f.z * l, z: mt.cz + f.z * k + f.x * l, f } }
+// ô xanh kích thước in trong ảnh nền mà bị ô giá đè: che chỗ cũ bằng màu vỉa hè, vẽ lại ngay phía ngoài ô giá
+const kichDoi = [];
+function doiKichThuoc() {
+  const G = badges.filter(b => b.a || !SOLD[b.L.code]).map(viTriGia), kho = new Map();
+  const de = (x, z, w, c, s, g) => { const a = w / 2 + .1, h = 1.2, dx = g.x - x, dz = g.z - z, A = BR / 2, B = BC / 2;   // hai hình chữ nhật có chạm nhau không (trục tách)
+    return Math.abs(dx) < A + Math.abs(c) * a + Math.abs(s) * h && Math.abs(dz) < B + Math.abs(s) * a + Math.abs(c) * h && Math.abs(dx * c + dz * s) < a + A * Math.abs(c) + B * Math.abs(s) && Math.abs(-dx * s + dz * c) < h + A * Math.abs(s) + B * Math.abs(c) };
+  const tam = (w, h, x, y, z, g, m, o) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2), m); q.rotation.y = -g; q.position.set(x, y, z); q.renderOrder = o; scene.add(q); kichDoi.push(q) };
+  const che = new THREE.MeshBasicMaterial({ color: 0xfcf3ea, depthTest: false, depthWrite: false, transparent: true });
+  for (const [t, mx, mz, do_, w] of KTHUOC) { const x = X(mx), z = Z(mz), g = do_ * Math.PI / 180, c = Math.cos(g), s = Math.sin(g), gan = G.filter(p => Math.abs(p.x - x) < 24 && Math.abs(p.z - z) < 24), d = gan.find(p => de(x, z, w, c, s, p)); if (!d) continue;
+    let k = 0, mx2 = 0, mz2 = 0;
+    if (Math.abs(d.f.x) > .7) {   // dãy quay ngang: dời ra ngoài sẽ đè tên đường, nên trượt dọc dãy sang căn bên cùng diện tích nếu còn chỗ
+      const lo = (a, b) => lots.find(L => Math.abs(L.cx - a) < 25 && Math.abs(L.cz - b) < 25 && trongLo(L.poly.map(([u, v]) => [X(u), Z(v)]), a - d.f.x * 5, b - d.f.z * 5)), L0 = lo(x, z);
+      for (let i = 2; L0 && i < 40 && !mx2 && !mz2; i++) for (const e of [i * .5, -i * .5]) { const a = x - d.f.z * e, b = z + d.f.x * e, L = lo(a, b); if (L && L.pre === L0.pre && L.dt === L0.dt && !gan.some(p => de(a, b, w, c, s, p)) && !KTHUOC.some(q => q[1] !== mx && Math.hypot(X(q[1]) - a, Z(q[2]) - b) < (q[4] + w) / 2 + .3)) { mx2 = a - x; mz2 = b - z; break } } }
+    if (!mx2 && !mz2) while (k < 9 && gan.some(p => de(x + d.f.x * k, z + d.f.z * k, w, c, s, p))) k += .1;
+    if (!kho.has(t)) { const cn = document.createElement('canvas'), v = cn.getContext('2d'); cn.width = Math.round(w / 2.2 * 86); cn.height = 86; v.fillStyle = '#006ec8'; v.beginPath(); v.roundRect(0, 0, cn.width, 86, 16); v.fill(); v.fillStyle = '#fff'; v.font = '700 72px Inter,"Be Vietnam Pro",Arial,sans-serif'; v.textAlign = 'center'; v.textBaseline = 'middle'; v.fillText(t.replace('x', '×'), cn.width / 2, 47, cn.width - 24);
+      const tx = new THREE.CanvasTexture(cn); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; kho.set(t, new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false })) }
+    tam(w + .3, 2.5, x, .45, z, g, che, 1); tam(w, 2.2, x + d.f.x * k + mx2, .5, z + d.f.z * k + mz2, g, kho.get(t), 4) }
+}
 function placeBadges() {
+  if (FLAT && !kichDoi.length && badges.length) doiKichThuoc();
+  for (const m of kichDoi) m.visible = FLAT;
   const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1);
   const w = Math.max(14, Math.min(170, (d < 700 ? d : Math.sqrt(700 * d)) * .045)), h = w * 136 / 512, lift = FLAT ? 1 : Math.max(8, w * .35);
   const show = d < 6500;
@@ -616,10 +641,9 @@ function placeBadges() {
     const vis = show && (b.a || !SOLD[b.L.code]); b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
     let to = khopO(b) ? 1.3 : 1, bw = w * b.kw * to, bh = h * to, mt = null;
-    if (FLAT) { mt = matTien(b.L); const s = Math.min(1, mt.rong * .94 / (Math.abs(mt.f.z) * bw + Math.abs(mt.f.x) * bh), Math.max(5.4, mt.rong * .6) / (Math.abs(mt.f.x) * bw + Math.abs(mt.f.z) * bh)); bw *= s; bh *= s }   // ô giá nằm gọn trong bề rộng mặt tiền căn, không lấn sang căn bên (anh Hiếu 28/12/2026)
+    if (FLAT) { bw = BR; bh = BC }   // bằng nhau hết, gọn trong mặt tiền căn 5 m, không lấn sang căn bên (anh Hiếu 28/12/2026)
     b.sp.scale.set(bw, bh, 1); b.sp.center.set(.5, FLAT ? .5 : 0);
-    if (FLAT) { const f = mt.f, k = f.sau + 3 + (Math.abs(f.x) * bw + Math.abs(f.z) * bh) / 2, l = b.a ? 0 : mt.lech, cx = b.a ? b.o.cx : mt.cx, cz = b.a ? b.o.cz : mt.cz;   // ngay trước lô, sau ô kích thước in trên vỉa hè
-      b.sp.position.set(cx + f.x * k - f.z * l, .8, cz + f.z * k + f.x * l) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
+    if (FLAT) { const p = viTriGia(b); b.sp.position.set(p.x, .8, p.z) } else b.sp.position.set(b.o.cx, b.L.h + lift, b.o.cz);
     b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.o.cx, b.L.h + lift / 2, b.o.cz);
   }
   if (locTap) badges.sort((a, b) => khopO(b) - khopO(a));   // căn khớp lọc: ô giá to hơn, được giữ chỗ trước
@@ -720,7 +744,7 @@ function matTien(c) { if (c._tien) return c._tien; const g = matTruoc(c), T = tr
   const gan = lots.filter(L => L !== c && Math.abs(L.cx - c.cx) < 40 && Math.abs(L.cz - c.cz) < 40).map(L => L.poly.map(([x, z]) => [X(x), Z(z)]));   // phía đó là lô khác thì quay sang phía có đường
   for (const [a, b] of [[f.x, f.z], [-f.x, -f.z], [-f.z, f.x], [f.z, -f.x]]) { const k = Math.max(...P.map(p => p[0] * a + p[1] * b)) + 4; if (!gan.some(q => trongLo(q, T.cx + a * k, T.cz + b * k))) { f.x = a; f.z = b; break } }
   f.sau = Math.max(...P.map(s)); let e = P.filter(p => s(p) > f.sau - 1).map(t), a = Math.min(...e), b = Math.max(...e); if (b - a < 4) { e = P.map(t); a = Math.min(...e); b = Math.max(...e) }
-  return c._tien = { f, cx: T.cx, cz: T.cz, rong: b - a, lech: (a + b) / 2 } }
+  const tt = P.map(t); return c._tien = { f, t0: Math.min(...tt), t1: Math.max(...tt), cx: T.cx, cz: T.cz, rong: b - a, lech: (a + b) / 2 } }
 function matTruoc(c) { if (c._mt) return c._mt; const ax = c.ax, nb = lots.filter(L => L.pre !== c.pre && Math.abs(L.cx - c.cx) < 25 && Math.abs(L.cz - c.cz) < 25 && Math.hypot(L.cx - c.cx, L.cz - c.cz) < 25);
   let sg = 1; if (nb.length) { const mx = nb.reduce((s, L) => s + L.cx, 0) / nb.length, mz = nb.reduce((s, L) => s + L.cz, 0) / nb.length; sg = (c.cx - mx) * ax.ux + (c.cz - mz) * ax.uz >= 0 ? 1 : -1 }
   if (!nb.length && c.pre === 'LV17') sg = -1;   // dãy một mặt đường: mặt trước quay ra đường Lam Viên 17, không phải phía vườn
