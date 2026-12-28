@@ -17,7 +17,6 @@ V = json.load(open(D + 'vt.json')); DL = json.load(open(D + 'du-lieu.json'))
 TAM = V['tam']; KM = 1 / math.cos(math.radians(V['lat']))
 # khung ảnh nền 5000 x 2808 trên trang PDF "TMB Rừng Thông + Rừng Bách" (toan_du_an.py: R, PT2PX)
 R0 = (-1155.97, -499.27); PT2PX = 5000 / (2230.74 + 1155.97)
-S = math.hypot(M[0, 0], M[0, 1]) * PT2PX / ppm / KM          # mét trên một điểm trang (khoảng 0,99)
 
 
 def met(pt):                                               # điểm trang PDF RT+RB -> mét quanh TAM (x đông, z nam)
@@ -28,8 +27,8 @@ def met(pt):                                               # điểm trang PDF R
 cr = lambda a, b: a[0] * b[1] - a[1] * b[0]
 
 
-def hinh(P, A):
-    """P: tâm nhãn (điểm trang), A: diện tích m². Trả về 4 góc từng lô (điểm trang) và trục dãy."""
+def hinh(P, A, S):
+    """P: tâm nhãn (điểm trang), A: diện tích m², S: mét thật trên một điểm trang (theo kích thước in trên bản vẽ). Trả về 4 góc từng lô (điểm trang) và trục dãy."""
     N = len(P); tr = cKDTree(P); nb = [[] for _ in range(N)]; U = np.zeros((N, 2))
     for i in range(N):
         d, j = tr.query(P[i], k=min(7, N)); j = [b for a, b in zip(d[1:], j[1:]) if a < 15]
@@ -74,28 +73,30 @@ def doc(ten):
         if ':' not in l or l.startswith('#'): continue
         p, r = l.strip().split(':')
         for t in r.split(';'):
-            n, a, y, x = t.split(','); L.append((p + '-' + n, a, float(x) / 2, float(y) / 2))
+            f = t.split(','); L.append((p + '-' + f[0], f[1], float(f[3]) / 2, float(f[2]) / 2, f[4] if len(f) > 4 else ''))
     return L
 
 
-def them(ten, doi, khu, loai, duong, ghi):
-    """doi: (dx, dy) cộng vào điểm trang của nguồn để ra điểm trang PDF RT+RB; khu(mã, x, y) -> id phân khu; loai(mã, khu) -> mã dòng sản phẩm."""
-    L = doc(ten); P = np.array([(x, y) for _, _, x, y in L]); A = np.array([float(a) for _, a, _, _ in L])
-    G, U = hinh(P, A); lo = []
-    for (m, a, x, y), g, u in zip(L, G, U):
-        k = khu(m, x, y); pm = met(g + doi); c = pm.mean(0); w = np.linalg.norm(pm[1] - pm[0]); kw = .84 if w < 9 else .72; kd = .56
+def them(ten, s, ra_met, khu, loai, duong, ghi):
+    """s: mét thật / điểm trang; ra_met(điểm trang) -> mét trên sa bàn; khu(mã, x, y) -> id phân khu; loai(mã, khu, cột 5 của tệp) -> mã dòng sản phẩm."""
+    L = doc(ten); P = np.array([(x[2], x[3]) for x in L]); A = np.array([float(x[1]) for x in L])
+    G, U = hinh(P, A, s); lo = []
+    for (m, a, x, y, lt), g, u in zip(L, G, U):
+        k = khu(m, x, y); pm = ra_met(g); c = pm.mean(0); w = np.linalg.norm(pm[1] - pm[0]); kw = .84 if w < 9 else .72; kd = .56
         n = [c + (q - c) * [1, 1] for q in pm]; ux = (pm[1] - pm[0]) / 2; vx = (pm[3] - pm[0]) / 2
         n = [c - ux * kw - vx * kd, c + ux * kw - vx * kd, c + ux * kw + vx * kd, c - ux * kw + vx * kd]
         r2 = lambda q: [round(float(q[0]), 2), round(float(q[1]), 2)]
         d = a.replace('.', ',')
-        lo.append((dict(m=m, l=loai(m, k), k=k, p=[r2(q) for q in pm], n=[r2(q) for q in n], c=r2(c)), dict(m=m, l=loai(m, k), k=k, d=d, r=duong(m), g=ghi)))
+        lv = loai(m, k, lt); dl = dict(m=m, l=lv[:3] if lv[3:] else lv, k=k, d=d, r=duong(m), g=ghi)
+        if lv[3:]: dl['x'] = 1                                   # căn góc hoặc cạnh xẻ khe (màu XK/GÓC trên chú thích)
+        lo.append((dict(m=m, l=dl['l'], k=k, p=[r2(q) for q in pm], n=[r2(q) for q in n], c=r2(c)), dl))
     return lo
 
 
 # ---------- Home Retreat (TMB ECO RETREAT FINAL.pdf, Drive "9. HOME RETREAT"): 1.200 lô Mùa Xuân, Mùa Hạ, Mùa Thu
 # Trang này cùng tỉ lệ với PDF RT+RB, chỉ lệch gốc: khớp mép đầu các nhãn tên đường in ở cả hai bản (Mùa Thu 1 - 10, Đại lộ Mùa Thu), sai khoảng 1 pt.
 # Lớp chữ ghép sai hộp 2 nhãn (MH1-19 / MH-46A, đã gỡ tay theo vị trí các lô cùng dãy); MT3-174 in "131.3" và "m2" rời nhau; MT-46A bản vẽ in "180.m2".
-HR_DOI = (-886.4, -398.5)
+HR_DOI = (-886.4, -398.5); HR_S = 1.0163       # 1 pt = 1,0163 m theo kích thước in (lô 5 m cách nhau 4,92 pt; DT lô vector Retreat Forest); sa bàn đặt theo vệ tinh ra 0,99 m/pt
 def hr_khu(m, x, y):
     p = re.match(r'[A-Z]+', m).group()
     if p == 'MX': return 'xuan'
@@ -106,7 +107,15 @@ HR_LOAI = {'xuan': 'hx', 'ha': 'hh', 'thu': 'ht'}
 def hr_duong(m):
     a, n = re.match(r'([A-Z]+)(\d*)', m).groups(); t = {'MX': 'Mùa Xuân', 'MH': 'Mùa Hạ', 'MT': 'Mùa Thu'}.get(a)
     return 'Đại lộ Vịnh Đảo' if a == 'VD' else ('Đường ' + t + ' ' + n if n else 'Đại lộ ' + t)
-NGUON = [('home-retreat-lo.txt', HR_DOI, hr_khu, lambda m, k: HR_LOAI[k], hr_duong, 'hr')]
+# ---------- Rừng Phượng (260910 - TMB Rừng Phượng_1.pdf): 325 lô. Trang 1155 x 700 pt, 1 pt = 0,83 m theo kích thước in (lô 9,0 m cách nhau 10,8 pt, lô 6 m cách 7,25 pt).
+# Phép đặt: ảnh trang (chụp trình xem Drive ở 200%) khớp SIFT với mặt bằng Rừng Hồng đã có toạ độ (tmb.png của dung.py), 56 điểm, lệch dưới 1 px; lô Rừng Hồng vẽ ngược lên ảnh trang trùng nhà trong phối cảnh.
+# Cột 5 của tệp = dòng sản phẩm đọc theo MÀU lô trên ảnh trang, so với ô màu chú thích (tools/eco-retreat/mau_lo.py); thêm "x" = màu XK/GÓC.
+RP_T = np.array(json.load(open(T + 'khop-rung-phuong.json'))['T'])
+def rp_duong(m):
+    a, n = re.match(r'([A-Z]+)(\d*)', m).groups()
+    return {'HP': 'Hoa Phượng ' + n, 'TN': 'Hồ Thiên Nga ' + n, 'QT': 'Quảng Trường ' + n if n else 'Đại lộ Quảng Trường'}[a]
+NGUON = [('home-retreat-lo.txt', HR_S, lambda g: met(g + HR_DOI), hr_khu, lambda m, k, lt: HR_LOAI[k], hr_duong, 'hr'),
+         ('rung-phuong-lo.txt', .83, lambda g: np.c_[g, np.ones(len(g))] @ RP_T.T, lambda m, x, y: 'rp', lambda m, k, lt: lt or 'rpx', rp_duong, 'rp')]
 
 moi = []
 for ng in NGUON: moi += them(*ng)
