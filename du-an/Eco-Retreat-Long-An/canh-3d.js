@@ -4,8 +4,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
 import { toNuoc } from '/assets/mat-nuoc.js?v=22';
 const RAD = Math.PI / 180, RR = 20037508.342789244;
-const O = { tt: [0, 1, 2, 3], v: [4, 5, 6, 7], bp: [8, 9], sl: [10, 11], dn: [12], dl: [13, 14], vrs: [16, 17, 18], vds: [17, 22, 16], dls: [19, 20, 21, 23], vrd: [20, 19], vdd: [23, 20], dld: [21, 19], rq: [16, 19], pdl: [13, 14, 0, 1], pd6: [14, 13, 2, 3], pvu: [4, 5, 6, 7], pbd: [12, 8], pbs: [10, 11, 9], hx: [4, 5, 0, 6, 7, 1], hh: [5, 6, 2, 7, 4, 3], ht: [6, 7, 1, 4, 5, 0] }, HONG = 15, HANG = 3, CAO = { dl: 14.4, pdl: 14.4, pd6: 14.4, hx: 11.6, hh: 11.6, ht: 11.6 }, MAI = 2.6;
-const RF = l => l.k === 'rf', HR = l => l.l === 'hx' || l.l === 'hh' || l.l === 'ht';   // Home Retreat: khối nhà minh hoạ, mặt tiền mượn mẫu nhà phố
+const O = { tt: [0, 1, 2, 3], v: [4, 5, 6, 7], bp: [8, 9], sl: [10, 11], dn: [12], dl: [13, 14], vrs: [16, 17, 18], vds: [17, 22, 16], dls: [19, 20, 21, 23], vrd: [20, 19], vdd: [23, 20], dld: [21, 19], rq: [16, 19], rix: [16, 19, 17, 20, 22, 21, 23], pdl: [13, 14, 0, 1], pd6: [14, 13, 2, 3], pvu: [4, 5, 6, 7], pbd: [12, 8], pbs: [10, 11, 9], hx: [4, 5, 0, 6, 7, 1], hh: [5, 6, 2, 7, 4, 3], ht: [6, 7, 1, 4, 5, 0] }, HONG = 15, HANG = 3, CAO = { dl: 14.4, pdl: 14.4, pd6: 14.4, hx: 11.6, hh: 11.6, ht: 11.6 }, MAI = 2.6;
+const RF = l => l.k === 'rf' || l.k === 'ri', HR = l => l.l === 'hx' || l.l === 'hh' || l.l === 'ht';   // Home Retreat: khối nhà minh hoạ, mặt tiền mượn mẫu nhà phố
 const giua = (a, b, k = .5) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
 function vanNgoi(r) {

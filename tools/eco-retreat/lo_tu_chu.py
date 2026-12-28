@@ -114,8 +114,15 @@ RP_T = np.array(json.load(open(T + 'khop-rung-phuong.json'))['T'])
 def rp_duong(m):
     a, n = re.match(r'([A-Z]+)(\d*)', m).groups()
     return {'HP': 'Hoa Phượng ' + n, 'TN': 'Hồ Thiên Nga ' + n, 'QT': 'Quảng Trường ' + n if n else 'Đại lộ Quảng Trường'}[a]
+# ---------- Retreat Island (TMB RETREAT ISLAND FINAL.pdf): 483 lô. Cùng tỉ lệ với trang Home Retreat, lệch gốc (63,5; 523,7) pt: 9 nhãn tiện ích in ở cả hai bản khớp nhau trong 0,5 pt.
+# Trình xem chỉ có ảnh xem trước 1.024 px nên chưa đọc được màu dòng sản phẩm: loại "rix". Tên đường theo chú thích mặt cắt đường: R = Đường Retreat Island, R1 ... R16 = Đường River 1 - 16.
+RI_DOI = (HR_DOI[0] + 63.5, HR_DOI[1] + 523.7)
+def ri_duong(m):
+    a, n = re.match(r'([A-Z]+)(\d*)', m).groups()
+    return {'VD': 'Đại lộ Vịnh Đảo', 'MX': 'Đại lộ Mùa Xuân', 'MH': 'Đại lộ Mùa Hạ', 'R': 'Đường River ' + n if n else 'Đường Retreat Island'}[a]
 NGUON = [('home-retreat-lo.txt', HR_S, lambda g: met(g + HR_DOI), hr_khu, lambda m, k, lt: HR_LOAI[k], hr_duong, 'hr'),
-         ('rung-phuong-lo.txt', .83, lambda g: np.c_[g, np.ones(len(g))] @ RP_T.T, lambda m, x, y: 'rp', lambda m, k, lt: lt or 'rpx', rp_duong, 'rp')]
+         ('rung-phuong-lo.txt', .83, lambda g: np.c_[g, np.ones(len(g))] @ RP_T.T, lambda m, x, y: 'rp', lambda m, k, lt: lt or 'rpx', rp_duong, 'rp'),
+         ('retreat-island-lo.txt', HR_S, lambda g: met(g + RI_DOI), lambda m, x, y: 'ri', lambda m, k, lt: lt or 'rix', ri_duong, 'ri')]
 
 moi = []
 for ng in NGUON: moi += them(*ng)
