@@ -24,11 +24,14 @@ for x, r in zip(L, G):
     c = mau(r)
     if c is None: mo.append(x[0]); continue
     d = sorted((np.linalg.norm(c - v), k) for k, v in CH.items())
-    if d[0][0] <= .7 * d[1][0]: kq[x[0]] = d[0][1]
+    if d[0][0] <= .7 * d[1][0] or d[0][1][:3] == d[1][1][:3]: kq[x[0]] = d[0][1]      # hai ô gần nhất cùng một dòng (điển hình / XK-góc): lấy ô gần hơn
     else: mo.append((x[0], d[0][1], round(d[0][0], 1), d[1][1], round(d[1][0], 1)))
 for it in (sys.argv[7].split(';') if len(sys.argv) > 7 else []):      # căn chưa rõ, đã soát bằng mắt trên ảnh trang
     k, v = it.split('='); kq[k] = v; mo = [x for x in mo if (x[0] if isinstance(x, tuple) else x) != k]
 import collections; print(collections.Counter(kq.values())); print('chưa rõ', len(mo), mo[:40])
+DT = collections.defaultdict(list)
+for x in L: DT[kq.get(x[0], '?')].append(float(x[1]))
+print('DT trung vị từng nhóm', {k: float(np.median(v)) for k, v in DT.items()})
 out = []
 for l in open(ten, encoding='utf8'):
     if ':' not in l or l.startswith('#'): out.append(l.rstrip('\n')); continue

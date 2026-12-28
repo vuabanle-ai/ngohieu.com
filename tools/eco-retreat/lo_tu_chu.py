@@ -120,9 +120,17 @@ RI_DOI = (HR_DOI[0] + 63.5, HR_DOI[1] + 523.7)
 def ri_duong(m):
     a, n = re.match(r'([A-Z]+)(\d*)', m).groups()
     return {'VD': 'Đại lộ Vịnh Đảo', 'MX': 'Đại lộ Mùa Xuân', 'MH': 'Đại lộ Mùa Hạ', 'R': 'Đường River ' + n if n else 'Đường Retreat Island'}[a]
+# ---------- Rừng Mai (TMB Rừng Mai.pdf): 285 lô. Trang 1920 x 1080 pt, 1 pt = 0,526 m (lô 7,2 m cách nhau 13,75 pt). Trình xem hiện nét nên dòng sản phẩm đọc theo màu (mau_lo.py):
+# msh = shophouse, mth = townhouse (thêm x = XK/GÓC), msd / mss = shop villa đơn lập / song lập, mpd / mps = park villa đơn lập / song lập.
+# Phép đặt: ảnh trang khớp SIFT với ảnh nền tổng thể (1.402 điểm), quy về điểm trang Home Retreat (khop-rung-mai.json) rồi đi tiếp như Home Retreat.
+RM_T = np.array(json.load(open(T + 'khop-rung-mai.json'))['T'])
+def rm_duong(m):
+    a, n = re.match(r'([A-Z]+)(\d*)', m).groups()
+    return 'Đại lộ Vịnh Đảo' if a == 'VD' else ('Công Viên ' + n if n else 'Đại lộ Công Viên')
 NGUON = [('home-retreat-lo.txt', HR_S, lambda g: met(g + HR_DOI), hr_khu, lambda m, k, lt: HR_LOAI[k], hr_duong, 'hr'),
          ('rung-phuong-lo.txt', .83, lambda g: np.c_[g, np.ones(len(g))] @ RP_T.T, lambda m, x, y: 'rp', lambda m, k, lt: lt or 'rpx', rp_duong, 'rp'),
-         ('retreat-island-lo.txt', HR_S, lambda g: met(g + RI_DOI), lambda m, x, y: 'ri', lambda m, k, lt: lt or 'rix', ri_duong, 'ri')]
+         ('retreat-island-lo.txt', HR_S, lambda g: met(g + RI_DOI), lambda m, x, y: 'ri', lambda m, k, lt: lt or 'rix', ri_duong, 'ri'),
+         ('rung-mai-lo.txt', .526, lambda g: met(np.c_[g, np.ones(len(g))] @ RM_T.T + HR_DOI), lambda m, x, y: 'rm', lambda m, k, lt: lt or 'rmx', rm_duong, 'rm')]
 
 moi = []
 for ng in NGUON: moi += them(*ng)

@@ -1,10 +1,12 @@
-// Trang Eco Retreat: sa bàn toàn dự án (canh-3d.js). Rừng Hồng, Rừng Phượng, Retreat Forest, Retreat Island, Home Retreat (Mùa Xuân, Hạ, Thu) có mã từng căn; phân khu khác là điểm bấm có thông tin, ảnh.
+// Trang Eco Retreat: sa bàn toàn dự án (canh-3d.js). Rừng Hồng, Rừng Phượng, Rừng Mai, Retreat Forest, Retreat Island, Home Retreat (Mùa Xuân, Hạ, Thu) có mã từng căn; phân khu khác là điểm bấm có thông tin, ảnh.
 const $ = s => document.querySelector(s), tai = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(u));
 const LOAI = { tt: ['Nhà phố trung tâm', '#e87a90'], dl: ['Nhà phố đại lộ', '#f2a154'], v: ['Nhà phố vườn', '#52b3a4'], bp: ['Biệt thự phố', '#8cc573'], sl: ['Biệt thự quảng trường song lập', '#a98adf'], dn: ['Biệt thự quảng trường đơn lập', '#8763cc'],
   vrs: ['Villa rừng song lập', '#73e68c'], vrd: ['Villa rừng đơn lập', '#00bf63'], vds: ['Villa rừng đặc biệt song lập', '#dff05f'], vdd: ['Villa rừng đặc biệt đơn lập', '#f5d445'], rq: ['Dinh thự rừng đặc biệt rẻ quạt', '#ffab33'], dls: ['Villa đại lộ song lập', '#f7b5e8'], dld: ['Villa đại lộ đơn lập', '#fc87c9'],
   // Home Retreat: mặt bằng chủ đầu tư phân dòng sản phẩm bằng màu, bản xem được chưa đủ nét để tách từng căn nên chỉ ghi theo khu
   // Rừng Phượng: dòng sản phẩm đọc theo màu lô trên mặt bằng chủ đầu tư (tools/eco-retreat/mau_lo.py)
   pdl: ['Nhà phố đại lộ 7,2 × 20 m', '#f4a964'], pd6: ['Nhà phố đại lộ 6 × 30 m', '#e3cf74'], pvu: ['Nhà phố vườn', '#7fcdb6'], pbd: ['Biệt thự đơn lập', '#4f9fe0'], pbs: ['Biệt thự song lập', '#9fd3f2'],
+  // Rừng Mai: cũng đọc theo màu lô
+  msh: ['Shophouse', '#f0b7a6'], msd: ['Shop Villa đơn lập', '#d98fc0'], mss: ['Shop Villa song lập', '#dcbfe0'], mth: ['Townhouse', '#9fd9c4'], mpd: ['Park Villa đơn lập', '#5aa3dc'], mps: ['Park Villa song lập', '#a9d6f2'],
   rix: ['Retreat Island', '#e9e3d2'],
   hx: ['Home Retreat Mùa Xuân', '#f0b95c'], hh: ['Home Retreat Mùa Hạ', '#5cc3e8'], ht: ['Home Retreat Mùa Thu', '#d48ae6'] };
 const DONG_RI = 'Shop Villas đơn lập, song lập; dinh thự; biệt thự rẻ quạt; biệt thự đơn lập; biệt thự song lập, kiểu Modern Country, Lux Country, Modern Zen';
@@ -22,14 +24,14 @@ const KHU = { rh: ['Rừng Hồng', 'Nhà phố và biệt thự quanh ba quản
   ha: ['Home Retreat · Mùa Hạ', 'Dải nhà phía tây bắc, dọc Đại lộ Mùa Hạ, sát sông. Bàn giao dự kiến tháng 12/2027.', 'mb-home-retreat', ''],
   xuan: ['Home Retreat · Mùa Xuân', 'Dải nhà phía nam Retreat Island, dọc Đại lộ Mùa Xuân. Bàn giao dự kiến tháng 12/2027.', 'mb-home-retreat', ''],
   sky: ['Sky Retreat', 'Hai tòa căn hộ 41 tầng và khu thấp tầng ở cửa ngõ phía tây nam.', 'toan-du-an', '2 tòa 41 tầng'] };
-const [D, Q] = await Promise.all([tai('du-lieu.json?v=5'), tai('quy-hang.json?v=' + Math.floor(Date.now() / 3e5)).catch(() => ({}))]);
+const [D, Q] = await Promise.all([tai('du-lieu.json?v=6'), tai('quy-hang.json?v=' + Math.floor(Date.now() / 3e5)).catch(() => ({}))]);
 const CAN = D.can, THEO = new Map(CAN.map(c => [c.m, c])), so = s => parseFloat(String(s).replace(',', '.')), QH = {};
 for (const [k, t] of [['sold', 'ban'], ['check', 'check'], ['available', 'con']]) for (const [m, x] of Object.entries(Q[k] || {})) QH[m] = { ...(x || {}), tt: t };
 const coHang = Object.keys(QH).length > 0, gia = g => (g > 1e6 ? g / 1e9 : g / 1e3).toLocaleString('vi-VN', { maximumFractionDigits: 3 }) + ' tỷ';
-const CO_LO = new Set(CAN.map(c => c.k)), demKhu = k => CAN.filter(c => c.k === k).length; for (const k of ['rf', 'rp', 'ri', 'thu', 'ha', 'xuan']) if (CO_LO.has(k)) KHU[k][3] = demKhu(k) + ' căn';
+const CO_LO = new Set(CAN.map(c => c.k)), demKhu = k => CAN.filter(c => c.k === k).length; for (const k of ['rf', 'rp', 'rm', 'ri', 'thu', 'ha', 'xuan']) if (CO_LO.has(k)) KHU[k][3] = demKhu(k) + ' căn';
 let chon = null, tap = null, khu = null, dong = null, S3 = null, phang = false;
 const hopDong = c => !dong || c.l === dong || (dong === 'qt' && (c.l === 'sl' || c.l === 'dn'));
-const MAI = { rh: '#b89c84', rf: '#b4bccb', rp: '#bfa58f', ri: '#b9b2a6', thu: '#c7b3a2', ha: '#bcc4c0', xuan: '#cdb9a0' };
+const MAI = { rh: '#b89c84', rf: '#b4bccb', rp: '#bfa58f', rm: '#c4ad98', ri: '#b9b2a6', thu: '#c7b3a2', ha: '#bcc4c0', xuan: '#cdb9a0' };
 const mau = ma => { const c = THEO.get(ma), q = QH[ma], hop = !khu || c.k !== khu || hopDong(c), loc = tap && tap.has(ma), n = LOAI[c.l][1]; return { nen: loc ? '#1f7ae0' : q ? TT[q.tt][1] : hop ? n : '#d5d8d2', mai: loc ? '#1f7ae0' : q ? TT[q.tt][1] : dong && khu === c.k && hop ? n : c.k === 'rf' && ma.charCodeAt(ma.length - 1) % 3 === 0 ? '#c9917f' : MAI[c.k] } };
 
 // ---------- thẻ căn, thẻ phân khu
@@ -37,7 +39,7 @@ const zalo = t => `<p style="margin:12px 0 0"><a class="nut r" href="https://zal
 function the() { const c = chon;
   if (!c && khu) { const k = KHU[khu], co = CO_LO.has(khu); $('#card').innerHTML = `<b class="m" style="font-size:21px">${k[0]}</b><span class="tt">${k[3] || 'Chủ đầu tư chưa công bố số căn'}</span><p style="margin:10px 0 8px">${k[1]}</p><button type="button" class="anhK" data-anh="${k[2]}"><img src="pc/${k[2]}-nho.webp" alt="${k[0]}, Eco Retreat" loading="lazy"></button>
 <p class="mut" style="margin:8px 0 0">${co ? 'Bấm vào một căn trên sa bàn để xem mã, diện tích.' : 'Phân khu này chưa có mã từng căn trên sa bàn, đang chờ bản vẽ nét của chủ đầu tư.'}</p>${zalo('Hỏi giá ' + k[0] + ' qua Zalo')}`; return }
-  if (!c) { $('#card').innerHTML = `<h3>Bấm vào một phân khu hoặc một căn</h3><p class="mut" style="margin:0">Sa bàn gồm ${Object.keys(KHU).length} phân khu của Eco Retreat. Rừng Hồng, Rừng Phượng, Retreat Forest, Retreat Island và Home Retreat đã có mã, diện tích ${CAN.length.toLocaleString('vi-VN')} căn. ${coHang ? 'Màu xanh lá là còn hàng, vàng là check admin, xám là đã bán.' : 'Chưa có bảng hàng từng căn, giá và tình trạng sẽ hiện khi có.'}</p>`; return }
+  if (!c) { $('#card').innerHTML = `<h3>Bấm vào một phân khu hoặc một căn</h3><p class="mut" style="margin:0">Sa bàn gồm ${Object.keys(KHU).length} phân khu của Eco Retreat. Rừng Hồng, Rừng Phượng, Rừng Mai, Retreat Forest, Retreat Island và Home Retreat đã có mã, diện tích ${CAN.length.toLocaleString('vi-VN')} căn. ${coHang ? 'Màu xanh lá là còn hàng, vàng là check admin, xám là đã bán.' : 'Chưa có bảng hàng từng căn, giá và tình trạng sẽ hiện khi có.'}</p>`; return }
   const q = QH[c.m], t = q && TT[q.tt], k = KT[c.l];
   $('#card').innerHTML = `<b class="m">${c.m}</b><span class="tt ${q ? q.tt : ''}">${t ? t[0] + (q.gia && q.tt !== 'ban' ? ' · ' + gia(q.gia) : '') : 'Chưa có bảng hàng'}</span>
 <dl><div><dt>Phân khu</dt><dd>${KHU[c.k][0]}</dd></div><div><dt>Dòng sản phẩm</dt><dd>${c.g === 'hr' || c.g === 'ri' ? 'Chưa tách từng căn' : LOAI[c.l][0] + (c.x ? ' · căn góc hoặc cạnh xẻ khe' : '')}</dd></div><div><dt>Diện tích đất</dt><dd>${c.d} m²</dd></div><div><dt>Mặt đường${c.k === 'rh' ? '' : ' (theo mã căn)'}</dt><dd>${c.r}</dd></div>${c.h ? `<div><dt>Hướng (theo bản đồ)</dt><dd>${c.h}</dd></div>` : '<div><dt>Hướng</dt><dd>Sơ đồ không ghi</dd></div>'}${k ? `<div><dt>Kích thước điển hình</dt><dd>${k[0]}</dd></div><div><dt>Tổng DT sàn của dòng</dt><dd>${k[1]}</dd></div>` : ''}</dl>${c.g ? '<p class="mut" style="margin:8px 0 0">Mã căn, diện tích chép đúng mặt bằng chủ đầu tư. Hình lô trên sa bàn dựng lại theo vị trí nhãn, lệch 1 – 2 m, chờ đối chiếu bản vẽ gốc.' + (c.g === 'hr' ? ' Home Retreat gồm các dòng: ' + DONG_HR + '.' : c.g === 'ri' ? ' Retreat Island gồm: ' + DONG_RI + '.' : ' Dòng sản phẩm đọc theo màu lô trên mặt bằng.') + '</p>' : ''}${zalo('Hỏi giá căn ' + c.m + ' qua Zalo')}` }
@@ -46,7 +48,7 @@ function mo(ma, toi) { const c = THEO.get(ma); if (!c) return; if (!$('#tc').hid
 // ---------- chọn phân khu, dòng sản phẩm
 const TTU = ['rh', 'rf', 'fo', 'rp', 'ri', 'rm', 'thu', 'ha', 'xuan', 'sky'];
 $('#chips').innerHTML = `<button type="button" data-k="" class="on" aria-pressed="true">Cả dự án<small>${TTU.length} khu</small></button>` + TTU.map(k => `<button type="button" data-k="${k}" aria-pressed="false">${KHU[k][0].replace('Home Retreat · ', '')}<small>${CO_LO.has(k) ? demKhu(k) : KHU[k][3].replace(/ căn.*| tòa.*/, '') || '·'}</small></button>`).join('');
-const NHOM = { rh: [['tt'], ['dl'], ['v'], ['bp'], ['qt', 'Biệt thự quảng trường', LOAI.sl[1]]], rf: [['vrs'], ['vrd'], ['vds'], ['vdd'], ['rq'], ['dls'], ['dld']], rp: [['pdl'], ['pd6'], ['pvu'], ['pbd'], ['pbs']] };
+const NHOM = { rh: [['tt'], ['dl'], ['v'], ['bp'], ['qt', 'Biệt thự quảng trường', LOAI.sl[1]]], rf: [['vrs'], ['vrd'], ['vds'], ['vdd'], ['rq'], ['dls'], ['dld']], rp: [['pdl'], ['pd6'], ['pvu'], ['pbd'], ['pbs']], rm: [['msh'], ['mth'], ['msd'], ['mss'], ['mpd'], ['mps']] };
 const cua = (k, d) => CAN.filter(c => (!k || !CO_LO.has(k) || c.k === k) && (!d || c.l === d || (d === 'qt' && (c.l === 'sl' || c.l === 'dn'))));
 function veDong() { const ds = NHOM[khu]; $('#dong').hidden = !ds; if (!ds) return; $('#dong').innerHTML = `<button type="button" data-d="" class="${dong ? '' : 'on'}" aria-pressed="${!dong}"><i style="background:#244b38"></i>Cả ${KHU[khu][0]}<small>${demKhu(khu)}</small></button>` + ds.map(([d, t, m]) => `<button type="button" data-d="${d}" class="${dong === d ? 'on' : ''}" aria-pressed="${dong === d}"><i style="background:${m || LOAI[d][1]}"></i>${t || LOAI[d][0]}<small>${cua(khu, d).length}</small></button>`).join('') }
 function datKhu(k, im) { khu = k || null; dong = null; for (const b of $('#chips').children) { const on = b.dataset.k === (k || ''); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) } veDong(); if (!im) { chon = null; S3?.chon(null) } S3?.capNhat(); if (!im) S3?.nhinKhu(khu); the(); hien = 60; veBang(); $('#bDu').hidden = !khu }
@@ -107,7 +109,7 @@ let thap = true; $('#bTh').onclick = () => { thap = !thap; S3?.thap(thap); $('#b
 $('#bDu').onclick = () => datKhu(''); $('#bDu').hidden = true;
 const h0 = decodeURIComponent(location.hash.slice(1)); if (KHU[h0]) khu = h0;
 the(); veBang(); veDong();
-try { const [M, K] = await Promise.all([import('./canh-3d.js?v=7'), tai('vt.json?v=5')]);
+try { const [M, K] = await Promise.all([import('./canh-3d.js?v=8'), tai('vt.json?v=6')]);
   S3 = M.taoCanh($('#g3'), K, { mau, gia: ma => !!(QH[ma]?.gia && QH[ma].tt !== 'ban'), nhan: ma => { const q = QH[ma]; return [ma, q?.gia && q.tt !== 'ban' ? gia(q.gia) : THEO.get(ma).d + ' m²'] }, onLo: ma => mo(ma),
     khu: id => CO_LO.has(id) ? demKhu(id) + ' căn · có mã từng căn' : KHU[id][3] || 'Bấm để xem', khuOn: () => khu, onKhu: id => datKhu(id) });
   if (khu) datKhu(khu);
