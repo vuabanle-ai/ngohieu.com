@@ -116,12 +116,17 @@ RANH = [
  [(1385,612),(1392,628),(1459,632),(1484,602),(1518,622),(1606,506),(1590,500),(1510,600),(1482,585),(1450,612)],
  [(870,1310),(969,1310),(969,1356),(870,1356)], [(1177,1310),(1304,1310),(1304,1355),(1177,1355)],
  [(1431,788),(1540,866),(1516,908),(1405,838)]]
+RANH_THEM = [   # khu Nhà hát Dân ca Quan họ, công viên giữa Văn Hiến và Vinh Hoa (mét mặt bằng; anh Hiếu gửi ảnh 28/12/2026), lấy từ phối cảnh CĐT
+ [(938, 1668), (1000, 1650), (1060, 1626), (1130, 1596), (1250, 1540), (1372, 1472), (1398, 1488), (1424, 1535), (1330, 1580), (1240, 1628), (1165, 1682), (1124, 1732), (1104, 1800), (1098, 1866), (958, 1866), (948, 1700)],
+ [(800, 1745), (860, 1722), (932, 1696), (938, 1780), (940, 1866), (900, 1864), (858, 1826)],
+ [(600, 1740), (650, 1727), (745, 1687), (772, 1722), (690, 1762), (600, 1792)]]
 _RM = {}
 def ranh(mx, mz, ex, ez, pw, ph):
     if not _RM:
         k = 2.; a = np.zeros((int(H * k), int(W * k)), np.uint8); f = W / 2250 * k
         for i, p in enumerate(RANH): cv2.fillPoly(a, [np.int32(np.array(p) * f * 16)], 255, cv2.LINE_8, 4)
         _RM['a'] = cv2.GaussianBlur(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))), (0, 0), 3); a = _RM['a']
+        for p in RANH_THEM: cv2.fillPoly(a, [np.int32(np.array(p) * k * 16)], 255, cv2.LINE_8, 4)
         for l in CT['lo']:   # lô và đường sát lô Văn Hiến luôn giữ
             if l.get('z') == 'VH' and l['m']: cv2.polylines(a, [np.int32(np.array(l['p']) * k * 16)], True, 255, int(13 * k), cv2.LINE_8, 4)
         for p, w, _ in VHI['tim']: cv2.polylines(a, [np.int32(np.array(p) * k * 16)], False, 255, int((w + 7) * k), cv2.LINE_8, 4)
@@ -137,6 +142,8 @@ def goc_lo(p):
         n = len(q); k = [i for i in range(n) if n > 4 and abs(cheo(q[i] - q[i - 1], q[(i + 1) % n] - q[i])) < .07 * np.hypot(*(q[i] - q[i - 1])) * np.hypot(*(q[(i + 1) % n] - q[i]))]
         if not k: return np.array(q)
         q.pop(k[0])
+# mặt tiền x sâu đọc trên ảnh sơ đồ anh Hiếu gửi 28/12/2026 (lô cong, lô góc Lam Viên không suy ra được từ viền)
+DOC = {"LV17-24": "15,5x21,4", "LV17-22": "15,5x20,5", "LV17-20": "15,5x22,4", "LV17-18": "15,5x21,4", "LV17-16": "15,5x20,5", "LV17-14": "15,5x21,1", "LV17-12": "15,5x20,2", "LV17-10": "15,5x20,6", "LV17-08": "15,5x21,5", "LV17-06": "15,5x20,5", "LV17-04": "15,5x20,5", "LV6-43": "12,2x16", "LV6-41": "9x16,4", "LV6-27": "9x16,4", "LV6-25": "10,3x16", "LV20-48": "10,6x16", "LV20-46": "9x16,4", "LV20-32": "9x16,4", "LV20-30": "9,7x16", "DLLV-01": "18,2x19,7", "LV21-02": "18,3x19,5", "LV21-20": "19x24,1", "DLLV-21": "21x22", "LV21-04": "15,5x19", "LV21-34": "15,5x21", "DLLV-29": "15,5x21", "LV16-05": "18x19", "LV16-07": "18x19,2", "PQ-16": "18x23,8", "PQ-20": "22x25,8", "CT11-01": "11,5x16", "CT11-119": "9,3x16", "DLLV-16": "9,3x16", "CT11-13": "9,4x16", "CT11-29": "9,4x16", "CT11-77": "9,4x16", "CT11-91": "9,4x16", "CT11-103": "9,4x16", "DLLV-78": "9,4x16", "DLLV-92": "9,4x16", "DLLV-104": "9,4x16", "DLLV-120": "9,4x16", "CT11-43": "9,5x16", "CT11-63": "9,5x16", "DLLV-44": "9,5x16", "DLLV-64": "9,5x16"}
 def kich_thuoc(a, lo):
     """[(chữ, x, y, góc độ)], số lô khớp, danh sách không khớp"""
     TRU = {'TD', 'HT'}; LO = LO_CU; P = [np.array(l[2]) for l in LO]; tam = np.array([p.mean(0) for p in P]); ra, hut = [], []
@@ -178,11 +185,13 @@ def kich_thuoc(a, lo):
                     d = abs(t - g2[0]) + abs(s0 - g2[1]) * .5 + (0 if n5(s0, 1) else .05 if n5(s0, .5) else .12)
                     if best is None or d < best[0]: best = (d, t, s0); lech = 1
                 if not best and abs(g2[0] * g2[1] - g2[2] * 1.0 - l[4]) < .05 * l[4]: best = (9, round(g2[0], 1), 0); lech = 1                     # chỉ chắc mặt tiền: ghi "MT 9,3m"
+        if l[0] in DOC:
+            best = (0, *[float(z.replace(',', '.')) for z in DOC[l[0]].split('x')]); lech = 0; ho = ho or [(u, du, dv), (-u, du, dv), (v, dv, du), (-v, dv, du)]
         if not best or not ho: hut.append((l[0], l[4], round(ngan, 2), round(dai, 2), round(cat, 2), len(ho))); continue
         so = lambda q: ('%.2f' % q).rstrip('0').rstrip('.').replace('.', ',')
         ten = f'{so(best[1])}x{so(best[2])}m' if best[2] else f'MT {so(best[1])}m'
         goc4 = cat > 3 and len(ho) > 1
-        ho.sort(key=lambda q: (-q[2] if goc4 else abs(q[2] - ngan)) - (.6 if co(a, c + q[0] * (q[1] / 2 + 9)) else 0)); n, ng, r = ho[0]
+        ho.sort(key=lambda q: (abs(q[2] - best[1]) if l[0] in DOC else -q[2] if goc4 else abs(q[2] - ngan)) - (.6 if co(a, c + q[0] * (q[1] / 2 + 9)) else 0)); n, ng, r = ho[0]
         ra.append([ten, c + n * ng / 2, n, r, l[0].rsplit('-', 1)[0], l[0], best[1], best[2], lech])
     # gộp các lô liền nhau cùng kích thước, cùng mép đường
     dung, nhom = set(), []
