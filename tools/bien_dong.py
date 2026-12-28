@@ -31,6 +31,7 @@ DU_AN = {
     'du-an/Vinhomes-Hai-Van-Bay/quy-hang.json': [(None, 'Hải Vân Bay', 'https://choduan.com/du-an/Vinhomes-Hai-Van-Bay/')],
     'du-an/Vinhomes-Hai-Van-Bay/quy-hang-vinh-may.json': [(None, 'Hải Vân Bay · Vịnh Mây', 'https://choduan.com/du-an/Vinhomes-Hai-Van-Bay/')],
     'du-an/Vinhomes-Hai-Van-Bay/quy-hang-bach-van.json': [(None, 'Hải Vân Bay · Bạch Vân', 'https://choduan.com/du-an/Vinhomes-Hai-Van-Bay/')],
+    'du-an/Gamuda-Central-Park/quy-hang.json': [(None, 'Gamuda Central Park · Brighton', 'https://choduan.com/du-an/Gamuda-Central-Park/')],
     'du-an/Maison-Privee/quy-hang.json': [(None, 'Maison Privée – Ciputra', 'https://choduan.com/du-an/Maison-Privee/')],
     'du-an/Vinhomes-King-Park/quy-hang.json': [(None, 'King Park', 'https://choduan.com/du-an/Vinhomes-King-Park/')],
     'du-an/Vinhomes-Global-Gate-Co-Loa/quy-hang.json': [(None, 'Vin Cổ Loa', 'https://choduan.com/du-an/Vinhomes-Global-Gate-Co-Loa/')],
@@ -70,6 +71,7 @@ def ty(v):
 # Dự án chỉ có 1 nguồn bảng hàng (không ghi đại lý theo từng căn)
 DL_MAC_DINH = {
     'du-an/Maison-Privee/quy-hang.json': 'SSM',
+    'du-an/Gamuda-Central-Park/quy-hang.json': 'CBRE',
     'du-an/Imperia-Sky-Park/quy-hang.json': 'Joy Homes',
     'du-an/Imperia-The-Cityon/quy-hang.json': 'Joy Homes',
     'du-an/Imperia-Holiday-Ha-Long/quy-hang.json': 'Joy Homes',
