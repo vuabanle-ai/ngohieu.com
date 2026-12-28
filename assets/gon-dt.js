@@ -83,7 +83,7 @@
     Promise.all(url.split(',').map(function (x) { return fetch(x + '?v=' + Math.floor(Date.now() / 3e5)).then(function (r) { return r.ok ? r.json() : {} }).catch(function () { return {} }) })).then(function (ds) {
       var Q = { available: {}, check: {}, price: {} }; ds.forEach(function (d) { ['available', 'check', 'price'].forEach(function (k) { Object.assign(Q[k], d[k] || {}) }) });
       if ( !Object.keys(Q.available).some(function (m) { return !re || re.test(m) })) return;
-      return (window.TTM ? Promise.resolve() : nap1('/assets/tim-thong-minh.js?v=2')).then(function () { return nap1('/assets/loc-can.js?v=8') }).then(function () {
+      return (window.TTM ? Promise.resolve() : nap1('/assets/tim-thong-minh.js?v=2')).then(function () { return nap1('/assets/loc-can.js?v=10') }).then(function () {
         LocCan.tao({ khung: khung, lop: 'thap', them: ['dt'], chon: function (m) { q.value = m; f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })) },
           can: function () { return LocCan.tuQuy(Q, function (m) { var p = (Q.price || {})[m]; return p ? { gia: p.tot, dt: p.dt } : {} }).filter(function (u) { return !re || re.test(u.ma) }).map(function (u) { u.tang = ''; u.dt = u.dt ? parseFloat(String(u.dt).replace(',', '.')) : null; return u }) } }); henVe(300) }) }).catch(function () { });
   }
