@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:17 28/12/2026",
+ "updated": "15:27 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -3202,22 +3202,6 @@
    "dt": "60",
    "dtxd": "233,7",
    "gia": 6601732153,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1,
-   "doan": 1,
-   "ck": 1
-  },
-  {
-   "ten": "TD9-0x",
-   "lo": [
-    "TD9-07"
-   ],
-   "src": "DATVIET",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "245,9",
-   "gia": 7067439776,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
