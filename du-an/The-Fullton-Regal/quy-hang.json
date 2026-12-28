@@ -1,6 +1,6 @@
 {
 "ver": 1,
-"updated": "15:42 25/12/2026",
+"updated": "17:07 28/12/2026",
 "nguon": "Bảng hàng đại lý – tab Funton, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "NSL",
@@ -74,17 +74,6 @@
 "lh": 38804005529,
 "db": 39720227329
 }
-},
-"DV55-2": {
-"src": [
-"Ảnh anh Hiếu gửi 25/12"
-],
-"loai": "Đơn lập",
-"dt": "255.0",
-"dtxd": "367.81",
-"huong": "TÂY BẮC",
-"gia": 46200000000,
-"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 },
 "DV55-9": {
 "src": [
@@ -166,17 +155,6 @@
 "db": 25501975716
 }
 },
-"TV45-3": {
-"src": [
-"Ảnh anh Hiếu gửi 25/12"
-],
-"loai": "Song lập",
-"dt": "180.0",
-"dtxd": "300.0",
-"huong": "TÂY BẮC",
-"gia": 29600000000,
-"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
-},
 "TV47-17": {
 "src": [
 "NSL"
@@ -246,17 +224,6 @@
 "can/tv47-28-thanh-toan.webp"
 ]
 },
-"TV47-31": {
-"src": [
-"Ảnh anh Hiếu gửi 25/12"
-],
-"loai": "Song lập",
-"dt": "187.5",
-"dtxd": "300.0",
-"huong": "ĐÔNG NAM",
-"gia": 33800000000,
-"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
-},
 "TV47-8": {
 "src": [
 "NSL"
@@ -289,17 +256,6 @@
 "db": 24551911519
 }
 },
-"TV49-17": {
-"src": [
-"Ảnh anh Hiếu gửi 25/12"
-],
-"loai": "Song lập",
-"dt": "180.0",
-"dtxd": "300.0",
-"huong": "ĐÔNG NAM",
-"gia": 32500000000,
-"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
-},
 "TV53-3": {
 "src": [
 "NSL"
@@ -315,17 +271,6 @@
 "lh": 29137537326,
 "db": 29828913726
 }
-},
-"TV53-6": {
-"src": [
-"Ảnh anh Hiếu gửi 25/12"
-],
-"loai": "Song lập",
-"dt": "180.0",
-"dtxd": "300.0",
-"huong": "ĐÔNG NAM",
-"gia": 31400000000,
-"why": "giá niêm yết dự kiến, chưa có giá theo phương án"
 }
 },
 "check": {},
