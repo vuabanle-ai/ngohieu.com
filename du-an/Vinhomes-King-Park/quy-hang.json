@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:17 28/12/2026",
+ "updated": "17:22 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -847,7 +847,7 @@
    }
   },
   "HT3-42": {
-   "src": "VIETSTARLAND",
+   "src": "HDHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -861,19 +861,11 @@
    },
    "offers": [
     {
-     "src": "VIETSTARLAND",
-     "gia": 7110924713
-    },
-    {
      "src": "HDHOMES",
      "gia": 7110924713
     },
     {
      "src": "VICTORY",
-     "gia": 7110924713
-    },
-    {
-     "src": "ATDHOMES",
      "gia": 7110924713
     }
    ]
@@ -2054,6 +2046,18 @@
   }
  },
  "check": {
+  "DLTH-115": {
+   "src": "VICTORY",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 293.2,
+   "tcbg": "Giãn xây",
+   "gia": 9609614047,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9609614047
+   }
+  },
   "DLTH-117": {
    "src": "VICTORY",
    "loai": "Shophouse",
@@ -2287,20 +2291,6 @@
   }
  },
  "sold": {
-  "DLTH-115": {
-   "src": "VIETSTARLAND",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 293.2,
-   "tcbg": "Giãn xây",
-   "gia": 9609614047,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9609614047,
-    "chua_vat": 8901572149,
-    "vat": 708041898
-   }
-  },
   "DLTH-69": {
    "src": "MAYHOMES",
    "loai": "Shophouse",
@@ -3574,7 +3564,7 @@
    "src": "METALAND",
    "tcbg": "Giãn xây",
    "dt": "162",
-   "dtxd": "",
+   "dtxd": "351,4",
    "gia": 17600000000,
    "gia_tron": false,
    "n": 1,
