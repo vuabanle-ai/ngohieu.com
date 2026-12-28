@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "18:03 28/12/2026",
+ "updated": "18:37 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -29,20 +29,6 @@
     "tttd": 13269872939,
     "chua_vat": 12325656537,
     "vat": 944216402
-   }
-  },
-  "DLTH-19": {
-   "src": "TANLONG",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 417.9,
-   "tcbg": "Xây thô",
-   "gia": 14998618704,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 14998618704,
-    "chua_vat": 13883446981,
-    "vat": 1115171723
    }
   },
   "DLTH-33": {
@@ -2214,6 +2200,20 @@
   }
  },
  "sold": {
+  "DLTH-19": {
+   "src": "TANLONG",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 417.9,
+   "tcbg": "Xây thô",
+   "gia": 14998618704,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14998618704,
+    "chua_vat": 13883446981,
+    "vat": 1115171723
+   }
+  },
   "DLTH-69": {
    "src": "MAYHOMES",
    "loai": "Shophouse",
