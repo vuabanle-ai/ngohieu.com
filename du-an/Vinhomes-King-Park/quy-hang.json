@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:12 28/12/2026",
+ "updated": "15:17 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -3013,21 +3013,6 @@
    "gia": 6992435734,
    "gia_tron": false,
    "n": 2,
-   "tu": 1
-  },
-  {
-   "ten": "TD4-3x",
-   "lo": [
-    "TD4-30",
-    "TD4-32"
-   ],
-   "src": "ATDHOMES",
-   "tcbg": "Giãn xây",
-   "dt": "74",
-   "dtxd": "293,6",
-   "gia": 8927075983,
-   "gia_tron": false,
-   "n": 1,
    "tu": 1
   },
   {
