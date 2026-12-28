@@ -1,8 +1,1381 @@
 {
- "_ghi_chu": "Anh Hiếu chốt 28/12/2026: quỹ hàng CHỈ lấy từ link bảng hàng, KHÔNG nhập căn từ ảnh nữa (available, an để trống). Mục \"sold\": căn anh Hiếu báo đã bán (mã: ngày báo), thắng mọi bảng hàng; muốn mở lại thì xoá dòng.",
- "available": {},
+ "_ghi_chu": "Căn nhập từ ảnh bảng hàng anh Hiếu gửi (anh cho phép lại 12:38 28/12/2026) cho đại lý khóa link (VHS, SSM, DHD). \"check\": true = hiện vàng, check admin. \"ngay\" = giờ của ảnh. Có ảnh mới thì thay TOÀN BỘ căn của đại lý đó; link của đại lý đọc được thì bộ đọc tự bỏ căn nhập từ ảnh. \"an\": căn giấu số, chỉ biết đoạn lô. \"sold\": căn anh Hiếu báo đã bán, thắng mọi nguồn.",
+ "available": {
+  "DLTH-03": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 108.0,
+   "dtxd": 407.3,
+   "gia": 15311000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15311000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "DLTH-33": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 108.1,
+   "dtxd": 392.8,
+   "gia": 15180000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15180000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "DLTH-51": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 108.0,
+   "dtxd": 407.3,
+   "gia": 14484000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14484000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "DLTH-73": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 108.1,
+   "dtxd": 407.3,
+   "gia": 14900000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14900000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "DLTH-75": {
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 179.5,
+   "dtxd": 595.5,
+   "gia": 23887235505,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 23887235505
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "DLTH-93": {
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "dt": 72.0,
+   "dtxd": 296.7,
+   "gia": 9668159022,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9668159022
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "HT-06": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 91.5,
+   "dtxd": 425.3,
+   "gia": 12200000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12200000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT-34": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 126.0,
+   "dtxd": 453.7,
+   "gia": 16288000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16288000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "HT2-02": {
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 101.2,
+   "dtxd": 346.3,
+   "gia": 12937800050,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12937800050
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "HT2-04": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "gia": 7255000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7255000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT2-32": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "gia": 7055000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7055000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT2-34": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 7152000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7152000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT2-43": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 7028000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7028000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "HT2-68": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 7144000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7144000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT2-70": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 7144000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7144000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT3-04": {
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "gia": 7213710512,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7213710512
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "HT3-12": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 96.0,
+   "dtxd": 243.4,
+   "gia": 9688000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9688000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT3-41": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 6985000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6985000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT3-43": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "gia": 6888000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6888000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT3-90": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 7102000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7102000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT3-92": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "gia": 7214000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7214000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "HT4-69": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "gia": 7632000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7632000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT5-01": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Tây",
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "gia": 9234000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9234000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "HT5-07": {
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "gia": 8983247550,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8983247550
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "HT5-47": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Tây",
+   "dt": 72.0,
+   "dtxd": 290.6,
+   "gia": 9058000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9058000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT5-67": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Tây",
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "gia": 9224000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9224000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "HT6-01": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Tây",
+   "dt": 96.0,
+   "dtxd": 377.3,
+   "gia": 11551000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11551000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "HT6-12": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 108.0,
+   "dtxd": 289.8,
+   "gia": 11400000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11400000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT6-18": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "gia": 8583000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8583000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT6-20": {
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "gia": 8583000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8583000000
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "HT6-39": {
+   "src": "VHS",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Tây Bắc",
+   "dt": 83.8,
+   "dtxd": 279.2,
+   "gia": 10130000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10130000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "HT7-36": {
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 108.0,
+   "dtxd": 390.4,
+   "gia": 12691000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12691000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "HT8-02": {
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 90.4,
+   "dtxd": 303.9,
+   "gia": 12483710820,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12483710820
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "HT8-04": {
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "loai": null,
+   "dt": 101.1,
+   "dtxd": 346.3,
+   "gia": 13012708871,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 13012708871
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "LV17-18": {
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 311.1,
+   "dtxd": 551.7,
+   "gia": 37228000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 37228000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "LV2-04": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Đông Nam",
+   "dt": 162.0,
+   "dtxd": 351.4,
+   "gia": 16950000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16950000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "LV21-16": {
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Tây Nam",
+   "dt": 294.6,
+   "dtxd": 551.7,
+   "gia": 32221000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 32221000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "LV3-02": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Đông Nam",
+   "dt": 162.0,
+   "dtxd": 351.4,
+   "gia": 17520000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 17520000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "LV4-07": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Tây Bắc",
+   "dt": 162.0,
+   "dtxd": 351.4,
+   "gia": 16390000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16390000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD10-40": {
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 60.0,
+   "dtxd": 244.0,
+   "gia": 7488000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7488000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "TD10-70": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Đông",
+   "dt": 60.0,
+   "dtxd": 242.5,
+   "gia": 7465000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7465000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD4-01": {
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "dt": 115.0,
+   "dtxd": 449.5,
+   "gia": 15645003353,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15645003353
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "TD4-03": {
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "dt": 115.0,
+   "dtxd": 449.5,
+   "gia": 14204629800,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14204629800
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "TD4-07": {
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60.0,
+   "dtxd": 242.7,
+   "gia": 7433000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7433000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "TD4-20": {
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "dt": 74.0,
+   "dtxd": 293.6,
+   "gia": 8952821790,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8952821790
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "TD5-08": {
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Đông Nam",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "gia": 6694528015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694528015
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  },
+  "TD5-12": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "gia": 6739000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD5-14": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "gia": 6739000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD5-16": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Nam",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "gia": 6694000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD6-15": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Bắc",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "gia": 6556000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6556000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD9-04": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Đông Bắc",
+   "dt": 88.0,
+   "dtxd": 315.2,
+   "gia": 10730000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10730000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD9-13": {
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Tây",
+   "dt": 60.0,
+   "dtxd": 247.4,
+   "gia": 7082000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7082000000
+   },
+   "check": true,
+   "ngay": "12:25 28/12/2026"
+  },
+  "TD9-33": {
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "huong": "Tây",
+   "dt": 58.5,
+   "dtxd": 235.8,
+   "gia": 7117000000,
+   "gia_tron": true,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7117000000
+   },
+   "check": true,
+   "ngay": "12:24 28/12/2026"
+  },
+  "TD9-41": {
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "loai": null,
+   "dt": 60.0,
+   "dtxd": 247.4,
+   "gia": 7081794776,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7081794776
+   },
+   "check": true,
+   "ngay": "11:33 28/12/2026"
+  }
+ },
  "sold": {
   "HT4-23": "26/12/2026"
  },
- "an": []
+ "an": [
+  {
+   "ten": "LV16-2x",
+   "lo": [
+    "LV16-23",
+    "LV16-25",
+    "LV16-27",
+    "LV16-29"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "166,5",
+   "dtxd": "351,4",
+   "huong": "Bắc",
+   "gia": 21150000000,
+   "gia_tron": true,
+   "ngay": "12:24 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV5-0x",
+   "lo": [
+    "LV5-01",
+    "LV5-03",
+    "LV5-05",
+    "LV5-07"
+   ],
+   "src": "VHS",
+   "tcbg": "Giãn xây",
+   "dt": "198",
+   "dtxd": "405,5",
+   "huong": "Tây Bắc",
+   "gia": 19780000000,
+   "gia_tron": true,
+   "ngay": "12:24 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD6-1x",
+   "lo": [
+    "TD6-10",
+    "TD6-16"
+   ],
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "231,8",
+   "huong": "Nam",
+   "gia": 6695000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD10-1x",
+   "lo": [
+    "TD10-16",
+    "TD10-18"
+   ],
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "dt": "96",
+   "dtxd": "254",
+   "huong": "Đông",
+   "gia": 10371000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD6-2x",
+   "lo": [
+    "TD6-24",
+    "TD6-26"
+   ],
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Nam",
+   "gia": 6727000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT6-3x",
+   "lo": [
+    "HT6-34",
+    "HT6-38"
+   ],
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "dt": "72",
+   "dtxd": "290,4",
+   "huong": "Đông",
+   "gia": 8957000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT5-1x",
+   "lo": [
+    "HT5-17",
+    "HT5-19"
+   ],
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "dt": "72",
+   "dtxd": "280,1",
+   "huong": "Tây",
+   "gia": 8958000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT3-2x",
+   "lo": [
+    "HT3-23",
+    "HT3-25"
+   ],
+   "src": "SSM",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "huong": "Bắc",
+   "gia": 6965000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT10-0x",
+   "lo": [
+    "HT10-03",
+    "HT10-05",
+    "HT10-07"
+   ],
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "dt": "75",
+   "dtxd": "298,3",
+   "huong": "Tây Bắc",
+   "gia": 8627000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV2-0x",
+   "lo": [
+    "LV2-03",
+    "LV2-05",
+    "LV2-07"
+   ],
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "dt": "162",
+   "dtxd": "351,4",
+   "huong": "Tây Bắc",
+   "gia": 16394000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV3-0x",
+   "lo": [
+    "LV3-04",
+    "LV3-06"
+   ],
+   "src": "SSM",
+   "tcbg": "Giãn xây",
+   "dt": "162",
+   "dtxd": "351,4",
+   "huong": "Đông Nam",
+   "gia": 16958000000,
+   "gia_tron": true,
+   "ngay": "12:25 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD5-2x",
+   "lo": [
+    "TD5-22",
+    "TD5-28"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "231,8",
+   "huong": "Đông Nam",
+   "gia": 6682003028,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD6-1x",
+   "lo": [
+    "TD6-11",
+    "TD6-13"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6601732153,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD6-3x",
+   "lo": [
+    "TD6-33",
+    "TD6-35"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6601732153,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD6-3x",
+   "lo": [
+    "TD6-34",
+    "TD6-36"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Đông Nam",
+   "gia": 6726982028,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD7-1x",
+   "lo": [
+    "TD7-11",
+    "TD7-13"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6572507183,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD7-4x",
+   "lo": [
+    "TD7-45",
+    "TD7-47"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6573000000,
+   "gia_tron": true,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD7-5x",
+   "lo": [
+    "TD7-53",
+    "TD7-55",
+    "TD7-57"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6528000000,
+   "gia_tron": true,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD7-1x",
+   "lo": [
+    "TD7-16",
+    "TD7-18"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "72",
+   "dtxd": "284,1",
+   "huong": "Đông Nam",
+   "gia": 7969428607,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD9-1x",
+   "lo": [
+    "TD9-10",
+    "TD9-12"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "88",
+   "dtxd": "315,2",
+   "huong": "Đông Bắc - Tây Bắc",
+   "gia": 10733326262,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD9-4x",
+   "lo": [
+    "TD9-45",
+    "TD9-47",
+    "TD9-49"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "242,5",
+   "gia": 7243651566,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD4-2x",
+   "lo": [
+    "TD4-22",
+    "TD4-28"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "74",
+   "dtxd": "295",
+   "gia": 8966219790,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT2-5x",
+   "lo": [
+    "HT2-51",
+    "HT2-59"
+   ],
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7027424797,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT3-0x",
+   "lo": [
+    "HT3-03",
+    "HT3-09"
+   ],
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 7088460638,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT4-4x",
+   "lo": [
+    "HT4-41",
+    "HT4-43",
+    "HT4-49"
+   ],
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7653674168,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT4-4x",
+   "lo": [
+    "HT4-45",
+    "HT4-47"
+   ],
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 7556060168,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT10-2x",
+   "lo": [
+    "HT10-21",
+    "HT10-23",
+    "HT10-25",
+    "HT10-27",
+    "HT10-29"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "75",
+   "dtxd": "298,3",
+   "gia": 8350190981,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT11-2x",
+   "lo": [
+    "HT11-20",
+    "HT11-22",
+    "HT11-24",
+    "HT11-26",
+    "HT11-28"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "75",
+   "dtxd": "300,2",
+   "gia": 8629311219,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT11-1x",
+   "lo": [
+    "HT11-16",
+    "HT11-18"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "120",
+   "dtxd": "289",
+   "gia": 11579507839,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "DLTH-2x",
+   "lo": [
+    "DLTH-21",
+    "DLTH-27"
+   ],
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "dt": "108",
+   "dtxd": "407,3",
+   "gia": 14934751666,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  },
+  {
+   "ten": "DLTH-2x",
+   "lo": [
+    "DLTH-23",
+    "DLTH-25"
+   ],
+   "src": "DHD",
+   "tcbg": "Xây thô",
+   "dt": "162",
+   "dtxd": "421,4",
+   "gia": 19904382268,
+   "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1,
+   "ck": 1
+  }
+ ]
 }

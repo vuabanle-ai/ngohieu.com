@@ -24,8 +24,8 @@ TS = json.load(open(os.path.join(DA, 'thong-so.json'), encoding='utf-8')) if os.
 UA = {'User-Agent': 'Mozilla/5.0 choduan-sync'}
 MA = re.compile(r'(?<![A-Z0-9Đ])((?:ĐLTH|DLTH|ĐLTV|DLTV|ĐLLV|DLLV|ĐLDS|DLDS|TĐ|TD|HT|VHO|PQ|LV|CT)\d*-\d{1,3}[A-Z]?)(?![0-9]|[.,]\d|\s*M[²2]|M)')
 MA_AN = re.compile(r'(?<![A-Z0-9Đ])((?:ĐLTH|DLTH|ĐLTV|DLTV|ĐLLV|DLLV|ĐLDS|DLDS|TĐ|TD|HT|VHO|PQ|LV|CT)\d*-\d{1,2})[XY]')   # HT3-6X: giấu số cuối
-ANH = {'JH', 'VHS', 'SSM', 'ĐẤT VIỆT', 'MICC', 'TAY'}   # tên nguồn của căn từng nhập tay theo ảnh
-BIET = {'JH': 'JOYHOMES', 'VHS': 'VHS GROUP', 'SSM': 'SSM GROUP'}   # tên ghi ở căn nhập tay -> tên nguồn có link
+ANH = {'JH', 'VHS', 'SSM', 'DHD', 'ĐẤT VIỆT', 'MICC', 'TAY'}   # tên nguồn của căn từng nhập tay theo ảnh
+BIET = {'JH': 'JOYHOMES', 'VHS': 'VHS GROUP', 'SSM': 'SSM GROUP', 'DHD': 'DIAMOND'}   # tên ghi ở căn nhập tay -> tên nguồn có link
 VN = dt.timezone(dt.timedelta(hours=7))
 
 
@@ -260,12 +260,18 @@ def main():
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
         an_all += [(n['ten'], a) for a in an_ds or []]; doan_all += [(n['ten'], a) for a in doan or []]
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
-        if BIET.get(v.get('src')) in [s for s, _ in gom.get(k, [])]: continue   # đã có trên link của chính đại lý đó
+        if BIET.get(v.get('src')) in ok: continue        # link của chính đại lý đó đã đọc được: bỏ căn nhập từ ảnh
+        if v.get('check') and gom.get(k): continue        # căn theo ảnh: đại lý khác có link ghi căn này thì theo link
         gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='check' if v.get('check') else 'available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'), sau_ud=v.get('sau_ud'), tts=v.get('bg', {}).get('tts'), vay18=v.get('bg', {}).get('vay18'))))
     av, ck, sd = {}, {}, {}
-    cum = json.load(open(TAY, encoding='utf-8')).get('an', [])
+    cum = []
     cu0 = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     f0 = {k: v[0][1] for k, v in gom.items() if all(x['st'] != 'sold' for _, x in v)}
+    for c in json.load(open(TAY, encoding='utf-8')).get('an', []):      # căn giấu số nhập từ ảnh
+        if BIET.get(c['src']) in ok: continue
+        if any(k in f0 and f0[k].get('gia') and abs(f0[k]['gia'] - c['gia']) <= 1e7 for k in c['lo']): continue   # chính là căn đã rõ mã
+        c['lo'] = [k for k in c['lo'] if k not in gom and k not in (cu0.get('sold') or {})]
+        if c['lo']: cum.append(c)
     for k, src, r in gan_cum(an_all, f0, {**(cu0.get('sold') or {}), **{k: 1 for k, v in gom.items() if k not in f0}}, cum):
         gom.setdefault(k, []).append((src, dict(st='available', gia=r['gia'], gia_tron=r['tron'])))
     f1 = {k: max((x for _, x in v), key=lambda x: x.get('gia') or 0) for k, v in gom.items() if all(x['st'] != 'sold' for _, x in v)}
