@@ -6,5 +6,5 @@
 //  4. Dán token vào dòng PC3D_ION dưới đây (giữ trong dấu nháy), đẩy lại web là hiện nút "Phối cảnh 3D".
 // Nếu dùng khóa Google Maps (có bật thanh toán, Google cho hạn mức miễn phí hằng tháng) thì dán vào PC3D_GOOGLE,
 // trang sẽ ưu tiên khóa Google.
-window.PC3D_ION = '';
+window.PC3D_ION = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InJMYkRzMUNoWkVPYWwyMUIiLCJqdGkiOiJjMWJlNGFmZC03N2UxLTQ5NzMtOWE0MC1hOGQ2MDU3NzkzNGEiLCJpZCI6NTc2NjA1LCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoidW5kZWZpbmVkX2RlZmF1bHQiLCJpYXQiOjE3OTg0NTI0NDF9.UbJLGtjPNP8XGM_Hb-xQVgrV6FYeRbQ03n-WYa_FW50';
 window.PC3D_GOOGLE = '';
