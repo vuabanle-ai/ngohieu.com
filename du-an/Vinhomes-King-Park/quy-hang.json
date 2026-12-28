@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:22 28/12/2026",
+ "updated": "17:27 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -569,10 +569,6 @@
     },
     {
      "src": "VICTORY",
-     "gia": 7034185692
-    },
-    {
-     "src": "ATDHOMES",
      "gia": 7034185692
     }
    ]
