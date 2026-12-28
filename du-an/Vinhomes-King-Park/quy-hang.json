@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:02 28/12/2026",
+ "updated": "17:12 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -433,7 +433,7 @@
    }
   },
   "HT2-40": {
-   "src": "HDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -446,6 +446,10 @@
     "vat": 531254257
    },
    "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7361424462
+    },
     {
      "src": "HDHOMES",
      "gia": 7361424462
@@ -542,7 +546,7 @@
    }
   },
   "HT2-56": {
-   "src": "HDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -555,6 +559,10 @@
     "vat": 501505277
    },
    "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7034185692
+    },
     {
      "src": "HDHOMES",
      "gia": 7034185692
@@ -730,7 +738,7 @@
    }
   },
   "HT3-18": {
-   "src": "HDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -743,6 +751,10 @@
     "vat": 506583827
    },
    "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7090049734
+    },
     {
      "src": "HDHOMES",
      "gia": 7090049734
@@ -835,7 +847,7 @@
    }
   },
   "HT3-42": {
-   "src": "HDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -848,6 +860,10 @@
     "vat": 508481552
    },
    "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7110924713
+    },
     {
      "src": "HDHOMES",
      "gia": 7110924713
@@ -1637,7 +1653,7 @@
    }
   },
   "TD6-05": {
-   "src": "HDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
@@ -1650,6 +1666,10 @@
     "vat": 462191319
    },
    "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6601732153
+    },
     {
      "src": "HDHOMES",
      "gia": 6601732153
@@ -1665,7 +1685,7 @@
    ]
   },
   "TD6-13": {
-   "src": "HDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
@@ -1679,6 +1699,10 @@
     "vat": 462191319
    },
    "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6601732153
+    },
     {
      "src": "HDHOMES",
      "gia": 6601732153
@@ -1831,7 +1855,7 @@
    "huong": "Tây Nam"
   },
   "TD7-13": {
-   "src": "HDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
@@ -1844,6 +1868,10 @@
     "vat": 459534504
    },
    "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6572507183
+    },
     {
      "src": "HDHOMES",
      "gia": 6572507183
