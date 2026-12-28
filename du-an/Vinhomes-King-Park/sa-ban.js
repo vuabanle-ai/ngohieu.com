@@ -577,19 +577,20 @@ const AN = (quy.an || []).map(a => ({ n: 1, ...a, ds: a.lo.map(c => byCode.get(c
   for (const [v, phang, mo] of [[n2, true, .38], [n3, false, .5], [v2, true, 1], [v3, false, 1]]) { if (!v.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: mo < 1 ? 0x22c55e : 0x0b9f4a, opacity: mo, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.renderOrder = mo < 1 ? 2 : 3; m.userData.phang = phang; m.visible = false; scene.add(m); anVien.push(m) } }
 // ---------- biển giá nổi trên căn (như sa bàn Phố Hiến): nền trắng, viền đỏ, số giá to ----------
+const JH = new Set(['JH', 'JOYHOMES']), laJH = q => !!q && [q, ...(q.offers || [])].some(o => JH.has(o.src));   // quỹ F1 của anh Hiếu: ô giá nền đỏ, chữ trắng (28/12/2026); không ghi tên ra trang
 const badges = [];
 { const stickR = new THREE.MeshBasicMaterial({ color: 0xd7261e }), stickY = new THREE.MeshBasicMaterial({ color: 0xf2b705 });
   const stickG = new THREE.CylinderGeometry(.35, .35, 1, 6);
   for (const { L, a } of [...lots.map(L => ({ L })), ...AN.filter(a => a.m).map(a => ({ L: a.m, a }))]) {
     const q = a ? null : AVL[L.code] || CHK[L.code], gia = a ? a.gia : q && (AVL[L.code] ? tttd(q) : (q.bg?.tttd || q.gia));
     if (!gia || (!a && SOLD[L.code])) continue;
-    const chk = !a && !AVL[L.code], cn = document.createElement('canvas'); const g = cn.getContext('2d');
+    const chk = !a && !AVL[L.code], jh = !chk && laJH(a || q), cn = document.createElement('canvas'); const g = cn.getContext('2d');
     const t = (gia / 1e9).toFixed(2).replace('.', ',') + (a?.n > 1 ? ' ×' + a.n : '');
     // khung ôm sát chữ số, không chừa khoảng trống hai đầu (anh Hiếu yêu cầu 27/12/2026)
     const F = '800 118px "Be Vietnam Pro",Arial,sans-serif'; g.font = F; cn.width = Math.ceil(g.measureText(t).width) + 60; cn.height = 136; g.font = F;
-    g.fillStyle = chk ? '#fff6cc' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 12;
+    g.fillStyle = chk ? '#fff6cc' : jh ? '#d7261e' : '#fff'; g.strokeStyle = chk ? '#f2b705' : '#d7261e'; g.lineWidth = 12;
     g.beginPath(); g.roundRect(7, 7, cn.width - 14, 122, 44); g.fill(); g.stroke();
-    g.fillStyle = chk ? '#8a6a00' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, cn.width / 2, 74);
+    g.fillStyle = chk ? '#8a6a00' : jh ? '#fff' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, cn.width / 2, 74);
     const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
     sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
