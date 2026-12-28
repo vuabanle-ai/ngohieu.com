@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "12:15 28/12/2026",
+ "updated": "12:28 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-101": {
@@ -2045,6 +2045,320 @@
    "gia_tron": false,
    "n": 1,
    "tu": 1
+  },
+  {
+   "ten": "TD5-2x",
+   "lo": [
+    "TD5-23",
+    "TD5-24",
+    "TD5-25",
+    "TD5-26"
+   ],
+   "src": "METALAND",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "gia": 6601732153,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD6-0x",
+   "lo": [
+    "TD6-01",
+    "TD6-02",
+    "TD6-03",
+    "TD6-04",
+    "TD6-05",
+    "TD6-06"
+   ],
+   "src": "METALAND",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "gia": 6739507015,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD8-0x",
+   "lo": [
+    "TD8-01"
+   ],
+   "src": "METALAND",
+   "tcbg": "Giãn xây",
+   "dt": "106",
+   "dtxd": "388,1",
+   "gia": 13167341350,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD10-8x",
+   "lo": [
+    "TD10-80",
+    "TD10-82"
+   ],
+   "src": "METALAND",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "242,5",
+   "gia": 7464926344,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV1-2x",
+   "lo": [
+    "LV1-20"
+   ],
+   "src": "METALAND",
+   "tcbg": "Giãn xây",
+   "dt": "162",
+   "dtxd": "",
+   "gia": 17600000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT3-0x",
+   "lo": [
+    "HT3-03",
+    "HT3-04",
+    "HT3-09"
+   ],
+   "src": "METALAND",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 6879710847,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT6-0x",
+   "lo": [
+    "HT6-04",
+    "HT6-06"
+   ],
+   "src": "METALAND",
+   "tcbg": "Xây thô",
+   "dt": "72",
+   "dtxd": "290,4",
+   "gia": 8706068927,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "DLTH-0x",
+   "lo": [
+    "DLTH-05",
+    "DLTH-07"
+   ],
+   "src": "METALAND",
+   "tcbg": "Xây thô",
+   "dt": "108",
+   "dtxd": "417,9",
+   "gia": 15036193670,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT-0x",
+   "lo": [
+    "HT-02"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Xây thô",
+   "dt": "106,2",
+   "dtxd": "411,9",
+   "gia": 14351440934,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT8-0x",
+   "lo": [
+    "HT8-06"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Xây thô",
+   "dt": "82,3",
+   "dtxd": "279,3",
+   "gia": 10531311736,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT-1x",
+   "lo": [
+    "HT-19"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Giãn xây",
+   "dt": "214,2",
+   "dtxd": "457,9",
+   "gia": 23217000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD10-2x",
+   "lo": [
+    "TD10-20",
+    "TD10-22",
+    "TD10-24",
+    "TD10-26",
+    "TD10-28"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "242,5",
+   "gia": 7452401357,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD5-0x",
+   "lo": [
+    "TD5-01",
+    "TD5-03",
+    "TD5-05",
+    "TD5-07",
+    "TD5-09"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "gia": 6823006931,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "TD9-0x",
+   "lo": [
+    "TD9-01",
+    "TD9-03",
+    "TD9-05",
+    "TD9-07",
+    "TD9-09"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "244",
+   "gia": 7049256776,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "DLTH-0x",
+   "lo": [
+    "DLTH-03",
+    "DLTH-05",
+    "DLTH-07",
+    "DLTH-09"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Xây thô",
+   "dt": "108",
+   "dtxd": "407,3",
+   "gia": 15310501289,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "TD10-7x",
+   "lo": [
+    "TD10-70",
+    "TD10-72",
+    "TD10-74",
+    "TD10-76",
+    "TD10-78"
+   ],
+   "src": "ASTAR",
+   "tcbg": "",
+   "dt": "60",
+   "dtxd": "247,4",
+   "gia": 7511819344,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "HT-6x",
+   "lo": [
+    "HT-68"
+   ],
+   "src": "ASTAR",
+   "tcbg": "Xây thô",
+   "dt": "137,2",
+   "dtxd": "417,9",
+   "gia": 15655000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "DLTH-0x",
+   "lo": [
+    "DLTH-01"
+   ],
+   "src": "ASTAR",
+   "tcbg": "Xây thô",
+   "dt": "132",
+   "dtxd": "427,9",
+   "gia": 18467806234,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
   }
  ]
 }
