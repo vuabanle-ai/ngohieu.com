@@ -569,7 +569,7 @@ const AN = (quy.an || []).map(a => ({ n: 1, ...a, ds: a.lo.map(c => byCode.get(c
     const L0 = a.ds[0], ch = Math.floor(so(L0) / 10), le = a.ds.filter(L => so(L) % 2).length, ph = le * 2 >= a.ds.length ? 1 : 0;
     const kh0 = L0.pre + ch + ph + L0.dt, hep = a.ma_an && !da.has(kh0), s0 = Math.min(...a.ds.map(so)), s1 = Math.max(...a.ds.map(so));   // bảng hàng ghi sẵn khoảng số (1-5): chỉ bôi đúng khoảng đó
     const cum = lots.filter(L => (!hep || (so(L) >= s0 && so(L) <= s1)) && L.pre === L0.pre && Math.floor(so(L) / 10) === ch && so(L) % 2 === ph && +L.dt === +L0.dt && !SOLD[L.code]);
-    const con = [...cum], doan = [];
+    const con = cum.length ? [...cum] : [...a.ds], doan = [];
     while (con.length) { const d = [con.shift()]; for (let k = 0; k < d.length; k++) for (let i = con.length - 1; i >= 0; i--) if (ke(d[k], con[i])) d.push(con.splice(i, 1)[0]); doan.push(d) }
     doan.sort((x, y) => y.length - x.length); const D = doan[0].sort((x, y) => +x.code.split('-')[1] - +y.code.split('-')[1]);
     const kh = kh0 + (hep ? '|' + a.ma_an : ''), moi = !da.has(kh); if (moi) da.set(kh, []); da.get(kh).push(a); a.D = D; a.ds = [...new Set([...cum, ...a.ds])];
@@ -885,7 +885,7 @@ function select(L, fly) {
   const rows = [['Dự án', duAn(L.zone)], ['Phân khu', ZNAME[L.zone] || L.zone], ['Dãy', L.pre], ['Loại hình', lo]];
   if (ZMOI.has(L.zone)) rows.push(['Kiến trúc', `${ZARCH[L.zone]} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT, chưa có mẫu nhà chi tiết)</small>`]); else { const A = ARCH[L.t] || ARCH.Y, st = ZARCH[L.zone] || 'Tân cổ điển'; rows.push(['Kiến trúc', `${st} · ${MAUC.has(L.code) ? MAUINFO[MAUC.get(L.code)][0] : 'mẫu ' + arch(L.zone, L.t, L.code).m} · ${A.fl} tầng + 1 tầng ${MODERN(L.zone) ? 'tum' : 'áp mái'} <small style="color:var(--mut);font-weight:400">(theo tài liệu CĐT)</small>`]) }
   if (q?.quy) rows.push(['Quỹ', q.quy]);
-  for (const a of AN) if (a.lo.includes(L.code)) rows.push(['Đang có trong cụm này', `<b style="color:var(--mr)">${a.ten} · ${a.gia_tron ? ty3(a.gia) : VN(a.gia)}</b><br><small style="font-weight:400">${a.sau_ud ? 'Giá theo tiến độ, sau ưu đãi, gồm VAT và KPBT · thanh toán sớm ' + ty3(a.tts) + ' · vay 70% 18 tháng ' + ty3(a.vay18) : 'Gồm VAT, chưa KPBT'} · ${a.tcbg} · ${a.dt} m²${a.dtxd ? ' · sàn ' + a.dtxd + ' m²' : ''}. Là ${a.n} trong ${a.ds.length} căn ${a.lo.join(', ')}; hỏi admin để biết đúng số căn</small>`]);
+  for (const a of AN) if (a.lo.includes(L.code)) rows.push([a.ck ? 'Trong cụm này, check admin' : 'Đang có trong cụm này', `<b style="color:var(--mr)">${a.ten} · ${a.gia_tron ? ty3(a.gia) : VN(a.gia)}</b><br><small style="font-weight:400">${a.sau_ud ? 'Giá theo tiến độ, sau ưu đãi, gồm VAT và KPBT · thanh toán sớm ' + ty3(a.tts) + ' · vay 70% 18 tháng ' + ty3(a.vay18) : 'Gồm VAT, chưa KPBT'} · ${a.tcbg} · ${a.dt} m²${a.dtxd ? ' · sàn ' + a.dtxd + ' m²' : ''}. Là ${a.n} trong ${a.ds.length} căn ${a.lo.join(', ')}; hỏi admin để biết đúng số căn</small>`]);
   if (q?.dt || L.dt) rows.push(['DT đất', (q?.dt || L.dt) + ' m²']); else rows.push(['DT đất', 'Chờ bản vẽ CĐT']);
   if (DOC_ANH.has(L.code)) rows.push(['Nguồn số liệu', '<small style="color:var(--mut);font-weight:400">Đọc từ ảnh sơ đồ, đang chờ đối chiếu bản vẽ CĐT</small>']);
   const ts = TSO[L.code];
@@ -1019,7 +1019,7 @@ $('srch').onsubmit = e => {
 const avl = Object.entries(AVL).sort((a, b) => (tttd(a[1]) || 9e15) - (tttd(b[1]) || 9e15));
 const onMap = avl.filter(([c]) => byCode.has(c)), off = [...Object.keys(AVL), ...Object.keys(CHK), ...Object.keys(SOLD)].filter(c => !byCode.has(c)).map(c => [c]);
 $('quyN').textContent = onMap.length + AN.reduce((s, a) => s + a.n, 0); $('quyD').textContent = quy.updated || '';
-$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('') + AN.map(a => `<li><button data-c="${a.m?.code || ''}"><b>${a.ten}${a.n > 1 ? ' ×' + a.n : ''}</b><span>${a.loai || 'Biệt thự'} · ${a.dt} m²</span><em>${ty(a.gia)}</em></button></li>`).join('');
+$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('') + AN.map(a => `<li><button data-c="${a.m?.code || ''}"><b>${a.ten}${a.n > 1 ? ' ×' + a.n : ''}</b><span>${a.loai || 'Biệt thự'} · ${a.dt} m²${a.ck ? ' · check admin' : ''}</span><em>${ty(a.gia)}</em></button></li>`).join('');
 const ckl = Object.entries(CHK).filter(([c]) => byCode.has(c));
 $('ckN').textContent = ckl.length;
 $('chk').innerHTML = ckl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="o">${q.gia ? ty(q.gia) : 'check'}</em></button></li>`).join('');
@@ -1087,7 +1087,7 @@ window.SangCan?.ba(canvas, camera, () => { const L = lots[sel]; if (!L?.poly) re
   const V8 = ['B', 'DB', 'D', 'DN', 'N', 'TN', 'T', 'TB'], ke = d => { const a = [...d].map(x => V8.indexOf(x)); return a.every(x => a.every(y => { const k = Math.abs(x - y); return Math.min(k, 8 - k) <= 1 })) };   // hai bảng hàng ghi trái nhau (lệch quá 45°) thì không suy
   const huong = L => { const h = tho(L), d = hd[phia(L)]; return h.length ? h.join(', ') : d && ke(d) ? [...d].join(', ') : '' };
   const can = () => [...lots.filter(L => L.av || L.ck).map(L => { const q = AVL[L.code] || CHK[L.code]; return { ma: L.code, ten: L.code, tt: L.av ? 'con' : 'check', gia: tttd(q) || q.gia || null, dt: q.dt || L.dt, loai: TH[L.t], huong: huong(L) } }),
-    ...AN.map(a => ({ ma: a.ma, ten: a.ten + (a.n > 1 ? ' (' + a.n + ' căn)' : ''), tt: 'con', gia: a.gia, dt: +String(a.dt).replace(',', '.') || null, loai: a.m ? TH[a.m.t] : '', huong: a.m ? huong(a.m) : '' }))];
+    ...AN.map(a => ({ ma: a.ma, ten: a.ten + (a.n > 1 ? ' (' + a.n + ' căn)' : ''), tt: a.ck ? 'check' : 'con', gia: a.gia, dt: +String(a.dt).replace(',', '.') || null, loai: a.m ? TH[a.m.t] : '', huong: a.m ? huong(a.m) : '' }))];
   const vien = ds => { for (const m of locVien.splice(0)) { scene.remove(m); m.geometry.dispose(); m.material.dispose() } if (!ds.length) return;
     for (const phang of [true, false]) { const v = [];
       for (const L of ds) { const p = L.poly.map(([x, z]) => [X(x), Z(z)]), y = phang ? .7 : L.h + .7, w = 1.1;

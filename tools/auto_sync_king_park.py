@@ -100,7 +100,7 @@ def cot(head, *mau, tru=()):
     return None
 
 
-def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True):
+def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True, doan=None):
     """rows: [(dòng ẩn?, [(giá trị, 'do' nền đỏ/gạch | 'vang' | '')])] -> {mã: thông tin}"""
     out = {}; head = None
     for an, r in rows:
@@ -123,6 +123,14 @@ def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True):
             if m and (k := chuan(m.group(1))): ma = k; mau_ma = mau if mau_phu else ''; break
         g = lambda k: r[C[k]][0] if C[k] is not None and C[k] < len(r) else None
         if can_gia and C['gia'] is None and C['cv'] is None: continue   # bảng thông số, bảng giá dự kiến: không phải quỹ hàng
+        if not ma and doan is not None:            # nguồn ẩn cột mã: giữ cả dòng, bôi cả đoạn căn (gan_doan)
+            c = re.sub(r'\s*-\s*', '-', str(g('ma') or '').upper()); m = MA_AN.search(c); gia, dd = so(g('gia'), True), so(g('dt'))
+            if gia and 1e3 <= gia < 1e6: gia *= 1e6    # ô ghi theo triệu, chỉ định dạng hiện ra tỷ
+            if not m or an or r[C['ma']][1] == 'do' or not gia or not dd or not 40e6 <= gia / dd <= 400e6 or re.search(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b|HẾT HÀNG|THU CĂN', ' '.join(txt).upper()): continue
+            o = c + ' ' + ' '.join(t.strip().upper() for t in txt if t.strip().upper() in ('LẺ', 'CHẴN'))
+            doan.append(dict(ma=m.group(1).replace('Đ', 'D'), dt=dd, dtxd=so(g('xd')), gia=round(gia), tc=str(g('tc') or '').strip(), le=1 if 'LẺ' in o else 0 if 'CHẴN' in o else None,
+                             ck=r[C['ma']][1] == 'vang' or bool(re.search(r'LOCK|CHECK|GIỮ', ' '.join(txt).upper()))))
+            continue
         if not ma:
             m = MA_AN.search(str(g('ma') or '').upper()) if an_ds is not None and not an else None
             mc = r[C['ma']][1] if m else ''; gia, xd, dd = so(g('gia'), True), so(g('xd')), so(g('dt'))
@@ -151,8 +159,8 @@ def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True):
     return out
 
 
-def doc_xlsx(data, tabs=None, an_ds=None, moi=False, mau_phu=True, cot_an=True):
-    """cot_an=False (nguồn khai "cot_an": false): đại lý ẩn cột mã đầy đủ thì không đọc cột đó, chỉ dùng mã đầy đủ đang hiện; căn giấu số bỏ qua (đoán theo diện tích dễ ra sai căn)."""
+def doc_xlsx(data, tabs=None, an_ds=None, moi=False, mau_phu=True, cot_an=True, doan=None):
+    """cot_an=False (nguồn khai "cot_an": false): đại lý ẩn cột mã đầy đủ thì không đọc cột đó, chỉ dùng mã đầy đủ đang hiện; căn giấu số gom vào `doan` để bôi cả đoạn."""
     wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
     kq = {}
     for ws in wb.worksheets:
@@ -161,7 +169,7 @@ def doc_xlsx(data, tabs=None, an_ds=None, moi=False, mau_phu=True, cot_an=True):
         che = set() if cot_an else {i for d in ws.column_dimensions.values() if d.hidden for i in range(d.min, d.max + 1)}
         rows = [(ws.row_dimensions[i].hidden, [(None, '') if c.column in che else (c.value, 'do' if do_(c) or bool(c.font and c.font.strike) else 'vang' if vang(c) else '') for c in row])
                 for i, row in enumerate(ws.iter_rows(), ws.min_row)]
-        for k, v in doc_bang(rows, an_ds, moi, mau_phu).items(): kq.setdefault(k, v)
+        for k, v in doc_bang(rows, an_ds, moi, mau_phu, doan).items(): kq.setdefault(k, v)
     return kq
 
 
@@ -202,22 +210,41 @@ def gan_cum(ds, av, sd, cum):
     return mot
 
 
+def gan_doan(ds, co, ban, cum):
+    """Căn giấu số của nguồn ẩn cột mã (anh Hiếu yêu cầu 28/12/2026): bôi cả đoạn căn cùng chục, cùng DT đất, cùng phía đường nếu bảng ghi lẻ / chẵn.
+    Không bao giờ chốt ra một mã. Trùng giá (lệch dưới 6 triệu do làm tròn) với căn đã rõ mã hoặc cụm đã có trong cùng đoạn thì bỏ. co: căn đang có, ban: căn chắc chắn đã bán."""
+    f = lambda x: float(str(x).replace(',', '.')); gan = lambda a, b: a and b and abs(a - b) <= 6e6; s = lambda x: f'{x:g}'.replace('.', ',')
+    for src, r in ds:
+        lo = [k for k, l in LOTS.items() if re.fullmatch(re.escape(r['ma']) + r'\d', k) and l[4] and abs(f(l[4]) - r['dt']) < .06 and k not in ban]
+        lo = [k for k in lo if r['le'] is not None and int(k[-1]) % 2 == r['le']] or lo   # bảng ghi nhầm lẻ / chẵn thì theo DT đất
+        if r['le'] is None and r['dtxd']:           # không ghi lẻ / chẵn: lấy DT sàn để biết phía đường
+            lo = [k for k in lo if k in TS and abs(f(TS[k][3]) - r['dtxd']) < .06] or lo
+        if not lo: print('  giấu số, không có đoạn căn nào khớp DT đất:', src, r['ma'] + 'x', r['dt']); continue
+        if any(gan(co.get(k, {}).get('gia'), r['gia']) for k in lo): continue
+        c = next((c for c in cum if c['ten'].upper() == r['ma'] + 'X' and abs(f(c['dt']) - r['dt']) < .06 and gan(c['gia'], r['gia'])), None)
+        if c:
+            if c['src'] == src and c.get('doan'): c['n'] = min(c['n'] + 1, len(c['lo']))
+            continue
+        tc = next((TS[k][1] for k in lo if k in TS), '') or ('Xây thô' if 'THÔ' in r['tc'].upper() else 'Giãn xây' if 'GIÃN' in r['tc'].upper() else '')
+        cum.append({'ten': r['ma'] + 'x', 'lo': sorted(lo), 'src': src, 'tcbg': tc, 'dt': s(r['dt']), 'dtxd': s(r['dtxd']) if r['dtxd'] else '', 'gia': r['gia'], 'gia_tron': False, 'n': 1, 'tu': 1, 'doan': 1, **({'ck': 1} if r['ck'] else {})})
+
+
 def main():
     tu = sys.argv[sys.argv.index('--tu-thu-muc') + 1] if '--tu-thu-muc' in sys.argv else None
     gom = {}; ok = set(); bo = set()           # mã -> [(nguồn, thông tin)]
-    an_all = []
+    an_all = []; doan_all = []
     for n in CFG['nguon'] + ([] if tu else do_link(CFG['nguon'])):
         if n.get('bo'): bo.add(n['ten']); continue
         if tu:
             p = os.path.join(tu, n['ten'] + '.xlsx'); data = open(p, 'rb').read() if os.path.exists(p) else None
         else: data = tai(n['id'])
         if not data: print(f"{n['ten']}: không tải được"); continue
-        an_ds = [] if n.get('moi') and n.get('cot_an', True) else None
-        try: kq = doc_xlsx(data, n.get('tabs'), an_ds, bool(n.get('moi')), n.get('mau_phu', True), n.get('cot_an', True))
+        an_ds = [] if n.get('moi') and n.get('cot_an', True) else None; doan = None if n.get('cot_an', True) else []
+        try: kq = doc_xlsx(data, n.get('tabs'), an_ds, bool(n.get('moi')), n.get('mau_phu', True), n.get('cot_an', True), doan)
         except Exception as e: print(f"{n['ten']}: lỗi đọc {e}"); continue
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))
-        an_all += [(n['ten'], a) for a in an_ds or []]
+        an_all += [(n['ten'], a) for a in an_ds or []]; doan_all += [(n['ten'], a) for a in doan or []]
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
         if BIET.get(v.get('src')) in [s for s, _ in gom.get(k, [])]: continue   # đã có trên link của chính đại lý đó
         gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='check' if v.get('check') else 'available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'), sau_ud=v.get('sau_ud'), tts=v.get('bg', {}).get('tts'), vay18=v.get('bg', {}).get('vay18'))))
@@ -227,6 +254,8 @@ def main():
     f0 = {k: v[0][1] for k, v in gom.items() if all(x['st'] != 'sold' for _, x in v)}
     for k, src, r in gan_cum(an_all, f0, {**(cu0.get('sold') or {}), **{k: 1 for k, v in gom.items() if k not in f0}}, cum):
         gom.setdefault(k, []).append((src, dict(st='available', gia=r['gia'], gia_tron=r['tron'])))
+    f1 = {k: max((x for _, x in v), key=lambda x: x.get('gia') or 0) for k, v in gom.items() if all(x['st'] != 'sold' for _, x in v)}
+    gan_doan(doan_all, f1, {k for k, v in gom.items() if k not in f1} | {k for k, v in (cu0.get('sold') or {}).items() if v.get('why') != 'không còn trên bảng hàng đại lý' and k not in f1} | set(json.load(open(TAY, encoding='utf-8')).get('sold', {})), cum)
     cum += [c for c in cu0.get('an', []) if c.get('tu') and c['src'] not in ok | bo]      # đại lý lỗi tải: giữ cụm cũ
     for k, ds in sorted(gom.items()):
         L = LOTS[k]; t = TS.get(k)
