@@ -513,3 +513,10 @@
 
 ## Menu đầu trang không được díu chữ, không hiện thanh cuộn (anh Hiếu báo 28/12/2026)
 - `.menu a` luôn `flex:none` (assets/site.css). Thêm mục menu hay nút đầu trang thì đo lại ở 360, 390, 768, 821, 1024, 1261, 1280, 1366, 1536, 1920 px: `.menu` không được có scrollWidth > clientWidth. Khung nội dung hẹp lại khi màn hình rộng ra (lề 4vw), nên phải thử cả 1920.
+
+## King Park: sắp xếp quỹ căn, phiếu tính giá hiện sẵn (anh Hiếu yêu cầu 28/12/2026)
+- Trên danh sách "Quỹ căn còn hàng" có 3 ô `#sx`: Sắp xếp (giá, mã A – Z, Z – A, phân khu, diện tích), Phân khu, Khoảng giá. Code ở sa-ban.js, mục "sắp xếp, lọc quỹ căn".
+- Thẻ căn còn hàng (kể cả cụm chưa rõ mã) hiện sẵn phiếu tính giá: `phieu.js`, chính sách ở `CS`, tiến độ ở `TIEN_DO`. Có CSBH mới thì sửa ở đó và mục CSBH trong index.html, tăng `?v=`; cộng các đợt phải ra đúng tổng.
+- Căn giãn xây cần tiền xây (`bg.tong_xay`): bảng hàng chưa tách nên để người xem nhập, KHÔNG tự đoán đơn giá xây. Có phiếu CĐT của căn giãn xây thì đối chiếu rồi điền.
+- Biệt thự Lam Viên, thanh toán sớm: bảng CĐT in các đợt cộng lại 110% tiền đất nên chưa chia đợt, chờ bản đúng.
+- Cách tính chiết khấu 8%, KPBT 0,5% là tạm tính, chưa đối chiếu với phiếu chủ đầu tư nào.

@@ -1,4 +1,5 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
+import { moPhieu } from './phieu.js?v=1';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -938,10 +939,11 @@ function mauNha(L) {
 }
 
 // ---------- phiếu tính giá + ảnh chỉ căn ----------
-let curL = null, curQ = null, ptgKey = 'tttd';
+let curL = null, curQ = null;
 function extras(L, q) {
   curL = L; curQ = q;
-  $('ptg').hidden = true;
+  { const so = v => +String(v ?? '').replace(',', '.') || null, cum = AVL[L.code] ? null : SOLD[L.code] ? null : AN.find(a => a.m === L) || AN.find(a => a.lo.includes(L.code)), c = AVL[L.code] || cum, G = c && tttd(c);   // căn còn hàng (kể cả cụm chưa rõ mã) hiện sẵn phiếu; giá đã trừ ưu đãi thì không tính chồng
+    moPhieu(G && !c.sau_ud ? { ma: L.code, ten: cum ? cum.ten : L.code, gia: G, chuaVat: c.bg?.chua_vat, xay: c.bg?.tong_xay, tcbg: c.tcbg || TSO[L.code]?.[1], khu: L.zone, tenKhu: ZNAME[L.zone], dt: c.dt || L.dt, dtxd: c.dtxd || so(TSO[L.code]?.[3]), bt: L.t === 'P' || L.t === 'K' } : null, save) }
   const img = chiCan(L); $('ccImg').src = img.toDataURL('image/jpeg', .9);
   const links = (q?.anh || []).map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Ảnh căn ${q.anh.length > 1 ? i + 1 : ''} ›</a>`).join(' ');
   $('ccLinks').innerHTML = links;
@@ -1019,7 +1021,22 @@ $('srch').onsubmit = e => {
 const avl = Object.entries(AVL).sort((a, b) => (tttd(a[1]) || 9e15) - (tttd(b[1]) || 9e15));
 const onMap = avl.filter(([c]) => byCode.has(c)), off = [...Object.keys(AVL), ...Object.keys(CHK), ...Object.keys(SOLD)].filter(c => !byCode.has(c)).map(c => [c]);
 $('quyN').textContent = onMap.length + AN.reduce((s, a) => s + a.n, 0); $('quyD').textContent = quy.updated || '';
-$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('') + AN.map(a => `<li><button data-c="${a.m?.code || ''}"><b>${a.ten}${a.n > 1 ? ' ×' + a.n : ''}</b><span>${a.loai || 'Biệt thự'} · ${a.dt} m²${a.ck ? ' · check admin' : ''}</span><em>${ty(a.gia)}</em></button></li>`).join('');
+// sắp xếp, lọc quỹ căn (anh Hiếu yêu cầu 28/12/2026): mã A–Z, Z–A, phân khu, diện tích, giá, khoảng giá
+{ const TK = Object.keys(ZNAME), so = v => +String(v ?? '').replace(',', '.') || 0, soSanh = new Intl.Collator('vi', { numeric: true }).compare;
+  const ds = [...onMap.map(([c, q]) => { const L = byCode.get(c); return { ma: c, mo: c, khu: L.zone, dt: so(q.dt || L.dt), gia: tttd(q) || 0, chu: `${q.loai || ''} · ${q.dt || '?'} m²` } }),
+    ...AN.map(a => ({ ma: a.ten, them: a.n > 1 ? ' ×' + a.n : '', n: a.n, mo: a.m?.code || '', khu: (a.m || byCode.get(a.lo[0]))?.zone, dt: so(a.dt), gia: a.gia || 0, chu: `${a.loai || 'Biệt thự'} · ${a.dt} m²${a.ck ? ' · check admin' : ''}` }))];
+  const dem = l => l.reduce((s, x) => s + (x.n || 1), 0), M = [0, 7, 8, 10, 15, 20, 30, 1e3], KG = M.slice(0, -1).map((a, i) => [a, M[i + 1]]);
+  const trong = (x, [a, b]) => x.gia >= a * 1e9 && x.gia < b * 1e9 && x.gia > 0, tenK = ([a, b]) => !a ? `Dưới ${b} tỷ` : b === 1e3 ? `Từ ${a} tỷ` : `${a} – ${b} tỷ`;
+  const cuoi = (x, y, k) => (!x[k]) - (!y[k]), gia = (x, y) => cuoi(x, y, 'gia') || x.gia - y.gia, ma = (x, y) => soSanh(x.ma, y.ma);
+  const SX = { gt: ['Giá thấp đến cao', gia], gc: ['Giá cao đến thấp', (x, y) => cuoi(x, y, 'gia') || y.gia - x.gia], az: ['Mã căn A – Z', ma], za: ['Mã căn Z – A', (x, y) => ma(y, x)], pk: ['Theo phân khu', (x, y) => TK.indexOf(x.khu) - TK.indexOf(y.khu) || ma(x, y)], dt: ['Diện tích nhỏ đến lớn', (x, y) => cuoi(x, y, 'dt') || x.dt - y.dt || gia(x, y)], dl: ['Diện tích lớn đến nhỏ', (x, y) => cuoi(x, y, 'dt') || y.dt - x.dt || gia(x, y)] };
+  $('sxS').innerHTML = Object.entries(SX).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+  $('sxK').innerHTML = '<option value="">Tất cả phân khu</option>' + TK.filter(k => ds.some(x => x.khu === k)).map(k => `<option value="${k}">${ZNAME[k]} (${dem(ds.filter(x => x.khu === k))})</option>`).join('');
+  $('sxG').innerHTML = '<option value="">Tất cả mức giá</option>' + KG.map((k, i) => [i, tenK(k), dem(ds.filter(x => trong(x, k)))]).filter(x => x[2]).map(([i, t, n]) => `<option value="${i}">${t} (${n})</option>`).join('');
+  const ve = () => { const k = $('sxS').value, z = $('sxK').value, g = $('sxG').value, l = ds.filter(x => (!z || x.khu === z) && (g === '' || trong(x, KG[g]))).sort(SX[k][1]); let truoc = '';
+    $('quy').innerHTML = l.map(x => { const dau = k === 'pk' && x.khu !== truoc ? `<li class="kh">${ZNAME[truoc = x.khu] || ''} · ${dem(l.filter(y => y.khu === x.khu))} căn</li>` : '';
+      return dau + `<li><button data-c="${x.mo}"><b>${x.ma}${x.them || ''}</b><span>${x.chu}</span><em${x.gia ? '' : ' class="g"'}>${x.gia ? ty(x.gia) : 'liên hệ'}</em></button></li>` }).join('') || '<li class="kh">Không có căn nào khớp. Chọn mức giá hoặc phân khu khác.</li>';
+    $('quy').dataset.so = dem(l); $('sxN').textContent = z || g !== '' ? `Đang hiện ${dem(l)} căn` : '' };
+  $('sx').onchange = ve; ve() }
 const ckl = Object.entries(CHK).filter(([c]) => byCode.has(c));
 $('ckN').textContent = ckl.length;
 $('chk').innerHTML = ckl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="o">${q.gia ? ty(q.gia) : 'check'}</em></button></li>`).join('');

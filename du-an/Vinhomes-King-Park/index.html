@@ -165,6 +165,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:
 #ptg{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ptgh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ptgh b{font-size:15px}.ptgh span{font-weight:800;color:var(--mr);white-space:nowrap}
 .ptgtabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.ptgtabs button{border:1px solid var(--line);background:none;border-radius:999px;font-size:12.5px;font-weight:600;min-height:32px;padding:0 10px}.ptgtabs button.on{background:var(--mr);border-color:var(--mr);color:#fff}
 #ptgImg{display:block;width:100%;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;aspect-ratio:auto}
+.sx{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:4px 0 10px}.sx label{display:grid;gap:3px;font-size:13px;color:var(--mut);flex:0 1 210px;min-width:0}.sx select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--pan);color:inherit;font:600 15px inherit;font-family:inherit;padding:0 10px}.sx select{color:light-dark(#1c1d21,#f2f2f2)}#sxN{font-size:14px;color:var(--mut);padding-bottom:11px}
+.quy li.kh{grid-column:1/-1;font-weight:800;color:var(--mr);font-size:15px;padding:14px 4px 6px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.sx label{flex:1 1 calc(50% - 6px)}.sx label:first-child{flex-basis:100%}.sx select{font-size:16px}#sxN{padding:0}}
+.ptgt{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}.ptgt td,.ptgt th{padding:7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ptgt td:last-child,.ptgt th:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-weight:600;font-variant-numeric:tabular-nums}.ptgt th{color:var(--mr)}.ptgt small,.ptgu small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}.ptgt tr.t td{font-weight:800}.ptgt tr.to td{color:#c8102e;font-size:16px}
+.ptgx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.ptgx label{flex:1 1 110px;font-weight:600}.ptgx input{width:104px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:none;color:inherit}.ptgx button{min-height:42px;border:0;border-radius:10px;padding:0 16px;background:#3a3f45;color:#fff;font-weight:700}
+.card p.ptgn{font-size:12.5px!important;line-height:1.45}.card p.ptgn.w{color:#b3261e;font-size:14px!important}.ptgu{margin-top:10px;font-size:14px}.ptgu summary{cursor:pointer;font-weight:700;padding:6px 0}.ptgu label{display:flex;gap:10px;padding:6px 0;align-items:flex-start}.ptgu input{width:20px;height:20px;margin:0;flex:none;accent-color:#c8102e}
+@media(min-width:900px){.bc-a .bc-can .card .in:has(>#ptg:not([hidden])){display:grid;columns:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:44px;justify-items:start}.bc-a .bc-can .card .in:has(>#ptg:not([hidden]))>*{grid-column:1}.bc-a .bc-can .card .in:has(>#ptg:not([hidden]))>:is(dl,section){width:100%}.bc-a .bc-can .card .in>#ptg{grid-column:2!important;grid-row:1/9;border:0;padding-top:4px}.bc-a .bc-can .card .in>#ptg>.ptgh{padding-right:56px;min-height:40px}}
+.ptgt tr,.ptgx,.ptgn{break-inside:avoid}.ptgbtn[hidden]{display:none}
 .ptgbtn{width:100%;margin-top:8px;border:0;border-radius:12px;min-height:44px;background:var(--mr);color:#fff;font-weight:700}
 #bCsbh.two{font-size:12px;line-height:1.15;padding-top:4px;padding-bottom:4px}
 #csbhView{position:fixed;inset:0;z-index:30;background:rgba(18,18,22,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}#csbhView[hidden]{display:none}#csbhView img{max-width:min(720px,100%);max-height:calc(100dvh - 100px);border-radius:10px;background:#fff;overflow:auto}.csbhb{display:flex;gap:8px}.csbhb button{border:0;border-radius:12px;min-height:46px;padding:0 22px;background:var(--mr);color:#fff;font-weight:700}.csbhb button.g{background:#5d636b}
@@ -470,6 +478,7 @@ K.addEventListener('click',async e=>{const b=e.target.closest('.cop');if(!b)retu
  <form class="srch" id="srch"><input id="q" placeholder="Tìm mã căn, VD: TD7-44, HT3-12" aria-label="Tìm mã căn" autocomplete="off"><button>Tìm</button></form><p class="srch-msg" id="qm"></p>
  <div class="sec">Quỹ căn còn hàng · <span id="quyN"></span> căn</div>
  <p class="note" style="margin:0 0 6px">Dự án đã mở bán. Căn còn hàng hiện màu xanh kèm tổng giá (gồm VAT, chưa KPBT); căn khác tô theo loại căn. Cập nhật <span id="quyD"></span>. Bấm để tới căn.</p>
+ <div class="sx" id="sx"><label>Sắp xếp<select id="sxS"></select></label><label>Phân khu<select id="sxK"></select></label><label>Khoảng giá<select id="sxG"></select></label><span id="sxN" aria-live="polite"></span></div>
  <ul class="quy" id="quy"></ul>
  <div class="sec">Check hàng · <span id="ckN"></span> căn</div>
  <ul class="quy" id="chk"></ul>
@@ -505,14 +514,14 @@ K.addEventListener('click',async e=>{const b=e.target.closest('.cop');if(!b)retu
 
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=9"></script>
-<script type="module" src="sa-ban.js?v=89"></script>
+<script type="module" src="sa-ban.js?v=90"></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/tim-3-can-re.js?v=4" data-quy="quy-hang.json" data-ten="King Park"></script>
 <script src="/assets/bien-dong.js?v=1" data-src="bien-dong.json"></script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
 <script src="/assets/mat-khau.js?v=2" defer></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
-<script src="/assets/bo-cuc.js?v=8"></script>
+<script src="/assets/bo-cuc.js?v=9"></script>
 <script src="/assets/net-anh.js?v=1" defer></script>
 <script src="/assets/gon-dt.js?v=2" defer></script><!-- SEO --><style>.seo-lq{box-sizing:border-box;max-width:1240px;margin:14px auto;padding:14px 16px;border:1px solid #e3e5e8;border-radius:16px;background:#fff;color:#24262a;font-size:14.5px;line-height:1.5}.seo-lq b{display:block;font-size:16px;margin:0 0 8px}.seo-lq div{display:flex;flex-wrap:wrap;gap:8px}.seo-lq a{color:#24262a;background:#f3f4f6;border-radius:10px;padding:7px 12px;text-decoration:none}.seo-lq a.c{background:#e31b23;color:#fff}@media(max-width:1280px){.seo-lq{margin:12px}}</style><nav class="seo-lq" aria-label="Dự án liên quan"><b>Xem thêm dự án</b><div><a class="c" href="tong-quan/">Tổng quan Vinhomes King Park: vị trí, giá, pháp lý</a><a href="/du-an/Alluvia-City/">Alluvia City</a><a href="/du-an/Alumi/">Alumi Alluvia City</a><a href="/du-an/Vinhomes-Hai-Van-Bay/">Vinhomes Hải Vân Bay</a><a href="/du-an/Vinhomes-Imperia-Hai-Phong/">Vinhomes Imperia Hải Phòng</a><a href="/du-an/Ecopark-Hung-Yen/">Ecopark Hưng Yên</a><a href="/du-an/vinhomes-marina/">Vinhomes Marina</a><a href="/du-an/Vinhomes-Golden-Avenue/">Vinhomes Golden Avenue</a><a href="/du-an/Flamingo-Co-Loa-City/">Flamingo Cổ Loa City</a></div></nav><!-- /SEO --></body>
 </html>

@@ -79,7 +79,7 @@
     for (let i = 0; i < dong.length; i++) dong[i].classList.toggle('bc-an', che && i >= n);
     if (!che) { if (b) b.remove(); return }
     if (!b) { b = D.createElement('button'); b.type = 'button'; b.className = 'bc-them'; ul.after(b); b.onclick = e => { e.stopPropagation(); ul.dataset.bcMo = '1'; gon(ul) } }
-    const chu = `Xem tất cả ${dong.length.toLocaleString('vi-VN')} căn`; if (b.textContent !== chu) b.textContent = chu };
+    const chu = `Xem tất cả ${(+ul.dataset.so || dong.length).toLocaleString('vi-VN')} căn`; if (b.textContent !== chu) b.textContent = chu };
   const soat = () => { if (la('a') || la('d')) D.querySelectorAll('.bc-tt .quy, .bc-tt #list, .bc-tt .bdg ul').forEach(gon); lapMuc() };
   let h = 0; const hen = () => { clearTimeout(h); h = setTimeout(soat, 250) };
   if (tt) new MutationObserver(ds => { if (ds.some(m => !(m.target.closest && m.target.closest('#card')))) hen() }).observe(tt, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
