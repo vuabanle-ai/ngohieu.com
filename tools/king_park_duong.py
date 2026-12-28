@@ -126,12 +126,20 @@ def ranh(mx, mz, ex, ez, pw, ph):
         k = 2.; a = np.zeros((int(H * k), int(W * k)), np.uint8); f = W / 2250 * k
         for i, p in enumerate(RANH): cv2.fillPoly(a, [np.int32(np.array(p) * f * 16)], 255, cv2.LINE_8, 4)
         _RM['a'] = cv2.GaussianBlur(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))), (0, 0), 3); a = _RM['a']
+        t = VHI['tim']; LANG = [   # phía làng: bỏ phối cảnh rừng tối lọt ra ngoài đường, chỉ giữ đường và lô (anh Hiếu báo 28/12/2026)
+            [p for p in t[2][0] if p[1] < 1700] + [(492, 1712), (640, 1690), (800, 1640), (1100, 1450), (1125, 1200), (1150, 1118)],
+            t[25][0][::-1][:-1] + t[26][0] + [(380, 2140), (700, 2140), (700, 1845), (610, 1840), (590, 1872), (560, 1842)]]
+        for p in LANG: cv2.fillPoly(a, [np.int32(np.array(p) * k * 16)], 0, cv2.LINE_8, 4)
         for p in RANH_THEM: cv2.fillPoly(a, [np.int32(np.array(p) * k * 16)], 255, cv2.LINE_8, 4)
         for l in CT['lo']:   # lô và đường sát lô Văn Hiến luôn giữ
-            if l.get('z') == 'VH' and l['m']: cv2.polylines(a, [np.int32(np.array(l['p']) * k * 16)], True, 255, int(13 * k), cv2.LINE_8, 4)
-        for p, w, _ in VHI['tim']: cv2.polylines(a, [np.int32(np.array(p) * k * 16)], False, 255, int((w + 7) * k), cv2.LINE_8, 4)
+            if l.get('z') == 'VH':
+                p = [np.int32(np.array(l['p']) * k * 16)]; cv2.fillPoly(a, p, 255, cv2.LINE_8, 4)
+                if l['m']: cv2.polylines(a, p, True, 255, int(6.8 * k), cv2.LINE_8, 4)
+        for p, w, _ in VHI['tim']: cv2.polylines(a, [np.int32(np.array(p) * k * 16)], False, 255, int((w - 2) * k), cv2.LINE_8, 4)
         for x, y, g, _ in BIEN:
             c, s = np.cos(np.radians(g)), np.sin(np.radians(g)); cv2.fillPoly(a, [np.int32((np.array([(-46, -15), (46, -15), (46, 15), (-46, 15)]) @ np.array([[c, s], [-s, c]]) + [x, y]) * k * 16)], 255, cv2.LINE_8, 4)
+        n, nh, st, _ = cv2.connectedComponentsWithStats(255 - a, connectivity=4)   # lấp kẽ nhỏ giữa lô và đường
+        a[np.isin(nh, np.where(st[:, 4] < 1500 * k * k)[0])] = 255; _RM['a'] = cv2.GaussianBlur(a, (0, 0), 1.2)
         _RM['k'] = k
     k = _RM['k']; M = np.float32([[pw / ex / k, 0, -mx * pw / ex], [0, ph / ez / k, -mz * ph / ez]])
     return cv2.warpAffine(_RM['a'], M, (pw, ph), flags=cv2.INTER_AREA if pw / ex < k else cv2.INTER_LINEAR)
