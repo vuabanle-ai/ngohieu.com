@@ -219,7 +219,7 @@ def main():
         an_all += [(n['ten'], a) for a in an_ds or []]
     for k, v in json.load(open(TAY, encoding='utf-8')).get('available', {}).items():
         if BIET.get(v.get('src')) in [s for s, _ in gom.get(k, [])]: continue   # đã có trên link của chính đại lý đó
-        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'), sau_ud=v.get('sau_ud'), tts=v.get('bg', {}).get('tts'), vay18=v.get('bg', {}).get('vay18'))))
+        gom.setdefault(k, []).append((v.get('src', 'TAY'), dict(st='check' if v.get('check') else 'available', gia=v.get('gia'), chua_vat=v.get('bg', {}).get('chua_vat'), tcbg=v.get('tcbg'), huong=v.get('huong'), dtxd=v.get('dtxd'), gia_tron=v.get('gia_tron'), sau_ud=v.get('sau_ud'), tts=v.get('bg', {}).get('tts'), vay18=v.get('bg', {}).get('vay18'))))
     av, ck, sd = {}, {}, {}
     cum = json.load(open(TAY, encoding='utf-8')).get('an', [])
     cu0 = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}

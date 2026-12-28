@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Căn anh Hiếu gửi ảnh bảng hàng (25/12/2026), nhập tay. Giá gồm VAT, chưa KPBT. Mục \"sold\": căn anh Hiếu báo đã bán (mã: ngày báo), thắng mọi bảng hàng đại lý; muốn mở bán lại thì xoá dòng. Mục \"an\": căn bảng hàng giấu số, chỉ biết nằm trong cụm lô \"lo\"; web gắn thẻ giá vào cụm, KHÔNG tô xanh lô nào. Biết mã thật thì chuyển sang \"available\".",
+ "_ghi_chu": "Căn anh Hiếu gửi ảnh bảng hàng (25/12/2026), nhập tay. Giá gồm VAT, chưa KPBT. Mục \"sold\": căn anh Hiếu báo đã bán (mã: ngày báo), thắng mọi bảng hàng đại lý; muốn mở bán lại thì xoá dòng. Mục \"an\": căn bảng hàng giấu số, chỉ biết nằm trong cụm lô \"lo\"; web gắn thẻ giá vào cụm, KHÔNG tô xanh lô nào. Biết mã thật thì chuyển sang \"available\". Căn có \"check\": true hiện màu vàng (check admin): không còn thấy trên bảng hàng trực tuyến của đại lý, chờ xác nhận.",
  "available": {
   "TD9-43": {
    "src": "JH",
@@ -27,7 +27,8 @@
     "tttd": 7697338126,
     "chua_vat": 7135546264,
     "vat": 561791862
-   }
+   },
+   "check": true
   },
   "HT5-51": {
    "src": "JH",
@@ -41,7 +42,8 @@
     "tttd": 11970060515,
     "chua_vat": 11130212264,
     "vat": 839848251
-   }
+   },
+   "check": true
   },
   "DLTH-67": {
    "src": "JH",
@@ -83,7 +85,8 @@
     "tttd": 7682026126,
     "chua_vat": 7121626264,
     "vat": 560399862
-   }
+   },
+   "check": true
   },
   "TD10-48": {
    "src": "JH",
@@ -97,7 +100,8 @@
     "tttd": 7473276336,
     "chua_vat": 6931853727,
     "vat": 541422609
-   }
+   },
+   "check": true
   },
   "TD4-01": {
    "src": "JH",
@@ -111,7 +115,8 @@
     "tttd": 15645003353,
     "chua_vat": 14222730321,
     "vat": 1422273032
-   }
+   },
+   "check": true
   },
   "HT5-47": {
    "src": "VHS",
@@ -684,7 +689,8 @@
     "tttd": 7557000000
    },
    "ghi_chu": "Lock trước khi cọc",
-   "ngay": "26/12/2026"
+   "ngay": "26/12/2026",
+   "check": true
   },
   "TD9-04": {
    "src": "VHS",
