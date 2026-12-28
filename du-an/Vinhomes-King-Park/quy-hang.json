@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "14:50 28/12/2026",
+ "updated": "15:02 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -3500,55 +3500,6 @@
    "dt": "60",
    "dtxd": "244",
    "gia": 7049256776,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1,
-   "doan": 1
-  },
-  {
-   "ten": "TD10-7x",
-   "lo": [
-    "TD10-70",
-    "TD10-72",
-    "TD10-74",
-    "TD10-76",
-    "TD10-78"
-   ],
-   "src": "ASTAR",
-   "tcbg": "",
-   "dt": "60",
-   "dtxd": "247,4",
-   "gia": 7511819344,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1,
-   "doan": 1
-  },
-  {
-   "ten": "HT-6x",
-   "lo": [
-    "HT-68"
-   ],
-   "src": "ASTAR",
-   "tcbg": "Xây thô",
-   "dt": "137,2",
-   "dtxd": "417,9",
-   "gia": 15655000000,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1,
-   "doan": 1
-  },
-  {
-   "ten": "DLTH-0x",
-   "lo": [
-    "DLTH-01"
-   ],
-   "src": "ASTAR",
-   "tcbg": "Xây thô",
-   "dt": "132",
-   "dtxd": "427,9",
-   "gia": 18467806234,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
