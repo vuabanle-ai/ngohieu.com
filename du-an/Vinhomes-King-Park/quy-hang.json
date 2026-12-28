@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:33 28/12/2026",
+ "updated": "11:38 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -833,19 +833,6 @@
     "tttd": 10570109058
    }
   },
-  "HT4-77": {
-   "src": "JH",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 7557000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7557000000
-   }
-  },
   "HT4-83": {
    "src": "FIVESTAR",
    "loai": "Liền kề",
@@ -905,20 +892,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9058000000
-   }
-  },
-  "HT5-51": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 289.9,
-   "tcbg": "Xây thô",
-   "gia": 11970060515,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 11970060515,
-    "chua_vat": 11130212264,
-    "vat": 839848251
    }
   },
   "HT5-57": {
@@ -1227,48 +1200,6 @@
     "tttd": 7473276336
    }
   },
-  "TD10-44": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 244.1,
-   "tcbg": "Giãn xây",
-   "gia": 7697338126,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7697338126,
-    "chua_vat": 7135546264,
-    "vat": 561791862
-   }
-  },
-  "TD10-46": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "tcbg": "Giãn xây",
-   "dtxd": 242.5,
-   "gia": 7682026126,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7682026126,
-    "chua_vat": 7121626264,
-    "vat": 560399862
-   }
-  },
-  "TD10-48": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "tcbg": "Giãn xây",
-   "dtxd": 242.5,
-   "gia": 7473276336,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7473276336,
-    "chua_vat": 6931853727,
-    "vat": 541422609
-   }
-  },
   "TD10-58": {
    "src": "ĐẤT VIỆT",
    "loai": "Shophouse",
@@ -1304,20 +1235,6 @@
     "tttd": 7675590134,
     "chua_vat": 7115775362,
     "vat": 559814772
-   }
-  },
-  "TD4-01": {
-   "src": "JH",
-   "loai": "Shophouse",
-   "dt": 115.0,
-   "tcbg": "Giãn xây",
-   "dtxd": 449.5,
-   "gia": 15645003353,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 15645003353,
-    "chua_vat": 14222730321,
-    "vat": 1422273032
    }
   },
   "TD4-07": {
@@ -2009,6 +1926,19 @@
     "tttd": 10037000000
    }
   },
+  "HT4-77": {
+   "src": "JH",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia_tron": true,
+   "gia": 7557000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7557000000
+   }
+  },
   "HT5-37": {
    "src": "VICTORY",
    "loai": "Shophouse",
@@ -2044,6 +1974,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9060000000
+   }
+  },
+  "HT5-51": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 289.9,
+   "tcbg": "Xây thô",
+   "gia": 11970060515,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11970060515,
+    "chua_vat": 11130212264,
+    "vat": 839848251
    }
   },
   "HT5-65": {
@@ -2119,6 +2063,48 @@
     "tttd": 7520000000
    }
   },
+  "TD10-44": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 244.1,
+   "tcbg": "Giãn xây",
+   "gia": 7697338126,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7697338126,
+    "chua_vat": 7135546264,
+    "vat": 561791862
+   }
+  },
+  "TD10-46": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 242.5,
+   "gia": 7682026126,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7682026126,
+    "chua_vat": 7121626264,
+    "vat": 560399862
+   }
+  },
+  "TD10-48": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 242.5,
+   "gia": 7473276336,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7473276336,
+    "chua_vat": 6931853727,
+    "vat": 541422609
+   }
+  },
   "TD10-76": {
    "src": "VICTORY",
    "loai": "Shophouse",
@@ -2128,6 +2114,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7542000000
+   }
+  },
+  "TD4-01": {
+   "src": "JH",
+   "loai": "Shophouse",
+   "dt": 115.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 449.5,
+   "gia": 15645003353,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15645003353,
+    "chua_vat": 14222730321,
+    "vat": 1422273032
    }
   },
   "TD6-13": {
