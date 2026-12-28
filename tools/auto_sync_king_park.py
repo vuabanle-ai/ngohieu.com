@@ -150,13 +150,15 @@ def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True):
     return out
 
 
-def doc_xlsx(data, tabs=None, an_ds=None, moi=False, mau_phu=True):
+def doc_xlsx(data, tabs=None, an_ds=None, moi=False, mau_phu=True, cot_an=True):
+    """cot_an=False (nguồn khai "cot_an": false): đại lý ẩn cột mã đầy đủ thì không đọc cột đó, chỉ dùng mã đầy đủ đang hiện; căn giấu số bỏ qua (đoán theo diện tích dễ ra sai căn)."""
     wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
     kq = {}
     for ws in wb.worksheets:
         if tabs and ws.title.strip() not in [t.strip() for t in tabs]: continue
         if moi and (ws.sheet_state != 'visible' or re.search(r'THÔNG SỐ|DỰ KIẾN|CSBH', ws.title.upper())): continue
-        rows = [(ws.row_dimensions[i].hidden, [(c.value, 'do' if do_(c) or bool(c.font and c.font.strike) else 'vang' if vang(c) else '') for c in row])
+        che = set() if cot_an else {i for d in ws.column_dimensions.values() if d.hidden for i in range(d.min, d.max + 1)}
+        rows = [(ws.row_dimensions[i].hidden, [(None, '') if c.column in che else (c.value, 'do' if do_(c) or bool(c.font and c.font.strike) else 'vang' if vang(c) else '') for c in row])
                 for i, row in enumerate(ws.iter_rows(), ws.min_row)]
         for k, v in doc_bang(rows, an_ds, moi, mau_phu).items(): kq.setdefault(k, v)
     return kq
@@ -209,8 +211,8 @@ def main():
             p = os.path.join(tu, n['ten'] + '.xlsx'); data = open(p, 'rb').read() if os.path.exists(p) else None
         else: data = tai(n['id'])
         if not data: print(f"{n['ten']}: không tải được"); continue
-        an_ds = [] if n.get('moi') else None
-        try: kq = doc_xlsx(data, n.get('tabs'), an_ds, bool(n.get('moi')), n.get('mau_phu', True))
+        an_ds = [] if n.get('moi') and n.get('cot_an', True) else None
+        try: kq = doc_xlsx(data, n.get('tabs'), an_ds, bool(n.get('moi')), n.get('mau_phu', True), n.get('cot_an', True))
         except Exception as e: print(f"{n['ten']}: lỗi đọc {e}"); continue
         ok.add(n['ten']); print(f"{n['ten']}: {len(kq)} căn có mã đầy đủ")
         for k, v in kq.items(): gom.setdefault(k, []).append((n['ten'], v))

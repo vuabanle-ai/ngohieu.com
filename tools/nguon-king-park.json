@@ -23,6 +23,9 @@
   {"ten": "VHS GROUP", "id": "1iT3qW57nGn-weoKE_MU1co9dlpNXV_mNZBJ647wTcRI", "moi": true},
   {"ten": "DIAMOND", "id": "1b5GHZX7toVJFezN6Iakmk2ZldvABr2sD_6u8JbpIq1g", "moi": true},
   {"ten": "SSM GROUP", "id": "17fnAT6j4zRLud_bZkp74cUrDxF6HfLxfBR50sQ75-ik", "moi": true},
-  {"ten": "NEWSTARLAND", "id": "1uQICZc04zj--LUB2GkHH3rZ44nFhJ2nfvRufyxlMsXk", "moi": true}
+  {"ten": "NEWSTARLAND", "id": "1uQICZc04zj--LUB2GkHH3rZ44nFhJ2nfvRufyxlMsXk", "moi": true},
+  {"ten": "METALAND", "id": "1LkW6LplvQVm1JADxjML5zyATevg1B44xzJeJhRtcW1k", "tabs": ["Trang tính1"], "moi": true, "cot_an": false},
+  {"ten": "FIVESTAR", "id": "1NiLnoByb-hI0NEd6IhiNoutdrPAz9fvA", "tabs": ["Độc quyền"], "moi": true, "cot_an": false},
+  {"ten": "ASTAR", "id": "1x5miIUAY6IbSpLY_0sKH3GgW6ujrbGOXJfXqjiROLsQ", "tabs": ["Trang tính1"], "moi": true, "cot_an": false}
  ]
 }
