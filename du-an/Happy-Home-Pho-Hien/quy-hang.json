@@ -1,5 +1,5 @@
 {
- "updated": "10:26 28/12/2026",
+ "updated": "10:38 28/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -19,12 +19,6 @@
   "HK-31": [
    "VIC"
   ],
-  "HK-33": [
-   "MICC"
-  ],
-  "HK-35": [
-   "MICC"
-  ],
   "HK-39": [
    "DML",
    "DVQC",
@@ -32,6 +26,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "NSL",
    "NSLQC",
    "RM",
@@ -52,6 +47,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -65,7 +61,6 @@
   "HK-55": [
    "MDQC",
    "MGQC",
-   "MICCQC",
    "RMQC",
    "VIC"
   ],
@@ -83,22 +78,14 @@
   "HK-73": [
    "MDQC",
    "MGQC",
-   "MICCQC",
    "RMQC",
    "VIC"
   ],
   "HK-75": [
    "MDQC",
    "MGQC",
-   "MICCQC",
    "RMQC",
    "VIC"
-  ],
-  "HK-77": [
-   "MICC"
-  ],
-  "TC1-14": [
-   "MICC"
   ],
   "TC1-17": [
    "MDQC",
@@ -134,6 +121,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MV",
    "NSL",
    "RM",
@@ -150,10 +138,6 @@
   "TC1-41": [
    "THP"
   ],
-  "TC1-47": [
-   "MICC",
-   "VHS"
-  ],
   "TC1-49": [
    "DML",
    "DMLQC",
@@ -163,6 +147,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -182,14 +167,12 @@
   "TC1-68": [
    "MDQC",
    "MGQC",
-   "MICCQC",
    "RMQC",
    "VIC"
   ],
   "TC1-72": [
    "MDQC",
    "MGQC",
-   "MICCQC",
    "RMQC",
    "VHS",
    "VIC"
@@ -219,6 +202,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "RM",
    "SSM",
    "THP",
@@ -232,6 +216,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "RM",
    "SSM",
    "THP",
@@ -246,7 +231,6 @@
    "MD",
    "MDQC",
    "MGQC",
-   "MICCQC",
    "RMQC",
    "VIC"
   ],
@@ -271,18 +255,12 @@
    "MD"
   ],
   "TC3-37": [
+   "MICC",
    "VSR"
-  ],
-  "TC3-47": [
-   "MICC"
-  ],
-  "TC3-61": [
-   "MICC"
   ],
   "TC3-67": [
    "MDQC",
    "MGQC",
-   "MICCQC",
    "RMQC",
    "VIC"
   ],
@@ -300,6 +278,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -317,6 +296,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -334,6 +314,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -363,6 +344,7 @@
    "SSM"
   ],
   "TP-42": [
+   "MICC",
    "VSR"
   ],
   "TP-54": [
@@ -374,6 +356,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "RM",
    "SSM",
    "THP",
@@ -388,6 +371,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -407,6 +391,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -425,6 +410,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -443,6 +429,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -460,6 +447,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -479,6 +467,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -497,6 +486,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -527,6 +517,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "RM",
    "SSM",
    "THP",
@@ -544,6 +535,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -597,6 +589,14 @@
    "since": "05/12/2026",
    "why": "bôi đỏ"
   },
+  "HK-33": {
+   "since": "28/12/2026",
+   "why": "bôi đỏ"
+  },
+  "HK-35": {
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng"
+  },
   "HK-45": {
    "since": "22/12/2026",
    "why": "bôi đỏ"
@@ -624,6 +624,10 @@
   "HK-69": {
    "since": "07/12/2026",
    "why": "bôi đỏ"
+  },
+  "HK-77": {
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng"
   },
   "HK-79": {
    "since": "23/12/2026",
@@ -656,6 +660,10 @@
   "TC1-13": {
    "since": "30/11/2026",
    "why": "bôi đỏ"
+  },
+  "TC1-14": {
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng"
   },
   "TC1-15": {
    "since": "29/11/2026",
@@ -707,6 +715,10 @@
   },
   "TC1-44": {
    "since": "29/11/2026",
+   "why": "bôi đỏ"
+  },
+  "TC1-47": {
+   "since": "28/12/2026",
    "why": "bôi đỏ"
   },
   "TC1-50": {
@@ -941,6 +953,10 @@
    "since": "02/12/2026",
    "why": "bôi đỏ"
   },
+  "TC3-47": {
+   "since": "28/12/2026",
+   "why": "không còn trên bảng hàng"
+  },
   "TC3-49": {
    "since": "27/11/2026",
    "why": "bôi đỏ"
@@ -959,6 +975,10 @@
   },
   "TC3-57": {
    "since": "02/12/2026",
+   "why": "bôi đỏ"
+  },
+  "TC3-61": {
+   "since": "28/12/2026",
    "why": "bôi đỏ"
   },
   "TC3-63": {
@@ -1096,17 +1116,6 @@
     "VIC"
    ]
   },
-  "HK-33": {
-   "dq": [
-    "MICC"
-   ],
-   "boi_do": [
-    "MD",
-    "THP",
-    "VHS",
-    "VIC"
-   ]
-  },
   "HK-47": {
    "dq": [
     "MV"
@@ -1223,15 +1232,6 @@
     "MD",
     "THP",
     "VHS"
-   ]
-  },
-  "TC1-47": {
-   "dq": [
-    "MICC"
-   ],
-   "boi_do": [
-    "DMLQC",
-    "MD"
    ]
   },
   "TC1-49": {
@@ -1366,14 +1366,6 @@
     "MD",
     "THP",
     "VHS"
-   ]
-  },
-  "TC3-61": {
-   "dq": [
-    "MICC"
-   ],
-   "boi_do": [
-    "VIC"
    ]
   },
   "TC3-67": {

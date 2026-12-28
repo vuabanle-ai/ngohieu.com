@@ -4,8 +4,8 @@ HK-23,Check hàng,Thô,,70.0,232.7,,7518092167,6907000000,7746000000,https://dri
 HK-25,Check hàng,Thô,,70.0,232.7,,7518092167,6907000000,7746000000,https://drive.google.com/drive/folders/1RBefMjyGpPNwxfZl1dns5i4PRTYnRt6A?usp=drive_link,
 HK-27,Check hàng,Thô,,70.1,232.9,,7527529161,6916000000,7756000000,https://drive.google.com/drive/folders/1lpTk4VRws6uVjTFapqqJbI1J7cGyGpid?usp=drive_link,
 HK-31,Check hàng,Thô,,70.1,232.7,,7571209635,6992000000,7841000000,https://drive.google.com/drive/folders/1goGC567zzeNctDtcqv-g8WwNwIkZfeOy?usp=drive_link,
-HK-33,Check hàng,,,,,,,,,,
-HK-35,Còn hàng,,,,,,,,,,
+HK-33,Đã bán,Thô,,70.1,232.7,,7616858077,6998000000,7848000000,https://drive.google.com/drive/folders/1XtbL8ImeWWFCOeAx14qdKwRtAOJfRUx2?usp=drive_link,Vừa bán
+HK-35,Đã bán,,,,,,,,,,Vừa bán
 HK-39,Còn hàng,LK góc,Thô,97.2,335.1,Tây Bắc,12095375834,11116669200,12033918590,https://drive.google.com/drive/folders/1WLqJM88ruIK4LVCJYbwfADNW5pyHUscv?usp=drive_link,
 HK-47,Check hàng,LK,Thô,70.1,241.4,,7052372583,,,https://drive.google.com/drive/folders/13GVzth8ljXXh4l4Wa0SYfktyYzb839N6?usp=drive_link,
 HK-53,Còn hàng,LK xẻ khe,Thô,112.2,259.5,Tây Bắc,9983875828,9169454794,9932734790,https://drive.google.com/drive/folders/1l-g_dqcwzdqGJZ5t1hvjvCySXLezY19V?usp=drive_link,
@@ -15,8 +15,8 @@ HK-63,Còn hàng,Liền kề,Thô,70.2,241.0,Tây Bắc,7618640639,7000000000,78
 HK-65,Còn hàng,Thô,,70.2,241.4,,7618640639,7000000000,7850000000,https://drive.google.com/drive/folders/13rLlkVLhumpR8O81MzF3Q2skQPdrL0xN?usp=drive_link,
 HK-73,Check hàng,Thô,,70.0,239.4,,7584022170,6968000000,7814000000,https://drive.google.com/drive/folders/1kYMQvX1GtJ4PpWeNM0SrbU-havlXpRGy?usp=drive_link,
 HK-75,Check hàng,Thô,,69.3,218.4,,7325093342,6730000000,7547000000,https://drive.google.com/drive/folders/1ZLTjAY5er7H60cJVIkwBDpnfQehB2JP2?usp=drive_link,
-HK-77,Còn hàng,,,,,,,,,,
-TC1-14,Còn hàng,,,,,,,,,,
+HK-77,Đã bán,,,,,,,,,,Vừa bán
+TC1-14,Đã bán,,,,,,,,,,Vừa bán
 TC1-17,Check hàng,LK,Thô,70.0,232.7,,6596636001,,,https://drive.google.com/drive/folders/1EJ8IvMf3hAORBLP8TYQxkD1U4YVv7yoc?usp=drive_link,
 TC1-22,Check hàng,Thô,,112.0,254.1,,9261093146,8504000000,9544000000,https://drive.google.com/drive/folders/17sDtWhGLCmKcQns56yWauehXzlVXtteR?usp=drive_link,
 TC1-27,Check hàng,Thô,,70.0,239.8,,7177708107,6594000000,7396000000,https://drive.google.com/drive/folders/1lSG0BRpFuf3UoOO62wDLXj-oMmI0SJ8R?usp=drive_link,
@@ -27,7 +27,7 @@ TC1-32,Check hàng,LK,Thô,70.0,232.7,Đông Nam,8429759361,7747195113,838689818
 TC1-35,Còn hàng,LK góc,Thô,112.0,259.5,Tây Bắc,9095430664,8351473065,9048714331,https://drive.google.com/drive/folders/1aM4lDo-uqEaIwZfCq731PJOACJQLfGf2?usp=drive_link,
 TC1-37,Check hàng,Liền kề,Thô,112.0,259.5,TB,9095430664,8351000000,9374000000,https://drive.google.com/drive/folders/1dyb4nCoRLV-_36fI8Qr0ZC5usqnOUFBy?usp=drive_link,
 TC1-41,Còn hàng,Liền kề,Thô,70.0,241.1,Tây Bắc,7056702526,6483000000,7271000000,https://drive.google.com/drive/folders/1ro_Yro2oJ5p2KS4jWL_49t2I9evbnEio,
-TC1-47,Check hàng,LK,Thô,70.0,241.4,Tây,6632859701,6566913573,7365476717,https://drive.google.com/file/d/1sfB0C_zzxlKPG1qiRpWvcG2MPvRI6W31/view?usp=drivesdk,
+TC1-47,Đã bán,Liền kề,Thô,70.0,241.4,TB,7147869172,,,,Vừa bán
 TC1-49,Check hàng,LK,Thô,70.0,241.4,Tây Bắc,7147869172,6566913573,7111388444,https://drive.google.com/drive/folders/1amVeYhlTGqaqbh2pJnsaekvUeBA_GgKb?usp=drive_link,
 TC1-52,Check hàng,Thô,,112.0,259.5,,9387164078,8620000000,9674000000,https://drive.google.com/drive/folders/1jyP5Uz99xtWGn54h1WfSuO96XPE1cIJX?usp=drive_link,
 TC1-66,Check hàng,Liền kề,Thô,70.0,241.4,ĐN,7375785970,6776000000,7600000000,https://drive.google.com/drive/folders/1ZhjiFsu9MJk6AtFzzzA6AKl4ox2e7g4M?usp=drive_link,
@@ -49,9 +49,9 @@ TC3-23,Còn hàng,,,,,,,,,,
 TC3-25,Check hàng,Thô,,70.0,232.7,,6879925185,,,,
 TC3-27,Còn hàng,Thô,,70.0,232.9,,8112643884,7493000000,8401000000,https://drive.google.com/drive/folders/1fLynvj3PbKN01sODwWkIMSwO5jyGl-cE?usp=drive_link,
 TC3-35,Check hàng,Liền kề,Thô,70.0,232.9,TB,8249393946,7581000000,8499000000,https://drive.google.com/drive/u/2/folders/1sWC96Y2OXoDrmYocp_yY1COfDFJZ5ont,
-TC3-37,Còn hàng,Liền kề,Thô,97.0,303.9,Tây Nam,12762000000,11730000000,13148000000,https://drive.google.com/drive/folders/1tUNFrFtILu8MB9DgQTpjOugFF01tG81s,
-TC3-47,Còn hàng,,,,,,,,,,
-TC3-61,Check hàng,,,,,,,,,,
+TC3-37,Còn hàng,TTĐC,,97.0,303.9,Tây Bắc - Tây Nam,12761954320,11730452630,12697181840,https://drive.google.com/drive/folders/1tUNFrFtILu8MB9DgQTpjOugFF01tG81s,
+TC3-47,Đã bán,,,,,,,,,,Vừa bán
+TC3-61,Đã bán,Thô,,70.0,241.4,,7056702526,6482000000,7271000000,https://drive.google.com/drive/folders/1QFsO_rBwewpLv9v3yJMJPizeVs-vA9V4?usp=drive_link,Vừa bán
 TC3-67,Check hàng,Thô,,70.0,238.0,,7068828831,,,,
 TC3-69,Check hàng,Thô,,70.0,241.4,,7147869172,6660000000,7403000000,https://drive.google.com/drive/folders/1Vj17HeMLAU_lsnEM8ltFlXpQSemuQNqT?usp=drive_link,
 TC3-71,Còn hàng,Thô,,70.0,241.4,,7193452586,6608000000,7412000000,https://drive.google.com/drive/folders/1bVzKRGQ3h-P6YxAnGc-AkziimACU3Fpb?usp=drive_link,
@@ -64,7 +64,7 @@ TP-20,Còn hàng,LK,Thô,80.0,262.0,Tây Nam,7786770648,7714996880,8652485132,ht
 TP-22,Còn hàng,LK,Thô,80.0,263.8,Tây Nam,7802800095,7731305440,8670723557,https://drive.google.com/file/d/1d--xyRpai5RblqGrRs6tnfaxXd-QDde1/view?usp=drivesdk,
 TP-36,Còn hàng,LK,Thô,80.0,281.4,,8587922459,7890766910,8849054821,https://drive.google.com/drive/folders/1wf-Dc1TPERpaFLGPGorCEdPB_bfAopDc,
 TP-38,Còn hàng,LK,Thô,80.0,278.0,Đông Nam,8554465442,7859961853,8510854541,https://drive.google.com/drive/folders/1OBac18LOZ7OwBPDQRI9RddSgEkRFMMbD?usp=drive_link,
-TP-42,Còn hàng,Liền kề,Thô,80.0,281.4,Đông Nam,8588000000,7891000000,8849000000,https://drive.google.com/drive/folders/1W6I01B4YJzpi7-X7y5k575nN9kkV3bJX,
+TP-42,Còn hàng,Ký quỹ,,80.0,281.4,Đông Nam,8587922459,7890766909,8544145030,https://drive.google.com/drive/folders/1W6I01B4YJzpi7-X7y5k575nN9kkV3bJX,
 TP-54,Còn hàng,,,,,,,,,,
 TP-56,Còn hàng,LK góc,Thô,124.2,386.6,Đông Nam,14762937334,13567239930,14687854290,https://drive.google.com/drive/folders/1VNlM-lDpaVYm4dbd-FFMZZAXPGR8uaTS,
 TP-58,Còn hàng,LK góc,Thô,126.9,419.7,Tây Nam,15095502280,13872889490,15018729110,https://drive.google.com/drive/folders/12N33Zz1gmWdeLk19LW8nvvRShNku4vi4?usp=drive_link,
