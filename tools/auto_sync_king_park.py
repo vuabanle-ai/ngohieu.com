@@ -24,6 +24,7 @@ TS = json.load(open(os.path.join(DA, 'thong-so.json'), encoding='utf-8')) if os.
 UA = {'User-Agent': 'Mozilla/5.0 choduan-sync'}
 MA = re.compile(r'(?<![A-Z0-9Đ])((?:ĐLTH|DLTH|ĐLTV|DLTV|ĐLLV|DLLV|ĐLDS|DLDS|TĐ|TD|HT|VHO|PQ|LV|CT)\d*-\d{1,3}[A-Z]?)(?![0-9]|[.,]\d|\s*M[²2]|M)')
 MA_AN = re.compile(r'(?<![A-Z0-9Đ])((?:ĐLTH|DLTH|ĐLTV|DLTV|ĐLLV|DLLV|ĐLDS|DLDS|TĐ|TD|HT|VHO|PQ|LV|CT)\d*-\d{1,2})[XY]')   # HT3-6X: giấu số cuối
+ANH = {'JH', 'VHS', 'SSM', 'ĐẤT VIỆT', 'MICC', 'TAY'}   # tên nguồn của căn từng nhập tay theo ảnh
 BIET = {'JH': 'JOYHOMES', 'VHS': 'VHS GROUP', 'SSM': 'SSM GROUP'}   # tên ghi ở căn nhập tay -> tên nguồn có link
 VN = dt.timezone(dt.timedelta(hours=7))
 
@@ -256,7 +257,9 @@ def main():
             if k in av or k in ck or k in sd: continue
             srcs = {v.get('src')} | {o.get('src') for o in v.get('offers', [])}
             if srcs <= bo: continue                    # đại lý bị bỏ: gỡ căn, không ghi đã bán
-            if srcs - ok - bo and not srcs & {'JH', 'VHS', 'SSM', 'ĐẤT VIỆT', 'MICC', 'TAY'}: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
+            if srcs <= bo | ANH: continue              # căn chỉ có trên ảnh (không lấy nữa từ 28/12/2026): gỡ khỏi quỹ, không ghi đã bán
+            srcs -= ANH
+            if srcs - ok - bo: dich[k] = v; continue   # có đại lý lỗi tải: giữ nguyên
             sd[k] = {**{x: v[x] for x in ('src', 'loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'chua_kpbt', 'gia_tron', 'sau_ud', 'bg') if x in v}, 'since': nay, 'why': 'không còn trên bảng hàng đại lý'}
     for k, v in (cu.get('sold') or {}).items():        # đã bán thì giữ xám tới khi có đại lý mở lại
         if v.get('why') == 'báo thủ công' and k not in BAN: continue   # anh Hiếu rút lại lời báo đã bán
