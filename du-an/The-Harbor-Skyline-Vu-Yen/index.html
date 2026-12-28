@@ -104,7 +104,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 <!-- /SEO -->
 </head>
 <body class="bc bc-a">
-<div class="bc-san" id="stage" aria-label="Sa bàn 3D The Harbor Skyline Vũ Yên trên ảnh vệ tinh">
+<div class="bc-san" id="stage" aria-label="Sa bàn 3D The Harbor Skyline Vũ Yên trên mặt bằng Vinhomes Vũ Yên">
 <header class="top">
  <div class="brand"><b>THE HARBOR SKYLINE</b><span>Đảo Vũ Yên, Hải Phòng · đang bán tòa L1</span></div>
  <div class="upd" id="upd">Đang tải quỹ căn…</div>
@@ -194,19 +194,22 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 import { moTrang } from '/assets/trang-cc.js?v=38';
 // Khung căn, vị trí tòa, nền: tools/harbor_skyline_hinh_3d.py. Diện tích: thong-so.json (chép mặt bằng chủ đầu tư). Quỹ căn: tools/harbor_skyline_quy.py.
 import { nenLagoon } from './nen-lagoon.js?v=1';
-const [TS, H] = await Promise.all(['thong-so.json?v=1', 'hinh-3d.json?v=1'].map(u => fetch(u).then(r => r.json())));
+import { nenDao } from './nen-dao.js?v=1';
+const [TS, H] = await Promise.all(['thong-so.json?v=1', 'hinh-3d.json?v=2'].map(u => fetch(u).then(r => r.json())));
 const so = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 2 }), nh = f => f === 3 ? '3' : f <= 28 ? '4-28' : String(f);
 const HUONG = { 'ĐN': 'Đông Nam', 'ĐB': 'Đông Bắc', 'TN': 'Tây Nam', 'TB': 'Tây Bắc' }, tenHuong = h => h.split('-').map(x => HUONG[x] || x).join(' – ');
-window.THS = await moTrang({ hinh: H, them: c => (nenLagoon(c, H.lagoon, 'nen-lagoon.webp?v=1'), { ve() {} }), quy: 'quy-hang.json', dau: 'L1', goc: [-.86, .52, .12], xa: 1.7, coChu: 1.3, vt: [[15, 2, -4, 5], [16, 3, -3, 4], [18, 2, -.5, 2]],
+window.THS = await moTrang({ hinh: H, them: c => { nenLagoon(c, H.lagoon, 'nen-lagoon.webp?v=1'); return nenDao(c) }, quy: 'quy-hang.json', dau: 'L1', goc: [-.86, .52, .12], xa: 1.7, coChu: 1.3, vt: [[15, 2, -4, 5], [16, 3, -3, 4], [18, 2, -.5, 2]],
  canh: { url: 'toan-khu-3d.json?v=1', goc: '/du-an/', khu: 'Cả 32 tòa', the: true },
  matTien: { '*': { url: 'mat-tien.webp?v=1', rong: 45, lien: true } },
  ten3d: 'Sa bàn 3D The Harbor Skyline: tòa L1 và 31 tòa khác trên đảo Vũ Yên', TEN: { L1: 'Tòa L1' },
- ghiChu: 'Khung căn theo mặt bằng tầng chủ đầu tư; vị trí tòa theo tổng mặt bằng chủ đầu tư, lệch 10 – 40 m; chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
+ ghiChu: 'Khung căn theo mặt bằng tầng chủ đầu tư; vị trí tòa theo tổng mặt bằng chủ đầu tư, lệch 10 – 40 m; chiều cao tầng minh họa; bờ sông ngoài đảo vẽ minh họa; ảnh vệ tinh © Esri.',
  mb: (t, f, n) => ({ anh: `mb/${n.mb}.webp?v=1`, ap: f === 3 ? 'tầng 3' : f <= 28 ? 'tầng 4 – 28' : 'tầng ' + f }),
  can: (t, f, u) => { const [l, tt, tim] = TS.can[nh(f)][u.c], h = TS.huong[u.c], hai = l === 'Duplex' || l === 'Penthouse', ma = `L1-${String(hai ? 29 : f).padStart(2, '0')}-${u.c}`;
   if (hai) { const a = TS.can['29'][u.c], b = TS.can['30'][u.c]; return { ma, l, loai: l, dt: a[1], dsc: `${so(a[1])} + ${so(b[1])} m²`, huong: h, dl: [['Tầng dưới, tầng 29', so(a[1]) + ' m² thông thủy'], ['Tầng trên, tầng 30', so(b[1]) + ' m² thông thủy'], ['DT tim tường', `${so(a[2])} + ${so(b[2])} m²`], ['Hướng', tenHuong(h)]] } }
   return { ma, l, loai: l, dt: tt, dsc: so(tt) + ' m²', huong: h, dl: [['DT thông thủy', so(tt) + ' m²'], ['DT tim tường', so(tim) + ' m²'], ['Hướng', tenHuong(h)]] } },
  khac: () => 'Tầng 1, 2 là khối đế thương mại, tiện ích. Căn hộ từ tầng 3.' });
+{ const b = document.createElement('button'); b.type = 'button'; b.id = 'nenBtn'; b.textContent = 'Xem ảnh vệ tinh'; document.getElementById('stage').append(b);
+  b.onclick = () => { const k = window.THS.S3() && window.THS.S3().them(); if (!k) return; const on = !k.bat(); k.doi(on); b.textContent = on ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng Vũ Yên' } }
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=8"></script>
