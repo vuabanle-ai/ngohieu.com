@@ -1,8 +1,21 @@
 {
  "ver": 1,
- "updated": "15:02 28/12/2026",
+ "updated": "15:07 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
+  "DLTH-01": {
+   "src": "ASTAR",
+   "loai": "Shophouse",
+   "dt": 132.0,
+   "dtxd": 427.9,
+   "tcbg": "Xây thô",
+   "huong": "Đông Bắc",
+   "gia": 18467806234,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 18467806234
+   }
+  },
   "DLTH-03": {
    "src": "SSM",
    "loai": "Shophouse",
@@ -93,11 +106,22 @@
    "dt": 108.0,
    "dtxd": 417.9,
    "tcbg": "Xây thô",
+   "huong": "Đông Bắc",
    "gia": 14522000000,
    "chua_kpbt": true,
    "bg": {
     "tttd": 14522000000
-   }
+   },
+   "offers": [
+    {
+     "src": "VICTORY",
+     "gia": 14522000000
+    },
+    {
+     "src": "ASTAR",
+     "gia": 14623000000
+    }
+   ]
   },
   "DLTH-45": {
    "src": "VICTORY",
@@ -105,11 +129,22 @@
    "dt": 108.0,
    "dtxd": 407.3,
    "tcbg": "Xây thô",
-   "gia": 14623000000,
+   "huong": "Đông Bắc",
+   "gia": 14522000000,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 14623000000
-   }
+    "tttd": 14522000000
+   },
+   "offers": [
+    {
+     "src": "VICTORY",
+     "gia": 14623000000
+    },
+    {
+     "src": "ASTAR",
+     "gia": 14522000000
+    }
+   ]
   },
   "DLTH-51": {
    "src": "SSM",
@@ -278,6 +313,19 @@
     "tttd": 12175091343,
     "chua_vat": 11278663235,
     "vat": 896428108
+   }
+  },
+  "HT-68": {
+   "src": "ASTAR",
+   "loai": "Shophouse",
+   "dt": 137.2,
+   "dtxd": 415.9,
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "gia": 15655000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15655000000
    }
   },
   "HT-72": {
@@ -1963,7 +2011,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 16394000000
-   }
+   },
+   "offers": [
+    {
+     "src": "VICTORY",
+     "gia": 16394000000
+    },
+    {
+     "src": "ASTAR",
+     "gia": 16394000000
+    }
+   ]
   },
   "LV3-09": {
    "src": "VICTORY",
@@ -1975,7 +2033,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 16394000000
-   }
+   },
+   "offers": [
+    {
+     "src": "VICTORY",
+     "gia": 16394000000
+    },
+    {
+     "src": "ASTAR",
+     "gia": 16394000000
+    }
+   ]
   },
   "LV3-11": {
    "src": "VICTORY",
