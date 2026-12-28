@@ -43,11 +43,12 @@
   catch (e) { data = { tam: [20.959179, 105.930935], diem: [] }; }
   const [la, lo] = data.tam;
 
-  // Góc nhìn đầu: nhìn chếch từ phía nam lên khu đô thị
-  viewer.camera.setView({
-    destination: Cesium.Cartesian3.fromDegrees(lo, la - 0.0135, 1650),
-    orientation: { heading: Cesium.Math.toRadians(0), pitch: Cesium.Math.toRadians(-32), roll: 0 },
-  });
+  // Góc nhìn đầu: nhìn chếch từ phía nam lên khu đô thị, Ecopark nằm trọn giữa khung
+  const GOC_DAU = {
+    destination: Cesium.Cartesian3.fromDegrees(lo, la - 0.021, 1500),
+    orientation: { heading: Cesium.Math.toRadians(0), pitch: Cesium.Math.toRadians(-33), roll: 0 },
+  };
+  viewer.camera.setView(GOC_DAU);
 
   const mauKhu = Cesium.Color.fromCssColorString('#c0531e').withAlpha(.92);
   const mauToa = Cesium.Color.fromCssColorString('#1f2630').withAlpha(.9);
