@@ -470,6 +470,8 @@
 - Nút "Phối cảnh" (28/12/2026): ảnh nhìn từ trên cao lấy thẳng từ trang tin CapitaLand 26/5/2026 (không lưu bản sao; mặt ngoài tòa là bản thiết kế 5/2026, hơi khác brochure sau này); ảnh lỗi thì tự chuyển sang bản đồ.
 - Sa bàn có nút "Vị trí Ciputra" (`#pcC`, `pcMo('vt')`): bản đồ vị trí cắt từ brochure chủ đầu tư (trang 10–11), pc/09-vi-tri-ciputra.jpg. Ảnh toàn cảnh Ciputra và ảnh mặt tiền nhìn từ đường (02, 04 cũ) in chìm logo đại lý nên đã gỡ khỏi web; không tẩy dấu, có bản gốc không logo thì đưa lại. Góc 3D đầu tiên `GOC0`: P bên trái, M bên phải. Nền vệ tinh vẽ theo renderOrder, không ghi chiều sâu (tránh chớp sọc).
 - Drive "DHD - MAISON PRIVÉE" có 2 ảnh toàn khu rất đẹp: "Map 26.8.png" (mục 7) và "Tiện ích Ngoại Khu" (mục 10, mặt bằng toàn Ciputra nhìn thẳng từ trên, trải nền sa bàn được) nhưng in chìm logo Diamond Holdings, NEXME khắp ảnh nên CHƯA đăng. Có bản gốc không logo thì trải "Tiện ích Ngoại Khu" làm nền 3D.
+- Nền sa bàn 3D (28/12/2026, anh Hiếu gửi ảnh "tiện ích ở Ciputra"): tổng mặt bằng Ciputra và mặt bằng The Royal của dự án The Windsor Collection, bản không có logo đại lý, lấy thẳng từ w.ladicdn.com (có CORS, không lưu bản sao), cắt theo ranh khu (`catAnh`, `khu`), nút `#nenNut` đổi "Vệ tinh" / "Mặt bằng khu". Phép đặt khớp nút giao, vòng xoay, bờ hồ trên ảnh Esri, lệch khoảng 3 – 10 m.
+- Lô dự án = CT07-CT1, khối phía BẮC cạnh Vành đai 2.5 (trước đây đặt nhầm 85 m về phía nam). `DAT` = tâm, góc xoay lô; `veLo(x, y, z)` đổi tọa độ bản đồ sang cảnh. `SC` = 0,122 m/điểm (kiểm bằng GFA từng căn), trước đây 0,085 làm tòa gầy hơn thật.
 - Quỹ căn lấy từ phiếu tính giá trong mục 12. PTG của thư mục này, đọc bằng tay (chưa có bảng hàng đại lý).
 
 ## The Harbor Skyline Vũ Yên (28/12/2026)
