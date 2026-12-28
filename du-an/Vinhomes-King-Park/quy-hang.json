@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:27 28/12/2026",
+ "updated": "17:33 28/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -451,10 +451,6 @@
      "gia": 7361424462
     },
     {
-     "src": "HDHOMES",
-     "gia": 7361424462
-    },
-    {
      "src": "VICTORY",
      "gia": 7361424462
     },
@@ -546,7 +542,7 @@
    }
   },
   "HT2-56": {
-   "src": "VIETSTARLAND",
+   "src": "VICTORY",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -554,24 +550,8 @@
    "gia": 7034185692,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7034185692,
-    "chua_vat": 6532680415,
-    "vat": 501505277
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 7034185692
-    },
-    {
-     "src": "HDHOMES",
-     "gia": 7034185692
-    },
-    {
-     "src": "VICTORY",
-     "gia": 7034185692
-    }
-   ]
+    "tttd": 7034185692
+   }
   },
   "HT2-57": {
    "src": "TANLONG",
@@ -752,10 +732,6 @@
      "gia": 7090049734
     },
     {
-     "src": "HDHOMES",
-     "gia": 7090049734
-    },
-    {
      "src": "VICTORY",
      "gia": 7090049734
     },
@@ -805,7 +781,7 @@
    }
   },
   "HT3-40": {
-   "src": "HDHOMES",
+   "src": "VICTORY",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -813,20 +789,8 @@
    "gia": 7222060503,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7222060503,
-    "chua_vat": 6703475698,
-    "vat": 518584805
-   },
-   "offers": [
-    {
-     "src": "HDHOMES",
-     "gia": 7222060503
-    },
-    {
-     "src": "VICTORY",
-     "gia": 7222060503
-    }
-   ]
+    "tttd": 7222060503
+   }
   },
   "HT3-41": {
    "src": "VHS",
@@ -843,7 +807,7 @@
    }
   },
   "HT3-42": {
-   "src": "HDHOMES",
+   "src": "VICTORY",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -851,20 +815,8 @@
    "gia": 7110924713,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7110924713,
-    "chua_vat": 6602443161,
-    "vat": 508481552
-   },
-   "offers": [
-    {
-     "src": "HDHOMES",
-     "gia": 7110924713
-    },
-    {
-     "src": "VICTORY",
-     "gia": 7110924713
-    }
-   ]
+    "tttd": 7110924713
+   }
   },
   "HT3-43": {
    "src": "VHS",
@@ -1641,7 +1593,7 @@
    }
   },
   "TD6-05": {
-   "src": "VIETSTARLAND",
+   "src": "VICTORY",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
@@ -1649,28 +1601,8 @@
    "gia": 6601732153,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 6601732153,
-    "chua_vat": 6139540834,
-    "vat": 462191319
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 6601732153
-    },
-    {
-     "src": "HDHOMES",
-     "gia": 6601732153
-    },
-    {
-     "src": "VICTORY",
-     "gia": 6601732153
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 6601732153
-    }
-   ]
+    "tttd": 6601732153
+   }
   },
   "TD6-13": {
    "src": "VIETSTARLAND",
@@ -1689,10 +1621,6 @@
    "offers": [
     {
      "src": "VIETSTARLAND",
-     "gia": 6601732153
-    },
-    {
-     "src": "HDHOMES",
      "gia": 6601732153
     },
     {
@@ -1858,10 +1786,6 @@
    "offers": [
     {
      "src": "VIETSTARLAND",
-     "gia": 6572507183
-    },
-    {
-     "src": "HDHOMES",
      "gia": 6572507183
     },
     {
