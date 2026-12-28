@@ -520,3 +520,10 @@
 - Căn giãn xây cần tiền xây (`bg.tong_xay`): bảng hàng chưa tách nên để người xem nhập, KHÔNG tự đoán đơn giá xây. Có phiếu CĐT của căn giãn xây thì đối chiếu rồi điền.
 - Biệt thự Lam Viên, thanh toán sớm: bảng CĐT in các đợt cộng lại 110% tiền đất nên chưa chia đợt, chờ bản đúng.
 - Cách tính chiết khấu 8%, KPBT 0,5% là tạm tính, chưa đối chiếu với phiếu chủ đầu tư nào.
+
+## Eco Retreat Long An (28/12/2026)
+- Trang du-an/Eco-Retreat-Long-An: sa bàn 304 căn Rừng Hồng, một cảnh three.js cho cả "3D vệ tinh" và "Mặt bằng" (canh-3d.js), nút "Toàn cảnh" là ảnh phối cảnh phủ kín có điểm bấm (`CANH` trong sa-ban.js), làm theo ý anh Hiếu lấy mẫu 360.eco-retreat.com.vn/overview. Máy làm việc CHƯA mở được trang 360 đó: có ảnh chụp màn hình anh gửi thì chỉnh lại cho giống.
+- `vt.json`, `du-lieu.json` dựng bằng `python3 tools/eco-retreat/dung.py` (lô chép từ mặt bằng Rừng Hồng của chủ đầu tư, đặt lên ảnh Esri lệch 6 – 13 m); ảnh nền, mặt tiền: anh.py; ảnh các phân khu khác: anh2.py. Hướng căn suy từ vị trí trên vệ tinh. Khối nhà, cây, 6 tòa tháp 41 tầng là minh họa.
+- CHƯA có bảng hàng Rừng Hồng (bảng Joy Homes 28/12 chỉ có 2 căn Forest Onsen). Có thì ghi quy-hang.json (`available` / `check` / `sold` theo mã căn, `gia` tính bằng triệu), mái tự tô màu, nhãn tự hiện giá; khai thêm `quy` trong projects.js. Giá đồn "từ 5,65 tỷ" không chính thức nên không đăng.
+- Ảnh trong thư mục đại lý có logo Joy Homes, TDLAND thì không dùng. Không đưa số tài khoản cọc, số điện thoại ngân hàng lên web.
+- Tiếp theo: Rừng Phượng 325 căn, Retreat Forest 604 căn (Drive đã có phối cảnh, leaflet).
