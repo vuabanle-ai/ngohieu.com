@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "08:27 29/12/2026",
+ "updated": "08:32 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -493,30 +493,6 @@
     "vat": 510993904
    }
   },
-  "HT2-40": {
-   "src": "VIETSTARLAND",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7361424462,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7361424462,
-    "chua_vat": 6830170205,
-    "vat": 531254257
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 7361424462
-    },
-    {
-     "src": "VICTORY",
-     "gia": 7361424462
-    }
-   ]
-  },
   "HT2-41": {
    "src": "TANLONG",
    "loai": "Liền kề",
@@ -596,18 +572,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 10771465857
-   }
-  },
-  "HT2-56": {
-   "src": "VICTORY",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia": 7034185692,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7034185692
    }
   },
   "HT2-57": {
@@ -756,34 +720,6 @@
     "tttd": 9670000000
    }
   },
-  "HT3-18": {
-   "src": "VIETSTARLAND",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7090049734,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7090049734,
-    "chua_vat": 6583465907,
-    "vat": 506583827
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 7090049734
-    },
-    {
-     "src": "VICTORY",
-     "gia": 7090049734
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 7090049734
-    }
-   ]
-  },
   "HT3-28": {
    "src": "VISION",
    "loai": "Liền kề",
@@ -836,18 +772,6 @@
     "vat": 518584805
    }
   },
-  "HT3-40": {
-   "src": "VICTORY",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "gia": 7222060503,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7222060503
-   }
-  },
   "HT3-41": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -860,18 +784,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6985000000
-   }
-  },
-  "HT3-42": {
-   "src": "VICTORY",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7110924713,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7110924713
    }
   },
   "HT3-43": {
@@ -1120,20 +1032,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9074669560
-   }
-  },
-  "HT5-61": {
-   "src": "TANLONG",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 280.1,
-   "tcbg": "Xây thô",
-   "gia": 8973227560,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8973227560,
-    "chua_vat": 8323038979,
-    "vat": 650188581
    }
   },
   "HT5-63": {
@@ -1734,18 +1632,6 @@
     "tttd": 6614257141
    }
   },
-  "TD6-05": {
-   "src": "VICTORY",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6601732153,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6601732153
-   }
-  },
   "TD6-08": {
    "src": "VISION",
    "loai": "Liền kề",
@@ -1758,39 +1644,6 @@
    "bg": {
     "tttd": 6694528015
    }
-  },
-  "TD6-13": {
-   "src": "VIETSTARLAND",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "huong": "Tây Nam",
-   "gia": 6601732153,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6601732153,
-    "chua_vat": 6139540834,
-    "vat": 462191319
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 6601732153
-    },
-    {
-     "src": "METRO",
-     "gia": 6602000000
-    },
-    {
-     "src": "VICTORY",
-     "gia": 6601732153
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 6601732153
-    }
-   ]
   },
   "TD6-15": {
    "src": "VHS",
@@ -1961,34 +1814,6 @@
    "bg": {
     "tttd": 6527528183
    }
-  },
-  "TD7-13": {
-   "src": "VIETSTARLAND",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6572507183,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6572507183,
-    "chua_vat": 6112972679,
-    "vat": 459534504
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 6572507183
-    },
-    {
-     "src": "VICTORY",
-     "gia": 6572507183
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 6572507183
-    }
-   ]
   },
   "TD7-26": {
    "src": "VISION",
@@ -2315,6 +2140,30 @@
     "tttd": 7034000000
    }
   },
+  "HT2-40": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7361424462,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7361424462
+   }
+  },
+  "HT2-56": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 7034185692,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7034185692
+   }
+  },
   "HT3-08": {
    "src": "TANLONG",
    "loai": "Liền kề",
@@ -2327,6 +2176,42 @@
     "tttd": 7102574721,
     "chua_vat": 6594852260,
     "vat": 507722461
+   }
+  },
+  "HT3-18": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7090049734,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7090049734
+   }
+  },
+  "HT3-40": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 7222060503,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7222060503
+   }
+  },
+  "HT3-42": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7110924713,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7110924713
    }
   },
   "HT4-01": {
@@ -2390,6 +2275,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 11971000000
+   }
+  },
+  "HT5-61": {
+   "src": "TANLONG",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "tcbg": "Xây thô",
+   "gia": 8973227560,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8973227560,
+    "chua_vat": 8323038979,
+    "vat": 650188581
    }
   },
   "HT6-37": {
@@ -2505,6 +2404,30 @@
     "tttd": 7542000000
    }
   },
+  "TD6-05": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6601732153,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6601732153
+   }
+  },
+  "TD6-13": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6601732153,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6601732153
+   }
+  },
   "TD6-14": {
    "src": "TANLONG",
    "loai": "Liền kề",
@@ -2527,6 +2450,18 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6560000000
+   }
+  },
+  "TD7-13": {
+   "src": "VICTORY",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6572507183,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6572507183
    }
   },
   "TD7-35": {
