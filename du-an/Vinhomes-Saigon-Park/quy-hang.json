@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:56 29/12/2026",
+"updated": "16:02 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -105,38 +105,6 @@
 "dtxd": "185.4",
 "tcbg": "Giãn xây",
 "gia": 6784659606
-},
-"AS48A-20": {
-"src": [
-"KHP",
-"Novasky",
-"QTC",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "145.8",
-"tcbg": "Giãn xây",
-"huong": "Đông Bắc",
-"gia": 6044432541,
-"offers": [
-{
-"src": "KHP",
-"gia": 6044432541
-},
-{
-"src": "VSR",
-"gia": 6126865245
-},
-{
-"src": "QTC",
-"gia": 6126865245
-},
-{
-"src": "Novasky",
-"gia": 6126865245
-}
-]
 },
 "AS48A-22": {
 "src": [
@@ -7151,6 +7119,15 @@
 "since": "18/12/2026",
 "why": "không còn trên bảng hàng đại lý",
 "tcbg": "Giãn xây"
+},
+"AS48A-20": {
+"since": "29/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"gia": 6126865245,
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS48A-32": {
 "since": "16/12/2026",
