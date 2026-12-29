@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:47 29/12/2026",
+ "updated": "10:52 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1352,34 +1352,6 @@
    "bg": {
     "tttd": 10201159381
    }
-  },
-  "HT6-46": {
-   "src": "VIETSTARLAND",
-   "loai": "Liền kề",
-   "dt": 72.0,
-   "dtxd": 290.4,
-   "tcbg": "Xây thô",
-   "gia": 8681018952,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8681018952,
-    "chua_vat": 8057394790,
-    "vat": 623624162
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 8681018952
-    },
-    {
-     "src": "VICTORY",
-     "gia": 8681018952
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 8681018952
-    }
-   ]
   },
   "HT6-68": {
    "src": "DATVIET",
@@ -3020,6 +2992,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 8706068927
+   }
+  },
+  "HT6-46": {
+   "src": "VIETSTARLAND",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 290.4,
+   "tcbg": "Xây thô",
+   "gia": 8681018952,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8681018952,
+    "chua_vat": 8057394790,
+    "vat": 623624162
    }
   },
   "HT6-58": {
