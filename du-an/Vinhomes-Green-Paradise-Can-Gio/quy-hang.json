@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:02 29/12/2026",
+"updated": "11:31 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -54,11 +54,6 @@
 },
 {
 "src": "QLG",
-"gia": 18711792561,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
 "gia": 18711792561,
 "tcbg": "Thô"
 },
@@ -135,11 +130,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "MICC",
-"gia": 18942107006,
-"tcbg": "Thô"
-},
-{
 "src": "Đất Việt",
 "gia": 18942107006,
 "tcbg": "Thô"
@@ -184,11 +174,6 @@
 },
 {
 "src": "QLG",
-"gia": 19065828610,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
 "gia": 19065828610,
 "tcbg": "Thô"
 },
@@ -456,11 +441,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "MICC",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Đất Việt",
 "gia": 13606012279,
 "tcbg": "Thô có thang"
@@ -593,19 +573,10 @@
 ],
 "loai": "LK",
 "dt": "75.0",
-"dtxd": "249.2",
+"dtxd": "249.0",
 "tcbg": "Thô có thang",
 "gia": 13314402816,
-"bg": {
-"tts": 12180110595,
-"vay": 13642459589
-},
 "offers": [
-{
-"src": "MICC",
-"gia": 13314402816,
-"tcbg": "Thô có thang"
-},
 {
 "src": "Đất Việt",
 "gia": 13314402816,
@@ -653,19 +624,10 @@
 ],
 "loai": "LK",
 "dt": "75.0",
-"dtxd": "248.8",
+"dtxd": "249.0",
 "tcbg": "Thô có thang",
 "gia": 13310167267,
-"bg": {
-"tts": 12176210927,
-"vay": 13638096244
-},
 "offers": [
-{
-"src": "MICC",
-"gia": 13310167267,
-"tcbg": "Thô có thang"
-},
 {
 "src": "Đất Việt",
 "gia": 13310167267,
@@ -732,11 +694,6 @@
 {
 "src": "Việt Á Land",
 "gia": 13065584245,
-"tcbg": "Thô có thang"
-},
-{
-"src": "MICC",
-"gia": 13333462791,
 "tcbg": "Thô có thang"
 },
 {
@@ -1326,11 +1283,6 @@
 {
 "src": "Novasky",
 "gia": 13240000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "MICC",
-"gia": 13240176823,
 "tcbg": "Thô có thang"
 },
 {
@@ -2735,15 +2687,11 @@
 "tcbg": "Thô có thang",
 "gia": 13566625702,
 "bg": {
+"tttd": 13416824035,
 "tts": 12412346651,
-"vay": 13902286997
+"vay": 13888453210
 },
 "offers": [
-{
-"src": "MICC",
-"gia": 13566625702,
-"tcbg": "Thô có thang"
-},
 {
 "src": "Mayhomes",
 "gia": 13566625702,
@@ -2879,15 +2827,11 @@
 "tcbg": "Thô có thang",
 "gia": 13330286128,
 "bg": {
+"tttd": 13181660428,
 "tts": 12194734351,
-"vay": 13658822133
+"vay": 13645098993
 },
 "offers": [
-{
-"src": "MICC",
-"gia": 13330286128,
-"tcbg": "Thô có thang"
-},
 {
 "src": "Mayhomes",
 "gia": 13330286128,
@@ -5137,11 +5081,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
 "src": "Đất Việt",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
@@ -5190,11 +5129,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
 "src": "Đất Việt",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
@@ -5239,11 +5173,6 @@
 },
 {
 "src": "QLG",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "MICC",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -6490,11 +6419,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "MICC",
-"gia": 22767810941,
-"tcbg": "Thô"
-},
-{
 "src": "Đất Việt",
 "gia": 22767810941,
 "tcbg": "Thô"
@@ -6552,11 +6476,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 15736709742,
-"tcbg": "Giãn xây"
-},
-{
 "src": "Đất Việt",
 "gia": 15736709742,
 "tcbg": "Giãn xây"
@@ -6601,11 +6520,6 @@
 },
 {
 "src": "QLG",
-"gia": 15825275835,
-"tcbg": "Giãn xây"
-},
-{
-"src": "MICC",
 "gia": 15825275835,
 "tcbg": "Giãn xây"
 },
@@ -6856,11 +6770,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 40891560629,
-"tcbg": "Giãn xây"
-},
-{
 "src": "Đất Việt",
 "gia": 40891560629,
 "tcbg": "Giãn xây"
@@ -6900,11 +6809,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 29972242827,
-"tcbg": "Giãn xây"
-},
-{
-"src": "MICC",
 "gia": 29972242827,
 "tcbg": "Giãn xây"
 },
@@ -6957,11 +6861,6 @@
 "offers": [
 {
 "src": "QLG",
-"gia": 28686397703,
-"tcbg": "Giãn xây"
-},
-{
-"src": "MICC",
 "gia": 28686397703,
 "tcbg": "Giãn xây"
 },
@@ -7081,11 +6980,6 @@
 },
 {
 "src": "QLG",
-"gia": 55431211718,
-"tcbg": "Giãn xây"
-},
-{
-"src": "MICC",
 "gia": 55431211718,
 "tcbg": "Giãn xây"
 },
@@ -7283,11 +7177,6 @@
 },
 {
 "src": "QLG",
-"gia": 39765791002,
-"tcbg": "Giãn xây"
-},
-{
-"src": "MICC",
 "gia": 39765791002,
 "tcbg": "Giãn xây"
 },
