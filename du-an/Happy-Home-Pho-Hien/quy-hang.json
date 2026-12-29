@@ -1,5 +1,5 @@
 {
- "updated": "14:53 29/12/2026",
+ "updated": "20:56 29/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -314,8 +314,7 @@
    "SSM",
    "THP",
    "VHS",
-   "VIC",
-   "VSR"
+   "VIC"
   ],
   "TP-10": [
    "DML"
@@ -388,7 +387,6 @@
    "MVQC",
    "NSL",
    "NSLQC",
-   "RM",
    "SSM",
    "THP",
    "VHS",
