@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:12 29/12/2026",
+ "updated": "10:17 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -417,14 +417,6 @@
     "tttd": 7006549818
    }
   },
-  "HT2-24": {
-   "src": "MINHMINH",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "huong": "Tây Nam"
-  },
   "HT2-32": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -527,6 +519,10 @@
     },
     {
      "src": "VICTORY",
+     "gia": 7027424797
+    },
+    {
+     "src": "ATDHOMES",
      "gia": 7027424797
     }
    ]
@@ -765,6 +761,10 @@
     {
      "src": "VICTORY",
      "gia": 6992435734
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 6992435734
     }
    ]
   },
@@ -788,6 +788,10 @@
     },
     {
      "src": "VICTORY",
+     "gia": 6992435734
+    },
+    {
+     "src": "ATDHOMES",
      "gia": 6992435734
     }
    ]
@@ -825,6 +829,10 @@
     },
     {
      "src": "VICTORY",
+     "gia": 6985674839
+    },
+    {
+     "src": "ATDHOMES",
      "gia": 6985674839
     }
    ]
@@ -1315,30 +1323,10 @@
     {
      "src": "VICTORY",
      "gia": 8681018952
-    }
-   ]
-  },
-  "HT6-58": {
-   "src": "VIETSTARLAND",
-   "loai": "Liền kề",
-   "dt": 72.0,
-   "dtxd": 290.4,
-   "tcbg": "Xây thô",
-   "gia": 8696048937,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8696048937,
-    "chua_vat": 8071058413,
-    "vat": 624990524
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 8696048937
     },
     {
-     "src": "VICTORY",
-     "gia": 8696048937
+     "src": "ATDHOMES",
+     "gia": 8681018952
     }
    ]
   },
@@ -1791,6 +1779,10 @@
     {
      "src": "VICTORY",
      "gia": 6556753153
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 6556753153
     }
    ]
   },
@@ -2121,6 +2113,10 @@
     },
     {
      "src": "VICTORY",
+     "gia": 7067439776
+    },
+    {
+     "src": "ATDHOMES",
      "gia": 7067439776
     }
    ]
@@ -2721,6 +2717,16 @@
    "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
+  "HT2-24": {
+   "src": "MINHMINH",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "huong": "Tây Nam",
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
   "HT2-53": {
    "src": "VIETSTARLAND",
    "loai": "Liền kề",
@@ -2733,7 +2739,17 @@
     "tttd": 7138560587,
     "chua_vat": 6627566683,
     "vat": 510993904
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7138560587
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7138560587
+    }
+   ]
   },
   "HT3-32": {
    "src": "METRO",
@@ -2959,7 +2975,17 @@
     "tttd": 8681018952,
     "chua_vat": 8057394790,
     "vat": 623624162
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 8681018952
+    },
+    {
+     "src": "VICTORY",
+     "gia": 8681018952
+    }
+   ]
   },
   "HT6-34": {
    "src": "FUTUREHOMES",
@@ -2972,6 +2998,30 @@
    "bg": {
     "tttd": 8706068927
    }
+  },
+  "HT6-58": {
+   "src": "VIETSTARLAND",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 290.4,
+   "tcbg": "Xây thô",
+   "gia": 8696048937,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8696048937,
+    "chua_vat": 8071058413,
+    "vat": 624990524
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 8696048937
+    },
+    {
+     "src": "VICTORY",
+     "gia": 8696048937
+    }
+   ]
   },
   "HT7-18": {
    "src": "TANLONG",
