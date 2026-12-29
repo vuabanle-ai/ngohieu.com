@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:21 29/12/2026",
+"updated": "09:26 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -740,7 +740,16 @@
 "KĐ7-74": {
 "src": [
 "Queen Land"
-]
+],
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"dtxd": "355.9",
+"tcbg": "Thô",
+"gia": 28106078536,
+"bg": {
+"tttd": 26563335632,
+"tts": 24565694905
+}
 },
 "KĐ7-98": {
 "src": [
