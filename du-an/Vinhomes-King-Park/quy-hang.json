@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:57 29/12/2026",
+ "updated": "11:03 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1582,6 +1582,27 @@
     "tttd": 7488000000
    }
   },
+  "TD10-54": {
+   "src": "MAYHOMES",
+   "loai": "Shophouse",
+   "dt": 96.0,
+   "tcbg": "Giãn xây",
+   "huong": "Đông",
+   "dtxd": 254.0,
+   "gia": 10370000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10370000000
+   }
+  },
+  "TD10-56": {
+   "src": "MAYHOMES",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "huong": "Đông",
+   "dtxd": 244.0
+  },
   "TD10-70": {
    "src": "VHS",
    "loai": "Shophouse",
@@ -2056,6 +2077,14 @@
     "tttd": 6559982195
    }
   },
+  "TD7-38": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 278.2,
+   "tcbg": "Giãn xây",
+   "huong": "Nam"
+  },
   "TD7-39": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -2101,6 +2130,19 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 12890399690
+   }
+  },
+  "TD9-01": {
+   "src": "MAYHOMES",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 244.1,
+   "tcbg": "Giãn xây",
+   "huong": "Tây",
+   "gia": 7049000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7049000000
    }
   },
   "TD9-04": {
@@ -3072,20 +3114,6 @@
    "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
-  "TD10-54": {
-   "src": "MAYHOMES",
-   "loai": "Shophouse",
-   "dt": 96.0,
-   "dtxd": 254.0,
-   "tcbg": "Giãn xây",
-   "gia": 10370951360,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 10370951360
-   },
-   "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
   "TD4-06": {
    "src": "MAYHOMES",
    "loai": "Shophouse",
@@ -3964,25 +3992,6 @@
    "dt": "60",
    "dtxd": "236,5",
    "gia": 6823006931,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1,
-   "doan": 1
-  },
-  {
-   "ten": "TD9-0x",
-   "lo": [
-    "TD9-01",
-    "TD9-03",
-    "TD9-05",
-    "TD9-07",
-    "TD9-09"
-   ],
-   "src": "FIVESTAR",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "244",
-   "gia": 7049256776,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
