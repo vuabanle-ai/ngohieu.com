@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "14:41 29/12/2026",
+"updated": "14:46 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6146,6 +6146,10 @@
 "src": "Newstarland",
 "gia": 28954237694,
 "tcbg": "Thô"
+},
+{
+"src": "Home Plus",
+"gia": 28954237694
 }
 ]
 },
@@ -9151,6 +9155,10 @@
 "src": "Newstarland",
 "gia": 28954237694,
 "tcbg": "Thô"
+},
+{
+"src": "Home Plus",
+"gia": 28954237694
 },
 {
 "src": "MICC",
