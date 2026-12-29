@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "14:16 29/12/2026",
+"updated": "14:31 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -6078,19 +6078,22 @@
 "Novasky",
 "Phúc Lộc",
 "Queen Land",
+"SSM",
 "Tân Thời Đại",
 "Đất Việt"
 ],
-"loai": "Shophouse",
-"dt": "120.0",
+"loai": "SH",
+"dt": "120",
 "dtxd": "448.5",
 "tcbg": "Thô",
 "huong": "Tây - Nam Đông - Bắc",
-"gia": 28954000000,
+"gia": 28954237694,
 "bg": {
-"tts": 25333000000,
-"vay": 28330000000
+"tttd": 26085536200,
+"tts": 24138894170,
+"vay": 26993969150
 },
+"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "Novasky",
@@ -6123,6 +6126,11 @@
 },
 {
 "src": "Tân Thời Đại",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
 "gia": 28954237694,
 "tcbg": "Thô"
 }
