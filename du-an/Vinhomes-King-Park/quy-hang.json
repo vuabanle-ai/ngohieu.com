@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:07 29/12/2026",
+ "updated": "15:46 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -49,6 +49,7 @@
    "dt": 108.1,
    "dtxd": 392.8,
    "tcbg": "Xây thô",
+   "huong": "Tây + Nam góc)",
    "gia": 15180000000,
    "chua_kpbt": true,
    "bg": {
@@ -85,6 +86,7 @@
    "dt": 108.0,
    "dtxd": 417.9,
    "tcbg": "Xây thô",
+   "huong": "Tây Bắc",
    "gia": 14522000000,
    "chua_kpbt": true,
    "bg": {
@@ -107,6 +109,7 @@
    "dt": 108.0,
    "dtxd": 407.3,
    "tcbg": "Xây thô",
+   "huong": "Tây Nam",
    "gia": 14623000000,
    "chua_kpbt": true,
    "bg": {
@@ -142,7 +145,8 @@
    "loai": "Shophouse",
    "dt": 108.0,
    "dtxd": 417.8,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc"
   },
   "DLTH-59": {
    "src": "VICTORY",
@@ -150,6 +154,7 @@
    "dt": 108.0,
    "dtxd": 407.3,
    "tcbg": "Xây thô",
+   "huong": "Tây Nam",
    "offers": [
     {
      "src": "VICTORY",
@@ -215,6 +220,7 @@
    "dt": 108.1,
    "dtxd": 407.3,
    "tcbg": "Xây thô",
+   "huong": "Bắc (chéch Đông Bắc)",
    "gia": 14900000000,
    "chua_kpbt": true,
    "bg": {
@@ -477,7 +483,8 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Đông"
   },
   "HT2-05": {
    "src": "DATVIET",
@@ -546,6 +553,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Tây",
    "gia": 7006549818,
    "chua_kpbt": true,
    "bg": {
@@ -1114,6 +1122,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Đông",
    "gia": 6985674839,
    "chua_kpbt": true,
    "bg": {
@@ -1159,14 +1168,16 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc"
   },
   "HT3-43": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Nam"
   },
   "HT3-48": {
    "src": "FIVESTAR",
@@ -1325,7 +1336,8 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc"
   },
   "HT4-73": {
    "src": "METRO",
@@ -1384,19 +1396,6 @@
    "tcbg": "Xây thô",
    "huong": "ĐN"
   },
-  "HT4-93": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 99.6,
-   "dtxd": 346.3,
-   "tcbg": "Xây thô",
-   "huong": "Bắc-Tây Bắc",
-   "gia": 12383000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12383000000
-   }
-  },
   "HT5-01": {
    "src": "SSM",
    "loai": "Shophouse",
@@ -1442,7 +1441,8 @@
    "loai": "Shophouse",
    "dt": 72.0,
    "dtxd": 290.6,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Tây"
   },
   "HT5-49": {
    "src": "METRO",
@@ -1585,6 +1585,7 @@
    "dt": 108.0,
    "dtxd": 289.8,
    "tcbg": "Xây thô",
+   "huong": "Bắc",
    "gia": 11400000000,
    "chua_kpbt": true,
    "bg": {
@@ -1619,7 +1620,8 @@
    "loai": "Liền kề",
    "dt": 72.0,
    "dtxd": 280.1,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc"
   },
   "HT6-20": {
    "src": "MAYHOMES",
@@ -1703,6 +1705,7 @@
    "dt": 83.8,
    "dtxd": 279.2,
    "tcbg": "Xây thô",
+   "huong": "Tây + Bắc (góc)",
    "gia": 10130000000,
    "chua_kpbt": true,
    "bg": {
@@ -1851,6 +1854,7 @@
    "loai": "Biệt thự song lập",
    "dt": 162.0,
    "tcbg": "Giãn xây",
+   "huong": "Tây Bắc",
    "dtxd": 351.4,
    "gia": 16950000000,
    "chua_kpbt": true,
@@ -1877,6 +1881,7 @@
    "loai": "Biệt thự song lập",
    "dt": 162.0,
    "tcbg": "Giãn xây",
+   "huong": "Đông Nam",
    "dtxd": 351.4,
    "gia": 17520000000,
    "chua_kpbt": true,
@@ -1889,6 +1894,7 @@
    "loai": "Biệt thự song lập",
    "dt": 162.0,
    "tcbg": "Giãn xây",
+   "huong": "Đông",
    "dtxd": 351.4,
    "gia": 16390000000,
    "chua_kpbt": true,
@@ -2210,21 +2216,24 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Nam"
   },
   "TD5-14": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Nam"
   },
   "TD5-16": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 231.8,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Nam"
   },
   "TD5-27": {
    "src": "VIETSTARLAND",
@@ -2326,7 +2335,8 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 231.8,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Bắc"
   },
   "TD6-18": {
    "src": "PHUGIA",
@@ -2637,6 +2647,7 @@
    "dt": 88.0,
    "dtxd": 315.2,
    "tcbg": "Giãn xây",
+   "huong": "Đông + Bắc (góc)",
    "gia": 10730000000,
    "chua_kpbt": true,
    "bg": {
@@ -2734,7 +2745,8 @@
    "loai": "Shophouse",
    "dt": 58.5,
    "dtxd": 235.8,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Tây"
   },
   "TD9-35": {
    "src": "PHUGIA",
@@ -3365,6 +3377,21 @@
     "tttd": 7653674168
    },
    "since": "26/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT4-93": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 99.6,
+   "dtxd": 346.3,
+   "tcbg": "Xây thô",
+   "huong": "Bắc-Tây Bắc",
+   "gia": 12383000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12383000000
+   },
+   "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
   "HT5-03": {
