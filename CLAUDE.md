@@ -486,7 +486,7 @@
 - Quỹ căn (28/12/2026): tự cập nhật từ bảng tầng đại lý, cột "maison" ở tab Phố Hiến của CHECK ĐL HUONG, bằng `tools/auto_sync_maison_privee.py` (workflow sync-quy-hang-maison-privee.yml, 5 phút/lần). KHÔNG nhập tay quy-hang.json nữa. Ô có giá = còn, vàng = check, đỏ hoặc trống = đã bán. Giá là giá niêm yết, đã đối chiếu P.17-04, M.14-08 khớp phiếu tính giá CĐT.
 
 ## Gamuda Central Park: quỹ căn theo link (28/12/2026)
-- `tools/auto_sync_gamuda.py` (workflow sync-quy-hang-gamuda.yml, 5 phút/lần) đọc bảng hàng có link mở ở tab "Gamuda Central Park" của CHECK ĐL HUONG, ghi vào `can` với `nguon: 6`. Nền đỏ hoặc mất khỏi bảng = đã bán. Căn nhập tay nguồn 1 – 5 và mục `dai` (chỉ rõ dải tầng) script không đụng tới.
+- `tools/auto_sync_gamuda.py` (workflow sync-quy-hang-gamuda.yml, 5 phút/lần) đọc bảng hàng có link mở ở tab "Gamuda Central Park" của CHECK ĐL HUONG, ghi vào `can` với `nguon: 6`. Nền đỏ hoặc mất khỏi bảng = đã bán. Từ 29/12/2026 đọc nhiều link: khai ở `NGUON` đầu script (mỗi đại lý một số nguồn, đang có 6 và 8); link lỗi tải thì giữ nguyên căn của link đó; dòng ẩn, tab ẩn thì bỏ. Căn nhập tay nguồn 1 – 5 và mục `dai` (chỉ rõ dải tầng) script không đụng tới.
 - Link thứ hai trong tab bị đại lý khóa, chưa đọc được: chờ đại lý mở quyền, không tìm đường khác. Căn của nguồn này nhập từ ảnh anh Hiếu gửi (23:16 28/12/2026): `nguon: 7`, `anh: true` trong `can`, chưa có giá. Bảng hàng có số tầng thì hiện số tầng ra web, kể cả khi cột bên cạnh che 2X, 3X (anh Hiếu yêu cầu 29/12/2026). Ảnh mới thì thay toàn bộ căn nguồn 7. `available` / `check` / `sold` script tự dựng từ `can`, không sửa tay.
 
 ## The Harbor Skyline Vũ Yên (28/12/2026)
