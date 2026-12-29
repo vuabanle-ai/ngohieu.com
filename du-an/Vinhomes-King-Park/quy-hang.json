@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:50 29/12/2026",
+ "updated": "15:53 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -51,12 +51,7 @@
    "dt": 96.0,
    "dtxd": 368.6,
    "tcbg": "Giãn xây",
-   "huong": "Đông",
-   "gia": 10370000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 10370000000
-   }
+   "huong": "Đông"
   },
   "DLTH-27": {
    "src": "PHUGIA",
