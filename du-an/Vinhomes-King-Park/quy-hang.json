@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:47 29/12/2026",
+ "updated": "09:52 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -508,7 +508,7 @@
    }
   },
   "HT2-43": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -519,7 +519,17 @@
     "tttd": 7027424797,
     "chua_vat": 6526534146,
     "vat": 500890651
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7027424797
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7027424797
+    }
+   ]
   },
   "HT2-46": {
    "src": "FUTUREHOMES",
@@ -575,7 +585,7 @@
    }
   },
   "HT2-53": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -586,7 +596,17 @@
     "tttd": 7138560587,
     "chua_vat": 6627566683,
     "vat": 510993904
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7138560587
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7138560587
+    }
+   ]
   },
   "HT2-57": {
    "src": "TANLONG",
@@ -749,7 +769,7 @@
    }
   },
   "HT3-20": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -760,10 +780,20 @@
     "tttd": 6992435734,
     "chua_vat": 6494725907,
     "vat": 497709827
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6992435734
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6992435734
+    }
+   ]
   },
   "HT3-22": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -774,7 +804,17 @@
     "tttd": 6992435734,
     "chua_vat": 6494725907,
     "vat": 497709827
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6992435734
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6992435734
+    }
+   ]
   },
   "HT3-28": {
    "src": "VISION",
@@ -790,7 +830,7 @@
    }
   },
   "HT3-33": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -798,8 +838,20 @@
    "gia": 6985674839,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 6985674839
-   }
+    "tttd": 6985674839,
+    "chua_vat": 6488579639,
+    "vat": 497095200
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6985674839
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6985674839
+    }
+   ]
   },
   "HT3-38": {
    "src": "FIVESTAR",
@@ -1161,7 +1213,7 @@
    }
   },
   "HT6-14": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 72.0,
    "dtxd": 290.4,
@@ -1172,7 +1224,17 @@
     "tttd": 8681018952,
     "chua_vat": 8057394790,
     "vat": 623624162
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 8681018952
+    },
+    {
+     "src": "VICTORY",
+     "gia": 8681018952
+    }
+   ]
   },
   "HT6-16": {
    "src": "VISION",
@@ -1281,7 +1343,7 @@
    }
   },
   "HT6-46": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 72.0,
    "dtxd": 290.4,
@@ -1292,10 +1354,20 @@
     "tttd": 8681018952,
     "chua_vat": 8057394790,
     "vat": 623624162
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 8681018952
+    },
+    {
+     "src": "VICTORY",
+     "gia": 8681018952
+    }
+   ]
   },
   "HT6-58": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 72.0,
    "dtxd": 290.4,
@@ -1306,7 +1378,17 @@
     "tttd": 8696048937,
     "chua_vat": 8071058413,
     "vat": 624990524
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 8696048937
+    },
+    {
+     "src": "VICTORY",
+     "gia": 8696048937
+    }
+   ]
   },
   "HT6-68": {
    "src": "DATVIET",
@@ -1737,7 +1819,7 @@
    }
   },
   "TD5-27": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 231.8,
@@ -1748,7 +1830,17 @@
     "tttd": 6556753153,
     "chua_vat": 6098650834,
     "vat": 458102319
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6556753153
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6556753153
+    }
+   ]
   },
   "TD5-55": {
    "src": "FUTUREHOMES",
@@ -2058,7 +2150,7 @@
    }
   },
   "TD9-07": {
-   "src": "VICTORY",
+   "src": "VIETSTARLAND",
    "loai": "Shophouse",
    "dt": 60.0,
    "dtxd": 245.9,
@@ -2069,7 +2161,17 @@
     "tttd": 7067439776,
     "chua_vat": 6562911400,
     "vat": 504528376
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7067439776
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7067439776
+    }
+   ]
   },
   "TD9-08": {
    "src": "VISION",
