@@ -4594,4 +4594,5 @@ window.NN_ND = {
 "Cà phê sô cô la": ["Coffee and chocolate", "커피와 초콜릿", "咖啡与巧克力", "コーヒーとチョコレート"],
 "Cà phê, tráng miệng": ["Coffee, desserts", "커피, 디저트", "咖啡、甜点", "コーヒー、デザート"],
 "Đồ uống, rau má": ["Drinks, pennywort juice", "음료, 병풀 주스", "饮品、雷公根汁", "ドリンク、ツボクサジュース"],
+"Quán bia, đồ nhậu": ["Beer pub, drinking snacks", "맥주집, 안주", "啤酒馆、下酒菜", "ビアパブ、おつまみ"],
 };

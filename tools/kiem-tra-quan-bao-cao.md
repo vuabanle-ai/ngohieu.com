@@ -1,5 +1,17 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 29/12/2026
+
+- **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 1: 226 · Ocean Park 2: 13 · Ecopark 4 · Smart City 2 · Ocean Park 3: 2 · Skylake 1 · Riverside 1 · Times City 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 20–21/12. Còn khoảng 25 quán đến hạn để lần sau. Google không chặn.
+- **Kết quả:** 210 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 4 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 28 không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (4, Ocean Park 1):** Kafa Café (S2.05), Don Chicken (33 San Hô 05), Le Path Coffee (biệt thự San Hô), Bánh cuốn Tuyên Quang – S2.09 (Google: "Bị đóng vĩnh viễn").
+- **Tạm nghỉ / mở lại:** 8 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City). Bareumi Skylake vẫn không tìm thấy, giữ tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 3 quán (Cafe Mai, Lagoon cafe, Phở Minh S1.02: Google ghi mở cả ngày). **Thêm số điện thoại:** 0. Lưu ý: CLAUDE.md (16/12) dặn không hiện số điện thoại trên web, nhưng trang /am-thuc/ đang hiện số và nút gọi từ trường `t`; lần này em không thêm số mới, chờ anh chốt.
+- **Gắn Mới khai trương:** không có.
+- **Quán mới thêm (3):** Ecopark 2 (Cafe Trầm Ecopark – 26 Thảo Nguyên, JDM Cafe – 100 Vạn Tuế) · Star City 1 (Quán Nhậu HDT – HH25). Đã tìm thêm ở Thăng Long, Cổ Loa, Nguyễn Chí Thanh, West Point, Skylake, Gardenia, Marina, Dragon Bay, Star City, Ecopark (quán ăn, nhà hàng, cà phê, trà sữa, bánh, mới khai trương): không có quán mới chắc chắn trong khu. Bỏ GoGi House Vincom Nguyễn Chí Thanh, Nét Huế Vincom NCT (đã đóng vĩnh viễn); Airline Coffee 2, Phiêu coffee (thuộc Thăng Long Victory, không phải Vinhomes Thăng Long); Quán Bít Tết SCM, Nghiền Cafe Faley (Gardenia), Nhà Hàng Địa Trung Hải, AHA Cafe (Marina), PAPAYA Skylake, Bantra Cake (Star City): địa chỉ chưa chắc trong khu.
+- **Không xác định được (28):** Ocean Park 1: Hương Vị Việt, Anh Coffee & Foods, ThaiExpress, Sushimi Koto, Ngan Cửa Đông, Gyeongbokgung, LOLALAND, Cơm Niêu Đất Huế, Ocean Cafe, An Cafe (Hải Âu 1), Sài Gòn Cafe, ShiO Sushi R1.02, ShiO Sushi S2.10, Bếp Nhà Nem S1.02, Bếp 2 Cô Tấm, Làng chài Hạ Long, The Hue, Tiệm Bánh Oliver, Nhâm Nhi quán, Bánh canh cá lóc niêu đất, King Coffee; Ocean Park 2: Phở Minh, Quán Ngon, Chà Là Quán, Damis Cafe, Yuki Food & Drink, Nhà hàng Thủy Tạ; Skylake: Bareumi.
+
 ## Lần chạy 28/12/2026
 
 - **Số quán đã kiểm tra:** 250, theo khu: Ecopark 194 · Ocean Park 1: 27 · Central Park 10 · Smart City 5 · Skylake 4 · Golden River 3 · Gardenia 2 · Imperia Hải Phòng 2 · Ocean Park 2: 1 · Royal City 1 · Marina 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 19–20/12. Còn khoảng 50 quán đến hạn để lần sau. Google không chặn.

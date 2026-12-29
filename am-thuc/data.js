@@ -456,7 +456,9 @@ window.AT_QUAN = {
     { id:"ep-bake-and-co",n:"Bake & Co",c:"banh",a:"TT201S08 Thủy Tiên 2, Ecopark",ll:[20.9477413,105.9383819],h:[[8,20]],m:"Tiệm bánh",p:"" },
     { id:"ep-banh-cuon-nong-park-river",n:"Bánh cuốn nóng Park River",c:"an-vat",a:"Park River, Ecopark",ll:[20.96766,105.9229732],m:"Bánh cuốn",p:"" },
     { id:"ep-banh-cuon-cao-bang-sky-oasis",n:"Bánh cuốn Cao Bằng",c:"an-vat",a:"26 Sky Oasis, Ecopark",ll:[20.9626541,105.9205493],h:[[6,14],[17,20.5]],m:"Bánh cuốn",p:"" },
-    { id:"ep-angelica-s-bakery",n:"Angelica's Bakery",c:"banh",a:"H1 Haven Park, Sol Forest – Sky Oasis",h:[[8,19]],nghi:[0],m:"Bánh ngọt",p:"",ll:[20.9581742,105.9199762] }
+    { id:"ep-angelica-s-bakery",n:"Angelica's Bakery",c:"banh",a:"H1 Haven Park, Sol Forest – Sky Oasis",h:[[8,19]],nghi:[0],m:"Bánh ngọt",p:"",ll:[20.9581742,105.9199762] },
+    { id:"ep-cafe-tram-ecopark",n:"Cafe Trầm Ecopark",c:"ca-phe",a:"26 Thảo Nguyên, Ecopark",h:[[7.5,17]],nghi:[1],m:"Cà phê",p:"",ll:[20.952734,105.942378] },
+    { id:"ep-jdm-cafe",n:"JDM Cafe – JDM Corner",c:"ca-phe",a:"100 Vạn Tuế, Ecopark",h:[[7.5,21.5]],m:"Cà phê",p:"",ll:[20.958851,105.919623] }
   ],
   'vinhomes-ocean-park-1': [
     { id:"o1-pho-thin",ll:[20.9912582,105.9466035],n:"Phở Thìn 13 Lò Đúc – cơ sở Ocean Park",c:"pho",a:"Căn SH06-108, đường San Hô 6, Vinhomes Ocean Park 1",h:[[6,22]],m:"Phở bò tái lăn trứ danh 13 Lò Đúc, quẩy giòn, nước mía",p:"",t:"0339 682 692",x:"Biệt thự góc 3 tầng, có chỗ ngồi ngoài hiên và tầng trên",img:["/am-thuc/anh/o1-pho-thin-1.jpg","/am-thuc/anh/o1-pho-thin-0.jpg","/am-thuc/anh/o1-pho-thin-2.jpg"] },
@@ -487,7 +489,7 @@ window.AT_QUAN = {
     { id:"o1-tane",ll:[20.99238,105.953651],n:"Tane Cafe",c:"ca-phe",a:"Số 91 Hải Âu 01, Vinhomes Ocean Park",h:[[8,22]],m:"Cà phê, trà, đồ uống",p:"35.000 – 65.000đ",t:"097 694 97 50",w:"https://www.facebook.com/tane.kafe" },
     { id:"o1-noi-ca-phe",n:"Nơi Cà Phê – Ocean Park",c:"ca-phe",a:"Biệt thự HA01-87 đường Hải Âu 01, Vinhomes Ocean Park",h:[[8,23]],m:"Cà phê, trà, đồ uống",p:"35.000 – 65.000đ",t:"0352 305 123",x:"Không gian biệt thự",ll:[20.992496,105.953927] },
     { id:"o1-koffiiking",ll:[20.991054,105.939948],n:"Koffiiking Cafe",c:"ca-phe",a:"Tòa S2.12, Vinhomes Ocean Park",h:[[7,23]],m:"Cà phê, nước ép, sinh tố, bánh ngọt",p:"Bình dân",w:"https://www.facebook.com/KoffiikingVinhomeOceanPark",dong:1,u:"26/12/2026",ok:1 },
-    { id:"o1-kafa",n:"Kafa Café",c:"ca-phe",a:"Tòa S2.05, Vinhomes Ocean Park",h:null,m:"Cà phê, đồ uống",p:"Bình dân",t:"0834 678 998",ll:[20.99194,105.939338] },
+    { id:"o1-kafa",n:"Kafa Café",c:"ca-phe",a:"Tòa S2.05, Vinhomes Ocean Park",h:null,m:"Cà phê, đồ uống",p:"Bình dân",t:"0834 678 998",ll:[20.99194,105.939338],dong:1 },
     { id:"o1-anh-coffee",n:"Anh Coffee & Foods",c:"ca-phe",a:"01S06 tòa S2.05, Vinhomes Ocean Park",h:[[7,22]],m:"Cà phê, sinh tố, nước ép",p:"Bình dân" },
     { id:"o1-laika",ll:[20.994477,105.954648],n:"Laika Cafe",c:"ca-phe",a:"Sao Biển SB11.63, Vinhomes Ocean Park",h:null,m:"Cà phê; không gian rộng, hợp làm việc nhóm",p:"Trung bình",w:"https://www.facebook.com/profile.php?id=61587883792042",t:"0969 665 589" },
     { id:"o1-highlands",n:"Highlands Coffee – Sao Biển",c:"ca-phe",a:"Sao Biển 22-32, Vinhomes Ocean Park",h:[[7,23]],m:"Cà phê, trà, bánh",p:"Trung bình",t:"024 5678 0007",x:"Biệt thự view hồ",w:"https://www.facebook.com/highlandscoffeevietnam",ll:[20.9944276,105.9580952] },
@@ -504,11 +506,11 @@ window.AT_QUAN = {
     { id:"o1-ngan-cua-dong",n:"Ngan Cửa Đông",c:"nha-hang",a:"Tòa S1.01, Vinhomes Ocean Park",h:null,m:"Ngan các món, bún ngan",p:"Bình dân" },
     { id:"o1-ngan-pho",n:"Ngan Phố – Ocean Park",c:"nha-hang",a:"Vinhomes Ocean Park",h:[[7,23]],m:"Ngan, bún miến ngan",p:"Bình dân",ll:[20.994719,105.941019],t:"0967 056 399" },
     { id:"o1-the-hue",n:"The Hue",c:"nha-hang",a:"Nội khu tòa S2.12, Vinhomes Ocean Park",h:[[9,21.5]],m:"Món Huế",p:"Trung bình" },
-    { id:"o1-don-chicken",n:"Don Chicken",c:"ga",a:"33 San Hô 05, Vinhomes Ocean Park",h:null,m:"Gà rán Hàn Quốc",p:"Trung bình",t:"0963 939 269",ll:[20.990455,105.948332] },
+    { id:"o1-don-chicken",n:"Don Chicken",c:"ga",a:"33 San Hô 05, Vinhomes Ocean Park",h:null,m:"Gà rán Hàn Quốc",p:"Trung bình",t:"0963 939 269",ll:[20.990455,105.948332],dong:1 },
     { id:"o1-pizza-asahi",n:"Pizza Asahi",c:"pizza",a:"Vinhomes Ocean Park",h:[[10,22]],m:"Pizza, món Ý",p:"Trung bình",t:"0364 028 636",ll:[21.00247,105.949368] },
     { id:"o1-minori",n:"Minori",c:"nha-hang",a:"Vinhomes Ocean Park",h:[[10,22]],m:"Món Nhật",p:"Trung bình",t:"0854 168 888",ll:[20.991717,105.945559] },
     { id:"o1-oliver",n:"Tiệm Bánh Oliver",c:"ca-phe",a:"S215/01S16, Vinhomes Ocean Park",h:null,m:"Bánh ngọt, đồ uống; view bể bơi",p:"Trung bình",t:"0813 132 525",w:"https://www.facebook.com/oliver.huonghoa" },
-    { id:"o1-le-path",n:"Le Path Coffee",c:"ca-phe",a:"Biệt thự 01-02 San Hô, Vinhomes Ocean Park",h:null,m:"Cà phê, chỗ ngồi làm việc",p:"Trung bình",t:"0977 253 636",ll:[20.990341,105.949964] },
+    { id:"o1-le-path",n:"Le Path Coffee",c:"ca-phe",a:"Biệt thự 01-02 San Hô, Vinhomes Ocean Park",h:null,m:"Cà phê, chỗ ngồi làm việc",p:"Trung bình",t:"0977 253 636",ll:[20.990341,105.949964],dong:1 },
     { id:"o1-shaballa",n:"Shaballa Coffee & Tea",c:"ca-phe",a:"Tòa S202, Vinhomes Ocean Park",h:[[7,23]],m:"Cà phê, trà",p:"Bình dân",t:"0967 145 888",w:"https://www.facebook.com/ShaballaCoffeeTea.VinHome",ll:[20.99106,105.940801] },
     { id:"o1-tocotoco",n:"Trà sữa Tocotoco R1.01",c:"tra-sua",a:"Tòa R1.01, Vinhomes Ocean Park",h:[[9,22.5]],m:"Trà sữa",p:"Bình dân",t:"0982 418 791",ll:[21.00054,105.943332] },
     { id:"o1-hai-au-pho-di-bo",n:"Phố đi bộ Hải Âu",c:"khu",a:"Phân khu Hải Âu, Vinhomes Ocean Park",h:[[8,22]],m:"Dãy nhà hàng, cà phê bên hồ trung tâm 24,5 ha",p:"Đủ mức",x:"Tối cuối tuần đông vui" },
@@ -619,7 +621,7 @@ window.AT_QUAN = {
     { id:"g1-the-fitzroy-cafe-bistro",ll:[20.992255,105.953426],n:"The Fitzroy Cafe & Bistro",c:"ca-phe",a:"1 Hải Âu 1, Vinhomes Ocean Park 1",h:[[8,22.5]],m:"",p:"",t:"0862 288 663" },
     { id:"g1-cafe-huong",ll:[20.997386,105.95185],n:"Cafe Hưởng",c:"ca-phe",a:"27 Sao Biển 1, Vinhomes Ocean Park 1",h:[[7,18.5]],m:"",p:"",t:"0912 764 626" },
     { id:"g1-vu-gia-cafe",ll:[20.990879,105.946929],n:"Vũ Gia Cafe",c:"ca-phe",a:"102 San Hô 6, Vinhomes Ocean Park 1",h:[[0,24]],m:"",p:"",sh:1,t:"0964 299 888" },
-    { id:"g1-cafe-mai",ll:[20.992577,105.954223],n:"Cafe Mai",c:"ca-phe",a:"HA01-83 Hải Âu 1, Vinhomes Ocean Park 1",h:null,m:"",p:"" },
+    { id:"g1-cafe-mai",ll:[20.992577,105.954223],n:"Cafe Mai",c:"ca-phe",a:"HA01-83 Hải Âu 1, Vinhomes Ocean Park 1",h:[[0,24]],m:"",p:"" },
     { id:"g1-the-coffee-house-vincom-ocean-park",ll:[20.993375,105.959787],n:"The Coffee House Vincom",c:"ca-phe",a:"Vincom Mega Mall Ocean Park, Vinhomes Ocean Park 1",h:[[7,22]],m:"",p:"",t:"01800 6936" },
     { id:"g1-ta-leng-tea-coffee",ll:[20.993227,105.941743],n:"Tả Lèng Tea & Coffee",c:"ca-phe",a:"Tòa S2.08, Vinhomes Ocean Park 1",h:[[7,22]],m:"",p:"",t:"0961 539 486" },
     { id:"g1-tra-dao-but-tra-quan",ll:[20.990305,105.940667],n:"Trà đạo - Bụt Trà Quán",c:"ca-phe",a:"CT04, Vinhomes Ocean Park 1",h:[[7.5,23]],m:"",p:"",sh:1,t:"0969 882 911" },
@@ -627,7 +629,7 @@ window.AT_QUAN = {
     { id:"g1-the-kafe-s2-07",ll:[20.993407,105.94052],n:"The KAFE - S2.07",c:"ca-phe",a:"Tòa S2.07, Vinhomes Ocean Park 1",h:null,m:"",p:"",t:"0833 397 887" },
     { id:"g1-sai-gon-cafe",ll:[20.990106,105.951872],n:"SÀI GÒN CAFE",c:"ca-phe",a:"229 Hải Âu 2, Vinhomes Ocean Park 1",h:null,m:"",p:"" },
     { id:"g1-the-cozzy-live-music",ll:[20.995433,105.956805],n:"The CozzY - Live Music",c:"ca-phe",a:"50 Sao Biển 19, Vinhomes Ocean Park 1",h:[[7,23]],m:"",p:"",t:"0836 564 890" },
-    { id:"g1-lagoon-cafe",ll:[20.994582,105.954774],n:"Lagoon cafe",c:"ca-phe",a:"Sao Biển 11, Vinhomes Ocean Park 1",h:null,m:"",p:"" },
+    { id:"g1-lagoon-cafe",ll:[20.994582,105.954774],n:"Lagoon cafe",c:"ca-phe",a:"Sao Biển 11, Vinhomes Ocean Park 1",h:[[0,24]],m:"",p:"" },
     { id:"g1-blue-shark-bar-cafe",ll:[20.992278,105.959399],n:"Blue Shark Bar-Cafe",c:"ca-phe",a:"10 Hải Âu 2, Vinhomes Ocean Park 1",h:[[0,24]],m:"",p:"",sh:1 },
     { id:"g1-madame-chun-nha-hang-trung-hoa",ll:[21.001046,105.942204],n:"Madame Chun - Nhà hàng Trung Hoa",c:"nha-hang",a:"HD09-SP28 Hải Đăng, Vinhomes Ocean Park 1",h:[[0,1],[15,24]],m:"",p:"",t:"0966 571 619" },
     { id:"g1-nhau-phi-truong-co-so-1",ll:[21.000896,105.94221],n:"Nhậu Phi Trường - Cơ Sở 1",c:"nhau",a:"29 Hải Đăng 9, Vinhomes Ocean Park 1",h:null,m:"",p:"",t:"0984 154 789" },
@@ -654,8 +656,8 @@ window.AT_QUAN = {
     { id:"g1-fam-s-chicken",ll:[20.995575,105.94378],n:"Fam's Chicken",c:"nha-hang",a:"Tòa S1.10, Vinhomes Ocean Park 1",h:[[10,23.5]],m:"",p:"",t:"0869 704 119" },
     { id:"g1-banh-mi-truyen-thong-nem-nuong-pho-co",ll:[21.000757,105.942439],n:"Bánh Mì Truyền Thống - Nem Nướng Phố Cổ",c:"mi",a:"HD09 Biển Hồ, Vinhomes Ocean Park 1",h:[[6.5,23]],m:"",p:"",t:"0961 461 255" },
     { id:"g1-luon-cay-cong-thanh",ll:[20.993787,105.942059],n:"Lươn cay cổng thành",c:"nha-hang",a:"Tòa S1.02, Vinhomes Ocean Park 1",h:[[0,24]],m:"",p:"",t:"0862 963 989" },
-    { id:"g1-pho-minh-s1-02",ll:[20.993686,105.942512],n:"Phở Minh (S1.02)",c:"pho",a:"Tòa S1.02, Vinhomes Ocean Park 1",h:null,m:"",p:"",t:"0929 998 899" },
-    { id:"g1-banh-cuon-tuyen-quang-s2-09",ll:[20.992991,105.942585],n:"Bánh cuốn Tuyên Quang - S2.09",c:"nha-hang",a:"Tòa S2.09, Vinhomes Ocean Park 1",h:[[6.5,21]],m:"",p:"",t:"0973 922 282" },
+    { id:"g1-pho-minh-s1-02",ll:[20.993686,105.942512],n:"Phở Minh (S1.02)",c:"pho",a:"Tòa S1.02, Vinhomes Ocean Park 1",h:[[0,24]],m:"",p:"",t:"0929 998 899" },
+    { id:"g1-banh-cuon-tuyen-quang-s2-09",ll:[20.992991,105.942585],n:"Bánh cuốn Tuyên Quang - S2.09",c:"nha-hang",a:"Tòa S2.09, Vinhomes Ocean Park 1",h:[[6.5,21]],m:"",p:"",t:"0973 922 282",dong:1 },
     { id:"g1-bun-dau-kinh-bac",ll:[20.999698,105.942855],n:"Bún đậu Kinh Bắc",c:"bun",a:"Hải Đăng 9, Vinhomes Ocean Park 1",h:null,m:"",p:"" },
     { id:"g1-com-ga-hoi-an-r1-01",ll:[21.000568,105.943182],n:"Cơm Gà Hội An - R1.01",c:"com",a:"Tòa R1.01, Vinhomes Ocean Park 1",h:[[6.5,22.5]],m:"",p:"",t:"0908 719 580" },
     { id:"g1-nha-hang-nhat-ban-minori",ll:[20.991717,105.945559],n:"Nhà Hàng Nhật Bản Minori",c:"nha-hang",a:"130-132 San Hô 6, Vinhomes Ocean Park 1",h:[[10,22]],m:"",p:"",t:"0854 168 888" },
@@ -2273,7 +2275,8 @@ window.AT_QUAN = {
     { id:"st-intechco-coffee",n:"Intechco Coffee",c:"ca-phe",a:"HH15-35, Vinhomes Star City, Hạc Thành, Thanh Hóa",h:null,m:"Quán cà phê",p:"",ll:[19.8134491,105.8031868] },
     { id:"st-alita-cafe-cake",n:"ALITA Cafe & Cake",c:"ca-phe",a:"HH76 đường Hoa Hồng, Vinhomes Star City, Hạc Thành, Thanh Hóa",h:[[0,24]],m:"Quán cà phê",p:"",ll:[19.8135928,105.8075875] },
     { id:"st-com-ngon-siba",n:"Cơm Ngon SiBa",c:"com",a:"HH9-43, Vinhomes Star City, Hạc Thành, Thanh Hóa",h:[[10,20.5]],m:"Cơm",p:"",ll:[19.814668,105.805058] },
-    { id:"st-highlands-coffee-hh09",ll:[19.793487,105.795704],n:"Highlands Coffee HH09",c:"ca-phe",a:"HH9-39, Vinhomes Star City",h:[[7,23]],m:"Cà phê",p:"" }
+    { id:"st-highlands-coffee-hh09",ll:[19.793487,105.795704],n:"Highlands Coffee HH09",c:"ca-phe",a:"HH9-39, Vinhomes Star City",h:[[7,23]],m:"Cà phê",p:"" },
+    { id:"st-quan-nhau-hdt",n:"Quán Nhậu HDT",c:"nhau",a:"HH25, Vinhomes Star City",h:[[0,24]],m:"Quán bia, đồ nhậu",p:"",ll:[19.815736,105.806596] }
   ]
 };
 // Ảnh minh họa theo loại món – Unsplash (giấy phép Unsplash, dùng miễn phí). Không phải ảnh của từng quán.
