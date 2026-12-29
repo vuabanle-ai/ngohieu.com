@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "16:02 29/12/2026",
+"updated": "16:06 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -165,13 +165,24 @@
 },
 "AS48A-50": {
 "src": [
-"KHP"
+"KHP",
+"Novasky"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "150.2",
 "tcbg": "Giãn xây",
+"gia": 6165474796,
+"offers": [
+{
+"src": "KHP",
 "gia": 6165474796
+},
+{
+"src": "Novasky",
+"gia": 6248888413
+}
+]
 },
 "AS50-01": {
 "src": [
@@ -263,13 +274,24 @@
 },
 "AS51-02": {
 "src": [
-"KHP"
+"KHP",
+"Novasky"
 ],
 "loai": "Liền kề góc",
 "dt": "81,4",
 "dtxd": "226.5",
 "tcbg": "Giãn xây",
+"gia": 11129851182,
+"offers": [
+{
+"src": "KHP",
 "gia": 11129851182
+},
+{
+"src": "Novasky",
+"gia": 11320908585
+}
+]
 },
 "AS51-31": {
 "src": [
@@ -367,13 +389,24 @@
 },
 "AS52-20": {
 "src": [
-"KHP"
+"KHP",
+"Novasky"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "145.8",
 "tcbg": "Giãn xây",
+"gia": 6044432541,
+"offers": [
+{
+"src": "KHP",
 "gia": 6044432541
+},
+{
+"src": "Novasky",
+"gia": 6126865245
+}
+]
 },
 "AS52-28": {
 "src": [
@@ -774,6 +807,16 @@
 "dtxd": "210.0",
 "tcbg": "Giãn xây",
 "gia": 10949964756
+},
+"AS62-18": {
+"src": [
+"Novasky"
+],
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 6048169733,
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS62-22": {
 "src": [
@@ -2162,13 +2205,24 @@
 },
 "AS83-20": {
 "src": [
-"KHP"
+"KHP",
+"Novasky"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "144.2",
 "tcbg": "Giãn xây",
+"gia": 5831786793,
+"offers": [
+{
+"src": "KHP",
 "gia": 5831786793
+},
+{
+"src": "Novasky",
+"gia": 5911787872
+}
+]
 },
 "AS83-23": {
 "src": [
@@ -3132,6 +3186,18 @@
 },
 "quy": "Độc quyền Minh Minh"
 },
+"TL11-95": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 6701576427,
+"quy": "Độc quyền VSR"
+},
 "TL11-98": {
 "src": [
 "KHP"
@@ -3700,18 +3766,26 @@
 },
 "TL12A-131": {
 "src": [
-"Golden Land"
+"Golden Land",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "166.7",
 "tcbg": "Thô",
-"gia": 6072389475,
-"bg": {
-"tttd": 6050751078,
-"tts": 5595541344,
-"vay": 6263182287
+"huong": "Tây",
+"gia": 6081250893,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "Golden Land",
+"gia": 6072389475
+},
+{
+"src": "VSR",
+"gia": 6081250893
 }
+]
 },
 "TL12A-133": {
 "src": [
@@ -4216,13 +4290,26 @@
 },
 "TL14-16": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "239.3",
 "tcbg": "Thô",
+"huong": "Đông",
+"gia": 8216481608,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
 "gia": 8055429150
+},
+{
+"src": "VSR",
+"gia": 8216481608
+}
+]
 },
 "TL14-18": {
 "src": [
@@ -4306,13 +4393,26 @@
 },
 "TL14-62": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "70",
 "dtxd": "239.3",
 "tcbg": "Thô",
+"huong": "Đông",
+"gia": 8216481608,
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "KHP",
 "gia": 8055429150
+},
+{
+"src": "VSR",
+"gia": 8216481608
+}
+]
 },
 "TL14-66": {
 "src": [
@@ -5140,6 +5240,18 @@
 },
 "quy": "Độc quyền Newstarland",
 "dt": "70"
+},
+"TL31-15": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "80",
+"dtxd": "145.4",
+"tcbg": "Hoàn thiện",
+"huong": "Đông",
+"gia": 8605315016,
+"quy": "Độc quyền VSR"
 },
 "TL31-44": {
 "src": [
@@ -9388,14 +9500,6 @@
 "dt": "50",
 "gia": 6865162351,
 "since": "18/12/2026",
-"why": "không còn trên bảng hàng đại lý",
-"tcbg": "Thô"
-},
-"TL11-95": {
-"loai": "Liền kề",
-"dt": "50",
-"gia": 6701576427,
-"since": "29/12/2026",
 "why": "không còn trên bảng hàng đại lý",
 "tcbg": "Thô"
 },
