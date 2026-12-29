@@ -117,8 +117,10 @@ the(); chips();
 new MutationObserver(() => { const x = document.querySelector('.bc-tom .x'); const c = toa ? 'Xem mặt bằng căn hộ' : 'Xem thông tin khu'; if (x && x.textContent !== c) x.textContent = c }).observe($('#khung'), { childList: true, subtree: true });
 window.__ecopark = { map, mo, doi, moT, D };
 // Thanh phân khu ngang trên sa bàn: thấp tầng theo ABC rồi cao tầng theo ABC; bấm là bay tới khu, thông tin khu hiện ở phần dưới
-{ const so = (a, b) => a.t.localeCompare(b.t, 'vi'), d = document.createElement('div'); d.className = 'dsk'; d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', 'Các phân khu Ecopark');
-  d.innerHTML = `<b>Thấp tầng</b>${[...KHU].sort(so).map(k => `<button type="button" data-k="${k.id}">${esc(k.t)}</button>`).join('')}<i class="xd"></i><b>Cao tầng</b>${[...D.toa].sort(so).map(t => `<button type="button" data-t="${esc(t.t)}">${esc(t.t)}${t.d3 ? ' <i>3D</i>' : ''}</button>`).join('')}`;
+{ const so = (a, b) => a.t.localeCompare(b.t, 'vi'),
+    soKhu = k => (Array.isArray(k.lo) && k.lo.length) ? k.lo.length : (((k.so || '').match(/^(\d+)\s*(?:lô|căn|ô)(?![a-zà-ỹ])/i) || [])[1] | 0),
+    d = document.createElement('div'); d.className = 'dsk'; d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', 'Các phân khu Ecopark');
+  d.innerHTML = `<b>Thấp tầng</b>${[...KHU].sort(so).map(k => `<button type="button" data-k="${k.id}">${esc(k.t)}${soKhu(k) ? ` <i class="sl">${soKhu(k)}</i>` : ''}</button>`).join('')}<i class="xd"></i><b>Cao tầng</b>${[...D.toa].sort(so).map(t => `<button type="button" data-t="${esc(t.t)}">${esc(t.t)}${t.d3 ? ' <i>3D</i>' : ''}</button>`).join('')}`;
   $('#khung').append(d); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
   d.onclick = e => { const b = e.target.closest('button'); if (!b) return;
     d.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on');

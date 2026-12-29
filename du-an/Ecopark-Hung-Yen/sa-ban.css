@@ -62,6 +62,7 @@ ol.ct{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:15p
 .dsk i.xd{flex-basis:100%;height:0}.dsk b{flex:none;background:#00000099;border-radius:5px;font-size:11px;font-weight:800;color:#ffd34d;text-transform:uppercase;letter-spacing:.03em;padding:3px 4px 3px 2px;text-shadow:0 1px 3px #000,0 0 6px #000}
 .dsk button{flex:none;border:1px solid #ffffff40;border-radius:6px;background:#00000099;color:#fff;font-weight:700;font-size:12.5px;line-height:1.2;padding:3px 7px;white-space:nowrap;cursor:pointer;text-shadow:0 1px 2px #000,0 0 5px #000c;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
 .dsk button i{font-style:normal;color:#ffd34d;font-weight:800;margin-left:2px;font-size:11px}
+.dsk button i.sl{color:#fff;background:#c0531e;border-radius:4px;padding:0 5px;margin-left:5px;font-size:11px}
 .dsk button:hover,.dsk button.on{background:#e31b23e6;border-color:#e31b23}
 @media(max-width:700px){.dsk{right:8px;top:54px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dsk::-webkit-scrollbar{display:none}.dsk button{font-size:12px;padding:3px 6px}}
 #pcMap{position:absolute;inset:0;z-index:500;background:#dfe6dc}#pcMap[hidden]{display:none}
