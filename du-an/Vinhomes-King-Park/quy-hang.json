@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:53 29/12/2026",
+ "updated": "23:23 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -773,7 +773,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": 7027424797
+     "gia": null
     }
    ]
   },
@@ -1112,7 +1112,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": 6992435734
+     "gia": null
     }
    ]
   },
@@ -1140,7 +1140,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": 6992435734
+     "gia": null
     }
    ]
   },
@@ -1211,7 +1211,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": 6985674839
+     "gia": null
     }
    ]
   },
@@ -2122,18 +2122,6 @@
     }
    ]
   },
-  "TD10-38": {
-   "src": "ATDHOMES",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 242.5,
-   "tcbg": "Giãn xây",
-   "gia": 7473276336,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7473276336
-   }
-  },
   "TD10-40": {
    "src": "SSM",
    "loai": "Shophouse",
@@ -2447,7 +2435,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": 6556753153
+     "gia": null
     }
    ]
   },
@@ -2901,7 +2889,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": 7067439776
+     "gia": null
     }
    ]
   },
@@ -3727,6 +3715,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 17000000000
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD10-38": {
+   "src": "ATDHOMES",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 242.5,
+   "tcbg": "Giãn xây",
+   "gia": 7473276336,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7473276336
    },
    "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
