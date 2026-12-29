@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:03 29/12/2026",
+ "updated": "11:27 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1706,34 +1706,6 @@
     "tttd": 8952821790
    }
   },
-  "TD4-34": {
-   "src": "HDHOMES",
-   "loai": "Shophouse",
-   "dt": 74.0,
-   "dtxd": 295.0,
-   "tcbg": "Giãn xây",
-   "gia": 8940473983,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8940473983,
-    "chua_vat": 8297861871,
-    "vat": 642612112
-   }
-  },
-  "TD4-36": {
-   "src": "HDHOMES",
-   "loai": "Shophouse",
-   "dt": 74.0,
-   "dtxd": 298.5,
-   "tcbg": "Giãn xây",
-   "gia": 8973968983,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8973968983,
-    "chua_vat": 8328311871,
-    "vat": 645657112
-   }
-  },
   "TD5-06": {
    "src": "FIVESTAR",
    "loai": "Liền kề",
@@ -1882,20 +1854,6 @@
     "tttd": 6556000000
    }
   },
-  "TD6-18": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 102.0,
-   "dtxd": 234.7,
-   "tcbg": "Giãn xây",
-   "gia": 9568204689,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 9568204689,
-    "chua_vat": 8932910352,
-    "vat": 635294337
-   }
-  },
   "TD6-27": {
    "src": "DATVIET",
    "loai": "Liền kề",
@@ -1962,48 +1920,6 @@
    "dt": 60.0,
    "dtxd": 236.5,
    "tcbg": "Giãn xây"
-  },
-  "TD6-48": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6739507015,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6739507015,
-    "chua_vat": 6264790708,
-    "vat": 474716307
-   }
-  },
-  "TD6-50": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "gia": 6694528015,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6694528015,
-    "chua_vat": 6223900708,
-    "vat": 470627307
-   }
-  },
-  "TD6-52": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "gia": 6694528015,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6694528015,
-    "chua_vat": 6223900708,
-    "vat": 470627307
-   }
   },
   "TD6-57": {
    "src": "METRO",
@@ -2091,20 +2007,6 @@
    "dt": 90.0,
    "dtxd": 234.7,
    "tcbg": "Giãn xây"
-  },
-  "TD7-45": {
-   "src": "HDHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6572507183,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6572507183,
-    "chua_vat": 6112972679,
-    "vat": 459534504
-   }
   },
   "TD8-09": {
    "src": "HDHOMES",
@@ -2247,34 +2149,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7117000000
-   }
-  },
-  "TD9-35": {
-   "src": "HDHOMES",
-   "loai": "Shophouse",
-   "dt": 61.5,
-   "dtxd": 246.4,
-   "tcbg": "Giãn xây",
-   "gia": 7489635145,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7489635145,
-    "chua_vat": 6950174525,
-    "vat": 539460620
-   }
-  },
-  "TD9-37": {
-   "src": "HDHOMES",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 242.5,
-   "tcbg": "Giãn xây",
-   "gia": 7034901776,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7034901776,
-    "chua_vat": 6533331400,
-    "vat": 501570376
    }
   },
   "TD9-41": {
@@ -3142,6 +3016,38 @@
    "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
+  "TD4-34": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 74.0,
+   "dtxd": 295.0,
+   "tcbg": "Giãn xây",
+   "gia": 8940473983,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8940473983,
+    "chua_vat": 8297861871,
+    "vat": 642612112
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD4-36": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 74.0,
+   "dtxd": 298.5,
+   "tcbg": "Giãn xây",
+   "gia": 8973968983,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8973968983,
+    "chua_vat": 8328311871,
+    "vat": 645657112
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
   "TD5-09": {
    "src": "MAYHOMES",
    "loai": "Liền kề",
@@ -3192,6 +3098,86 @@
    "tcbg": "Giãn xây",
    "huong": "Tây Nam"
   },
+  "TD6-18": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 102.0,
+   "dtxd": 234.7,
+   "tcbg": "Giãn xây",
+   "gia": 9568204689,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9568204689,
+    "chua_vat": 8932910352,
+    "vat": 635294337
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD6-48": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6739507015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739507015,
+    "chua_vat": 6264790708,
+    "vat": 474716307
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD6-50": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6694528015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694528015,
+    "chua_vat": 6223900708,
+    "vat": 470627307
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD6-52": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "gia": 6694528015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694528015,
+    "chua_vat": 6223900708,
+    "vat": 470627307
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD7-45": {
+   "src": "HDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6572507183,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6572507183,
+    "chua_vat": 6112972679,
+    "vat": 459534504
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
   "TD9-03": {
    "src": "MAYHOMES",
    "loai": "Shophouse",
@@ -3204,6 +3190,38 @@
     "tttd": 7049256776
    },
    "since": "26/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD9-35": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 61.5,
+   "dtxd": 246.4,
+   "tcbg": "Giãn xây",
+   "gia": 7489635145,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7489635145,
+    "chua_vat": 6950174525,
+    "vat": 539460620
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "TD9-37": {
+   "src": "HDHOMES",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 242.5,
+   "tcbg": "Giãn xây",
+   "gia": 7034901776,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7034901776,
+    "chua_vat": 6533331400,
+    "vat": 501570376
+   },
+   "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   }
  },
@@ -3434,6 +3452,22 @@
    "huong": "Đông Nam",
    "gia": 6726982028,
    "gia_tron": false,
+   "ngay": "11:33 28/12/2026",
+   "n": 1
+  },
+  {
+   "ten": "TD7-4x",
+   "lo": [
+    "TD7-45",
+    "TD7-47"
+   ],
+   "src": "DHD",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "236,5",
+   "huong": "Tây Bắc",
+   "gia": 6573000000,
+   "gia_tron": true,
    "ngay": "11:33 28/12/2026",
    "n": 1
   },
