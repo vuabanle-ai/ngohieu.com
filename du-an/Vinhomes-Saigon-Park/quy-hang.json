@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "16:11 29/12/2026",
+"updated": "16:38 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -166,7 +166,8 @@
 "AS48A-50": {
 "src": [
 "KHP",
-"Novasky"
+"Novasky",
+"QTC"
 ],
 "loai": "Liền kề",
 "dt": "50",
@@ -177,6 +178,10 @@
 {
 "src": "KHP",
 "gia": 6165474796
+},
+{
+"src": "QTC",
+"gia": 6248888413
 },
 {
 "src": "Novasky",
@@ -275,7 +280,8 @@
 "AS51-02": {
 "src": [
 "KHP",
-"Novasky"
+"Novasky",
+"QTC"
 ],
 "loai": "Liền kề góc",
 "dt": "81,4",
@@ -286,6 +292,10 @@
 {
 "src": "KHP",
 "gia": 11129851182
+},
+{
+"src": "QTC",
+"gia": 11320908585
 },
 {
 "src": "Novasky",
@@ -390,7 +400,8 @@
 "AS52-20": {
 "src": [
 "KHP",
-"Novasky"
+"Novasky",
+"QTC"
 ],
 "loai": "Liền kề",
 "dt": "50",
@@ -401,6 +412,10 @@
 {
 "src": "KHP",
 "gia": 6044432541
+},
+{
+"src": "QTC",
+"gia": 6126865245
 },
 {
 "src": "Novasky",
@@ -810,11 +825,22 @@
 },
 "AS62-18": {
 "src": [
-"Novasky"
+"Novasky",
+"QTC"
 ],
 "dtxd": "150.1",
 "tcbg": "Giãn xây",
 "gia": 6048169733,
+"offers": [
+{
+"src": "QTC",
+"gia": 6048169733
+},
+{
+"src": "Novasky",
+"gia": 6048169733
+}
+],
 "loai": "Liền kề",
 "dt": "50"
 },
@@ -2223,7 +2249,8 @@
 "AS83-20": {
 "src": [
 "KHP",
-"Novasky"
+"Novasky",
+"QTC"
 ],
 "loai": "Liền kề",
 "dt": "50",
@@ -2234,6 +2261,10 @@
 {
 "src": "KHP",
 "gia": 5831786793
+},
+{
+"src": "QTC",
+"gia": 5911787872
 },
 {
 "src": "Novasky",
