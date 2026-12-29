@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:12 29/12/2026",
+ "updated": "09:17 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -745,19 +745,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9669266963
-   }
-  },
-  "HT3-32": {
-   "src": "METRO",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "huong": "Đông Nam",
-   "gia": 7131799692,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7131799692
    }
   },
   "HT3-33": {
@@ -2566,6 +2553,21 @@
     "tttd": 7144324680
    },
    "since": "26/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT3-32": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "Đông Nam",
+   "gia": 7131799692,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7131799692
+   },
+   "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
   "HT3-58": {
