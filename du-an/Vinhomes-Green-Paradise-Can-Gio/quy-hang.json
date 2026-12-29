@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:41 29/12/2026",
+"updated": "11:51 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -548,6 +548,10 @@
 "dtxd": "251.0",
 "tcbg": "Thô có thang",
 "gia": 13333462791,
+"bg": {
+"tts": 12197659103,
+"vay": 13662094642
+},
 "offers": [
 {
 "src": "MICC",
@@ -601,6 +605,10 @@
 "dtxd": "249.0",
 "tcbg": "Thô có thang",
 "gia": 13314402816,
+"bg": {
+"tts": 12180110595,
+"vay": 13642459589
+},
 "offers": [
 {
 "src": "MICC",
@@ -657,6 +665,10 @@
 "dtxd": "249.0",
 "tcbg": "Thô có thang",
 "gia": 13310167267,
+"bg": {
+"tts": 12176210927,
+"vay": 13638096244
+},
 "offers": [
 {
 "src": "MICC",
@@ -1372,6 +1384,10 @@
 "dtxd": "242.1",
 "tcbg": "Thô có thang",
 "gia": 13239221805,
+"bg": {
+"tts": 12110891482,
+"vay": 13565010215
+},
 "offers": [
 {
 "src": "MICC",
@@ -1479,6 +1495,10 @@
 "dtxd": "240.7",
 "tcbg": "Thô có thang",
 "gia": 14223616270,
+"bg": {
+"tts": 13017161645,
+"vay": 14579129154
+},
 "offers": [
 {
 "src": "MICC",
@@ -2645,6 +2665,10 @@
 "dtxd": "240.7",
 "tcbg": "Thô có thang",
 "gia": 14127489048,
+"bg": {
+"tts": 12928650993,
+"vay": 14480104004
+},
 "offers": [
 {
 "src": "MICC",
