@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "14:12 29/12/2026",
+ "updated": "14:17 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -871,7 +871,17 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
-   "huong": "Tây Nam"
+   "huong": "Tây Nam",
+   "offers": [
+    {
+     "src": "MINHMINH",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT2-89": {
    "src": "MINHMINH",
@@ -879,7 +889,17 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
-   "huong": "Tây Nam"
+   "huong": "Tây Nam",
+   "offers": [
+    {
+     "src": "MINHMINH",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT3-04": {
    "src": "DHD",
@@ -2420,7 +2440,17 @@
    "dt": 60.0,
    "dtxd": 236.5,
    "tcbg": "Giãn xây",
-   "huong": "Tây Nam"
+   "huong": "Tây Nam",
+   "offers": [
+    {
+     "src": "MINHMINH",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "TD7-07": {
    "src": "DATVIET",
