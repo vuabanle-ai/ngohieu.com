@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "23:23 29/12/2026",
+ "updated": "23:27 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -773,7 +773,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": null
+     "gia": 7027424797
     }
    ]
   },
@@ -1112,7 +1112,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": null
+     "gia": 6992435734
     }
    ]
   },
@@ -1140,7 +1140,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": null
+     "gia": 6992435734
     }
    ]
   },
@@ -1211,7 +1211,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": null
+     "gia": 6985674839
     }
    ]
   },
@@ -2435,7 +2435,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": null
+     "gia": 6556753153
     }
    ]
   },
@@ -2889,7 +2889,7 @@
     },
     {
      "src": "ATDHOMES",
-     "gia": null
+     "gia": 7067439776
     }
    ]
   },
