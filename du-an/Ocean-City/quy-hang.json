@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "14:01 29/12/2026",
+"updated": "14:06 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -467,7 +467,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
-"dt": "210.0",
+"dt": "209.5",
 "dtxd": "456",
 "tcbg": "Thô có thang",
 "gia": 37260159646,
@@ -1628,7 +1628,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
-"dt": "169.0",
 "dtxd": "377",
 "tcbg": "Thô",
 "gia": 37993612505,
@@ -2115,7 +2114,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
-"dt": "335.0",
 "dtxd": "464",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 79265996088,
@@ -2130,7 +2128,6 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
-"dt": "348.0",
 "dtxd": "472",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 87817532493,
@@ -5448,7 +5445,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 27610353381,
@@ -5479,7 +5475,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 30939623944,
@@ -5653,7 +5648,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 29516704251,
@@ -6080,8 +6074,10 @@
 "ĐLSH-111": {
 "src": [
 "Bighomes",
+"Mayhomes",
 "Novasky",
-"Queen Land"
+"Queen Land",
+"Đất Việt"
 ],
 "loai": "Shophouse",
 "dt": "120.0",
@@ -6096,6 +6092,16 @@
 {
 "src": "Novasky",
 "gia": 28954000000,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 28954237694,
 "tcbg": "Thô"
 },
 {
@@ -7741,7 +7747,7 @@
 {
 "src": "Đất Việt",
 "gia": 15930708915,
-"tcbg": "Thô có thang"
+"tcbg": "Shophouse"
 },
 {
 "src": "Queen Land",
@@ -8991,7 +8997,6 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
-"dt": "110.0",
 "dtxd": "401",
 "tcbg": "Thô",
 "huong": "View vườn hoa",
@@ -9053,7 +9058,7 @@
 "dt": "120",
 "dtxd": "448.5",
 "tcbg": "Thô",
-"huong": "Tây - Nam Đông - Bắc",
+"huong": "ĐB-TN",
 "gia": 28954237694,
 "bg": {
 "tttd": 26085536200,
