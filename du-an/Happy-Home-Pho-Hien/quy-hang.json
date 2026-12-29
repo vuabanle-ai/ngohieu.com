@@ -1,5 +1,5 @@
 {
- "updated": "21:41 29/12/2026",
+ "updated": "22:47 29/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -118,7 +118,6 @@
    "DMLQC",
    "MV",
    "NSL",
-   "THP",
    "VIC"
   ],
   "TC1-37": [
@@ -385,7 +384,6 @@
    "NSL",
    "NSLQC",
    "SSM",
-   "THP",
    "VHS",
    "VIC",
    "VSR"
@@ -1225,6 +1223,7 @@
     "MD",
     "MG",
     "MICC",
+    "THP",
     "VHS"
    ]
   },
@@ -1403,6 +1402,20 @@
    "boi_do": [
     "DVQC",
     "MICC"
+   ]
+  },
+  "TP-60": {
+   "dq": [
+    "DML",
+    "DV",
+    "MD",
+    "MG",
+    "NSL",
+    "SSM",
+    "VIC"
+   ],
+   "boi_do": [
+    "THP"
    ]
   },
   "TV-13": {
