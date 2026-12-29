@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "16:36 28/12/2026",
+"updated": "11:41 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -6128,6 +6128,16 @@
 },
 "quy": "Độc quyền Minh Minh"
 },
+"TL7-12": {
+"src": [
+"QTC"
+],
+"loai": "Liền kề",
+"dtxd": "225.3",
+"tcbg": "Thô",
+"gia": 8074212220,
+"dt": "70"
+},
 "TL7-14": {
 "src": [
 "QTC"
@@ -6646,6 +6656,7 @@
 },
 "TL9-87": {
 "src": [
+"QTC",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -6659,7 +6670,27 @@
 "tts": 5547000000,
 "vay": 6208000000
 },
-"quy": "Độc quyền VSR"
+"quy": "Độc quyền VSR",
+"offers": [
+{
+"src": "VSR",
+"gia": 6028192463
+},
+{
+"src": "QTC",
+"gia": 6028192463
+}
+]
+},
+"TL9-89": {
+"src": [
+"QTC"
+],
+"loai": "Liền kề",
+"dtxd": "145.3",
+"tcbg": "Thô",
+"gia": 5987296017,
+"dt": "50"
 },
 "ĐLCV1-05": {
 "src": [
