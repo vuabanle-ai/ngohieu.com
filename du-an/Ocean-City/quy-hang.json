@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "12:31 29/12/2026",
+"updated": "14:01 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -467,7 +467,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập - Shop",
-"dt": "209.5",
+"dt": "210.0",
 "dtxd": "456",
 "tcbg": "Thô có thang",
 "gia": 37260159646,
@@ -1628,6 +1628,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự song lập",
+"dt": "169.0",
 "dtxd": "377",
 "tcbg": "Thô",
 "gia": 37993612505,
@@ -2114,6 +2115,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
+"dt": "335.0",
 "dtxd": "464",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 79265996088,
@@ -2128,6 +2130,7 @@
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
+"dt": "348.0",
 "dtxd": "472",
 "tcbg": "Thô xây trong 1 năm",
 "gia": 87817532493,
@@ -5445,6 +5448,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 27610353381,
@@ -5475,6 +5479,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 30939623944,
@@ -5648,6 +5653,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "120.0",
 "dtxd": "455",
 "tcbg": "Thô",
 "gia": 29516704251,
@@ -6070,6 +6076,38 @@
 "tttd": 27975000000,
 "tts": 25888000000
 }
+},
+"ĐLSH-111": {
+"src": [
+"Bighomes",
+"Novasky",
+"Queen Land"
+],
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô",
+"gia": 28954000000,
+"bg": {
+"tts": 25333000000,
+"vay": 28330000000
+},
+"offers": [
+{
+"src": "Novasky",
+"gia": 28954000000,
+"tcbg": "Thô"
+},
+{
+"src": "Queen Land",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Bighomes",
+"gia": 28954237694
+}
+]
 },
 "ĐLSH-117": {
 "src": [
@@ -8953,6 +8991,7 @@
 "Đất Việt"
 ],
 "loai": "Shophouse",
+"dt": "110.0",
 "dtxd": "401",
 "tcbg": "Thô",
 "huong": "View vườn hoa",
@@ -9002,6 +9041,7 @@
 "Newstarland",
 "Novasky",
 "Phúc Lộc",
+"Queen Land",
 "SSM",
 "Tân Hương Phát",
 "Tân Thời Đại",
@@ -9034,6 +9074,11 @@
 },
 {
 "src": "Đất Việt",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Queen Land",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -9086,7 +9131,6 @@
 "MICC",
 "Mayhomes",
 "Newstarland",
-"Novasky",
 "Phúc Lộc",
 "SSM",
 "Tân Hương Phát",
@@ -9108,11 +9152,6 @@
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Novasky",
-"gia": 28954000000,
-"tcbg": "Thô"
-},
 {
 "src": "Mayhomes",
 "gia": 28954237694,
@@ -15381,13 +15420,6 @@
 "dt": "120.0",
 "tcbg": "Thô",
 "gia": 35628000000
-},
-"ĐLSH-111": {
-"since": "26/11/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
-"loai": "Shophouse trục chính đối diện Quảng trườ",
-"dtxd": "448.5",
-"gia": 28954237694
 },
 "ĐLSH-119": {
 "since": "28/12/2026",
