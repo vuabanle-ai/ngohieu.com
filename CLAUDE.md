@@ -550,3 +550,8 @@
 - Nút #bp3 PHẢI là `<button>` (không phải `<a>`): bộ gọn điện thoại gon-dt.js chỉ gom các `<button>` trong `.nh` vào ô "Kiểu xem" (ô "Phân lô ▾" mép trái). 28/12/2026 anh Hiếu báo "không thấy khác" vì trước đó #bp3 là thẻ `<a>` nên bị giấu trên điện thoại. Nay là button, onclick điều hướng sang phoi-canh-3d/; đã kiểm điện thoại: mở "Phân lô ▾" → chọn "Phối cảnh 3D" ra nền Google 3D.
 - Không kiểm hình được từ container (CDN jsdelivr/Cesium + choduan.com đều bị chặn mạng ở đây); lớp token-gate giữ trang an toàn khi chưa có token. Khi có token thì phải mở trên web thật xem trước.
 - Bàn phím điều khiển cho "3D xoay" (nút #b3, g3Bat) của sa bàn chính: g3Pad() trong sa-ban.js gọi G3.dk(xoay, nghiêng, zoom, rêNgang, rêDoc) và G3.khu(); `dk` thêm trong assets/sa-ban-cc.js (xoay quanh ctl.target). Sửa sa-ban-cc.js thì tăng ?v= (đang v=36).
+
+## Mục "Hình ảnh" phối cảnh các khu Ecopark (29/12/2026)
+- Làm giống boutique/#hinh-anh: ảnh ≤10MB từ Drive CĐT ("1. ECOPARK HƯNG YÊN"), xử lý PIL thành 2400px (long side) + bản nhỏ 640×360 webp để ở <khu>/pc/, khung xem (#pcXem) appendChild sang body, bỏ ảnh có logo đại lý/số điện thoại/người rõ mặt. bo-cuc.js tự thêm mục "Hình ảnh" vào thanh mục.
+- ĐÃ CÓ: Swanlake Boutique; Thủy Tiên (29/12: 6 ảnh phối cảnh + nội thất từ TRUNG TẦNG/THỦY TIÊN/ẢNH PHỐI CẢNH, owner Titan: toan-canh, tren-cao, mat-dung, sanh, phong-ngu, phong-an).
+- CHƯA: Landmark, Onsen, Sky Forest, Haven Park, Sky Oasis, Sol Forest, Meraki (CAO TẦNG/<khu>/HÌNH ẢNH hoặc PHỐI CẢNH). Mỗi lượt 1–2 khu.
