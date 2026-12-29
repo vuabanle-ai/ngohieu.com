@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:54 29/12/2026",
+"updated": "15:56 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -14,6 +14,7 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
+"Novasky",
 "Phúc Lộc",
 "QCBest",
 "QHomes",
@@ -1309,6 +1310,7 @@
 "MICC",
 "Mayhomes",
 "Newgen",
+"Novasky",
 "QCBest",
 "SVH",
 "VSL",
@@ -1318,12 +1320,18 @@
 "dt": "75.0",
 "dtxd": "251.0",
 "tcbg": "Thô có thang",
-"gia": 13240176823,
+"gia": 13240000000,
 "bg": {
-"tts": 12111763470,
-"vay": 13565996823
+"tttd": 13620000000,
+"tts": 12173000000,
+"vay": 13158000000
 },
 "offers": [
+{
+"src": "Novasky",
+"gia": 13240000000,
+"tcbg": "Thô có thang"
+},
 {
 "src": "MICC",
 "gia": 13240176823,
@@ -7529,10 +7537,20 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Novasky",
 "QCBest",
 "SVH"
 ],
-"tcbg": "14/09/2026"
+"loai": "LK",
+"dt": "100.2",
+"dtxd": "333.3",
+"tcbg": "Thô không thang",
+"gia": 19823000000,
+"bg": {
+"tttd": 20433000000,
+"tts": 18263000000,
+"vay": 19740000000
+}
 },
 "VT-108": {
 "src": [
@@ -13078,6 +13096,7 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
+"Novasky",
 "QCBest",
 "SVH",
 "Việt Á Land"
@@ -13086,7 +13105,19 @@
 "dt": "75.0",
 "dtxd": "227.7",
 "tcbg": "Thô không thang",
-"gia": 14113551721
+"gia": 14113551721,
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 14113551721,
+"tcbg": "Thô không thang"
+},
+{
+"src": "Novasky",
+"gia": 14393000000,
+"tcbg": "Thô không thang"
+}
+]
 },
 "VT47-90": {
 "src": [
@@ -14069,13 +14100,20 @@
 "MICC",
 "Mayhomes",
 "Newgen",
+"Novasky",
 "QCBest",
 "SVH"
 ],
 "loai": "SL",
 "dt": "234.0",
 "dtxd": "389.8",
-"tcbg": "Thô (không thang)"
+"tcbg": "Thô không thang",
+"gia": 31201000000,
+"bg": {
+"tttd": 32138000000,
+"tts": 28734000000,
+"vay": 31051000000
+}
 },
 "VT48-39": {
 "src": [
