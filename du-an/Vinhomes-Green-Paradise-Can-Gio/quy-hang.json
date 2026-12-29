@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "10:41 29/12/2026",
+"updated": "10:46 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -537,6 +537,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "QCBest",
 "SVH",
 "VSL",
@@ -555,6 +556,11 @@
 },
 {
 "src": "VSL",
+"gia": 13333462791,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13333462791,
 "tcbg": "Thô có thang"
 }
@@ -1566,6 +1572,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "QCBest",
 "SVH",
 "VSL",
@@ -1584,6 +1591,11 @@
 },
 {
 "src": "VSL",
+"gia": 13239221805,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 13239221805,
 "tcbg": "Thô có thang"
 }
@@ -1671,6 +1683,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "QCBest",
 "SVH",
 "VSL",
@@ -1689,6 +1702,11 @@
 },
 {
 "src": "VSL",
+"gia": 14223616270,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 14223616270,
 "tcbg": "Thô có thang"
 }
@@ -3003,6 +3021,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "QCBest",
 "SVH",
 "VSL",
@@ -3021,6 +3040,11 @@
 },
 {
 "src": "VSL",
+"gia": 14127489048,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 14127489048,
 "tcbg": "Thô có thang"
 }
@@ -4120,6 +4144,7 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
+"Newgen",
 "QCBest",
 "SVH",
 "VSL",
@@ -4144,6 +4169,11 @@
 },
 {
 "src": "VSL",
+"gia": 14523424244,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
 "gia": 14523424244,
 "tcbg": "Thô có thang"
 },
