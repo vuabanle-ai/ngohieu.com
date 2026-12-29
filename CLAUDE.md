@@ -487,7 +487,7 @@
 
 ## Gamuda Central Park: quỹ căn theo link (28/12/2026)
 - `tools/auto_sync_gamuda.py` (workflow sync-quy-hang-gamuda.yml, 5 phút/lần) đọc bảng hàng có link mở ở tab "Gamuda Central Park" của CHECK ĐL HUONG, ghi vào `can` với `nguon: 6`. Nền đỏ hoặc mất khỏi bảng = đã bán. Căn nhập tay nguồn 1 – 5 và mục `dai` (chỉ rõ dải tầng) script không đụng tới.
-- Link thứ hai trong tab bị đại lý khóa, chưa đọc được: chờ đại lý mở quyền, không tìm đường khác. Căn của nguồn này nhập từ ảnh anh Hiếu gửi (23:16 28/12/2026): `nguon: 7`, `anh: true` trong `can`, mới có 10 căn ghi rõ tầng ở cả hai cột mã, chưa có giá. Căn đại lý che tầng (2X, 3X) chưa nhập, chờ anh Hiếu quyết. Ảnh mới thì thay toàn bộ căn nguồn 7. `available` / `check` / `sold` script tự dựng từ `can`, không sửa tay.
+- Link thứ hai trong tab bị đại lý khóa, chưa đọc được: chờ đại lý mở quyền, không tìm đường khác. Căn của nguồn này nhập từ ảnh anh Hiếu gửi (23:16 28/12/2026): `nguon: 7`, `anh: true` trong `can`, chưa có giá. Bảng hàng có số tầng thì hiện số tầng ra web, kể cả khi cột bên cạnh che 2X, 3X (anh Hiếu yêu cầu 29/12/2026). Ảnh mới thì thay toàn bộ căn nguồn 7. `available` / `check` / `sold` script tự dựng từ `can`, không sửa tay.
 
 ## The Harbor Skyline Vũ Yên (28/12/2026)
 - Trang du-an/The-Harbor-Skyline-Vu-Yen: trang-cc.js + sa-ban-cc.js. `hinh-3d.json`, `toan-khu-3d.json`, `nen-tmb.webp`, `mb/` dựng bằng `python3 tools/harbor_skyline_hinh_3d.py <thư mục nguồn>`; ảnh nguồn: PDF mặt bằng điển hình, sơ đồ tiện ích The Lagoon, tổng mặt bằng tiện ích của chủ đầu tư. DT, loại căn ở `thong-so.json` chép đúng số in trên mặt bằng tòa L1.
