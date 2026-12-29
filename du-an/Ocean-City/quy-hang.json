@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "17:01 29/12/2026",
+"updated": "17:16 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -2965,7 +2965,6 @@
 },
 "SH12-53": {
 "src": [
-"Mayhomes",
 "Novasky"
 ],
 "loai": "Liền kề",
@@ -2977,19 +2976,7 @@
 "bg": {
 "tts": 18919000000,
 "vay": 21158000000
-},
-"offers": [
-{
-"src": "Novasky",
-"gia": 21624000000,
-"tcbg": "Thô"
-},
-{
-"src": "Mayhomes",
-"gia": 21624097678,
-"tcbg": "Thô"
 }
-]
 },
 "SH14-01": {
 "src": [
