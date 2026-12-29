@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:56 29/12/2026",
+"updated": "18:06 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -9262,19 +9262,8 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"VHS"
-],
-"loai": "Biệt thự Song lập",
-"dt": "237.5",
-"dtxd": "387.2",
-"tcbg": "Bàn giao thô - có thang",
-"gia": 27360757360,
-"bg": {
-"tttd": 27195757360,
-"tts": 25156143824,
-"vay": 28153352010
-}
+"SVH"
+]
 },
 "VT39-04": {
 "src": [
