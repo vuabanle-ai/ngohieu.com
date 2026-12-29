@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "07:11 29/12/2026",
+"updated": "10:41 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -538,7 +538,26 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"VSL",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "251.0",
+"tcbg": "Thô có thang",
+"gia": 13333462791,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 13333462791,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSL",
+"gia": 13333462791,
+"tcbg": "Thô có thang"
+}
 ]
 },
 "SX2-16": {
@@ -685,8 +704,7 @@
 "QCBest",
 "SVH",
 "VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -707,11 +725,6 @@
 },
 {
 "src": "MICC",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
 "gia": 13333462791,
 "tcbg": "Thô có thang"
 },
@@ -1356,9 +1369,7 @@
 "Newgen",
 "QCBest",
 "SVH",
-"VSL",
-"Việt Á Land",
-"Đất Việt"
+"Việt Á Land"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -1377,22 +1388,12 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Đất Việt",
-"gia": 13428970330,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Việt Á Land",
 "gia": 13428970330,
 "tcbg": "Thô có thang"
 },
 {
 "src": "Mayhomes",
-"gia": 13428970330,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
 "gia": 13428970330,
 "tcbg": "Thô có thang"
 },
@@ -1566,7 +1567,26 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"VSL",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "242.1",
+"tcbg": "Thô có thang",
+"gia": 13239221805,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 13239221805,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSL",
+"gia": 13239221805,
+"tcbg": "Thô có thang"
+}
 ]
 },
 "SX3-22": {
@@ -1652,7 +1672,26 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"VSL",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "240.7",
+"tcbg": "Thô có thang",
+"gia": 14223616270,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 14223616270,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSL",
+"gia": 14223616270,
+"tcbg": "Thô có thang"
+}
 ]
 },
 "SX3-35": {
@@ -2702,9 +2741,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"VSL",
-"Đất Việt"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -2723,17 +2760,7 @@
 "gia": 13467090278
 },
 {
-"src": "Đất Việt",
-"gia": 13467090278,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Mayhomes",
-"gia": 13467090278,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
 "gia": 13467090278,
 "tcbg": "Thô có thang"
 },
@@ -2977,7 +3004,26 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"VSL",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "240.7",
+"tcbg": "Thô có thang",
+"gia": 14127489048,
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 14127489048,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSL",
+"gia": 14127489048,
+"tcbg": "Thô có thang"
+}
 ]
 },
 "SX4-35": {
@@ -3065,9 +3111,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"VSL",
-"Đất Việt"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -3085,17 +3129,7 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Đất Việt",
-"gia": 13566625702,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Mayhomes",
-"gia": 13566625702,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
 "gia": 13566625702,
 "tcbg": "Thô có thang"
 },
@@ -3245,9 +3279,7 @@
 "Mayhomes",
 "Newgen",
 "QCBest",
-"SVH",
-"VSL",
-"Đất Việt"
+"SVH"
 ],
 "loai": "LK",
 "dt": "75.0",
@@ -3265,17 +3297,7 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Đất Việt",
-"gia": 13330286128,
-"tcbg": "Thô có thang"
-},
-{
 "src": "Mayhomes",
-"gia": 13330286128,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
 "gia": 13330286128,
 "tcbg": "Thô có thang"
 },
@@ -4099,8 +4121,11 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH"
+"SVH",
+"VSL",
+"Đất Việt"
 ],
+"loai": "LK",
 "dt": "80.0",
 "dtxd": "279,4",
 "tcbg": "Thô có thang",
@@ -4110,7 +4135,24 @@
 "tts": 13359000000,
 "vay": 14948000000
 },
-"quy": "Độc quyền HD Homes"
+"quy": "Độc quyền HD Homes",
+"offers": [
+{
+"src": "Đất Việt",
+"gia": 14523424244,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSL",
+"gia": 14523424244,
+"tcbg": "Thô có thang"
+},
+{
+"src": "HD Homes",
+"gia": 14523424244,
+"tcbg": "Thô có thang"
+}
+]
 },
 "SX9-10": {
 "src": [
