@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "08:32 29/12/2026",
+ "updated": "08:37 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -142,6 +142,20 @@
     "vat": 1081012667
    }
   },
+  "DLTH-71": {
+   "src": "TANLONG",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 417.9,
+   "tcbg": "Xây thô",
+   "gia": 14622869082,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14622869082,
+    "chua_vat": 13541856415,
+    "vat": 1081012667
+   }
+  },
   "DLTH-73": {
    "src": "VHS",
    "loai": "Shophouse",
@@ -192,32 +206,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 12200000000
-   }
-  },
-  "HT-07": {
-   "src": "TANLONG",
-   "loai": "Biệt thự song lập",
-   "dt": 193.3,
-   "tcbg": "GIÃN XÂY",
-   "gia": 21591063153,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 21591063153,
-    "chua_vat": 20072720174,
-    "vat": 1518342979
-   }
-  },
-  "HT-09": {
-   "src": "TANLONG",
-   "loai": "Biệt thự song lập",
-   "dt": 187.2,
-   "tcbg": "GIÃN XÂY",
-   "gia": 21038755894,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 21038755894,
-    "chua_vat": 19556596107,
-    "vat": 1482159787
    }
   },
   "HT-30": {
@@ -299,6 +287,18 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 12512535379
+   }
+  },
+  "HT-82": {
+   "src": "TANLONG",
+   "loai": "Shophouse",
+   "dt": 133.6,
+   "dtxd": 453.7,
+   "tcbg": "Xây thô",
+   "gia": 16826000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16826000000
    }
   },
   "HT1-16": {
@@ -682,6 +682,20 @@
     "tttd": 6978000000
    }
   },
+  "HT3-08": {
+   "src": "TANLONG",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "gia": 7102574721,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7102574721,
+    "chua_vat": 6594852260,
+    "vat": 507722461
+   }
+  },
   "HT3-12": {
    "src": "METRO",
    "loai": "Liền kề",
@@ -1034,6 +1048,20 @@
     "tttd": 9074669560
    }
   },
+  "HT5-61": {
+   "src": "TANLONG",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 280.1,
+   "tcbg": "Xây thô",
+   "gia": 8973227560,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8973227560,
+    "chua_vat": 8323038979,
+    "vat": 650188581
+   }
+  },
   "HT5-63": {
    "src": "JOYHOMES",
    "loai": "Shophouse",
@@ -1169,6 +1197,20 @@
     "tttd": 8681018952
    }
   },
+  "HT6-37": {
+   "src": "TANLONG",
+   "loai": "Liền kề",
+   "dt": 98.9,
+   "dtxd": 346.3,
+   "tcbg": "Xây thô",
+   "gia": 12202945533,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12202945533,
+    "chua_vat": 11321001050,
+    "vat": 881944483
+   }
+  },
   "HT6-39": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -1205,20 +1247,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 8847977686
-   }
-  },
-  "HT7-18": {
-   "src": "TANLONG",
-   "loai": "Liền kề",
-   "dt": 108.0,
-   "dtxd": 390.4,
-   "tcbg": "Xây thô",
-   "gia": 12293071157,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12293071157,
-    "chua_vat": 11423858302,
-    "vat": 869212855
    }
   },
   "HT7-36": {
@@ -1314,17 +1342,6 @@
     "tttd": 37228000000
    }
   },
-  "LV2-01": {
-   "src": "TANLONG",
-   "loai": "Biệt thự song lập",
-   "dt": 162.0,
-   "tcbg": "GIÃN XÂY",
-   "gia": 17000000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 17000000000
-   }
-  },
   "LV2-04": {
    "src": "VHS",
    "loai": "Biệt thự song lập",
@@ -1392,6 +1409,34 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 11722379460
+   }
+  },
+  "TD10-20": {
+   "src": "TANLONG",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 247.4,
+   "tcbg": "Giãn xây",
+   "gia": 7499294357,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7499294357,
+    "chua_vat": 6955506473,
+    "vat": 543787884
+   }
+  },
+  "TD10-22": {
+   "src": "TANLONG",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 244.0,
+   "tcbg": "Giãn xây",
+   "gia": 7466756357,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7466756357,
+    "chua_vat": 6925926473,
+    "vat": 540829884
    }
   },
   "TD10-38": {
@@ -1643,6 +1688,18 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6694528015
+   }
+  },
+  "TD6-14": {
+   "src": "TANLONG",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6740000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6740000000
    }
   },
   "TD6-15": {
@@ -2057,20 +2114,6 @@
     "tttd": 9593345047
    }
   },
-  "DLTH-71": {
-   "src": "TANLONG",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 417.9,
-   "tcbg": "Xây thô",
-   "gia": 14622869082,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 14622869082,
-    "chua_vat": 13541856415,
-    "vat": 1081012667
-   }
-  },
   "HT-58": {
    "src": "VICTORY",
    "loai": "Shophouse",
@@ -2095,18 +2138,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 11973000000
-   }
-  },
-  "HT-82": {
-   "src": "TANLONG",
-   "loai": "Shophouse",
-   "dt": 133.6,
-   "dtxd": 453.7,
-   "tcbg": "Xây thô",
-   "gia": 16826000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 16826000000
    }
   },
   "HT1-08": {
@@ -2162,20 +2193,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7034185692
-   }
-  },
-  "HT3-08": {
-   "src": "TANLONG",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7102574721,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7102574721,
-    "chua_vat": 6594852260,
-    "vat": 507722461
    }
   },
   "HT3-18": {
@@ -2277,34 +2294,6 @@
     "tttd": 11971000000
    }
   },
-  "HT5-61": {
-   "src": "TANLONG",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 280.1,
-   "tcbg": "Xây thô",
-   "gia": 8973227560,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8973227560,
-    "chua_vat": 8323038979,
-    "vat": 650188581
-   }
-  },
-  "HT6-37": {
-   "src": "TANLONG",
-   "loai": "Liền kề",
-   "dt": 98.9,
-   "dtxd": 346.3,
-   "tcbg": "Xây thô",
-   "gia": 12202945533,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12202945533,
-    "chua_vat": 11321001050,
-    "vat": 881944483
-   }
-  },
   "LV3-05": {
    "src": "VICTORY",
    "loai": "Biệt thự song lập",
@@ -2353,34 +2342,6 @@
     "tttd": 16394000000
    }
   },
-  "TD10-20": {
-   "src": "TANLONG",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 247.4,
-   "tcbg": "Giãn xây",
-   "gia": 7499294357,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7499294357,
-    "chua_vat": 6955506473,
-    "vat": 543787884
-   }
-  },
-  "TD10-22": {
-   "src": "TANLONG",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 244.0,
-   "tcbg": "Giãn xây",
-   "gia": 7466756357,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7466756357,
-    "chua_vat": 6925926473,
-    "vat": 540829884
-   }
-  },
   "TD10-42": {
    "src": "VICTORY",
    "loai": "Shophouse",
@@ -2426,18 +2387,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6601732153
-   }
-  },
-  "TD6-14": {
-   "src": "TANLONG",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6740000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6740000000
    }
   },
   "TD6-31": {
@@ -2515,6 +2464,36 @@
     "tttd": 14621912082
    },
    "since": "26/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT-07": {
+   "src": "TANLONG",
+   "loai": "Biệt thự song lập",
+   "dt": 193.3,
+   "tcbg": "GIÃN XÂY",
+   "gia": 21591063153,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 21591063153,
+    "chua_vat": 20072720174,
+    "vat": 1518342979
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "HT-09": {
+   "src": "TANLONG",
+   "loai": "Biệt thự song lập",
+   "dt": 187.2,
+   "tcbg": "GIÃN XÂY",
+   "gia": 21038755894,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 21038755894,
+    "chua_vat": 19556596107,
+    "vat": 1482159787
+   },
+   "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
   "HT-76": {
@@ -2795,6 +2774,35 @@
    "bg": {
     "tttd": 8706068927
    }
+  },
+  "HT7-18": {
+   "src": "TANLONG",
+   "loai": "Liền kề",
+   "dt": 108.0,
+   "dtxd": 390.4,
+   "tcbg": "Xây thô",
+   "gia": 12293071157,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12293071157,
+    "chua_vat": 11423858302,
+    "vat": 869212855
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
+  },
+  "LV2-01": {
+   "src": "TANLONG",
+   "loai": "Biệt thự song lập",
+   "dt": 162.0,
+   "tcbg": "GIÃN XÂY",
+   "gia": 17000000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 17000000000
+   },
+   "since": "29/12/2026",
+   "why": "không còn trên bảng hàng đại lý"
   },
   "TD10-54": {
    "src": "MAYHOMES",
