@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "12:57 29/12/2026",
+ "updated": "13:02 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1657,6 +1657,19 @@
     "tttd": 14204629800
    }
   },
+  "TD4-06": {
+   "src": "MAYHOMES",
+   "loai": "Shophouse",
+   "dt": 110.6,
+   "dtxd": 452.8,
+   "tcbg": "Giãn xây",
+   "huong": "Đông-Đông Nam",
+   "gia": 14242000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14242000000
+   }
+  },
   "TD4-07": {
    "src": "SSM",
    "loai": "Shophouse",
@@ -1669,6 +1682,19 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7433000000
+   }
+  },
+  "TD4-08": {
+   "src": "MAYHOMES",
+   "loai": "Shophouse",
+   "dt": 74.0,
+   "dtxd": 294.2,
+   "tcbg": "Giãn xây",
+   "huong": "Nam",
+   "gia": 14242000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14242000000
    }
   },
   "TD4-10": {
@@ -2975,20 +3001,6 @@
     "tttd": 17000000000
    },
    "since": "29/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
-  "TD4-06": {
-   "src": "MAYHOMES",
-   "loai": "Shophouse",
-   "dt": 110.6,
-   "dtxd": 452.8,
-   "tcbg": "Giãn xây",
-   "gia": 14242112115,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 14242112115
-   },
-   "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
   "TD4-16": {
