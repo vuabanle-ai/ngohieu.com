@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "14:17 29/12/2026",
+ "updated": "14:27 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -48,7 +48,12 @@
    "loai": "Shophouse",
    "dt": 108.1,
    "dtxd": 392.8,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "gia": 15180000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 15180000000
+   }
   },
   "DLTH-41": {
    "src": "HDHOMES",
@@ -202,7 +207,12 @@
    "loai": "Shophouse",
    "dt": 108.1,
    "dtxd": 407.3,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "gia": 14900000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14900000000
+   }
   },
   "DLTH-75": {
    "src": "DHD",
@@ -1567,7 +1577,12 @@
    "loai": "Liền kề",
    "dt": 108.0,
    "dtxd": 289.8,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "gia": 11400000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11400000000
+   }
   },
   "HT6-16": {
    "src": "VISION",
@@ -1680,7 +1695,12 @@
    "loai": "Liền kề",
    "dt": 83.8,
    "dtxd": 279.2,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "gia": 10130000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10130000000
+   }
   },
   "HT6-41": {
    "src": "ATDHOMES",
@@ -1824,7 +1844,12 @@
    "loai": "Biệt thự song lập",
    "dt": 162.0,
    "tcbg": "Giãn xây",
-   "dtxd": 351.4
+   "dtxd": 351.4,
+   "gia": 16950000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16950000000
+   }
   },
   "LV21-16": {
    "src": "SSM",
@@ -1845,14 +1870,24 @@
    "loai": "Biệt thự song lập",
    "dt": 162.0,
    "tcbg": "Giãn xây",
-   "dtxd": 351.4
+   "dtxd": 351.4,
+   "gia": 17520000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 17520000000
+   }
   },
   "LV4-07": {
    "src": "PHUGIA",
    "loai": "Biệt thự song lập",
    "dt": 162.0,
    "tcbg": "Giãn xây",
-   "dtxd": 351.4
+   "dtxd": 351.4,
+   "gia": 16390000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 16390000000
+   }
   },
   "TD-04": {
    "src": "VISION",
@@ -2594,7 +2629,12 @@
    "loai": "Liền kề",
    "dt": 88.0,
    "dtxd": 315.2,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 10730000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10730000000
+   }
   },
   "TD9-07": {
    "src": "VIETSTARLAND",
