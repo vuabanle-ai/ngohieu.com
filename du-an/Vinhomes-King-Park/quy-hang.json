@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "12:47 29/12/2026",
+ "updated": "12:57 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1074,6 +1074,14 @@
     "vat": 548948412
    }
   },
+  "HT4-91": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "ĐN"
+  },
   "HT4-93": {
    "src": "MAYHOMES",
    "loai": "Liền kề",
@@ -1276,17 +1284,12 @@
    }
   },
   "HT6-20": {
-   "src": "DHD",
+   "src": "MAYHOMES",
    "loai": "Liền kề",
    "dt": 72.0,
    "dtxd": 280.1,
    "tcbg": "Xây thô",
-   "gia_tron": true,
-   "gia": 8583000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8583000000
-   }
+   "huong": "Đông"
   },
   "HT6-22": {
    "src": "VISION",
@@ -2801,21 +2804,6 @@
     "tttd": 7653674168
    },
    "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
-  "HT4-91": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 233.7,
-   "tcbg": "Xây thô",
-   "huong": "Bắc-Tây Bắc",
-   "gia": 12383000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12383000000
-   },
-   "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
   "HT5-03": {
