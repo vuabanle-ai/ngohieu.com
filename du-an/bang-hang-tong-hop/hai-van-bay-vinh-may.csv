@@ -59,7 +59,6 @@ VM-11,Check hàng,Xẻ khe,,105.0,233.3,Giãn xây 24T,Đông Bắc,,"Ann Home, 
 VM-28,Check hàng,LK,,75.0,231.0,Giãn xây 24T,Tây Nam,6612703933,"Ann Home, QTC, Trường Phát (CEN)",bảng hàng ghi Check admin / CĐT thu hồi,
 VM-87,Check hàng,LK,,70.0,203.0,Giãn xây 24T,,5737200944,Cali Homes,cần check admin: Cali Homes,
 VM4-42,Check hàng,Đơn lập,,283.8,463.0,Giãn xây 24T,Tây Nam,17821000000,Vision Realty,Độc quyền Vision Realty; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
-ĐLHV-441,Check hàng,Liền kề,,120.0,268.5,Giãn xây 24T,Tây Nam,10214000000,Vision Realty,Độc quyền Vision Realty; quỹ độc quyền chưa bôi nhưng Five Star bôi đỏ,
 ĐLHV-449,Check hàng,LK,,80.0,245.0,Giãn xây 24T,Tây Nam,7769393011,"Ann Home, MICC, Trường Phát (CEN)",bảng hàng ghi Check admin / CĐT thu hồi,
 ĐLHV-451,Check hàng,LK,,80.0,245.0,Giãn xây 24T,Tây Nam,7703458819,"Ann Home, Minh Minh, QTC, Trường Phát (CEN)",bảng hàng ghi Check admin / CĐT thu hồi,
 ĐLHV-469,Check hàng,Liền kề,,163.4,418.2,Giãn xây 24T,Tây Nam,16224000000,Vision Realty,Độc quyền Vision Realty; quỹ độc quyền chưa bôi nhưng Five Star bôi đỏ,
@@ -107,6 +106,7 @@ VM6-16,Đã bán,ĐL,,329.6,492.7,Giãn xây 24T,Tây Nam,46222322253,MICC,đạ
 ĐLHV-405,Đã bán,Giãn xây 24T,,,80.0,ĐLHV-405,,7626550819,VHS,quỹ đã bán: VHS,
 ĐLHV-407,Đã bán,LK,,80.0,237.0,,TN,7626550819,HD Homes,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 ĐLHV-411,Đã bán,LK,,120.0,259.7,Giãn xây 24T,,10130314735,Sao Vàng,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
+ĐLHV-441,Đã bán,Liền kề,,120.0,268.5,Giãn xây 24T,Tây Nam,10214000000,Vision Realty,đại lý bôi đỏ / ghi đã bán: Five Star,29/12/2026
 ĐLHV-443,Đã bán,LK,,80.0,245.0,Giãn xây 24T,Tây Nam,7703458819,VHS,quỹ đã bán: VHS,
 ĐLHV-445,Đã bán,LK,,80.0,245.0,Giãn xây 24T,Tây Nam,7769393011,MICC,đại lý bôi đỏ / ghi đã bán: MICC,18/12/2026
 ĐLHV-447,Đã bán,LK,,80.0,245.0,Giãn xây 24T,Tây Nam,7769393011,MICC,đại lý bôi đỏ / ghi đã bán: MICC,18/12/2026

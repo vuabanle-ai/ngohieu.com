@@ -6,12 +6,11 @@ AS48-34,Còn hàng,Liền kề,,50,145.8,Giãn xây,,6004965862,KHP,,
 AS48-40,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6126008116,KHP,,
 AS48-46,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6204941475,KHP,,
 AS48A-05,Còn hàng,Liền kề,,60,185.4,Giãn xây,,6784659606,KHP,,
-AS48A-20,Còn hàng,Liền kề,,50,145.8,Giãn xây,Đông Bắc,6044432541,"KHP, Novasky, QTC, VSR",,
 AS48A-22,Còn hàng,Liền kề,,50,148.10,Giãn xây,,6148881802,QTC,,
 AS48A-27,Còn hàng,Liền kề xẻ khe,,96,190.9,Giãn xây,,10025152857,Tân Thời Đại,,
 AS48A-30,Còn hàng,Liền kề,,80,150.4,Giãn xây,Đông Bắc,7740514915,KHP,,
 AS48A-34,Còn hàng,Liền kề,,50,145.8,Giãn xây,,6046960642,"Novasky, QTC, VSR",,
-AS48A-50,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6165474796,KHP,,
+AS48A-50,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6165474796,"KHP, Novasky, QTC",,
 AS50-01,Còn hàng,Liền kề,,100.2,310.6,Giãn xây,,14165196269,QTC,,
 AS50-11,Còn hàng,Liền kề,,60,189.60,Giãn xây,,7007833857,QTC,,
 AS50-18,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6248888413,"KHP, Newstarland",Độc quyền Newstarland,
@@ -19,14 +18,14 @@ AS50-34,Còn hàng,Liền kề,,50,145.8,Giãn xây,,6480882111,Tân Thời Đ�
 AS50-42,Còn hàng,Liền kề,,80,150.4,Giãn xây,,8119395038,KHP,,
 AS50-51,Còn hàng,Liền kề,,60,189.6,Giãn xây,Tây Nam,7345814695,KHP,,
 AS50-53,Còn hàng,Liền kề,,60,185.8,Giãn xây,,7404155062,KHP,,
-AS51-02,Còn hàng,Liền kề góc,,81.4,226.5,Giãn xây,,11129851182,KHP,,
+AS51-02,Còn hàng,Liền kề góc,,81.4,226.5,Giãn xây,,11129851182,"KHP, Novasky, QTC",,
 AS51-31,Còn hàng,Liền kề,,60,189.6,Giãn xây,,7602353515,"KHP, Tân Thời Đại",,
 AS51-33,Còn hàng,Liền kề,,60,185.4,Giãn xây,,7562905015,Tân Thời Đại,,
 AS51-36,Còn hàng,Liền kề,,50,148.1,Giãn xây,Đông Bắc,6066444043,"KHP, Novasky, QTC, VSR",,
 AS51-40,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6086541504,KHP,,
 AS52-02,Còn hàng,Liền kề góc,,80.9,226.5,Giãn xây,,11074808585,KHP,,
 AS52-15,Còn hàng,Liền kề,,96,190.9,Giãn xây,Tây Nam,8857655193,KHP,,
-AS52-20,Còn hàng,Liền kề,,50,145.8,Giãn xây,,6044432541,KHP,,
+AS52-20,Còn hàng,Liền kề,,50,145.8,Giãn xây,,6044432541,"KHP, Novasky, QTC",,
 AS52-28,Còn hàng,Liền kề,,80,150.4,Giãn xây,Đông Bắc,7740514915,KHP,,
 AS52-40,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6168983878,"Novasky, QTC, VSR",,
 AS52-46,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6165474796,"KHP, Novasky, QTC, VSR",,
@@ -55,6 +54,7 @@ AS61-22,Còn hàng,Liền kề,,50,144.2,Giãn xây,,6031644776,"KHP, Novasky, Q
 AS61-30,Còn hàng,Liền kề xẻ khe,,80,144.2,Giãn xây,ĐB,7656448979,MICC,Độc quyền MICC,
 AS61-42,Còn hàng,Liền kề xẻ khe,,80,144.2,Giãn xây,Đông Bắc,7912143598,KHP,,
 AS62-02,Còn hàng,Liền kề,,74.7,210.0,Giãn xây,,10949964756,KHP,,
+AS62-18,Còn hàng,Liền kề,,50,150.1,Giãn xây,,6048169733,"Novasky, QTC",,
 AS62-22,Còn hàng,Liền kề,,50,144.20,Giãn xây,,5991692474,"KHP, Novasky, VSR",,
 AS62-42,Còn hàng,Liền kề,,80,144.2,Giãn xây,Đông Bắc,7744326245,KHP,,
 AS62-44,Còn hàng,Liền kề xẻ khe,,80,144.1,Giãn xây,ĐB,7847262675,MICC,Độc quyền MICC,
@@ -108,6 +108,7 @@ AS73-41,Còn hàng,Liền kề,,96,196.8,Giãn xây,,12854472379,KHP,,
 AS73-45,Còn hàng,Liền kề,,60,197.7,Giãn xây,,9365093940,"Golden Land, KHP",,
 AS73-53,Còn hàng,Liền kề,,60,197.7,Giãn xây,,9317733923,KHP,,
 AS74-09,Còn hàng,Liền kề,,60,185.4,Giãn xây,,6405779564,KHP,,
+AS74-17,Còn hàng,Liền kề,,60,189.6,Giãn xây,Tây Nam,6959891095,VSR,Độc quyền VSR,
 AS74-19,Còn hàng,Liền kề,,60,185.8,Giãn xây,Tây Nam,6923503161,VSR,Độc quyền VSR,
 AS74-24,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6049126974,Novasky,Độc quyền Novasky,
 AS74-25,Còn hàng,Liền kề,,60,185.8,Giãn xây,Tây Nam,7214715082,KHP,,
@@ -158,7 +159,7 @@ AS82-44,Còn hàng,Liền kề,,80,144.1,Giãn xây,,7680222537,"KHP, QTC",,
 AS82-51,Còn hàng,Liền kề,,60,184.1,Giãn xây,Tây Nam,7194899373,VSR,Độc quyền VSR,
 AS83-17,Còn hàng,Liền kề,,60,190.1,Giãn xây,,7060562827,Ngọc Phương Đông,Độc quyền Ngọc Phương Đông,
 AS83-18,Còn hàng,Liền kề,,50,150.1,Giãn xây,,5968265129,"KHP, Novasky, QTC, VSR",,
-AS83-20,Còn hàng,Liền kề,,50,144.2,Giãn xây,,5831786793,KHP,,
+AS83-20,Còn hàng,Liền kề,,50,144.2,Giãn xây,,5831786793,"KHP, Novasky, QTC",,
 AS83-23,Còn hàng,Liền kề,,60,184.2,Giãn xây,,6820535357,KHP,,
 AS83-28,Còn hàng,Liền kề,,80,144.2,Giãn xây,Tây Nam,7464677933,"KHP, VSR",Độc quyền VSR,
 AS83-30,Còn hàng,Liền kề,,80,144.2,Giãn xây,,7365446229,KHP,,
@@ -225,8 +226,7 @@ TL11-75,Còn hàng,Liền kề,,50,148.1,Thô,,6646263967,KHP,,
 TL11-77,Còn hàng,Liền kề góc,,50,148.1,Thô,,6686670114,KHP,,
 TL11-91,Còn hàng,Liền kề xẻ khe,,80,149.6,Thô,,8466486259,KHP,,
 TL11-93,Còn hàng,Liền kề xẻ khe,,80,149.6,Thô,TÂY,8616442352,Minh Minh,Độc quyền Minh Minh,
-TL11-95,Còn hàng,Liền kề,,50,159.3,Thô,TÂY,6701576427,Minh Minh,Độc quyền Minh Minh,
-TL11-97,Còn hàng,Liền kề,,50,159.3,Thô,TÂY,6701576427,Minh Minh,Độc quyền Minh Minh,
+TL11-95,Còn hàng,Liền kề,,50,159.3,Thô,Tây,6701576427,VSR,Độc quyền VSR,
 TL11-98,Còn hàng,Liền kề,,70,239.3,Thô,,8718843857,KHP,,
 TL12-02,Còn hàng,Liền kề góc,,83,300.5,Thô,,14940553945,KHP,,
 TL12-09,Còn hàng,Liền kề,,50,148.1,Thô,,6294683167,KHP,,
@@ -271,7 +271,7 @@ TL12A-117,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6244836815,VSR,Độc quy�
 TL12A-125,Còn hàng,Liền kề,,50,166.7,Thô,,6104993869,KHP,,
 TL12A-127,Còn hàng,Liền kề,,50,166.7,Thô,,6064587722,KHP,,
 TL12A-129,Còn hàng,Liền kề,,50,169.5,Thô,,6052187662,KHP,,
-TL12A-131,Còn hàng,Liền kề,,50,166.7,Thô,,6072389475,Golden Land,,
+TL12A-131,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6081250893,"Golden Land, VSR",Độc quyền VSR,
 TL12A-133,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6081250893,"Golden Land, VSR",Độc quyền VSR,
 TL12A-135,Còn hàng,Liền kề xẻ khe,,80,167.1,Thô,,7542477094,KHP,,
 TL12A-137,Còn hàng,Liền kề xẻ khe,,80,167.1,Thô,,7542477094,KHP,,
@@ -309,14 +309,14 @@ TL14-135,Còn hàng,Liền kề xẻ khe,,80,167.1,Thô,TN,7724655313,MICC,Độ
 TL14-14,Còn hàng,Liền kề,,70,239.3,Thô,NAM,8216481608,Minh Minh,Độc quyền Minh Minh,
 TL14-153,Còn hàng,Liền kề,,50,166.7,Thô,,6024181507,KHP,,
 TL14-155,Còn hàng,Liền kề,,50,166.7,Thô,TÂY,6024181507,KHP,,
-TL14-16,Còn hàng,Liền kề,,70,239.3,Thô,,8055429150,KHP,,
+TL14-16,Còn hàng,Liền kề,,70,239.3,Thô,Đông,8216481608,"KHP, VSR",Độc quyền VSR,
 TL14-18,Còn hàng,Liền kề,,70,236.8,Thô,NAM,8191076359,Minh Minh,Độc quyền Minh Minh,
 TL14-40,Còn hàng,Liền kề,,118,,Thô,,,BAM Group,,
 TL14-46,Còn hàng,Liền kề,,70,239.3,Thô,,8331427497,Vietstarland,Độc quyền Vietstarland,
 TL14-50,Còn hàng,Liền kề,,70,236.8,Thô,TN,8191076359,MICC,Độc quyền MICC,
 TL14-55,Còn hàng,Liền kề,,80,167.1,Thô,,7880826358,KHP,,
 TL14-58,Còn hàng,Liền kề,,70,239.3,Thô,,8216481608,Newstarland,Độc quyền Newstarland,
-TL14-62,Còn hàng,Liền kề,,70,239.3,Thô,,8055429150,KHP,,
+TL14-62,Còn hàng,Liền kề,,70,239.3,Thô,Đông,8216481608,"KHP, VSR",Độc quyền VSR,
 TL14-66,Còn hàng,Liền kề xẻ khe,,112,236.8,Thô,,10698521824,KHP,,
 TL14-67,Còn hàng,Liền kề xẻ khe,,80,167.1,Thô,,7816055215,KHP,,
 TL14-69,Còn hàng,Liền kề,,80,167.1,Thô,TÂY,7816055215,KHP,,
@@ -331,7 +331,6 @@ TL15-01,Còn hàng,Liền kề góc,,72,207.1,Thô,,12592217608,KHP,,
 TL15-09,Còn hàng,Liền kề,,50,156.8,Thô,,6935313962,KHP,,
 TL15-129,Còn hàng,Liền kề xẻ khe,,90,187.9,Thô,,10593457716,KHP,,
 TL15-131,Còn hàng,Liền kề xẻ khe,,90,187.9,Thô,,10593457716,KHP,,
-TL15-15,Còn hàng,Liền kề,,50,159.3,Thô,TÂY NAM,6783369390,Minh Minh,Độc quyền Minh Minh,
 TL15-151,Còn hàng,Liền kề,,122.3,356.4,Thô,Tây,22465638679,"KHP, VSR",Độc quyền VSR,
 TL15-17,Còn hàng,Liền kề,,50,156.80,Thô,,6758060470,QTC,,
 TL15-23,Còn hàng,Liền kề,,50,156.8,Thô,,6652470730,"KHP, Novasky, QTC, VSR",,
@@ -368,9 +367,9 @@ TL3-65,Còn hàng,Liền kề xẻ khe,,80,148.2,Thô,Tây,10262679440,KHP,,
 TL3-69,Còn hàng,Liền kề,,50,148.4,Thô,,8459819428,KHP,,
 TL3-73,Còn hàng,Liền kề,,50,148.0,Thô,,8486959534,"KHP, Tân Thời Đại",,
 TL3-75,Còn hàng,Liền kề,,50,146.9,Thô,,8559276801,Tân Thời Đại,,
-TL3-77,Còn hàng,Liền kề,,50,148.4,Thô,Tây,7961261223,"KHP, VSR",Độc quyền VSR,
 TL30-21,Còn hàng,Liền kề,,70,225.3,Hoàn thiện,NAM,9836293426,KHP,,
 TL30-55,Còn hàng,Liền kề,,70,225.3,Hoàn thiện,,11101309936,Newstarland,Độc quyền Newstarland,
+TL31-15,Còn hàng,Liền kề,,80,145.4,Hoàn thiện,Đông,8605315016,VSR,Độc quyền VSR,
 TL31-44,Còn hàng,Liền kề,,70,225.3,Hoàn thiện,,10865441663,Tân Thời Đại,,
 TL31-46,Còn hàng,Liền kề,,70,225.3,Hoàn thiện,,10865441663,Tân Thời Đại,,
 TL31-52,Còn hàng,Liền kề,,70,225.0,Hoàn thiện,,9492270805,KHP,,
@@ -520,6 +519,7 @@ AS48A-08,Đã bán,Liền kề,,50,148.1,Giãn xây,,6198946178,,đại lý bôi
 AS48A-10,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Minh Minh,16/12/2026
 AS48A-12,Đã bán,Liền kề,,50,,Giãn xây,,,,"đại lý bôi đỏ / ghi đã bán: Minh Minh, Novasky",16/12/2026
 AS48A-18,Đã bán,Liền kề,,50,,Giãn xây,,6168983878,,không còn trên bảng hàng đại lý,18/12/2026
+AS48A-20,Đã bán,Liền kề,,50,145.8,Giãn xây,,6126865245,,đại lý bôi đỏ / ghi đã bán: Novasky,29/12/2026
 AS48A-32,Đã bán,Liền kề,,50,150.0,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 AS48A-36,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 AS48A-58,Đã bán,Liền kề,,67,174.8,Giãn xây,,10815398377,,đại lý bôi đỏ / ghi đã bán: Thiên Phúc,16/12/2026
@@ -793,6 +793,7 @@ TL11-147,Đã bán,Liền kề xẻ khe,,128,,Thô,,16918625247,,không còn tr�
 TL11-15,Đã bán,Liền kề,,50,,Thô,,6783369390,,không còn trên bảng hàng đại lý,21/12/2026
 TL11-156,Đã bán,Liền kề,,70,239.3,Thô,,,,đại lý bôi đỏ / ghi đã bán: MICC,16/12/2026
 TL11-35,Đã bán,Liền kề,,50,,Thô,,6865162351,,không còn trên bảng hàng đại lý,18/12/2026
+TL11-97,Đã bán,Liền kề,,50,,Thô,,6701576427,,không còn trên bảng hàng đại lý,29/12/2026
 TL12-05,Đã bán,Liền kề,,50,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL12-07,Đã bán,Liền kề,,50,159.3,Thô,,6406917991,,đại lý bôi đỏ / ghi đã bán: Golden Land,16/12/2026
 TL12-101,Đã bán,Liền kề,,50,159.3,Thô,,6030977602,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
@@ -833,6 +834,7 @@ TL15-119,Đã bán,Liền kề,,72,207.1,Thô,,,,đại lý bôi đỏ / ghi đ�
 TL15-135,Đã bán,Liền kề,,60,191.2,Thô,,8304047087,,"đại lý bôi đỏ / ghi đã bán: Novasky, VSR",16/12/2026
 TL15-145,Đã bán,Liền kề,,60,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL15-147,Đã bán,Liền kề,,60,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
+TL15-15,Đã bán,Liền kề,,50,,Thô,,6783369390,,không còn trên bảng hàng đại lý,29/12/2026
 TL15-19,Đã bán,Liền kề,,80,156.80,Thô,,8820200780,,"đại lý bôi đỏ / ghi đã bán: Novasky, VSR",16/12/2026
 TL15-37,Đã bán,Liền kề,,50,156.80,Thô,,6880749879,,"đại lý bôi đỏ / ghi đã bán: Novasky, VSR",16/12/2026
 TL15-45,Đã bán,Liền kề,,50,159.30,Thô,,6865162351,,"đại lý bôi đỏ / ghi đã bán: Novasky, VSR",16/12/2026
@@ -857,6 +859,7 @@ TL3-29,Đã bán,Liền kề,,50,146.9,Thô,,6604555940,,đại lý bôi đỏ /
 TL3-57,Đã bán,Liền kề,,50,148.4,Thô,,,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 TL3-59,Đã bán,Liền kề,,50,146.90,Thô,,8359467008,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL3-71,Đã bán,Liền kề,,50,147.00,Thô,,8426070297,,đại lý bôi đỏ / ghi đã bán: VSR,22/12/2026
+TL3-77,Đã bán,Liền kề,,50,148.4,Thô,,7961261223,,đại lý bôi đỏ / ghi đã bán: VSR,29/12/2026
 TL3-79,Đã bán,Liền kề,,72,194.5,Thô,,14516645979,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL30-05,Đã bán,Liền kề,,70,225.3,Hoàn thiện,,11314312758,,đại lý bôi đỏ / ghi đã bán: MICC,16/12/2026
 TL30-09,Đã bán,Liền kề,,70,,Hoàn thiện,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
