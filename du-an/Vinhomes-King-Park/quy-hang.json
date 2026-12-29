@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:52 29/12/2026",
+ "updated": "10:57 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -518,6 +518,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "TB",
    "gia": 7027424797,
    "chua_kpbt": true,
    "bg": {
@@ -3006,7 +3007,17 @@
     "tttd": 8681018952,
     "chua_vat": 8057394790,
     "vat": 623624162
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 8681018952
+    },
+    {
+     "src": "VICTORY",
+     "gia": 8681018952
+    }
+   ]
   },
   "HT6-58": {
    "src": "VIETSTARLAND",
