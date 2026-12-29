@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "13:46 29/12/2026",
+"updated": "14:56 29/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -3164,38 +3164,6 @@
 },
 "quy": "Độc quyền Minh Minh"
 },
-"TL11-95": {
-"src": [
-"Minh Minh"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "159.3",
-"tcbg": "Thô",
-"huong": "TÂY",
-"gia": 6701576427,
-"bg": {
-"tttd": 6656000000,
-"tts": 6166000000
-},
-"quy": "Độc quyền Minh Minh"
-},
-"TL11-97": {
-"src": [
-"Minh Minh"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "159.3",
-"tcbg": "Thô",
-"huong": "TÂY",
-"gia": 6701576427,
-"bg": {
-"tttd": 6656000000,
-"tts": 6166000000
-},
-"quy": "Độc quyền Minh Minh"
-},
 "TL11-98": {
 "src": [
 "KHP"
@@ -4523,22 +4491,6 @@
 "dtxd": "187.9",
 "tcbg": "Thô",
 "gia": 10593457716
-},
-"TL15-15": {
-"src": [
-"Minh Minh"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "159.3",
-"tcbg": "Thô",
-"huong": "TÂY NAM",
-"gia": 6783369390,
-"bg": {
-"tttd": 6737000000,
-"tts": 6242000000
-},
-"quy": "Độc quyền Minh Minh"
 },
 "TL15-151": {
 "src": [
@@ -9462,6 +9414,22 @@
 "why": "không còn trên bảng hàng đại lý",
 "tcbg": "Thô"
 },
+"TL11-95": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6701576427,
+"since": "29/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Thô"
+},
+"TL11-97": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6701576427,
+"since": "29/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Thô"
+},
 "TL12-05": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -9797,6 +9765,14 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
 "loai": "Liền kề",
 "dt": "60",
+"tcbg": "Thô"
+},
+"TL15-15": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6783369390,
+"since": "29/12/2026",
+"why": "không còn trên bảng hàng đại lý",
 "tcbg": "Thô"
 },
 "TL15-19": {
