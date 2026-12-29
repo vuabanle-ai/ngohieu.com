@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "14:07 29/12/2026",
+ "updated": "14:12 29/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -70,7 +70,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 14622869082
     }
    ]
   },
@@ -184,14 +184,12 @@
    "gia": 14622869082,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 14622869082,
-    "chua_vat": 13541856415,
-    "vat": 1081012667
+    "tttd": 14622869082
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 14622869082
     },
     {
      "src": "TANLONG",
@@ -253,14 +251,12 @@
    "gia": 12202140686,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 12202140686,
-    "chua_vat": 11303253546,
-    "vat": 898887140
+    "tttd": 12202140686
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 12202140686
     },
     {
      "src": "TANLONG",
@@ -329,7 +325,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 12194191949
     }
    ]
   },
@@ -359,7 +355,7 @@
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 16826000000
     },
     {
      "src": "TANLONG",
@@ -386,7 +382,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7013310713
     }
    ]
   },
@@ -408,7 +404,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7055060671
     }
    ]
   },
@@ -421,14 +417,12 @@
    "gia": 7144324680,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7144324680,
-    "chua_vat": 6632806767,
-    "vat": 511517913
+    "tttd": 7144324680
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7144324680
     },
     {
      "src": "TANLONG",
@@ -485,7 +479,12 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "gia": 7019000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7019000000
+   }
   },
   "HT2-15": {
    "src": "JOYHOMES",
@@ -629,14 +628,12 @@
    "gia": 7138560587,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7138560587,
-    "chua_vat": 6627566683,
-    "vat": 510993904
+    "tttd": 7138560587
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7138560587
     },
     {
      "src": "TANLONG",
@@ -653,14 +650,12 @@
    "gia": 7027424797,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7027424797,
-    "chua_vat": 6526534146,
-    "vat": 500890651
+    "tttd": 7027424797
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7027424797
     },
     {
      "src": "TANLONG",
@@ -719,7 +714,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7055060671
     }
    ]
   },
@@ -770,7 +765,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 10771465857
     }
    ]
   },
@@ -783,14 +778,12 @@
    "gia": 9869666762,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 9869666762,
-    "chua_vat": 9193170168,
-    "vat": 676496594
+    "tttd": 9869666762
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 9869666762
     },
     {
      "src": "TANLONG",
@@ -831,7 +824,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7007000000
     }
    ]
   },
@@ -868,7 +861,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 6922000000
     }
    ]
   },
@@ -921,14 +914,12 @@
    "gia": 7102574721,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7102574721,
-    "chua_vat": 6594852260,
-    "vat": 507722461
+    "tttd": 7102574721
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7102574721
     },
     {
      "src": "TANLONG",
@@ -955,7 +946,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 9689000000
     }
    ]
   },
@@ -978,7 +969,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 9469000000
     }
    ]
   },
@@ -1177,7 +1168,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 10037000000
     }
    ]
   },
@@ -1318,7 +1309,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 10037000000
     }
    ]
   },
@@ -1435,7 +1426,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 9060000000
     }
    ]
   },
@@ -1473,14 +1464,12 @@
    "gia": 8973227560,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 8973227560,
-    "chua_vat": 8323038979,
-    "vat": 650188581
+    "tttd": 8973227560
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 8973227560
     },
     {
      "src": "TANLONG",
@@ -1521,7 +1510,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 9075000000
     }
    ]
   },
@@ -1653,14 +1642,12 @@
    "gia": 12202945533,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 12202945533,
-    "chua_vat": 11321001050,
-    "vat": 881944483
+    "tttd": 12202945533
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 12202945533
     },
     {
      "src": "TANLONG",
@@ -1745,7 +1732,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 12629616187
     }
    ]
   },
@@ -1815,7 +1802,9 @@
   "LV2-04": {
    "src": "PHUGIA",
    "loai": "Biệt thự song lập",
-   "dt": 162.0
+   "dt": 162.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 351.4
   },
   "LV21-16": {
    "src": "SSM",
@@ -1834,12 +1823,16 @@
   "LV3-02": {
    "src": "PHUGIA",
    "loai": "Biệt thự song lập",
-   "dt": 162.0
+   "dt": 162.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 351.4
   },
   "LV4-07": {
    "src": "PHUGIA",
    "loai": "Biệt thự song lập",
-   "dt": 162.0
+   "dt": 162.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 351.4
   },
   "TD-04": {
    "src": "VISION",
@@ -1873,14 +1866,12 @@
    "gia": 7499294357,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7499294357,
-    "chua_vat": 6955506473,
-    "vat": 543787884
+    "tttd": 7499294357
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7499294357
     },
     {
      "src": "TANLONG",
@@ -1897,14 +1888,12 @@
    "gia": 7466756357,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7466756357,
-    "chua_vat": 6925926473,
-    "vat": 540829884
+    "tttd": 7466756357
    },
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 7466756357
     },
     {
      "src": "TANLONG",
@@ -2108,14 +2097,24 @@
    "loai": "Shophouse",
    "dt": 74.0,
    "dtxd": 295.0,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 8940473983,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8940473983
+   }
   },
   "TD4-36": {
    "src": "PHUGIA",
    "loai": "Shophouse",
    "dt": 74.0,
    "dtxd": 298.5,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 8973968983,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8973968983
+   }
   },
   "TD5-06": {
    "src": "FIVESTAR",
@@ -2211,7 +2210,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 6614257141
     }
    ]
   },
@@ -2252,7 +2251,7 @@
    "offers": [
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 6740000000
     },
     {
      "src": "TANLONG",
@@ -2272,7 +2271,12 @@
    "loai": "Liền kề",
    "dt": 102.0,
    "dtxd": 234.7,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 9568204689,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9568204689
+   }
   },
   "TD6-27": {
    "src": "DATVIET",
@@ -2356,21 +2360,36 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 6739507015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6739507015
+   }
   },
   "TD6-50": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 231.8,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 6694528015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694528015
+   }
   },
   "TD6-52": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 231.8,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 6694528015,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6694528015
+   }
   },
   "TD6-57": {
    "src": "METRO",
@@ -2391,7 +2410,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 6823006931
     }
    ]
   },
@@ -2484,7 +2503,12 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 6572507183,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6572507183
+   }
   },
   "TD8-09": {
    "src": "HDHOMES",
@@ -2506,7 +2530,7 @@
     },
     {
      "src": "PHUGIA",
-     "gia": null
+     "gia": 10947642713
     }
    ]
   },
@@ -2640,14 +2664,24 @@
    "loai": "Shophouse",
    "dt": 61.5,
    "dtxd": 246.4,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 7489635145,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7489635145
+   }
   },
   "TD9-37": {
    "src": "PHUGIA",
    "loai": "Shophouse",
    "dt": 60.0,
    "dtxd": 242.5,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "gia": 7034901776,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7034901776
+   }
   },
   "TD9-41": {
    "src": "DHD",
@@ -3718,21 +3752,6 @@
    "huong": "Tây Bắc",
    "gia": 6572507183,
    "gia_tron": false,
-   "ngay": "11:33 28/12/2026",
-   "n": 1
-  },
-  {
-   "ten": "TD7-4x",
-   "lo": [
-    "TD7-47"
-   ],
-   "src": "DHD",
-   "tcbg": "Giãn xây",
-   "dt": "60",
-   "dtxd": "236,5",
-   "huong": "Tây Bắc",
-   "gia": 6573000000,
-   "gia_tron": true,
    "ngay": "11:33 28/12/2026",
    "n": 1
   },
