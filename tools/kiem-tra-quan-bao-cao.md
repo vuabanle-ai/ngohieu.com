@@ -1,5 +1,17 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 30/12/2026
+
+- **Số quán đã kiểm tra:** 250, theo khu: Ecopark 47 · Ocean Park 1: 35 · Smart City 33 · Ocean Park 3: 30 · Times City 23 · Royal City 23 · Green Bay 16 · Imperia Hải Phòng 14 · D'Capitale 13 · Gardenia 4 · Cổ Loa 4 · Ocean Park 2: 2 · Marina 2 · Dragon Bay 2 · Skylake 1 · Star City 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 21–22/12. Google không chặn (giao diện Maps đổi ô tìm kiếm, đã chỉnh cách tìm).
+- **Kết quả:** 225 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 3 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 14 không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (3):** Trà sữa Nọng (Ocean Park 3), Rosier Coffee (S4.03 Smart City), bbq Chicken EcoPark (Hồ Thiên Nga) – Google: "Bị đóng vĩnh viễn".
+- **Tạm nghỉ / mở lại:** 8 quán vẫn tạm đóng cửa (Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City). Bareumi Skylake vẫn không tìm thấy, giữ tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 0 (quán còn thiếu giờ thì Google cũng không ghi, hoặc giờ không đều như Tea & Tales). **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số trên web).
+- **Gắn Mới khai trương:** không có.
+- **Quán mới thêm (4):** Central Park 2 (Dragon Hot Pot – B1 Landmark 81, Siam Sugar – Landmark 81) · Ocean Park 3: 1 (Bò Tạ Hiện – 148 Phố Tây 1) · Smart City 1 (Tara – Trà Trái Cây, tòa I5). Đã tìm ở Ocean Park 1, 2, 3, Riverside, Golden River, Central Park, Imperia Hải Phòng, Metropolis, Times City, Royal City, Smart City, D'Capitale (quán ăn, cà phê, mới khai trương, nhà hàng, trà sữa): còn lại đều đã có. Bỏ Ẩm thực Đồng quê Grand World (tạm đóng cửa), Jardin (Riverside, chưa rõ có phải quán riêng), Tàu Hũ Ngon (địa chỉ KĐT Geleximco, ngoài khu), Shiki Kei Landmark 81 (có thể trùng Sushi Kei).
+- **Không xác định được (14):** Ocean Park 3: Nhà hàng Bà Chìa, Yukichi Ramen, Naruto Ramen, Kai BBQ, Roll Story, Vịt quay Hoàng Ký, Phở Vinh Gia, Cơm gà Hội An, VNA Vua Ốc, Bánh tráng Hoàng Bèo, Kem Tràng Tiền, Gió Beer Club, Trung Nguyên Legend (Google chỉ ra chi nhánh ở nơi khác); Skylake: Bareumi.
+
 ## Lần chạy 29/12/2026
 
 - **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 1: 226 · Ocean Park 2: 13 · Ecopark 4 · Smart City 2 · Ocean Park 3: 2 · Skylake 1 · Riverside 1 · Times City 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 20–21/12. Còn khoảng 25 quán đến hạn để lần sau. Google không chặn.

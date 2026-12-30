@@ -4571,6 +4571,7 @@ window.NN_ND = {
 "Gọi thêm: tóp mỡ, mỡ hành, cơm thêm, bì thính": ["Extras: pork cracklings, scallion oil, extra rice, shredded pork skin", "추가: 돼지비계 튀김, 파기름, 밥 추가, 돼지껍질채", "加点：猪油渣、葱油、加饭、猪皮丝", "追加：豚の脂かす、ネギ油、ご飯追加、豚皮の和え物"],
 "Nước suối": ["Bottled water", "생수", "矿泉水", "ミネラルウォーター"],
 "Trà ô long đậm vị": ["Rich oolong tea", "진한 우롱차", "浓香乌龙茶", "濃厚ウーロン茶"],
+"Trà trái cây": ["Fruit tea", "과일차", "水果茶", "フルーツティー"],
 "Trà đá": ["Iced tea", "아이스티", "冰茶", "アイスティー"],
 "Đá me, trà chanh, Coca / Pepsi": ["Tamarind drink, lemon tea, Coke / Pepsi", "타마린드 음료, 레몬티, 콜라 / 펩시", "罗望子饮、柠檬茶、可乐 / 百事", "タマリンドドリンク、レモンティー、コーラ / ペプシ"],
 "Đồ dùng mẹ & bé, quần áo trẻ em (Chaebols, Nous)": ["Mother & baby goods, children's clothing (Chaebols, Nous)", "엄마와 아기 용품, 아동복 (Chaebols, Nous)", "母婴用品、童装（Chaebols、Nous）", "ママ＆ベビー用品、子ども服（Chaebols、Nous）"],
