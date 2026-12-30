@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:03 30/12/2026",
+ "updated": "15:30 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -759,6 +759,10 @@
     {
      "src": "PHUGIA",
      "gia": null
+    },
+    {
+     "src": "PHULAM",
+     "gia": 7027424797
     }
    ]
   },
@@ -1200,7 +1204,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6992435734
-   }
+   },
+   "offers": [
+    {
+     "src": "METRO",
+     "gia": 6992435734
+    },
+    {
+     "src": "PHULAM",
+     "gia": 6992435734
+    }
+   ]
   },
   "HT3-22": {
    "src": "METRO",
@@ -1213,7 +1227,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6992435734
-   }
+   },
+   "offers": [
+    {
+     "src": "METRO",
+     "gia": 6992435734
+    },
+    {
+     "src": "PHULAM",
+     "gia": 6992435734
+    }
+   ]
   },
   "HT3-25": {
    "src": "PHUGIA",
@@ -1276,6 +1300,10 @@
     {
      "src": "PHUGIA",
      "gia": null
+    },
+    {
+     "src": "PHULAM",
+     "gia": 6985674839
     }
    ]
   },
@@ -1764,7 +1792,17 @@
     "tttd": 9075000000,
     "chua_vat": 8415559379,
     "vat": 659440621
-   }
+   },
+   "offers": [
+    {
+     "src": "JOYHOMES",
+     "gia": 9075000000
+    },
+    {
+     "src": "DATVIETPRO",
+     "gia": 9075000000
+    }
+   ]
   },
   "HT5-65": {
    "src": "METRO",
@@ -1971,20 +2009,6 @@
    "dt": 98.9,
    "dtxd": 346.3,
    "tcbg": "Xây thô"
-  },
-  "HT6-58": {
-   "src": "TANLONG",
-   "loai": "Liền kề",
-   "dt": 72.0,
-   "dtxd": 290.4,
-   "tcbg": "Xây thô",
-   "gia": 8696048937,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8696048937,
-    "chua_vat": 8071058413,
-    "vat": 624990524
-   }
   },
   "HT6-68": {
    "src": "DATVIET",
@@ -2572,7 +2596,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6556753153
-   }
+   },
+   "offers": [
+    {
+     "src": "METRO",
+     "gia": 6556753153
+    },
+    {
+     "src": "PHULAM",
+     "gia": 6556753153
+    }
+   ]
   },
   "TD5-55": {
    "src": "FUTUREHOMES",
@@ -3001,7 +3035,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7067439776
-   }
+   },
+   "offers": [
+    {
+     "src": "METRO",
+     "gia": 7067439776
+    },
+    {
+     "src": "PHULAM",
+     "gia": 7067439776
+    }
+   ]
   },
   "TD9-08": {
    "src": "VISION",
@@ -3053,6 +3097,18 @@
    "dt": 60.0,
    "dtxd": 247.4,
    "tcbg": "Giãn xây"
+  },
+  "TD9-25": {
+   "src": "QUEENLAND",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "dtxd": 245.9,
+   "tcbg": "Giãn xây",
+   "gia": 7046564797,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7046564797
+   }
   },
   "TD9-33": {
    "src": "PHUGIA",
@@ -3133,6 +3189,19 @@
     "tttd": 9593345047
    }
   },
+  "DLTH-119": {
+   "src": "AURA",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 291.5,
+   "tcbg": "Giãn xây",
+   "huong": "BẮC",
+   "gia": 9593345047,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9593345047
+   }
+  },
   "DLTH-123": {
    "src": "PHUGIA",
    "loai": "Shophouse",
@@ -3146,6 +3215,19 @@
     "tttd": 13269872939,
     "chua_vat": 12325656537,
     "vat": 944216402
+   }
+  },
+  "DLTH-37": {
+   "src": "AURA",
+   "loai": "Shophouse",
+   "dt": 200.4,
+   "dtxd": 616.3,
+   "tcbg": "Xây thô",
+   "huong": "ĐÔNG BẮC",
+   "gia": 26056450320,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 26056450320
    }
   },
   "HT-58": {
@@ -3252,11 +3334,22 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "NAM",
    "gia": 7110924713,
    "chua_kpbt": true,
    "bg": {
     "tttd": 7110924713
-   }
+   },
+   "offers": [
+    {
+     "src": "VICTORY",
+     "gia": 7110924713
+    },
+    {
+     "src": "AURA",
+     "gia": 7222060503
+    }
+   ]
   },
   "HT3-88": {
    "src": "PHUGIA",
@@ -3303,6 +3396,19 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7785684937
+   }
+  },
+  "HT4-55": {
+   "src": "AURA",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 243.4,
+   "tcbg": "Xây thô",
+   "huong": "BẮC",
+   "gia": 10536709091,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 10536709091
    }
   },
   "HT5-37": {
@@ -3846,6 +3952,20 @@
      "gia": 8681018952
     }
    ]
+  },
+  "HT6-58": {
+   "src": "PHULAM",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 290.4,
+   "tcbg": "Xây thô",
+   "gia": 8696048937,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8696048937,
+    "chua_vat": 8071058413,
+    "vat": 624990524
+   }
   },
   "HT7-18": {
    "src": "TANLONG",
@@ -4468,6 +4588,67 @@
    "tu": 1
   },
   {
+   "ten": "HT6-6x",
+   "lo": [
+    "HT6-64",
+    "HT6-66"
+   ],
+   "src": "QUEENLAND",
+   "tcbg": "Xây thô",
+   "dt": "72",
+   "dtxd": "290,4",
+   "gia": 8445549189,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1
+  },
+  {
+   "ten": "HT2-8x",
+   "lo": [
+    "HT2-80",
+    "HT2-83",
+    "HT2-85"
+   ],
+   "src": "QUEENLAND",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 6921460805,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1
+  },
+  {
+   "ten": "HT3-1x",
+   "lo": [
+    "HT3-10",
+    "HT3-19"
+   ],
+   "src": "QUEENLAND",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 6867185860,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1
+  },
+  {
+   "ten": "HT3-3x",
+   "lo": [
+    "HT3-31",
+    "HT3-37"
+   ],
+   "src": "QUEENLAND",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "233,7",
+   "gia": 6888060839,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1
+  },
+  {
    "ten": "LV3-1x",
    "lo": [
     "LV3-10",
@@ -4760,6 +4941,150 @@
    "n": 1,
    "tu": 1,
    "doan": 1
+  },
+  {
+   "ten": "TD5-1x",
+   "lo": [
+    "TD5-19"
+   ],
+   "src": "DATVIETPRO",
+   "tcbg": "Giãn xây",
+   "dt": "90,1",
+   "dtxd": "234,7",
+   "gia": 8592269551,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "HT6-3x",
+   "lo": [
+    "HT6-30",
+    "HT6-36"
+   ],
+   "src": "DATVIETPRO",
+   "tcbg": "Xây thô",
+   "dt": "72",
+   "dtxd": "280,1",
+   "gia": 8607497927,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "DLTH-7x",
+   "lo": [
+    "DLTH-79"
+   ],
+   "src": "DATVIETPRO",
+   "tcbg": "Xây thô",
+   "dt": "153,9",
+   "dtxd": "532,3",
+   "gia": 20600470625,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD10-6x",
+   "lo": [
+    "TD10-60",
+    "TD10-62",
+    "TD10-68"
+   ],
+   "src": "DATVIETPRO",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "247,4",
+   "gia": 7512000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT4-0x",
+   "lo": [
+    "HT4-04"
+   ],
+   "src": "PHULAM",
+   "tcbg": "Xây thô",
+   "dt": "103,3",
+   "dtxd": "",
+   "gia": 13123280135,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT3-7x",
+   "lo": [
+    "HT3-70",
+    "HT3-71",
+    "HT3-72",
+    "HT3-73",
+    "HT3-75",
+    "HT3-77",
+    "HT3-78",
+    "HT3-79"
+   ],
+   "src": "PHULAM",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "",
+   "gia": 7004960721,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV1-0x",
+   "lo": [
+    "LV1-01",
+    "LV1-02",
+    "LV1-03",
+    "LV1-04",
+    "LV1-05",
+    "LV1-06",
+    "LV1-07",
+    "LV1-08",
+    "LV1-09"
+   ],
+   "src": "PHULAM",
+   "tcbg": "Giãn xây",
+   "dt": "162",
+   "dtxd": "",
+   "gia": 16394000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT4-0x",
+   "lo": [
+    "HT4-02"
+   ],
+   "src": "PHULAM",
+   "tcbg": "Xây thô",
+   "dt": "118,7",
+   "dtxd": "",
+   "gia": 14851186735,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
   },
   {
    "ten": "TD10-7x",
