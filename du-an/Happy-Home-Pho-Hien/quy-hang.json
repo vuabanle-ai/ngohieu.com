@@ -1,5 +1,5 @@
 {
- "updated": "07:17 30/12/2026",
+ "updated": "08:26 30/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -307,7 +307,6 @@
    "NSL",
    "NSLQC",
    "RM",
-   "SSM",
    "THP",
    "VHS",
    "VIC"
@@ -1396,7 +1395,6 @@
     "MG",
     "NSL",
     "RM",
-    "SSM",
     "VIC"
    ],
    "boi_do": [
