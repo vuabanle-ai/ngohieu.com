@@ -555,5 +555,5 @@
 
 ## Mục "Hình ảnh" phối cảnh các khu Ecopark (29/12/2026)
 - Làm giống boutique/#hinh-anh: ảnh ≤10MB từ Drive CĐT ("1. ECOPARK HƯNG YÊN"), xử lý PIL thành 2400px (long side) + bản nhỏ 640×360 webp để ở <khu>/pc/, khung xem (#pcXem) appendChild sang body, bỏ ảnh có logo đại lý/số điện thoại/người rõ mặt. bo-cuc.js tự thêm mục "Hình ảnh" vào thanh mục.
-- ĐÃ CÓ: Swanlake Boutique; Thủy Tiên (29/12: 6 ảnh phối cảnh + nội thất từ TRUNG TẦNG/THỦY TIÊN/ẢNH PHỐI CẢNH, owner Titan: toan-canh, tren-cao, mat-dung, sanh, phong-ngu, phong-an).
-- CHƯA: Landmark, Onsen, Sky Forest, Haven Park, Sky Oasis, Sol Forest, Meraki (CAO TẦNG/<khu>/HÌNH ẢNH hoặc PHỐI CẢNH). Mỗi lượt 1–2 khu.
+- ĐÃ CÓ: Swanlake Boutique; Thủy Tiên (29/12: TRUNG TẦNG/THỦY TIÊN/ẢNH PHỐI CẢNH); The Landmark (30/12: 6 ảnh từ CAO TẦNG/THE LANDMARK/HÌNH ẢNH DỰ ÁN, owner Titan: toan-canh (1-82), pho (1-83), quang-truong, onsen (1-84), vuon-nhat (210723_LANDMARK_V06), khoang-nong (ECO-39, đã cắt dải chú thích CĐT dưới đáy); bỏ TheLandmark-KhoangNong vì có người mẫu rõ mặt).
+- CHƯA: Onsen, Sky Forest, Haven Park, Sky Oasis, Sol Forest, Meraki (CAO TẦNG/<khu>/HÌNH ẢNH hoặc PHỐI CẢNH). Mỗi lượt 1–2 khu. Nhiều ảnh phối cảnh nội thất/sảnh của Landmark (SanhDaiYen, ThuVien) là PNG > 12 MB connector không tải được.
