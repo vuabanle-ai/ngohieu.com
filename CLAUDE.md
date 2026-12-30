@@ -648,4 +648,5 @@
 
 ## Trang chủ: hàng nút lọc gọn (anh Hiếu yêu cầu 31/12/2026)
 - Hàng nút dưới ô tìm (`.qs .h2`): Tất cả, Thấp tầng, Cao tầng, Dự án yêu thích (`f=tim`, lọc theo trái tim đã bấm, `timCo` + sự kiện `nh-tim` của assets/tim-du-an.js), rồi Bài đăng cho sales, Tin tức (`.lk`, viền đỏ, nhảy xuống mục trên trang chủ). Đã bỏ nút "Có sa bàn 3D", "HOT" và chữ "Dự án" phía trên "Dự án nổi bật"; "Xem tất cả dự án ›" là dòng chữ đỏ cùng hàng tiêu đề.
+- Trang /du-an/ cũng vậy (anh Hiếu đồng ý 31/12/2026): Tất cả, Thấp tầng, Cao tầng, Dự án yêu thích, Chuyển nhượng; link `/du-an/?f=tim` mở sẵn bộ lọc yêu thích.
 - Điện thoại: 6 nút phải gọn trong 2 hàng (đo ở 360 và 393 px); máy tính, iPad một hàng. Ô tìm, ô chọn cao 42 px. Thêm nút thì đo lại.
