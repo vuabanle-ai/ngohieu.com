@@ -223,6 +223,69 @@ def kich_thuoc(a, lo):
             if goc <= -89: goc += 180
             nh.append((ra[g[a0]][0], *((q[a0] if ra[g[0]][8] else p) + n * 1.75), goc))
     return nh, len(ra), hut
+def loc_trung(nhan, tranh=()):
+    """Mỗi đoạn dãy (các lô liền nhau, cùng đường) mỗi kích thước chỉ ghi MỘT ô (anh Hiếu yêu cầu 30/12/2026); dãy có hai mặt đường chỉ ghi một mặt;
+    chiều sâu lệch dưới 0,6 m coi như cùng kích thước. Dãy dài thì nhắc lại cách khoảng 170 m. tranh: điểm (mét) không được đè (số vỉa hè CĐT in)."""
+    from shapely.geometry import Polygon, Point
+    from shapely.strtree import STRtree
+    LL = [l for l in LO if l[0]]; Q = [Polygon(l[2]).buffer(0) for l in LL]; T = STRtree(Q); cha = list(range(len(LL)))
+    def tim(i):
+        while cha[i] != i: cha[i] = cha[cha[i]]; i = cha[i]
+        return i
+    for i, q in enumerate(Q):
+        for j in T.query(q.buffer(1.8)):
+            if j > i and Q[j].distance(q) < 1.8: cha[tim(j)] = tim(i)
+    def sat(x, y): j = T.nearest(Point(x, y)); return int(j)
+    def rong(t, g):   # bề rộng ô (m): khoảng 1,15 m mỗi chữ
+        return .6 + 1.13 * len(t)
+    def dung(x, y, t, g):
+        c, s = np.cos(np.radians(g)), np.sin(np.radians(g)); w = rong(t, g) / 2
+        for a, b, r in [(*p[:2], p[2] if len(p) > 2 else 1.2) for p in tranh]:
+            u, v = (a - x) * c + (b - y) * s, -(a - x) * s + (b - y) * c
+            if abs(u) < w + r and abs(v) < 1.1 + 1.2: return True
+        return False
+    hang = {}
+    for t, x, y, g in nhan:
+        j = sat(x, y); l = LL[j]; e = np.array([x, y]) - np.array(Q[j].centroid.coords[0]); so = t.replace('MT ', '').rstrip('m').replace(',', '.').split('x'); so = [float(v) for v in so] + [0] * (2 - len(so))
+        hang.setdefault((tim(j), l[0].rsplit('-', 1)[0]), []).append(dict(t=t, x=x, y=y, g=g, j=j, e=e / np.hypot(*e), r=so[0], s=so[1]))
+    ra = []; giong = lambda a, b: abs(a['r'] - b['r']) < (.06 if a['s'] and b['s'] else .16 if a['s'] or b['s'] else .25) and (not a['s'] or not b['s'] or abs(a['s'] - b['s']) < .6)
+    lo_hang = {}
+    for i, l in enumerate(LL): lo_hang.setdefault((tim(i), l[0].rsplit('-', 1)[0]), []).append(Q[i].centroid.coords[0])
+    for k0, ds in hang.items():
+        C = np.array(lo_hang[k0]); e0 = np.linalg.svd(C - C.mean(0))[2][1] if len(C) > 2 else ds[0]['e']; mat = [[q for q in ds if q['e'] @ e0 >= 0], [q for q in ds if q['e'] @ e0 < 0]]
+        if not mat[0]: mat.reverse()
+        def loai(m):
+            k = []
+            for q in m:
+                if not any(giong(q, z) for z in k): k.append(q)
+            return len(k)
+        def thoang(m):   # đường càng hẹp càng ưu tiên: mặt sau, tránh ô giá dán ở mặt trước
+            return np.median([min([d for d in range(8, 60, 2) if any(Q[i].contains(Point(q['x'] + q['e'][0] * d, q['y'] + q['e'][1] * d)) for i in T.query(Point(q['x'] + q['e'][0] * d, q['y'] + q['e'][1] * d)))] or [60]) for q in m])
+        if mat[1]: mat.sort(key=lambda m: (-loai(m), thoang(m)))
+        nhom = []
+        for k, m in enumerate(mat):
+            for q in sorted(m, key=lambda q: -q['s']):
+                n = next((n for n in nhom if giong(q, n[0])), None)
+                if n is None: nhom.append([q]); q['mat'] = k
+                elif n[0]['mat'] == k: q['mat'] = k; n.append(q)
+        P = np.array([[q['x'], q['y']] for q in ds]); tam = P.mean(0); u = np.linalg.svd(P - tam)[2][0] if len(P) > 1 else np.array([1., 0])
+        for n in nhom:
+            f = np.array([(np.array([q['x'], q['y']]) - tam) @ u for q in n]); m = max(1, int(round(np.ptp(f) / 170))); lay = set()
+            for k in range(m):
+                dich = f.min() + np.ptp(f) * (k + .5) / m; lay.add(min(range(len(n)), key=lambda i: abs(f[i] - dich) + 30 * dung(n[i]['x'], n[i]['y'], n[i]['t'], n[i]['g']) + 60 * any(np.hypot(z[1] - n[i]['x'], z[2] - n[i]['y']) < (rong(z[0], 0) + rong(n[i]['t'], 0)) / 2 + .3 for z in ra)))
+            cach = []   # cùng kích thước thì cách nhau ít nhất 110 m
+            for i in sorted(lay, key=lambda i: f[i]):
+                if not cach or f[i] - cach[-1] > 110: cach.append(f[i])
+            for i in [i for i in lay if f[i] in cach]:
+                q = n[i]; x, y = q['x'], q['y']
+                de = lambda a: any(np.hypot(z[1] - a[0], z[2] - a[1]) < (rong(z[0], 0) + rong(q['t'], 0)) / 2 + .2 and abs((z[3] - q['g'] + 90) % 180 - 90) < 40 for z in ra)
+                if de((x, y)) or dung(x, y, q['t'], q['g']):
+                    b = np.array([-q['e'][1], q['e'][0]]); c = np.radians(q['g']); b = max((np.array([np.cos(c), np.sin(c)]), np.array([-np.sin(c), np.cos(c)])), key=lambda v: abs(v @ b))
+                    for z in (v * s for v in np.arange(.5, 14, .5) for s in (1, -1)):
+                        a = b * z + [x, y]; j = sat(*a)
+                        if tim(j) == tim(q['j']) and abs((LL[j][4] or 0) - (LL[q['j']][4] or 0)) < 1 and LL[j][0].rsplit('-', 1)[0] == LL[q['j']][0].rsplit('-', 1)[0] and not de(a) and not dung(*a, q['t'], q['g']): x, y = a; break
+                ra.append((q['t'], float(x), float(y), q['g']))
+    return ra
 class Ve:
     """Ghép đường kem + kích thước lô dưới lớp nét vẽ của CĐT. to_px: mét -> px phối cảnh để bám lòng đường."""
     def __init__(self, phoi_canh, to_px, dai_lo=None):
@@ -277,7 +340,7 @@ class Ve:
             k = .95 if l['d'] else 0; self.dan(ra, self.tam_chu(l['m'], (30, 40, 190), 1), *(np.array([x, y]) - n * k), l['g'], 2., mx, mz, s)
             if l['d']: self.dan(ra, self.tam_chu(f"{l['d']:.1f}m²", (40, 36, 34)), *(np.array([x, y]) + n * k), l['g'], 1.8, mx, mz, s)
         for t, x, y, g, cao in TEN: self.dan(ra, self.tam_chu(t, DO if cao > 6 else CHU), x, y, g, cao, mx, mz, s)
-        for t, x, y, g in CT['nhan']: self.dan(ra, self.pill(t), x, y, g, 2.2, mx, mz, s)
+        for t, x, y, g in self.nhan: self.dan(ra, self.pill(t), x, y, g, 2.2, mx, mz, s)
         for x, y, g, chu in BIEN:
             co, si = np.cos(np.radians(g)), np.sin(np.radians(g)); R = np.array([[co, -si], [si, co]])
             cv2.fillPoly(ra, [q(np.array([(-46, -15), (46, -15), (46, 15), (-46, 15)]) @ R.T + [x, y])], (221, 79, 40), cv2.LINE_AA, 4)

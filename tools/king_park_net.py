@@ -98,7 +98,11 @@ for _b in _d[0].get_text('dict')['blocks']:
         if _l['spans'][0]['size'] < 16 or _l['spans'][0]['size'] > 20: continue
         u = np.array(_l['dir']); v = np.array([-u[1], u[0]]); r = _l['bbox']; g4 = np.array([[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]]); m = g4.mean(0); hs = _l['spans'][0]['size'] * .95
         L4 = (max((g4 - m) @ u) - hs * abs(u[0] * u[1])) * 1.06; _dl.append([(_iv @ (m + u * a * L4 + v * b * hs - _R2[0])).tolist() for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-VE = KD.Ve(_q, _tp, _dl); print('đại lộ', len(_dl)); print('kích thước lô: khớp', VE.khop, 'lô,', len(VE.nhan), 'nhãn, bỏ trống', len(VE.hut)); del _d, _q
+# số bề rộng vỉa hè (xanh lá) CĐT in trong bản vẽ Thời Đại, Hưng Thịnh: ô kích thước không được đè lên
+_g = np.array([mb_pt(0, 0), mb_pt(1000, 0), mb_pt(0, 1000)]); _iw = np.linalg.inv(np.array([_g[1] - _g[0], _g[2] - _g[0]]).T / 1000); _xh = []
+for _b in fitz.open(sys.argv[1])[0].get_drawings():
+    if _b.get('fill') and tuple(round(v, 2) for v in _b['fill']) == (.35, 1, 0): _c = _b['rect']; _xh.append((*(_iw @ (np.array([(_c.x0 + _c.x1) / 2, (_c.y0 + _c.y1) / 2]) - _g[0])).tolist(), float(max(_c.width, _c.height) * abs(_iw[0, 0]) / 2)))
+VE = KD.Ve(_q, _tp, _dl); _n0 = len(VE.nhan); VE.nhan = KD.loc_trung(VE.nhan, _xh); print('ô kích thước:', _n0, '->', len(VE.nhan)); print('đại lộ', len(_dl)); print('kích thước lô: khớp', VE.khop, 'lô,', len(VE.nhan), 'nhãn, bỏ trống', len(VE.hut)); del _d, _q
 LOP = [  # tên, pdf, hàm, px/m, khung mét [x0, z0, x1, z1]
     ('mb', sys.argv[1], mb_pt, 16, [X0, Z0, X0 + MW, Z0 + MH]),
     ('tmb', sys.argv[2], tmb_pt, 10, [0, 0, W, H]),
