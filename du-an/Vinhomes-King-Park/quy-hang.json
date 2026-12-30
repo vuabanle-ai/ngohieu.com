@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "08:52 30/12/2026",
+ "updated": "09:07 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -2703,6 +2703,14 @@
    "dtxd": 284.1,
    "tcbg": "Giãn xây",
    "huong": "Đông Nam"
+  },
+  "TD7-20": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 278.2,
+   "tcbg": "Giãn xây",
+   "huong": "Nam"
   },
   "TD7-26": {
    "src": "VISION",
