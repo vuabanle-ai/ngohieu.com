@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:03 30/12/2026",
+ "updated": "11:12 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1529,22 +1529,6 @@
      "gia": 9060000000
     }
    ]
-  },
-  "HT5-51": {
-   "src": "PHUGIA",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 289.9,
-   "tcbg": "Xây thô",
-   "huong": "Tây Nam"
-  },
-  "HT5-53": {
-   "src": "PHUGIA",
-   "loai": "Shophouse",
-   "dt": 108.0,
-   "dtxd": 289.9,
-   "tcbg": "Xây thô",
-   "huong": "Tây Nam"
   },
   "HT5-57": {
    "src": "DATVIET",
@@ -3142,6 +3126,22 @@
    "bg": {
     "tttd": 11971000000
    }
+  },
+  "HT5-51": {
+   "src": "PHUGIA",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 289.9,
+   "tcbg": "Xây thô",
+   "huong": "Tây Nam"
+  },
+  "HT5-53": {
+   "src": "PHUGIA",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 289.9,
+   "tcbg": "Xây thô",
+   "huong": "Tây Nam"
   },
   "LV3-05": {
    "src": "VICTORY",
