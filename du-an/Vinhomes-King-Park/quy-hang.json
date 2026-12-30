@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:44 30/12/2026",
+ "updated": "09:58 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -27,21 +27,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 13269872939
-   }
-  },
-  "DLTH-123": {
-   "src": "PHUGIA",
-   "loai": "Shophouse",
-   "dt": 114.0,
-   "dtxd": 302.8,
-   "tcbg": "Giãn xây",
-   "huong": "Tây Bắc",
-   "gia": 13269872939,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 13269872939,
-    "chua_vat": 12325656537,
-    "vat": 944216402
    }
   },
   "DLTH-135": {
@@ -1328,31 +1313,6 @@
     }
    ]
   },
-  "HT3-88": {
-   "src": "PHUGIA",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "huong": "Đông Nam",
-   "gia": 7103000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7103000000,
-    "chua_vat": 6595238876,
-    "vat": 507761124
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": null
-    },
-    {
-     "src": "JOYHOMES",
-     "gia": 7103000000
-    }
-   ]
-  },
   "HT3-90": {
    "src": "VHS",
    "loai": "Liền kề",
@@ -2587,22 +2547,6 @@
     "vat": 469488672
    }
   },
-  "TD6-44": {
-   "src": "PHUGIA",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "huong": "Đông Nam"
-  },
-  "TD6-46": {
-   "src": "PHUGIA",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "huong": "Đông Nam"
-  },
   "TD6-48": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -2763,14 +2707,6 @@
      "gia": null
     }
    ]
-  },
-  "TD7-39": {
-   "src": "PHUGIA",
-   "loai": "Liền kề",
-   "dt": 90.0,
-   "dtxd": 234.7,
-   "tcbg": "Giãn xây",
-   "huong": "Tây Bắc"
   },
   "TD7-45": {
    "src": "PHUGIA",
@@ -2940,14 +2876,6 @@
    "dtxd": 247.4,
    "tcbg": "Giãn xây"
   },
-  "TD9-15": {
-   "src": "PHUGIA",
-   "loai": "Shophouse",
-   "dt": 96.0,
-   "dtxd": 254.0,
-   "tcbg": "Giãn xây",
-   "huong": "Tây Nam"
-  },
   "TD9-33": {
    "src": "PHUGIA",
    "loai": "Shophouse",
@@ -3025,6 +2953,21 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9593345047
+   }
+  },
+  "DLTH-123": {
+   "src": "PHUGIA",
+   "loai": "Shophouse",
+   "dt": 114.0,
+   "dtxd": 302.8,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Bắc",
+   "gia": 13269872939,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 13269872939,
+    "chua_vat": 12325656537,
+    "vat": 944216402
    }
   },
   "HT-58": {
@@ -3136,6 +3079,14 @@
    "bg": {
     "tttd": 7110924713
    }
+  },
+  "HT3-88": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 243.9,
+   "tcbg": "Xây thô",
+   "huong": "Đông Nam"
   },
   "HT4-01": {
    "src": "VICTORY",
@@ -3307,6 +3258,22 @@
     "tttd": 6560000000
    }
   },
+  "TD6-44": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "huong": "Đông Nam"
+  },
+  "TD6-46": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "huong": "Đông Nam"
+  },
   "TD7-13": {
    "src": "VICTORY",
    "loai": "Liền kề",
@@ -3330,6 +3297,22 @@
    "bg": {
     "tttd": 6560000000
    }
+  },
+  "TD7-39": {
+   "src": "PHUGIA",
+   "loai": "Liền kề",
+   "dt": 90.0,
+   "dtxd": 234.7,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Bắc"
+  },
+  "TD9-15": {
+   "src": "PHUGIA",
+   "loai": "Shophouse",
+   "dt": 96.0,
+   "dtxd": 254.0,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Nam"
   },
   "TD9-69": {
    "src": "VICTORY",
