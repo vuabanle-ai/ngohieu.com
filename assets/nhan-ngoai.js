@@ -4,6 +4,7 @@
 //      N.xep(p => [xManHinh, yManHinh]);                              // gọi sau mỗi lần vẽ
 //      Thu nhỏ bản đồ thì nhãn, đường gióng, khoảng cách tới tòa tự nhỏ theo trên MỌI trang (anh Hiếu 23/12/2026): đủ cỡ khi mặt bằng tầng chiếm hơn một phần ba màn hình,
 //      nhỏ nhất 20% (nhoNhat). thuNho: số px bề rộng một căn để nhãn đủ cỡ, chỉ khai khi muốn tự đặt mốc. CSS trang phải dùng calc(…*var(--nn,1))
+//      Trang nhiều căn, rối mắt: khai window.NN_NHO = rộng => hệ số (> 1) để nhãn nhỏ hơn lúc mới mở tầng, phóng gần thì to dần lên đủ cỡ (xem Lumiere-Spring-Bay, anh Hiếu 30/12/2026)
 // 2) Mặt bằng 2D: <script src="/assets/nhan-ngoai.js" data-phang="#plan"></script>
 //      tự nhận khối có svg (polygon/path) và nhãn .lb hoặc <text> nằm giữa căn, rồi đẩy nhãn ra ngoài.
 (() => {
@@ -91,7 +92,7 @@
       doLai() { for (const t of T) t.ds.forEach(do2) },
       xep(chieu) { if (!T.length || !khung.clientWidth) return; { const S = T[0].S, c0 = typeof chieu === 'function' ? chieu : chieu[0], m = [(S.b[0] + S.b[2]) / 2, (S.b[1] + S.b[3]) / 2], a = c0(m), b = c0([m[0] + S.c, m[1]]), d = c0([m[0], m[1] + S.c]);
         if (a && b && d) { const B = T.reduce((q, t) => [Math.min(q[0], t.S.b[0]), Math.min(q[1], t.S.b[1]), Math.max(q[2], t.S.b[2]), Math.max(q[3], t.S.b[3])], [1e9, 1e9, -1e9, -1e9]), rx = khung.clientWidth, ry = khung.clientHeight, dai = Math.max(B[2] - B[0], B[3] - B[1]), ngan = Math.min(B[2] - B[0], B[3] - B[1]), moc = thuNho || S.c * .36 * Math.min(Math.max(rx, ry) / dai, Math.min(rx, ry) / ngan);
-          const k = Math.round(Math.min(1, Math.max(nhoNhat, (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(d[0] - a[0], d[1] - a[1])) / 2 / moc)) * 20) / 20; if (k !== kCo) { kCo = k; khung.style.setProperty('--nn', k); chuaDo = true } } }
+          const k = Math.round(Math.min(1, Math.max(nhoNhat, (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(d[0] - a[0], d[1] - a[1])) / 2 / (moc * (window.NN_NHO?.(rx) || 1)))) * 20) / 20; if (k !== kCo) { kCo = k; khung.style.setProperty('--nn', k); chuaDo = true } } }
         if (!T[0].ds[0].w || chuaDo) { chuaDo = false; for (const t of T) t.ds.forEach(do2) } cu = chieu; docVat(); const w = khung.clientWidth, h = khung.clientHeight, v = vat.slice(); for (const t of T) { const c = typeof chieu === 'function' ? chieu : chieu[T.indexOf(t)]; xepNhan(t.ds, t.S, c, { w, h, vat: v, xa, le, co: kCo }); for (const u of t.ds) { if (u.r) { const W = u.r[2] ? u.w2 : u.w, H = u.r[2] ? u.h2 : u.h; v.push([u.r[0] - W / 2 - le, u.r[1] - H / 2 - le, u.r[0] + W / 2 + le, u.r[1] + H / 2 + le]) } dat1(u) } } veToi() },
       tai(x, y) { for (const t of T) for (const u of t.ds) if (u.r && Math.abs(x - u.r[0]) < (u.r[2] ? u.w2 : u.w) / 2 + 4 && Math.abs(y - u.r[1]) < (u.r[2] ? u.h2 : u.h) / 2 + 4) return u.ma; return null },   // mã căn của nhãn tại điểm bấm
       get thieu() { return T.flatMap(t => t.ds.filter(u => !u.r).map(u => u.ten)) }

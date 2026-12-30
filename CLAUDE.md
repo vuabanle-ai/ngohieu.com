@@ -599,3 +599,4 @@
 - Hướng ban công tính từ góc đặt tòa, khớp mũi tên Bắc trên bản vẽ; bảng hàng đại lý ghi cánh trên tòa Vida là Tây Bắc, bản vẽ chủ đầu tư là Bắc: theo bản vẽ. Căn góc gãy 12, 12A (và mã tương ứng tầng trên) không ghi hướng.
 - Ảnh phối cảnh trong Drive in logo đại lý ở dải trên: đã cắt bỏ. Lấy thêm ảnh thì cắt khoảng 13 – 15% phía trên. Mặt tiền `mat-tien.webp` cắt từ "Ảnh phối cảnh.jpg" (tòa Fira).
 - Ảnh bóc mái `pc/bm-*`, nội thất `pc/nt-*`, tiện ích trong nhà `pc/ti-*` (30/12/2026): đã cắt dải trên, che ô logo đại lý trên nền trơn của ảnh bóc mái. Còn 39 ảnh nhà mẫu thực tế trong Drive chưa dùng.
+- Nhãn căn nhỏ hơn trên điện thoại (anh Hiếu yêu cầu 30/12/2026, "ô thông tin nhỏ lại cho đỡ rối mắt"): `window.NN_NHO` trong index.html, phóng gần thì nhãn to dần lên đủ cỡ. Trang khác muốn vậy thì khai cùng dòng này và nạp nhan-ngoai.js?v=12 trở lên.
