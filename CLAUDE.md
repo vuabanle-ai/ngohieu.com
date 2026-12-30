@@ -371,7 +371,7 @@
 
 ## Thanh tên tòa nằm Ở TRÊN ở mọi sa bàn chung cư (anh Hiếu yêu cầu 31/12/2026)
 - `#toaNut` (Cả dự án, từng tòa, Cả khu…) đặt ngay dưới tiêu đề, bên phải cột tầng; thanh lọc căn tự xuống hàng dưới. Làm chung trong assets/trang-cc.js (CSS từ 701 px, `--tn-top` do `datTn` tính theo đáy `header.top`), trang mới không phải khai gì. KHÔNG đặt thanh tòa ở đáy sa bàn nữa; `#nenBtn`, `.chu` về sát đáy 12 px. Điện thoại giữ ô chọn tòa của gon-dt.js.
-- Masteri Lakeside tiêu đề cao hơn nên ở iPad ngang thanh lọc thu thành nút "Lọc căn". Sa bàn chung cư tự viết (không dùng trang-cc.js: Essence Peak, Prime Hills, Capital Square, Maison Privée, Gamuda, The CityOn, Grand Coast, Ocean Crest…) CHƯA đổi.
+- Masteri Lakeside tiêu đề cao hơn nên ở iPad ngang thanh lọc thu thành nút "Lọc căn". Sa bàn chung cư tự viết (31/12/2026): Lumière Essence Peak (`#ct` trong sa-ban.css) và The CityOn (`#g3 .kv` trong index.html) đã đưa lên trên; iPad dọc (701 – 1000 px) thanh nằm hàng riêng để thanh lọc không bị thu. Prime Hills, Capital Square, Grand Coast, Ocean Crest vốn đã ở trên; Maison Privée, Gamuda chọn tòa ở cột trái. Sa bàn tự viết mới cũng đặt thanh tòa ở trên.
 
 ## Cột chọn tầng luôn ở bên TRÁI sa bàn (anh Hiếu yêu cầu 23/12/2026)
 - Mọi sa bàn chung cư: thanh tầng (cột số tầng, nút tòa) đặt sát mép trái, các khung khác bên trái (tên tầng, chú thích, thẻ căn) dời sang phải cột. Trang cũ dùng khối `<style id="tang-trai">` trước `</head>`; trang mới làm bên trái ngay từ đầu (trang-cc.js đã bên trái).
