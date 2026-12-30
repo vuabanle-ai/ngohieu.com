@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:17 30/12/2026",
+ "updated": "10:32 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -4408,6 +4408,24 @@
    "dt": "162",
    "dtxd": "351,4",
    "gia": 17600000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV21-1x",
+   "lo": [
+    "LV21-10",
+    "LV21-12",
+    "LV21-14"
+   ],
+   "src": "METALAND",
+   "tcbg": "Giãn xây",
+   "dt": "294,5",
+   "dtxd": "551,1",
+   "gia": 32170000000,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
