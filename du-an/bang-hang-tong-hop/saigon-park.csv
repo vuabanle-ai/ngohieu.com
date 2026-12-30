@@ -138,7 +138,6 @@ AS80-03,Còn hàng,Liền kề,,60,189.60,Giãn xây,,6816062810,Đông Tây Lan
 AS80-05,Còn hàng,Liền kề,,60,185.4,Giãn xây,,6775858661,Ngọc Phương Đông,Độc quyền Ngọc Phương Đông,
 AS80-07,Còn hàng,Liền kề,,60,188.3,Giãn xây,,6717693209,KHP,,
 AS80-13,Còn hàng,Liền kề xẻ khe,,96,190.9,Giãn xây,TÂY NAM,8531792531,Minh Minh,Độc quyền Minh Minh,
-AS80-22,Còn hàng,Liền kề,,50,148.1,Giãn xây,,5949120295,"KHP, Novasky, QTC, VSR",,
 AS80-27,Còn hàng,Liền kề,,96,190.9,Giãn xây,,8933431216,KHP,,
 AS80-32,Còn hàng,Liền kề,,50,150.2,Giãn xây,Đông Bắc,5810274748,KHP,,
 AS80-37,Còn hàng,Liền kề,,60,185.4,Giãn xây,,7015572468,Mega Realty,,
@@ -153,8 +152,6 @@ AS82-36,Còn hàng,Liền kề,,50,144.2,Giãn xây,,5871253472,KHP,,
 AS82-44,Còn hàng,Liền kề,,80,144.1,Giãn xây,,7680222537,"KHP, QTC",,
 AS82-51,Còn hàng,Liền kề,,60,184.1,Giãn xây,Tây Nam,7194899373,VSR,Độc quyền VSR,
 AS83-17,Còn hàng,Liền kề,,60,190.1,Giãn xây,,7060562827,Ngọc Phương Đông,Độc quyền Ngọc Phương Đông,
-AS83-18,Còn hàng,Liền kề,,50,150.1,Giãn xây,,5968265129,"KHP, Novasky, QTC, VSR",,
-AS83-20,Còn hàng,Liền kề,,50,144.2,Giãn xây,,5831786793,"KHP, Novasky, QTC, VSR",,
 AS83-23,Còn hàng,Liền kề,,60,184.2,Giãn xây,,6820535357,KHP,,
 AS83-28,Còn hàng,Liền kề,,80,144.2,Giãn xây,Tây Nam,7464677933,"KHP, VSR",Độc quyền VSR,
 AS83-30,Còn hàng,Liền kề,,80,144.2,Giãn xây,,7365446229,KHP,,
@@ -687,6 +684,7 @@ AS80-04,Đã bán,Liền kề,,50,150.2,Giãn xây,,6045219752,,đại lý bôi 
 AS80-11,Đã bán,Liền kề,,60,189.6,Giãn xây,,6816062810,,đại lý bôi đỏ / ghi đã bán: Minh Minh,16/12/2026
 AS80-18,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 AS80-20,Đã bán,Liền kề,,50,145.8,Giãn xây,,6264068766,,"đại lý bôi đỏ / ghi đã bán: BAM Group, VNR",16/12/2026
+AS80-22,Đã bán,Liền kề,,50,148.1,Giãn xây,,5949120295,,đại lý bôi đỏ / ghi đã bán: VSR,30/12/2026
 AS80-26,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 AS80-34,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 AS80-40,Đã bán,Liền kề,,50,150.2,Giãn xây,,6305395766,,đại lý bôi đỏ / ghi đã bán: VNR,16/12/2026
@@ -723,6 +721,8 @@ AS83-01,Đã bán,Liền kề,,87.1,271.6,Giãn xây,,12408778466,,đại lý b�
 AS83-02,Đã bán,Liền kề,,71.5,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 AS83-07,Đã bán,Liền kề,,60,184.2,Giãn xây,,7135352394,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 AS83-15,Đã bán,Liền kề,,96,184.0,Giãn xây,,8328929675,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
+AS83-18,Đã bán,Liền kề,,50,150.1,Giãn xây,,5968265129,,đại lý bôi đỏ / ghi đã bán: QTC,30/12/2026
+AS83-20,Đã bán,Liền kề,,50,144.2,Giãn xây,,5911787872,,đại lý bôi đỏ / ghi đã bán: QTC,30/12/2026
 AS83-22,Đã bán,Liền kề,,50,,Giãn xây,,6311733224,,đại lý bôi đỏ / ghi đã bán: BAM Group,16/12/2026
 AS83-24,Đã bán,Liền kề,,50,144.00,Giãn xây,,6162315428,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 AS83-32,Đã bán,Liền kề,,50,150.1,Giãn xây,,5888360526,,"đại lý bôi đỏ / ghi đã bán: Novasky, VSR",16/12/2026

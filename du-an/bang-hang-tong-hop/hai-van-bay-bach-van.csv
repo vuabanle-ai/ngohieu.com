@@ -30,7 +30,6 @@ BV7-19,Còn hàng,Song Lập,,140.0,302.1,Giãn xây 18T,Nam,10680641899,Five St
 BV7-27,Còn hàng,Song lập giá rẻ,,,302.1,GX,,10003113028,Bigstarland,,
 BV7-39,Còn hàng,Song lập,,140.0,302.1,Giãn xây 18T,Nam,11485483807,Newstarland,Độc quyền Newstarland,
 BV8-10,Còn hàng,Song Lập,,140.0,302.1,Giãn xây 18T,Bắc,11009895441,Five Star,Độc quyền Five Star,
-BV8-29,Còn hàng,Song lập,,140.0,302.1,Giãn xây 18T,Nam,10644058193,Newstarland,Độc quyền Newstarland,
 BV8-36,Còn hàng,Song lập,,140.0,302.1,Giãn xây 18T,Bắc,10790393018,Newstarland,Độc quyền Newstarland,
 BV9-12,Còn hàng,Song lập,,140.0,302.1,Giãn xây 18T,Bắc,10790393018,Newstarland,Độc quyền Newstarland,
 BV9-15,Còn hàng,Song Lập,,140.0,302.1,Giãn xây 18T,Nam,10863560428,Five Star,Độc quyền Five Star,
@@ -272,7 +271,6 @@ VU8-62,Còn hàng,LK,,98.0,206.8,Giãn xây 18T,98.0,7420289689,"QTC, Trường 
 ĐLHV-50,Còn hàng,LK,,80.0,242.8,Thô,Đông Nam,8758335693,MICC,,
 ĐLHV-59,Còn hàng,Liền kề,,,234.8,Thô,,8065133147,Bigstarland,,
 ĐLHV-78,Còn hàng,LK GÓC,,144.4,348.5,Thô,ĐN-TN,16816462461,MICC,,
-ĐLHV-90,Còn hàng,LK,,75.0,224.8,Thô,Đông Bắc,8732667616,Mayhomes,,
 ĐLHV-92,Còn hàng,LK,,75.0,226.9,Thô,Đông Bắc,8754410536,MICC,,
 BV12-38,Check hàng,SL,,140.0,296.0,Giãn xây 18T,,,Hợp Long Land (L2),bảng hàng ghi Check admin / CĐT thu hồi,
 BV6-39,Check hàng,SL,,140.0,302.1,Giãn xây 18T,,10838482647,Cali Homes,cần check admin: Cali Homes,
@@ -313,7 +311,6 @@ VU7-60,Check hàng,Liền kề,,63.0,186.2,Giãn xây 18T,Đông Bắc,584400000
 ĐLHV-224,Check hàng,LK,,80.0,244.9,Thô,TÂY BẮC,9452995781,"360Land, Ann Home, Five Star, HD Homes, Home Plus, MGLand, MICC, Mai Việt Land, Newstarland, QTC, SSM, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS; quỹ độc quyền chưa bôi nhưng Roman bôi đỏ",
 ĐLHV-359,Check hàng,Liền Kề,,80.0,242.8,Thô,Đông Nam,,Tân Hương Phát,Độc quyền Tân Hương Phát; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
 ĐLHV-369,Check hàng,LK,,80.0,244.9,Thô,Đông Nam,9164602693,"360Land, HD Homes, Mai Việt Land, Newstarland, QTC, Sao Vàng, Trường Phát (CEN), Tân Hương Phát, VHS, Vietstarland, Vision Realty, Đất Việt","Độc quyền Trường Phát (CEN), VHS, Đất Việt; quỹ độc quyền chưa bôi nhưng Five Star, Roman bôi đỏ",
-ĐLHV-84,Check hàng,Liền kề,,75.2,212.9,Thô,Đông Bắc,8626101197,Newstarland,Độc quyền Newstarland; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
 ĐLHV-94,Check hàng,LK,,75.0,226.9,Thô,Đông Bắc,8754410536,Đất Việt,Độc quyền Đất Việt; quỹ độc quyền chưa bôi nhưng MICC bôi đỏ,
 BV1-09,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,12803008928,BHS Partners,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 BV1-29,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,12732974271,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
@@ -404,6 +401,7 @@ BV8-08,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,11156230265,Mai Việt Land,kh�
 BV8-11,Đã bán,SL,,140.0,302.1,Giãn xây 18T,Nam,10863560428,Roman,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 BV8-15,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,10863560428,QTC,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),29/12/2026
 BV8-18,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,10477002165,BHS Partners,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
+BV8-29,Đã bán,Song lập,,140.0,302.1,Giãn xây 18T,Nam,10644058193,Newstarland,đại lý bôi đỏ / ghi đã bán: Newstarland,30/12/2026
 BV8-43,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,10592172493,BHS Partners,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 BV8-44,Đã bán,SL,,140.0,302.1,Giãn xây 18T,,10522871400,Minh Minh,bôi đỏ/đã bán ở: Minh Minh,
 BV8-50,Đã bán,ĐL,,290.1,603.6,Giãn xây 18T,,33066378196,Đất Việt,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),21/12/2026
@@ -585,5 +583,7 @@ VU8-77,Đã bán,LK,,98.0,206.8,Giãn xây 18T,,,Cali Homes,quỹ đã bán: Cal
 ĐLHV-60,Đã bán,LK,,80.0,234.8,Thô,,,Cali Homes,quỹ đã bán: Cali Homes,
 ĐLHV-62,Đã bán,LK,,120.0,257.0,Thô,,,Cali Homes,quỹ đã bán: Cali Homes,
 ĐLHV-83,Đã bán,LK,,134.4,285.0,Thô,,11975102241,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
+ĐLHV-84,Đã bán,Liền kề,,75.2,212.9,Thô,Đông Bắc,8626101197,Newstarland,đại lý bôi đỏ / ghi đã bán: MICC,30/12/2026
+ĐLHV-90,Đã bán,LK,,75.0,224.8,Thô,Đông Bắc,8732667616,Mayhomes,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),30/12/2026
 ĐLHV-91,Đã bán,LK,,80.0,237.0,Thô,,8425185948,HD Homes,bôi đỏ/đã bán ở: HD Homes,
 ĐLHV-95,Đã bán,LK,,80.0,234.8,Thô,,8366036509,VHS,quỹ đã bán: VHS,
