@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "19:57 30/12/2026",
+ "updated": "21:53 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -3451,28 +3451,6 @@
     "tttd": 7520000000
    }
   },
-  "TD10-76": {
-   "src": "VICTORY",
-   "loai": "Shophouse",
-   "dt": 60.0,
-   "dtxd": 224.0,
-   "tcbg": "Giãn xây",
-   "gia": 7512000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7512000000
-   },
-   "offers": [
-    {
-     "src": "VICTORY",
-     "gia": 7542000000
-    },
-    {
-     "src": "DATVIETPRO",
-     "gia": 7512000000
-    }
-   ]
-  },
   "TD6-05": {
    "src": "VICTORY",
    "loai": "Liền kề",
@@ -3986,6 +3964,18 @@
     "tttd": 10370951360,
     "chua_vat": 9648883438,
     "vat": 722067922
+   }
+  },
+  "TD10-76": {
+   "src": "DATVIETPRO",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "dtxd": 247.4,
+   "gia": 7512000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7512000000
    }
   },
   "TD4-16": {
