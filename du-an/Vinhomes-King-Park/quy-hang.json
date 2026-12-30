@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "15:30 30/12/2026",
+ "updated": "16:13 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -452,7 +452,7 @@
    ]
   },
   "HT1-90": {
-   "src": "VIETSTARLAND",
+   "src": "VICTORY",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -465,10 +465,6 @@
     "vat": 511517913
    },
    "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 7144324680
-    },
     {
      "src": "VICTORY",
      "gia": 7144324680
@@ -2301,7 +2297,7 @@
    ]
   },
   "TD10-64": {
-   "src": "VIETSTARLAND",
+   "src": "VICTORY",
    "loai": "Shophouse",
    "dt": 96.0,
    "tcbg": "Giãn xây",
@@ -2313,10 +2309,6 @@
     "vat": 722067922
    },
    "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 10370951360
-    },
     {
      "src": "VICTORY",
      "gia": 10370951360
