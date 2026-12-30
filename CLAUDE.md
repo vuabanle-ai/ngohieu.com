@@ -608,3 +608,6 @@
 - Quỹ căn để RỖNG: bảng hàng trong link anh gửi sửa lần cuối 26/10/2026 (quá 60 ngày), tab quỹ độc quyền ẩn hết dòng. Có bảng mới hoặc căn chủ nhà gửi thì ghi quy-hang.json.
 - CSBH chuyển nhượng 01–31/10/2026 đã hết hạn, anh yêu cầu có mục chính sách nên vẫn đăng kèm khung báo hết hạn. Có bản mới thì sửa mục `#chinh-sach` trong mel_trang.py và bỏ khung.
 - Mặt tiền mt/s.webp cắt từ phối cảnh tòa Spark trên trang chủ đầu tư; mt/v, mt/f là bản đổi màu nhấn theo phối cảnh toàn cảnh. KHÔNG đưa số tài khoản cọc, số điện thoại, tên đại lý lên trang.
+
+## Nhãn căn không được giật khi xoay, phóng sa bàn (anh Hiếu báo 30/12/2026)
+- nhan-ngoai.js v13: đang xoay, phóng thì nhãn đi theo căn, giữ nguyên chỗ (`u.o`, `choCu`); thả tay mới xếp lại (`xepLai`), chỗ cũ còn hợp lệ thì giữ, nhãn phải đổi chỗ thì trượt 0,24 giây. KHÔNG xếp chỗ lại ở mỗi khung hình (bản cũ nhảy tới 149 px mỗi nhịp). Áp dụng mọi trang gọi `NhanNgoai.tao`.

@@ -133,6 +133,6 @@ document.getElementById('nenBtn').onclick = e => { if (!NEN) return; NEN.doi(!NE
 </script>
 '''
 cuoi=s[s.index('<script src="/assets/tim-thong-minh.js'):];cuoi=re.sub(r'<!-- SEO -->.*?<!-- /SEO -->','',cuoi,flags=re.S);cuoi=re.sub(r'<!-- LQ.*?-->.*?<!-- /LQ.*?-->','',cuoi,flags=re.S)
-cuoi=re.sub(r'nut-tien-ich\.js\?v=\d+','nut-tien-ich.js?v=17',cuoi);cuoi=re.sub(r'nhan-ngoai\.js\?v=\d+','nhan-ngoai.js?v=12',cuoi)
+cuoi=re.sub(r'nut-tien-ich\.js\?v=\d+','nut-tien-ich.js?v=17',cuoi);cuoi=re.sub(r'nhan-ngoai\.js\?v=\d+','nhan-ngoai.js?v=13',cuoi)
 open(D+'index.html','w',encoding='utf-8').write(dau+than+cuoi)
 if not os.path.exists(D+'quy-hang.json'): open(D+'quy-hang.json','w',encoding='utf-8').write('{"nguon": "Căn chuyển nhượng chủ nhà gửi bán. Mã S1-05-08A.", "cap_nhat": null, "available": {}, "check": {}, "sold": {}}')
