@@ -1,5 +1,5 @@
 {
- "updated": "12:11 30/12/2026",
+ "updated": "12:16 30/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -113,7 +113,8 @@
    "RM",
    "SSM",
    "THP",
-   "VIC"
+   "VIC",
+   "VSR"
   ],
   "TC1-29": [
    "MD",
@@ -324,7 +325,8 @@
    "RM",
    "SSM",
    "THP",
-   "VIC"
+   "VIC",
+   "VSR"
   ],
   "TP-10": [
    "DML",
@@ -337,7 +339,8 @@
    "RM",
    "SSM",
    "THP",
-   "VIC"
+   "VIC",
+   "VSR"
   ],
   "TP-18": [
    "MH"
