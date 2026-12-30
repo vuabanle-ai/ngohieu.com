@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:30 30/12/2026",
+ "updated": "19:57 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -2940,15 +2940,10 @@
    "dtxd": 244.1,
    "tcbg": "Giãn xây",
    "huong": "Tây",
-   "gia": 7049000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7049000000
-   },
    "offers": [
     {
      "src": "MAYHOMES",
-     "gia": 7049000000
+     "gia": null
     },
     {
      "src": "PHUGIA",
@@ -4902,6 +4897,25 @@
    "dt": "60",
    "dtxd": "236,5",
    "gia": 6823006931,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1
+  },
+  {
+   "ten": "TD9-0x",
+   "lo": [
+    "TD9-01",
+    "TD9-03",
+    "TD9-05",
+    "TD9-07",
+    "TD9-09"
+   ],
+   "src": "FIVESTAR",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "244",
+   "gia": 7049256776,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
