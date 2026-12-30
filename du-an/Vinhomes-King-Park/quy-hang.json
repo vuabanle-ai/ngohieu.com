@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "14:57 30/12/2026",
+ "updated": "15:03 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -452,7 +452,7 @@
    ]
   },
   "HT1-90": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -463,7 +463,21 @@
     "tttd": 7144324680,
     "chua_vat": 6632806767,
     "vat": 511517913
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7144324680
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7144324680
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 7144324680
+    }
+   ]
   },
   "HT10-03": {
    "src": "PHUGIA",
@@ -731,9 +745,7 @@
    "gia": 7027424797,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7027424797,
-    "chua_vat": 6526534146,
-    "vat": 500890651
+    "tttd": 7027424797
    },
    "offers": [
     {
@@ -741,15 +753,7 @@
      "gia": null
     },
     {
-     "src": "VIETSTARLAND",
-     "gia": 7027424797
-    },
-    {
      "src": "METRO",
-     "gia": 7027424797
-    },
-    {
-     "src": "VICTORY",
      "gia": 7027424797
     },
     {
@@ -781,7 +785,7 @@
    ]
   },
   "HT2-47": {
-   "src": "QCBEST",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -795,6 +799,14 @@
    },
    "offers": [
     {
+     "src": "VIETSTARLAND",
+     "gia": 6929810797
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6929810797
+    },
+    {
      "src": "QCBEST",
      "gia": 6929810797
     },
@@ -805,7 +817,7 @@
    ]
   },
   "HT2-48": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -819,6 +831,14 @@
    },
    "offers": [
     {
+     "src": "VIETSTARLAND",
+     "gia": 7152674671
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7152674671
+    },
+    {
      "src": "ATDHOMES",
      "gia": 7152674671
     },
@@ -829,7 +849,7 @@
    ]
   },
   "HT2-50": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -840,7 +860,21 @@
     "tttd": 7152674671,
     "chua_vat": 6640397668,
     "vat": 512277003
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7152674671
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7152674671
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 7152674671
+    }
+   ]
   },
   "HT2-51": {
    "src": "PHUGIA",
@@ -895,7 +929,7 @@
    ]
   },
   "HT2-58": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -906,7 +940,21 @@
     "tttd": 7131799692,
     "chua_vat": 6621420415,
     "vat": 510379277
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 7131799692
+    },
+    {
+     "src": "VICTORY",
+     "gia": 7131799692
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 7131799692
+    }
+   ]
   },
   "HT2-68": {
    "src": "VHS",
@@ -960,7 +1008,7 @@
    }
   },
   "HT2-71": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -971,7 +1019,21 @@
     "tttd": 6908935818,
     "chua_vat": 6418816893,
     "vat": 490118925
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6908935818
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6908935818
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 6908935818
+    }
+   ]
   },
   "HT2-77": {
    "src": "METRO",
@@ -1128,7 +1190,7 @@
    }
   },
   "HT3-20": {
-   "src": "VIETSTARLAND",
+   "src": "METRO",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -1137,27 +1199,11 @@
    "gia": 6992435734,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 6992435734,
-    "chua_vat": 6494725907,
-    "vat": 497709827
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 6992435734
-    },
-    {
-     "src": "METRO",
-     "gia": 6992435734
-    },
-    {
-     "src": "VICTORY",
-     "gia": 6992435734
-    }
-   ]
+    "tttd": 6992435734
+   }
   },
   "HT3-22": {
-   "src": "VIETSTARLAND",
+   "src": "METRO",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
@@ -1166,24 +1212,8 @@
    "gia": 6992435734,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 6992435734,
-    "chua_vat": 6494725907,
-    "vat": 497709827
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 6992435734
-    },
-    {
-     "src": "METRO",
-     "gia": 6992435734
-    },
-    {
-     "src": "VICTORY",
-     "gia": 6992435734
-    }
-   ]
+    "tttd": 6992435734
+   }
   },
   "HT3-25": {
    "src": "PHUGIA",
@@ -1223,7 +1253,7 @@
    "tcbg": "Xây thô"
   },
   "HT3-33": {
-   "src": "VIETSTARLAND",
+   "src": "METRO",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -1232,15 +1262,9 @@
    "gia": 6985674839,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 6985674839,
-    "chua_vat": 6488579639,
-    "vat": 497095200
+    "tttd": 6985674839
    },
    "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 6985674839
-    },
     {
      "src": "METRO",
      "gia": 6985674839
@@ -1357,7 +1381,7 @@
    ]
   },
   "HT3-57": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -1368,10 +1392,24 @@
     "tttd": 6964799860,
     "chua_vat": 6469602385,
     "vat": 495197475
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6964799860
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6964799860
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 6964799860
+    }
+   ]
   },
   "HT3-59": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
@@ -1382,7 +1420,21 @@
     "tttd": 6964799860,
     "chua_vat": 6469602385,
     "vat": 495197475
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 6964799860
+    },
+    {
+     "src": "VICTORY",
+     "gia": 6964799860
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 6964799860
+    }
+   ]
   },
   "HT3-60": {
    "src": "MAYHOMES",
@@ -1920,6 +1972,20 @@
    "dtxd": 346.3,
    "tcbg": "Xây thô"
   },
+  "HT6-58": {
+   "src": "TANLONG",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 290.4,
+   "tcbg": "Xây thô",
+   "gia": 8696048937,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8696048937,
+    "chua_vat": 8071058413,
+    "vat": 624990524
+   }
+  },
   "HT6-68": {
    "src": "DATVIET",
    "loai": "Liền kề",
@@ -2211,7 +2277,7 @@
    ]
   },
   "TD10-64": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Shophouse",
    "dt": 96.0,
    "tcbg": "Giãn xây",
@@ -2221,7 +2287,21 @@
     "tttd": 10370951360,
     "chua_vat": 9648883438,
     "vat": 722067922
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 10370951360
+    },
+    {
+     "src": "VICTORY",
+     "gia": 10370951360
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 10370951360
+    }
+   ]
   },
   "TD10-70": {
    "src": "VHS",
@@ -2343,7 +2423,7 @@
    ]
   },
   "TD4-14": {
-   "src": "ATDHOMES",
+   "src": "VIETSTARLAND",
    "loai": "Shophouse",
    "dt": 74.0,
    "dtxd": 298.5,
@@ -2354,7 +2434,21 @@
     "tttd": 8999714790,
     "chua_vat": 8351717151,
     "vat": 647997639
-   }
+   },
+   "offers": [
+    {
+     "src": "VIETSTARLAND",
+     "gia": 8999714790
+    },
+    {
+     "src": "VICTORY",
+     "gia": 8999714790
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 8999714790
+    }
+   ]
   },
   "TD4-18": {
    "src": "VISION",
@@ -2468,7 +2562,7 @@
    "huong": "Nam"
   },
   "TD5-27": {
-   "src": "VIETSTARLAND",
+   "src": "METRO",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 231.8,
@@ -2477,24 +2571,8 @@
    "gia": 6556753153,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 6556753153,
-    "chua_vat": 6098650834,
-    "vat": 458102319
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 6556753153
-    },
-    {
-     "src": "METRO",
-     "gia": 6556753153
-    },
-    {
-     "src": "VICTORY",
-     "gia": 6556753153
-    }
-   ]
+    "tttd": 6556753153
+   }
   },
   "TD5-55": {
    "src": "FUTUREHOMES",
@@ -2913,7 +2991,7 @@
    }
   },
   "TD9-07": {
-   "src": "VIETSTARLAND",
+   "src": "METRO",
    "loai": "Shophouse",
    "dt": 60.0,
    "dtxd": 245.9,
@@ -2922,24 +3000,8 @@
    "gia": 7067439776,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 7067439776,
-    "chua_vat": 6562911400,
-    "vat": 504528376
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 7067439776
-    },
-    {
-     "src": "METRO",
-     "gia": 7067439776
-    },
-    {
-     "src": "VICTORY",
-     "gia": 7067439776
-    }
-   ]
+    "tttd": 7067439776
+   }
   },
   "TD9-08": {
    "src": "VISION",
@@ -3782,30 +3844,6 @@
     {
      "src": "VICTORY",
      "gia": 8681018952
-    }
-   ]
-  },
-  "HT6-58": {
-   "src": "VIETSTARLAND",
-   "loai": "Liền kề",
-   "dt": 72.0,
-   "dtxd": 290.4,
-   "tcbg": "Xây thô",
-   "gia": 8696048937,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8696048937,
-    "chua_vat": 8071058413,
-    "vat": 624990524
-   },
-   "offers": [
-    {
-     "src": "VIETSTARLAND",
-     "gia": 8696048937
-    },
-    {
-     "src": "VICTORY",
-     "gia": 8696048937
     }
    ]
   },
