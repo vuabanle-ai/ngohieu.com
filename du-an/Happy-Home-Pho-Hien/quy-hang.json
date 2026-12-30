@@ -1,5 +1,5 @@
 {
- "updated": "07:13 30/12/2026",
+ "updated": "07:17 30/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -22,6 +22,7 @@
   "HK-39": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -42,6 +43,7 @@
    "DML",
    "DMLQC",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -130,6 +132,7 @@
    "DMLQC",
    "DV",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -185,6 +188,7 @@
   "TC2-21": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -199,6 +203,7 @@
   "TC2-23": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -260,6 +265,7 @@
    "DML",
    "DV",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -277,6 +283,7 @@
   "TP-04": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -293,6 +300,7 @@
   ],
   "TP-06": [
    "DML",
+   "EC",
    "MD",
    "MG",
    "MVQC",
@@ -332,6 +340,7 @@
   "TP-56": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -346,6 +355,7 @@
   "TP-58": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -365,6 +375,7 @@
    "DMLQC",
    "DV",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -381,6 +392,7 @@
    "DML",
    "DMLQC",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -399,6 +411,7 @@
    "DML",
    "DMLQC",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -416,6 +429,7 @@
   "TV-03": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -435,6 +449,7 @@
    "DMLQC",
    "DV",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -453,6 +468,7 @@
    "DML",
    "DMLQC",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -480,6 +496,7 @@
   "TV-31": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
@@ -497,6 +514,7 @@
   "TV-45": [
    "DML",
    "DVQC",
+   "EC",
    "MD",
    "MG",
    "MH",
