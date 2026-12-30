@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:11 30/12/2026",
+"updated": "12:26 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2089,16 +2089,6 @@
 "gia": 7528601615
 }
 ]
-},
-"AS82-32": {
-"src": [
-"QTC"
-],
-"loai": "Liền kề",
-"dtxd": "150.10",
-"tcbg": "Giãn xây",
-"gia": 5928312829,
-"dt": "50"
 },
 "AS82-34": {
 "src": [
@@ -8883,6 +8873,15 @@
 "loai": "Liền kề",
 "dt": "80",
 "tcbg": "Giãn xây"
+},
+"AS82-32": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: QTC",
+"loai": "Liền kề",
+"dtxd": "150.10",
+"tcbg": "Giãn xây",
+"gia": 5928312829,
+"dt": "50"
 },
 "AS82-54": {
 "since": "16/12/2026",
