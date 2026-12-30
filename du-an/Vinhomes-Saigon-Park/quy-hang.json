@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:41 30/12/2026",
+"updated": "14:46 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -157,7 +157,8 @@
 "src": [
 "KHP",
 "Novasky",
-"QTC"
+"QTC",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
@@ -168,6 +169,10 @@
 {
 "src": "KHP",
 "gia": 6165474796
+},
+{
+"src": "VSR",
+"gia": 6248888413
 },
 {
 "src": "QTC",
@@ -261,7 +266,8 @@
 "src": [
 "KHP",
 "Novasky",
-"QTC"
+"QTC",
+"VSR"
 ],
 "loai": "Liền kề góc",
 "dt": "81,4",
@@ -274,6 +280,10 @@
 "gia": 11129851182
 },
 {
+"src": "VSR",
+"gia": 11320908585
+},
+{
 "src": "QTC",
 "gia": 11320908585
 },
@@ -282,6 +292,23 @@
 "gia": 11320908585
 }
 ]
+},
+"AS51-24": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "145.8",
+"tcbg": "Giãn xây",
+"huong": "Đông",
+"gia": 6046960642,
+"bg": {
+"tttd": 6023000000,
+"tts": 5672000000,
+"vay": 6187000000
+},
+"quy": "Độc quyền VSR"
 },
 "AS51-31": {
 "src": [
@@ -381,7 +408,8 @@
 "src": [
 "KHP",
 "Novasky",
-"QTC"
+"QTC",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
@@ -392,6 +420,10 @@
 {
 "src": "KHP",
 "gia": 6044432541
+},
+{
+"src": "VSR",
+"gia": 6126865245
 },
 {
 "src": "QTC",
@@ -742,12 +774,17 @@
 "AS62-18": {
 "src": [
 "Novasky",
-"QTC"
+"QTC",
+"VSR"
 ],
 "dtxd": "150.1",
 "tcbg": "Giãn xây",
 "gia": 6048169733,
 "offers": [
+{
+"src": "VSR",
+"gia": 6048169733
+},
 {
 "src": "QTC",
 "gia": 6048169733
@@ -768,7 +805,7 @@
 ],
 "loai": "Liền kề",
 "dt": "50",
-"dtxd": "144.20",
+"dtxd": "144.2",
 "tcbg": "Giãn xây",
 "gia": 5991692474,
 "offers": [
@@ -1917,6 +1954,37 @@
 },
 "quy": "Độc quyền Minh Minh"
 },
+"AS80-22": {
+"src": [
+"KHP",
+"Novasky",
+"QTC",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 5949120295,
+"offers": [
+{
+"src": "VSR",
+"gia": 5949120295
+},
+{
+"src": "KHP",
+"gia": 5949120295
+},
+{
+"src": "QTC",
+"gia": 5949120295
+},
+{
+"src": "Novasky",
+"gia": 5949120295
+}
+]
+},
 "AS80-27": {
 "src": [
 "KHP"
@@ -2146,7 +2214,8 @@
 "src": [
 "KHP",
 "Novasky",
-"QTC"
+"QTC",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
@@ -2157,6 +2226,10 @@
 {
 "src": "KHP",
 "gia": 5831786793
+},
+{
+"src": "VSR",
+"gia": 5911787872
 },
 {
 "src": "QTC",
@@ -4594,7 +4667,7 @@
 ],
 "loai": "Liền kề",
 "dt": "50",
-"dtxd": "156.80",
+"dtxd": "156.8",
 "tcbg": "Thô",
 "gia": 6880749879,
 "offers": [
@@ -4669,25 +4742,47 @@
 },
 "TL15-61": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "159.3",
 "tcbg": "Thô",
 "huong": "TÂY",
+"gia": 6677476227,
+"offers": [
+{
+"src": "KHP",
 "gia": 6677476227
+},
+{
+"src": "VSR",
+"gia": 6783369390
+}
+]
 },
 "TL15-63": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "156.8",
 "tcbg": "Thô",
 "huong": "TÂY",
+"gia": 6652470730,
+"offers": [
+{
+"src": "KHP",
 "gia": 6652470730
+},
+{
+"src": "VSR",
+"gia": 6758060470
+}
+]
 },
 "TL15-65": {
 "src": [
@@ -4782,6 +4877,37 @@
 {
 "src": "Novasky",
 "gia": 6783369390
+}
+]
+},
+"TL15-73": {
+"src": [
+"KHP",
+"Novasky",
+"QTC",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "159.3",
+"tcbg": "Thô",
+"gia": 6717882441,
+"offers": [
+{
+"src": "KHP",
+"gia": 6717882441
+},
+{
+"src": "VSR",
+"gia": 6824265904
+},
+{
+"src": "QTC",
+"gia": 6824265904
+},
+{
+"src": "Novasky",
+"gia": 6824265904
 }
 ]
 },
@@ -6927,7 +7053,7 @@
 "vay": 6949000000
 },
 "quy": "Độc quyền VSR",
-"why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky, QTC bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky, QTC, VSR bôi đỏ"
 },
 "TL9-53": {
 "src": [
@@ -8571,15 +8697,6 @@
 "gia": 6264068766,
 "dt": "50"
 },
-"AS80-22": {
-"since": "22/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: VSR",
-"dtxd": "148.1",
-"tcbg": "Giãn xây",
-"gia": 5949120295,
-"loai": "Liền kề",
-"dt": "50"
-},
 "AS80-26": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -9806,15 +9923,6 @@
 "dtxd": "159.30",
 "tcbg": "Thô",
 "gia": 6865162351,
-"loai": "Liền kề",
-"dt": "50"
-},
-"TL15-73": {
-"since": "22/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: VSR",
-"dtxd": "159.3",
-"tcbg": "Thô",
-"gia": 6824265904,
 "loai": "Liền kề",
 "dt": "50"
 },
