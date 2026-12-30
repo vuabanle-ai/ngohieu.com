@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "16:36 30/12/2026",
+"updated": "17:16 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1953,37 +1953,6 @@
 "tts": 7990000000
 },
 "quy": "Độc quyền Minh Minh"
-},
-"AS80-22": {
-"src": [
-"KHP",
-"Novasky",
-"QTC",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "148.1",
-"tcbg": "Giãn xây",
-"gia": 5949120295,
-"offers": [
-{
-"src": "VSR",
-"gia": 5949120295
-},
-{
-"src": "KHP",
-"gia": 5949120295
-},
-{
-"src": "QTC",
-"gia": 5949120295
-},
-{
-"src": "Novasky",
-"gia": 5949120295
-}
-]
 },
 "AS80-27": {
 "src": [
@@ -8643,6 +8612,15 @@
 "dtxd": "145.8",
 "tcbg": "Giãn xây",
 "gia": 6264068766,
+"dt": "50"
+},
+"AS80-22": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 5949120295,
+"loai": "Liền kề",
 "dt": "50"
 },
 "AS80-26": {
