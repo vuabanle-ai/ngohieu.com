@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "13:32 30/12/2026",
+"updated": "14:41 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -470,23 +470,6 @@
 "gia": 6248888413
 }
 ]
-},
-"AS52A-03": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "60",
-"dtxd": "189.6",
-"tcbg": "Giãn xây",
-"huong": "Tây Nam",
-"gia": 6959891095,
-"bg": {
-"tttd": 6934000000,
-"tts": 6545000000,
-"vay": 7115000000
-},
-"quy": "Độc quyền VSR"
 },
 "AS52A-18": {
 "src": [
@@ -2369,23 +2352,6 @@
 "dtxd": "144.0",
 "tcbg": "Giãn xây",
 "gia": 5792320113
-},
-"AS85-39": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "60",
-"dtxd": "190.1",
-"tcbg": "Giãn xây",
-"huong": "Tây Nam",
-"gia": 7108505587,
-"bg": {
-"tttd": 7082000000,
-"tts": 6682000000,
-"vay": 7268000000
-},
-"quy": "Độc quyền VSR"
 },
 "AS85-45": {
 "src": [
@@ -5055,23 +5021,6 @@
 "tcbg": "Thô",
 "gia": 10198029604
 },
-"TL3-55": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "80",
-"dtxd": "146.8",
-"tcbg": "Thô",
-"huong": "Tây",
-"gia": 10453258056,
-"bg": {
-"tttd": 10401000000,
-"tts": 9619000000,
-"vay": 10766000000
-},
-"quy": "Độc quyền VSR"
-},
 "TL3-63": {
 "src": [
 "KHP"
@@ -5527,23 +5476,6 @@
 "dtxd": "246.7",
 "tcbg": "Hoàn thiện",
 "gia": 10118100456
-},
-"TL38-16": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "112",
-"dtxd": "247.1",
-"tcbg": "Hoàn thiện",
-"huong": "Đông",
-"gia": 12902636929,
-"bg": {
-"tttd": 12838000000,
-"tts": 11872000000,
-"vay": 13289000000
-},
-"quy": "Độc quyền VSR"
 },
 "TL38-32": {
 "src": [
@@ -7376,6 +7308,15 @@
 "gia": 7966599846,
 "dt": "60"
 },
+"AS52A-03": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"gia": 6959891095
+},
 "AS52A-08": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -9080,6 +9021,15 @@
 "dt": "50",
 "tcbg": "Giãn xây"
 },
+"AS85-39": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "190.1",
+"tcbg": "Giãn xây",
+"gia": 7108505587
+},
 "AS85-41": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: VSR",
@@ -10011,6 +9961,15 @@
 "tcbg": "Thô",
 "gia": 6604555940
 },
+"TL3-55": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "80",
+"dtxd": "146.8",
+"tcbg": "Thô",
+"gia": 10453258056
+},
 "TL3-57": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: VSR",
@@ -10313,6 +10272,15 @@
 "dtxd": "246.70",
 "tcbg": "Hoàn thiện",
 "gia": 11436233153
+},
+"TL38-16": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: VSR",
+"loai": "Liền kề",
+"dt": "112",
+"dtxd": "247.1",
+"tcbg": "Hoàn thiện",
+"gia": 12902636929
 },
 "TL38-21": {
 "since": "16/12/2026",
