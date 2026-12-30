@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:41 30/12/2026",
+"updated": "12:02 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3885,6 +3885,35 @@
 "tts": 19939738613,
 "vay": 22323556688
 }
+},
+"VX2-25": {
+"src": [
+"Phúc Lộc",
+"SSM"
+],
+"loai": "LK",
+"dt": "90",
+"dtxd": "358.9",
+"tcbg": "Thô",
+"gia": 17239050321,
+"bg": {
+"tttd": 15508447970,
+"tts": 14339996320,
+"vay": 16053725400
+},
+"quy": "Độc quyền SSM",
+"offers": [
+{
+"src": "Phúc Lộc",
+"gia": 17239050321,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
+"gia": 17239050321,
+"tcbg": "Thô"
+}
+]
 },
 "VX2-26": {
 "src": [
