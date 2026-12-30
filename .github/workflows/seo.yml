@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['**/index.html', '!can/**', 'assets/projects.js', 'am-thuc/data.js', 'tien-ich/data.js', 'noi-dung-dang-bai/bai.json', 'tools/seo*', 'tools/bai_viet*.py', 'tools/bang_gia.py', 'tools/trang_can.py']
+    paths: ['**/index.html', '!can/**', 'assets/projects.js', 'am-thuc/data.js', 'tien-ich/data.js', 'noi-dung-dang-bai/bai.json', 'tin-tuc-du-an/tin.json', 'tools/seo*', 'tools/bai_viet*.py', 'tools/bang_gia.py', 'tools/trang_can.py']
 concurrency:
   group: seo
   cancel-in-progress: false

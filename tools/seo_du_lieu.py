@@ -174,6 +174,8 @@ TRANG = {
   'Danh sách dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda: bảng giá, quỹ căn, mặt bằng và sa bàn 3D từng căn, cập nhật hằng ngày.'),
 '/noi-dung-dang-bai/': ('Nội dung đăng bài dự án cho sales bất động sản, kèm ảnh',
   'Bài viết và ảnh soạn sẵn cho sales bất động sản: chính sách bán hàng, dự án mới, tiến độ, tin báo chí Vinhomes, MIK, Gamuda. Copy và đăng ngay.'),
+'/tin-tuc-du-an/': ('Tin tức dự án Vinhomes, MIK, Masterise, Ecopark mới nhất',
+  'Tin báo chí mới nhất xếp theo từng dự án: King Park, Cần Giờ, Hạ Long Xanh, Flamingo Cổ Loa, The Magnolia. Có tóm tắt, hashtag và link báo để đăng lại.'),
 '/tim-can-re/': ('Tìm căn giá rẻ Vinhomes Ocean Park, Cổ Loa, Cần Giờ, Hạ Long',
   'Tìm căn giá tốt nhất Vinhomes Ocean Park 2, 3, Cổ Loa, Cần Giờ, Hạ Long Xanh: lọc theo ngân sách, diện tích, loại hình.'),
 '/gui-ban-cho-thue/': ('Ký gửi bán, cho thuê nhà Vinhomes, Ocean Park, Cổ Loa, Ecopark',

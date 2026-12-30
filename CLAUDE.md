@@ -569,3 +569,8 @@
 - Tên, số điện thoại sales do người xem tự gõ, chỉ lưu trong máy họ, tự chèn vào lời đăng và dải chân ảnh (112 px cuối ảnh, đừng đặt chữ khác vào đó). Nút "Copy bài" là ngoại lệ của mục chặn copy. Link nguồn copy riêng để dán vào bình luận đầu tiên.
 - Trang dự án nào có bài thì cuối trang có nút "Bài đăng, ảnh cho sales" (`lien_quan` trong tools/seo.py).
 - Đã xem tới đâu ghi ở `tools/noi-dung-da-xem.json`: `lan_cuoi` theo dự án, `link` bài báo đã xét, để lượt sau không làm trùng.
+
+## Tin tức dự án (anh Hiếu yêu cầu 30/12/2026)
+- Trang /tin-tuc-du-an/ (mỗi dự án một thư mục `#tm`) và mục `#tin-tuc-du-an` ở trang chủ, ngay sau Nội dung đăng bài. Có bài báo viết về dự án nào thì thêm tin cho dự án đó.
+- Mỗi tin PHẢI có: tóm tắt viết lại bằng lời mình, hashtag, link báo. Khác mục Bài đăng: ở đây link báo nằm luôn TRONG lời copy (anh Hiếu yêu cầu), không tách ra bình luận.
+- Thêm tin: `tin-tuc-du-an/tin.json` (cách khai ở đầu tools/tin_tuc_du_an.py) rồi `python3 tools/seo.py`. Chỉ lấy báo có link mở được, đọc bài rồi mới tóm tắt; không lấy trang môi giới; không lấy ảnh của báo (Facebook tự hiện ảnh xem trước từ link). Ghi link đã xét vào tools/noi-dung-da-xem.json.
