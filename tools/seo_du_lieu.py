@@ -8,6 +8,8 @@ DU_AN = {
   'Happy Home Phố Hiến (Phố Hiến Heritage Collection), Hưng Yên: 303 căn liền kề shophouse, quỹ căn cập nhật hằng ngày, sa bàn 3D từng căn.'),
 '/du-an/vinhomes-ocean-park/': ('Vinhomes Ocean Park 1 Gia Lâm: sa bàn, bảng giá căn hộ', 'Vinhomes Ocean Park 1', 'Vinhomes Ocean Park Gia Lâm',
   'Vinhomes Ocean Park 1 Gia Lâm 420ha: sa bàn phân khu, bảng giá căn hộ Masteri Waterfront, Masteri Lakeside, quỹ căn mới nhất.'),
+'/du-an/vinhomes-ocean-park/chung-cu/': ('Chung cư Vinhomes Ocean Park 1: sa bàn 66 tòa, mặt bằng tầng', 'Chung cư Vinhomes Ocean Park 1', 'Chung cư Ocean Park 1',
+  'Sa bàn chung cư Vinhomes Ocean Park 1 Gia Lâm: 66 tòa Sapphire, Zenpark, Pavilion, Masteri, Zurich, Beverly, London, Paris, số tầng, số căn, mặt bằng tầng.'),
 '/du-an/vinhomes-ocean-park-2/': ('Vinhomes Ocean Park 2 The Empire: bảng giá, quỹ căn, mặt bằng', 'Vinhomes Ocean Park 2', 'The Empire Ocean Park 2',
   'Bảng giá Vinhomes Ocean Park 2 The Empire: quỹ căn liền kề, shophouse, biệt thự 8 phân khu, mặt bằng và diện tích từng căn.'),
 '/du-an/vinhomes-ocean-park-3/': ('Vinhomes Ocean Park 3 The Crown: bảng giá, quỹ căn, mặt bằng', 'Vinhomes Ocean Park 3', 'The Crown Ocean Park 3',
