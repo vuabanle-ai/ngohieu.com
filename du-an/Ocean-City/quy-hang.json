@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "12:26 30/12/2026",
+"updated": "13:16 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3891,7 +3891,8 @@
 "Bighomes",
 "Mayhomes",
 "Phúc Lộc",
-"SSM"
+"SSM",
+"VHS"
 ],
 "loai": "LK",
 "dt": "90",
@@ -3922,6 +3923,11 @@
 },
 {
 "src": "SSM",
+"gia": 17239050321,
+"tcbg": "Thô"
+},
+{
+"src": "VHS",
 "gia": 17239050321,
 "tcbg": "Thô"
 }
