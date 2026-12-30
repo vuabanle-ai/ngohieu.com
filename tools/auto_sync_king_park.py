@@ -102,7 +102,7 @@ def cot(head, *mau, tru=()):
 
 def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True, doan=None):
     """rows: [(dòng ẩn?, [(giá trị, 'do' nền đỏ/gạch | 'vang' | '')])] -> {mã: thông tin}"""
-    out = {}; head = None
+    out = {}; head = None; lech = []; mo_ho = []; phu = {}
     for an, r in rows:
         txt = [('' if v is None else str(v)) for v, _ in r]
         if head is None or re.search(r'M[ÃA] CĂN', ' '.join(txt).upper()) and not any(MA.search(t.upper()) for t in txt):
@@ -155,7 +155,21 @@ def doc_bang(rows, an_ds=None, can_gia=False, mau_phu=True, doan=None):
         if g('huong'): o['huong'] = str(g('huong')).strip()
         x = so(g('xd'))
         if x: o['dtxd'] = x
+        # chốt chặn lệch dòng (30/12/2026: có đại lý xoá ô cột mã làm mã nằm cạnh giá, DT của căn khác): DT đất, DT sàn trên dòng phải đúng DT CĐT của mã đó
+        d0, x0 = so(g('dt')), float(TS[ma][3].replace(',', '.')) if ma in TS else None
+        khac = {k for v, _ in r for z in MA.finditer(str(v or '').upper()) if (k := chuan(z.group(1)))} - {ma}
+        if d0 and LOTS[ma][4] and abs(d0 - LOTS[ma][4]) > .6 or x and x0 and abs(x - x0) > 2 and khac:
+            lech.append(ma); gc = o.get('gia'); o = {'st': st}
+            for k in khac:                          # ô khác cùng dòng ghi mã khác, DT khớp đúng: giá là của căn đó
+                if gc and d0 and LOTS[k][4] and abs(d0 - LOTS[k][4]) < .06 and (not x or k not in TS or abs(x - float(TS[k][3].replace(',', '.'))) < .06): phu[k] = gc
+        elif not (d0 and x and x0 and abs(x - x0) < .06) and not (d0 and not x0 and {'LV': 'LAM VIÊN', 'PQ': 'PHÚ QUÝ', 'VHO': 'VINH HOA', 'CT': 'CÁT TƯỜNG', 'VH': 'VĂN HIẾN'}.get(LOTS[ma][3], '?') in full): mo_ho.append(ma)
         if ma not in out or out[ma]['st'] == 'sold': out[ma] = o   # căn ghi đã bán ở trên, ghi lại còn hàng ở dưới: lấy dòng sau
+    if len(lech) >= 5:                             # cả bảng bị lệch: dòng không kiểm được bằng DT cũng không lấy giá
+        for k in mo_ho:
+            if k in out: out[k] = {'st': out[k]['st']}
+    for k, v in phu.items():
+        if k in out and out[k]['st'] != 'sold' and not out[k].get('gia'): out[k]['gia'] = v
+    if lech: print('  lệch DT với CĐT, không lấy giá:', len(lech), ' '.join(lech[:60]))
     return out
 
 
