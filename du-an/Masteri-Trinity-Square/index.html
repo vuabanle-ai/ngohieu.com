@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 </div>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=38';
+import { moTrang } from '/assets/trang-cc.js?v=40';
 // hinh-3d.json, thong-so.json: python3 tools/mts_hinh_3d.py (mặt bằng tầng, tổng mặt bằng chủ đầu tư). Có căn chuyển nhượng thì ghi quy-hang.json: available / check / sold theo mã C1-05-08A.
 const TS = await fetch('thong-so.json?v=1').then(r => r.json()), stage = document.getElementById('stage');
 const TOM = {"C1": {"25": "16 căn: 2 Studio, 1 1PN, 4 1PN+, 3 1PN+1, 1 2PN+, 2 2PN+1, 3 Duplex", "26": "7 căn: 1 Studio, 2 1PN+, 2 1PN+1, 1 2PN+, 1 2PN+1", "27": "3 căn: 3 Penthouse"}, "C2": {"25": "16 căn: 1 Studio, 2 1PN, 3 1PN+, 4 2PN, 2 2PN+, 1 3PN, 3 Duplex", "26": "6 căn: 2 1PN+, 2 2PN, 2 3PN", "27": "3 căn: 3 Penthouse"}, "C3": {"25": "16 căn: 2 Studio, 1 1PN, 4 1PN+, 3 1PN+1, 1 2PN+, 2 2PN+1, 3 Duplex", "26": "7 căn: 1 Studio, 2 1PN+, 2 1PN+1, 1 2PN+, 1 2PN+1", "27": "3 căn: 3 Penthouse"}, "S1": {"25": "20 căn: 1 Studio, 2 1PN, 5 1PN+, 6 1PN+1, 2 2PN+, 1 3PN, 3 Duplex", "26": "17 căn: 1 Studio, 2 1PN, 5 1PN+, 6 1PN+1, 2 2PN+, 1 3PN", "27": "8 căn: 4 3PN, 4 Penthouse"}, "S2": {"25": "20 căn: 1 Studio, 2 1PN, 5 1PN+, 6 1PN+1, 2 2PN+, 1 3PN, 3 Duplex", "26": "17 căn: 1 Studio, 2 1PN, 5 1PN+, 6 1PN+1, 2 2PN+, 1 3PN", "27": "8 căn: 4 3PN, 4 Penthouse"}, "S3": {"25": "19 căn: 3 Studio, 2 1PN, 6 1PN+, 4 2PN, 1 2PN+, 3 Duplex", "26": "16 căn: 3 Studio, 2 1PN, 6 1PN+, 4 2PN, 1 2PN+", "27": "11 căn: 1 1PN, 2 1PN+, 7 3PN, 1 Penthouse"}};

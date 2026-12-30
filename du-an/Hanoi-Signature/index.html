@@ -196,7 +196,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:13px;font-variant-
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/+esm"}}</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=38';
+import { moTrang } from '/assets/trang-cc.js?v=40';
 import { taoDinh } from './dinh.js?v=1';
 // Khung căn, vị trí, bảng hàng, mặt đứng: tools/hanoi_signature.py. Diện tích: thong-so.json (chép mặt bằng chủ đầu tư). Mặt bằng lấy thẳng từ nguồn, không lưu bản sao.
 const [TS, H, TB] = await Promise.all(['thong-so.json?v=1', 'hinh-3d.json?v=3', 'tt-bang-hang.json?v=1'].map(u => fetch(u).then(r => r.json())));

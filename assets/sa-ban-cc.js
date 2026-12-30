@@ -11,7 +11,7 @@
 //     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
-//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=36';
+//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=37';
 //   const S3 = taoSaBan(khung, H, { ma: (toa, tang, c) => 'T1-08-03', tt: ma => 'con'|'check'|'ban'|'na', nhan: ma => ({ phu: '92,9 m²' }),
 //                                   onToa: (toa, tang) => …, onCan: ma => … });
 //   S3.nhin(toa?)  S3.chon(toa)  S3.tang(toa, tang)  S3.can(ma)  S3.loc(Set mã | null)  S3.capNhat()  S3.dsCan() -> [{ ma, toa, tang, c, l }]
@@ -277,8 +277,13 @@ export function taoSaBan(box, H, o = {}) {
     OP.style.transform = `matrix3d(${H8[0]},${H8[3]},0,${H8[6]},${H8[1]},${H8[4]},0,${H8[7]},0,0,1,0,${H8[2]},${H8[5]},0,1)`;
     const xong = OP.complete && OP.naturalWidth > 0; if (!xong) { OP.style.display = 'none'; return }
     // clip-path gán khi ảnh đã tải và đang hiện (Chrome không vẽ lại clip-path gán lúc phần tử còn ẩn)
-    const k = S.toa + '|' + S.f + '|' + u; if (opK !== k || OP.style.display === 'none') { OP.style.display = ''; opK = k; const det = a * e - b * d, ve = noRa(pTang(S.toa, S.f), 2.5).map(([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det]);
-      OP.style.clipPath = 'none'; void OP.offsetWidth; OP.style.clipPath = `polygon(${ve.map(([x0, y0]) => `${x0.toFixed(1)}px ${y0.toFixed(1)}px`).join(',')})` } };
+    const k = S.toa + '|' + S.f + '|' + u; if (opK !== k || OP.style.display === 'none') { OP.style.display = ''; opK = k; const det = a * e - b * d, px = ([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det];
+      // nới viền 2,5 m ra MỌI phía: viền tòa + một dải quanh từng cạnh (gộp bằng path nonzero). Không đẩy đỉnh ra xa tâm: tòa chữ L, chữ V tâm nằm ngoài khối, cạnh phía trong bị đẩy ngược vào, cắt mất mép bản vẽ
+      const P = pTang(S.toa, S.f), ds = [P], R = 2.5;
+      P.forEach((A, i) => { const B = P[(i + 1) % P.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]); if (l < 1e-6) return; const ux = (B[0] - A[0]) / l * R, uz = (B[1] - A[1]) / l * R;
+        ds.push([[A[0] - ux + uz, A[1] - uz - ux], [B[0] + ux + uz, B[1] + uz - ux], [B[0] + ux - uz, B[1] + uz + ux], [A[0] - ux - uz, A[1] - uz + ux]]) });
+      const duong = ds.map(q => { const v = q.map(px); let s2 = 0; v.forEach((p, i) => { const n = v[(i + 1) % v.length]; s2 += p[0] * n[1] - n[0] * p[1] }); if (s2 < 0) v.reverse(); return 'M' + v.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z' }).join('');
+      OP.style.clipPath = 'none'; void OP.offsetWidth; OP.style.clipPath = `path("${duong}")` } };
   const xepNhan = () => { if (!NN) return; const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f];
     if (!ds) { if (nhKhoa !== '') { NN.dat('', null); nhKhoa = '' } return }
     const k = [S.toa, S.f, S.ma, S.tap ? [...S.tap].join() : ''].join('|');
