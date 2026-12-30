@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:46 30/12/2026",
+"updated": "15:46 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -476,7 +476,6 @@
 "src": [
 "KHP",
 "Novasky",
-"QTC",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -491,10 +490,6 @@
 },
 {
 "src": "VSR",
-"gia": 6248888413
-},
-{
-"src": "QTC",
 "gia": 6248888413
 },
 {
@@ -801,6 +796,7 @@
 "src": [
 "KHP",
 "Novasky",
+"QTC",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -815,6 +811,10 @@
 },
 {
 "src": "KHP",
+"gia": 5991692474
+},
+{
+"src": "QTC",
 "gia": 5991692474
 },
 {
@@ -4743,6 +4743,7 @@
 "TL15-61": {
 "src": [
 "KHP",
+"QTC",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -4759,12 +4760,17 @@
 {
 "src": "VSR",
 "gia": 6783369390
+},
+{
+"src": "QTC",
+"gia": 6783369390
 }
 ]
 },
 "TL15-63": {
 "src": [
 "KHP",
+"QTC",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -4780,6 +4786,10 @@
 },
 {
 "src": "VSR",
+"gia": 6758060470
+},
+{
+"src": "QTC",
 "gia": 6758060470
 }
 ]
@@ -7053,7 +7063,7 @@
 "vay": 6949000000
 },
 "quy": "Độc quyền VSR",
-"why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky, QTC, VSR bôi đỏ"
+"why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky, VSR bôi đỏ"
 },
 "TL9-53": {
 "src": [
