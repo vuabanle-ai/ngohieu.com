@@ -1,13 +1,10 @@
 name: Cập nhật quỹ hàng King Park
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 concurrency:
-  group: sync-quy-hang-king-park
-  cancel-in-progress: false
+  group: thu-king-park
 permissions:
-  contents: write
+  contents: read
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -18,19 +15,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openpyxl==3.1.5
-      - name: Đọc bảng hàng đại lý và cập nhật sa bàn
-        run: python3 tools/auto_sync_king_park.py
-      - name: Đẩy lên web nếu quỹ hàng thay đổi
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          F=du-an/Vinhomes-King-Park/quy-hang.json
-          git diff --quiet -- $F && { echo "Không đổi"; exit 0; }
-          git config user.name "ngohieu-bot"
-          git config user.email "ngohieu-bot@users.noreply.github.com"
-          python3 tools/bien_dong.py $F
-          git add $F du-an/Vinhomes-King-Park/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null)
-          git commit -m "Quỹ hàng King Park: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
-          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
-          git push
+      - run: python3 tools/auto_sync_king_park.py
+      - run: |
+          python3 - <<'P'
+          import json,subprocess
+          o=json.loads(subprocess.check_output(['git','show','HEAD:du-an/Vinhomes-King-Park/quy-hang.json']));n=json.load(open('du-an/Vinhomes-King-Park/quy-hang.json'))
+          for k in('available','check','sold'): print('DEM',k,len(o[k]),len(n[k]),sorted(set(o[k])-set(n[k])),sorted(set(n[k])-set(o[k])))
+          for k in('available','check'):
+            for m in sorted(n[k]):
+              a=(o['available'].get(m) or o['check'].get(m) or {}).get('gia');b=n[k][m].get('gia')
+              if a!=b: print('DOI',m,n[k][m]['dt'],a,b,[(z['src'],z['gia']) for z in n[k][m].get('offers',[])])
+          P
