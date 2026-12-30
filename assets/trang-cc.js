@@ -1,7 +1,7 @@
 // Giao diện sa bàn chung cư dùng chung (mẫu Lumière): cột tầng bên trái, nút tòa góc phải dưới, chú thích, mặt bằng tầng chủ đầu tư,
 // thẻ căn, thanh lọc căn (loc-can.js), link #toa-tang hoặc #mã-căn. Dựng 3D bằng assets/sa-ban-cc.js.
 // Trang chỉ cần: <div class="bc-san" id="stage">…<header class="top">…</header></div>, nạp tim-thong-minh.js, loc-can.js, nhan-ngoai.js, rồi:
-//   import { moTrang } from '/assets/trang-cc.js?v=43';
+//   import { moTrang } from '/assets/trang-cc.js?v=44';
 //   moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json',           // quy: { available, check, sold } theo mã căn; null nếu chưa có
 //     ten3d: 'Sa bàn 3D …', TEN: { T1: 'Tòa T1' }, tenTang: (t, f) => 'tầng hiển thị',
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
@@ -23,6 +23,8 @@ const CSS = `
 #toaNut{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);overflow:hidden;max-width:calc(100% - 24px);overflow-x:auto}
 #toaNut button{border:0;border-left:1px solid #e2e4e6;background:none;min-height:44px;padding:0 14px;font:700 14.5px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;white-space:nowrap;cursor:pointer;flex:none}
 #toaNut button:first-child{border-left:0}#toaNut button:hover{background:#f1f2f3}#toaNut button[aria-pressed=true]{background:#1d2023;color:#fff}
+/* thanh tên tòa nằm TRÊN, ngay dưới tiêu đề, bên phải cột tầng (anh Hiếu yêu cầu 31/12/2026, mọi sa bàn chung cư); điện thoại do gon-dt.js lo */
+@media(min-width:701px){#toaNut{top:var(--tn-top,60px)!important;bottom:auto!important;left:96px!important;right:auto!important;max-width:calc(100% - 276px)}#toaNut button{min-height:40px;padding:0 9px;font-size:14px}#stage #nenBtn{bottom:12px!important}#stage .chu{bottom:12px!important}}
 #stage .chu{position:absolute;left:100px;bottom:12px;z-index:5;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:13px;max-width:min(470px,calc(100% - 520px));min-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 #stage .chu i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 5px 0 8px}#stage .chu i:first-child{margin-left:0}#stage .chu span{color:#5c6166;font-size:12px}
 #mbt{position:absolute;right:12px;top:128px;max-height:calc(100% - 196px);z-index:6;width:min(440px,calc(100% - 120px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
@@ -63,6 +65,9 @@ export async function moTrang(C) {
 <button type="button" id="mbBg" hidden>Bản vẽ gốc</button>
 <p id="tangTin" role="status" hidden></p>
 <p id="loi3d" hidden><span id="loi3dChu"></span> <button type="button" id="loi3dNut">Thử lại 3D</button></p>`);
+  // thanh tên tòa đặt ngay dưới tiêu đề trang (tiêu đề cao thấp khác nhau; trang có tiêu đề nằm ngoài sa bàn thì sát mép trên sa bàn)
+  const datTn = () => { const h = document.querySelector('header.top'), a = st.getBoundingClientRect(); if (!a.width) return; const b = h ? h.getBoundingClientRect().bottom - a.top : 0; st.style.setProperty('--tn-top', Math.max(12, Math.round(b - 4)) + 'px') };
+  datTn(); addEventListener('resize', datTn); setTimeout(datTn, 600); document.fonts && document.fonts.ready && document.fonts.ready.then(datTn);
   if (!$('xem')) document.body.insertAdjacentHTML('beforeend', '<div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>');
   let Q = { available: {}, check: {}, sold: {} };
   if (C.quy) try { const r = await fetch(C.quy, { cache: 'no-cache' }); if (r.ok) { const q = await r.json(); Q = { available: q.available || {}, check: q.check || {}, sold: q.sold || {} } } } catch (e) {}
