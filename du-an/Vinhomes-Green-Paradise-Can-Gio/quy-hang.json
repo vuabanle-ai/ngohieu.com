@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:31 30/12/2026",
+"updated": "11:26 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -8868,27 +8868,9 @@
 "MICC",
 "Mayhomes",
 "QCBest",
-"SVH",
-"Việt Á Land",
-"Việt Á Land 2"
+"SVH"
 ],
-"loai": "LK",
-"dt": "150.0",
-"dtxd": "320.5",
-"tcbg": "Thô không thang",
-"gia": 23790963134,
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 23790963134,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Việt Á Land 2",
-"gia": 23790963134,
-"tcbg": "Thô không thang"
-}
-]
+"tcbg": "14/09/2026"
 },
 "VT-90": {
 "src": [
