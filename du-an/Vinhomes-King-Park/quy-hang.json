@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "07:47 30/12/2026",
+ "updated": "07:52 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -430,16 +430,26 @@
    ]
   },
   "HT1-48": {
-   "src": "PHUGIA",
+   "src": "FUTUREHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
    "tcbg": "Xây thô",
-   "gia": 9469000000,
+   "gia": 7055060671,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 9469000000
-   }
+    "tttd": 7055060671
+   },
+   "offers": [
+    {
+     "src": "FUTUREHOMES",
+     "gia": 7055060671
+    },
+    {
+     "src": "PHUGIA",
+     "gia": 9469000000
+    }
+   ]
   },
   "HT1-88": {
    "src": "PHUGIA",
@@ -768,16 +778,26 @@
    ]
   },
   "HT2-46": {
-   "src": "PHUGIA",
+   "src": "FUTUREHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
    "tcbg": "Xây thô",
-   "gia": 9689000000,
+   "gia": 7055060671,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 9689000000
-   }
+    "tttd": 7055060671
+   },
+   "offers": [
+    {
+     "src": "FUTUREHOMES",
+     "gia": 7055060671
+    },
+    {
+     "src": "PHUGIA",
+     "gia": 9689000000
+    }
+   ]
   },
   "HT2-47": {
    "src": "QCBEST",
@@ -2420,16 +2440,26 @@
    ]
   },
   "TD5-55": {
-   "src": "PHUGIA",
+   "src": "FUTUREHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
    "tcbg": "Giãn xây",
-   "gia": 10037000000,
+   "gia": 6614257141,
    "chua_kpbt": true,
    "bg": {
-    "tttd": 10037000000
-   }
+    "tttd": 6614257141
+   },
+   "offers": [
+    {
+     "src": "FUTUREHOMES",
+     "gia": 6614257141
+    },
+    {
+     "src": "PHUGIA",
+     "gia": 10037000000
+    }
+   ]
   },
   "TD6-08": {
    "src": "VISION",
