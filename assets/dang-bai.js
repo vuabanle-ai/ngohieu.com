@@ -5,12 +5,22 @@
   const nay = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), het = e => e.dataset.han && e.dataset.han < nay;
   document.querySelectorAll('.nd-t').forEach(e => { if (het(e)) e.hidden = true });
   const ds = document.getElementById('ds'); if (!ds) return;
-  const $ = i => document.getElementById(i), B = [...ds.querySelectorAll('.nd-bai')], ten = $('tTen'), sdt = $('tSdt'), da = $('lDa');
+  const $ = i => document.getElementById(i), B = [...ds.querySelectorAll('.nd-bai')], ten = $('tTen'), sdt = $('tSdt'), tag = $('tTag'), da = $('lDa');
   const lay = k => { try { return localStorage.getItem(k) || '' } catch (e) { return '' } }, luu = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
   let loai = '', hen;
   const bao = t => { const b = $('bao'); b.textContent = t; b.hidden = false; clearTimeout(hen); hen = setTimeout(() => b.hidden = true, 3500) };
   const toi = () => [ten.value.trim(), sdt.value.trim()];
   const lienHe = () => { const [a, b] = toi(); return a || b ? '📞 Liên hệ ' + [a, b && b + ' (Zalo)'].filter(Boolean).join(': ') : '' };
+
+  // Hashtag sales tự gõ: có hay không có dấu # đều được. Có dấu phẩy thì mỗi cụm là một hashtag, không thì mỗi chữ một hashtag. Trùng hashtag của bài thì bỏ.
+  const tagRieng = b => {
+    const v = tag.value, co = new Set(b.querySelector('.nd-tag').dataset.goc.toLowerCase().split(/\s+/)), o = [];
+    for (const c of /[,;]/.test(v) ? v.split(/[,;]+/) : v.replace(/#/g, ' ').split(/\s+/)) {
+      const w = c.replace(/[^\p{L}\p{M}\p{N}_\s]/gu, ' ').trim().split(/\s+/).filter(Boolean), t = '#' + (w.length > 1 ? w.map(x => x[0].toUpperCase() + x.slice(1)).join('') : w[0] || '');
+      if (t.length > 1 && !co.has(t.toLowerCase())) { co.add(t.toLowerCase()); o.push(t) }
+    }
+    return o;
+  };
 
   // ---- ảnh: vẽ đè tên, số điện thoại lên dải chân (112px cuối ảnh 1080x1350)
   const ANH = new Map();
@@ -39,7 +49,7 @@
 
   function hienLH() {
     const t = lienHe();
-    B.forEach(b => { const e = b.querySelector('.nd-lh'); e.textContent = t || '📞 Điền tên, số điện thoại ở đầu trang để thêm liên hệ'; e.classList.toggle('thieu', !t) });
+    B.forEach(b => { const e = b.querySelector('.nd-lh'); e.textContent = t || '📞 Điền tên, số điện thoại ở đầu trang để thêm liên hệ'; e.classList.toggle('thieu', !t); const g = b.querySelector('.nd-tag'); g.textContent = [g.dataset.goc, ...tagRieng(b)].join(' ') });
   }
   function loc() {
     let n = 0; B.forEach(b => { const o = !het(b) && (!da.value || b.dataset.da.split(' ').includes(da.value)) && (!loai || b.dataset.loai === loai); b.hidden = !o; n += o });
@@ -47,8 +57,9 @@
     $('lLoai')?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === loai));
     $('tm')?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === da.value));
   }
-  ten.value = lay('nd_ten'); sdt.value = lay('nd_sdt');
-  [[ten, 'nd_ten'], [sdt, 'nd_sdt']].forEach(([e, k]) => e.addEventListener('input', () => { luu(k, e.value.trim()); hienLH() }));
+  ten.value = lay('nd_ten'); sdt.value = lay('nd_sdt'); tag.value = lay('nd_tag');
+  B.forEach(b => { const g = b.querySelector('.nd-tag'); g.dataset.goc = g.textContent });
+  [[ten, 'nd_ten'], [sdt, 'nd_sdt'], [tag, 'nd_tag']].forEach(([e, k]) => e.addEventListener('input', () => { luu(k, e.value.trim()); hienLH() }));
   da.addEventListener('change', loc);
   // Trang Tin tức dự án: bấm thư mục là lọc theo dự án đó
   $('tm')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { da.value = b.dataset.t; loc(); ds.scrollIntoView({ block: 'start' }) } });

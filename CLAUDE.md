@@ -566,6 +566,7 @@
 - Thêm bài: thêm mục lên ĐẦU `noi-dung-dang-bai/bai.json` (cách khai ghi ở đầu tools/noi_dung_dang_bai.py), chạy `python3 tools/noi_dung_dang_bai.py` để vẽ ảnh, MỞ ảnh ra xem, rồi `python3 tools/seo.py`. Khối giữa `<!-- ND-BAI -->`, `<!-- ND-CHON -->` do tool ghi, không sửa tay. Sửa dang-bai.css, dang-bai.js thì tăng `?v=` ở trang chủ và trang này. Vẽ ảnh cần Pillow + phông Montserrat; máy chủ GitHub chỉ dựng lại trang.
 - Mọi con số phải có nguồn (`nguon`: tài liệu chủ đầu tư hoặc bài báo có link). Bài báo thì viết lại bằng lời mình, không chép câu, không lấy ảnh của báo. Ảnh nền chỉ dùng phối cảnh, ảnh công trường có sẵn trong kho, không logo đại lý. Không hứa lợi nhuận, không ghi tên đại lý, số điện thoại.
 - Ưu đãi có ngày hết hạn thì khai `han` (ngày cuối còn dùng), qua ngày đó bài tự ẩn.
+- Ô "Hashtag của bạn" (`#tTag`, anh Hiếu yêu cầu 30/12/2026): sales tự gõ, nối vào sau hashtag của bài khi copy, có ở cả trang Tin tức dự án.
 - Tên, số điện thoại sales do người xem tự gõ, chỉ lưu trong máy họ, tự chèn vào lời đăng và dải chân ảnh (112 px cuối ảnh, đừng đặt chữ khác vào đó). Nút "Copy bài" là ngoại lệ của mục chặn copy. Link nguồn copy riêng để dán vào bình luận đầu tiên.
 - Trang dự án nào có bài thì cuối trang có nút "Bài đăng, ảnh cho sales" (`lien_quan` trong tools/seo.py).
 - Đã xem tới đâu ghi ở `tools/noi-dung-da-xem.json`: `lan_cuoi` theo dự án, `link` bài báo đã xét, để lượt sau không làm trùng.
