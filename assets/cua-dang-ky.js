@@ -1,11 +1,12 @@
-// Cửa đăng ký / đăng nhập choduan.com (anh Hiếu yêu cầu 30/12/2026): xem miễn phí 5 phút rồi mời đăng ký hoặc đăng nhập.
+// Khung mời đăng ký / đăng nhập choduan.com (anh Hiếu yêu cầu 30/12/2026): xem 5 phút thì mời đăng ký hoặc đăng nhập.
+// - 31/12/2026 (anh Hiếu): khung LUÔN đóng được (nút ×, phím Esc, nút "Để sau"), không đăng ký vẫn dùng web bình thường. Đóng rồi thì 7 ngày sau mới tự mời lại (nh_dong_khung).
 // - Nạp từ assets/chong-copy.js nên có ở mọi trang công khai. Trang trong BO không hiện (form gửi tin, trang nội bộ, chính sách).
 // - 5 phút = thời gian THẬT SỰ mở trang (tab đang hiện), cộng dồn mọi trang trên máy đó (localStorage nh_xem_giay).
 // - Tài khoản dùng chung toàn web: số điện thoại + mật khẩu (Firebase Auth, email giả <số>@u.ngohieu.com).
 // - Hồ sơ ghi ở Firestore users/{uid} (luật trong firestore.rules). Ghi chưa được thì giữ trên máy khách, lần sau vào tự gửi lại.
-// - Firebase lỗi mạng thì KHÔNG khoá trang. Máy tìm kiếm không bị ảnh hưởng: nội dung vẫn nằm đủ trong HTML.
+// - KHÔNG khoá trang, kể cả khi Firebase lỗi mạng. Máy tìm kiếm không bị ảnh hưởng: nội dung vẫn nằm đủ trong HTML.
 (() => {
-  const PHUT = 5, NHIP = 5, ZALO = 'https://zalo.me/0914669669', CS = '/chinh-sach-bao-mat/';
+  const PHUT = 5, NHIP = 5, NGHI = 7, ZALO = 'https://zalo.me/0914669669', CS = '/chinh-sach-bao-mat/';
   const BO = /^\/(crm|van-phong-ao|quan-tri|chinh-sach-bao-mat|gui-ban-cho-thue|am-thuc\/dang-ky-quan|tien-ich\/dang-ky)(\/|$)/;
   if (window.__cuaDK || window.top !== window || BO.test(location.pathname)) return;
   window.__cuaDK = true;
@@ -14,26 +15,26 @@
     set: (k, v) => { try { localStorage.setItem(k, v) } catch (_) {} },
     del: k => { try { localStorage.removeItem(k) } catch (_) {} }
   };
-  const VAO = 'nh_thanh_vien', XEM = 'nh_xem_giay', CHO = 'nh_ho_so_cho', DADK = 'nh_da_dang_ky';
+  const VAO = 'nh_thanh_vien', XEM = 'nh_xem_giay', CHO = 'nh_ho_so_cho', DADK = 'nh_da_dang_ky', DONG = 'nh_dong_khung';
 
   const CHU = {
-    vi: { td: 'Đăng ký / Đăng nhập', mt: 'để sử dụng tất cả các tính năng toàn diện của Chợ Dự Án', het: 'Anh/chị đã dùng hết 5 phút xem miễn phí', dk: 'Đăng ký', dn: 'Đăng nhập', mien: 'Đăng ký miễn phí, chưa tới 1 phút.', veDn: '← Quay lại đăng nhập', chuaCo: 'Chưa có tài khoản? Đăng ký',
+    vi: { td: 'Đăng ký / Đăng nhập', mt: 'để sử dụng tất cả các tính năng toàn diện của Chợ Dự Án', sau: 'Để sau, xem tiếp', dong: 'Đóng', dk: 'Đăng ký', dn: 'Đăng nhập', mien: 'Đăng ký miễn phí, chưa tới 1 phút.', veDn: '← Quay lại đăng nhập', chuaCo: 'Chưa có tài khoản? Đăng ký',
       ten: 'Họ và tên *', gioi: 'Giới tính', nam: 'Nam', nu: 'Nữ', khac: 'Khác', sdt: 'Số điện thoại *', email: 'Email', mk: 'Mật khẩu (từ 6 ký tự) *', mk1: 'Mật khẩu', mk2: 'Xác nhận mật khẩu *', noi: 'Nơi làm việc', gt: 'SĐT người giới thiệu', dy: 'Tôi đồng ý với', cs: 'Chính sách bảo mật', cua: 'của Chợ Dự Án', hien: 'Hiện mật khẩu', an: 'Ẩn mật khẩu',
       quen: 'Quên mật khẩu?', quenMt: 'Nhắn Zalo số điện thoại đã đăng ký. Mật khẩu cũ sẽ được xoá, sau đó anh/chị bấm Đăng ký với chính số đó để đặt mật khẩu mới.', zalo: 'Nhắn Zalo', cho: 'Đang xử lý…',
       eTen: 'Anh/chị nhập họ và tên.', eSdt: 'Số điện thoại gồm 10 số, ví dụ 0912 345 678.', eMail: 'Email chưa đúng, anh/chị kiểm tra lại hoặc để trống.', eMk: 'Mật khẩu cần ít nhất 6 ký tự.', eMk2: 'Hai ô mật khẩu chưa giống nhau.', eGt: 'SĐT người giới thiệu chưa đúng, có thể để trống.', eDy: 'Anh/chị tích đồng ý Chính sách bảo mật để tiếp tục.', eCo: 'Số này đã đăng ký rồi, anh/chị đăng nhập nhé.', eSai: 'Số điện thoại hoặc mật khẩu chưa đúng.', eNhieu: 'Thao tác quá nhiều lần, vui lòng thử lại sau ít phút.', eMang: 'Mạng đang chập chờn, anh/chị kiểm tra kết nối rồi thử lại.', eChung: 'Có lỗi xảy ra, vui lòng thử lại' },
-    en: { td: 'Sign up / Log in', mt: 'to use all the features of Chợ Dự Án', het: 'Your 5-minute free preview has ended', dk: 'Sign up', dn: 'Log in', mien: 'Free, takes less than a minute.', veDn: '← Back to log in', chuaCo: 'No account yet? Sign up',
+    en: { td: 'Sign up / Log in', mt: 'to use all the features of Chợ Dự Án', sau: 'Not now, keep browsing', dong: 'Close', dk: 'Sign up', dn: 'Log in', mien: 'Free, takes less than a minute.', veDn: '← Back to log in', chuaCo: 'No account yet? Sign up',
       ten: 'Full name *', gioi: 'Gender', nam: 'Male', nu: 'Female', khac: 'Other', sdt: 'Phone number *', email: 'Email', mk: 'Password (6+ characters) *', mk1: 'Password', mk2: 'Confirm password *', noi: 'Workplace', gt: "Referrer's phone", dy: 'I agree to the', cs: 'Privacy Policy', cua: 'of Chợ Dự Án', hien: 'Show password', an: 'Hide password',
       quen: 'Forgot password?', quenMt: 'Message us on Zalo with your registered phone number. We will clear the old password, then sign up again with the same number.', zalo: 'Message on Zalo', cho: 'Please wait…',
       eTen: 'Please enter your full name.', eSdt: 'Please enter a 10-digit Vietnamese phone number.', eMail: 'This email looks wrong. Check it or leave it blank.', eMk: 'Password needs at least 6 characters.', eMk2: 'The two passwords do not match.', eGt: "Referrer's phone looks wrong. You can leave it blank.", eDy: 'Please agree to the Privacy Policy to continue.', eCo: 'This number is already registered. Please log in.', eSai: 'Wrong phone number or password.', eNhieu: 'Too many attempts. Please try again in a few minutes.', eMang: 'Connection problem. Please check your network and try again.', eChung: 'Something went wrong, please try again' },
-    ko: { td: '회원가입 / 로그인', mt: 'Chợ Dự Án의 모든 기능을 이용하세요', het: '5분 무료 체험이 끝났습니다', dk: '회원가입', dn: '로그인', mien: '무료이며 1분도 걸리지 않습니다.', veDn: '← 로그인으로 돌아가기', chuaCo: '계정이 없으신가요? 회원가입',
+    ko: { td: '회원가입 / 로그인', mt: 'Chợ Dự Án의 모든 기능을 이용하세요', sau: '나중에 하고 계속 보기', dong: '닫기', dk: '회원가입', dn: '로그인', mien: '무료이며 1분도 걸리지 않습니다.', veDn: '← 로그인으로 돌아가기', chuaCo: '계정이 없으신가요? 회원가입',
       ten: '이름 *', gioi: '성별', nam: '남성', nu: '여성', khac: '기타', sdt: '전화번호 *', email: '이메일', mk: '비밀번호 (6자 이상) *', mk1: '비밀번호', mk2: '비밀번호 확인 *', noi: '직장', gt: '추천인 전화번호', dy: '동의합니다:', cs: '개인정보 처리방침', cua: '(Chợ Dự Án)', hien: '비밀번호 표시', an: '비밀번호 숨기기',
       quen: '비밀번호를 잊으셨나요?', quenMt: '가입한 전화번호를 Zalo로 보내 주세요. 기존 비밀번호를 삭제해 드리면 같은 번호로 다시 가입하시면 됩니다.', zalo: 'Zalo 문의', cho: '처리 중…',
       eTen: '이름을 입력해 주세요.', eSdt: '베트남 전화번호 10자리를 입력해 주세요.', eMail: '이메일을 확인하거나 비워 두세요.', eMk: '비밀번호는 6자 이상이어야 합니다.', eMk2: '비밀번호가 일치하지 않습니다.', eGt: '추천인 번호를 확인하거나 비워 두세요.', eDy: '계속하려면 개인정보 처리방침에 동의해 주세요.', eCo: '이미 가입된 번호입니다. 로그인해 주세요.', eSai: '전화번호 또는 비밀번호가 올바르지 않습니다.', eNhieu: '시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.', eMang: '네트워크를 확인한 뒤 다시 시도해 주세요.', eChung: '오류가 발생했습니다. 다시 시도해 주세요' },
-    zh: { td: '注册 / 登录', mt: '即可使用 Chợ Dự Án 的全部功能', het: '5 分钟免费浏览已结束', dk: '注册', dn: '登录', mien: '免费注册，不到 1 分钟。', veDn: '← 返回登录', chuaCo: '还没有账号？注册',
+    zh: { td: '注册 / 登录', mt: '即可使用 Chợ Dự Án 的全部功能', sau: '以后再说，继续浏览', dong: '关闭', dk: '注册', dn: '登录', mien: '免费注册，不到 1 分钟。', veDn: '← 返回登录', chuaCo: '还没有账号？注册',
       ten: '姓名 *', gioi: '性别', nam: '男', nu: '女', khac: '其他', sdt: '手机号 *', email: '邮箱', mk: '密码（至少 6 位）*', mk1: '密码', mk2: '确认密码 *', noi: '工作单位', gt: '推荐人手机号', dy: '我同意', cs: '隐私政策', cua: '（Chợ Dự Án）', hien: '显示密码', an: '隐藏密码',
       quen: '忘记密码？', quenMt: '请通过 Zalo 发送您注册的手机号。旧密码删除后，用同一号码重新注册即可设置新密码。', zalo: 'Zalo 联系', cho: '处理中…',
       eTen: '请输入姓名。', eSdt: '请输入 10 位越南手机号。', eMail: '邮箱格式不正确，可留空。', eMk: '密码至少 6 位。', eMk2: '两次输入的密码不一致。', eGt: '推荐人手机号不正确，可留空。', eDy: '请先同意隐私政策。', eCo: '该号码已注册，请登录。', eSai: '手机号或密码不正确。', eNhieu: '操作过于频繁，请稍后再试。', eMang: '网络不稳定，请检查后重试。', eChung: '出现错误，请重试' },
-    ja: { td: '新規登録 / ログイン', mt: 'Chợ Dự Án のすべての機能をご利用いただけます', het: '5 分間の無料閲覧が終了しました', dk: '新規登録', dn: 'ログイン', mien: '無料、1 分以内で完了します。', veDn: '← ログインに戻る', chuaCo: 'アカウントをお持ちでない方は新規登録',
+    ja: { td: '新規登録 / ログイン', mt: 'Chợ Dự Án のすべての機能をご利用いただけます', sau: 'あとで登録して閲覧を続ける', dong: '閉じる', dk: '新規登録', dn: 'ログイン', mien: '無料、1 分以内で完了します。', veDn: '← ログインに戻る', chuaCo: 'アカウントをお持ちでない方は新規登録',
       ten: '氏名 *', gioi: '性別', nam: '男性', nu: '女性', khac: 'その他', sdt: '電話番号 *', email: 'メール', mk: 'パスワード（6 文字以上）*', mk1: 'パスワード', mk2: 'パスワード確認 *', noi: '勤務先', gt: '紹介者の電話番号', dy: '同意します：', cs: 'プライバシーポリシー', cua: '（Chợ Dự Án）', hien: 'パスワードを表示', an: 'パスワードを隠す',
       quen: 'パスワードをお忘れですか？', quenMt: '登録した電話番号を Zalo でお送りください。古いパスワードを削除しますので、同じ番号で再登録してください。', zalo: 'Zalo で連絡', cho: '処理中…',
       eTen: '氏名を入力してください。', eSdt: 'ベトナムの電話番号 10 桁を入力してください。', eMail: 'メールを確認するか、空欄にしてください。', eMk: 'パスワードは 6 文字以上です。', eMk2: 'パスワードが一致しません。', eGt: '紹介者の電話番号を確認するか、空欄にしてください。', eDy: 'プライバシーポリシーに同意してください。', eCo: 'この番号は登録済みです。ログインしてください。', eSai: '電話番号またはパスワードが違います。', eNhieu: '試行回数が多すぎます。しばらくしてからお試しください。', eMang: '通信状況を確認して再度お試しください。', eChung: 'エラーが発生しました。もう一度お試しください' }
@@ -64,27 +65,30 @@
     } catch (_) {}
   }
 
-  // --- Trang khác dùng chung: NHTV.fb() lấy Firebase, NHTV.mo() mở khung (đóng được khi chưa hết 5 phút; trả về false nếu lỗi mạng)
+  // --- Trang khác dùng chung: NHTV.fb() lấy Firebase, NHTV.mo() mở khung (trả về false nếu lỗi mạng)
   let bang = null;                                 // khung đang mở
   window.NHTV = { fb, mo: async () => kho.get(VAO) === '1' || khoa(true) };
 
   // --- Đếm 5 phút
   if (kho.get(VAO) === '1') { if (kho.get(CHO)) setTimeout(guiHoSo, 4000); return }
   let giay = Math.max(0, +kho.get(XEM) || 0), dangMo = false;
+  // Khách đã đóng khung mời thì NGHI ngày sau mới tự mời lại; nút Đăng ký / Đăng nhập ở đầu trang vẫn mở được bất cứ lúc nào
+  const nghi = () => { const t = +kho.get(DONG) || 0; return t > 0 && Date.now() - t < NGHI * 864e5 };
   const dem = setInterval(() => {
     if (kho.get(VAO) === '1') { clearInterval(dem); return }
     if (document.visibilityState !== 'visible') return;
-    giay = Math.max(giay, +kho.get(XEM) || 0) + NHIP; kho.set(XEM, String(giay));
-    if (giay >= PHUT * 60) khoa();
+    giay = Math.max(giay, +kho.get(XEM) || 0);
+    if (giay < PHUT * 60) { giay += NHIP; kho.set(XEM, String(giay)) }
+    if (giay >= PHUT * 60 && !nghi()) khoa();
   }, NHIP * 1000);
-  if (giay >= PHUT * 60) khoa();
+  if (giay >= PHUT * 60 && !nghi()) khoa();
 
-  async function khoa(tuMo) {                       // tuMo: khách tự bấm mở, còn hạn xem thì đóng được
-    if (bang) { if (!tuMo) bang.cung(); return }
+  async function khoa() {                           // mở khung mời; khách đóng lúc nào cũng được
+    if (bang) return;
     if (dangMo) return; dangMo = true;
     let f; try { f = await fb() } catch (_) { dangMo = false; return false }      // lỗi mạng: thử lại ở nhịp sau
     if (laTV(f.auth.currentUser)) { kho.set(VAO, '1'); clearInterval(dem); dangMo = false; dispatchEvent(new Event('nh-dang-nhap')); return }
-    dangMo = false; hien(tuMo && giay < PHUT * 60);
+    dangMo = false; hien();
   }
 
   const CSS = `
@@ -103,6 +107,7 @@
 #cuaDK .cdk-nut:hover{background:#b5121a;border-color:#b5121a}#cuaDK .cdk-nut.cdk-v{background:#fff;color:#e31b23;margin-top:10px}#cuaDK .cdk-nut.cdk-v:hover{background:#fff1f1}#cuaDK .cdk-nut:disabled{opacity:.6;cursor:wait}
 #cuaDK .cdk-lk{align-self:flex-start;border:0;background:none;color:#c4141c;font-size:15px;font-weight:700;padding:6px 0;margin:0 0 8px;cursor:pointer}
 #cuaDK .cdk-lk.cdk-d{margin:6px 0 0}
+#cuaDK .cdk-sau{display:block;margin:10px auto 0;min-height:40px;border:0;background:none;color:#5d636a;font-size:15px;font-weight:600;padding:6px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#cuaDK .cdk-sau:hover{color:#24272b}
 #cuaDK .cdk-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}#cuaDK .cdk-l.cdk-m{grid-template-columns:minmax(0,1fr)}
 #cuaDK label.cdk-f{display:block;font-size:13px;font-weight:600;color:#4b5157;margin:0}
 #cuaDK .cdk-f input,#cuaDK .cdk-f select{display:block;width:100%;height:44px;margin:3px 0 0;border:1.5px solid #d5d8dc;border-radius:10px;background:#fff;color:#24272b;font-size:16px;font-weight:400;padding:0 12px;-webkit-appearance:none;appearance:none}
@@ -121,14 +126,14 @@
   const e164 = raw => { let d = String(raw || '').replace(/\D/g, ''); if (d.startsWith('84')) d = d.slice(2); if (d.startsWith('0')) d = d.slice(1); return /^\d{9}$/.test(d) ? '+84' + d : null };
   const mailOf = p => p.slice(1) + '@u.ngohieu.com';
 
-  function hien(dongDuoc) {
+  function hien() {
     const T = CHU[nn()], st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     const d = document.createElement('dialog'); d.id = 'cuaDK'; d.setAttribute('aria-labelledby', 'cdkTd');
     // data-mk: báo assets/mat-khau.js bỏ qua, form này có nút mắt và Quên mật khẩu riêng
     const mk = (id, nhan, ac) => `<label class="cdk-f">${nhan}<span class="cdk-k"><input id="${id}" type="password" data-mk="1" autocomplete="${ac}" maxlength="100"><button type="button" class="cdk-mat" aria-label="${T.hien}">${MAT}</button></span></label>`;
     const o = (id, nhan, them) => `<label class="cdk-f">${nhan}<input id="${id}" ${them}></label>`;
-    d.innerHTML = `<button type="button" class="cdk-x" aria-label="×"${dongDuoc ? '' : ' hidden'}>×</button><div class="cdk-o"><div class="cdk-t"><img src="/assets/logo-cho-du-an.png" alt="Chợ Dự Án" width="190" height="190"><h2 id="cdkTd">${T.td}</h2><p>${T.mt}</p></div><div class="cdk-p">
-<div data-b="chon"><p class="cdk-het" data-het${dongDuoc ? ' hidden' : ''}>${T.het}</p><p class="cdk-g">${T.mien}</p><button type="button" class="cdk-nut" data-di="dk">${T.dk}</button><button type="button" class="cdk-nut cdk-v" data-di="dn">${T.dn}</button></div>
+    d.innerHTML = `<button type="button" class="cdk-x" aria-label="${T.dong}">×</button><div class="cdk-o"><div class="cdk-t"><img src="/assets/logo-cho-du-an.png" alt="Chợ Dự Án" width="190" height="190"><h2 id="cdkTd">${T.td}</h2><p>${T.mt}</p></div><div class="cdk-p">
+<div data-b="chon"><p class="cdk-g">${T.mien}</p><button type="button" class="cdk-nut" data-di="dk">${T.dk}</button><button type="button" class="cdk-nut cdk-v" data-di="dn">${T.dn}</button><button type="button" class="cdk-sau" data-sau>${T.sau}</button></div>
 <form data-b="dk" novalidate hidden><button type="button" class="cdk-lk" data-di="dn">${T.veDn}</button><div class="cdk-l">
 ${o('cdkTen', T.ten, 'type="text" autocomplete="name" maxlength="80"')}
 <label class="cdk-f">${T.gioi}<select id="cdkGioi"><option value=""></option><option value="nam">${T.nam}</option><option value="nu">${T.nu}</option><option value="khac">${T.khac}</option></select></label>
@@ -148,14 +153,19 @@ ${o('cdkNoi', T.noi, 'type="text" autocomplete="organization" maxlength="120"')}
       d.querySelectorAll('.cdk-e').forEach(x => x.textContent = '');
       const i = d.querySelector(`[data-b="${b}"] input`); if (i && matchMedia('(hover:hover)').matches) i.focus();
     };
-    const thoi = () => { xong = true; bang = null; d.close(); d.remove(); st.remove() };
-    bang = { cung() { dongDuoc = false; d.querySelector('.cdk-x').hidden = true; d.querySelector('[data-het]').hidden = false } };
-    // Phím tắt của sa bàn, phím Esc không được lọt ra ngoài hay đóng khung
-    d.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); if (dongDuoc) thoi() } });
-    d.addEventListener('cancel', e => e.preventDefault());
-    d.addEventListener('close', () => { if (!xong) d.showModal() });
+    // boQua: khách tự đóng mà không đăng ký. Đã qua 5 phút thì ghi lại để NGHI ngày sau mới mời lại.
+    const thoi = boQua => {
+      if (xong) return; xong = true; bang = null;
+      if (boQua && giay >= PHUT * 60) kho.set(DONG, String(Date.now()));
+      try { d.close() } catch (_) {} d.remove(); st.remove();
+    };
+    bang = d;
+    // Phím tắt của sa bàn không được lọt ra ngoài; Esc, nút quay lại của điện thoại đóng khung
+    d.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); thoi(true) } });
+    d.addEventListener('cancel', e => { e.preventDefault(); thoi(true) });
+    d.addEventListener('close', () => thoi(true));
     d.addEventListener('click', e => {
-      if (e.target.closest('.cdk-x')) { thoi(); return }
+      if (e.target.closest('.cdk-x,[data-sau]')) { thoi(true); return }
       const di = e.target.closest('[data-di]'); if (di) { buoc(di.dataset.di); return }
       if (e.target.closest('[data-quen]')) { const q = d.querySelector('.cdk-q'); q.hidden = !q.hidden; return }
       const m = e.target.closest('.cdk-mat'); if (m) { const i = m.previousElementSibling, h = i.type === 'password'; i.type = h ? 'text' : 'password'; m.classList.toggle('cdk-on', h); m.setAttribute('aria-label', h ? T.an : T.hien) }
