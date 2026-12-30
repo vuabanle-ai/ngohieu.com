@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:26 30/12/2026",
+"updated": "09:41 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -5286,22 +5286,6 @@
 "gia": 26114000000,
 "bg": {
 "tts": 24030000000
-}
-},
-"ĐLBM-277": {
-"src": [
-"Home Plus"
-],
-"loai": "Shophouse",
-"dt": "110.0",
-"dtxd": "401.0",
-"tcbg": "THÔ",
-"huong": "Đông Bắc",
-"gia": 26114107738,
-"bg": {
-"tttd": 23497000000,
-"tts": 21731000000,
-"vay": 24322000000
 }
 },
 "ĐLBM-40": {
@@ -15018,6 +15002,13 @@
 "dt": "110.0",
 "gia": 27472474092,
 "since": "02/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐLBM-277": {
+"loai": "Shophouse",
+"dt": "110.0",
+"gia": 26114107738,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "ĐLBM-29": {
