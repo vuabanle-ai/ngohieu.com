@@ -1,5 +1,5 @@
 {
- "updated": "10:46 30/12/2026",
+ "updated": "11:03 30/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -107,6 +107,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "RM",
    "SSM",
@@ -324,6 +325,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "RM",
    "SSM",
@@ -336,6 +338,7 @@
    "MD",
    "MG",
    "MH",
+   "MICC",
    "MVQC",
    "RM",
    "SSM",
@@ -1259,7 +1262,6 @@
    "boi_do": [
     "DML",
     "MD",
-    "MICC",
     "THP",
     "VHS",
     "VIC"
@@ -1435,7 +1437,6 @@
    ],
    "boi_do": [
     "MD",
-    "MICC",
     "THP",
     "VIC"
    ]
