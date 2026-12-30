@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "17:16 29/12/2026",
+"updated": "09:21 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -445,22 +445,6 @@
 "vay": 27837000000
 }
 },
-"KĐ2-06": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự song lập - Shop",
-"dt": "209.5",
-"dtxd": "455.9",
-"tcbg": "Thô",
-"huong": "Đông-Nam Tây-Nam",
-"gia": 38025420506,
-"bg": {
-"tttd": 34258000000,
-"tts": 31702000000,
-"vay": 35451000000
-}
-},
 "KĐ2-12": {
 "src": [
 "SSM",
@@ -624,22 +608,6 @@
 "vay": 16202000000
 },
 "quy": "Độc quyền 5S"
-},
-"KĐ5-33": {
-"src": [
-"Mayhomes"
-],
-"loai": "Shophouse",
-"dt": "84.0",
-"dtxd": "316.6",
-"tcbg": "Hoàn thiện",
-"huong": "Tây-Nam",
-"gia": 18744113511,
-"bg": {
-"tttd": 15591000000,
-"tts": 14418000000,
-"vay": 16138000000
-}
 },
 "KĐ5-45": {
 "src": [
@@ -845,8 +813,7 @@
 },
 "KĐ6-78": {
 "src": [
-"MD Land",
-"Mayhomes"
+"MD Land"
 ],
 "loai": "BTSL - Shop",
 "dt": "153",
@@ -859,19 +826,7 @@
 "tts": 28278000000,
 "vay": 31780000000
 },
-"quy": "Độc quyền MD Land",
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 34123058978,
-"tcbg": "Thô không thang"
-},
-{
-"src": "MD Land",
-"gia": 34123058978,
-"tcbg": "Thô không thang"
-}
-]
+"quy": "Độc quyền MD Land"
 },
 "KĐ6-84": {
 "src": [
@@ -940,22 +895,6 @@
 "tcbg": "Thô"
 }
 ]
-},
-"KĐ7-108": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự song lập - Shop",
-"dt": "150.0",
-"dtxd": "355.9",
-"tcbg": "Thô không thang",
-"huong": "Đông-Bắc",
-"gia": 23807573604,
-"bg": {
-"tttd": 21419000000,
-"tts": 19806000000,
-"vay": 22171000000
-}
 },
 "KĐ7-109": {
 "src": [
@@ -1202,22 +1141,6 @@
 "tttd": 35346000000,
 "tts": 36220000000,
 "vay": 40066000000
-}
-},
-"NT1-06": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự song lập",
-"dt": "160.0",
-"dtxd": "377.1",
-"tcbg": "Thô xây trong 1 năm",
-"huong": "Đông - Bắc",
-"gia": 38289386533,
-"bg": {
-"tttd": 38116000000,
-"tts": 35535000000,
-"vay": 39321000000
 }
 },
 "NT1-108": {
@@ -1875,50 +1798,19 @@
 }
 ]
 },
-"NT2-66": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự song lập",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Thô",
-"huong": "Tây - Nam",
-"gia": 32891957048,
-"bg": {
-"tttd": 29633000000,
-"tts": 27421000000,
-"vay": 30665000000
-}
-},
 "NT2-67": {
 "src": [
-"MICC",
-"Mayhomes"
+"MICC"
 ],
-"loai": "Biệt thự song lập",
-"dt": "140.0",
+"loai": "Song lập",
 "dtxd": "338.4",
 "tcbg": "Thô",
-"huong": "Tây - Nam",
+"huong": "ĐB",
 "gia": 32475157915,
 "bg": {
 "tttd": 29257000000,
-"tts": 27074000000,
-"vay": 30276000000
-},
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 32475157915,
-"tcbg": "Thô"
-},
-{
-"src": "MICC",
-"gia": 32475157915,
-"tcbg": "Thô"
+"tts": 27073000000
 }
-]
 },
 "NT2-68": {
 "src": [
@@ -3819,22 +3711,6 @@
 },
 "quy": "Độc quyền 5S"
 },
-"VX1-16": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "240.0",
-"dtxd": "399.5",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 62011971422,
-"bg": {
-"tttd": 55799000000,
-"tts": 51604000000,
-"vay": 57756000000
-}
-},
 "VX1-21": {
 "src": [
 "Phúc Lộc"
@@ -3873,22 +3749,6 @@
 "bg": {
 "tts": 58571472945,
 "vay": 48646000000
-}
-},
-"VX1-40": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "240.0",
-"dtxd": "399.5",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 58571472945,
-"bg": {
-"tttd": 52702000000,
-"tts": 48739000000,
-"vay": 54551000000
 }
 },
 "VX1-41": {
@@ -4257,22 +4117,6 @@
 }
 ]
 },
-"VX2-42": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "245.92",
-"dtxd": "433.3",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 55740887660,
-"bg": {
-"tttd": 50152000000,
-"tts": 46378000000,
-"vay": 51913000000
-}
-},
 "VX2-48": {
 "src": [
 "Home Plus"
@@ -4299,22 +4143,6 @@
 "gia": 23962996815,
 "bg": {
 "tttd": 21555000000,
-"tts": 19930000000,
-"vay": 22314000000
-}
-},
-"VX2-58": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 23962996815,
-"bg": {
-"tttd": 21556000000,
 "tts": 19930000000,
 "vay": 22314000000
 }
@@ -4475,20 +4303,12 @@
 },
 "VX2-73": {
 "src": [
-"Mayhomes",
 "VSL"
 ],
-"loai": "Liền kề",
+"loai": "VBCN",
 "dt": "144.0",
 "dtxd": "405.5",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 24034544927,
-"bg": {
-"tttd": 21619000000,
-"tts": 19989000000,
-"vay": 22380000000
-}
+"tcbg": "Thô"
 },
 "VX2-74": {
 "src": [
@@ -4532,38 +4352,6 @@
 "tcbg": "Thô",
 "gia": 11500000000,
 "quy": "Độc quyền Newstarland"
-},
-"VX3-22": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "260.0",
-"dtxd": "431.6",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 57628004843,
-"bg": {
-"tttd": 51851000000,
-"tts": 47950000000,
-"vay": 53671000000
-}
-},
-"VX3-24": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "260.0",
-"dtxd": "431.6",
-"tcbg": "Thô",
-"huong": "Đông Nam",
-"gia": 59442475578,
-"bg": {
-"tttd": 53485000000,
-"tts": 49463000000,
-"vay": 55362000000
-}
 },
 "VX3-28": {
 "src": [
@@ -4915,22 +4703,6 @@
 "tttd": 49299000000,
 "tts": 45588000000,
 "vay": 51031000000
-}
-},
-"VX3-87": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "257.5",
-"dtxd": "433.3",
-"tcbg": "Thô",
-"huong": "Tây Bắc",
-"gia": 53953462253,
-"bg": {
-"tttd": 48541000000,
-"tts": 44887000000,
-"vay": 50247000000
 }
 },
 "VX3-96": {
@@ -5300,22 +5072,6 @@
 "tttd": 21725000000,
 "tts": 20087000000,
 "vay": 22490000000
-}
-},
-"VX8-03": {
-"src": [
-"Mayhomes"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "240.0",
-"dtxd": "399.5",
-"tcbg": "Thô",
-"huong": "Tây Nam",
-"gia": 58201850383,
-"bg": {
-"tttd": 52369000000,
-"tts": 48431000000,
-"vay": 54207000000
 }
 },
 "ĐD-01": {
@@ -8460,26 +8216,11 @@
 },
 "NT2-95": {
 "src": [
-"Bighomes",
-"Mayhomes"
+"Bighomes"
 ],
 "loai": "Biệt thự song lập",
-"dt": "163.7",
 "dtxd": "377.1",
-"tcbg": "Thô xây trong 1 năm",
-"huong": "Tây - Bắc",
 "gia": 37100000000,
-"offers": [
-{
-"src": "Bighomes",
-"gia": 37100000000
-},
-{
-"src": "Mayhomes",
-"gia": 37117098261,
-"tcbg": "Thô xây trong 1 năm"
-}
-],
 "why": "bảng hàng ghi Check admin"
 },
 "PB-102": {
@@ -11224,6 +10965,13 @@
 "tcbg": "Thô",
 "gia": 44500000000
 },
+"KĐ2-06": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "209.5",
+"gia": 38025420506,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "KĐ2-15": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -11319,6 +11067,13 @@
 "loai": "Shophouse",
 "gia": 18888593607,
 "since": "28/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ5-33": {
+"loai": "Shophouse",
+"dt": "84.0",
+"gia": 18744113511,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "KĐ5-37": {
@@ -11466,6 +11221,13 @@
 "dt": "150.0",
 "gia": 23323079133,
 "since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"KĐ7-108": {
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"gia": 23807573604,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "KĐ7-117": {
@@ -11650,6 +11412,13 @@
 "tcbg": "Thô có thang",
 "gia": 16974807728
 },
+"NT1-06": {
+"loai": "Biệt thự song lập",
+"dt": "160.0",
+"gia": 38289386533,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "NT1-104": {
 "since": "07/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Bighomes",
@@ -11775,6 +11544,13 @@
 "dt": "140.0",
 "gia": 32924121644,
 "since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"NT2-66": {
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"gia": 32891957048,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "NT2-73": {
@@ -13957,6 +13733,13 @@
 "dtxd": "249.4",
 "tcbg": "Biệt thự song lập"
 },
+"VX1-16": {
+"loai": "Biệt thự đơn lập",
+"dt": "240.0",
+"gia": 62011971422,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX1-17": {
 "since": "24/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -13991,6 +13774,13 @@
 "dt": "126.0",
 "gia": 22904307441,
 "since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX1-40": {
+"loai": "Biệt thự đơn lập",
+"dt": "240.0",
+"gia": 58571472945,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VX1-57": {
@@ -14116,6 +13906,13 @@
 "tcbg": "Có BC, có mái",
 "gia": 15134899679
 },
+"VX2-42": {
+"loai": "Biệt thự đơn lập",
+"dt": "245.92",
+"gia": 55740887660,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX2-43": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -14166,6 +13963,13 @@
 "loai": "VX2-57",
 "dtxd": "405.5",
 "tcbg": "Liền kề"
+},
+"VX2-58": {
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"gia": 23962996815,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý"
 },
 "VX2-65": {
 "since": "26/11/2026",
@@ -14348,6 +14152,20 @@
 "dtxd": "249.0",
 "gia": 16922184898
 },
+"VX3-22": {
+"loai": "Biệt thự đơn lập",
+"dt": "260.0",
+"gia": 57628004843,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-24": {
+"loai": "Biệt thự đơn lập",
+"dt": "260.0",
+"gia": 59442475578,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
 "VX3-36": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -14401,6 +14219,13 @@
 "loai": "Liền Kề",
 "dt": "126.0",
 "since": "28/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX3-87": {
+"loai": "Biệt thự đơn lập",
+"dt": "257.5",
+"gia": 53953462253,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VX3-91": {
@@ -14791,6 +14616,13 @@
 "dt": "240.0",
 "gia": 58571732738,
 "since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"VX8-03": {
+"loai": "Biệt thự đơn lập",
+"dt": "240.0",
+"gia": 58201850383,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "VX8-13": {
