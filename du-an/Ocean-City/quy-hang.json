@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:41 30/12/2026",
+"updated": "10:41 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -889,6 +889,19 @@
 "tcbg": "Thô"
 }
 ]
+},
+"KĐ7-108": {
+"src": [
+"Phúc Lộc"
+],
+"loai": "Biệt thự song lập - Shop",
+"dt": "150.0",
+"dtxd": "355.9",
+"tcbg": "Thô không thang",
+"gia": 23807573604,
+"bg": {
+"tts": 19806000000
+}
 },
 "KĐ7-109": {
 "src": [
@@ -10935,13 +10948,6 @@
 "dt": "150.0",
 "gia": 23323079133,
 "since": "09/12/2026",
-"why": "không còn trên bảng hàng đại lý"
-},
-"KĐ7-108": {
-"loai": "Biệt thự song lập - Shop",
-"dt": "150.0",
-"gia": 23807573604,
-"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "KĐ7-117": {
