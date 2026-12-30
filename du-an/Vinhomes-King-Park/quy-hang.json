@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:37 30/12/2026",
+ "updated": "10:42 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -740,10 +740,6 @@
     {
      "src": "PHUGIA",
      "gia": null
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 7027424797
     }
    ]
   },
@@ -1080,10 +1076,6 @@
     {
      "src": "VICTORY",
      "gia": 6992435734
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 6992435734
     }
    ]
   },
@@ -1112,10 +1104,6 @@
     },
     {
      "src": "VICTORY",
-     "gia": 6992435734
-    },
-    {
-     "src": "ATDHOMES",
      "gia": 6992435734
     }
    ]
@@ -1187,10 +1175,6 @@
     {
      "src": "PHUGIA",
      "gia": null
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 6985674839
     }
    ]
   },
@@ -2383,10 +2367,6 @@
     {
      "src": "VICTORY",
      "gia": 6556753153
-    },
-    {
-     "src": "ATDHOMES",
-     "gia": 6556753153
     }
    ]
   },
@@ -2831,10 +2811,6 @@
     },
     {
      "src": "VICTORY",
-     "gia": 7067439776
-    },
-    {
-     "src": "ATDHOMES",
      "gia": 7067439776
     }
    ]
