@@ -64,9 +64,9 @@
     } catch (_) {}
   }
 
-  // --- Trang khác dùng chung: NHTV.fb() lấy Firebase, NHTV.mo() mở khung (đóng được khi chưa hết 5 phút)
+  // --- Trang khác dùng chung: NHTV.fb() lấy Firebase, NHTV.mo() mở khung (đóng được khi chưa hết 5 phút; trả về false nếu lỗi mạng)
   let bang = null;                                 // khung đang mở
-  window.NHTV = { fb, mo: () => { if (kho.get(VAO) !== '1') khoa(true) } };
+  window.NHTV = { fb, mo: async () => kho.get(VAO) === '1' || khoa(true) };
 
   // --- Đếm 5 phút
   if (kho.get(VAO) === '1') { if (kho.get(CHO)) setTimeout(guiHoSo, 4000); return }
@@ -82,7 +82,7 @@
   async function khoa(tuMo) {                       // tuMo: khách tự bấm mở, còn hạn xem thì đóng được
     if (bang) { if (!tuMo) bang.cung(); return }
     if (dangMo) return; dangMo = true;
-    let f; try { f = await fb() } catch (_) { dangMo = false; return }      // lỗi mạng: thử lại ở nhịp sau
+    let f; try { f = await fb() } catch (_) { dangMo = false; return false }      // lỗi mạng: thử lại ở nhịp sau
     if (laTV(f.auth.currentUser)) { kho.set(VAO, '1'); clearInterval(dem); dangMo = false; dispatchEvent(new Event('nh-dang-nhap')); return }
     dangMo = false; hien(tuMo && giay < PHUT * 60);
   }

@@ -1,0 +1,21 @@
+/* Nút Đăng ký / Đăng nhập ở đầu trang (anh Hiếu yêu cầu 31/12/2026, thay nút Mở sa bàn 3D). Xem assets/nut-thanh-vien.js */
+.top .btn.red.tv{display:inline-flex;gap:6px;flex:none}
+.tv svg{width:18px;height:18px;flex:none}
+.tv .tv-vao,.tv.vao .tv-dk{display:none}.tv.vao .tv-vao{display:inline}
+.tv[aria-busy=true]{opacity:.65;cursor:wait}
+@media(max-width:940px){.top .btn.red.tv .tv-c{display:none}.top .btn.red.tv{width:40px;padding:0}}
+@media(max-width:760px){.top .btn.red.tv{order:9;width:34px;min-height:34px;border-radius:9px;margin-left:0!important}}
+#tvBang{position:fixed;z-index:60;width:min(270px,calc(100vw - 24px));background:#fff;color:#24272b;border:1px solid #e3e5e8;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:14px;font-size:14.5px;line-height:1.45}
+#tvBang b{display:block;font-size:16px;overflow-wrap:anywhere}#tvBang p{margin:2px 0 12px;color:#5d636a}
+#tvBang button{display:block;width:100%;min-height:42px;border:2px solid #e3e5e8;border-radius:10px;background:#fff;color:#c4141c;font:inherit;font-weight:700;cursor:pointer}
+#tvBang button:hover{background:#fff1f1}#tvBang button:disabled{opacity:.6}
+/* Nhường chỗ cho menu: không díu chữ, không có thanh cuộn */
+@media(min-width:941px){.top .btn.red.tv{padding-inline:10px}.top .btn.red.tv svg{display:none}.top .menu a{padding-inline:5px}}
+@media(min-width:941px) and (max-width:1000px){.top .btn.red.tv .tv-c{display:none}.top .btn.red.tv{width:40px;padding:0}.top .btn.red.tv svg{display:block}}
+@media(min-width:821px) and (max-width:1000px){.top .menu a{padding-inline:4px;font-size:14px}}
+@media(max-width:380px){.top .btn.red.tv{width:30px}.top .wrap{gap:3px}.top .btn.ms{padding:0 5px}}
+@media(min-width:821px) and (max-width:850px){.top .menu a{padding-inline:3px;font-size:13.5px}}
+@media(min-width:1700px){.top .menu a{font-size:14.5px;padding-inline:4px}}
+@media(min-width:1101px) and (max-width:1240px){.top .menu a{font-size:14px;padding-inline:3px}.top .wrap{gap:8px}}
+@media(max-width:380px){.top .btn.red.tv{width:28px}}
+@media(min-width:1131px) and (max-width:1175px){.top .menu a{font-size:13.5px;padding-inline:2px}}

@@ -578,6 +578,7 @@
 
 ## Xem miễn phí 5 phút, đăng ký / đăng nhập, trái tim dự án (anh Hiếu yêu cầu 30/12/2026)
 - `assets/cua-dang-ky.js` (nạp từ chong-copy.js nên có ở mọi trang công khai, kể cả /can/): sau 5 phút xem thật sự, cộng dồn mọi trang, hiện khung "Đăng ký / Đăng nhập để sử dụng tất cả các tính năng toàn diện của Chợ Dự Án", không đóng được. Trang không khoá khai ở `BO` (form gửi tin, chính sách, CRM, văn phòng ảo, quản trị). Sửa tệp thì tăng `?v=` trong chong-copy.js. Có đủ 5 thứ tiếng cho /am-thuc/, /tien-ich/.
+- Nút đỏ "Đăng ký / Đăng nhập" ở đầu trang chủ, /du-an/, /noi-dung-dang-bai/, /tin-tuc-du-an/ (31/12/2026, anh Hiếu yêu cầu thay nút "Mở sa bàn 3D"): `assets/nut-thanh-vien.js` + `.css`, mở khung bằng `NHTV.mo()`; đăng nhập rồi thành "Thành viên", bấm ra tên và Đăng xuất. Dưới 940px chỉ còn hình người. Đừng đưa nút "Mở sa bàn 3D" trở lại đầu trang.
 - KHÔNG ẩn nội dung khỏi HTML hay phân biệt Googlebot để khoá trang: hỏng SEO.
 - Hồ sơ và tim lưu ở Firestore `users/{uid}`, luật trong firestore.rules, phải đăng trên Firebase Console. Chưa đăng luật thì tài khoản vẫn tạo được, hồ sơ và tim giữ ở máy khách, tự gửi lại lần sau.
 - `assets/tim-du-an.js`: trái tim góc phải ảnh thẻ ở trang chủ và /du-an/. Đăng nhập rồi thì dự án đã tim lên đầu nhóm của nó, còn lại A – Z. Thẻ dự án phải có `data-id`; mã xếp thẻ phải gọi `timTruoc`.
