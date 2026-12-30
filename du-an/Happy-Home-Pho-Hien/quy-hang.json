@@ -1,5 +1,5 @@
 {
- "updated": "22:06 30/12/2026",
+ "updated": "23:17 30/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -339,18 +339,22 @@
    "VSR"
   ],
   "TP-12": [
+   "MD",
    "MICC",
    "SSM"
   ],
   "TP-14": [
+   "MD",
    "MICC",
    "SSM"
   ],
   "TP-16": [
+   "MD",
    "MICC",
    "SSM"
   ],
   "TP-18": [
+   "MD",
    "MH",
    "MICC",
    "SSM"
@@ -372,6 +376,7 @@
    "VSR"
   ],
   "TP-44": [
+   "MD",
    "MICC",
    "SSM"
   ],
@@ -533,6 +538,7 @@
   ],
   "TV-17": [
    "DMLQC",
+   "MD",
    "MICC",
    "SSM",
    "THP"
@@ -1487,6 +1493,7 @@
   },
   "TV-17": {
    "dq": [
+    "MD",
     "SSM"
    ],
    "boi_do": [
