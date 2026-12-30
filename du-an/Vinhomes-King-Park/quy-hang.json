@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:12 30/12/2026",
+ "updated": "17:30 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -5045,6 +5045,170 @@
    "dt": "118,7",
    "dtxd": "",
    "gia": 14851186735,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT2-8x",
+   "lo": [
+    "HT2-81",
+    "HT2-83",
+    "HT2-85",
+    "HT2-87",
+    "HT2-89"
+   ],
+   "src": "AURA",
+   "tcbg": "Xây thô",
+   "dt": "60",
+   "dtxd": "243,9",
+   "gia": 7020000000,
+   "gia_tron": false,
+   "n": 2,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "HT5-1x",
+   "lo": [
+    "HT5-11"
+   ],
+   "src": "AURA",
+   "tcbg": "Xây thô",
+   "dt": "108",
+   "dtxd": "289,9",
+   "gia": 11971000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "DLTH-0x",
+   "lo": [
+    "DLTH-03",
+    "DLTH-05",
+    "DLTH-07",
+    "DLTH-09"
+   ],
+   "src": "AURA",
+   "tcbg": "Xây thô",
+   "dt": "108",
+   "dtxd": "407,3",
+   "gia": 14934751666,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD9-1x",
+   "lo": [
+    "TD9-11",
+    "TD9-13",
+    "TD9-19"
+   ],
+   "src": "AURA",
+   "tcbg": "Giãn xây",
+   "dt": "60",
+   "dtxd": "247,4",
+   "gia": 7082000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD9-1x",
+   "lo": [
+    "TD9-15",
+    "TD9-17"
+   ],
+   "src": "AURA",
+   "tcbg": "Giãn xây",
+   "dt": "96",
+   "dtxd": "254",
+   "gia": 9703000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD9-1x",
+   "lo": [
+    "TD9-15",
+    "TD9-17"
+   ],
+   "src": "AURA",
+   "tcbg": "Giãn xây",
+   "dt": "96",
+   "dtxd": "254",
+   "gia": 9670000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "TD10-6x",
+   "lo": [
+    "TD10-60",
+    "TD10-62",
+    "TD10-68"
+   ],
+   "src": "AURA",
+   "tcbg": "",
+   "dt": "60",
+   "dtxd": "244",
+   "gia": 7467000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV2-1x",
+   "lo": [
+    "LV2-10",
+    "LV2-12",
+    "LV2-14",
+    "LV2-16",
+    "LV2-18"
+   ],
+   "src": "AURA",
+   "tcbg": "",
+   "dt": "162",
+   "dtxd": "351,4",
+   "gia": 16958000000,
+   "gia_tron": false,
+   "n": 1,
+   "tu": 1,
+   "doan": 1,
+   "ck": 1
+  },
+  {
+   "ten": "LV4-0x",
+   "lo": [
+    "LV4-02",
+    "LV4-04",
+    "LV4-06",
+    "LV4-08"
+   ],
+   "src": "AURA",
+   "tcbg": "",
+   "dt": "198",
+   "dtxd": "405,5",
+   "gia": 20197000000,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
