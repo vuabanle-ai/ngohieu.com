@@ -4,7 +4,7 @@
 import { FULLTON, EDITION, veEdition, veCau } from './quanh/nhanh-bac.js?v=3';
 const RR = 20037508.342789244, N15 = 256 * 2 ** 15;
 export async function chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabel, flyTo, track, vin3 }) {
-  const [C, P] = await Promise.all(['/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=4', '/du-an/The-Parkland/hinh-3d.json?v=1'].map(u => fetch(u).then(r => r.json())));
+  const [C, P] = await Promise.all(['/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=5', '/du-an/The-Parkland/hinh-3d.json?v=1'].map(u => fetch(u).then(r => r.json())));
   const S = GEO.A[0][0], tu = (mx, my) => [((mx + RR) / 2 / RR * N15 - GEO.X0 * 256 - GEO.b[0]) / S - W / 2, ((RR - my) / 2 / RR * N15 - GEO.Y0 * 256 - GEO.b[1]) / S - H / 2];
   const doi = q => { const K = 1 / Math.cos(q.lat * Math.PI / 180); return ([x, z]) => tu(q.tam[0] + x * K, q.tam[1] - z * K) }, vC = doi(C), vP = doi(P);
   const hinh = p => new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));

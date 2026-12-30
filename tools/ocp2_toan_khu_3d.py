@@ -42,6 +42,8 @@ for m,t in HT['toa'].items():
     them('Masteri Trinity Square','Tòa '+m,[xz(HT['tam'][0]+x*KT,HT['tam'][1]-z*KT) for x,z in t['vien']],27,'coast','Masteri-Trinity-Square/','Masterise Homes, 9 tòa cao 27 tầng, 3 phân khu Northern, Central, Southern Square, cạnh công viên trung tâm Empire Park. Hàng chuyển nhượng.',['Masteri Trinity','Tòa '+m])
     kt['Masteri Trinity Square·Tòa '+m]['khu']='Masteri Trinity Square · '+PKT[m[0]]
 # ---- Ocean Park 3 (anh Hiếu yêu cầu 23/12/2026: hiện hết các dự án chung cư ở Vin 2, Vin 3) ----
+# mã tòa theo tổng mặt bằng chủ đầu tư (30/12/2026, tools/mel_hinh_3d.py dùng các khoá này để đặt tòa, đừng đổi tên khoá)
+TEN_MEL={'The Spark 1': 'S1', 'The Spark 2': 'S2', 'The Spark 3': 'S3', 'The Vision 1': 'V1', 'The Vision 2': 'V3', 'The Vision 3': 'V2', 'The Vision 4': 'V3A', 'The Flow 1': 'F1', 'The Flow 2': 'F2', 'The Flow 3': 'F3'}
 # Masteri Era Landmark: 10 tòa 28 tầng (cafeland.vn, thuviennhadat.vn), viền dò theo hình in trên mặt bằng Ocean Park 3 (màu nâu trên nền cây xanh).
 # Phân khu theo mặt bằng tổng thể chủ đầu tư (mel-ldp.masterisehomes.com/uploads/img_floor_1a3dc30db3.webp, in tên The SPARK, The VISION, The FLOW):
 # 10 tòa xếp bắc -> nam = 3 tòa The Spark, 4 tòa The Vision, 3 tòa The Flow (khớp dáng và hướng từng tòa, lệch dưới 7 m). Chủ đầu tư không ghi mã từng tòa nên chỉ đánh số thứ tự trong phân khu.
@@ -62,7 +64,7 @@ assert len(E)==10,len(E)
 PK=[('The Spark',3),('The Vision',4),('The Flow',3)];PKE=[(t,j+1) for t,n in PK for j in range(n)]
 for i,(_,p,_k) in enumerate(E):
     t,j=PKE[i]
-    them('Masteri Era Landmark',f'{t} {j}',p,28,'coast','',f'Masterise Homes, Ocean Park 3, 10 tòa cao 28 tầng. Phân khu {t} ({dict(PK)[t]} tòa) theo mặt bằng tổng thể chủ đầu tư. Mặt tiền minh họa.',['Masteri Era Landmark','Phân khu '+t])
+    TT=TEN_MEL[f'{t} {j}'];them('Masteri Era Landmark',f'{t} {j}',p,28,'coast','Masteri-Era-Landmark/','Masterise Homes, Ocean Park 3, 10 tòa cao 28 tầng, 3 phân khu The Spark, The Vision, The Flow. Hàng chuyển nhượng.',['Masteri Era','Tòa '+TT]);kt[f'Masteri Era Landmark·{t} {j}']['khu']='Masteri Era Landmark · Tòa '+TT
 # The CityOn: 4 tòa trong Imperia-The-Cityon/mat-bang.json (kinh, vĩ độ): A2 đang bán, 3 tòa sắp mở bán
 CO=json.load(open(G+'Imperia-The-Cityon/mat-bang.json'));mer=lambda lo,la:(lo/180*RR,math.log(math.tan(math.pi/4+math.radians(la)/2))/math.pi*RR)
 them('The CityOn','Tòa A2',[xz(*mer(*q)) for q in CO['canh']['podium']],35,'park','Imperia-The-Cityon/','MIK Group, Ocean Park 3. Tòa A2 đang mở bán, có bảng giá từng căn.')

@@ -600,3 +600,11 @@
 - Ảnh phối cảnh trong Drive in logo đại lý ở dải trên: đã cắt bỏ. Lấy thêm ảnh thì cắt khoảng 13 – 15% phía trên. Mặt tiền `mat-tien.webp` cắt từ "Ảnh phối cảnh.jpg" (tòa Fira).
 - Ảnh bóc mái `pc/bm-*`, nội thất `pc/nt-*`, tiện ích trong nhà `pc/ti-*` (30/12/2026): đã cắt dải trên, che ô logo đại lý trên nền trơn của ảnh bóc mái. Còn 39 ảnh nhà mẫu thực tế trong Drive chưa dùng.
 - Nhãn căn nhỏ hơn trên điện thoại (anh Hiếu yêu cầu 30/12/2026, "ô thông tin nhỏ lại cho đỡ rối mắt"): `window.NN_NHO` trong index.html, phóng gần thì nhãn to dần lên đủ cỡ. Trang khác muốn vậy thì khai cùng dòng này và nạp nhan-ngoai.js?v=12 trở lên.
+
+## Masteri Era Landmark (Ocean Park 3, 30/12/2026)
+- Anh Hiếu chốt 30/12/2026: dự án là HÀNG CHUYỂN NHƯỢNG. Trang du-an/Masteri-Era-Landmark: trang-cc.js + sa-ban-cc.js, nền chung Vin 2, Vin 3. Thứ tự: `python3 tools/mel_hinh_3d.py <thư mục nguồn>` → `python3 tools/mel_trang.py` (dựng index.html, KHÔNG sửa tay) → `python3 tools/seo.py`. Nguồn đã xem: tools/masteri-era/nguon.json.
+- Mã căn web `S1-05-08A`; chủ đầu tư ghi C1Z1-05-08A (Spark = C1Z, Vision = C2Z, Flow = C3Z; V3A = C2Z4). `tools/masteri-era/can.json` chép từ bảng hàng từng tòa, đã khớp số in trên mặt bằng Flow 1–3, Vision 1, 3. V3 căn 15A bảng hàng gõ 647, mặt bằng in 64,7 m².
+- Bản vẽ có nội thất mới có F1, F2, F3, V1, V3. PDF Spark 1–3, Vision 2, 3A trên 10 MB nên connector không tải được: S1–S3 dùng khung căn F1–F3 (cùng mã, loại, DT từng căn), V2 lật đối xứng V1, V3A đo trên tổng mặt bằng. Anh gửi tệp vào chat thì ốp bản vẽ thật (thêm tên ảnh vào `KH`, mã tòa vào `CO` trong mel_trang.py).
+- Quỹ căn để RỖNG: bảng hàng trong link anh gửi sửa lần cuối 26/10/2026 (quá 60 ngày), tab quỹ độc quyền ẩn hết dòng. Có bảng mới hoặc căn chủ nhà gửi thì ghi quy-hang.json.
+- CSBH chuyển nhượng 01–31/10/2026 đã hết hạn, anh yêu cầu có mục chính sách nên vẫn đăng kèm khung báo hết hạn. Có bản mới thì sửa mục `#chinh-sach` trong mel_trang.py và bỏ khung.
+- Mặt tiền mt/s.webp cắt từ phối cảnh tòa Spark trên trang chủ đầu tư; mt/v, mt/f là bản đổi màu nhấn theo phối cảnh toàn cảnh. KHÔNG đưa số tài khoản cọc, số điện thoại, tên đại lý lên trang.

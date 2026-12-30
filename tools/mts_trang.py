@@ -88,7 +88,7 @@ let NEN = null;
 const P3 = window.MTS3D = await moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'C1', goc: [.98, .72, -.42],
  TEN: Object.fromEntries(['C1', 'C2', 'C3', 'S1', 'S2', 'S3', 'N1', 'N2', 'N3'].map(k => [k, 'Tòa ' + k])),
  them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=11').then(m => m.nenVin2({ ...c, chinh: 'Masteri Trinity Square' })).then(n => (NEN = n)),
- canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=4', bo: 'Masteri Trinity Square', goc: '/du-an/', khu: 'Cả khu Vin 2, Vin 3', the: true }, xa: 3, coChu: 1.3, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
+ canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=5', bo: 'Masteri Trinity Square', goc: '/du-an/', khu: 'Cả khu Vin 2, Vin 3', the: true }, xa: 3, coChu: 1.3, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
  ten3d: 'Sa bàn 3D Masteri Trinity Square: 9 tòa S1, S2, S3, C1, C2, C3, N1, N2, N3 trong Vinhomes Ocean Park 2',
  ghiChu: 'Hướng căn tính theo vị trí tòa trên bản đồ; vị trí lệch vài mét, chiều cao tầng minh họa. Ảnh vệ tinh © Esri.',
  ghiDs: 'Loại căn, diện tích tim tường / thông thủy:',

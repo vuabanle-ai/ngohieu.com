@@ -164,6 +164,8 @@ DU_AN = {
   'Sa bàn 3D Lumière Spring Bay Vinhomes Ocean Park 2: 4 tòa Amor, Fira, Feliz, Vida, mặt bằng từng tầng, mã căn, diện tích, hướng, căn chuyển nhượng.'),
 '/du-an/Sunshine-Green-Iconic/': ('Sunshine Green Iconic Long Biên: sa bàn 3D, mặt bằng tầng', 'Sunshine Green Iconic', 'Chung cư Sunshine Long Biên',
   'Sa bàn 3D Sunshine Green Iconic Phúc Lợi, Long Biên: 4 tòa A, B, C, D 15 tầng, mặt bằng từng tầng, diện tích căn hộ, Duplex, Sky Villa, căn chuyển nhượng.'),
+'/du-an/Masteri-Era-Landmark/': ('Masteri Era Landmark Ocean Park 3: mặt bằng, chuyển nhượng', 'Masteri Era Landmark', 'Masteri Ocean Park 3',
+  'Căn hộ Masteri Era Landmark Ocean Park 3 chuyển nhượng: sa bàn 3D 10 tòa Spark, Vision, Flow, mặt bằng từng tầng, diện tích, hướng, chính sách.'),
 '/du-an/Masteri-Trinity-Square/': ('Masteri Trinity Square Ocean Park 2: mặt bằng, chuyển nhượng', 'Masteri Trinity Square', 'Masteri Ocean Park 2',
   'Căn hộ Masteri Trinity Square Ocean Park 2 chuyển nhượng: sa bàn 3D 9 tòa S, C, N, mặt bằng từng tầng, diện tích, hướng từng căn.'),
 '/du-an/Le-Grand-Jardin-Sai-Dong/': ('Le Grand Jardin Sài Đồng: sa bàn 3D, mặt bằng 9 tòa, căn hộ', 'Le Grand Jardin Sài Đồng', 'BRG Le Grand Jardin',
