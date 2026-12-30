@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "07:52 30/12/2026",
+ "updated": "08:52 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1510,7 +1510,7 @@
    "dt": 60.0,
    "dtxd": 233.7,
    "tcbg": "Xây thô",
-   "huong": "ĐN",
+   "huong": "Bắc",
    "offers": [
     {
      "src": "MAYHOMES",
