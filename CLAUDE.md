@@ -597,3 +597,4 @@
 - Duplex L1, L2 ở tầng lẻ 21, 23, 25, tầng trên của căn hiện mã `L1.2105A-T` (không tính là một căn riêng). Duplex Z1 tầng 26, Z2 tầng 25: chưa có bản vẽ tầng trên. Penthouse tầng 27 chưa có bản vẽ.
 - Hướng ban công tính từ góc đặt tòa, khớp mũi tên Bắc trên bản vẽ; bảng hàng đại lý ghi cánh trên tòa Vida là Tây Bắc, bản vẽ chủ đầu tư là Bắc: theo bản vẽ. Căn góc gãy 12, 12A (và mã tương ứng tầng trên) không ghi hướng.
 - Ảnh phối cảnh trong Drive in logo đại lý ở dải trên: đã cắt bỏ. Lấy thêm ảnh thì cắt khoảng 13 – 15% phía trên. Mặt tiền `mat-tien.webp` cắt từ "Ảnh phối cảnh.jpg" (tòa Fira).
+- Ảnh bóc mái `pc/bm-*`, nội thất `pc/nt-*`, tiện ích trong nhà `pc/ti-*` (30/12/2026): đã cắt dải trên, che ô logo đại lý trên nền trơn của ảnh bóc mái. Còn 39 ảnh nhà mẫu thực tế trong Drive chưa dùng.
