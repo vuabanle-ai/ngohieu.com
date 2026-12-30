@@ -165,6 +165,25 @@ service cloud.firestore {
         && request.resource.data.t == request.time;
     }
 
+    // Hồ sơ thành viên (assets/cua-dang-ky.js, am-thuc): mỗi người chỉ đọc, ghi hồ sơ của chính mình; số điện thoại phải đúng số đăng nhập.
+    // Chỉ quản trị xem được danh sách.
+    match /users/{uid} {
+      allow get: if laAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow list, delete: if laAdmin();
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','phone','gioi','email','noi','gt','from','createdAt','tim','agency','lastLogin','loginCount'])
+        && request.resource.data.phone is string && request.resource.data.phone.matches('^[+]84[0-9]{9}$')
+        && request.auth.token.email == request.resource.data.phone.replace('[+]', '') + '@u.ngohieu.com'
+        && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() <= 80
+        && request.resource.data.get('gioi', '') in ['', 'nam', 'nu', 'khac']
+        && request.resource.data.get('email', '') is string && request.resource.data.get('email', '').size() <= 120
+        && request.resource.data.get('noi', '') is string && request.resource.data.get('noi', '').size() <= 120
+        && request.resource.data.get('gt', '') is string && request.resource.data.get('gt', '').size() <= 20
+        && request.resource.data.get('from', '') is string && request.resource.data.get('from', '').size() <= 20
+        && request.resource.data.get('tim', []) is list && request.resource.data.get('tim', []).size() <= 200
+        && request.resource.data.get('createdAt', request.time) is timestamp;
+    }
+
     // Khách chấm sao quán ăn (ngohieu.com/am-thuc/): ai cũng xem được; chỉ tài khoản đã đăng nhập mới chấm,
     // mỗi tài khoản 1 phiếu/quán (mã phiếu = mãQuán__uid), được đổi số sao, không xoá qua web.
     match /danh_gia/{id} {

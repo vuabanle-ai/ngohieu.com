@@ -575,3 +575,10 @@
 - Trang /tin-tuc-du-an/ (mỗi dự án một thư mục `#tm`) và mục `#tin-tuc-du-an` ở trang chủ, ngay sau Nội dung đăng bài. Có bài báo viết về dự án nào thì thêm tin cho dự án đó.
 - Mỗi tin PHẢI có: tóm tắt viết lại bằng lời mình, hashtag, link báo. Khác mục Bài đăng: ở đây link báo nằm luôn TRONG lời copy (anh Hiếu yêu cầu), không tách ra bình luận.
 - Thêm tin: `tin-tuc-du-an/tin.json` (cách khai ở đầu tools/tin_tuc_du_an.py) rồi `python3 tools/seo.py`. Chỉ lấy báo có link mở được, đọc bài rồi mới tóm tắt; không lấy trang môi giới; không lấy ảnh của báo (Facebook tự hiện ảnh xem trước từ link). Ghi link đã xét vào tools/noi-dung-da-xem.json.
+
+## Xem miễn phí 5 phút, đăng ký / đăng nhập, trái tim dự án (anh Hiếu yêu cầu 30/12/2026)
+- `assets/cua-dang-ky.js` (nạp từ chong-copy.js nên có ở mọi trang công khai, kể cả /can/): sau 5 phút xem thật sự, cộng dồn mọi trang, hiện khung "Đăng ký / Đăng nhập để sử dụng tất cả các tính năng toàn diện của Chợ Dự Án", không đóng được. Trang không khoá khai ở `BO` (form gửi tin, chính sách, CRM, văn phòng ảo, quản trị). Sửa tệp thì tăng `?v=` trong chong-copy.js. Có đủ 5 thứ tiếng cho /am-thuc/, /tien-ich/.
+- KHÔNG ẩn nội dung khỏi HTML hay phân biệt Googlebot để khoá trang: hỏng SEO.
+- Hồ sơ và tim lưu ở Firestore `users/{uid}`, luật trong firestore.rules, phải đăng trên Firebase Console. Chưa đăng luật thì tài khoản vẫn tạo được, hồ sơ và tim giữ ở máy khách, tự gửi lại lần sau.
+- `assets/tim-du-an.js`: trái tim góc phải ảnh thẻ ở trang chủ và /du-an/. Đăng nhập rồi thì dự án đã tim lên đầu nhóm của nó, còn lại A – Z. Thẻ dự án phải có `data-id`; mã xếp thẻ phải gọi `timTruoc`.
+- Tài khoản nằm ở app Firebase mặc định; dem-truy-cap.js mở app tên 'dem'. Lấy app thì tìm tên '[DEFAULT]', KHÔNG dùng `getApps()[0]`.

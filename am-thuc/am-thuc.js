@@ -211,7 +211,7 @@
     if (FB) return FB;
     const V = '10.12.2';
     const [{ FIREBASE }, { initializeApp, getApps }, A, F] = await Promise.all([import('/firebase-config.js?v=2'), import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`), import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
-    const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE);
+    const app = getApps().find(a => a.name === '[DEFAULT]') || initializeApp(FIREBASE);   // app 'dem' là của bộ đếm truy cập
     const auth = A.getAuth(app); auth.languageCode = 'vi';
     FB = { A, F, auth, db: F.getFirestore(app) };
     A.onAuthStateChanged(auth, u => { USER = u && u.providerData.some(p => p.providerId === 'password') ? u : null; danhDauCuaToi(); veDn(); });

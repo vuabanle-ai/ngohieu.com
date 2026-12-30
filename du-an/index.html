@@ -105,6 +105,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
  <p class="copy">© 2026 choduan.com</p>
 </div></footer>
 
+<script src="/assets/tim-du-an.js?v=1"></script>
 <script type="module">
 import { PROJECTS, TYPE, TAG, BIEN_DONG, KHU_VUC, thuocKhuVuc, timDuAn, goiYDuAn } from '/assets/projects.js?v=20261228bcb66';
 {
@@ -120,7 +121,7 @@ const AZ=new Intl.Collator('vi',{numeric:true,sensitivity:'base'});
 let F='';
 function list(){const q=$('q').value.trim(),kq=timDuAn(q),hang=new Map(kq.ds.map((p,i)=>[p.id,i])),dv=$('dev').value,kv=$('kv').value;$('dev').classList.toggle('co',!!dv);$('kv').classList.toggle('co',!!kv);
  return PROJECTS.filter(p=>hang.has(p.id)&&(!dv||p.dev===dv)&&thuocKhuVuc(p,kv)&&(!F||(F==='sb'?p.saban:F==='hot'?p.tags.includes('hot'):F==='cn'?p.tags.includes('chuyen-nhuong'):p.type===F||p.type==='ca-hai')))
-  .sort((a,b)=>(q?hang.get(a.id)-hang.get(b.id):0)||AZ.compare(a.name,b.name))}
+  .sort((a,b)=>(q?hang.get(a.id)-hang.get(b.id):timTruoc(a,b))||AZ.compare(a.name,b.name))}
 function render(){const L=list();const th=timDuAn($('q').value.trim()).thieu;$('count').textContent=(th?th+' chưa có sa bàn trên web. Dự án liên quan: ':'')+`${L.length} dự án`;
  $('grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">Chưa có dự án phù hợp. Thử bỏ bớt bộ lọc.</div>';}
 $('q').oninput=()=>render();goiYDuAn($('q'));$('dev').onchange=$('kv').onchange=()=>render();
