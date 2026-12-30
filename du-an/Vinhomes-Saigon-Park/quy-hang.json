@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:06 30/12/2026",
+"updated": "11:11 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -760,22 +760,6 @@
 "gia": 6031644776
 }
 ]
-},
-"AS61-30": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề xẻ khe",
-"dt": "80",
-"dtxd": "144.2",
-"tcbg": "Giãn xây",
-"huong": "ĐB",
-"gia": 7656448979,
-"bg": {
-"tts": 7150000000,
-"vay": 7845000000
-},
-"quy": "Độc quyền MICC"
 },
 "AS61-42": {
 "src": [
@@ -3287,22 +3271,6 @@
 "vay": 10998082794
 }
 },
-"TL12-111": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "159.3",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 6129025966,
-"bg": {
-"tts": 5639000000,
-"vay": 6312000000
-},
-"quy": "Độc quyền MICC"
-},
 "TL12-113": {
 "src": [
 "QTC"
@@ -4262,22 +4230,6 @@
 "dtxd": "166.7",
 "tcbg": "Thô",
 "gia": 6104993869
-},
-"TL14-135": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề xẻ khe",
-"dt": "80",
-"dtxd": "167.1",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 7724655313,
-"bg": {
-"tts": 7106000000,
-"vay": 7956000000
-},
-"quy": "Độc quyền MICC"
 },
 "TL14-14": {
 "src": [
@@ -5402,22 +5354,6 @@
 "tcbg": "Hoàn thiện",
 "huong": "NAM",
 "gia": 8968846350
-},
-"TL35-49": {
-"src": [
-"MICC"
-],
-"loai": "Liền kề xẻ khe",
-"dt": "80",
-"dtxd": "167.1",
-"tcbg": "Hoàn thiện",
-"huong": "ĐB",
-"gia": 9064438757,
-"bg": {
-"tts": 8340000000,
-"vay": 9335000000
-},
-"quy": "Độc quyền MICC"
 },
 "TL35-51": {
 "src": [
@@ -7763,6 +7699,14 @@
 "dt": "50",
 "tcbg": "Giãn xây"
 },
+"AS61-30": {
+"loai": "Liền kề xẻ khe",
+"dt": "80",
+"gia": 7656448979,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
+},
 "AS61-40": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -9583,6 +9527,14 @@
 "tcbg": "Thô",
 "gia": 5971082009
 },
+"TL12-111": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6129025966,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Thô"
+},
 "TL12-131": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Đông Tây Land",
@@ -9811,6 +9763,14 @@
 "dt": "80",
 "gia": 7724655313,
 "since": "26/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Thô"
+},
+"TL14-135": {
+"loai": "Liền kề xẻ khe",
+"dt": "80",
+"gia": 7724655313,
+"since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý",
 "tcbg": "Thô"
 },
@@ -10300,6 +10260,14 @@
 "dtxd": "246.70",
 "tcbg": "Hoàn thiện",
 "gia": 11466840179
+},
+"TL35-49": {
+"loai": "Liền kề xẻ khe",
+"dt": "80",
+"gia": 9064438757,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Hoàn thiện"
 },
 "TL35-53": {
 "since": "16/12/2026",
