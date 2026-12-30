@@ -76,7 +76,7 @@ TC1-28,Check hàng,MVQC,,LK,Thô,70.0,232.9,,8386144006,,,Giá trước vat: 7.7
 TC1-28,Check hàng,RM,Độc quyền,LK,Thô,70.0,232.9,,8386144006,7707036916,8640515987,Giá trước vat: 7.753.470.411,
 TC1-28,Check hàng,SSM,Độc quyền,LK,Thô,70.0,232.9,Đông Nam,8386144006,7707036916,8343499919,Giá trước vat: 7.753.470.411; Giá 70% 18t: 8.640.515.987; Giá 70% 24t: 9.022.393.788; Giá 70% 36t: 9.998.303.725,https://drive.google.com/drive/folders/1sFMoiXBnABbH_lS2MnUW8J0Uu_i5QqSp
 TC1-28,Check hàng,THP,,Liền kề,Thô,70.0,232.9,Đông Nam,8386144006,7707000000,8640000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.312.100.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.592.000.000,
-TC1-28,Check hàng,VIC,Độc quyền,LK,,70.0,232.9,,8386144006,,,,
+TC1-28,Check hàng,VIC,Độc quyền,LK,,70.0,232.9,,8386144006,,,Ttc: 8.343.000.000,https://drive.google.com/drive/folders/1wktleSer2QWhky5NHVA0xpztWKH09c1E?usp=drive_link
 TC1-29,Check hàng,MD,Độc quyền,Liền kề,Thô,70.0,238.0,TB,7023245509,,,Giá trước vat + kpbt: 6.520.078.105; Ngày cập nhật giá: 20.261.126.000.000,https://drive.google.com/drive/folders/1b2hZOcfYnNWADVBrwKShBv_FPEU1Aozd?usp=drive_link
 TC1-29,Check hàng,MDQC,,,,,,,,,,,
 TC1-29,Check hàng,VIC,Độc quyền,Thô,,70.0,238.0,,7023245509,6452000000,7237000000,Ttc: 6.987.000.000; Vay 24t: 7.558.000.000; Vay 36t: 8.378.000.000,https://drive.google.com/drive/folders/11G-gFOewCRHsinmAgpnwvGXoKdAUdhnT?usp=drive_link
@@ -248,7 +248,7 @@ TP-08,Còn hàng,MVQC,,LK,Thô,80.0,273.4,,8561295292,,,Giá trước vat: 7.935
 TP-08,Còn hàng,RM,Độc quyền,LK,Thô,80.0,273.4,,8561295292,7866250337,8821637091,Giá trước vat: 7.935.435.479,
 TP-08,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,273.4,Đông Nam,8561295292,7866250337,8517650397,Giá trước vat: 7.935.435.479; Giá 70% 18t: 8.821.637.091; Giá 70% 24t: 9.212.477.127; Giá 70% 36t: 10.211.290.550,https://drive.google.com/drive/folders/1xFU1zwi4HCP41e-PJpRaT1BFP2V3RGvu
 TP-08,Còn hàng,THP,,Liền kề,Thô,80.0,273.4,Đông Nam,8561295292,7866000000,8822000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.359.800.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.646.600.000,
-TP-08,Còn hàng,VIC,Độc quyền,LK,,80.0,273.4,,8561295292,,,,
+TP-08,Còn hàng,VIC,Độc quyền,LK,,80.0,273.4,,8561295292,,,,https://drive.google.com/drive/folders/17Iac_1b1rFovzRAK1f-fQ6rPucO_2grE?usp=drive_link
 TP-10,Còn hàng,DML,Độc quyền,LK,Thô,80.0,273.4,,8509200065,,8767000000,Giá trước vat: 7.888.290.477; Giá tttđ tạm tính: 8.465.000.000,https://drive.google.com/drive/folders/1T4FuDSOk8HlFoRfsFuwTp-suJWtIgvNz
 TP-10,Còn hàng,DVQC,,,,,,,,,,,
 TP-10,Còn hàng,MD,Độc quyền,Liền kề,Thô,80.0,273.4,ĐN,8509200065,,,Giá trước vat + kpbt: 7.888.290.477; Ngày cập nhật giá: 20.261.230.000.000,
@@ -257,8 +257,8 @@ TP-10,Còn hàng,MH,,LK,Thô,80.0,273.4,,8509200065,7818000000,8768000000,Giá t
 TP-10,Còn hàng,MVQC,,LK,Thô,80.0,273.4,,8509200065,,,Giá trước vat: 7.888.290.477,
 TP-10,Còn hàng,RM,Độc quyền,LK,Thô,80.0,273.4,,8509200065,7818284423,8767995155,Giá trước vat: 7.888.290.477,
 TP-10,Còn hàng,SSM,Độc quyền,LK,Thô,80.0,273.4,Đông Nam,8509200065,7818284423,8465814467,Giá trước vat: 7.888.290.477; Giá 70% 18t: 8.767.995.155; Giá 70% 24t: 9.156.513.181; Giá 70% 36t: 10.149.392.580,https://drive.google.com/drive/folders/1666W9ImQ9H0pO36_aSBsk0yHqi5evWTZ
-TP-10,Còn hàng,THP,,Liền kề,Thô,80.0,273.4,Đông Nam,8509200065,,,,
-TP-10,Còn hàng,VIC,Độc quyền,LK,,80.0,273.4,,8509200065,,,,
+TP-10,Còn hàng,THP,,Liền kề,Thô,80.0,273.4,Đông Nam,8509200065,7818000000,8768000000,Giá trị voucher tối đa được áp - giá tts (tạm tính): 2.345.400.000; Giá trị voucher tối đa được áp - giá vay (tạm tính): 2.630.400.000,
+TP-10,Còn hàng,VIC,Độc quyền,LK,,80.0,273.4,,8509200065,,,,https://drive.google.com/drive/folders/1Q86MFNlVXfYxQ34OuT-xL3VSM7PRb0Qs?usp=drive_link
 TP-18,Còn hàng,MH,,LK,Thô,80.1,265.4,,8437751250,7752000000,8694000000,Giá tttđ tạm tính: 8.395.000.000,https://docs.google.com/spreadsheets/d/1-_KE3OAHCheNgBxIPzBV5IEgOXAZUag7aa-rb_Un8bU/edit?usp=drivesdk
 TP-20,Còn hàng,VHS,,LK,Thô,80.0,262.0,Tây Nam,7786770648,7714996880,8652485132,Giá gồm vat và kpbt: 8.397.020.654; Giá thanh toán tiến độ: 8.354.193.415,https://drive.google.com/file/d/1w52_rxF1bCzuLeB8ghT7ow7SlcpbmIrn/view?usp=drivesdk
 TP-22,Còn hàng,VHS,,LK,Thô,80.0,263.8,Tây Nam,7802800095,7731305440,8670723557,Giá gồm vat và kpbt: 8.414.733.193; Giá thanh toán tiến độ: 8.371.817.792,https://drive.google.com/file/d/1d--xyRpai5RblqGrRs6tnfaxXd-QDde1/view?usp=drivesdk
