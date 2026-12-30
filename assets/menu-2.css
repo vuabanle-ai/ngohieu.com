@@ -1,0 +1,14 @@
+/* Đầu trang 2 dòng (anh Hiếu yêu cầu 31/12/2026): dòng 1 logo + các nút, dòng 2 là menu  Dự án | Bài đăng | Tin tức | Gửi bán-Thuê | Tiện ích,
+   hiện ở MỌI cỡ màn hình, kể cả điện thoại. Nạp SAU css riêng của trang: <link rel="stylesheet" href="/assets/menu-2.css?v=1">; nav phải có lớp "menu m2". */
+.top .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:0!important}
+.top .wrap>.logo{margin-right:auto}
+.top .wrap>.btn{margin-block:0 6px}
+.top .btn[href="/tien-ich/"]{display:none!important}   /* "Tiện ích" đã nằm trong menu dòng 2 */
+.top .menu.m2{display:flex!important;order:99;flex:0 0 100%;min-width:0;margin:2px 0 0;gap:0;overflow:visible;border-top:1px solid var(--line,#e3e5e8)}
+.top .menu.m2 a{display:block!important;position:relative;flex:1 1 auto;text-align:center;padding:8px 6px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;border-radius:0;background:none}
+.top .menu.m2 a+a::before{content:"";position:absolute;left:0;top:50%;width:1px;height:15px;margin-top:-7.5px;background:#c3c7cc}
+.top .menu.m2 a:hover,.top .menu.m2 a.on{background:none;color:var(--red,#e31b23)}
+.top .menu.m2 a.on{box-shadow:inset 0 -2.5px var(--red,#e31b23)}
+@media(min-width:901px){.top .menu.m2 a{flex:0 1 auto;padding-inline:22px}.top .menu.m2 a:first-child{padding-left:2px}}
+@media(max-width:600px){.top .menu.m2 a{font-size:14px;padding:7px 3px}}
+@media(max-width:370px){.top .menu.m2 a{font-size:13px;padding-inline:2px}}

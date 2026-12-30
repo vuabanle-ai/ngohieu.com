@@ -28,7 +28,7 @@
 .bar select.co{border-color:var(--red);color:var(--red)}.bar select option{color:#222;font-weight:500}
 @media(max-width:760px){.bar{grid-template-columns:minmax(0,1fr)}.bar input,.bar select,.bar .chips{grid-area:auto}}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;padding-bottom:20px}
-.rail{position:sticky;top:86px;display:grid;gap:16px}.rail section{border:1px solid var(--line);border-radius:16px;padding:12px}
+.rail{position:sticky;top:124px;display:grid;gap:16px}.rail section{border:1px solid var(--line);border-radius:16px;padding:12px}
 .rail h3{font-size:16px;margin:0 0 8px}.rail ol{margin:0;padding-left:20px}.rail li{margin:3px 0}.rail a{text-decoration:none;font-weight:600}.rail a:hover{color:var(--red)}
 .count{color:var(--mut);font-size:14px;margin:-4px 0 8px}
 .empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:18px}
@@ -57,6 +57,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
 </style>
 <style>/* menu có thêm mục Bài đăng */@media(max-width:1130px){.menu a[href="/can/"]{display:none}}@media(max-width:760px){.menu a[href="/gui-ban-cho-thue/"]{display:none}}@media(min-width:1500px){.menu a.hide-s{display:none}}</style>
 <link rel="stylesheet" href="/assets/nut-thanh-vien.css?v=1">
+<link rel="stylesheet" href="/assets/menu-2.css?v=1">
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/">
@@ -71,7 +72,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));
 <body>
 <header class="top"><div class="wrap">
  <a class="logo" href="/"><img src="/assets/logo-icon.png" width="48" height="48" alt="Chợ Dự Án" style="width:48px;height:48px;border-radius:13px;flex-shrink:0"><span>Chợ Dự Án<small>choduan.com</small></span></a>
- <nav class="menu" aria-label="Menu chính"><a class="on" href="/du-an/">Dự án</a><a href="/noi-dung-dang-bai/">Bài đăng</a><a href="/tin-tuc-du-an/" style="line-height:1.15;text-align:center;padding-block:1px">Tin tức<br>dự án</a><a href="/gui-ban-cho-thue/">Gửi bán/cho thuê</a><a class="hide-s" href="/#huong-dan">Hướng dẫn</a></nav>
+ <nav class="menu m2" aria-label="Menu chính"><a class="on" href="/du-an/">Dự án</a><a href="/noi-dung-dang-bai/">Bài đăng</a><a href="/tin-tuc-du-an/">Tin tức</a><a href="/gui-ban-cho-thue/">Gửi bán-Thuê</a><a href="/tien-ich/">Tiện ích</a></nav>
  <button type="button" class="btn red tv" id="nutTV" aria-label="Đăng ký / Đăng nhập thành viên"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.4 2.6 8 7"/></svg><span class="tv-c"><span class="tv-dk">Đăng ký / Đăng nhập</span><span class="tv-vao">Thành viên</span></span></button><script>try{if(localStorage.getItem('nh_thanh_vien')==='1')document.getElementById('nutTV').classList.add('vao')}catch(_){}</script><a class="btn" href="/van-phong-ao/" style="background:#2f3337;color:#fff;margin-left:8px;white-space:nowrap">Văn phòng ảo</a><a class="btn" href="/crm/" rel="nofollow" style="background:#1d4e89;color:#fff;margin-left:8px;white-space:nowrap">CRM</a>
 </div></header>
 

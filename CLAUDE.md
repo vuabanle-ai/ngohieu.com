@@ -632,4 +632,4 @@
 
 ## Trang chủ: thanh tên nhóm dự án, menu (anh Hiếu yêu cầu 31/12/2026)
 - Thanh "Dự án sắp mở bán", "Dự án đang bán", "Dự án hàng chuyển nhượng" (`.fh`): nền đỏ, chữ trắng, nháy (`nhayFh` trong index.html). Nhóm mới thêm cũng dùng `.fh`.
-- Menu đầu trang: mục thứ ba là "Tin tức dự án" (dẫn /tin-tuc-du-an/), chữ xếp 2 dòng; không ghi "Căn đang bán" ở menu chính nữa (trang /can/ vẫn còn, có link ở chân trang chủ và trong menu riêng của các trang /can/).
+- Đầu trang 2 dòng ở MỌI cỡ màn hình, kể cả điện thoại (anh Hiếu chốt 31/12/2026): dòng 1 logo + các nút (Thành viên, Văn phòng, CRM), dòng 2 là menu đúng thứ tự `Dự án | Bài đăng | Tin tức | Gửi bán-Thuê | Tiện ích`, có vạch ngăn giữa các mục. Dùng `assets/menu-2.css` (nạp sau css riêng của trang, nav có lớp `menu m2`); đang áp dụng ở trang chủ, /du-an/, /tin-tuc-du-an/, /noi-dung-dang-bai/. Nút xanh "Tiện ích" ở dòng 1 ẩn đi vì đã có trong menu. Không ghi "Căn đang bán", "Ẩm thực" ở menu chính (trang /can/, /am-thuc/ vẫn còn, có link ở chân trang). Trang mới có đầu trang kiểu này thì làm giống. Sửa menu-2.css thì tăng `?v=` ở các trang nạp.
