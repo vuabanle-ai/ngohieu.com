@@ -278,7 +278,7 @@ body.bc-e .bc-anh{background:#26312a}body.bc-e .bc-anh>.mapin{width:min(100%,cal
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=10"></script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=40';
+import { moTrang } from '/assets/trang-cc.js?v=41';
 // Sa bàn 3D trên ảnh vệ tinh: hinh-3d.json dựng bằng python3 tools/isp_hinh_3d.py (khung căn theo mặt bằng tầng chủ đầu tư mb/mb.json,
 // ranh dự án OpenStreetMap, vị trí tòa theo tổng mặt bằng). Loại căn, diện tích, hướng: bảng hàng (quy-hang.json, tự cập nhật).
 const QH = await fetch('quy-hang.json', { cache: 'no-cache' }).then(r => r.json()), H = await fetch('hinh-3d.json?v=2').then(r => r.json());
@@ -472,6 +472,6 @@ window.moCanISP = ma => { if (Q && MA.test(ma)) { hit = ma; moCan(ma) } };
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
 <script src="/assets/toan-man-hinh.js?v=2" defer></script>
 <script src="/assets/bo-cuc.js?v=8"></script>
-<script src="/assets/nhan-ngoai.js?v=13" data-phang=".plan"></script>
+<script src="/assets/nhan-ngoai.js?v=14" data-phang=".plan"></script>
 <script src="/assets/gon-dt.js?v=2" defer></script><!-- SEO --><style>.seo-lq{box-sizing:border-box;max-width:1240px;margin:14px auto;padding:14px 16px;border:1px solid #e3e5e8;border-radius:16px;background:#fff;color:#24262a;font-size:14.5px;line-height:1.5}.seo-lq b{display:block;font-size:16px;margin:0 0 8px}.seo-lq div{display:flex;flex-wrap:wrap;gap:8px}.seo-lq a{color:#24262a;background:#f3f4f6;border-radius:10px;padding:7px 12px;text-decoration:none}.seo-lq a.c{background:#e31b23;color:#fff}@media(max-width:1280px){.seo-lq{margin:12px}}</style><nav class="seo-lq" aria-label="Dự án liên quan"><b>Xem thêm dự án</b><div><a class="c" href="tong-quan/">Tổng quan Imperia Sky Park: vị trí, giá, pháp lý</a><a href="/du-an/Noble-Crystal-Tay-Ho/">Noble Crystal Tây Hồ</a><a href="/du-an/Noble-Crystal-Long-Bien/">Noble Crystal Long Biên</a><a href="/du-an/Heritage-West-Lake/">Heritage West Lake</a><a href="/du-an/Sunshine-Green-Iconic/">Sunshine Green Iconic</a><a href="/du-an/Le-Grand-Jardin-Sai-Dong/">Le Grand Jardin Sài Đồng</a><a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a><a href="/du-an/vinhomes-riverside/">Vinhomes Riverside</a><a href="/du-an/vinhomes-green-bay/">Vinhomes Green Bay</a></div></nav><!-- /SEO --></body>
 </html>

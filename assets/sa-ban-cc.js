@@ -11,7 +11,7 @@
 //     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
-//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=37';
+//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=38';
 //   const S3 = taoSaBan(khung, H, { ma: (toa, tang, c) => 'T1-08-03', tt: ma => 'con'|'check'|'ban'|'na', nhan: ma => ({ phu: '92,9 m²' }),
 //                                   onToa: (toa, tang) => …, onCan: ma => … });
 //   S3.nhin(toa?)  S3.chon(toa)  S3.tang(toa, tang)  S3.can(ma)  S3.loc(Set mã | null)  S3.capNhat()  S3.dsCan() -> [{ ma, toa, tang, c, l }]
@@ -254,7 +254,7 @@ export function taoSaBan(box, H, o = {}) {
   };
 
   // ---- nhãn căn ngoài mép tòa (nhan-ngoai.js) ----
-  const NN = window.NhanNgoai ? NhanNgoai.tao(box, { chon: m => o.onCan && o.onCan(m), xa: 24, le: 2, boQua: '.op-mb' }) : null; let nhKhoa = null;
+  const NN = window.NhanNgoai ? NhanNgoai.tao(box, { chiToi: !!o.nhanCoDinh, chon: m => o.onCan && o.onCan(m), xa: 24, le: 2, boQua: '.op-mb' }) : null; let nhKhoa = null;
   const v3 = new THREE.Vector3();
   // ---- ốp ảnh mặt bằng chủ đầu tư lên sàn tầng đang cắt (thẻ img + CSS matrix3d, hoà màu multiply để nền trắng của bản vẽ trong suốt) ----
   const OP = document.createElement('img'); OP.className = 'op-mb'; OP.alt = '';   // .op-mb: nhãn căn không né khung ảnh (lề trắng bản vẽ rất rộng), chỉ né sàn tòa
@@ -279,16 +279,34 @@ export function taoSaBan(box, H, o = {}) {
     // clip-path gán khi ảnh đã tải và đang hiện (Chrome không vẽ lại clip-path gán lúc phần tử còn ẩn)
     const k = S.toa + '|' + S.f + '|' + u; if (opK !== k || OP.style.display === 'none') { OP.style.display = ''; opK = k; const det = a * e - b * d, px = ([x, z]) => [(e * (x - c) - b * (z - f)) / det, (-d * (x - c) + a * (z - f)) / det];
       // nới viền 2,5 m ra MỌI phía: viền tòa + một dải quanh từng cạnh (gộp bằng path nonzero). Không đẩy đỉnh ra xa tâm: tòa chữ L, chữ V tâm nằm ngoài khối, cạnh phía trong bị đẩy ngược vào, cắt mất mép bản vẽ
-      const P = pTang(S.toa, S.f), ds = [P], R = 2.5;
+      const P = pTang(S.toa, S.f), ds = [P], R = op.le ?? 2.5;   // op.le: viền tòa đã lấy đúng nét bản vẽ thì chỉ nới chừng này (mét)
       P.forEach((A, i) => { const B = P[(i + 1) % P.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]); if (l < 1e-6) return; const ux = (B[0] - A[0]) / l * R, uz = (B[1] - A[1]) / l * R;
         ds.push([[A[0] - ux + uz, A[1] - uz - ux], [B[0] + ux + uz, B[1] + uz - ux], [B[0] + ux - uz, B[1] + uz + ux], [A[0] - ux - uz, A[1] - uz + ux]]) });
       const duong = ds.map(q => { const v = q.map(px); let s2 = 0; v.forEach((p, i) => { const n = v[(i + 1) % v.length]; s2 += p[0] * n[1] - n[0] * p[1] }); if (s2 < 0) v.reverse(); return 'M' + v.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z' }).join('');
       OP.style.clipPath = 'none'; void OP.offsetWidth; OP.style.clipPath = `path("${duong}")` } };
+  // ---- nhãn căn CỐ ĐỊNH trên mặt sàn, kiểu Gamuda Central Park (o.nhanCoDinh: true hoặc { w, h } cỡ ô tính bằng mét): ô nằm phẳng quanh tòa, xoay và phóng theo bản vẽ, không chạy theo màn hình.
+  // Chữ quay theo góc nhìn mặc định; xoay quá nửa vòng thì chữ lật 180° tại chỗ cho khỏi ngược
+  const ND = new THREE.Group(); scene.add(ND); let ndLat = false; const ndCho = {}, NDC = o.nhanCoDinh ? { w: 8, h: 5.8, ...(o.nhanCoDinh === true ? {} : o.nhanCoDinh) } : null;
+  const ndEx = (() => { const l = Math.hypot(GOC[0], GOC[2]) || 1; return [GOC[2] / l, -GOC[0] / l] })(), ndEy = [-ndEx[1], ndEx[0]], ndMau = { con: '#0f8a4a', check: '#c58a00', ban: '#6d7378' };
+  const ndGo = () => { ND.traverse(m => { if (m.isMesh) { m.geometry.dispose(); m.material.map && m.material.map.dispose(); m.material.dispose() } }); ND.clear() };
+  const ndTam = (q, y) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q.flatMap(([x, z]) => [x, y, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); return g };
+  const ndVe = (u, W0, H0) => { const c = document.createElement('canvas'), R = 60; c.width = Math.round(W0 * R); c.height = Math.round(H0 * R); const g = c.getContext('2d'), w = c.width, h = c.height, F = '"Be Vietnam Pro",system-ui,sans-serif', b = 5, dong = String(u.phu).split(/<br\s*\/?>|<\/i>\s*<i>/i).map(t => t.replace(/<[^>]*>/g, '').trim()).filter(Boolean).flatMap(t => { const m = t.match(/^(.+m²) (tầng.+)$/) || t.match(/^(tầng trên) (.+)$/); return m ? [m[1], m[2]] : [t] }), hd = h * .37;
+    const chu = (t, co, dam, y, mau) => { g.font = `${dam} ${co}px ${F}`; const r = g.measureText(t).width; if (r > w - 34) g.font = `${dam} ${co * (w - 34) / r}px ${F}`; g.fillStyle = mau; g.fillText(t, w / 2, y) }, nen = u.on ? '#e31b23' : ndMau[u.tt] || '#1f4a3c';
+    g.beginPath(); g.roundRect(b, b, w - 2 * b, h - 2 * b, 26); g.fillStyle = '#fff'; g.fill(); g.save(); g.clip(); g.fillStyle = nen; g.fillRect(0, 0, w, hd); g.restore(); g.lineWidth = b * 1.6; g.strokeStyle = nen; g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; chu(u.ma, h * .27, 800, hd * .55, '#fff'); const co = Math.min(h * .25, (h - hd) / Math.max(1, dong.length) * .82); dong.forEach((t, i) => chu(t, co, 700, hd + (h - hd - b) * (i + .5) / dong.length, '#1d2023'));
+    const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = r.capabilities.getMaxAnisotropy(); return x };
+  const ndDung = (ds, nen, y) => { ndGo(); const { w, h } = NDC, kc = [S.toa, ds[0].p[0], ds.length, ds.nh && ds.nh.mb].join('|'), cho = ndCho[kc] ||= NhanNgoai.coDinh(ds.map(u => ({ p: u.p, w, h })), nen, ndEx), co = ds.some(u => u.on); ndLat = false;
+    ds.forEach((u, i) => { const q = cho[i]; if (!q) return; const mo = (co && !u.on) || u.mo, dx = q.ax - q.x, dz = q.az - q.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l * .09, nz = dx / l * .09;
+      const v = new THREE.Mesh(ndTam([[q.x + nx, q.z + nz], [q.ax + nx, q.az + nz], [q.ax - nx, q.az - nz], [q.x - nx, q.z - nz]], y + .02), new THREE.MeshBasicMaterial({ color: u.on ? 0xe31b23 : ndMau[u.tt] || 0x1d2023, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: mo ? .55 : 1, toneMapped: false })); v.renderOrder = 19; ND.add(v);
+      const goc = (a, b) => [q.x + ndEx[0] * a * w / 2 + ndEy[0] * b * h / 2, q.z + ndEx[1] * a * w / 2 + ndEy[1] * b * h / 2];
+      const m = new THREE.Mesh(ndTam([goc(-1, -1), goc(1, -1), goc(1, 1), goc(-1, 1)], y + .04), new THREE.MeshBasicMaterial({ map: ndVe(u, w, h), color: mo ? 0xc9c9c9 : 0xffffff, side: THREE.DoubleSide, depthTest: false, transparent: true, toneMapped: false })); m.renderOrder = u.on ? 21 : 20; m.userData = { ma: u.ma, toa: S.toa, f: S.f, nd: 1 }; ND.add(m) }) };
+  const ndXoay = () => { if (!ND.children.length) return; const e = cam.matrixWorld.elements, k = e[0] * ndEx[0] + e[2] * ndEx[1], lat = ndLat ? k < .2 : k < -.2; if (lat === ndLat) return; ndLat = lat; for (const m of ND.children) if (m.userData.nd) { m.geometry.attributes.uv.array.set(lat ? [1, 0, 0, 0, 0, 1, 1, 1] : [0, 1, 1, 1, 1, 0, 0, 0]); m.geometry.attributes.uv.needsUpdate = true } };
+  if (NDC && document.fonts) { const F = '"Be Vietnam Pro"'; Promise.all([document.fonts.load(`800 40px ${F}`, 'L1.1501'), document.fonts.load(`700 40px ${F}`, 'tầng m²')]).then(() => { nhKhoa = null; can() }).catch(() => {}) }
   const xepNhan = () => { if (!NN) return; const t = S.toa && T[S.toa], ds = t && S.f && t.hop[S.f];
-    if (!ds) { if (nhKhoa !== '') { NN.dat('', null); nhKhoa = '' } return }
+    if (!ds) { if (nhKhoa !== '') { NN.dat('', null); nhKhoa = ''; if (NDC) { ndGo(); can() } } return }
     const k = [S.toa, S.f, S.ma, S.tap ? [...S.tap].join() : ''].join('|');
-    if (k !== nhKhoa) { nhKhoa = k; NN.dat(k, ds.map(c => { const st = trangThai(c.ma), loc = !S.tap || S.tap.has(c.ma), x = (o.nhan && o.nhan(c.ma)) || {};
-      return { ma: c.ma, ten: c.ma, phu: x.phu || c.l || '', tt: st === 'na' ? '' : st, on: c.ma === S.ma, mo: !!S.tap && !loc, uu: c.ma === S.ma ? 9 : loc && S.tap ? 6 : st === 'con' ? 5 : st === 'check' ? 4 : 2, p: c.p } }), [pTang(S.toa, S.f)]) }
+    if (k !== nhKhoa) { nhKhoa = k; const nd = ds.map(c => { const st = trangThai(c.ma), loc = !S.tap || S.tap.has(c.ma), x = (o.nhan && o.nhan(c.ma)) || {};
+      return { ma: c.ma, ten: c.ma, phu: x.phu || c.l || '', tt: st === 'na' ? '' : st, on: c.ma === S.ma, mo: !!S.tap && !loc, uu: c.ma === S.ma ? 9 : loc && S.tap ? 6 : st === 'con' ? 5 : st === 'check' ? 4 : 2, p: c.p } }), nen = [pTang(S.toa, S.f)]; NN.dat(k, nd, nen); if (NDC) { nd.nh = ds.nh; ndDung(nd, nen, yS(S.f, S.toa) + cao(S.f, S.toa) + .1); can() } }
     const w = W(), h = Hh(), y = yS(S.f, S.toa) + cao(S.f, S.toa) + .1;
     NN.xep(p => { v3.set(p[0], y, p[1]).project(cam); return v3.z > 1 ? null : [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h] }) };
 
@@ -301,6 +319,8 @@ export function taoSaBan(box, H, o = {}) {
   const nhin = (ma, nhanh, yT, gan) => { const t = ma ? T[ma] : null, cx = t ? t.gx : tamAll[0], cz = t ? t.gz : tamAll[1], cT = t ? yS(t.n + 1, ma) : Math.max(...Object.entries(T).map(([k, x]) => yS(x.n + 1, k)));
     const d = Math.max((gan && t ? Math.max(150, t.r * 4.6, W() > 700 ? t.r * 9.7 / (W() / Hh()) : 0) : t ? 230 : Math.max(330, tamR * 2.4)) * Math.max(1, 1.25 / (W() / Hh())), gan ? 0 : cT * (t ? 2.7 : 3.5) * Math.max(1, .9 / (W() / Hh()))), toi = new THREE.Vector3(cx, yT ?? Math.max(t ? 38 : 30, gan ? 0 : cT * .45), cz);
     const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .6, toi.y + d * .78, cz + GOC[2] * d * .6) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
+    // nhãn nằm trên mặt sàn: nhìn gần và dốc hơn cho chữ dễ đọc, vừa khít tòa kèm nhãn
+    if (NDC && gan && t) { const vf = Math.tan(cam.fov * Math.PI / 360), hf = vf * W() / Hh(), k = (t.r || 40) + (hf < vf ? 6 : 13), l = Math.max(k / hf, k * .95 / vf) * (hf < vf ? 1.04 : 1.2); if (hf < vf) { toi.x -= ndEx[0] * k * .13; toi.z -= ndEx[1] * k * .13 } /* điện thoại: chừa cột tầng bên trái */ tu.set(GOC[0] * .5, .92, GOC[2] * .5).setLength(l).add(toi) }
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };
@@ -309,6 +329,7 @@ export function taoSaBan(box, H, o = {}) {
   // ---- bấm, rê ----
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
   const trung = e => { const b = r.domElement.getBoundingClientRect(); v2.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(v2, cam);
+    const n = NDC && ray.intersectObjects(ND.children.filter(m => m.userData.nd), false)[0]; if (n) return n.object.userData;
     const h = ray.intersectObjects([...bamC.filter(m => m.visible), ...bamT.filter(m => m.visible)], false)[0]; return h ? h.object.userData : null };
   let xuong = null;
   r.domElement.addEventListener('pointerdown', e => { xuong = [e.clientX, e.clientY] });
@@ -320,7 +341,7 @@ export function taoSaBan(box, H, o = {}) {
   new ResizeObserver(doi).observe(box);
   // o.them(ctx): lớp thêm của từng khu (vd nền bản đồ khu Cổ Loa); trả { ve() } được gọi trước mỗi lần vẽ
   let THEM = null; if (o.them) Promise.resolve(o.them({ THREE, scene, cam, r, can, met: veLocal, W, H: Hh })).then(x => { THEM = x; can() }).catch(e => console.warn('lớp thêm', e));
-  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; if (THEM && THEM.ve) THEM.ve(); r.render(scene, cam); xepNhan(); veOp() }; lap();
+  const lap = () => { requestAnimationFrame(lap); if (ctl.update()) ve = true; if (!ve) return; ve = false; if (THEM && THEM.ve) THEM.ve(); if (NDC) { cam.updateMatrixWorld(); ndXoay() } r.render(scene, cam); xepNhan(); veOp() }; lap();
   veLai();
 
   // bàn phím điều khiển (phối cảnh): xoay quanh tâm, nghiêng, phóng, rê — tính bằng toạ độ cầu quanh ctl.target

@@ -109,7 +109,7 @@ than='''<body class="bc bc-a">
 </div>
 <script>window.NN_NHO=r=>r<=820?1.45:1</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=40';
+import { moTrang } from '/assets/trang-cc.js?v=41';
 // hinh-3d.json, thong-so.json: python3 tools/mel_hinh_3d.py. Có căn chuyển nhượng thì ghi quy-hang.json: available / check / sold theo mã S1-05-08A, gia tính bằng triệu.
 const TS = await fetch('thong-so.json?v=1').then(r => r.json()), stage = document.getElementById('stage');
 if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });
@@ -133,6 +133,6 @@ document.getElementById('nenBtn').onclick = e => { if (!NEN) return; NEN.doi(!NE
 </script>
 '''
 cuoi=s[s.index('<script src="/assets/tim-thong-minh.js'):];cuoi=re.sub(r'<!-- SEO -->.*?<!-- /SEO -->','',cuoi,flags=re.S);cuoi=re.sub(r'<!-- LQ.*?-->.*?<!-- /LQ.*?-->','',cuoi,flags=re.S)
-cuoi=re.sub(r'nut-tien-ich\.js\?v=\d+','nut-tien-ich.js?v=17',cuoi);cuoi=re.sub(r'nhan-ngoai\.js\?v=\d+','nhan-ngoai.js?v=13',cuoi)
+cuoi=re.sub(r'nut-tien-ich\.js\?v=\d+','nut-tien-ich.js?v=17',cuoi);cuoi=re.sub(r'nhan-ngoai\.js\?v=\d+','nhan-ngoai.js?v=14',cuoi)
 open(D+'index.html','w',encoding='utf-8').write(dau+than+cuoi)
 if not os.path.exists(D+'quy-hang.json'): open(D+'quy-hang.json','w',encoding='utf-8').write('{"nguon": "Căn chuyển nhượng chủ nhà gửi bán. Mã S1-05-08A.", "cap_nhat": null, "available": {}, "check": {}, "sold": {}}')

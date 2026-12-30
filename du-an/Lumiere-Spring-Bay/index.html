@@ -135,7 +135,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="pcXem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt=""><p></p></div>
 <script>(function(){var x=document.getElementById('pcXem');document.body.appendChild(x);document.addEventListener('click',function(e){if(!e.target.closest('.anh'))return;var b=e.target.closest('button');if(!b)return;x.querySelector('img').src=b.dataset.a;x.querySelector('p').textContent=b.textContent;x.hidden=false});x.onclick=function(e){if(e.target.tagName!=='IMG')x.hidden=true};addEventListener('keydown',function(e){if(e.key==='Escape')x.hidden=true})})()</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=40';
+import { moTrang } from '/assets/trang-cc.js?v=41';
 // can.json, hinh-3d.json: tools/springbay_hinh_3d.py đọc thẳng từ PDF mặt bằng tầng chủ đầu tư: [loại, DT tim tường, DT thông thủy, hướng]
 const DT = await fetch('can.json?v=1').then(r => r.json()), so = n => n.toFixed(1).replace('.', ','), b2 = n => String(n).padStart(2, '0');
 const TEN = { L1: 'L1 Amor', Z1: 'Z1 Fira', Z2: 'Z2 Feliz', L2: 'L2 Vida' }, KHOI = { L1: 3, L2: 3, Z1: 4, Z2: 3 };
@@ -143,7 +143,7 @@ const AP = { 3: 'tầng 3 – 20', 21: 'tầng 21, 23, 25', 22: 'tầng 22, 24, 
 { const G = {}; for (const m of Object.values(DT)) for (const [k, [l, a, b]] of Object.entries(m)) if (k[0] !== '^') (G[l] = G[l] || []).push([a, b]);
   const kh = (v, i) => { const x = v.map(q => q[i]), a = Math.min(...x), b = Math.max(...x); return so(a) + (a === b ? '' : ' – ' + so(b)) };
   document.getElementById('bangDt').innerHTML = '<tr><th>Loại căn</th><th>Thông thủy</th><th>Tim tường</th></tr>' + ['Studio', '1PN', '1PN+', '2PN', '2PN+', '3PN', 'Duplex'].map(l => `<tr><td>${l}</td><td>${kh(G[l], 1)}</td><td>${kh(G[l], 0)}</td></tr>`).join('') }
-moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'L1', goc: [.5, .62, 1.05], TEN, ten3d: 'Sa bàn 3D Lumière Spring Bay: tòa Amor, Fira, Feliz, Vida trong khu Vinhomes Ocean Park 2',
+moTrang({ hinh: 'hinh-3d.json?v=2', nhanCoDinh: true, quy: 'quy-hang.json', dau: 'L1', goc: [.5, .62, 1.05], TEN, ten3d: 'Sa bàn 3D Lumière Spring Bay: tòa Amor, Fira, Feliz, Vida trong khu Vinhomes Ocean Park 2',
  them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=11').then(m => m.nenVin2({ ...c, chinh: 'Lumière SpringBay' })),
  canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=5', bo: 'Lumière SpringBay', goc: '/du-an/', khu: 'Cả khu Vin 2, Vin 3', the: true }, xa: 3, coChu: 1.2, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
  // mặt ngoài: cắt từ phối cảnh toàn cảnh của chủ đầu tư (tòa Fira, mặt nhìn hồ), 20 tầng × 41 m
@@ -160,8 +160,7 @@ moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'L1', goc: [.5, .
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=10"></script>
-<script>window.NN_NHO=r=>r<=820?1.45:1</script>
-<script src="/assets/nhan-ngoai.js?v=13"></script>
+<script src="/assets/nhan-ngoai.js?v=14"></script>
 <script src="/assets/thong-tin.js?v=2"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>

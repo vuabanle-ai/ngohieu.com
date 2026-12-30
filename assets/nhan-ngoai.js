@@ -12,6 +12,7 @@
   const css = document.createElement('style');
   css.textContent = `.nn-lop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.nn-lop svg,.nn-vach{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .nn-v{fill:none!important;stroke:#1d2023!important;stroke-width:calc(1.3px*var(--nn,1))!important;pointer-events:none}.nn-v.con{stroke:#0f8a4a!important;stroke-width:calc(2px*var(--nn,1))!important}.nn-v.check{stroke:#c58a00!important;stroke-width:calc(2px*var(--nn,1))!important}.nn-v.on{stroke:#e31b23!important;stroke-width:calc(2.4px*var(--nn,1))!important}
+.nn-chi .nn,.nn-chi .nn-v{display:none!important}
 .nn{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;text-align:center;background:#fff;color:#1d2023;box-shadow:0 1px 4px #0005;border-radius:calc(4px*var(--nn,1));overflow:hidden;font:600 calc(11px*var(--nn,1))/1.25 "Be Vietnam Pro",system-ui,sans-serif;will-change:transform}
 .nn b{display:block;background:#1f4a3c;color:#fff;font-weight:800;font-size:calc(12px*var(--nn,1));padding:1px calc(6px*var(--nn,1))}.nn i{display:block;font-style:normal;padding:1px calc(5px*var(--nn,1))}.nn.gon i{display:none}
 .nn.con b{background:#0f8a4a}.nn.check b{background:#c58a00}.nn.ban b{background:#6d7378}.nn.on b{background:#e31b23}.nn.mo,.nn-v.mo{opacity:.35}
@@ -83,8 +84,16 @@
   const do2 = u => { u.e.style.display = ''; u.e.classList.remove('gon'); u.w = u.e.offsetWidth; u.h = u.e.offsetHeight; u.e.classList.add('gon'); u.w2 = u.e.offsetWidth; u.h2 = u.e.offsetHeight };
   const dat1 = (u, ox = 0, oy = 0) => { const an = !u.r; u.e.style.display = u.v.style.display = an ? 'none' : ''; if (an) return; const [x, y, gon, A] = u.r; u.e.classList.toggle('gon', !!gon); u.e.style.transform = `translate(${Math.round(x - (gon ? u.w2 : u.w) / 2 - ox)}px,${Math.round(y - (gon ? u.h2 : u.h) / 2 - oy)}px)`; u.v.setAttribute('d', `M${(A[0] - ox).toFixed(1)} ${(A[1] - oy).toFixed(1)}L${(x - ox).toFixed(1)} ${(y - oy).toFixed(1)}`) };
 
-  function tao(khung, { chon, boQua = '', xa = 14, le = 3, thuNho = 0, nhoNhat = .2 } = {}) {   // xa: số nấc được đẩy nhãn ra xa; le: khe hở giữa hai nhãn. Tầng nhiều căn nhỏ thì tăng xa, giảm le
-    const lop = document.createElement('div'), svg = document.createElementNS(NS, 'svg'); lop.className = 'nn-lop'; lop.setAttribute('aria-hidden', 'true'); lop.append(svg); khung.append(lop);
+  // Nhãn CỐ ĐỊNH trên mặt sàn (kiểu Gamuda Central Park): xếp chỗ một lần theo mét, không phụ thuộc góc nhìn. ds: [{ p, w, h (mét) }], nen: [viền tòa],
+  // ex: trục ngang của chữ trên mặt sàn. Trả [{ x, z: tâm ô; ax, az: điểm gióng trong căn }] theo thứ tự ds, null nếu hết chỗ. Dùng trong sa-ban-cc.js (nhanCoDinh)
+  function coDinh(ds, nen, ex, { le = .5, xa = 34 } = {}) {
+    const ey = [-ex[1], ex[0]], s = 10, D = ds.map(u => ({ p: u.p, w: u.w * s, h: u.h * s, w2: u.w * s, h2: u.h * s })), S = san(D, nen && ((x, y) => nen.some(p => trong(p, x, y)))), O = [(S.b[0] + S.b[2]) / 2, (S.b[1] + S.b[3]) / 2], K = 2000;
+    const chieu = p => { const a = p[0] - O[0], b = p[1] - O[1]; return [K + (a * ex[0] + b * ex[1]) * s, K + (a * ey[0] + b * ey[1]) * s] }, met = (X, Y) => { const a = (X - K) / s, b = (Y - K) / s; return [O[0] + a * ex[0] + b * ey[0], O[1] + a * ex[1] + b * ey[1]] };
+    xepNhan(D, S, chieu, { w: 2 * K, h: 2 * K, le: le * s / 2, xa, gonDuoc: false }); return D.map(u => { if (!u.r) return null; const [x, z] = met(u.r[0], u.r[1]), [ax, az] = met(...u.r[3]); return { x, z, ax, az } });
+  }
+
+  function tao(khung, { chon, chiToi = false, boQua = '', xa = 14, le = 3, thuNho = 0, nhoNhat = .2 } = {}) {   // xa: số nấc được đẩy nhãn ra xa; le: khe hở giữa hai nhãn. Tầng nhiều căn nhỏ thì tăng xa, giảm le
+    const lop = document.createElement('div'), svg = document.createElementNS(NS, 'svg'); lop.className = 'nn-lop'; lop.setAttribute('aria-hidden', 'true'); lop.append(svg); khung.append(lop); if (chiToi) lop.classList.add('nn-chi');   // chiToi: chỉ vẽ lớp tối và viền căn đang chọn, nhãn do trang tự vẽ
     let khoa = null, T = [], vat = [], vatT = -1e9, dn = null, chuaDo = false, cu = null, kCo = 1, toi = null, NEN = null, tat = false, moc0 = null, daXep = false, xepT = 0, hen = 0, khung0 = 0, duoi = false;
     const tay = new Set(), TRUOT = 240;   // ngón tay đang giữ trên sa bàn; thời gian nhãn trượt sang chỗ mới (ms)
     khung.addEventListener('pointerdown', e => tay.add(e.pointerId), true); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (tay.delete(e.pointerId) && !tay.size && hen) henXep() }, true); addEventListener('blur', () => tay.clear());
@@ -115,7 +124,7 @@
       chon(ma) { tat = false; for (const t of T) for (const u of t.ds) { const o = u.ma === ma; u.e.classList.toggle('on', o); u.v.classList.toggle('on', o) } veToi() },
       doLai() { for (const t of T) t.ds.forEach(do2) },
       // gọi sau mỗi lần vẽ. Đang xoay, phóng: nhãn đi theo căn, giữ nguyên chỗ đã xếp (không nhảy). Dừng tay 0,28 giây mới xếp lại, nhãn nào phải đổi chỗ thì trượt sang (anh Hiếu báo giật 30/12/2026)
-      xep(chieu) { if (!T.length || !khung.clientWidth) return; cu = chieu; const S = T[0].S, c0 = typeof chieu === 'function' ? chieu : chieu[0], P = [[S.b[0], S.b[1]], [S.b[2], S.b[1]], [S.b[0], S.b[3]]].map(c0), t = performance.now();
+      xep(chieu) { if (!T.length || !khung.clientWidth) return; cu = chieu; if (chiToi) return veToi(); const S = T[0].S, c0 = typeof chieu === 'function' ? chieu : chieu[0], P = [[S.b[0], S.b[1]], [S.b[2], S.b[1]], [S.b[0], S.b[3]]].map(c0), t = performance.now();
         const di = moc0 ? Math.max(...P.map((p, i) => p && moc0[i] ? Math.hypot(p[0] - moc0[i][0], p[1] - moc0[i][1]) : !p !== !moc0[i] ? 99 : 0)) : 99, dong = di > .05; moc0 = P; if (di > 3 || tay.size) duoi = false;
         if (!daXep || chuaDo) return xepLai(); if (!dong) { if (!hen && t - xepT > 600) xepLai(); return }
         const k = tiLe() || kCo, w = khung.clientWidth, h = khung.clientHeight; T.forEach((g, i) => { const c = typeof chieu === 'function' ? chieu : chieu[i]; for (const u of g.ds) { u.tl = k / kCo; u.r = u.o && u.neo.includes(u.o.N) ? choCu(u, g.S, c, k, w, h) : null; ve1(u, t) } }); veToi(); if (di < 1.5 && !duoi && !tay.size) { duoi = true; return xepLai() } /* đã thả tay, cảnh chỉ còn trôi nhẹ: xếp luôn, không chờ trôi hết */ henXep() },
@@ -171,6 +180,6 @@
       const c = e.tagName === 'svg' ? e.parentElement : e; let w0 = rong(c); new ResizeObserver(() => { if (Math.abs(w0 - rong(c)) > 2) { w0 = rong(c); hen() } }).observe(c); lam(e) };
     const quet = () => document.querySelectorAll(sel).forEach(xet); quet(); new MutationObserver(quet).observe(document.body, { childList: true, subtree: true }); document.fonts?.ready.then(() => document.querySelectorAll(sel).forEach(lam));
   }
-  window.NhanNgoai = { tao, phang, canh };
+  window.NhanNgoai = { tao, phang, canh, coDinh };
   const sel = document.currentScript && document.currentScript.dataset.phang; if (sel) { if (document.body && document.readyState !== 'loading') canh(sel); else document.addEventListener('DOMContentLoaded', () => canh(sel)) }
 })();
