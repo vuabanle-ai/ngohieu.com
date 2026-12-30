@@ -8,6 +8,8 @@
   const vao = () => kho.get('nh_thanh_vien') === '1';
   const diem = id => vao() && T.has(id) ? 0 : 1;
   window.timTruoc = (a, b) => diem(a.id) - diem(b.id);
+  window.timCo = id => T.has(id);                    // nút lọc "Dự án yêu thích" ở trang chủ
+  const doi = () => dispatchEvent(new Event('nh-tim'));
 
   const st = document.createElement('style');
   st.textContent = `.pcard .ph{position:relative}.pcard .tags{padding-right:44px}
@@ -54,7 +56,7 @@
       if (gop || !doi) {
         const s = await F.getDoc(r), t = s.exists() && Array.isArray(s.data().tim) ? s.data().tim : [];
         if (gop) t.forEach(x => T.add(x)); else if (s.exists() && s.data().tim) T = new Set(t);
-        kho.set('nh_tim', JSON.stringify([...T])); gan(); xep();
+        kho.set('nh_tim', JSON.stringify([...T])); gan(); xep(); doi();
       }
       if (gop || doi) { const g = JSON.stringify([...T]); await F.setDoc(r, { phone: '+' + u.email.split('@')[0], tim: [...T] }, { merge: true }); if (g === JSON.stringify([...T])) kho.set('nh_tim_doi', '') }
     } catch (_) {}
@@ -63,7 +65,7 @@
     const b = e.target.closest && e.target.closest('.tim'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     const a = b.closest('.pcard'), id = a.dataset.id, on = !T.has(id), n = ten(a);
-    on ? T.add(id) : T.delete(id); kho.set('nh_tim', JSON.stringify([...T])); kho.set('nh_tim_doi', '1'); gan();
+    on ? T.add(id) : T.delete(id); kho.set('nh_tim', JSON.stringify([...T])); kho.set('nh_tim_doi', '1'); gan(); doi();
     if (vao()) { xep(); bao(on ? `Đã đưa ${n} lên đầu danh sách` : `Đã bỏ quan tâm ${n}`); dongBo() }
     else if (on) bao(`Đã lưu ${n}. Đăng nhập để dự án này lên đầu danh sách.`, window.NHTV && (() => NHTV.mo()));
     else bao(`Đã bỏ quan tâm ${n}`);
