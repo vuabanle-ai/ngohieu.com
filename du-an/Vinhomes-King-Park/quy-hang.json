@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "22:12 30/12/2026",
+ "updated": "00:48 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1346,10 +1346,6 @@
     {
      "src": "METRO",
      "gia": 10037000000
-    },
-    {
-     "src": "MINHMINH",
-     "gia": null
     },
     {
      "src": "PHUGIA",
