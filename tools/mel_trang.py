@@ -32,8 +32,8 @@ than='''<body class="bc bc-a">
  <p>Anh chị cần mua căn cụ thể thì chọn tòa, chọn tầng, bấm vào căn trên sa bàn rồi nhắn Zalo. Chủ căn muốn bán, cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p></div>
 </section>
 <section class="mk xam" id="chinh-sach">
- <h2>Chính sách bán hàng chuyển nhượng tháng 10/2026</h2>
- <p class="het"><b>Chính sách tháng 10/2026, áp dụng từ 01/10 đến 31/10/2026, đã hết hạn.</b> Trang giữ lại để tham khảo cách tính và tiến độ. Chưa có bản mới, cần hỏi lại trước khi đặt cọc.</p>
+ <h2>Chính sách bán hàng chủ đầu tư tháng 10/2026</h2>
+ <p class="het"><b>CSBH của chủ đầu tư tháng 10/2026, áp dụng từ 01/10 đến 31/10/2026, đã hết hạn.</b> Trang giữ lại để tham khảo cách tính và tiến độ. Chưa có bản mới, cần hỏi lại trước khi đặt cọc.</p>
  <p>Áp dụng cho căn hộ The Spark và The Flow, khách nhận chuyển nhượng hợp đồng mua bán. Tổng giá trị giao dịch trong chính sách đã gồm VAT, chưa gồm kinh phí bảo trì. Mỗi căn chọn một trong hai phương án.</p>
  <div class="pa">
   <div><h3>Phương án 1: vốn tự có hoặc vay có bảo đảm lãi suất</h3><p>Chiết khấu <b>14%</b> tổng giá trị giao dịch.</p>
@@ -46,7 +46,7 @@ than='''<body class="bc bc-a">
  </div>
  <h3 style="margin-top:16px">Ưu đãi kèm theo</h3>
  <ul><li><b>Early Bird</b>, chỉ áp dụng cho phương án 1: giảm 2% tổng giá trị giao dịch cho cư dân Masterise Homes và người thân (bố mẹ hai bên, vợ chồng, con), 1% cho khách còn lại. Cần mang giấy tờ chứng minh khi ký hợp đồng chuyển nhượng.</li><li><b>Phí quản lý</b>: kế thừa 12 tháng miễn phí quản lý kể từ ngày thông báo bàn giao.</li></ul>
- <p class="nhoc" style="margin-top:10px">Tóm tắt từ văn bản chính sách tháng 10/2026. Quyền lợi vay phụ thuộc điều kiện của ngân hàng và việc hoàn tất thủ tục đúng hạn. Điều khoản chính thức theo hợp đồng ký kết. The Vision chưa có chính sách chuyển nhượng riêng.</p>
+ <p class="nhoc" style="margin-top:10px">Tóm tắt từ văn bản chính sách bán hàng của chủ đầu tư tháng 10/2026. Quyền lợi vay phụ thuộc điều kiện của ngân hàng và việc hoàn tất thủ tục đúng hạn. Điều khoản chính thức theo hợp đồng ký kết. The Vision chưa có chính sách chuyển nhượng riêng.</p>
 </section>
 <section class="mk" id="mat-bang">
  <h2>Mặt bằng, diện tích căn hộ</h2>
