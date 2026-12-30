@@ -11,7 +11,7 @@
 //     nen?: ảnh tổng mặt bằng trải nền, khoi?: nhà xe nổi, tòa kính chưa mở bán (xem phần "ảnh tổng mặt bằng" bên dưới) }   // ốp ảnh mặt bằng lên sàn tầng cắt: x = a·u + b·v + c, z = d·u + e·v + f (u, v điểm ảnh gốc w × h)
 //   o.anh(toa, tang, nhom) -> url ảnh mặt bằng chủ đầu tư (lấy thẳng từ nguồn, hiện bằng thẻ img nên không cần CORS)
 // Gọi:
-//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=38';
+//   import { taoSaBan } from '/assets/sa-ban-cc.js?v=39';
 //   const S3 = taoSaBan(khung, H, { ma: (toa, tang, c) => 'T1-08-03', tt: ma => 'con'|'check'|'ban'|'na', nhan: ma => ({ phu: '92,9 m²' }),
 //                                   onToa: (toa, tang) => …, onCan: ma => … });
 //   S3.nhin(toa?)  S3.chon(toa)  S3.tang(toa, tang)  S3.can(ma)  S3.loc(Set mã | null)  S3.capNhat()  S3.dsCan() -> [{ ma, toa, tang, c, l }]
@@ -320,7 +320,8 @@ export function taoSaBan(box, H, o = {}) {
     const d = Math.max((gan && t ? Math.max(150, t.r * 4.6, W() > 700 ? t.r * 9.7 / (W() / Hh()) : 0) : t ? 230 : Math.max(330, tamR * 2.4)) * Math.max(1, 1.25 / (W() / Hh())), gan ? 0 : cT * (t ? 2.7 : 3.5) * Math.max(1, .9 / (W() / Hh()))), toi = new THREE.Vector3(cx, yT ?? Math.max(t ? 38 : 30, gan ? 0 : cT * .45), cz);
     const tu = gan ? new THREE.Vector3(cx + GOC[0] * d * .6, toi.y + d * .78, cz + GOC[2] * d * .6) : new THREE.Vector3(cx + GOC[0] * d, d * GOC[1], cz + GOC[2] * d);
     // nhãn nằm trên mặt sàn: nhìn gần và dốc hơn cho chữ dễ đọc, vừa khít tòa kèm nhãn
-    if (NDC && gan && t) { const vf = Math.tan(cam.fov * Math.PI / 360), hf = vf * W() / Hh(), k = (t.r || 40) + (hf < vf ? 6 : 13), l = Math.max(k / hf, k * .95 / vf) * (hf < vf ? 1.04 : 1.2); if (hf < vf) { toi.x -= ndEx[0] * k * .13; toi.z -= ndEx[1] * k * .13 } /* điện thoại: chừa cột tầng bên trái */ tu.set(GOC[0] * .5, .92, GOC[2] * .5).setLength(l).add(toi) }
+    // (từ 31/12/2026 áp dụng cho mọi trang: nhãn của nhan-ngoai.js v15 cũng dính theo mặt sàn, to nhỏ theo mặt bằng)
+    if (gan && t) { const vf = Math.tan(cam.fov * Math.PI / 360), hf = vf * W() / Hh(), k = (t.r || 40) + (hf < vf ? 6 : 13), l = Math.max(k / hf, k * .95 / vf) * (hf < vf ? 1.04 : 1.2); if (hf < vf) { toi.x -= ndEx[0] * k * .13; toi.z -= ndEx[1] * k * .13 } /* điện thoại: chừa cột tầng bên trái */ tu.set(GOC[0] * .5, .92, GOC[2] * .5).setLength(l).add(toi) }
     if (nhanh) { ctl.target.copy(toi); cam.position.copy(tu); ctl.update(); can(); return }
     const a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
     const buoc = () => { const k = Math.min(1, (performance.now() - t0) / 700), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a0, toi, e); cam.position.lerpVectors(b0, tu, e); ctl.update(); can(); if (k < 1) requestAnimationFrame(buoc) }; buoc() };

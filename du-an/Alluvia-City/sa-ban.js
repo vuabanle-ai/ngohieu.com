@@ -478,7 +478,7 @@ function bhRenderTang() {
     + `</tbody></table></div><p class="mbn">Loại, diện tích, hướng, view của căn không còn hàng lấy theo cùng cột căn trên bảng hàng; ô "–" là bảng hàng chưa ghi. Giá full gồm VAT, chưa KPBT, chưa trừ chiết khấu CSBH. Danh sách tầng theo mã tầng trên bảng hàng.</p>`;
   $('bhB').innerHTML = h;
   const wr = $('bhB').querySelector('.tgw'); if (bhRO) { bhRO.disconnect(); bhRO = null } if (!wr || !window.NhanNgoai) return; const img = wr.querySelector('img');
-  const N = NhanNgoai.tao(wr, { chon: n => { bhSelN = n; bhRender() }, xa: 18, le: 2 });
+  const N = NhanNgoai.tao(wr, { chon: n => { bhSelN = n; bhRender() }, xa: 18, le: 2, dinh: false });   // ảnh mặt bằng đứng yên trong bảng, không phóng được: nhãn xếp theo khung như cũ
   N.dat(bhToa + t + bhSelN + (LCtap ? [...LCtap].join() : ''), cans.filter(n => P.units[n].p).map(n => { const q = avOf(t, n), s = st(n), dt = q && q.dt || s.dt; return { ma: n, ten: maC(n), phu: [dt ? dt + ' m²' : '', q ? ty(q.gia) : ''].filter(Boolean).join(' · '), tt: q && (!LCtap || lk(`${bhToa}-${t}.${n}`)) ? 'con' : '', on: bhSelN === n, uu: bhSelN === n ? 5 : lk(`${bhToa}-${t}.${n}`) ? 4.5 : q ? 4 : 1, p: P.units[n].p.map(p => [p[0] * P.w, p[1] * P.h]) } }));
   const xep = () => { if (!img.clientWidth) return; const k = img.clientWidth / P.w; N.xep(p => [img.offsetLeft + p[0] * k, img.offsetTop + p[1] * k]) };
   if (img.complete) xep(); else img.addEventListener('load', xep); bhRO = new ResizeObserver(xep); bhRO.observe(wr);

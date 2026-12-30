@@ -614,3 +614,12 @@
 
 ## Nhãn căn không được giật khi xoay, phóng sa bàn (anh Hiếu báo 30/12/2026)
 - nhan-ngoai.js v13: đang xoay, phóng thì nhãn đi theo căn, giữ nguyên chỗ (`u.o`, `choCu`); thả tay mới xếp lại (`xepLai`), chỗ cũ còn hợp lệ thì giữ, nhãn phải đổi chỗ thì trượt 0,24 giây. KHÔNG xếp chỗ lại ở mỗi khung hình (bản cũ nhảy tới 149 px mỗi nhịp). Áp dụng mọi trang gọi `NhanNgoai.tao`.
+
+## Nhãn căn DÍNH theo căn như Gamuda Central Park ở MỌI sa bàn chung cư (anh Hiếu yêu cầu 31/12/2026: "các dự án chung cư trình bày thông tin căn giống Gamuda, thẻ căn cố định theo căn, không bị kéo đi", "nhìn rất lộn xộn")
+- Mọi sa bàn chung cư, kể cả dự án mới: khi chọn tầng, nhãn mã căn + diện tích + giá nằm YÊN trên mặt sàn, sát mép ngoài căn, một hàng quanh tòa. Rê, phóng, xoay thì nhãn đi cùng mặt bằng và to nhỏ đúng theo mặt bằng (thu xa thì nhãn nhỏ theo tòa, không bung ra quanh tòa). Không xếp lại nhãn theo màn hình nữa.
+- `assets/nhan-ngoai.js` từ v15 tự làm cho MỌI trang gọi `NhanNgoai.tao` (`dinh`, mặc định bật: trang-cc.js + sa-ban-cc.js và các sa bàn tự viết như Essence Peak, Capital Square, Maison Privée, Skylake…), không phải sửa từng trang: vị trí tính một lần trên mặt bằng (`xepBo`), mỗi lần vẽ chỉ chiếu 4 góc nhãn bằng CSS matrix3d (`veBo`). Bề ngang nhãn lấy theo mặt ngoài của căn điển hình (`rong` để chỉnh). Chọn căn, lọc căn không làm nhãn đổi chỗ. Kiểu "đi theo căn, thả tay mới xếp lại" (v13, `xepLai`) chỉ còn dùng khi `dinh: false`.
+- Hướng chữ lấy theo góc nhìn lúc mở tầng (camera tự bay tới thì nhãn xếp theo góc nhìn cuối); khách chạm vào sa bàn là khoá. Khách xoay quá khoảng 50 độ thì nhãn xếp lại MỘT lần cho chữ khỏi nằm nghiêng; xoay ngược thì chữ lật tại chỗ.
+- Trang khai `nhanCoDinh: true` (Lumière Spring Bay, Masteri Era Landmark) vẫn dùng ô nhãn vẽ trong sa-ban-cc.js (`ND`); khi đó nhan-ngoai chỉ vẽ lớp tối (`chiToi`). Trang không khai thì tự có nhãn dính của nhan-ngoai, KHÔNG cần khai gì thêm.
+- Mở tầng thì camera của sa-ban-cc.js vào gần hơn trước (`nhin`, nhánh `gan`) vì nhãn nay nhỏ theo mặt bằng.
+- Ngoại lệ `dinh: false`: mặt bằng là ảnh đứng yên, không phóng được (bảng hàng Alumi trên điện thoại). `NN_NHO`, `thuNho`, `nhoNhat` chỉ còn tác dụng ở kiểu này.
+- Thử máy: Chrome + playwright (three lấy từ npm, ô vệ tinh giả): mở tầng, phóng, xoay, bấm nhãn; nhãn phải giữ nguyên chỗ so với căn. Đã thử Masteri Trinity Square, Heritage West Lake, Capital Square, Lumière Essence Peak, Maison Privée.

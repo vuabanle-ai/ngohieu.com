@@ -78,7 +78,7 @@ than='''<body class="bc bc-a">
 </div>
 </div>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=41';
+import { moTrang } from '/assets/trang-cc.js?v=42';
 // hinh-3d.json, thong-so.json: python3 tools/mts_hinh_3d.py (mặt bằng tầng, tổng mặt bằng chủ đầu tư). Có căn chuyển nhượng thì ghi quy-hang.json: available / check / sold theo mã C1-05-08A.
 const TS = await fetch('thong-so.json?v=1').then(r => r.json()), stage = document.getElementById('stage');
 const TOM = '''+json.dumps({t:{f:f'{so[t][f]} căn: {tt[t][f]}' for f in tt[t]} for t in tt},ensure_ascii=False)+''';

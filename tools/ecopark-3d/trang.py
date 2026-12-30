@@ -54,12 +54,12 @@ def sinh(P,H):
 </div>
 </div>
 <script type="module">
-import {{ moVung }} from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=21';
+import {{ moVung }} from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=22';
 await moVung({{ hinh: 'hinh-3d.json?v={P.get("v",1)}', thuMuc: 'mb/', dau: '{P['dau']}', ten3d: 'Sa bàn 3D {html.escape(P['ten'])} trên ảnh vệ tinh', TEN: {json.dumps(P['TEN'],ensure_ascii=False)}, goc: {json.dumps(P['goc'])} }});
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>
 <script src="/assets/loc-can.js?v=10"></script>
-<script src="/assets/nhan-ngoai.js?v=14"></script>
+<script src="/assets/nhan-ngoai.js?v=15"></script>
 <script src="/assets/thong-tin.js?v=2"></script>
 <script src="/assets/chong-copy.js?v=1"></script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
