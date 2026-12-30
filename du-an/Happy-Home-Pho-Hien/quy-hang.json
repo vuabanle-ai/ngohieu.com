@@ -1,5 +1,5 @@
 {
- "updated": "09:51 30/12/2026",
+ "updated": "09:56 30/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -313,10 +313,14 @@
    "VIC"
   ],
   "TP-08": [
+   "DVQC",
+   "MH",
    "MVQC"
   ],
   "TP-10": [
    "DML",
+   "DVQC",
+   "MH",
    "MVQC"
   ],
   "TP-18": [
@@ -1224,7 +1228,6 @@
    ],
    "boi_do": [
     "DML",
-    "DVQC",
     "MD",
     "MG",
     "MICC",
@@ -1404,7 +1407,6 @@
     "VIC"
    ],
    "boi_do": [
-    "DVQC",
     "MICC"
    ]
   },
