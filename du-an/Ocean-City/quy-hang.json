@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "20:31 30/12/2026",
+"updated": "20:36 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -610,6 +610,7 @@
 "loai": "Shophouse",
 "dt": "84.0",
 "dtxd": "316.6",
+"tcbg": "Hoàn thiện",
 "huong": "Tây Nam",
 "gia": 18734662731,
 "bg": {
@@ -966,6 +967,7 @@
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
 "dtxd": "356.0",
+"tcbg": "Thô không thang",
 "huong": "Đông Bắc",
 "gia": 25717057595,
 "bg": {
@@ -1108,6 +1110,7 @@
 "loai": "Shophouse",
 "dt": "84.0",
 "dtxd": "316.6",
+"tcbg": "Hoàn thiện",
 "huong": "Tây Nam",
 "gia": 18857031138,
 "bg": {
@@ -1122,6 +1125,7 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
+"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39595679766,
 "bg": {
@@ -1137,6 +1141,7 @@
 "loai": "Biệt thự song lập",
 "dt": "160.0",
 "dtxd": "377.0",
+"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 39018577717,
 "bg": {
@@ -1324,6 +1329,7 @@
 "loai": "Biệt thự song lập",
 "dt": "142.0",
 "dtxd": "319.0",
+"tcbg": "Thô xây trong 1 năm",
 "huong": "Đông Bắc",
 "gia": 33388878752,
 "bg": {
@@ -1820,6 +1826,7 @@
 "loai": "Biệt thự song lập",
 "dt": "140.0",
 "dtxd": "338.0",
+"tcbg": "Thô",
 "huong": "Tây Nam",
 "gia": 32891957048,
 "bg": {
@@ -2404,7 +2411,7 @@
 "loai": "Biệt thự đơn lập - Shop",
 "dt": "378.0",
 "dtxd": "477.0",
-"tcbg": "Bàn giao thô",
+"tcbg": "Thô",
 "huong": "Đông Bắc",
 "gia": 79145540272,
 "bg": {
@@ -3379,6 +3386,8 @@
 "loai": "Liền kề",
 "dt": "100.0",
 "dtxd": "342.0",
+"tcbg": "Thô",
+"huong": "ĐÔNG BẮC-TÂY BẮC",
 "gia": 25729393046,
 "bg": {
 "tttd": 25601000000,
@@ -3477,6 +3486,7 @@
 "loai": "Shophouse",
 "dt": "128.0",
 "dtxd": "379.0",
+"tcbg": "THÔ",
 "huong": "Đông Nam",
 "gia": 30694299694,
 "bg": {
@@ -4961,6 +4971,7 @@
 "loai": "Shophouse",
 "dt": "120.0",
 "dtxd": "454.5",
+"tcbg": "THÔ",
 "huong": "Tây Nam",
 "gia": 25299261898,
 "bg": {
@@ -5034,6 +5045,7 @@
 "loai": "Shophouse",
 "dt": "110.0",
 "dtxd": "403.0",
+"tcbg": "THÔ",
 "huong": "Đông Bắc",
 "gia": 23405995600,
 "bg": {
@@ -5499,6 +5511,7 @@
 "loai": "Shophouse",
 "dt": "167.4",
 "dtxd": "534.4",
+"tcbg": "Thô",
 "huong": "Tây Bắc - Tây Nam",
 "gia": 28216919774,
 "bg": {
