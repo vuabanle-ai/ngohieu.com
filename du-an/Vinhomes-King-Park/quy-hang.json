@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:07 30/12/2026",
+ "updated": "09:37 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -37,6 +37,7 @@
    "dt": 114.0,
    "dtxd": 302.8,
    "tcbg": "Giãn xây",
+   "huong": "Tây Bắc",
    "gia": 13269872939,
    "chua_kpbt": true,
    "bg": {
@@ -764,6 +765,10 @@
      "gia": 7027424797
     },
     {
+     "src": "METRO",
+     "gia": 7027424797
+    },
+    {
      "src": "VICTORY",
      "gia": 7027424797
     },
@@ -1107,6 +1112,10 @@
      "gia": 6992435734
     },
     {
+     "src": "METRO",
+     "gia": 6992435734
+    },
+    {
      "src": "VICTORY",
      "gia": 6992435734
     },
@@ -1132,6 +1141,10 @@
    "offers": [
     {
      "src": "VIETSTARLAND",
+     "gia": 6992435734
+    },
+    {
+     "src": "METRO",
      "gia": 6992435734
     },
     {
@@ -1199,6 +1212,10 @@
    "offers": [
     {
      "src": "VIETSTARLAND",
+     "gia": 6985674839
+    },
+    {
+     "src": "METRO",
      "gia": 6985674839
     },
     {
@@ -1341,6 +1358,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Đông Nam",
    "gia": 7103000000,
    "chua_kpbt": true,
    "bg": {
@@ -2430,6 +2448,10 @@
      "gia": 6556753153
     },
     {
+     "src": "METRO",
+     "gia": 6556753153
+    },
+    {
      "src": "VICTORY",
      "gia": 6556753153
     },
@@ -2618,14 +2640,16 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 231.8,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Đông Nam"
   },
   "TD6-46": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Đông Nam"
   },
   "TD6-48": {
    "src": "PHUGIA",
@@ -2789,7 +2813,8 @@
    "loai": "Liền kề",
    "dt": 90.0,
    "dtxd": 234.7,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Tây Bắc"
   },
   "TD7-45": {
    "src": "PHUGIA",
@@ -2892,6 +2917,10 @@
      "gia": 7067439776
     },
     {
+     "src": "METRO",
+     "gia": 7067439776
+    },
+    {
      "src": "VICTORY",
      "gia": 7067439776
     },
@@ -2959,7 +2988,8 @@
    "loai": "Shophouse",
    "dt": 96.0,
    "dtxd": 254.0,
-   "tcbg": "Giãn xây"
+   "tcbg": "Giãn xây",
+   "huong": "Tây Nam"
   },
   "TD9-33": {
    "src": "PHUGIA",
