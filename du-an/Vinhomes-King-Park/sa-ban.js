@@ -603,7 +603,7 @@ const badges = [], GW = 350, BR = 4.7, BC = BR * 136 / GW;   // ô giá ở mặ
     g.fillStyle = chk ? '#8a6a00' : jh ? '#fff' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, cn.width / 2, 74);
     const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
-    sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
+    sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; sp.userData.nh = [t, chk ? 'check' : 'con']; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
     badges.push({ sp, st, L, a, o: a?.o || L, kw: cn.width / 512 });
   }
@@ -1089,7 +1089,7 @@ renderer.setAnimationLoop(t => {
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on && !FLAT;
     { const showCode = FLAT || mode !== 'kt' || camera.position.distanceTo(controls.target) < 260 || sel >= 0; roofMeshes.forEach(m => m.visible = m.userData.mb2 ? FLAT : showCode && !(FLAT && m.userData.cdt)); ONLY3D.forEach(o => o.visible = !FLAT); selLine.visible = FLAT && sel >= 0 }
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
-  bdCapNhat(t); netCapNhat(t); placeBadges(); renderer.render(scene, camera); placeLabels();
+  bdCapNhat(t); netCapNhat(t); placeBadges(); renderer.render(scene, camera); window.Nhay?.ba(renderer.domElement, camera, badges.map(b => b.sp)); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);

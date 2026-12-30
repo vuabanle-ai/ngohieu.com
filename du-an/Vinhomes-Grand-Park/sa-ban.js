@@ -88,13 +88,13 @@ function datNhan() { const W = view.clientWidth, H = view.clientHeight, d = cam.
 
 /* mã căn, diện tích in nằm trên từng lô, to nhỏ theo bản đồ */
 const chu = document.createElement('canvas'), cg = chu.getContext('2d'); chu.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; nhan.before(chu);
-function datChu() { const W = view.clientWidth, H = view.clientHeight, r = ren.getPixelRatio(); if (chu.width !== Math.round(W * r)) chu.width = Math.round(W * r); if (chu.height !== Math.round(H * r)) chu.height = Math.round(H * r); cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, chu.width, chu.height); if (S.vt || !LO.visible) return;
+function datChu() { const W = view.clientWidth, H = view.clientHeight, r = ren.getPixelRatio(); if (chu.width !== Math.round(W * r)) chu.width = Math.round(W * r); if (chu.height !== Math.round(H * r)) chu.height = Math.round(H * r); cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, chu.width, chu.height); window.Nhay?.moi(chu); if (S.vt || !LO.visible) return;
   const cx = (x, z) => { v3.set(x, .2, z).project(cam); return [(v3.x + 1) * W / 2 * r, (1 - v3.y) * H / 2 * r, v3.z] }; cg.textAlign = 'center'; cg.textBaseline = 'middle';
   for (const c of CAN) { const o = cx(...c.c); if (o[2] > 1 || o[0] < -60 || o[1] < -60 || o[0] > chu.width + 60 || o[1] > chu.height + 60) continue;
     const a = cx(c.c[0] + c.u[0] / c.dai, c.c[1] + c.u[1] / c.dai), b = cx(c.c[0] + c.v[0] / c.rong, c.c[1] + c.v[1] / c.rong); let A = [a[0] - o[0], a[1] - o[1]], B = [b[0] - o[0], b[1] - o[1]];
     const co = Math.min(c.dai * .9 / (c.ma.length * .64), c.rong * (c.q ? .26 : .34), 3.4), cao = co * Math.min(Math.hypot(...A), Math.hypot(...B)); if (cao < 3.8 * r) continue;
     if (A[0] < -Math.abs(A[1]) * .2 || (Math.abs(A[0]) <= Math.abs(A[1]) * .2 && A[1] > 0)) A = [-A[0], -A[1]]; if (A[0] * B[1] - A[1] * B[0] < 0) B = [-B[0], -B[1]];
-    const f = co / 20; cg.setTransform(A[0] * f, A[1] * f, B[0] * f, B[1] * f, o[0], o[1]); cg.fillStyle = c.q && c.q.tt !== 'check' && c !== S.can ? '#fff' : '#16202c'; cg.font = '800 20px "Be Vietnam Pro",system-ui,sans-serif'; const g3 = c.q && c.q.tt !== 'ban'; cg.fillText(c.ma, 0, g3 ? -20 : -11); cg.font = '600 17px "Be Vietnam Pro",system-ui,sans-serif'; cg.fillText(c.dt + ' m²', 0, g3 ? 1 : 12); if (g3) cg.fillText(gia(c.q.gia), 0, 21) } }
+    const f = co / 20; cg.setTransform(A[0] * f, A[1] * f, B[0] * f, B[1] * f, o[0], o[1]); cg.fillStyle = c.q && c.q.tt !== 'check' && c !== S.can ? '#fff' : '#16202c'; cg.font = '800 20px "Be Vietnam Pro",system-ui,sans-serif'; const g3 = c.q && c.q.tt !== 'ban'; cg.fillText(c.ma, 0, g3 ? -20 : -11); cg.font = '600 17px "Be Vietnam Pro",system-ui,sans-serif'; cg.fillText(c.dt + ' m²', 0, g3 ? 1 : 12); if (g3) { cg.fillText(gia(c.q.gia), 0, 21); if (c !== S.can) { const rw = c.ma.length * 13 + 14; window.Nhay?.o(chu, cg, -rw / 2, -32, rw, 24, c.q.tt, c.ma, 20) } } } }
 
 /* ---------- máy quay ---------- */
 let can = true, bay = null; function ve() { can = true }

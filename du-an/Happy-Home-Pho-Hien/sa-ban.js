@@ -371,8 +371,8 @@ const chkStick=new THREE.MeshBasicMaterial({color:'#f2b705'});
   g.fillStyle=chk?'#fff6cc':'#ffffff';g.strokeStyle=chk?'#f2b705':isT?'#d7261e':'#8a8580';g.lineWidth=12;g.beginPath();g.roundRect(6,6,CW-12,CH-12,(CH-12)/2);g.fill();g.stroke();
   g.font=FT;g.fillStyle=isT?'#c8102e':'#55504b';g.textAlign='center';g.textBaseline='middle';g.fillText(t0,CW/2,CH/2+4)};
   draw(false);const tex=new THREE.CanvasTexture(cn);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const BH=3.1;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false}));sp.scale.set(BH*CW/CH,BH,1);sp.position.set(L.x,L.h+7.3,L.z);sp.renderOrder=5;sp.userData.lot=i;S.add(sp);
-  const st=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,5.4,6),pp.tdc?stickM:new THREE.MeshBasicMaterial({color:'#8a8580'}));st.position.set(L.x,L.h+3,L.z);S.add(st);sp.userData.st=st;sp.userData.setChk=c=>{draw(c);tex.needsUpdate=true;st.material=c?chkStick:(pp.tdc?stickM:st.material)};
+  const BH=3.1;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false}));sp.scale.set(BH*CW/CH,BH,1);sp.position.set(L.x,L.h+7.3,L.z);sp.renderOrder=5;sp.userData.lot=i;sp.userData.nh=[t0,'con'];S.add(sp);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,5.4,6),pp.tdc?stickM:new THREE.MeshBasicMaterial({color:'#8a8580'}));st.position.set(L.x,L.h+3,L.z);S.add(st);sp.userData.st=st;sp.userData.setChk=c=>{sp.userData.nh[1]=c?'check':'con';draw(c);tex.needsUpdate=true;st.material=c?chkStick:(pp.tdc?stickM:st.material)};
   badges.push(sp);pick.push(sp)};
  lots.forEach((L,i)=>addBadge(L,i));window.__addBadge=addBadge;}
 
@@ -748,7 +748,7 @@ const nhip=NhipVe(R,cam);
 function loop(now){requestAnimationFrame(loop);if(!nhip(now,!!fly,!RM))return;{const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;if(!RM)updateCars(dt)}
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.d),e=ease(k);cam.position.lerpVectors(fly.fp,fly.tp,e);ctl.target.lerpVectors(fly.ft,fly.tt,e);if(k>=1)fly=null}
  ctl.update();if(!fly&&(curView==='toan-canh'||curView==='thinh-vuong')){if(!window.__BB&&lots.length){let a=1e9,b=-1e9,c=1e9,d=-1e9;lots.forEach(L=>{a=Math.min(a,L.x);b=Math.max(b,L.x);c=Math.min(c,L.z);d=Math.max(d,L.z)});window.__BB=[a-260,b+260,c-260,d+260]}const B=window.__BB||[TVC.x-400,TVC.x+400,TVC.z-400,TVC.z+400],t=ctl.target,cx=Math.min(Math.max(t.x,B[0]),B[1]),cz=Math.min(Math.max(t.z,B[2]),B[3]);if(cx!==t.x||cz!==t.z){const dx=cx-t.x,dz=cz-t.z;t.x=cx;t.z=cz;cam.position.x+=dx;cam.position.z+=dz}}
- {const d=cam.position.distanceTo(ctl.target);S.fog.near=Math.max(1700,d*.9);S.fog.far=Math.max(3800,d*2.6)}orientRoadTags();R.render(S,cam);placeLabels();rose()}
+ {const d=cam.position.distanceTo(ctl.target);S.fog.near=Math.max(1700,d*.9);S.fog.far=Math.max(3800,d*2.6)}orientRoadTags();R.render(S,cam);window.Nhay?.ba(R.domElement,cam,badges);placeLabels();rose()}
 // ---- hoa gió chỉ hướng (Bắc theo hướng căn trong bảng hàng: mặt tiền -x = Tây Bắc, -z = Đông Bắc)
 const NORTH=new THREE.Vector3(-Math.SQRT1_2,0,-Math.SQRT1_2);
 const roseEl=(()=>{const d=document.createElement('div');d.id='rose';d.title='Hoa gió – hướng Bắc theo bản đồ';

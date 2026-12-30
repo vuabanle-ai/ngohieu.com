@@ -48,7 +48,7 @@ const font = (n, d = 800) => `${d} ${n}px "Be Vietnam Pro",system-ui,sans-serif`
 function veChu() {
   const z = map.getZoom(), k = map.getSize(), px = k.x * .25, py = k.y * .25, r = Math.min(devicePixelRatio || 1, 2);
   const goc = map.containerPointToLayerPoint([-px, -py]), W = k.x + 2 * px, H = k.y + 2 * py; L.DomUtil.setPosition(nhan, goc);
-  nhan.width = W * r; nhan.height = H * r; nhan.style.width = W + 'px'; nhan.style.height = H + 'px';
+  nhan.width = W * r; nhan.height = H * r; nhan.style.width = W + 'px'; nhan.style.height = H + 'px'; window.Nhay?.moi(nhan);
   $('#map').classList.toggle('kt', z < 16); $('#map').classList.toggle('xa', z > 18.4);
   const g = nhan.getContext('2d'), met = 256 * 2 ** z / (40075016.7 * Math.cos(12.2 * Math.PI / 180)); g.scale(r, r); g.textAlign = 'center'; g.textBaseline = 'middle';
   for (const c of CAN) {
@@ -57,7 +57,7 @@ function veChu() {
     const q = QH[c.m], co = q && q.gia && q.tt !== 'ban', rong = c.w * met, dai = c.l * met;
     let f = Math.min(rong * .62, dai / (c.m.length * .8), 13); const f2 = Math.min(rong * .36, dai / 6.6, 16), hai = f2 >= 9; if (hai) f = f2;
     if (co) { // giá trên căn còn hàng / check
-      const t = gia(q.gia), n = Math.max(5.5, Math.min(f, 15)); g.font = font(n); const w = g.measureText(t).width + 10; g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.beginPath(); g.roundRect(p.x - w / 2, p.y - n * .8, w, n * 1.6, 5); g.fill(); g.stroke(); g.fillStyle = '#1d2023'; g.fillText(t, p.x, p.y + .5); continue
+      const t = gia(q.gia), n = Math.max(5.5, Math.min(f, 15)); g.font = font(n); const w = g.measureText(t).width + 10; g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.beginPath(); g.roundRect(p.x - w / 2, p.y - n * .8, w, n * 1.6, 5); g.fill(); g.stroke(); g.fillStyle = '#1d2023'; g.fillText(t, p.x, p.y + .5); if (c !== chon) window.Nhay?.o(nhan, g, p.x - w / 2, p.y - n * .8, w, n * 1.6, q.tt, t, n); continue
     }
     if (f < 7 || xemMB && z < 18.5) continue;
     g.save(); g.translate(p.x, p.y); g.rotate(c.a * Math.PI / 180); g.fillStyle = '#10181c'; g.strokeStyle = '#ffffffd9'; g.lineJoin = 'round';

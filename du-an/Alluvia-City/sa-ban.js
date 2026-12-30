@@ -308,15 +308,21 @@ const towers = []; let catTang = () => {};
       for (const [n, u] of Object.entries(B.units)) { if (!u.p) continue; g.beginPath(); u.p.forEach(([x, y], i) => i ? g.lineTo(x * CW, y * CH) : g.moveTo(x * CW, y * CH)); g.closePath(); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#ffb4a8' : '#8fdcb0') : '#efe9dd'; g.fill() }
       if (im) { g.globalCompositeOperation = 'multiply'; g.drawImage(im, 0, 0, CW, CH); g.globalCompositeOperation = 'source-over' }
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(pm * 2.6)}px "Be Vietnam Pro",Arial,sans-serif`;
+      t.nhan = [];
       for (const [n, u] of Object.entries(B.units)) { const tx = pre ? pre + n : n, cx = u.c[0] * CW, cy = u.c[1] * CH; let fs = pm * 2.6, rot = 0;
         if (pre && u.p) {   // mã đầy đủ tòa-tầng-căn in thẳng lên căn (anh Hiếu yêu cầu 21/12/2026): co chữ cho vừa căn, căn hẹp thì xoay dọc theo chiều dài căn
           const xs = u.p.map(q => q[0] * CW), ys = u.p.map(q => q[1] * CH), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
           fs = pm * 2.2; g.font = `800 ${fs}px "Be Vietnam Pro",Arial,sans-serif`; const tw = g.measureText(tx).width, a = fs * Math.min(1, bw * .9 / tw), b = fs * Math.min(1, bh * .9 / tw);
           if (b > a * 1.15) { fs = b; rot = -Math.PI / 2 } else fs = a }
         g.font = `800 ${Math.round(fs)}px "Be Vietnam Pro",Arial,sans-serif`; g.save(); g.translate(cx, cy); g.rotate(rot);
-        g.lineWidth = fs * .2; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText(tx, 0, 0); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#a3140c' : '#0b5a30') : '#3a3d42'; g.fillText(tx, 0, 0); g.restore() }
+        g.lineWidth = fs * .2; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText(tx, 0, 0); g.fillStyle = av.has(n) ? (lk && lk.has(n) ? '#a3140c' : '#0b5a30') : '#3a3d42'; g.fillText(tx, 0, 0); if (av.has(n)) t.nhan.push([tx, cx, cy, fs, rot, g.measureText(tx).width]); g.restore() }
       t.needsUpdate = true };
     draw(); if (src) { const im = new Image(); im.onload = () => draw(im); im.src = src + '?v=2' } return t };
+  // mã căn còn hàng nháy xanh trên mặt cắt tầng (anh Hiếu yêu cầu 31/12/2026): tấm trong suốt riêng, bật tắt theo nhịp vẽ 4 lần/giây sẵn có
+  const texNhay = t => { const a = t.image, k = .5, c = document.createElement('canvas'); c.width = a.width * k; c.height = a.height * k; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [tx, x, y, fs, rot, w] of t.nhan) { g.setTransform(k, 0, 0, k, x * k, y * k); g.rotate(rot); g.fillStyle = '#12a653'; g.beginPath(); g.roundRect(-w / 2 - fs * .35, -fs * .72, w + fs * .7, fs * 1.44, fs * .3); g.fill(); g.font = `800 ${Math.round(fs)}px "Be Vietnam Pro",Arial,sans-serif`; g.fillStyle = '#fff'; g.fillText(tx, 0, 0) }
+    const n = new THREE.CanvasTexture(c); n.colorSpace = THREE.SRGBColorSpace; return n };
+  setInterval(() => { if (cat && cat.nh) cat.nh.visible = performance.now() % 1100 > 550 }, 120);
   const planTex = (M, toa) => veMB(M, MB0[M.pk], M.net, new Set(Object.entries(ALM_AV).filter(([c, q]) => c.startsWith(toa + '-') && (toa !== 'A3' || parseInt(q.tang) >= 18)).map(([c]) => c.split('.')[1])));
   for (const T0 of data.meta.towers || []) {
     const M = MAI[T0.toa || T0.name.replace('Alumi ', 'A')]; if (!M) continue;
@@ -348,6 +354,7 @@ const towers = []; let catTang = () => {};
     for (const r of [13, 26]) if (6 + r * FH + 1.2 < yF - 1) add(new THREE.Mesh(walls(T.big, 6 + r * FH - 1.2, 6 + r * FH + 1.2, 1), RED));
     add(new THREE.Mesh(walls(T.big, yF - 1.4, yF, 1), DARK));
     const san = add(new THREE.Mesh(flat(M.o, yF + .05, M), new THREE.MeshBasicMaterial({ map: texCat[tk] }))); san.userData.mai = pk; san.userData.tang = f;
+    let nh = null; if (av.size) { nh = new THREE.Mesh(flat(M.o, yF + .3, M), new THREE.MeshBasicMaterial({ map: texCat[tk].nh ||= texNhay(texCat[tk]), transparent: true, depthWrite: false })); nh.raycast = () => {}; nh.renderOrder = 1; g.add(nh) }
     const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(M.o.map(([x, z]) => new THREE.Vector3(x, yF + .15, z))), new THREE.LineBasicMaterial({ color: 0xd0121a })); vien.raycast = () => {}; g.add(vien);
     const ma = new THREE.Mesh(walls(M.o, yF + .2, HT, 1), GHOST); ma.raycast = () => {}; ma.renderOrder = 2; g.add(ma);
     const dinh = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(M.o.map(([x, z]) => new THREE.Vector3(x, HT, z))), new THREE.LineBasicMaterial({ color: 0x8fa3ba, transparent: true, opacity: .5 })); dinh.raycast = () => {}; g.add(dinh);
@@ -357,7 +364,7 @@ const towers = []; let catTang = () => {};
       const pw = b && b.classList.contains('show') && !b.matches('.gon,.mot') && innerWidth >= 700 ? b.getBoundingClientRect().width + 14 : 0, lw = $('ctg') && !$('ctg').hidden ? 84 : 0;
       const vis = 2 * dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect, d = (pw - lw) / 2 / W * vis;
       flyTo(X(T.x) + Math.cos(az) * d, Z(T.z) - Math.sin(az) * d, dist, .42, az, yF) };
-    cat = { key, T, g, bay: bayT }; if (bay !== false) bayT() };
+    cat = { key, T, g, nh, bay: bayT }; if (bay !== false) bayT() };
 }
 
 // ---------- công trình theo mô hình sa bàn tại nhà mẫu: 3 tòa TMDV cạnh Vành đai 3.5, khách sạn Onsen, các cụm chung cư Sunshine Marina ----------
@@ -632,7 +639,7 @@ const badges = [];
     g.fillStyle = chk ? '#8a6a00' : '#c8102e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, 104);
     const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
-    sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; scene.add(sp);
+    sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; sp.userData.nh = [t, chk ? 'check' : 'con']; scene.add(sp);
     const st = new THREE.Mesh(stickG, chk ? stickY : stickR); st.renderOrder = 5; scene.add(st);
     badges.push({ sp, st, L });
   }
@@ -1216,7 +1223,7 @@ renderer.setAnimationLoop(t => {
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1); edges.material.opacity = .35 * Math.max(0, Math.min(1, (3500 - d) / 2500)); edges.visible = edges.material.opacity > .01 }
   { const d = camera.position.distanceTo(controls.target) / (FLAT ? KF() / .82 : 1), on = d < 3200; carBody.visible = carGlass.visible = on;
     const dt = Math.min(.1, (t - (window.__lt || t)) / 1000); window.__lt = t; if (on) updateCars(dt) }
-  placeBadges(); orientRoadTags(); window.__swim && window.__swim(); renderer.render(scene, camera); placeLabels();
+  placeBadges(); orientRoadTags(); window.__swim && window.__swim(); renderer.render(scene, camera); window.Nhay?.ba(renderer.domElement, camera, badges.map(b => b.sp)); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);

@@ -320,5 +320,6 @@ function bienMa(t, G, los, LW, DEP, HT, F2, yM, st, gia) {
           : [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [d.x + a * s * W / 2, d.y + b * Hh / 2, z]);
         const w = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]; for (const k of [0, 1, 2, 0, 2, 3]) { P.push(...q[k]); U.push(...w[k]) } } });
     if (!P.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
-    const m = new THREE.Mesh(g, mat); G.add(m); (nong ? t.bmN : t.bmL).push(m) }
+    const m = new THREE.Mesh(g, nong ? mat.clone() : mat); G.add(m); if (nong) window.Nhay?.nhip(t.box, b => { m.material.color.setScalar(b ? 1.7 : 1); t.ve = true });   // biển căn còn hàng, check nháy (anh Hiếu 31/12/2026)
+    (nong ? t.bmN : t.bmL).push(m) }
 }

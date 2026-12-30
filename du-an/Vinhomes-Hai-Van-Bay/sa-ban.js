@@ -238,7 +238,7 @@ for (const L of lots) {
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 180, 62);
   const tex = new THREE.CanvasTexture(cn); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, depthTest: false }));
-  sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; sp.visible = false; scene.add(sp);
+  sp.center.set(.5, 0); sp.renderOrder = 6; sp.userData.lot = L.i; sp.userData.nh = [t, 'con', [.03, .74]]; sp.visible = false; scene.add(sp);
   // mũi nhọn chỉ đúng vào mép trên CỦA CHÍNH CĂN: giao cạnh lô với đường dọc qua tâm căn (căn xoay chéo không chỉ nhầm sang căn bên cạnh)
   const P = L.ax.poly, ax = L.ax.cx; let tz = Infinity;
   for (let i = 0; i < P.length; i++) { const [x1, z1] = P[i], [x2, z2] = P[(i + 1) % P.length]; if ((x1 - ax) * (x2 - ax) <= 0 && x1 !== x2) tz = Math.min(tz, z1 + (z2 - z1) * (ax - x1) / (x2 - x1)) }
@@ -653,7 +653,7 @@ renderer.setAnimationLoop(t => {
   if (anim) anim(t);
   if (rot && !anim) { const a = .0012, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(o) }
   controls.update(); updateNet(t); updateBoats(t); placeBadges();
-  { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > .7; cdMeshes.forEach(m => { m.visible = on; if (on && m.userData.load) m.userData.load() }) } renderer.render(scene, camera); placeLabels();
+  { const hh = camera.position.distanceTo(controls.target) * Math.tan(camera.fov * Math.PI / 360), spm = canvas.clientHeight / (2 * hh), on = cdOn && spm > .7; cdMeshes.forEach(m => { m.visible = on; if (on && m.userData.load) m.userData.load() }) } renderer.render(scene, camera); window.Nhay?.ba(renderer.domElement, camera, badges.map(b => b.sp)); placeLabels();
 });
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);

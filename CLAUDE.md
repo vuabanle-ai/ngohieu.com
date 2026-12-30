@@ -624,3 +624,12 @@
 - Mở tầng thì camera của sa-ban-cc.js vào gần hơn trước (`nhin`, nhánh `gan`) vì nhãn nay nhỏ theo mặt bằng.
 - Ngoại lệ `dinh: false`: mặt bằng là ảnh đứng yên, không phóng được (bảng hàng Alumi trên điện thoại). `NN_NHO`, `thuNho`, `nhoNhat` chỉ còn tác dụng ở kiểu này.
 - Thử máy: Chrome + playwright (three lấy từ npm, ô vệ tinh giả): mở tầng, phóng, xoay, bấm nhãn; nhãn phải giữ nguyên chỗ so với căn. Đã thử Masteri Trinity Square, Heritage West Lake, Capital Square, Lumière Essence Peak, Maison Privée.
+
+## Thanh tên căn còn hàng, check admin phải NHÁY (anh Hiếu yêu cầu 31/12/2026, áp dụng mọi dự án)
+- Căn còn hàng: thanh tên bôi xanh lá, nháy. Căn check admin: bôi vàng, nháy. Căn đã bán, chưa có bảng hàng và căn đang chọn (đỏ) không nháy.
+- MỌI trang dự án, kể cả dự án mới, nạp `<script src="/assets/nhay.js?v=1"></script>` trong `<head>` (cách dùng ghi đầu tệp). Nhãn bằng thẻ HTML (nhan-ngoai.js, `.lb.code.av/.ck`, ô giá Leaflet `.ma.gia`) tự nháy bằng CSS. Nhãn vẽ canvas 2D gọi `Nhay.moi` + `Nhay.o`; ô giá là Sprite gắn `sp.userData.nh = [chữ, 'con'|'check']` rồi gọi `Nhay.ba(canvas, camera, sprites)` sau mỗi lần render; nhãn nằm trong cảnh 3D dùng `Nhay.nhip`.
+- Lớp nháy là canvas riêng bật tắt bằng CSS, KHÔNG vẽ lại cả sa bàn mỗi khung hình. Sa bàn mới tự vẽ nhãn kiểu khác cũng phải nối phần này. Sửa nhay.js thì tăng `?v=` ở mọi trang nạp.
+
+## Trang chủ: thanh tên nhóm dự án, menu (anh Hiếu yêu cầu 31/12/2026)
+- Thanh "Dự án sắp mở bán", "Dự án đang bán", "Dự án hàng chuyển nhượng" (`.fh`): nền đỏ, chữ trắng, nháy (`nhayFh` trong index.html). Nhóm mới thêm cũng dùng `.fh`.
+- Menu đầu trang: mục thứ ba là "Tin tức dự án" (dẫn /tin-tuc-du-an/), chữ xếp 2 dòng; không ghi "Căn đang bán" ở menu chính nữa (trang /can/ vẫn còn, có link ở chân trang chủ và trong menu riêng của các trang /can/).

@@ -52,11 +52,11 @@ const FONT = '"Be Vietnam Pro",system-ui,sans-serif';
 const Lop = L.Layer.extend({
   initialize(pane, ham) { this.pn = pane; this.ham = ham },
   onAdd(m) { this.e = L.DomUtil.create('canvas', 'chu leaflet-zoom-hide', m.getPane(this.pn)); m.on('moveend zoomend resize', this.ve, this); this.ve() },
-  onRemove(m) { this.e.remove(); m.off('moveend zoomend resize', this.ve, this) },
+  onRemove(m) { window.Nhay?.go(this.e); this.e.remove(); m.off('moveend zoomend resize', this.ve, this) },
   ve() {
     const m = this._map; if (!m) return; const s = m.getSize(), dp = Math.min(devicePixelRatio || 1, 3), e = this.e, P = Math.round(s.x * (dp > 2 ? .12 : .2)), g = e.getContext('2d');
     const W = s.x + 2 * P, H = s.y + 2 * P; e.width = W * dp; e.height = H * dp; e.style.width = W + 'px'; e.style.height = H + 'px';
-    const o = m.containerPointToLayerPoint([-P, -P]).round(); L.DomUtil.setPosition(e, o); g.setTransform(dp, 0, 0, dp, 0, 0); g.lineJoin = g.lineCap = 'round';
+    const o = m.containerPointToLayerPoint([-P, -P]).round(); L.DomUtil.setPosition(e, o); if (this.ham === veChu) window.Nhay?.moi(e); g.setTransform(dp, 0, 0, dp, 0, 0); g.lineJoin = g.lineCap = 'round';
     const k = 2 ** m.getZoom() * 256 / (40075016.69 * Math.cos(21 * Math.PI / 180)); this.ham(g, p => { const a = m.latLngToLayerPoint(p); return [a.x - o.x, a.y - o.y] }, k, W, H);
   }
 });
@@ -79,7 +79,7 @@ function veChu(g, T, k, W, H, chiSo) {
   for (const c of CAN) {
     const q = QH[c.m]; if (!(q && q.gia && q.tt !== 'ban') || !hop(c)) continue; const [x, y] = T(c.c), t = gia(q.gia);
     const n = Math.max(6, Math.min(13, 13 * 2 ** ((z - 18.75) * .75))); g.font = `700 ${n}px ${FONT}`; const w = g.measureText(t).width + n * .9; if (z < 17 || !cho(x, y, w, 20, 0)) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); continue }
-    g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - n * .77, w, n * 1.54); g.strokeRect(x - w / 2, y - n * .77, w, n * 1.54); chu(t, x, y + .5, 0, n, 700, '#1d2023');
+    g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = 2; g.fillRect(x - w / 2, y - n * .77, w, n * 1.54); g.strokeRect(x - w / 2, y - n * .77, w, n * 1.54); chu(t, x, y + .5, 0, n, 700, '#1d2023'); if (c !== chon) window.Nhay?.o(g.canvas, g, x - w / 2, y - n * .77, w, n * 1.54, q.tt, t, n);
   }
   // tên đường chạy theo tim đường
   const fd = Math.max(12.5, Math.min(d0(k), 19)); g.font = `800 ${fd}px ${FONT}`;

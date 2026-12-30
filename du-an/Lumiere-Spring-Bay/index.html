@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="/assets/thong-tin.css?v=3">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
+<script src="/assets/nhay.js?v=1"></script>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/Lumiere-Spring-Bay/">
@@ -135,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="pcXem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt=""><p></p></div>
 <script>(function(){var x=document.getElementById('pcXem');document.body.appendChild(x);document.addEventListener('click',function(e){if(!e.target.closest('.anh'))return;var b=e.target.closest('button');if(!b)return;x.querySelector('img').src=b.dataset.a;x.querySelector('p').textContent=b.textContent;x.hidden=false});x.onclick=function(e){if(e.target.tagName!=='IMG')x.hidden=true};addEventListener('keydown',function(e){if(e.key==='Escape')x.hidden=true})})()</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=42';
+import { moTrang } from '/assets/trang-cc.js?v=43';
 // can.json, hinh-3d.json: tools/springbay_hinh_3d.py đọc thẳng từ PDF mặt bằng tầng chủ đầu tư: [loại, DT tim tường, DT thông thủy, hướng]
 const DT = await fetch('can.json?v=1').then(r => r.json()), so = n => n.toFixed(1).replace('.', ','), b2 = n => String(n).padStart(2, '0');
 const TEN = { L1: 'L1 Amor', Z1: 'Z1 Fira', Z2: 'Z2 Feliz', L2: 'L2 Vida' }, KHOI = { L1: 3, L2: 3, Z1: 4, Z2: 3 };

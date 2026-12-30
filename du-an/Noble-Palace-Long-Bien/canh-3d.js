@@ -124,7 +124,7 @@ export function taoCanh(box, K, o) {
   const ve2d = () => {
     const w = W(), h = H(), dp = Math.min(devicePixelRatio || 1, 2);
     if (nhanC.width !== Math.round(w * dp) || nhanC.height !== Math.round(h * dp)) { nhanC.width = Math.round(w * dp); nhanC.height = Math.round(h * dp); nhanC.style.width = w + 'px'; nhanC.style.height = h + 'px' }
-    const g = nhanC.getContext('2d'); g.setTransform(dp, 0, 0, dp, 0, 0); g.clearRect(0, 0, w, h);
+    const g = nhanC.getContext('2d'); g.setTransform(dp, 0, 0, dp, 0, 0); g.clearRect(0, 0, w, h); window.Nhay?.moi(nhanC);
     const v = new THREE.Vector3(), ds = [];
     for (const [ma, x] of L) {
       const m = o.mau(ma); if (!m.mo && ma !== chonMa) continue;
@@ -148,6 +148,7 @@ export function taoCanh(box, K, o) {
       g.beginPath(); g.moveTo(d.px - 4, y0 + bh); g.lineTo(d.px, y0 + bh + 5); g.lineTo(d.px + 4, y0 + bh); g.fill();
       g.fillStyle = on ? '#fff' : '#14181c'; g.font = f1; g.fillText(t1, d.px, y0 + bh * .33);
       g.fillStyle = on ? '#fff' : d.m.gia ? '#c0161d' : '#4a4f55'; g.font = f2; g.fillText(t2, d.px, y0 + bh * .72);
+      if (!on && (d.m.tt === 'con' || d.m.tt === 'check')) window.Nhay?.o(nhanC, g, x0, y0, bw, bh * .56, d.m.tt, t1, d.co);
     }
   };
 

@@ -110,6 +110,7 @@ table.ta{border-collapse:collapse;font-size:12.5px;width:100%}
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
 <style id="tang-trai">/* cột tầng bên trái (anh Hiếu yêu cầu 23/12/2026) */#tang{left:8px!important;right:auto!important}#tangTt{left:76px!important;max-width:calc(100% - 88px)!important}</style>
 <script src="/assets/sang-can.js?v=1" defer></script>
+<script src="/assets/nhay.js?v=1"></script>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/Masteri-Sky-Quarter/">
@@ -320,7 +321,7 @@ function poly(d) {
 let P3 = null; const init3d = () => P3 ||= init3dX();      // chỉ dựng một lần dù được gọi nhiều lần cùng lúc
 async function init3dX() {
   if (T3) return T3;
-  CANH = await import('./canh-3d.js?v=7');
+  CANH = await import('./canh-3d.js?v=8');
   const THREE = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const box = $('g3'), W = () => box.clientWidth, Hh = () => box.clientHeight;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), Hh()); box.prepend(r.domElement);

@@ -68,6 +68,7 @@ H=f'''<!DOCTYPE html>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
 <script src="/assets/sang-can.js?v=1" defer></script>
 {seo}
+<script src="/assets/nhay.js?v=1"></script>
 </head>
 <body class="bc bc-c">
 <header class="top"><h1 class="brand">ECO RETREAT<br>LONG AN</h1>

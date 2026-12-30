@@ -64,6 +64,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0}dt{c
 @media(max-width:760px){#view{right:0;bottom:40vh}#side{top:auto;height:40vh;width:auto;left:0}#card{left:8px;right:8px;width:auto;top:64px;max-height:calc(60vh - 80px)}#zoom{right:8px;bottom:calc(40vh + 8px)}#top h1,#top a.logo{display:none}#note{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
+<script src="/assets/nhay.js?v=1"></script>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/vinhomes-riverside/">
@@ -140,7 +141,7 @@ const apply=()=>{req();
   document.querySelectorAll('#zl .zl').forEach(el=>{el.style.transform=`translate(${tx+el.dataset.x*s}px,${ty+el.dataset.y*s}px) translate(-50%,-50%)`;el.style.display=s>0.3?'none':''})};
 function size(){const r=view.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);vw=r.width;vh=r.height;cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);req()}
 function paint(){dirty=false;
-  g.setTransform(1,0,0,1,0,0);g.fillStyle='#f6f7f8';g.fillRect(0,0,cv.width,cv.height);
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#f6f7f8';g.fillRect(0,0,cv.width,cv.height);window.Nhay?.moi(cv);
   g.setTransform(dpr*s,0,0,dpr*s,dpr*tx,dpr*ty);g.imageSmoothingQuality='high';
   if(base&&base.ok)g.drawImage(base,0,0,W,H);
   // mức ảnh vừa đủ nét cho mức phóng hiện tại
@@ -211,7 +212,7 @@ function drawUnits(){if(!M)return;
     g.fillStyle=u.st==='available'?'rgba(22,163,74,.8)':u.st==='check'?'rgba(234,179,8,.88)':'rgba(156,163,175,.92)';
     g.strokeStyle=sel===u.code?'#e31b23':'#fff';g.lineWidth=sel===u.code?Math.max(9,3/s):Math.max(3,1/s);
     g.beginPath();g.rect(-w/2,-h/2,w,h);g.fill();g.stroke();
-    if(showTxt){const fs=Math.max(14,Math.min(w,h)*0.32);g.font=`700 ${fs}px "Be Vietnam Pro",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=fs/5;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(u.code,0,0);g.fillStyle='#fff';g.fillText(u.code,0,0)}
+    if(showTxt){const fs=Math.max(14,Math.min(w,h)*0.32);g.font=`700 ${fs}px "Be Vietnam Pro",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=fs/5;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(u.code,0,0);g.fillStyle='#fff';g.fillText(u.code,0,0);if(u.st!=='sold'&&sel!==u.code){const rw=g.measureText(u.code).width+fs;window.Nhay?.o(cv,g,-rw/2,-fs*.7,rw,fs*1.4,u.st==='check'?'check':'con',u.code,fs)}}
     g.restore();
     const pr=u.st!=='sold'&&money(u.price).replace(' tỷ','');
     if(pr&&showTxt){const bw=140,bh=44,by=cy-h/2-34;g.fillStyle='#fff';g.strokeStyle=ST[u.st].c;g.lineWidth=5;g.beginPath();g.roundRect?g.roundRect(cx-bw/2,by-bh/2,bw,bh,10):g.rect(cx-bw/2,by-bh/2,bw,bh);g.fill();g.stroke();

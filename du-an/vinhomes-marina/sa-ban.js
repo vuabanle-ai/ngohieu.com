@@ -41,18 +41,18 @@ for (const c of CAN) c.o = L.polygon(c.p, kieu(c)).addTo(map).on('click', () => 
 // chữ mã căn vẽ bằng canvas, xoay theo lô như bản vẽ, để 1.153 căn vẫn mượt trên điện thoại
 const Chu = L.Layer.extend({
   onAdd(m) { this.e = L.DomUtil.create('canvas', 'chu leaflet-zoom-hide', m.getPanes().tooltipPane); m.on('moveend zoomend resize', this.ve, this); this.ve() },
-  onRemove(m) { this.e.remove(); m.off('moveend zoomend resize', this.ve, this) },
+  onRemove(m) { window.Nhay?.go(this.e); this.e.remove(); m.off('moveend zoomend resize', this.ve, this) },
   ve() {
     const m = this._map; if (!m) return; const s = m.getSize(), dp = Math.min(devicePixelRatio || 1, 2), e = this.e, P = Math.round(s.x * .25), g = e.getContext('2d');
     const W = s.x + 2 * P, H = s.y + 2 * P; e.width = W * dp; e.height = H * dp; e.style.width = W + 'px'; e.style.height = H + 'px';
-    const o = m.containerPointToLayerPoint([-P, -P]); L.DomUtil.setPosition(e, o);
+    const o = m.containerPointToLayerPoint([-P, -P]); L.DomUtil.setPosition(e, o); window.Nhay?.moi(e);
     g.setTransform(dp, 0, 0, dp, 0, 0); const z = m.getZoom(), k = 2 ** z * 256 / (40075016.69 * Math.cos(20.82 * Math.PI / 180));
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     for (const c of CAN) {
       const q = QH[c.m], cg = q && q.gia && q.tt !== 'ban'; const net = xemMB && !cg; if (net && z < 18.25) continue; if (!hop(c) && c !== chon) continue;
       const a = m.latLngToLayerPoint(c.c), x = a.x - o.x, y = a.y - o.y; if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
       if (cg) { const t = gia(q.gia), n = Math.max(6, Math.min(12, 12 * 2 ** ((z - 18.75) * .75)));   // thu nhỏ bản đồ thì ô giá nhỏ theo (anh Hiếu 23/12/2026)
-        g.font = `700 ${n}px "Be Vietnam Pro",sans-serif`; const w = g.measureText(t).width + n * .84; if (z < 17.5) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); continue } g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = n / 6; g.fillRect(x - w / 2, y - n * .75, w, n * 1.5); g.strokeRect(x - w / 2, y - n * .75, w, n * 1.5); g.fillStyle = '#1d2023'; g.fillText(t, x, y + .5); continue }
+        g.font = `700 ${n}px "Be Vietnam Pro",sans-serif`; const w = g.measureText(t).width + n * .84; if (z < 17.5) { g.fillStyle = TT[q.tt][1]; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); continue } g.fillStyle = '#fff'; g.strokeStyle = TT[q.tt][1]; g.lineWidth = n / 6; g.fillRect(x - w / 2, y - n * .75, w, n * 1.5); g.strokeRect(x - w / 2, y - n * .75, w, n * 1.5); g.fillStyle = '#1d2023'; g.fillText(t, x, y + .5); if (c !== chon) window.Nhay?.o(e, g, x - w / 2, y - n * .75, w, n * 1.5, q.tt, t, n); continue }
       // nền "Mặt bằng": ảnh bản vẽ mờ khi phóng sâu nên vẽ lại mã căn bằng chữ nét, đúng màu bản vẽ
       if (net) {
         const [goc, dai, rong] = c.t, nha = c.k === 'lk' || c.k === 'sh', f1 = Math.min(rong * k * .5, dai * k * .84 / (c.m.length * .6), 22), hai = Math.min(f1, rong * k * .37) >= 7, f = hai ? Math.min(f1, rong * k * .37) : f1;

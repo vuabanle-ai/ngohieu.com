@@ -110,7 +110,7 @@ than='''<body class="bc bc-a">
 </div>
 <script>window.NN_NHO=r=>r<=820?1.45:1</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=42';
+import { moTrang } from '/assets/trang-cc.js?v=43';
 // hinh-3d.json, thong-so.json: python3 tools/mel_hinh_3d.py. Có căn chuyển nhượng thì ghi quy-hang.json: available / check / sold theo mã S1-05-08A, gia tính bằng triệu.
 const TS = await fetch('thong-so.json?v=1').then(r => r.json()), stage = document.getElementById('stage');
 if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });

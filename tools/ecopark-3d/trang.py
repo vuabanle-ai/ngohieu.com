@@ -54,7 +54,7 @@ def sinh(P,H):
 </div>
 </div>
 <script type="module">
-import {{ moVung }} from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=22';
+import {{ moVung }} from '/du-an/Ecopark-Hung-Yen/vung-3d.js?v=23';
 await moVung({{ hinh: 'hinh-3d.json?v={P.get("v",1)}', thuMuc: 'mb/', dau: '{P['dau']}', ten3d: 'Sa bàn 3D {html.escape(P['ten'])} trên ảnh vệ tinh', TEN: {json.dumps(P['TEN'],ensure_ascii=False)}, goc: {json.dumps(P['goc'])} }});
 </script>
 <script src="/assets/tim-thong-minh.js?v=2"></script>

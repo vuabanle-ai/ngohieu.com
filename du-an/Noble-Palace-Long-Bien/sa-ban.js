@@ -30,11 +30,11 @@ for (const c of CAN) c.o = L.polygon(c.p.map(ll), kieu(c)).addTo(map).on('click'
 // chữ: mã lô, diện tích đất (hoặc giá khi có bảng hàng), tên đường — vẽ canvas, xoay theo lô
 const Chu = L.Layer.extend({
   onAdd(m) { this.e = L.DomUtil.create('canvas', 'chu leaflet-zoom-hide', m.getPanes().tooltipPane); m.on('moveend zoomend resize', this.ve, this); this.ve() },
-  onRemove(m) { this.e.remove(); m.off('moveend zoomend resize', this.ve, this) },
+  onRemove(m) { window.Nhay?.go(this.e); this.e.remove(); m.off('moveend zoomend resize', this.ve, this) },
   ve() {
     const m = this._map; if (!m) return; const s = m.getSize(), dp = Math.min(devicePixelRatio || 1, 2), e = this.e, P = Math.round(s.x * .25), g = e.getContext('2d');
     const W = s.x + 2 * P, H = s.y + 2 * P; e.width = W * dp; e.height = H * dp; e.style.width = W + 'px'; e.style.height = H + 'px';
-    const o = m.containerPointToLayerPoint([-P, -P]); L.DomUtil.setPosition(e, o);
+    const o = m.containerPointToLayerPoint([-P, -P]); L.DomUtil.setPosition(e, o); window.Nhay?.moi(e);
     g.setTransform(dp, 0, 0, dp, 0, 0); const k = 2 ** m.getZoom();
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     for (const d of D.nhan) { const a = m.latLngToLayerPoint(ll(d.p)), f = Math.min(17, 15 * k * (d.k ? 1 : .9)); if (f < 7) continue; g.save(); g.translate(a.x - o.x, a.y - o.y); g.rotate(d.g * Math.PI / 180); g.font = `${d.k ? 600 : 700} ${f}px "Be Vietnam Pro",sans-serif`; g.fillStyle = d.k === 2 ? '#1f5f86' : d.k ? '#3d5a2a' : '#5c6166'; g.fillText(d.t.toUpperCase(), 0, 0); g.restore() }
@@ -47,6 +47,7 @@ const Chu = L.Layer.extend({
       const dong = [c.m, cg ? gia(q.gia) : c.d + ' m²'];
       g.save(); g.translate(x, y); g.rotate(goc * Math.PI / 180);
       dong.forEach((t, i) => { const fs = i ? f1 * .8 : f1; g.font = `${i ? 600 : 800} ${fs}px "Be Vietnam Pro",sans-serif`; const yy = (i - .5) * f1 * 1.1; g.lineWidth = 3; g.strokeStyle = q ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.85)'; g.strokeText(t, 0, yy); g.fillStyle = q ? '#fff' : i ? '#4a4f55' : '#14181c'; g.fillText(t, 0, yy) });
+      if (q && q.tt !== 'ban' && c !== chon) { g.font = `800 ${f1}px "Be Vietnam Pro",sans-serif`; const rw = g.measureText(c.m).width + f1 * .8; window.Nhay?.o(e, g, -rw / 2, -f1 * 1.2, rw, f1 * 1.25, q.tt, c.m, f1) }
       g.restore();
     }
   }
@@ -120,10 +121,10 @@ const cheDo = ba => { che3 = ba; g3.hidden = !ba; $('#map').hidden = ba; S3?.bat
 $('#b3').onclick = () => cheDo(true); $('#b2').onclick = () => cheDo(false);
 const moi3 = () => cheDo(false);
 try {
-  const [M, K] = await Promise.all([import('./canh-3d.js?v=6'), tai('vt.json?v=2')]);
+  const [M, K] = await Promise.all([import('./canh-3d.js?v=7'), tai('vt.json?v=2')]);
   S3 = M.taoCanh(g3, K, {
     dau: 't',
-    mau: ma => { const c = THEO.get(ma), q = QH[ma], t = q && TT[q.tt]; return { mai: t ? t[1] : null, mo: hop(c), gia: !!(q && q.gia && q.tt !== 'ban') } },
+    mau: ma => { const c = THEO.get(ma), q = QH[ma], t = q && TT[q.tt]; return { tt: q?.tt, mai: t ? t[1] : null, mo: hop(c), gia: !!(q && q.gia && q.tt !== 'ban') } },
     nhan: ma => { const c = THEO.get(ma), q = QH[ma]; return [ma, q && q.gia && q.tt !== 'ban' ? gia(q.gia) : c.d + ' m²'] },
     onLo: ma => mo(ma),
   });

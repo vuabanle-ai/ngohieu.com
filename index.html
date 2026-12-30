@@ -60,6 +60,9 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
 @media(min-width:901px){#featMoi{grid-template-columns:repeat(2,minmax(0,1fr))}#featMoi .pcard:last-child:nth-child(odd){grid-column:1/-1}#featMoi .pcard{flex-direction:row}#featMoi .ph{width:54%;aspect-ratio:16/10}#featMoi .pcard:last-child:nth-child(odd) .ph{width:40%;aspect-ratio:16/8}#featMoi .bd{flex:1;min-width:0;padding:14px 16px}#featMoi h3{font-size:19px;line-height:1.25}#featMoi .gt{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:14px;line-height:1.4}}
 @media(prefers-reduced-motion:reduce){#rowMoi .fh::before{animation:none}}
 .fh{font-size:clamp(18px,1.8vw,22px);font-weight:800;color:var(--red);margin:0 0 8px}
+/* thanh tên nhóm dự án nền đỏ, chữ trắng, nháy (anh Hiếu yêu cầu 31/12/2026) */
+@keyframes nhayFh{0%{background-color:#e31b23;box-shadow:0 4px 14px rgba(227,27,35,.35)}55%{background-color:#ff5436;box-shadow:0 0 0 3px rgba(255,84,54,.35),0 4px 18px rgba(255,84,54,.6)}}
+.frow:not(#rowMoi) .fh{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;color:#fff;background:#e31b23;padding:6px 16px 6px 12px;border-radius:10px;margin:0 0 10px;animation:nhayFh 1.1s step-end infinite}.frow:not(#rowMoi) .fh::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#fff}
 @media(max-width:520px){.fgrid{gap:10px}.fgrid .pcard .bd{padding:8px 10px}.fgrid .pcard h3{font-size:15px}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}}
 @media(max-width:520px){.feat{grid-template-columns:1fr}.shot .unit{display:none}}
@@ -92,7 +95,7 @@ PICTURE: the live 3D sa bàn render with a floating unit card. COLOUR/TYPE: brig
 <body>
 <header class="top"><div class="wrap">
  <a class="logo" href="/"><img src="/assets/logo-icon.png" width="48" height="48" alt="Chợ Dự Án" style="width:48px;height:48px;border-radius:13px;flex-shrink:0"><span>Chợ Dự Án<small>choduan.com</small></span></a>
- <nav class="menu" aria-label="Menu chính"><a href="/du-an/">Dự án</a><a href="/noi-dung-dang-bai/">Bài đăng</a><a class="hide-s" href="/can/">Căn đang bán</a><a href="/gui-ban-cho-thue/">Gửi bán/cho thuê</a><a href="/am-thuc/">Ẩm thực</a></nav>
+ <nav class="menu" aria-label="Menu chính"><a href="/du-an/">Dự án</a><a href="/noi-dung-dang-bai/">Bài đăng</a><a class="hide-s" href="/tin-tuc-du-an/" style="line-height:1.15;text-align:center;padding-block:1px">Tin tức<br>dự án</a><a href="/gui-ban-cho-thue/">Gửi bán/cho thuê</a><a href="/am-thuc/">Ẩm thực</a></nav>
  <button type="button" class="btn red tv" id="nutTV" aria-label="Đăng ký / Đăng nhập thành viên"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.4 2.6 8 7"/></svg><span class="tv-c"><span class="tv-dk">Đăng ký / Đăng nhập</span><span class="tv-vao">Thành viên</span></span></button><script>try{if(localStorage.getItem('nh_thanh_vien')==='1')document.getElementById('nutTV').classList.add('vao')}catch(_){}</script><a class="btn ms" href="/tien-ich/" style="background:#1f7a4d;color:#fff;margin-left:8px;white-space:nowrap"><span>Tiện ích<span class="hs"> dự án</span></span></a><a class="btn ms" href="/van-phong-ao/" style="background:#2f3337;color:#fff;margin-left:8px;white-space:nowrap"><span>Văn phòng<span class="hs"> ảo</span></span></a><a class="btn ms" href="/crm/" rel="nofollow" style="background:#1d4e89;color:#fff;margin-left:8px;white-space:nowrap">CRM</a>
 </div></header>
 

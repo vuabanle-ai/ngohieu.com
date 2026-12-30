@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="/assets/thong-tin.css?v=3">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=8"><link rel="stylesheet" href="/assets/gon-dt.css?v=2">
+<script src="/assets/nhay.js?v=1"></script>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/Masteri-Era-Landmark/">
@@ -162,7 +163,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <script>window.NN_NHO=r=>r<=820?1.45:1</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=42';
+import { moTrang } from '/assets/trang-cc.js?v=43';
 // hinh-3d.json, thong-so.json: python3 tools/mel_hinh_3d.py. Có căn chuyển nhượng thì ghi quy-hang.json: available / check / sold theo mã S1-05-08A, gia tính bằng triệu.
 const TS = await fetch('thong-so.json?v=1').then(r => r.json()), stage = document.getElementById('stage');
 if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });
