@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "05:41 30/12/2026",
+"updated": "11:06 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -55,16 +55,6 @@
 "tts": 6857887297,
 "vay": 7448721427
 }
-},
-"AS48-32": {
-"src": [
-"QTC"
-],
-"loai": "Liền kề",
-"dtxd": "150.20",
-"tcbg": "Giãn xây",
-"gia": 6129031578,
-"dt": "50"
 },
 "AS48-34": {
 "src": [
@@ -198,16 +188,6 @@
 "tcbg": "Giãn xây",
 "gia": 14165196269,
 "dt": "100,2"
-},
-"AS50-11": {
-"src": [
-"QTC"
-],
-"loai": "Liền kề",
-"dtxd": "189.60",
-"tcbg": "Giãn xây",
-"gia": 7007833857,
-"dt": "60"
 },
 "AS50-18": {
 "src": [
@@ -1342,16 +1322,6 @@
 "vay": 5777433506
 },
 "quy": "Độc quyền Thiên Phúc"
-},
-"AS72-19": {
-"src": [
-"QTC"
-],
-"loai": "Liền kề",
-"dtxd": "197.70",
-"tcbg": "Giãn xây",
-"gia": 6845656623,
-"dt": "60"
 },
 "AS72-20": {
 "src": [
@@ -7246,6 +7216,14 @@
 "tcbg": "Giãn xây",
 "gia": 8411496381
 },
+"AS48-32": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6129031578,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
+},
 "AS48A-08": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -7309,6 +7287,14 @@
 "dtxd": "174.8",
 "tcbg": "Giãn xây",
 "gia": 10815398377
+},
+"AS50-11": {
+"loai": "Liền kề",
+"dt": "60",
+"gia": 7007833857,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
 },
 "AS50-14": {
 "since": "16/12/2026",
@@ -8475,6 +8461,14 @@
 "gia": 10061179331,
 "loai": "Liền kề",
 "dt": "70,5"
+},
+"AS72-19": {
+"loai": "Liền kề",
+"dt": "60",
+"gia": 6845656623,
+"since": "30/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
 },
 "AS72-25": {
 "since": "25/12/2026",
