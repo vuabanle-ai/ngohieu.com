@@ -60,6 +60,10 @@ them('The Fullton Edition', '/du-an/The-Fullton-Regal/edition/nen-edition.webp',
 lop[-1]['o'] = -.05   # nằm dưới Fullton Regal
 them('The Fullton Regal', '/du-an/The-Fullton-Regal/nen-fullton-nho.jpg', 4096, 2371, json.loads(re.search(r"A: (\[.*?\])", _f)[1]), json.loads(re.search(r"ranh: (\[\[.*?\]\])", _f)[1]))
 
+# Masteri Trinity Square: tổng mặt bằng nhìn thẳng từ trên của chủ đầu tư, phép đặt trong hinh-3d.json (tools/mts_hinh_3d.py)
+H = json.load(open(G + 'Masteri-Trinity-Square/hinh-3d.json')); K = 1 / math.cos(math.radians(H['lat'])); T0, T1 = H['tam']; n = H['nen']; m = n['m']
+them('Masteri Trinity Square', n['anh'].split('?')[0], n['w'], n['h'], [K * m[0], K * m[1], T0 + K * m[2], -K * m[3], -K * m[4], T1 - K * m[5]], [[T0 + K * x, T1 - K * z] for x, z in n['cat']])
+
 json.dump({'nguon': 'Phối cảnh tổng mặt bằng chủ đầu tư của từng dự án chung cư, đặt theo phép khớp ảnh vệ tinh ở trang dự án (tools/phoi_canh_cc.py).', 'lop': lop},
           open(G + 'vinhomes-ocean-park-2/quanh/phoi-canh-cc.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('\n'.join(f"{l['ten']}: {l['url']} {l['w']}x{l['h']}" for l in lop))

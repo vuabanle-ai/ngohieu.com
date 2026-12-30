@@ -162,6 +162,8 @@ DU_AN = {
   'Sa bàn 3D Heritage West Lake 677 Lạc Long Quân, Tây Hồ: tòa T1 căn hộ, tòa SOHO văn phòng lưu trú, mặt bằng từng tầng, diện tích căn, chuyển nhượng.'),
 '/du-an/Sunshine-Green-Iconic/': ('Sunshine Green Iconic Long Biên: sa bàn 3D, mặt bằng tầng', 'Sunshine Green Iconic', 'Chung cư Sunshine Long Biên',
   'Sa bàn 3D Sunshine Green Iconic Phúc Lợi, Long Biên: 4 tòa A, B, C, D 15 tầng, mặt bằng từng tầng, diện tích căn hộ, Duplex, Sky Villa, căn chuyển nhượng.'),
+'/du-an/Masteri-Trinity-Square/': ('Masteri Trinity Square Ocean Park 2: mặt bằng, chuyển nhượng', 'Masteri Trinity Square', 'Masteri Ocean Park 2',
+  'Căn hộ Masteri Trinity Square Ocean Park 2 chuyển nhượng: sa bàn 3D 9 tòa S, C, N, mặt bằng từng tầng, diện tích, hướng từng căn.'),
 '/du-an/Le-Grand-Jardin-Sai-Dong/': ('Le Grand Jardin Sài Đồng: sa bàn 3D, mặt bằng 9 tòa, căn hộ', 'Le Grand Jardin Sài Đồng', 'BRG Le Grand Jardin',
   'Sa bàn 3D chung cư Le Grand Jardin Sài Đồng, Long Biên: 9 tòa Lake View, Garden View, 1.120 căn có mã, diện tích, mặt bằng từng tầng, căn chuyển nhượng.'),
 }

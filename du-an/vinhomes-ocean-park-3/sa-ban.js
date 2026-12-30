@@ -1,5 +1,5 @@
 import { NhipVe } from '/assets/nhip-ve.js?v=1';
-import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=7';
+import { chungCu } from '/du-an/vinhomes-ocean-park-2/chung-cu.js?v=8';
 import { HANG, VB, doiBac, sapNhanhBac } from '/du-an/vinhomes-ocean-park-2/quanh/nhanh-bac.js?v=3';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';

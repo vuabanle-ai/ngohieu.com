@@ -382,7 +382,7 @@
 - Nền phải SÁNG (anh Hiếu yêu cầu 23/12/2026: "ốp The Parkland vào mặt bằng Vin 2, 3 cho nó sáng"): `nen-phoi-canh.webp` đã làm sáng bằng `tools/parkland_sang.py` (chạy một lần sau parkland_nen.py). Mặc định, nút "Cả dự án" và "Cả khu Vin 2, Vin 3" luôn về nền mặt bằng khu; nen-cc.js bỏ sương mù và nâng sáng ảnh vệ tinh ở trang này.
 - Mục Tiện ích `#tien-ich`: 14 điểm bấm được trên mặt bằng Spring Garden của chủ đầu tư. Forest Garden, Prime Garden chưa có mặt bằng tiện ích đánh số.
 - Khu Vin 2 dùng chung cho mọi trang chung cư Ocean Park 2: `du-an/vinhomes-ocean-park-2/quanh/` gồm nen-cc.js (`nenVin2`, mặt bằng khu + ô nét + tên dự án khi nhìn xa) và toan-khu-3d.json (33 tòa: The Parkland 9, Masteri Trinity Square 9, Masteri Grand Coast 7, Lumière SpringBay 4, Lumière Ocean Crest 4), dựng bằng `python3 tools/ocp2_toan_khu_3d.py`. Đổi thì tăng `?v=` ở trang nạp và chung-cu.js.
-- Masteri Trinity Square: vị trí theo hình in trên mặt bằng Ocean Park 2, chưa có tổng mặt bằng chủ đầu tư nên chỉ ghi tên phân khu, không ghi mã tòa. The CityOn, Masteri Era Landmark nằm ở Ocean Park 3, không ghép vào đây.
+- Masteri Trinity Square: xem mục riêng cuối tệp. The CityOn, Masteri Era Landmark nằm ở Ocean Park 3.
 - Sa bàn Ocean Park 2 (sa-ban.js + `chung-cu.js`): phối cảnh The Parkland ốp đúng khu đất, 33 tòa có nhãn, bấm hiện thẻ và nút mở sa bàn dự án; hàng nút phân khu có thêm 5 dự án chung cư.
 
 ## Nhãn căn thu nhỏ theo bản đồ, MỌI dự án (anh Hiếu yêu cầu 23/12/2026: "tất cả các dự án khi zoom nhỏ lại thì cỡ chữ tên căn, diện tích cũng nhỏ lại")
@@ -582,3 +582,11 @@
 - Hồ sơ và tim lưu ở Firestore `users/{uid}`, luật trong firestore.rules, phải đăng trên Firebase Console. Chưa đăng luật thì tài khoản vẫn tạo được, hồ sơ và tim giữ ở máy khách, tự gửi lại lần sau.
 - `assets/tim-du-an.js`: trái tim góc phải ảnh thẻ ở trang chủ và /du-an/. Đăng nhập rồi thì dự án đã tim lên đầu nhóm của nó, còn lại A – Z. Thẻ dự án phải có `data-id`; mã xếp thẻ phải gọi `timTruoc`.
 - Tài khoản nằm ở app Firebase mặc định; dem-truy-cap.js mở app tên 'dem'. Lấy app thì tìm tên '[DEFAULT]', KHÔNG dùng `getApps()[0]`.
+
+## Masteri Trinity Square, Ocean Park 2 (30/12/2026)
+- Trang du-an/Masteri-Trinity-Square: trang-cc.js + sa-ban-cc.js, nền chung Vin 2, Vin 3. Chạy theo thứ tự: `python3 tools/mts_hinh_3d.py` → `NTI=15 python3 tools/mts_trang.py` (dựng index.html, KHÔNG sửa tay index.html) → `python3 tools/ocp2_toan_khu_3d.py`, `python3 tools/phoi_canh_cc.py` khi đổi vị trí tòa → `python3 tools/seo.py`. Bản OpenCV khác nhau làm viền Masteri Era Landmark xê dịch dưới 2 m: chỉ ghép phần Trinity vào toan-khu-3d.json.
+- Chủ đầu tư đã bán hết, chỉ có HÀNG CHUYỂN NHƯỢNG (anh Hiếu chốt 30/12/2026). Có căn thì ghi quy-hang.json: `available` / `check` / `sold` theo mã `C1-05-08A` (`gia` tính bằng triệu), sa bàn tự tô màu, hiện giá; rồi thêm dòng vào `NGUON` của tools/trang_can.py và `quy` trong projects.js. Bảng hàng sơ cấp đại lý năm 2025 không dùng.
+- Diện tích, loại căn (tools/masteri-trinity/can.json) chép từ chữ trong PDF mặt bằng Drive Joy Homes "4. MASTERI TRINITY SQUARE - OCP2" (C1, C2, C3, S1, S2, S3, tầng 3/4 – 27). Ảnh mặt bằng tầng điển hình mb/*.webp là bản chủ đầu tư, không logo đại lý. Khung căn đo theo vách, diện tích khung lệch DT tim tường in dưới 5%.
+- Tổng mặt bằng nhìn thẳng từ trên (nen-tmb.webp), mặt tiền mt/*.webp, ảnh pc/ lấy từ masterisehomes.com/masteri-trinity-square.
+- CÒN THIẾU: mặt bằng tầng Northern Square (N1, N2, N3; chỉ có N2 tầng 27), hình căn tầng 25 – 27 các tòa khác (đã có mã, diện tích ở mục Mặt bằng). PDF trên Drive 12 MB, connector không tải được: anh Hiếu gửi thẳng tệp vào chat thì ốp tiếp.
+- Mã chủ đầu tư trong phiếu tính giá cũ: C1L2 = N2 (Northern), C2Z1, C2Z2, C2Z3 = C1, C2, C3.

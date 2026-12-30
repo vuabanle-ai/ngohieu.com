@@ -20,6 +20,7 @@
     'the-senique': 'vinhomes-ocean-park-1', // nằm trong khu đô thị Ocean Park 1
     'imperia-signature-co-loa': 'vinhomes-co-loa', // ô A5 và HH3, Vinhomes Global Gate
     'masteri-grand-coast': 'vinhomes-ocean-park-2', // nằm trong khu đô thị Ocean Park 2
+    'masteri-trinity-square': 'vinhomes-ocean-park-2', // nằm trong khu đô thị Ocean Park 2, cạnh Empire Park
     'lumiere-ocean-crest': 'vinhomes-ocean-park-2', // nằm trong khu đô thị Ocean Park 2, cạnh hồ Wonder Wave Park
     'vincom-shophouse-royal-park': 'vincom-royal-park',
     'vinhomes-golden-avenue': 'vinhomes-golden-avenue',
@@ -27,7 +28,7 @@
   };
   var duAn = (location.pathname.split('/')[2] || '').toLowerCase(), khu = KHU[duAn];
   if (!khu) return;
-  var o = duAn === 'vinhomes-green-villas' || duAn === 'vinhomes-thang-long' || duAn === 'the-senique' || duAn === 'masteri-grand-coast' || duAn === 'lumiere-ocean-crest' || duAn === 'imperia-signature-co-loa' || duAn === 'lumiere-prime-hills' ? 'cạnh dự án' : 'tại dự án';
+  var o = duAn === 'vinhomes-green-villas' || duAn === 'vinhomes-thang-long' || duAn === 'the-senique' || duAn === 'masteri-grand-coast' || duAn === 'lumiere-ocean-crest' || duAn === 'masteri-trinity-square' || duAn === 'imperia-signature-co-loa' || duAn === 'lumiere-prime-hills' ? 'cạnh dự án' : 'tại dự án';
   function them() {
     var hd = document.querySelector('header.top, header#top');
     if (!hd || document.getElementById('nutKhu')) return;

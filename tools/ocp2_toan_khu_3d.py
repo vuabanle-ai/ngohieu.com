@@ -4,7 +4,7 @@ Nguồn viền tòa:
  - The Parkland: du-an/The-Parkland/hinh-3d.json (tools/parkland_hinh_3d.py)
  - Masteri Grand Coast: hinh-3d.json `bao` (điểm ảnh phối cảnh) qua phép đặt VT trong sa-ban-3d.js
  - Lumière SpringBay, Lumière Ocean Crest: Masteri-Grand-Coast/quanh/quanh.json
- - Masteri Trinity Square: 9 tòa (3 phân khu × 3): 8 tòa dò theo hình in trên mặt bằng Ocean Park 2 (màu be), tòa giữa Central Square bị biển tên che nên dò theo móng trên ảnh Esri. Số tòa, 27 tầng: các báo, masterisehomes.
+ - Masteri Trinity Square: Masteri-Trinity-Square/hinh-3d.json (tools/mts_hinh_3d.py), 9 tòa 27 tầng.
 Chạy: python3 tools/ocp2_toan_khu_3d.py [--xem anh.png]"""
 import json,os,sys,math
 import numpy as np,cv2
@@ -36,18 +36,11 @@ for q in json.load(open(G+'Masteri-Grand-Coast/quanh/quanh.json')):
              'Masterise Homes, 4 tòa cao 27 tầng phía nam hồ Wonder Wave Park.' if oc else 'Masterise Homes, 4 tòa cao 27 tầng phía bắc hồ Wonder Wave Park. Mặt tiền minh họa.')
 g=json.load(open(G+'Ocean-City/lots-ocean-city.json'))['meta']['grounds'][1]
 a=cv2.imread(G+'vinhomes-ocean-park-2/nen-ocp2.webp');h,w=a.shape[:2];c=np.array(g['corners']);U=(c[1]-c[0])/w;V=(c[3]-c[0])/h
-x0,y0,x1,y1=884,693,1577,1649
-mk=(np.abs(a[y0:y1,x0:x1].astype(int)-[160,185,226]).max(2)<14).astype(np.uint8)*255
-mk=cv2.morphologyEx(mk,cv2.MORPH_CLOSE,np.ones((5,5)));T=[]
-for k in cv2.findContours(mk,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]:
-    if cv2.contourArea(k)<400: continue
-    q=cv2.approxPolyDP(k,2.2,True)[:,0,:];T.append((float(q[:,1].mean()),[xz(*oc2m(*(c[0]+U*(x+x0)+V*(y+y0)))) for x,y in q]))
-mong=[(245,448),(312,402),(385,366),(412,398),(424,440),(486,482),(508,562),(468,588),(404,546),(330,536),(272,530)]   # ảnh Esri cắt (x3)
-T.append((560,[xz(11796500+(x/3+370-252)/801*800,2385900-(y/3+400-10)/902*900) for x,y in mong]))
-T.sort(key=lambda t:t[0]);assert len(T)==9,len(T)
-for i,(_,p) in enumerate(T):
-    s=['Northern','Central','Southern'][i//3]
-    them('Masteri Trinity Square',f'{s} Square {i%3+1}',p,27,'coast','','Masterise Homes, 9 tòa cao 27 tầng, 3 phân khu Northern, Central, Southern Square, cạnh Công viên trung tâm Empire Park. Mặt tiền minh họa.',['Masteri Trinity',f'{s} Square'])
+# 30/12/2026: viền 9 tòa lấy từ du-an/Masteri-Trinity-Square/hinh-3d.json (tools/mts_hinh_3d.py, theo mặt bằng tầng và tổng mặt bằng chủ đầu tư), không dò trên mặt bằng khu nữa
+HT=json.load(open(G+'Masteri-Trinity-Square/hinh-3d.json'));KT=1/math.cos(math.radians(HT['lat']));PKT={'N':'Northern Square','C':'Central Square','S':'Southern Square'}
+for m,t in HT['toa'].items():
+    them('Masteri Trinity Square','Tòa '+m,[xz(HT['tam'][0]+x*KT,HT['tam'][1]-z*KT) for x,z in t['vien']],27,'coast','Masteri-Trinity-Square/','Masterise Homes, 9 tòa cao 27 tầng, 3 phân khu Northern, Central, Southern Square, cạnh công viên trung tâm Empire Park. Hàng chuyển nhượng.',['Masteri Trinity','Tòa '+m])
+    kt['Masteri Trinity Square·Tòa '+m]['khu']='Masteri Trinity Square · '+PKT[m[0]]
 # ---- Ocean Park 3 (anh Hiếu yêu cầu 23/12/2026: hiện hết các dự án chung cư ở Vin 2, Vin 3) ----
 # Masteri Era Landmark: 10 tòa 28 tầng (cafeland.vn, thuviennhadat.vn), viền dò theo hình in trên mặt bằng Ocean Park 3 (màu nâu trên nền cây xanh).
 # Phân khu theo mặt bằng tổng thể chủ đầu tư (mel-ldp.masterisehomes.com/uploads/img_floor_1a3dc30db3.webp, in tên The SPARK, The VISION, The FLOW):

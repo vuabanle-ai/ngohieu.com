@@ -141,7 +141,7 @@ scene.background.set(0x6f7a5e); if (scene.fog) scene.fog.color.set(scene.backgro
 // ---------- mặt bằng Vin 2, Vin 3 quanh dự án (dùng chung nen-cc.js) ----------
 let VIN = null;
 { const n15 = 128 * 2 ** 15 / 20037508.342789244, r = 20037508.342789244, met = (X, Y) => sat2w((X + r) * n15 - GEO.X0 * 256, (r - Y) * n15 - GEO.Y0 * 256);
-  import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=10').then(m => m.nenVin2({ THREE, scene, cam: camera, r: renderer, can: () => {}, met, H: () => canvas.clientHeight, y: -.6, thu: -5, nhan: false, bo: ['The Fullton Regal', 'The Fullton Edition'] }))
+  import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=11').then(m => m.nenVin2({ THREE, scene, cam: camera, r: renderer, can: () => {}, met, H: () => canvas.clientHeight, y: -.6, thu: -5, nhan: false, bo: ['The Fullton Regal', 'The Fullton Edition'] }))
     .then(n => { VIN = n; if (!SAT_ON) n.doi(false) }).catch(e => console.warn('nền Vin 2, Vin 3', e)) }
 $('bSat')?.addEventListener('click', () => VIN && VIN.doi(SAT_ON));
 // ---------- The Fullton Edition (giai đoạn 1): luôn hiện cạnh Regal ----------
