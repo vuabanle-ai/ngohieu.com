@@ -7,6 +7,7 @@ dau=s[:s.index('<body')];dau=re.sub(r'<!-- SEO -->.*?<!-- /SEO -->\n?','<!-- SEO
 dau=dau.replace('</style>','''.tq .het{border-left:4px solid #e31b23;background:#fdeced;padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 14px}
 .tq .pa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}.tq .pa>div{border:1px solid #dfe2e5;border-top:4px solid #e31b23;border-radius:12px;padding:14px 16px;background:#fff}.tq .pa h3{margin:0 0 4px}.tq .pa ul,.tq .pa ol{margin:8px 0 0;padding-left:19px}.tq .pa li{margin:4px 0}
 .tq .rong{display:block;width:100%;border-radius:12px;margin-top:12px}
+@media(min-width:701px){#stage #toaNut{top:72px;bottom:auto;left:100px;right:auto;max-width:calc(100% - 276px)}#stage #toaNut button{min-height:36px;padding:0 7px;font-size:13px}}
 </style>''',1)
 L=['Studio','1PN+','2PN','2PN+','3PN'];PK=[('The Spark','S'),('The Vision','V'),('The Flow','F')]
 def dai(k,l,o):
@@ -53,7 +54,7 @@ than='''<body class="bc bc-a">
  <div class="cuon"><table class="mb"><tr><th>Loại căn</th>'''+''.join(f'<th>{n}</th>' for n,_ in PK)+'''</tr>'''+dt+'''</table></div>
  <h3 style="margin-top:16px">Số căn mỗi tầng</h3>
  <div class="cuon"><table class="mb"><tr><th>Tòa</th><th>Tầng căn hộ</th><th>Căn mỗi tầng</th><th>Cơ cấu</th></tr>'''+hang+'''</table></div>
- <p class="nhoc" style="margin-top:10px">Hai tầng căn hộ thấp nhất của mỗi tòa có diện tích thông thủy một số căn nhỏ hơn 0,1 – 0,2 m², thẻ căn ghi đúng theo tầng. Bản vẽ có nội thất đã ốp lên sàn tòa F1, F2, F3, V1, V3. Các tòa còn lại hiện khung căn: S1, S2, S3 theo khung tòa Flow có cùng diện tích từng căn, V2 đối xứng với V1, V3A đo trên tổng mặt bằng. Tầng 28 chưa có mặt bằng.</p>
+ <p class="nhoc" style="margin-top:10px">Hai tầng căn hộ thấp nhất của mỗi tòa có diện tích thông thủy một số căn nhỏ hơn 0,1 – 0,2 m², thẻ căn ghi đúng theo tầng. Bản vẽ có nội thất của chủ đầu tư đã ốp lên sàn tòa F1, F2, F3, V1, V3. Tòa S1, S2, S3 dùng tham khảo bản vẽ tòa F1, F2, F3 (cùng mã, loại, diện tích từng căn); tòa V2 dùng bản vẽ tòa V1 lật đối xứng. Tòa V3A mới có khung căn đo trên tổng mặt bằng. Tầng 28 chưa có mặt bằng.</p>
 </section>
 <section class="mk xam" id="phan-khu">
  <h2>Ba phân khu, mười tòa</h2>
@@ -114,8 +115,8 @@ import { moTrang } from '/assets/trang-cc.js?v=41';
 const TS = await fetch('thong-so.json?v=1').then(r => r.json()), stage = document.getElementById('stage');
 if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });
 const p2 = f => String(f).padStart(2, '0'), v = x => x.replace('.', ','), CDT = { S: 'C1Z', V: 'C2Z', F: 'C3Z' }, SO = t => CDT[t[0]] + (t === 'V3A' ? 4 : t.slice(1));
-const CO = new Set(['F1', 'F2', 'F3', 'V1', 'V3']); let NEN = null; const DU = [];
-const P3 = window.MEL3D = await moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'S1', goc: [-.92, .62, .39], sanLoai: true,
+const CO = new Set(['F1', 'F2', 'F3', 'V1', 'V3', 'S1', 'S2', 'S3', 'V2']), TK = { S1: 'tòa F1', S2: 'tòa F2', S3: 'tòa F3', V2: 'tòa V1, lật đối xứng' }; let NEN = null; const DU = [];
+const P3 = window.MEL3D = await moTrang({ hinh: 'hinh-3d.json?v=2', nhanCoDinh: true, quy: 'quy-hang.json', dau: 'S1', goc: [-.92, .62, .39], sanLoai: true,
  TEN: Object.fromEntries(Object.keys(TS).map(k => [k, 'Tòa ' + k])),
  them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=11').then(m => m.nenVin2({ ...c, chinh: 'Masteri Era Landmark' })).then(n => (NEN = n)),
  canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=5', bo: 'Masteri Era Landmark', goc: '/du-an/', khu: 'Cả khu Vin 2, Vin 3', the: true }, xa: 3, coChu: 1.3, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
@@ -124,10 +125,13 @@ const P3 = window.MEL3D = await moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-ha
  ghiDs: 'Loại căn, diện tích tim tường / thông thủy:',
  can: (t, f, u) => { const T = TS[t], x = T.cao.find(q => q.c === u.c), tt = T.thap && f <= T.thap.den ? T.thap.tt[u.c] : x.tt; const o = { ma: `${t}-${p2(f)}-${u.c}`, l: x.l + (x.g ? ' góc' : ''), loai: x.l, sd: v(tt), xd: v(x.tim), dt: +tt, dsc: `${v(x.tim)} / ${v(tt)} m²`, huong: x.h.split(' – ')[0],
    dl: [['DT thông thủy', v(tt) + ' m²'], ['DT tim tường', v(x.tim) + ' m²'], ['Hướng ban công', x.h], ['Mã chủ đầu tư', `${SO(t)}-${p2(f)}-${u.c}`]] }; if (CO.has(t)) DU.push(o); return o },
- mb: (t, f, n) => CO.has(t) ? { anh: `mb/${t}.webp?v=1`, ap: `tầng ${n.t[0]} – 27` } : null,
+ mb: (t, f, n) => CO.has(t) ? { anh: `mb/${t}.webp?v=2`, ap: `tầng ${n.t[0]} – 27` + (TK[t] ? ` (bản vẽ tham khảo ${TK[t]}, cùng mã, loại, diện tích từng căn)` : '') } : null,
  khac: (t, f) => f === 28 ? 'Tầng 28 chưa có mặt bằng công bố.' : 'Tầng này không có căn hộ trên mặt bằng chủ đầu tư.' });
 // tòa đã ốp bản vẽ có nội thất: không phủ màu loại căn lên sàn để bản vẽ rõ nét
 DU.forEach(c => { c.loai = '' }); { const S3 = P3.S3(); S3 && S3.capNhat && S3.capNhat() }
+// màn rộng: chọn tầng, chọn căn thì phóng gần thêm để nhãn căn trên mặt sàn đọc được ngay (anh Hiếu yêu cầu 31/12/2026)
+{ let hen = 0, luot = 0; const gan = () => { clearTimeout(hen); const l = ++luot; if (stage.clientWidth <= 700) return; hen = setTimeout(() => { const S3 = P3.S3(); let n = 0; const b = () => { if (l !== luot || !S3) return; S3.dk(0, 0, Math.pow(.8, 1 / 20)); if (++n < 20) requestAnimationFrame(b) }; requestAnimationFrame(b) }, 780) };
+  const noi = () => { const S3 = P3.S3(); if (!S3) return setTimeout(noi, 300); for (const k of ['tang', 'can']) { const g = S3[k]; S3[k] = (...a) => { const r = g(...a); if (k === 'can' ? a[0] : a[1]) gan(); else { clearTimeout(hen); luot++ } return r } } for (const k of ['chon', 'khu', 'nhin']) { const g = S3[k]; S3[k] = (...a) => { clearTimeout(hen); luot++; return g(...a) } } if (/^#[A-Z0-9]+-[0-9]/.test(location.hash)) gan() }; noi() }
 stage.insertAdjacentHTML('beforeend', '<button type="button" id="nenBtn">Xem ảnh vệ tinh</button>');
 document.getElementById('nenBtn').onclick = e => { if (!NEN) return; NEN.doi(!NEN.bat()); e.target.textContent = NEN.bat() ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' };
 </script>

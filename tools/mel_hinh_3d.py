@@ -48,7 +48,7 @@ LV3A=[box(480,238,528,1003),box(276,795,528,972),box(276,917,318,1427),box(480,4
 DOI_V2={'01':'10','02':'09','03':'08','05A':'08A','05':'06','06':'05','08A':'05A','08':'03','09':'02','10':'01','18A':'15A','18':'12A','19':'12','20':'11','16':'15','15':'16','15A':'18A','12A':'18','12':'19','11':'20'}
 lat=lambda p,s:[(s-x,y) for x,y in p][::-1]
 V2={DOI_V2[c]:lat(p,2358) for c,p in V1.items()};LV2=[affinity.affine_transform(g,[-1,0,0,1,2358,0]) for g in LV1]
-KH={'S1':(F1,LF1,None),'S2':(F2,LF2,None),'S3':(F3,LF3,None),'V1':(V1,LV1,'v1.png'),'V2':(V2,LV2,None),'V3':(V3,LV3,'v3.png'),'V3A':(V3A,LV3A,None),'F1':(F1,LF1,'f1.jpg'),'F2':(F2,LF2,'f2.jpg'),'F3':(F3,LF3,'f3.jpg')}
+KH={'S1':(F1,LF1,'f1.jpg'),'S2':(F2,LF2,'f2.jpg'),'S3':(F3,LF3,'f3.jpg'),'V1':(V1,LV1,'v1.png'),'V2':(V2,LV2,'v1.png'),'V3':(V3,LV3,'v3.png'),'V3A':(V3A,LV3A,None),'F1':(F1,LF1,'f1.jpg'),'F2':(F2,LF2,'f2.jpg'),'F3':(F3,LF3,'f3.jpg')}
 # khung từng tòa trên TMB.jpg (xem ở 2576 px) và tòa tương ứng đã dò trên mặt bằng Ocean Park 3
 OF={'S1':(118,222,566,824,'The Spark 1'),'S2':(344,592,450,562,'The Spark 2'),'S3':(719,818,565,821,'The Spark 3'),'V1':(902,1165,445,558,'The Vision 1'),'V2':(1406,1673,445,558,'The Vision 3'),'V3':(915,1028,884,1152,'The Vision 2'),'V3A':(1553,1667,886,1151,'The Vision 4'),
 'F1':(1746,1856,575,853,'The Flow 1'),'F2':(1962,2227,471,586,'The Flow 2'),'F3':(2331,2441,577,856,'The Flow 3')}
@@ -82,7 +82,9 @@ for t,(A,LA,anh) in KH.items():
     o=[{'c':c,'l':dt[c]['l'],'h':dt[c]['h'],'p':r2(af(P[c],m))} for c in sorted(P)]
     n={'t':list(range(CAN[t]['tu'],28)),'mb':t,'o':o}
     if anh:
-        im=Image.open(NG+anh).convert('RGB');W0=2314 if anh[0]=='f' else 2284;f=im.width/W0;p_=12;hopa=(x0-p_,y0-p_,x1+p_,y1+p_);q=im.crop([round(z_*f) for z_ in hopa]);ty=min(1,2000/max(q.size));q=q.resize((round(q.width*ty),round(q.height*ty)),Image.LANCZOS);q.save(D+f'mb/{t}.webp',quality=86,method=6)
+        im=Image.open(NG+anh).convert('RGB');W0=2314 if anh[0]=='f' else 2284;f=im.width/W0;
+        if t=='V2': g_=Image.new('RGB',(round(2358*f),im.height),(255,255,255));g_.paste(im.transpose(Image.FLIP_LEFT_RIGHT),(round(2358*f)-im.width,0));im=g_   # V2 đối xứng V1: lật bản vẽ V1 (tham khảo)
+        p_=12;hopa=(x0-p_,y0-p_,x1+p_,y1+p_);q=im.crop([round(z_*f) for z_ in hopa]);ty=min(1,2000/max(q.size));q=q.resize((round(q.width*ty),round(q.height*ty)),Image.LANCZOS);q.save(D+f'mb/{t}.webp',quality=86,method=6)
         u=(hopa[2]-hopa[0])/q.width;n['op']={'w':q.width,'h':q.height,'m':[round(z_,6) for z_ in (m[0]*u,m[1]*u,m[2]+m[0]*hopa[0]+m[1]*hopa[1],m[3]*u,m[4]*u,m[5]+m[3]*hopa[0]+m[4]*hopa[1])]}
     toa[t]={'ten':['TÒA '+t,PK[t[0]]],'vien':r2(af(v,m)),'n':28,'nhom':[n]}
 MT=json.load(open(G+'/tools/masteri-era/mat-tien.json'))
