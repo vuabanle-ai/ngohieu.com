@@ -36,7 +36,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 <!-- /SEO -->
 </head>
 <body>
-<!-- SEO --><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Sa bàn, mặt bằng, quỹ căn Chung cư Vinhomes Ocean Park 1</h1><!-- /SEO -->
 <style>
 #map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.drag{cursor:grabbing}
@@ -59,18 +58,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .tmbmode .halo{opacity:.3}.tmbmode.dim .halo:not(.on){opacity:.08}
 .tmbmode .site{stroke-width:3.5;opacity:1}
 </style>
-<svg id="map" role="img" aria-label="Sa bàn chung cư Vinhomes Ocean Park 1"><g id="world"></g></svg>
+<div id="stage"><svg id="map" role="img" aria-label="Sa bàn chung cư Vinhomes Ocean Park 1"><g id="world"></g></svg></div>
 
 <style>
 .top{position:fixed;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:3}
 .top>*{pointer-events:auto}
-.brand{flex:none;background:var(--red);color:#fff;border-radius:10px;padding:7px 12px;line-height:1.15;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.brand{margin:0;font-size:inherit;font-weight:inherit;flex:none;background:var(--red);color:#fff;border-radius:10px;padding:7px 12px;line-height:1.15;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .brand b{display:block;font-size:15px;font-weight:800;letter-spacing:.3px}.brand span{font-size:11px;opacity:.92}
 .chips{display:flex;gap:6px;overflow-x:auto;background:var(--pan);border-radius:12px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.12);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:0;background:var(--chip);border-radius:8px;padding:0 10px;min-height:36px;font-weight:600;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .chips button i{width:10px;height:10px;border-radius:3px;flex:none}
 .chips button.on{background:var(--ink);color:var(--pan)}
+#stage{position:fixed;inset:0}
+#tmh~.zoom,#tmh~* .zoom{top:128px}html.tmh-bat .zoom{top:calc(66px + env(safe-area-inset-top,0px))}
 .zoom{position:fixed;right:10px;top:74px;display:flex;flex-direction:column;gap:6px;z-index:3}
 .zoom button{width:42px;height:42px;border:0;border-radius:10px;background:var(--pan);font-size:20px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.14)}
 .note{position:fixed;left:10px;bottom:8px;font-size:10.5px;color:var(--mut);background:color-mix(in srgb,var(--pan) 82%,transparent);padding:3px 8px;border-radius:6px;z-index:1;max-width:calc(100% - 20px)}
@@ -78,7 +79,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 @media (max-width:640px){.brand span{display:none}.brand{padding:9px 10px}.brand b{font-size:13px}}
 </style>
 <header class="top">
-  <div class="brand"><b>OCEAN PARK 1</b><span>Sa bàn chung cư</span></div>
+  <h1 class="brand"><b>OCEAN PARK 1</b><span>Sa bàn chung cư</span></h1>
   <div class="chips" id="chips" aria-label="Chọn khu"></div>
 </header>
 <div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem toàn khu" title="Xem toàn khu">⤢</button><button id="zbg" aria-label="Đổi nền: tổng mặt bằng hoặc sơ đồ" title="Đổi nền" style="font-size:11px;line-height:1.1">Nền</button></div>
@@ -231,7 +232,7 @@ function showZone(k){
   h+=`<h3>Các toà (${ts.length}) · bấm để xem mặt bằng</h3><div class="tws">`+ts.map(t=>`<button data-c="${esc(t.c)}">${esc(t.c)}${t.f?`<small>${esc(t.f)} tầng${t.u?' · '+esc(t.u)+' căn':''}</small>`:''}</button>`).join('')+'</div>';
   if(z.plan)h+=`<h3>Mặt bằng tổng thể khu</h3>`+fig(z.plan,'Mặt bằng '+z.name);
   if(z.link)h+=`<a class="go" href="${esc(z.link[0])}">${esc(z.link[1])} →</a>`;
-  h+=WEB?`<p class="src">Số liệu tổng hợp từ tài liệu công khai của chủ đầu tư, cần đối chiếu lại khi giao dịch.</p>`:`<p class="src">Nguồn số liệu và ảnh mặt bằng: <a href="${esc(z.src)}" target="_blank" rel="noopener">${esc(host(z.src))} ↗</a></p>`;
+  h+=WEB?`<p class="src">Số liệu tổng hợp từ nguồn công khai, cần đối chiếu tài liệu chủ đầu tư khi giao dịch.</p>`:`<p class="src">Nguồn số liệu và ảnh mặt bằng: <a href="${esc(z.src)}" target="_blank" rel="noopener">${esc(host(z.src))} ↗</a></p>`;
   open(z.color,z.name,`${z.dev} · ${ts.length} toà`,h);mark(k);requestAnimationFrame(()=>fit(bbox(ts),50,2.4));
 }
 function showTower(c){
@@ -266,5 +267,6 @@ fitNow();
 </script>
 <script src="/assets/nut-trang-chu.js?v=2" defer></script>
 <script type="module" src="/assets/dem-truy-cap.js?v=1"></script>
-<script src="/assets/toan-man-hinh.js?v=2" defer></script><!-- SEO --><style>.seo-lq{box-sizing:border-box;max-width:1240px;margin:14px auto;padding:14px 16px;border:1px solid #e3e5e8;border-radius:16px;background:#fff;color:#24262a;font-size:14.5px;line-height:1.5}.seo-lq b{display:block;font-size:16px;margin:0 0 8px}.seo-lq div{display:flex;flex-wrap:wrap;gap:8px}.seo-lq a{color:#24262a;background:#f3f4f6;border-radius:10px;padding:7px 12px;text-decoration:none}.seo-lq a.c{background:#e31b23;color:#fff}@media(max-width:1280px){.seo-lq{margin:12px}}</style><nav class="seo-lq" aria-label="Dự án liên quan"><b>Xem thêm dự án</b><div><a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a><a href="/du-an/vinhomes-ocean-park-2/">Vinhomes Ocean Park 2</a><a href="/du-an/vinhomes-ocean-park-3/">Vinhomes Ocean Park 3</a><a href="/du-an/vinhomes-riverside/">Vinhomes Riverside</a><a href="/du-an/vinhomes-green-bay/">Vinhomes Green Bay</a><a href="/du-an/Vinhomes-West-Point/">Vinhomes West Point</a><a href="/du-an/vinhomes-gardenia/">Vinhomes Gardenia</a><a href="/du-an/vinhomes-symphony/">Vinhomes Symphony</a></div></nav><!-- /SEO --></body>
+<script src="/assets/toan-man-hinh.js?v=2" defer></script>
+<!-- SEO --><style>.seo-lq{box-sizing:border-box;max-width:1240px;margin:14px auto;padding:14px 16px;border:1px solid #e3e5e8;border-radius:16px;background:#fff;color:#24262a;font-size:14.5px;line-height:1.5}.seo-lq b{display:block;font-size:16px;margin:0 0 8px}.seo-lq div{display:flex;flex-wrap:wrap;gap:8px}.seo-lq a{color:#24262a;background:#f3f4f6;border-radius:10px;padding:7px 12px;text-decoration:none}.seo-lq a.c{background:#e31b23;color:#fff}@media(max-width:1280px){.seo-lq{margin:12px}}</style><nav class="seo-lq" aria-label="Dự án liên quan"><b>Xem thêm dự án</b><div><a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a><a href="/du-an/vinhomes-ocean-park-2/">Vinhomes Ocean Park 2</a><a href="/du-an/vinhomes-ocean-park-3/">Vinhomes Ocean Park 3</a><a href="/du-an/vinhomes-riverside/">Vinhomes Riverside</a><a href="/du-an/vinhomes-green-bay/">Vinhomes Green Bay</a><a href="/du-an/Vinhomes-West-Point/">Vinhomes West Point</a><a href="/du-an/vinhomes-gardenia/">Vinhomes Gardenia</a><a href="/du-an/vinhomes-symphony/">Vinhomes Symphony</a></div></nav><!-- /SEO --></body>
 </html>
