@@ -150,6 +150,12 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
 .hl{background:light-dark(#fff8ea,#2b2618);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:14px}
 .hl b{color:light-dark(#8a5a12,#e8c88f)}
 /* thẻ căn */
+.bc-tom{display:none!important} /* thẻ căn che kín màn hình: bỏ thẻ tóm tắt của bo-cuc.js, nếu không nó đè lên chi tiết căn */
+.ptg{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ptg[hidden]{display:none}
+.ptg-h{font-weight:800;font-size:15px}.ptg-h small{font-weight:500;color:var(--mut);font-size:12.5px}.ptg-h2{margin-top:10px;font-size:14px}
+.ptg-t{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ptg-t button{border:1px solid var(--line);background:none;color:inherit;border-radius:999px;min-height:36px;padding:0 12px;font:600 13px/1 inherit;font-family:inherit}.ptg-t button.on{background:var(--mr);border-color:var(--mr);color:#fff}
+.ptg table{width:100%;border-collapse:collapse;font-size:13.5px}.ptg td{border-top:1px solid var(--line);padding:6px 0;vertical-align:top}.ptg td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}.ptg i{font-style:normal;color:var(--mut);font-size:12px}
+.ptg .tong td{font-weight:800;color:#c8102e;font-size:15px}.ptg p{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
 #card{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(18,18,22,.55);padding:14px}
 #card.show{display:flex}
 .cbox{width:min(540px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--pan);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.4);position:relative}
@@ -419,6 +425,7 @@ table.g{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-varian
    <h3 id="cTitle"></h3>
    <div class="price" id="cPrice"></div>
    <dl id="cRows"></dl>
+   <div class="ptg" id="cPtg" hidden></div>
    <div class="gift" id="cGift"></div>
   </div>
   <div class="sec" style="padding:0 18px">Layout căn hộ <button class="l3b" id="cL3" type="button" style="position:static;margin-left:8px">⟳ Xoay 3D</button> <small>· phối cảnh nội thất tham khảo</small></div>
@@ -555,15 +562,18 @@ $('srch').onsubmit = e => {
 };
 
 // ===== thẻ căn =====
+const HG = h => h.split(/\s*\/\s*/).map(x => ({ B: 'Bắc', N: 'Nam', TB: 'Tây Bắc', TN: 'Tây Nam', 'ĐB': 'Đông Bắc', 'ĐN': 'Đông Nam' })[x] || x).join(' / ');
 window.openCardQ = id => openCard(id);
 function openCard(id) {
  const u = BYID[id]; if (!u) return; const s = st(u), q = Q.can[id] || {}, T = TYPES[u.t];
  $('cTag').textContent = STT[s]; $('cTag').className = 'tag ' + s;
  $('cTitle').textContent = `Căn ${tenCan(u)}`;
  const DS0 = DAI(u), dmin = DS0.length ? Math.min(...DS0.map(d => d.gia)) : 0;
- $('cPrice').innerHTML = !q.gia && q.tt && DS0.length ? `Hỏi giá<small>Căn tầng ${u.f}, bảng hàng chưa ghi giá. Tham khảo căn cùng trục, cùng dải tầng: ${DS0.length > 1 ? 'từ ' : ''}${ty(dmin)} tỷ</small>` : !q.gia && DS0.length ? `${DS0.length > 1 ? 'Từ ' : ''}${ty(dmin)} tỷ<small>Căn ${u.w}-${daiOf(u.f)}X-${u.c} trên bảng hàng chỉ ghi dải tầng ${daiOf(u.f) === '0' ? '7–9' : daiOf(u.f) === '4' ? '40' : daiOf(u.f) + '0–' + daiOf(u.f) + '9'}, chưa rõ tầng cụ thể · ${DS0.map(d => d.ghi + (d.huong ? ', BC ' + d.huong : '') + ' (Nguồn ' + d.nguon + ')').join(' · ')} · nhắn Zalo để biết tầng</small>` : q.gia ? `${ty(q.gia)} tỷ<small>${q.ghi ? q.ghi + (q.nguon ? ' (Nguồn ' + q.nguon + ')' : '') : 'Giá gồm VAT, chưa KPBT'}${q.dt ? ` · ${q.dt.toLocaleString('vi-VN')} m² · ~${Math.round(q.gia / q.dt / 1e6)} tr/m²` : ''}</small>` : `Giá từ 92 tr/m²<small>Đơn giá sau CK, TT tiêu chuẩn, gồm VAT, chưa KPBT · giá từng căn cập nhật khi có bảng hàng</small>`;
- $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', s === 'dai' ? `${daiOf(u.f)}X (bảng hàng chỉ ghi dải tầng ${daiOf(u.f) === '0' ? '7–9' : daiOf(u.f) === '4' ? '40' : daiOf(u.f) + '0–' + daiOf(u.f) + '9'})` : u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], (() => { const a = AREA[planOf(u.f)][u.w + '-' + u.c]; return a ? ['Diện tích', `${a[0].toLocaleString('vi-VN')} m² thông thủy · ${a[1].toLocaleString('vi-VN')} m² tim tường${exact(u.f) ? '' : ' (tham khảo tầng 8–12)'}`] : null; })(), ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ $('cPrice').innerHTML = !q.gia && q.tt && DS0.length ? `Hỏi giá<small>Căn tầng ${u.f}, bảng hàng chưa ghi giá. Tham khảo căn cùng trục, cùng dải tầng: ${DS0.length > 1 ? 'từ ' : ''}${ty(dmin)} tỷ</small>` : !q.gia && DS0.length ? `${DS0.length > 1 ? 'Từ ' : ''}${ty(dmin)} tỷ<small>Căn ${u.w}-${daiOf(u.f)}X-${u.c} trên bảng hàng chỉ ghi dải tầng ${daiOf(u.f) === '0' ? '7–9' : daiOf(u.f) === '4' ? '40' : daiOf(u.f) + '0–' + daiOf(u.f) + '9'}, chưa rõ tầng cụ thể · ${DS0.map(d => d.ghi + (d.huong ? ', ban công ' + HG(d.huong) : '') + ' (Nguồn ' + d.nguon + ')').join(' · ')} · nhắn Zalo để biết tầng</small>` : q.gia ? `${ty(q.gia)} tỷ<small>${q.ghi ? q.ghi + (q.nguon ? ' (Nguồn ' + q.nguon + ')' : '') : 'Giá gồm VAT, chưa KPBT'}${q.dt ? ` · ${q.dt.toLocaleString('vi-VN')} m² · ~${Math.round(q.gia / q.dt / 1e6)} tr/m²` : ''}</small>` : `Giá từ 92 tr/m²<small>Đơn giá sau CK, TT tiêu chuẩn, gồm VAT, chưa KPBT · giá từng căn cập nhật khi có bảng hàng</small>`;
+ $('cRows').innerHTML = [['Tháp', 'Brighton'], ['Cánh', u.w], ['Tầng', s === 'dai' ? `${daiOf(u.f)}X (bảng hàng chỉ ghi dải tầng ${daiOf(u.f) === '0' ? '7–9' : daiOf(u.f) === '4' ? '40' : daiOf(u.f) + '0–' + daiOf(u.f) + '9'})` : u.f], ['Số căn', u.c], ['Loại căn', `${T.ten} · ${u.t}`], (() => { const a = AREA[planOf(u.f)][u.w + '-' + u.c]; return a ? ['Diện tích', `${a[0].toLocaleString('vi-VN')} m² thông thủy · ${a[1].toLocaleString('vi-VN')} m² tim tường${exact(u.f) ? '' : ' (tham khảo tầng 8–12)'}${s === 'dai' && DS0.some(d => d.dt_tt !== a[0]) ? ` · bảng hàng ghi ${[...new Set(DS0.map(d => d.dt_tt.toLocaleString('vi-VN')))].join(' / ')} m² thông thủy` : ''}`] : null; })(), (() => { const h = q.tt ? (q.huong ? [HG(q.huong)] : []) : [...new Set(DS0.filter(d => d.huong).map(d => HG(d.huong)))]; return h.length ? ['Ban công', h.join(' hoặc ') + (h.length > 1 ? ' (tùy nguồn)' : '')] : null; })(), ['Bàn giao', 'Dự kiến Quý IV/2029 · sở hữu lâu dài']].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
  $('cGift').innerHTML = '<b>Ưu đãi đặt chỗ sớm:</b> chiết khấu 1% vào giá bán chưa VAT + miễn phí 2 năm phí quản lý. 5 phương án thanh toán: chuẩn, thảnh thơi, nhanh, hỗ trợ lãi suất, đặc biệt (1%/tháng).';
+ window.PhieuGCP && PhieuGCP($('cPtg'), 'Căn ' + tenCan(u), s === 'ban' ? [] : q.gia ? [q] : DS0.map(d => ({ ...d, dt: d.dt_tt })), s === 'ban' || s === 'sap' ? '' : q.gia || !q.tt ? '' : DS0.length ? `Căn này bảng hàng chưa ghi giá. Phiếu dưới đây tham khảo theo căn ${u.w}-${daiOf(u.f)}X-${u.c} cùng trục, cùng dải tầng.` : 'Căn này bảng hàng chưa ghi giá nên chưa lập được phiếu tính giá. Nhắn Zalo để nhận phiếu.');
+ document.querySelector('#card .cbox').scrollTop = 0;
  $('cPl').innerHTML = planSVG(u.f, id);
  $('cLay').src = LAYOUT[u.t]; $('cL3').dataset.l3 = u.t; $('cLay').dataset.z = LAYOUT[u.t];
  $('cZalo').href = 'https://zalo.me/0914669669';
@@ -1107,6 +1117,7 @@ window.addEventListener('DOMContentLoaded', () => { if (!window.LocCan) return;
 });
 </script>
 <script src="/assets/tai-lieu.js?v=2" data-src="tai-lieu.json" defer></script>
+<script src="phieu.js?v=1"></script>
 <script src="/assets/bo-cuc.js?v=8"></script>
 <script>
 // Iframe Kuula / Drive chỉ tải khi bấm: iframe tự tải có thể lấy focus làm iPhone/iPad giật trang về chỗ nó
