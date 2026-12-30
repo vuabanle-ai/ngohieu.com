@@ -32,8 +32,8 @@ than='''<body class="bc bc-a">
  <p>Anh chị cần mua căn cụ thể thì chọn tòa, chọn tầng, bấm vào căn trên sa bàn rồi nhắn Zalo. Chủ căn muốn bán, cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p></div>
 </section>
 <section class="mk xam" id="chinh-sach">
- <h2>Chính sách bán hàng chuyển nhượng</h2>
- <p class="het"><b>Bản này áp dụng từ 01/10 đến 31/10/2026, đã hết hạn.</b> Trang giữ lại để tham khảo cách tính và tiến độ. Chưa có bản mới, cần hỏi lại trước khi đặt cọc.</p>
+ <h2>Chính sách bán hàng chuyển nhượng tháng 10/2026</h2>
+ <p class="het"><b>Chính sách tháng 10/2026, áp dụng từ 01/10 đến 31/10/2026, đã hết hạn.</b> Trang giữ lại để tham khảo cách tính và tiến độ. Chưa có bản mới, cần hỏi lại trước khi đặt cọc.</p>
  <p>Áp dụng cho căn hộ The Spark và The Flow, khách nhận chuyển nhượng hợp đồng mua bán. Tổng giá trị giao dịch trong chính sách đã gồm VAT, chưa gồm kinh phí bảo trì. Mỗi căn chọn một trong hai phương án.</p>
  <div class="pa">
   <div><h3>Phương án 1: vốn tự có hoặc vay có bảo đảm lãi suất</h3><p>Chiết khấu <b>14%</b> tổng giá trị giao dịch.</p>
