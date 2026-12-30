@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "21:53 30/12/2026",
+ "updated": "22:08 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -210,17 +210,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 14622869082
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 14622869082
-    },
-    {
-     "src": "TANLONG",
-     "gia": 14622869082
-    }
-   ]
+   }
   },
   "DLTH-73": {
    "src": "PHUGIA",
@@ -273,17 +263,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 12202140686
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 12202140686
-    },
-    {
-     "src": "TANLONG",
-     "gia": 12202140686
-    }
-   ]
+   }
   },
   "HT-34": {
    "src": "SSM",
@@ -372,17 +352,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 16826000000
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 16826000000
-    },
-    {
-     "src": "TANLONG",
-     "gia": 16826000000
-    }
-   ]
+   }
   },
   "HT1-16": {
    "src": "METRO",
@@ -439,17 +409,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7144324680
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 7144324680
-    },
-    {
-     "src": "TANLONG",
-     "gia": 7144324680
-    }
-   ]
+   }
   },
   "HT10-03": {
    "src": "PHUGIA",
@@ -671,41 +631,14 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7138560587
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 7138560587
-    },
-    {
-     "src": "TANLONG",
-     "gia": 7138560587
-    }
-   ]
+   }
   },
   "HT2-41": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7027424797,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7027424797,
-    "chua_vat": 6526534146,
-    "vat": 500890651
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": null
-    },
-    {
-     "src": "TANLONG",
-     "gia": 7027424797
-    }
-   ]
+   "tcbg": "Xây thô"
   },
   "HT2-43": {
    "src": "MAYHOMES",
@@ -892,17 +825,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 9869666762
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 9869666762
-    },
-    {
-     "src": "TANLONG",
-     "gia": 9869666762
-    }
-   ]
+   }
   },
   "HT2-58": {
    "src": "VIETSTARLAND",
@@ -1088,24 +1011,7 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "gia": 7102574721,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 7102574721,
-    "chua_vat": 6594852260,
-    "vat": 507722461
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": null
-    },
-    {
-     "src": "TANLONG",
-     "gia": 7102574721
-    }
-   ]
+   "tcbg": "Xây thô"
   },
   "HT3-12": {
    "src": "METRO",
@@ -1740,17 +1646,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 8973227560
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 8973227560
-    },
-    {
-     "src": "TANLONG",
-     "gia": 8973227560
-    }
-   ]
+   }
   },
   "HT5-63": {
    "src": "JOYHOMES",
@@ -1931,17 +1827,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 12202945533
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 12202945533
-    },
-    {
-     "src": "TANLONG",
-     "gia": 12202945533
-    }
-   ]
+   }
   },
   "HT6-38": {
    "src": "PHUGIA",
@@ -2183,17 +2069,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7499294357
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 7499294357
-    },
-    {
-     "src": "TANLONG",
-     "gia": 7499294357
-    }
-   ]
+   }
   },
   "TD10-22": {
    "src": "PHUGIA",
@@ -2205,17 +2081,7 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7466756357
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": 7466756357
-    },
-    {
-     "src": "TANLONG",
-     "gia": 7466756357
-    }
-   ]
+   }
   },
   "TD10-40": {
    "src": "SSM",
@@ -2617,22 +2483,7 @@
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6740000000,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6740000000
-   },
-   "offers": [
-    {
-     "src": "PHUGIA",
-     "gia": null
-    },
-    {
-     "src": "TANLONG",
-     "gia": 6740000000
-    }
-   ]
+   "tcbg": "Giãn xây"
   },
   "TD6-15": {
    "src": "PHUGIA",
