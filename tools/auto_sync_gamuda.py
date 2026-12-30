@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, 'du-an', 'Gamuda-Central-Park')
 OUT = os.path.join(DIR, 'quy-hang.json')
 NGUON = {6: ('CBRE', '11kJXiNxORSkYnevAOay-yhDQS5WlEvBU'),
-         8: ('Trường Thành Land', '1CGmCvSwb-cjb9l9Ydd_GJS_nHomusaSt')}   # tên chỉ dùng cho tin Telegram
+         8: ('Trường Thành Land', '1CGmCvSwb-cjb9l9Ydd_GJS_nHomusaSt'),
+         9: ('Newway', '1lWzpQUS7e_e2bR9_Ka00d6YO2xmWcileDZYmXlDosBQ')}   # tên chỉ dùng cho tin Telegram
 SANITY = (60e6, 180e6)          # đơn giá gồm VAT hợp lệ, đ/m²
 SO_CAN = {'B1': 9, 'B2': 10, 'B3': 10}
 
@@ -69,8 +70,9 @@ def doc(data, n):
             t = {kd(c.value).strip(): c.column - 1 for c in r if c.value is not None}
             if 'ma can' in t:
                 cot = {'ma': t['ma can']}; thay = True
-                for k, p in (('loai', 'loai can'), ('dt', 'dien tich'), ('ny', 'gia niem yet'), ('dg', 'don gia'), ('sd', 'tien sd'), ('vat', 'thue'), ('gia', 'gia ban')):
+                for k, p in (('loai', 'loai can'), ('dt', 'dien tich'), ('ny', 'gia niem yet'), ('dg', 'don gia'), ('sd', 'tien sd'), ('vat', 'thue'), ('gia', 'gia ban'), ('tt', 'trang thai'), ('full', 'gia full')):
                     cot[k] = next((i for h, i in t.items() if h.startswith(p)), None)
+                if cot['dt'] is None: cot['dt'] = next((i for h, i in t.items() if h.startswith('dt')), None)
                 continue
             if not cot: continue
             m = re.fullmatch(r'(B[123])[-.](\d{2})[-.](\d{2})', str(r[cot['ma']].value or '').strip().upper())
@@ -80,11 +82,17 @@ def doc(data, n):
             v = lambda k: so(r[cot[k]].value) if cot[k] is not None else None
             ma, dt, gia = f'{w}.{m[2]}{m[3]}', v('dt'), v('gia')
             e = {'tt': mau(r[cot['ma']]), 'nguon': n}
+            if cot['tt'] is not None:                # bảng có cột Trạng thái (Newway): theo chữ ở cột đó
+                s1 = kd(r[cot['tt']].value)
+                e['tt'] = 'ban' if 'da ban' in s1 or 'da coc' in s1 else 'con' if 'san sang' in s1 and e['tt'] == 'con' else 'ban' if e['tt'] == 'ban' else 'giu'
+            if gia is None and v('full') and v('ny'):  # giá ghi theo triệu; chỉ lấy khi đúng tỷ lệ gồm VAT của phiếu CĐT (1,09), bỏ giá ước tính nhân 1,12
+                trieu = lambda k: v(k) * (1e6 if v(k) < 1e6 else 1)
+                if 1.088 <= trieu('full') / trieu('ny') <= 1.094: gia = trieu('full')
             cdt = A[kieu_tang(f)].get(f'{w}-{m[3]}')
             if dt and cdt and abs(dt - cdt[0]) > .15: print(f'⚠ {ma}: bảng hàng {dt} m², CĐT {cdt[0]} m², không lấy giá'); gia = None
             if gia and dt and SANITY[0] < gia / dt < SANITY[1]:
                 e.update(gia=round(gia), dt=dt, ghi='Giá gồm VAT', loai=str(r[cot['loai']].value or '').strip())
-                e['pt'] = {n: round(v(k)) for n, k in (('Giá niêm yết chưa GTGT', 'ny'), ('Đơn giá chưa GTGT (đ/m²)', 'dg'), ('Tiền SD đất', 'sd'), ('Thuế GTGT', 'vat'), ('Giá bán gồm VAT', 'gia')) if v(k)}
+                e['pt'] = {n: round(v(k) * (1e6 if v(k) < 1e5 else 1)) for n, k in (('Giá niêm yết chưa GTGT', 'ny'), ('Đơn giá chưa GTGT (đ/m²)', 'dg'), ('Tiền SD đất', 'sd'), ('Thuế GTGT', 'vat'), ('Giá bán gồm VAT', 'gia')) if v(k)}
             out[ma] = e
     if not thay or not out: print(f'⚠ Nguồn {n}: không có căn nào đọc được, giữ nguyên căn của nguồn này'); return None
     return out

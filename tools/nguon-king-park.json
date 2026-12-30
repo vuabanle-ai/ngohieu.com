@@ -26,6 +26,10 @@
   {"ten": "NEWSTARLAND", "id": "1uQICZc04zj--LUB2GkHH3rZ44nFhJ2nfvRufyxlMsXk", "moi": true},
   {"ten": "METALAND", "id": "1LkW6LplvQVm1JADxjML5zyATevg1B44xzJeJhRtcW1k", "tabs": ["Trang tính1"], "moi": true, "cot_an": false},
   {"ten": "FIVESTAR", "id": "1NiLnoByb-hI0NEd6IhiNoutdrPAz9fvA", "tabs": ["Độc quyền"], "moi": true, "cot_an": false},
-  {"ten": "ASTAR", "id": "1x5miIUAY6IbSpLY_0sKH3GgW6ujrbGOXJfXqjiROLsQ", "tabs": ["Trang tính1"], "moi": true, "cot_an": false}
+  {"ten": "ASTAR", "id": "1x5miIUAY6IbSpLY_0sKH3GgW6ujrbGOXJfXqjiROLsQ", "tabs": ["Trang tính1"], "moi": true, "cot_an": false},
+  {"ten": "DATVIETPRO", "id": "1A2Wl3gGXSKMV7NpqJcJ-sHeT6EGmGUbQQw-pRuQLFnU", "tabs": ["ĐQ"], "moi": true, "cot_an": false},
+  {"ten": "QUEENLAND", "id": "1H_4-FonuSZ3wgqVYnKUwgpfd1yFSQv_p0NR-GOkpEXE", "tabs": ["Trang tính3"], "moi": true},
+  {"ten": "PHULAM", "id": "1GsJgnSZeIbds_HaX51buaDUNY2CBZgXy", "tabs": ["Sheet1"], "moi": true, "cot_an": false},
+  {"ten": "AURA", "id": "13p2w7W4H2nsFQJbVJ_jJyzrPA0BvQ4dSPZjmM1_JZSA", "tabs": ["Trang tính1"], "moi": true}
  ]
 }
