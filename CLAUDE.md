@@ -590,3 +590,10 @@
 - Tổng mặt bằng nhìn thẳng từ trên (nen-tmb.webp), mặt tiền mt/*.webp, ảnh pc/ lấy từ masterisehomes.com/masteri-trinity-square.
 - CÒN THIẾU: mặt bằng tầng Northern Square (N1, N2, N3; chỉ có N2 tầng 27), hình căn tầng 25 – 27 các tòa khác (đã có mã, diện tích ở mục Mặt bằng). PDF trên Drive 12 MB, connector không tải được: anh Hiếu gửi thẳng tệp vào chat thì ốp tiếp.
 - Mã chủ đầu tư trong phiếu tính giá cũ: C1L2 = N2 (Northern), C2Z1, C2Z2, C2Z3 = C1, C2, C3.
+
+## Lumière Spring Bay (Ocean Park 2, 30/12/2026)
+- Anh Hiếu chốt 30/12/2026: dự án ĐÃ HẾT HÀNG chủ đầu tư, chỉ còn hàng CHUYỂN NHƯỢNG. Bảng hàng đại lý trong tin anh gửi còn ghi 4 căn "Còn", chính sách bán hàng trong Drive hết hạn 30/11/2025: KHÔNG đưa lên trang. `quy-hang.json` rỗng (định dạng available/check/sold theo mã `L1.2102`, `Z1.0418A`); có căn chuyển nhượng thì điền vào đó, sa bàn tự tô màu.
+- `hinh-3d.json`, `can.json`, `mb/*.webp` dựng bằng `python3 tools/springbay_hinh_3d.py <thư mục PDF>` từ 4 PDF "MB Tang Can Ho" (Drive dự án, thư mục 1. LAYOUT). Mã, loại, DT đọc thẳng từ chữ trong PDF. L1 Amor, L2 Vida tầng 3 – 26; Z1 Fira tầng 4 – 26; Z2 Feliz tầng 3 – 25. Mã căn đổi theo nhóm tầng (21/23/25 và 22/24/26), không dùng mã tầng điển hình cho tầng trên.
+- Duplex L1, L2 ở tầng lẻ 21, 23, 25, tầng trên của căn hiện mã `L1.2105A-T` (không tính là một căn riêng). Duplex Z1 tầng 26, Z2 tầng 25: chưa có bản vẽ tầng trên. Penthouse tầng 27 chưa có bản vẽ.
+- Hướng ban công tính từ góc đặt tòa, khớp mũi tên Bắc trên bản vẽ; bảng hàng đại lý ghi cánh trên tòa Vida là Tây Bắc, bản vẽ chủ đầu tư là Bắc: theo bản vẽ. Căn góc gãy 12, 12A (và mã tương ứng tầng trên) không ghi hướng.
+- Ảnh phối cảnh trong Drive in logo đại lý ở dải trên: đã cắt bỏ. Lấy thêm ảnh thì cắt khoảng 13 – 15% phía trên. Mặt tiền `mat-tien.webp` cắt từ "Ảnh phối cảnh.jpg" (tòa Fira).

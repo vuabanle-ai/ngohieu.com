@@ -1642,6 +1642,45 @@ dict(
       ('Capital Square có bao nhiêu căn?','14 tòa căn hộ cao 24 – 29 tầng, tổng 3.391 căn.'),
       ('Tòa Broadway Place có những loại căn nào?','Căn 1, 2 và 3 phòng ngủ, diện tích thông thủy 47,26 – 101,35 m².')]),
 dict(
+ dir='Lumiere-Spring-Bay', name='Lumière Spring Bay', short='Lumière Spring Bay',
+ title='Lumière Spring Bay ở đâu? 4 tòa, diện tích, tiện ích, chuyển nhượng',
+ desc='Tổng quan Lumière Spring Bay Vinhomes Ocean Park 2: 32.295 m², 4 tòa 27 tầng, diện tích Studio đến Duplex, 48 tiện ích, bàn giao, hàng chuyển nhượng.',
+ img='/du-an/Lumiere-Spring-Bay/anh-lumiere-spring-bay.jpg', alt='Phối cảnh 4 tòa Lumière Spring Bay bên hồ Wave Park, Ocean Park 2', area='Vinhomes Ocean Park 2, Hưng Yên',
+ kv=[('Tên dự án','Lumière Spring Bay (LUMIÈRE SpringBay)'),('Phát triển dự án','Masterise Homes'),('Vị trí','Trung tâm Vinhomes Ocean Park 2, Hưng Yên; bên hồ Wonders Wave Park'),
+     ('Diện tích đất','32.295 m², mật độ xây dựng 20%'),('Quy mô','4 tòa 27 tầng: Amor (L1), Fira (Z1), Feliz (Z2), Vida (L2); 2 tầng hầm 55.770 m²'),
+     ('Sản phẩm','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, Duplex, Penthouse'),('Tiện ích','48 tiện ích: 40 ngoài trời, 8 trong nhà'),
+     ('Bàn giao','Dự kiến quý I/2027 theo các trang phân phối, chờ thông báo chính thức'),('Tình trạng','Chủ đầu tư đã bán hết, giao dịch hàng chuyển nhượng')],
+ body='''
+<h2>Lumière Spring Bay ở đâu?</h2>
+<p>Lumière Spring Bay nằm giữa <a href="/du-an/vinhomes-ocean-park-2/">Vinhomes Ocean Park 2</a>, Hưng Yên. Một mặt dự án nhìn hồ Wonders Wave Park, một mặt nhìn The Venice. Theo tài liệu dự án, đi khoảng 20 phút tới hồ Hoàn Kiếm và 40 phút tới sân bay Nội Bài. Xem vị trí từng tòa trên <a href="/du-an/Lumiere-Spring-Bay/">sa bàn 3D Lumière Spring Bay</a>.</p>
+<h2>Quy mô và bốn tòa</h2>
+<p>Khu đất rộng 32.295 m², mật độ xây dựng 20%, phần giao thông nội bộ và cảnh quan 25.855 m². Dự án có 4 tòa cao 27 tầng, 2 tầng hầm đỗ xe liên thông.</p>
+<ul>
+<li><b>Amor (L1), Vida (L2)</b>: căn hộ tầng 3 – 26; tầng 3 – 20 mỗi tầng 22 căn, tầng 21 – 26 có căn duplex.</li>
+<li><b>Fira (Z1)</b>: căn hộ tầng 4 – 26; tầng 4 – 25 mỗi tầng 20 căn, tầng 26 có 2 căn duplex.</li>
+<li><b>Feliz (Z2)</b>: căn hộ tầng 3 – 25; tầng 3 – 24 mỗi tầng 20 căn, tầng 25 có 2 căn duplex.</li>
+</ul>
+<h2>Diện tích các loại căn</h2>
+<p>Diện tích thông thủy in trên mặt bằng tầng của chủ đầu tư:</p>
+<ul>
+<li><b>Studio</b>: 29,0 – 32,0 m².</li>
+<li><b>1 phòng ngủ</b>: 39,2 – 44,2 m².</li>
+<li><b>1 phòng ngủ +</b>: 45,0 – 46,7 m².</li>
+<li><b>2 phòng ngủ</b>: 60,5 – 68,6 m².</li>
+<li><b>2 phòng ngủ +</b>: 64,4 – 72,8 m².</li>
+<li><b>3 phòng ngủ</b>: 85,4 – 110,3 m².</li>
+<li><b>Duplex (tầng dưới)</b>: 97,6 – 110,1 m².</li>
+</ul>
+<h2>Tiện ích</h2>
+<p>Dự án có hơn 2 ha cảnh quan với 40 tiện ích ngoài trời: bể bơi hơn 900 m², thác nước, khu xông hơi, sân tennis, pickleball, cầu lông, sân đa năng, nhà võng tĩnh tâm, đường dạo chân mây, khu BBQ, công viên thú cưng. Trong nhà có phòng gym, business lounge, game room, phòng đa chức năng và khu vui chơi trẻ em.</p>
+<h2>Bàn giao và mua chuyển nhượng</h2>
+<p>4 tòa đã cất nóc. Các trang phân phối ghi bàn giao dự kiến quý I/2027; ngày chính thức theo thông báo của chủ đầu tư. Căn hộ dùng kính Low-E, điều hòa âm trần, bếp và phòng tắm ốp đá marble, thiết bị nhập khẩu.</p>
+<p>Chủ đầu tư đã bán hết nên căn đang giao dịch là hàng chuyển nhượng. Người mua cần xem hợp đồng mua bán, số tiền đã đóng, khoản vay còn lại và chính sách kèm theo căn, vì mỗi căn mua ở một đợt khác nhau. Chủ căn muốn bán hoặc cho thuê thì <a href="/gui-ban-cho-thue/">gửi thông tin căn tại đây</a>.</p>''',
+ faq=[('Lumière Spring Bay thuộc Ocean Park mấy?','Dự án nằm trong Vinhomes Ocean Park 2, Hưng Yên, bên hồ Wonders Wave Park.'),
+      ('Lumière Spring Bay có mấy tòa?','4 tòa cao 27 tầng: Amor (L1), Fira (Z1), Feliz (Z2) và Vida (L2).'),
+      ('Lumière Spring Bay còn hàng chủ đầu tư không?','Chủ đầu tư đã bán hết. Căn đang giao dịch là hàng chuyển nhượng.'),
+      ('Khi nào Lumière Spring Bay bàn giao?','Các trang phân phối ghi dự kiến quý I/2027. Ngày chính thức theo thông báo của chủ đầu tư.')]),
+dict(
  dir='Sunshine-Green-Iconic', name='Sunshine Green Iconic', short='Sunshine Green Iconic',
  title='Sunshine Green Iconic Long Biên: vị trí, 4 tòa, mặt bằng, tiện ích',
  desc='Tổng quan Sunshine Green Iconic Phúc Lợi, Long Biên: 4 tòa 15 tầng, căn hộ, Duplex, Sky Villa, diện tích từng loại căn, tiện ích Vertical Garden, pháp lý.',

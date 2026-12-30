@@ -32,7 +32,7 @@ for q in json.load(open(G+'Masteri-Grand-Coast/quanh/quanh.json')):
     for t in q['toa']:
         ten=t['ten']
         if ten=='Chưa mở bán': i+=1;ten=f'Chưa mở bán {i}'
-        them(q['ten'],ten,[xz(*(M@[x,y,1])) for x,y in t['p']],27,'crest','Lumiere-Ocean-Crest/' if oc else '',
+        them(q['ten'],ten,[xz(*(M@[x,y,1])) for x,y in t['p']],27,'crest','Lumiere-Ocean-Crest/' if oc else 'Lumiere-Spring-Bay/',
              'Masterise Homes, 4 tòa cao 27 tầng phía nam hồ Wonder Wave Park.' if oc else 'Masterise Homes, 4 tòa cao 27 tầng phía bắc hồ Wonder Wave Park. Mặt tiền minh họa.')
 g=json.load(open(G+'Ocean-City/lots-ocean-city.json'))['meta']['grounds'][1]
 a=cv2.imread(G+'vinhomes-ocean-park-2/nen-ocp2.webp');h,w=a.shape[:2];c=np.array(g['corners']);U=(c[1]-c[0])/w;V=(c[3]-c[0])/h

@@ -1,6 +1,6 @@
 {
 "/": [
-"e026e7316992",
+"009b91beb25d",
 "2026-12-30"
 ],
 "/am-thuc/": [
@@ -26432,7 +26432,7 @@
 "2026-12-30"
 ],
 "/du-an/": [
-"38b7813daaef",
+"38768f8b06fd",
 "2026-12-30"
 ],
 "/du-an/Alluvia-City/": [
@@ -26452,11 +26452,11 @@
 "2026-12-19"
 ],
 "/du-an/Capital-Square-Da-Nang/": [
-"fd873e4e9e13",
+"14d2735e4cc5",
 "2026-12-30"
 ],
 "/du-an/Capital-Square-Da-Nang/tong-quan/": [
-"ed94dc323ae0",
+"a6c6b82785e1",
 "2026-12-30"
 ],
 "/du-an/Eco-Retreat-Long-An/": [
@@ -26588,7 +26588,7 @@
 "2026-12-26"
 ],
 "/du-an/Imperia-The-Cityon/": [
-"1b85cbff6f1b",
+"f042951fc00a",
 "2026-12-30"
 ],
 "/du-an/Imperia-The-Cityon/tong-quan/": [
@@ -26600,8 +26600,8 @@
 "2026-12-28"
 ],
 "/du-an/Le-Grand-Jardin-Sai-Dong/tong-quan/": [
-"fe020167440b",
-"2026-12-28"
+"fcfcabbed828",
+"2026-12-30"
 ],
 "/du-an/Le-Phenix-Sapa/": [
 "5a115dbc380f",
@@ -26628,7 +26628,7 @@
 "2026-12-19"
 ],
 "/du-an/Lumiere-Ocean-Crest/": [
-"bede462567e7",
+"ee85f64bb301",
 "2026-12-30"
 ],
 "/du-an/Lumiere-Ocean-Crest/tong-quan/": [
@@ -26648,8 +26648,16 @@
 "2026-12-28"
 ],
 "/du-an/Lumiere-Prime-Hills/tong-quan/": [
-"23fcbcb18c0b",
-"2026-12-27"
+"d35ac8b43464",
+"2026-12-30"
+],
+"/du-an/Lumiere-Spring-Bay/": [
+"6de7a5f0b7ba",
+"2026-12-30"
+],
+"/du-an/Lumiere-Spring-Bay/tong-quan/": [
+"709c4509eca7",
+"2026-12-30"
 ],
 "/du-an/Maison-Privee/": [
 "01e035740306",
@@ -26664,11 +26672,11 @@
 "2026-12-28"
 ],
 "/du-an/Masteri-Grand-Avenue/tong-quan/": [
-"d9ef514c5f0f",
-"2026-12-28"
+"0a605b958454",
+"2026-12-30"
 ],
 "/du-an/Masteri-Grand-Coast/": [
-"76168818a382",
+"7da9c7f82ec8",
 "2026-12-30"
 ],
 "/du-an/Masteri-Grand-Coast/tong-quan/": [
@@ -26680,8 +26688,8 @@
 "2026-12-28"
 ],
 "/du-an/Masteri-Lakeside/tong-quan/": [
-"416b3298fc31",
-"2026-12-28"
+"f5757bba034d",
+"2026-12-30"
 ],
 "/du-an/Masteri-Sky-Quarter/": [
 "486df4342116",
@@ -26692,7 +26700,7 @@
 "2026-12-30"
 ],
 "/du-an/Masteri-Trinity-Square/": [
-"6a6a3de0ef8e",
+"b4df4307e397",
 "2026-12-30"
 ],
 "/du-an/Masteri-Trinity-Square/tong-quan/": [
@@ -26704,7 +26712,7 @@
 "2026-12-28"
 ],
 "/du-an/Noble-Crystal-Long-Bien/tong-quan/": [
-"67419929dcd3",
+"fa2f41da71b4",
 "2026-12-30"
 ],
 "/du-an/Noble-Crystal-Tay-Ho/": [
@@ -26712,16 +26720,16 @@
 "2026-12-28"
 ],
 "/du-an/Noble-Crystal-Tay-Ho/tong-quan/": [
-"e0743f940437",
-"2026-12-28"
+"3cd1423a1025",
+"2026-12-30"
 ],
 "/du-an/Noble-Palace-Long-Bien/": [
 "ad388fe8cffa",
 "2026-12-28"
 ],
 "/du-an/Noble-Palace-Long-Bien/tong-quan/": [
-"796618a49096",
-"2026-12-20"
+"9db259b8785d",
+"2026-12-30"
 ],
 "/du-an/Sunshine-Green-Iconic/": [
 "3240e22a516b",
@@ -26732,7 +26740,7 @@
 "2026-12-30"
 ],
 "/du-an/Sunshine-Legend-City/": [
-"05e6eec17a45",
+"956e28da3ce9",
 "2026-12-30"
 ],
 "/du-an/Sunshine-Legend-City/tong-quan/": [
@@ -26740,7 +26748,7 @@
 "2026-12-26"
 ],
 "/du-an/The-Fullton-Regal/": [
-"7a2b908ff796",
+"d854231f07f6",
 "2026-12-30"
 ],
 "/du-an/The-Fullton-Regal/tong-quan/": [
@@ -26772,7 +26780,7 @@
 "2026-12-26"
 ],
 "/du-an/The-Parkland/": [
-"c8cc8dd6e0c5",
+"2aaa80a78bab",
 "2026-12-30"
 ],
 "/du-an/The-Parkland/tong-quan/": [
@@ -26800,8 +26808,8 @@
 "2026-12-28"
 ],
 "/du-an/Vincom-Shophouse-Royal-Park/tong-quan/": [
-"7a58fd39beb6",
-"2026-12-20"
+"3a777f277c69",
+"2026-12-30"
 ],
 "/du-an/Vinhomes-Dragon-Bay/": [
 "98a5b149e7c6",

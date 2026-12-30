@@ -89,7 +89,7 @@ export async function moTrang(C) {
   const S = { t: '', f: null, ma: null }; let S3 = null;
   // ---- cột tầng ----
   const veToaChon = () => { const e = $('tangToa'); if (!e.options.length) e.innerHTML = `<option value="">${TK.length > 1 ? 'Cả ' + TK.length + ' tòa' : 'Cả dự án'}</option>` + TK.map(k => `<option value="${k}">${TEN[k]}</option>`).join(''); e.value = S.t || '' };
-  const veTang = () => { veToaChon(); const t = S.t, co = t ? TANG[t] || {} : {}, n = t ? (H.toa[t].n || NT) : NT, dem = f => (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => tt(m) === 'con').length, 0), tong = f => coQuy ? 0 : (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).length, 0);
+  const veTang = () => { veToaChon(); const t = S.t, co = t ? TANG[t] || {} : {}, n = t ? (H.toa[t].n || NT) : NT, dem = f => (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => tt(m) === 'con').length, 0), tong = f => coQuy ? 0 : (t ? [t] : TK).reduce((s, k) => s + ((TANG[k] || {})[f] || []).filter(m => !CAN[m].an).length, 0);
     $('tangDs').innerHTML = (t ? `<button type="button" class="ca" data-f="0" aria-pressed="${!S.f}">Cả tòa</button>` : '') + Array.from({ length: n }, (_, k) => n - k).map(f => { const k = dem(f);
       return `<button type="button" data-f="${f}" class="${t && co[f] ? '' : 'de'}" aria-pressed="${S.f === f}" aria-label="Tầng ${tenTang(t || C.dau || TK[0], f)}">${tenTang(t || C.dau || TK[0], f)}${k && coQuy ? `<u>${k}</u>` : tong(f) ? `<small class="sl">${tong(f)}</small>` : ''}</button>` }).join('');
     document.querySelectorAll('#toaNut button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)) };
