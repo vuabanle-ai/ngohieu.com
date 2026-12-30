@@ -560,3 +560,12 @@
 - Làm giống boutique/#hinh-anh: ảnh ≤10MB từ Drive CĐT ("1. ECOPARK HƯNG YÊN"), xử lý PIL thành 2400px (long side) + bản nhỏ 640×360 webp để ở <khu>/pc/, khung xem (#pcXem) appendChild sang body, bỏ ảnh có logo đại lý/số điện thoại/người rõ mặt. bo-cuc.js tự thêm mục "Hình ảnh" vào thanh mục.
 - ĐÃ CÓ: Swanlake Boutique; Thủy Tiên (29/12: TRUNG TẦNG/THỦY TIÊN/ẢNH PHỐI CẢNH); The Landmark (30/12: 6 ảnh từ CAO TẦNG/THE LANDMARK/HÌNH ẢNH DỰ ÁN, owner Titan: toan-canh (1-82), pho (1-83), quang-truong, onsen (1-84), vuon-nhat (210723_LANDMARK_V06), khoang-nong (ECO-39, đã cắt dải chú thích CĐT dưới đáy); bỏ TheLandmark-KhoangNong vì có người mẫu rõ mặt).
 - CHƯA: Onsen, Sky Forest, Haven Park, Sky Oasis, Sol Forest, Meraki (CAO TẦNG/<khu>/HÌNH ẢNH hoặc PHỐI CẢNH). Mỗi lượt 1–2 khu. Nhiều ảnh phối cảnh nội thất/sảnh của Landmark (SanhDaiYen, ThuVien) là PNG > 12 MB connector không tải được.
+
+## Nội dung đăng bài cho sales (anh Hiếu yêu cầu 30/12/2026)
+- Mục nằm NGAY SAU mục các dự án ở trang chủ (`#noi-dung-dang-bai`, 4 bài mới nhất) và trang riêng /noi-dung-dang-bai/ (đủ bài, lọc theo dự án, loại). Mỗi dự án có CHÍNH SÁCH mới, NỘI DUNG DỰ ÁN mới, TIẾN ĐỘ mới, BÀI BÁO mới thì đều phải làm một bài: lời đăng + ảnh 1080 × 1350.
+- Thêm bài: thêm mục lên ĐẦU `noi-dung-dang-bai/bai.json` (cách khai ghi ở đầu tools/noi_dung_dang_bai.py), chạy `python3 tools/noi_dung_dang_bai.py` để vẽ ảnh, MỞ ảnh ra xem, rồi `python3 tools/seo.py`. Khối giữa `<!-- ND-BAI -->`, `<!-- ND-CHON -->` do tool ghi, không sửa tay. Sửa dang-bai.css, dang-bai.js thì tăng `?v=` ở trang chủ và trang này. Vẽ ảnh cần Pillow + phông Montserrat; máy chủ GitHub chỉ dựng lại trang.
+- Mọi con số phải có nguồn (`nguon`: tài liệu chủ đầu tư hoặc bài báo có link). Bài báo thì viết lại bằng lời mình, không chép câu, không lấy ảnh của báo. Ảnh nền chỉ dùng phối cảnh, ảnh công trường có sẵn trong kho, không logo đại lý. Không hứa lợi nhuận, không ghi tên đại lý, số điện thoại.
+- Ưu đãi có ngày hết hạn thì khai `han` (ngày cuối còn dùng), qua ngày đó bài tự ẩn.
+- Tên, số điện thoại sales do người xem tự gõ, chỉ lưu trong máy họ, tự chèn vào lời đăng và dải chân ảnh (112 px cuối ảnh, đừng đặt chữ khác vào đó). Nút "Copy bài" là ngoại lệ của mục chặn copy. Link nguồn copy riêng để dán vào bình luận đầu tiên.
+- Trang dự án nào có bài thì cuối trang có nút "Bài đăng, ảnh cho sales" (`lien_quan` trong tools/seo.py).
+- Đã xem tới đâu ghi ở `tools/noi-dung-da-xem.json`: `lan_cuoi` theo dự án, `link` bài báo đã xét, để lượt sau không làm trùng.

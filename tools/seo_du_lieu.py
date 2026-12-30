@@ -172,6 +172,8 @@ TRANG = {
   'Bảng giá, quỹ căn, sa bàn 3D từng căn các dự án Vinhomes Ocean Park 2, 3, Cổ Loa, Cần Giờ, King Park, Masterise, MIK. Cập nhật hằng ngày.'),
 '/du-an/': ('Dự án Vinhomes, MIK, Masterise: bảng giá, quỹ căn, sa bàn 3D',
   'Danh sách dự án Vinhomes, Masterise, MIK, CapitaLand, Gamuda: bảng giá, quỹ căn, mặt bằng và sa bàn 3D từng căn, cập nhật hằng ngày.'),
+'/noi-dung-dang-bai/': ('Nội dung đăng bài dự án cho sales bất động sản, kèm ảnh',
+  'Bài viết và ảnh soạn sẵn cho sales bất động sản: chính sách bán hàng, dự án mới, tiến độ, tin báo chí Vinhomes, MIK, Gamuda. Copy và đăng ngay.'),
 '/tim-can-re/': ('Tìm căn giá rẻ Vinhomes Ocean Park, Cổ Loa, Cần Giờ, Hạ Long',
   'Tìm căn giá tốt nhất Vinhomes Ocean Park 2, 3, Cổ Loa, Cần Giờ, Hạ Long Xanh: lọc theo ngân sách, diện tích, loại hình.'),
 '/gui-ban-cho-thue/': ('Ký gửi bán, cho thuê nhà Vinhomes, Ocean Park, Cổ Loa, Ecopark',
