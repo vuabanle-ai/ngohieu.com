@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:27 30/12/2026",
+ "updated": "11:37 30/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1497,7 +1497,8 @@
    "loai": "Shophouse",
    "dt": 72.0,
    "dtxd": 290.7,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Tây"
   },
   "HT5-33": {
    "src": "PHUGIA",
