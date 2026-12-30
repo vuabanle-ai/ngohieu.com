@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "15:46 30/12/2026",
+"updated": "16:36 30/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -2178,68 +2178,6 @@
 "tcbg": "Giãn xây",
 "gia": 7060562827,
 "quy": "Độc quyền Ngọc Phương Đông"
-},
-"AS83-18": {
-"src": [
-"KHP",
-"Novasky",
-"QTC",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "150.1",
-"tcbg": "Giãn xây",
-"gia": 5968265129,
-"offers": [
-{
-"src": "VSR",
-"gia": 5968265129
-},
-{
-"src": "KHP",
-"gia": 5968265129
-},
-{
-"src": "QTC",
-"gia": 5968265129
-},
-{
-"src": "Novasky",
-"gia": 5968265129
-}
-]
-},
-"AS83-20": {
-"src": [
-"KHP",
-"Novasky",
-"QTC",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "144.2",
-"tcbg": "Giãn xây",
-"gia": 5831786793,
-"offers": [
-{
-"src": "KHP",
-"gia": 5831786793
-},
-{
-"src": "VSR",
-"gia": 5911787872
-},
-{
-"src": "QTC",
-"gia": 5911787872
-},
-{
-"src": "Novasky",
-"gia": 5911787872
-}
-]
 },
 "AS83-23": {
 "src": [
@@ -8985,6 +8923,24 @@
 "dtxd": "184.0",
 "tcbg": "Giãn xây",
 "gia": 8328929675
+},
+"AS83-18": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: QTC",
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 5968265129,
+"loai": "Liền kề",
+"dt": "50"
+},
+"AS83-20": {
+"since": "30/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: QTC",
+"dtxd": "144.2",
+"tcbg": "Giãn xây",
+"gia": 5911787872,
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS83-22": {
 "since": "16/12/2026",
