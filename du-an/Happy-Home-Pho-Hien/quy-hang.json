@@ -1,5 +1,5 @@
 {
- "updated": "12:16 30/12/2026",
+ "updated": "12:56 30/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -300,7 +300,6 @@
   "TP-04": [
    "EC",
    "MG",
-   "MICC",
    "MVQC",
    "NSL",
    "NSLQC",
@@ -1436,6 +1435,7 @@
     "DML",
     "DVQC",
     "MD",
+    "MICC",
     "VIC"
    ]
   },
