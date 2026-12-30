@@ -645,3 +645,7 @@
 - Số tầng, số căn, thang máy, 138 ảnh mặt bằng (mb/m001…webp, tên gốc ở ten-anh.json) lấy từ các trang tổng hợp công khai (link ở `src` trong data_info.py, chỉ để tra cứu, KHÔNG hiện ra trang), CHƯA đối chiếu tài liệu chủ đầu tư. Còn thiếu số tầng / số căn: London, Paris, BE1, BE4, Foresta 1, 2, vài tòa Sapphire. Số liệu còn vênh giữa các nguồn: Lumière 1.600 hoặc 2.570 căn, Zurich 1.918 hoặc khoảng 2.200, Lakeside 2.461 hoặc khoảng 2.350, H2 37 hoặc 38 tầng.
 - Mặt bằng shop / tầng 1 mới có: ZR1 – ZR3, M1 – M3, H1 – H3, L1. Đã bỏ 3 ảnh chụp dãy shop vì có biển hiệu, số điện thoại.
 - Chưa có quỹ căn trên trang này (quỹ Ocean Park 1 đang ngưng vì bảng hàng cũ).
+
+## Trang chủ: hàng nút lọc gọn (anh Hiếu yêu cầu 31/12/2026)
+- Hàng nút dưới ô tìm (`.qs .h2`): Tất cả, Thấp tầng, Cao tầng, Dự án yêu thích (`f=tim`, lọc theo trái tim đã bấm, `timCo` + sự kiện `nh-tim` của assets/tim-du-an.js), rồi Bài đăng cho sales, Tin tức (`.lk`, viền đỏ, nhảy xuống mục trên trang chủ). Đã bỏ nút "Có sa bàn 3D", "HOT" và chữ "Dự án" phía trên "Dự án nổi bật"; "Xem tất cả dự án ›" là dòng chữ đỏ cùng hàng tiêu đề.
+- Điện thoại: 6 nút phải gọn trong 2 hàng (đo ở 360 và 393 px); máy tính, iPad một hàng. Ô tìm, ô chọn cao 42 px. Thêm nút thì đo lại.
