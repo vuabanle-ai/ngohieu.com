@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:33 31/12/2026",
+ "updated": "14:22 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -275,6 +275,18 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 12200000000
+   }
+  },
+  "HT-07": {
+   "src": "VISION",
+   "loai": "Biệt thự song lập",
+   "dt": 193.3,
+   "tcbg": "Giãn xây",
+   "huong": "Tây Bắc / Đông Nam (TMB)",
+   "gia": 21592000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 21592000000
    }
   },
   "HT-30": {
@@ -1613,18 +1625,50 @@
    }
   },
   "HT4-65": {
-   "src": "PHUGIA",
+   "src": "VISION",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "gia": 7535185189,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7535185189
+   },
+   "offers": [
+    {
+     "src": "VISION",
+     "gia": 7535185189
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT4-67": {
-   "src": "PHUGIA",
+   "src": "VISION",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "gia": 7632799189,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7632799189
+   },
+   "offers": [
+    {
+     "src": "VISION",
+     "gia": 7632799189
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT4-69": {
    "src": "PHUGIA",
@@ -1733,11 +1777,27 @@
    "tcbg": "Xây thô"
   },
   "HT5-21": {
-   "src": "PHUGIA",
+   "src": "VISION",
    "loai": "Shophouse",
    "dt": 72.0,
    "dtxd": 290.7,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Tây",
+   "gia": 9059639575,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9059639575
+   },
+   "offers": [
+    {
+     "src": "VISION",
+     "gia": 9059639575
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT5-23": {
    "src": "MAYHOMES",
@@ -1748,11 +1808,27 @@
    "huong": "Tây"
   },
   "HT5-33": {
-   "src": "PHUGIA",
+   "src": "VISION",
    "loai": "Shophouse",
    "dt": 72.0,
    "dtxd": 290.7,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Tây",
+   "gia": 9084689550,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 9084689550
+   },
+   "offers": [
+    {
+     "src": "VISION",
+     "gia": 9084689550
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT5-47": {
    "src": "PHUGIA",
@@ -2411,6 +2487,18 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 7465000000
+   }
+  },
+  "TD10-74": {
+   "src": "VISION",
+   "loai": "Shophouse",
+   "dt": 60.0,
+   "tcbg": "Giãn xây",
+   "huong": "Đông (TMB)",
+   "gia": 7479281344,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7479281344
    }
   },
   "TD10-82": {
@@ -3554,6 +3642,18 @@
    "dtxd": 290.4,
    "tcbg": "Xây thô"
   },
+  "HT7-18": {
+   "src": "VISION",
+   "loai": "Liền kề",
+   "dt": 108.0,
+   "dtxd": 390.4,
+   "tcbg": "Xây thô",
+   "gia": 12294000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 12294000000
+   }
+  },
   "LV3-05": {
    "src": "VICTORY",
    "loai": "Biệt thự song lập",
@@ -3745,21 +3845,6 @@
     "tttd": 14621912082
    },
    "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
-  "HT-07": {
-   "src": "TANLONG",
-   "loai": "Biệt thự song lập",
-   "dt": 193.3,
-   "tcbg": "GIÃN XÂY",
-   "gia": 21591063153,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 21591063153,
-    "chua_vat": 20072720174,
-    "vat": 1518342979
-   },
-   "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
   "HT-09": {
@@ -4020,22 +4105,6 @@
      "gia": 8681018952
     }
    ]
-  },
-  "HT7-18": {
-   "src": "TANLONG",
-   "loai": "Liền kề",
-   "dt": 108.0,
-   "dtxd": 390.4,
-   "tcbg": "Xây thô",
-   "gia": 12293071157,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 12293071157,
-    "chua_vat": 11423858302,
-    "vat": 869212855
-   },
-   "since": "29/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
   },
   "LV2-01": {
    "src": "TANLONG",
