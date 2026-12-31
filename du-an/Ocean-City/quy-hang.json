@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:51 31/12/2026",
+"updated": "09:56 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1041,11 +1041,17 @@
 "SSM",
 "VHS"
 ],
-"loai": "Biệt thự song lập - Shop",
-"dt": "153.0",
+"loai": "BTSL Shop",
+"dt": "153",
 "dtxd": "351.1",
 "tcbg": "Thô",
 "gia": 31497840672,
+"bg": {
+"tttd": 28340450170,
+"tts": 26208673270,
+"vay": 29335279390
+},
+"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "SSM",
@@ -1648,11 +1654,17 @@
 "SSM",
 "VSL"
 ],
-"loai": "Biệt thự song lập",
-"dt": "160.0",
+"loai": "SH",
+"dt": "160",
 "dtxd": "377.1",
-"tcbg": "Thô không thang",
-"gia": 37222137221
+"tcbg": "Hoàn Thiện",
+"gia": 37222137221,
+"bg": {
+"tttd": 33326694820,
+"tts": 30823080950,
+"vay": 34495047960
+},
+"quy": "Độc quyền SSM"
 },
 "NT2-100": {
 "src": [
@@ -1858,11 +1870,17 @@
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự song lập",
+"loai": "SH",
 "dt": "168.8",
 "dtxd": "377.1",
-"tcbg": "Thô không thang",
-"gia": 39999415799
+"tcbg": "Hoàn Thiện",
+"gia": 39999415799,
+"bg": {
+"tttd": 35810986910,
+"tts": 33119069640,
+"vay": 37067214970
+},
+"quy": "Độc quyền SSM"
 },
 "NT2-28": {
 "src": [
@@ -3177,7 +3195,7 @@
 "tts": 27111000000,
 "vay": 28507000000
 },
-"quy": "Độc quyền MD Land",
+"quy": "Độc quyền MD Land, SSM",
 "offers": [
 {
 "src": "MD Land",
@@ -3187,7 +3205,7 @@
 {
 "src": "SSM",
 "gia": 27680880709,
-"tcbg": "Thô không thang"
+"tcbg": "Hoàn Thiện"
 }
 ]
 },
@@ -3754,12 +3772,18 @@
 "5S",
 "SSM"
 ],
-"loai": "Biệt thự song lập",
-"dt": "126.0",
+"loai": "BT SL",
+"dt": "126",
 "dtxd": "249.4",
 "tcbg": "Thô",
 "huong": "Thô",
-"gia": 24284512036
+"gia": 24284512036,
+"bg": {
+"tttd": 21847906230,
+"tts": 20202781890,
+"vay": 22615630930
+},
+"quy": "Độc quyền SSM"
 },
 "VX1-09": {
 "src": [
@@ -3979,21 +4003,33 @@
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự song lập",
-"dt": "126.0",
+"loai": "BT SL",
+"dt": "126",
 "dtxd": "249.4",
 "tcbg": "Thô",
-"gia": 25814359065
+"gia": 25814359065,
+"bg": {
+"tttd": 23224115390,
+"tts": 21475259290,
+"vay": 24040248240
+},
+"quy": "Độc quyền SSM"
 },
 "VX1-83": {
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự song lập",
-"dt": "126.0",
+"loai": "BT SL",
+"dt": "126",
 "dtxd": "249.4",
 "tcbg": "Thô",
-"gia": 25976941643
+"gia": 25976941643,
+"bg": {
+"tttd": 23370525560,
+"tts": 21610750330,
+"vay": 24191754000
+},
+"quy": "Độc quyền SSM"
 },
 "VX2-04": {
 "src": [
@@ -4064,18 +4100,17 @@
 "Mayhomes",
 "SSM"
 ],
-"loai": "LK xẻ khe",
-"dt": "126",
+"loai": "Liền kề",
+"dt": "126.0",
 "dtxd": "340.4",
 "tcbg": "Thô",
 "huong": "Tây Bắc",
 "gia": 21144749709,
 "bg": {
-"tttd": 19020077190,
-"tts": 17585560990,
-"vay": 19689518080
+"tttd": 19020000000,
+"tts": 17586000000,
+"vay": 19690000000
 },
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "Mayhomes",
@@ -4500,17 +4535,11 @@
 "src": [
 "SSM"
 ],
-"loai": "LK xẻ khe",
-"dt": "144",
+"loai": "Liền kề",
+"dt": "144.0",
 "dtxd": "405.5",
 "tcbg": "Thô",
-"gia": 24034544927,
-"bg": {
-"tttd": 21619369740,
-"tts": 19988714710,
-"vay": 22380342080
-},
-"quy": "Độc quyền SSM"
+"gia": 24034544927
 },
 "VX3-105": {
 "src": [
@@ -4601,11 +4630,17 @@
 "SSM",
 "VSL"
 ],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
+"loai": "LK xẻ khe",
+"dt": "144",
 "dtxd": "294.5",
 "tcbg": "Thô",
-"gia": 23777347927
+"gia": 23777347927,
+"bg": {
+"tttd": 21388541670,
+"tts": 19775690170,
+"vay": 22141205700
+},
+"quy": "Độc quyền SSM"
 },
 "VX3-44": {
 "src": [
@@ -4926,34 +4961,22 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
-"dt": "144",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
-"gia": 24241470149,
-"bg": {
-"tttd": 21806457020,
-"tts": 20162408000,
-"vay": 22573679890
-},
-"quy": "Độc quyền SSM"
+"gia": 24241470149
 },
 "VX4-70": {
 "src": [
 "SSM",
 "VHS"
 ],
-"loai": "BT SL",
-"dt": "144",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23962996815,
-"bg": {
-"tttd": 21555707810,
-"tts": 19930377300,
-"vay": 22314195380
-},
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "SSM",
@@ -4972,17 +4995,11 @@
 "SSM",
 "VHS"
 ],
-"loai": "BT SL",
-"dt": "144",
+"loai": "Biệt thự song lập",
+"dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
 "gia": 23962996815,
-"bg": {
-"tttd": 21555707810,
-"tts": 19930377300,
-"vay": 22314195380
-},
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "SSM",
@@ -5128,11 +5145,17 @@
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
+"loai": "LK xẻ khe",
+"dt": "144",
 "dtxd": "294.5",
 "tcbg": "Thô",
-"gia": 23594426868
+"gia": 23594426868,
+"bg": {
+"tttd": 21224103360,
+"tts": 19623730870,
+"vay": 21970943860
+},
+"quy": "Độc quyền SSM"
 },
 "VX5-54": {
 "src": [
@@ -5151,31 +5174,49 @@
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự song lập",
-"dt": "144.0",
+"loai": "LK xẻ khe",
+"dt": "144",
 "dtxd": "294.5",
 "tcbg": "Thô",
-"gia": 24615869862
+"gia": 24615869862,
+"bg": {
+"tttd": 22143891230,
+"tts": 20474884200,
+"vay": 22922761180
+},
+"quy": "Độc quyền SSM"
 },
 "VX8-02": {
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự đơn lập",
-"dt": "240.0",
+"loai": "LK xẻ khe",
+"dt": "240",
 "dtxd": "399.5",
 "tcbg": "Thô",
-"gia": 58571732738
+"gia": 58571732738,
+"bg": {
+"tttd": 52702013330,
+"tts": 48738951990,
+"vay": 54551441960
+},
+"quy": "Độc quyền SSM"
 },
 "VX8-04": {
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự đơn lập",
-"dt": "240.0",
+"loai": "LK xẻ khe",
+"dt": "240",
 "dtxd": "399.5",
 "tcbg": "Thô",
-"gia": 56721734993
+"gia": 56721734993,
+"bg": {
+"tttd": 51036557740,
+"tts": 47198093820,
+"vay": 52827840910
+},
+"quy": "Độc quyền SSM"
 },
 "ĐD-01": {
 "src": [
@@ -8179,6 +8220,40 @@
 "quy": "Độc quyền 5S",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
+"VX2-30": {
+"src": [
+"SSM"
+],
+"loai": "BT SL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23962996815,
+"bg": {
+"tttd": 21555707810,
+"tts": 19930377300,
+"vay": 22314195380
+},
+"quy": "Độc quyền SSM",
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
+"VX2-89": {
+"src": [
+"SSM"
+],
+"loai": "LK xẻ khe",
+"dt": "126",
+"dtxd": "339.1",
+"tcbg": "Thô",
+"gia": 20658987882,
+"bg": {
+"tttd": 18582702660,
+"tts": 17180856150,
+"vay": 19236897700
+},
+"quy": "Độc quyền SSM",
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+},
 "VX3-97": {
 "src": [
 "SSM",
@@ -8326,23 +8401,6 @@
 "vay": 19246000000
 },
 "quy": "Độc quyền MD Land",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
-"VX5-56": {
-"src": [
-"SSM"
-],
-"loai": "BT SL",
-"dt": "144",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 24244322680,
-"bg": {
-"tttd": 21809309550,
-"tts": 20165260530,
-"vay": 22576532420
-},
-"quy": "Độc quyền SSM",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
 "ĐLBM-114": {
@@ -13631,13 +13689,6 @@
 "tcbg": "Giá tốt",
 "gia": 14694243847
 },
-"VX2-30": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX2-30",
-"dtxd": "294.5",
-"tcbg": "Song Lập"
-},
 "VX2-33": {
 "since": "26/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -13812,13 +13863,6 @@
 "loai": "VX2-88",
 "dtxd": "294.5",
 "tcbg": "Biệt thự song lập"
-},
-"VX2-89": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX2-89",
-"dtxd": "339.1",
-"tcbg": "Liền kề- xẻ khe"
 },
 "VX2-90": {
 "since": "17/12/2026",
@@ -14403,6 +14447,13 @@
 "gia": 24058549092,
 "since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
+},
+"VX5-56": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: 5S",
+"loai": "VX5-56",
+"dtxd": "294.5",
+"tcbg": "Biệt thự song lập"
 },
 "VX5-78": {
 "loai": "Biệt thự song lập",
