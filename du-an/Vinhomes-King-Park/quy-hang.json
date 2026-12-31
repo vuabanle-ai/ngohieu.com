@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:17 31/12/2026",
+ "updated": "10:53 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1915,6 +1915,13 @@
    "bg": {
     "tttd": 11400000000
    }
+  },
+  "HT6-15": {
+   "src": "METRO",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 387.6,
+   "tcbg": "Xây thô"
   },
   "HT6-16": {
    "src": "VISION",
@@ -4631,21 +4638,6 @@
    "dt": "60",
    "dtxd": "233,7",
    "gia": 6867185860,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1
-  },
-  {
-   "ten": "HT3-3x",
-   "lo": [
-    "HT3-31",
-    "HT3-37"
-   ],
-   "src": "QUEENLAND",
-   "tcbg": "Xây thô",
-   "dt": "60",
-   "dtxd": "233,7",
-   "gia": 6888060839,
    "gia_tron": false,
    "n": 1,
    "tu": 1
