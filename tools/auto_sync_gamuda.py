@@ -16,7 +16,8 @@ DIR = os.path.join(ROOT, 'du-an', 'Gamuda-Central-Park')
 OUT = os.path.join(DIR, 'quy-hang.json')
 NGUON = {6: ('CBRE', '11kJXiNxORSkYnevAOay-yhDQS5WlEvBU'),
          8: ('Trường Thành Land', '1CGmCvSwb-cjb9l9Ydd_GJS_nHomusaSt'),
-         9: ('Newway', '1lWzpQUS7e_e2bR9_Ka00d6YO2xmWcileDZYmXlDosBQ')}   # tên chỉ dùng cho tin Telegram
+         9: ('Newway', '1lWzpQUS7e_e2bR9_Ka00d6YO2xmWcileDZYmXlDosBQ'),
+         10: ('KBL', '1pL0TbH2h-2rNtQ5TtzHWXkl2aF56AU4ZVhnSzmn5Z6w')}   # tên chỉ dùng cho tin Telegram
 SANITY = (60e6, 180e6)          # đơn giá gồm VAT hợp lệ, đ/m²
 SO_CAN = {'B1': 9, 'B2': 10, 'B3': 10}
 
