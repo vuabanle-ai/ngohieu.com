@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "08:16 31/12/2026",
+"updated": "08:51 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -618,6 +618,21 @@
 "tts": 14410000000
 }
 },
+"KĐ5-60": {
+"src": [
+"VHS"
+],
+"loai": "Shophouse",
+"dt": "84",
+"dtxd": "316.6",
+"tcbg": "Bàn giao hoàn thiện",
+"gia": 18650469874,
+"bg": {
+"tttd": 15518747976,
+"tts": 14354022259,
+"vay": 16376762588
+}
+},
 "KĐ5-72": {
 "src": [
 "Novasky"
@@ -1070,6 +1085,21 @@
 "vay": 15326000000
 },
 "quy": "Độc quyền Tân Thời Đại"
+},
+"KĐ8-150": {
+"src": [
+"VHS"
+],
+"loai": "Shophouse",
+"dt": "84",
+"dtxd": "316.6",
+"tcbg": "Bàn giao hoàn thiện",
+"gia": 18420387710,
+"bg": {
+"tttd": 15326773807,
+"tts": 14176220920,
+"vay": 16174347768
+}
 },
 "KĐ8-158": {
 "src": [
