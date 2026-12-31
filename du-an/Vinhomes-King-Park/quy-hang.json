@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:18 31/12/2026",
+ "updated": "09:52 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1409,6 +1409,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Tây Bắc",
    "gia": 6964799860,
    "chua_kpbt": true,
    "bg": {
@@ -1445,6 +1446,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Tây Bắc",
    "gia": 6964799860,
    "chua_kpbt": true,
    "bg": {
@@ -2129,6 +2131,14 @@
     }
    ]
   },
+  "LV16-43": {
+   "src": "MAYHOMES",
+   "loai": "Biệt thự song lập",
+   "dt": 166.5,
+   "tcbg": "Giãn xây",
+   "huong": "Đông Bắc",
+   "dtxd": 351.4
+  },
   "LV17-18": {
    "src": "SSM",
    "loai": "Biệt thự đơn lập",
@@ -2450,6 +2460,7 @@
    "dt": 74.0,
    "dtxd": 298.5,
    "tcbg": "Giãn xây",
+   "huong": "Đông Nam",
    "gia": 8999714790,
    "chua_kpbt": true,
    "bg": {
