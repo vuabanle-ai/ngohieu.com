@@ -1,5 +1,5 @@
 {
- "updated": "08:32 31/12/2026",
+ "updated": "08:46 31/12/2026",
  "available": {
   "HK-19": [
    "VIC"
@@ -342,26 +342,30 @@
    "MD",
    "MICC",
    "RM",
-   "SSM"
+   "SSM",
+   "VHS"
   ],
   "TP-14": [
    "MD",
    "MICC",
    "RM",
-   "SSM"
+   "SSM",
+   "VHS"
   ],
   "TP-16": [
    "MD",
    "MICC",
    "RM",
-   "SSM"
+   "SSM",
+   "VHS"
   ],
   "TP-18": [
    "MD",
    "MH",
    "MICC",
    "RM",
-   "SSM"
+   "SSM",
+   "VHS"
   ],
   "TP-20": [
    "VHS"
@@ -383,7 +387,8 @@
    "MD",
    "MICC",
    "RM",
-   "SSM"
+   "SSM",
+   "VHS"
   ],
   "TP-54": [
    "FSQC"
@@ -547,7 +552,8 @@
    "MICC",
    "RM",
    "SSM",
-   "THP"
+   "THP",
+   "VHS"
   ],
   "TV-25": [
    "VHS"
@@ -1458,7 +1464,6 @@
    ],
    "boi_do": [
     "DML",
-    "DVQC",
     "MD",
     "VIC"
    ]
@@ -1503,8 +1508,7 @@
    ],
    "boi_do": [
     "MD",
-    "THP",
-    "VHS"
+    "THP"
    ]
   },
   "TV-45": {
