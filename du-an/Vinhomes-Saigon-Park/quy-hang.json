@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "17:16 30/12/2026",
+"updated": "08:56 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1812,38 +1812,6 @@
 "tcbg": "Giãn xây",
 "huong": "Tây Nam",
 "gia": 8327223019
-},
-"AS79-18": {
-"src": [
-"KHP",
-"Novasky",
-"QTC",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "150.2",
-"tcbg": "Giãn xây",
-"huong": "Đông Bắc",
-"gia": 5849741428,
-"offers": [
-{
-"src": "KHP",
-"gia": 5849741428
-},
-{
-"src": "VSR",
-"gia": 5929270071
-},
-{
-"src": "QTC",
-"gia": 5929270071
-},
-{
-"src": "Novasky",
-"gia": 5929270071
-}
-]
 },
 "AS79-21": {
 "src": [
@@ -3984,22 +3952,6 @@
 },
 "quy": "Độc quyền Minh Minh"
 },
-"TL12A-97": {
-"src": [
-"Minh Minh"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "166.7",
-"tcbg": "Thô",
-"huong": "TÂY",
-"gia": 6163043922,
-"bg": {
-"tttd": 6121000000,
-"tts": 5670000000
-},
-"quy": "Độc quyền Minh Minh"
-},
 "TL12A-99": {
 "src": [
 "KHP"
@@ -4650,6 +4602,7 @@
 "TL15-61": {
 "src": [
 "KHP",
+"Novasky",
 "QTC",
 "VSR"
 ],
@@ -4671,12 +4624,17 @@
 {
 "src": "QTC",
 "gia": 6783369390
+},
+{
+"src": "Novasky",
+"gia": 6783369390
 }
 ]
 },
 "TL15-63": {
 "src": [
 "KHP",
+"Novasky",
 "QTC",
 "VSR"
 ],
@@ -4697,6 +4655,10 @@
 },
 {
 "src": "QTC",
+"gia": 6758060470
+},
+{
+"src": "Novasky",
 "gia": 6758060470
 }
 ]
@@ -6956,6 +6918,7 @@
 },
 "TL7-25": {
 "src": [
+"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -8546,6 +8509,15 @@
 "dt": "80",
 "tcbg": "Giãn xây"
 },
+"AS79-18": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Novasky",
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 5929270071,
+"loai": "Liền kề",
+"dt": "50"
+},
 "AS79-24": {
 "since": "24/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: QTC",
@@ -9704,6 +9676,15 @@
 "tcbg": "Thô",
 "gia": 6285733261,
 "dt": "50"
+},
+"TL12A-97": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Minh Minh",
+"loai": "Liền kề",
+"dt": "50",
+"dtxd": "166.7",
+"tcbg": "Thô",
+"gia": 6163043922
 },
 "TL14-05": {
 "since": "16/12/2026",
