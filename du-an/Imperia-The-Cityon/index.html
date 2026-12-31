@@ -153,6 +153,7 @@ table.cs{width:100%;border-collapse:collapse;font-size:14px}.cs td{border-top:1p
 <style id="tang-trai">/* thanh tầng dọc bên trái (anh Hiếu yêu cầu 23/12/2026) */.c3r{left:8px!important;right:auto!important}</style>
 <script src="/assets/sang-can.js?v=1" defer></script>
 <script src="/assets/nhay.js?v=1"></script>
+<script src="/assets/nhan-ngoai.js?v=15"></script>
 <!-- SEO -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#e8392b">
 <link rel="canonical" href="https://choduan.com/du-an/Imperia-The-Cityon/">
@@ -525,12 +526,14 @@ async function tao3D() {
  const lineMat = new THREE.LineBasicMaterial({ color: 0x3a3f45, transparent: true, opacity: .35 });
  const units = [], cores = [];
  T3 = { THREE, r, scene, cam, ctl, units, cores, geo, edg, lineMat, box, pos };
+ // nhãn mã căn, loại, diện tích, giá dán sát mép ngoài căn trên tầng đang chọn, dính theo mặt bằng (nhan-ngoai.js, anh Hiếu 31/12/2026)
+ T3.NN = window.NhanNgoai ? NhanNgoai.tao(box, { chon: ma => open(ma), xa: 24, le: 2 }) : null;
  window.SangCan?.ba(r.domElement, cam, () => { const m = sangMa && units.filter(x => x.userData.ma === sangMa && x.visible); return m && m.length ? m : null }, { bo: () => { sangMa = null } });
  const ro = new ResizeObserver(() => { r.setSize(W(), Hh()); cam.aspect = W() / Hh(); cam.updateProjectionMatrix() }); ro.observe(box);
  // hover / bấm căn
  const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let down = null;
  const pick = e => { const b = r.domElement.getBoundingClientRect(); p.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(p, cam);
-  const h = ray.intersectObjects(units.filter(u => u.visible && u.userData.mat.opacity > .5), false)[0]; T3.quanh = !h && T3.khoi ? T3.khoi.bam(ray) : null; return h && h.object };
+  const fc = T3.chon ? +$('cut').value - 1 : -1, h = ray.intersectObjects(units.filter(u => u.visible && (fc < 0 ? u.userData.mat.opacity > .5 : u.userData.fi === fc)), false)[0]; T3.quanh = !h && T3.khoi ? T3.khoi.bam(ray) : null; return h && h.object };
  r.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
  r.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const u = pick(e), t = $('tip');
   if (!u) { t.style.display = 'none'; r.domElement.style.cursor = ''; return }
@@ -539,7 +542,7 @@ async function tao3D() {
   t.style.left = (e.clientX - b.left) + 'px'; t.style.top = (e.clientY - b.top) + 'px'; t.style.display = 'block'; r.domElement.style.cursor = d.g ? 'pointer' : '' });
  r.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
  r.domElement.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const u = pick(e); if (u && u.userData.g) open(u.userData.ma); else { const q = T3.quanh, x = $('theKhu'); x.hidden = !q || q.da.ten === 'The CityOn'; if (!x.hidden) x.innerHTML = `<div><b>${q.da.ten}</b><button type="button" aria-label="Đóng">×</button></div><p>${q.da.ghi}</p>${q.da.url ? `<a href="${q.da.url}">Mở sa bàn dự án này</a>` : ''}` } });
- const nhip = NhipVe(r, cam); (function loop(t) { requestAnimationFrame(loop); if (vw === '3d' && nhip(t, ctl.autoRotate)) { ctl.update(); const d = cam.position.distanceTo(ctl.target), n = Math.max(3, d * .03); if (Math.abs(cam.near - n) > n * .05) { cam.near = n; cam.updateProjectionMatrix() } if (T3 && T3.nen) T3.nen.ve(); if (T3 && T3.khoi) { T3.khoi.nhan(cam, Hh()); for (const s of T3.khoi.nh) s.visible = d > 700 } r.render(scene, cam) } })();
+ const nhip = NhipVe(r, cam); (function loop(t) { requestAnimationFrame(loop); if (vw === '3d' && nhip(t, ctl.autoRotate)) { ctl.update(); const d = cam.position.distanceTo(ctl.target), n = Math.max(3, d * .03); if (Math.abs(cam.near - n) > n * .05) { cam.near = n; cam.updateProjectionMatrix() } if (T3 && T3.nen) T3.nen.ve(); if (T3 && T3.khoi) { T3.khoi.nhan(cam, Hh()); for (const s of T3.khoi.nh) s.visible = d > 700 } r.render(scene, cam); nnXep() } })();
  return T3;
 }
 
@@ -679,7 +682,7 @@ function veMbTang(cut) {
  const t = T3, { THREE, scene } = t;
  if (t.mbTang) { scene.remove(t.mbTang); t.mbTang.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material !== t.mbMat?.[o.userData.k]) o.material.dispose?.() }); t.mbTang = null }
  if (!t.chon || !MB) return;
- if (t.vienMb === undefined) { t.vienMb = null; fetch('vien-mb.json?v=1').then(r => r.json()).then(j => { t.vienMb = j; veMbTang(+$('cut').value); dispatchEvent(new Event('change')) }).catch(() => {}) }
+ if (t.vienMb === undefined) { t.vienMb = null; fetch('vien-mb.json?v=2').then(r => r.json()).then(j => { t.vienMb = j; veMbTang(+$('cut').value); dispatchEvent(new Event('change')) }).catch(() => {}) }
  const f = Q.toa.A2.tang[cut - 1], k = MB.floors[f], p = k && MB.plans[k]; if (!p || !p.plate) return;
  const tex = (t.mbTex ||= {})[k] ||= (() => { const x = new THREE.TextureLoader().load(p.img, () => dispatchEvent(new Event('change'))); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x })();
  const y = yTang(f) + FH * .9 + .04, g = new THREE.Group(), geo = new THREE.BufferGeometry();
@@ -698,6 +701,24 @@ function veMbTang(cut) {
   o.position.y = y + .03; g.add(o);
  }
  scene.add(g); t.mbTang = g;
+}
+
+// nhãn căn tầng đang chọn: dựng lại khi đổi tầng, lọc, chọn căn; mỗi lần vẽ chỉ chiếu lại vị trí
+function nnDat() {
+ const t = T3, N = t && t.NN; if (!N) return;
+ const cut = +$('cut').value, f = Q && Q.toa.A2.tang[cut - 1], k = f && MB && MB.floors[f], p = k && MB.plans[k];
+ if (!t.chon || !p || !p.plate) { if (t.nnK !== '') { N.dat('', null); t.nnK = '' } return }
+ const key = [cut, k, loc, mode, tap ? [...tap].join() : '', sangMa, t.vienMb ? 1 : 0].join('|'); if (key === t.nnK) return; t.nnK = key;
+ const ds = t.units.filter(u => u.userData.fi === cut - 1).map(u => { const d = u.userData, dq = d.g < 0;
+  const khop = tap ? tap.has(d.ma) : (loc === 'all' || (loc === 'dq' ? dq : d.l === loc)) && (mode !== 'dq' || dq);
+  return { ma: d.ma, ten: d.ma, phu: `${esc(d.l)} · ${m2(d.tt)}${d.g ? `</i><i>${dq ? '★ ' : ''}${tyFull(Math.abs(d.g))}` : ''}`, tt: d.g ? 'con' : 'ban', on: d.ma === sangMa, mo: !!d.g && !khop, uu: d.ma === sangMa ? 9 : d.g ? 5 : 2, p: d.pm.map(([x, y]) => [x, -y]) } });
+ const [x0, y0, x1, y1] = p.cut, V = t.vienMb && t.vienMb[k] || [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+ t.nnY = yTang(f) + FH * .9 + .1; N.dat(key, ds, [V.map(([a, b]) => { const [x, y] = planToM(k, a, b); return [x, -y] })]);
+}
+function nnXep() {
+ const t = T3; if (!t || !t.NN) return; nnDat(); if (!t.nnK) return;
+ const v = t.nnV ||= new t.THREE.Vector3(), w = t.box.clientWidth, h = t.box.clientHeight;
+ t.NN.xep(q => { v.set(q[0], t.nnY, q[1]).project(t.cam); return v.z > 1 ? null : [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h] });
 }
 
 function setVw(v) {
@@ -721,7 +742,7 @@ $('tl').onclick = e => { const b = e.target.closest('button'); if (!b) return; T
 function bayTang() {
  if (!T3 || !T3.tam) return; const { ctl, cam, THREE } = T3, y = yTang(Q.toa.A2.tang[$('cut').value - 1]) + FH, tg = new THREE.Vector3(T3.tam[0], y, -T3.tam[1]);
  const h = cam.position.clone().sub(ctl.target); h.y = 0; if (h.lengthSq() < 1) h.set(0, 0, 1); h.normalize();
- const R = 150 * Math.max(1, 1.2 / cam.aspect), dich = tg.clone().add(h.multiplyScalar(R * .42)).setY(y + R * .9), a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
+ const R = 128 * Math.max(1, 1.2 / cam.aspect), dich = tg.clone().add(h.multiplyScalar(R * .42)).setY(y + R * .9), a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
  (function s() { const q = Math.min(1, (performance.now() - t0) / 700), x = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2; ctl.target.lerpVectors(a0, tg, x); cam.position.lerpVectors(b0, dich, x); if (q < 1) requestAnimationFrame(s) })();
 }
 
