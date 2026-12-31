@@ -461,7 +461,8 @@ window.AT_QUAN = {
     { id:"ep-jdm-cafe",n:"JDM Cafe – JDM Corner",c:"ca-phe",a:"100 Vạn Tuế, Ecopark",h:[[7.5,21.5]],m:"Cà phê",p:"",ll:[20.958851,105.919623] },
     { id:"ep-7am-ecopark",n:"7:AM - Ecopark",c:"ca-phe",a:"12 Thủy Trúc, Ecopark",ll:[20.946881,105.936682],h:[[7,23]],m:"Cà phê",p:"" },
     { id:"ep-highlands-coffee-ecopark-rung-co",n:"Highlands Coffee Ecopark",c:"ca-phe",a:"Góc đường Rừng Cọ và Phố Trúc, Ecopark",ll:[20.973701,105.924038],h:[[7,23]],m:"Cà phê",p:"" },
-    { id:"ep-the-deck-ecopark",n:"The Deck Ecopark",c:"nha-hang",a:"Cầu Bông Lau, Ecopark",ll:[20.97118,105.922413],h:null,m:"Nhà hàng",p:"" }
+    { id:"ep-the-deck-ecopark",n:"The Deck Ecopark",c:"nha-hang",a:"Cầu Bông Lau, Ecopark",ll:[20.97118,105.922413],h:null,m:"Nhà hàng",p:"" },
+    { id:"ep-vuon-bia-van-tue",ll:[20.96005,105.92135],n:"Vườn Bia Vạn Tuế",c:"nhau",a:"Căn VT-205, khu biệt thự & nhà phố Vườn Vạn Tuế (gần chung cư Haven Park), Ecopark",h:null,m:"Vườn bia, đồ nhậu; sân vườn rộng có mái che",p:"",x:"Khai trương 03/01/2027 (lùi từ 31/12/2026) · nhận đặt bàn",kt:"2027-01-03",img:["/am-thuc/anh/ep-vuon-bia-van-tue-0.jpg"] }
   ],
   'vinhomes-ocean-park-1': [
     { id:"o1-pho-thin",ll:[20.9912582,105.9466035],n:"Phở Thìn 13 Lò Đúc – cơ sở Ocean Park",c:"pho",a:"Căn SH06-108, đường San Hô 6, Vinhomes Ocean Park 1",h:[[6,22]],m:"Phở bò tái lăn trứ danh 13 Lò Đúc, quẩy giòn, nước mía",p:"",t:"0339 682 692",x:"Biệt thự góc 3 tầng, có chỗ ngồi ngoài hiên và tầng trên",img:["/am-thuc/anh/o1-pho-thin-1.jpg","/am-thuc/anh/o1-pho-thin-0.jpg","/am-thuc/anh/o1-pho-thin-2.jpg"] },

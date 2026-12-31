@@ -61,6 +61,7 @@ window.NN = (function () {
     cachban: ['Cách bạn {d}', '{d} away', '{d} 거리', '距您 {d}', 'ここから {d}'],
     cach: ['cách {d}', '{d} away', '{d}', '距 {d}', '{d}'],
     moikt: ['Mới khai trương', 'New', '신규 오픈', '新开业', '新規オープン'],
+    sapkt: ['Sắp khai trương', 'Opening soon', '오픈 예정', '即将开业', 'オープン予定'],
     coship: ['Có ship', 'Delivery', '배달 가능', '可外送', 'デリバリー可'],
     dangcn: ['Đang cập nhật quán', 'Coming soon', '준비 중', '更新中', '準備中'],
     theodn: ['Theo đất nước', 'By country', '국가별', '按国家', '国別'],

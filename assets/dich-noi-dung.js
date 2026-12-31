@@ -4596,4 +4596,6 @@ window.NN_ND = {
 "Cà phê, tráng miệng": ["Coffee, desserts", "커피, 디저트", "咖啡、甜点", "コーヒー、デザート"],
 "Đồ uống, rau má": ["Drinks, pennywort juice", "음료, 병풀 주스", "饮品、雷公根汁", "ドリンク、ツボクサジュース"],
 "Quán bia, đồ nhậu": ["Beer pub, drinking snacks", "맥주집, 안주", "啤酒馆、下酒菜", "ビアパブ、おつまみ"],
+"Khai trương 03/01/2027 (lùi từ 31/12/2026) · nhận đặt bàn": ["Opening 03/01/2027 (moved from 31/12/2026) · table bookings accepted", "2027/01/03 오픈 (2026/12/31에서 연기) · 테이블 예약 가능", "2027年1月3日开业（由2026年12月31日推迟）· 可订座", "2027/01/03 オープン（2026/12/31から延期）· 席の予約可"],
+"Vườn bia, đồ nhậu; sân vườn rộng có mái che": ["Beer garden, drinking snacks; large covered garden", "비어가든, 안주; 지붕 있는 넓은 정원", "啤酒花园、下酒菜；带遮棚的宽敞庭院", "ビアガーデン、おつまみ；屋根付きの広い庭"]
 };

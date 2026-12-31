@@ -360,7 +360,7 @@
     return '<article class="cd' + (st.sel === x.id ? ' sel' : '') + '" data-id="' + x.id + '">' +
       '<div class="ph" style="background:' + l.mau + ';color:' + l.chu + '">' + anh(x) + '<span class="lb2">' + l.ic + ' ' + tenL(x.c) + '</span>' + trangThai(x) + '</div>' +
       (kc(x) != null ? '<span class="kc-b">📍 ' + T('cachban', { d: kcTxt(kc(x)) }) + '</span>' : '') +
-      (moiKT(x) ? '<span class="kt-b">🎉 ' + T('moikt') + '</span>' : '') +
+      (moiKT(x) ? '<span class="kt-b">🎉 ' + (new Date(x.kt + 'T00:00:00+07:00') > Date.now() ? T('sapkt') + ' ' + x.kt.slice(8, 10) + '/' + x.kt.slice(5, 7) : T('moikt')) + '</span>' : '') +
       (x.sh ? '<span class="ship-b">🛵 ' + T('coship') + '</span>' : '') +
       '<div class="bd"><h3>' + esc(x.n) + '</h3>' + saoNho(x) + '<div class="ad">📍 ' + esc(x.a) + (kc(x) != null ? ' <b class="kc">· ' + T('cach', { d: kcTxt(kc(x)) }) + '</b>' : '') + '</div>' +
       (x.m ? '<div class="mn"><b>' + T('mon') + ':</b> ' + esc(NN.nd(x.m)) + '</div>' : '') +
