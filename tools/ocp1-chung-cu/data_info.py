@@ -26,7 +26,7 @@ ZONES = {
    plan=B+'2024/08/mat-bang-phan-khu-the-beverly-vinhomes-ocean-park.jpg', src=PB+'phan-khu-the-beverly-vinhomes-ocean-park/'),
  'lon': dict(name='The London', short='London', color='#4b57c4', dev='Vinhomes', status='Bàn giao dự kiến quý III/2026 theo tài liệu',
    facts=[['Cụm','The Metropolitan, phong cách Anh'],['Số toà','3 toà: LD1, LD2, LD3'],['Số căn','1.733 căn'],['Bàn giao','Dự kiến quý III/2026, bàn giao liền tường'],['Vị trí','Trên đường Lý Thánh Tông, giáp quảng trường ga metro số 8']],
-   plan=B+'2024/10/mat-bang-phan-khu-the-london-vinhomes-ocean-park.jpg', src=PB+'phan-khu-the-london-vinhomes-ocean-park/'),
+   plan=None, src=PB+'phan-khu-the-london-vinhomes-ocean-park/'),
  'par': dict(name='The Paris', short='Paris', color='#b8860b', dev='Vinhomes', status='Bàn giao dự kiến quý IV/2026 theo tài liệu',
    facts=[['Cụm','The Metropolitan, phong cách Pháp'],['Số toà','5 toà: PR1, PR2, PR3, PR5, PR6 (không có PR4)'],['Số căn','Khoảng 3.000 căn'],['Chiều cao','30–37 tầng theo mặt bằng tầng'],['Loại căn','Có căn tới 4 phòng ngủ'],['Bàn giao','Dự kiến quý IV/2026, bàn giao liền tường']],
    plan=B+'2025/02/mat-bang-phan-khu-the-paris-vinhomes-ocean-park.jpg', src=PB+'phan-khu-the-paris-vinhomes-ocean-park/'),
@@ -132,3 +132,38 @@ ILL = {'Palma 1':(1494,1511,62,26,37.8),'Palma 2':(1572,1572,62,26,37.8),'Forest
 
 # trang sa bàn riêng đã có trên choduan.com
 LINK = {'lake':['/du-an/Masteri-Lakeside/','Mở sa bàn 3D Masteri Lakeside'],'lum':['/du-an/Lumiere-Orient-Pearl/','Mở sa bàn 3D Lumière Orient Pearl'],'sen':['/du-an/The-Senique/','Mở sa bàn 3D The Senique']}
+
+# Phí dịch vụ chung cư, đ/m²/tháng: chép đúng bảng anh Hiếu tổng hợp tháng 11/2026 (ảnh "Bảng phí dịch vụ chung cư" anh lưu).
+# Mỗi khu: [nhãn, đơn giá, danh sách toà áp dụng | None = mọi toà còn lại của khu]. The Senique chưa có trong bảng: không điền.
+PHI_GHI = 'Đơn giá đã gồm VAT và phí khu đô thị Vinhomes Ocean Park 1 (4.000–5.400 đ/m²). Số tổng hợp tháng 11/2026, có thể thay đổi theo thông báo của ban quản lý.'
+PHI = {
+ 's1':[['Các toà S1',14300,None]],
+ 's2':[['Các toà S2 còn lại',14300,None],['S2.10, S2.17',17600,['S2.10','S2.17']]],
+ 'pav':[['P1, P2, P4',16500,['P1','P2','P4']],['P3',19250,['P3']]],
+ 'zur':[['ZR1, ZR2, ZR3',17600,None]],
+ 'zen':[['Cả 4 toà',19800,None]],
+ 'bev':[['BE1 – BE4',22000,None]],
+ 'lon':[['LD1 – LD3',22000,None]],
+ 'mw':[['Miami: M1, M2, M3',22800,['M1','M2','M3']],['Hawaii: H1, H2, H3',25500,['H1','H2','H3']]],
+ 'par':[['Cả 5 toà',23100,None]],
+ 'lake':[['L1, L2, L3',25900,None]],
+ 'lum':[['Palma, Foresta',29200,None]],
+}
+
+# Tiện ích từng khu, chép đúng bảng chú thích in trên mặt bằng tiện ích của chủ đầu tư (ảnh mb/m001, m003, m004, m009, m085, m137). Khu khác bản vẽ không in chú thích.
+TI = {
+ 'bev':[['Công viên bể bơi',['Quảng trường cọ','Thảm cỏ đa năng','Nhà phụ trợ','Bể vầy trẻ em (130 m²)','Thềm bể bơi','Bể bơi nước mặn Santa Monica Pool (630 m²)','Thềm nghỉ trên mặt nước','Sân chơi trẻ em','Artwork tương tác','Vườn Gym','Vườn cảnh quan','Ghế nghỉ điểm nhấn','Sân bóng chuyền','Sân tập ném bóng rổ','Nhà WC','Sân cầu lông']],
+        ['Tiện ích nội khu',['Quảng trường Beverly','Biểu tượng phân khu','Vườn cọ – Palm Pathway','Bể cảnh quan phun nước','Ghế nghỉ','Bể cảnh quan','Thềm nghỉ ven mặt nước','Vườn đọc sách, vườn cờ','Sân chơi sắc màu','Beverly Garden','Bể cảnh tầng bậc','Bể cảnh artwork','Giàn cảnh quan','Đại lộ Beverly']],
+        ['Công viên thể thao',['Sân đón','Cây đèn cảnh quan','Sân tennis','Giàn cảnh quan + ghế nghỉ']]],
+ 'zur':[['Tiện ích cảnh quan',['Tháp đồng hồ Zurich','Quảng trường Thuỵ Sĩ','Biển tên phân khu','Hồ cảnh quan Geneva','Đài phun nước Rhine Fall','Sân chơi trẻ em sắc màu','Bể cảnh quan Zurich Fountain','Sân chơi nước','Cầu cảnh quan','Sân chơi trẻ em Rustic Style','Vườn cờ','Vườn xích đu','Vườn đọc sách','Vườn cảnh quan','Chòi nghỉ','Sân tập gym sắc màu','Sân tập bóng rổ','Sân cầu lông','Sân lát hoạ tiết đồng hồ','Đồi cảnh quan, sân chơi']]],
+ 'pav':[['Tiện ích nội khu The Pavilion',['Vườn thực vật Botanic Garden','Hồ nước cảnh quan','Đảo tập yoga The Pavilion','Chòi nghỉ tổ chim','Giàn cảnh quan','Vườn dạo bộ, ghế nghỉ ngắm cảnh','Sân chơi trẻ em Tropical Playground','Sân vận động liên hoàn chủ đề vườn xanh','Sân tập gym ngoài trời','Sân bóng rổ nửa sân','Sân bóng chuyền hơi','Sân tập bóng rổ','Sân dưỡng sinh lát hoạ tiết']],
+        ['Tiện ích liền kề',['Nhà để xe 5 tầng','Bể bơi bốn mùa mái vòm','Sân chơi trẻ em & vườn cảnh quan trên mái','Trường học','Quảng trường The Ocean View']]],
+ 'lake':[['Tiện ích ngoài trời',['Khu café kết nối','Sân bóng rổ bán phần','Góc tập golf','Khu leo núi','Khu khán đài','Sân pickleball','Lounge thư giãn','Tiểu cảnh thác nước','Không gian làm việc ngoài trời','Sân chơi nhà cây','Khu vườn BBQ','Quảng trường ánh sáng','Vườn đọc sách ngoài trời','Khu vườn nhiệt đới','Sàn gỗ tắm nắng','Bể bơi ngoài trời','Bể bơi spa thư giãn','Chòi nghỉ bên hồ','Chòi nghỉ thư giãn gia đình','Bể bơi trẻ em','Khu vệ sinh/thay đồ','Biểu tượng dự án','Đường dạo bộ','Sân chơi thú cưng','Lư hóa vàng','Sảnh đón/trả khách','Lối ra/vào tầng hầm']],
+        ['Trong nhà, tầng 1',['Khu vui chơi trẻ em trong nhà','Phòng Yoga','Phòng Gym','Thư viện/Phòng làm việc chung/Phòng họp/Business Lounge','Sảnh đón tiếp','Sảnh thang máy','Phòng đa chức năng','Vườn đọc sách trẻ em','Vườn kén','Game Zone','Khu tập Gym','Khu tập Gym cho người lớn tuổi','Coworking Space','Thư viện mở','Góc thư giãn ngắm thành phố','Vườn Yoga','Không gian trình chiếu ngoài trời','Vườn dạo bộ massage chân','Khu Camping gia đình']],
+        ['Trong nhà, tầng 20',['Vườn thiên văn học','Khu vui chơi trẻ em']]],
+ 'lum':[['Ngoài trời The Palma',['Sảnh đón/trả khách','Điểm dừng/đỗ xe cho sảnh private','Điểm dừng/đỗ xe khu thương mại','Lối lên/xuống hầm có mái che','Biển hiệu dự án','Quảng trường','Tiểu cảnh nước','Khu cafe ngoài trời','Băng ghế ngồi thư giãn','Điểm kiểm soát an ninh','Tiểu cảnh thác nước','Khu ghế lười','Lounge thư giãn','Hồ cạn massage chân','Bể bơi trẻ em','Chòi nghỉ gia đình','Khu làm việc có mái che','Ghế tắm nắng','Đường dạo bể bơi','Ốc đảo tắm nắng','Bể bơi người lớn','Bể sục jacuzzi','Bể Spa thư giãn','Khu Sauna','Khu vệ sinh, thay đồ','Sàn tập Yoga']],
+        ['Công viên trung tâm The Foresta',['Lối lên/xuống hầm có mái che','Điểm kiểm soát an ninh','Công viên trượt ván','Công viên chủ đề đại dương','Khu xích đu và ghế ngồi','Khu trò chơi thăng bằng','Khu trò chơi nước','Công viên chủ đề thiên nhiên','Sân thể thao hỗn hợp','Khán đài thể thao','Khu thể thao ngoài trời cho người lớn tuổi','Chòi nghỉ thưởng trà','Vườn thanh khiết','Sân tennis','Sân cầu lông','Sân pickleball','Sân tập thể thao ngoài trời','Sân tập calisthenics','Đường chạy bộ','Mái vòm biểu tượng','Quảng trường sự kiện','Hồ cảnh quan','Cầu cảnh quan','Chòi vọng cảnh','Biển hiệu','Vườn cỏ picnic','Khu bàn ghế picnic','Vườn võng','Đường dạo massage']],
+        ['Trong nhà toà Palma 2 (tầng 1 và tầng 13)',['Sảnh lễ tân','Khu vực hòm thư cư dân','Sảnh thang máy','Sảnh chờ thang máy riêng','Kids club','Teen club','Phòng đa năng','Thư viện','Business lounge','Phòng tập Yoga','Phòng tập múa','Phòng thay đồ / WC','Phòng tập GYM','Bể bơi bốn mùa trong nhà','Bể bơi trẻ em trong nhà']]],
+ 'sen':[['Ngoài trời (bản vẽ ghi 26 tiện ích, in tên 10 mục)',['Cổng chào Senique I & II','Đường dạo bộ','Bể bơi Fjord 50 m','Bể bơi cầu trượt nước','Bể sục Jacuzzi','Vườn BBQ','Vườn thảo mộc','Vùng đất phiêu lưu Fjord','Sân tập gym ngoài trời','Công viên thú cưng']],
+        ['Trong nhà (bản vẽ ghi 34 tiện ích, in tên 11 mục)',['Đại sảnh & lễ tân','Sảnh cư dân','Phòng tập Gym','Phòng tập Yoga','Phòng xông hơi','Phòng tiệc Terra Cotta','Phòng Livestream','Sân Golf 3D','Tầng 20: khu trò chơi dân gian','Tầng 20: góc làm việc SkyLab','Tầng 20: vườn thiền chân mây']]],
+}

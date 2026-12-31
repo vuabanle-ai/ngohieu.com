@@ -87,7 +87,21 @@ data['h3']=dict(s=_s,c=[_cx,_cy],lat=round(_lat,5),tam=[round(math.radians(_lon)
 OP=json.load(open('op-san.json',encoding='utf8'))
 for t in towers:
     o=OP.get(t['c'])
-    if o: t['o3']=dict(v=o['v'],g=o['g']); data['h3']['n'][t['c']]=o['n']
+    if o:
+        for g in o['g']:   # ảnh ốp sàn có nhãn căn (nhan_san.py): mb/nNNN.webp
+            if os.path.exists(os.path.join(os.path.dirname(RA),'mb','n'+g['a'][4:])): g['n']='mb/n'+g['a'][4:]
+        t['o3']=dict(v=o['v'],g=o['g']); data['h3']['n'][t['c']]=o['n']
+# phí dịch vụ (data_info.PHI): từng toà và từng khu
+for k,ds in PHI.items():
+    zones[k]['phi']=[[a,b] for a,b,_ in ds]
+    for t in towers:
+        if t['z']!=k: continue
+        for a,b,c in ds:
+            if (c and t['c'] in c) or (not c and 'phi' not in t): t['phi']=b
+        for a,b,c in ds:
+            if c and t['c'] in c: t['phi']=b
+assert all('phi' in t for t in towers if t['z'] in PHI)
+data['phighi']=PHI_GHI
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):
@@ -107,7 +121,10 @@ def loc(u):
 for t in towers:
     t['img']=[loc(u) for u in t['img']]
     t['si']=[[loc(u)[0],('Shop chân đế '+t['c']) if 'shop-chan-de' in u else 'Mặt bằng tầng 1 (shop chân đế)'] for u in t['si']]
-for z in zones.values(): z['plan']=loc(z['plan'])[0]
+for z in zones.values(): z['plan']=loc(z['plan'])[0] if z['plan'] else None
+for k,v in TI.items(): zones[k]['ti']=v
+# mặt bằng tiện ích từng khu đã nắn về hướng Bắc, đặt đúng chỗ (tien_ich_khu.py): ảnh + khung [x0,y0,x1,y1] mét
+data['tik']=json.load(open('tien-ich-khu.json',encoding='utf8')) if os.path.exists('tien-ich-khu.json') else {}
 for k,z in zones.items(): z['link']=LINK.get(k)
 html=open('template.html',encoding='utf8').read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 # ---- bản đưa lên choduan.com: không ghi tên trang nguồn, nạp các tệp dùng chung của web

@@ -95,8 +95,8 @@ body.t3 .note{display:none}body.t3 #tg{bottom:10px}
   <div class="chips" id="chips" aria-label="Chọn khu"></div>
 </header>
 <div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem toàn khu" title="Xem toàn khu">⤢</button><button id="zbg" aria-label="Đổi nền: mặt bằng, ảnh vệ tinh, sơ đồ" title="Đổi nền" style="font-size:10.5px;line-height:1.1">Nền</button><button id="zrl" class="r3" aria-label="Xoay trái">↺</button><button id="zrr" class="r3" aria-label="Xoay phải">↻</button></div>
-<div class="note" id="note2">Nền: tổng mặt bằng tiện ích Vinhomes Ocean Park (tài liệu chủ đầu tư, minh hoạ) đặt trên ảnh vệ tinh © Esri; hình khối toà © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Số liệu tổng hợp từ nguồn công khai, cập nhật 12/2026, cần đối chiếu tài liệu chủ đầu tư.</div>
-<div class="note" id="note3" hidden>Bản đồ 3D: kéo để xoay, chụm hoặc cuộn để phóng, bấm vào toà để chọn tầng, mặt bằng ốp trên sàn (đặt theo hình toà và mũi tên Bắc trên bản vẽ). Khối toà, chiều cao dựng minh hoạ theo số tầng công bố; ảnh vệ tinh © Esri, hình khối © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
+<div class="note" id="note2">Nền: tổng mặt bằng tiện ích Vinhomes Ocean Park và mặt bằng tiện ích từng phân khu (tài liệu chủ đầu tư, minh hoạ) đặt trên ảnh vệ tinh © Esri; hình khối toà © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Số liệu tổng hợp từ nguồn công khai, cập nhật 12/2026, cần đối chiếu tài liệu chủ đầu tư.</div>
+<div class="note" id="note3" hidden>Bản đồ 3D: kéo để xoay, chụm hoặc cuộn để phóng, bấm vào toà để chọn tầng; mặt bằng ốp trên sàn kèm ô mã căn, diện tích tim tường, thông thuỷ in trên bản vẽ (phóng gần để đọc). Khối toà, chiều cao dựng minh hoạ theo số tầng công bố; ảnh vệ tinh © Esri, hình khối © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
 
 <style>
 .panel{position:fixed;z-index:4;background:var(--pan);box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;flex-direction:column}
@@ -125,6 +125,10 @@ figcaption{font-size:12px;padding:6px 10px;color:var(--mut);display:flex;justify
 figcaption b{color:var(--ink);font-weight:600}
 .imglink{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px;font-weight:600;color:var(--red);text-decoration:none;text-align:center;font-size:13.5px}
 .go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;font-size:14px}
+.phi{width:100%;border-collapse:collapse;font-size:13px;margin:2px 0 4px}.phi th{font-weight:500;color:var(--mut);font-size:11.5px;text-align:right;padding:3px 4px}.phi td{padding:5px 4px;border-top:1px solid color-mix(in srgb,var(--mut) 22%,transparent);text-align:right;white-space:nowrap}.phi th:first-child,.phi td:first-child{text-align:left;white-space:normal}.phi b{color:var(--red)}
+.tig{font-size:13px;line-height:1.5;margin:0 0 8px}.tig b{display:block;font-weight:600}
+.phia{margin-top:8px;font-size:13px}.phia summary{cursor:pointer;color:var(--red);font-weight:600;padding:6px 0}
+#g3 img.op-mb{mix-blend-mode:normal!important;opacity:1!important;clip-path:none!important}
 .src{font-size:12px;color:var(--mut);margin-top:10px}.src a{color:var(--red)}
 .warn{font-size:12.5px;background:light-dark(#fff6df,#3a3016);border-radius:8px;padding:8px 10px;margin:0 0 10px}
 .lb{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.92);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
@@ -213,11 +217,12 @@ svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0016),e.clientX,e.clientY)},{passive:false});
 const dk3=(...a)=>G3&&G3.dk(...a);
 $('#zin').onclick=()=>mode=='3d'?dk3(0,0,.8,0,0):zoomAt(1.5,innerWidth/2,innerHeight/2);$('#zout').onclick=()=>mode=='3d'?dk3(0,0,1.25,0,0):zoomAt(1/1.5,innerWidth/2,innerHeight/2);
-$('#zfit').onclick=()=>mode=='3d'?(G3&&(T3?G3.tang(T3.c,T3.f):G3.nhin(null))):fit(D.box0,16);
+$('#zfit').onclick=()=>mode=='3d'?(G3&&(T3?G3.tang(T3.c,T3.f):(G3.nhin(null),setTimeout(dau3,760)))):fit(D.box0,16);
 $('#zrl').onclick=()=>dk3(.2,0,1,0,0);$('#zrr').onclick=()=>dk3(-.2,0,1,0,0);
 // nền 2D: tổng mặt bằng trên ảnh vệ tinh (mặc định) -> chỉ ảnh vệ tinh -> sơ đồ đường, hồ. Nút ghi tên nền kế tiếp.
 const BG=['tmb','vt','vec'],BGT={tmb:'Mặt<br>bằng',vt:'Vệ<br>tinh',vec:'Sơ<br>đồ'};let bg='tmb';
 function lbBg(){const n3=G3&&G3.them&&G3.them();$('#zbg').innerHTML=mode=='3d'?(n3&&!n3.bat()?BGT.tmb:BGT.vt):BGT[BG[(BG.indexOf(bg)+1)%3]]}
+let tik2=0;function tikVe(){if(tik2||mode=='3d')return;tik2=1;const g=$('#tmb');Object.values(D.tik||{}).forEach(k=>{const i=document.createElementNS('http://www.w3.org/2000/svg','image'),b=k.b;i.setAttribute('href',k.a);i.setAttribute('x',b[0]);i.setAttribute('y',-b[3]);i.setAttribute('width',b[2]-b[0]);i.setAttribute('height',b[3]-b[1]);i.setAttribute('preserveAspectRatio','none');i.addEventListener('error',()=>i.remove());g.appendChild(i)})}
 function setBg(t){bg=BG.includes(t)?t:'tmb';svg.classList.toggle('tmbmode',bg=='tmb');svg.classList.toggle('vtmode',bg=='vt');lbBg();try{localStorage.setItem('ocp1bg',bg)}catch(e){}sat()}
 $('#zbg').onclick=()=>{if(mode=='3d'){const n3=G3&&G3.them&&G3.them();if(n3){n3.doi(!n3.bat());lbBg()}return}setBg(BG[(BG.indexOf(bg)+1)%3])};
 $('#tmbi').addEventListener('error',()=>{if(bg=='tmb')setBg('vt')});
@@ -244,6 +249,7 @@ function sat(){
 }
 // ---------- bản đồ 3D (chỉ trên web): assets/sa-ban-cc.js dựng 66 khối toà trên cùng nền tổng mặt bằng + ảnh vệ tinh ----------
 let g3p=null,C3=null;
+const GOC0=[.417,.706,.572],GOC3=GOC0.slice();   // góc mở đầu bản 3D anh Hiếu chọn 31/12/2026: nhìn từ phía đông nam (VinUni, hồ Ngọc Trai ở gần), các khu chung cư trải ra phía sau
 let tu3=WEB&&location.hash!='#2d'?1:0;   // 1 = trang đang tự mở bản 3D lúc nạp: chưa tải ô vệ tinh của bản 2D
 function nen3({THREE,scene,cam,r,can}){
   C3={THREE,scene,cam,can};   // tổng mặt bằng trải nền cảnh 3D, cùng phép đặt với bản 2D
@@ -252,7 +258,12 @@ function nen3({THREE,scene,cam,r,can}){
   g.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);
   const k=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,depthWrite:false,side:THREE.DoubleSide}));k.position.y=-.2;k.renderOrder=-1.6;k.visible=false;scene.add(k);
   let bat=true;new THREE.TextureLoader().load(T.anh,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());k.material.map=t;k.material.needsUpdate=true;k.visible=bat;can()});
-  return {ve(){},bat:()=>bat,doi(on){bat=!!on;k.visible=bat&&!!k.material.map;can()}};
+  // mặt bằng tiện ích từng phân khu (tien_ich_khu.py) trải lên trên tổng mặt bằng, đúng chỗ từng khu; nạp lần lượt sau khi cảnh đã lên
+  const ks=[];Object.values(D.tik||{}).forEach((q,i)=>{const b=q.b,gg=new THREE.BufferGeometry();
+    gg.setAttribute('position',new THREE.Float32BufferAttribute([b[0]-cx,0,cy-b[3],b[2]-cx,0,cy-b[3],b[2]-cx,0,cy-b[1],b[0]-cx,0,cy-b[1]],3));gg.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));gg.setIndex([0,3,2,0,2,1]);
+    const mk=new THREE.Mesh(gg,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,depthWrite:false,side:THREE.DoubleSide}));mk.position.y=-.14+i*.006;mk.renderOrder=-1.5+i*.004;mk.visible=false;scene.add(mk);ks.push(mk);
+    setTimeout(()=>new THREE.TextureLoader().load(q.a,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());mk.material.map=t;mk.material.needsUpdate=true;mk.visible=bat;can()}),700+i*220)});
+  return {ve(){},bat:()=>bat,doi(on){bat=!!on;k.visible=bat&&!!k.material.map;ks.forEach(x=>x.visible=bat&&!!x.material.map);can()}};
 }
 // lướt bản đồ 3D cho điểm (x, z) vào giữa phần màn hình không bị bảng che, giữ nguyên góc nhìn và mức phóng (G3.dk chỉ rê theo màn hình nên đo trước một bước rê)
 function bay3(x,z){
@@ -280,13 +291,13 @@ function bat3(){
     const cv=p=>{const v=p.map(q=>[+(q[0]-cx).toFixed(1),+(cy-q[1]).toFixed(1)]);if(dt(v)*D.h3.s<0)v.reverse();return v};
     D.towers.forEach(t=>{const o3=t.o3,o=H.toa[t.c]={ten:[t.lb],vien:cv(o3?o3.v:t.p.slice(0,-1)),n:D.h3.n[t.c]};if(D.h3.mt[t.c])o.mt=D.h3.mt[t.c];
       if(!o3)return;   // toà có bản vẽ: mỗi nhóm tầng một ảnh ốp sàn (điểm ảnh -> mét cảnh), tầng khác hình (tầng 1, tầng thượng) có viền riêng
-      o.nhom=o3.g.map(g=>({t:g.t,mb:g.a,o:[],op:{w:g.w,h:g.h,le:.8,m:[g.m[0],g.m[1],g.m[2]-cx,-g.m[3],-g.m[4],cy-g.m[5]]}}));
+      o.nhom=o3.g.map(g=>({t:g.t,mb:g.n||g.a,o:[],op:{w:g.w,h:g.h,le:.8,m:[g.m[0],g.m[1],g.m[2]-cx,-g.m[3],-g.m[4],cy-g.m[5]]}}));
       const vt=o3.g.filter(g=>g.v).map(g=>({t:g.t,p:cv(g.v)}));if(vt.length)o.vienT=vt});
     box.innerHTML='';
-    G3=taoSaBan(box,H,{ten:'Bản đồ 3D chung cư Vinhomes Ocean Park 1: 66 toà trên tổng mặt bằng khu và ảnh vệ tinh',xa:2.4,coChu:2.2,toMauLoai:false,goc:[-.3,.62,.78],
+    G3=taoSaBan(box,H,{ten:'Bản đồ 3D chung cư Vinhomes Ocean Park 1: 66 toà trên tổng mặt bằng khu và ảnh vệ tinh',xa:2.4,coChu:2.2,toMauLoai:false,goc:GOC3,
       vt:[[15,3,-4,6],[17,4,-2,4]],them:nen3,anh:(k,f,nh)=>nh.mb,
       onToa:(k,f)=>{if(!k||!TW[k])return;if(T3&&T3.c==k){if(!T3.f&&f)tang3(f);return}showTower(k)}});
-    lbBg();
+    lbBg();dau3();
   }).catch(e=>{console.warn('3D',e);g3p=null;G3=null;box.innerHTML='<p class="g3m">Máy này chưa chạy được bản đồ 3D. Anh/chị xem bản đồ 2D nhé.</p>';if(tu3)setMode('2d')});
 }
 // ---------- chọn tầng trên bản đồ 3D: toà cắt tại tầng, bản vẽ mặt bằng ốp lên sàn (như sa bàn chung cư của từng dự án) ----------
@@ -300,7 +311,10 @@ function veTg(){
   $('#tcs').textContent=!T3.f?z.name+' · '+n+' tầng':g?g.c:'Chưa có bản vẽ tầng này';$('#tcb').hidden=!g;
   const on=$('#tgl .on');if(on)on.scrollIntoView({block:'nearest'});
 }
-function tang3(f){if(!T3||!G3)return;T3.f=f||null;G3.tang(T3.c,T3.f);veTg();
+// mở tầng: quay camera theo chiều bản vẽ để chữ trong ô nhãn đọc xuôi (sa-ban-cc.js đọc mảng GOC3 mỗi lần bay); thoát thì về góc chung
+function huong3(g){if(!g){GOC3[0]=GOC0[0];GOC3[2]=GOC0[2];return}const l=Math.hypot(g.m[1],g.m[4])||1,k=Math.hypot(GOC0[0],GOC0[2]);GOC3[0]=g.m[1]/l*k;GOC3[2]=-g.m[4]/l*k}
+function tang3(f){if(!T3||!G3)return;T3.f=f||null;{const t0=TW[T3.c];huong3(nhom3(t0,T3.f)||t0.o3.g[0])}G3.tang(T3.c,T3.f);veTg();
+  if(T3.f&&nhom3(TW[T3.c],T3.f)){const c=T3.c,f0=T3.f;if(innerWidth>700)setTimeout(()=>{if(T3&&T3.c==c&&T3.f==f0)G3.dk(0,0,.8)},760)}
   // cả toà: lùi ra theo bề ngang toà để thấy trọn khối (toà dạng tấm dài 100 m)
   if(!T3.f){const t=TW[T3.c],c=T3.c,r=Math.max(...t.p.map(q=>Math.hypot(q[0]-t.m[0],q[1]-t.m[1]))),k=Math.max(1.15,r/34);setTimeout(()=>{if(T3&&T3.c==c&&!T3.f)G3.dk(0,-.12,k)},760)}}
 function vaoToa(c){
@@ -308,7 +322,7 @@ function vaoToa(c){
   $('#tg').classList.add('on');$('#tc').classList.add('on');document.body.classList.add('t3');
   const g0=t.o3.g[0].t;tang3(g0[Math.floor(g0.length/2)]);   // mở sẵn một tầng điển hình ở giữa toà
 }
-function roi3(lang){if(!T3)return;T3=null;document.body.classList.remove('t3');$('#tg').classList.remove('on');$('#tc').classList.remove('on');if(G3&&!lang)G3.tang(null)}
+function roi3(lang){if(!T3)return;T3=null;huong3(null);document.body.classList.remove('t3');$('#tg').classList.remove('on');$('#tc').classList.remove('on');if(G3&&!lang){G3.tang(null);setTimeout(dau3,760)}}
 $('#tgl').onclick=e=>{const b=e.target.closest('button');if(b)tang3(+b.dataset.f)};
 $('#tgca').onclick=()=>tang3(null);
 $('#tcx').onclick=()=>{roi3();closePanel()};
@@ -318,7 +332,7 @@ function setMode(m){
   if(m!='3d')tu3=0;mode=m=='3d'?'3d':'2d';if(mode!='3d'&&T3){roi3(1);if(G3)G3.tang(null)}document.body.classList.toggle('m3',mode=='3d');$('#g3').hidden=mode!='3d';$('#note2').hidden=mode=='3d';$('#note3').hidden=mode!='3d';
   document.querySelectorAll('#mode button').forEach(b=>{const on=b.dataset.m==mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   try{history.replaceState(null,'',mode=='2d'?'#2d':location.pathname+location.search)}catch(e){}
-  if(mode=='3d')bat3().then(()=>{dispatchEvent(new Event('resize'));lbBg();if(G3&&sel&&sel.c)showTower(sel.c)});else{lbBg();sat();if(sel&&sel.c)showTower(sel.c);else if(sel)showZone(sel.z)}
+  if(mode=='3d')bat3().then(()=>{dispatchEvent(new Event('resize'));lbBg();if(G3&&sel&&sel.c)showTower(sel.c)});else{lbBg();tikVe();sat();if(sel&&sel.c)showTower(sel.c);else if(sel)showZone(sel.z)}
 }
 $('#mode').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!=mode)setMode(b.dataset.m)};
 if(WEB)$('#mode').hidden=false;
@@ -343,12 +357,25 @@ function mark(zone,code){
   zls.forEach(g=>g.classList.toggle('hide',g.dataset.z==zone));
   document.querySelectorAll('#chips button').forEach(b=>{const on=b.dataset.z==zone;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
 }
+// khung nhìn mở đầu / "Xem toàn khu" của bản 3D: sa-ban-cc.js bay về tâm các toà, trang vào gần thêm và rê cho khu Masteri Waterfront vào giữa như góc anh Hiếu chọn
+function dau3(){if(!G3||T3)return;const hep=innerWidth<700;G3.dk(0,0,hep?.78:.9);bay3(hep?60:482,hep?-120:249)}   // điện thoại dọc: đưa cụm chung cư vào giữa màn hình hẹp
 function bbox(list){let b=[1e9,1e9,-1e9,-1e9];list.forEach(t=>t.p.forEach(q=>{b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]);b[3]=Math.max(b[3],q[1])}));return b}
+const vnd=n=>Math.round(n).toLocaleString('vi-VN');
+function phiKhu(k){   // phí dịch vụ của khu + bảng cả Ocean Park 1 (xếp từ thấp đến cao)
+  const z=D.zones[k],dau='<tr><th>Toà</th><th>đ/m²/tháng</th><th>Căn 50 m²</th><th>Căn 70 m²</th></tr>',dong=(a,p)=>`<tr><td>${esc(a)}</td><td><b>${vnd(p)}</b></td><td>${vnd(p*50)}</td><td>${vnd(p*70)}</td></tr>`;
+  const ca=[];Object.values(D.zones).forEach(x=>(x.phi||[]).forEach(p=>ca.push([x.short+' · '+p[0],p[1]])));ca.sort((a,b)=>a[1]-b[1]);
+  let h='<h3>Phí dịch vụ</h3>';
+  h+=z.phi?`<table class="phi">${dau}${z.phi.map(p=>dong(p[0],p[1])).join('')}</table>`:'<p class="src" style="margin-top:0">Chưa có số liệu phí dịch vụ của khu này.</p>';
+  h+=`<p class="src" style="margin-top:4px">${esc(D.phighi)} Cột căn 50, 70 m² là phí ước tính mỗi tháng.</p>`;
+  h+=`<details class="phia"><summary>Bảng phí dịch vụ cả Ocean Park 1</summary><table class="phi">${dau}${ca.map(p=>dong(p[0],p[1])).join('')}</table></details>`;
+  return h}
 function showZone(k){
   const z=D.zones[k],ts=D.towers.filter(t=>t.z==k);sel={z:k};
   let h=`<span class="st">${esc(z.status)}</span>`;
   if(z.ill)h+=`<p class="warn">Ranh lô đất lấy theo bản đồ; hình và vị trí từng toà bên trong lô là minh hoạ, chưa theo bản vẽ chính thức.</p>`;
   h+='<dl>'+z.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+'</dl>';
+  if(z.ti)h+=`<h3>Tiện ích theo mặt bằng chủ đầu tư</h3>`+z.ti.map(g=>`<p class="tig"><b>${esc(g[0])} (${g[1].length})</b>${g[1].map(esc).join(' · ')}</p>`).join('');
+  h+=phiKhu(k);
   h+=`<h3>Các toà (${ts.length}) · bấm để xem mặt bằng</h3><div class="tws">`+ts.map(t=>`<button data-c="${esc(t.c)}">${esc(t.c)}${t.f?`<small>${esc(t.f)} tầng${t.u?' · '+esc(t.u)+' căn':''}</small>`:''}</button>`).join('')+'</div>';
   if(z.plan)h+=`<h3>Mặt bằng tổng thể khu</h3>`+fig(z.plan,'Mặt bằng '+z.name);
   if(z.link)h+=`<a class="go" href="${esc(z.link[0])}">${esc(z.link[1])} →</a>`;
@@ -365,6 +392,7 @@ function showTower(c,tin){
   if(t.f)rows.push(['Số tầng',t.f+' tầng'+(t.b?' · '+t.b+' tầng hầm':'')]);
   if(t.u)rows.push(['Số căn',t.u+' căn']);if(t.pf)rows.push(['Mật độ',t.pf+' căn mỗi sàn']);
   if(t.l)rows.push(['Thang máy',t.l]);rows.push(['Bàn giao',t.h||z.facts.find(f=>f[0]=='Bàn giao')?.[1]||z.status]);
+  if(t.phi)rows.push(['Phí dịch vụ',vnd(t.phi)+' đ/m²/tháng, đã gồm VAT và phí khu đô thị · căn 70 m² khoảng '+vnd(t.phi*70)+' đ/tháng']);
   if(t.sh)rows.push(['Shop chân đế',t.sh]);
   let h='';
   if(mode=='3d'&&z.link)h+=`<a class="go" style="margin:0 0 12px" href="${esc(z.link[0])}">Mặt bằng tầng 3D: ${esc(z.link[1].replace(/^Mở /,'mở '))} →</a>`;
@@ -392,7 +420,7 @@ addEventListener('resize',()=>{if(!sel)fitNow()});
 function fitNow(){const a=avail(),b=D.box0,k=Math.min((a.r-a.l-24)/(b[2]-b[0]),(a.b-a.t-24)/(b[3]-b[1]));V={k,x:(a.l+a.r)/2-(b[0]+b[2])/2*k,y:(a.t+a.b)/2+(b[1]+b[3])/2*k};apply()}
 fitNow();
 // mở trang là vào bản 3D (anh Hiếu yêu cầu 31/12/2026); bản 2D: nút 2D hoặc link …/chung-cu/#2d. Máy không chạy được 3D thì tự về 2D
-if(tu3)setMode('3d');
+if(tu3)setMode('3d');else tikVe();
 </script>
 </body>
 </html>
