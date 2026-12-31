@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:03 31/12/2026",
+ "updated": "09:07 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1071,11 +1071,22 @@
    "huong": "Tây Nam"
   },
   "HT3-02": {
-   "src": "PHUGIA",
+   "src": "MAYHOMES",
    "loai": "Liền kề",
    "dt": 101.2,
    "dtxd": 346.3,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "ĐN",
+   "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT3-03": {
    "src": "PHUGIA",
