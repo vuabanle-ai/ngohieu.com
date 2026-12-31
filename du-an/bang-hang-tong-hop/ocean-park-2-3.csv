@@ -1,22 +1,21 @@
 Mã căn,Tình trạng,Loại căn,Phân khu / Tòa,Diện tích (m²),DTXD (m²),TCBG,Hướng,Giá (đ),Quỹ hàng đại lý,Ghi chú,Đã bán từ ngày
+AD10-36,Còn hàng,BT Đơn lập,,182.56,325.4,Thô,Tây Nam,30776260110,VSR,,
 AD12-36,Còn hàng,Biệt thự đơn lập,,182.56,325.4,Bàn giao thô,TN - TB,30995331767,VHS,,
 AD6-12,Còn hàng,Shophouse,,140.0,378.4,Thô,,20118058630,SSM,,
 AD6-14,Còn hàng,Shophouse,,140,378.4,Thô,ĐB-TN,19907311930,"MD Land, Newstarland","Độc quyền MD Land, Newstarland",
 AD6-28,Còn hàng,Shophouse,,140.0,378.4,Thô,TN-ĐB,,"Tân Hương Phát, VSL",Độc quyền Tân Hương Phát,
 AD6-70,Còn hàng,Shophouse,,140.0,378.4,Thô,TN,19837000000,Novasky,,
 AD6-88,Còn hàng,Shophouse,,140.0,378.4,Thô,,20047809617,Phúc Lộc,,
-AD7-36,Còn hàng,AD7-36,,,325.4,Biệt thự đơn lập - GÓC,Thô,,5S,,
-AD9-36,Còn hàng,Biệt thự đơn lập,,182.56,325.4,Thô,TN-TB,30776000000,"5S, Novasky, VSL",,
 BX-206,Còn hàng,Shophouse,,170.0,451.7,Thô không thang,ĐB,28921559155,"Novasky, VHS",,
 CX3-145,Còn hàng,,,210.0,377.7,GÓC thô,,,VHS,,
 HA3-02,Còn hàng,,,368.6,413.1,Thô,,,VSL,,
 KĐ-13,Còn hàng,,,150.0,,HT 2 tầng cơ bản,,,VHS,,
-KĐ-272,Còn hàng,SH,,75,311.6,Thô,Đông-Bắc,15930708915,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+KĐ-272,Còn hàng,SH,,75,311.6,Thô có thang,Đông-Bắc,15930708915,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 KĐ-308,Còn hàng,Shophouse,,155.5,484.5,Thô,ĐB-ĐN,31272000000,Novasky,,
-KĐ-53,Còn hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24096814507,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+KĐ-53,Còn hàng,BTSL Shop,,150,355.9,Thô không thang,Tây-Nam,24096814507,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 KĐ-75,Còn hàng,Biệt thự song lập - Shop,,150.0,355.9,Thô ko thang,TN,28451000000,Novasky,,
 KĐ2-12,Còn hàng,Biệt thự song lập - Shop,,209.5,456,Thô có thang,,37260159646,"SSM, Đất Việt",,
-KĐ5-118,Còn hàng,SH Xẻ Khe,,108,317.5,Hoàn thiện,Đông-Bắc,21618050259,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+KĐ5-118,Còn hàng,SH Xẻ Khe,,108,317.5,Hoàn thiện,Đông-Bắc,21618050259,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 KĐ5-131,Còn hàng,Shophouse,,84.0,316.6,Hoàn thiện,TN,19904817063,"5S, VSL",Độc quyền 5S,
 KĐ5-141,Còn hàng,Shophouse,,84.0,323.9,Hoàn thiện,TN,19472802589,5S,Độc quyền 5S,
 KĐ5-45,Còn hàng,Shophouse,,84.0,316.6,Hoàn thiện,Tây Nam,18734662731,Home Plus,,
@@ -24,7 +23,7 @@ KĐ5-60,Còn hàng,Shophouse,,84,316.6,Bàn giao hoàn thiện,,18650469874,VHS,
 KĐ5-72,Còn hàng,Shophouse,,84.0,316.6,Hoàn thiện,ĐB,18779000000,Novasky,,
 KĐ5-75,Còn hàng,Shophouse,,84,323.9,Bàn giao hoàn thiện,Tây Nam,19044946970,VHS,,
 KĐ5-76,Còn hàng,Shophouse,,84.0,323.9,Hoàn thiện,,18925567236,VHS,,
-KĐ5-83,Còn hàng,SH,,84,316.6,Hoàn Thiện,,19320354179,SSM,Độc quyền SSM,
+KĐ5-83,Còn hàng,SH,,84,316.6,Hoàn thiện,,19320354179,SSM,Độc quyền SSM,
 KĐ6-103,Còn hàng,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,Tây Nam,,Tân Thời Đại,Độc quyền Tân Thời Đại,
 KĐ6-111,Còn hàng,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,Tây-Nam,24558032542,Mayhomes,,
 KĐ6-113,Còn hàng,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,Tây Nam,,"Mayhomes, Tân Thời Đại",Độc quyền Tân Thời Đại,
@@ -43,7 +42,7 @@ KĐ7-108,Còn hàng,Biệt thự song lập - Shop,,150.0,355.9,Thô không than
 KĐ7-109,Còn hàng,BTSL - Shop,,153,351.1,Thô,ĐB-TN,29360348434,MD Land,Độc quyền MD Land,
 KĐ7-111,Còn hàng,VBCN,,153.0,351.1,Thô không thang,,,VSL,,
 KĐ7-115,Còn hàng,VBCN,,153.0,351.1,Thô không thang,,,VSL,,
-KĐ7-66,Còn hàng,BTSL Shop,,150,355.9,Thô,,24863886141,SSM,Độc quyền SSM,
+KĐ7-66,Còn hàng,BTSL Shop,,150,355.9,Thô không thang,,24863886141,SSM,Độc quyền SSM,
 KĐ7-67,Còn hàng,Song lập,,,351.1,Thô,ĐB-TN,30429094466,MICC,,
 KĐ7-70,Còn hàng,Biệt thự song lập - Shop,,150.0,356.0,Thô không thang,Đông Bắc,25717057595,Home Plus,,
 KĐ7-71,Còn hàng,BTSL Shop,,153,351.1,Thô,,31497840672,"SSM, VHS",Độc quyền SSM,
@@ -63,12 +62,10 @@ NT1-02,Còn hàng,Biệt thự song lập,,160.0,377.0,Thô xây trong 1 năm,Đ
 NT1-03,Còn hàng,Biệt thự song lập,,160.0,377.0,Thô xây trong 1 năm,Đông Bắc,39018577717,Home Plus,,
 NT1-108,Còn hàng,Biệt thự song lập,,140.1,338.4,Thô không thang,,33763290072,SSM,,
 NT1-127,Còn hàng,VBCN,,160.0,377.1,Thô không thang,,,VSL,,
-NT1-130,Còn hàng,NT1-130,,,377.1,Biệt thự song lập,Thô không thang,,5S,,
 NT1-131,Còn hàng,Biệt thự song lập,,164.2,377.1,Thô không thang,TB,39599215362,5S,Độc quyền 5S,
 NT1-138,Còn hàng,Biệt thự song lập,,168.6,377.1,Thô không thang,,42263930229,SSM,,
 NT1-150,Còn hàng,Biệt thự song lập,,160.0,377.1,Thô không thang,,,Phúc Lộc,,
 NT1-16,Còn hàng,VBCN,,168.6,377.1,Thô xây giãn xây 12T,,,VSL,,
-NT1-160,Còn hàng,NT1-160,,,472.5,Biệt thự đơn lập,Thô có thang,,5S,,
 NT1-17,Còn hàng,VBCN,,168.6,377.1,Thô xây giãn xây 12T,,,VSL,,
 NT1-18,Còn hàng,Biệt thự song lập,,168.6,377.1,Thô xây trong 1 năm,Đông - Bắc,39981631882,Mayhomes,,
 NT1-28,Còn hàng,BTSL,,168.6,,Giãn xây 12T,ĐB,,Tân Hương Phát,Độc quyền Tân Hương Phát,
@@ -79,7 +76,6 @@ NT1-62,Còn hàng,Biệt thự song lập,,140.0,338.4,Thô,TN,33030985136,"5S, 
 NT1-64,Còn hàng,VBCN,,140.0,338.4,Thô,,,VSL,,
 NT1-66,Còn hàng,BTSL,,140,338.4,Thô,ĐB-TN,33447689284,MD Land,Độc quyền MD Land,
 NT1-68,Còn hàng,Song lập,,,338.4,Thô có thang,TN,33447689284,MICC,,
-NT1-69,Còn hàng,Biệt thự song lập,,140.0,338.4,Thô,Thô,33030890149,"5S, VHS",,
 NT1-71,Còn hàng,Biệt thự Song lập,,140,338.4,Bàn giao thô,,33030890149,VHS,,
 NT1-72,Còn hàng,Biệt thự Song lập,,140,338.4,Bàn giao thô,Đông Bắc,33030890149,"VHS, VSL",,
 NT1-74,Còn hàng,Biệt thự song lập,,140.0,338.4,Thô,,32716184829,Queen Land,,
@@ -88,8 +84,7 @@ NT1-76,Còn hàng,Biệt thự song lập,,140.0,338.4,Thô,,33805697421,VHS,,
 NT1-77,Còn hàng,Biệt thự song lập,,140.0,338.4,Thô,,34307338422,VHS,,
 NT1-87,Còn hàng,VBCN,,140.0,338.4,Thô không thang,,,VSL,,
 NT10-02,Còn hàng,,,295.8,387.5,Thô,,,VSL,,
-NT2-01,Còn hàng,NT2-01,,,472.5,Biệt thự đơn lập,Thô không thang,,5S,,
-NT2-03,Còn hàng,SH,,160,377.1,Hoàn Thiện,,37222137221,"SSM, VSL",Độc quyền SSM,
+NT2-03,Còn hàng,SH,,160,377.1,Thô không thang,,37222137221,"SSM, VSL",Độc quyền SSM,
 NT2-100,Còn hàng,Biệt thự song lập,,168.8,377,Thô,,37993612505,"SSM, Đất Việt",,
 NT2-101,Còn hàng,VBCN,,168.8,377.1,Thô,,,VSL,,
 NT2-103,Còn hàng,Biệt thự song lập,,,377,Thô,,37993612505,Đất Việt,,
@@ -102,7 +97,7 @@ NT2-112,Còn hàng,Biệt thự song lập,,160.0,377.1,Thô,ĐB,36692967152,"5S
 NT2-113,Còn hàng,BTSL,,160,377.1,Thô có thang,TB-ĐN,36692967152,MD Land,Độc quyền MD Land,
 NT2-118,Còn hàng,VBCN,,160.0,377.1,Thô,,,VSL,,
 NT2-119,Còn hàng,VBCN,,160.0,377.1,Thô,,,VSL,,
-NT2-12,Còn hàng,SH,,168.8,377.1,Hoàn Thiện,,39999415799,SSM,Độc quyền SSM,
+NT2-12,Còn hàng,SH,,168.8,377.1,Thô không thang,,39999415799,SSM,Độc quyền SSM,
 NT2-28,Còn hàng,VBCN,,248.8,391.9,Thô không thang,,,VSL,,
 NT2-33,Còn hàng,Biệt thự đơn lập,,253.7,375.0,Thô không thang,,61042791109,SSM,,
 NT2-56,Còn hàng,BTSL,,140,338.4,Thô không thang,ĐB-TN,31834349283,MD Land,Độc quyền MD Land,
@@ -129,12 +124,10 @@ NT3-33,Còn hàng,Biệt thự song lập,,173.8,377.1,Thô xây trong 1 năm,,3
 NT3-58,Còn hàng,Biệt thự đơn lập,,341.1,463.6,Thô không thang,,82801814731,SSM,,
 PB-114,Còn hàng,Shophouse,,100.0,,Thô,ĐB-TN,,Tân Hương Phát,Độc quyền Tân Hương Phát,
 PB-122,Còn hàng,Shophouse,,155,466.1,Bàn giao thô,Tây Nam,39455335916,VHS,,
-PB-160,Còn hàng,Shophouse,,155.0,466.1,Thô,Tây Nam,39897092305,"5S, Mayhomes",,
 PB-80,Còn hàng,Shophouse,,155,466.1,Bàn giao thô,Tây Bắc,39455335916,VHS,,
 PB-82,Còn hàng,Shophouse,,155.0,466.1,Thô,TN- ĐN-ĐB,39455000000,Novasky,,
 PB10-01,Còn hàng,Liền kề,,113.9,400.2,,TB-ĐB,,Novasky,,
 PB10-19,Còn hàng,Liền kề,,104.0,294.0,Hoàn thiện,TB,18982724163,"Bighomes, Novasky",,
-PB11-01,Còn hàng,PB11-01,,,400.5,Liền kề - GÓC,Hoàn thiện,,5S,,
 PB11-14,Còn hàng,Liền kề,,,336.2,Hoàn thiện,,20628657980,MICC,,
 PB11-35,Còn hàng,Liền kề,,139.88,494.1,Hoàn thiện,TB-TN,34739000000,Novasky,,
 PB11-44,Còn hàng,Liền kề,,135.8,490.1,,ĐN-TN,,Novasky,,
@@ -142,14 +135,14 @@ PB12-02,Còn hàng,Liền kề,,135.7,490.1,,ĐN-ĐB,,Novasky,,
 PB12-44,Còn hàng,Liền kề,,135.7,489.5,,ĐN-TN,34681879387,"Bighomes, Novasky",,
 PB19-17,Còn hàng,Shophouse,,122.5,347.7,Thô,,24088598384,Newstarland,Độc quyền Newstarland,
 PB19-60,Còn hàng,Shophouse,,174.5,618.7,Thô,,47195215566,Newstarland,Độc quyền Newstarland,
-SB-01,Còn hàng,Shophouse,,166.1,434.4,Thô có thang,ĐB-TN,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+SB-01,Còn hàng,Shophouse,,166.1,434.4,Thô có thang,ĐB-TN,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 SB-172,Còn hàng,Biệt thự đơn lập - Shop,,378.0,477.0,Thô,Đông Bắc,79145540272,"Home Plus, VHS",,
 SB-174,Còn hàng,Biệt thự đơn lập - Shop,,428,477.4,Bàn giao thô - có thang,,90389649840,VHS,,
 SB-220,Còn hàng,Biệt thự đơn lập - Shop,,428.0,477.4,Thô có thang,,90389681162,VHS,,
-SB-25,Còn hàng,SH,,159.3,427.2,Thô có thang,Tây-Nam Đông-Bắc,25226333461,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
-SB-273,Còn hàng,SH,,154.7,425.3,Thô có thang,Tây-Nam Đông-Bắc,25007193634,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+SB-25,Còn hàng,SH,,159.3,427.2,Thô có thang,Tây-Nam Đông-Bắc,25226333461,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+SB-273,Còn hàng,SH,,154.7,425.3,Thô có thang,Tây-Nam Đông-Bắc,25007193634,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 SB-291,Còn hàng,Shophouse,,154.7,425.3,Thô có thang,,25009432580,SSM,,
-SB-41,Còn hàng,SH,,145.6,427.2,Thô có thang,Tây-Nam Đông-Bắc,23445683980,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+SB-41,Còn hàng,SH,,145.6,427.2,Thô có thang,Tây-Nam Đông-Bắc,23445683980,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 SB-51,Còn hàng,,,192.1,434.4,Thô,,,VSL,,
 SB11-29,Còn hàng,,,255.4,292.3,Hoàn thiện,,,VSL,,
 SB18-25,Còn hàng,,,285.0,443.7,Thô,,,VSL,,
@@ -175,15 +168,15 @@ SH24-42,Còn hàng,Shophouse,,120.0,448.5,Thô ko thang,TN,27391000000,Novasky,,
 SH4-62,Còn hàng,Hoàn thiện full 5 tầng,,102.0,377.7,HT full 5 tầng,,,VHS,,
 SH7-31,Còn hàng,Hoàn thiện full 2 tầng,,90,362.4,HT 2 tầng Full đồ,,,VHS,,
 SH7-57,Còn hàng,Hoàn thiện full 2 tầng,,90,362.4,HT 2 tầng cơ bản,,,VHS,,
-TĐ6-02,Còn hàng,Liền kề,,126.09,441.0,Hoàn thiện,,,SSM,Độc quyền SSM,
+TĐ6-02,Còn hàng,LK,,126.09,441,Hoàn thiện,,31341152858,SSM,Độc quyền SSM,
 VT-26,Còn hàng,,,,,,Đông Nam,12000000000,5S,,
 VT3-01,Còn hàng,Biệt thự song lập,,278.52,449.2,Thô,Đông Nam,51028295991,Mayhomes,,
 VT6-01,Còn hàng,BTSL,,278.8,,Thô,ĐB-TB,,Tân Hương Phát,Độc quyền Tân Hương Phát,
 VT6-17,Còn hàng,,,136,254.6,Thô,,,VHS,,
 VT6-18,Còn hàng,,,136,254.6,Thô,,,VHS,,
-VTĐ-05,Còn hàng,Liền kề,,75.0,277.7,Thô,,,SSM,Độc quyền SSM,
+VTĐ-05,Còn hàng,LK,,75,277.7,Thô,,18227097920,SSM,Độc quyền SSM,
 VTĐ-06,Còn hàng,VBCN,,75.0,277.7,Thô,,,VSL,,
-VTĐ-07,Còn hàng,Liền kề,,100.0,275.9,Thô,,,SSM,Độc quyền SSM,
+VTĐ-07,Còn hàng,LK,,100,275.9,Thô,,21865492943,SSM,Độc quyền SSM,
 VTĐ-09,Còn hàng,Liền kề,,75,279.6,Thô,ĐB,18288878037,"MICC, VHS",,
 VTĐ-10,Còn hàng,Liền kề,,75.0,279.6,Thô,ĐB,18245882267,"MICC, VHS",,
 VTĐ-11,Còn hàng,Liền kề,,75,277.7,Thô,ĐB,18227097920,"MD Land, VSL",Độc quyền MD Land,
@@ -192,11 +185,12 @@ VTĐ-16,Còn hàng,Liền kề,,75,277.7,Bàn giao thô,Đông Bắc,18227097920
 VTĐ-19,Còn hàng,Liền kề,,75.0,279.6,Thô,Đông Bắc,18247641718,Mayhomes,,
 VTĐ-20,Còn hàng,VBCN,,75.0,277.7,Thô,,,VSL,,
 VTĐ-21,Còn hàng,Liền kề,,75.0,277.7,Thô,Đông Bắc,18228855707,Mayhomes,,
+VTĐ-27,Còn hàng,Liền kề,,75.0,280.1,Thô,Đông Bắc,18161159920,VSR,,
 VTĐ-28,Còn hàng,Liền kề,,75.0,279.6,Thô,Đông Bắc,18156258256,Mayhomes,,
 VTĐ-43,Còn hàng,VBCN,,75.0,277.7,Thô,,,VSL,,
-VTĐ-73,Còn hàng,Liền kề,,75.0,277.7,Thô,Đông Bắc,,"SSM, Tân Thời Đại","Độc quyền SSM, Tân Thời Đại",
+VTĐ-49,Còn hàng,Liền kề,,75.0,277.7,Thô,Đông Bắc,18100000000,VSR,,
+VTĐ-73,Còn hàng,LK,,75,277.7,Thô,Đông Bắc,18137568125,"SSM, Tân Thời Đại","Độc quyền SSM, Tân Thời Đại",
 VTĐ-74,Còn hàng,Liền kề,,100.0,342.0,Thô,ĐÔNG BẮC-TÂY BẮC,25729393046,Home Plus,,
-VTĐ5-01,Còn hàng,VTĐ5-01,,,431.1,Biệt thự song lập - GÓC,Thô,,5S,,
 VTĐ5-32,Còn hàng,Biệt thự Shop,,153,324.2,Bàn giao thô,Tây Bắc,25675298448,VHS,,
 VTĐ5-33,Còn hàng,Biệt thự Song lập,,153,324.2,Bàn giao thô,Tây Bắc,25892724780,VHS,,
 VTĐ7-64,Còn hàng,,,,237.4,,Đông Nam,20000000000,5S,,
@@ -204,17 +198,11 @@ VTĐ8-04,Còn hàng,Shophouse,,96.0,383.4,Thô,Đông Nam,25287656070,Mayhomes,,
 VTĐ8-09,Còn hàng,Shophouse,,128.0,379.4,Thô,ĐN,30807000000,Novasky,,
 VTĐ8-16,Còn hàng,Shophouse,,128.0,379.0,THÔ,Đông Nam,30694299694,Home Plus,,
 VTĐ8-30,Còn hàng,Shophouse,,128.0,379.4,Thô,ĐN,30730000000,Novasky,,
-VX1-02,Còn hàng,VX1-02,,,399.5,Biệt thự đơn lập- GÓC,Thô,,5S,,
-VX1-04,Còn hàng,VX1-04,,,399.5,Đơn lập,Thô,,5S,,
-VX1-07,Còn hàng,BT SL,,126,249.4,Thô,Thô,24284512036,"5S, SSM",Độc quyền SSM,
 VX1-09,Còn hàng,Biệt thự song lập,,126.0,249.4,Thô,TB,22823890762,"5S, VHS",Độc quyền 5S,
 VX1-11,Còn hàng,BTSL,,126,249.4,Thô,TB,22091534346,"MD Land, VHS",Độc quyền MD Land,
-VX1-12,Còn hàng,VX1-12,,,399.5,Biệt thự đơn lập,Thô,,5S,,
 VX1-13,Còn hàng,Biệt thự Song lập,,126.0,249.4,Bàn giao thô,Tây Bắc,21847870179,VHS,,
 VX1-15,Còn hàng,Biệt thự song lập,,126.0,249.4,Thô,TB,22091534346,5S,Độc quyền 5S,
 VX1-21,Còn hàng,Song lập,,126.0,249.4,Thô,,22091534346,Phúc Lộc,,
-VX1-29,Còn hàng,VX1-29,,,433.3,Biệt thự đơn lập - GÓC,Thô,,5S,,
-VX1-38,Còn hàng,VX1-38,,,399.5,Biệt thự đơn lập,Thô,,5S,,
 VX1-41,Còn hàng,Biệt thự song lập,,126.0,249.4,Thô,,22253977123,VHS,,
 VX1-43,Còn hàng,Biệt thự song lập,,126.0,249.0,,Tây Bắc,22253977123,Home Plus,,
 VX1-65,Còn hàng,Song lập,,126.0,249.4,Thô,Tây Bắc,22253977123,"Phúc Lộc, VHS",,
@@ -226,22 +214,21 @@ VX2-06,Còn hàng,Biệt thự đơn lập,,277.13,431.6,Thô,Tây Nam,604354410
 VX2-119,Còn hàng,Liền kề,,144.0,405.5,Thô,TB,25215322369,5S,Độc quyền 5S,
 VX2-17,Còn hàng,Liền kề- Xẻ khe,,126.0,339.1,,Tây Bắc,21129148528,Home Plus,,
 VX2-19,Còn hàng,Liền kề,,126.0,340.4,Thô,Tây Bắc,21144749709,"Mayhomes, SSM",,
-VX2-20,Còn hàng,VX2-20,,,294.5,Biệt thự song lập,Thô,,5S,,
 VX2-24,Còn hàng,Biệt thự Song lập,,144.0,294.5,Bàn giao thô,Đông Nam,23962996815,VHS,,
-VX2-25,Còn hàng,LK,,90,358.9,Thô,Tây Bắc,17239050321,"Bighomes, Mayhomes, Phúc Lộc, Queen Land, SSM, VHS, Đất Việt",Độc quyền SSM,
+VX2-25,Còn hàng,LK,,90,358.9,Thô,Tây Bắc,17239050321,"Bighomes, Mayhomes, Newstarland, Phúc Lộc, Queen Land, SSM, Tân Thời Đại, VHS, VSR, Đất Việt","Độc quyền Newstarland, SSM",
 VX2-26,Còn hàng,BTSL,,144,294.5,Thô,ĐN,23962996815,"5S, MD Land","Độc quyền 5S, MD Land",
 VX2-32,Còn hàng,Song lập,,144.0,294.5,Thô,Đông Nam,23962996815,"Phúc Lộc, VHS",,
 VX2-36,Còn hàng,Biệt thự song lập,,144.0,294.5,Thô,ĐN,22411755839,"Novasky, VHS",,
 VX2-37,Còn hàng,Liền kề,,126,340.4,Thô,TB,21144749709,"MD Land, Mayhomes",Độc quyền MD Land,
 VX2-48,Còn hàng,Biệt thự song lập,,144.0,294.5,,Đông Nam,24520224060,Home Plus,,
 VX2-54,Còn hàng,Biệt thự song lập,,144.0,295.0,,Đông Nam,23962996815,Home Plus,,
-VX2-59,Còn hàng,LK,,90,358.9,Thô,Tây Bắc,17976819453,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+VX2-59,Còn hàng,LK,,90,358.9,Thô,Tây Bắc,17976819453,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 VX2-64,Còn hàng,Biệt thự song lập,,144.0,294.5,Thô,Đông Nam,23684133792,Mayhomes,,
 VX2-70,Còn hàng,Biệt thự song lập,,144.0,294.5,Thô,Đông Nam,23684133792,Mayhomes,,
 VX2-72,Còn hàng,Biệt thự song lập,,144.0,295.0,,Đông Nam,23684133792,Home Plus,,
 VX2-73,Còn hàng,VBCN,,144.0,405.5,Thô,,,VSL,,
 VX2-74,Còn hàng,BTSL,,144,294.5,Thô,ĐN,23684133792,MD Land,Độc quyền MD Land,
-VX2-75,Còn hàng,Liền kề,,144.0,405.5,Thô,,24034544927,SSM,,
+VX2-75,Còn hàng,Liền kề,,144.0,405.5,Thô,Tây Bắc,24034544927,"SSM, VSR",,
 VX3-105,Còn hàng,Liền kề,,90.0,358.9,Thô,,11500000000,Newstarland,Độc quyền Newstarland,
 VX3-28,Còn hàng,Biệt thự song lập,,144.0,294.5,,Đông Nam,24334551789,Home Plus,,
 VX3-30,Còn hàng,Biệt thự song lập,,144.0,295.0,,Đông Nam,23777347927,Home Plus,,
@@ -282,21 +269,17 @@ VX5-54,Còn hàng,VBCN,,144.0,294.5,Thô,,,VSL,,
 VX5-60,Còn hàng,BT SL,,144,294.5,Thô,,24615869862,SSM,Độc quyền SSM,
 VX8-02,Còn hàng,BT ĐL,,240,399.5,Thô,,58571732738,SSM,Độc quyền SSM,
 VX8-04,Còn hàng,BT SL,,240,399.5,Thô,,56721734993,SSM,Độc quyền SSM,
-ĐD-01,Còn hàng,Liền kề,,132.0,442.1,Thô có thang,,23675496253,Newstarland,Độc quyền Newstarland,
 ĐD2-170,Còn hàng,ĐL-Góc,,212.0,,Thô,ĐB-ĐN,32000000000,MICC,,
 ĐD3-124,Còn hàng,,,255.1,363.9,Thô,,,VSL,,
 ĐD8-03,Còn hàng,BTSL,,180,404.6,Thô không thang,TB-ĐN,32484981920,MD Land,Độc quyền MD Land,
-ĐLBM-100,Còn hàng,Shophouse,,120.0,454.5,Thô,TN,31501000000,"5S, Novasky",,
-ĐLBM-103,Còn hàng,ĐLBM-103,,,403.0,Shophouse - xẻ khe,Thô,,5S,,
 ĐLBM-106,Còn hàng,Shophouse,,120.0,454.5,THÔ,Tây Nam,25299261898,Home Plus,,
-ĐLBM-109,Còn hàng,Shophouse,,110.0,401.3,Thô,,,SSM,Độc quyền SSM,
+ĐLBM-109,Còn hàng,SH,,110,401.3,Thô (KPTT),,27075965319,SSM,Độc quyền SSM,
 ĐLBM-116,Còn hàng,Shophouse,,120.0,454.5,Thô,TN,27610000000,Novasky,,
 ĐLBM-118,Còn hàng,Shophouse,,,455,Thô,,27610353381,Đất Việt,,
-ĐLBM-120,Còn hàng,Shophouse,,160.0,454.7,Thô,TN,33729000000,"5S, Novasky",,
 ĐLBM-124,Còn hàng,Shophouse,,,455,Thô,,30939623944,Đất Việt,,
 ĐLBM-135,Còn hàng,Shophouse,,110.0,403.0,THÔ,Đông Bắc,23405995600,Home Plus,,
 ĐLBM-137,Còn hàng,Shophouse,,110.0,401.3,Thô,,23389689937,VHS,,
-ĐLBM-151,Còn hàng,Shophouse,,110.0,401.3,Thô,ĐB,,"MICC, SSM, VHS",Độc quyền SSM,
+ĐLBM-151,Còn hàng,SH,,110,401.3,Thô,ĐB,22970866780,"MICC, SSM, VHS",Độc quyền SSM,
 ĐLBM-153,Còn hàng,VBCN,,110.0,401.3,Thô,,,VSL,,
 ĐLBM-155,Còn hàng,Shophouse,,,402.9,Thô,ĐB,27878915237,MICC,,
 ĐLBM-161,Còn hàng,Shophouse,,110.0,401.3,Thô,,22970866780,Phúc Lộc,,
@@ -318,7 +301,7 @@ VX8-04,Còn hàng,BT SL,,240,399.5,Thô,,56721734993,SSM,Độc quyền SSM,
 ĐLBM-61,Còn hàng,Shophouse,,150.0,403.0,Thô,,34962068998,SSM,,
 ĐLBM-68,Còn hàng,Shophouse,,120.0,454.5,Hoàn thiện 2 tầng,Tây Nam,31588477054,Mayhomes,,
 ĐLBM-70,Còn hàng,Shophouse,,120.0,462.6,Hoàn thiện 2 tầng,Tây Nam,31468368037,Mayhomes,,
-ĐLBM-72,Còn hàng,Shophouse,,120.0,462.6,Thô,,,SSM,Độc quyền SSM,
+ĐLBM-72,Còn hàng,SH,,120,462.6,Thô (KPTT),,31464409362,SSM,Độc quyền SSM,
 ĐLBM-83,Còn hàng,Shophouse,,110.0,402.9,Thô,Đông Bắc - Tây Nam,23717892324,"Home Plus, SSM, VHS",,
 ĐLBM-87,Còn hàng,Shophouse,,110.0,401.3,Thô,Đông Bắc,26897161063,"Mayhomes, VSL",,
 ĐLBM-98,Còn hàng,Shophouse,,,454.5,,,31509151109,Bighomes,,
@@ -332,68 +315,79 @@ VX8-04,Còn hàng,BT SL,,240,399.5,Thô,,56721734993,SSM,Độc quyền SSM,
 ĐLSH-117,Còn hàng,Shophouse,,160,417.5,Thô,TN,34783854092,MD Land,Độc quyền MD Land,
 ĐLSH-123,Còn hàng,Shophouse,,,448.5,Thô,ĐB-TN,28954237694,MICC,,
 ĐLSH-127,Còn hàng,Shophouse,,,448.5,Thô,ĐB-TN,28954237694,MICC,,
-ĐLSH-135,Còn hàng,SH,,120.0,448.5,Thô,Tây - Nam Đông - Bắc,28954237694,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
-ĐLSH-137,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,28954237694,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
-ĐLSH-143,Còn hàng,SH,,100,419.6,Thô,Tây - Nam Đông - Bắc,22520334188,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
-ĐLSH-145,Còn hàng,SH,,100,428.6,Thô,Tây - Nam Đông - Bắc,22611233335,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-135,Còn hàng,SH,,120.0,448.5,Thô,Tây - Nam Đông - Bắc,28954237694,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-137,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,28954237694,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-143,Còn hàng,SH,,100,419.6,Thô,Tây - Nam Đông - Bắc,22520334188,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-145,Còn hàng,SH,,100,428.6,Thô,Tây - Nam Đông - Bắc,22611233335,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 ĐLSH-147,Còn hàng,Shophouse,,,428.6,Thô,ĐB-TN,22611233335,MICC,,
-ĐLSH-149,Còn hàng,SH,,100,419.8,Thô,Tây - Nam Đông - Bắc,22522390470,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-149,Còn hàng,SH,,100,419.8,Thô,Tây - Nam Đông - Bắc,22522390470,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 ĐLSH-153,Còn hàng,VBCN,,140.0,420.3,Thô,,,VSL,,
-ĐLSH-161,Còn hàng,SH,,100,428.6,Thô,Tây - Nam Đông - Bắc,22611233335,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-161,Còn hàng,SH,,100,428.6,Thô,Tây - Nam Đông - Bắc,22611233335,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 ĐLSH-169,Còn hàng,Shophouse,,,428.6,Thô,ĐB-TN,22611233335,MICC,,
-ĐLSH-173,Còn hàng,SH,,100.0,419.3,Thô,Tây - Nam Đông - Bắc,22517259234,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-173,Còn hàng,SH,,100.0,419.3,Thô,Tây - Nam Đông - Bắc,22517259234,"5S, Bighomes, Home Plus, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 ĐLSH-19,Còn hàng,Shophouse,,180.0,487.7,Bàn giao thô - có thang,,34046936225,VHS,,
 ĐLSH-37,Còn hàng,Shophouse,,180,487.7,Thô,ĐB-TN,34046936225,MD Land,Độc quyền MD Land,
 ĐLSH-42,Còn hàng,ĐL-Góc,,253.0,,Thô,ĐB,54500000000,MICC,,
 ĐLSH-53,Còn hàng,Shophouse,,120.0,448.5,Thô,ĐB-TN,25939682548,"MICC, VHS",,
-ĐLSH-57,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
-ĐLSH-71,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
-ĐLSH-81,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-57,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-71,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
+ĐLSH-81,Còn hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,26013208481,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát",
 ĐĐD-112,Còn hàng,Biệt thự đơn lập - Shop,,264.0,493.3,Thô có thang,ĐN-TN,,Novasky,,
 ĐĐD-114,Còn hàng,Biệt thự song lập - Shop,,172.0,396.3,Thô,ĐN-ĐB,,Novasky,,
 ĐĐD-120,Còn hàng,Biệt thự song lập - Shop,,172.0,396.3,Thô,ĐN-TN,,Novasky,,
 ĐĐD-122,Còn hàng,Biệt thự đơn lập - Shop,,262.0,477.4,Thô,ĐN-ĐB,,Novasky,,
-KĐ-101,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,25096433644,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
-KĐ-107,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, MD Land, Tân Thời Đại bôi đỏ",
-KĐ-109,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
-KĐ-111,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
-KĐ-270,Check hàng,SH,,75,311.6,Thô,Đông-Bắc,15930708915,"5S, Bighomes, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng Queen Land, Tân Thời Đại, VSL bôi đỏ",
-KĐ-83,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,27498244586,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ",
-KĐ-85,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,26339951576,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ",
-KĐ-99,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,25096433644,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
-KĐ6-101,Check hàng,BTSL - Shop,,150,355.9,Thô không thang,TN,24153647087,"MD Land, VSL",Độc quyền MD Land; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-KĐ7-102,Check hàng,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,Tây Nam,,"SSM, Tân Thời Đại",Độc quyền Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
+AD9-36,Check hàng,Biệt thự đơn lập,,182.56,325.4,Thô,TN-TB,30776000000,"Novasky, VSL","5S báo căn bị thu hồi, cần check lại",
+KĐ-101,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,25096433644,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
+KĐ-107,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, MD Land, Tân Thời Đại bôi đỏ",
+KĐ-109,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
+KĐ-111,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,24143897077,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
+KĐ-270,Check hàng,SH,,75,311.6,Thô,Đông-Bắc,15930708915,"5S, Bighomes, MD Land, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng Queen Land, Tân Thời Đại, VSL bôi đỏ",
+KĐ-83,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,27498244586,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ",
+KĐ-85,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,26339951576,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ",
+KĐ-99,Check hàng,BTSL Shop,,150,355.9,Thô,Tây-Nam,25096433644,"Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát, Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ",
+KĐ5-43,Check hàng,Shophouse,,84.0,317.0,Hoàn thiện,Tây Nam,18742614547,Home Plus,"5S báo căn bị thu hồi, cần check lại",
+KĐ6-101,Check hàng,BTSL - Shop,,150,355.9,Thô không thang,TN,24153647087,"MD Land, VSL","Độc quyền MD Land; 5S báo căn bị thu hồi, cần check lại",
+KĐ7-102,Check hàng,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,Tây Nam,,"SSM, Tân Thời Đại","Độc quyền Tân Thời Đại; 5S báo căn bị thu hồi, cần check lại",
 KĐ7-99,Check hàng,Biệt thự song lập - Shop,,153.0,351.1,Thô,TN,30429094466,"5S, MD Land, Mayhomes, Tân Hương Phát, VHS, VSL",Độc quyền 5S; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-KĐ8-139,Check hàng,Shophouse,,84.0,316.6,Hoàn thiện 2-3-4,Tây Nam,,Tân Thời Đại,Độc quyền Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-KĐ8-157,Check hàng,Shophouse,,84.0,316.6,Hoàn thiện 2-3-4,Tây Nam,,Tân Thời Đại,Độc quyền Tân Thời Đại; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
+KĐ8-139,Check hàng,Shophouse,,84.0,316.6,Hoàn thiện 2-3-4,Tây Nam,,Tân Thời Đại,"Độc quyền Tân Thời Đại; 5S báo căn bị thu hồi, cần check lại",
+KĐ8-148,Check hàng,Shophouse,,84,323.9,Bàn giao hoàn thiện,,18567427919,VHS,"5S báo căn bị thu hồi, cần check lại",
+KĐ8-157,Check hàng,Shophouse,,84.0,316.6,Hoàn thiện 2-3-4,Tây Nam,,Tân Thời Đại,"Độc quyền Tân Thời Đại; 5S báo căn bị thu hồi, cần check lại",
+NT1-51,Check hàng,VBCN,,141.0,322.6,Thô,,,VSL,"5S báo căn bị thu hồi, cần check lại",
 NT1-54,Check hàng,Biệt thự song lập,,144.5,319.3,Thô xây trong 1 năm,,33072965228,"Bighomes, Queen Land",bảng hàng ghi Check admin,
 NT1-55,Check hàng,Biệt thự song lập,,,322.6,,,33500000000,Bighomes,bảng hàng ghi Check admin,
+NT1-69,Check hàng,Biệt thự song lập,,140.0,338.4,Thô,,33030890149,VHS,"5S báo căn bị thu hồi, cần check lại",
 NT2-95,Check hàng,Biệt thự song lập,,,377.1,,,37100000000,Bighomes,bảng hàng ghi Check admin,
-PB-102,Check hàng,Shophouse,,100.0,383.9,Thô,ĐB-TN,23900495210,5S,Độc quyền 5S; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
+PB-102,Check hàng,Shophouse,,100.0,383.9,Thô,ĐB-TN,23900495210,5S,"Độc quyền 5S; 5S báo căn bị thu hồi, cần check lại",
+PB-160,Check hàng,Shophouse,,155.0,466.1,Thô,Tây Nam,39897092305,Mayhomes,"5S báo căn bị thu hồi, cần check lại",
+PB11-26,Check hàng,Liền kề,,119.0,336.2,Hoàn thiện,Đông Nam,22627409017,Mayhomes,"5S báo căn bị thu hồi, cần check lại",
 VTĐ-17,Check hàng,Liền kề,,75.0,279.6,Thô,Đông Bắc,,Tân Thời Đại,Độc quyền Tân Thời Đại; bảng hàng ghi Check admin,
-VTĐ-48,Check hàng,Liền kề,,75.0,277.7,Thô,ĐB,18137568125,5S,Độc quyền 5S; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-VX2-30,Check hàng,BT SL,,144,294.5,Thô,,23962996815,SSM,Độc quyền SSM; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-VX2-89,Check hàng,LK,,126,339.1,Thô,,20658987882,SSM,Độc quyền SSM; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
+VTĐ-48,Check hàng,Liền kề,,75.0,277.7,Thô,ĐB,18137568125,5S,"Độc quyền 5S; 5S báo căn bị thu hồi, cần check lại",
+VX1-05,Check hàng,BT Song lập,,126.0,249.4,Thô,Tây Bắc,24365733425,VSR,"5S báo căn bị thu hồi, cần check lại",
+VX1-07,Check hàng,BT SL,,126,249.4,Thô,,24284512036,SSM,"Độc quyền SSM; 5S báo căn bị thu hồi, cần check lại",
+VX1-17,Check hàng,Biệt thự song lập,,126.0,249.4,Thô,,20662090604,VHS,"5S báo căn bị thu hồi, cần check lại",
+VX2-30,Check hàng,BT SL,,144,294.5,Thô,,23962996815,SSM,"Độc quyền SSM; 5S báo căn bị thu hồi, cần check lại",
+VX2-57,Check hàng,Liền kề,,144.0,405.5,Thô,Tây Bắc,25215322369,Mayhomes,"5S báo căn bị thu hồi, cần check lại",
+VX2-88,Check hàng,Biệt thự song lập,,144.0,295.0,,Đông Nam,24797528538,Home Plus,"5S báo căn bị thu hồi, cần check lại",
+VX2-89,Check hàng,LK,,126,339.1,Thô,,20658987882,SSM,"Độc quyền SSM; 5S báo căn bị thu hồi, cần check lại",
+VX3-102,Check hàng,Song lập,,144.0,294.5,Thô,,24334551789,Phúc Lộc,"5S báo căn bị thu hồi, cần check lại",
 VX3-97,Check hàng,LK,,90,344.3,Thô,,15959639478,"SSM, VHS","Độc quyền SSM; quỹ độc quyền chưa bôi nhưng Home Plus, MD Land, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL bôi đỏ",
-VX3-99,Check hàng,LK,,90,345.3,Thô,Tây Bắc,17075594386,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S, MD Land, Queen Land, Tân Thời Đại bôi đỏ",
-VX4-153,Check hàng,Liền kề,,126,340.4,Thô,TB,20674248087,MD Land,Độc quyền MD Land; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-ĐLBM-114,Check hàng,Shophouse,,120.0,463.9,Thô,TN,31416933497,5S,Độc quyền 5S; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-ĐLBM-130,Check hàng,ĐLBM-130,,,462.6,LK,,,5S,bảng hàng ghi Check admin,
-ĐLBM-164,Check hàng,ĐLBM-164,,,454.5,LK,,,5S,bảng hàng ghi Check admin,
-ĐLBM-173,Check hàng,Shophouse,,110.0,401.3,Thô,Căn có Ban công,23023219643,"5S, Phúc Lộc, SSM",bảng hàng ghi Check admin,
-ĐLBM-177,Check hàng,Shophouse,,110,402.9,Bàn giao thô,Đông Bắc,23039525306,"5S, VHS",bảng hàng ghi Check admin,
-ĐLBM-186,Check hàng,Shophouse,,120.0,455,Thô,,29517311329,"5S, VSL, Đất Việt",bảng hàng ghi Check admin,
-ĐLBM-191,Check hàng,Shophouse,,110.0,401.3,Thô,,,SSM,Độc quyền SSM; quỹ độc quyền chưa bôi nhưng 5S bôi đỏ,
-ĐLBM-193,Check hàng,Shophouse,,110.0,401.30,Thô,Đông Bắc,,"5S, Tân Thời Đại",Độc quyền Tân Thời Đại; bảng hàng ghi Check admin,
-ĐLBM-201,Check hàng,ĐLBM-201,,,401.3,LK,"Căn có Ban công, vị trí đẹp",,5S,bảng hàng ghi Check admin,
-ĐLBM-206,Check hàng,ĐLBM-206,,,462.6,LK,Căn có mái,,5S,bảng hàng ghi Check admin,
-ĐLBM-222,Check hàng,ĐLBM-222,,,454.5,LK,,,5S,bảng hàng ghi Check admin,
-ĐLBM-228,Check hàng,ĐLBM-228,,,454.5,LK,Căn áp góc,,5S,bảng hàng ghi Check admin,
-ĐLBM-255,Check hàng,ĐLBM-255,,,402.9,LK,,,5S,bảng hàng ghi Check admin,
-ĐLBM-267,Check hàng,VBCN,,110.0,402.9,Thô,View vườn hoa,,"5S, VSL",bảng hàng ghi Check admin,
-ĐLBM-269,Check hàng,Shophouse,,,401,Thô,View vườn hoa,28534558095,"5S, Đất Việt",bảng hàng ghi Check admin,
-ĐLBM-75,Check hàng,Shophouse,,150.0,403.0,Hoàn thiện 2 tầng,Đông Bắc,32477554526,"5S, Mayhomes",bảng hàng ghi Check admin,
-ĐLBM-79,Check hàng,ĐLBM-79,,,401.3,LK,Gần bể bơi,,5S,bảng hàng ghi Check admin,
+VX3-99,Check hàng,LK,,90,345.3,Thô,Tây Bắc,17075594386,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, VSR, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S, MD Land, Queen Land, Tân Thời Đại bôi đỏ",
+VX4-153,Check hàng,Liền kề,,126,340.4,Thô,TB,20674248087,"MD Land, VSR","Độc quyền MD Land; 5S báo căn bị thu hồi, cần check lại",
+VX5-56,Check hàng,Biệt thự song lập,,144.0,294.5,Thô,,24244322680,SSM,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-100,Check hàng,Shophouse,,120.0,454.5,Thô,TN,31501000000,Novasky,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-111,Check hàng,Shophouse,,110.0,401.3,Thô,ĐB,27076000000,Novasky,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-114,Check hàng,Shophouse,,120.0,463.9,Thô,TN,31416933497,5S,"Độc quyền 5S; 5S báo căn bị thu hồi, cần check lại",
+ĐLBM-120,Check hàng,Shophouse,,160.0,454.7,Thô,TN,33729000000,Novasky,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-121,Check hàng,VBCN,,110.0,401.3,Thô,,,VSL,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-173,Check hàng,Shophouse,,110.0,401.3,Thô,,23023219643,"Phúc Lộc, SSM","5S báo căn bị thu hồi, cần check lại",
+ĐLBM-177,Check hàng,Shophouse,,110,402.9,Bàn giao thô,Đông Bắc,23039525306,VHS,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-186,Check hàng,Shophouse,,120.0,455,Thô,,29517311329,"VSL, Đất Việt","5S báo căn bị thu hồi, cần check lại",
+ĐLBM-191,Check hàng,SH,,110,401.3,Thô (KPTT),,26556301125,SSM,"Độc quyền SSM; 5S báo căn bị thu hồi, cần check lại",
+ĐLBM-193,Check hàng,Shophouse,,110.0,401.30,Thô,Đông Bắc,,Tân Thời Đại,"Độc quyền Tân Thời Đại; 5S báo căn bị thu hồi, cần check lại",
+ĐLBM-209,Check hàng,Shophouse,,110.0,401.3,Thô,,23487246950,VHS,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-267,Check hàng,VBCN,,110.0,402.9,Thô,,,VSL,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-269,Check hàng,Shophouse,,,401,Thô,,28534558095,Đất Việt,"5S báo căn bị thu hồi, cần check lại",
+ĐLBM-75,Check hàng,Shophouse,,150.0,403.0,Hoàn thiện 2 tầng,Đông Bắc,32477554526,Mayhomes,"5S báo căn bị thu hồi, cần check lại",
 ĐLSH-109,Check hàng,SH,,120,448.5,Thô,Tây - Nam Đông - Bắc,28954237694,"5S, Bighomes, Home Plus, MICC, Mayhomes, Newstarland, Novasky, Phúc Lộc, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S, Queen Land bôi đỏ",
 ĐLSH-121,Check hàng,SH,,120.0,448.5,Thô,Tây - Nam Đông - Bắc,28954237694,"Bighomes, MD Land, MICC, Mayhomes, Newstarland, Phúc Lộc, SSM, Tân Hương Phát, Tân Thời Đại, VHS, VSL, Đất Việt","Độc quyền Newstarland, SSM, Tân Hương Phát; quỹ độc quyền chưa bôi nhưng 5S, Queen Land bôi đỏ",
 ĐĐD-68,Check hàng,SH,,112,330.7,Thô có thang,Đông Nam,20110081021,"Home Plus, Newstarland, SSM, VHS","Độc quyền Newstarland, SSM; quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ",
@@ -408,7 +402,6 @@ AD16-05,Đã bán,Villa,,91.0,243.2,Thô,,15628086131,,"đại lý bôi đỏ / 
 AD16-22,Đã bán,Liền kề,,91.0,243.2,Thô,,15747911612,,đại lý bôi đỏ / ghi đã bán: Hoàng Sơn,26/11/2026
 AD19-42,Đã bán,Villa,,64.0,250.0,Thô,,11069437352,,đại lý bôi đỏ / ghi đã bán: TPL,26/11/2026
 AD2-49,Đã bán,Shophouse,,100.0,378.2,Thô,,17163682956,,đại lý bôi đỏ / ghi đã bán: Hoàng Sơn,26/11/2026
-AD2-56,Đã bán,Shophouse,,145.0,,,,24387982466,,không còn trên bảng hàng đại lý,02/12/2026
 AD20-40,Đã bán,Villa,,64.0,250.0,Thô,,11198537858,,đại lý bôi đỏ / ghi đã bán: TPL,26/11/2026
 AD20-42,Đã bán,Villa,,64.0,250.0,Thô,,11198537858,,đại lý bôi đỏ / ghi đã bán: TPL,26/11/2026
 AD4-04,Đã bán,Villa,,78.0,294.9,Thô,,14650633812,,đại lý bôi đỏ / ghi đã bán: TPL,26/11/2026
@@ -614,17 +607,12 @@ KĐ-103,Đã bán,BTSL - Shop,,150.0,,Thô không thang,,,,đại lý bôi đỏ
 KĐ-105,Đã bán,Biệt thự song lập - Shop,,,355.9,Thô,,24143897077,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",28/12/2026
 KĐ-113,Đã bán,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,,23668314641,,đại lý bôi đỏ / ghi đã bán: Newstarland,17/12/2026
 KĐ-115,Đã bán,Biệt thự song lập - Shop,,150.0,355.9,Thô không thang,,23668314641,,đại lý bôi đỏ / ghi đã bán: Newstarland,17/12/2026
-KĐ-117,Đã bán,BTSL-shop,,150.0,,,,24541070822,,không còn trên bảng hàng đại lý,09/12/2026
 KĐ-176,Đã bán,Shophouse,,120.0,312.4,Thô không thang,,24014455171,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 KĐ-192,Đã bán,Shophouse,,105.0,312.4,Thô có thang,,22291157975,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 KĐ-35,Đã bán,BTSL - Shop,,150,355.9,Thô không thang,,23721700202,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
 KĐ-59,Đã bán,ĐL - GÓC,,240.0,,Thô không thang,,53229007139,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-KĐ-71,Đã bán,Shophouse,,150.0,,,,26048970388,,không còn trên bảng hàng đại lý,09/12/2026
-KĐ-79,Đã bán,Đơn lập,,,,,,54311748873,,không còn trên bảng hàng đại lý,18/12/2026
 KĐ-95,Đã bán,SL Góc,,150.0,,Thô,,38925000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-KĐ-97,Đã bán,Biệt thự song lập - Shop,,150.0,,,,25096433644,,không còn trên bảng hàng đại lý,09/12/2026
 KĐ1-03,Đã bán,SL-Góc,,209.5,,Thô,,44500000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-KĐ2-06,Đã bán,Biệt thự song lập - Shop,,209.5,,,,38025420506,,không còn trên bảng hàng đại lý,30/12/2026
 KĐ2-15,Đã bán,LK - GÓC,,148.0,,Thô có thang,,33632630112,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 KĐ5-09,Đã bán,SH,,84.0,,HT tầng 2-3-4,,21928897494,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 KĐ5-119,Đã bán,Shophouse,,,,,,19137868709,,không còn trên bảng hàng đại lý,28/12/2026
@@ -640,30 +628,23 @@ KĐ5-24,Đã bán,SH,,84.0,,HT tầng 2-3-4,,22175131401,,đại lý bôi đỏ 
 KĐ5-31,Đã bán,Shophouse,,,,,,18888593607,,không còn trên bảng hàng đại lý,28/12/2026
 KĐ5-33,Đã bán,Shophouse,,84.0,,,,18744113511,,không còn trên bảng hàng đại lý,30/12/2026
 KĐ5-37,Đã bán,Shophouse,,84.0,,,,21255567675,,không còn trên bảng hàng đại lý,02/12/2026
-KĐ5-43,Đã bán,KĐ5-43,,,316.6,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,28/12/2026
 KĐ5-44,Đã bán,Shophouse,,84.0,,,,18679370793,,không còn trên bảng hàng đại lý,28/12/2026
 KĐ5-47,Đã bán,Shophouse,,,,,,18853850180,,không còn trên bảng hàng đại lý,28/12/2026
 KĐ5-50,Đã bán,Shophouse,,84.0,,,,21119208282,,không còn trên bảng hàng đại lý,02/12/2026
 KĐ5-52,Đã bán,Shophouse,,84.0,317.0,,,18981632724,,đại lý bôi đỏ / ghi đã bán: Home Plus,17/12/2026
 KĐ5-62,Đã bán,Shophouse,,84.0,,Hoàn thiện,,18293037646,,đại lý bôi đỏ / ghi đã bán: Tân Hương Phát,17/12/2026
-KĐ5-63,Đã bán,Shophouse,,108.0,,,,20527369684,,không còn trên bảng hàng đại lý,02/12/2026
 KĐ5-67,Đã bán,Shophouse,,,316.6,,,18897906765,,đại lý bôi đỏ / ghi đã bán: Bighomes,25/12/2026
 KĐ5-70,Đã bán,Shophouse,,84.0,,,,18925567236,,không còn trên bảng hàng đại lý,28/12/2026
 KĐ5-73,Đã bán,Shophouse,,84.0,,Hoàn thiện,,,,đại lý bôi đỏ / ghi đã bán: Tân Hương Phát,28/12/2026
 KĐ6-03,Đã bán,SL,,150.0,,Thô,,35895000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 KĐ6-24,Đã bán,BTSL - Shop,,170,399.7,Thô có thang,,31248378611,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
 KĐ6-63,Đã bán,BTSL - Shop,,150,355.9,Thô không thang,,25105820148,,đại lý bôi đỏ / ghi đã bán: MD Land,31/12/2026
-KĐ6-76,Đã bán,Biệt thự song lập - Shop,,153.0,,,,36676431904,,không còn trên bảng hàng đại lý,02/12/2026
-KĐ6-80,Đã bán,Song lập - Shop,,153.0,,,,35702237671,,không còn trên bảng hàng đại lý,09/12/2026
 KĐ6-86,Đã bán,BTSL - Shop,,153,351.1,Thô có thang,,28751747469,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
 KĐ7-10,Đã bán,SL,,150.0,,Thô không thang,,29183359798,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 KĐ7-101,Đã bán,KĐ7-101,,,351.1,Biệt thự song lập - Shop,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
-KĐ7-103,Đã bán,Biệt thự song lập - Shop,,153.0,,,,29360348434,,không còn trên bảng hàng đại lý,09/12/2026
-KĐ7-104,Đã bán,Biệt thự song lập - Shop,,150.0,,,,23323079133,,không còn trên bảng hàng đại lý,09/12/2026
 KĐ7-117,Đã bán,KĐ7-117,,,351.1,BTSL -Shop,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
 KĐ7-119,Đã bán,BTSL -Shop,,153.0,351.1,Thô có thang,,29554039887,,đại lý bôi đỏ / ghi đã bán: 5S,26/11/2026
 KĐ7-15,Đã bán,SL,,170.0,,Thô có thang,,42165167671,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-KĐ7-63,Đã bán,Biệt thự song lập,,,351.1,,,30429094466,,đại lý bôi đỏ / ghi đã bán: Bighomes,28/12/2026
 KĐ7-69,Đã bán,Biệt thự song lập - Shop,,153.0,351.1,Thô,,30429094466,,đại lý bôi đỏ / ghi đã bán: 5S,28/12/2026
 KĐ7-81,Đã bán,Biệt thự song lập - Shop,,153.0,351.1,Thô,,33583187380,,đại lý bôi đỏ / ghi đã bán: 5S,28/12/2026
 KĐ7-83,Đã bán,Biệt thự song lập - Shop,,153.0,351.1,Thô,,32125018957,,đại lý bôi đỏ / ghi đã bán: 5S,28/12/2026
@@ -676,7 +657,6 @@ KĐ8-104,Đã bán,SH,,84.0,,Thô có thang,,20936596693,,đại lý bôi đỏ 
 KĐ8-105,Đã bán,Shophouse,,84.0,,,,23682047387,,không còn trên bảng hàng đại lý,02/12/2026
 KĐ8-106,Đã bán,Shophouse,,84.0,323.9,Hoàn Thiện,,21181610658,,đại lý bôi đỏ / ghi đã bán: 5S,26/11/2026
 KĐ8-107,Đã bán,Shophouse,,84.0,,,,24625073424,,không còn trên bảng hàng đại lý,02/12/2026
-KĐ8-148,Đã bán,KĐ8-148,,,323.9,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
 KĐ8-155,Đã bán,KĐ8-155,,,316.6,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
 KĐ8-95,Đã bán,Shophouse,,108.0,317.5,Thô có thang,,17099907438,,"đại lý bôi đỏ / ghi đã bán: 5S, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL",17/12/2026
 KĐ8-96,Đã bán,Shophouse,,108.0,,,,20614595448,,không còn trên bảng hàng đại lý,02/12/2026
@@ -690,7 +670,6 @@ NT1-157,Đã bán,BTSL,,160,377.1,Thô có thang,,37813612837,,đại lý bôi �
 NT1-29,Đã bán,Biệt thự song lập,,168.6,,,,41675193235,,không còn trên bảng hàng đại lý,19/12/2026
 NT1-37,Đã bán,NT1-37,,,472.2,Biệt thự đơn lập,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 NT1-50,Đã bán,Biệt thự song lập,,,319.3,,,32919062660,,đại lý bôi đỏ / ghi đã bán: Bighomes,07/12/2026
-NT1-51,Đã bán,NT1-51,,,322.6,BTSL,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 NT1-82,Đã bán,Biệt thự song lập,,140.0,,,,37306348932,,không còn trên bảng hàng đại lý,02/12/2026
 NT1-93,Đã bán,,,140.0,338.4,Thô không thang,,,,đại lý bôi đỏ / ghi đã bán: Tân Thời Đại,17/12/2026
 NT1-99,Đã bán,BTSL,,142.8,,,,,,không còn trên bảng hàng đại lý,28/12/2026
@@ -701,7 +680,6 @@ NT2-16,Đã bán,SL,,168.8,,Thô không thang,,,,đại lý bôi đỏ / ghi đ�
 NT2-41,Đã bán,BTSL,,141.7,322.6,Thô,,32324204812,,đại lý bôi đỏ / ghi đã bán: 5S,26/11/2026
 NT2-42,Đã bán,Song lập,,,319.3,,,,,đại lý bôi đỏ / ghi đã bán: Bighomes,26/11/2026
 NT2-58,Đã bán,BT Song lập,,140.0,,,,32924121644,,không còn trên bảng hàng đại lý,09/12/2026
-NT2-66,Đã bán,Biệt thự song lập,,140.0,,,,32891957048,,không còn trên bảng hàng đại lý,30/12/2026
 NT2-73,Đã bán,Song lập,,,338.4,Thô có thang,,32516536370,,đại lý bôi đỏ / ghi đã bán: MICC,28/12/2026
 NT2-85,Đã bán,Biệt thự song lập- thô giãn xây,,,338.4,,,33675189366,,đại lý bôi đỏ / ghi đã bán: Bighomes,17/12/2026
 NT3-12,Đã bán,SL,,168.8,,Tự xây,,46381000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
@@ -714,25 +692,17 @@ NT3-48,Đã bán,BT Song lập,,173.8,,,,45496737070,,không còn trên bảng h
 NT3-73,Đã bán,SL,,168.8,,Thô không thang,,45207280432,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 NT3-78,Đã bán,,,160.0,377.1,Thô không thang,,,,đại lý bôi đỏ / ghi đã bán: Tân Thời Đại,17/12/2026
 PB-100,Đã bán,PB-100,,,383.9,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
-PB-12,Đã bán,Shophouse,,140.0,,,,24005122513,,không còn trên bảng hàng đại lý,30/12/2026
 PB-124,Đã bán,Shophouse,,100.0,,,,25844156801,,không còn trên bảng hàng đại lý,02/12/2026
 PB-130,Đã bán,Shophouse,,100.0,,,,25844156801,,không còn trên bảng hàng đại lý,02/12/2026
-PB-14,Đã bán,Shophouse,,140.0,,,,23802647319,,không còn trên bảng hàng đại lý,30/12/2026
 PB-158,Đã bán,Shophouse,,100.0,,,,24051188758,,không còn trên bảng hàng đại lý,09/12/2026
-PB-36,Đã bán,Shophouse,,100.0,,,,24044340627,,không còn trên bảng hàng đại lý,02/12/2026
-PB-40,Đã bán,Shophouse,,155.0,,,,39466941689,,không còn trên bảng hàng đại lý,30/12/2026
-PB-48,Đã bán,Shophouse,,100.0,,,,23959851882,,không còn trên bảng hàng đại lý,11/12/2026
 PB10-21,Đã bán,Liền kề,,294.00,22658885052.0,Hoàn thiện,,163000000000,,đại lý bôi đỏ / ghi đã bán: TPL,26/11/2026
 PB10-35,Đã bán,Liền kề,,139.92,,,,36927269762,,không còn trên bảng hàng đại lý,09/12/2026
-PB11-26,Đã bán,PB11-26,,,336.2,Liền kề xẻ khe,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 PB12-12,Đã bán,Liền kề,,119.0,336.2,Hoàn thiện,,24575963187,,đại lý bôi đỏ / ghi đã bán: Hoàng Sơn,26/11/2026
 PB12-14,Đã bán,Liền kề,,119.0,,,,24316634754,,không còn trên bảng hàng đại lý,02/12/2026
 PB12-24,Đã bán,Liền kề,,119.0,,,,24575963187,,không còn trên bảng hàng đại lý,02/12/2026
 PB19-16,Đã bán,Shophouse,,122.5,347.7,Thô,,24089000000,,đại lý bôi đỏ / ghi đã bán: Novasky,17/12/2026
 SB-09,Đã bán,SH,,109.2,,Thô có thang,,24218940347,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-SB-103,Đã bán,Shophouse,,145.6,,,,27579928999,,không còn trên bảng hàng đại lý,02/12/2026
 SB-13,Đã bán,SH xẻ khe,,145.6,,Thô có thang,,31033992206,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-SB-131,Đã bán,Shophouse,,145.6,,,,27633757184,,không còn trên bảng hàng đại lý,02/12/2026
 SB-145,Đã bán,Shophouse,,163.8,427.2,Thô có thang,,25063858247,,"đại lý bôi đỏ / ghi đã bán: Bighomes, Home Plus, MD Land, MICC, Newstarland, Novasky, Queen Land, SSM, Tân Hương Phát, Tân Thời Đại, VSL",21/12/2026
 SB-227,Đã bán,SH,,109.2,,Thô có thang,,23358979487,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 SB-231,Đã bán,Shophouse,,109.2,409.5,Thô có thang,,23349076124,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
@@ -927,7 +897,6 @@ SH7-02,Đã bán,Shophouse,,104.0,380.3,Thô có thang,,20878000000,,đại lý 
 SH7-06,Đã bán,Shophouse,,96.0,391.6,Thô có thang,,21869497931,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 SH7-13,Đã bán,Shophouse,,90.0,362.4,Thô có thang,,20216910778,,"đại lý bôi đỏ / ghi đã bán: MICC, Tân Thời Đại",17/12/2026
 SH7-20,Đã bán,,,96.0,391.6,,,,,đại lý bôi đỏ / ghi đã bán: Tân Thời Đại,17/12/2026
-SH7-24,Đã bán,Shophouse,,144.0,,,,25464300909,,không còn trên bảng hàng đại lý,02/12/2026
 SH7-25,Đã bán,LK xẻ khe,,135.0,,Thô có thang,,30235111208,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 SH7-26,Đã bán,Shophouse,,144.0,,,,25464300909,,không còn trên bảng hàng đại lý,02/12/2026
 SH7-30,Đã bán,Shophouse,,96.0,391.6,Thô có thang,,20861082119,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
@@ -972,9 +941,7 @@ VTĐ5-29,Đã bán,Biệt thự Shop,,153.0,,,,26205995547,,không còn trên b�
 VTĐ5-30,Đã bán,Biệt thự Shop,,153.0,,,,26205995547,,không còn trên bảng hàng đại lý,11/12/2026
 VTĐ5-34,Đã bán,Biệt thự Shop,,162.0,,,,26574368763,,không còn trên bảng hàng đại lý,11/12/2026
 VX1-03,Đã bán,Biệt thự song lập,,126.0,249.4,Thô,,24365733425,,đại lý bôi đỏ / ghi đã bán: 5S,07/12/2026
-VX1-05,Đã bán,VX1-05,,,249.4,Biệt thự song lập,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
 VX1-16,Đã bán,Biệt thự đơn lập,,240.0,,,,62011971422,,không còn trên bảng hàng đại lý,30/12/2026
-VX1-17,Đã bán,VX1-17,,,249.4,Biệt thự song lập,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 VX1-22,Đã bán,BT Đơn lập,,240.0,,,,58571472945,,không còn trên bảng hàng đại lý,09/12/2026
 VX1-23,Đã bán,Biệt thự song lập,,126.0,249.4,,,22091534346,,đại lý bôi đỏ / ghi đã bán: Home Plus,17/12/2026
 VX1-25,Đã bán,VX1-25,,,249.4,Biệt thự song lập,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
@@ -1000,7 +967,6 @@ VX2-45,Đã bán,Liền kề,,90.0,345.3,"Có ban công,  Gần căn góc",,1510
 VX2-46,Đã bán,Biệt thự song lập,,144.0,295.0,,,21274031099,,đại lý bôi đỏ / ghi đã bán: Home Plus,17/12/2026
 VX2-47,Đã bán,Liền kề,,90.0,358.9,Thô,,15366511429,,đại lý bôi đỏ / ghi đã bán: Queen Land,17/12/2026
 VX2-49,Đã bán,Liền kề,,90.0,358.9,Thô,,15424649397,,đại lý bôi đỏ / ghi đã bán: 5S,26/11/2026
-VX2-57,Đã bán,VX2-57,,,405.5,Liền kề,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 VX2-58,Đã bán,Biệt thự song lập,,144.0,,,,23962996815,,không còn trên bảng hàng đại lý,30/12/2026
 VX2-65,Đã bán,Liền kề,,,345.3,,,,,đại lý bôi đỏ / ghi đã bán: Bighomes,26/11/2026
 VX2-66,Đã bán,Biệt thự song lập,,144.0,295.0,,,20632930300,,đại lý bôi đỏ / ghi đã bán: Home Plus,17/12/2026
@@ -1011,12 +977,10 @@ VX2-81,Đã bán,Liền kề,,90.0,,Thô,,14704593068,,đại lý bôi đỏ / g
 VX2-83,Đã bán,Liền kề,,90.0,,Thô,,14845342488,,đại lý bôi đỏ / ghi đã bán: Tân Hương Phát,17/12/2026
 VX2-84,Đã bán,BTSL,,144,294.5,Thô,,22411755839,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
 VX2-87,Đã bán,VX2-87,,,339.1,Liền kề- xẻ khe,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
-VX2-88,Đã bán,VX2-88,,,294.5,Biệt thự song lập,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 VX2-90,Đã bán,Biệt thự song lập,,144.0,294.5,,,21277928000,,đại lý bôi đỏ / ghi đã bán: Home Plus,17/12/2026
 VX2-95,Đã bán,Liền kề,,90.0,,Thô,,14704593068,,đại lý bôi đỏ / ghi đã bán: Tân Hương Phát,17/12/2026
 VX3-100,Đã bán,Song lập,,144.0,,,,23777347927,,không còn trên bảng hàng đại lý,28/12/2026
 VX3-101,Đã bán,Liền kề,,90.0,344.3,Thô,,14694000290,,đại lý bôi đỏ / ghi đã bán: Queen Land,17/12/2026
-VX3-102,Đã bán,VX3-102,,,294.5,Biệt thự song lập,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 VX3-109,Đã bán,LK,,126,340.4,Thô,,17800256776,,"đại lý bôi đỏ / ghi đã bán: Home Plus, MD Land",17/12/2026
 VX3-113,Đã bán,Liền kề,,90.0,344.3,Thô,,14578420923,,đại lý bôi đỏ / ghi đã bán: Queen Land,17/12/2026
 VX3-115,Đã bán,Liền kề,,90,358.9,Thô,,14729519564,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
@@ -1087,7 +1051,6 @@ VX5-42,Đã bán,Biệt thự song lập,,144.0,295.0,,,23779686067,,đại lý 
 VX5-44,Đã bán,Biệt thự song lập,,144.0,,,,23501212733,,không còn trên bảng hàng đại lý,19/12/2026
 VX5-48,Đã bán,Biệt thự song lập,,144.0,294.5,Thô,,20716089923,,đại lý bôi đỏ / ghi đã bán: Queen Land,17/12/2026
 VX5-52,Đã bán,Biệt thự song lập,,144.0,,,,24058549092,,không còn trên bảng hàng đại lý,30/12/2026
-VX5-56,Đã bán,VX5-56,,,294.5,Biệt thự song lập,,,,đại lý bôi đỏ / ghi đã bán: 5S,31/12/2026
 VX5-78,Đã bán,Biệt thự song lập,,144.0,,,,24150983844,,không còn trên bảng hàng đại lý,30/12/2026
 VX5-96,Đã bán,Song lập,,144.0,294.5,Thô,,21276369240,,đại lý bôi đỏ / ghi đã bán: 5S,26/11/2026
 VX8-03,Đã bán,Biệt thự đơn lập,,240.0,,,,58201850383,,không còn trên bảng hàng đại lý,30/12/2026
@@ -1139,16 +1102,13 @@ VX8-16,Đã bán,BTĐL,,240.0,,,,56351267745,,không còn trên bảng hàng đ�
 ĐD7-108,Đã bán,Liền kề,,80.0,342.1,Thô không thang,,14027948167,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐD7-55,Đã bán,TL,,120.0,,Thô không thang,,18731006706,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐD7-61,Đã bán,TL,,120.0,,Thô không thang,,18724835802,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-ĐD8-05,Đã bán,Song lập,,180.0,,,,32484981920,,không còn trên bảng hàng đại lý,09/12/2026
 ĐD8-33,Đã bán,SL,,180.0,,Thô không thang,,39415479730,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐD8-35,Đã bán,SL,,180.0,,Thô không thang,,39415479730,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐD9-21,Đã bán,Shophouse,,120.0,386.8,Thô không thang,,21034376956,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐLBM-101,Đã bán,Shophouse,,110,401.3,Thô,,23703807499,,đại lý bôi đỏ / ghi đã bán: MD Land,28/12/2026
 ĐLBM-102,Đã bán,Shophouse trục chính,,,462.6,,,25378872681,,đại lý bôi đỏ / ghi đã bán: Bighomes,26/11/2026
 ĐLBM-104,Đã bán,Shophouse trục chính,,,462.6,,,25378872681,,đại lý bôi đỏ / ghi đã bán: Bighomes,26/11/2026
-ĐLBM-111,Đã bán,ĐLBM-111,,,401.3,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 ĐLBM-112,Đã bán,Shophouse,,,,,,31304101372,,không còn trên bảng hàng đại lý,04/12/2026
-ĐLBM-121,Đã bán,ĐLBM-121,,,401.3,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 ĐLBM-123,Đã bán,Shophouse,,110.0,,,,26784613250,,không còn trên bảng hàng đại lý,15/12/2026
 ĐLBM-126,Đã bán,Shophouse,,120.0,,,,32940699507,,không còn trên bảng hàng đại lý,02/12/2026
 ĐLBM-142,Đã bán,Shophouse,,120.0,,,,30339482556,,không còn trên bảng hàng đại lý,02/12/2026
@@ -1159,10 +1119,8 @@ VX8-16,Đã bán,BTĐL,,240.0,,,,56351267745,,không còn trên bảng hàng đ�
 ĐLBM-189,Đã bán,shophouse,,,,,,28096206103,,không còn trên bảng hàng đại lý,17/12/2026
 ĐLBM-190,Đã bán,ĐLBM-190,,,463.7,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,24/12/2026
 ĐLBM-192,Đã bán,Shophouse,,120.0,,,,29613134708,,không còn trên bảng hàng đại lý,28/12/2026
-ĐLBM-209,Đã bán,ĐLBM-209,,,401.3,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,28/12/2026
 ĐLBM-220,Đã bán,Shophouse,,120.0,,,,28842547971,,không còn trên bảng hàng đại lý,09/12/2026
 ĐLBM-241,Đã bán,Shophouse,,110.0,,,,28559205715,,không còn trên bảng hàng đại lý,02/12/2026
-ĐLBM-249,Đã bán,Shophouse,,110.0,,,,27472474092,,không còn trên bảng hàng đại lý,02/12/2026
 ĐLBM-277,Đã bán,Shophouse,,110.0,,,,26114107738,,không còn trên bảng hàng đại lý,30/12/2026
 ĐLBM-29,Đã bán,shophouse,,,,,,32164167842,,không còn trên bảng hàng đại lý,17/12/2026
 ĐLBM-291,Đã bán,shophouse,,,,,,65971041201,,không còn trên bảng hàng đại lý,17/12/2026
@@ -1173,17 +1131,12 @@ VX8-16,Đã bán,BTĐL,,240.0,,,,56351267745,,không còn trên bảng hàng đ�
 ĐLBM-86,Đã bán,Shophouse,,120.0,,,,33730379400,,không còn trên bảng hàng đại lý,02/12/2026
 ĐLBM-88,Đã bán,Shophouse,,120.0,,,,33730379400,,không còn trên bảng hàng đại lý,02/12/2026
 ĐLBM-90,Đã bán,Shophouse,,120.0,,,,33422699387,,không còn trên bảng hàng đại lý,02/12/2026
-ĐLBM-92,Đã bán,Shophouse,,120.0,,,,27667730303,,không còn trên bảng hàng đại lý,30/12/2026
 ĐLSH-09,Đã bán,SH,,120.0,,Thô,,35718000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐLSH-107,Đã bán,ĐLSH-107,,,417.5,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,21/12/2026
 ĐLSH-11,Đã bán,SH,,120.0,,Thô,,35628000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐLSH-119,Đã bán,ĐLSH-119,,,417.5,Shophouse,,,,đại lý bôi đỏ / ghi đã bán: 5S,28/12/2026
-ĐLSH-125,Đã bán,Shophouse,,120.0,,,,28954237694,,không còn trên bảng hàng đại lý,09/12/2026
-ĐLSH-133,Đã bán,Shophouse,,120.0,,,,28954237694,,không còn trên bảng hàng đại lý,09/12/2026
 ĐLSH-159,Đã bán,Shophouse,,100,419.3,Thô,,22517259234,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
-ĐLSH-17,Đã bán,Shophouse,,170.0,,,,32817531694,,không còn trên bảng hàng đại lý,09/12/2026
 ĐLSH-187,Đã bán,Shophouse,,100,397.5,Thô có thang,,23543697136,,đại lý bôi đỏ / ghi đã bán: MD Land,17/12/2026
-ĐLSH-189,Đã bán,Shophouse,,100,,,,24285677665,,không còn trên bảng hàng đại lý,09/12/2026
 ĐLSH-34,Đã bán,SL,,150.0,,Thô,,40473000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐLSH-41,Đã bán,Shophouse,,120.0,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",17/12/2026
 ĐLSH-43,Đã bán,Shophouse,,,448.5,Thô,,26013208481,,"đại lý bôi đỏ / ghi đã bán: 5S, Home Plus, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",28/12/2026
@@ -1199,8 +1152,6 @@ VX8-16,Đã bán,BTĐL,,240.0,,,,56351267745,,không còn trên bảng hàng đ�
 ĐĐD-44,Đã bán,LK,,80.0,,Thô,,25573000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐĐD-46,Đã bán,LK,,80.0,,Thô,,23073000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐĐD-48,Đã bán,Shophouse,,,330.7,Thô,,19930418031,,"đại lý bôi đỏ / ghi đã bán: 5S, MICC, Newstarland, Novasky, Queen Land, Tân Hương Phát, Tân Thời Đại, VSL, Đất Việt",28/12/2026
-ĐĐD-70,Đã bán,Shophouse,,112.0,,,,19933492979,,không còn trên bảng hàng đại lý,09/12/2026
 ĐĐD-80,Đã bán,LK,,80.0,,Thô,,22208000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐĐD-82,Đã bán,LK,,80.0,,Thô,,22065000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
 ĐĐD-84,Đã bán,LK,,80.0,,Thô,,22065000000,,đại lý bôi đỏ / ghi đã bán: MICC,17/12/2026
-ĐĐD-97,Đã bán,Shophouse,,128.0,,,,23329206072,,không còn trên bảng hàng đại lý,02/12/2026
