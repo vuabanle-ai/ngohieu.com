@@ -3,21 +3,25 @@
 # Cách đặt: điểm khớp ban đầu = tâm từng toà chấm tay trên ảnh (DIEM) hoặc khớp SIFT với tổng mặt bằng tmb.webp (SIFT),
 # rồi tinh chỉnh cho viền toà OpenStreetMap trùng nét vẽ toà trên ảnh. Chạy SAU dung.py (đọc hình toà từ trang đã dựng), rồi chạy lại dung.py:
 #   python3 tools/ocp1-chung-cu/tien_ich_khu.py [--xem <thư mục>]
-# Chưa ghép: London (ảnh in chìm tên đơn vị phân phối, không dùng), The Senique và Lumière Orient Pearl (ảnh chỉ có 2 toà, không đủ điểm khớp;
-# hai dự án này có sa bàn 3D riêng đã trải nền tiện ích).
+# Chưa ghép: London (ảnh mặt bằng phân khu in chìm tên đơn vị phân phối khắp ảnh, không dùng; cần ảnh sạch của chủ đầu tư).
+# The Senique, Lumière Orient Pearl: ảnh chỉ có 2 toà nên chỉ có 2 điểm khớp; hướng ảnh Senique chọn theo mũi tên Bắc và đường Đại Tây Dương nằm bên phải ảnh
+# (như ảnh Masteri Lakeside lô bên cạnh), đã soi viền 2 toà trùng hình vẽ. Thử cách gán ngược: DAO_SEN=1.
 import sys, os, re, json, math, cv2, numpy as np
 G=os.path.dirname(os.path.abspath(__file__)); RA=os.path.join(G,'..','..','du-an','vinhomes-ocean-park','chung-cu')+os.sep
 DIEM={'bev':('m001',{'BE1':(497,765),'BE2':(824,775),'BE3':(865,910),'BE4':(888,1048)}),
  'pav':('m003',{'P3':(487,218),'P4':(803,302),'P2':(370,445),'P1':(663,515)}),
  'par':('m005',{'PR6':(840,466),'PR5':(586,774),'PR3':(441,1033),'PR2':(918,1067),'PR1':(1275,954)}),
  'zen':('m008',{'R1.02':(511,529),'R1.03':(798,624),'R1.01':(502,1027),'R1.05':(811,1020)}),
- 'lake':('m137',{'L2':(470,600),'L1':(325,1010),'L3':(1060,830)})}
+ 'lake':('m137',{'L2':(470,600),'L1':(325,1010),'L3':(1060,830)}),
+ 'sen':('m085',{'Senique 1':(592,318),'Senique 2':(660,677)}),
+ 'lum':('m004',{'Palma 1':(331,267),'Palma 2':(667,272)})}
+if os.environ.get('DAO_SEN'): DIEM['sen']=('m085',{'Senique 2':(592,318),'Senique 1':(660,677)})   # thử cách gán ngược (ảnh chỉ có 2 toà)
 SIFT={'s2':'m007','mw':'m138','zur':'m009','s1':'m006'}
 # vùng ảnh được lấy (tỉ lệ ảnh x0,y0,x1,y1): bỏ tiêu đề, bảng chú thích, logo; DEM = cắt cách mép các toà của khu bao nhiêu mét
-VUNG={'m001':(.25,.135,.925,.89),'m003':(0,.1,1,.62),'m005':(0,.04,1,.78),'m006':(0,0,1,.93),'m007':(.09,0,1,.9),'m008':(0,.02,1,.95),'m009':(.335,.03,1,.98),'m137':(0,.2,1,1),'m138':(0,.19,1,1)}
+VUNG={'m001':(.25,.135,.925,.89),'m003':(0,.1,1,.62),'m005':(0,.04,1,.78),'m006':(0,0,1,.93),'m007':(.09,0,1,.9),'m008':(0,.02,1,.95),'m009':(.335,.03,1,.98),'m137':(0,.2,1,1),'m138':(0,.19,1,1),'m085':(0,.05,.82,.78),'m004':(0,.04,1,.4)}
 BOVUNG={'m137':[(.22,.42,.56,.92)],'m006':[(.06,.2,.13,.36)],'m007':[(0,.18,.09,.5)],'m008':[(.82,.58,.97,.80),(.52,.02,1,.2)],'m003':[(0,0,.2,.12),(.78,0,1,.2)]}
-DEM={'bev':75,'pav':45,'par':60,'zen':45,'lake':45,'s1':60,'s2':60,'mw':55,'zur':55}
-THEM={'bev':[[(700,215),(900,215),(900,610),(700,610)],[(920,440),(1065,440),(1065,610),(920,610)],[(590,1120),(740,1120),(740,1270),(590,1270)]]}   # Beverly: công viên bể bơi, công viên thể thao (điểm ảnh)
+DEM={'sen':40,'lum':30,'bev':75,'pav':45,'par':60,'zen':45,'lake':45,'s1':60,'s2':60,'mw':55,'zur':55}
+THEM={'lum':[[(190,48),(1340,48),(1340,465),(190,465)]],'bev':[[(700,215),(900,215),(900,610),(700,610)],[(920,440),(1065,440),(1065,610),(920,610)],[(590,1120),(740,1120),(740,1270),(590,1270)]]}   # Beverly: công viên bể bơi, công viên thể thao (điểm ảnh)
 RES0=0.3; COMAX=1500   # m/điểm ảnh nhỏ nhất, cạnh dài nhất của ảnh ghi ra (điểm ảnh)
 KHONG_CHINH=set()   # khu giữ nguyên điểm khớp ban đầu
 CHI_DOI={'lake'}    # khu chỉ dời, không xoay, không đổi tỉ lệ khi tinh chỉnh (viền 3 toà Masteri Lakeside lấy từ bộ khối 3D, không phải OpenStreetMap)
