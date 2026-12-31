@@ -97,7 +97,7 @@ for t in towers:
                 for (f0,f1),c in zip(AB[t['c']],'ab'):
                     n=g.get('n','')[:-5]+c+'.webp'; fs=[f for f in con if f0<=f<=f1]
                     if g.get('n') and fs and os.path.exists(os.path.join(os.path.dirname(RA),n)):
-                        gs.append(dict(g,t=fs,n=n)); con=[f for f in con if f not in fs]
+                        gs.append(dict(g,t=fs,n=n+'?v=2')); con=[f for f in con if f not in fs]   # ?v=: đổi ảnh thì tăng số (máy chủ nhớ ảnh cũ, kể cả lỗi 404, tới 4 giờ)
                 if con: gs.append(dict(g,t=con))
             o['g']=gs
         t['o3']=dict(v=o['v'],g=o['g']); data['h3']['n'][t['c']]=o['n']
