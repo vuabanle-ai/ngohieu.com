@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:02 31/12/2026",
+"updated": "11:56 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -7011,24 +7011,6 @@
 "quy": "Độc quyền VSR",
 "why": "quỹ độc quyền chưa bôi nhưng Novasky bôi đỏ"
 },
-"TL7-25": {
-"src": [
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "60",
-"dtxd": "178.6",
-"tcbg": "Thô",
-"huong": "Tây",
-"gia": 7102967372,
-"bg": {
-"tttd": 6713000000,
-"tts": 6208000000,
-"vay": 6949000000
-},
-"quy": "Độc quyền VSR",
-"why": "quỹ độc quyền chưa bôi nhưng KHP, Novasky, VSR bôi đỏ"
-},
 "TL9-53": {
 "src": [
 "Newstarland"
@@ -10650,6 +10632,15 @@
 "loai": "Liền kề",
 "dt": "70",
 "tcbg": "Thô"
+},
+"TL7-25": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: KHP, Novasky, VSR",
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "178.6",
+"tcbg": "Thô",
+"gia": 7102967372
 },
 "TL7-29": {
 "since": "16/12/2026",
