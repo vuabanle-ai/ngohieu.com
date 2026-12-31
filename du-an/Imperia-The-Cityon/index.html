@@ -630,9 +630,9 @@ async function build3d() {
   const y = yTang(f), sh = shapesFor(f), k = MB.floors[f]; if (!sh || !MB.plans[k].plate) return;
   d.o[i].forEach((g, j) => {
    if (g == null) return; const c = info('A2', i, j), pts = sh[c.c]; if (!pts) return;
-   const m = khoi(THREE, pts.map(([x, z]) => planToM(k, x, z)), FH * .9, new THREE.MeshLambertMaterial({ transparent: true }), lineMat);
+   const pm = pts.map(([x, z]) => planToM(k, x, z)), m = khoi(THREE, pm, FH * .9, new THREE.MeshLambertMaterial({ transparent: true }), lineMat);
    m.position.y = y;
-   m.userData = { ma: `A2.${f}${c.c}`, l: c.l, tt: c.tt, g, cls: lcls(c.l), fi: i, mat: m.material, mt };
+   m.userData = { ma: `A2.${f}${c.c}`, l: c.l, tt: c.tt, g, cls: lcls(c.l), fi: i, mat: m.material, mt, pm };
    scene.add(m); units.push(m);
   });
   if (i % 5 === 0 || i === nT - 1) { const s = label(THREE, f); s.position.set(tay[0] - 4, y + FH / 2, -tay[1]); s.userData.fi = i; scene.add(s); cores.push(s) }
@@ -644,7 +644,7 @@ async function build3d() {
  const tg = label(THREE, 'Tòa A2 · đang mở bán', 240, 34, 'rgba(227,27,35,.95)', 1.6); tg.position.set(tam[0], top + 14, -tam[1]); tg.userData.top = 1; scene.add(tg); cores.push(tg);
  t.ctl.target.set(tam[0] + 25, top * .35, -tam[1] + 10);
  if (!t.goc) t.goc = [t.ctl.target.clone(), t.cam.position.clone()];
- $('cut').max = nT; $('cut').value = nT; $('cutv').textContent = d.tang[nT - 1];
+ T3.tam = tam; T3.chon = false; $('cut').max = nT; $('cut').value = nT; $('cutv').textContent = d.tang[nT - 1];
  $('tl').innerHTML = d.tang.map((t, i) => `<button data-i="${i + 1}"${i + 1 === nT ? ' class="on"' : ''}>${t}</button>`).reverse().join('');
  paint3d();
 }
@@ -665,12 +665,36 @@ function paint3d() {
   u.material = sold && mode === 'all' && !tap ? d.mt : m;
   u.children[0].visible = op > .3 && u.material === m;
  }
+ veMbTang(cut);
  for (const c of T3.cores) {
   if (c.userData.fi != null) c.visible = c.userData.fi < cut;
   const ytop = yTang(Q.toa.A2.tang[cut - 1]) + FH;
-  if (c.userData.core) { c.scale.y = ytop - 9.9 + 1.5; c.position.y = 9.9 }
-  if (c.userData.top) c.position.y = ytop + 10;
+  if (c.userData.core) { c.scale.y = T3.chon ? ytop - FH * .1 - 9.9 : ytop - 9.9 + 1.5; c.position.y = 9.9 }
+  if (c.userData.top) { c.position.y = ytop + 10; c.visible = !T3.chon }
  }
+}
+
+// ốp bản vẽ mặt bằng tầng của chủ đầu tư lên sàn tầng đang chọn (anh Hiếu yêu cầu 31/12/2026), căn còn hàng tô màu nhẹ trên bản vẽ
+function veMbTang(cut) {
+ const t = T3, { THREE, scene } = t;
+ if (t.mbTang) { scene.remove(t.mbTang); t.mbTang.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material !== t.mbMat?.[o.userData.k]) o.material.dispose?.() }); t.mbTang = null }
+ if (!t.chon || !MB) return;
+ const f = Q.toa.A2.tang[cut - 1], k = MB.floors[f], p = k && MB.plans[k]; if (!p || !p.plate) return;
+ const tex = (t.mbTex ||= {})[k] ||= (() => { const x = new THREE.TextureLoader().load(p.img, () => dispatchEvent(new Event('change'))); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x })();
+ const [x0, y0, x1, y1] = p.cut, c = p.plate.map(toM), y = yTang(f) + FH * .9 + .04, g = new THREE.Group();
+ const geo = new THREE.BufferGeometry();
+ geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x, y, -z]), 3));
+ geo.setAttribute('uv', new THREE.Float32BufferAttribute([x0 / 100, 1 - y0 / 100, x1 / 100, 1 - y0 / 100, x1 / 100, 1 - y1 / 100, x0 / 100, 1 - y1 / 100], 2)); geo.setIndex([0, 3, 1, 1, 3, 2]);
+ g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })));
+ for (const u of t.units) {
+  const d = u.userData; if (d.fi !== cut - 1 || !d.g) continue;
+  const match = tap ? tap.has(d.ma) : (loc === 'all' || (loc === 'dq' ? d.g < 0 : d.l === loc)) && (mode !== 'dq' || d.g < 0);
+  if (!match) continue;
+  const sg = new THREE.ShapeGeometry(new THREE.Shape(d.pm.map(([a, b]) => new THREE.Vector2(a, b)))); sg.rotateX(-Math.PI / 2);
+  const o = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: d.g < 0 ? 0xb3121c : HEX[d.cls] || 0xc2a9f2, transparent: true, opacity: .32, depthWrite: false }));
+  o.position.y = y + .03; g.add(o);
+ }
+ scene.add(g); t.mbTang = g;
 }
 
 function setVw(v) {
@@ -689,7 +713,14 @@ document.addEventListener('click', e => {
   (function s() { const q = Math.min(1, (performance.now() - t0) / 800), x = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2; ctl.target.lerpVectors(a0, g[0], x); cam.position.lerpVectors(b0, g[1], x); if (q < 1) requestAnimationFrame(s) })(); track('xem_khu', { v: b.dataset.k }) } }
 $('cut').oninput = () => { $('cutv').textContent = Q.toa.A2.tang[$('cut').value - 1]; paint3d() };
 // cột số tầng thay thanh kéo (anh Hiếu yêu cầu 24/12/2026): bấm tầng nào thì tòa cắt tới tầng đó
-$('tl').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('cut').value = b.dataset.i; for (const x of $('tl').children) x.classList.toggle('on', x === b); $('cut').oninput() };
+$('tl').onclick = e => { const b = e.target.closest('button'); if (!b) return; T3 && (T3.chon = true); $('cut').value = b.dataset.i; for (const x of $('tl').children) x.classList.toggle('on', x === b); $('cut').oninput(); bayTang() };
+// bấm tầng: camera nhìn xuống sàn tầng đó để thấy bản vẽ mặt bằng
+function bayTang() {
+ if (!T3 || !T3.tam) return; const { ctl, cam, THREE } = T3, y = yTang(Q.toa.A2.tang[$('cut').value - 1]) + FH, tg = new THREE.Vector3(T3.tam[0], y, -T3.tam[1]);
+ const h = cam.position.clone().sub(ctl.target); h.y = 0; if (h.lengthSq() < 1) h.set(0, 0, 1); h.normalize();
+ const R = 150 * Math.max(1, 1.2 / cam.aspect), dich = tg.clone().add(h.multiplyScalar(R * .42)).setY(y + R * .9), a0 = ctl.target.clone(), b0 = cam.position.clone(), t0 = performance.now();
+ (function s() { const q = Math.min(1, (performance.now() - t0) / 700), x = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2; ctl.target.lerpVectors(a0, tg, x); cam.position.lerpVectors(b0, dich, x); if (q < 1) requestAnimationFrame(s) })();
+}
 
 drawMap();
 // ----- Đọc bảng hàng trực tiếp từ Google Sheets mỗi lần mở trang (cùng cách đọc với tools/auto_sync_cityon.py) -----
