@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:46 31/12/2026",
+"updated": "09:51 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -994,11 +994,17 @@
 "src": [
 "SSM"
 ],
-"loai": "Biệt thự song lập - Shop",
-"dt": "150.0",
+"loai": "BTSL Shop",
+"dt": "150",
 "dtxd": "355.9",
-"tcbg": "Thô không thang",
-"gia": 24863886141
+"tcbg": "Thô",
+"gia": 24863886141,
+"bg": {
+"tttd": 22370873840,
+"tts": 20687665500,
+"vay": 23156371070
+},
+"quy": "Độc quyền SSM"
 },
 "KĐ7-67": {
 "src": [
@@ -1260,17 +1266,11 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
+"loai": "Biệt thự song lập",
 "dt": "140.1",
 "dtxd": "338.4",
-"tcbg": "Thô",
-"gia": 33763290072,
-"bg": {
-"tttd": 33594259910,
-"tts": 31071484710,
-"vay": 34771555000
-},
-"quy": "Độc quyền SSM"
+"tcbg": "Thô không thang",
+"gia": 33763290072
 },
 "NT1-127": {
 "src": [
@@ -1319,17 +1319,11 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
+"loai": "Biệt thự song lập",
 "dt": "168.6",
 "dtxd": "377.1",
-"tcbg": "Thô",
-"gia": 42263930229,
-"bg": {
-"tttd": 42052376570,
-"tts": 38894938150,
-"vay": 43525847830
-},
-"quy": "Độc quyền SSM"
+"tcbg": "Thô không thang",
+"gia": 42263930229
 },
 "NT1-150": {
 "src": [
@@ -1416,17 +1410,11 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
-"dt": "140",
+"loai": "Biệt thự song lập",
+"dt": "140.0",
 "dtxd": "338.4",
-"tcbg": "Thô có thang",
-"gia": 33030890149,
-"bg": {
-"tttd": 32866468480,
-"tts": 30412475080,
-"vay": 34011665400
-},
-"quy": "Độc quyền SSM"
+"tcbg": "Thô",
+"gia": 33030890149
 },
 "NT1-52": {
 "src": [
@@ -1595,17 +1583,11 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
-"dt": "140",
+"loai": "Biệt thự song lập",
+"dt": "140.0",
 "dtxd": "338.4",
-"tcbg": "Thô có thang",
-"gia": 32988562977,
-"bg": {
-"tttd": 29720209710,
-"tts": 27502372180,
-"vay": 30755200560
-},
-"quy": "Độc quyền SSM"
+"tcbg": "Thô",
+"gia": 32988562977
 },
 "NT1-76": {
 "src": [
@@ -1677,17 +1659,16 @@
 "SSM",
 "Đất Việt"
 ],
-"loai": "BT SL",
+"loai": "Biệt thự song lập",
 "dt": "168.8",
-"dtxd": "377.1",
-"tcbg": "Thô có thang",
+"dtxd": "377",
+"tcbg": "Thô",
 "gia": 37993612505,
 "bg": {
-"tttd": 37804489450,
-"tts": 34981827910,
-"vay": 39121731510
+"tttd": 37804000000,
+"tts": 34981000000,
+"vay": 39121000000
 },
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "Đất Việt",
@@ -1697,7 +1678,7 @@
 {
 "src": "SSM",
 "gia": 37993612505,
-"tcbg": "Thô có thang"
+"tcbg": "Thô"
 }
 ]
 },
@@ -1732,17 +1713,11 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
+"loai": "Biệt thự song lập",
 "dt": "168.8",
 "dtxd": "377.1",
-"tcbg": "Thô có thang",
-"gia": 37993612505,
-"bg": {
-"tttd": 37804489450,
-"tts": 34981827910,
-"vay": 39121731510
-},
-"quy": "Độc quyền SSM"
+"tcbg": "Thô",
+"gia": 37993612505
 },
 "NT2-108": {
 "src": [
@@ -1906,17 +1881,11 @@
 "src": [
 "SSM"
 ],
-"loai": "BT ĐL",
+"loai": "Biệt thự đơn lập",
 "dt": "253.7",
-"dtxd": "375",
-"tcbg": "Thô",
-"gia": 61042791109,
-"bg": {
-"tttd": 60737168360,
-"tts": 56175748880,
-"vay": 62865830790
-},
-"quy": "Độc quyền SSM"
+"dtxd": "375.0",
+"tcbg": "Thô không thang",
+"gia": 61042791109
 },
 "NT2-56": {
 "src": [
@@ -2182,17 +2151,16 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
-"dt": "160",
+"loai": "Biệt thự song lập",
+"dt": "160.0",
 "dtxd": "377.1",
-"tcbg": "Giãn xây",
+"tcbg": "Thô xây trong 1 năm",
 "gia": 37724208582,
 "bg": {
 "tttd": 37554075210,
 "tts": 35014834710,
 "vay": 38739054120
-},
-"quy": "Độc quyền SSM"
+}
 },
 "NT3-18": {
 "src": [
@@ -2227,17 +2195,16 @@
 "SSM",
 "Đất Việt"
 ],
-"loai": "BT ĐL",
+"loai": "Biệt thự đơn lập",
 "dt": "341.1",
-"dtxd": "463.5",
-"tcbg": "Giãn xây",
+"dtxd": "464",
+"tcbg": "Thô xây trong 1 năm",
 "gia": 81403983995,
 "bg": {
-"tttd": 81020439080,
-"tts": 75296031200,
-"vay": 83691829420
+"tttd": 81020000000,
+"tts": 75296000000,
+"vay": 83691000000
 },
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "Đất Việt",
@@ -2247,7 +2214,7 @@
 {
 "src": "SSM",
 "gia": 81403983995,
-"tcbg": "Giãn xây"
+"tcbg": "Thô xây trong 1 năm"
 }
 ]
 },
@@ -2255,17 +2222,16 @@
 "src": [
 "SSM"
 ],
-"loai": "BT SL",
+"loai": "Biệt thự song lập",
 "dt": "173.8",
 "dtxd": "377.1",
-"tcbg": "Giãn xây",
+"tcbg": "Thô xây trong 1 năm",
 "gia": 37580816003,
 "bg": {
 "tttd": 37411412960,
 "tts": 34883072620,
 "vay": 38591305130
-},
-"quy": "Độc quyền SSM"
+}
 },
 "NT3-58": {
 "src": [
@@ -3139,17 +3105,16 @@
 "SSM",
 "Đất Việt"
 ],
-"loai": "SH",
-"dt": "120",
-"dtxd": "448.5",
-"tcbg": "Thô",
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "449",
+"tcbg": "Thô không thang",
 "gia": 27831132709,
 "bg": {
-"tttd": 27692561550,
-"tts": 25624387060,
-"vay": 28657709650
+"tttd": 27692000000,
+"tts": 25624000000,
+"vay": 28657000000
 },
-"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "Đất Việt",
@@ -3159,7 +3124,7 @@
 {
 "src": "SSM",
 "gia": 27831132709,
-"tcbg": "Thô"
+"tcbg": "Thô không thang"
 }
 ]
 },
@@ -3167,33 +3132,21 @@
 "src": [
 "SSM"
 ],
-"loai": "SH",
-"dt": "120",
+"loai": "Shophouse",
+"dt": "120.0",
 "dtxd": "448.5",
-"tcbg": "Thô",
-"gia": 27834968297,
-"bg": {
-"tttd": 27695631190,
-"tts": 25616024890,
-"vay": 28666114130
-},
-"quy": "Độc quyền SSM"
+"tcbg": "Thô không thang",
+"gia": 27834968297
 },
 "SH24-26": {
 "src": [
 "SSM"
 ],
-"loai": "SH",
-"dt": "160",
+"loai": "Shophouse",
+"dt": "160.0",
 "dtxd": "417.5",
-"tcbg": "Thô",
-"gia": 33288229907,
-"bg": {
-"tttd": 33121588130,
-"tts": 30634459580,
-"vay": 34282248120
-},
-"quy": "Độc quyền SSM"
+"tcbg": "Thô không thang",
+"gia": 33288229907
 },
 "SH24-28": {
 "src": [
@@ -8029,23 +7982,6 @@
 "quy": "Độc quyền MD Land",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
-"KĐ6-63": {
-"src": [
-"SSM"
-],
-"loai": "BTSL Shop",
-"dt": "150",
-"dtxd": "355.9",
-"tcbg": "Thô",
-"gia": 25105820148,
-"bg": {
-"tttd": 22584367120,
-"tts": 20881956440,
-"vay": 23378825440
-},
-"quy": "Độc quyền SSM",
-"why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
-},
 "KĐ7-102": {
 "src": [
 "SSM",
@@ -10977,6 +10913,15 @@
 "dtxd": "399.7",
 "tcbg": "Thô có thang",
 "gia": 31248378611
+},
+"KĐ6-63": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: MD Land",
+"loai": "BTSL - Shop",
+"dt": "150",
+"dtxd": "355.9",
+"tcbg": "Thô không thang",
+"gia": 25105820148
 },
 "KĐ6-76": {
 "loai": "Biệt thự song lập - Shop",
