@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:02 31/12/2026",
+"updated": "10:06 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -228,7 +228,7 @@
 "loai": "SH",
 "dt": "75",
 "dtxd": "311.6",
-"tcbg": "Thô",
+"tcbg": "Thô có thang",
 "huong": "Đông-Bắc",
 "gia": 15930708915,
 "bg": {
@@ -270,7 +270,7 @@
 {
 "src": "SSM",
 "gia": 15930708915,
-"tcbg": "Thô"
+"tcbg": "Thô có thang"
 },
 {
 "src": "5S",
@@ -344,7 +344,7 @@
 "loai": "BTSL Shop",
 "dt": "150",
 "dtxd": "355.9",
-"tcbg": "Thô",
+"tcbg": "Thô không thang",
 "huong": "Tây-Nam",
 "gia": 24096814507,
 "bg": {
@@ -386,7 +386,7 @@
 {
 "src": "SSM",
 "gia": 24096814507,
-"tcbg": "Thô"
+"tcbg": "Thô không thang"
 },
 {
 "src": "5S",
@@ -681,7 +681,7 @@
 "loai": "SH",
 "dt": "84",
 "dtxd": "316.6",
-"tcbg": "Hoàn Thiện",
+"tcbg": "Hoàn thiện",
 "gia": 19320354179,
 "bg": {
 "tttd": 17294787760,
@@ -997,7 +997,7 @@
 "loai": "BTSL Shop",
 "dt": "150",
 "dtxd": "355.9",
-"tcbg": "Thô",
+"tcbg": "Thô không thang",
 "gia": 24863886141,
 "bg": {
 "tttd": 22370873840,
@@ -1657,7 +1657,7 @@
 "loai": "SH",
 "dt": "160",
 "dtxd": "377.1",
-"tcbg": "Hoàn Thiện",
+"tcbg": "Thô không thang",
 "gia": 37222137221,
 "bg": {
 "tttd": 33326694820,
@@ -1873,7 +1873,7 @@
 "loai": "SH",
 "dt": "168.8",
 "dtxd": "377.1",
-"tcbg": "Hoàn Thiện",
+"tcbg": "Thô không thang",
 "gia": 39999415799,
 "bg": {
 "tttd": 35810986910,
@@ -2540,7 +2540,7 @@
 {
 "src": "SSM",
 "gia": 34096797925,
-"tcbg": "Thô"
+"tcbg": "Thô có thang"
 },
 {
 "src": "5S",
@@ -3205,7 +3205,7 @@
 {
 "src": "SSM",
 "gia": 27680880709,
-"tcbg": "Hoàn Thiện"
+"tcbg": "Thô không thang"
 }
 ]
 },
@@ -3292,10 +3292,11 @@
 "src": [
 "SSM"
 ],
-"loai": "Liền kề",
+"loai": "LK",
 "dt": "126.09",
-"dtxd": "441.0",
+"dtxd": "441",
 "tcbg": "Hoàn thiện",
+"gia": 31341152858,
 "quy": "Độc quyền SSM"
 },
 "VT-26": {
@@ -3362,10 +3363,11 @@
 "src": [
 "SSM"
 ],
-"loai": "Liền kề",
-"dt": "75.0",
+"loai": "LK",
+"dt": "75",
 "dtxd": "277.7",
 "tcbg": "Thô",
+"gia": 18227097920,
 "quy": "Độc quyền SSM"
 },
 "VTĐ-06": {
@@ -3385,10 +3387,11 @@
 "src": [
 "SSM"
 ],
-"loai": "Liền kề",
-"dt": "100.0",
+"loai": "LK",
+"dt": "100",
 "dtxd": "275.9",
 "tcbg": "Thô",
+"gia": 21865492943,
 "quy": "Độc quyền SSM"
 },
 "VTĐ-09": {
@@ -3599,15 +3602,12 @@
 "SSM",
 "Tân Thời Đại"
 ],
-"loai": "Liền kề",
-"dt": "75.0",
+"loai": "LK",
+"dt": "75",
 "dtxd": "277.7",
 "tcbg": "Thô",
 "huong": "Đông Bắc",
-"bg": {
-"tts": 16700000000,
-"vay": 18047000000
-},
+"gia": 18137568125,
 "quy": "Độc quyền SSM, Tân Thời Đại"
 },
 "VTĐ-74": {
@@ -5218,20 +5218,6 @@
 },
 "quy": "Độc quyền SSM"
 },
-"ĐD-01": {
-"src": [
-"Newstarland"
-],
-"loai": "Liền kề",
-"dt": "132.0",
-"dtxd": "442.1",
-"tcbg": "Thô có thang",
-"gia": 23675496253,
-"bg": {
-"tts": 19619000000
-},
-"quy": "Độc quyền Newstarland"
-},
 "ĐD2-170": {
 "src": [
 "MICC"
@@ -5316,10 +5302,11 @@
 "src": [
 "SSM"
 ],
-"loai": "Shophouse",
-"dt": "110.0",
+"loai": "SH",
+"dt": "110",
 "dtxd": "401.3",
 "tcbg": "Thô",
+"gia": 27075965319,
 "quy": "Độc quyền SSM"
 },
 "ĐLBM-116": {
@@ -5412,11 +5399,12 @@
 "SSM",
 "VHS"
 ],
-"loai": "Shophouse",
-"dt": "110.0",
+"loai": "SH",
+"dt": "110",
 "dtxd": "401.3",
 "tcbg": "Thô",
 "huong": "ĐB",
+"gia": 22970866780,
 "quy": "Độc quyền SSM",
 "offers": [
 {
@@ -5781,10 +5769,11 @@
 "src": [
 "SSM"
 ],
-"loai": "Shophouse",
-"dt": "120.0",
+"loai": "SH",
+"dt": "120",
 "dtxd": "462.6",
 "tcbg": "Thô",
+"gia": 31464409362,
 "quy": "Độc quyền SSM"
 },
 "ĐLBM-83": {
@@ -8511,10 +8500,11 @@
 "src": [
 "SSM"
 ],
-"loai": "Shophouse",
-"dt": "110.0",
+"loai": "SH",
+"dt": "110",
 "dtxd": "401.3",
 "tcbg": "Thô",
+"gia": 26556301125,
 "quy": "Độc quyền SSM",
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
@@ -14501,6 +14491,13 @@
 "dt": "240.0",
 "gia": 56351267745,
 "since": "09/12/2026",
+"why": "không còn trên bảng hàng đại lý"
+},
+"ĐD-01": {
+"loai": "Liền kề",
+"dt": "132.0",
+"gia": 23675496253,
+"since": "31/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
 "ĐD1-01": {
