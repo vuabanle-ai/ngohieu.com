@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "09:52 31/12/2026",
+ "updated": "09:57 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -762,6 +762,7 @@
    "dt": 60.0,
    "dtxd": 233.7,
    "tcbg": "Xây thô",
+   "huong": "Tây Bắc",
    "gia": 6929810797,
    "chua_kpbt": true,
    "bg": {
@@ -802,6 +803,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Đông Nam",
    "gia": 7152674671,
    "chua_kpbt": true,
    "bg": {
@@ -842,6 +844,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Đông Nam",
    "gia": 7152674671,
    "chua_kpbt": true,
    "bg": {
@@ -930,6 +933,7 @@
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
+   "huong": "Đông Nam",
    "gia": 7131799692,
    "chua_kpbt": true,
    "bg": {
@@ -1017,6 +1021,7 @@
    "dt": 60.0,
    "dtxd": 233.7,
    "tcbg": "Xây thô",
+   "huong": "Tây Bắc",
    "gia": 6908935818,
    "chua_kpbt": true,
    "bg": {
