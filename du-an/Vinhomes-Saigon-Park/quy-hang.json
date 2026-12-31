@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "08:56 31/12/2026",
+"updated": "09:02 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -1542,22 +1542,6 @@
 "vay": 7079000000
 },
 "quy": "Độc quyền VSR"
-},
-"AS74-24": {
-"src": [
-"Novasky"
-],
-"loai": "Liền kề",
-"dtxd": "150.2",
-"tcbg": "Giãn xây",
-"gia": 6049126974,
-"bg": {
-"tttd": 6025000000,
-"tts": 5677000000,
-"vay": 6188000000
-},
-"quy": "Độc quyền Novasky",
-"dt": "50"
 },
 "AS74-25": {
 "src": [
@@ -6918,7 +6902,6 @@
 },
 "TL7-25": {
 "src": [
-"Novasky",
 "VSR"
 ],
 "loai": "Liền kề",
@@ -8397,6 +8380,14 @@
 "dtxd": "191.0",
 "tcbg": "Giãn xây",
 "gia": 8009656513
+},
+"AS74-24": {
+"loai": "Liền kề",
+"dt": "50",
+"gia": 6049126974,
+"since": "31/12/2026",
+"why": "không còn trên bảng hàng đại lý",
+"tcbg": "Giãn xây"
 },
 "AS74-28": {
 "since": "18/12/2026",
