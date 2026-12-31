@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "11:00 31/12/2026",
+"updated": "11:21 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -5203,7 +5203,7 @@
 "loai": "SH",
 "dt": "110",
 "dtxd": "401.3",
-"tcbg": "Thô",
+"tcbg": "Thô (KPTT)",
 "gia": 27075965319,
 "bg": {
 "tttd": 24241638230,
@@ -5664,7 +5664,7 @@
 "loai": "SH",
 "dt": "120",
 "dtxd": "462.6",
-"tcbg": "Thô",
+"tcbg": "Thô (KPTT)",
 "gia": 31464409362,
 "bg": {
 "tttd": 28171113600,
@@ -8775,7 +8775,7 @@
 "loai": "SH",
 "dt": "110",
 "dtxd": "401.3",
-"tcbg": "Thô",
+"tcbg": "Thô (KPTT)",
 "gia": 26556301125,
 "bg": {
 "tttd": 23775413970,
