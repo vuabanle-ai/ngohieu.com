@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "10:57 31/12/2026",
+ "updated": "11:03 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -1922,6 +1922,7 @@
    "dt": 96.0,
    "dtxd": 387.6,
    "tcbg": "Xây thô",
+   "huong": "Đông Nam",
    "gia": 11283000000,
    "chua_kpbt": true,
    "bg": {
