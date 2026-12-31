@@ -675,3 +675,4 @@
 
 ## Phông chữ Google không được chặn trang (31/12/2026, anh Hiếu báo mở web trong Zalo ra trang trắng)
 - Link phông Google ở MỌI trang và mọi mẫu trong tools phải có `media="print" onload="this.media='all'"`. Để `rel="stylesheet"` trơn thì máy chủ phông chậm là cả trang trắng. Tệp css, js từ máy chủ ngoài khác cũng không được đặt kiểu chặn hiển thị ở đầu trang.
+- 31/12/2026 (anh Hiếu: "cắt cả tòa cho chuẩn"): viền khối mọi tòa Le Grand Jardin lấy từ `tools/lgj-mb/vien.json` = viền tòa dò tự động trên mặt bằng chủ đầu tư (mọi nét vẽ trong khung tòa, đóng 6 px, giữ khối lớn nhất, lấp kín hành lang; xoá ô ghi diện tích và la bàn trước khi dò), đặt bằng đúng phép xoay, dời của các căn. KHÔNG lấp khe lõm giữa các căn, hai đầu hồi (trước đây lấp bằng `vo(…, 6)` và khối OSM nên lộ lề, ô chữ của bản vẽ). Các căn lọt ngoài viền ≤ 0,1%.

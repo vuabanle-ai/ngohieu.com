@@ -124,7 +124,7 @@ const tenTang = (t, f) => TANG[f - 1];
 // G4 và G5 chung một khối nhà: trên sa bàn là một tòa "G45" (Tòa G4 – G5), mã căn vẫn G4-…, G5-…. Link cũ #G4-12, #G5-12 đổi sang #G45-12.
 if (/^#G[45]-\d+[A-Z]?$/i.test(location.hash)) history.replaceState(null, '', '#G45' + location.hash.slice(3));
 const THUC = t => t === 'G45' ? ['G4', 'G5'] : [t];
-const P = await moTrang({ hinh: 'hinh-3d.json?v=4', quy: null, dau: 'G1', ten3d: 'Sa bàn 3D Le Grand Jardin Sài Đồng: 9 tòa G1 – G5, L1 – L4 trên ảnh vệ tinh', tenTang,
+const P = await moTrang({ hinh: 'hinh-3d.json?v=5', quy: null, dau: 'G1', ten3d: 'Sa bàn 3D Le Grand Jardin Sài Đồng: 9 tòa G1 – G5, L1 – L4 trên ảnh vệ tinh', tenTang,
  TEN: { G1: 'Tòa G1', G2: 'Tòa G2', G3: 'Tòa G3', G45: 'Tòa G4 – G5', L1: 'Tòa L1', L2: 'Tòa L2', L3: 'Tòa L3', L4: 'Tòa L4' },
  ghiChu: 'Khối tòa theo OpenStreetMap; khung căn tách từ mặt bằng tầng điển hình chủ đầu tư; vị trí, hướng tòa và chiều cao tầng minh họa; ảnh vệ tinh © Esri.',
  ghiDs: 'Mã căn, loại, DT tim tường / thông thủy (m²) theo sơ đồ:',

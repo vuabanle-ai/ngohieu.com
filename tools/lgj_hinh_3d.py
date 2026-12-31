@@ -93,6 +93,7 @@ THAM[('G45',)] = THAM[('G4', 'G5')]; BV['G45'] = 'G45'
 # L4: ảnh riêng 1214 × 818 px (chungcusaidong.net) là bản L3 lật trái phải, khác tỉ lệ. Đổi điểm ảnh L4 -> điểm ảnh L3: X3 = A0 - KX·x4, Y3 = B0 + KY·y4,
 # đo theo khung ngoài tòa trên hai ảnh (L3: x 147,6 – 2227,9, y 280,8 – 1135,5; L4: x 224,6 – 1120,8, y 175,4 – 543,3; tỉ lệ hai chiều 2,321 / 2,323).
 KX, KY, A0, B0 = 2.3213, 2.3232, 2749.3, -126.7
+VIEN = json.load(open(os.path.join(G, 'lgj-mb', 'vien.json')))
 toa = {}
 for t in ['G1', 'G2', 'G3', 'G45', 'L1', 'L2', 'L3', 'L4']:
     U = DAT[t]; pk = 'Garden View' if t[0] == 'G' else 'Lake View'
@@ -104,9 +105,14 @@ for t in ['G1', 'G2', 'G3', 'G45', 'L1', 'L2', 'L3', 'L4']:
         a1, a2, a3 = KX / s, -A0 / s, KY / s; b3 = B0 / s
         nh['op'] = {'w': 1214, 'h': 818, 'm': [round(co * a1, 6), round(-si * a3, 6), round(co * (a2 - cx) - si * (b3 - cy) + tx, 3), round(si * a1, 6), round(co * a3, 6), round(si * (a2 - cx) + co * (b3 - cy) + tz, 3)]}
     # khối tòa: viền các căn + khối nhà OSM (L3, L4, G4, G5), để lõi thang, hành lang giữa tòa không bị khuyết thành vết chéo (anh Hiếu nhắc 20/12/2026)
-    osm = [Polygon(K['toa'][k]['vien']) for k in ({'G45': ('G4', 'G5')}.get(t, (t,))) if t in ('L3', 'L4', 'G45')]
-    ds = list(U.values()) + osm
-    toa[t] = {'ten': ['TÒA G4 – G5' if t == 'G45' else f'TÒA {t}', f'15 tầng · {pk}'], 'vien': r2(vo(ds, 6).simplify(.3)), 'nhom': [nh]}
+    # viền khối tòa = viền tòa dò trên mặt bằng chủ đầu tư (tools/lgj-mb/vien.json), đặt bằng đúng phép xoay, dời của các căn:
+    # khe lõm giữa các căn, hai đầu hồi, ô ghi diện tích in quanh sơ đồ nằm NGOÀI tòa (anh Hiếu: "cắt cả tòa cho chuẩn", 31/12/2026)
+    v = [int(x) for x in VIEN[BV[t]].split(',')]; P = Polygon([(v[i], v[i + 1]) for i in range(0, len(v), 2)]).buffer(0)
+    P = affinity.scale(P, (-1 if t in LAT else 1) / s, 1 / s, origin=(0, 0))
+    P = affinity.translate(affinity.rotate(affinity.translate(P, -cx, -cy), gi, origin=(0, 0)), tx, tz)
+    ngoai = sum(max(0, u.difference(P).area) for u in U.values()) / sum(u.area for u in U.values())
+    print(f'  {t}: viền {P.area:.0f} m², căn lọt ngoài viền {ngoai:.1%}')
+    toa[t] = {'ten': ['TÒA G4 – G5' if t == 'G45' else f'TÒA {t}', f'15 tầng · {pk}'], 'vien': r2(P.simplify(.08)), 'nhom': [nh]}
     for k in ({'G45': ('G4', 'G5')}.get(t, (t,))):
         thieu = {r[0] for r in CAN[k]} - {m.split('-')[-1] for m in U if t != 'G45' or m.startswith(k)}
         if thieu: print('THIẾU', k, thieu)
