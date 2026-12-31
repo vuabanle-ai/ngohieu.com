@@ -4597,5 +4597,7 @@ window.NN_ND = {
 "Đồ uống, rau má": ["Drinks, pennywort juice", "음료, 병풀 주스", "饮品、雷公根汁", "ドリンク、ツボクサジュース"],
 "Quán bia, đồ nhậu": ["Beer pub, drinking snacks", "맥주집, 안주", "啤酒馆、下酒菜", "ビアパブ、おつまみ"],
 "Khai trương 03/01/2027 (lùi từ 31/12/2026) · nhận đặt bàn": ["Opening 03/01/2027 (moved from 31/12/2026) · table bookings accepted", "2027/01/03 오픈 (2026/12/31에서 연기) · 테이블 예약 가능", "2027年1月3日开业（由2026年12月31日推迟）· 可订座", "2027/01/03 オープン（2026/12/31から延期）· 席の予約可"],
-"Vườn bia, đồ nhậu; sân vườn rộng có mái che": ["Beer garden, drinking snacks; large covered garden", "비어가든, 안주; 지붕 있는 넓은 정원", "啤酒花园、下酒菜；带遮棚的宽敞庭院", "ビアガーデン、おつまみ；屋根付きの広い庭"]
+"Vườn bia, đồ nhậu; sân vườn rộng có mái che": ["Beer garden, drinking snacks; large covered garden", "비어가든, 안주; 지붕 있는 넓은 정원", "啤酒花园、下酒菜；带遮棚的宽敞庭院", "ビアガーデン、おつまみ；屋根付きの広い庭"],
+"Cà phê trứng, cà phê Việt, cold brew, matcha, trà; bánh ngọt; quà tặng cà phê": ["Egg coffee, Vietnamese coffee, cold brew, matcha, tea; pastries; coffee gifts", "에그커피, 베트남 커피, 콜드브루, 말차, 차; 디저트; 커피 선물", "鸡蛋咖啡、越南咖啡、冷萃、抹茶、茶；甜点；咖啡礼品", "エッグコーヒー、ベトナムコーヒー、コールドブリュー、抹茶、お茶；スイーツ；コーヒーギフト"],
+"Gọi đồ tại quầy · có bàn ngoài sân vườn · ảnh anh Hiếu chụp 31/12/2026": ["Order at the counter · garden seating · photo by Mr. Hiếu, 31/12/2026", "카운터에서 주문 · 정원 좌석 · 히에우 씨 촬영 2026/12/31", "柜台点单 · 设有花园座位 · 照片由Hiếu先生拍摄于2026/12/31", "カウンターで注文 · ガーデン席あり · ヒエウ氏撮影 2026/12/31"]
 };
