@@ -679,12 +679,15 @@ function veMbTang(cut) {
  const t = T3, { THREE, scene } = t;
  if (t.mbTang) { scene.remove(t.mbTang); t.mbTang.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material !== t.mbMat?.[o.userData.k]) o.material.dispose?.() }); t.mbTang = null }
  if (!t.chon || !MB) return;
+ if (t.vienMb === undefined) { t.vienMb = null; fetch('vien-mb.json?v=1').then(r => r.json()).then(j => { t.vienMb = j; veMbTang(+$('cut').value); dispatchEvent(new Event('change')) }).catch(() => {}) }
  const f = Q.toa.A2.tang[cut - 1], k = MB.floors[f], p = k && MB.plans[k]; if (!p || !p.plate) return;
  const tex = (t.mbTex ||= {})[k] ||= (() => { const x = new THREE.TextureLoader().load(p.img, () => dispatchEvent(new Event('change'))); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x })();
- const [x0, y0, x1, y1] = p.cut, c = p.plate.map(toM), y = yTang(f) + FH * .9 + .04, g = new THREE.Group();
- const geo = new THREE.BufferGeometry();
- geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x, y, -z]), 3));
- geo.setAttribute('uv', new THREE.Float32BufferAttribute([x0 / 100, 1 - y0 / 100, x1 / 100, 1 - y0 / 100, x1 / 100, 1 - y1 / 100, x0 / 100, 1 - y1 / 100], 2)); geo.setIndex([0, 3, 1, 1, 3, 2]);
+ const y = yTang(f) + FH * .9 + .04, g = new THREE.Group(), geo = new THREE.BufferGeometry();
+ // cắt bản vẽ theo viền tòa (vien-mb.json, tools/cityon_vien_mb.py): đủ mọi căn, bỏ chữ chú thích ngoài tòa
+ const [x0, y0, x1, y1] = p.cut, V = t.vienMb && t.vienMb[k] || [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], pm = V.map(([a, b]) => planToM(k, a, b));
+ geo.setAttribute('position', new THREE.Float32BufferAttribute(pm.flatMap(([x, z]) => [x, y, -z]), 3));
+ geo.setAttribute('uv', new THREE.Float32BufferAttribute(V.flatMap(([a, b]) => [a / 100, 1 - b / 100]), 2));
+ geo.setIndex(THREE.ShapeUtils.triangulateShape(pm.map(([a, b]) => new THREE.Vector2(a, b)), []).flat());
  g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })));
  for (const u of t.units) {
   const d = u.userData; if (d.fi !== cut - 1 || !d.g) continue;
