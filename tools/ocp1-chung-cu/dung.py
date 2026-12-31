@@ -90,6 +90,16 @@ for t in towers:
     if o:
         for g in o['g']:   # ảnh ốp sàn có nhãn căn (nhan_san.py): mb/nNNN.webp
             if os.path.exists(os.path.join(os.path.dirname(RA),'mb','n'+g['a'][4:])): g['n']='mb/n'+g['a'][4:]
+        if t['c'] in AB:   # ô nhãn có dòng A, B chia theo tầng: mỗi khoảng tầng dùng ảnh đã cắt còn đúng dòng của nó (nNNNa, nNNNb)
+            gs=[]
+            for g in o['g']:
+                con=list(g['t'])
+                for (f0,f1),c in zip(AB[t['c']],'ab'):
+                    n=g.get('n','')[:-5]+c+'.webp'; fs=[f for f in con if f0<=f<=f1]
+                    if g.get('n') and fs and os.path.exists(os.path.join(os.path.dirname(RA),n)):
+                        gs.append(dict(g,t=fs,n=n)); con=[f for f in con if f not in fs]
+                if con: gs.append(dict(g,t=con))
+            o['g']=gs
         t['o3']=dict(v=o['v'],g=o['g']); data['h3']['n'][t['c']]=o['n']
 # phí dịch vụ (data_info.PHI): từng toà và từng khu
 for k,ds in PHI.items():
@@ -103,7 +113,9 @@ for k,ds in PHI.items():
 assert all('phi' in t for t in towers if t['z'] in PHI)
 data['phighi']=PHI_GHI
 for t in towers:
-    if t['c'] in AB: t['ab']=AB[t['c']]   # dòng A, B trong ô nhãn áp dụng cho tầng nào
+    if t['c'] in AB:   # dòng A, B trong ô nhãn áp dụng cho tầng nào; ab1 = có ô chỉ in một cặp số cho cả A và B
+        t['ab']=AB[t['c']]
+        if t['c'] in AB_MOT: t['ab1']=1
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):

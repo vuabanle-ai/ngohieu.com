@@ -172,3 +172,5 @@ TI = {
 # Chỉ khai toà đã đọc rõ chú thích và ô nhãn có đủ 4 dòng (A tim/TT, B tim/TT). S1.08, S1.09 có chú thích A tầng 2–10, B tầng 11–26
 # nhưng ô nhãn chỉ in một cặp số; S1.03, S1.07, S1.11 và Sapphire 2 chỉ in một cặp: không khai.
 AB = {'S1.05':[[3,10],[11,27]],'S1.06':[[3,10],[11,27]],'S1.12':[[3,10],[11,27]],'S1.10':[[2,10],[11,27]]}
+# toà có ô nhãn chỉ in một cặp số, cột trái ghi cả A và B (diện tích như nhau ở mọi tầng): nhan_san.py giữ nguyên các ô này
+AB_MOT = {'S1.06','S1.10'}
