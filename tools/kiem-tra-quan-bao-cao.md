@@ -1,5 +1,17 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 31/12/2026
+
+- **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 2: 165 · Ocean Park 3: 24 · Metropolis 19 · Central Park 11 · D'Capitale 10 · Ocean Park 1: 9 · Ecopark 4 · Nguyễn Chí Thanh 4 · Imperia Hải Phòng 2 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 22–23/12. Google không chặn.
+- **Kết quả:** 210 quán không thấy Google ghi đóng cửa · 8 tạm nghỉ · 1 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 31 không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (1):** JAKO SUSHI Grand World K-Town (Ocean Park 3) – Google: "Bị đóng vĩnh viễn".
+- **Tạm nghỉ / mở lại:** mới tạm đóng: Vietgangz Beach Club (Sao Biển 18, Ocean Park 1). Vẫn tạm đóng: Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Kinh Đô Gà, MARUK Smart City. Bhai Bhai Kitchen, Bareumi Skylake không tìm thấy, giữ tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 2 quán (Bếp Nhà 89 10–22, Nhà Hàng Green 7–23:39, Ocean Park 2). **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số trên web).
+- **Gắn Mới khai trương:** không có.
+- **Quán mới thêm (4):** Ecopark 3 (7:AM – 12 Thủy Trúc, Highlands Coffee góc Rừng Cọ – Phố Trúc, The Deck Ecopark – Cầu Bông Lau) · Gardenia 1 (Trà Sữa Đô Đô, kiot 5 tòa A3). Đã tìm ở Green Bay, Thăng Long, Cổ Loa, Nguyễn Chí Thanh, West Point, Skylake, Gardenia, Marina, Dragon Bay, Star City, Ecopark (quán ăn, nhà hàng, cà phê, trà sữa, bánh, mới khai trương). Bỏ: ToCoToCo Green Bay, MaiEcolife Thăng Long (đã đóng vĩnh viễn); Phở Lý Quốc Sư CS 268 Marina (có thể trùng quán đã có, cách 83 m); BbMarina Coffee, Louna Coffee, Phở Tràng An, Amoza Pizza, Bánh cuốn Thu Thảo, PAPAYA Skylake, Bantra Cake (địa chỉ chưa ghi rõ trong khu).
+- **Không xác định được (31):** Ocean Park 2: 22 (Bún chả Hằng Mạnh, Ganga, Dookki, Highlands Vincom OCP2, Himalaya Tea, Bún chả Hà Nội Cọ Xanh, Cơm nhà, Phở gà Phố Cổ, Quán cơm gia đình, Ngan Việt 6, Cơm VP Chà Là, London Coffee, Zone Việt, Caffe Verra, Coffee The Empire, Bảo Sơn Coffee, Bami Bread, Quán nhậu Hảo Nam, Quán ăn vặt, Nướng Trung Hoa, Fresh Garden) · D'Capitale 2 (Holii, Hotpot Story) · Metropolis 2 (WOW Yakiniku, Kichi-Kichi) · Ocean Park 3: 2 (Ketot, Zozo BBQ) · Ocean Park 1: 1 (Mymy Bakery The Zurich) · Ecopark 1 (Bhai Bhai) · Skylake 1 (Bareumi).
+
 ## Lần chạy 30/12/2026
 
 - **Số quán đã kiểm tra:** 250, theo khu: Ecopark 47 · Ocean Park 1: 35 · Smart City 33 · Ocean Park 3: 30 · Times City 23 · Royal City 23 · Green Bay 16 · Imperia Hải Phòng 14 · D'Capitale 13 · Gardenia 4 · Cổ Loa 4 · Ocean Park 2: 2 · Marina 2 · Dragon Bay 2 · Skylake 1 · Star City 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 21–22/12. Google không chặn (giao diện Maps đổi ô tìm kiếm, đã chỉnh cách tìm).
