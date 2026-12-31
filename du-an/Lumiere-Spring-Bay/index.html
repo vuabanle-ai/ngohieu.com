@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="pcXem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt=""><p></p></div>
 <script>(function(){var x=document.getElementById('pcXem');document.body.appendChild(x);document.addEventListener('click',function(e){if(!e.target.closest('.anh'))return;var b=e.target.closest('button');if(!b)return;x.querySelector('img').src=b.dataset.a;x.querySelector('p').textContent=b.textContent;x.hidden=false});x.onclick=function(e){if(e.target.tagName!=='IMG')x.hidden=true};addEventListener('keydown',function(e){if(e.key==='Escape')x.hidden=true})})()</script>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=44';
+import { moTrang } from '/assets/trang-cc.js?v=45';
 // can.json, hinh-3d.json: tools/springbay_hinh_3d.py đọc thẳng từ PDF mặt bằng tầng chủ đầu tư: [loại, DT tim tường, DT thông thủy, hướng]
 const DT = await fetch('can.json?v=1').then(r => r.json()), so = n => n.toFixed(1).replace('.', ','), b2 = n => String(n).padStart(2, '0');
 const TEN = { L1: 'L1 Amor', Z1: 'Z1 Fira', Z2: 'Z2 Feliz', L2: 'L2 Vida' }, KHOI = { L1: 3, L2: 3, Z1: 4, Z2: 3 };

@@ -5,7 +5,7 @@ s=open(G+'/du-an/Sunshine-Green-Iconic/index.html',encoding='utf-8').read();CAN=
 v=lambda x:x.replace('.',',')
 dau=s[:s.index('<body')];dau=re.sub(r'<!-- SEO -->.*?<!-- /SEO -->\n?','<!-- SEO -->\n<!-- /SEO -->\n',dau,flags=re.S)
 dau=re.sub(r'<title>.*?</title>','<title>Masteri Trinity Square</title>',dau);dau=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="Masteri Trinity Square">',dau)
-dau=dau.replace('</style>','''#nenBtn{position:absolute;right:12px;bottom:70px;z-index:6;border:0;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);min-height:40px;padding:0 14px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;cursor:pointer}#stage .chu{bottom:68px!important}@media(max-width:700px){#stage #mbBg:not([hidden]){top:auto!important;bottom:14px!important;height:34px!important;min-height:34px!important;font-size:13px}#nenBtn{bottom:62px;min-height:36px;font-size:13px}}@media(min-width:701px){#stage #toaNut{top:70px!important;bottom:auto!important;left:10px!important;right:auto!important;max-width:calc(100% - 76px)}#stage #toaNut button{padding:0 8px;font-size:14px;min-height:40px}#stage #toaNut i{font-style:normal}#stage #tangNav{top:114px}#stage #nenBtn#nenBtn{top:114px;bottom:auto!important;right:10px;min-height:40px}html:not(.tmh-bat) #stage #tmh{top:70px!important;height:40px}#stage .chu{bottom:12px!important}}@media(min-width:1001px){#stage #toaNut button{min-height:44px}html:not(.tmh-bat) #stage #tmh{height:44px}#stage #tangNav,#stage #nenBtn#nenBtn{top:120px}#stage #nenBtn#nenBtn{min-height:44px}}@media(min-width:701px) and (max-width:1359px){#stage #toaNut i{display:none}#stage #toaNut button{padding:0 7px}}
+dau=dau.replace('</style>','''#nenBtn{position:absolute;right:12px;bottom:70px;z-index:6;border:0;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);min-height:40px;padding:0 14px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;cursor:pointer}#stage .chu{bottom:68px!important}@media(max-width:700px){#stage #mbBg:not([hidden]){top:auto!important;bottom:14px!important;height:34px!important;min-height:34px!important;font-size:13px}#nenBtn{bottom:62px;min-height:36px;font-size:13px}}
 .tq .anh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.tq .anh figure{margin:0}.tq .anh img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.tq .anh figcaption{font-size:13.5px;color:var(--mut);margin-top:5px}
 </style>''',1)
 hang=[]
@@ -78,18 +78,17 @@ than='''<body class="bc bc-a">
 </div>
 </div>
 <script type="module">
-import { moTrang } from '/assets/trang-cc.js?v=44';
+import { moTrang } from '/assets/trang-cc.js?v=45';
 // hinh-3d.json, thong-so.json: python3 tools/mts_hinh_3d.py (mặt bằng tầng, tổng mặt bằng chủ đầu tư). Có căn chuyển nhượng thì ghi quy-hang.json: available / check / sold theo mã C1-05-08A.
 const TS = await fetch('thong-so.json?v=1').then(r => r.json()), stage = document.getElementById('stage');
 const TOM = '''+json.dumps({t:{f:f'{so[t][f]} căn: {tt[t][f]}' for f in tt[t]} for t in tt},ensure_ascii=False)+''';
 if (!stage.clientWidth) await new Promise(ok => { const o = new ResizeObserver(() => { if (stage.clientWidth) { o.disconnect(); ok() } }); o.observe(stage) });
 const p2 = f => String(f).padStart(2, '0'), v = x => x.replace('.', ',');
 let NEN = null;
-if (window.LocCan) { const t0 = LocCan.tao; LocCan.tao = o => t0({ ...o, hang: [10, 70, 114] }) }   // hàng đặt thanh lọc: cùng hàng thanh tòa
 const P3 = window.MTS3D = await moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json', dau: 'C1', goc: [.98, .72, -.42],
  TEN: Object.fromEntries(['C1', 'C2', 'C3', 'S1', 'S2', 'S3', 'N1', 'N2', 'N3'].map(k => [k, 'Tòa ' + k])),
  them: c => import('/du-an/vinhomes-ocean-park-2/quanh/nen-cc.js?v=11').then(m => m.nenVin2({ ...c, chinh: 'Masteri Trinity Square' })).then(n => (NEN = n)),
- canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=5', bo: 'Masteri Trinity Square', goc: '/du-an/', khu: 'Cả khu Vin 2, Vin 3', the: true }, xa: 3, coChu: 1.3, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
+ canh: { url: '/du-an/vinhomes-ocean-park-2/quanh/toan-khu-3d.json?v=5', bo: 'Masteri Trinity Square', goc: '/du-an/', khu: 'Cả khu Vin 2, 3', the: true }, xa: 3, coChu: 1.3, vt: [[15, 5, -4.5, 5], [16, 3, -3, 4], [18, 3, -.5, 2]],
  ten3d: 'Sa bàn 3D Masteri Trinity Square: 9 tòa S1, S2, S3, C1, C2, C3, N1, N2, N3 trong Vinhomes Ocean Park 2',
  ghiChu: 'Hướng căn tính theo vị trí tòa trên bản đồ; vị trí lệch vài mét, chiều cao tầng minh họa. Ảnh vệ tinh © Esri.',
  ghiDs: 'Loại căn, diện tích tim tường / thông thủy:',
@@ -98,7 +97,7 @@ const P3 = window.MTS3D = await moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-ha
  mb: (t, f, n) => ({ anh: `mb/${t}.webp?v=1`, ap: `tầng ${n.t[0]} – 24` }),
  khac: (t, f) => t[0] === 'N' ? 'Northern Square chưa có mặt bằng tầng.' : TOM[t][f] ? `Tòa ${t}, tầng ${f} có ${TOM[t][f]}. Mã, diện tích từng căn ở mục Mặt bằng phía dưới.` : 'Tầng này không có căn hộ trên mặt bằng chủ đầu tư.' });
 stage.insertAdjacentHTML('beforeend', '<button type="button" id="nenBtn">Xem ảnh vệ tinh</button>');
-document.querySelectorAll('#toaNut button').forEach(b => { if (/^Tòa /.test(b.textContent)) b.innerHTML = '<i>Tòa </i>' + b.textContent.slice(4); else if (b.dataset.t === '*') b.innerHTML = 'Cả khu<i> Vin 2, Vin 3</i>' }); dispatchEvent(new Event('resize'));
+
 document.getElementById('nenBtn').onclick = e => { if (!NEN) return; NEN.doi(!NEN.bat()); e.target.textContent = NEN.bat() ? 'Xem ảnh vệ tinh' : 'Xem mặt bằng khu' };
 </script>
 '''

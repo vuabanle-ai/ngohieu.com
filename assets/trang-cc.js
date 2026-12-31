@@ -1,7 +1,7 @@
 // Giao diện sa bàn chung cư dùng chung (mẫu Lumière): cột tầng bên trái, nút tòa góc phải dưới, chú thích, mặt bằng tầng chủ đầu tư,
 // thẻ căn, thanh lọc căn (loc-can.js), link #toa-tang hoặc #mã-căn. Dựng 3D bằng assets/sa-ban-cc.js.
 // Trang chỉ cần: <div class="bc-san" id="stage">…<header class="top">…</header></div>, nạp tim-thong-minh.js, loc-can.js, nhan-ngoai.js, rồi:
-//   import { moTrang } from '/assets/trang-cc.js?v=44';
+//   import { moTrang } from '/assets/trang-cc.js?v=45';
 //   moTrang({ hinh: 'hinh-3d.json?v=1', quy: 'quy-hang.json',           // quy: { available, check, sold } theo mã căn; null nếu chưa có
 //     ten3d: 'Sa bàn 3D …', TEN: { T1: 'Tòa T1' }, tenTang: (t, f) => 'tầng hiển thị',
 //     can: (t, f, u, nhom) => ({ ma, l, loai, sd, xd, dl: [['DTSD', '…']] }),   // u: căn trong hinh-3d.json; trả null để bỏ
@@ -23,8 +23,19 @@ const CSS = `
 #toaNut{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);overflow:hidden;max-width:calc(100% - 24px);overflow-x:auto}
 #toaNut button{border:0;border-left:1px solid #e2e4e6;background:none;min-height:44px;padding:0 14px;font:700 14.5px "Be Vietnam Pro",system-ui,sans-serif;color:#1d2023;white-space:nowrap;cursor:pointer;flex:none}
 #toaNut button:first-child{border-left:0}#toaNut button:hover{background:#f1f2f3}#toaNut button[aria-pressed=true]{background:#1d2023;color:#fff}
-/* thanh tên tòa nằm TRÊN, ngay dưới tiêu đề, bên phải cột tầng (anh Hiếu yêu cầu 31/12/2026, mọi sa bàn chung cư); điện thoại do gon-dt.js lo */
-@media(min-width:701px){#toaNut{top:var(--tn-top,60px)!important;bottom:auto!important;left:96px!important;right:auto!important;max-width:calc(100% - 276px)}#toaNut button{min-height:40px;padding:0 9px;font-size:14px}#stage #nenBtn{bottom:12px!important}#stage .chu{bottom:12px!important}}
+/* iPad, máy tính (từ 701 px): hàng nút trên sa bàn xếp gọn, thẳng hàng, không để khoảng trống (anh Hiếu chốt kiểu này 31/12/2026 cho mọi sa bàn chung cư).
+   Hàng 1: tiêu đề, Ẩm thực, Tiện ích, Toàn màn hình. Hàng 2: thanh tên tòa (bỏ chữ "Tòa") sát mép trái, tiêu chí lọc căn liền bên phải, nút vệ tinh #nenBtn ở mép phải.
+   Cột tầng ngay dưới, kéo tới đáy; lọc căn không đủ chỗ ở hàng 2 thì xuống hàng 3 sát cột tầng. Vị trí do xepDau trong moTrang tính (--cc-h2…). Điện thoại do gon-dt.js lo */
+#toaNut i{font-style:normal}
+@media(min-width:701px){#stage header.top{top:10px;right:calc(var(--cc-tmh,155px) + 20px);flex-wrap:nowrap}#stage header.top .brand{padding:5px 16px;min-width:0;flex:0 1 auto}#stage header.top .brand :is(b,span){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#stage #tmh{top:10px!important}
+#toaNut{top:var(--cc-h2,62px)!important;bottom:auto!important;left:12px!important;right:auto!important;max-width:calc(100% - 24px - var(--cc-nb,0px))}#toaNut button{min-height:44px;padding:0 11px;font-size:14px}#toaNut i{display:none}
+#tangNav{top:calc(var(--cc-h2,62px) + 52px);bottom:12px}#tangToa{font-size:12px;padding:0 13px 0 3px;background-position:right 4px center}
+#stage #nenBtn#nenBtn{top:var(--cc-h2,62px)!important;bottom:auto!important;right:var(--cc-nbr,12px)!important;left:auto!important;min-height:44px;font-size:14px}
+#mbBg{top:calc(var(--cc-h2,62px) + 52px)}#stage.lc-h3 #mbBg{top:calc(var(--cc-h2,62px) + 104px)}#stage .chu{bottom:12px!important}
+#stage .lc.cc-x{top:var(--lc-t)!important;left:var(--lc-l)!important;right:auto!important;width:var(--lc-w)!important}
+#stage:has(#tangDs button[aria-pressed=true]:not(.ca)) .chu{min-width:0;max-width:none}#stage:has(#tangDs button[aria-pressed=true]:not(.ca)) .chu :is(br,span){display:none}#stage:has(#tangDs button[aria-pressed=true]:not(.ca)) .chu::after{content:"© Esri";color:#5c6166;font-size:12px;margin-left:12px}}
+@media(min-width:701px) and (max-width:1279px){#toaNut button{padding:0 6px;font-size:13.5px}#stage #nenBtn#nenBtn{padding:0 10px}}
+@media(min-width:701px) and (max-width:900px){#stage header.top .brand{padding:5px 12px}#stage header.top .brand b{font-size:17px}}
 #stage .chu{position:absolute;left:100px;bottom:12px;z-index:5;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:13px;max-width:min(470px,calc(100% - 520px));min-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 #stage .chu i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 5px 0 8px}#stage .chu i:first-child{margin-left:0}#stage .chu span{color:#5c6166;font-size:12px}
 #mbt{position:absolute;right:12px;top:128px;max-height:calc(100% - 196px);z-index:6;width:min(440px,calc(100% - 120px));background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
@@ -65,9 +76,20 @@ export async function moTrang(C) {
 <button type="button" id="mbBg" hidden>Bản vẽ gốc</button>
 <p id="tangTin" role="status" hidden></p>
 <p id="loi3d" hidden><span id="loi3dChu"></span> <button type="button" id="loi3dNut">Thử lại 3D</button></p>`);
-  // thanh tên tòa đặt ngay dưới tiêu đề trang (tiêu đề cao thấp khác nhau; trang có tiêu đề nằm ngoài sa bàn thì sát mép trên sa bàn)
-  const datTn = () => { const h = document.querySelector('header.top'), a = st.getBoundingClientRect(); if (!a.width) return; const b = h ? h.getBoundingClientRect().bottom - a.top : 0; st.style.setProperty('--tn-top', Math.max(12, Math.round(b - 4)) + 'px') };
-  datTn(); addEventListener('resize', datTn); setTimeout(datTn, 600); document.fonts && document.fonts.ready && document.fonts.ready.then(datTn);
+  // màn từ 701 px: xếp hàng nút trên sa bàn (xem khối CSS "iPad, máy tính"). Tiêu đề nằm ngoài sa bàn thì thanh tòa lên sát mép trên, cùng hàng nút Toàn màn hình
+  const rong = matchMedia('(min-width:701px)'), vua = matchMedia('(min-width:1090px) and (max-width:1279px)'), NGAN = { 'Xem ảnh vệ tinh': 'Vệ tinh', 'Xem mặt bằng khu': 'Mặt bằng' }, DAI = { 'Vệ tinh': 'Xem ảnh vệ tinh', 'Mặt bằng': 'Xem mặt bằng khu' };
+  const px = (k, v) => { v = Math.round(v) + 'px'; if (st.style.getPropertyValue(k) !== v) st.style.setProperty(k, v) }, lop = (e, c, b) => { if (e.classList.contains(c) !== b) e.classList.toggle(c, b) };   // không ghi lại giá trị cũ: MutationObserver sẽ gọi lặp mãi
+  const xepDau = () => { const K = st.getBoundingClientRect(); if (!K.width) return; const R = st.querySelector('.lc'), q = e => e.getBoundingClientRect(), hd = st.querySelector('header.top'), tm = $('tmh'), nb = $('nenBtn');
+    if (!rong.matches) { R && lop(R, 'cc-x', false); return lop(st, 'lc-h3', false) }
+    if (nb) { const c = nb.textContent.trim(), d = (vua.matches ? NGAN : DAI)[c]; if (d) { nb.textContent = d; nb.title = vua.matches ? c : '' } }   // iPad ngang: nút đổi nền ghi ngắn để tiêu chí lọc căn còn chỗ trên cùng hàng
+    const tw = tm && st.contains(tm) ? q(tm).width : 0, hb = hd ? q(hd).bottom - K.top : 0, trong = hb > 20, h2 = trong ? Math.max(62, Math.round(hb + 5)) : 10, nw = nb && getComputedStyle(nb).display !== 'none' ? q(nb).width : 0, phai = (nw ? nw + 8 : 0) + (!trong && tw ? tw + 8 : 0);
+    px('--cc-tmh', tw || 155); px('--cc-h2', h2); px('--cc-nbr', !trong && tw ? tw + 20 : 12); px('--cc-nb', phai);
+    if (!R || R.hidden || R.classList.contains('gon') || R.classList.contains('lc-hang')) { R && lop(R, 'cc-x', false); return lop(st, 'lc-h3', !!R && !R.hidden && parseFloat(R.style.top) > h2 + 40) }
+    const n = R.querySelectorAll('.lc-t .lc-o').length || 4, a = q($('toaNut')).right - K.left + 8, b = K.width - 12 - phai, d2 = b - a >= n * 118;
+    if (d2) { px('--lc-t', h2); px('--lc-l', a); px('--lc-w', Math.min(n * 168, b - a)) } else { px('--lc-t', h2 + 52); px('--lc-l', 96); px('--lc-w', Math.min(n * 168, K.width - 108)) } lop(R, 'cc-x', true); lop(st, 'lc-h3', !d2) };
+  let henDau = 0; const datTn = () => { if (!henDau) henDau = requestAnimationFrame(() => { henDau = 0; xepDau() }) };
+  addEventListener('resize', datTn); [0, 300, 800, 2000, 4500].forEach(t => setTimeout(datTn, t)); document.fonts && document.fonts.ready && document.fonts.ready.then(datTn); vua.addEventListener('change', datTn);
+  new MutationObserver(datTn).observe(st, { childList: true }); st.addEventListener('click', e => { if (e.target.id === 'nenBtn') setTimeout(datTn, 0) });
   if (!$('xem')) document.body.insertAdjacentHTML('beforeend', '<div id="xem" hidden role="dialog" aria-label="Xem ảnh"><button type="button" aria-label="Đóng">×</button><img alt="" referrerpolicy="no-referrer"><p></p></div>');
   let Q = { available: {}, check: {}, sold: {} };
   if (C.quy) try { const r = await fetch(C.quy, { cache: 'no-cache' }); if (r.ok) { const q = await r.json(); Q = { available: q.available || {}, check: q.check || {}, sold: q.sold || {} } } } catch (e) {}
@@ -90,7 +112,7 @@ export async function moTrang(C) {
   if (coQuy) st.querySelector('.chu').innerHTML = `<i style="background:#16874a"></i>Còn hàng<i style="background:#f2b705"></i>Check admin<i style="background:#8f9499"></i>Đã bán<i style="background:#fff;border:1px solid #b9bdc1"></i>Chưa có trong bảng hàng<br><span>${ghi}</span>`;
   else { const ds = [...new Set(Object.values(CAN).map(c => c.loai))].filter(l => MAU_LOAI[l]).sort((a, b) => Object.keys(MAU_LOAI).indexOf(a) - Object.keys(MAU_LOAI).indexOf(b));
     st.querySelector('.chu').innerHTML = ds.map(l => `<i style="background:${MAU_LOAI[l]}"></i>${tenLoai(l)}`).join('') + `<br><span>${C.matTien || Object.values(H.toa).some(x => x.mt) ? 'Mặt ngoài tòa theo phối cảnh, ảnh chụp chủ đầu tư; màu theo loại căn hiện trên mặt bằng khi chọn tầng (chưa có bảng hàng).' : 'Màu theo loại căn (chưa có bảng hàng).'} ${ghi}</span>` }
-  $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t]}</button>`).join('') + (C.canh && C.canh.khu ? `<button type="button" data-t="*">${C.canh.khu}</button>` : '');
+  $('toaNut').innerHTML = `<button type="button" data-t="" aria-pressed="true">Cả dự án</button>` + TK.map(t => `<button type="button" data-t="${t}">${TEN[t].replace(/^Tòa (?=[A-Z0-9])/, '<i>Tòa </i>')}</button>`).join('') + (C.canh && C.canh.khu ? `<button type="button" data-t="*">${C.canh.khu}</button>` : '');
   const S = { t: '', f: null, ma: null }; let S3 = null;
   // ---- cột tầng ----
   const veToaChon = () => { const e = $('tangToa'); if (!e.options.length) e.innerHTML = `<option value="">${TK.length > 1 ? 'Cả ' + TK.length + ' tòa' : 'Cả dự án'}</option>` + TK.map(k => `<option value="${k}">${TEN[k]}</option>`).join(''); e.value = S.t || '' };
@@ -145,6 +167,7 @@ export async function moTrang(C) {
   const DSCAN = Object.values(CAN).filter(c => !c.an).map(c => ({ ma: c.ma, ten: c.ten || c.ma, tt: tt(c.ma) === 'check' ? 'check' : coQuy && tt(c.ma) !== 'con' ? 'na' : 'con', gia: (g => g ? (g > 1e6 ? g : g * 1e6) : null)(gia(c.ma)), dt: c.dt, loai: c.loai, tang: tenTang(c.t, c.f), huong: c.huong || '', view: c.view || [] }))
     .filter(u => !coQuy || tt(u.ma) !== 'ban');
   if (window.LocCan) LocCan.tao({ khung: st, can: () => DSCAN, chon: chonCan, loc: tap => S3 && S3.loc(tap) });
+  { const R = st.querySelector('.lc'); if (R) new MutationObserver(datTn).observe(R, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] }); datTn() }
   veTang();
   const theoHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return; if (CAN[h]) return chonCan(h);
     const m = h.match(/^(.+?)(?:-([0-9]+[A-Z]?))?$/i); if (!m) return; const t = TK.find(k => k.toLowerCase() === m[1].toLowerCase()); if (!t) return;
