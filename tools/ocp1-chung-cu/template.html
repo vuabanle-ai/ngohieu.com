@@ -37,10 +37,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 /* nền tổng mặt bằng chủ đầu tư: ẩn lớp đường/hồ vẽ tay để không lệch nhau */
 .tmbmode .w,.tmbmode .rc,.tmbmode .rd,.tmbmode .pk,.tmbmode .pl{display:none}
 #map:not(.tmbmode) #tmb{display:none}
+#map:not(.tmbmode):not(.vtmode) #sat{display:none}
+.vtmode .rc,.vtmode .rd,.vtmode .pk{display:none}.vtmode .w{fill:#4fb0de;fill-opacity:.55}
+.vtmode .pl{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
+.vtmode .halo{opacity:.3}.vtmode.dim .halo:not(.on){opacity:.08}.vtmode .site{stroke-width:3.5;opacity:1}
+#g3{position:absolute;inset:0;background:#dfe7ec;touch-action:none}#g3[hidden]{display:none}
+#g3 .g3m{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;background:var(--pan);color:var(--ink);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14.5px;box-shadow:0 6px 24px rgba(0,0,0,.2);text-align:center;max-width:80%}
+body.m3 #map{visibility:hidden;pointer-events:none}
+.mode{flex:none;display:flex;background:var(--pan);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.14);overflow:hidden;pointer-events:auto}
+.mode button{border:0;background:none;font:inherit;font-weight:800;font-size:14px;padding:0 13px;min-height:42px;color:var(--ink);cursor:pointer}
+.mode button.on{background:var(--red);color:#fff}
+.zoom .r3{display:none}body.m3 .zoom .r3{display:block}
 .tmbmode .halo{opacity:.3}.tmbmode.dim .halo:not(.on){opacity:.08}
 .tmbmode .site{stroke-width:3.5;opacity:1}
 </style>
-<div id="stage"><svg id="map" role="img" aria-label="Sa bàn chung cư Vinhomes Ocean Park 1"><g id="world"></g></svg></div>
+<div id="stage"><svg id="map" role="img" aria-label="Sa bàn chung cư Vinhomes Ocean Park 1"><g id="world"></g></svg><div id="g3" hidden></div></div>
 
 <style>
 .top{position:fixed;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:3}
@@ -56,16 +67,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 #tmh~.zoom,#tmh~* .zoom{top:128px}html.tmh-bat .zoom{top:calc(66px + env(safe-area-inset-top,0px))}
 .zoom{position:fixed;right:10px;top:74px;display:flex;flex-direction:column;gap:6px;z-index:3}
 .zoom button{width:42px;height:42px;border:0;border-radius:10px;background:var(--pan);font-size:20px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.note[hidden]{display:none}
 .note{position:fixed;left:10px;bottom:8px;font-size:10.5px;color:var(--mut);background:color-mix(in srgb,var(--pan) 82%,transparent);padding:3px 8px;border-radius:6px;z-index:1;max-width:calc(100% - 20px)}
 .note a{color:inherit}
 @media (max-width:640px){.brand span{display:none}.brand{padding:9px 10px}.brand b{font-size:13px}}
 </style>
 <header class="top">
   <h1 class="brand"><b>OCEAN PARK 1</b><span>Sa bàn chung cư</span></h1>
+  <div class="mode" id="mode" role="group" aria-label="Kiểu bản đồ" hidden><button data-m="2d" class="on" aria-pressed="true">2D</button><button data-m="3d" aria-pressed="false">3D</button></div>
   <div class="chips" id="chips" aria-label="Chọn khu"></div>
 </header>
-<div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem toàn khu" title="Xem toàn khu">⤢</button><button id="zbg" aria-label="Đổi nền: tổng mặt bằng hoặc sơ đồ" title="Đổi nền" style="font-size:11px;line-height:1.1">Nền</button></div>
-<div class="note">Nền: tổng mặt bằng tiện ích Vinhomes Ocean Park (tài liệu chủ đầu tư, minh hoạ); hình khối toà © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Số liệu tổng hợp từ nguồn công khai, cập nhật 12/2026, cần đối chiếu tài liệu chủ đầu tư.</div>
+<div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem toàn khu" title="Xem toàn khu">⤢</button><button id="zbg" aria-label="Đổi nền: mặt bằng, ảnh vệ tinh, sơ đồ" title="Đổi nền" style="font-size:10.5px;line-height:1.1">Nền</button><button id="zrl" class="r3" aria-label="Xoay trái">↺</button><button id="zrr" class="r3" aria-label="Xoay phải">↻</button></div>
+<div class="note" id="note2">Nền: tổng mặt bằng tiện ích Vinhomes Ocean Park (tài liệu chủ đầu tư, minh hoạ) đặt trên ảnh vệ tinh © Esri; hình khối toà © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Số liệu tổng hợp từ nguồn công khai, cập nhật 12/2026, cần đối chiếu tài liệu chủ đầu tư.</div>
+<div class="note" id="note3" hidden>Bản đồ 3D: kéo để xoay, chụm hoặc cuộn để phóng, bấm vào toà để xem thông tin. Khối toà, chiều cao dựng minh hoạ theo số tầng công bố; ảnh vệ tinh © Esri, hình khối © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
 
 <style>
 .panel{position:fixed;z-index:4;background:var(--pan);box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;flex-direction:column}
@@ -117,9 +131,9 @@ const pts=p=>p.map(q=>q[0]+','+(-q[1])).join(' ');
 const TW={};D.towers.forEach(t=>TW[t.c]=t);
 // ---------- vẽ bản đồ ----------
 (function draw(){
-  let h='<rect x="-600" y="-3200" width="4600" height="3800" fill="var(--land)"/>';
+  let h='<rect x="-4000" y="-6200" width="11000" height="10000" fill="var(--land)"/><g id="sat"></g>';
   const T=D.tmb;
-  h+=`<defs><clipPath id="cp"><polygon points="${pts(T.clip)}"/></clipPath></defs><g id="tmb" clip-path="url(#cp)"><image id="tmbi" href="tmb.jpg" width="${T.w}" height="${T.h}" preserveAspectRatio="none" transform="matrix(${T.mat.join(' ')})"/></g>`;
+  h+=`<g id="tmb"><image id="tmbi" href="${T.anh}" width="${T.w}" height="${T.h}" preserveAspectRatio="none" transform="matrix(${T.mat.join(' ')})"/></g>`;
   D.water.forEach(w=>h+=`<polygon class="w" points="${pts(w.p)}"/>`);
   const W={p:26,s:18,t:12};
   D.roads.forEach(r=>h+=`<polyline class="rc" stroke-width="${W[r.k]+3}" points="${pts(r.p)}"/>`);
@@ -136,7 +150,7 @@ const TW={};D.towers.forEach(t=>TW[t.c]=t);
   $('#chips').innerHTML=Object.keys(D.zones).map(k=>`<button data-z="${k}"><i style="background:${D.zones[k].color}"></i>${esc(D.zones[k].short)}</button>`).join('');
 })();
 // ---------- kéo / phóng ----------
-let V={k:.3,x:0,y:0},sel=null,anim=0;
+let V={k:.3,x:0,y:0},sel=null,anim=0,satT=0,mode='2d',G3=null;
 const zls=[...world.querySelectorAll('.zl')],pls=[...world.querySelectorAll('.pl')],tls=[...world.querySelectorAll('.tl')];
 function apply(){
   world.setAttribute('transform',`translate(${V.x},${V.y}) scale(${V.k})`);
@@ -149,6 +163,7 @@ function apply(){
   const ps=Math.max(.6,Math.min(1.1,V.k*2.6))/V.k;
   pls.forEach(t=>{const m=t.getAttribute('transform').replace(/ scale\([^)]*\)/,'');t.setAttribute('transform',m+` scale(${ps})`)});
   svg.classList.toggle('far',V.k<.33);svg.classList.toggle('near',V.k>=1.5);
+  clearTimeout(satT);satT=setTimeout(sat,140);
 }
 function avail(){ // vùng nhìn thấy không bị bảng che
   const W=innerWidth,H=innerHeight,p=$('#panel');let l=0,t=64,r=W,b=H-26;
@@ -179,13 +194,89 @@ const up=e=>{P.delete(e.pointerId);pinch=0;svg.classList.remove('drag')};
 svg.addEventListener('pointerup',e=>{const wasTap=P.size==1&&moved<=6;up(e);if(wasTap)tap(document.elementFromPoint(e.clientX,e.clientY))});
 svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0016),e.clientX,e.clientY)},{passive:false});
-$('#zin').onclick=()=>zoomAt(1.5,innerWidth/2,innerHeight/2);$('#zout').onclick=()=>zoomAt(1/1.5,innerWidth/2,innerHeight/2);
-$('#zfit').onclick=()=>fit(D.box,24);
-// nền: tổng mặt bằng (mặc định) hoặc sơ đồ đường – hồ
-function setBg(t){svg.classList.toggle('tmbmode',t);$('#zbg').textContent=t?'Sơ đồ':'TMB';try{localStorage.setItem('ocp1bg',t?'tmb':'vec')}catch(e){}}
+const dk3=(...a)=>G3&&G3.dk(...a);
+$('#zin').onclick=()=>mode=='3d'?dk3(0,0,.8,0,0):zoomAt(1.5,innerWidth/2,innerHeight/2);$('#zout').onclick=()=>mode=='3d'?dk3(0,0,1.25,0,0):zoomAt(1/1.5,innerWidth/2,innerHeight/2);
+$('#zfit').onclick=()=>mode=='3d'?(G3&&G3.nhin(null)):fit(D.box0,16);
+$('#zrl').onclick=()=>dk3(.2,0,1,0,0);$('#zrr').onclick=()=>dk3(-.2,0,1,0,0);
+// nền 2D: tổng mặt bằng trên ảnh vệ tinh (mặc định) -> chỉ ảnh vệ tinh -> sơ đồ đường, hồ. Nút ghi tên nền kế tiếp.
+const BG=['tmb','vt','vec'],BGT={tmb:'Mặt<br>bằng',vt:'Vệ<br>tinh',vec:'Sơ<br>đồ'};let bg='tmb';
+function lbBg(){const n3=G3&&G3.them&&G3.them();$('#zbg').innerHTML=mode=='3d'?(n3&&!n3.bat()?BGT.tmb:BGT.vt):BGT[BG[(BG.indexOf(bg)+1)%3]]}
+function setBg(t){bg=BG.includes(t)?t:'tmb';svg.classList.toggle('tmbmode',bg=='tmb');svg.classList.toggle('vtmode',bg=='vt');lbBg();try{localStorage.setItem('ocp1bg',bg)}catch(e){}sat()}
+$('#zbg').onclick=()=>{if(mode=='3d'){const n3=G3&&G3.them&&G3.them();if(n3){n3.doi(!n3.bat());lbBg()}return}setBg(BG[(BG.indexOf(bg)+1)%3])};
+$('#tmbi').addEventListener('error',()=>{if(bg=='tmb')setBg('vt')});
+// ---------- ảnh vệ tinh Esri dưới nền 2D: chỉ nạp các ô đang nhìn, theo mức phóng ----------
+const NS='http://www.w3.org/2000/svg',KXm=Math.cos(21*Math.PI/180)*111320/1e6,KYm=110574/1e6,SATG=$('#sat'),SZ={};
+const x2lon=x=>x/1e6/KXm+105.930,y2lat=y=>-y/1e6/KYm+20.986,lon2x=l=>(l-105.930)*1e6*KXm,lat2y=l=>-(l-20.986)*1e6*KYm;
+const lon2t=(l,z)=>(l+180)/360*2**z,lat2t=(l,z)=>(1-Math.asinh(Math.tan(l*Math.PI/180))/Math.PI)/2*2**z,t2lon=(x,z)=>x/2**z*360-180,t2lat=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI;
+function sat(){
+  if(mode=='3d'||bg=='vec'||!SATG)return;
+  const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+  const zc=Math.max(14,Math.min(18,Math.round(Math.log2(146150*V.k*dpr/1.45))));
+  const x0=-V.x/V.k,x1=(W-V.x)/V.k,y0=-V.y/V.k,y1=(H-V.y)/V.k;
+  [14,zc].forEach(z=>{
+    const a=Math.floor(lon2t(x2lon(x0),z)),b=Math.floor(lon2t(x2lon(x1),z)),c=Math.floor(lat2t(y2lat(y0),z)),d=Math.floor(lat2t(y2lat(y1),z));
+    if((b-a+1)*(d-c+1)>90)return;
+    let g=SZ[z];if(!g){g=SZ[z]=document.createElementNS(NS,'g');g.dataset.z=z;const sau=[...SATG.children].find(e=>+e.dataset.z>z);SATG.insertBefore(g,sau||null)}
+    for(let x=a;x<=b;x++)for(let y=c;y<=d;y++){const id=y+'_'+x;if(g.querySelector('[data-i="'+id+'"]'))continue;
+      const X0=lon2x(t2lon(x,z)),X1=lon2x(t2lon(x+1,z)),Y0=lat2y(t2lat(y,z)),Y1=lat2y(t2lat(y+1,z)),e=document.createElementNS(NS,'image');
+      e.dataset.i=id;e.setAttribute('x',X0);e.setAttribute('y',Y0);e.setAttribute('width',(X1-X0)*1.004);e.setAttribute('height',(Y1-Y0)*1.004);e.setAttribute('preserveAspectRatio','none');
+      e.addEventListener('error',()=>e.remove());e.setAttribute('href',`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`);g.appendChild(e)}
+    if(g.childElementCount>220)[...g.children].forEach(e=>{const X=+e.getAttribute('x'),Y=+e.getAttribute('y'),w=+e.getAttribute('width');if(X+w<x0-w*2||X>x1+w*2||Y+w<y0-w*2||Y>y1+w*2)e.remove()});
+  });
+  for(const z in SZ)if(+z!=14&&+z!=zc&&Math.abs(z-zc)>1){SZ[z].remove();delete SZ[z]}
+}
+// ---------- bản đồ 3D (chỉ trên web): assets/sa-ban-cc.js dựng 66 khối toà trên cùng nền tổng mặt bằng + ảnh vệ tinh ----------
+let g3p=null,C3=null;
+function nen3({THREE,scene,cam,r,can}){
+  C3={THREE,scene,cam,can};   // tổng mặt bằng trải nền cảnh 3D, cùng phép đặt với bản 2D
+  const T=D.tmb,m=T.mat,[cx,cy]=D.h3.c,P=(u,v)=>[m[0]*u+m[2]*v+m[4]-cx,0,m[1]*u+m[3]*v+m[5]+cy];
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([P(0,0),P(T.w,0),P(T.w,T.h),P(0,T.h)].flat(),3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));g.setIndex([0,3,2,0,2,1]);
+  const k=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,depthWrite:false,side:THREE.DoubleSide}));k.position.y=-.2;k.renderOrder=-1.6;k.visible=false;scene.add(k);
+  let bat=true;new THREE.TextureLoader().load(T.anh,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());k.material.map=t;k.material.needsUpdate=true;k.visible=bat;can()});
+  return {ve(){},bat:()=>bat,doi(on){bat=!!on;k.visible=bat&&!!k.material.map;can()}};
+}
+// lướt bản đồ 3D cho điểm (x, z) vào giữa phần màn hình không bị bảng che, giữ nguyên góc nhìn và mức phóng (G3.dk chỉ rê theo màn hình nên đo trước một bước rê)
+function bay3(x,z){
+  if(!G3||!C3)return;const {THREE,cam}=C3,a=avail(),W=innerWidth,H=innerHeight;
+  const p0=cam.position.clone();G3.dk(0,0,1,1,0);const e1=[cam.position.x-p0.x,cam.position.z-p0.z],p1=cam.position.clone();G3.dk(0,0,1,0,1);const e2=[cam.position.x-p1.x,cam.position.z-p1.z];
+  cam.updateMatrixWorld();const v=new THREE.Vector3((a.l+a.r)/W-1,1-(a.t+a.b)/H,.5).unproject(cam).sub(cam.position);if(v.y>-1e-3)return;
+  const t=-cam.position.y/v.y,dx=x-(cam.position.x+v.x*t),dz=z-(cam.position.z+v.z*t),det=e1[0]*e2[1]-e2[0]*e1[1];if(!det||!isFinite(dx+dz))return;
+  const A=(dx*e2[1]-e2[0]*dz)/det,B=(e1[0]*dz-dx*e1[1])/det,N=24,em=k=>k*k*(3-2*k);let i=0;
+  (function buoc(){const d=em((i+1)/N)-em(i/N);G3.dk(0,0,1,A*d,B*d);if(++i<N)requestAnimationFrame(buoc)})();
+}
+// vòng đỏ quanh mái toà đang chọn trên bản đồ 3D
+let vong3=null;
+function chon3(c){
+  if(!C3)return;const {THREE,scene,can}=C3;if(vong3){scene.remove(vong3);vong3.geometry.dispose();vong3=null}
+  const t=c&&TW[c];if(t){const [cx,cy]=D.h3.c,x=t.m[0]-cx,z=cy-t.m[1],R=Math.max(...t.p.map(q=>Math.hypot(q[0]-t.m[0],q[1]-t.m[1])))+7;
+    vong3=new THREE.Mesh(new THREE.TorusGeometry(R,2.2,8,56),new THREE.MeshBasicMaterial({color:0xe11d2a,toneMapped:false}));vong3.rotation.x=Math.PI/2;vong3.position.set(x,5.5+3.3*D.h3.n[c]+2,z);scene.add(vong3);bay3(x,z)}
+  can();
+}
+function bat3(){
+  if(g3p)return g3p;
+  const box=$('#g3');box.innerHTML='<p class="g3m">Đang dựng bản đồ 3D…</p>';
+  return g3p=import('/assets/sa-ban-cc.js?v=40').then(({taoSaBan})=>{
+    const [cx,cy]=D.h3.c,H={tam:D.h3.tam,lat:D.h3.lat,tang:{h1:5.5,h:3.3},toa:{}};
+    const dt=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0);
+    D.towers.forEach(t=>{let v=t.p.slice(0,-1).map(q=>[+(q[0]-cx).toFixed(1),+(cy-q[1]).toFixed(1)]);if(dt(v)*D.h3.s<0)v.reverse();
+      const o=H.toa[t.c]={ten:[t.lb],vien:v,n:D.h3.n[t.c]};if(D.h3.mt[t.c])o.mt=D.h3.mt[t.c]});
+    box.innerHTML='';
+    G3=taoSaBan(box,H,{ten:'Bản đồ 3D chung cư Vinhomes Ocean Park 1: 66 toà trên tổng mặt bằng khu và ảnh vệ tinh',xa:2.4,coChu:2.2,toMauLoai:false,goc:[-.3,.62,.78],
+      vt:[[15,3,-4,6],[17,4,-2,4]],them:nen3,onToa:k=>{if(k&&TW[k])showTower(k)}});
+    lbBg();
+  }).catch(e=>{console.warn('3D',e);g3p=null;G3=null;box.innerHTML='<p class="g3m">Máy này chưa chạy được bản đồ 3D. Anh/chị xem bản đồ 2D nhé.</p>'});
+}
+function setMode(m){
+  mode=m=='3d'?'3d':'2d';document.body.classList.toggle('m3',mode=='3d');$('#g3').hidden=mode!='3d';$('#note2').hidden=mode=='3d';$('#note3').hidden=mode!='3d';
+  document.querySelectorAll('#mode button').forEach(b=>{const on=b.dataset.m==mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  try{history.replaceState(null,'',mode=='3d'?'#3d':location.pathname+location.search)}catch(e){}
+  if(mode=='3d')bat3().then(()=>{dispatchEvent(new Event('resize'));lbBg();if(G3&&sel&&sel.c)chon3(sel.c)});else{lbBg();sat();if(sel&&sel.c)showTower(sel.c);else if(sel)showZone(sel.z)}
+}
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!=mode)setMode(b.dataset.m)};
+if(WEB)$('#mode').hidden=false;
 let bg0='tmb';try{bg0=localStorage.getItem('ocp1bg')||'tmb'}catch(e){}
-setBg(bg0!='vec');$('#zbg').onclick=()=>setBg(!svg.classList.contains('tmbmode'));
-$('#tmbi').addEventListener('error',()=>{svg.classList.remove('tmbmode');$('#zbg').style.display='none'});
+setBg(bg0);
 function tap(el){if(!el||!el.closest)return;const z=el.closest('.zl');if(z)return showZone(z.dataset.z);if(el.classList&&el.classList.contains('tw'))return showTower(el.dataset.c);}
 world.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const z=e.target.closest('.zl');if(z){e.preventDefault();showZone(z.dataset.z)}}});
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)showZone(b.dataset.z)};
@@ -215,7 +306,9 @@ function showZone(k){
   if(z.plan)h+=`<h3>Mặt bằng tổng thể khu</h3>`+fig(z.plan,'Mặt bằng '+z.name);
   if(z.link)h+=`<a class="go" href="${esc(z.link[0])}">${esc(z.link[1])} →</a>`;
   h+=WEB?`<p class="src">Số liệu tổng hợp từ nguồn công khai, cần đối chiếu tài liệu chủ đầu tư khi giao dịch.</p>`:`<p class="src">Nguồn số liệu và ảnh mặt bằng: <a href="${esc(z.src)}" target="_blank" rel="noopener">${esc(host(z.src))} ↗</a></p>`;
-  open(z.color,z.name,`${z.dev} · ${ts.length} toà`,h);mark(k);requestAnimationFrame(()=>fit(bbox(ts),50,2.4));
+  open(z.color,z.name,`${z.dev} · ${ts.length} toà`,h);mark(k);
+  if(mode=='3d'){if(G3){const b=bbox(ts),mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2;chon3(null);bay3(mx-D.h3.c[0],D.h3.c[1]-my)}}
+  else requestAnimationFrame(()=>fit(bbox(ts),50,2.4));
 }
 function showTower(c){
   const t=TW[c],z=D.zones[t.z];sel={z:t.z,c};
@@ -225,27 +318,30 @@ function showTower(c){
   if(t.l)rows.push(['Thang máy',t.l]);rows.push(['Bàn giao',t.h||z.facts.find(f=>f[0]=='Bàn giao')?.[1]||z.status]);
   if(t.sh)rows.push(['Shop chân đế',t.sh]);
   let h='';
+  if(mode=='3d')h+=z.link?`<a class="go" style="margin:0 0 12px" href="${esc(z.link[0])}">Mặt bằng tầng 3D: ${esc(z.link[1].replace(/^Mở /,'mở '))} →</a>`:`<p class="warn">Mặt bằng tầng dạng 3D (cắt tầng ngay trên toà) của toà này đang được dựng. Tạm thời xem bản vẽ mặt bằng bên dưới.</p>`;
   if(t.ill)h+=`<p class="warn">Vị trí và hình khối toà này trên sa bàn là minh hoạ trong ranh lô đất.</p>`;
   h+='<dl>'+rows.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+'</dl>';
   h+=`<h3>Mặt bằng tầng</h3>`+(t.img.length?t.img.map(x=>fig(x[0],x[1])).join(''):`<p class="src">Chưa có ảnh mặt bằng công khai cho toà này.</p>`);
   if(t.si&&t.si.length)h+=`<h3>Mặt bằng shop chân đế</h3>`+t.si.map(x=>fig(x[0],x[1])).join('');
   else if(t.sh)h+=`<h3>Shop chân đế</h3><p class="src">${esc(t.sh)}. Chưa có bản vẽ mặt bằng shop riêng cho toà này.</p>`;
-  if(z.link)h+=`<a class="go" href="${esc(z.link[0])}">${esc(z.link[1])} →</a>`;
+  if(z.link&&mode!='3d')h+=`<a class="go" href="${esc(z.link[0])}">${esc(z.link[1])} →</a>`;
   if(!WEB)h+=`<p class="src">Nguồn số liệu và ảnh mặt bằng: <a href="${esc(t.src)}" target="_blank" rel="noopener">${esc(host(t.src))} ↗</a></p>`;
   h+=`<button class="back" data-zb="${t.z}">← Cả khu ${esc(z.name)}</button>`;
-  open(z.color,'Toà '+t.c,z.name+(t.sub?' · '+t.sub:''),h);mark(t.z,c);requestAnimationFrame(()=>fit(bbox([t]),90,2.8));
+  open(z.color,'Toà '+t.c,z.name+(t.sub?' · '+t.sub:''),h);mark(t.z,c);
+  if(mode=='3d')chon3(c);else requestAnimationFrame(()=>fit(bbox([t]),90,2.8));
 }
 $('#pb').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.c)return showTower(b.dataset.c);if(b&&b.dataset.zb)return showZone(b.dataset.zb);
   if(e.target.tagName=='IMG'&&e.target.dataset.u){$('#lbi').src=e.target.dataset.u;$('#lb').classList.remove('big');$('#lb').classList.add('open')}});
 // ảnh không tải được (ví dụ trang xem trước chặn ảnh ngoài) → đổi thành liên kết mở ảnh
 $('#pb').addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG')return;const a=document.createElement('a');a.className='imglink';a.href=i.dataset.u;a.target='_blank';a.rel='noopener';a.textContent='Chưa tải được ảnh, bấm để mở ↗';i.replaceWith(a)},true);
 $('#lbi').onclick=()=>$('#lb').classList.toggle('big');$('#lbx').onclick=()=>$('#lb').classList.remove('open');
-function closePanel(){$('#panel').classList.remove('open','tall');svg.classList.remove('dim');world.querySelectorAll('.on,.sel,.hide').forEach(e=>e.classList.remove('on','sel','hide'));document.querySelectorAll('#chips .on').forEach(b=>b.classList.remove('on'));sel=null}
+function closePanel(){$('#panel').classList.remove('open','tall');svg.classList.remove('dim');if(mode=='3d')chon3(null);world.querySelectorAll('.on,.sel,.hide').forEach(e=>e.classList.remove('on','sel','hide'));document.querySelectorAll('#chips .on').forEach(b=>b.classList.remove('on'));sel=null}
 $('#px').onclick=closePanel;$('#ptall').onclick=()=>$('#panel').classList.toggle('tall');
 addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else closePanel()}});
 addEventListener('resize',()=>{if(!sel)fitNow()});
-function fitNow(){const a=avail(),b=D.box,k=Math.min((a.r-a.l-24)/(b[2]-b[0]),(a.b-a.t-24)/(b[3]-b[1]));V={k,x:(a.l+a.r)/2-(b[0]+b[2])/2*k,y:(a.t+a.b)/2+(b[1]+b[3])/2*k};apply()}
+function fitNow(){const a=avail(),b=D.box0,k=Math.min((a.r-a.l-24)/(b[2]-b[0]),(a.b-a.t-24)/(b[3]-b[1]));V={k,x:(a.l+a.r)/2-(b[0]+b[2])/2*k,y:(a.t+a.b)/2+(b[1]+b[3])/2*k};apply()}
 fitNow();
+if(WEB&&location.hash=='#3d')setMode('3d');
 </script>
 </body>
 </html>

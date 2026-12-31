@@ -23,7 +23,26 @@ def rect(cx,cy,L,W,deg):
 geo={}
 for line in BLD.strip().split('\n'):
     c,lv,pp=line.split('|'); geo[c]=mu(pp)
-for c,v in ILL.items(): geo[c]=rect(*v)
+# 10 tòa Masteri Lakeside, Lumière Orient Pearl, The Senique: viền thật lấy từ bộ khối 3D Ocean Park 1 (du-an/The-Senique/vin1/toan-khu-3d.json)
+RR=6378137.0; TAM3=[11794351,2392034]; KS3=1/math.cos(math.radians(21.0013))
+def canh2m(x,z):   # mét cảnh 3D -> mét sa bàn 2D (y lên bắc)
+    X=TAM3[0]+x*KS3; Y=TAM3[1]-z*KS3
+    return [round((math.degrees(X/RR)-105.930)*1e6*KX,1), round((math.degrees(2*math.atan(math.exp(Y/RR))-math.pi/2)-20.986)*1e6*KY,1)]
+def m2canh(x,y):
+    lon=x/1e6/KX+105.930; lat=y/1e6/KY+20.986
+    return [round((math.radians(lon)*RR-TAM3[0])/KS3,1), round((TAM3[1]-RR*math.log(math.tan(math.pi/4+math.radians(lat)/2)))/KS3,1)]
+H3=json.load(open(os.path.join(G,'..','..','du-an','The-Senique','vin1','toan-khu-3d.json'),encoding='utf8'))['toa']
+DOI3={'Lumière Orient Pearl·61':'Foresta 1','Lumière Orient Pearl·62':'Foresta 2','The Senique·S1':'Senique 1','The Senique·S2':'Senique 2','The Senique·SP':'Senique Premier'}
+K3={DOI3.get(k,k.split('·')[1]):k for k in H3}
+assert set(K3)==set(T), set(K3)^set(T)
+# Khối 3D gốc đặt theo tổng mặt bằng cũ, khớp quanh The Senique; càng xuống nam càng lệch so với OpenStreetMap (tới khoảng 60 m).
+# 10 tòa lấy viền từ đó được dời theo độ lệch của 3 tòa OpenStreetMap gần nhất để nằm đúng chỗ trên nền của trang này.
+ct3={c:centroid((lambda v:v+v[:1])([canh2m(*p) for p in H3[K3[c]]['vien']])) for c in T}
+lech={c:(centroid(geo[c])[0]-ct3[c][0],centroid(geo[c])[1]-ct3[c][1]) for c in geo}
+print('lệch khối OSM so với khối 3D gốc (m): tb %.0f, lớn nhất %.0f'%(sum(math.hypot(*d) for d in lech.values())/len(lech),max(math.hypot(*d) for d in lech.values())))
+for c in ILL:
+    gan=sorted(lech,key=lambda o:math.hypot(ct3[o][0]-ct3[c][0],ct3[o][1]-ct3[c][1]))[:3]; dx=sum(lech[o][0] for o in gan)/3; dy=sum(lech[o][1] for o in gan)/3
+    v=[[round(x+dx,1),round(y+dy,1)] for x,y in (canh2m(*p) for p in H3[K3[c]]['vien'])]; geo[c]=v+v[:1]; print('  ',c,'dời',round(dx),round(dy),'theo',gan)
 def key(c): return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)',c)]
 towers=[]
 for c in sorted(T,key=lambda c:(list(ZONES).index(T[c][0]),key(c))):
@@ -31,7 +50,7 @@ for c in sorted(T,key=lambda c:(list(ZONES).index(T[c][0]),key(c))):
     assert c in geo, c
     lb=c.replace('Senique ','S').replace('Premier','Premier').replace('Palma ','Palma ').replace('Foresta ','Foresta ')
     if c=='Senique Premier': lb='Premier'
-    towers.append(dict(c=c,z=z,p=geo[c],m=centroid(geo[c]),lb=lb,f=str(f),u=u,pf=pf,l=l,b=b,sh=sh,img=img,si=SHOP.get(c,[]),src=src,sub=SUB.get(c,''),h=HAND.get(c,''),ill=1 if c in ILL else 0))
+    towers.append(dict(c=c,z=z,p=geo[c],m=centroid(geo[c]),lb=lb,f=str(f),u=u,pf=pf,l=l,b=b,sh=sh,img=img,si=SHOP.get(c,[]),src=src,sub=SUB.get(c,''),h=HAND.get(c,''),ill=0))
 assert len(towers)==66 and not (set(geo)-set(T)), set(geo)-set(T)
 zones={}
 LOFF={'s2':(0,0),'s1':(0,0)}
@@ -58,6 +77,12 @@ data=dict(zones=zones,towers=towers,
           dict(t='Đường Lý Thánh Tông',x=870,y=1590,r=-33),dict(t='Đường Đại Tây Dương',x=2420,y=1600,r=38.5),dict(t='Đường Hải Đăng',x=745,y=1205,r=46),
           dict(t='Nhà xe',x=1675,y=1560-0,r=0) if False else dict(t='Đường Biển Hồ',x=1500,y=1330,r=54)],
   box=[min(allx)-40,min(ally)-40,max(allx)+40,max(ally)+40], shopsrc=SHOPSRC, tmb=json.load(open('tmb.json')))
+# bản đồ 3D (assets/sa-ban-cc.js): cảnh mét quanh tâm khu, x sang đông, z sang nam; mặt tiền ảnh thật và số tầng lấy từ bộ khối 3D Ocean Park 1
+_cx=round((min(allx)+max(allx))/2); _cy=round((min(ally)+max(ally))/2); _lon=_cx/1e6/KX+105.930; _lat=_cy/1e6/KY+20.986
+_v=H3['The Zenpark·R1.01']['vien']; _s=1 if sum(_v[i][0]*_v[(i+1)%len(_v)][1]-_v[(i+1)%len(_v)][0]*_v[i][1] for i in range(len(_v)))>0 else -1
+data['h3']=dict(s=_s,c=[_cx,_cy],lat=round(_lat,5),tam=[round(math.radians(_lon)*RR,1),round(RR*math.log(math.tan(math.pi/4+math.radians(_lat)/2)),1)],
+  n={t['c']:(int(t['f']) if str(t['f']).isdigit() else H3[K3[t['c']]].get('n') or 26) for t in towers}, mt={t['c']:H3[K3[t['c']]].get('mt') for t in towers})
+_r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):
     if 'shop-chan-de' in n: return 'Shop chân đế'
