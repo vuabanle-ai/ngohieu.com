@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:46 31/12/2026",
+"updated": "11:00 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -26,6 +26,22 @@
 "Đất Việt"
 ],
 "available": {
+"AD10-36": {
+"src": [
+"VSR"
+],
+"loai": "BT Đơn lập",
+"dt": "182.56",
+"dtxd": "325.4",
+"tcbg": "Thô",
+"huong": "Tây Nam",
+"gia": 30776260110,
+"bg": {
+"tttd": 30622000000,
+"tts": 28315000000,
+"vay": 33082000000
+}
+},
 "AD12-36": {
 "src": [
 "VHS"
@@ -42,11 +58,20 @@
 "vay": 31935585953
 }
 },
+"AD6-12": {
+"src": [
+"SSM"
+],
+"loai": "Shophouse",
+"dt": "140.0",
+"dtxd": "378.4",
+"tcbg": "Thô",
+"gia": 20118058630
+},
 "AD6-14": {
 "src": [
 "MD Land",
-"Newstarland",
-"SSM"
+"Newstarland"
 ],
 "loai": "Shophouse",
 "dt": "140",
@@ -75,7 +100,6 @@
 },
 "AD6-28": {
 "src": [
-"SSM",
 "Tân Hương Phát",
 "VSL"
 ],
@@ -92,8 +116,7 @@
 },
 "AD6-70": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
 "dt": "140.0",
@@ -108,8 +131,7 @@
 },
 "AD6-88": {
 "src": [
-"Phúc Lộc",
-"SSM"
+"Phúc Lộc"
 ],
 "loai": "Shophouse",
 "dt": "140.0",
@@ -121,40 +143,9 @@
 "vay": 18667000000
 }
 },
-"AD7-36": {
-"src": [
-"5S"
-],
-"loai": "AD7-36",
-"dtxd": "325.4",
-"tcbg": "Biệt thự đơn lập - GÓC",
-"huong": "Thô",
-"bg": {
-"tts": 30552719561,
-"vay": 28109000000
-}
-},
-"AD9-36": {
-"src": [
-"5S",
-"Novasky",
-"VSL"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "182.56",
-"dtxd": "325.4",
-"tcbg": "Thô",
-"huong": "TN-TB",
-"gia": 30776000000,
-"bg": {
-"tts": 28315000000,
-"vay": 31698000000
-}
-},
 "BX-206": {
 "src": [
 "Novasky",
-"SSM",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -218,6 +209,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -245,6 +237,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 15930708915,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSR",
 "gia": 15930708915,
 "tcbg": "Thô có thang"
 },
@@ -305,8 +302,7 @@
 },
 "KĐ-308": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
 "dt": "155.5",
@@ -335,6 +331,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -362,6 +359,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 24096814507,
+"tcbg": "Thô không thang"
+},
+{
+"src": "VSR",
 "gia": 24096814507,
 "tcbg": "Thô không thang"
 },
@@ -422,8 +424,7 @@
 },
 "KĐ-75": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
@@ -480,6 +481,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH Xẻ Khe",
@@ -512,6 +514,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 21618050259,
+"tcbg": "Hoàn thiện"
+},
+{
+"src": "VSR",
 "gia": 21618050259,
 "tcbg": "Hoàn thiện"
 },
@@ -671,9 +678,24 @@
 "tcbg": "Hoàn thiện",
 "gia": 18925567236
 },
+"KĐ5-83": {
+"src": [
+"SSM"
+],
+"loai": "SH",
+"dt": "84",
+"dtxd": "316.6",
+"tcbg": "Hoàn thiện",
+"gia": 19320354179,
+"bg": {
+"tttd": 17294787760,
+"tts": 15992949450,
+"vay": 17902312310
+},
+"quy": "Độc quyền SSM"
+},
 "KĐ6-103": {
 "src": [
-"SSM",
 "Tân Thời Đại"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -689,8 +711,7 @@
 },
 "KĐ6-111": {
 "src": [
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
@@ -707,7 +728,6 @@
 "KĐ6-113": {
 "src": [
 "Mayhomes",
-"SSM",
 "Tân Thời Đại"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -723,8 +743,7 @@
 },
 "KĐ6-26": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "170.0",
@@ -739,8 +758,7 @@
 },
 "KĐ6-34": {
 "src": [
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "170.0",
@@ -756,8 +774,7 @@
 },
 "KĐ6-38": {
 "src": [
-"Newstarland",
-"SSM"
+"Newstarland"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "153.0",
@@ -772,8 +789,7 @@
 "KĐ6-40": {
 "src": [
 "MD Land",
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "BTSL - Shop",
 "dt": "153",
@@ -810,8 +826,7 @@
 },
 "KĐ6-78": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "BTSL - Shop",
 "dt": "153",
@@ -828,7 +843,6 @@
 },
 "KĐ6-84": {
 "src": [
-"SSM",
 "VSL"
 ],
 "loai": "VBCN",
@@ -854,7 +868,6 @@
 "KĐ7-105": {
 "src": [
 "Mayhomes",
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -884,7 +897,6 @@
 "KĐ7-106": {
 "src": [
 "Home Plus",
-"SSM",
 "Tân Thời Đại"
 ],
 "loai": "Biệt thự song lập - Shop",
@@ -901,8 +913,7 @@
 "KĐ7-107": {
 "src": [
 "Mayhomes",
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "153.0",
@@ -929,8 +940,7 @@
 },
 "KĐ7-108": {
 "src": [
-"Phúc Lộc",
-"SSM"
+"Phúc Lộc"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
@@ -943,8 +953,7 @@
 },
 "KĐ7-109": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "BTSL - Shop",
 "dt": "153",
@@ -961,7 +970,6 @@
 },
 "KĐ7-111": {
 "src": [
-"SSM",
 "VSL"
 ],
 "loai": "VBCN",
@@ -975,7 +983,6 @@
 },
 "KĐ7-115": {
 "src": [
-"SSM",
 "VSL"
 ],
 "loai": "VBCN",
@@ -987,10 +994,25 @@
 "vay": 27372464108
 }
 },
+"KĐ7-66": {
+"src": [
+"SSM"
+],
+"loai": "BTSL Shop",
+"dt": "150",
+"dtxd": "355.9",
+"tcbg": "Thô không thang",
+"gia": 24863886141,
+"bg": {
+"tttd": 22370873840,
+"tts": 20687665500,
+"vay": 23156371070
+},
+"quy": "Độc quyền SSM"
+},
 "KĐ7-67": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Song lập",
 "dtxd": "351.1",
@@ -1004,8 +1026,7 @@
 },
 "KĐ7-70": {
 "src": [
-"Home Plus",
-"SSM"
+"Home Plus"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
@@ -1050,8 +1071,7 @@
 },
 "KĐ7-74": {
 "src": [
-"Queen Land",
-"SSM"
+"Queen Land"
 ],
 "loai": "Biệt thự song lập - Shop",
 "dt": "150.0",
@@ -1067,7 +1087,6 @@
 "KĐ7-98": {
 "src": [
 "MD Land",
-"SSM",
 "VSL"
 ],
 "loai": "BTSL - Shop",
@@ -1253,6 +1272,16 @@
 "vay": 40066000000
 }
 },
+"NT1-108": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "140.1",
+"dtxd": "338.4",
+"tcbg": "Thô không thang",
+"gia": 33763290072
+},
 "NT1-127": {
 "src": [
 "VSL"
@@ -1264,19 +1293,6 @@
 "bg": {
 "tts": 35590000000,
 "vay": 39832178464
-}
-},
-"NT1-130": {
-"src": [
-"5S"
-],
-"loai": "NT1-130",
-"dtxd": "377.1",
-"tcbg": "Biệt thự song lập",
-"huong": "Thô không thang",
-"bg": {
-"tts": 38699722618,
-"vay": 35614000000
 }
 },
 "NT1-131": {
@@ -1295,6 +1311,16 @@
 "vay": 40782000000
 },
 "quy": "Độc quyền 5S"
+},
+"NT1-138": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "168.6",
+"dtxd": "377.1",
+"tcbg": "Thô không thang",
+"gia": 42263930229
 },
 "NT1-150": {
 "src": [
@@ -1319,19 +1345,6 @@
 "bg": {
 "tts": 37092940958,
 "vay": 41063643898
-}
-},
-"NT1-160": {
-"src": [
-"5S"
-],
-"loai": "NT1-160",
-"dtxd": "472.5",
-"tcbg": "Biệt thự đơn lập",
-"huong": "Thô có thang",
-"bg": {
-"tts": 89254026118,
-"vay": 82138000000
 }
 },
 "NT1-17": {
@@ -1376,6 +1389,16 @@
 "vay": 42807000000
 },
 "quy": "Độc quyền Tân Hương Phát"
+},
+"NT1-48": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô",
+"gia": 33030890149
 },
 "NT1-52": {
 "src": [
@@ -1452,8 +1475,7 @@
 },
 "NT1-66": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "BTSL",
 "dt": "140",
@@ -1470,8 +1492,7 @@
 },
 "NT1-68": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Song lập",
 "dtxd": "338.4",
@@ -1483,22 +1504,8 @@
 "tts": 27884000000
 }
 },
-"NT1-69": {
-"src": [
-"5S",
-"SSM",
-"VHS"
-],
-"loai": "Biệt thự song lập",
-"dt": "140.0",
-"dtxd": "338.4",
-"tcbg": "Thô",
-"huong": "Thô",
-"gia": 33030890149
-},
 "NT1-71": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự Song lập",
@@ -1514,7 +1521,6 @@
 },
 "NT1-72": {
 "src": [
-"SSM",
 "VHS",
 "VSL"
 ],
@@ -1532,8 +1538,7 @@
 },
 "NT1-74": {
 "src": [
-"Queen Land",
-"SSM"
+"Queen Land"
 ],
 "loai": "Biệt thự song lập",
 "dt": "140.0",
@@ -1546,9 +1551,18 @@
 "vay": 32010550051
 }
 },
+"NT1-75": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "140.0",
+"dtxd": "338.4",
+"tcbg": "Thô",
+"gia": 32988562977
+},
 "NT1-76": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự song lập",
@@ -1559,7 +1573,6 @@
 },
 "NT1-77": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự song lập",
@@ -1588,19 +1601,6 @@
 "dt": "295.8",
 "dtxd": "387.5",
 "tcbg": "Thô"
-},
-"NT2-01": {
-"src": [
-"5S"
-],
-"loai": "NT2-01",
-"dtxd": "472.5",
-"tcbg": "Biệt thự đơn lập",
-"huong": "Thô không thang",
-"bg": {
-"tts": 99091176586,
-"vay": 91197000000
-}
 },
 "NT2-03": {
 "src": [
@@ -1673,6 +1673,16 @@
 "tts": 34981000000,
 "vay": 39121000000
 }
+},
+"NT2-105": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "168.8",
+"dtxd": "377.1",
+"tcbg": "Thô",
+"gia": 37993612505
 },
 "NT2-108": {
 "src": [
@@ -1809,6 +1819,22 @@
 "vay": 39313502835
 }
 },
+"NT2-12": {
+"src": [
+"SSM"
+],
+"loai": "SH",
+"dt": "168.8",
+"dtxd": "377.1",
+"tcbg": "Thô không thang",
+"gia": 39999415799,
+"bg": {
+"tttd": 39799012500,
+"tts": 36807993310,
+"vay": 41194821460
+},
+"quy": "Độc quyền SSM"
+},
 "NT2-28": {
 "src": [
 "VSL"
@@ -1821,6 +1847,16 @@
 "tts": 54806000000,
 "vay": 61337592466
 }
+},
+"NT2-33": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "253.7",
+"dtxd": "375.0",
+"tcbg": "Thô không thang",
+"gia": 61042791109
 },
 "NT2-56": {
 "src": [
@@ -1841,8 +1877,7 @@
 },
 "NT2-63": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "BTSL",
 "dt": "140",
@@ -1883,7 +1918,6 @@
 },
 "NT2-65": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự Song lập",
@@ -1899,8 +1933,7 @@
 },
 "NT2-67": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Song lập",
 "dtxd": "338.4",
@@ -1914,8 +1947,7 @@
 },
 "NT2-68": {
 "src": [
-"Home Plus",
-"SSM"
+"Home Plus"
 ],
 "loai": "Biệt thự song lập",
 "dt": "140.0",
@@ -1933,7 +1965,6 @@
 "src": [
 "Home Plus",
 "Novasky",
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự song lập",
@@ -1965,8 +1996,7 @@
 },
 "NT2-72": {
 "src": [
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "Biệt thự song lập",
 "dt": "140.0",
@@ -1996,8 +2026,7 @@
 },
 "NT2-80": {
 "src": [
-"5S",
-"SSM"
+"5S"
 ],
 "loai": "Biệt thự song lập",
 "dt": "141.7",
@@ -2089,6 +2118,21 @@
 "vay": 108423945002
 }
 },
+"NT3-02": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "160.0",
+"dtxd": "377.1",
+"tcbg": "Thô xây trong 1 năm",
+"gia": 37724208582,
+"bg": {
+"tttd": 37554075210,
+"tts": 35014834710,
+"vay": 38739054120
+}
+},
 "NT3-18": {
 "src": [
 "Đất Việt"
@@ -2145,6 +2189,31 @@
 }
 ]
 },
+"NT3-33": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "173.8",
+"dtxd": "377.1",
+"tcbg": "Thô xây trong 1 năm",
+"gia": 37580816003,
+"bg": {
+"tttd": 37411412960,
+"tts": 34883072620,
+"vay": 38591305130
+}
+},
+"NT3-58": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "341.1",
+"dtxd": "463.6",
+"tcbg": "Thô không thang",
+"gia": 82801814731
+},
 "PB-114": {
 "src": [
 "Tân Hương Phát"
@@ -2175,26 +2244,8 @@
 "vay": 40643451442
 }
 },
-"PB-160": {
-"src": [
-"5S",
-"Mayhomes"
-],
-"loai": "Shophouse",
-"dt": "155.0",
-"dtxd": "466.1",
-"tcbg": "Thô",
-"huong": "Tây Nam",
-"gia": 39897092305,
-"bg": {
-"tttd": 39699000000,
-"tts": 36735000000,
-"vay": 41081000000
-}
-},
 "PB-80": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -2211,8 +2262,7 @@
 },
 "PB-82": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
 "dt": "155.0",
@@ -2260,19 +2310,6 @@
 "tcbg": "Hoàn thiện"
 }
 ]
-},
-"PB11-01": {
-"src": [
-"5S"
-],
-"loai": "PB11-01",
-"dtxd": "400.5",
-"tcbg": "Liền kề - GÓC",
-"huong": "Hoàn thiện",
-"bg": {
-"tts": 25181317963,
-"vay": 23170000000
-}
 },
 "PB11-14": {
 "src": [
@@ -2333,8 +2370,7 @@
 },
 "PB19-17": {
 "src": [
-"Newstarland",
-"SSM"
+"Newstarland"
 ],
 "loai": "Shophouse",
 "dt": "122.5",
@@ -2348,8 +2384,7 @@
 },
 "PB19-60": {
 "src": [
-"Newstarland",
-"SSM"
+"Newstarland"
 ],
 "loai": "Shophouse",
 "dt": "174.5",
@@ -2377,6 +2412,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "Shophouse",
@@ -2408,6 +2444,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 34096797925,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSR",
 "gia": 34096797925,
 "tcbg": "Thô có thang"
 },
@@ -2464,7 +2505,6 @@
 "SB-172": {
 "src": [
 "Home Plus",
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự đơn lập - Shop",
@@ -2492,7 +2532,6 @@
 },
 "SB-174": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự đơn lập - Shop",
@@ -2508,7 +2547,6 @@
 },
 "SB-220": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Biệt thự đơn lập - Shop",
@@ -2533,6 +2571,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -2565,6 +2604,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 25226333461,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSR",
 "gia": 25226333461,
 "tcbg": "Thô có thang"
 },
@@ -2634,6 +2678,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -2666,6 +2711,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 25007193634,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSR",
 "gia": 25007193634,
 "tcbg": "Thô có thang"
 },
@@ -2719,6 +2769,16 @@
 }
 ]
 },
+"SB-291": {
+"src": [
+"SSM"
+],
+"loai": "Shophouse",
+"dt": "154.7",
+"dtxd": "425.3",
+"tcbg": "Thô có thang",
+"gia": 25009432580
+},
 "SB-41": {
 "src": [
 "5S",
@@ -2735,6 +2795,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -2762,6 +2823,11 @@
 },
 {
 "src": "Đất Việt",
+"gia": 23445683980,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSR",
 "gia": 23445683980,
 "tcbg": "Thô có thang"
 },
@@ -2846,8 +2912,7 @@
 },
 "SH1-01": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Biệt thự đơn lập",
 "dt": "400.0",
@@ -2862,16 +2927,13 @@
 },
 "SH11-02": {
 "src": [
-"Newstarland",
-"SSM"
+"Newstarland"
 ],
-"loai": "Liền kề",
 "quy": "Độc quyền Newstarland"
 },
 "SH12-53": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Liền kề",
 "dt": "120.0",
@@ -2887,8 +2949,7 @@
 "SH14-01": {
 "src": [
 "MICC",
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "LK Góc",
 "dt": "132.0",
@@ -2916,7 +2977,6 @@
 "SH17-01": {
 "src": [
 "Novasky",
-"SSM",
 "Đất Việt"
 ],
 "loai": "Biệt thự đơn lập",
@@ -2979,8 +3039,7 @@
 },
 "SH20-01": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Liền kề",
 "dt": "132.0",
@@ -3033,6 +3092,26 @@
 "tcbg": "Thô không thang"
 }
 ]
+},
+"SH24-23": {
+"src": [
+"SSM"
+],
+"loai": "Shophouse",
+"dt": "120.0",
+"dtxd": "448.5",
+"tcbg": "Thô không thang",
+"gia": 27834968297
+},
+"SH24-26": {
+"src": [
+"SSM"
+],
+"loai": "Shophouse",
+"dt": "160.0",
+"dtxd": "417.5",
+"tcbg": "Thô không thang",
+"gia": 33288229907
 },
 "SH24-28": {
 "src": [
@@ -3156,6 +3235,22 @@
 "tts": 17500000000
 }
 },
+"TĐ6-02": {
+"src": [
+"SSM"
+],
+"loai": "LK",
+"dt": "126.09",
+"dtxd": "441",
+"tcbg": "Hoàn thiện",
+"gia": 31341152858,
+"bg": {
+"tttd": 28058496750,
+"tts": 25948722670,
+"vay": 29043057980
+},
+"quy": "Độc quyền SSM"
+},
 "VT-26": {
 "src": [
 "5S"
@@ -3216,9 +3311,24 @@
 "vay": 26000000000
 }
 },
+"VTĐ-05": {
+"src": [
+"SSM"
+],
+"loai": "LK",
+"dt": "75",
+"dtxd": "277.7",
+"tcbg": "Thô",
+"gia": 18227097920,
+"bg": {
+"tttd": 16401510220,
+"tts": 15168927270,
+"vay": 16976715600
+},
+"quy": "Độc quyền SSM"
+},
 "VTĐ-06": {
 "src": [
-"SSM",
 "VSL"
 ],
 "loai": "VBCN",
@@ -3230,10 +3340,25 @@
 "vay": 17016780233
 }
 },
+"VTĐ-07": {
+"src": [
+"SSM"
+],
+"loai": "LK",
+"dt": "100",
+"dtxd": "275.9",
+"tcbg": "Thô",
+"gia": 21865492943,
+"bg": {
+"tttd": 19673969800,
+"tts": 18194318050,
+"vay": 20364473960
+},
+"quy": "Độc quyền SSM"
+},
 "VTĐ-09": {
 "src": [
 "MICC",
-"SSM",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -3262,7 +3387,6 @@
 "VTĐ-10": {
 "src": [
 "MICC",
-"SSM",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -3291,7 +3415,6 @@
 "VTĐ-11": {
 "src": [
 "MD Land",
-"SSM",
 "VSL"
 ],
 "loai": "Liền kề",
@@ -3309,7 +3432,6 @@
 "VTĐ-12": {
 "src": [
 "Home Plus",
-"SSM",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -3338,7 +3460,6 @@
 "VTĐ-16": {
 "src": [
 "Home Plus",
-"SSM",
 "VHS"
 ],
 "loai": "Liền kề",
@@ -3409,6 +3530,22 @@
 "vay": 18773000000
 }
 },
+"VTĐ-27": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "280.1",
+"tcbg": "Thô",
+"huong": "Đông Bắc",
+"gia": 18161159920,
+"bg": {
+"tttd": 18071000000,
+"tts": 16722000000,
+"vay": 19510000000
+}
+},
 "VTĐ-28": {
 "src": [
 "Mayhomes"
@@ -3436,6 +3573,22 @@
 "bg": {
 "tts": 16700022022,
 "vay": 18676027309
+}
+},
+"VTĐ-49": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "75.0",
+"dtxd": "277.7",
+"tcbg": "Thô",
+"huong": "Đông Bắc",
+"gia": 18100000000,
+"bg": {
+"tttd": 18010000000,
+"tts": 16668000000,
+"vay": 19441000000
 }
 },
 "VTĐ-73": {
@@ -3470,19 +3623,6 @@
 "tttd": 25601000000,
 "tts": 23690000000,
 "vay": 26493000000
-}
-},
-"VTĐ5-01": {
-"src": [
-"5S"
-],
-"loai": "VTĐ5-01",
-"dtxd": "431.1",
-"tcbg": "Biệt thự song lập - GÓC",
-"huong": "Thô",
-"bg": {
-"tts": 52488896196,
-"vay": 48567000000
 }
 },
 "VTĐ5-32": {
@@ -3527,8 +3667,7 @@
 },
 "VTĐ8-04": {
 "src": [
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "Shophouse",
 "dt": "96.0",
@@ -3544,8 +3683,7 @@
 },
 "VTĐ8-09": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
 "dt": "128.0",
@@ -3560,8 +3698,7 @@
 },
 "VTĐ8-16": {
 "src": [
-"Home Plus",
-"SSM"
+"Home Plus"
 ],
 "loai": "Shophouse",
 "dt": "128.0",
@@ -3577,8 +3714,7 @@
 },
 "VTĐ8-30": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
 "dt": "128.0",
@@ -3590,50 +3726,6 @@
 "tts": 26843000000,
 "vay": 30059000000
 }
-},
-"VX1-02": {
-"src": [
-"5S"
-],
-"loai": "VX1-02",
-"dtxd": "399.5",
-"tcbg": "Biệt thự đơn lập- GÓC",
-"huong": "Thô",
-"bg": {
-"tts": 62015868323,
-"vay": 51508000000
-}
-},
-"VX1-04": {
-"src": [
-"5S"
-],
-"loai": "VX1-04",
-"dtxd": "399.5",
-"tcbg": "Đơn lập",
-"huong": "Thô",
-"bg": {
-"tts": 50133268627,
-"vay": 42724881549
-}
-},
-"VX1-07": {
-"src": [
-"5S",
-"SSM"
-],
-"loai": "BT SL",
-"dt": "126",
-"dtxd": "249.4",
-"tcbg": "Thô",
-"huong": "Thô",
-"gia": 24284512036,
-"bg": {
-"tttd": 21847906230,
-"tts": 20202781890,
-"vay": 22615630930
-},
-"quy": "Độc quyền SSM"
 },
 "VX1-09": {
 "src": [
@@ -3694,19 +3786,6 @@
 }
 ]
 },
-"VX1-12": {
-"src": [
-"5S"
-],
-"loai": "VX1-12",
-"dtxd": "399.5",
-"tcbg": "Biệt thự đơn lập",
-"huong": "Thô",
-"bg": {
-"tts": 58571472945,
-"vay": 48646000000
-}
-},
 "VX1-13": {
 "src": [
 "VHS"
@@ -3752,32 +3831,6 @@
 "bg": {
 "tts": 18375000000,
 "vay": 20572000000
-}
-},
-"VX1-29": {
-"src": [
-"5S"
-],
-"loai": "VX1-29",
-"dtxd": "433.3",
-"tcbg": "Biệt thự đơn lập - GÓC",
-"huong": "Thô",
-"bg": {
-"tts": 58957550871,
-"vay": 48963000000
-}
-},
-"VX1-38": {
-"src": [
-"5S"
-],
-"loai": "VX1-38",
-"dtxd": "399.5",
-"tcbg": "Biệt thự đơn lập",
-"huong": "Thô",
-"bg": {
-"tts": 58571472945,
-"vay": 48646000000
 }
 },
 "VX1-41": {
@@ -3848,6 +3901,38 @@
 "tts": 18519082367,
 "vay": 20731747312
 }
+},
+"VX1-81": {
+"src": [
+"SSM"
+],
+"loai": "BT SL",
+"dt": "126",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"gia": 25814359065,
+"bg": {
+"tttd": 23224115390,
+"tts": 21475259290,
+"vay": 24040248240
+},
+"quy": "Độc quyền SSM"
+},
+"VX1-83": {
+"src": [
+"SSM"
+],
+"loai": "BT SL",
+"dt": "126",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"gia": 25976941643,
+"bg": {
+"tttd": 23370525560,
+"tts": 21610750330,
+"vay": 24191754000
+},
+"quy": "Độc quyền SSM"
 },
 "VX2-04": {
 "src": [
@@ -3942,19 +4027,6 @@
 }
 ]
 },
-"VX2-20": {
-"src": [
-"5S"
-],
-"loai": "VX2-20",
-"dtxd": "294.5",
-"tcbg": "Biệt thự song lập",
-"huong": "Thô",
-"bg": {
-"tts": 23962996815,
-"vay": 19896000000
-}
-},
 "VX2-24": {
 "src": [
 "VHS"
@@ -3980,6 +4052,7 @@
 "Queen Land",
 "SSM",
 "VHS",
+"VSR",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -4009,6 +4082,11 @@
 "src": "Queen Land",
 "gia": 17239050321,
 "tcbg": "Liền kề"
+},
+{
+"src": "VSR",
+"gia": 17239050321,
+"tcbg": "Thô"
 },
 {
 "src": "Bighomes",
@@ -4193,6 +4271,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -4225,6 +4304,11 @@
 },
 {
 "src": "Đất Việt",
+"gia": 17976819453,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 17976819453,
 "tcbg": "Thô"
 },
@@ -4354,6 +4438,35 @@
 "vay": 22048000000
 },
 "quy": "Độc quyền MD Land"
+},
+"VX2-75": {
+"src": [
+"SSM",
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "144.0",
+"dtxd": "405.5",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 24034544927,
+"bg": {
+"tttd": 21778000000,
+"tts": 20135000000,
+"vay": 23530000000
+},
+"offers": [
+{
+"src": "VSR",
+"gia": 24034544927,
+"tcbg": "Thô"
+},
+{
+"src": "SSM",
+"gia": 24034544927,
+"tcbg": "Thô"
+}
+]
 },
 "VX3-105": {
 "src": [
@@ -4771,6 +4884,16 @@
 }
 ]
 },
+"VX4-66": {
+"src": [
+"SSM"
+],
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24241470149
+},
 "VX4-70": {
 "src": [
 "SSM",
@@ -4945,6 +5068,22 @@
 "vay": 22899106446
 }
 },
+"VX5-36": {
+"src": [
+"SSM"
+],
+"loai": "BT SL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 23594426868,
+"bg": {
+"tttd": 21224103360,
+"tts": 19623730870,
+"vay": 21970943860
+},
+"quy": "Độc quyền SSM"
+},
 "VX5-54": {
 "src": [
 "VSL"
@@ -4957,6 +5096,54 @@
 "tts": 19928460258,
 "vay": 22403418048
 }
+},
+"VX5-60": {
+"src": [
+"SSM"
+],
+"loai": "BT SL",
+"dt": "144",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24615869862,
+"bg": {
+"tttd": 22143891230,
+"tts": 20474884200,
+"vay": 22922761180
+},
+"quy": "Độc quyền SSM"
+},
+"VX8-02": {
+"src": [
+"SSM"
+],
+"loai": "BT ĐL",
+"dt": "240",
+"dtxd": "399.5",
+"tcbg": "Thô",
+"gia": 58571732738,
+"bg": {
+"tttd": 52702013330,
+"tts": 48738951990,
+"vay": 54551441960
+},
+"quy": "Độc quyền SSM"
+},
+"VX8-04": {
+"src": [
+"SSM"
+],
+"loai": "BT SL",
+"dt": "240",
+"dtxd": "399.5",
+"tcbg": "Thô",
+"gia": 56721734993,
+"bg": {
+"tttd": 51036557740,
+"tts": 47198093820,
+"vay": 52827840910
+},
+"quy": "Độc quyền SSM"
 },
 "ĐD2-170": {
 "src": [
@@ -4978,8 +5165,7 @@
 },
 "ĐD8-03": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "BTSL",
 "dt": "180",
@@ -4993,32 +5179,6 @@
 "vay": 30255000000
 },
 "quy": "Độc quyền MD Land"
-},
-"ĐLBM-100": {
-"src": [
-"5S",
-"Novasky"
-],
-"loai": "Shophouse",
-"dt": "120.0",
-"dtxd": "454.5",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 31501000000,
-"bg": {
-"tts": 28989000000,
-"vay": 32442000000
-}
-},
-"ĐLBM-103": {
-"src": [
-"5S",
-"SSM"
-],
-"loai": "Shophouse",
-"dtxd": "403.0",
-"tcbg": "Shophouse - xẻ khe",
-"huong": "Thô"
 },
 "ĐLBM-106": {
 "src": [
@@ -5036,10 +5196,25 @@
 "vay": 26055000000
 }
 },
+"ĐLBM-109": {
+"src": [
+"SSM"
+],
+"loai": "SH",
+"dt": "110",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"gia": 27075965319,
+"bg": {
+"tttd": 24241638230,
+"tts": 22420006710,
+"vay": 25091732930
+},
+"quy": "Độc quyền SSM"
+},
 "ĐLBM-116": {
 "src": [
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
 "dt": "120.0",
@@ -5066,22 +5241,6 @@
 "vay": 28435000000
 }
 },
-"ĐLBM-120": {
-"src": [
-"5S",
-"Novasky"
-],
-"loai": "Shophouse",
-"dt": "160.0",
-"dtxd": "454.7",
-"tcbg": "Thô",
-"huong": "TN",
-"gia": 33729000000,
-"bg": {
-"tts": 31038000000,
-"vay": 34737000000
-}
-},
 "ĐLBM-124": {
 "src": [
 "Đất Việt"
@@ -5097,8 +5256,7 @@
 },
 "ĐLBM-135": {
 "src": [
-"Home Plus",
-"SSM"
+"Home Plus"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
@@ -5114,7 +5272,6 @@
 },
 "ĐLBM-137": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -5161,7 +5318,6 @@
 },
 "ĐLBM-153": {
 "src": [
-"SSM",
 "VSL"
 ],
 "loai": "VBCN",
@@ -5175,8 +5331,7 @@
 },
 "ĐLBM-155": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Shophouse",
 "dtxd": "402.9",
@@ -5190,8 +5345,7 @@
 },
 "ĐLBM-161": {
 "src": [
-"Phúc Lộc",
-"SSM"
+"Phúc Lộc"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
@@ -5253,8 +5407,7 @@
 },
 "ĐLBM-181": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "Shophouse",
 "dt": "110",
@@ -5285,8 +5438,7 @@
 "ĐLBM-203": {
 "src": [
 "Novasky",
-"Phúc Lộc",
-"SSM"
+"Phúc Lộc"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
@@ -5326,8 +5478,7 @@
 },
 "ĐLBM-215": {
 "src": [
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
@@ -5343,8 +5494,7 @@
 },
 "ĐLBM-217": {
 "src": [
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "Shophouse",
 "dt": "110.0",
@@ -5360,7 +5510,6 @@
 },
 "ĐLBM-223": {
 "src": [
-"SSM",
 "Tân Thời Đại"
 ],
 "loai": "Shophouse",
@@ -5376,7 +5525,6 @@
 },
 "ĐLBM-23": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -5402,7 +5550,6 @@
 },
 "ĐLBM-253": {
 "src": [
-"SSM",
 "VSL",
 "Đất Việt"
 ],
@@ -5434,8 +5581,7 @@
 "ĐLBM-40": {
 "src": [
 "Mayhomes",
-"Novasky",
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
 "dt": "120.0",
@@ -5469,6 +5615,16 @@
 "dtxd": "406.0",
 "tcbg": "Thô"
 },
+"ĐLBM-61": {
+"src": [
+"SSM"
+],
+"loai": "Shophouse",
+"dt": "150.0",
+"dtxd": "403.0",
+"tcbg": "Thô",
+"gia": 34962068998
+},
 "ĐLBM-68": {
 "src": [
 "Mayhomes"
@@ -5500,6 +5656,22 @@
 "tts": 24213000000,
 "vay": 26180000000
 }
+},
+"ĐLBM-72": {
+"src": [
+"SSM"
+],
+"loai": "SH",
+"dt": "120",
+"dtxd": "462.6",
+"tcbg": "Thô",
+"gia": 31464409362,
+"bg": {
+"tttd": 28171113600,
+"tts": 26054501390,
+"vay": 29158865970
+},
+"quy": "Độc quyền SSM"
 },
 "ĐLBM-83": {
 "src": [
@@ -5561,7 +5733,6 @@
 },
 "ĐLHĐ-207": {
 "src": [
-"SSM",
 "VSL"
 ],
 "loai": "VBCN",
@@ -5575,8 +5746,7 @@
 },
 "ĐLHĐ-215": {
 "src": [
-"Home Plus",
-"SSM"
+"Home Plus"
 ],
 "loai": "Shophouse",
 "dt": "167.4",
@@ -5592,8 +5762,7 @@
 },
 "ĐLHĐ-231": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "Shophouse",
 "dt": "167.38",
@@ -5610,8 +5779,7 @@
 "ĐLHĐ-249": {
 "src": [
 "MD Land",
-"Mayhomes",
-"SSM"
+"Mayhomes"
 ],
 "loai": "Shophouse",
 "dt": "158.53",
@@ -5640,8 +5808,7 @@
 },
 "ĐLSH-05": {
 "src": [
-"Newstarland",
-"SSM"
+"Newstarland"
 ],
 "loai": "Shophouse",
 "dt": "160.0",
@@ -5655,8 +5822,7 @@
 },
 "ĐLSH-07": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Shophouse",
 "dtxd": "417.5",
@@ -5752,8 +5918,7 @@
 },
 "ĐLSH-117": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "Shophouse",
 "dt": "160",
@@ -5770,8 +5935,7 @@
 },
 "ĐLSH-123": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Shophouse",
 "dtxd": "448.5",
@@ -5785,8 +5949,7 @@
 },
 "ĐLSH-127": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Shophouse",
 "dtxd": "448.5",
@@ -5815,6 +5978,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -5852,6 +6016,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -5922,6 +6091,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -5959,6 +6129,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -6028,6 +6203,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6060,6 +6236,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 22520334188,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 22520334188,
 "tcbg": "Thô"
 },
@@ -6129,6 +6310,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6161,6 +6343,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 22611233335,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 22611233335,
 "tcbg": "Thô"
 },
@@ -6216,8 +6403,7 @@
 },
 "ĐLSH-147": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Shophouse",
 "dtxd": "428.6",
@@ -6245,6 +6431,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6277,6 +6464,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 22522390470,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 22522390470,
 "tcbg": "Thô"
 },
@@ -6332,7 +6524,6 @@
 },
 "ĐLSH-153": {
 "src": [
-"SSM",
 "VSL"
 ],
 "loai": "VBCN",
@@ -6360,6 +6551,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6392,6 +6584,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 22611233335,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 22611233335,
 "tcbg": "Thô"
 },
@@ -6447,8 +6644,7 @@
 },
 "ĐLSH-169": {
 "src": [
-"MICC",
-"SSM"
+"MICC"
 ],
 "loai": "Shophouse",
 "dtxd": "428.6",
@@ -6477,6 +6673,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6514,6 +6711,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 22517259234,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 22517259234,
 "tcbg": "Thô"
 },
@@ -6569,7 +6771,6 @@
 },
 "ĐLSH-19": {
 "src": [
-"SSM",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -6585,8 +6786,7 @@
 },
 "ĐLSH-37": {
 "src": [
-"MD Land",
-"SSM"
+"MD Land"
 ],
 "loai": "Shophouse",
 "dt": "180",
@@ -6613,7 +6813,6 @@
 "ĐLSH-53": {
 "src": [
 "MICC",
-"SSM",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -6655,6 +6854,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6687,6 +6887,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 26013208481,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
@@ -6756,6 +6961,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6788,6 +6994,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 26013208481,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
@@ -6857,6 +7068,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -6889,6 +7101,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 26013208481,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 26013208481,
 "tcbg": "Thô"
 },
@@ -6984,79 +7201,22 @@
 }
 },
 "check": {
-"AD2-56": {
+"AD9-36": {
 "src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"AD6-01": {
-"src": [
-"SSM"
+"Novasky",
+"VSL"
 ],
 "loai": "Biệt thự đơn lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"AD6-02": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"AD6-12": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"dt": "140.0",
-"dtxd": "378.4",
+"dt": "182.56",
+"dtxd": "325.4",
 "tcbg": "Thô",
-"gia": 20118058630,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"huong": "TN-TB",
+"gia": 30776000000,
+"bg": {
+"tts": 28315000000,
+"vay": 31698000000
 },
-"AD6-20": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"AD6-30": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"AD6-68": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"AD6-90": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"CL15-19": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"CL15-24": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "KĐ-101": {
 "src": [
@@ -7073,6 +7233,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -7105,6 +7266,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 25096433644,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 25096433644,
 "tcbg": "Thô"
 },
@@ -7164,6 +7330,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -7191,6 +7358,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 24143897077,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -7255,6 +7427,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -7282,6 +7455,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 24143897077,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -7346,6 +7524,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -7373,6 +7552,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 24143897077,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 24143897077,
 "tcbg": "Thô"
 },
@@ -7422,20 +7606,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ"
 },
-"KĐ-117": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-119": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
 "KĐ-270": {
 "src": [
 "5S",
@@ -7452,6 +7622,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "SH",
@@ -7485,6 +7656,11 @@
 "src": "Queen Land",
 "gia": 15930708915,
 "tcbg": "Shophouse"
+},
+{
+"src": "VSR",
+"gia": 15930708915,
+"tcbg": "Thô"
 },
 {
 "src": "Bighomes",
@@ -7538,55 +7714,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng Queen Land, Tân Thời Đại, VSL bôi đỏ"
 },
-"KĐ-310": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-67": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-69": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-71": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-73": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-77": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-79": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
 "KĐ-83": {
 "src": [
 "Bighomes",
@@ -7602,6 +7729,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -7634,6 +7762,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 27498244586,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 27498244586,
 "tcbg": "Thô"
 },
@@ -7698,6 +7831,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -7725,6 +7859,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 26339951576,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 26339951576,
 "tcbg": "Thô"
 },
@@ -7779,27 +7918,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
-"KĐ-87": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-91": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ-97": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
 "KĐ-99": {
 "src": [
 "Bighomes",
@@ -7815,6 +7933,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "BTSL Shop",
@@ -7847,6 +7966,11 @@
 },
 {
 "src": "Queen Land",
+"gia": 25096433644,
+"tcbg": "Thô"
+},
+{
+"src": "VSR",
 "gia": 25096433644,
 "tcbg": "Thô"
 },
@@ -7891,69 +8015,25 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S, Tân Thời Đại bôi đỏ"
 },
-"KĐ2-06": {
+"KĐ5-43": {
 "src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ2-10": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ5-138": {
-"src": [
-"SSM"
+"Home Plus"
 ],
 "loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ5-154": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ5-63": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ5-83": {
-"src": [
-"SSM"
-],
-"loai": "SH",
-"dt": "84",
-"dtxd": "316.6",
+"dt": "84.0",
+"dtxd": "317.0",
 "tcbg": "Hoàn thiện",
-"gia": 19320354179,
+"huong": "Tây Nam",
+"gia": 18742614547,
 "bg": {
-"tttd": 17294787760,
-"tts": 15992949450,
-"vay": 17902312310
+"tttd": 15589000000,
+"tts": 14416000000
 },
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-04": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "KĐ6-101": {
 "src": [
 "MD Land",
-"SSM",
 "VSL"
 ],
 "loai": "BTSL - Shop",
@@ -7968,63 +8048,7 @@
 "vay": 22491000000
 },
 "quy": "Độc quyền MD Land",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
-"KĐ6-109": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-14": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-15": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-22": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-28": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-29": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-76": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ6-80": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "KĐ7-102": {
 "src": [
@@ -8041,115 +8065,13 @@
 "vay": 21364000000
 },
 "quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
-},
-"KĐ7-103": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-104": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-113": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-44": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-59": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-63": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-65": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-66": {
-"src": [
-"SSM"
-],
-"loai": "BTSL Shop",
-"dt": "150",
-"dtxd": "355.9",
-"tcbg": "Thô không thang",
-"gia": 24863886141,
-"bg": {
-"tttd": 22370873840,
-"tts": 20687665500,
-"vay": 23156371070
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-68": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-72": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-73": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-79": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"KĐ7-95": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "KĐ7-99": {
 "src": [
 "5S",
 "MD Land",
 "Mayhomes",
-"SSM",
 "Tân Hương Phát",
 "VHS",
 "VSL"
@@ -8209,7 +8131,23 @@
 "vay": 15426000000
 },
 "quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
+},
+"KĐ8-148": {
+"src": [
+"VHS"
+],
+"loai": "Shophouse",
+"dt": "84",
+"dtxd": "323.9",
+"tcbg": "Bàn giao hoàn thiện",
+"gia": 18567427919,
+"bg": {
+"tttd": 15449256569,
+"tts": 14289570466,
+"vay": 16303558665
+},
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "KĐ8-157": {
 "src": [
@@ -8225,40 +8163,21 @@
 "vay": 15586000000
 },
 "quy": "Độc quyền Tân Thời Đại",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"NT1-108": {
+"NT1-51": {
 "src": [
-"SSM"
+"VSL"
 ],
-"loai": "Biệt thự song lập",
-"dt": "140.1",
-"dtxd": "338.4",
-"tcbg": "Thô không thang",
-"gia": 33763290072,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT1-138": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"dt": "168.6",
-"dtxd": "377.1",
-"tcbg": "Thô không thang",
-"gia": 42263930229,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT1-48": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"dt": "140.0",
-"dtxd": "338.4",
+"loai": "VBCN",
+"dt": "141.0",
+"dtxd": "322.6",
 "tcbg": "Thô",
-"gia": 33030890149,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"bg": {
+"tts": 30457183607,
+"vay": 34061667359
+},
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "NT1-54": {
 "src": [
@@ -8297,97 +8216,16 @@
 "gia": 33500000000,
 "why": "bảng hàng ghi Check admin"
 },
-"NT1-67": {
+"NT1-69": {
 "src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT1-70": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT1-73": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT1-75": {
-"src": [
-"SSM"
+"VHS"
 ],
 "loai": "Biệt thự song lập",
 "dt": "140.0",
 "dtxd": "338.4",
 "tcbg": "Thô",
-"gia": 32988562977,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT2-105": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"dt": "168.8",
-"dtxd": "377.1",
-"tcbg": "Thô",
-"gia": 37993612505,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT2-12": {
-"src": [
-"SSM"
-],
-"loai": "SH",
-"dt": "168.8",
-"dtxd": "377.1",
-"tcbg": "Thô không thang",
-"gia": 39999415799,
-"bg": {
-"tttd": 39799012500,
-"tts": 36807993310,
-"vay": 41194821460
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT2-33": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "253.7",
-"dtxd": "375.0",
-"tcbg": "Thô không thang",
-"gia": 61042791109,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT2-62": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT2-66": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT2-69": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"gia": 33030890149,
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "NT2-95": {
 "src": [
@@ -8397,49 +8235,6 @@
 "dtxd": "377.1",
 "gia": 37100000000,
 "why": "bảng hàng ghi Check admin"
-},
-"NT3-02": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"dt": "160.0",
-"dtxd": "377.1",
-"tcbg": "Thô xây trong 1 năm",
-"gia": 37724208582,
-"bg": {
-"tttd": 37554075210,
-"tts": 35014834710,
-"vay": 38739054120
-},
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT3-33": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"dt": "173.8",
-"dtxd": "377.1",
-"tcbg": "Thô xây trong 1 năm",
-"gia": 37580816003,
-"bg": {
-"tttd": 37411412960,
-"tts": 34883072620,
-"vay": 38591305130
-},
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"NT3-58": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập",
-"dt": "341.1",
-"dtxd": "463.6",
-"tcbg": "Thô không thang",
-"gia": 82801814731,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
 },
 "PB-102": {
 "src": [
@@ -8457,571 +8252,44 @@
 "vay": 24609000000
 },
 "quy": "Độc quyền 5S",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"PB-12": {
+"PB-160": {
 "src": [
-"SSM"
+"Mayhomes"
 ],
 "loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-14": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-28": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-30": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-36": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-40": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-42": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-44": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-46": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-48": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-50": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-52": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-54": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-58": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-60": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-62": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-68": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-70": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-72": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-74": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-76": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-78": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-84": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-92": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-94": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-96": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB-98": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB19-01": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB19-02": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB19-20": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB19-21": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB19-22": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"PB2-80": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-103": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-105": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-131": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-133": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-173": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-175": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-209": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-210": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-217": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-218": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-221": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-223": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-225": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-241": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-243": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-271": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-291": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"dt": "154.7",
-"dtxd": "425.3",
-"tcbg": "Thô có thang",
-"gia": 25009432580,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SB-36": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH-22": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH13-31": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH17-19": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH17-27": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH17-29": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH17-31": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự đơn lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH24-23": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"dt": "120.0",
-"dtxd": "448.5",
-"tcbg": "Thô không thang",
-"gia": 27834968297,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH24-26": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"dt": "160.0",
-"dtxd": "417.5",
-"tcbg": "Thô không thang",
-"gia": 33288229907,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH7-08": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH7-23": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH7-24": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH7-39": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH7-49": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH8-59": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH9-02": {
-"src": [
-"SSM"
+"dt": "155.0",
+"dtxd": "466.1",
+"tcbg": "Thô",
+"huong": "Tây Nam",
+"gia": 39897092305,
+"bg": {
+"tttd": 39699000000,
+"tts": 36735000000,
+"vay": 41081000000
+},
+"why": "5S báo căn bị thu hồi, cần check lại"
+},
+"PB11-26": {
+"src": [
+"Mayhomes"
 ],
 "loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"SH9-27": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"TĐ6-02": {
-"src": [
-"SSM"
-],
-"loai": "LK",
-"dt": "126.09",
-"dtxd": "441",
+"dt": "119.0",
+"dtxd": "336.2",
 "tcbg": "Hoàn thiện",
-"gia": 31341152858,
+"huong": "Đông Nam",
+"gia": 22627409017,
 "bg": {
-"tttd": 28066693730,
-"tts": 25956919650,
-"vay": 29051254970
+"tttd": 18815000000,
+"tts": 17398000000,
+"vay": 18815000000
 },
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ-04": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ-05": {
-"src": [
-"SSM"
-],
-"loai": "LK",
-"dt": "75",
-"dtxd": "277.7",
-"tcbg": "Thô",
-"gia": 18227097920,
-"bg": {
-"tttd": 16401510220,
-"tts": 15168927270,
-"vay": 16976715600
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ-07": {
-"src": [
-"SSM"
-],
-"loai": "LK",
-"dt": "100",
-"dtxd": "275.9",
-"tcbg": "Thô",
-"gia": 21865492943,
-"bg": {
-"tttd": 19673969800,
-"tts": 18194318050,
-"vay": 20364473960
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ-08": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ-13": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ-14": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "VTĐ-17": {
 "src": [
-"SSM",
 "Tân Thời Đại"
 ],
 "loai": "Liền kề",
@@ -9035,13 +8303,6 @@
 },
 "quy": "Độc quyền Tân Thời Đại",
 "why": "bảng hàng ghi Check admin"
-},
-"VTĐ-18": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
 },
 "VTĐ-48": {
 "src": [
@@ -9059,44 +8320,26 @@
 "vay": 18676000000
 },
 "quy": "Độc quyền 5S",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"VTĐ1-176": {
+"VX1-05": {
 "src": [
-"SSM"
+"VSR"
 ],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"loai": "BT Song lập",
+"dt": "126.0",
+"dtxd": "249.4",
+"tcbg": "Thô",
+"huong": "Tây Bắc",
+"gia": 24365733425,
+"bg": {
+"tttd": 22081000000,
+"tts": 20419000000,
+"vay": 23855000000
 },
-"VTĐ8-08": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"VTĐ8-15": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ8-31": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VTĐ8-53": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VX1-81": {
+"VX1-07": {
 "src": [
 "SSM"
 ],
@@ -9104,31 +8347,25 @@
 "dt": "126",
 "dtxd": "249.4",
 "tcbg": "Thô",
-"gia": 25814359065,
+"gia": 24284512036,
 "bg": {
-"tttd": 23224115390,
-"tts": 21475259290,
-"vay": 24040248240
+"tttd": 21847906230,
+"tts": 20202781890,
+"vay": 22615630930
 },
 "quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"VX1-83": {
+"VX1-17": {
 "src": [
-"SSM"
+"VHS"
 ],
-"loai": "BT SL",
-"dt": "126",
+"loai": "Biệt thự song lập",
+"dt": "126.0",
 "dtxd": "249.4",
 "tcbg": "Thô",
-"gia": 25976941643,
-"bg": {
-"tttd": 23370525560,
-"tts": 21610750330,
-"vay": 24191754000
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"gia": 20662090604,
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "VX2-30": {
 "src": [
@@ -9145,18 +8382,40 @@
 "vay": 22314195380
 },
 "quy": "Độc quyền SSM",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"VX2-75": {
+"VX2-57": {
 "src": [
-"SSM"
+"Mayhomes"
 ],
 "loai": "Liền kề",
 "dt": "144.0",
 "dtxd": "405.5",
 "tcbg": "Thô",
-"gia": 24034544927,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"huong": "Tây Bắc",
+"gia": 25215322369,
+"bg": {
+"tttd": 22682000000,
+"tts": 20972000000,
+"vay": 23480000000
+},
+"why": "5S báo căn bị thu hồi, cần check lại"
+},
+"VX2-88": {
+"src": [
+"Home Plus"
+],
+"loai": "Biệt thự song lập",
+"dt": "144.0",
+"dtxd": "295.0",
+"huong": "Đông Nam",
+"gia": 24797528538,
+"bg": {
+"tttd": 22307000000,
+"tts": 20625000000,
+"vay": 23091000000
+},
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "VX2-89": {
 "src": [
@@ -9173,7 +8432,22 @@
 "vay": 19236897700
 },
 "quy": "Độc quyền SSM",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
+},
+"VX3-102": {
+"src": [
+"Phúc Lộc"
+],
+"loai": "Song lập",
+"dt": "144.0",
+"dtxd": "294.5",
+"tcbg": "Thô",
+"gia": 24334551789,
+"bg": {
+"tts": 20240000000,
+"vay": 22660000000
+},
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "VX3-97": {
 "src": [
@@ -9221,6 +8495,7 @@
 "Tân Thời Đại",
 "VHS",
 "VSL",
+"VSR",
 "Đất Việt"
 ],
 "loai": "LK",
@@ -9255,6 +8530,11 @@
 "src": "Queen Land",
 "gia": 17075594386,
 "tcbg": "Liền kề"
+},
+{
+"src": "VSR",
+"gia": 17075594386,
+"tcbg": "Thô"
 },
 {
 "src": "Bighomes",
@@ -9309,7 +8589,8 @@
 },
 "VX4-153": {
 "src": [
-"MD Land"
+"MD Land",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "126",
@@ -9322,9 +8603,21 @@
 "vay": 19246000000
 },
 "quy": "Độc quyền MD Land",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"offers": [
+{
+"src": "MD Land",
+"gia": 20674248087,
+"tcbg": "Thô"
 },
-"VX4-66": {
+{
+"src": "VSR",
+"gia": 20674248087,
+"tcbg": "Thô"
+}
+],
+"why": "5S báo căn bị thu hồi, cần check lại"
+},
+"VX5-56": {
 "src": [
 "SSM"
 ],
@@ -9332,135 +8625,39 @@
 "dt": "144.0",
 "dtxd": "294.5",
 "tcbg": "Thô",
-"gia": 24241470149,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"gia": 24244322680,
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"VX5-36": {
+"ĐLBM-100": {
 "src": [
-"SSM"
-],
-"loai": "BT SL",
-"dt": "144",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 23594426868,
-"bg": {
-"tttd": 21224103360,
-"tts": 19623730870,
-"vay": 21970943860
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VX5-60": {
-"src": [
-"SSM"
-],
-"loai": "BT SL",
-"dt": "144",
-"dtxd": "294.5",
-"tcbg": "Thô",
-"gia": 24615869862,
-"bg": {
-"tttd": 22143891230,
-"tts": 20474884200,
-"vay": 22922761180
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VX8-02": {
-"src": [
-"SSM"
-],
-"loai": "BT ĐL",
-"dt": "240",
-"dtxd": "399.5",
-"tcbg": "Thô",
-"gia": 58571732738,
-"bg": {
-"tttd": 52702013330,
-"tts": 48738951990,
-"vay": 54551441960
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"VX8-04": {
-"src": [
-"SSM"
-],
-"loai": "BT SL",
-"dt": "240",
-"dtxd": "399.5",
-"tcbg": "Thô",
-"gia": 56721734993,
-"bg": {
-"tttd": 51036557740,
-"tts": 47198093820,
-"vay": 52827840910
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐD-01": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐD1-134": {
-"src": [
-"SSM"
-],
-"loai": "Liền kề",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐD8-01": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐD8-05": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐD8-07": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-107": {
-"src": [
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"dt": "120.0",
+"dtxd": "454.5",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 31501000000,
+"bg": {
+"tts": 28989000000,
+"vay": 32442000000
 },
-"ĐLBM-109": {
+"why": "5S báo căn bị thu hồi, cần check lại"
+},
+"ĐLBM-111": {
 "src": [
-"SSM"
+"Novasky"
 ],
-"loai": "SH",
-"dt": "110",
+"loai": "Shophouse",
+"dt": "110.0",
 "dtxd": "401.3",
 "tcbg": "Thô",
-"gia": 27075965319,
+"huong": "ĐB",
+"gia": 27076000000,
 "bg": {
-"tttd": 24241638230,
-"tts": 22420006710,
-"vay": 25091732930
+"tts": 24916000000
 },
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-114": {
 "src": [
@@ -9478,88 +8675,40 @@
 "vay": 31719000000
 },
 "quy": "Độc quyền 5S",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"ĐLBM-127": {
+"ĐLBM-120": {
 "src": [
-"SSM"
+"Novasky"
 ],
 "loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-129": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-130": {
-"src": [
-"5S"
-],
-"loai": "ĐLBM-130",
-"dtxd": "462.6",
-"tcbg": "LK",
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-139": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-141": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-143": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-157": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-164": {
-"src": [
-"5S"
-],
-"loai": "ĐLBM-164",
-"dtxd": "454.5",
-"tcbg": "LK",
+"dt": "160.0",
+"dtxd": "454.7",
+"tcbg": "Thô",
+"huong": "TN",
+"gia": 33729000000,
 "bg": {
-"tts": 38750311551
+"tts": 31038000000,
+"vay": 34737000000
 },
-"why": "bảng hàng ghi Check admin"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"ĐLBM-169": {
+"ĐLBM-121": {
 "src": [
-"SSM"
+"VSL"
 ],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"loai": "VBCN",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"bg": {
+"tts": 24647586259,
+"vay": 27585075794
 },
-"ĐLBM-171": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-173": {
 "src": [
-"5S",
 "Phúc Lộc",
 "SSM"
 ],
@@ -9567,7 +8716,6 @@
 "dt": "110.0",
 "dtxd": "401.3",
 "tcbg": "Thô",
-"huong": "Căn có Ban công",
 "gia": 23023219643,
 "bg": {
 "tts": 19158000000,
@@ -9585,12 +8733,10 @@
 "tcbg": "Thô"
 }
 ],
-"why": "bảng hàng ghi Check admin"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-177": {
 "src": [
-"5S",
-"SSM",
 "VHS"
 ],
 "loai": "Shophouse",
@@ -9604,18 +8750,10 @@
 "tts": 19178605200,
 "vay": 21465153136
 },
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-183": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-186": {
 "src": [
-"5S",
 "VSL",
 "Đất Việt"
 ],
@@ -9628,14 +8766,7 @@
 "tttd": 24554000000,
 "tts": 22708000000
 },
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-187": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-191": {
 "src": [
@@ -9652,12 +8783,10 @@
 "vay": 24609480530
 },
 "quy": "Độc quyền SSM",
-"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-193": {
 "src": [
-"5S",
-"SSM",
 "Tân Thời Đại"
 ],
 "loai": "Shophouse",
@@ -9670,240 +8799,49 @@
 "vay": 21060000000
 },
 "quy": "Độc quyền Tân Thời Đại",
-"why": "bảng hàng ghi Check admin"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
-"ĐLBM-201": {
+"ĐLBM-209": {
 "src": [
-"5S",
-"SSM"
+"VHS"
 ],
 "loai": "Shophouse",
+"dt": "110.0",
 "dtxd": "401.3",
-"tcbg": "LK",
-"huong": "Căn có Ban công, vị trí đẹp",
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-205": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-206": {
-"src": [
-"5S"
-],
-"loai": "ĐLBM-206",
-"dtxd": "462.6",
-"tcbg": "LK",
-"huong": "Căn có mái",
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-207": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-211": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-219": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-221": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-222": {
-"src": [
-"5S"
-],
-"loai": "ĐLBM-222",
-"dtxd": "454.5",
-"tcbg": "LK",
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-227": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-228": {
-"src": [
-"5S"
-],
-"loai": "ĐLBM-228",
-"dtxd": "454.5",
-"tcbg": "LK",
-"huong": "Căn áp góc",
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-229": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-249": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-255": {
-"src": [
-"5S",
-"SSM"
-],
-"loai": "Shophouse",
-"dtxd": "402.9",
-"tcbg": "LK",
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-257": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"tcbg": "Thô",
+"gia": 23487246950,
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-267": {
 "src": [
-"5S",
 "VSL"
 ],
 "loai": "VBCN",
 "dt": "110.0",
 "dtxd": "402.9",
 "tcbg": "Thô",
-"huong": "View vườn hoa",
 "bg": {
 "tts": 26246001271,
 "vay": 29372494641
 },
-"why": "bảng hàng ghi Check admin"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-269": {
 "src": [
-"5S",
 "Đất Việt"
 ],
 "loai": "Shophouse",
 "dtxd": "401",
 "tcbg": "Thô",
-"huong": "View vườn hoa",
 "gia": 28534558095,
 "bg": {
 "tttd": 23739000000,
 "tts": 21956000000
 },
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-289": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-44": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-46": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-48": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-58": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-60": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-61": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"dt": "150.0",
-"dtxd": "403.0",
-"tcbg": "Thô",
-"gia": 34962068998,
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-63": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-64": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-72": {
-"src": [
-"SSM"
-],
-"loai": "SH",
-"dt": "120",
-"dtxd": "462.6",
-"tcbg": "Thô",
-"gia": 31464409362,
-"bg": {
-"tttd": 28171113600,
-"tts": 26054501390,
-"vay": 29158865970
-},
-"quy": "Độc quyền SSM",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLBM-75": {
 "src": [
-"5S",
 "Mayhomes"
 ],
 "loai": "Shophouse",
@@ -9917,67 +8855,7 @@
 "tts": 24981000000,
 "vay": 27013000000
 },
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-79": {
-"src": [
-"5S",
-"SSM"
-],
-"loai": "Shophouse",
-"dtxd": "401.3",
-"tcbg": "LK",
-"huong": "Gần bể bơi",
-"why": "bảng hàng ghi Check admin"
-},
-"ĐLBM-85": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-92": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLBM-99": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLNT-45": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLNT-46": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-103": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-105": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
+"why": "5S báo căn bị thu hồi, cần check lại"
 },
 "ĐLSH-109": {
 "src": [
@@ -10166,237 +9044,6 @@
 ],
 "why": "quỹ độc quyền chưa bôi nhưng 5S, Queen Land bôi đỏ"
 },
-"ĐLSH-125": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-129": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-131": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-133": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-151": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-155": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-157": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-163": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-165": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-167": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-17": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-171": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-179": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-181": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-189": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-20": {
-"src": [
-"SSM"
-],
-"loai": "Biệt thự song lập - Shop",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-33": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-35": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-47": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-49": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-59": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-61": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-73": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-75": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-85": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐLSH-87": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-102": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-50": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-54": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-56": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-58": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-60": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-64": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
 "ĐĐD-68": {
 "src": [
 "Home Plus",
@@ -10438,55 +9085,6 @@
 }
 ],
 "why": "quỹ độc quyền chưa bôi nhưng MD Land bôi đỏ"
-},
-"ĐĐD-70": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-72": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-76": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-78": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-88": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-90": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
-},
-"ĐĐD-97": {
-"src": [
-"SSM"
-],
-"loai": "Shophouse",
-"why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
 }
 },
 "sold": {
@@ -12464,13 +11062,6 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"KĐ5-43": {
-"since": "28/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "KĐ5-43",
-"dtxd": "316.6",
-"tcbg": "Shophouse"
-},
 "KĐ5-44": {
 "loai": "Shophouse",
 "dt": "84.0",
@@ -12699,13 +11290,6 @@
 "since": "02/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"KĐ8-148": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "KĐ8-148",
-"dtxd": "323.9",
-"tcbg": "Shophouse"
-},
 "KĐ8-155": {
 "since": "21/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
@@ -12803,13 +11387,6 @@
 "loai": "Biệt thự song lập",
 "dtxd": "319.3",
 "gia": 32919062660
-},
-"NT1-51": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "NT1-51",
-"dtxd": "322.6",
-"tcbg": "BTSL"
 },
 "NT1-82": {
 "loai": "Biệt thự song lập",
@@ -13008,13 +11585,6 @@
 "gia": 36927269762,
 "since": "09/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"PB11-26": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "PB11-26",
-"dtxd": "336.2",
-"tcbg": "Liền kề xẻ khe"
 },
 "PB12-12": {
 "since": "26/11/2026",
@@ -15026,26 +13596,12 @@
 "tcbg": "Thô",
 "gia": 24365733425
 },
-"VX1-05": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX1-05",
-"dtxd": "249.4",
-"tcbg": "Biệt thự song lập"
-},
 "VX1-16": {
 "loai": "Biệt thự đơn lập",
 "dt": "240.0",
 "gia": 62011971422,
 "since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"VX1-17": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX1-17",
-"dtxd": "249.4",
-"tcbg": "Biệt thự song lập"
 },
 "VX1-22": {
 "loai": "BT Đơn lập",
@@ -15250,13 +13806,6 @@
 "tcbg": "Thô",
 "gia": 15424649397
 },
-"VX2-57": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX2-57",
-"dtxd": "405.5",
-"tcbg": "Liền kề"
-},
 "VX2-58": {
 "loai": "Biệt thự song lập",
 "dt": "144.0",
@@ -15332,13 +13881,6 @@
 "dtxd": "339.1",
 "tcbg": "Liền kề- xẻ khe"
 },
-"VX2-88": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX2-88",
-"dtxd": "294.5",
-"tcbg": "Biệt thự song lập"
-},
 "VX2-90": {
 "since": "17/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Home Plus",
@@ -15370,13 +13912,6 @@
 "dtxd": "344.3",
 "tcbg": "Thô",
 "gia": 14694000290
-},
-"VX3-102": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX3-102",
-"dtxd": "294.5",
-"tcbg": "Biệt thự song lập"
 },
 "VX3-109": {
 "since": "17/12/2026",
@@ -15923,13 +14458,6 @@
 "since": "30/12/2026",
 "why": "không còn trên bảng hàng đại lý"
 },
-"VX5-56": {
-"since": "31/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "VX5-56",
-"dtxd": "294.5",
-"tcbg": "Biệt thự song lập"
-},
 "VX5-78": {
 "loai": "Biệt thự song lập",
 "dt": "144.0",
@@ -16395,25 +14923,11 @@
 "dtxd": "462.6",
 "gia": 25378872681
 },
-"ĐLBM-111": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "ĐLBM-111",
-"dtxd": "401.3",
-"tcbg": "Shophouse"
-},
 "ĐLBM-112": {
 "loai": "Shophouse",
 "gia": 31304101372,
 "since": "04/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"ĐLBM-121": {
-"since": "24/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "ĐLBM-121",
-"dtxd": "401.3",
-"tcbg": "Shophouse"
 },
 "ĐLBM-123": {
 "loai": "Shophouse",
@@ -16484,13 +14998,6 @@
 "gia": 29613134708,
 "since": "28/12/2026",
 "why": "không còn trên bảng hàng đại lý"
-},
-"ĐLBM-209": {
-"since": "28/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "ĐLBM-209",
-"dtxd": "401.3",
-"tcbg": "Shophouse"
 },
 "ĐLBM-220": {
 "loai": "Shophouse",
@@ -16770,7 +15277,5 @@
 "gia": 22065000000
 }
 },
-"canh_bao": {
-"SSM": 237
-}
+"canh_bao": {}
 }
