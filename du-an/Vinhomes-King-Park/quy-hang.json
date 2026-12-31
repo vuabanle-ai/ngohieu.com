@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "11:03 31/12/2026",
+ "updated": "11:33 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -2642,6 +2642,19 @@
    "dtxd": 231.8,
    "tcbg": "Giãn xây"
   },
+  "TD5-11": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "huong": "Bắc",
+   "gia": 6614000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6614000000
+   }
+  },
   "TD5-12": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -4110,20 +4123,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6569278141
-   },
-   "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
-  "TD5-11": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 236.5,
-   "tcbg": "Giãn xây",
-   "gia": 6614257141,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6614257141
    },
    "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
