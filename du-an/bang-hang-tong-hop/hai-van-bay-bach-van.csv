@@ -236,7 +236,6 @@ VU8-62,Còn hàng,LK,,98.0,206.8,Giãn xây 18T,98.0,7420289689,"QTC, Trường 
 ĐLHV-229,Còn hàng,Liền Kề,,80.0,244.9,Thô,,8206740700,Five Star,,
 ĐLHV-230,Còn hàng,LK,,74.4,206.8,Thô,Tây Bắc,8026984918,"Five Star, MDLand, QTC",,
 ĐLHV-231,Còn hàng,LK,,80.0,244.9,Thô,,8876209605,VHS,Độc quyền VHS,
-ĐLHV-235,Còn hàng,LK,,80.0,242.8,Thô,ĐB,8854466686,SSM,,
 ĐLHV-239,Còn hàng,LK,,142.8,372.9,Thô,,16915751994,QTC,,
 ĐLHV-241,Còn hàng,LK,,80.0,244.9,Thô,Tây Nam,8876209605,"QTC, Trường Phát (CEN)",Độc quyền Trường Phát (CEN),
 ĐLHV-255,Còn hàng,LK,,80.2,237.0,Thô,Tây Nam,8809983420,MICC,,
@@ -455,7 +454,7 @@ VK4-22,Đã bán,LK,,112.0,238.2,Giãn xây 18T,,10142925415,Sao Vàng,không c�
 VK4-23,Đã bán,LK,,75.0,222.8,Giãn xây 18T,Bắc,7540023769,"MDLand, VNX",đại lý bôi đỏ / ghi đã bán: VNX,18/12/2026
 VK4-27,Đã bán,Liền kế,,75.0,222.8,Giãn xây 18T,,7250208067,VNX,bôi đỏ/đã bán ở: VNX,
 VK4-63,Đã bán,LK,,75.0,228.2,Giãn xây 18T,,10083324609,VNX,đại lý bôi đỏ / ghi đã bán: VNX,18/12/2026
-VK4-83,Đã bán,Liền kề,,75.0,228.2,LK,,10179819244,Ann Home,đại lý bôi đỏ / ghi đã bán: VNX,28/12/2026
+VK4-83,Đã bán,Liền kề,,75.0,228.2,LK,,10179819244,Ann Home,đại lý bôi đỏ / ghi đã bán: VNX,31/12/2026
 VK4-97,Đã bán,LK,,75.0,228.2,Giãn xây 18T,ĐÔNG BẮC,10315414368,Home Plus,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),30/12/2026
 VK5-07,Đã bán,LK,,63.0,182.6,Giãn xây 18T,,5947102337,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 VK5-19,Đã bán,LK,,98.0,199.0,Giãn xây 18T,,7754745494,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
@@ -568,6 +567,7 @@ VU8-77,Đã bán,LK,,98.0,206.8,Giãn xây 18T,,,Cali Homes,quỹ đã bán: Cal
 ĐLHV-201,Đã bán,LK,,80.0,242.8,Thô,Tây Nam,8734639658,"SSM, Tân Hương Phát, Vision Realty","bôi đỏ/đã bán ở: SSM, Tân Hương Phát, Vision Realty",
 ĐLHV-205,Đã bán,LK,,80.0,244.9,Thô,,8756092369,SSM,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 ĐLHV-214,Đã bán,LK,,80.0,244.9,Thô,,8557589077,RBS,bỏ nguồn RBS (bảng hàng không cập nhật từ 28/06/2026) – coi như đã bán,
+ĐLHV-235,Đã bán,LK,,80.0,242.8,Thô,ĐB,8854466686,SSM,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),31/12/2026
 ĐLHV-243,Đã bán,LK,,80.0,242.8,Thô,,8186736389,"QTC, VNX","đại lý bôi đỏ / ghi đã bán: QTC, VNX",18/12/2026
 ĐLHV-251,Đã bán,LK,,80.0,234.8,Thô,Tây Nam,8652915043,Newstarland,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 ĐLHV-253,Đã bán,LK,,80.0,236.9,Thô,,8793379437,Sao Vàng,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026

@@ -83,7 +83,6 @@ LV6-21,Còn hàng,LK,,120.0,272.7,Giãn xây 18T,Đông Bắc,15351060583,Mayhom
 LV6-24,Còn hàng,LK,,120.0,272.7,Giãn xây 18T,,15445219640,"QTC, Đất Việt",Độc quyền Đất Việt,
 LV6-25,Còn hàng,"248,0",,80.0,11.440.855.007,Giãn xây 18T,80.0,,QTC,,
 LV6-27,Còn hàng,Liền Kề,,80.0,248.0,Giãn xây 18T,Đông Bắc,,"MICC, Tân Hương Phát",Độc quyền Tân Hương Phát,
-LV6-36,Còn hàng,LK,,80.0,248.0,Giãn xây,TN,12068581834,SSM,,
 LV6-40,Còn hàng,LK,,,304.7,Giãn xây 18T,,20343406089,Đất Việt,Độc quyền Đất Việt,
 LV7-15,Còn hàng,LK,,70.0,214.0,Giãn xây 18T,Đông Bắc,9743318486,Minh Minh,,
 LV7-17,Còn hàng,LK,,70.0,214.0,Giãn xây 18T,,9743318486,Minh Minh,,
@@ -331,7 +330,7 @@ LV1-10,Đã bán,LK,,60.0,174.0,Giãn xây 18T,,8274569070,Minh Minh,không còn
 LV1-30,Đã bán,LK,,60.0,174.0,Giãn xây 18T,,8494760599,Cali Homes,quỹ đã bán: Cali Homes,
 LV1-32,Đã bán,LK góc,,89.6,207.7,Giãn xây,TB-TN,15205388082,SSM,đại lý bôi đỏ / ghi đã bán: MICC,19/12/2026
 LV2-05,Đã bán,LK,,70.0,212.3,Giãn xây 18T,,16971205025,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
-LV2-06,Đã bán,Liền kề,,80.0,254.0,Giãn xây 18T,,19463963014,Ann Home,đại lý bôi đỏ / ghi đã bán: VNX,28/12/2026
+LV2-06,Đã bán,Liền kề,,80.0,254.0,Giãn xây 18T,,19463963014,Ann Home,đại lý bôi đỏ / ghi đã bán: VNX,31/12/2026
 LV2-18,Đã bán,LK,,80.0,254.0,Giãn xây 18T,,10945017942,Phú Gia (Hưng Phát),không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 LV2-19,Đã bán,LK xẻ khe,,105.0,235.1,Giãn xây,Đông Bắc,12820167728,SSM,đại lý bôi đỏ / ghi đã bán: MICC,19/12/2026
 LV2-28,Đã bán,LK,,80.0,254.0,Giãn xây 18T,,11019870179,Minh Minh,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
@@ -370,6 +369,7 @@ LV6-31,Đã bán,LK,,80.0,248.0,Giãn xây 18T,,12005809129,TDV1,không còn hi�
 LV6-33,Đã bán,LK,,80.0,248.0,Giãn xây 18T,Đông Bắc,11951788751,Tân Hương Phát,bôi đỏ/đã bán ở: Tân Hương Phát,
 LV6-34,Đã bán,LK,,80.0,248.0,Giãn xây 18T,,11579637607,"MGLand, SSM, Tân Hương Phát, Vietstarland, Vision Realty","bôi đỏ/đã bán ở: MGLand, SSM, Tân Hương Phát, Vietstarland, Vision Realty",
 LV6-35,Đã bán,LK,,99.3,241.0,Giãn xây 18T,ĐB-TB,16676608981,MICC,đại lý bôi đỏ / ghi đã bán: MICC,18/12/2026
+LV6-36,Đã bán,LK,,80.0,248.0,Giãn xây,TN,12068581834,SSM,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),31/12/2026
 LV6-38,Đã bán,LK,,80.0,248.0,Giãn xây 18T,TN,12013813959,Five Star,bôi đỏ/đã bán ở: Five Star,
 LV7-07,Đã bán,LK,,70.0,214.0,Giãn xây 18T,,13401743504,Sao Vàng,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 LV7-09,Đã bán,LK,,70.0,214.0,Giãn xây 18T,,10331584195,Sao Vàng,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
@@ -391,7 +391,7 @@ SV10-22,Đã bán,LK,,80.0,246.5,Giãn xây 18T,,11035058197,VHS,quỹ đã bán
 SV11-03,Đã bán,LK,,105.0,238.7,Giãn xây 18T,ĐB,,Tân Hương Phát,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026
 SV11-05,Đã bán,LK,,70.0,206.8,Giãn xây 18T,ĐB,16813277148,RBS,bỏ nguồn RBS (bảng hàng không cập nhật từ 28/06/2026) – coi như đã bán,
 SV11-07,Đã bán,,,70.0,217.1,Giãn xây 18T,,12476124158,RBS,bỏ nguồn RBS (bảng hàng không cập nhật từ 28/06/2026) – coi như đã bán,
-SV11-08,Đã bán,Liền kề,,70.0,217.1,Giãn xây 18T,,,Ann Home,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),30/12/2026
+SV11-08,Đã bán,Liền kề,,70.0,217.1,Giãn xây 18T,,,Ann Home,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),31/12/2026
 SV11-09,Đã bán,Đã bán,,,,SV11-09,,9542771363,Cali Homes,quỹ đã bán: Cali Homes,
 SV11-10,Đã bán,LK,,70.0,217.1,Giãn xây 18T,,9495009363,Five Star,bôi đỏ/đã bán ở: Five Star,
 SV11-13,Đã bán,LK,,105.0,238.7,Giãn xây 18T,,12017267250,Cali Homes,quỹ đã bán: Cali Homes,
@@ -487,7 +487,7 @@ SV4-26,Đã bán,LK,,80.0,232.3,Hoàn thiện,Tây Nam,,Ann Home,không còn hi�
 SV4-32,Đã bán,LK,,80.0,232.3,Hoàn thiện,Đông Bắc,17554495120,"MDLand, QTC",đại lý bôi đỏ / ghi đã bán: MICC,19/12/2026
 SV5-03,Đã bán,LK,,105.0,212.5,Hoàn thiện,,46899423122,Mai Việt Land,Mai Việt đã ẩn căn khỏi bảng hàng (18/12/2026) – coi như đã bán,
 SV5-04,Đã bán,LK,,105.0,210.5,Giãn xây 18T,,34281188832,Mai Việt Land,Mai Việt đã ẩn căn khỏi bảng hàng (18/12/2026) – coi như đã bán,
-SV5-05,Đã bán,Liền kề,,70.0,194.4,Hoàn thiện,,,Ann Home,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),30/12/2026
+SV5-05,Đã bán,Liền kề,,70.0,194.4,Hoàn thiện,,,Ann Home,không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),31/12/2026
 SV5-07,Đã bán,LK,,70.0,192.3,Hoàn thiện,,18121730246,Mai Việt Land,Mai Việt đã ẩn căn khỏi bảng hàng (18/12/2026) – coi như đã bán,
 SV5-08,Đã bán,LK,,70.0,194.4,Giãn xây 18T,,12988433974,Mai Việt Land,Mai Việt đã ẩn căn khỏi bảng hàng (18/12/2026) – coi như đã bán,
 SV5-15,Đã bán,LK,,70.0,192.3,Hoàn thiện,Đông Bắc,13473461776,"Novasky, Tân Hương Phát",không còn hiện trên bảng hàng đại lý (ẩn dòng / bỏ / bảng hàng cũ),18/12/2026

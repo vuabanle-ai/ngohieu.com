@@ -105,7 +105,6 @@ AS73-53,Còn hàng,Liền kề,,60,197.7,Giãn xây,,9317733923,KHP,,
 AS74-09,Còn hàng,Liền kề,,60,185.4,Giãn xây,,6405779564,KHP,,
 AS74-17,Còn hàng,Liền kề,,60,189.6,Giãn xây,Tây Nam,6959891095,VSR,Độc quyền VSR,
 AS74-19,Còn hàng,Liền kề,,60,185.8,Giãn xây,Tây Nam,6923503161,VSR,Độc quyền VSR,
-AS74-24,Còn hàng,Liền kề,,50,150.2,Giãn xây,,6049126974,Novasky,Độc quyền Novasky,
 AS74-25,Còn hàng,Liền kề,,60,185.8,Giãn xây,Tây Nam,7214715082,KHP,,
 AS74-27,Còn hàng,Liền kề,,60,189.6,Giãn xây,Tây Nam,7298454680,KHP,,
 AS74-29,Còn hàng,Liền kề góc,,76,232.3,Giãn xây,,12180616148,KHP,,
@@ -127,7 +126,6 @@ AS77-36,Còn hàng,Liền kề,,50,150.2,Giãn xây,,7231075075,KHP,,
 AS79-05,Còn hàng,Liền kề,,60,185.4,Giãn xây,,6642579559,KHP,,
 AS79-07,Còn hàng,Liền kề,,60,188.3,Giãn xây,,6670333193,KHP,,
 AS79-13,Còn hàng,Liền kề,,96,190.9,Giãn xây,Tây Nam,8327223019,KHP,,
-AS79-18,Còn hàng,Liền kề,,50,150.2,Giãn xây,Đông Bắc,5849741428,"KHP, Novasky, QTC, VSR",,
 AS79-21,Còn hàng,Liền kề,,60,189.6,Giãn xây,,7007833857,Mega Realty,,
 AS79-26,Còn hàng,Liền kề,,50,150.2,Giãn xây,Đông Bắc,5770808068,KHP,,
 AS79-28,Còn hàng,Liền kề,,80,150.4,Giãn xây,,7361634899,KHP,,
@@ -284,7 +282,6 @@ TL12A-83,Còn hàng,Liền kề góc,,72,221.7,Thô,,10617309611,"KHP, Newstarla
 TL12A-89,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6203940369,KHP,,
 TL12A-91,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6163043922,KHP,,
 TL12A-95,Còn hàng,Liền kề xẻ khe,,80,167.1,Thô,TÂY,7790089629,Minh Minh,Độc quyền Minh Minh,
-TL12A-97,Còn hàng,Liền kề,,50,166.7,Thô,TÂY,6163043922,Minh Minh,Độc quyền Minh Minh,
 TL12A-99,Còn hàng,Liền kề,,50,166.7,Thô,Tây,6163043922,KHP,,
 TL14-06,Còn hàng,Liền kề,,70,239.3,Thô,,8678851685,KHP,,
 TL14-105,Còn hàng,Liền kề,,50,166.7,Thô,TN,6203940369,MICC,Độc quyền MICC,
@@ -329,8 +326,8 @@ TL15-43,Còn hàng,Liền kề,,50,156.8,Thô,,6880749879,"KHP, Novasky, QTC, VS
 TL15-47,Còn hàng,Liền kề,,50,159.3,Thô,,6717882441,KHP,,
 TL15-55,Còn hàng,Liền kề,,50,156.8,Thô,,6652470730,KHP,,
 TL15-57,Còn hàng,Liền kề,,50,159.3,Thô,,6677476227,"KHP, Novasky, QTC, VSR",,
-TL15-61,Còn hàng,Liền kề,,50,159.3,Thô,TÂY,6677476227,"KHP, QTC, VSR",,
-TL15-63,Còn hàng,Liền kề,,50,156.8,Thô,TÂY,6652470730,"KHP, QTC, VSR",,
+TL15-61,Còn hàng,Liền kề,,50,159.3,Thô,TÂY,6677476227,"KHP, Novasky, QTC, VSR",,
+TL15-63,Còn hàng,Liền kề,,50,156.8,Thô,TÂY,6652470730,"KHP, Novasky, QTC, VSR",,
 TL15-65,Còn hàng,Liền kề xẻ khe,,80,156.8,Thô,Tây,8667801866,"KHP, Novasky, QTC, VSR",,
 TL15-67,Còn hàng,Liền kề xẻ khe,,80,156.8,Thô,Tây,8667801866,"KHP, Novasky, QTC, VSR",,
 TL15-71,Còn hàng,Liền kề,,50,159.3,Thô,TÂY,6677476227,"KHP, Novasky, QTC, VSR",,
@@ -662,6 +659,7 @@ AS72-46,Đã bán,Liền kề,,50,158.0,Giãn xây,,,,đại lý bôi đỏ / gh
 AS73-25,Đã bán,Liền kề,,60,,Giãn xây,,7948340059,,không còn trên bảng hàng đại lý,18/12/2026
 AS74-02,Đã bán,Liền kề,,69.5,194.6,Giãn xây,,9656272851,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 AS74-15,Đã bán,Liền kề,,96,191.0,Giãn xây,,8009656513,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
+AS74-24,Đã bán,Liền kề,,50,,Giãn xây,,6049126974,,không còn trên bảng hàng đại lý,31/12/2026
 AS74-28,Đã bán,Liền kề,,50,150.2,Giãn xây,,6248888413,,đại lý bôi đỏ / ghi đã bán: Novasky,18/12/2026
 AS75-11,Đã bán,Liền kề,,60,189.6,Giãn xây,,6351254451,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 AS76-14,Đã bán,Liền kề,,80,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
@@ -676,6 +674,7 @@ AS79-06,Đã bán,Liền kề,,50,,Giãn xây,,,,đại lý bôi đỏ / ghi đ�
 AS79-08,Đã bán,Liền kề,,50,,Giãn xây,,,,"đại lý bôi đỏ / ghi đã bán: Global Homes, Novasky",16/12/2026
 AS79-11,Đã bán,Liền kề,,60,,Giãn xây,,6768120048,,không còn trên bảng hàng đại lý,19/12/2026
 AS79-16,Đã bán,Liền kề,,80,,Giãn xây,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
+AS79-18,Đã bán,Liền kề,,50,150.2,Giãn xây,,5929270071,,đại lý bôi đỏ / ghi đã bán: Novasky,31/12/2026
 AS79-24,Đã bán,Liền kề,,50,145.80,Giãn xây,,5807246833,,đại lý bôi đỏ / ghi đã bán: QTC,24/12/2026
 AS79-34,Đã bán,Liền kề,,50,145.8,Giãn xây,,6195527822,,đại lý bôi đỏ / ghi đã bán: VSR,16/12/2026
 AS79-51,Đã bán,Liền kề,,60,,Giãn xây,,7151662142,,không còn trên bảng hàng đại lý,18/12/2026
@@ -817,6 +816,7 @@ TL12A-101,Đã bán,Liền kề,,50,,Thô,,6191389912,,không còn trên bảng 
 TL12A-115,Đã bán,Liền kề,,50,169.5,Thô,,6232286358,,đại lý bôi đỏ / ghi đã bán: VSR,25/12/2026
 TL12A-126,Đã bán,Liền kề,,70,,Thô,,8313483884,,đại lý bôi đỏ / ghi đã bán: BAM Group,16/12/2026
 TL12A-85,Đã bán,Liền kề,,50,166.7,Thô,,6285733261,,đại lý bôi đỏ / ghi đã bán: QTC,24/12/2026
+TL12A-97,Đã bán,Liền kề,,50,166.7,Thô,,6163043922,,đại lý bôi đỏ / ghi đã bán: Minh Minh,31/12/2026
 TL14-05,Đã bán,Liền kề,,50,,Thô,,,,đại lý bôi đỏ / ghi đã bán: Novasky,16/12/2026
 TL14-103,Đã bán,Liền kề,,50,,Thô,,6779507516,,đại lý bôi đỏ / ghi đã bán: BAM Group,16/12/2026
 TL14-129,Đã bán,Liền kề,,50,166.7,Thô,,6163043922,,đại lý bôi đỏ / ghi đã bán: MICC,16/12/2026
