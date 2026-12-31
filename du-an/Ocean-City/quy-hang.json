@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:16 31/12/2026",
+"updated": "10:21 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3975,6 +3975,7 @@
 "src": [
 "Bighomes",
 "Mayhomes",
+"Newstarland",
 "Phúc Lộc",
 "Queen Land",
 "SSM",
@@ -3992,7 +3993,7 @@
 "tts": 14339996320,
 "vay": 16053725400
 },
-"quy": "Độc quyền SSM",
+"quy": "Độc quyền Newstarland, SSM",
 "offers": [
 {
 "src": "Mayhomes",
@@ -4020,6 +4021,11 @@
 },
 {
 "src": "SSM",
+"gia": 17239050321,
+"tcbg": "Thô"
+},
+{
+"src": "Newstarland",
 "gia": 17239050321,
 "tcbg": "Thô"
 },
@@ -8346,7 +8352,7 @@
 "bg": {
 "tttd": 35810986910,
 "tts": 33119069640,
-"vay": 37067214970
+"vay": 37056241460
 },
 "quy": "Độc quyền SSM",
 "why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
@@ -8944,9 +8950,9 @@
 "tcbg": "Hoàn thiện",
 "gia": 31341152858,
 "bg": {
-"tttd": 28058496750,
-"tts": 25948722670,
-"vay": 29043057980
+"tttd": 28066693730,
+"tts": 25956919650,
+"vay": 29051254970
 },
 "quy": "Độc quyền SSM",
 "why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
