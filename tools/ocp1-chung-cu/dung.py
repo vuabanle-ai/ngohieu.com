@@ -1,6 +1,7 @@
 # Dựng trang du-an/vinhomes-ocean-park/chung-cu/index.html (sa bàn chung cư Ocean Park 1).
 # Chạy: python3 tools/ocp1-chung-cu/dung.py  rồi  python3 tools/seo.py
 # Sửa số liệu tòa, khu ở data_info.py; hình khối, đường, nước ở data_geo.py; giao diện ở template.html.
+# Mặt bằng tầng ốp lên sàn 3D: python3 tools/ocp1-chung-cu/op_san.py (ghi op-san.json) rồi mới chạy tệp này.
 # ten-anh.json: tên ảnh trong mb/ (m001.webp…) -> tên tệp gốc. Thêm ảnh mới: đặt vào mb/, thêm dòng vào ten-anh.json.
 import json, math, re, os, sys
 G=os.path.dirname(os.path.abspath(__file__)); os.chdir(G); sys.path.insert(0,G)
@@ -82,6 +83,11 @@ _cx=round((min(allx)+max(allx))/2); _cy=round((min(ally)+max(ally))/2); _lon=_cx
 _v=H3['The Zenpark·R1.01']['vien']; _s=1 if sum(_v[i][0]*_v[(i+1)%len(_v)][1]-_v[(i+1)%len(_v)][0]*_v[i][1] for i in range(len(_v)))>0 else -1
 data['h3']=dict(s=_s,c=[_cx,_cy],lat=round(_lat,5),tam=[round(math.radians(_lon)*RR,1),round(RR*math.log(math.tan(math.pi/4+math.radians(_lat)/2)),1)],
   n={t['c']:(int(t['f']) if str(t['f']).isdigit() else H3[K3[t['c']]].get('n') or 26) for t in towers}, mt={t['c']:H3[K3[t['c']]].get('mt') for t in towers})
+# mặt bằng tầng ốp lên sàn trong bản đồ 3D (op_san.py): viền toà theo bản vẽ, nhóm tầng + phép đặt ảnh
+OP=json.load(open('op-san.json',encoding='utf8'))
+for t in towers:
+    o=OP.get(t['c'])
+    if o: t['o3']=dict(v=o['v'],g=o['g']); data['h3']['n'][t['c']]=o['n']
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):
