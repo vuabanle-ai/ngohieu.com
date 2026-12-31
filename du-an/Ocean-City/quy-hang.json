@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:21 31/12/2026",
+"updated": "10:26 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -1613,9 +1613,9 @@
 "tcbg": "Thô không thang",
 "gia": 37222137221,
 "bg": {
-"tttd": 33326694820,
-"tts": 30823080950,
-"vay": 34495047960
+"tttd": 36698565360,
+"tts": 33942061200,
+"vay": 38333922570
 },
 "quy": "Độc quyền SSM"
 },
@@ -7936,9 +7936,9 @@
 "tcbg": "Hoàn thiện",
 "gia": 19320354179,
 "bg": {
-"tttd": 17294787760,
-"tts": 15992949450,
-"vay": 17902312310
+"tttd": 19048105370,
+"tts": 17614768230,
+"vay": 19898464400
 },
 "quy": "Độc quyền SSM",
 "why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
@@ -8350,9 +8350,9 @@
 "tcbg": "Thô không thang",
 "gia": 39999415799,
 "bg": {
-"tttd": 35810986910,
-"tts": 33119069640,
-"vay": 37056241460
+"tttd": 39436464720,
+"tts": 36472636610,
+"vay": 41194821460
 },
 "quy": "Độc quyền SSM",
 "why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
