@@ -95,7 +95,7 @@ def dau(url, title, desc, img, ld, index=True):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="canonical" href="{B}{url}"><meta name="robots" content="{'max-image-preview:large,max-snippet:-1' if index else 'noindex,follow'}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Chợ Dự Án – choduan.com"><meta property="og:locale" content="vi_VN"><meta property="og:url" content="{B}{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{B}{img}"><meta name="twitter:card" content="summary_large_image">
-''' + ''.join('<script type="application/ld+json">' + json.dumps(i, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' for i in ld) + f'''<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+''' + ''.join('<script type="application/ld+json">' + json.dumps(i, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' for i in ld) + f'''<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/assets/site.css?v=8"><link rel="stylesheet" href="/assets/trang-can.css?v={V}">
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-icon.png" width="48" height="48" alt="Chợ Dự Án" style="width:48px;height:48px;border-radius:13px;flex-shrink:0"><span>Chợ Dự Án<small>choduan.com</small></span></a>

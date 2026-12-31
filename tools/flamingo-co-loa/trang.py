@@ -31,7 +31,7 @@ H=f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>x</title>
 <meta name="description" content="x">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/du-an/Vinhomes-Golden-Avenue/sa-ban.css?v=1">
 <link rel="stylesheet" href="/assets/bo-cuc.css?v=8">
 <link rel="stylesheet" href="trang.css?v=1">

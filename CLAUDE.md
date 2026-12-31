@@ -671,3 +671,6 @@
 ## Quỹ Ocean Park 2, 3: cách đọc bảng hàng đại lý (31/12/2026)
 - tools/auto_sync_ocean_city.py: bảng có cột giá bán thì luôn là bảng hàng dù có cột "DT XD tầng 1" (trước đây bỏ sót cả 35 căn của một đại lý).
 - Tab tên "BỊ THU" = căn đại lý đã bị thu hồi: không tính còn hàng; đại lý khác còn đăng thì chuyển check hàng. Tab "VOS" = danh sách căn được về ở sớm, không phải quỹ hàng. Căn chỉ có ở hai loại tab này thì gỡ, KHÔNG ghi đã bán (`THU`, `THU_HOI`).
+
+## Phông chữ Google không được chặn trang (31/12/2026, anh Hiếu báo mở web trong Zalo ra trang trắng)
+- Link phông Google ở MỌI trang và mọi mẫu trong tools phải có `media="print" onload="this.media='all'"`. Để `rel="stylesheet"` trơn thì máy chủ phông chậm là cả trang trắng. Tệp css, js từ máy chủ ngoài khác cũng không được đặt kiểu chặn hiển thị ở đầu trang.
