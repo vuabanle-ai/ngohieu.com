@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "11:21 31/12/2026",
+"updated": "16:36 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -4051,6 +4051,7 @@
 "Phúc Lộc",
 "Queen Land",
 "SSM",
+"Tân Thời Đại",
 "VHS",
 "VSR",
 "Đất Việt"
@@ -4094,6 +4095,11 @@
 },
 {
 "src": "Phúc Lộc",
+"gia": 17239050321,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Thời Đại",
 "gia": 17239050321,
 "tcbg": "Thô"
 },
@@ -7471,6 +7477,11 @@
 "src": "Phúc Lộc",
 "gia": 24143897077,
 "tcbg": "Thô"
+},
+{
+"src": "Tân Thời Đại",
+"gia": 24143897077,
+"tcbg": "Biệt thự song lập - Shop"
 },
 {
 "src": "SSM",
