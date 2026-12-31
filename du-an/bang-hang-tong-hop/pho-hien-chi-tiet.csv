@@ -248,7 +248,7 @@ TP-10,Còn hàng,VSR,,Liền kề,Thô,80.0,273.4,Đông Nam,8509000000,78180000
 TP-12,Còn hàng,DVQC,,,,,,,,,,,
 TP-12,Còn hàng,EC,,LK,Thô,128.0,294.4,,11123582157,10215576450,11463692300,Giá vat: 704.906.669; Giá chư vat: 10.366.841.282,
 TP-12,Còn hàng,MD,Độc quyền,Liền kề,Thô,128.0,294.4,ĐN,11123582157,10215000000,11463000000,Giá trước vat + kpbt: 10.366.841.282; Tttđ tạm tính: 11.066.000.000; Ngày cập nhật giá: 20.261.230.000.000,
-TP-12,Còn hàng,MG,Độc quyền,LK,Thô,128.0,294.4,Đông Nam,11123582157,,,,
+TP-12,Còn hàng,MG,Độc quyền,LK,Thô,128.0,294.4,Đông Nam,11123582157,10215576446,11463692302,Tttđ: 11.066.564.530,
 TP-12,Còn hàng,MH,,LK,Thô,128.0,294.4,,11123582157,10216000000,11464000000,Giá tttđ tạm tính: 11.067.000.000,https://docs.google.com/spreadsheets/d/1kLfAm9fTVoBIgjtR0ys8Dcag9r0kDeYQCUqIzgt0f3U/edit?usp=drivesdk
 TP-12,Còn hàng,MICC,,TTĐC,,128.0,294.4,Đông Nam,11123582160,10215576450,11066564530,Giá trước vat: 10.366.841.282; Vay 18t: 11.463.692.300; Vay 24t: 11.974.285.150; Vay 30t: 12.598.343.080; Vay 36t: 13.279.133.550,https://drive.google.com/drive/folders/1fYPPOOH7oKZCC3-durNR-yReGtcTSyQQ
 TP-12,Còn hàng,RM,Độc quyền,LK,Thô,128.0,294.4,,11123582157,10215576450,11463692300,Giá trước vat: 10.366.841.282,https://drive.google.com/drive/folders/1D3WOqC-kBNBWdp0zy_otesIbwRVV4UZ-
@@ -446,7 +446,7 @@ TV-17,Check hàng,DMLQC,,LK,Thô,80.0,265.4,,7961620320,,,Giá trước vat: 7.3
 TV-17,Check hàng,DVQC,,,,,,,,,,,
 TV-17,Check hàng,EC,,LK,Thô,80.0,265.4,,7961620320,7314108425,8204157742,Giá vat: 531.913.408; Giá chư vat: 7.392.743.196,
 TV-17,Check hàng,MD,Độc quyền,Liền kề,Thô,80.0,265.4,TB,7961620320,7314000000,8204000000,Giá trước vat + kpbt: 7.392.743.196; Tttđ tạm tính: 7.920.000.000; Ngày cập nhật giá: 20.261.230.000.000,
-TV-17,Check hàng,MG,Độc quyền,LK,Thô,80.0,265.4,,7961620320,,,,
+TV-17,Check hàng,MG,Độc quyền,LK,Thô,80.0,265.4,Tây Bắc,7961620320,7314108425,8204157742,Tttđ: 7.920.960.232,
 TV-17,Check hàng,MH,,LK,Thô,80.0,265.4,,7961620320,7314000000,8204000000,Giá tttđ tạm tính: 7.921.000.000,https://docs.google.com/spreadsheets/d/19eJ8Us_gR9s6HYmHWZ33JEQgOEkehFQIftyuOGiLsZc/edit?usp=drivesdk
 TV-17,Check hàng,MICC,,TTĐC,,80.0,265.4,Tây Bắc,7961620320,7314108425,7920960232,Giá trước vat: 7.392.743.196; Vay 18t: 8.204.157.742; Vay 24t: 8.568.268.826; Vay 30t: 9.013.293.485; Vay 36t: 9.498.774.930,https://drive.google.com/drive/folders/1Ifd92qMfG4PAbjHtYxtMtYz4KrDlKLdr
 TV-17,Check hàng,RM,Độc quyền,LK,Thô,80.0,265.4,,7961620320,7314108425,8204157742,Giá trước vat: 7.392.743.196,https://drive.google.com/drive/folders/1lCEjkk89HKyaVzaaQVAgzEXhRrhQ3w6Y
