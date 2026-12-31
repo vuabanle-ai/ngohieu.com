@@ -15,6 +15,14 @@ DIEM={'bev':('m001',{'BE1':(497,765),'BE2':(824,775),'BE3':(865,910),'BE4':(888,
  'lake':('m137',{'L2':(470,600),'L1':(325,1010),'L3':(1060,830)}),
  'sen':('m085',{'Senique 1':(592,318),'Senique 2':(660,677)}),
  'lum':('m004',{'Palma 1':(331,267),'Palma 2':(667,272)})}
+# Lumière: điểm khớp là NHÃN TỪNG CĂN in trên ảnh (điểm ảnh gốc m004) ứng với tâm khung căn đó trong can-3d.json (tầng 6–17),
+# không dùng tâm toà (toà chữ L, tâm nằm lệch vào sân trong). 17 điểm, không tinh chỉnh thêm.
+DIEM_CAN={'lum':{('Palma 1','05'):(336,429),('Palma 1','06'):(281,420),('Palma 1','01'):(336,285),('Palma 1','11'):(281,227.5),('Palma 1','12'):(300,184),
+  ('Palma 1','18A'):(432.5,109),('Palma 1','18'):(455,164),('Palma 1','21'):(370,212.5),('Palma 1','16'):(411,122),
+  ('Palma 2','05'):(572.5,111),('Palma 2','05A'):(552.5,160),('Palma 2','09'):(690,182.5),('Palma 2','10'):(725,242.5),('Palma 2','16'):(725,436),
+  ('Palma 2','18A'):(670,436),('Palma 2','21'):(670,290),('Palma 2','01'):(632.5,209)},
+ # Masteri Lakeside: nhãn căn trên ảnh m137 (điểm ảnh gốc)
+ 'lake':{('L2','01'):(373.5,531.0), ('L2','08A'):(612.75,531.0), ('L2','25'):(236.25,583.5), ('L2','10'):(750.0,583.5), ('L2','24'):(234.0,637.5), ('L2','11'):(752.25,637.5), ('L2','20'):(402.75,637.5), ('L2','15'):(585.0,637.5), ('L2','19'):(441.0,583.5), ('L3','24'):(967.5,577.5), ('L3','25'):(1016.25,566.25), ('L3','20'):(1011.0,731.25), ('L3','01'):(1101.0,675.0), ('L3','08A'):(1164.0,896.25), ('L3','15'):(1059.75,897.75), ('L3','11'):(1102.5,1050.0), ('L3','10'):(1153.5,1035.0), ('L1','05A'):(315.0,870.0), ('L1','05'):(363.0,864.0), ('L1','09'):(363.0,1047.75), ('L1','17'):(267.75,1023.75), ('L1','01'):(315.0,984.0), ('L1','12A'):(267.75,1172.25), ('L1','12'):(316.5,1172.25)}}
 if os.environ.get('DAO_SEN'): DIEM['sen']=('m085',{'Senique 2':(592,318),'Senique 1':(660,677)})   # thử cách gán ngược (ảnh chỉ có 2 toà)
 SIFT={'s2':'m007','mw':'m138','zur':'m009','s1':'m006'}
 # vùng ảnh được lấy (tỉ lệ ảnh x0,y0,x1,y1): bỏ tiêu đề, bảng chú thích, logo; DEM = cắt cách mép các toà của khu bao nhiêu mét
@@ -44,8 +52,13 @@ def main():
     for z in list(DIEM)+list(SIFT):
         k=DIEM[z][0] if z in DIEM else SIFT[z]; im=cv2.imread(RA+'mb/'+k+'.webp'); h,w=im.shape[:2]; ts=[t for t in D['towers'] if t['z']==z]
         if z in DIEM:
-            d=DIEM[z][1]; K=tuongtu([d[c] for c in d],[TW[c]['m'] for c in d]); du=np.hypot(*(ap(*K,[d[c] for c in d])-np.array([TW[c]['m'] for c in d])).T)
-            print(z,k,'chấm tay: lệch tâm toà %.1f m (lớn nhất %.1f)'%(du.mean(),du.max()))
+            d=DIEM[z][1]; A_=[d[c] for c in d]; B_=[TW[c]['m'] for c in d]
+            if z in DIEM_CAN and os.path.exists(RA+'can-3d.json'):
+                C3=json.load(open(RA+'can-3d.json',encoding='utf8'))['toa']; A_=[]; B_=[]
+                for (toa,can),px in DIEM_CAN[z].items():
+                    g=max(C3[toa]['g'],key=lambda g:len(g['t'])); u=next(u for u in g['o'] if u[0]==can); A_.append(px); B_.append(np.mean(C3[toa]['h'][u[3]],0))
+            K=tuongtu(A_,B_); du=np.hypot(*(ap(*K,A_)-np.array(B_)).T)
+            print(z,k,'chấm tay %d điểm: lệch %.1f m (lớn nhất %.1f)'%(len(A_),du.mean(),du.max()))
         else:
             g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY); best=None
             for sc in (0.35,0.5,0.7,1.0):
@@ -75,7 +88,7 @@ def main():
                     q=list(p); q[i]+=sg*st[i]; e2=diem(f(q))
                     if e2<e-1e-5: e=e2; p=q
             if it%6==5: st=[x*.7 for x in st]
-        gh=(abs(p[0])>24 or abs(p[1])>24 or abs(p[2])>.08 or abs(p[3])>.08 or z in KHONG_CHINH)
+        gh=(abs(p[0])>24 or abs(p[1])>24 or abs(p[2])>.08 or abs(p[3])>.08 or z in KHONG_CHINH or z in DIEM_CAN)
         print('   tinh chỉnh: dời %.1f, %.1f m, xoay %.2f°, tỉ lệ %+.1f%%; điểm khớp khối toà %.3f -> %.3f%s'%(p[0],p[1],math.degrees(p[2]),p[3]*100,-e0,-e,' (KHÔNG dùng)' if gh else ''))
         if not gh: K=f(p)
         s=abs(K[0]); print('   %.3f m/px, Bắc của ảnh lệch %.1f°'%(s,math.degrees(np.angle(K[0]))))
@@ -92,7 +105,7 @@ def main():
         for q in THEM.get(z,[]): cv2.fillPoly(vg,[px(ap(*K,q)).astype(np.int32)],255)
         vg=cv2.bitwise_and(vg,ok); fe=int(6/RES)|1; al=cv2.GaussianBlur(cv2.erode(vg,np.ones((fe,fe),np.uint8)),(0,0),fe/2.5)
         cv2.imwrite(RA+'khu/%s.webp'%z,np.dstack([ra,al]),[cv2.IMWRITE_WEBP_QUALITY,84])
-        kq[z]=dict(a='khu/%s.webp?v=1'%z,b=[round(float(x0),1),round(float(y0),1),round(float(x1),1),round(float(y1),1)])
+        kq[z]=dict(a='khu/%s.webp?v=2'%z,b=[round(float(x0),1),round(float(y0),1),round(float(x1),1),round(float(y1),1)])
         if xem:
             os.makedirs(xem,exist_ok=True); v=ra.copy(); v[al<128]=v[al<128]//3
             for t in D['towers']:

@@ -44,6 +44,9 @@ print('lệch khối OSM so với khối 3D gốc (m): tb %.0f, lớn nhất %.0
 for c in ILL:
     gan=sorted(lech,key=lambda o:math.hypot(ct3[o][0]-ct3[c][0],ct3[o][1]-ct3[c][1]))[:3]; dx=sum(lech[o][0] for o in gan)/3; dy=sum(lech[o][1] for o in gan)/3
     v=[[round(x+dx,1),round(y+dy,1)] for x,y in (canh2m(*p) for p in H3[K3[c]]['vien'])]; geo[c]=v+v[:1]; print('  ',c,'dời',round(dx),round(dy),'theo',gan)
+# 8 toà có khung từng căn (can_3d.py): hình toà lấy đúng viền mặt bằng của dự án, để bản 2D, 3D và mặt bằng tầng trùng nhau
+if os.path.exists(os.path.join(os.path.dirname(RA),'can-3d.json')):
+    for c,t in json.load(open(os.path.join(os.path.dirname(RA),'can-3d.json'),encoding='utf8'))['toa'].items(): geo[c]=t['v']+t['v'][:1]
 def key(c): return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)',c)]
 towers=[]
 for c in sorted(T,key=lambda c:(list(ZONES).index(T[c][0]),key(c))):
