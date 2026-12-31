@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "11:56 31/12/2026",
+"updated": "12:26 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -214,6 +214,18 @@
 "tcbg": "Giãn xây",
 "gia": 14165196269,
 "dt": "100,2"
+},
+"AS50-11": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "189.6",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 7007833857,
+"quy": "Độc quyền VSR"
 },
 "AS50-18": {
 "src": [
@@ -1312,6 +1324,18 @@
 "gia": 6893599385,
 "dt": "60"
 },
+"AS72-07": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6462114610,
+"quy": "Độc quyền VSR"
+},
 "AS72-13": {
 "src": [
 "KHP"
@@ -1337,6 +1361,18 @@
 "vay": 5777433506
 },
 "quy": "Độc quyền Thiên Phúc"
+},
+"AS72-19": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "60",
+"dtxd": "197.7",
+"tcbg": "Giãn xây",
+"huong": "Tây Nam",
+"gia": 6845656623,
+"quy": "Độc quyền VSR"
 },
 "AS72-20": {
 "src": [
@@ -3177,6 +3213,23 @@
 "tcbg": "Thô",
 "gia": 14940553945
 },
+"TL12-06": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "70",
+"dtxd": "246.7",
+"tcbg": "Thô",
+"huong": "Đông",
+"gia": 8923883812,
+"bg": {
+"tttd": 8434000000,
+"tts": 7800000000,
+"vay": 8730000000
+},
+"quy": "Độc quyền VSR"
+},
 "TL12-09": {
 "src": [
 "KHP"
@@ -3542,6 +3595,23 @@
 "gia": 6129025966
 }
 ]
+},
+"TL12-91": {
+"src": [
+"VSR"
+],
+"loai": "Liền kề",
+"dt": "80",
+"dtxd": "149.6",
+"tcbg": "Thô",
+"huong": "Tây",
+"gia": 7678361507,
+"bg": {
+"tttd": 7640000000,
+"tts": 7064000000,
+"vay": 7909000000
+},
+"quy": "Độc quyền VSR"
 },
 "TL12-95": {
 "src": [
@@ -7189,14 +7259,6 @@
 "tcbg": "Giãn xây",
 "gia": 10815398377
 },
-"AS50-11": {
-"loai": "Liền kề",
-"dt": "60",
-"gia": 7007833857,
-"since": "30/12/2026",
-"why": "không còn trên bảng hàng đại lý",
-"tcbg": "Giãn xây"
-},
 "AS50-14": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -8388,14 +8450,6 @@
 "gia": 10061179331,
 "loai": "Liền kề",
 "dt": "70,5"
-},
-"AS72-19": {
-"loai": "Liền kề",
-"dt": "60",
-"gia": 6845656623,
-"since": "30/12/2026",
-"why": "không còn trên bảng hàng đại lý",
-"tcbg": "Giãn xây"
 },
 "AS72-25": {
 "since": "25/12/2026",
@@ -9694,14 +9748,6 @@
 "dtxd": "249.5",
 "tcbg": "Thô",
 "gia": 8377607963
-},
-"TL12-91": {
-"loai": "Liền kề",
-"dt": "80",
-"gia": 7678361507,
-"since": "27/12/2026",
-"why": "không còn trên bảng hàng đại lý",
-"tcbg": "Thô"
 },
 "TL12A-01": {
 "since": "16/12/2026",
