@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "08:52 31/12/2026",
+ "updated": "08:58 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -140,11 +140,22 @@
    "tcbg": "Xây thô"
   },
   "DLTH-55": {
-   "src": "PHUGIA",
+   "src": "MAYHOMES",
    "loai": "Shophouse",
    "dt": 108.0,
    "dtxd": 417.8,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "DLTH-59": {
    "src": "VICTORY",
@@ -468,12 +479,27 @@
    "tcbg": "Xây thô"
   },
   "HT2-03": {
-   "src": "PHUGIA",
+   "src": "MAYHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
    "tcbg": "Xây thô",
-   "huong": "TB"
+   "huong": "TB",
+   "gia": 7130000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 7130000000
+   },
+   "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": 7130000000
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT2-04": {
    "src": "PHUGIA",
@@ -682,18 +708,22 @@
    ]
   },
   "HT2-43": {
-   "src": "METRO",
+   "src": "MAYHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
    "tcbg": "Xây thô",
-   "huong": "Tây Bắc",
+   "huong": "TB",
    "gia": 7027424797,
    "chua_kpbt": true,
    "bg": {
     "tttd": 7027424797
    },
    "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": null
+    },
     {
      "src": "METRO",
      "gia": 7027424797
@@ -749,6 +779,10 @@
      "gia": 6929810797
     },
     {
+     "src": "METRO",
+     "gia": null
+    },
+    {
      "src": "VICTORY",
      "gia": 6929810797
     },
@@ -781,6 +815,10 @@
      "gia": 7152674671
     },
     {
+     "src": "METRO",
+     "gia": null
+    },
+    {
      "src": "VICTORY",
      "gia": 7152674671
     },
@@ -811,6 +849,10 @@
     {
      "src": "VIETSTARLAND",
      "gia": 7152674671
+    },
+    {
+     "src": "METRO",
+     "gia": null
     },
     {
      "src": "VICTORY",
@@ -893,6 +935,10 @@
      "gia": 7131799692
     },
     {
+     "src": "METRO",
+     "gia": null
+    },
+    {
      "src": "VICTORY",
      "gia": 7131799692
     },
@@ -970,6 +1016,10 @@
     {
      "src": "VIETSTARLAND",
      "gia": 6908935818
+    },
+    {
+     "src": "METRO",
+     "gia": null
     },
     {
      "src": "VICTORY",
@@ -1369,6 +1419,10 @@
      "gia": 6964799860
     },
     {
+     "src": "METRO",
+     "gia": null
+    },
+    {
      "src": "VICTORY",
      "gia": 6964799860
     },
@@ -1397,6 +1451,10 @@
      "gia": 6964799860
     },
     {
+     "src": "METRO",
+     "gia": null
+    },
+    {
      "src": "VICTORY",
      "gia": 6964799860
     },
@@ -1407,11 +1465,22 @@
    ]
   },
   "HT3-60": {
-   "src": "PHUGIA",
+   "src": "MAYHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "ĐN",
+   "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT3-90": {
    "src": "VHS",
@@ -1555,11 +1624,22 @@
    }
   },
   "HT4-91": {
-   "src": "PHUGIA",
+   "src": "MAYHOMES",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 233.7,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Bắc",
+   "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT4-93": {
    "src": "PHUGIA",
@@ -1596,6 +1676,14 @@
    "dt": 72.0,
    "dtxd": 290.7,
    "tcbg": "Xây thô"
+  },
+  "HT5-23": {
+   "src": "MAYHOMES",
+   "loai": "Shophouse",
+   "dt": 72.0,
+   "dtxd": 290.7,
+   "tcbg": "Xây thô",
+   "huong": "Tây"
   },
   "HT5-33": {
    "src": "PHUGIA",
@@ -1648,11 +1736,27 @@
    }
   },
   "HT5-59": {
-   "src": "PHUGIA",
+   "src": "MAYHOMES",
    "loai": "Shophouse",
    "dt": 72.0,
    "dtxd": 280.1,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Tây",
+   "gia": 8973000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8973000000
+   },
+   "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": 8973000000
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT5-61": {
    "src": "PHUGIA",
@@ -1782,11 +1886,22 @@
    "huong": "Bắc"
   },
   "HT6-20": {
-   "src": "PHUGIA",
+   "src": "MAYHOMES",
    "loai": "Liền kề",
    "dt": 72.0,
    "dtxd": 280.1,
-   "tcbg": "Xây thô"
+   "tcbg": "Xây thô",
+   "huong": "Đông",
+   "offers": [
+    {
+     "src": "MAYHOMES",
+     "gia": null
+    },
+    {
+     "src": "PHUGIA",
+     "gia": null
+    }
+   ]
   },
   "HT6-22": {
    "src": "VISION",
@@ -2321,6 +2436,10 @@
     {
      "src": "VIETSTARLAND",
      "gia": 8999714790
+    },
+    {
+     "src": "METRO",
+     "gia": null
     },
     {
      "src": "VICTORY",
@@ -3734,16 +3853,6 @@
     "chua_vat": 8424368061,
     "vat": 660321489
    }
-  },
-  "HT5-23": {
-   "src": "MAYHOMES",
-   "loai": "Shophouse",
-   "dt": 72.0,
-   "dtxd": 290.7,
-   "tcbg": "Xây thô",
-   "huong": "Tây",
-   "since": "31/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
   },
   "HT6-10": {
    "src": "MAYHOMES",
