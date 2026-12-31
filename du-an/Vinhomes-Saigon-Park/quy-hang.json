@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "14:31 31/12/2026",
+"updated": "14:41 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -4792,70 +4792,6 @@
 {
 "src": "Novasky",
 "gia": 6783369390
-}
-]
-},
-"TL15-63": {
-"src": [
-"KHP",
-"Novasky",
-"QTC",
-"VSR"
-],
-"loai": "Liền kề",
-"dt": "50",
-"dtxd": "156.8",
-"tcbg": "Thô",
-"huong": "TÂY",
-"gia": 6652470730,
-"offers": [
-{
-"src": "KHP",
-"gia": 6652470730
-},
-{
-"src": "VSR",
-"gia": 6758060470
-},
-{
-"src": "QTC",
-"gia": 6758060470
-},
-{
-"src": "Novasky",
-"gia": 6758060470
-}
-]
-},
-"TL15-65": {
-"src": [
-"KHP",
-"Novasky",
-"QTC",
-"VSR"
-],
-"loai": "Liền kề xẻ khe",
-"dt": "80",
-"dtxd": "156.8",
-"tcbg": "Thô",
-"huong": "Tây",
-"gia": 8667801866,
-"offers": [
-{
-"src": "KHP",
-"gia": 8667801866
-},
-{
-"src": "VSR",
-"gia": 8820200780
-},
-{
-"src": "QTC",
-"gia": 8820200780
-},
-{
-"src": "Novasky",
-"gia": 8820200780
 }
 ]
 },
@@ -9996,6 +9932,24 @@
 "gia": 6865162351,
 "loai": "Liền kề",
 "dt": "50"
+},
+"TL15-63": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: QTC, VSR",
+"dtxd": "156.8",
+"tcbg": "Thô",
+"gia": 6758060470,
+"loai": "Liền kề",
+"dt": "50"
+},
+"TL15-65": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: QTC, VSR",
+"dtxd": "156.8",
+"tcbg": "Thô",
+"gia": 8820200780,
+"loai": "Liền kề",
+"dt": "80"
 },
 "TL15-75": {
 "since": "16/12/2026",
