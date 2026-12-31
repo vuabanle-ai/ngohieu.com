@@ -667,3 +667,7 @@
 - Hàng nút dưới ô tìm (`.qs .h2`): Tất cả, Thấp tầng, Cao tầng, Dự án yêu thích (`f=tim`, lọc theo trái tim đã bấm, `timCo` + sự kiện `nh-tim` của assets/tim-du-an.js), rồi Bài đăng cho sales, Tin tức (`.lk`, viền đỏ, nhảy xuống mục trên trang chủ). Đã bỏ nút "Có sa bàn 3D", "HOT" và chữ "Dự án" phía trên "Dự án nổi bật"; "Xem tất cả dự án ›" là dòng chữ đỏ cùng hàng tiêu đề.
 - Trang /du-an/ cũng vậy (anh Hiếu đồng ý 31/12/2026): Tất cả, Thấp tầng, Cao tầng, Dự án yêu thích, Chuyển nhượng; link `/du-an/?f=tim` mở sẵn bộ lọc yêu thích.
 - Điện thoại: 6 nút phải gọn trong 2 hàng (đo ở 360 và 393 px); máy tính, iPad một hàng. Ô tìm, ô chọn cao 42 px. Thêm nút thì đo lại.
+
+## Quỹ Ocean Park 2, 3: cách đọc bảng hàng đại lý (31/12/2026)
+- tools/auto_sync_ocean_city.py: bảng có cột giá bán thì luôn là bảng hàng dù có cột "DT XD tầng 1" (trước đây bỏ sót cả 35 căn của một đại lý).
+- Tab tên "BỊ THU" = căn đại lý đã bị thu hồi: không tính còn hàng; đại lý khác còn đăng thì chuyển check hàng. Tab "VOS" = danh sách căn được về ở sớm, không phải quỹ hàng. Căn chỉ có ở hai loại tab này thì gỡ, KHÔNG ghi đã bán (`THU`, `THU_HOI`).

@@ -28,7 +28,10 @@ CODE = re.compile(r'^' + PRE + r'\d{0,2}-\d{1,3}$')
 SOLD_TXT = re.compile(r'ĐÃ\s*(BÁN|CỌC)|\bSOLD\b')
 CHECK_TXT = re.compile(r'CHECK\s*ADMIN')
 SKIP_TAB = re.compile(r'THÔNG SỐ|THONG SO|DIỆN TÍCH|DIEN TICH|GIỎ|BANK|STK|KPTM|ELITE|CSDL|^TK|DS K|TEST|BIỂU MẪU|CÂU TRẢ LỜI|'
-                      r'NGƯỜI NƯỚC NGOÀI|NNN|TMDV|\(CŨ\)|\bCŨ\b|CSBH|CHÍNH SÁCH|PTG|PHIẾU|NHẬN TIỀN|NỘP TIỀN|TRC|KHÔNG ÁP DỤNG|TCBG|BÀN GIAO|FULLTON|131 CĂN|QŨY 131|QUỸ HOÀN THIỆN|HT OCP2|CHÉO|CHEO', re.I)
+                      r'NGƯỜI NƯỚC NGOÀI|NNN|TMDV|\(CŨ\)|\bCŨ\b|CSBH|CHÍNH SÁCH|PTG|PHIẾU|NHẬN TIỀN|NỘP TIỀN|TRC|KHÔNG ÁP DỤNG|TCBG|BÀN GIAO|FULLTON|131 CĂN|QŨY 131|QUỸ HOÀN THIỆN|HT OCP2|CHÉO|CHEO|BỊ THU|^VOS$', re.I)   # BỊ THU: căn đại lý đã bị thu hồi; VOS: danh sách căn được về ở sớm, không phải quỹ hàng
+THU_TAB = re.compile(r'BỊ THU|^VOS$', re.I)
+THU = set()          # căn đại lý bị thu hồi / chỉ có trong danh sách về ở sớm: rút khỏi quỹ, KHÔNG kết luận đã bán
+THU_HOI = {}         # căn nằm trong tab 'bị thu' của một đại lý: đại lý khác còn đăng thì chuyển check hàng
 UA = {'User-Agent': 'Mozilla/5.0 ngohieu-sync'}
 VER = 8
 NGUONG_RIENG = 30   # số căn tối đa 1 đại lý đăng riêng trước khi coi là bất thường
@@ -112,7 +115,8 @@ def read_tab(ws):
         vals = ['' if c.value is None else str(c.value).strip() for c in row]
         low = [re.sub(r'\s+', ' ', v).lower() for v in vals]
         if chot_gia.cot_ma(low):
-            if any(SPEC_HDR.search(x) for x in low): col = {}; continue     # bảng thông số -> bỏ các dòng dưới
+            # bảng thông số -> bỏ các dòng dưới; có cột giá bán thì vẫn là bảng hàng (VSR có thêm cột 'DT XD tầng 1')
+            if any(SPEC_HDR.search(x) for x in low) and not any(re.search(HDR[0][1], x) for x in low): col = {}; continue
             col = {'_': -1}
             for k, pat in HDR:
                 for i, x in enumerate(low):
@@ -158,6 +162,11 @@ def read_source(n, data):
             name = tabs.get(t)
             if not name: continue
         else:
+            if ws.sheet_state == 'visible' and THU_TAB.search(t): 
+                for r in read_tab(ws):
+                    THU.add(r[0])
+                    if 'THU' in t.upper(): THU_HOI.setdefault(r[0], set()).add(n['ten'])
+                continue
             if ws.sheet_state != 'visible' or SKIP_TAB.search(t): continue
             name = n['ten'] + (':dq' if re.search(r'ĐQ|ĐỘC QUYỀN|DOC QUYEN|\bDQ\b', t, re.I) else '')
         rows = read_tab(ws)
@@ -230,6 +239,8 @@ def main():
         if c in marked and c not in dq_ok: continue
         if c in chk_txt: check[c] = {**merge(c, srcs), 'why': 'bảng hàng ghi Check admin'}; continue
         avail[c] = merge(c, srcs)
+    for c in list(avail):
+        if c in THU_HOI: check[c] = {**avail.pop(c), 'why': ', '.join(sorted(THU_HOI[c])) + ' báo căn bị thu hồi, cần check lại'}
     for c in dq_ok:
         if c in marked:
             q = avail.pop(c, None) or merge(c, listed.get(c, []))
@@ -240,6 +251,7 @@ def main():
             sold[c] = {'since': today, 'why': 'đại lý bôi đỏ / ghi đã bán: ' + ', '.join(sorted(srcs))}
     for c, q in (prev.get('available') or {}).items():
         if c in avail or c in check or c in marked: continue
+        if c in THU: continue
         srcs = set(q.get('src', []))
         if srcs and srcs <= nguon_cu.BO: continue      # đại lý hết F1: gỡ căn, không ghi đã bán
         if srcs and not srcs <= ok:                  # nguồn cũ lỗi -> chưa kết luận
