@@ -18,23 +18,23 @@
   const VAO = 'nh_thanh_vien', XEM = 'nh_xem_giay', CHO = 'nh_ho_so_cho', DADK = 'nh_da_dang_ky', DONG = 'nh_dong_khung';
 
   const CHU = {
-    vi: { td: 'Đăng ký / Đăng nhập', mt: 'để sử dụng tất cả các tính năng toàn diện của Chợ Dự Án', sau: 'Để sau, xem tiếp', dong: 'Đóng', dk: 'Đăng ký', dn: 'Đăng nhập', mien: 'Đăng ký miễn phí, chưa tới 1 phút.', veDn: '← Quay lại đăng nhập', chuaCo: 'Chưa có tài khoản? Đăng ký',
+    vi: { td: 'Đăng ký / Đăng nhập', mt: 'để sử dụng tất cả các tính năng toàn diện của Chợ Dự Án', sau: 'Để sau, xem tiếp', dong: 'Đóng', tat: 'Tắt Đăng ký / Đăng nhập', dk: 'Đăng ký', dn: 'Đăng nhập', mien: 'Đăng ký miễn phí, chưa tới 1 phút.', veDn: '← Quay lại đăng nhập', chuaCo: 'Chưa có tài khoản? Đăng ký',
       ten: 'Họ và tên *', gioi: 'Giới tính', nam: 'Nam', nu: 'Nữ', khac: 'Khác', sdt: 'Số điện thoại *', email: 'Email', mk: 'Mật khẩu (từ 6 ký tự) *', mk1: 'Mật khẩu', mk2: 'Xác nhận mật khẩu *', noi: 'Nơi làm việc', gt: 'SĐT người giới thiệu', dy: 'Tôi đồng ý với', cs: 'Chính sách bảo mật', cua: 'của Chợ Dự Án', hien: 'Hiện mật khẩu', an: 'Ẩn mật khẩu',
       quen: 'Quên mật khẩu?', quenMt: 'Nhắn Zalo số điện thoại đã đăng ký. Mật khẩu cũ sẽ được xoá, sau đó anh/chị bấm Đăng ký với chính số đó để đặt mật khẩu mới.', zalo: 'Nhắn Zalo', cho: 'Đang xử lý…',
       eTen: 'Anh/chị nhập họ và tên.', eSdt: 'Số điện thoại gồm 10 số, ví dụ 0912 345 678.', eMail: 'Email chưa đúng, anh/chị kiểm tra lại hoặc để trống.', eMk: 'Mật khẩu cần ít nhất 6 ký tự.', eMk2: 'Hai ô mật khẩu chưa giống nhau.', eGt: 'SĐT người giới thiệu chưa đúng, có thể để trống.', eDy: 'Anh/chị tích đồng ý Chính sách bảo mật để tiếp tục.', eCo: 'Số này đã đăng ký rồi, anh/chị đăng nhập nhé.', eSai: 'Số điện thoại hoặc mật khẩu chưa đúng.', eNhieu: 'Thao tác quá nhiều lần, vui lòng thử lại sau ít phút.', eMang: 'Mạng đang chập chờn, anh/chị kiểm tra kết nối rồi thử lại.', eChung: 'Có lỗi xảy ra, vui lòng thử lại' },
-    en: { td: 'Sign up / Log in', mt: 'to use all the features of Chợ Dự Án', sau: 'Not now, keep browsing', dong: 'Close', dk: 'Sign up', dn: 'Log in', mien: 'Free, takes less than a minute.', veDn: '← Back to log in', chuaCo: 'No account yet? Sign up',
+    en: { td: 'Sign up / Log in', mt: 'to use all the features of Chợ Dự Án', sau: 'Not now, keep browsing', dong: 'Close', tat: 'Close Sign up / Log in', dk: 'Sign up', dn: 'Log in', mien: 'Free, takes less than a minute.', veDn: '← Back to log in', chuaCo: 'No account yet? Sign up',
       ten: 'Full name *', gioi: 'Gender', nam: 'Male', nu: 'Female', khac: 'Other', sdt: 'Phone number *', email: 'Email', mk: 'Password (6+ characters) *', mk1: 'Password', mk2: 'Confirm password *', noi: 'Workplace', gt: "Referrer's phone", dy: 'I agree to the', cs: 'Privacy Policy', cua: 'of Chợ Dự Án', hien: 'Show password', an: 'Hide password',
       quen: 'Forgot password?', quenMt: 'Message us on Zalo with your registered phone number. We will clear the old password, then sign up again with the same number.', zalo: 'Message on Zalo', cho: 'Please wait…',
       eTen: 'Please enter your full name.', eSdt: 'Please enter a 10-digit Vietnamese phone number.', eMail: 'This email looks wrong. Check it or leave it blank.', eMk: 'Password needs at least 6 characters.', eMk2: 'The two passwords do not match.', eGt: "Referrer's phone looks wrong. You can leave it blank.", eDy: 'Please agree to the Privacy Policy to continue.', eCo: 'This number is already registered. Please log in.', eSai: 'Wrong phone number or password.', eNhieu: 'Too many attempts. Please try again in a few minutes.', eMang: 'Connection problem. Please check your network and try again.', eChung: 'Something went wrong, please try again' },
-    ko: { td: '회원가입 / 로그인', mt: 'Chợ Dự Án의 모든 기능을 이용하세요', sau: '나중에 하고 계속 보기', dong: '닫기', dk: '회원가입', dn: '로그인', mien: '무료이며 1분도 걸리지 않습니다.', veDn: '← 로그인으로 돌아가기', chuaCo: '계정이 없으신가요? 회원가입',
+    ko: { td: '회원가입 / 로그인', mt: 'Chợ Dự Án의 모든 기능을 이용하세요', sau: '나중에 하고 계속 보기', dong: '닫기', tat: '회원가입 / 로그인 닫기', dk: '회원가입', dn: '로그인', mien: '무료이며 1분도 걸리지 않습니다.', veDn: '← 로그인으로 돌아가기', chuaCo: '계정이 없으신가요? 회원가입',
       ten: '이름 *', gioi: '성별', nam: '남성', nu: '여성', khac: '기타', sdt: '전화번호 *', email: '이메일', mk: '비밀번호 (6자 이상) *', mk1: '비밀번호', mk2: '비밀번호 확인 *', noi: '직장', gt: '추천인 전화번호', dy: '동의합니다:', cs: '개인정보 처리방침', cua: '(Chợ Dự Án)', hien: '비밀번호 표시', an: '비밀번호 숨기기',
       quen: '비밀번호를 잊으셨나요?', quenMt: '가입한 전화번호를 Zalo로 보내 주세요. 기존 비밀번호를 삭제해 드리면 같은 번호로 다시 가입하시면 됩니다.', zalo: 'Zalo 문의', cho: '처리 중…',
       eTen: '이름을 입력해 주세요.', eSdt: '베트남 전화번호 10자리를 입력해 주세요.', eMail: '이메일을 확인하거나 비워 두세요.', eMk: '비밀번호는 6자 이상이어야 합니다.', eMk2: '비밀번호가 일치하지 않습니다.', eGt: '추천인 번호를 확인하거나 비워 두세요.', eDy: '계속하려면 개인정보 처리방침에 동의해 주세요.', eCo: '이미 가입된 번호입니다. 로그인해 주세요.', eSai: '전화번호 또는 비밀번호가 올바르지 않습니다.', eNhieu: '시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.', eMang: '네트워크를 확인한 뒤 다시 시도해 주세요.', eChung: '오류가 발생했습니다. 다시 시도해 주세요' },
-    zh: { td: '注册 / 登录', mt: '即可使用 Chợ Dự Án 的全部功能', sau: '以后再说，继续浏览', dong: '关闭', dk: '注册', dn: '登录', mien: '免费注册，不到 1 分钟。', veDn: '← 返回登录', chuaCo: '还没有账号？注册',
+    zh: { td: '注册 / 登录', mt: '即可使用 Chợ Dự Án 的全部功能', sau: '以后再说，继续浏览', dong: '关闭', tat: '关闭注册 / 登录', dk: '注册', dn: '登录', mien: '免费注册，不到 1 分钟。', veDn: '← 返回登录', chuaCo: '还没有账号？注册',
       ten: '姓名 *', gioi: '性别', nam: '男', nu: '女', khac: '其他', sdt: '手机号 *', email: '邮箱', mk: '密码（至少 6 位）*', mk1: '密码', mk2: '确认密码 *', noi: '工作单位', gt: '推荐人手机号', dy: '我同意', cs: '隐私政策', cua: '（Chợ Dự Án）', hien: '显示密码', an: '隐藏密码',
       quen: '忘记密码？', quenMt: '请通过 Zalo 发送您注册的手机号。旧密码删除后，用同一号码重新注册即可设置新密码。', zalo: 'Zalo 联系', cho: '处理中…',
       eTen: '请输入姓名。', eSdt: '请输入 10 位越南手机号。', eMail: '邮箱格式不正确，可留空。', eMk: '密码至少 6 位。', eMk2: '两次输入的密码不一致。', eGt: '推荐人手机号不正确，可留空。', eDy: '请先同意隐私政策。', eCo: '该号码已注册，请登录。', eSai: '手机号或密码不正确。', eNhieu: '操作过于频繁，请稍后再试。', eMang: '网络不稳定，请检查后重试。', eChung: '出现错误，请重试' },
-    ja: { td: '新規登録 / ログイン', mt: 'Chợ Dự Án のすべての機能をご利用いただけます', sau: 'あとで登録して閲覧を続ける', dong: '閉じる', dk: '新規登録', dn: 'ログイン', mien: '無料、1 分以内で完了します。', veDn: '← ログインに戻る', chuaCo: 'アカウントをお持ちでない方は新規登録',
+    ja: { td: '新規登録 / ログイン', mt: 'Chợ Dự Án のすべての機能をご利用いただけます', sau: 'あとで登録して閲覧を続ける', dong: '閉じる', tat: '新規登録 / ログインを閉じる', dk: '新規登録', dn: 'ログイン', mien: '無料、1 分以内で完了します。', veDn: '← ログインに戻る', chuaCo: 'アカウントをお持ちでない方は新規登録',
       ten: '氏名 *', gioi: '性別', nam: '男性', nu: '女性', khac: 'その他', sdt: '電話番号 *', email: 'メール', mk: 'パスワード（6 文字以上）*', mk1: 'パスワード', mk2: 'パスワード確認 *', noi: '勤務先', gt: '紹介者の電話番号', dy: '同意します：', cs: 'プライバシーポリシー', cua: '（Chợ Dự Án）', hien: 'パスワードを表示', an: 'パスワードを隠す',
       quen: 'パスワードをお忘れですか？', quenMt: '登録した電話番号を Zalo でお送りください。古いパスワードを削除しますので、同じ番号で再登録してください。', zalo: 'Zalo で連絡', cho: '処理中…',
       eTen: '氏名を入力してください。', eSdt: 'ベトナムの電話番号 10 桁を入力してください。', eMail: 'メールを確認するか、空欄にしてください。', eMk: 'パスワードは 6 文字以上です。', eMk2: 'パスワードが一致しません。', eGt: '紹介者の電話番号を確認するか、空欄にしてください。', eDy: 'プライバシーポリシーに同意してください。', eCo: 'この番号は登録済みです。ログインしてください。', eSai: '電話番号またはパスワードが違います。', eNhieu: '試行回数が多すぎます。しばらくしてからお試しください。', eMang: '通信状況を確認して再度お試しください。', eChung: 'エラーが発生しました。もう一度お試しください' }
@@ -93,7 +93,7 @@
 
   const CSS = `
 #cuaDK{border:0;padding:0;margin:auto;width:min(960px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border-radius:22px;background:#fff;color:#24272b;font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 24px 70px rgba(0,0,0,.38);text-align:left}
-#cuaDK .cdk-x{position:absolute;top:10px;right:10px;z-index:1;width:40px;height:40px;border:0;border-radius:50%;background:#f1f2f4;color:#24272b;font-size:24px;line-height:1;cursor:pointer}
+#cuaDK .cdk-x{position:absolute;top:10px;right:10px;z-index:1;max-width:calc(100% - 20px);height:40px;border:0;border-radius:20px;background:#f1f2f4;color:#24272b;font-size:14px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;white-space:nowrap}#cuaDK .cdk-x b{font-size:24px;font-weight:400;line-height:1}#cuaDK .cdk-x:hover{background:#e4e6ea}
 #cuaDK::backdrop{background:rgba(20,21,25,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 #cuaDK *{box-sizing:border-box;font-family:inherit;letter-spacing:normal}#cuaDK [hidden]{display:none!important}
 #cuaDK .cdk-o{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:460px}
@@ -101,7 +101,7 @@
 #cuaDK .cdk-t img{width:190px;height:190px;display:block}
 #cuaDK h2{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:inherit}
 #cuaDK .cdk-t p{margin:6px 0 0;font-size:16px;line-height:1.45;max-width:300px;color:#fff}
-#cuaDK .cdk-p{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}
+#cuaDK .cdk-p{padding:58px 28px 26px;display:flex;flex-direction:column;justify-content:center}
 #cuaDK .cdk-het{margin:0 0 4px;font-size:18px;font-weight:700}#cuaDK .cdk-g{margin:0 0 16px;color:#666c73}
 #cuaDK .cdk-nut{display:block;width:100%;min-height:50px;border:2px solid #e31b23;border-radius:12px;background:#e31b23;color:#fff;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;padding:10px 16px}
 #cuaDK .cdk-nut:hover{background:#b5121a;border-color:#b5121a}#cuaDK .cdk-nut.cdk-v{background:#fff;color:#e31b23;margin-top:10px}#cuaDK .cdk-nut.cdk-v:hover{background:#fff1f1}#cuaDK .cdk-nut:disabled{opacity:.6;cursor:wait}
@@ -118,8 +118,8 @@
 #cuaDK .cdk-dy{display:flex;gap:9px;align-items:flex-start;margin:12px 0 0;font-size:14px;font-weight:400;color:#24272b;cursor:pointer}#cuaDK .cdk-dy input{width:20px;height:20px;flex:none;margin:0;accent-color:#e31b23}#cuaDK .cdk-dy a,#cuaDK .cdk-q a{color:#c4141c;font-weight:700}
 #cuaDK .cdk-e{margin:8px 0;min-height:21px;font-size:14px;font-weight:600;color:#c4141c}
 #cuaDK .cdk-q{margin:4px 0 0;padding:10px 12px;border-radius:10px;background:#f4f5f7;font-size:14px}
-@media(max-width:760px){#cuaDK{border-radius:18px}#cuaDK .cdk-o{grid-template-columns:minmax(0,1fr);min-height:0}#cuaDK .cdk-t{padding:12px 18px 18px}#cuaDK .cdk-t img{width:120px;height:120px}#cuaDK h2{font-size:21px}#cuaDK .cdk-t p{font-size:15px;margin-top:3px}#cuaDK .cdk-p{padding:16px 16px 18px}
-#cuaDK .cdk-o.cdk-mo .cdk-t{padding:12px 16px}#cuaDK .cdk-o.cdk-mo .cdk-t img{display:none}#cuaDK .cdk-o.cdk-mo h2{font-size:18px}#cuaDK .cdk-o.cdk-mo .cdk-t p{font-size:14px;max-width:none}}
+@media(max-width:760px){#cuaDK{border-radius:18px}#cuaDK .cdk-o{grid-template-columns:minmax(0,1fr);min-height:0}#cuaDK .cdk-t{padding:58px 18px 18px}#cuaDK .cdk-t img{width:120px;height:120px}#cuaDK h2{font-size:21px}#cuaDK .cdk-t p{font-size:15px;margin-top:3px}#cuaDK .cdk-p{padding:16px 16px 18px}
+#cuaDK .cdk-o.cdk-mo .cdk-t{padding:58px 16px 12px}#cuaDK .cdk-o.cdk-mo .cdk-t img{display:none}#cuaDK .cdk-o.cdk-mo h2{font-size:18px}#cuaDK .cdk-o.cdk-mo .cdk-t p{font-size:14px;max-width:none}}
 @media(max-width:340px){#cuaDK .cdk-l{grid-template-columns:minmax(0,1fr)}}`;
 
   const MAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -132,7 +132,7 @@
     // data-mk: báo assets/mat-khau.js bỏ qua, form này có nút mắt và Quên mật khẩu riêng
     const mk = (id, nhan, ac) => `<label class="cdk-f">${nhan}<span class="cdk-k"><input id="${id}" type="password" data-mk="1" autocomplete="${ac}" maxlength="100"><button type="button" class="cdk-mat" aria-label="${T.hien}">${MAT}</button></span></label>`;
     const o = (id, nhan, them) => `<label class="cdk-f">${nhan}<input id="${id}" ${them}></label>`;
-    d.innerHTML = `<button type="button" class="cdk-x" aria-label="${T.dong}">×</button><div class="cdk-o"><div class="cdk-t"><img src="/assets/logo-cho-du-an.png" alt="Chợ Dự Án" width="190" height="190"><h2 id="cdkTd">${T.td}</h2><p>${T.mt}</p></div><div class="cdk-p">
+    d.innerHTML = `<button type="button" class="cdk-x" aria-label="${T.tat}"><span>${T.tat}</span><b aria-hidden="true">×</b></button><div class="cdk-o"><div class="cdk-t"><img src="/assets/logo-cho-du-an.png" alt="Chợ Dự Án" width="190" height="190"><h2 id="cdkTd">${T.td}</h2><p>${T.mt}</p></div><div class="cdk-p">
 <div data-b="chon"><p class="cdk-g">${T.mien}</p><button type="button" class="cdk-nut" data-di="dk">${T.dk}</button><button type="button" class="cdk-nut cdk-v" data-di="dn">${T.dn}</button><button type="button" class="cdk-sau" data-sau>${T.sau}</button></div>
 <form data-b="dk" novalidate hidden><button type="button" class="cdk-lk" data-di="dn">${T.veDn}</button><div class="cdk-l">
 ${o('cdkTen', T.ten, 'type="text" autocomplete="name" maxlength="80"')}

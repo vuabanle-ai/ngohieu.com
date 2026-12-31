@@ -45,4 +45,4 @@
 })();
 
 // Xem 5 phút thì mời đăng ký / đăng nhập (khung đóng được, không khoá trang): assets/cua-dang-ky.js (sửa tệp đó thì tăng ?v= ở đây).
-(() => { const s = document.createElement('script'); s.src = '/assets/cua-dang-ky.js?v=3'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
+(() => { const s = document.createElement('script'); s.src = '/assets/cua-dang-ky.js?v=4'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
