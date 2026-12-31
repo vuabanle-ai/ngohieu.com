@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "11:26 30/12/2026",
+"updated": "11:02 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -1582,21 +1582,6 @@
 "dtxd": "397.6",
 "tcbg": "Thô có thang",
 "gia": 26769360516
-},
-"SX30-04": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"QCBest",
-"SVH"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255.4",
-"tcbg": "Thô có thang",
-"gia": 14600000000
 },
 "SX30-06": {
 "src": [
@@ -15633,6 +15618,15 @@
 "dtxd": "244.4",
 "tcbg": "Thô có thang",
 "gia": 14371048283
+},
+"SX30-04": {
+"since": "31/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Newgen",
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang",
+"gia": 14600000000
 },
 "SX30-05": {
 "since": "29/12/2026",
