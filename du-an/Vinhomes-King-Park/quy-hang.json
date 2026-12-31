@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "16:38 31/12/2026",
+ "updated": "17:33 31/12/2026",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -3038,14 +3038,6 @@
    "dtxd": 284.1,
    "tcbg": "Giãn xây"
   },
-  "TD7-20": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 72.0,
-   "dtxd": 278.2,
-   "tcbg": "Giãn xây",
-   "huong": "Nam"
-  },
   "TD7-26": {
    "src": "VISION",
    "loai": "Liền kề",
@@ -4218,6 +4210,14 @@
    "dtxd": 236.5,
    "tcbg": "Giãn xây",
    "huong": "Tây Nam"
+  },
+  "TD7-20": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 72.0,
+   "dtxd": 278.2,
+   "tcbg": "Giãn xây",
+   "huong": "Nam"
   },
   "TD9-03": {
    "src": "MAYHOMES",
