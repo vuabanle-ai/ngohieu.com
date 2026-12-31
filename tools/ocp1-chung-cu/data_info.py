@@ -167,3 +167,8 @@ TI = {
  'sen':[['Ngoài trời (bản vẽ ghi 26 tiện ích, in tên 10 mục)',['Cổng chào Senique I & II','Đường dạo bộ','Bể bơi Fjord 50 m','Bể bơi cầu trượt nước','Bể sục Jacuzzi','Vườn BBQ','Vườn thảo mộc','Vùng đất phiêu lưu Fjord','Sân tập gym ngoài trời','Công viên thú cưng']],
         ['Trong nhà (bản vẽ ghi 34 tiện ích, in tên 11 mục)',['Đại sảnh & lễ tân','Sảnh cư dân','Phòng tập Gym','Phòng tập Yoga','Phòng xông hơi','Phòng tiệc Terra Cotta','Phòng Livestream','Sân Golf 3D','Tầng 20: khu trò chơi dân gian','Tầng 20: góc làm việc SkyLab','Tầng 20: vườn thiền chân mây']]],
 }
+
+# Ô nhãn căn có 2 cặp diện tích (dòng A, dòng B): chú thích in trên chính bản vẽ từng toà ghi A, B áp dụng cho tầng nào.
+# Chỉ khai toà đã đọc rõ chú thích và ô nhãn có đủ 4 dòng (A tim/TT, B tim/TT). S1.08, S1.09 có chú thích A tầng 2–10, B tầng 11–26
+# nhưng ô nhãn chỉ in một cặp số; S1.03, S1.07, S1.11 và Sapphire 2 chỉ in một cặp: không khai.
+AB = {'S1.05':[[3,10],[11,27]],'S1.06':[[3,10],[11,27]],'S1.12':[[3,10],[11,27]],'S1.10':[[2,10],[11,27]]}

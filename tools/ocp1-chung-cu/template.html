@@ -308,10 +308,12 @@ function veTg(){
   for(let f=n;f>=1;f--)h+=`<li><button data-f="${f}" class="${nhom3(t,f)?'':'k'}${T3.f==f?' on':''}"${T3.f==f?' aria-current="true"':''}>${f}</button></li>`;
   $('#tgl').innerHTML=h;$('#tgca').classList.toggle('on',!T3.f);
   $('#tct').textContent='Toà '+t.c+(T3.f?' · Tầng '+T3.f:'');
-  $('#tcs').textContent=!T3.f?z.name+' · '+n+' tầng':g?g.c:'Chưa có bản vẽ tầng này';$('#tcb').hidden=!g;
+  $('#tcs').textContent=!T3.f?z.name+' · '+n+' tầng':g?g.c+abGhi(TW[T3.c],T3.f):'Chưa có bản vẽ tầng này';$('#tcb').hidden=!g;
   const on=$('#tgl .on');if(on)on.scrollIntoView({block:'nearest'});
 }
 // mở tầng: quay camera theo chiều bản vẽ để chữ trong ô nhãn đọc xuôi (sa-ban-cc.js đọc mảng GOC3 mỗi lần bay); thoát thì về góc chung
+// ô nhãn có 2 cặp diện tích: nói rõ tầng đang xem đọc dòng A hay dòng B (theo chú thích in trên bản vẽ của toà)
+function abGhi(t,f){if(!t.ab)return '';const i=t.ab.findIndex(r=>f>=r[0]&&f<=r[1]),ten=r=>'tầng '+r[0]+'–'+r[1];return i<0?' · ô nhãn: dòng A = '+ten(t.ab[0])+', dòng B = '+ten(t.ab[1]):' · tầng '+f+' đọc dòng '+'AB'[i]+' trong ô nhãn (A = '+ten(t.ab[0])+', B = '+ten(t.ab[1])+')'}
 function huong3(g){if(!g){GOC3[0]=GOC0[0];GOC3[2]=GOC0[2];return}const l=Math.hypot(g.m[1],g.m[4])||1,k=Math.hypot(GOC0[0],GOC0[2]);GOC3[0]=g.m[1]/l*k;GOC3[2]=-g.m[4]/l*k}
 function tang3(f){if(!T3||!G3)return;T3.f=f||null;{const t0=TW[T3.c];huong3(nhom3(t0,T3.f)||t0.o3.g[0])}G3.tang(T3.c,T3.f);veTg();
   if(T3.f&&nhom3(TW[T3.c],T3.f)){const c=T3.c,f0=T3.f;if(innerWidth>700)setTimeout(()=>{if(T3&&T3.c==c&&T3.f==f0)G3.dk(0,0,.8)},760)}

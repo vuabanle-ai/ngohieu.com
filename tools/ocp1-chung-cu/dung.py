@@ -102,6 +102,8 @@ for k,ds in PHI.items():
             if c and t['c'] in c: t['phi']=b
 assert all('phi' in t for t in towers if t['z'] in PHI)
 data['phighi']=PHI_GHI
+for t in towers:
+    if t['c'] in AB: t['ab']=AB[t['c']]   # dòng A, B trong ô nhãn áp dụng cho tầng nào
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):
