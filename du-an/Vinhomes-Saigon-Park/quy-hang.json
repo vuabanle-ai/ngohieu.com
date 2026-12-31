@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "09:02 31/12/2026",
+"updated": "10:21 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -55,6 +55,16 @@
 "tts": 6857887297,
 "vay": 7448721427
 }
+},
+"AS48-32": {
+"src": [
+"VSR"
+],
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6129031578,
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS48-34": {
 "src": [
@@ -1260,6 +1270,16 @@
 "gia": 6845656623,
 "quy": "Độc quyền Ngọc Phương Đông"
 },
+"AS71-46": {
+"src": [
+"VSR"
+],
+"dtxd": "157.7",
+"tcbg": "Giãn xây",
+"gia": 5801301687,
+"loai": "Liền kề",
+"dt": "50"
+},
 "AS71-51": {
 "src": [
 "QTC"
@@ -1542,6 +1562,16 @@
 "vay": 7079000000
 },
 "quy": "Độc quyền VSR"
+},
+"AS74-24": {
+"src": [
+"VSR"
+],
+"dtxd": "150.2",
+"tcbg": "Giãn xây",
+"gia": 6049126974,
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS74-25": {
 "src": [
@@ -1927,6 +1957,16 @@
 "huong": "Đông Bắc",
 "gia": 5810274748
 },
+"AS80-36": {
+"src": [
+"VSR"
+],
+"dtxd": "148.1",
+"tcbg": "Giãn xây",
+"gia": 5949120295,
+"loai": "Liền kề",
+"dt": "50"
+},
 "AS80-37": {
 "src": [
 "Mega Realty"
@@ -2264,6 +2304,16 @@
 "dtxd": "184.2",
 "tcbg": "Giãn xây",
 "gia": 6583735282
+},
+"AS85-18": {
+"src": [
+"VSR"
+],
+"dtxd": "150.1",
+"tcbg": "Giãn xây",
+"gia": 6008217430,
+"loai": "Liền kề",
+"dt": "50"
 },
 "AS85-21": {
 "src": [
@@ -5233,13 +5283,24 @@
 },
 "TL35-45": {
 "src": [
-"KHP"
+"KHP",
+"VSR"
 ],
 "loai": "Liền kề",
 "dt": "50",
 "dtxd": "166.7",
 "tcbg": "Hoàn thiện",
+"gia": 7263147499,
+"offers": [
+{
+"src": "KHP",
 "gia": 7263147499
+},
+{
+"src": "VSR",
+"gia": 7376770356
+}
+]
 },
 "TL35-47": {
 "src": [
@@ -7032,14 +7093,6 @@
 "tcbg": "Giãn xây",
 "gia": 8411496381
 },
-"AS48-32": {
-"loai": "Liền kề",
-"dt": "50",
-"gia": 6129031578,
-"since": "30/12/2026",
-"why": "không còn trên bảng hàng đại lý",
-"tcbg": "Giãn xây"
-},
 "AS48A-08": {
 "since": "16/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Novasky",
@@ -8380,14 +8433,6 @@
 "dtxd": "191.0",
 "tcbg": "Giãn xây",
 "gia": 8009656513
-},
-"AS74-24": {
-"loai": "Liền kề",
-"dt": "50",
-"gia": 6049126974,
-"since": "31/12/2026",
-"why": "không còn trên bảng hàng đại lý",
-"tcbg": "Giãn xây"
 },
 "AS74-28": {
 "since": "18/12/2026",
