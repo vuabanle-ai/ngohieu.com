@@ -226,7 +226,7 @@ const NS='http://www.w3.org/2000/svg',KXm=Math.cos(21*Math.PI/180)*111320/1e6,KY
 const x2lon=x=>x/1e6/KXm+105.930,y2lat=y=>-y/1e6/KYm+20.986,lon2x=l=>(l-105.930)*1e6*KXm,lat2y=l=>-(l-20.986)*1e6*KYm;
 const lon2t=(l,z)=>(l+180)/360*2**z,lat2t=(l,z)=>(1-Math.asinh(Math.tan(l*Math.PI/180))/Math.PI)/2*2**z,t2lon=(x,z)=>x/2**z*360-180,t2lat=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI;
 function sat(){
-  if(mode=='3d'||bg=='vec'||!SATG)return;
+  if(mode=='3d'||tu3||bg=='vec'||!SATG)return;
   const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
   const zc=Math.max(14,Math.min(18,Math.round(Math.log2(146150*V.k*dpr/1.45))));
   const x0=-V.x/V.k,x1=(W-V.x)/V.k,y0=-V.y/V.k,y1=(H-V.y)/V.k;
@@ -244,6 +244,7 @@ function sat(){
 }
 // ---------- bản đồ 3D (chỉ trên web): assets/sa-ban-cc.js dựng 66 khối toà trên cùng nền tổng mặt bằng + ảnh vệ tinh ----------
 let g3p=null,C3=null;
+let tu3=WEB&&location.hash!='#2d'?1:0;   // 1 = trang đang tự mở bản 3D lúc nạp: chưa tải ô vệ tinh của bản 2D
 function nen3({THREE,scene,cam,r,can}){
   C3={THREE,scene,cam,can};   // tổng mặt bằng trải nền cảnh 3D, cùng phép đặt với bản 2D
   const T=D.tmb,m=T.mat,[cx,cy]=D.h3.c,P=(u,v)=>[m[0]*u+m[2]*v+m[4]-cx,0,m[1]*u+m[3]*v+m[5]+cy];
@@ -286,7 +287,7 @@ function bat3(){
       vt:[[15,3,-4,6],[17,4,-2,4]],them:nen3,anh:(k,f,nh)=>nh.mb,
       onToa:(k,f)=>{if(!k||!TW[k])return;if(T3&&T3.c==k){if(!T3.f&&f)tang3(f);return}showTower(k)}});
     lbBg();
-  }).catch(e=>{console.warn('3D',e);g3p=null;G3=null;box.innerHTML='<p class="g3m">Máy này chưa chạy được bản đồ 3D. Anh/chị xem bản đồ 2D nhé.</p>'});
+  }).catch(e=>{console.warn('3D',e);g3p=null;G3=null;box.innerHTML='<p class="g3m">Máy này chưa chạy được bản đồ 3D. Anh/chị xem bản đồ 2D nhé.</p>';if(tu3)setMode('2d')});
 }
 // ---------- chọn tầng trên bản đồ 3D: toà cắt tại tầng, bản vẽ mặt bằng ốp lên sàn (như sa bàn chung cư của từng dự án) ----------
 let T3=null;   // {c: mã toà, f: tầng đang cắt | null = cả toà}
@@ -314,9 +315,9 @@ $('#tcx').onclick=()=>{roi3();closePanel()};
 $('#tci').onclick=()=>T3&&showTower(T3.c,1);
 $('#tcb').onclick=()=>{const g=T3&&T3.f&&nhom3(TW[T3.c],T3.f);if(g){$('#lbi').src=g.a;$('#lb').classList.remove('big');$('#lb').classList.add('open')}};
 function setMode(m){
-  mode=m=='3d'?'3d':'2d';if(mode!='3d'&&T3){roi3(1);if(G3)G3.tang(null)}document.body.classList.toggle('m3',mode=='3d');$('#g3').hidden=mode!='3d';$('#note2').hidden=mode=='3d';$('#note3').hidden=mode!='3d';
+  if(m!='3d')tu3=0;mode=m=='3d'?'3d':'2d';if(mode!='3d'&&T3){roi3(1);if(G3)G3.tang(null)}document.body.classList.toggle('m3',mode=='3d');$('#g3').hidden=mode!='3d';$('#note2').hidden=mode=='3d';$('#note3').hidden=mode!='3d';
   document.querySelectorAll('#mode button').forEach(b=>{const on=b.dataset.m==mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  try{history.replaceState(null,'',mode=='3d'?'#3d':location.pathname+location.search)}catch(e){}
+  try{history.replaceState(null,'',mode=='2d'?'#2d':location.pathname+location.search)}catch(e){}
   if(mode=='3d')bat3().then(()=>{dispatchEvent(new Event('resize'));lbBg();if(G3&&sel&&sel.c)showTower(sel.c)});else{lbBg();sat();if(sel&&sel.c)showTower(sel.c);else if(sel)showZone(sel.z)}
 }
 $('#mode').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!=mode)setMode(b.dataset.m)};
@@ -390,7 +391,8 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#lb').classList.contain
 addEventListener('resize',()=>{if(!sel)fitNow()});
 function fitNow(){const a=avail(),b=D.box0,k=Math.min((a.r-a.l-24)/(b[2]-b[0]),(a.b-a.t-24)/(b[3]-b[1]));V={k,x:(a.l+a.r)/2-(b[0]+b[2])/2*k,y:(a.t+a.b)/2+(b[1]+b[3])/2*k};apply()}
 fitNow();
-if(WEB&&location.hash=='#3d')setMode('3d');
+// mở trang là vào bản 3D (anh Hiếu yêu cầu 31/12/2026); bản 2D: nút 2D hoặc link …/chung-cu/#2d. Máy không chạy được 3D thì tự về 2D
+if(tu3)setMode('3d');
 </script>
 </body>
 </html>
