@@ -1075,7 +1075,10 @@ function size() { const w = canvas.clientWidth, h = canvas.clientHeight; rendere
 addEventListener('resize', size); size();
 camera.position.set(500, 4000, 3800); controls.target.set(0, 0, 0);
 document.querySelectorAll('#lgModes button').forEach(x => x.classList.toggle('on', x.dataset.m === mode));
-paintAll(); VIEWS['toan-canh']();
+paintAll();
+// góc mở đầu anh Hiếu chọn 31/12/2026: phóng sẵn vào khu trung tâm hai bên Đại lộ Di Sản (763 m ngang màn điện thoại), hiện ngay không chạy từ xa; nút "Toàn dự án" vẫn về toàn cảnh
+if (FLAT) { const doc = camera.aspect < 1; flyTo(X(doc ? 1762 : 1850), Z(doc ? 1747 : 1735), Math.max(doc ? 1150 : 1240, doc ? 763 / camera.aspect : 0) / (2 * Math.tan(camera.fov * Math.PI / 360)) / KF()); anim(1e15) }
+else VIEWS['toan-canh']();
 let loaded = false;
 function hideLoad() { if (loaded) return; loaded = true; const l = $('load'); l.style.opacity = 0; setTimeout(() => l.remove(), 700) }
 setTimeout(hideLoad, 6000);
