@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "10:36 31/12/2026",
+"updated": "10:41 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -489,9 +489,9 @@
 "huong": "Đông-Bắc",
 "gia": 21618050259,
 "bg": {
-"tttd": 21509806510,
-"tts": 19894268490,
-"vay": 22263724250
+"tttd": 19355755820,
+"tts": 17901771610,
+"vay": 20034281790
 },
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
@@ -7936,9 +7936,9 @@
 "tcbg": "Hoàn thiện",
 "gia": 19320354179,
 "bg": {
-"tttd": 19223437130,
-"tts": 17776950100,
-"vay": 19898464400
+"tttd": 17294787760,
+"tts": 15992949450,
+"vay": 17902312310
 },
 "quy": "Độc quyền SSM",
 "why": "đại lý đăng riêng 237 căn (bất thường), cần check lại"
