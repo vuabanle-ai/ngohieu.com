@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "09:56 31/12/2026",
+"updated": "10:02 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -3296,7 +3296,7 @@
 "dt": "126.09",
 "dtxd": "441.0",
 "tcbg": "Hoàn thiện",
-"gia": 31341152858
+"quy": "Độc quyền SSM"
 },
 "VT-26": {
 "src": [
@@ -3366,7 +3366,7 @@
 "dt": "75.0",
 "dtxd": "277.7",
 "tcbg": "Thô",
-"gia": 18227097920
+"quy": "Độc quyền SSM"
 },
 "VTĐ-06": {
 "src": [
@@ -3389,7 +3389,7 @@
 "dt": "100.0",
 "dtxd": "275.9",
 "tcbg": "Thô",
-"gia": 21865492943
+"quy": "Độc quyền SSM"
 },
 "VTĐ-09": {
 "src": [
@@ -3608,7 +3608,7 @@
 "tts": 16700000000,
 "vay": 18047000000
 },
-"quy": "Độc quyền Tân Thời Đại"
+"quy": "Độc quyền SSM, Tân Thời Đại"
 },
 "VTĐ-74": {
 "src": [
@@ -4630,7 +4630,7 @@
 "SSM",
 "VSL"
 ],
-"loai": "LK xẻ khe",
+"loai": "BT SL",
 "dt": "144",
 "dtxd": "294.5",
 "tcbg": "Thô",
@@ -5145,7 +5145,7 @@
 "src": [
 "SSM"
 ],
-"loai": "LK xẻ khe",
+"loai": "BT SL",
 "dt": "144",
 "dtxd": "294.5",
 "tcbg": "Thô",
@@ -5174,7 +5174,7 @@
 "src": [
 "SSM"
 ],
-"loai": "LK xẻ khe",
+"loai": "BT SL",
 "dt": "144",
 "dtxd": "294.5",
 "tcbg": "Thô",
@@ -5190,7 +5190,7 @@
 "src": [
 "SSM"
 ],
-"loai": "LK xẻ khe",
+"loai": "BT ĐL",
 "dt": "240",
 "dtxd": "399.5",
 "tcbg": "Thô",
@@ -5206,7 +5206,7 @@
 "src": [
 "SSM"
 ],
-"loai": "LK xẻ khe",
+"loai": "BT SL",
 "dt": "240",
 "dtxd": "399.5",
 "tcbg": "Thô",
@@ -5320,7 +5320,7 @@
 "dt": "110.0",
 "dtxd": "401.3",
 "tcbg": "Thô",
-"gia": 27075965319
+"quy": "Độc quyền SSM"
 },
 "ĐLBM-116": {
 "src": [
@@ -5417,7 +5417,7 @@
 "dtxd": "401.3",
 "tcbg": "Thô",
 "huong": "ĐB",
-"gia": 22970866780,
+"quy": "Độc quyền SSM",
 "offers": [
 {
 "src": "SSM",
@@ -5785,7 +5785,7 @@
 "dt": "120.0",
 "dtxd": "462.6",
 "tcbg": "Thô",
-"gia": 31464409362
+"quy": "Độc quyền SSM"
 },
 "ĐLBM-83": {
 "src": [
@@ -8241,7 +8241,7 @@
 "src": [
 "SSM"
 ],
-"loai": "LK xẻ khe",
+"loai": "LK",
 "dt": "126",
 "dtxd": "339.1",
 "tcbg": "Thô",
@@ -8506,6 +8506,17 @@
 "tts": 22708000000
 },
 "why": "bảng hàng ghi Check admin"
+},
+"ĐLBM-191": {
+"src": [
+"SSM"
+],
+"loai": "Shophouse",
+"dt": "110.0",
+"dtxd": "401.3",
+"tcbg": "Thô",
+"quy": "Độc quyền SSM",
+"why": "quỹ độc quyền chưa bôi nhưng 5S bôi đỏ"
 },
 "ĐLBM-193": {
 "src": [
@@ -15008,13 +15019,6 @@
 "why": "đại lý bôi đỏ / ghi đã bán: 5S",
 "loai": "ĐLBM-190",
 "dtxd": "463.7",
-"tcbg": "Shophouse"
-},
-"ĐLBM-191": {
-"since": "21/12/2026",
-"why": "đại lý bôi đỏ / ghi đã bán: 5S",
-"loai": "ĐLBM-191",
-"dtxd": "401.3",
 "tcbg": "Shophouse"
 },
 "ĐLBM-192": {
