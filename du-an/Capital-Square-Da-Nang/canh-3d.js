@@ -4,6 +4,7 @@
 // Mỗi tầng là một khối riêng, tô màu theo tình trạng căn trên tầng đó; chọn tầng thì tòa cắt tại tầng đó.
 // Mặt cắt ốp ảnh mặt bằng tầng chủ đầu tư (K.op: ảnh, khung tòa trên ảnh k, tầng áp dụng; r = đỉnh khối ứng với góc trên-trái ảnh).
 // Mỗi căn có khung trên ảnh mặt bằng (op…ds[].can: [x0, y0, x1, y1] điểm ảnh, đo theo vách ngăn căn): tô nhẹ theo bảng hàng, bấm mở thẻ căn, nhãn ngoài mép tòa.
+// Nền trong ranh: phối cảnh tổng mặt bằng chủ đầu tư (phoi-canh.webp) trải dưới chân các tòa; ngoài ranh là ảnh vệ tinh.
 // Khối S4, C4, C6, C7 đã chỉnh dài × rộng theo tỉ lệ mặt bằng tầng (giữ tâm và hướng trên tổng mặt bằng).
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
@@ -64,6 +65,10 @@ export function taoCanh(box, K, DS, { onToa, onTang, onCan, canTang } = {}) {
 
   // ---- ranh dự án, sân nội khu, tên đường ----
   const san = new THREE.Mesh(new THREE.ShapeGeometry(hinh(K.ranh)), phang({ color: 0x9fb48a, transparent: true, opacity: .5, depthWrite: false })); san.rotation.x = -Math.PI / 2; san.position.y = .05; scene.add(san);
+  // phối cảnh tổng mặt bằng chủ đầu tư trải đúng khu đất, dưới chân các tòa (K.pc: ảnh đã nắn về mét, khung [x0, z0, x1, z1]; tools/capital_square_phoi_canh.py)
+  if (K.pc) tai.load(K.pc.anh + '?v=1', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = r.capabilities.getMaxAnisotropy(); t.generateMipmaps = true;
+    const [x0, z0, x1, z1] = K.pc.k, m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), phang({ map: t, transparent: true, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, .08, (z0 + z1) / 2); m.renderOrder = -1; scene.add(m); san.visible = false; can() }, undefined, () => {});
   const vien = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(K.ranh.map(([x, z]) => new THREE.Vector3(x, .4, z))), new THREE.LineDashedMaterial({ color: 0xe31b23, dashSize: 5, gapSize: 3.5, toneMapped: false }));
   vien.computeLineDistances(); scene.add(vien);
   for (const d of K.duong) { const m = chuDat(d.ten, d.a, d.c || 7); m.position.set(d.p[0], .6, d.p[1]); scene.add(m) }
