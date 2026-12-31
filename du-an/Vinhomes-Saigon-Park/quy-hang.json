@@ -1,6 +1,6 @@
 {
 "ver": 2,
-"updated": "12:26 31/12/2026",
+"updated": "12:32 31/12/2026",
 "nguon": "Bảng hàng đại lý – tab SGP, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "BAM Group",
@@ -225,6 +225,11 @@
 "tcbg": "Giãn xây",
 "huong": "Tây Nam",
 "gia": 7007833857,
+"bg": {
+"tttd": 6982000000,
+"tts": 6589000000,
+"vay": 7165000000
+},
 "quy": "Độc quyền VSR"
 },
 "AS50-18": {
@@ -1334,6 +1339,11 @@
 "tcbg": "Giãn xây",
 "huong": "Tây Nam",
 "gia": 6462114610,
+"bg": {
+"tttd": 6439000000,
+"tts": 6093000000,
+"vay": 6601000000
+},
 "quy": "Độc quyền VSR"
 },
 "AS72-13": {
@@ -1372,6 +1382,11 @@
 "tcbg": "Giãn xây",
 "huong": "Tây Nam",
 "gia": 6845656623,
+"bg": {
+"tttd": 6821000000,
+"tts": 6446000000,
+"vay": 6995000000
+},
 "quy": "Độc quyền VSR"
 },
 "AS72-20": {
