@@ -296,6 +296,7 @@ function inset(pts, d) {
     const t = ((x2 - x1) * b2 - (y2 - y1) * a2) / den; out.push(new THREE.Vector2(x1 + a1 * t, y1 + b1 * t)) }
   return out;
 }
+const RINGS = [];
 for (const [key, col] of [['av', 0x16a34a], ['ck', 0xeab308]]) {
   const gs = [];
   for (const L of lots) {
@@ -308,7 +309,7 @@ for (const [key, col] of [['av', 0x16a34a], ['ck', 0xeab308]]) {
   }
   if (!gs.length) continue;
   const m = new THREE.Mesh(mergeGeometries(gs, false), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .95, depthWrite: false, side: THREE.DoubleSide }));
-  m.position.y = .4; m.renderOrder = 2; scene.add(m); gs.forEach(g => g.dispose());
+  m.position.y = .4; m.renderOrder = 2; scene.add(m); RINGS.push(m); gs.forEach(g => g.dispose());
 }
 
 let mode = 'mo-ban', sel = -1, hov = -1;
@@ -322,9 +323,11 @@ function fillOf(L) {
   if (L.sd) return [SD, .6];
   return [SD, 0];
 }
+let NHA = null;   // nhà 3D có mặt tiền (Ocean-City/nha-3d.js), dựng khi bấm "Xem 3D"
 function paint(L) {
   const [c, a] = fillOf(L);
   for (let k = L.start; k < L.start + L.n; k++) colors.setXYZW(k, c.r, c.g, c.b, a);
+  if (NHA) NHA.to(L.i, a ? c : null);
 }
 function paintAll() { lots.forEach(paint); colors.needsUpdate = true; legend(); drawRoofs() }
 
@@ -402,8 +405,8 @@ function placeBadges() {
   for (const b of badges) {
     const vis = show && !SOLD[b.L.code]; b.sp.visible = vis; b.st.visible = vis && !FLAT;
     if (!vis) continue;
-    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, b.L.h + lift, b.L.cz);
-    b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, b.L.h + lift / 2, b.L.cz);
+    b.sp.scale.set(w, h, 1); b.sp.position.set(b.L.cx, (FLAT ? b.L.h : b.L.h3 || b.L.h) + lift, b.L.cz);
+    b.st.scale.set(Math.max(.4, w / 40), lift, Math.max(.4, w / 40)); b.st.position.set(b.L.cx, (FLAT ? b.L.h : b.L.h3 || b.L.h) + lift / 2, b.L.cz);
   }
 }
 
@@ -590,6 +593,7 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mp, camera);
   const bh = ray.intersectObjects(badges.filter(b => b.sp.visible).map(b => b.sp))[0]; if (bh) return lots[bh.object.userData.lot];
+  if (!FLAT && NHA) { const h3 = ray.intersectObject(NHA.mesh)[0]; if (h3) return lots[NHA.lo(h3.face.a)] }
   const hit = ray.intersectObject(mesh)[0];
   return hit ? lots[lotOf[hit.face.a]] : null;
 }
@@ -639,8 +643,23 @@ function legend() {
 // ---------- tools ----------
 let rot = false;
 function stopRot() { rot = false }
-$('bRot').style.display = 'none'; $('bRot').textContent = 'Xem 3D'; $('bRot').title = 'Chuyển giữa mặt bằng nhìn thẳng và góc nghiêng 3D';
-$('bRot').onclick = () => { FLAT = !FLAT; applyMode(); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
+$('bRot').textContent = 'Xem 3D'; $('bRot').title = 'Chuyển giữa mặt bằng nhìn thẳng và góc nghiêng 3D';
+async function nha3d() {   // 3D: nhà có mặt tiền; mặt bằng: lớp phủ phẳng như cũ
+  if (!FLAT && !NHA) { $('bRot').textContent = 'Đang dựng nhà…';
+    const { taoNha } = await import('/du-an/Ocean-City/nha-3d.js?v=1');
+    NHA = taoNha({ THREE, lots, X, Z, W, H, kieu: z => ARCHZ[z], tang: c => +TS[c]?.[8] || 0 }); scene.add(NHA.mesh, NHA.nmesh); lots.forEach(L => { const [c, a] = fillOf(L); NHA.to(L.i, a ? c : null) })
+    controls.addEventListener('change', () => { clearTimeout(nhanT); nhanT = setTimeout(nhanMai, 250) }) }
+  if (NHA) { NHA.mesh.visible = NHA.nmesh.visible = !FLAT; nhanMai() } mesh.visible = FLAT; RINGS.forEach(m => m.visible = FLAT);
+}
+let nhanT = 0, nhanK = '';
+function nhanMai() {   // 3D: mã căn + DT đất dán trên mái các căn quanh tâm nhìn (nhà che mất mã in trên mặt bằng)
+  if (!NHA || FLAT) return; const tx = controls.target.x, tz = controls.target.z, d = camera.position.distanceTo(controls.target);
+  if (d > 1400) { if (nhanK) { NHA.nhan([]); nhanK = '' } return }
+  const r = d * 1.1, gan = lots.filter(L => Math.abs(L.cx - tx) < r && Math.abs(L.cz - tz) < r).sort((a, b) => Math.hypot(a.cx - tx, a.cz - tz) - Math.hypot(b.cx - tx, b.cz - tz)).slice(0, NHA.MAX);
+  const k = gan.map(L => L.i).join(','); if (k === nhanK) return; nhanK = k;
+  NHA.nhan(gan.map(L => { const dt = TS[L.code]?.[0] || (AVL[L.code] || CHK[L.code])?.dt; return [L.i, L.code, dt ? (+dt).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' m²' : ''] }));
+}
+$('bRot').onclick = async () => { FLAT = !FLAT; applyMode(); await nha3d(); $('bRot').textContent = FLAT ? 'Xem 3D' : 'Mặt bằng'; $('bRot').classList.toggle('on', !FLAT); $('bRot').setAttribute('aria-pressed', !FLAT);
   const d = camera.position.distanceTo(controls.target); flyTo(controls.target.x, controls.target.z, FLAT ? d * 1.25 : d * .5, .85, .35) };
 function openSide() { $('side').classList.add('open') }
 $('bInfo').onclick = () => $('side').classList.toggle('open');
@@ -665,5 +684,5 @@ renderer.setAnimationLoop(t => {
 // mở theo #mã-căn
 const hc = decodeURIComponent(location.hash.slice(1)); if (hc && byCode.has(norm(hc))) setTimeout(() => select(byCode.get(norm(hc)), true), 1300);
 // căn đang chọn sáng, căn khác tối (assets/sang-can.js)
-window.SangCan?.ba(canvas, camera, () => { const L = lots[sel]; if (!L?.poly) return null; const h = FLAT ? 0 : L.h || TYPE[L.t]?.h || 12; return [L.poly.flatMap(([x, z]) => h ? [[X(x), .3, Z(z)], [X(x), h, Z(z)]] : [[X(x), .3, Z(z)]])] });
+window.SangCan?.ba(canvas, camera, () => { const L = lots[sel]; if (!L?.poly) return null; const h = FLAT ? 0 : L.h3 || TYPE[L.t]?.h || 12; return [L.poly.flatMap(([x, z]) => h ? [[X(x), .3, Z(z)], [X(x), h, Z(z)]] : [[X(x), .3, Z(z)]])] });
 }
