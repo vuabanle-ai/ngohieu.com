@@ -104,6 +104,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  .brand b{font-size:16px}.tools{margin-left:0}
 }
 @media(min-width:1101px){#bInfo{display:none}}
+#zones .lo{fill:rgba(255,196,120,.38);stroke:#8a3b12;stroke-width:var(--sw,.4px);cursor:pointer;pointer-events:all}
+#zones .lo:hover{fill:rgba(255,160,60,.6)}#zones .lo.act{fill:rgba(227,27,35,.55);stroke:#e31b23}
+#zones .lt{font:700 1px/1 Inter,system-ui,sans-serif;fill:#3b1d08;text-anchor:middle;pointer-events:none;display:none}
+#world.gan #zones .lt{display:block}
+#world.gan .z.cao{stroke-width:1.2;stroke-dasharray:4 2;fill:rgba(227,27,35,.06)}
+.pin.tm b{background:#b4530f}
+.zl i.tm{background:#b4530f}
 .sb3{display:flex;align-items:center;justify-content:center;min-height:44px;margin:10px 0;background:#e31b23;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}
 </style>
 <script src="/assets/chong-copy.js?v=1"></script>
@@ -141,6 +148,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <button data-z="mls">Masteri Lakeside</button>
   <button data-z="mwf">Masteri Waterfront</button>
   <button data-z="pav">The Pavilion</button>
+  <button data-z="malibu">Malibu Walk</button>
+  <button data-z="hd09">TMDV HD09</button>
   <i></i>
   <button data-z="ngoc-trai">Ngọc Trai</button>
   <button data-z="san-ho">San Hô</button>
@@ -174,12 +183,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div><small>Hồ trung tâm</small><strong>24,5 ha</strong></div>
  </div>
  <div class="sec">Tìm mã căn</div>
- <form class="srch" id="srch"><input id="q" placeholder="VD: U38-16-05A, P4-03-02" autocomplete="off" aria-label="Mã căn"><button>Tìm</button></form>
+ <form class="srch" id="srch"><input id="q" placeholder="VD: U38-16-05A, BH-24, B3-CC01-05" autocomplete="off" aria-label="Mã căn"><button>Tìm</button></form>
  <div id="srMsg" aria-live="polite"></div>
  <div class="sec">Căn hộ đang có quỹ</div>
  <ul class="zl" id="zlCao"></ul>
  <div class="sec">Phân khu thấp tầng</div>
  <ul class="zl" id="zlThap"></ul>
+ <div class="sec">Shophouse TMDV</div>
+ <ul class="zl" id="zlTm"></ul>
  <div class="sec">Tiện ích</div>
  <ul class="zl" id="zlTi"></ul>
  <p class="note" id="upd"></p>
@@ -255,7 +266,7 @@ const svg = $('zones'), pins = $('pins');
 const NS = 'http://www.w3.org/2000/svg';
 // mặt bằng Lumière Orient Pearl đặt đúng vị trí trên mặt bằng tổng thể
 { const i = document.createElementNS(NS, 'image'); i.setAttribute('href', '/du-an/Lumiere-Orient-Pearl/nen-lumiere.webp?v=1'); i.setAttribute('width', 3540); i.setAttribute('height', 1232); i.setAttribute('transform', 'matrix(0.08242 -0.06150 0.06223 0.08536 1074.32933 506.46142)'); i.style.pointerEvents = 'none'; svg.appendChild(i) }
-Z.forEach(z => {
+function veKhu(z) {
   const ps = z.polys || (z.poly ? [z.poly] : []);
   z.el = ps.map(p => {
     const e = document.createElementNS(NS, 'polygon');
@@ -271,10 +282,59 @@ Z.forEach(z => {
   b.setAttribute('aria-label', z.name);
   pins.appendChild(b); z.pinEl = b;
   const li = document.createElement('li');
-  li.innerHTML = `<button><i style="background:${z.type === 'cao' ? '#e31b23' : z.type === 'thap' ? '#1f5f9e' : '#2f7d32'}"></i><span>${esc(z.name)}</span>${z.type === 'cao' ? '<em data-n="' + z.du + '"></em>' : ''}</button>`;
+  li.innerHTML = `<button><i style="background:${z.type === 'cao' ? '#e31b23' : z.type === 'thap' ? '#1f5f9e' : z.type === 'tm' ? '#b4530f' : '#2f7d32'}"></i><span>${esc(z.name)}</span>${z.type === 'cao' ? '<em data-n="' + z.du + '"></em>' : ''}</button>`;
   li.firstChild.onclick = () => { open(z, true); $('side').classList.remove('open') };
-  $(z.type === 'cao' ? 'zlCao' : z.type === 'thap' ? 'zlThap' : 'zlTi').appendChild(li);
-});
+  $(z.type === 'cao' ? 'zlCao' : z.type === 'thap' ? 'zlThap' : z.type === 'tm' ? 'zlTm' : 'zlTi').appendChild(li);
+}
+Z.forEach(veKhu);
+
+// ---- shophouse TMDV (tmdv.json: HD09-SP, Malibu Walk B3-CC01) ----
+const KTM = {
+  hd09: { id: 'hd09', type: 'tm', name: 'Shophouse TMDV HD09-SP', tag: 'Shophouse TMDV', sub: 'Tổng mặt bằng TMDV CCKO-02, giữa đường Biển Hồ và Hải Đăng 09',
+    facts: [['Ký hiệu', 'TMDV CCKO-02 (HD09-SP)'], ['Số căn', '61'], ['Mặt tiền', 'Sơ đồ không ghi']] },
+  malibu: { id: 'malibu', type: 'tm', name: 'Malibu Walk', tag: 'Shophouse TMDV', sub: 'Ô đất B3-CC01, giữa các tòa Masteri Waterfront',
+    facts: [['Ký hiệu ô đất', 'B3-CC01'], ['Số căn', '60']] } };
+let LO = [], loCur = null;
+function veLo(d) {
+  LO = d.lo || [];
+  const g = document.createElementNS(NS, 'g'); g.id = 'tmdv'; svg.appendChild(g);
+  for (const k in KTM) { const z = KTM[k], pts = LO.filter(l => l.k === k).flatMap(l => l.p);
+    if (!pts.length) continue;
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); z.at = [(Math.min(...xs) + Math.max(...xs)) / 2, Math.min(...ys) - 6];
+    z.poly = null; Z.push(z); veKhu(z); z.pinEl.classList.add('dot') }
+  LO.forEach(l => {
+    const e = document.createElementNS(NS, 'polygon'); e.setAttribute('points', l.p.map(q => q.join(',')).join(' '));
+    e.setAttribute('class', 'lo'); e.onclick = ev => { ev.stopPropagation(); moLo(l) }; g.appendChild(e); l.el = e;
+    // nhãn chạy dọc cạnh dài của lô, cỡ chữ theo bề ngang lô (thu nhỏ theo bản đồ)
+    const P = l.p, n = P.length, cx = P.reduce((a, q) => a + q[0], 0) / n, cy = P.reduce((a, q) => a + q[1], 0) / n;
+    const e1 = Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]), e2 = Math.hypot(P[2][0] - P[1][0], P[2][1] - P[1][1]);
+    const [a, b] = e1 > e2 ? [P[0], P[1]] : [P[1], P[2]]; let ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+    const fs = Math.max(.5, Math.min(2, Math.min(e1, e2) * .3)), dai = Math.max(e1, e2);
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'lt');
+    t.setAttribute('transform', `translate(${cx.toFixed(2)},${cy.toFixed(2)}) rotate(${ang.toFixed(1)})`);
+    t.style.fontSize = fs + 'px';
+    const dt = l.dt ? l.dt + ' m²' : '';
+    t.innerHTML = `<tspan x="0" dy="${(-.15 * fs).toFixed(2)}">${esc(l.n)}</tspan>` + (dt && dai > fs * 5 ? `<tspan x="0" dy="${(1.05 * fs).toFixed(2)}" style="font-weight:500">${esc(dt)}</tspan>` : '');
+    g.appendChild(t);
+  });
+  const p = new URLSearchParams(location.search).get('khu'); if (p && KTM[p]) open(KTM[p], true);
+}
+fetch('tmdv.json?v=1').then(r => r.ok ? r.json() : null).then(d => d && veLo(d)).catch(() => {});
+function moLo(l, fly) {
+  LO.forEach(o => o.el.classList.toggle('act', o === l)); loCur = l;
+  const z = KTM[l.k]; if (curZ !== z) open(z);
+  const f = l.k === 'hd09'
+    ? [['Mã căn', l.ma], ['Mẫu nhà', l.mau], ['DT đất tầng 1', l.dt1 ? l.dt1 + ' m²' : 'Sơ đồ không ghi'], ['DT thửa đất', l.dt ? l.dt + ' m²' : 'Sơ đồ không ghi'], ['Tổng DT xây dựng', l.xd ? l.xd + ' m²' : 'Sơ đồ không ghi'], ['Mặt tiền', 'Sơ đồ không ghi']]
+    : [['Mã căn', l.ma], ['Ô đất', 'B3-CC01 (Malibu Walk)'], ['DT đất', l.dt + ' m²'], ['DT xây dựng', l.xd + ' m²'], ['Mặt tiền', l.mt || 'Sơ đồ không ghi']];
+  $('cBody').innerHTML = `<div class="unit"><button class="back">‹ Danh sách căn</button><h4>${esc(l.ma)}</h4>
+   <dl class="facts">${f.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+   <p class="note">Chưa có bảng hàng căn này. Số liệu chép đúng mặt bằng chủ đầu tư; hình lô trên sa bàn là minh họa.</p></div>`;
+  $('cBody').querySelector('.back').onclick = () => { LO.forEach(o => o.el.classList.remove('act')); render() };
+  $('card').classList.add('show');
+  if (fly) { const P = l.p; flyTo(P.reduce((a, q) => a + q[0], 0) / P.length, P.reduce((a, q) => a + q[1], 0) / P.length, Math.max(s, 4)) }
+  TRACK('xem_can', { code: l.ma });
+}
 
 // ---- pan / zoom ----
 const stage = $('stage'), world = $('world');
@@ -283,7 +343,7 @@ function apply() {
   world.style.transform = `translate(${tx}px,${ty0}px) scale(${s})`;
   world.style.setProperty('--sw', (0.75 / s).toFixed(3) + 'px');
   world.style.setProperty('--k', Math.min(1.7, Math.max(.5, .6 / s)));
-  hd(); hd4(); loVec(); dong();
+  hd(); hd4(); loVec(); dong(); world.classList.toggle('gan', s >= 2.2);
 }
 function clamp() {
   const vw = SW(), vh = SH(), w = W * s, h = H * s;
@@ -297,7 +357,7 @@ function fit() {
   tx = l + (vw - W * s) / 2; ty0 = t + (vh - H * s) / 2; apply();
 }
 function zoomAt(f, cx, cy) {
-  const ns = Math.min(4, Math.max(minS, s * f)); const k = ns / s;
+  const ns = Math.min(9, Math.max(minS, s * f)); const k = ns / s;
   tx = cx - (cx - tx) * k; ty0 = cy - (cy - ty0) * k; s = ns; clamp(); apply();
 }
 function flyTo(x, y, ns) {
@@ -390,10 +450,15 @@ function render() {
       h += '<ul class="quy">' + list.map(u => `<li><button data-k="${esc(u.key)}"><b><span class="st${u.ck ? ' ck' : ''}"></span>${esc(u.ma)}${u.quy ? '<span class="dq">ĐQ</span>' : ''}</b><small>${esc([u.toa, loaiN(u.loai), u.dt ? u.dt + ' m²' : ''].filter(Boolean).join(' · '))}</small><strong>${ty(u.gia)}</strong></button></li>`).join('') + '</ul>';
       h += '<div class="legend"><span><i class="st"></i>Còn hàng</span><span><i class="st ck"></i>Check admin</span><span><span class="dq">ĐQ</span>Quỹ độc quyền</span></div>';
     } else h += '<p class="empty">Hiện chưa có căn trên bảng hàng đại lý. Sa bàn tự cập nhật ngay khi đại lý lên quỹ mới.</p>';
+  } else if (z.type === 'tm') {
+    const ds = LO.filter(l => l.k === z.id);
+    h += `<div class="sec" style="margin-top:4px">${ds.length} căn · bấm căn để xem thông số</div><ul class="quy">` + ds.map(l => `<li><button data-lo="${esc(l.ma)}"><b>${esc(l.n)}</b><small>${esc([l.mau, l.dt ? 'Đất ' + l.dt + ' m²' : '', l.mt ? 'MT ' + l.mt : ''].filter(Boolean).join(' · '))}</small><strong>${esc(l.xd ? 'XD ' + l.xd + ' m²' : '')}</strong></button></li>`).join('') + '</ul>';
+    h += '<p class="note">Chưa có bảng hàng. Thông số chép từ mặt bằng chủ đầu tư.</p>';
   } else if (z.type === 'thap') h += '<p class="empty">Phân khu đã bàn giao, giao dịch dạng chuyển nhượng. Quỹ căn chuyển nhượng sẽ được bổ sung lên sa bàn.</p>';
   b.innerHTML = h;
   b.querySelectorAll('.flt button').forEach(x => x.onclick = () => { curF[x.parentNode.dataset.k] = x.dataset.v; render() });
-  b.querySelectorAll('.quy button').forEach(x => x.onclick = () => { const u = units.find(u => u.key === x.dataset.k); if (u.link) location.href = u.link; else unit(u) });
+  b.querySelectorAll('.quy button[data-lo]').forEach(x => x.onclick = () => moLo(LO.find(l => l.ma === x.dataset.lo), true));
+  b.querySelectorAll('.quy button[data-k]').forEach(x => x.onclick = () => { const u = units.find(u => u.key === x.dataset.k); if (u.link) location.href = u.link; else unit(u) });
 }
 function unit(u) {
   const b = $('cBody'); TRACK('xem_can', { code: u.key });
@@ -416,7 +481,9 @@ $('bQuy').onclick = () => { const z = Z.find(o => o.type === 'cao' && units.some
 $('srch').onsubmit = e => { e.preventDefault();
   const v = $('q').value.trim().toUpperCase().replace(/\s+/g, ''); if (!v) return;
   const u = units.find(x => x.ma.toUpperCase() === v) || units.find(x => x.ma.toUpperCase().includes(v));
-  if (!u) { $('srMsg').textContent = 'Không thấy mã này trong quỹ đang bán.'; return }
+  if (!u) { const k = v.replace(/^HD09-?SP/, ''); const l = LO.find(x => x.ma.replace(/\s/g, '').toUpperCase() === v || x.n === k || x.n === k.replace(/^BH/, 'BH-')) || LO.find(x => x.ma.replace(/\s/g, '').toUpperCase().includes(v));
+    if (l) { $('srMsg').textContent = ''; moLo(l, true); $('side').classList.remove('open'); return }
+    $('srMsg').textContent = 'Không thấy mã này trong quỹ đang bán.'; return }
   $('srMsg').textContent = ''; if (u.link) { location.href = u.link; return } open(Z.find(z => z.du === u.du_an), true); unit(u); TRACK('tim_can', { code: u.key }); $('side').classList.remove('open') };
 
 // ---- quỹ căn ----
