@@ -24,7 +24,8 @@
 
   // ---- ảnh: vẽ đè tên, số điện thoại lên dải chân (112px cuối ảnh 1080x1350)
   const ANH = new Map();
-  const tai = id => { if (!ANH.has(id)) ANH.set(id, new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { ANH.delete(id); loi() }; i.src = '/noi-dung-dang-bai/anh/' + id + '.jpg' })); return ANH.get(id) };
+  const duong = id => document.getElementById(id).querySelector('.nd-anh img').getAttribute('src').replace('-nho.webp', '.jpg');   // bài đăng và tin tức để ảnh ở hai thư mục
+  const tai = id => { if (!ANH.has(id)) ANH.set(id, new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { ANH.delete(id); loi() }; i.src = duong(id) })); return ANH.get(id) };
   async function anhCua(id) {
     const im = await tai(id), c = document.createElement('canvas'), [a, b] = toi(); c.width = im.naturalWidth; c.height = im.naturalHeight;
     const x = c.getContext('2d'); x.drawImage(im, 0, 0);

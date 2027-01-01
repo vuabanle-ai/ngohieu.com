@@ -1,5 +1,80 @@
 [
  {
+  "id": "2027-01-01-vinh-tien-ban-giao",
+  "da": "green-paradise",
+  "loai": "tien-do",
+  "ngay": "2027-01-01",
+  "tieu_de": "Nhà phố Vịnh Tiên đã bắt đầu bàn giao",
+  "so": [
+   [
+    "Cuối 2026",
+    "những chủ nhà đầu tiên nhận nhà"
+   ],
+   [
+    "15/1/2027",
+    "dự kiến thông xe 2 nhánh nút giao Rừng Sác"
+   ],
+   [
+    "01/7/2027",
+    "dự kiến mở VinWonders 122 ha"
+   ],
+   [
+    "12/2027",
+    "dự kiến mở bệnh viện Vinmec 500 giường"
+   ]
+  ],
+  "bai": "🔑 NHÀ PHỐ VỊNH TIÊN CẦN GIỜ: CHỦ NHÀ ĐẦU TIÊN ĐÃ NHẬN NHÀ\n\nCuối năm 2026, những căn nhà phố Vịnh Tiên đầu tiên tại Vinhomes Green Paradise đã được bàn giao.\n\n📅 Các mốc dự kiến của năm 2027:\n• 15/1: thông xe hai nhánh nút giao Rừng Sác, ô tô đi thẳng đến Cần Giờ, không phải qua phà Bình Khánh\n• 01/7: VinWonders 122 ha mở cửa\n• 01/11: Nhà hát Sóng Xanh 5.000 chỗ và trung tâm hội nghị\n• Tháng 12: bệnh viện Vinmec 500 giường\n\nAnh chị muốn xem nhà thực tế hoặc nhận quỹ căn Vịnh Tiên, nhắn em nhé.",
+  "the": [
+   "VinhomesGreenParadise",
+   "VinhomesCanGio",
+   "VinhTien",
+   "NhaPhoCanGio"
+  ],
+  "nguon": {
+   "ten": "Dân trí, 31/12/2026",
+   "url": "https://dantri.com.vn/bat-dong-san/nha-pho-vinh-tien-loi-the-6-thang-chuan-bi-kinh-doanh-truoc-mua-he-2027-20261231102057847.htm"
+  },
+  "anh": "du-an/Vinhomes-Green-Paradise-Can-Gio/anh-can-gio.jpg",
+  "vua": true
+ },
+ {
+  "id": "2027-01-01-ha-long-cat-noc",
+  "da": "ha-long-xanh",
+  "loai": "tien-do",
+  "ngay": "2027-01-01",
+  "tieu_de": "Vịnh Bình Minh 1: nhà phố chuẩn bị cất nóc",
+  "so": [
+   [
+    "Tầng 3",
+    "nhiều dãy nhà đã xây tới, có căn đang làm mái"
+   ],
+   [
+    "~9.000",
+    "công nhân làm ba ca, bốn kíp"
+   ],
+   [
+    "60 m²",
+    "mẫu liền kề mặt tiền 5 m, sàn khoảng 190 m²"
+   ],
+   [
+    "Quý I/2027",
+    "dự kiến bàn giao"
+   ]
+  ],
+  "bai": "🏗 VINHOMES GLOBAL GATE HẠ LONG: TIẾN ĐỘ VỊNH BÌNH MINH 1\n\nCập nhật công trường cuối tháng 12/2026:\n\n✅ Nhiều dãy nhà thấp tầng đã xây tới tầng ba, một số căn đang làm mái\n✅ Khoảng 9.000 công nhân làm ba ca, bốn kíp\n✅ VinWonders đang thi công phần móng\n\n🏠 Mẫu liền kề 60 m²: mặt tiền 5 m, tầng một cao 4,2 m, tổng sàn khoảng 190 m²\n📅 Bàn giao dự kiến: quý I/2027\n\nAnh chị cần quỹ căn Vịnh Bình Minh 1 và lịch đi xem công trường, nhắn em nhé.",
+  "the": [
+   "VinhomesGlobalGateHaLong",
+   "HaLongXanh",
+   "VinhBinhMinh",
+   "TienDoHaLong"
+  ],
+  "nguon": {
+   "ten": "Doanh nghiệp và Kinh tế xanh, 28/12/2026",
+   "url": "https://doanhnghiepkinhtexanh.vn/nha-pho-60-m2-ben-vinh-di-san-chuan-bi-cat-noc-san-sang-mo-hang-don-khach-ngay-dau-nam-2027-a58296.html"
+  },
+  "anh": "du-an/Vinhomes-Global-Gate-Ha-Long/anh-ha-long-xanh.jpg"
+ },
+ {
   "id": "2026-12-30-king-park-chinh-sach",
   "da": "king-park",
   "loai": "chinh-sach",

@@ -581,6 +581,8 @@
 ## Tin tức dự án (anh Hiếu yêu cầu 30/12/2026)
 - Trang /tin-tuc-du-an/ (mỗi dự án một thư mục `#tm`) và mục `#tin-tuc-du-an` ở trang chủ, ngay sau Nội dung đăng bài. Có bài báo viết về dự án nào thì thêm tin cho dự án đó.
 - Mỗi tin PHẢI có: tóm tắt viết lại bằng lời mình, hashtag, link báo. Khác mục Bài đăng: ở đây link báo nằm luôn TRONG lời copy (anh Hiếu yêu cầu), không tách ra bình luận.
+- MỖI tin cũng phải có ẢNH ĐĂNG 1080 × 1350 (anh Hiếu yêu cầu 01/01/2027) như mục Bài đăng, sales bấm "Lưu ảnh": khai `anh`, `so` (số liệu có trong bài báo), `tren_anh` trong tin.json, `tools/tin_tuc_du_an.py` vẽ vào tin-tuc-du-an/anh/. Mở ảnh ra xem trước khi đẩy.
+- Cập nhật HẰNG NGÀY cả Bài đăng và Tin tức (anh Hiếu yêu cầu 01/01/2027, tự đăng, không cần hỏi): việc theo lịch 6h42 mỗi sáng. Không có gì mới thì không đăng cho đủ.
 - Thêm tin: `tin-tuc-du-an/tin.json` (cách khai ở đầu tools/tin_tuc_du_an.py) rồi `python3 tools/seo.py`. Chỉ lấy báo có link mở được, đọc bài rồi mới tóm tắt; không lấy trang môi giới; không lấy ảnh của báo (Facebook tự hiện ảnh xem trước từ link). Ghi link đã xét vào tools/noi-dung-da-xem.json.
 
 ## Mời đăng ký / đăng nhập sau 5 phút (đóng được), trái tim dự án (anh Hiếu yêu cầu 30/12/2026)

@@ -33,7 +33,9 @@ def doc_bai():
         thay.add(b['id'])
     return B, P
 
-def ve(b, ten):
+def ve(b, ten, kho=None, nhan=None, chan='Thông tin tham khảo, chính thức theo chủ đầu tư'):
+    """kho: thư mục lưu ảnh; nhan: chữ trên dải đỏ; chan: dòng chân ảnh. tools/tin_tuc_du_an.py dùng chung hàm này."""
+    kho = kho or os.path.join(G, 'anh')
     from PIL import Image, ImageDraw, ImageFont, ImageOps
     FT = '/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf'
     if not os.path.exists(FT): raise SystemExit('Thiếu phông Montserrat, không vẽ ảnh bằng phông khác: ' + FT)
@@ -41,11 +43,12 @@ def ve(b, ten):
         f = ImageFont.truetype(FT, c); f.set_variation_by_axes([w]); return f
     im = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(im)
     a = ImageOps.exif_transpose(Image.open(os.path.join(R, b['anh']))).convert('RGB')
+    if b.get('cat'): a = a.crop([int(v * s) for v, s in zip(b['cat'], a.size * 2)])      # cat: [trái, trên, phải, dưới] theo tỉ lệ 0..1
     if b.get('vua'):
         a = ImageOps.contain(a, (W - 40, PH - 110)); im.paste(a, ((W - a.width) // 2, 90 + (PH - 90 - a.height) // 2))
     else: im.paste(ImageOps.fit(a, (W, PH), Image.LANCZOS, centering=(b.get('tam', .5), .5)), (0, 0))
     # nhãn loại nội dung
-    f = F(30, 800); t = LOAI[b['loai']].upper(); d.rectangle((0, 40, 56 + d.textlength(t, f) + 32, 104), DO); d.text((56, 72), t, 'white', f, anchor='lm')
+    f = F(30, 800); t = (nhan or LOAI[b['loai']]).upper(); d.rectangle((0, 40, 56 + d.textlength(t, f) + 32, 104), DO); d.text((56, 72), t, 'white', f, anchor='lm')
     def dong(t, f, r):
         o, c = [], ''
         for w in t.split():
@@ -73,11 +76,11 @@ def ve(b, ten):
         for k, l in enumerate(dong(chu, f, r)[:3]): d.text((x, yy + 20 + fs.size * 1.22 + k * 32), l, XAM, f)
     d.rectangle((0, H - CH, W, H), THAN)
     ng = '/'.join(reversed(b['ngay'].split('-')))
-    d.text((56, H - CH / 2), 'Thông tin tham khảo, chính thức theo chủ đầu tư', 'white', F(25, 600), anchor='lm')
+    d.text((56, H - CH / 2), chan, 'white', F(25, 600), anchor='lm')
     d.text((W - 56, H - CH / 2), ng, (190, 195, 201), F(25, 600), anchor='rm')
-    os.makedirs(os.path.join(G, 'anh'), exist_ok=True)
-    im.save(os.path.join(G, 'anh', b['id'] + '.jpg'), quality=88, optimize=True, progressive=True)
-    im.resize((540, 675), Image.LANCZOS).save(os.path.join(G, 'anh', b['id'] + '-nho.webp'), quality=82)
+    os.makedirs(kho, exist_ok=True)
+    im.save(os.path.join(kho, b['id'] + '.jpg'), quality=88, optimize=True, progressive=True)
+    im.resize((540, 675), Image.LANCZOS).save(os.path.join(kho, b['id'] + '-nho.webp'), quality=82)
     print('vẽ', b['id'])
 
 def the(b, P, day=False, nhanh=False):
