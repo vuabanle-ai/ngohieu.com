@@ -4602,5 +4602,12 @@ window.NN_ND = {
 "Gọi đồ tại quầy · có bàn ngoài sân vườn · ảnh anh Hiếu chụp 31/12/2026": ["Order at the counter · garden seating · photo by Mr. Hiếu, 31/12/2026", "카운터에서 주문 · 정원 좌석 · 히에우 씨 촬영 2026/12/31", "柜台点单 · 设有花园座位 · 照片由Hiếu先生拍摄于2026/12/31", "カウンターで注文 · ガーデン席あり · ヒエウ氏撮影 2026/12/31"],
 "Nhà hàng Pháp": ["French restaurant", "프랑스 레스토랑", "法国餐厅", "フランス料理店"],
 "Tiệm bánh kẹo": ["Bakery & confectionery", "제과점", "糕点糖果店", "菓子店"],
-"Đồ ăn nấu sẵn": ["Ready-made meals", "즉석 조리 음식", "熟食", "惣菜"]
+"Đồ ăn nấu sẵn": ["Ready-made meals", "즉석 조리 음식", "熟食", "惣菜"],
+"Bày hàng dưới mái che trước cửa, hàng trang trí theo mùa": ["Goods displayed under an awning out front, seasonal decorations", "가게 앞 차양 아래 상품 진열, 계절 장식품", "店门前遮棚下陈列商品，季节性装饰品", "店先の日よけの下に商品を陳列、季節の飾り"],
+"Bán từ 6h30 đến 21h30 các ngày trong tuần, phòng ăn trong nhà có điều hoà": ["Open 6:30 to 21:30 every day, air-conditioned indoor dining room", "매일 6:30~21:30 영업, 에어컨이 있는 실내 식사 공간", "每天6:30至21:30营业，室内用餐区有空调", "毎日6:30〜21:30営業、エアコン付きの店内席"],
+"Bún 1 loại topping 45–50k · 2 loại 55k · đặc biệt 65k (menu ngày 02/01/2027)": ["Bún with 1 topping 45–50k · 2 toppings 55k · special 65k (menu of 02/01/2027)", "토핑 1종 분 45~50k · 2종 55k · 스페셜 65k (2027/01/02 메뉴 기준)", "单配料米线45–50k · 双配料55k · 特别款65k（2027/01/02菜单）", "具1種のブン45〜50k · 2種55k · スペシャル65k（2027/01/02のメニュー）"],
+"Bún mọc, bún thịt, bún sườn, bún móng giò, bún đuôi, bún lưỡi": ["Bún with pork balls, pork, ribs, pork knuckle, oxtail or tongue", "미트볼 분, 돼지고기 분, 갈비 분, 족발 분, 꼬리 분, 혀 분", "肉丸米线、猪肉米线、排骨米线、猪蹄米线、牛尾米线、猪舌米线", "肉団子のブン、豚肉のブン、スペアリブのブン、豚足のブン、テールのブン、タンのブン"],
+"Cà phê, đồ uống pha chế": ["Coffee, mixed drinks", "커피, 음료", "咖啡、调制饮品", "コーヒー、ドリンク"],
+"Quán mới mở: chạy thử từ 1/1/2027 (ngày đầu 8h–16h), menu đang hoàn thiện. Nhiều bàn ngoài trời dưới ô, ghế ngồi bên mặt kính": ["Newly opened: soft opening from 1/1/2027 (first day 8:00–16:00), menu still being completed. Many outdoor tables under umbrellas, seats along the glass front", "신규 오픈: 2027/1/1부터 가오픈(첫날 8:00~16:00), 메뉴 준비 중. 파라솔 아래 야외 테이블 다수, 유리창 옆 좌석", "新开业：2027/1/1起试营业（首日8:00–16:00），菜单仍在完善。伞下有许多户外座位，玻璃窗边也有座位", "新規オープン：2027/1/1からプレオープン（初日8:00〜16:00）、メニュー準備中。パラソル下の屋外席多数、ガラス窓沿いの席あり"],
+"Đồ chơi trẻ em, đồ trang trí Giáng sinh": ["Children's toys, Christmas decorations", "어린이 장난감, 크리스마스 장식품", "儿童玩具、圣诞装饰品", "子供のおもちゃ、クリスマス飾り"]
 };
