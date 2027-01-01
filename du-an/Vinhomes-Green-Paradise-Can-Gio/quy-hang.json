@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "02:45 01/01/2027",
+"updated": "15:05 01/01/2027",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -34,7 +34,6 @@
 "AS10-35": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -64,11 +63,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 18711792561,
-"tcbg": "Thô"
-},
-{
-"src": "Mayhomes",
 "gia": 18711792561,
 "tcbg": "Thô"
 },
@@ -111,7 +105,6 @@
 "AS25-13": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -145,11 +138,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Mayhomes",
-"gia": 18942107006,
-"tcbg": "Thô"
-},
-{
 "src": "VSL",
 "gia": 18942107006,
 "tcbg": "Thô"
@@ -164,7 +152,6 @@
 "AS31-06": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -194,11 +181,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 19065828610,
-"tcbg": "Thô"
-},
-{
-"src": "Mayhomes",
 "gia": 19065828610,
 "tcbg": "Thô"
 },
@@ -471,11 +453,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Mayhomes",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VSL",
 "gia": 13606012279,
 "tcbg": "Thô có thang"
@@ -488,6 +465,15 @@
 ]
 },
 "SX2-08": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"QCBest",
+"SVH"
+]
+},
+"SX2-09": {
 "src": [
 "HD Homes",
 "MICC",
@@ -564,11 +550,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Mayhomes",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VSL",
 "gia": 13333462791,
 "tcbg": "Thô có thang"
@@ -617,11 +598,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 13314402816,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 13314402816,
 "tcbg": "Thô có thang"
 },
@@ -681,11 +657,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Mayhomes",
-"gia": 13310167267,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VSL",
 "gia": 13310167267,
 "tcbg": "Thô có thang"
@@ -741,11 +712,6 @@
 {
 "src": "Việt Á Land",
 "gia": 13065584245,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
-"gia": 13333462791,
 "tcbg": "Thô có thang"
 },
 {
@@ -1239,6 +1205,21 @@
 "SVH"
 ]
 },
+"SX3-08": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"QCBest",
+"SVH",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "241.5",
+"tcbg": "Thô có thang",
+"gia": 13335423976
+},
 "SX3-09": {
 "src": [
 "HD Homes",
@@ -1343,11 +1324,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Mayhomes",
-"gia": 13240176823,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VSL",
 "gia": 13240176823,
 "tcbg": "Thô có thang"
@@ -1396,11 +1372,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 13239221805,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 13239221805,
 "tcbg": "Thô có thang"
 },
@@ -1511,11 +1482,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Mayhomes",
-"gia": 14223616270,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VSL",
 "gia": 14223616270,
 "tcbg": "Thô có thang"
@@ -1541,7 +1507,6 @@
 "dt": "75.0",
 "dtxd": "242.1",
 "tcbg": "Thô có thang",
-"huong": "TN",
 "gia": 14503766599,
 "offers": [
 {
@@ -1551,11 +1516,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 14503766599,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 14503766599,
 "tcbg": "Thô có thang"
 }
@@ -1893,21 +1853,21 @@
 "dtxd": "308.9",
 "tcbg": "Thô có thang",
 "huong": "Newland-VPB",
-"gia": 16366303756,
+"gia": 16447990045,
 "bg": {
-"tts": 14989518664,
-"vay": 16786623408
+"tts": 14730604558,
+"vay": 16542434421
 },
 "quy": "Độc quyền MICC",
 "offers": [
 {
-"src": "MICC",
+"src": "Việt Á Land",
 "gia": 16366303756,
 "tcbg": "Thô có thang"
 },
 {
-"src": "Việt Á Land",
-"gia": 16366303756,
+"src": "MICC",
+"gia": 16447990045,
 "tcbg": "Thô có thang"
 }
 ]
@@ -2309,7 +2269,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 23245562648,
+"gia": 23361542042,
 "tcbg": "Thô có thang"
 }
 ]
@@ -2347,7 +2307,6 @@
 "dt": "75.0",
 "dtxd": "242.4",
 "tcbg": "Thô có thang",
-"huong": "ĐB",
 "gia": 13802114126,
 "offers": [
 {
@@ -2357,11 +2316,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 13802114126,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 13802114126,
 "tcbg": "Thô có thang"
 }
@@ -2411,30 +2365,7 @@
 "dt": "75.0",
 "dtxd": "246.0",
 "tcbg": "Thô có thang",
-"huong": "Danh Thủ-TPB",
-"gia": 13467090278,
-"bg": {
-"tts": 12320704444,
-"vay": 13799748389
-},
-"quy": "Độc quyền MICC",
-"offers": [
-{
-"src": "MICC",
-"gia": 13467090278,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
-"gia": 13467090278,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13467090278,
-"tcbg": "Thô có thang"
-}
-]
+"gia": 13467090278
 },
 "SX4-11": {
 "src": [
@@ -2477,7 +2408,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 16521863765,
+"gia": 16604383261,
 "tcbg": "Thô có thang"
 }
 ]
@@ -2514,7 +2445,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 16024697496,
+"gia": 16104722666,
 "tcbg": "Thô có thang"
 }
 ]
@@ -2557,12 +2488,7 @@
 "dt": "112.5",
 "dtxd": "246.2",
 "tcbg": "Thô có thang",
-"gia": 16671210891,
-"bg": {
-"tttd": 16505860936,
-"tts": 15269325360,
-"vay": 17085783934
-}
+"gia": 16754473346
 },
 "SX4-26": {
 "src": [
@@ -2668,11 +2594,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Mayhomes",
-"gia": 14127489048,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VSL",
 "gia": 14127489048,
 "tcbg": "Thô có thang"
@@ -2749,26 +2670,9 @@
 ],
 "loai": "LK",
 "dt": "75.0",
-"dtxd": "255.4",
+"dtxd": "255,4",
 "tcbg": "Thô có thang",
-"gia": 13566625702,
-"bg": {
-"tttd": 13416824035,
-"tts": 12412346651,
-"vay": 13888453210
-},
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 13566625702,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13566625702,
-"tcbg": "Thô có thang"
-}
-]
+"gia": 13566625702
 },
 "SX5-07": {
 "src": [
@@ -2889,26 +2793,9 @@
 ],
 "loai": "LK",
 "dt": "75.0",
-"dtxd": "250.7",
+"dtxd": "250,7",
 "tcbg": "Thô có thang",
-"gia": 13330286128,
-"bg": {
-"tttd": 13181660428,
-"tts": 12194734351,
-"vay": 13645098993
-},
-"offers": [
-{
-"src": "Mayhomes",
-"gia": 13330286128,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13330286128,
-"tcbg": "Thô có thang"
-}
-]
+"gia": 13330286128
 },
 "SX5-20": {
 "src": [
@@ -2978,7 +2865,6 @@
 "dt": "112.5",
 "dtxd": "245.1",
 "tcbg": "Thô có thang",
-"huong": "ĐB",
 "gia": 16510186660,
 "offers": [
 {
@@ -2988,11 +2874,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 16510186660,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 16510186660,
 "tcbg": "Thô có thang"
 }
@@ -3039,7 +2920,6 @@
 "dt": "75.0",
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
-"huong": "ĐB",
 "gia": 14020640385,
 "offers": [
 {
@@ -3049,11 +2929,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 14020640385,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 14020640385,
 "tcbg": "Thô có thang"
 }
@@ -3091,7 +2966,6 @@
 "dt": "75.0",
 "dtxd": "250.4",
 "tcbg": "Thô có thang",
-"huong": "TN",
 "gia": 14326445442,
 "offers": [
 {
@@ -3101,11 +2975,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 14326445442,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 14326445442,
 "tcbg": "Thô có thang"
 }
@@ -3679,11 +3548,6 @@
 "tcbg": "Thô có thang"
 },
 {
-"src": "Mayhomes",
-"gia": 14523424244,
-"tcbg": "Thô có thang"
-},
-{
 "src": "VSL",
 "gia": 14523424244,
 "tcbg": "Thô có thang"
@@ -4025,7 +3889,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 24635975822,
+"gia": 24758956956,
 "tcbg": "Hoàn thiện Tầng 1"
 }
 ]
@@ -4085,7 +3949,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 24589979612,
+"gia": 24712731586,
 "tcbg": "Hoàn thiện Tầng 1"
 }
 ]
@@ -4342,12 +4206,7 @@
 "dt": "100.0",
 "dtxd": "318.3",
 "tcbg": "Thô không thang",
-"gia": 18932065597,
-"bg": {
-"tttd": 18849565597,
-"tts": 17438607082,
-"vay": 19510900404
-}
+"gia": 19026541998
 },
 "TL-1091": {
 "src": [
@@ -4837,10 +4696,10 @@
 "dt": "100.0",
 "dtxd": "360.9",
 "tcbg": "Hoàn thiện Tầng 1",
-"gia": 25183819196,
+"gia": 25309531414,
 "bg": {
-"tts": 23221823441,
-"vay": 25981304715
+"tts": 22727607242,
+"vay": 25518916860
 },
 "quy": "Độc quyền MICC"
 },
@@ -5115,7 +4974,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 43767230949,
+"gia": 43985690473,
 "tcbg": "Hoàn thiện Tầng 1"
 }
 ]
@@ -5123,7 +4982,6 @@
 "TL-141": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -5153,11 +5011,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -5176,7 +5029,6 @@
 "TL-143": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -5206,11 +5058,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -5229,7 +5076,6 @@
 "TL-145": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -5259,11 +5105,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
 },
@@ -5392,10 +5233,10 @@
 "dt": "75.0",
 "dtxd": "234.4",
 "tcbg": "Thô không thang",
-"gia": 15223587665,
+"gia": 15299525937,
 "bg": {
-"tts": 14008201082,
-"vay": 15672655570
+"tts": 13742668984,
+"vay": 15388251682
 },
 "quy": "Độc quyền MICC"
 },
@@ -5426,10 +5267,10 @@
 "dt": "75.0",
 "dtxd": "234.4",
 "tcbg": "Thô không thang",
-"gia": 15223587665,
+"gia": 15299525937,
 "bg": {
-"tts": 14008201082,
-"vay": 15672655570
+"tts": 13742668984,
+"vay": 15388251682
 },
 "quy": "Độc quyền MICC"
 },
@@ -6470,7 +6311,6 @@
 "TĐX26-35": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6504,11 +6344,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "Mayhomes",
-"gia": 22767810941,
-"tcbg": "Thô"
-},
-{
 "src": "VSL",
 "gia": 22767810941,
 "tcbg": "Thô"
@@ -6532,7 +6367,6 @@
 "VN48-126": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6566,11 +6400,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "Mayhomes",
-"gia": 15736709742,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 15736709742,
 "tcbg": "Giãn xây"
@@ -6585,7 +6414,6 @@
 "VN48-128": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6615,11 +6443,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 15825275835,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 15825275835,
 "tcbg": "Giãn xây"
 },
@@ -6836,7 +6659,6 @@
 "VN69-89": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6870,11 +6692,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "Mayhomes",
-"gia": 40891560629,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 40891560629,
 "tcbg": "Giãn xây"
@@ -6890,7 +6707,6 @@
 "src": [
 "FS",
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "VSL",
@@ -6914,11 +6730,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 29972242827,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 29972242827,
 "tcbg": "Giãn xây"
 },
@@ -6947,7 +6758,6 @@
 "VN73-12": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "VSL",
@@ -6971,11 +6781,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 28686397703,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 28686397703,
 "tcbg": "Giãn xây"
 },
@@ -7065,7 +6870,6 @@
 "VN79-20": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -7095,11 +6899,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 55431211718,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 55431211718,
 "tcbg": "Giãn xây"
 },
@@ -7267,7 +7066,6 @@
 "VN93-03": {
 "src": [
 "MICC",
-"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -7297,11 +7095,6 @@
 },
 {
 "src": "Đất Việt",
-"gia": 39765791002,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Mayhomes",
 "gia": 39765791002,
 "tcbg": "Giãn xây"
 },
@@ -7463,7 +7256,6 @@
 "dt": "100.1",
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
-"huong": "Đ_T",
 "gia": 19457051758,
 "offers": [
 {
@@ -7478,11 +7270,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 19805505497,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Mayhomes",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
 }
@@ -7650,7 +7437,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 19499462131,
+"gia": 19596770172,
 "tcbg": "Thô không thang"
 }
 ]
@@ -7676,12 +7463,7 @@
 "dt": "133.6",
 "dtxd": "336.3",
 "tcbg": "Thô không thang",
-"gia": 26620441401,
-"bg": {
-"tttd": 26537941401,
-"tts": 24551680764,
-"vay": 27467750531
-}
+"gia": 26753271276
 },
 "VT-128": {
 "src": [
@@ -8216,7 +7998,6 @@
 "dt": "100.0",
 "dtxd": "337.6",
 "tcbg": "Thô có thang",
-"huong": "ĐB_TN",
 "gia": 17141175429,
 "offers": [
 {
@@ -8231,11 +8012,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 17462284034,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Mayhomes",
 "gia": 17462284034,
 "tcbg": "Thô có thang"
 }
@@ -8920,7 +8696,6 @@
 "dt": "100.1",
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
-"huong": "Đ_T",
 "gia": 19457051758,
 "offers": [
 {
@@ -8935,11 +8710,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 19805505497,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Mayhomes",
 "gia": 19805505497,
 "tcbg": "Thô không thang"
 }
@@ -8959,7 +8729,6 @@
 "dt": "100.0",
 "dtxd": "333.3",
 "tcbg": "Thô không thang",
-"huong": "Đ_T",
 "gia": 19440969777,
 "offers": [
 {
@@ -8974,11 +8743,6 @@
 },
 {
 "src": "Việt Á Land",
-"gia": 19790210299,
-"tcbg": "Thô không thang"
-},
-{
-"src": "Mayhomes",
 "gia": 19790210299,
 "tcbg": "Thô không thang"
 }
@@ -11434,12 +11198,7 @@
 "dt": "234.3",
 "dtxd": "381.8",
 "tcbg": "Thô có thang",
-"gia": 28072664770,
-"bg": {
-"tttd": 27768158124,
-"tts": 25686021434,
-"vay": 28745568038
-}
+"gia": 28212996416
 },
 "VT41-57": {
 "src": [
@@ -12208,10 +11967,10 @@
 "dt": "75.0",
 "dtxd": "234.4",
 "tcbg": "Thô không thang",
-"gia": 14557200975,
+"gia": 14629825000,
 "bg": {
-"tts": 13391528103,
-"vay": 14983069148
+"tts": 13122930326,
+"vay": 14695235014
 },
 "quy": "Độc quyền MICC"
 },
@@ -12557,7 +12316,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 13521469858,
+"gia": 13588943311,
 "tcbg": "Thô không thang"
 }
 ]
@@ -12620,12 +12379,7 @@
 "dt": "75.0",
 "dtxd": "244.7",
 "tcbg": "Thô không thang",
-"gia": 12639341557,
-"bg": {
-"tttd": 12564341557,
-"tts": 11626819095,
-"vay": 13004477039
-}
+"gia": 12702427780
 },
 "VT47-34": {
 "src": [
@@ -12761,10 +12515,10 @@
 "dt": "75.0",
 "dtxd": "241.4",
 "tcbg": "Thô không thang",
-"gia": 14248886533,
+"gia": 14355237487,
 "bg": {
-"tts": 13106208438,
-"vay": 14664023810
+"tts": 12868835036,
+"vay": 14411084464
 },
 "quy": "Độc quyền MICC"
 },
@@ -12866,12 +12620,7 @@
 "dt": "75.0",
 "dtxd": "235.0",
 "tcbg": "Thô không thang",
-"gia": 12813677128,
-"bg": {
-"tttd": 12738677128,
-"tts": 11788157307,
-"vay": 13184878045
-}
+"gia": 12877629842
 },
 "VT47-68": {
 "src": [
@@ -13056,10 +12805,10 @@
 "dt": "75.0",
 "dtxd": "226.4",
 "tcbg": "Thô không thang",
-"gia": 14283972813,
+"gia": 14319977572,
 "bg": {
-"tts": 13138690213,
-"vay": 14700325527
+"tts": 12836192650,
+"vay": 14374603036
 },
 "quy": "Độc quyền MICC"
 },
@@ -13144,7 +12893,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 25725023739,
+"gia": 25853538954,
 "tcbg": "Thô không thang"
 }
 ]
@@ -13548,12 +13297,7 @@
 "dt": "270.0",
 "dtxd": "448.6",
 "tcbg": "Thô không thang",
-"gia": 36053315777,
-"bg": {
-"tttd": 35724711807,
-"tts": 33059047548,
-"vay": 36973912211
-}
+"gia": 36233424759
 },
 "VT48-01": {
 "src": [
@@ -13585,7 +13329,7 @@
 },
 {
 "src": "Mayhomes",
-"gia": 48098561247,
+"gia": 48338804493,
 "tcbg": "Thô không thang"
 }
 ]
@@ -13845,10 +13589,10 @@
 "dt": "239.3",
 "dtxd": "389.8",
 "tcbg": "Thô không thang",
-"gia": 32313252057,
+"gia": 32474691446,
 "bg": {
-"tts": 29590467921,
-"vay": 33112063010
+"tts": 29207536136,
+"vay": 32703704828
 },
 "quy": "Độc quyền MICC"
 },
@@ -14807,12 +14551,7 @@
 "dt": "484.9",
 "dtxd": "683.5",
 "tcbg": "Thô có thang",
-"gia": 53906701626,
-"bg": {
-"tttd": 53472963368,
-"tts": 49462044867,
-"vay": 55350471460
-}
+"gia": 54176264885
 },
 "VT57-39": {
 "src": [
@@ -14940,58 +14679,6 @@
 "dtxd": "404.5",
 "tcbg": "Thô - CKT",
 "gia": 24022984752,
-"why": "bảng hàng ghi Check admin"
-},
-"SX2-09": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH"
-],
-"loai": "LK",
-"dtxd": "242.4",
-"tcbg": "Thô có thang",
-"gia": 13615542266,
-"bg": {
-"tts": 12457398695,
-"vay": 13952673921
-},
-"quy": "Độc quyền MICC",
-"why": "bảng hàng ghi Check admin"
-},
-"SX3-08": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"QCBest",
-"SVH",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "241.5",
-"tcbg": "Thô có thang",
-"gia": 13606012279,
-"bg": {
-"tts": 12448624441,
-"vay": 13942856395
-},
-"quy": "Độc quyền MICC",
-"offers": [
-{
-"src": "Đất Việt",
-"gia": 13335423976,
-"tcbg": "Thô có thang"
-},
-{
-"src": "MICC",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-}
-],
 "why": "bảng hàng ghi Check admin"
 },
 "SX3-17": {
@@ -15147,10 +14834,10 @@
 "dt": "87.2",
 "dtxd": "254.0",
 "tcbg": "Thô có thang",
-"gia": 14811987227,
+"gia": 14885930587,
 "bg": {
-"tts": 13558508302,
-"vay": 15185391760
+"tts": 13292467796,
+"vay": 14933225268
 },
 "quy": "Độc quyền MICC",
 "why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
