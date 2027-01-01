@@ -1,5 +1,18 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 01/01/2027
+
+- **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 3: 91 · Riverside 69 · Ocean Park 1: 45 · Ecopark 29 · Ocean Park 2: 5 · Marina 3 · Gardenia 2 · Dragon Bay 2 · Smart City 1 · Skylake 1 · Metropolis 1 · Star City 1. Gồm 10 quán đang tạm nghỉ, 1 quán chưa kiểm tra và 239 quán kiểm tra lần trước 23–25/12. Google không chặn.
+- **Kết quả:** 200 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 3 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 38 không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (3):** LAB Cafe.Dessert.Brunch (Vincom Metropolis), Gong Cha Hạ Long (Dragon Bay), Mr.K Kangpoohhouse (Grand World, Ocean Park 3) – Google: "Bị đóng vĩnh viễn".
+- **Tạm nghỉ / mở lại:** vẫn tạm đóng cửa: Bhai Bhai Kitchen (nay đã tìm thấy), Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet, Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Vietgangz Beach Club, Kinh Đô Gà, MARUK Smart City. Bareumi Skylake vẫn không tìm thấy, giữ tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 0 (các quán còn thiếu giờ thì Google cũng chưa ghi). **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số trên web).
+- **Gắn Mới khai trương:** không có.
+- **Quán mới thêm (7):** Central Park 4 (Truffle Restaurant – tầng 73 Landmark 81, Bếp 3S – SH.08, Trà sữa Xing fu Tang, Ryan Coffee Shop) · Royal City 2 (Thị Quán – Vincom Mega Mall, Céline – 72A Nguyễn Trãi) · Imperia Hải Phòng 1 (Hachi Imperia). Đã tìm ở Golden River, Metropolis, D'Capitale, Imperia Hải Phòng, Royal City, Central Park (quán ăn, nhà hàng, cà phê, trà sữa, bánh, mới khai trương). Bỏ vì đã đóng: River Garden BBQ, Wein Cafe Bistro (Golden River, vĩnh viễn), VIP Coffee No.100 (Imperia, vĩnh viễn), BAOYU Lẩu Trùng Khánh (Metropolis, tạm đóng), No:ti Coffee Bar (Imperia, tạm đóng), Sani cake (Central Park, tạm đóng). Bỏ vì địa chỉ chưa ghi rõ trong khu hoặc có thể trùng: Yi Ling Ling (1 Hà Nội, Hải Phòng), Thai Market Vincom Mega Mall (có thể trùng quán đã có), Newzealand Premium Ice Cream, Tvworld Landmark 81; quán ở hẻm Nguyễn Hữu Cảnh, Điện Biên Phủ, Cự Lộc, Nguyễn Trãi ngoài khu.
+- **Bổ sung bản dịch:** 3 câu mô tả mới (Nhà hàng Pháp, Tiệm bánh kẹo, Đồ ăn nấu sẵn); dich-noi-dung.js v37, data.js v77.
+- **Không xác định được (38):** Ocean Park 3: 18 (Trung Thành quán, Quán ăn vặt Việt – Hàn, Mông Quán, Chè Dừa Hoàng Gia, Quán Cơm Ngon Phố Đông 2, Hasa-Tasa, Cafe Nhà của An, Chốt Cafe, Cộng Cà Phê K-Town, Rohome, Ecoffee Trung Nguyên, Time Coffee, Coffee Phương Trang, Lẩu Bò Tự Do, Lẩu Cua Đồng, Ngon & Lành, Ốc Tô CS10, Cake Heaven) · Riverside 9 (Goong BBQ, El Gaucho, Quán Bắc Vincom, Le Champ, Phở Hà Nội Việt Hưng; Cơm chay Thành Tâm, Bánh mì chảo Xèo Xèo, Papa's Pizza, Quán Thơm chưa có toạ độ và Google chỉ ra quán ở nơi khác) · Ocean Park 1: 6 (Tiểu Minh, Một Nồi Lẩu, Nướng BBQ 1-2-3, 中式烧烤, Quán thịt nướng, Bít Tết Như Ý) · Ocean Park 2: 1 (Kem – Hàng Đỗ) · Ecopark 2 (Vườn Bia Vạn Tuế cách 440 m, Tiệm bánh Trang tròn) · Marina 1 (Landzone Coffee) · Skylake 1 (Bareumi).
+
 ## Lần chạy 31/12/2026
 
 - **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 2: 165 · Ocean Park 3: 24 · Metropolis 19 · Central Park 11 · D'Capitale 10 · Ocean Park 1: 9 · Ecopark 4 · Nguyễn Chí Thanh 4 · Imperia Hải Phòng 2 · Smart City 1 · Skylake 1. Gồm 9 quán đang tạm nghỉ và 241 quán kiểm tra lần trước 22–23/12. Google không chặn.
