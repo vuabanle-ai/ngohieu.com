@@ -1,5 +1,91 @@
 [
  {
+  "id": "2027-01-02-bach-van-ban-giao",
+  "da": "hai-van-bay",
+  "loai": "tien-do",
+  "ngay": "2027-01-02",
+  "tieu_de": "Bạch Vân: 345 căn dự kiến bàn giao từ tháng 1",
+  "so": [
+   [
+    "345 căn",
+    "thấp tầng đầu tiên, dự kiến bàn giao từ 1/2027"
+   ],
+   [
+    "~2/3",
+    "số căn đã xây xong và nghiệm thu"
+   ],
+   [
+    "Từ 63 m²",
+    "diện tích đất nhà phố, cao 4 tầng"
+   ],
+   [
+    "Quý IV/2027",
+    "dự kiến mở khu vui chơi VinWonders"
+   ]
+  ],
+  "bai": "🔑 VINHOMES HẢI VÂN BAY: 345 CĂN BẠCH VÂN CHUẨN BỊ BÀN GIAO\n\nNhững căn thấp tầng đầu tiên của phân khu Bạch Vân dự kiến bàn giao từ tháng 1/2027.\n\n✅ Khoảng 2/3 số căn đã xây xong và nghiệm thu (theo báo ngày 24/12/2026)\n🏠 Nhà phố 4 tầng, diện tích đất từ 63 m², hợp để ở, mở quán cà phê, cửa hàng hoặc lưu trú nhỏ\n\n📅 Tiện ích dự kiến đi vào hoạt động:\n• Quý I/2027: phố đi bộ ven biển Emerald Boulevard\n• Quý IV/2027: khu vui chơi VinWonders\n• Quý I/2028: khách sạn Vinpearl LegendLux\n\nAnh chị cần quỹ căn Bạch Vân và lịch đi xem nhà thực tế, nhắn em nhé.",
+  "the": [
+   "VinhomesHaiVanBay",
+   "BachVan",
+   "NhaPhoDaNang"
+  ],
+  "nguon": {
+   "ten": "Tiền Phong, 24/12/2026",
+   "url": "https://tienphong.vn/bach-van-vinhomes-hai-van-bay-sap-can-dich-hoan-thanh-345-can-thap-tang-san-sang-ban-giao-tu-12027-post1905790.tpo"
+  },
+  "anh": "du-an/Vinhomes-Hai-Van-Bay/pc/bach-van-view-bien.jpg",
+  "cat": [
+   0,
+   0.05,
+   1,
+   0.93
+  ]
+ },
+ {
+  "id": "2027-01-02-masterise-co-loa-2027",
+  "da": "masteri-grand-avenue",
+  "loai": "bao-chi",
+  "ngay": "2027-01-02",
+  "tieu_de": "Dự kiến đón cư dân đầu tiên trong năm 2027",
+  "so": [
+   [
+    "2027",
+    "dự kiến đón những cư dân đầu tiên"
+   ],
+   [
+    "2028",
+    "dự kiến cả cụm Masterise Cổ Loa vận hành"
+   ],
+   [
+    "5 sao",
+    "khách sạn JW Marriott Hanoi Cổ Loa cùng khu"
+   ],
+   [
+    "2 tòa",
+    "văn phòng hạng A trong cùng cụm dự án"
+   ]
+  ],
+  "bai": "🏙 MASTERI GRAND AVENUE CỔ LOA: DỰ KIẾN ĐÓN CƯ DÂN TRONG NĂM 2027\n\nTheo VTV, Masterise Group dự kiến đón những cư dân đầu tiên của Masteri Grand Avenue và Lumière Prime Hills trong năm 2027.\n\nCùng cụm dự án tại Vinhomes Global Gate Cổ Loa, Đông Anh:\n🏨 Khách sạn 5 sao JW Marriott Hanoi Cổ Loa\n🎨 Bảo tàng Mỹ thuật Cổ Loa\n🏛 Trung tâm Hội nghị Quốc tế\n🏢 Hai tòa văn phòng hạng A\n\n📅 Cả cụm dự kiến hoàn thành, vận hành vào năm 2028.\n\nAnh chị muốn xem vị trí từng tòa, mặt bằng từng căn, nhắn em gửi sa bàn 3D nhé.",
+  "the": [
+   "MasteriGrandAvenue",
+   "LumierePrimeHills",
+   "VinhomesCoLoa",
+   "MasteriseHomes"
+  ],
+  "nguon": {
+   "ten": "VTV, 29/12/2026",
+   "url": "https://vtv.vn/kien-tam-khoi-sac-masterise-group-tri-an-khach-hang-global-gate-ha-noi-10026122911305668.htm"
+  },
+  "anh": "du-an/Masteri-Grand-Avenue/anh-masteri-grand-avenue.jpg",
+  "tam": 0.75,
+  "cat": [
+   0,
+   0,
+   1,
+   0.94
+  ]
+ },
+ {
   "id": "2027-01-01-vinh-tien-ban-giao",
   "da": "green-paradise",
   "loai": "tien-do",
