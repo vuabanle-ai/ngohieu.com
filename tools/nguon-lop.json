@@ -1,0 +1,76 @@
+{
+ "_ghi_chu": "Nguồn quỹ căn Lumière Orient Pearl = các link bảng hàng đại lý ở tab LOP (đang ẩn) của sheet CHECK ĐL HUONG, rà ngày 01/01/2027. tools/auto_sync_orient_pearl.py chỉ đọc nguồn không có `bo`, qua trang xem bằng link (htmlview): tab ẩn, dòng ẩn thì bỏ. tabs = {tên tab: mã tòa}. Rà lại mỗi tháng: link nào mở lại, có tab Palma hiện và còn cập nhật thì bỏ `bo`, khai `tabs`.",
+ "check_sheet": "1PFXFqCBzNWzLQuAWjshLAW1eLTBYWXqT_lWSbkW6iL8",
+ "check_tab": "LOP",
+ "nguon": [
+  {
+   "ten": "SSM",
+   "id": "1z1PYLTBZnJr2ek5DTax4x7HnHpwgzVo9",
+   "tabs": {
+    "L31-1": "L31-1",
+    "L31M-1": "L31M-1"
+   },
+   "ghi": "bảng hàng tổng dự án; 01/01/2027 mọi ô căn đang hiện đều nền đỏ (đã bán), Palma 1 tầng 11-17 bị ẩn dòng"
+  },
+  {
+   "ten": "Mayhomes - Elite",
+   "id": "1xqoZnWzvZ5ZBq9AQZLwEYSsdA-yCm0lRxgj8ptyizwE",
+   "bo": "đại lý khoá tải / sao chép (01/01/2027): không đọc, chờ đại lý mở"
+  },
+  {
+   "ten": "VHS",
+   "id": "11uIhmgtgHndus3-m96vvLspjGK4oA69OEyBp0W1Cy0k",
+   "bo": "đại lý khoá tải / sao chép; tab đang hiện chỉ có TMDV, ĐQ GRH (01/01/2027)"
+  },
+  {
+   "ten": "EG",
+   "id": "1eVQAfByiMCWU6UE1JzR9e9Tf8fJUztKT",
+   "bo": "không cập nhật từ 21/12/2025 (quá 2 tháng)"
+  },
+  {
+   "ten": "MICC",
+   "id": "1qt3Eh0rTngmDrVf4QenKfoqkz9Boe2YK",
+   "bo": "không cập nhật từ 12/12/2025 (quá 2 tháng)"
+  },
+  {
+   "ten": "ATD",
+   "id": "18DfeRw9cOwDu_PwdV-yC-5wUWECCk0j36YodjH-NJY0",
+   "bo": "không cập nhật từ 19/12/2025 (quá 2 tháng)"
+  },
+  {
+   "ten": "Homeplus",
+   "id": "1JcPb_YG_84qXsxk0rR9OqpjY4bnlDmI_",
+   "bo": "01/01/2027 không còn tab Lumière Orient Pearl đang hiện"
+  },
+  {
+   "ten": "Mayhomes",
+   "id": "1lTw7aoAQtibVVgLqCylpFH_fKO1fvAetREPiQM9PtCs",
+   "bo": "01/01/2027 không có tab Lumière Orient Pearl"
+  },
+  {
+   "ten": "Thành Phát",
+   "id": "1TXdAH40mUrMK-kPUSNAbQHDjKojquOYiYPwJr-ebQtI",
+   "bo": "tab PAM1, PAM 2 đang ẩn (01/01/2027)"
+  },
+  {
+   "ten": "Đất Việt",
+   "id": "1fU-U4_-jqXPd871c4yLPImjajnZ7Q3N_",
+   "bo": "tab ĐQ LOP NB đang ẩn; sheet CHECK ghi hết hàng (01/01/2027)"
+  },
+  {
+   "ten": "Phúc Lộc",
+   "id": "19o5XCotAvgrnidY4m0MwWIvB87yRo8dud3vqw-O9pfA",
+   "bo": "01/01/2027 không có tab Lumière Orient Pearl"
+  },
+  {
+   "ten": "TPL",
+   "id": "1_Oc61d0QRdTkIYcVSoaqrlkBMgiWjIG7WXsmgq7wCT0",
+   "bo": "link không mở được bằng link (01/01/2027)"
+  },
+  {
+   "ten": "Galaxy",
+   "id": "1fARuXIXR_ZVUkCDkpsHtb8X6gD3Nv6qXJKiFg7cusDo",
+   "bo": "tệp đã bị gỡ (01/01/2027)"
+  }
+ ]
+}

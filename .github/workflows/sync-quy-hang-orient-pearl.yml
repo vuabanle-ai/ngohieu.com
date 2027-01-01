@@ -1,0 +1,38 @@
+name: Cập nhật quỹ căn Lumière Orient Pearl
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/auto_sync_orient_pearl.py', 'tools/nguon-lop.json', '.github/workflows/sync-quy-hang-orient-pearl.yml']
+concurrency:
+  group: sync-quy-hang-orient-pearl
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Đọc bảng hàng tổng dự án của đại lý (tab LOP, CHECK ĐL HUONG) và cập nhật sa bàn
+        run: python3 tools/auto_sync_orient_pearl.py
+      - name: Đẩy lên web nếu quỹ căn thay đổi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          F=du-an/Lumiere-Orient-Pearl/quy-hang.json
+          git diff --quiet -- $F && { echo "Không đổi"; exit 0; }
+          git config user.name "ngohieu-bot"
+          git config user.email "ngohieu-bot@users.noreply.github.com"
+          python3 tools/bien_dong.py $F || true
+          git add $F du-an/Lumiere-Orient-Pearl/bien-dong.json tools/bien-dong-trang-thai $(ls tools/telegram-chat.json 2>/dev/null) 2>/dev/null || git add $F
+          git commit -m "Quỹ căn Lumière Orient Pearl: tự cập nhật từ bảng hàng đại lý $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m/%Y')"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+          git push

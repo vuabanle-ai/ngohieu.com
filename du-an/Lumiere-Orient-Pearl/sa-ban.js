@@ -16,7 +16,7 @@ const VIEW=(t,i)=>i<5?'Nội khu, biển hồ':i<17?(t==='L31-1'?'Thành phố':
 const so=(x,n=1)=>x.toLocaleString('vi-VN',{maximumFractionDigits:n}),ty=(g,n=3)=>so(g/1e9,n)+' tỷ',p2=f=>String(f).padStart(2,'0');
 const lay=m=>Q.available[m]?['con',Q.available[m]]:Q.check[m]?['check',Q.check[m]]:Q.sold[m]?['ban',Q.sold[m]]:['na',{}];
 const CAN={},O={};for(const t of TK){O[t]={};for(const g of Q.tang[t])for(const f of g.t){O[t][f]=[];g.c.forEach((c,i)=>{O[t][f][i]=c;if(c&&c[0]!=='-')CAN[`${t}-${p2(f)}-${c[0]}`]={t,f,i,ma:`${t}-${p2(f)}-${c[0]}`,c:c[0],loai:c[1],dt:c[2]}})}}
-const CO=[...Object.keys(Q.available),...Object.keys(Q.check)],nhom=(t,f)=>H.toa[t].nhom.find(n=>n.t.includes(f)),maO=(t,f,i)=>{const c=O[t][f]&&O[t][f][i];return c&&c[0]!=='-'?`${t}-${p2(f)}-${c[0]}`:null};
+const NB=Object.keys(Q.sold).length,CO=[...Object.keys(Q.available),...Object.keys(Q.check)],nhom=(t,f)=>H.toa[t].nhom.find(n=>n.t.includes(f)),maO=(t,f,i)=>{const c=O[t][f]&&O[t][f][i];return c&&c[0]!=='-'?`${t}-${p2(f)}-${c[0]}`:null};
 const nho=()=>map.clientWidth<700,S={f:null,xem:'all',ma:null,toa:'',tap:null,lan:0,d2:false};
 const hop=ma=>!S.tap||ma===S.ma||S.tap.has(ma); // S.tap: các căn khớp thanh lọc (assets/loc-can.js), null là không lọc
 const hopL=m=>!S.tap||S.tap.has(m);
@@ -124,7 +124,7 @@ function veMb(t,f){const o=tamMb(t);if(!f){o.m.visible=o.n.visible=false;o.f=nul
   if(S.ma&&CAN[S.ma].t===t&&CAN[S.ma].f===f){duong(N.o[CAN[S.ma].i].p);x.lineWidth=9*k;x.strokeStyle='#e31b23';x.stroke()}
   o.x.needsUpdate=true;o.m.visible=true;ve()}).catch(()=>{});ve()}
 function capNhat(){for(const t of TK){const o=toaM[t];o.cat.constant=S.f?yS(S.f)+.05:9999;o.tren.visible=!S.f;veMb(t,S.f)}toMat();R.shadowMap.needsUpdate=true;
- const n=CO.filter(m=>(!S.f||CAN[m].f===S.f&&(!TOA[S.xem]||CAN[m].t===S.xem))&&hopL(m)).length,cn=S.tap?'căn khớp điều kiện lọc':'căn trong bảng hàng';$('tieu').innerHTML=S.f?`${TOA[S.xem]?TOA[S.xem]+', tầng ':'Tầng '}${S.f}<small>${n?`${n} ${cn}`:S.tap?'Tầng này không có căn khớp':'Chưa có căn trong bảng hàng'}</small>`:`Lumière Orient Pearl<small>${n} ${cn}</small>`;
+ const n=CO.filter(m=>(!S.f||CAN[m].f===S.f&&(!TOA[S.xem]||CAN[m].t===S.xem))&&hopL(m)).length,cn=S.tap?'căn khớp điều kiện lọc':'căn trong bảng hàng';$('tieu').innerHTML=S.f?`${TOA[S.xem]?TOA[S.xem]+', tầng ':'Tầng '}${S.f}<small>${n?`${n} ${cn}`:S.tap?'Tầng này không có căn khớp':NB?'Bảng hàng ghi đã bán hết tầng này':'Chưa có căn trong bảng hàng'}</small>`:`Lumière Orient Pearl<small>${!n&&!S.tap&&NB?`0 căn còn hàng · ${NB} căn đã bán · bảng hàng ${Q.updated}`:`${n} ${cn}`}</small>`;
  document.querySelectorAll('#tg button').forEach(x=>x.classList.toggle('on',(+x.dataset.f||null)===S.f));ve()}
 
 // ---------- máy quay ----------
@@ -200,7 +200,7 @@ const LO=['Studio','1PN+','2PN+','3PN'];
 $('loc').innerHTML=[['toa','','Cả hai tòa'],['toa','L31-1','Palma 1'],['toa','L31M-1','Palma 2'],['loai','','Mọi loại'],...LO.map(l=>['loai',l,l])].map(([k,v,t])=>`<button type="button" data-k="${k}" data-v="${v}">${t}</button>`).join('');
 function veDs(){document.querySelectorAll('#loc button').forEach(b=>{const{k,v}=b.dataset,l=LC.tt.loai,on=k==='toa'?S.toa===v:v?l.includes(v):!l.length;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  const d=CO.filter(m=>(!S.toa||CAN[m].t===S.toa)&&hopL(m)).map(m=>[m,lay(m)]).sort((a,b)=>(a[1][1].gia||a[1][1].vay)-(b[1][1].gia||b[1][1].vay));
- $('kq').textContent=!CO.length?'Hiện chưa có bảng hàng mới. Anh chị nhắn Zalo để hỏi căn còn bán.':`${d.filter(x=>x[1][0]==='con').length} căn còn hàng, ${d.filter(x=>x[1][0]==='check').length} căn cần check admin. Giá gồm VAT và KPBT, theo bảng hàng ngày ${Q.updated}.`;
+ $('kq').textContent=!CO.length?(NB?`Theo bảng hàng đại lý cập nhật ${Q.updated}: ${NB} căn ghi đã bán, hiện không có căn nào đang chào bán. Căn chuyển nhượng anh chị nhắn Zalo để hỏi.`:'Hiện chưa có bảng hàng mới. Anh chị nhắn Zalo để hỏi căn còn bán.'):`${d.filter(x=>x[1][0]==='con').length} căn còn hàng, ${d.filter(x=>x[1][0]==='check').length} căn cần check admin. Giá gồm VAT và KPBT, theo bảng hàng ngày ${Q.updated}.`;
  $('quy').innerHTML='<thead><tr><th>Mã căn</th><th>Tòa</th><th class="r">Tầng</th><th>Loại</th><th class="r">Thông thủy</th><th class="r">Giá</th></tr></thead><tbody>'+d.map(([m,[st,e]])=>`<tr><td><button type="button" data-m="${m}">${m}</button>${st==='check'?'<span class="c">Check admin</span>':''}</td><td>${TOA[CAN[m].t]}</td><td class="r">${CAN[m].f}</td><td>${CAN[m].loai}</td><td class="r">${so(CAN[m].dt)} m²</td><td class="r"><b>${e.gia?ty(e.gia):'Hỏi admin'}</b></td></tr>`).join('')+'</tbody>'}
 $('loc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;if(k==='loai')return LC.dat({loai:v?[v]:[]});S.toa=v;LC.capNhat();veDs();capNhat()};
 $('quy').onclick=e=>{const b=e.target.closest('button');if(b)chon(b.dataset.m,1)};
