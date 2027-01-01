@@ -96,16 +96,17 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   m.position.y = gi * .02; m.renderOrder = -10 + gi * 2; scene.add(m) }
 }
 
-// Mega Grand World (The Venice + K-Town): sơ đồ MICC Group anh Hiếu gửi 02/01/2027, đặt khớp ảnh vệ tinh (Ocean-City/mgw/khung.json)
-{ const MG = { venice: [[1527.71, 3090.29], [2428.18, 2726.61], [2499.83, 2904.47], [1599.36, 3268.14]], ktown: [[1647.45, 3268.7], [2010.18, 3114.77], [2086.47, 3294.76], [1723.75, 3448.69]] };
+// Sơ đồ MICC Group anh Hiếu gửi 02/01/2027 (Ocean-City/mgw/khung.json): tmdv = tổng mặt bằng OCP2&3 bản mới ốp vào các ô TMDV, Mega Complex, trường học, K-Town;
+// venice = mặt bằng The Venice (Mega Grand World) nét hơn, khớp ảnh vệ tinh
+{ const MG = { tmdv: [[418, 1642], [2988, 1642], [2988, 5226], [418, 5226]], venice: [[1527.71, 3090.29], [2428.18, 2726.61], [2499.83, 2904.47], [1599.36, 3268.14]] };
   for (const [k, c] of Object.entries(MG)) {
-    const t = new THREE.TextureLoader().load(`/du-an/Ocean-City/mgw/${k}${small ? '-nho' : ''}.webp?v=1`);
+    const t = new THREE.TextureLoader().load(`/du-an/Ocean-City/mgw/${k}${small ? '-nho' : ''}.webp?v=3`);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
-    m.position.y = .08; m.renderOrder = -4; scene.add(m);
+    m.position.y = k === 'venice' ? .08 : .06; m.renderOrder = k === 'venice' ? -4 : -5; scene.add(m);
   }
   (data.meta.rzones ||= []).push(['Mega Grand World', 2013, 3088, 980, 730]);
 }
