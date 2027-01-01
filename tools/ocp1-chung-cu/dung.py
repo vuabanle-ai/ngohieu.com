@@ -88,19 +88,27 @@ data['h3']=dict(s=_s,c=[_cx,_cy],lat=round(_lat,5),tam=[round(math.radians(_lon)
   n={t['c']:(int(t['f']) if str(t['f']).isdigit() else H3[K3[t['c']]].get('n') or 26) for t in towers}, mt={t['c']:H3[K3[t['c']]].get('mt') for t in towers})
 # mặt bằng tầng ốp lên sàn trong bản đồ 3D (op_san.py): viền toà theo bản vẽ, nhóm tầng + phép đặt ảnh
 OP=json.load(open('op-san.json',encoding='utf8'))
+NS=json.load(open('nhan-san.json')) if os.path.exists('nhan-san.json') else {}     # cỡ ảnh ốp sàn, số ô nhãn A/B (nhan_san.py)
+MBD=os.path.join(os.path.dirname(RA),'mb')
+VN='3'      # ?v= của ảnh ốp sàn nNNN*.webp: đổi ảnh thì tăng số (máy chủ nhớ ảnh cũ, kể cả lỗi 404, tới 4 giờ)
 for t in towers:
     o=OP.get(t['c'])
     if o:
-        for g in o['g']:   # ảnh ốp sàn có nhãn căn (nhan_san.py): mb/nNNN.webp
-            if os.path.exists(os.path.join(os.path.dirname(RA),'mb','n'+g['a'][4:])): g['n']='mb/n'+g['a'][4:]
+        for g in o['g']:   # ảnh ốp sàn có nhãn căn (nhan_san.py): mb/nNNN.webp, làm trên bản vẽ nét nhất nên cỡ ảnh khác mNNN: đổi cỡ và phép đặt theo
+            k=g['a'][3:7]
+            if os.path.exists(os.path.join(MBD,'n'+k[1:]+'.webp')):
+                g['n']='mb/n'+k[1:]+'.webp?v='+VN; q=NS.get(k)
+                if q and (q['w'],q['h'])!=(g['w'],g['h']):
+                    fx,fy=q['w']/g['w'],q['h']/g['h']; m=g['m']
+                    g['m']=[round(m[0]/fx,5),round(m[1]/fy,5),m[2],round(m[3]/fx,5),round(m[4]/fy,5),m[5]]; g['w'],g['h']=q['w'],q['h']
         if t['c'] in AB:   # ô nhãn có dòng A, B chia theo tầng: mỗi khoảng tầng dùng ảnh đã cắt còn đúng dòng của nó (nNNNa, nNNNb)
             gs=[]
             for g in o['g']:
-                con=list(g['t'])
+                con=list(g['t']); k=g['a'][3:7]
                 for (f0,f1),c in zip(AB[t['c']],'ab'):
-                    n=g.get('n','')[:-5]+c+'.webp'; fs=[f for f in con if f0<=f<=f1]
+                    n='mb/n'+k[1:]+c+'.webp'; fs=[f for f in con if f0<=f<=f1]
                     if g.get('n') and fs and os.path.exists(os.path.join(os.path.dirname(RA),n)):
-                        gs.append(dict(g,t=fs,n=n+'?v=2')); con=[f for f in con if f not in fs]   # ?v=: đổi ảnh thì tăng số (máy chủ nhớ ảnh cũ, kể cả lỗi 404, tới 4 giờ)
+                        gs.append(dict(g,t=fs,n=n+'?v='+VN)); con=[f for f in con if f not in fs]
                 if con: gs.append(dict(g,t=con))
             o['g']=gs
         t['o3']=dict(v=o['v'],g=o['g']); data['h3']['n'][t['c']]=o['n']
@@ -118,7 +126,7 @@ data['phighi']=PHI_GHI
 for t in towers:
     if t['c'] in AB:   # dòng A, B trong ô nhãn áp dụng cho tầng nào; ab1 = có ô chỉ in một cặp số cho cả A và B
         t['ab']=AB[t['c']]
-        if t['c'] in AB_MOT: t['ab1']=1
+        if any(NS.get(g['a'][3:7],{}).get('mot') for g in OP[t['c']]['g']): t['ab1']=1
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):
@@ -141,6 +149,7 @@ for t in towers:
 for z in zones.values(): z['plan']=loc(z['plan'])[0] if z['plan'] else None
 for k,v in TI.items(): zones[k]['ti']=v
 # mặt bằng tiện ích từng khu đã nắn về hướng Bắc, đặt đúng chỗ (tien_ich_khu.py): ảnh + khung [x0,y0,x1,y1] mét
+data['hd']=sorted(f[1:4] for f in os.listdir(MBD) if re.fullmatch(r'h\d{3}\.webp',f))     # bản vẽ có bản nét mb/hNNN.webp: khung phóng ảnh mở bản này
 data['tik']=json.load(open('tien-ich-khu.json',encoding='utf8')) if os.path.exists('tien-ich-khu.json') else {}
 for k,z in zones.items(): z['link']=LINK.get(k)
 html=open('template.html',encoding='utf8').read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))

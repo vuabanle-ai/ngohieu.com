@@ -168,9 +168,13 @@ TI = {
         ['Trong nhà (bản vẽ ghi 34 tiện ích, in tên 11 mục)',['Đại sảnh & lễ tân','Sảnh cư dân','Phòng tập Gym','Phòng tập Yoga','Phòng xông hơi','Phòng tiệc Terra Cotta','Phòng Livestream','Sân Golf 3D','Tầng 20: khu trò chơi dân gian','Tầng 20: góc làm việc SkyLab','Tầng 20: vườn thiền chân mây']]],
 }
 
-# Ô nhãn căn có 2 cặp diện tích (dòng A, dòng B): chú thích in trên chính bản vẽ từng toà ghi A, B áp dụng cho tầng nào.
-# Chỉ khai toà đã đọc rõ chú thích và ô nhãn có đủ 4 dòng (A tim/TT, B tim/TT). S1.08, S1.09 có chú thích A tầng 2–10, B tầng 11–26
-# nhưng ô nhãn chỉ in một cặp số; S1.03, S1.07, S1.11 và Sapphire 2 chỉ in một cặp: không khai.
-AB = {'S1.05':[[3,10],[11,27]],'S1.06':[[3,10],[11,27]],'S1.12':[[3,10],[11,27]],'S1.10':[[2,10],[11,27]]}
-# toà có ô nhãn chỉ in một cặp số, cột trái ghi cả A và B (diện tích như nhau ở mọi tầng): nhan_san.py giữ nguyên các ô này
-AB_MOT = {'S1.06','S1.10'}
+# Ô nhãn căn có 2 cặp diện tích (dòng A, dòng B): chú thích "A: Diện tích tầng x - y, B: Diện tích tầng …" in trên chính bản vẽ
+# từng toà ghi A, B áp dụng cho tầng nào. Đọc lại 02/01/2027 trên ảnh nét (mb/hNNN.webp), ĐỦ 27 toà Sapphire 1, 2 (anh Hiếu báo
+# S2.19 chưa cắt theo tầng): 14 toà dưới đây có chú thích A, B; 13 toà còn lại (S1.03, S1.07, S1.11, S2.01, S2.03, S2.06 – S2.10,
+# S2.15 – S2.17) bản vẽ chỉ ghi một khoảng tầng, ô nhãn một cặp số. Khoảng tầng chung của bản vẽ: op_san.DH_S.
+# Khu khác (Zenpark, Pavilion, Masteri, Zurich, Beverly, London, Paris) ô nhãn chỉ in một cặp số.
+AB = {'S1.01':[[3,10],[11,27]],'S1.02':[[3,10],[11,27]],'S1.05':[[3,10],[11,27]],'S1.06':[[3,10],[11,27]],'S1.08':[[2,10],[11,26]],
+      'S1.09':[[2,10],[11,26]],'S1.10':[[2,10],[11,27]],'S1.12':[[3,10],[11,27]],
+      'S2.02':[[2,10],[11,27]],'S2.05':[[2,10],[11,26]],'S2.11':[[3,10],[11,26]],'S2.12':[[3,10],[11,26]],'S2.18':[[3,10],[11,26]],'S2.19':[[3,10],[11,26]]}
+# Ô nhãn chỉ in một cặp số, cột trái ghi cả A và B (diện tích như nhau ở mọi tầng): nhan_san.py giữ nguyên các ô này và đếm
+# vào nhan-san.json (mot); dung.py dựa vào đó để ghi chú trên thanh tên toà.

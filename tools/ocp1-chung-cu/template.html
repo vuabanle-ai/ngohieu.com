@@ -417,7 +417,7 @@ function veTg(){
 }
 // mở tầng: quay camera theo chiều bản vẽ để chữ trong ô nhãn đọc xuôi (sa-ban-cc.js đọc mảng GOC3 mỗi lần bay); thoát thì về góc chung
 // ô nhãn có 2 cặp diện tích: nói rõ tầng đang xem đọc dòng A hay dòng B (theo chú thích in trên bản vẽ của toà)
-function abGhi(t,f){if(!t.ab)return '';const i=t.ab.findIndex(r=>f>=r[0]&&f<=r[1]),ten=r=>'tầng '+r[0]+'–'+r[1];return i<0?' · ô nhãn: dòng A = '+ten(t.ab[0])+', dòng B = '+ten(t.ab[1]):' · diện tích '+ten(t.ab[i])+' (dòng '+'AB'[i]+' bản vẽ'+(t.ab1?'; ô ghi cả A, B: mọi tầng như nhau':'')+')'}
+function abGhi(t,f){if(!t.ab)return '';const i=t.ab.findIndex(r=>f>=r[0]&&f<=r[1]),ten=r=>'tầng '+r[0]+'–'+r[1];return i<0?' · ô nhãn: dòng A = '+ten(t.ab[0])+', dòng B = '+ten(t.ab[1]):' · diện tích '+ten(t.ab[i])+' (dòng '+'AB'[i]+')'}
 function huong3(g){if(!g){GOC3[0]=GOC0[0];GOC3[2]=GOC0[2];return}const l=Math.hypot(g.m[1],g.m[4])||1,k=Math.hypot(GOC0[0],GOC0[2]);GOC3[0]=g.m[1]/l*k;GOC3[2]=-g.m[4]/l*k}
 function tang3(f){if(!T3||!G3)return;dongThe(1);T3.f=f||null;{const t0=TW[T3.c];huong3(nhom3(t0,T3.f)||t0.o3.g[0])}G3.tang(T3.c,T3.f);veTg();
   if(T3.f&&nhom3(TW[T3.c],T3.f)){const c=T3.c,f0=T3.f;if(innerWidth>700&&!TW[c].cu)setTimeout(()=>{if(T3&&T3.c==c&&T3.f==f0)G3.dk(0,0,.8)},760)}
@@ -437,7 +437,7 @@ $('#tgl').onclick=e=>{const b=e.target.closest('button');if(b)tang3(+b.dataset.f
 $('#tgca').onclick=()=>tang3(null);
 $('#tcx').onclick=()=>{roi3();closePanel()};
 $('#tci').onclick=()=>T3&&showTower(T3.c,1);$('#tcq').onclick=()=>T3&&bang3(T3.c);
-$('#tcb').onclick=()=>{const g=T3&&T3.f&&nhom3(TW[T3.c],T3.f);if(g){$('#lbi').src=g.a;$('#lb').classList.remove('big');$('#lb').classList.add('open')}};
+$('#tcb').onclick=()=>{const g=T3&&T3.f&&nhom3(TW[T3.c],T3.f);if(g){$('#lbi').src=hdA(g.a);$('#lb').classList.remove('big');$('#lb').classList.add('open')}};
 function setMode(m){
   if(m!='3d')tu3=0;mode=m=='3d'?'3d':'2d';if(mode!='3d'&&T3){roi3(1);if(G3)G3.tang(null)}document.body.classList.toggle('m3',mode=='3d');$('#g3').hidden=mode!='3d';$('#note2').hidden=mode=='3d';$('#note3').hidden=mode!='3d';
   document.querySelectorAll('#mode button').forEach(b=>{const on=b.dataset.m==mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -459,7 +459,8 @@ function cap(u){let n=decodeURIComponent(u.split('/').pop()).replace(/\.(jpg|web
   m=n.match(/mat-bang-tang-([\d-]+?)-toa/);if(m){const a=m[1].split('-');return 'Mặt bằng tầng '+(a.length>4?a[0]+'…'+a[a.length-1]+' ('+(a.length)+' tầng)':a.length==2?a.join('–'):a.length==4?a[0]+'–'+a[1]+', '+a[2]+'–'+a[3]:a.join(', '))}
   if(/tien-ich/.test(n))return 'Mặt bằng tiện ích';if(/phan-khu|tong-the/.test(n))return 'Mặt bằng tổng thể khu';
   return 'Mặt bằng tầng điển hình'}
-const fig=(u,c)=>`<figure><img loading="lazy" src="${esc(u)}" alt="${esc(c||cap(u))}" data-u="${esc(u)}"><figcaption><b>${esc(c||cap(u))}</b><span>Bấm để phóng to</span></figcaption></figure>`;
+const HDS=new Set(D.hd||[]),hdA=u=>{const m=/^mb\/m(\d{3})\.webp/.exec(u||'');return m&&HDS.has(m[1])?'mb/h'+m[1]+'.webp':u};   // bản vẽ nét (cỡ gốc) để phóng to
+const fig=(u,c)=>`<figure><img loading="lazy" src="${esc(u)}" alt="${esc(c||cap(u))}" data-u="${esc(hdA(u))}"><figcaption><b>${esc(c||cap(u))}</b><span>Bấm để phóng to</span></figcaption></figure>`;
 function open(color,title,sub,html){BH=null;$('#psw').style.background=color;$('#pt').textContent=title;$('#ps').textContent=sub;const b=$('#pb');b.innerHTML=html;b.scrollTop=0;$('#panel').classList.add('open')}
 function mark(zone,code){
   svg.classList.add('dim');
