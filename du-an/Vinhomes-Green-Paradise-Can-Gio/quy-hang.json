@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "15:05 01/01/2027",
+"updated": "23:38 01/01/2027",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -16,7 +16,6 @@
 "Newgen",
 "Novasky",
 "Phúc Lộc",
-"QCBest",
 "QHomes",
 "QLG",
 "STH",
@@ -201,7 +200,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -221,7 +219,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -230,7 +227,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -245,7 +241,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -261,7 +256,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -294,7 +288,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -303,7 +296,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -312,7 +304,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -321,7 +312,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -330,7 +320,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -345,7 +334,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -354,7 +342,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -375,7 +362,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -384,7 +370,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -393,7 +378,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -409,7 +393,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -419,7 +402,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "QLG",
 "SVH",
 "VSL",
@@ -469,7 +451,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -478,7 +459,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -487,7 +467,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -496,7 +475,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -505,7 +483,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -514,7 +491,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -524,7 +500,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -566,7 +541,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -576,7 +550,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -619,7 +592,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "80.0",
@@ -631,7 +603,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -673,7 +644,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -682,7 +652,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -692,7 +661,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Việt Á Land"
@@ -731,7 +699,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -740,7 +707,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -750,7 +716,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -765,7 +730,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -780,7 +744,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -795,7 +758,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -810,7 +772,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -825,7 +786,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -839,7 +799,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -849,7 +808,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -864,7 +822,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -878,7 +835,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -887,7 +843,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -897,7 +852,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -912,7 +866,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "ĐL",
@@ -926,7 +879,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -935,7 +887,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -944,7 +895,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -953,7 +903,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -962,7 +911,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -971,7 +919,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -980,7 +927,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -989,7 +935,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -999,7 +944,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -1013,7 +957,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1023,7 +966,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -1037,7 +979,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1046,7 +987,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1055,7 +995,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1064,7 +1003,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1073,7 +1011,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1082,7 +1019,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1091,7 +1027,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1100,7 +1035,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1109,7 +1043,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1118,7 +1051,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1128,7 +1060,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -1137,7 +1068,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1146,7 +1076,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1155,7 +1084,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1164,7 +1092,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1174,7 +1101,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -1183,7 +1109,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1192,7 +1117,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1201,7 +1125,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1210,7 +1133,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -1225,7 +1147,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -1240,7 +1161,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "75.0",
@@ -1260,7 +1180,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "loai": "Danh Thủ-VPB",
@@ -1272,7 +1191,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1281,7 +1199,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1292,7 +1209,6 @@
 "Mayhomes",
 "Newgen",
 "Novasky",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -1340,7 +1256,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1350,7 +1265,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -1392,7 +1306,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1401,7 +1314,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1410,7 +1322,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1419,7 +1330,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1428,7 +1338,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1437,7 +1346,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1446,7 +1354,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1456,7 +1363,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -1498,7 +1404,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -1526,7 +1431,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1534,7 +1438,6 @@
 "src": [
 "HD Homes",
 "Mayhomes",
-"QCBest",
 "Việt Á Land"
 ],
 "loai": "LK",
@@ -1548,7 +1451,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1557,7 +1459,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1566,7 +1467,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1575,7 +1475,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1584,7 +1483,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1594,7 +1492,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -1608,7 +1505,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1617,7 +1513,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1626,7 +1521,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1635,7 +1529,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1644,7 +1537,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1653,7 +1545,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1662,7 +1553,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1671,7 +1561,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1680,7 +1569,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1689,7 +1577,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1698,7 +1585,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1707,7 +1593,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1716,7 +1601,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1725,7 +1609,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1734,7 +1617,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1743,7 +1625,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1752,7 +1633,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1761,7 +1641,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1770,7 +1649,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1779,7 +1657,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1788,7 +1665,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1797,7 +1673,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1806,7 +1681,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1815,7 +1689,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -1835,7 +1708,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1844,7 +1716,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -1855,8 +1726,8 @@
 "huong": "Newland-VPB",
 "gia": 16447990045,
 "bg": {
-"tts": 14730604558,
-"vay": 16542434421
+"tts": 14654673620,
+"vay": 16467809421
 },
 "quy": "Độc quyền MICC",
 "offers": [
@@ -1877,7 +1748,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1886,7 +1756,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1895,7 +1764,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1905,7 +1773,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "90.0",
@@ -1916,7 +1783,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1926,7 +1792,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "135.0",
@@ -1937,7 +1802,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1946,7 +1810,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1955,7 +1818,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1964,7 +1826,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -1973,7 +1834,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -1993,7 +1853,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2002,7 +1861,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2011,7 +1869,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2020,7 +1877,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2029,7 +1885,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2038,7 +1893,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -2053,7 +1907,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2062,7 +1915,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2071,7 +1923,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2080,7 +1931,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2089,7 +1939,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2098,7 +1947,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2107,7 +1955,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2116,7 +1963,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2125,7 +1971,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2134,7 +1979,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2143,7 +1987,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2152,7 +1995,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2161,7 +2003,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2170,7 +2011,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2179,7 +2019,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2188,7 +2027,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2197,7 +2035,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2206,7 +2043,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2215,7 +2051,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2224,7 +2059,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2233,7 +2067,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2242,7 +2075,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2251,7 +2083,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -2279,7 +2110,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2289,7 +2119,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -2298,7 +2127,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -2326,7 +2154,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2336,7 +2163,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -2358,7 +2184,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -2372,7 +2197,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2381,7 +2205,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2390,7 +2213,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -2418,7 +2240,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2427,7 +2248,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -2455,7 +2275,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2464,7 +2283,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2473,7 +2291,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2482,7 +2299,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "112.5",
@@ -2495,7 +2311,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2504,7 +2319,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2513,7 +2327,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2522,7 +2335,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2531,7 +2343,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2540,7 +2351,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2549,7 +2359,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2558,7 +2367,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2568,7 +2376,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -2610,7 +2417,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2619,7 +2425,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2628,7 +2433,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2637,7 +2441,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2646,7 +2449,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2655,7 +2457,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2665,7 +2466,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -2679,7 +2479,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2688,7 +2487,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2697,7 +2495,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2706,7 +2503,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -2721,7 +2517,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -2742,7 +2537,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2751,7 +2545,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2760,7 +2553,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2769,7 +2561,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2778,7 +2569,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2788,7 +2578,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -2802,7 +2591,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2811,7 +2599,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2820,7 +2607,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2829,7 +2615,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2838,7 +2623,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2847,7 +2631,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2856,7 +2639,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -2884,7 +2666,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2893,7 +2674,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2902,7 +2682,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2911,7 +2690,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -2939,7 +2717,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2948,7 +2725,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2957,7 +2733,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -2985,7 +2760,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -2994,7 +2768,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3004,7 +2777,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -3018,7 +2790,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3027,7 +2798,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3036,7 +2806,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3045,7 +2814,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3054,7 +2822,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3063,7 +2830,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3072,7 +2838,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3081,7 +2846,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3090,7 +2854,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3099,7 +2862,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3108,7 +2870,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3117,7 +2878,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3128,7 +2888,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -3142,7 +2901,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3151,7 +2909,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3160,7 +2917,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -3174,7 +2930,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS",
 "Việt Á Land",
@@ -3208,7 +2963,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VNX"
 ],
@@ -3216,14 +2970,13 @@
 "dt": "80.0",
 "dtxd": "279.4",
 "tcbg": "Thô có thang",
-"gia": 17431123166
+"gia": 17518084585
 },
 "SX8-07": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -3244,7 +2997,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VNX"
 ],
@@ -3252,14 +3004,13 @@
 "dt": "80.0",
 "dtxd": "279.4",
 "tcbg": "Thô có thang",
-"gia": 17537992092
+"gia": 17625485208
 },
 "SX8-11": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3268,7 +3019,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3277,7 +3027,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3286,7 +3035,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -3306,7 +3054,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -3322,7 +3069,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -3337,7 +3083,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3346,7 +3091,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3355,7 +3099,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -3370,7 +3113,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "120.0",
@@ -3389,7 +3131,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3398,7 +3139,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -3413,7 +3153,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VNX"
 ],
@@ -3421,14 +3160,13 @@
 "dt": "80.0",
 "dtxd": "270.1",
 "tcbg": "Thô có thang",
-"gia": 17332373866
+"gia": 17418843549
 },
 "SX8-37": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3437,7 +3175,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -3452,7 +3189,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -3466,7 +3202,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3475,7 +3210,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -3495,7 +3229,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3504,7 +3237,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -3520,7 +3252,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL",
 "Đất Việt"
@@ -3569,7 +3300,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3578,7 +3308,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3587,7 +3316,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -3602,7 +3330,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3611,7 +3338,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -3631,7 +3357,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3640,7 +3365,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3650,7 +3374,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -3666,7 +3389,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -3675,7 +3397,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3684,7 +3405,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3693,7 +3413,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3702,7 +3421,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3711,7 +3429,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -3744,7 +3461,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3754,7 +3470,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -3763,7 +3478,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3772,7 +3486,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -3787,7 +3500,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -3796,7 +3508,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -4149,7 +3860,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -4166,7 +3876,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -4183,7 +3892,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -4200,7 +3908,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "100.0",
@@ -4220,7 +3927,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -4237,7 +3943,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -4254,7 +3959,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -4584,19 +4288,9 @@
 "TL-1190": {
 "src": [
 "HD Homes",
-"QCBest",
 "SVH"
 ],
-"loai": "Hoàn thiện Tầng 1",
-"dt": "100.0",
-"dtxd": "353.3",
-"tcbg": "LK",
-"gia": 25094659314,
-"bg": {
-"tttd": 20925000000,
-"tts": 19359000000,
-"vay": 25889000000
-}
+"tcbg": "14/09/2026"
 },
 "TL-1192": {
 "src": [
@@ -4698,8 +4392,8 @@
 "tcbg": "Hoàn thiện Tầng 1",
 "gia": 25309531414,
 "bg": {
-"tts": 22727607242,
-"vay": 25518916860
+"tts": 22651294742,
+"vay": 25443916860
 },
 "quy": "Độc quyền MICC"
 },
@@ -5212,7 +4906,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5226,7 +4919,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5235,8 +4927,8 @@
 "tcbg": "Thô không thang",
 "gia": 15299525937,
 "bg": {
-"tts": 13742668984,
-"vay": 15388251682
+"tts": 13666356484,
+"vay": 15305751682
 },
 "quy": "Độc quyền MICC"
 },
@@ -5246,7 +4938,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5260,7 +4951,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5269,8 +4959,8 @@
 "tcbg": "Thô không thang",
 "gia": 15299525937,
 "bg": {
-"tts": 13742668984,
-"vay": 15388251682
+"tts": 13666356484,
+"vay": 15305751682
 },
 "quy": "Độc quyền MICC"
 },
@@ -5280,7 +4970,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -5296,7 +4985,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5317,7 +5005,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5331,7 +5018,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5345,7 +5031,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5359,7 +5044,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -5393,7 +5077,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land",
 "Đất Việt"
@@ -5429,7 +5112,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -5451,7 +5133,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5465,7 +5146,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5479,7 +5159,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -5501,7 +5180,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -5522,7 +5200,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5536,7 +5213,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5550,7 +5226,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -5571,7 +5246,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -5594,7 +5268,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5609,7 +5282,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -5626,7 +5298,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -5654,7 +5325,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5668,7 +5338,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -5684,7 +5353,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5698,7 +5366,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5712,7 +5379,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5726,7 +5392,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5740,7 +5405,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -5757,7 +5421,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5785,7 +5448,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5826,7 +5488,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5840,7 +5501,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5854,7 +5514,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5868,19 +5527,12 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
-"loai": "Thô không thang",
+"loai": "LK",
 "dt": "75.0",
 "dtxd": "233.0",
-"tcbg": "LK",
-"gia": 15209092076,
-"bg": {
-"tttd": 15126000000,
-"tts": 13988000000,
-"vay": 15657000000
-}
+"tcbg": "Thô (không thang)"
 },
 "TL-917": {
 "src": [
@@ -5888,7 +5540,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5902,7 +5553,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -5930,7 +5580,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -7115,7 +6764,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -7136,7 +6784,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7146,7 +6793,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -7161,7 +6807,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7171,7 +6816,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7180,7 +6824,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7190,7 +6833,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7199,7 +6841,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7209,7 +6850,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7218,7 +6858,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "100,1",
@@ -7237,7 +6876,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7247,7 +6885,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -7280,7 +6917,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -7301,7 +6937,6 @@
 "MICC",
 "Mayhomes",
 "Novasky",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -7320,7 +6955,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -7340,7 +6974,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7349,7 +6982,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7359,7 +6991,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -7374,7 +7005,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7384,7 +7014,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -7399,7 +7028,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -7419,7 +7047,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -7447,7 +7074,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7457,7 +7083,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "133.6",
@@ -7471,7 +7096,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "loai": "HĐMB-VPB",
@@ -7483,7 +7107,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7493,7 +7116,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -7508,26 +7130,15 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
-"loai": "Thô không thang",
-"dt": "100.0",
-"dtxd": "321.7",
-"tcbg": "LK",
-"gia": 19332549635,
-"bg": {
-"tttd": 19153000000,
-"tts": 17720000000,
-"vay": 19825000000
-}
+"tcbg": "14/09/2026"
 },
 "VT-134": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7537,7 +7148,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7547,7 +7157,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7557,7 +7166,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -7577,7 +7185,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7587,7 +7194,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7597,7 +7203,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7607,7 +7212,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7617,7 +7221,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7627,7 +7230,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7636,7 +7238,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7646,7 +7247,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7656,7 +7256,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7666,7 +7265,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7676,7 +7274,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -7691,7 +7288,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7701,7 +7297,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7711,7 +7306,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7722,7 +7316,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7733,7 +7326,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7744,7 +7336,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7754,7 +7345,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7763,7 +7353,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7773,7 +7362,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7783,7 +7371,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7793,7 +7380,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7803,7 +7389,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7813,7 +7398,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7823,7 +7407,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7833,7 +7416,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7843,7 +7425,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7853,7 +7434,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7863,7 +7443,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7874,7 +7453,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -7890,7 +7468,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7900,7 +7477,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7910,7 +7486,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7920,7 +7495,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7930,7 +7504,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7940,7 +7513,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7950,7 +7522,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7960,7 +7531,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7970,7 +7540,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -7980,7 +7549,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -7989,7 +7557,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -8022,7 +7589,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8032,19 +7598,11 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
-"loai": "Thô có thang",
-"dt": "100.0",
-"dtxd": "335.0",
-"tcbg": "LK",
-"gia": 17223546002,
-"bg": {
-"tttd": 17055000000,
-"tts": 15778000000,
-"vay": 17654000000
-}
+"loai": "Danh Thủ-VPB",
+"dtxd": "15,014,120,237",
+"tcbg": "100.0"
 },
 "VT-218": {
 "src": [
@@ -8052,7 +7610,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ],
 "loai": "Danh Thủ-VPB",
@@ -8064,7 +7621,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8074,7 +7630,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8083,7 +7638,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8092,7 +7646,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8101,7 +7654,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8110,7 +7662,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8119,7 +7670,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8128,7 +7678,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8138,7 +7687,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -8159,7 +7707,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8170,7 +7717,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "80.2",
@@ -8181,7 +7727,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -8196,7 +7741,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8205,7 +7749,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8214,7 +7757,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8223,7 +7765,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8233,7 +7774,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -8243,7 +7783,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -8252,7 +7791,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8261,7 +7799,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8271,7 +7808,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8280,7 +7816,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8289,7 +7824,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8298,7 +7832,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -8312,7 +7845,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -8326,7 +7858,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8336,7 +7867,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8346,7 +7876,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8356,7 +7885,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8366,7 +7894,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8376,7 +7903,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8386,7 +7912,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8396,7 +7921,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8406,7 +7930,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8416,7 +7939,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -8430,7 +7952,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -8444,7 +7965,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8454,7 +7974,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8464,7 +7983,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8474,7 +7992,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8484,7 +8001,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -8498,7 +8014,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -8512,7 +8027,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8522,7 +8036,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8532,7 +8045,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8542,7 +8054,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8552,7 +8063,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "100.0",
@@ -8571,7 +8081,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8581,7 +8090,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8591,7 +8099,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8601,7 +8108,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8611,7 +8117,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8621,7 +8126,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8631,7 +8135,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8641,7 +8144,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -8656,7 +8158,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "tcbg": "14/09/2026"
@@ -8666,7 +8167,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -8687,7 +8187,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -8720,7 +8219,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "QLG",
 "SVH",
 "Việt Á Land"
@@ -8956,7 +8454,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -8983,7 +8480,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -8999,7 +8495,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9015,7 +8510,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -9042,7 +8536,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -9064,7 +8557,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -9091,7 +8583,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -9118,7 +8609,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9134,7 +8624,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9150,7 +8639,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9166,7 +8654,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VNX"
 ],
@@ -9174,7 +8661,7 @@
 "dt": "245.6",
 "dtxd": "410.7",
 "tcbg": "Thô có thang",
-"gia": 31113922603
+"gia": 31269416790
 },
 "VT39-22": {
 "src": [
@@ -9188,7 +8675,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VNX"
 ],
@@ -9196,7 +8682,7 @@
 "dt": "245.6",
 "dtxd": "410.7",
 "tcbg": "Thô có thang",
-"gia": 31113922603
+"gia": 31269416790
 },
 "VT39-24": {
 "src": [
@@ -9210,7 +8696,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9226,7 +8711,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9242,7 +8726,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9258,7 +8741,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9274,7 +8756,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9290,7 +8771,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9306,7 +8786,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9322,7 +8801,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9338,7 +8816,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9424,7 +8901,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9433,7 +8909,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9442,7 +8917,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9451,7 +8925,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9460,7 +8933,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9469,7 +8941,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9478,7 +8949,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9487,7 +8957,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9496,7 +8965,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9505,7 +8973,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9514,7 +8981,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9523,7 +8989,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9532,7 +8997,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9541,7 +9005,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9550,7 +9013,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9559,7 +9021,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9568,7 +9029,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9577,7 +9037,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9586,7 +9045,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9595,7 +9053,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9604,7 +9061,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9613,7 +9069,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9622,7 +9077,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9631,7 +9085,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9640,7 +9093,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9649,7 +9101,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9658,7 +9109,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9667,7 +9117,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9676,7 +9125,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9685,7 +9133,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9694,7 +9141,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9703,7 +9149,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9712,7 +9157,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9721,7 +9165,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9730,7 +9173,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9739,7 +9181,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9748,7 +9189,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9757,7 +9197,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9766,7 +9205,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9775,7 +9213,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9784,7 +9221,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9793,7 +9229,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9802,7 +9237,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9811,7 +9245,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9820,7 +9253,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9829,7 +9261,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9838,7 +9269,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9847,7 +9277,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9856,7 +9285,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9865,7 +9293,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9875,7 +9302,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "80.0",
@@ -9886,7 +9312,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9895,7 +9320,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9904,7 +9328,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9913,7 +9336,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9922,7 +9344,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9931,7 +9352,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9940,7 +9360,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9949,7 +9368,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9958,7 +9376,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9967,7 +9384,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9976,7 +9392,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9985,7 +9400,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -9994,7 +9408,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10003,7 +9416,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10012,7 +9424,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10021,7 +9432,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10030,7 +9440,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10039,7 +9448,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10048,7 +9456,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10057,7 +9464,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10066,7 +9472,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10075,7 +9480,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10084,7 +9488,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10093,7 +9496,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10102,7 +9504,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10111,7 +9512,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10120,7 +9520,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10129,7 +9528,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10138,7 +9536,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10147,7 +9544,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10156,7 +9552,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10165,7 +9560,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10174,7 +9568,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10183,7 +9576,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10192,7 +9584,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10201,7 +9592,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10211,7 +9601,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -10226,7 +9615,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10235,7 +9623,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10244,7 +9631,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -10259,7 +9645,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -10279,7 +9664,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10288,7 +9672,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10297,7 +9680,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10306,7 +9688,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -10321,26 +9702,14 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
-],
-"loai": "Thô có thang",
-"dt": "225.0",
-"dtxd": "376.1",
-"tcbg": "SL",
-"gia": 27065757478,
-"bg": {
-"tttd": 26766000000,
-"tts": 24759000000,
-"vay": 27708000000
-}
+]
 },
 "VT41-106": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10349,7 +9718,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -10369,7 +9737,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10378,7 +9745,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -10398,7 +9764,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10407,7 +9772,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10416,7 +9780,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10425,7 +9788,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -10440,7 +9802,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10449,7 +9810,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10458,7 +9818,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10467,7 +9826,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10476,7 +9834,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10485,7 +9842,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10494,7 +9850,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10503,7 +9858,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10512,7 +9866,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10521,7 +9874,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10530,7 +9882,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10539,7 +9890,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10548,7 +9898,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10557,7 +9906,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10566,7 +9914,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10575,7 +9922,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10584,7 +9930,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10593,7 +9938,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10602,7 +9946,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10611,7 +9954,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10620,7 +9962,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10629,7 +9970,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10638,7 +9978,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10647,7 +9986,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10656,7 +9994,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10665,7 +10002,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10674,7 +10010,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10683,7 +10018,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10692,7 +10026,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10701,7 +10034,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10710,7 +10042,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10719,7 +10050,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10728,7 +10058,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10737,7 +10066,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10746,7 +10074,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10755,7 +10082,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10764,7 +10090,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10773,7 +10098,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10782,7 +10106,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10791,7 +10114,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10800,7 +10122,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10809,7 +10130,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10818,7 +10138,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -10833,7 +10152,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10842,7 +10160,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10851,7 +10168,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10860,7 +10176,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -10881,7 +10196,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10890,7 +10204,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10899,7 +10212,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10908,7 +10220,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10917,7 +10228,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10926,7 +10236,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10935,7 +10244,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10945,7 +10253,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -10954,7 +10261,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10963,7 +10269,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10972,7 +10277,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -10987,7 +10291,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -10996,7 +10299,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11005,7 +10307,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11014,7 +10315,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11023,7 +10323,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11032,7 +10331,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11041,7 +10339,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11050,7 +10347,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11059,7 +10355,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11068,7 +10363,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11077,7 +10371,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11086,7 +10379,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11095,7 +10387,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11104,7 +10395,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11113,7 +10403,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11122,7 +10411,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -11137,7 +10425,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11146,7 +10433,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11155,7 +10441,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11164,7 +10449,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11173,7 +10457,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11183,7 +10466,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -11192,7 +10474,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "234.3",
@@ -11205,7 +10486,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11214,7 +10494,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11223,7 +10502,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11232,7 +10510,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11241,7 +10518,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11250,7 +10526,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11259,7 +10534,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11268,7 +10542,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11277,7 +10550,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11286,7 +10558,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11295,7 +10566,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11304,7 +10574,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11313,7 +10582,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11322,7 +10590,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11331,7 +10598,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11340,7 +10606,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11349,7 +10614,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11358,7 +10622,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11367,7 +10630,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11376,7 +10638,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11385,7 +10646,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11394,7 +10654,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11403,7 +10662,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11412,7 +10670,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11421,7 +10678,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -11436,7 +10692,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11446,7 +10701,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -11455,7 +10709,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -11470,7 +10723,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land",
 "Việt Á Land 2"
@@ -11498,7 +10750,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11507,7 +10758,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VNX"
 ],
@@ -11515,14 +10765,13 @@
 "dt": "234.4",
 "dtxd": "383.3",
 "tcbg": "Thô có thang",
-"gia": 29179247587
+"gia": 29325084606
 },
 "VT41-91": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11532,7 +10781,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -11541,7 +10789,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11550,7 +10797,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -11565,7 +10811,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11575,7 +10820,6 @@
 "MICC",
 "Mayhomes",
 "Minh Minh",
-"QCBest",
 "SVH"
 ]
 },
@@ -11584,7 +10828,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11593,7 +10836,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11602,7 +10844,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11611,7 +10852,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11620,7 +10860,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11629,7 +10868,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11638,7 +10876,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11647,7 +10884,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11656,7 +10892,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11665,7 +10900,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11674,7 +10908,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11683,7 +10916,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11692,7 +10924,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11701,7 +10932,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11710,7 +10940,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11719,7 +10948,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11728,7 +10956,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11737,7 +10964,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11746,7 +10972,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11755,7 +10980,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11764,7 +10988,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11773,7 +10996,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11782,7 +11004,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11791,7 +11012,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11800,7 +11020,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11809,7 +11028,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11818,7 +11036,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11827,7 +11044,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11836,7 +11052,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11845,7 +11060,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11854,7 +11068,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -11869,7 +11082,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11878,7 +11090,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11887,7 +11098,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11896,7 +11106,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11905,7 +11114,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -11915,7 +11123,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -11930,7 +11137,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -11946,7 +11152,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -11960,7 +11165,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -11969,8 +11173,8 @@
 "tcbg": "Thô không thang",
 "gia": 14629825000,
 "bg": {
-"tts": 13122930326,
-"vay": 14695235014
+"tts": 13046617826,
+"vay": 14612735014
 },
 "quy": "Độc quyền MICC"
 },
@@ -11981,7 +11185,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -12137,7 +11340,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12221,7 +11423,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12256,7 +11457,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12277,7 +11477,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -12298,7 +11497,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -12327,7 +11525,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12342,7 +11539,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12358,7 +11554,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12372,7 +11567,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12387,7 +11581,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12402,7 +11595,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12419,7 +11611,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12435,7 +11626,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -12456,7 +11646,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12484,7 +11673,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "QLG",
 "SVH"
 ],
@@ -12508,7 +11696,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12517,8 +11704,8 @@
 "tcbg": "Thô không thang",
 "gia": 14355237487,
 "bg": {
-"tts": 12868835036,
-"vay": 14411084464
+"tts": 12759880150,
+"vay": 14292103036
 },
 "quy": "Độc quyền MICC"
 },
@@ -12535,7 +11722,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS",
 "Việt Á Land"
@@ -12571,7 +11757,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12585,7 +11770,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12599,7 +11783,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12613,7 +11796,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12628,7 +11810,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12642,7 +11823,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12656,7 +11836,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12670,7 +11849,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12684,7 +11862,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12698,7 +11875,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12712,7 +11888,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12726,7 +11901,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12740,7 +11914,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12754,7 +11927,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12770,7 +11942,6 @@
 "Minh Minh",
 "Newgen",
 "Novasky",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -12798,7 +11969,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12807,8 +11977,8 @@
 "tcbg": "Thô không thang",
 "gia": 14319977572,
 "bg": {
-"tts": 12836192650,
-"vay": 14374603036
+"tts": 12792522536,
+"vay": 14328584464
 },
 "quy": "Độc quyền MICC"
 },
@@ -12832,7 +12002,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -12853,7 +12022,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VSL"
 ],
@@ -12875,7 +12043,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -12904,7 +12071,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -12919,7 +12085,6 @@
 "Mayhomes",
 "Minh Minh",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -12935,7 +12100,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -12949,7 +12113,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -12963,7 +12126,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -12978,7 +12140,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -12992,7 +12153,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13014,7 +12174,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13028,7 +12187,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13044,7 +12202,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13058,7 +12215,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13074,7 +12230,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13090,7 +12245,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13104,7 +12258,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13120,7 +12273,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13134,7 +12286,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -13155,7 +12306,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13177,7 +12327,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13211,7 +12360,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -13227,7 +12375,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -13255,7 +12402,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -13276,7 +12422,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13290,7 +12435,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13305,7 +12449,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land",
 "Đất Việt"
@@ -13340,7 +12483,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13354,7 +12496,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13368,7 +12509,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13383,7 +12523,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13397,7 +12536,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13411,7 +12549,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13425,7 +12562,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13440,7 +12576,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -13456,7 +12591,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13470,7 +12604,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13484,7 +12617,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13506,7 +12638,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13520,7 +12651,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "VHS",
 "Đất Việt"
@@ -13554,7 +12684,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13568,7 +12697,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13582,7 +12710,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13591,8 +12718,8 @@
 "tcbg": "Thô không thang",
 "gia": 32474691446,
 "bg": {
-"tts": 29207536136,
-"vay": 32703704828
+"tts": 29055674261,
+"vay": 32539529828
 },
 "quy": "Độc quyền MICC"
 },
@@ -13602,7 +12729,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13616,7 +12742,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13632,7 +12757,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13646,7 +12770,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13660,7 +12783,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13674,7 +12796,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13688,7 +12809,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Việt Á Land",
 "Đất Việt"
@@ -13717,7 +12837,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13739,7 +12858,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13753,7 +12871,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13769,7 +12886,6 @@
 "Mayhomes",
 "Newgen",
 "Novasky",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13789,7 +12905,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13804,7 +12919,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13819,7 +12933,6 @@
 "MICC",
 "Mayhomes",
 "Newgen",
-"QCBest",
 "SVH"
 ],
 "loai": "SL",
@@ -13832,7 +12945,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -13847,7 +12959,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -13856,7 +12967,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -13865,7 +12975,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14126,7 +13235,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14135,7 +13243,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14144,7 +13251,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14153,7 +13259,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -14168,7 +13273,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14177,7 +13281,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14186,7 +13289,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14195,7 +13297,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14204,7 +13305,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -14219,7 +13319,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -14234,7 +13333,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Đất Việt"
 ],
@@ -14249,7 +13347,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -14269,7 +13366,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14278,7 +13374,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -14298,7 +13393,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -14313,7 +13407,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14322,7 +13415,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -14342,7 +13434,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14351,7 +13442,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14360,7 +13450,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14369,7 +13458,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14378,7 +13466,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14387,7 +13474,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14396,7 +13482,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14405,7 +13490,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14414,7 +13498,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14423,7 +13506,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14432,7 +13514,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -14452,7 +13533,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14461,7 +13541,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14470,7 +13549,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14479,7 +13557,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14488,7 +13565,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14497,7 +13573,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VNX"
 ],
@@ -14505,14 +13580,13 @@
 "dt": "484.2",
 "dtxd": "689.1",
 "tcbg": "Thô có thang",
-"gia": 78820868479
+"gia": 79214940295
 },
 "VT57-13": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "Việt Á Land"
 ],
@@ -14527,7 +13601,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14536,7 +13609,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14545,7 +13617,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "484.9",
@@ -14558,7 +13629,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14567,7 +13637,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14576,7 +13645,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14585,7 +13653,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH",
 "VHS"
 ],
@@ -14605,7 +13672,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14614,7 +13680,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14623,7 +13688,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14632,7 +13696,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 },
@@ -14641,7 +13704,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ]
 }
@@ -14686,7 +13748,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "dt": "105.0",
@@ -14827,7 +13888,6 @@
 "HD Homes",
 "MICC",
 "Mayhomes",
-"QCBest",
 "SVH"
 ],
 "loai": "LK",
@@ -14836,8 +13896,8 @@
 "tcbg": "Thô có thang",
 "gia": 14885930587,
 "bg": {
-"tts": 13292467796,
-"vay": 14933225268
+"tts": 13216536859,
+"vay": 14858600268
 },
 "quy": "Độc quyền MICC",
 "why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
