@@ -96,6 +96,20 @@ for (const [gi, g] of data.meta.grounds.entries()) {
   m.position.y = gi * .02; m.renderOrder = -10 + gi * 2; scene.add(m) }
 }
 
+// Mega Grand World (The Venice + K-Town): sơ đồ MICC Group anh Hiếu gửi 02/01/2027, đặt khớp ảnh vệ tinh (Ocean-City/mgw/khung.json)
+{ const MG = { venice: [[1527.71, 3090.29], [2428.18, 2726.61], [2499.83, 2904.47], [1599.36, 3268.14]], ktown: [[1647.45, 3268.7], [2010.18, 3114.77], [2086.47, 3294.76], [1723.75, 3448.69]] };
+  for (const [k, c] of Object.entries(MG)) {
+    const t = new THREE.TextureLoader().load(`/du-an/Ocean-City/mgw/${k}${small ? '-nho' : ''}.webp?v=1`);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(c.flatMap(([x, z]) => [x - W / 2, 0, z - H / 2]), 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); geo.setIndex([0, 2, 1, 0, 3, 2]);
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+    m.position.y = .08; m.renderOrder = -4; scene.add(m);
+  }
+  (data.meta.rzones ||= []).push(['Mega Grand World', 2013, 3088, 980, 730]);
+}
+
 // ---------- ảnh nét cao: tải từng ô 1024px khi phóng to (chỉ vùng đang xem) ----------
 const TILES = [];
 for (const [gi, g] of data.meta.grounds.entries()) {
