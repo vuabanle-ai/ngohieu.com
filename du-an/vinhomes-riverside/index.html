@@ -126,7 +126,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>{v=+String(v||'').replace(/[^\d.]/g,'');if(!v)return'';return v>=1000?(v/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ':v.toLocaleString('vi-VN')+' tr'};
 const KIND={1:'Biệt thự đơn lập',2:'Biệt thự song lập',3:'Biệt thự tứ lập',4:'Liền kề',5:'Nhà vườn',6:'Nhà phố (shophouse)',0:'Biệt thự Riverside'};
-const ST={available:{t:'Còn hàng',c:'#16a34a'},check:{t:'Check hàng',c:'#eab308'},sold:{t:'Đã bán',c:'#9ca3af'}};
+const ST={available:{t:'Còn hàng',c:'#16a34a'},check:{t:'Check hàng',c:'#eab308'},sold:{t:'Đã bán',c:'#9ca3af'},none:{t:'Chưa có trên bảng hàng',c:'#64748b'}};
 const ADMIN=new URLSearchParams(location.search).has('admin');
 let M,units=[],statusF='',sel=null,W=9844,H=9750;
 const view=$('#view');
@@ -159,7 +159,7 @@ function fit(){size();const x0=0,y0=700,x1=W,y1=8560;s=Math.min(vw/(x1-x0),vh/(y
 function zoomAt(f,cx,cy){const ns=Math.max(0.03,Math.min(2,s*f));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;apply()}
 let anim=null;
 /* căn đang chọn sáng, căn khác tối */
-function toiKhac(){const u=sel&&units.find(x=>x.code===sel);if(!u||u.slot<0)return;const [k,cx,cy,w,h,a]=M.slots[u.slot],r=a*Math.PI/180,c=Math.cos(r),d=Math.sin(r);g.save();g.beginPath();g.rect(-W,-H,W*3,H*3);[[-w,-h],[w,-h],[w,h],[-w,h]].forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](cx+(x*c-y*d)/2,cy+(x*d+y*c)/2));g.closePath();g.fillStyle='rgba(10,14,20,.58)';g.fill('evenodd');g.restore()}
+function toiKhac(){const u=sel&&units.find(x=>x.code===sel);if(u&&u.poly){g.save();g.beginPath();g.rect(-W,-H,W*3,H*3);u.poly.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.closePath();g.fillStyle='rgba(10,14,20,.3)';g.fill('evenodd');g.restore();return}if(!u||u.slot<0)return;const [k,cx,cy,w,h,a]=M.slots[u.slot],r=a*Math.PI/180,c=Math.cos(r),d=Math.sin(r);g.save();g.beginPath();g.rect(-W,-H,W*3,H*3);[[-w,-h],[w,-h],[w,h],[-w,h]].forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](cx+(x*c-y*d)/2,cy+(x*d+y*c)/2));g.closePath();g.fillStyle='rgba(10,14,20,.58)';g.fill('evenodd');g.restore()}
 function flyTo(px,py,ns){ns=ns||Math.max(s,0.45);const s0=s,tx0=tx,ty0=ty,t0=performance.now();cancelAnimationFrame(anim);
   const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-(1-k)**3;s=s0+(ns-s0)*e;const cx=vw/2-px*ns,cy=vh/2-py*ns;tx=tx0+(cx-tx0)*e;ty=ty0+(cy-ty0)*e;apply();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 view.addEventListener('wheel',e=>{e.preventDefault();const r=view.getBoundingClientRect();zoomAt(Math.exp(-(e.deltaMode?e.deltaY*33:e.deltaY)*0.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -185,7 +185,7 @@ base=new Image();base.onload=()=>{base.ok=1;req()};base.src='tiles/0_0_0.webp';
 fit();
 
 /* dữ liệu */
-fetch('map.json?v=1').then(r=>r.json()).then(m=>{M=m;W=m.W;H=m.H;
+fetch('map.json?v=2').then(r=>r.json()).then(m=>{M=m;W=m.W;H=m.H;
   m.zones.forEach((z,i)=>{if(!z.c)return;const el=document.createElement('div');el.className='zl';el.style.left=z.c[0]+'px';el.style.top=z.c[1]+'px';
     el.innerHTML=`${esc(z.n)}<small>${esc(z.proj)}</small>`;el.dataset.x=z.c[0];el.dataset.y=z.c[1];
     el.onclick=()=>flyTo(z.c[0],z.c[1],0.24);$('#zl').appendChild(el)});apply();
@@ -196,18 +196,37 @@ function parseCSV(t){const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;
 const stOf=x=>{x=String(x||'').toLowerCase();return x.includes('bán')&&!x.includes('còn')?'sold':x.includes('check')||x.includes('giữ')||x.includes('cọc')?'check':'available'};
 function nearestSlot(x,y){let b=-1,bd=1e18;M.slots.forEach((sl,i)=>{const d=(sl[1]-x)**2+(sl[2]-y)**2;if(d<bd){bd=d;b=i}});return Math.sqrt(bd)<90?b:-1}
 function loadUnits(){fetch('units.csv',{cache:'no-store'}).then(r=>r.text()).then(t=>{
-  const rows=parseCSV(t).filter(r=>r.some(c=>c.trim()));if(!rows.length)return render();
+  const rows=parseCSV(t).filter(r=>r.some(c=>c.trim()));if(!rows.length){ganLo();return render()}
   const Hh=rows[0].map(h=>h.trim().toLowerCase()),col=n=>Hh.findIndex(h=>h.startsWith(n));
   const I={code:col('mã'),st:col('trạng'),type:col('loại'),pk:col('phân'),area:col('dt đất'),size:col('kích'),build:col('dt xây'),gfa:col('tổng'),dir:col('hướng'),price:col('giá'),note:col('ghi'),x:Hh.indexOf('x'),y:Hh.indexOf('y')};
   units=rows.slice(1).map(r=>{const g=k=>I[k]>=0?(r[I[k]]||'').trim():'';const u={code:g('code').toUpperCase(),st:stOf(g('st')),type:g('type'),pk:g('pk'),area:g('area'),size:g('size'),build:g('build'),gfa:g('gfa'),dir:g('dir'),price:g('price'),note:g('note'),x:+g('x'),y:+g('y')};
     u.slot=u.x&&u.y?nearestSlot(u.x,u.y):-1;if(u.slot>=0){const sl=M.slots[u.slot];u.z=sl[6];if(!u.type)u.type=KIND[sl[0]]}return u}).filter(u=>u.code);
-  render();const c=new URLSearchParams(location.search).get('can');if(c){const u=units.find(x=>x.code===c.toUpperCase());if(u)pick(u,true)}
- }).catch(()=>render())}
+  ganLo();render();const c=new URLSearchParams(location.search).get('can');if(c){const u=units.find(x=>x.code===c.toUpperCase());if(u)pick(u,true)}
+ }).catch(()=>{ganLo();render()})}
+/* lô đã có mã, diện tích trên sơ đồ phân lô (map.json lo: mã, DT, loại, phân khu, đa giác) */
+function ganLo(){(M.lo||[]).forEach(([code,dt,k,z,poly])=>{let u=units.find(x=>x.code===code);
+  if(!u){u={code,st:'none',type:KIND[k],pk:M.zones[z]?.n||'',area:String(dt).replace('.',','),size:'',build:'',gfa:'',dir:'',price:'',note:'',slot:-1};units.push(u)}
+  u.poly=poly;u.z=z;u.slot=-2;if(!u.area)u.area=String(dt).replace('.',',');if(!u.type)u.type=KIND[k];
+  let cx=0,cy=0;poly.forEach(p=>{cx+=p[0];cy+=p[1]});u.cx=cx/poly.length;u.cy=cy/poly.length;
+  const e=poly.map((p,i)=>{const q=poly[(i+1)%poly.length];return Math.hypot(q[0]-p[0],q[1]-p[1])});let A=0;poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];A+=p[0]*q[1]-q[0]*p[1]});u.w=2.7*Math.abs(A/2)/e.reduce((x,y)=>x+y,0);
+  let b=0,bi=0;e.forEach((l,i)=>{if(l>b){b=l;bi=i}});const p=poly[bi],q=poly[(bi+1)%poly.length];let a=Math.atan2(q[1]-p[1],q[0]-p[0]);if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;u.a=a})}
+function trongDa(px,py,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)c=!c}return c}
 
 /* vẽ trạng thái lên lô (trên canvas) */
 function drawUnits(){if(!M)return;
   const showTxt=s>=0.12;
-  for(const u of units){if(u.slot<0)continue;const [k,cx,cy,w,h,a]=M.slots[u.slot];
+  for(const u of units){if(!u.poly)continue;const on=sel===u.code;
+    g.beginPath();u.poly.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.closePath();
+    if(u.st!=='none'){g.fillStyle=u.st==='available'?'rgba(22,163,74,.72)':u.st==='check'?'rgba(234,179,8,.8)':'rgba(156,163,175,.85)';g.fill()}
+    g.strokeStyle=on?'#e31b23':'rgba(31,35,41,.75)';g.lineWidth=on?Math.max(4,3/s):Math.max(1.2,1/s);g.stroke();
+    const fs=Math.max(4.5,Math.min(u.w*0.27,13));if(fs*s>=4.5){g.save();g.translate(u.cx,u.cy);g.rotate(u.a);g.textAlign='center';g.textBaseline='middle';
+      const t2=u.area+' m²',pr=u.st!=='sold'&&u.st!=='none'?money(u.price):'';
+      g.font=`800 ${fs}px "Be Vietnam Pro",sans-serif`;const rw=Math.max(g.measureText(u.code).width,g.measureText(t2).width)+fs*.8,rh=fs*(pr?3.6:2.5);
+      g.fillStyle=on?'#e31b23':'rgba(255,255,255,.9)';g.fillRect(-rw/2,-rh/2,rw,rh);
+      if(!on&&(u.st==='available'||u.st==='check'))window.Nhay?.o(cv,g,-rw/2,-rh/2,rw,rh,u.st==='check'?'check':'con',u.code,fs);
+      g.fillStyle=on?'#fff':'#1f2329';const y0=pr?-fs*1.1:-fs*.55;g.fillText(u.code,0,y0);g.font=`600 ${fs*.86}px "Be Vietnam Pro",sans-serif`;g.fillText(t2,0,y0+fs*1.1);
+      if(pr){g.fillStyle=on?'#fff':'#e31b23';g.font=`800 ${fs*.9}px "Be Vietnam Pro",sans-serif`;g.fillText(pr,0,y0+fs*2.2)}g.restore()}}
+  for(const u of units){if(u.slot<0||u.poly)continue;const [k,cx,cy,w,h,a]=M.slots[u.slot];
     g.save();g.translate(cx,cy);g.rotate(a*Math.PI/180);
     g.fillStyle=u.st==='available'?'rgba(22,163,74,.8)':u.st==='check'?'rgba(234,179,8,.88)':'rgba(156,163,175,.92)';
     g.strokeStyle=sel===u.code?'#e31b23':'#fff';g.lineWidth=sel===u.code?Math.max(9,3/s):Math.max(3,1/s);
@@ -219,14 +238,14 @@ function drawUnits(){if(!M)return;
       g.fillStyle='#1f2329';g.font='700 26px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(pr,cx,by)}}
 }
 function draw(){req()}
-function unitAt(px,py){for(const u of units){if(u.slot<0)continue;const [k,cx,cy,w,h,a]=M.slots[u.slot];const r=-a*Math.PI/180,dx=px-cx,dy=py-cy,lx=dx*Math.cos(r)-dy*Math.sin(r),ly=dx*Math.sin(r)+dy*Math.cos(r);if(Math.abs(lx)<=w/2+6&&Math.abs(ly)<=h/2+6)return u}return null}
+function unitAt(px,py){for(const u of units){if(u.poly){if(trongDa(px,py,u.poly))return u;continue}if(u.slot<0)continue;const [k,cx,cy,w,h,a]=M.slots[u.slot];const r=-a*Math.PI/180,dx=px-cx,dy=py-cy,lx=dx*Math.cos(r)-dy*Math.sin(r),ly=dx*Math.sin(r)+dy*Math.cos(r);if(Math.abs(lx)<=w/2+6&&Math.abs(ly)<=h/2+6)return u}return null}
 function visible(){const q=$('#q').value.trim().toUpperCase(),z=$('#fZone').value,t=$('#fType').value;
   return units.filter(u=>(!q||u.code.includes(q))&&(!statusF||u.st===statusF)&&(!t||u.type===t)&&(z===''||u.z===+z))}
 function render(){
   const c=x=>units.filter(u=>u.st===x).length;$('#nA').textContent=c('available');$('#nC').textContent=c('check');$('#nS').textContent=c('sold');
   document.querySelectorAll('.stat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===statusF));
   const v=visible().sort((a,b)=>a.code.localeCompare(b.code,'vi',{numeric:true}));
-  $('#list').innerHTML=v.length?v.map(u=>`<button class="row" type="button" data-c="${esc(u.code)}"><i class="dot" style="--c:${ST[u.st].c}"></i><span><span class="t">${esc(u.code)}</span><br><span class="m">${esc(u.type)}${u.area?' · '+esc(u.area)+' m²':''}${u.slot<0?' · chưa định vị':''}</span></span><span class="p">${u.st==='sold'?'':esc(money(u.price))}</span></button>`).join('')
+  $('#list').innerHTML=v.length?v.map(u=>`<button class="row" type="button" data-c="${esc(u.code)}"><i class="dot" style="--c:${ST[u.st].c}"></i><span><span class="t">${esc(u.code)}</span><br><span class="m">${esc(u.type)}${u.area?' · '+esc(u.area)+' m²':''}${u.slot===-1?' · chưa định vị':''}</span></span><span class="p">${u.st==='sold'||u.st==='none'?'':esc(money(u.price))}</span></button>`).join('')
     :`<div class="empty">${units.length?'Không có căn nào khớp bộ lọc.':'Quỹ căn đang được cập nhật.'}</div>`;
   draw();
 }
@@ -235,12 +254,12 @@ document.querySelectorAll('.stat').forEach(b=>b.onclick=()=>{statusF=statusF===b
 $('#list').onclick=e=>{const r=e.target.closest('.row');if(r)pick(units.find(u=>u.code===r.dataset.c),true)};
 
 function pick(u,fly){if(!u)return;sel=u.code;draw();
-  if(fly&&u.slot>=0){const sl=M.slots[u.slot];flyTo(sl[1]+(0),sl[2],0.6)}
+  if(fly&&u.poly)flyTo(u.cx,u.cy,1.6);else if(fly&&u.slot>=0){const sl=M.slots[u.slot];flyTo(sl[1]+(0),sl[2],0.6)}
   history.replaceState(null,'','?can='+encodeURIComponent(u.code));
   const zn=M.zones[u.z]?.n;
   const c=$('#card');c.innerHTML=`<div class="hd"><div><h2>Lô ${esc(u.code)}</h2><div style="color:var(--mute)">${esc(u.type)}${zn?' · '+esc(zn):''}</div></div><button class="x" type="button" aria-label="Đóng">×</button></div>
    <div class="bd"><span class="badge" style="--c:${ST[u.st].c}">${ST[u.st].t}</span>
-   <dl><dt>DT đất</dt><dd>${u.area?esc(u.area)+' m²':'–'}</dd>${u.size?`<dt>Kích thước</dt><dd>${esc(u.size)}</dd>`:''}<dt>DT xây dựng</dt><dd>${u.build?esc(u.build)+' m²':'–'}</dd><dt>Tổng sàn</dt><dd>${u.gfa?esc(u.gfa)+' m²':'–'}</dd><dt>Hướng</dt><dd>${esc(u.dir||'–')}</dd><dt>Giá TTTĐ</dt><dd>${u.st==='sold'?'–':esc(money(u.price)||'Liên hệ')}</dd>
+   <dl><dt>DT đất</dt><dd>${u.area?esc(u.area)+' m²':'–'}</dd>${u.size?`<dt>Kích thước</dt><dd>${esc(u.size)}</dd>`:''}<dt>DT xây dựng</dt><dd>${u.build?esc(u.build)+' m²':'–'}</dd><dt>Tổng sàn</dt><dd>${u.gfa?esc(u.gfa)+' m²':'–'}</dd><dt>Hướng</dt><dd>${esc(u.dir||'–')}</dd><dt>Giá TTTĐ</dt><dd>${u.st==='sold'?'–':u.st==='none'?'Chưa có trên bảng hàng':esc(money(u.price)||'Liên hệ')}</dd>
    ${u.note?`<dt>Ghi chú</dt><dd style="grid-column:1/-1;text-align:left;font-weight:400">${esc(u.note)}</dd>`:''}</dl>
    <div style="margin-top:12px"><button class="btn" id="cp" type="button">Sao chép link căn</button> <span id="cpm" style="color:var(--mute);font-size:12px"></span></div></div>`;
   c.style.display='block';c.querySelector('.x').onclick=()=>{c.style.display='none';sel=null;draw();history.replaceState(null,'',location.pathname)};
