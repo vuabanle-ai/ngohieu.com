@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "17:33 31/12/2026",
+ "updated": "14:20 01/01/2027",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -170,6 +170,20 @@
      "gia": null
     }
    ]
+  },
+  "DLTH-57": {
+   "src": "ATDHOMES",
+   "loai": "Shophouse",
+   "dt": 108.0,
+   "dtxd": 417.9,
+   "tcbg": "Xây thô",
+   "gia": 14585294119,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 14585294119,
+    "chua_vat": 13507697359,
+    "vat": 1077596760
+   }
   },
   "DLTH-59": {
    "src": "VICTORY",
@@ -484,10 +498,49 @@
    "loai": "Liền kề",
    "dt": 75.0
   },
+  "HT10-11": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 75.0,
+   "tcbg": "Giãn xây",
+   "huong": "TB",
+   "dtxd": 298.3,
+   "gia": 8365000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8365000000
+   }
+  },
   "HT10-25": {
    "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 75.0
+  },
+  "HT11-10": {
+   "src": "ATDHOMES",
+   "loai": "Liền kề",
+   "dt": 75.0,
+   "dtxd": 300.2,
+   "gia": 8644967453,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8644967453,
+    "chua_vat": 8031519007,
+    "vat": 613448446
+   }
+  },
+  "HT11-12": {
+   "src": "ATDHOMES",
+   "loai": "Liền kề",
+   "dt": 75.0,
+   "dtxd": 300.2,
+   "gia": 8644967453,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8644967453,
+    "chua_vat": 8031519007,
+    "vat": 613448446
+   }
   },
   "HT11-16": {
    "src": "PHUGIA",
@@ -592,6 +645,20 @@
      "gia": null
     }
    ]
+  },
+  "HT2-21": {
+   "src": "ATDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "gia": 6908935818,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6908935818,
+    "chua_vat": 6418816893,
+    "vat": 490118925
+   }
   },
   "HT2-23": {
    "src": "VICTORY",
@@ -1256,7 +1323,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6992435734
-   }
+   },
+   "offers": [
+    {
+     "src": "METRO",
+     "gia": 6992435734
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 6992435734
+    }
+   ]
   },
   "HT3-22": {
    "src": "METRO",
@@ -1269,7 +1346,17 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6992435734
-   }
+   },
+   "offers": [
+    {
+     "src": "METRO",
+     "gia": 6992435734
+    },
+    {
+     "src": "ATDHOMES",
+     "gia": 6992435734
+    }
+   ]
   },
   "HT3-25": {
    "src": "PHUGIA",
@@ -1525,22 +1612,11 @@
    ]
   },
   "HT3-60": {
-   "src": "MAYHOMES",
+   "src": "PHUGIA",
    "loai": "Liền kề",
    "dt": 60.0,
    "dtxd": 243.9,
-   "tcbg": "Xây thô",
-   "huong": "ĐN",
-   "offers": [
-    {
-     "src": "MAYHOMES",
-     "gia": null
-    },
-    {
-     "src": "PHUGIA",
-     "gia": null
-    }
-   ]
+   "tcbg": "Xây thô"
   },
   "HT3-66": {
    "src": "ATDHOMES",
@@ -1555,6 +1631,22 @@
     "chua_vat": 6494725907,
     "vat": 497709827
    }
+  },
+  "HT3-71": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "TB"
+  },
+  "HT3-84": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 233.7,
+   "tcbg": "Xây thô",
+   "huong": "ĐN"
   },
   "HT3-90": {
    "src": "VHS",
@@ -2679,6 +2771,20 @@
     "tttd": 8952821790
    }
   },
+  "TD4-32": {
+   "src": "ATDHOMES",
+   "loai": "Shophouse",
+   "dt": 74.0,
+   "dtxd": 293.6,
+   "tcbg": "Giãn xây",
+   "gia": 8927075983,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 8927075983,
+    "chua_vat": 8285681871,
+    "vat": 641394112
+   }
+  },
   "TD4-34": {
    "src": "PHUGIA",
    "loai": "Shophouse",
@@ -2724,6 +2830,19 @@
    "dtxd": 231.8,
    "tcbg": "Giãn xây"
   },
+  "TD5-09": {
+   "src": "MAYHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 231.8,
+   "tcbg": "Giãn xây",
+   "huong": "Bắc",
+   "gia": 6569000000,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6569000000
+   }
+  },
   "TD5-10": {
    "src": "PHUGIA",
    "loai": "Liền kề",
@@ -2768,6 +2887,20 @@
    "tcbg": "Giãn xây",
    "huong": "Nam"
   },
+  "TD5-24": {
+   "src": "ATDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6726982028,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6726982028,
+    "chua_vat": 6253404356,
+    "vat": 473577672
+   }
+  },
   "TD5-27": {
    "src": "METRO",
    "loai": "Liền kề",
@@ -2779,6 +2912,20 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 6556753153
+   }
+  },
+  "TD5-35": {
+   "src": "ATDHOMES",
+   "loai": "Liền kề",
+   "dt": 60.0,
+   "dtxd": 236.5,
+   "tcbg": "Giãn xây",
+   "gia": 6601732153,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 6601732153,
+    "chua_vat": 6139540834,
+    "vat": 462191319
    }
   },
   "TD5-55": {
@@ -3893,20 +4040,6 @@
     }
    ]
   },
-  "HT10-11": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 75.0,
-   "dtxd": 298.3,
-   "tcbg": "Giãn xây",
-   "gia": 8365847215,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 8365847215
-   },
-   "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
   "HT11-04": {
    "src": "MAYHOMES",
    "loai": "Liền kề",
@@ -3919,15 +4052,6 @@
     "tttd": 8887721691
    },
    "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
-  "HT11-12": {
-   "src": "METALAND",
-   "loai": "Liền kề",
-   "dt": 75.0,
-   "dtxd": 300.2,
-   "tcbg": "Xây thô",
-   "since": "29/12/2026",
    "why": "không còn trên bảng hàng đại lý"
   },
   "HT2-08": {
@@ -4049,6 +4173,20 @@
     "vat": 660321489
    }
   },
+  "HT6-03": {
+   "src": "ATDHOMES",
+   "loai": "Liền kề",
+   "dt": 96.0,
+   "dtxd": 387.6,
+   "tcbg": "Xây thô",
+   "gia": 11315503695,
+   "chua_kpbt": true,
+   "bg": {
+    "tttd": 11315503695,
+    "chua_vat": 10507567380,
+    "vat": 807936315
+   }
+  },
   "HT6-10": {
    "src": "MAYHOMES",
    "loai": "Liền kề",
@@ -4131,6 +4269,7 @@
    "loai": "Shophouse",
    "dt": 96.0,
    "tcbg": "Giãn xây",
+   "dtxd": 254.0,
    "gia": 10370951360,
    "chua_kpbt": true,
    "bg": {
@@ -4171,20 +4310,6 @@
    "chua_kpbt": true,
    "bg": {
     "tttd": 8966219790
-   },
-   "since": "26/12/2026",
-   "why": "không còn trên bảng hàng đại lý"
-  },
-  "TD5-09": {
-   "src": "MAYHOMES",
-   "loai": "Liền kề",
-   "dt": 60.0,
-   "dtxd": 231.8,
-   "tcbg": "Giãn xây",
-   "gia": 6569278141,
-   "chua_kpbt": true,
-   "bg": {
-    "tttd": 6569278141
    },
    "since": "26/12/2026",
    "why": "không còn trên bảng hàng đại lý"
@@ -4862,27 +4987,6 @@
    "dt": "72",
    "dtxd": "290,4",
    "gia": 8706068927,
-   "gia_tron": false,
-   "n": 1,
-   "tu": 1,
-   "doan": 1,
-   "ck": 1
-  },
-  {
-   "ten": "HT11-1x",
-   "lo": [
-    "HT11-10",
-    "HT11-11",
-    "HT11-12",
-    "HT11-13",
-    "HT11-14",
-    "HT11-19"
-   ],
-   "src": "METALAND",
-   "tcbg": "Xây thô",
-   "dt": "75",
-   "dtxd": "300,2",
-   "gia": 8645000000,
    "gia_tron": false,
    "n": 1,
    "tu": 1,
