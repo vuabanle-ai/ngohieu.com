@@ -134,6 +134,8 @@ if os.path.exists('tmdv.json'): data['tm']=json.load(open('tmdv.json',encoding='
 if os.path.exists('khu-them.json'):
     data['tm']=data.get('tm',[])+json.load(open('khu-them.json',encoding='utf8'))
     data['labels']=[l for l in data['labels'] if l['t']!='Đại học VinUni']   # đã có nhãn bấm được
+# lớp nền nét (nen_net.py): ô 1.024 px mức 2, mức 4 cắt từ bản phóng 4 lần của tổng mặt bằng, trang chỉ nạp ô đang nhìn
+if os.path.exists('net.json'): data['net']=json.load(open('net.json'))
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):
