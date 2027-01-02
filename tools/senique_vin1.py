@@ -13,7 +13,7 @@ Image.MAX_IMAGE_PIXELS = None
 G = os.path.join(os.path.dirname(__file__), '..', 'du-an'); RA = os.path.join(G, 'The-Senique', 'vin1'); os.makedirs(RA, exist_ok=True)
 M = np.array([[1.5500955567896322, .01949461718683581, 3346.2065204858736], [-.06191131383889587, 1.5600791495837705, 724.9809720086171]])
 Ji = np.linalg.inv(M[:, :2]); met = lambda p: (np.asarray(p, float) - M[:, 2]) @ Ji.T
-OCP = '/du-an/vinhomes-ocean-park/'
+OCP = '/du-an/vinhomes-ocean-park/chung-cu/'
 # khu -> (kiểu mặt tiền, {tòa: (số tầng nổi, [nét])}). Số tầng theo Vinhomes, Masterise Homes công bố (nguồn ghi trong CLAUDE.md, mục The Senique).
 NET = {
  'The Zenpark': ('zenpark', {'R1.01': (31, [(2145,815,2245,960,34)]), 'R1.02': (31, [(2050,712,2112,795,30),(2058,708,2140,662,34)]), 'R1.03': (31, [(2185,640,2232,700,30),(2160,752,2232,712,28)]), 'R1.05': (31, [(2232,752,2340,880,32)])}),

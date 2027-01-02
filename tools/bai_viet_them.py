@@ -246,7 +246,7 @@ dict(
       ('Vinhomes Ocean Park 2 rộng bao nhiêu?','Quy mô 460ha, có 8 phân khu thấp tầng: Sao Biển, Cọ Xanh, Chà Là, Kinh Đô, San Hô, Hải Âu, Đảo Dừa và Ngọc Trai.'),
       ('The Empire là dự án nào?','The Empire là tên thương mại của Vinhomes Ocean Park 2. Tên The Crown là của Vinhomes Ocean Park 3.')]),
 dict(
- dir='vinhomes-ocean-park', name='Vinhomes Ocean Park 1', short='Vinhomes Ocean Park 1',
+ dir='vinhomes-ocean-park', saban='/du-an/vinhomes-ocean-park/chung-cu/', name='Vinhomes Ocean Park 1', short='Vinhomes Ocean Park 1',
  title='Vinhomes Ocean Park 1 Gia Lâm: vị trí, phân khu, giá căn hộ 2026',
  desc='Tổng quan Vinhomes Ocean Park 1 Gia Lâm, Hà Nội: quy mô 420ha, hồ trung tâm 24,5ha, các phân khu thấp tầng, căn hộ Masteri và giá tham khảo.',
  img='/du-an/vinhomes-ocean-park/anh-ocean-park-1.jpg', area='Gia Lâm, Hà Nội',
@@ -261,7 +261,7 @@ dict(
 <li><b>Thấp tầng</b>: bốn phân khu Ngọc Trai, San Hô, Sao Biển, Hải Âu.</li>
 <li><b>Căn hộ</b>: các tòa của Vinhomes cùng Masteri Waterfront, Masteri Lakeside và The Pavilion.</li>
 </ul>
-<p>Vị trí từng phân khu có trên <a href="/du-an/vinhomes-ocean-park/">sa bàn tổng mặt bằng Vinhomes Ocean Park 1</a>.</p>
+<p>Vị trí từng phân khu có trên <a href="/du-an/vinhomes-ocean-park/chung-cu/">sa bàn tổng mặt bằng Vinhomes Ocean Park 1</a>.</p>
 <h2>Sống ở Ocean Park 1 có gì?</h2>
 <p>Khu đã có cư dân ở đông, hàng quán và dịch vụ đầy đủ. Anh chị xem thử <a href="/am-thuc/vinhomes-ocean-park-1/">danh bạ quán ăn, cà phê Ocean Park 1</a> và <a href="/tien-ich/vinhomes-ocean-park-1/">danh bạ tiện ích Ocean Park 1</a> (giặt là, siêu thị, nhà thuốc, phòng khám, gym) để hình dung cuộc sống quanh nhà.</p>''',
  faq=[('Vinhomes Ocean Park 1 có thuộc Hà Nội không?','Có. Vinhomes Ocean Park 1 ở Gia Lâm, Hà Nội. Ocean Park 2 và Ocean Park 3 thuộc tỉnh Hưng Yên.'),
@@ -912,7 +912,7 @@ dict(
  kv=[('Tên thương mại','LUMIÈRE Orient Pearl'),('Nhà phát triển','Masterise Homes'),('Vị trí','Lô B5-CT02, B5-CXDV01 và GT2, Vinhomes Ocean Park 1, xã Gia Lâm, Hà Nội'),('Quy mô','36.609 m², 4 tòa cao 30 tầng, 1 công viên'),('Phân khu','The Palma và The Foresta'),('Tòa trên sa bàn','Palma 1 (L31-1) và Palma 2 (L31M-1)'),('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, 3PN thang máy riêng, Duplex, Penthouse Duplex'),('Sở hữu','Lâu dài với khách quốc tịch Việt Nam')],
  body='''
 <h2>Lumière Orient Pearl ở đâu?</h2>
-<p>Dự án nằm trong <a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a>, xã Gia Lâm, Hà Nội (trước là thị trấn Trâu Quỳ, huyện Gia Lâm). Hai tòa Palma nhìn về hồ Ngọc Trai 24,5 ha và biển hồ nước mặn 6,1 ha.</p>
+<p>Dự án nằm trong <a href="/du-an/vinhomes-ocean-park/chung-cu/">Vinhomes Ocean Park 1</a>, xã Gia Lâm, Hà Nội (trước là thị trấn Trâu Quỳ, huyện Gia Lâm). Hai tòa Palma nhìn về hồ Ngọc Trai 24,5 ha và biển hồ nước mặn 6,1 ha.</p>
 <h2>Hai tòa Palma 1 và Palma 2</h2>
 <p>Palma 1 có mã L31-1, Palma 2 có mã L31M-1. Mã căn ghi theo thứ tự tòa, tầng, căn, ví dụ L31-1-07-02 là căn 02 tầng 7 tòa Palma 1. Căn hộ bắt đầu từ tầng 2, mỗi tầng từ 2 đến 17 có 21 căn. Từ tầng 18 ở Palma 1 và tầng 19 ở Palma 2, một số căn được gộp nên số căn đổi theo tầng. Bấm từng tầng trên <a href="/du-an/Lumiere-Orient-Pearl/">sa bàn Lumière Orient Pearl</a> để xem vị trí và diện tích.</p>
 <h2>Diện tích thông thủy từng loại căn</h2>
@@ -1507,7 +1507,7 @@ dict(
      ('Loại căn','Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN, Penthouse'),('Bàn giao dự kiến','Quý 4/2026'),('Pháp lý','Sở hữu lâu dài với người Việt Nam')],
  body='''
 <h2>Masteri Lakeside ở đâu?</h2>
-<p>Masteri Lakeside, còn gọi là The Lake, là phân khu căn hộ của Masterise Homes trong khu đô thị <a href="/du-an/vinhomes-ocean-park/">Vinhomes Ocean Park 1</a>, Gia Lâm, Hà Nội. Dự án nằm ở nút giao đường Lý Thánh Tông và đại lộ Đại Tây Dương, trên lô đất B6-CT01. Đây là dự án hoàn thiện bộ sưu tập Masteri tại Ocean Park 1, sau Masteri Waterfront.</p>
+<p>Masteri Lakeside, còn gọi là The Lake, là phân khu căn hộ của Masterise Homes trong khu đô thị <a href="/du-an/vinhomes-ocean-park/chung-cu/">Vinhomes Ocean Park 1</a>, Gia Lâm, Hà Nội. Dự án nằm ở nút giao đường Lý Thánh Tông và đại lộ Đại Tây Dương, trên lô đất B6-CT01. Đây là dự án hoàn thiện bộ sưu tập Masteri tại Ocean Park 1, sau Masteri Waterfront.</p>
 <h2>Quy mô và ba tòa căn hộ</h2>
 <p>Tổng diện tích đất 17.930 m², trong đó 12.195 m² là giao thông nội bộ và cảnh quan, mật độ xây dựng 32%. Dự án có ba tòa cao 34 – 38 tầng:</p>
 <ul>

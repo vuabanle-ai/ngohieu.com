@@ -11,7 +11,7 @@ from seo_du_lieu import DU_AN, TRANG
 import bai_viet
 B = 'https://choduan.com'
 TRANG_THAI = 'tools/seo-trang-thai.json'
-CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du-an/Imperia-The-Parkland/', '/du-an/Alumi-City/', '/du-an/The-Continental/', '/du-an/The-Cosmopolitan/', '/du-an/The-Continental/tong-quan/', '/du-an/The-Cosmopolitan/tong-quan/', '/tien-ich/dang-ky/']   # trang cũ / chuyển hướng
+CU = ['/du-an/Ocean-City/', '/du-an/Ocean-Park-2/', '/du-an/Ocean-Park-3/', '/du-an/Imperia-The-Parkland/', '/du-an/Alumi-City/', '/du-an/The-Continental/', '/du-an/The-Cosmopolitan/', '/du-an/The-Continental/tong-quan/', '/du-an/The-Cosmopolitan/tong-quan/', '/tien-ich/dang-ky/', '/du-an/vinhomes-ocean-park/']   # trang cũ / chuyển hướng
 E = lambda s: html.escape(str(s), quote=True)
 T = lambda s: html.escape(str(s), quote=False)
 # Bot AI không được lấy nội dung (anh Hiếu yêu cầu 23/12/2026). Google, Bing, Cốc Cốc và bot xem trước link Facebook, Zalo vẫn vào bình thường.
@@ -88,7 +88,7 @@ def lam_du_an():
         h = gan(h, url, title, desc, img, [noi, duong_dan(('Trang chủ', '/'), ('Dự án', '/du-an/'), (k1, url))])
         if not re.search(r'<h1[\s>]', h):
             h = re.sub(r'(<body[^>]*>)', lambda m: m[1] + f'\n<!-- SEO --><h1 style="{AN}">{T("Sa bàn, mặt bằng, quỹ căn " + ten)}</h1><!-- /SEO -->', h, count=1)
-        ghi(url, h); ds.append(dict(url=url, k=k1, title=title, **{**dict(name=k1, dev='', area='', note='', tags=[], img=img), **p}))
+        ghi(url, h); ds.append(dict(url=url, k=k1, title=title, da=bool(p), **{**dict(name=k1, dev='', area='', note='', tags=[], img=img), **p}))
     return ds
 
 CSS_LQ = '<style>.seo-lq{box-sizing:border-box;max-width:1240px;margin:14px auto;padding:14px 16px;border:1px solid #e3e5e8;border-radius:16px;background:#fff;color:#24262a;font-size:14.5px;line-height:1.5}.seo-lq b{display:block;font-size:16px;margin:0 0 8px}.seo-lq div{display:flex;flex-wrap:wrap;gap:8px}.seo-lq a{color:#24262a;background:#f3f4f6;border-radius:10px;padding:7px 12px;text-decoration:none}.seo-lq a.c{background:#e31b23;color:#fff}@media(max-width:1280px){.seo-lq{margin:12px}}</style>'
@@ -102,8 +102,9 @@ def lien_quan(ds, co_bai, dang={}, tin={}):
             if a and b and a[-1] == b[-1]: s = 2 + 2 * len(set(a[:-1]) & set(b[:-1]))
             if con and e['url'].startswith('/' + '/'.join(bv[:2]) + '/'): s += 9
             return s
-        gan_ = sorted((e for e in ds if e is not d and (con or e['url'].count('/') == 3)), key=lambda e: (-diem(e), (ds.index(e) - i) % len(ds)))[:8]
+        gan_ = sorted((e for e in ds if e is not d and (con or e['url'].count('/') == 3 or e['da'])), key=lambda e: (-diem(e), (ds.index(e) - i) % len(ds)))[:8]
         o = f'<a class="c" href="tong-quan/">Tổng quan {T(d["k"])}: vị trí, giá, pháp lý</a>' if not con and bv[-1] in co_bai else ''
+        if con and d['da'] and bv[1] in co_bai: o = f'<a class="c" href="/du-an/{bv[1]}/tong-quan/">Tổng quan {T(d["k"])}: vị trí, giá, pháp lý</a>'   # trang dự án nằm ở thư mục con, bài tổng quan ở thư mục cha
         if d['url'] in dang: o += f'<a class="c" href="/noi-dung-dang-bai/?da={dang[d["url"]]}">Bài đăng, ảnh cho sales</a>'
         if d['url'] in tin: o += f'<a class="c" href="/tin-tuc-du-an/?da={tin[d["url"]]}">Tin báo chí về dự án</a>'
         o += ''.join(f'<a href="{e["url"]}">{T(e["k"])}</a>' for e in gan_)

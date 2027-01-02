@@ -10,7 +10,7 @@ window.AT_KHU = {
   },
   'vinhomes-ocean-park-1': {
     ten: 'Vinhomes Ocean Park 1', full: 'Vinhomes Ocean Park, Gia Lâm, Hà Nội',
-    gm: 'Vinhomes Ocean Park Gia Lâm Hà Nội', saban: '/du-an/vinhomes-ocean-park/', sabanTen: 'Bảng giá Ocean Park 1',
+    gm: 'Vinhomes Ocean Park Gia Lâm Hà Nội', saban: '/du-an/vinhomes-ocean-park/chung-cu/', sabanTen: 'Sa bàn Ocean Park 1',
     mo: 'Vincom Mega Mall tầng 4, chân đế các tòa S, phố Hải Âu – nơi ăn uống đông vui nhất Ocean Park 1.'
   },
   'vinhomes-ocean-park-2': {

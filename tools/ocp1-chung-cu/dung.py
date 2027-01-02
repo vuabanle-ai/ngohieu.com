@@ -1,4 +1,5 @@
-# Dựng trang du-an/vinhomes-ocean-park/chung-cu/index.html (sa bàn chung cư Ocean Park 1).
+# Dựng trang du-an/vinhomes-ocean-park/chung-cu/index.html: sa bàn Vinhomes Ocean Park 1 (từ 02/01/2027 là trang DUY NHẤT của dự án,
+# gộp cả sa bàn tổng cũ: phân khu thấp tầng, tiện ích, Malibu Walk ở khu_them.py; trang du-an/vinhomes-ocean-park/ chỉ còn chuyển hướng về đây).
 # Chạy: python3 tools/ocp1-chung-cu/dung.py  rồi  python3 tools/seo.py
 # Sửa số liệu tòa, khu ở data_info.py; hình khối, đường, nước ở data_geo.py; giao diện ở template.html.
 # Mặt bằng tầng ốp lên sàn 3D: python3 tools/ocp1-chung-cu/op_san.py (ghi op-san.json) rồi mới chạy tệp này.
@@ -129,6 +130,10 @@ for t in towers:
         if any(NS.get(g['a'][3:7],{}).get('mot') for g in OP[t['c']]['g']): t['ab1']=1
 # khu shop thương mại dịch vụ (tmdv.py): nền khu, dãy nhà, từng căn HD09-SP
 if os.path.exists('tmdv.json'): data['tm']=json.load(open('tmdv.json',encoding='utf8'))
+# phần gộp từ sa bàn tổng Ocean Park 1 cũ (khu_them.py): Malibu Walk, 4 phân khu thấp tầng, tiện ích lớn. Xếp SAU các khu shop để bấm trúng khu shop trước
+if os.path.exists('khu-them.json'):
+    data['tm']=data.get('tm',[])+json.load(open('khu-them.json',encoding='utf8'))
+    data['labels']=[l for l in data['labels'] if l['t']!='Đại học VinUni']   # đã có nhãn bấm được
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):

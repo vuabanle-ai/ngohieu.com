@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sa bàn chung cư Vinhomes Ocean Park 1</title>
+<title>Sa bàn Vinhomes Ocean Park 1</title>
 <meta name="claude:search" content="Sa bàn tương tác toàn bộ khu chung cư Vinhomes Ocean Park 1 (Gia Lâm, Hà Nội) trên một bản đồ: Sapphire 1, Sapphire 2, Zenpark, Pavilion, Masteri Waterfront, Zurich, Beverly, London, Paris, Senique, Lumière Orient Pearl, Masteri Lakeside. Bấm vào từng khu hoặc từng toà để xem số tầng, số căn, thang máy, bàn giao, mặt bằng tầng và shop chân đế. Bản đồ 2D trên nền tổng mặt bằng dự án, mỗi khu một màu, kéo và phóng to được.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -36,6 +36,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .tmd{stroke:#fff;stroke-width:.5;cursor:pointer;fill-opacity:.92}.tml{fill:#fffdf6;stroke-width:.32;cursor:pointer}
 .tm.on .tmv{stroke:var(--ink);stroke-width:.7}.tml.act{fill:#ffd84d}
 .tmt{font-weight:700;fill:#1d1f23;text-anchor:middle;pointer-events:none;display:none}.near .tmt{display:block}
+.ttv{fill:transparent;stroke-width:2.4;stroke-dasharray:9 6;vector-effect:non-scaling-stroke;cursor:pointer}.kti .ttv{stroke:none}.tm.on .ttv{stroke-width:4.5}
+.far .tz.ktt:not(.hide){opacity:1;pointer-events:auto}
 .tz{cursor:pointer}.tz rect{stroke:#fff;stroke-width:1.2}.tz text{fill:#fff;font-weight:700;font-size:10.5px;text-anchor:middle;dominant-baseline:central}
 .far .tz,.near .tz,.tz.hide{opacity:0;pointer-events:none}
 .pl{fill:var(--mut);font-size:12px;font-weight:500;text-anchor:middle;pointer-events:none;font-style:italic}
@@ -72,7 +74,7 @@ body.t3 .note{display:none}body.t3 #tg{bottom:10px}
 .tmbmode .halo{opacity:.3}.tmbmode.dim .halo:not(.on){opacity:.08}
 .tmbmode .site{stroke-width:3.5;opacity:1}
 </style>
-<div id="stage"><svg id="map" role="img" aria-label="Sa bàn chung cư Vinhomes Ocean Park 1"><g id="world"></g></svg><div id="g3" hidden></div></div>
+<div id="stage"><svg id="map" role="img" aria-label="Sa bàn Vinhomes Ocean Park 1"><g id="world"></g></svg><div id="g3" hidden></div></div>
 <nav id="tg" aria-label="Chọn tầng"><b>TẦNG</b><button class="ca" id="tgca">Cả toà</button><ol id="tgl"></ol></nav>
 <div id="tc"><b id="tct"></b><span id="tcs"></span><button id="tcq" hidden>Bảng hàng</button><button id="tcb">Bản vẽ gốc</button><button id="tci">Thông tin toà</button><button id="tcx" aria-label="Thoát xem toà">×</button></div>
 <div id="cc" hidden></div>
@@ -87,6 +89,8 @@ body.t3 .note{display:none}body.t3 #tg{bottom:10px}
 .chips button{flex:none;border:0;background:var(--chip);border-radius:8px;padding:0 10px;min-height:36px;font-weight:600;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .chips button i{width:10px;height:10px;border-radius:3px;flex:none}
 .chips button.on{background:var(--ink);color:var(--pan)}
+.chips>i{flex:none;width:1px;background:var(--line);margin:5px 1px}.chips button.da{background:var(--red);color:#fff}.chips button.da.on{background:var(--ink)}
+.brand{cursor:pointer}
 #stage{position:fixed;inset:0}
 #tmh~.zoom,#tmh~* .zoom{top:128px}html.tmh-bat .zoom{top:calc(66px + env(safe-area-inset-top,0px))}
 .zoom{position:fixed;right:10px;top:74px;display:flex;flex-direction:column;gap:6px;z-index:3}
@@ -97,13 +101,13 @@ body.t3 .note{display:none}body.t3 #tg{bottom:10px}
 @media (max-width:640px){.brand span{display:none}.brand{padding:9px 10px}.brand b{font-size:13px}}
 </style>
 <header class="top">
-  <h1 class="brand"><b>OCEAN PARK 1</b><span>Sa bàn chung cư</span></h1>
+  <h1 class="brand" id="brand" role="button" tabindex="0" aria-label="Vinhomes Ocean Park 1: mở thông tin dự án"><b>OCEAN PARK 1</b><span>Gia Lâm · Sa bàn 2D, 3D</span></h1>
   <div class="mode" id="mode" role="group" aria-label="Kiểu bản đồ" hidden><button data-m="2d" class="on" aria-pressed="true">2D</button><button data-m="3d" aria-pressed="false">3D</button></div>
   <div class="chips" id="chips" aria-label="Chọn khu"></div>
 </header>
 <div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem toàn khu" title="Xem toàn khu">⤢</button><button id="zbg" aria-label="Đổi nền: mặt bằng, ảnh vệ tinh, sơ đồ" title="Đổi nền" style="font-size:10.5px;line-height:1.1">Nền</button><button id="zrl" class="r3" aria-label="Xoay trái">↺</button><button id="zrr" class="r3" aria-label="Xoay phải">↻</button></div>
 <div class="note" id="note2">Nền: tổng mặt bằng tiện ích Vinhomes Ocean Park và mặt bằng tiện ích từng phân khu (tài liệu chủ đầu tư, minh hoạ) đặt trên ảnh vệ tinh © Esri; hình khối toà © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Số liệu tổng hợp từ nguồn công khai, cập nhật 12/2026, cần đối chiếu tài liệu chủ đầu tư.</div>
-<div class="note" id="note3" hidden>Bản đồ 3D: kéo để xoay, chụm hoặc cuộn để phóng, bấm vào toà để chọn tầng, bấm khu shop thương mại dịch vụ để xem sơ đồ; mặt bằng ốp trên sàn kèm ô mã căn, diện tích tim tường, thông thuỷ in trên bản vẽ (phóng gần để đọc). Khối toà, chiều cao dựng minh hoạ theo số tầng công bố; ảnh vệ tinh © Esri, hình khối © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
+<div class="note" id="note3" hidden>Bản đồ 3D: kéo để xoay, chụm hoặc cuộn để phóng, bấm vào toà để chọn tầng, bấm phân khu thấp tầng, khu shop thương mại dịch vụ để xem thông tin, sơ đồ; mặt bằng ốp trên sàn kèm ô mã căn, diện tích tim tường, thông thuỷ in trên bản vẽ (phóng gần để đọc). Khối toà, chiều cao dựng minh hoạ theo số tầng công bố; ảnh vệ tinh © Esri, hình khối © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
 
 <style>
 .panel{position:fixed;z-index:4;background:var(--pan);box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;flex-direction:column}
@@ -130,6 +134,9 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);
 .bhs{font-size:13.5px;margin:0 0 6px}.bhc{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--mut);margin:0 0 4px}.bhc i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
 .bhl{margin:6px 0 0;padding:0;list-style:none;font-size:13px}.bhl li{padding:5px 0;border-bottom:1px solid var(--line)}.bhl small{color:var(--mut)}
 .tws{display:flex;flex-wrap:wrap;gap:6px}
+.tim{display:flex;gap:6px;margin:0 0 8px}.tim input{flex:1;border:1px solid var(--line);border-radius:9px;min-height:42px;padding:0 10px;font:inherit;font-size:16px;background:var(--pan);color:var(--ink)}.tim button{flex:none;border:0;border-radius:9px;background:var(--red);color:#fff;font-weight:700;padding:0 14px;min-height:42px}
+.dal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.dal a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border-radius:10px;background:var(--chip);color:var(--ink);font-weight:600;font-size:13.5px;text-decoration:none}.dal a.c{background:var(--red);color:#fff;grid-column:1/-1}
+.pb p.dv{font-size:13.5px;line-height:1.55;margin:0 0 8px}.pb p.dv a{color:var(--red)}
 .tws button{border:1px solid var(--line);background:var(--pan);border-radius:9px;min-height:40px;padding:0 12px;font-weight:600;font-size:13.5px}
 .tws button small{display:block;font-weight:400;font-size:11px;color:var(--mut);margin-top:-3px}
 .back{border:0;background:var(--chip);border-radius:9px;min-height:40px;padding:0 12px;font-weight:600;font-size:13px;margin-top:14px}
@@ -158,6 +165,12 @@ body:not(.cu3) #g3 img.op-mb{mix-blend-mode:normal!important;opacity:1!important
 .lb.big img{width:260%;max-width:none;cursor:zoom-out}
 .lb button{position:fixed;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:#111;font-size:20px}
 </style>
+<section id="daTin" hidden>
+<span class="st">Khu đô thị · đã bàn giao, hàng chuyển nhượng</span>
+<dl><dt>Tên dự án</dt><dd>Vinhomes Ocean Park 1 (Vinhomes Ocean Park Gia Lâm)</dd><dt>Chủ đầu tư</dt><dd>Vinhomes</dd><dt>Vị trí</dt><dd>Gia Lâm, Hà Nội</dd><dt>Quy mô</dt><dd>420 ha</dd><dt>Mật độ xây dựng</dt><dd>18,8%</dd><dt>Cây xanh, mặt nước</dt><dd>117 ha</dd><dt>Hồ trung tâm</dt><dd>24,5 ha</dd><dt>Biển hồ nước mặn</dt><dd>6,1 ha</dd><dt>Thấp tầng</dt><dd>Ngọc Trai, San Hô, Sao Biển, Hải Âu</dd><dt>Chung cư</dt><dd>Sapphire 1, 2, Zenpark, Pavilion, Masteri Waterfront, Zurich, Beverly, London, Paris, The Senique, Lumière Orient Pearl, Masteri Lakeside</dd></dl>
+<p class="dv">Vinhomes Ocean Park 1 nằm ở Gia Lâm, phía Đông Hà Nội, là dự án đầu tiên của quần thể Ocean City, trước <a href="/du-an/vinhomes-ocean-park-2/">Ocean Park 2</a> và <a href="/du-an/vinhomes-ocean-park-3/">Ocean Park 3</a>. Sa bàn này gộp cả khu trên một bản đồ 2D và 3D: bấm khu hoặc toà chung cư để xem số tầng, số căn, mặt bằng tầng, phí dịch vụ, bảng hàng; bấm phân khu thấp tầng, khu shop thương mại dịch vụ để xem vị trí và sơ đồ.</p>
+<div class="dal"><a class="c" href="/du-an/vinhomes-ocean-park/tong-quan/">Bài tổng quan Vinhomes Ocean Park 1: vị trí, giá, pháp lý</a><a href="/am-thuc/vinhomes-ocean-park-1/">Ẩm thực Ocean Park 1</a><a href="/tien-ich/vinhomes-ocean-park-1/">Tiện ích Ocean Park 1</a><a href="/du-an/vinhomes-ocean-park/nen-ocp1-hd.webp" target="_blank" rel="noopener">Tải tổng mặt bằng</a><a href="/du-an/">Dự án khác</a></div>
+</section>
 <aside class="panel" id="panel" aria-live="polite">
   <div class="ph"><i class="sw" id="psw"></i><div><h2 id="pt"></h2><p id="ps"></p></div><div class="x"><button id="ptall" aria-label="Mở rộng bảng">↕</button><button id="px" aria-label="Đóng">✕</button></div></div>
   <div class="pb" id="pb"></div>
@@ -185,7 +198,8 @@ const TW={};D.towers.forEach(t=>TW[t.c]=t);
   D.other.forEach(o=>h+=`<polygon class="pk" points="${pts(o.p)}"/>`);
   D.sites.forEach(s=>h+=`<polygon class="site" stroke="${D.zones[s.z].color}" points="${pts(s.p)}"/>`);
   // khu shop thương mại dịch vụ (tmdv.py): nền khu, từng dãy nhà, từng căn nếu có sơ đồ chủ đầu tư
-  (D.tm||[]).forEach(k=>{h+=`<g class="tm" data-tm="${k.id}"><polygon class="tmv" points="${pts(k.v)}"/>`;
+  // khu gộp từ sa bàn tổng Ocean Park 1 (khu_them.py): kieu tt = phân khu thấp tầng (chỉ viền ranh), ti = tiện ích lớn (chỉ nhãn); vẽ trước để khu shop nằm trên
+  [...(D.tm||[])].sort((a,b)=>(b.kieu?1:0)-(a.kieu?1:0)).forEach(k=>{h+=`<g class="tm${k.kieu?' k'+k.kieu:''}" data-tm="${k.id}"><polygon class="${k.kieu?'ttv':'tmv'}"${k.kieu=='tt'?` stroke="${k.mau}"`:''} points="${pts(k.v)}"/>`;
     k.day.forEach(r=>h+=`<polygon class="tmd" fill="${k.mau}" points="${pts(r)}"/>`);
     (k.lo||[]).forEach((l,i)=>{const P=l.p.map(q=>[q[0],-q[1]]),n=P.length,cx=P.reduce((a,q)=>a+q[0],0)/n,cy=P.reduce((a,q)=>a+q[1],0)/n;
       const e1=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),e2=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]),[a,b]=e1>e2?[P[0],P[1]]:[P[1],P[2]];
@@ -198,9 +212,10 @@ const TW={};D.towers.forEach(t=>TW[t.c]=t);
   D.towers.forEach(t=>h+=`<text class="tl" data-x="${t.m[0]}" data-y="${-t.m[1]}">${esc(t.lb)}</text>`);
   for(const k in D.zones){const z=D.zones[k],w=z.short.length*7.6+18;
     h+=`<g class="zl" data-z="${k}" data-x="${z.lx}" data-y="${-z.ly}" tabindex="0" role="button" aria-label="${esc(z.name)}"><rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12" fill="${z.color}"/><text>${esc(z.short)}</text></g>`}
-  (D.tm||[]).forEach(k=>{const w=k.ngan.length*6.3+16;h+=`<g class="tz" data-tm="${k.id}" data-x="${k.c[0]}" data-y="${-k.c[1]}" tabindex="0" role="button" aria-label="${esc(k.ten)}"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" fill="${k.mau}"/><text>${esc(k.ngan)}</text></g>`});
+  (D.tm||[]).forEach(k=>{const w=k.ngan.length*6.3+16;h+=`<g class="tz${k.kieu?' k'+k.kieu:''}" data-tm="${k.id}" data-x="${k.c[0]}" data-y="${-k.c[1]}" tabindex="0" role="button" aria-label="${esc(k.ten)}"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" fill="${k.mau}"/><text>${esc(k.ngan)}</text></g>`});
   world.innerHTML=h;
-  $('#chips').innerHTML=Object.keys(D.zones).map(k=>`<button data-z="${k}"><i style="background:${D.zones[k].color}"></i>${esc(D.zones[k].short)}</button>`).join('');
+  $('#chips').innerHTML='<button class="da" data-da="1">Thông tin dự án</button>'+Object.keys(D.zones).map(k=>`<button data-z="${k}"><i style="background:${D.zones[k].color}"></i>${esc(D.zones[k].short)}</button>`).join('')
+    +'<i></i>'+(D.tm||[]).filter(k=>k.kieu=='tt'||k.id=='malibu').map(k=>`<button data-tm="${k.id}"><i style="background:${k.mau}"></i>${esc(k.ngan)}</button>`).join('');
 })();
 // ---------- kéo / phóng ----------
 let V={k:.3,x:0,y:0},sel=null,anim=0,satT=0,mode='2d',G3=null;
@@ -214,7 +229,7 @@ function apply(){
   const ts=Math.max(8.5,Math.min(15,12*V.k))/(12*V.k);
   tls.forEach(t=>t.setAttribute('transform',`translate(${t.dataset.x},${t.dataset.y}) scale(${ts})`));
   zls.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${s})`));
-  const s2=Math.max(.5,Math.min(1,V.k*1.7))/V.k;tzs.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${s2})`));
+  const s2=Math.max(.5,Math.min(1,V.k*1.7))/V.k;tzs.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${g.classList.contains('ktt')?s:s2})`));
   const ps=Math.max(.6,Math.min(1.1,V.k*2.6))/V.k;
   pls.forEach(t=>{const m=t.getAttribute('transform').replace(/ scale\([^)]*\)/,'');t.setAttribute('transform',m+` scale(${ps})`)});
   svg.classList.toggle('far',V.k<.33);svg.classList.toggle('near',V.k>=1.5);
@@ -307,14 +322,14 @@ function tm3(THREE,scene,cx,cy,r){
     const all=[k.v,...k.day,...(k.lo||[]).map(l=>l.p)].flat(),x0=Math.min(...all.map(p=>p[0]))-2,x1=Math.max(...all.map(p=>p[0]))+2,y0=Math.min(...all.map(p=>p[1]))-2,y1=Math.max(...all.map(p=>p[1]))+2;
     const w=x1-x0,hh=y1-y0,S=Math.min(k.lo?14:9,2048/Math.max(w,hh)),c=document.createElement('canvas');c.width=Math.ceil(w*S);c.height=Math.ceil(hh*S);
     const g=c.getContext('2d'),X=p=>(p[0]-x0)*S,Y=p=>(y1-p[1])*S,path=p=>{g.beginPath();p.forEach((q,j)=>j?g.lineTo(X(q),Y(q)):g.moveTo(X(q),Y(q)));g.closePath()};
-    g.lineJoin='round';path(k.v);g.fillStyle='#f4efe4';g.fill();g.lineWidth=S*.7;g.strokeStyle='#fff';g.stroke();
+    g.lineJoin='round';if(k.kieu){if(k.kieu=='tt'){path(k.v);g.setLineDash([S*10,S*7]);g.lineWidth=S*2.4;g.strokeStyle=k.mau;g.stroke();g.setLineDash([])}}else{path(k.v);g.fillStyle='#f4efe4';g.fill();g.lineWidth=S*.7;g.strokeStyle='#fff';g.stroke()}
     k.day.forEach(p=>{path(p);g.globalAlpha=.72;g.fillStyle=k.mau;g.fill();g.globalAlpha=1;g.lineWidth=S*.4;g.strokeStyle='#fff';g.stroke()});
     g.textAlign='center';g.textBaseline='middle';
     (k.lo||[]).forEach(l=>{path(l.p);g.fillStyle='#fffdf6';g.fill();g.lineWidth=S*.25;g.strokeStyle=k.mau;g.stroke();
       const P=l.p.map(q=>[X(q),Y(q)]),n=P.length,mx=P.reduce((a,q)=>a+q[0],0)/n,my=P.reduce((a,q)=>a+q[1],0)/n,e1=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),e2=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]),[a,b]=e1>e2?[P[0],P[1]]:[P[1],P[2]];
       let t=Math.atan2(b[1]-a[1],b[0]-a[0]);if(t>Math.PI/2)t-=Math.PI;if(t<-Math.PI/2)t+=Math.PI;const fs=Math.max(S*.9,Math.min(S*2.2,Math.min(e1,e2)*.3)),dai=Math.max(e1,e2);
       g.save();g.translate(mx,my);g.rotate(t);g.fillStyle='#1d1f23';g.font='700 '+fs+'px "Be Vietnam Pro",system-ui,sans-serif';const hai=l.dt&&dai>fs*5;g.fillText(l.n,0,hai?-fs*.5:0);if(hai){g.font='500 '+fs*.9+'px "Be Vietnam Pro",system-ui,sans-serif';g.fillText(l.dt+' m²',0,fs*.55)}g.restore()});
-    if(!k.lo){let fs=Math.max(7,Math.min(15,Math.sqrt((x1-x0)*(y1-y0))/9))*S;g.save();g.translate(X(k.c),Y(k.c));g.rotate(-k.goc*Math.PI/180);g.font='800 '+fs+'px "Be Vietnam Pro",system-ui,sans-serif';
+    if(!k.lo){let fs=(k.kieu=='tt'?Math.max(15,Math.min(26,Math.sqrt((x1-x0)*(y1-y0))/15)):k.kieu=='ti'?Math.min((y1-y0)*.4,(x1-x0)/(k.ngan.length*.62)):Math.max(7,Math.min(15,Math.sqrt((x1-x0)*(y1-y0))/9)))*S;g.save();g.translate(X(k.c),Y(k.c));g.rotate(-k.goc*Math.PI/180);g.font='800 '+fs+'px "Be Vietnam Pro",system-ui,sans-serif';
       {const ga=k.goc*Math.PI/180,pr=k.v.map(p=>p[0]*Math.cos(ga)+p[1]*Math.sin(ga)),L=(Math.max(...pr)-Math.min(...pr))*S*.82,w0=g.measureText(k.ngan).width;if(w0>L){fs*=L/w0;g.font='800 '+fs+'px "Be Vietnam Pro",system-ui,sans-serif'}}g.lineWidth=fs*.28;g.strokeStyle='rgba(255,255,255,.92)';g.strokeText(k.ngan,0,0);g.fillStyle='#1d1f23';g.fillText(k.ngan,0,0);g.restore()}
     const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());
     const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute([x0-cx,0,cy-y1,x1-cx,0,cy-y1,x1-cx,0,cy-y0,x0-cx,0,cy-y0],3));gg.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));gg.setIndex([0,3,2,0,2,1]);
@@ -494,7 +509,8 @@ let bg0='tmb';try{bg0=localStorage.getItem('ocp1bg')||'tmb'}catch(e){}
 setBg(bg0);
 function tap(el){if(!el||!el.closest)return;const z=el.closest('.zl');if(z)return showZone(z.dataset.z);const tz=el.closest('.tz,.tm');if(tz)return showTM(tz.dataset.tm,el.dataset.lo!=null?+el.dataset.lo:null);if(el.classList&&el.classList.contains('tw'))return showTower(el.dataset.c);}
 world.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const z=e.target.closest('.zl');if(z){e.preventDefault();showZone(z.dataset.z)}const q=e.target.closest('.tz');if(q){e.preventDefault();showTM(q.dataset.tm)}}});
-$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)showZone(b.dataset.z)};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.da)showDA();else if(b.dataset.tm)showTM(b.dataset.tm);else showZone(b.dataset.z)};
+$('#brand').onclick=()=>showDA();$('#brand').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();showDA()}};
 // ---------- bảng thông tin ----------
 const host=u=>{try{return new URL(u).hostname.replace('www.','')}catch(e){return ''}};
 function cap(u){let n=decodeURIComponent(u.split('/').pop()).replace(/\.(jpg|webp)$/,'');
@@ -544,18 +560,45 @@ function tmTai(X,Y){const trong=p=>{let c=false;for(let i=0,j=p.length-1;i<p.len
   for(const k of D.tm||[]){const i=(k.lo||[]).findIndex(l=>trong(l.p));if(i>=0)return [k.id,i];if(trong(k.v)||k.day.some(trong))return [k.id,null]}return null}
 function showTM(id,li){
   const k=TM[id];if(!k)return;if(T3)roi3();const l=li!=null&&k.lo?k.lo[li]:null,kg='Sơ đồ không ghi';sel={tm:id};
-  let h=`<span class="st">Shop thương mại dịch vụ · cụm ${esc(k.cum)}</span>`;
-  if(l)h+='<dl>'+[['Mã căn',l.ma],['Mẫu nhà',l.mau||kg],['DT đất tầng 1',l.dt1?l.dt1+' m²':kg],['DT thửa đất',l.dt?l.dt+' m²':kg],['Tổng DT xây dựng',l.xd?l.xd+' m²':kg],['Mặt tiền',kg]].map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+`</dl><p class="src" style="margin:0 0 12px">Số liệu chép đúng sơ đồ chủ đầu tư; hình lô trên sa bàn là minh hoạ. Chưa có bảng hàng căn này.</p><h3>${esc(k.ten)}</h3>`;
-  h+='<dl>'+[['Vị trí',k.mo],['Vị trí số','Số '+k.vt+' trên sơ đồ 18 vị trí shop TMDV của dự án'],...k.facts].map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+'</dl>';
+  let h=`<span class="st">${k.kieu=='tt'?'Phân khu thấp tầng · '+esc(k.cum):k.kieu=='ti'?esc(k.cum):'Shop thương mại dịch vụ · cụm '+esc(k.cum)}</span>`;
+  if(l)h+='<dl>'+(id=='malibu'?[['Mã căn',l.ma],['Ô đất','B3-CC01 (Malibu Walk)'],['DT đất',l.dt+' m²'],['DT xây dựng',l.xd+' m²'],['Mặt tiền',l.mt||kg]]:[['Mã căn',l.ma],['Mẫu nhà',l.mau||kg],['DT đất tầng 1',l.dt1?l.dt1+' m²':kg],['DT thửa đất',l.dt?l.dt+' m²':kg],['Tổng DT xây dựng',l.xd?l.xd+' m²':kg],['Mặt tiền',kg]]).map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+`</dl><p class="src" style="margin:0 0 12px">Số liệu chép đúng sơ đồ chủ đầu tư; hình lô trên sa bàn là minh hoạ. Chưa có bảng hàng căn này.</p><h3>${esc(k.ten)}</h3>`;
+  h+='<dl>'+[['Vị trí',k.mo],...(k.vt?[['Vị trí số','Số '+k.vt+' trên sơ đồ 18 vị trí shop TMDV của dự án']]:[]),...k.facts].map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+'</dl>';
   if(k.lo)h+=`<h3>Các căn (${k.lo.length}) · bấm để xem</h3><div class="tws">`+k.lo.map((o,i)=>`<button data-tl="${id}|${i}">${esc(o.n)}<small>${o.dt?esc(o.dt)+' m²':'chưa ghi DT'}</small></button>`).join('')+'</div>';
-  else h+=`<p class="warn">Khu này chưa có sơ đồ từng căn của chủ đầu tư nên sa bàn mới vẽ từng dãy nhà, chưa có mã căn và diện tích.</p>`;
-  h+=`<p class="src">Hình dãy nhà © OpenStreetMap. Cần đối chiếu tài liệu chủ đầu tư khi giao dịch.</p>`;
-  open(k.mau,l?l.ma:k.ten,'Shop TMDV · Vinhomes Ocean Park 1',h);
-  svg.classList.add('dim');world.querySelectorAll('.tw,.halo').forEach(e=>e.classList.remove('on','sel'));zls.forEach(g=>g.classList.remove('hide'));document.querySelectorAll('#chips .on').forEach(b=>b.classList.remove('on'));
+  else if(k.kieu=='tt')h+=`<p class="warn">Đường ranh phân khu vẽ minh hoạ theo tổng mặt bằng chủ đầu tư. Sa bàn chưa có mã căn, diện tích từng lô của phân khu này.</p>`;
+  else if(!k.kieu)h+=`<p class="warn">Khu này chưa có sơ đồ từng căn của chủ đầu tư nên sa bàn mới vẽ từng dãy nhà, chưa có mã căn và diện tích.</p>`;
+  if(k.mh)h+=`<p class="src">Hình lô vẽ minh hoạ theo khối in trên tổng mặt bằng nên dãy ngắn hơn kích thước ghi trên sơ đồ. Cần đối chiếu tài liệu chủ đầu tư khi giao dịch.</p>`;
+  else if(!k.kieu)h+=`<p class="src">Hình dãy nhà © OpenStreetMap. Cần đối chiếu tài liệu chủ đầu tư khi giao dịch.</p>`;
+  if(k.kieu)h+=`<button class="back" data-da="1">‹ Thông tin dự án</button>`;
+  open(k.mau,l?l.ma:k.ten,k.kieu?'Vinhomes Ocean Park 1':'Shop TMDV · Vinhomes Ocean Park 1',h);
+  svg.classList.add('dim');world.querySelectorAll('.tw,.halo').forEach(e=>e.classList.remove('on','sel'));zls.forEach(g=>g.classList.remove('hide'));document.querySelectorAll('#chips button').forEach(b=>{const on=b.dataset.tm==id;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
   world.querySelectorAll('.tm').forEach(g=>g.classList.toggle('on',g.dataset.tm==id));tzs.forEach(g=>g.classList.toggle('hide',g.dataset.tm==id));
   world.querySelectorAll('.tml').forEach(e=>e.classList.toggle('act',!!l&&e.parentNode.dataset.tm==id&&+e.dataset.lo==li));
   const b=l?bbox([l]):k.bb;
   if(mode=='3d'){if(G3){chon3(null);bay3((b[0]+b[2])/2-D.h3.c[0],D.h3.c[1]-(b[1]+b[3])/2)}}else requestAnimationFrame(()=>fit(b,l?140:70,l?7:4.5));
+}
+// ---------- thông tin cả dự án (gộp từ trang sa bàn tổng Ocean Park 1 cũ): chữ tĩnh ở #daTin, danh sách khu và ô tìm dựng từ dữ liệu ----------
+const bd=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]/g,'');
+function timDA(q){q=bd(q);const r=[];if(q.length<2)return r;
+  D.towers.forEach(t=>{if(bd(t.c).includes(q)||bd(D.zones[t.z].short+t.c).includes(q))r.push([`data-c="${esc(t.c)}"`,t.c,D.zones[t.z].short,bd(t.c)==q])});
+  for(const k in D.zones){const z=D.zones[k];if(bd(z.name).includes(q)||bd(z.short).includes(q))r.push([`data-zb="${k}"`,z.short,'Khu chung cư',bd(z.short)==q])}
+  (D.tm||[]).forEach(k=>{if(bd(k.ten).includes(q)||bd(k.ngan).includes(q))r.push([`data-tk="${k.id}"`,k.ngan,k.kieu=='tt'?'Thấp tầng':k.kieu=='ti'?'Tiện ích':'Shop TMDV',bd(k.ngan)==q]);
+    (k.lo||[]).forEach((l,i)=>{if(bd(l.ma).includes(q)||bd(l.n)==q)r.push([`data-tl="${k.id}|${i}"`,l.ma,k.ngan,bd(l.ma)==q])})});
+  return r.sort((a,b)=>b[3]-a[3])}
+function showDA(){if(T3)roi3();
+  const nut=(a,t,s)=>`<button ${a}>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`,tm=f=>(D.tm||[]).filter(f);
+  let h=$('#daTin').innerHTML;
+  h+=`<h3>Tìm toà, khu, mã căn shop</h3><form class="tim" id="daTim"><input id="daQ" placeholder="VD: S2.19, Zurich, BH-24, B3-CC01-05" autocomplete="off" aria-label="Tìm toà, khu, mã căn shop"><button>Tìm</button></form><div class="tws" id="daKq" aria-live="polite"></div>`;
+  h+=`<h3>Chung cư · ${Object.keys(D.zones).length} khu, ${D.towers.length} toà</h3><div class="tws">`+Object.keys(D.zones).map(k=>nut(`data-zb="${k}"`,D.zones[k].short,D.towers.filter(t=>t.z==k).length+' toà')).join('')+'</div>';
+  h+=`<h3>Phân khu thấp tầng</h3><div class="tws">`+tm(k=>k.kieu=='tt').map(k=>nut(`data-tk="${k.id}"`,k.ngan,k.cum)).join('')+'</div>';
+  h+=`<h3>Shop thương mại dịch vụ</h3><div class="tws">`+tm(k=>!k.kieu).map(k=>nut(`data-tk="${k.id}"`,k.ngan,k.lo?k.lo.length+' căn':'')).join('')+'</div>';
+  h+=`<h3>Tiện ích lớn</h3><div class="tws">`+tm(k=>k.kieu=='ti').map(k=>nut(`data-tk="${k.id}"`,k.ngan,k.cum)).join('')+'</div>';
+  h+=`<p class="src">Số liệu dự án theo tổng mặt bằng tiện ích của chủ đầu tư. Cần đối chiếu tài liệu chủ đầu tư khi giao dịch.</p>`;
+  closePanel();sel={da:1};open('var(--red)','Vinhomes Ocean Park 1','Đại đô thị biển hồ · Gia Lâm, Hà Nội · Vinhomes',h);
+  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',!!b.dataset.da));
+  $('#daTim').onsubmit=e=>{e.preventDefault();const r=timDA($('#daQ').value),o=$('#daKq');
+    if(r.length==1||(r[0]&&r[0][3]&&!(r[1]&&r[1][3]))){o.innerHTML=nut(r[0][0],r[0][1],r[0][2]);return o.firstChild.click()}
+    o.innerHTML=r.length?r.slice(0,24).map(x=>nut(x[0],x[1],x[2])).join(''):'<p class="src" style="margin:0">Không thấy toà, khu hay mã căn shop nào khớp. Mã căn hộ xem trong từng toà.</p>'};
+  if(mode!='3d')requestAnimationFrame(()=>fit(D.box0,16));
 }
 function showTower(c,tin){
   const t=TW[c],z=D.zones[t.z];
@@ -582,7 +625,7 @@ function showTower(c,tin){
   open(z.color,'Toà '+t.c,z.name+(t.sub?' · '+t.sub:''),h);mark(t.z,c);
   if(mode=='3d'){if(!T3)chon3(c)}else requestAnimationFrame(()=>fit(bbox([t]),90,2.8));
 }
-$('#pb').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tl){const q=b.dataset.tl.split('|');return showTM(q[0],+q[1])}if(b&&b.dataset.ma)return moCan(b.dataset.ma);if(b&&b.dataset.bh)return bang3(b.dataset.bh);if(b&&b.dataset.c)return showTower(b.dataset.c,b.dataset.tin?1:undefined);if(b&&b.dataset.zb)return showZone(b.dataset.zb);
+$('#pb').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tl){const q=b.dataset.tl.split('|');return showTM(q[0],+q[1])}if(b&&b.dataset.ma)return moCan(b.dataset.ma);if(b&&b.dataset.bh)return bang3(b.dataset.bh);if(b&&b.dataset.c)return showTower(b.dataset.c,b.dataset.tin?1:undefined);if(b&&b.dataset.zb)return showZone(b.dataset.zb);if(b&&b.dataset.tk)return showTM(b.dataset.tk);if(b&&b.dataset.da)return showDA();
   if(e.target.tagName=='IMG'&&e.target.dataset.u){$('#lbi').src=e.target.dataset.u;$('#lb').classList.remove('big');$('#lb').classList.add('open')}});
 // ảnh không tải được (ví dụ trang xem trước chặn ảnh ngoài) → đổi thành liên kết mở ảnh
 $('#pb').addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG')return;const a=document.createElement('a');a.className='imglink';a.href=i.dataset.u;a.target='_blank';a.rel='noopener';a.textContent='Chưa tải được ảnh, bấm để mở ↗';i.replaceWith(a)},true);
@@ -596,6 +639,8 @@ function fitNow(){const a=avail(),b=D.box0,k=Math.min((a.r-a.l-24)/(b[2]-b[0]),(
 fitNow();
 // mở trang là vào bản 3D (anh Hiếu yêu cầu 31/12/2026); bản 2D: nút 2D hoặc link …/chung-cu/#2d. Máy không chạy được 3D thì tự về 2D
 if(tu3)setMode('3d');else tikVe();
+// link cũ của trang sa bàn tổng (…/vinhomes-ocean-park/?khu=hd09) và link thẳng tới một khu: ?khu=<mã khu>, ?khu=thong-tin
+{const q=new URLSearchParams(location.search).get('khu'),ZC={lumiere:'lum',mls:'lake',mwf:'mw'},z=ZC[q]||q;if(q)setTimeout(()=>{if(TM[q])showTM(q);else if(D.zones[z])showZone(z);else if(q=='thong-tin')showDA()},tu3?1800:250)}
 </script>
 </body>
 </html>

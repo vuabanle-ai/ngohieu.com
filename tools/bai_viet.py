@@ -213,7 +213,7 @@ def page(b, others):
     faq_ds = ([hoi] if hoi else []) + list(b['faq'])
     ngay = max(b['ngay'], ngay_gia or '')
     ngay_vn = '/'.join(reversed(ngay.split('-')))
-    url = f"/du-an/{b['dir']}/tong-quan/"; sab = f"/du-an/{b['dir']}/"
+    url = f"/du-an/{b['dir']}/tong-quan/"; sab = b.get('saban') or f"/du-an/{b['dir']}/"   # saban: trang sa bàn không nằm ở gốc thư mục dự án (Ocean Park 1)
     ld = [
      {"@context":"https://schema.org","@type":"Article","headline":b['title'],"description":b['desc'],"image":B+b['img'],
       "datePublished":b.get("dang", "2026-12-16"),"dateModified":ngay,"inLanguage":"vi","mainEntityOfPage":B+url,
