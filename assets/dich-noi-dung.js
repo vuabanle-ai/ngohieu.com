@@ -4603,6 +4603,7 @@ window.NN_ND = {
 "Nhà hàng Pháp": ["French restaurant", "프랑스 레스토랑", "法国餐厅", "フランス料理店"],
 "Tiệm bánh kẹo": ["Bakery & confectionery", "제과점", "糕点糖果店", "菓子店"],
 "Đồ ăn nấu sẵn": ["Ready-made meals", "즉석 조리 음식", "熟食", "惣菜"],
+"Đồ chiên": ["Fried snacks", "튀김", "油炸小吃", "揚げ物"],
 "Bày hàng dưới mái che trước cửa, hàng trang trí theo mùa": ["Goods displayed under an awning out front, seasonal decorations", "가게 앞 차양 아래 상품 진열, 계절 장식품", "店门前遮棚下陈列商品，季节性装饰品", "店先の日よけの下に商品を陳列、季節の飾り"],
 "Bán từ 6h30 đến 21h30 các ngày trong tuần, phòng ăn trong nhà có điều hoà": ["Open 6:30 to 21:30 every day, air-conditioned indoor dining room", "매일 6:30~21:30 영업, 에어컨이 있는 실내 식사 공간", "每天6:30至21:30营业，室内用餐区有空调", "毎日6:30〜21:30営業、エアコン付きの店内席"],
 "Bún 1 loại topping 45–50k · 2 loại 55k · đặc biệt 65k (menu ngày 02/01/2027)": ["Bún with 1 topping 45–50k · 2 toppings 55k · special 65k (menu of 02/01/2027)", "토핑 1종 분 45~50k · 2종 55k · 스페셜 65k (2027/01/02 메뉴 기준)", "单配料米线45–50k · 双配料55k · 特别款65k（2027/01/02菜单）", "具1種のブン45〜50k · 2種55k · スペシャル65k（2027/01/02のメニュー）"],

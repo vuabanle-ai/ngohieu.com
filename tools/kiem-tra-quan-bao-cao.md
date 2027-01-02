@@ -1,5 +1,18 @@
 # Báo cáo kiểm tra quán (Google Maps)
 
+## Lần chạy 02/01/2027
+
+- **Số quán đã kiểm tra:** 250, theo khu: Riverside 90 · Times City 52 · Ocean Park 3: 48 · Ocean Park 1: 30 · Central Park 8 · Smart City 7 · Ecopark 5 · Imperia Hải Phòng 5 · Royal City 2 · Ocean Park 2: 1 · Skylake 1 · Golden River 1. Gồm 10 quán đang tạm nghỉ, 1 quán chưa kiểm tra và 239 quán kiểm tra lần trước 24–25/12. Google không chặn.
+- **Kết quả:** 231 quán không thấy Google ghi đóng cửa · 9 tạm nghỉ · 1 đóng cửa vĩnh viễn · 0 chuyển địa điểm · 9 không khớp chắc chắn (giữ nguyên).
+- **Đã ẩn vì đóng cửa vĩnh viễn (1):** Thai Kitchen ครัวไทย (PL01, 19 Nguyễn Lam, Riverside) – Google: "Bị đóng vĩnh viễn".
+- **Tạm nghỉ / mở lại:** vẫn tạm đóng cửa: Bhai Bhai Kitchen, Ẩm Thực Ven Sông An Nhiên, Bánh Mì Hội An Ecopark landmark2, AN CHAY Buffet (Ecopark), Gioia Cafe & Restaurant, Buffet chay Diệu Toàn CS2, Vietgangz Beach Club (Ocean Park 1), Kinh Đô Gà (Ocean Park 2), MARUK Smart City. Bareumi Skylake vẫn không tìm thấy, giữ tạm nghỉ. Không quán nào mở lại.
+- **Đã sửa địa chỉ:** không có.
+- **Thêm giờ mở cửa:** 0 (quán còn thiếu giờ thì Google cũng chưa ghi, hoặc giờ ghi bất thường như Phở Trâu Lim, Izakaya Tanoshii nên để trống). **Thêm số điện thoại:** 0 (theo CLAUDE.md không hiện số trên web).
+- **Gắn Mới khai trương:** không có.
+- **Quán mới thêm (16):** Ocean Park 1: 12 (Starbucks Cafe S2.03, Mơ Cà Phê – 237 Hải Âu 2, Thì Là Tea.Presso & Coffee – S2.12, Nhà Hàng Trâu Giật 37 – Biển Hồ 10A, Cafe 39 Tạ Hiện cs3 – Hải Âu 2, Ensora Bistro & Cafe – VinUni, Highlands Coffee Đa Tốn – S2.03, Bami Nhật Anh – S2.02, Tiệm Bánh By Cam – S2.17, Mon Chéri – Hải Âu 11, Bánh gối Ocean Park – S2.15, Mala Vincom Mega Mall Ocean Park) · Smart City 3 (Mai Hạnh – Ốc ngon bốn mùa, Parking Zone 4; Thai Market Vincom Mega Mall Smart City; Fresh Garden tòa A Masteri West Heights) · Riverside 1 (La Tropica – Hoa Sữa). Đã tìm ở Times City, Smart City, Riverside, Ocean Park 1, 2, 3 (quán ăn, nhà hàng, cà phê, trà sữa, bánh, mới khai trương). Bỏ vì đã đóng: Kokoro Japanese Dining Smart City (tạm đóng), Trà sữa Đô Đô Ocean Park, Vpresso Riverside (vĩnh viễn), Yêu Bakery Long Biên (tạm đóng). Bỏ vì địa chỉ chưa ghi rõ trong khu hoặc có thể trùng: SINCE TEA (chỉ có mã Plus), Tiệm Trà Baope (Đ. Tô Quyền), Gà Tươi Mạnh Hoạch Ocean Park (không mở được trang quán), Hancook Tây Bắc, Chick-Star (Ocean Park 3, chưa có đánh giá, mã Plus), Tiểu Hà Khẩu Symphony, BowThai, Boulangerie (có thể trùng quán đã có); quán ở Geleximco, Nam An Khánh, Cầu Cốc, Kim Quan Thượng, ngõ 622 Minh Khai, Aeon Long Biên ngoài khu.
+- **Bổ sung bản dịch:** 1 câu mô tả mới (Đồ chiên); dich-noi-dung.js v39, data.js v78.
+- **Không xác định được (9):** Riverside 4 (Bánh Mỳ Ông Dung 89 Việt Hưng, Phở Thìn 13 Lò Đúc Symphony, SUMO Yakiniku Aeon, KaffirLime) · Ocean Park 3: 2 (Highlands Bốn Mùa The Venice, Lanute) · Ocean Park 1: 1 (Highlands Coffee Sao Biển) · Ecopark 1 (LÊTOONG Cafe) · Skylake 1 (Bareumi).
+
 ## Lần chạy 01/01/2027
 
 - **Số quán đã kiểm tra:** 250, theo khu: Ocean Park 3: 91 · Riverside 69 · Ocean Park 1: 45 · Ecopark 29 · Ocean Park 2: 5 · Marina 3 · Gardenia 2 · Dragon Bay 2 · Smart City 1 · Skylake 1 · Metropolis 1 · Star City 1. Gồm 10 quán đang tạm nghỉ, 1 quán chưa kiểm tra và 239 quán kiểm tra lần trước 23–25/12. Google không chặn.

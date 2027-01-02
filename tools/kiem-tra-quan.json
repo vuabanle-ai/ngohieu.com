@@ -85,7 +85,7 @@
   "kq": "ok"
  },
  "ep-bhai-bhai": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -109,7 +109,7 @@
   "khach": "khong-co-du-lieu"
  },
  "ep-an-nhien": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -1130,9 +1130,9 @@
   "ghi": ""
  },
  "o1-highlands": {
-  "ngay": "2026-12-25",
-  "kq": "ok",
-  "ghi": "thêm toạ độ SB22-32"
+  "ngay": "2027-01-02",
+  "kq": "khong-tim-thay",
+  "ghi": "Không khớp chắc chắn trên Google Maps"
  },
  "o1-cong": {
   "ngay": "2026-12-29",
@@ -2748,7 +2748,7 @@
   "kq": "ok"
  },
  "g2-kinh-do-ga": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -4490,13 +4490,13 @@
   "vinhomes-metropolis": "2027-01-01",
   "vinhomes-dcapitale": "2027-01-01",
   "vinhomes-royal-city": "2027-01-01",
-  "vinhomes-times-city": "2026-12-30",
-  "vinhomes-smart-city": "2026-12-30",
-  "vinhomes-riverside": "2026-12-30",
+  "vinhomes-times-city": "2027-01-02",
+  "vinhomes-smart-city": "2027-01-02",
+  "vinhomes-riverside": "2027-01-02",
   "ecopark": "2026-12-31",
-  "vinhomes-ocean-park-1": "2026-12-30",
-  "vinhomes-ocean-park-2": "2026-12-30",
-  "vinhomes-ocean-park-3": "2026-12-30",
+  "vinhomes-ocean-park-1": "2027-01-02",
+  "vinhomes-ocean-park-2": "2027-01-02",
+  "vinhomes-ocean-park-3": "2027-01-02",
   "vinhomes-marina": "2026-12-31",
   "vinhomes-dragon-bay": "2026-12-31",
   "vinhomes-west-point": "2026-12-31",
@@ -4688,194 +4688,194 @@
   "kq": "ok"
  },
  "rv-banh-my-ong-dung-89": {
-  "ngay": "2026-12-24",
-  "kq": "ok",
-  "ghi": ""
+  "ngay": "2027-01-02",
+  "kq": "khong-tim-thay",
+  "ghi": "Không khớp chắc chắn trên Google Maps"
  },
  "rv-hoa-beo-nem-nuong-nha-trang": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-bun-cha-co-kym": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-rieu-moc-suon": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-nha-hang-bon-mua": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-bo-phu-quy": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-bun-ca-nhuan-nhung": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-xu-thai": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-lau-nuong-29-viet-hung": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-do-nha-que": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-quan-tien-luong": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-bun-dau-123": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-net-viet-2-sam-cam-quan": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": "Thêm giờ mở cửa"
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-bun-cha-chien-chieu": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-canh-ca-thai-binh": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-lau-cua-dong-thanh-vu-79": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-pho-quyen": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-lau-cua-song-2t": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-pho-ly-quoc-su-chu-huy-man": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-oc-pho-1993": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-ha-noi-xua": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-pho-ech-viet-hung": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-chien-ga": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-bun-bo-hue-o-tuyet": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-ga-anh-beo": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-hai-san-ha-phuong": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-quan-pho-27-sai-dong": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-duong-nun": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-ha-be-rieu-cua-top-mo": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-ga-phong-beo": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-ha-linh-quan-8": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-trau-lim": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-bun-bo-hue-hung-coi": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-bun-dau-ngon-viet-hung": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-ga-tre-nhung-lau-rieu-cua": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-lau-cua-dong-huong-xua": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-ctf-pho-ga-com-vp": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-bun-rieu-ngon-bui-tung": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-oc-ba-dang": {
   "ngay": "2027-01-01",
@@ -4887,144 +4887,144 @@
   "ghi": "Không khớp chắc chắn tên/vị trí"
  },
  "rv-trung-nguyen-legend-almaz": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-trung-nguyen-legend-symphony": {
-  "ngay": "2026-12-24",
-  "kq": "khong-tim-thay",
-  "ghi": "Google không ra quán khớp tên và vị trí"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-an-cafe-phong-lan": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-aha-cafe-phong-lan": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-highlands-nguyen-lam": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-quan-bia-cay-xoai": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-ciao-cafe": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-chiubebrew-coffee": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-viet-phuong-nq-2-19": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-bat-dan-vinhomes": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-bep-nho-man-phuc": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-bep-cuon-kinh-do": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-gon-tram-bua-an": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-chi-chuyen-bo": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-jollibee-chu-huy-man": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-happy-vegan-loving-hut": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-nha-minh-coffee-kitchen": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-muong-pi-cafe": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-hanh-maison-coffee": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-highlands-50-chu-huy-man": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-moka-coffee-house": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-an-s-house-cafe": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-banh-ngon-long-bien": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-coffee-28": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "rv-linh-cafe-cherrygau": {
-  "ngay": "2026-12-24",
-  "kq": "khong-tim-thay",
-  "ghi": "Google không ra quán khớp tên và vị trí"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-may-coffee-tea": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-ca-phe-hai-dang": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-kaizen-kafe": {
-  "ngay": "2026-12-24",
+  "ngay": "2027-01-02",
   "kq": "ok",
-  "ghi": ""
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "ep-bun-ca-sua-tinh-hoa": {
   "ngay": "2027-01-01",
@@ -5047,7 +5047,7 @@
   "kq": "ok"
  },
  "ep-banh-mi-hoi-an-ecopark-landmark2": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -5101,7 +5101,7 @@
   "kq": "ok"
  },
  "ep-an-chay-buffet": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -5156,8 +5156,9 @@
   "ghi": "tên chung, không khớp"
  },
  "rv-banh-cuon-phuong-loan-viet-hung": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-buk-buk-aeon-long-bien": {
   "ngay": "2026-12-15",
@@ -5165,266 +5166,329 @@
   "ghi": "Google ghi \"Bị đóng vĩnh viễn\""
  },
  "rv-sumo-yakiniku-aeon-long-bien": {
-  "ngay": "2026-12-25",
+  "ngay": "2027-01-02",
   "kq": "khong-tim-thay",
-  "ghi": "Google ra SUMOGOYA Aeon Mall (ngoài khu), không nhận"
+  "ghi": "Không khớp chắc chắn trên Google Maps"
  },
  "rv-kaffirlime": {
-  "ngay": "2026-12-25",
+  "ngay": "2027-01-02",
   "kq": "khong-tim-thay",
-  "ghi": "không thấy trên Google"
+  "ghi": "Không khớp chắc chắn trên Google Maps"
  },
  "rv-retro-pizza-steak-the-harmony": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-nha-hang-hai-san-bien-dong": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-thai-kitchen": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "dong",
+  "ghi": "Google: Bị đóng vĩnh viễn"
  },
  "rv-nha-hang-trau-tuoi-tra-giang": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-nha-hang-ca-lang-viet-tri-3": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-baan-cha-thai-tra-sua-thai-lan": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-nha-hang-nhat-ban-kimono": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-tung-loc-chinese-restaurant": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-nha-hang-qua-pho": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-nha-hang-nhat-ban-minori-co-so-3": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-vivu-cafe": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-aqua-baby-long-bien-thien-duong-cho-me-v": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-chin-chin-tra-sua-dam-vi-tra-hoa-qua-tuo": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-ume-yakiniku": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-9-viet-uc-ly-quoc-su": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-pho-thin-lo-duc": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "khong-tim-thay",
+  "ghi": "Không khớp chắc chắn trên Google Maps"
  },
  "tc-le-monde-steak-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-ding-tea-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-dookki-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-kfc-times-city-mega-mall": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-shang-chi-lau-dai-loan-bang-chuyen": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-shogun-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-yakimono-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-the-pizza-company-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-kichi-kichi-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-lotteria-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-gogi-house-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-manwah-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-tra-sua-tocotoco-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-al-fresco-s-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-popeyes-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-phuc-long-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-suon-muoi-nha-hang-suon-nuong-bbq": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-long-wang-lau-hap-thuy-nhiet-hong-kong-v": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-tian-long-lau-bo-tuoi-trieu-chau-vincom-": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-ngu-thien-tiem": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-nha-hang-nhat-ban-hoa-cuc-vang-ha-noi-su": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-wow-yakiniku-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-bonchon-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-yakimono-vincom-times-city-quan-thit-nuo": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-king-premium-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-manwah-vincom-times-city-2": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-nha-hang-1946-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-shang-chi-lau-dai-loan-bang-chuyen-sieu-": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-shogun-vincom-times-city-2": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-nha-hang-hai-beo": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-com-ba-ca": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-gogi-house-vincom-times-city-2": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-hai-vi-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-sushix-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-nha-hang-royal": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-mr-dakgalbi-vincom-mega-mall-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-nha-hang-thuong-hai-460-minh-khai": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-kichi-kichi-vincom-times-city-2": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-sushi-gourmet": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-mon-ngon-mien-tay": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-nha-hang-buffet-gri-gri": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-net-hue-tttm-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-pompeii-s": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-luon-cay-cong-thanh-ba-ngo": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-quan-ngan-park2-sh13": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rc-longwang-royal-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rc-tian-long-lau-bo-tuoi-trieu-chau-vincom-": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rc-ushi-mania-japanese-aging-beef-bar-vinco": {
   "ngay": "2026-12-25",
@@ -5930,108 +5994,129 @@
   "kq": "ok"
  },
  "g3-d-ami-cafe-restaurant-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-highlands-coffee-bon-mua-the-venice": {
-  "ngay": "2026-12-25",
+  "ngay": "2027-01-02",
   "kq": "khong-tim-thay",
-  "ghi": "Google ra Highlands Vincom OCP2 cách 235 m, không nhận"
+  "ghi": "Không khớp chắc chắn trên Google Maps"
  },
  "g3-riverside-coffee-tea-grand-world": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "g3-flower-coffee-grand-world-ktown": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-kyoto-coffee-tea-grand-world-ktown": {
-  "ngay": "2026-12-25",
-  "kq": "khong-tim-thay",
-  "ghi": "không thấy trên Google"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "g3-am-thuc-pho-tay-coffee-streetfood-grand-": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "g3-bb-tea-coffee-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-tra-chanh-coffee-ocean-park": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-the-92-coffee-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-think-tea-coffee": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-lanute-grand-world-venice": {
-  "ngay": "2026-12-25",
+  "ngay": "2027-01-02",
   "kq": "khong-tim-thay",
-  "ghi": "không thấy trên Google"
+  "ghi": "Không khớp chắc chắn trên Google Maps"
  },
  "g3-mit-88-cua-hang-mau-dich-drinks-and-food": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-sa-wol-ca-phe-to-tuong-grand-world-ktown": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "g3-tra-vot-chu-du-grand-world-ktown": {
-  "ngay": "2026-12-25",
-  "kq": "khong-tim-thay",
-  "ghi": "không thấy trên Google"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-ca-phe-tra-sua-kokoro": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-pho-roll-pho-cuon-pho-chien-phong": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-pho-thin-13-lo-duc-grand-world-ktown": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-pho-bat-dan-lau-bo-ga-ocean-park-2": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-pho-kim-grand-world-ktown": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-banh-my-chao-hoe-nhai": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-banh-mi-xoi-chao-cafe-tra-latte-san-ho-4": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-an-vat-bin-bi-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-tiem-an-vat-nuna": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-hieu-hien-quan-tra-chanh-an-vat": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-redbox-pizza-steak-bbq-grand-world-venic": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-kaisushi-grand-world-venice": {
   "ngay": "2026-12-25",
@@ -6039,7 +6124,7 @@
   "ghi": "Google: Bị đóng vĩnh viễn"
  },
  "sc-nha-hang-nhat-ban-maruk-vinhomes-smart-c": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -6140,28 +6225,34 @@
   "kq": "ok"
  },
  "tc-mcdonald-s-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-ngan-park-11": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-highlands-coffee-t5-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-mixue-park-8": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-karong-vincom-times-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "tc-breadhill-park-5": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "wp-artisan-west-point": {
   "ngay": "2026-12-26",
@@ -6266,9 +6357,9 @@
   "kq": "ok"
  },
  "sk-bareumi-skylake": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "khong-tim-thay",
-  "ghi": "Không khớp chắc chắn tên/vị trí (giữ tạm nghỉ)"
+  "ghi": "Vẫn không tìm thấy, giữ tạm nghỉ"
  },
  "sk-net-hue-skylake": {
   "ngay": "2026-12-26",
@@ -6639,204 +6730,254 @@
   "kq": "ok"
  },
  "o1-pho-bo-gia-truyen": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "o1-ga-bao-ngoc": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bep-vi-nha-com-ngon-pho-am-s2-02-ocp1": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-pho-ga-pho-co-vi-xua": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-pho-ga-pho-co": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-bung-0km-viet-nam": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-ca-cham-goc-da-ocean-park-1": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-bo-hue-co-do": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-suon-chua-xa-dan": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-ca-cay-co-lyn": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-rieu-cua-mr-tam": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-suon-chua-oceanpark-1": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-bo-hue-ngu-vien": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-dau-viet": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-hai-san-phu-quy": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-hoa-beo-bun-rieu-top-mo-co-truyen": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-doc-mung-chao-suon-nhung": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-banh-cuon-bun-cha-banh-duc-nong-trung-vi": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-cha-que-che-huyen-anh": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-doc-mung-song-giang": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-rieu-top-mo-huyen-anh-ocean-park": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-cha-thuong-ocean-park-chuyen-ship": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-bun-ca-cham-co-dung-beo": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-izakaya-tanoshii": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-nha-hang-vb-bai-chay": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-kem-dua-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-bami-bread-vinhomes-ocean-park-2-banh-mi": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-nha-hang-viet-trung-grand-world-little-h": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-mong-quan": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-tiem-an-nha-beu": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-ka-coffee-ocean-park-2": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-tak-cafe": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-eggyolk-coffee-ocean-city": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-trung-nguyen-e-coffee-sh3-01": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-thi-la-tea-presso-coffee": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-phuc-long": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-onsen-coffee-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-lau-cua-dong-hoa-lac-2-grand-world-venic": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-nha-hang-lau-bo-seoul-bulgogi-grand-worl": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-bun-cha-o-linh-lau-bo-a86": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-lau-de-nhat-ly": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-nem-nuong-hoa-beo-grand-world-ktown": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-pho-thinh-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-pho-vit-99-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-bun-ca-song-thu-hang-grand-world-venice": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o3-bun-cha-ha-noi": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-banh-mi-xoi": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-bia-ho-sen": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-fresh-garden": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-fresh-garden-2": {
-  "ngay": "2026-12-25",
-  "kq": "ok"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "rv-dr-tea-68": {
   "ngay": "2026-12-26",
@@ -7458,7 +7599,7 @@
   "ghi": "không khớp chắc chắn"
  },
  "o1-gioia-cafe-restaurant": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -7556,7 +7697,7 @@
   "kq": "ok"
  },
  "o1-buffet-chay-dieu-toan-co-so-2": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -8577,7 +8718,7 @@
   "ghi": "Google không ra kết quả khớp chắc chắn"
  },
  "o1-vietgangz-beach-club": {
-  "ngay": "2027-01-01",
+  "ngay": "2027-01-02",
   "kq": "tamnghi",
   "ghi": "Google: Tạm thời đóng cửa"
  },
@@ -8625,109 +8766,109 @@
   "ghi": "Google: Bị đóng cửa vĩnh viễn"
  },
  "tc-meitea-park-hill": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa Park Hill, Vinhomes Times City, 458 Minh Khai, Hà Nội"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "sc-milano-coffee-smartcity": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa Masteri B, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "sc-rose-cafe-pub-vuon-nhat": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Khu vườn Nhật, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "sc-mo-coffee-tea": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa SA5, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "sc-harmony-coffee": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa A Masteri West Heights, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "sc-laboong-s105": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Shophouse S105, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "sc-ngoc-lan-bakery": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa S4.02, Vinhomes Smart City, Tây Mỗ, Hà Nội"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "gr-maison-k": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa Aqua 3, Vinhomes Golden River, 2 Tôn Đức Thắng, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "im-hang-cuon-pho-37": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Căn BH01-06, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "im-dinh-am-thuc-dan-da": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Căn BH01-55A, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "im-lau-be-xay": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Shophouse B01-48, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "im-highlands-vincom-imperia": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Vincom Plaza Imperia, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "im-highlands-bh02-08": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Căn BH02-08, Vinhomes Imperia, Hồng Bàng, Hải Phòng"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Tìm lại lần 2, không thấy ghi đóng cửa"
  },
  "cp-kohaku-sashimi-yakiniku": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "B1-29.30 Vincom Center Landmark 81, Vinhomes Central Park, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "cp-highlands-park-1-09": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Shophouse P1.09, Vinhomes Central Park, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "cp-togocafe-park-3": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "SH.02 tòa Park 3, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "cp-hd-coffee-and-music": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa Park 5, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "cp-highlands-landmark-4": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "L4-01 tòa Landmark 4, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "cp-trung-nguyen-e-coffee-park-1": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "SH.07 tòa Park 1, Vinhomes Central Park, 720A Điện Biên Phủ, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "cp-banh-mi-1975": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tầng B1 Vincom Center Landmark 81, Vinhomes Central Park, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "cp-banh-bao-bong": {
-  "ngay": "2026-12-24",
-  "kq": "moi-them",
-  "ghi": "Tòa Park 3, Vinhomes Central Park, 208 Nguyễn Hữu Cảnh, TP. Hồ Chí Minh"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "ep-hungry-kat-croissant": {
   "ngay": "2027-01-01",
@@ -8751,24 +8892,24 @@
   "ghi": "B2-R6 Vincom Mega Mall Royal City"
  },
  "rv-banh-pia-hai-son": {
-  "ngay": "2026-12-25",
-  "kq": "moi-them",
-  "ghi": "Khu Vincom Long Biên, Vinhomes Riverside"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-oola-hai-dang-9": {
-  "ngay": "2026-12-25",
-  "kq": "moi-them",
-  "ghi": "HD09 Hải Đăng, Vinhomes Ocean Park 1"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-caffee-trinh": {
-  "ngay": "2026-12-25",
-  "kq": "moi-them",
-  "ghi": "Shophouse S2.12, Vinhomes Ocean Park 1"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "o1-banh-mi-danica": {
-  "ngay": "2026-12-25",
-  "kq": "moi-them",
-  "ghi": "S203.01S06, Vinhomes Ocean Park 1"
+  "ngay": "2027-01-02",
+  "kq": "ok",
+  "ghi": "Không thấy ghi đóng cửa"
  },
  "mr-princess-beer-garden": {
   "ngay": "2026-12-25",
@@ -8973,6 +9114,91 @@
  },
  "cp-ryan-coffee-shop": {
   "ngay": "2027-01-01",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "ep-letoong": {
+  "ngay": "2027-01-02",
+  "kq": "khong-tim-thay",
+  "ghi": "Không khớp chắc chắn trên Google Maps"
+ },
+ "o1-starbucks-s2-03": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-mo-ca-phe": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-thi-la-tea-presso-s2-12": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-trau-giat-37": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-cafe-39-ta-hien-cs3": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-ensora-bistro-cafe": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-highlands-s2-03": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-bami-nhat-anh": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-tiem-banh-by-cam": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-mon-cheri": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-banh-goi-ocean-park": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "o1-mala-vincom-ocean-park": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "rv-la-tropica": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "sc-mai-hanh-oc-ngon-bon-mua": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "sc-thai-market-vincom-smart-city": {
+  "ngay": "2027-01-02",
+  "kq": "moi-them",
+  "ghi": "Thêm từ Google Maps"
+ },
+ "sc-fresh-garden-masteri-west-heights": {
+  "ngay": "2027-01-02",
   "kq": "moi-them",
   "ghi": "Thêm từ Google Maps"
  }
