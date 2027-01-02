@@ -1,6 +1,6 @@
 {
 "ver": 7,
-"updated": "09:53 02/01/2027",
+"updated": "16:58 02/01/2027",
 "nguon": "Bảng hàng đại lý – tab Cổ Loa và TMDV, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "AKA",
@@ -33,6 +33,7 @@
 "AS10-35": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -56,16 +57,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "MICC",
-"gia": 18711792561,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 18711792561,
-"tcbg": "Thô"
-},
-{
 "src": "VSL",
 "gia": 18711792561,
 "tcbg": "Thô"
@@ -73,6 +64,21 @@
 {
 "src": "Newgen",
 "gia": 18711792561,
+"tcbg": "Thô"
+},
+{
+"src": "MICC",
+"gia": 18805281657,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 18805281657,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 18805281657,
 "tcbg": "Thô"
 }
 ]
@@ -104,6 +110,7 @@
 "AS25-13": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -127,16 +134,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "MICC",
-"gia": 18942107006,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 18942107006,
-"tcbg": "Thô"
-},
-{
 "src": "VSL",
 "gia": 18942107006,
 "tcbg": "Thô"
@@ -145,12 +142,28 @@
 "src": "Newgen",
 "gia": 18942107006,
 "tcbg": "Thô"
+},
+{
+"src": "MICC",
+"gia": 19036765506,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 19036765506,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 19036765506,
+"tcbg": "Thô"
 }
 ]
 },
 "AS31-06": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -174,16 +187,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "MICC",
-"gia": 19065828610,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 19065828610,
-"tcbg": "Thô"
-},
-{
 "src": "VSL",
 "gia": 19065828610,
 "tcbg": "Thô"
@@ -191,6 +194,21 @@
 {
 "src": "Newgen",
 "gia": 19065828610,
+"tcbg": "Thô"
+},
+{
+"src": "MICC",
+"gia": 19161090673,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 19161090673,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 19161090673,
 "tcbg": "Thô"
 }
 ]
@@ -207,7 +225,12 @@
 "dt": "120.4",
 "dtxd": "409.2",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 23864163392
+"gia": 23864163392,
+"bg": {
+"tttd": 22924209580,
+"tts": 21208523947,
+"vay": 23753593501
+}
 },
 "SX10-03": {
 "src": [
@@ -391,56 +414,6 @@
 "SVH"
 ]
 },
-"SX2-07": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"QLG",
-"SVH",
-"VSL",
-"Việt Á Land",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "241.5",
-"tcbg": "Thô có thang",
-"gia": 13606012279,
-"offers": [
-{
-"src": "QLG",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
-"src": "MICC",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Việt Á Land",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13606012279,
-"tcbg": "Thô có thang"
-}
-]
-},
 "SX2-08": {
 "src": [
 "HD Homes",
@@ -489,96 +462,12 @@
 "SVH"
 ]
 },
-"SX2-15": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "251.0",
-"tcbg": "Thô có thang",
-"gia": 13333462791,
-"bg": {
-"tts": 12197659103,
-"vay": 13662094642
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-}
-]
-},
 "SX2-16": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
 "SVH"
-]
-},
-"SX2-17": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "249.0",
-"tcbg": "Thô có thang",
-"gia": 13314402816,
-"bg": {
-"tts": 12180110595,
-"vay": 13642459589
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 13314402816,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13314402816,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13314402816,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13314402816,
-"tcbg": "Thô có thang"
-}
 ]
 },
 "SX2-18": {
@@ -591,48 +480,6 @@
 ],
 "dt": "80.0",
 "tcbg": "Thô Có Thang"
-},
-"SX2-19": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "249.0",
-"tcbg": "Thô có thang",
-"gia": 13310167267,
-"bg": {
-"tts": 12176210927,
-"vay": 13638096244
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 13310167267,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13310167267,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13310167267,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13310167267,
-"tcbg": "Thô có thang"
-}
-]
 },
 "SX2-20": {
 "src": [
@@ -648,45 +495,6 @@
 "MICC",
 "Mayhomes",
 "SVH"
-]
-},
-"SX2-23": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Việt Á Land"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "251.0",
-"tcbg": "Thô có thang",
-"gia": 13333462791,
-"bg": {
-"tttd": 13185000000,
-"tts": 12198000000,
-"vay": 13648000000
-},
-"quy": "Độc quyền VSL",
-"offers": [
-{
-"src": "Việt Á Land",
-"gia": 13065584245,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13333462791,
-"tcbg": "Thô có thang"
-}
 ]
 },
 "SX2-25": {
@@ -1197,103 +1005,12 @@
 "SVH"
 ]
 },
-"SX3-16": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"Novasky",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "251.0",
-"tcbg": "Thô có thang",
-"gia": 13240000000,
-"bg": {
-"tttd": 13620000000,
-"tts": 12173000000,
-"vay": 13158000000
-},
-"offers": [
-{
-"src": "Novasky",
-"gia": 13240000000,
-"tcbg": "Thô có thang"
-},
-{
-"src": "MICC",
-"gia": 13240176823,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13240176823,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13240176823,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13240176823,
-"tcbg": "Thô có thang"
-}
-]
-},
 "SX3-20": {
 "src": [
 "HD Homes",
 "MICC",
 "Mayhomes",
 "SVH"
-]
-},
-"SX3-21": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "242.1",
-"tcbg": "Thô có thang",
-"gia": 13239221805,
-"bg": {
-"tts": 12110891482,
-"vay": 13565010215
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 13239221805,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 13239221805,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 13239221805,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 13239221805,
-"tcbg": "Thô có thang"
-}
 ]
 },
 "SX3-22": {
@@ -1350,48 +1067,6 @@
 "MICC",
 "Mayhomes",
 "SVH"
-]
-},
-"SX3-33": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "240.7",
-"tcbg": "Thô có thang",
-"gia": 14223616270,
-"bg": {
-"tts": 13017161645,
-"vay": 14579129154
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 14223616270,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 14223616270,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 14223616270,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 14223616270,
-"tcbg": "Thô có thang"
-}
 ]
 },
 "SX3-35": {
@@ -1691,7 +1366,12 @@
 "dt": "90.0",
 "dtxd": "308.9",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 16564133820
+"gia": 16564133820,
+"bg": {
+"tttd": 15956101302,
+"tts": 14761615978,
+"vay": 16531915387
+}
 },
 "SX31-10": {
 "src": [
@@ -1831,7 +1511,12 @@
 "dt": "90.0",
 "dtxd": "308.9",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 16447990045
+"gia": 16447990045,
+"bg": {
+"tttd": 15840535325,
+"tts": 14654673620,
+"vay": 16412325054
+}
 },
 "SX31-24": {
 "src": [
@@ -2163,20 +1848,6 @@
 },
 "quy": "Độc quyền VSL"
 },
-"SX4-10": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "246.0",
-"tcbg": "Thô có thang",
-"gia": 13467090278
-},
 "SX4-11": {
 "src": [
 "HD Homes",
@@ -2355,48 +2026,6 @@
 "SVH"
 ]
 },
-"SX4-34": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "240.7",
-"tcbg": "Thô có thang",
-"gia": 14127489048,
-"bg": {
-"tts": 12928650993,
-"vay": 14480104004
-},
-"offers": [
-{
-"src": "MICC",
-"gia": 14127489048,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 14127489048,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 14127489048,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 14127489048,
-"tcbg": "Thô có thang"
-}
-]
-},
 "SX4-35": {
 "src": [
 "HD Homes",
@@ -2444,20 +2073,6 @@
 "Mayhomes",
 "SVH"
 ]
-},
-"SX5-06": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "255,4",
-"tcbg": "Thô có thang",
-"gia": 13566625702
 },
 "SX5-07": {
 "src": [
@@ -2556,20 +2171,6 @@
 "Mayhomes",
 "SVH"
 ]
-},
-"SX5-19": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH"
-],
-"loai": "LK",
-"dt": "75.0",
-"dtxd": "250,7",
-"tcbg": "Thô có thang",
-"gia": 13330286128
 },
 "SX5-20": {
 "src": [
@@ -2971,9 +2572,9 @@
 "tcbg": "Thô có thang",
 "gia": 17518084585,
 "bg": {
-"tttd": 17348600859,
-"tts": 16050368748,
-"vay": 17957315574
+"tttd": 16905328359,
+"tts": 15640341686,
+"vay": 17514043074
 },
 "quy": "Độc quyền Đất Việt"
 },
@@ -3027,7 +2628,12 @@
 "dt": "80.0",
 "dtxd": "270.7",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 17425246197
+"gia": 17425246197,
+"bg": {
+"tttd": 16812952282,
+"tts": 15554865595,
+"vay": 17418447002
+}
 },
 "SX8-19": {
 "src": [
@@ -3197,7 +2803,12 @@
 "dt": "120.0",
 "dtxd": "264.8",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 23624614469
+"gia": 23624614469,
+"bg": {
+"tttd": 22685791573,
+"tts": 20986984861,
+"vay": 23507298664
+}
 },
 "SX9-04": {
 "src": [
@@ -3220,55 +2831,6 @@
 "dtxd": "279.4",
 "tcbg": "Thô có thang",
 "gia": 14628166383
-},
-"SX9-08": {
-"src": [
-"HD Homes",
-"MICC",
-"Mayhomes",
-"Newgen",
-"SVH",
-"VSL",
-"Đất Việt"
-],
-"loai": "LK",
-"dt": "80.0",
-"dtxd": "279,4",
-"tcbg": "Thô có thang",
-"gia": 14523424244,
-"bg": {
-"tttd": 14440000000,
-"tts": 13359000000,
-"vay": 14948000000
-},
-"quy": "Độc quyền HD Homes",
-"offers": [
-{
-"src": "MICC",
-"gia": 14523424244,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Đất Việt",
-"gia": 14523424244,
-"tcbg": "Thô có thang"
-},
-{
-"src": "VSL",
-"gia": 14523424244,
-"tcbg": "Thô có thang"
-},
-{
-"src": "Newgen",
-"gia": 14523424244,
-"tcbg": "Thô có thang"
-},
-{
-"src": "HD Homes",
-"gia": 14523424244,
-"tcbg": "Thô có thang"
-}
-]
 },
 "SX9-10": {
 "src": [
@@ -3320,7 +2882,12 @@
 "dt": "120.0",
 "dtxd": "265.8",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 17818006770
+"gia": 17818006770,
+"bg": {
+"tttd": 17203655206,
+"tts": 15914858104,
+"vay": 17823481453
+}
 },
 "SX9-20": {
 "src": [
@@ -3678,7 +3245,11 @@
 "dt": "150.0",
 "dtxd": "321.5",
 "tcbg": "Hoàn thiện tầng 1",
-"gia": 32267802036
+"gia": 32267802036,
+"bg": {
+"tttd": 31285803255,
+"tts": 28942596452
+}
 },
 "TL-1045": {
 "src": [
@@ -4276,9 +3847,9 @@
 "tcbg": "Hoàn thiện Tầng 1",
 "gia": 25219927373,
 "bg": {
-"tttd": 25011945473,
-"tts": 23139128126,
-"vay": 25888799965
+"tttd": 24273157973,
+"tts": 22455749688,
+"vay": 25150012465
 },
 "quy": "Độc quyền Đất Việt"
 },
@@ -4306,7 +3877,12 @@
 "dt": "150.0",
 "dtxd": "349.3",
 "tcbg": "Hoàn thiện tầng 1",
-"gia": 32775836461
+"gia": 32775836461,
+"bg": {
+"tttd": 31791305411,
+"tts": 29410304483,
+"vay": 32931169802
+}
 },
 "TL-1202": {
 "src": [
@@ -4407,7 +3983,12 @@
 "dt": "150.0",
 "dtxd": "356.8",
 "tcbg": "Hoàn thiện tầng 1",
-"gia": 32899747440
+"gia": 32899747440,
+"bg": {
+"tttd": 31914598476,
+"tts": 29524375190,
+"vay": 33058766635
+}
 },
 "TL-1228": {
 "src": [
@@ -4641,6 +4222,7 @@
 "TL-141": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -4664,16 +4246,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
@@ -4681,6 +4253,21 @@
 {
 "src": "Newgen",
 "gia": 19662643969,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 19760840555,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 19760840555,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 19760840555,
 "tcbg": "Giãn xây"
 }
 ]
@@ -4688,6 +4275,7 @@
 "TL-143": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -4711,16 +4299,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
@@ -4728,6 +4306,21 @@
 {
 "src": "Newgen",
 "gia": 19662643969,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 19760840555,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 19760840555,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 19760840555,
 "tcbg": "Giãn xây"
 }
 ]
@@ -4735,6 +4328,7 @@
 "TL-145": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -4758,16 +4352,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 19662643969,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 19662643969,
 "tcbg": "Giãn xây"
@@ -4775,6 +4359,21 @@
 {
 "src": "Newgen",
 "gia": 19662643969,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 19760840555,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 19760840555,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 19760840555,
 "tcbg": "Giãn xây"
 }
 ]
@@ -5052,9 +4651,9 @@
 "tcbg": "Thô không thang",
 "gia": 15406703040,
 "bg": {
-"tttd": 15324203040,
-"tts": 14177616335,
-"vay": 15862164336
+"tttd": 14878703040,
+"tts": 13765528835,
+"vay": 15416664336
 },
 "quy": "Độc quyền Đất Việt",
 "offers": [
@@ -5086,9 +4685,9 @@
 "tcbg": "Thô không thang",
 "gia": 15406703040,
 "bg": {
-"tttd": 15324203040,
-"tts": 14177616335,
-"vay": 15862164336
+"tttd": 14878703040,
+"tts": 13765528835,
+"vay": 15416664336
 },
 "quy": "Độc quyền Đất Việt"
 },
@@ -5152,7 +4751,12 @@
 "dt": "75.0",
 "dtxd": "244.7",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 15406703040
+"gia": 15406703040,
+"bg": {
+"tttd": 15175703040,
+"tts": 14040253835,
+"vay": 15713664336
+}
 },
 "TL-871": {
 "src": [
@@ -5193,7 +4797,12 @@
 "dt": "75.0",
 "dtxd": "241.4",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 15372364745
+"gia": 15372364745,
+"bg": {
+"tttd": 15141364745,
+"tts": 14008480169,
+"vay": 15678129213
+}
 },
 "TL-877": {
 "src": [
@@ -5915,6 +5524,7 @@
 "TĐX26-35": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -5938,16 +5548,6 @@
 "tcbg": "Thô"
 },
 {
-"src": "MICC",
-"gia": 22767810941,
-"tcbg": "Thô"
-},
-{
-"src": "Đất Việt",
-"gia": 22767810941,
-"tcbg": "Thô"
-},
-{
 "src": "VSL",
 "gia": 22767810941,
 "tcbg": "Thô"
@@ -5955,6 +5555,21 @@
 {
 "src": "Newgen",
 "gia": 22767810941,
+"tcbg": "Thô"
+},
+{
+"src": "MICC",
+"gia": 22881675909,
+"tcbg": "Thô"
+},
+{
+"src": "Đất Việt",
+"gia": 22881675909,
+"tcbg": "Thô"
+},
+{
+"src": "Mayhomes",
+"gia": 22881675909,
 "tcbg": "Thô"
 }
 ]
@@ -5971,6 +5586,7 @@
 "VN48-126": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -5994,16 +5610,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 15736709742,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 15736709742,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 15736709742,
 "tcbg": "Giãn xây"
@@ -6012,12 +5618,28 @@
 "src": "Newgen",
 "gia": 15736709742,
 "tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 15815356384,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 15815356384,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 15815356384,
+"tcbg": "Giãn xây"
 }
 ]
 },
 "VN48-128": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6041,16 +5663,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 15825275835,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 15825275835,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 15825275835,
 "tcbg": "Giãn xây"
@@ -6058,6 +5670,21 @@
 {
 "src": "Newgen",
 "gia": 15825275835,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 15904363512,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 15904363512,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 15904363512,
 "tcbg": "Giãn xây"
 }
 ]
@@ -6263,6 +5890,7 @@
 "VN69-89": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6286,16 +5914,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 40891560629,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 40891560629,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 40891560629,
 "tcbg": "Giãn xây"
@@ -6304,6 +5922,21 @@
 "src": "Newgen",
 "gia": 40891560629,
 "tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 41095970467,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 41095970467,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 41095970467,
+"tcbg": "Giãn xây"
 }
 ]
 },
@@ -6311,6 +5944,7 @@
 "src": [
 "FS",
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "VSL",
@@ -6328,16 +5962,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 29972242827,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 29972242827,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 29972242827,
 "tcbg": "Giãn xây"
@@ -6345,6 +5969,21 @@
 {
 "src": "Newgen",
 "gia": 29972242827,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 30122138068,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 30122138068,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 30122138068,
 "tcbg": "Giãn xây"
 }
 ]
@@ -6362,6 +6001,7 @@
 "VN73-12": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "VSL",
@@ -6379,16 +6019,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 28686397703,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 28686397703,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 28686397703,
 "tcbg": "Giãn xây"
@@ -6396,6 +6026,21 @@
 {
 "src": "Newgen",
 "gia": 28686397703,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 28829917999,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 28829917999,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 28829917999,
 "tcbg": "Giãn xây"
 }
 ]
@@ -6474,6 +6119,7 @@
 "VN79-20": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6497,16 +6143,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 55431211718,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 55431211718,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 55431211718,
 "tcbg": "Giãn xây"
@@ -6514,6 +6150,21 @@
 {
 "src": "Newgen",
 "gia": 55431211718,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 55708287258,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 55708287258,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 55708287258,
 "tcbg": "Giãn xây"
 }
 ]
@@ -6670,6 +6321,7 @@
 "VN93-03": {
 "src": [
 "MICC",
+"Mayhomes",
 "Newgen",
 "QLG",
 "SVH",
@@ -6693,16 +6345,6 @@
 "tcbg": "Giãn xây"
 },
 {
-"src": "MICC",
-"gia": 39765791002,
-"tcbg": "Giãn xây"
-},
-{
-"src": "Đất Việt",
-"gia": 39765791002,
-"tcbg": "Giãn xây"
-},
-{
 "src": "VSL",
 "gia": 39765791002,
 "tcbg": "Giãn xây"
@@ -6710,6 +6352,21 @@
 {
 "src": "Newgen",
 "gia": 39765791002,
+"tcbg": "Giãn xây"
+},
+{
+"src": "MICC",
+"gia": 39964790836,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Đất Việt",
+"gia": 39964790836,
+"tcbg": "Giãn xây"
+},
+{
+"src": "Mayhomes",
+"gia": 39964790836,
 "tcbg": "Giãn xây"
 }
 ]
@@ -6879,7 +6536,12 @@
 "dt": "100.1",
 "dtxd": "333.4",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 19905319975
+"gia": 19905319975,
+"bg": {
+"tttd": 19377319975,
+"tts": 17926972581,
+"vay": 20072628759
+}
 },
 "VT-106": {
 "src": [
@@ -6912,7 +6574,12 @@
 "dt": "150.7",
 "dtxd": "327.9",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 26169821139
+"gia": 26169821139,
+"bg": {
+"tttd": 25344821139,
+"tts": 23447119476,
+"vay": 26259290249
+}
 },
 "VT-11": {
 "src": [
@@ -6934,7 +6601,12 @@
 "dt": "195.6",
 "dtxd": "437.0",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 33390953806
+"gia": 33390953806,
+"bg": {
+"tttd": 32565953806,
+"tts": 30127398277,
+"vay": 33732821386
+}
 },
 "VT-114": {
 "src": [
@@ -6985,7 +6657,12 @@
 "dt": "100.0",
 "dtxd": "325.3",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 17160610940
+"gia": 17160610940,
+"bg": {
+"tttd": 16632610940,
+"tts": 15387214528,
+"vay": 17232275932
+}
 },
 "VT-120": {
 "src": [
@@ -7118,7 +6795,12 @@
 "dt": "100.0",
 "dtxd": "325.3",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 16624025382
+"gia": 16624025382,
+"bg": {
+"tttd": 16096025383,
+"tts": 14890670399,
+"vay": 16677004375
+}
 },
 "VT-140": {
 "src": [
@@ -8401,7 +8083,12 @@
 "dt": "304.4",
 "dtxd": "442.8",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 37160822455
+"gia": 37160822455,
+"bg": {
+"tttd": 36253322455,
+"tts": 33535192785,
+"vay": 37553545480
+}
 },
 "VT39-02": {
 "src": [
@@ -8452,7 +8139,12 @@
 "dt": "245.6",
 "dtxd": "410.7",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 31496971328
+"gia": 31496971328,
+"bg": {
+"tttd": 30589471328,
+"tts": 28296477994,
+"vay": 31691297383
+}
 },
 "VT39-08": {
 "src": [
@@ -8494,7 +8186,12 @@
 "dt": "245.6",
 "dtxd": "406.8",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 30090117652
+"gia": 30090117652,
+"bg": {
+"tttd": 29182617652,
+"tts": 26994611982,
+"vay": 30235449465
+}
 },
 "VT39-12": {
 "src": [
@@ -8515,7 +8212,12 @@
 "dt": "245.6",
 "dtxd": "406.8",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 29862562860
+"gia": 29862562860,
+"bg": {
+"tttd": 28955062860,
+"tts": 26784038177,
+"vay": 29999970212
+}
 },
 "VT39-14": {
 "src": [
@@ -9572,7 +9274,12 @@
 "dt": "225.0",
 "dtxd": "368.6",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 29414347721
+"gia": 29414347721,
+"bg": {
+"tttd": 28506847721,
+"tts": 26370159629,
+"vay": 29535731331
+}
 },
 "VT41-09": {
 "src": [
@@ -9640,7 +9347,12 @@
 "dt": "225.0",
 "dtxd": "376.1",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 27201053804
+"gia": 27201053804,
+"bg": {
+"tttd": 26293553804,
+"tts": 24322024187,
+"vay": 27245363459
+}
 },
 "VT41-11": {
 "src": [
@@ -9662,7 +9374,12 @@
 "dt": "225.0",
 "dtxd": "376.1",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 27201053804
+"gia": 27201053804,
+"bg": {
+"tttd": 26293553804,
+"tts": 24322024187,
+"vay": 27245363459
+}
 },
 "VT41-111": {
 "src": [
@@ -11389,7 +11106,12 @@
 "dt": "112.6",
 "dtxd": "245.4",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 17142678717
+"gia": 17142678717,
+"bg": {
+"tttd": 16911678717,
+"tts": 15645149600,
+"vay": 17510810638
+}
 },
 "VT47-24": {
 "src": [
@@ -11533,7 +11255,12 @@
 "dt": "128.5",
 "dtxd": "283.8",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 17459985153
+"gia": 17459985153,
+"bg": {
+"tttd": 17228985153,
+"tts": 15938087070,
+"vay": 17839489259
+}
 },
 "VT47-42": {
 "src": [
@@ -11672,7 +11399,12 @@
 "dt": "112.5",
 "dtxd": "222.9",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 16895025672
+"gia": 16895025672,
+"bg": {
+"tttd": 16664025672,
+"tts": 15415996100,
+"vay": 17254524473
+}
 },
 "VT47-64": {
 "src": [
@@ -12059,9 +11791,9 @@
 "tcbg": "Thô không thang",
 "gia": 40543127985,
 "bg": {
-"tttd": 40378127985,
-"tts": 37352546902,
-"vay": 41795840823
+"tttd": 39635627985,
+"tts": 36665734402,
+"vay": 41053340823
 },
 "quy": "Độc quyền Đất Việt"
 },
@@ -12190,7 +11922,12 @@
 "dt": "291.9",
 "dtxd": "450.2",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 39039916838
+"gia": 39039916838,
+"bg": {
+"tttd": 38726416838,
+"tts": 35824073352,
+"vay": 40091816298
+}
 },
 "VT47A-37": {
 "src": [
@@ -12207,9 +11944,9 @@
 "tcbg": "Thô không thang",
 "gia": 39088694246,
 "bg": {
-"tttd": 38923694246,
-"tts": 36006560787,
-"vay": 40290798193
+"tttd": 38181194246,
+"tts": 35319748287,
+"vay": 39548298193
 },
 "quy": "Độc quyền Đất Việt"
 },
@@ -12228,9 +11965,9 @@
 "tcbg": "Thô không thang",
 "gia": 37511191172,
 "bg": {
-"tttd": 37346191172,
-"tts": 34547336117,
-"vay": 38658098531
+"tttd": 36603691172,
+"tts": 33860523617,
+"vay": 37915598531
 },
 "quy": "Độc quyền Đất Việt",
 "offers": [
@@ -12301,7 +12038,12 @@
 "dt": "270.0",
 "dtxd": "448.6",
 "tcbg": "Bàn giao thô - không thang",
-"gia": 36388526408
+"gia": 36388526408,
+"bg": {
+"tttd": 36075026408,
+"tts": 33371575117,
+"vay": 37347609510
+}
 },
 "VT47A-43": {
 "src": [
@@ -12513,9 +12255,9 @@
 "tcbg": "Thô không thang",
 "gia": 35756956068,
 "bg": {
-"tttd": 35591956068,
-"tts": 32924363454,
-"vay": 36842607621
+"tttd": 34849456068,
+"tts": 32237550954,
+"vay": 36100107621
 },
 "quy": "Độc quyền Đất Việt"
 },
@@ -12728,9 +12470,9 @@
 "tcbg": "Thô không thang",
 "gia": 32197211557,
 "bg": {
-"tttd": 32032211557,
-"tts": 29631594530,
-"vay": 33158274503
+"tttd": 31289711557,
+"tts": 28944782030,
+"vay": 32415774503
 },
 "quy": "Độc quyền Đất Việt"
 },
@@ -13236,7 +12978,12 @@
 "dt": "270.0",
 "dtxd": "450.0",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 33303495343
+"gia": 33303495343,
+"bg": {
+"tttd": 32395995343,
+"tts": 29967252237,
+"vay": 33561171293
+}
 },
 "VT56-30": {
 "src": [
@@ -13258,7 +13005,12 @@
 "dt": "270.0",
 "dtxd": "442.1",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 33257110441
+"gia": 33257110441,
+"bg": {
+"tttd": 32349610441,
+"tts": 29924226497,
+"vay": 33513218782
+}
 },
 "VT56-32": {
 "src": [
@@ -13294,7 +13046,12 @@
 "dt": "282.4",
 "dtxd": "442.1",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 34559912174
+"gia": 34559912174,
+"bg": {
+"tttd": 33652412174,
+"tts": 31129290798,
+"vay": 34861631315
+}
 },
 "VT56-35": {
 "src": [
@@ -13388,7 +13145,12 @@
 "dt": "234.0",
 "dtxd": "385.0",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 27760896310
+"gia": 27760896310,
+"bg": {
+"tttd": 26853396310,
+"tts": 24839796512,
+"vay": 27824838716
+}
 },
 "VT57-05": {
 "src": [
@@ -13522,7 +13284,12 @@
 "dt": "233.8",
 "dtxd": "381.8",
 "tcbg": "Bàn giao thô - có thang",
-"gia": 27945232332
+"gia": 27945232332,
+"bg": {
+"tttd": 27037732332,
+"tts": 25010297692,
+"vay": 28015630998
+}
 },
 "VT57-43": {
 "src": [
@@ -13600,6 +13367,46 @@
 "gia": 24022984752,
 "why": "bảng hàng ghi Check admin"
 },
+"SX2-23": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"Newgen",
+"SVH",
+"VSL",
+"Việt Á Land"
+],
+"loai": "LK",
+"dt": "75.0",
+"dtxd": "251.0",
+"tcbg": "Thô có thang",
+"gia": 13333462791,
+"bg": {
+"tttd": 13185000000,
+"tts": 12198000000,
+"vay": 13648000000
+},
+"quy": "Độc quyền VSL",
+"offers": [
+{
+"src": "Việt Á Land",
+"gia": 13065584245,
+"tcbg": "Thô có thang"
+},
+{
+"src": "VSL",
+"gia": 13333462791,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 13333462791,
+"tcbg": "Thô có thang"
+}
+],
+"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
+},
 "SX3-17": {
 "src": [
 "HD Homes",
@@ -13617,6 +13424,61 @@
 "vay": 16632000000
 },
 "quy": "Độc quyền HD Homes",
+"why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
+},
+"SX9-08": {
+"src": [
+"HD Homes",
+"MICC",
+"Mayhomes",
+"Newgen",
+"SVH",
+"VSL",
+"Đất Việt"
+],
+"loai": "LK",
+"dt": "80.0",
+"dtxd": "279,4",
+"tcbg": "Thô có thang",
+"gia": 14523424244,
+"bg": {
+"tttd": 14440000000,
+"tts": 13359000000,
+"vay": 14948000000
+},
+"quy": "Độc quyền HD Homes",
+"offers": [
+{
+"src": "VSL",
+"gia": 14523424244,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Newgen",
+"gia": 14523424244,
+"tcbg": "Thô có thang"
+},
+{
+"src": "HD Homes",
+"gia": 14523424244,
+"tcbg": "Thô có thang"
+},
+{
+"src": "MICC",
+"gia": 14595913373,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Đất Việt",
+"gia": 14595913373,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Mayhomes",
+"gia": 14595913373,
+"tcbg": "Thô có thang"
+}
+],
 "why": "quỹ độc quyền chưa bôi nhưng Mayhomes bôi đỏ"
 },
 "TL-127": {
@@ -13977,6 +13839,13 @@
 "tcbg": "Thô có thang",
 "gia": 13988000000
 },
+"SX2-07": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "241.5",
+"tcbg": "Thô có thang"
+},
 "SX2-12": {
 "since": "30/11/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Newstarland",
@@ -13984,6 +13853,27 @@
 "dtxd": "262.4",
 "tcbg": "Thô có thang",
 "gia": 80000000000
+},
+"SX2-15": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "251.0",
+"tcbg": "Thô có thang"
+},
+"SX2-17": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "249.2",
+"tcbg": "Thô có thang"
+},
+"SX2-19": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "248.8",
+"tcbg": "Thô có thang"
 },
 "SX22-03": {
 "loai": "LK",
@@ -14190,6 +14080,13 @@
 "tcbg": "Thô có thang",
 "gia": 12976039048
 },
+"SX3-16": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "251.0",
+"tcbg": "Thô có thang"
+},
 "SX3-18": {
 "since": "22/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: MICC",
@@ -14207,8 +14104,22 @@
 "tcbg": "Thô có thang",
 "gia": 16150274761
 },
+"SX3-21": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "242.1",
+"tcbg": "Thô có thang"
+},
 "SX3-23": {
 "since": "29/12/2026",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "240.7",
+"tcbg": "Thô có thang"
+},
+"SX3-33": {
+"since": "02/01/2027",
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
 "dt": "75.0",
 "dtxd": "240.7",
@@ -14365,6 +14276,13 @@
 "tcbg": "Thô có thang",
 "gia": 13346877432
 },
+"SX4-10": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "246.0",
+"tcbg": "Thô có thang"
+},
 "SX4-14": {
 "since": "22/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Minh Minh"
@@ -14409,6 +14327,13 @@
 "dtxd": "250.7",
 "gia": 12933000000
 },
+"SX4-34": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "240.7",
+"tcbg": "Thô có thang"
+},
 "SX4-37": {
 "since": "29/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
@@ -14434,6 +14359,13 @@
 "tcbg": "Thô có thang",
 "gia": 13659911669
 },
+"SX5-06": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "255.4",
+"tcbg": "Thô có thang"
+},
 "SX5-12": {
 "since": "29/12/2026",
 "why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
@@ -14449,6 +14381,13 @@
 "dtxd": "246.2",
 "tcbg": "Thô có thang",
 "gia": 16521863765
+},
+"SX5-19": {
+"since": "02/01/2027",
+"why": "đại lý bôi đỏ / ghi đã bán: Mayhomes",
+"dt": "75.0",
+"dtxd": "250.7",
+"tcbg": "Thô có thang"
 },
 "SX5-23": {
 "since": "29/12/2026",
