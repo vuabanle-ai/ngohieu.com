@@ -1,7 +1,7 @@
 """Dò ô lô biệt thự / liền kề trên ảnh x4 (Real-ESRGAN) của tổng mặt bằng OCP1 -> đa giác vector.
 Chỉ để VẼ LẠI nét viền cho sắc khi phóng to; vị trí, hình dạng lấy đúng theo ảnh CĐT (không thêm, không bớt lô)."""
 import cv2, numpy as np, json, sys
-im = cv2.imread('/tmp/sr/full_x4.png')
+im = cv2.imread('/tmp/tm/base_x4.png')
 H, W = im.shape[:2]
 hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
 h, s, v = hsv[..., 0].astype(np.int16), hsv[..., 1].astype(np.int16), hsv[..., 2].astype(np.int16)
@@ -10,7 +10,7 @@ CL = {
     'xanh': ((h >= 24) & (h <= 44) & (s >= 85) & (v >= 190)),
 }
 # vùng loại trừ (toạ độ ảnh gốc 2576x1814): khung chú thích trái dưới, bản đồ nhỏ góc phải trên, khối thông tin trái trên
-EX = [(0, 1080, 1000, 1814), (2030, 0, 2576, 540), (0, 0, 620, 470)]
+EX = [(0, 1260, 660, 1814), (2060, 0, 2576, 480), (0, 0, 760, 470), (2200, 1590, 2576, 1814), (620, 1380, 800, 1560)]
 ex = np.zeros((H, W), np.uint8)
 for x0, y0, x1, y1 in EX: ex[y0 * 4:y1 * 4, x0 * 4:x1 * 4] = 1
 COL = {'tim': '#b48fd6', 'xanh': '#d8ee7a'}

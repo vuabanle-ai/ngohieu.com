@@ -133,7 +133,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="bc-san" id="sanKhau">
 <div id="stage" aria-label="Sa bàn Vinhomes Ocean Park 1">
  <div id="world">
-  <img id="nen" src="nen-ocp1-nho.webp" alt="Tổng mặt bằng tiện ích Vinhomes Ocean Park 1" width="2576" height="1814">
+  <img id="nen" src="nen-ocp1-nho.webp?v=2" alt="Tổng mặt bằng tiện ích Vinhomes Ocean Park 1" width="2576" height="1814">
   <div id="hd4" aria-hidden="true"></div>
   <div id="loVec" aria-hidden="true"></div>
   <svg id="zones" viewBox="0 0 2576 1814" aria-hidden="true"></svg>
@@ -231,7 +231,7 @@ const Z = [
  { id: 'mwf', type: 'cao', du: 'MWF', name: 'Masteri Waterfront', tag: 'Căn hộ · Masterise Homes',
    sub: 'Bờ Tây hồ trung tâm 24,5 ha · phân khu Miami & Hawaii',
    facts: [['Phân khu', 'Miami (M1–M3) · Hawaii (H1–H3)'], ['Hawaii', 'H1 26 tầng · H2 38 tầng · H3 26 tầng'], ['Bàn giao', 'Miami 2023 · Hawaii 2024'], ['Pháp lý', 'Sổ hồng lâu dài']],
-   polys: [[[1305,995],[1345,925],[1235,820],[1195,845],[1200,997],[1216,997],[1246,950],[1306,987],[1301,995]], [[1214,1000],[1100,1005],[1090,1060],[1165,1130],[1210,1135],[1251,1067],[1195,1031]]], at: [1240, 830] },
+   polys: [[[1305,995],[1345,925],[1235,820],[1195,845],[1200,997],[1212,997],[1235,955],[1288,987],[1283,995]],[[1210,1000],[1100,1005],[1090,1060],[1165,1130],[1210,1135],[1255,1060],[1305,1000],[1280,1000],[1247,1059],[1195,1027]]], at: [1240, 830] },
  { id: 'pav', type: 'cao', du: 'PAV', name: 'The Pavilion', tag: 'Căn hộ · Vinhomes',
    sub: 'Cụm tòa P1–P4 phía Bắc dự án (vị trí tham khảo)',
    facts: [['Tòa', 'P1 · P2 · P3 · P4'], ['Quỹ căn', 'bảng tầng × căn từ đại lý F1']],
@@ -320,7 +320,7 @@ function veLo(d) {
   });
   const p = new URLSearchParams(location.search).get('khu'); if (p && KTM[p]) open(KTM[p], true);
 }
-fetch('tmdv.json?v=1').then(r => r.ok ? r.json() : null).then(d => d && veLo(d)).catch(() => {});
+fetch('tmdv.json?v=2').then(r => r.ok ? r.json() : null).then(d => d && veLo(d)).catch(() => {});
 function moLo(l, fly) {
   LO.forEach(o => o.el.classList.toggle('act', o === l)); loCur = l;
   const z = KTM[l.k]; if (curZ !== z) open(z);
@@ -384,10 +384,10 @@ $('zOut').onclick = () => zoomAt(1 / 1.4, SW() / 2, SH() / 2);
 $('zFit').onclick = fit;
 addEventListener('resize', () => { clamp(); apply() });
 fit();
-const big = new Image(); big.onload = () => { if (!hdOn) $('nen').src = big.src }; big.src = 'nen-ocp1.webp';
+const big = new Image(); big.onload = () => { if (!hdOn) $('nen').src = big.src }; big.src = 'nen-ocp1.webp?v=2';
 // ảnh nét gấp đôi (AI phóng to) chỉ tải khi phóng to cần thêm chi tiết
 function hd() { if (hdOn || s * (devicePixelRatio || 1) < 1.05) return; hdOn = true;
-  const h = new Image(); h.onload = () => { $('nen').src = h.src }; h.src = 'nen-ocp1-hd.webp' }
+  const h = new Image(); h.onload = () => { $('nen').src = h.src }; h.src = 'nen-ocp1-hd.webp?v=2' }
 // Đang kéo/phóng thì để trình duyệt giữ lớp ảnh (mượt); dừng tay 250 ms thì bỏ will-change để iPad vẽ lại đúng độ nét ở mức phóng mới
 var dongT = 0;
 function dong() { world.classList.add('dong'); clearTimeout(dongT); dongT = setTimeout(() => world.classList.remove('dong'), 250) }
@@ -395,7 +395,7 @@ function dong() { world.classList.add('dong'); clearTimeout(dongT); dongT = setT
 var loNap = false;
 function loVec() {
   const on = s * (devicePixelRatio || 1) >= 1.15, el = $('loVec');
-  if (on && !loNap) { loNap = true; fetch('lo-vector.svg?v=1').then(r => r.ok ? r.text() : '').then(t => { el.innerHTML = t; loVec() }).catch(() => {}) }
+  if (on && !loNap) { loNap = true; fetch('lo-vector.svg?v=2').then(r => r.ok ? r.text() : '').then(t => { el.innerHTML = t; loVec() }).catch(() => {}) }
   el.classList.toggle('on', on && !!el.firstElementChild);
 }
 // ảnh nét gấp 4 (AI phóng to) cắt 8×6 mảnh, chỉ tải mảnh đang nhìn khi phóng to sát
@@ -410,7 +410,7 @@ function hd4Now() {
     if (T4[k] || R < x0 || L > x1 || B < y0 || Tp > y1) continue;
     const im = T4[k] = new Image(); im.decoding = 'async'; im.alt = '';
     im.style.cssText = `left:${L}px;top:${Tp}px;width:${R - L + 1.5}px;height:${B - Tp + 1.5}px`;
-    im.onload = () => im.classList.add('ok'); im.src = 'hd4/' + k + '.webp'; $('hd4').appendChild(im);
+    im.onload = () => im.classList.add('ok'); im.src = 'hd4/' + k + '.webp?v=2'; $('hd4').appendChild(im);
   }
 }
 $('nen').decode?.().catch(() => {}).finally(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 500) });

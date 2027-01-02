@@ -6,7 +6,7 @@ hai khu TMDV thấp tầng anh Hiếu gửi ngày 02/01/2027.
 - Malibu Walk (ô đất B3-CC01): 60 căn, DT đất / DT xây dựng chép đúng vòng tròn trên ảnh,
   mặt tiền chép từ chuỗi kích thước in dọc hai cạnh ngoài (căn 1-20, 41-60). Căn 21-40 bản vẽ không ghi kích thước.
 Hình lô dựng lại theo ảnh (minh họa); vị trí khớp mặt bằng tổng thể: HD09 theo 4 tủ điện + 2 đầu dãy,
-Malibu theo khối dãy nhà trên nen-ocp1-hd.webp. Toạ độ ra là toạ độ ảnh nền 2576×1814."""
+Malibu theo khối dãy nhà trên nen-ocp1-hd.webp (nền bản mới 02/01/2027, đặt cùng khung ảnh cũ bằng khớp SIFT). Toạ độ ra là toạ độ ảnh nền 2576×1814."""
 import json, numpy as np, os
 OUT = os.path.join(os.path.dirname(__file__), '..', 'du-an', 'vinhomes-ocean-park', 'tmdv.json')
 
@@ -67,7 +67,7 @@ for i, r in enumerate(TOP[20:30]): hp[r[0]] = quad(X3[i], X3[i+1], t3, d3)
 for i, r in enumerate(BOT[21:31]): hp[r[0]] = quad(X3[i], X3[i+1], d3, 528.5)
 # ảnh HD09 (1600 px) -> nen-ocp1-hd.webp (5152 px): 4 góc dãy nhà khớp dải nhà trên mặt bằng tổng thể
 MH = fit([(197, 292), (1545, 382), (1545, 528.5), (166, 528.5)],
-         [(1933, 696), (2198, 975), (2180, 1022), (1892.5, 740)])
+         [(1933, 696), (2202, 980), (2184, 1032), (1892.5, 740)])
 lots = []
 for r in TOP + BOT:
     ma, mau, t1_, th, xd = r
@@ -99,6 +99,9 @@ ngoai = khoi((1391, 1643), (2025, 595), (932, 1366), 28)
 trong = khoi((1391, 1643), (2025, 595), (932, 1366), 23, 28)
 # ảnh Malibu (2560 px) -> nen-ocp1-hd.webp: khối dãy 21-60 khớp khối xanh trên mặt bằng tổng thể
 MM = fit([(1391, 1643), (2025, 595), (932, 1366)], [(2509, 2133), (2607, 1976), (2440.7, 2090.6)])
+# 02/01/2027 nền đổi sang tổng mặt bằng bản mới (MICC): khối Malibu vẽ gọn hơn, dời về đúng khối nhà trên nền mới
+KM = fit([(2492.5, 1905), (2607.5, 1972.5), (2505, 2130), (2395, 2062.5)], [(2470, 1915), (2572.5, 1972.5), (2487.5, 2110), (2397.5, 2055)])
+MM = np.vstack([MM, [0, 0, 1]]); MM = (np.vstack([KM, [0, 0, 1]]) @ MM)[:2]
 for i in range(1, 61):
     p = trai[i-1] if i <= 20 else trong[i-21] if i <= 40 else ngoai[i-41]
     mt = None if 21 <= i <= 40 else (str(W[(i-1) % 20]).replace('.', ',') + ' m')
