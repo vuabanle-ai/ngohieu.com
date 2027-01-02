@@ -231,7 +231,7 @@ const Z = [
  { id: 'mwf', type: 'cao', du: 'MWF', name: 'Masteri Waterfront', tag: 'Căn hộ · Masterise Homes',
    sub: 'Bờ Tây hồ trung tâm 24,5 ha · phân khu Miami & Hawaii',
    facts: [['Phân khu', 'Miami (M1–M3) · Hawaii (H1–H3)'], ['Hawaii', 'H1 26 tầng · H2 38 tầng · H3 26 tầng'], ['Bàn giao', 'Miami 2023 · Hawaii 2024'], ['Pháp lý', 'Sổ hồng lâu dài']],
-   polys: [[[1195,845],[1235,820],[1345,925],[1305,995],[1200,997]], [[1100,1005],[1200,1000],[1305,1000],[1255,1060],[1210,1135],[1165,1130],[1090,1060]]], at: [1240, 830] },
+   polys: [[[1305,995],[1345,925],[1235,820],[1195,845],[1200,997],[1216,997],[1246,950],[1306,987],[1301,995]], [[1214,1000],[1100,1005],[1090,1060],[1165,1130],[1210,1135],[1251,1067],[1195,1031]]], at: [1240, 830] },
  { id: 'pav', type: 'cao', du: 'PAV', name: 'The Pavilion', tag: 'Căn hộ · Vinhomes',
    sub: 'Cụm tòa P1–P4 phía Bắc dự án (vị trí tham khảo)',
    facts: [['Tòa', 'P1 · P2 · P3 · P4'], ['Quỹ căn', 'bảng tầng × căn từ đại lý F1']],
@@ -300,7 +300,7 @@ function veLo(d) {
   const g = document.createElementNS(NS, 'g'); g.id = 'tmdv'; svg.appendChild(g);
   for (const k in KTM) { const z = KTM[k], pts = LO.filter(l => l.k === k).flatMap(l => l.p);
     if (!pts.length) continue;
-    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); z.at = [(Math.min(...xs) + Math.max(...xs)) / 2, Math.min(...ys) - 6];
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); z.at = [(Math.min(...xs) + Math.max(...xs)) / 2, Math.min(...ys) - 6]; z.bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     z.poly = null; Z.push(z); veKhu(z); z.pinEl.classList.add('dot') }
   LO.forEach(l => {
     const e = document.createElementNS(NS, 'polygon'); e.setAttribute('points', l.p.map(q => q.join(',')).join(' '));
@@ -343,7 +343,7 @@ function apply() {
   world.style.transform = `translate(${tx}px,${ty0}px) scale(${s})`;
   world.style.setProperty('--sw', (0.75 / s).toFixed(3) + 'px');
   world.style.setProperty('--k', Math.min(1.7, Math.max(.5, .6 / s)));
-  hd(); hd4(); loVec(); dong(); world.classList.toggle('gan', s >= 2.2);
+  hd(); hd4(); loVec(); dong(); world.classList.toggle('gan', s >= 2);
 }
 function clamp() {
   const vw = SW(), vh = SH(), w = W * s, h = H * s;
@@ -417,14 +417,14 @@ $('nen').decode?.().catch(() => {}).finally(() => { $('load').style.opacity = 0;
 
 // ---- thẻ thông tin ----
 let curZ = null, curF = { toa: '', loai: '' };
-function center(z) { const p = z.poly || (z.polys ? z.polys.flat() : null); if (!p) return z.at; const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2] }
+function center(z) { if (z.bb) return [(z.bb[0] + z.bb[2]) / 2, (z.bb[1] + z.bb[3]) / 2]; const p = z.poly || (z.polys ? z.polys.flat() : null); if (!p) return z.at; const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2] }
 function open(z, fly) {
   curZ = z; curF = { toa: '', loai: '' };
   Z.forEach(o => o.el.forEach(e => e.classList.toggle('act', o === z)));
   document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.z === z.id));
   $('cTag').textContent = z.tag; $('cTitle').textContent = z.name; $('cSub').textContent = z.sub;
   render(); $('card').classList.add('show');
-  if (fly) { const c = center(z); flyTo(c[0], c[1], Math.max(s, innerWidth <= 1100 ? .45 : .7)) }
+  if (fly) { const c = center(z); flyTo(c[0], c[1], z.bb ? Math.min(4, innerWidth / ((z.bb[2] - z.bb[0]) * 1.25), innerHeight * .6 / (z.bb[3] - z.bb[1])) : Math.max(s, innerWidth <= 1100 ? .45 : .7)) }
   TRACK('xem_khu', { view: z.id });
 }
 function close() { $('card').classList.remove('show'); curZ = null; Z.forEach(o => o.el.forEach(e => e.classList.remove('act')));
