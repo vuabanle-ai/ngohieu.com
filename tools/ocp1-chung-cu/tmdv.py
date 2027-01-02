@@ -85,6 +85,21 @@ def khop(lots, rows, s1=None, a1=None):
     def P(q): return [round(ct.x + tx + s * (c * (q[0] - cs.x) + si * (q[1] - cs.y)), 2), round(ct.y + ty + s * (si * (q[0] - cs.x) - c * (q[1] - cs.y)), 2)]
     return P, -best.fun, s, a
 
+def vao_o(rows, o):
+    """Dãy nhà OSM (vị trí thật) lệch ô hồng trên tổng mặt bằng vài mét, có dãy tràn sang lô biệt thự bên cạnh
+    (anh Hiếu báo 02/01/2027). Dời, xoay nhẹ, co giãn cả cụm dãy cho nằm gọn trong ô, rồi cắt phần còn lòi ra ngoài ô."""
+    U = ok(unary_union([ok(Polygon(r)) for r in rows])); c = U.centroid
+    def bien(v, g): return affinity.translate(affinity.rotate(affinity.scale(g, v[3], v[3], origin=c), v[2], origin=c), v[0], v[1])
+    def f(v): g = bien(v, U); return -(g.intersection(o).area / g.area) + .002 * (abs(v[0]) + abs(v[1])) + 2 * abs(v[3] - 1)
+    best = min((minimize(f, [dx, dy, 0, 1], method='Nelder-Mead', options=dict(maxiter=600)) for dx in (-6, 0, 6) for dy in (-6, 0, 6)), key=lambda r: r.fun)
+    v = best.x; v[3] = min(1.05, max(.9, v[3])); v[2] = max(-6, min(6, v[2])); ra = []
+    for r in rows:
+        g = ok(bien(v, ok(Polygon(r)))).intersection(o.buffer(-.5))
+        for h in (g.geoms if hasattr(g, 'geoms') else [g]):
+            if h.geom_type == 'Polygon' and h.area > 25: ra.append([list(q) for q in list(h.simplify(.3).exterior.coords)[:-1]])
+    print('   dãy OSM dời %.1f, %.1f m, xoay %.1f°, co %.2f; nằm trong ô %.0f%%' % (v[0], v[1], v[2], v[3], -f(v) * 100 if False else bien(v, U).intersection(o).area / bien(v, U).area * 100))
+    return ra
+
 out = []; moc = None; xem = sys.argv[sys.argv.index('--xem') + 1] if '--xem' in sys.argv else None
 for k in KHU:
     rows = ROWS.get(k.get('osm') or k['id'], []); them = [rows[i] for i in k.get('them', [])]
@@ -94,6 +109,7 @@ for k in KHU:
         c = unary_union([Polygon(r) for r in rows]).centroid if rows else Point(*px2m(*k['diem']))
         vung = o_hong(c.x, c.y); assert vung is not None, k['id']
         rows = [r for r in rows if vung.buffer(15).contains(Polygon(r).centroid)]   # chỉ dãy nằm trong ô hồng; dãy ngoài ô đã có trên nền
+        if rows: rows = vao_o(rows, vung)
     d = dict(id=k['id'], ten=k['ten'], ngan=k['ngan'], cum=k['cum'], vt=k['vt'], mau=k['mau'], mo=k['mo'], facts=k.get('facts', []))
     if k.get('lo'):
         lots = [l for l in LO if l['k'] == k['lo']]; P, iou, s, a = khop(lots, rows, *(moc or ())); moc = moc or (s, a); a = math.degrees(a)
