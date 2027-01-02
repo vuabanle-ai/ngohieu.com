@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "22:56 01/01/2027",
+ "updated": "09:35 02/01/2027",
  "nguon": "Bảng hàng các đại lý phân phối",
  "available": {
   "DLTH-03": {
@@ -2377,6 +2377,11 @@
      "gia": null
     }
    ]
+  },
+  "LV-02": {
+   "src": "HDHOMES",
+   "loai": "Biệt thự song lập",
+   "dt": 211.4
   },
   "LV16-43": {
    "src": "MAYHOMES",
