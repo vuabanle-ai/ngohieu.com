@@ -15,6 +15,13 @@ export async function chungCu({ THREE, scene, W, H, GEO, canvas, camera, addLabe
     const t = new THREE.TextureLoader().load('/du-an/The-Parkland/' + N.anh); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, transparent: true, depthWrite: false })); m.position.y = .06; m.renderOrder = .5; scene.add(m);
     const v = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(P.ranh.map(q => { const [x, z] = vP(q); return new THREE.Vector3(x, .3, z) })), new THREE.LineBasicMaterial({ color: 0xe31b23 })); v.renderOrder = 3; scene.add(v) }
+  // phối cảnh tổng mặt bằng các dự án chung cư khác (quanh/phoi-canh-cc.json, tools/phoi_canh_cc.py), cắt theo ranh dự án; anh Hiếu yêu cầu 02/01/2027
+  fetch('/du-an/vinhomes-ocean-park-2/quanh/phoi-canh-cc.json?v=6').then(x => x.json()).then(PC => { for (const l of PC.lop) { if (/Parkland|Fullton/.test(l.ten)) continue;
+    const [a, b, c, d, e, f] = l.A, det = a * e - b * d, uv = ([X, Y]) => { const u = (e * (X - c) - b * (Y - f)) / det, v = (-d * (X - c) + a * (Y - f)) / det; return [u / l.w, 1 - v / l.h] };
+    const xz = l.cat.map(q => tu(...q)), tg = THREE.ShapeUtils.triangulateShape(xz.map(([x, z]) => new THREE.Vector2(x, z)), []), g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(xz.flatMap(([x, z]) => [x, 0, z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(l.cat.flatMap(uv), 2)); g.setIndex(tg.flat());
+    const t = new THREE.TextureLoader().load(l.url + '?v=2'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, transparent: true, depthWrite: false, alphaTest: .02 })); m.position.y = .07; m.renderOrder = .4; scene.add(m) } }).catch(e => console.warn('phối cảnh chung cư', e));
   // The Fullton Regal (CapitaLand, thấp tầng): tổng mặt bằng chủ đầu tư ốp đúng khu đất
   const FR = FULLTON.ranh.map(q => tu(...q)), FT = { da: 'The Fullton Regal', n: 0, kt: { ghi: '348 căn nhà phố, biệt thự của CapitaLand trong Ocean Park 3.', d3: 'The-Fullton-Regal/' } };
   { const [a, b, c, d, e, f] = FULLTON.A, det = a * e - b * d, g = new THREE.ShapeGeometry(hinh(FULLTON.ranh.map(([x, y]) => [x - c, -(y - f)]))), p = g.attributes.position, uv = [], ps = [];
