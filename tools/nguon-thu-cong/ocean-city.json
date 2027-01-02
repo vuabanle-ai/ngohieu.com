@@ -1,0 +1,10 @@
+{
+ "_ghi_chu": "Căn nhập tay từ phiếu tính giá anh Hiếu gửi (tools/auto_sync_ocean_city.py đọc). Tên đại lý chỉ dùng nội bộ, không hiện ra web. gia = giá gồm VAT + KPBT; tttd = tổng giá PA thanh toán theo tiến độ; tts = PA thanh toán sớm; vay = PA vay HTLS 18 tháng. bang_gia = ngày bảng giá in trên phiếu; gia_cu = true khi phiếu theo bảng giá cũ. Gỡ căn khỏi tệp thì web gỡ hẳn.",
+ "cap_nhat": "18:37 02/01/2027",
+ "can": {
+  "AD9-01":  {"src": "Home Plus", "loai": "Biệt thự đơn lập", "dt": "257.5", "dtxd": "476.2", "tcbg": "Thô", "gia": 61300000000, "tttd": 60259194618, "tts": 55732879603, "vay": 62397332521, "bang_gia": "01/10/2026", "gia_cu": true},
+  "AD10-02": {"src": "Home Plus", "loai": "Biệt thự đơn lập", "dt": "257.5", "dtxd": "476.2", "tcbg": "Thô", "gia": 62200000000, "tttd": 61154836439, "tts": 56561662827, "vay": 63324175021, "bang_gia": "01/10/2026", "gia_cu": true},
+  "NT-09":   {"src": "Home Plus", "loai": "Biệt thự đơn lập", "dt": "283.1", "dtxd": "444.1", "tcbg": "Thô", "gia": 83200000000, "tttd": 82052964726, "tts": 75896982363, "vay": 84951614058, "bang_gia": "01/10/2026", "gia_cu": true},
+  "NT-10":   {"src": "Home Plus", "loai": "Biệt thự đơn lập", "dt": "283.1", "dtxd": "444.1", "tcbg": "Thô", "gia": 81274373169, "tttd": 80129143083, "tts": 74118396557, "vay": 82960015691, "bang_gia": "01/01/2027"}
+ }
+}

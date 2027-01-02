@@ -204,6 +204,14 @@ def main():
                 if dq: dq_ok.add(code)
                 if ck: chk_txt.add(code)
                 info.setdefault(code, []).append((ten, dq, q))
+    # căn nhập tay từ phiếu tính giá anh Hiếu gửi (tools/nguon-thu-cong/ocean-city.json)
+    TAY = {}
+    try: TAY = json.load(open(os.path.join(ROOT, 'tools', 'nguon-thu-cong', 'ocean-city.json'), encoding='utf-8')).get('can') or {}
+    except Exception as e: print('Căn nhập tay lỗi:', e, file=sys.stderr)
+    for code, t in TAY.items():
+        if code in marked: continue                   # đại lý đã bôi đỏ: theo bảng hàng
+        ten = t.get('src', 'Nhập tay'); q = {k: t[k] for k in ('loai', 'dt', 'dtxd', 'tcbg', 'huong', 'gia', 'tttd', 'tts', 'vay') if t.get(k)}
+        listed.setdefault(code, set()).add(ten); info.setdefault(code, []).append((ten, False, q))
     try: prev = json.load(open(OUT, encoding='utf-8'))
     except Exception: prev = {}
     if prev.get('ver') != VER: prev = {}            # đổi nguồn / đổi cách đọc: làm lại từ đầu
@@ -239,6 +247,11 @@ def main():
         if c in marked and c not in dq_ok: continue
         if c in chk_txt: check[c] = {**merge(c, srcs), 'why': 'bảng hàng ghi Check admin'}; continue
         avail[c] = merge(c, srcs)
+    for c, t in TAY.items():                          # ghi ngày bảng giá của phiếu, "giá cũ"
+        q = avail.get(c) or check.get(c)
+        if q and t.get('bang_gia') and q.get('gia') == t.get('gia'):
+            q['bang_gia'] = t['bang_gia']
+            if t.get('gia_cu'): q['gia_cu'] = True
     for c in list(avail):
         if c in THU_HOI: check[c] = {**avail.pop(c), 'why': ', '.join(sorted(THU_HOI[c])) + ' báo căn bị thu hồi, cần check lại'}
     for c in dq_ok:

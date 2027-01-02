@@ -526,6 +526,7 @@ function select(L, fly) {
       ['Đơn giá / m² đất', bg.don_gia], ['Tổng tiền xây', bg.tong_xay], ['Tổng tiền đất', bg.tong_dat],
       ['Thanh toán sớm', bg.tts], ['Giá vay', bg.vay]];
     for (const [a, v, c] of P) if (v) html += `<dt>${a}</dt><dd${c ? ' class="big"' : ''}>${d(v)}</dd>`;
+    if (q.bang_gia) html += `<dt>Theo bảng giá</dt><dd${q.gia_cu ? ' class="giacu"' : ''}>${q.gia_cu ? '<b>GIÁ CŨ</b> · ' : ''}bảng giá chủ đầu tư ${q.bang_gia}</dd>`;
   }
   $('cRows').innerHTML = html;
   extras(L, q);
@@ -623,7 +624,7 @@ $('srch').onsubmit = e => {
 const avl = Object.entries(AVL).sort((a, b) => (tttd(a[1]) || 9e15) - (tttd(b[1]) || 9e15));
 const onMap = avl.filter(([c]) => byCode.has(c)), off = [...Object.keys(AVL), ...Object.keys(CHK), ...Object.keys(SOLD)].filter(c => !byCode.has(c)).map(c => [c]);
 $('quyN').textContent = onMap.length; $('quyD').textContent = quy.updated || '';
-$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em></button></li>`).join('');
+$('quy').innerHTML = onMap.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em${tttd(q) ? '' : ' class="g"'}>${tttd(q) ? ty(tttd(q)) : 'liên hệ'}</em>${q.gia_cu ? '<i class="giacu">giá cũ</i>' : ''}</button></li>`).join('');
 const ckl = Object.entries(CHK).filter(([c]) => byCode.has(c));
 $('ckN').textContent = ckl.length;
 $('chk').innerHTML = ckl.map(([c, q]) => `<li><button data-c="${c}"><b>${c}</b><span>${q.loai || ''} · ${q.dt || '?'} m²</span><em class="o">${q.gia ? ty(q.gia) : 'check'}</em></button></li>`).join('');
