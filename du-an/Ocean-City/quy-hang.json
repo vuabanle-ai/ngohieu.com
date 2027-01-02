@@ -1,6 +1,6 @@
 {
 "ver": 8,
-"updated": "16:40 02/01/2027",
+"updated": "18:41 02/01/2027",
 "nguon": "Bảng hàng đại lý – tab OCP2 & 3, sheet CHECK ĐL HUONG",
 "doc_duoc": [
 "5S",
@@ -26,6 +26,23 @@
 "Đất Việt"
 ],
 "available": {
+"AD10-02": {
+"src": [
+"Home Plus"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "257.5",
+"dtxd": "476.2",
+"tcbg": "Thô",
+"gia": 62200000000,
+"bg": {
+"tttd": 61154836439,
+"tts": 56561662827,
+"vay": 63324175021
+},
+"bang_gia": "01/10/2026",
+"gia_cu": true
+},
 "AD10-36": {
 "src": [
 "VSR"
@@ -112,6 +129,23 @@
 "tts": 16156000000,
 "vay": 18114000000
 }
+},
+"AD9-01": {
+"src": [
+"Home Plus"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "257.5",
+"dtxd": "476.2",
+"tcbg": "Thô",
+"gia": 61300000000,
+"bg": {
+"tttd": 60259194618,
+"tts": 55732879603,
+"vay": 62397332521
+},
+"bang_gia": "01/10/2026",
+"gia_cu": true
 },
 "AD9-36": {
 "src": [
@@ -544,9 +578,9 @@
 "huong": "Tây Nam",
 "gia": 18859622890,
 "bg": {
-"tttd": 17486000000,
-"tts": 16171000000,
-"vay": 18115000000
+"tttd": 15315000000,
+"tts": 14163000000,
+"vay": 15866000000
 }
 },
 "KĐ5-60": {
@@ -1173,10 +1207,43 @@
 "huong": "Tây Nam",
 "gia": 18974760341,
 "bg": {
-"tttd": 17596000000,
-"tts": 16272000000,
-"vay": 18228000000
+"tttd": 15411000000,
+"tts": 14251000000,
+"vay": 15965000000
 }
+},
+"NT-09": {
+"src": [
+"Home Plus"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "283.1",
+"dtxd": "444.1",
+"tcbg": "Thô",
+"gia": 83200000000,
+"bg": {
+"tttd": 82052964726,
+"tts": 75896982363,
+"vay": 84951614058
+},
+"bang_gia": "01/10/2026",
+"gia_cu": true
+},
+"NT-10": {
+"src": [
+"Home Plus"
+],
+"loai": "Biệt thự đơn lập",
+"dt": "283.1",
+"dtxd": "444.1",
+"tcbg": "Thô",
+"gia": 81274373169,
+"bg": {
+"tttd": 80129143083,
+"tts": 74118396557,
+"vay": 82960015691
+},
+"bang_gia": "01/01/2027"
 },
 "NT1-127": {
 "src": [
@@ -1970,6 +2037,7 @@
 "dt": "100.0",
 "tcbg": "Thô",
 "huong": "ĐB-TN",
+"gia": 23844594509,
 "quy": "Độc quyền Tân Hương Phát"
 },
 "PB-160": {
@@ -2082,15 +2150,13 @@
 "dt": "166.1",
 "dtxd": "434.4",
 "tcbg": "Thô có thang",
-"huong": "ĐB-TN",
-"gia": 26013208481,
+"huong": "Tây-Nam Tây-Bắc Đông-Bắc",
+"gia": 34096797925,
+"bg": {
+"tts": 28252000000
+},
 "quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
-{
-"src": "Tân Hương Phát",
-"gia": 26013208481,
-"tcbg": "Thô có thang"
-},
 {
 "src": "Mayhomes",
 "gia": 34096797925,
@@ -2103,6 +2169,11 @@
 },
 {
 "src": "MICC",
+"gia": 34096797925,
+"tcbg": "Thô có thang"
+},
+{
+"src": "Tân Hương Phát",
 "gia": 34096797925,
 "tcbg": "Thô có thang"
 },
@@ -2785,6 +2856,7 @@
 "dt": "278.8",
 "tcbg": "Thô",
 "huong": "ĐB-TB",
+"gia": 51946561135,
 "quy": "Độc quyền Tân Hương Phát"
 },
 "VT6-17": {
@@ -3401,6 +3473,7 @@
 "Phúc Lộc",
 "Queen Land",
 "SSM",
+"Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
 "VSR",
@@ -3415,7 +3488,7 @@
 "bg": {
 "tts": 14339000000
 },
-"quy": "Độc quyền Newstarland, SSM",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
@@ -3424,6 +3497,11 @@
 },
 {
 "src": "Newstarland",
+"gia": 17239050321,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Hương Phát",
 "gia": 17239050321,
 "tcbg": "Thô"
 },
@@ -4437,7 +4515,12 @@
 "dtxd": "454.5",
 "tcbg": "THÔ",
 "huong": "Tây Nam",
-"gia": 25451459889
+"gia": 25451459889,
+"bg": {
+"tttd": 23465000000,
+"tts": 22737000000,
+"vay": 25473000000
+}
 },
 "ĐLBM-109": {
 "src": [
@@ -5158,6 +5241,7 @@
 "Phúc Lộc",
 "Queen Land",
 "SSM",
+"Tân Hương Phát",
 "Tân Thời Đại",
 "VHS",
 "Đất Việt"
@@ -5171,7 +5255,7 @@
 "bg": {
 "tts": 24138000000
 },
-"quy": "Độc quyền Newstarland, SSM",
+"quy": "Độc quyền Newstarland, SSM, Tân Hương Phát",
 "offers": [
 {
 "src": "Mayhomes",
@@ -5180,6 +5264,11 @@
 },
 {
 "src": "Newstarland",
+"gia": 28954237694,
+"tcbg": "Thô"
+},
+{
+"src": "Tân Hương Phát",
 "gia": 28954237694,
 "tcbg": "Thô"
 },
@@ -6677,7 +6766,7 @@
 {
 "src": "Tân Hương Phát",
 "gia": 15930708915,
-"tcbg": "Thô có thang"
+"tcbg": "Thô"
 },
 {
 "src": "Đất Việt",
@@ -7565,7 +7654,8 @@
 "why": "đại lý bôi đỏ / ghi đã bán: Tân Hương Phát",
 "loai": "Shophouse",
 "dt": "140.0",
-"tcbg": "Thô"
+"tcbg": "Thô",
+"gia": 19907311930
 },
 "AD6-46": {
 "since": "28/12/2026",
