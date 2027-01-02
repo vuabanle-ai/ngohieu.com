@@ -127,6 +127,8 @@ for t in towers:
     if t['c'] in AB:   # dòng A, B trong ô nhãn áp dụng cho tầng nào; ab1 = có ô chỉ in một cặp số cho cả A và B
         t['ab']=AB[t['c']]
         if any(NS.get(g['a'][3:7],{}).get('mot') for g in OP[t['c']]['g']): t['ab1']=1
+# khu shop thương mại dịch vụ (tmdv.py): nền khu, dãy nhà, từng căn HD09-SP
+if os.path.exists('tmdv.json'): data['tm']=json.load(open('tmdv.json',encoding='utf8'))
 _r=data['tmb'].pop('ranh'); data['box0']=[min(p[0] for p in _r),min(-p[1] for p in _r),max(p[0] for p in _r),max(-p[1] for p in _r)]
 # ảnh mặt bằng đã tải về: đổi link ngoài sang file cạnh trang (tên ngắn mNNN.webp, chú thích tính sẵn)
 def cap(n):

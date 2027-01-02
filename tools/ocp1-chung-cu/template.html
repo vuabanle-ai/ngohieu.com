@@ -32,6 +32,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .far .tl{display:none}
 .zl{cursor:pointer}.zl rect{stroke:#fff;stroke-width:1.5}.zl text{fill:#fff;font-weight:800;font-size:12px;text-anchor:middle;dominant-baseline:central}
 .near .zl,.zl.hide{opacity:0;pointer-events:none}
+.tmv{fill:#f4efe4;stroke:#fff;stroke-width:1.2;display:none;cursor:pointer}.tmbmode .tmv{display:block}
+.tmd{stroke:#fff;stroke-width:.5;cursor:pointer;fill-opacity:.92}.tml{fill:#fffdf6;stroke-width:.32;cursor:pointer}
+.tm.on .tmv{stroke:var(--ink);stroke-width:.7}.tml.act{fill:#ffd84d}
+.tmt{font-weight:700;fill:#1d1f23;text-anchor:middle;pointer-events:none;display:none}.near .tmt{display:block}
+.tz{cursor:pointer}.tz rect{stroke:#fff;stroke-width:1.2}.tz text{fill:#fff;font-weight:700;font-size:10.5px;text-anchor:middle;dominant-baseline:central}
+.far .tz,.near .tz,.tz.hide{opacity:0;pointer-events:none}
 .pl{fill:var(--mut);font-size:12px;font-weight:500;text-anchor:middle;pointer-events:none;font-style:italic}
 .pk{fill:light-dark(#cfd4d8,#30363b)}
 /* nền tổng mặt bằng chủ đầu tư: ẩn lớp đường/hồ vẽ tay để không lệch nhau */
@@ -97,7 +103,7 @@ body.t3 .note{display:none}body.t3 #tg{bottom:10px}
 </header>
 <div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem toàn khu" title="Xem toàn khu">⤢</button><button id="zbg" aria-label="Đổi nền: mặt bằng, ảnh vệ tinh, sơ đồ" title="Đổi nền" style="font-size:10.5px;line-height:1.1">Nền</button><button id="zrl" class="r3" aria-label="Xoay trái">↺</button><button id="zrr" class="r3" aria-label="Xoay phải">↻</button></div>
 <div class="note" id="note2">Nền: tổng mặt bằng tiện ích Vinhomes Ocean Park và mặt bằng tiện ích từng phân khu (tài liệu chủ đầu tư, minh hoạ) đặt trên ảnh vệ tinh © Esri; hình khối toà © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Số liệu tổng hợp từ nguồn công khai, cập nhật 12/2026, cần đối chiếu tài liệu chủ đầu tư.</div>
-<div class="note" id="note3" hidden>Bản đồ 3D: kéo để xoay, chụm hoặc cuộn để phóng, bấm vào toà để chọn tầng; mặt bằng ốp trên sàn kèm ô mã căn, diện tích tim tường, thông thuỷ in trên bản vẽ (phóng gần để đọc). Khối toà, chiều cao dựng minh hoạ theo số tầng công bố; ảnh vệ tinh © Esri, hình khối © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
+<div class="note" id="note3" hidden>Bản đồ 3D: kéo để xoay, chụm hoặc cuộn để phóng, bấm vào toà để chọn tầng, bấm khu shop thương mại dịch vụ để xem sơ đồ; mặt bằng ốp trên sàn kèm ô mã căn, diện tích tim tường, thông thuỷ in trên bản vẽ (phóng gần để đọc). Khối toà, chiều cao dựng minh hoạ theo số tầng công bố; ảnh vệ tinh © Esri, hình khối © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
 
 <style>
 .panel{position:fixed;z-index:4;background:var(--pan);box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;flex-direction:column}
@@ -178,17 +184,27 @@ const TW={};D.towers.forEach(t=>TW[t.c]=t);
   D.roads.forEach(r=>h+=`<polyline class="rd" stroke-width="${W[r.k]}" points="${pts(r.p)}"/>`);
   D.other.forEach(o=>h+=`<polygon class="pk" points="${pts(o.p)}"/>`);
   D.sites.forEach(s=>h+=`<polygon class="site" stroke="${D.zones[s.z].color}" points="${pts(s.p)}"/>`);
+  // khu shop thương mại dịch vụ (tmdv.py): nền khu, từng dãy nhà, từng căn nếu có sơ đồ chủ đầu tư
+  (D.tm||[]).forEach(k=>{h+=`<g class="tm" data-tm="${k.id}"><polygon class="tmv" points="${pts(k.v)}"/>`;
+    k.day.forEach(r=>h+=`<polygon class="tmd" fill="${k.mau}" points="${pts(r)}"/>`);
+    (k.lo||[]).forEach((l,i)=>{const P=l.p.map(q=>[q[0],-q[1]]),n=P.length,cx=P.reduce((a,q)=>a+q[0],0)/n,cy=P.reduce((a,q)=>a+q[1],0)/n;
+      const e1=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),e2=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]),[a,b]=e1>e2?[P[0],P[1]]:[P[1],P[2]];
+      let g=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(g>90)g-=180;if(g<-90)g+=180;const fs=Math.max(.9,Math.min(2.2,Math.min(e1,e2)*.3)),dai=Math.max(e1,e2);
+      h+=`<polygon class="tml" stroke="${k.mau}" data-lo="${i}" points="${pts(l.p)}"><title>${esc(l.ma)}</title></polygon><text class="tmt" style="font-size:${fs}px" transform="translate(${cx.toFixed(2)},${cy.toFixed(2)}) rotate(${g.toFixed(1)})"><tspan x="0" dy="${(-.15*fs).toFixed(2)}">${esc(l.n)}</tspan>${l.dt&&dai>fs*5?`<tspan x="0" dy="${(1.05*fs).toFixed(2)}" style="font-weight:500">${esc(l.dt)} m²</tspan>`:''}</text>`});
+    h+='</g>'});
   D.towers.forEach(t=>h+=`<polygon class="halo" data-z="${t.z}" stroke="${D.zones[t.z].color}" points="${pts(t.p)}"/>`);
   D.labels.forEach(l=>h+=`<text class="pl" data-s="1" transform="translate(${l.x},${-l.y}) rotate(${l.r||0})">${esc(l.t)}</text>`);
   D.towers.forEach(t=>h+=`<polygon class="tw${t.ill?' ill':''}" data-c="${esc(t.c)}" data-z="${t.z}" fill="${D.zones[t.z].color}" points="${pts(t.p)}"><title>${esc(t.c)} · ${esc(D.zones[t.z].name)}</title></polygon>`);
   D.towers.forEach(t=>h+=`<text class="tl" data-x="${t.m[0]}" data-y="${-t.m[1]}">${esc(t.lb)}</text>`);
   for(const k in D.zones){const z=D.zones[k],w=z.short.length*7.6+18;
     h+=`<g class="zl" data-z="${k}" data-x="${z.lx}" data-y="${-z.ly}" tabindex="0" role="button" aria-label="${esc(z.name)}"><rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12" fill="${z.color}"/><text>${esc(z.short)}</text></g>`}
+  (D.tm||[]).forEach(k=>{const w=k.ngan.length*6.3+16;h+=`<g class="tz" data-tm="${k.id}" data-x="${k.c[0]}" data-y="${-k.c[1]}" tabindex="0" role="button" aria-label="${esc(k.ten)}"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10" fill="${k.mau}"/><text>${esc(k.ngan)}</text></g>`});
   world.innerHTML=h;
   $('#chips').innerHTML=Object.keys(D.zones).map(k=>`<button data-z="${k}"><i style="background:${D.zones[k].color}"></i>${esc(D.zones[k].short)}</button>`).join('');
 })();
 // ---------- kéo / phóng ----------
 let V={k:.3,x:0,y:0},sel=null,anim=0,satT=0,mode='2d',G3=null;
+const TM={};(D.tm||[]).forEach(k=>TM[k.id]=k);const tzs=[...world.querySelectorAll('.tz')];
 const zls=[...world.querySelectorAll('.zl')],pls=[...world.querySelectorAll('.pl')],tls=[...world.querySelectorAll('.tl')];
 function apply(){
   world.setAttribute('transform',`translate(${V.x},${V.y}) scale(${V.k})`);
@@ -198,6 +214,7 @@ function apply(){
   const ts=Math.max(8.5,Math.min(15,12*V.k))/(12*V.k);
   tls.forEach(t=>t.setAttribute('transform',`translate(${t.dataset.x},${t.dataset.y}) scale(${ts})`));
   zls.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${s})`));
+  const s2=Math.max(.5,Math.min(1,V.k*1.7))/V.k;tzs.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${s2})`));
   const ps=Math.max(.6,Math.min(1.1,V.k*2.6))/V.k;
   pls.forEach(t=>{const m=t.getAttribute('transform').replace(/ scale\([^)]*\)/,'');t.setAttribute('transform',m+` scale(${ps})`)});
   svg.classList.toggle('far',V.k<.33);svg.classList.toggle('near',V.k>=1.5);
@@ -280,9 +297,35 @@ function nen3({THREE,scene,cam,r,can}){
     gg.setAttribute('position',new THREE.Float32BufferAttribute([b[0]-cx,0,cy-b[3],b[2]-cx,0,cy-b[3],b[2]-cx,0,cy-b[1],b[0]-cx,0,cy-b[1]],3));gg.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));gg.setIndex([0,3,2,0,2,1]);
     const mk=new THREE.Mesh(gg,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,depthWrite:false,side:THREE.DoubleSide}));mk.position.y=-.14+i*.006;mk.renderOrder=-1.5+i*.004;mk.visible=false;scene.add(mk);ks.push(mk);
     setTimeout(()=>new THREE.TextureLoader().load(q.a,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());mk.material.map=t;mk.material.needsUpdate=true;mk.visible=bat;can()}),700+i*220)});
+  const tms=tm3(THREE,scene,cx,cy,r);
   const mai=mai3(THREE,scene);
-  return {ve(){mai()},bat:()=>bat,doi(on){bat=!!on;k.visible=bat&&!!k.material.map;ks.forEach(x=>x.visible=bat&&!!x.material.map);can()}};
+  return {ve(){mai()},bat:()=>bat,doi(on){bat=!!on;k.visible=bat&&!!k.material.map;ks.forEach(x=>x.visible=bat&&!!x.material.map);tms.forEach(x=>x.visible=bat);can()}};
 }
+// khu shop TMDV trên bản 3D: sơ đồ từng khu (nền khu, dãy nhà, ô căn + mã + diện tích) vẽ nét ra canvas rồi trải lên nền, đè ô "TMDV" mờ của tổng mặt bằng
+function tm3(THREE,scene,cx,cy,r){
+  return (D.tm||[]).map((k,i)=>{
+    const all=[k.v,...k.day,...(k.lo||[]).map(l=>l.p)].flat(),x0=Math.min(...all.map(p=>p[0]))-2,x1=Math.max(...all.map(p=>p[0]))+2,y0=Math.min(...all.map(p=>p[1]))-2,y1=Math.max(...all.map(p=>p[1]))+2;
+    const w=x1-x0,hh=y1-y0,S=Math.min(k.lo?14:9,2048/Math.max(w,hh)),c=document.createElement('canvas');c.width=Math.ceil(w*S);c.height=Math.ceil(hh*S);
+    const g=c.getContext('2d'),X=p=>(p[0]-x0)*S,Y=p=>(y1-p[1])*S,path=p=>{g.beginPath();p.forEach((q,j)=>j?g.lineTo(X(q),Y(q)):g.moveTo(X(q),Y(q)));g.closePath()};
+    g.lineJoin='round';path(k.v);g.fillStyle='#f4efe4';g.fill();g.lineWidth=S*.7;g.strokeStyle='#fff';g.stroke();
+    k.day.forEach(p=>{path(p);g.globalAlpha=.92;g.fillStyle=k.mau;g.fill();g.globalAlpha=1;g.lineWidth=S*.4;g.strokeStyle='#fff';g.stroke()});
+    g.textAlign='center';g.textBaseline='middle';
+    (k.lo||[]).forEach(l=>{path(l.p);g.fillStyle='#fffdf6';g.fill();g.lineWidth=S*.25;g.strokeStyle=k.mau;g.stroke();
+      const P=l.p.map(q=>[X(q),Y(q)]),n=P.length,mx=P.reduce((a,q)=>a+q[0],0)/n,my=P.reduce((a,q)=>a+q[1],0)/n,e1=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),e2=Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]),[a,b]=e1>e2?[P[0],P[1]]:[P[1],P[2]];
+      let t=Math.atan2(b[1]-a[1],b[0]-a[0]);if(t>Math.PI/2)t-=Math.PI;if(t<-Math.PI/2)t+=Math.PI;const fs=Math.max(S*.9,Math.min(S*2.2,Math.min(e1,e2)*.3)),dai=Math.max(e1,e2);
+      g.save();g.translate(mx,my);g.rotate(t);g.fillStyle='#1d1f23';g.font='700 '+fs+'px "Be Vietnam Pro",system-ui,sans-serif';const hai=l.dt&&dai>fs*5;g.fillText(l.n,0,hai?-fs*.5:0);if(hai){g.font='500 '+fs*.9+'px "Be Vietnam Pro",system-ui,sans-serif';g.fillText(l.dt+' m²',0,fs*.55)}g.restore()});
+    if(!k.lo){const fs=Math.max(7,Math.min(15,Math.sqrt((x1-x0)*(y1-y0))/9))*S;g.save();g.translate(X(k.c),Y(k.c));g.rotate(-k.goc*Math.PI/180);g.font='800 '+fs+'px "Be Vietnam Pro",system-ui,sans-serif';g.lineWidth=fs*.28;g.strokeStyle='rgba(255,255,255,.92)';g.strokeText(k.ngan,0,0);g.fillStyle='#1d1f23';g.fillText(k.ngan,0,0);g.restore()}
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());
+    const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute([x0-cx,0,cy-y1,x1-cx,0,cy-y1,x1-cx,0,cy-y0,x0-cx,0,cy-y0],3));gg.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));gg.setIndex([0,3,2,0,2,1]);
+    const m=new THREE.Mesh(gg,new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:true,depthWrite:false,side:THREE.DoubleSide}));m.position.y=-.06+i*.004;m.renderOrder=-1.3+i*.004;scene.add(m);return m});
+}
+// bấm vào khu / căn shop TMDV trên bản 3D (không trúng toà nào): tìm điểm trên mặt đất dưới ngón tay
+let tm3t=0;
+(function(){const b=$('#g3');let d=null;b.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,performance.now()]},true);
+  b.addEventListener('pointerup',e=>{if(!d||!C3||T3||mode!='3d')return;const ok=Math.hypot(e.clientX-d[0],e.clientY-d[1])<7&&performance.now()-d[2]<450;d=null;if(!ok||e.target.tagName!='CANVAS')return;
+    const {THREE,cam}=C3,q=b.getBoundingClientRect();cam.updateMatrixWorld();const v=new THREE.Vector3((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2,.5).unproject(cam).sub(cam.position);if(v.y>-1e-3)return;
+    const t=-cam.position.y/v.y,X=cam.position.x+v.x*t+D.h3.c[0],Y=D.h3.c[1]-(cam.position.z+v.z*t),t0=tm3t;
+    setTimeout(()=>{if(tm3t!=t0||T3)return;const hit=tmTai(X,Y);if(hit)showTM(hit[0],hit[1])},120)},true)})();
 // lướt bản đồ 3D cho điểm (x, z) vào giữa phần màn hình không bị bảng che, giữ nguyên góc nhìn và mức phóng (G3.dk chỉ rê theo màn hình nên đo trước một bước rê)
 function bay3(x,z){
   if(!G3||!C3)return;const {THREE,cam}=C3,a=avail(),W=innerWidth,H=innerHeight;
@@ -355,8 +398,8 @@ function bat3(){
     box.innerHTML='';
     G3=taoSaBan(box,H,{ten:'Bản đồ 3D chung cư Vinhomes Ocean Park 1: 66 toà trên tổng mặt bằng khu và ảnh vệ tinh',xa:2.4,coChu:2.2,toMauLoai:false,goc:GOC3,
       vt:[[15,3,-4,6],[17,4,-2,4]],them:nen3,anh:(k,f,nh)=>nh.mb,
-      ma:maCU,tt:m=>{const s=ST[m.replace(/-T$/,'')];if(!s)return 'na';if(s.tt=='ban'){const i=INFO[m];return T3&&T3.f&&i&&i.k==T3.c&&i.f==T3.f?'ban':'na'}return s.tt},nhan:m=>INFO[m]?{phu:phuCan(m)}:{},onCan:m=>moCan(m),
-      onToa:(k,f)=>{if(!k||!TW[k])return;if(T3&&T3.c==k){if(!T3.f&&f)tang3(f);return}showTower(k)}});
+      ma:maCU,tt:m=>{const s=ST[m.replace(/-T$/,'')];if(!s)return 'na';if(s.tt=='ban'){const i=INFO[m];return T3&&T3.f&&i&&i.k==T3.c&&i.f==T3.f?'ban':'na'}return s.tt},nhan:m=>INFO[m]?{phu:phuCan(m)}:{},onCan:m=>{tm3t=performance.now();moCan(m)},
+      onToa:(k,f)=>{if(!k||!TW[k])return;tm3t=performance.now();if(T3&&T3.c==k){if(!T3.f&&f)tang3(f);return}showTower(k)}});
     lbBg();dau3();if(C)napQuy();if(choCan){const m=choCan;choCan=null;moCan(m)}
   }).catch(e=>{console.warn('3D',e);g3p=null;G3=null;box.innerHTML='<p class="g3m">Máy này chưa chạy được bản đồ 3D. Anh/chị xem bản đồ 2D nhé.</p>';if(tu3)setMode('2d')});
 }
@@ -448,8 +491,8 @@ $('#mode').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!=mod
 if(WEB)$('#mode').hidden=false;
 let bg0='tmb';try{bg0=localStorage.getItem('ocp1bg')||'tmb'}catch(e){}
 setBg(bg0);
-function tap(el){if(!el||!el.closest)return;const z=el.closest('.zl');if(z)return showZone(z.dataset.z);if(el.classList&&el.classList.contains('tw'))return showTower(el.dataset.c);}
-world.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const z=e.target.closest('.zl');if(z){e.preventDefault();showZone(z.dataset.z)}}});
+function tap(el){if(!el||!el.closest)return;const z=el.closest('.zl');if(z)return showZone(z.dataset.z);const tz=el.closest('.tz,.tm');if(tz)return showTM(tz.dataset.tm,el.dataset.lo!=null?+el.dataset.lo:null);if(el.classList&&el.classList.contains('tw'))return showTower(el.dataset.c);}
+world.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const z=e.target.closest('.zl');if(z){e.preventDefault();showZone(z.dataset.z)}const q=e.target.closest('.tz');if(q){e.preventDefault();showTM(q.dataset.tm)}}});
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)showZone(b.dataset.z)};
 // ---------- bảng thông tin ----------
 const host=u=>{try{return new URL(u).hostname.replace('www.','')}catch(e){return ''}};
@@ -495,6 +538,24 @@ function showZone(k){
   if(mode=='3d'){if(G3){const b=bbox(ts),mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2,di=()=>bay3(mx-D.h3.c[0],D.h3.c[1]-my);chon3(null);if(T3){roi3();setTimeout(di,780)}else di()}}
   else requestAnimationFrame(()=>fit(bbox(ts),50,2.4));
 }
+// khu shop thương mại dịch vụ: bấm khu ra thông tin khu, bấm căn (khu có sơ đồ chủ đầu tư) ra mã căn, diện tích
+function tmTai(X,Y){const trong=p=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>Y)!=(b[1]>Y)&&X<(b[0]-a[0])*(Y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+  for(const k of D.tm||[]){const i=(k.lo||[]).findIndex(l=>trong(l.p));if(i>=0)return [k.id,i];if(trong(k.v)||k.day.some(trong))return [k.id,null]}return null}
+function showTM(id,li){
+  const k=TM[id];if(!k)return;if(T3)roi3();const l=li!=null&&k.lo?k.lo[li]:null,kg='Sơ đồ không ghi';sel={tm:id};
+  let h=`<span class="st">Shop thương mại dịch vụ · cụm ${esc(k.cum)}</span>`;
+  if(l)h+='<dl>'+[['Mã căn',l.ma],['Mẫu nhà',l.mau||kg],['DT đất tầng 1',l.dt1?l.dt1+' m²':kg],['DT thửa đất',l.dt?l.dt+' m²':kg],['Tổng DT xây dựng',l.xd?l.xd+' m²':kg],['Mặt tiền',kg]].map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+`</dl><p class="src" style="margin:0 0 12px">Số liệu chép đúng sơ đồ chủ đầu tư; hình lô trên sa bàn là minh hoạ. Chưa có bảng hàng căn này.</p><h3>${esc(k.ten)}</h3>`;
+  h+='<dl>'+[['Vị trí',k.mo],['Vị trí số','Số '+k.vt+' trên sơ đồ 18 vị trí shop TMDV của dự án'],...k.facts].map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')+'</dl>';
+  if(k.lo)h+=`<h3>Các căn (${k.lo.length}) · bấm để xem</h3><div class="tws">`+k.lo.map((o,i)=>`<button data-tl="${id}|${i}">${esc(o.n)}<small>${o.dt?esc(o.dt)+' m²':'chưa ghi DT'}</small></button>`).join('')+'</div>';
+  else h+=`<p class="warn">Khu này chưa có sơ đồ từng căn của chủ đầu tư nên sa bàn mới vẽ từng dãy nhà, chưa có mã căn và diện tích.</p>`;
+  h+=`<p class="src">Hình dãy nhà © OpenStreetMap. Cần đối chiếu tài liệu chủ đầu tư khi giao dịch.</p>`;
+  open(k.mau,l?l.ma:k.ten,'Shop TMDV · Vinhomes Ocean Park 1',h);
+  svg.classList.add('dim');world.querySelectorAll('.tw,.halo').forEach(e=>e.classList.remove('on','sel'));zls.forEach(g=>g.classList.remove('hide'));document.querySelectorAll('#chips .on').forEach(b=>b.classList.remove('on'));
+  world.querySelectorAll('.tm').forEach(g=>g.classList.toggle('on',g.dataset.tm==id));tzs.forEach(g=>g.classList.toggle('hide',g.dataset.tm==id));
+  world.querySelectorAll('.tml').forEach(e=>e.classList.toggle('act',!!l&&e.parentNode.dataset.tm==id&&+e.dataset.lo==li));
+  const b=l?bbox([l]):k.bb;
+  if(mode=='3d'){if(G3){chon3(null);bay3((b[0]+b[2])/2-D.h3.c[0],D.h3.c[1]-(b[1]+b[3])/2)}}else requestAnimationFrame(()=>fit(b,l?140:70,l?7:4.5));
+}
 function showTower(c,tin){
   const t=TW[c],z=D.zones[t.z];
   if(mode=='3d'&&G3&&t.o3&&!tin)return vaoToa(c);   // bản đồ 3D: vào thẳng chọn tầng, không mở bảng đè lên sa bàn
@@ -520,13 +581,13 @@ function showTower(c,tin){
   open(z.color,'Toà '+t.c,z.name+(t.sub?' · '+t.sub:''),h);mark(t.z,c);
   if(mode=='3d'){if(!T3)chon3(c)}else requestAnimationFrame(()=>fit(bbox([t]),90,2.8));
 }
-$('#pb').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.ma)return moCan(b.dataset.ma);if(b&&b.dataset.bh)return bang3(b.dataset.bh);if(b&&b.dataset.c)return showTower(b.dataset.c,b.dataset.tin?1:undefined);if(b&&b.dataset.zb)return showZone(b.dataset.zb);
+$('#pb').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tl){const q=b.dataset.tl.split('|');return showTM(q[0],+q[1])}if(b&&b.dataset.ma)return moCan(b.dataset.ma);if(b&&b.dataset.bh)return bang3(b.dataset.bh);if(b&&b.dataset.c)return showTower(b.dataset.c,b.dataset.tin?1:undefined);if(b&&b.dataset.zb)return showZone(b.dataset.zb);
   if(e.target.tagName=='IMG'&&e.target.dataset.u){$('#lbi').src=e.target.dataset.u;$('#lb').classList.remove('big');$('#lb').classList.add('open')}});
 // ảnh không tải được (ví dụ trang xem trước chặn ảnh ngoài) → đổi thành liên kết mở ảnh
 $('#pb').addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG')return;const a=document.createElement('a');a.className='imglink';a.href=i.dataset.u;a.target='_blank';a.rel='noopener';a.textContent='Chưa tải được ảnh, bấm để mở ↗';i.replaceWith(a)},true);
 $('#lbi').onclick=()=>$('#lb').classList.toggle('big');$('#lbx').onclick=()=>$('#lb').classList.remove('open');
 function closePanel(){$('#panel').classList.remove('open','tall');if(T3)return;   // đang xem tầng: chỉ đóng bảng
-  svg.classList.remove('dim');if(mode=='3d')chon3(null);world.querySelectorAll('.on,.sel,.hide').forEach(e=>e.classList.remove('on','sel','hide'));document.querySelectorAll('#chips .on').forEach(b=>b.classList.remove('on'));sel=null}
+  svg.classList.remove('dim');if(mode=='3d')chon3(null);world.querySelectorAll('.on,.sel,.hide,.act').forEach(e=>e.classList.remove('on','sel','hide','act'));document.querySelectorAll('#chips .on').forEach(b=>b.classList.remove('on'));sel=null}
 $('#px').onclick=closePanel;$('#ptall').onclick=()=>$('#panel').classList.toggle('tall');
 addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if(T3&&!$('#panel').classList.contains('open')){roi3();closePanel()}else closePanel()}});
 addEventListener('resize',()=>{if(!sel)fitNow()});
