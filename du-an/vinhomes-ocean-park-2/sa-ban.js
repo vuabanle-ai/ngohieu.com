@@ -506,12 +506,14 @@ function select(L, fly) {
   rows.push(['Kiến trúc', ARCHZ[L.zone] ? 'Phong cách ' + ARCHZ[L.zone] : '<span style="color:var(--mut)">Đang cập nhật</span>']);
   // thông số từng căn (bảng thông số diện tích của CĐT trong bảng hàng đại lý)
   const S = TS[L.code], m2 = v => (+v).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' m²';
-  const dt = S?.[0] || q?.dt;
+  const PT = q?.bang_gia && q.dt;   // căn nhập từ phiếu tính giá: diện tích theo phiếu (anh Hiếu 02/01/2027)
+  const dt = PT ? q.dt : S?.[0] || q?.dt;
   if (dt) rows.push(['DT đất', m2(dt)]); else rows.push(['DT đất (ước tính)', '≈ ' + fmtArea(L.area / .81)]);
   if (S?.[11]) rows.push(['Mẫu nhà', S[11]]);
   if (S?.[10]) rows.push(['Mặt tiền × chiều sâu', S[10]]);
   if (S?.[9] || q?.huong) rows.push(['Hướng', S?.[9] || q.huong]);
-  if (S) {
+  if (PT) { const n = S?.[8] || (S ? S.slice(1, 6).filter(Boolean).length : 0); if (n) rows.push(['Số tầng', n + (S[6] ? ' tầng + tum' : ' tầng')]); if (q.dtxd) rows.push(['<b>Tổng DTXD</b>', '<b>' + m2(q.dtxd) + '</b>']) }
+  else if (S) {
     const fl = S.slice(1, 6), n = S[8] || fl.filter(Boolean).length;
     if (n) rows.push(['Số tầng', n + (S[6] ? ' tầng + tum' : ' tầng')]);
     fl.forEach((v, i) => { if (v) rows.push(['DT XD tầng ' + (i + 1), m2(v)]) });
